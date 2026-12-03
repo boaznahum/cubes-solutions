@@ -9,15 +9,26 @@
 <body>
 <main>
   <h1>Cube Solutions</h1>
-  <p class="lead">My twisty puzzles and how to solve each one. Every move sequence is checked on a computer model of the puzzle before it goes on a page.</p>
+  <p class="lead">My twisty puzzles and how to solve each one. Pick a puzzle.</p>
 
-  <div class="cards">
-    <!-- One card per puzzle. Add new puzzles here (see README.md). -->
-    <a class="card" href="star-square-1/">
-      <img src="star-square-1/img/photo.jpg" alt="Star Square-1 puzzle">
-      <div><strong>Star Square-1</strong><span>6 star pieces per layer, one slice · 4 steps</span></div>
-    </a>
-  </div>
+  <input id="filter" class="filter" type="search" placeholder="Find a puzzle…" aria-label="Find a puzzle">
+
+  <!-- One <li> per puzzle, sorted by name. Add new puzzles here (see README.md). -->
+  <ul class="menu" id="menu">
+    <li><a href="star-square-1/">
+      <img src="star-square-1/img/icon.svg" alt="">
+      <span><strong>Star Square-1</strong><small>Square-1 family · 6 star pieces per layer</small></span>
+    </a></li>
+  </ul>
+  <p class="empty" id="empty" hidden>No puzzle matches.</p>
 </main>
+<script>
+  const f = document.getElementById('filter'), items = [...document.querySelectorAll('#menu li')];
+  f.addEventListener('input', () => {
+    const q = f.value.trim().toLowerCase(); let n = 0;
+    items.forEach(li => { const hit = li.textContent.toLowerCase().includes(q); li.hidden = !hit; n += hit; });
+    document.getElementById('empty').hidden = n > 0;
+  });
+</script>
 </body>
 </html>
