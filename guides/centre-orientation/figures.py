@@ -14,10 +14,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "img")
 
 STYLE = """<style>
-.ln{stroke:#1f1f1c}.ink{fill:#1f1f1c}.grey{fill:#cfcdc6}.arrow{stroke:#1f62c8;fill:none}.head{fill:#1f62c8}
+.ln{stroke:#1f1f1c}.ink{fill:#1f1f1c}.grey{fill:#dcdad3}.arrow{stroke:#1f62c8;fill:none}.head{fill:#1f62c8}
 text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 @media (prefers-color-scheme: dark){
-.ln{stroke:#ecebe6}.ink{fill:#ecebe6}.grey{fill:#55544f}.arrow{stroke:#8fb6f0}.head{fill:#8fb6f0}}
+.ln{stroke:#ecebe6}.ink{fill:#ecebe6}.grey{fill:#8a8983}.arrow{stroke:#8fb6f0}.head{fill:#8fb6f0}}
 </style>"""
 COL = {"W": "#f4f4f0", "R": "#d8312c", "O": "#f08236", "G": "#2fa35f", "B": "#2f7fd0"}
 C = 54   # sticker pitch
@@ -142,25 +142,46 @@ COL["W"] = "#f4f4f0"
 COL["Y"] = "#e3ec1c"
 
 
+NORMAL = {"U": (0, 1, 0), "F": (0, 0, 1), "L": (-1, 0, 0), "R": (1, 0, 0)}
+
+
+def transpose(o):
+    return [[o[c][r] for c in range(3)] for r in range(3)]
+
+
+def thin(f, cx, cy, deg, s=7):
+    """A thin arrow for the pieces that aren't the point of the picture."""
+    f.p.append(f'<g transform="translate({cx:.1f},{cy:.1f}) rotate({deg})"><path d="M0,{s} L0,{-s+2}" '
+               f'stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,{-s} L{s*.45:.1f},{-s*.35:.1f} '
+               f'L{-s*.45:.1f},{-s*.35:.1f} Z" fill="#4a4944"/></g>')
+
+
 def net(f, st, x, y, c=22, hot=()):
-    """U above F, L left, R right. Only centres are coloured; hot faces get a ring."""
+    """U above F, L left, R right. Centres are coloured with a bold arrow; every other
+    sticker is grey with a thin arrow, so a centre that disagrees stands out."""
     pos = {"U": (1, 0), "L": (0, 1), "F": (1, 1), "R": (2, 1)}
     for face, (gx, gy) in pos.items():
         fx, fy = x + gx * (3 * c + 6), y + gy * (3 * c + 6)
-        home, o = st[HOME[face]]
+        n = NORMAL[face]
+        rt, up = PAPER[face]
         for r in range(3):
             for k in range(3):
-                centre = (r, k) == (1, 1)
-                if centre:
-                    colour = COL[STICK[home]]
-                    fill = f'fill="{colour}" class="ln"'
+                p = tuple(n[i] + (k - 1) * rt[i] + (1 - r) * up[i] for i in range(3))
+                home, o = st[p]
+                hn = model.app(transpose(o), n)            # which face this sticker belongs to
+                v = model.app(o, REF[hn])                  # its arrow now, in 3D
+                deg = round(math.degrees(math.atan2(sum(a*b for a, b in zip(v, rt)),
+                                                    sum(a*b for a, b in zip(v, up)))))
+                cx, cy = fx + k*c + c/2 - 1, fy + r*c + c/2 - 1
+                if (r, k) == (1, 1):
+                    fill = f'fill="{COL[STICK[home]]}" class="ln"'
                 else:
                     fill = 'class="grey ln"'
                 f.p.append(f'<rect x="{fx+k*c}" y="{fy+r*c}" width="{c-2}" height="{c-2}" rx="3" {fill} stroke-width="1.5"/>')
-        v = model.app(o, REF[home])
-        rt, up = PAPER[face]
-        deg = math.degrees(math.atan2(sum(a*b for a, b in zip(v, rt)), sum(a*b for a, b in zip(v, up))))
-        f.mark(fx + c + c/2 - 1, fy + c + c/2 - 1, round(deg), 8)
+                if (r, k) == (1, 1):
+                    f.mark(cx, cy, deg, 8)
+                else:
+                    thin(f, cx, cy, deg)
         if face in hot:
             f.p.append(f'<rect x="{fx-4}" y="{fy-4}" width="{3*c+6}" height="{3*c+6}" rx="6" fill="none" '
                        'class="arrow" stroke-width="3"/>')
