@@ -1,40 +1,41 @@
 # cubes-solutions
 
 Solutions for my twisty puzzles, published as a website:
-**https://boaznahum.github.io/cubes-solutions/**
+**https://boaznahum.github.io/cubes-solutions/guides/**
 
-Each puzzle gets its own folder with a page of step-by-step instructions, pictures, and a small computer model. The model checks every move sequence on the page, so nothing is published untested.
+Everything for the website lives in `guides/`, so other things can sit next to it later. Each puzzle gets its own folder there with a page of step-by-step instructions, pictures, and a small computer model. The model checks every move sequence on the page, so nothing is published untested.
 
 ## Puzzles
 
 | Puzzle | Folder | Page |
 | --- | --- | --- |
-| Star Square-1 | [`star-square-1/`](star-square-1/) | [solution](https://boaznahum.github.io/cubes-solutions/star-square-1/) |
+| Star Square-1 | [`guides/star-square-1/`](guides/star-square-1/) | [solution](https://boaznahum.github.io/cubes-solutions/guides/star-square-1/) |
 
 ## Layout
 
 ```
-index.html              main page: a menu, one icon + name per puzzle, linking to its page
-assets/style.css        shared look for every page (light and dark)
-<puzzle>/               one folder per puzzle, e.g. star-square-1/
-  index.html            the solution page (linked from the main page)
-  README.md             notes for that puzzle: build, assumptions, open items
-  model.py              computer model + asserts for every sequence on the page
-  figures.py            draws the pictures into img/
-  img/                  icon.svg (64x64, for the menu), photo.jpg, and the generated *.svg pictures
+index.html                  redirects the site root to guides/
+guides/                     the puzzle guides website
+  index.html                main page: a menu, one icon + name per puzzle, linking to its page
+  assets/style.css          shared look for every page (light and dark)
+  <puzzle>/                 one folder per puzzle, e.g. star-square-1/
+    index.html              the solution page (linked from the main page)
+    README.md               notes for that puzzle: build, assumptions, open items
+    model.py                computer model + asserts for every sequence on the page
+    figures.py              draws the pictures into img/
+    img/                    icon.svg (64x64, for the menu), photo.jpg, and the generated *.svg pictures
 ```
-
 Plain HTML and CSS, no build step. GitHub Pages serves the `main` branch root (the `.nojekyll` file turns off Jekyll).
 
 ## Adding a new puzzle
 
-1. Make a folder named after the puzzle in lower case with dashes, e.g. `skewb/` or `mirror-cube/`.
+1. Make a folder in `guides/` named after the puzzle in lower case with dashes, e.g. `skewb/` or `mirror-cube/`.
 2. Add `<puzzle>/img/icon.svg`: a small, simple 64×64 drawing of the puzzle for the menu. Optional: `img/photo.jpg`, at most 800 px on the long side.
 3. Write `<puzzle>/model.py`: a model of the puzzle's pieces and moves, plus a `CHECKS` table of each sequence the page uses and what it must do. Running `python3 model.py` must pass.
-4. Write `<puzzle>/figures.py` to draw the pictures as SVG into `img/`, then run it. Copy `star-square-1/figures.py` as a starting point.
-5. Write `<puzzle>/index.html`, starting from `star-square-1/index.html`. Link back to `../`.
+4. Write `<puzzle>/figures.py` to draw the pictures as SVG into `img/`, then run it. Copy `guides/star-square-1/figures.py` as a starting point.
+5. Write `<puzzle>/index.html`, starting from `guides/star-square-1/index.html`. Link back to `../`.
 6. Write `<puzzle>/README.md` with the puzzle's build, the assumptions behind the model, and any open questions.
-7. Add an `<li>` for it to the menu in `index.html` (icon, name, one-line note, sorted by name) and a row to the table above.
+7. Add an `<li>` for it to the menu in `guides/index.html` (icon, name, one-line note, sorted by name) and a row to the table above.
 8. Commit, push to `main`, and check the live page.
 
 ## Starting a new Claude session here
@@ -47,7 +48,7 @@ Open a session on this repository and say which puzzle you're working on. `CLAUD
 To check that everything still holds:
 
 ```
-cd star-square-1 && python3 model.py && python3 figures.py
+cd guides/star-square-1 && python3 model.py && python3 figures.py
 ```
 
 ## Sources

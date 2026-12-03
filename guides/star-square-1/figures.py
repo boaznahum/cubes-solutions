@@ -44,8 +44,9 @@ class Fig:
 
     def wedge(self, cx, cy, R, a, cls, extra=""):
         p, q = pt(cx, cy, R, a - 30), pt(cx, cy, R, a + 30)
+        sw = "" if "stroke-width" in extra else ' stroke-width="1.25"'
         self.add(f'<path d="M{cx} {cy}L{p[0]:.1f} {p[1]:.1f}L{q[0]:.1f} {q[1]:.1f}Z" '
-                 f'class="{cls}" stroke-width="1.25" {extra}/>')
+                 f'class="{cls}"{sw} {extra}/>')
 
     def layer(self, cx, cy, R, hl1=(), hl2=(), dash1=(), dash2=(), off=0,
               labels=True, cut="edge", ext=8):

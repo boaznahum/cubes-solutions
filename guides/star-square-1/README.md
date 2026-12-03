@@ -1,6 +1,6 @@
 # Star Square-1
 
-Page: https://boaznahum.github.io/cubes-solutions/star-square-1/
+Page: https://boaznahum.github.io/cubes-solutions/guides/star-square-1/
 
 A Square-1 variant with a six-pointed star face: 6 pieces per layer and one slice through the centre. It's sold as a "Star" or "Hexagonal" Square-1.
 
