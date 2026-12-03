@@ -21,7 +21,7 @@
 
   <h2 id="puzzle">1. The puzzle</h2>
   <p>The Polaris Cube is sold by MoYu, and as the MeiLong Polaris. Some shops call it a 3x3, but it isn't one. It's built on a <strong>Skewb</strong>: each turn goes around a corner and moves half the puzzle.</p>
-  <p>On top of that, the corners turn on their own. Once they do, the puzzle loses its cube shape.</p>
+  <p>On top of that, the corners turn on their own. When they are half way, the puzzle loses its cube shape.</p>
   <figure>
     <img src="img/photo.jpg" alt="One solved yellow face of the Polaris Cube: a four-pointed star in the middle, a large piece in each corner and small triangles between them">
     <figcaption>One face, solved.</figcaption>
@@ -40,11 +40,14 @@
   </figure>
 
   <h2 id="known">3. What we know so far</h2>
+  <p>Found on the real puzzle:</p>
   <ul>
-    <li>The Skewb turns: 4 corner axes, 120° per turn. The computer model already has these.</li>
-    <li>Shop pages say each corner also turns 60° on its own. To start turning, you first turn every corner 60°, and the corners go back to cube shape only at the end.</li>
+    <li><strong>Pieces:</strong> 8 corners, 6 stars and 24 leaves. Each corner has 3 leaves around it.</li>
+    <li><strong>Turning position:</strong> the solved cube doesn't turn. Twist every corner half a click first. Twist them back half a click at the end.</li>
+    <li><strong>Turn:</strong> goes around a corner, one click = a third of a circle, 3 clicks = back. It moves 4 corners and 3 stars, and each star takes the 4 leaves in its gaps with it.</li>
+    <li><strong>Twist:</strong> in the turning position a corner also turns on its own, with its 3 leaves. 3 clicks = back.</li>
   </ul>
-  <p class="note">Not yet known: which pieces move when a corner turns 60°. Our guess is the corner piece and the 6 triangles around it, but this hasn't been checked on the puzzle. The steps will be added after that.</p>
+  <p class="note">The computer model (<a href="model.py">model.py</a>) now has all of this. The solution steps come next.</p>
 </main>
 </body>
 </html>

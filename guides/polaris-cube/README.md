@@ -9,7 +9,7 @@ A Skewb mod with 4-pointed star centres and corners that also turn on their own.
 | File | What it is |
 | --- | --- |
 | `index.html` | The page. So far: the puzzle, its pieces, what's known. No sequences yet |
-| `model.py` | The puzzle model. So far only the Skewb turns; `CHECKS` is empty because the page has no sequences |
+| `model.py` | The puzzle model in the turning position: turns (`URF`), twists (`urf`), corners, stars and leaves. `CHECKS` is empty because the page has no sequences yet |
 | `figures.py` | Draws `img/icon.svg` and `img/face.svg` (one solved face, labelled) |
 | `img/photo.jpg` | Boaz's puzzle, one solved face (yellow) |
 
@@ -31,13 +31,10 @@ A turn is named by the corner it turns around, e.g. `URF`. It turns that half of
 
 ## Assumptions (not yet checked on the puzzle)
 
-- The core is a Skewb: 4 axes through opposite corners, each turn moves 4 corners and 3 stars. From shop pages and reviews.
-- Each corner also turns 60° on its own, and you turn every corner 60° before Skewb turns are possible. From shop pages and reviews.
-- Guess: a 60° corner turn moves the corner piece and the 6 triangles around it (3 faces × 2). Six triangles in a ring would explain the 60° steps.
+- The half twist goes the same way on every corner. If one goes the other way, that's the same as one twist more on that corner, so the model still covers it.
+- `img/face.svg` was drawn before we understood the leaves; check it against the photo.
 
 ## Open items
 
-- Boaz's photo of one corner turned one click, from straight on: which pieces move with it.
-- Then add the corner turn and the triangles to `model.py`.
 - An AliExpress video (46 s) showed only a scramble and part of a solve, no moves we could read.
 - Write the steps.
