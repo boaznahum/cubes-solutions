@@ -3,8 +3,10 @@ which way each centre is turned (as on a picture cube, a supercube, or the
 3x3 Octahedron's tips).
 
 Notation: U D L R F B turn that face 90 deg clockwise, seen from outside;
-' = the other way, 2 = 180 deg. Slice moves are not modelled (the page
-says they move centres). Whole-cube turns change nothing, so they need no model.
+' = the other way, 2 = 180 deg. Slices: M = the layer between L and R,
+turned like L; E = the layer between U and D, turned like D. Slice moves
+carry centres to other faces. Whole-cube turns change nothing, so they need
+no model.
 
 Run:  python3 model.py        (prints each check; fails loudly if one is wrong)
 """
@@ -44,13 +46,21 @@ SOLVED = {p: (p, I) for p in CUBIES}   # position -> (home position, orientation
 SUFFIX = {"": 1, "2": 2, "'": 3}
 
 
+SLICES = {"M": (0, -1), "E": (1, -1)}   # (axis, the face it turns like)
+
+
 def move(st, name):
-    ax, s = FACES[name[0]]
+    if name[0] in SLICES:
+        ax, s = SLICES[name[0]]
+        layer = 0
+    else:
+        ax, s = FACES[name[0]]
+        layer = s
     m = quarter(ax, s)
     for _ in range(SUFFIX[name[1:]]):
         new = {}
         for p, (home, o) in st.items():
-            if p[ax] == s:
+            if p[ax] == layer:
                 new[app(m, p)] = (home, mul(m, o))
             else:
                 new[p] = (home, o)
@@ -123,8 +133,22 @@ TABLE = [
 ]
 SIDES = "DLRFB"
 
+TPERM = "R U R' U' R' F R2 U' R' U' R U R' F'"
+CASES = [
+    # (what the page says, sequence, expected centre turns, clockwise degrees)
+    ("Case 1 alternative: (R U R' U) x5 turns the U centre 180", " ".join(["R U R' U"] * 5), {"U": 180}),
+    ("Case 1 alternative: T-perm twice turns the U centre 180", TPERM + " " + TPERM, {"U": 180}),
+    ("Case 2: (M' U M E)(M' U' M E') turns F 90 clockwise and L 90 anticlockwise",
+     "M' U M E M' U' M E'", {"F": 90, "L": 270}),
+    ("Case 2 in V/H notation: V' H' V U V' H V U' turns L 90 clockwise and U 90 anticlockwise",
+     "M E M' U M E' M' U'", {"L": 90, "U": 270}),
+    ("Case 3: case 2, then the 180 fix with L on top, turns F and L both 90 clockwise",
+     "M' U M E M' U' M E' " + " ".join(["L U D L2 U' D'"] * 2), {"F": 90, "L": 90}),
+]
+
+
 CHECKS = [
-] + [(f"Step 2: {s}", s) for s in ("R2 D R D' R2", "R2 D R2 D' R2", "R2 D R' D' R2")] + [(f"Table: {n}", m) for n, m, _ in TABLE] + [
+] + [(f"Step 2: {s}", s) for s in ("R2 D R D' R2", "R2 D R2 D' R2", "R2 D R' D' R2")] + [(f"Table: {n}", m) for n, m, _ in TABLE] + [(t, s) for t, s, _ in CASES] + [
     ("Last centre: (U R L U2 R' L') x2 turns only the U centre, 180 deg", FIX),
 ]
 
@@ -165,6 +189,25 @@ def check_fix():
     print("ok  " + CHECKS[-1][0])
 
 
+def centre_turns(seq):
+    """Pieces must all be home and unturned except centres; return {face: turn}."""
+    st = run(seq)
+    for p, (home, o) in st.items():
+        assert p == home, (seq, home)
+        if kind(p) != "centre":
+            assert o == I, (seq, home)
+    return {f: centre_turn(st, f) for f in FACES if centre_turn(st, f)}
+
+
+def check_cases():
+    for text, seq, want in CASES:
+        got = centre_turns(seq)
+        assert got == want, (text, got)
+        print("ok  " + text)
+    # V = M' (the slice turned like R, looking through the right face), H = E' (turned like U).
+    assert run("M'") == run("M M M") and run("E'") == run("E E E")
+
+
 def check_last_centre_rule():
     # With every piece solved and five centres right, U is only 0 or 180 deg off.
     rnd = random.Random(2)
@@ -188,5 +231,6 @@ if __name__ == "__main__":
     check_side_fix()
     check_table()
     check_fix()
+    check_cases()
     check_last_centre_rule()
     print("all checks passed")

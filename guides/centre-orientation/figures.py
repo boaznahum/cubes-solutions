@@ -5,7 +5,10 @@ Each SVG carries its own light/dark colours, so it works as a plain <img>.
 Stickers carry arrows, like an arrows cube: when solved, every arrow on a face
 points the same way.
 """
+import math
 import os
+
+import model
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "img")
@@ -127,6 +130,87 @@ def fig_last():
     f.save("last.svg")
 
 
+# ---- nets of the U, L, F, R faces, drawn from model.py states -----------------
+HOME = {"U": (0, 1, 0), "F": (0, 0, 1), "L": (-1, 0, 0), "R": (1, 0, 0)}
+# Centre colours by home face: U white, F green, L orange, R red, B blue, D yellow.
+STICK = {(0, 1, 0): "W", (0, 0, 1): "G", (-1, 0, 0): "O", (1, 0, 0): "R", (0, 0, -1): "B", (0, -1, 0): "Y"}
+REF = {(0, 1, 0): (0, 0, -1), (0, 0, 1): (0, 1, 0), (-1, 0, 0): (0, 1, 0),
+       (1, 0, 0): (0, 1, 0), (0, 0, -1): (0, 1, 0), (0, -1, 0): (0, 0, 1)}  # solved arrow, 3D
+PAPER = {"U": ((1, 0, 0), (0, 0, -1)), "F": ((1, 0, 0), (0, 1, 0)),   # (right, up) on paper
+         "L": ((0, 0, 1), (0, 1, 0)), "R": ((0, 0, -1), (0, 1, 0))}
+COL["W"] = "#f4f4f0"
+COL["Y"] = "#e3ec1c"
+
+
+def net(f, st, x, y, c=22, hot=()):
+    """U above F, L left, R right. Only centres are coloured; hot faces get a ring."""
+    pos = {"U": (1, 0), "L": (0, 1), "F": (1, 1), "R": (2, 1)}
+    for face, (gx, gy) in pos.items():
+        fx, fy = x + gx * (3 * c + 6), y + gy * (3 * c + 6)
+        home, o = st[HOME[face]]
+        for r in range(3):
+            for k in range(3):
+                centre = (r, k) == (1, 1)
+                if centre:
+                    colour = COL[STICK[home]]
+                    fill = f'fill="{colour}" class="ln"'
+                else:
+                    fill = 'class="grey ln"'
+                f.p.append(f'<rect x="{fx+k*c}" y="{fy+r*c}" width="{c-2}" height="{c-2}" rx="3" {fill} stroke-width="1.5"/>')
+        v = model.app(o, REF[home])
+        rt, up = PAPER[face]
+        deg = math.degrees(math.atan2(sum(a*b for a, b in zip(v, rt)), sum(a*b for a, b in zip(v, up))))
+        f.mark(fx + c + c/2 - 1, fy + c + c/2 - 1, round(deg), 8)
+        if face in hot:
+            f.p.append(f'<rect x="{fx-4}" y="{fy-4}" width="{3*c+6}" height="{3*c+6}" rx="6" fill="none" '
+                       'class="arrow" stroke-width="3"/>')
+        f.p.append(f'<text x="{fx+1.5*c}" y="{fy+3*c+14}" font-size="11" class="ink" text-anchor="middle">{face}</text>')
+
+
+def inverse(seq):
+    inv = {"": "'", "'": "", "2": "2"}
+    return " ".join(m[0] + inv[m[1:]] for m in reversed(seq.split()))
+
+
+CASE2 = "M' U M E M' U' M E'"
+CASE3 = CASE2 + " " + " ".join(["L U D L2 U' D'"] * 2)
+
+
+def fig_cases():
+    f = Fig(900, 250, "The three cases, as you see them: one centre 180 degrees off; two centres 90 degrees off "
+                      "in opposite directions; two centres 90 degrees off in the same direction")
+    cases = [("Case 1", "one centre 180° off", model.FIX, ("U",)),
+             ("Case 2", "two centres 90°, opposite ways", CASE2, ("F", "L")),
+             ("Case 3", "two centres 90°, same way", CASE3, ("F", "L"))]
+    for i, (title, sub, seq, hot) in enumerate(cases):
+        x = 30 + 300 * i
+        f.text(x + 120, 36, title, 18, True)
+        f.text(x + 120, 58, sub, 14)
+        net(f, model.run(inverse(seq)), x, 80, hot=hot)
+    f.save("cases.svg")
+
+
+def fig_case2():
+    """Case 2 move by move, from the state it fixes to solved."""
+    notes = ["start: F and L off", "M': F centre to the top", "U: turn it", "M: back to the front",
+             "E: L centre to the front", "M': it goes to the top", "U': turn it back", "M: back down",
+             "E': middle layer home"]
+    moves = CASE2.split()
+    f = Fig(900, 760, "Case 2 move by move: (M' U M E)(M' U' M E'). Each centre is lifted to the top, "
+                      "turned there, and brought back")
+    st = model.run(inverse(CASE2))
+    for i in range(9):
+        if i:
+            st = model.move(st, moves[i - 1])
+        x, y = 10 + 300 * (i % 3), 60 + 240 * (i // 3)
+        f.text(x + 140, y - 18, notes[i], 15, True)
+        moved = moves[i - 1] if i else ""
+        hot = {"U": ("U",), "U'": ("U",), "E": ("F", "L", "R"), "E'": ("F", "L", "R"),
+               "M": ("U", "F"), "M'": ("U", "F")}.get(moved, ())
+        net(f, st, x + 20, y, hot=hot)
+    f.save("case2.svg")
+
+
 def fig_icon():
     f = Fig(64, 64, "Centre orientation")
     f.p.append('<rect x="2" y="2" width="60" height="60" rx="10" fill="#1f1f1c"/>')
@@ -146,4 +230,6 @@ if __name__ == "__main__":
     fig_top()
     fig_fix_side()
     fig_last()
+    fig_cases()
+    fig_case2()
     fig_icon()

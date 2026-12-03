@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 250" role="img" aria-label="The three cases, as you see them: one centre 180 degrees off; two centres 90 degrees off in opposite directions; two centres 90 degrees off in the same direction"><style>
+.ln{stroke:#1f1f1c}.ink{fill:#1f1f1c}.grey{fill:#cfcdc6}.arrow{stroke:#1f62c8;fill:none}.head{fill:#1f62c8}
+text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+@media (prefers-color-scheme: dark){
+.ln{stroke:#ecebe6}.ink{fill:#ecebe6}.grey{fill:#55544f}.arrow{stroke:#8fb6f0}.head{fill:#8fb6f0}}
+</style><text x="150" y="36" font-size="18" font-weight="600" class="ink" text-anchor="middle">Case 1</text>
+<text x="150" y="58" font-size="14" class="ink" text-anchor="middle">one centre 180° off</text>
+<rect x="102" y="80" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="124" y="80" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="146" y="80" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="102" y="102" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="124" y="102" width="20" height="20" rx="3" fill="#f4f4f0" class="ln" stroke-width="1.5"/>
+<rect x="146" y="102" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="102" y="124" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="124" y="124" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="146" y="124" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<g transform="translate(134.0,112.0) rotate(180)"><path d="M0,-8 L5.6,-0.8 L2.0,-0.8 L2.0,8 L-2.0,8 L-2.0,-0.8 L-5.6,-0.8 Z" fill="#1f1f1c"/></g>
+<rect x="98" y="76" width="72" height="72" rx="6" fill="none" class="arrow" stroke-width="3"/>
+<text x="135.0" y="160" font-size="11" class="ink" text-anchor="middle">U</text>
+<rect x="30" y="152" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="52" y="152" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="74" y="152" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="30" y="174" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="52" y="174" width="20" height="20" rx="3" fill="#f08236" class="ln" stroke-width="1.5"/>
+<rect x="74" y="174" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="30" y="196" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="52" y="196" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="74" y="196" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<g transform="translate(62.0,184.0) rotate(0)"><path d="M0,-8 L5.6,-0.8 L2.0,-0.8 L2.0,8 L-2.0,8 L-2.0,-0.8 L-5.6,-0.8 Z" fill="#1f1f1c"/></g>
+<text x="63.0" y="232" font-size="11" class="ink" text-anchor="middle">L</text>
+<rect x="102" y="152" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="124" y="152" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="146" y="152" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="102" y="174" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="124" y="174" width="20" height="20" rx="3" fill="#2fa35f" class="ln" stroke-width="1.5"/>
+<rect x="146" y="174" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="102" y="196" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="124" y="196" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="146" y="196" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<g transform="translate(134.0,184.0) rotate(0)"><path d="M0,-8 L5.6,-0.8 L2.0,-0.8 L2.0,8 L-2.0,8 L-2.0,-0.8 L-5.6,-0.8 Z" fill="#1f1f1c"/></g>
+<text x="135.0" y="232" font-size="11" class="ink" text-anchor="middle">F</text>
+<rect x="174" y="152" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="196" y="152" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="218" y="152" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="174" y="174" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="196" y="174" width="20" height="20" rx="3" fill="#d8312c" class="ln" stroke-width="1.5"/>
+<rect x="218" y="174" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="174" y="196" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="196" y="196" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="218" y="196" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<g transform="translate(206.0,184.0) rotate(0)"><path d="M0,-8 L5.6,-0.8 L2.0,-0.8 L2.0,8 L-2.0,8 L-2.0,-0.8 L-5.6,-0.8 Z" fill="#1f1f1c"/></g>
+<text x="207.0" y="232" font-size="11" class="ink" text-anchor="middle">R</text>
+<text x="450" y="36" font-size="18" font-weight="600" class="ink" text-anchor="middle">Case 2</text>
+<text x="450" y="58" font-size="14" class="ink" text-anchor="middle">two centres 90°, opposite ways</text>
+<rect x="402" y="80" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="424" y="80" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="446" y="80" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="402" y="102" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="424" y="102" width="20" height="20" rx="3" fill="#f4f4f0" class="ln" stroke-width="1.5"/>
+<rect x="446" y="102" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="402" y="124" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="424" y="124" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="446" y="124" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<g transform="translate(434.0,112.0) rotate(0)"><path d="M0,-8 L5.6,-0.8 L2.0,-0.8 L2.0,8 L-2.0,8 L-2.0,-0.8 L-5.6,-0.8 Z" fill="#1f1f1c"/></g>
+<text x="435.0" y="160" font-size="11" class="ink" text-anchor="middle">U</text>
+<rect x="330" y="152" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="352" y="152" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="374" y="152" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="330" y="174" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="352" y="174" width="20" height="20" rx="3" fill="#f08236" class="ln" stroke-width="1.5"/>
+<rect x="374" y="174" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="330" y="196" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="352" y="196" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="374" y="196" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<g transform="translate(362.0,184.0) rotate(90)"><path d="M0,-8 L5.6,-0.8 L2.0,-0.8 L2.0,8 L-2.0,8 L-2.0,-0.8 L-5.6,-0.8 Z" fill="#1f1f1c"/></g>
+<rect x="326" y="148" width="72" height="72" rx="6" fill="none" class="arrow" stroke-width="3"/>
+<text x="363.0" y="232" font-size="11" class="ink" text-anchor="middle">L</text>
+<rect x="402" y="152" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="424" y="152" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="446" y="152" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="402" y="174" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="424" y="174" width="20" height="20" rx="3" fill="#2fa35f" class="ln" stroke-width="1.5"/>
+<rect x="446" y="174" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="402" y="196" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="424" y="196" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="446" y="196" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<g transform="translate(434.0,184.0) rotate(-90)"><path d="M0,-8 L5.6,-0.8 L2.0,-0.8 L2.0,8 L-2.0,8 L-2.0,-0.8 L-5.6,-0.8 Z" fill="#1f1f1c"/></g>
+<rect x="398" y="148" width="72" height="72" rx="6" fill="none" class="arrow" stroke-width="3"/>
+<text x="435.0" y="232" font-size="11" class="ink" text-anchor="middle">F</text>
+<rect x="474" y="152" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="496" y="152" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="518" y="152" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="474" y="174" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="496" y="174" width="20" height="20" rx="3" fill="#d8312c" class="ln" stroke-width="1.5"/>
+<rect x="518" y="174" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="474" y="196" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="496" y="196" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="518" y="196" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<g transform="translate(506.0,184.0) rotate(0)"><path d="M0,-8 L5.6,-0.8 L2.0,-0.8 L2.0,8 L-2.0,8 L-2.0,-0.8 L-5.6,-0.8 Z" fill="#1f1f1c"/></g>
+<text x="507.0" y="232" font-size="11" class="ink" text-anchor="middle">R</text>
+<text x="750" y="36" font-size="18" font-weight="600" class="ink" text-anchor="middle">Case 3</text>
+<text x="750" y="58" font-size="14" class="ink" text-anchor="middle">two centres 90°, same way</text>
+<rect x="702" y="80" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="724" y="80" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="746" y="80" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="702" y="102" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="724" y="102" width="20" height="20" rx="3" fill="#f4f4f0" class="ln" stroke-width="1.5"/>
+<rect x="746" y="102" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="702" y="124" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="724" y="124" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="746" y="124" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<g transform="translate(734.0,112.0) rotate(0)"><path d="M0,-8 L5.6,-0.8 L2.0,-0.8 L2.0,8 L-2.0,8 L-2.0,-0.8 L-5.6,-0.8 Z" fill="#1f1f1c"/></g>
+<text x="735.0" y="160" font-size="11" class="ink" text-anchor="middle">U</text>
+<rect x="630" y="152" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="652" y="152" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="674" y="152" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="630" y="174" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="652" y="174" width="20" height="20" rx="3" fill="#f08236" class="ln" stroke-width="1.5"/>
+<rect x="674" y="174" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="630" y="196" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="652" y="196" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="674" y="196" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<g transform="translate(662.0,184.0) rotate(-90)"><path d="M0,-8 L5.6,-0.8 L2.0,-0.8 L2.0,8 L-2.0,8 L-2.0,-0.8 L-5.6,-0.8 Z" fill="#1f1f1c"/></g>
+<rect x="626" y="148" width="72" height="72" rx="6" fill="none" class="arrow" stroke-width="3"/>
+<text x="663.0" y="232" font-size="11" class="ink" text-anchor="middle">L</text>
+<rect x="702" y="152" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="724" y="152" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="746" y="152" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="702" y="174" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="724" y="174" width="20" height="20" rx="3" fill="#2fa35f" class="ln" stroke-width="1.5"/>
+<rect x="746" y="174" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="702" y="196" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="724" y="196" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="746" y="196" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<g transform="translate(734.0,184.0) rotate(-90)"><path d="M0,-8 L5.6,-0.8 L2.0,-0.8 L2.0,8 L-2.0,8 L-2.0,-0.8 L-5.6,-0.8 Z" fill="#1f1f1c"/></g>
+<rect x="698" y="148" width="72" height="72" rx="6" fill="none" class="arrow" stroke-width="3"/>
+<text x="735.0" y="232" font-size="11" class="ink" text-anchor="middle">F</text>
+<rect x="774" y="152" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="796" y="152" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="818" y="152" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="774" y="174" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="796" y="174" width="20" height="20" rx="3" fill="#d8312c" class="ln" stroke-width="1.5"/>
+<rect x="818" y="174" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="774" y="196" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="796" y="196" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="818" y="196" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<g transform="translate(806.0,184.0) rotate(0)"><path d="M0,-8 L5.6,-0.8 L2.0,-0.8 L2.0,8 L-2.0,8 L-2.0,-0.8 L-5.6,-0.8 Z" fill="#1f1f1c"/></g>
+<text x="807.0" y="232" font-size="11" class="ink" text-anchor="middle">R</text></svg>
