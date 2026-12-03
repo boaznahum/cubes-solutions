@@ -10,6 +10,7 @@ Everything for the website lives in `guides/`, so other things can sit next to i
 | Puzzle | Folder | Page |
 | --- | --- | --- |
 | 3x3 Octahedron | [`guides/3x3-octahedron/`](guides/3x3-octahedron/) | [page](https://boaznahum.github.io/cubes-solutions/guides/3x3-octahedron/) |
+| Polaris Cube | [`guides/polaris-cube/`](guides/polaris-cube/) | [page](https://boaznahum.github.io/cubes-solutions/guides/polaris-cube/) (in progress) |
 | Star Square-1 | [`guides/star-square-1/`](guides/star-square-1/) | [solution](https://boaznahum.github.io/cubes-solutions/guides/star-square-1/) |
 
 ## Techniques

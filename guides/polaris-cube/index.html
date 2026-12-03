@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Polaris Cube Solution</title>
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<main>
+  <div class="crumb"><a href="../">← All puzzles</a></div>
+  <h1>Polaris Cube: How to Solve It</h1>
+  <p class="lead">This page is being written. So far it describes the puzzle. The solution steps come once every move has been checked on a computer model (<a href="model.py">model.py</a>).</p>
+
+  <ol class="toc">
+    <li><a href="#puzzle">The puzzle</a></li>
+    <li><a href="#check">Check your puzzle</a></li>
+    <li><a href="#known">What we know so far</a></li>
+  </ol>
+
+  <h2 id="puzzle">1. The puzzle</h2>
+  <p>The Polaris Cube is sold by MoYu, and as the MeiLong Polaris. Some shops call it a 3x3, but it isn't one. It's built on a <strong>Skewb</strong>: each turn goes around a corner and moves half the puzzle.</p>
+  <p>On top of that, the corners turn on their own. Once they do, the puzzle loses its cube shape.</p>
+  <figure>
+    <img src="img/photo.jpg" alt="One solved yellow face of the Polaris Cube: a four-pointed star in the middle, a large piece in each corner and small triangles between them">
+    <figcaption>One face, solved.</figcaption>
+  </figure>
+
+  <h2 id="check">2. Check your puzzle</h2>
+  <p>Look at one face while the puzzle is a cube. It should have 13 pieces:</p>
+  <ul>
+    <li><strong>1 star</strong> in the middle, with 4 points.</li>
+    <li><strong>4 corner pieces</strong>, one in each corner.</li>
+    <li><strong>8 triangles</strong>, two next to each corner piece, between the arms of the star.</li>
+  </ul>
+  <figure>
+    <img src="img/face.svg" alt="Drawing of one solved face: the star centre, four corner pieces and eight triangles, labelled">
+    <figcaption>The pieces on one face. The two triangles at each corner are not mirror images, so the cuts look like a pinwheel.</figcaption>
+  </figure>
+
+  <h2 id="known">3. What we know so far</h2>
+  <ul>
+    <li>The Skewb turns: 4 corner axes, 120° per turn. The computer model already has these.</li>
+    <li>Shop pages say each corner also turns 60° on its own. To start turning, you first turn every corner 60°, and the corners go back to cube shape only at the end.</li>
+  </ul>
+  <p class="note">Not yet known: which pieces move when a corner turns 60°. Our guess is the corner piece and the 6 triangles around it, but this hasn't been checked on the puzzle. The steps will be added after that.</p>
+</main>
+</body>
+</html>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Polaris Cube">
+<style>
+.ink{fill:#161614}.cut{stroke:#161614}.lab{stroke:#161614;fill:none}
+.star{fill:#f2c230}.corner{fill:#f6d75c}.tri{fill:#f9e48f}
+text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+@media (prefers-color-scheme: dark){.ink{fill:#f2f1ec}.cut{stroke:#f2f1ec}.lab{stroke:#f2f1ec}}
+</style>
+<polygon class="star cut" points="36.5,4.0 39.3,24.7 60.0,36.5 39.3,39.3 27.5,60.0 24.7,39.3 4.0,27.5 24.7,24.7" stroke-width="2.2" stroke-linejoin="round"/>
+<polygon class="corner cut" points="46.6,4.0 60.0,4.0 60.0,24.2 39.3,24.7" stroke-width="2.2" stroke-linejoin="round"/>
+<polygon class="tri cut" points="36.5,4.0 46.6,4.0 39.3,24.7" stroke-width="2.2" stroke-linejoin="round"/>
+<polygon class="tri cut" points="60.0,24.2 60.0,36.5 39.3,24.7" stroke-width="2.2" stroke-linejoin="round"/>
+<polygon class="corner cut" points="60.0,46.6 60.0,60.0 39.8,60.0 39.3,39.3" stroke-width="2.2" stroke-linejoin="round"/>
+<polygon class="tri cut" points="60.0,36.5 60.0,46.6 39.3,39.3" stroke-width="2.2" stroke-linejoin="round"/>
+<polygon class="tri cut" points="39.8,60.0 27.5,60.0 39.3,39.3" stroke-width="2.2" stroke-linejoin="round"/>
+<polygon class="corner cut" points="17.4,60.0 4.0,60.0 4.0,39.8 24.7,39.3" stroke-width="2.2" stroke-linejoin="round"/>
+<polygon class="tri cut" points="27.5,60.0 17.4,60.0 24.7,39.3" stroke-width="2.2" stroke-linejoin="round"/>
+<polygon class="tri cut" points="4.0,39.8 4.0,27.5 24.7,39.3" stroke-width="2.2" stroke-linejoin="round"/>
+<polygon class="corner cut" points="4.0,17.4 4.0,4.0 24.2,4.0 24.7,24.7" stroke-width="2.2" stroke-linejoin="round"/>
+<polygon class="tri cut" points="4.0,27.5 4.0,17.4 24.7,24.7" stroke-width="2.2" stroke-linejoin="round"/>
+<polygon class="tri cut" points="24.2,4.0 36.5,4.0 24.7,24.7" stroke-width="2.2" stroke-linejoin="round"/>
+</svg>

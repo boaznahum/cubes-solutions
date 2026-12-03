@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 360" role="img" aria-label="One solved face: a four-pointed star in the middle, a large piece in each corner, and two small triangles beside each corner piece">
+<style>
+.ink{fill:#161614}.cut{stroke:#161614}.lab{stroke:#161614;fill:none}
+.star{fill:#f2c230}.corner{fill:#f6d75c}.tri{fill:#f9e48f}
+text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+@media (prefers-color-scheme: dark){.ink{fill:#f2f1ec}.cut{stroke:#f2f1ec}.lab{stroke:#f2f1ec}}
+</style>
+<polygon class="star cut" points="204.0,40.0 219.0,151.0 330.0,214.0 219.0,229.0 156.0,340.0 141.0,229.0 30.0,166.0 141.0,151.0" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon class="corner cut" points="258.0,40.0 330.0,40.0 330.0,148.0 219.0,151.0" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon class="tri cut" points="204.0,40.0 258.0,40.0 219.0,151.0" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon class="tri cut" points="330.0,148.0 330.0,214.0 219.0,151.0" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon class="corner cut" points="330.0,268.0 330.0,340.0 222.0,340.0 219.0,229.0" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon class="tri cut" points="330.0,214.0 330.0,268.0 219.0,229.0" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon class="tri cut" points="222.0,340.0 156.0,340.0 219.0,229.0" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon class="corner cut" points="102.0,340.0 30.0,340.0 30.0,232.0 141.0,229.0" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon class="tri cut" points="156.0,340.0 102.0,340.0 141.0,229.0" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon class="tri cut" points="30.0,232.0 30.0,166.0 141.0,229.0" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon class="corner cut" points="30.0,112.0 30.0,40.0 138.0,40.0 141.0,151.0" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon class="tri cut" points="30.0,166.0 30.0,112.0 141.0,151.0" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon class="tri cut" points="138.0,40.0 204.0,40.0 141.0,151.0" stroke-width="2.5" stroke-linejoin="round"/>
+<line class="lab" x1="180" y1="190" x2="380" y2="120" stroke-width="1.5"/>
+<text class="ink" x="386" y="125" font-size="15">star centre (1)</text>
+<line class="lab" x1="315" y1="55" x2="380" y2="50" stroke-width="1.5"/>
+<text class="ink" x="386" y="55" font-size="15">corner piece (4)</text>
+<line class="lab" x1="294" y1="175" x2="380" y2="190" stroke-width="1.5"/>
+<text class="ink" x="386" y="195" font-size="15">triangle (8)</text>
+<text class="ink" x="30" y="25" font-size="17" font-weight="600">One face, solved</text>
+</svg>

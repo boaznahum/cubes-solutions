@@ -1,0 +1,35 @@
+# Polaris Cube
+
+Page: https://boaznahum.github.io/cubes-solutions/guides/polaris-cube/
+
+A Skewb mod with 4-pointed star centres and corners that also turn on their own. Sold as the MoYu Polaris Cube or MeiLong Polaris (Boaz's came from AliExpress as "MY Polaris"). Some listings call it a 3x3; it isn't one.
+
+## Files
+
+| File | What it is |
+| --- | --- |
+| `index.html` | The page. So far: the puzzle, its pieces, what's known. No sequences yet |
+| `model.py` | The puzzle model. So far only the Skewb turns; `CHECKS` is empty because the page has no sequences |
+| `figures.py` | Draws `img/icon.svg` and `img/face.svg` (one solved face, labelled) |
+| `img/photo.jpg` | Boaz's puzzle, one solved face (yellow) |
+
+## Pieces (from Boaz's photo of one solved face)
+
+Per face: 1 star centre, 4 corner pieces, 8 triangles (two next to each corner, not mirror images: a pinwheel).
+
+## Model notation
+
+A turn is named by the corner it turns around, e.g. `URF`. It turns that half of the puzzle (the corner, its 3 neighbours, 3 centres) 120° clockwise, seen from outside that corner. `'` turns it back. This is the model's own naming; the page doesn't use it yet.
+
+## Assumptions (not yet checked on the puzzle)
+
+- The core is a Skewb: 4 axes through opposite corners, 120° turns. From shop pages and reviews.
+- Each corner also turns 60° on its own, and you turn every corner 60° before Skewb turns are possible. From shop pages and reviews.
+- Guess: a 60° corner turn moves the corner piece and the 6 triangles around it (3 faces × 2). Six triangles in a ring would explain the 60° steps.
+
+## Open items
+
+- Boaz's photo of one corner turned one click, from straight on: which pieces move with it.
+- Then add the corner turn and the triangles to `model.py`.
+- An AliExpress video (46 s) showed only a scramble and part of a solve, no moves we could read.
+- Write the steps.
