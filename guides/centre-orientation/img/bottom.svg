@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" role="img" aria-label="Left: cross built around the bottom centre, all arrows point right. After D', all arrows point at the red side and the edges match the sides"><style>
+.ln{stroke:#1f1f1c}.ink{fill:#1f1f1c}.grey{fill:#cfcdc6}.arrow{stroke:#1f62c8;fill:none}.head{fill:#1f62c8}
+text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+@media (prefers-color-scheme: dark){
+.ln{stroke:#ecebe6}.ink{fill:#ecebe6}.grey{fill:#55544f}.arrow{stroke:#8fb6f0}.head{fill:#8fb6f0}}
+</style><text x="190" y="80" font-size="18" font-weight="600" class="ink" text-anchor="middle">a) cross built</text>
+<text x="190" y="102" font-size="15" class="ink" text-anchor="middle">arrows point at the red edge</text>
+<rect x="110" y="175" width="50" height="50" rx="6" class="grey ln" stroke-width="2"/>
+<rect x="164" y="175" width="50" height="50" rx="6" fill="#f4f4f0" class="ln" stroke-width="2"/>
+<g transform="translate(189,200) rotate(90)"><path d="M0,-14 L9.8,-1.4 L3.5,-1.4 L3.5,14 L-3.5,14 L-3.5,-1.4 L-9.8,-1.4 Z" fill="#1f1f1c"/></g>
+<rect x="218" y="175" width="50" height="50" rx="6" class="grey ln" stroke-width="2"/>
+<rect x="110" y="229" width="50" height="50" rx="6" fill="#f4f4f0" class="ln" stroke-width="2"/>
+<g transform="translate(135,254) rotate(90)"><path d="M0,-14 L9.8,-1.4 L3.5,-1.4 L3.5,14 L-3.5,14 L-3.5,-1.4 L-9.8,-1.4 Z" fill="#1f1f1c"/></g>
+<rect x="164" y="229" width="50" height="50" rx="6" fill="#f4f4f0" class="ln" stroke-width="2"/>
+<g transform="translate(189,254) rotate(90)"><path d="M0,-22 L15.4,-2.2 L5.5,-2.2 L5.5,22 L-5.5,22 L-5.5,-2.2 L-15.4,-2.2 Z" fill="#1f1f1c"/></g>
+<rect x="218" y="229" width="50" height="50" rx="6" fill="#f4f4f0" class="ln" stroke-width="2"/>
+<g transform="translate(243,254) rotate(90)"><path d="M0,-14 L9.8,-1.4 L3.5,-1.4 L3.5,14 L-3.5,14 L-3.5,-1.4 L-9.8,-1.4 Z" fill="#1f1f1c"/></g>
+<rect x="110" y="283" width="50" height="50" rx="6" class="grey ln" stroke-width="2"/>
+<rect x="164" y="283" width="50" height="50" rx="6" fill="#f4f4f0" class="ln" stroke-width="2"/>
+<g transform="translate(189,308) rotate(90)"><path d="M0,-14 L9.8,-1.4 L3.5,-1.4 L3.5,14 L-3.5,14 L-3.5,-1.4 L-9.8,-1.4 Z" fill="#1f1f1c"/></g>
+<rect x="218" y="283" width="50" height="50" rx="6" class="grey ln" stroke-width="2"/>
+<rect x="164" y="161" width="50" height="10" fill="#2fa35f" class="ln" stroke-width="1.5"/>
+<rect x="272" y="229" width="10" height="50" fill="#d8312c" class="ln" stroke-width="1.5"/>
+<rect x="164" y="337" width="50" height="10" fill="#2f7fd0" class="ln" stroke-width="1.5"/>
+<rect x="96" y="229" width="10" height="50" fill="#f08236" class="ln" stroke-width="1.5"/>
+<rect x="164" y="125" width="50" height="28" rx="4" fill="#d8312c" class="ln" stroke-width="2" stroke-dasharray="4 3"/>
+<rect x="294" y="229" width="28" height="50" rx="4" fill="#2f7fd0" class="ln" stroke-width="2" stroke-dasharray="4 3"/>
+<rect x="164" y="359" width="50" height="28" rx="4" fill="#f08236" class="ln" stroke-width="2" stroke-dasharray="4 3"/>
+<rect x="60" y="229" width="28" height="50" rx="4" fill="#2fa35f" class="ln" stroke-width="2" stroke-dasharray="4 3"/>
+<text x="640" y="80" font-size="18" font-weight="600" class="ink" text-anchor="middle">b) after D'</text>
+<text x="640" y="102" font-size="15" class="ink" text-anchor="middle">edges match the sides</text>
+<rect x="560" y="175" width="50" height="50" rx="6" class="grey ln" stroke-width="2"/>
+<rect x="614" y="175" width="50" height="50" rx="6" fill="#f4f4f0" class="ln" stroke-width="2"/>
+<g transform="translate(639,200) rotate(0)"><path d="M0,-14 L9.8,-1.4 L3.5,-1.4 L3.5,14 L-3.5,14 L-3.5,-1.4 L-9.8,-1.4 Z" fill="#1f1f1c"/></g>
+<rect x="668" y="175" width="50" height="50" rx="6" class="grey ln" stroke-width="2"/>
+<rect x="560" y="229" width="50" height="50" rx="6" fill="#f4f4f0" class="ln" stroke-width="2"/>
+<g transform="translate(585,254) rotate(0)"><path d="M0,-14 L9.8,-1.4 L3.5,-1.4 L3.5,14 L-3.5,14 L-3.5,-1.4 L-9.8,-1.4 Z" fill="#1f1f1c"/></g>
+<rect x="614" y="229" width="50" height="50" rx="6" fill="#f4f4f0" class="ln" stroke-width="2"/>
+<g transform="translate(639,254) rotate(0)"><path d="M0,-22 L15.4,-2.2 L5.5,-2.2 L5.5,22 L-5.5,22 L-5.5,-2.2 L-15.4,-2.2 Z" fill="#1f1f1c"/></g>
+<rect x="668" y="229" width="50" height="50" rx="6" fill="#f4f4f0" class="ln" stroke-width="2"/>
+<g transform="translate(693,254) rotate(0)"><path d="M0,-14 L9.8,-1.4 L3.5,-1.4 L3.5,14 L-3.5,14 L-3.5,-1.4 L-9.8,-1.4 Z" fill="#1f1f1c"/></g>
+<rect x="560" y="283" width="50" height="50" rx="6" class="grey ln" stroke-width="2"/>
+<rect x="614" y="283" width="50" height="50" rx="6" fill="#f4f4f0" class="ln" stroke-width="2"/>
+<g transform="translate(639,308) rotate(0)"><path d="M0,-14 L9.8,-1.4 L3.5,-1.4 L3.5,14 L-3.5,14 L-3.5,-1.4 L-9.8,-1.4 Z" fill="#1f1f1c"/></g>
+<rect x="668" y="283" width="50" height="50" rx="6" class="grey ln" stroke-width="2"/>
+<rect x="614" y="161" width="50" height="10" fill="#d8312c" class="ln" stroke-width="1.5"/>
+<rect x="722" y="229" width="10" height="50" fill="#2f7fd0" class="ln" stroke-width="1.5"/>
+<rect x="614" y="337" width="50" height="10" fill="#f08236" class="ln" stroke-width="1.5"/>
+<rect x="546" y="229" width="10" height="50" fill="#2fa35f" class="ln" stroke-width="1.5"/>
+<rect x="614" y="125" width="50" height="28" rx="4" fill="#d8312c" class="ln" stroke-width="2" stroke-dasharray="4 3"/>
+<rect x="744" y="229" width="28" height="50" rx="4" fill="#2f7fd0" class="ln" stroke-width="2" stroke-dasharray="4 3"/>
+<rect x="614" y="359" width="50" height="28" rx="4" fill="#f08236" class="ln" stroke-width="2" stroke-dasharray="4 3"/>
+<rect x="510" y="229" width="28" height="50" rx="4" fill="#2fa35f" class="ln" stroke-width="2" stroke-dasharray="4 3"/>
+<path d="M370,255 L458,255" class="arrow" stroke-width="5"/><path d="M470,255 L454,245 L454,265 Z" class="head"/>
+<text x="420.0" y="239" font-size="22" font-weight="600" class="ink" text-anchor="middle">D'</text>
+<text x="450" y="405" font-size="14" class="ink" text-anchor="middle">Bottom face seen from below. Dashed: the side centres, which don't move.</text></svg>

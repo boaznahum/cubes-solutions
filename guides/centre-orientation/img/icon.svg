@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Centre orientation">
+<rect x="2" y="2" width="60" height="60" rx="10" fill="#1f1f1c"/>
+<rect x="7.0" y="7.0" width="15" height="15" rx="3" fill="#d8312c"/>
+<rect x="24.5" y="7.0" width="15" height="15" rx="3" fill="#d8312c"/>
+<rect x="42.0" y="7.0" width="15" height="15" rx="3" fill="#d8312c"/>
+<rect x="7.0" y="24.5" width="15" height="15" rx="3" fill="#d8312c"/>
+<rect x="24.5" y="24.5" width="15" height="15" rx="3" fill="#d8312c"/>
+<rect x="42.0" y="24.5" width="15" height="15" rx="3" fill="#d8312c"/>
+<rect x="7.0" y="42.0" width="15" height="15" rx="3" fill="#d8312c"/>
+<rect x="24.5" y="42.0" width="15" height="15" rx="3" fill="#d8312c"/>
+<rect x="42.0" y="42.0" width="15" height="15" rx="3" fill="#d8312c"/>
+<g transform="translate(32,32)"><path d="M0,-6.5 L5,-0.5 L1.8,-0.5 L1.8,6.5 L-1.8,6.5 L-1.8,-0.5 L-5,-0.5 Z" fill="#ffffff"/></g>
+</svg>

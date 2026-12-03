@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Centre Orientation</title>
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<main>
+  <div class="crumb"><a href="../">← All puzzles</a></div>
+  <h1>Centre Orientation</h1>
+  <p class="lead">For any 3x3-type puzzle whose centres show which way they're turned. Orient five centres while you solve the layers, using simple logic. The last centre is then right or 180° off, and one sequence fixes it.</p>
+
+  <ol class="toc">
+    <li><a href="#which">Which puzzles</a></li>
+    <li><a href="#rule">The one rule</a></li>
+    <li><a href="#bottom">Step 1: the bottom centre</a></li>
+    <li><a href="#sides">Step 2: the side centres</a></li>
+    <li><a href="#layers">Step 3: the rest of the first two layers</a></li>
+    <li><a href="#last-layer">Step 4: last-layer algorithms</a></li>
+    <li><a href="#top">Step 5: the top centre</a></li>
+  </ol>
+
+  <h2 id="which">1. Which puzzles</h2>
+  <p>Any puzzle with a normal 3x3 inside where you can see which way a centre is turned. Examples: picture cubes, arrows cubes and other "supercubes", and the <a href="../3x3-octahedron/">3x3 Octahedron</a>, whose tips are the centres.</p>
+  <p>The pictures here use an arrows cube. When it's solved, every arrow on a face points the same way.</p>
+  <p>Moves: <code>U D L R F B</code> turn that face 90° clockwise, as you look at it. <code>'</code> is the other way, and <code>2</code> is 180°.</p>
+
+  <h2 id="rule">2. The one rule</h2>
+  <p><strong>A centre turns only when its own face turns.</strong> Each quarter turn of that face turns its centre 90°. Nothing else changes a centre.</p>
+  <p>So you can always tell what a sequence does to a centre: add up the quarter turns of that face (<code>'</code> counts −1, <code>2</code> counts +2). If the total is 0, or a multiple of 4, the centre ends as it started.</p>
+  <p class="note">Slice moves (<code>M E S</code>) and whole-cube turns move centres around, so this page doesn't use them.</p>
+
+  <h2 id="bottom">3. Step 1: the bottom centre</h2>
+  <p>Build the cross around the bottom centre's arrow, not around the side centres. Put each cross edge where the centre's arrow says it belongs. Then turn D until the edges match the sides.</p>
+  <figure>
+    <img src="img/bottom.svg" alt="Left: the bottom face with the cross built; the centre and all four edge arrows point right, at the red edge, but the edges don't match the side centres. After D', all arrows point at the red side and the edges match the sides">
+    <figcaption>The bottom centre and the cross edges turn together under D. Once they agree with each other, one D turn makes them agree with the sides.</figcaption>
+  </figure>
+
+  <h2 id="sides">4. Step 2: the side centres</h2>
+  <p>A side centre can be turned freely until its own cross edge is in. So just before you insert a cross edge, turn that side until its centre is ready.</p>
+  <p>Allow for the insert move. <code>F2</code> turns the centre 180°, so start it 180° off. <code>F</code> turns it 90° clockwise, so start it 90° anticlockwise.</p>
+  <figure>
+    <img src="img/side.svg" alt="Left: front face with the red edge on top; the red centre arrow and the edge arrow both point down. After F2 the edge is at the bottom, in the cross, and both arrows point up">
+    <figcaption>Before <code>F2</code>, the red centre points down, like the edge. After <code>F2</code>, both point up.</figcaption>
+  </figure>
+
+  <h2 id="layers">5. Step 3: the rest of the first two layers</h2>
+  <p>The usual beginner sequences turn each side face as far back as forward. So they don't change the side centres. Keep using them as normal.</p>
+  <table>
+    <tr><th>Sequence</th><th>Side-face turns</th><th>Centres</th></tr>
+    <tr><td>Corner insert <code>R U R' U'</code></td><td>R: +1 −1 = 0</td><td>unchanged</td></tr>
+    <tr><td>Middle edge to the right <code>U R U' R' U' F' U F</code></td><td>R: 0, F: 0</td><td>unchanged</td></tr>
+    <tr><td>Middle edge to the left <code>U' L' U L U F U' F'</code></td><td>L: 0, F: 0</td><td>unchanged</td></tr>
+  </table>
+  <p>U turns don't count here. The top centre is fixed last.</p>
+
+  <h2 id="last-layer">6. Step 4: last-layer algorithms</h2>
+  <p>Check each algorithm you use with the rule. Most common ones are safe. Some are not.</p>
+  <table>
+    <tr><th>Algorithm</th><th>Side-face turns</th><th>Centres</th></tr>
+    <tr><td>Top cross <code>F R U R' U' F'</code></td><td>F: 0, R: 0</td><td>unchanged</td></tr>
+    <tr><td>Sune <code>R U R' U R U2 R'</code></td><td>R: 0</td><td>unchanged</td></tr>
+    <tr><td>T-perm <code>R U R' U' R' F R2 U' R' U' R U R' F'</code></td><td>R: 0, F: 0</td><td>unchanged</td></tr>
+    <tr><td>U-perm <code>R2 U R U R' U' R' U' R' U R'</code></td><td>R: 2 + 1 − 1 − 1 − 1 − 1 = −1</td><td>R centre turned 90° anticlockwise</td></tr>
+  </table>
+  <p>If an algorithm turns a side centre, either use a different one, or undo it: for the U-perm above, the R centre needs one more turn clockwise. While the top layer is unsolved you can't just turn R, so it's simpler to pick an algorithm whose count is 0.</p>
+
+  <h2 id="top">7. Step 5: the top centre</h2>
+  <p>With every piece solved and the other five centres right, the top centre is either right or <strong>180°</strong> off. It is never 90° off. If it's 180° off, do:</p>
+  <pre>(U R L U2 R' L') ×2</pre>
+  <p>That's 12 turns: <code>U R L U2 R' L'</code>, then the same again. Only the top centre changes.</p>
+  <p class="note">Why never 90°: every quarter turn of a face turns its centre 90° and also cycles 4 corners, which is an odd swap. So the centres' quarter turns and the corners' swaps change together. With all pieces solved, the swaps are even, so the centre turns add up to an even number of quarter turns. One centre alone can then only be off by two quarter turns, 180°. The <a href="../3x3-octahedron/#why">3x3 Octahedron page</a> explains this further.</p>
+
+  <h2>Sources</h2>
+  <ul>
+    <li>The 180° sequence is the standard supercube one: <a href="https://www.speedsolving.com/wiki/index.php/Supercube">Speedsolving wiki: Supercube</a> and <a href="https://www.math.rwth-aachen.de/~Martin.Schoenert/Cube-Lovers/Dan_Hoey__Re__Supergroup.html">Dan Hoey on Cube-Lovers (1981)</a>.</li>
+    <li>Every sequence on this page was checked on a computer model of the puzzle.</li>
+  </ul>
+</main>
+</body>
+</html>

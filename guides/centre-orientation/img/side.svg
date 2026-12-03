@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 330" role="img" aria-label="Left: red edge on top, red centre and edge arrows point down. After F2, the edge is in the cross and all arrows point up"><style>
+.ln{stroke:#1f1f1c}.ink{fill:#1f1f1c}.grey{fill:#cfcdc6}.arrow{stroke:#1f62c8;fill:none}.head{fill:#1f62c8}
+text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+@media (prefers-color-scheme: dark){
+.ln{stroke:#ecebe6}.ink{fill:#ecebe6}.grey{fill:#55544f}.arrow{stroke:#8fb6f0}.head{fill:#8fb6f0}}
+</style><text x="200" y="70" font-size="16" class="ink" text-anchor="middle">a) before: red edge on top,</text>
+<text x="200" y="92" font-size="16" class="ink" text-anchor="middle">centre and edge arrows point down</text>
+<rect x="120" y="110" width="50" height="50" rx="6" class="grey ln" stroke-width="2"/>
+<rect x="174" y="110" width="50" height="50" rx="6" fill="#d8312c" class="ln" stroke-width="2"/>
+<g transform="translate(199,135) rotate(180)"><path d="M0,-14 L9.8,-1.4 L3.5,-1.4 L3.5,14 L-3.5,14 L-3.5,-1.4 L-9.8,-1.4 Z" fill="#1f1f1c"/></g>
+<rect x="228" y="110" width="50" height="50" rx="6" class="grey ln" stroke-width="2"/>
+<rect x="120" y="164" width="50" height="50" rx="6" class="grey ln" stroke-width="2"/>
+<rect x="174" y="164" width="50" height="50" rx="6" fill="#d8312c" class="ln" stroke-width="2"/>
+<g transform="translate(199,189) rotate(180)"><path d="M0,-22 L15.4,-2.2 L5.5,-2.2 L5.5,22 L-5.5,22 L-5.5,-2.2 L-15.4,-2.2 Z" fill="#1f1f1c"/></g>
+<rect x="228" y="164" width="50" height="50" rx="6" class="grey ln" stroke-width="2"/>
+<rect x="120" y="218" width="50" height="50" rx="6" class="grey ln" stroke-width="2"/>
+<rect x="174" y="218" width="50" height="50" rx="6" class="grey ln" stroke-width="2"/>
+<rect x="228" y="218" width="50" height="50" rx="6" class="grey ln" stroke-width="2"/>
+<path d="M370,190 L458,190" class="arrow" stroke-width="5"/><path d="M470,190 L454,180 L454,200 Z" class="head"/>
+<text x="420.0" y="174" font-size="22" font-weight="600" class="ink" text-anchor="middle">F2</text>
+<text x="650" y="70" font-size="16" class="ink" text-anchor="middle">b) after F2: edge in the cross,</text>
+<text x="650" y="92" font-size="16" class="ink" text-anchor="middle">all arrows point up</text>
+<rect x="570" y="110" width="50" height="50" rx="6" class="grey ln" stroke-width="2"/>
+<rect x="624" y="110" width="50" height="50" rx="6" class="grey ln" stroke-width="2"/>
+<rect x="678" y="110" width="50" height="50" rx="6" class="grey ln" stroke-width="2"/>
+<rect x="570" y="164" width="50" height="50" rx="6" class="grey ln" stroke-width="2"/>
+<rect x="624" y="164" width="50" height="50" rx="6" fill="#d8312c" class="ln" stroke-width="2"/>
+<g transform="translate(649,189) rotate(0)"><path d="M0,-22 L15.4,-2.2 L5.5,-2.2 L5.5,22 L-5.5,22 L-5.5,-2.2 L-15.4,-2.2 Z" fill="#1f1f1c"/></g>
+<rect x="678" y="164" width="50" height="50" rx="6" class="grey ln" stroke-width="2"/>
+<rect x="570" y="218" width="50" height="50" rx="6" class="grey ln" stroke-width="2"/>
+<rect x="624" y="218" width="50" height="50" rx="6" fill="#d8312c" class="ln" stroke-width="2"/>
+<g transform="translate(649,243) rotate(0)"><path d="M0,-14 L9.8,-1.4 L3.5,-1.4 L3.5,14 L-3.5,14 L-3.5,-1.4 L-9.8,-1.4 Z" fill="#1f1f1c"/></g>
+<rect x="678" y="218" width="50" height="50" rx="6" class="grey ln" stroke-width="2"/>
+<text x="450" y="310" font-size="14" class="ink" text-anchor="middle">Front face. F2 turns the centre 180°, so start it 180° off.</text></svg>
