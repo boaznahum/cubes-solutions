@@ -13,11 +13,11 @@ STYLE = """<style>
 .ink{fill:#161614}.quiet{fill:#3f3e3a}.edge{stroke:#3a3935}.tint{fill:#dcdad2}.cut{stroke:#161614}
 .c1{fill:#3d7fe0}.c2{fill:#ef6a3c}.s1{stroke:#1d5fd0}.s2{stroke:#d9481c}
 .arrow{stroke:#161614;fill:none}.head{fill:#161614}.bad{stroke:#d32020}
-.pc{fill:#161614}.discA{fill:#1f9e63}.discB{fill:#d23f7a}.topc{fill:#4f8fe6}.botc{fill:#41b36b}.hand{fill:#c99a6e;fill-opacity:.6}
+.pc{fill:#161614}.discA{fill:#1f9e63}.discB{fill:#d23f7a}.topc{fill:#4f8fe6}.botc{fill:#41b36b}.hand{fill:#c99a6e;fill-opacity:.6}.halo{stroke:#ffffff;stroke-opacity:.85}
 text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 @media (prefers-color-scheme: dark){
 .ink{fill:#f2f1ec}.quiet{fill:#c9c7be}.edge{stroke:#c9c7be}.tint{fill:#45443f}.cut{stroke:#f2f1ec}
-.arrow{stroke:#f2f1ec}.head{fill:#f2f1ec}}
+.arrow{stroke:#f2f1ec}.head{fill:#f2f1ec}.halo{stroke:#1c1b19}}
 </style>"""
 
 ANG = {"RU": 30, "R": 90, "RD": 150, "LD": 210, "L": 270, "LU": 330}
@@ -248,24 +248,61 @@ def step2():
     f.save("step2.svg")
 
 
+def before_after(f, x1, x2, cy, R, seq, short, base, cls):
+    """One layer before and after seq. Letters follow the pieces; coloured = moves, grey = stays."""
+    import model
+    after = model.run(seq)
+    letter = (lambda p: "ABCDEF"[p]) if base == 0 else (lambda p: str(p - 5))
+    order = list(ANG)
+    moving = {after[base + k] for k in range(6) if after[base + k] != base + k}
+    for cx, st in ((x1, model.START), (x2, after)):
+        for k, n in enumerate(order):
+            piece = st[base + k]
+            assert (piece < 6) == (base == 0), "piece changed layer"
+            c = f"{cls} edge" if piece in moving else "tint edge"
+            f.wedge(cx, cy, R, ANG[n], c, 'stroke-width="2"')
+            x, y = pt(cx, cy, 0.6 * R, ANG[n])
+            f.text(x, y + 5, letter(piece), size=15, bold=True,
+                   cls="pc" if piece in moving else "quiet", anchor="middle")
+        f.add(f'<line x1="{cx}" y1="{cy - R - 8}" x2="{cx}" y2="{cy + R + 8}" class="cut" '
+              f'stroke-width="2.5" stroke-dasharray="6 4"/>')
+    for k, n in enumerate(order):                       # slot names once, round the "before" layer
+        x, y = pt(x1, cy, R + 14, ANG[n])
+        f.text(x, y + 4, n, size=11, cls="quiet", anchor="middle")
+    step_arrow(f, x1 + R + 30, x2 - R - 8, cy, short)
+    # where each moving piece goes, in slot names
+    src = {p: order[p - base] for p in moving}
+    dst = {after[base + k]: order[k] for k in range(6) if after[base + k] in moving}
+    return [(src[p], dst[p]) for p in sorted(moving)]
+
+
 def step3():
-    f = Fig(760, 350, "A swaps two lower pairs; A F' A F cycles three front pieces")
-    cy, R = 170, 80
-    for cx, sub, cap in [(130, "A: front layer", "RD and LD swap"),
-                         (380, "A: back layer", "the two pieces behind them swap")]:
-        f.text(cx, 66, sub, bold=True, anchor="middle")
-        f.layer(cx, cy, R, hl1=("RD", "LD"), ext=6)
-        f.arc(cx, cy, R + 14, 152, 208, both=True)
-        f.text(cx, cy + R + 50, cap, size=11.5, cls="quiet", anchor="middle")
-    cx = 630
-    f.text(cx, 66, "A F' A F: front layer", bold=True, anchor="middle")
-    f.layer(cx, cy, R, hl1=("RD", "LD", "L"), ext=6)
-    p, c, q = pt(cx, cy, 0.44 * R, 150), pt(cx, cy, 0.12 * R, 210), pt(cx, cy, 0.44 * R, 270)
-    f.path(f"M{p[0]:.1f} {p[1]:.1f}Q{c[0]:.1f} {c[1]:.1f} {q[0]:.1f} {q[1]:.1f}")
-    f.arc(cx, cy, R + 14, 266, 214, cw=False)
-    f.arc(cx, cy, R + 14, 206, 154, cw=False)
-    f.text(cx, cy + R + 50, "RD to L, L to LD, LD to RD", size=11.5, cls="quiet", anchor="middle")
-    f.key(330, " · back seen from the front")
+    """What A and the four 3-cycles move. Everything is read from the model."""
+    import model
+    A = model.A
+    f = Fig(760, 790, "Step 3 tools: what moves where")
+    R, cyA = 50, 140
+    f.text(24, 66, "A = / B / F' B' / F /", size=14, bold=True)
+    for (x1, x2), base, cls, layer in (((80, 250), 0, "topc", "front"), ((450, 620), 6, "botc", "back")):
+        mv = before_after(f, x1, x2, cyA, R, A, "A", base, cls)
+        f.text((x1 + x2) / 2, cyA + R + 38, f"{layer}: " + " and ".join(sorted({a for a, _ in mv})) + " swap",
+               size=11.5, anchor="middle")
+    f.text(24, cyA + R + 64, "A swaps two pairs at the lower end of the slice, in both layers at once. "
+                             "Nothing else moves.", size=11.5, cls="quiet")
+    f.add(f'<line x1="24" y1="{cyA + R + 84}" x2="736" y2="{cyA + R + 84}" class="edge" stroke-width="1" opacity="0.35"/>')
+    f.text(24, cyA + R + 116, "3-cycles: A, one layer turn, A, turn back. Three pieces of one layer trade places.",
+           size=14, bold=True)
+    cycles = [(f"{A} F' {A} F", "A F' A F", 0, "topc"), (f"{A} F {A} F'", "A F A F'", 0, "topc"),
+              (f"{A} B' {A} B", "A B' A B", 6, "botc"), (f"{A} B {A} B'", "A B A B'", 6, "botc")]
+    slots = [((80, 250), 400), ((450, 620), 400), ((80, 250), 615), ((450, 620), 615)]
+    for (seq, short, base, cls), ((x1, x2), cy) in zip(cycles, slots):
+        mv = before_after(f, x1, x2, cy, R, seq, short, base, cls)
+        layer = "front" if base == 0 else "back"
+        f.text((x1 + x2) / 2, cy + R + 38, f"{layer}: " + ", ".join(f"{a} → {b}" for a, b in mv),
+               size=11.5, anchor="middle")
+    f.text(24, 746, "Coloured = moves, grey = stays put. Letters are front pieces, numbers are back pieces.",
+           size=11.5, cls="quiet")
+    f.text(24, 764, "The other layer doesn't change. Back layer seen from the front.", size=11.5, cls="quiet")
     f.save("step3.svg")
 
 
