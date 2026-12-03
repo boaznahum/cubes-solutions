@@ -10,7 +10,7 @@ A Square-1 variant with a six-pointed star face: 6 pieces per layer and one slic
 | --- | --- |
 | `index.html` | The solution page: how to hold it, notation, 4 steps, practice |
 | `model.py` | The puzzle model; asserts what every sequence on the page does |
-| `figures.py` | Draws every picture in `img/`: `check`, `hold`, `notation`, `slice`, `step1`, `step2`, `walkthrough`, `step2-use`, `step3`, `step3-example`, `step3-align`, `step4`, `step4-both`, `step4-flip` (`.svg`). The walkthrough and the worked examples are drawn from `model.py` states |
+| `figures.py` | Draws every picture in `img/`: `check`, `hold`, `notation`, `slice`, `step1`, `step2`, `step2-use`, `step3`, `step3-example`, `step3-align`, `step4`, `step4-both`, `step4-flip` (`.svg`). The `step2` map and the worked examples are drawn from `model.py` states |
 | `img/photo.jpg` | Boaz's puzzle (used on the main page card) |
 
 ## How it is held, and the notation
@@ -34,7 +34,13 @@ Positions in each layer, named as you look at the star face: RU (right-up), R (r
 
 These names are this site's own. Square-1 puzzles have no standard names for piece positions. An earlier version of the page held the puzzle star-up (`U`/`D`, top/bottom, RB/RF/LF/LB); it was changed because that was confusing in the hand. The model logic did not change, only the names.
 
-## Assumptions (from one photo, not yet checked on the puzzle)
+## Colours (from Boaz's photos of both faces)
+
+- Front layer: blue. Back layer: green. Step 2 sorts the pieces by this.
+- The centre disc is the other way round: green on the blue side, blue on the green side.
+- The sides of the pieces carry other colours (orange, red, white, yellow, grey); Step 3 uses them.
+
+## Assumptions (from photos, not yet checked on the puzzle)
 
 - 6 equal 60° pieces per layer, so the puzzle can't change shape.
 - Layers turn in 60° clicks.
@@ -51,7 +57,7 @@ These names are this site's own. Square-1 puzzles have no standard names for pie
 | Front 3-cycles | `A F' A F`, `A F A F'` | three front pieces, back unchanged |
 | Back 3-cycles | `A B' A B`, `A B A B'` | three back pieces, front unchanged |
 | P (parity) | `F' B / B2 / B' / F / B2 / B / B2 / B2 /` | swaps front RD↔LD only |
-| Worked examples | `F2 B' / F /`, `F' A F' A F F`, `B2`, `flip F' P F flip` | the examples drawn on the page; each picture starts from the state the sequence solves |
+| Worked examples | `F' F' B' / F / B2 B / F /`, `F' A F' A F F`, `B2`, `flip F' P F flip` | the examples drawn on the page. Step 2 starts from a drawn state (`S_STEP2`: 2 wrong pieces per layer); the others start from the state the sequence solves |
 
 ## Open items
 

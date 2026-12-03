@@ -81,34 +81,25 @@
   </figure>
 
   <h2 id="step2">4. Step 2: separate the front and back colours</h2>
-  <p>Goal: all 6 star-colour pieces in the front layer, and all 6 back-colour pieces in the back layer. In the photo the star colours are blue and green.</p>
+  <p>Goal: all 6 blue pieces in the front layer and all 6 green pieces in the back. Order doesn't matter yet; that's Step 3. (On Boaz's puzzle the centre disc is the other way round: green in front, blue in the back.)</p>
   <p>The tool is a 3-move sequence that trades exactly <strong>one</strong> front piece with <strong>one</strong> back piece:</p>
   <pre>/ F /</pre>
-  <ul>
-    <li>The front piece at <strong>left-up</strong> goes to the back.</li>
-    <li>The back piece at <strong>right-up</strong> (the back piece right behind front right-up) comes to the front.</li>
-    <li>The 3 front pieces on the right half stay put. The other pieces only shift around within their own layer.</li>
-  </ul>
   <figure>
-    <img src="img/step2.svg" alt="Front and back layer views showing which piece goes back and which comes forward">
-    <figcaption>Set up the piece you want to send back at front LU, and the piece you want to bring forward at back RU.</figcaption>
+    <img src="img/step2.svg" alt="Before and after / F /, with letters on the front pieces and numbers on the back pieces. F goes from front LU to back RD; 1 comes from back RU to front LD; D, E, 2 and 3 move within their own layer; front RU, R, RD and back LD, L, LU don't move">
+    <figcaption>What goes where. Only the two thick pieces change layer. Everything else stays in its own layer.</figcaption>
   </figure>
-  <figure>
-    <img src="img/walkthrough.svg" alt="Four frames of / F / showing piece a going from front to back and piece b from back to front">
-    <figcaption>The same move one turn at a time. Follow piece a and piece b.</figcaption>
-  </figure>
-  <p>How to use it:</p>
+  <p>So before each <code>/ F /</code>, put a <strong>green piece at front LU</strong> and a <strong>blue piece at back RU</strong> (right behind front RU):</p>
   <ol>
-    <li>Find a back-colour piece in the front layer. Turn F until it is at left-up.</li>
-    <li>Find a star-colour piece in the back layer. Turn B until it is at right-up.</li>
-    <li>Do <code>/ F /</code>. Each wrong piece has moved to its own layer.</li>
-    <li>Repeat until both layers are one colour. There are always the same number of wrong pieces in front and in the back, so they always pair up.</li>
+    <li>Turn F until a green piece is at left-up.</li>
+    <li>Turn B until a blue piece is at back right-up. You can't see the back layer from the front, so peek over the top edge.</li>
+    <li>Do <code>/ F /</code>. Both pieces are now in their own layer.</li>
+    <li>Repeat until each layer is one colour. There are always as many wrong pieces in front as in the back, so they always pair up.</li>
   </ol>
+  <p>Turn F in the middle exactly one click clockwise. If it goes the other way, or two clicks, a good piece goes to the back instead.</p>
   <figure>
-    <img src="img/step2-use.svg" alt="Four frames: piece a is wrong in front and piece b is wrong in the back; F2 brings a to front LU; B' brings b to back RU; / F / leaves both layers one colour">
-    <figcaption>One example. F2 brings piece a to front LU, B' brings piece b to back RU, then <code>/ F /</code> sends each to its own layer.</figcaption>
+    <img src="img/step2-use.svg" alt="Six frames, front and back layer: start with 2 greens in front and 2 blues in the back; F' F' brings the greens to L and LU; B' brings a blue to back RU; / F / swaps one pair; B2 B brings the last blue to back RU; / F / leaves each layer one colour">
+    <figcaption>One example: <code>F' F'</code>, <code>B'</code>, <code>/ F /</code>, <code>B2 B</code> (half a turn), <code>/ F /</code>. After the first <code>/ F /</code> the second green slides to LU by itself.</figcaption>
   </figure>
-  <p>You can usually do this step by sight once you've used the sequence a few times.</p>
 
   <h2 id="step3">5. Step 3: put each layer in order</h2>
   <p>Goal: the side colours run in the right order all the way round each layer, and the two layers line up.</p>
@@ -176,7 +167,7 @@
   <h2 id="tips">7. Tips and practice</h2>
   <p>Learn each sequence on a solved puzzle first. Then you can see exactly what it does to your build.</p>
   <ul>
-    <li>Do <code>/ F /</code> on a solved puzzle. Find the one front piece that went to the back and the one back piece that came forward.</li>
+    <li>Do <code>/ F /</code> on a solved puzzle. Find the one blue piece that went to the back and the one green piece that came forward.</li>
     <li>Do A on a solved puzzle. Check that only the two lower pairs swapped.</li>
     <li>Do <code>A F' A F</code> three times. It should bring the puzzle back to solved.</li>
     <li>Do P twice. It should bring the puzzle back to solved.</li>

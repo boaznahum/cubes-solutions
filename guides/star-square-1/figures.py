@@ -13,7 +13,7 @@ STYLE = """<style>
 .ink{fill:#161614}.quiet{fill:#3f3e3a}.edge{stroke:#3a3935}.tint{fill:#dcdad2}.cut{stroke:#161614}
 .c1{fill:#3d7fe0}.c2{fill:#ef6a3c}.s1{stroke:#1d5fd0}.s2{stroke:#d9481c}
 .arrow{stroke:#161614;fill:none}.head{fill:#161614}.bad{stroke:#d32020}
-.pc{fill:#161614}.discA{fill:#1f9e63}.discB{fill:#d23f7a}.topc{fill:#4f8fe6}.botc{fill:#f2a33a}.hand{fill:#c99a6e;fill-opacity:.6}
+.pc{fill:#161614}.discA{fill:#1f9e63}.discB{fill:#d23f7a}.topc{fill:#4f8fe6}.botc{fill:#41b36b}.hand{fill:#c99a6e;fill-opacity:.6}
 text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 @media (prefers-color-scheme: dark){
 .ink{fill:#f2f1ec}.quiet{fill:#c9c7be}.edge{stroke:#c9c7be}.tint{fill:#45443f}.cut{stroke:#f2f1ec}
@@ -133,7 +133,7 @@ def hold():
     f.text(cx, cy - R - 32, "up", size=11.5, cls="quiet", anchor="middle")
     f.text(cx, cy + R + 40, "down", size=11.5, cls="quiet", anchor="middle")
     f.text(cx + 8, cy - R - 8, "slice", size=11.5, cls="quiet")
-    f.text(cx, 430, "What you see. Blue = front layer, orange = back layer behind it.",
+    f.text(cx, 430, "What you see. Blue = front layer, green = back layer behind it.",
            size=11.5, cls="quiet", anchor="middle")
     # seen from above
     x0 = 470
@@ -209,21 +209,42 @@ def step1():
 
 
 def step2():
-    f = Fig(760, 320, "/ F / trades exactly one front piece with one back piece")
-    cy, R = 170, 80
-    f.text(130, 66, "Front layer", bold=True, anchor="middle")
-    f.layer(130, cy, R, hl1=("LU",), dash2=("LD",))
-    f.text(380, 66, "Back layer, seen from the front", bold=True, anchor="middle")
-    f.layer(380, cy, R, hl2=("RU",), dash1=("RD",))
-    f.add('<rect x="500" y="98" width="16" height="16" rx="3" class="c1 edge" stroke-width="1.5" fill-opacity="0.8"/>')
-    f.text(526, 111, "Front LU goes back,")
-    f.text(526, 128, "lands at back RD (dashed)", size=11.5, cls="quiet")
-    f.add('<rect x="500" y="150" width="16" height="16" rx="3" class="c2 edge" stroke-width="1.5" fill-opacity="0.8"/>')
-    f.text(526, 163, "Back RU comes forward,")
-    f.text(526, 180, "lands at front LD (dashed)", size=11.5, cls="quiet")
-    f.text(500, 214, "Front RU, R and RD don't move.", size=11.5, cls="quiet")
-    f.text(500, 230, "The rest shift within their layer.", size=11.5, cls="quiet")
-    f.key(300, " · shaded = right half")
+    """/ F / as a map: every piece gets a letter, before and after. Drawn from the model."""
+    import model
+    after = model.run("/ F /")
+    letter = lambda p: "ABCDEF"[p] if p < 6 else str(p - 5)
+    f = Fig(760, 500, "What / F / does: two pieces swap layers, the rest stay in their layer")
+    frames = [("Before", model.START, None, []), ("After / F /", after, "/ F /", [])]
+    frames_two_layers(f, frames, (140, 340), 62, label=letter, marks=(5, 6), y_top=170, y_bot=340)
+    # legend, worked out from the model
+    lines = []
+    for i in range(12):
+        p = after[i]
+        if p == i:
+            continue
+        a, b = model.name(p), model.name(i)
+        if (p < 6) != (i < 6):
+            lines.append(("cross", f"{letter(p)}: {a} -> {b}"))
+        else:
+            lines.append(("slide", f"{letter(p)}: {a} -> {b}"))
+    stay = [model.name(i) for i in range(12) if after[i] == i]
+    x, y = 460, 110
+    f.text(x, y, "Swap layers (thick outline)", bold=True); y += 20
+    for k, t in lines:
+        if k == "cross":
+            f.text(x, y, t.replace("->", "→"), size=11.5); y += 18
+    y += 14
+    f.text(x, y, "Move within their own layer", bold=True); y += 20
+    for k, t in lines:
+        if k == "slide":
+            f.text(x, y, t.replace("->", "→"), size=11.5, cls="quiet"); y += 18
+    y += 14
+    f.text(x, y, "Don't move at all", bold=True); y += 20
+    f.text(x, y, ", ".join(n for n in stay if n.startswith("front")) + ",", size=11.5, cls="quiet"); y += 18
+    f.text(x, y, ", ".join(n for n in stay if n.startswith("back")), size=11.5, cls="quiet")
+    f.text(24, 470, "Letters = front pieces, numbers = back pieces. Both layers seen from the front.",
+           size=11.5, cls="quiet")
+    f.text(24, 488, "Blue = front colour, green = back colour.", size=11.5, cls="quiet")
     f.save("step2.svg")
 
 
@@ -307,38 +328,8 @@ def slice_move():
     f.text(x, y0 + 2 * ch + 44, "The right half's front and", size=11.5, cls="quiet")
     f.text(x, y0 + 2 * ch + 62, "back pieces traded places.", size=11.5, cls="quiet")
     f.text(24, 316, "Seen from above: back layer at the top, front layer (nearest you) below. "
-                    "Blue = front colour, orange = back colour.", size=11.5, cls="quiet")
+                    "Blue = front colour, green = back colour.", size=11.5, cls="quiet")
     f.save("slice.svg")
-
-
-def walkthrough():
-    """/ F / frame by frame, drawn from the model so it can't disagree with it."""
-    import model
-    f = Fig(760, 440, "/ F / frame by frame: one piece goes back, one comes forward")
-    frames = [("Start", ""), ("After /", "/"), ("After / F", "/ F"), ("After / F /", "/ F /")]
-    R, xs = 52, (135, 308, 481, 654)
-    names = list(ANG)
-    for (name, seq), cx in zip(frames, xs):
-        s = model.run(seq) if seq else model.START
-        f.text(cx, 70, name, bold=True, anchor="middle")
-        for cy, base, label in ((165, 0, "front"), (320, 6, "back")):
-            for n, a in ANG.items():
-                piece = s[base + names.index(n)]
-                cls = "topc" if piece < 6 else "botc"
-                mark = piece in (5, 6)
-                f.wedge(cx, cy, R, a, f"{cls} edge", 'stroke-width="4"' if mark else "")
-                if mark:
-                    x, y = pt(cx, cy, 0.62 * R, a)
-                    f.text(x, y + 5, "a" if piece == 5 else "b", size=15, bold=True, anchor="middle")
-            f.add(f'<line x1="{cx}" y1="{cy - R - 8}" x2="{cx}" y2="{cy + R + 8}" class="cut" '
-                  f'stroke-width="3" stroke-dasharray="7 4"/>')
-            if cx == xs[0]:
-                f.text(24, cy + 4, label, size=11.5, bold=True, cls="quiet")
-    f.text(24, 410, "Top row: front layer. Bottom row: back layer. Both seen from the front. "
-                    "Blue = front colour, orange = back colour.", size=11.5, cls="quiet")
-    f.text(24, 428, "Piece a starts at front LU and ends in the back. "
-                    "Piece b starts at back RU and ends in front.", size=11.5, cls="quiet")
-    f.save("walkthrough.svg")
 
 
 # ---------------------------------------------------------------- model-drawn pictures
@@ -410,18 +401,21 @@ def check():
 
 def step2_use():
     import model
-    sol = model.EX_STEP2                       # "F2 B' / F /"
-    s0 = model.run(model.invert(sol))
-    a, b = s0[3], s0[11]                       # wrong piece in front (LD), wrong piece in the back (LU)
-    lab = {a: "a", b: "b"}
-    frames = [("Start", s0, None, ["a: wrong in front", "b: wrong in back"]),
-              ("After F2", model.run("F2", s0), "F2", ["a is at front LU"]),
-              ("After B'", model.run("F2 B'", s0), "B'", ["b is at back RU"]),
-              ("After / F /", model.run(sol, s0), "/ F /", ["both layers", "one colour"])]
-    f = Fig(760, 470, "Using / F /: set up with F and B first")
-    frames_two_layers(f, frames, (140, 320, 500, 680), 52, label=lab.get, marks=(a, b))
-    f.text(24, 444, "Both layers seen from the front. Blue = front colour, orange = back colour.",
+    s = model.S_STEP2
+    caps = {"F' F'": ["greens at", "L and LU"], "B'": ["a blue at", "back RU"],
+            "/ F /": ["one pair", "swapped"], "B2 B": ["last blue at", "back RU"]}
+    frames = [("Start", s, None, ["2 wrong", "in each layer"])]
+    for i, mv in enumerate(model.EX_STEP2_SPLIT):
+        s = model.run(mv, s)
+        last = i == len(model.EX_STEP2_SPLIT) - 1
+        frames.append((str(i + 1), s, mv, ["one colour", "per layer"] if last else caps[mv]))
+    assert model.colours_ok(s)
+    f = Fig(760, 450, "Example: 2 wrong pieces in each layer")
+    frames_two_layers(f, frames, (105, 227, 349, 471, 593, 715), 40,
+                      y_top=160, y_bot=280)
+    f.text(24, 404, "A green piece in front or a blue piece in the back is in the wrong layer. Both seen from the front.",
            size=11.5, cls="quiet")
+    f.text(24, 422, "Blue = front colour, green = back colour.", size=11.5, cls="quiet")
     f.save("step2-use.svg")
 
 
@@ -495,12 +489,12 @@ def step4_flip():
                       y_top=160, y_bot=300)
     f.text(24, 426, "Flip = roll the whole puzzle over, top edge towards you, so the slice stays on the right.",
            size=11.5, cls="quiet")
-    f.text(24, 444, "After the flip the orange pieces face you. Both layers seen from the front.",
+    f.text(24, 444, "After the flip the green pieces face you. Both layers seen from the front.",
            size=11.5, cls="quiet")
     f.save("step4-flip.svg")
 
 
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
-    check(); hold(); notation(); slice_move(); step1(); step2(); walkthrough(); step2_use()
+    check(); hold(); notation(); slice_move(); step1(); step2(); step2_use()
     step3(); step3_example(); step3_align(); step4(); step4_both(); step4_flip()

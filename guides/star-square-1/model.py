@@ -107,15 +107,19 @@ CHECKS = {
     f"{A} B {A} B'": {8: 9, 9: 10, 10: 8},
     # parity: front RD <-> LD only
     P: {2: 3, 3: 2},
-    # worked examples drawn on the page (figures.py starts each from run(invert(seq)))
-    "F2 B' / F /": {0: 4, 1: 5, 2: 0, 3: 11, 4: 1, 5: 2, 8: 3, 9: 8, 10: 9, 11: 10},
+    # worked examples drawn on the page
+    "F' F' B' / F / B2 B / F /": {0: 2, 1: 3, 2: 4, 3: 8, 4: 11, 6: 9, 7: 10, 8: 0, 9: 6, 10: 7, 11: 1},
     f"F' {A} F' {A} F F": {3: 4, 4: 5, 5: 3},       # setup F', 3-cycle, undo with F
     "B2": {6: 8, 7: 9, 8: 10, 9: 11, 10: 6, 11: 7},  # line up the layers
     f"flip F' {P} F flip": {10: 11, 11: 10},         # back-only parity, puzzle turned over
 }
 
-# Worked examples. The page shows the state run(invert(EX_...)) and solves it.
-EX_STEP2 = "F2 B' / F /"
+# Worked examples. Step 2 starts from a drawn state (blue front, green back):
+# front RU and R are green; back RD and LU are blue (back seen from the front).
+# The others start from run(invert(EX_...)).
+EX_STEP2 = "F' F' B' / F / B2 B / F /"
+EX_STEP2_SPLIT = ["F' F'", "B'", "/ F /", "B2 B", "/ F /"]   # the frames on the page
+S_STEP2 = (6, 7, 2, 3, 4, 5, 8, 9, 0, 10, 11, 1)
 EX_STEP3 = f"F' {A} F' {A} F F"
 EX_ALIGN = "B2"
 EX_PARITY = f"flip F' {P} F flip"
@@ -136,13 +140,23 @@ def main():
     assert run(" ".join([f"{A} F' {A} F"] * 3)) == START
     assert run(f"{P} {P}") == START
     print("ok  (A F' A F) x3 = solved, P x2 = solved")
-    # Step 2 example: wrong front piece at LD, wrong back piece at back LU;
-    # F2 brings the first to front LU, B' brings the second to back RU.
-    s = run(invert(EX_STEP2))
-    assert [i for i in range(6) if s[i] >= 6] == [3] and [i for i in range(6, 12) if s[i] < 6] == [11]
-    s = run("F2 B'", s)
-    assert s[5] >= 6 and s[6] < 6
-    assert colours_ok(run("/ F /", s))
+    # / F /: only front LU goes back and only back RU comes forward; F the wrong
+    # way or two clicks sends a different front piece back (the page warns about this).
+    def crossed(seq):
+        t = run(seq)
+        return sorted(name(p) for p in t[6:] if p < 6), sorted(name(p) for p in t[:6] if p >= 6)
+    assert crossed("/ F /") == (["front LU"], ["back RU"])
+    assert crossed("/ F' /")[0] != ["front LU"] and crossed("/ F2 /")[0] != ["front LU"]
+    # Step 2 example: 2 wrong pieces in each layer; before each / F / a green is at
+    # front LU and a blue at back RU; at the end each layer is one colour.
+    assert " ".join(EX_STEP2_SPLIT) == EX_STEP2
+    s = S_STEP2
+    assert sum(p >= 6 for p in s[:6]) == 2 and sum(p < 6 for p in s[6:]) == 2
+    for mv in EX_STEP2_SPLIT:
+        if mv == "/ F /":
+            assert s[5] >= 6 and s[6] < 6
+        s = run(mv, s)
+    assert colours_ok(s)
     # Step 3 example: front LD, L, LU out of order; F' moves them to RD, LD, L.
     s = run(invert(EX_STEP3))
     assert moved(s) == {3: 5, 4: 3, 5: 4}
