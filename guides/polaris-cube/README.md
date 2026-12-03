@@ -24,6 +24,9 @@ A turn is named by the corner it turns around, e.g. `URF`. It turns that half of
 ## Checked by Boaz on his puzzle
 
 - A turn goes around a corner and moves 3 stars (not 1, as on a 3x3).
+- Pieces: 8 corners, 6 stars, 24 leaves. Each corner has 3 leaves around it. A leaf shows 2 colours (on the cube, the 8 triangles on a face are leaf faces: 24 × 2 = 48 = 6 × 8).
+- From the solved cube nothing turns. First you twist all 8 corners; a corner twists with its 3 leaves. Only then are the axes lined up for turns. At the end you twist them back.
+- In a turn (corner pointing at you): that corner spins in place with its 3 leaves; the 3 corners around it move round the axis, each with 2 of its 3 leaves (the third leaf stays); 3 stars turn.
 - One click = one turn (120°). After one click the puzzle is lined up again and the other axes can turn. 3 clicks bring it back to where it started (a 3x3 face takes 4).
 
 ## Assumptions (not yet checked on the puzzle)
