@@ -11,7 +11,7 @@ A 3x3 cube mechanism inside an octahedron, also called Trajber's Octahedron.
 | `index.html` | The page: the pieces, how to hold it, notation, the 180° tip fix, why it works |
 | `model.py` | The puzzle model; checks every sequence on the page |
 | `figures.py` | Draws `img/hold.svg`, `img/turns.svg`, `img/fix.svg` and `img/icon.svg` |
-| `img/photo.jpg` | Boaz's puzzle, looking at one tip |
+| `img/photo-tip.jpg` | Boaz's puzzle, looking at one tip |
 
 ## Pieces
 
