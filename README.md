@@ -19,6 +19,7 @@ index.html                  redirects the site root to guides/
 guides/                     the puzzle guides website
   index.html                main page: a menu, one icon + name per puzzle, linking to its page
   assets/style.css          shared look for every page (light and dark)
+  assets/favicon.svg        browser-tab icon for the main page
   <puzzle>/                 one folder per puzzle, e.g. star-square-1/
     index.html              the solution page (linked from the main page)
     README.md               notes for that puzzle: build, assumptions, open items
@@ -34,7 +35,7 @@ Plain HTML and CSS, no build step. GitHub Pages serves the `main` branch root (t
 2. Add `<puzzle>/img/icon.svg`: a small, simple 64×64 drawing of the puzzle for the menu. Optional: `img/photo.jpg`, at most 800 px on the long side.
 3. Write `<puzzle>/model.py`: a model of the puzzle's pieces and moves, plus a `CHECKS` table of each sequence the page uses and what it must do. Running `python3 model.py` must pass.
 4. Write `<puzzle>/figures.py` to draw the pictures as SVG into `img/`, then run it. Copy `guides/star-square-1/figures.py` as a starting point.
-5. Write `<puzzle>/index.html`, starting from `guides/star-square-1/index.html`. Link back to `../`.
+5. Write `<puzzle>/index.html`, starting from `guides/star-square-1/index.html`. Link back to `../`. Keep the `<link rel="icon" href="img/icon.svg">` line so the browser tab shows the puzzle's icon.
 6. Write `<puzzle>/README.md` with the puzzle's build, the assumptions behind the model, and any open questions.
 7. Add an `<li>` for it to the menu in `guides/index.html` (icon, name, one-line note, sorted by name) and a row to the table above.
 8. Commit, push to `main`, and check the live page.
