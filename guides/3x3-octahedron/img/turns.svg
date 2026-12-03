@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 360" role="img" aria-label="The three turns U, R and L, each 90 degrees clockwise seen from its tip"><style>
+.face{fill:#f2f1ec}.ln{stroke:#1f1f1c}.ink{fill:#1f1f1c}.cap{fill:#b9d3f0}
+.arrow{stroke:#1f62c8;fill:none}.head{fill:#1f62c8}
+text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+@media (prefers-color-scheme: dark){
+.face{fill:#3a3a36}.ln{stroke:#ecebe6}.ink{fill:#ecebe6}.cap{fill:#3f6696}
+.arrow{stroke:#8fb6f0}.head{fill:#8fb6f0}}
+</style><defs><marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="head"/></marker></defs><path d="M144.5,86.9 L263.9,195.0 L135.0,234.3 Z" class="face ln" stroke-width="2" stroke-linejoin="round"/>
+<path d="M144.5,86.9 L36.1,195.0 L135.0,234.3 Z" class="face ln" stroke-width="2" stroke-linejoin="round"/>
+<path d="M155.5,303.1 L263.9,195.0 L135.0,234.3 Z" class="face ln" stroke-width="2" stroke-linejoin="round"/>
+<path d="M155.5,303.1 L36.1,195.0 L135.0,234.3 Z" class="face ln" stroke-width="2" stroke-linejoin="round"/>
+<path d="M144.5,86.9 L220.9,156.1 L138.4,181.3 Z" class="cap ln" stroke-width="2" stroke-linejoin="round"/>
+<path d="M144.5,86.9 L75.1,156.1 L138.4,181.3 Z" class="cap ln" stroke-width="2" stroke-linejoin="round"/>
+<path d="M214.3,125.7 L213.3,126.7 L212.2,127.7 L211.0,128.7 L209.7,129.7 L208.3,130.6 L206.7,131.6 L205.1,132.5 L203.3,133.4 L201.5,134.3 L199.5,135.2 L197.5,136.0 L195.3,136.8 L193.1,137.6 L190.8,138.4 L188.4,139.1 L185.9,139.8 L183.4,140.5 L180.8,141.1 L178.1,141.7 L175.4,142.3 L172.6,142.8 L169.7,143.3 L166.9,143.7 L164.0,144.1 L161.0,144.5 L158.1,144.8 L155.1,145.1 L152.1,145.4 L149.1,145.5 L146.1,145.7 L143.0,145.8 L140.0,145.9 L137.0,145.9 L134.0,145.9 L131.1,145.8 L128.1,145.7 L125.2,145.6 L122.4,145.4 L119.6,145.1 L116.8,144.8 L114.1,144.5 L111.4,144.2 L108.8,143.8 L106.3,143.3 L103.8,142.8 L101.4,142.3 L99.1,141.7 L96.9,141.2 L94.8,140.5 L92.7,139.9 L90.8,139.2 L89.0,138.4 L87.2,137.7 L85.6,136.9 L84.1,136.1 L82.7,135.2 L81.4,134.4 L80.2,133.5 L79.1,132.6" class="arrow" stroke-width="5" marker-end="url(#ah)"/>
+<text x="150.0" y="40.0" font-size="30" font-weight="600" class="ink" text-anchor="middle">U</text>
+<path d="M444.5,86.9 L563.9,195.0 L435.0,234.3 Z" class="face ln" stroke-width="2" stroke-linejoin="round"/>
+<path d="M444.5,86.9 L336.1,195.0 L435.0,234.3 Z" class="face ln" stroke-width="2" stroke-linejoin="round"/>
+<path d="M455.5,303.1 L563.9,195.0 L435.0,234.3 Z" class="face ln" stroke-width="2" stroke-linejoin="round"/>
+<path d="M455.5,303.1 L336.1,195.0 L435.0,234.3 Z" class="face ln" stroke-width="2" stroke-linejoin="round"/>
+<path d="M487.5,125.8 L563.9,195.0 L481.4,220.2 Z" class="cap ln" stroke-width="2" stroke-linejoin="round"/>
+<path d="M494.5,264.2 L563.9,195.0 L481.4,220.2 Z" class="cap ln" stroke-width="2" stroke-linejoin="round"/>
+<path d="M524.3,262.7 L523.9,261.6 L523.5,260.5 L523.1,259.3 L522.8,257.9 L522.4,256.4 L522.0,254.8 L521.7,253.1 L521.4,251.3 L521.0,249.4 L520.7,247.4 L520.4,245.3 L520.1,243.2 L519.8,240.9 L519.6,238.5 L519.3,236.1 L519.1,233.6 L518.9,231.0 L518.7,228.4 L518.5,225.7 L518.3,222.9 L518.2,220.1 L518.0,217.3 L517.9,214.4 L517.8,211.5 L517.7,208.5 L517.6,205.5 L517.6,202.5 L517.5,199.5 L517.5,196.5 L517.5,193.5 L517.5,190.5 L517.6,187.5 L517.6,184.5 L517.7,181.5 L517.8,178.5 L517.9,175.6 L518.0,172.7 L518.2,169.9 L518.3,167.1 L518.5,164.3 L518.7,161.6 L518.9,159.0 L519.1,156.4 L519.3,153.9 L519.6,151.5 L519.8,149.1 L520.1,146.8 L520.4,144.7 L520.7,142.6 L521.0,140.6 L521.4,138.7 L521.7,136.9 L522.0,135.2 L522.4,133.6 L522.8,132.1 L523.1,130.7 L523.5,129.5 L523.9,128.3 L524.3,127.3" class="arrow" stroke-width="5" marker-end="url(#ah)"/>
+<text x="450.0" y="40.0" font-size="30" font-weight="600" class="ink" text-anchor="middle">R</text>
+<path d="M744.5,86.9 L863.9,195.0 L735.0,234.3 Z" class="face ln" stroke-width="2" stroke-linejoin="round"/>
+<path d="M744.5,86.9 L636.1,195.0 L735.0,234.3 Z" class="face ln" stroke-width="2" stroke-linejoin="round"/>
+<path d="M755.5,303.1 L863.9,195.0 L735.0,234.3 Z" class="face ln" stroke-width="2" stroke-linejoin="round"/>
+<path d="M755.5,303.1 L636.1,195.0 L735.0,234.3 Z" class="face ln" stroke-width="2" stroke-linejoin="round"/>
+<path d="M705.5,125.8 L636.1,195.0 L699.4,220.2 Z" class="cap ln" stroke-width="2" stroke-linejoin="round"/>
+<path d="M712.5,264.2 L636.1,195.0 L699.4,220.2 Z" class="cap ln" stroke-width="2" stroke-linejoin="round"/>
+<path d="M669.4,127.3 L669.0,128.3 L668.6,129.5 L668.3,130.7 L667.9,132.1 L667.5,133.6 L667.2,135.2 L666.8,136.9 L666.5,138.7 L666.2,140.6 L665.8,142.6 L665.5,144.7 L665.2,146.8 L665.0,149.1 L664.7,151.5 L664.5,153.9 L664.2,156.4 L664.0,159.0 L663.8,161.6 L663.6,164.3 L663.4,167.1 L663.3,169.9 L663.1,172.7 L663.0,175.6 L662.9,178.5 L662.8,181.5 L662.7,184.5 L662.7,187.5 L662.7,190.5 L662.6,193.5 L662.6,196.5 L662.7,199.5 L662.7,202.5 L662.7,205.5 L662.8,208.5 L662.9,211.5 L663.0,214.4 L663.1,217.3 L663.3,220.1 L663.4,222.9 L663.6,225.7 L663.8,228.4 L664.0,231.0 L664.2,233.6 L664.5,236.1 L664.7,238.5 L665.0,240.9 L665.2,243.2 L665.5,245.3 L665.8,247.4 L666.2,249.4 L666.5,251.3 L666.8,253.1 L667.2,254.8 L667.5,256.4 L667.9,257.9 L668.3,259.3 L668.6,260.5 L669.0,261.6 L669.4,262.7" class="arrow" stroke-width="5" marker-end="url(#ah)"/>
+<text x="750.0" y="40.0" font-size="30" font-weight="600" class="ink" text-anchor="middle">L</text></svg>

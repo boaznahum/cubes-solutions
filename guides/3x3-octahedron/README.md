@@ -1,0 +1,49 @@
+# 3x3 Octahedron
+
+Page: https://boaznahum.github.io/cubes-solutions/guides/3x3-octahedron/
+
+A 3x3 cube mechanism inside an octahedron, also called Trajber's Octahedron.
+
+## Files
+
+| File | What it is |
+| --- | --- |
+| `index.html` | The page: the pieces, how to hold it, notation, the 180° tip fix, why it works |
+| `model.py` | The puzzle model; checks every sequence on the page |
+| `figures.py` | Draws `img/hold.svg`, `img/turns.svg`, `img/fix.svg` and `img/icon.svg` |
+| `img/photo.jpg` | Boaz's puzzle, looking at one tip |
+
+## Pieces
+
+| On the octahedron | On a 3x3 | Stickers |
+| --- | --- | --- |
+| Tip (6) | Centre | 4 small stickers, so its turn is visible |
+| Triangle in a face (8) | Corner | 1 triangle, so its twist is not visible |
+| Two strips along an edge (12) | Edge | 2 strips |
+
+## Notation
+
+Hold the tip to fix up (U). Any other tip faces you (F); R and L are the tips on your right and left. `U`, `R`, `L` (and `D`, `F`, `B` in the model) turn the part around that tip 90° clockwise, seen from outside the tip. `'` is the other way, `2` is 180°.
+
+## Colours (from Boaz's photos)
+
+Around the tip in the photos, clockwise seen from outside: pink, blue, orange, yellow. The tip's four stickers were each on the opposite face (the tip was turned 180°). The other four faces' colours aren't known yet. The icon's two lower colours are made up.
+
+## Assumptions (from photos, not yet checked on the puzzle)
+
+- The mechanism is a plain 3x3 with its axes through the tips, so each turn is 90° around a tip.
+- The turning part around a tip is one third of the puzzle, as on a 3x3 (the pictures draw the cut at an approximate depth).
+- The face triangle has one sticker, so corner twist can't be seen.
+
+## The sequences (all in `model.py`)
+
+| Name | Moves | Effect |
+| --- | --- | --- |
+| Tip fix | `(U R L U2 R' L') ×2` | turns only the top tip, 180°. Same result whichever side tip faces you |
+
+`model.py` also checks the turn directions used on the page, and that tip quarter turns and face-triangle swap parity always match (300 random scrambles). That's the reason a single tip at 90° can't happen.
+
+## Open items
+
+- A full solving method.
+- Colours of the four lower faces; check the assumptions on the real puzzle.

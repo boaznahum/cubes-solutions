@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" role="img" aria-label="Before: the top tip's stickers don't match the faces. After the fix they do."><style>
+.face{fill:#f2f1ec}.ln{stroke:#1f1f1c}.ink{fill:#1f1f1c}.cap{fill:#b9d3f0}
+.arrow{stroke:#1f62c8;fill:none}.head{fill:#1f62c8}
+text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+@media (prefers-color-scheme: dark){
+.face{fill:#3a3a36}.ln{stroke:#ecebe6}.ink{fill:#ecebe6}.cap{fill:#3f6696}
+.arrow{stroke:#8fb6f0}.head{fill:#8fb6f0}}
+</style><defs><marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="head"/></marker></defs><path d="M174.5,76.9 L293.9,185.0 L165.0,224.3 Z" class="ln" fill="#f08236" stroke-width="2" stroke-linejoin="round"/>
+<path d="M174.5,76.9 L207.9,107.2 L171.8,118.2 Z" class="ln" fill="#f07ac0" stroke-width="2" stroke-linejoin="round"/>
+<path d="M174.5,76.9 L66.1,185.0 L165.0,224.3 Z" class="ln" fill="#e3ec1c" stroke-width="2" stroke-linejoin="round"/>
+<path d="M174.5,76.9 L144.2,107.2 L171.8,118.2 Z" class="ln" fill="#2f7fd0" stroke-width="2" stroke-linejoin="round"/>
+<path d="M185.5,293.1 L293.9,185.0 L165.0,224.3 Z" class="face ln" stroke-width="2" stroke-linejoin="round"/>
+<path d="M185.5,293.1 L66.1,185.0 L165.0,224.3 Z" class="face ln" stroke-width="2" stroke-linejoin="round"/>
+<text x="180.0" y="36.0" font-size="20" font-weight="600" class="ink" text-anchor="middle">now</text>
+<path d="M534.5,76.9 L653.9,185.0 L525.0,224.3 Z" class="ln" fill="#f08236" stroke-width="2" stroke-linejoin="round"/>
+<path d="M534.5,76.9 L567.9,107.2 L531.8,118.2 Z" class="ln" fill="#f08236" stroke-width="2" stroke-linejoin="round"/>
+<path d="M534.5,76.9 L426.1,185.0 L525.0,224.3 Z" class="ln" fill="#e3ec1c" stroke-width="2" stroke-linejoin="round"/>
+<path d="M534.5,76.9 L504.2,107.2 L531.8,118.2 Z" class="ln" fill="#e3ec1c" stroke-width="2" stroke-linejoin="round"/>
+<path d="M545.5,293.1 L653.9,185.0 L525.0,224.3 Z" class="face ln" stroke-width="2" stroke-linejoin="round"/>
+<path d="M545.5,293.1 L426.1,185.0 L525.0,224.3 Z" class="face ln" stroke-width="2" stroke-linejoin="round"/>
+<text x="540.0" y="36.0" font-size="20" font-weight="600" class="ink" text-anchor="middle">after the fix</text>
+<path d="M330,190 L382,190" class="arrow" stroke-width="5" marker-end="url(#ah)"/></svg>

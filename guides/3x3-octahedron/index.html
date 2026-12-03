@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3x3 Octahedron</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<main>
+  <div class="crumb"><a href="../">← All puzzles</a></div>
+  <h1>3x3 Octahedron</h1>
+  <p class="lead">A 3x3 cube inside an octahedron. You solve it like a 3x3, but you can see which way the centres are turned. This page explains the pieces and fixes one tip turned 180°. Every sequence here was checked on a computer model of the puzzle (<a href="model.py">model.py</a>).</p>
+
+  <figure>
+    <img src="img/photo.jpg" alt="The puzzle, solved, seen from one tip: four triangle faces in pink, blue, orange and yellow meet at the tip">
+    <figcaption>Boaz's puzzle, looking straight at one tip. The four small stickers at the tip don't match the faces around them.</figcaption>
+  </figure>
+
+  <ol class="toc">
+    <li><a href="#pieces">The pieces</a></li>
+    <li><a href="#notation">How to hold it, and the notation</a></li>
+    <li><a href="#fix">Fix a tip turned 180°</a></li>
+    <li><a href="#why">Why it works</a></li>
+  </ol>
+
+  <h2 id="pieces">1. The pieces</h2>
+  <p>It's also called Trajber's Octahedron. Inside is a normal 3x3. The octahedron has 8 triangle faces and 6 tips, and each 3x3 piece shows up as one part of it:</p>
+  <table>
+    <tr><th>On the octahedron</th><th>On a 3x3</th><th>Stickers</th></tr>
+    <tr><td>Tip (6)</td><td>Centre</td><td>4 small stickers, one on each face around the tip. You can see which way it is turned.</td></tr>
+    <tr><td>Triangle in the middle of a face (8)</td><td>Corner</td><td>1 triangle. You can't see its twist, so a twisted one still looks solved.</td></tr>
+    <tr><td>Two strips along an edge (12)</td><td>Edge</td><td>2 strips, one on each face beside the edge.</td></tr>
+  </table>
+  <p>So the puzzle is a 3x3 where the centres must also point the right way, and the corners' twist doesn't matter.</p>
+
+  <h2 id="notation">2. How to hold it, and the notation</h2>
+  <p>Point the tip you want to fix <strong>up</strong>. Any other tip can point at you; the result is the same. The tips on your right and left are <strong>right</strong> and <strong>left</strong>.</p>
+  <figure>
+    <img src="img/hold.svg" alt="An octahedron with the top tip marked as the tip to fix, and the left, right, front and down tips labelled. The top tip's stickers are blue on the yellow face and pink on the orange face">
+    <figcaption>The tip to fix points up. Here its stickers are blue on the yellow face and pink on the orange face.</figcaption>
+  </figure>
+  <p>A turn grabs the part around one tip and turns it 90°, until the puzzle is an octahedron again.</p>
+  <table>
+    <tr><th>Move</th><th>What you do</th></tr>
+    <tr><td><code>U</code></td><td>Turn the part around the top tip 90° clockwise, looking down from above. The side nearest you moves left.</td></tr>
+    <tr><td><code>R</code></td><td>Turn the part around the right tip 90° clockwise, looking at the right tip. The side nearest you moves up.</td></tr>
+    <tr><td><code>L</code></td><td>Turn the part around the left tip 90° clockwise, looking at the left tip. The side nearest you moves down.</td></tr>
+    <tr><td><code>'</code></td><td>The other way, e.g. <code>R'</code></td></tr>
+    <tr><td><code>2</code></td><td>180° (two turns), e.g. <code>U2</code></td></tr>
+  </table>
+  <figure>
+    <img src="img/turns.svg" alt="Three octahedra. Left: the part around the top tip shaded, with an arrow to the left. Middle: the part around the right tip, arrow up. Right: the part around the left tip, arrow down">
+    <figcaption>The shaded part turns. Each arrow shows the side nearest you.</figcaption>
+  </figure>
+
+  <h2 id="fix">3. Fix a tip turned 180°</h2>
+  <p>Use this when everything is solved except one tip, whose stickers are each on the opposite face. Hold it as above and do:</p>
+  <pre>(U R L U2 R' L') ×2</pre>
+  <p>That is 12 turns: <code>U R L U2 R' L'</code>, then the same 6 again. Only the top tip changes. It turns 180°.</p>
+  <figure>
+    <img src="img/fix.svg" alt="Before: the top tip's stickers are blue on the yellow face and pink on the orange face. After: they are yellow and orange">
+    <figcaption>Before and after the fix.</figcaption>
+  </figure>
+  <p class="note">A tip turned only 90° with everything else solved can't happen. If you see one, something else is also out of place. The next section explains why.</p>
+
+  <h2 id="why">4. Why it works</h2>
+  <p><strong>The 6 moves once:</strong> 12 pieces swap in pairs (6 face triangles and 6 edges), and the top tip turns 270°. Nothing else turns.</p>
+  <p><strong>The 6 moves again:</strong> every pair swaps back, so all pieces go home. The tip turns another 270°. 270° + 270° = 540°, which is the same as 180°.</p>
+  <p>You can also count turns. <code>U</code> turns 1 + 2 + 1 + 2 = 6 quarter turns, so the top tip ends 180° turned. <code>R</code> and <code>L</code> each turn +1 −1 +1 −1 = 0, so their tips end where they started.</p>
+  <p><strong>Why one tip at 90° can't happen:</strong> every quarter turn turns one tip 90° and moves 4 face triangles in a cycle, which is an odd swap. So tip quarter turns and face-triangle swaps change together. With every piece home, the swaps are even, so the tip turns must add up to an even number of quarter turns. 180° is two quarter turns. 90° is one.</p>
+  <p>On a normal 3x3 this never shows, because a centre has one plain sticker. Here each tip has four.</p>
+
+  <h2>Open items</h2>
+  <ul>
+    <li>This page doesn't yet have a full solve. It covers the pieces and the tip fix.</li>
+    <li>The colours of the four lower faces aren't in the photos yet.</li>
+  </ul>
+</main>
+</body>
+</html>

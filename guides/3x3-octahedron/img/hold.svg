@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 360" role="img" aria-label="How to hold it: the tip to fix points up, any other tip towards you"><style>
+.face{fill:#f2f1ec}.ln{stroke:#1f1f1c}.ink{fill:#1f1f1c}.cap{fill:#b9d3f0}
+.arrow{stroke:#1f62c8;fill:none}.head{fill:#1f62c8}
+text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+@media (prefers-color-scheme: dark){
+.face{fill:#3a3a36}.ln{stroke:#ecebe6}.ink{fill:#ecebe6}.cap{fill:#3f6696}
+.arrow{stroke:#8fb6f0}.head{fill:#8fb6f0}}
+</style><defs><marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="head"/></marker></defs><path d="M224.3,72.2 L348.8,185.0 L214.3,226.0 Z" class="ln" fill="#f08236" stroke-width="2" stroke-linejoin="round"/>
+<path d="M224.3,72.2 L259.2,103.8 L221.5,115.3 Z" class="ln" fill="#f07ac0" stroke-width="2" stroke-linejoin="round"/>
+<path d="M224.3,72.2 L111.2,185.0 L214.3,226.0 Z" class="ln" fill="#e3ec1c" stroke-width="2" stroke-linejoin="round"/>
+<path d="M224.3,72.2 L192.6,103.8 L221.5,115.3 Z" class="ln" fill="#2f7fd0" stroke-width="2" stroke-linejoin="round"/>
+<path d="M235.7,297.8 L348.8,185.0 L214.3,226.0 Z" class="face ln" stroke-width="2" stroke-linejoin="round"/>
+<path d="M235.7,297.8 L111.2,185.0 L214.3,226.0 Z" class="face ln" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="224.3" cy="72.2" r="5" class="ink"/>
+<text x="224.3" y="58.2" font-size="15" class="ink" text-anchor="middle">up: the tip to fix</text>
+<circle cx="111.2" cy="185.0" r="5" class="ink"/>
+<text x="101.2" y="190.0" font-size="15" class="ink" text-anchor="end">left</text>
+<circle cx="348.8" cy="185.0" r="5" class="ink"/>
+<text x="358.8" y="190.0" font-size="15" class="ink" text-anchor="start">right</text>
+<circle cx="214.3" cy="226.0" r="5" class="ink"/>
+<text x="224.3" y="250.0" font-size="15" class="ink" text-anchor="start">any tip towards you</text>
+<circle cx="235.7" cy="297.8" r="5" class="ink"/>
+<text x="235.7" y="323.8" font-size="15" class="ink" text-anchor="middle">down</text></svg>
