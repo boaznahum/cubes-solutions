@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" role="img" aria-label="Top face from above. Left: centre and edges in, all arrows point the same way, corners grey. Right: wrong, the centre points another way"><style>
+.ln{stroke:#1f1f1c}.ink{fill:#1f1f1c}.grey{fill:#cfcdc6}.arrow{stroke:#1f62c8;fill:none}.head{fill:#1f62c8}
+text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+@media (prefers-color-scheme: dark){
+.ln{stroke:#ecebe6}.ink{fill:#ecebe6}.grey{fill:#55544f}.arrow{stroke:#8fb6f0}.head{fill:#8fb6f0}}
+</style><text x="250" y="40" font-size="18" font-weight="600" class="ink" text-anchor="middle">right: all arrows agree</text>
+<text x="250" y="62" font-size="14" class="ink" text-anchor="middle">centre and four edges, no corners yet</text>
+<rect x="170" y="90" width="50" height="50" rx="6" class="grey ln" stroke-width="2"/>
+<rect x="224" y="90" width="50" height="50" rx="6" fill="#f4f4f0" class="ln" stroke-width="2"/>
+<g transform="translate(249,115) rotate(0)"><path d="M0,-14 L9.8,-1.4 L3.5,-1.4 L3.5,14 L-3.5,14 L-3.5,-1.4 L-9.8,-1.4 Z" fill="#1f1f1c"/></g>
+<rect x="278" y="90" width="50" height="50" rx="6" class="grey ln" stroke-width="2"/>
+<rect x="170" y="144" width="50" height="50" rx="6" fill="#f4f4f0" class="ln" stroke-width="2"/>
+<g transform="translate(195,169) rotate(0)"><path d="M0,-14 L9.8,-1.4 L3.5,-1.4 L3.5,14 L-3.5,14 L-3.5,-1.4 L-9.8,-1.4 Z" fill="#1f1f1c"/></g>
+<rect x="224" y="144" width="50" height="50" rx="6" fill="#f4f4f0" class="ln" stroke-width="2"/>
+<g transform="translate(249,169) rotate(0)"><path d="M0,-22 L15.4,-2.2 L5.5,-2.2 L5.5,22 L-5.5,22 L-5.5,-2.2 L-15.4,-2.2 Z" fill="#1f1f1c"/></g>
+<rect x="278" y="144" width="50" height="50" rx="6" fill="#f4f4f0" class="ln" stroke-width="2"/>
+<g transform="translate(303,169) rotate(0)"><path d="M0,-14 L9.8,-1.4 L3.5,-1.4 L3.5,14 L-3.5,14 L-3.5,-1.4 L-9.8,-1.4 Z" fill="#1f1f1c"/></g>
+<rect x="170" y="198" width="50" height="50" rx="6" class="grey ln" stroke-width="2"/>
+<rect x="224" y="198" width="50" height="50" rx="6" fill="#f4f4f0" class="ln" stroke-width="2"/>
+<g transform="translate(249,223) rotate(0)"><path d="M0,-14 L9.8,-1.4 L3.5,-1.4 L3.5,14 L-3.5,14 L-3.5,-1.4 L-9.8,-1.4 Z" fill="#1f1f1c"/></g>
+<rect x="278" y="198" width="50" height="50" rx="6" class="grey ln" stroke-width="2"/>
+<text x="650" y="40" font-size="18" font-weight="600" class="ink" text-anchor="middle">not yet: the centre disagrees</text>
+<text x="650" y="62" font-size="14" class="ink" text-anchor="middle">fix it before going on</text>
+<rect x="570" y="90" width="50" height="50" rx="6" class="grey ln" stroke-width="2"/>
+<rect x="624" y="90" width="50" height="50" rx="6" fill="#f4f4f0" class="ln" stroke-width="2"/>
+<g transform="translate(649,115) rotate(0)"><path d="M0,-14 L9.8,-1.4 L3.5,-1.4 L3.5,14 L-3.5,14 L-3.5,-1.4 L-9.8,-1.4 Z" fill="#1f1f1c"/></g>
+<rect x="678" y="90" width="50" height="50" rx="6" class="grey ln" stroke-width="2"/>
+<rect x="570" y="144" width="50" height="50" rx="6" fill="#f4f4f0" class="ln" stroke-width="2"/>
+<g transform="translate(595,169) rotate(0)"><path d="M0,-14 L9.8,-1.4 L3.5,-1.4 L3.5,14 L-3.5,14 L-3.5,-1.4 L-9.8,-1.4 Z" fill="#1f1f1c"/></g>
+<rect x="624" y="144" width="50" height="50" rx="6" fill="#f4f4f0" class="ln" stroke-width="2"/>
+<g transform="translate(649,169) rotate(90)"><path d="M0,-22 L15.4,-2.2 L5.5,-2.2 L5.5,22 L-5.5,22 L-5.5,-2.2 L-15.4,-2.2 Z" fill="#1f1f1c"/></g>
+<rect x="678" y="144" width="50" height="50" rx="6" fill="#f4f4f0" class="ln" stroke-width="2"/>
+<g transform="translate(703,169) rotate(0)"><path d="M0,-14 L9.8,-1.4 L3.5,-1.4 L3.5,14 L-3.5,14 L-3.5,-1.4 L-9.8,-1.4 Z" fill="#1f1f1c"/></g>
+<rect x="570" y="198" width="50" height="50" rx="6" class="grey ln" stroke-width="2"/>
+<rect x="624" y="198" width="50" height="50" rx="6" fill="#f4f4f0" class="ln" stroke-width="2"/>
+<g transform="translate(649,223) rotate(0)"><path d="M0,-14 L9.8,-1.4 L3.5,-1.4 L3.5,14 L-3.5,14 L-3.5,-1.4 L-9.8,-1.4 Z" fill="#1f1f1c"/></g>
+<rect x="678" y="198" width="50" height="50" rx="6" class="grey ln" stroke-width="2"/></svg>

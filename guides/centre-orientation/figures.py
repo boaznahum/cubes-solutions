@@ -87,6 +87,46 @@ def fig_fix_side():
     f.save("fix-side.svg")
 
 
+def fig_top():
+    """Step 1: the top layer's centre and edges, all arrows the same way; corners not yet."""
+    f = Fig(900, 300, "Top face from above. Left: centre and edges in, all arrows point the same way, "
+                      "corners grey. Right: wrong, the centre points another way")
+    K = "K"
+    cells = [[K, "W", K], ["W", "W", "W"], [K, "W", K]]
+    f.text(250, 40, "right: all arrows agree", 18, True)
+    f.text(250, 62, "centre and four edges, no corners yet", 14)
+    f.face(170, 90, cells, 0)
+    f.text(650, 40, "not yet: the centre disagrees", 18, True)
+    f.text(650, 62, "fix it before going on", 14)
+    for r in range(3):
+        for k in range(3):
+            c = cells[r][k]
+            fill = 'class="grey ln"' if c == "K" else f'fill="{COL[c]}" class="ln"'
+            f.p.append(f'<rect x="{570+k*C}" y="{90+r*C}" width="{C-4}" height="{C-4}" rx="6" {fill} stroke-width="2"/>')
+            if c != "K":
+                f.mark(570 + k*C + 25, 90 + r*C + 25, 90 if (r, k) == (1, 1) else 0, 22 if (r, k) == (1, 1) else 14)
+    f.save("top.svg")
+
+
+def fig_last():
+    """Step 4: everything solved, the top centre 180 deg off; after the fix all arrows agree."""
+    f = Fig(900, 300, "Top face from above. Left: everything solved but the centre points down, 180 degrees off. "
+                      "After (U R L U2 R' L') x2 every arrow points up")
+    full = [["W"] * 3 for _ in range(3)]
+    f.text(200, 40, "before: centre 180° off", 18, True)
+    f.text(200, 62, "every other arrow points up", 14)
+    for r in range(3):
+        for k in range(3):
+            f.p.append(f'<rect x="{120+k*C}" y="{90+r*C}" width="{C-4}" height="{C-4}" rx="6" fill="{COL["W"]}" '
+                       'class="ln" stroke-width="2"/>')
+            f.mark(120 + k*C + 25, 90 + r*C + 25, 180 if (r, k) == (1, 1) else 0, 22 if (r, k) == (1, 1) else 14)
+    f.step(360, 540, 170, "(U R L U2 R' L') ×2")
+    f.text(700, 40, "after", 18, True)
+    f.text(700, 62, "every arrow points up", 14)
+    f.face(620, 90, full, 0)
+    f.save("last.svg")
+
+
 def fig_icon():
     f = Fig(64, 64, "Centre orientation")
     f.p.append('<rect x="2" y="2" width="60" height="60" rx="10" fill="#1f1f1c"/>')
@@ -103,5 +143,7 @@ def fig_icon():
 
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
+    fig_top()
     fig_fix_side()
+    fig_last()
     fig_icon()
