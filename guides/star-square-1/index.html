@@ -14,7 +14,7 @@
 
   <ol class="toc">
     <li><a href="#check">Check your puzzle</a></li>
-    <li><a href="#notation">Notation</a></li>
+    <li><a href="#notation">How to hold it, and the notation</a></li>
     <li><a href="#step1">Step 1: line up the slice</a></li>
     <li><a href="#step2">Step 2: separate the colours</a></li>
     <li><a href="#step3">Step 3: put each layer in order</a></li>
@@ -25,155 +25,160 @@
   <h2 id="check">1. Check your puzzle first</h2>
   <p>This guide is for a Square-1 variant usually sold as a "Star" or "Hexagonal" Square-1. It assumes the build below, which comes from one photo. If yours differs, the plan still applies but the move counts change.</p>
   <ul>
-    <li><strong>Top layer:</strong> 6 pieces, each one point of the star, plus a centre disc split in two.</li>
-    <li><strong>Bottom layer:</strong> 6 more pieces, the same shape.</li>
+    <li><strong>Front layer (the star face):</strong> 6 pieces, each one point of the star, plus a centre disc split in two.</li>
+    <li><strong>Back layer:</strong> 6 more pieces, the same shape.</li>
     <li><strong>Slice:</strong> one straight cut through the centre (the line across the disc). It splits the puzzle into a left half and a right half.</li>
     <li><strong>Turns:</strong> each layer turns in 60° steps, so 6 turns make a full circle. One half turns 180° at a time.</li>
   </ul>
   <p>Check these two things before you start:</p>
   <ol>
-    <li>Turn the top layer. Count how many clicks make a full circle. Six means 60° steps, which this guide assumes. Twelve means 30° steps and pieces of two sizes, so the puzzle can change shape like a classic Square-1.</li>
-    <li>Look at the bottom. Count its pieces and check they match the top ones.</li>
+    <li>Turn the star layer. Count how many clicks make a full circle. Six means 60° steps, which this guide assumes. Twelve means 30° steps and pieces of two sizes, so the puzzle can change shape like a classic Square-1.</li>
+    <li>Look at the other side. Count its pieces and check they match the star-side ones.</li>
   </ol>
   <figure>
-    <img src="img/check.svg" alt="Left: a top layer with the six clicks of one full turn numbered 1 to 6. Right: top and bottom layers, each with six equal pieces">
+    <img src="img/check.svg" alt="Left: the front layer with the six clicks of one full turn numbered 1 to 6. Right: front and back layers, each with six equal pieces">
     <figcaption>Six clicks and six equal pieces in each layer: this guide fits your puzzle.</figcaption>
   </figure>
   <p>If every piece is the same 60° wedge, the puzzle can never change shape. That removes the hardest stage of a normal Square-1. All that's left is putting the colours in the right places.</p>
 
-  <h2 id="notation">2. Notation and how to hold it</h2>
-  <p>Hold the puzzle with the star face up and the slice line running away from you, front to back. The slice always turns the <strong>right half</strong>, so keep your left hand still.</p>
+  <h2 id="notation">2. How to hold it, and the notation</h2>
+  <p>Hold the puzzle with the <strong>star face towards you</strong>, like a picture. Turn it so the slice line runs straight up and down through the centre disc. Your left hand holds the left half still. Your right hand turns the right half.</p>
+  <figure>
+    <img src="img/hold.svg" alt="Front view: the star face towards you with the slice line vertical, the back layer just visible behind it, the left hand on the left half and the right hand on the right half. Top view: the front layer nearest you and the back layer behind it">
+    <figcaption>How to hold it. The star face is the <strong>front layer</strong>. The layer behind it is the <strong>back layer</strong>.</figcaption>
+  </figure>
   <table>
     <tr><th>Move</th><th>What you do</th></tr>
-    <tr><td><code>U</code></td><td>Turn the top layer 60° (one click) clockwise, seen from above</td></tr>
-    <tr><td><code>U'</code></td><td>Turn the top layer 60° anticlockwise</td></tr>
-    <tr><td><code>U2</code></td><td>Turn the top layer 120° (two clicks)</td></tr>
-    <tr><td><code>D</code></td><td>Turn the bottom layer 60° clockwise, seen from below</td></tr>
-    <tr><td><code>D'</code></td><td>Turn the bottom layer 60° anticlockwise</td></tr>
+    <tr><td><code>F</code></td><td>Turn the front layer 60° (one click) clockwise, as you look at it</td></tr>
+    <tr><td><code>F'</code></td><td>Turn the front layer 60° anticlockwise</td></tr>
+    <tr><td><code>F2</code></td><td>Turn the front layer 120° (two clicks)</td></tr>
+    <tr><td><code>B</code></td><td>Turn the back layer 60° clockwise, seen from behind. From where you sit it looks anticlockwise.</td></tr>
+    <tr><td><code>B'</code></td><td>Turn the back layer 60° the other way (clockwise as you look at it)</td></tr>
     <tr><td><code>/</code></td><td>Turn the right half 180°</td></tr>
   </table>
+  <p>Each layer has six positions. They are named as you look at the star face: up and down, left and right.</p>
   <figure>
-    <img src="img/notation.svg" alt="Top view with the six position names, a front view of the slice turn, and the U turn">
-    <figcaption>The rest of this guide uses these position names. The short forms (RB, R, RF, LF, L, LB) label the pictures.</figcaption>
+    <img src="img/notation.svg" alt="Front view with the six position names, a top view of the slice turn, and the F turn">
+    <figcaption>The rest of this guide uses these position names. The short forms (RU, R, RD, LD, L, LU) label the pictures. Pictures of the back layer show it as if you could see it through the front layer, so back RU is right behind front RU.</figcaption>
   </figure>
   <figure>
-    <img src="img/slice.svg" alt="Front view of the slice move: line up the cut, hold the left half, flip the right half; afterwards its top and bottom pieces have traded places">
-    <figcaption>How to do <code>/</code>. Either flip direction works; the result is the same.</figcaption>
+    <img src="img/slice.svg" alt="Top view of the slice move: line up the cut, hold the left half, roll the right half over; afterwards its front and back pieces have traded places">
+    <figcaption>How to do <code>/</code>, seen from above. Either roll direction works; the result is the same.</figcaption>
   </figure>
-  <p>You can only do <code>/</code> when both layers line up with the slice. If the right half won't turn, give U or D one click.</p>
-  <p>Each <code>/</code> moves the 3 right-hand pieces of the top layer to the bottom, and the 3 right-hand bottom pieces to the top. Every method below comes down to choosing which pieces sit on the right before you do <code>/</code>.</p>
+  <p>You can only do <code>/</code> when both layers line up with the slice. If the right half won't turn, give F or B one click.</p>
+  <p>Each <code>/</code> moves the 3 right-hand pieces of the front layer to the back, and the 3 right-hand back pieces to the front. Every method below comes down to choosing which pieces sit on the right before you do <code>/</code>.</p>
 
   <h2 id="step1">3. Step 1: line up the slice</h2>
   <p>Start each solve in a position where <code>/</code> can turn.</p>
   <ol>
-    <li>Turn U and D until both layers click into line with the slice cut.</li>
-    <li>Check the centre disc. Its two halves turn with the slice, so after an odd number of <code>/</code> moves the disc looks split across the puzzle. If you see two colours on top, do one <code>/</code> now (see Step 4).</li>
+    <li>Turn F and B until both layers click into line with the slice cut.</li>
+    <li>Check the centre disc. Its two halves turn with the slice, so after an odd number of <code>/</code> moves the disc looks split across the puzzle. If you see two colours on the front, do one <code>/</code> now (see Step 4).</li>
     <li>If your puzzle has 30° steps and pieces of two sizes (see Section 1), this is where you restore the shape before going on. Get each layer back to its round outline using <code>/</code> and layer turns, the same way as the shape stage of a classic Square-1.</li>
   </ol>
   <figure>
-    <img src="img/step1.svg" alt="Three top views: ready, blocked between clicks, and the disc split into two colours">
-    <figcaption>The top view should look like the left picture before you go on.</figcaption>
+    <img src="img/step1.svg" alt="Three front views: ready, blocked between clicks, and the disc split into two colours">
+    <figcaption>The front should look like the left picture before you go on.</figcaption>
   </figure>
 
-  <h2 id="step2">4. Step 2: separate the top and bottom colours</h2>
-  <p>Goal: all 6 pieces with the top colour on top, and all 6 bottom-colour pieces on the bottom. In the photo the top colours are blue and green.</p>
-  <p>The tool is a 3-move sequence that trades exactly <strong>one</strong> top piece with <strong>one</strong> bottom piece:</p>
-  <pre>/ U /</pre>
+  <h2 id="step2">4. Step 2: separate the front and back colours</h2>
+  <p>Goal: all 6 star-colour pieces in the front layer, and all 6 back-colour pieces in the back layer. In the photo the star colours are blue and green.</p>
+  <p>The tool is a 3-move sequence that trades exactly <strong>one</strong> front piece with <strong>one</strong> back piece:</p>
+  <pre>/ F /</pre>
   <ul>
-    <li>The top piece at <strong>left-back</strong> goes down.</li>
-    <li>The bottom piece at <strong>right-back</strong> (the bottom piece under the top right-back position) comes up.</li>
-    <li>The 3 top pieces on the right half stay put. The other pieces only shift around within their own layer.</li>
+    <li>The front piece at <strong>left-up</strong> goes to the back.</li>
+    <li>The back piece at <strong>right-up</strong> (the back piece right behind front right-up) comes to the front.</li>
+    <li>The 3 front pieces on the right half stay put. The other pieces only shift around within their own layer.</li>
   </ul>
   <figure>
-    <img src="img/step2.svg" alt="Top and bottom layer views showing which piece goes down and which comes up">
-    <figcaption>Set up the piece you want to send down at top LB, and the piece you want to bring up at bottom RB.</figcaption>
+    <img src="img/step2.svg" alt="Front and back layer views showing which piece goes back and which comes forward">
+    <figcaption>Set up the piece you want to send back at front LU, and the piece you want to bring forward at back RU.</figcaption>
   </figure>
   <figure>
-    <img src="img/walkthrough.svg" alt="Four frames of / U / showing piece a going from top to bottom and piece b from bottom to top">
+    <img src="img/walkthrough.svg" alt="Four frames of / F / showing piece a going from front to back and piece b from back to front">
     <figcaption>The same move one turn at a time. Follow piece a and piece b.</figcaption>
   </figure>
   <p>How to use it:</p>
   <ol>
-    <li>Find a bottom-colour piece on top. Turn U until it is at left-back.</li>
-    <li>Find a top-colour piece on the bottom. Turn D until it is at right-back.</li>
-    <li>Do <code>/ U /</code>. Each wrong piece has moved to its own layer.</li>
-    <li>Repeat until both layers are one colour. There are always the same number of wrong pieces on top and on the bottom, so they always pair up.</li>
+    <li>Find a back-colour piece in the front layer. Turn F until it is at left-up.</li>
+    <li>Find a star-colour piece in the back layer. Turn B until it is at right-up.</li>
+    <li>Do <code>/ F /</code>. Each wrong piece has moved to its own layer.</li>
+    <li>Repeat until both layers are one colour. There are always the same number of wrong pieces in front and in the back, so they always pair up.</li>
   </ol>
   <figure>
-    <img src="img/step2-use.svg" alt="Four frames: piece a is wrong on top and piece b is wrong below; U2 brings a to top LB; D' brings b to bottom RB; / U / leaves both layers one colour">
-    <figcaption>One example. U2 brings piece a to top LB, D' brings piece b to bottom RB, then <code>/ U /</code> sends each to its own layer.</figcaption>
+    <img src="img/step2-use.svg" alt="Four frames: piece a is wrong in front and piece b is wrong in the back; F2 brings a to front LU; B' brings b to back RU; / F / leaves both layers one colour">
+    <figcaption>One example. F2 brings piece a to front LU, B' brings piece b to back RU, then <code>/ F /</code> sends each to its own layer.</figcaption>
   </figure>
   <p>You can usually do this step by sight once you've used the sequence a few times.</p>
 
   <h2 id="step3">5. Step 3: put each layer in order</h2>
   <p>Goal: the side colours run in the right order all the way round each layer, and the two layers line up.</p>
-  <p>The base move is <strong>A</strong>, which swaps two pairs at the front of the slice:</p>
-  <pre>A = / D / U' D' / U /</pre>
+  <p>The base move is <strong>A</strong>, which swaps two pairs at the lower end of the slice:</p>
+  <pre>A = / B / F' B' / F /</pre>
   <ul>
-    <li>Top: swaps the pieces at <strong>right-front</strong> and <strong>left-front</strong>.</li>
-    <li>Bottom: swaps the two bottom pieces directly under them.</li>
+    <li>Front: swaps the pieces at <strong>right-down</strong> and <strong>left-down</strong>.</li>
+    <li>Back: swaps the two back pieces right behind them.</li>
     <li>Nothing else moves.</li>
   </ul>
   <p>Do A twice, with a layer turn in between, and you get a clean <strong>3-cycle</strong>: three pieces in one layer trade places and nothing else moves.</p>
   <table>
     <tr><th>Sequence</th><th>Layer</th><th>What happens</th></tr>
-    <tr><td><code>A U' A U</code></td><td>Top</td><td>right-front → left, left → left-front, left-front → right-front</td></tr>
-    <tr><td><code>A U A U'</code></td><td>Top</td><td>right → right-front, right-front → left-front, left-front → right</td></tr>
-    <tr><td><code>A D' A D</code></td><td>Bottom</td><td>left-front → right, right → right-front, right-front → left-front</td></tr>
-    <tr><td><code>A D A D'</code></td><td>Bottom</td><td>left-front → right-front, left → left-front, right-front → left</td></tr>
+    <tr><td><code>A F' A F</code></td><td>Front</td><td>right-down → left, left → left-down, left-down → right-down</td></tr>
+    <tr><td><code>A F A F'</code></td><td>Front</td><td>right → right-down, right-down → left-down, left-down → right</td></tr>
+    <tr><td><code>A B' A B</code></td><td>Back</td><td>left-down → right, right → right-down, right-down → left-down</td></tr>
+    <tr><td><code>A B A B'</code></td><td>Back</td><td>left-down → right-down, left → left-down, right-down → left</td></tr>
   </table>
   <figure>
-    <img src="img/step3.svg" alt="A swaps the front pairs on top and bottom; A U' A U cycles three top pieces">
-    <figcaption>A moves only the four front pieces. Doing it twice with U' between turns its two swaps into one 3-cycle on top, and the bottom comes back unchanged.</figcaption>
+    <img src="img/step3.svg" alt="A swaps the lower pairs in the front and back layers; A F' A F cycles three front pieces">
+    <figcaption>A moves only the four lower pieces. Doing it twice with F' between turns its two swaps into one 3-cycle in the front layer, and the back layer comes back unchanged.</figcaption>
   </figure>
   <p>How to use them:</p>
   <ol>
-    <li><strong>Top layer.</strong> Choose one piece as your fixed reference, say the blue piece with orange on its side. Work out where each other piece should sit relative to it.</li>
-    <li>Find three pieces that need to cycle. Turn U so they sit in the three positions of one of the top 3-cycles, do it, then turn U back.</li>
-    <li>Repeat until the top runs in order all the way round.</li>
-    <li><strong>Bottom layer.</strong> Do the same with D setups and the bottom 3-cycles.</li>
-    <li><strong>Line up the layers.</strong> Turn D until the bottom side colours match the top ones above them.</li>
+    <li><strong>Front layer.</strong> Choose one piece as your fixed reference, say the blue piece with orange on its side. Work out where each other piece should sit relative to it.</li>
+    <li>Find three pieces that need to cycle. Turn F so they sit in the three positions of one of the front 3-cycles, do it, then turn F back.</li>
+    <li>Repeat until the front layer runs in order all the way round.</li>
+    <li><strong>Back layer.</strong> Do the same with B setups and the back 3-cycles.</li>
+    <li><strong>Line up the layers.</strong> Turn B until the back side colours match the front ones next to them.</li>
   </ol>
   <figure>
-    <img src="img/step3-example.svg" alt="Four top views: pieces at LF, L and LB out of order; U' moves them to RF, LF and L; A U' A U cycles them; U turns the layer back and it is solved">
-    <figcaption>One example. U' sets the three pieces up at RF, LF and L. <code>A U' A U</code> cycles them. U undoes the setup.</figcaption>
+    <img src="img/step3-example.svg" alt="Four front views: pieces at LD, L and LU out of order; F' moves them to RD, LD and L; A F' A F cycles them; F turns the layer back and it is solved">
+    <figcaption>One example. F' sets the three pieces up at RD, LD and L. <code>A F' A F</code> cycles them. F undoes the setup.</figcaption>
   </figure>
   <figure>
-    <img src="img/step3-align.svg" alt="Before: both layers in order but the bottom is two clicks off. After D2: each bottom piece sits under the top piece with the same number">
-    <figcaption>Both layers are in order but don't line up. D2 turns the bottom until each piece sits under its partner.</figcaption>
+    <img src="img/step3-align.svg" alt="Before: both layers in order but the back is two clicks off. After B2: each back piece sits behind the front piece with the same number">
+    <figcaption>Both layers are in order but don't line up. B2 turns the back until each piece sits behind its partner.</figcaption>
   </figure>
   <p>If the last two pieces in a layer are swapped and no 3-cycle fixes them, that's parity. Go to Step 4.</p>
 
   <h2 id="step4">6. Step 4: parity and the centre disc</h2>
   <p>Parity means two pieces are swapped and nothing else is wrong. 3-cycles can't fix it. There are two cases.</p>
-  <p><strong>Both layers have a swapped pair.</strong> Turn U so the two swapped top pieces are at right-front and left-front. Turn D so the two swapped bottom pieces are directly under them. Do A once. That fixes both layers.</p>
+  <p><strong>Both layers have a swapped pair.</strong> Turn F so the two swapped front pieces are at right-down and left-down. Turn B so the two swapped back pieces are right behind them. Do A once. That fixes both layers.</p>
   <figure>
-    <img src="img/step4-both.svg" alt="Before: top RF and LF swapped and the two bottom pieces under them swapped. After A: both layers fixed">
-    <figcaption>Swapped pairs at top RF, LF and under them: A fixes both at once.</figcaption>
+    <img src="img/step4-both.svg" alt="Before: front RD and LD swapped and the two back pieces behind them swapped. After A: both layers fixed">
+    <figcaption>Swapped pairs at front RD, LD and behind them: A fixes both at once.</figcaption>
   </figure>
-  <p><strong>Only one layer has a swapped pair.</strong> Use the parity sequence <strong>P</strong>. It swaps the top right-front and left-front pieces and moves nothing else:</p>
-  <pre>P = U' D / D2 / D' / U / D2 / D / D2 / D2 /</pre>
+  <p><strong>Only one layer has a swapped pair.</strong> Use the parity sequence <strong>P</strong>. It swaps the front right-down and left-down pieces and moves nothing else:</p>
+  <pre>P = F' B / B2 / B' / F / B2 / B / B2 / B2 /</pre>
   <figure>
-    <img src="img/step4.svg" alt="P swaps the top RF and LF pieces only">
+    <img src="img/step4.svg" alt="P swaps the front RD and LD pieces only">
   </figure>
   <ol>
-    <li>Turn U so the swapped pair sits at right-front and left-front.</li>
+    <li>Turn F so the swapped pair sits at right-down and left-down.</li>
     <li>Do P. The layers end up lined up as before.</li>
-    <li>If the swapped pair is in the bottom layer, turn the whole puzzle over, front to back, so the slice stays on the right. The pair is now on top. Turn U so it sits at right-front and left-front, do P, turn U back, and turn the puzzle back over.</li>
+    <li>If the swapped pair is in the back layer, roll the whole puzzle over, top edge towards you, until the back layer faces you. The slice stays on the right. The pair is now in front. Turn F so it sits at right-down and left-down, do P, turn F back, and roll the puzzle back.</li>
   </ol>
   <figure>
-    <img src="img/step4-flip.svg" alt="Five frames: a pair swapped at bottom L and LB; after flipping the puzzle it is on top; U' brings it to RF and LF; P fixes it; U and flipping back give the solved puzzle">
-    <figcaption>One example: flip, U', P, then U and flip back.</figcaption>
+    <img src="img/step4-flip.svg" alt="Five frames: a pair swapped at back L and LU; after flipping the puzzle it is in front; F' brings it to RD and LD; P fixes it; F and flipping back give the solved puzzle">
+    <figcaption>One example: flip, F', P, then F and flip back.</figcaption>
   </figure>
-  <p><strong>Centre disc.</strong> Each <code>/</code> turns the disc's halves. A, P, the 3-cycles and <code>/ U /</code> all use an even number of <code>/</code> moves, so they never change the disc. If the disc looks split (two colours on top) when you start Step 2, do one <code>/</code> first and then carry on.</p>
-  <p class="note">All sequences in this guide were checked on a computer model of the puzzle as described in Section 1, with 6 equal pieces per layer and the slice on the right. If your puzzle also has a middle layer, the same sequences still move the top and bottom pieces this way, but you may need one more step to fix the middle.</p>
+  <p><strong>Centre disc.</strong> Each <code>/</code> turns the disc's halves. A, P, the 3-cycles and <code>/ F /</code> all use an even number of <code>/</code> moves, so they never change the disc. If the disc looks split (two colours) when you start Step 2, do one <code>/</code> first and then carry on.</p>
+  <p class="note">All sequences in this guide were checked on a computer model of the puzzle as described in Section 1, with 6 equal pieces per layer and the slice on the right. If your puzzle also has a middle layer, the same sequences still move the front and back pieces this way, but you may need one more step to fix the middle.</p>
 
   <h2 id="tips">7. Tips and practice</h2>
   <p>Learn each sequence on a solved puzzle first. Then you can see exactly what it does to your build.</p>
   <ul>
-    <li>Do <code>/ U /</code> on a solved puzzle. Find the one top piece that went down and the one bottom piece that came up.</li>
-    <li>Do A on a solved puzzle. Check that only the two front pairs swapped.</li>
-    <li>Do <code>A U' A U</code> three times. It should bring the puzzle back to solved.</li>
+    <li>Do <code>/ F /</code> on a solved puzzle. Find the one front piece that went to the back and the one back piece that came forward.</li>
+    <li>Do A on a solved puzzle. Check that only the two lower pairs swapped.</li>
+    <li>Do <code>A F' A F</code> three times. It should bring the puzzle back to solved.</li>
     <li>Do P twice. It should bring the puzzle back to solved.</li>
     <li>Scramble with about 10 random moves and solve it using Steps 1–4.</li>
   </ul>

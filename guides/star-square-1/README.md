@@ -8,33 +8,52 @@ A Square-1 variant with a six-pointed star face: 6 pieces per layer and one slic
 
 | File | What it is |
 | --- | --- |
-| `index.html` | The solution page: notation, 4 steps, practice |
+| `index.html` | The solution page: how to hold it, notation, 4 steps, practice |
 | `model.py` | The puzzle model; asserts what every sequence on the page does |
-| `figures.py` | Draws every picture in `img/`: `check`, `notation`, `slice`, `step1`, `step2`, `walkthrough`, `step2-use`, `step3`, `step3-example`, `step3-align`, `step4`, `step4-both`, `step4-flip` (`.svg`). The walkthrough and the worked examples are drawn from `model.py` states |
+| `figures.py` | Draws every picture in `img/`: `check`, `hold`, `notation`, `slice`, `step1`, `step2`, `walkthrough`, `step2-use`, `step3`, `step3-example`, `step3-align`, `step4`, `step4-both`, `step4-flip` (`.svg`). The walkthrough and the worked examples are drawn from `model.py` states |
 | `img/photo.jpg` | Boaz's puzzle (used on the main page card) |
+
+## How it is held, and the notation
+
+The page, the model and the pictures all use one way of holding the puzzle. It's how Boaz holds it:
+
+- The **star face points at you**, like a picture. That's the **front layer**. The other layer is the **back layer**.
+- The slice line runs **up and down** through the centre disc. The left hand holds the left half still. The right hand turns the right half.
+
+Moves:
+
+| Move | Meaning |
+| --- | --- |
+| `F` | Front layer one click (60°) clockwise, as you look at it |
+| `B` | Back layer one click clockwise, seen from behind (it looks anticlockwise from the front) |
+| `'`, `2` | Turn the other way, turn two clicks |
+| `/` | Right half turned 180° about the left-right axis; its front and back pieces trade places |
+| `flip` | Not a puzzle move: roll the whole puzzle over, top edge towards you, so the back layer faces you and the slice stays on the right |
+
+Positions in each layer, named as you look at the star face: RU (right-up), R (right), RD (right-down), LD (left-down), L (left), LU (left-up). Back-layer pictures are drawn as if seen through the front layer, so back RU is right behind front RU.
+
+These names are this site's own. Square-1 puzzles have no standard names for piece positions. An earlier version of the page held the puzzle star-up (`U`/`D`, top/bottom, RB/RF/LF/LB); it was changed because that was confusing in the hand. The model logic did not change, only the names.
 
 ## Assumptions (from one photo, not yet checked on the puzzle)
 
 - 6 equal 60° pieces per layer, so the puzzle can't change shape.
 - Layers turn in 60° clicks.
-- The slice turns the right half 180° and swaps 3 top pieces with 3 bottom pieces.
+- The slice turns the right half 180° and swaps 3 front pieces with 3 back pieces.
 - The centre disc turns with the slice. Sequences with an even number of `/` leave it as it was.
 - No middle layer that changes during a solve.
-
-`flip` in the model is not a puzzle move: it turns the whole puzzle over front to back, so the slice stays on the right.
 
 ## The sequences (all in `model.py`)
 
 | Name | Moves | Effect |
 | --- | --- | --- |
-| Exchange | `/ U /` | top LB goes down to bottom RF; bottom RB comes up to top LF |
-| A | `/ D / U' D' / U /` | swaps top RF↔LF and bottom RF↔LF |
-| Top 3-cycles | `A U' A U`, `A U A U'` | three top pieces, bottom unchanged |
-| Bottom 3-cycles | `A D' A D`, `A D A D'` | three bottom pieces, top unchanged |
-| P (parity) | `U' D / D2 / D' / U / D2 / D / D2 / D2 /` | swaps top RF↔LF only |
-| Worked examples | `U2 D' / U /`, `U' A U' A U U`, `D2`, `flip U' P U flip` | the examples drawn on the page; each picture starts from the state the sequence solves |
+| Exchange | `/ F /` | front LU goes to back RD; back RU comes to front LD |
+| A | `/ B / F' B' / F /` | swaps front RD↔LD and back RD↔LD |
+| Front 3-cycles | `A F' A F`, `A F A F'` | three front pieces, back unchanged |
+| Back 3-cycles | `A B' A B`, `A B A B'` | three back pieces, front unchanged |
+| P (parity) | `F' B / B2 / B' / F / B2 / B / B2 / B2 /` | swaps front RD↔LD only |
+| Worked examples | `F2 B' / F /`, `F' A F' A F F`, `B2`, `flip F' P F flip` | the examples drawn on the page; each picture starts from the state the sequence solves |
 
 ## Open items
 
-- Check the assumptions on the real puzzle: clicks per turn, number of bottom pieces, and how the disc behaves.
+- Check the assumptions on the real puzzle: clicks per turn, number of back pieces, and how the disc behaves.
 - If a middle layer turns out to matter, add it to the model and to Step 4.
