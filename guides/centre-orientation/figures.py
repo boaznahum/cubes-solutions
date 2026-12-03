@@ -56,19 +56,35 @@ class Fig:
         print("wrote img/" + name)
 
 
-def fig_side():
-    f = Fig(900, 330, "Left: red edge at the bottom, red centre and edge arrows point down. After F2, "
-                      "the edge is in the top layer and all arrows point up")
+def fig_fix_side():
+    """R face seen from the right: park the UR edge, turn only the R centre, bring it back."""
+    f = Fig(900, 560, "Six R faces: R2 D R D' R2 takes the UR edge off the R face, turns only the R centre, "
+                      "and brings the edge back. At the end both arrows point up")
     K = "K"
-    f.text(200, 70, "a) before: red edge at the bottom,", 16)
-    f.text(200, 92, "centre and edge arrows point down", 16)
-    f.face(120, 110, [[K, K, K], [K, "R", K], [K, "R", K]], 180)
-    f.step(370, 470, 190, "F2")
-    f.text(650, 70, "b) after F2: edge in the top layer,", 16)
-    f.text(650, 92, "all arrows point up", 16)
-    f.face(570, 110, [[K, "R", K], [K, "R", K], [K, K, K]], 0)
-    f.text(450, 310, "Front face. F2 turns the centre 180°, so start it 180° off.", 14)
-    f.save("side.svg")
+    steps = [("top", 0, 270, "1. start", "edge right, centre 90° off"),
+             ("bottom", 180, 90, "2. R2", "edge goes down to DR"),
+             ("away", 0, 90, "3. D", "edge leaves the R face"),
+             ("away", 0, 180, "4. R", "turns only the centre; edge is safe"),
+             ("bottom", 180, 180, "5. D'", "edge comes back to DR"),
+             ("top", 0, 0, "6. R2", "edge home, both arrows up")]
+    for i, (edge, earr, carr, title, sub) in enumerate(steps):
+        x, y = 70 + 300 * (i % 3), 80 + 280 * (i // 3)
+        for r in range(3):
+            for k in range(3):
+                blue = (r, k) == (1, 1) or (edge == "top" and (r, k) == (0, 1)) or \
+                       (edge == "bottom" and (r, k) == (2, 1))
+                fill = f'fill="{COL["B"]}" class="ln"' if blue else 'class="grey ln"'
+                f.p.append(f'<rect x="{x+k*C}" y="{y+r*C}" width="{C-4}" height="{C-4}" rx="6" {fill} stroke-width="2"/>')
+        f.mark(x + C + 25, y + C + 25, carr, 22)
+        if edge == "top":
+            f.mark(x + C + 25, y + 25, earr, 14)
+        if edge == "bottom":
+            f.mark(x + C + 25, y + 2*C + 25, earr, 14)
+        f.text(x + 80, y - 40, title, 18, True)
+        f.text(x + 80, y - 18, sub, 14)
+        if edge == "away":
+            f.text(x + 80, y + 3*C + 22, "(edge parked at DB, off this face)", 13)
+    f.save("fix-side.svg")
 
 
 def fig_icon():
@@ -87,5 +103,5 @@ def fig_icon():
 
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
-    fig_side()
+    fig_fix_side()
     fig_icon()

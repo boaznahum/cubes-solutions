@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" role="img" aria-label="Six R faces: R2 D R D' R2 takes the UR edge off the R face, turns only the R centre, and brings the edge back. At the end both arrows point up"><style>
+.ln{stroke:#1f1f1c}.ink{fill:#1f1f1c}.grey{fill:#cfcdc6}.arrow{stroke:#1f62c8;fill:none}.head{fill:#1f62c8}
+text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+@media (prefers-color-scheme: dark){
+.ln{stroke:#ecebe6}.ink{fill:#ecebe6}.grey{fill:#55544f}.arrow{stroke:#8fb6f0}.head{fill:#8fb6f0}}
+</style><rect x="70" y="80" width="50" height="50" rx="6" class="grey ln" stroke-width="2"/>
+<rect x="124" y="80" width="50" height="50" rx="6" fill="#2f7fd0" class="ln" stroke-width="2"/>
+<rect x="178" y="80" width="50" height="50" rx="6" class="grey ln" stroke-width="2"/>
+<rect x="70" y="134" width="50" height="50" rx="6" class="grey ln" stroke-width="2"/>
+<rect x="124" y="134" width="50" height="50" rx="6" fill="#2f7fd0" class="ln" stroke-width="2"/>
+<rect x="178" y="134" width="50" height="50" rx="6" class="grey ln" stroke-width="2"/>
+<rect x="70" y="188" width="50" height="50" rx="6" class="grey ln" stroke-width="2"/>
+<rect x="124" y="188" width="50" height="50" rx="6" class="grey ln" stroke-width="2"/>
+<rect x="178" y="188" width="50" height="50" rx="6" class="grey ln" stroke-width="2"/>
+<g transform="translate(149,159) rotate(270)"><path d="M0,-22 L15.4,-2.2 L5.5,-2.2 L5.5,22 L-5.5,22 L-5.5,-2.2 L-15.4,-2.2 Z" fill="#1f1f1c"/></g>
+<g transform="translate(149,105) rotate(0)"><path d="M0,-14 L9.8,-1.4 L3.5,-1.4 L3.5,14 L-3.5,14 L-3.5,-1.4 L-9.8,-1.4 Z" fill="#1f1f1c"/></g>
+<text x="150" y="40" font-size="18" font-weight="600" class="ink" text-anchor="middle">1. start</text>
+<text x="150" y="62" font-size="14" class="ink" text-anchor="middle">edge right, centre 90° off</text>
+<rect x="370" y="80" width="50" height="50" rx="6" class="grey ln" stroke-width="2"/>
+<rect x="424" y="80" width="50" height="50" rx="6" class="grey ln" stroke-width="2"/>
+<rect x="478" y="80" width="50" height="50" rx="6" class="grey ln" stroke-width="2"/>
+<rect x="370" y="134" width="50" height="50" rx="6" class="grey ln" stroke-width="2"/>
+<rect x="424" y="134" width="50" height="50" rx="6" fill="#2f7fd0" class="ln" stroke-width="2"/>
+<rect x="478" y="134" width="50" height="50" rx="6" class="grey ln" stroke-width="2"/>
+<rect x="370" y="188" width="50" height="50" rx="6" class="grey ln" stroke-width="2"/>
+<rect x="424" y="188" width="50" height="50" rx="6" fill="#2f7fd0" class="ln" stroke-width="2"/>
+<rect x="478" y="188" width="50" height="50" rx="6" class="grey ln" stroke-width="2"/>
+<g transform="translate(449,159) rotate(90)"><path d="M0,-22 L15.4,-2.2 L5.5,-2.2 L5.5,22 L-5.5,22 L-5.5,-2.2 L-15.4,-2.2 Z" fill="#1f1f1c"/></g>
+<g transform="translate(449,213) rotate(180)"><path d="M0,-14 L9.8,-1.4 L3.5,-1.4 L3.5,14 L-3.5,14 L-3.5,-1.4 L-9.8,-1.4 Z" fill="#1f1f1c"/></g>
+<text x="450" y="40" font-size="18" font-weight="600" class="ink" text-anchor="middle">2. R2</text>
+<text x="450" y="62" font-size="14" class="ink" text-anchor="middle">edge goes down to DR</text>
+<rect x="670" y="80" width="50" height="50" rx="6" class="grey ln" stroke-width="2"/>
+<rect x="724" y="80" width="50" height="50" rx="6" class="grey ln" stroke-width="2"/>
+<rect x="778" y="80" width="50" height="50" rx="6" class="grey ln" stroke-width="2"/>
+<rect x="670" y="134" width="50" height="50" rx="6" class="grey ln" stroke-width="2"/>
+<rect x="724" y="134" width="50" height="50" rx="6" fill="#2f7fd0" class="ln" stroke-width="2"/>
+<rect x="778" y="134" width="50" height="50" rx="6" class="grey ln" stroke-width="2"/>
+<rect x="670" y="188" width="50" height="50" rx="6" class="grey ln" stroke-width="2"/>
+<rect x="724" y="188" width="50" height="50" rx="6" class="grey ln" stroke-width="2"/>
+<rect x="778" y="188" width="50" height="50" rx="6" class="grey ln" stroke-width="2"/>
+<g transform="translate(749,159) rotate(90)"><path d="M0,-22 L15.4,-2.2 L5.5,-2.2 L5.5,22 L-5.5,22 L-5.5,-2.2 L-15.4,-2.2 Z" fill="#1f1f1c"/></g>
+<text x="750" y="40" font-size="18" font-weight="600" class="ink" text-anchor="middle">3. D</text>
+<text x="750" y="62" font-size="14" class="ink" text-anchor="middle">edge leaves the R face</text>
+<text x="750" y="264" font-size="13" class="ink" text-anchor="middle">(edge parked at DB, off this face)</text>
+<rect x="70" y="360" width="50" height="50" rx="6" class="grey ln" stroke-width="2"/>
+<rect x="124" y="360" width="50" height="50" rx="6" class="grey ln" stroke-width="2"/>
+<rect x="178" y="360" width="50" height="50" rx="6" class="grey ln" stroke-width="2"/>
+<rect x="70" y="414" width="50" height="50" rx="6" class="grey ln" stroke-width="2"/>
+<rect x="124" y="414" width="50" height="50" rx="6" fill="#2f7fd0" class="ln" stroke-width="2"/>
+<rect x="178" y="414" width="50" height="50" rx="6" class="grey ln" stroke-width="2"/>
+<rect x="70" y="468" width="50" height="50" rx="6" class="grey ln" stroke-width="2"/>
+<rect x="124" y="468" width="50" height="50" rx="6" class="grey ln" stroke-width="2"/>
+<rect x="178" y="468" width="50" height="50" rx="6" class="grey ln" stroke-width="2"/>
+<g transform="translate(149,439) rotate(180)"><path d="M0,-22 L15.4,-2.2 L5.5,-2.2 L5.5,22 L-5.5,22 L-5.5,-2.2 L-15.4,-2.2 Z" fill="#1f1f1c"/></g>
+<text x="150" y="320" font-size="18" font-weight="600" class="ink" text-anchor="middle">4. R</text>
+<text x="150" y="342" font-size="14" class="ink" text-anchor="middle">turns only the centre; edge is safe</text>
+<text x="150" y="544" font-size="13" class="ink" text-anchor="middle">(edge parked at DB, off this face)</text>
+<rect x="370" y="360" width="50" height="50" rx="6" class="grey ln" stroke-width="2"/>
+<rect x="424" y="360" width="50" height="50" rx="6" class="grey ln" stroke-width="2"/>
+<rect x="478" y="360" width="50" height="50" rx="6" class="grey ln" stroke-width="2"/>
+<rect x="370" y="414" width="50" height="50" rx="6" class="grey ln" stroke-width="2"/>
+<rect x="424" y="414" width="50" height="50" rx="6" fill="#2f7fd0" class="ln" stroke-width="2"/>
+<rect x="478" y="414" width="50" height="50" rx="6" class="grey ln" stroke-width="2"/>
+<rect x="370" y="468" width="50" height="50" rx="6" class="grey ln" stroke-width="2"/>
+<rect x="424" y="468" width="50" height="50" rx="6" fill="#2f7fd0" class="ln" stroke-width="2"/>
+<rect x="478" y="468" width="50" height="50" rx="6" class="grey ln" stroke-width="2"/>
+<g transform="translate(449,439) rotate(180)"><path d="M0,-22 L15.4,-2.2 L5.5,-2.2 L5.5,22 L-5.5,22 L-5.5,-2.2 L-15.4,-2.2 Z" fill="#1f1f1c"/></g>
+<g transform="translate(449,493) rotate(180)"><path d="M0,-14 L9.8,-1.4 L3.5,-1.4 L3.5,14 L-3.5,14 L-3.5,-1.4 L-9.8,-1.4 Z" fill="#1f1f1c"/></g>
+<text x="450" y="320" font-size="18" font-weight="600" class="ink" text-anchor="middle">5. D'</text>
+<text x="450" y="342" font-size="14" class="ink" text-anchor="middle">edge comes back to DR</text>
+<rect x="670" y="360" width="50" height="50" rx="6" class="grey ln" stroke-width="2"/>
+<rect x="724" y="360" width="50" height="50" rx="6" fill="#2f7fd0" class="ln" stroke-width="2"/>
+<rect x="778" y="360" width="50" height="50" rx="6" class="grey ln" stroke-width="2"/>
+<rect x="670" y="414" width="50" height="50" rx="6" class="grey ln" stroke-width="2"/>
+<rect x="724" y="414" width="50" height="50" rx="6" fill="#2f7fd0" class="ln" stroke-width="2"/>
+<rect x="778" y="414" width="50" height="50" rx="6" class="grey ln" stroke-width="2"/>
+<rect x="670" y="468" width="50" height="50" rx="6" class="grey ln" stroke-width="2"/>
+<rect x="724" y="468" width="50" height="50" rx="6" class="grey ln" stroke-width="2"/>
+<rect x="778" y="468" width="50" height="50" rx="6" class="grey ln" stroke-width="2"/>
+<g transform="translate(749,439) rotate(0)"><path d="M0,-22 L15.4,-2.2 L5.5,-2.2 L5.5,22 L-5.5,22 L-5.5,-2.2 L-15.4,-2.2 Z" fill="#1f1f1c"/></g>
+<g transform="translate(749,385) rotate(0)"><path d="M0,-14 L9.8,-1.4 L3.5,-1.4 L3.5,14 L-3.5,14 L-3.5,-1.4 L-9.8,-1.4 Z" fill="#1f1f1c"/></g>
+<text x="750" y="320" font-size="18" font-weight="600" class="ink" text-anchor="middle">6. R2</text>
+<text x="750" y="342" font-size="14" class="ink" text-anchor="middle">edge home, both arrows up</text></svg>

@@ -16,9 +16,9 @@
   <ol class="toc">
     <li><a href="#which">Which puzzles</a></li>
     <li><a href="#rule">The one rule</a></li>
-    <li><a href="#first">Step 1: the first layer, on top</a></li>
+    <li><a href="#first">Step 1: top centre and top edges</a></li>
     <li><a href="#sides">Step 2: the side centres</a></li>
-    <li><a href="#layers">Step 3: turn it over, middle layer</a></li>
+    <li><a href="#layers">Step 3: top corners, turn it over, middle layer</a></li>
     <li><a href="#last-layer">Step 4: last-layer algorithms</a></li>
     <li><a href="#top">Step 5: the last centre</a></li>
   </ol>
@@ -33,19 +33,28 @@
   <p>So you can always tell what a sequence does to a centre: add up the quarter turns of that face (<code>'</code> counts −1, <code>2</code> counts +2). If the total is 0, or a multiple of 4, the centre ends as it started.</p>
   <p class="note">Turning the whole cube over changes nothing, so it's fine. Slice moves (<code>M E S</code>) move the centres around, so this page doesn't use them.</p>
 
-  <h2 id="first">3. Step 1: the first layer, on top</h2>
-  <p>Build the first layer on top (U), as usual, and build it oriented correctly: its centre counts as one of the layer's pieces. The layer is done only when every arrow on it points the right way, the centre too.</p>
+  <h2 id="first">3. Step 1: top centre and top edges</h2>
+  <p>Build the first layer on top (U), but only its centre and its four edges for now, oriented correctly. The centre counts as one of the layer's pieces: every arrow on top must point the right way, the centre too. Leave the top corners for Step 3.</p>
 
   <h2 id="sides">4. Step 2: the side centres</h2>
-  <p>A side centre can be turned freely until its own first-layer edge is in. So just before you insert that edge, turn that side until its centre is ready.</p>
-  <p>Allow for the insert move. <code>F2</code> turns the centre 180°, so start it 180° off. <code>F</code> turns it 90° clockwise, so start it 90° anticlockwise.</p>
+  <p>Now each top edge is right and tied to the top centre. Each side centre is the free one. Say the R centre is wrong. Turning R would carry the UR edge off the top.</p>
+  <p>So park the edge: take it off the R face, turn R, and bring it back the same way.</p>
   <figure>
-    <img src="img/side.svg" alt="Left: front face with the red edge at the bottom; the red centre arrow and the edge arrow both point down. After F2 the edge is at the top, in the first layer, and both arrows point up">
-    <figcaption>Before <code>F2</code>, the red centre points down, like the edge. After <code>F2</code>, both point up.</figcaption>
+    <img src="img/fix-side.svg" alt="Six R faces. 1: the UR edge points up, the centre points left. 2 after R2: the edge is at the bottom. 3 after D: the edge is off the R face. 4 after R: only the centre turned. 5 after D': the edge is back at the bottom. 6 after R2: the edge is home and both arrows point up">
+    <figcaption>The R face, seen from the right. <code>R2 D</code> parks the UR edge at DB. <code>R</code> turns only the centre. <code>D' R2</code> brings the edge home.</figcaption>
   </figure>
+  <p>Only the middle move changes, by how far the centre is off:</p>
+  <table>
+    <tr><th>R centre needs</th><th>Sequence</th></tr>
+    <tr><td>90° clockwise</td><td><code>R2 D R D' R2</code></td></tr>
+    <tr><td>180°</td><td><code>R2 D R2 D' R2</code></td></tr>
+    <tr><td>90° anticlockwise</td><td><code>R2 D R' D' R2</code></td></tr>
+  </table>
+  <p>The top centre and all four top edges stay as they were. For another side, turn the whole cube so that side is on the right.</p>
+  <p class="note">Do this before the top corners. The R face also carries two top corners, and these sequences move them.</p>
 
-  <h2 id="layers">5. Step 3: turn it over, middle layer</h2>
-  <p>Turn the whole cube over, so the first layer is at the bottom. From here on, U is the last layer.</p>
+  <h2 id="layers">5. Step 3: top corners, turn it over, middle layer</h2>
+  <p>Put in the top corners as usual. Then turn the whole cube over, so the first layer is at the bottom. From here on, U is the last layer.</p>
   <p>The usual beginner sequences turn each side face as far back as forward. So they don't change the side centres. Keep using them as normal.</p>
   <table>
     <tr><th>Sequence</th><th>Side-face turns</th><th>Centres</th></tr>

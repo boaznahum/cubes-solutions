@@ -124,21 +124,26 @@ TABLE = [
 SIDES = "DLRFB"
 
 CHECKS = [
-    ("Example: F2 turns the front centre 180 deg and lifts the DF edge to UF", "F2"),
-] + [(f"Table: {n}", m) for n, m, _ in TABLE] + [
+] + [(f"Step 2: {s}", s) for s in ("R2 D R D' R2", "R2 D R2 D' R2", "R2 D R' D' R2")] + [(f"Table: {n}", m) for n, m, _ in TABLE] + [
     ("Last centre: (U R L U2 R' L') x2 turns only the U centre, 180 deg", FIX),
 ]
 
 
-def check_example2():
-    # Before: the red top-layer edge at the bottom (DF), red centre 180 deg off
-    # = the solved front turned by F2.
-    st = run("F2")
-    assert centre_turn(st, "F") == 180
-    assert st[(0, -1, 1)][0] == (0, 1, 1)   # the UF edge is at DF
-    st = run("F2", st)
-    assert changed(st) == []
-    print("ok  " + CHECKS[0][0])
+SIDE_FIX = [("R2 D R D' R2", 90), ("R2 D R2 D' R2", 180), ("R2 D R' D' R2", 270)]
+
+
+def check_side_fix():
+    # Top centre and top edges solved: these turn only the R centre among them.
+    for seq, turn in SIDE_FIX:
+        st = run(seq)
+        assert centre_turn(st, "R") == turn
+        for p, (home, o) in st.items():
+            if home[1] == 1 and kind(home) != "corner":     # U centre and the 4 U edges
+                assert p == home and o == I, (seq, home)
+        # ...but the top corners on R do move, so this comes before the corners
+        assert any(st[p][0] != p for p in [(1, 1, 1), (1, 1, -1)])
+        print(f"ok  Step 2: {seq} turns the R centre {turn} deg clockwise; "
+              "U centre and U edges stay; top corners on R move")
 
 
 def check_table():
@@ -180,7 +185,7 @@ def check_last_centre_rule():
 
 
 if __name__ == "__main__":
-    check_example2()
+    check_side_fix()
     check_table()
     check_fix()
     check_last_centre_rule()
