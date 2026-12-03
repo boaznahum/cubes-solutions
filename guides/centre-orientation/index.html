@@ -16,11 +16,11 @@
   <ol class="toc">
     <li><a href="#which">Which puzzles</a></li>
     <li><a href="#rule">The one rule</a></li>
-    <li><a href="#bottom">Step 1: the bottom centre</a></li>
+    <li><a href="#first">Step 1: the first layer, on top</a></li>
     <li><a href="#sides">Step 2: the side centres</a></li>
-    <li><a href="#layers">Step 3: the rest of the first two layers</a></li>
+    <li><a href="#layers">Step 3: turn it over, middle layer</a></li>
     <li><a href="#last-layer">Step 4: last-layer algorithms</a></li>
-    <li><a href="#top">Step 5: the top centre</a></li>
+    <li><a href="#top">Step 5: the last centre</a></li>
   </ol>
 
   <h2 id="which">1. Which puzzles</h2>
@@ -31,24 +31,21 @@
   <h2 id="rule">2. The one rule</h2>
   <p><strong>A centre turns only when its own face turns.</strong> Each quarter turn of that face turns its centre 90°. Nothing else changes a centre.</p>
   <p>So you can always tell what a sequence does to a centre: add up the quarter turns of that face (<code>'</code> counts −1, <code>2</code> counts +2). If the total is 0, or a multiple of 4, the centre ends as it started.</p>
-  <p class="note">Slice moves (<code>M E S</code>) and whole-cube turns move centres around, so this page doesn't use them.</p>
+  <p class="note">Turning the whole cube over changes nothing, so it's fine. Slice moves (<code>M E S</code>) move the centres around, so this page doesn't use them.</p>
 
-  <h2 id="bottom">3. Step 1: the bottom centre</h2>
-  <p>Build the cross around the bottom centre's arrow, not around the side centres. Put each cross edge where the centre's arrow says it belongs. Then turn D until the edges match the sides.</p>
-  <figure>
-    <img src="img/bottom.svg" alt="Left: the bottom face with the cross built; the centre and all four edge arrows point right, at the red edge, but the edges don't match the side centres. After D', all arrows point at the red side and the edges match the sides">
-    <figcaption>The bottom centre and the cross edges turn together under D. Once they agree with each other, one D turn makes them agree with the sides.</figcaption>
-  </figure>
+  <h2 id="first">3. Step 1: the first layer, on top</h2>
+  <p>Build the first layer on top (U), as usual, and build it oriented correctly: its centre counts as one of the layer's pieces. The layer is done only when every arrow on it points the right way, the centre too.</p>
 
   <h2 id="sides">4. Step 2: the side centres</h2>
-  <p>A side centre can be turned freely until its own cross edge is in. So just before you insert a cross edge, turn that side until its centre is ready.</p>
+  <p>A side centre can be turned freely until its own first-layer edge is in. So just before you insert that edge, turn that side until its centre is ready.</p>
   <p>Allow for the insert move. <code>F2</code> turns the centre 180°, so start it 180° off. <code>F</code> turns it 90° clockwise, so start it 90° anticlockwise.</p>
   <figure>
-    <img src="img/side.svg" alt="Left: front face with the red edge on top; the red centre arrow and the edge arrow both point down. After F2 the edge is at the bottom, in the cross, and both arrows point up">
+    <img src="img/side.svg" alt="Left: front face with the red edge at the bottom; the red centre arrow and the edge arrow both point down. After F2 the edge is at the top, in the first layer, and both arrows point up">
     <figcaption>Before <code>F2</code>, the red centre points down, like the edge. After <code>F2</code>, both point up.</figcaption>
   </figure>
 
-  <h2 id="layers">5. Step 3: the rest of the first two layers</h2>
+  <h2 id="layers">5. Step 3: turn it over, middle layer</h2>
+  <p>Turn the whole cube over, so the first layer is at the bottom. From here on, U is the last layer.</p>
   <p>The usual beginner sequences turn each side face as far back as forward. So they don't change the side centres. Keep using them as normal.</p>
   <table>
     <tr><th>Sequence</th><th>Side-face turns</th><th>Centres</th></tr>
@@ -69,7 +66,7 @@
   </table>
   <p>If an algorithm turns a side centre, either use a different one, or undo it: for the U-perm above, the R centre needs one more turn clockwise. While the top layer is unsolved you can't just turn R, so it's simpler to pick an algorithm whose count is 0.</p>
 
-  <h2 id="top">7. Step 5: the top centre</h2>
+  <h2 id="top">7. Step 5: the last centre</h2>
   <p>With every piece solved and the other five centres right, the top centre is either right or <strong>180°</strong> off. It is never 90° off. If it's 180° off, do:</p>
   <pre>(U R L U2 R' L') ×2</pre>
   <p>That's 12 turns: <code>U R L U2 R' L'</code>, then the same again. Only the top centre changes.</p>

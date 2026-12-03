@@ -3,8 +3,8 @@ which way each centre is turned (as on a picture cube, a supercube, or the
 3x3 Octahedron's tips).
 
 Notation: U D L R F B turn that face 90 deg clockwise, seen from outside;
-' = the other way, 2 = 180 deg. Whole-cube turns and slice moves are not
-modelled (the page says slice moves move centres).
+' = the other way, 2 = 180 deg. Slice moves are not modelled (the page
+says they move centres). Whole-cube turns change nothing, so they need no model.
 
 Run:  python3 model.py        (prints each check; fails loudly if one is wrong)
 """
@@ -124,37 +124,21 @@ TABLE = [
 SIDES = "DLRFB"
 
 CHECKS = [
-    ("Example 1: the bottom centre and the cross edges turn together under D", "D'"),
-    ("Example 2: F2 turns the front centre 180 deg and drops the UF edge to DF", "F2"),
+    ("Example: F2 turns the front centre 180 deg and lifts the DF edge to UF", "F2"),
 ] + [(f"Table: {n}", m) for n, m, _ in TABLE] + [
     ("Last centre: (U R L U2 R' L') x2 turns only the U centre, 180 deg", FIX),
 ]
 
 
-def cross_edges(p):
-    return kind(p) == "edge" and p[1] == -1
-
-
-def check_example1():
-    # Cross built around the bottom centre's arrow = the solved bottom turned by one D.
-    st = run("D")
-    assert centre_turn(st, "D") == 90
-    for p, (home, o) in st.items():
-        if cross_edges(home):
-            assert p != home            # the cross edges sit one place round ...
-    st = run("D'", st)                  # ... and one D' fixes centre and edges together
-    assert changed(st) == []
-    print("ok  " + CHECKS[0][0])
-
-
 def check_example2():
-    # Before: red edge on top (UF), red centre 180 deg off = solved front turned by F2.
+    # Before: the red top-layer edge at the bottom (DF), red centre 180 deg off
+    # = the solved front turned by F2.
     st = run("F2")
     assert centre_turn(st, "F") == 180
-    assert st[(0, 1, 1)][0] == (0, -1, 1)   # the DF edge is at UF
+    assert st[(0, -1, 1)][0] == (0, 1, 1)   # the UF edge is at DF
     st = run("F2", st)
     assert changed(st) == []
-    print("ok  " + CHECKS[1][0])
+    print("ok  " + CHECKS[0][0])
 
 
 def check_table():
@@ -196,7 +180,6 @@ def check_last_centre_rule():
 
 
 if __name__ == "__main__":
-    check_example1()
     check_example2()
     check_table()
     check_fix()

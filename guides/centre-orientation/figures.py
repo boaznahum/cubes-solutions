@@ -56,44 +56,17 @@ class Fig:
         print("wrote img/" + name)
 
 
-def bottom(f, x, y, edges, deg, title, sub):
-    """Bottom face seen from below, with the cross edges' side stickers and the side centres."""
-    f.text(x + 80, y - 95, title, 18, True)
-    f.text(x + 80, y - 73, sub, 15)
-    f.face(x, y, [["K", "W", "K"], ["W", "W", "W"], ["K", "W", "K"]], deg)
-    tab = {"N": (x + C, y - 14, C - 4, 10), "S": (x + C, y + 3*C, C - 4, 10),
-           "W": (x - 14, y + C, 10, C - 4), "E": (x + 3*C, y + C, 10, C - 4)}
-    for p, c in edges.items():
-        a, b, w, h = tab[p]
-        f.p.append(f'<rect x="{a}" y="{b}" width="{w}" height="{h}" fill="{COL[c]}" class="ln" stroke-width="1.5"/>')
-    side = {"N": ("R", x + C, y - 50, C - 4, 28), "E": ("B", x + 3*C + 22, y + C, 28, C - 4),
-            "S": ("O", x + C, y + 3*C + 22, C - 4, 28), "W": ("G", x - 50, y + C, 28, C - 4)}
-    for c, a, b, w, h in side.values():
-        f.p.append(f'<rect x="{a}" y="{b}" width="{w}" height="{h}" rx="4" fill="{COL[c]}" class="ln" '
-                   'stroke-width="2" stroke-dasharray="4 3"/>')
-
-
-def fig_bottom():
-    f = Fig(900, 420, "Left: cross built around the bottom centre, all arrows point right. "
-                      "After D', all arrows point at the red side and the edges match the sides")
-    bottom(f, 110, 175, {"N": "G", "E": "R", "S": "B", "W": "O"}, 90, "a) cross built", "arrows point at the red edge")
-    bottom(f, 560, 175, {"N": "R", "E": "B", "S": "O", "W": "G"}, 0, "b) after D'", "edges match the sides")
-    f.step(370, 470, 255, "D'")
-    f.text(450, 405, "Bottom face seen from below. Dashed: the side centres, which don't move.", 14)
-    f.save("bottom.svg")
-
-
 def fig_side():
-    f = Fig(900, 330, "Left: red edge on top, red centre and edge arrows point down. After F2, "
-                      "the edge is in the cross and all arrows point up")
+    f = Fig(900, 330, "Left: red edge at the bottom, red centre and edge arrows point down. After F2, "
+                      "the edge is in the top layer and all arrows point up")
     K = "K"
-    f.text(200, 70, "a) before: red edge on top,", 16)
+    f.text(200, 70, "a) before: red edge at the bottom,", 16)
     f.text(200, 92, "centre and edge arrows point down", 16)
-    f.face(120, 110, [[K, "R", K], [K, "R", K], [K, K, K]], 180)
+    f.face(120, 110, [[K, K, K], [K, "R", K], [K, "R", K]], 180)
     f.step(370, 470, 190, "F2")
-    f.text(650, 70, "b) after F2: edge in the cross,", 16)
+    f.text(650, 70, "b) after F2: edge in the top layer,", 16)
     f.text(650, 92, "all arrows point up", 16)
-    f.face(570, 110, [[K, K, K], [K, "R", K], [K, "R", K]], 0)
+    f.face(570, 110, [[K, "R", K], [K, "R", K], [K, K, K]], 0)
     f.text(450, 310, "Front face. F2 turns the centre 180°, so start it 180° off.", 14)
     f.save("side.svg")
 
@@ -114,6 +87,5 @@ def fig_icon():
 
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
-    fig_bottom()
     fig_side()
     fig_icon()

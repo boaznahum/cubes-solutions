@@ -10,21 +10,21 @@ A technique page, not one puzzle: how to orient the centres on any 3x3-type puzz
 | --- | --- |
 | `index.html` | The page: the rule, five steps, the algorithm table |
 | `model.py` | A 3x3 that tracks centre turns; checks every sequence and claim on the page |
-| `figures.py` | Draws `img/bottom.svg`, `img/side.svg` and `img/icon.svg` (arrows-cube style) |
+| `figures.py` | Draws `img/side.svg` and `img/icon.svg` (arrows-cube style) |
 
 ## The method
 
 1. The rule: a centre turns only when its own face turns, 90° per quarter turn.
-2. Bottom centre: build the cross around its arrow, then turn D to match the sides.
-3. Side centres: turn each one right just before its cross edge goes in, allowing for the insert move (`F2` = 180°).
-4. First two layers: beginner sequences turn each side as far back as forward, so they're safe.
+2. First layer on top (U), built oriented correctly: its centre counts as one of its pieces.
+3. Side centres: turn each one right just before its first-layer edge goes in, allowing for the insert move (`F2` = 180°).
+4. Turn the cube over (first layer at the bottom). Middle layer: beginner sequences turn each side as far back as forward, so they're safe.
 5. Last layer: check each algorithm by counting quarter turns per side face. Of the ones on the page, only the U-perm `R2 U R U R' U' R' U' R' U R'` turns a side centre (R, 90° anticlockwise).
-6. Top centre: right or 180° off; fix with `(U R L U2 R' L') ×2`.
+6. Last centre (now on top): right or 180° off; fix with `(U R L U2 R' L') ×2`.
 
 ## Assumptions
 
 - A normal 3x3 mechanism; "right" means as in the solved puzzle.
-- No slice moves or whole-cube turns (they move centres; the model doesn't cover them).
+- No slice moves (they move centres; the model doesn't cover them). Whole-cube turns are fine.
 
 ## Open items
 
