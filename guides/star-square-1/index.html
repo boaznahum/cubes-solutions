@@ -35,6 +35,10 @@
     <li>Turn the top layer. Count how many clicks make a full circle. Six means 60° steps, which this guide assumes. Twelve means 30° steps and pieces of two sizes, so the puzzle can change shape like a classic Square-1.</li>
     <li>Look at the bottom. Count its pieces and check they match the top ones.</li>
   </ol>
+  <figure>
+    <img src="img/check.svg" alt="Left: a top layer with the six clicks of one full turn numbered 1 to 6. Right: top and bottom layers, each with six equal pieces">
+    <figcaption>Six clicks and six equal pieces in each layer: this guide fits your puzzle.</figcaption>
+  </figure>
   <p>If every piece is the same 60° wedge, the puzzle can never change shape. That removes the hardest stage of a normal Square-1. All that's left is putting the colours in the right places.</p>
 
   <h2 id="notation">2. Notation and how to hold it</h2>
@@ -95,6 +99,10 @@
     <li>Do <code>/ U /</code>. Each wrong piece has moved to its own layer.</li>
     <li>Repeat until both layers are one colour. There are always the same number of wrong pieces on top and on the bottom, so they always pair up.</li>
   </ol>
+  <figure>
+    <img src="img/step2-use.svg" alt="Four frames: piece a is wrong on top and piece b is wrong below; U2 brings a to top LB; D' brings b to bottom RB; / U / leaves both layers one colour">
+    <figcaption>One example. U2 brings piece a to top LB, D' brings piece b to bottom RB, then <code>/ U /</code> sends each to its own layer.</figcaption>
+  </figure>
   <p>You can usually do this step by sight once you've used the sequence a few times.</p>
 
   <h2 id="step3">5. Step 3: put each layer in order</h2>
@@ -126,11 +134,23 @@
     <li><strong>Bottom layer.</strong> Do the same with D setups and the bottom 3-cycles.</li>
     <li><strong>Line up the layers.</strong> Turn D until the bottom side colours match the top ones above them.</li>
   </ol>
+  <figure>
+    <img src="img/step3-example.svg" alt="Four top views: pieces at LF, L and LB out of order; U' moves them to RF, LF and L; A U' A U cycles them; U turns the layer back and it is solved">
+    <figcaption>One example. U' sets the three pieces up at RF, LF and L. <code>A U' A U</code> cycles them. U undoes the setup.</figcaption>
+  </figure>
+  <figure>
+    <img src="img/step3-align.svg" alt="Before: both layers in order but the bottom is two clicks off. After D2: each bottom piece sits under the top piece with the same number">
+    <figcaption>Both layers are in order but don't line up. D2 turns the bottom until each piece sits under its partner.</figcaption>
+  </figure>
   <p>If the last two pieces in a layer are swapped and no 3-cycle fixes them, that's parity. Go to Step 4.</p>
 
   <h2 id="step4">6. Step 4: parity and the centre disc</h2>
   <p>Parity means two pieces are swapped and nothing else is wrong. 3-cycles can't fix it. There are two cases.</p>
   <p><strong>Both layers have a swapped pair.</strong> Turn U so the two swapped top pieces are at right-front and left-front. Turn D so the two swapped bottom pieces are directly under them. Do A once. That fixes both layers.</p>
+  <figure>
+    <img src="img/step4-both.svg" alt="Before: top RF and LF swapped and the two bottom pieces under them swapped. After A: both layers fixed">
+    <figcaption>Swapped pairs at top RF, LF and under them: A fixes both at once.</figcaption>
+  </figure>
   <p><strong>Only one layer has a swapped pair.</strong> Use the parity sequence <strong>P</strong>. It swaps the top right-front and left-front pieces and moves nothing else:</p>
   <pre>P = U' D / D2 / D' / U / D2 / D / D2 / D2 /</pre>
   <figure>
@@ -139,8 +159,12 @@
   <ol>
     <li>Turn U so the swapped pair sits at right-front and left-front.</li>
     <li>Do P. The layers end up lined up as before.</li>
-    <li>If the swapped pair is in the bottom layer, turn the whole puzzle upside down and do the same.</li>
+    <li>If the swapped pair is in the bottom layer, turn the whole puzzle over, front to back, so the slice stays on the right. The pair is now on top. Turn U so it sits at right-front and left-front, do P, turn U back, and turn the puzzle back over.</li>
   </ol>
+  <figure>
+    <img src="img/step4-flip.svg" alt="Five frames: a pair swapped at bottom L and LB; after flipping the puzzle it is on top; U' brings it to RF and LF; P fixes it; U and flipping back give the solved puzzle">
+    <figcaption>One example: flip, U', P, then U and flip back.</figcaption>
+  </figure>
   <p><strong>Centre disc.</strong> Each <code>/</code> turns the disc's halves. A, P, the 3-cycles and <code>/ U /</code> all use an even number of <code>/</code> moves, so they never change the disc. If the disc looks split (two colours on top) when you start Step 2, do one <code>/</code> first and then carry on.</p>
   <p class="note">All sequences in this guide were checked on a computer model of the puzzle as described in Section 1, with 6 equal pieces per layer and the slice on the right. If your puzzle also has a middle layer, the same sequences still move the top and bottom pieces this way, but you may need one more step to fix the middle.</p>
 

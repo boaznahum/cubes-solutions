@@ -10,7 +10,7 @@ A Square-1 variant with a six-pointed star face: 6 pieces per layer and one slic
 | --- | --- |
 | `index.html` | The solution page: notation, 4 steps, practice |
 | `model.py` | The puzzle model; asserts what every sequence on the page does |
-| `figures.py` | Draws `img/notation.svg`, `img/slice.svg`, `img/walkthrough.svg`, `img/step1.svg` … `img/step4.svg` (walkthrough is computed from `model.py`) |
+| `figures.py` | Draws every picture in `img/`: `check`, `notation`, `slice`, `step1`, `step2`, `walkthrough`, `step2-use`, `step3`, `step3-example`, `step3-align`, `step4`, `step4-both`, `step4-flip` (`.svg`). The walkthrough and the worked examples are drawn from `model.py` states |
 | `img/photo.jpg` | Boaz's puzzle (used on the main page card) |
 
 ## Assumptions (from one photo, not yet checked on the puzzle)
@@ -21,6 +21,8 @@ A Square-1 variant with a six-pointed star face: 6 pieces per layer and one slic
 - The centre disc turns with the slice. Sequences with an even number of `/` leave it as it was.
 - No middle layer that changes during a solve.
 
+`flip` in the model is not a puzzle move: it turns the whole puzzle over front to back, so the slice stays on the right.
+
 ## The sequences (all in `model.py`)
 
 | Name | Moves | Effect |
@@ -30,6 +32,7 @@ A Square-1 variant with a six-pointed star face: 6 pieces per layer and one slic
 | Top 3-cycles | `A U' A U`, `A U A U'` | three top pieces, bottom unchanged |
 | Bottom 3-cycles | `A D' A D`, `A D A D'` | three bottom pieces, top unchanged |
 | P (parity) | `U' D / D2 / D' / U / D2 / D / D2 / D2 /` | swaps top RF↔LF only |
+| Worked examples | `U2 D' / U /`, `U' A U' A U U`, `D2`, `flip U' P U flip` | the examples drawn on the page; each picture starts from the state the sequence solves |
 
 ## Open items
 

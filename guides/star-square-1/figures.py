@@ -13,7 +13,7 @@ STYLE = """<style>
 .ink{fill:#161614}.quiet{fill:#3f3e3a}.edge{stroke:#3a3935}.tint{fill:#dcdad2}.cut{stroke:#161614}
 .c1{fill:#3d7fe0}.c2{fill:#ef6a3c}.s1{stroke:#1d5fd0}.s2{stroke:#d9481c}
 .arrow{stroke:#161614;fill:none}.head{fill:#161614}.bad{stroke:#d32020}
-.discA{fill:#1f9e63}.discB{fill:#d23f7a}.topc{fill:#4f8fe6}.botc{fill:#f2a33a}
+.pc{fill:#161614}.discA{fill:#1f9e63}.discB{fill:#d23f7a}.topc{fill:#4f8fe6}.botc{fill:#f2a33a}
 text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 @media (prefers-color-scheme: dark){
 .ink{fill:#f2f1ec}.quiet{fill:#c9c7be}.edge{stroke:#c9c7be}.tint{fill:#45443f}.cut{stroke:#f2f1ec}
@@ -287,6 +287,166 @@ def walkthrough():
     f.save("walkthrough.svg")
 
 
+# ---------------------------------------------------------------- model-drawn pictures
+
+def draw_state(f, cx, cy, R, s, base, label=None, marks=(), names=False):
+    """One layer of model state s. base 0 = top, 6 = bottom (seen from above)."""
+    order = list(ANG)
+    for n, a in ANG.items():
+        piece = s[base + order.index(n)]
+        cls = "topc" if piece < 6 else "botc"
+        thick = piece in marks
+        f.wedge(cx, cy, R, a, f"{cls} edge", 'stroke-width="4.5"' if thick else "")
+        t = label(piece) if label else None
+        if t:
+            x, y = pt(cx, cy, 0.62 * R, a)
+            f.text(x, y + 5, t, size=15, bold=True, cls="pc", anchor="middle")
+        if names:
+            x, y = pt(cx, cy, R + 13, a)
+            f.text(x, y + 4, n, size=11, cls="quiet", anchor="middle")
+    f.add(f'<line x1="{cx}" y1="{cy - R - 8}" x2="{cx}" y2="{cy + R + 8}" class="cut" '
+          f'stroke-width="3" stroke-dasharray="7 4"/>')
+
+
+def step_arrow(f, x1, x2, y, move):
+    f.text((x1 + x2) / 2, y - 10, move, size=14, bold=True, anchor="middle")
+    f.path(f"M{x1 + 4:.1f} {y}L{x2 - 4:.1f} {y}")
+
+
+def frames_two_layers(f, frames, xs, R, label=None, marks=(), y_top=165, y_bot=320):
+    """frames: [(title, state, move into this frame or None, caption lines)]."""
+    for i, ((title, s, move, cap), cx) in enumerate(zip(frames, xs)):
+        f.text(cx, 70, title, bold=True, anchor="middle")
+        draw_state(f, cx, y_top, R, s, 0, label, marks)
+        draw_state(f, cx, y_bot, R, s, 6, label, marks)
+        for j, line in enumerate(cap):
+            f.text(cx, y_bot + R + 32 + 17 * j, line, size=11.5, cls="ink" if j == 0 else "quiet",
+                   anchor="middle")
+        if move:
+            step_arrow(f, xs[i - 1] + R, cx - R, (y_top + y_bot) / 2, move)
+    f.text(24, y_top + 4, "top", size=11.5, bold=True, cls="quiet")
+    f.text(24, y_bot + 4, "bottom", size=11.5, bold=True, cls="quiet")
+
+
+def number(piece):
+    return str(piece % 6 + 1)
+
+
+def check():
+    import model
+    s = model.START
+    f = Fig(760, 350, "Before you start, count two things")
+    cx, cy, R = 150, 175, 70
+    f.text(24, 66, "1. Clicks in one full turn of U", bold=True)
+    draw_state(f, cx, cy, R, s, 0)
+    for k, a in enumerate(range(30, 390, 60)):
+        x, y = pt(cx, cy, R + 20, a)
+        f.text(x, y + 5, str(k + 1), size=15, bold=True, anchor="middle")
+    f.arc(cx, cy, R + 40, 10, 110)
+    f.text(24, 306, "6 clicks: 60° steps. This guide is for that.", size=11.5)
+    f.text(24, 324, "12 clicks: 30° steps and two piece sizes (see Step 1).", size=11.5, cls="quiet")
+    f.text(420, 66, "2. Pieces in each layer", bold=True)
+    for x, base, name in ((500, 0, "top: 6 pieces"), (670, 6, "bottom: 6 pieces")):
+        draw_state(f, x, cy, R, s, base, label=number)
+        f.text(x, cy + R + 32, name, size=11.5, anchor="middle")
+    f.text(420, 306, "Bottom pieces should be the same 60° shape", size=11.5)
+    f.text(420, 324, "as the top ones. Bottom seen from above.", size=11.5, cls="quiet")
+    f.save("check.svg")
+
+
+def step2_use():
+    import model
+    sol = model.EX_STEP2                       # "U2 D' / U /"
+    s0 = model.run(model.invert(sol))
+    a, b = s0[3], s0[11]                       # wrong piece on top (LF), wrong piece below (LB)
+    lab = {a: "a", b: "b"}
+    frames = [("Start", s0, None, ["a: wrong on top", "b: wrong below"]),
+              ("After U2", model.run("U2", s0), "U2", ["a is at top LB"]),
+              ("After D'", model.run("U2 D'", s0), "D'", ["b is at bottom RB"]),
+              ("After / U /", model.run(sol, s0), "/ U /", ["both layers", "one colour"])]
+    f = Fig(760, 470, "Using / U /: set up with U and D first")
+    frames_two_layers(f, frames, (140, 320, 500, 680), 52, label=lab.get, marks=(a, b))
+    f.text(24, 444, "Both layers seen from above. Blue = top colour, orange = bottom colour.",
+           size=11.5, cls="quiet")
+    f.save("step2-use.svg")
+
+
+def step3_example():
+    import model
+    sol = model.EX_STEP3                       # U' (A U' A U) U
+    s0 = model.run(model.invert(sol))
+    A = model.A
+    cyc = (3, 4, 5)
+    states = [("Start", s0, None, ["LF, L, LB are", "out of order"]),
+              ("After U'", model.run("U'", s0), "U'", ["now at RF,", "LF and L"]),
+              ("After A U' A U", model.run(f"U' {A} U' {A} U", s0), "A U' A U", ["cycled into", "order"]),
+              ("After U", model.run(sol, s0), "U", ["setup undone:", "solved"])]
+    f = Fig(760, 330, "A 3-cycle with a setup move (top layer)")
+    cy, R, xs = 165, 56, (115, 305, 495, 685)
+    for i, ((title, s, move, cap), cx) in enumerate(zip(states, xs)):
+        f.text(cx, 70, title, bold=True, anchor="middle")
+        draw_state(f, cx, cy, R, s, 0, label=number, marks=cyc, names=(i == 0))
+        for j, line in enumerate(cap):
+            f.text(cx, cy + R + 44 + 17 * j, line, size=11.5, cls="ink" if j == 0 else "quiet",
+                   anchor="middle")
+        if move:
+            step_arrow(f, xs[i - 1] + R + (24 if i == 1 else 6), cx - R - 6, cy, move)
+    f.text(24, 304, "Numbers show where each piece belongs: 1 at RB, 2 at R, and so on clockwise.",
+           size=11.5, cls="quiet")
+    f.text(24, 321, "The bottom layer doesn't move.", size=11.5, cls="quiet")
+    f.save("step3-example.svg")
+
+
+def step3_align():
+    import model
+    s0 = model.run(model.invert(model.EX_ALIGN))
+    frames = [("Before", s0, None, ["each layer in order,", "bottom turned 2 clicks"]),
+              ("After D2", model.run(model.EX_ALIGN, s0), "D2", ["each bottom piece", "under its partner"])]
+    f = Fig(560, 490, "Line up the layers: turn D until the sides match")
+    frames_two_layers(f, frames, (170, 420), 60, label=number)
+    f.text(24, 470, "Same number = same side colour. Both layers seen from above.",
+           size=11.5, cls="quiet")
+    f.save("step3-align.svg")
+
+
+def step4_both():
+    import model
+    s0 = model.run(model.A)
+    frames = [("Before", s0, None, ["top RF, LF swapped", "and the pair under them"]),
+              ("After A", model.run(model.A, s0), "A", ["both layers fixed"])]
+    f = Fig(560, 490, "Both layers have a swapped pair: do A once")
+    frames_two_layers(f, frames, (170, 420), 60, label=number, marks=(2, 3, 8, 9))
+    f.text(24, 470, "Same number = same side colour. Both layers seen from above.",
+           size=11.5, cls="quiet")
+    f.save("step4-both.svg")
+
+
+def step4_flip():
+    import model
+    P = model.P
+    s0 = model.run(model.invert(model.EX_PARITY))   # bottom L and LB swapped
+    def where(s):                                   # positions of the swapped pair, from the model
+        at = sorted(i for i in range(12) if s[i] in (10, 11))
+        layer = "top" if at[0] < 6 else "bottom"
+        return layer, " and ".join(model.POS[i % 6] for i in at)
+    s1, s2 = model.run("flip", s0), model.run("flip U'", s0)
+    assert where(s2) == ("top", "RF and LF")
+    frames = [("Start", s0, None, ["pair swapped at", "bottom %s" % where(s0)[1]]),
+              ("Flip", s1, "flip", ["pair now on", "%s at %s" % where(s1)]),
+              ("U'", s2, "U'", ["pair at", where(s2)[1]]),
+              ("P", model.run(f"flip U' {P}", s0), "P", ["pair fixed"]),
+              ("U, flip", model.run(model.EX_PARITY, s0), "U flip", ["solved"])]
+    f = Fig(790, 470, "Swapped pair only on the bottom: turn the puzzle over")
+    frames_two_layers(f, frames, (125, 277, 429, 581, 733), 44, label=number, marks=(10, 11),
+                      y_top=160, y_bot=300)
+    f.text(24, 426, "Flip = turn the whole puzzle over, front to back, so the slice stays on the right.",
+           size=11.5, cls="quiet")
+    f.text(24, 444, "After the flip the orange pieces are on top. Both layers seen from above.",
+           size=11.5, cls="quiet")
+    f.save("step4-flip.svg")
+
+
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
-    notation(); slice_move(); step1(); step2(); walkthrough(); step3(); step4()
+    check(); notation(); slice_move(); step1(); step2(); walkthrough(); step2_use()
+    step3(); step3_example(); step3_align(); step4(); step4_both(); step4_flip()
