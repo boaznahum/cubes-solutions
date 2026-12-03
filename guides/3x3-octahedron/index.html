@@ -22,6 +22,7 @@
     <li><a href="#notation">How to hold it, and the notation</a></li>
     <li><a href="#fix">Fix a tip turned 180°</a></li>
     <li><a href="#why">Why it works</a></li>
+    <li><a href="#sources">Sources</a></li>
   </ol>
 
   <h2 id="pieces">1. The pieces</h2>
@@ -70,6 +71,13 @@
   <p>You can also count turns. <code>U</code> turns 1 + 2 + 1 + 2 = 6 quarter turns, so the top tip ends 180° turned. <code>R</code> and <code>L</code> each turn +1 −1 +1 −1 = 0, so their tips end where they started.</p>
   <p><strong>Why one tip at 90° can't happen:</strong> every quarter turn turns one tip 90° and moves 4 face triangles in a cycle, which is an odd swap. So tip quarter turns and face-triangle swaps change together. With every piece home, the swaps are even, so the tip turns must add up to an even number of quarter turns. 180° is two quarter turns. 90° is one.</p>
   <p>On a normal 3x3 this never shows, because a centre has one plain sticker. Here each tip has four.</p>
+
+  <h2 id="sources">Sources</h2>
+  <ul>
+    <li>The puzzle and its pieces: <a href="https://twistypuzzles.com/museum/museum_showitem.php?pkey=401">Trajber's Octahedron at the TwistyPuzzles museum</a> and <a href="https://www.jaapsch.net/puzzles/octahed.htm">Jaap's Puzzle Page: Octahedron</a>.</li>
+    <li>The tip fix is the standard way to turn a 3x3 centre 180° on a "supercube" (a 3x3 whose centres show their turn). See the <a href="https://www.speedsolving.com/wiki/index.php/Supercube">Speedsolving wiki: Supercube</a>, which writes it <code>(L R U2 L' R' U)2</code>. It is the same sequence started at a different point. The idea is old: <a href="https://www.math.rwth-aachen.de/~Martin.Schoenert/Cube-Lovers/Dan_Hoey__Re__Supergroup.html">Dan Hoey on Cube-Lovers (1981)</a> gives <code>(U LR UU L'R')^2</code> and credits Singmaster's book.</li>
+    <li>The version on this page was checked with <a href="model.py">model.py</a>.</li>
+  </ul>
 
   <h2>Open items</h2>
   <ul>

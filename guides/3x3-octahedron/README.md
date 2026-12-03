@@ -43,6 +43,11 @@ Around the tip in the photos, clockwise seen from outside: pink, blue, orange, y
 
 `model.py` also checks the turn directions used on the page, and that tip quarter turns and face-triangle swap parity always match (300 random scrambles). That's the reason a single tip at 90° can't happen.
 
+## Sources
+
+- Puzzle and pieces: [TwistyPuzzles museum: Trajber's Octahedron](https://twistypuzzles.com/museum/museum_showitem.php?pkey=401), [Jaap's Puzzle Page: Octahedron](https://www.jaapsch.net/puzzles/octahed.htm).
+- Tip fix: the standard supercube 180° centre turn. [Speedsolving wiki: Supercube](https://www.speedsolving.com/wiki/index.php/Supercube) gives `(L R U2 L' R' U)2`, the same sequence from a different start. [Dan Hoey on Cube-Lovers, 1981](https://www.math.rwth-aachen.de/~Martin.Schoenert/Cube-Lovers/Dan_Hoey__Re__Supergroup.html) gives `(U LR UU L'R')^2`, from Singmaster's book.
+
 ## Open items
 
 - A full solving method.

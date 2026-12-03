@@ -120,8 +120,12 @@ def parity(perm):
 # ---- checks -------------------------------------------------------------------
 FIX = "U R L U2 R' L' U R L U2 R' L'"     # (U R L U2 R' L') x2
 
+WIKI = "L R U2 L' R' U L R U2 L' R' U"   # (L R U2 L' R' U)2, as the Speedsolving wiki writes it
+HOEY = "U L R U2 L' R' U L R U2 L' R'"   # (U LR UU L'R')^2, Dan Hoey on Cube-Lovers
+
 CHECKS = [
     ("Fix the top tip: (U R L U2 R' L') x2 turns only the top tip, by 180 deg", FIX),
+    ("Sources' forms (L R U2 L' R' U)2 and (U LR UU L'R')^2 do the same", WIKI),
 ]
 
 
@@ -141,6 +145,10 @@ def check_fix():
     assert ch == [("tip", (0, 1, 0), "turned")], ch
     assert tip_turn(st, "U") == 180
     print(f"ok  {CHECKS[0][0]}")
+    for seq in (WIKI, HOEY):
+        st = run(seq)
+        assert changed(st) == [("tip", (0, 1, 0), "turned")] and tip_turn(st, "U") == 180
+    print(f"ok  {CHECKS[1][0]}")
     # Every choice of front tip gives the same result (the page says any tip can face you).
     # Turning the whole puzzle about the U axis relabels F,R,B,L in a cycle.
     ring = ["F", "R", "B", "L"]
