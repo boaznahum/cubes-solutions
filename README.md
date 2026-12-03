@@ -1,2 +1,55 @@
 # cubes-solutions
-Different solutions for different conditions cubes 
+
+Solutions for my twisty puzzles, published as a website:
+**https://boaznahum.github.io/cubes-solutions/**
+
+Each puzzle gets its own folder with a page of step-by-step instructions, pictures, and a small computer model. The model checks every move sequence on the page, so nothing is published untested.
+
+## Puzzles
+
+| Puzzle | Folder | Page |
+| --- | --- | --- |
+| Star Square-1 | [`star-square-1/`](star-square-1/) | [solution](https://boaznahum.github.io/cubes-solutions/star-square-1/) |
+
+## Layout
+
+```
+index.html              main page: one card per puzzle, linking to its page
+assets/style.css        shared look for every page (light and dark)
+<puzzle>/               one folder per puzzle, e.g. star-square-1/
+  index.html            the solution page (linked from the main page)
+  README.md             notes for that puzzle: build, assumptions, open items
+  model.py              computer model + asserts for every sequence on the page
+  figures.py            draws the pictures into img/
+  img/                  photo.jpg (card + page) and the generated *.svg pictures
+```
+
+Plain HTML and CSS, no build step. GitHub Pages serves the `main` branch root (the `.nojekyll` file turns off Jekyll).
+
+## Adding a new puzzle
+
+1. Make a folder named after the puzzle in lower case with dashes, e.g. `skewb/` or `mirror-cube/`.
+2. Put a photo of the puzzle in `<puzzle>/img/photo.jpg`. Keep it at most 800 px on the long side and fix its rotation.
+3. Write `<puzzle>/model.py`: a model of the puzzle's pieces and moves, plus a `CHECKS` table of each sequence the page uses and what it must do. Running `python3 model.py` must pass.
+4. Write `<puzzle>/figures.py` to draw the pictures as SVG into `img/`, then run it. Copy `star-square-1/figures.py` as a starting point.
+5. Write `<puzzle>/index.html`, starting from `star-square-1/index.html`. Link back to `../`.
+6. Write `<puzzle>/README.md` with the puzzle's build, the assumptions behind the model, and any open questions.
+7. Add a card for it to `index.html` and a row to the table above.
+8. Commit, push to `main`, and check the live page.
+
+## Starting a new Claude session here
+
+Open a session on this repository and say which puzzle you're working on. `CLAUDE.md` gives the session the rules. Useful openers:
+
+- "New puzzle: here's a photo of my X. Add it to the site."
+- "Star Square-1: my puzzle does Y, update the page."
+
+To check that everything still holds:
+
+```
+cd star-square-1 && python3 model.py && python3 figures.py
+```
+
+## Sources
+
+- The Star Square-1 page started as a Claude Doc: https://claude.ai/artifact/HNtGP32FrAnxrRhCPxPfif. The page in this repository is now the main copy.
