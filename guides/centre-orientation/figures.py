@@ -232,6 +232,34 @@ def fig_case2():
     f.save("case2.svg")
 
 
+def fig_notation():
+    """Front view of each move: the shaded layer turns, the arrow shows where its front stickers go."""
+    f = Fig(900, 300, "Front views. R: the right column goes up. U: the top row goes left. "
+                      "M: the middle column goes down, like L. E: the middle row goes right, like D")
+    moves = [("R", "right layer", [(r, 2) for r in range(3)], (2, 2.6, 2, 0.4)),
+             ("U", "top layer", [(0, k) for k in range(3)], (2.6, 0, 0.4, 0)),
+             ("M", "middle, turns like L", [(r, 1) for r in range(3)], (1, 0.4, 1, 2.6)),
+             ("E", "middle, turns like D", [(1, k) for k in range(3)], (0.4, 1, 2.6, 1))]
+    c = 46
+    for i, (name, sub, cells, (k0, r0, k1, r1)) in enumerate(moves):
+        x, y = 40 + 220 * i, 90
+        f.text(x + 1.5 * c, 36, name, 24, True)
+        f.text(x + 1.5 * c, 60, sub, 14)
+        for r in range(3):
+            for k in range(3):
+                on = (r, k) in cells
+                fill = f'fill="{COL["B"]}" class="ln"' if on else 'class="grey ln"'
+                f.p.append(f'<rect x="{x+k*c}" y="{y+r*c}" width="{c-4}" height="{c-4}" rx="5" {fill} stroke-width="2"/>')
+        ax, ay = x + k0 * c + c / 2 - 2, y + r0 * c + c / 2 - 2
+        bx, by = x + k1 * c + c / 2 - 2, y + r1 * c + c / 2 - 2
+        f.p.append(f'<path d="M{ax:.0f},{ay:.0f} L{bx:.0f},{by:.0f}" class="ln" stroke-width="5" '
+                   'marker-end="url(#hd)"/>')
+        f.text(x + 1.5 * c, y + 3 * c + 26, "front view", 12)
+    f.p.insert(0, '<defs><marker id="hd" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.2" markerHeight="3.2" '
+                  'orient="auto"><path d="M0,0 L10,5 L0,10 z" class="ink"/></marker></defs>')
+    f.save("notation.svg")
+
+
 def fig_icon():
     f = Fig(64, 64, "Centre orientation")
     f.p.append('<rect x="2" y="2" width="60" height="60" rx="10" fill="#1f1f1c"/>')
@@ -248,6 +276,7 @@ def fig_icon():
 
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
+    fig_notation()
     fig_top()
     fig_fix_side()
     fig_last()

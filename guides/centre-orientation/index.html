@@ -18,6 +18,23 @@
   <p>A centre turns only when its own face turns, 90° per quarter turn. Each quarter turn also moves 4 corners round in a cycle, which is an odd swap. So the centres' quarter turns and the corners' swaps always change together.</p>
   <p>When every piece is solved, the corner swaps are even. So the centres' quarter turns add up to an even number. With five centres right, the sixth has an even number of quarter turns: 0 or 2. That's right or 180°.</p>
 
+  <h2 id="notation">Notation</h2>
+  <p>Hold the cube with one face towards you (F, front). The other faces are U (up), D (down), L (left), R (right) and B (back).</p>
+  <table>
+    <tr><th>Move</th><th>What you do</th></tr>
+    <tr><td><code>U D L R F B</code></td><td>Turn that face 90° clockwise, as you look straight at it</td></tr>
+    <tr><td><code>'</code></td><td>The other way: <code>R'</code> is R anticlockwise</td></tr>
+    <tr><td><code>2</code></td><td>180° (two turns): <code>U2</code></td></tr>
+    <tr><td><code>M</code></td><td>The <strong>middle</strong> slice between L and R. It turns the same way as <code>L</code>: the front of it goes <strong>down</strong>.</td></tr>
+    <tr><td><code>E</code></td><td>The middle slice between U and D (the "equator"). It turns the same way as <code>D</code>: the front of it goes <strong>right</strong>.</td></tr>
+    <tr><td><code>M'</code>, <code>E'</code></td><td>The other way: <code>M'</code> takes the front up, <code>E'</code> takes the front left</td></tr>
+  </table>
+  <figure>
+    <img src="img/notation.svg" alt="Four front views of a cube. R: the right column, arrow up. U: the top row, arrow left. M: the middle column, arrow down. E: the middle row, arrow right">
+    <figcaption>Seen from the front. The blue layer turns, and the arrow shows where its front stickers go.</figcaption>
+  </figure>
+  <p class="note">Slice moves (<code>M</code>, <code>E</code>) carry centres to other faces. That's why the sequences in <a href="#cases">Other cases</a> use them: they lift a centre to the top, turn it there, and bring it back.</p>
+
   <h2 id="first">Step 1: the top centre</h2>
   <p>Build the top centre and the four top edges first, all pointing the right way. Leave the top corners for later.</p>
   <figure>
@@ -76,7 +93,7 @@
   <h3>Case 2: two centres 90°, opposite ways</h3>
   <p>Turn the cube so the two centres are F and L. Then:</p>
   <pre>(M' U M E) (M' U' M E')</pre>
-  <p>This turns F 90° clockwise and L 90° anticlockwise. <code>M</code> is the slice between L and R, turned like L. <code>E</code> is the slice between U and D, turned like D.</p>
+  <p>This turns F 90° clockwise and L 90° anticlockwise. <code>M</code> and <code>E</code> are the middle slices; see <a href="#notation">Notation</a>.</p>
   <p>Don't learn it, understand it. A centre can be turned without touching anything else if you first lift it to the top:</p>
   <figure>
     <img src="img/case2.svg" alt="Nine nets of the U, L, F and R faces, one per move of (M' U M E)(M' U' M E'). The front centre goes up to the top, turns there, and comes back. Then E brings the left centre to the front, and it goes up, turns the other way, and comes back. E' puts the middle layer home and every centre points up">
@@ -99,12 +116,12 @@
   <p>Example: F and L both 90° anticlockwise. Case 2 fixes F and leaves L 180° off. Hold L on top and do <code>(U R L U2 R' L') ×2</code>.</p>
   <p class="note">If the two centres are opposite each other (say F and B), Case 2 doesn't fit directly. That case isn't on this page yet.</p>
 
-  <h2>Notation and sources</h2>
-  <p><code>U D L R F B</code> turn that face 90° clockwise, as you look at it. <code>'</code> is the other way, and <code>2</code> is 180°. <code>M</code> turns the slice between L and R like L, and <code>E</code> the slice between U and D like D (<a href="https://solvethecube.com/notation">notation</a>).</p>
+  <h2>Sources</h2>
   <ul>
     <li>The 180° sequence is the standard supercube one: <a href="https://www.speedsolving.com/wiki/index.php/Supercube">Speedsolving wiki: Supercube</a> and <a href="https://www.math.rwth-aachen.de/~Martin.Schoenert/Cube-Lovers/Dan_Hoey__Re__Supergroup.html">Dan Hoey on Cube-Lovers (1981)</a>.</li>
     <li>The three cases, Case 2 and the Case 1 alternatives: <a href="https://www.reddit.com/r/Cubers/wiki/center_orientation/">r/Cubers wiki: Center orientation</a>.</li>
     <li>The V/H form: <a href="https://alchemistmatt.com/cube/rubikcenter.html">alchemistmatt.com: rotating centres</a>.</li>
+    <li>Notation: <a href="https://solvethecube.com/notation">solvethecube.com/notation</a>.</li>
     <li>Collected in Boaz's notes, "Alf's pattern: rotate center".</li>
     <li>Every sequence on this page was checked on a computer model of the puzzle.</li>
     <li>Used on the <a href="../3x3-octahedron/">3x3 Octahedron</a>, whose tips are the centres.</li>
