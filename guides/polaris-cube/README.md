@@ -21,9 +21,14 @@ Per face: 1 star centre, 4 corner pieces, 8 triangles (two next to each corner, 
 
 A turn is named by the corner it turns around, e.g. `URF`. It turns that half of the puzzle (the corner, its 3 neighbours, 3 centres) 120° clockwise, seen from outside that corner. `'` turns it back. This is the model's own naming; the page doesn't use it yet.
 
+## Checked by Boaz on his puzzle
+
+- A turn goes around a corner and moves 3 stars (not 1, as on a 3x3).
+- One click = one turn (120°). After one click the puzzle is lined up again and the other axes can turn. 3 clicks bring it back to where it started (a 3x3 face takes 4).
+
 ## Assumptions (not yet checked on the puzzle)
 
-- The core is a Skewb: 4 axes through opposite corners, 120° turns. From shop pages and reviews.
+- The core is a Skewb: 4 axes through opposite corners, each turn moves 4 corners and 3 stars. From shop pages and reviews.
 - Each corner also turns 60° on its own, and you turn every corner 60° before Skewb turns are possible. From shop pages and reviews.
 - Guess: a 60° corner turn moves the corner piece and the 6 triangles around it (3 faces × 2). Six triangles in a ring would explain the 60° steps.
 
