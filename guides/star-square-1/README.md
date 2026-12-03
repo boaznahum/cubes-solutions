@@ -10,7 +10,7 @@ A Square-1 variant with a six-pointed star face: 6 pieces per layer and one slic
 | --- | --- |
 | `index.html` | The solution page: notation, 4 steps, practice |
 | `model.py` | The puzzle model; asserts what every sequence on the page does |
-| `figures.py` | Draws `img/notation.svg`, `img/step1.svg` … `img/step4.svg` |
+| `figures.py` | Draws `img/notation.svg`, `img/slice.svg`, `img/walkthrough.svg`, `img/step1.svg` … `img/step4.svg` (walkthrough is computed from `model.py`) |
 | `img/photo.jpg` | Boaz's puzzle (used on the main page card) |
 
 ## Assumptions (from one photo, not yet checked on the puzzle)
