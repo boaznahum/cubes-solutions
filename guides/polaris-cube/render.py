@@ -27,7 +27,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 from model import AXIS, CORNERS, FACE, START, add, cname, corner, faces_of, rot
 
-V_IN = 0.32     # star's inner corner: (V_IN, V_IN) from the face centre
+V_IN = 0.25     # star's inner corner: (V_IN, V_IN) from the face centre (see check_shapes)
 CUT = 0.60      # corner sticker's length along an edge
 APEX = 0.42     # the cap's inner point: APEX * corner
 HALF = 60.0     # turning position = cube shape + this twist, anticlockwise
@@ -98,6 +98,7 @@ def polygons(state, cube=False):
             n_, a_, b_ = _v(*n), _v(*a), _v(*b)
             v = n_ + V_IN * (a_ + b_)
             ea, eb = n_ + a_ + (1 - CUT) * b_, n_ + b_ + (1 - CUT) * a_
+            home[0] = p
             put([M @ q for q in (p_, ea, v, eb)], piece_colours(state[(p, n)]),
                 place=("corner", p, n))
             for other, e, t in ((a, ea, n_ + a_), (b, eb, n_ + b_)):
@@ -105,6 +106,7 @@ def polygons(state, cube=False):
                 # comes first clockwise: (p, f) with rot(p, f) = the second face
                 f = n if rot(p, n) == other else other
                 cf, cg = piece_colours(state[("leaf", p, f)])
+                home[0] = f                                  # a leaf turns with its star
                 put([M @ q for q in (e, t, v)], cf if f == n else cg,
                     place=("leaf", p, f, n))
                 put([M @ q for q in (t, v, APEX * p_)], INSIDE, sticker=False)
@@ -154,6 +156,7 @@ def draw(state=START, out=None, front="F", top="U", yaw=None, pitch=None, roll=0
     col = np.zeros((S, S, 3)) + np.array(bg, dtype=float)
     depth = np.full((S, S), -1e9)
     ident = np.zeros((S, S), dtype=int)
+    outer = np.zeros((S, S), dtype=bool)                     # a coloured surface, not the inside
     light = _v(0.35, 0.75, 0.56)
     light /= np.linalg.norm(light)
     where = {}
@@ -196,6 +199,7 @@ def draw(state=START, out=None, front="F", top="U", yaw=None, pitch=None, roll=0
             sub[hit] = z[hit]
             col[ya:yb + 1, xa:xb + 1][hit] = rgb
             ident[ya:yb + 1, xa:xb + 1][hit] = pid
+            outer[ya:yb + 1, xa:xb + 1][hit] = sticker
 
     seam = np.zeros((S, S), dtype=bool)                      # dark lines between parts
     seam[:, 1:] |= ident[:, 1:] != ident[:, :-1]
@@ -226,7 +230,7 @@ def draw(state=START, out=None, front="F", top="U", yaw=None, pitch=None, roll=0
         ys, xs = np.mgrid[0:S, 0:S] + 0.5                    # the dark inside: by where it is
         k = scale / (dist - depth)
         pts = np.stack([(xs - S / 2) / k, -(ys - S / 2) / k, depth], axis=-1) @ R
-        inside = (side == 0) & (ident > 0)
+        inside = ~outer & (ident > 0)
         side[inside] = np.where(pts[inside] @ _v(*corner(name)) > 0, 1, -1)
         cut = np.zeros((S, S), dtype=bool)
         cut[:, 1:] |= side[:, 1:] * side[:, :-1] < 0
@@ -305,21 +309,32 @@ def draw(state=START, out=None, front="F", top="U", yaw=None, pitch=None, roll=0
 
 
 def check_shapes():
-    """The measured shapes agree with what Boaz found on the puzzle: in the
-    cube shape every cap crosses the middle cut, so nothing turns; after the
-    half twist every cap is clear of it, so the halves turn."""
+    """The shapes agree with what Boaz found on the puzzle. In the cube shape
+    some piece crosses every cut, so nothing turns. After the half twist every
+    corner is on its own side of every cut and every leaf is on its star's
+    side, so the halves turn, and a leaf goes with its star. Both only just
+    fit: V_IN = 0.25 and CUT = 0.60 are the sizes where they touch the cut.
+    (Measured on the photo: about 0.29 and 0.60; the real star is rounded.)"""
     for m in CORNERS:                                        # the cut: plane through the centre
         crossing = 0
         for p in CORNERS:
+            M = _spin(p, HALF)
             side = 1 if np.dot(p, m) > 0 else -1
             for n in faces_of(p):
                 a, b = [f for f in faces_of(p) if f != n]
-                v = _v(*n) + V_IN * (_v(*a) + _v(*b))
-                crossing += side * np.dot(v, m) < 0
-                for half in (HALF, -HALF):
-                    assert side * np.dot(_spin(p, half) @ v, m) > -1e-9, (p, m)
+                n_, a_, b_ = _v(*n), _v(*a), _v(*b)
+                v = n_ + V_IN * (a_ + b_)
+                ea, eb = n_ + a_ + (1 - CUT) * b_, n_ + b_ + (1 - CUT) * a_
+                for q in (_v(*p), ea, v, eb):
+                    crossing += side * np.dot(q, m) < -1e-9
+                    assert side * np.dot(M @ q, m) > -1e-9, ("corner", p, m)
+                for other, e, t in ((a, ea, n_ + a_), (b, eb, n_ + b_)):
+                    f = n if rot(p, n) == other else other
+                    for q in (e, t, v):
+                        assert np.dot(f, m) * np.dot(M @ q, m) > -1e-9, ("leaf", p, f, m)
         assert crossing
-    print("ok  shapes: the cube shape blocks every turn, the turning position frees them")
+    print("ok  shapes: the cube shape blocks every turn; in the turning position every corner "
+          "and every leaf (with its star) is clear of every cut")
 
 
 if __name__ == "__main__":
