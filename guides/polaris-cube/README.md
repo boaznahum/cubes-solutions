@@ -65,6 +65,17 @@ In the model, in this hold (F = blue, U = orange, R = yellow, L = white, B = gre
 - Model, frame F = white, U = red, R = green, L = blue, D = orange, B = yellow: rotation corner `ULF`, source `DLB`, target `DRF`. `ULF dlb ULF'` puts the leaf from `DLB.B` into `DRF.F`; `ULF dlb' ULF'` the leaf from `DLB.D`.
 - For the page: use source corner, target corner, the star between them, rotation corner. Do not use front/top/left for this step unless Boaz asks.
 
+**Second example, done by Boaz (photos `leaves-9a` to `9e`, sent without words; my reading, matches the model move by move):**
+
+- 9a: the start, orange star in front. Source yellow-orange-blue on top, target orange-green-white at the bottom.
+- 9b: from the side, before the turn. The blue star is next to the source corner. The rotation corner (white-blue-red) is far right.
+- 9c: after the turn around the rotation corner. The **white star** has come to where the blue star was, next to the source. It brought the target's leaf place with the wrong leaf in it (shows blue; it is the yellow-blue leaf). The white-green-red corner now sits where orange-white-blue was. Model: `ULF`.
+- 9d: the source corner twisted one click. A leaf showing green (the green-white leaf, hidden before in the yellow star's gap) is now in the white star's gap. The wrong leaf moved to the orange star's gap. Model: `dlb`.
+- 9e: turned back. The white star is home and the leaf is at the target corner, next to the white star. Model: `ULF'`.
+- So: `ULF dlb ULF'`, and the model gives place `DRF.F` the leaf from `DLB.B`, the wrong leaf ends at `DLB.D`. Same as the photos.
+- General rule this suggests (my words, not yet confirmed by Boaz): the rotation corner has 3 stars; one touches the target, one touches the source. **Up** = turn so the star that touches the target goes to the source. Twist the source so the leaf gets into that star's gap. **Down** = turn back.
+- I could not tell from the photos whether he twisted the source or the target before the turn in this example.
+
 **Not known yet (ask Boaz, one at a time):** how he picks the hold in general; what he does when the leaf is at a corner in the same layer that is already done, or at a corner that is not on the same face; whether he twists the corners back; the last layer.
 
 ### Boaz's move names

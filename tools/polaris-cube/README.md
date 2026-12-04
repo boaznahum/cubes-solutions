@@ -24,6 +24,7 @@ State of the work: `guides/polaris-cube/README.md`, "Where we are".
 | `result-*.jpg` | The result of Boaz's own two-corner algorithm, back in cube shape |
 | `run2-*.jpg` | The second run of his algorithm: the hold before, the turning position with the Right and Left corners, the result (all stars home) |
 | `leaves-*.jpg` | Boaz's elevator for one leaf, in order: the case (1a, 1b), the three corners (2), source corner twisted (3), target corner twisted (4), after Right up (5), source corner twisted again (6), after Right down with the leaf home (7) |
+| `leaves-8-*.jpg`, `leaves-9a` to `9e` | Second leaf example: source yellow-orange-blue, target orange-green-white, rotation corner white-blue-red. 9a start, 9b before the turn, 9c after the turn, 9d source twisted, 9e turned back |
 | `failed-alg-*.jpg` | Before and after 8 turns of `TR BL TR TL BL' TL' TR' BL'`, which did not work |
 
 `out/` is not kept in git. To turn an SVG into a PNG, screenshot it with Playwright from Node.
