@@ -24,7 +24,8 @@ Boaz's solving order: corners (he can do them), then **stars** (on the page), th
 6. The way to solve all six stars (page, "Solving all six stars") is mine, built on his algorithm. `model.py` tries it on all 360 star arrangements: it always works, in at most 6 runs. Boaz has not tried it by hand yet.
 7. **Step 3 (the leaves) is on the page** since 2026-12-04: the terms (source, target, rotation corner), the twin rule, the elevator with Boaz's photos, "Up twist, Down twist, Up twist, Down", and an order of work. Boaz confirmed these two sequences are all he uses, and asked for the second one to be shown in pairs with a last Down.
 8. **What on the page is whose:** the two sequences are Boaz's (from the video) and were done on his puzzle. The twin rule is his; the "never more than one step" and "last corner of a group" facts are from the model. The section "Solving all the leaves" and the note about which leaf of the source corner changes place are my write-up. Nobody has solved a whole puzzle from the page's text yet.
-9. **Next steps:** Boaz reviews the whole page (he said he will do it at the end). Then the corners (Step 1) if he wants it written.
+9. **Boaz's first review note (2026-12-04):** "Up twist, Down twist, Up twist, Down" is needed only for the last two corners, when they are not diagonal to each other. In every other case where a leaf sits at its own corner in the wrong place, replace it with the elevator, because there is always an unfinished diagonal corner you are free to mix up ("a corner you can destroy"). The page now says this in the Step 3 intro, in the sequence's own section and in "Solving all the leaves". In model terms it is the same as "the last corner of each group of four".
+10. **Next steps:** Boaz reviews the whole page (he said he will do it at the end). Then the corners (Step 1) if he wants it written.
 
 ### Leaves (Step 3): Boaz's "elevator" (2026-12-04)
 
