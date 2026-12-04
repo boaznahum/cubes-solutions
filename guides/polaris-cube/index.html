@@ -66,10 +66,10 @@
   <p>A star's face is the one whose 4 corners show its colour.</p>
 
   <h3>The two corners and the four moves</h3>
-  <p>Hold the puzzle with one star facing you. The step uses only the two top corners of that star: <strong>Left</strong> and <strong>Right</strong>.</p>
+  <p>Hold the puzzle with one star facing you, one arm pointing up. The step uses only two corners: the two that sit <strong>between the upper arms of that star</strong>, one on each side of the arm that points up. They are <strong>Left</strong> and <strong>Right</strong>.</p>
   <figure>
     <img src="img/corners.jpg" alt="The puzzle in the turning position with a yellow star facing the camera. The corner pieces at the star's top left and top right are ringed and named Left and Right">
-    <figcaption>The Left and Right corners. They sit between the arms of the front star.</figcaption>
+    <figcaption>The Left and Right corners. They sit between the upper arms of the front star, one on each side of the arm that points up.</figcaption>
   </figure>
   <p>To turn around a corner, hold the far half of the puzzle still and turn the half with that corner one click.</p>
   <table>
@@ -88,7 +88,7 @@
   <h3>The algorithm</h3>
   <ol>
     <li><strong>Right down, Left down, Right up, Left up.</strong></li>
-    <li>Turn the whole puzzle half way round, keeping the top on top. The back is now the front.</li>
+    <li>Turn the whole puzzle half way round, keeping the top on top. The back is now the front. Left and Right are now the two corners between the upper arms of this star.</li>
     <li>The same four again: <strong>Right down, Left down, Right up, Left up.</strong></li>
   </ol>
   <p>It moves 3 stars: <strong>back → top, top → front, front → back</strong> (named as you held it at the start). The left, right and bottom stars stay. All 8 corners end where they were.</p>
@@ -99,7 +99,7 @@
 
   <h3>If you turn the wrong corner</h3>
   <ul>
-    <li><strong>Left and Right are places, not pieces.</strong> They are always the two top corners of the star facing you. The piece sitting there changes during the four moves, so look at the place and not at the colours.</li>
+    <li><strong>Left and Right are places, not pieces.</strong> They are always the two corners between the upper arms of the star facing you. The piece sitting there changes during the four moves, so look at the place and not at the colours.</li>
     <li><strong>Down, down, up, up.</strong> Each corner goes down once and comes back up once. The one that went down first comes up first.</li>
     <li><strong>Check after each four moves.</strong> The front and top stars have changed places. So have the left and right stars. All 8 corners are back in their places. The four top ones are turned where they sit, and the second four turns them back.</li>
   </ul>
