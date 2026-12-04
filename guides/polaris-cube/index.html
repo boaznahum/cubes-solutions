@@ -11,7 +11,7 @@
 <main>
   <div class="crumb"><a href="../">← All puzzles</a></div>
   <h1>Polaris Cube: How to Solve It</h1>
-  <p class="lead">Solve it in three steps: corners, stars, leaves. This page is being written: so far it has the <a href="#stars">stars step</a>. Every sequence here was checked on a computer model (<a href="model.py">model.py</a>) and on the real puzzle.</p>
+  <p class="lead">Solve it in three steps: corners, stars, leaves. This page is being written: so far it has the <a href="#stars">stars step</a> and the <a href="#leaves">leaves step</a>. Every sequence here was checked on a computer model (<a href="model.py">model.py</a>) and on the real puzzle.</p>
 
   <ol class="toc">
     <li><a href="#puzzle">The puzzle</a></li>
@@ -19,6 +19,7 @@
     <li><a href="#turns">How it turns</a></li>
     <li><a href="#plan">The plan</a></li>
     <li><a href="#stars">Step 2: the stars</a></li>
+    <li><a href="#leaves">Step 3: the leaves</a></li>
     <li><a href="#credits">Credits</a></li>
   </ol>
 
@@ -56,8 +57,8 @@
     <li>Twist all 8 corners half a click, so the puzzle can turn.</li>
     <li><strong>Step 1, the corners.</strong> Put the 8 corners in place, as on a Skewb. Not written here yet.</li>
     <li><strong>Step 2, the stars.</strong> Put the 6 stars on their faces. See below.</li>
-    <li><strong>Step 3, the leaves.</strong> Not written here yet.</li>
-    <li>Twist the corners back half a click. The puzzle is a cube again.</li>
+    <li><strong>Step 3, the leaves.</strong> Give every corner its 3 leaves. See below.</li>
+    <li>Twist the corners back half a click. The puzzle is a cube again. If a corner closes with the wrong colours, twist it one more click.</li>
   </ol>
 
   <h2 id="stars">5. Step 2: the stars</h2>
@@ -136,7 +137,98 @@
   <p>All six stars are now home. The computer model tried this on all 360 ways the stars can be arranged: it always works, in at most 6 runs.</p>
   <p class="note">You can never have just two stars swapped while the corners are in place. If it looks like that, a corner is wrong.</p>
 
-  <h2 id="credits">6. Credits</h2>
+  <h2 id="leaves">6. Step 3: the leaves</h2>
+  <p>Start here when the corners and the stars are in place. You put the leaves right one at a time, with two sequences: the <strong>elevator</strong> carries a leaf from one corner to another, and <strong>Up twist, Down twist, Up twist, Down</strong> moves the three leaves of one corner one place round.</p>
+
+  <h3>Where a leaf belongs</h3>
+  <ul>
+    <li>Each corner has 3 leaves. A leaf lies between two faces of its corner and shows those two colours.</li>
+    <li>A leaf is right when each of its colours lies beside the corner face of the same colour.</li>
+    <li>In the turning position every leaf also sits in a gap of one star, between two of the star's arms. A star takes the leaves in its gaps with it when it turns.</li>
+  </ul>
+
+  <h3>Twins and diagonal corners</h3>
+  <p>Two corners are <strong>diagonal</strong> when they are opposite corners of one star. A corner touches 3 stars, so it has 3 diagonal corners.</p>
+  <p>Every leaf has a twin with the same two colours. You cannot tell them apart by looking. The rule:</p>
+  <ul>
+    <li>The leaf that belongs to your corner sits at the corner itself or at one of its 3 diagonal corners.</li>
+    <li>If the leaf you found sits at any other corner, it is the twin. Look for the other one.</li>
+  </ul>
+  <p class="note">A corner and its 3 diagonal corners make a group of four. The 8 corners make two such groups, and a leaf never leaves its group.</p>
+
+  <h3>The three corners</h3>
+  <ul>
+    <li><strong>Source corner</strong>: it holds the leaf now.</li>
+    <li><strong>Target corner</strong>: the leaf belongs there. Source and target are opposite corners of one star.</li>
+    <li><strong>Rotation corner</strong>: the only corner you turn around. Hold the star between source and target facing you, with the source above and the target below. The rotation corner is on the right, far from both: behind the star's right corner.</li>
+  </ul>
+  <figure>
+    <img src="img/leaves-setup.jpg" alt="The puzzle with an orange star facing the camera. Three corners are ringed and numbered: 1 above the star, 2 below it, 3 far to the right">
+    <figcaption>1 = source corner (yellow-orange-blue). 2 = target corner (orange-green-white). The orange star is between them. 3 = rotation corner (white-blue-red).</figcaption>
+  </figure>
+  <p>The main point: the turn cuts past the source and the target. Both corners stay where they are. But one star of the rotation corner touches the source, and another one touches the target. In the photo the blue star touches the source and the white star touches the target. A leaf rides between the two corners in those stars' gaps.</p>
+
+  <h3>The elevator</h3>
+  <ol>
+    <li><strong>Source corner:</strong> twist it until the leaf is <em>not</em> in the gap of the rotation corner's star that touches it. The leaf must stay behind in the first turn.</li>
+    <li><strong>Target corner:</strong> twist it until the place for the leaf <em>is</em> in the gap of the rotation corner's star that touches it. That place must move in the first turn. The place is between the two corner faces that have the leaf's colours.</li>
+    <li><strong>Up:</strong> turn around the rotation corner so the star at the target moves to the source corner. It brings the place for the leaf, with a wrong leaf in it.</li>
+    <li><strong>Twist</strong> the source corner until the leaf sits in the gap of the star that came up.</li>
+    <li><strong>Down:</strong> turn back. The star goes home and takes the leaf to the target corner.</li>
+  </ol>
+  <div class="grid2">
+  <figure>
+    <img src="img/elevator-0.jpg" alt="The source corner shows a yellow face. A blue star, ringed, is beside it">
+    <figcaption>Before the turn. The blue star (ringed) is beside the source corner. The leaf waits on the far side of the source corner, away from the blue star.</figcaption>
+  </figure>
+  <figure>
+    <img src="img/elevator-1.jpg" alt="The same view. A white star, ringed, is now beside the source corner where the blue star was">
+    <figcaption>After Up. The white star (ringed) has come from the target corner. The leaf in its gap beside the source corner, showing blue, is the wrong one from the target.</figcaption>
+  </figure>
+  <figure>
+    <img src="img/elevator-2.jpg" alt="The source corner now shows a blue face. A green leaf beside the white star is ringed">
+    <figcaption>After the twist. The leaf (ringed, showing green) is now in the white star's gap.</figcaption>
+  </figure>
+  <figure>
+    <img src="img/elevator-3.jpg" alt="The white star facing the camera. A white leaf between the star and the corner below it is ringed">
+    <figcaption>After Down, seen from the white star. The star is home and the leaf (ringed, showing white) is at the target corner.</figcaption>
+  </figure>
+  </div>
+  <p>What else changes: only the source corner. It gets the wrong leaf from the target, and one of its other leaves changes place. The target corner keeps its other two leaves. Nothing else moves.</p>
+  <p class="note">The leaf that changes place is the one that sits in the star's gap at the source corner after step 1. If the source corner already has a leaf that is right, keep that leaf out of the gap too.</p>
+
+  <h3>Up twist, Down twist, Up twist, Down</h3>
+  <p>Use this when a corner holds its own three leaves, but each is one place round.</p>
+  <ul>
+    <li>The rotation corner is any corner diagonal to the corner you are fixing.</li>
+    <li><strong>Up</strong> = one click around the rotation corner. <strong>Down</strong> = the same click back.</li>
+    <li><strong>twist</strong> = the corner you are fixing, one click clockwise, as you look at it from outside.</li>
+  </ul>
+  <p>Remember it in pairs: <strong>Up twist, Down twist, Up twist</strong>, and a last <strong>Down</strong>.</p>
+  <p>The three leaves of that corner each move one place round, anticlockwise. The corner ends as it started, because three clicks make a full circle. Nothing else moves. If the leaves need to go the other way, do it twice.</p>
+  <div class="grid2">
+  <figure>
+    <img src="img/round-before.jpg" alt="A corner with a green face and a red face beside a green star. The leaf between the two faces is ringed: it shows green by the green face and red by the red face">
+    <figcaption>Before, on a corner that is right: the ringed leaf shows green beside the green face and red beside the red face.</figcaption>
+  </figure>
+  <figure>
+    <img src="img/round-after.jpg" alt="The same corner. The ringed leaf now shows red by the green face and yellow by the red face">
+    <figcaption>After: the leaves are one place round. The ringed leaf shows red beside the green face and yellow beside the red face.</figcaption>
+  </figure>
+  </div>
+
+  <h3>Solving all the leaves</h3>
+  <ol>
+    <li>Pick a corner. You can start with the four corners of one face.</li>
+    <li>Find one of its leaves, using the twin rule.</li>
+    <li>If the leaf is at a diagonal corner, bring it with the elevator.</li>
+    <li>If the leaf is at the corner itself but in the wrong place, send it with the elevator to a diagonal corner that is not finished. Then bring it back to the right place.</li>
+    <li>When the corner has its three leaves, go on to the next corner.</li>
+    <li>The last corner of each group of four already holds its own three leaves. If they are one place round, use Up twist, Down twist, Up twist, Down, once or twice.</li>
+  </ol>
+  <p class="note">Checked: both sequences were done on the real puzzle and give the same result in the computer model. The twin rule and the last-corner rule come from the model. This order of work has not been tried from start to end yet.</p>
+
+  <h2 id="credits">7. Credits</h2>
   <p>The method comes from <a href="https://youtu.be/-k71Fdnp2j4">this video</a>.</p>
 </main>
 </body>

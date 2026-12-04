@@ -22,7 +22,9 @@ Boaz's solving order: corners (he can do them), then **stars** (on the page), th
 4. The earlier sequences from the model (`TR BL TR TL BL' TL' TR' BL'` and the other one below) failed on the puzzle when Boaz did them from my instructions. The model itself is now confirmed, so the fault was in how I described the turns. Use Boaz's move names from now on.
 5. **The stars step is on the page**: the four moves, the algorithm, a demo on a solved cube with Boaz's photos, and a way to solve all six stars. Boaz's point for the page: a real solve starts from a scramble, but the algorithm is shown from a solved cube because that is far easier to follow.
 6. The way to solve all six stars (page, "Solving all six stars") is mine, built on his algorithm. `model.py` tries it on all 360 star arrangements: it always works, in at most 6 runs. Boaz has not tried it by hand yet.
-7. **Next steps:** the leaves (Step 3), following Boaz's own steps. He reviews the whole page at the end. Then the corners (Step 1) if he wants it written.
+7. **Step 3 (the leaves) is on the page** since 2026-12-04: the terms (source, target, rotation corner), the twin rule, the elevator with Boaz's photos, "Up twist, Down twist, Up twist, Down", and an order of work. Boaz confirmed these two sequences are all he uses, and asked for the second one to be shown in pairs with a last Down.
+8. **What on the page is whose:** the two sequences are Boaz's (from the video) and were done on his puzzle. The twin rule is his; the "never more than one step" and "last corner of a group" facts are from the model. The section "Solving all the leaves" and the note about which leaf of the source corner changes place are my write-up. Nobody has solved a whole puzzle from the page's text yet.
+9. **Next steps:** Boaz reviews the whole page (he said he will do it at the end). Then the corners (Step 1) if he wants it written.
 
 ### Leaves (Step 3): Boaz's "elevator" (2026-12-04)
 
@@ -128,9 +130,9 @@ White opposite yellow, red opposite orange, blue opposite green. With white faci
 
 | File | What it is |
 | --- | --- |
-| `index.html` | The page. So far: the puzzle, how it turns, the plan, and Step 2 (the stars) |
-| `model.py` | The puzzle model in the turning position: turns (`URF`), twists (`urf`), corners, stars and leaves. Checks the page's four moves, Boaz's star algorithm (`CHECKS`), and the stars method on all 360 arrangements |
-| `figures.py` | Draws `img/icon.svg`, `img/face.svg` (one solved face), `img/moves.svg` (the four moves), `img/cycle.svg` (one run of the algorithm, seen from the front) and `img/corners.jpg` (Boaz's photo with the Left and Right corners ringed; needs Pillow) |
+| `index.html` | The page. So far: the puzzle, how it turns, the plan, Step 2 (the stars) and Step 3 (the leaves) |
+| `model.py` | The puzzle model in the turning position: turns (`URF`), twists (`urf`), corners, stars and leaves. Checks the page's four moves, Boaz's star algorithm (`CHECKS`), the stars method on all 360 arrangements, and the leaves step (`LEAF_CHECKS`, `check_leaves`: the two sets of 12, the twins, the elevator and the 7-move sequence in all 24 holds) |
+| `figures.py` | Draws `img/icon.svg`, `img/face.svg` (one solved face), `img/moves.svg` (the four moves), `img/cycle.svg` (one run of the algorithm, seen from the front) `img/corners.jpg` (Boaz's photo with the Left and Right corners ringed) and the leaves pictures `img/leaves-setup.jpg`, `img/elevator-0` to `3.jpg`, `img/round-before.jpg`, `img/round-after.jpg` (his photos from `tools/polaris-cube/photos/`, cropped and ringed). The photo pictures need Pillow |
 | `img/photo.jpg` | Boaz's puzzle, one solved face (yellow) |
 | `img/demo-*.jpg` | Boaz's photos for the demo on a solved cube: before, and two views after. Copies of photos in `tools/polaris-cube/photos/` |
 | `../../tools/polaris-cube/` | Search and drawing scripts from the working sessions (see its README) |
@@ -226,8 +228,7 @@ A Skewb "centre swap combo" from a beginner guide: in the model its U↔F + D↔
 
 
 - Boaz to read the stars step on the page and try "Solving all six stars" by hand.
-- Leaves: Boaz showed his elevator for one leaf (above). Next: the rest of his leaves method, then write Step 3 on the page with pictures from the holder's view, and put the sequences in `CHECKS`.
+- Leaves: Step 3 is on the page. Boaz to review it. Open: a drawn picture of the setup from the holder's view (now only photos); try a whole solve from the page's text.
 - Corners (Step 1): the page only says "as on a Skewb". Boaz finds it easy; write it if he wants.
 - Videos: the AliExpress video (46 s) showed only a scramble and part of a solve. Two YouTube videos Boaz found could not be read from the session (YouTube blocks it).
 - Fix or replace `img/face.svg`.
-- Write the steps on the page.

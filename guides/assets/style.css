@@ -40,3 +40,6 @@ figcaption { color: var(--muted); font-size: .9rem; margin-top: 6px; }
 .empty { color: var(--muted); }
 .toc { columns: 2; padding-left: 20px; }
 @media (max-width: 560px) { .toc { columns: 1; } }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 14px; }
+.grid2 figure { margin: 10px 0; }
+@media (max-width: 560px) { .grid2 { grid-template-columns: 1fr; } }

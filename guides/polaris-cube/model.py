@@ -187,7 +187,8 @@ def in_hold(seq, top, back):
     for m in seq.split():
         c = corner(m.rstrip("'"))
         v = add(*(tuple(k * a for a in axis) for k, axis in zip(c, (x, y, z))))
-        out.append(cname(v) + ("'" if m.endswith("'") else ""))
+        name = cname(v) if m[0].isupper() else cname(v).lower()
+        out.append(name + ("'" if m.endswith("'") else ""))
     return " ".join(out)
 
 
@@ -251,6 +252,117 @@ def check_star_method():
     return worst
 
 
+# ---- Step 3: the leaves --------------------------------------------------
+# One hold stands for every setup on the page: rotation corner URF (on the
+# right), source corner ULB (upper left), target corner DLF (lower left).
+#   Up    = URF   the star at the target comes up to the source corner
+#   Down  = URF'
+#   twist = ulb   the upper corner, one click clockwise
+# {sequence: {leaf place after: the place that leaf came from}}. No other leaf
+# and no star may move, and no corner but the one that is twisted.
+LEAF_CHECKS = {
+    # The elevator (Up, twist, Down) with the leaf waiting in the back gap ...
+    "URF ulb URF'": {"DLF.F": "ULB.B", "ULB.B": "ULB.L", "ULB.L": "DLF.F"},
+    # ... and with the leaf waiting in the left gap: the twist goes the other way.
+    "URF ulb' URF'": {"DLF.F": "ULB.L", "ULB.L": "ULB.B", "ULB.B": "DLF.F"},
+    # Up twist, Down twist, Up twist, Down: the upper corner's leaves go one place round.
+    "URF ulb URF' ulb URF ulb URF'": {"ULB.L": "ULB.B", "ULB.B": "ULB.U", "ULB.U": "ULB.L"},
+}
+ROUND = "URF ulb URF' ulb URF ulb URF'"
+LEAF_PLACES = [p for p in START if p[0] == "leaf"]
+
+
+def leaf_moves(s):
+    """{place after: place before} for the leaves that changed place, as 'ULB.U'."""
+    return {label(p)[5:]: s[p][5:] for p in LEAF_PLACES if s[p] != START[p]}
+
+
+def leaf_sets():
+    """The groups of leaf places that turns and twists can carry a leaf between."""
+    step = {p: set() for p in LEAF_PLACES}
+    back = {START[p]: p for p in LEAF_PLACES}
+    gens = [n for c in CORNERS for n in (cname(c), cname(c).lower())]
+    for g in gens:
+        s = run(g)
+        for p in LEAF_PLACES:
+            step[back[s[p]]].add(p)
+    sets, seen = [], set()
+    for p in LEAF_PLACES:
+        if p in seen:
+            continue
+        group, todo = {p}, [p]
+        while todo:
+            for q in step[todo.pop()]:
+                if q not in group:
+                    group.add(q)
+                    todo.append(q)
+        seen |= group
+        sets.append(group)
+    return sets, gens
+
+
+def even(s, group):
+    """Is the change s an even permutation of the leaf places in `group`?"""
+    back = {START[p]: p for p in LEAF_PLACES}
+    left, swaps = set(group), 0
+    while left:
+        p = start = left.pop()
+        while back[s[p]] != start:
+            p = back[s[p]]
+            left.discard(p)
+            swaps += 1
+    return swaps % 2 == 0
+
+
+def check_leaves():
+    sets, gens = leaf_sets()
+    assert sorted(map(len, sets)) == [12, 12]
+    for group in sets:
+        cs = {p[1] for p in group}
+        assert len(cs) == 4 and all(("leaf", c, f) in group for c in cs for f in faces_of(c))
+        # every two of the four corners are opposite corners of one star
+        assert all(sum(x != y for x, y in zip(a, b)) == 2 for a in cs for b in cs if a != b)
+        assert all(even(run(g), group) for g in gens)
+    # twins: the two leaves with the same two colours are never in the same set
+    colours = lambda p: frozenset((p[2], rot(p[1], p[2])))
+    for p in LEAF_PLACES:
+        twin = [q for q in LEAF_PLACES if q != p and colours(q) == colours(p)]
+        assert len(twin) == 1 and not any(p in g and twin[0] in g for g in sets)
+    print("ok  leaves: two sets of 12, each the 3 places at 4 corners; every two of those corners are diagonal across a star")
+    print("ok  leaves: the two leaves with the same colours are in different sets")
+    print("ok  leaves: every turn and twist is an even change in each set (so the last corner of a set is right or one place round)")
+    for seq, want in LEAF_CHECKS.items():
+        s = run(seq)
+        assert leaf_moves(s) == want, f"{seq}: leaves {leaf_moves(s)}, want {want}"
+        twisted = {corner(m.rstrip("'")) for m in seq.split() if m[0].islower()}
+        assert all(p[0] in twisted for p in moved(s) if p[0] != "leaf"), f"{seq}: something else moved"
+        print(f"ok  {seq}: leaves {want}")
+    # the same in every hold, and with the turn going the other way round
+    holds = [(t, b) for t in AXIS for b in AXIS if b not in (t, OPP[t])]
+    assert len(holds) == 24
+    for top, bk in holds:
+        for seq in (ROUND, ROUND.replace("URF'", "x").replace("URF", "URF'").replace("x", "URF")):
+            s = run(in_hold(seq, top, bk))
+            c = corner(in_hold("ULB", top, bk))
+            assert kinds(moved(s)) == (0, 0, 3) and {p[1] for p in moved(s)} == {c}
+            # clockwise twists send the leaves round anticlockwise
+            assert all(s[("leaf", c, f)] == START[("leaf", c, rot(c, f))] for f in faces_of(c))
+        s = run(in_hold("URF ulb URF'", top, bk))
+        tgt = ("leaf", corner(in_hold("DLF", top, bk)), AXIS[in_hold_face("F", top, bk)])
+        assert s[tgt].startswith("leaf " + in_hold("ULB", top, bk))
+    print("ok  leaves: the elevator and 'Up twist, Down twist, Up twist, Down' do the same in all 24 holds;")
+    print("    clockwise twists send the corner's three leaves one place round anticlockwise")
+
+
+def in_hold_face(face, top, back):
+    y, z = AXIS[top], tuple(-v for v in AXIS[back])
+    x = cross(y, z)
+    k = AXIS[face]
+    return FACE[add(*(tuple(k[i] * a for a in axis) for i, axis in enumerate((x, y, z))))]
+
+
+
+
 def main():
     assert len(START) == 8 * 3 + 6 + 24
     names = [cname(p) for p in CORNERS]
@@ -292,6 +404,7 @@ def main():
     assert STAR_ALG in CHECKS
     worst = check_star_method()
     print(f"ok  stars method: solves all 360 star arrangements, at most {worst} runs of the algorithm")
+    check_leaves()
 
 
 if __name__ == "__main__":

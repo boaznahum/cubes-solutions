@@ -8,7 +8,9 @@ a 4-pointed star, 4 corner pieces and 8 triangles. The cut angles are
 approximate.
 
 corners.jpg is Boaz's photo of the turning position with the Left and Right
-corners marked. It needs Pillow; without it that one picture is skipped.
+corners marked. The pictures for the leaves step (leaves-setup, elevator-0 to 3,
+round-before, round-after) are also his photos, cropped and marked. These need
+Pillow; without it they are skipped.
 """
 import math
 import os
@@ -226,6 +228,52 @@ def corners_photo():
     print("wrote corners.jpg")
 
 
+# Step 3 pictures: Boaz's photos (600 x 800 in tools/polaris-cube/photos), cropped
+# and marked. (output name, photo, crop box, [(x, y, radius, label)]).
+LEAF_PHOTOS = [
+    ("leaves-setup.jpg", "leaves-8-second-example-orange-star.jpg", (0, 130, 600, 800),
+     [(119, 246, 91, "1"), (194, 690, 89, "2"), (433, 401, 79, "3")]),
+    ("elevator-0.jpg", "leaves-9b-example2-before-turn-blue-star-at-source.jpg", (90, 330, 510, 750),
+     [(348, 464, 78, "")]),
+    ("elevator-1.jpg", "leaves-9c-example2-after-turn-white-star-at-source.jpg", (130, 370, 450, 690),
+     [(332, 466, 62, "")]),
+    ("elevator-2.jpg", "leaves-9d-example2-source-twisted.jpg", (160, 400, 460, 700),
+     [(314, 478, 30, "")]),
+    ("elevator-3.jpg", "leaves-9e-example2-turned-back-leaf-at-target.jpg", (150, 380, 450, 680),
+     [(310, 534, 32, "")]),
+    ("round-before.jpg", "leaves-11-0-before-correct-corner.jpg", (60, 160, 580, 700),
+     [(312, 408, 52, "")]),
+    ("round-after.jpg", "leaves-11-7-after-down-result.jpg", (80, 180, 600, 700),
+     [(408, 408, 56, "")]),
+]
+
+
+def leaf_photos():
+    """Boaz's photos for the leaves step, each cropped to the puzzle with a ring on what the caption names."""
+    try:
+        from PIL import Image, ImageDraw, ImageFont
+    except ImportError:
+        print("skipped the leaves photos (needs Pillow)")
+        return
+    try:
+        font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 44)
+    except OSError:
+        font = ImageFont.load_default()
+    for out, photo, box, marks in LEAF_PHOTOS:
+        im = Image.open(os.path.join(HERE, "..", "..", "tools", "polaris-cube", "photos", photo)).convert("RGB")
+        d = ImageDraw.Draw(im)
+        for x, y, r, name in marks:
+            d.ellipse((x - r - 3, y - r - 3, x + r + 3, y + r + 3), outline=(255, 255, 255), width=12)
+            d.ellipse((x - r, y - r, x + r, y + r), outline=(194, 37, 92), width=6)
+            if name:
+                d.text((x, y), name, font=font, fill=(255, 255, 255), anchor="mm", stroke_width=5, stroke_fill=(0, 0, 0))
+        im = im.crop(box)
+        w = 560
+        im = im.resize((w, round(w * im.height / im.width)), Image.LANCZOS)
+        im.save(os.path.join(OUT, out), quality=86)
+        print("wrote", out)
+
+
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     icon()
@@ -233,3 +281,4 @@ if __name__ == "__main__":
     moves()
     cycle()
     corners_photo()
+    leaf_photos()
