@@ -28,7 +28,9 @@ Boaz's solving order: corners (he can do them), then **stars** (on the page), th
    Boaz then sent a photo of that elevator case (`leaves-12-*.jpg`, on the page as `img/leaves-wrong-place.jpg`) and confirmed my reading of it: the white-orange leaf is at its own corner (orange-green-white) in the wrong place, a yellow-green leaf from another corner sits beside it, and other corners are still unfinished.
    Then (same day) Boaz gave the **short elevator** for this case: bring the leaf up, twist its corner, bring it down into the right place. "Both work" (his words: the short one and the full elevator twice). Model: `URF dlf URF'` and `URF dlf' URF'` in `LEAF_CHECKS`; with the twist undone, `URF dlf URF' dlf'`, exactly 3 leaves change place: the leaf moves to another place on its corner, the leaf that was there goes to the third diagonal corner (not the one the leaf visits), and that corner's leaf comes here. The page has it as "A leaf at its own corner, in the wrong place". Which corner gets mixed up, and the 5-step wording, are from the model and me.
    Boaz also noted that the elevator's hold is free: the target can be above and the source below, or source and target can be on the right with the rotation corner on the left. The page says so in "The three corners" and under the elevator steps. Model: `URF' dlf URF` in `LEAF_CHECKS` (the mirror setup).
-10. **Next steps:** Boaz reviews the whole page (he said he will do it at the end). Then the corners (Step 1) if he wants it written.
+10. **Two photos with no words (2026-12-04, during the review):** kept as `tools/polaris-cube/photos/case13-*.jpg`. My reading, **not confirmed by Boaz yet**: corners in place, three stars wrong (yellow star on the white face, red star on the yellow face, white star on the red face). The page's rule solves it in one run: red on top, yellow at the back. I asked him whether he is doing a whole solve from the page and what he wants from the photos.
+
+11. **Next steps:** Boaz reviews the whole page (he said he will do it at the end). Then the corners (Step 1) if he wants it written.
 
 ### Leaves (Step 3): Boaz's "elevator" (2026-12-04)
 
