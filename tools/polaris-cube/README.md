@@ -27,7 +27,7 @@ State of the work: `guides/polaris-cube/README.md`, "Where we are".
 | `leaves-8-*.jpg`, `leaves-9a` to `9e` | Second leaf example: source yellow-orange-blue, target orange-green-white, rotation corner white-blue-red. 9a start, 9b before the turn, 9c after the turn, 9d source twisted, 9e turned back |
 | `leaves-10-*.jpg` | A corner (orange-green-yellow) with its own three leaves, each one place round |
 | `leaves-11-*.jpg` | Up, twist, Down, twist, Up, twist, Down on a correct corner (yellow-green-red). The number is the count of moves done: 0 before, 7 the result |
-| `leaves-12-*.jpg` | Sent by Boaz as "like this case" after his note on when the 7-move sequence is needed. My reading (not yet confirmed): at the orange-green-white corner the white-orange leaf sits at its own corner in the wrong place, and a yellow-green leaf from another corner sits beside it |
+| `leaves-12-*.jpg` | Sent by Boaz as "like this case" after his note on when the 7-move sequence is needed. Boaz confirmed this reading: at the orange-green-white corner the white-orange leaf sits at its own corner in the wrong place, and a yellow-green leaf from another corner sits beside it |
 | `failed-alg-*.jpg` | Before and after 8 turns of `TR BL TR TL BL' TL' TR' BL'`, which did not work |
 
 `out/` is not kept in git. To turn an SVG into a PNG, screenshot it with Playwright from Node.

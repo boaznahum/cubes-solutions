@@ -241,6 +241,8 @@ LEAF_PHOTOS = [
      [(314, 478, 30, "")]),
     ("elevator-3.jpg", "leaves-9e-example2-turned-back-leaf-at-target.jpg", (150, 380, 450, 680),
      [(310, 534, 32, "")]),
+    ("leaves-wrong-place.jpg", "leaves-12-own-leaf-in-wrong-place.jpg", (60, 0, 600, 520),
+     [(276, 250, 58, "A"), (434, 288, 58, "B")]),
     ("round-before.jpg", "leaves-11-0-before-correct-corner.jpg", (60, 160, 580, 700),
      [(312, 408, 52, "")]),
     ("round-after.jpg", "leaves-11-7-after-down-result.jpg", (80, 180, 600, 700),
