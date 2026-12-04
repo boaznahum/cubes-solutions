@@ -85,8 +85,10 @@ In the model, in this hold (F = blue, U = orange, R = yellow, L = white, B = gre
 **The case "leaf at its own corner, wrong place" (photo `leaves-10-*.jpg`, sent by Boaz without words after I asked what he does there):**
 
 - My reading: the orange-green-yellow corner holds its own three leaves, each one place round. Next to the corner's yellow face the leaves show green, next to orange they show yellow, next to green they show orange. It looks as if the corner were twisted one click inside its ring of leaves.
-- Boaz has not said yet what he does here. Asked him.
-- From the model (not Boaz's, not tried on the puzzle): turn, twist, turn back, twist, turn, twist, turn back, with the three twists on that corner all the same way. Example `URF ulb' URF' ulb' URF ulb' URF'`: the three leaves of `ULB` each move one place round and nothing else moves. With `ulb` instead of `ulb'` they go round the other way. The rotation corner is any corner diagonal to that corner across a star.
+- **Boaz's answer (from the same video, at 9:27):** same setup as the elevator: rotation corner on the right, the corner to fix at the upper left, any corner at the lower left. **Up, twist, Down, twist, Up, twist, Down.** "Twist" = the upper corner, one click **clockwise**. This is the same sequence the model found on its own.
+- In the model (hold of the first example: Up = `URF`, upper corner = `ULB`): `URF ulb URF' ulb URF ulb URF'`. The three leaves of the upper corner each move one place round, against the direction of the twists (`ULB.U` -> `ULB.B` -> `ULB.L` -> `ULB.U`). The corner is back as it was (3 clicks). Nothing else moves. Three runs bring everything back; two runs = one place the other way.
+- Both of Boaz's examples are the same kind of setup (one turns into the other by rotating the whole puzzle), so "Up" and "clockwise" mean the same in both.
+- Boaz wants to try it on a correct corner so the result is easy to see. Asked for a photo before and after.
 
 **Not known yet (ask Boaz, one at a time):** how he picks the hold in general; what he does when the leaf is at a corner in the same layer that is already done, or at a corner that is not on the same face; whether he twists the corners back; the last layer.
 
