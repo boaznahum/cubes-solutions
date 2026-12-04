@@ -82,6 +82,12 @@ In the model, in this hold (F = blue, U = orange, R = yellow, L = white, B = gre
 - His definition: two corners are reachable when they are diagonal across a star, and this carries on (reachable from reachable). The model adds: the path is never longer than one step. A corner has 3 diagonal corners, one across each of its stars, and those 3 are diagonal to each other too. So the right leaf is always at its own corner or at one of those 3. Told Boaz; not yet confirmed by him.
 - For the page: say this as a search rule. "Find the leaf with the two colours. If it sits at the corner itself or at one of its 3 diagonal corners, it is the right one. If not, find the other leaf with the same colours."
 
+**The case "leaf at its own corner, wrong place" (photo `leaves-10-*.jpg`, sent by Boaz without words after I asked what he does there):**
+
+- My reading: the orange-green-yellow corner holds its own three leaves, each one place round. Next to the corner's yellow face the leaves show green, next to orange they show yellow, next to green they show orange. It looks as if the corner were twisted one click inside its ring of leaves.
+- Boaz has not said yet what he does here. Asked him.
+- From the model (not Boaz's, not tried on the puzzle): turn, twist, turn back, twist, turn, twist, turn back, with the three twists on that corner all the same way. Example `URF ulb' URF' ulb' URF ulb' URF'`: the three leaves of `ULB` each move one place round and nothing else moves. With `ulb` instead of `ulb'` they go round the other way. The rotation corner is any corner diagonal to that corner across a star.
+
 **Not known yet (ask Boaz, one at a time):** how he picks the hold in general; what he does when the leaf is at a corner in the same layer that is already done, or at a corner that is not on the same face; whether he twists the corners back; the last layer.
 
 ### Boaz's move names
