@@ -64,17 +64,19 @@ def polygons(state, cube=False):
     """All surfaces: (corner points, colour, part id, outward normal or None, place)."""
     out = []
     pid = [0]
+    home = [None]                                            # the piece's own direction
 
     def put(pts, colour, same=False, sticker=True, place=None):
         if not same:
             pid[0] += 1
-        out.append((np.array(pts), colour, pid[0], sticker, place))
+        out.append((np.array(pts), colour, pid[0], sticker, place, home[0]))
 
     for n in AXIS.values():                                  # the 6 stars
         a, b = [f for f in AXIS.values() if np.dot(f, n) == 0 and sum(f) > 0]
         if np.dot(np.cross(a, b), n) < 0:
             a, b = b, a
         n_, a_, b_ = _v(*n), _v(*a), _v(*b)
+        home[0] = n
         rim = []
         for k in range(4):
             c, s = [(1, 0), (0, 1), (-1, 0), (0, -1)][k]
@@ -89,6 +91,7 @@ def polygons(state, cube=False):
     for p in CORNERS:                                        # the 8 caps
         M = np.eye(3) if cube else _spin(p, HALF)
         p_ = _v(*p)
+        home[0] = p
         fs = faces_of(p)
         for n in fs:
             a, b = [f for f in fs if f != n]
@@ -105,6 +108,7 @@ def polygons(state, cube=False):
                 put([M @ q for q in (e, t, v)], cf if f == n else cg,
                     place=("leaf", p, f, n))
                 put([M @ q for q in (t, v, APEX * p_)], INSIDE, sticker=False)
+    home[0] = None
     h = 0.62                                                 # a dark core
     for n in AXIS.values():
         a, b = [f for f in AXIS.values() if np.dot(f, n) == 0 and sum(f) > 0]
@@ -138,8 +142,9 @@ def draw(state=START, out=None, front="F", top="U", yaw=None, pitch=None, roll=0
     axes: rotation corners to show, each (corner, spin, label): an arrow out of
     the corner, at right angles to the cut the half turns on, and a round arrow
     for the direction: spin "cw" (as "URF"), "ccw" (as "URF'") or None. With a
-    spin the cut is drawn too: the line round the puzzle where the two halves
-    part (dots where it is hidden).
+    spin the cut is drawn too: the border you can see between the pieces of
+    the half that turns and the pieces that stay. In the cube shape nothing
+    turns, so there only the arrow is drawn.
     """
     yaw = (0.0 if at else -28.0) if yaw is None else yaw
     pitch = (0.0 if at else 24.0) if pitch is None else pitch
@@ -158,7 +163,9 @@ def draw(state=START, out=None, front="F", top="U", yaw=None, pitch=None, roll=0
         k = scale / (dist - c[2])
         return S / 2 + c[0] * k, S / 2 - c[1] * k, c[2]
 
-    for pts, colour, pid, sticker, place in polygons(state, cube):
+    homes = {}
+    for pts, colour, pid, sticker, place, home in polygons(state, cube):
+        homes[pid] = home
         nrm = np.cross(pts[1] - pts[0], pts[2] - pts[0])
         centre = pts.mean(axis=0)
         if np.dot(nrm, centre) < 0:
@@ -199,6 +206,33 @@ def draw(state=START, out=None, front="F", top="U", yaw=None, pitch=None, roll=0
             if dx * dx + dy * dy <= 5:
                 wide |= np.roll(np.roll(seam, dy, 0), dx, 1)
     col[wide] = (24, 24, 26)
+
+    def grow(mask, r):
+        big = mask.copy()
+        for dy in range(-r, r + 1):
+            for dx in range(-r, r + 1):
+                if dx * dx + dy * dy <= r * r:
+                    big |= np.roll(np.roll(mask, dy, 0), dx, 1)
+        return big
+
+    for name, spin, _ in axes:                               # the cut between the two halves
+        if not spin or cube:
+            continue                                         # in the cube shape nothing turns
+        side_of = np.zeros(max(homes) + 1, dtype=int)
+        for i, h in homes.items():
+            if h is not None:
+                side_of[i] = 1 if np.dot(h, corner(name)) > 0 else -1
+        side = side_of[ident]
+        ys, xs = np.mgrid[0:S, 0:S] + 0.5                    # the dark inside: by where it is
+        k = scale / (dist - depth)
+        pts = np.stack([(xs - S / 2) / k, -(ys - S / 2) / k, depth], axis=-1) @ R
+        inside = (side == 0) & (ident > 0)
+        side[inside] = np.where(pts[inside] @ _v(*corner(name)) > 0, 1, -1)
+        cut = np.zeros((S, S), dtype=bool)
+        cut[:, 1:] |= side[:, 1:] * side[:, :-1] < 0
+        cut[1:, :] |= side[1:, :] * side[:-1, :] < 0
+        col[grow(cut, 7)] = (255, 255, 255)
+        col[grow(cut, 4)] = (194, 37, 92)
     im = Image.fromarray(col.clip(0, 255).astype("uint8")).resize((size, size), Image.LANCZOS)
 
     if marks:
@@ -247,32 +281,9 @@ def draw(state=START, out=None, front="F", top="U", yaw=None, pitch=None, roll=0
         for name, spin, label in axes:
             p = _v(*corner(name))
             k = p / math.sqrt(3)
-            if spin:                                         # the cut: through 6 edge middles
-                mids = [_v(*m) for m in set(add(a, b) for a in AXIS.values() for b in AXIS.values())
-                        if abs(np.dot(m, p)) < 1e-9 and np.dot(m, m) == 2]
-                e1 = mids[0] / np.linalg.norm(mids[0])
-                e2 = np.cross(k, e1)
-                mids.sort(key=lambda m: math.atan2(np.dot(m, e2), np.dot(m, e1)))
-                run_, hidden = [], []
-                for i in range(6):
-                    for t in np.linspace(0, 1, 60, endpoint=False):
-                        q = (mids[i] * (1 - t) + mids[(i + 1) % 6] * t) * 1.012
-                        x, y, z = project(q)
-                        ok = 0 <= int(x) < S and 0 <= int(y) < S and z >= depth[int(y), int(x)] - 0.06
-                        if ok:
-                            run_.append(q)
-                        else:
-                            hidden.append((x, y))
-                            if len(run_) > 1:
-                                stroke(run_, 9)
-                            run_ = []
-                if len(run_) > 1:
-                    stroke(run_, 9)
-                for x, y in hidden[::4]:
-                    d.ellipse([x - 4, y - 4, x + 4, y + 4], fill=pink)
             stroke([p * 0.98, p * 1.62], 12)
             head(p * 1.62, p * 1.5, 12)
-            if spin:                                         # round arrow about the axis
+            if spin and not cube:                            # round arrow about the axis
                 e1 = np.cross(k, _v(0.3, 1, 0.1))
                 e1 /= np.linalg.norm(e1)
                 e2 = np.cross(k, e1)
