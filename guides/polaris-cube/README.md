@@ -55,6 +55,16 @@ In the model, in this hold (F = blue, U = orange, R = yellow, L = white, B = gre
 
 **Which corners can pass a leaf:** two corners that are diagonal across a face (Boaz calls them "reachable"). Here both are on the white face. A leaf never leaves its group of 4 corners: {white-blue-red, white-green-orange, yellow-green-red, yellow-blue-orange} and {white-green-red, white-blue-orange, yellow-blue-red, yellow-green-orange}. So the 24 leaves are in two sets of 12. Leaf arrangements are always even.
 
+**Boaz rejected the hold words** ("it is not front top left") and asked to fix the terminology; he finds it very hard. He describes the setup by three corners instead, and gave a second example (photo `leaves-8-second-example-orange-star.jpg`):
+
+- **Source corner** (holds the leaf): yellow-orange-blue, top left.
+- **Target corner** (where the leaf belongs): orange-green-white, bottom left.
+- The **orange star is between them**: they are opposite corners of one star.
+- **Rotation corner**: on the right, far from both, where the white and blue stars meet (white-blue-red, taken from the model; asked Boaz to confirm it is not orange-white-blue).
+- His key point: **the rotation surface cuts the source and the target.** In the model: each of the two corners stays, but has exactly one gap on the turning side (source: in the blue star, target: in the white star). That gap is how a leaf rides from one to the other.
+- Model, frame F = white, U = red, R = green, L = blue, D = orange, B = yellow: rotation corner `ULF`, source `DLB`, target `DRF`. `ULF dlb ULF'` puts the leaf from `DLB.B` into `DRF.F`; `ULF dlb' ULF'` the leaf from `DLB.D`.
+- For the page: use source corner, target corner, the star between them, rotation corner. Do not use front/top/left for this step unless Boaz asks.
+
 **Not known yet (ask Boaz, one at a time):** how he picks the hold in general; what he does when the leaf is at a corner in the same layer that is already done, or at a corner that is not on the same face; whether he twists the corners back; the last layer.
 
 ### Boaz's move names
