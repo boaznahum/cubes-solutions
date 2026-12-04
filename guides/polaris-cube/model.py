@@ -301,6 +301,8 @@ LEAF_CHECKS = {
     "URF dlf' URF'": {"DLF.L": "DRB.R", "DLF.D": "DLF.L", "DRB.R": "DLF.D"},
     # Up twist, Down twist, Up twist, Down: the upper corner's leaves go one place round.
     "URF ulb URF' ulb URF ulb URF'": {"ULB.L": "ULB.B", "ULB.B": "ULB.U", "ULB.U": "ULB.L"},
+    # The same with every twist anticlockwise: the leaves go round the other way (= the line above done twice).
+    "URF ulb' URF' ulb' URF ulb' URF'": {"ULB.L": "ULB.U", "ULB.U": "ULB.B", "ULB.B": "ULB.L"},
 }
 ROUND = "URF ulb URF' ulb URF ulb URF'"
 LEAF_PLACES = [p for p in START if p[0] == "leaf"]
@@ -381,11 +383,17 @@ def check_leaves():
             assert kinds(moved(s)) == (0, 0, 3) and {p[1] for p in moved(s)} == {c}
             # clockwise twists send the leaves round anticlockwise
             assert all(s[("leaf", c, f)] == START[("leaf", c, rot(c, f))] for f in faces_of(c))
+            # anticlockwise twists send them round clockwise: the same as doing the clockwise one twice
+            back = run(in_hold(seq.replace("ulb", "ulb'"), top, bk))
+            assert kinds(moved(back)) == (0, 0, 3) and {p[1] for p in moved(back)} == {c}
+            assert all(back[("leaf", c, rot(c, f))] == START[("leaf", c, f)] for f in faces_of(c))
+            assert back == run(in_hold(seq + " " + seq, top, bk))
         s = run(in_hold("URF ulb URF'", top, bk))
         tgt = ("leaf", corner(in_hold("DLF", top, bk)), AXIS[in_hold_face("F", top, bk)])
         assert s[tgt].startswith("leaf " + in_hold("ULB", top, bk))
     print("ok  leaves: the elevator and 'Up twist, Down twist, Up twist, Down' do the same in all 24 holds;")
-    print("    clockwise twists send the corner's three leaves one place round anticlockwise")
+    print("    clockwise twists send the corner's three leaves one place round anticlockwise,")
+    print("    anticlockwise twists send them round clockwise (the same as doing it twice)")
 
 
 def check_elevator_ring():

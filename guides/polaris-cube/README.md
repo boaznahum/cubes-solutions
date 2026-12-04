@@ -40,7 +40,9 @@ Boaz's solving order: corners (he can do them), then **stars** (on the page), th
 
 15. **Credits (Boaz, 2026-12-04):** special credit to the video at the top of the page, and the same rule for every solver page (in `CLAUDE.md` and the root `README.md`). Done for Polaris, 3x3 Octahedron and Centre Orientation. Star Square-1 names no reference; I asked Boaz.
 
-16. **Next steps:** Boaz reviews the whole page (he said he will do it at the end). Then the corners (Step 1) if he wants it written.
+16. **Boaz's guess (2026-12-04), confirmed by the model:** in the last-corner sequence the twist direction decides which way the leaves go, so a practised solver does it once instead of twice. `URF ulb' URF' ulb' URF ulb' URF'` (every twist anticlockwise) sends the corner's three leaves one place round **clockwise**, the same as the clockwise version done twice; checked in all 24 holds and with either turn direction (`check_leaves`, `LEAF_CHECKS`). On the page in the "Up twist, Down twist, Up twist, Down" section. **Not yet tried on the real puzzle.**
+
+17. **Next steps:** Boaz reviews the whole page (he said he will do it at the end). Then the corners (Step 1) if he wants it written.
 
 ### Leaves (Step 3): Boaz's "elevator" (2026-12-04)
 
