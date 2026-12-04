@@ -203,7 +203,7 @@ def cyc(st, top, back):
 
 
 def check_star_method():
-    """The page's way of solving the stars, tried on every arrangement the stars can be in."""
+    """The page's way of solving the stars (Boaz's rule and the cases table), tried on every arrangement the stars can be in."""
     # 1. cyc() is what the model does, in all 24 holds, and no corner moves.
     home = {f: f for f in AXIS}
     for top in AXIS:
@@ -226,30 +226,51 @@ def check_star_method():
                         seen[key(n)] = n
                         todo.append(n)
     assert len(seen) == 360
-    # 3. The method, for every arrangement and every choice the reader can make.
-    worst = 0
-    for st0 in seen.values():
-        for a in AXIS:                                   # first face; its opposite is second
-            ring = [f for f in AXIS if f not in (a, OPP[a])]
-            for b in ring:                               # third face
-                for spare in ring:                       # the face held on top when a star sits opposite its home
-                    st, runs = dict(st0), 0
-                    for face, tops in ((a, ring), (OPP[a], None), (b, [f for f in ring if f not in (b, OPP[b])]), (OPP[b], None)):
-                        at = next(f for f in AXIS if st[f] == face)
-                        if at == face:
-                            continue
-                        if at == OPP[face]:              # star opposite its home: home in front, star at the back, twice
-                            top = spare if spare in tops else tops[0]
-                            st = cyc(cyc(st, top, at), top, at)
-                            runs += 2
-                        else:                            # star on a side: home on top, star at the back, once
-                            st = cyc(st, face, at)
-                            runs += 1
-                        if face == OPP[a]:
-                            assert st[a] == a            # the first face was not disturbed
-                    assert st == home, (st0, a, b)
-                    worst = max(worst, runs)
-    return worst
+    # 3. Three ways a run brings a star home, and the third star that moves with it (the table on the page).
+    arr = list(seen.values())
+    wrong = lambda st: [f for f in AXIS if st[f] != f]
+    for st in arr:
+        for place in wrong(st):
+            h = st[place]                                           # this star's home
+            if place == OPP[h]:                                     # opposite its home: star in front, home at the back
+                assert all(cyc(st, top, h)[h] == h for top in AXIS if top not in (h, place))
+            else:                                                   # next to its home
+                assert cyc(st, h, place)[h] == h                    # home on top, star at the back (front also moves)
+                assert cyc(st, place, OPP[h])[h] == h               # home in front, star on top (back also moves)
+    # 4. The cases on the page, by how many stars are wrong.
+    homes = lambda st: {f for f in AXIS if st[f] == f}
+    holds = [(top, back) for top in AXIS for back in AXIS if back not in (top, OPP[top])]
+    safe = lambda st: [n for n in (cyc(st, top, back) for top, back in holds) if homes(st) < homes(n)]
+    at_corner = lambda st: len(wrong(st)) == 3 and not any(OPP[a] in wrong(st) for a in wrong(st))
+    assert not any(len(wrong(st)) in (1, 2) for st in arr)          # one or two wrong stars never happens
+    for st in arr:
+        w = wrong(st)
+        if len(w) == 3 and not at_corner(st):                       # two of the three opposite: one run
+            top = next(f for f in w if OPP[f] not in w)
+            assert st[top] in w and OPP[st[top]] in w               # the top star belongs in front or at the back
+            assert cyc(st, top, OPP[st[top]]) == home               # hold its home in front: all three come home
+        elif at_corner(st):                                         # the only case where the rule is stuck
+            assert not safe(st)
+            for place in w:
+                n = cyc(st, st[place], place)                       # home on top, star at the back
+                assert len(wrong(n)) == 3 and not at_corner(n)      # ... leaves the case above
+        elif st != home:
+            assert safe(st)                                         # a run brings a star home and moves no home star
+    # 5. Boaz's rule, with every choice the reader can make: the most runs it can take.
+    key2 = lambda st: tuple(st[f] for f in "UDFBLR")
+    memo = {key2(home): 0}
+
+    def most(st):
+        k = key2(st)
+        if k not in memo:
+            nxt = safe(st) or [cyc(st, st[place], place) for place in wrong(st)]
+            memo[k] = 1 + max(most(n) for n in nxt)
+        return memo[k]
+    by_wrong = {}
+    for st in arr:
+        by_wrong[len(wrong(st))] = max(by_wrong.get(len(wrong(st)), 0), most(st))
+    assert by_wrong == {0: 0, 3: 2, 4: 3, 5: 4, 6: 5}, by_wrong
+    return max(by_wrong.values())
 
 
 def check_star_halves():
@@ -463,7 +484,8 @@ def main():
     print("ok  Right down, Right up, Left down, Left up move the stars as the page says")
     assert STAR_ALG in CHECKS
     worst = check_star_method()
-    print(f"ok  stars method: solves all 360 star arrangements, at most {worst} runs of the algorithm")
+    print(f"ok  stars rule (keep home stars on left, right, bottom; bring one more home): works for all 360")
+    print(f"    arrangements, stuck only with three wrong stars at a corner, never more than {worst} runs")
     check_star_halves()
     print("ok  star algorithm: each four swaps front/top and left/right with every corner in place; left first works too")
     check_leaves()

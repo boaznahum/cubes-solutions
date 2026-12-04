@@ -130,21 +130,28 @@
   <p>To put the stars back: hold the orange face on top and the white face in front, and do the four steps again.</p>
 
   <h3>Solving all six stars</h3>
-  <p><strong>The rule</strong> for bringing one star home:</p>
-  <ul>
-    <li><strong>The star is on a side face:</strong> hold its home face on top. Turn the whole puzzle until the star is at the back. Do the algorithm once.</li>
-    <li><strong>The star is opposite its home face:</strong> hold its home face in front, so the star is at the back. Do the algorithm twice (back → top, then top → front).</li>
-  </ul>
-  <p><strong>The order:</strong></p>
-  <ol>
-    <li>Pick any face. Bring its star home with the rule.</li>
-    <li>Do the opposite face next. Its star is always on a side face, so it takes one run. The first star is at the bottom and stays.</li>
-    <li>Now hold those two finished faces on the <strong>left and right</strong>, and keep them there to the end. The algorithm never moves the left and right stars. You can still roll the puzzle forward or back, and turn it half way round.</li>
-    <li>Bring the star of the top face home with the rule. If that star is already home, roll to another face.</li>
-    <li>Roll the puzzle so the face you just finished is at the bottom. If the top star is wrong, turn the puzzle half way round if needed so that its star is at the back, and do the algorithm once.</li>
-  </ol>
-  <p>All six stars are now home. The computer model tried this on all 360 ways the stars can be arranged: it always works, in at most 6 runs.</p>
-  <p class="note">You can never have just two stars swapped while the corners are in place. If it looks like that, a corner is wrong.</p>
+  <p>The point to remember is what a run does <em>not</em> change: the <strong>left, right and bottom</strong> stars. So the rule is:</p>
+  <p><strong>Keep the stars that are already home on the left, right or bottom. Then find the run that brings one more star home.</strong></p>
+  <p>A run moves back → top → front → back. That gives three ways to bring a star home:</p>
+  <table>
+    <tr><th>The star is</th><th>Hold</th><th>Also moves</th></tr>
+    <tr><td>on a face next to its home</td><td>home on top, star at the back</td><td>the front star</td></tr>
+    <tr><td>on a face next to its home</td><td>home in front, star on top</td><td>the back star</td></tr>
+    <tr><td>opposite its home</td><td>star in front, home at the back</td><td>the top star</td></tr>
+  </table>
+  <p>Choose the hold where the star that also moves is not home.</p>
+  <p><strong>The cases.</strong> Count the stars that are not home:</p>
+  <table>
+    <tr><th>Wrong stars</th><th>What to do</th><th>Runs</th></tr>
+    <tr><td><strong>3</strong>, two of them on opposite faces</td><td>Hold the third one on top. Turn the puzzle half way round if needed, so that the top star's home is in front. One run brings all three home.</td><td>1</td></tr>
+    <tr><td><strong>3</strong>, on faces that meet at a corner</td><td>The one case where every run moves a star that is home. Hold a wrong star's home on top and the star at the back, and do a run. Now it is the case above.</td><td>2</td></tr>
+    <tr><td><strong>4</strong> (two pairs have changed places)</td><td>Bring one star home with the rule. Three are left.</td><td>up to 3</td></tr>
+    <tr><td><strong>5</strong></td><td>Bring stars home with the rule, one run at a time, until three are left.</td><td>up to 4</td></tr>
+    <tr><td><strong>6</strong></td><td>The same.</td><td>up to 5</td></tr>
+  </table>
+  <p>When you have a choice, leave three wrong stars with two of them on opposite faces. Then one run finishes.</p>
+  <p>The computer model tried the rule on all 360 ways the stars can be arranged, with every choice you can make. It always works, and it gets stuck only in the corner case in the table.</p>
+  <p class="note">One or two wrong stars never happens while the corners are in place. If it looks like that, a corner is wrong.</p>
 
   <h2 id="leaves">6. Step 3: the leaves</h2>
   <p>Start here when the corners and the stars are in place. You put the leaves right one at a time, almost always with one sequence: the <strong>elevator</strong>, which carries a leaf from one corner to another. Only at the very end you may need a second one: <strong>Up twist, Down twist, Up twist, Down</strong>, which moves the three leaves of one corner one place round.</p>

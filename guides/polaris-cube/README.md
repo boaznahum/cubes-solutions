@@ -21,7 +21,7 @@ Boaz's solving order: corners (he can do them), then **stars** (on the page), th
 3. **The direction of the half twist matters for the leaves.** Each corner can go into the turning position by a half twist either way. For stars and corners it makes no difference. For leaves it does: in Boaz's second run three corners (the ones on the green side) were twisted the other way, and the leaves ended in different places than with all corners twisted the same way. The model covers this as one extra twist of that corner before the turns and one back after. This has to be pinned down for the leaves step.
 4. The earlier sequences from the model (`TR BL TR TL BL' TL' TR' BL'` and the other one below) failed on the puzzle when Boaz did them from my instructions. The model itself is now confirmed, so the fault was in how I described the turns. Use Boaz's move names from now on.
 5. **The stars step is on the page**: the four moves, the algorithm, a demo on a solved cube with Boaz's photos, and a way to solve all six stars. Boaz's point for the page: a real solve starts from a scramble, but the algorithm is shown from a solved cube because that is far easier to follow.
-6. The way to solve all six stars (page, "Solving all six stars") is mine, built on his algorithm. `model.py` tries it on all 360 star arrangements: it always works, in at most 6 runs. Boaz has not tried it by hand yet.
+6. The way to solve all six stars (page, "Solving all six stars") is now **Boaz's rule and the cases table** (see point 11 and "Star cases" below), put on the page on 2026-12-04 at his request. It replaced my earlier fixed order (first face, opposite face, hold them left and right; up to 6 runs). `model.py` (`check_star_method`) tries the rule on all 360 star arrangements with every choice: it always works, never more than 5 runs. Boaz has not tried it by hand yet.
 7. **Step 3 (the leaves) is on the page** since 2026-12-04: the terms (source, target, rotation corner), the twin rule, the elevator with Boaz's photos, "Up twist, Down twist, Up twist, Down", and an order of work. Boaz confirmed these two sequences are all he uses, and asked for the second one to be shown in pairs with a last Down.
 8. **What on the page is whose:** the two sequences are Boaz's (from the video) and were done on his puzzle. The twin rule is his; the "never more than one step" and "last corner of a group" facts are from the model. The section "Solving all the leaves" and the note about which leaf of the source corner changes place are my write-up. Nobody has solved a whole puzzle from the page's text yet.
 9. **Boaz's first review note (2026-12-04):** "Up twist, Down twist, Up twist, Down" is needed only for the last two corners, when they are not diagonal to each other. In every other case where a leaf sits at its own corner in the wrong place, replace it with the elevator, because there is always an unfinished diagonal corner you are free to mix up ("a corner you can destroy"). The page now says this in the Step 3 intro, in the sequence's own section and in "Solving all the leaves". In model terms it is the same as "the last corner of each group of four".
@@ -30,7 +30,7 @@ Boaz's solving order: corners (he can do them), then **stars** (on the page), th
    Boaz also noted that the elevator's hold is free: the target can be above and the source below, or source and target can be on the right with the rotation corner on the left. The page says so in "The three corners" and under the elevator steps. Model: `URF' dlf URF` in `LEAF_CHECKS` (the mirror setup).
 10. **Two photos with no words (2026-12-04, during the review):** kept as `tools/polaris-cube/photos/case13-*.jpg`. My reading, **not confirmed by Boaz yet**: corners in place, three stars wrong (yellow star on the white face, red star on the yellow face, white star on the red face). The page's rule solves it in one run: red on top, yellow at the back. I asked him whether he is doing a whole solve from the page and what he wants from the photos.
 
-11. **Star cases (Boaz, 2026-12-04):** he wants the stars step classified by use case. His rule: "The point is to remember what is not changed. One star at position: put it on right, left or bottom and try to think what will bring another one to position." Tried in `tools/polaris-cube/star_cases.py` on all 360 arrangements (see "Star cases" below). **Not on the page yet**: waiting for Boaz to agree on the cases.
+11. **Star cases (Boaz, 2026-12-04):** he wants the stars step classified by use case. His rule: "The point is to remember what is not changed. One star at position: put it on right, left or bottom and try to think what will bring another one to position." Tried in `tools/polaris-cube/star_cases.py` on all 360 arrangements (see "Star cases" below). **On the page since 2026-12-04** (Boaz: "Yes put the star cases table on the page"), with the checks moved into `model.py`.
 
 12. **"I always rotate the wrong corner" (Boaz, 2026-12-04, about the star algorithm):** added "If you turn the wrong corner" to the stars step, all model-checked (`check_star_halves`): Left and Right are places, not pieces; down, down, up, up with the first one down first up; after each four moves front/top and left/right stars are swapped and all 8 corners are in place (top four turned where they sit); Left first moves the stars the same way; Right down, Left down, Left up, Right up moves nothing. Also found, not on the page: Right first in one four and Left first in the other gives the same star cycle but leaves the four top corners turned where they sit. I asked Boaz which slip he makes. His answer: "The two corners between the star up arms". Boaz then said it was not about his slip: it is to make clear on the page **how to find the rotation corners**. His way to say it is the two corners between the upper arms of the star facing you (one on each side of the arm that points up). The page now uses these words in the stars step (intro, photo caption, step 2 of the algorithm, the wrong-corner list) instead of "the two top corners", and calls the two corners the rotation corners (his word, the same as in the leaves step).
 
@@ -131,7 +131,7 @@ A run can bring a star home in three ways:
 | on a face next to its home | home in front, star on top | the one opposite the home |
 | opposite its home | star in front, home at the back | the one on top (any of the 4 side faces) |
 
-The third line is shorter than the page: the page says two runs for a star opposite its home (home in front, star at the back). One run is enough with the star in front.
+The third line is shorter than the old page text, which used two runs for a star opposite its home (home in front, star at the back). One run is enough with the star in front.
 
 The cases, by how many stars are wrong (`star_cases.py`, all 360 arrangements):
 
@@ -144,7 +144,7 @@ The cases, by how many stars are wrong (`star_cases.py`, all 360 arrangements):
 | 5 (144) | | best 2 or 3; the rule never more than 4 |
 | 6 (130) | | best 2 to 4; the rule never more than 5 |
 
-So the rule always works, with one exception to remember (three at a corner), and never takes more than 5 runs. The order on the page now takes up to 6. With the best choice at each run the rule is as short as possible (at most 4).
+So the rule always works, with one exception to remember (three at a corner), and never takes more than 5 runs. The fixed order that was on the page before took up to 6. With the best choice at each run the rule is as short as possible (at most 4).
 
 With 4 wrong: if the two home stars are opposite, any choice ends in 2 more runs. If they are neighbours, try to bring home a star so that two of the three left are opposite; when the two opposite wrong stars are swapped with each other it takes 3.
 
@@ -276,7 +276,7 @@ A Skewb "centre swap combo" from a beginner guide: in the model its U↔F + D↔
 ## Open items
 
 
-- Boaz to read the stars step on the page and try "Solving all six stars" by hand.
+- Boaz to try "Solving all six stars" (his rule and the cases table) by hand on a scrambled puzzle.
 - Leaves: Step 3 is on the page. Boaz to review it. Open: a drawn picture of the setup from the holder's view (now only photos); try a whole solve from the page's text.
 - Corners (Step 1): the page only says "as on a Skewb". Boaz finds it easy; write it if he wants.
 - Videos: the AliExpress video (46 s) showed only a scramble and part of a solve. Two YouTube videos Boaz found could not be read from the session (YouTube blocks it).
