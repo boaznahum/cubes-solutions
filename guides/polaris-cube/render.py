@@ -137,7 +137,9 @@ def draw(state=START, out=None, front="F", top="U", yaw=None, pitch=None, roll=0
     ('corner', 'URF') or ('leaf', 'URF', 'F') (the leaf in star F's gap at URF).
     axes: rotation corners to show, each (corner, spin, label): an arrow out of
     the corner, at right angles to the cut the half turns on, and a round arrow
-    for the direction: spin "cw" (as "URF"), "ccw" (as "URF'") or None.
+    for the direction: spin "cw" (as "URF"), "ccw" (as "URF'") or None. With a
+    spin the cut is drawn too: the line round the puzzle where the two halves
+    part (dots where it is hidden).
     """
     yaw = (0.0 if at else -28.0) if yaw is None else yaw
     pitch = (0.0 if at else 24.0) if pitch is None else pitch
@@ -245,6 +247,29 @@ def draw(state=START, out=None, front="F", top="U", yaw=None, pitch=None, roll=0
         for name, spin, label in axes:
             p = _v(*corner(name))
             k = p / math.sqrt(3)
+            if spin:                                         # the cut: through 6 edge middles
+                mids = [_v(*m) for m in set(add(a, b) for a in AXIS.values() for b in AXIS.values())
+                        if abs(np.dot(m, p)) < 1e-9 and np.dot(m, m) == 2]
+                e1 = mids[0] / np.linalg.norm(mids[0])
+                e2 = np.cross(k, e1)
+                mids.sort(key=lambda m: math.atan2(np.dot(m, e2), np.dot(m, e1)))
+                run_, hidden = [], []
+                for i in range(6):
+                    for t in np.linspace(0, 1, 60, endpoint=False):
+                        q = (mids[i] * (1 - t) + mids[(i + 1) % 6] * t) * 1.012
+                        x, y, z = project(q)
+                        ok = 0 <= int(x) < S and 0 <= int(y) < S and z >= depth[int(y), int(x)] - 0.06
+                        if ok:
+                            run_.append(q)
+                        else:
+                            hidden.append((x, y))
+                            if len(run_) > 1:
+                                stroke(run_, 9)
+                            run_ = []
+                if len(run_) > 1:
+                    stroke(run_, 9)
+                for x, y in hidden[::4]:
+                    d.ellipse([x - 4, y - 4, x + 4, y + 4], fill=pink)
             stroke([p * 0.98, p * 1.62], 12)
             head(p * 1.62, p * 1.5, 12)
             if spin:                                         # round arrow about the axis
@@ -252,8 +277,8 @@ def draw(state=START, out=None, front="F", top="U", yaw=None, pitch=None, roll=0
                 e1 /= np.linalg.norm(e1)
                 e2 = np.cross(k, e1)
                 sign = -1 if spin == "cw" else 1             # cw seen from outside
-                arc = [p * 1.32 + 0.30 * (math.cos(sign * t) * e1 + math.sin(sign * t) * e2)
-                       for t in np.linspace(0.3, 5.2, 40)]
+                arc = [p * 1.30 + 0.48 * (math.cos(sign * t) * e1 + math.sin(sign * t) * e2)
+                       for t in np.linspace(0.2, 5.9, 60)]
                 stroke(arc, 8)
                 head(arc[-1], arc[-3], 9)
             if label:
