@@ -30,7 +30,9 @@ Boaz's solving order: corners (he can do them), then **stars** (on the page), th
    Boaz also noted that the elevator's hold is free: the target can be above and the source below, or source and target can be on the right with the rotation corner on the left. The page says so in "The three corners" and under the elevator steps. Model: `URF' dlf URF` in `LEAF_CHECKS` (the mirror setup).
 10. **Two photos with no words (2026-12-04, during the review):** kept as `tools/polaris-cube/photos/case13-*.jpg`. My reading, **not confirmed by Boaz yet**: corners in place, three stars wrong (yellow star on the white face, red star on the yellow face, white star on the red face). The page's rule solves it in one run: red on top, yellow at the back. I asked him whether he is doing a whole solve from the page and what he wants from the photos.
 
-11. **Next steps:** Boaz reviews the whole page (he said he will do it at the end). Then the corners (Step 1) if he wants it written.
+11. **Star cases (Boaz, 2026-12-04):** he wants the stars step classified by use case. His rule: "The point is to remember what is not changed. One star at position: put it on right, left or bottom and try to think what will bring another one to position." Tried in `tools/polaris-cube/star_cases.py` on all 360 arrangements (see "Star cases" below). **Not on the page yet**: waiting for Boaz to agree on the cases.
+
+12. **Next steps:** Boaz reviews the whole page (he said he will do it at the end). Then the corners (Step 1) if he wants it written.
 
 ### Leaves (Step 3): Boaz's "elevator" (2026-12-04)
 
@@ -106,6 +108,37 @@ In the model, in this hold (F = blue, U = orange, R = yellow, L = white, B = gre
   - 7 after Down: the corner is as before, but its leaves are one place round, anticlockwise seen from outside: red by the green face, yellow by the red face.
 
 **Not known yet (ask Boaz, one at a time):** how he picks the hold in general; what he does when the leaf is at a corner in the same layer that is already done, or at a corner that is not on the same face; whether he twists the corners back; the last layer.
+
+### Star cases (Step 2): Boaz's rule (2026-12-04)
+
+One run moves back → top → front → back. Left, right and bottom stay. Boaz's rule: keep the stars that are home on left, right or bottom, and find the run that brings another star home.
+
+A run can bring a star home in three ways:
+
+| The star is | Hold | The third star that moves |
+| --- | --- | --- |
+| on a face next to its home | home on top, star at the back | the one opposite the star |
+| on a face next to its home | home in front, star on top | the one opposite the home |
+| opposite its home | star in front, home at the back | the one on top (any of the 4 side faces) |
+
+The third line is shorter than the page: the page says two runs for a star opposite its home (home in front, star at the back). One run is enough with the star in front.
+
+The cases, by how many stars are wrong (`star_cases.py`, all 360 arrangements):
+
+| Wrong | What you see | Runs |
+| --- | --- | --- |
+| 1 or 2 | never happens (2 swapped = a corner is wrong) | |
+| 3, two of the wrong faces opposite (24) | hold the three on back, top, front | 1: all three come home |
+| 3, the wrong faces meet at a corner (16) | the only case where the rule is stuck: every run moves a star that is home | 2: home on top, star at the back; then it is the case above. ("Home in front, star on top" leaves three at a corner again.) |
+| 4 (45) | two pairs swapped; a run brings one home | 2 or 3 |
+| 5 (144) | | best 2 or 3; the rule never more than 4 |
+| 6 (130) | | best 2 to 4; the rule never more than 5 |
+
+So the rule always works, with one exception to remember (three at a corner), and never takes more than 5 runs. The order on the page now takes up to 6. With the best choice at each run the rule is as short as possible (at most 4).
+
+With 4 wrong: if the two home stars are opposite, any choice ends in 2 more runs. If they are neighbours, try to bring home a star so that two of the three left are opposite; when the two opposite wrong stars are swapped with each other it takes 3.
+
+Boaz's two photos (`case13-*.jpg`) are "3 wrong, two opposite" (white and yellow faces are opposite): one run, red on top, yellow at the back. My reading of the photos is not confirmed.
 
 ### Boaz's move names
 

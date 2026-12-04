@@ -6,6 +6,7 @@ State of the work: `guides/polaris-cube/README.md`, "Where we are".
 
 | Script | What it does |
 | --- | --- |
+| `star_cases.py` | The star cases by how many stars are wrong, and Boaz's rule for them (keep the home stars on left, right or bottom, bring another one home), tried on all 360 arrangements |
 | `solve_stars.py` | Library: shortest turn sequences for a wanted star arrangement with the corners staying solved (`table_to`, `pure`, `with_twists`) |
 | `tofront.py` | Shortest sequences using the 4 front corners only, for a given star effect |
 | `swap.py` | Finds the front ↔ top + left ↔ right sequence (`URF DLF URF ULF DLF' ULF' URF' DLF'`) |
