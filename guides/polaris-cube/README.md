@@ -32,7 +32,9 @@ Boaz's solving order: corners (he can do them), then **stars** (on the page), th
 
 11. **Star cases (Boaz, 2026-12-04):** he wants the stars step classified by use case. His rule: "The point is to remember what is not changed. One star at position: put it on right, left or bottom and try to think what will bring another one to position." Tried in `tools/polaris-cube/star_cases.py` on all 360 arrangements (see "Star cases" below). **Not on the page yet**: waiting for Boaz to agree on the cases.
 
-12. **Next steps:** Boaz reviews the whole page (he said he will do it at the end). Then the corners (Step 1) if he wants it written.
+12. **"I always rotate the wrong corner" (Boaz, 2026-12-04, about the star algorithm):** added "If you turn the wrong corner" to the stars step, all model-checked (`check_star_halves`): Left and Right are places, not pieces; down, down, up, up with the first one down first up; after each four moves front/top and left/right stars are swapped and all 8 corners are in place (top four turned where they sit); Left first moves the stars the same way; Right down, Left down, Left up, Right up moves nothing. Also found, not on the page: Right first in one four and Left first in the other gives the same star cycle but leaves the four top corners turned where they sit. I asked Boaz which slip he makes; **not answered yet**.
+
+13. **Next steps:** Boaz reviews the whole page (he said he will do it at the end). Then the corners (Step 1) if he wants it written.
 
 ### Leaves (Step 3): Boaz's "elevator" (2026-12-04)
 

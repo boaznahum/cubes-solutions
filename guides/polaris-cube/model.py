@@ -252,6 +252,25 @@ def check_star_method():
     return worst
 
 
+def check_star_halves():
+    """The self-check on the page: what each four moves of the star algorithm do, and two slips that do no harm."""
+    right_first, left_first = "URF' ULF URF ULF'", "ULF URF' ULF' URF"
+    swap = {"U": "F", "F": "U", "L": "R", "R": "L"}
+    placed = lambda s: all(s[(c, f)].split()[1].split(".")[0] == cname(c) for c in CORNERS for f in faces_of(c))
+    for top in AXIS:
+        for back in AXIS:
+            if back in (top, OPP[top]):
+                continue
+            want = {in_hold_face(a, top, back): in_hold_face(b, top, back) for a, b in swap.items()}
+            for four in (right_first, left_first):
+                s = run(in_hold(four, top, back))
+                assert star_moves(s) == want and placed(s)          # front <-> top, left <-> right, corners in place
+            # left first in both fours: the same run
+            s = run(in_hold(left_first + " URB ULB' URB' ULB", top, back))
+            assert kinds(moved(s))[0] == 0 and star_moves(s) == star_moves(run(in_hold(STAR_ALG, top, back)))
+    assert run("URF' ULF ULF' URF") == START                         # undone in the wrong order: nothing moved
+
+
 # ---- Step 3: the leaves --------------------------------------------------
 # One hold stands for every setup on the page: rotation corner URF (on the
 # right), source corner ULB (upper left), target corner DLF (lower left).
@@ -415,6 +434,8 @@ def main():
     assert STAR_ALG in CHECKS
     worst = check_star_method()
     print(f"ok  stars method: solves all 360 star arrangements, at most {worst} runs of the algorithm")
+    check_star_halves()
+    print("ok  star algorithm: each four swaps front/top and left/right with every corner in place; left first works too")
     check_leaves()
 
 
