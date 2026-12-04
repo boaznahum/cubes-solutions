@@ -27,6 +27,8 @@ figure { margin: 20px 0; }
 figure img { width: 100%; height: auto; display: block; }
 figcaption { color: var(--muted); font-size: .9rem; margin-top: 6px; }
 .note { border-left: 3px solid var(--accent); padding: 4px 12px; color: var(--muted); }
+.credit { border: 1px solid var(--line); border-left: 4px solid var(--accent); background: var(--card);
+          border-radius: 8px; padding: 10px 14px; margin: 0 0 20px; }
 .filter { width: 100%; padding: 10px 14px; font: inherit; color: var(--fg); background: var(--card);
           border: 1px solid var(--line); border-radius: 8px; margin-bottom: 16px; }
 .menu { list-style: none; margin: 0; padding: 0; display: grid;

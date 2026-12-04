@@ -11,6 +11,7 @@
 <main>
   <div class="crumb"><a href="../">← All puzzles</a></div>
   <h1>Polaris Cube: How to Solve It</h1>
+  <p class="credit"><strong>Credit.</strong> The method on this page comes from the YouTube video <a href="https://youtu.be/-k71Fdnp2j4">How To Solve A Polaris Cube</a> by <a href="https://www.youtube.com/@SimplyBaileyJ">Simply Bailey</a>. This page writes its steps down, checks them on a computer model and adds pictures.</p>
   <p class="lead">Solve it in three steps: corners, stars, leaves. This page is being written: so far it has the <a href="#stars">stars step</a> and the <a href="#leaves">leaves step</a>. Every sequence here was checked on a computer model (<a href="model.py">model.py</a>) and on the real puzzle.</p>
 
   <ol class="toc">
@@ -206,6 +207,13 @@
   </div>
   <p>What else changes: only the source corner. It gets the wrong leaf from the target, and one of its other leaves changes place. The target corner keeps its other two leaves. Nothing else moves.</p>
   <p class="note">The leaf that changes place is the one that sits in the star's gap at the source corner after step 1. If the source corner already has a leaf that is right, keep that leaf out of the gap too.</p>
+  <p><strong>With practice: fix both corners with one elevator.</strong> You only need to know which leaves it moves. There are exactly three, and they go round in a ring:</p>
+  <ol>
+    <li>The leaf you send goes to the target corner.</li>
+    <li>The wrong leaf from the target comes to the source corner. It lands in the place that sat in the star's gap after step 1.</li>
+    <li>The leaf that sat in that gap moves to the place the sent leaf left.</li>
+  </ol>
+  <p>Places are named by the corner's own faces, as in "Where a leaf belongs". The third leaf of the source corner stays, and so does everything else. So in step 1 choose which place of the source corner goes into the gap: if the leaf coming from the target belongs there, one elevator puts a leaf right at both corners.</p>
 
   <h3>A leaf at its own corner, in the wrong place</h3>
   <p>Use a short elevator: the leaf goes up, the corner twists under it, and the leaf comes down into the right place.</p>
@@ -255,7 +263,7 @@
   <p class="note">Checked: both sequences were done on the real puzzle and give the same result in the computer model. The twin rule and the last-corner rule come from the model. This order of work has not been tried from start to end yet.</p>
 
   <h2 id="credits">7. Credits</h2>
-  <p>The method comes from <a href="https://youtu.be/-k71Fdnp2j4">this video</a>.</p>
+  <p>The method comes from the YouTube video <a href="https://youtu.be/-k71Fdnp2j4">How To Solve A Polaris Cube</a> by <a href="https://www.youtube.com/@SimplyBaileyJ">Simply Bailey</a>. Boaz learned it there. The sequence "Up twist, Down twist, Up twist, Down" is at 9:27 in the video.</p>
 </main>
 </body>
 </html>

@@ -388,6 +388,24 @@ def check_leaves():
     print("    clockwise twists send the corner's three leaves one place round anticlockwise")
 
 
+def check_elevator_ring():
+    """Which three leaves one elevator moves, named by the source corner's own faces (the page's 'With practice' note)."""
+    src, tgt = corner("ULB"), corner("DLF")
+    for seq, a_face in (("URF ulb URF'", "B"), ("URF ulb' URF'", "L")):
+        s = run(seq)
+        slot = lambda st, f: st[(src, AXIS[f])]            # the corner sticker on that side names the place on the corner
+        leaf = lambda st, c, f: st[("leaf", c, AXIS[f])]
+        b_face = "L" if a_face == "B" else "B"
+        sent, gap, third, wrong = leaf(START, src, a_face), leaf(START, src, "U"), leaf(START, src, b_face), leaf(START, tgt, "F")
+        before = {leaf(START, src, f): slot(START, f) for f in "ULB"}
+        after = {slot(s, f): leaf(s, src, f) for f in "ULB"}
+        assert leaf(s, tgt, "F") == sent                    # 1. the leaf you send is at the target
+        assert after[before[gap]] == wrong                  # 2. the target's wrong leaf sits where the gap leaf was
+        assert after[before[sent]] == gap                   # 3. the gap leaf sits where the sent leaf was
+        assert after[before[third]] == third                # the source corner's third leaf stays
+        assert all(leaf(s, tgt, f) == leaf(START, tgt, f) for f in "DL")
+
+
 def in_hold_face(face, top, back):
     y, z = AXIS[top], tuple(-v for v in AXIS[back])
     x = cross(y, z)
@@ -441,6 +459,8 @@ def main():
     check_star_halves()
     print("ok  star algorithm: each four swaps front/top and left/right with every corner in place; left first works too")
     check_leaves()
+    check_elevator_ring()
+    print("ok  one elevator moves three leaves in a ring: sent leaf -> target, target's wrong leaf -> the gap leaf's place, gap leaf -> the sent leaf's place")
 
 
 if __name__ == "__main__":

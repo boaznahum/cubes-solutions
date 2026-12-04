@@ -46,7 +46,7 @@ Plain HTML and CSS, no build step. GitHub Pages serves the `main` branch root (t
 2. Add `<puzzle>/img/icon.svg`: a small, simple 64×64 drawing of the puzzle for the menu. Optional: `img/photo.jpg`, at most 800 px on the long side.
 3. Write `<puzzle>/model.py`: a model of the puzzle's pieces and moves, plus a `CHECKS` table of each sequence the page uses and what it must do. Running `python3 model.py` must pass.
 4. Write `<puzzle>/figures.py` to draw the pictures as SVG into `img/`, then run it. Copy `guides/star-square-1/figures.py` as a starting point.
-5. Write `<puzzle>/index.html`, starting from `guides/star-square-1/index.html`. Link back to `../`. Keep the `<link rel="icon" href="img/icon.svg">` line so the browser tab shows the puzzle's icon.
+5. Write `<puzzle>/index.html`, starting from `guides/star-square-1/index.html`. Link back to `../`. Keep the `<link rel="icon" href="img/icon.svg">` line so the browser tab shows the puzzle's icon. Right under the title, credit every reference the guide is built on (video, web page, book, person) with a link, in a `<p class="credit">`. A Sources or Credits section at the end can add detail.
 6. Write `<puzzle>/README.md` with the puzzle's build, the assumptions behind the model, and any open questions.
 7. Add an `<li>` for it to the menu in `guides/index.html` (icon, name, one-line note, sorted by name) and a row to the table above.
 8. Commit, push to `main`, and check the live page.
@@ -69,8 +69,10 @@ cd guides/polaris-cube && python3 model.py && python3 figures.py
 
 ## Work in progress
 
-- **Polaris Cube:** the stars step is being worked out with Boaz. The full state is in [`guides/polaris-cube/README.md`](guides/polaris-cube/README.md), section "Where we are". Read it before continuing.
+- **Polaris Cube:** the stars and leaves steps are on the page and Boaz is reviewing them; the corners step is not written. The full state is in [`guides/polaris-cube/README.md`](guides/polaris-cube/README.md), section "Where we are". Read it before continuing.
 
 ## Sources
+
+Each puzzle page credits its references in its opening, right under the title (Boaz's rule, 2026-12-04). The Star Square-1 page names none yet: ask Boaz where its method came from.
 
 - The Star Square-1 page started as a Claude Doc: https://claude.ai/artifact/HNtGP32FrAnxrRhCPxPfif. The page in this repository is now the main copy.

@@ -36,7 +36,11 @@ Boaz's solving order: corners (he can do them), then **stars** (on the page), th
 
 13. **Boaz on the elevator (2026-12-04):** "it can be used even if the corners are too far away, same principle". My reading, **not confirmed yet**: the target may be the third corner that the turn leaves in place (in the page's hold: behind the star's left corner), not only the one across the star facing you. Model: with rotation corner `URF` the turn carries one gap at each of `ULB`, `DLF`, `DRB` round, so `URF' ulb URF` and `URF' ulb' URF` send a leaf from `ULB` to `DRB.R` (in `LEAF_CHECKS`). On the page as "The far corner works too" in the elevator section. What stays impossible in the model: a corner next to the source, or the one straight through the cube (that leaf is the twin).
 
-14. **Next steps:** Boaz reviews the whole page (he said he will do it at the end). Then the corners (Step 1) if he wants it written.
+14. **Boaz (2026-12-04): "Advanced user after some practice can with the elevator fix leaves both on source and destination corners, you just need to learn which leaves are destroyed."** On the page as "With practice: fix both corners with one elevator", after "What else changes". The ring of three leaves is model-checked (`check_elevator_ring`), named by the source corner's own faces: the sent leaf goes to the target; the target's wrong leaf lands in the place that sat in the star's gap after step 1; the leaf from that gap moves to the place the sent leaf left; the source corner's third leaf stays. The wording of the note is mine; Boaz has not read it yet.
+
+15. **Credits (Boaz, 2026-12-04):** special credit to the video at the top of the page, and the same rule for every solver page (in `CLAUDE.md` and the root `README.md`). Done for Polaris, 3x3 Octahedron and Centre Orientation. Star Square-1 names no reference; I asked Boaz.
+
+16. **Next steps:** Boaz reviews the whole page (he said he will do it at the end). Then the corners (Step 1) if he wants it written.
 
 ### Leaves (Step 3): Boaz's "elevator" (2026-12-04)
 
@@ -265,7 +269,7 @@ A Skewb "centre swap combo" from a beginner guide: in the model its U↔F + D↔
 
 ## Credits
 
-- Boaz learned the method from this video: https://youtu.be/-k71Fdnp2j4. It explains the steps but gives no written algorithm. Boaz asked for it to be credited. It is in the page's Credits section; keep it there as the page grows.
+- Boaz learned the method from this video: https://youtu.be/-k71Fdnp2j4. It explains the steps but gives no written algorithm. Boaz asked for it to be credited. The video is "How To Solve A Polaris Cube" by Simply Bailey (https://www.youtube.com/@SimplyBaileyJ; title and channel read from YouTube's oEmbed data). **Boaz's rule (2026-12-04): a special credit to the video at the very beginning of the page, and in general every reference is named in the opening of each solver page.** It is in a `<p class="credit">` box right under the title and again in the Credits section; keep both as the page grows.
 
 ## Open items
 
