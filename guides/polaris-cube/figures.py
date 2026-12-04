@@ -251,74 +251,119 @@ def turn_cut():
           "it sits in a turning star's gap and goes with the star")
 
 
-def corners_photo():
-    """Boaz's photo of the turning position, with the two corners the star algorithm uses."""
+# ---- Photos -----------------------------------------------------------------
+# Boaz's photos (600 x 800, in tools/polaris-cube/photos) are cut out of their
+# background, so his hand does not show: he asked for that on 2026-12-04. Each
+# outline was traced by hand, in the photo's own pixels. Skin that is still inside
+# the outline (a finger lying on the puzzle) is turned pale grey: nothing is painted in.
+PHOTOS = os.path.join(HERE, "..", "..", "tools", "polaris-cube", "photos")
+
+OUTLINES = {
+    "run2-turning-position-right-and-left-corners.jpg": [(27, 329), (135, 281), (198, 266), (210, 263), (231, 308), (276, 305), (300, 271), (354, 296), (444, 359), (459, 425), (459, 452), (420, 500), (414, 527), (445, 554), (396, 713), (336, 680), (288, 674), (252, 659), (207, 665), (99, 662), (42, 698), (24, 584), (12, 536), (51, 524), (30, 512), (57, 482), (15, 398)],
+    "leaves-8-second-example-orange-star.jpg": [(57, 184), (180, 196), (252, 205), (243, 241), (309, 221), (330, 277), (357, 274), (372, 307), (402, 280), (441, 322), (492, 385), (447, 514), (408, 499), (402, 550), (360, 559), (384, 595), (342, 604), (288, 592), (333, 646), (270, 679), (252, 709), (159, 736), (111, 646), (81, 583), (48, 589), (51, 550), (0, 544), (0, 328), (33, 328), (36, 268)],
+    "leaves-9b-example2-before-turn-blue-star-at-source.jpg": [(187, 404), (241, 410), (262, 387), (300, 370), (336, 357), (363, 393), (371, 431), (399, 433), (394, 456), (413, 456), (476, 511), (451, 572), (424, 607), (384, 592), (380, 653), (363, 656), (317, 653), (337, 678), (300, 695), (296, 704), (235, 718), (195, 649), (193, 624), (169, 622), (174, 592), (140, 582), (109, 540), (145, 492), (170, 452), (176, 412)],
+    "leaves-9c-example2-after-turn-white-star-at-source.jpg": [(216, 415), (252, 418), (271, 400), (284, 392), (324, 381), (335, 404), (348, 421), (350, 442), (368, 442), (365, 463), (378, 463), (420, 506), (376, 570), (354, 559), (351, 597), (309, 591), (314, 623), (284, 632), (236, 645), (221, 613), (210, 591), (212, 575), (191, 573), (199, 552), (175, 541), (144, 511), (172, 466), (188, 445), (210, 450)],
+    "leaves-9d-example2-source-twisted.jpg": [(247, 446), (280, 448), (292, 432), (301, 428), (337, 420), (358, 450), (358, 470), (376, 470), (370, 490), (382, 487), (420, 523), (409, 556), (384, 582), (370, 568), (367, 586), (360, 606), (324, 596), (330, 624), (304, 634), (260, 646), (247, 595), (242, 583), (223, 582), (230, 564), (214, 554), (184, 529), (205, 496), (222, 475), (241, 476)],
+    "leaves-9e-example2-turned-back-leaf-at-target.jpg": [(220, 434), (234, 418), (273, 420), (279, 420), (294, 425), (324, 418), (342, 452), (364, 456), (366, 461), (378, 470), (414, 500), (381, 542), (384, 562), (368, 564), (357, 638), (345, 626), (300, 590), (302, 604), (273, 608), (246, 617), (234, 587), (212, 596), (192, 575), (164, 542), (189, 494), (202, 476), (219, 470)],
+    "leaves-12-own-leaf-in-wrong-place.jpg": [(192, 76), (281, 81), (300, 59), (325, 57), (333, 68), (454, 19), (497, 127), (522, 192), (549, 213), (554, 254), (514, 300), (519, 335), (527, 359), (506, 410), (492, 454), (400, 459), (344, 470), (341, 454), (319, 456), (268, 454), (244, 405), (206, 427), (163, 389), (90, 327), (125, 259), (149, 208), (152, 189), (190, 167)],
+    "leaves-11-0-before-correct-corner.jpg": [(219, 240), (272, 210), (362, 171), (405, 245), (418, 292), (460, 291), (469, 302), (462, 332), (566, 395), (568, 410), (505, 488), (499, 518), (460, 532), (442, 612), (432, 665), (318, 645), (252, 634), (215, 625), (205, 570), (160, 555), (130, 550), (72, 452), (115, 342), (140, 310), (185, 305), (182, 280), (225, 268)],
+    "leaves-11-7-after-down-result.jpg": [(272, 276), (317, 245), (408, 186), (493, 287), (491, 305), (512, 301), (522, 346), (600, 365), (600, 679), (444, 682), (371, 679), (369, 692), (304, 682), (275, 627), (236, 596), (202, 617), (111, 528), (137, 398), (161, 388), (200, 398), (202, 339), (210, 323), (288, 320), (298, 297)],
+    "start-cube-white-red-green.jpg": [(318, 174), (384, 296), (436, 416), (496, 572), (340, 636), (240, 616), (160, 592), (80, 572), (0, 520), (0, 448), (32, 376), (104, 288), (200, 240)],
+    "result-2-orange-star-on-yellow-face.jpg": [(232, 320), (460, 364), (472, 576), (416, 672), (332, 798), (304, 800), (232, 720), (104, 632), (48, 552), (24, 472), (96, 408), (144, 376)],
+    "run2-before-2-hold-white-face-in-front.jpg": [(44, 128), (152, 138), (280, 148), (372, 156), (420, 232), (496, 352), (448, 472), (428, 520), (400, 552), (288, 552), (216, 624), (152, 632), (40, 636), (0, 512), (0, 200), (24, 176)],
+}
+
+
+def cutout(photo):
+    """The photo as RGBA: the puzzle inside its traced outline, everything else transparent."""
+    from PIL import Image, ImageDraw, ImageFilter
+    import colorsys
+    im = Image.open(os.path.join(PHOTOS, photo)).convert("RGB")
+    k = 4
+    mask = Image.new("L", (im.width * k, im.height * k), 0)
+    ImageDraw.Draw(mask).polygon([(x * k, y * k) for x, y in OUTLINES[photo]], fill=255)
+    mask = mask.resize(im.size, Image.LANCZOS).filter(ImageFilter.GaussianBlur(1.2))
+    skin = Image.new("L", im.size, 0)
+    px, sp, mp = im.load(), skin.load(), mask.load()
+    for y in range(im.height):
+        for x in range(im.width):
+            if mp[x, y]:
+                h, s, v = colorsys.rgb_to_hsv(*(c / 255 for c in px[x, y]))
+                if 0.02 < h < 0.11 and SKIN[0] < s < 0.58 and 0.30 < v < 0.95:
+                    sp[x, y] = 255
+    skin = skin.filter(ImageFilter.MedianFilter(11)).filter(ImageFilter.GaussianBlur(2))
+    im = Image.composite(Image.new("RGB", im.size, (214, 212, 206)), im, skin).convert("RGBA")
+    im.putalpha(mask)
+    return im
+
+
+SKIN = [0.24]           # lowest colour saturation counted as skin
+
+
+def save_photo(im, out, box, width=560):
+    from PIL import Image
+    im = im.crop(box)
+    im = im.resize((width, round(width * im.height / im.width)), Image.LANCZOS)
+    im.save(os.path.join(OUT, out), quality=88, method=6)
+    print("wrote", out)
+
+
+def marks_on(im, marks, size=44):
+    """White and pink rings, with an optional label, drawn on top of a cut-out photo."""
+    from PIL import ImageDraw, ImageFont
     try:
-        from PIL import Image, ImageDraw, ImageFont
-    except ImportError:
-        print("skipped corners.jpg (needs Pillow)")
-        return
-    src = os.path.join(HERE, "..", "..", "tools", "polaris-cube", "photos", "run2-turning-position-right-and-left-corners.jpg")
-    im = Image.open(src).convert("RGB")
-    d = ImageDraw.Draw(im)
-    try:
-        font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 34)
+        font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", size)
     except OSError:
         font = ImageFont.load_default()
-    for (x, y), name in (((128, 352), "Left"), ((352, 372), "Right")):
-        d.ellipse((x - 62, y - 62, x + 62, y + 62), outline=(194, 37, 92), width=7)
-        d.text((x, y), name, font=font, fill=(255, 255, 255), anchor="mm", stroke_width=4, stroke_fill=(0, 0, 0))
-    im.crop((0, 200, 600, 800)).save(os.path.join(OUT, "corners.jpg"), quality=88)
-    print("wrote corners.jpg")
+    d = ImageDraw.Draw(im)
+    for x, y, r, name, *at in marks:
+        d.ellipse((x - r - 3, y - r - 3, x + r + 3, y + r + 3), outline=(255, 255, 255, 255), width=12)
+        d.ellipse((x - r, y - r, x + r, y + r), outline=(194, 37, 92, 255), width=6)
+        if name:
+            d.text(tuple(at) or (x, y), name, font=font, fill=(255, 255, 255, 255), anchor="mm",
+                   stroke_width=5, stroke_fill=(0, 0, 0, 255))
 
 
-# Step 3 pictures: Boaz's photos (600 x 800 in tools/polaris-cube/photos), cropped
-# and marked. (output name, photo, crop box, [(x, y, radius, label)]); a mark may end with
-# the label's own x, y, to keep the letter off what the ring shows.
-LEAF_PHOTOS = [
-    ("leaves-setup.jpg", "leaves-8-second-example-orange-star.jpg", (0, 130, 600, 800),
+def around(photo, marks=(), pad=14):
+    """The crop box that just holds the outline and the marks."""
+    xs, ys = [x for x, _ in OUTLINES[photo]], [y for _, y in OUTLINES[photo]]
+    for m in marks:
+        xs += [m[0] - m[2], m[0] + m[2]] + list(m[4:5])
+        ys += [m[1] - m[2], m[1] + m[2]] + list(m[5:6])
+    return (max(0, min(xs) - pad), max(0, min(ys) - pad), min(600, max(xs) + pad), min(800, max(ys) + pad))
+
+
+# (output name, photo, [(x, y, radius, label)]); a mark may end with the label's own
+# x, y, to keep the letter off what the ring shows.
+PAGE_PHOTOS = [
+    ("corners.webp", "run2-turning-position-right-and-left-corners.jpg",
+     [(128, 352, 62, "Left"), (352, 372, 62, "Right")]),
+    ("demo-before.webp", "start-cube-white-red-green.jpg", []),
+    ("demo-after-1.webp", "result-2-orange-star-on-yellow-face.jpg", []),
+    ("demo-after-2.webp", "run2-before-2-hold-white-face-in-front.jpg", []),
+    ("leaves-setup.webp", "leaves-8-second-example-orange-star.jpg",
      [(119, 246, 91, "1"), (194, 690, 89, "2"), (433, 401, 79, "3")]),
-    ("elevator-0.jpg", "leaves-9b-example2-before-turn-blue-star-at-source.jpg", (90, 330, 510, 750),
-     [(348, 464, 78, "")]),
-    ("elevator-1.jpg", "leaves-9c-example2-after-turn-white-star-at-source.jpg", (130, 370, 450, 690),
-     [(332, 466, 62, "")]),
-    ("elevator-2.jpg", "leaves-9d-example2-source-twisted.jpg", (160, 400, 460, 700),
-     [(314, 478, 30, "")]),
-    ("elevator-3.jpg", "leaves-9e-example2-turned-back-leaf-at-target.jpg", (150, 380, 450, 680),
-     [(310, 534, 32, "")]),
-    ("leaves-wrong-place.jpg", "leaves-12-own-leaf-in-wrong-place.jpg", (60, 0, 600, 520),
+    ("elevator-0.webp", "leaves-9b-example2-before-turn-blue-star-at-source.jpg", [(348, 464, 78, "")]),
+    ("elevator-1.webp", "leaves-9c-example2-after-turn-white-star-at-source.jpg", [(332, 466, 62, "")]),
+    ("elevator-2.webp", "leaves-9d-example2-source-twisted.jpg", [(314, 478, 30, "")]),
+    ("elevator-3.webp", "leaves-9e-example2-turned-back-leaf-at-target.jpg", [(310, 534, 32, "")]),
+    ("leaves-wrong-place.webp", "leaves-12-own-leaf-in-wrong-place.jpg",
      [(276, 250, 58, "A", 205, 345), (434, 288, 58, "B", 515, 362)]),
-    ("round-before.jpg", "leaves-11-0-before-correct-corner.jpg", (60, 160, 580, 700),
-     [(312, 408, 52, "")]),
-    ("round-after.jpg", "leaves-11-7-after-down-result.jpg", (80, 180, 600, 700),
-     [(408, 408, 56, "")]),
+    ("round-before.webp", "leaves-11-0-before-correct-corner.jpg", [(312, 408, 52, "")]),
+    ("round-after.webp", "leaves-11-7-after-down-result.jpg", [(408, 408, 56, "")]),
 ]
 
 
-def leaf_photos():
-    """Boaz's photos for the leaves step, each cropped to the puzzle with a ring on what the caption names."""
+def page_photos():
     try:
-        from PIL import Image, ImageDraw, ImageFont
+        import PIL  # noqa: F401
     except ImportError:
-        print("skipped the leaves photos (needs Pillow)")
+        print("skipped the photos (needs Pillow)")
         return
-    try:
-        font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 44)
-    except OSError:
-        font = ImageFont.load_default()
-    for out, photo, box, marks in LEAF_PHOTOS:
-        im = Image.open(os.path.join(HERE, "..", "..", "tools", "polaris-cube", "photos", photo)).convert("RGB")
-        d = ImageDraw.Draw(im)
-        for x, y, r, name, *at in marks:
-            d.ellipse((x - r - 3, y - r - 3, x + r + 3, y + r + 3), outline=(255, 255, 255), width=12)
-            d.ellipse((x - r, y - r, x + r, y + r), outline=(194, 37, 92), width=6)
-            if name:
-                d.text(tuple(at) or (x, y), name, font=font, fill=(255, 255, 255), anchor="mm", stroke_width=5, stroke_fill=(0, 0, 0))
-        im = im.crop(box)
-        w = 560
-        im = im.resize((w, round(w * im.height / im.width)), Image.LANCZOS)
-        im.save(os.path.join(OUT, out), quality=86)
-        print("wrote", out)
+    for out, photo, marks in PAGE_PHOTOS:
+        im = cutout(photo)
+        marks_on(im, marks, 34 if out.startswith("corners") else 44)
+        save_photo(im, out, around(photo, marks))
 
 
 if __name__ == "__main__":
@@ -328,5 +373,4 @@ if __name__ == "__main__":
     moves()
     cycle()
     turn_cut()
-    corners_photo()
-    leaf_photos()
+    page_photos()
