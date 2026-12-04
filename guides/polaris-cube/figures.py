@@ -120,7 +120,7 @@ def arrow(body, a, b, away, bend=0.55, sw=4):
     body.append('<polygon class="go" points="' + " ".join(f"{x:.1f},{y:.1f}" for x, y in h) + '"/>')
 
 
-def cube_move(body, x0, y0, s, right, title):
+def cube_move(body, x0, y0, s, right, down):
     """A cube seen from the front and a little from above and one side, with the 3 stars one turn moves."""
     d = (0.5 * s, -0.42 * s) if right else (-0.5 * s, -0.42 * s)
     fo = (x0, y0)                                            # front face: top-left corner
@@ -138,44 +138,71 @@ def cube_move(body, x0, y0, s, right, title):
     body.append(f'<circle class="go" cx="{c[0]}" cy="{c[1]}" r="9"/>')
     pull = lambda p, k=0.5: (c[0] + (p[0] - c[0]) * k, c[1] + (p[1] - c[1]) * k)
     t, f, sd = pull(mid["top"], 0.62), pull(mid["front"], 0.62), pull(mid["side"], 0.62)
-    arrow(body, t, f, c, 0.25)                               # top -> front
-    arrow(body, f, sd, c, 0.25)                              # front -> side
-    arrow(body, sd, t, c, 0.25)                              # side -> top
+    side = "right" if right else "left"
+    if down:
+        arrow(body, t, f, c, 0.25)                           # top -> front
+        arrow(body, f, sd, c, 0.25)                          # front -> side
+        arrow(body, sd, t, c, 0.25)                          # side -> top
+        path = f"top → front → {side} → top"
+    else:
+        arrow(body, f, t, c, 0.25)                           # front -> top
+        arrow(body, t, sd, c, 0.25)                          # top -> side
+        arrow(body, sd, f, c, 0.25)                          # side -> front
+        path = f"front → top → {side} → front"
+    title = ("Right" if right else "Left") + (" down" if down else " up")
     mx = x0 + s / 2 + d[0] / 2                                # the middle of the whole drawing of this cube
     body.append(f'<text class="ink" x="{mx}" y="{y0 + s + 34}" font-size="23" font-weight="600" text-anchor="middle">{title}</text>')
-    body.append(f'<text class="dim" x="{mx}" y="{y0 + s + 60}" font-size="17" text-anchor="middle">top → front → {"right" if right else "left"} → top</text>')
+    body.append(f'<text class="dim" x="{mx}" y="{y0 + s + 60}" font-size="17" text-anchor="middle">{path}</text>')
     body.append(f'<circle class="go" cx="{mx - 70}" cy="{y0 + s + 80}" r="7"/>')
     body.append(f'<text class="go" x="{mx - 56}" y="{y0 + s + 86}" font-size="17" font-weight="600">the {"Right" if right else "Left"} corner</text>')
 
 
 def moves():
     body = []
-    cube_move(body, 85, 75, 140, False, "Left down")
-    cube_move(body, 280, 75, 140, True, "Right down")
-    write("moves.svg", 505, 320, "\n".join(body),
-          "Two cubes. Left down: around the top-left corner the top star goes to the front, the front star to the "
-          "left side, the left star to the top. Right down: the same around the top-right corner, with the right side")
+    for row, down in enumerate((True, False)):
+        cube_move(body, 85, 75 + row * 310, 140, False, down)
+        cube_move(body, 280, 75 + row * 310, 140, True, down)
+    write("moves.svg", 505, 630, "\n".join(body),
+          "Four cubes, one for each move, seen from the front. Left down: around the top-left corner the top star goes "
+          "to the front, the front star to the left side, the left star to the top. Right down: the same around the "
+          "top-right corner, with the right side. Left up and Right up: the same turns the other way, so the front "
+          "star goes to the top")
 
 
 def cycle():
-    """The cube seen from its left side: what one run of the star algorithm does."""
-    x0, y0, s = 130, 100, 170
-    body = [poly("side", [(x0, y0), (x0 + s, y0), (x0 + s, y0 + s), (x0, y0 + s)], 2.5)]
-    spots = {"top": (x0 + s / 2, y0 - 34), "front": (x0 + s + 34, y0 + s / 2), "back": (x0 - 34, y0 + s / 2)}
-    for name, (cx, cy) in spots.items():
-        body.append(poly("star", star_in((cx - 30, cy - 30), (60, 0), (0, 60), 0.5, 0.14), 2))
-    lab = {"top": (x0 + s / 2, y0 - 74, "middle"), "front": (x0 + s + 74, y0 + s / 2 + 6, "start"), "back": (x0 - 74, y0 + s / 2 + 6, "end")}
-    for name, (tx, ty, anchor) in lab.items():
-        body.append(f'<text class="ink" x="{tx}" y="{ty}" font-size="18" font-weight="600" text-anchor="{anchor}">{name}</text>')
-    body.append(f'<text class="dim" x="{x0 + s / 2}" y="{y0 + s + 26}" font-size="15" text-anchor="middle">bottom: stays</text>')
-    centre = (x0 + s / 2, y0 + s / 2)
-    arrow(body, (x0 - 34, y0 + s / 2 - 40), (x0 + s / 2 - 40, y0 - 34), centre, 0.35)          # back -> top
-    arrow(body, (x0 + s / 2 + 40, y0 - 34), (x0 + s + 34, y0 + s / 2 - 40), centre, 0.35)      # top -> front
-    arrow(body, (x0 + s - 12, y0 + s / 2 + 34), (x0 + 12, y0 + s / 2 + 34), (x0 + s / 2, y0 + s / 2 + 34), 0)  # front -> back
-    body.append(f'<text class="dim" x="{x0 + s / 2}" y="{y0 + s / 2 + 62}" font-size="15" text-anchor="middle">front → back</text>')
-    write("cycle.svg", 430, 310, "\n".join(body),
-          "The cube seen from its left side. The back star goes to the top, the top star to the front, "
-          "the front star to the back. The bottom star stays")
+    """One run of the star algorithm, drawn as you see the puzzle: front star facing you, top above it."""
+    x0, y0, s = 150, 205, 170
+    d = (0.5 * s, -0.42 * s)
+    faces = {"front": ((x0, y0), (s, 0), (0, s)),
+             "top": ((x0 + d[0], y0 + d[1]), (s, 0), (-d[0], -d[1])),
+             "side": ((x0 + s, y0), d, (0, s))}
+    body, mid = [], {}
+    for name, (o, u, v) in faces.items():
+        quad = [o, (o[0] + u[0], o[1] + u[1]), (o[0] + u[0] + v[0], o[1] + u[1] + v[1]), (o[0] + v[0], o[1] + v[1])]
+        body.append(poly("side", quad, 2.5))
+        mid[name] = (o[0] + (u[0] + v[0]) / 2, o[1] + (u[1] + v[1]) / 2)
+        if name != "side":
+            body.append(poly("star", star_in(o, u, v), 2))
+    # the back star is hidden behind the puzzle: draw it above the far edge, with a broken outline
+    g = (x0 + d[0] + s / 2, y0 + d[1] - 62)
+    pts = " ".join(f"{x:.1f},{y:.1f}" for x, y in star_in((g[0] - 45, g[1] - 45), (90, 0), (0, 90), 0.5, 0.14))
+    body.append(f'<polygon class="star cut" points="{pts}" stroke-width="2" stroke-dasharray="5 4" stroke-linejoin="round"/>')
+    body.append(f'<text class="ink" x="{g[0] + 54}" y="{g[1] - 2}" font-size="17" font-weight="600">back star</text>')
+    body.append(f'<text class="dim" x="{g[0] + 54}" y="{g[1] + 18}" font-size="15">(hidden)</text>')
+    t, f = mid["top"], mid["front"]
+    centre = (x0 + s / 2 + d[0] / 2, y0 + s / 2 + d[1] / 2)
+    arrow(body, (g[0] - 4, g[1] + 34), (t[0] + 6, t[1] - 16), centre, 0)                        # back -> top
+    arrow(body, (t[0] - 22, t[1] + 14), (f[0] - 4, f[1] - 52), centre, 0)                       # top -> front
+    arrow(body, (f[0] - 56, f[1] + 6), (g[0] - 50, g[1] - 4), (x0 + s * 1.6, y0 + s * 0.9), 0.62)  # front -> back, round the outside
+    body.append(f'<text class="go" x="{g[0] + 22}" y="{(g[1] + t[1]) / 2 + 12}" font-size="16" font-weight="600">1</text>')
+    body.append(f'<text class="go" x="{t[0] - 62}" y="{(t[1] + f[1]) / 2 - 6}" font-size="16" font-weight="600">2</text>')
+    body.append(f'<text class="go" x="{x0 - 14}" y="{y0 - 80}" font-size="16" font-weight="600">3</text>')
+    ly = y0 + s + 34
+    for i, line in enumerate(("1  the back star comes over to the top", "2  the top star comes down to the front", "3  the front star goes round to the back")):
+        body.append(f'<text class="ink" x="{x0 - 60}" y="{ly + i * 24}" font-size="16">{line}</text>')
+    write("cycle.svg", 470, y0 + s + 100, "\n".join(body),
+          "The puzzle seen from the front and a little from above. The hidden back star comes over to the top, "
+          "the top star comes down to the front, and the front star goes round to the back")
 
 
 def corners_photo():

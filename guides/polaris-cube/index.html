@@ -80,8 +80,8 @@
   </table>
   <p>Clockwise is as you see it when you look straight at that corner. Easier to remember: a <strong>down</strong> move brings the top star down to the front, and an <strong>up</strong> move sends the front star up to the top.</p>
   <figure>
-    <img src="img/moves.svg" alt="Two drawings of a cube. Left down: around the top-left corner the top star goes to the front, the front star to the left side and the left star to the top. Right down: the same around the top-right corner with the right side">
-    <figcaption>The two down moves. Each moves the 3 stars around its corner.</figcaption>
+    <img src="img/moves.svg" alt="Four cubes, one for each move, seen from the front. Left down: around the top-left corner the top star goes to the front, the front star to the left side and the left star to the top. Right down: the same around the top-right corner with the right side. Left up and Right up: the same turns the other way, so the front star goes up to the top">
+    <figcaption>The four moves. Each moves the 3 stars around its corner. An up move is the down move turned back.</figcaption>
   </figure>
 
   <h3>The algorithm</h3>
@@ -92,8 +92,8 @@
   </ol>
   <p>It moves 3 stars: <strong>back → top, top → front, front → back</strong> (named as you held it at the start). The left, right and bottom stars stay. All 8 corners end where they were.</p>
   <figure>
-    <img src="img/cycle.svg" alt="The cube seen from its left side. The back star goes to the top, the top star to the front, the front star to the back. The bottom star stays">
-    <figcaption>One run of the algorithm, seen from the puzzle's left side.</figcaption>
+    <img src="img/cycle.svg" alt="The puzzle seen from the front and a little from above. The hidden back star comes over to the top, the top star comes down to the front, and the front star goes round to the back">
+    <figcaption>One run of the algorithm, as you see the puzzle while you hold it. The back star is hidden, so it is drawn above.</figcaption>
   </figure>
 
   <h3>See it on a solved cube</h3>

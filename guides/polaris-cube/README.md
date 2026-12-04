@@ -55,7 +55,7 @@ White opposite yellow, red opposite orange, blue opposite green. With white faci
 | --- | --- |
 | `index.html` | The page. So far: the puzzle, how it turns, the plan, and Step 2 (the stars) |
 | `model.py` | The puzzle model in the turning position: turns (`URF`), twists (`urf`), corners, stars and leaves. Checks the page's four moves, Boaz's star algorithm (`CHECKS`), and the stars method on all 360 arrangements |
-| `figures.py` | Draws `img/icon.svg`, `img/face.svg` (one solved face), `img/moves.svg` (the two down moves), `img/cycle.svg` (one run of the algorithm) and `img/corners.jpg` (Boaz's photo with the Left and Right corners ringed; needs Pillow) |
+| `figures.py` | Draws `img/icon.svg`, `img/face.svg` (one solved face), `img/moves.svg` (the four moves), `img/cycle.svg` (one run of the algorithm, seen from the front) and `img/corners.jpg` (Boaz's photo with the Left and Right corners ringed; needs Pillow) |
 | `img/photo.jpg` | Boaz's puzzle, one solved face (yellow) |
 | `img/demo-*.jpg` | Boaz's photos for the demo on a solved cube: before, and two views after. Copies of photos in `tools/polaris-cube/photos/` |
 | `../../tools/polaris-cube/` | Search and drawing scripts from the working sessions (see its README) |
@@ -138,6 +138,8 @@ A Skewb "centre swap combo" from a beginner guide: in the model its U↔F + D↔
 - One step and one question at a time.
 - He wants pictures. Draw on his own photo when you can (ring the corner, arrow for the direction).
 - In drawings the corners go between the star's arms.
+- Draw the puzzle as he sees it while holding it: front star facing him, top above. A side view confused him.
+- Show every move in the pictures, not just half of them (he asked for the up moves too).
 - Don't swap one algorithm for another mid-way. If you must, say so first.
 - After each turn, say what he should see, so a wrong turn shows at once.
 
