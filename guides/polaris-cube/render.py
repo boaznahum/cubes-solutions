@@ -130,17 +130,20 @@ def camera(front="F", top="U", yaw=0.0, pitch=0.0, roll=0.0, at=None):
 
 
 def draw(state=START, out=None, front="F", top="U", yaw=None, pitch=None, roll=0.0,
-         at=None, cube=False, size=640, marks=(), bg=(251, 250, 247), dist=9.0):
+         at=None, cube=False, size=640, marks=(), axes=(), bg=(251, 250, 247), dist=9.0):
     """Draw `state`; returns the PIL image and saves it to `out` if given.
 
     marks: places to ring, each (place, label). A place is ('star', 'F'),
     ('corner', 'URF') or ('leaf', 'URF', 'F') (the leaf in star F's gap at URF).
+    axes: rotation corners to show, each (corner, spin, label): an arrow out of
+    the corner, at right angles to the cut the half turns on, and a round arrow
+    for the direction: spin "cw" (as "URF"), "ccw" (as "URF'") or None.
     """
     yaw = (0.0 if at else -28.0) if yaw is None else yaw
     pitch = (0.0 if at else 24.0) if pitch is None else pitch
     R = camera(front, top, yaw, pitch, roll, at)
     S = size * 2                                             # draw at double size
-    scale = S * 0.27 * dist
+    scale = S * (0.155 if axes else 0.27) * dist                # leave room for the arrows
     col = np.zeros((S, S, 3)) + np.array(bg, dtype=float)
     depth = np.full((S, S), -1e9)
     ident = np.zeros((S, S), dtype=int)
@@ -219,6 +222,47 @@ def draw(state=START, out=None, front="F", top="U", yaw=None, pitch=None, roll=0
             if label:
                 d.text((x, y - r - size // 40), label, font=font, anchor="ms",
                        fill=(22, 22, 20), stroke_width=3, stroke_fill=(255, 255, 255))
+    if axes:
+        big = im.resize((S, S), Image.LANCZOS)
+        d = ImageDraw.Draw(big)
+        pink, white = (194, 37, 92), (255, 255, 255)
+        font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", S // 24)
+
+        def stroke(pts3, width):
+            pts = [project(q)[:2] for q in pts3]
+            d.line(pts, fill=white, width=width + 8, joint="curve")
+            d.line(pts, fill=pink, width=width, joint="curve")
+
+        def head(tip, back, width):
+            (x, y), (bx, by) = project(tip)[:2], project(back)[:2]
+            ux, uy = x - bx, y - by
+            n = math.hypot(ux, uy) or 1.0
+            ux, uy = ux / n * width * 3.2, uy / n * width * 3.2
+            tri = [(x + ux, y + uy), (x - ux * 0.3 - uy * 0.75, y - uy * 0.3 + ux * 0.75),
+                   (x - ux * 0.3 + uy * 0.75, y - uy * 0.3 - ux * 0.75)]
+            d.polygon(tri, fill=pink, outline=white)
+
+        for name, spin, label in axes:
+            p = _v(*corner(name))
+            k = p / math.sqrt(3)
+            stroke([p * 0.98, p * 1.62], 12)
+            head(p * 1.62, p * 1.5, 12)
+            if spin:                                         # round arrow about the axis
+                e1 = np.cross(k, _v(0.3, 1, 0.1))
+                e1 /= np.linalg.norm(e1)
+                e2 = np.cross(k, e1)
+                sign = -1 if spin == "cw" else 1             # cw seen from outside
+                arc = [p * 1.32 + 0.30 * (math.cos(sign * t) * e1 + math.sin(sign * t) * e2)
+                       for t in np.linspace(0.3, 5.2, 40)]
+                stroke(arc, 8)
+                head(arc[-1], arc[-3], 9)
+            if label:
+                x, y, _ = project(p * 1.80 + _v(0, 0.1, 0))
+                half = d.textlength(label, font=font) / 2 + 12
+                x, y = min(max(x, half), S - half), min(max(y, S // 30), S - S // 30)
+                d.text((x, y), label, font=font, anchor="mm", fill=(22, 22, 20),
+                       stroke_width=6, stroke_fill=white)
+        im = big.resize((size, size), Image.LANCZOS)
     if out:
         im.save(out)
     return im
