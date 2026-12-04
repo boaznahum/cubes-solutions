@@ -17,9 +17,11 @@ Boaz's solving order: corners (he can do them), then **stars** (the current work
 
 ### Boaz's algorithm: start and result
 
-Start: the solved puzzle in the turning position (all 8 corners twisted half a click). He sent a photo of each star: its 4 corners all show the star's colour.
+His photos are in [`tools/polaris-cube/photos/`](../../tools/polaris-cube/photos/).
 
-Result, twisted back to cube shape (4 photos):
+Start (`start-*.jpg`): the solved puzzle, in cube shape and in the turning position (all 8 corners twisted half a click). In the turning position each star's 4 corners all show the star's colour. There is no photo of the green star.
+
+Result, twisted back to cube shape (`result-*.jpg`):
 
 | Star | Now sits on the face with these corners |
 | --- | --- |
@@ -90,7 +92,7 @@ With the corners solved, the stars can only be in even arrangements (360 of them
 
 | Sequence | What the model says | On the puzzle |
 | --- | --- | --- |
-| `TR BL TR TL BL' TL' TR' BL'` | front ↔ top and left ↔ right; corners unchanged | Tried twice, **did not work** |
+| `TR BL TR TL BL' TL' TR' BL'` | front ↔ top and left ↔ right; corners unchanged | Tried twice, **did not work** (photos `failed-alg-*.jpg`) |
 | `BL TL BR' TR' BL TL BR' TR'` | top → front, front → down, down → top; corners unchanged | Not tried |
 
 Where the model puts each star after each turn of the first one (start: white on top, orange in front; "left star" means the star that started on the left):
@@ -124,7 +126,13 @@ A Skewb "centre swap combo" from a beginner guide: in the model its U↔F + D↔
 - Don't swap one algorithm for another mid-way. If you must, say so first.
 - After each turn, say what he should see, so a wrong turn shows at once.
 
+## Credits
+
+- Boaz learned the method from this video: https://youtu.be/-k71Fdnp2j4. It explains the steps but gives no written algorithm. **When the solution is on the page, credit this video there** (Boaz asked for this).
+
 ## Open items
+
+- Credit the video on the page once the steps are written (see Credits).
 
 - Get Boaz's two-corner algorithm and test the model with it (see "Where we are").
 - Find out why `TR BL TR TL BL' TL' TR' BL'` failed on the puzzle.
