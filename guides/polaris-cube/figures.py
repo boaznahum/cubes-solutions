@@ -229,7 +229,8 @@ def corners_photo():
 
 
 # Step 3 pictures: Boaz's photos (600 x 800 in tools/polaris-cube/photos), cropped
-# and marked. (output name, photo, crop box, [(x, y, radius, label)]).
+# and marked. (output name, photo, crop box, [(x, y, radius, label)]); a mark may end with
+# the label's own x, y, to keep the letter off what the ring shows.
 LEAF_PHOTOS = [
     ("leaves-setup.jpg", "leaves-8-second-example-orange-star.jpg", (0, 130, 600, 800),
      [(119, 246, 91, "1"), (194, 690, 89, "2"), (433, 401, 79, "3")]),
@@ -242,7 +243,7 @@ LEAF_PHOTOS = [
     ("elevator-3.jpg", "leaves-9e-example2-turned-back-leaf-at-target.jpg", (150, 380, 450, 680),
      [(310, 534, 32, "")]),
     ("leaves-wrong-place.jpg", "leaves-12-own-leaf-in-wrong-place.jpg", (60, 0, 600, 520),
-     [(276, 250, 58, "A"), (434, 288, 58, "B")]),
+     [(276, 250, 58, "A", 205, 345), (434, 288, 58, "B", 515, 362)]),
     ("round-before.jpg", "leaves-11-0-before-correct-corner.jpg", (60, 160, 580, 700),
      [(312, 408, 52, "")]),
     ("round-after.jpg", "leaves-11-7-after-down-result.jpg", (80, 180, 600, 700),
@@ -264,11 +265,11 @@ def leaf_photos():
     for out, photo, box, marks in LEAF_PHOTOS:
         im = Image.open(os.path.join(HERE, "..", "..", "tools", "polaris-cube", "photos", photo)).convert("RGB")
         d = ImageDraw.Draw(im)
-        for x, y, r, name in marks:
+        for x, y, r, name, *at in marks:
             d.ellipse((x - r - 3, y - r - 3, x + r + 3, y + r + 3), outline=(255, 255, 255), width=12)
             d.ellipse((x - r, y - r, x + r, y + r), outline=(194, 37, 92), width=6)
             if name:
-                d.text((x, y), name, font=font, fill=(255, 255, 255), anchor="mm", stroke_width=5, stroke_fill=(0, 0, 0))
+                d.text(tuple(at) or (x, y), name, font=font, fill=(255, 255, 255), anchor="mm", stroke_width=5, stroke_fill=(0, 0, 0))
         im = im.crop(box)
         w = 560
         im = im.resize((w, round(w * im.height / im.width)), Image.LANCZOS)
