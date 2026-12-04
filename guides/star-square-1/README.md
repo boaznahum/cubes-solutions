@@ -63,3 +63,7 @@ These names are this site's own. Square-1 puzzles have no standard names for pie
 
 - Check the assumptions on the real puzzle: clicks per turn, number of back pieces, and how the disc behaves.
 - If a middle layer turns out to matter, add it to the model and to Step 4.
+
+## Sources
+
+No outside source is known. Boaz (2026-12-04): "I don't know where it comes from, I think Claude found the algorithm." The Claude Doc the page started from (https://claude.ai/artifact/HNtGP32FrAnxrRhCPxPfif) names no source either; it only says the sequences were checked on a computer model. The page's opening credit says this. If a source turns up, put it there.

@@ -73,6 +73,6 @@ cd guides/polaris-cube && python3 model.py && python3 figures.py
 
 ## Sources
 
-Each puzzle page credits its references in its opening, right under the title (Boaz's rule, 2026-12-04). The Star Square-1 page names none yet: ask Boaz where its method came from.
+Each puzzle page credits its references in its opening, right under the title (Boaz's rule, 2026-12-04). The Star Square-1 page has no outside source: Boaz said (2026-12-04) "I don't know where it comes from, I think Claude found the algorithm", and the Claude Doc it started from names none. Its opening says so.
 
 - The Star Square-1 page started as a Claude Doc: https://claude.ai/artifact/HNtGP32FrAnxrRhCPxPfif. The page in this repository is now the main copy.
