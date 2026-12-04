@@ -35,6 +35,8 @@ guides/                     the puzzle guides website
     model.py                computer model + asserts for every sequence on the page
     figures.py              draws the pictures into img/
     img/                    icon.svg (64x64, for the menu), photo.jpg, and the generated *.svg pictures
+tools/                      working scripts that are not part of the website
+  polaris-cube/             searches and drawings for the Polaris Cube (see its README)
 ```
 Plain HTML and CSS, no build step. GitHub Pages serves the `main` branch root (the `.nojekyll` file turns off Jekyll).
 
@@ -62,7 +64,12 @@ To check that everything still holds:
 cd guides/star-square-1 && python3 model.py && python3 figures.py
 cd guides/3x3-octahedron && python3 model.py && python3 figures.py
 cd guides/centre-orientation && python3 model.py && python3 figures.py
+cd guides/polaris-cube && python3 model.py && python3 figures.py
 ```
+
+## Work in progress
+
+- **Polaris Cube:** the stars step is being worked out with Boaz. The full state is in [`guides/polaris-cube/README.md`](guides/polaris-cube/README.md), section "Where we are". Read it before continuing.
 
 ## Sources
 
