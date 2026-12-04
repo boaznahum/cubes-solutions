@@ -162,11 +162,9 @@ def draw(state=START, out=None, front="F", top="U", yaw=None, pitch=None, roll=0
         eye_dir = _v(0, 0, dist) - R @ centre
         if sticker and np.dot(nrm, eye_dir) <= 0:
             continue                                         # faces away
-        if place and place[0] != "leaf":
-            where.setdefault(place[:2], []).append(centre)
-        elif place:
-            where.setdefault(place[:3], []).append(centre)
-        shade = 0.70 + 0.30 * max(0.0, float(np.dot(nrm, light))) if sticker else 0.8
+        if place:
+            where.setdefault(place[:3] if place[0] == "leaf" else place[:2], []).append((centre, pid))
+        shade = 0.86 + 0.14 * max(0.0, float(np.dot(nrm, light))) if sticker else 0.8
         rgb = np.array(colour) * shade
         scr = [project(q) for q in pts]
         for i in range(1, len(scr) - 1):                     # fan of triangles
@@ -209,7 +207,11 @@ def draw(state=START, out=None, front="F", top="U", yaw=None, pitch=None, roll=0
                 (place[0], corner(place[1])) + ((AXIS[place[2]],) if place[0] == "leaf" else ())
             if key not in where:
                 continue                                     # not seen from here
-            x, y, _ = project(np.mean(where[key], axis=0))
+            seen = [(c, i) for c, i in where[key]
+                    if ident[int(project(c)[1]), int(project(c)[0])] == i]
+            if not seen:
+                continue                                     # hidden behind another piece
+            x, y, _ = project(np.mean([c for c, _ in seen], axis=0))
             x, y = x / 2, y / 2
             r = size * (0.05 if place[0] == "leaf" else 0.085)
             d.ellipse([x - r, y - r, x + r, y + r], outline=(255, 255, 255), width=6)
