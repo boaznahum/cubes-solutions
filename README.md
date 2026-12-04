@@ -48,7 +48,7 @@ Plain HTML and CSS, no build step. GitHub Pages serves the `main` branch root (t
 4. Write `<puzzle>/figures.py` to draw the pictures as SVG into `img/`, then run it. Copy `guides/star-square-1/figures.py` as a starting point.
 5. Write `<puzzle>/index.html`, starting from `guides/star-square-1/index.html`. Link back to `../`. Keep the `<link rel="icon" href="img/icon.svg">` line so the browser tab shows the puzzle's icon. Right under the title, credit every reference the guide is built on (video, web page, book, person) with a link, in a `<p class="credit">`. A Sources or Credits section at the end can add detail.
 6. Write `<puzzle>/README.md` with the puzzle's build, the assumptions behind the model, and any open questions.
-7. Add an `<li>` for it to the menu in `guides/index.html` (icon, name, one-line note, sorted by name) and a row to the table above.
+7. Add an `<li>` for it to the menu in `guides/index.html` (icon, name, one-line note, sorted by name) and a row to the table above. Add the page's address to `sitemap.xml` in the repository root, and give the page a `<meta name="description">` and a `<link rel="canonical">` in its `<head>` (copy them from another puzzle page).
 8. Commit, push to `main`, and check the live page.
 
 ## Starting a new Claude session here
@@ -76,3 +76,11 @@ cd guides/polaris-cube && python3 model.py && python3 figures.py
 Each puzzle page credits its references in its opening, right under the title (Boaz's rule, 2026-12-04). The Star Square-1 page has no outside source: Boaz said (2026-12-04) "I don't know where it comes from, I think Claude found the algorithm", and the Claude Doc it started from names none. Its opening says so.
 
 - The Star Square-1 page started as a Claude Doc: https://claude.ai/artifact/HNtGP32FrAnxrRhCPxPfif. The page in this repository is now the main copy.
+
+## Google search
+
+Set up on 2026-12-04, at Boaz's request ("how to add the main page to Google search"):
+
+- `sitemap.xml` in the repository root lists the main page and every puzzle page. Each page has a `<meta name="description">` and an absolute `<link rel="canonical">`.
+- A `robots.txt` here would do nothing: Google only reads it at the top of the domain (`boaznahum.github.io/robots.txt`), which is another repository. None exists, so nothing is blocked.
+- The rest is done by Boaz in Google Search Console (https://search.google.com/search-console): add the property `https://boaznahum.github.io/cubes-solutions/` (type "URL prefix"), verify it with the HTML file Google gives (put the file in the repository root and push), submit `sitemap.xml` under Sitemaps, then use URL inspection on `https://boaznahum.github.io/cubes-solutions/guides/` and press "Request indexing". Status: **not done yet** (waiting for the verification file from Boaz).
