@@ -151,9 +151,14 @@ def where(s, piece):
     return next(place for place, x in s.items() if x == piece)
 
 
-# The sequences on the page and what each must do. None yet: the page has no
-# sequences. Each one added to the page goes here first.
-CHECKS = {}
+# Sequences and what each must do: {sequence: {star's face before: its face after}}.
+# Every other star and every corner must end where it started. Each sequence on
+# the page goes here first.
+CHECKS = {
+    # Boaz's star 3-cycle, confirmed on his puzzle (stars, corners and leaves):
+    # Right down, Left down, Right up, Left up; turn the whole cube half way round; the same 4.
+    "URF' ULF URF ULF' ULB' URB ULB URB'": {"B": "U", "U": "F", "F": "B"},
+}
 
 
 def main():
@@ -186,9 +191,11 @@ def main():
     assert s[((1, 1, 1), AXIS["R"])] == "corner URF.U"
     print("ok  URF turns clockwise (the U sticker of URF goes to R)")
     for seq, want in CHECKS.items():
-        got = moved(run(seq))
-        assert got == want, f"{seq}: got {got}, want {want}"
-        print(f"ok  {seq}")
+        s = run(seq)
+        got = {a: FACE[where(s, f"star {a}")[0]] for a in AXIS if where(s, f"star {a}")[0] != AXIS[a]}
+        assert got == want, f"{seq}: stars {got}, want {want}"
+        assert kinds(moved(s))[0] == 0, f"{seq}: a corner moved"
+        print(f"ok  {seq}: stars {want}, corners unchanged")
 
 
 if __name__ == "__main__":

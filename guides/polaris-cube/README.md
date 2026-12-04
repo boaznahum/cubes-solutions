@@ -10,28 +10,38 @@ A Skewb mod with 4-pointed star centres and corners that also turn on their own.
 
 Boaz's solving order: corners (he can do them), then **stars** (the current work), then leaves.
 
-1. The model (`model.py`) matches everything Boaz described about one turn and one twist. Two separate programs agree on what the star algorithms below do.
-2. **But the model's star algorithm did not work on the real puzzle.** Boaz did `TR BL TR TL BL' TL' TR' BL'` twice. After 8 turns the corners were not back. We don't know yet if the cause is the model, my turn instructions, or the hands. Do not publish any star algorithm until one is confirmed on the puzzle.
-3. **Boaz has his own algorithm that works.** It turns around two corners only. He has not sent it yet. He sent photos of the start and of the result (below).
-4. **Next step:** get his algorithm (which two corners, the order, the directions), with before and after photos. Agree on the notation with him. Run it on the model and compare with his result, leaves included. If the model agrees, the notation is settled and the algorithm goes into `CHECKS` and onto the page. If it doesn't, the model or the notation is wrong, and his algorithm is the test to fix it with.
+1. **The model is confirmed on the puzzle.** Boaz's own star algorithm gives the same result in `model.py` as on his puzzle: stars, corners and every triangle read from his photos (24 of 24 after the first run, 15 of 15 after the second). The check is `tools/polaris-cube/leaves_check.py`.
+2. **Boaz's star algorithm** (a 3-cycle of stars, corners stay):
+   - Hold the face that needs its star on top, and the star you want at the back.
+   - **Right down, Left down, Right up, Left up.**
+   - Turn the whole cube half way round, keeping the top on top.
+   - The same 4 again: **Right down, Left down, Right up, Left up.**
+   - Result: back star → top, top star → front, front star → back.
+   - In the model: `URF' ULF URF ULF' ULB' URB ULB URB'`. It is in `CHECKS`.
+3. **The direction of the half twist matters for the leaves.** Each corner can go into the turning position by a half twist either way. For stars and corners it makes no difference. For leaves it does: in Boaz's second run three corners (the ones on the green side) were twisted the other way, and the leaves ended in different places than with all corners twisted the same way. The model covers this as one extra twist of that corner before the turns and one back after. This has to be pinned down for the leaves step.
+4. The earlier sequences from the model (`TR BL TR TL BL' TL' TR' BL'` and the other one below) failed on the puzzle when Boaz did them from my instructions. The model itself is now confirmed, so the fault was in how I described the turns. Use Boaz's move names from now on.
+5. **Next steps:** put the star step on the page (his algorithm, a picture of the two corners, the credit). Then the leaves.
 
-### Boaz's algorithm: start and result
+### Boaz's move names
 
-His photos are in [`tools/polaris-cube/photos/`](../../tools/polaris-cube/photos/).
+Hold a star facing you, in the turning position. Only two corners are used:
 
-Start (`start-*.jpg`): the solved puzzle, in cube shape and in the turning position (all 8 corners twisted half a click). In the turning position each star's 4 corners all show the star's colour. There is no photo of the green star.
+| Name | Corner | Move | Stars | Model |
+| --- | --- | --- | --- | --- |
+| **Right down** | top-right corner of the front star | anticlockwise | top → front, front → right side, right side → top | `URF'` |
+| **Right up** | the same corner | clockwise | the reverse | `URF` |
+| **Left down** | top-left corner of the front star | clockwise | top → front, front → left side, left side → top | `ULF` |
+| **Left up** | the same corner | anticlockwise | the reverse | `ULF'` |
 
-Result, twisted back to cube shape (`result-*.jpg`):
+Clockwise is as you look at that corner from outside.
 
-| Star | Now sits on the face with these corners |
-| --- | --- |
-| White | orange |
-| Orange | yellow |
-| Yellow | white |
+### The two runs of Boaz's algorithm
 
-- Blue, green and red stars stay home. All corners are in place.
-- Held with orange in front, white at the bottom, yellow on top: the front star goes up, the top star goes down, the bottom star comes to the front.
-- Some leaves moved. Read from the photos, not fully mapped: two green triangles on the orange face, one green on the white face, a blue and an orange triangle on the green face, a green and a red triangle on the blue face.
+Photos are in [`tools/polaris-cube/photos/`](../../tools/polaris-cube/photos/).
+
+- **Start** (`start-*.jpg`): the solved puzzle, in cube shape and in the turning position. In the turning position each star's 4 corners all show the star's colour. There is no photo of the green star.
+- **Run 1**, from solved, held orange on top and yellow in front (`result-*.jpg`): the white star goes to the orange face, orange to yellow, yellow to white. Blue, green and red stay. All corners in place. 12 leaves move (each of the 3 stars takes its 4 leaves).
+- **Run 2**, from that result, held orange on top and white in front (`run2-*.jpg`): all 6 stars are home again. The leaves are more mixed than after run 1, because of the twist direction (point 3 above).
 
 ### Colours on Boaz's puzzle
 
@@ -42,7 +52,7 @@ White opposite yellow, red opposite orange, blue opposite green. With white faci
 | File | What it is |
 | --- | --- |
 | `index.html` | The page. So far: the puzzle, its pieces, what's known. No sequences yet |
-| `model.py` | The puzzle model in the turning position: turns (`URF`), twists (`urf`), corners, stars and leaves. `CHECKS` is empty because the page has no sequences yet |
+| `model.py` | The puzzle model in the turning position: turns (`URF`), twists (`urf`), corners, stars and leaves. `CHECKS` has Boaz's star algorithm |
 | `figures.py` | Draws `img/icon.svg` and `img/face.svg` (one solved face, labelled) |
 | `img/photo.jpg` | Boaz's puzzle, one solved face (yellow) |
 | `../../tools/polaris-cube/` | Search and drawing scripts from the working sessions (see its README) |
@@ -70,7 +80,9 @@ Per face: 1 star centre, 4 corner pieces, 8 triangles (two next to each corner, 
 - Twist: the corner's name in small letters, e.g. `urf`. That corner alone turns one click with its 3 leaves.
 - `'` goes the other way.
 
-### Hand notation (agreed with Boaz, may change when we see his algorithm)
+### Older hand notation (TL, TR, BL, BR)
+
+Used before Boaz gave his own move names (above). Kept because the sequences below are written in it.
 
 Hold one star facing you. Its 4 corners are **TL, TR, BL, BR** (top-left and so on). They are places, not pieces: after a turn, TR is the top-right corner of whichever star is in front now. Don't turn the whole puzzle between turns.
 
@@ -86,7 +98,7 @@ Hold one star facing you. Its 4 corners are **TL, TR, BL, BR** (top-left and so 
 
 Boaz found arrow notation (TR↑) confusing. Use clockwise and `'`.
 
-## Star algorithms from the model (not confirmed on the puzzle)
+## Other star sequences from the model (not confirmed on the puzzle)
 
 With the corners solved, the stars can only be in even arrangements (360 of them). Swapping just two stars is impossible; the smallest changes are a 3-cycle or two swaps.
 
@@ -114,8 +126,8 @@ A Skewb "centre swap combo" from a beginner guide: in the model its U↔F + D↔
 
 ## Assumptions (not yet checked on the puzzle)
 
-- The model's turns for stars and corners are plain Skewb turns in the turning position. The failed algorithm above puts this, or the hand notation, in doubt.
-- The half twist goes the same way on every corner. If one goes the other way, that's the same as one twist more on that corner, so the model still covers it.
+- The model's start is the solved cube with every corner twisted half a click **anticlockwise**. With that, the leaf in a star's gap at a corner shows the star's colour and the colour of the next face clockwise round that corner. Run 1 fits this on all 24 triangles read. It is a reading of photos, not yet checked with Boaz by hand.
+- A corner twisted the other way is the same as one twist more on that corner, so the model still covers it (seen in run 2).
 - `img/face.svg` was drawn before we understood the leaves; check it against the photo.
 
 ## Working with Boaz on this puzzle
@@ -134,9 +146,9 @@ A Skewb "centre swap combo" from a beginner guide: in the model its U↔F + D↔
 
 - Credit the video on the page once the steps are written (see Credits).
 
-- Get Boaz's two-corner algorithm and test the model with it (see "Where we are").
-- Find out why `TR BL TR TL BL' TL' TR' BL'` failed on the puzzle.
-- Leaves: not started.
+- Put the star step on the page: Boaz's algorithm, a picture of the Right and Left corners, the credit.
+- Ask Boaz which way he twists the corners into the turning position, and whether he can do all 8 the same way.
+- Leaves: not started. The twist direction matters there.
 - Videos: the AliExpress video (46 s) showed only a scramble and part of a solve. Two YouTube videos Boaz found could not be read from the session (YouTube blocks it).
 - Fix or replace `img/face.svg`.
 - Write the steps on the page.

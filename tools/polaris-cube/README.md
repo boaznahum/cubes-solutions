@@ -11,6 +11,7 @@ State of the work: `guides/polaris-cube/README.md`, "Where we are".
 | `swap.py` | Finds the front ↔ top + left ↔ right sequence (`URF DLF URF ULF DLF' ULF' URF' DLF'`) |
 | `front.py` | Example: solve one given star arrangement with front corners only |
 | `indep.py` | A second, separate Skewb program that re-checks `TR BL TR TL BL' TL' TR' BL'` without using `model.py` |
+| `leaves_check.py` | Checks the model against Boaz's photos of his own star algorithm, triangle by triangle (two runs) |
 | `sledge.py`, `mitm.py`, `stars.py` | Earlier searches (the Skewb centre-swap text, meet-in-the-middle, star arrangements) |
 | `draw_card.py`, `draw_bl.py` | Draw the algorithm card and the BL-corner picture as SVG into `out/` |
 
@@ -21,6 +22,7 @@ State of the work: `guides/polaris-cube/README.md`, "Where we are".
 | `start-cube-*.jpg` | The solved puzzle in cube shape |
 | `start-turning-*.jpg` | The solved puzzle in the turning position, one photo per star (no green) |
 | `result-*.jpg` | The result of Boaz's own two-corner algorithm, back in cube shape |
+| `run2-*.jpg` | The second run of his algorithm: the hold before, the turning position with the Right and Left corners, the result (all stars home) |
 | `failed-alg-*.jpg` | Before and after 8 turns of `TR BL TR TL BL' TL' TR' BL'`, which did not work |
 
 `out/` is not kept in git. To turn an SVG into a PNG, screenshot it with Playwright from Node.
