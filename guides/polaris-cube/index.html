@@ -197,6 +197,22 @@
   <p>What else changes: only the source corner. It gets the wrong leaf from the target, and one of its other leaves changes place. The target corner keeps its other two leaves. Nothing else moves.</p>
   <p class="note">The leaf that changes place is the one that sits in the star's gap at the source corner after step 1. If the source corner already has a leaf that is right, keep that leaf out of the gap too.</p>
 
+  <h3>A leaf at its own corner, in the wrong place</h3>
+  <p>Use a short elevator: the leaf goes up, the corner twists under it, and the leaf comes down into the right place.</p>
+  <ol>
+    <li>Take any corner diagonal to this one as the rotation corner.</li>
+    <li>Twist the corner until the leaf <em>is</em> in the gap of the rotation corner's star.</li>
+    <li><strong>Up:</strong> one click around the rotation corner. The star takes the leaf away.</li>
+    <li><strong>Twist</strong> the corner until the right place for the leaf is in that gap.</li>
+    <li><strong>Down:</strong> turn back. The leaf lands in the right place.</li>
+  </ol>
+  <figure>
+    <img src="img/leaves-wrong-place.jpg" alt="An orange-green-white corner between a green star and an orange star. Two leaves beside it are ringed: A, a white leaf, and B, a yellow and green leaf">
+    <figcaption>A is a white-orange leaf at its own corner (orange-green-white), but in the wrong place: between the corner's orange and green faces. B is a leaf from another corner.</figcaption>
+  </figure>
+  <p>What else changes: the leaf that was in the right place goes to one other diagonal corner, and a leaf from that corner comes here. So do this while that corner is still unfinished. Nothing else moves.</p>
+  <p class="note">The full elevator works here too: send the leaf to a diagonal corner, then bring it back to the right place.</p>
+
   <h3>Up twist, Down twist, Up twist, Down</h3>
   <p>You need this only at the very end: when a corner holds its own three leaves, each one place round, and no diagonal corner is left unfinished to work with. Usually that is the last two corners, when they are not diagonal to each other. Everywhere else the elevator does the job.</p>
   <ul>
@@ -222,14 +238,10 @@
     <li>Pick a corner. You can start with the four corners of one face.</li>
     <li>Find one of its leaves, using the twin rule.</li>
     <li>If the leaf is at a diagonal corner, bring it with the elevator.</li>
-    <li>If the leaf is at the corner itself but in the wrong place, replace it with the elevator: bring another leaf into its place from a diagonal corner that is not finished. That sends the leaf to that corner. Then bring it back to the right place. You may mix up the unfinished corner as much as you like; you fix it later.</li>
+    <li>If the leaf is at the corner itself but in the wrong place, use the short elevator. It mixes up a diagonal corner that is not finished; you fix that corner later.</li>
     <li>When the corner has its three leaves, go on to the next corner.</li>
     <li>At the very end a corner can be left with no unfinished diagonal corner. Usually these are the last two corners, when they are not diagonal to each other. Such a corner already holds its own three leaves. If they are one place round, use Up twist, Down twist, Up twist, Down, once or twice.</li>
   </ol>
-  <figure>
-    <img src="img/leaves-wrong-place.jpg" alt="An orange-green-white corner between a green star and an orange star. Two leaves beside it are ringed: A, a white leaf, and B, a yellow and green leaf">
-    <figcaption>The case of line 4. A is a white-orange leaf at its own corner (orange-green-white), but in the wrong place: between the corner's orange and green faces. B is a leaf from another corner. Other corners are still unfinished, so replace A with the elevator.</figcaption>
-  </figure>
   <p class="note">Checked: both sequences were done on the real puzzle and give the same result in the computer model. The twin rule and the last-corner rule come from the model. This order of work has not been tried from start to end yet.</p>
 
   <h2 id="credits">7. Credits</h2>

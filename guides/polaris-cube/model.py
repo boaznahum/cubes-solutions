@@ -265,6 +265,13 @@ LEAF_CHECKS = {
     "URF ulb URF'": {"DLF.F": "ULB.B", "ULB.B": "ULB.L", "ULB.L": "DLF.F"},
     # ... and with the leaf waiting in the left gap: the twist goes the other way.
     "URF ulb' URF'": {"DLF.F": "ULB.L", "ULB.L": "ULB.B", "ULB.B": "DLF.F"},
+    # The short elevator for a leaf at its own corner (the lower corner, DLF) in the wrong
+    # place: Up takes the leaf away in the star's gap, the corner twists, Down brings the
+    # leaf back to the same gap, which is now another place on the corner. Seen in space the
+    # leaf is back where it was and the corner's other two leaves moved; the leaf that was in
+    # the right place goes to the third diagonal corner (DRB), whose leaf comes here.
+    "URF dlf URF'": {"DLF.L": "DLF.D", "DLF.D": "DRB.R", "DRB.R": "DLF.L"},
+    "URF dlf' URF'": {"DLF.L": "DRB.R", "DLF.D": "DLF.L", "DRB.R": "DLF.D"},
     # Up twist, Down twist, Up twist, Down: the upper corner's leaves go one place round.
     "URF ulb URF' ulb URF ulb URF'": {"ULB.L": "ULB.B", "ULB.B": "ULB.U", "ULB.U": "ULB.L"},
 }
