@@ -12,6 +12,7 @@ Read `README.md` first (purpose, layout, how to add a puzzle). Then read the REA
 - Pictures are generated: change `figures.py` and re-run it rather than editing SVGs by hand.
 - If the model rests on an assumption about the puzzle (piece shapes, turn angles, which half the slice turns), say so on the page and in the folder README.
 - Credit every reference in the opening of the page: each video, web page, book or person a guide is built on is named with a link right under the title, in a `<p class="credit">`. A Sources or Credits section at the end can add detail, but it does not replace the opening credit. Ask Boaz where a method came from if you don't know.
+- Every new page (a puzzle page or any sub page) goes into `sitemap.xml` in the repository root, and gets a `<meta name="description">` and an absolute `<link rel="canonical">` in its `<head>`. If a page is renamed or removed, update `sitemap.xml` too. Never delete `googlec6abcc18119706a3.html` (Google's ownership check).
 - Pages are plain HTML using `guides/assets/style.css`. They must work at phone width and in dark mode. No build step and no external scripts.
 - Writing: short sentences, lead with the answer, plain words, no over-claiming. Use the move notation the page defines.
 - Commit with clear messages and push to `main`. The site updates from `main` in about a minute, so check the live page after pushing.
