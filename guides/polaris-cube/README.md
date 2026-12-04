@@ -8,7 +8,7 @@ A Skewb mod with 4-pointed star centres and corners that also turn on their own.
 
 ## Where we are (2026-12-04)
 
-Boaz's solving order: corners (he can do them), then **stars** (the current work), then leaves.
+Boaz's solving order: corners (he can do them), then **stars** (on the page), then **leaves** (the current work, see "Leaves (Step 3)" below).
 
 1. **The model is confirmed on the puzzle.** Boaz's own star algorithm gives the same result in `model.py` as on his puzzle: stars, corners and every triangle read from his photos (24 of 24 after the first run, 15 of 15 after the second). The check is `tools/polaris-cube/leaves_check.py`.
 2. **Boaz's star algorithm** (a 3-cycle of stars, corners stay):
@@ -22,18 +22,40 @@ Boaz's solving order: corners (he can do them), then **stars** (the current work
 4. The earlier sequences from the model (`TR BL TR TL BL' TL' TR' BL'` and the other one below) failed on the puzzle when Boaz did them from my instructions. The model itself is now confirmed, so the fault was in how I described the turns. Use Boaz's move names from now on.
 5. **The stars step is on the page**: the four moves, the algorithm, a demo on a solved cube with Boaz's photos, and a way to solve all six stars. Boaz's point for the page: a real solve starts from a scramble, but the algorithm is shown from a solved cube because that is far easier to follow.
 6. The way to solve all six stars (page, "Solving all six stars") is mine, built on his algorithm. `model.py` tries it on all 360 star arrangements: it always works, in at most 6 runs. Boaz has not tried it by hand yet.
-7. **Next steps:** Boaz reads the stars step and says what to change. Then the leaves (Step 3), and the corners (Step 1) if he wants it written.
+7. **Next steps:** the leaves (Step 3), following Boaz's own steps. He reviews the whole page at the end. Then the corners (Step 1) if he wants it written.
 
-### Leaves (Step 3): started 2026-12-04, nothing confirmed yet
+### Leaves (Step 3): Boaz's "elevator" (2026-12-04)
 
-Boaz said to go on to the leaves; he will review the stars step at the end. From the model only, not tried on the puzzle:
+Boaz does the leaves his own way, not from the model. He showed one leaf, step by step with photos (`tools/polaris-cube/photos/leaves-*.jpg`). The model gives the same result.
 
-- **A 4-move leaf 3-cycle:** a turn, a twist of one corner on the half that did not turn, the turn back, the twist back. Example: `URF' dlf URF dlf'` = Right down, twist the bottom-left corner of the front star one click clockwise (alone, with its 3 leaves), Right up, twist it back. In the model exactly 3 leaves change places; corners and stars stay.
-- The twisted corner must be on the far half and touch one of the 3 stars that turn (for the Right corner: bottom-left of the front star, `DLF`; also `ULB`, `DRB`).
-- The 24 leaves are in two separate sets of 12. A leaf never leaves its set.
-- Leaf arrangements are always even, so 3-cycles are enough.
-- Asked Boaz: does he have a leaves method from the video? If yes, do it like the stars (photos of start and result, then his moves). If not, try the 4 moves above on a solved cube and send photos.
-- For any leaves test the half-twist direction matters. Ask him to twist all 8 corners the same way, or work it out from the photos as `tools/polaris-cube/leaves_check.py` does.
+**His plan:** corners and stars are done. Take one layer (white) and give each white corner its 3 leaves, one leaf at a time.
+
+**The case in the photos:** the white-blue leaf belongs at the white-blue-red corner (the **target** corner). It sits at the orange-green-white corner (the **source** corner).
+
+**The hold:** blue in front, orange on top, white on the left. The target corner is the bottom-left corner of the front star. The source corner is the back-left corner of the top star. Both are on the left and do not move. Only the **Right** corner turns (orange-blue-yellow).
+
+1. Twist the source corner so the leaf is **not** in the top star's gap. It then stays put in the turn. (In the photos it is in the white star's gap.)
+2. Twist the target corner so the leaf's place **is** in the front star's gap. It then moves in the turn.
+3. **Right up.** The front star goes to the top. It takes the leaf's place (with the wrong leaf in it) up to the source corner.
+4. Twist the source corner so the leaf goes into that gap of the star now on top.
+5. **Right down.** The star comes back to the front and brings the leaf to the target corner.
+
+In the model, in this hold (F = blue, U = orange, R = yellow, L = white, B = green, D = red): Right = `URF`, source corner = `ULB`, target corner = `DLF`.
+
+| Leaf waits in | Moves 3 to 5 | Result in the model |
+| --- | --- | --- |
+| the left (white) star's gap | `URF ulb' URF'` | place `DLF.F` gets the leaf from `ULB.L` |
+| the back (green) star's gap | `URF ulb URF'` | place `DLF.F` gets the leaf from `ULB.B` |
+
+- With the twist undone at the end (`URF ulb' URF' ulb`) exactly 3 leaves change places and nothing else moves: the leaf goes to the target, the wrong leaf from the target goes to the source corner, and one leaf of the source corner (the one that was in the top star's gap) moves to another place on the source corner.
+- The target corner is never twisted in moves 3 to 5 and keeps its other two leaves. The photos show the same.
+- This is the same idea as the 4-move leaf cycle found earlier from the model (turn, twist a corner on the far half, turn back, twist back).
+
+**My mistake, fixed here:** I first took the turning corner to be orange-blue-white (a neighbour of both corners) and told Boaz the leaf must sit on the green side. Wrong corner. The turning corner is orange-blue-yellow. The source and target corners are on the half that stays. Boaz's words were "the two involved corners are on the left and I rotate only the corner on the right".
+
+**Which corners can pass a leaf:** two corners that are diagonal across a face (Boaz calls them "reachable"). Here both are on the white face. A leaf never leaves its group of 4 corners: {white-blue-red, white-green-orange, yellow-green-red, yellow-blue-orange} and {white-green-red, white-blue-orange, yellow-blue-red, yellow-green-orange}. So the 24 leaves are in two sets of 12. Leaf arrangements are always even.
+
+**Not known yet (ask Boaz, one at a time):** how he picks the hold in general; what he does when the leaf is at a corner in the same layer that is already done, or at a corner that is not on the same face; whether he twists the corners back; the last layer.
 
 ### Boaz's move names
 
@@ -162,7 +184,7 @@ A Skewb "centre swap combo" from a beginner guide: in the model its U↔F + D↔
 
 
 - Boaz to read the stars step on the page and try "Solving all six stars" by hand.
-- Leaves: not started. The twist direction matters there. Boaz twists each corner whichever way is easier, which is fine for the stars but will need a rule for the leaves.
+- Leaves: Boaz showed his elevator for one leaf (above). Next: the rest of his leaves method, then write Step 3 on the page with pictures from the holder's view, and put the sequences in `CHECKS`.
 - Corners (Step 1): the page only says "as on a Skewb". Boaz finds it easy; write it if he wants.
 - Videos: the AliExpress video (46 s) showed only a scramble and part of a solve. Two YouTube videos Boaz found could not be read from the session (YouTube blocks it).
 - Fix or replace `img/face.svg`.
