@@ -1,0 +1,244 @@
+"""Draws the Polaris Cube in 3D from a model state and a point of view.
+
+    from model import START, run
+    from render import draw
+    draw(run("URF ulb URF'"), "out.png", front="F", top="U", yaw=-25, pitch=25)
+
+The state is a model.py state (turning position). `cube=True` draws the same
+pieces with the corners twisted back half a click (the cube shape).
+
+Shapes: measured from Boaz's photo of one solved face (img/photo.jpg), with
+the cube's half edge = 1:
+  - a star's tips are at the middles of the face's edges, its inner corners
+    are on the diagonals at V_IN from the centre;
+  - a corner's sticker runs CUT along each edge from the corner;
+  - a leaf is the wedge on the rest of that half edge; it shows one triangle
+    on each of its two faces.
+A corner and its 3 leaves form one cap that twists about the cube's diagonal.
+Assumed, not measured: how the pieces look inside (the walls are plain dark
+cones) and the colours' exact shades.
+
+Needs numpy and Pillow.
+"""
+import math
+
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont
+
+from model import AXIS, CORNERS, FACE, START, add, cname, corner, faces_of, rot
+
+V_IN = 0.32     # star's inner corner: (V_IN, V_IN) from the face centre
+CUT = 0.60      # corner sticker's length along an edge
+APEX = 0.42     # the cap's inner point: APEX * corner
+HALF = 60.0     # turning position = cube shape + this twist, anticlockwise
+
+# Boaz's puzzle: orange up, yellow front, green right (README, "Colours").
+COLOUR = {"U": (255, 122, 20), "D": (226, 38, 44), "F": (250, 214, 20),
+          "B": (246, 246, 242), "R": (60, 200, 70), "L": (30, 110, 220)}
+INSIDE = (38, 38, 40)
+
+
+def _v(*p):
+    return np.array(p, dtype=float)
+
+
+def _spin(axis, deg):
+    """Matrix: turn `deg` anticlockwise about `axis`, seen from outside."""
+    k = _v(*axis) / np.linalg.norm(axis)
+    t = math.radians(deg)
+    K = np.array([[0, -k[2], k[1]], [k[2], 0, -k[0]], [-k[1], k[0], 0]])
+    return np.eye(3) + math.sin(t) * K + (1 - math.cos(t)) * (K @ K)
+
+
+def piece_colours(piece):
+    """'corner URF.F' -> F's colour; 'leaf URF.F' -> (F's colour, the next face's)."""
+    kind, name = piece.split()
+    c, f = name.split(".") if "." in name else (None, name)
+    if kind == "leaf":
+        g = FACE[rot(corner(c), AXIS[f])]
+        return COLOUR[f], COLOUR[g]
+    return COLOUR[f]
+
+
+def polygons(state, cube=False):
+    """All surfaces: (corner points, colour, part id, outward normal or None, place)."""
+    out = []
+    pid = [0]
+
+    def put(pts, colour, same=False, sticker=True, place=None):
+        if not same:
+            pid[0] += 1
+        out.append((np.array(pts), colour, pid[0], sticker, place))
+
+    for n in AXIS.values():                                  # the 6 stars
+        a, b = [f for f in AXIS.values() if np.dot(f, n) == 0 and sum(f) > 0]
+        if np.dot(np.cross(a, b), n) < 0:
+            a, b = b, a
+        n_, a_, b_ = _v(*n), _v(*a), _v(*b)
+        rim = []
+        for k in range(4):
+            c, s = [(1, 0), (0, 1), (-1, 0), (0, -1)][k]
+            c2, s2 = [(1, 1), (-1, 1), (-1, -1), (1, -1)][k]
+            rim += [n_ + c * a_ + s * b_, n_ + V_IN * (c2 * a_ + s2 * b_)]
+        colour = piece_colours(state[(n, n)])
+        pid[0] += 1
+        for k in range(8):
+            put([n_, rim[k], rim[(k + 1) % 8]], colour, True, True, ("star", n))
+            put([rim[k], rim[(k + 1) % 8], 0.35 * n_], INSIDE, True, False)
+
+    for p in CORNERS:                                        # the 8 caps
+        M = np.eye(3) if cube else _spin(p, HALF)
+        p_ = _v(*p)
+        fs = faces_of(p)
+        for n in fs:
+            a, b = [f for f in fs if f != n]
+            n_, a_, b_ = _v(*n), _v(*a), _v(*b)
+            v = n_ + V_IN * (a_ + b_)
+            ea, eb = n_ + a_ + (1 - CUT) * b_, n_ + b_ + (1 - CUT) * a_
+            put([M @ q for q in (p_, ea, v, eb)], piece_colours(state[(p, n)]),
+                place=("corner", p, n))
+            for other, e, t in ((a, ea, n_ + a_), (b, eb, n_ + b_)):
+                # the wedge on edge n-other is the leaf place of the face that
+                # comes first clockwise: (p, f) with rot(p, f) = the second face
+                f = n if rot(p, n) == other else other
+                cf, cg = piece_colours(state[("leaf", p, f)])
+                put([M @ q for q in (e, t, v)], cf if f == n else cg,
+                    place=("leaf", p, f, n))
+                put([M @ q for q in (t, v, APEX * p_)], INSIDE, sticker=False)
+    h = 0.62                                                 # a dark core
+    for n in AXIS.values():
+        a, b = [f for f in AXIS.values() if np.dot(f, n) == 0 and sum(f) > 0]
+        n_, a_, b_ = h * _v(*n), h * _v(*a), h * _v(*b)
+        put([n_ + a_ + b_, n_ - a_ + b_, n_ - a_ - b_, n_ + a_ - b_], INSIDE, sticker=False)
+    return out
+
+
+def camera(front="F", top="U", yaw=0.0, pitch=0.0, roll=0.0, at=None):
+    """Rows = right, up, towards-the-eye. Start: face `front` to you, `top` up.
+    yaw: walk round to the right; pitch: rise above; roll: tilt the picture.
+    at='URF' looks straight at that corner instead (top still sets 'up')."""
+    f, u = _v(*AXIS[front]), _v(*AXIS[top])
+    if at:
+        f = _v(*corner(at)) / math.sqrt(3)
+        u = u - np.dot(u, f) * f
+        u /= np.linalg.norm(u)
+    r = np.cross(u, f)
+    R = np.array([r, u, f])
+    for axis, deg in (((0, 1, 0), -yaw), ((1, 0, 0), pitch), ((0, 0, 1), roll)):
+        R = _spin(axis, deg) @ R
+    return R
+
+
+def draw(state=START, out=None, front="F", top="U", yaw=None, pitch=None, roll=0.0,
+         at=None, cube=False, size=640, marks=(), bg=(251, 250, 247), dist=9.0):
+    """Draw `state`; returns the PIL image and saves it to `out` if given.
+
+    marks: places to ring, each (place, label). A place is ('star', 'F'),
+    ('corner', 'URF') or ('leaf', 'URF', 'F') (the leaf in star F's gap at URF).
+    """
+    yaw = (0.0 if at else -28.0) if yaw is None else yaw
+    pitch = (0.0 if at else 24.0) if pitch is None else pitch
+    R = camera(front, top, yaw, pitch, roll, at)
+    S = size * 2                                             # draw at double size
+    scale = S * 0.27 * dist
+    col = np.zeros((S, S, 3)) + np.array(bg, dtype=float)
+    depth = np.full((S, S), -1e9)
+    ident = np.zeros((S, S), dtype=int)
+    light = _v(0.35, 0.75, 0.56)
+    light /= np.linalg.norm(light)
+    where = {}
+
+    def project(q):
+        c = R @ q
+        k = scale / (dist - c[2])
+        return S / 2 + c[0] * k, S / 2 - c[1] * k, c[2]
+
+    for pts, colour, pid, sticker, place in polygons(state, cube):
+        nrm = np.cross(pts[1] - pts[0], pts[2] - pts[0])
+        centre = pts.mean(axis=0)
+        if np.dot(nrm, centre) < 0:
+            nrm = -nrm
+        nrm = R @ (nrm / np.linalg.norm(nrm))
+        eye_dir = _v(0, 0, dist) - R @ centre
+        if sticker and np.dot(nrm, eye_dir) <= 0:
+            continue                                         # faces away
+        if place and place[0] != "leaf":
+            where.setdefault(place[:2], []).append(centre)
+        elif place:
+            where.setdefault(place[:3], []).append(centre)
+        shade = 0.70 + 0.30 * max(0.0, float(np.dot(nrm, light))) if sticker else 0.8
+        rgb = np.array(colour) * shade
+        scr = [project(q) for q in pts]
+        for i in range(1, len(scr) - 1):                     # fan of triangles
+            (x0, y0, z0), (x1, y1, z1), (x2, y2, z2) = scr[0], scr[i], scr[i + 1]
+            xa, xb = max(int(min(x0, x1, x2)), 0), min(int(max(x0, x1, x2)) + 1, S - 1)
+            ya, yb = max(int(min(y0, y1, y2)), 0), min(int(max(y0, y1, y2)) + 1, S - 1)
+            den = (y1 - y2) * (x0 - x2) + (x2 - x1) * (y0 - y2)
+            if xa > xb or ya > yb or abs(den) < 1e-9:
+                continue
+            ys, xs = np.mgrid[ya:yb + 1, xa:xb + 1] + 0.5
+            w0 = ((y1 - y2) * (xs - x2) + (x2 - x1) * (ys - y2)) / den
+            w1 = ((y2 - y0) * (xs - x2) + (x0 - x2) * (ys - y2)) / den
+            w2 = 1 - w0 - w1
+            z = w0 * z0 + w1 * z1 + w2 * z2
+            sub = depth[ya:yb + 1, xa:xb + 1]
+            hit = (w0 >= -1e-6) & (w1 >= -1e-6) & (w2 >= -1e-6) & (z > sub)
+            sub[hit] = z[hit]
+            col[ya:yb + 1, xa:xb + 1][hit] = rgb
+            ident[ya:yb + 1, xa:xb + 1][hit] = pid
+
+    seam = np.zeros((S, S), dtype=bool)                      # dark lines between parts
+    seam[:, 1:] |= ident[:, 1:] != ident[:, :-1]
+    seam[1:, :] |= ident[1:, :] != ident[:-1, :]
+    wide = seam.copy()
+    for dy in (-2, -1, 0, 1, 2):
+        for dx in (-2, -1, 0, 1, 2):
+            if dx * dx + dy * dy <= 5:
+                wide |= np.roll(np.roll(seam, dy, 0), dx, 1)
+    col[wide] = (24, 24, 26)
+    im = Image.fromarray(col.clip(0, 255).astype("uint8")).resize((size, size), Image.LANCZOS)
+
+    if marks:
+        d = ImageDraw.Draw(im)
+        try:
+            font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", size // 22)
+        except OSError:
+            font = ImageFont.load_default()
+        for place, label in marks:
+            key = (place[0], AXIS[place[1]]) if place[0] == "star" else \
+                (place[0], corner(place[1])) + ((AXIS[place[2]],) if place[0] == "leaf" else ())
+            if key not in where:
+                continue                                     # not seen from here
+            x, y, _ = project(np.mean(where[key], axis=0))
+            x, y = x / 2, y / 2
+            r = size * (0.05 if place[0] == "leaf" else 0.085)
+            d.ellipse([x - r, y - r, x + r, y + r], outline=(255, 255, 255), width=6)
+            d.ellipse([x - r, y - r, x + r, y + r], outline=(194, 37, 92), width=3)
+            if label:
+                d.text((x, y - r - size // 40), label, font=font, anchor="ms",
+                       fill=(22, 22, 20), stroke_width=3, stroke_fill=(255, 255, 255))
+    if out:
+        im.save(out)
+    return im
+
+
+def check_shapes():
+    """The measured shapes agree with what Boaz found on the puzzle: in the
+    cube shape every cap crosses the middle cut, so nothing turns; after the
+    half twist every cap is clear of it, so the halves turn."""
+    for m in CORNERS:                                        # the cut: plane through the centre
+        crossing = 0
+        for p in CORNERS:
+            side = 1 if np.dot(p, m) > 0 else -1
+            for n in faces_of(p):
+                a, b = [f for f in faces_of(p) if f != n]
+                v = _v(*n) + V_IN * (_v(*a) + _v(*b))
+                crossing += side * np.dot(v, m) < 0
+                for half in (HALF, -HALF):
+                    assert side * np.dot(_spin(p, half) @ v, m) > -1e-9, (p, m)
+        assert crossing
+    print("ok  shapes: the cube shape blocks every turn, the turning position frees them")
+
+
+if __name__ == "__main__":
+    check_shapes()
