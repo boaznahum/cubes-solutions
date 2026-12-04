@@ -417,6 +417,27 @@ def check_leaves():
     print("    anticlockwise twists send them round clockwise (the same as doing it twice)")
 
 
+def check_turn_cut():
+    """What a turn moves and what it leaves (the page's 'A turn, and what it cuts' and its drawing)."""
+    for a in CORNERS:
+        s = run(cname(a))
+        m = moved(s)
+        stars = {p[0] for p in m if p[0] in FACE and p[0] == p[1]}
+        assert stars == set(faces_of(a))                                   # the 3 stars that touch the corner
+        corners = {p[0] for p in m if p[0] in CORNERS}
+        assert corners == {a} | {c for c in CORNERS if dot(c, a) == 1}     # the corner and the 3 next to it
+        leaves = {(p[1], p[2]) for p in m if p[0] == "leaf"}
+        assert leaves == {(c, f) for f in faces_of(a) for c in CORNERS if dot(c, f) > 0}   # the 4 in each star's gaps
+        for c in CORNERS:
+            mine = {f for (cc, f) in leaves if cc == c}
+            if dot(c, a) == -1:                                            # a diagonal corner: stays, loses one leaf
+                assert len(mine) == 1 and dot(next(iter(mine)), a) > 0
+            elif dot(c, a) == -3:                                          # the corner straight through the puzzle
+                assert not mine
+            elif dot(c, a) == 1:                                           # next to it: goes round with 2 of its 3 leaves
+                assert len(mine) == 2
+
+
 def check_elevator_ring():
     """Which three leaves one elevator moves, named by the source corner's own faces (the page's 'With practice' note)."""
     src, tgt = corner("ULB"), corner("DLF")
@@ -488,6 +509,9 @@ def main():
     print(f"    arrangements, stuck only with three wrong stars at a corner, never more than {worst} runs")
     check_star_halves()
     print("ok  star algorithm: each four swaps front/top and left/right with every corner in place; left first works too")
+    check_turn_cut()
+    print("ok  a turn moves the corner, the 3 stars around it with their 12 leaves and the 3 corners next to it;")
+    print("    the 3 diagonal corners stay and each loses one leaf; the far corner and far stars stay")
     check_leaves()
     check_elevator_ring()
     print("ok  one elevator moves three leaves in a ring: sent leaf -> target, target's wrong leaf -> the gap leaf's place, gap leaf -> the sent leaf's place")

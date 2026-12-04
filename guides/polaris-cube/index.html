@@ -17,7 +17,7 @@
   <ol class="toc">
     <li><a href="#puzzle">The puzzle</a></li>
     <li><a href="#check">Check your puzzle</a></li>
-    <li><a href="#turns">How it turns</a></li>
+    <li><a href="#turns">The pieces and how they move</a></li>
     <li><a href="#plan">The plan</a></li>
     <li><a href="#stars">Step 2: the stars</a></li>
     <li><a href="#leaves">Step 3: the leaves</a></li>
@@ -44,14 +44,36 @@
     <figcaption>The pieces on one face. The two triangles at each corner are not mirror images, so the cuts look like a pinwheel.</figcaption>
   </figure>
 
-  <h2 id="turns">3. How it turns</h2>
+  <h2 id="turns">3. The pieces and how they move</h2>
+  <h3>The names</h3>
   <ul>
-    <li><strong>Pieces:</strong> 8 corners, 6 stars and 24 leaves (the small triangles). Each corner has 3 leaves around it.</li>
-    <li><strong>Turning position:</strong> the solved cube doesn't turn. Twist every corner half a click first. Now the puzzle can turn. At the end, twist every corner back half a click.</li>
-    <li><strong>Turn:</strong> goes around a corner. One click is a third of a circle, and 3 clicks bring it back. A turn moves 4 corners and 3 stars. Each star takes the 4 leaves in its gaps with it.</li>
-    <li><strong>Twist:</strong> in the turning position a corner also turns on its own, with its 3 leaves. 3 clicks bring it back.</li>
+    <li><strong>Corner:</strong> one of the 8 big pieces. It shows three colours.</li>
+    <li><strong>Star:</strong> the piece in the middle of a face, with 4 arms. There are 6.</li>
+    <li><strong>Leaf:</strong> one of the 24 small triangles. Each corner has 3 leaves around it. A leaf shows two colours.</li>
+    <li><strong>Gap:</strong> the space between two arms of a star. In the turning position every leaf sits in a gap.</li>
+    <li><strong>Rotation corner:</strong> the corner a turn goes around.</li>
+    <li><strong>Full corner:</strong> a corner together with everything that goes round with it in a turn. It is half the puzzle.</li>
   </ul>
+
+  <h3>The turning position</h3>
+  <p>The solved cube doesn't turn. Twist every corner half a click first. Now the puzzle can turn. At the end, twist every corner back half a click.</p>
   <p class="note">A corner can go into the turning position by a half twist either way. For the stars step it makes no difference. It does change where the leaves end up.</p>
+
+  <h3>A turn, and what it cuts</h3>
+  <p>A <strong>turn</strong> goes around one corner, the rotation corner. One click is a third of a circle, and 3 clicks bring it back. The cut goes through the middle of the puzzle and splits it in two halves.</p>
+  <figure>
+    <img src="img/turn-cut.svg" alt="The puzzle seen straight at the corner you turn around. The corner, the three stars around it, the leaves in their gaps and the three corners next to it are coloured: they turn. A dashed cut on each face separates the far corner of that face, drawn grey: those three corners stay. One leaf beside each of them is marked: it goes with the star">
+    <figcaption>One turn, seen looking straight at the rotation corner. Everything in colour turns. The cut goes past the three grey corners: they stay, but each loses the marked leaf. The back of the puzzle stays too.</figcaption>
+  </figure>
+  <ul>
+    <li><strong>Turns</strong> (the full corner): the rotation corner, the 3 stars that touch it, each with the 4 leaves in its gaps, and the 3 corners next to it.</li>
+    <li><strong>Stays:</strong> the far corner of each turning star (3 corners), the corner straight through the puzzle, and the 3 stars on the far side.</li>
+  </ul>
+  <p>Look where the cut goes: between each of those far corners and the turning star beside it. So the corner stays, but the one leaf it has in that star's gap goes away with the star. The leaves step is built on this.</p>
+  <p>A corner next to the rotation corner goes round with two of its leaves. Its third leaf sits in the gap of a star that stays, so it is left behind.</p>
+
+  <h3>A twist</h3>
+  <p>In the turning position a corner also turns on its own, with its 3 leaves. That is a <strong>twist</strong>. The cut is only around the corner, and nothing else moves. Each leaf goes to the gap of the next star. 3 clicks bring it back.</p>
 
   <h2 id="plan">4. The plan</h2>
   <ol>
@@ -171,6 +193,7 @@
     <li>If the leaf you found sits at any other corner, it is the twin. Look for the other one.</li>
   </ul>
   <p class="note">A corner and its 3 diagonal corners make a group of four. The 8 corners make two such groups, and a leaf never leaves its group.</p>
+  <p><strong>Connected, reachable, path.</strong> Two diagonal corners are <em>connected</em>: one elevator carries a leaf from one to the other. A corner is <em>reachable</em> from another when a path of connected corners leads to it. Here the path is never long. In a group of four every two corners are diagonal, so every reachable corner is one elevator away. A corner of the other group is never reachable.</p>
 
   <h3>The three corners</h3>
   <ul>

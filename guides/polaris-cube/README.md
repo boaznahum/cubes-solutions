@@ -42,7 +42,12 @@ Boaz's solving order: corners (he can do them), then **stars** (on the page), th
 
 16. **Boaz's guess (2026-12-04), confirmed by the model:** in the last-corner sequence the twist direction decides which way the leaves go, so a practised solver does it once instead of twice. `URF ulb' URF' ulb' URF ulb' URF'` (every twist anticlockwise) sends the corner's three leaves one place round **clockwise**, the same as the clockwise version done twice; checked in all 24 holds and with either turn direction (`check_leaves`, `LEAF_CHECKS`). On the page in the "Up twist, Down twist, Up twist, Down" section. **Not yet tried on the real puzzle.**
 
-17. **Next steps:** Boaz reviews the whole page (he said he will do it at the end). Then the corners (Step 1) if he wants it written.
+17. **Boaz's three notes on the page (2026-12-04):**
+    - *Name the pieces we use, and "we don't have a name for full corner".* Section 3 is now "The pieces and how they move" and starts with "The names": corner, star, leaf, gap, rotation corner, and **full corner** = a corner with everything that goes round with it in a turn (half the puzzle). **"Full corner" for the turning half is my reading of his words; I asked him to confirm** (he may have meant the corner with its 3 leaves, which a twist moves).
+    - *As a beginner it was hard to understand the surfaces of the move and what they cut.* New part "A turn, and what it cuts" with the drawing `img/turn-cut.svg`, and "A twist". Facts are model-checked (`check_turn_cut`): a turn moves the corner, the 3 stars around it with their 12 leaves and the 3 corners next to it; the 3 diagonal corners stay and each loses the one leaf in a turning star's gap; the far corner and far stars stay; a corner next to the rotation corner goes with 2 of its 3 leaves.
+    - *Do we discuss connected, reachable and paths between corners in the leaves step?* It was there as "diagonal corners" and "a group of four". Added a paragraph with his words in "Twins and diagonal corners": diagonal = connected (one elevator); reachable = a path of connected corners; the path is never longer than one elevator; the other group is never reachable.
+
+18. **Next steps:** Boaz reviews the whole page (he said he will do it at the end). Then the corners (Step 1) if he wants it written.
 
 ### Leaves (Step 3): Boaz's "elevator" (2026-12-04)
 
@@ -181,7 +186,7 @@ White opposite yellow, red opposite orange, blue opposite green. With white faci
 | --- | --- |
 | `index.html` | The page. So far: the puzzle, how it turns, the plan, Step 2 (the stars) and Step 3 (the leaves) |
 | `model.py` | The puzzle model in the turning position: turns (`URF`), twists (`urf`), corners, stars and leaves. Checks the page's four moves, Boaz's star algorithm (`CHECKS`), the stars method on all 360 arrangements, and the leaves step (`LEAF_CHECKS`, `check_leaves`: the two sets of 12, the twins, the elevator and the 7-move sequence in all 24 holds) |
-| `figures.py` | Draws `img/icon.svg`, `img/face.svg` (one solved face), `img/moves.svg` (the four moves), `img/cycle.svg` (one run of the algorithm, seen from the front) `img/corners.jpg` (Boaz's photo with the Left and Right corners ringed) and the leaves pictures `img/leaves-setup.jpg`, `img/elevator-0` to `3.jpg`, `img/round-before.jpg`, `img/round-after.jpg` (his photos from `tools/polaris-cube/photos/`, cropped and ringed). The photo pictures need Pillow |
+| `figures.py` | Draws `img/icon.svg`, `img/face.svg` (one solved face), `img/moves.svg` (the four moves), `img/cycle.svg` (one run of the algorithm, seen from the front), `img/turn-cut.svg` (what one turn moves, what stays and where the cut goes, seen straight at the rotation corner) `img/corners.jpg` (Boaz's photo with the Left and Right corners ringed) and the leaves pictures `img/leaves-setup.jpg`, `img/elevator-0` to `3.jpg`, `img/round-before.jpg`, `img/round-after.jpg` (his photos from `tools/polaris-cube/photos/`, cropped and ringed). The photo pictures need Pillow |
 | `img/photo.jpg` | Boaz's puzzle, one solved face (yellow) |
 | `img/demo-*.jpg` | Boaz's photos for the demo on a solved cube: before, and two views after. Copies of photos in `tools/polaris-cube/photos/` |
 | `../../tools/polaris-cube/` | Search and drawing scripts from the working sessions (see its README) |

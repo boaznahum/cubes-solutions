@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 517" role="img" aria-label="The puzzle seen straight at the corner you turn around. The corner, the three stars around it, the leaves in their gaps and the three corners next to it are coloured: they turn. A dashed cut on each face separates the far corner of that face, drawn grey: those three corners stay. One leaf beside each of them is marked: it sits in a turning star's gap and goes with the star">
+<style>
+.ink{fill:#161614}.cut{stroke:#161614}.lab{stroke:#161614;fill:none}
+.star{fill:#f2c230}.corner{fill:#f6d75c}.tri{fill:#f9e48f}
+.side{fill:#ecebe6}.go{fill:#c2255c}.gol{stroke:#c2255c;fill:none}.dim{fill:#77766f}
+text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+@media (prefers-color-scheme: dark){.ink{fill:#f2f1ec}.cut{stroke:#f2f1ec}.lab{stroke:#f2f1ec}
+.side{fill:#3a3a36}.go{fill:#ff8fb1}.gol{stroke:#ff8fb1}.dim{fill:#a9a8a0}}
+</style>
+<polygon class="corner cut" points="260.0,232.0 95.5,137.0 260.0,42.0 424.5,137.0" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon class="side cut" points="260.0,42.0 342.3,89.5 177.7,89.5" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon class="corner cut" points="260.0,232.0 177.7,184.5 342.3,184.5" stroke-width="2" stroke-linejoin="round"/>
+<polygon class="corner cut" points="95.5,137.0 177.7,89.5 177.7,184.5" stroke-width="2" stroke-linejoin="round"/>
+<polygon class="corner cut" points="424.5,137.0 342.3,184.5 342.3,89.5" stroke-width="2" stroke-linejoin="round"/>
+<polygon class="star cut" points="200.8,102.8 260.0,123.6 319.2,102.8 283.3,137.0 319.2,171.2 260.0,150.4 200.8,171.2 236.7,137.0" stroke-width="2" stroke-linejoin="round"/>
+<polygon class="tri cut" points="260.0,159.8 281.4,181.7 238.6,181.7" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon class="tri cut" points="220.5,137.0 182.7,124.7 182.7,149.3" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon class="tri cut" points="299.5,137.0 337.3,149.3 337.3,124.7" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon class="go" points="260.0,114.2 233.7,91.4 286.3,91.4"/>
+<path class="gol" d="M342.3,89.5 L177.7,89.5" stroke-width="6" stroke-dasharray="11 7" stroke-linecap="round"/>
+<polygon class="corner cut" points="260.0,232.0 95.5,137.0 95.5,327.0 260.0,422.0" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon class="side cut" points="95.5,327.0 177.7,374.5 95.5,232.0" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon class="corner cut" points="260.0,232.0 177.7,184.5 260.0,327.0" stroke-width="2" stroke-linejoin="round"/>
+<polygon class="corner cut" points="95.5,137.0 95.5,232.0 177.7,184.5" stroke-width="2" stroke-linejoin="round"/>
+<polygon class="corner cut" points="260.0,422.0 260.0,327.0 177.7,374.5" stroke-width="2" stroke-linejoin="round"/>
+<polygon class="star cut" points="118.5,245.3 166.1,286.2 177.7,347.9 189.4,299.7 237.0,313.7 189.4,272.8 177.7,211.1 166.1,259.3" stroke-width="2" stroke-linejoin="round"/>
+<polygon class="tri cut" points="197.5,268.1 227.1,275.7 205.7,238.7" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon class="tri cut" points="158.0,245.3 128.4,218.7 149.8,206.3" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon class="tri cut" points="197.5,313.7 227.1,340.3 205.7,352.6" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon class="go" points="158.0,290.9 125.1,279.5 151.4,325.1"/>
+<path class="gol" d="M177.7,374.5 L95.5,232.0" stroke-width="6" stroke-dasharray="11 7" stroke-linecap="round"/>
+<polygon class="corner cut" points="260.0,232.0 424.5,137.0 424.5,327.0 260.0,422.0" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon class="side cut" points="424.5,327.0 342.3,374.5 424.5,232.0" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon class="corner cut" points="260.0,232.0 342.3,184.5 260.0,327.0" stroke-width="2" stroke-linejoin="round"/>
+<polygon class="corner cut" points="424.5,137.0 424.5,232.0 342.3,184.5" stroke-width="2" stroke-linejoin="round"/>
+<polygon class="corner cut" points="260.0,422.0 260.0,327.0 342.3,374.5" stroke-width="2" stroke-linejoin="round"/>
+<polygon class="star cut" points="401.5,245.3 353.9,286.2 342.3,347.9 330.6,299.7 283.0,313.7 330.6,272.8 342.3,211.1 353.9,259.3" stroke-width="2" stroke-linejoin="round"/>
+<polygon class="tri cut" points="322.5,268.1 292.9,275.7 314.3,238.7" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon class="tri cut" points="362.0,245.3 391.6,218.7 370.2,206.3" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon class="tri cut" points="322.5,313.7 292.9,340.3 314.3,352.6" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon class="go" points="362.0,290.9 394.9,279.5 368.6,325.1"/>
+<path class="gol" d="M342.3,374.5 L424.5,232.0" stroke-width="6" stroke-dasharray="11 7" stroke-linecap="round"/>
+<circle class="go" cx="260" cy="232" r="10"/>
+<rect class="corner cut" x="40" y="447" width="20" height="20" stroke-width="2"/>
+<text class="ink" x="68" y="464" font-size="18">turns</text>
+<rect class="side cut" x="170" y="447" width="20" height="20" stroke-width="2"/>
+<text class="ink" x="198" y="464" font-size="18">stays</text>
+<path class="gol" d="M300,457 L340,457" stroke-width="6" stroke-dasharray="11 7" stroke-linecap="round"/>
+<text class="ink" x="350" y="464" font-size="18">the cut</text>
+<circle class="go" cx="50" cy="492" r="9"/>
+<text class="ink" x="68" y="498" font-size="18">the rotation corner</text>
+<polygon class="go" points="290,500 312,500 301,482"/>
+<text class="ink" x="322" y="498" font-size="18">a leaf that leaves its corner</text>
+</svg>
