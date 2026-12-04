@@ -76,6 +76,12 @@ In the model, in this hold (F = blue, U = orange, R = yellow, L = white, B = gre
 - General rule this suggests (my words, not yet confirmed by Boaz): the rotation corner has 3 stars; one touches the target, one touches the source. **Up** = turn so the star that touches the target goes to the source. Twist the source so the leaf gets into that star's gap. **Down** = turn back.
 - I could not tell from the photos whether he twisted the source or the target before the turn in this example.
 
+**Boaz on "reachable" and twin leaves (2026-12-04):**
+
+- Every leaf has a twin with the same two colours (the two leaves on one cube edge). The solver cannot tell which twin belongs to the corner he is filling. Boaz's rule: if the one you found is at a corner that is not reachable, it is the twin; look for the other one. The model agrees: the twins are always in different sets of 12, so only one of them can ever reach the corner.
+- His definition: two corners are reachable when they are diagonal across a star, and this carries on (reachable from reachable). The model adds: the path is never longer than one step. A corner has 3 diagonal corners, one across each of its stars, and those 3 are diagonal to each other too. So the right leaf is always at its own corner or at one of those 3. Told Boaz; not yet confirmed by him.
+- For the page: say this as a search rule. "Find the leaf with the two colours. If it sits at the corner itself or at one of its 3 diagonal corners, it is the right one. If not, find the other leaf with the same colours."
+
 **Not known yet (ask Boaz, one at a time):** how he picks the hold in general; what he does when the leaf is at a corner in the same layer that is already done, or at a corner that is not on the same face; whether he twists the corners back; the last layer.
 
 ### Boaz's move names
