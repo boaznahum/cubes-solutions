@@ -20,7 +20,9 @@ Boaz's solving order: corners (he can do them), then **stars** (the current work
    - In the model: `URF' ULF URF ULF' ULB' URB ULB URB'`. It is in `CHECKS`.
 3. **The direction of the half twist matters for the leaves.** Each corner can go into the turning position by a half twist either way. For stars and corners it makes no difference. For leaves it does: in Boaz's second run three corners (the ones on the green side) were twisted the other way, and the leaves ended in different places than with all corners twisted the same way. The model covers this as one extra twist of that corner before the turns and one back after. This has to be pinned down for the leaves step.
 4. The earlier sequences from the model (`TR BL TR TL BL' TL' TR' BL'` and the other one below) failed on the puzzle when Boaz did them from my instructions. The model itself is now confirmed, so the fault was in how I described the turns. Use Boaz's move names from now on.
-5. **Next steps:** put the star step on the page (his algorithm, a picture of the two corners, the credit). Then the leaves.
+5. **The stars step is on the page**: the four moves, the algorithm, a demo on a solved cube with Boaz's photos, and a way to solve all six stars. Boaz's point for the page: a real solve starts from a scramble, but the algorithm is shown from a solved cube because that is far easier to follow.
+6. The way to solve all six stars (page, "Solving all six stars") is mine, built on his algorithm. `model.py` tries it on all 360 star arrangements: it always works, in at most 6 runs. Boaz has not tried it by hand yet.
+7. **Next steps:** Boaz reads the stars step and says what to change. Then the leaves (Step 3), and the corners (Step 1) if he wants it written.
 
 ### Boaz's move names
 
@@ -51,10 +53,11 @@ White opposite yellow, red opposite orange, blue opposite green. With white faci
 
 | File | What it is |
 | --- | --- |
-| `index.html` | The page. So far: the puzzle, its pieces, what's known. No sequences yet |
-| `model.py` | The puzzle model in the turning position: turns (`URF`), twists (`urf`), corners, stars and leaves. `CHECKS` has Boaz's star algorithm |
-| `figures.py` | Draws `img/icon.svg` and `img/face.svg` (one solved face, labelled) |
+| `index.html` | The page. So far: the puzzle, how it turns, the plan, and Step 2 (the stars) |
+| `model.py` | The puzzle model in the turning position: turns (`URF`), twists (`urf`), corners, stars and leaves. Checks the page's four moves, Boaz's star algorithm (`CHECKS`), and the stars method on all 360 arrangements |
+| `figures.py` | Draws `img/icon.svg`, `img/face.svg` (one solved face), `img/moves.svg` (the two down moves), `img/cycle.svg` (one run of the algorithm) and `img/corners.jpg` (Boaz's photo with the Left and Right corners ringed; needs Pillow) |
 | `img/photo.jpg` | Boaz's puzzle, one solved face (yellow) |
+| `img/demo-*.jpg` | Boaz's photos for the demo on a solved cube: before, and two views after. Copies of photos in `tools/polaris-cube/photos/` |
 | `../../tools/polaris-cube/` | Search and drawing scripts from the working sessions (see its README) |
 
 ## Pieces (from Boaz's photo of one solved face)
@@ -140,15 +143,14 @@ A Skewb "centre swap combo" from a beginner guide: in the model its U↔F + D↔
 
 ## Credits
 
-- Boaz learned the method from this video: https://youtu.be/-k71Fdnp2j4. It explains the steps but gives no written algorithm. **When the solution is on the page, credit this video there** (Boaz asked for this).
+- Boaz learned the method from this video: https://youtu.be/-k71Fdnp2j4. It explains the steps but gives no written algorithm. Boaz asked for it to be credited. It is in the page's Credits section; keep it there as the page grows.
 
 ## Open items
 
-- Credit the video on the page once the steps are written (see Credits).
 
-- Put the star step on the page: Boaz's algorithm, a picture of the Right and Left corners, the credit.
-- Ask Boaz which way he twists the corners into the turning position, and whether he can do all 8 the same way.
-- Leaves: not started. The twist direction matters there.
+- Boaz to read the stars step on the page and try "Solving all six stars" by hand.
+- Leaves: not started. The twist direction matters there. Boaz twists each corner whichever way is easier, which is fine for the stars but will need a rule for the leaves.
+- Corners (Step 1): the page only says "as on a Skewb". Boaz finds it easy; write it if he wants.
 - Videos: the AliExpress video (46 s) showed only a scramble and part of a solve. Two YouTube videos Boaz found could not be read from the session (YouTube blocks it).
 - Fix or replace `img/face.svg`.
 - Write the steps on the page.

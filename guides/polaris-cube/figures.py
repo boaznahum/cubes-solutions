@@ -6,7 +6,11 @@ Each SVG carries its own light/dark colours, so it works as a plain <img>.
 The face drawing is a sketch from Boaz's photo of one solved face (img/photo.jpg):
 a 4-pointed star, 4 corner pieces and 8 triangles. The cut angles are
 approximate.
+
+corners.jpg is Boaz's photo of the turning position with the Left and Right
+corners marked. It needs Pillow; without it that one picture is skipped.
 """
+import math
 import os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -15,8 +19,10 @@ OUT = os.path.join(HERE, "img")
 STYLE = """<style>
 .ink{fill:#161614}.cut{stroke:#161614}.lab{stroke:#161614;fill:none}
 .star{fill:#f2c230}.corner{fill:#f6d75c}.tri{fill:#f9e48f}
+.side{fill:#ecebe6}.go{fill:#c2255c}.gol{stroke:#c2255c;fill:none}.dim{fill:#77766f}
 text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-@media (prefers-color-scheme: dark){.ink{fill:#f2f1ec}.cut{stroke:#f2f1ec}.lab{stroke:#f2f1ec}}
+@media (prefers-color-scheme: dark){.ink{fill:#f2f1ec}.cut{stroke:#f2f1ec}.lab{stroke:#f2f1ec}
+.side{fill:#3a3a36}.go{fill:#ff8fb1}.gol{stroke:#ff8fb1}.dim{fill:#a9a8a0}}
 </style>"""
 
 
@@ -89,7 +95,114 @@ def face():
           "and two small triangles beside each corner piece")
 
 
+def star_in(o, u, v, r=0.36, w=0.1):
+    """A 4-pointed star in the middle of the face with corner o and edge vectors u, v."""
+    pts = []
+    for k in range(8):
+        rad = r if k % 2 == 0 else w
+        a = math.radians(k * 45)
+        px, py = 0.5 + rad * math.cos(a), 0.5 + rad * math.sin(a)
+        pts.append((o[0] + px * u[0] + py * v[0], o[1] + px * u[1] + py * v[1]))
+    return pts
+
+
+def arrow(body, a, b, away, bend=0.55, sw=4):
+    """A curved arrow from a to b, bulging away from the point `away`."""
+    mx, my = (a[0] + b[0]) / 2, (a[1] + b[1]) / 2
+    cx, cy = mx + (mx - away[0]) * bend, my + (my - away[1]) * bend
+    tx, ty = b[0] - cx, b[1] - cy
+    n = math.hypot(tx, ty)
+    tx, ty = tx / n, ty / n
+    e = (b[0] - tx * 9, b[1] - ty * 9)                       # the line stops inside the arrow head
+    body.append(f'<path class="gol" d="M{a[0]:.1f},{a[1]:.1f} Q{cx:.1f},{cy:.1f} {e[0]:.1f},{e[1]:.1f}" '
+                f'stroke-width="{sw}" stroke-linecap="round"/>')
+    h = [(b[0], b[1]), (b[0] - tx * 15 - ty * 8, b[1] - ty * 15 + tx * 8), (b[0] - tx * 15 + ty * 8, b[1] - ty * 15 - tx * 8)]
+    body.append('<polygon class="go" points="' + " ".join(f"{x:.1f},{y:.1f}" for x, y in h) + '"/>')
+
+
+def cube_move(body, x0, y0, s, right, title):
+    """A cube seen from the front and a little from above and one side, with the 3 stars one turn moves."""
+    d = (0.5 * s, -0.42 * s) if right else (-0.5 * s, -0.42 * s)
+    fo = (x0, y0)                                            # front face: top-left corner
+    side_x = x0 + s if right else x0                         # the edge shared with the side face
+    faces = {"front": (fo, (s, 0), (0, s)),
+             "top": ((x0 + d[0], y0 + d[1]), (s, 0), (-d[0], -d[1])),
+             "side": ((side_x, y0), d, (0, s))}
+    mid = {}
+    for name, (o, u, v) in faces.items():
+        quad = [o, (o[0] + u[0], o[1] + u[1]), (o[0] + u[0] + v[0], o[1] + u[1] + v[1]), (o[0] + v[0], o[1] + v[1])]
+        body.append(poly("side", quad, 2.5))
+        body.append(poly("star", star_in(o, u, v), 2))
+        mid[name] = (o[0] + (u[0] + v[0]) / 2, o[1] + (u[1] + v[1]) / 2)
+    c = (side_x, y0)                                         # the corner the turn goes around
+    body.append(f'<circle class="go" cx="{c[0]}" cy="{c[1]}" r="9"/>')
+    pull = lambda p, k=0.5: (c[0] + (p[0] - c[0]) * k, c[1] + (p[1] - c[1]) * k)
+    t, f, sd = pull(mid["top"], 0.62), pull(mid["front"], 0.62), pull(mid["side"], 0.62)
+    arrow(body, t, f, c, 0.25)                               # top -> front
+    arrow(body, f, sd, c, 0.25)                              # front -> side
+    arrow(body, sd, t, c, 0.25)                              # side -> top
+    mx = x0 + s / 2 + d[0] / 2                                # the middle of the whole drawing of this cube
+    body.append(f'<text class="ink" x="{mx}" y="{y0 + s + 34}" font-size="23" font-weight="600" text-anchor="middle">{title}</text>')
+    body.append(f'<text class="dim" x="{mx}" y="{y0 + s + 60}" font-size="17" text-anchor="middle">top → front → {"right" if right else "left"} → top</text>')
+    body.append(f'<circle class="go" cx="{mx - 70}" cy="{y0 + s + 80}" r="7"/>')
+    body.append(f'<text class="go" x="{mx - 56}" y="{y0 + s + 86}" font-size="17" font-weight="600">the {"Right" if right else "Left"} corner</text>')
+
+
+def moves():
+    body = []
+    cube_move(body, 85, 75, 140, False, "Left down")
+    cube_move(body, 280, 75, 140, True, "Right down")
+    write("moves.svg", 505, 320, "\n".join(body),
+          "Two cubes. Left down: around the top-left corner the top star goes to the front, the front star to the "
+          "left side, the left star to the top. Right down: the same around the top-right corner, with the right side")
+
+
+def cycle():
+    """The cube seen from its left side: what one run of the star algorithm does."""
+    x0, y0, s = 130, 100, 170
+    body = [poly("side", [(x0, y0), (x0 + s, y0), (x0 + s, y0 + s), (x0, y0 + s)], 2.5)]
+    spots = {"top": (x0 + s / 2, y0 - 34), "front": (x0 + s + 34, y0 + s / 2), "back": (x0 - 34, y0 + s / 2)}
+    for name, (cx, cy) in spots.items():
+        body.append(poly("star", star_in((cx - 30, cy - 30), (60, 0), (0, 60), 0.5, 0.14), 2))
+    lab = {"top": (x0 + s / 2, y0 - 74, "middle"), "front": (x0 + s + 74, y0 + s / 2 + 6, "start"), "back": (x0 - 74, y0 + s / 2 + 6, "end")}
+    for name, (tx, ty, anchor) in lab.items():
+        body.append(f'<text class="ink" x="{tx}" y="{ty}" font-size="18" font-weight="600" text-anchor="{anchor}">{name}</text>')
+    body.append(f'<text class="dim" x="{x0 + s / 2}" y="{y0 + s + 26}" font-size="15" text-anchor="middle">bottom: stays</text>')
+    centre = (x0 + s / 2, y0 + s / 2)
+    arrow(body, (x0 - 34, y0 + s / 2 - 40), (x0 + s / 2 - 40, y0 - 34), centre, 0.35)          # back -> top
+    arrow(body, (x0 + s / 2 + 40, y0 - 34), (x0 + s + 34, y0 + s / 2 - 40), centre, 0.35)      # top -> front
+    arrow(body, (x0 + s - 12, y0 + s / 2 + 34), (x0 + 12, y0 + s / 2 + 34), (x0 + s / 2, y0 + s / 2 + 34), 0)  # front -> back
+    body.append(f'<text class="dim" x="{x0 + s / 2}" y="{y0 + s / 2 + 62}" font-size="15" text-anchor="middle">front → back</text>')
+    write("cycle.svg", 430, 310, "\n".join(body),
+          "The cube seen from its left side. The back star goes to the top, the top star to the front, "
+          "the front star to the back. The bottom star stays")
+
+
+def corners_photo():
+    """Boaz's photo of the turning position, with the two corners the star algorithm uses."""
+    try:
+        from PIL import Image, ImageDraw, ImageFont
+    except ImportError:
+        print("skipped corners.jpg (needs Pillow)")
+        return
+    src = os.path.join(HERE, "..", "..", "tools", "polaris-cube", "photos", "run2-turning-position-right-and-left-corners.jpg")
+    im = Image.open(src).convert("RGB")
+    d = ImageDraw.Draw(im)
+    try:
+        font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 34)
+    except OSError:
+        font = ImageFont.load_default()
+    for (x, y), name in (((128, 352), "Left"), ((352, 372), "Right")):
+        d.ellipse((x - 62, y - 62, x + 62, y + 62), outline=(194, 37, 92), width=7)
+        d.text((x, y), name, font=font, fill=(255, 255, 255), anchor="mm", stroke_width=4, stroke_fill=(0, 0, 0))
+    im.crop((0, 200, 600, 800)).save(os.path.join(OUT, "corners.jpg"), quality=88)
+    print("wrote corners.jpg")
+
+
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     icon()
     face()
+    moves()
+    cycle()
+    corners_photo()

@@ -2,8 +2,10 @@
 <style>
 .ink{fill:#161614}.cut{stroke:#161614}.lab{stroke:#161614;fill:none}
 .star{fill:#f2c230}.corner{fill:#f6d75c}.tri{fill:#f9e48f}
+.side{fill:#ecebe6}.go{fill:#c2255c}.gol{stroke:#c2255c;fill:none}.dim{fill:#77766f}
 text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-@media (prefers-color-scheme: dark){.ink{fill:#f2f1ec}.cut{stroke:#f2f1ec}.lab{stroke:#f2f1ec}}
+@media (prefers-color-scheme: dark){.ink{fill:#f2f1ec}.cut{stroke:#f2f1ec}.lab{stroke:#f2f1ec}
+.side{fill:#3a3a36}.go{fill:#ff8fb1}.gol{stroke:#ff8fb1}.dim{fill:#a9a8a0}}
 </style>
 <polygon class="star cut" points="204.0,40.0 219.0,151.0 330.0,214.0 219.0,229.0 156.0,340.0 141.0,229.0 30.0,166.0 141.0,151.0" stroke-width="2.5" stroke-linejoin="round"/>
 <polygon class="corner cut" points="258.0,40.0 330.0,40.0 330.0,148.0 219.0,151.0" stroke-width="2.5" stroke-linejoin="round"/>

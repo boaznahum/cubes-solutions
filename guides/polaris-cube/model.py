@@ -158,7 +158,97 @@ CHECKS = {
     # Boaz's star 3-cycle, confirmed on his puzzle (stars, corners and leaves):
     # Right down, Left down, Right up, Left up; turn the whole cube half way round; the same 4.
     "URF' ULF URF ULF' ULB' URB ULB URB'": {"B": "U", "U": "F", "F": "B"},
+    # The same again with the whole cube turned half way round: every star is back.
+    "URF' ULF URF ULF' ULB' URB ULB URB' ULB' URB ULB URB' URF' ULF URF ULF'": {},
 }
+
+# The page's four moves and where each sends the stars.
+MOVES = {
+    "URF'": ("Right down", {"U": "F", "F": "R", "R": "U"}),
+    "URF": ("Right up", {"F": "U", "U": "R", "R": "F"}),
+    "ULF": ("Left down", {"U": "F", "F": "L", "L": "U"}),
+    "ULF'": ("Left up", {"F": "U", "U": "L", "L": "F"}),
+}
+
+
+def star_moves(s):
+    """{star's face before: its face after}, for the stars that moved."""
+    return {a: FACE[where(s, f"star {a}")[0]] for a in AXIS if where(s, f"star {a}")[0] != AXIS[a]}
+
+
+STAR_ALG = "URF' ULF URF ULF' ULB' URB ULB URB'"      # held with the face `top` on top and `back` at the back
+
+
+def in_hold(seq, top, back):
+    """The sequence as done with face `top` on top and face `back` at the back (face letters)."""
+    y, z = AXIS[top], tuple(-v for v in AXIS[back])          # up and front
+    x = cross(y, z)                                           # right
+    out = []
+    for m in seq.split():
+        c = corner(m.rstrip("'"))
+        v = add(*(tuple(k * a for a in axis) for k, axis in zip(c, (x, y, z))))
+        out.append(cname(v) + ("'" if m.endswith("'") else ""))
+    return " ".join(out)
+
+
+OPP = {"U": "D", "D": "U", "F": "B", "B": "F", "L": "R", "R": "L"}
+
+
+def cyc(st, top, back):
+    """What one run does to the stars: back -> top, top -> front, front -> back. st = {face: star on it}."""
+    t = dict(st)
+    t[top], t[OPP[back]], t[back] = st[back], st[top], st[OPP[back]]
+    return t
+
+
+def check_star_method():
+    """The page's way of solving the stars, tried on every arrangement the stars can be in."""
+    # 1. cyc() is what the model does, in all 24 holds, and no corner moves.
+    home = {f: f for f in AXIS}
+    for top in AXIS:
+        for back in AXIS:
+            if back in (top, OPP[top]):
+                continue
+            s = run(in_hold(STAR_ALG, top, back))
+            assert kinds(moved(s))[0] == 0
+            assert {f: s[(AXIS[f], AXIS[f])].split()[1] for f in AXIS} == cyc(home, top, back)
+    # 2. Every arrangement reachable with corners solved (found by running the algorithm in every hold).
+    key = lambda st: tuple(st[f] for f in "UDFBLR")
+    seen, todo = {key(home): home}, [home]
+    while todo:
+        st = todo.pop()
+        for top in AXIS:
+            for back in AXIS:
+                if back not in (top, OPP[top]):
+                    n = cyc(st, top, back)
+                    if key(n) not in seen:
+                        seen[key(n)] = n
+                        todo.append(n)
+    assert len(seen) == 360
+    # 3. The method, for every arrangement and every choice the reader can make.
+    worst = 0
+    for st0 in seen.values():
+        for a in AXIS:                                   # first face; its opposite is second
+            ring = [f for f in AXIS if f not in (a, OPP[a])]
+            for b in ring:                               # third face
+                for spare in ring:                       # the face held on top when a star sits opposite its home
+                    st, runs = dict(st0), 0
+                    for face, tops in ((a, ring), (OPP[a], None), (b, [f for f in ring if f not in (b, OPP[b])]), (OPP[b], None)):
+                        at = next(f for f in AXIS if st[f] == face)
+                        if at == face:
+                            continue
+                        if at == OPP[face]:              # star opposite its home: home in front, star at the back, twice
+                            top = spare if spare in tops else tops[0]
+                            st = cyc(cyc(st, top, at), top, at)
+                            runs += 2
+                        else:                            # star on a side: home on top, star at the back, once
+                            st = cyc(st, face, at)
+                            runs += 1
+                        if face == OPP[a]:
+                            assert st[a] == a            # the first face was not disturbed
+                    assert st == home, (st0, a, b)
+                    worst = max(worst, runs)
+    return worst
 
 
 def main():
@@ -192,10 +282,16 @@ def main():
     print("ok  URF turns clockwise (the U sticker of URF goes to R)")
     for seq, want in CHECKS.items():
         s = run(seq)
-        got = {a: FACE[where(s, f"star {a}")[0]] for a in AXIS if where(s, f"star {a}")[0] != AXIS[a]}
+        got = star_moves(s)
         assert got == want, f"{seq}: stars {got}, want {want}"
         assert kinds(moved(s))[0] == 0, f"{seq}: a corner moved"
         print(f"ok  {seq}: stars {want}, corners unchanged")
+    for m, (name, want) in MOVES.items():
+        assert star_moves(run(m)) == want, name
+    print("ok  Right down, Right up, Left down, Left up move the stars as the page says")
+    assert STAR_ALG in CHECKS
+    worst = check_star_method()
+    print(f"ok  stars method: solves all 360 star arrangements, at most {worst} runs of the algorithm")
 
 
 if __name__ == "__main__":

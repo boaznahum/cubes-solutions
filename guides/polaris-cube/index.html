@@ -11,12 +11,15 @@
 <main>
   <div class="crumb"><a href="../">← All puzzles</a></div>
   <h1>Polaris Cube: How to Solve It</h1>
-  <p class="lead">This page is being written. So far it describes the puzzle. The solution steps come once every move has been checked on a computer model (<a href="model.py">model.py</a>).</p>
+  <p class="lead">Solve it in three steps: corners, stars, leaves. This page is being written: so far it has the <a href="#stars">stars step</a>. Every sequence here was checked on a computer model (<a href="model.py">model.py</a>) and on the real puzzle.</p>
 
   <ol class="toc">
     <li><a href="#puzzle">The puzzle</a></li>
     <li><a href="#check">Check your puzzle</a></li>
-    <li><a href="#known">What we know so far</a></li>
+    <li><a href="#turns">How it turns</a></li>
+    <li><a href="#plan">The plan</a></li>
+    <li><a href="#stars">Step 2: the stars</a></li>
+    <li><a href="#credits">Credits</a></li>
   </ol>
 
   <h2 id="puzzle">1. The puzzle</h2>
@@ -39,15 +42,102 @@
     <figcaption>The pieces on one face. The two triangles at each corner are not mirror images, so the cuts look like a pinwheel.</figcaption>
   </figure>
 
-  <h2 id="known">3. What we know so far</h2>
-  <p>Found on the real puzzle:</p>
+  <h2 id="turns">3. How it turns</h2>
   <ul>
-    <li><strong>Pieces:</strong> 8 corners, 6 stars and 24 leaves. Each corner has 3 leaves around it.</li>
-    <li><strong>Turning position:</strong> the solved cube doesn't turn. Twist every corner half a click first. Twist them back half a click at the end.</li>
-    <li><strong>Turn:</strong> goes around a corner, one click = a third of a circle, 3 clicks = back. It moves 4 corners and 3 stars, and each star takes the 4 leaves in its gaps with it.</li>
-    <li><strong>Twist:</strong> in the turning position a corner also turns on its own, with its 3 leaves. 3 clicks = back.</li>
+    <li><strong>Pieces:</strong> 8 corners, 6 stars and 24 leaves (the small triangles). Each corner has 3 leaves around it.</li>
+    <li><strong>Turning position:</strong> the solved cube doesn't turn. Twist every corner half a click first. Now the puzzle can turn. At the end, twist every corner back half a click.</li>
+    <li><strong>Turn:</strong> goes around a corner. One click is a third of a circle, and 3 clicks bring it back. A turn moves 4 corners and 3 stars. Each star takes the 4 leaves in its gaps with it.</li>
+    <li><strong>Twist:</strong> in the turning position a corner also turns on its own, with its 3 leaves. 3 clicks bring it back.</li>
   </ul>
-  <p class="note">The computer model (<a href="model.py">model.py</a>) now has all of this. The solution steps come next.</p>
+  <p class="note">A corner can go into the turning position by a half twist either way. For the stars step it makes no difference. It does change where the leaves end up.</p>
+
+  <h2 id="plan">4. The plan</h2>
+  <ol>
+    <li>Twist all 8 corners half a click, so the puzzle can turn.</li>
+    <li><strong>Step 1, the corners.</strong> Put the 8 corners in place, as on a Skewb. Not written here yet.</li>
+    <li><strong>Step 2, the stars.</strong> Put the 6 stars on their faces. See below.</li>
+    <li><strong>Step 3, the leaves.</strong> Not written here yet.</li>
+    <li>Twist the corners back half a click. The puzzle is a cube again.</li>
+  </ol>
+
+  <h2 id="stars">5. Step 2: the stars</h2>
+  <p>Start here when all 8 corners are in place. The stars can be anywhere. Ignore the leaves in this step: the algorithm moves them, and Step 3 puts them right.</p>
+  <p>A star's face is the one whose 4 corners show its colour.</p>
+
+  <h3>The two corners and the four moves</h3>
+  <p>Hold the puzzle with one star facing you. The step uses only the two top corners of that star: <strong>Left</strong> and <strong>Right</strong>.</p>
+  <figure>
+    <img src="img/corners.jpg" alt="The puzzle in the turning position with a yellow star facing the camera. The corner pieces at the star's top left and top right are ringed and named Left and Right">
+    <figcaption>The Left and Right corners. They sit between the arms of the front star.</figcaption>
+  </figure>
+  <p>To turn around a corner, hold the far half of the puzzle still and turn the half with that corner one click.</p>
+  <table>
+    <tr><th>Move</th><th>How</th><th>The stars</th></tr>
+    <tr><td><strong>Right down</strong></td><td>Right corner, anticlockwise</td><td>top → front, front → right side, right side → top</td></tr>
+    <tr><td><strong>Right up</strong></td><td>Right corner, clockwise</td><td>the reverse: front → top</td></tr>
+    <tr><td><strong>Left down</strong></td><td>Left corner, clockwise</td><td>top → front, front → left side, left side → top</td></tr>
+    <tr><td><strong>Left up</strong></td><td>Left corner, anticlockwise</td><td>the reverse: front → top</td></tr>
+  </table>
+  <p>Clockwise is as you see it when you look straight at that corner. Easier to remember: a <strong>down</strong> move brings the top star down to the front, and an <strong>up</strong> move sends the front star up to the top.</p>
+  <figure>
+    <img src="img/moves.svg" alt="Two drawings of a cube. Left down: around the top-left corner the top star goes to the front, the front star to the left side and the left star to the top. Right down: the same around the top-right corner with the right side">
+    <figcaption>The two down moves. Each moves the 3 stars around its corner.</figcaption>
+  </figure>
+
+  <h3>The algorithm</h3>
+  <ol>
+    <li><strong>Right down, Left down, Right up, Left up.</strong></li>
+    <li>Turn the whole puzzle half way round, keeping the top on top. The back is now the front.</li>
+    <li>The same four again: <strong>Right down, Left down, Right up, Left up.</strong></li>
+  </ol>
+  <p>It moves 3 stars: <strong>back → top, top → front, front → back</strong> (named as you held it at the start). The left, right and bottom stars stay. All 8 corners end where they were.</p>
+  <figure>
+    <img src="img/cycle.svg" alt="The cube seen from its left side. The back star goes to the top, the top star to the front, the front star to the back. The bottom star stays">
+    <figcaption>One run of the algorithm, seen from the puzzle's left side.</figcaption>
+  </figure>
+
+  <h3>See it on a solved cube</h3>
+  <p>A real solve starts from a scrambled puzzle. But the algorithm is easiest to understand on a solved one, so try it there once:</p>
+  <ol>
+    <li>Hold the solved cube with the orange face on top and the yellow face in front.</li>
+    <li>Twist all 8 corners half a click.</li>
+    <li>Do the algorithm.</li>
+    <li>Twist the corners back.</li>
+  </ol>
+  <figure>
+    <img src="img/demo-before.jpg" alt="The solved cube: a white face, a red face and a green face, each with its own star">
+    <figcaption>Before: solved.</figcaption>
+  </figure>
+  <figure>
+    <img src="img/demo-after-1.jpg" alt="After the algorithm: the orange star sits on the yellow face. The blue face still has its blue star">
+    <figcaption>After: the orange star is on the yellow face. The blue star stayed.</figcaption>
+  </figure>
+  <figure>
+    <img src="img/demo-after-2.jpg" alt="After the algorithm: the white star sits on the orange face and the yellow star on the white face">
+    <figcaption>After: the white star is on the orange face, and the yellow star is on the white face.</figcaption>
+  </figure>
+  <p>Three stars moved round, and every corner is still in place. Some triangles changed colour too. Those are the leaves that travelled with the stars.</p>
+  <p>To put the stars back: hold the orange face on top and the white face in front, and do the four steps again.</p>
+
+  <h3>Solving all six stars</h3>
+  <p><strong>The rule</strong> for bringing one star home:</p>
+  <ul>
+    <li><strong>The star is on a side face:</strong> hold its home face on top. Turn the whole puzzle until the star is at the back. Do the algorithm once.</li>
+    <li><strong>The star is opposite its home face:</strong> hold its home face in front, so the star is at the back. Do the algorithm twice (back → top, then top → front).</li>
+  </ul>
+  <p><strong>The order:</strong></p>
+  <ol>
+    <li>Pick any face. Bring its star home with the rule.</li>
+    <li>Do the opposite face next. Its star is always on a side face, so it takes one run. The first star is at the bottom and stays.</li>
+    <li>Now hold those two finished faces on the <strong>left and right</strong>, and keep them there to the end. The algorithm never moves the left and right stars. You can still roll the puzzle forward or back, and turn it half way round.</li>
+    <li>Bring the star of the top face home with the rule. If that star is already home, roll to another face.</li>
+    <li>Roll the puzzle so the face you just finished is at the bottom. If the top star is wrong, turn the puzzle half way round if needed so that its star is at the back, and do the algorithm once.</li>
+  </ol>
+  <p>All six stars are now home. The computer model tried this on all 360 ways the stars can be arranged: it always works, in at most 6 runs.</p>
+  <p class="note">You can never have just two stars swapped while the corners are in place. If it looks like that, a corner is wrong.</p>
+
+  <h2 id="credits">6. Credits</h2>
+  <p>The method comes from <a href="https://youtu.be/-k71Fdnp2j4">this video</a>.</p>
 </main>
 </body>
 </html>

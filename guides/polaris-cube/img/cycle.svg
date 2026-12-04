@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 310" role="img" aria-label="The cube seen from its left side. The back star goes to the top, the top star to the front, the front star to the back. The bottom star stays">
+<style>
+.ink{fill:#161614}.cut{stroke:#161614}.lab{stroke:#161614;fill:none}
+.star{fill:#f2c230}.corner{fill:#f6d75c}.tri{fill:#f9e48f}
+.side{fill:#ecebe6}.go{fill:#c2255c}.gol{stroke:#c2255c;fill:none}.dim{fill:#77766f}
+text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+@media (prefers-color-scheme: dark){.ink{fill:#f2f1ec}.cut{stroke:#f2f1ec}.lab{stroke:#f2f1ec}
+.side{fill:#3a3a36}.go{fill:#ff8fb1}.gol{stroke:#ff8fb1}.dim{fill:#a9a8a0}}
+</style>
+<polygon class="side cut" points="130.0,100.0 300.0,100.0 300.0,270.0 130.0,270.0" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon class="star cut" points="245.0,66.0 220.9,71.9 215.0,96.0 209.1,71.9 185.0,66.0 209.1,60.1 215.0,36.0 220.9,60.1" stroke-width="2" stroke-linejoin="round"/>
+<polygon class="star cut" points="364.0,185.0 339.9,190.9 334.0,215.0 328.1,190.9 304.0,185.0 328.1,179.1 334.0,155.0 339.9,179.1" stroke-width="2" stroke-linejoin="round"/>
+<polygon class="star cut" points="126.0,185.0 101.9,190.9 96.0,215.0 90.1,190.9 66.0,185.0 90.1,179.1 96.0,155.0 101.9,179.1" stroke-width="2" stroke-linejoin="round"/>
+<text class="ink" x="215.0" y="26" font-size="18" font-weight="600" text-anchor="middle">top</text>
+<text class="ink" x="374" y="191.0" font-size="18" font-weight="600" text-anchor="start">front</text>
+<text class="ink" x="56" y="191.0" font-size="18" font-weight="600" text-anchor="end">back</text>
+<text class="dim" x="215.0" y="296" font-size="15" text-anchor="middle">bottom: stays</text>
+<path class="gol" d="M96.0,145.0 Q107.7,77.7 166.1,67.5" stroke-width="4" stroke-linecap="round"/>
+<polygon class="go" points="175.0,66.0 161.6,76.4 158.9,60.7"/>
+<path class="gol" d="M255.0,66.0 Q322.3,77.7 332.5,136.1" stroke-width="4" stroke-linecap="round"/>
+<polygon class="go" points="334.0,145.0 323.6,131.6 339.3,128.9"/>
+<path class="gol" d="M288.0,219.0 Q215.0,219.0 151.0,219.0" stroke-width="4" stroke-linecap="round"/>
+<polygon class="go" points="142.0,219.0 157.0,211.0 157.0,227.0"/>
+<text class="dim" x="215.0" y="247.0" font-size="15" text-anchor="middle">front → back</text>
+</svg>
