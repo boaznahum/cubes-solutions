@@ -24,6 +24,17 @@ Boaz's solving order: corners (he can do them), then **stars** (the current work
 6. The way to solve all six stars (page, "Solving all six stars") is mine, built on his algorithm. `model.py` tries it on all 360 star arrangements: it always works, in at most 6 runs. Boaz has not tried it by hand yet.
 7. **Next steps:** Boaz reads the stars step and says what to change. Then the leaves (Step 3), and the corners (Step 1) if he wants it written.
 
+### Leaves (Step 3): started 2026-12-04, nothing confirmed yet
+
+Boaz said to go on to the leaves; he will review the stars step at the end. From the model only, not tried on the puzzle:
+
+- **A 4-move leaf 3-cycle:** a turn, a twist of one corner on the half that did not turn, the turn back, the twist back. Example: `URF' dlf URF dlf'` = Right down, twist the bottom-left corner of the front star one click clockwise (alone, with its 3 leaves), Right up, twist it back. In the model exactly 3 leaves change places; corners and stars stay.
+- The twisted corner must be on the far half and touch one of the 3 stars that turn (for the Right corner: bottom-left of the front star, `DLF`; also `ULB`, `DRB`).
+- The 24 leaves are in two separate sets of 12. A leaf never leaves its set.
+- Leaf arrangements are always even, so 3-cycles are enough.
+- Asked Boaz: does he have a leaves method from the video? If yes, do it like the stars (photos of start and result, then his moves). If not, try the 4 moves above on a solved cube and send photos.
+- For any leaves test the half-twist direction matters. Ask him to twist all 8 corners the same way, or work it out from the photos as `tools/polaris-cube/leaves_check.py` does.
+
 ### Boaz's move names
 
 Hold a star facing you, in the turning position. Only two corners are used:
