@@ -137,7 +137,7 @@ def camera(front="F", top="U", yaw=0.0, pitch=0.0, roll=0.0, at=None):
 
 
 def draw(state=START, out=None, front="F", top="U", yaw=None, pitch=None, roll=0.0,
-         at=None, cube=False, size=640, marks=(), axes=(), turning=None, labels=False, zoom=None, lift="", key=None, along=None,
+         at=None, cube=False, size=640, marks=(), axes=(), turning=None, labels=False, zoom=None, lift="", key=None, along=None, fade=None,
          bg=(251, 250, 247), dist=9.0):
     """Draw `state`; returns the PIL image and saves it to `out` if given.
 
@@ -164,6 +164,8 @@ def draw(state=START, out=None, front="F", top="U", yaw=None, pitch=None, roll=0
     along: a rotation corner; the eye is moved the shortest way into that
     corner's cut, so the cut is seen edge-on, as one straight line (the view
     Boaz found the most accurate, 2026-12-05).
+    fade: a rotation corner; the pieces that do NOT turn with it are drawn
+    pale, so the half that turns stands out.
     zoom: the puzzle's size in the picture (0.27 fills it; labels stay the
     same between two pictures only at the same view and zoom).
     """
@@ -215,6 +217,8 @@ def draw(state=START, out=None, front="F", top="U", yaw=None, pitch=None, roll=0
             where.setdefault(place[:3] if place[0] == "leaf" else place[:2], []).append((centre, pid))
         shade = 0.86 + 0.14 * max(0.0, float(np.dot(nrm, light))) if sticker else 0.8
         rgb = np.array(colour) * shade
+        if fade and sticker and np.dot(home, corner(fade)) < 0:
+            rgb = rgb * 0.22 + 255 * 0.78                    # stays: pale
         scr = [project(q) for q in pts]
         for i in range(1, len(scr) - 1):                     # fan of triangles
             (x0, y0, z0), (x1, y1, z1), (x2, y2, z2) = scr[0], scr[i], scr[i + 1]
