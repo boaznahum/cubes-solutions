@@ -136,7 +136,7 @@ def camera(front="F", top="U", yaw=0.0, pitch=0.0, roll=0.0, at=None):
 
 
 def draw(state=START, out=None, front="F", top="U", yaw=None, pitch=None, roll=0.0,
-         at=None, cube=False, size=640, marks=(), axes=(), turning=None, labels=False,
+         at=None, cube=False, size=640, marks=(), axes=(), turning=None, labels=False, zoom=None,
          bg=(251, 250, 247), dist=9.0):
     """Draw `state`; returns the PIL image and saves it to `out` if given.
 
@@ -144,6 +144,7 @@ def draw(state=START, out=None, front="F", top="U", yaw=None, pitch=None, roll=0
     ('corner', 'URF') or ('leaf', 'URF', 'F') (the leaf in star F's gap at URF).
     axes: rotation corners to show, each (corner, spin, label): an arrow out of
     the corner, at right angles to the cut the half turns on, and a round arrow
+    (a 4th item sets the colour of that corner's lines)
     for the direction: spin "cw" (as "URF"), "ccw" (as "URF'") or None. With a
     spin the cut is drawn too: the border you can see between the pieces of
     the half that turns and the pieces that stay. In the cube shape nothing
@@ -154,12 +155,15 @@ def draw(state=START, out=None, front="F", top="U", yaw=None, pitch=None, roll=0
     point of those surfaces, so the picture can be discussed ("the cut goes
     from C to F, between 7 and 8"). The key is left in draw.key:
     {number: place, letter: (x, y, z)}.
+    zoom: the puzzle's size in the picture (0.27 fills it; labels stay the
+    same between two pictures only at the same view and zoom).
     """
     yaw = (0.0 if at else -28.0) if yaw is None else yaw
     pitch = (0.0 if at else 24.0) if pitch is None else pitch
     R = camera(front, top, yaw, pitch, roll, at)
+    axes = [tuple(a) + ((194, 37, 92),) * (4 - len(a)) for a in axes]   # 4th: the line's colour
     S = size * 2                                             # draw at double size
-    scale = S * (0.155 if axes else 0.27) * dist                # leave room for the arrows
+    scale = S * (zoom or (0.155 if axes else 0.27)) * dist   # with axes: leave room for the arrows
     col = np.zeros((S, S, 3)) + np.array(bg, dtype=float)
     depth = np.full((S, S), -1e9)
     ident = np.zeros((S, S), dtype=int)
@@ -230,7 +234,7 @@ def draw(state=START, out=None, front="F", top="U", yaw=None, pitch=None, roll=0
                     big |= np.roll(np.roll(mask, dy, 0), dx, 1)
         return big
 
-    for name, spin, _ in axes:                               # the cut between the two halves
+    for name, spin, _, ink in axes:                          # the cut between the two halves
         if not spin or cube:
             continue                                         # in the cube shape nothing turns
         side_of = np.zeros(max(homes) + 1, dtype=int)
@@ -247,7 +251,7 @@ def draw(state=START, out=None, front="F", top="U", yaw=None, pitch=None, roll=0
         cut[:, 1:] |= side[:, 1:] * side[:, :-1] < 0
         cut[1:, :] |= side[1:, :] * side[:-1, :] < 0
         col[grow(cut, 7)] = (255, 255, 255)
-        col[grow(cut, 4)] = (194, 37, 92)
+        col[grow(cut, 4)] = ink
     im = Image.fromarray(col.clip(0, 255).astype("uint8")).resize((size, size), Image.LANCZOS)
 
     if marks:
@@ -293,7 +297,7 @@ def draw(state=START, out=None, front="F", top="U", yaw=None, pitch=None, roll=0
                    (x - ux * 0.3 + uy * 0.75, y - uy * 0.3 - ux * 0.75)]
             d.polygon(tri, fill=pink, outline=white)
 
-        for name, spin, label in axes:
+        for name, spin, label, pink in axes:
             p = _v(*corner(name))
             k = p / math.sqrt(3)
             stroke([p * 0.98, p * 1.62], 12)
