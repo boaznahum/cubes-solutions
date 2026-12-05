@@ -136,7 +136,8 @@ def camera(front="F", top="U", yaw=0.0, pitch=0.0, roll=0.0, at=None):
 
 
 def draw(state=START, out=None, front="F", top="U", yaw=None, pitch=None, roll=0.0,
-         at=None, cube=False, size=640, marks=(), axes=(), bg=(251, 250, 247), dist=9.0):
+         at=None, cube=False, size=640, marks=(), axes=(), turning=None, labels=False,
+         bg=(251, 250, 247), dist=9.0):
     """Draw `state`; returns the PIL image and saves it to `out` if given.
 
     marks: places to ring, each (place, label). A place is ('star', 'F'),
@@ -147,6 +148,12 @@ def draw(state=START, out=None, front="F", top="U", yaw=None, pitch=None, roll=0
     spin the cut is drawn too: the border you can see between the pieces of
     the half that turns and the pieces that stay. In the cube shape nothing
     turns, so there only the arrow is drawn.
+    turning: (corner, degrees): draw that half part of the way through a turn,
+    clockwise seen from outside the corner (120 = one click).
+    labels: number every coloured surface you can see and letter every corner
+    point of those surfaces, so the picture can be discussed ("the cut goes
+    from C to F, between 7 and 8"). The key is left in draw.key:
+    {number: place, letter: (x, y, z)}.
     """
     yaw = (0.0 if at else -28.0) if yaw is None else yaw
     pitch = (0.0 if at else 24.0) if pitch is None else pitch
@@ -160,6 +167,7 @@ def draw(state=START, out=None, front="F", top="U", yaw=None, pitch=None, roll=0
     light = _v(0.35, 0.75, 0.56)
     light /= np.linalg.norm(light)
     where = {}
+    shown = {}                                               # pid -> (place, corner points)
 
     def project(q):
         c = R @ q
@@ -169,6 +177,8 @@ def draw(state=START, out=None, front="F", top="U", yaw=None, pitch=None, roll=0
     homes = {}
     for pts, colour, pid, sticker, place, home in polygons(state, cube):
         homes[pid] = home
+        if turning and home is not None and np.dot(home, corner(turning[0])) > 0:
+            pts = pts @ _spin(corner(turning[0]), -turning[1]).T
         nrm = np.cross(pts[1] - pts[0], pts[2] - pts[0])
         centre = pts.mean(axis=0)
         if np.dot(nrm, centre) < 0:
@@ -178,6 +188,7 @@ def draw(state=START, out=None, front="F", top="U", yaw=None, pitch=None, roll=0
         if sticker and np.dot(nrm, eye_dir) <= 0:
             continue                                         # faces away
         if place:
+            shown.setdefault(pid, (place, []))[1].extend(pts if place[0] != "star" else pts[1:])
             where.setdefault(place[:3] if place[0] == "leaf" else place[:2], []).append((centre, pid))
         shade = 0.86 + 0.14 * max(0.0, float(np.dot(nrm, light))) if sticker else 0.8
         rgb = np.array(colour) * shade
@@ -303,6 +314,42 @@ def draw(state=START, out=None, front="F", top="U", yaw=None, pitch=None, roll=0
                 d.text((x, y), label, font=font, anchor="mm", fill=(22, 22, 20),
                        stroke_width=6, stroke_fill=white)
         im = big.resize((size, size), Image.LANCZOS)
+    if labels:
+        d = ImageDraw.Draw(im)
+        font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", max(size // 42, 11))
+        small = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", max(size // 50, 10))
+        faces, points = [], []
+        for pid, (place, pts) in shown.items():
+            c = _v(*place[1]) * 1.0 if place[0] == "star" else np.mean(pts, axis=0)
+            x, y, _ = project(c)
+            if not (0 <= x < S and 0 <= y < S) or ident[int(y), int(x)] != pid:
+                continue                                     # its middle is hidden
+            faces.append((y, x, pid, place))
+            for q in pts:
+                px, py, _ = project(q)
+                win = ident[max(int(py) - 7, 0):int(py) + 8, max(int(px) - 7, 0):int(px) + 8]
+                if (win == pid).sum() < 6:
+                    continue                                 # this corner point is hidden
+                if all(np.linalg.norm(q - o[2]) > 0.03 and math.hypot(px - o[1], py - o[0]) > 16
+                       for o in points):
+                    points.append((py, px, q))
+        key = {}
+        faces.sort(key=lambda f: (round(f[0] / (S / 14)), f[1]))
+        for i, (y, x, pid, place) in enumerate(faces, 1):
+            key[str(i)] = place
+            d.text((x / 2, y / 2), str(i), font=font, anchor="mm", fill=(22, 22, 20),
+                   stroke_width=3, stroke_fill=(255, 255, 255))
+        points.sort(key=lambda f: (round(f[0] / (S / 14)), f[1]))
+        names = [a + b for a in [""] + list("ABCDEFGH") for b in "ABCDEFGHJKLMNPQRSTUVWXYZ"]
+        for name, (y, x, q) in zip(names, points):
+            key[name] = tuple(round(float(t), 3) for t in q)
+            x, y = x / 2, y / 2
+            d.ellipse([x - 4, y - 4, x + 4, y + 4], fill=(194, 37, 92), outline=(255, 255, 255))
+            ox, oy = x - size / 2, y - size / 2
+            n = math.hypot(ox, oy) or 1.0
+            d.text((x + ox / n * size / 45, y + oy / n * size / 45), name, font=small, anchor="mm",
+                   fill=(194, 37, 92), stroke_width=3, stroke_fill=(255, 255, 255))
+        draw.key = key
     if out:
         im.save(out)
     return im
