@@ -137,7 +137,7 @@ def camera(front="F", top="U", yaw=0.0, pitch=0.0, roll=0.0, at=None):
 
 
 def draw(state=START, out=None, front="F", top="U", yaw=None, pitch=None, roll=0.0,
-         at=None, cube=False, size=640, marks=(), axes=(), turning=None, labels=False, zoom=None, lift="", key=None,
+         at=None, cube=False, size=640, marks=(), axes=(), turning=None, labels=False, zoom=None, lift="", key=None, along=None,
          bg=(251, 250, 247), dist=9.0):
     """Draw `state`; returns the PIL image and saves it to `out` if given.
 
@@ -161,12 +161,22 @@ def draw(state=START, out=None, front="F", top="U", yaw=None, pitch=None, roll=0
     is drawn as a thin line). key: an earlier draw.key; its numbers and letters
     are kept for the same surfaces and points, new ones get new names
     (numbers above the old ones, small letters).
+    along: a rotation corner; the eye is moved the shortest way into that
+    corner's cut, so the cut is seen edge-on, as one straight line (the view
+    Boaz found the most accurate, 2026-12-05).
     zoom: the puzzle's size in the picture (0.27 fills it; labels stay the
     same between two pictures only at the same view and zoom).
     """
     yaw = (0.0 if at else -28.0) if yaw is None else yaw
     pitch = (0.0 if at else 24.0) if pitch is None else pitch
     R = camera(front, top, yaw, pitch, roll, at)
+    if along:                                                # move the eye into that corner's cut
+        k = _v(*corner(along)) / math.sqrt(3)
+        f = R[2] - np.dot(R[2], k) * k
+        f /= np.linalg.norm(f)
+        u = R[1] - np.dot(R[1], f) * f
+        u /= np.linalg.norm(u)
+        R = np.array([np.cross(u, f), u, f])
     lifted = set(lift)
     axes = [tuple(a) + ((194, 37, 92),) * (4 - len(a)) for a in axes]   # 4th: the line's colour
     S = size * 2                                             # draw at double size
