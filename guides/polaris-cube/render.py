@@ -65,18 +65,19 @@ def polygons(state, cube=False):
     out = []
     pid = [0]
     home = [None]                                            # the piece's own direction
+    kind = [None]
 
     def put(pts, colour, same=False, sticker=True, place=None):
         if not same:
             pid[0] += 1
-        out.append((np.array(pts), colour, pid[0], sticker, place, home[0]))
+        out.append((np.array(pts), colour, pid[0], sticker, place, home[0], kind[0]))
 
     for n in AXIS.values():                                  # the 6 stars
         a, b = [f for f in AXIS.values() if np.dot(f, n) == 0 and sum(f) > 0]
         if np.dot(np.cross(a, b), n) < 0:
             a, b = b, a
         n_, a_, b_ = _v(*n), _v(*a), _v(*b)
-        home[0] = n
+        home[0], kind[0] = n, "star"
         rim = []
         for k in range(4):
             c, s = [(1, 0), (0, 1), (-1, 0), (0, -1)][k]
@@ -98,7 +99,7 @@ def polygons(state, cube=False):
             n_, a_, b_ = _v(*n), _v(*a), _v(*b)
             v = n_ + V_IN * (a_ + b_)
             ea, eb = n_ + a_ + (1 - CUT) * b_, n_ + b_ + (1 - CUT) * a_
-            home[0] = p
+            home[0], kind[0] = p, "corner"
             put([M @ q for q in (p_, ea, v, eb)], piece_colours(state[(p, n)]),
                 place=("corner", p, n))
             for other, e, t in ((a, ea, n_ + a_), (b, eb, n_ + b_)):
@@ -106,11 +107,11 @@ def polygons(state, cube=False):
                 # comes first clockwise: (p, f) with rot(p, f) = the second face
                 f = n if rot(p, n) == other else other
                 cf, cg = piece_colours(state[("leaf", p, f)])
-                home[0] = f                                  # a leaf turns with its star
+                home[0], kind[0] = f, "leaf"                 # a leaf turns with its star
                 put([M @ q for q in (e, t, v)], cf if f == n else cg,
                     place=("leaf", p, f, n))
                 put([M @ q for q in (t, v, APEX * p_)], INSIDE, sticker=False)
-    home[0] = None
+    home[0], kind[0] = None, None
     h = 0.62                                                 # a dark core
     for n in AXIS.values():
         a, b = [f for f in AXIS.values() if np.dot(f, n) == 0 and sum(f) > 0]
@@ -136,7 +137,7 @@ def camera(front="F", top="U", yaw=0.0, pitch=0.0, roll=0.0, at=None):
 
 
 def draw(state=START, out=None, front="F", top="U", yaw=None, pitch=None, roll=0.0,
-         at=None, cube=False, size=640, marks=(), axes=(), turning=None, labels=False, zoom=None,
+         at=None, cube=False, size=640, marks=(), axes=(), turning=None, labels=False, zoom=None, lift="", key=None,
          bg=(251, 250, 247), dist=9.0):
     """Draw `state`; returns the PIL image and saves it to `out` if given.
 
@@ -155,12 +156,17 @@ def draw(state=START, out=None, front="F", top="U", yaw=None, pitch=None, roll=0
     point of those surfaces, so the picture can be discussed ("the cut goes
     from C to F, between 7 and 8"). The key is left in draw.key:
     {number: place, letter: (x, y, z)}.
+    lift: stars to leave out, e.g. "F", to see what they hide (their outline
+    is drawn as a thin line). key: an earlier draw.key; its numbers and letters
+    are kept for the same surfaces and points, new ones get new names
+    (numbers above the old ones, small letters).
     zoom: the puzzle's size in the picture (0.27 fills it; labels stay the
     same between two pictures only at the same view and zoom).
     """
     yaw = (0.0 if at else -28.0) if yaw is None else yaw
     pitch = (0.0 if at else 24.0) if pitch is None else pitch
     R = camera(front, top, yaw, pitch, roll, at)
+    lifted = set(lift)
     axes = [tuple(a) + ((194, 37, 92),) * (4 - len(a)) for a in axes]   # 4th: the line's colour
     S = size * 2                                             # draw at double size
     scale = S * (zoom or (0.155 if axes else 0.27)) * dist   # with axes: leave room for the arrows
@@ -179,7 +185,9 @@ def draw(state=START, out=None, front="F", top="U", yaw=None, pitch=None, roll=0
         return S / 2 + c[0] * k, S / 2 - c[1] * k, c[2]
 
     homes = {}
-    for pts, colour, pid, sticker, place, home in polygons(state, cube):
+    for pts, colour, pid, sticker, place, home, kind in polygons(state, cube):
+        if kind == "star" and FACE[home] in lifted:
+            continue
         homes[pid] = home
         if turning and home is not None and np.dot(home, corner(turning[0])) > 0:
             pts = pts @ _spin(corner(turning[0]), -turning[1]).T
@@ -250,6 +258,7 @@ def draw(state=START, out=None, front="F", top="U", yaw=None, pitch=None, roll=0
         cut = np.zeros((S, S), dtype=bool)
         cut[:, 1:] |= side[:, 1:] * side[:, :-1] < 0
         cut[1:, :] |= side[1:, :] * side[:-1, :] < 0
+        cut &= grow(outer, 2)                               # not across the dark inside
         col[grow(cut, 7)] = (255, 255, 255)
         col[grow(cut, 4)] = ink
     im = Image.fromarray(col.clip(0, 255).astype("uint8")).resize((size, size), Image.LANCZOS)
@@ -318,6 +327,17 @@ def draw(state=START, out=None, front="F", top="U", yaw=None, pitch=None, roll=0
                 d.text((x, y), label, font=font, anchor="mm", fill=(22, 22, 20),
                        stroke_width=6, stroke_fill=white)
         im = big.resize((size, size), Image.LANCZOS)
+    for f in lifted:                                         # where the lifted star was
+        n = AXIS[f]
+        a, b = [g for g in AXIS.values() if np.dot(g, n) == 0 and sum(g) > 0]
+        n_, a_, b_ = _v(*n), _v(*a), _v(*b)
+        rim = []
+        for k in range(4):
+            c, s_ = [(1, 0), (0, 1), (-1, 0), (0, -1)][k]
+            c2, s2 = [(1, 1), (-1, 1), (-1, -1), (1, -1)][k]
+            rim += [n_ + c * a_ + s_ * b_, n_ + V_IN * (c2 * a_ + s2 * b_)]
+        xy = [tuple(t / 2 for t in project(q)[:2]) for q in rim + rim[:1]]
+        ImageDraw.Draw(im).line(xy, fill=(120, 120, 120), width=2)
     if labels:
         d = ImageDraw.Draw(im)
         font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", max(size // 42, 11))
@@ -337,22 +357,32 @@ def draw(state=START, out=None, front="F", top="U", yaw=None, pitch=None, roll=0
                 if all(np.linalg.norm(q - o[2]) > 0.03 and math.hypot(px - o[1], py - o[0]) > 16
                        for o in points):
                     points.append((py, px, q))
+        old = dict(key or {})
         key = {}
         faces.sort(key=lambda f: (round(f[0] / (S / 14)), f[1]))
-        for i, (y, x, pid, place) in enumerate(faces, 1):
-            key[str(i)] = place
-            d.text((x / 2, y / 2), str(i), font=font, anchor="mm", fill=(22, 22, 20),
+        old_no = {tuple(map(tuple, v[1:])) if False else repr(v): k for k, v in old.items() if k.isdigit()}
+        free = iter(range(max([int(k) for k in old if k.isdigit()] or [0]) + 1, 999))
+        for y, x, pid, place in faces:
+            name = old_no.get(repr(place)) or str(next(free))
+            key[name] = place
+            d.text((x / 2, y / 2), name, font=font, anchor="mm", fill=(22, 22, 20),
                    stroke_width=3, stroke_fill=(255, 255, 255))
         points.sort(key=lambda f: (round(f[0] / (S / 14)), f[1]))
+        old_pt = [(k, _v(*v)) for k, v in old.items() if not k.isdigit()]
         names = [a + b for a in [""] + list("ABCDEFGH") for b in "ABCDEFGHJKLMNPQRSTUVWXYZ"]
-        for name, (y, x, q) in zip(names, points):
+        fresh = iter(names if not old else "abcdefghjkmnpqrstuvwxyz")
+        for y, x, q in points:
+            name = next((k for k, o in old_pt if np.linalg.norm(o - q) < 2e-3), None) or next(fresh)
             key[name] = tuple(round(float(t), 3) for t in q)
             x, y = x / 2, y / 2
-            d.ellipse([x - 4, y - 4, x + 4, y + 4], fill=(194, 37, 92), outline=(255, 255, 255))
+            d.ellipse([x - 4, y - 4, x + 4, y + 4], fill=(22, 22, 20), outline=(255, 255, 255))
             ox, oy = x - size / 2, y - size / 2
             n = math.hypot(ox, oy) or 1.0
-            d.text((x + ox / n * size / 45, y + oy / n * size / 45), name, font=small, anchor="mm",
-                   fill=(194, 37, 92), stroke_width=3, stroke_fill=(255, 255, 255))
+            tx, ty = x + ox / n * size / 40, y + oy / n * size / 40
+            box = d.textbbox((tx, ty), name, font=small, anchor="mm")
+            d.rounded_rectangle([box[0] - 4, box[1] - 3, box[2] + 4, box[3] + 3], 5,
+                                fill=(255, 255, 255), outline=(22, 22, 20))
+            d.text((tx, ty), name, font=small, anchor="mm", fill=(22, 22, 20))
         draw.key = key
     if out:
         im.save(out)
