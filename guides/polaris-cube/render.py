@@ -27,7 +27,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 from model import AXIS, CORNERS, FACE, START, add, cname, corner, faces_of, rot
 
-V_IN = 0.25     # star's inner corner: (V_IN, V_IN) from the face centre (see check_shapes)
+V_IN = 0.25       # star's inner corner: (V_IN, V_IN) from the face centre (see check_shapes)
 CUT = 0.60      # corner sticker's length along an edge
 APEX = 0.42     # the cap's inner point: APEX * corner
 HALF = 60.0     # turning position = cube shape + this twist, anticlockwise
@@ -154,7 +154,8 @@ def draw(state=START, out=None, front="F", top="U", yaw=None, pitch=None, roll=0
     clockwise seen from outside the corner (120 = one click).
     labels: number every coloured surface you can see and letter every corner
     point of those surfaces, so the picture can be discussed ("the cut goes
-    from C to F, between 7 and 8"). The key is left in draw.key:
+    from C to F, between 7 and 8"). Give a list of names instead of True to
+    show only those (with key=). The key is left in draw.key:
     {number: place, letter: (x, y, z)}.
     lift: stars to leave out, e.g. "F", to see what they hide (their outline
     is drawn as a thin line). key: an earlier draw.key; its numbers and letters
@@ -365,15 +366,20 @@ def draw(state=START, out=None, front="F", top="U", yaw=None, pitch=None, roll=0
         for y, x, pid, place in faces:
             name = old_no.get(repr(place)) or str(next(free))
             key[name] = place
+            if labels is not True and name not in labels:
+                continue
             d.text((x / 2, y / 2), name, font=font, anchor="mm", fill=(22, 22, 20),
                    stroke_width=3, stroke_fill=(255, 255, 255))
         points.sort(key=lambda f: (round(f[0] / (S / 14)), f[1]))
         old_pt = [(k, _v(*v)) for k, v in old.items() if not k.isdigit()]
         names = [a + b for a in [""] + list("ABCDEFGH") for b in "ABCDEFGHJKLMNPQRSTUVWXYZ"]
-        fresh = iter(names if not old else "abcdefghjkmnpqrstuvwxyz")
+        small_names = [a + b for b in [""] + list("23456789") for a in "abcdefghjkmnpqrstuvwxyz"]
+        fresh = iter(names if not old else [n for n in small_names if n not in old])
         for y, x, q in points:
             name = next((k for k, o in old_pt if np.linalg.norm(o - q) < 2e-3), None) or next(fresh)
             key[name] = tuple(round(float(t), 3) for t in q)
+            if labels is not True and name not in labels:
+                continue
             x, y = x / 2, y / 2
             d.ellipse([x - 4, y - 4, x + 4, y + 4], fill=(22, 22, 20), outline=(255, 255, 255))
             ox, oy = x - size / 2, y - size / 2
