@@ -11,6 +11,7 @@ A Square-1 variant with a six-pointed star face: 6 pieces per layer and one slic
 | `index.html` | The solution page: how to hold it, notation, 4 steps, practice |
 | `model.py` | The puzzle model; asserts what every sequence on the page does |
 | `figures.py` | Draws every picture in `img/`: `check`, `hold`, `notation`, `slice`, `step1`, `step2`, `step2-use`, `step3`, `step3-example`, `step3-align`, `step4`, `step4-both`, `step4-flip` (`.svg`). The `step2` map and the worked examples are drawn from `model.py` states |
+| `HANDOFF.md` | Notes for a new session: where the work stopped and how Boaz wants it done |
 | `img/photo.jpg` | Boaz's puzzle (used on the main page card) |
 
 ## How it is held, and the notation
