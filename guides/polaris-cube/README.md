@@ -1,5 +1,7 @@
 # Polaris Cube
 
+**New session? Read [`HANDOFF.md`](HANDOFF.md) after this file: where the work stopped on 2026-12-06 and what to do next.**
+
 Page: https://boaznahum.github.io/cubes-solutions/guides/polaris-cube/
 
 A Skewb mod with 4-pointed star centres and corners that also turn on their own. Sold as the MoYu Polaris Cube or MeiLong Polaris (Boaz's came from AliExpress as "MY Polaris"). Some listings call it a 3x3; it isn't one.

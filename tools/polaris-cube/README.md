@@ -33,3 +33,12 @@ State of the work: `guides/polaris-cube/README.md`, "Where we are".
 | `failed-alg-*.jpg` | Before and after 8 turns of `TR BL TR TL BL' TL' TR' BL'`, which did not work |
 
 `out/` is not kept in git. To turn an SVG into a PNG, screenshot it with Playwright from Node.
+
+## Review of the 3D drawings with Boaz (December 2026)
+
+- `review/`: the pictures Boaz was sent in the chat, in order. He refers to their numbers and letters.
+- `label_key.json`: the label names of those pictures, so new pictures can keep them.
+- `review_views.py`: redraws the labelled pictures with those names into `out/`.
+- `photos/midturn-*.jpg`: his two photos of the puzzle in the middle of a turn.
+
+See `guides/polaris-cube/HANDOFF.md`.
