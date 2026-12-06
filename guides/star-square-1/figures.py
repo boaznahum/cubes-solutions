@@ -209,35 +209,35 @@ def step1():
 
 
 def step2():
-    """/ F / as a map: every piece gets a letter, before and after. Drawn from the model."""
+    """/ F / as a map, from the bad state it fixes to sorted layers. Drawn from the model."""
     import model
-    after = model.run("/ F /")
+    before = model.S_STEP2_MAP
+    after = model.run("/ F /", before)
     letter = lambda p: "ABCDEF"[p] if p < 6 else str(p - 5)
-    f = Fig(760, 500, "What / F / does: two pieces swap layers, the rest stay in their layer")
-    frames = [("Before", model.START, None, []), ("After / F /", after, "/ F /", [])]
-    frames_two_layers(f, frames, (140, 340), 62, label=letter, marks=(5, 6), y_top=170, y_bot=340)
+    f = Fig(760, 500, "What / F / does: the green in front and the blue in the back swap layers")
+    frames = [("Before: one wrong piece in each layer", before, None, []),
+              ("After / F /", after, "/ F /", [])]
+    wrong = [before[i] for i in range(12) if (before[i] < 6) != (i < 6)]
+    frames_two_layers(f, frames, (140, 340), 62, label=letter, marks=wrong, y_top=170, y_bot=340)
     # legend, worked out from the model
-    lines = []
-    for i in range(12):
-        p = after[i]
-        if p == i:
-            continue
-        a, b = model.name(p), model.name(i)
-        if (p < 6) != (i < 6):
-            lines.append(("cross", f"{letter(p)}: {a} -> {b}"))
+    cross, slide, stay = [], [], []
+    for p in range(12):
+        i, j = before.index(p), after.index(p)
+        a, b = model.name(i), model.name(j)
+        if i == j:
+            stay.append(a)
+        elif (i < 6) != (j < 6):
+            cross.append(f"{letter(p)}: {a} → {b}")
         else:
-            lines.append(("slide", f"{letter(p)}: {a} -> {b}"))
-    stay = [model.name(i) for i in range(12) if after[i] == i]
+            slide.append(f"{letter(p)}: {a} → {b}")
     x, y = 460, 110
     f.text(x, y, "Swap layers (thick outline)", bold=True); y += 20
-    for k, t in lines:
-        if k == "cross":
-            f.text(x, y, t.replace("->", "→"), size=11.5); y += 18
+    for t in cross:
+        f.text(x, y, t, size=11.5); y += 18
     y += 14
     f.text(x, y, "Move within their own layer", bold=True); y += 20
-    for k, t in lines:
-        if k == "slide":
-            f.text(x, y, t.replace("->", "→"), size=11.5, cls="quiet"); y += 18
+    for t in slide:
+        f.text(x, y, t, size=11.5, cls="quiet"); y += 18
     y += 14
     f.text(x, y, "Don't move at all", bold=True); y += 20
     f.text(x, y, ", ".join(n for n in stay if n.startswith("front")) + ",", size=11.5, cls="quiet"); y += 18

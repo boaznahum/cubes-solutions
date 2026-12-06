@@ -117,6 +117,8 @@ CHECKS = {
 # Worked examples. Step 2 starts from a drawn state (blue front, green back):
 # front RU and R are green; back RD and LU are blue (back seen from the front).
 # The others start from run(invert(EX_...)).
+# The / F / map starts from the bad state it fixes: green at front LU, blue at back RU.
+S_STEP2_MAP = run("/ F' /")
 EX_STEP2 = "F' F' B' / F / B2 B / F /"
 EX_STEP2_SPLIT = ["F' F'", "B'", "/ F /", "B2 B", "/ F /"]   # the frames on the page
 S_STEP2 = (6, 7, 2, 3, 4, 5, 8, 9, 0, 10, 11, 1)
@@ -147,6 +149,10 @@ def main():
         return sorted(name(p) for p in t[6:] if p < 6), sorted(name(p) for p in t[:6] if p >= 6)
     assert crossed("/ F /") == (["front LU"], ["back RU"])
     assert crossed("/ F' /")[0] != ["front LU"] and crossed("/ F2 /")[0] != ["front LU"]
+    # the map picture: one green at front LU, one blue at back RU, the rest right; / F / fixes it
+    s = S_STEP2_MAP
+    assert [i for i in range(12) if (s[i] < 6) != (i < 6)] == [5, 6]
+    assert run("/ F /", s) == START
     # Step 2 example: 2 wrong pieces in each layer; before each / F / a green is at
     # front LU and a blue at back RU; at the end each layer is one colour.
     assert " ".join(EX_STEP2_SPLIT) == EX_STEP2

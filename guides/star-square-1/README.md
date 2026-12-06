@@ -57,7 +57,7 @@ These names are this site's own. Square-1 puzzles have no standard names for pie
 | Front 3-cycles | `A F' A F`, `A F A F'` | three front pieces, back unchanged |
 | Back 3-cycles | `A B' A B`, `A B A B'` | three back pieces, front unchanged |
 | P (parity) | `F' B / B2 / B' / F / B2 / B / B2 / B2 /` | swaps front RD↔LD only |
-| Worked examples | `F' F' B' / F / B2 B / F /`, `F' A F' A F F`, `B2`, `flip F' P F flip` | the examples drawn on the page. Step 2 starts from a drawn state (`S_STEP2`: 2 wrong pieces per layer); the others start from the state the sequence solves |
+| Worked examples | `F' F' B' / F / B2 B / F /`, `F' A F' A F F`, `B2`, `flip F' P F flip` | the examples drawn on the page. The `/ F /` map starts from the bad state it fixes (`S_STEP2_MAP`: green at front LU, blue at back RU). The Step 2 example starts from a drawn state (`S_STEP2`: 2 wrong pieces per layer); the others start from the state the sequence solves |
 
 ## Open items
 
