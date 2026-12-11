@@ -16,6 +16,8 @@
   <p class="credit"><strong>Sources.</strong> No outside source is known. The method was worked out with Claude, an AI assistant, for Boaz's puzzle, and every sequence was checked on a computer model.</p>
   <p class="lead">Four steps: line up the slice, sort the colours between the layers, put each layer in order, and fix parity. Every sequence here was checked on a computer model of the puzzle (<a href="model.py">model.py</a>).</p>
 
+  <nav class="toc-box" id="contents" aria-labelledby="contents-title">
+  <h2 id="contents-title">Contents</h2>
   <ol class="toc">
     <li><a href="#check">Check your puzzle</a></li>
     <li><a href="#notation">How to hold it, and the notation</a></li>
@@ -25,6 +27,7 @@
     <li><a href="#step4">Step 4: parity and the disc</a></li>
     <li><a href="#tips">Tips and practice</a></li>
   </ol>
+  </nav>
 
   <h2 id="check">1. Check your puzzle first</h2>
   <p>This guide is for a Square-1 variant usually sold as a "Star" or "Hexagonal" Square-1. It assumes the build below, which comes from one photo. If yours differs, the plan still applies but the move counts change.</p>
@@ -45,6 +48,7 @@
   </figure>
   <p>If every piece is the same 60° wedge, the puzzle can never change shape. That removes the hardest stage of a normal Square-1. All that's left is putting the colours in the right places.</p>
 
+  <p class="back"><a href="#contents">↑ Contents</a></p>
   <h2 id="notation">2. How to hold it, and the notation</h2>
   <p>Hold the puzzle with the <strong>star face towards you</strong>, like a picture. Turn it so the slice line runs straight up and down through the centre disc. Your left hand holds the left half still. Your right hand turns the right half.</p>
   <figure>
@@ -72,6 +76,7 @@
   <p>You can only do <code>/</code> when both layers line up with the slice. If the right half won't turn, give F or B one click.</p>
   <p>Each <code>/</code> moves the 3 right-hand pieces of the front layer to the back, and the 3 right-hand back pieces to the front. Every method below comes down to choosing which pieces sit on the right before you do <code>/</code>.</p>
 
+  <p class="back"><a href="#contents">↑ Contents</a></p>
   <h2 id="step1">3. Step 1: line up the slice</h2>
   <p>Start each solve in a position where <code>/</code> can turn.</p>
   <ol>
@@ -84,6 +89,7 @@
     <figcaption>The front should look like the left picture before you go on.</figcaption>
   </figure>
 
+  <p class="back"><a href="#contents">↑ Contents</a></p>
   <h2 id="step2">4. Step 2: separate the front and back colours</h2>
   <p>Goal: all 6 blue pieces in the front layer and all 6 green pieces in the back. Order doesn't matter yet; that's Step 3. (On Boaz's puzzle the centre disc is the other way round: green in front, blue in the back.)</p>
   <p>The tool is a 3-move sequence that trades exactly <strong>one</strong> front piece with <strong>one</strong> back piece:</p>
@@ -105,6 +111,7 @@
     <figcaption>One example: <code>F' F'</code>, <code>B'</code>, <code>/ F /</code>, <code>B2 B</code> (half a turn), <code>/ F /</code>. After the first <code>/ F /</code> the second green slides to LU by itself.</figcaption>
   </figure>
 
+  <p class="back"><a href="#contents">↑ Contents</a></p>
   <h2 id="step3">5. Step 3: put each layer in order</h2>
   <p>Goal: the side colours run in the right order all the way round each layer, and the two layers line up.</p>
   <p>The base move is <strong>A</strong>, which swaps two pairs at the lower end of the slice:</p>
@@ -144,6 +151,7 @@
   </figure>
   <p>If the last two pieces in a layer are swapped and no 3-cycle fixes them, that's parity. Go to Step 4.</p>
 
+  <p class="back"><a href="#contents">↑ Contents</a></p>
   <h2 id="step4">6. Step 4: parity and the centre disc</h2>
   <p>Parity means two pieces are swapped and nothing else is wrong. 3-cycles can't fix it. There are two cases.</p>
   <p><strong>Both layers have a swapped pair.</strong> Turn F so the two swapped front pieces are at right-down and left-down. Turn B so the two swapped back pieces are right behind them. Do A once. That fixes both layers.</p>
@@ -168,6 +176,7 @@
   <p><strong>Centre disc.</strong> Each <code>/</code> turns the disc's halves. A, P, the 3-cycles and <code>/ F /</code> all use an even number of <code>/</code> moves, so they never change the disc. If the disc looks split (two colours) when you start Step 2, do one <code>/</code> first and then carry on.</p>
   <p class="note">All sequences in this guide were checked on a computer model of the puzzle as described in Section 1, with 6 equal pieces per layer and the slice on the right. If your puzzle also has a middle layer, the same sequences still move the front and back pieces this way, but you may need one more step to fix the middle.</p>
 
+  <p class="back"><a href="#contents">↑ Contents</a></p>
   <h2 id="tips">7. Tips and practice</h2>
   <p>Learn each sequence on a solved puzzle first. Then you can see exactly what it does to your build.</p>
   <ul>
@@ -178,6 +187,7 @@
     <li>Scramble with about 10 random moves and solve it using Steps 1–4.</li>
   </ul>
   <p>If a sequence doesn't do what this guide says, your puzzle's turns or slice may differ from Section 1. The likely causes are 30° steps or a slice that turns the left half. Swap left and right in the instructions and try again.</p>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
 </main>
 </body>
 </html>

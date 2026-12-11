@@ -40,7 +40,11 @@ figcaption { color: var(--muted); font-size: .9rem; margin-top: 6px; }
 .menu strong { display: block; }
 .menu small { display: block; color: var(--muted); font-size: .85rem; line-height: 1.35; }
 .empty { color: var(--muted); }
-.toc { columns: 2; padding-left: 20px; }
+.toc-box { border: 1px solid var(--line); background: var(--card); border-radius: 8px; padding: 8px 14px; margin: 0 0 20px; }
+.toc-box h2 { margin: 0; padding: 0; border: 0; font-size: 1rem; }
+.toc { columns: 2; padding-left: 20px; margin: 6px 0; }
+.back { text-align: right; font-size: .85rem; margin: 16px 0 0; }
+.back a { text-decoration: none; }
 @media (max-width: 560px) { .toc { columns: 1; } }
 .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 14px; }
 .grid2 figure { margin: 10px 0; }
@@ -50,12 +54,15 @@ figcaption { color: var(--muted); font-size: .9rem; margin-top: 6px; }
 .print-btn:hover, .print-btn:focus-visible { border-color: var(--accent); }
 @media print {
   :root { color-scheme: light; --bg: #fff; --fg: #000; --muted: #444; --line: #bbb; --card: #fff; --code: #f1efe9; }
+  @page { margin: 15mm 15mm 18mm;
+          @bottom-center { content: "Page " counter(page) " of " counter(pages); font: 9pt system-ui, sans-serif; color: #555; } }
   body { font-size: 11pt; }
   main { max-width: none; padding: 0; }
-  .crumb, .print-btn, .toc { display: none; }
+  .crumb, .print-btn { display: none; }
   a { color: inherit; text-decoration: none; }
+  .toc a, .back a { color: #2f6fd6; }
   h2 { break-after: avoid; }
-  figure, pre, table, .credit { break-inside: avoid; }
+  .toc-box, figure, pre, table, .credit { break-inside: avoid; }
   figure img { max-height: 9cm; width: auto; max-width: 100%; margin: 0 auto; }
   pre, code { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
