@@ -2,7 +2,7 @@
   --bg: #fbfaf7; --fg: #1f1f1c; --muted: #6b6a64; --line: #e3e1d9;
   --card: #ffffff; --accent: #2f6fd6; --code: #f1efe9;
 }
-@media (prefers-color-scheme: dark) {
+@media screen and (prefers-color-scheme: dark) {
   :root { --bg: #1b1b19; --fg: #ecebe6; --muted: #a6a49b; --line: #3a3a36;
           --card: #242422; --accent: #7aa7e8; --code: #2c2c29; }
 }
@@ -45,3 +45,17 @@ figcaption { color: var(--muted); font-size: .9rem; margin-top: 6px; }
 .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 14px; }
 .grid2 figure { margin: 10px 0; }
 @media (max-width: 560px) { .grid2 { grid-template-columns: 1fr; } }
+.print-btn { float: right; font: inherit; font-size: .9rem; padding: 4px 12px; color: var(--accent);
+             background: var(--card); border: 1px solid var(--line); border-radius: 8px; cursor: pointer; }
+.print-btn:hover, .print-btn:focus-visible { border-color: var(--accent); }
+@media print {
+  :root { color-scheme: light; --bg: #fff; --fg: #000; --muted: #444; --line: #bbb; --card: #fff; --code: #f1efe9; }
+  body { font-size: 11pt; }
+  main { max-width: none; padding: 0; }
+  .crumb, .print-btn, .toc { display: none; }
+  a { color: inherit; text-decoration: none; }
+  h2 { break-after: avoid; }
+  figure, pre, table, .credit { break-inside: avoid; }
+  figure img { max-height: 9cm; width: auto; max-width: 100%; margin: 0 auto; }
+  pre, code { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

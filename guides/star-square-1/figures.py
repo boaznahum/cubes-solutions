@@ -15,7 +15,7 @@ STYLE = """<style>
 .arrow{stroke:#161614;fill:none}.head{fill:#161614}.bad{stroke:#d32020}
 .pc{fill:#161614}.discA{fill:#1f9e63}.discB{fill:#d23f7a}.topc{fill:#4f8fe6}.botc{fill:#41b36b}.hand{fill:#c99a6e;fill-opacity:.6}.halo{stroke:#ffffff;stroke-opacity:.85}
 text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-@media (prefers-color-scheme: dark){
+@media screen and (prefers-color-scheme: dark){
 .ink{fill:#f2f1ec}.quiet{fill:#c9c7be}.edge{stroke:#c9c7be}.tint{fill:#45443f}.cut{stroke:#f2f1ec}
 .arrow{stroke:#f2f1ec}.head{fill:#f2f1ec}.halo{stroke:#1c1b19}}
 </style>"""
