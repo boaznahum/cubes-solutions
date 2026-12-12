@@ -23,7 +23,7 @@ STYLE = """<style>
 .star{fill:#f2c230}.corner{fill:#f6d75c}.tri{fill:#f9e48f}
 .side{fill:#ecebe6}.go{fill:#c2255c}.gol{stroke:#c2255c;fill:none}.dim{fill:#77766f}
 text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-@media (prefers-color-scheme: dark){.ink{fill:#f2f1ec}.cut{stroke:#f2f1ec}.lab{stroke:#f2f1ec}
+@media screen and (prefers-color-scheme: dark){.ink{fill:#f2f1ec}.cut{stroke:#f2f1ec}.lab{stroke:#f2f1ec}
 .side{fill:#3a3a36}.go{fill:#ff8fb1}.gol{stroke:#ff8fb1}.dim{fill:#a9a8a0}}
 </style>"""
 

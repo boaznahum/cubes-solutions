@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" role="img" aria-label="Front views. R: the right column goes up. U: the top row goes left. M: the middle column goes down, like L. E: the middle row goes right, like D"><style>
 .ln{stroke:#1f1f1c}.ink{fill:#1f1f1c}.grey{fill:#dcdad3}.arrow{stroke:#1f62c8;fill:none}.head{fill:#1f62c8}
 text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-@media (prefers-color-scheme: dark){
+@media screen and (prefers-color-scheme: dark){
 .ln{stroke:#ecebe6}.ink{fill:#ecebe6}.grey{fill:#8a8983}.arrow{stroke:#8fb6f0}.head{fill:#8fb6f0}}
 </style><defs><marker id="hd" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="ink"/></marker></defs>
 <text x="109.0" y="36" font-size="24" font-weight="600" class="ink" text-anchor="middle">R</text>

@@ -11,7 +11,7 @@
 </head>
 <body>
 <main>
-  <div class="crumb"><a href="../">← All puzzles</a></div>
+  <div class="crumb"><a href="../">← All puzzles</a><button type="button" class="print-btn" onclick="window.print()">Print</button></div>
   <h1>3x3 Octahedron</h1>
   <p class="credit"><strong>Sources.</strong> The puzzle and its pieces: <a href="https://twistypuzzles.com/museum/museum_showitem.php?pkey=401">TwistyPuzzles museum</a> and <a href="https://www.jaapsch.net/puzzles/octahed.htm">Jaap's Puzzle Page</a>. The tip fix: <a href="https://www.speedsolving.com/wiki/index.php/Supercube">Speedsolving wiki: Supercube</a> and <a href="https://www.math.rwth-aachen.de/~Martin.Schoenert/Cube-Lovers/Dan_Hoey__Re__Supergroup.html">Dan Hoey on Cube-Lovers (1981)</a>. More in <a href="#sources">Sources</a>.</p>
   <p class="lead">A 3x3 cube inside an octahedron. You solve it like a 3x3, but you can see which way the centres are turned. This page explains the pieces and fixes one tip turned 180°. Every sequence here was checked on a computer model of the puzzle.</p>
@@ -21,13 +21,17 @@
     <figcaption>Boaz's puzzle, looking straight at one tip. The four small stickers at the tip don't match the faces around them.</figcaption>
   </figure>
 
+  <nav class="toc-box" id="contents" aria-labelledby="contents-title">
+  <h2 id="contents-title">Contents</h2>
   <ol class="toc">
     <li><a href="#pieces">The pieces</a></li>
     <li><a href="#notation">How to hold it, and the notation</a></li>
     <li><a href="#fix">Fix a tip turned 180°</a></li>
     <li><a href="#why">Why it works</a></li>
     <li><a href="#sources">Sources</a></li>
+    <li><a href="#open">Open items</a></li>
   </ol>
+  </nav>
 
   <h2 id="pieces">1. The pieces</h2>
   <p>It's also called Trajber's Octahedron. Inside is a normal 3x3. The octahedron has 8 triangle faces and 6 tips, and each 3x3 piece shows up as one part of it:</p>
@@ -39,6 +43,7 @@
   </table>
   <p>So the puzzle is a 3x3 where the centres must also point the right way, and the corners' twist doesn't matter.</p>
 
+  <p class="back"><a href="#contents">↑ Contents</a></p>
   <h2 id="notation">2. How to hold it, and the notation</h2>
   <p>Point the tip you want to fix <strong>up</strong>. Any other tip can point at you; the result is the same. The tips on your right and left are <strong>right</strong> and <strong>left</strong>.</p>
   <figure>
@@ -59,6 +64,7 @@
     <figcaption>The shaded part turns. Each arrow shows the side nearest you.</figcaption>
   </figure>
 
+  <p class="back"><a href="#contents">↑ Contents</a></p>
   <h2 id="fix">3. Fix a tip turned 180°</h2>
   <p>Use this when everything is solved except one tip, whose stickers are each on the opposite face. Hold it as above and do:</p>
   <pre>(U R L U2 R' L') ×2</pre>
@@ -70,6 +76,7 @@
   <p>To keep the other tips right while you solve, see <a href="../centre-orientation/">Centre Orientation</a>. It works on this puzzle: the tips are the centres.</p>
   <p class="note">A tip turned only 90° with everything else solved can't happen. If you see one, something else is also out of place. The next section explains why.</p>
 
+  <p class="back"><a href="#contents">↑ Contents</a></p>
   <h2 id="why">4. Why it works</h2>
   <p><strong>The 6 moves once:</strong> 12 pieces swap in pairs (6 face triangles and 6 edges), and the top tip turns 270°. Nothing else turns.</p>
   <p><strong>The 6 moves again:</strong> every pair swaps back, so all pieces go home. The tip turns another 270°. 270° + 270° = 540°, which is the same as 180°.</p>
@@ -77,6 +84,7 @@
   <p><strong>Why one tip at 90° can't happen:</strong> every quarter turn turns one tip 90° and moves 4 face triangles in a cycle, which is an odd swap. So tip quarter turns and face-triangle swaps change together. With every piece home, the swaps are even, so the tip turns must add up to an even number of quarter turns. 180° is two quarter turns. 90° is one.</p>
   <p>On a normal 3x3 this never shows, because a centre has one plain sticker. Here each tip has four.</p>
 
+  <p class="back"><a href="#contents">↑ Contents</a></p>
   <h2 id="sources">Sources</h2>
   <ul>
     <li>The puzzle and its pieces: <a href="https://twistypuzzles.com/museum/museum_showitem.php?pkey=401">Trajber's Octahedron at the TwistyPuzzles museum</a> and <a href="https://www.jaapsch.net/puzzles/octahed.htm">Jaap's Puzzle Page: Octahedron</a>.</li>
@@ -84,11 +92,13 @@
     <li>The version on this page was checked on a computer model of the puzzle.</li>
   </ul>
 
-  <h2>Open items</h2>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+  <h2 id="open">Open items</h2>
   <ul>
     <li>This page doesn't yet have a full solve. It covers the pieces and the tip fix.</li>
     <li>The colours of the four lower faces aren't in the photos yet.</li>
   </ul>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
 </main>
 </body>
 </html>

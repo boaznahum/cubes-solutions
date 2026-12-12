@@ -16,7 +16,7 @@ OUT = os.path.join(HERE, "img")
 STYLE = """<style>
 .ln{stroke:#1f1f1c}.ink{fill:#1f1f1c}.grey{fill:#dcdad3}.arrow{stroke:#1f62c8;fill:none}.head{fill:#1f62c8}
 text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-@media (prefers-color-scheme: dark){
+@media screen and (prefers-color-scheme: dark){
 .ln{stroke:#ecebe6}.ink{fill:#ecebe6}.grey{fill:#8a8983}.arrow{stroke:#8fb6f0}.head{fill:#8fb6f0}}
 </style>"""
 COL = {"W": "#f4f4f0", "R": "#d8312c", "O": "#f08236", "G": "#2fa35f", "B": "#2f7fd0"}

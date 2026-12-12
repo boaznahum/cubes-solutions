@@ -15,7 +15,7 @@ STYLE = """<style>
 .face{fill:#f2f1ec}.ln{stroke:#1f1f1c}.ink{fill:#1f1f1c}.cap{fill:#b9d3f0}
 .arrow{stroke:#1f62c8;fill:none}.head{fill:#1f62c8}
 text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-@media (prefers-color-scheme: dark){
+@media screen and (prefers-color-scheme: dark){
 .face{fill:#3a3a36}.ln{stroke:#ecebe6}.ink{fill:#ecebe6}.cap{fill:#3f6696}
 .arrow{stroke:#8fb6f0}.head{fill:#8fb6f0}}
 </style>"""

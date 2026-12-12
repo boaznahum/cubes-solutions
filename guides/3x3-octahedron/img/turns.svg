@@ -2,7 +2,7 @@
 .face{fill:#f2f1ec}.ln{stroke:#1f1f1c}.ink{fill:#1f1f1c}.cap{fill:#b9d3f0}
 .arrow{stroke:#1f62c8;fill:none}.head{fill:#1f62c8}
 text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-@media (prefers-color-scheme: dark){
+@media screen and (prefers-color-scheme: dark){
 .face{fill:#3a3a36}.ln{stroke:#ecebe6}.ink{fill:#ecebe6}.cap{fill:#3f6696}
 .arrow{stroke:#8fb6f0}.head{fill:#8fb6f0}}
 </style><defs><marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="head"/></marker></defs><path d="M144.5,86.9 L263.9,195.0 L135.0,234.3 Z" class="face ln" stroke-width="2" stroke-linejoin="round"/>

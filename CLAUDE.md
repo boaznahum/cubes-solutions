@@ -14,5 +14,11 @@ Read `README.md` first (purpose, layout, how to add a puzzle). Then read the REA
 - Credit every reference in the opening of the page: each video, web page, book or person a guide is built on is named with a link right under the title, in a `<p class="credit">`. A Sources or Credits section at the end can add detail, but it does not replace the opening credit. Ask Boaz where a method came from if you don't know.
 - Every new page (a puzzle page or any sub page) goes into `sitemap.xml` in the repository root, and gets a `<meta name="description">` and an absolute `<link rel="canonical">` in its `<head>`. If a page is renamed or removed, update `sitemap.xml` too. Never delete `googlec6abcc18119706a3.html` (Google's ownership check).
 - Pages are plain HTML using `guides/assets/style.css`. They must work at phone width and in dark mode. No build step and no external scripts.
+- Every guide page (puzzle or technique) has, like `guides/star-square-1/index.html`:
+  - a Print button in the crumb line: `<button type="button" class="print-btn" onclick="window.print()">Print</button>`;
+  - a contents box right after the opening text: `<nav class="toc-box" id="contents">` with `<h2 id="contents-title">Contents</h2>` and an `<ol class="toc">` linking every section. Every section `<h2>` has an `id`;
+  - a `<p class="back"><a href="#contents">↑ Contents</a></p>` at the end of each section.
+  When you add, rename or remove a section, update the contents list and the back links. Print styles and page numbers ("Page N of M") come from `style.css`; keep them working.
+- Figures' dark-mode colours go in `@media screen and (prefers-color-scheme: dark)` in `figures.py`, never plain `prefers-color-scheme`, so printed figures stay dark-on-white.
 - Writing: short sentences, lead with the answer, plain words, no over-claiming. Use the move notation the page defines.
 - Commit with clear messages and push to `main`. The site updates from `main` in about a minute, so check the live page after pushing.

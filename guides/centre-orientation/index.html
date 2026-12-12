@@ -11,16 +11,31 @@
 </head>
 <body>
 <main>
-  <div class="crumb"><a href="../">← All puzzles</a></div>
+  <div class="crumb"><a href="../">← All puzzles</a><button type="button" class="print-btn" onclick="window.print()">Print</button></div>
   <h1>Centre Orientation</h1>
   <p class="credit"><strong>Sources.</strong> <a href="https://www.speedsolving.com/wiki/index.php/Supercube">Speedsolving wiki: Supercube</a>, <a href="https://www.math.rwth-aachen.de/~Martin.Schoenert/Cube-Lovers/Dan_Hoey__Re__Supergroup.html">Dan Hoey on Cube-Lovers (1981)</a>, <a href="https://www.reddit.com/r/Cubers/wiki/center_orientation/">r/Cubers wiki: Center orientation</a>, <a href="https://alchemistmatt.com/cube/rubikcenter.html">alchemistmatt.com: rotating centres</a> and <a href="https://solvethecube.com/notation">solvethecube.com/notation</a>. What each one gave is in <a href="#sources">Sources</a>.</p>
   <p class="lead"><strong>If five centres point the right way, the sixth is either right or exactly 180° off. Never 90°.</strong> So orient five centres while you solve, and fix the last one with one sequence if needed.</p>
   <p class="note">This holds when the puzzle is a 3x3 inside, you can see which way every centre is turned, and all other pieces are solved. If more than one centre is off, see <a href="#cases">Other cases</a>.</p>
 
+  <nav class="toc-box" id="contents" aria-labelledby="contents-title">
+  <h2 id="contents-title">Contents</h2>
+  <ol class="toc">
+    <li><a href="#why">Why only 180°</a></li>
+    <li><a href="#notation">Notation</a></li>
+    <li><a href="#first">Step 1: the top centre</a></li>
+    <li><a href="#sides">Step 2: the side centres</a></li>
+    <li><a href="#rest">Step 3: solve the rest</a></li>
+    <li><a href="#last">Step 4: the last centre</a></li>
+    <li><a href="#cases">Other cases</a></li>
+    <li><a href="#sources">Sources</a></li>
+  </ol>
+  </nav>
+
   <h2 id="why">Why only 180°</h2>
   <p>A centre turns only when its own face turns, 90° per quarter turn. Each quarter turn also moves 4 corners round in a cycle, which is an odd swap. So the centres' quarter turns and the corners' swaps always change together.</p>
   <p>When every piece is solved, the corner swaps are even. So the centres' quarter turns add up to an even number. With five centres right, the sixth has an even number of quarter turns: 0 or 2. That's right or 180°.</p>
 
+  <p class="back"><a href="#contents">↑ Contents</a></p>
   <h2 id="notation">Notation</h2>
   <p>Hold the cube with one face towards you (F, front). The other faces are U (up), D (down), L (left), R (right) and B (back).</p>
   <table>
@@ -38,6 +53,7 @@
   </figure>
   <p class="note">Slice moves (<code>M</code>, <code>E</code>) carry centres to other faces. That's why the sequences in <a href="#cases">Other cases</a> use them: they lift a centre to the top, turn it there, and bring it back.</p>
 
+  <p class="back"><a href="#contents">↑ Contents</a></p>
   <h2 id="first">Step 1: the top centre</h2>
   <p>Build the top centre and the four top edges first, all pointing the right way. Leave the top corners for later.</p>
   <figure>
@@ -45,6 +61,7 @@
     <figcaption>Left: done. Right: not yet, the centre points another way.</figcaption>
   </figure>
 
+  <p class="back"><a href="#contents">↑ Contents</a></p>
   <h2 id="sides">Step 2: the side centres</h2>
   <p>Each top edge is now tied to the top centre. Each side centre is the free one. Say the R centre is wrong. Turning R would carry the UR edge off the top. So park the edge: take it off the R face, turn R, and bring it back the same way.</p>
   <figure>
@@ -59,9 +76,11 @@
   </table>
   <p>For another side, turn the whole cube so that side is on the right. Do this before the top corners, because these sequences move them.</p>
 
+  <p class="back"><a href="#contents">↑ Contents</a></p>
   <h2 id="rest">Step 3: solve the rest</h2>
   <p>Solve the rest as usual. A sequence keeps a side centre if it turns that face as far back as forward. Most beginner sequences do. Check any algorithm you're not sure of by adding up the quarter turns of each side face.</p>
 
+  <p class="back"><a href="#contents">↑ Contents</a></p>
   <h2 id="last">Step 4: the last centre</h2>
   <p>Now five centres are right, so the last one is right or 180° off. If it's 180° off, hold it on top and do:</p>
   <pre>(U R L U2 R' L') ×2</pre>
@@ -71,6 +90,7 @@
   </figure>
   <p>That's 12 turns: <code>U R L U2 R' L'</code>, then the same again. Only the top centre changes.</p>
 
+  <p class="back"><a href="#contents">↑ Contents</a></p>
   <h2 id="cases">Other cases</h2>
   <p>If you didn't orient the centres while solving, more than one can be off. With every other piece solved and at least four centres right, there are only three cases:</p>
   <figure>
@@ -119,6 +139,7 @@
   <p>Example: F and L both 90° anticlockwise. Case 2 fixes F and leaves L 180° off. Hold L on top and do <code>(U R L U2 R' L') ×2</code>.</p>
   <p class="note">If the two centres are opposite each other (say F and B), Case 2 doesn't fit directly. That case isn't on this page yet.</p>
 
+  <p class="back"><a href="#contents">↑ Contents</a></p>
   <h2 id="sources">Sources</h2>
   <ul>
     <li>The 180° sequence is the standard supercube one: <a href="https://www.speedsolving.com/wiki/index.php/Supercube">Speedsolving wiki: Supercube</a> and <a href="https://www.math.rwth-aachen.de/~Martin.Schoenert/Cube-Lovers/Dan_Hoey__Re__Supergroup.html">Dan Hoey on Cube-Lovers (1981)</a>.</li>
@@ -129,6 +150,7 @@
     <li>Every sequence on this page was checked on a computer model of the puzzle.</li>
     <li>Used on the <a href="../3x3-octahedron/">3x3 Octahedron</a>, whose tips are the centres.</li>
   </ul>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
 </main>
 </body>
 </html>

@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" role="img" aria-label="Top face from above. Left: everything solved but the centre points down, 180 degrees off. After (U R L U2 R' L') x2 every arrow points up"><style>
 .ln{stroke:#1f1f1c}.ink{fill:#1f1f1c}.grey{fill:#dcdad3}.arrow{stroke:#1f62c8;fill:none}.head{fill:#1f62c8}
 text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-@media (prefers-color-scheme: dark){
+@media screen and (prefers-color-scheme: dark){
 .ln{stroke:#ecebe6}.ink{fill:#ecebe6}.grey{fill:#8a8983}.arrow{stroke:#8fb6f0}.head{fill:#8fb6f0}}
 </style><text x="200" y="40" font-size="18" font-weight="600" class="ink" text-anchor="middle">before: centre 180° off</text>
 <text x="200" y="62" font-size="14" class="ink" text-anchor="middle">every other arrow points up</text>
