@@ -184,7 +184,19 @@
   <h2 id="step4">6. Step 4: parity and the centre disc</h2>
   <p><strong>Goal:</strong> the last swapped pair fixed, so the puzzle is solved.</p>
   <p>After Step 3, at most one pair of neighbours is swapped, in one layer. Nothing else is wrong. This is called parity.</p>
-  <p>Use the parity sequence <strong>P</strong>. It swaps the front right-down and left-down pieces and moves nothing else:</p>
+  <h3 id="step4-beginner">Beginner fix: A only</h3>
+  <p>Do <code>A B</code> five times:</p>
+  <pre>A B  A B  A B  A B  A B</pre>
+  <p>It swaps the front right-down and left-down pieces and moves nothing else.</p>
+  <ol>
+    <li><strong>Pair in the front layer:</strong> turn F so the swapped pair sits at right-down and left-down. Do <code>A B</code> five times. Turn F back.</li>
+    <li><strong>Pair in the back layer:</strong> turn B so the swapped pair sits right behind right-down and left-down. Do <code>A F</code> five times instead. Turn B back. No need to flip the puzzle.</li>
+  </ol>
+  <p>Why it works: each A swaps your pair, so after five A's it has been swapped an odd number of times and ends fixed. Each round also swaps two pieces of the other layer and turns it one click. After five rounds these cancel out: every piece of that layer is back home (checked on the model).</p>
+  <p>It takes 45 moves. Count the rounds on your fingers.</p>
+
+  <h3 id="step4-p">Shorter fix: P</h3>
+  <p>The parity sequence <strong>P</strong> does the same in 17 moves. It swaps the front right-down and left-down pieces and moves nothing else:</p>
   <pre>P = F' B / B2 / B' / F / B2 / B / B2 / B2 /</pre>
   <figure>
     <img src="img/step4.svg" alt="P swaps the front RD and LD pieces only">
@@ -198,7 +210,7 @@
     <img src="img/step4-flip.svg" alt="Five frames: a pair swapped at back L and LU; after flipping the puzzle it is in front; F' brings it to RD and LD; P fixes it; F and flipping back give the solved puzzle">
     <figcaption>One example: flip, F', P, then F and flip back.</figcaption>
   </figure>
-  <p><strong>Centre disc.</strong> Each <code>/</code> turns the disc's halves. A, P, the 3-cycles and <code>/ F /</code> all use an even number of <code>/</code> moves, so they never change the disc. If the disc looks split (two colours) when you start Step 2, do one <code>/</code> first and then carry on.</p>
+  <p><strong>Centre disc.</strong> Each <code>/</code> turns the disc's halves. A, P, <code>A B</code> five times, the 3-cycles and <code>/ F /</code> all use an even number of <code>/</code> moves, so they never change the disc. If the disc looks split (two colours) when you start Step 2, do one <code>/</code> first and then carry on.</p>
   <p class="note">All sequences in this guide were checked on a computer model of the puzzle as described in Section 1, with 6 equal pieces per layer and the slice on the right. If your puzzle also has a middle layer, the same sequences still move the front and back pieces this way, but you may need one more step to fix the middle.</p>
 
   <p class="back"><a href="#contents">↑ Contents</a></p>
