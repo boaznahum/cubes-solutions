@@ -52,6 +52,7 @@ figcaption { color: var(--muted); font-size: .9rem; margin-top: 6px; }
 .print-btn { float: right; font: inherit; font-size: .9rem; padding: 4px 12px; color: var(--accent);
              background: var(--card); border: 1px solid var(--line); border-radius: 8px; cursor: pointer; }
 .print-btn:hover, .print-btn:focus-visible { border-color: var(--accent); }
+a.print-btn { margin-right: 8px; text-decoration: none; }
 .player { border: 1px solid var(--line); background: var(--card); border-radius: 10px; padding: 10px 12px; margin: 16px 0 24px; }
 .player svg { width: 100%; max-width: 520px; height: auto; display: block; margin: 0 auto; }
 .player .pl-top { fill: #4f8fe6; } .player .pl-bot { fill: #41b36b; }
