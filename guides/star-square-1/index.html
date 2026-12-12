@@ -78,7 +78,7 @@
 
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <h2 id="step1">3. Step 1: line up the slice</h2>
-  <p>Start each solve in a position where <code>/</code> can turn.</p>
+  <p><strong>Goal:</strong> both layers lined up with the slice, so <code>/</code> can turn, and the centre disc one colour on the front.</p>
   <ol>
     <li>Turn F and B until both layers click into line with the slice cut.</li>
     <li>Check the centre disc. Its two halves turn with the slice, so after an odd number of <code>/</code> moves the disc looks split across the puzzle. If you see two colours on the front, do one <code>/</code> now (see Step 4).</li>
@@ -91,7 +91,7 @@
 
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <h2 id="step2">4. Step 2: separate the front and back colours</h2>
-  <p>Goal: all 6 blue pieces in the front layer and all 6 green pieces in the back. Order doesn't matter yet; that's Step 3. (On Boaz's puzzle the centre disc is the other way round: green in front, blue in the back.)</p>
+  <p><strong>Goal:</strong> all 6 blue pieces in the front layer and all 6 green pieces in the back. Order doesn't matter yet; that's Step 3. (On Boaz's puzzle the centre disc is the other way round: green in front, blue in the back.)</p>
   <p>The tool is a 3-move sequence that trades exactly <strong>one</strong> front piece with <strong>one</strong> back piece:</p>
   <pre>/ F /</pre>
   <figure>
@@ -113,15 +113,49 @@
 
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <h2 id="step3">5. Step 3: put each layer in order</h2>
-  <p>Goal: the side colours run in the right order all the way round each layer, and the two layers line up.</p>
-  <p>The base move is <strong>A</strong>, which swaps two pairs at the lower end of the slice:</p>
+  <p><strong>Goal:</strong> the side colours run in the right order all the way round each layer, and the two layers line up. At the end the puzzle is solved, or two neighbouring pieces in one layer are swapped. Step 4 fixes that pair.</p>
+  <p>The beginner way below uses one sequence, A, and has two parts: first the front layer, then the back. A faster way with 3-cycles is at the end of this step.</p>
+
+  <h3 id="step3-a">The tool: A</h3>
   <pre>A = / B / F' B' / F /</pre>
   <ul>
-    <li>Front: swaps the pieces at <strong>right-down</strong> and <strong>left-down</strong>.</li>
+    <li>Front: swaps the pieces at <strong>right-down</strong> and <strong>left-down</strong>. They sit next to each other, at the lower end of the slice.</li>
     <li>Back: swaps the two back pieces right behind them.</li>
     <li>Nothing else moves.</li>
   </ul>
-  <p>Do A twice, with a layer turn in between, and you get a clean <strong>3-cycle</strong>: three pieces in one layer trade places and nothing else moves.</p>
+  <figure>
+    <img src="img/step3-a.svg" alt="Before and after A with lettered pieces: front RD and LD swap, and back RD and LD swap. Nothing else moves">
+    <figcaption>What A moves. Coloured pieces move, grey ones stay put.</figcaption>
+  </figure>
+  <p>To swap any other two neighbours in the front, turn F until they are at right-down and left-down, do A, then turn F back the same number of clicks.</p>
+
+  <h3 id="step3-front">3a. The front layer</h3>
+  <p><strong>Goal:</strong> the front layer in order all the way round, except that the last two pieces may be swapped. Ignore the back layer for now.</p>
+  <ol>
+    <li>Choose one front piece as your reference, say the blue piece with orange on its side. It stays where it is. Every other piece is placed relative to it.</li>
+    <li>Fill the spots one by one, going clockwise from the reference. For each spot, find the piece that belongs there. If it isn't there yet, swap it with its anticlockwise neighbour (F to set up, A, F back). Repeat until it reaches its spot.</li>
+    <li>Stop when three spots are filled. The last two pieces are now either right or swapped with each other. Leave them as they are: part 3b takes care of them.</li>
+  </ol>
+  <p>Each A also swaps two pieces in the back. That's fine: the back gets sorted in part 3b.</p>
+  <p class="note">For advanced solvers: before each A, you can also turn B so the back pair you want swapped sits right behind right-down and left-down. Turn B back afterwards. Then each A helps both layers.</p>
+
+  <h3 id="step3-back">3b. The back layer</h3>
+  <p><strong>Goal:</strong> the back layer in order and lined up with the front. The front stays in order, except perhaps its last two pieces.</p>
+  <ol>
+    <li>Flip the puzzle: roll it over, top edge towards you, so the back layer faces you and the slice stays on the right. The layer you sorted in 3a is now at the back.</li>
+    <li>Mark the last two pieces of that sorted layer, the ones left from 3a. If both were right, mark them anyway.</li>
+    <li>Sort the layer that faces you the same way as in 3a, but this time fill <strong>all</strong> the spots.</li>
+    <li>Before each A, also turn B so the two marked pieces sit right behind right-down and left-down. After A, turn F and B back. Each A then swaps the marked pair too, and nothing else in the sorted layer moves.</li>
+    <li>Line up the layers: turn one layer until its side colours match the other layer's, piece by piece.</li>
+  </ol>
+  <figure>
+    <img src="img/step3-align.svg" alt="Before: both layers in order but the back is two clicks off. After B2: each back piece sits behind the front piece with the same number">
+    <figcaption>Both layers are in order but don't line up. B2 turns the back until each piece sits behind its partner.</figcaption>
+  </figure>
+  <p>Now the puzzle is solved, or only the two marked pieces are swapped. If they are, go to Step 4. You can flip the puzzle back first or stay as you are.</p>
+
+  <h3 id="step3-fast">Faster way: 3-cycles</h3>
+  <p>Do A twice, with a layer turn in between, and you get a <strong>3-cycle</strong>: three pieces in one layer trade places and nothing else moves. The other layer is left alone, so you don't need the marked pair.</p>
   <table>
     <tr><th>Sequence</th><th>Layer</th><th>What happens</th></tr>
     <tr><td><code>A F' A F</code></td><td>Front</td><td>right-down → left, left → left-down, left-down → right-down</td></tr>
@@ -130,30 +164,20 @@
     <tr><td><code>A B A B'</code></td><td>Back</td><td>left-down → right-down, left → left-down, right-down → left</td></tr>
   </table>
   <figure>
-    <img src="img/step3.svg" alt="Before and after maps with lettered pieces. A swaps front LD and RD and back LD and RD. A F' A F: front RD to L, LD to RD, L to LD. A F A F': front R to RD, RD to LD, LD to R. A B' A B: back R to RD, RD to LD, LD to R. A B A B': back RD to L, LD to RD, L to LD">
-    <figcaption>What moves where. Coloured pieces move, grey ones stay put. Follow a letter from the left picture to the right one.</figcaption>
+    <img src="img/step3-cycles.svg" alt="Before and after maps with lettered pieces. A F' A F: front RD to L, LD to RD, L to LD. A F A F': front R to RD, RD to LD, LD to R. A B' A B: back R to RD, RD to LD, LD to R. A B A B': back RD to L, LD to RD, L to LD">
+    <figcaption>What each 3-cycle moves. Follow a letter from the left picture to the right one.</figcaption>
   </figure>
-  <p>How to use them:</p>
-  <ol>
-    <li><strong>Front layer.</strong> Choose one piece as your fixed reference, say the blue piece with orange on its side. Work out where each other piece should sit relative to it.</li>
-    <li>Find three pieces that need to cycle. Turn F so they sit in the three positions of one of the front 3-cycles, do it, then turn F back.</li>
-    <li>Repeat until the front layer runs in order all the way round.</li>
-    <li><strong>Back layer.</strong> Do the same with B setups and the back 3-cycles.</li>
-    <li><strong>Line up the layers.</strong> Turn B until the back side colours match the front ones next to them.</li>
-  </ol>
+  <p>Find three pieces that need to cycle. Turn F (or B) so they sit in the three positions of one of the 3-cycles, do it, then turn back. Repeat until the layer is in order, then line up the layers as in 3b.</p>
   <figure>
     <img src="img/step3-example.svg" alt="Four front views: pieces at LD, L and LU out of order; F' moves them to RD, LD and L; A F' A F cycles them; F turns the layer back and it is solved">
     <figcaption>One example. F' sets the three pieces up at RD, LD and L. <code>A F' A F</code> cycles them. F undoes the setup.</figcaption>
-  </figure>
-  <figure>
-    <img src="img/step3-align.svg" alt="Before: both layers in order but the back is two clicks off. After B2: each back piece sits behind the front piece with the same number">
-    <figcaption>Both layers are in order but don't line up. B2 turns the back until each piece sits behind its partner.</figcaption>
   </figure>
   <p>If the last two pieces in a layer are swapped and no 3-cycle fixes them, that's parity. Go to Step 4.</p>
 
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <h2 id="step4">6. Step 4: parity and the centre disc</h2>
-  <p>Parity means two pieces are swapped and nothing else is wrong. 3-cycles can't fix it. There are two cases.</p>
+  <p><strong>Goal:</strong> the last swapped pair fixed, so the puzzle is solved.</p>
+  <p>Parity means two pieces are swapped and nothing else is wrong. 3-cycles can't fix it. After the beginner Step 3 only the second case below can happen. The first case can happen with the 3-cycle way.</p>
   <p><strong>Both layers have a swapped pair.</strong> Turn F so the two swapped front pieces are at right-down and left-down. Turn B so the two swapped back pieces are right behind them. Do A once. That fixes both layers.</p>
   <figure>
     <img src="img/step4-both.svg" alt="Before: front RD and LD swapped and the two back pieces behind them swapped. After A: both layers fixed">

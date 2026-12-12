@@ -131,6 +131,60 @@ def colours_ok(s):
     return all(p < 6 for p in s[:6])
 
 
+# ---------------------------------------------------------------- beginner Step 3
+# The page's beginner method (Boaz's layout), done the way a person does it.
+TURN = {0: "", 1: "{L}", 2: "{L}2", 3: "{L}3", 4: "{L}2'", 5: "{L}'"}
+
+
+def turns(layer, k):
+    return TURN[k % 6].format(L=layer)
+
+
+def setup_a(i, j=None):
+    """Bring front neighbours at i (and clockwise of it, i+1) to RD, LD with F; if j is given,
+    bring back neighbours j, j+1 to back RD, LD with B; do A; turn both back."""
+    k = (2 - i) % 6
+    pre = [turns("F", k)]
+    post = [turns("F", -k)]
+    if j is not None:
+        m = (j - 2) % 6
+        pre.append(turns("B", m))
+        post.append(turns("B", -m))
+    return " ".join(x for x in pre + [A] + post if x)
+
+
+def sort_front(s, spots, pair=None):
+    """Fill the spots clockwise after the reference piece (the piece at RU), one neighbour swap
+    at a time. pair: two back pieces to swap with every A (they are put at back RD, LD)."""
+    ref = s[0]
+    goal = list(START[:6] if ref < 6 else run("flip")[:6])   # the solved order, clockwise
+    for k in range(1, spots + 1):
+        want = goal[(goal.index(ref) + k) % 6]
+        while s.index(want) != k:
+            i = s.index(want) - 1                    # swap it with its anticlockwise neighbour
+            j = None
+            if pair:
+                a, b = s.index(pair[0]) - 6, s.index(pair[1]) - 6
+                j = a if (a + 1) % 6 == b else b
+                assert (j + 1) % 6 in (a, b), "the pair must be neighbours"
+            s = run(setup_a(i, j), s)
+    return s
+
+
+def beginner_step3(s):
+    """3a: front in order but the last two spots. 3b: flip, sort the other layer fully,
+    every A also swapping the first layer's last two pieces. Returns the end state."""
+    s = sort_front(s, 3)                             # spots 4 and 5 are left: right or swapped
+    pair = (s[4], s[5])
+    s = run("flip", s)
+    return sort_front(s, 4, pair)
+
+
+def same_up_to_turns(s, goal):
+    return any(run(f"{turns('F', i)} {turns('B', j)}".strip(), s) == goal if (i or j) else s == goal
+               for i in range(6) for j in range(6))
+
+
 def main():
     for seq, want in CHECKS.items():
         got = moved(run(seq))
@@ -175,6 +229,28 @@ def main():
     t = run("flip F'", s)
     assert run(P, t) == run("flip F'")
     print("ok  worked examples")
+    # Beginner Step 3 on random puzzles with each layer one colour: it ends solved, or with
+    # only the first layer's last two pieces swapped (now at the back, after the flip).
+    import random
+    rnd = random.Random(1)
+    solved = run("flip")
+    ends = {"solved": 0, "pair": 0}
+    for _ in range(3000):
+        f, b = list(range(6)), list(range(6, 12))
+        rnd.shuffle(f); rnd.shuffle(b)
+        s0 = tuple(f + b)
+        s = sort_front(s0, 3)
+        a, b2 = s[4], s[5]
+        e = beginner_step3(s0)
+        if same_up_to_turns(e, solved):
+            ends["solved"] += 1
+        else:
+            t = list(e); i, j = t.index(a), t.index(b2); t[i], t[j] = t[j], t[i]
+            assert i >= 6 and j >= 6 and same_up_to_turns(tuple(t), solved), "beginner Step 3 failed"
+            ends["pair"] += 1
+    assert ends["solved"] and ends["pair"]
+    print(f"ok  beginner Step 3 on 3000 random puzzles: {ends['solved']} solved, "
+          f"{ends['pair']} with only the first layer's last pair swapped")
 
 
 if __name__ == "__main__":

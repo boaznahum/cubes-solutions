@@ -277,33 +277,35 @@ def before_after(f, x1, x2, cy, R, seq, short, base, cls):
 
 
 def step3():
-    """What A and the four 3-cycles move. Everything is read from the model."""
+    """What A moves (step3-a.svg) and what the four 3-cycles move (step3-cycles.svg). Read from the model."""
     import model
     A = model.A
-    f = Fig(760, 790, "Step 3 tools: what moves where")
+    f = Fig(760, 300, "A swaps two neighbours in each layer")
     R, cyA = 50, 140
     f.text(24, 66, "A = / B / F' B' / F /", size=14, bold=True)
     for (x1, x2), base, cls, layer in (((80, 250), 0, "topc", "front"), ((450, 620), 6, "botc", "back")):
         mv = before_after(f, x1, x2, cyA, R, A, "A", base, cls)
         f.text((x1 + x2) / 2, cyA + R + 38, f"{layer}: " + " and ".join(sorted({a for a, _ in mv})) + " swap",
                size=11.5, anchor="middle")
-    f.text(24, cyA + R + 64, "A swaps two pairs at the lower end of the slice, in both layers at once. "
+    f.text(24, cyA + R + 64, "A swaps the two pieces at the lower end of the slice, in both layers at once. "
                              "Nothing else moves.", size=11.5, cls="quiet")
-    f.add(f'<line x1="24" y1="{cyA + R + 84}" x2="736" y2="{cyA + R + 84}" class="edge" stroke-width="1" opacity="0.35"/>')
-    f.text(24, cyA + R + 116, "3-cycles: A, one layer turn, A, turn back. Three pieces of one layer trade places.",
-           size=14, bold=True)
-    cycles = [(f"{A} F' {A} F", "A F' A F", 0, "topc"), (f"{A} F {A} F'", "A F A F'", 0, "topc"),
-              (f"{A} B' {A} B", "A B' A B", 6, "botc"), (f"{A} B {A} B'", "A B A B'", 6, "botc")]
-    slots = [((80, 250), 400), ((450, 620), 400), ((80, 250), 615), ((450, 620), 615)]
-    for (seq, short, base, cls), ((x1, x2), cy) in zip(cycles, slots):
+    f.text(24, cyA + R + 82, "Letters are front pieces, numbers are back pieces. Back layer seen from the front.",
+           size=11.5, cls="quiet")
+    f.save("step3-a.svg")
+
+    f = Fig(760, 520, "3-cycles: A, one layer turn, A, turn back")
+    for_cycles = [(f"{A} F' {A} F", "A F' A F", 0, "topc"), (f"{A} F {A} F'", "A F A F'", 0, "topc"),
+                  (f"{A} B' {A} B", "A B' A B", 6, "botc"), (f"{A} B {A} B'", "A B A B'", 6, "botc")]
+    slots = [((80, 250), 130), ((450, 620), 130), ((80, 250), 345), ((450, 620), 345)]
+    for (seq, short, base, cls), ((x1, x2), cy) in zip(for_cycles, slots):
         mv = before_after(f, x1, x2, cy, R, seq, short, base, cls)
         layer = "front" if base == 0 else "back"
         f.text((x1 + x2) / 2, cy + R + 38, f"{layer}: " + ", ".join(f"{a} → {b}" for a, b in mv),
                size=11.5, anchor="middle")
-    f.text(24, 746, "Coloured = moves, grey = stays put. Letters are front pieces, numbers are back pieces.",
+    f.text(24, 476, "Coloured = moves, grey = stays put. Letters are front pieces, numbers are back pieces.",
            size=11.5, cls="quiet")
-    f.text(24, 764, "The other layer doesn't change. Back layer seen from the front.", size=11.5, cls="quiet")
-    f.save("step3.svg")
+    f.text(24, 494, "The other layer doesn't change. Back layer seen from the front.", size=11.5, cls="quiet")
+    f.save("step3-cycles.svg")
 
 
 def step4():
