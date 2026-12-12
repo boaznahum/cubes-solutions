@@ -13,7 +13,7 @@ STYLE = """<style>
 .ink{fill:#161614}.quiet{fill:#3f3e3a}.edge{stroke:#3a3935}.tint{fill:#dcdad2}.cut{stroke:#161614}
 .c1{fill:#3d7fe0}.c2{fill:#ef6a3c}.s1{stroke:#1d5fd0}.s2{stroke:#d9481c}
 .arrow{stroke:#161614;fill:none}.head{fill:#161614}.bad{stroke:#d32020}
-.pc{fill:#161614}.discA{fill:#1f9e63}.discB{fill:#d23f7a}.topc{fill:#4f8fe6}.botc{fill:#41b36b}.hand{fill:#c99a6e;fill-opacity:.6}.halo{stroke:#ffffff;stroke-opacity:.85}
+.pc{fill:#161614}.discA{fill:#1f9e63}.discB{fill:#d23f7a}.topc{fill:#4f8fe6}.botc{fill:#41b36b}.hand{fill:#c99a6e;fill-opacity:.6}.halo{stroke:#ffffff;stroke-opacity:.85}.pair{stroke:#f08a24}
 text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 @media screen and (prefers-color-scheme: dark){
 .ink{fill:#f2f1ec}.quiet{fill:#c9c7be}.edge{stroke:#c9c7be}.tint{fill:#45443f}.cut{stroke:#f2f1ec}
@@ -218,7 +218,7 @@ def step2():
     frames = [("Before: one wrong piece in each layer", before, None, []),
               ("After / F /", after, "/ F /", [])]
     wrong = [before[i] for i in range(12) if (before[i] < 6) != (i < 6)]
-    frames_two_layers(f, frames, (140, 340), 62, label=letter, marks=wrong, y_top=170, y_bot=340)
+    frames_two_layers(f, frames, (140, 340), 62, label=letter, marks=tuple(wrong), y_top=170, y_bot=340)
     # legend, worked out from the model
     cross, slide, stay = [], [], []
     for p in range(12):
@@ -249,18 +249,21 @@ def step2():
 
 
 def before_after(f, x1, x2, cy, R, seq, short, base, cls):
-    """One layer before and after seq. Letters follow the pieces; coloured = moves, grey = stays."""
+    """One layer before and after seq. Before = the state seq fixes, after = in order.
+    Letters follow the pieces; coloured and thick = moves, grey = stays."""
     import model
-    after = model.run(seq)
+    before = model.run(model.invert(seq))
+    after = model.START
+    assert model.run(seq, before) == after
     letter = (lambda p: "ABCDEF"[p]) if base == 0 else (lambda p: str(p - 5))
     order = list(ANG)
-    moving = {after[base + k] for k in range(6) if after[base + k] != base + k}
-    for cx, st in ((x1, model.START), (x2, after)):
+    moving = {before[base + k] for k in range(6) if before[base + k] != base + k}
+    for cx, st in ((x1, before), (x2, after)):
         for k, n in enumerate(order):
             piece = st[base + k]
             assert (piece < 6) == (base == 0), "piece changed layer"
             c = f"{cls} edge" if piece in moving else "tint edge"
-            f.wedge(cx, cy, R, ANG[n], c, 'stroke-width="2"')
+            f.wedge(cx, cy, R, ANG[n], c, 'stroke-width="4.5"' if piece in moving else 'stroke-width="2"')
             x, y = pt(cx, cy, 0.6 * R, ANG[n])
             f.text(x, y + 5, letter(piece), size=15, bold=True,
                    cls="pc" if piece in moving else "quiet", anchor="middle")
@@ -271,8 +274,8 @@ def before_after(f, x1, x2, cy, R, seq, short, base, cls):
         f.text(x, y + 4, n, size=11, cls="quiet", anchor="middle")
     step_arrow(f, x1 + R + 30, x2 - R - 8, cy, short)
     # where each moving piece goes, in slot names
-    src = {p: order[p - base] for p in moving}
-    dst = {after[base + k]: order[k] for k in range(6) if after[base + k] in moving}
+    src = {before[base + k]: order[k] for k in range(6) if before[base + k] in moving}
+    dst = {p: order[p - base] for p in moving}
     return [(src[p], dst[p]) for p in sorted(moving)]
 
 
@@ -389,14 +392,17 @@ def slice_move():
 
 # ---------------------------------------------------------------- model-drawn pictures
 
-def draw_state(f, cx, cy, R, s, base, label=None, marks=(), names=False):
+def draw_state(f, cx, cy, R, s, base, label=None, marks=(), names=False, pair=()):
     """One layer of model state s. base 0 = front, 6 = back (both seen from the front)."""
     order = list(ANG)
-    for n, a in ANG.items():
+    rank = lambda n: (s[base + order.index(n)] in pair) * 2 + (s[base + order.index(n)] in marks)
+    for n, a in sorted(ANG.items(), key=lambda kv: rank(kv[0])):   # outlined pieces drawn last, on top
         piece = s[base + order.index(n)]
         cls = "topc" if piece < 6 else "botc"
-        thick = piece in marks
-        f.wedge(cx, cy, R, a, f"{cls} edge", 'stroke-width="4.5"' if thick else "")
+        if piece in pair:
+            f.wedge(cx, cy, R, a, f"{cls} pair", 'stroke-width="5"')
+        else:
+            f.wedge(cx, cy, R, a, f"{cls} edge", 'stroke-width="4.5"' if piece in marks else "")
         t = label(piece) if label else None
         if t:
             x, y = pt(cx, cy, 0.62 * R, a)
@@ -413,12 +419,35 @@ def step_arrow(f, x1, x2, y, move):
     f.path(f"M{x1 + 4:.1f} {y}L{x2 - 4:.1f} {y}")
 
 
-def frames_two_layers(f, frames, xs, R, label=None, marks=(), y_top=165, y_bot=320):
-    """frames: [(title, state, move into this frame or None, caption lines)]."""
+def changed(a, b):
+    """Pieces that changed place from a to b, not counting whole-layer turns or a flip
+    (those move every piece of a layer; bolding them all would hide the real change)."""
+    import model
+    best = None
+    for fl in ("", "flip"):
+        for i in range(6):
+            for j in range(6):
+                mv = " ".join(x for x in (fl, model.turns("F", i), model.turns("B", j)) if x)
+                t = model.run(mv, a) if mv else a
+                c = tuple(p for p in range(12) if t.index(p) != b.index(p))
+                if best is None or len(c) < len(best):
+                    best = c
+    return best
+
+
+def frames_two_layers(f, frames, xs, R, label=None, marks="moves", y_top=165, y_bot=320, pair=()):
+    """frames: [(title, state, move into this frame or None, caption lines)].
+    marks="moves": thick = the pieces that moved to get to this frame (first frame: that will move)."""
     for i, ((title, s, move, cap), cx) in enumerate(zip(frames, xs)):
         f.text(cx, 70, title, bold=True, anchor="middle")
-        draw_state(f, cx, y_top, R, s, 0, label, marks)
-        draw_state(f, cx, y_bot, R, s, 6, label, marks)
+        if marks == "moves":
+            m = changed(frames[i - 1][1], s) if i else changed(s, frames[1][1])
+        elif marks == "layers":                     # pieces that just changed layer
+            m = tuple(p for p in range(12) if i and (s.index(p) < 6) != (frames[i - 1][1].index(p) < 6))
+        else:
+            m = marks
+        draw_state(f, cx, y_top, R, s, 0, label, m, pair=pair)
+        draw_state(f, cx, y_bot, R, s, 6, label, m, pair=pair)
         for j, line in enumerate(cap):
             f.text(cx, y_bot + R + 32 + 17 * j, line, size=11.5, cls="ink" if j == 0 else "quiet",
                    anchor="middle")
@@ -466,9 +495,9 @@ def step2_use():
         frames.append((str(i + 1), s, mv, ["one colour", "per layer"] if last else caps[mv]))
     assert model.colours_ok(s)
     f = Fig(760, 450, "Example: 2 wrong pieces in each layer")
-    frames_two_layers(f, frames, (105, 227, 349, 471, 593, 715), 40,
+    frames_two_layers(f, frames, (105, 227, 349, 471, 593, 715), 40, marks="layers",
                       y_top=160, y_bot=280)
-    f.text(24, 404, "A green piece in front or a blue piece in the back is in the wrong layer. Both seen from the front.",
+    f.text(24, 404, "A green piece in front or a blue piece in the back is in the wrong layer. Thick = just changed layer.",
            size=11.5, cls="quiet")
     f.text(24, 422, "Blue = front colour, green = back colour.", size=11.5, cls="quiet")
     f.save("step2-use.svg")
@@ -525,7 +554,9 @@ def step3a_example():
     cy, R, xs = 160, 56, (115, 305, 495, 685)
     for i, ((title, st, _, cap), cx) in enumerate(zip(frames, xs)):
         f.text(cx, 70, title, bold=True, anchor="middle")
-        moved_now = () if i == 0 else tuple(st[k] for k in range(6) if st[k] != frames[i - 1][1][k])
+        nxt = frames[1][1] if i == 0 else None
+        moved_now = (tuple(st[k] for k in range(6) if st[k] != nxt[k]) if i == 0 else
+                     tuple(st[k] for k in range(6) if st[k] != frames[i - 1][1][k]))
         draw_state(f, cx, cy, R, st, 0, label=number, marks=moved_now, names=(i == 0))
         for j, line in enumerate(cap):
             f.text(cx, cy + R + 44 + 17 * j, line, size=11.5, cls="ink" if j == 0 else "quiet", anchor="middle")
@@ -533,7 +564,7 @@ def step3a_example():
             step_arrow(f, xs[i - 1] + R + (24 if i == 1 else 6), cx - R - 6, cy, "")
     last = frames[-1][1]
     assert [number(p) for p in last[4:6]] == ["6", "5"]
-    f.text(24, 322, "Numbers show where each piece belongs: 1 at RU, 2 at R, and so on clockwise. Thick = just swapped.",
+    f.text(24, 322, "Numbers show where each piece belongs: 1 at RU, 2 at R, and so on clockwise. Thick = the pieces that swap.",
            size=11.5, cls="quiet")
     f.text(24, 339, "The last two, 5 and 6, are left swapped: 3b takes care of them. The back layer isn't shown.",
            size=11.5, cls="quiet")
@@ -558,9 +589,9 @@ def step3b_example():
     assert t == model.run("flip")
     frames.append(("Line up", t, model.EX_3B_ALIGN, ["solved", "(flipped)"]))
     f = Fig(860, 490, "Example 3b: flip, sort the other layer, the marked pair swaps with every A")
-    frames_two_layers(f, frames, (100, 230, 360, 490, 620, 760), 42, label=number, marks=pair,
+    frames_two_layers(f, frames, (100, 230, 360, 490, 620, 760), 42, label=number, pair=pair,
                       y_top=165, y_bot=300)
-    f.text(24, 446, "Thick = the marked pair from 3a. After the flip the green layer faces you; its numbers run anticlockwise.",
+    f.text(24, 446, "Orange = the marked pair from 3a. Thick = the pieces that moved. After the flip the green layer faces you.",
            size=11.5, cls="quiet")
     f.text(24, 464, "Three rounds: the marked pair swaps three times, an odd number, so it ends fixed. Both layers seen from the front.",
            size=11.5, cls="quiet")
@@ -607,7 +638,7 @@ def step4_flip():
               ("P", model.run(f"flip F' {P}", s0), "P", ["pair fixed"]),
               ("F, flip", model.run(model.EX_PARITY, s0), "F flip", ["solved"])]
     f = Fig(790, 470, "Swapped pair only in the back: turn the puzzle over")
-    frames_two_layers(f, frames, (125, 277, 429, 581, 733), 44, label=number, marks=(10, 11),
+    frames_two_layers(f, frames, (125, 277, 429, 581, 733), 44, label=number, pair=(10, 11),
                       y_top=160, y_bot=300)
     f.text(24, 426, "Flip = roll the whole puzzle over, top edge towards you, so the slice stays on the right.",
            size=11.5, cls="quiet")
@@ -653,8 +684,8 @@ def animations():
         return {"start": list(start), "marks": list(marks), "groups": groups, "steps": steps}, s
 
     out = {}
-    out["a"], end = build(model.START, [A], ["Front RD and LD swap. Back RD and LD swap. Nothing else moves."])
-    assert end == model.run(A)
+    out["a"], end = build(model.run(A), [A], ["Front RD and LD swap back. Back RD and LD too. Nothing else moves."])
+    assert end == model.START
 
     s = model.S_STEP3B
     caps = []
@@ -667,7 +698,7 @@ def animations():
 
     pair = (after3a[4], after3a[5])
     rounds = ["flip"] + model.EX_3B + [model.EX_3B_ALIGN]
-    caps, s = ["Flipped: the green layer faces you, the marked pair (thick) is at the back."], model.run("flip", after3a)
+    caps, s = ["Flipped: the green layer faces you, the marked pair (orange) is at the back."], model.run("flip", after3a)
     for seq in model.EX_3B:
         t = model.run(seq, s)
         caps.append("%s and %s swap, and the marked pair swaps too." % tuple(swapped_numbers(s, t, 0)))
