@@ -12,7 +12,7 @@ A Square-1 variant with a six-pointed star face: 6 pieces per layer and one slic
 | `cheat-sheet.html` | Every sequence on one printed A4 page, with small before/after pictures (`img/cheat-*.svg`, drawn by `figures.py`). Check it still prints on one page after any change |
 | `model.py` | The puzzle model; asserts what every sequence on the page does |
 | `figures.py` | Draws every picture in `img/`: `check`, `hold`, `notation`, `slice`, `step1`, `step2`, `step2-use`, `step3-a`, `step3a-example`, `step3b-example`, `step3-cycles`, `step3-example`, `step3-align`, `step4-a`, `step4`, `step3-both`, `step4-flip` (`.svg`). The `step2` map and the worked examples are drawn from `model.py` states |
-| `anim.js` | Animation data for the page's players (A, the 3a and 3b examples, A B five times): every state after every move, from `model.py`. Written by `figures.py`; the player is `guides/assets/player.js` |
+| `anim.js` | Animation data for the page's players (A, the 3a and 3b examples, A H' five times): every state after every move, from `model.py`. Written by `figures.py`; the player is `guides/assets/player.js` |
 | `HANDOFF.md` | Notes for a new session: where the work stopped and how Boaz wants it done |
 | `img/photo.jpg` | Boaz's puzzle (used on the main page card) |
 
@@ -28,7 +28,7 @@ Moves:
 | Move | Meaning |
 | --- | --- |
 | `F` | Front layer one click (60°) clockwise, as you look at it |
-| `B` | Back layer one click clockwise, seen from behind (it looks anticlockwise from the front) |
+| `H` | Back layer one click clockwise **as seen from the front**. Not the 3x3 `B`: `H` = `B'`, `H'` = `B`. Boaz chose `H` (2026-12-12) so every turn is described from the front, and a new letter so cubers don't read it as `B` by habit. The page never writes `B`; `model.py` still accepts `B` only to check `H` = `B'` |
 | `'`, `2` | Turn the other way, turn two clicks |
 | `/` | Right half turned 180° about the left-right axis; its front and back pieces trade places |
 | `flip` | Not a puzzle move: roll the whole puzzle over, top edge towards you, so the back layer faces you and the slice stays on the right |
@@ -56,11 +56,12 @@ These names are this site's own. Square-1 puzzles have no standard names for pie
 | Name | Moves | Effect |
 | --- | --- | --- |
 | Exchange | `/ F /` | front LU goes to back RD; back RU comes to front LD |
-| A | `/ B / F' B' / F /` | swaps front RD↔LD and back RD↔LD |
+| A | `/ H' / F' H / F /` | swaps front RD↔LD and back RD↔LD |
 | Front 3-cycles | `A F' A F`, `A F A F'` | three front pieces, back unchanged |
-| Back 3-cycles | `A B' A B`, `A B A B'` | three back pieces, front unchanged |
-| P (parity) | `F' B / B2 / B' / F / B2 / B / B2 / B2 /` | swaps front RD↔LD only |
-| Worked examples | `F' F' B' / F / B2 B / F /`, `F' A F' A F F`, `B2`, `flip F' P F flip` | the examples drawn on the page. The `/ F /` map starts from the bad state it fixes (`S_STEP2_MAP`: green at front LU, blue at back RU). The Step 2 example starts from a drawn state (`S_STEP2`: 2 wrong pieces per layer); the others start from the state the sequence solves |
+| Back 3-cycles | `A H A H'`, `A H' A H` | three back pieces, front unchanged |
+| P (parity) | `F' H' / H2' / H / F / H2' / H' / H2' / H2' /` | swaps front RD↔LD only |
+| Beginner parity | `(A H')` × 5 | swaps front RD↔LD only; a back pair: flip first |
+| Worked examples | `F' F' H / F / H3 / F /`, `F' A F' A F F`, `H2'`, the 3a/3b rounds (`EX_3A`, `EX_3B`), `flip F' P F flip` | the examples drawn on the page. The `/ F /` map starts from the bad state it fixes (`S_STEP2_MAP`: green at front LU, blue at back RU). The Step 2 example starts from a drawn state (`S_STEP2`: 2 wrong pieces per layer); the others start from the state the sequence solves |
 
 ## Open items
 
@@ -73,10 +74,12 @@ No outside source is known. Boaz (2026-12-04): "I don't know where it comes from
 
 ## Planned changes (Boaz, 2026-12-12)
 
+These notes were written before the H notation: a `B` in them is the 3x3 `B` (= `H'`).
+
 Boaz's priorities:
 
 1. **Split Step 3 (put each layer in order): it is too complicated.** Make a beginner version first. Being worked out with Boaz question by question. Checked so far: `A` with F setup turns (`F^k A F^-k`) can put the front layer in any order, because `A` swaps two neighbouring front pieces (RD, LD); at most 6 `A`s are needed (model check, 2026-12-12). Each `A` also swaps back RD and LD, so the back gets shuffled while you do the front.
-   Boaz's beginner layout so far (2026-12-12): sub-step 1: with `A` (+ F setups), get the front layer in order except two swapped pieces; the last pair is left for a later step. Beginners ignore the back. Note for advanced solvers: turn B before `A` (and back after) to choose which back pair swaps, so the back gets useful swaps too. Sub-step 2 (back), Boaz's correction: flip the puzzle so the back layer faces you and sort it the same way, all the way (no pair left). Before each `A`, B puts the leftover pair of the first layer (now at the back) at RD/LD, so every `A` toggles it. Result: two possible states, solved, or only that one pair of the first layer swapped. Model check (2026-12-12): `A` with F and B turns reaches all 6!·6! = 518400 layer-sorted states, so `P` is not needed: a lone front swap is fixed by 5 `A`s that move every back piece one place (`A B A B' B2 A B2' B3 A B3 B2' A B2`, then `B'`). Each `A` toggles the front pair, 5 is odd. Step 4 (2026-12-12, Boaz): beginners never end with a pair in both layers (one more A in Step 3 fixes that), so Step 4 has only the one-layer case. Beginner fix with A only (on the page): `(A B)` x5 swaps front RD/LD only, 45 moves; a back pair: flip first (Boaz: fewest sequences to memorise, so no `(A F)` x5); `P` kept as the shorter fix; the both-layers A fix is in Step 3's 3-cycle part. Written on the page 2026-12-12 as Step 3, parts 3a and 3b, with the 3-cycles kept as "Faster way". `model.py` runs the beginner method on 3000 random puzzles (`beginner_step3`).
+   Boaz's beginner layout so far (2026-12-12): sub-step 1: with `A` (+ F setups), get the front layer in order except two swapped pieces; the last pair is left for a later step. Beginners ignore the back. Note for advanced solvers: turn B before `A` (and back after) to choose which back pair swaps, so the back gets useful swaps too. Sub-step 2 (back), Boaz's correction: flip the puzzle so the back layer faces you and sort it the same way, all the way (no pair left). Before each `A`, B puts the leftover pair of the first layer (now at the back) at RD/LD, so every `A` toggles it. Result: two possible states, solved, or only that one pair of the first layer swapped. Model check (2026-12-12): `A` with F and B turns reaches all 6!·6! = 518400 layer-sorted states, so `P` is not needed: a lone front swap is fixed by 5 `A`s that move every back piece one place (now written `(A H')` × 5). Each `A` toggles the front pair, 5 is odd. Step 4 (2026-12-12, Boaz): beginners never end with a pair in both layers (one more A in Step 3 fixes that), so Step 4 has only the one-layer case. Beginner fix with A only (on the page): `(A H')` x5 (was `(A B)` x5 before the H notation) swaps front RD/LD only, 45 moves; a back pair: flip first (Boaz: fewest sequences to memorise, so no `(A F)` x5); `P` kept as the shorter fix; the both-layers A fix is in Step 3's 3-cycle part. Written on the page 2026-12-12 as Step 3, parts 3a and 3b, with the 3-cycles kept as "Faster way". `model.py` runs the beginner method on 3000 random puzzles (`beginner_step3`).
 2. **Every step opens with its target** (now a rule in `CLAUDE.md`).
 
 Other suggestions from Claude, agreed to remember and decide later:

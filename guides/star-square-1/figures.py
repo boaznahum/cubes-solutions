@@ -140,12 +140,12 @@ def hold():
     f.text(x0, 72, "The same, seen from above", bold=True)
     f.add(f'<rect x="{x0}" y="100" width="240" height="44" class="botc edge" stroke-width="2"/>')
     f.add(f'<rect x="{x0}" y="144" width="240" height="44" class="topc edge" stroke-width="2"/>')
-    f.text(x0 + 120, 127, "back layer (B)", bold=True, cls="pc", anchor="middle")
+    f.text(x0 + 120, 127, "back layer (H)", bold=True, cls="pc", anchor="middle")
     f.text(x0 + 120, 171, "front layer (F): star face", bold=True, cls="pc", anchor="middle")
     f.path(f"M{x0 + 120} 262L{x0 + 120} 204")
     f.text(x0 + 120, 284, "you", bold=True, anchor="middle")
     for i, s in enumerate(["F turns the layer facing you.",
-                           "B turns the layer behind it.",
+                           "H turns the layer behind it.",
                            "/ rolls the right half over,",
                            "so its front and back pieces trade."]):
         f.text(x0, 322 + 18 * i, s, size=11.5, cls="ink" if i % 2 == 0 else "quiet")
@@ -183,8 +183,8 @@ def notation():
     f.layer(470, 330, 44, labels=False)
     f.arc(470, 330, 58, -50, 50)
     for i, s in enumerate(["F: front layer one click (60°)", "clockwise, as you see it",
-                           "F' turns the other way", "B, B': the back layer,",
-                           "clockwise seen from behind", "(it looks anticlockwise to you)"]):
+                           "F' turns the other way", "H, H': the back layer,",
+                           "clockwise as you see it too", "(H = B' in 3x3 notation)"]):
         f.text(540, 312 + 16 * i, s, size=11.5, cls="ink" if i == 0 else "quiet")
     f.save("notation.svg")
 
@@ -198,7 +198,7 @@ def step1():
         f.add(f'<path d="M{cx} {cy - 20}A20 20 0 0 1 {cx} {cy + 20}Z" class="{right} edge" stroke-width="2"/>')
 
     views = [(130, 0, "cut", "discB", "Ready: the cut runs between pieces", "/ can turn"),
-             (380, 30, "bad", "discB", "Blocked: a layer is between clicks", "finish the turn with F or B"),
+             (380, 30, "bad", "discB", "Blocked: a layer is between clicks", "finish the turn with F or H"),
              (630, 0, "cut", "discA", "Disc split: two colours in front", "do one / before Step 2")]
     for cx, off, cut, right, a, b in views:
         f.layer(cx, cy, R, off=off, labels=False, cut=cut, ext=12)
@@ -285,7 +285,7 @@ def step3():
     A = model.A
     f = Fig(760, 300, "A swaps two neighbours in each layer")
     R, cyA = 50, 140
-    f.text(24, 66, "A = / B / F' B' / F /", size=14, bold=True)
+    f.text(24, 66, "A = / H' / F' H / F /", size=14, bold=True)
     for (x1, x2), base, cls, layer in (((80, 250), 0, "topc", "front"), ((450, 620), 6, "botc", "back")):
         mv = before_after(f, x1, x2, cyA, R, A, "A", base, cls)
         f.text((x1 + x2) / 2, cyA + R + 38, f"{layer}: " + " and ".join(sorted({a for a, _ in mv})) + " swap",
@@ -298,7 +298,7 @@ def step3():
 
     f = Fig(760, 520, "3-cycles: A, one layer turn, A, turn back")
     for_cycles = [(f"{A} F' {A} F", "A F' A F", 0, "topc"), (f"{A} F {A} F'", "A F A F'", 0, "topc"),
-                  (f"{A} B' {A} B", "A B' A B", 6, "botc"), (f"{A} B {A} B'", "A B A B'", 6, "botc")]
+                  (f"{A} H {A} H'", "A H A H'", 6, "botc"), (f"{A} H' {A} H", "A H' A H", 6, "botc")]
     slots = [((80, 250), 130), ((450, 620), 130), ((80, 250), 345), ((450, 620), 345)]
     for (seq, short, base, cls), ((x1, x2), cy) in zip(for_cycles, slots):
         mv = before_after(f, x1, x2, cy, R, seq, short, base, cls)
@@ -312,12 +312,12 @@ def step3():
 
 
 def step4_a():
-    """The beginner parity fix: (A B) x5 swaps front RD, LD and nothing else. From the model."""
+    """The beginner parity fix: (A H') x5 swaps front RD, LD and nothing else. From the model."""
     import model
-    seq = " ".join([f"{model.A} B"] * 5)
-    f = Fig(560, 280, "Parity with A only: A B five times")
+    seq = " ".join([f"{model.A} H'"] * 5)
+    f = Fig(560, 280, "Parity with A only: A H' five times")
     R, cy = 50, 140
-    mv = before_after(f, 90, 300, cy, R, seq, "(A B) ×5", 0, "topc")
+    mv = before_after(f, 90, 300, cy, R, seq, "(A H') ×5", 0, "topc")
     assert len(mv) == 2 and model.run(seq)[6:] == model.START[6:]
     f.text(195, cy + R + 38, "front: " + " and ".join(sorted({a for a, _ in mv})) + " swap", size=11.5,
            anchor="middle")
@@ -362,7 +362,7 @@ def slice_move():
     block(x, "botc", "topc")
     for dx, dy, s in ((0.5, 0.5, "back"), (0.5, 1.5, "front"), (1.5, 0.5, "back"), (1.5, 1.5, "front")):
         f.text(x + dx * cw, y0 + dy * ch + 5, s, cls="pc", anchor="middle")
-    f.text(x, y0 + 2 * ch + 44, "Turn F and B until the cut", size=11.5, cls="quiet")
+    f.text(x, y0 + 2 * ch + 44, "Turn F and H until the cut", size=11.5, cls="quiet")
     f.text(x, y0 + 2 * ch + 62, "is one straight line.", size=11.5, cls="quiet")
     # 2. flip
     x = 272
@@ -427,7 +427,7 @@ def changed(a, b):
     for fl in ("", "flip"):
         for i in range(6):
             for j in range(6):
-                mv = " ".join(x for x in (fl, model.turns("F", i), model.turns("B", j)) if x)
+                mv = " ".join(x for x in (fl, model.turns("F", i), model.turns("H", j)) if x)
                 t = model.run(mv, a) if mv else a
                 c = tuple(p for p in range(12) if t.index(p) != b.index(p))
                 if best is None or len(c) < len(best):
@@ -486,8 +486,8 @@ def check():
 def step2_use():
     import model
     s = model.S_STEP2
-    caps = {"F' F'": ["greens at", "L and LU"], "B'": ["a blue at", "back RU"],
-            "/ F /": ["one pair", "swapped"], "B2 B": ["last blue at", "back RU"]}
+    caps = {"F' F'": ["greens at", "L and LU"], "H": ["a blue at", "back RU"],
+            "/ F /": ["one pair", "swapped"], "H3": ["last blue at", "back RU"]}
     frames = [("Start", s, None, ["2 wrong", "in each layer"])]
     for i, mv in enumerate(model.EX_STEP2_SPLIT):
         s = model.run(mv, s)
@@ -602,8 +602,9 @@ def step3_align():
     import model
     s0 = model.run(model.invert(model.EX_ALIGN))
     frames = [("Before", s0, None, ["each layer in order,", "back turned 2 clicks"]),
-              ("After B2", model.run(model.EX_ALIGN, s0), "B2", ["each back piece", "behind its partner"])]
-    f = Fig(560, 490, "Line up the layers: turn B until the sides match")
+              (f"After {model.EX_ALIGN}", model.run(model.EX_ALIGN, s0), model.EX_ALIGN,
+               ["each back piece", "behind its partner"])]
+    f = Fig(560, 490, "Line up the layers: turn H until the sides match")
     frames_two_layers(f, frames, (170, 420), 60, label=number)
     f.text(24, 470, "Same number = same side colour. Both layers seen from the front.",
            size=11.5, cls="quiet")
@@ -677,10 +678,10 @@ def cheat():
     A, P = model.A, model.P
     mini("cheat-slash.svg", "/ F /", model.S_STEP2_MAP, marks="layers")
     mini("cheat-a.svg", A, model.run(A))
-    ab5 = " ".join([f"{A} B"] * 5)
+    ab5 = " ".join([f"{A} H'"] * 5)
     mini("cheat-ab5.svg", ab5, model.run(ab5), layers=(0,))
     for k, (seq, layer) in enumerate(((f"{A} F' {A} F", 0), (f"{A} F {A} F'", 0),
-                                      (f"{A} B' {A} B", 6), (f"{A} B {A} B'", 6))):
+                                      (f"{A} H {A} H'", 6), (f"{A} H' {A} H", 6))):
         mini(f"cheat-cyc{k + 1}.svg", seq, model.run(model.invert(seq)), layers=(layer,))
     mini("cheat-p.svg", P, model.run(P), layers=(0,))
 
@@ -689,8 +690,8 @@ def cheat():
 
 def animations():
     """Write anim.js: the states the page's animation player shows, move by move, from the model.
-    Each step: t = move as written, g = round, k = kind (F/B = one layer turns, X = pieces change
-    layer), d = clicks clockwise as seen from the front (F/B only), s = state after the move."""
+    Each step: t = move as written, g = round, k = kind (F/H = one layer turns, X = pieces change
+    layer), d = clicks clockwise as seen from the front (F/H only), s = state after the move."""
     import json
     import model
     A = model.A
@@ -712,7 +713,8 @@ def animations():
                 t = model.run(m, s)
                 kind = "X" if m in ("/", "flip") else m[0]
                 d = 0
-                if kind in "FB":
+                assert kind != "B", "the page writes back turns as H"
+                if kind in "FH":
                     base = 0 if kind == "F" else 6
                     p = s[base]
                     d = (t.index(p) - base) % 6
@@ -745,11 +747,11 @@ def animations():
     out["3b"], end = build(after3a, rounds, caps, marks=pair)
     assert end == model.run("flip")
 
-    seq = " ".join([f"{A} B"] * 5)
+    seq = " ".join([f"{A} H'"] * 5)
     start = model.run(seq)                              # front RD and LD swapped
     caps = [f"Round {k + 1} of 5." for k in range(5)]
     caps[-1] += " The pair is fixed and the back is home."
-    out["4"], end = build(start, [f"{A} B"] * 5, caps, marks=(2, 3))
+    out["4"], end = build(start, [f"{A} H'"] * 5, caps, marks=(2, 3))
     assert end == model.START
 
     with open(os.path.join(HERE, "anim.js"), "w") as fh:

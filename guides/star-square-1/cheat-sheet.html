@@ -19,14 +19,14 @@
     <section class="cheat-card">
       <h2>Hold it and the moves</h2>
       <p>Star face towards you, slice line up and down. The right half turns.</p>
-      <p><code>F</code> front 1 click clockwise. <code>B</code> back 1 click clockwise seen from behind (anticlockwise from the front). <code>'</code> the other way, <code>2</code> two clicks. <code>/</code> right half 180°. <strong>flip</strong>: roll the puzzle over, top edge towards you.</p>
+      <p><code>F</code> front 1 click clockwise. <code>H</code> back 1 click clockwise <strong>as seen from the front</strong> (H = 3x3 B'). <code>'</code> the other way, <code>2</code> two clicks. <code>/</code> right half 180°. <strong>flip</strong>: roll the puzzle over, top edge towards you.</p>
       <p>Positions: RU, R, RD, LD, L, LU. Back pictures are seen through the front.</p>
     </section>
 
     <section class="cheat-card">
       <h2>Step 1: line up</h2>
       <p><strong>Goal:</strong> <code>/</code> can turn and the centre disc is one colour.</p>
-      <p>Turn F and B until both layers click into line with the slice. Disc split into two colours? Do one <code>/</code>.</p>
+      <p>Turn F and H until both layers click into line with the slice. Disc split into two colours? Do one <code>/</code>.</p>
     </section>
 
     <section class="cheat-card">
@@ -39,7 +39,7 @@
 
     <section class="cheat-card">
       <h2>Step 3: the tool A</h2>
-      <pre>A = / B / F' B' / F /</pre>
+      <pre>A = / H' / F' H / F /</pre>
       <img src="img/cheat-a.svg" alt="Before: front RD and LD swapped, back RD and LD swapped. After A: both in order">
       <p>Swaps RD and LD, in front and behind. Other neighbours: turn F, do A, turn F back.</p>
     </section>
@@ -53,14 +53,14 @@
     <section class="cheat-card">
       <h2>3b: back layer</h2>
       <p><strong>Goal:</strong> back in order and lined up.</p>
-      <p>Flip. Mark the last two pieces of the sorted layer. Sort the layer facing you completely. Before each A, also turn B so the marked pair sits behind RD and LD; turn F and B back after. Then turn a layer to line them up.</p>
+      <p>Flip. Mark the last two pieces of the sorted layer. Sort the layer facing you completely. Before each A, also turn H so the marked pair sits behind RD and LD; turn F and H back after. Then turn a layer to line them up.</p>
     </section>
 
     <section class="cheat-card">
       <h2>Step 4: last swapped pair</h2>
       <p><strong>Goal:</strong> solved.</p>
-      <pre>(A B) × 5</pre>
-      <img src="img/cheat-ab5.svg" alt="Before: front RD and LD swapped. After A B five times: in order. The back doesn't change">
+      <pre>(A H') × 5</pre>
+      <img src="img/cheat-ab5.svg" alt="Before: front RD and LD swapped. After A H' five times: in order. The back doesn't change">
       <p>Pair at RD and LD. Pair in the back? Flip first.</p>
     </section>
 
@@ -69,17 +69,17 @@
       <div class="cyc">
         <figure><code>A F' A F</code><img src="img/cheat-cyc1.svg" alt="Front 3-cycle: LD to RD, L to LD, RD to L"></figure>
         <figure><code>A F A F'</code><img src="img/cheat-cyc2.svg" alt="Front 3-cycle: LD to R, R to RD, RD to LD"></figure>
-        <figure><code>A B' A B</code><img src="img/cheat-cyc3.svg" alt="Back 3-cycle: LD to R, R to RD, RD to LD"></figure>
-        <figure><code>A B A B'</code><img src="img/cheat-cyc4.svg" alt="Back 3-cycle: LD to RD, L to LD, RD to L"></figure>
+        <figure><code>A H A H'</code><img src="img/cheat-cyc3.svg" alt="Back 3-cycle: LD to R, R to RD, RD to LD"></figure>
+        <figure><code>A H' A H</code><img src="img/cheat-cyc4.svg" alt="Back 3-cycle: LD to RD, L to LD, RD to L"></figure>
       </div>
       <p>The other layer doesn't move. Both layers left with a swapped pair: put them at RD and LD, do A once.</p>
     </section>
 
     <section class="cheat-card adv">
       <h2>Advanced: short parity P</h2>
-      <pre>F' B / B2 / B' / F / B2 / B / B2 / B2 /</pre>
+      <pre>F' H' / H2' / H / F / H2' / H' / H2' / H2' /</pre>
       <img src="img/cheat-p.svg" alt="Before: front RD and LD swapped. After P: in order">
-      <p>17 moves instead of 45 for <code>(A B) × 5</code>.</p>
+      <p>17 moves instead of 45 for <code>(A H') × 5</code>.</p>
     </section>
   </div>
 </main>

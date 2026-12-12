@@ -10,8 +10,11 @@ Model (from a photo; see README.md "Assumptions"):
         0 RU, 1 R, 2 RD, 3 LD, 4 L, 5 LU
     Back positions 6-11; position 6+i is directly behind front position i.
   - F  = front layer one click (60 deg) clockwise, seen from the front.
-  - B  = back layer one click clockwise, seen from the back
-         (so it looks anticlockwise from where you sit).
+  - H  = back layer one click clockwise, AS SEEN FROM THE FRONT (where you sit).
+         The page writes every back turn this way, so every turn is seen from the front.
+  - B  = back layer one click clockwise seen from the back (the 3x3 meaning): B = H'.
+         The page uses only H; run() still accepts B so the two can be checked against
+         each other.
   - /  = right half (front 0-2 and back 6-8) turned 180 deg about the
          left-right axis: front RU <-> back RD, R <-> R, RD <-> back RU.
   - The centre disc turns with every "/", so a sequence keeps the disc
@@ -55,15 +58,20 @@ def flip(s):
 
 
 def run(seq, s=START):
-    """Apply a move string such as "/ B / F' B' / F /"."""
+    """Apply a move string such as "/ H' / F' H / F /"."""
     for m in seq.split():
         if m == "/":
             s = slash(s)
         elif m == "flip":
             s = flip(s)
-        elif m[0] in "FB":
+        elif m[0] in "FBH":
             k = SUFFIX[m[1:]]
-            s = turn_f(s, k) if m[0] == "F" else turn_b(s, k)
+            if m[0] == "F":
+                s = turn_f(s, k)
+            elif m[0] == "B":
+                s = turn_b(s, k)
+            else:                                   # H = B': clockwise as seen from the front
+                s = turn_b(s, (6 - k) % 6)
         else:
             raise ValueError(f"unknown move {m!r}")
     return s
@@ -92,8 +100,8 @@ def describe(s):
 
 
 # The sequences on the page and what each must do: {position: piece now there}.
-A = "/ B / F' B' / F /"
-P = "F' B / B2 / B' / F / B2 / B / B2 / B2 /"
+A = "/ H' / F' H / F /"
+P = "F' H' / H2' / H / F / H2' / H' / H2' / H2' /"
 CHECKS = {
     # one front piece (LU) goes to the back at RD, one back piece (RU) comes to the front at LD
     "/ F /": {3: 6, 4: 3, 5: 4, 6: 7, 7: 8, 8: 5},
@@ -103,24 +111,24 @@ CHECKS = {
     f"{A} F' {A} F": {2: 3, 3: 4, 4: 2},   # RD->L, L->LD, LD->RD
     f"{A} F {A} F'": {1: 3, 2: 1, 3: 2},   # R->RD, RD->LD, LD->R
     # back 3-cycles
-    f"{A} B' {A} B": {7: 9, 8: 7, 9: 8},
-    f"{A} B {A} B'": {8: 9, 9: 10, 10: 8},
+    f"{A} H {A} H'": {7: 9, 8: 7, 9: 8},
+    f"{A} H' {A} H": {8: 9, 9: 10, 10: 8},
     # parity: front RD <-> LD only
     P: {2: 3, 3: 2},
-    # beginner parity with A only: (A B) x5 swaps front RD <-> LD
-    " ".join([f"{A} B"] * 5): {2: 3, 3: 2},
+    # beginner parity with A only: (A H') x5 swaps front RD <-> LD
+    " ".join([f"{A} H'"] * 5): {2: 3, 3: 2},
     # ... and a back pair: flip the puzzle first (same back-only case as the P example)
-    "flip F' " + " ".join([f"{A} B"] * 5) + " F flip": {10: 11, 11: 10},
-    # beginner Step 3 example rounds (3a: F setups; 3b: F and B setups)
+    "flip F' " + " ".join([f"{A} H'"] * 5) + " F flip": {10: 11, 11: 10},
+    # beginner Step 3 example rounds (3a: F setups; 3b: F and H setups)
     f"F2' {A} F2": {4: 5, 5: 4, 8: 9, 9: 8},
     f"F' {A} F": {3: 4, 4: 3, 8: 9, 9: 8},
-    f"B {A} B'": {2: 3, 3: 2, 9: 10, 10: 9},
-    f"F B {A} F' B'": {1: 2, 2: 1, 9: 10, 10: 9},
-    f"F' B {A} F B'": {3: 4, 4: 3, 9: 10, 10: 9},
+    f"H' {A} H": {2: 3, 3: 2, 9: 10, 10: 9},
+    f"F H' {A} F' H": {1: 2, 2: 1, 9: 10, 10: 9},
+    f"F' H' {A} F H": {3: 4, 4: 3, 9: 10, 10: 9},
     # worked examples drawn on the page
-    "F' F' B' / F / B2 B / F /": {0: 2, 1: 3, 2: 4, 3: 8, 4: 11, 6: 9, 7: 10, 8: 0, 9: 6, 10: 7, 11: 1},
+    "F' F' H / F / H3 / F /": {0: 2, 1: 3, 2: 4, 3: 8, 4: 11, 6: 9, 7: 10, 8: 0, 9: 6, 10: 7, 11: 1},
     f"F' {A} F' {A} F F": {3: 4, 4: 5, 5: 3},       # setup F', 3-cycle, undo with F
-    "B2": {6: 8, 7: 9, 8: 10, 9: 11, 10: 6, 11: 7},  # line up the layers
+    "H2'": {6: 8, 7: 9, 8: 10, 9: 11, 10: 6, 11: 7},  # line up the layers
     f"flip F' {P} F flip": {10: 11, 11: 10},         # back-only parity, puzzle turned over
 }
 
@@ -129,16 +137,16 @@ CHECKS = {
 # The others start from run(invert(EX_...)).
 # The / F / map starts from the bad state it fixes: green at front LU, blue at back RU.
 S_STEP2_MAP = run("/ F' /")
-EX_STEP2 = "F' F' B' / F / B2 B / F /"
-EX_STEP2_SPLIT = ["F' F'", "B'", "/ F /", "B2 B", "/ F /"]   # the frames on the page
+EX_STEP2 = "F' F' H / F / H3 / F /"
+EX_STEP2_SPLIT = ["F' F'", "H", "/ F /", "H3", "/ F /"]   # the frames on the page
 S_STEP2 = (6, 7, 2, 3, 4, 5, 8, 9, 0, 10, 11, 1)
 EX_STEP3 = f"F' {A} F' {A} F F"
-EX_ALIGN = "B2"
+EX_ALIGN = "H2'"
 EX_PARITY = f"flip F' {P} F flip"
 # Beginner Step 3 example: front 1 2 4 6 5 3 (numbers = home spot), back mixed.
 S_STEP3B = (0, 1, 3, 5, 4, 2, 6, 8, 11, 10, 7, 9)
 EX_3A = [f"F2' {A} F2", f"F' {A} F", A]
-EX_3B = [f"B {A} B'", f"F B {A} F' B'", f"F' B {A} F B'"]
+EX_3B = [f"H' {A} H", f"F H' {A} F' H", f"F' H' {A} F H"]
 EX_3B_ALIGN = "F2'"
 
 
@@ -157,14 +165,14 @@ def turns(layer, k):
 
 def setup_a(i, j=None):
     """Bring front neighbours at i (and clockwise of it, i+1) to RD, LD with F; if j is given,
-    bring back neighbours j, j+1 to back RD, LD with B; do A; turn both back."""
+    bring back neighbours j, j+1 to back RD, LD with H; do A; turn both back."""
     k = (2 - i) % 6
     pre = [turns("F", k)]
     post = [turns("F", -k)]
     if j is not None:
         m = (j - 2) % 6
-        pre.append(turns("B", m))
-        post.append(turns("B", -m))
+        pre.append(turns("H", -m))                  # m clicks of B = -m clicks of H
+        post.append(turns("H", m))
     return " ".join(x for x in pre + [A] + post if x)
 
 
@@ -198,7 +206,7 @@ def beginner_step3(s):
 
 
 def same_up_to_turns(s, goal):
-    return any(run(f"{turns('F', i)} {turns('B', j)}".strip(), s) == goal if (i or j) else s == goal
+    return any(run(f"{turns('F', i)} {turns('H', j)}".strip(), s) == goal if (i or j) else s == goal
                for i in range(6) for j in range(6))
 
 
@@ -209,6 +217,14 @@ def main():
         assert got == want, f"{seq}: got {got}, want {want}"
         assert slices % 2 == 0, f"{seq}: odd number of slices"
         print(f"ok  {seq:45s} {slices} x /  | {describe(run(seq))}")
+    # H = B' everywhere: each sequence, rewritten with B, must give the same result
+    to_b = {"H": "B'", "H'": "B", "H2": "B2'", "H2'": "B2", "H3": "B3"}
+    for seq in CHECKS:
+        assert "B" not in seq.split(), f"{seq}: the page writes back turns as H"
+        b = " ".join(to_b.get(m, m) for m in seq.split())
+        assert run(b) == run(seq), f"{seq}: H and B forms differ"
+    assert run("H") == run("B'") and run("H B") == START
+    print("ok  every sequence uses H (= B'); its B form does the same")
     # practice claims on the page
     assert run(" ".join([f"{A} F' {A} F"] * 3)) == START
     assert run(f"{P} {P}") == START

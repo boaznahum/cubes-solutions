@@ -104,7 +104,7 @@
       var cx = HEX[s1.layer].x, ang = s1.ang, sx = 1, lift = 0;
       if (st && t < 1) {
         if (st.k !== "X") {
-          if ((st.k === "F" && s0.layer === 0) || (st.k === "B" && s0.layer === 1)) {
+          if ((st.k === "F" && s0.layer === 0) || ((st.k === "H" || st.k === "B") && s0.layer === 1)) {
             cx = HEX[s0.layer].x; ang = s0.ang + 60 * st.d * e;
           } else { cx = HEX[s0.layer].x; ang = s0.ang; }
         } else if (s0.layer !== s1.layer) {
