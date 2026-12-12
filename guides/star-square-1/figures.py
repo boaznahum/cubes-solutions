@@ -496,7 +496,7 @@ def step3_align():
     f.save("step3-align.svg")
 
 
-def step4_both():
+def step3_both():
     import model
     s0 = model.run(model.A)
     frames = [("Before", s0, None, ["front RD, LD swapped", "and the pair behind them"]),
@@ -505,7 +505,7 @@ def step4_both():
     frames_two_layers(f, frames, (170, 420), 60, label=number, marks=(2, 3, 8, 9))
     f.text(24, 470, "Same number = same side colour. Both layers seen from the front.",
            size=11.5, cls="quiet")
-    f.save("step4-both.svg")
+    f.save("step3-both.svg")
 
 
 def step4_flip():
@@ -536,4 +536,4 @@ def step4_flip():
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     check(); hold(); notation(); slice_move(); step1(); step2(); step2_use()
-    step3(); step3_example(); step3_align(); step4(); step4_both(); step4_flip()
+    step3(); step3_example(); step3_align(); step4(); step3_both(); step4_flip()

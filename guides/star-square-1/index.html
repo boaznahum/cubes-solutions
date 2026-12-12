@@ -172,18 +172,19 @@
     <img src="img/step3-example.svg" alt="Four front views: pieces at LD, L and LU out of order; F' moves them to RD, LD and L; A F' A F cycles them; F turns the layer back and it is solved">
     <figcaption>One example. F' sets the three pieces up at RD, LD and L. <code>A F' A F</code> cycles them. F undoes the setup.</figcaption>
   </figure>
-  <p>If the last two pieces in a layer are swapped and no 3-cycle fixes them, that's parity. Go to Step 4.</p>
+  <p>3-cycles can't fix a single swapped pair. If both layers end with one swapped pair each, finish with one more A:</p>
+  <p>Turn F so the two swapped front pieces are at right-down and left-down. Turn B so the two swapped back pieces are right behind them. Do A once. That fixes both layers.</p>
+  <figure>
+    <img src="img/step3-both.svg" alt="Before: front RD and LD swapped and the two back pieces behind them swapped. After A: both layers fixed">
+    <figcaption>Swapped pairs at front RD, LD and behind them: A fixes both at once.</figcaption>
+  </figure>
+  <p>If only one layer ends with a swapped pair, go to Step 4.</p>
 
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <h2 id="step4">6. Step 4: parity and the centre disc</h2>
   <p><strong>Goal:</strong> the last swapped pair fixed, so the puzzle is solved.</p>
-  <p>Parity means two pieces are swapped and nothing else is wrong. 3-cycles can't fix it. After the beginner Step 3 only the second case below can happen. The first case can happen with the 3-cycle way.</p>
-  <p><strong>Both layers have a swapped pair.</strong> Turn F so the two swapped front pieces are at right-down and left-down. Turn B so the two swapped back pieces are right behind them. Do A once. That fixes both layers.</p>
-  <figure>
-    <img src="img/step4-both.svg" alt="Before: front RD and LD swapped and the two back pieces behind them swapped. After A: both layers fixed">
-    <figcaption>Swapped pairs at front RD, LD and behind them: A fixes both at once.</figcaption>
-  </figure>
-  <p><strong>Only one layer has a swapped pair.</strong> Use the parity sequence <strong>P</strong>. It swaps the front right-down and left-down pieces and moves nothing else:</p>
+  <p>After Step 3, at most one pair of neighbours is swapped, in one layer. Nothing else is wrong. This is called parity.</p>
+  <p>Use the parity sequence <strong>P</strong>. It swaps the front right-down and left-down pieces and moves nothing else:</p>
   <pre>P = F' B / B2 / B' / F / B2 / B / B2 / B2 /</pre>
   <figure>
     <img src="img/step4.svg" alt="P swaps the front RD and LD pieces only">
