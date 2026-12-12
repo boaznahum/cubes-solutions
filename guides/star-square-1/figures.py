@@ -500,6 +500,73 @@ def step3_example():
     f.save("step3-example.svg")
 
 
+def short(seq):
+    import model
+    return seq.replace(model.A, "A")
+
+
+def swapped_numbers(before, after, layer):
+    """The two pieces of one layer (0 = front, 6 = back) that changed places, as numbers."""
+    r = range(layer, layer + 6)
+    return sorted(number(before[i]) for i in r if before[i] != after[i])
+
+
+def step3a_example():
+    import model
+    s = model.S_STEP3B
+    frames = [("Start", s, None, ["1 is the", "reference"])]
+    for k, seq in enumerate(model.EX_3A):
+        t = model.run(seq, s)
+        a, b = swapped_numbers(s, t, 0)
+        frames.append((f"Round {k + 1}", t, None, [short(seq), f"{a} and {b} swap"]))
+        s = t
+    frames[-1] = (frames[-1][0], s, None, frames[-1][3] + ["3 spots filled"])
+    f = Fig(760, 350, "Example 3a: fill the spots clockwise from 1")
+    cy, R, xs = 160, 56, (115, 305, 495, 685)
+    for i, ((title, st, _, cap), cx) in enumerate(zip(frames, xs)):
+        f.text(cx, 70, title, bold=True, anchor="middle")
+        moved_now = () if i == 0 else tuple(st[k] for k in range(6) if st[k] != frames[i - 1][1][k])
+        draw_state(f, cx, cy, R, st, 0, label=number, marks=moved_now, names=(i == 0))
+        for j, line in enumerate(cap):
+            f.text(cx, cy + R + 44 + 17 * j, line, size=11.5, cls="ink" if j == 0 else "quiet", anchor="middle")
+        if i:
+            step_arrow(f, xs[i - 1] + R + (24 if i == 1 else 6), cx - R - 6, cy, "")
+    last = frames[-1][1]
+    assert [number(p) for p in last[4:6]] == ["6", "5"]
+    f.text(24, 322, "Numbers show where each piece belongs: 1 at RU, 2 at R, and so on clockwise. Thick = just swapped.",
+           size=11.5, cls="quiet")
+    f.text(24, 339, "The last two, 5 and 6, are left swapped: 3b takes care of them. The back layer isn't shown.",
+           size=11.5, cls="quiet")
+    f.save("step3a-example.svg")
+
+
+def step3b_example():
+    import model
+    s = model.S_STEP3B
+    for seq in model.EX_3A:
+        s = model.run(seq, s)
+    pair = (s[4], s[5])
+    frames = [("After 3a", s, None, ["5, 6 swapped:", "mark them"])]
+    s = model.run("flip", s)
+    frames.append(("Flip", s, "flip", ["marked pair", "now at the back;", f"{number(s[0])} at RU = reference"]))
+    for k, seq in enumerate(model.EX_3B):
+        t = model.run(seq, s)
+        a, b = swapped_numbers(s, t, 0)
+        frames.append((short(seq), t, str(k + 1), [f"{a} and {b} swap,", "marked pair too"]))
+        s = t
+    t = model.run(model.EX_3B_ALIGN, s)
+    assert t == model.run("flip")
+    frames.append(("Line up", t, model.EX_3B_ALIGN, ["solved", "(flipped)"]))
+    f = Fig(860, 490, "Example 3b: flip, sort the other layer, the marked pair swaps with every A")
+    frames_two_layers(f, frames, (100, 230, 360, 490, 620, 760), 42, label=number, marks=pair,
+                      y_top=165, y_bot=300)
+    f.text(24, 446, "Thick = the marked pair from 3a. After the flip the green layer faces you; its numbers run anticlockwise.",
+           size=11.5, cls="quiet")
+    f.text(24, 464, "Three rounds: the marked pair swaps three times, an odd number, so it ends fixed. Both layers seen from the front.",
+           size=11.5, cls="quiet")
+    f.save("step3b-example.svg")
+
+
 def step3_align():
     import model
     s0 = model.run(model.invert(model.EX_ALIGN))
@@ -552,4 +619,4 @@ def step4_flip():
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     check(); hold(); notation(); slice_move(); step1(); step2(); step2_use()
-    step3(); step3_example(); step3_align(); step4_a(); step4(); step3_both(); step4_flip()
+    step3(); step3a_example(); step3b_example(); step3_example(); step3_align(); step4_a(); step4(); step3_both(); step4_flip()

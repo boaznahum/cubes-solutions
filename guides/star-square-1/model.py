@@ -111,6 +111,12 @@ CHECKS = {
     " ".join([f"{A} B"] * 5): {2: 3, 3: 2},
     # ... and a back pair: flip the puzzle first (same back-only case as the P example)
     "flip F' " + " ".join([f"{A} B"] * 5) + " F flip": {10: 11, 11: 10},
+    # beginner Step 3 example rounds (3a: F setups; 3b: F and B setups)
+    f"F2' {A} F2": {4: 5, 5: 4, 8: 9, 9: 8},
+    f"F' {A} F": {3: 4, 4: 3, 8: 9, 9: 8},
+    f"B {A} B'": {2: 3, 3: 2, 9: 10, 10: 9},
+    f"F B {A} F' B'": {1: 2, 2: 1, 9: 10, 10: 9},
+    f"F' B {A} F B'": {3: 4, 4: 3, 9: 10, 10: 9},
     # worked examples drawn on the page
     "F' F' B' / F / B2 B / F /": {0: 2, 1: 3, 2: 4, 3: 8, 4: 11, 6: 9, 7: 10, 8: 0, 9: 6, 10: 7, 11: 1},
     f"F' {A} F' {A} F F": {3: 4, 4: 5, 5: 3},       # setup F', 3-cycle, undo with F
@@ -129,6 +135,11 @@ S_STEP2 = (6, 7, 2, 3, 4, 5, 8, 9, 0, 10, 11, 1)
 EX_STEP3 = f"F' {A} F' {A} F F"
 EX_ALIGN = "B2"
 EX_PARITY = f"flip F' {P} F flip"
+# Beginner Step 3 example: front 1 2 4 6 5 3 (numbers = home spot), back mixed.
+S_STEP3B = (0, 1, 3, 5, 4, 2, 6, 8, 11, 10, 7, 9)
+EX_3A = [f"F2' {A} F2", f"F' {A} F", A]
+EX_3B = [f"B {A} B'", f"F B {A} F' B'", f"F' B {A} F B'"]
+EX_3B_ALIGN = "F2'"
 
 
 def colours_ok(s):
@@ -157,7 +168,7 @@ def setup_a(i, j=None):
     return " ".join(x for x in pre + [A] + post if x)
 
 
-def sort_front(s, spots, pair=None):
+def sort_front(s, spots, pair=None, log=None):
     """Fill the spots clockwise after the reference piece (the piece at RU), one neighbour swap
     at a time. pair: two back pieces to swap with every A (they are put at back RD, LD)."""
     ref = s[0]
@@ -172,6 +183,8 @@ def sort_front(s, spots, pair=None):
                 j = a if (a + 1) % 6 == b else b
                 assert (j + 1) % 6 in (a, b), "the pair must be neighbours"
             s = run(setup_a(i, j), s)
+            if log is not None:
+                log.append(setup_a(i, j))
     return s
 
 
@@ -232,6 +245,13 @@ def main():
     # after flip F' the swapped pair sits at front RD and LD, ready for P
     t = run("flip F'", s)
     assert run(P, t) == run("flip F'")
+    # beginner Step 3 example: the rounds are what the method does; it ends solved
+    log = []
+    s = sort_front(S_STEP3B, 3, log=log)
+    assert log == EX_3A and (s[4], s[5]) != (4, 5)       # last two left swapped
+    pair, log = (s[4], s[5]), []
+    s = sort_front(run("flip", s), 4, pair, log)
+    assert log == EX_3B and run(EX_3B_ALIGN, s) == run("flip")
     print("ok  worked examples")
     # Beginner Step 3 on random puzzles with each layer one colour: it ends solved, or with
     # only the first layer's last two pieces swapped (now at the back, after the flip).

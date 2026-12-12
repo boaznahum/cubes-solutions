@@ -137,6 +137,10 @@
     <li>Stop when three spots are filled. The last two pieces are now either right or swapped with each other. Leave them as they are: part 3b takes care of them.</li>
   </ol>
   <p>Each A also swaps two pieces in the back. That's fine: the back gets sorted in part 3b.</p>
+  <figure>
+    <img src="img/step3a-example.svg" alt="Front layer, four frames. Start: 1 2 4 6 5 3 clockwise from RU, 1 is the reference. Round 1, F2' A F2: 3 and 5 swap. Round 2, F' A F: 3 and 6 swap. Round 3, A: 3 and 4 swap; three spots are filled and 5 and 6 are left swapped">
+    <figcaption>One example. Each round is: turn F to set up, A, turn F back. After three rounds 1 to 4 are in place and 5 and 6 are left swapped.</figcaption>
+  </figure>
   <p class="note">For advanced solvers: before each A, you can also turn B so the back pair you want swapped sits right behind right-down and left-down. Turn B back afterwards. Then each A helps both layers.</p>
 
   <h3 id="step3-back">3b. The back layer</h3>
@@ -148,6 +152,10 @@
     <li>Before each A, also turn B so the two marked pieces sit right behind right-down and left-down. After A, turn F and B back. Each A then swaps the marked pair too, and nothing else in the sorted layer moves.</li>
     <li>Line up the layers: turn one layer until its side colours match the other layer's, piece by piece.</li>
   </ol>
+  <figure>
+    <img src="img/step3b-example.svg" alt="Six frames with both layers. After 3a, 5 and 6 are swapped and marked. Flip: the green layer faces you and the marked pair is at the back. Rounds B A B', F B A F' B', F' B A F B' sort the green layer, and each one swaps the marked pair too. F2' lines up the layers: solved">
+    <figcaption>One example, continuing from 3a. Before each A, B puts the marked pair (thick) behind right-down and left-down. Three A's swap it three times, so it ends fixed. F2' lines up the layers.</figcaption>
+  </figure>
   <figure>
     <img src="img/step3-align.svg" alt="Before: both layers in order but the back is two clicks off. After B2: each back piece sits behind the front piece with the same number">
     <figcaption>Both layers are in order but don't line up. B2 turns the back until each piece sits behind its partner.</figcaption>
