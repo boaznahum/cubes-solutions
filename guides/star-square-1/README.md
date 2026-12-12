@@ -74,6 +74,7 @@ No outside source is known. Boaz (2026-12-04): "I don't know where it comes from
 Boaz's priorities:
 
 1. **Split Step 3 (put each layer in order): it is too complicated.** Make a beginner version first. Being worked out with Boaz question by question. Checked so far: `A` with F setup turns (`F^k A F^-k`) can put the front layer in any order, because `A` swaps two neighbouring front pieces (RD, LD); at most 6 `A`s are needed (model check, 2026-12-12). Each `A` also swaps back RD and LD, so the back gets shuffled while you do the front.
+   Boaz's beginner layout so far (2026-12-12): sub-step 1: with `A` (+ F setups), get the front layer in order except two swapped pieces; the last pair is left for a later step. Beginners ignore the back. Note for advanced solvers: turn B before `A` (and back after) to choose which back pair swaps, so the back gets useful swaps too. Boaz is continuing the layout.
 2. **Every step opens with its target** (now a rule in `CLAUDE.md`).
 
 Other suggestions from Claude, agreed to remember and decide later:
