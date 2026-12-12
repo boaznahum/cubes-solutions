@@ -52,13 +52,31 @@ figcaption { color: var(--muted); font-size: .9rem; margin-top: 6px; }
 .print-btn { float: right; font: inherit; font-size: .9rem; padding: 4px 12px; color: var(--accent);
              background: var(--card); border: 1px solid var(--line); border-radius: 8px; cursor: pointer; }
 .print-btn:hover, .print-btn:focus-visible { border-color: var(--accent); }
+.player { border: 1px solid var(--line); background: var(--card); border-radius: 10px; padding: 10px 12px; margin: 16px 0 24px; }
+.player svg { width: 100%; max-width: 520px; height: auto; display: block; margin: 0 auto; }
+.player .pl-top { fill: #4f8fe6; } .player .pl-bot { fill: #41b36b; }
+.player path { stroke: #3a3935; stroke-width: 2; stroke-linejoin: round; }
+.player path.pl-mark { stroke: var(--fg); stroke-width: 5; }
+.player .pl-num { fill: #161614; font: 600 17px system-ui, sans-serif; }
+.player .pl-quiet { fill: var(--muted); font: 12px system-ui, sans-serif; }
+.player .pl-cut { stroke: var(--fg); stroke-width: 2.5; stroke-dasharray: 6 4; }
+.pl-bar { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin: 6px 0; }
+.pl-bar button, .pl-bar select { font: inherit; font-size: .9rem; padding: 4px 10px; color: var(--fg); background: var(--bg);
+  border: 1px solid var(--line); border-radius: 8px; cursor: pointer; }
+.pl-bar button:hover, .pl-bar button:focus-visible { border-color: var(--accent); }
+.pl-seq { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .92rem; text-align: center; line-height: 1.8; }
+.pl-seq span { padding: 1px 3px; border-radius: 4px; }
+.pl-seq .pl-ina { color: var(--muted); }
+.pl-seq .pl-done { color: var(--fg); }
+.pl-seq .pl-now { background: var(--accent); color: #fff; }
+.pl-cap { text-align: center; color: var(--muted); font-size: .9rem; margin: 6px 0 0; min-height: 1.5em; }
 @media print {
   :root { color-scheme: light; --bg: #fff; --fg: #000; --muted: #444; --line: #bbb; --card: #fff; --code: #f1efe9; }
   @page { margin: 15mm 15mm 18mm;
           @bottom-center { content: "Page " counter(page) " of " counter(pages); font: 9pt system-ui, sans-serif; color: #555; } }
   body { font-size: 11pt; }
   main { max-width: none; padding: 0; }
-  .crumb, .print-btn { display: none; }
+  .crumb, .print-btn, .player { display: none; }
   a { color: inherit; text-decoration: none; }
   .toc a, .back a { color: #2f6fd6; }
   h2 { break-after: avoid; }

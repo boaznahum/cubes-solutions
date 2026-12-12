@@ -127,6 +127,7 @@
     <img src="img/step3-a.svg" alt="Before and after A with lettered pieces: front RD and LD swap, and back RD and LD swap. Nothing else moves">
     <figcaption>What A moves. Coloured pieces move, grey ones stay put.</figcaption>
   </figure>
+  <div class="player" data-anim="a"><p class="pl-cap">Animation of A. It needs JavaScript; the picture above shows the same.</p></div>
   <p>To swap any other two neighbours in the front, turn F until they are at right-down and left-down, do A, then turn F back the same number of clicks.</p>
 
   <h3 id="step3-front">3a. The front layer</h3>
@@ -141,6 +142,7 @@
     <img src="img/step3a-example.svg" alt="Front layer, four frames. Start: 1 2 4 6 5 3 clockwise from RU, 1 is the reference. Round 1, F2' A F2: 3 and 5 swap. Round 2, F' A F: 3 and 6 swap. Round 3, A: 3 and 4 swap; three spots are filled and 5 and 6 are left swapped">
     <figcaption>One example. Each round is: turn F to set up, A, turn F back. After three rounds 1 to 4 are in place and 5 and 6 are left swapped.</figcaption>
   </figure>
+  <div class="player" data-anim="3a"><p class="pl-cap">Animation of the 3a example. It needs JavaScript; the picture above shows the same.</p></div>
   <p class="note">For advanced solvers: before each A, you can also turn B so the back pair you want swapped sits right behind right-down and left-down. Turn B back afterwards. Then each A helps both layers.</p>
 
   <h3 id="step3-back">3b. The back layer</h3>
@@ -156,6 +158,7 @@
     <img src="img/step3b-example.svg" alt="Six frames with both layers. After 3a, 5 and 6 are swapped and marked. Flip: the green layer faces you and the marked pair is at the back. Rounds B A B', F B A F' B', F' B A F B' sort the green layer, and each one swaps the marked pair too. F2' lines up the layers: solved">
     <figcaption>One example, continuing from 3a. Before each A, B puts the marked pair (thick) behind right-down and left-down. Three A's swap it three times, so it ends fixed. F2' lines up the layers.</figcaption>
   </figure>
+  <div class="player" data-anim="3b"><p class="pl-cap">Animation of the 3b example. It needs JavaScript; the picture above shows the same.</p></div>
   <figure>
     <img src="img/step3-align.svg" alt="Before: both layers in order but the back is two clicks off. After B2: each back piece sits behind the front piece with the same number">
     <figcaption>Both layers are in order but don't line up. B2 turns the back until each piece sits behind its partner.</figcaption>
@@ -193,6 +196,7 @@
     <img src="img/step4-a.svg" alt="Before and after A B five times: front RD and LD swap. Nothing else moves">
     <figcaption>What the five rounds do. Coloured pieces move, grey ones stay put.</figcaption>
   </figure>
+  <div class="player" data-anim="4"><p class="pl-cap">Animation of A B five times. It needs JavaScript; the picture above shows the same.</p></div>
   <ol>
     <li>If the swapped pair is in the back layer, flip the puzzle (roll it over, top edge towards you) so the pair is in front.</li>
     <li>Turn F so the swapped pair sits at right-down and left-down.</li>
@@ -233,5 +237,7 @@
   <p>If a sequence doesn't do what this guide says, your puzzle's turns or slice may differ from Section 1. The likely causes are 30° steps or a slice that turns the left half. Swap left and right in the instructions and try again.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 </main>
+<script src="anim.js"></script>
+<script src="../assets/player.js"></script>
 </body>
 </html>
