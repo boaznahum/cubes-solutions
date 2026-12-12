@@ -43,6 +43,10 @@ These names are this site's own. Square-1 puzzles have no standard names for pie
 - The centre disc is the other way round: green on the blue side, blue on the green side.
 - The sides of the pieces carry other colours (orange, red, white, yellow, grey); Step 3 uses them.
 
+## Side colours in the pictures
+
+From Step 3 on, every numbered piece has a strip on its outer edge in its side colour (`SIDE` in `figures.py`; the animations get it through `anim.js`). Boaz chose stand-in colours (2026-12-12): orange, red, white, yellow, grey, purple, clockwise from RU when solved, one colour per piece, the back piece behind each front piece the same colour. They are not the real puzzle's colours, and the page says so. To use the real ones, change `SIDE` and re-run `figures.py`.
+
 ## Assumptions (from photos, not yet checked on the puzzle)
 
 - 6 equal 60° pieces per layer, so the puzzle can't change shape.

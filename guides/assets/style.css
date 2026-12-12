@@ -58,7 +58,9 @@ a.print-btn { margin-right: 8px; text-decoration: none; }
 .player .pl-top { fill: #4f8fe6; } .player .pl-bot { fill: #41b36b; }
 .player path { stroke: #3a3935; stroke-width: 2; stroke-linejoin: round; }
 .player path.pl-mark { stroke: #f08a24; stroke-width: 5; }
-.player .pl-num { fill: #161614; font: 600 17px system-ui, sans-serif; }
+.player path.pl-side { stroke: #2a2926; stroke-width: 1.2; }
+.player path.pl-side.pl-mark { stroke: #f08a24; stroke-width: 3; }
+.player .pl-num { fill: #161614; font: 600 15px system-ui, sans-serif; }
 .player .pl-quiet { fill: var(--muted); font: 12px system-ui, sans-serif; }
 .player .pl-cut { stroke: var(--fg); stroke-width: 2.5; stroke-dasharray: 6 4; }
 .pl-bar { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin: 6px 0; }

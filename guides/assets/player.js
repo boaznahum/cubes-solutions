@@ -37,9 +37,12 @@
     for (var p = 0; p < 12; p++) {
       var g = el("g", {}, svg);
       var path = el("path", { "class": (p < 6 ? "pl-top" : "pl-bot") + (data.marks.indexOf(p) >= 0 ? " pl-mark" : "") }, g);
+      // the piece's side colour, a strip on its outer edge (if the data gives side colours)
+      var strip = data.side ? el("path", { "class": "pl-side" + (data.marks.indexOf(p) >= 0 ? " pl-mark" : ""),
+                                           fill: data.side[p % 6] }, g) : null;
       var txt = el("text", { "text-anchor": "middle", "class": "pl-num" }, g);
       txt.textContent = String(p % 6 + 1);
-      this.pieces.push({ g: g, path: path, txt: txt });
+      this.pieces.push({ g: g, path: path, txt: txt, strip: strip });
     }
     this.cuts = null;
     HEX.forEach(function (h) {
@@ -90,6 +93,13 @@
     function x(v) { return c[0] + (v - c[0]) * sx; }
     pc.path.setAttribute("d", "M" + c[0] + " " + c[1] + "L" + x(p[0]).toFixed(1) + " " + p[1].toFixed(1) +
       "L" + x(q[0]).toFixed(1) + " " + q[1].toFixed(1) + "Z");
+    if (pc.strip) {
+      var r1 = R + 1.5, r2 = R + 13, a1 = pt(c[0], c[1], r1, ang - 30), a2 = pt(c[0], c[1], r1, ang + 30),
+          b2 = pt(c[0], c[1], r2, ang + 30), b1 = pt(c[0], c[1], r2, ang - 30);
+      pc.strip.setAttribute("d", "M" + x(a1[0]).toFixed(1) + " " + a1[1].toFixed(1) + "L" + x(a2[0]).toFixed(1) + " " +
+        a2[1].toFixed(1) + "L" + x(b2[0]).toFixed(1) + " " + b2[1].toFixed(1) + "L" + x(b1[0]).toFixed(1) + " " +
+        b1[1].toFixed(1) + "Z");
+    }
     var m = pt(c[0], c[1], 0.62 * R, ang);
     pc.txt.setAttribute("x", x(m[0]).toFixed(1)); pc.txt.setAttribute("y", (m[1] + 6).toFixed(1));
     pc.txt.style.opacity = sx < 0.35 ? 0 : 1;

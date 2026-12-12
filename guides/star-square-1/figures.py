@@ -22,6 +22,28 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 
 ANG = {"RU": 30, "R": 90, "RD": 150, "LD": 210, "L": 270, "LU": 330}
 
+# Side colours, one per piece: piece k (front) and piece k + 6 (back, right behind it when solved)
+# share SIDE[k]. These are stand-ins chosen by Boaz (2026-12-12), not the real puzzle's colours;
+# the page says so. Solved order, clockwise from RU: orange, red, white, yellow, grey, purple.
+SIDE = ["#f28c28", "#d62f2f", "#f4f4f0", "#f2d024", "#8c8c8c", "#8e4fc9"]
+SIDE_NAMES = ["orange", "red", "white", "yellow", "grey", "purple"]
+
+
+def band(R):
+    return max(5.0, 0.18 * R)
+
+
+def side_strip(f, cx, cy, R, a, piece, moved=False, tracked=False):
+    """The piece's side colour as a strip along its outer edge, like hidden faces in cube guides."""
+    b = band(R)
+    p1, p2 = pt(cx, cy, R + 1.5, a - 30), pt(cx, cy, R + 1.5, a + 30)
+    q2, q1 = pt(cx, cy, R + 1.5 + b, a + 30), pt(cx, cy, R + 1.5 + b, a - 30)
+    stroke = "#f08a24" if tracked else "#2a2926"
+    w = 3 if (moved or tracked) else 1.2
+    f.add(f'<path d="M{p1[0]:.1f} {p1[1]:.1f}L{p2[0]:.1f} {p2[1]:.1f}L{q2[0]:.1f} {q2[1]:.1f}'
+          f'L{q1[0]:.1f} {q1[1]:.1f}Z" fill="{SIDE[piece % 6]}" stroke="{stroke}" stroke-width="{w}" '
+          f'stroke-linejoin="round"/>')
+
 
 def pt(cx, cy, r, d):
     a = math.radians(d)
@@ -264,15 +286,16 @@ def before_after(f, x1, x2, cy, R, seq, short, base, cls):
             assert (piece < 6) == (base == 0), "piece changed layer"
             c = f"{cls} edge" if piece in moving else "tint edge"
             f.wedge(cx, cy, R, ANG[n], c, 'stroke-width="4.5"' if piece in moving else 'stroke-width="2"')
+            side_strip(f, cx, cy, R, ANG[n], piece, moved=piece in moving)
             x, y = pt(cx, cy, 0.6 * R, ANG[n])
             f.text(x, y + 5, letter(piece), size=15, bold=True,
                    cls="pc" if piece in moving else "quiet", anchor="middle")
         f.add(f'<line x1="{cx}" y1="{cy - R - 8}" x2="{cx}" y2="{cy + R + 8}" class="cut" '
               f'stroke-width="2.5" stroke-dasharray="6 4"/>')
     for k, n in enumerate(order):                       # slot names once, round the "before" layer
-        x, y = pt(x1, cy, R + 14, ANG[n])
+        x, y = pt(x1, cy, R + 16 + band(R), ANG[n])
         f.text(x, y + 4, n, size=11, cls="quiet", anchor="middle")
-    step_arrow(f, x1 + R + 30, x2 - R - 8, cy, short)
+    step_arrow(f, x1 + R + band(R) + 28, x2 - R - band(R) - 6, cy, short)
     # where each moving piece goes, in slot names
     src = {before[base + k]: order[k] for k in range(6) if before[base + k] in moving}
     dst = {p: order[p - base] for p in moving}
@@ -283,10 +306,10 @@ def step3():
     """What A moves (step3-a.svg) and what the four 3-cycles move (step3-cycles.svg). Read from the model."""
     import model
     A = model.A
-    f = Fig(760, 300, "A swaps two neighbours in each layer")
-    R, cyA = 50, 140
+    f = Fig(760, 318, "A swaps two neighbours in each layer")
+    R, cyA = 50, 158
     f.text(24, 66, "A = / H' / F' H / F /", size=14, bold=True)
-    for (x1, x2), base, cls, layer in (((80, 250), 0, "topc", "front"), ((450, 620), 6, "botc", "back")):
+    for (x1, x2), base, cls, layer in (((85, 285), 0, "topc", "front"), ((455, 655), 6, "botc", "back")):
         mv = before_after(f, x1, x2, cyA, R, A, "A", base, cls)
         f.text((x1 + x2) / 2, cyA + R + 38, f"{layer}: " + " and ".join(sorted({a for a, _ in mv})) + " swap",
                size=11.5, anchor="middle")
@@ -299,7 +322,7 @@ def step3():
     f = Fig(760, 520, "3-cycles: A, one layer turn, A, turn back")
     for_cycles = [(f"{A} F' {A} F", "A F' A F", 0, "topc"), (f"{A} F {A} F'", "A F A F'", 0, "topc"),
                   (f"{A} H {A} H'", "A H A H'", 6, "botc"), (f"{A} H' {A} H", "A H' A H", 6, "botc")]
-    slots = [((80, 250), 130), ((450, 620), 130), ((80, 250), 345), ((450, 620), 345)]
+    slots = [((85, 285), 130), ((455, 655), 130), ((85, 285), 345), ((455, 655), 345)]
     for (seq, short, base, cls), ((x1, x2), cy) in zip(for_cycles, slots):
         mv = before_after(f, x1, x2, cy, R, seq, short, base, cls)
         layer = "front" if base == 0 else "back"
@@ -392,8 +415,11 @@ def slice_move():
 
 # ---------------------------------------------------------------- model-drawn pictures
 
-def draw_state(f, cx, cy, R, s, base, label=None, marks=(), names=False, pair=()):
-    """One layer of model state s. base 0 = front, 6 = back (both seen from the front)."""
+def draw_state(f, cx, cy, R, s, base, label=None, marks=(), names=False, pair=(), side=None):
+    """One layer of model state s. base 0 = front, 6 = back (both seen from the front).
+    side: draw each piece's side colour on its outer edge (default: when the pieces are numbered)."""
+    if side is None:
+        side = label is number
     order = list(ANG)
     rank = lambda n: (s[base + order.index(n)] in pair) * 2 + (s[base + order.index(n)] in marks)
     for n, a in sorted(ANG.items(), key=lambda kv: rank(kv[0])):   # outlined pieces drawn last, on top
@@ -406,9 +432,11 @@ def draw_state(f, cx, cy, R, s, base, label=None, marks=(), names=False, pair=()
         t = label(piece) if label else None
         if t:
             x, y = pt(cx, cy, 0.62 * R, a)
-            f.text(x, y + 5, t, size=15, bold=True, cls="pc", anchor="middle")
+            f.text(x, y + 5, t, size=13 if side else 15, bold=True, cls="pc", anchor="middle")
+        if side:
+            side_strip(f, cx, cy, R, a, piece, moved=piece in marks, tracked=piece in pair)
         if names:
-            x, y = pt(cx, cy, R + 13, a)
+            x, y = pt(cx, cy, R + 13 + (band(R) + 2 if side else 0), a)
             f.text(x, y + 4, n, size=11, cls="quiet", anchor="middle")
     f.add(f'<line x1="{cx}" y1="{cy - R - 8}" x2="{cx}" y2="{cy + R + 8}" class="cut" '
           f'stroke-width="3" stroke-dasharray="7 4"/>')
@@ -476,7 +504,7 @@ def check():
     f.text(24, 324, "12 clicks: 30° steps and two piece sizes (see Step 1).", size=11.5, cls="quiet")
     f.text(420, 66, "2. Pieces in each layer", bold=True)
     for x, base, name in ((500, 0, "front: 6 pieces"), (670, 6, "back: 6 pieces")):
-        draw_state(f, x, cy, R, s, base, label=number)
+        draw_state(f, x, cy, R, s, base, label=number, side=False)
         f.text(x, cy + R + 32, name, size=11.5, anchor="middle")
     f.text(420, 306, "Back pieces should be the same 60° shape", size=11.5)
     f.text(420, 324, "as the front ones. Back seen from the front.", size=11.5, cls="quiet")
@@ -522,7 +550,7 @@ def step3_example():
             f.text(cx, cy + R + 44 + 17 * j, line, size=11.5, cls="ink" if j == 0 else "quiet",
                    anchor="middle")
         if move:
-            step_arrow(f, xs[i - 1] + R + (24 if i == 1 else 6), cx - R - 6, cy, move)
+            step_arrow(f, xs[i - 1] + R + (38 if i == 1 else 14), cx - R - 14, cy, move)
     f.text(24, 304, "Numbers show where each piece belongs: 1 at RU, 2 at R, and so on clockwise.",
            size=11.5, cls="quiet")
     f.text(24, 321, "The back layer doesn't move.", size=11.5, cls="quiet")
@@ -561,12 +589,12 @@ def step3a_example():
         for j, line in enumerate(cap):
             f.text(cx, cy + R + 44 + 17 * j, line, size=11.5, cls="ink" if j == 0 else "quiet", anchor="middle")
         if i:
-            step_arrow(f, xs[i - 1] + R + (24 if i == 1 else 6), cx - R - 6, cy, "")
+            step_arrow(f, xs[i - 1] + R + (36 if i == 1 else 16), cx - R - 14, cy, "")
     last = frames[-1][1]
     assert [number(p) for p in last[4:6]] == ["6", "5"]
-    f.text(24, 322, "Numbers show where each piece belongs: 1 at RU, 2 at R, and so on clockwise. Thick = the pieces that swap.",
+    f.text(24, 322, "Side colour and number show where a piece belongs: 1 orange at RU, 2 red at R, and so on clockwise.",
            size=11.5, cls="quiet")
-    f.text(24, 339, "The last two, 5 and 6, are left swapped: 3b takes care of them. The back layer isn't shown.",
+    f.text(24, 339, "Thick = the pieces that swap. 5 and 6 are left swapped for 3b. The back layer isn't shown.",
            size=11.5, cls="quiet")
     f.save("step3a-example.svg")
 
@@ -589,7 +617,7 @@ def step3b_example():
     assert t == model.run("flip")
     frames.append(("Line up", t, model.EX_3B_ALIGN, ["solved", "(flipped)"]))
     f = Fig(860, 490, "Example 3b: flip, sort the other layer, the marked pair swaps with every A")
-    frames_two_layers(f, frames, (100, 230, 360, 490, 620, 760), 42, label=number, pair=pair,
+    frames_two_layers(f, frames, (118, 246, 374, 502, 630, 758), 42, label=number, pair=pair,
                       y_top=165, y_bot=300)
     f.text(24, 446, "Orange = the marked pair from 3a. Thick = the pieces that moved. After the flip the green layer faces you.",
            size=11.5, cls="quiet")
@@ -721,7 +749,7 @@ def animations():
                     d = d - 6 if d > 3 else d
                 steps.append({"t": m, "g": g, "k": kind, "d": d, "s": list(t)})
                 s = t
-        return {"start": list(start), "marks": list(marks), "groups": groups, "steps": steps}, s
+        return {"start": list(start), "marks": list(marks), "side": SIDE, "groups": groups, "steps": steps}, s
 
     out = {}
     out["a"], end = build(model.run(A), [A], ["Front RD and LD swap back. Back RD and LD too. Nothing else moves."])
