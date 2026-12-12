@@ -8,11 +8,11 @@ A Square-1 variant with a six-pointed star face: 6 pieces per layer and one slic
 
 | File | What it is |
 | --- | --- |
-| `index.html` | The solution page: how to hold it, notation, 4 beginner steps (Step 4 has two fixes: `(A H')`×5 and the shorter P), an Advanced section (Step 3 with 3-cycles; how it ends: one pair → Step 4, both layers → A once; the both-layers tip), practice |
+| `index.html` | The solution page: how to hold it, notation, 4 beginner steps (Step 4 has two fixes: `(A H')`×5 and the shorter P), an Advanced section (Step 3 with the two front 3-cycles and the rule for choosing one, the back layer by flipping, how it ends: one pair → Step 4, both layers → A once; the both-layers tip), practice |
 | `cheat-sheet.html` | Every sequence on one printed A4 page, with small before/after pictures (`img/cheat-*.svg`, drawn by `figures.py`). Check it still prints on one page after any change |
 | `model.py` | The puzzle model; asserts what every sequence on the page does |
-| `figures.py` | Draws every picture in `img/`: `check`, `hold`, `notation`, `slice`, `step1`, `step2`, `step2-use`, `step3-a`, `step3a-example`, `step3b-example`, `step3-cycles`, `step3-example`, `step3-align`, `step4-a`, `step4`, `step3-both`, `step4-flip` (`.svg`). The `step2` map and the worked examples are drawn from `model.py` states |
-| `anim.js` | Animation data for the page's players (A, the 3a and 3b examples, A H' five times): every state after every move, from `model.py`. Written by `figures.py`; the player is `guides/assets/player.js` |
+| `figures.py` | Draws every picture in `img/`: `check`, `hold`, `notation`, `slice`, `step1`, `step2`, `step2-use`, `step3-a`, `step3a-example`, `step3b-example`, `step3-cycles`, `adv-example`, `step3-align`, `step4-a`, `step4`, `step3-both`, `step4-flip` (`.svg`). The `step2` map and the worked examples are drawn from `model.py` states |
+| `anim.js` | Animation data for the page's players (A, the 3a and 3b examples, the Advanced example, A H' five times): every state after every move, from `model.py`. Written by `figures.py`; the player is `guides/assets/player.js` |
 | `HANDOFF.md` | Notes for a new session: where the work stopped and how Boaz wants it done |
 | `img/photo.jpg` | Boaz's puzzle (used on the main page card) |
 
@@ -62,10 +62,10 @@ From Step 3 on, every numbered piece has a strip on its outer edge in its side c
 | Exchange | `/ F /` | front LU goes to back RD; back RU comes to front LD |
 | A | `/ H' / F' H / F /` | swaps front RD↔LD and back RD↔LD |
 | Front 3-cycles | `A F' A F`, `A F A F'` | three front pieces, back unchanged |
-| Back 3-cycles | `A H A H'`, `A H' A H` | three back pieces, front unchanged |
+| Back 3-cycles | `A H A H'`, `A H' A H` | three back pieces, front unchanged. Checked but no longer on the page: Advanced flips and uses the front ones |
 | P (parity) | `F' H' / H2' / H / F / H2' / H' / H2' / H2' /` | swaps front RD↔LD only |
 | Beginner parity | `(A H')` × 5 | swaps front RD↔LD only; a back pair: flip first |
-| Worked examples | `F' F' H / F / H3 / F /`, `F' A F' A F F`, `H2'`, the 3a/3b rounds (`EX_3A`, `EX_3B`), `flip F' P F flip` | the examples drawn on the page. The `/ F /` map starts from the bad state it fixes (`S_STEP2_MAP`: green at front LU, blue at back RU). The Step 2 example starts from a drawn state (`S_STEP2`: 2 wrong pieces per layer); the others start from the state the sequence solves |
+| Worked examples | `F' F' H / F / H3 / F /`, `F' A F' A F F`, `H2'`, the 3a/3b rounds (`EX_3A`, `EX_3B`), the Advanced rounds (`EX_ADV`: `A F A F'`, `F2 A F' A F`, `F2' A F A F'`), `flip F' P F flip` | the examples drawn on the page. The `/ F /` map starts from the bad state it fixes (`S_STEP2_MAP`: green at front LU, blue at back RU). The Step 2 example starts from a drawn state (`S_STEP2`: 2 wrong pieces per layer); the others start from the state the sequence solves |
 
 ## Open items
 
@@ -87,6 +87,7 @@ Boaz's priorities:
 2. **Every step opens with its target** (now a rule in `CLAUDE.md`).
 3. **Advanced material in its own section after Step 4** (Boaz, 2026-12-12). Steps 1–4 are the beginner path only, with a pointer to Advanced. Next: Boaz leads the advanced layout, question by question.
 4. **Advanced = only the 3-cycles** (Boaz, 2026-12-12). P stays in Step 4 next to `(A H')`×5, because it is much shorter. Advanced adds only the new sequence (3-cycles) and how it ends: solved, one pair swapped in one layer (→ Step 4), or a pair in each layer (→ A once). The cheat sheet follows: P is a Step 4 card; the Advanced card is the 3-cycles and their end cases.
+5. **The rule for choosing a 3-cycle** (Boaz chose option 1, 2026-12-12: Advanced is framed as simpler, not faster). Block = longest run in order; the next piece goes to LD with F; spot at RD → `A F' A F`, at R or farther → `A F A F'` (farther: repeat); stop at 4. The back: flip and do the same, so only the two front 3-cycles are needed. `model.py` (`cycle_sort_front`, `advanced_step3`) runs the rule on 3000 puzzles: about 9 A's on average (beginner 9.5), at most 20; a third end solved, half with one pair, one in six with a pair in each layer. The best possible with these 3-cycles is about 6 A's; no easy rule found near that.
 
 Other suggestions from Claude, agreed to remember and decide later:
 

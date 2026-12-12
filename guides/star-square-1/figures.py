@@ -303,7 +303,7 @@ def before_after(f, x1, x2, cy, R, seq, short, base, cls):
 
 
 def step3():
-    """What A moves (step3-a.svg) and what the four 3-cycles move (step3-cycles.svg). Read from the model."""
+    """What A moves (step3-a.svg) and what the two 3-cycles move (step3-cycles.svg). Read from the model."""
     import model
     A = model.A
     f = Fig(760, 318, "A swaps two neighbours in each layer")
@@ -319,18 +319,15 @@ def step3():
            size=11.5, cls="quiet")
     f.save("step3-a.svg")
 
-    f = Fig(760, 520, "3-cycles: A, one layer turn, A, turn back")
-    for_cycles = [(f"{A} F' {A} F", "A F' A F", 0, "topc"), (f"{A} F {A} F'", "A F A F'", 0, "topc"),
-                  (f"{A} H {A} H'", "A H A H'", 6, "botc"), (f"{A} H' {A} H", "A H' A H", 6, "botc")]
-    slots = [((85, 285), 130), ((455, 655), 130), ((85, 285), 345), ((455, 655), 345)]
-    for (seq, short, base, cls), ((x1, x2), cy) in zip(for_cycles, slots):
-        mv = before_after(f, x1, x2, cy, R, seq, short, base, cls)
-        layer = "front" if base == 0 else "back"
-        f.text((x1 + x2) / 2, cy + R + 38, f"{layer}: " + ", ".join(f"{a} → {b}" for a, b in mv),
-               size=11.5, anchor="middle")
-    f.text(24, 476, "Coloured = moves, grey = stays put. Letters are front pieces, numbers are back pieces.",
-           size=11.5, cls="quiet")
-    f.text(24, 494, "The other layer doesn't change. Back layer seen from the front.", size=11.5, cls="quiet")
+    f = Fig(760, 300, "The two 3-cycles: A, turn F, A, turn F back")
+    for_cycles = [(f"{A} F' {A} F", "A F' A F", "one step back"), (f"{A} F {A} F'", "A F A F'", "two steps back")]
+    for (seq, sh, what), (x1, x2) in zip(for_cycles, ((85, 285), (455, 655))):
+        mv = before_after(f, x1, x2, 140, R, seq, sh, 0, "topc")
+        assert dict(mv)["LD"] == ("RD" if what == "one step back" else "R")
+        f.text((x1 + x2) / 2, 140 + R + 38, f"the piece at LD moves {what}", size=11.5, bold=True, anchor="middle")
+        f.text((x1 + x2) / 2, 140 + R + 56, ", ".join(f"{a} → {b}" for a, b in mv), size=11.5, anchor="middle")
+    f.text(24, 274, "Coloured = moves, grey = stays put. Letters follow the pieces.", size=11.5, cls="quiet")
+    f.text(24, 291, "Only the front layer changes: the back layer doesn't move.", size=11.5, cls="quiet")
     f.save("step3-cycles.svg")
 
 
@@ -557,6 +554,42 @@ def step3_example():
     f.save("step3-example.svg")
 
 
+def adv_example():
+    """The advanced rule on one front layer, round by round (adv-example.svg). From the model."""
+    import model
+    s = model.S_ADV
+    frames = [("Start", s, None, ["block: 2 3", "(at L, LU)"])]
+    goal = list(range(6))
+    for k, (r, case) in enumerate(zip(model.EX_ADV, model.EX_ADV_CASES)):
+        parts = r.split()
+        u = model.run(parts[0], s) if len(parts) > 1 else s
+        want = u[3]                                     # the piece set up at LD
+        t = model.run(model.adv_round(r), s)
+        cap = [short(model.adv_round(r)), f"{number(want)}: {case}"]
+        frames.append((f"Round {k + 1}", t, want, cap))
+        s = t
+    assert model.same_up_to_turns(s, model.START)
+    f = Fig(760, 360, "Example: sort the front with 3-cycles")
+    cy, R, xs = 160, 56, (115, 305, 495, 685)
+    for i, ((title, st, want, cap), cx) in enumerate(zip(frames, xs)):
+        f.text(cx, 70, title, bold=True, anchor="middle")
+        prev = frames[i - 1][1] if i else None
+        # thick = pieces whose place in the layer changed (an F setup alone only turns the layer)
+        moved_now = () if not i else tuple(p for p in changed(prev, st) if p < 6)
+        draw_state(f, cx, cy, R, st, 0, label=number, marks=moved_now, names=(i == 0),
+                   pair=(want,) if want is not None else ())
+        for j, line in enumerate(cap):
+            f.text(cx, cy + R + 44 + 17 * j, line, size=11.5, cls="ink" if j == 0 else "quiet", anchor="middle")
+        if i:
+            step_arrow(f, xs[i - 1] + R + (36 if i == 1 else 16), cx - R - 14, cy, "")
+    f.text(24, 315, "Orange = the piece that comes next after the block, set up at LD. Thick = the pieces that moved.",
+           size=11.5, cls="quiet")
+    f.text(24, 332, "F setups are not turned back: the order round the layer is what counts. The back layer doesn't move.",
+           size=11.5, cls="quiet")
+    f.text(24, 349, "Numbers give the order: 1, 2, 3 … clockwise. Here the layer ends in order.", size=11.5, cls="quiet")
+    f.save("adv-example.svg")
+
+
 def short(seq):
     import model
     return seq.replace(model.A, "A")
@@ -708,8 +741,7 @@ def cheat():
     mini("cheat-a.svg", A, model.run(A))
     ab5 = " ".join([f"{A} H'"] * 5)
     mini("cheat-ab5.svg", ab5, model.run(ab5), layers=(0,))
-    for k, (seq, layer) in enumerate(((f"{A} F' {A} F", 0), (f"{A} F {A} F'", 0),
-                                      (f"{A} H {A} H'", 6), (f"{A} H' {A} H", 6))):
+    for k, (seq, layer) in enumerate(((f"{A} F' {A} F", 0), (f"{A} F {A} F'", 0))):
         mini(f"cheat-cyc{k + 1}.svg", seq, model.run(model.invert(seq)), layers=(layer,))
     mini("cheat-p.svg", P, model.run(P), layers=(0,))
 
@@ -726,11 +758,13 @@ def animations():
 
     def tokens(seq):
         """Split a round into (move, inside A?) pairs, so the page can show A's moves in brackets."""
-        i = seq.find(A)
-        if i < 0:
-            return [(m, False) for m in seq.split()]
-        pre, post = seq[:i].split(), seq[i + len(A):].split()
-        return [(m, False) for m in pre] + [(m, True) for m in A.split()] + [(m, False) for m in post]
+        out = []
+        while True:
+            i = seq.find(A)
+            if i < 0:
+                return out + [(m, False) for m in seq.split()]
+            out += [(m, False) for m in seq[:i].split()] + [(m, True) for m in A.split()]
+            seq = seq[i + len(A):]
 
     def build(start, rounds, caps, marks=()):
         s, steps, groups = tuple(start), [], []
@@ -775,6 +809,17 @@ def animations():
     out["3b"], end = build(after3a, rounds, caps, marks=pair)
     assert end == model.run("flip")
 
+    rounds = [model.adv_round(r) for r in model.EX_ADV]
+    caps, s = [], model.S_ADV
+    for r, case in zip(model.EX_ADV, model.EX_ADV_CASES):
+        parts = r.split()
+        u = model.run(parts[0], s) if len(parts) > 1 else s
+        caps.append(f"{number(u[3])} is at LD: {case}.")
+        s = model.run(model.adv_round(r), s)
+    caps[-1] += " The front is in order."
+    out["adv"], end = build(model.S_ADV, rounds, caps)
+    assert model.same_up_to_turns(end, model.START)
+
     seq = " ".join([f"{A} H'"] * 5)
     start = model.run(seq)                              # front RD and LD swapped
     caps = [f"Round {k + 1} of 5." for k in range(5)]
@@ -791,6 +836,6 @@ def animations():
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     check(); hold(); notation(); slice_move(); step1(); step2(); step2_use()
-    step3(); step3a_example(); step3b_example(); step3_example(); step3_align(); step4_a(); step4(); step3_both(); step4_flip()
+    step3(); step3a_example(); step3b_example(); adv_example(); step3_align(); step4_a(); step4(); step3_both(); step4_flip()
     cheat()
     animations()

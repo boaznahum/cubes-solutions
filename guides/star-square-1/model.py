@@ -130,6 +130,9 @@ CHECKS = {
     f"F' {A} F' {A} F F": {3: 4, 4: 5, 5: 3},       # setup F', 3-cycle, undo with F
     "H2'": {6: 8, 7: 9, 8: 10, 9: 11, 10: 6, 11: 7},  # line up the layers
     f"flip F' {P} F flip": {10: 11, 11: 10},         # back-only parity, puzzle turned over
+    # advanced example rounds: F setup (not undone), then a 3-cycle
+    f"F2 {A} F' {A} F": {0: 4, 1: 5, 2: 1, 3: 2, 4: 0, 5: 3},
+    f"F2' {A} F {A} F'": {0: 2, 1: 5, 2: 3, 3: 4, 4: 0, 5: 1},
 }
 
 # Worked examples. Step 2 starts from a drawn state (blue front, green back):
@@ -148,6 +151,12 @@ S_STEP3B = (0, 1, 3, 5, 4, 2, 6, 8, 11, 10, 7, 9)
 EX_3A = [f"F2' {A} F2", f"F' {A} F", A]
 EX_3B = [f"H' {A} H", f"F H' {A} F' H", f"F' H' {A} F H"]
 EX_3B_ALIGN = "F2'"
+# Advanced Step 3 example (front layer): 1 6 5 4 2 3 clockwise from RU. Block = 2 3 (at L, LU).
+# Round 1: 4 is at LD, its spot is 3 steps back: C_TWO. Round 2: F2, then 5 at LD is one step
+# from its spot: C_ONE. Round 3: F2', 6 at LD is two steps from its spot: C_TWO. Ends in order.
+S_ADV = (0, 5, 4, 3, 1, 2) + START[6:]
+EX_ADV = ["C_TWO", "F2 C_ONE", "F2' C_TWO"]
+EX_ADV_CASES = ["farther: jumps two closer", "one step", "two steps"]
 
 
 def colours_ok(s):
@@ -203,6 +212,65 @@ def beginner_step3(s):
     pair = (s[4], s[5])
     s = run("flip", s)
     return sort_front(s, 4, pair)
+
+
+C_ONE = f"{A} F' {A} F"      # 3-cycle on RD, LD, L: LD -> RD, L -> LD, RD -> L  (piece at LD moves one step back)
+C_TWO = f"{A} F {A} F'"      # 3-cycle on R, RD, LD: LD -> R, R -> RD, RD -> LD  (piece at LD jumps two steps back)
+
+
+def run_start(s):
+    """Front position where the longest run of pieces in order starts (first one, clockwise from RU)."""
+    goal = list(START[:6] if s[0] < 6 else run("flip")[:6])
+    nxt = lambda piece: goal[(goal.index(piece) + 1) % 6]
+    best, at = -1, 0
+    for r in range(6):
+        n = 0
+        while n < 5 and s[(r + n + 1) % 6] == nxt(s[(r + n) % 6]):
+            n += 1
+        if n > best:
+            best, at = n, r
+    return at, best + 1
+
+
+def cycle_sort_front(s, log=None):
+    """Advanced Step 3 on the front layer, the rule on the page:
+    the longest run in order is the sorted block. Take the piece that belongs right after it
+    (clockwise), turn F so it sits at LD. Its spot is now at RD: C_ONE. At R: C_TWO.
+    Farther back: C_TWO anyway (it jumps two steps closer), then look again.
+    Stop when the block has 4 pieces. F turns are never undone: they don't matter for the order."""
+    goal = list(START[:6] if s[0] < 6 else run("flip")[:6])
+    r, size = run_start(s)
+    block = [s[(r + i) % 6] for i in range(size)]
+    while len(block) < 4:
+        want = goal[(goal.index(block[-1]) + 1) % 6]
+        k = (3 - s.index(want)) % 6                      # F clicks that bring it to LD
+        s = run(turns("F", k), s) if k else s
+        spot = (s.index(block[-1]) + 1) % 6               # where it belongs, after the block
+        seq = C_ONE if spot == 2 else C_TWO              # spot at RD: one step; R or farther: two
+        before = s
+        s = run(seq, s)
+        assert s[6:] == before[6:], "a 3-cycle moved the back layer"
+        assert all(s.index(b) == before.index(b) for b in block), "a 3-cycle moved the sorted block"
+        if log is not None:
+            log.append(" ".join(x for x in (turns("F", k), "C_ONE" if seq == C_ONE else "C_TWO") if x))
+        while len(block) < 6 and s[(s.index(block[-1]) + 1) % 6] == goal[(goal.index(block[-1]) + 1) % 6]:
+            block.append(s[(s.index(block[-1]) + 1) % 6])
+    return s
+
+
+def adv_round(r):
+    """A logged round such as "F2 C_ONE" as moves."""
+    return r.replace("C_ONE", C_ONE).replace("C_TWO", C_TWO)
+
+
+def advanced_step3(s, log=None):
+    """Sort the front with 3-cycles, flip, sort the new front the same way, flip back."""
+    s = cycle_sort_front(s, log)
+    s = run("flip", s)
+    if log is not None:
+        log.append("flip")
+    s = cycle_sort_front(s, log)
+    return run("flip", s)
 
 
 def same_up_to_turns(s, goal):
@@ -291,6 +359,43 @@ def main():
     assert ends["solved"] and ends["pair"]
     print(f"ok  beginner Step 3 on 3000 random puzzles: {ends['solved']} solved, "
           f"{ends['pair']} with only the first layer's last pair swapped")
+    # advanced example: the rounds are what the rule does, and it ends with the front in order
+    log = []
+    s = cycle_sort_front(S_ADV, log)
+    assert log == EX_ADV, log
+    assert same_up_to_turns(s, START) and s[6:] == START[6:]
+    for r in EX_ADV:
+        assert adv_round(r) in CHECKS or adv_round(r) in (C_ONE, C_TWO), r
+    # advanced Step 3 (the rule; asserts inside: block and other layer never move) on random
+    # puzzles: each layer ends in order or with one neighbour pair swapped; count A's
+    cases, n_a, worst = {}, 0, 0
+    for _ in range(3000):
+        f, b = list(range(6)), list(range(6, 12))
+        rnd.shuffle(f); rnd.shuffle(b)
+        log = []
+        e = advanced_step3(tuple(f + b), log)
+        key = tuple(same_up_to_turns(x, START) for x in (e[:6] + START[6:], START[:6] + e[6:]))
+        if key == (False, False):      # case 4: a pair in each layer, A once fixes both
+            ok = False
+            for i in range(6):
+                for j in range(6):
+                    if same_up_to_turns(run(f"{turns('F', i)} {turns('H', j)} {A}".strip(), e), START):
+                        ok = True
+            assert ok, "two pairs not fixed by one A"
+        elif key != (True, True):      # cases 2 and 3: one neighbour pair in one layer, the Step 4 end
+            off = 0 if not key[0] else 6
+            fixes = 0
+            for k in range(6):
+                u = list(e); a, b = off + k, off + (k + 1) % 6
+                u[a], u[b] = u[b], u[a]
+                fixes += same_up_to_turns(tuple(u), START)
+            assert fixes, "one layer ended with more than one swapped pair"
+        cases[key] = cases.get(key, 0) + 1
+        a = 2 * sum(1 for x in log if "C_" in x)
+        n_a += a; worst = max(worst, a)
+    print(f"ok  advanced Step 3 on 3000 random puzzles: A's average {n_a / 3000:.1f}, most {worst}; "
+          f"both in order {cases[(True, True)]}, one pair {cases[(True, False)] + cases[(False, True)]}, "
+          f"a pair in each layer {cases[(False, False)]}")
 
 
 if __name__ == "__main__":
