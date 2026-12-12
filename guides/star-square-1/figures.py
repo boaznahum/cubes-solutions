@@ -309,24 +309,18 @@ def step3():
 
 
 def step4_a():
-    """The beginner parity fix: (A B) x5 swaps front RD, LD; (A F) x5 swaps back RD, LD. From the model."""
+    """The beginner parity fix: (A B) x5 swaps front RD, LD and nothing else. From the model."""
     import model
-    A = model.A
-    f = Fig(760, 280, "Parity with A only: five rounds")
+    seq = " ".join([f"{model.A} B"] * 5)
+    f = Fig(560, 280, "Parity with A only: A B five times")
     R, cy = 50, 140
-    for (x1, x2), base, cls, seq, short, layer in (
-            ((80, 275), 0, "topc", " ".join([f"{A} B"] * 5), "(A B) ×5", "front"),
-            ((450, 645), 6, "botc", " ".join([f"{A} F"] * 5), "(A F) ×5", "back")):
-        mv = before_after(f, x1, x2, cy, R, seq, short, base, cls)
-        assert len(mv) == 2
-        f.text((x1 + x2) / 2, cy + R + 38, f"{layer}: " + " and ".join(sorted({a for a, _ in mv})) + " swap",
-               size=11.5, anchor="middle")
-    f.text(24, 66, "Pair in the front: A B five times", bold=True)
-    f.text(420, 66, "Pair in the back: A F five times", bold=True)
-    f.text(24, cy + R + 64, "Only the pair at the lower end of the slice swaps. The other layer ends where it started.",
+    mv = before_after(f, 90, 300, cy, R, seq, "(A B) ×5", 0, "topc")
+    assert len(mv) == 2 and model.run(seq)[6:] == model.START[6:]
+    f.text(195, cy + R + 38, "front: " + " and ".join(sorted({a for a, _ in mv})) + " swap", size=11.5,
+           anchor="middle")
+    f.text(24, cy + R + 64, "Only the pair at the lower end of the slice swaps. The back layer ends where it started.",
            size=11.5, cls="quiet")
-    f.text(24, cy + R + 82, "Letters are front pieces, numbers are back pieces. Back layer seen from the front.",
-           size=11.5, cls="quiet")
+    f.text(24, cy + R + 82, "Pair in the back? Flip the puzzle first, so the pair is in front.", size=11.5, cls="quiet")
     f.save("step4-a.svg")
 
 

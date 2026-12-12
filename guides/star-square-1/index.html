@@ -182,12 +182,14 @@
   <pre>A B  A B  A B  A B  A B</pre>
   <p>It swaps the front right-down and left-down pieces and moves nothing else.</p>
   <figure>
-    <img src="img/step4-a.svg" alt="Before and after: A B five times swaps front RD and LD; A F five times swaps back RD and LD. Nothing else moves">
+    <img src="img/step4-a.svg" alt="Before and after A B five times: front RD and LD swap. Nothing else moves">
     <figcaption>What the five rounds do. Coloured pieces move, grey ones stay put.</figcaption>
   </figure>
   <ol>
-    <li><strong>Pair in the front layer:</strong> turn F so the swapped pair sits at right-down and left-down. Do <code>A B</code> five times. Turn F back.</li>
-    <li><strong>Pair in the back layer:</strong> turn B so the swapped pair sits right behind right-down and left-down. Do <code>A F</code> five times instead. Turn B back. No need to flip the puzzle.</li>
+    <li>If the swapped pair is in the back layer, flip the puzzle (roll it over, top edge towards you) so the pair is in front.</li>
+    <li>Turn F so the swapped pair sits at right-down and left-down.</li>
+    <li>Do <code>A B</code> five times.</li>
+    <li>Turn F back, and flip back if you flipped.</li>
   </ol>
   <p>Why it works: each A swaps your pair, so after five A's it has been swapped an odd number of times and ends fixed. Each round also swaps two pieces of the other layer and turns it one click. After five rounds these cancel out: every piece of that layer is back home (checked on the model).</p>
   <p>It takes 45 moves. Count the rounds on your fingers.</p>

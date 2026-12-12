@@ -107,9 +107,10 @@ CHECKS = {
     f"{A} B {A} B'": {8: 9, 9: 10, 10: 8},
     # parity: front RD <-> LD only
     P: {2: 3, 3: 2},
-    # beginner parity with A only: (A B) x5 swaps front RD <-> LD, (A F) x5 swaps back RD <-> LD
+    # beginner parity with A only: (A B) x5 swaps front RD <-> LD
     " ".join([f"{A} B"] * 5): {2: 3, 3: 2},
-    " ".join([f"{A} F"] * 5): {8: 9, 9: 8},
+    # ... and a back pair: flip the puzzle first (same back-only case as the P example)
+    "flip F' " + " ".join([f"{A} B"] * 5) + " F flip": {10: 11, 11: 10},
     # worked examples drawn on the page
     "F' F' B' / F / B2 B / F /": {0: 2, 1: 3, 2: 4, 3: 8, 4: 11, 6: 9, 7: 10, 8: 0, 9: 6, 10: 7, 11: 1},
     f"F' {A} F' {A} F F": {3: 4, 4: 5, 5: 3},       # setup F', 3-cycle, undo with F
