@@ -70,6 +70,16 @@ figcaption { color: var(--muted); font-size: .9rem; margin-top: 6px; }
 .pl-seq .pl-done { color: var(--fg); }
 .pl-seq .pl-now { background: var(--accent); color: #fff; }
 .pl-cap { text-align: center; color: var(--muted); font-size: .9rem; margin: 6px 0 0; min-height: 1.5em; }
+.cheat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
+.cheat-card { border: 1px solid var(--line); background: var(--card); border-radius: 8px; padding: 8px 12px; font-size: .92rem; line-height: 1.45; }
+.cheat-card h2 { margin: 0 0 4px; padding: 0; border: 0; font-size: 1rem; }
+.cheat-card p { margin: 4px 0; }
+.cheat-card pre { margin: 4px 0; padding: 4px 8px; font-size: .9rem; white-space: pre-wrap; }
+.cheat-card img { display: block; width: 100%; max-width: 230px; height: auto; margin: 4px auto; }
+.cheat-card.adv { border-style: dashed; }
+.cheat-card .cyc { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 8px; }
+.cheat-card .cyc figure { margin: 0; text-align: center; }
+.cheat-card .cyc code { font-size: .8rem; }
 @media print {
   :root { color-scheme: light; --bg: #fff; --fg: #000; --muted: #444; --line: #bbb; --card: #fff; --code: #f1efe9; }
   @page { margin: 15mm 15mm 18mm;
@@ -83,4 +93,11 @@ figcaption { color: var(--muted); font-size: .9rem; margin-top: 6px; }
   .toc-box, figure, pre, table, .credit { break-inside: avoid; }
   figure img { max-height: 9cm; width: auto; max-width: 100%; margin: 0 auto; }
   pre, code { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body.cheat { font-size: 9.5pt; }
+  body.cheat h1 { font-size: 15pt; margin: 0 0 4px; }
+  body.cheat .credit { padding: 4px 8px; margin: 0 0 6px; font-size: 7.5pt; }
+  .cheat-grid { grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .cheat-card { break-inside: avoid; padding: 6px 9px; font-size: 9pt; line-height: 1.35; }
+  .cheat-card pre { font-size: 9pt; }
+  .cheat-card img { max-width: 205px; }
 }

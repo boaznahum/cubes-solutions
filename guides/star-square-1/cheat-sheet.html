@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Star Square-1 Cheat Sheet</title>
+<meta name="description" content="Every sequence for solving the Star Square-1 (hexagonal Square-1) on one printable page, with before and after pictures. All checked on a computer model.">
+<link rel="canonical" href="https://boaznahum.github.io/cubes-solutions/guides/star-square-1/cheat-sheet.html">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="cheat">
+<main>
+  <div class="crumb"><a href="./">← Star Square-1 guide</a><button type="button" class="print-btn" onclick="window.print()">Print</button></div>
+  <h1>Star Square-1 cheat sheet</h1>
+  <p class="credit"><strong>Sources.</strong> No outside source is known. The method was worked out with Claude, an AI assistant, for Boaz's puzzle. Full explanations: <a href="./">the Star Square-1 guide</a>. Every sequence here was checked on a computer model.</p>
+
+  <div class="cheat-grid">
+    <section class="cheat-card">
+      <h2>Hold it and the moves</h2>
+      <p>Star face towards you, slice line up and down. The right half turns.</p>
+      <p><code>F</code> front 1 click clockwise. <code>B</code> back 1 click clockwise seen from behind (anticlockwise from the front). <code>'</code> the other way, <code>2</code> two clicks. <code>/</code> right half 180°. <strong>flip</strong>: roll the puzzle over, top edge towards you.</p>
+      <p>Positions: RU, R, RD, LD, L, LU. Back pictures are seen through the front.</p>
+    </section>
+
+    <section class="cheat-card">
+      <h2>Step 1: line up</h2>
+      <p><strong>Goal:</strong> <code>/</code> can turn and the centre disc is one colour.</p>
+      <p>Turn F and B until both layers click into line with the slice. Disc split into two colours? Do one <code>/</code>.</p>
+    </section>
+
+    <section class="cheat-card">
+      <h2>Step 2: colours</h2>
+      <p><strong>Goal:</strong> blue front, green back.</p>
+      <pre>/ F /</pre>
+      <img src="img/cheat-slash.svg" alt="Before: a green piece at front LU and a blue piece at back RU. After / F /: each layer one colour. The two pieces that change layer are outlined">
+      <p>Green at front LU, blue at back RU, then <code>/ F /</code>. Repeat.</p>
+    </section>
+
+    <section class="cheat-card">
+      <h2>Step 3: the tool A</h2>
+      <pre>A = / B / F' B' / F /</pre>
+      <img src="img/cheat-a.svg" alt="Before: front RD and LD swapped, back RD and LD swapped. After A: both in order">
+      <p>Swaps RD and LD, in front and behind. Other neighbours: turn F, do A, turn F back.</p>
+    </section>
+
+    <section class="cheat-card">
+      <h2>3a: front layer</h2>
+      <p><strong>Goal:</strong> front in order, except maybe the last two swapped.</p>
+      <p>Pick a reference piece. Fill the spots clockwise from it: swap each wanted piece with its anticlockwise neighbour (F, A, F back) until it's in place. Stop when 2 spots are left.</p>
+    </section>
+
+    <section class="cheat-card">
+      <h2>3b: back layer</h2>
+      <p><strong>Goal:</strong> back in order and lined up.</p>
+      <p>Flip. Mark the last two pieces of the sorted layer. Sort the layer facing you completely. Before each A, also turn B so the marked pair sits behind RD and LD; turn F and B back after. Then turn a layer to line them up.</p>
+    </section>
+
+    <section class="cheat-card">
+      <h2>Step 4: last swapped pair</h2>
+      <p><strong>Goal:</strong> solved.</p>
+      <pre>(A B) × 5</pre>
+      <img src="img/cheat-ab5.svg" alt="Before: front RD and LD swapped. After A B five times: in order. The back doesn't change">
+      <p>Pair at RD and LD. Pair in the back? Flip first.</p>
+    </section>
+
+    <section class="cheat-card adv">
+      <h2>Advanced: 3-cycles</h2>
+      <div class="cyc">
+        <figure><code>A F' A F</code><img src="img/cheat-cyc1.svg" alt="Front 3-cycle: LD to RD, L to LD, RD to L"></figure>
+        <figure><code>A F A F'</code><img src="img/cheat-cyc2.svg" alt="Front 3-cycle: LD to R, R to RD, RD to LD"></figure>
+        <figure><code>A B' A B</code><img src="img/cheat-cyc3.svg" alt="Back 3-cycle: LD to R, R to RD, RD to LD"></figure>
+        <figure><code>A B A B'</code><img src="img/cheat-cyc4.svg" alt="Back 3-cycle: LD to RD, L to LD, RD to L"></figure>
+      </div>
+      <p>The other layer doesn't move. Both layers left with a swapped pair: put them at RD and LD, do A once.</p>
+    </section>
+
+    <section class="cheat-card adv">
+      <h2>Advanced: short parity P</h2>
+      <pre>F' B / B2 / B' / F / B2 / B / B2 / B2 /</pre>
+      <img src="img/cheat-p.svg" alt="Before: front RD and LD swapped. After P: in order">
+      <p>17 moves instead of 45 for <code>(A B) × 5</code>.</p>
+    </section>
+  </div>
+</main>
+</body>
+</html>

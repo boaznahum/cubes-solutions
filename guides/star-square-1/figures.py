@@ -647,6 +647,44 @@ def step4_flip():
     f.save("step4-flip.svg")
 
 
+# ---------------------------------------------------------------- cheat sheet (cheat-*.svg)
+
+def mini(fname, seq, before, layers=(0, 6), marks="moves"):
+    """A small before -> after picture for the cheat sheet. before = the state seq fixes;
+    after must be in order. Thick = pieces that move (or, marks="layers", that change layer)."""
+    import model
+    after = model.run(seq, before)
+    assert after == model.START, f"{fname}: after is not in order"
+    R, gap = 30, 72
+    x1, x2 = 12 + R, 12 + 3 * R + gap
+    w, h = x2 + R + 12, 14 + len(layers) * (2 * R + 14)
+    f = Fig(w, h, "")
+    if marks == "moves":
+        m = changed(before, after)
+    else:
+        m = tuple(p for p in range(12) if (before.index(p) < 6) != (after.index(p) < 6))
+    for r, base in enumerate(layers):
+        cy = 14 + R + r * (2 * R + 14)
+        draw_state(f, x1, cy, R, before, base, label=number, marks=m)
+        draw_state(f, x2, cy, R, after, base, label=number, marks=m)
+    ya = 14 + len(layers) * (2 * R + 14) / 2 - 7
+    f.add(f'<path d="M{x1 + R + 10} {ya}L{x2 - R - 10} {ya}" class="arrow" stroke-width="2.5" marker-end="url(#h)"/>')
+    f.save(fname)
+
+
+def cheat():
+    import model
+    A, P = model.A, model.P
+    mini("cheat-slash.svg", "/ F /", model.S_STEP2_MAP, marks="layers")
+    mini("cheat-a.svg", A, model.run(A))
+    ab5 = " ".join([f"{A} B"] * 5)
+    mini("cheat-ab5.svg", ab5, model.run(ab5), layers=(0,))
+    for k, (seq, layer) in enumerate(((f"{A} F' {A} F", 0), (f"{A} F {A} F'", 0),
+                                      (f"{A} B' {A} B", 6), (f"{A} B {A} B'", 6))):
+        mini(f"cheat-cyc{k + 1}.svg", seq, model.run(model.invert(seq)), layers=(layer,))
+    mini("cheat-p.svg", P, model.run(P), layers=(0,))
+
+
 # ---------------------------------------------------------------- animations (anim.js)
 
 def animations():
@@ -724,4 +762,5 @@ if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     check(); hold(); notation(); slice_move(); step1(); step2(); step2_use()
     step3(); step3a_example(); step3b_example(); step3_example(); step3_align(); step4_a(); step4(); step3_both(); step4_flip()
+    cheat()
     animations()
