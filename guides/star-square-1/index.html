@@ -155,14 +155,7 @@
   <p>Now the puzzle is solved, or only the two marked pieces are swapped. If they are, go to Step 4. You can flip the puzzle back first or stay as you are.</p>
 
   <h3 id="step3-fast">Faster way: 3-cycles</h3>
-  <p>Do A twice, with a layer turn in between, and you get a <strong>3-cycle</strong>: three pieces in one layer trade places and nothing else moves. The other layer is left alone, so you don't need the marked pair.</p>
-  <table>
-    <tr><th>Sequence</th><th>Layer</th><th>What happens</th></tr>
-    <tr><td><code>A F' A F</code></td><td>Front</td><td>right-down → left, left → left-down, left-down → right-down</td></tr>
-    <tr><td><code>A F A F'</code></td><td>Front</td><td>right → right-down, right-down → left-down, left-down → right</td></tr>
-    <tr><td><code>A B' A B</code></td><td>Back</td><td>left-down → right, right → right-down, right-down → left-down</td></tr>
-    <tr><td><code>A B A B'</code></td><td>Back</td><td>left-down → right-down, left → left-down, right-down → left</td></tr>
-  </table>
+  <p>Do A twice, with a layer turn in between, and you get a <strong>3-cycle</strong>: three pieces in one layer trade places and nothing else moves. The other layer is left alone, so you don't need the marked pair. There are four: <code>A F' A F</code> and <code>A F A F'</code> for the front, <code>A B' A B</code> and <code>A B A B'</code> for the back. The picture shows what each one moves.</p>
   <figure>
     <img src="img/step3-cycles.svg" alt="Before and after maps with lettered pieces. A F' A F: front RD to L, LD to RD, L to LD. A F A F': front R to RD, RD to LD, LD to R. A B' A B: back R to RD, RD to LD, LD to R. A B A B': back RD to L, LD to RD, L to LD">
     <figcaption>What each 3-cycle moves. Follow a letter from the left picture to the right one.</figcaption>
@@ -188,6 +181,10 @@
   <p>Do <code>A B</code> five times:</p>
   <pre>A B  A B  A B  A B  A B</pre>
   <p>It swaps the front right-down and left-down pieces and moves nothing else.</p>
+  <figure>
+    <img src="img/step4-a.svg" alt="Before and after: A B five times swaps front RD and LD; A F five times swaps back RD and LD. Nothing else moves">
+    <figcaption>What the five rounds do. Coloured pieces move, grey ones stay put.</figcaption>
+  </figure>
   <ol>
     <li><strong>Pair in the front layer:</strong> turn F so the swapped pair sits at right-down and left-down. Do <code>A B</code> five times. Turn F back.</li>
     <li><strong>Pair in the back layer:</strong> turn B so the swapped pair sits right behind right-down and left-down. Do <code>A F</code> five times instead. Turn B back. No need to flip the puzzle.</li>
