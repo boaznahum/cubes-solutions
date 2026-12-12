@@ -20,5 +20,6 @@ Read `README.md` first (purpose, layout, how to add a puzzle). Then read the REA
   - a `<p class="back"><a href="#contents">↑ Contents</a></p>` at the end of each section.
   When you add, rename or remove a section, update the contents list and the back links. Print styles and page numbers ("Page N of M") come from `style.css`; keep them working.
 - Figures' dark-mode colours go in `@media screen and (prefers-color-scheme: dark)` in `figures.py`, never plain `prefers-color-scheme`, so printed figures stay dark-on-white.
+- Every step of a method opens by saying its target: what the puzzle looks like when the step is done (for example "Goal: all blue pieces in the front layer"). Put it first in the step, before any moves.
 - Writing: short sentences, lead with the answer, plain words, no over-claiming. Use the move notation the page defines.
 - Commit with clear messages and push to `main`. The site updates from `main` in about a minute, so check the live page after pushing.

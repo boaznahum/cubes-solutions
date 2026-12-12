@@ -68,3 +68,20 @@ These names are this site's own. Square-1 puzzles have no standard names for pie
 ## Sources
 
 No outside source is known. Boaz (2026-12-04): "I don't know where it comes from, I think Claude found the algorithm." The Claude Doc the page started from (https://claude.ai/artifact/HNtGP32FrAnxrRhCPxPfif) names no source either; it only says the sequences were checked on a computer model. The page's opening credit says this. If a source turns up, put it there.
+
+## Planned changes (Boaz, 2026-12-12)
+
+Boaz's priorities:
+
+1. **Split Step 3 (put each layer in order): it is too complicated.** Make a beginner version first. Being worked out with Boaz question by question. Checked so far: `A` with F setup turns (`F^k A F^-k`) can put the front layer in any order, because `A` swaps two neighbouring front pieces (RD, LD); at most 6 `A`s are needed (model check, 2026-12-12). Each `A` also swaps back RD and LD, so the back gets shuffled while you do the front.
+2. **Every step opens with its target** (now a rule in `CLAUDE.md`).
+
+Other suggestions from Claude, agreed to remember and decide later:
+
+- Section numbers clash with step numbers ("3. Step 1"). Drop the section numbers.
+- The centre disc is explained in Step 1 and again in Step 4. Keep it in one place (Step 1).
+- Step 1 is tiny: fold it into a "Before you start" part of Step 2 (three steps instead of four).
+- Add a "Sequences at a glance" cheat sheet (`/ F /`, `A`, the 3-cycles, `P`); good for printing. Top or end: not decided.
+- Move practice ("try each sequence on a solved puzzle") before the steps, or give each step a one-line "try it".
+- The 30° shape-changing version is mentioned but not modelled: keep as a note or remove. Ask Boaz which build his puzzle is.
+- Ask Boaz what he found confusing on the real puzzle.
