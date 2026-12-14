@@ -25,5 +25,7 @@ A 3x3 with no centres (the centres are holes). It solves like a 3x3 with the col
 
 ## Open items
 
+- Boaz pointed to more complicated one-sequence algorithms: https://www.speedsolving.com/threads/just-an-idea-2-cycles.2516/post-28158. The page links them (credit and in The fix) but doesn't list them: this session couldn't open speedsolving.com, so they aren't in `model.py`. To put them on the page, paste them in and add them to the model first.
+
 - The page credits no outside source: it came from Boaz's questions to Claude. If the method came from a video or site, add it to the credit.
 - The earlier work in Boaz's `cubesolve` repository (Void Cube mode, branch `claude/gallant-cray-yuo43i`) uses the same E fix.
