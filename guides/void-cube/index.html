@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Void Cube</title>
+<meta name="description" content="Void Cube (a 3x3 with no centres) parity: why two corners can end up swapped, and how to fix it with one E move without touching the bottom face.">
+<link rel="canonical" href="https://boaznahum.github.io/cubes-solutions/guides/void-cube/">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<main>
+  <div class="crumb"><a href="../">← All puzzles</a><button type="button" class="print-btn" onclick="window.print()">Print</button></div>
+  <h1>Void Cube</h1>
+  <p class="credit"><strong>Source.</strong> No outside source. This page comes from Boaz's questions in a session with <a href="https://claude.ai/code">Claude Code</a> (December 2026). The fix (one middle-layer turn, then re-solve) is the usual advice for this puzzle. Every move on the page was checked on a computer model.</p>
+  <p class="lead">A 3x3 with no centres. Solve it like a normal 3x3, with the colours read from the corners. <strong>If you end with two corners swapped, do one <code>E</code>, re-solve the middle layer, and finish as usual.</strong> The bottom face never moves.</p>
+  <figure>
+    <img src="img/problem.svg" style="max-width:340px;margin:0 auto" alt="A Void Cube from the front, right and above. Everything is solved except the two front top corners, which have swapped places. They are outlined in orange">
+    <figcaption>The problem: everything solved except two corners, swapped (orange). No normal 3x3 algorithm fixes this.</figcaption>
+  </figure>
+
+  <nav class="toc-box" id="contents" aria-labelledby="contents-title">
+  <h2 id="contents-title">Contents</h2>
+  <ol class="toc">
+    <li><a href="#why">Why it happens</a></li>
+    <li><a href="#e-move">The E move</a></li>
+    <li><a href="#fix">The fix</a></li>
+    <li><a href="#middle">Middle-layer moves</a></li>
+    <li><a href="#sources">Sources</a></li>
+  </ol>
+  </nav>
+
+  <h2 id="why">Why it happens</h2>
+  <p>Parity comes from something you can't see. On a Void Cube it's the missing centres.</p>
+  <ul>
+    <li>A face quarter turn moves 4 corners round and 4 edges round. Both are odd swaps. So with face turns, corner swaps and edge swaps are always both even or both odd. That's why a normal 3x3 never ends with just two corners swapped.</li>
+    <li>A middle-layer quarter turn (<code>E</code> or <code>M</code>) moves 4 edges and no corners. It changes the edge swaps alone.</li>
+    <li>On a normal cube that turn also moves 4 centres, so you'd see it. On a Void Cube there's nothing to see.</li>
+  </ul>
+  <p>So if the middle layer took an odd number of quarter turns while you scrambled or solved, the cube now has one swap too many. It shows up at the end, as two corners swapped. If you place the last-layer corners before the edges, you'll see two edges swapped instead. It's the same problem, with the same fix.</p>
+
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+  <h2 id="e-move">The E move</h2>
+  <p>Hold the cube with your solved bottom face down, as always. <code>E</code> turns only the middle layer, between the top and the bottom. It turns the same way as <code>D</code>: <strong>the front of the middle layer goes to the right</strong>.</p>
+  <div class="grid2">
+  <figure>
+    <img src="img/e-move.svg" alt="A solved Void Cube. The middle layer is marked: the arrow runs along the front middle row to the right and on round the right face. Top: stays. Bottom: stays">
+    <figcaption>Before: the arrow shows where the front of the middle layer goes.</figcaption>
+  </figure>
+  <figure>
+    <img src="img/e-after.svg" alt="After E: the front middle row shows red, which came from the left, and the right middle row shows green, which came from the front. Top and bottom unchanged">
+    <figcaption>After: only the 4 middle edges moved (outlined), each one place along. Top and bottom stayed put.</figcaption>
+  </figure>
+  </div>
+  <p>It is easy to do a different move by mistake. Here is what counts:</p>
+  <figure>
+    <img src="img/choices.svg" alt="Three cubes. E prime: the middle layer turned the other way, front goes left. Also fine. E2: the middle layer turned twice. Wrong: it does not fix the parity. M: the vertical middle layer, front goes down. Not this: it moves pieces of the bottom face">
+    <figcaption>Each move done on a solved cube; outlined pieces moved.</figcaption>
+  </figure>
+  <ul>
+    <li><code>E'</code>, the other way, works just as well.</li>
+    <li><code>E2</code>, a half turn, does <strong>not</strong> work: that's two quarter turns, so the swaps stay as they were.</li>
+    <li><code>M</code>, the vertical middle layer, would fix the parity too, but it moves pieces of your bottom face. Use <code>E</code>.</li>
+  </ul>
+
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+  <h2 id="fix">The fix</h2>
+  <p><strong>Goal: every face one colour, with the bottom face untouched.</strong></p>
+  <ol>
+    <li><strong>Goal: the parity is gone.</strong> Keep the bottom face down and do one <code>E</code>: the middle layer, one quarter turn. Now the 4 middle edges are each one place off.</li>
+    <li><strong>Goal: the bottom two layers solved again.</strong> Re-solve the middle layer. Use your usual middle-layer moves (or the two in <a href="#middle">Middle-layer moves</a>). They only disturb the top layer.</li>
+    <li><strong>Goal: the cube solved.</strong> Finish the last layer as usual. It's now a normal last-layer case, so your usual algorithms work.</li>
+  </ol>
+  <figure>
+    <img src="img/example.svg" alt="Three cubes. 1: the parity case, two front top corners swapped, outlined in orange. 2: after E, the four middle edges moved, outlined; top and bottom unchanged. 3: after re-solving the middle, the bottom two layers are solved and the top layer is mixed up, a normal last-layer case">
+    <figcaption>The fix on the case at the top of the page. After step 2 the top layer is mixed up, but in a way your normal last-layer algorithms can finish. Outlined pieces moved since the previous picture.</figcaption>
+  </figure>
+  <p class="note">Re-solving 4 middle edges takes a few minutes, but there's nothing new to learn. On the model, this example needed 5 middle-layer moves, then ordinary last-layer algorithms.</p>
+
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+  <h2 id="middle">Middle-layer moves</h2>
+  <p>The usual beginner moves. Find a middle edge in the top layer. Turn the top until the edge's front colour matches the front face below it. Then send it right or left:</p>
+  <table>
+    <tr><th>Edge goes</th><th>Moves</th></tr>
+    <tr><td>to the right</td><td><code>U R U' R' U' F' U F</code></td></tr>
+    <tr><td>to the left</td><td><code>U' L' U L U F U' F'</code></td></tr>
+  </table>
+  <figure>
+    <img src="img/inserts.svg" alt="Two pairs of cubes. Left pair: an edge at the top front, outlined in orange, goes down into the front right slot. Right pair: the same edge goes into the front left slot. Top-layer pieces are grey: they can be anything">
+    <figcaption>The orange edge goes from the top front down into its slot. Grey top pieces can be anything.</figcaption>
+  </figure>
+  <p>If every middle edge is in a slot but in the wrong one, send any top edge into a wrong slot. That lifts the middle edge out to the top, and you go on from there.</p>
+  <p>Turn the whole cube to work on another slot. Keep the bottom face down.</p>
+
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+  <h2 id="sources">Sources</h2>
+  <ul>
+    <li>No outside source. The explanation and the fix come from Boaz's questions in a Claude Code session (December 2026). The fix is the common advice for the Void Cube: one middle-layer turn, then re-solve.</li>
+    <li>The middle-layer moves are the standard beginner 3x3 ones.</li>
+    <li>Every move and every claim on this page was checked on a computer model of the puzzle (<code>model.py</code>), including that the example then solves to every face one colour.</li>
+  </ul>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+</main>
+</body>
+</html>

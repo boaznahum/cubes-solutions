@@ -1,0 +1,242 @@
+"""Draw the pictures for the Void Cube page into img/*.svg, from model.py states.
+
+Run:  python3 figures.py
+Each SVG carries its own light/dark colours, so it works as a plain <img>.
+Views are from the front, right and above (U, F and R faces). The centres are
+holes. Pieces that moved get a thick outline; the two swapped corners, the
+piece pair the reader tracks, are outlined in orange.
+"""
+import math
+import os
+
+import model
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+OUT = os.path.join(HERE, "img")
+
+STYLE = """<style>
+.ln{stroke:#1f1f1c}.ink{fill:#1f1f1c}.muted{fill:#6b6a64}.body{fill:#26262a}.hole{fill:#fbfaf7;stroke:#1f1f1c}
+.hot{stroke:#1f1f1c;fill:none}.track{stroke:#f08a24;fill:none}.arrow{stroke:#1f62c8;fill:none}.head{fill:#1f62c8}
+.no{stroke:#c0392b}.nofill{fill:#c0392b}.yes{fill:#2f8a4f}
+text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+@media screen and (prefers-color-scheme: dark){
+.ln{stroke:#1f1f1c}.ink{fill:#ecebe6}.muted{fill:#a6a49b}.body{fill:#0d0d0f}.hole{fill:#1b1b19;stroke:#6b6a64}
+.hot{stroke:#ecebe6}.arrow{stroke:#8fb6f0}.head{fill:#8fb6f0}.no{stroke:#ff7b6b}.nofill{fill:#ff7b6b}.yes{fill:#6fd394}}
+</style>"""
+# Home face -> colour. U yellow, D white, F green, B blue, R orange, L red.
+COL = {(0, 1, 0): "#f2d21b", (0, -1, 0): "#f4f4f0", (0, 0, 1): "#2fa35f", (0, 0, -1): "#2f7fd0",
+       (1, 0, 0): "#f08236", (-1, 0, 0): "#d8312c"}
+VIEW = [(0, 1, 0), (0, 0, 1), (1, 0, 0)]          # U, F, R
+C30, S30 = math.cos(math.radians(30)), 0.5
+
+
+class Fig:
+    def __init__(self, w, h, label):
+        self.w, self.h, self.label, self.p = w, h, label, []
+
+    def text(self, x, y, s, size=16, bold=False, cls="ink", anchor="middle"):
+        b = ' font-weight="600"' if bold else ""
+        self.p.append(f'<text x="{x:.0f}" y="{y:.0f}" font-size="{size}"{b} class="{cls}" '
+                      f'text-anchor="{anchor}">{s}</text>')
+
+    def save(self, name):
+        with open(os.path.join(OUT, name), "w") as f:
+            f.write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {self.w} {self.h}" role="img" '
+                    f'aria-label="{self.label}">{STYLE}' + "\n".join(self.p) + "</svg>\n")
+        print("wrote img/" + name)
+
+
+def proj(v, ox, oy, s):
+    x, y, z = v
+    return ox + (x - z) * C30 * s, oy + ((x + z) * S30 - y) * s
+
+
+def pts(vs, ox, oy, s):
+    return " ".join(f"{a:.1f},{b:.1f}" for a, b in (proj(v, ox, oy, s) for v in vs))
+
+
+def quad(c, u, v, d):
+    return [tuple(c[i] + a * u[i] * d + b * v[i] * d for i in range(3)) for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+
+
+def axes(n):
+    return [tuple(1 if k == j else 0 for k in range(3)) for j in range(3) if n[j] == 0]
+
+
+def cube(f, st, ox, oy, s=34, hot=(), track=(), grey=()):
+    """Draw the cube: U, F, R faces. hot = positions to outline thick; track = orange outline."""
+    for n in VIEW:
+        u, v = axes(n)
+        face_c = tuple(1.5 * k for k in n)
+        f.p.append(f'<polygon points="{pts(quad(face_c, u, v, 1.5), ox, oy, s)}" class="body"/>')
+        ax = [i for i in range(3) if n[i]][0]
+        for p in model.PIECES + [n]:
+            if p[ax] != n[ax]:
+                continue
+            c = tuple(p[i] + 0.5 * n[i] for i in range(3))
+            q = pts(quad(c, u, v, 0.43), ox, oy, s)
+            if p == n:          # the centre: a hole
+                f.p.append(f'<polygon points="{q}" class="hole" stroke-width="1.2"/>')
+                continue
+            if st[p][0] in grey:
+                f.p.append(f'<polygon points="{q}" fill="#c9c7c0" class="ln" stroke-width="1"/>')
+                continue
+            col = COL[model.sticker(st, p, n)]
+            f.p.append(f'<polygon points="{q}" fill="{col}" class="ln" stroke-width="1"/>')
+    # outlines on top, so neighbours don't cover them
+    for p, cls, w in [(p, "hot", 4) for p in hot] + [(p, "ln", 9) for p in track] + [(p, "track", 4.5) for p in track]:
+        for n in VIEW:
+            ax = [i for i in range(3) if n[i]][0]
+            if p[ax] != n[ax]:
+                continue
+            u, v = axes(n)
+            c = tuple(p[i] + 0.5 * n[i] for i in range(3))
+            f.p.append(f'<polygon points="{pts(quad(c, u, v, 0.45), ox, oy, s)}" class="{cls}" fill="none" '
+                       f'stroke-width="{w}" stroke-linejoin="round"/>')
+
+
+def arrow3d(f, path, ox, oy, s, cls="arrow", head="head", w=6):
+    xy = [proj(v, ox, oy, s) for v in path]
+    d = "M" + " L".join(f"{a:.1f},{b:.1f}" for a, b in xy[:-1])
+    (x0, y0), (x1, y1) = xy[-2], xy[-1]
+    ang = math.atan2(y1 - y0, x1 - x0)
+    bx, by = x1 - 14 * math.cos(ang), y1 - 14 * math.sin(ang)
+    d += f" L{bx:.1f},{by:.1f}"
+    f.p.append(f'<path d="{d}" class="{cls}" stroke-width="{w}" stroke-linejoin="round" stroke-linecap="round"/>')
+    l, r = ang + 2.6, ang - 2.6
+    f.p.append(f'<path d="M{x1:.1f},{y1:.1f} L{x1 + 18*math.cos(l):.1f},{y1 + 18*math.sin(l):.1f} '
+               f'L{x1 + 18*math.cos(r):.1f},{y1 + 18*math.sin(r):.1f} Z" class="{head}"/>')
+
+
+O = 1.75   # just off the faces, so arrows sit in front of the stickers
+E_PATH = [(-1.3, 0, O), (1.5, 0, O), (O, 0, 1.5), (O, 0, -1.3)]      # front -> right
+M_PATH = [(-0.02, 1.3, O), (-0.02, -1.3, O)]                           # front of M goes down
+
+
+def changed(a, b):
+    return {p for p in model.PIECES if a[p] != b[p]}
+
+
+def fig_problem():
+    f = Fig(420, 330, "A Void Cube from the front, right and above. Everything is solved except the two "
+                      "front top corners, which have swapped places; they are outlined in orange")
+    st = model.parity_case()
+    cube(f, st, 210, 165, 44, track=(model.UFL, model.UFR))
+    f.save("problem.svg")
+
+
+def fig_e_move():
+    s = 46
+    st = dict(model.SOLVED)
+    after = model.run("E")
+    f = Fig(450, 400, "The E move on a solved Void Cube: the middle layer turns, the arrow shows its front "
+                      "going to the right and on round the right face. Top and bottom layers stay")
+    f.text(225, 34, "E: the middle layer, turned like D", 20, True)
+    cube(f, st, 260, 200, s)
+    arrow3d(f, E_PATH, 260, 200, s)
+    for y, t in ((1, "top: stays"), (0, "middle: turns"), (-1, "bottom: stays")):
+        x, yy = proj((-1.5, y, 1.5), 260, 200, s)
+        f.text(x - 14, yy + 5, t, 15, t.startswith("middle"), anchor="end")
+    f.text(225, 375, "front of the middle goes to the right", 16, cls="muted")
+    f.save("e-move.svg")
+    f = Fig(450, 400, "After E: the front middle row shows red, which came from the left, and the right "
+                      "middle row shows green, which came from the front. Top and bottom unchanged")
+    f.text(225, 34, "after E", 20, True)
+    cube(f, after, 225, 200, s, hot=changed(st, after))
+    f.text(225, 375, "front middle row now red: it came from the left", 16, cls="muted")
+    f.save("e-after.svg")
+
+
+def fig_choices():
+    f = Fig(900, 330, "Three other moves, each done on a solved cube. E prime: the middle goes the other way; "
+                      "also fine. E2: a half turn; it does not fix the parity. M: the vertical middle layer; "
+                      "it moves bottom pieces, so the page uses E")
+    s = 30
+    items = [("E'", "also fine: front goes left", "yes", "✓", list(reversed(E_PATH))),
+             ("E2", "no: a half turn keeps the parity", "nofill", "✗", E_PATH),
+             ("M", "not this: it moves the bottom", "nofill", "✗", M_PATH)]
+    for i, (mv, note, cls, mark, path) in enumerate(items):
+        x = 150 + 300 * i
+        after = model.run(mv)
+        f.text(x, 34, f"{mark} {mv}", 22, True, cls)
+        cube(f, after, x, 170, s, hot=changed(model.SOLVED, after))
+        arrow3d(f, path, x, 170, s, w=4)
+        if mv == "E2":
+            hx, hy = proj(path[-1], x, 170, s)
+            f.text(hx + 8, hy - 16, "×2", 20, True)
+        f.text(x, 300, note, 15)
+    f.save("choices.svg")
+
+
+def fig_example():
+    f = Fig(900, 340, "The fix on the parity case. 1: two front top corners swapped. 2: after E, only the "
+                      "four middle edges moved; top and bottom unchanged. 3: after re-solving the middle, "
+                      "the top layer is mixed up but is a normal last-layer case")
+    p0, p1, p2 = model.check_fix_quiet()
+    s = 32
+    for i, (st, title, sub, hot, track) in enumerate([
+            (p0, "1. the parity case", "two corners swapped", (), (model.UFL, model.UFR)),
+            (p1, "2. after E", "only the middle moved", changed(p0, p1), ()),
+            (p2, "3. middle re-solved", "a normal last layer", changed(p1, p2), ())]):
+        x = 150 + 300 * i
+        f.text(x, 34, title, 19, True)
+        f.text(x, 56, sub, 14, cls="muted")
+        cube(f, st, x, 190, s, hot=hot, track=track)
+    for x in (300, 600):
+        f.p.append(f'<path d="M{x-22},190 L{x+12},190" class="arrow" stroke-width="5"/>'
+                   f'<path d="M{x+24},190 L{x+8},180 L{x+8},200 Z" class="head"/>')
+    f.save("example.svg")
+
+
+def inverse(seq):
+    inv = {"": "'", "'": "", "2": "2"}
+    return " ".join(m[0] + inv[m[1:]] for m in reversed(seq.split()))
+
+
+def fig_inserts():
+    f = Fig(900, 330, "The two middle-layer moves. Right: the edge at the top front, outlined in orange, "
+                      "goes down into the front right slot. Left: the same into the front left slot. "
+                      "Grey top pieces can be anything")
+    s = 28
+    for i, (name, seq, slot) in enumerate([("to the right", model.RIGHT, (1, 0, 1)),
+                                            ("to the left", model.LEFT, (-1, 0, 1))]):
+        x0 = 30 + 450 * i
+        before = model.run(inverse(seq))
+        f.text(x0 + 195, 30, f"edge {name}: <tspan font-family=\"ui-monospace,monospace\">{seq}</tspan>", 16, True)
+        grey = [p for p in model.PIECES if p[1] == 1 and p != slot]
+        cube(f, before, x0 + 95, 170, s, track=((0, 1, 1),), grey=grey)
+        cube(f, model.SOLVED, x0 + 300, 170, s, track=(slot,), grey=grey)
+        f.p.append(f'<path d="M{x0+175},170 L{x0+207},170" class="arrow" stroke-width="5"/>'
+                   f'<path d="M{x0+219},170 L{x0+203},160 L{x0+203},180 Z" class="head"/>')
+        f.text(x0 + 95, 300, "before", 14, cls="muted")
+        f.text(x0 + 300, 300, "after", 14, cls="muted")
+    f.text(450, 322, "grey: top-layer pieces, they can be anything", 13, cls="muted")
+    f.save("inserts.svg")
+
+
+def fig_icon():
+    f = Fig(64, 64, "Void Cube")
+    st = dict(model.SOLVED)
+    for n in VIEW:
+        u, v = axes(n)
+        f.p.append(f'<polygon points="{pts(quad(tuple(1.5*k for k in n), u, v, 1.5), 32, 32, 10.5)}" fill="#26262a"/>')
+        ax = [i for i in range(3) if n[i]][0]
+        for p in model.PIECES:
+            if p[ax] == n[ax]:
+                c = tuple(p[i] + 0.5 * n[i] for i in range(3))
+                f.p.append(f'<polygon points="{pts(quad(c, u, v, 0.42), 32, 32, 10.5)}" '
+                           f'fill="{COL[model.sticker(st, p, n)]}"/>')
+    with open(os.path.join(OUT, "icon.svg"), "w") as fh:
+        fh.write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Void Cube">\n'
+                 + "\n".join(f.p) + "\n</svg>\n")
+    print("wrote img/icon.svg")
+
+
+if __name__ == "__main__":
+    os.makedirs(OUT, exist_ok=True)
+    fig_problem()
+    fig_e_move()
+    fig_choices()
+    fig_example()
+    fig_inserts()
+    fig_icon()
