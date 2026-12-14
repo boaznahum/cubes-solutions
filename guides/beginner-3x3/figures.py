@@ -1,0 +1,454 @@
+"""Draw the pictures for the 3x3 beginner guide into img/*.svg, from model.py states.
+
+Run:  python3 figures.py
+Each SVG carries its own light/dark colours, so it works as a plain <img>.
+Cube views are from the front, right and above (U, F and R). Pieces that moved
+get a thick outline; the piece the reader tracks gets an orange one. Grey
+pieces don't matter for that step.
+"""
+import math
+import os
+import random
+
+import model as M
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+OUT = os.path.join(HERE, "img")
+
+STYLE = """<style>
+.ln{stroke:#1f1f1c}.ink{fill:#1f1f1c}.muted{fill:#6b6a64}.body{fill:#26262a}
+.hot{stroke:#1f1f1c;fill:none}.track{stroke:#f08a24;fill:none}.arrow{stroke:#1f62c8;fill:none}.head{fill:#1f62c8}
+.mv{stroke:#1f1f1c;fill:none}.mvh{fill:#1f1f1c}
+text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+@media screen and (prefers-color-scheme: dark){
+.ink{fill:#ecebe6}.muted{fill:#a6a49b}.body{fill:#0d0d0f}.hot{stroke:#ecebe6}
+.arrow{stroke:#8fb6f0}.head{fill:#8fb6f0}}
+</style>"""
+HEX = {"yellow": "#f2d21b", "white": "#f4f4f0", "blue": "#2f7fd0", "green": "#2fa35f",
+       "red": "#d8312c", "orange": "#f08236", "grey": "#c9c7c0"}
+VIEW = [(0, 1, 0), (0, 0, 1), (1, 0, 0)]
+C30, S30 = math.cos(math.radians(30)), 0.5
+
+
+class Fig:
+    def __init__(self, w, h, label):
+        self.w, self.h, self.label, self.p = w, h, label, []
+
+    def text(self, x, y, s, size=16, bold=False, cls="ink", anchor="middle", mono=False):
+        b = ' font-weight="600"' if bold else ""
+        m = ' font-family="ui-monospace,SFMono-Regular,Menlo,monospace"' if mono else ""
+        self.p.append(f'<text x="{x:.0f}" y="{y:.0f}" font-size="{size}"{b}{m} class="{cls}" '
+                      f'text-anchor="{anchor}">{s}</text>')
+
+    def arrow(self, x0, y, x1):
+        self.p.append(f'<path d="M{x0},{y} L{x1-12},{y}" class="arrow" stroke-width="5"/>'
+                      f'<path d="M{x1},{y} L{x1-16},{y-10} L{x1-16},{y+10} Z" class="head"/>')
+
+    def save(self, name):
+        with open(os.path.join(OUT, name), "w") as f:
+            f.write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {self.w} {self.h}" role="img" '
+                    f'aria-label="{self.label}">{STYLE}' + "\n".join(self.p) + "</svg>\n")
+        print("wrote img/" + name)
+
+
+def proj(v, ox, oy, s):
+    x, y, z = v
+    return ox + (x - z) * C30 * s, oy + ((x + z) * S30 - y) * s
+
+
+def pts(vs, ox, oy, s):
+    return " ".join(f"{a:.1f},{b:.1f}" for a, b in (proj(v, ox, oy, s) for v in vs))
+
+
+def quad(c, u, v, d):
+    return [tuple(c[i] + a * u[i] * d + b * v[i] * d for i in range(3)) for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+
+
+def axes(n):
+    return [tuple(1 if k == j else 0 for k in range(3)) for j in range(3) if n[j] == 0]
+
+
+def sticker_colour(st, p, n, show):
+    c = M.col(st, p, n)
+    if show is None or show(st, p):
+        return HEX[c]
+    return HEX["grey"]
+
+
+def cube(f, st, ox, oy, s=30, hot=(), track=(), show=None):
+    """show(st, p) -> True if the piece at p is drawn in colour (else grey)."""
+    for n in VIEW:
+        u, v = axes(n)
+        f.p.append(f'<polygon points="{pts(quad(tuple(1.5*k for k in n), u, v, 1.5), ox, oy, s)}" class="body"/>')
+        ax = [i for i in range(3) if n[i]][0]
+        for p in M.PIECES:
+            if p[ax] != n[ax]:
+                continue
+            c = tuple(p[i] + 0.5 * n[i] for i in range(3))
+            f.p.append(f'<polygon points="{pts(quad(c, u, v, 0.43), ox, oy, s)}" '
+                       f'fill="{sticker_colour(st, p, n, show)}" class="ln" stroke-width="1"/>')
+    for p, cls, w in [(p, "hot", 4) for p in hot] + [(p, "ln", 8) for p in track] + [(p, "track", 4) for p in track]:
+        for n in VIEW:
+            ax = [i for i in range(3) if n[i]][0]
+            if p[ax] != n[ax]:
+                continue
+            u, v = axes(n)
+            c = tuple(p[i] + 0.5 * n[i] for i in range(3))
+            f.p.append(f'<polygon points="{pts(quad(c, u, v, 0.45), ox, oy, s)}" class="{cls}" fill="none" '
+                       f'stroke-width="{w}" stroke-linejoin="round"/>')
+
+
+def top(f, st, x, y, c=30, hot=(), track=(), show=None, yellow_only=False):
+    """Top layer from above: U face with the top row of each side as a strip. Back at the top."""
+    g = 0.32 * c          # strip depth
+    for p in M.layer(1):
+        if M.kind(p) == "centre" and p != (0, 1, 0):
+            continue
+    cell = {}
+    for p in M.layer(1):
+        if M.kind(p) == "centre":
+            continue
+        cell[p] = (x + (p[0] + 1) * c, y + (p[2] + 1) * c)
+    cell[(0, 1, 0)] = (x + c, y + c)
+    for p, (cx, cy) in cell.items():
+        fill = sticker_colour(st, p, (0, 1, 0), show)
+        if yellow_only and M.col(st, p, (0, 1, 0)) != "yellow":
+            fill = HEX["grey"]
+        f.p.append(f'<rect x="{cx+1.5:.1f}" y="{cy+1.5:.1f}" width="{c-3:.1f}" height="{c-3:.1f}" rx="4" '
+                   f'fill="{fill}" class="ln" stroke-width="1.2"/>')
+        for n in M.normals(p):
+            if n[1]:
+                continue
+            if n == (0, 0, 1):
+                r = (cx + 1.5, y + 3 * c + 3, c - 3, g)
+            elif n == (0, 0, -1):
+                r = (cx + 1.5, y - g - 3, c - 3, g)
+            elif n == (1, 0, 0):
+                r = (x + 3 * c + 3, cy + 1.5, g, c - 3)
+            else:
+                r = (x - g - 3, cy + 1.5, g, c - 3)
+            fs = HEX["grey"] if yellow_only and M.col(st, p, n) != "yellow" else sticker_colour(st, p, n, show)
+            f.p.append(f'<rect x="{r[0]:.1f}" y="{r[1]:.1f}" width="{r[2]:.1f}" height="{r[3]:.1f}" rx="2" '
+                       f'fill="{fs}" class="ln" stroke-width="1"/>')
+    for p, cls, w in [(p, "hot", 3.5) for p in hot] + [(p, "ln", 7) for p in track] + [(p, "track", 3.5) for p in track]:
+        cx, cy = cell[p]
+        f.p.append(f'<rect x="{cx:.1f}" y="{cy:.1f}" width="{c:.1f}" height="{c:.1f}" rx="5" class="{cls}" '
+                   f'fill="none" stroke-width="{w}"/>')
+    f.text(x + 1.5 * c, y + 3 * c + g + 20, "front", 11, cls="muted")
+
+
+def changed(a, b, ps=None):
+    return {p for p in (ps or M.PIECES) if a[p] != b[p] and M.kind(p) != "centre"}
+
+
+# ---- what is shown in colour, per step ----------------------------------------
+def white_cross(st, p):
+    return M.kind(p) == "centre" or "white" in M.colours(st, p) and M.kind(p) == "edge"
+
+
+def white_layer(st, p):
+    return M.kind(p) == "centre" or "white" in M.colours(st, p)
+
+
+def two_layers(st, p):
+    return "yellow" not in M.colours(st, p) or M.kind(p) == "centre"
+
+
+def all_but_top_corners(st, p):
+    return M.kind(p) != "corner" or "yellow" not in M.colours(st, p)
+
+
+def yellow_only(st, p):
+    """Last layer before the cross: only yellow stickers matter."""
+    return True
+
+
+def case_fig(name, label, cases, show, view="cube", w=900, h=330, s=28, track_fn=None):
+    """cases: list of (title, sub, before_state, seq). Before -> seq -> after, side by side."""
+    f = Fig(w, h, label)
+    n = len(cases)
+    col = w / n
+    for i, case in enumerate(cases):
+        title, sub, st0, seq = case[:4]
+        label = case[4] if len(case) > 4 and case[4] else seq
+        tfn = case[5] if len(case) > 5 else track_fn
+        st1 = M.run(seq, st0)
+        x = col * i + col / 2
+        f.text(x, 30, title, 17, True)
+        f.text(x, 50, sub, 13, cls="muted")
+        tr0 = tfn(st0) if tfn else ()
+        tr1 = tfn(st1) if tfn else ()
+        hot = changed(st0, st1) - set(tr1)
+        if view == "cube":
+            cube(f, st0, x - col * 0.25, 170, s, track=tr0, show=show)
+            cube(f, st1, x + col * 0.25, 170, s, hot={p for p in hot if show(st1, p)}, track=tr1, show=show)
+            f.arrow(x - 14, 170, x + 14)
+        else:
+            yo = view == "top-yellow"
+            top(f, st0, x - col * 0.25 - 1.5 * s, 110, s, track=tr0, show=show, yellow_only=yo)
+            top(f, st1, x + col * 0.25 - 1.5 * s, 110, s,
+                hot=() if yo else {p for p in hot if p[1] == 1 and show(st1, p)},
+                track=tr1, show=show, yellow_only=yo)
+            f.arrow(x - 14, 110 + 1.5 * s, x + 14)
+        f.text(x, h - 18, label, 15, True, mono=True)
+    f.save(name)
+
+
+Z2 = "z2"
+
+
+def tracker(cols):
+    return lambda st: (M.where(st, cols),)
+
+
+# ---- notation ----------------------------------------------------------------
+def fig_notation():
+    f = Fig(900, 470, "The moves. Each small cube shows the layer that turns in colour and arrows for where "
+                      "its stickers go: U, D, R, L, F, B, then E (middle layer, like D) and y (whole cube, like U)")
+    items = [("U", "top"), ("D", "bottom"), ("R", "right"), ("L", "left"),
+             ("F", "front"), ("B", "back"), ("E", "middle, like D"), ("y", "whole cube, like U")]
+    s = 26
+    for i, (mv, sub) in enumerate(items):
+        x = 112 + 225 * (i % 4)
+        y = 150 + 230 * (i // 4)
+        f.text(x, y - 108, mv, 24, True)
+        f.text(x, y - 86, sub, 13, cls="muted")
+        if mv in M.WHOLE:
+            ax, sg = M.WHOLE[mv]
+            layers = (-1, 0, 1)
+        elif mv in M.SLICES:
+            ax, sg = M.SLICES[mv]
+            layers = (0,)
+        else:
+            ax, sg = M.FACES[mv]
+            layers = (sg,)
+        cube(f, M.SOLVED, x, y, s, show=lambda st, p: p[ax] in layers)
+        # arrows: motion of sticker centres under a small clockwise-from-outside turn
+        w = [0, 0, 0]
+        w[ax] = -sg          # clockwise seen from outside the face = negative rotation about its normal
+        for n in VIEW:
+            nax = [i for i in range(3) if n[i]][0]
+            for p in M.PIECES:
+                if p[nax] != n[nax] or p[ax] not in layers or M.kind(p) == "centre" and n[ax] == 0 and False:
+                    continue
+                c = tuple(p[i] + 0.5 * n[i] for i in range(3))
+                v = (w[1] * c[2] - w[2] * c[1], w[2] * c[0] - w[0] * c[2], w[0] * c[1] - w[1] * c[0])
+                if sum(abs(a) for a in v) < 1e-9:
+                    continue
+                # only draw on the middle sticker of each visible strip to keep it clean
+                if sum(1 for k in range(3) if k != nax and p[k] != 0) > (0 if n[ax] else 1):
+                    continue
+                if len(layers) == 3 and (n[ax] or p[ax] != 0):
+                    continue
+                L = math.sqrt(sum(a * a for a in v))
+                v = tuple(a / L * 0.55 for a in v)
+                a0 = tuple(c[i] - v[i] for i in range(3))
+                a1 = tuple(c[i] + v[i] for i in range(3))
+                (x0, y0), (x1, y1) = proj(a0, x, y, s), proj(a1, x, y, s)
+                ang = math.atan2(y1 - y0, x1 - x0)
+                f.p.append(f'<path d="M{x0:.1f},{y0:.1f} L{x1 - 6*math.cos(ang):.1f},{y1 - 6*math.sin(ang):.1f}" '
+                           f'stroke="#1f1f1c" stroke-width="3.2" stroke-linecap="round"/>'
+                           f'<path d="M{x1:.1f},{y1:.1f} L{x1 + 9*math.cos(ang+2.6):.1f},{y1 + 9*math.sin(ang+2.6):.1f} '
+                           f'L{x1 + 9*math.cos(ang-2.6):.1f},{y1 + 9*math.sin(ang-2.6):.1f} Z" fill="#1f1f1c"/>')
+    f.save("notation.svg")
+
+
+# ---- step 1: white cross (white up) ------------------------------------------
+def fig_cross():
+    wb = frozenset({"white", "blue"})
+    st_down = M.run(Z2 + " " + M.inverse("F2"))
+    st_front = M.run(Z2 + " " + M.inverse(M.CROSS_DOWN_FRONT))
+    case_fig("cross-bottom.svg", "Step 1, an edge on the bottom under its place. Left: white facing down: F2 brings "
+             "it up. Right: white facing front: F' R' D' R F2", [
+                 ("white facing down", "under its place", st_down, "F2"),
+                 ("white facing front", "under its place", st_front, M.CROSS_DOWN_FRONT)],
+             white_cross, track_fn=tracker(wb))
+    # middle layer: the edge at FR (after the E turn): F sends it down
+    st = M.run("F'", st_down)
+    assert M.where(st, wb) == M.pos("FR")
+    st_l = M.run("F", st_down)
+    assert M.where(st_l, wb) == M.pos("FL")
+    case_fig("cross-middle.svg", "Step 1, an edge in the middle layer of the front. On the right: F takes it down. "
+             "On the left: F' takes it down. Then it is on the bottom", [
+                 ("in the middle, right", "", st, "F"),
+                 ("in the middle, left", "", st_l, "F'")],
+             white_cross, track_fn=tracker(wb))
+
+
+# ---- step 2: white corners (white up) ----------------------------------------
+def fig_corners():
+    at_ufr = lambda st: (M.where(st, M.wanted(st, M.pos("UFR"))),)
+    cases = []
+    for title, seq in (("white facing front", M.CORNER_WHITE_FRONT), ("white facing right", M.CORNER_WHITE_RIGHT)):
+        st = M.run(Z2 + " " + M.inverse(seq))
+        cases.append((title, "below its place", st, seq))
+    case_fig("corners.svg", "Step 2, the corner below its place, at the bottom front right. White facing front: "
+             "D' R' D R. White facing right: D F D' F'", cases, white_layer, track_fn=at_ufr)
+    for nxt in (M.CORNER_WHITE_FRONT, M.CORNER_WHITE_RIGHT):
+        st = M.run(Z2 + " " + M.inverse(M.CORNER_WHITE_DOWN + " " + nxt))
+        if M.col(st, M.pos("DFR"), M.NORMAL["D"]) == "white":
+            break
+    st_out = M.run(Z2 + " " + M.inverse(M.CORNER_OUT["UFR"]))
+    case_fig("corners-other.svg", "Step 2, two other cases. White facing down: R' D2 R D turns it so white faces "
+             "the side. Corner in the top layer in the wrong place or turned: R' D' R takes it down", [
+                 ("white facing down", "turn it first", st, M.CORNER_WHITE_DOWN),
+                 ("stuck in the top", "take it down first", st_out, M.CORNER_OUT["UFR"])],
+             white_layer, track_fn=at_ufr)
+
+
+# ---- step 3: middle layer (yellow up) ----------------------------------------
+def fig_middle():
+    cases = []
+    for title, seq, slot in (("edge to the right", M.EDGE_RIGHT, "FR"), ("edge to the left", M.EDGE_LEFT, "FL")):
+        st = M.run(M.inverse(seq))
+        cases.append((title, "front colour matches", st, seq))
+    cases = [c + (None, tracker(t)) for c, t in zip(cases, (frozenset({"blue", "red"}),
+                                                          frozenset({"blue", "orange"})))]
+    case_fig("middle.svg", "Step 3. An edge with no yellow at the top front, its front colour matching the front "
+             "centre, goes down to the right with U R U' R' U' F' U F, or to the left with U' L' U L U F U' F'",
+             cases, two_layers)
+
+
+# ---- step 4: yellow cross ----------------------------------------------------
+def ll_states(seed=1, n=4000):
+    """Last-layer states (bottom two layers solved), made with last-layer moves."""
+    rnd = random.Random(seed)
+    algs = ["U", M.FUR, M.FRU, M.SWAP, M.CYCLE, "R U R' U R U2 R'"]
+    out = []
+    st = dict(M.SOLVED)
+    for _ in range(n):
+        st = M.run(rnd.choice(algs), st)
+        out.append(st)
+    return out
+
+
+def shape(st):
+    return {k for k in ("UF", "UR", "UB", "UL") if M.col(st, M.pos(k), (0, 1, 0)) == "yellow"}
+
+
+def yellow_edges(st, p):
+    return M.kind(p) != "corner" or p[1] != 1
+
+
+def fig_yellow_cross():
+    states = ll_states()
+    def pick(want, seq):
+        for st in states:
+            if shape(st) == want:
+                after = M.run(seq, st)
+                if len(shape(after)) == 4:
+                    return st
+        raise AssertionError(want)
+    dot = pick(set(), M.FUR + " U " + M.FRU)
+    line = pick({"UL", "UR"}, M.FRU)
+    ell = pick({"UL", "UB"}, M.FUR)
+    show = lambda st, p: M.kind(p) != "corner" and (p[1] != 1 or True)
+    def ys(st, p):    # top: only yellow shown; everything else as is
+        if p[1] == 1 and M.kind(p) != "centre":
+            return False
+        return True
+    def yshow(st, p):
+        return True
+    f_show = lambda st, p: True
+    # draw yellow stickers only on top layer: grey the non-yellow ones by a custom show per sticker
+    case_fig("yellow-cross.svg", "Step 4, the yellow cross, seen from above. Line (left to right): F R U R' U' F'. "
+             "L shape (left and back): F U R U' R' F'. Dot: F U R U' R' F', U, F R U R' U' F'", [
+                 ("line", "left to right", line, M.FRU),
+                 ("L shape", "left and back", ell, M.FUR),
+                 ("dot", "no yellow edge up", dot, M.FUR + " U " + M.FRU, "L shape, U, line")],
+             yellow_top_only, view="top-yellow", s=30, h=320)
+
+
+def yellow_top_only(st, p):
+    return True
+
+
+def fig_cross_sides():
+    st = M.run(M.inverse(M.SWAP))
+    case_fig("swap.svg", "Step 4, putting the yellow cross edges in place. R U R' U R U2 R' U swaps the front and "
+             "left edges; the yellow cross stays", [
+                 ("front and left swapped", "the others fit", st, M.SWAP)],
+             all_but_top_corners, view="top", w=450, h=320, s=34)
+
+
+# ---- step 5 and 6 ------------------------------------------------------------
+def fig_corner_cycle():
+    st = M.run(M.inverse(M.CYCLE))
+    case_fig("cycle.svg", "Step 5. U R U' L' U R' U' L moves three top corners round; the front right corner "
+             "stays. Repeat until all four corners are in their places", [
+                 ("three corners to cycle", "front right is in place", st, M.CYCLE)],
+             lambda st, p: True, view="top", w=450, h=320, s=34)
+
+
+def fig_twist():
+    st1 = M.run(M.inverse(M.TWIST))
+    st2 = M.run(M.inverse(M.TWIST + " " + M.TWIST))
+    assert M.col(st1, M.pos("UFR"), M.NORMAL["R"]) == "yellow"
+    assert M.col(st2, M.pos("UFR"), M.NORMAL["F"]) == "yellow"
+    show = lambda st, p: p[1] == 1
+    case_fig("twist.svg", "Step 6. Yellow on the right side of the front right corner: (R' D' R D) x2 once. "
+             "Yellow on the front: twice. Only that corner changes in the top layer", [
+                 ("yellow on the right", "do it once", st1, M.TWIST, "(R' D' R D) ×2"),
+                 ("yellow on the front", "do it twice", st2, M.TWIST + " " + M.TWIST, "(R' D' R D) ×2, twice")],
+             show, view="cube", s=28, track_fn=lambda st: (M.pos("UFR"),))
+
+
+def fig_twist_mess():
+    st = M.run(M.TWIST)
+    f = Fig(450, 330, "After one twist the lower layers look scrambled. That is expected: keep going, and they "
+                      "come back after the last corner")
+    f.text(225, 30, "after a twist: don't panic", 17, True)
+    f.text(225, 50, "the lower layers come back at the end", 13, cls="muted")
+    cube(f, st, 225, 175, 34, hot={p for p in M.moved(st) if p[1] != 1})
+    f.save("twist-mess.svg")
+
+
+def fig_steps():
+    """The six goals, one small cube each."""
+    rnd = random.Random(11)
+    names = [f + s for f in M.FACES for s in M.SUFFIX]
+    sv = M.Solver(M.run(" ".join(rnd.choice(names) for _ in range(25))))
+    s1, s2, s3, s4 = sv.solve()
+    s1g = M.Solver(M.run(" ".join(rnd.choice(names) for _ in range(25))))
+    f = Fig(900, 240, "The six steps: 1 white cross on top, 2 white corners, 3 middle layer with yellow up, "
+                      "4 yellow cross, 5 yellow corners in place, 6 yellow corners turned: solved")
+    labels = ["1. white cross", "2. white layer", "3. middle layer", "4. yellow cross", "5+6. yellow corners"]
+    sts = [s1, s2, s3, s4, M.SOLVED]
+    shows = [white_cross, white_layer, two_layers, all_but_top_corners, None]
+    for i, (lb, st, sh) in enumerate(zip(labels, sts, shows)):
+        x = 90 + 180 * i
+        f.text(x, 30, lb, 15, True)
+        cube(f, st, x, 130, 26, show=sh)
+    f.save("steps.svg")
+
+
+def fig_icon():
+    f = Fig(64, 64, "3x3 beginner")
+    for n in VIEW:
+        u, v = axes(n)
+        f.p.append(f'<polygon points="{pts(quad(tuple(1.5*k for k in n), u, v, 1.5), 32, 32, 10.5)}" fill="#26262a"/>')
+        ax = [i for i in range(3) if n[i]][0]
+        for p in M.PIECES:
+            if p[ax] == n[ax]:
+                c = tuple(p[i] + 0.5 * n[i] for i in range(3))
+                f.p.append(f'<polygon points="{pts(quad(c, u, v, 0.42), 32, 32, 10.5)}" '
+                           f'fill="{HEX[M.col(M.SOLVED, p, n)]}"/>')
+    with open(os.path.join(OUT, "icon.svg"), "w") as fh:
+        fh.write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="3x3 beginner">\n'
+                 + "\n".join(f.p) + "\n</svg>\n")
+    print("wrote img/icon.svg")
+
+
+if __name__ == "__main__":
+    os.makedirs(OUT, exist_ok=True)
+    fig_notation()
+    fig_steps()
+    fig_cross()
+    fig_corners()
+    fig_middle()
+    fig_yellow_cross()
+    fig_cross_sides()
+    fig_corner_cycle()
+    fig_twist()
+    fig_twist_mess()
+    fig_icon()
