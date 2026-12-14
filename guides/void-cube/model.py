@@ -225,6 +225,10 @@ def ll_group_ok(st):
     return twist % 3 == 0 and flips % 2 == 0
 
 
+# Ruwix's one-sequence parity algorithm (https://ruwix.com/twisty-puzzles/void-cube/).
+RUWIX = "M U M U' M' U' M' U2 M U'"
+
+
 # ---- checks -------------------------------------------------------------------
 CHECKS = [
     ("E turns the middle layer like D: the front middle edge goes to the right", "E"),
@@ -233,6 +237,7 @@ CHECKS = [
     ("M moves bottom-layer edges (that's why the page uses E)", "M"),
     ("Middle insert to the right", RIGHT),
     ("Middle insert to the left", LEFT),
+    ("Ruwix: one sequence instead of E + re-solving the middle", RUWIX),
 ]
 
 
@@ -338,6 +343,45 @@ def check_reachable():
     raise AssertionError("last layer not solved")
 
 
+def solve_last_layer(st, depth=12):
+    """Number of ordinary last-layer algorithms that make every face one colour, or None."""
+    algs = ["U", "R U R' U R U2 R'", "F R U R' U' F'", "R U R' U' R' F R2 U' R' U' R U R' F'"]
+    key = lambda s: tuple(sorted((p, s[p]) for p in PIECES if p[1] == 1))
+    frontier, seen = [st], {key(st)}
+    for d in range(depth):
+        nxt = []
+        for s in frontier:
+            if faces_one_colour(s):
+                return d
+            for a in algs:
+                t = run(a, s)
+                k = key(t)
+                if k not in seen:
+                    seen.add(k)
+                    nxt.append(t)
+        frontier = nxt
+    return None
+
+
+def check_ruwix():
+    st = run(RUWIX)
+    # on a solved cube: UF and UR swapped, UL flipped; nothing else (the M turns move the
+    # imaginary centres, so the parity changes)
+    assert moved(st) == {(0, 1, 1), (1, 1, 0), (-1, 1, 0)}
+    assert st[(0, 1, 1)][0] == (1, 1, 0) and st[(1, 1, 0)][0] == (0, 1, 1) and st[(-1, 1, 0)][0] == (-1, 1, 0)
+    assert parity(st, "corner") == 0 and parity(st, "edge") == 1
+    print("ok  Ruwix on a solved cube: UF and UR swap, UL flips, nothing else moves")
+    for name, p0 in (("two corners", parity_case()), ("two edges", edge_case())):
+        a = run(RUWIX, p0)
+        assert all(a[q] == p0[q] for q in PIECES if q[1] != 1)     # bottom two layers as before
+        assert ll_group_ok(a)
+    print("ok  Ruwix on either parity case (two corners / two edges): bottom two layers as before, "
+          "a normal last-layer case")
+    n = solve_last_layer(run(RUWIX, parity_case()))
+    assert n is not None
+    print(f"ok  ...which ordinary last-layer algorithms finish ({n} algorithms): every face one colour")
+
+
 def check_fix_quiet():
     p0 = parity_case()
     st = run("E", p0)
@@ -351,4 +395,5 @@ if __name__ == "__main__":
     check_inserts()
     check_fix()
     check_reachable()
+    check_ruwix()
     print("all checks passed")

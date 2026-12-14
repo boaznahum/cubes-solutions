@@ -13,7 +13,7 @@
 <main>
   <div class="crumb"><a href="../">← All puzzles</a><button type="button" class="print-btn" onclick="window.print()">Print</button></div>
   <h1>Void Cube</h1>
-  <p class="credit"><strong>Source.</strong> No outside source. This page comes from Boaz's questions in a session with <a href="https://claude.ai/code">Claude Code</a> (December 2026). The fix (one middle-layer turn, then re-solve) is the usual advice for this puzzle. Every move on the page was checked on a computer model. More complicated algorithms for the same swap: <a href="https://www.speedsolving.com/threads/just-an-idea-2-cycles.2516/post-28158">speedsolving.com forum, "Just an idea: 2-cycles"</a>.</p>
+  <p class="credit"><strong>Source.</strong> No outside source. This page comes from Boaz's questions in a session with <a href="https://claude.ai/code">Claude Code</a> (December 2026). The fix (one middle-layer turn, then re-solve) is the usual advice for this puzzle. Every move on the page was checked on a computer model. One-sequence algorithm: <a href="https://ruwix.com/twisty-puzzles/void-cube/">Ruwix: Void Cube</a>. More complicated algorithms: <a href="https://www.speedsolving.com/threads/just-an-idea-2-cycles.2516/post-28158">speedsolving.com forum, "Just an idea: 2-cycles"</a>.</p>
   <p class="lead">A 3x3 with no centres. Solve it like a normal 3x3, with the colours read from the corners. <strong>If you end with two corners swapped, do one <code>E</code>, re-solve the middle layer, and finish as usual.</strong> The bottom face never moves.</p>
   <figure>
     <img src="img/problem.svg" style="max-width:340px;margin:0 auto" alt="A Void Cube from the front, right and above. Everything is solved except the two front top corners, which have swapped places. They are outlined in orange">
@@ -27,6 +27,7 @@
     <li><a href="#e-move">The E move</a></li>
     <li><a href="#fix">The fix</a></li>
     <li><a href="#middle">Middle-layer moves</a></li>
+    <li><a href="#one-sequence">Another way: one sequence</a></li>
     <li><a href="#sources">Sources</a></li>
   </ol>
   </nav>
@@ -61,7 +62,7 @@
   <ul>
     <li><code>E'</code>, the other way, works just as well.</li>
     <li><code>E2</code>, a half turn, does <strong>not</strong> work: that's two quarter turns, so the swaps stay as they were.</li>
-    <li><code>M</code>, the vertical middle layer, would fix the parity too, but it moves pieces of your bottom face. Use <code>E</code>.</li>
+    <li><code>M</code>, the vertical middle layer, on its own fixes the parity too, but it moves pieces of your bottom face. Use <code>E</code>. (<a href="#one-sequence">The one-sequence way</a> uses <code>M</code> turns that put the bottom back by the end.)</li>
   </ul>
 
   <p class="back"><a href="#contents">↑ Contents</a></p>
@@ -76,7 +77,7 @@
     <img src="img/example.svg" alt="Three cubes. 1: the parity case, two front top corners swapped, outlined in orange. 2: after E, the four middle edges moved, outlined; top and bottom unchanged. 3: after re-solving the middle, the bottom two layers are solved and the top layer is mixed up, a normal last-layer case">
     <figcaption>The fix on the case at the top of the page. After step 2 the top layer is mixed up, but in a way your normal last-layer algorithms can finish. Outlined pieces moved since the previous picture.</figcaption>
   </figure>
-  <p>There are also more complicated algorithms that do the swap in one sequence, without re-solving the middle: see the <a href="https://www.speedsolving.com/threads/just-an-idea-2-cycles.2516/post-28158">speedsolving.com thread "Just an idea: 2-cycles"</a>. This page sticks to <code>E</code> because there's nothing new to learn and the bottom face stays put.</p>
+  <p>Prefer one sequence to re-solving the middle? See <a href="#one-sequence">Another way: one sequence</a>.</p>
   <p class="note">Re-solving 4 middle edges takes a few minutes, but there's nothing new to learn. On the model, this example needed 5 middle-layer moves, then ordinary last-layer algorithms.</p>
 
   <p class="back"><a href="#contents">↑ Contents</a></p>
@@ -95,10 +96,27 @@
   <p>Turn the whole cube to work on another slot. Keep the bottom face down.</p>
 
   <p class="back"><a href="#contents">↑ Contents</a></p>
+  <h2 id="one-sequence">Another way: one sequence</h2>
+  <p><strong>Goal: the parity gone in one go, then a normal last layer.</strong> Instead of <code>E</code> and re-solving the middle, hold the cube with the solved bottom face down and do:</p>
+  <pre>M U M U' M' U' M' U2 M U'</pre>
+  <p>Then finish the last layer as usual. It works on both forms of the parity, two corners swapped or two edges swapped.</p>
+  <figure>
+    <img src="img/ruwix.svg" alt="Left: the M move, the vertical middle layer turned like L, its front going down. Middle: the parity case, two front top corners swapped, outlined in orange. Right: after M U M U' M' U' M' U2 M U', the bottom two layers are as before and the top layer is a normal last-layer case">
+    <figcaption>Left: <code>M</code> is the vertical middle layer, turned like <code>L</code>: its front goes <strong>down</strong>. <code>M'</code> takes the front up. Right: the parity case before and after the algorithm. Outlined pieces moved.</figcaption>
+  </figure>
+  <ul>
+    <li>It's 10 moves, with 5 <code>M</code> turns. They take the bottom front and back edges away during the algorithm, but they come back. By the end, the bottom two layers are as before.</li>
+    <li>The <code>M</code> turns don't cancel out: there's one more <code>M</code> than <code>M'</code>. That odd middle-layer turn is what fixes the parity, the same job <code>E</code> does in <a href="#fix">The fix</a>.</li>
+    <li>On a solved cube it swaps the UF and UR edges and flips UL. You don't need to remember that: just solve the last layer again afterwards.</li>
+  </ul>
+  <p>From <a href="https://ruwix.com/twisty-puzzles/void-cube/">Ruwix: Void Cube</a>. More complicated algorithms are in the <a href="https://www.speedsolving.com/threads/just-an-idea-2-cycles.2516/post-28158">speedsolving.com thread "Just an idea: 2-cycles"</a>.</p>
+
+  <p class="back"><a href="#contents">↑ Contents</a></p>
   <h2 id="sources">Sources</h2>
   <ul>
     <li>No outside source. The explanation and the fix come from Boaz's questions in a Claude Code session (December 2026). The fix is the common advice for the Void Cube: one middle-layer turn, then re-solve.</li>
     <li>More complicated one-sequence algorithms: <a href="https://www.speedsolving.com/threads/just-an-idea-2-cycles.2516/post-28158">speedsolving.com forum, "Just an idea: 2-cycles"</a> (pointed out by Boaz). They are linked only, not copied here, so they are not checked on this page's model.</li>
+    <li>The one-sequence algorithm <code>M U M U' M' U' M' U2 M U'</code>: <a href="https://ruwix.com/twisty-puzzles/void-cube/">Ruwix: Void Cube</a>, where it is shown in an animation (Boaz pointed to the page).</li>
     <li>The middle-layer moves are the standard beginner 3x3 ones.</li>
     <li>Every move and every claim on this page was checked on a computer model of the puzzle (<code>model.py</code>), including that the example then solves to every face one colour.</li>
   </ul>

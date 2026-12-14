@@ -8,9 +8,9 @@ A 3x3 with no centres (the centres are holes). It solves like a 3x3 with the col
 
 | File | What it is |
 | --- | --- |
-| `index.html` | The page: why the parity happens, the E move, the fix, middle-layer moves |
+| `index.html` | The page: why the parity happens, the E move, the fix, middle-layer moves, Ruwix's one-sequence algorithm |
 | `model.py` | Corners and edges only; face moves, `M` and `E`. Checks every move and claim on the page |
-| `figures.py` | Draws `img/problem.svg`, `img/e-move.svg`, `img/e-after.svg`, `img/choices.svg`, `img/example.svg`, `img/inserts.svg` and `img/icon.svg` from `model.py` states |
+| `figures.py` | Draws `img/problem.svg`, `img/e-move.svg`, `img/e-after.svg`, `img/choices.svg`, `img/example.svg`, `img/inserts.svg`, `img/ruwix.svg` and `img/icon.svg` from `model.py` states |
 
 ## The page
 
@@ -25,7 +25,8 @@ A 3x3 with no centres (the centres are holes). It solves like a 3x3 with the col
 
 ## Open items
 
-- Boaz pointed to more complicated one-sequence algorithms: https://www.speedsolving.com/threads/just-an-idea-2-cycles.2516/post-28158. The page links them (credit and in The fix) but doesn't list them: this session couldn't open speedsolving.com, so they aren't in `model.py`. To put them on the page, paste them in and add them to the model first.
+- One-sequence alternative: `M U M U' M' U' M' U2 M U'` from https://ruwix.com/twisty-puzzles/void-cube/ (in a roofpig animation on the page; Boaz pointed to it, 2026-12-14). Checked in `model.py` (`check_ruwix`).
+- Boaz's own version, `M' U M' U' M U' M U2 r U R' U' M U R U' R' U'`, said to come from https://www.speedsolving.com/threads/just-an-idea-2-cycles.2516/post-28158, does not check out as typed: its middle-layer turns cancel, so it can't change the parity; on a solved cube it cycles 5 edges (UL, UB, UR, DF, DB). The thread is behind a bot check, so it couldn't be compared. It's linked from the page but not listed.
 
 - The page credits no outside source: it came from Boaz's questions to Claude. If the method came from a video or site, add it to the credit.
 - The earlier work in Boaz's `cubesolve` repository (Void Cube mode, branch `claude/gallant-cray-yuo43i`) uses the same E fix.

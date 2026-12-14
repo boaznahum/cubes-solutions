@@ -214,6 +214,30 @@ def fig_inserts():
     f.save("inserts.svg")
 
 
+def fig_ruwix():
+    f = Fig(900, 340, "Ruwix's algorithm. Left: the M move, the vertical middle layer turned like L, front going "
+                      "down. Middle: the parity case, two front top corners swapped. Right: after "
+                      "M U M U' M' U' M' U2 M U', the bottom two layers are as before and the top layer is "
+                      "a normal last-layer case")
+    s = 32
+    f.text(150, 34, "M: middle layer, like L", 19, True)
+    f.text(150, 56, "front goes down", 14, cls="muted")
+    cube(f, model.SOLVED, 150, 190, s)
+    arrow3d(f, M_PATH, 150, 190, s)
+    p0 = model.parity_case()
+    p1 = model.run(model.RUWIX, p0)
+    f.text(450, 34, "1. the parity case", 19, True)
+    f.text(450, 56, "two corners swapped", 14, cls="muted")
+    cube(f, p0, 450, 190, s, track=(model.UFL, model.UFR))
+    f.text(750, 34, "2. after the algorithm", 19, True)
+    f.text(750, 56, "a normal last layer", 14, cls="muted")
+    cube(f, p1, 750, 190, s, hot=changed(p0, p1))
+    f.p.append('<path d="M578,190 L612,190" class="arrow" stroke-width="5"/>'
+               '<path d="M624,190 L608,180 L608,200 Z" class="head"/>')
+    f.text(600, 320, "M U M U' M' U' M' U2 M U'", 17, True)
+    f.save("ruwix.svg")
+
+
 def fig_icon():
     f = Fig(64, 64, "Void Cube")
     st = dict(model.SOLVED)
@@ -239,4 +263,5 @@ if __name__ == "__main__":
     fig_choices()
     fig_example()
     fig_inserts()
+    fig_ruwix()
     fig_icon()
