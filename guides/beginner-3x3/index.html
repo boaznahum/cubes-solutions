@@ -140,13 +140,18 @@
   <p><strong>Goal: every top corner in its place, between the three centres of its colours.</strong> It may still be turned; that's Step 6.</p>
   <ol>
     <li>Find a corner already in its place. Turn the cube (<code>y</code>) so it's at the top front right.</li>
-    <li>Do <code>U R U' L' U R' U' L</code>. It moves the other three corners round and keeps the front right one.</li>
-    <li>If the top front left corner is still not in its place, do it once more. Now all four are.</li>
+    <li>See which way the other three must go round, seen from above:
+      <ul>
+        <li>anticlockwise: <code>U R U' L' U R' U' L</code></li>
+        <li>clockwise (the reverse): <code>L' U R U' L U R' U'</code></li>
+      </ul>
+      The front right corner stays. Now all four are in their places.</li>
   </ol>
-  <p>No corner in its place? Do the sequence once from any side. Then one is, and you start from step 1.</p>
+  <p>Not sure which way? Do the first one. If the corners aren't all in place yet, do it once more: twice one way is the same as once the other way.</p>
+  <p>No corner in its place? Do the first sequence once from any side. Then one is, and you start from step 1.</p>
   <figure>
-    <img src="img/cycle.svg" alt="Two top views. The front right corner is in place; the other three are not. After U R U' L' U R' U' L the three move round and all four are in place">
-    <figcaption>Three corners move round; the front right one stays.</figcaption>
+    <img src="img/cycle.svg" alt="Two pairs of top views. In each, the front right corner is in its place and arrows show the other three going round. Left: anticlockwise, U R U' L' U R' U' L. Right: clockwise, L' U R U' L U R' U'. After each, all four corners are in their places, some turned so yellow is no longer on top">
+    <figcaption>Arrows show where each corner goes. The sequences also turn the corners, so afterwards some show yellow on a side. That's fine: Step 6 turns them.</figcaption>
   </figure>
 
   <p class="back"><a href="#contents">↑ Contents</a></p>
@@ -178,5 +183,6 @@
   </ul>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 </main>
+<script src="../assets/zoom.js" defer></script>
 </body>
 </html>

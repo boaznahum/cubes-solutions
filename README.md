@@ -31,6 +31,7 @@ guides/                     the puzzle guides website
   index.html                main page: a menu, one icon + name per puzzle, linking to its page
   assets/style.css          shared look for every page (light and dark)
   assets/favicon.svg        browser-tab icon for the main page
+  assets/zoom.js            tap a picture to see it full screen (added to every guide page)
   <puzzle>/                 one folder per puzzle, e.g. star-square-1/
     index.html              the solution page (linked from the main page)
     README.md               notes for that puzzle: build, assumptions, open items

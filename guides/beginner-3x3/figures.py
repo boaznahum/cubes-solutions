@@ -372,12 +372,72 @@ def fig_cross_sides():
 
 
 # ---- step 5 and 6 ------------------------------------------------------------
+def corner_arrows(f, seq, x, y, c):
+    """Curved arrows on a top view: where each moving corner goes."""
+    st = M.run(seq)
+    moves = {st[p][0]: p for p in M.layer(1) if M.kind(p) == "corner" and st[p][0] != p}
+    cx, cy = x + 1.5 * c, y + 1.5 * c
+    for a, b in moves.items():
+        ax, ay = x + (a[0] + 1) * c + c / 2, y + (a[2] + 1) * c + c / 2
+        bx, by = x + (b[0] + 1) * c + c / 2, y + (b[2] + 1) * c + c / 2
+        qx, qy = (ax + bx) / 2, (ay + by) / 2      # straight arrows
+        # shorten both ends
+        def toward(px, py, tx, ty, d):
+            L = math.hypot(tx - px, ty - py)
+            return px + (tx - px) * d / L, py + (ty - py) * d / L
+        sx, sy = toward(ax, ay, bx, by, c * 0.3)
+        ex, ey = toward(bx, by, ax, ay, c * 0.3)
+        ang = math.atan2(ey - sy, ex - sx)
+        qx, qy = (sx + ex) / 2, (sy + ey) / 2
+        hx, hy = ex - 9 * math.cos(ang), ey - 9 * math.sin(ang)
+        f.p.append(f'<path d="M{sx:.1f},{sy:.1f} Q{qx:.1f},{qy:.1f} {hx:.1f},{hy:.1f}" stroke="#1f1f1c" '
+                   f'stroke-width="7" fill="none" stroke-linecap="round"/>'
+                   f'<path d="M{sx:.1f},{sy:.1f} Q{qx:.1f},{qy:.1f} {hx:.1f},{hy:.1f}" stroke="#f08a24" '
+                   f'stroke-width="4" fill="none" stroke-linecap="round"/>'
+                   f'<path d="M{ex:.1f},{ey:.1f} L{ex + 15*math.cos(ang+2.6):.1f},{ey + 15*math.sin(ang+2.6):.1f} '
+                   f'L{ex + 15*math.cos(ang-2.6):.1f},{ey + 15*math.sin(ang-2.6):.1f} Z" fill="#f08a24" '
+                   f'stroke="#1f1f1c" stroke-width="1.5"/>')
+
+
+def cycle_case(seq):
+    """Corners yellow up, everything else solved, the three corners one cycle away."""
+    st = M.run(M.inverse(seq))
+    for _ in range(4):                       # Step 6's moves: turn each top corner yellow-up in place
+        while M.col(st, M.pos("UFR"), (0, 1, 0)) != "yellow":
+            st = M.run(M.TWIST, st)
+        st = M.run("U'", st)
+    tops = [M.pos(k) for k in ("UFR", "UFL", "UBL", "UBR")]
+    assert all(st[p] == (p, M.I) for p in M.layer(-1) | M.layer(0))
+    assert all(M.fits(st, M.pos(k)) for k in ("UF", "UR", "UB", "UL"))
+    assert all(M.col(st, p, (0, 1, 0)) == "yellow" for p in tops)
+    t = M.run(seq, st)
+    assert all(M.colours(t, p) == M.wanted(t, p) for p in tops)
+    return st
+
+
 def fig_corner_cycle():
-    st = M.run(M.inverse(M.CYCLE))
-    case_fig("cycle.svg", "Step 5. U R U' L' U R' U' L moves three top corners round; the front right corner "
-             "stays. Repeat until all four corners are in their places", [
-                 ("three corners to cycle", "front right is in place", st, M.CYCLE)],
-             lambda st, p: True, view="top", w=450, h=320, s=34)
+    s = 34
+    f = Fig(900, 360, "Step 5, seen from above. Left: the front right corner is in its place, the other three go "
+                      "round anticlockwise: U R U' L' U R' U' L. Right: they go round clockwise: "
+                      "L' U R U' L U R' U'. Arrows show where each corner goes. After it, every corner is in "
+                      "its place, some turned")
+    for i, (title, seq) in enumerate((("anticlockwise", M.CYCLE), ("clockwise", M.CYCLE_BACK))):
+        x = 225 + 450 * i
+        st0 = cycle_case(seq)
+        st1 = M.run(seq, st0)
+        f.text(x, 30, f"corners go round {title}", 17, True)
+        f.text(x, 50, "front right stays", 13, cls="muted")
+        x0, x1 = x - 112 - 1.5 * s, x + 112 - 1.5 * s
+        top(f, st0, x0, 110, s, show=all_but_top_corners_none)
+        corner_arrows(f, seq, x0, 110, s)
+        top(f, st1, x1, 110, s, hot={p for p in changed(st0, st1) if p[1] == 1}, show=all_but_top_corners_none)
+        f.arrow(x - 14, 110 + 1.5 * s, x + 14)
+        f.text(x, 335, seq, 15, True, mono=True)
+    f.save("cycle.svg")
+
+
+def all_but_top_corners_none(st, p):
+    return True
 
 
 def fig_twist():

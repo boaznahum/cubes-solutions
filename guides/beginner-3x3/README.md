@@ -18,7 +18,7 @@ A full beginner (layer-by-layer) guide for the 3x3, following Boaz's cubesolve b
 2. White corners, white still on top, target at UFR. Top corner wrong: `R' D' R` (UFR), `B' D' B` (UBR), `B D' B'` (UBL), `F' D' F` (UFL). On the bottom below its place: white down `R' D2 R D` first; white front `D' R' D R`; white right `D F D' F'`.
 3. Turn over (`x2`, yellow up). Middle edges: `U R U' R' U' F' U F` (right), `U' L' U L U F U' F'` (left).
 4. Yellow cross: line `F R U R' U' F'`, L (left and back) `F U R U' R' F'`, dot `F U R U' R' F'` + `U` + `F R U R' U' F'`. Side colours: UR first, then swap `R U R' U R U2 R' U` (swaps UF and UL) with `U'`/`U` set-ups.
-5. Corners to place: `U R U' L' U R' U' L` (cycles three, UFR stays).
+5. Corners to place: `U R U' L' U R' U' L` (three corners anticlockwise from above, UFR stays) or its reverse `L' U R U' L U R' U'` (clockwise). Added at Boaz's request (2026-12-14); cubesolve does the first one up to twice, which comes to the same thing.
 6. Corners turned: `(R' D' R D) ×2` once (yellow right) or twice (yellow front), `U'` between, no cube turns.
 
 ## Credits
@@ -31,5 +31,7 @@ The page's opening credit follows cubesolve's README "Credits": Ruwix (notation)
 - `E` turns like `D`; `x`, `y`, `z` like `R`, `U`, `F`.
 
 ## Open items
+
+- Boaz's review (2026-12-14): pictures zoom on tap (shared `assets/zoom.js`), Step 5 picture redrawn with yellow-up corners and arrows, reverse 3-cycle added. Colours stay as in cubesolve.
 
 - The cubesolve solver in step 5 handles "no corner in place" with a set-up (`y'`, the cycle or its inverse, `y`); the page says "do the cycle once from any side", which the model checks gives a corner in place every time.

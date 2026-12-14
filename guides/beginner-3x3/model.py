@@ -159,7 +159,8 @@ EDGE_LEFT = "U' L' U L U F U' F'"     # UF -> FL
 FUR = "F U R U' R' F'"                # yellow cross: dot (then U and FRU), L shape
 FRU = "F R U R' U' F'"                # yellow cross: line
 SWAP = "R U R' U R U2 R' U"           # swaps the UF and UL edges (yellow cross kept)
-CYCLE = "U R U' L' U R' U' L"         # cycles 3 top corners, UFR stays
+CYCLE = "U R U' L' U R' U' L"         # 3 top corners anticlockwise (from above), UFR stays
+CYCLE_BACK = "L' U R U' L U R' U'"    # the reverse: the same 3 corners clockwise
 TWIST = "R' D' R D R' D' R D"         # (R' D' R D) x2: turns UFR's corner a third
 
 
@@ -320,9 +321,11 @@ class Solver:
             self.play(CYCLE)                         # from any angle; then one is in place
         assert any(self.in_place(p) for p in top)
         self.turn_until(lambda: self.in_place(pos("UFR")))
-        for _ in range(2):
-            if not self.in_place(pos("UFL")):
-                self.play(CYCLE)
+        if not all(self.in_place(p) for p in top):
+            # one go, in the direction the corners need (cubesolve does CYCLE up to twice;
+            # CYCLE twice = CYCLE_BACK once for these three corners)
+            t = run(CYCLE, self.st)
+            self.play(CYCLE if all(colours(t, p) == wanted(t, p) for p in top) else CYCLE_BACK)
         assert all(self.in_place(p) for p in top)
 
     # -- step 6: twist yellow corners, turning only U between --
@@ -363,7 +366,8 @@ CHECKS = [
     ("Step 4: yellow cross, L shape (and dot)", FUR),
     ("Step 4: yellow cross, line (and dot)", FRU),
     ("Step 4: swap the front and left edges", SWAP),
-    ("Step 5: cycle three corners", CYCLE),
+    ("Step 5: cycle three corners anticlockwise", CYCLE),
+    ("Step 5: cycle three corners clockwise", CYCLE_BACK),
     ("Step 6: twist the front-right corner", TWIST),
 ]
 
@@ -445,6 +449,18 @@ def check_sequences():
     cyc = {k: st[pos(k)][0] for k in ("UFL", "UBL", "UBR")}
     assert set(cyc.values()) == {pos("UFL"), pos("UBL"), pos("UBR")} and all(cyc[k] != pos(k) for k in cyc)
     print("ok  Step 5: U R U' L' U R' U' L cycles UFL, UBL, UBR; UFR and everything else stay")
+    # directions, seen from above: CYCLE takes UBR -> UBL -> UFL -> UBR (anticlockwise),
+    # CYCLE_BACK the other way; CYCLE twice moves the corners like CYCLE_BACK once
+    def goes(seq):
+        st = run(seq)
+        return {st[p][0]: p for p in layer(1) if kind(p) == "corner" and st[p][0] != p}
+    assert goes(CYCLE) == {pos("UBR"): pos("UBL"), pos("UBL"): pos("UFL"), pos("UFL"): pos("UBR")}
+    assert goes(CYCLE_BACK) == {v: k for k, v in goes(CYCLE).items()}
+    assert goes(CYCLE + " " + CYCLE) == goes(CYCLE_BACK)
+    st = run(CYCLE_BACK)
+    assert keep(st, layer(-1) | layer(0)) and all(fits(st, pos(k)) for k in ("UF", "UR", "UB", "UL"))
+    print("ok  Step 5: L' U R U' L U R' U' is the reverse: the same three corners clockwise from above; "
+          "the first one goes anticlockwise")
     # Step 6
     st = run(TWIST)
     assert moved(st) & layer(1) == {pos("UFR")} and st[pos("UFR")][0] == pos("UFR")
