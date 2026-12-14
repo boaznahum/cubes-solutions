@@ -8,11 +8,13 @@ A 3x3 with no centres (the centres are holes). It solves like a 3x3 with the col
 
 | File | What it is |
 | --- | --- |
-| `index.html` | The page: why the parity happens, the E move, the fix, middle-layer moves, Ruwix's one-sequence algorithm |
+| `index.html` | The page: solving it with the 3x3 beginner guide (what changes without centres), why the parity happens, the E move, the fix, middle-layer moves, Ruwix's one-sequence algorithm |
 | `model.py` | Corners and edges only; face moves, `M` and `E`. Checks every move and claim on the page |
-| `figures.py` | Draws `img/problem.svg`, `img/e-move.svg`, `img/e-after.svg`, `img/choices.svg`, `img/example.svg`, `img/inserts.svg`, `img/ruwix.svg` and `img/icon.svg` from `model.py` states |
+| `figures.py` | Draws `img/problem.svg`, `img/e-move.svg`, `img/e-after.svg`, `img/choices.svg`, `img/example.svg`, `img/inserts.svg`, `img/ruwix.svg`, `img/cross-order.svg` and `img/icon.svg` from `model.py` states |
 
 ## The page
+
+- Solving (Boaz's choice, 2026-12-14: link to `../beginner-3x3/` and list only what changes, rather than a full Void Cube walkthrough): Step 1 cross edges in the right order (white up, green front: red right, blue back, orange left; a white corner shows the order); turn the middle layer back in Step 1's E trick, or the parity follows; Step 2 corners between their cross edges; from Step 3 a side's colour is its bottom row; the parity shows at Step 5 (2 corners swapped, or none in place). `model.py` `check_beginner_guide` loads the beginner model and checks its 16 sequences do the same to corners and edges, the cross order (mirror order takes no corners), Step 4b with or without parity, and Step 5's outcomes.
 
 - Why: face quarter turns make an odd swap of corners and of edges together; a middle-layer quarter turn swaps edges only, and on a Void Cube there are no centres to show it.
 - Fix (Boaz's choice, 2026-12-14: E, not M, because E keeps the bottom face where it is): bottom face down, one `E`, re-solve the 4 middle edges, finish the last layer as usual. `E'` also works; `E2` doesn't; `M` works but moves bottom pieces.

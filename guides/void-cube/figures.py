@@ -238,6 +238,24 @@ def fig_ruwix():
     f.save("ruwix.svg")
 
 
+def fig_cross_order():
+    f = Fig(760, 360, "Two Void Cubes with white on top and green in front; only the white cross edges are in "
+                      "colour. Left, wrong: the edge on the right shows orange. Right, correct: red on the right, "
+                      "so orange is on the left, opposite. The right and left edges are outlined in orange")
+    s = 40
+    grey = [p for p in model.PIECES if not (model.kind(p) == "edge" and p[1] == -1)]
+    lr = (model.TOP_EDGES["R"], model.TOP_EDGES["L"])
+    for x, st, mark, cls, title, note in (
+            (190, model.mirrored_cross(), "✗", "nofill", "wrong order", "orange on the right of green"),
+            (570, model.white_up_green_front(), "✓", "yes", "right order", "red on the right of green")):
+        f.text(x, 36, f"{mark} {title}", 27, True, cls)
+        cube(f, st, x, 185, s, track=lr, grey=grey)
+        f.text(x, 338, note, 22)
+    f.p.append('<path d="M362,185 L396,185" class="arrow" stroke-width="5"/>'
+               '<path d="M408,185 L392,175 L392,195 Z" class="head"/>')
+    f.save("cross-order.svg")
+
+
 def fig_icon():
     f = Fig(64, 64, "Void Cube")
     st = dict(model.SOLVED)
@@ -264,4 +282,5 @@ if __name__ == "__main__":
     fig_example()
     fig_inserts()
     fig_ruwix()
+    fig_cross_order()
     fig_icon()
