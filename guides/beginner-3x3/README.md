@@ -1,4 +1,4 @@
-# 3x3 Cube: Beginner Method
+# 3x3 Cube: Beginner's Method (Layer by Layer)
 
 Page: https://boaznahum.github.io/cubes-solutions/guides/beginner-3x3/
 
