@@ -168,8 +168,9 @@ def case_fig(name, label, cases, show, view="cube", w=900, h=330, s=28, track_fn
     n = len(cases)
     if n > 1:                    # one picture per case, so they stack on a phone
         for i, case in enumerate(cases):
+            big = 36 if view == "cube" else 40      # one case per picture: room for bigger cubes
             case_fig(name.replace(".svg", f"-{i+1}.svg"), f"{label} ({case[0]})", [case], show,
-                     view=view, w=450, h=h, s=s, track_fn=track_fn)
+                     view=view, w=450, h=h, s=big, track_fn=track_fn)
         stale = os.path.join(OUT, name)
         if os.path.exists(stale):
             os.remove(stale)
@@ -376,7 +377,7 @@ def fig_cross_sides():
     case_fig("swap.svg", "Step 4, putting the yellow cross edges in place. R U R' U R U2 R' U swaps the front and "
              "left edges; the yellow cross stays", [
                  ("front and left swapped", "the others fit", st, M.SWAP)],
-             all_but_top_corners, view="top", w=450, h=320, s=34)
+             all_but_top_corners, view="top", w=450, h=320, s=40)
 
 
 # ---- step 5 and 6 ------------------------------------------------------------
@@ -446,7 +447,7 @@ def fig_twist_mess():
                       "come back after the last corner")
     f.text(225, 30, "after a twist: don't panic", 17, True)
     f.text(225, 50, "the lower layers come back at the end", 13, cls="muted")
-    cube(f, st, 225, 175, 34, hot={p for p in M.moved(st) if p[1] != 1})
+    cube(f, st, 225, 180, 42, hot={p for p in M.moved(st) if p[1] != 1})
     f.save("twist-mess.svg")
 
 
