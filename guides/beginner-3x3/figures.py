@@ -443,11 +443,11 @@ def fig_twist():
 
 def fig_twist_mess():
     st = M.run(M.TWIST)
-    f = Fig(450, 330, "After one twist the lower layers look scrambled. That is expected: keep going, and they "
+    f = Fig(450, 350, "After one twist the lower layers look scrambled. That is expected: keep going, and they "
                       "come back after the last corner")
     f.text(225, 30, "after a twist: don't panic", 17, True)
     f.text(225, 50, "the lower layers come back at the end", 13, cls="muted")
-    cube(f, st, 225, 180, 42, hot={p for p in M.moved(st) if p[1] != 1})
+    cube(f, st, 225, 200, 42, hot={p for p in M.moved(st) if p[1] != 1})
     f.save("twist-mess.svg")
 
 
