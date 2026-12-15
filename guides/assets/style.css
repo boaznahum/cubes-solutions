@@ -113,3 +113,7 @@ figure img { cursor: zoom-in; }
 .zoom-x { position: fixed; top: 8px; right: 12px; font: 28px/1 system-ui, sans-serif; width: 40px; height: 40px;
           color: var(--fg); background: var(--card); border: 1px solid var(--line); border-radius: 20px; cursor: pointer; }
 @media print { .zoom-box { display: none; } }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 14px; }
+.pair img { width: 100%; height: auto; display: block; }
+@media (max-width: 560px) { .pair { grid-template-columns: 1fr; } }
+@media print { .pair img { max-height: 6cm; } }

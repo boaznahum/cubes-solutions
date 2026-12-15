@@ -165,8 +165,16 @@ def yellow_only(st, p):
 
 def case_fig(name, label, cases, show, view="cube", w=900, h=330, s=28, track_fn=None):
     """cases: list of (title, sub, before_state, seq). Before -> seq -> after, side by side."""
-    f = Fig(w, h, label)
     n = len(cases)
+    if n > 1:                    # one picture per case, so they stack on a phone
+        for i, case in enumerate(cases):
+            case_fig(name.replace(".svg", f"-{i+1}.svg"), f"{label} ({case[0]})", [case], show,
+                     view=view, w=450, h=h, s=s, track_fn=track_fn)
+        stale = os.path.join(OUT, name)
+        if os.path.exists(stale):
+            os.remove(stale)
+        return
+    f = Fig(w, h, label)
     col = w / n
     for i, case in enumerate(cases):
         title, sub, st0, seq = case[:4]
@@ -403,20 +411,20 @@ def fig_corner_cycle():
     """One top view per direction, like most guides: cross in colour, corners grey (which way a
     corner faces doesn't matter in this step), arrows for where each corner goes."""
     s = 40
-    f = Fig(900, 330, "Step 5, seen from above, front at the bottom. The yellow cross is done; the corners are "
-                      "grey because which way they face doesn't matter yet. The front right corner stays. Left: "
-                      "U R U' L' U R' U' L moves the other three anticlockwise. Right: L' U R U' L U R' U' moves "
-                      "them clockwise")
-    no_corners = lambda st, p: not (M.kind(p) == "corner" and p[1] == 1)
     for i, (title, seq) in enumerate((("anticlockwise", M.CYCLE), ("clockwise", M.CYCLE_BACK))):
-        x = 225 + 450 * i
+        f = Fig(450, 330, f"Step 5, seen from above, front at the bottom. The yellow cross is done; the corners are "
+                          f"grey. The front right corner stays; {seq} moves the other three {title}")
+        no_corners = lambda st, p: not (M.kind(p) == "corner" and p[1] == 1)
+        x = 225
         f.text(x, 30, f"three corners go {title}", 17, True)
         f.text(x, 50, "front right stays", 13, cls="muted")
         x0 = x - 1.5 * s
         top(f, dict(M.SOLVED), x0, 90, s, show=no_corners)
         corner_arrows(f, seq, x0, 90, s)
         f.text(x, 312, seq, 16, True, mono=True)
-    f.save("cycle.svg")
+        f.save(f"cycle-{i+1}.svg")
+    if os.path.exists(os.path.join(OUT, "cycle.svg")):
+        os.remove(os.path.join(OUT, "cycle.svg"))
 
 
 def fig_twist():
