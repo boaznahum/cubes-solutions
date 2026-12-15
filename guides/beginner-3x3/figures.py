@@ -98,7 +98,7 @@ def cube(f, st, ox, oy, s=30, hot=(), track=(), show=None):
                        f'stroke-width="{w}" stroke-linejoin="round"/>')
 
 
-def top(f, st, x, y, c=30, hot=(), track=(), show=None, yellow_only=False):
+def top(f, st, x, y, c=30, hot=(), track=(), show=None, yellow_only=False, centres=False):
     """Top layer from above: U face with the top row of each side as a strip. Back at the top."""
     g = 0.32 * c          # strip depth
     for p in M.layer(1):
@@ -134,7 +134,18 @@ def top(f, st, x, y, c=30, hot=(), track=(), show=None, yellow_only=False):
         cx, cy = cell[p]
         f.p.append(f'<rect x="{cx:.1f}" y="{cy:.1f}" width="{c:.1f}" height="{c:.1f}" rx="5" class="{cls}" '
                    f'fill="none" stroke-width="{w}"/>')
-    f.text(x + 1.5 * c, y + 3 * c + g + 20, "front", 11, cls="muted")
+    if centres:
+        # each side's centre colour, just outside that side's edge strip: what the edge must match
+        k = 0.55 * c
+        for n, (cx, cy) in {(0, 0, 1): (x + 1.5 * c, y + 3 * c + g + 8 + k / 2),
+                            (0, 0, -1): (x + 1.5 * c, y - g - 8 - k / 2),
+                            (1, 0, 0): (x + 3 * c + g + 8 + k / 2, y + 1.5 * c),
+                            (-1, 0, 0): (x - g - 8 - k / 2, y + 1.5 * c)}.items():
+            f.p.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{k/2:.1f}" fill="{HEX[M.centre(st, n)]}" '
+                       f'class="ln" stroke-width="1.2"/>')
+        f.text(x + 1.5 * c, y + 3 * c + g + k + 26, "front", 11, cls="muted")
+    else:
+        f.text(x + 1.5 * c, y + 3 * c + g + 20, "front", 11, cls="muted")
 
 
 def changed(a, b, ps=None):
@@ -168,7 +179,7 @@ def case_fig(name, label, cases, show, view="cube", w=900, h=330, s=28, track_fn
     n = len(cases)
     if n > 1:                    # one picture per case, so they stack on a phone
         for i, case in enumerate(cases):
-            big = 36 if view == "cube" else 40      # one case per picture: room for bigger cubes
+            big = 36 if view == "cube" else 38      # one case per picture: room for bigger cubes
             case_fig(name.replace(".svg", f"-{i+1}.svg"), f"{label} ({case[0]})", [case], show,
                      view=view, w=450, h=h, s=big, track_fn=track_fn)
         stale = os.path.join(OUT, name)
@@ -194,10 +205,11 @@ def case_fig(name, label, cases, show, view="cube", w=900, h=330, s=28, track_fn
             f.arrow(x - 14, 170, x + 14)
         else:
             yo = view == "top-yellow"
-            top(f, st0, x - col * 0.25 - 1.5 * s, 110, s, track=tr0, show=show, yellow_only=yo)
+            ce = view == "top-cross"
+            top(f, st0, x - col * 0.25 - 1.5 * s, 110, s, track=tr0, show=show, yellow_only=yo, centres=ce)
             top(f, st1, x + col * 0.25 - 1.5 * s, 110, s,
                 hot=() if yo else {p for p in hot if p[1] == 1 and show(st1, p)},
-                track=tr1, show=show, yellow_only=yo)
+                track=tr1, show=show, yellow_only=yo, centres=ce)
             f.arrow(x - 14, 110 + 1.5 * s, x + 14)
         f.text(x, h - 18, label, 15, True, mono=True)
     f.save(name)
@@ -365,7 +377,12 @@ def fig_yellow_cross():
                  ("line", "left to right", line, M.FRU),
                  ("L shape", "left and back", ell, M.FUR),
                  ("dot", "no yellow edge up", dot, M.FUR + " U " + M.FRU, "L shape, U, line")],
-             yellow_top_only, view="top-yellow", s=30, h=320)
+             cross_only, view="top-yellow", s=30, h=320)
+
+
+def cross_only(st, p):
+    """Step 4: only the cross counts. Top corners grey."""
+    return not (M.kind(p) == "corner" and p[1] == 1)
 
 
 def yellow_top_only(st, p):
@@ -377,7 +394,7 @@ def fig_cross_sides():
     case_fig("swap.svg", "Step 4, putting the yellow cross edges in place. R U R' U R U2 R' U swaps the front and "
              "left edges; the yellow cross stays", [
                  ("front and left swapped", "the others fit", st, M.SWAP)],
-             all_but_top_corners, view="top", w=450, h=320, s=40)
+             cross_only, view="top-cross", w=450, h=340, s=40)
 
 
 # ---- step 5 and 6 ------------------------------------------------------------
