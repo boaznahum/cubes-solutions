@@ -8,7 +8,8 @@ Notation: U D L R F B turn that face 90 deg clockwise, seen from outside;
 like D (its front goes to the right). M = the middle layer between L and R,
 turned like L (its front goes down).
 
-Colours (by home face): U yellow, D white, F green, B blue, R orange, L red.
+Colours (by home face): U yellow, D white, F blue, B green, R red, L orange (as in cubesolve
+and the 3x3 beginner guide).
 
 Run:  python3 model.py        (prints each check; fails loudly if one is wrong)
 """
@@ -133,7 +134,7 @@ def parity_case():
         h, o = st[p]
         assert app(o, h) == p
         assert sticker(st, p, (0, 1, 0)) == (0, 1, 0)        # yellow still on top
-    assert sticker(st, UFL, (0, 0, 1)) == (1, 0, 0)          # orange on the front, left
+    assert sticker(st, UFL, (0, 0, 1)) == (1, 0, 0)          # the R colour on the front, left
     return st
 
 
@@ -392,8 +393,8 @@ def check_fix_quiet():
 
 # ---- solving with the 3x3 beginner guide (../beginner-3x3/) ----------------------
 # The page sends readers to that guide and lists what changes without centres.
-COLOUR = {(0, 1, 0): "yellow", (0, -1, 0): "white", (0, 0, 1): "green", (0, 0, -1): "blue",
-          (1, 0, 0): "orange", (-1, 0, 0): "red"}
+COLOUR = {(0, 1, 0): "yellow", (0, -1, 0): "white", (0, 0, 1): "blue", (0, 0, -1): "green",
+          (1, 0, 0): "red", (-1, 0, 0): "orange"}
 X2 = mul(quarter(0, 1), quarter(0, 1))      # turn the whole cube over (like R2): white comes up
 Y = quarter(1, 1)                           # turn the whole cube like U
 
@@ -412,20 +413,20 @@ TOP_EDGES = {"F": (0, 1, 1), "R": (1, 1, 0), "B": (0, 1, -1), "L": (-1, 1, 0)}
 TOP_CORNERS = [(1, 1, 1), (1, 1, -1), (-1, 1, -1), (-1, 1, 1)]
 
 
-def white_up_green_front():
-    """Solved cube, turned over so white is on top, then turned so green is in front."""
+def white_up_blue_front():
+    """Solved cube, turned over so white is on top, then turned so blue is in front."""
     st = whole(SOLVED, X2)
     for _ in range(4):
-        if colour(st, TOP_EDGES["F"], FRONT) == "green":
+        if colour(st, TOP_EDGES["F"], FRONT) == "blue":
             return st
         st = whole(st, Y)
     raise AssertionError
 
 
 def mirrored_cross():
-    """White on top, green in front, but the right and left cross edges swapped:
+    """White on top, blue in front, but the right and left cross edges swapped:
     a white cross with its side colours in the wrong order (the mirror image)."""
-    st = white_up_green_front()
+    st = white_up_blue_front()
     r, l = TOP_EDGES["R"], TOP_EDGES["L"]
     y2 = mul(Y, Y)
     st[r], st[l] = (st[l][0], mul(y2, st[l][1])), (st[r][0], mul(y2, st[r][1]))
@@ -500,18 +501,18 @@ def check_beginner_guide():
     assert parity(run("E F"), "corner") != parity(run("E F"), "edge")
     print("ok  Step 1: E F E' keeps corner and edge swaps in step; E F without turning back leaves the parity")
 
-    st = white_up_green_front()
+    st = white_up_blue_front()
     order = [colour(st, TOP_EDGES[k], n) for k, n in (("F", FRONT), ("R", RIGHT_N), ("B", BACK), ("L", LEFT_N))]
-    assert order == ["green", "red", "blue", "orange"], order
+    assert order == ["blue", "orange", "green", "red"], order
     corner = (1, 1, 1)
-    assert colour(st, corner, FRONT) == "green" and colour(st, corner, RIGHT_N) == "red"
-    print("ok  white on top, green in front: red right, blue back, orange left; the white-green-red corner "
+    assert colour(st, corner, FRONT) == "blue" and colour(st, corner, RIGHT_N) == "orange"
+    print("ok  white on top, blue in front: orange right, green back, red left; the white-blue-orange corner "
           "shows the same order")
     good = sum(white_layer_fits(t) for t in corner_fillings(st))
     bad = sum(white_layer_fits(t) for t in corner_fillings(mirrored_cross()))
     assert good == 1 and bad == 0
     print("ok  the cross in this order takes the white corners (1 way); in mirror order "
-          "(red and orange swapped) no way to place them fits")
+          "(orange and red swapped) no way to place them fits")
 
     # Step 5 and the parity: bottom two layers and top edges done, top corners in any order.
     import itertools

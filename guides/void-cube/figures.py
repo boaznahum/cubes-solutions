@@ -23,9 +23,9 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 .ln{stroke:#1f1f1c}.ink{fill:#ecebe6}.muted{fill:#a6a49b}.body{fill:#0d0d0f}.hole{fill:#1b1b19;stroke:#6b6a64}
 .hot{stroke:#ecebe6}.arrow{stroke:#8fb6f0}.head{fill:#8fb6f0}.no{stroke:#ff7b6b}.nofill{fill:#ff7b6b}.yes{fill:#6fd394}}
 </style>"""
-# Home face -> colour. U yellow, D white, F green, B blue, R orange, L red.
-COL = {(0, 1, 0): "#f2d21b", (0, -1, 0): "#f4f4f0", (0, 0, 1): "#2fa35f", (0, 0, -1): "#2f7fd0",
-       (1, 0, 0): "#f08236", (-1, 0, 0): "#d8312c"}
+# Home face -> colour, as in cubesolve and the beginner guide: U yellow, D white, F blue, B green, R red, L orange.
+COL = {(0, 1, 0): "#f2d21b", (0, -1, 0): "#f4f4f0", (0, 0, 1): "#2f7fd0", (0, 0, -1): "#2fa35f",
+       (1, 0, 0): "#d8312c", (-1, 0, 0): "#f08236"}
 VIEW = [(0, 1, 0), (0, 0, 1), (1, 0, 0)]          # U, F, R
 C30, S30 = math.cos(math.radians(30)), 0.5
 
@@ -139,11 +139,11 @@ def fig_e_move():
         f.text(x - 14, yy + 5, t, 15, t.startswith("middle"), anchor="end")
     f.text(225, 375, "front of the middle goes to the right", 16, cls="muted")
     f.save("e-move.svg")
-    f = Fig(450, 400, "After E: the front middle row shows red, which came from the left, and the right "
-                      "middle row shows green, which came from the front. Top and bottom unchanged")
+    f = Fig(450, 400, "After E: the front middle row shows orange, which came from the left, and the right "
+                      "middle row shows blue, which came from the front. Top and bottom unchanged")
     f.text(225, 34, "after E", 20, True)
     cube(f, after, 225, 200, s, hot=changed(st, after))
-    f.text(225, 375, "front middle row now red: it came from the left", 16, cls="muted")
+    f.text(225, 375, "front middle row now orange: it came from the left", 16, cls="muted")
     f.save("e-after.svg")
 
 
@@ -239,15 +239,15 @@ def fig_ruwix():
 
 
 def fig_cross_order():
-    f = Fig(760, 360, "Two Void Cubes with white on top and green in front; only the white cross edges are in "
-                      "colour. Left, wrong: the edge on the right shows orange. Right, correct: red on the right, "
-                      "so orange is on the left, opposite. The right and left edges are outlined in orange")
+    f = Fig(760, 360, "Two Void Cubes with white on top and blue in front; only the white cross edges are in "
+                      "colour. Left, wrong: the edge on the right shows red. Right, correct: orange on the right, "
+                      "so red is on the left, opposite. The right and left edges are outlined in orange")
     s = 40
     grey = [p for p in model.PIECES if not (model.kind(p) == "edge" and p[1] == -1)]
     lr = (model.TOP_EDGES["R"], model.TOP_EDGES["L"])
     for x, st, mark, cls, title, note in (
-            (190, model.mirrored_cross(), "✗", "nofill", "wrong order", "orange on the right of green"),
-            (570, model.white_up_green_front(), "✓", "yes", "right order", "red on the right of green")):
+            (190, model.mirrored_cross(), "✗", "nofill", "wrong order", "red on the right of blue"),
+            (570, model.white_up_blue_front(), "✓", "yes", "right order", "orange on the right of blue")):
         f.text(x, 36, f"{mark} {title}", 27, True, cls)
         cube(f, st, x, 185, s, track=lr, grey=grey)
         f.text(x, 338, note, 22)

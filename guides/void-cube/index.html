@@ -16,7 +16,7 @@
   <p class="credit"><strong>Source.</strong> No outside source. This page comes from Boaz's questions in a session with <a href="https://claude.ai/code">Claude Code</a> (December 2026). The fix (one middle-layer turn, then re-solve) is the usual advice for this puzzle. Every move on the page was checked on a computer model. Solving steps: this site's <a href="../beginner-3x3/">3x3 beginner guide</a>, from Boaz's <a href="https://github.com/boaznahum/cubesolve">cubesolve</a>. One-sequence algorithm: <a href="https://ruwix.com/twisty-puzzles/void-cube/">Ruwix: Void Cube</a>. More complicated algorithms: <a href="https://www.speedsolving.com/threads/just-an-idea-2-cycles.2516/post-28158">speedsolving.com forum, "Just an idea: 2-cycles"</a>.</p>
   <p class="lead">A 3x3 with no centres. Solve it with the <a href="../beginner-3x3/">3x3 beginner guide</a>: the moves are the same, only the colours are read from the pieces instead of the centres. <strong>If you end with two corners swapped, do one <code>E</code>, re-solve the middle layer, and finish as usual.</strong> The bottom face never moves.</p>
   <figure>
-    <img src="img/problem.svg" style="max-width:340px;margin:0 auto" alt="A Void Cube from the front, right and above. Everything is solved except the two front top corners, which have swapped places. They are outlined in orange">
+    <img src="img/problem.svg" style="max-width:340px;margin:0 auto" alt="A Void Cube from the front, right and above, blue in front. Everything is solved except the two front top corners, which have swapped places. They are outlined in orange">
     <figcaption>The problem: everything solved except two corners, swapped (orange). No normal 3x3 algorithm fixes this.</figcaption>
   </figure>
 
@@ -36,20 +36,20 @@
   <h2 id="solve">Solving it</h2>
   <p><strong>Goal: every face one colour.</strong> Follow the <a href="../beginner-3x3/">3x3 beginner guide</a>. All its moves work the same on a Void Cube. But that guide reads each face's colour from its centre, and here there are none. Here is what to read instead, step by step.</p>
   <ul>
-    <li><a href="../beginner-3x3/#cross">Step 1, white cross</a>: <strong>the edges must go round in the right order.</strong> With white on top and green in front: red on the right, blue at the back, orange on the left. The first edge can go anywhere; each next one goes in its place in that order. Where the guide says "turn the cube so the centre of its other colour is in front", turn it so that place is in front.</li>
+    <li><a href="../beginner-3x3/#cross">Step 1, white cross</a>: <strong>the edges must go round in the right order.</strong> With white on top and blue in front: orange on the right, green at the back, red on the left. The first edge can go anywhere; each next one goes in its place in that order. Where the guide says "turn the cube so the centre of its other colour is in front", turn it so that place is in front.</li>
   </ul>
   <figure>
-    <img src="img/cross-order.svg" alt="Two Void Cubes with white on top and green in front; only the white cross edges are in colour. Left, wrong: the edge on the right shows orange. Right, correct: red on the right of green, orange opposite on the left. The right and left edges are outlined in orange">
+    <img src="img/cross-order.svg" alt="Two Void Cubes with white on top and blue in front; only the white cross edges are in colour. Left, wrong: the edge on the right shows red. Right, correct: orange on the right of blue, red opposite on the left. The right and left edges are outlined in orange">
     <figcaption>A cross in the wrong order looks fine from the top, but no white corner fits it. Swap the two outlined edges.</figcaption>
   </figure>
   <ul>
-    <li>Other colours on your cube? Look at a white corner: with white on top, its two other colours sit in the same order as their edges in the cross. The white-green-red corner, green in front, has red on the right.</li>
+    <li>Other colours on your cube? Look at a white corner: with white on top, its two other colours sit in the same order as their edges in the cross. The white-blue-orange corner, blue in front, has orange on the right.</li>
     <li>Step 1 also has an edge in the middle layer: <code>E</code>, then <code>F</code> or <code>F'</code>, then the middle layer back. <strong>Do turn it back</strong>, even with no centres to put home. If you don't, the cube ends with the parity.</li>
     <li><a href="../beginner-3x3/#corners">Step 2, white corners</a>: a corner's place is between the two cross edges of its colours.</li>
     <li><a href="../beginner-3x3/#middle">Step 3</a> on: the white layer is done, so <strong>a side's colour is the colour of its bottom row.</strong> Read "the centre" as that. For example, a middle edge goes above the bottom row of its colour.</li>
     <li><a href="../beginner-3x3/#corner-places">Step 5, yellow corners to their places</a>: <strong>this is where the parity shows.</strong> You can't get all four corners in place: two are in place and the other two are swapped, or none is in place even after the guide's <code>U R U' L' U R' U' L</code>. Fix it with <a href="#fix">The fix</a> or <a href="#one-sequence">the one sequence</a>, then go back to <a href="../beginner-3x3/#yellow-cross">Step 4</a>.</li>
   </ul>
-  <p class="note">The guide's pictures show blue in front and a centre in each face. On your Void Cube, the colours of the pieces are what count.</p>
+  <p class="note">The guide's pictures show a centre in each face. On your Void Cube, the colours of the pieces are what count.</p>
 
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <h2 id="why">Why it happens</h2>
@@ -70,7 +70,7 @@
     <figcaption>Before: the arrow shows where the front of the middle layer goes.</figcaption>
   </figure>
   <figure>
-    <img src="img/e-after.svg" alt="After E: the front middle row shows red, which came from the left, and the right middle row shows green, which came from the front. Top and bottom unchanged">
+    <img src="img/e-after.svg" alt="After E: the front middle row shows orange, which came from the left, and the right middle row shows blue, which came from the front. Top and bottom unchanged">
     <figcaption>After: only the 4 middle edges moved (outlined), each one place along. Top and bottom stayed put.</figcaption>
   </figure>
   </div>

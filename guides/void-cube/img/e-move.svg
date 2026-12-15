@@ -18,24 +18,24 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 <polygon points="260.0,157.2 294.3,177.0 260.0,196.8 225.7,177.0" fill="#f2d21b" class="ln" stroke-width="1"/>
 <polygon points="260.0,111.2 294.3,131.0 260.0,150.8 225.7,131.0" class="hole" stroke-width="1.2"/>
 <polygon points="140.5,269.0 260.0,338.0 260.0,200.0 140.5,131.0" class="body"/>
-<polygon points="143.3,267.4 177.5,287.2 177.5,247.6 143.3,227.8" fill="#2fa35f" class="ln" stroke-width="1"/>
-<polygon points="143.3,221.4 177.5,241.2 177.5,201.6 143.3,181.8" fill="#2fa35f" class="ln" stroke-width="1"/>
-<polygon points="143.3,175.4 177.5,195.2 177.5,155.6 143.3,135.8" fill="#2fa35f" class="ln" stroke-width="1"/>
-<polygon points="183.1,290.4 217.4,310.2 217.4,270.6 183.1,250.8" fill="#2fa35f" class="ln" stroke-width="1"/>
-<polygon points="183.1,198.4 217.4,218.2 217.4,178.6 183.1,158.8" fill="#2fa35f" class="ln" stroke-width="1"/>
-<polygon points="223.0,313.4 257.2,333.2 257.2,293.6 223.0,273.8" fill="#2fa35f" class="ln" stroke-width="1"/>
-<polygon points="223.0,267.4 257.2,287.2 257.2,247.6 223.0,227.8" fill="#2fa35f" class="ln" stroke-width="1"/>
-<polygon points="223.0,221.4 257.2,241.2 257.2,201.6 223.0,181.8" fill="#2fa35f" class="ln" stroke-width="1"/>
+<polygon points="143.3,267.4 177.5,287.2 177.5,247.6 143.3,227.8" fill="#2f7fd0" class="ln" stroke-width="1"/>
+<polygon points="143.3,221.4 177.5,241.2 177.5,201.6 143.3,181.8" fill="#2f7fd0" class="ln" stroke-width="1"/>
+<polygon points="143.3,175.4 177.5,195.2 177.5,155.6 143.3,135.8" fill="#2f7fd0" class="ln" stroke-width="1"/>
+<polygon points="183.1,290.4 217.4,310.2 217.4,270.6 183.1,250.8" fill="#2f7fd0" class="ln" stroke-width="1"/>
+<polygon points="183.1,198.4 217.4,218.2 217.4,178.6 183.1,158.8" fill="#2f7fd0" class="ln" stroke-width="1"/>
+<polygon points="223.0,313.4 257.2,333.2 257.2,293.6 223.0,273.8" fill="#2f7fd0" class="ln" stroke-width="1"/>
+<polygon points="223.0,267.4 257.2,287.2 257.2,247.6 223.0,227.8" fill="#2f7fd0" class="ln" stroke-width="1"/>
+<polygon points="223.0,221.4 257.2,241.2 257.2,201.6 223.0,181.8" fill="#2f7fd0" class="ln" stroke-width="1"/>
 <polygon points="183.1,244.4 217.4,264.2 217.4,224.6 183.1,204.8" class="hole" stroke-width="1.2"/>
 <polygon points="379.5,269.0 379.5,131.0 260.0,200.0 260.0,338.0" class="body"/>
-<polygon points="376.7,267.4 376.7,227.8 342.5,247.6 342.5,287.2" fill="#f08236" class="ln" stroke-width="1"/>
-<polygon points="336.9,290.4 336.9,250.8 302.6,270.6 302.6,310.2" fill="#f08236" class="ln" stroke-width="1"/>
-<polygon points="297.0,313.4 297.0,273.8 262.8,293.6 262.8,333.2" fill="#f08236" class="ln" stroke-width="1"/>
-<polygon points="376.7,221.4 376.7,181.8 342.5,201.6 342.5,241.2" fill="#f08236" class="ln" stroke-width="1"/>
-<polygon points="297.0,267.4 297.0,227.8 262.8,247.6 262.8,287.2" fill="#f08236" class="ln" stroke-width="1"/>
-<polygon points="376.7,175.4 376.7,135.8 342.5,155.6 342.5,195.2" fill="#f08236" class="ln" stroke-width="1"/>
-<polygon points="336.9,198.4 336.9,158.8 302.6,178.6 302.6,218.2" fill="#f08236" class="ln" stroke-width="1"/>
-<polygon points="297.0,221.4 297.0,181.8 262.8,201.6 262.8,241.2" fill="#f08236" class="ln" stroke-width="1"/>
+<polygon points="376.7,267.4 376.7,227.8 342.5,247.6 342.5,287.2" fill="#d8312c" class="ln" stroke-width="1"/>
+<polygon points="336.9,290.4 336.9,250.8 302.6,270.6 302.6,310.2" fill="#d8312c" class="ln" stroke-width="1"/>
+<polygon points="297.0,313.4 297.0,273.8 262.8,293.6 262.8,333.2" fill="#d8312c" class="ln" stroke-width="1"/>
+<polygon points="376.7,221.4 376.7,181.8 342.5,201.6 342.5,241.2" fill="#d8312c" class="ln" stroke-width="1"/>
+<polygon points="297.0,267.4 297.0,227.8 262.8,247.6 262.8,287.2" fill="#d8312c" class="ln" stroke-width="1"/>
+<polygon points="376.7,175.4 376.7,135.8 342.5,155.6 342.5,195.2" fill="#d8312c" class="ln" stroke-width="1"/>
+<polygon points="336.9,198.4 336.9,158.8 302.6,178.6 302.6,218.2" fill="#d8312c" class="ln" stroke-width="1"/>
+<polygon points="297.0,221.4 297.0,181.8 262.8,201.6 262.8,241.2" fill="#d8312c" class="ln" stroke-width="1"/>
 <polygon points="336.9,244.4 336.9,204.8 302.6,224.6 302.6,264.2" class="hole" stroke-width="1.2"/>
 <path d="M138.5,210.3 L250.0,274.8 L270.0,274.8 L369.4,217.3" class="arrow" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M381.5,210.3 L372.8,226.1 L363.5,210.0 Z" class="head"/>
