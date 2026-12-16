@@ -209,36 +209,55 @@ CASE2 = "M' U M E M' U' M E'"
 CASE3 = CASE2 + " " + " ".join(["L U D L2 U' D'"] * 2)
 
 
+NET_W = 208   # net() width at c=22: three faces 72 apart, the last 66 wide; its centre is x + 104
+
+
 def fig_cases(cols, name):
-    f = Fig(300 * cols, 250 * rows(3, cols), "The three cases, as you see them: one centre 180 degrees off; two centres 90 degrees off "
+    """cols 3: the wide layout. Fewer cols: cells just wider than a net (titles centred on it),
+    so the nets fill the width on a phone."""
+    pitch = 300 if cols == 3 else 240
+    f = Fig(pitch * cols, 250 * rows(3, cols), "The three cases, as you see them: one centre 180 degrees off; two centres 90 degrees off "
                       "in opposite directions; two centres 90 degrees off in the same direction")
     cases = [("Case 1", "one centre 180° off", model.FIX, ("U",)),
              ("Case 2", "two centres 90°, opposite ways", CASE2, ("F", "L")),
              ("Case 3", "two centres 90°, same way", CASE3, ("F", "L"))]
     for i, (title, sub, seq, hot) in enumerate(cases):
-        dx, row = slot(i, 3, cols)
-        x, y = 30 + dx, 250 * row
-        f.text(x + 120, y + 36, title, 18, True)
-        f.text(x + 120, y + 58, sub, 14)
+        dx, row = slot(i, 3, cols, pitch)
+        if cols == 3:
+            x, y, tx = 30 + dx, 250 * row, 30 + dx + 120
+        else:
+            x, y = dx + (pitch - NET_W) // 2, 250 * row
+            tx = x + NET_W // 2
+        f.text(tx, y + 36, title, 18, True)
+        f.text(tx, y + 58, sub, 14)
         net(f, model.run(inverse(seq)), x, y + 80, hot=hot)
     f.save(name)
 
 
 def fig_case2(cols, name):
-    """Case 2 move by move, from the state it fixes to solved."""
+    """Case 2 move by move, from the state it fixes to solved.
+    cols 3: the wide layout. cols 1 (phones): one net per row, the picture just wider than a net."""
     notes = ["start: F and L off", "M': F centre to the top", "U: turn it", "M: back to the front",
              "E: L centre to the front", "M': it goes to the top", "U': turn it back", "M: back down",
              "E': middle layer home"]
     moves = CASE2.split()
-    f = Fig(300 * cols, 240 * rows(9, cols) + 40, "Case 2 move by move: (M' U M E)(M' U' M E'). Each centre is lifted to the top, "
+    if cols == 3:
+        w, h = 900, 760
+    else:
+        w, h = NET_W + 40, 200 * rows(9, cols) + 5
+    f = Fig(w, h, "Case 2 move by move: (M' U M E)(M' U' M E'). Each centre is lifted to the top, "
                       "turned there, and brought back")
     st = model.run(inverse(CASE2))
     for i in range(9):
         if i:
             st = model.move(st, moves[i - 1])
-        dx, row = slot(i, 9, cols)
-        x, y = 10 + dx, 60 + 240 * row
-        f.text(x + 140, y - 18, notes[i], 15, True)
+        if cols == 3:
+            dx, row = slot(i, 9, cols)
+            x, y, tx = 10 + dx, 60 + 240 * row, 10 + dx + 140
+        else:
+            x, y = 0, 45 + 200 * i
+            tx = 20 + NET_W // 2
+        f.text(tx, y - 18, notes[i], 15, True)
         moved = moves[i - 1] if i else ""
         hot = {"U": ("U",), "U'": ("U",), "E": ("F", "L", "R"), "E'": ("F", "L", "R"),
                "M": ("U", "F"), "M'": ("U", "F")}.get(moved, ())
@@ -299,6 +318,6 @@ if __name__ == "__main__":
     fig_last()
     fig_cases(2, "cases.svg")
     fig_cases(3, "cases-wide.svg")
-    fig_case2(2, "case2.svg")
+    fig_case2(1, "case2.svg")
     fig_case2(3, "case2-wide.svg")
     fig_icon()
