@@ -33,8 +33,8 @@ From the QY Toys leaflet "Void Cube Pyraminx Tutorial" (in the box; photos of it
 - Turns: one face, a third of a turn (120°), clockwise seen from outside that face; `R` = back right face, `L` = back left face, as in the leaflet's notation pictures. The leaflet's three algorithms do exactly what it says under this model, which supports it.
 - Colours (leaflet): F green, R blue, L red, D yellow. Boaz's photos agree (blue face in front: yellow on its right, red on top, green at the lower left).
 
-## Open items
+## Settled
 
-- The credit names the leaflet but has no link: there's no web copy. Ask Boaz if he has a product page or video to link.
+- Credit: the leaflet in the box is the only source of the method (Boaz, 2026-12-16). It is printed only, so the credit has no link.
 - Shop name: settled by the box (MFG2079 = Tori Void Pyraminx). An Amazon "QiYi Tori Pyraminx" listing had no picture, so it isn't linked.
 - Checked on the real puzzle by Boaz (2026-12-16): a turn is a third of a turn, and `R` clockwise moves the front's right strip up, as the model has it.
