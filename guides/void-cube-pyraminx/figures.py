@@ -86,6 +86,7 @@ K, SPH = 5.0, 0.5  # roundness: K = softness of the faces' maximum (big = sharp)
 NORMALS = [model.normal(f) for f in "FRLD"]
 LIGHT = (-0.37, 0.74, 0.56)
 EDGE_ON = 0.0
+RUN_MIN = 0.15     # outline lines only where the surface clearly faces you (no stray lines at the rim)
 
 
 def g(x):
@@ -173,6 +174,7 @@ def face_parts(f):
 class Tet:
     def __init__(self, fig, ox, oy, s, rot=TOP):
         self.f, self.ox, self.oy, self.s, self.rot = fig, ox, oy, s, rot
+        self.hole_min = 0.45           # show a hole only where its face looks at you this much
 
     def pt(self, v):
         """Screen point of the body's surface above flat point v."""
@@ -200,7 +202,7 @@ class Tet:
             pts.append(pts[0])
         out, cur = [], []
         for p in pts:
-            if self.facing(p) > EDGE_ON:
+            if self.facing(p) > RUN_MIN:
                 cur.append(p)
             else:
                 if len(cur) > 1:
@@ -233,6 +235,7 @@ class Tet:
         hot: edge slots to outline thick; track: edge slots to outline in orange.
         shade: a face whose turning part is darkened (for the notation picture)."""
         layer = set(e for e in model.EDGES if shade and shade in e)
+        items, holes = [], []
         for f in "FRLD":
             c, centre, hole, strips = face_parts(f)
             for e, poly in list(strips.items()) + [(None, centre)]:
@@ -243,11 +246,17 @@ class Tet:
                     piece = model.piece_at(st, e)[0]
                     col = COL[st[(e, f)]] if (colour is None or piece in colour) else GREY
                 lit = 0.22 * model.dot(surf_normal(cen), LIGHT) - 0.03
-                self.sticker(poly, tint(col, lit), e in layer if e else f == shade)
-            if self.facing(c) > 0.45:                   # the hole: a dark dent
-                self.f.p.append(f'<path d="{self.d(hole)}" fill="#2a2a2c" stroke="#111" stroke-width="1.2"/>')
-                inner = [lerp(c, p, 0.6) for p in hole]
-                self.f.p.append(f'<path d="{self.d(inner)}" fill="#0b0b0c"/>')
+                items.append((self.rot(puff(cen))[2], poly, tint(col, lit), e in layer if e else f == shade))
+            if self.facing(c) > self.hole_min:
+                holes.append(f)
+        # far pieces first: a piece seen edge-on at the rim never covers a nearer one
+        for _, poly, fill, shaded in sorted(items, key=lambda t: t[0]):
+            self.sticker(poly, fill, shaded)
+        for f in holes:                                  # the holes: dark dents
+            c, _, hole, _ = face_parts(f)
+            self.f.p.append(f'<path d="{self.d(hole)}" fill="#2a2a2c" stroke="#111" stroke-width="1.2"/>')
+            inner = [lerp(c, p, 0.6) for p in hole]
+            self.f.p.append(f'<path d="{self.d(inner)}" fill="#0b0b0c"/>')
         # the body's outline: it is convex, so the outline is the convex hull of the surface
         self.f.p.append(f'<path d="{self.outline()}" fill="none" class="ln" stroke-width="2.4" stroke-linejoin="round"/>')
         # outlines on top, so neighbours don't cover them
@@ -434,15 +443,33 @@ def fig_step3():
          "L' R L R'", seq2="F R' F' R")
 
 
-def fig_icon():
-    f = Fig(64, 64, "Void Cube Pyraminx")
-    o = Tet(f, 32, 33, 52, view(20, -30))
+def fig_icon(pitch=-19.5, yaw=60, name="icon.svg", size=64, margin=4, holes=0.3):
+    """The menu icon: the puzzle seen straight at its front left tip, so green, red and yellow show
+    equally, each with its hole. Fitted to the box."""
+    rot = view(pitch, yaw)
+    probe = Tet(Fig(1, 1, ""), 0, 0, 1, rot)
+    xs, ys = [], []
+    for f in "FRLD":
+        c, centre, _, strips = face_parts(f)
+        for poly in list(strips.values()) + [centre]:
+            for p in dense(poly, 10):
+                x, y = probe.pt(p)
+                xs.append(x); ys.append(y)
+    s = (size - 2 * margin) / max(max(xs) - min(xs), max(ys) - min(ys))
+    ox = size / 2 - s * (max(xs) + min(xs)) / 2
+    oy = size / 2 - s * (max(ys) + min(ys)) / 2
+    f = Fig(size, size, "Void Cube Pyraminx")
+    o = Tet(f, ox, oy, s, rot)
+    o.hole_min = holes
     o.draw(model.SOLVED)
-    svg = "\n".join(f.p).replace('stroke-width="1.3"', 'stroke-width="0.6"').replace('stroke-width="1.2"', 'stroke-width="0.6"').replace('stroke-width="2.4"', 'stroke-width="1.2"').replace('class="ln"', 'stroke="#1f1f1c"')
-    with open(os.path.join(OUT, "icon.svg"), "w") as fh:
-        fh.write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" '
+    svg = "\n".join(f.p)
+    for a_, b_ in (('stroke-width="1.3"', 'stroke-width="0.7"'), ('stroke-width="1.2"', 'stroke-width="0.6"'),
+                   ('stroke-width="2.4"', 'stroke-width="1.6"'), ('class="ln"', 'stroke="#1f1f1c"')):
+        svg = svg.replace(a_, b_)
+    with open(os.path.join(OUT, name), "w") as fh:
+        fh.write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {size} {size}" role="img" '
                  'aria-label="Void Cube Pyraminx">\n' + svg + "\n</svg>\n")
-    print("wrote img/icon.svg")
+    print("wrote img/" + name)
 
 
 if __name__ == "__main__":
