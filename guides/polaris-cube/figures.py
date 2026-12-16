@@ -3,7 +3,7 @@
 Run:  python3 figures.py
 Each SVG carries its own light/dark colours, so it works as a plain <img>.
 
-The face drawing is a sketch from Boaz's photo of one solved face (img/photo.jpg):
+The face drawing is a sketch from Boaz's photo of one solved face (tools/polaris-cube/photos/face-solved-yellow.jpg):
 a 4-pointed star, 4 corner pieces and 8 triangles. The cut angles are
 approximate.
 

@@ -7,7 +7,7 @@
 The state is a model.py state (turning position). `cube=True` draws the same
 pieces with the corners twisted back half a click (the cube shape).
 
-Shapes: measured from Boaz's photo of one solved face (img/photo.jpg), with
+Shapes: measured from Boaz's photo of one solved face (tools/polaris-cube/photos/face-solved-yellow.jpg), with
 the cube's half edge = 1:
   - a star's tips are at the middles of the face's edges, its inner corners
     are on the diagonals at V_IN from the centre;
