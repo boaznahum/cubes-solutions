@@ -90,20 +90,21 @@ class Octa:
         x, y, _ = self.rot(v)
         return self.cx + self.s * x, self.cy - self.s * y
 
-    def poly(self, pts, cls, fill=None):
+    def poly(self, pts, cls, fill=None, width=2):
         d = "M" + " L".join("%.1f,%.1f" % self.pt(p) for p in pts) + " Z"
         f = f' fill="{fill}"' if fill else ""
-        self.f.add(f'<path d="{d}" class="{cls}"{f} stroke-width="2" stroke-linejoin="round"/>')
+        self.f.add(f'<path d="{d}" class="{cls}"{f} stroke-width="{width}" stroke-linejoin="round"/>')
 
-    def body(self, colours=None):
-        """Draw the visible faces. colours: {face: (face colour, tip sticker colour)}."""
+    def body(self, colours=None, thick_tip=False):
+        """Draw the visible faces. colours: {face: (face colour, tip sticker colour)}.
+        thick_tip: a thick outline on the tip's stickers (the piece the sequence moves)."""
         colours = colours or {}
         for fc in self.vis:
             pts = [TIP[k] for k in fc]
             if fc in colours:
                 face, tip = colours[fc]
                 self.poly(pts, "ln", face)
-                self.poly(clip(pts, TIP["U"], TIPCUT), "ln", tip)
+                self.poly(clip(pts, TIP["U"], TIPCUT), "ln", tip, 5 if thick_tip else 2)
             else:
                 self.poly(pts, "face ln")
 
@@ -177,9 +178,9 @@ def fig_turns(cols, name):
 
 def fig_fix():
     f = Fig(720, 330, "Before: the top tip's stickers don't match the faces. After the fix they do.")
-    for k, (cols, name) in enumerate(((WRONG, "now"), (RIGHT, "after the fix"))):
+    for k, (cols, name) in enumerate(((WRONG, "before"), (RIGHT, "after the fix"))):
         o = Octa(f, 180 + 360 * k, 185, 115)
-        o.body(cols)
+        o.body(cols, thick_tip=True)
         f.text(180 + 360 * k, 36, name, size=20, bold=True)
     f.add('<path d="M330,190 L382,190" class="arrow" stroke-width="5" marker-end="url(#ah)"/>')
     f.save("fix.svg")

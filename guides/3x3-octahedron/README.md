@@ -11,7 +11,6 @@ A 3x3 cube mechanism inside an octahedron, also called Trajber's Octahedron.
 | `index.html` | The page: the pieces, how to hold it, notation, the 180° tip fix, why it works |
 | `model.py` | The puzzle model; checks every sequence on the page |
 | `figures.py` | Draws `img/hold.svg`, `img/turns.svg`, `img/fix.svg` and `img/icon.svg`. The three turns come twice: `img/turns.svg` 2 wide for phones and `img/turns-wide.svg` 3 wide for screens 700px and up, and in print; the page's `<picture>` picks the wide one |
-| `img/photo-tip.jpg` | Boaz's puzzle, looking at one tip |
 
 ## Pieces
 
@@ -49,6 +48,8 @@ Around the tip in the photos, clockwise seen from outside: pink, blue, orange, y
 - Tip fix: the standard supercube 180° centre turn. [Speedsolving wiki: Supercube](https://www.speedsolving.com/wiki/index.php/Supercube) gives `(L R U2 L' R' U)2`, the same sequence from a different start. [Dan Hoey on Cube-Lovers, 1981](https://www.math.rwth-aachen.de/~Martin.Schoenert/Cube-Lovers/Dan_Hoey__Re__Supergroup.html) gives `(U LR UU L'R')^2`, from Singmaster's book.
 
 ## Open items
+
+- A photo on a plain background. The old photo (on a white desk) lost its sticker colours when the background was removed with rembg, so it was taken off the page (2026-12-16 rule).
 
 - A full solving method.
 - Colours of the four lower faces; check the assumptions on the real puzzle.

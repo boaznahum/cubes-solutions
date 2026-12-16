@@ -70,6 +70,9 @@ def rows(n, cols):
     return -(-n // cols)
 
 
+ORANGE = "#f08236"   # the pieces the reader tracks
+
+
 def fig_fix_side(cols, name):
     """R face seen from the right: park the UR edge, turn only the R centre, bring it back."""
     f = Fig(300 * cols, 280 * rows(6, cols), "Six R faces: R2 D R D' R2 takes the UR edge off the R face, turns only the R centre, "
@@ -81,6 +84,8 @@ def fig_fix_side(cols, name):
              ("away", 0, 180, "4. R", "turns only the centre; edge is safe"),
              ("bottom", 180, 180, "5. D'", "edge comes back to DR"),
              ("top", 0, 0, "6. R2", "edge home, both arrows up")]
+    # which tracked stickers moved in each step: (edge, centre)
+    moved = [(False, False), (True, True), (False, False), (False, True), (True, False), (True, True)]
     for i, (edge, earr, carr, title, sub) in enumerate(steps):
         dx, row = slot(i, 6, cols)
         x, y = 70 + dx, 80 + 280 * row
@@ -88,8 +93,10 @@ def fig_fix_side(cols, name):
             for k in range(3):
                 blue = (r, k) == (1, 1) or (edge == "top" and (r, k) == (0, 1)) or \
                        (edge == "bottom" and (r, k) == (2, 1))
-                fill = f'fill="{COL["B"]}" class="ln"' if blue else 'class="grey ln"'
-                f.p.append(f'<rect x="{x+k*C}" y="{y+r*C}" width="{C-4}" height="{C-4}" rx="6" {fill} stroke-width="2"/>')
+                fill = f'fill="{ORANGE}" class="ln"' if blue else 'class="grey ln"'
+                thick = blue and moved[i][0 if (r, k) != (1, 1) else 1]
+                f.p.append(f'<rect x="{x+k*C}" y="{y+r*C}" width="{C-4}" height="{C-4}" rx="6" {fill} '
+                           f'stroke-width="{5 if thick else 2}"/>')
         f.mark(x + C + 25, y + C + 25, carr, 22)
         if edge == "top":
             f.mark(x + C + 25, y + 25, earr, 14)
@@ -157,6 +164,9 @@ COL["Y"] = "#e3ec1c"
 NORMAL = {"U": (0, 1, 0), "F": (0, 0, 1), "L": (-1, 0, 0), "R": (1, 0, 0)}
 
 
+ORANGE = "#f08236"
+
+
 def transpose(o):
     return [[o[c][r] for c in range(3)] for r in range(3)]
 
@@ -168,9 +178,11 @@ def thin(f, cx, cy, deg, s=7):
                f'L{-s*.45:.1f},{-s*.35:.1f} Z" fill="#4a4944"/></g>')
 
 
-def net(f, st, x, y, c=22, hot=()):
+def net(f, st, x, y, c=22, moved=(), track=()):
     """U above F, L left, R right. Centres are coloured with a bold arrow; every other
-    sticker is grey with a thin arrow, so a centre that disagrees stands out."""
+    sticker is grey with a thin arrow, so a centre that disagrees stands out.
+    moved: positions whose piece just moved (thick outline). track: home positions of the
+    pieces the reader follows (orange outline)."""
     pos = {"U": (1, 0), "L": (0, 1), "F": (1, 1), "R": (2, 1)}
     for face, (gx, gy) in pos.items():
         fx, fy = x + gx * (3 * c + 6), y + gy * (3 * c + 6)
@@ -190,13 +202,16 @@ def net(f, st, x, y, c=22, hot=()):
                 else:
                     fill = 'class="grey ln"'
                 f.p.append(f'<rect x="{fx+k*c}" y="{fy+r*c}" width="{c-2}" height="{c-2}" rx="3" {fill} stroke-width="1.5"/>')
+                if home in track:
+                    f.p.append(f'<rect x="{fx+k*c-1.5}" y="{fy+r*c-1.5}" width="{c+1}" height="{c+1}" rx="4" '
+                               f'fill="none" stroke="{ORANGE}" stroke-width="3.5"/>')
+                elif p in moved:
+                    f.p.append(f'<rect x="{fx+k*c-0.5}" y="{fy+r*c-0.5}" width="{c-1}" height="{c-1}" rx="3" '
+                               'fill="none" class="ln" stroke-width="3"/>')
                 if (r, k) == (1, 1):
                     f.mark(cx, cy, deg, 8)
                 else:
                     thin(f, cx, cy, deg)
-        if face in hot:
-            f.p.append(f'<rect x="{fx-4}" y="{fy-4}" width="{3*c+6}" height="{3*c+6}" rx="6" fill="none" '
-                       'class="arrow" stroke-width="3"/>')
         f.p.append(f'<text x="{fx+1.5*c}" y="{fy+3*c+14}" font-size="11" class="ink" text-anchor="middle">{face}</text>')
 
 
@@ -218,9 +233,9 @@ def fig_cases(cols, name):
     pitch = 300 if cols == 3 else 240
     f = Fig(pitch * cols, 250 * rows(3, cols), "The three cases, as you see them: one centre 180 degrees off; two centres 90 degrees off "
                       "in opposite directions; two centres 90 degrees off in the same direction")
-    cases = [("Case 1", "one centre 180° off", model.FIX, ("U",)),
-             ("Case 2", "two centres 90°, opposite ways", CASE2, ("F", "L")),
-             ("Case 3", "two centres 90°, same way", CASE3, ("F", "L"))]
+    cases = [("Case 1", "one centre 180° off", model.FIX, [HOME["U"]]),
+             ("Case 2", "two centres 90°, opposite ways", CASE2, [HOME["F"], HOME["L"]]),
+             ("Case 3", "two centres 90°, same way", CASE3, [HOME["F"], HOME["L"]])]
     for i, (title, sub, seq, hot) in enumerate(cases):
         dx, row = slot(i, 3, cols, pitch)
         if cols == 3:
@@ -230,7 +245,7 @@ def fig_cases(cols, name):
             tx = x + NET_W // 2
         f.text(tx, y + 36, title, 18, True)
         f.text(tx, y + 58, sub, 14)
-        net(f, model.run(inverse(seq)), x, y + 80, hot=hot)
+        net(f, model.run(inverse(seq)), x, y + 80, track=hot)
     f.save(name)
 
 
@@ -248,9 +263,12 @@ def fig_case2(cols, name):
     f = Fig(w, h, "Case 2 move by move: (M' U M E)(M' U' M E'). Each centre is lifted to the top, "
                       "turned there, and brought back")
     st = model.run(inverse(CASE2))
+    moved = set()
     for i in range(9):
         if i:
+            prev = st
             st = model.move(st, moves[i - 1])
+            moved = {p for p in st if st[p] != prev[p]}
         if cols == 3:
             dx, row = slot(i, 9, cols)
             x, y, tx = 10 + dx, 60 + 240 * row, 10 + dx + 140
@@ -258,10 +276,7 @@ def fig_case2(cols, name):
             x, y = 0, 45 + 200 * i
             tx = 20 + NET_W // 2
         f.text(tx, y - 18, notes[i], 15, True)
-        moved = moves[i - 1] if i else ""
-        hot = {"U": ("U",), "U'": ("U",), "E": ("F", "L", "R"), "E'": ("F", "L", "R"),
-               "M": ("U", "F"), "M'": ("U", "F")}.get(moved, ())
-        net(f, st, x + 20, y, hot=hot)
+        net(f, st, x + 20, y, moved=moved, track=(HOME["F"], HOME["L"]))
     f.save(name)
 
 

@@ -55,6 +55,7 @@
 
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <h2 id="first">Step 1: the top centre</h2>
+  <p><strong>Goal:</strong> the top centre and the four top edges are in, and every arrow on top points the same way. No top corners yet.</p>
   <p>Build the top centre and the four top edges first, all pointing the right way. Leave the top corners for later.</p>
   <figure>
     <img src="img/top.svg" alt="Two top faces seen from above. Left: the centre and four edges all point up, the corners are grey. Right: the edges point up but the centre points right">
@@ -63,10 +64,11 @@
 
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <h2 id="sides">Step 2: the side centres</h2>
+  <p><strong>Goal:</strong> all four side centres point the right way, with the top centre and top edges still in place.</p>
   <p>Each top edge is now tied to the top centre. Each side centre is the free one. Say the R centre is wrong. Turning R would carry the UR edge off the top. So park the edge: take it off the R face, turn R, and bring it back the same way.</p>
   <figure>
     <picture><source media="(min-width: 700px), print" srcset="img/fix-side-wide.svg"><img src="img/fix-side.svg" alt="Six R faces. 1: the UR edge points up, the centre points left. 2 after R2: the edge is at the bottom. 3 after D: the edge is off the R face. 4 after R: only the centre turned. 5 after D': the edge is back at the bottom. 6 after R2: the edge is home and both arrows point up"></picture>
-    <figcaption>The R face, seen from the right. <code>R2 D</code> parks the UR edge. <code>R</code> turns only the centre. <code>D' R2</code> brings the edge home.</figcaption>
+    <figcaption>The R face, seen from the right. <code>R2 D</code> parks the UR edge. <code>R</code> turns only the centre. <code>D' R2</code> brings the edge home. The edge and centre being tracked are orange, and a thick outline marks what each move just moved.</figcaption>
   </figure>
   <table>
     <tr><th>R centre needs</th><th>Sequence</th></tr>
@@ -78,10 +80,12 @@
 
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <h2 id="rest">Step 3: solve the rest</h2>
+  <p><strong>Goal:</strong> every piece solved, and five centres right. The last centre is right or 180° off.</p>
   <p>Solve the rest as usual. A sequence keeps a side centre if it turns that face as far back as forward. Most beginner sequences do. Check any algorithm you're not sure of by adding up the quarter turns of each side face.</p>
 
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <h2 id="last">Step 4: the last centre</h2>
+  <p><strong>Goal:</strong> the last centre points the right way, so the whole puzzle is solved.</p>
   <p>Now five centres are right, so the last one is right or 180° off. If it's 180° off, hold it on top and do:</p>
   <pre>(U R L U2 R' L') ×2</pre>
   <figure>
@@ -95,7 +99,7 @@
   <p>If you didn't orient the centres while solving, more than one can be off. With every other piece solved and at least four centres right, there are only three cases:</p>
   <figure>
     <picture><source media="(min-width: 700px), print" srcset="img/cases-wide.svg"><img src="img/cases.svg" alt="Three nets of the U, L, F and R faces. Case 1: the U centre points down, 180 degrees off. Case 2: the L centre turned 90 degrees one way and the F centre 90 degrees the other way. Case 3: the L and F centres both turned 90 degrees the same way"></picture>
-    <figcaption>The three cases. A ring marks each centre that is off. The faces are laid out flat: U on top, then L, F, R.</figcaption>
+    <figcaption>The three cases. An orange outline marks each centre that is off. The faces are laid out flat: U on top, then L, F, R.</figcaption>
   </figure>
   <table>
     <tr><th>Case</th><th>What you see</th><th>Fix</th></tr>
@@ -106,6 +110,7 @@
   <p>There is no case with one centre 90° off on its own. That's the rule at the top of the page.</p>
 
   <h3>Case 1: other sequences</h3>
+  <p><strong>Goal:</strong> the one centre that is 180° off is turned round; nothing else changes.</p>
   <p>Any of these turns the top centre 180° and nothing else. Use the one you remember best.</p>
   <ul>
     <li><code>(U R L U2 R' L') ×2</code>, as in Step 4.</li>
@@ -114,13 +119,14 @@
   </ul>
 
   <h3>Case 2: two centres 90°, opposite ways</h3>
+  <p><strong>Goal:</strong> both centres point the right way; nothing else changes.</p>
   <p>Turn the cube so the two centres are F and L. Then:</p>
   <pre>(M' U M E) (M' U' M E')</pre>
   <p>This turns F 90° clockwise and L 90° anticlockwise. <code>M</code> and <code>E</code> are the middle slices; see <a href="#notation">Notation</a>.</p>
   <p>Don't learn it, understand it. A centre can be turned without touching anything else if you first lift it to the top:</p>
   <figure>
     <picture><source media="(min-width: 700px), print" srcset="img/case2-wide.svg"><img src="img/case2.svg" alt="Nine nets of the U, L, F and R faces, one per move of (M' U M E)(M' U' M E'). The front centre goes up to the top, turns there, and comes back. Then E brings the left centre to the front, and it goes up, turns the other way, and comes back. E' puts the middle layer home and every centre points up"></picture>
-    <figcaption>Each centre goes up with <code>M'</code>, turns on top with <code>U</code> or <code>U'</code>, and comes back down with <code>M</code>. Between the halves, <code>E</code> brings the L centre to the front. At the end <code>E'</code> puts the middle layer home. Rings mark the layers each move turns. Grey pieces move too, but come back.</figcaption>
+    <figcaption>Each centre goes up with <code>M'</code>, turns on top with <code>U</code> or <code>U'</code>, and comes back down with <code>M</code>. Between the halves, <code>E</code> brings the L centre to the front. At the end <code>E'</code> puts the middle layer home. A thick outline marks the stickers each move just moved. Orange outlines follow the two centres being fixed. Grey pieces move too, but come back.</figcaption>
   </figure>
   <ol>
     <li><code>M'</code> lifts the F centre to the top.</li>
@@ -135,6 +141,7 @@
   <p>The same idea, written another way: <code>V' H' V U V' H V U'</code> turns L 90° clockwise and U 90° anticlockwise. Here <code>V</code> is the slice between L and R, turned like R (as you look through the right face). <code>H</code> is the slice between U and D, turned like U (as you look through the top). So <code>V</code> = <code>M'</code> and <code>H</code> = <code>E'</code>.</p>
 
   <h3>Case 3: two centres 90°, the same way</h3>
+  <p><strong>Goal:</strong> both centres point the right way; nothing else changes.</p>
   <p>Do Case 2 first. It fixes one of the two centres, and turns the other one 90° more, so it ends 180° off. Then fix that one with Case 1, holding it on top.</p>
   <p>Example: F and L both 90° anticlockwise. Case 2 fixes F and leaves L 180° off. Hold L on top and do <code>(U R L U2 R' L') ×2</code>.</p>
   <p class="note">If the two centres are opposite each other (say F and B), Case 2 doesn't fit directly. That case isn't on this page yet.</p>
