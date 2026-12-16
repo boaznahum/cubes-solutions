@@ -152,6 +152,23 @@ def tint(hexcol, f):
     return "#%02x%02x%02x" % tuple(c)
 
 
+def poly_centre(poly):
+    return tuple(sum(p[i] for p in poly) / len(poly) for i in range(3))
+
+
+def sticker_fill(st, e, f, colour=None):
+    """The drawn colour of the sticker of edge e on face f (e None: f's centre), lightly shaded.
+    colour: piece names to draw in colour (others grey); None = all."""
+    if e is None:
+        col, poly = COL[f], face_parts(f)[1]
+    else:
+        piece = model.piece_at(st, e)[0]
+        col = COL[st[(e, f)]] if (colour is None or piece in colour) else GREY
+        poly = face_parts(f)[3][e]
+    lit = 0.22 * model.dot(surf_normal(poly_centre(poly)), LIGHT) - 0.03
+    return tint(col, lit)
+
+
 def face_parts(f):
     """3D polygons of face f (on the flat tetrahedron): the centre, the hole, and each
     edge's strip {edge name: polygon}."""
@@ -212,46 +229,43 @@ class Tet:
             out.append(cur)
         return out
 
-    def sticker(self, poly, fill, shaded):
+    def sticker(self, poly, fill, shaded, attr=""):
         ts = tris(poly)
         ok = [self.tri_facing(t) for t in ts]
         if not any(ok):
             return
         if all(ok):
             d = self.d(dense(poly))
-            self.f.p.append(f'<path d="{d}" fill="{fill}" class="ln" stroke-width="1.3" stroke-linejoin="round"/>')
+            self.f.p.append(f'<path{attr} d="{d}" fill="{fill}" class="ln" stroke-width="1.3" stroke-linejoin="round"/>')
             if shaded:
                 self.f.p.append(f'<path d="{d}" class="shade"/>')
             return
         d = "".join(self.d(t) for t, k in zip(ts, ok) if k)
-        self.f.p.append(f'<path d="{d}" fill="{fill}" stroke="{fill}" stroke-width="0.5" stroke-linejoin="round"/>')
+        self.f.p.append(f'<path{attr.replace("data-k", "data-ks")} d="{d}" fill="{fill}" stroke="{fill}" '
+                        'stroke-width="0.5" stroke-linejoin="round"/>')
         if shaded:
             self.f.p.append(f'<path d="{d}" class="shade"/>')
         for r in self.runs(poly):
             self.f.p.append(f'<path d="{self.d(r, False)}" fill="none" class="ln" stroke-width="1.3"/>')
 
-    def draw(self, st, colour=None, hot=(), track=(), shade=None):
+    def draw(self, st, colour=None, hot=(), track=(), shade=None, tag=False):
         """colour: piece names to draw in colour (others grey); None = all.
         hot: edge slots to outline thick; track: edge slots to outline in orange.
-        shade: a face whose turning part is darkened (for the notation picture)."""
+        shade: a face whose turning part is darkened (for the notation picture).
+        tag: give each edge sticker a data-k="<edge><face>" attribute (the animation player recolours them)."""
         layer = set(e for e in model.EDGES if shade and shade in e)
         items, holes = [], []
         for f in "FRLD":
             c, centre, hole, strips = face_parts(f)
             for e, poly in list(strips.items()) + [(None, centre)]:
-                cen = tuple(sum(p[i] for p in poly) / len(poly) for i in range(3))
-                if e is None:
-                    col = COL[f]
-                else:
-                    piece = model.piece_at(st, e)[0]
-                    col = COL[st[(e, f)]] if (colour is None or piece in colour) else GREY
-                lit = 0.22 * model.dot(surf_normal(cen), LIGHT) - 0.03
-                items.append((self.rot(puff(cen))[2], poly, tint(col, lit), e in layer if e else f == shade))
+                attr = f' data-k="{e}{f}"' if (tag and e) else ""
+                items.append((self.rot(puff(poly_centre(poly)))[2], poly, sticker_fill(st, e, f, colour),
+                              e in layer if e else f == shade, attr))
             if self.facing(c) > self.hole_min:
                 holes.append(f)
         # far pieces first: a piece seen edge-on at the rim never covers a nearer one
-        for _, poly, fill, shaded in sorted(items, key=lambda t: t[0]):
-            self.sticker(poly, fill, shaded)
+        for _, poly, fill, shaded, attr in sorted(items, key=lambda t: t[0]):
+            self.sticker(poly, fill, shaded, attr)
         for f in holes:                                  # the holes: dark dents
             c, _, hole, _ = face_parts(f)
             self.f.p.append(f'<path d="{self.d(hole)}" fill="#2a2a2c" stroke="#111" stroke-width="1.2"/>')
@@ -262,12 +276,15 @@ class Tet:
         # outlines on top, so neighbours don't cover them
         for e, cls, w in [(e, "hot", 4) for e in hot] + [(e, "ln", 9) for e in track] + \
                          [(e, "track", 5) for e in track]:
-            for f in "FRLD":
-                strips = face_parts(f)[3]
-                if e in strips:
-                    for r in self.runs(strips[e]):
-                        self.f.p.append(f'<path d="{self.d(r, False)}" class="{cls}" fill="none" '
-                                        f'stroke-width="{w}" stroke-linejoin="round" stroke-linecap="round"/>')
+            self.edge_outline(e, cls, w)
+
+    def edge_outline(self, e, cls, w):
+        for f in "FRLD":
+            strips = face_parts(f)[3]
+            if e in strips:
+                for r in self.runs(strips[e]):
+                    self.f.p.append(f'<path d="{self.d(r, False)}" class="{cls}" fill="none" '
+                                    f'stroke-width="{w}" stroke-linejoin="round" stroke-linecap="round"/>')
 
     def outline(self):
         pts = []
@@ -290,12 +307,14 @@ class Tet:
         h = lo[:-1] + hi[:-1]
         return "M" + " L".join("%.1f,%.1f" % p for p in h) + " Z"
 
-    def turn_arrow(self, f):
-        """A curved arrow round face f's centre: the clockwise turn. We see the face from
-        outside, so clockwise on the page is clockwise seen from outside."""
+    def turn_arrow(self, f, ccw=False):
+        """A curved arrow round face f's centre: the clockwise turn (ccw: the other way). We see the
+        face from outside, so clockwise on the page is clockwise seen from outside."""
         cx, cy = self.pt(face_parts(f)[0])
         r = 0.17 * self.s
         ts = [math.radians(150 + 260 * i / 40) for i in range(41)]     # screen y is down: + = clockwise
+        if ccw:
+            ts.reverse()
         pts = [(cx + r * math.cos(t), cy + r * math.sin(t)) for t in ts]
         (x0, y0), (x1, y1) = pts[-3], pts[-1]
         ang = math.atan2(y1 - y0, x1 - x0)
@@ -307,6 +326,33 @@ class Tet:
         self.f.p.append(f'<path d="M{hx:.1f},{hy:.1f} L{hx + 18*math.cos(l):.1f},{hy + 18*math.sin(l):.1f} '
                         f'L{hx + 18*math.cos(rr):.1f},{hy + 18*math.sin(rr):.1f} Z" class="head" '
                         'stroke="#fbfaf7" stroke-width="1.5"/>')
+
+
+def face_arrow(tet, f, ccw=False, r=0.3):
+    """A curved arrow lying on face f, round its centre: the turn of f, clockwise as seen from
+    outside the face (ccw: the other way). Drawn on the rounded surface, so it is foreshortened
+    like the face. Nothing is drawn if the face looks away."""
+    c = face_parts(f)[0]
+    if tet.facing(c) <= 0.05:
+        return
+    vs = model.FACES[f]
+    n = model.normal(f)
+    e1 = tuple(x - y for x, y in zip(V[vs[0]], c))
+    k = math.sqrt(model.dot(e1, e1)); e1 = mulk(1 / k, e1)
+    e2 = model.cross(n, e1)                  # e1 -> e2 is anticlockwise seen from outside
+    sgn = 1 if ccw else -1
+    ts = [math.radians(100 + sgn * 260 * i / 40) for i in range(41)]
+    pts = [tet.pt(add(c, add(mulk(r * math.cos(t), e1), mulk(r * math.sin(t), e2)))) for t in ts]
+    (x0, y0), (x1, y1) = pts[-3], pts[-1]
+    ang = math.atan2(y1 - y0, x1 - x0)
+    dd = "M" + " L".join("%.1f,%.1f" % p for p in pts[:-2])
+    tet.f.p.append(f'<path d="{dd}" stroke="#fbfaf7" fill="none" stroke-width="10" stroke-linecap="round"/>')
+    tet.f.p.append(f'<path d="{dd}" class="arrow" stroke-width="5" stroke-linecap="round"/>')
+    hx, hy = x1 + 6 * math.cos(ang), y1 + 6 * math.sin(ang)
+    l, rr = ang + 2.5, ang - 2.5
+    tet.f.p.append(f'<path d="M{hx:.1f},{hy:.1f} L{hx + 18*math.cos(l):.1f},{hy + 18*math.sin(l):.1f} '
+                   f'L{hx + 18*math.cos(rr):.1f},{hy + 18*math.sin(rr):.1f} Z" class="head" '
+                   'stroke="#fbfaf7" stroke-width="1.5"/>')
 
 
 def extent(rot):
@@ -545,6 +591,109 @@ def fig_icon(pitch=-19.5, yaw=60, name="icon.svg", size=64, margin=4, holes=0.3)
     print("wrote img/" + name)
 
 
+# ---------------------------------------------------------------- cheat sheet (cheat-sheet.html)
+
+def mini(name, label, before, after, s=120, w=440):
+    """A small before -> after pair for the cheat sheet: no words, the card says them.
+    before, after: (state, draw keyword arguments), both seen from above the front."""
+    a, b = extent(TOP)
+    h = int((b - a) * s) + 16
+    f = Fig(w, h, label)
+    for x, (st, kw) in ((w * 0.24, before), (w * 0.76, after)):
+        Tet(f, x, 8 - a * s, s, TOP).draw(st, **kw)
+    f.arrow(w * 0.44, h / 2, w * 0.56, h / 2)
+    f.save(name)
+
+
+def fig_cheat():
+    seq = model.STEP1[("FR", "R")]
+    before = model.run(model.inverse(seq))
+    mini("cheat-step1.svg", f"Step 1, green on the right face: before, the green-yellow edge (outlined in orange) is on "
+         f"the front's right side; after {seq} it is in the front's bottom",
+         (before, dict(colour=YELLOW_EDGES, track=("FR",))), (model.run(seq, before), dict(colour=YELLOW_EDGES, track=("FD",))))
+    for i, alg in ((1, model.ALG1), (2, model.ALG2)):
+        before = model.run(model.inverse(alg))
+        dest = "FL" if i == 1 else "RL"
+        mini(f"cheat-alg{i}.svg", f"Algorithm {i}: before, the front right edge (outlined in orange) belongs "
+             f"{'on the front left' if i == 1 else 'at the back'}; after {alg} all top edges are home",
+             (before, dict(track=("FR",))), (model.SOLVED, dict(track=(dest,))))
+    before = model.run(model.inverse(model.ALG3))
+    mini("cheat-alg3.svg", f"Algorithm 3: before, the two front top edges are the wrong way round (outlined); "
+         f"after {model.ALG3} all is solved",
+         (before, dict(hot=("FL", "FR"))), (model.SOLVED, dict(hot=("FL", "FR"))))
+
+
+# ---------------------------------------------------------------- animations (anim.js)
+
+KEYS = [e + f for e, f in model.SLOTS]       # sticker slots, in the order the colour lists use
+
+
+def anim_one(start, seq, rot, label, cap, colour=None, track_piece=None, s=150, w=360):
+    """One animation: a base picture (stickers tagged, outlines and turn arrows hidden) and,
+    for the start and after each move, the sticker colours and which edges to outline.
+    The player only recolours: the model gives every state."""
+    a, b = extent(rot)
+    h = int((b - a) * s) + 24
+    f = Fig(w, h, "")
+    tet = Tet(f, w / 2, 12 - a * s, s, rot)
+    tet.draw(start, colour=colour, tag=True)
+    for e in model.EDGES:
+        f.p.append(f'<g data-hot="{e}" style="display:none">')
+        tet.edge_outline(e, "hot", 4)
+        f.p.append(f'</g><g data-trk="{e}" style="display:none">')
+        tet.edge_outline(e, "ln", 9)
+        tet.edge_outline(e, "track", 5)
+        f.p.append("</g>")
+    moves = seq.split()
+    for mv in sorted(set(moves)):
+        f.p.append(f'<g data-mv="{mv}" style="display:none">')
+        if mv[0] == "D":       # the bottom, seen at a slant: the arrow lies on it, so it shows which way
+            face_arrow(tet, mv[0], ccw=mv.endswith("'"))
+        else:                  # F, R, L: the same arrows as the notation picture
+            tet.turn_arrow(mv[0], ccw=mv.endswith("'"))
+        f.p.append("</g>")
+
+    def frame(st, prev):
+        trk = [model.where(st, track_piece)[0]] if track_piece else []
+        hot = [e for e in model.changed(prev, st) if e not in trk] if prev else []
+        return {"c": [sticker_fill(st, k[:2], k[2], colour) for k in KEYS], "hot": hot, "trk": trk}
+
+    states = [start]
+    for mv in moves:
+        states.append(model.run(mv, states[-1]))
+    base = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" role="img" '
+            f'aria-label="{label}">{STYLE}' + "\n".join(f.p) + "</svg>")
+    data = {"base": base, "keys": KEYS, "dur": 1100, "start": frame(start, None),
+            "groups": [{"label": seq, "cap": cap, "moves": [[m, False] for m in moves]}],
+            "steps": [dict(frame(states[i + 1], states[i]), t=mv, g=0, a=mv) for i, mv in enumerate(moves)]}
+    return data, states[-1]
+
+
+def animations():
+    """Write anim.js for the page's players: Step 1 with green on the right face, and the three
+    algorithms, each from the problem it fixes to the solved puzzle."""
+    import json
+    out = {}
+    seq = model.STEP1[("FR", "R")]
+    start = model.run(model.inverse(seq))
+    out["s1side"], end = anim_one(
+        start, seq, SIDE, "Animation of " + seq + ", seen from the front right, a little below",
+        "the edge is in the front's bottom, yellow down.", colour=YELLOW_EDGES, track_piece="FD")
+    assert model.where(end, "FD") == ("FD", "F") and all(b in model.solved_edges(end) for b in model.BOTTOM)
+    for name, alg, what in (("alg1", model.ALG1, "the front right edge goes to the front left; all three are home."),
+                            ("alg2", model.ALG2, "the front right edge goes to the back; all three are home."),
+                            ("alg3", model.ALG3, "the two front top edges flip; solved.")):
+        start = model.run(model.inverse(alg))
+        tp = model.piece_at(start, "FR")[0] if name != "alg3" else None
+        out[name], end = anim_one(start, alg, TOP, "Animation of " + alg + ", seen from above the front",
+                                  what, track_piece=tp)
+        assert end == model.SOLVED
+    with open(os.path.join(HERE, "anim.js"), "w") as fh:
+        fh.write("// Generated by figures.py from model.py. Do not edit by hand.\n")
+        fh.write("window.ANIM = " + json.dumps(out, separators=(",", ":")) + ";\n")
+    print("wrote anim.js")
+
+
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     fig_hold()
@@ -558,3 +707,5 @@ if __name__ == "__main__":
     fig_step2()
     fig_step3()
     fig_icon()
+    fig_cheat()
+    animations()

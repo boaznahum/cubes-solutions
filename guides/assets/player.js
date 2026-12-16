@@ -1,8 +1,13 @@
 // Animation player for puzzle pages. Plain script, no libraries.
 // A page puts <div class="player" data-anim="NAME"></div> where it wants a player, then loads its
 // own generated data (window.ANIM, from figures.py) and this file.
-// Now drawn: two six-piece layers seen from the front (Star Square-1). Each step of the data gives
-// the state after one move; the player only animates between states, so the model stays the truth.
+// Two kinds of data:
+// - two six-piece layers seen from the front (Star Square-1): each step gives the state after one
+//   move, and the player animates the pieces between states;
+// - a picture drawn by figures.py (data.base, an SVG): each step gives the colour of every sticker
+//   after the move (data.keys names them) and which pieces to outline. The player shows the move's
+//   turn arrow, then fades the stickers to their new colours (Void Cube Pyraminx).
+// Either way the model gives every state, so it stays the truth.
 (function () {
   "use strict";
   var NS = "http://www.w3.org/2000/svg";
@@ -28,27 +33,7 @@
     this.speed = 1;
     var self = this;
     box.innerHTML = "";
-    var svg = el("svg", { viewBox: "0 0 410 210", role: "img", "aria-label": "Animation of the puzzle, both layers seen from the front" }, box);
-    HEX.forEach(function (h) {
-      var t = el("text", { x: h.x, y: 200, "text-anchor": "middle", "class": "pl-quiet" }, svg);
-      t.textContent = h.label;
-    });
-    this.pieces = [];
-    for (var p = 0; p < 12; p++) {
-      var g = el("g", {}, svg);
-      var path = el("path", { "class": (p < 6 ? "pl-top" : "pl-bot") + (data.marks.indexOf(p) >= 0 ? " pl-mark" : "") }, g);
-      // the piece's side colour, a strip on its outer edge (if the data gives side colours)
-      var strip = data.side ? el("path", { "class": "pl-side" + (data.marks.indexOf(p) >= 0 ? " pl-mark" : ""),
-                                           fill: data.side[p % 6] }, g) : null;
-      var txt = el("text", { "text-anchor": "middle", "class": "pl-num" }, g);
-      txt.textContent = String(p % 6 + 1);
-      this.pieces.push({ g: g, path: path, txt: txt, strip: strip });
-    }
-    this.cuts = null;
-    HEX.forEach(function (h) {
-      var ln = el("line", { x1: h.x, y1: CY - R - 8, x2: h.x, y2: CY + R + 8, "class": "pl-cut" }, svg);
-      if (!self.cuts) self.cuts = ln;
-    });
+    if (data.base) { this.initPaint(box, data); } else { this.initHex(box, data); }
     var bar = document.createElement("div"); bar.className = "pl-bar"; box.appendChild(bar);
     function btn(label, title, fn) {
       var b = document.createElement("button"); b.type = "button"; b.textContent = label;
@@ -86,6 +71,65 @@
     this.jump(0);
   }
 
+  Player.prototype.initHex = function (box, data) {
+    var self = this;
+    var svg = el("svg", { viewBox: "0 0 410 210", "class": "pl-hex", role: "img", "aria-label": "Animation of the puzzle, both layers seen from the front" }, box);
+    HEX.forEach(function (h) {
+      var t = el("text", { x: h.x, y: 200, "text-anchor": "middle", "class": "pl-quiet" }, svg);
+      t.textContent = h.label;
+    });
+    this.pieces = [];
+    for (var p = 0; p < 12; p++) {
+      var g = el("g", {}, svg);
+      var path = el("path", { "class": (p < 6 ? "pl-top" : "pl-bot") + (data.marks.indexOf(p) >= 0 ? " pl-mark" : "") }, g);
+      // the piece's side colour, a strip on its outer edge (if the data gives side colours)
+      var strip = data.side ? el("path", { "class": "pl-side" + (data.marks.indexOf(p) >= 0 ? " pl-mark" : ""),
+                                           fill: data.side[p % 6] }, g) : null;
+      var txt = el("text", { "text-anchor": "middle", "class": "pl-num" }, g);
+      txt.textContent = String(p % 6 + 1);
+      this.pieces.push({ g: g, path: path, txt: txt, strip: strip });
+    }
+    this.cuts = null;
+    HEX.forEach(function (h) {
+      var ln = el("line", { x1: h.x, y1: CY - R - 8, x2: h.x, y2: CY + R + 8, "class": "pl-cut" }, svg);
+      if (!self.cuts) self.cuts = ln;
+    });
+  };
+
+  Player.prototype.initPaint = function (box, data) {
+    var pic = document.createElement("div"); pic.className = "pl-paint"; pic.innerHTML = data.base;
+    box.appendChild(pic);
+    var idx = {};
+    data.keys.forEach(function (k, n) { idx[k] = n; });
+    this.stk = [];                                   // [element, colour index, recolour the stroke too]
+    var self = this;
+    pic.querySelectorAll("[data-k],[data-ks]").forEach(function (e) {
+      var k = e.getAttribute("data-k") || e.getAttribute("data-ks");
+      self.stk.push([e, idx[k], e.hasAttribute("data-ks")]);
+    });
+    function groups(attr) {
+      var m = {};
+      pic.querySelectorAll("[" + attr + "]").forEach(function (e) { m[e.getAttribute(attr)] = e; });
+      return m;
+    }
+    this.hotG = groups("data-hot"); this.trkG = groups("data-trk"); this.mvG = groups("data-mv");
+    this.shown = null;
+  };
+
+  // Paint mode: show state i (its colours and outlines), and the turn arrow of move `arrow` (or none).
+  Player.prototype.paint = function (i, arrow) {
+    var key = i + "|" + arrow;
+    if (this.shown === key) return;
+    this.shown = key;
+    var s = i === 0 ? this.data.start : this.data.steps[i - 1];
+    this.stk.forEach(function (x) {
+      x[0].setAttribute("fill", s.c[x[1]]);
+      if (x[2]) x[0].setAttribute("stroke", s.c[x[1]]);
+    });
+    function show(m, on) { for (var k in m) m[k].style.display = on.indexOf(k) >= 0 ? "" : "none"; }
+    show(this.hotG, s.hot); show(this.trkG, s.trk); show(this.mvG, arrow ? [arrow] : []);
+  };
+
   Player.prototype.state = function (i) { return i === 0 ? this.data.start : this.data.steps[i - 1].s; };
 
   Player.prototype.drawPiece = function (pc, cx, cy, ang, sx, lift) {
@@ -107,6 +151,11 @@
 
   // Draw the move from state i-1 to state i, t in [0, 1].
   Player.prototype.frame = function (i, t) {
+    if (this.data.base) {                            // arrow on the state before, then the new colours
+      var st0 = i > 0 ? this.data.steps[i - 1] : null;
+      if (st0 && t < 0.55) this.paint(i - 1, st0.a); else this.paint(i, null);
+      return;
+    }
     var a = this.state(i - 1 < 0 ? 0 : i - 1), b = this.state(i), st = i > 0 ? this.data.steps[i - 1] : null;
     var e = ease(t);
     for (var p = 0; p < 12; p++) {
@@ -146,7 +195,7 @@
   Player.prototype.next = function (then) {
     var self = this;
     if (this.i >= this.data.steps.length) { if (then) then(false); return; }
-    var i = this.i + 1, dur = (reduce ? 60 : 650) / this.speed, t0 = null;
+    var i = this.i + 1, dur = (reduce ? 60 : (this.data.dur || 650)) / this.speed, t0 = null;
     this.i = i; this.mark();
     function tick(now) {
       if (t0 === null) t0 = now;

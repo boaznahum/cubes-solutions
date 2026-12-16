@@ -56,7 +56,10 @@ a.print-btn { margin-right: 8px; text-decoration: none; }
 .player { border: 1px solid var(--line); background: var(--card); border-radius: 10px; padding: 10px 12px; margin: 16px 0 24px; }
 .player svg { width: 100%; max-width: 520px; height: auto; display: block; margin: 0 auto; }
 .player .pl-top { fill: #4f8fe6; } .player .pl-bot { fill: #41b36b; }
-.player path { stroke: #3a3935; stroke-width: 2; stroke-linejoin: round; }
+.player .pl-hex path { stroke: #3a3935; stroke-width: 2; stroke-linejoin: round; }
+.player .pl-paint svg { max-width: 360px; }
+.player .pl-paint [data-k], .player .pl-paint [data-ks] { transition: fill .35s, stroke .35s; }
+@media (prefers-reduced-motion: reduce) { .player .pl-paint [data-k], .player .pl-paint [data-ks] { transition: none; } }
 .player path.pl-mark { stroke: #f08a24; stroke-width: 5; }
 .player path.pl-side { stroke: #2a2926; stroke-width: 1.2; }
 .player path.pl-side.pl-mark { stroke: #f08a24; stroke-width: 3; }
@@ -80,6 +83,9 @@ a.print-btn { margin-right: 8px; text-decoration: none; }
 .cheat-card pre { margin: 4px 0; padding: 4px 8px; font-size: .9rem; white-space: pre-wrap; }
 .cheat-card img { display: block; width: 100%; max-width: 230px; height: auto; margin: 4px auto; }
 .cheat-card.adv { border-style: dashed; }
+.cheat-card table { margin: 4px 0; font-size: .88em; }
+.cheat-card th, .cheat-card td { padding: 2px 5px; }
+.cheat-card td code { white-space: nowrap; }
 .cheat-card .cyc { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 8px; }
 .cheat-card .cyc figure { margin: 0; text-align: center; }
 .cheat-card .cyc code { font-size: .8rem; }
