@@ -10,7 +10,7 @@ A technique page, not one puzzle: how to orient the centres on any 3x3-type puzz
 | --- | --- |
 | `index.html` | The page: the 180° fact, why, four steps |
 | `model.py` | A 3x3 that tracks centre turns; checks every sequence and claim on the page |
-| `figures.py` | Draws `img/notation.svg`, `img/top.svg`, `img/fix-side.svg`, `img/last.svg`, `img/cases.svg`, `img/case2.svg` (the last two from `model.py` states) and `img/icon.svg` (arrows-cube style) |
+| `figures.py` | Draws `img/notation.svg`, `img/top.svg`, `img/fix-side.svg`, `img/last.svg`, `img/cases.svg`, `img/case2.svg` (the last two from `model.py` states) and `img/icon.svg` (arrows-cube style). Multi-picture figures (`notation`, `fix-side`, `cases`, `case2`) come as `NAME.svg` (2 wide, phones) and `NAME-wide.svg` (wide, screens 700px and up; the page's `<picture>` picks it) |
 
 ## The page
 

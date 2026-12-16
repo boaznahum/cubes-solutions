@@ -59,9 +59,20 @@ class Fig:
         print("wrote img/" + name)
 
 
-def fig_fix_side():
+def slot(i, n, cols, pitch=300):
+    """x offset and row of picture i of n, cols to a row, cells pitch wide. A short last row is centred."""
+    row = i // cols
+    in_row = min(cols, n - row * cols)
+    return pitch * (i % cols) + pitch * (cols - in_row) // 2, row
+
+
+def rows(n, cols):
+    return -(-n // cols)
+
+
+def fig_fix_side(cols, name):
     """R face seen from the right: park the UR edge, turn only the R centre, bring it back."""
-    f = Fig(900, 560, "Six R faces: R2 D R D' R2 takes the UR edge off the R face, turns only the R centre, "
+    f = Fig(300 * cols, 280 * rows(6, cols), "Six R faces: R2 D R D' R2 takes the UR edge off the R face, turns only the R centre, "
                       "and brings the edge back. At the end both arrows point up")
     K = "K"
     steps = [("top", 0, 270, "1. start", "edge right, centre 90° off"),
@@ -71,7 +82,8 @@ def fig_fix_side():
              ("bottom", 180, 180, "5. D'", "edge comes back to DR"),
              ("top", 0, 0, "6. R2", "edge home, both arrows up")]
     for i, (edge, earr, carr, title, sub) in enumerate(steps):
-        x, y = 70 + 300 * (i % 3), 80 + 280 * (i // 3)
+        dx, row = slot(i, 6, cols)
+        x, y = 70 + dx, 80 + 280 * row
         for r in range(3):
             for k in range(3):
                 blue = (r, k) == (1, 1) or (edge == "top" and (r, k) == (0, 1)) or \
@@ -87,7 +99,7 @@ def fig_fix_side():
         f.text(x + 80, y - 18, sub, 14)
         if edge == "away":
             f.text(x + 80, y + 3*C + 22, "(edge parked at DB, off this face)", 13)
-    f.save("fix-side.svg")
+    f.save(name)
 
 
 def fig_top():
@@ -197,44 +209,46 @@ CASE2 = "M' U M E M' U' M E'"
 CASE3 = CASE2 + " " + " ".join(["L U D L2 U' D'"] * 2)
 
 
-def fig_cases():
-    f = Fig(900, 250, "The three cases, as you see them: one centre 180 degrees off; two centres 90 degrees off "
+def fig_cases(cols, name):
+    f = Fig(300 * cols, 250 * rows(3, cols), "The three cases, as you see them: one centre 180 degrees off; two centres 90 degrees off "
                       "in opposite directions; two centres 90 degrees off in the same direction")
     cases = [("Case 1", "one centre 180° off", model.FIX, ("U",)),
              ("Case 2", "two centres 90°, opposite ways", CASE2, ("F", "L")),
              ("Case 3", "two centres 90°, same way", CASE3, ("F", "L"))]
     for i, (title, sub, seq, hot) in enumerate(cases):
-        x = 30 + 300 * i
-        f.text(x + 120, 36, title, 18, True)
-        f.text(x + 120, 58, sub, 14)
-        net(f, model.run(inverse(seq)), x, 80, hot=hot)
-    f.save("cases.svg")
+        dx, row = slot(i, 3, cols)
+        x, y = 30 + dx, 250 * row
+        f.text(x + 120, y + 36, title, 18, True)
+        f.text(x + 120, y + 58, sub, 14)
+        net(f, model.run(inverse(seq)), x, y + 80, hot=hot)
+    f.save(name)
 
 
-def fig_case2():
+def fig_case2(cols, name):
     """Case 2 move by move, from the state it fixes to solved."""
     notes = ["start: F and L off", "M': F centre to the top", "U: turn it", "M: back to the front",
              "E: L centre to the front", "M': it goes to the top", "U': turn it back", "M: back down",
              "E': middle layer home"]
     moves = CASE2.split()
-    f = Fig(900, 760, "Case 2 move by move: (M' U M E)(M' U' M E'). Each centre is lifted to the top, "
+    f = Fig(300 * cols, 240 * rows(9, cols) + 40, "Case 2 move by move: (M' U M E)(M' U' M E'). Each centre is lifted to the top, "
                       "turned there, and brought back")
     st = model.run(inverse(CASE2))
     for i in range(9):
         if i:
             st = model.move(st, moves[i - 1])
-        x, y = 10 + 300 * (i % 3), 60 + 240 * (i // 3)
+        dx, row = slot(i, 9, cols)
+        x, y = 10 + dx, 60 + 240 * row
         f.text(x + 140, y - 18, notes[i], 15, True)
         moved = moves[i - 1] if i else ""
         hot = {"U": ("U",), "U'": ("U",), "E": ("F", "L", "R"), "E'": ("F", "L", "R"),
                "M": ("U", "F"), "M'": ("U", "F")}.get(moved, ())
         net(f, st, x + 20, y, hot=hot)
-    f.save("case2.svg")
+    f.save(name)
 
 
-def fig_notation():
+def fig_notation(cols, out):
     """Front view of each move: the shaded layer turns, the arrow shows where its front stickers go."""
-    f = Fig(900, 300, "Front views. R: the right column goes up. U: the top row goes left. "
+    f = Fig(220 * cols + 20, 270 * rows(4, cols) + 30, "Front views. R: the right column goes up. U: the top row goes left. "
                       "M: the middle column goes down, like L. E: the middle row goes right, like D")
     moves = [("R", "right layer", [(r, 2) for r in range(3)], (2, 2.6, 2, 0.4)),
              ("U", "top layer", [(0, k) for k in range(3)], (2.6, 0, 0.4, 0)),
@@ -242,9 +256,10 @@ def fig_notation():
              ("E", "middle, turns like D", [(1, k) for k in range(3)], (0.4, 1, 2.6, 1))]
     c = 46
     for i, (name, sub, cells, (k0, r0, k1, r1)) in enumerate(moves):
-        x, y = 40 + 220 * i, 90
-        f.text(x + 1.5 * c, 36, name, 24, True)
-        f.text(x + 1.5 * c, 60, sub, 14)
+        dx, row = slot(i, 4, cols, 220)
+        x, y = 40 + dx, 90 + 270 * row
+        f.text(x + 1.5 * c, y - 54, name, 24, True)
+        f.text(x + 1.5 * c, y - 30, sub, 14)
         for r in range(3):
             for k in range(3):
                 on = (r, k) in cells
@@ -257,7 +272,7 @@ def fig_notation():
         f.text(x + 1.5 * c, y + 3 * c + 26, "front view", 12)
     f.p.insert(0, '<defs><marker id="hd" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.2" markerHeight="3.2" '
                   'orient="auto"><path d="M0,0 L10,5 L0,10 z" class="ink"/></marker></defs>')
-    f.save("notation.svg")
+    f.save(out)
 
 
 def fig_icon():
@@ -276,10 +291,14 @@ def fig_icon():
 
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
-    fig_notation()
+    fig_notation(2, "notation.svg")
+    fig_notation(4, "notation-wide.svg")
     fig_top()
-    fig_fix_side()
+    fig_fix_side(2, "fix-side.svg")
+    fig_fix_side(3, "fix-side-wide.svg")
     fig_last()
-    fig_cases()
-    fig_case2()
+    fig_cases(2, "cases.svg")
+    fig_cases(3, "cases-wide.svg")
+    fig_case2(2, "case2.svg")
+    fig_case2(3, "case2-wide.svg")
     fig_icon()
