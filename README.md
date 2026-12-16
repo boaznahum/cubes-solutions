@@ -38,7 +38,7 @@ guides/                     the puzzle guides website
     README.md               notes for that puzzle: build, assumptions, open items
     model.py                computer model + asserts for every sequence on the page
     figures.py              draws the pictures into img/
-    img/                    icon.svg (64x64, for the menu), photo.jpg, and the generated *.svg pictures
+    img/                    icon.svg (64x64, for the menu), photo.png (background removed), and the generated *.svg pictures
 tools/                      working scripts that are not part of the website
   polaris-cube/             searches and drawings for the Polaris Cube (see its README)
 ```
@@ -47,7 +47,7 @@ Plain HTML and CSS, no build step. GitHub Pages serves the `main` branch root (t
 ## Adding a new puzzle
 
 1. Make a folder in `guides/` named after the puzzle in lower case with dashes, e.g. `skewb/` or `mirror-cube/`.
-2. Add `<puzzle>/img/icon.svg`: a small, simple 64×64 drawing of the puzzle for the menu. Optional: `img/photo.jpg`, at most 800 px on the long side.
+2. Add `<puzzle>/img/icon.svg`: a small, simple 64×64 drawing of the puzzle for the menu. Optional: `img/photo.png`, a photo of the puzzle with the background removed (see `CLAUDE.md`), at most 800 px on the long side.
 3. Write `<puzzle>/model.py`: a model of the puzzle's pieces and moves, plus a `CHECKS` table of each sequence the page uses and what it must do. Running `python3 model.py` must pass.
 4. Write `<puzzle>/figures.py` to draw the pictures as SVG into `img/`, then run it. Copy `guides/star-square-1/figures.py` as a starting point.
 5. Write `<puzzle>/index.html`, starting from `guides/star-square-1/index.html`. Link back to `../`. Keep the `<link rel="icon" href="img/icon.svg">` line so the browser tab shows the puzzle's icon. Right under the title, credit every reference the guide is built on (video, web page, book, person) with a link, in a `<p class="credit">`. A Sources or Credits section at the end can add detail. Copy the Print button, the Contents box (`id="contents"`) and the `↑ Contents` link at the end of each section from the Star Square-1 page; every guide page has them.
