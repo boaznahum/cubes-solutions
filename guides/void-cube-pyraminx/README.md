@@ -2,7 +2,7 @@
 
 Page: https://boaznahum.github.io/cubes-solutions/guides/void-cube-pyraminx/
 
-A tetrahedron by QY Toys (QiYi). Each face has a centre with a hole; the centres turn in place but never move. The only moving pieces are 6 edges: long strips from tip to tip, one sticker on each of the two faces beside the edge. A turn is one face (centre + its 3 edges) turned a third of a turn.
+The QiYi MoFangGe Tori Void Pyraminx, model MFG2079 (from the box Boaz photographed, 2026-12-16), designed by Walaber Puzzles. Shop pages: https://www.cubezz.com/Buy-8767-QiYi+MoFangGe+TORI+Void+Pyraminx.html and https://www.ziicube.com/QY-Void-Pyraminx. The leaflet calls it "Void Cube Pyraminx", so the page does too. Each face has a centre with a hole; the centres turn in place but never move. The only moving pieces are 6 edges: long strips from tip to tip, one sticker on each of the two faces beside the edge. A turn is one face (centre + its 3 edges) turned a third of a turn.
 
 ## Files
 
@@ -30,5 +30,5 @@ From the QY Toys leaflet "Void Cube Pyraminx Tutorial" (in the box; photos of it
 ## Open items
 
 - The credit names the leaflet but has no link: there's no web copy. Ask Boaz if he has a product page or video to link.
-- The shop name: a search found the "QiYi Tori Pyraminx" (designer Walaber Puzzles, "void cube pyraminx", four adjustable faces) on Amazon. Not confirmed to be this puzzle.
+- Shop name: settled by the box (MFG2079 = Tori Void Pyraminx). An Amazon "QiYi Tori Pyraminx" listing had no picture, so it isn't linked.
 - Not yet checked on the real puzzle: the turn angle (120°) and the direction of `R` and `L`.
