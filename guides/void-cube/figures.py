@@ -193,27 +193,6 @@ def inverse(seq):
     return " ".join(m[0] + inv[m[1:]] for m in reversed(seq.split()))
 
 
-def fig_inserts():
-    f = Fig(900, 330, "The two middle-layer moves. Right: the edge at the top front, outlined in orange, "
-                      "goes down into the front right slot. Left: the same into the front left slot. "
-                      "Grey top pieces can be anything")
-    s = 28
-    for i, (name, seq, slot) in enumerate([("to the right", model.RIGHT, (1, 0, 1)),
-                                            ("to the left", model.LEFT, (-1, 0, 1))]):
-        x0 = 30 + 450 * i
-        before = model.run(inverse(seq))
-        f.text(x0 + 195, 30, f"edge {name}: <tspan font-family=\"ui-monospace,monospace\">{seq}</tspan>", 16, True)
-        grey = [p for p in model.PIECES if p[1] == 1 and p != slot]
-        cube(f, before, x0 + 95, 170, s, track=((0, 1, 1),), grey=grey)
-        cube(f, model.SOLVED, x0 + 300, 170, s, track=(slot,), grey=grey)
-        f.p.append(f'<path d="M{x0+175},170 L{x0+207},170" class="arrow" stroke-width="5"/>'
-                   f'<path d="M{x0+219},170 L{x0+203},160 L{x0+203},180 Z" class="head"/>')
-        f.text(x0 + 95, 300, "before", 14, cls="muted")
-        f.text(x0 + 300, 300, "after", 14, cls="muted")
-    f.text(450, 322, "grey: top-layer pieces, they can be anything", 13, cls="muted")
-    f.save("inserts.svg")
-
-
 def fig_ruwix():
     f = Fig(900, 340, "Ruwix's algorithm. Left: the M move, the vertical middle layer turned like L, front going "
                       "down. Middle: the parity case, two front top corners swapped. Right: after "
@@ -236,24 +215,6 @@ def fig_ruwix():
                '<path d="M624,190 L608,180 L608,200 Z" class="head"/>')
     f.text(600, 320, "M U M U' M' U' M' U2 M U'", 17, True)
     f.save("ruwix.svg")
-
-
-def fig_cross_order():
-    f = Fig(760, 360, "Two Void Cubes with white on top and blue in front; only the white cross edges are in "
-                      "colour. Left, wrong: the edge on the right shows red. Right, correct: orange on the right, "
-                      "so red is on the left, opposite. The right and left edges are outlined in orange")
-    s = 40
-    grey = [p for p in model.PIECES if not (model.kind(p) == "edge" and p[1] == -1)]
-    lr = (model.TOP_EDGES["R"], model.TOP_EDGES["L"])
-    for x, st, mark, cls, title, note in (
-            (190, model.mirrored_cross(), "✗", "nofill", "wrong order", "red on the right of blue"),
-            (570, model.white_up_blue_front(), "✓", "yes", "right order", "orange on the right of blue")):
-        f.text(x, 36, f"{mark} {title}", 27, True, cls)
-        cube(f, st, x, 185, s, track=lr, grey=grey)
-        f.text(x, 338, note, 22)
-    f.p.append('<path d="M362,185 L396,185" class="arrow" stroke-width="5"/>'
-               '<path d="M408,185 L392,175 L392,195 Z" class="head"/>')
-    f.save("cross-order.svg")
 
 
 def fig_icon():
@@ -280,7 +241,5 @@ if __name__ == "__main__":
     fig_e_move()
     fig_choices()
     fig_example()
-    fig_inserts()
     fig_ruwix()
-    fig_cross_order()
     fig_icon()

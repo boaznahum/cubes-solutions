@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Void Cube</title>
-<meta name="description" content="How to solve a Void Cube (a 3x3 with no centres) with the 3x3 beginner method: what changes without centres, why two corners can end up swapped, and how to fix it with one E move.">
+<meta name="description" content="How to solve a Void Cube (a 3x3 with no centres): the steps of the 3x3 beginner method, the parity (two corners swapped) and how to fix it with one E move.">
 <link rel="canonical" href="https://boaznahum.github.io/cubes-solutions/guides/void-cube/">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/style.css">
@@ -13,57 +13,51 @@
 <main>
   <div class="crumb"><a href="../">← All puzzles</a><button type="button" class="print-btn" onclick="window.print()">Print</button></div>
   <h1>Void Cube</h1>
-  <p class="credit"><strong>Source.</strong> No outside source. This page comes from Boaz's questions in a session with <a href="https://claude.ai/code">Claude Code</a> (December 2026). The fix (one middle-layer turn, then re-solve) is the usual advice for this puzzle. Every move on the page was checked on a computer model. Solving steps: this site's <a href="../beginner-3x3/">3x3 beginner guide</a>, from Boaz's <a href="https://github.com/boaznahum/cubesolve">cubesolve</a>. One-sequence algorithm: <a href="https://ruwix.com/twisty-puzzles/void-cube/">Ruwix: Void Cube</a>. More complicated algorithms: <a href="https://www.speedsolving.com/threads/just-an-idea-2-cycles.2516/post-28158">speedsolving.com forum, "Just an idea: 2-cycles"</a>.</p>
-  <p class="lead">A 3x3 with no centres. Solve it with the <a href="../beginner-3x3/">3x3 beginner guide</a>: the moves are the same, only the colours are read from the pieces instead of the centres. <strong>If you end with two corners swapped, do one <code>E</code>, re-solve the middle layer, and finish as usual.</strong> The bottom face never moves.</p>
-  <figure>
-    <img src="img/problem.svg" style="max-width:340px;margin:0 auto" alt="A Void Cube from the front, right and above, blue in front. Everything is solved except the two front top corners, which have swapped places. They are outlined in orange">
-    <figcaption>The problem: everything solved except two corners, swapped (orange). No normal 3x3 algorithm fixes this.</figcaption>
-  </figure>
+  <p class="credit"><strong>Source.</strong> Solving steps: this site's <a href="../beginner-3x3/">3x3 Cube: Beginner's Method</a>, from Boaz's <a href="https://github.com/boaznahum/cubesolve">cubesolve</a>. One-sequence parity algorithm: <a href="https://ruwix.com/twisty-puzzles/void-cube/">Ruwix: Void Cube</a>. More algorithms: <a href="https://www.speedsolving.com/threads/just-an-idea-2-cycles.2516/post-28158">speedsolving.com forum, "Just an idea: 2-cycles"</a>. The explanation and the E fix come from Boaz's questions in a session with <a href="https://claude.ai/code">Claude Code</a> (December 2026). Every move on the page was checked on a computer model.</p>
+  <p class="lead"><strong>Goal: every face one colour.</strong> A Void Cube is a 3x3 with no centres. Solve it with the <a href="../beginner-3x3/">3x3 beginner's method</a>, reading each side's colour from the pieces. Sometimes it ends with two corners swapped: <a href="#fix">one <code>E</code> move fixes that</a>.</p>
 
   <nav class="toc-box" id="contents" aria-labelledby="contents-title">
   <h2 id="contents-title">Contents</h2>
   <ol class="toc">
-    <li><a href="#solve">Solving it</a></li>
-    <li><a href="#why">Why it happens</a></li>
-    <li><a href="#e-move">The E move</a></li>
+    <li><a href="#solve">The steps</a></li>
+    <li><a href="#parity">The parity problem</a></li>
     <li><a href="#fix">The fix</a></li>
-    <li><a href="#middle">Middle-layer moves</a></li>
     <li><a href="#one-sequence">Another way: one sequence</a></li>
     <li><a href="#sources">Sources</a></li>
   </ol>
   </nav>
 
-  <h2 id="solve">Solving it</h2>
-  <p><strong>Goal: every face one colour.</strong> Follow the <a href="../beginner-3x3/">3x3 beginner guide</a>. All its moves work the same on a Void Cube. But that guide reads each face's colour from its centre, and here there are none. Here is what to read instead, step by step.</p>
-  <ul>
-    <li><a href="../beginner-3x3/#cross">Step 1, white cross</a>: <strong>the edges must go round in the right order.</strong> With white on top and blue in front: orange on the right, green at the back, red on the left. The first edge can go anywhere; each next one goes in its place in that order. Where the guide says "turn the cube so the centre of its other colour is in front", turn it so that place is in front.</li>
-  </ul>
+  <h2 id="solve">The steps</h2>
+  <p><strong>Goal: every face one colour.</strong> Follow the steps of the 3x3 guide. There are no centres, so read a side's colour from its pieces.</p>
+  <ol>
+    <li id="step1"><a href="../beginner-3x3/#cross">White cross</a>. The edges must go round in order: with white on top and blue in front: orange on the right, green at the back, red on the left.</li>
+    <li id="step2"><a href="../beginner-3x3/#corners">White corners</a>.</li>
+    <li id="step3"><a href="../beginner-3x3/#middle">Middle layer</a>. From here on, a side's colour is the colour of its bottom row.</li>
+    <li id="step4"><a href="../beginner-3x3/#yellow-cross">Yellow cross</a>.</li>
+    <li id="step5"><a href="../beginner-3x3/#corner-places">Yellow corners to their places</a>. <strong>In this step you may find the parity problem:</strong> two corners swapped, and the step can't fix them. It is described in the <a href="#parity">next section</a>.</li>
+    <li id="step6"><a href="../beginner-3x3/#twist">Turn the yellow corners</a>.</li>
+  </ol>
+
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+  <h2 id="parity">The parity problem</h2>
+  <p>In <a href="#step5">Step 5</a>, the four corners won't all go to their places: two are in place and the other two are swapped (or none is in place, even after the step's sequence). No normal 3x3 algorithm fixes this.</p>
   <figure>
-    <img src="img/cross-order.svg" alt="Two Void Cubes with white on top and blue in front; only the white cross edges are in colour. Left, wrong: the edge on the right shows red. Right, correct: orange on the right of blue, red opposite on the left. The right and left edges are outlined in orange">
-    <figcaption>A cross in the wrong order looks fine from the top, but no white corner fits it. Swap the two outlined edges.</figcaption>
+    <img src="img/problem.svg" style="max-width:340px;margin:0 auto" alt="A Void Cube from the front, right and above, blue in front. Everything is solved except the two front top corners, which have swapped places. They are outlined in orange">
+    <figcaption>The problem: two corners swapped (orange).</figcaption>
   </figure>
-  <ul>
-    <li>Other colours on your cube? Look at a white corner: with white on top, its two other colours sit in the same order as their edges in the cross. The white-blue-orange corner, blue in front, has orange on the right.</li>
-    <li>Step 1 also has an edge in the middle layer: <code>E</code>, then <code>F</code> or <code>F'</code>, then the middle layer back. <strong>Do turn it back</strong>, even with no centres to put home. If you don't, the cube ends with the parity.</li>
-    <li><a href="../beginner-3x3/#corners">Step 2, white corners</a>: a corner's place is between the two cross edges of its colours.</li>
-    <li><a href="../beginner-3x3/#middle">Step 3</a> on: the white layer is done, so <strong>a side's colour is the colour of its bottom row.</strong> Read "the centre" as that. For example, a middle edge goes above the bottom row of its colour.</li>
-    <li><a href="../beginner-3x3/#corner-places">Step 5, yellow corners to their places</a>: <strong>this is where the parity shows.</strong> You can't get all four corners in place: two are in place and the other two are swapped, or none is in place even after the guide's <code>U R U' L' U R' U' L</code>. Fix it with <a href="#fix">The fix</a> or <a href="#one-sequence">the one sequence</a>, then go back to <a href="../beginner-3x3/#yellow-cross">Step 4</a>.</li>
-  </ul>
-  <p class="note">The guide's pictures show a centre in each face. On your Void Cube, the colours of the pieces are what count.</p>
+  <p>Why: on a normal 3x3, the centres show if the middle layer was turned. A Void Cube has no centres, so the middle layer can be a quarter turn off and you can't see it. That turn shows up at the end as two corners swapped.</p>
 
   <p class="back"><a href="#contents">↑ Contents</a></p>
-  <h2 id="why">Why it happens</h2>
-  <p>Parity comes from something you can't see. On a Void Cube it's the missing centres.</p>
-  <ul>
-    <li>A face quarter turn moves 4 corners round and 4 edges round. Both are odd swaps. So with face turns, corner swaps and edge swaps are always both even or both odd. That's why a normal 3x3 never ends with just two corners swapped.</li>
-    <li>A middle-layer quarter turn (<code>E</code> or <code>M</code>) moves 4 edges and no corners. It changes the edge swaps alone.</li>
-    <li>On a normal cube that turn also moves 4 centres, so you'd see it. On a Void Cube there's nothing to see.</li>
-  </ul>
-  <p>So if the middle layer took an odd number of quarter turns while you scrambled or solved, the cube now has one swap too many. It shows up at the end, as two corners swapped. If you place the last-layer corners before the edges, you'll see two edges swapped instead. It's the same problem, with the same fix.</p>
+  <h2 id="fix">The fix</h2>
+  <p><strong>Goal: the cube solved, with the parity gone.</strong> Turn the missing centres back with one <code>E</code> move, then repeat the solve from Step 3.</p>
+  <ol>
+    <li><strong>Do one <code>E</code></strong>, with the white face down (see below).</li>
+    <li><strong>Repeat <a href="#step3">Steps 3 to 6</a></strong>: middle layer, yellow cross, yellow corners, turn the corners. The bottom face is still done.</li>
+  </ol>
+  <p class="note"><strong>Careful:</strong> while you repeat the steps, don't turn the middle layer again. Another <code>E</code> brings the parity back.</p>
 
-  <p class="back"><a href="#contents">↑ Contents</a></p>
-  <h2 id="e-move">The E move</h2>
-  <p>Hold the cube with your solved bottom face down, as always. <code>E</code> turns only the middle layer, between the top and the bottom. It turns the same way as <code>D</code>: <strong>the front of the middle layer goes to the right</strong>.</p>
+  <h3>The E move</h3>
+  <p>Hold the cube with your solved white face down. <code>E</code> turns only the middle layer, between the top and the bottom. It turns the same way as <code>D</code>: <strong>the front of the middle layer goes to the right</strong>.</p>
   <div class="grid2">
   <figure>
     <img src="img/e-move.svg" alt="A solved Void Cube. The middle layer is marked: the arrow runs along the front middle row to the right and on round the right face. Top: stays. Bottom: stays">
@@ -82,64 +76,32 @@
   <ul>
     <li><code>E'</code>, the other way, works just as well.</li>
     <li><code>E2</code>, a half turn, does <strong>not</strong> work: that's two quarter turns, so the swaps stay as they were.</li>
-    <li><code>M</code>, the vertical middle layer, on its own fixes the parity too, but it moves pieces of your bottom face. Use <code>E</code>. (<a href="#one-sequence">The one-sequence way</a> uses <code>M</code> turns that put the bottom back by the end.)</li>
+    <li><code>M</code>, the vertical middle layer, also fixes the parity, but it moves pieces of your white face. Use <code>E</code>.</li>
   </ul>
-
-  <p class="back"><a href="#contents">↑ Contents</a></p>
-  <h2 id="fix">The fix</h2>
-  <p><strong>Goal: every face one colour, with the bottom face untouched.</strong></p>
-  <ol>
-    <li><strong>Goal: the parity is gone.</strong> Keep the bottom face down and do one <code>E</code>: the middle layer, one quarter turn. Now the 4 middle edges are each one place off.</li>
-    <li><strong>Goal: the bottom two layers solved again.</strong> Re-solve the middle layer. Use your usual middle-layer moves (or the two in <a href="#middle">Middle-layer moves</a>). They only disturb the top layer.</li>
-    <li><strong>Goal: the cube solved.</strong> Finish the last layer as usual (with the beginner guide: <a href="../beginner-3x3/#yellow-cross">Steps 4 to 6</a>). It's now a normal last-layer case, so your usual algorithms work.</li>
-  </ol>
   <figure>
-    <img src="img/example.svg" alt="Three cubes. 1: the parity case, two front top corners swapped, outlined in orange. 2: after E, the four middle edges moved, outlined; top and bottom unchanged. 3: after re-solving the middle, the bottom two layers are solved and the top layer is mixed up, a normal last-layer case">
-    <figcaption>The fix on the case at the top of the page. After step 2 the top layer is mixed up, but in a way your normal last-layer algorithms can finish. Outlined pieces moved since the previous picture.</figcaption>
+    <img src="img/example.svg" alt="Three cubes. 1: the parity case, two front top corners swapped, outlined in orange. 2: after E, the four middle edges moved, outlined; top and bottom unchanged. 3: after repeating Step 3, the bottom two layers are solved and the top layer is mixed up, a normal case for Steps 4 to 6">
+    <figcaption>The fix on the case above. After <code>E</code> and Step 3, the top is mixed up, but Steps 4 to 6 now finish it. Outlined pieces moved since the previous picture.</figcaption>
   </figure>
-  <p>Prefer one sequence to re-solving the middle? See <a href="#one-sequence">Another way: one sequence</a>.</p>
-  <p class="note">Re-solving 4 middle edges takes a few minutes, but there's nothing new to learn. On the model, this example needed 5 middle-layer moves, then ordinary last-layer algorithms.</p>
-
-  <p class="back"><a href="#contents">↑ Contents</a></p>
-  <h2 id="middle">Middle-layer moves</h2>
-  <p>The usual beginner moves. Find a middle edge in the top layer. Turn the top until the edge's front colour matches the front face below it. Then send it right or left:</p>
-  <table>
-    <tr><th>Edge goes</th><th>Moves</th></tr>
-    <tr><td>to the right</td><td><code>U R U' R' U' F' U F</code></td></tr>
-    <tr><td>to the left</td><td><code>U' L' U L U F U' F'</code></td></tr>
-  </table>
-  <figure>
-    <img src="img/inserts.svg" alt="Two pairs of cubes. Left pair: an edge at the top front, outlined in orange, goes down into the front right slot. Right pair: the same edge goes into the front left slot. Top-layer pieces are grey: they can be anything">
-    <figcaption>The orange edge goes from the top front down into its slot. Grey top pieces can be anything.</figcaption>
-  </figure>
-  <p>If every middle edge is in a slot but in the wrong one, send any top edge into a wrong slot. That lifts the middle edge out to the top, and you go on from there.</p>
-  <p>Turn the whole cube to work on another slot. Keep the bottom face down.</p>
 
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <h2 id="one-sequence">Another way: one sequence</h2>
-  <p><strong>Goal: the parity gone in one go, then a normal last layer.</strong> Instead of <code>E</code> and re-solving the middle, hold the cube with the solved bottom face down and do:</p>
+  <p><strong>Goal: the parity gone without repeating Step 3.</strong> Instead of <code>E</code>, hold the cube with the white face down and do:</p>
   <pre>M U M U' M' U' M' U2 M U'</pre>
-  <p>Then finish the last layer as usual. It works on both forms of the parity, two corners swapped or two edges swapped.</p>
+  <p>Then repeat <a href="#step4">Steps 4 to 6</a>. The bottom two layers end as they were.</p>
   <figure>
     <img src="img/ruwix.svg" alt="Left: the M move, the vertical middle layer turned like L, its front going down. Middle: the parity case, two front top corners swapped, outlined in orange. Right: after M U M U' M' U' M' U2 M U', the bottom two layers are as before and the top layer is a normal last-layer case">
     <figcaption>Left: <code>M</code> is the vertical middle layer, turned like <code>L</code>: its front goes <strong>down</strong>. <code>M'</code> takes the front up. Right: the parity case before and after the algorithm. Outlined pieces moved.</figcaption>
   </figure>
-  <ul>
-    <li>It's 10 moves, with 5 <code>M</code> turns. They take the bottom front and back edges away during the algorithm, but they come back. By the end, the bottom two layers are as before.</li>
-    <li>The <code>M</code> turns don't cancel out: there's one more <code>M</code> than <code>M'</code>. That odd middle-layer turn is what fixes the parity, the same job <code>E</code> does in <a href="#fix">The fix</a>.</li>
-    <li>On a solved cube it swaps the UF and UR edges and flips UL. You don't need to remember that: just solve the last layer again afterwards.</li>
-  </ul>
-  <p>From <a href="https://ruwix.com/twisty-puzzles/void-cube/">Ruwix: Void Cube</a>. More complicated algorithms are in the <a href="https://www.speedsolving.com/threads/just-an-idea-2-cycles.2516/post-28158">speedsolving.com thread "Just an idea: 2-cycles"</a>.</p>
+  <p>It has one more <code>M</code> than <code>M'</code>: that odd middle-layer turn does the job of <code>E</code>. From <a href="https://ruwix.com/twisty-puzzles/void-cube/">Ruwix: Void Cube</a>.</p>
 
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <h2 id="sources">Sources</h2>
   <ul>
-    <li>Solving steps: this site's <a href="../beginner-3x3/">3x3 beginner guide</a>, the method of Boaz's <a href="https://github.com/boaznahum/cubesolve">cubesolve</a> solver. The Void Cube changes (cross order, colours from the pieces, where the parity shows) were checked on this page's model, and the guide's sequences were checked to do the same to a Void Cube's corners and edges.</li>
-    <li>No outside source. The explanation and the fix come from Boaz's questions in a Claude Code session (December 2026). The fix is the common advice for the Void Cube: one middle-layer turn, then re-solve.</li>
-    <li>More complicated one-sequence algorithms: <a href="https://www.speedsolving.com/threads/just-an-idea-2-cycles.2516/post-28158">speedsolving.com forum, "Just an idea: 2-cycles"</a> (pointed out by Boaz). They are linked only, not copied here, so they are not checked on this page's model.</li>
-    <li>The one-sequence algorithm <code>M U M U' M' U' M' U2 M U'</code>: <a href="https://ruwix.com/twisty-puzzles/void-cube/">Ruwix: Void Cube</a>, where it is shown in an animation (Boaz pointed to the page).</li>
-    <li>The middle-layer moves are the standard beginner 3x3 ones.</li>
-    <li>Every move and every claim on this page was checked on a computer model of the puzzle (<code>model.py</code>), including that the example then solves to every face one colour.</li>
+    <li>Solving steps: this site's <a href="../beginner-3x3/">3x3 Cube: Beginner's Method</a>, the method of Boaz's <a href="https://github.com/boaznahum/cubesolve">cubesolve</a> solver. Its sequences were checked to do the same to a Void Cube's corners and edges.</li>
+    <li>The one-sequence algorithm <code>M U M U' M' U' M' U2 M U'</code>: <a href="https://ruwix.com/twisty-puzzles/void-cube/">Ruwix: Void Cube</a> (Boaz pointed to the page).</li>
+    <li>More complicated algorithms: <a href="https://www.speedsolving.com/threads/just-an-idea-2-cycles.2516/post-28158">speedsolving.com forum, "Just an idea: 2-cycles"</a> (pointed out by Boaz). Linked only, not checked here.</li>
+    <li>The explanation and the <code>E</code> fix: Boaz's questions in a Claude Code session (December 2026). One middle-layer turn, then re-solve, is the common advice for this puzzle.</li>
+    <li>Every move and claim on this page was checked on a computer model (<code>model.py</code>), including that the example then solves to every face one colour.</li>
   </ul>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 </main>
