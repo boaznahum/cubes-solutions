@@ -252,6 +252,17 @@ STEP1 = {
     ("RL", "L"): "R' F R",       # case 5: back top edge, front colour on the left face
     ("RL", "R"): "L F' L'",      # case 6: back top edge, front colour on the right face
 }
+# Draft (Boaz, 2026-12-16): one rule for all six. Find the face showing the front colour.
+# Front: turn it so the edge drops in. A side: turn D so the front's bottom spot moves under
+# that side, turn the side so the edge drops in, turn D back.
+STEP1_RULE = {
+    ("FR", "F"): "F",
+    ("FL", "F"): "F'",
+    ("FR", "R"): "D R' D'",
+    ("FL", "L"): "D' L D",
+    ("RL", "L"): "D' L' D",
+    ("RL", "R"): "D R D'",
+}
 KICK = "F"                       # an edge in a wrong bottom spot (or flipped): hold that spot in front, F
 
 
@@ -268,7 +279,7 @@ def where(st, piece):
             return e, next(g for g in e if st[(e, g)] == piece[0])
 
 
-def solve_step1(st, log=None):
+def solve_step1(st, log=None, table=None):
     """The page's Step 1. Yellow edges in the order front, left, right (any order works)."""
     for k in range(3):
         st = hold(st, 1)                                   # next side to the front
@@ -280,7 +291,7 @@ def solve_step1(st, log=None):
             st = hold(run(KICK, hold(st, n)), 3 - n)
             if log is not None: log.append(KICK)
             e, g = where(st, "FD")
-        seq = STEP1[(e, g)]
+        seq = (table or STEP1)[(e, g)]
         st = run(seq, st)
         if log is not None: log.append(seq)
         assert "FD" in solved_edges(st)
@@ -323,6 +334,32 @@ def _():
         st = run(inverse(seq))
         assert where(st, "FD") == (e, g)
         assert len(solved_edges(run(seq, st))) == 6
+
+
+@check("Step 1 rule (draft): each case is 'set up D, drop with the face showing the front colour, undo D'")
+def _():
+    for (e, g), seq in STEP1_RULE.items():
+        mv = seq.split()
+        if g == "F":
+            assert mv in (["F"], ["F'"])
+        else:
+            assert mv[1][0] == g and mv[0] == {"R": "D", "L": "D'"}[g] and mv[2] == inverse(mv[0])
+            # the setup brings the front's bottom spot under face g
+            probe = run(mv[0])
+            assert where(probe, "FD")[0] == g + "D"
+        st = run(inverse(STEP1[(e, g)]))                   # same start as the page's case
+        assert where(st, "FD") == (e, g)
+        after = run(seq, st)
+        assert all(b in solved_edges(after) for b in BOTTOM)  # the other yellow edges come back too
+
+
+@check("Step 1 rule (draft) solves Step 1 on 3000 random scrambles")
+def _():
+    import random
+    rng = random.Random(7)
+    for _ in range(3000):
+        st = run(" ".join(rng.choice("FRLD") + rng.choice(["", "'"]) for _ in range(25)))
+        solve_step1(st, table=STEP1_RULE)
 
 
 @check("Algorithm 1 and 2: the top edges go round, opposite ways; the yellow layer comes back")
