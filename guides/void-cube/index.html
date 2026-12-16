@@ -52,7 +52,7 @@
   <p><strong>Goal: the cube solved, with the parity gone.</strong> Turn the missing centres back with one <code>E</code> move, then repeat the solve from Step 3.</p>
   <ol>
     <li><strong>Do one <code>E</code></strong>, with the white face down (see below).</li>
-    <li><strong>Repeat <a href="#step3">Steps 3 to 6</a></strong>: middle layer, yellow cross, yellow corners to their places, orient the corners. The white face is still done and already down, so <strong>skip the guide's <code>x2</code></strong> at the start of Step 3.</li>
+    <li><strong>Repeat <a href="#step3">Steps 3 to 6</a></strong>: middle layer, yellow cross, yellow corners to their places, orient the corners. The white face is still done and already down, so <strong>skip the guide's <code>x2</code></strong> at the start of Step 3. Step 3 now goes a set way: see <a href="#fix-middle">the middle layer, insert by insert</a> below.</li>
   </ol>
   <p class="note"><strong>Careful:</strong> while you repeat the steps, don't turn the middle layer again. Another <code>E</code> brings the parity back.</p>
 
@@ -81,6 +81,19 @@
   <figure>
     <img src="img/example.svg" alt="Three cubes. 1: the parity case, two front top corners swapped, outlined in orange. 2: after E, the four middle edges moved, outlined; top and bottom unchanged. 3: after repeating Step 3, the bottom two layers are solved and the top layer is mixed up, a normal case for Steps 4 to 6">
     <figcaption>The fix on the case above. After <code>E</code> and Step 3, the top is mixed up, but Steps 4 to 6 now finish it. Outlined pieces moved since the previous picture.</figcaption>
+  </figure>
+
+  <h3 id="fix-middle">The middle layer, insert by insert</h3>
+  <p><strong>Goal: the middle layer done again.</strong> After <code>E</code> every middle edge sits one slot along, and every top edge has yellow. So start the way the guide does when no edge on top is free of yellow: lift one out. After that, each edge you put in pushes out the edge in its slot, and that is the next one to put in.</p>
+  <ol>
+    <li><strong>Lift one out.</strong> Hold any slot at the front right and do the right insert, <code>U R U' R' U' F' U F</code>. A yellow edge goes in and a middle edge comes up.</li>
+    <li><strong>Put it in its place</strong>, as in Step 3: turn the cube so its side colour is in front (the colour of the bottom row), <code>U</code> until it sits above, then the right or left insert.</li>
+    <li><strong>That pushes out the next edge.</strong> Put it in the same way. Stop when the edge that comes up has yellow.</li>
+  </ol>
+  <p>That is 5 inserts: one lift, then each of the 4 middle edges once. The last one pushes the first yellow edge back up.</p>
+  <figure>
+    <img src="img/fix-steps.svg" alt="Six cubes. 1: a yellow edge at the top front, outlined in orange, goes into the front right slot with U R U' R' U' F' U F; the edge there, outlined in white, comes out. 2: U2, then the left insert U' L' U L U F U' F'. 3: y2, then the right insert. 4: U2, then the left insert. 5: y2, then the right insert. Each time the edge pushed out is the one put in next. 6: the middle layer is done and the yellow edge from picture 1 is back on top">
+    <figcaption>The example above, insert by insert. Orange: the edge to put in. White outline: the edge it pushes out, which is the orange one in the next picture. Pictures 3 and 5 show the cube after the <code>y2</code> (the whole cube turned half round).</figcaption>
   </figure>
 
   <p class="back"><a href="#contents">↑ Contents</a></p>

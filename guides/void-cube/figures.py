@@ -16,7 +16,7 @@ OUT = os.path.join(HERE, "img")
 
 STYLE = """<style>
 .ln{stroke:#1f1f1c}.ink{fill:#1f1f1c}.muted{fill:#6b6a64}.body{fill:#26262a}.hole{fill:#fbfaf7;stroke:#1f1f1c}
-.hot{stroke:#1f1f1c;fill:none}.track{stroke:#f08a24;fill:none}.arrow{stroke:#1f62c8;fill:none}.head{fill:#1f62c8}
+.hot{stroke:#1f1f1c;fill:none}.outw{stroke:#ffffff;fill:none}.track{stroke:#f08a24;fill:none}.arrow{stroke:#1f62c8;fill:none}.head{fill:#1f62c8}
 .no{stroke:#c0392b}.nofill{fill:#c0392b}.yes{fill:#2f8a4f}
 text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 @media screen and (prefers-color-scheme: dark){
@@ -63,8 +63,9 @@ def axes(n):
     return [tuple(1 if k == j else 0 for k in range(3)) for j in range(3) if n[j] == 0]
 
 
-def cube(f, st, ox, oy, s=34, hot=(), track=(), grey=()):
-    """Draw the cube: U, F, R faces. hot = positions to outline thick; track = orange outline."""
+def cube(f, st, ox, oy, s=34, hot=(), track=(), grey=(), out=()):
+    """Draw the cube: U, F, R faces. hot = positions to outline thick; track = orange outline;
+    out = black-and-white outline (the edge an insert pushes out)."""
     for n in VIEW:
         u, v = axes(n)
         face_c = tuple(1.5 * k for k in n)
@@ -84,7 +85,8 @@ def cube(f, st, ox, oy, s=34, hot=(), track=(), grey=()):
             col = COL[model.sticker(st, p, n)]
             f.p.append(f'<polygon points="{q}" fill="{col}" class="ln" stroke-width="1"/>')
     # outlines on top, so neighbours don't cover them
-    for p, cls, w in [(p, "hot", 4) for p in hot] + [(p, "ln", 9) for p in track] + [(p, "track", 4.5) for p in track]:
+    for p, cls, w in ([(p, "hot", 4) for p in hot] + [(p, "ln", 9) for p in track] + [(p, "track", 4.5) for p in track]
+                      + [(p, "ln", 9) for p in out] + [(p, "outw", 4.5) for p in out]):
         for n in VIEW:
             ax = [i for i in range(3) if n[i]][0]
             if p[ax] != n[ax]:
@@ -188,6 +190,43 @@ def fig_example():
     f.save("example.svg")
 
 
+def fig_fix_steps():
+    """The fix, step by step: the five inserts after E, each as the reader holds the cube."""
+    p1 = model.run("E", model.parity_case())
+    steps, end = model.fix_steps(p1)
+    f = Fig(600, 930, "Re-solving the middle layer after E, in five inserts. In each picture the edge to put "
+                      "in is outlined in orange and the edge it pushes out is outlined in white; that edge is the "
+                      "orange one in the next picture. 1: a yellow edge goes into the front right slot. "
+                      "2: U2, then the left insert. 3: y2, then the right insert. 4: U2, then the left insert. "
+                      "5: y2, then the right insert. 6: the middle layer is done and the yellow edge from "
+                      "picture 1 is back on top")
+    s = 30
+    names = {model.RIGHT: "right", model.LEFT: "left"}
+    turn = {1: "y", 2: "y2", 3: "y'"}
+    uturn = {1: "U", 2: "U2", 3: "U'"}
+    first = steps[0][0][model.TOP_EDGES["F"]][0]           # the yellow edge put in first
+    frames = []
+    for i, (held, k, u, alg, placed) in enumerate(steps):
+        if placed is None:
+            edge = model.TOP_EDGES["F"]
+            title = "1. lift one out"
+        else:
+            edge = next(p for p in model.PIECES if p[1] == 1 and model.kind(p) == "edge"
+                        and not model.yellow_edge(held, p))
+            pre = [t for t in (turn.get(k % 4), uturn.get(u)) if t]
+            title = f"{i + 1}. " + ", ".join(pre + [f"then {names[alg]}" if pre else names[alg]])
+        slot = (1, 0, 1) if alg == model.RIGHT else (-1, 0, 1)
+        frames.append((held, title, alg, (slot,), (edge,)))
+    yellow = next(p for p in model.PIECES if end[p][0] == first)
+    frames.append((end, "6. middle done", "the yellow edge is back on top", (), (yellow,)))
+    for i, (st, title, sub, hot, track) in enumerate(frames):
+        x, y = 150 + 300 * (i % 2), 40 + 310 * (i // 2)
+        f.text(x, y, title, 19, True)
+        f.text(x, y + 22, sub, 14, cls="muted")
+        cube(f, st, x, y + 150, s, out=hot, track=track)
+    f.save("fix-steps.svg")
+
+
 def inverse(seq):
     inv = {"": "'", "'": "", "2": "2"}
     return " ".join(m[0] + inv[m[1:]] for m in reversed(seq.split()))
@@ -241,5 +280,6 @@ if __name__ == "__main__":
     fig_e_move()
     fig_choices()
     fig_example()
+    fig_fix_steps()
     fig_ruwix()
     fig_icon()

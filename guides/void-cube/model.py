@@ -573,6 +573,88 @@ def check_beginner_guide():
           "2 in place and the other 2 swapped, or none in place even after the cycle")
 
 
+# ---- the fix, step by step: re-solving the middle after E ----------------------
+# After E every middle edge sits one slot along and every top edge has yellow, so the
+# beginner guide's "no edge on top: lift one" applies. Then each edge you place lifts out
+# the edge that was in its slot, the next one to place. Five inserts in all.
+def yellow_edge(st, p):
+    return UP in (sticker(st, p, UP), sticker(st, p, (p[0], 0, p[2])))
+
+
+def side_with_bottom(st, home):
+    """The side face whose bottom row shows the colour of home face `home`."""
+    for n in (FRONT, RIGHT_N, BACK, LEFT_N):
+        if sticker(st, (n[0], -1, n[2]), n) == home:
+            return n
+
+
+def two_layers_done(st):
+    """Bottom and middle layers solved, whatever way the whole cube is turned about the up axis."""
+    for k in range(4):
+        m = I
+        for _ in range(k):
+            m = mul(Y, m)
+        t = whole(st, m)
+        if all(t[p] == (p, I) for p in MIDDLE + BOTTOM):
+            return True
+    return False
+
+
+def fix_steps(st):
+    """Re-solve the middle like the beginner guide. Returns a list of
+    (state as held, before the U turns; y turns; U turns; insert; edge placed (side, top) or None)
+    and the final state."""
+    steps = [(st, 0, 0, RIGHT, None)]            # lift: no edge on top is free of yellow
+    st = run(RIGHT, st)
+    for _ in range(10):
+        if two_layers_done(st):
+            return steps, st
+        free = [p for p in PIECES if p[1] == 1 and kind(p) == "edge" and not yellow_edge(st, p)]
+        assert len(free) == 1, "exactly one edge free of yellow on top"
+        p = free[0]
+        side = sticker(st, p, (p[0], 0, p[2]))
+        n, k = side_with_bottom(st, side), 0
+        while n != FRONT:                        # turn the cube (y) so that colour is in front
+            st, n, k = whole(st, Y), app(Y, n), k + 1
+        held, u = st, 0
+        while not (st[TOP_EDGES["F"]][0] and sticker(st, TOP_EDGES["F"], FRONT) == side
+                   and not yellow_edge(st, TOP_EDGES["F"])):
+            st, u = run("U", st), u + 1
+        top = sticker(st, TOP_EDGES["F"], UP)
+        alg = {RIGHT_N: RIGHT, LEFT_N: LEFT}[side_with_bottom(st, top)]
+        steps.append((held, k, u, alg, (side, top)))
+        st = run(alg, st)
+    raise AssertionError("middle not re-solved")
+
+
+def check_fix_steps():
+    p1 = run("E", parity_case())
+    steps, end = fix_steps(p1)
+    assert len(steps) == 5 and ll_group_ok(end)
+    assert [s[3] for s in steps] == [RIGHT, LEFT, RIGHT, LEFT, RIGHT]
+    assert [s[1] % 4 for s in steps] == [0, 0, 2, 0, 2] and [s[2] for s in steps] == [0, 2, 0, 2, 0]
+    print("ok  the example: lift with the right insert, then U2 left, y2 right, U2 left, y2 right; "
+          "the middle is done and the last insert lifted a yellow edge")
+    for st, *_ in steps:                     # the white face stays done (as held, white down)
+        assert any(all(whole(st, m)[q] == (q, I) for q in BOTTOM)
+                   for m in (I, Y, mul(Y, Y), transpose(Y)))
+    # any parity case: E, then always 1 lift + 4 placings, each lifting the next edge
+    rnd = random.Random(2)
+    algs = ["U", "R U R' U R U2 R'", "F R U R' U' F'", "R U R' U' R' F R2 U' R' U' R U R' F'"]
+    for i in range(300):
+        st = parity_case() if rnd.random() < .5 else edge_case()
+        for _ in range(8):
+            st = run(rnd.choice(algs), st)
+        steps, end = fix_steps(run(rnd.choice(["E", "E'"]), st))
+        assert len(steps) == 5 and two_layers_done(end)
+        assert all(yellow_edge(end, p) for p in PIECES if p[1] == 1 and kind(p) == "edge")
+        m = next(m for m in (I, Y, mul(Y, Y), transpose(Y))
+                 if all(whole(end, m)[q] == (q, I) for q in MIDDLE + BOTTOM))
+        assert ll_group_ok(whole(end, m))        # a normal last layer: Steps 4 to 6 finish it
+    print("ok  300 parity cases: after E (or E'), always 5 inserts: 1 lift, then 4 placings, "
+          "each lifting out the next edge to place; the last lifts a yellow edge")
+
+
 if __name__ == "__main__":
     check_e()
     check_parity_rules()
@@ -581,4 +663,5 @@ if __name__ == "__main__":
     check_reachable()
     check_ruwix()
     check_beginner_guide()
+    check_fix_steps()
     print("all checks passed")

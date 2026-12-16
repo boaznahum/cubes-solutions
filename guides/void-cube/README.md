@@ -10,15 +10,16 @@ A 3x3 with no centres (the centres are holes). It solves like a 3x3 with the col
 | --- | --- |
 | `index.html` | The page: the steps (links to the 3x3 beginner guide), the parity problem, the fix (one E, then repeat Steps 3 to 6, with how to do E), Ruwix's one-sequence algorithm |
 | `model.py` | Corners and edges only; face moves, `M` and `E`. Checks every move and claim on the page |
-| `figures.py` | Draws `img/problem.svg`, `img/e-move.svg`, `img/e-after.svg`, `img/choices.svg`, `img/example.svg`, `img/ruwix.svg` and `img/icon.svg` from `model.py` states |
+| `figures.py` | Draws `img/problem.svg`, `img/e-move.svg`, `img/e-after.svg`, `img/choices.svg`, `img/example.svg`, `img/fix-steps.svg`, `img/ruwix.svg` and `img/icon.svg` from `model.py` states |
 
 ## The page
 
-- Layout (Boaz's choice, 2026-12-16): goal first; "The steps" is only the list of the six beginner-guide steps with links, plus the cross order (Step 1), "side colour = bottom row" (Step 3), and at Step 5 a pointer to the parity. Then "The parity problem" (picture and a short why), then "The fix": one `E`, repeat Steps 3 to 6 (linked to the list at the top), a warning not to turn the middle layer again, and the E-move pictures. Middle-layer moves are not repeated on this page.
+- Layout (Boaz's choice, 2026-12-16): goal first; "The steps" is only the list of the six beginner-guide steps with links, plus the cross order (Step 1), "side colour = bottom row" (Step 3), and at Step 5 a pointer to the parity. Then "The parity problem" (picture and a short why), then "The fix": one `E`, repeat Steps 3 to 6 (linked to the list at the top), a warning not to turn the middle layer again, the E-move pictures, and "The middle layer, insert by insert" (`#fix-middle`). Middle-layer moves are not repeated on this page.
 - `model.py` `check_beginner_guide` loads the beginner model and checks all its sequences do the same to corners and edges, the cross order (mirror order takes no corners), Step 4b with or without parity, and Step 5's outcomes.
 
 - Why: face quarter turns make an odd swap of corners and of edges together; a middle-layer quarter turn swaps edges only, and on a Void Cube there are no centres to show it.
 - Fix (Boaz's choice, 2026-12-14: E, not M, because E keeps the bottom face where it is): white face down, one `E`, then repeat Steps 3 to 6. `E'` also works; `E2` doesn't; `M` works but moves bottom pieces.
+- "The middle layer, insert by insert" (Boaz asked for it, 2026-12-16: some readers need more than "repeat Steps 3 to 6"). After `E` every middle edge is one slot along and every top edge has yellow, so: lift one out with the right insert, then put each edge that comes up in its place as in the beginner guide's Step 3; each insert pushes out the next one. Always 5 inserts; the last pushes the first yellow edge back up. `model.py` `fix_steps` does it like a person (turn the cube so the side colour is in front, `U`, right or left insert); `check_fix_steps` checks the page's example (right, U2 left, y2 right, U2 left, y2 right) and 300 random parity cases. `img/fix-steps.svg` draws it: orange = edge to put in, white outline = edge it pushes out.
 - `model.py` checks the fix end to end: from two swapped front top corners, `E`, then 5 middle-layer inserts, then a search with ordinary last-layer algorithms (U, Sune, `F R U R' U' F'`, T-perm) reaches every face one colour.
 
 ## Assumptions
