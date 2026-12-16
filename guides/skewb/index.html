@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skewb: Beginner's Method</title>
+<meta name="description" content="How to solve the Skewb in three steps: the white layer, the top corners and the centres, all with one short sequence, the sledgehammer R' L R L'. Every sequence is checked on a computer model.">
+<link rel="canonical" href="https://boaznahum.github.io/cubes-solutions/guides/skewb/">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<main>
+  <div class="crumb"><a href="../">← All puzzles</a><button type="button" class="print-btn" onclick="window.print()">Print</button></div>
+  <h1>Skewb: Beginner's Method</h1>
+  <p class="credit"><strong>Source.</strong> The usual beginner's method for the Skewb: first a layer, then the rest with the "sledgehammer" <code>R' L R L'</code>. It is often taught as the beginner part of Sarah's method. The case rules, the two centre sequences and the pictures were worked out in a session with <a href="https://claude.ai/code">Claude Code</a> (December 2026) for Boaz's puzzle. Every move on the page was checked on a computer model (<a href="model.py">model.py</a>).</p>
+  <p class="lead"><strong>Goal: every face one colour.</strong> Three steps: the white layer, the top corners, the centres. After Step 1 you need one 4-move sequence, the <a href="#sledge">sledgehammer</a>; everything else is built from it.</p>
+  <figure>
+    <img src="img/photo.jpg" style="max-width:360px;margin:0 auto" alt="Boaz's Skewb, scrambled, seen from above: a white centre on top, an orange centre in front, and corners of mixed colours">
+    <figcaption>Boaz's Skewb, scrambled.</figcaption>
+  </figure>
+
+  <nav class="toc-box" id="contents" aria-labelledby="contents-title">
+  <h2 id="contents-title">Contents</h2>
+  <ol class="toc">
+    <li><a href="#puzzle">The puzzle and the turns</a></li>
+    <li><a href="#step1">Step 1: the white layer</a></li>
+    <li><a href="#step2">Step 2: the top corners</a></li>
+    <li><a href="#step3">Step 3: the centres</a></li>
+    <li><a href="#sources">Sources and assumptions</a></li>
+  </ol>
+  </nav>
+
+  <h2 id="puzzle">The puzzle and the turns</h2>
+  <p>A Skewb has 8 corners and 6 centres. Each turn goes round one corner: that corner, the 3 corners next to it and the 3 centres around it (half the puzzle) turn a third of a turn. Three turns the same way bring it back.</p>
+  <p>The colour of a side is the colour of its corners, not of its centre: the centres are the last thing you solve. This page uses the usual colours: yellow opposite white, blue opposite green, red opposite orange.</p>
+  <h3 id="notation">Notation</h3>
+  <p>A turn is named by its corner. It goes <strong>clockwise as you look straight at that corner</strong>. A <code>'</code> means the other way.</p>
+  <ul>
+    <li><code>R</code>: the top front right corner. <code>L</code>: the top front left corner. Steps 2 and 3 use only these two.</li>
+    <li><code>FR</code>, <code>FL</code>, <code>BR</code>: the bottom front right, bottom front left and bottom back right corners. Only Step 1 uses them.</li>
+    <li><code>y</code>: turn the whole puzzle a quarter, top stays on top, <strong>front goes to the left</strong>. <code>y'</code>: front goes to the right. <code>y2</code>: half round.</li>
+  </ul>
+  <figure>
+    <img src="img/turns.svg" style="max-width:520px;margin:0 auto" alt="Two rows. R: the arrow loops round the top front right corner; after R, the front centre has gone to the top, the top centre to the right and the right centre to the front. L: the arrow runs round the top front left corner; after L, the front centre has gone to the left, the left centre to the top and the top centre to the front. Outlined pieces moved">
+    <figcaption><code>R</code> and <code>L</code> on a solved puzzle. Outlined pieces moved.</figcaption>
+  </figure>
+
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+  <h2 id="step1">Step 1: the white layer</h2>
+  <p><strong>Goal: the white centre on top with its four white corners around it, white up, and the side colours of the corners matching along each side.</strong> The side centres don't matter yet.</p>
+  <figure>
+    <img src="img/goal1.svg" style="max-width:420px;margin:0 auto" alt="Two views of the goal of Step 1, from the front and turned round. White on top, all four top corners white on top; on each side the two top corners show the same colour. The side centres are grey: they can still be anything">
+    <figcaption>The goal of Step 1, from the front and turned round. Side centres in grey: they can be anything.</figcaption>
+  </figure>
+  <ol>
+    <li><strong>Hold the white centre on top.</strong> Keep it there for all of Step 1. The bottom turns <code>FR</code>, <code>FL</code> and <code>BR</code> never move it.</li>
+    <li><strong>Pick a white corner and find its slot.</strong> It goes in the top slot where its two other colours match the white corners next to it. For example white-blue-red goes between the corner that shows blue and the corner that shows red. The first corner can go anywhere it fits: turn the puzzle so it is at the bottom front left.</li>
+    <li><strong>Turn the whole puzzle</strong> (white stays on top) so the slot is at the <strong>top front right</strong>. Find the corner below and do its moves.</li>
+    <li><strong>Repeat</strong> until all four corners are in.</li>
+  </ol>
+  <figure>
+    <img src="img/bottom-turns.svg" style="max-width:560px;margin:0 auto" alt="Three pictures, white on top. FR turns the bottom front right corner, FL the bottom front left corner, BR the bottom back right corner. Each arrow shows the clockwise direction as you look at that corner">
+    <figcaption>The three bottom turns of Step 1. Each one moves only one top corner: the one above it. So <code>FL</code> and <code>BR</code> move a corner you already placed, and the sequences put it back.</figcaption>
+  </figure>
+  <h3 id="step1-cases">The cases</h3>
+  <p>With the slot at the top front right, the white corner is at the bottom front left or the bottom back right. Look at which way its white sticker faces. You may need to look from below.</p>
+  <figure>
+    <img src="img/inserts.svg" style="max-width:640px;margin:0 auto" alt="Six cases, one per row, each with the white corner outlined in orange, seen from the front and from below, then the result with the corner in the top front right slot, white up. 1: bottom back right, white facing back: FR prime. 2: bottom front left, white facing left: FR. 3: bottom back right, white facing right: BR FR prime BR prime. 4: bottom front left, white facing front: FL prime FR FL. 5: bottom back right, white facing down: FR FL prime FR FL. 6: bottom front left, white facing down: FR prime BR FR prime BR prime">
+    <figcaption>The six cases. Orange: the corner to put in. Pieces with no white are grey: they don't matter in this step.</figcaption>
+  </figure>
+  <table>
+    <tr><th>White corner at</th><th>White faces</th><th>Moves</th></tr>
+    <tr><td>bottom back right</td><td>back</td><td><code>FR'</code></td></tr>
+    <tr><td>bottom front left</td><td>left</td><td><code>FR</code></td></tr>
+    <tr><td>bottom back right</td><td>right</td><td><code>BR FR' BR'</code></td></tr>
+    <tr><td>bottom front left</td><td>front</td><td><code>FL' FR FL</code></td></tr>
+    <tr><td>bottom back right</td><td>down</td><td><code>FR FL' FR FL</code></td></tr>
+    <tr><td>bottom front left</td><td>down</td><td><code>FR' BR FR' BR'</code></td></tr>
+  </table>
+  <p><strong>A white corner on top in the wrong slot, or twisted:</strong> hold it at the top front right and do <code>FR</code>. It goes to the bottom; then it is one of the cases above.</p>
+  <figure>
+    <img src="img/take-out.svg" style="max-width:460px;margin:0 auto" alt="Left: a white corner in the top front right slot with white facing front, outlined in orange, and the FR arrow. Right: after FR the corner is at the bottom back right, white facing right">
+    <figcaption>Taking a corner out with <code>FR</code>.</figcaption>
+  </figure>
+
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+  <h2 id="step2">Step 2: the top corners</h2>
+  <p><strong>Goal: all four top corners show yellow on top.</strong> First <strong>turn the puzzle over</strong>: white down, yellow corners up. The white layer stays solved from here on.</p>
+  <p>The top corners are already in their places; they can only be twisted. You will see 0, 2 or all 4 with yellow on top. When it's 2, they are diagonal.</p>
+  <h3 id="sledge">The sledgehammer</h3>
+  <pre>R' L R L'</pre>
+  <p>It twists all four top corners and keeps the white layer. It also swaps some centres; that's fine, Step 3 fixes them. Do it at most twice in this step.</p>
+  <figure>
+    <img src="img/sledge-steps.svg" style="max-width:460px;margin:0 auto" alt="Five pictures: the case with no yellow on top, then after each of R prime, L, R and L prime, with the arrow of the next turn. The last picture shows yellow on top of all four top corners. Centres are grey">
+    <figcaption>The sledgehammer move by move. Each arrow shows the next turn. Centres are grey: they don't matter in this step.</figcaption>
+  </figure>
+  <h3 id="step2-cases">The cases</h3>
+  <ul>
+    <li><strong>No yellow on top.</strong> Two corners next to each other show their yellow on the same side. Turn the puzzle so that side is on the right. Do the sledgehammer. Done.</li>
+    <li><strong>Two with yellow on top.</strong> Turn the puzzle so a twisted corner is at the front right with its yellow facing you. Do the sledgehammer. Now no corner has yellow on top: do the case above.</li>
+  </ul>
+  <figure>
+    <img src="img/s2-none.svg" style="max-width:380px;margin:0 auto" alt="No yellow on top, seen from the front and turned round. The two right corners, outlined in orange, show yellow on the right side. After R prime L R L prime, all four top corners show yellow on top">
+    <figcaption>No yellow on top: the two yellows facing right (orange) go on the right. Outlined pieces moved.</figcaption>
+  </figure>
+  <figure>
+    <img src="img/s2-two.svg" style="max-width:380px;margin:0 auto" alt="Two corners with yellow on top, diagonal. The front right corner, outlined in orange, has its yellow facing front. After R prime L R L prime no corner shows yellow on top">
+    <figcaption>Two with yellow on top: a twisted corner at the front right, yellow facing you (orange). After the sledgehammer none has yellow on top.</figcaption>
+  </figure>
+  <div class="player" data-anim="step2"><p class="pl-cap">Animation of Step 2 from two yellows on top. It needs JavaScript; the pictures above show the same.</p></div>
+
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+  <h2 id="step3">Step 3: the centres</h2>
+  <p><strong>Goal: every centre the colour of its side.</strong> All the corners are done. A side's colour is the colour of its corners. Two sequences do it, both made of sledgehammers.</p>
+  <h3 id="step3a">3a. The yellow centre to the top</h3>
+  <p><strong>Goal: the yellow centre on top.</strong> If it is already there, go to 3b. If not, turn the puzzle so the yellow centre is at the back, then do the <strong>centre cycle</strong>:</p>
+  <pre>R' L R L'  y2  R' L R L'  y2</pre>
+  <p>That is: sledgehammer, turn the puzzle half round, sledgehammer, turn it back. The back centre goes to the top, the top centre to the front, and the front centre to the back. The corners stay.</p>
+  <figure>
+    <img src="img/s3a.svg" style="max-width:380px;margin:0 auto" alt="Before: the yellow centre at the back, outlined in orange, seen turned round. After the centre cycle the yellow centre is on top; the front and back centres changed too, outlined. Corners unchanged">
+    <figcaption>The centre cycle brings the yellow centre (orange) from the back to the top. Outlined pieces moved.</figcaption>
+  </figure>
+  <div class="player" data-anim="cycle"><p class="pl-cap">Animation of the centre cycle. It needs JavaScript; the picture above shows the same.</p></div>
+  <h3 id="step3b">3b. The side centres</h3>
+  <p><strong>Goal: all four side centres right.</strong> The <strong>side cycle</strong> moves three side centres one place round, and keeps the top, the back and all corners:</p>
+  <pre>R' L R L'  y'  R' L R L'  y2  R' L R L'  y'  L R' L' R</pre>
+  <p>That is: sledgehammer, turn a quarter right, sledgehammer, turn half round, sledgehammer, turn a quarter right (you are back where you started), then the <strong>hedgeslammer</strong> <code>L R' L' R</code>, the sledgehammer's mirror. It moves the left centre to the front, the front centre to the right, and the right centre to the left.</p>
+  <p>The <strong>other side cycle</strong> is the same with a quarter <strong>left</strong> (<code>y</code>) in both places. It moves the centres the other way: right to front, front to left, left to right.</p>
+  <ul>
+    <li><strong>One side centre right:</strong> turn the puzzle so it is at the back. If the front centre belongs on the right, do the side cycle. If it belongs on the left, do the other side cycle. Done.</li>
+    <li><strong>No side centre right:</strong> do the side cycle once, held any way. Now exactly one is right: do the case above.</li>
+  </ul>
+  <figure>
+    <img src="img/s3b.svg" style="max-width:380px;margin:0 auto" alt="Before: yellow on top, the back centre right. The front centre is red and belongs on the right; it is outlined in orange. After the side cycle all centres are right. The left, front and right centres moved, outlined">
+    <figcaption>The front centre (orange) belongs on the right: the side cycle.</figcaption>
+  </figure>
+  <figure>
+    <img src="img/s3b-back.svg" style="max-width:380px;margin:0 auto" alt="Before: yellow on top, the back centre right. The front centre, outlined in orange, belongs on the left. After the other side cycle all centres are right">
+    <figcaption>The front centre (orange) belongs on the left: the other side cycle.</figcaption>
+  </figure>
+  <div class="player" data-anim="sides"><p class="pl-cap">Animation of the side cycle. It needs JavaScript; the first picture above shows the same.</p></div>
+  <p>Step 3 never needs more than one centre cycle and two side cycles. The puzzle is solved.</p>
+
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+  <h2 id="sources">Sources and assumptions</h2>
+  <ul>
+    <li>Method: the usual Skewb beginner's method (a layer first, then the sledgehammer <code>R' L R L'</code>), often taught as the beginner part of Sarah's method.</li>
+    <li>The case rules, the centre cycle and the side cycle as written here were worked out in a Claude Code session (December 2026). The model checks them on every case: all 540 ways the top can be once the white layer is done, and 2000 random scrambles for Step 1.</li>
+    <li>The model assumes a standard Skewb: each turn goes round a corner, moves half the puzzle and is a third of a turn; the centres have no visible turn. Boaz's photos match this.</li>
+  </ul>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+</main>
+<script src="../assets/zoom.js" defer></script>
+<script src="anim.js"></script>
+<script src="../assets/player.js"></script>
+</body>
+</html>
