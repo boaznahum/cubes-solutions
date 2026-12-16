@@ -342,30 +342,28 @@ def pair(name, label, left, right, seq=None, notes=("before", "after"), w=600, s
     f.save(name)
 
 
-def strip(name, label, start, seqs, rot, s=110, w=None, colour=None, track_piece=None, notes=None):
-    """A row of pictures: start, then the state after each move in seqs, with the move over
-    each arrow. Pieces that moved in a frame get a thick outline; track_piece is orange."""
+def strip(name, label, start, seqs, rot, s=110, cols=2, colour=None, track_piece=None):
+    """The start, then the state after each move in seqs, in a grid of `cols` columns. Each picture
+    has a title ("start", "1. D", ...); an arrow joins pictures side by side. Pieces that moved
+    in a picture get a thick outline; track_piece is outlined in orange."""
     states = [start]
     for q in seqs:
         states.append(model.run(q, states[-1]))
-    n = len(states)
-    w = w or int(n * s * 1.9)
     a, b = extent(rot)
-    h = int((b - a) * s) + 70
-    f = Fig(w, h, label)
-    step = w / n
+    cw, ch = s * 2.3, (b - a) * s + 60
+    rows = (len(states) + cols - 1) // cols
+    f = Fig(int(cw * cols), int(ch * rows) + 10, label)
     for i, st in enumerate(states):
-        x = step * (i + 0.5)
-        oy = 18 - a * s
+        r, c = divmod(i, cols)
+        x, top = cw * (c + 0.5), ch * r
+        oy = top + 44 - a * s
         hot = model.changed(states[i - 1], st) if i else ()
         trk = (model.where(st, track_piece)[0],) if track_piece else ()
         Tet(f, x, oy, s, rot).draw(st, colour=colour, hot=[e for e in hot if e not in trk], track=trk)
-        if notes:
-            f.text(x, h - 12, notes[i], 15, cls="muted")
-        if i:
+        f.text(x, top + 28, "start" if i == 0 else f"{i}. {seqs[i - 1]}", 22, True)
+        if c:
             y = oy + (a + b) / 2 * s
-            f.arrow(x - step * 0.62, y + 10, x - step * 0.38, y + 10)
-            f.text(x - step / 2, y - 6, seqs[i - 1], 19, True)
+            f.arrow(x - cw * 0.62, y, x - cw * 0.38, y)
     f.save(name)
 
 
@@ -404,17 +402,21 @@ def fig_turns():
 YELLOW_EDGES = {"FD", "RD", "LD"}
 
 
+STEP1_PICS = {("FR", "F"): "front-right", ("FL", "F"): "front-left", ("FL", "L"): "left-side",
+              ("RL", "L"): "back-left", ("RL", "R"): "back-right"}     # ("FR", "R") is the step-by-step strip
+
+
 def fig_step1():
-    for i, (case, seq) in enumerate(model.STEP1.items(), 1):
+    for case, nm in STEP1_PICS.items():
+        seq = model.STEP1[case]
         before = model.run(model.inverse(seq))
         e = case[0]
         assert model.where(before, "FD") == case
-        assert all(b in model.solved_edges(before) for b in ("RD", "LD"))
         after = model.run(seq, before)
-        assert len(model.solved_edges(after)) == 6
-        pair(f"step1-case{i}.svg",
-             f"Step 1 case {i}, from above the front: before, the green-yellow edge (orange) is at {e}; after {seq} "
-             "it is in the bottom, green on the front",
+        assert all(b in model.solved_edges(after) for b in model.BOTTOM)
+        pair(f"step1-{nm}.svg",
+             f"Step 1, from above the front: before, the green-yellow edge (outlined in orange) is at {e}, green "
+             f"on the {dict(F='front', R='right', L='left')[case[1]]} face; after {seq} it is in the front's bottom",
              (before, TOP, dict(colour=YELLOW_EDGES, track=(e,))),
              (after, TOP, dict(colour=YELLOW_EDGES, track=("FD",))), seq)
 
@@ -422,27 +424,15 @@ def fig_step1():
 SIDE = view(-25, -45)    # from the front right, a little below: F, R and the yellow bottom
 
 
-def fig_step1_rule():
-    """Draft: the Step 1 rule, step by step for the right side, and the back-edge cases."""
-    seq = model.STEP1_RULE[("FR", "R")]
+def fig_step1_strip():
+    """The Step 1 rule step by step, green on the right face."""
+    seq = model.STEP1[("FR", "R")]
     start = model.run(model.inverse(seq))
-    strip("step1-rule-side.svg", "Green on the right face, step by step, seen from the front right and a little "
-          "below. Start: the green-yellow edge (orange) is on the front's right side, green on the right face. "
+    strip("step1-side-steps.svg", "Green on the right face, step by step, seen from the front right and a little "
+          "below. Start: the green-yellow edge (outlined in orange) is on the front's right side, green on the right face. "
           "D moves the bottom so the front's bottom spot is under the right face. R' drops the edge into it, "
           "yellow down. D' turns the bottom back: the edge is in the front's bottom",
-          start, seq.split(), SIDE, s=125, w=1000, colour=YELLOW_EDGES, track_piece="FD",
-          notes=("start", "spot under R", "edge drops in", "bottom back"))
-    for key, nm, txt in ((("RL", "L"), "back-left", "green on the left face"),
-                         (("RL", "R"), "back-right", "green on the right face")):
-        seq = model.STEP1_RULE[key]
-        before = model.run(model.inverse(seq))
-        assert model.where(before, "FD") == key
-        after = model.run(seq, before)
-        assert all(b in model.solved_edges(after) for b in model.BOTTOM)
-        pair(f"step1-rule-{nm}.svg", f"From above the front: the green-yellow edge (orange) is the back top edge, "
-             f"{txt}. After {seq} it is in the front's bottom",
-             (before, TOP, dict(colour=YELLOW_EDGES, track=("RL",))),
-             (after, TOP, dict(colour=YELLOW_EDGES, track=("FD",))), seq)
+          start, seq.split(), SIDE, s=125, colour=YELLOW_EDGES, track_piece="FD")
 
 
 def fig_kick():
@@ -500,7 +490,7 @@ def fig_step2():
         others = [e for e in model.TOP if e != "FR"]
         pair(f"step2-alg{i}.svg",
              f"Step 2, algorithm {i}, from above the front: before, the three top edges are each in another edge's place; "
-             f"the front right edge (orange) belongs {'on the front left' if i == 1 else 'at the back'}. "
+             f"the front right edge (outlined in orange) belongs {'on the front left' if i == 1 else 'at the back'}. "
              f"After {alg} all are home",
              (before, TOP, dict(hot=others, track=("FR",))),
              (after, TOP, dict(hot=[e for e in model.TOP if e != dest], track=(dest,))), alg)
@@ -551,7 +541,7 @@ if __name__ == "__main__":
     fig_step1_goal()
     fig_step1()
     fig_kick()
-    fig_step1_rule()
+    fig_step1_strip()
     fig_step2_goal()
     fig_step2()
     fig_step3()

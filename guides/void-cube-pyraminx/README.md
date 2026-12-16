@@ -8,7 +8,7 @@ The QiYi MoFangGe Tori Void Pyraminx, model MFG2079 (from the box Boaz photograp
 
 | File | What it is |
 | --- | --- |
-| `index.html` | The page: pieces, holding and notation, Step 1 (yellow edges, 6 cases + the "kick"), Step 2 (top edges to their places, Algorithms 1 and 2), Step 3 (flip two, Algorithm 3), assumptions, sources |
+| `index.html` | The page: pieces, holding and notation, Step 1 (yellow edges: one rule, front or side, + the "kick"), Step 2 (top edges to their places, Algorithms 1 and 2), Step 3 (flip two, Algorithm 3), assumptions, sources |
 | `model.py` | Edges only (centres don't move). Face turns F R L D and turning the whole puzzle. Checks every sequence on the page, and solves 3000 scrambles with the page's method |
 | `figures.py` | Draws the puzzle rounded, like the real one (Boaz asked for less pyramid, 2026-12-16): the flat model is pushed onto a smooth convex body, and only the parts facing you are drawn. Draws `img/hold.svg`, `img/turns.svg`, `img/step1-*.svg`, `img/step2-alg1.svg`, `img/step2-alg2.svg`, `img/step3.svg` and `img/icon.svg` from `model.py` states |
 | `img/photo.png` | Boaz's photo of the puzzle (scrambled), background removed with `rembg` (isnet-general-use model) |
@@ -21,7 +21,7 @@ The page says it's a Pyraminx turned inside out (Boaz asked for the note, 2026-1
 
 From the QY Toys leaflet "Void Cube Pyraminx Tutorial" (in the box; photos of it were in Boaz's first message, 2026-12-16):
 
-1. Yellow down. Solve the 3 yellow edges. The leaflet shows only two cases (`F`, `F'`); the page adds cases 3–6 (`D R' D'`, `D' L D`, `R' F R`, `L F' L'`) and "in the bottom, wrong: hold that spot in front, `F`". These were found by `step1_table()` in `model.py` (shortest sequences that keep the other two yellow edges).
+1. Yellow down. Solve the 3 yellow edges with one rule (Boaz asked for fewer cases, 2026-12-16). Hold the edge's other colour (say green) in front and find the face showing its green sticker. The front: `F` or `F'` (the leaflet's two cases). A side: turn `D` so the front's bottom spot is under that side, turn that side to drop the edge in, undo `D` (`D R' D'`, `D' L D`, `D' L' D`, `D R D'`). In the bottom but wrong: hold that spot in front, `F`. The side moves were found with `step1_table()` in `model.py` and are checked against the rule.
 2. Top edges to their places: Algorithm 1 `F' L F L'` or Algorithm 2 `F R' F' R`. Recognition (ours, not the leaflet's): the front-right edge belongs on the front-left → 1; at the back top → 2. The leaflet calls this "Solve the fourth edge".
 3. Flip the two flipped top edges: Algorithm 3 `L' R L R' F R' F' R`, good edge at the back.
 
