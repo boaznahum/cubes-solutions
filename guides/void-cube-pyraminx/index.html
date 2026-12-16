@@ -113,6 +113,11 @@
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <h2 id="step2">4. Step 2: the top edges to their places</h2>
   <p><strong>Goal: each top edge between the two faces of its colours. It may still be the wrong way round.</strong></p>
+  <p>"In its place" means the edge sits between the two faces it belongs to: the green-red edge between the green front and the red left face. "The wrong way round" means it is there but flipped: its green half is on the red face and its red half on the green face. Step 2 doesn't care about that. Step 3 fixes it.</p>
+  <figure>
+    <img src="img/step2-goal.svg" style="max-width:560px;margin:0 auto" alt="Two ways an edge can sit in its place, from above the front. Left: the front left edge the right way round, green on the front and red on the left. Right: the same edge in the same place the wrong way round (outlined), red on the front and green on the left; the front right edge is flipped too">
+    <figcaption>Left: the top edges in place and the right way round. Right: also in place, which is enough for Step 2, but the two outlined edges are the wrong way round. The front-left one has red on the front and green on the left. Step 3 flips them back.</figcaption>
+  </figure>
   <p>Keep yellow down. Look at the 3 top edges. <strong>If one is in its place, all three are</strong>: go to Step 3. Otherwise each is in another one's place. Hold any face in front and look at the <strong>edge on the front's right side</strong>. Where does it belong?</p>
   <ul>
     <li>It has the colours of the front and left faces: it belongs on the front's left side. Do <strong>Algorithm 1</strong>: <code>F' L F L'</code></li>

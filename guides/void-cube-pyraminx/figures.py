@@ -410,12 +410,31 @@ def fig_step1_goal():
          "it. Left from the front and below, right from above the front; the top edges are grey",
          (model.SOLVED, LOW, dict(colour=YELLOW_EDGES)), (model.SOLVED, TOP, dict(colour=YELLOW_EDGES)),
          notes=("from the front, below", "from above the front"))
-    p = os.path.join(OUT, "step1-goal.svg")                 # no arrow: these are two views of one state
-    svg = open(p).read()
+    no_arrow("step1-goal.svg")                              # two views of one state
+
+
+def no_arrow(name):
+    """Take the arrow out of a pair: the two sides are not before and after."""
     import re
+    p = os.path.join(OUT, name)
+    svg = open(p).read()
     svg = re.sub(r'<path d="M[^"]*" class="flow"[^>]*/>', "", svg)
     svg = re.sub(r'<path d="M[^"]*" class="flowhead"/>', "", svg)
     open(p, "w").write(svg)
+
+
+def fig_step2_goal():
+    """What 'in its place but the wrong way round' looks like: the front-left edge both ways."""
+    flipped = model.run(model.inverse(model.ALG3))
+    assert model.changed(flipped, model.SOLVED) == ["FL", "FR"]
+    assert model.piece_at(flipped, "FL") == ("FL", True)   # same piece, same place, colours swapped
+    pair("step2-goal.svg", "Two ways an edge can sit in its place, from above the front. Left: the front left "
+         "edge the right way round, green on the front and red on the left. Right: the same edge "
+         "in the same place the wrong way round (outlined), red on the front and green on the left; the front right "
+         "edge is flipped too",
+         (model.SOLVED, TOP, dict()), (flipped, TOP, dict(hot=("FL", "FR"))),
+         notes=("right way round", "wrong way round (outlined)"), s=175)
+    no_arrow("step2-goal.svg")
 
 
 def fig_step2():
@@ -479,6 +498,7 @@ if __name__ == "__main__":
     fig_step1_goal()
     fig_step1()
     fig_kick()
+    fig_step2_goal()
     fig_step2()
     fig_step3()
     fig_icon()
