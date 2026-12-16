@@ -63,9 +63,10 @@ def axes(n):
     return [tuple(1 if k == j else 0 for k in range(3)) for j in range(3) if n[j] == 0]
 
 
-def cube(f, st, ox, oy, s=34, hot=(), track=(), grey=(), out=()):
+def cube(f, st, ox, oy, s=34, hot=(), track=(), grey=(), out=(), tag=False):
     """Draw the cube: U, F, R faces. hot = positions to outline thick; track = orange outline;
-    out = black-and-white outline (the edge an insert pushes out)."""
+    out = black-and-white outline (the edge an insert pushes out).
+    tag: give each sticker a data-k attribute (sticker_key), so the animation player can recolour it."""
     for n in VIEW:
         u, v = axes(n)
         face_c = tuple(1.5 * k for k in n)
@@ -83,10 +84,21 @@ def cube(f, st, ox, oy, s=34, hot=(), track=(), grey=(), out=()):
                 f.p.append(f'<polygon points="{q}" fill="#c9c7c0" class="ln" stroke-width="1"/>')
                 continue
             col = COL[model.sticker(st, p, n)]
-            f.p.append(f'<polygon points="{q}" fill="{col}" class="ln" stroke-width="1"/>')
+            k = f' data-k="{sticker_key(p, n)}"' if tag else ""
+            f.p.append(f'<polygon{k} points="{q}" fill="{col}" class="ln" stroke-width="1"/>')
     # outlines on top, so neighbours don't cover them
-    for p, cls, w in ([(p, "hot", 4) for p in hot] + [(p, "ln", 9) for p in track] + [(p, "track", 4.5) for p in track]
-                      + [(p, "ln", 9) for p in out] + [(p, "outw", 4.5) for p in out]):
+    outlines(f, ox, oy, s, [(p, "hot", 4) for p in hot] + [(p, "ln", 9) for p in track] + [(p, "track", 4.5) for p in track]
+             + [(p, "ln", 9) for p in out] + [(p, "outw", 4.5) for p in out])
+
+
+def sticker_key(p, n):
+    """A name for the sticker at position p facing n, e.g. '1,1,0:0,1,0'."""
+    return ",".join(map(str, p)) + ":" + ",".join(map(str, n))
+
+
+def outlines(f, ox, oy, s, items):
+    """Outline pieces: items = (position, class, width)."""
+    for p, cls, w in items:
         for n in VIEW:
             ax = [i for i in range(3) if n[i]][0]
             if p[ax] != n[ax]:
@@ -298,6 +310,178 @@ def fig_icon():
     print("wrote img/icon.svg")
 
 
+# ---------------------------------------------------------------- animations (anim.js)
+
+def layer_path(axis, at, forward):
+    """An arrow along a layer of the cube, on the two side faces you see.
+    axis 1 (a horizontal layer at height `at`): forward = its front goes to the right (like D, E).
+    axis 0 (a vertical layer at x = `at`): forward = its front goes up (like R)."""
+    if axis == 1:
+        p = [(-1.3, at, O), (1.5, at, O), (O, at, 1.5), (O, at, -1.3)]
+    else:
+        p = [(at, -1.3, O), (at, 1.5, O), (at, O, 1.5), (at, O, -1.3)]
+    return p if forward else list(reversed(p))
+
+
+def move_path(mv):
+    """The arrow's path for one move (or a whole-cube turn y), in cube coordinates."""
+    face, suf = mv[0], mv[1:]
+    prime = suf == "'"
+    if face in "UDEy":
+        at = {"U": 1, "D": -1, "E": 0, "y": 0}[face]
+        forward = face in "DE"                    # D and E: the front goes right; U and y: left
+        return layer_path(1, at, forward != prime)
+    if face in "RLM":
+        at = {"R": 1, "L": -1, "M": 0}[face]
+        forward = face == "R"                     # R: the front goes up; L and M: down
+        return layer_path(0, at, forward != prime)
+    if face == "F":                               # a ring on the front face, clockwise as you look at it
+        ts = [math.radians(-60 + 280 * i / 30) for i in range(31)]
+        path = [(1.0 * math.sin(t), 1.0 * math.cos(t), O) for t in ts]
+        return path[::-1] if prime else path
+    raise ValueError(mv)
+
+
+def move_arrow(f, mv, ox, oy, s):
+    """The arrow for one move (or a whole-cube turn y) on the picture."""
+    face, suf = mv[0], mv[1:]
+    path = move_path(mv)
+    w = 9 if face == "y" else 6                   # the whole cube: a thicker arrow
+    arrow3d(f, path, ox, oy, s, w=w)
+    if suf == "2":                                # the label sits past the arrowhead, off the cube
+        hx, hy = proj(path[-1], ox, oy, s)
+        left = hx < ox
+        f.text(hx - 12 if left else hx + 12, hy + 7, "×2", 20, True, anchor="end" if left else "start")
+
+
+def check_arrows():
+    """Each arrow points the way its move turns: a piece on the front face where the arrow
+    crosses it moves along the arrow."""
+    import itertools
+    for face, suf in itertools.product("UDERLMF", ["", "'"]):
+        mv = face + suf
+        path = move_path(mv)
+        front = [q for q in path if q[2] == O]
+        st = model.run(mv)
+        n = 0
+        for a, b in zip(front, front[1:]):                           # every piece the arrow crosses
+            for t in [k / 20 for k in range(20)]:
+                x, y = (a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t)
+                p = (round(x), round(y), 1)
+                if p not in model.PIECES or abs(x - p[0]) > 0.35 or abs(y - p[1]) > 0.35:
+                    continue
+                q = next(q for q in model.PIECES if st[q][0] == p)   # where the piece from p went
+                d = tuple(v - u for u, v in zip(a, b))
+                along = sum(di * (qi - pi) for di, qi, pi in zip(d, q, p))
+                assert along >= 0, mv            # never against the arrow (a corner turns onto the side: 0)
+                n += along > 0
+        assert n, mv
+    print("ok  every move arrow points the way the model turns")
+
+
+def apply(st, mv):
+    """One move on a model state; y = turn the whole cube like U."""
+    if mv[0] == "y":
+        for _ in range({"": 1, "2": 2, "'": 3}[mv[1:]]):
+            st = model.whole(st, model.Y)
+        return st
+    return model.run(mv, st)
+
+
+VISIBLE = [(p, n) for n in VIEW for p in model.PIECES if p[[i for i in range(3) if n[i]][0]] == n[[i for i in range(3) if n[i]][0]]]
+
+
+def anim_data(start, rounds, label, track=None):
+    """A player's data. rounds: (title, caption, moves); track(round index, state) -> positions
+    to outline in orange. The base picture has every sticker tagged and every outline and arrow
+    hidden; each step gives the sticker colours after the move and what to outline."""
+    w, h, s, ox, oy = 360, 330, 46, 180, 172
+    f = Fig(w, h, label)
+    cube(f, start, ox, oy, s, tag=True)
+    shown = sorted({p for p, n in VISIBLE})
+    for p in shown:
+        f.p.append(f'<g data-hot="{p}" style="display:none">')
+        outlines(f, ox, oy, s, [(p, "hot", 4)])
+        f.p.append(f'</g><g data-trk="{p}" style="display:none">')
+        outlines(f, ox, oy, s, [(p, "ln", 9), (p, "track", 4.5)])
+        f.p.append("</g>")
+    for mv in sorted({m for _, _, ms in rounds for m in ms}):
+        f.p.append(f'<g data-mv="{mv}" style="display:none">')
+        move_arrow(f, mv, ox, oy, s)
+        f.p.append("</g>")
+    keys = [sticker_key(p, n) for p, n in VISIBLE]
+
+    def frame(st, prev, mv, r):
+        trk = [str(p) for p in (track(r, st) if track else ())]
+        hot = [] if (prev is None or mv[0] == "y") else [str(p) for p in changed(prev, st) if str(p) not in trk]
+        return {"c": [COL[model.sticker(st, p, n)] for p, n in VISIBLE], "hot": hot, "trk": trk}
+
+    st, steps = start, []
+    for r, (_, _, moves) in enumerate(rounds):
+        for mv in moves:
+            nxt = apply(st, mv)
+            steps.append(dict(frame(nxt, st, mv, r), t=mv, g=r, a=mv))
+            st = nxt
+    base = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" role="img" '
+            f'aria-label="{label}">{STYLE}' + "\n".join(f.p) + "</svg>")
+    data = {"base": base, "keys": keys, "dur": 900, "start": frame(start, None, "", 0),
+            "groups": [{"label": t, "cap": c, "moves": [[m, False] for m in ms]} for t, c, ms in rounds],
+            "steps": steps}
+    return data, st
+
+
+def fix_rounds():
+    """The fix as rounds of moves: E, then the five inserts of the insert-by-insert picture."""
+    p0 = model.parity_case()
+    steps, end = model.fix_steps(model.run("E", p0))
+    turn = {1: "y", 2: "y2", 3: "y'"}
+    uturn = {1: "U", 2: "U2", 3: "U'"}
+    names = {model.RIGHT: "right insert", model.LEFT: "left insert"}
+    rounds = [("E", "the middle layer turned: the parity is gone, the middle edges are one slot along.", ["E"])]
+    placed = []                                    # the home of the edge each round puts in
+    for i, (held, k, u, alg, pl) in enumerate(steps):
+        pre = [m for m in (turn.get(k % 4), uturn.get(u)) if m]
+        moves = pre + alg.split()
+        title = ("1. lift one out" if pl is None else f"{i + 1}. {names[alg]}")
+        cap = ("a yellow edge went in, a middle edge came up." if pl is None
+               else ("its slot's edge came up: put it in next." if i < len(steps) - 1
+                     else "the middle layer is done; a yellow edge is back on top. Now Steps 4 to 6."))
+        rounds.append((title, cap, moves))
+        st = held
+        for m in [m for m in (uturn.get(u),) if m]:
+            st = model.run(m, st)
+        placed.append(st[model.TOP_EDGES["F"]][0])
+    return p0, rounds, placed, end
+
+
+def animations():
+    """Write anim.js: the fix (E and the five inserts) and Ruwix's sequence, from the model."""
+    import json
+    out = {}
+    p0, rounds, placed, end = fix_rounds()
+
+    def track(r, st):
+        if r == 0:                                  # round E: the two swapped corners (E doesn't move them)
+            return [p for p in model.PIECES if st[p][0] in (model.UFL, model.UFR)]
+        home = placed[r - 1]                        # the edge this round puts in
+        return [p for p in model.PIECES if st[p][0] == home]
+    out["fix"], last = anim_data(p0, rounds, "Animation of the fix: E, then the middle layer insert by insert",
+                                 track)
+    assert last == end and model.two_layers_done(last)
+    m = next(m for m in (model.I, model.Y, model.mul(model.Y, model.Y), model.transpose(model.Y))
+             if all(model.whole(last, m)[q] == (q, model.I) for q in model.MIDDLE + model.BOTTOM))
+    assert model.ll_group_ok(model.whole(last, m))
+    out["ruwix"], last = anim_data(model.parity_case(),
+                                   [(model.RUWIX, "the bottom two layers are as before; the top is a normal "
+                                     "last layer. Now Steps 4 to 6.", model.RUWIX.split())],
+                                   "Animation of Ruwix's sequence on the parity case")
+    assert last == model.run(model.RUWIX, model.parity_case()) and model.ll_group_ok(last)
+    with open(os.path.join(HERE, "anim.js"), "w") as fh:
+        fh.write("// Generated by figures.py from model.py. Do not edit by hand.\n")
+        fh.write("window.ANIM = " + json.dumps(out, separators=(",", ":")) + ";\n")
+    print("wrote anim.js")
+
+
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     fig_problem()
@@ -311,3 +495,5 @@ if __name__ == "__main__":
     fig_ruwix(2, "ruwix.svg")
     fig_ruwix(3, "ruwix-wide.svg")
     fig_icon()
+    check_arrows()
+    animations()
