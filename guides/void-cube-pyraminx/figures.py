@@ -169,16 +169,32 @@ def sticker_fill(st, e, f, colour=None):
     return tint(col, lit)
 
 
+IVY = False       # True: draw the Ivy Mastermorphix look (curved centres, leaves to the tips, no holes)
+
+
+def ivy_arc(c, p, q, n=10, bow=0.25):
+    """Points from p to q along a curve that bows in towards the face centre c (an Ivy centre's side)."""
+    m = lerp(c, lerp(p, q, 0.5), bow)
+    return [lerp(lerp(p, m, t), lerp(m, q, t), t) for t in (i / n for i in range(n + 1))]
+
+
 def face_parts(f):
     """3D polygons of face f (on the flat tetrahedron): the centre, the hole, and each
     edge's strip {edge name: polygon}."""
     vs = model.FACES[f]
     c = tuple(sum(V[v][i] for v in vs) / 3 for i in range(3))
-    inner = {v: lerp(c, V[v], INNER) for v in vs}
+    inner = {v: lerp(c, V[v], 0.9 if IVY else INNER) for v in vs}
     strips = {}
     for a, b in ((vs[0], vs[1]), (vs[1], vs[2]), (vs[2], vs[0])):
-        strips[model.edge_name({a, b})] = [V[a], V[b], inner[b], inner[a]]
-    centre = [inner[v] for v in vs]
+        if IVY:   # a leaf: the edge, then the curved side of the centre back
+            strips[model.edge_name({a, b})] = [V[a], V[b]] + ivy_arc(c, inner[b], inner[a])
+        else:
+            strips[model.edge_name({a, b})] = [V[a], V[b], inner[b], inner[a]]
+    if IVY:
+        centre = [p for a, b in ((vs[0], vs[1]), (vs[1], vs[2]), (vs[2], vs[0]))
+                  for p in ivy_arc(c, inner[a], inner[b])[:-1]]
+    else:
+        centre = [inner[v] for v in vs]
     e1 = tuple(x - y for x, y in zip(V[vs[0]], c))
     k = math.sqrt(model.dot(e1, e1)); e1 = mulk(1 / k, e1)
     e2 = model.cross(model.normal(f), e1)
@@ -562,7 +578,7 @@ def fig_step3():
          "L' R L R'", seq2="F R' F' R")
 
 
-def fig_icon(pitch=-19.5, yaw=60, name="icon.svg", size=64, margin=4, holes=0.3):
+def fig_icon(pitch=-19.5, yaw=60, name="icon.svg", size=64, margin=4, holes=0.3, title="Void Cube Pyraminx"):
     """The menu icon: the puzzle seen straight at its front left tip, so green, red and yellow show
     equally, each with its hole. Fitted to the box."""
     rot = view(pitch, yaw)
@@ -577,7 +593,7 @@ def fig_icon(pitch=-19.5, yaw=60, name="icon.svg", size=64, margin=4, holes=0.3)
     s = (size - 2 * margin) / max(max(xs) - min(xs), max(ys) - min(ys))
     ox = size / 2 - s * (max(xs) + min(xs)) / 2
     oy = size / 2 - s * (max(ys) + min(ys)) / 2
-    f = Fig(size, size, "Void Cube Pyraminx")
+    f = Fig(size, size, title)
     o = Tet(f, ox, oy, s, rot)
     o.hole_min = holes
     o.draw(model.SOLVED)
@@ -587,8 +603,22 @@ def fig_icon(pitch=-19.5, yaw=60, name="icon.svg", size=64, margin=4, holes=0.3)
         svg = svg.replace(a_, b_)
     with open(os.path.join(OUT, name), "w") as fh:
         fh.write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {size} {size}" role="img" '
-                 'aria-label="Void Cube Pyraminx">\n' + svg + "\n</svg>\n")
+                 f'aria-label="{title}">\n' + svg + "\n</svg>\n")
     print("wrote img/" + name)
+
+
+def fig_ivy_icon():
+    """The menu icon of the Ivy Mastermorphix, the same puzzle in another shape: curved centres,
+    leaves from tip to tip, no holes, thick black grooves as on the real one. Same view as icon.svg."""
+    global IVY
+    IVY = True
+    try:
+        fig_icon(name="icon-ivy.svg", holes=9, title="Ivy Mastermorphix")
+    finally:
+        IVY = False
+    p = os.path.join(OUT, "icon-ivy.svg")
+    svg = open(p).read().replace('stroke-width="0.7"', 'stroke-width="1.6"')
+    open(p, "w").write(svg)
 
 
 # ---------------------------------------------------------------- cheat sheet (cheat-sheet.html)
@@ -707,5 +737,6 @@ if __name__ == "__main__":
     fig_step2()
     fig_step3()
     fig_icon()
+    fig_ivy_icon()
     fig_cheat()
     animations()

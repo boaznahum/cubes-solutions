@@ -4,6 +4,10 @@ Page: https://boaznahum.github.io/cubes-solutions/guides/void-cube-pyraminx/
 
 The QiYi MoFangGe Tori Void Pyraminx, model MFG2079 (from the box Boaz photographed, 2026-12-16), designed by Walaber Puzzles. Shop pages: https://www.cubezz.com/Buy-8767-QiYi+MoFangGe+TORI+Void+Pyraminx.html and https://www.ziicube.com/QY-Void-Pyraminx. The leaflet calls it "Void Cube Pyraminx", so the page does too. Each face has a centre with a hole; the centres turn in place but never move. The only moving pieces are 6 edges: long strips from tip to tip, one sticker on each of the two faces beside the edge. A turn is one face (centre + its 3 edges) turned a third of a turn.
 
+## Ivy Mastermorphix: the same puzzle
+
+Boaz's QiYi Ivy Mastermorphix (photos 2026-12-16) is the same puzzle in another shape: 4 face centres (big curved triangles, the Ivy Cube's turning corners) that turn in place, 6 two-colour leaves from tip to tip, and 4 small fixed tips. A turn is one face (centre + its 3 leaves). Its colours go round the tips the same way as the model's (tip without yellow: red, blue, green clockwise; tip without red: blue, yellow, green). Boaz's mid-turn photos show the green face turning with its 3 leaves. The main menu lists both names on one entry, with both icons (`img/icon.svg`, `img/icon-ivy.svg`, both drawn by `figures.py`; `IVY = True` switches the drawing to curved centres and no holes). Next: put both puzzles on this page (photo of each, one method), once the current work on the page is done.
+
 ## Files
 
 | File | What it is |
