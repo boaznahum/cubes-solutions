@@ -5,6 +5,7 @@ Each SVG carries its own light/dark colours, so it works as a plain <img>.
 """
 import math
 import os
+import textwrap
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "img")
@@ -51,9 +52,14 @@ def pt(cx, cy, r, d):
 
 
 class Fig:
-    def __init__(self, w, h, title):
+    def __init__(self, w, h, title, wrap=False):
+        """wrap=True (narrow pictures for phones): break the title into lines that fit the width;
+        self.top is then the extra height the title takes, to push the rest down by."""
         self.w, self.h, self.parts = w, h, []
-        self.text(24, 30, title, size=15, bold=True)  # -> 17
+        lines = textwrap.wrap(title, int((w - 48) / 9.6)) if wrap and title else [title]
+        for k, line in enumerate(lines):
+            self.text(24, 30 + 22 * k, line, size=15, bold=True)  # -> 17
+        self.top = 22 * (len(lines) - 1)
 
     def add(self, s):
         self.parts.append(s)
@@ -126,6 +132,25 @@ def star_points(cx, cy, R, r):
     for k in range(12):
         pts.append(pt(cx, cy, R if k % 2 else r, 30 * k))
     return "M" + "L".join(f"{x:.1f} {y:.1f}" for x, y in pts) + "Z"
+
+
+def notes(f, y, lines, narrow, size=11.5, step=17, cls="quiet"):
+    """Footnote lines at x=24 from y down. Narrow pictures wrap each line to fit the width.
+    Returns the y of the next line."""
+    for line in lines:
+        for part in (textwrap.wrap(line, int((f.w - 48) / 7.3)) if narrow else [line]):
+            f.text(24, y, part, size=size, cls=cls)
+            y += step
+    return y
+
+
+def cell(i, n, cols, xs):
+    """Picture i of n laid out cols to a row at the x centres xs (one row's worth, evenly spaced).
+    Returns (x, row). A short last row is centred."""
+    row = i // cols
+    in_row = min(cols, n - row * cols)
+    gap = xs[1] - xs[0] if len(xs) > 1 else 0
+    return xs[i % cols] + gap * (cols - in_row) // 2, row
 
 
 def hold():
@@ -211,8 +236,10 @@ def notation():
     f.save("notation.svg")
 
 
-def step1():
-    f = Fig(760, 320, "Start with the cut clear and the disc one colour")
+def step1(narrow=False):
+    """Three front views. Wide: one row (step1-wide.svg). Narrow, for phones: 2 + 1 (step1.svg)."""
+    title = "Start with the cut clear and the disc one colour"
+    f = Fig(520, 560, title, wrap=True) if narrow else Fig(760, 320, title)
     cy, R = 160, 72
 
     def disc(cx, left, right):
@@ -222,12 +249,15 @@ def step1():
     views = [(130, 0, "cut", "discB", "Ready: the cut runs between pieces", "/ can turn"),
              (380, 30, "bad", "discB", "Blocked: a layer is between clicks", "finish the turn with F or H"),
              (630, 0, "cut", "discA", "Disc split: two colours in front", "do one / before Step 2")]
-    for cx, off, cut, right, a, b in views:
+    for i, (cx, off, cut, right, a, b) in enumerate(views):
+        if narrow:
+            cx, row = cell(i, 3, 2, (130, 390))
+            cy = 160 + f.top + 240 * row
         f.layer(cx, cy, R, off=off, labels=False, cut=cut, ext=12)
         disc(cx, "discA", "discA" if right == "discB" else "discB")
         f.text(cx, cy + R + 44, a, size=11.5, bold=True, anchor="middle")
         f.text(cx, cy + R + 62, b, size=11.5, cls="quiet", anchor="middle")
-    f.save("step1.svg")
+    f.save("step1.svg" if narrow else "step1-wide.svg")
 
 
 def step2():
@@ -302,33 +332,45 @@ def before_after(f, x1, x2, cy, R, seq, short, base, cls):
     return [(src[p], dst[p]) for p in sorted(moving)]
 
 
-def step3():
-    """What A moves (step3-a.svg) and what the two 3-cycles move (step3-cycles.svg). Read from the model."""
+def step3(narrow=False):
+    """What A moves (step3-a.svg) and what the two 3-cycles move (step3-cycles.svg). Read from the model.
+    Wide (-wide.svg): the two before/after pairs side by side. Narrow, for phones: one pair per row."""
     import model
     A = model.A
-    f = Fig(760, 318, "A swaps two neighbours in each layer")
+    suffix = ".svg" if narrow else "-wide.svg"
+    title = "A swaps two neighbours in each layer"
+    f = Fig(390, 560, title, wrap=True) if narrow else Fig(760, 318, title)
+    GAP = 200                        # narrow: from one pair to the next
     R, cyA = 50, 158
-    f.text(24, 66, "A = / H' / F' H / F /", size=14, bold=True)
-    for (x1, x2), base, cls, layer in (((85, 285), 0, "topc", "front"), ((455, 655), 6, "botc", "back")):
-        mv = before_after(f, x1, x2, cyA, R, A, "A", base, cls)
-        f.text((x1 + x2) / 2, cyA + R + 38, f"{layer}: " + " and ".join(sorted({a for a, _ in mv})) + " swap",
+    # (x before, x after, y offset) of each pair
+    spots = [(95, 295, f.top), (95, 295, f.top + GAP)] if narrow else [(85, 285, 0), (455, 655, 0)]
+    f.text(24, 66 + f.top, "A = / H' / F' H / F /", size=14, bold=True)
+    for (x1, x2, dy), base, cls, layer in zip(spots, (0, 6), ("topc", "botc"), ("front", "back")):
+        mv = before_after(f, x1, x2, cyA + dy, R, A, "A", base, cls)
+        f.text((x1 + x2) / 2, cyA + dy + R + 38, f"{layer}: " + " and ".join(sorted({a for a, _ in mv})) + " swap",
                size=11.5, anchor="middle")
-    f.text(24, cyA + R + 64, "A swaps the two pieces at the lower end of the slice, in both layers at once. "
-                             "Nothing else moves.", size=11.5, cls="quiet")
-    f.text(24, cyA + R + 82, "Letters are front pieces, numbers are back pieces. Back layer seen from the front.",
-           size=11.5, cls="quiet")
-    f.save("step3-a.svg")
+    y = notes(f, cyA + spots[1][2] + R + 64,
+              ["A swaps the two pieces at the lower end of the slice, in both layers at once. Nothing else moves.",
+               "Letters are front pieces, numbers are back pieces. Back layer seen from the front."], narrow, step=18)
+    if narrow:
+        f.h = y
+    f.save("step3-a" + suffix)
 
-    f = Fig(760, 300, "The two 3-cycles: A, turn F, A, turn F back")
+    title = "The two 3-cycles: A, turn F, A, turn F back"
+    f = Fig(390, 560, title, wrap=True) if narrow else Fig(760, 300, title)
+    GAP = 216
+    spots = [(95, 295, f.top), (95, 295, f.top + GAP)] if narrow else [(85, 285, 0), (455, 655, 0)]
     for_cycles = [(f"{A} F' {A} F", "A F' A F", "one step back"), (f"{A} F {A} F'", "A F A F'", "two steps back")]
-    for (seq, sh, what), (x1, x2) in zip(for_cycles, ((85, 285), (455, 655))):
-        mv = before_after(f, x1, x2, 140, R, seq, sh, 0, "topc")
+    for (seq, sh, what), (x1, x2, dy) in zip(for_cycles, spots):
+        mv = before_after(f, x1, x2, 140 + dy, R, seq, sh, 0, "topc")
         assert dict(mv)["LD"] == ("RD" if what == "one step back" else "R")
-        f.text((x1 + x2) / 2, 140 + R + 38, f"the piece at LD moves {what}", size=11.5, bold=True, anchor="middle")
-        f.text((x1 + x2) / 2, 140 + R + 56, ", ".join(f"{a} → {b}" for a, b in mv), size=11.5, anchor="middle")
-    f.text(24, 274, "Coloured = moves, grey = stays put. Letters follow the pieces.", size=11.5, cls="quiet")
-    f.text(24, 291, "Only the front layer changes: the back layer doesn't move.", size=11.5, cls="quiet")
-    f.save("step3-cycles.svg")
+        f.text((x1 + x2) / 2, 140 + dy + R + 38, f"the piece at LD moves {what}", size=11.5, bold=True, anchor="middle")
+        f.text((x1 + x2) / 2, 140 + dy + R + 56, ", ".join(f"{a} → {b}" for a, b in mv), size=11.5, anchor="middle")
+    y = notes(f, 274 + spots[1][2], ["Coloured = moves, grey = stays put. Letters follow the pieces.",
+                                     "Only the front layer changes: the back layer doesn't move."], narrow)
+    if narrow:
+        f.h = y
+    f.save("step3-cycles" + suffix)
 
 
 def step4_a():
@@ -362,12 +404,19 @@ def step4():
     f.save("step4.svg")
 
 
-def slice_move():
-    """The / move seen from above: before, flipping, after. Back row on top, front row below."""
-    f = Fig(760, 330, "How to do / : hold the left half, roll the right half over")
-    y0, cw, ch = 96, 92, 58          # top of the block, cell width, cell height
+def slice_move(narrow=False):
+    """The / move seen from above: before, flipping, after. Back row on top, front row below.
+    Wide: one row (slice-wide.svg). Narrow, for phones: 2 + 1 (slice.svg)."""
+    title = "How to do / : hold the left half, roll the right half over"
+    f = Fig(540, 600, title, wrap=True) if narrow else Fig(760, 330, title)
+    cw, ch = 92, 58                  # cell width, cell height
+    # top-left of each panel: wide in one row; narrow 2 on the first row, the third centred below
+    if narrow:
+        org = [(24, f.top), (284, f.top), (170, f.top + 236)]
+    else:
+        org = [(24, 0), (272, 0), (528, 0)]
 
-    def block(x, br, fr, flip=False):
+    def block(x, y0, br, fr, flip=False):
         cells = [(x, y0, "botc"), (x + cw, y0, br), (x, y0 + ch, "topc"), (x + cw, y0 + ch, fr)]
         for cx, cy, cls in cells:
             dx = 14 if (flip and cx > x) else 0
@@ -377,17 +426,19 @@ def slice_move():
               f'class="cut" stroke-width="3" stroke-dasharray="7 4"/>')
 
     # 1. before
-    x = 24
-    f.text(x, 70, "1. Line up the cut", bold=True)
-    block(x, "botc", "topc")
-    for dx, dy, s in ((0.5, 0.5, "back"), (0.5, 1.5, "front"), (1.5, 0.5, "back"), (1.5, 1.5, "front")):
-        f.text(x + dx * cw, y0 + dy * ch + 5, s, cls="pc", anchor="middle")
+    x, dy = org[0]
+    y0 = 96 + dy                     # top of the block
+    f.text(x, 70 + dy, "1. Line up the cut", bold=True)
+    block(x, y0, "botc", "topc")
+    for dx, ddy, s in ((0.5, 0.5, "back"), (0.5, 1.5, "front"), (1.5, 0.5, "back"), (1.5, 1.5, "front")):
+        f.text(x + dx * cw, y0 + ddy * ch + 5, s, cls="pc", anchor="middle")
     f.text(x, y0 + 2 * ch + 44, "Turn F and H until the cut", size=11.5, cls="quiet")
     f.text(x, y0 + 2 * ch + 62, "is one straight line.", size=11.5, cls="quiet")
     # 2. flip
-    x = 272
-    f.text(x, 70, "2. Roll the right half over", bold=True)
-    block(x, "botc", "topc", flip=True)
+    x, dy = org[1]
+    y0 = 96 + dy
+    f.text(x, 70 + dy, "2. Roll the right half over", bold=True)
+    block(x, y0, "botc", "topc", flip=True)
     f.path(f"M{x + 2 * cw + 20} {y0 + 6}C{x + 2 * cw + 66} {y0 + 6} {x + 2 * cw + 66} "
            f"{y0 + 2 * ch - 6} {x + 2 * cw + 20} {y0 + 2 * ch - 6}")
     f.text(x + cw / 2, y0 + ch / 2 + 5, "hold", bold=True, cls="pc", anchor="middle")
@@ -397,17 +448,20 @@ def slice_move():
     f.text(x, y0 + 2 * ch + 44, "Left hand still. Right hand rolls", size=11.5, cls="quiet")
     f.text(x, y0 + 2 * ch + 62, "its half 180° until it clicks.", size=11.5, cls="quiet")
     # 3. after
-    x = 528
-    f.text(x, 70, "3. After /", bold=True)
-    block(x, "topc", "botc")
-    for dx, dy, s in ((0.5, 0.5, "back"), (0.5, 1.5, "front"), (1.5, 0.5, "was front"),
-                      (1.5, 1.5, "was back")):
-        f.text(x + dx * cw, y0 + dy * ch + 5, s, cls="pc", anchor="middle")
+    x, dy = org[2]
+    y0 = 96 + dy
+    f.text(x, 70 + dy, "3. After /", bold=True)
+    block(x, y0, "topc", "botc")
+    for dx, ddy, s in ((0.5, 0.5, "back"), (0.5, 1.5, "front"), (1.5, 0.5, "was front"),
+                       (1.5, 1.5, "was back")):
+        f.text(x + dx * cw, y0 + ddy * ch + 5, s, cls="pc", anchor="middle")
     f.text(x, y0 + 2 * ch + 44, "The right half's front and", size=11.5, cls="quiet")
     f.text(x, y0 + 2 * ch + 62, "back pieces traded places.", size=11.5, cls="quiet")
-    f.text(24, 316, "Seen from above: back layer at the top, front layer (nearest you) below. "
-                    "Blue = front colour, green = back colour.", size=11.5, cls="quiet")
-    f.save("slice.svg")
+    y = notes(f, 316 + dy, ["Seen from above: back layer at the top, front layer (nearest you) below. "
+                            "Blue = front colour, green = back colour."], narrow)
+    if narrow:
+        f.h = y
+    f.save("slice.svg" if narrow else "slice-wide.svg")
 
 
 # ---------------------------------------------------------------- model-drawn pictures
@@ -460,36 +514,51 @@ def changed(a, b):
     return best
 
 
-def frames_two_layers(f, frames, xs, R, label=None, marks="moves", y_top=165, y_bot=320, pair=()):
+def frames_two_layers(f, frames, xs, R, label=None, marks="moves", y_top=165, y_bot=320, pair=(),
+                      cols=None, row_h=0, row_title=None):
     """frames: [(title, state, move into this frame or None, caption lines)].
-    marks="moves": thick = the pieces that moved to get to this frame (first frame: that will move)."""
-    for i, ((title, s, move, cap), cx) in enumerate(zip(frames, xs)):
-        f.text(cx, 70, title, bold=True, anchor="middle")
+    marks="moves": thick = the pieces that moved to get to this frame (first frame: that will move).
+    cols (narrow pictures for phones): cols frames to a row at x centres xs, rows row_h apart, below
+    the title (f.top). The arrow into the first frame of a row is left out, so its move goes in the
+    frame's title instead: row_title(title, move)."""
+    if cols is None:
+        place = [(cx, 0) for cx in xs]
+    else:
+        place = [cell(i, len(frames), cols, xs) for i in range(len(frames))]
+        place = [(cx, f.top + row_h * row) for cx, row in place]
+    for i, ((title, s, move, cap), (cx, dy)) in enumerate(zip(frames, place)):
+        first_in_row = cols is not None and i % cols == 0
+        if first_in_row and move:
+            title = row_title(title, move)
+        f.text(cx, 70 + dy, title, bold=True, anchor="middle")
         if marks == "moves":
             m = changed(frames[i - 1][1], s) if i else changed(s, frames[1][1])
         elif marks == "layers":                     # pieces that just changed layer
             m = tuple(p for p in range(12) if i and (s.index(p) < 6) != (frames[i - 1][1].index(p) < 6))
         else:
             m = marks
-        draw_state(f, cx, y_top, R, s, 0, label, m, pair=pair)
-        draw_state(f, cx, y_bot, R, s, 6, label, m, pair=pair)
+        draw_state(f, cx, y_top + dy, R, s, 0, label, m, pair=pair)
+        draw_state(f, cx, y_bot + dy, R, s, 6, label, m, pair=pair)
         for j, line in enumerate(cap):
-            f.text(cx, y_bot + R + 32 + 17 * j, line, size=11.5, cls="ink" if j == 0 else "quiet",
+            f.text(cx, y_bot + dy + R + 32 + 17 * j, line, size=11.5, cls="ink" if j == 0 else "quiet",
                    anchor="middle")
-        if move:
-            step_arrow(f, xs[i - 1] + R, cx - R, (y_top + y_bot) / 2, move)
-    f.text(24, y_top + 4, "front", size=11.5, bold=True, cls="quiet")
-    f.text(24, y_bot + 4, "back", size=11.5, bold=True, cls="quiet")
+        if move and not first_in_row:
+            step_arrow(f, place[i - 1][0] + R, cx - R, (y_top + y_bot) / 2 + dy, move)
+    for dy in sorted({dy for _, dy in place}):
+        f.text(24, y_top + dy + 4, "front", size=11.5, bold=True, cls="quiet")
+        f.text(24, y_bot + dy + 4, "back", size=11.5, bold=True, cls="quiet")
 
 
 def number(piece):
     return str(piece % 6 + 1)
 
 
-def check():
+def check(narrow=False):
+    """Wide: the two counts side by side (check-wide.svg). Narrow, for phones: one above the other (check.svg)."""
     import model
     s = model.START
-    f = Fig(760, 350, "Before you start, count two things")
+    title = "Before you start, count two things"
+    f = Fig(420, 640, title, wrap=True) if narrow else Fig(760, 350, title)
     cx, cy, R = 150, 175, 70
     f.text(24, 66, "1. Clicks in one full turn of F", bold=True)
     draw_state(f, cx, cy, R, s, 0)
@@ -499,16 +568,18 @@ def check():
     f.arc(cx, cy, R + 40, 10, 110)
     f.text(24, 306, "6 clicks: 60° steps. This guide is for that.", size=11.5)
     f.text(24, 324, "12 clicks: 30° steps and two piece sizes (see Step 1).", size=11.5, cls="quiet")
-    f.text(420, 66, "2. Pieces in each layer", bold=True)
-    for x, base, name in ((500, 0, "front: 6 pieces"), (670, 6, "back: 6 pieces")):
-        draw_state(f, x, cy, R, s, base, label=number, side=False)
-        f.text(x, cy + R + 32, name, size=11.5, anchor="middle")
-    f.text(420, 306, "Back pieces should be the same 60° shape", size=11.5)
-    f.text(420, 324, "as the front ones. Back seen from the front.", size=11.5, cls="quiet")
-    f.save("check.svg")
+    x0, dy, xs = (24, 290, (125, 295)) if narrow else (420, 0, (500, 670))
+    f.text(x0, 66 + dy, "2. Pieces in each layer", bold=True)
+    for x, base, name in ((xs[0], 0, "front: 6 pieces"), (xs[1], 6, "back: 6 pieces")):
+        draw_state(f, x, cy + dy, R, s, base, label=number, side=False)
+        f.text(x, cy + dy + R + 32, name, size=11.5, anchor="middle")
+    f.text(x0, 306 + dy, "Back pieces should be the same 60° shape", size=11.5)
+    f.text(x0, 324 + dy, "as the front ones. Back seen from the front.", size=11.5, cls="quiet")
+    f.save("check.svg" if narrow else "check-wide.svg")
 
 
-def step2_use():
+def step2_use(narrow=False):
+    """Wide: six frames in a row (step2-use-wide.svg). Narrow, for phones: 3 to a row (step2-use.svg)."""
     import model
     s = model.S_STEP2
     caps = {"F' F'": ["greens at", "L and LU"], "H": ["a blue at", "back RU"],
@@ -519,13 +590,21 @@ def step2_use():
         last = i == len(model.EX_STEP2_SPLIT) - 1
         frames.append((str(i + 1), s, mv, ["one colour", "per layer"] if last else caps[mv]))
     assert model.colours_ok(s)
-    f = Fig(760, 450, "Example: 2 wrong pieces in each layer")
-    frames_two_layers(f, frames, (105, 227, 349, 471, 593, 715), 40, marks="layers",
-                      y_top=160, y_bot=280)
-    f.text(24, 404, "A green piece in front or a blue piece in the back is in the wrong layer. Thick = just changed layer.",
-           size=11.5, cls="quiet")
-    f.text(24, 422, "Blue = front colour, green = back colour.", size=11.5, cls="quiet")
-    f.save("step2-use.svg")
+    title = "Example: 2 wrong pieces in each layer"
+    if narrow:
+        f = Fig(440, 800, title, wrap=True)
+        frames_two_layers(f, frames, (105, 227, 349), 40, marks="layers", y_top=160, y_bot=280,
+                          cols=3, row_h=345, row_title=lambda t, m: f"{t}: after {m}")
+    else:
+        f = Fig(760, 450, title)
+        frames_two_layers(f, frames, (105, 227, 349, 471, 593, 715), 40, marks="layers",
+                          y_top=160, y_bot=280)
+    y = notes(f, 404 + f.top + (345 if narrow else 0),
+              ["A green piece in front or a blue piece in the back is in the wrong layer. Thick = just changed layer.",
+               "Blue = front colour, green = back colour."], narrow, step=18)
+    if narrow:
+        f.h = y
+    f.save("step2-use.svg" if narrow else "step2-use-wide.svg")
 
 
 def step3_example():
@@ -554,8 +633,9 @@ def step3_example():
     f.save("step3-example.svg")
 
 
-def adv_example():
-    """The advanced rule on one front layer, round by round (adv-example.svg). From the model."""
+def adv_example(narrow=False):
+    """The advanced rule on one front layer, round by round. From the model.
+    Wide: four frames in a row (adv-example-wide.svg). Narrow, for phones: 2 to a row (adv-example.svg)."""
     import model
     s = model.S_ADV
     frames = [("Start", s, None, ["block: 2 3", "(at L, LU)"])]
@@ -569,10 +649,16 @@ def adv_example():
         frames.append((f"Round {k + 1}", t, want, cap))
         s = t
     assert model.same_up_to_turns(s, model.START)
-    f = Fig(760, 360, "Example: sort the front with 3-cycles")
-    cy, R, xs = 160, 56, (115, 305, 495, 685)
-    for i, ((title, st, want, cap), cx) in enumerate(zip(frames, xs)):
-        f.text(cx, 70, title, bold=True, anchor="middle")
+    title = "Example: sort the front with 3-cycles"
+    f = Fig(430, 700, title, wrap=True) if narrow else Fig(760, 360, title)
+    cy0, R = 160, 56
+    place = ([cell(i, 4, 2, (115, 305)) for i in range(4)] if narrow else
+             [(x, 0) for x in (115, 305, 495, 685)])
+    xs = [x for x, _ in place]
+    for i, ((title, st, want, cap), (cx, row)) in enumerate(zip(frames, place)):
+        dy = f.top + 250 * row
+        cy = cy0 + dy
+        f.text(cx, 70 + dy, title, bold=True, anchor="middle")
         prev = frames[i - 1][1] if i else None
         # thick = pieces whose place in the layer changed (an F setup alone only turns the layer)
         moved_now = () if not i else tuple(p for p in changed(prev, st) if p < 6)
@@ -580,14 +666,15 @@ def adv_example():
                    pair=(want,) if want is not None else ())
         for j, line in enumerate(cap):
             f.text(cx, cy + R + 44 + 17 * j, line, size=11.5, cls="ink" if j == 0 else "quiet", anchor="middle")
-        if i:
+        if i and place[i - 1][1] == row:          # an arrow from the picture before, in the same row
             step_arrow(f, xs[i - 1] + R + (36 if i == 1 else 16), cx - R - 14, cy, "")
-    f.text(24, 315, "Orange = the piece that comes next after the block, set up at LD. Thick = the pieces that moved.",
-           size=11.5, cls="quiet")
-    f.text(24, 332, "F setups are not turned back: the order round the layer is what counts. The back layer doesn't move.",
-           size=11.5, cls="quiet")
-    f.text(24, 349, "Numbers give the order: 1, 2, 3 … clockwise. Here the layer ends in order.", size=11.5, cls="quiet")
-    f.save("adv-example.svg")
+    y = notes(f, 315 + f.top + 250 * place[-1][1],
+              ["Orange = the piece that comes next after the block, set up at LD. Thick = the pieces that moved.",
+               "F setups are not turned back: the order round the layer is what counts. The back layer doesn't move.",
+               "Numbers give the order: 1, 2, 3 … clockwise. Here the layer ends in order."], narrow)
+    if narrow:
+        f.h = y
+    f.save("adv-example.svg" if narrow else "adv-example-wide.svg")
 
 
 def short(seq):
@@ -601,7 +688,8 @@ def swapped_numbers(before, after, layer):
     return sorted(number(before[i]) for i in r if before[i] != after[i])
 
 
-def step3a_example():
+def step3a_example(narrow=False):
+    """Wide: four frames in a row (step3a-example-wide.svg). Narrow, for phones: 2 to a row (step3a-example.svg)."""
     import model
     s = model.S_STEP3B
     frames = [("Start", s, None, ["1 is the", "reference"])]
@@ -611,28 +699,36 @@ def step3a_example():
         frames.append((f"Round {k + 1}", t, None, [short(seq), f"{a} and {b} swap"]))
         s = t
     frames[-1] = (frames[-1][0], s, None, frames[-1][3] + ["3 spots filled"])
-    f = Fig(760, 350, "Example 3a: fill the spots clockwise from 1")
-    cy, R, xs = 160, 56, (115, 305, 495, 685)
-    for i, ((title, st, _, cap), cx) in enumerate(zip(frames, xs)):
-        f.text(cx, 70, title, bold=True, anchor="middle")
+    title = "Example 3a: fill the spots clockwise from 1"
+    f = Fig(430, 700, title, wrap=True) if narrow else Fig(760, 350, title)
+    cy0, R = 160, 56
+    place = ([cell(i, 4, 2, (115, 305)) for i in range(4)] if narrow else
+             [(x, 0) for x in (115, 305, 495, 685)])
+    xs = [x for x, _ in place]
+    for i, ((title, st, _, cap), (cx, row)) in enumerate(zip(frames, place)):
+        dy = f.top + 250 * row
+        cy = cy0 + dy
+        f.text(cx, 70 + dy, title, bold=True, anchor="middle")
         nxt = frames[1][1] if i == 0 else None
         moved_now = (tuple(st[k] for k in range(6) if st[k] != nxt[k]) if i == 0 else
                      tuple(st[k] for k in range(6) if st[k] != frames[i - 1][1][k]))
         draw_state(f, cx, cy, R, st, 0, label=number, marks=moved_now, names=(i == 0))
         for j, line in enumerate(cap):
             f.text(cx, cy + R + 44 + 17 * j, line, size=11.5, cls="ink" if j == 0 else "quiet", anchor="middle")
-        if i:
+        if i and place[i - 1][1] == row:          # an arrow from the picture before, in the same row
             step_arrow(f, xs[i - 1] + R + (36 if i == 1 else 16), cx - R - 14, cy, "")
     last = frames[-1][1]
     assert [number(p) for p in last[4:6]] == ["6", "5"]
-    f.text(24, 322, "Side colour and number show where a piece belongs: 1 orange at RU, 2 red at R, and so on clockwise.",
-           size=11.5, cls="quiet")
-    f.text(24, 339, "Thick = the pieces that swap. 5 and 6 are left swapped for 3b. The back layer isn't shown.",
-           size=11.5, cls="quiet")
-    f.save("step3a-example.svg")
+    y = notes(f, 322 + f.top + 250 * place[-1][1],
+              ["Side colour and number show where a piece belongs: 1 orange at RU, 2 red at R, and so on clockwise.",
+               "Thick = the pieces that swap. 5 and 6 are left swapped for 3b. The back layer isn't shown."], narrow)
+    if narrow:
+        f.h = y
+    f.save("step3a-example.svg" if narrow else "step3a-example-wide.svg")
 
 
-def step3b_example():
+def step3b_example(narrow=False):
+    """Wide: six frames in a row (step3b-example-wide.svg). Narrow, for phones: 3 to a row (step3b-example.svg)."""
     import model
     s = model.S_STEP3B
     for seq in model.EX_3A:
@@ -649,14 +745,22 @@ def step3b_example():
     t = model.run(model.EX_3B_ALIGN, s)
     assert t == model.run("flip")
     frames.append(("Line up", t, model.EX_3B_ALIGN, ["solved", "(flipped)"]))
-    f = Fig(860, 490, "Example 3b: flip, sort the other layer, the marked pair swaps with every A")
-    frames_two_layers(f, frames, (118, 246, 374, 502, 630, 758), 42, label=number, pair=pair,
-                      y_top=165, y_bot=300)
-    f.text(24, 446, "Orange = the marked pair from 3a. Thick = the pieces that moved. After the flip the green layer faces you.",
-           size=11.5, cls="quiet")
-    f.text(24, 464, "Three rounds: the marked pair swaps three times, an odd number, so it ends fixed. Both layers seen from the front.",
-           size=11.5, cls="quiet")
-    f.save("step3b-example.svg")
+    title = "Example 3b: flip, sort the other layer, the marked pair swaps with every A"
+    if narrow:
+        f = Fig(460, 900, title, wrap=True)
+        frames_two_layers(f, frames, (118, 246, 374), 42, label=number, pair=pair, y_top=165, y_bot=300,
+                          cols=3, row_h=380, row_title=lambda t, m: f"{m}. {t}")
+    else:
+        f = Fig(860, 490, title)
+        frames_two_layers(f, frames, (118, 246, 374, 502, 630, 758), 42, label=number, pair=pair,
+                          y_top=165, y_bot=300)
+    y = notes(f, 446 + f.top + (380 if narrow else 0),
+              ["Orange = the marked pair from 3a. Thick = the pieces that moved. After the flip the green layer faces you.",
+               "Three rounds: the marked pair swaps three times, an odd number, so it ends fixed. Both layers seen from the front."],
+              narrow, step=18)
+    if narrow:
+        f.h = y
+    f.save("step3b-example.svg" if narrow else "step3b-example-wide.svg")
 
 
 def step3_align():
@@ -684,7 +788,8 @@ def step3_both():
     f.save("step3-both.svg")
 
 
-def step4_flip():
+def step4_flip(narrow=False):
+    """Wide: five frames in a row (step4-flip-wide.svg). Narrow, for phones: 3 + 2 (step4-flip.svg)."""
     import model
     P = model.P
     s0 = model.run(model.invert(model.EX_PARITY))   # back L and LU swapped
@@ -699,14 +804,21 @@ def step4_flip():
               ("F'", s2, "F'", ["pair at", where(s2)[1]]),
               ("P", model.run(f"flip F' {P}", s0), "P", ["pair fixed"]),
               ("F, flip", model.run(model.EX_PARITY, s0), "F flip", ["solved"])]
-    f = Fig(790, 470, "Swapped pair only in the back: turn the puzzle over")
-    frames_two_layers(f, frames, (125, 277, 429, 581, 733), 44, label=number, pair=(10, 11),
-                      y_top=160, y_bot=300)
-    f.text(24, 426, "Flip = roll the whole puzzle over, top edge towards you, so the slice stays on the right.",
-           size=11.5, cls="quiet")
-    f.text(24, 444, "After the flip the green pieces face you. Both layers seen from the front.",
-           size=11.5, cls="quiet")
-    f.save("step4-flip.svg")
+    title = "Swapped pair only in the back: turn the puzzle over"
+    if narrow:
+        f = Fig(480, 860, title, wrap=True)
+        frames_two_layers(f, frames, (125, 265, 405), 44, label=number, pair=(10, 11), y_top=160, y_bot=300,
+                          cols=3, row_h=350, row_title=lambda t, m: t)
+    else:
+        f = Fig(790, 470, title)
+        frames_two_layers(f, frames, (125, 277, 429, 581, 733), 44, label=number, pair=(10, 11),
+                          y_top=160, y_bot=300)
+    y = notes(f, 426 + f.top + (350 if narrow else 0),
+              ["Flip = roll the whole puzzle over, top edge towards you, so the slice stays on the right.",
+               "After the flip the green pieces face you. Both layers seen from the front."], narrow, step=18)
+    if narrow:
+        f.h = y
+    f.save("step4-flip.svg" if narrow else "step4-flip-wide.svg")
 
 
 # ---------------------------------------------------------------- cheat sheet (cheat-*.svg)
@@ -837,5 +949,8 @@ if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     check(); hold(); notation(); slice_move(); step1(); step2(); step2_use()
     step3(); step3a_example(); step3b_example(); adv_example(); step3_align(); step4_a(); step4(); step3_both(); step4_flip()
+    # the same multi-picture figures in a narrower layout for phones: NAME.svg (the ones above are NAME-wide.svg)
+    for fig in (check, slice_move, step1, step2_use, step3, step3a_example, step3b_example, adv_example, step4_flip):
+        fig(narrow=True)
     cheat()
     animations()

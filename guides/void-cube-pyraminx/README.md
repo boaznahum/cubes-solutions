@@ -10,7 +10,7 @@ The QiYi MoFangGe Tori Void Pyraminx, model MFG2079 (from the box Boaz photograp
 | --- | --- |
 | `index.html` | The page: pieces, holding and notation, Step 1 (yellow edges: one rule, front or side, + the "kick"), Step 2 (top edges to their places, Algorithms 1 and 2), Step 3 (flip two, Algorithm 3), assumptions, sources |
 | `model.py` | Edges only (centres don't move). Face turns F R L D and turning the whole puzzle. Checks every sequence on the page, and solves 3000 scrambles with the page's method |
-| `figures.py` | Draws the puzzle rounded, like the real one (Boaz asked for less pyramid, 2026-12-16): the flat model is pushed onto a smooth convex body, and only the parts facing you are drawn. Draws `img/hold.svg`, `img/turns.svg`, `img/step1-*.svg`, `img/step2-alg1.svg`, `img/step2-alg2.svg`, `img/step3.svg` and `img/icon.svg` from `model.py` states. The three turns come twice: `img/turns.svg` 2 wide for phones and `img/turns-wide.svg` 3 wide for screens 700px and up; the page's `<picture>` picks the wide one |
+| `figures.py` | Draws the puzzle rounded, like the real one (Boaz asked for less pyramid, 2026-12-16): the flat model is pushed onto a smooth convex body, and only the parts facing you are drawn. Draws `img/hold.svg`, `img/turns.svg`, `img/step1-*.svg`, `img/step2-alg1.svg`, `img/step2-alg2.svg`, `img/step3.svg` and `img/icon.svg` from `model.py` states. The three turns come twice: `img/turns.svg` 2 wide for phones and `img/turns-wide.svg` 3 wide for screens 700px and up, and in print; the page's `<picture>` picks the wide one |
 | `img/photo.png` | Boaz's photo of the puzzle (scrambled), background removed with `rembg` (isnet-general-use model) |
 
 ## How it relates to the Pyraminx

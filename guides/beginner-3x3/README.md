@@ -10,7 +10,7 @@ A full beginner (layer-by-layer) guide for the 3x3, following Boaz's cubesolve b
 | --- | --- |
 | `index.html` | The page: notation, six steps, sources |
 | `model.py` | A 3x3 with centres; every sequence on the page in `CHECKS`; `Solver` runs the whole method and solves 300 random scrambles |
-| `figures.py` | Draws every picture in `img/` from `model.py` states. Pictures with several cases are one file per case (`name-1.svg`, `name-2.svg`, ...), shown in a `.pair` grid: side by side on a computer, one above the other on a phone. The two multi-picture figures, `steps` and `notation`, come twice: `name.svg` 2 wide for phones and `name-wide.svg` in one row (5 wide; notation 4 wide) for screens 700px and up; the page's `<picture>` picks the wide one |
+| `figures.py` | Draws every picture in `img/` from `model.py` states. Pictures with several cases are one file per case (`name-1.svg`, `name-2.svg`, ...), shown in a `.pair` grid: side by side on a computer, one above the other on a phone. The two multi-picture figures, `steps` and `notation`, come twice: `name.svg` 2 wide for phones and `name-wide.svg` in one row (5 wide; notation 4 wide) for screens 700px and up, and in print; the page's `<picture>` picks the wide one |
 
 ## The method (as in cubesolve)
 
