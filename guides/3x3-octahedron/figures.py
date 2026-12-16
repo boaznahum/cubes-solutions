@@ -14,20 +14,25 @@ OUT = os.path.join(HERE, "img")
 STYLE = """<style>
 .face{fill:#f2f1ec}.ln{stroke:#1f1f1c}.ink{fill:#1f1f1c}.cap{fill:#b9d3f0}
 .arrow{stroke:#1f62c8;fill:none}.head{fill:#1f62c8}
+.body{fill:#1b1b1a;stroke:#1b1b1a}.mv{fill:none;stroke:#fff}
 text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 @media screen and (prefers-color-scheme: dark){
 .face{fill:#3a3a36}.ln{stroke:#ecebe6}.ink{fill:#ecebe6}.cap{fill:#3f6696}
-.arrow{stroke:#8fb6f0}.head{fill:#8fb6f0}}
+.arrow{stroke:#8fb6f0}.head{fill:#8fb6f0}.body{stroke:#8a8a84}}
 </style>"""
 
 # Sticker colours seen in Boaz's photos.
 YELLOW, ORANGE, PINK, BLUE = "#e3ec1c", "#f08236", "#f07ac0", "#2f7fd0"
+GREY = "#cfcec8"  # the lower faces: their colours aren't known yet
+# The four upper faces, as in the photos: clockwise from above pink, blue, orange, yellow.
+SOLVED = {("U", "L", "F"): YELLOW, ("U", "L", "B"): PINK,
+          ("U", "R", "B"): BLUE, ("U", "R", "F"): ORANGE}
+A = 0.21          # where the 3x3 cuts are, as a fraction from a face edge to the opposite tip
+GAP = 1.6         # black plastic between stickers, in pixels at size 100
 
 TIP = {"R": (1, 0, 0), "L": (-1, 0, 0), "U": (0, 1, 0), "D": (0, -1, 0),
        "F": (0, 0, 1), "B": (0, 0, -1)}
 FACES = [(a, b, c) for a in "UD" for b in "RL" for c in "FB"]
-CUT = 0.36        # where the turning part ends, as a fraction from tip to centre
-TIPCUT = 0.72     # size of the tip piece's stickers (drawing only)
 
 
 def add(a, b): return tuple(x + y for x, y in zip(a, b))
@@ -95,24 +100,58 @@ class Octa:
         f = f' fill="{fill}"' if fill else ""
         self.f.add(f'<path d="{d}" class="{cls}"{f} stroke-width="{width}" stroke-linejoin="round"/>')
 
-    def body(self, colours=None, thick_tip=False):
-        """Draw the visible faces. colours: {face: (face colour, tip sticker colour)}.
-        thick_tip: a thick outline on the tip's stickers (the piece the sequence moves)."""
-        colours = colours or {}
-        for fc in self.vis:
-            pts = [TIP[k] for k in fc]
-            if fc in colours:
-                face, tip = colours[fc]
-                self.poly(pts, "ln", face)
-                self.poly(clip(pts, TIP["U"], TIPCUT), "ln", tip, 5 if thick_tip else 2)
-            else:
-                self.poly(pts, "face ln")
+    def stickers(self, fc):
+        """The 7 stickers on face fc, as (piece, 3D points). Each face is cut by the
+        three 3x3 cuts into: a rhombus at each tip (a centre), a strip along each edge
+        (an edge piece) and a triangle in the middle (a corner piece)."""
+        T = [TIP[k] for k in fc]
+        P = lambda b: tuple(sum(b[i] * T[i][c] for i in range(3)) for c in range(3))
+        a, out = A, []
+        for i in range(3):
+            j, k = (i + 1) % 3, (i + 2) % 3
+            def bc(bi, bj, bk):
+                b = [0, 0, 0]; b[i], b[j], b[k] = bi, bj, bk; return P(b)
+            out.append((("tip", fc[i]), [bc(1, 0, 0), bc(1 - a, a, 0), bc(1 - 2 * a, a, a), bc(1 - a, 0, a)]))
+            out.append((("edge", fc[j] + fc[k]), [bc(0, a, 1 - a), bc(0, 1 - a, a), bc(a, 1 - 2 * a, a), bc(a, a, 1 - 2 * a)]))
+        out.append((("corner", fc), [P((1 - 2 * a, a, a)), P((a, 1 - 2 * a, a)), P((a, a, 1 - 2 * a))]))
+        return out
 
-    def cap(self, tip):
+    def inset(self, pts3):
+        """Screen points of a sticker, pulled in from each side to leave a black gap."""
+        q = [self.pt(p) for p in pts3]
+        n, g = len(q), GAP * self.s / 100
+        area = sum(q[i][0] * q[(i + 1) % n][1] - q[(i + 1) % n][0] * q[i][1] for i in range(n))
+        sg = 1 if area > 0 else -1
+        lines = []
+        for i in range(n):
+            (x1, y1), (x2, y2) = q[i], q[(i + 1) % n]
+            dx, dy = x2 - x1, y2 - y1; L = math.hypot(dx, dy)
+            nx, ny = -dy / L * sg, dx / L * sg          # inward normal
+            lines.append(((x1 + nx * g, y1 + ny * g), (dx, dy)))
+        res = []
+        for i in range(n):
+            (p1, d1), (p2, d2) = lines[i - 1], lines[i]
+            den = d1[0] * d2[1] - d1[1] * d2[0]
+            t = ((p2[0] - p1[0]) * d2[1] - (p2[1] - p1[1]) * d2[0]) / den
+            res.append((p1[0] + t * d1[0], p1[1] + t * d1[1]))
+        return res
+
+    def body(self, tip_colours=None, moved=lambda piece, pts: False):
+        """Draw the puzzle like the real one: black plastic, 7 stickers per face.
+        tip_colours: {face: colour} for the U tip's stickers (default: matching the face).
+        moved(piece, pts): True for stickers that get a thick white outline."""
+        tip_colours = tip_colours or {}
         for fc in self.vis:
-            c = clip([TIP[k] for k in fc], TIP[tip], CUT)
-            if len(c) >= 3:
-                self.poly(c, "cap ln")
+            d = "M" + " L".join("%.1f,%.1f" % self.pt(TIP[k]) for k in fc) + " Z"
+            self.f.add(f'<path d="{d}" class="body" stroke-width="2" stroke-linejoin="round"/>')
+        for fc in self.vis:
+            face = SOLVED.get(fc, GREY)
+            for piece, pts in self.stickers(fc):
+                col = tip_colours.get(fc, face) if piece == ("tip", "U") else face
+                d = "M" + " L".join("%.1f,%.1f" % p for p in self.inset(pts)) + " Z"
+                self.f.add(f'<path d="{d}" fill="{col}" stroke-linejoin="round"/>')
+                if moved(piece, pts):
+                    self.f.add(f'<path d="{d}" class="mv" stroke-width="3" stroke-linejoin="round"/>')
 
     def turn_arrow(self, tip):
         """Arrow for a 90 deg clockwise turn, seen from outside the tip."""
@@ -135,8 +174,9 @@ class Octa:
 
 
 # The two upper faces you see when you hold it as on the page, and the tip stickers on them.
-WRONG = {("U", "L", "F"): (YELLOW, BLUE), ("U", "R", "F"): (ORANGE, PINK)}
-RIGHT = {("U", "L", "F"): (YELLOW, YELLOW), ("U", "R", "F"): (ORANGE, ORANGE)}
+# The U tip turned 180 deg: each of its stickers shows the colour of the opposite face.
+WRONG = {("U", "L", "F"): BLUE, ("U", "R", "F"): PINK, ("U", "L", "B"): ORANGE, ("U", "R", "B"): YELLOW}
+IS_TIP = lambda piece, pts: piece == ("tip", "U")
 
 
 def fig_hold():
@@ -146,7 +186,10 @@ def fig_hold():
     o.dot("U", "up: the tip to fix", 0, -14, "middle")
     o.dot("L", "left", -10, 5, "end")
     o.dot("R", "right", 10, 5, "start")
-    o.dot("F", "any tip towards you", 10, 24, "start")
+    o.dot("F", "", 0, 0, "start")
+    fx, fy = o.pt(TIP["F"])
+    f.add(f'<path d="M{fx:.1f},{fy:.1f} L{fx + 95:.1f},{fy + 70:.1f}" class="ln" stroke-width="1.5"/>')
+    f.text(fx + 99, fy + 84, "any tip towards you", anchor="start")
     o.dot("D", "down", 0, 26, "middle")
     f.save("hold.svg")
 
@@ -169,8 +212,8 @@ def fig_turns(cols, name):
     for k, t in enumerate("URL"):
         x, y = cell(k, 3, cols, 300, 360)
         o = Octa(f, x, y + 195, 115)
-        o.body()
-        o.cap(t)
+        o.body(moved=lambda piece, pts, t=t: dot(mulk(1 / len(pts), (
+            sum(p[0] for p in pts), sum(p[1] for p in pts), sum(p[2] for p in pts))), TIP[t]) > A)
         o.turn_arrow(t)
         f.text(x, y + 40, t, size=30, bold=True)
     f.save(name)
@@ -178,9 +221,9 @@ def fig_turns(cols, name):
 
 def fig_fix():
     f = Fig(720, 330, "Before: the top tip's stickers don't match the faces. After the fix they do.")
-    for k, (cols, name) in enumerate(((WRONG, "before"), (RIGHT, "after the fix"))):
+    for k, (cols, name) in enumerate(((WRONG, "before"), (None, "after the fix"))):
         o = Octa(f, 180 + 360 * k, 185, 115)
-        o.body(cols, thick_tip=True)
+        o.body(cols, moved=IS_TIP)
         f.text(180 + 360 * k, 36, name, size=20, bold=True)
     f.add('<path d="M330,190 L382,190" class="arrow" stroke-width="5" marker-end="url(#ah)"/>')
     f.save("fix.svg")

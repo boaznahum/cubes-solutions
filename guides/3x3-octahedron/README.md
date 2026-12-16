@@ -29,6 +29,7 @@ Hold the tip to fix up (U). Any other tip faces you (F); R and L are the tips on
 Around the tip in the photos, clockwise seen from outside: pink, blue, orange, yellow. The tip's four stickers were each on the opposite face (the tip was turned 180°). The other four faces' colours aren't known yet. The icon's two lower colours are made up.
 
 ## Assumptions (from photos, not yet checked on the puzzle)
+- The drawings: each face has 7 stickers (a rhombus at each tip, a strip along each edge, a triangle in the middle). The cut position (`A` in `figures.py`) is read off the photos. The lower faces are drawn grey because their colours aren't known.
 
 - The mechanism is a plain 3x3 with its axes through the tips, so each turn is 90° around a tip.
 - The turning part around a tip is one third of the puzzle, as on a 3x3 (the pictures draw the cut at an approximate depth).
