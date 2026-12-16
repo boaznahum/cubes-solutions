@@ -222,16 +222,30 @@ def tracker(cols):
     return lambda st: (M.where(st, cols),)
 
 
+# ---- multi-picture layout -----------------------------------------------------
+def cell(i, n, cols, w, h):
+    """Centre x and top y of picture i of n, laid out cols to a row in cells w wide and h high.
+    A short last row is centred."""
+    row = i // cols
+    in_row = min(cols, n - row * cols)
+    return w // 2 + w * (i % cols) + w * (cols - in_row) / 2, h * row
+
+
+def rows(n, cols):
+    return -(-n // cols)
+
+
 # ---- notation ----------------------------------------------------------------
-def fig_notation():
-    f = Fig(900, 470, "The moves. Each small cube shows the layer that turns in colour and arrows for where "
+def fig_notation(cols, name):
+    """cols = cubes per row (2 for phones, 4 for wide screens)."""
+    f = Fig(225 * cols, 230 * rows(8, cols) + 10, "The moves. Each small cube shows the layer that turns in colour and arrows for where "
                       "its stickers go: U, D, R, L, F, B, then E (middle layer, like D) and y (whole cube, like U)")
     items = [("U", "top"), ("D", "bottom"), ("R", "right"), ("L", "left"),
              ("F", "front"), ("B", "back"), ("E", "middle, like D"), ("y", "whole cube, like U")]
     s = 26
     for i, (mv, sub) in enumerate(items):
-        x = 112 + 225 * (i % 4)
-        y = 150 + 230 * (i // 4)
+        x, y = cell(i, 8, cols, 225, 230)
+        y += 150
         f.text(x, y - 108, mv, 24, True)
         f.text(x, y - 86, sub, 13, cls="muted")
         if mv in M.WHOLE:
@@ -271,7 +285,7 @@ def fig_notation():
                            f'stroke="#1f1f1c" stroke-width="3.2" stroke-linecap="round"/>'
                            f'<path d="M{x1:.1f},{y1:.1f} L{x1 + 9*math.cos(ang+2.6):.1f},{y1 + 9*math.sin(ang+2.6):.1f} '
                            f'L{x1 + 9*math.cos(ang-2.6):.1f},{y1 + 9*math.sin(ang-2.6):.1f} Z" fill="#1f1f1c"/>')
-    f.save("notation.svg")
+    f.save(name)
 
 
 # ---- step 1: white cross (white up) ------------------------------------------
@@ -468,23 +482,23 @@ def fig_twist_mess():
     f.save("twist-mess.svg")
 
 
-def fig_steps():
-    """The six goals, one small cube each."""
+def fig_steps(cols, name):
+    """The six goals, one small cube each. cols = cubes per row (2 for phones, 5 for wide screens)."""
     rnd = random.Random(11)
     names = [f + s for f in M.FACES for s in M.SUFFIX]
     sv = M.Solver(M.run(" ".join(rnd.choice(names) for _ in range(25))))
     s1, s2, s3, s4 = sv.solve()
     s1g = M.Solver(M.run(" ".join(rnd.choice(names) for _ in range(25))))
-    f = Fig(900, 240, "The six steps: 1 white cross on top, 2 white corners, 3 middle layer with yellow up, "
+    f = Fig(180 * cols, 220 * rows(5, cols) + 20, "The six steps: 1 white cross on top, 2 white corners, 3 middle layer with yellow up, "
                       "4 yellow cross, 5 yellow corners in place, 6 yellow corners turned: solved")
     labels = ["1. white cross", "2. white layer", "3. middle layer", "4. yellow cross", "5+6. yellow corners"]
     sts = [s1, s2, s3, s4, M.SOLVED]
     shows = [white_cross, white_layer, two_layers, all_but_top_corners, None]
     for i, (lb, st, sh) in enumerate(zip(labels, sts, shows)):
-        x = 90 + 180 * i
-        f.text(x, 30, lb, 15, True)
-        cube(f, st, x, 130, 26, show=sh)
-    f.save("steps.svg")
+        x, y = cell(i, 5, cols, 180, 220)
+        f.text(x, y + 30, lb, 15, True)
+        cube(f, st, x, y + 130, 26, show=sh)
+    f.save(name)
 
 
 def fig_icon():
@@ -506,8 +520,10 @@ def fig_icon():
 
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
-    fig_notation()
-    fig_steps()
+    fig_notation(2, "notation.svg")
+    fig_notation(4, "notation-wide.svg")
+    fig_steps(2, "steps.svg")
+    fig_steps(5, "steps-wide.svg")
     fig_cross()
     fig_corners()
     fig_middle()

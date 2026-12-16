@@ -150,15 +150,29 @@ def fig_hold():
     f.save("hold.svg")
 
 
-def fig_turns():
-    f = Fig(900, 360, "The three turns U, R and L, each 90 degrees clockwise seen from its tip")
+def cell(i, n, cols, w, h):
+    """Centre x and top y of picture i of n, laid out cols to a row in cells w wide and h high.
+    A short last row is centred."""
+    row = i // cols
+    in_row = min(cols, n - row * cols)
+    return w // 2 + w * (i % cols) + w * (cols - in_row) // 2, h * row
+
+
+def rows(n, cols):
+    return -(-n // cols)
+
+
+def fig_turns(cols, name):
+    """cols = pictures per row (2 for phones, 3 for wide screens)."""
+    f = Fig(300 * cols, 360 * rows(3, cols), "The three turns U, R and L, each 90 degrees clockwise seen from its tip")
     for k, t in enumerate("URL"):
-        o = Octa(f, 150 + 300 * k, 195, 115)
+        x, y = cell(k, 3, cols, 300, 360)
+        o = Octa(f, x, y + 195, 115)
         o.body()
         o.cap(t)
         o.turn_arrow(t)
-        f.text(150 + 300 * k, 40, t, size=30, bold=True)
-    f.save("turns.svg")
+        f.text(x, y + 40, t, size=30, bold=True)
+    f.save(name)
 
 
 def fig_fix():
@@ -190,6 +204,7 @@ def fig_icon():
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     fig_hold()
-    fig_turns()
+    fig_turns(2, "turns.svg")
+    fig_turns(3, "turns-wide.svg")
     fig_fix()
     fig_icon()

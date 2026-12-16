@@ -388,15 +388,26 @@ def fig_hold():
     f.save("hold.svg")
 
 
-def fig_turns():
-    f = Fig(900, 290, "The three turns F, R and L, each a third of a turn clockwise seen from outside "
-                      "the face. The shaded part turns: the face's centre and its three edges")
+def cell(i, n, cols, w, h):
+    """Centre x and top y of picture i of n, laid out cols to a row in cells w wide and h high.
+    A short last row is centred."""
+    row = i // cols
+    in_row = min(cols, n - row * cols)
+    return w // 2 + w * (i % cols) + w * (cols - in_row) // 2, h * row
+
+
+def fig_turns(cols, name):
+    """cols = pictures per row (2 for phones, 3 for wide screens)."""
+    n = 3
+    f = Fig(300 * cols, 290 * (-(-n // cols)), "The three turns F, R and L, each a third of a turn clockwise seen "
+                      "from outside the face. The shaded part turns: the face's centre and its three edges")
     for k, t in enumerate("FRL"):
-        o = Tet(f, 150 + 300 * k, 170, 175, TOP)
+        x, y = cell(k, n, cols, 300, 290)
+        o = Tet(f, x, y + 170, 175, TOP)
         o.draw(model.SOLVED, shade=t)
         o.turn_arrow(t)
-        f.text(150 + 300 * k, 32, t, 28, True)
-    f.save("turns.svg")
+        f.text(x, y + 32, t, 28, True)
+    f.save(name)
 
 
 YELLOW_EDGES = {"FD", "RD", "LD"}
@@ -537,7 +548,8 @@ def fig_icon(pitch=-19.5, yaw=60, name="icon.svg", size=64, margin=4, holes=0.3)
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     fig_hold()
-    fig_turns()
+    fig_turns(2, "turns.svg")
+    fig_turns(3, "turns-wide.svg")
     fig_step1_goal()
     fig_step1()
     fig_kick()
