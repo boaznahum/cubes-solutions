@@ -190,11 +190,12 @@ def fig_example():
     f.save("example.svg")
 
 
-def fig_fix_steps():
-    """The fix, step by step: the five inserts after E, each as the reader holds the cube."""
+def fig_fix_steps(cols, name):
+    """The fix, step by step: the five inserts after E, each as the reader holds the cube.
+    cols = pictures per row (2 for phones, 3 for wide screens)."""
     p1 = model.run("E", model.parity_case())
     steps, end = model.fix_steps(p1)
-    f = Fig(600, 930, "Re-solving the middle layer after E, in five inserts. In each picture the edge to put "
+    f = Fig(300 * cols, 310 * (6 // cols) + 10, "Re-solving the middle layer after E, in five inserts. In each picture the edge to put "
                       "in is outlined in orange and the edge it pushes out is outlined in white; that edge is the "
                       "orange one in the next picture. 1: a yellow edge goes into the front right slot. "
                       "2: U2, then the left insert. 3: y2, then the right insert. 4: U2, then the left insert. "
@@ -220,11 +221,11 @@ def fig_fix_steps():
     yellow = next(p for p in model.PIECES if end[p][0] == first)
     frames.append((end, "6. middle done", "the yellow edge is back on top", (), (yellow,)))
     for i, (st, title, sub, hot, track) in enumerate(frames):
-        x, y = 150 + 300 * (i % 2), 40 + 310 * (i // 2)
+        x, y = 150 + 300 * (i % cols), 40 + 310 * (i // cols)
         f.text(x, y, title, 19, True)
         f.text(x, y + 22, sub, 14, cls="muted")
         cube(f, st, x, y + 150, s, out=hot, track=track)
-    f.save("fix-steps.svg")
+    f.save(name)
 
 
 def inverse(seq):
@@ -280,6 +281,7 @@ if __name__ == "__main__":
     fig_e_move()
     fig_choices()
     fig_example()
-    fig_fix_steps()
+    fig_fix_steps(2, "fix-steps.svg")
+    fig_fix_steps(3, "fix-steps-wide.svg")
     fig_ruwix()
     fig_icon()
