@@ -149,45 +149,64 @@ def fig_e_move():
     f.save("e-after.svg")
 
 
-def fig_choices():
-    f = Fig(900, 330, "Three other moves, each done on a solved cube. E prime: the middle goes the other way; "
-                      "also fine. E2: a half turn; it does not fix the parity. M: the vertical middle layer; "
-                      "it moves bottom pieces, so the page uses E")
+def cell(i, n, cols, h):
+    """Centre x and top y of picture i of n, laid out cols to a row in cells 300 wide and h high.
+    A short last row is centred."""
+    row = i // cols
+    in_row = min(cols, n - row * cols)
+    return 150 + 300 * (i % cols) + 150 * (cols - in_row), h * row
+
+
+def rows(n, cols):
+    return -(-n // cols)
+
+
+def right_arrow(f, x, y):
+    """A short arrow pointing right, centred on x (between two pictures in a row)."""
+    f.p.append(f'<path d="M{x-22},{y} L{x+12},{y}" class="arrow" stroke-width="5"/>'
+               f'<path d="M{x+24},{y} L{x+8},{y-10} L{x+8},{y+10} Z" class="head"/>')
+
+
+def fig_choices(cols, name):
+    h = 330
+    f = Fig(300 * cols, h * rows(3, cols), "Three other moves, each done on a solved cube. E prime: the middle "
+                      "goes the other way; also fine. E2: a half turn; it does not fix the parity. M: the vertical "
+                      "middle layer; it moves bottom pieces, so the page uses E")
     s = 30
     items = [("E'", "also fine: front goes left", "yes", "✓", list(reversed(E_PATH))),
              ("E2", "no: a half turn keeps the parity", "nofill", "✗", E_PATH),
              ("M", "not this: it moves the bottom", "nofill", "✗", M_PATH)]
     for i, (mv, note, cls, mark, path) in enumerate(items):
-        x = 150 + 300 * i
+        x, y = cell(i, 3, cols, h)
         after = model.run(mv)
-        f.text(x, 34, f"{mark} {mv}", 22, True, cls)
-        cube(f, after, x, 170, s, hot=changed(model.SOLVED, after))
-        arrow3d(f, path, x, 170, s, w=4)
+        f.text(x, y + 34, f"{mark} {mv}", 22, True, cls)
+        cube(f, after, x, y + 170, s, hot=changed(model.SOLVED, after))
+        arrow3d(f, path, x, y + 170, s, w=4)
         if mv == "E2":
-            hx, hy = proj(path[-1], x, 170, s)
+            hx, hy = proj(path[-1], x, y + 170, s)
             f.text(hx + 8, hy - 16, "×2", 20, True)
-        f.text(x, 300, note, 15)
-    f.save("choices.svg")
+        f.text(x, y + 300, note, 15)
+    f.save(name)
 
 
-def fig_example():
-    f = Fig(900, 340, "The fix on the parity case. 1: two front top corners swapped. 2: after E, only the "
-                      "four middle edges moved; top and bottom unchanged. 3: after re-solving the middle, "
-                      "the top layer is mixed up but is a normal last-layer case")
+def fig_example(cols, name):
+    h = 340
+    f = Fig(300 * cols, h * rows(3, cols), "The fix on the parity case. 1: two front top corners swapped. "
+                      "2: after E, only the four middle edges moved; top and bottom unchanged. 3: after "
+                      "re-solving the middle, the top layer is mixed up but is a normal last-layer case")
     p0, p1, p2 = model.check_fix_quiet()
     s = 32
     for i, (st, title, sub, hot, track) in enumerate([
             (p0, "1. the parity case", "two corners swapped", (), (model.UFL, model.UFR)),
             (p1, "2. after E", "only the middle moved", changed(p0, p1), ()),
             (p2, "3. middle re-solved", "a normal last layer", changed(p1, p2), ())]):
-        x = 150 + 300 * i
-        f.text(x, 34, title, 19, True)
-        f.text(x, 56, sub, 14, cls="muted")
-        cube(f, st, x, 190, s, hot=hot, track=track)
-    for x in (300, 600):
-        f.p.append(f'<path d="M{x-22},190 L{x+12},190" class="arrow" stroke-width="5"/>'
-                   f'<path d="M{x+24},190 L{x+8},180 L{x+8},200 Z" class="head"/>')
-    f.save("example.svg")
+        x, y = cell(i, 3, cols, h)
+        f.text(x, y + 34, title, 19, True)
+        f.text(x, y + 56, sub, 14, cls="muted")
+        cube(f, st, x, y + 190, s, hot=hot, track=track)
+        if i and i % cols:                       # an arrow from the picture before, in the same row
+            right_arrow(f, x - 150, y + 190)
+    f.save(name)
 
 
 def fig_fix_steps(cols, name):
@@ -233,28 +252,32 @@ def inverse(seq):
     return " ".join(m[0] + inv[m[1:]] for m in reversed(seq.split()))
 
 
-def fig_ruwix():
-    f = Fig(900, 340, "Ruwix's algorithm. Left: the M move, the vertical middle layer turned like L, front going "
-                      "down. Middle: the parity case, two front top corners swapped. Right: after "
-                      "M U M U' M' U' M' U2 M U', the bottom two layers are as before and the top layer is "
-                      "a normal last-layer case")
+def fig_ruwix(cols, name):
+    h = 340
+    f = Fig(300 * cols, h * rows(3, cols), "Ruwix's algorithm. First: the M move, the vertical middle layer "
+                      "turned like L, front going down. Then: the parity case, two front top corners swapped. "
+                      "Last: after M U M U' M' U' M' U2 M U', the bottom two layers are as before and the top "
+                      "layer is a normal last-layer case")
     s = 32
-    f.text(150, 34, "M: middle layer, like L", 19, True)
-    f.text(150, 56, "front goes down", 14, cls="muted")
-    cube(f, model.SOLVED, 150, 190, s)
-    arrow3d(f, M_PATH, 150, 190, s)
     p0 = model.parity_case()
     p1 = model.run(model.RUWIX, p0)
-    f.text(450, 34, "1. the parity case", 19, True)
-    f.text(450, 56, "two corners swapped", 14, cls="muted")
-    cube(f, p0, 450, 190, s, track=(model.UFL, model.UFR))
-    f.text(750, 34, "2. after the algorithm", 19, True)
-    f.text(750, 56, "a normal last layer", 14, cls="muted")
-    cube(f, p1, 750, 190, s, hot=changed(p0, p1))
-    f.p.append('<path d="M578,190 L612,190" class="arrow" stroke-width="5"/>'
-               '<path d="M624,190 L608,180 L608,200 Z" class="head"/>')
-    f.text(600, 320, "M U M U' M' U' M' U2 M U'", 17, True)
-    f.save("ruwix.svg")
+    frames = [("M: middle layer, like L", "front goes down", model.SOLVED, (), ()),
+              ("1. the parity case", "two corners swapped", p0, (), (model.UFL, model.UFR)),
+              ("2. after the algorithm", "a normal last layer", p1, changed(p0, p1), ())]
+    for i, (title, sub, st, hot, track) in enumerate(frames):
+        x, y = cell(i, 3, cols, h)
+        f.text(x, y + 34, title, 19, True)
+        f.text(x, y + 56, sub, 14, cls="muted")
+        cube(f, st, x, y + 190, s, hot=hot, track=track)
+        if i == 0:
+            arrow3d(f, M_PATH, x, y + 190, s)
+        if i == 2:
+            if i % cols:                         # in the same row as the parity case: arrow, moves under it
+                right_arrow(f, x - 150, y + 190)
+                f.text(x - 150, y + 320, "M U M U' M' U' M' U2 M U'", 17, True)
+            else:                                # on its own row: the moves under the picture
+                f.text(x, y + 320, "M U M U' M' U' M' U2 M U'", 17, True)
+    f.save(name)
 
 
 def fig_icon():
@@ -279,9 +302,12 @@ if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     fig_problem()
     fig_e_move()
-    fig_choices()
-    fig_example()
+    fig_choices(2, "choices.svg")
+    fig_choices(3, "choices-wide.svg")
+    fig_example(2, "example.svg")
+    fig_example(3, "example-wide.svg")
     fig_fix_steps(2, "fix-steps.svg")
     fig_fix_steps(3, "fix-steps-wide.svg")
-    fig_ruwix()
+    fig_ruwix(2, "ruwix.svg")
+    fig_ruwix(3, "ruwix-wide.svg")
     fig_icon()

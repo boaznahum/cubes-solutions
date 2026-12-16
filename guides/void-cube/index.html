@@ -70,7 +70,7 @@
   </div>
   <p>It is easy to do a different move by mistake. Here is what counts:</p>
   <figure>
-    <img src="img/choices.svg" alt="Three cubes. E prime: the middle layer turned the other way, front goes left. Also fine. E2: the middle layer turned twice. Wrong: it does not fix the parity. M: the vertical middle layer, front goes down. Not this: it moves pieces of the bottom face">
+    <picture><source media="(min-width: 700px)" srcset="img/choices-wide.svg"><img src="img/choices.svg" alt="Three cubes. E prime: the middle layer turned the other way, front goes left. Also fine. E2: the middle layer turned twice. Wrong: it does not fix the parity. M: the vertical middle layer, front goes down. Not this: it moves pieces of the bottom face"></picture>
     <figcaption>Each move done on a solved cube; outlined pieces moved.</figcaption>
   </figure>
   <ul>
@@ -79,7 +79,7 @@
     <li><code>M</code>, the vertical middle layer, also fixes the parity, but it moves pieces of your white face. Use <code>E</code>.</li>
   </ul>
   <figure>
-    <img src="img/example.svg" alt="Three cubes. 1: the parity case, two front top corners swapped, outlined in orange. 2: after E, the four middle edges moved, outlined; top and bottom unchanged. 3: after repeating Step 3, the bottom two layers are solved and the top layer is mixed up, a normal case for Steps 4 to 6">
+    <picture><source media="(min-width: 700px)" srcset="img/example-wide.svg"><img src="img/example.svg" alt="Three cubes. 1: the parity case, two front top corners swapped, outlined in orange. 2: after E, the four middle edges moved, outlined; top and bottom unchanged. 3: after repeating Step 3, the bottom two layers are solved and the top layer is mixed up, a normal case for Steps 4 to 6"></picture>
     <figcaption>The fix on the case above. After <code>E</code> and Step 3, the top is mixed up, but Steps 4 to 6 now finish it. Outlined pieces moved since the previous picture.</figcaption>
   </figure>
 
@@ -108,7 +108,7 @@
   <pre>M U M U' M' U' M' U2 M U'</pre>
   <p>Then repeat <a href="#step4">Steps 4 to 6</a>. The bottom two layers end as they were.</p>
   <figure>
-    <img src="img/ruwix.svg" alt="Left: the M move, the vertical middle layer turned like L, its front going down. Middle: the parity case, two front top corners swapped, outlined in orange. Right: after M U M U' M' U' M' U2 M U', the bottom two layers are as before and the top layer is a normal last-layer case">
+    <picture><source media="(min-width: 700px)" srcset="img/ruwix-wide.svg"><img src="img/ruwix.svg" alt="Left: the M move, the vertical middle layer turned like L, its front going down. Middle: the parity case, two front top corners swapped, outlined in orange. Right: after M U M U' M' U' M' U2 M U', the bottom two layers are as before and the top layer is a normal last-layer case"></picture>
     <figcaption>Left: <code>M</code> is the vertical middle layer, turned like <code>L</code>: its front goes <strong>down</strong>. <code>M'</code> takes the front up. Right: the parity case before and after the algorithm. Outlined pieces moved.</figcaption>
   </figure>
   <p>It has one more <code>M</code> than <code>M'</code>: that odd middle-layer turn does the job of <code>E</code>. From <a href="https://ruwix.com/twisty-puzzles/void-cube/">Ruwix: Void Cube</a>.</p>
