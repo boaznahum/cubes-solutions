@@ -138,7 +138,7 @@ def notes(f, y, lines, narrow, size=11.5, step=17, cls="quiet"):
     """Footnote lines at x=24 from y down. Narrow pictures wrap each line to fit the width.
     Returns the y of the next line."""
     for line in lines:
-        for part in (textwrap.wrap(line, int((f.w - 48) / 7.3)) if narrow else [line]):
+        for part in (textwrap.wrap(line, int((f.w - 48) / 7.3), break_on_hyphens=False) if narrow else [line]):
             f.text(24, y, part, size=size, cls=cls)
             y += step
     return y
@@ -153,10 +153,23 @@ def cell(i, n, cols, xs):
     return xs[i % cols] + gap * (cols - in_row) // 2, row
 
 
-def hold():
-    """How to hold the puzzle: star face towards you, slice up and down."""
-    f = Fig(760, 450, "How to hold it: star face towards you, slice line up and down")
+def group(f, dx, dy):
+    """Narrow pictures: draw what follows moved by (dx, dy), up to the next end_group."""
+    f.add(f'<g transform="translate({dx} {dy})">')
+
+
+def end_group(f):
+    f.add('</g>')
+
+
+def hold(narrow=False):
+    """How to hold the puzzle: star face towards you, slice up and down.
+    Wide: front view and top view side by side (hold-wide.svg). Narrow, for phones: top view under it (hold.svg)."""
+    title = "How to hold it: star face towards you, slice line up and down"
+    f = Fig(420, 840, title, wrap=True) if narrow else Fig(760, 450, title)
     cx, cy, R, r = 230, 235, 120, 74
+    if narrow:
+        group(f, -20, f.top)        # front view centred
     # back layer peeks out behind, up and to the right
     f.add(f'<path d="{star_points(cx + 20, cy - 16, R, r)}" class="botc edge" stroke-width="2"/>')
     f.add(f'<path d="{star_points(cx, cy, R, r)}" class="topc edge" stroke-width="2.5"/>')
@@ -180,10 +193,14 @@ def hold():
     f.text(cx, cy - R - 32, "up", size=11.5, cls="quiet", anchor="middle")
     f.text(cx, cy + R + 40, "down", size=11.5, cls="quiet", anchor="middle")
     f.text(cx + 8, cy - R - 8, "slice", size=11.5, cls="quiet")
-    f.text(cx, 430, "What you see. Blue = front layer, green = back layer behind it.",
-           size=11.5, cls="quiet", anchor="middle")
+    cap = "What you see. Blue = front layer, green = back layer behind it."
+    for k, line in enumerate(textwrap.wrap(cap, 46) if narrow else [cap]):
+        f.text(cx, 430 + 17 * k, line, size=11.5, cls="quiet", anchor="middle")
     # seen from above
     x0 = 470
+    if narrow:
+        end_group(f)
+        group(f, -380, f.top + 408)  # under the front view
     f.text(x0, 72, "The same, seen from above", bold=True)
     f.add(f'<rect x="{x0}" y="100" width="240" height="44" class="botc edge" stroke-width="2"/>')
     f.add(f'<rect x="{x0}" y="144" width="240" height="44" class="topc edge" stroke-width="2"/>')
@@ -196,12 +213,20 @@ def hold():
                            "/ rolls the right half over,",
                            "so its front and back pieces trade."]):
         f.text(x0, 322 + 18 * i, s, size=11.5, cls="ink" if i % 2 == 0 else "quiet")
-    f.save("hold.svg")
+    if narrow:
+        end_group(f)
+        f.h = f.top + 408 + 322 + 18 * 3 + 20
+    f.save("hold.svg" if narrow else "hold-wide.svg")
 
 
-def notation():
-    f = Fig(760, 410, "Six positions per layer; the slice turns the right half")
+def notation(narrow=False):
+    """Wide: front view left, top view and F on the right (notation-wide.svg).
+    Narrow, for phones: the right column under the front view (notation.svg)."""
+    title = "Six positions per layer; the slice turns the right half"
+    f = Fig(400, 760, title, wrap=True) if narrow else Fig(760, 410, title)
     cx, cy, R = 190, 200, 100
+    if narrow:
+        group(f, 10, f.top)
     f.layer(cx, cy, R, ext=12)
     names = {"RU": "right-up", "R": "right", "RD": "right-down",
              "LD": "left-down", "L": "left", "LU": "left-up"}
@@ -213,6 +238,9 @@ def notation():
     f.text(cx, cy + R + 34, "down", size=11.5, cls="quiet", anchor="middle")
     f.text(cx, cy + R + 60, "Front layer as you see it; shaded = right half", size=11.5,
            cls="quiet", anchor="middle")
+    if narrow:
+        end_group(f)
+        group(f, -400, f.top + 338)  # the right column, under the front view
     # seen from above
     f.text(440, 72, "Seen from above", bold=True)
     f.add('<rect x="440" y="90" width="120" height="96" fill="none" class="edge" stroke-width="2"/>')
@@ -233,7 +261,10 @@ def notation():
                            "F' turns the other way", "H, H': the back layer,",
                            "clockwise as you see it too", "(H = B' in 3x3 notation)"]):
         f.text(540, 312 + 16 * i, s, size=11.5, cls="ink" if i == 0 else "quiet")
-    f.save("notation.svg")
+    if narrow:
+        end_group(f)
+        f.h = f.top + 338 + 312 + 16 * 5 + 20
+    f.save("notation.svg" if narrow else "notation-wide.svg")
 
 
 def step1(narrow=False):
@@ -260,13 +291,17 @@ def step1(narrow=False):
     f.save("step1.svg" if narrow else "step1-wide.svg")
 
 
-def step2():
-    """/ F / as a map, from the bad state it fixes to sorted layers. Drawn from the model."""
+def step2(narrow=False):
+    """/ F / as a map, from the bad state it fixes to sorted layers. Drawn from the model.
+    Wide: the legend beside the map (step2-wide.svg). Narrow, for phones: under it (step2.svg)."""
     import model
     before = model.S_STEP2_MAP
     after = model.run("/ F /", before)
     letter = lambda p: "ABCDEF"[p] if p < 6 else str(p - 5)
-    f = Fig(760, 500, "What / F / does: the green in front and the blue in the back swap layers")
+    title = "What / F / does: the green in front and the blue in the back swap layers"
+    f = Fig(430, 800, title, wrap=True) if narrow else Fig(760, 500, title)
+    if narrow:
+        group(f, 0, f.top)
     frames = [("Before: one wrong piece in each layer", before, None, []),
               ("After / F /", after, "/ F /", [])]
     wrong = [before[i] for i in range(12) if (before[i] < 6) != (i < 6)]
@@ -283,6 +318,9 @@ def step2():
         else:
             slide.append(f"{letter(p)}: {a} → {b}")
     x, y = 460, 110
+    if narrow:
+        end_group(f)
+        group(f, -436, f.top + 330)  # the legend, under the map
     f.text(x, y, "Swap layers (thick outline)", bold=True); y += 20
     for t in cross:
         f.text(x, y, t, size=11.5); y += 18
@@ -294,10 +332,14 @@ def step2():
     f.text(x, y, "Don't move at all", bold=True); y += 20
     f.text(x, y, ", ".join(n for n in stay if n.startswith("front")) + ",", size=11.5, cls="quiet"); y += 18
     f.text(x, y, ", ".join(n for n in stay if n.startswith("back")), size=11.5, cls="quiet")
-    f.text(24, 470, "Letters = front pieces, numbers = back pieces. Both layers seen from the front.",
-           size=11.5, cls="quiet")
-    f.text(24, 488, "Blue = front colour, green = back colour.", size=11.5, cls="quiet")
-    f.save("step2.svg")
+    if narrow:
+        end_group(f)
+    y = notes(f, f.top + y + 330 + 36 if narrow else 470,
+              ["Letters = front pieces, numbers = back pieces. Both layers seen from the front.",
+               "Blue = front colour, green = back colour."], narrow, step=18)
+    if narrow:
+        f.h = y
+    f.save("step2.svg" if narrow else "step2-wide.svg")
 
 
 def before_after(f, x1, x2, cy, R, seq, short, base, cls):
@@ -389,19 +431,31 @@ def step4_a():
     f.save("step4-a.svg")
 
 
-def step4():
-    f = Fig(760, 290, "P swaps two front pieces and nothing else")
+def step4(narrow=False):
+    """Wide: the text beside the picture (step4-wide.svg). Narrow, for phones: under it (step4.svg)."""
+    title = "P swaps two front pieces and nothing else"
+    f = Fig(420, 480, title, wrap=True) if narrow else Fig(760, 290, title)
     cx, cy, R = 150, 150, 80
+    if narrow:
+        group(f, 60, f.top)          # the picture centred
     f.layer(cx, cy, R, hl1=("RD", "LD"), ext=6)
     f.arc(cx, cy, R + 14, 152, 208, both=True)
+    if narrow:
+        end_group(f)
+        group(f, -266, f.top + 188)  # the text, under the picture
     f.text(290, 96, "Front layer: RD and LD swap.", bold=True)
     f.text(290, 120, "The other 4 front pieces and the whole back layer", size=11.5, cls="quiet")
     f.text(290, 136, "end where they started.", size=11.5, cls="quiet")
     f.text(290, 172, "Swapped pair in the back layer?", bold=True)
     f.text(290, 196, "Turn the whole puzzle over (flip), turn that layer", size=11.5, cls="quiet")
     f.text(290, 212, "so the pair sits at RD and LD, then do P.", size=11.5, cls="quiet")
-    f.key(272)
-    f.save("step4.svg")
+    if narrow:
+        end_group(f)
+        f.h = notes(f, f.top + 188 + 212 + 36, ["RU right-up · R right · RD right-down · LD left-down · "
+                                               "L left · LU left-up"], True)
+    else:
+        f.key(272)
+    f.save("step4.svg" if narrow else "step4-wide.svg")
 
 
 def slice_move(narrow=False):
@@ -950,7 +1004,7 @@ if __name__ == "__main__":
     check(); hold(); notation(); slice_move(); step1(); step2(); step2_use()
     step3(); step3a_example(); step3b_example(); adv_example(); step3_align(); step4_a(); step4(); step3_both(); step4_flip()
     # the same multi-picture figures in a narrower layout for phones: NAME.svg (the ones above are NAME-wide.svg)
-    for fig in (check, slice_move, step1, step2_use, step3, step3a_example, step3b_example, adv_example, step4_flip):
+    for fig in (check, hold, notation, step2, step4, slice_move, step1, step2_use, step3, step3a_example, step3b_example, adv_example, step4_flip):
         fig(narrow=True)
     cheat()
     animations()
