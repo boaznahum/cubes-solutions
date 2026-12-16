@@ -53,3 +53,7 @@ Around the tip in the photos, clockwise seen from outside: pink, blue, orange, y
 
 - A full solving method.
 - Colours of the four lower faces; check the assumptions on the real puzzle.
+
+## Picture versions
+
+Picture links carry a version tag (`img/x.svg?v=3`) so browsers fetch new pictures. When you re-run `figures.py` and a picture changes, raise the number in `index.html`.

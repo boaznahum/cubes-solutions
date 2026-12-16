@@ -34,3 +34,7 @@ Lead fact: if five centres are right, the sixth is right or 180° off, never 90�
 
 - Later: two centres 90° off on opposite faces; centres you can't see; puzzles that aren't a plain 3x3 inside.
 - Photos of the other puzzles this is for, and a "puzzles this works for" list.
+
+## Picture versions
+
+Picture links carry a version tag (`img/x.svg?v=3`) so browsers fetch new pictures. When you re-run `figures.py` and a picture changes, raise the number in `index.html`.
