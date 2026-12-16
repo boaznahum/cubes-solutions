@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 231" role="img" aria-label="Goal of Step 1: the three yellow edges in the bottom, each matching the side above it. Left from the front and below, right from above; the top edges are grey"><style>
+.ln{stroke:#1f1f1c}.ink{fill:#1f1f1c}.muted{fill:#6b6a64}.hole{fill:#fbfaf7;stroke:#1f1f1c}
+.hot{stroke:#1f1f1c;fill:none}.track{stroke:#f08a24;fill:none}.arrow{stroke:#1f1f1c;fill:none}.head{fill:#1f1f1c}
+.shade{fill:#1f1f1c;fill-opacity:.55}.flow{stroke:#c0392b;fill:none}.flowhead{fill:#c0392b}
+text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+@media screen and (prefers-color-scheme: dark){
+.ink{fill:#ecebe6}.muted{fill:#a6a49b}.hole{fill:#1b1b19;stroke:#6b6a64}
+.hot{stroke:#ecebe6}.flow{stroke:#ff7b6b}.flowhead{fill:#ff7b6b}}
+</style><path d="M123.2,18.0 L41.6,113.6 L84.8,96.7 L123.2,51.8 Z" fill="#c9c7c0" class="ln" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M41.6,113.6 L204.8,113.6 L161.6,96.7 L84.8,96.7 Z" fill="#2fa35f" class="ln" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M204.8,113.6 L123.2,18.0 L123.2,51.8 L161.6,96.7 Z" fill="#c9c7c0" class="ln" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M123.2,51.8 L84.8,96.7 L161.6,96.7 Z" fill="#2fa35f" class="ln" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M123.2,70.9 L120.4,71.1 L117.7,71.6 L115.2,72.4 L112.9,73.4 L110.9,74.8 L109.3,76.3 L108.2,78.0 L107.4,79.9 L107.2,81.7 L107.4,83.6 L108.2,85.4 L109.3,87.1 L110.9,88.7 L112.9,90.0 L115.2,91.1 L117.7,91.9 L120.4,92.4 L123.2,92.5 L126.0,92.4 L128.7,91.9 L131.2,91.1 L133.5,90.0 L135.5,88.7 L137.1,87.1 L138.2,85.4 L139.0,83.6 L139.2,81.7 L139.0,79.9 L138.2,78.0 L137.1,76.3 L135.5,74.8 L133.5,73.4 L131.2,72.4 L128.7,71.6 L126.0,71.1 Z" class="hole" stroke-width="1.2"/>
+<path d="M41.6,113.6 L204.8,113.6 L161.6,125.3 L84.8,125.3 Z" fill="#f2d21b" class="ln" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M204.8,113.6 L123.2,180.0 L123.2,156.5 L161.6,125.3 Z" fill="#f2d21b" class="ln" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M123.2,180.0 L41.6,113.6 L84.8,125.3 L123.2,156.5 Z" fill="#f2d21b" class="ln" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M84.8,125.3 L161.6,125.3 L123.2,156.5 Z" fill="#f2d21b" class="ln" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M109.3,132.0 L108.2,133.2 L107.4,134.4 L107.2,135.7 L107.4,137.0 L108.2,138.3 L109.3,139.5 L110.9,140.6 L112.9,141.5 L115.2,142.2 L117.7,142.8 L120.4,143.1 L123.2,143.2 L126.0,143.1 L128.7,142.8 L131.2,142.2 L133.5,141.5 L135.5,140.6 L137.1,139.5 L138.2,138.3 L139.0,137.0 L139.2,135.7 L139.0,134.4 L138.2,133.2 L137.1,132.0 L135.5,130.9 L133.5,130.0 L131.2,129.2 L128.7,128.7 L126.0,128.3 L123.2,128.2 L120.4,128.3 L117.7,128.7 L115.2,129.2 L112.9,130.0 L110.9,130.9 Z" class="hole" stroke-width="1.2"/>
+<text x="123" y="219" font-size="16" class="muted" text-anchor="middle">from the front, below</text>
+<path d="M436.8,122.6 L355.2,169.7 L398.4,161.4 L436.8,139.2 Z" fill="#c9c7c0" class="ln" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M355.2,169.7 L518.4,169.7 L475.2,161.4 L398.4,161.4 Z" fill="#2fa35f" class="ln" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M518.4,169.7 L436.8,122.6 L436.8,139.2 L475.2,161.4 Z" fill="#c9c7c0" class="ln" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M436.8,139.2 L398.4,161.4 L475.2,161.4 Z" fill="#2fa35f" class="ln" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M436.8,148.7 L434.0,148.7 L431.3,149.0 L428.8,149.4 L426.5,149.9 L424.5,150.6 L422.9,151.3 L421.8,152.2 L421.0,153.1 L420.8,154.0 L421.0,154.9 L421.8,155.8 L422.9,156.7 L424.5,157.4 L426.5,158.1 L428.8,158.6 L431.3,159.0 L434.0,159.2 L436.8,159.3 L439.6,159.2 L442.3,159.0 L444.8,158.6 L447.1,158.1 L449.1,157.4 L450.7,156.7 L451.8,155.8 L452.6,154.9 L452.8,154.0 L452.6,153.1 L451.8,152.2 L450.7,151.3 L449.1,150.6 L447.1,149.9 L444.8,149.4 L442.3,149.0 L439.6,148.7 Z" class="hole" stroke-width="1.2"/>
+<path d="M436.8,122.6 L518.4,169.7 L489.6,136.4 L451.2,114.2 Z" fill="#c9c7c0" class="ln" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M518.4,169.7 L436.8,28.3 L451.2,69.9 L489.6,136.4 Z" fill="#2f7fd0" class="ln" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M436.8,28.3 L436.8,122.6 L451.2,114.2 L451.2,69.9 Z" fill="#c9c7c0" class="ln" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M451.2,114.2 L489.6,136.4 L451.2,69.9 Z" fill="#2f7fd0" class="ln" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M459.4,109.5 L460.9,111.9 L462.4,114.1 L464.0,116.1 L465.6,117.8 L467.2,119.2 L468.6,120.2 L470.0,120.8 L471.1,121.0 L472.0,120.7 L472.7,120.0 L473.1,119.0 L473.3,117.5 L473.1,115.8 L472.7,113.7 L472.0,111.5 L471.1,109.1 L470.0,106.6 L468.6,104.2 L467.2,101.8 L465.6,99.6 L464.0,97.6 L462.4,95.9 L460.9,94.5 L459.4,93.5 L458.1,92.9 L456.9,92.7 L456.0,93.0 L455.3,93.7 L454.9,94.7 L454.8,96.2 L454.9,98.0 L455.3,100.0 L456.0,102.2 L456.9,104.6 L458.1,107.1 Z" class="hole" stroke-width="1.2"/>
+<path d="M436.8,122.6 L355.2,169.7 L384.0,136.4 L422.4,114.2 Z" fill="#c9c7c0" class="ln" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M355.2,169.7 L436.8,28.3 L422.4,69.9 L384.0,136.4 Z" fill="#d8312c" class="ln" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M436.8,28.3 L436.8,122.6 L422.4,114.2 L422.4,69.9 Z" fill="#c9c7c0" class="ln" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M422.4,114.2 L384.0,136.4 L422.4,69.9 Z" fill="#d8312c" class="ln" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M414.2,109.5 L415.5,107.1 L416.7,104.6 L417.6,102.2 L418.3,100.0 L418.7,98.0 L418.8,96.2 L418.7,94.7 L418.3,93.7 L417.6,93.0 L416.7,92.7 L415.5,92.9 L414.2,93.5 L412.7,94.5 L411.2,95.9 L409.6,97.6 L408.0,99.6 L406.4,101.8 L405.0,104.2 L403.6,106.6 L402.5,109.1 L401.6,111.5 L400.9,113.7 L400.5,115.8 L400.3,117.5 L400.5,119.0 L400.9,120.0 L401.6,120.7 L402.5,121.0 L403.6,120.8 L405.0,120.2 L406.4,119.2 L408.0,117.8 L409.6,116.1 L411.2,114.1 L412.7,111.9 Z" class="hole" stroke-width="1.2"/>
+<text x="437" y="219" font-size="16" class="muted" text-anchor="middle">from above</text>
+
+</svg>

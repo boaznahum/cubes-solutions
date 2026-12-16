@@ -1,0 +1,34 @@
+# Void Cube Pyraminx
+
+Page: https://boaznahum.github.io/cubes-solutions/guides/void-cube-pyraminx/
+
+A tetrahedron by QY Toys (QiYi). Each face has a centre with a hole; the centres turn in place but never move. The only moving pieces are 6 edges: long strips from tip to tip, one sticker on each of the two faces beside the edge. A turn is one face (centre + its 3 edges) turned a third of a turn.
+
+## Files
+
+| File | What it is |
+| --- | --- |
+| `index.html` | The page: pieces, holding and notation, Step 1 (yellow edges, 6 cases + the "kick"), Step 2 (top edges to their places, Algorithms 1 and 2), Step 3 (flip two, Algorithm 3), assumptions, sources |
+| `model.py` | Edges only (centres don't move). Face turns F R L D and turning the whole puzzle. Checks every sequence on the page, and solves 3000 scrambles with the page's method |
+| `figures.py` | Draws `img/hold.svg`, `img/turns.svg`, `img/step1-*.svg`, `img/step2-alg1.svg`, `img/step2-alg2.svg`, `img/step3.svg` and `img/icon.svg` from `model.py` states |
+| `img/photo.jpg` | Boaz's photo of the puzzle (scrambled) |
+
+## The method
+
+From the QY Toys leaflet "Void Cube Pyraminx Tutorial" (in the box; photos of it were in Boaz's first message, 2026-12-16):
+
+1. Yellow down. Solve the 3 yellow edges. The leaflet shows only two cases (`F`, `F'`); the page adds cases 3–6 (`D R' D'`, `D' L D`, `R' F R`, `L F' L'`) and "in the bottom, wrong: hold that spot in front, `F`". These were found by `step1_table()` in `model.py` (shortest sequences that keep the other two yellow edges).
+2. Top edges to their places: Algorithm 1 `F' L F L'` or Algorithm 2 `F R' F' R`. Recognition (ours, not the leaflet's): the front-right edge belongs on the front-left → 1; at the back top → 2. The leaflet calls this "Solve the fourth edge".
+3. Flip the two flipped top edges: Algorithm 3 `L' R L R' F R' F' R`, good edge at the back.
+
+## Assumptions
+
+- Pieces: 4 fixed centres and 6 edge strips (from the photos: two strips per face meet at each tip).
+- Turns: one face, a third of a turn (120°), clockwise seen from outside that face; `R` = back right face, `L` = back left face, as in the leaflet's notation pictures. The leaflet's three algorithms do exactly what it says under this model, which supports it.
+- Colours (leaflet): F green, R blue, L red, D yellow. Boaz's photos agree (blue face in front: yellow on its right, red on top, green at the lower left).
+
+## Open items
+
+- The credit names the leaflet but has no link: there's no web copy. Ask Boaz if he has a product page or video to link.
+- The shop name: a search found the "QiYi Tori Pyraminx" (designer Walaber Puzzles, "void cube pyraminx", four adjustable faces) on Amazon. Not confirmed to be this puzzle.
+- Not yet checked on the real puzzle: the turn angle (120°) and the direction of `R` and `L`.

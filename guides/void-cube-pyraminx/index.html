@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Void Cube Pyraminx</title>
+<meta name="description" content="How to solve the Void Cube Pyraminx, a tetrahedron with hollow centres and six edges, in three steps. Every move sequence is checked on a computer model.">
+<link rel="canonical" href="https://boaznahum.github.io/cubes-solutions/guides/void-cube-pyraminx/">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<main>
+  <div class="crumb"><a href="../">← All puzzles</a><button type="button" class="print-btn" onclick="window.print()">Print</button></div>
+  <h1>Void Cube Pyraminx</h1>
+  <p class="credit"><strong>Source.</strong> The method and its three algorithms are from the QY Toys leaflet "Void Cube Pyraminx Tutorial" that comes in the box (printed only; no web copy found yet). The extra Step 1 cases were found with a computer model in a session with <a href="https://claude.ai/code">Claude Code</a> (December 2026). Every move on the page was checked on that model.</p>
+  <p class="lead">A tetrahedron with a hole in each face. It has only 4 centres, which never move, and 6 edges. <strong>Solve it in three steps: the 3 yellow edges, then put the 3 top edges in their places, then flip the last two.</strong> Each turn is a third of a turn of one face.</p>
+
+  <figure style="max-width:340px">
+    <img src="img/photo.jpg" alt="The puzzle, scrambled: a rounded tetrahedron with a blue face in front that has a hole in its middle; yellow on the right, red on top">
+    <figcaption>Boaz's puzzle, scrambled. Each face has a centre with a hole and three edge strips around it.</figcaption>
+  </figure>
+
+  <nav class="toc-box" id="contents" aria-labelledby="contents-title">
+  <h2 id="contents-title">Contents</h2>
+  <ol class="toc">
+    <li><a href="#pieces">The pieces</a></li>
+    <li><a href="#notation">How to hold it, and the notation</a></li>
+    <li><a href="#step1">Step 1: the yellow edges</a></li>
+    <li><a href="#step2">Step 2: the top edges to their places</a></li>
+    <li><a href="#step3">Step 3: flip the last two</a></li>
+    <li><a href="#assumptions">What the model assumes</a></li>
+    <li><a href="#sources">Sources and open items</a></li>
+  </ol>
+  </nav>
+
+  <h2 id="pieces">1. The pieces</h2>
+  <ul>
+    <li><strong>4 centres</strong>, one in each face, with the hole. A turn spins a centre in place, but it never moves to another face. So <strong>each face's colour is its centre's colour</strong>.</li>
+    <li><strong>6 edges</strong>, one along each edge of the tetrahedron. An edge is a long strip from tip to tip, with one sticker on each of the two faces beside it.</li>
+    <li>There are no corner or tip pieces. The four tips are where three edges meet.</li>
+  </ul>
+  <p>So the puzzle is solved when every edge sits between the two faces of its colours, the right way round.</p>
+
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+  <h2 id="notation">2. How to hold it, and the notation</h2>
+  <p>Hold it with the <strong>yellow face down</strong> and one face towards you. The top is a tip. The two faces at the back are <strong>R</strong> (back right) and <strong>L</strong> (back left). With green in front, as in the leaflet, R is blue and L is red.</p>
+  <figure>
+    <img src="img/hold.svg" style="max-width:560px;margin:0 auto" alt="Left: the puzzle from the front and a little below, green face F in front and yellow face D underneath. Right: from above, the three upper faces: green F at the front (bottom of the picture), red L at the back left, blue R at the back right">
+    <figcaption>Left: from the front, yellow underneath. Right: from above. Most pictures below are from above, with the front face at the bottom.</figcaption>
+  </figure>
+  <p>A turn takes one face, with its centre and its three edges, and turns it a third of a turn (120°).</p>
+  <table>
+    <tr><th>Move</th><th>What you do</th></tr>
+    <tr><td><code>F</code></td><td>Turn the front face a third of a turn clockwise, looking at it. Its right edge goes down to the bottom.</td></tr>
+    <tr><td><code>R</code></td><td>Turn the back right face clockwise, looking at it from the right. The front's right edge goes up.</td></tr>
+    <tr><td><code>L</code></td><td>Turn the back left face clockwise, looking at it from the left. The front's left edge goes down.</td></tr>
+    <tr><td><code>D</code></td><td>Turn the bottom (yellow) face clockwise, looking at it from below. Used only in Step 1.</td></tr>
+    <tr><td><code>'</code></td><td>The other way, e.g. <code>F'</code>.</td></tr>
+  </table>
+  <figure>
+    <img src="img/turns.svg" alt="Three pictures from above. In each, the part that turns is shaded and a curved arrow shows a clockwise turn: F the front face, R the back right face, L the back left face">
+    <figcaption>Seen from above. The shaded part turns, clockwise as the arrow shows.</figcaption>
+  </figure>
+  <p class="note">Three turns of the same face bring it back. So <code>F F</code> is the same as <code>F'</code>.</p>
+
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+  <h2 id="step1">3. Step 1: the yellow edges</h2>
+  <p><strong>Goal: the 3 yellow edges in the bottom, each with its other colour matching the face above it.</strong></p>
+  <figure>
+    <img src="img/step1-goal.svg" style="max-width:560px;margin:0 auto" alt="Step 1 done. From the front and below: the yellow face is all yellow and the green face's bottom strip is green. From above: each upper face's bottom strip matches its centre. The top edges are grey">
+    <figcaption>Step 1 done. The top edges (grey) don't matter yet.</figcaption>
+  </figure>
+  <p>Do the yellow edges one at a time, in any order. For each one:</p>
+  <ol>
+    <li>Find the edge with yellow and, say, green. Hold the <strong>green face in front</strong>, yellow down.</li>
+    <li>See where the edge is, and which face shows its green. Do the moves for that case. They don't break yellow edges you have already done.</li>
+  </ol>
+  <p>Cases 1 and 2 are the leaflet's. In the pictures, the edge you are placing is outlined in orange, and only the yellow edges are in colour.</p>
+  <div class="grid2">
+    <figure>
+      <img src="img/step1-case1.svg" alt="Case 1, from above. The orange-outlined edge is on the right side of the front face, green on the front and yellow on the right face. After F it is in the bottom of the front">
+      <figcaption><strong>Case 1:</strong> on the front's right side, green on the front. <code>F</code></figcaption>
+    </figure>
+    <figure>
+      <img src="img/step1-case2.svg" alt="Case 2, from above. The edge is on the left side of the front face, green on the front and yellow on the left face. After F' it is in the bottom of the front">
+      <figcaption><strong>Case 2:</strong> on the front's left side, green on the front. <code>F'</code></figcaption>
+    </figure>
+    <figure>
+      <img src="img/step1-case3.svg" alt="Case 3, from above. The edge is on the right side of the front face, yellow on the front and green on the right face. After D R' D' it is in the bottom of the front">
+      <figcaption><strong>Case 3:</strong> on the front's right side, yellow on the front. <code>D R' D'</code></figcaption>
+    </figure>
+    <figure>
+      <img src="img/step1-case4.svg" alt="Case 4, from above. The edge is on the left side of the front face, yellow on the front and green on the left face. After D' L D it is in the bottom of the front">
+      <figcaption><strong>Case 4:</strong> on the front's left side, yellow on the front. <code>D' L D</code></figcaption>
+    </figure>
+    <figure>
+      <img src="img/step1-case5.svg" alt="Case 5, from above. The edge is the back top edge, between the left and right faces, green on the left face. After R' F R it is in the bottom of the front">
+      <figcaption><strong>Case 5:</strong> at the back top, green on the left face. <code>R' F R</code></figcaption>
+    </figure>
+    <figure>
+      <img src="img/step1-case6.svg" alt="Case 6, from above. The edge is the back top edge, green on the right face. After L F' L' it is in the bottom of the front">
+      <figcaption><strong>Case 6:</strong> at the back top, green on the right face. <code>L F' L'</code></figcaption>
+    </figure>
+  </div>
+  <p><strong>In the bottom, but in the wrong place or the wrong way round:</strong> hold the place where it is in front and do <code>F</code>. That lifts it to the front's left side. Then hold green in front again and use the cases above.</p>
+  <figure>
+    <img src="img/step1-kick.svg" style="max-width:560px;margin:0 auto" alt="Before, from the front and below: the green-yellow edge (orange) is in the bottom of the front, yellow on the front. After F, from above: it is on the front's left side">
+    <figcaption>The edge in its place but the wrong way round (yellow on the front). <code>F</code> lifts it. Here it ends with green on the left face: case 4.</figcaption>
+  </figure>
+
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+  <h2 id="step2">4. Step 2: the top edges to their places</h2>
+  <p><strong>Goal: each top edge between the two faces of its colours. It may still be the wrong way round.</strong></p>
+  <p>Keep yellow down. Look at the 3 top edges. <strong>If one is in its place, all three are</strong>: go to Step 3. Otherwise each is in another one's place. Hold any face in front and look at the <strong>edge on the front's right side</strong>. Where does it belong?</p>
+  <ul>
+    <li>It has the colours of the front and left faces: it belongs on the front's left side. Do <strong>Algorithm 1</strong>: <code>F' L F L'</code></li>
+    <li>It has the colours of the left and right faces: it belongs at the back top. Do <strong>Algorithm 2</strong>: <code>F R' F' R</code></li>
+  </ul>
+  <p>The yellow edges come back to their places at the end of each algorithm. The leaflet calls this step "Solve the fourth edge".</p>
+  <div class="grid2">
+    <figure>
+      <img src="img/step2-alg1.svg" alt="Algorithm 1, from above. Before: the three top edges are each in another one's place; the front right edge, outlined in orange, has green and red, the colours of the front and left faces. After F' L F L' it is on the front's left side and every edge is solved">
+      <figcaption><strong>Algorithm 1:</strong> the front-right edge (orange) belongs on the front's left side. <code>F' L F L'</code></figcaption>
+    </figure>
+    <figure>
+      <img src="img/step2-alg2.svg" alt="Algorithm 2, from above. Before: the front right edge, outlined in orange, has red and blue, the colours of the left and right faces. After F R' F' R it is at the back top and every edge is solved">
+      <figcaption><strong>Algorithm 2:</strong> the front-right edge (orange) belongs at the back top. <code>F R' F' R</code></figcaption>
+    </figure>
+  </div>
+
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+  <h2 id="step3">5. Step 3: flip the last two</h2>
+  <p><strong>Goal: the puzzle solved.</strong></p>
+  <p>Now either all is solved, or exactly two top edges are the wrong way round. (One or three can't happen.) Turn the whole puzzle, yellow still down, so the <strong>good top edge is at the back</strong>. The two flipped ones are then on the front's left and right sides. Do <strong>Algorithm 3</strong>:</p>
+  <pre>L' R L R' F R' F' R</pre>
+  <p>It flips the two front top edges and changes nothing else.</p>
+  <figure>
+    <img src="img/step3.svg" style="max-width:560px;margin:0 auto" alt="Algorithm 3, from above. Before: the two top edges on the front's sides are the wrong way round (outlined): red on the front and green on the left, blue on the front and green on the right. After L' R L R' F R' F' R the puzzle is solved">
+    <figcaption>Before: the two outlined edges are flipped. After: solved.</figcaption>
+  </figure>
+
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+  <h2 id="assumptions">6. What the model assumes</h2>
+  <p>The computer model that checks this page assumes:</p>
+  <ul>
+    <li>The pieces are 4 centres and 6 edge strips, as in the photos and the leaflet's drawings.</li>
+    <li>A turn takes one face (its centre and its 3 edges) and turns it a third of a turn, clockwise when seen from outside that face. The leaflet's notation pictures show <code>F</code>, <code>R</code> and <code>L</code> this way.</li>
+    <li>The colours are the leaflet's: green in front, blue on the back right, red on the back left, yellow underneath.</li>
+  </ul>
+  <p>With these, the leaflet's three algorithms do exactly what the leaflet says, and the three steps solved every one of 3000 random scrambles in the model.</p>
+
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+  <h2 id="sources">7. Sources and open items</h2>
+  <ul>
+    <li>QY Toys, "Void Cube Pyraminx Tutorial": the leaflet in the box. Steps 1 to 3, Step 1's cases 1 and 2, and Algorithms 1, 2 and 3 are from it.</li>
+    <li>Step 1's cases 3 to 6 and the "in the bottom" move were found by a search on the model.</li>
+    <li>Open: the puzzle's name in shops. It may be the QiYi "Tori Pyraminx", but that isn't confirmed.</li>
+  </ul>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+</main>
+<script src="../assets/zoom.js" defer></script>
+</body>
+</html>

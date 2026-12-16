@@ -14,6 +14,7 @@ Everything for the website lives in `guides/`, so other things can sit next to i
 | Polaris Cube | [`guides/polaris-cube/`](guides/polaris-cube/) | [page](https://boaznahum.github.io/cubes-solutions/guides/polaris-cube/) (in progress) |
 | Star Square-1 | [`guides/star-square-1/`](guides/star-square-1/) | [solution](https://boaznahum.github.io/cubes-solutions/guides/star-square-1/) |
 | Void Cube | [`guides/void-cube/`](guides/void-cube/) | [page](https://boaznahum.github.io/cubes-solutions/guides/void-cube/) |
+| Void Cube Pyraminx | [`guides/void-cube-pyraminx/`](guides/void-cube-pyraminx/) | [page](https://boaznahum.github.io/cubes-solutions/guides/void-cube-pyraminx/) |
 
 ## Techniques
 
@@ -70,6 +71,7 @@ cd guides/centre-orientation && python3 model.py && python3 figures.py
 cd guides/polaris-cube && python3 model.py && python3 figures.py
 cd guides/void-cube && python3 model.py && python3 figures.py
 cd guides/beginner-3x3 && python3 model.py && python3 figures.py
+cd guides/void-cube-pyraminx && python3 model.py && python3 figures.py
 ```
 
 ## Work in progress
