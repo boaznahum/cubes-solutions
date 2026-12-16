@@ -78,6 +78,7 @@ Boaz has **not yet answered** whether that list (point 7) matches what turns on 
 Next steps, one at a time:
 
 1. ~~Ask again: does `review/08-what-turns.jpg` match what turns on his puzzle?~~ **Yes, it matches** (Boaz, 2026-12-16).
+   (2026-12-16: I tried a straight-on drawing of one face in the cube shape next to the photo. Boaz: "not even close"; stick to the along-the-cut view of `review/07` and `08`. Do not go back to the straight-on face.)
 2. Then the leaves' position: on the labelled picture (`review/07-...`), where is leaf 15 + 20 different on the real puzzle? (Nearer the star's inner corner n? Shorter? Lower, under the star's edge?)
 3. Then draw the Right corner's turn in stages in the along-the-cut view (`turning=`) for him to check.
 4. Only when he is satisfied with the drawings: use the generator for the page's pictures (`figures.py`), replacing the flat SVG drawings he finds unrealistic. He named "the first cube in the turn description" as not good.
