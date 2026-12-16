@@ -31,4 +31,4 @@ From the QY Toys leaflet "Void Cube Pyraminx Tutorial" (in the box; photos of it
 
 - The credit names the leaflet but has no link: there's no web copy. Ask Boaz if he has a product page or video to link.
 - Shop name: settled by the box (MFG2079 = Tori Void Pyraminx). An Amazon "QiYi Tori Pyraminx" listing had no picture, so it isn't linked.
-- Not yet checked on the real puzzle: the turn angle (120°) and the direction of `R` and `L`.
+- Checked on the real puzzle by Boaz (2026-12-16): a turn is a third of a turn, and `R` clockwise moves the front's right strip up, as the model has it.
