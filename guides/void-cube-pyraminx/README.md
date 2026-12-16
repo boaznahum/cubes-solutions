@@ -13,6 +13,10 @@ The QiYi MoFangGe Tori Void Pyraminx, model MFG2079 (from the box Boaz photograp
 | `figures.py` | Draws the puzzle rounded, like the real one (Boaz asked for less pyramid, 2026-12-16): the flat model is pushed onto a smooth convex body, and only the parts facing you are drawn. Draws `img/hold.svg`, `img/turns.svg`, `img/step1-*.svg`, `img/step2-alg1.svg`, `img/step2-alg2.svg`, `img/step3.svg` and `img/icon.svg` from `model.py` states |
 | `img/photo.png` | Boaz's photo of the puzzle (scrambled), background removed with `rembg` (isnet-general-use model) |
 
+## How it relates to the Pyraminx
+
+The page says it's a Pyraminx turned inside out (Boaz asked for the note, 2026-12-16): the 4 holes are the turning axes, where a Pyraminx's tips would be; 6 edges, turns of a third. From how it moves, not from opening it.
+
 ## The method
 
 From the QY Toys leaflet "Void Cube Pyraminx Tutorial" (in the box; photos of it were in Boaz's first message, 2026-12-16):
