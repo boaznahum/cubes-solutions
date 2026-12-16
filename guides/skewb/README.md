@@ -2,7 +2,7 @@
 
 Page: https://boaznahum.github.io/cubes-solutions/guides/skewb/
 
-The standard Skewb: 8 corners and 6 centres; each turn goes round one corner and moves half the puzzle. Boaz asked for a beginner's method built on the sledgehammer ("Sarah's / 2 sledges", 2026-12-16) and sent photos of his puzzle, scrambled (`img/photo.jpg` is the first one, cropped).
+The standard Skewb: 8 corners and 6 centres; each turn goes round one corner and moves half the puzzle. Boaz asked for a beginner's method built on the sledgehammer ("Sarah's / 2 sledges", 2026-12-16) and sent three photos of his puzzle, scrambled, on a wooden table.
 
 ## The method on the page
 
@@ -17,7 +17,6 @@ The standard Skewb: 8 corners and 6 centres; each turn goes round one corner and
 | `index.html` | The page |
 | `model.py` | Sticker model, the page's notation, the step rules as code, and `CHECKS`: every sequence and claim, all 540 states after Step 1 for Steps 2 and 3, 2000 random scrambles for Step 1, 500 full solves |
 | `figures.py` | Draws `img/*.svg` and writes `anim.js` (three players: Step 2, centre cycle, side cycle) from `model.py`. Arrows are built from the model's rotation and checked (`check_arrows`). Never edit the SVGs or `anim.js` by hand |
-| `img/photo.jpg` | Boaz's Skewb, scrambled (his photo, 2026-12-16) |
 
 ## Assumptions
 
@@ -27,6 +26,8 @@ The standard Skewb: 8 corners and 6 centres; each turn goes round one corner and
 - `y` turns the whole puzzle like the top face clockwise (front goes left), as on the 3x3 pages.
 
 ## Open items
+
+- **Photo:** none on the page yet. `rembg` (`isnet-general-use`) could not cut Boaz's three photos out of the wooden table: parts of the puzzle came out faded or missing. Asked Boaz (2026-12-16) for a photo on a plain background with nothing else in the frame.
 
 - **Credit:** the page names the method ("the usual beginner's method ... often taught as the beginner part of Sarah's method") but links no video or page. Ask Boaz which source he learned from and link it in the opening credit.
 - The rules and the two centre sequences were worked out from the model, not taken from a source. Nobody has solved a real Skewb from the page yet.
