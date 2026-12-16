@@ -10,8 +10,8 @@ The QiYi MoFangGe Tori Void Pyraminx, model MFG2079 (from the box Boaz photograp
 | --- | --- |
 | `index.html` | The page: pieces, holding and notation, Step 1 (yellow edges, 6 cases + the "kick"), Step 2 (top edges to their places, Algorithms 1 and 2), Step 3 (flip two, Algorithm 3), assumptions, sources |
 | `model.py` | Edges only (centres don't move). Face turns F R L D and turning the whole puzzle. Checks every sequence on the page, and solves 3000 scrambles with the page's method |
-| `figures.py` | Draws `img/hold.svg`, `img/turns.svg`, `img/step1-*.svg`, `img/step2-alg1.svg`, `img/step2-alg2.svg`, `img/step3.svg` and `img/icon.svg` from `model.py` states |
-| `img/photo.jpg` | Boaz's photo of the puzzle (scrambled) |
+| `figures.py` | Draws the puzzle rounded, like the real one (Boaz asked for less pyramid, 2026-12-16): the flat model is pushed onto a smooth convex body, and only the parts facing you are drawn. Draws `img/hold.svg`, `img/turns.svg`, `img/step1-*.svg`, `img/step2-alg1.svg`, `img/step2-alg2.svg`, `img/step3.svg` and `img/icon.svg` from `model.py` states |
+| `img/photo.png` | Boaz's photo of the puzzle (scrambled), background removed with `rembg` (isnet-general-use model) |
 
 ## The method
 

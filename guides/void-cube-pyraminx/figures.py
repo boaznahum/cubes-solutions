@@ -2,10 +2,14 @@
 
 Run:  python3 figures.py
 Each SVG carries its own light/dark colours, so it works as a plain <img>.
-The tetrahedron is drawn in 3D (model.py's vertices) and projected. Two views:
-TOP looks down from above the front, so you see F (bottom of the picture),
-L (upper left) and R (upper right); LOW looks from the front, a little below,
-so you see F and the yellow bottom D.
+The puzzle is drawn as a rounded tetrahedron, like the real one: each point of
+model.py's flat tetrahedron is pushed along its ray onto a smooth convex body
+(a soft maximum of the four face planes plus a little sphere). Because the body
+is convex, a part of the surface is visible exactly when it faces you, so each
+sticker is split into small triangles and only the ones facing you are drawn.
+Two views: TOP looks down from above the front, so you see F (bottom of the
+picture), L (upper left), R (upper right) and the back top edge; LOW looks from
+the front, a little below, so you see F and the yellow bottom D.
 Pieces that moved get a thick outline; the piece the reader tracks is outlined
 in orange. Edges that don't matter for a step are grey.
 """
@@ -20,7 +24,7 @@ OUT = os.path.join(HERE, "img")
 STYLE = """<style>
 .ln{stroke:#1f1f1c}.ink{fill:#1f1f1c}.muted{fill:#6b6a64}.hole{fill:#fbfaf7;stroke:#1f1f1c}
 .hot{stroke:#1f1f1c;fill:none}.track{stroke:#f08a24;fill:none}.arrow{stroke:#1f1f1c;fill:none}.head{fill:#1f1f1c}
-.shade{fill:#1f1f1c;fill-opacity:.55}.flow{stroke:#c0392b;fill:none}.flowhead{fill:#c0392b}
+.shade{fill:#1f1f1c;fill-opacity:.4}.flow{stroke:#c0392b;fill:none}.flowhead{fill:#c0392b}
 text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 @media screen and (prefers-color-scheme: dark){
 .ink{fill:#ecebe6}.muted{fill:#a6a49b}.hole{fill:#1b1b19;stroke:#6b6a64}
@@ -41,8 +45,8 @@ def view(pitch, yaw=0.0):
     return rot
 
 
-TOP = view(90)       # from above the front: F, L, R
-LOW = view(-28)      # from the front, a little below: F and D
+TOP = view(65)       # from above the front: F, L, R
+LOW = view(-25)      # from the front, a little below: F and D
 
 V = model.VERT
 
@@ -77,11 +81,79 @@ class Fig:
         print("wrote img/" + name)
 
 
-INNER = 0.47      # size of the centre piece, as a fraction of the face
+INNER = 0.55      # size of the centre piece, as a fraction of the face
+K, SPH = 5.0, 0.5  # roundness: K = softness of the faces' maximum (big = sharp), SPH = how much ball
+NORMALS = [model.normal(f) for f in "FRLD"]
+LIGHT = (-0.37, 0.74, 0.56)
+EDGE_ON = 0.0
+
+
+def g(x):
+    return (math.log(sum(math.exp(K * model.dot(n, x)) for n in NORMALS)) / K
+            + SPH * math.sqrt(model.dot(x, x)))
+
+
+LEVEL = g(mulk(0.45, model.normal("D")))       # the body's surface: g = LEVEL
+_PUFF = {}
+
+
+def puff(p):
+    """The point of the rounded body on the ray from the centre through p."""
+    if p not in _PUFF:
+        lo, hi = 0.05, 5.0
+        for _ in range(40):
+            mid = (lo + hi) / 2
+            if g(mulk(mid, p)) > LEVEL:
+                hi = mid
+            else:
+                lo = mid
+        _PUFF[p] = mulk(lo, p)
+    return _PUFF[p]
+
+
+def surf_normal(p):
+    """Outward normal of the rounded body at puff(p)."""
+    q = puff(p)
+    w = [math.exp(K * model.dot(n, q)) for n in NORMALS]
+    sw, r = sum(w), math.sqrt(model.dot(q, q))
+    v = tuple(sum(wi * n[i] for wi, n in zip(w, NORMALS)) / sw + SPH * q[i] / r for i in range(3))
+    k = math.sqrt(model.dot(v, v))
+    return mulk(1 / k, v)
+
+
+def dense(poly, n=14):
+    """The polygon's outline with n points per side, so it can bend on the round body."""
+    out = []
+    for i in range(len(poly)):
+        out += [lerp(poly[i], poly[(i + 1) % len(poly)], j / n) for j in range(n)]
+    return out
+
+
+def tris(poly, n=6):
+    """Split a sticker into small triangles: a fan from its centre, each cut n x n."""
+    cen = tuple(sum(p[i] for p in poly) / len(poly) for i in range(3))
+    out = []
+    for i in range(len(poly)):
+        A, B, C = cen, poly[i], poly[(i + 1) % len(poly)]
+        P = lambda u, v: tuple(A[k] + (B[k] - A[k]) * u / n + (C[k] - A[k]) * v / n for k in range(3))
+        for u in range(n):
+            for v in range(n - u):
+                out.append((P(u, v), P(u + 1, v), P(u, v + 1)))
+                if u + v < n - 1:
+                    out.append((P(u + 1, v), P(u + 1, v + 1), P(u, v + 1)))
+    return out
+
+
+def tint(hexcol, f):
+    """Lighter (f > 0) or darker (f < 0), for a little 3D shading."""
+    c = [int(hexcol[i:i + 2], 16) for i in (1, 3, 5)]
+    c = [int(x + (255 - x) * f) if f >= 0 else int(x * (1 + f)) for x in c]
+    return "#%02x%02x%02x" % tuple(c)
 
 
 def face_parts(f):
-    """3D polygons of face f: the centre, the hole, and each edge's strip {edge name: polygon}."""
+    """3D polygons of face f (on the flat tetrahedron): the centre, the hole, and each
+    edge's strip {edge name: polygon}."""
     vs = model.FACES[f]
     c = tuple(sum(V[v][i] for v in vs) / 3 for i in range(3))
     inner = {v: lerp(c, V[v], INNER) for v in vs}
@@ -89,63 +161,131 @@ def face_parts(f):
     for a, b in ((vs[0], vs[1]), (vs[1], vs[2]), (vs[2], vs[0])):
         strips[model.edge_name({a, b})] = [V[a], V[b], inner[b], inner[a]]
     centre = [inner[v] for v in vs]
-    # the hole: a circle in the face plane
-    u = lerp(c, V[vs[0]], 1)
-    e1 = tuple(x - y for x, y in zip(u, c))
+    e1 = tuple(x - y for x, y in zip(V[vs[0]], c))
     k = math.sqrt(model.dot(e1, e1)); e1 = mulk(1 / k, e1)
     e2 = model.cross(model.normal(f), e1)
-    r = 0.16
+    r = 0.2
     hole = [add(c, add(mulk(r * math.cos(t), e1), mulk(r * math.sin(t), e2)))
-            for t in (2 * math.pi * i / 36 for i in range(36))]
+            for t in (2 * math.pi * i / 48 for i in range(48))]
     return c, centre, hole, strips
 
 
 class Tet:
     def __init__(self, fig, ox, oy, s, rot=TOP):
         self.f, self.ox, self.oy, self.s, self.rot = fig, ox, oy, s, rot
-        self.vis = [f for f in "FRLD" if rot(model.normal(f))[2] > 0.05]
 
     def pt(self, v):
-        x, y, _ = self.rot(v)
+        """Screen point of the body's surface above flat point v."""
+        x, y, _ = self.rot(puff(v))
         return self.ox + self.s * x, self.oy - self.s * y
 
-    def d(self, poly):
-        return "M" + " L".join("%.1f,%.1f" % self.pt(p) for p in poly) + " Z"
+    def d(self, pts, close=True):
+        return "M" + " L".join("%.1f,%.1f" % self.pt(p) for p in pts) + (" Z" if close else "")
 
-    def draw(self, st, colour=None, hot=(), track=(), shade=None, centres=True):
+    def facing(self, p):
+        return self.rot(surf_normal(p))[2]
+
+    def tri_facing(self, t):
+        a, b, c = (self.rot(puff(p)) for p in t)
+        n = model.cross(tuple(y - x for x, y in zip(a, b)), tuple(y - x for x, y in zip(a, c)))
+        m = tuple((x + y + z) / 3 for x, y, z in zip(a, b, c))
+        if model.dot(n, m) < 0:
+            n = mulk(-1, n)
+        return n[2] > EDGE_ON * math.sqrt(model.dot(n, n))
+
+    def runs(self, poly, n=30, closed=True):
+        """The parts of the polygon's outline that face you."""
+        pts = dense(poly, n)
+        if closed:
+            pts.append(pts[0])
+        out, cur = [], []
+        for p in pts:
+            if self.facing(p) > EDGE_ON:
+                cur.append(p)
+            else:
+                if len(cur) > 1:
+                    out.append(cur)
+                cur = []
+        if len(cur) > 1:
+            out.append(cur)
+        return out
+
+    def sticker(self, poly, fill, shaded):
+        ts = tris(poly)
+        ok = [self.tri_facing(t) for t in ts]
+        if not any(ok):
+            return
+        if all(ok):
+            d = self.d(dense(poly))
+            self.f.p.append(f'<path d="{d}" fill="{fill}" class="ln" stroke-width="1.3" stroke-linejoin="round"/>')
+            if shaded:
+                self.f.p.append(f'<path d="{d}" class="shade"/>')
+            return
+        d = "".join(self.d(t) for t, k in zip(ts, ok) if k)
+        self.f.p.append(f'<path d="{d}" fill="{fill}" stroke="{fill}" stroke-width="0.5" stroke-linejoin="round"/>')
+        if shaded:
+            self.f.p.append(f'<path d="{d}" class="shade"/>')
+        for r in self.runs(poly):
+            self.f.p.append(f'<path d="{self.d(r, False)}" fill="none" class="ln" stroke-width="1.3"/>')
+
+    def draw(self, st, colour=None, hot=(), track=(), shade=None):
         """colour: piece names to draw in colour (others grey); None = all.
         hot: edge slots to outline thick; track: edge slots to outline in orange.
         shade: a face whose turning part is darkened (for the notation picture)."""
         layer = set(e for e in model.EDGES if shade and shade in e)
-        for f in self.vis:
+        for f in "FRLD":
             c, centre, hole, strips = face_parts(f)
-            for e, poly in strips.items():
-                piece = model.piece_at(st, e)[0]
-                fill = COL[st[(e, f)]] if (colour is None or piece in colour) else GREY
-                self.f.p.append(f'<path d="{self.d(poly)}" fill="{fill}" class="ln" stroke-width="1.5" '
-                                'stroke-linejoin="round"/>')
-                if e in layer:
-                    self.f.p.append(f'<path d="{self.d(poly)}" class="shade"/>')
-            fill = COL[f] if centres else GREY
-            self.f.p.append(f'<path d="{self.d(centre)}" fill="{fill}" class="ln" stroke-width="1.5" '
-                            'stroke-linejoin="round"/>')
-            if f == shade:
-                self.f.p.append(f'<path d="{self.d(centre)}" class="shade"/>')
-            self.f.p.append(f'<path d="{self.d(hole)}" class="hole" stroke-width="1.2"/>')
+            for e, poly in list(strips.items()) + [(None, centre)]:
+                cen = tuple(sum(p[i] for p in poly) / len(poly) for i in range(3))
+                if e is None:
+                    col = COL[f]
+                else:
+                    piece = model.piece_at(st, e)[0]
+                    col = COL[st[(e, f)]] if (colour is None or piece in colour) else GREY
+                lit = 0.22 * model.dot(surf_normal(cen), LIGHT) - 0.03
+                self.sticker(poly, tint(col, lit), e in layer if e else f == shade)
+            if self.facing(c) > 0.45:                   # the hole: a dark dent
+                self.f.p.append(f'<path d="{self.d(hole)}" fill="#2a2a2c" stroke="#111" stroke-width="1.2"/>')
+                inner = [lerp(c, p, 0.6) for p in hole]
+                self.f.p.append(f'<path d="{self.d(inner)}" fill="#0b0b0c"/>')
+        # the body's outline: it is convex, so the outline is the convex hull of the surface
+        self.f.p.append(f'<path d="{self.outline()}" fill="none" class="ln" stroke-width="2.4" stroke-linejoin="round"/>')
         # outlines on top, so neighbours don't cover them
         for e, cls, w in [(e, "hot", 4) for e in hot] + [(e, "ln", 9) for e in track] + \
                          [(e, "track", 5) for e in track]:
-            for f in self.vis:
+            for f in "FRLD":
                 strips = face_parts(f)[3]
                 if e in strips:
-                    self.f.p.append(f'<path d="{self.d(strips[e])}" class="{cls}" fill="none" '
-                                    f'stroke-width="{w}" stroke-linejoin="round"/>')
+                    for r in self.runs(strips[e]):
+                        self.f.p.append(f'<path d="{self.d(r, False)}" class="{cls}" fill="none" '
+                                        f'stroke-width="{w}" stroke-linejoin="round" stroke-linecap="round"/>')
+
+    def outline(self):
+        pts = []
+        for f in "FRLD":
+            c, centre, _, strips = face_parts(f)
+            for poly in list(strips.values()) + [centre]:
+                pts += [self.pt(p) for p in dense(poly, 24)]
+            pts += [self.pt(lerp(c, p, t / 4)) for p in dense(centre, 8) for t in range(1, 4)]
+        pts = sorted(set(pts))
+        cr = lambda o, a, b: (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0])
+        lo, hi = [], []
+        for p in pts:
+            while len(lo) >= 2 and cr(lo[-2], lo[-1], p) <= 0:
+                lo.pop()
+            lo.append(p)
+        for p in reversed(pts):
+            while len(hi) >= 2 and cr(hi[-2], hi[-1], p) <= 0:
+                hi.pop()
+            hi.append(p)
+        h = lo[:-1] + hi[:-1]
+        return "M" + " L".join("%.1f,%.1f" % p for p in h) + " Z"
 
     def turn_arrow(self, f):
         """A curved arrow round face f's centre: the clockwise turn. We see the face from
         outside, so clockwise on the page is clockwise seen from outside."""
         cx, cy = self.pt(face_parts(f)[0])
-        r = 0.2 * self.s
+        r = 0.17 * self.s
         ts = [math.radians(150 + 260 * i / 40) for i in range(41)]     # screen y is down: + = clockwise
         pts = [(cx + r * math.cos(t), cy + r * math.sin(t)) for t in ts]
         (x0, y0), (x1, y1) = pts[-3], pts[-1]
@@ -159,23 +299,17 @@ class Tet:
                         f'L{hx + 18*math.cos(rr):.1f},{hy + 18*math.sin(rr):.1f} Z" class="head" '
                         'stroke="#fbfaf7" stroke-width="1.5"/>')
 
-    def label(self, f, s, size=22, dist=0.62):
-        """The face's letter, outside the puzzle, beside that face."""
-        cx, cy = self.pt(face_parts(f)[0])
-        nx, ny, _ = self.rot(model.normal(f))
-        k = math.hypot(nx, ny) or 1
-        ox, oy = self.pt((0, 0, 0))
-        x, y = ox + (cx - ox) * 0 + nx / k * dist * self.s, oy - ny / k * dist * self.s
-        self.f.text(x, y + size * 0.35, s, size, True)
-
 
 def extent(rot):
     """Top and bottom of the drawing, in units of the size s (screen y goes down)."""
-    ys = [-rot(V[v])[1] for v in "TABC"]
+    ys = []
+    for f in "FRLD":
+        for poly in face_parts(f)[3].values():
+            ys += [-rot(puff(p))[1] for p in dense(poly, 6)]
     return min(ys), max(ys)
 
 
-def pair(name, label, left, right, seq=None, notes=("before", "after"), w=560, s=100, seq2=None):
+def pair(name, label, left, right, seq=None, notes=("before", "after"), w=600, s=145, seq2=None):
     """Two puzzles side by side with an arrow and the moves between them.
     left, right: (state, view, draw keyword arguments)."""
     tops = [extent(r) for _, r, _ in (left, right)]
@@ -202,28 +336,29 @@ def pair(name, label, left, right, seq=None, notes=("before", "after"), w=560, s
 # ---------------------------------------------------------------- the pictures
 
 def fig_hold():
-    f = Fig(640, 330, "How to hold it. Left, from the front and a little below: green in front, yellow "
-                      "underneath. Right, from above: green in front, red on the back left (L), blue on "
-                      "the back right (R)")
-    a = Tet(f, 160, 150, 120, LOW)
+    f = Fig(640, 320, "How to hold it. Left, from the front and a little below: green in front, yellow "
+                      "underneath. Right, from above the front: green in front at the bottom of the picture, "
+                      "red on the back left (L), blue on the back right (R)")
+    s = 175
+    a = Tet(f, 160, 145, s, LOW)
     a.draw(model.SOLVED)
-    for face, txt in (("F", "F"), ("D", "D")):
+    for face in "FD":
         x, y = a.pt(face_parts(face)[0])
-        f.text(x - 1.0 * 120, y + 8, txt, 22, True)
-    f.text(160, 310, "from the front: yellow down", 16, cls="muted")
-    b = Tet(f, 480, 150, 120, TOP)
+        f.text(160 - 0.72 * s, y + 8, face, 22, True)
+    f.text(160, 305, "from the front, below: yellow down", 15, cls="muted")
+    b = Tet(f, 480, 145, s, TOP)
     b.draw(model.SOLVED)
-    for k in "FRL":
-        b.label(k, k)
-    f.text(480, 310, "from above: F, L, R", 16, cls="muted")
+    for face, dx, dy in (("F", 0, 0.55), ("L", -0.6, -0.3), ("R", 0.6, -0.3)):
+        f.text(480 + dx * s, 153 + dy * s, face, 22, True)
+    f.text(480, 305, "from above the front: F, L, R", 15, cls="muted")
     f.save("hold.svg")
 
 
 def fig_turns():
-    f = Fig(900, 250, "The three turns F, R and L, each a third of a turn clockwise seen from outside "
+    f = Fig(900, 290, "The three turns F, R and L, each a third of a turn clockwise seen from outside "
                       "the face. The shaded part turns: the face's centre and its three edges")
     for k, t in enumerate("FRL"):
-        o = Tet(f, 150 + 300 * k, 150, 115, TOP)
+        o = Tet(f, 150 + 300 * k, 170, 175, TOP)
         o.draw(model.SOLVED, shade=t)
         o.turn_arrow(t)
         f.text(150 + 300 * k, 32, t, 28, True)
@@ -242,7 +377,7 @@ def fig_step1():
         after = model.run(seq, before)
         assert len(model.solved_edges(after)) == 6
         pair(f"step1-case{i}.svg",
-             f"Step 1 case {i}, from above: before, the green-yellow edge (orange) is at {e}; after {seq} "
+             f"Step 1 case {i}, from above the front: before, the green-yellow edge (orange) is at {e}; after {seq} "
              "it is in the bottom, green on the front",
              (before, TOP, dict(colour=YELLOW_EDGES, track=(e,))),
              (after, TOP, dict(colour=YELLOW_EDGES, track=("FD",))), seq)
@@ -255,17 +390,17 @@ def fig_kick():
     after = model.run("F", before)
     assert model.where(after, "FD") == ("FL", "L")
     pair("step1-kick.svg", "An edge in the bottom the wrong way round: F takes it up to the front left side. "
-         "Left from the front and below, right from above",
+         "Left from the front and below, right from above the front",
          (before, LOW, dict(colour=YELLOW_EDGES, track=("FD",))),
          (after, TOP, dict(colour=YELLOW_EDGES, track=("FL",))), "F",
-         notes=("before (from below)", "after F (from above)"))
+         notes=("before (from below)", "after F (from above the front)"))
 
 
 def fig_step1_goal():
     pair("step1-goal.svg", "Goal of Step 1: the three yellow edges in the bottom, each matching the side above "
-         "it. Left from the front and below, right from above; the top edges are grey",
+         "it. Left from the front and below, right from above the front; the top edges are grey",
          (model.SOLVED, LOW, dict(colour=YELLOW_EDGES)), (model.SOLVED, TOP, dict(colour=YELLOW_EDGES)),
-         notes=("from the front, below", "from above"))
+         notes=("from the front, below", "from above the front"))
     p = os.path.join(OUT, "step1-goal.svg")                 # no arrow: these are two views of one state
     svg = open(p).read()
     import re
@@ -283,7 +418,7 @@ def fig_step2():
         assert after == model.SOLVED
         others = [e for e in model.TOP if e != "FR"]
         pair(f"step2-alg{i}.svg",
-             f"Step 2, algorithm {i}, from above: before, the three top edges are each in another edge's place; "
+             f"Step 2, algorithm {i}, from above the front: before, the three top edges are each in another edge's place; "
              f"the front right edge (orange) belongs {'on the front left' if i == 1 else 'at the back'}. "
              f"After {alg} all are home",
              (before, TOP, dict(hot=others, track=("FR",))),
@@ -293,7 +428,7 @@ def fig_step2():
 def fig_step3():
     before = model.run(model.inverse(model.ALG3))
     assert model.changed(before, model.SOLVED) == ["FL", "FR"]
-    pair("step3.svg", "Step 3, from above: before, the two front top edges are each the wrong way round "
+    pair("step3.svg", "Step 3, from above the front: before, the two front top edges are each the wrong way round "
          f"(outlined); the back one is right. After {model.ALG3} all is solved",
          (before, TOP, dict(hot=("FL", "FR"))), (model.SOLVED, TOP, dict(hot=("FL", "FR"))),
          "L' R L R'", seq2="F R' F' R")
@@ -301,10 +436,9 @@ def fig_step3():
 
 def fig_icon():
     f = Fig(64, 64, "Void Cube Pyraminx")
-    o = Tet(f, 32, 34, 27, view(10, -40))
+    o = Tet(f, 32, 33, 52, view(20, -30))
     o.draw(model.SOLVED)
-    svg = "\n".join(f.p).replace('stroke-width="1.5"', 'stroke-width="1"').replace('class="ln"', 'stroke="#1f1f1c"')
-    svg = svg.replace('class="hole" stroke-width="1.2"', 'fill="#fbfaf7" stroke="#1f1f1c" stroke-width="1"')
+    svg = "\n".join(f.p).replace('stroke-width="1.3"', 'stroke-width="0.6"').replace('stroke-width="1.2"', 'stroke-width="0.6"').replace('stroke-width="2.4"', 'stroke-width="1.2"').replace('class="ln"', 'stroke="#1f1f1c"')
     with open(os.path.join(OUT, "icon.svg"), "w") as fh:
         fh.write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" '
                  'aria-label="Void Cube Pyraminx">\n' + svg + "\n</svg>\n")
