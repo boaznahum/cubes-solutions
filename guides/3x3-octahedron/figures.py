@@ -271,11 +271,13 @@ FRONT = (0, 0, 1)
 def fig_sides():
     """Step 2 as one flow, the tip to fix in front: F2, D, then a fork (F, F2 or F'
     until the tip is upside down) that joins again, then D', F2.
+    Moves are written on the arrows; the words under a picture say what you see.
     Common frames draw the front tip grey (its turn depends on the case).
     White outline: the cross edge being parked. Blue ring: the front tip."""
-    W, size = 240, 92
-    f = Fig(3 * W, 1010, "Fixing the tip in front: F2, D, turn the tip until it is upside down, D prime, F2")
+    W, size = 240, 88
+    f = Fig(3 * W, 1060, "Fixing the tip in front: F2, D, turn the tip until it is upside down, D prime, F2")
     starts = [model.run(model.inverse(q)) for q in model.SIDE]
+    prime = lambda m: m.replace("'", "\u2032")
 
     def pic(st, x, y, label, tip_in_colour=True):
         o = Octa(f, x, y, size, view(16, 0))
@@ -285,32 +287,37 @@ def fig_sides():
         tx, ty = o.pt(TIP["F"])
         f.add(f'<circle cx="{tx:.1f}" cy="{ty:.1f}" r="{size * 0.36:.1f}" class="arrow" stroke-width="2.5"/>')
         if label:
-            f.text(x, y - size - 18, label, size=26, bold=True)
+            f.text(x, y + size + 30, label, size=22)
 
-    def arrow(x1, y1, x2, y2):
+    def arrow(x1, y1, x2, y2, move=None, dx=0, dy=-14):
         f.add(f'<path d="M{x1:.0f},{y1:.0f} L{x2:.0f},{y2:.0f}" class="arrow" stroke-width="4" marker-end="url(#ah)"/>')
+        if move:
+            f.text((x1 + x2) / 2 + dx, (y1 + y2) / 2 + dy, prime(move), size=28, bold=True)
 
     # Row 1: the same for every case.
-    y = 150
-    for i, (label, seq) in enumerate((("1. tip in front", ""), ("2. F2", "F2"), ("3. D", "F2 D"))):
+    y = 110
+    row = (("tip in front", "", None), ("edge under the tip", "F2", "F2"), ("edge out of the way", "F2 D", "D"))
+    for i, (label, seq, move) in enumerate(row):
         pic(model.run(seq, starts[0]) if seq else starts[0], W // 2 + W * i, y, label, False)
-        if i:
-            arrow(W * i - 26, y, W * i + 14, y)
-    # Row 2: the fork.
+        if move:
+            arrow(W * i - 30, y, W * i + 18, y, move)
+    # Row 2: the fork: what the tip can look like now.
     y = 470
-    f.text(3 * W // 2, y - size - 52, "4. turn the tip until it is upside down", size=26, bold=True)
+    f.text(3 * W // 2, y - size - 40, "now look at the tip: one of three", size=22)
     for i, m in enumerate(model.MIDDLE):
         pic(model.run(model.PARK, starts[i]), W // 2 + W * i, y, "")
-        f.text(W // 2 + W * i, y + size + 34, m.replace("'", "\u2032"), size=30, bold=True)
     # Row 3: joined again.
-    y = 850
+    y = 880
     joined = model.run(model.MIDDLE[0], model.run(model.PARK, starts[0]))
-    for i in range(3):
-        arrow(W // 2 + W * i, 470 + size + 48, W // 2 + (i - 1) * 30, y - size - 44)
-    for i, (label, seq) in enumerate((("upside down", ""), ("5. D\u2032", "D'"), ("6. F2", "D' F2"))):
+    for i, m in enumerate(model.MIDDLE):
+        x1, y1 = W // 2 + W * i, 470 + size + 14
+        arrow(x1, y1, W // 2 + (i - 1) * 30, y - size - 20)
+        f.text(x1 + 34, y1 + 36, prime(m), size=28, bold=True)
+    row = (("tip upside down", "", None), ("edge back under", "D'", "D'"), ("done", "D' F2", "F2"))
+    for i, (label, seq, move) in enumerate(row):
         pic(model.run(seq, joined) if seq else joined, W // 2 + W * i, y, label)
-        if i:
-            arrow(W * i - 26, y, W * i + 14, y)
+        if move:
+            arrow(W * i - 30, y, W * i + 18, y, move)
     f.save("sides.svg")
 
 
