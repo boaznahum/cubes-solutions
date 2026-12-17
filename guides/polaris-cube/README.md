@@ -188,7 +188,7 @@ The Skewb page (`../skewb/`) uses the same four moves and the same star algorith
 
 ### Corners (Step 1) link to the Skewb page (2026-12-17)
 
-Boaz asked to link the corners step to the Skewb page. The plan's Step 1 now says: use Step 1 of the Skewb page with the white star at the bottom; then all 8 corners are in place; how each is turned does not matter until the last step. `check_corners_from_skewb` loads `../skewb/model.py` and checks this on 2000 scrambles with turns and twists. Only Skewb Step 1 is linked: Skewb Step 2 (the sledgehammer cases) assumes 0, 2 or 4 yellow on top, and the Polaris corner twists make 1 or 3 possible.
+Boaz asked to link the corners step to the Skewb page. The plan's Step 1 now says: use Step 1 of the Skewb page with the white star at the bottom; then all 8 corners are in place; how each is turned does not matter until the last step. `check_corners_from_skewb` loads `../skewb/model.py` and checks this on 2000 scrambles with turns and twists. Boaz (2026-12-17): a link that just mentions the Skewb page is fine, keep it; no corners step written out here. Only Skewb Step 1 is linked: Skewb Step 2 (the sledgehammer cases) assumes 0, 2 or 4 yellow on top, and the Polaris corner twists make 1 or 3 possible.
 
 ## Files
 
