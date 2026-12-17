@@ -75,107 +75,19 @@
   <h3 id="layer">1a. Make a flat layer of four big blocks</h3>
   <p><strong>Goal: four big purple blocks lying flat side by side</strong>, like the bottom half of a cube. This part is intuitive: turn whichever half can turn, and keep big blocks that already lie flat together. It takes at most 6 turns, but sometimes a good layer has to come apart first.</p>
 
-  <h3 id="find-case">1b. Find your case</h3>
-  <p><strong>Goal: find the picture that looks like your puzzle, and read the moves under it.</strong> The chart below has every shape you can get with a flat layer.</p>
+  <h3 id="find-case">1b. Find your picture</h3>
+  <p><strong>Goal: find the picture that looks like your puzzle, then do the moves under it.</strong></p>
   <ol>
-    <li>Put the flat layer at the bottom (the dark part in the pictures).</li>
-    <li>Look at the puzzle from the front-right corner, like the pictures.</li>
-    <li>Count the big blocks that stick out past the bottom layer. <strong>One:</strong> look in the Case 1, 3 and 4 charts. <strong>Two:</strong> Case 2 and 5. <strong>None:</strong> the last chart, only the top turned.</li>
-    <li>No match? Turn the whole puzzle a quarter turn (layer still down) and look again. Try all four sides.</li>
-    <li>Do the moves under your picture, left to right. "first U', then" means: turn the top U' first, then do the moves below it.</li>
+    <li>Put the flat layer at the bottom (dark in the pictures), and look at the puzzle from the front-right corner, like the pictures.</li>
+    <li>Compare with pictures A to K. No match? Turn only the <strong>top half</strong> a quarter turn and look again.</li>
+    <li>Still no match after a full turn of the top? Turn the <strong>whole puzzle</strong> a quarter turn (layer still down) and start again.</li>
+    <li>Do the moves under your picture. E and F end in A or B: find it and do those moves too.</li>
   </ol>
-  <p><strong>What a, b, c and d mean.</strong> They are the same case. Only the top half is turned a different amount. The bottom (dark) is the same in all four.</p>
-  <ul>
-    <li><strong>a</strong>: the top is in place. Do the case's moves.</li>
-    <li><strong>b</strong>: the top is a quarter turn off. Do <code>U</code> first, and it becomes a.</li>
-    <li><strong>c</strong>: the top is a half turn off. Do <code>U2</code> first, and it becomes a.</li>
-    <li><strong>d</strong>: the top is a quarter turn off the other way. Do <code>U'</code> first, and it becomes a.</li>
-  </ul>
-  <p>To tell them apart, keep the bottom still and compare the top half. Or turn the top a quarter at a time until it looks like a.</p>
   <figure>
-    <img src="img/cases-1.svg" style="max-width:520px;margin:0 auto" alt="Case 1: sub-cases a to d, left hand and right hand, each with the moves to do. Front lower left, right lower right, bottom layer dark">
-    <figcaption>Case 1 (one block sticks out). Tap to enlarge.</figcaption>
+    <img src="img/step1-cases.svg" style="max-width:520px;margin:0 auto" alt="Step 1: the 11 shapes to look for, A to K, flat layer dark at the bottom, with the moves under each. A, B: Case 1. C, D: Case 2. E, F: Case 3, which ends in A or B. G, H: Case 4. I, J: Case 5. K: the cube with only the top turned">
+    <figcaption>A to K, with the moves under each. Dark: the flat bottom layer. Grey: the small cubes (colours don't matter in Step 1). Tap to enlarge.</figcaption>
   </figure>
-  <figure>
-    <img src="img/cases-2.svg" style="max-width:520px;margin:0 auto" alt="Case 2: sub-cases a to d, left hand and right hand, each with the moves to do. Front lower left, right lower right, bottom layer dark">
-    <figcaption>Case 2 (two blocks stick out). Tap to enlarge.</figcaption>
-  </figure>
-  <figure>
-    <img src="img/cases-3.svg" style="max-width:520px;margin:0 auto" alt="Case 3: sub-cases a to d, left hand and right hand, each with the moves to do. Front lower left, right lower right, bottom layer dark">
-    <figcaption>Case 3 (one block sticks out). It ends in Case 1: find it again in the Case 1 chart and do those moves. Tap to enlarge.</figcaption>
-  </figure>
-  <figure>
-    <img src="img/cases-4.svg" style="max-width:520px;margin:0 auto" alt="Case 4: sub-cases a to d, left hand and right hand, each with the moves to do. Front lower left, right lower right, bottom layer dark">
-    <figcaption>Case 4 (one block sticks out). Tap to enlarge.</figcaption>
-  </figure>
-  <figure>
-    <img src="img/cases-5.svg" style="max-width:520px;margin:0 auto" alt="Case 5: sub-cases a to d, left hand and right hand, each with the moves to do. Front lower left, right lower right, bottom layer dark">
-    <figcaption>Case 5 (two blocks stick out). Tap to enlarge.</figcaption>
-  </figure>
-  <figure>
-    <img src="img/cases-0.svg" style="max-width:520px;margin:0 auto" alt="The cube with only the top turned, each with the top turn to do. Front lower left, right lower right, bottom layer dark">
-    <figcaption>Only the top turned (nothing sticks out). Tap to enlarge.</figcaption>
-  </figure>
-
-  <h3 id="do-case">1c. Do the moves</h3>
-  <p><strong>Goal: the cube shape.</strong> Go to your case and do the moves under your picture: the top turn first if it shows one, then the case's moves. Cases 1, 2, 4 and 5 end in the cube shape. Case 3 ends in Case 1: do that next.</p>
-
-  <h3 id="case1">Case 1</h3>
-  <p>Left hand <code>L' U' L U L' U' L' U L U' L' U' L</code> · right hand <code>R U R' U' R U R U' R' U R U R'</code>.</p>
-  <figure>
-    <img src="img/case-1.svg" style="max-width:520px;margin:0 auto" alt="Case 1, left hand and right hand: the shape before (sub-case a) and the cube shape after the moves">
-    <figcaption>Case 1a: before, and after the moves (the cube shape).</figcaption>
-  </figure>
-  <figure>
-    <img src="img/case-1-sub.svg" style="max-width:520px;margin:0 auto" alt="Case 1 with the top half turned: sub-cases b, c and d for each hand, each with the top turn to do first and then the case's moves">
-    <figcaption>Case 1 with the top half turned (b, c, d): do the top turn shown, then the moves.</figcaption>
-  </figure>
-  <h3 id="case2">Case 2</h3>
-  <p>Left hand <code>L U L'</code> · right hand <code>R' U' R</code>.</p>
-  <figure>
-    <img src="img/case-2.svg" style="max-width:520px;margin:0 auto" alt="Case 2, left hand and right hand: the shape before (sub-case a) and the cube shape after the moves">
-    <figcaption>Case 2a: before, and after the moves (the cube shape).</figcaption>
-  </figure>
-  <figure>
-    <img src="img/case-2-sub.svg" style="max-width:520px;margin:0 auto" alt="Case 2 with the top half turned: sub-cases b, c and d for each hand, each with the top turn to do first and then the case's moves">
-    <figcaption>Case 2 with the top half turned (b, c, d): do the top turn shown, then the moves.</figcaption>
-  </figure>
-  <h3 id="case3">Case 3</h3>
-  <p>Left hand <code>L U' L' x'</code> · right hand <code>R' U R x'</code>.</p>
-  <figure>
-    <img src="img/case-3.svg" style="max-width:520px;margin:0 auto" alt="Case 3, left hand and right hand: the shape before (sub-case a) and Case 1 after the moves">
-    <figcaption>Case 3a: before, and after the moves (Case 1).</figcaption>
-  </figure>
-  <figure>
-    <img src="img/case-3-sub.svg" style="max-width:520px;margin:0 auto" alt="Case 3 with the top half turned: sub-cases b, c and d for each hand, each with the top turn to do first and then the case's moves">
-    <figcaption>Case 3 with the top half turned (b, c, d): do the top turn shown, then the moves.</figcaption>
-  </figure>
-  <h3 id="case4">Case 4</h3>
-  <p>Left hand <code>L' F L2 U L' U' L</code> · right hand <code>R F' R2 U' R U R'</code>.</p>
-  <figure>
-    <img src="img/case-4.svg" style="max-width:520px;margin:0 auto" alt="Case 4, left hand and right hand: the shape before (sub-case a) and the cube shape after the moves">
-    <figcaption>Case 4a: before, and after the moves (the cube shape).</figcaption>
-  </figure>
-  <figure>
-    <img src="img/case-4-sub.svg" style="max-width:520px;margin:0 auto" alt="Case 4 with the top half turned: sub-cases b, c and d for each hand, each with the top turn to do first and then the case's moves">
-    <figcaption>Case 4 with the top half turned (b, c, d): do the top turn shown, then the moves.</figcaption>
-  </figure>
-  <h3 id="case5">Case 5</h3>
-  <p>Left hand <code>L F' L' F L' U' L</code> · right hand <code>R' F R F' R U R'</code>.</p>
-  <figure>
-    <img src="img/case-5.svg" style="max-width:520px;margin:0 auto" alt="Case 5, left hand and right hand: the shape before (sub-case a) and the cube shape after the moves">
-    <figcaption>Case 5a: before, and after the moves (the cube shape).</figcaption>
-  </figure>
-  <figure>
-    <img src="img/case-5-sub.svg" style="max-width:520px;margin:0 auto" alt="Case 5 with the top half turned: sub-cases b, c and d for each hand, each with the top turn to do first and then the case's moves">
-    <figcaption>Case 5 with the top half turned (b, c, d): do the top turn shown, then the moves.</figcaption>
-  </figure>
-  <h3 id="case0">Only the top half turned</h3>
-  <figure>
-    <img src="img/case-0-sub.svg" style="max-width:260px;margin:0 auto" alt="The cube with only the top half turned three ways, each with the turn that fixes it">
-    <figcaption>A cube with only the top half turned: turn the top back with the move shown.</figcaption>
-  </figure>
-
+  <p>When you are done the puzzle is a cube (colours still mixed). Go to Step 2.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <h2 id="flow">Steps 2 to 5 at a glance</h2>
   <p><strong>Goal: from the cube shape to solved, in four steps.</strong> Each step starts where the one before ended and keeps what it fixed. The picture follows one puzzle through them.</p>

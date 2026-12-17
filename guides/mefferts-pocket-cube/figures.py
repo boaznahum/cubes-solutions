@@ -209,27 +209,6 @@ def moved(a, b):
     return out
 
 
-def before_after(name, label, rows, size=230, dark=False):
-    """rows: [(before, seq, title)]; after = before + seq. Draws before -> after."""
-    w = 2 * size + 90
-    h = len(rows) * (size + 76) + 10
-    f = Fig(w, h, label)
-    for i, row in enumerate(rows):
-        b, seq, title = row[:3]
-        track = row[3] if len(row) > 3 else ()
-        shown = row[4] if len(row) > 4 else seq
-        a = M.applied(b, seq)
-        hot = moved(b, a) - set(track)
-        y = 10 + i * (size + 76)
-        if title:
-            f.text(w / 2, y + 22, title, size=18, bold=True)
-        panel(f, b, size / 2 + 10, y + 40 + size / 2, size, hot, track, dark)
-        f.arrow(size + 20, y + 40 + size / 2, size + 70)
-        panel(f, a, size * 1.5 + 80, y + 40 + size / 2, size, hot, track, dark)
-        f.text(w / 2, y + size + 66, shown, size=15, mono=shown == seq)
-    f.save(name)
-
-
 # ------------------------------------------------------------------ the pictures
 def fig_hold():
     s = M.solved()
@@ -243,18 +222,6 @@ def fig_hold():
     f.text(390, 300, 'after R', size=16, mono=True)
     f.arrow(240, 150, 280)
     f.save('hold.svg')
-
-
-def fig_cases():
-    for case, pair in M.CASES.items():
-        rows = []
-        for hand, alg in zip('LR', pair):
-            s = M.case_start(case, hand)
-            rows.append((s, alg, ('Left hand' if hand == 'L' else 'Right hand')))
-        after = 'Case 1' if case == 3 else 'the cube shape'
-        before_after(f'case-{case}.svg',
-                     f'Step 1, Case {case}: the shape before, and {after} after, for the left-hand and the right-hand version',
-                     rows, dark=True)
 
 
 def at(s, slot):
@@ -330,122 +297,6 @@ def fig_steps():
             for n, line in enumerate(MOVE_WORDS[m]):
                 f.text(w / 2, y + size + 76 + n * 20, line, size=16, bold=True)
         pass   # Steps 2-5 case pictures: fig_step2_cases ... fig_step5_cases
-
-
-def top_view(f, s, cx, cy, size):
-    """Look straight down: front at the bottom of the picture, right on the right.
-    Dark: the bottom layer. Purple: big blocks above it. Light: big blocks that
-    stick out past the bottom layer. Small cubes show their top colour."""
-    ps = pieces(s)
-    low = bottom_layer(s)
-    foot = set()
-    for k, lo, n in ps:
-        if k in low:
-            foot |= {(lo[0] + i, lo[2] + j) for i in range(2) for j in range(2)}
-    xs = [lo[0] for k, lo, n in ps] + [lo[0] + n for k, lo, n in ps]
-    zs = [lo[2] for k, lo, n in ps] + [lo[2] + n for k, lo, n in ps]
-    sc = size / 7.0
-    ox = cx - (min(xs) + max(xs)) / 2 * sc
-    oy = cy - (min(zs) + max(zs)) / 2 * sc
-    st = stickers(s)
-    for k, lo, n in sorted(ps, key=lambda p: (p[1][1] + p[2], p[2])):
-        x, z = ox + lo[0] * sc, oy + lo[2] * sc
-        if k[0] == 'big':
-            out = any((lo[0] + i, lo[2] + j) not in foot for i in range(2) for j in range(2))
-            col = HEX['D'] if k in low else '#c7b3e6' if out else HEX['P']
-        else:
-            col = '#9a978f'   # small cube: any colour, so grey
-        m = 0.06 * sc
-        f.p.append(f'<rect x="{x + m:.1f}" y="{z + m:.1f}" width="{n * sc - 2 * m:.1f}" height="{n * sc - 2 * m:.1f}" '
-                   f'rx="{0.12 * sc:.1f}" fill="{col}" stroke="#111" stroke-width="{0.08 * sc:.1f}"/>')
-    fx = [a for a, b in foot]
-    fz = [b for a, b in foot]
-    f.p.append(f'<rect x="{ox + min(fx) * sc:.1f}" y="{oy + min(fz) * sc:.1f}" width="{(max(fx) + 1 - min(fx)) * sc:.1f}" '
-               f'height="{(max(fz) + 1 - min(fz)) * sc:.1f}" fill="none" stroke="#f08a24" stroke-width="2.5" stroke-dasharray="7 5"/>')
-    f.text(cx, cy + (max(zs) - min(zs)) / 2 * sc + 18, 'front', size=13, cls='muted')
-
-
-def sticking_out(s):
-    """Big blocks above the bottom layer that reach past its outline."""
-    ps, low, foot = pieces(s), bottom_layer(s), set()
-    for k, lo, n in ps:
-        if k in low:
-            foot |= {(lo[0] + i, lo[2] + j) for i in range(2) for j in range(2)}
-    return [k for k, lo, n in ps if k[0] == 'big' and k not in low
-            and any((lo[0] + i, lo[2] + j) not in foot for i in range(2) for j in range(2))]
-
-
-def move_lines(auf, alg):
-    """The text under a Step 1 picture: the top turn first, then the case's moves.
-    Long moves (Case 1) go on two lines."""
-    lines = []
-    if alg:
-        w = alg.split(' ')
-        lines = [alg] if len(alg) <= 24 else [' '.join(w[:len(w) // 2]), ' '.join(w[len(w) // 2:])]
-    if auf and alg:
-        lines = [f"first {auf}, then"] + lines
-    elif auf:
-        lines = [auf]
-    return lines
-
-
-def fig_case_overview():
-    """Every shape with a flat bottom layer, with what to do: one chart per case
-    (cases-1.svg ... cases-5.svg, and cases-0.svg for only the top turned).
-    Two columns (left hand, right hand), one row per sub-case. One chart per case
-    so that a tapped (zoomed) chart is not too tall to read."""
-    for case in M.CASES:
-        for hand in 'LR':
-            assert len(sticking_out(M.case_start(case, hand))) == (2 if case in (2, 5) else 1)
-    size, cw, rh = 200, 250, 305
-    for case in [0] + list(M.CASES):
-        if case:
-            cells = [(r, j, i, hand) for i in range(4) for r, (j, hand) in [(i, (0, 'L'))]] + \
-                    [(i, 1, i, 'R') for i in range(4)]
-        else:
-            cells = [(k // 2, k % 2, k, 'L') for k in range(len(M.sub_cases(0, 'L')))]
-        nrows = max(c[0] for c in cells) + 1
-        what = (f"Case {case}: sub-cases a to d, left hand and right hand" if case
-                else "The cube with only the top turned")
-        f = Fig(2 * cw + 20, nrows * rh + 10,
-                what + ", each with the moves to do. Front lower left, right lower right, bottom layer dark")
-        for r, j, i, hand in cells:
-            auf, s = M.sub_cases(case, hand)[i]
-            alg = M.CASES[case]['LR'.index(hand)] if case else ''
-            x0, y0 = 10 + j * cw, 10 + r * rh
-            if case:
-                name = f'{case}{"abcd"[i]} · {"left" if hand == "L" else "right"} hand'
-            else:
-                name = 'only the top turned'
-            f.text(x0 + cw / 2, y0 + 18, name, size=16, bold=True)
-            panel(f, s, x0 + cw / 2, y0 + 24 + size / 2, size, dark=True)
-            for n, line in enumerate(move_lines(auf, alg)):
-                f.text(x0 + cw / 2, y0 + size + 50 + n * 17, line, size=13, mono=True)
-        f.save(f'cases-{case}.svg')
-
-
-def fig_sub_cases():
-    """Each case with its top half turned: what you may see, and what to do."""
-    size, cw = 210, 255
-    for case in [0] + list(M.CASES):
-        hands = 'LR' if case else 'L'
-        cols = [[(a, s) for a, s in M.sub_cases(case, h) if a] for h in hands]
-        nrow = max(len(c) for c in cols)
-        f = Fig(cw * len(hands) + 20, nrow * (size + 100) + 40,
-                f"Case {case} with the top half turned (b, c, d), with the top turn to do first" if case else
-                "The cube with only the top half turned: turn the top back")
-        for j, h in enumerate(hands):
-            x0 = 10 + j * cw
-            if case:
-                f.text(x0 + cw / 2, 26, 'Left hand' if h == 'L' else 'Right hand', size=17, bold=True)
-            alg = M.CASES[case]['LR'.index(h)] if case else ''
-            for i, (auf, s) in enumerate(cols[j]):
-                y0 = 40 + i * (size + 100)
-                f.text(x0 + 18, y0 + 22, f'{case}{"bcd"[i]}' if case else '', size=16, bold=True)
-                panel(f, s, x0 + cw / 2, y0 + size / 2 + 6, size, dark=True)
-                for n, line in enumerate(move_lines(auf, alg)):
-                    f.text(x0 + cw / 2, y0 + size + 46 + n * 18, line, size=14, mono=True)
-        f.save(f'case-{case}-sub.svg')
 
 
 def fig_step3_help():
@@ -718,6 +569,48 @@ def fig_step2_cases():
     f.save('step2-cases.svg')
 
 
+def fig_step1_cases():
+    """Step 1 as pictures to match, like Steps 2-5: the 10 case shapes (Cases 1-5,
+    left and right hand) and the cube with its top turned, A to K, with the moves
+    under each. The top-turned versions (old sub-cases b, c, d) are not drawn: the
+    reader turns the top until the puzzle matches (model.check_sub_cases: they are
+    exactly the top turns of these). Small cubes grey: colours don't matter yet."""
+    cells = []
+    for case in M.CASES:
+        for hand in 'LR':
+            s = M.case_start(case, hand)
+            alg = M.CASES[case]['LR'.index(hand)]
+            cells.append((s, alg, case))
+    top = M.sub_cases(0, 'L')[0]          # the cube with its top a quarter turn off
+    cells.append((top[1], 'turn the top back', 0))
+    letters = "ABCDEFGHIJK"
+    case1 = "A or B"
+    size, cw, rh = 220, 260, 350
+    rows = (len(cells) + 1) // 2
+    f = Fig(2 * cw + 20, rows * rh + 10,
+            "Step 1: the 11 shapes to look for, A to K, flat layer dark at the bottom, with the moves under each. "
+            "A, B: Case 1. C, D: Case 2. E, F: Case 3, which ends in A or B. G, H: Case 4. I, J: Case 5. "
+            "K: the cube with only the top turned")
+    for i, (s, alg, case) in enumerate(cells):
+        x0 = 10 + (i % 2) * cw if i < len(cells) - 1 or len(cells) % 2 == 0 else 10 + cw / 2
+        y0 = 10 + (i // 2) * rh
+        grey = {k for k in M.BLOCKS if k[0] == 'small'}
+        f.text(x0 + cw / 2, y0 + 26, letters[i], size=26, bold=True)
+        panel(f, s, x0 + cw / 2, y0 + 44 + size / 2, size, grey=grey, dark=True)
+        lines = []
+        if case:
+            w = alg.split()
+            lines = [alg] if len(alg) <= 22 else [' '.join(w[:len(w) // 2]), ' '.join(w[len(w) // 2:])]
+            if case == 3:
+                lines.append("then " + case1)
+            lines = [(l, True) for l in lines]
+        else:
+            lines = [("only the top turned:", False), ("turn the top until it is a cube", True)]
+        for k, (line, b) in enumerate(lines):
+            f.text(x0 + cw / 2, y0 + size + 84 + k * 20, line, size=15, mono=b and case != 0, bold=b)
+    f.save('step1-cases.svg')
+
+
 def fig_icon():
     f = Fig(64, 64, "Meffert's Pocket Cube")
     s = M.solved()
@@ -728,9 +621,6 @@ def fig_icon():
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
     fig_hold()
-    fig_cases()
-    fig_case_overview()
-    fig_sub_cases()
     fig_step3_help()
     fig_flow()
     fig_xy()
@@ -739,5 +629,6 @@ if __name__ == '__main__':
     fig_step4_cases()
     fig_step3_cases()
     fig_step2_cases()
+    fig_step1_cases()
     fig_steps()
     fig_icon()
