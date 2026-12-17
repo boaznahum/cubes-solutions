@@ -178,7 +178,16 @@ y  R' F R2 F' R2  U' R U R'  z</code></pre>
 
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <h2 id="step3">Step 3: corner with the edges</h2>
-  <p><strong>Goal: one small edge shows the same two colours as the small corner, on the same two faces.</strong> The small corner is the one at the very top front right. The centres and flipped edges don't matter yet.</p>
+  <p><strong>Goal: the small corner is turned the right way.</strong> Its colours carry on into the small edges next to it, on the same sides. The centres don't matter yet.</p>
+  <p>The small cubes, all at the top front right:</p>
+  <figure>
+    <img src="img/step3-map.svg" style="max-width:290px;margin:0 auto" alt="Map of the small cubes at the top front right: 1. the small corner, 2. the 3 small edges next to it, 3. the 3 small centres, each in orange">
+    <figcaption>1. The small corner (3 colours). 2. The 3 small edges next to it (2 colours each). 3. The 3 small centres (1 colour each).</figcaption>
+  </figure>
+  <figure>
+    <img src="img/step3-goal.svg" style="max-width:520px;margin:0 auto" alt="Left, not yet: no small edge has the corner's colours. Right, the goal: the edges next to the corner show the same colours as the corner, on the same sides">
+    <figcaption>Left: not yet, no edge has the corner's colours. Right: the goal. The corner is green on top, blue on the front and yellow on the right, and the edges carry on the same colours.</figcaption>
+  </figure>
   <p>Do <strong>Algorithm 1 twice</strong>. That turns only the small corner, clockwise, and leaves the logo where it was. Look again; do it again if needed. You need it 0, 1 or 2 times. Don't turn the whole puzzle between the two runs.</p>
   <figure>
     <img src="img/step3.svg" style="max-width:520px;margin:0 auto" alt="Before: the small corner, outlined in orange, is turned so its colours don't match any edge. After Algorithm 1 twice it is turned once clockwise and its colours match">

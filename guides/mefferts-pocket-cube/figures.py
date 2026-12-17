@@ -378,6 +378,46 @@ def fig_sub_cases():
         f.save(f'case-{case}-sub.svg')
 
 
+def fig_step3_help():
+    """Step 3 helpers: a map of the 7 small cubes (corner, edges, centres), and
+    the goal next to a 'not yet' example (Boaz: "can't you just give a map")."""
+    s0 = M.solved()
+
+    def at(s, slot):
+        return ('small', next(h for h in M.SLOTS if s.pos[h] == slot))
+
+    corner = at(s0, M.CORNER)
+    edges = [at(s0, e) for e in M.EDGES.values()]
+    centres = [at(s0, p) for p in [(1, 0, 0), (0, 1, 0), (0, 0, 1)]]
+    size, cw = 230, 270
+    f = Fig(cw + 20, 3 * (size + 60) + 10, "Map of the small cubes at the top front right: "
+                 "1. the small corner, 2. the 3 small edges next to it, 3. the 3 small centres, each in orange")
+    for i, (t, tr) in enumerate([("1. the small corner", [corner]),
+                                 ("2. the 3 small edges", edges),
+                                 ("3. the 3 small centres", centres)]):
+        y0 = i * (size + 60)
+        f.text(10 + cw / 2, y0 + 26, t, size=17, bold=True)
+        panel(f, s0, 10 + cw / 2, y0 + 40 + size / 2, size, track=tuple(tr))
+    f.save('step3-map.svg')
+
+    bad = M.applied(s0, ' '.join([M.ALG1] * 4))
+    good = M.applied(s0, M.ALG2 + ' ' + M.ALG2)
+    assert not M.corner_matches_edges(bad)
+    assert M.corner_matches_edges(good) and not M.corner_matches_centres(good)
+    c = M.colours(good)
+    match = [at(good, e) for e in M.EDGES.values()
+             if all(c.get((e, d)) == c.get((M.CORNER, d)) for d in M.faces_of(e))]
+    size, cw = 250, 300
+    f = Fig(cw * 2 + 20, size + 80, "Step 3. Left, not yet: no small edge has the corner's colours. "
+            "Right, the goal: the edges next to the corner show the same colours as the corner, on the same sides")
+    for i, (t, s, tr) in enumerate([("Not yet: no edge matches", bad, [at(bad, M.CORNER)]),
+                                    ("Goal: edges match the corner", good, [at(good, M.CORNER)] + match)]):
+        x0 = 10 + i * cw
+        f.text(x0 + cw / 2, 26, t, size=18, bold=True)
+        panel(f, s, x0 + cw / 2, 40 + size / 2, size, track=tuple(tr))
+    f.save('step3-goal.svg')
+
+
 def fig_icon():
     f = Fig(64, 64, "Meffert's Pocket Cube")
     s = M.solved()
@@ -391,5 +431,6 @@ if __name__ == '__main__':
     fig_cases()
     fig_case_overview()
     fig_sub_cases()
+    fig_step3_help()
     fig_steps()
     fig_icon()
