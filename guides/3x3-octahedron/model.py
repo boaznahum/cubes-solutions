@@ -124,11 +124,12 @@ WIKI = "L R U2 L' R' U L R U2 L' R' U"   # (L R U2 L' R' U)2, as the Speedsolvin
 HOEY = "U L R U2 L' R' U L R U2 L' R'"   # (U LR UU L'R')^2, Dan Hoey on Cube-Lovers
 
 # Solving with the tips right (page section 3).
-# Side tips: park the right edge, turn the right tip, bring the edge back.
-# Key: where the right tip's sticker with the upper-front face's colour is.
-SIDE = [("upper back", "R2 D R' D' R2"),     # tip turned 90 deg clockwise (seen from the right)
-        ("lower front", "R2 D R D' R2"),     # 90 deg anticlockwise
-        ("lower back", "R2 D R2 D' R2")]     # 180 deg
+# Side tips, one flow with the tip to fix in front: F2 D (park the cross edge),
+# turn the tip with F, F2 or F' until it is upside down, D' F2 (edge back; the
+# F2 also flips the tip right).
+PARK, UNPARK = "F2 D", "D' F2"
+MIDDLE = ["F", "F2", "F'"]
+SIDE = [f"{PARK} {m} {UNPARK}" for m in MIDDLE]
 CORNER_IN = "D' R' D R"     # the triangle from the lower face right under its place goes up
 CORNER_OUT = "R' D' R D"    # a wrong triangle in the top layer goes down to that lower face
 # The beginner 3x3 page's sequences for layers 2 and 3 (its steps 3, 4 and 5):
@@ -139,7 +140,7 @@ BEGINNER = ["U R U' R' U' F' U F", "U' L' U L U F U' F'", "F R U R' U' F'",
 CHECKS = [
     ("Fix the top tip: (U R L U2 R' L') x2 turns only the top tip, by 180 deg", FIX),
     ("Sources' forms (L R U2 L' R' U)2 and (U LR UU L'R')^2 do the same", WIKI),
-] + [(f"Side tip, its upper-front colour on the {w}: {q}", q) for w, q in SIDE] + [
+] + [("Side tip in front: " + q, q) for q in SIDE] + [
     ("Top-layer triangle up from below: " + CORNER_IN, CORNER_IN),
     ("Wrong top-layer triangle down: " + CORNER_OUT, CORNER_OUT),
 ] + [("Beginner 3x3 layer 2/3 sequence keeps the side tips: " + q, q) for q in BEGINNER]
@@ -188,18 +189,22 @@ def check_fix():
 
 
 def check_solve():
-    face = {"upper back": (1, 1, -1), "lower front": (1, -1, 1), "lower back": (1, -1, -1)}
-    for where, seq in SIDE:
-        before = run(inverse(seq))       # cross and top tip right, right tip turned
+    upside = []
+    for m, seq in zip(MIDDLE, SIDE):
+        before = run(inverse(seq))       # cross and top tip right, front tip turned
         assert all(before[p] == SOLVED[p] for p in TOP_EDGES + [(0, 1, 0)])
-        assert [t for t in TIPS if tip_turn(before, t)] == ["R"]
-        home, o = before[(1, 0, 0)]
-        assert app(o, (1, 1, 1)) == face[where]   # the upper-front sticker sits there
-        after = run(seq, before)
-        assert all(tip_turn(after, t) == 0 for t in TIPS)
-        assert all(after[p] == SOLVED[p] for p in TOP_EDGES + [(0, 1, 0)])
-        print(f"ok  side tip, upper-front colour on the {where}: {seq} turns it right; "
-              "top tip, cross and other tips stay")
+        assert [t for t in TIPS if tip_turn(before, t)] == ["F"]
+        st = run(PARK, before)
+        assert all(st[p][0] not in TOP_EDGES for p in CUBIES if p[2] == 1)  # cross edges out of the front layer
+        st = run(m, st)
+        assert tip_turn(st, "F") == 180    # the middle turn leaves the tip upside down
+        upside.append(st)
+        after = run(UNPARK, st)
+        assert after == SOLVED
+        print(f"ok  side tip in front: {seq} fixes it; in the middle the tip is upside down; "
+              "the cross is out of the front layer while F turns")
+    assert upside[0] == upside[1] == upside[2]
+    print("ok  the three middle turns all lead to the same state (the flow forks and joins)")
     st = run(inverse(CORNER_IN))
     assert st[(1, -1, 1)][0] == (1, 1, 1)
     st = run(CORNER_IN, st)

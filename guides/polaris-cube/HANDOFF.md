@@ -30,7 +30,7 @@ Written 2026-12-06 at Boaz's request. He opened the old session in the wrong pro
 Live: https://boaznahum.github.io/cubes-solutions/guides/polaris-cube/
 
 - Done and on the page: the pieces and their names, the turning position, a turn and what it cuts, a twist, Step 2 (stars: the algorithm, the rule for all six stars, the cases table), Step 3 (leaves: the elevator, the far corner, both corners at once, the last corner in both twist directions).
-- Not written: Step 1 (corners).
+- Step 1 (corners): links to Step 1 of the Skewb page (2026-12-17), checked by `check_corners_from_skewb`. Not tried on the real Polaris yet.
 - Boaz was reviewing the page and sending corrections one at a time. That review is paused for the drawing work below.
 - Waiting on Boaz (not urgent): try the anticlockwise last-corner sequence on the puzzle; try "Solving all six stars" by hand; confirm my reading of the two photos `case13-*.jpg`.
 

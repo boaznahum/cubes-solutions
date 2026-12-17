@@ -90,9 +90,6 @@ a.print-btn { margin-right: 8px; text-decoration: none; }
 .cheat-card .cyc { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 8px; }
 .cheat-card .cyc figure { margin: 0; text-align: center; }
 .cheat-card .cyc code { font-size: .8rem; }
-details.answer { margin: -.4rem 0 1.4rem; padding: .4rem .8rem; border: 1px solid var(--line); border-radius: 8px; background: var(--card); }
-details.answer summary { cursor: pointer; color: var(--accent); font-weight: 600; }
-details.answer p { margin: .5rem 0 .1rem; }
 @media print {
   :root { color-scheme: light; --bg: #fff; --fg: #000; --muted: #444; --line: #bbb; --card: #fff; --code: #f1efe9; }
   @page { margin: 15mm 15mm 18mm;

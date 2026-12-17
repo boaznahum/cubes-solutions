@@ -84,26 +84,21 @@
 
   <h3>Step 2: the side tips</h3>
   <p><strong>Goal:</strong> the four side tips right as well, and the cross still done.</p>
-  <p>Do this before the top corners: these moves mix up the corners of the top layer and the lower half.</p>
+  <p>Do this before the top corners: these moves mix up the corners of the top layer and the lower half. The idea: move the cross edge out of the way, turn the tip freely, put the edge back.</p>
   <ol>
-    <li>Keep the top tip up. Turn the whole puzzle so the tip to fix is on the right.</li>
-    <li>Look at the right tip. Find its small sticker with the colour of the <strong>upper front</strong> face (the colour of the cross strip on that face).</li>
-    <li>Where is that sticker?
-      <table>
-        <tr><th>On the face</th><th>Do</th></tr>
-        <tr><td>upper back</td><td><code>R2 D R' D' R2</code></td></tr>
-        <tr><td>lower front</td><td><code>R2 D R D' R2</code></td></tr>
-        <tr><td>lower back</td><td><code>R2 D R2 D' R2</code></td></tr>
-        <tr><td>upper front</td><td>nothing: it's right</td></tr>
-      </table>
-    </li>
-    <li>Do the same for the other three side tips.</li>
+    <li>Keep the top tip up. Turn the whole puzzle so the tip to fix faces you. If its four small stickers already match their faces, it's right: go to the next tip.</li>
+    <li><code>F2</code>: the cross edge above the tip goes down, under it.</li>
+    <li><code>D</code>: the edge moves out of the front layer. Now front turns can't hurt the cross.</li>
+    <li>Turn the tip with <code>F</code>, <code>F2</code> or <code>F'</code> until it is <strong>upside down</strong>: each small sticker sits on the face across the tip from its own colour. Which turn depends on the case; this is the only choice in the step.</li>
+    <li><code>D'</code>: the edge comes back under the tip.</li>
+    <li><code>F2</code>: the edge goes home. This half turn also flips the tip, so upside down becomes right.</li>
   </ol>
+  <p>So it is always <code>F2 D</code>, one turn of the tip, <code>D' F2</code>.</p>
   <figure>
-    <img src="img/sides.svg?v=1" alt="Three cases, each before and after, seen from the right. The right tip is in the middle with four small stickers, outlined. Before, its orange sticker is at the upper right, the lower left or the lower right. After, orange is at the upper left, blue at the upper right, purple at the lower left and white at the lower right">
-    <figcaption>Seen from the right: the upper front face is on the left, the upper back face on the right. The right tip is outlined. Its orange sticker belongs on the upper front face. Only the cross and the tips are in colour.</figcaption>
+    <img src="img/sides.svg?v=5" alt="Top row: start, after F2 the cross edge is under the front tip, after D it has moved to the lower right. Middle row: three cases of the front tip, with F, F2 and F prime, all leading to one picture where the tip is upside down. Bottom row: upside down, after D prime the edge is back under the tip, after F2 the edge is home and the tip is right">
+    <figcaption>Each arrow is a move; the words under a picture say what you see. The cross edge has a white outline; the blue ring marks the tip. In the top row the tip is grey because it can be turned any way. In the middle row the flow splits into the three cases and joins again at the bottom: whichever turn you need, the tip ends upside down.</figcaption>
   </figure>
-  <p>How it works: <code>R2</code> parks the cross edge on the right at the bottom. <code>D</code> moves it out of the way. Then <code>R</code> turns the right tip, with no cross edge in its way. <code>D' R2</code> brings the edge back. It's the trick from <a href="../centre-orientation/#sides">Centre Orientation, Step 2</a>.</p>
+  <p>It's the trick from <a href="../centre-orientation/#sides">Centre Orientation, Step 2</a>, with the tip in front.</p>
 
   <h3>Step 3: the top corners</h3>
   <p><strong>Goal:</strong> the whole top layer done. Each upper face's middle triangle has that face's colour.</p>
@@ -153,7 +148,7 @@
   <ul>
     <li>The puzzle and its pieces: <a href="https://twistypuzzles.com/museum/museum_showitem.php?pkey=401">Trajber's Octahedron at the TwistyPuzzles museum</a> and <a href="https://www.jaapsch.net/puzzles/octahed.htm">Jaap's Puzzle Page: Octahedron</a>.</li>
     <li>The tip fix is the standard way to turn a 3x3 centre 180° on a "supercube" (a 3x3 whose centres show their turn). See the <a href="https://www.speedsolving.com/wiki/index.php/Supercube">Speedsolving wiki: Supercube</a>, which writes it <code>(L R U2 L' R' U)2</code>. It is the same sequence started at a different point. The idea is old: <a href="https://www.math.rwth-aachen.de/~Martin.Schoenert/Cube-Lovers/Dan_Hoey__Re__Supergroup.html">Dan Hoey on Cube-Lovers (1981)</a> gives <code>(U LR UU L'R')^2</code> and credits Singmaster's book.</li>
-    <li>The solve: the layers follow Boaz's <a href="../beginner-3x3/">beginner 3x3 method</a>. The side-tip trick (park the edge, turn the tip, bring the edge back) is from <a href="../centre-orientation/">Centre Orientation</a>, Step 2.</li>
+    <li>The solve: the layers follow Boaz's <a href="../beginner-3x3/">beginner 3x3 method</a>. The side-tip step (park the edge, turn the tip, bring the edge back) is the trick from <a href="../centre-orientation/">Centre Orientation</a>, Step 2. Writing it as one flow with a single choice was Boaz's idea.</li>
     <li>Every sequence on this page was checked on a computer model of the puzzle.</li>
   </ul>
 
