@@ -257,6 +257,11 @@ F' D F' D  R' F' R</code></pre>
     <figcaption>Algorithm 3 flips the two front edges (orange). Nothing else moves.</figcaption>
   </figure>
   <p><strong>So:</strong> bring the two flipped edges to the front, then do Algorithm 3. (What <code>x</code> and <code>y</code> do: <a href="#xy">picture</a>.)</p>
+  <p>Every two of the 3 small edges share one face. That face names the case:</p>
+  <figure>
+    <img src="img/step5-pairs.svg" style="max-width:600px;margin:0 auto" alt="Step 5: which two edges. On the front: the top front and front right edges. On top: the top front and top right edges. On the right: the top right and front right edges. Each pair in colour and orange, the other small cubes grey">
+    <figcaption>Which two edges each case means (in colour, orange outline). Under each: the moves.</figcaption>
+  </figure>
   <ul>
     <li><strong>On the front</strong> (top front and front right): Algorithm 3.</li>
     <li><strong>On top</strong> (top front and top right): <code>y' x'</code>, then Algorithm 3, then <code>x y</code>.</li>

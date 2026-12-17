@@ -617,6 +617,32 @@ def fig_step5_right():
     f.save('step5-right.svg')
 
 
+def fig_step5_pairs():
+    """Which two edges "on the front", "on top", "on the right" means in Step 5
+    (Boaz: "What on the front? What on the top?"). Each pair of the 3 small edges
+    shares one face; drawn on the solved puzzle, close up, the pair in orange."""
+    s = M.solved()
+    rows = [("On the front", ('UF', 'FR'), "top front + front right", "Algorithm 3"),
+            ("On top", ('UF', 'UR'), "top front + top right", "y' x', Algorithm 3, x y"),
+            ("On the right", ('UR', 'FR'), "top right + front right", "x y, Algorithm 3, y' x'")]
+    for _, pair, _, mv in rows:
+        assert M.STEP5[tuple(sorted(pair))].replace(M.ALG3, 'Algorithm 3').replace('  ', ' ').strip() \
+            == mv.replace(',', '')
+    size, cw = 200, 240
+    f = Fig(cw * 3 + 20, size + 150,
+            "Step 5: which two edges. On the front: the top front and front right edges. On top: the top front and "
+            "top right edges. On the right: the top right and front right edges. Each pair in orange")
+    for i, (title, pair, words, mv) in enumerate(rows):
+        x0 = 10 + i * cw
+        f.text(x0 + cw / 2, 24, title, size=18, bold=True)
+        keep = {at(s, M.EDGES[n]) for n in pair}
+        grey = {at(s, p) for p in SMALL} - keep
+        panel(f, s, x0 + cw / 2, 40 + size / 2, size, track=tuple(keep), grey=grey, zoom=ZOOM)
+        f.text(x0 + cw / 2, size + 82, words, size=14)
+        f.text(x0 + cw / 2, size + 106, mv, size=14, bold=True)
+    f.save('step5-pairs.svg')
+
+
 def fig_icon():
     f = Fig(64, 64, "Meffert's Pocket Cube")
     s = M.solved()
@@ -635,5 +661,6 @@ if __name__ == '__main__':
     fig_does()
     fig_xy()
     fig_step5_right()
+    fig_step5_pairs()
     fig_steps()
     fig_icon()
