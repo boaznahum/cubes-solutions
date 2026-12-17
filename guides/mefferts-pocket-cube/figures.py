@@ -305,6 +305,20 @@ def sticking_out(s):
             and any((lo[0] + i, lo[2] + j) not in foot for i in range(2) for j in range(2))]
 
 
+def move_lines(auf, alg):
+    """The text under a Step 1 picture: the top turn first, then the case's moves.
+    Long moves (Case 1) go on two lines."""
+    lines = []
+    if alg:
+        w = alg.split(' ')
+        lines = [alg] if len(alg) <= 24 else [' '.join(w[:len(w) // 2]), ' '.join(w[len(w) // 2:])]
+    if auf and alg:
+        lines = [f"first {auf}, then"] + lines
+    elif auf:
+        lines = [auf]
+    return lines
+
+
 def fig_case_overview():
     """Every shape with a flat bottom layer, with what to do: one chart per case
     (cases-1.svg ... cases-5.svg, and cases-0.svg for only the top turned).
@@ -313,7 +327,7 @@ def fig_case_overview():
     for case in M.CASES:
         for hand in 'LR':
             assert len(sticking_out(M.case_start(case, hand))) == (2 if case in (2, 5) else 1)
-    size, cw, rh = 200, 250, 290
+    size, cw, rh = 200, 250, 305
     for case in [0] + list(M.CASES):
         if case:
             cells = [(r, j, i, hand) for i in range(4) for r, (j, hand) in [(i, (0, 'L'))]] + \
@@ -335,13 +349,7 @@ def fig_case_overview():
                 name = 'only the top turned'
             f.text(x0 + cw / 2, y0 + 18, name, size=16, bold=True)
             panel(f, s, x0 + cw / 2, y0 + 24 + size / 2, size, dark=True)
-            moves = (auf + ' · ' + alg if auf and alg else auf or alg)
-            lines = [moves]
-            if len(moves) > 26:            # Case 1: two lines
-                w = moves.split(' ')
-                k = len(w) // 2 + (1 if auf else 0)
-                lines = [' '.join(w[:k]), ' '.join(w[k:])]
-            for n, line in enumerate(lines):
+            for n, line in enumerate(move_lines(auf, alg)):
                 f.text(x0 + cw / 2, y0 + size + 50 + n * 17, line, size=13, mono=True)
         f.save(f'cases-{case}.svg')
 
@@ -353,7 +361,7 @@ def fig_sub_cases():
         hands = 'LR' if case else 'L'
         cols = [[(a, s) for a, s in M.sub_cases(case, h) if a] for h in hands]
         nrow = max(len(c) for c in cols)
-        f = Fig(cw * len(hands) + 20, nrow * (size + 64) + 40,
+        f = Fig(cw * len(hands) + 20, nrow * (size + 100) + 40,
                 f"Case {case} with the top half turned (b, c, d), with the top turn to do first" if case else
                 "The cube with only the top half turned: turn the top back")
         for j, h in enumerate(hands):
@@ -362,11 +370,11 @@ def fig_sub_cases():
                 f.text(x0 + cw / 2, 26, 'Left hand' if h == 'L' else 'Right hand', size=17, bold=True)
             alg = M.CASES[case]['LR'.index(h)] if case else ''
             for i, (auf, s) in enumerate(cols[j]):
-                y0 = 40 + i * (size + 64)
+                y0 = 40 + i * (size + 100)
                 f.text(x0 + 18, y0 + 22, f'{case}{"bcd"[i]}' if case else '', size=16, bold=True)
                 panel(f, s, x0 + cw / 2, y0 + size / 2 + 6, size, dark=True)
-                moves = (auf + ' · ' + alg if auf and alg else auf or alg)
-                f.text(x0 + cw / 2, y0 + size + 46, moves, size=14, mono=True)
+                for n, line in enumerate(move_lines(auf, alg)):
+                    f.text(x0 + cw / 2, y0 + size + 46 + n * 18, line, size=14, mono=True)
         f.save(f'case-{case}-sub.svg')
 
 
