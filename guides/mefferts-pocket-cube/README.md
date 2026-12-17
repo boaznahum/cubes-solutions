@@ -10,7 +10,7 @@ Justin Eplett's design, made by Meffert's. It looks like a 2x2 whose top-front-r
 | --- | --- |
 | `index.html` | The page: the moves, Step 1 (shape: a flat layer of four big blocks, then the 5-case table), Steps 2-5 (logo, corner with edges, corner with centres, flip two edges), how it was checked, sources |
 | `model.py` | The model and `CHECKS`. Takes about 2 minutes (it searches every position) |
-| `figures.py` | Draws `img/hold.svg`, `img/case-1.svg` … `case-5.svg`, `img/case-0-sub.svg` … `case-5-sub.svg` (every sub-case: each case with its top half turned, with the moves; Boaz: "There are sub cases", 2026-12-17), `img/cases-top.svg` (all cases from above, to find yours; Boaz found the cases hard to find, 2026-12-17), `img/step2.svg` … `step5.svg` and `img/icon.svg` from model states |
+| `figures.py` | Draws `img/hold.svg`, `img/case-1.svg` … `case-5.svg`, `img/cases.svg` (all cases at a glance), `img/case-1-sub.svg` … `case-5-sub.svg` (sub-cases b-d: the case with its top half turned, with the moves; Boaz: "There are sub cases"), `img/case-0-sub.svg` (only the top turned), `img/step2.svg` … `step5.svg` and `img/icon.svg` from model states |
 | `img/photo.png`, `img/photo-logo.png` | Boaz's photos (2026-12-17), background removed with rembg `isnet-general-use` |
 
 ## Source of the method
@@ -46,7 +46,7 @@ Findings: 41,760 positions with identical purple blocks, 1,160 shapes, 36 colour
 
 ## Pictures
 
-- Every picture looks down at the front right corner: front = lower left, right = lower right, with "front" and "right" written under each one (Boaz asked for a convention, 2026-12-17). In the Step 1 cases the bottom layer of four big blocks is drawn darker.
+- Every picture looks down at the front right corner: front = lower left, right = lower right, with "front" and "right" written under each one (Boaz asked for a convention, 2026-12-17). In the Step 1 cases the bottom layer of four big blocks is drawn darker. Boaz found a top-view chart (front at the bottom) confusing next to these, so every picture uses this one view (2026-12-17).
 
 ## Writing
 

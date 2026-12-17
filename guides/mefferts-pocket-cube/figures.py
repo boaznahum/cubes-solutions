@@ -305,22 +305,22 @@ def sticking_out(s):
             and any((lo[0] + i, lo[2] + j) not in foot for i in range(2) for j in range(2))]
 
 
-def fig_case_chart():
-    """All cases from above, to find yours."""
+def fig_case_overview():
+    """All cases at a glance, in the same view as every other picture."""
     # the page's rule: one block sticks out in Cases 1, 3, 4; two in Cases 2, 5
     for case in M.CASES:
         for hand in 'LR':
             assert len(sticking_out(M.case_start(case, hand))) == (2 if case in (2, 5) else 1)
-    cw, ch = 250, 250
-    f = Fig(2 * cw + 20, 5 * (ch + 40) + 10, "Step 1 cases seen from above, left hand and right hand. Dashed orange square: "
-            "where the bottom layer is. Dark: bottom layer. Purple: big blocks on top of it. Light purple: "
-            "big blocks that stick out past it. Grey small squares: the small cubes")
+    size, cw = 200, 250
+    f = Fig(2 * cw + 20, 5 * (size + 50) + 10,
+            "All Step 1 cases at a glance, left hand and right hand, seen like every picture on the page: "
+            "front lower left, right lower right, bottom layer dark")
     for i, case in enumerate(M.CASES):
         for j, hand in enumerate('LR'):
-            x0, y0 = 10 + j * cw, 10 + i * (ch + 40)
-            f.text(x0 + cw / 2, y0 + 20, f'Case {case} · {"left" if hand == "L" else "right"} hand', size=17, bold=True)
-            top_view(f, M.case_start(case, hand), x0 + cw / 2, y0 + 30 + ch / 2 - 10, ch - 60)
-    f.save('cases-top.svg')
+            x0, y0 = 10 + j * cw, 10 + i * (size + 50)
+            f.text(x0 + cw / 2, y0 + 20, f'Case {case} · {"left" if hand == "L" else "right"} hand', size=16, bold=True)
+            panel(f, M.case_start(case, hand), x0 + cw / 2, y0 + 26 + size / 2, size, dark=True)
+    f.save('cases.svg')
 
 
 def fig_sub_cases():
@@ -328,10 +328,10 @@ def fig_sub_cases():
     size, cw = 210, 255
     for case in [0] + list(M.CASES):
         hands = 'LR' if case else 'L'
-        cols = [M.sub_cases(case, h) for h in hands]
+        cols = [[(a, s) for a, s in M.sub_cases(case, h) if a] for h in hands]
         nrow = max(len(c) for c in cols)
         f = Fig(cw * len(hands) + 20, nrow * (size + 64) + 40,
-                f"Case {case}: every way it can look, with the top turn to do first" if case else
+                f"Case {case} with the top half turned (b, c, d), with the top turn to do first" if case else
                 "The cube with only the top half turned: turn the top back")
         for j, h in enumerate(hands):
             x0 = 10 + j * cw
@@ -340,7 +340,7 @@ def fig_sub_cases():
             alg = M.CASES[case]['LR'.index(h)] if case else ''
             for i, (auf, s) in enumerate(cols[j]):
                 y0 = 40 + i * (size + 64)
-                f.text(x0 + 18, y0 + 22, f'{case}{"abcd"[i]}' if case else '', size=16, bold=True)
+                f.text(x0 + 18, y0 + 22, f'{case}{"bcd"[i]}' if case else '', size=16, bold=True)
                 panel(f, s, x0 + cw / 2, y0 + size / 2 + 6, size, dark=True)
                 moves = (auf + ' · ' + alg if auf and alg else auf or alg)
                 f.text(x0 + cw / 2, y0 + size + 46, moves, size=14, mono=True)
@@ -358,7 +358,7 @@ if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
     fig_hold()
     fig_cases()
-    fig_case_chart()
+    fig_case_overview()
     fig_sub_cases()
     fig_steps()
     fig_icon()
