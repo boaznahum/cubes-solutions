@@ -269,18 +269,23 @@ CROSS = model.TOP_EDGES + TOP + SIDE_TIPS      # what is in colour while fixing 
 
 
 def fig_sides():
-    """Fix each side tip: before (cross done, right tip turned), after."""
-    n = len(model.SIDE)
-    f = Fig(720, 300 * n, "Fixing the right tip: three cases, before and after")
+    """Fix each side tip: before (cross done, right tip turned), after.
+    The tip's stickers are drawn plain, like the real puzzle; a blue ring marks the tip."""
+    n, size = len(model.SIDE), 150
+    h = 2.6 * size + 70
+    f = Fig(720, int(h * n), "Fixing the right tip: three cases, before and after")
     show = lambda home: home in CROSS
     for k, (where, seq) in enumerate(model.SIDE):
-        y = 300 * k
+        y = h * k
         before = model.run(model.inverse(seq))
         for j, st in enumerate((before, None)):
-            o = Octa(f, 180 + 360 * j, y + 165, 115, SIDE_VIEW())
-            o.body(st, show, [(1, 0, 0)])
-        f.add(f'<path d="M330,{y + 165} L382,{y + 165}" class="arrow" stroke-width="5" marker-end="url(#ah)"/>')
-        f.text(360, y + 28, f"case {k + 1}: " + seq.replace("'", "\u2032"), size=18, bold=True)
+            o = Octa(f, 180 + 360 * j, y + 40 + 1.25 * size, size, SIDE_VIEW())
+            o.body(st, show)
+            x, yy = o.pt(TIP["R"])
+            f.add(f'<circle cx="{x:.1f}" cy="{yy:.1f}" r="{size * 0.36:.1f}" class="arrow" stroke-width="3.5"/>')
+        ya = y + 45 + 1.25 * size
+        f.add(f'<path d="M330,{ya:.0f} L382,{ya:.0f}" class="arrow" stroke-width="5" marker-end="url(#ah)"/>')
+        f.text(360, y + 26, f"case {k + 1}: " + seq.replace("'", "\u2032"), size=18, bold=True)
     f.save("sides.svg")
 
 
