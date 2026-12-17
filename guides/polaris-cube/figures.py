@@ -207,48 +207,39 @@ def cycle():
           "the top star comes down to the front, and the front star goes round to the back")
 
 
-def turn_cut():
-    """What one turn moves and what it leaves, seen looking straight at the rotation corner."""
-    cx, cy, s = 260, 232, 190
-    at = lambda deg: (cx + s * math.cos(math.radians(deg)), cy - s * math.sin(math.radians(deg)))
-    o = (cx, cy)                                              # the rotation corner, nearest to you
-    n1, n2, n3 = at(150), at(30), at(-90)                     # the 3 corners next to it
-    vec = lambda p: (p[0] - cx, p[1] - cy)
-    body = []
-    for u, v in ((vec(n1), vec(n2)), (vec(n1), vec(n3)), (vec(n2), vec(n3))):      # the 3 faces around the corner
-        pt = lambda a, b: (cx + a * u[0] + b * v[0], cy + a * u[1] + b * v[1])
-        body.append(poly("corner", [pt(0, 0), pt(1, 0), pt(1, 1), pt(0, 1)], 2.5))  # the face: it turns ...
-        body.append(poly("side", [pt(1, 1), pt(0.5, 1), pt(1, 0.5)], 2.5))          # ... but not its far corner
-        body.append(poly("corner", [pt(0, 0), pt(0.5, 0), pt(0, 0.5)], 2))          # the rotation corner
-        body.append(poly("corner", [pt(1, 0), pt(1, 0.5), pt(0.5, 0)], 2))          # the corners next to it
-        body.append(poly("corner", [pt(0, 1), pt(0, 0.5), pt(0.5, 1)], 2))
-        body.append(poly("star", star_in(o, u, v), 2))
-        for a, b in ((0, 0), (1, 0), (0, 1)):                                       # leaves in the star's other gaps
-            g = lambda da, db: pt(0.5 + (da if a else -da), 0.5 + (db if b else -db))
-            body.append(poly("tri", [g(0.12, 0.12), g(0.30, 0.17), g(0.17, 0.30)], 1.5))
-        leaf = [pt(0.62, 0.62), pt(0.82, 0.66), pt(0.66, 0.82)]                     # the leaf beside the far corner
-        body.append('<polygon class="go" points="' + " ".join(f"{x:.1f},{y:.1f}" for x, y in leaf) + '"/>')
-        a, b = pt(0.5, 1), pt(1, 0.5)                                               # the cut
-        body.append(f'<path class="gol" d="M{a[0]:.1f},{a[1]:.1f} L{b[0]:.1f},{b[1]:.1f}" stroke-width="6" '
-                    f'stroke-dasharray="11 7" stroke-linecap="round"/>')
-    body.append(f'<circle class="go" cx="{cx}" cy="{cy}" r="10"/>')
-    y = cy + s + 40
-    key = [("corner", "turns"), ("side", "stays")]
-    for i, (cls, word) in enumerate(key):
-        x = 40 + i * 130
-        body.append(f'<rect class="{cls} cut" x="{x}" y="{y - 15}" width="20" height="20" stroke-width="2"/>')
-        body.append(f'<text class="ink" x="{x + 28}" y="{y + 2}" font-size="18">{word}</text>')
-    body.append(f'<path class="gol" d="M300,{y - 5} L340,{y - 5}" stroke-width="6" stroke-dasharray="11 7" stroke-linecap="round"/>')
-    body.append(f'<text class="ink" x="350" y="{y + 2}" font-size="18">the cut</text>')
-    body.append(f'<circle class="go" cx="50" cy="{y + 30}" r="9"/>')
-    body.append(f'<text class="ink" x="68" y="{y + 36}" font-size="18">the rotation corner</text>')
-    body.append(f'<polygon class="go" points="290,{y + 38} 312,{y + 38} 301,{y + 20}"/>')
-    body.append(f'<text class="ink" x="322" y="{y + 36}" font-size="18">a leaf that leaves its corner</text>')
-    write("turn-cut.svg", 580, y + 55, "\n".join(body),
-          "The puzzle seen straight at the corner you turn around. The corner, the three stars around it, the leaves "
-          "in their gaps and the three corners next to it are coloured: they turn. A dashed cut on each face separates "
-          "the far corner of that face, drawn grey: those three corners stay. One leaf beside each of them is marked: "
-          "it sits in a turning star's gap and goes with the star")
+def turn_render():
+    """img/turn.webp: one turn of the Right corner, drawn in 3D by render.py and
+    seen along its cut (the view Boaz found the most accurate). Left: before the
+    turn, the pieces that stay drawn pale. Right: part of the way through.
+    Boaz checked these drawings against his puzzle on 2026-12-17. Drawn twice,
+    on white and on black, to get a transparent background that works in dark mode."""
+    try:
+        import numpy as np
+        from PIL import Image
+        from model import START
+        from render import draw
+    except ImportError:
+        print("skipped turn.webp (needs numpy and Pillow)")
+        return
+    view = dict(front="F", top="U", yaw=-26.57, pitch=-24.1, dist=6, zoom=0.23, axes=[("URF", "cw", "")])
+
+    def clear(**kw):
+        w = np.asarray(draw(START, None, size=700, bg=(255, 255, 255), **view, **kw).convert("RGB"), float)
+        b = np.asarray(draw(START, None, size=700, bg=(0, 0, 0), **view, **kw).convert("RGB"), float)
+        a = (1 - (w - b).mean(axis=2) / 255).clip(0, 1)
+        rgb = (b / np.maximum(a, 1e-3)[..., None]).clip(0, 255)
+        return Image.fromarray(np.dstack([rgb, a * 255]).astype("uint8"), "RGBA")
+
+    a, b = clear(fade="URF"), clear(turning=("URF", 45))
+    box = [min(x, y) if i < 2 else max(x, y) for i, (x, y) in
+           enumerate(zip(a.getchannel("A").getbbox(), b.getchannel("A").getbbox()))]
+    a, b = a.crop(box), b.crop(box)
+    gap = 40
+    both = Image.new("RGBA", (2 * a.width + gap, a.height), (0, 0, 0, 0))
+    both.paste(a, (0, 0))
+    both.paste(b, (a.width + gap, 0))
+    both.save(os.path.join(OUT, "turn.webp"), quality=88)
+    print("wrote turn.webp")
 
 
 # ---- Photos -----------------------------------------------------------------
@@ -372,5 +363,5 @@ if __name__ == "__main__":
     face()
     moves()
     cycle()
-    turn_cut()
+    turn_render()
     page_photos()
