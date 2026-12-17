@@ -1,7 +1,9 @@
 """Draw the pictures for the Meffert's Pocket Cube page into img/*.svg, from model.py.
 
 Run:  python3 figures.py
-Every picture is drawn from a model state, seen from the front, right and above.
+Every picture is drawn from a model state, seen from the front, right and above:
+the front face is lower left ("front" under it), the right face lower right.
+In the Step 1 cases the bottom layer of four big blocks is darker.
 Pieces that moved get a thick outline; the piece the reader tracks gets an
 orange one. M marks Meffert's logo, J Justin's signature.
 """
@@ -22,7 +24,7 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 .ink{fill:#ecebe6}.muted{fill:#a6a49b}.hot{stroke:#ecebe6}
 .arrow{stroke:#8fb6f0}.head{fill:#8fb6f0}}
 </style>"""
-HEX = {"P": "#6a2bb0", "Y": "#f2d21b", "G": "#8fd13a", "B": "#2f6fd0"}
+HEX = {"P": "#6a2bb0", "D": "#3b2a55", "Y": "#f2d21b", "G": "#8fd13a", "B": "#2f6fd0"}
 C30, S30 = math.cos(math.radians(30)), 0.5
 DIRS = [(1, 0, 0), (0, 1, 0), (0, 0, 1)]   # faces seen: right, top, front
 
@@ -84,9 +86,10 @@ def stickers(s):
     return out
 
 
-def draw(f, s, ox, oy, sc, hot=(), track=()):
+def draw(f, s, ox, oy, sc, hot=(), track=(), dark=False):
     vox = voxels(s)
     st = stickers(s)
+    low = bottom_layer(s) if dark else set()
     marks = []
     order = sorted(vox, key=lambda v: (v[0] + v[1] + v[2], v[1]))
     for v in order:
@@ -119,7 +122,7 @@ def draw(f, s, ox, oy, sc, hot=(), track=()):
             b0, b1 = max(m, w0 - e), min(n - m, w0 + 1 + e)
             col = None
             if k[0] == 'big':
-                col = HEX['P']
+                col = HEX['D'] if k in low else HEX['P']
             else:
                 c = st.get((k, d))
                 col = HEX.get(c) if c else None
@@ -156,11 +159,23 @@ def extent(s):
     return min(xs), max(xs), min(ys), max(ys)
 
 
-def panel(f, s, cx, cy, size, hot=(), track=()):
-    """Draw s centred in a box of size x size around (cx, cy). Scale: 4-unit cube = ~0.62 size."""
+def bottom_layer(s):
+    """The big blocks in the lowest layer (drawn darker in Step 1)."""
+    cs = {k: M.block_centre([s.pos[h] for h in M.BLOCKS[k]]) for k in M.BIG}
+    low = min(c[1] for c in cs.values())
+    return {k for k, c in cs.items() if c[1] == low}
+
+
+def panel(f, s, cx, cy, size, hot=(), track=(), dark=False, labels=True):
+    """Draw s centred in a box of size x size around (cx, cy), with "front" and
+    "right" under the faces that point that way (lower left, lower right)."""
     x0, x1, y0, y1 = extent(s)
     sc = size / 9.0
-    draw(f, s, cx - (x0 + x1) / 2 * sc, cy - (y0 + y1) / 2 * sc, sc, hot, track)
+    draw(f, s, cx - (x0 + x1) / 2 * sc, cy - (y0 + y1) / 2 * sc, sc, hot, track, dark)
+    if labels:
+        yb = cy + (y1 - y0) / 2 * sc + 4
+        f.text(cx - 0.27 * size, yb, 'front', size=13, cls='muted')
+        f.text(cx + 0.27 * size, yb, 'right', size=13, cls='muted')
 
 
 def moved(a, b):
@@ -178,10 +193,10 @@ def moved(a, b):
     return out
 
 
-def before_after(name, label, rows, size=230):
+def before_after(name, label, rows, size=230, dark=False):
     """rows: [(before, seq, title)]; after = before + seq. Draws before -> after."""
     w = 2 * size + 90
-    h = len(rows) * (size + 70) + 10
+    h = len(rows) * (size + 76) + 10
     f = Fig(w, h, label)
     for i, row in enumerate(rows):
         b, seq, title = row[:3]
@@ -189,13 +204,13 @@ def before_after(name, label, rows, size=230):
         shown = row[4] if len(row) > 4 else seq
         a = M.applied(b, seq)
         hot = moved(b, a) - set(track)
-        y = 10 + i * (size + 70)
+        y = 10 + i * (size + 76)
         if title:
             f.text(w / 2, y + 22, title, size=18, bold=True)
-        panel(f, b, size / 2 + 10, y + 40 + size / 2, size, hot, track)
+        panel(f, b, size / 2 + 10, y + 40 + size / 2, size, hot, track, dark)
         f.arrow(size + 20, y + 40 + size / 2, size + 70)
-        panel(f, a, size * 1.5 + 80, y + 40 + size / 2, size, hot, track)
-        f.text(w / 2, y + size + 62, shown, size=15, mono=shown == seq)
+        panel(f, a, size * 1.5 + 80, y + 40 + size / 2, size, hot, track, dark)
+        f.text(w / 2, y + size + 66, shown, size=15, mono=shown == seq)
     f.save(name)
 
 
@@ -203,13 +218,13 @@ def before_after(name, label, rows, size=230):
 def fig_hold():
     s = M.solved()
     r = M.applied(s, 'R')
-    f = Fig(520, 300, "The puzzle solved, seen from the front, right and above, with the small cubes "
+    f = Fig(520, 312, "The puzzle solved, seen from the front, right and above, with the small cubes "
                       "at the top front right; then the same after R: the right half has turned and sticks out")
     panel(f, s, 130, 150, 240)
-    f.text(130, 290, 'solved', size=16)
+    f.text(130, 300, 'solved', size=16)
     hot = moved(s, r)
     panel(f, r, 390, 150, 240, hot)
-    f.text(390, 290, 'after R', size=16, mono=True)
+    f.text(390, 300, 'after R', size=16, mono=True)
     f.arrow(240, 150, 280)
     f.save('hold.svg')
 
@@ -223,7 +238,7 @@ def fig_cases():
         after = 'Case 1' if case == 3 else 'the cube shape'
         before_after(f'case-{case}.svg',
                      f'Step 1, Case {case}: the shape before, and {after} after, for the left-hand and the right-hand version',
-                     rows)
+                     rows, dark=True)
 
 
 def fig_steps():
@@ -250,7 +265,7 @@ def fig_steps():
 def fig_icon():
     f = Fig(64, 64, "Meffert's Pocket Cube")
     s = M.solved()
-    panel(f, s, 32, 32, 62)
+    panel(f, s, 32, 32, 62, labels=False)
     f.save('icon.svg')
 
 

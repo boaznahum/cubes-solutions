@@ -44,6 +44,10 @@ Findings: 41,760 positions with identical purple blocks, 1,160 shapes, 36 colour
 - The case pictures are drawn from the model; they may look different from the solution guide's top views.
 - Nothing has been tried on the real puzzle yet.
 
+## Pictures
+
+- Every picture looks down at the front right corner: front = lower left, right = lower right, with "front" and "right" written under each one (Boaz asked for a convention, 2026-12-17). In the Step 1 cases the bottom layer of four big blocks is drawn darker.
+
 ## Writing
 
 - Name the source by its name ("the Pocket Cube solution guide"), never "the PDF" (Boaz, 2026-12-17).
