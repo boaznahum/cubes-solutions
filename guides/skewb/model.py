@@ -13,18 +13,14 @@ home face of that colour (so the solved state maps each place to its face).
 Colours (by home face), as on the site's 3x3 pages: U yellow, D white,
 F blue, B green, R red, L orange.
 
-The hold and the notation are GAN's (gancube.com Skewb tutorial): a corner
-points at you, the top front right corner of the model (URF). You see the
-top (U), the front left face (the model's F) and the front right face (the
-model's R). The back left face is the model's L, the back right face is B.
-  R   the bottom right corner (model DRB)      L   the bottom left corner (DLF)
-  D   the bottom corner nearest you (DRF)      r   the top right corner (URB)
-  U   the top corner at the back (ULB)         B   the bottom corner at the back (DLB, hidden)
-Each turns 120 deg clockwise as you look at that corner; ' the other way.
-  x   the whole puzzle turned about the front left face: the front right face goes up to the top
-      (x2 half round: top and bottom swap, front right and back left swap)
-  y   the whole puzzle turned with the top staying on top, the front going to the left
-      (the empty place on the right comes to face you)
+The page's notation is the Polaris Cube page's (Boaz, 2026-12-17): hold a face
+toward you (the front), top up. Only the two top corners of the front face turn:
+  R   the Right corner (top front right): R = Right up, R' = Right down
+  L   the Left corner (top front left):   L = Left down, L' = Left up
+  (clockwise as you look at that corner; ' the other way)
+Whole-puzzle turns, said in words on the page:
+  y   turn a quarter to the left, top stays on top (the front goes to the left); y' to the right; y2 half round
+  side   lay the puzzle on its side: the top goes to the right (bottom to the left); side' stands it up again
 
 Run:  python3 model.py        (prints each check; fails loudly if one is wrong)
 """
@@ -41,7 +37,7 @@ URF, ULF, URB, ULB = (1, 1, 1), (-1, 1, 1), (1, 1, -1), (-1, 1, -1)
 DRF, DLF, DRB, DLB = (1, -1, 1), (-1, -1, 1), (1, -1, -1), (-1, -1, -1)
 TOP = [URF, ULF, URB, ULB]
 BOTTOM = [DRF, DLF, DRB, DLB]
-MOVES = {"R": DRB, "L": DLF, "D": DRF, "r": URB, "U": ULB, "B": DLB}
+MOVES = {"R": URF, "L": ULF}
 
 
 def dot(a, b):
@@ -97,13 +93,13 @@ def whole(st, f):
     return {(f(p), f(n)): col for (p, n), col in st.items()}
 
 
-def rxg(v):
-    """GAN's x: the whole puzzle turned about the front left face (model F); front right (R) goes to the top."""
+def rz(v):
+    """Lay the puzzle on its side: the top goes to the right, the bottom to the left."""
     x, y, z = v
-    return (-y, x, z)
+    return (y, -x, z)
 
 
-WHOLE = {"y": ry, "x": rxg}
+WHOLE = {"y": ry, "side": rz}
 
 
 def move(st, mv):
@@ -161,6 +157,8 @@ def facing(st, c, colour):
 
 
 NAMED = {cname(c): c for c in CORNERS}
+FACE_BY_NAME = {v: k for k, v in FACE_NAME.items()}
+WORDS = {"R'": "Right down", "R": "Right up", "L": "Left down", "L'": "Left up"}
 
 
 def colours_of(st, c):
@@ -180,113 +178,8 @@ def held(st, h):
     return run(h, st) if h else st
 
 
-Y_HOLDS = ["", "y", "y2", "y'"]           # top stays on top
-X_HOLDS = ["", "x", "x2", "x'"]           # the front left face stays front left
+TURNS = ["", "y", "y2", "y'"]               # quarter turns, top stays on top
 
-
-# ---------------------------------------------------------------- Step 1: the white corners
-# GAN: white centre on top. Each white corner goes in at the top corner facing you (URF).
-# D only moves that one top corner, so D or D' brings the corner up from the bottom left or
-# bottom right; B brings it down from the top back first. Then one of two cases twists it.
-BRING = {"DLF": "D", "DRB": "D'", "ULB": "B D"}       # where the corner is -> moves to the corner facing you
-CASE_A = "D R D' R'"                                   # white faces the front left face
-CASE_B = "D' L' D L"                                   # white faces the front right face
-TWIST = {F: CASE_A, R_: CASE_B}
-
-
-def needed(st, k):
-    """The colours of the corner that goes in next (k corners done; the last one done is at the top left)."""
-    side = st[(ULF, F)]                         # it shares the front left face with the corner on its left
-    return next(colours_of(st, c) for c in CORNERS
-                if D in colours_of(st, c) and side in colours_of(st, c) and c != ULF)
-
-
-def step1(st, log=None):
-    """The page's Step 1. st has the white centre on top. Returns the state with the white face done."""
-    def note(*x):
-        if log is not None:
-            log.append(x)
-    # corner 1: a white corner on top faces you; else one at the bottom goes to the bottom left, then D
-    top = [c for c in TOP if D in colours_of(st, c)]
-    if top:
-        st = next(t for t in (held(st, h) for h in Y_HOLDS) if D in colours_of(t, URF))
-    else:
-        st = next(t for t in (held(st, h) for h in Y_HOLDS) if D in colours_of(t, DLF))
-        st = run("D", st)
-        note(0, "bring", "DLF", "D")
-    cols = colours_of(st, URF)
-    for k in range(4):
-        if k:
-            st = run("y", st)                   # the next empty place, on the right, comes to face you
-            cols = needed(st, k)
-        c = piece_at(st, cols)
-        if c != URF:
-            assert c != ULB or k == 1, "top back corner is a done one"
-            st = run(BRING[cname(c)], st)
-            note(k, "bring", cname(c), BRING[cname(c)])
-        assert piece_at(st, cols) == URF
-        w = facing(st, URF, D)
-        if w != U:
-            st = run(TWIST[w], st)
-            note(k, "twist", FACE_NAME[w], TWIST[w])
-        assert st[(URF, U)] == D
-    return st
-
-
-def white_layer_done(st):
-    """White centre on top and its four corners, every side colour matching (as on a solved puzzle)."""
-    if st[(U, U)] != D or any(st[(c, U)] != D for c in TOP):
-        return False
-    return (st[(URF, F)] == st[(ULF, F)] and st[(URB, B)] == st[(ULB, B)]
-            and st[(URF, R_)] == st[(URB, R_)] and st[(ULF, L_)] == st[(ULB, L_)])
-
-
-# ---------------------------------------------------------------- Step 2: the yellow corners
-# White face on the front left (model F); the yellow corners are the back right face (model B).
-S = "R' r R r'"
-CYCLE = f"{S} x2 {S}"                       # GAN's S x2 S ("centre switching")
-BACK = [c for c in CORNERS if c[2] == -1]
-
-
-def white_front_left(st):
-    """Turn the puzzle so the white face (or centre) is on the front left."""
-    return next(t for t in (whole(st, f) for f in ALL_TURNS) if t[(F, F)] == D)
-
-
-def yellow_back(st):
-    """How many yellow corners show yellow on the back right face."""
-    return sum(1 for c in BACK if st[(c, B)] == U)
-
-
-def step2(st, log=None):
-    for _ in range(4):
-        n = yellow_back(st)
-        if n == 4:
-            return st
-        if n == 2:      # x until the top right corner shows its yellow on top
-            hs = [h for h in X_HOLDS if held(st, h)[(URB, U)] == U]
-        else:           # none: x until the two bottom corners at the back right show yellow on the bottom
-            hs = [h for h in X_HOLDS if held(st, h)[(DRB, D)] == U and held(st, h)[(DLB, D)] == U]
-        assert len(hs) == 1, (n, hs)
-        if log is not None:
-            log.append((n, hs[0]))
-        st = run(S, held(st, hs[0]))
-    raise AssertionError("step 2 did not finish")
-
-
-# ---------------------------------------------------------------- Step 3: the yellow centre
-
-def step3(st, log=None):
-    """x until the yellow centre is on the back left, then S x2 S: it goes to the back right."""
-    if st[(B, B)] != U:
-        h = next(h for h in X_HOLDS if held(st, h)[(L_, L_)] == U)
-        st = run(CYCLE, held(st, h))
-        if log is not None:
-            log.append(h)
-    return st
-
-
-# ---------------------------------------------------------------- Step 4: the last centres
 
 def f_colour(st, f):
     """The colour a centre must have: the colour of the corners' stickers on that face."""
@@ -295,32 +188,140 @@ def f_colour(st, f):
     return cols.pop()
 
 
-SIDES = (F, R_, B, L_)
+# ---------------------------------------------------------------- Step 1: the white corners
+# White centre at the bottom. Each white corner goes in at the bottom front right (the slot).
+# Right up / Right down move only that one bottom corner, so they bring the corner down from
+# the top: Right down from the top front left, Right up from the top back right. Then one of
+# two cases twists it in place (GAN's D R D' R' and D' L' D L, held the Polaris way).
+BRING = {"ULF": "R'", "URB": "R"}             # where the corner is on top -> the move that brings it to the slot
+FROM_BACK = "y2 R y2"                         # second corner only: at the bottom back left -> up to the top
+TWIST = {F: "L R L' R'", R_: "R L R' L'"}     # white faces the front / the right
+
+
+def needed(st):
+    """The next corner: white, and the front colour of the corner done at the bottom front left."""
+    side = st[(DLF, F)]
+    return next(colours_of(st, c) for c in CORNERS if D in colours_of(st, c) and side in colours_of(st, c) and c != DLF)
+
+
+def step1(st, log=None):
+    """The page's Step 1. st has the white centre at the bottom. Returns the state with the white face done."""
+    def note(*x):
+        if log is not None:
+            log.append(x)
+    # corner 1: any white corner. At the bottom: turn so it is at the bottom front right.
+    # On top: turn so it is at the top front left.
+    whites = [c for c in CORNERS if D in colours_of(st, c)]
+    if any(c in BOTTOM for c in whites):
+        st = next(t for t in (held(st, h) for h in TURNS) if D in colours_of(t, DRF))
+    else:
+        st = next(t for t in (held(st, h) for h in TURNS) if D in colours_of(t, ULF))
+    cols = colours_of(st, DRF) if D in colours_of(st, DRF) else colours_of(st, ULF)
+    for k in range(4):
+        if k:
+            st = run("y", st)                 # turn left: the next empty place comes to the bottom front right
+            cols = needed(st)
+        c = piece_at(st, cols)
+        if c == DLB:
+            assert k == 1, "only the second corner can be at the bottom back left"
+            st = run(FROM_BACK, st)
+            note(k, "from back")
+            c = piece_at(st, cols)
+        if c != DRF:
+            st = run(BRING[cname(c)], st)
+            note(k, "bring", cname(c))
+        assert piece_at(st, cols) == DRF
+        w = facing(st, DRF, D)
+        if w != D:
+            st = run(TWIST[w], st)
+            note(k, "twist", FACE_NAME[w])
+        assert st[(DRF, D)] == D
+    return st
+
+
+def white_face_done(st):
+    """White centre at the bottom and its four corners, white down, every side colour matching."""
+    if st[(D, D)] != D or any(st[(c, D)] != D for c in BOTTOM):
+        return False
+    return (st[(DRF, F)] == st[(DLF, F)] and st[(DRB, B)] == st[(DLB, B)]
+            and st[(DRF, R_)] == st[(DRB, R_)] and st[(DLF, L_)] == st[(DLB, L_)])
+
+
+# ---------------------------------------------------------------- Step 2: the yellow corners
+
+SLEDGE = "R' L R L'"                         # Right down, Left down, Right up, Left up (GAN's S, held the Polaris way)
+
+
+def yellow_up(st):
+    return sum(1 for c in TOP if st[(c, U)] == U)
+
+
+def step2(st, log=None):
+    for _ in range(4):
+        n = yellow_up(st)
+        if n == 4:
+            return st
+        hs = []
+        for h in TURNS:
+            t = held(st, h)
+            if n == 0 and facing(t, URF, U) == R_ and facing(t, URB, U) == R_:
+                hs.append(h)
+            if n == 2 and facing(t, URF, U) == F:
+                hs.append(h)
+        assert hs, "no hold for step 2"
+        if log is not None:
+            log.append((n, hs[0]))
+        st = run(SLEDGE, held(st, hs[0]))
+    raise AssertionError("step 2 did not finish")
+
+
+# ---------------------------------------------------------------- Steps 3 and 4: the centres
+STAR = f"{SLEDGE} y2 {SLEDGE}"               # the Polaris star algorithm: four, turn half round, the same four
+
+
+def step3(st, log=None):
+    """The yellow centre to the top: turn so it is at the back, then the star algorithm."""
+    if st[(U, U)] != U:
+        h = next(h for h in TURNS if held(st, h)[(B, B)] == U)
+        st = run(STAR, held(st, h))
+        if log is not None:
+            log.append(h)
+        assert st[(U, U)] == U
+    return st
+
+
+SIDES4 = (U, F, D, B)                         # the four centres that can be wrong once laid on the side
 
 
 def right_centres(st):
-    return [f for f in SIDES if st[(f, f)] == f_colour(st, f)]
+    return [f for f in SIDES4 if st[(f, f)] == f_colour(st, f)]
 
 
-def step4(st, log=None, yellow_top=False):
-    """White and yellow on top and bottom (either way). None of the 4 side centres right: S x2 S.
-    One right: turn it to the front left; if the front right centre is the colour opposite the
-    front left, x2 first. Then S x2 S."""
-    st = next(t for t in (whole(st, f) for f in ALL_TURNS)
-              if t[(U, U)] == (U if yellow_top else D) and t[(D, D)] == (D if yellow_top else U))
-    if not right_centres(st):
-        st = run(CYCLE, st)
+def step4(st, log=None):
+    """The last centres. White down, yellow up to begin.
+    None of the four side centres right: lay it on its side, star algorithm, stand it up (now one is right).
+    One right: turn so it is on the right, lay it on its side (it goes to the bottom).
+    If the top centre belongs at the back, turn half round. Star algorithm."""
+    def note(x):
         if log is not None:
-            log.append("none")
-        assert len(right_centres(st)) == 1
-    if len(right_centres(st)) == 1:
-        st = next(t for t in (held(st, h) for h in Y_HOLDS) if right_centres(t) == [F])
-        flip = st[(R_, R_)] == opposite(f_colour(st, F))
-        if flip:
-            st = run("x2", st)
-        st = run(CYCLE, st)
-        if log is not None:
-            log.append("x2" if flip else "go")
+            log.append(x)
+    sides = (F, R_, B, L_)
+    if not [f for f in sides if st[(f, f)] == f_colour(st, f)]:
+        st = run(f"side {STAR}", st)
+        note("none")
+        st = next(t for t in (whole(st, f) for f in ALL_TURNS) if t[(D, D)] == D)   # stand it up, white down
+    right = [f for f in sides if st[(f, f)] == f_colour(st, f)]
+    if len(right) == 4:
+        return st
+    assert len(right) == 1, right
+    st = next(t for t in (held(st, h) for h in TURNS) if t[(R_, R_)] == f_colour(t, R_))
+    st = run("side", st)
+    assert st[(D, D)] == f_colour(st, D) and {st[(L_, L_)], st[(R_, R_)]} == {D, U}
+    if st[(U, U)] == f_colour(st, B):
+        st = run("y2", st)
+        note("half round")
+    st = run(STAR, st)
+    note("star")
     return st
 
 
@@ -329,8 +330,8 @@ def step4(st, log=None, yellow_top=False):
 def all_turns():
     """The 24 ways to hold the puzzle."""
     out, seen = [], set()
-    for a in ("", "x", "x2", "x'", "y x", "y' x"):
-        for b in Y_HOLDS:
+    for a in ("", "side", "side'", "side side", "y side", "y' side"):
+        for b in TURNS:
             seq = f"{a} {b}".split()
             def f(v, seq=seq):
                 for mv in seq:
@@ -349,53 +350,31 @@ def all_turns():
 ALL_TURNS = all_turns()
 
 
-def hold_white_on_top(st):
-    return next(t for t in (whole(st, f) for f in ALL_TURNS) if t[(U, U)] == D)
+def hold_white_down(st):
+    return next(t for t in (whole(st, f) for f in ALL_TURNS) if t[(D, D)] == D)
 
 
 def scramble(rng, n=25):
-    return " ".join(rng.choice(list(MOVES)) + rng.choice(["", "'"]) for _ in range(n))
+    out = []
+    for _ in range(n):
+        out.append(rng.choice(["R", "R'", "L", "L'"]))
+        if rng.random() < 0.4:
+            out.append(rng.choice(["y", "side"]))
+    return " ".join(out)
 
 
 def solve(st):
     """The whole page method; returns the state after each step."""
-    s1 = step1(hold_white_on_top(st))
-    s2 = step2(white_front_left(s1))
+    s1 = step1(hold_white_down(st))
+    s2 = step2(s1)
     s3 = step3(s2)
     s4 = step4(s3)
     return s1, s2, s3, s4
 
 
-# ---------------------------------------------------------------- the page's words for places (the hold)
-CORNER_WORDS = {URF: "the corner pointing at you", ULF: "top left", URB: "top right", ULB: "top back",
-                DRF: "bottom nearest you", DLF: "bottom left", DRB: "bottom right", DLB: "hidden bottom back"}
-FACE_WORDS = {U: "top", F: "front left", R_: "front right", D: "bottom", L_: "back left", B: "back right"}
-# What each turn moves, as the page's notation section says it: (corner cycle, centre cycle), each in turn order
-TURN_FACTS = {
-    "R": (["bottom nearest you", "top right", "hidden bottom back"], ["bottom", "front right", "back right"]),
-    "L": (["top left", "bottom nearest you", "hidden bottom back"], ["front left", "bottom", "back left"]),
-    "D": (["bottom left", "the corner pointing at you", "bottom right"], ["front left", "front right", "bottom"]),
-    "r": (["the corner pointing at you", "top back", "bottom right"], ["front right", "top", "back right"]),
-    "U": (["top right", "top left", "hidden bottom back"], ["back right", "top", "back left"]),
-    "B": (["bottom left", "bottom right", "top back"], ["back left", "bottom", "back right"]),
-}
-
-
-# Where each letter's corner is when a face is toward you (Boaz's photos: orange in front, green on top)
-FACE_HOLD_WORDS = {"R": ("bottom right", "at the back"), "L": ("bottom left", "at the front"),
-                   "D": ("bottom right", "at the front"), "r": ("top right", "at the back"),
-                   "U": ("top left", "at the back"), "B": ("bottom left", "at the back")}
-
-
-# The notation self-test: (turn, a centre, where the page says it went)
-QUIZ = [("L'", "front left", "back left"), ("r", "front right", "top"), ("D'", "front right", "front left")]
-
-
 # ---------------------------------------------------------------- checks
 
 LABELLED = {p: p for p in PLACES}          # each place labelled with itself, to see what moves
-WHITE_TOP = hold_white_on_top(SOLVED)      # the solved puzzle held white on top
-WHITE_FL = white_front_left(SOLVED)        # the solved puzzle held white on the front left
 
 
 def moved(seq, st=None):
@@ -414,13 +393,13 @@ def corner_moves(seq):
 
 
 def white_face_states():
-    """Every state with the white face done, held white on the front left: 540 of them
-    (S and its inverse from the 4 x holds reach them all)."""
+    """Every state with the white face done, white down: 540 of them (sledgehammers and their
+    inverses from the four quarter-turn holds reach them all)."""
     from collections import deque
-    gens = [(f"{h} {s} {inverse(h)}" if h else s) for s in (S, inverse(S)) for h in X_HOLDS]
+    gens = [(f"{h} {s} {inverse(h)}" if h else s) for s in (SLEDGE, inverse(SLEDGE)) for h in TURNS]
     key = lambda s: tuple(sorted(s.items()))
-    seen = {key(WHITE_FL): WHITE_FL}
-    q = deque([WHITE_FL])
+    seen = {key(SOLVED): SOLVED}
+    q = deque([SOLVED])
     while q:
         s = q.popleft()
         for g in gens:
@@ -451,162 +430,122 @@ def _():
         assert sum(1 for p in ps if p in CORNERS) == 4 and sum(1 for p in ps if p in FACES) == 3
 
 
-@check("the letters match GAN's pictures: R takes the bottom corner nearest you up the front right face to the top "
-       "right; L brings the top left corner down to the bottom corner nearest you; D takes the front left centre "
-       "to the front right; r takes the front right centre up to the top; U takes the top right corner to the top left")
+@check("the Polaris page's words: Right down (R') top -> front -> right -> top; Right up (R) the reverse; "
+       "Left down (L) top -> front -> left -> top; Left up (L') the reverse")
 def _():
-    cm = corner_moves("R")
-    assert cm[DRF] == URB
-    assert corner_moves("L")[ULF] == DRF
-    st = run("D")
-    assert st[(R_, R_)] == F
-    st = run("r")
-    assert st[(U, U)] == R_
-    assert corner_moves("U")[URB] == ULF
+    st = run("R'")
+    assert st[(F, F)] == U and st[(R_, R_)] == F and st[(U, U)] == R_
+    st = run("R")
+    assert st[(U, U)] == F and st[(R_, R_)] == U and st[(F, F)] == R_
+    st = run("L")
+    assert st[(F, F)] == U and st[(L_, L_)] == F and st[(U, U)] == L_
+    st = run("L'")
+    assert st[(U, U)] == F and st[(L_, L_)] == U and st[(F, F)] == L_
 
 
-@check("the notation section's words: each turn moves its 3 corners and 3 centres in the order the page gives "
-       "(each piece goes to the place of the next, the last to the first); everything else stays")
+@check("whole-puzzle turns: a quarter left sends the front to the left; half round swaps front and back; "
+       "laying it on its side sends the top to the right and the bottom to the left")
 def _():
-    for mv, (cs, fs) in TURN_FACTS.items():
-        a = MOVES[mv]
-        cw = {v: k for k, v in CORNER_WORDS.items()}
-        fw = {v: k for k, v in FACE_WORDS.items()}
-        for cyc, words in ((cs, cw), (fs, fw)):
-            for i, w in enumerate(cyc):
-                assert rot(a, words[w]) == words[cyc[(i + 1) % 3]], (mv, w)
-        assert {p for p, n in moved(mv)} == {a} | {cw[w] for w in cs} | {fw[w] for w in fs}
+    st = run("y")
+    assert st[(L_, L_)] == F and st[(U, U)] == U
+    st = run("y2")
+    assert st[(B, B)] == F and st[(F, F)] == B and st[(U, U)] == U
+    st = run("side")
+    assert st[(R_, R_)] == U and st[(L_, L_)] == D and st[(F, F)] == F
 
 
-@check("the self-test answers: L' takes the front left centre to the back left, r the front right centre to the top, "
-       "D' the front right centre to the front left")
+@check("Step 1: Right up and Right down move only one bottom corner, the bottom front right; Left moves only "
+       "the bottom front left; neither moves the bottom centre")
 def _():
-    fw = {v: k for k, v in FACE_WORDS.items()}
-    for mv, frm, to in QUIZ:
-        assert run(mv)[(fw[to], fw[to])] == fw[frm], mv
+    assert [c for c in BOTTOM if c in moved_pieces("R")] == [DRF]
+    assert [c for c in BOTTOM if c in moved_pieces("L")] == [DLF]
+    assert D not in moved_pieces("R") | moved_pieces("L")
 
 
-@check("with a face toward you each letter's corner is where the page says (R bottom right at the back, L bottom left "
-       "at the front, ...); the corner the page's hold points at you is the top right corner at the front")
-def _():
-    for mv, (a, b) in FACE_HOLD_WORDS.items():
-        c = MOVES[mv]
-        assert a == ("top" if c[1] > 0 else "bottom") + " " + ("right" if c[0] > 0 else "left"), mv
-        assert b == ("at the front" if c[2] > 0 else "at the back"), mv
-    assert URF == (1, 1, 1)
-
-
-@check("x turns the whole puzzle about the front left face: the front right face goes to the top; "
-       "x2 swaps top and bottom and keeps the front left face")
-def _():
-    st = run("x")
-    assert st[(U, U)] == R_ and st[(F, F)] == F
-    st = run("x2")
-    assert st[(U, U)] == D and st[(D, D)] == U and st[(F, F)] == F and st[(R_, R_)] == L_
-
-
-@check("y turns the whole puzzle with the top on top: the top right corner comes to face you")
-def _():
-    st = run("y", LABELLED)
-    assert st[(URF, U)] == (URB, U)
-
-
-@check("Step 1: D, R, L and B never move the top centre; D moves only the top corner facing you, "
-       "B only the top corner at the back")
-def _():
-    for mv in ("D", "R", "L", "B"):
-        assert U not in moved_pieces(mv)
-    assert [c for c in TOP if c in moved_pieces("D")] == [URF]
-    assert [c for c in TOP if c in moved_pieces("B")] == [ULB]
-
-
-@check("Step 1: D brings the bottom left corner up to face you, D' the bottom right corner, "
-       "B D the top corner at the back")
+@check("Step 1: Right down brings the top front left corner to the bottom front right, Right up the top back "
+       "right corner; turn half round, Right up, turn back brings the bottom back left corner up to the top")
 def _():
     for where, seq in BRING.items():
-        assert corner_moves(seq)[NAMED[where]] == URF, seq
+        assert corner_moves(seq)[NAMED[where]] == DRF, seq
+    assert corner_moves(FROM_BACK)[DLB] in TOP
+    keep = {(DLF, n) for n in faces_of(DLF)}
+    assert not (moved(FROM_BACK) & keep)
 
 
-@check("Step 1 cases: D R D' R' (white facing front left) and D' L' D L (white facing front right) twist the "
-       "corner facing you to white up and keep the other three top corners and the top centre")
+@check("Step 1 cases: L R L' R' (white facing front) and R L R' L' (white facing right) twist the corner at the "
+       "bottom front right to white down and keep the other three bottom corners and the bottom centre")
 def _():
-    keep = {(c, n) for c in (ULF, URB, ULB) for n in faces_of(c)} | {(U, U)}
+    keep = {(c, n) for c in (DLF, DRB, DLB) for n in faces_of(c)} | {(D, D)}
     for w, seq in TWIST.items():
         assert not (moved(seq) & keep), seq
-        case = run(inverse(seq), WHITE_TOP)
-        assert facing(case, URF, D) == w and run(seq, case) == WHITE_TOP
+        case = run(inverse(seq))
+        assert facing(case, DRF, D) == w and run(seq, case) == SOLVED
 
 
-@check("Step 1 rule: 3000 random scrambles all end with the white face done (corners on top, white up, sides matching)")
+@check("Step 1 rule: 3000 random scrambles all end with the white face done (white down, sides matching)")
 def _():
     rng = random.Random(1)
     for _ in range(3000):
-        assert white_layer_done(step1(hold_white_on_top(run(scramble(rng)))))
+        assert white_face_done(step1(hold_white_down(run(scramble(rng)))))
 
 
-@check("S = R' r R r' keeps the front left face (the white one) and twists the 4 corners of the back right face")
+@check("sledgehammer (Right down, Left down, Right up, Left up) keeps the white face and twists all 4 top corners")
 def _():
-    st = run(S, LABELLED)
-    for c in CORNERS:
-        if c[2] == 1:
-            assert all(st[(c, n)] == (c, n) for n in faces_of(c))
-    assert all(run(S)[(c, B)] != B for c in BACK)
-    assert run(" ".join([S] * 6)) == SOLVED
+    st = run(SLEDGE, LABELLED)
+    for c in BOTTOM:
+        assert all(st[(c, n)] == (c, n) for n in faces_of(c))
+    assert st[(D, D)] == (D, D)
+    assert all(run(SLEDGE)[(c, U)] != U for c in TOP)
 
 
-@check("Step 2: with the white face done there are 540 cases; 0, 2 or 4 yellow corners show yellow on the back right face")
+@check("Step 2: 540 cases with the white face done; the top corners are in their places; 0, 2 or 4 show "
+       "yellow on top, the 2 diagonal")
 def _():
     sts = white_face_states()
     assert len(sts) == 540
     for st in sts:
-        assert yellow_back(st) in (0, 2, 4)
+        for c in TOP:
+            assert colours_of(st, c) == colours_of(SOLVED, c)
+        n = yellow_up(st)
+        assert n in (0, 2, 4)
+        if n == 2:
+            ups = [c for c in TOP if st[(c, U)] == U]
+            assert dot(ups[0], ups[1]) == -1
 
 
-@check("Step 2 rule: in each case exactly one x hold fits (two up: top right corner yellow on top; none up: the two "
-       "bottom back corners yellow on the bottom); two up -> S -> none up -> S -> all four (all 540 cases)")
+@check("Step 2 rule: in every case a hold fits; two up -> sledgehammer -> none up -> sledgehammer -> all four")
 def _():
     for st in white_face_states():
         log = []
         out = step2(st, log)
-        assert yellow_back(out) == 4 and len(log) <= 2
+        assert yellow_up(out) == 4 and len(log) <= 2
         if log and log[0][0] == 2:
             assert log[1][0] == 0
 
 
-@check("S x2 S (GAN's centre switching) keeps every corner (the puzzle ends turned over by the x2) and moves "
-       "3 centres round: the front right, back right and back left ones")
+@check("the star algorithm (four, turn half round, the same four) keeps every corner and moves back -> top -> "
+       "front -> back, named as held at the start; the left, right and bottom centres stay (as on the Polaris page)")
 def _():
-    st = run(CYCLE)
-    assert all(len({st[(c, f)] for c in CORNERS if dot(c, f) > 0}) == 1 for f in FACES)
-    wrong = [f for f in FACES if st[(f, f)] != f_colour(st, f)]
-    assert sorted(wrong) == sorted([R_, B, L_]), wrong
+    st = run(STAR + " y2")              # turned back to the start hold, to name the faces
+    assert st[(U, U)] == B and st[(F, F)] == U and st[(B, B)] == F
+    assert st[(R_, R_)] == R_ and st[(L_, L_)] == L_ and st[(D, D)] == D
+    assert all(st[p] == SOLVED[p] for p in PLACES if p[0] in CORNERS)
 
 
-@check("S x2 S is the Polaris Cube's star algorithm (sledgehammer, half turn, sledgehammer) held another way")
-def _():
-    # the Polaris page holds the two turning corners at the top front; GAN at the top right and bottom right
-    g = next(f for f in ALL_TURNS if f(URF) == DRB and f(ULF) == URB)
-    assert g((0, 1, 0)) in ((0, 0, 1), (0, 0, -1))      # the half turn's axis (Polaris: up) is GAN's x2 axis
-
-
-@check("Step 3: x until the yellow centre is on the back left; S x2 S brings it to the back right and keeps the "
-       "white face front left (all 540 cases)")
+@check("Step 3: turn so the yellow centre is at the back; one star algorithm brings it to the top (all 540 cases)")
 def _():
     for st in white_face_states():
-        st = step3(step2(st))
-        assert st[(B, B)] == U and st[(F, F)] == D
+        assert step3(step2(st))[(U, U)] == U
 
 
-@check("Step 4 (white or yellow on top): none of the 4 side centres right -> S x2 S leaves exactly one right; "
-       "one right at the front left -> S x2 S, with x2 first when the front right centre is the colour opposite "
-       "the front left; that solves it (all 540 cases)")
+@check("Step 4: none of the 4 side centres right -> lay it on its side, star -> exactly one right; one right -> "
+       "turn it to the right, lay it on its side (it goes to the bottom), turn half round if the top centre "
+       "belongs at the back, star -> solved (all 540 cases)")
 def _():
     for st in white_face_states():
-        s3 = step3(step2(st))
-        for yt in (False, True):
-            log = []
-            assert is_solved(step4(s3, log, yellow_top=yt))
-            assert len(log) <= 2
+        log = []
+        assert is_solved(step4(step3(step2(st)), log))
+        assert log.count("star") <= 1 and log.count("none") <= 1
 
 
 @check("the whole method solves 500 random scrambles")
