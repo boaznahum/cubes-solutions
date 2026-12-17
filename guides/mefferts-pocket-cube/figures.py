@@ -310,7 +310,8 @@ def fig_steps():
         f.text(size / 2 + 20, 24, 'Goal', size=18, bold=True)
         z = 1 if step == 2 else ZOOM
         panel(f, goal[1], size / 2 + 20, 40 + size / 2, size, track=d['track'](goal[1]), grey=grey(goal[1]), zoom=z)
-        f.save(f'step{step}-goal.svg')
+        if step != 4:      # Step 4: picture C of step4-cases.svg is the goal
+            f.save(f'step{step}-goal.svg')
         w = 2 * size + 90
         rh = size + 120
         f = Fig(w, len(cases) * rh + 10,
@@ -506,9 +507,6 @@ def fig_does():
         3: (ex[3][0][1], M.ALG1 + ' ' + M.ALG1, "What Algorithm 1 twice does",
             lambda s: [at(s, M.CORNER)],
             ["It turns only the corner:", "front → top, right → front, top → right"]),
-        4: (ex[4][0][1], M.ALG2, "What Algorithm 2 does",
-            lambda s: [at(s, M.CORNER)] + [at(s, e) for e in M.EDGES.values()],
-            ["Corner and its 3 edges turn together:", "top → front, front → right, right → top"]),
     }
     size = 220
     w = 2 * size + 90
@@ -638,6 +636,31 @@ def fig_step5_cases():
     f.save('step5-cases.svg')
 
 
+def fig_step4_cases():
+    """Step 4: the only 3 things the corner can show, A, B, C, with the moves.
+    Only the corner matters (the edges are grey: they differ from puzzle to
+    puzzle). model.check_method checks the yellow rule on all 108 positions."""
+    ex = {r[0]: r for r in M.step_examples()[4]}
+    rows = [(ex['Corner one turn off'], "Algorithm 2", "yellow on the right"),
+            (ex['Corner two turns off'], "Algorithm 2, twice", "yellow on the front"),
+            (ex['Corner matches the centres'], "nothing: go to Step 5", "yellow on top")]
+    Y = {"yellow on the right": (1, 0, 0), "yellow on the front": (0, 0, 1), "yellow on top": (0, 1, 0)}
+    for (name, b, m), mv, where in rows:
+        assert M.colours(b)[(M.CORNER, Y[where])] == 'Y', name
+    size, cw = 230, 270
+    f = Fig(cw * 3 + 20, size + 150,
+            "Step 4: look only at the small corner. A: yellow on the right, do Algorithm 2. B: yellow on the front, "
+            "do Algorithm 2 twice. C: yellow on top, nothing to do, go to Step 5. The edges are grey")
+    for i, ((name, b, m), mv, where) in enumerate(rows):
+        x0 = 10 + i * cw
+        grey = {at(b, e) for e in M.EDGES.values()}
+        f.text(x0 + cw / 2, 30, "ABC"[i], size=28, bold=True)
+        panel(f, b, x0 + cw / 2, 46 + size / 2, size, track=(at(b, M.CORNER),), grey=grey, zoom=ZOOM)
+        f.text(x0 + cw / 2, size + 92, where, size=16)
+        f.text(x0 + cw / 2, size + 116, mv, size=17, bold=True)
+    f.save('step4-cases.svg')
+
+
 def fig_icon():
     f = Fig(64, 64, "Meffert's Pocket Cube")
     s = M.solved()
@@ -657,5 +680,6 @@ if __name__ == '__main__':
     fig_xy()
     fig_step5_right()
     fig_step5_cases()
+    fig_step4_cases()
     fig_steps()
     fig_icon()

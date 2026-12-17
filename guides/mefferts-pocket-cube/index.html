@@ -230,19 +230,15 @@ y  R' F R2 F' R2  U' R U R'  z</code></pre>
 
   <h2 id="step4">Step 4: corner with the centres</h2>
   <p><strong>Goal: the small corner shows the centre colours: yellow on top, green on the front, blue on the right.</strong></p>
-  <p>Step 4 starts where Step 3 ended: the corner matches one edge (both orange). Algorithm 2 moves the corner and the edges round together, so that pair stays matched. The other edges don't matter here (grey): Step 5 fixes them.</p>
+  <p><strong>Find your picture.</strong> Hold the puzzle with J and M on top. Look only at the small corner: where is its yellow? Do the moves under that picture.</p>
   <figure>
-    <img src="img/step4-goal.svg" style="max-width:260px;margin:0 auto" alt="Step 4 goal, close up: the small corner, orange, is yellow on top, green on the front and blue on the right, like the centres. The edge that matches it is orange too; the other edges are grey">
-    <figcaption>The goal, close up. Orange: the corner and its matching edge. Grey: pieces that don't matter in this step.</figcaption>
+    <img src="img/step4-cases.svg" style="max-width:640px;margin:0 auto" alt="Step 4: look only at the small corner. A: yellow on the right, do Algorithm 2. B: yellow on the front, do Algorithm 2 twice. C: yellow on top, nothing to do, go to Step 5. The edges are grey">
+    <figcaption>A, B or C: where is the corner's yellow? The edges are grey: they don't matter here, Step 5 fixes them.</figcaption>
   </figure>
   <pre><code>Algorithm 2:
 F R' F'  D R' D R'  D2
 F' D F' D  R' F' R</code></pre>
-  <figure>
-    <img src="img/step4-does.svg" style="max-width:520px;margin:0 auto" alt="What Algorithm 2 does, close up: the small corner and its 3 edges turn together, a third of a turn: top colour to the front, front to the right, right to the top. The centres stay">
-    <figcaption>Algorithm 2 turns the corner and its 3 edges together (orange). The centres stay. A corner and edge that match stay matched.</figcaption>
-  </figure>
-  <p><strong>So:</strong> do Algorithm 2 until the corner shows the centre colours. At most twice.</p>
+  <p>Algorithm 2 turns the corner together with its edges, so the edge that matched in Step 3 still matches.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h2 id="step5">Step 5: flip two edges</h2>

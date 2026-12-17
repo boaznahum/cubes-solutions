@@ -488,6 +488,10 @@ def check_method():
             t = applied(t, ALG1 + ' ' + ALG1)
             n3 += 1
         n4 = 0
+        # the page's Step 4 pictures: yellow of the corner on top = done,
+        # on the right = Algorithm 2 once, on the front = twice
+        yellow = [d for d in faces_of(CORNER) if colours(t)[(CORNER, d)] == 'Y'][0]
+        want4 = {(0, 1, 0): 0, (1, 0, 0): 1, (0, 0, 1): 2}[yellow]
         while not corner_matches_centres(t):
             t = applied(t, ALG2)
             n4 += 1
@@ -498,6 +502,7 @@ def check_method():
             t = applied(t, STEP5[f])
         assert looks_solved(t)
         assert n3 <= 2 and n4 <= 2
+        assert n4 == want4, (n4, yellow)
         count[(n3, n4, f)] = count.get((n3, n4, f), 0) + 1
     return len(seen), len(cubes)
 
