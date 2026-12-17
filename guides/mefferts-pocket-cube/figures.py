@@ -172,13 +172,13 @@ def bottom_layer(s):
 CLIPS = [0]
 
 
-def panel(f, s, cx, cy, size, hot=(), track=(), dark=False, labels=True, grey=(), zoom=1):
+def panel(f, s, cx, cy, size, hot=(), track=(), dark=False, labels=True, grey=(), zoom=1, scale=1):
     """Draw s centred in a box of size x size around (cx, cy), with "front" and
     "right" under the faces that point that way (lower left, lower right).
     zoom > 1 (cube shape only): close up on the small cubes at the near corner,
     cut to the box."""
     x0, x1, y0, y1 = extent(s)
-    sc = size / 9.0 * zoom
+    sc = size / 9.0 * zoom * scale   # scale: bigger, whole puzzle still in view
     if zoom != 1:
         CLIPS[0] += 1
         cid = f'clip{CLIPS[0]}'
@@ -310,7 +310,7 @@ def fig_steps():
         f.text(size / 2 + 20, 24, 'Goal', size=18, bold=True)
         z = 1 if step == 2 else ZOOM
         panel(f, goal[1], size / 2 + 20, 40 + size / 2, size, track=d['track'](goal[1]), grey=grey(goal[1]), zoom=z)
-        if step in (2, 5):  # Steps 3 and 4: their A-B-C pictures show the goal
+        if step == 5:       # Steps 2-4: their A-B-C pictures show the goal
             f.save(f'step{step}-goal.svg')
         w = 2 * size + 90
         rh = size + 120
@@ -329,8 +329,7 @@ def fig_steps():
             panel(f, a, size * 1.5 + 80, y + 40 + size / 2, size, track=tr_a, grey=grey(a), zoom=z)
             for n, line in enumerate(MOVE_WORDS[m]):
                 f.text(w / 2, y + size + 76 + n * 20, line, size=16, bold=True)
-        if step == 2:
-            f.save('step2-cases.svg')
+        pass   # Steps 2-5 case pictures: fig_step2_cases ... fig_step5_cases
 
 
 def top_view(f, s, cx, cy, size):
@@ -694,6 +693,31 @@ def fig_step3_cases():
     f.save('step3-cases.svg')
 
 
+def fig_step2_cases():
+    """Step 2 as pictures to match: where the logo M is. A: on the front,
+    Algorithm 1. B: on the right, y' x', Algorithm 1, x y. C: on top, done.
+    The small cubes are grey (they don't matter here)."""
+    ex = {r[0]: r for r in M.step_examples()[2]}
+    rows = [(ex['Logo on the front'], "on the front", "Algorithm 1"),
+            (ex['Logo on the right'], "on the right", "y' x', Algorithm 1, x y"),
+            (ex['Logo on top'], "on top", "done: go to Step 3")]
+    face = {"on the front": 'F', "on the right": 'R', "on top": 'U'}
+    for (name, b, m), where, mv in rows:
+        assert M.logo_face(b) == face[where] and M.STEP2[face[where]] == m, name
+    size, cw = 230, 290
+    f = Fig(cw * 3 + 20, size + 160,
+            "Step 2: where is the logo M? A: on the front, do Algorithm 1. B: on the right, do y' x', Algorithm 1, "
+            "x y. C: on top, next to J, nothing to do, go to Step 3. The small cubes are grey")
+    for i, ((name, b, m), where, mv) in enumerate(rows):
+        x0 = 10 + i * cw
+        grey = {at(b, p) for p in SMALL}
+        f.text(x0 + cw / 2, 30, "ABC"[i], size=28, bold=True)
+        panel(f, b, x0 + cw / 2, 60 + size / 2, size, track=(('big', True, False, True),), grey=grey, scale=1.2)
+        f.text(x0 + cw / 2, size + 116, "logo " + where, size=16)
+        f.text(x0 + cw / 2, size + 140, mv, size=17, bold=True)
+    f.save('step2-cases.svg')
+
+
 def fig_icon():
     f = Fig(64, 64, "Meffert's Pocket Cube")
     s = M.solved()
@@ -714,5 +738,6 @@ if __name__ == '__main__':
     fig_step5_cases()
     fig_step4_cases()
     fig_step3_cases()
+    fig_step2_cases()
     fig_steps()
     fig_icon()

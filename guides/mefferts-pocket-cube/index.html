@@ -193,20 +193,11 @@
 
   <h2 id="step2">Step 2: the logo</h2>
   <p><strong>Goal: Meffert's logo (M) on top, next to Justin's signature (J).</strong> The small cubes don't matter yet (grey).</p>
+  <p><strong>Find your picture.</strong> Hold the puzzle with the small cubes at the top front right and J on top. Where is the logo M?</p>
   <figure>
-    <img src="img/step2-goal.svg" style="max-width:260px;margin:0 auto" alt="Step 2 goal: the logo M on top at the back, next to J. The small cubes are grey: they don't matter yet">
-    <figcaption>The goal. Grey: pieces that don't matter in this step.</figcaption>
+    <img src="img/step2-cases.svg" style="max-width:640px;margin:0 auto" alt="Step 2: where is the logo M? A: on the front, do Algorithm 1. B: on the right, do y' x', Algorithm 1, x y. C: on top, next to J, nothing to do, go to Step 3. The small cubes are grey">
+    <figcaption>A, B or C: where is M? Do the moves under that picture. What <code>x</code> and <code>y</code> do: <a href="#xy">picture</a>.</figcaption>
   </figure>
-  <p>Hold the puzzle as above: small cubes at the top front right, J on top. Find where the logo is, then do the moves for that case.</p>
-  <figure>
-    <img src="img/step2-cases.svg" style="max-width:520px;margin:0 auto" alt="Step 2 cases. Logo on the front: Algorithm 1 brings it on top. Logo on the right: y' x', then Algorithm 1, then x y brings it on top">
-    <figcaption>Each case: before, the moves, after. Orange: the logo block. Logo already on top: nothing to do.</figcaption>
-  </figure>
-  <ul>
-    <li><strong>Logo on the front:</strong> Algorithm 1.</li>
-    <li><strong>Logo on the right:</strong> <code>y' x'</code>, then Algorithm 1, then <code>x y</code>.</li>
-    <li><strong>Logo on top:</strong> nothing to do.</li>
-  </ul>
   <pre><code>Algorithm 1:
 R U' R' U' R U R' U' R' U
 y  R' F R2 F' R2  U' R U R'  z</code></pre>
