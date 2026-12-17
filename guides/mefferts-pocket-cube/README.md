@@ -35,12 +35,12 @@ Findings: 41,760 positions with identical purple blocks, 1,160 shapes, 36 colour
 ## Checks (`python3 model.py`)
 
 - Algorithms 1, 2, 3 do what the page says: Algorithm 1 swaps the big blocks diagonal to the pocket on the front and top; twice, it turns only the small corner clockwise; Algorithm 2 turns the corner and cycles the three small edges; Algorithm 3 flips the two front small edges.
-- Step 1: every shape with a flat layer of four big blocks is one of the drawn cases after a top turn (31 for Cases 1, 2, 4, 5; 8 for Case 3, which leads to Case 1) or the cube with only the top turned (3). The table reaches the cube in at most two cases. A flat layer is at most 6 turns from any shape.
+- Step 1: every shape with a flat layer of four big blocks is one of the drawn cases after a top turn (31 for Cases 1, 2, 4, 5; 8 for Case 3, which leads to Case 1) or the cube with only the top turned (3). The table reaches the cube in at most two cases. A flat layer is at most 6 turns from any shape. Step 1a tips: 236 of the 388 shapes have only one cut that can turn.
 - Steps 2-5, followed as the page words them (logo face rule, corner-with-edges goal, corner-with-centres goal, flipped-pair rule), solve all 108 cube-shape positions.
 
 ## Open items
 
-- Step 1's first part (building the flat layer) is "intuitive" as in the solution guide. A simple rule (always make the outline more compact, or always add a block to the layer) does not work from every shape. If Boaz gets stuck there, a better guide is needed.
+- Step 1's first part (building the flat layer) is "intuitive" as in the solution guide. The page gives three tips, not a method. Boaz asked for stages with a few pictures each (2026-12-17); none were found. With the model: 345 of the 388 shapes (up to holding) have no flat layer, 1 to 6 turns away. 236 of the 388 shapes have only one cut that can turn (checked). Three blocks in an L can still be 5 or 6 turns from a flat layer. Greedy rules on what you can see (blocks side by side, Ls, number of cuts that turn, blocks on the cube's grid) work from at most 270 of the 345 shapes; "try all four stops, then switch cut, never back" with the best tie-break reaches a flat layer from 91 of 96 groups of shapes, in up to 20 changes of cut.
 - The case pictures are drawn from the model; they may look different from the solution guide's top views.
 - Boaz solved his puzzle with the page on 2026-12-17 (photo in Step 5). He needed help with Step 1 recognition and with Steps 2-5, which led to the picture-to-match layout.
 

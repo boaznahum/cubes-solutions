@@ -670,9 +670,26 @@ def check_examples():
     return n + len(ex[2])
 
 
+def free_cuts(s):
+    """How many cuts can turn (each turns the part away from the core)."""
+    return sum(s.free(a, cut) for a in range(3) for cut in (-0.5, 0.5))
+
+
+def check_layer_tips():
+    """Step 1a tips: in most shapes only one cut can turn."""
+    can = {}
+    for k, s in all_shapes().items():
+        can.setdefault(canon(k), s)
+    one = sum(1 for s in can.values() if free_cuts(s) == 1)
+    assert len(can) == 388 and one == 236 and 2 * one > len(can), (len(can), one)
+    assert free_cuts(solved()) == 3
+    return one, len(can)
+
+
 CHECKS = [
     ('Algorithms 1, 2, 3 do what the page says', check_algorithms),
     ('Step 1 table: every flat-layer shape reaches the cube in <= 2 entries', check_table),
+    ('Step 1a tips: most shapes have only one cut that can turn', check_layer_tips),
     ('Step 1 sub-cases: each picture is solved by its moves; together all 42 shapes', check_sub_cases),
     ('Steps 2-5: every drawn example is its case', check_examples),
     ('Steps 2-5 solve all 108 cube-shape positions, one choice each', check_method),
