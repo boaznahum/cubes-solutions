@@ -20,6 +20,8 @@ Four steps from the [GAN Skewb tutorial](https://www.gancube.com/pages/gancube-t
 
 **Cross-reference with the Polaris Cube page** (Boaz, 2026-12-17): Step 3 links to the Polaris stars step, and the Polaris page links back. `model.py` loads `../polaris-cube/model.py` and checks that the four moves move the centres as the Polaris moves move the stars, that the star algorithm is the same sequence (`URF' ULF URF ULF' ULB' URB ULB URB'`), and that the Polaris rule for the stars (`cyc`) matches the Skewb centres in all 24 holds on all 360 centre arrangements. So the Polaris star rule also solves the Skewb centres (a note in Step 3 says so).
 
+**Polaris corners (2026-12-17):** the Polaris page's Step 1 (the corners) links to Step 1 here, and Step 1 here has a note back. Checked in `../polaris-cube/model.py` (`check_corners_from_skewb`): the turns agree, and this Step 1 with the white star at the bottom puts all 8 Polaris corners in place on 2000 scrambles with turns and twists. Step 2 here is not for the Polaris: with its corner twists, 1 or 3 yellow on top can happen.
+
 ## Files
 
 | File | What it is |
