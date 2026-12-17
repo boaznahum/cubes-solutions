@@ -123,10 +123,36 @@ FIX = "U R L U2 R' L' U R L U2 R' L'"     # (U R L U2 R' L') x2
 WIKI = "L R U2 L' R' U L R U2 L' R' U"   # (L R U2 L' R' U)2, as the Speedsolving wiki writes it
 HOEY = "U L R U2 L' R' U L R U2 L' R'"   # (U LR UU L'R')^2, Dan Hoey on Cube-Lovers
 
+# Solving with the tips right (page section 3).
+# Side tips: park the right edge, turn the right tip, bring the edge back.
+# Key: where the right tip's sticker with the upper-front face's colour is.
+SIDE = [("upper back", "R2 D R' D' R2"),     # tip turned 90 deg clockwise (seen from the right)
+        ("lower front", "R2 D R D' R2"),     # 90 deg anticlockwise
+        ("lower back", "R2 D R2 D' R2")]     # 180 deg
+CORNER_IN = "D' R' D R"     # the triangle from the lower face right under its place goes up
+CORNER_OUT = "R' D' R D"    # a wrong triangle in the top layer goes down to that lower face
+# The beginner 3x3 page's sequences for layers 2 and 3 (its steps 3, 4 and 5):
+BEGINNER = ["U R U' R' U' F' U F", "U' L' U L U F U' F'", "F R U R' U' F'",
+            "F U R U' R' F'", "R U R' U R U2 R' U", "U R U' L' U R' U' L",
+            "L' U R U' L U R' U'"]
+
 CHECKS = [
     ("Fix the top tip: (U R L U2 R' L') x2 turns only the top tip, by 180 deg", FIX),
     ("Sources' forms (L R U2 L' R' U)2 and (U LR UU L'R')^2 do the same", WIKI),
-]
+] + [(f"Side tip, its upper-front colour on the {w}: {q}", q) for w, q in SIDE] + [
+    ("Top-layer triangle up from below: " + CORNER_IN, CORNER_IN),
+    ("Wrong top-layer triangle down: " + CORNER_OUT, CORNER_OUT),
+] + [("Beginner 3x3 layer 2/3 sequence keeps the side tips: " + q, q) for q in BEGINNER]
+
+
+def inverse(seq):
+    return " ".join(m[0] if m.endswith("'") else m if m.endswith("2") else m + "'"
+                    for m in reversed(seq.split()))
+
+
+TOP_EDGES = [(1, 1, 0), (-1, 1, 0), (0, 1, 1), (0, 1, -1)]
+TOP_FACES = [(1, 1, 1), (-1, 1, 1), (1, 1, -1), (-1, 1, -1)]
+SIDE_TIPS = ["R", "L", "F", "B"]
 
 
 def check_directions():
@@ -161,6 +187,37 @@ def check_fix():
     print("ok  same result whichever side tip faces you")
 
 
+def check_solve():
+    face = {"upper back": (1, 1, -1), "lower front": (1, -1, 1), "lower back": (1, -1, -1)}
+    for where, seq in SIDE:
+        before = run(inverse(seq))       # cross and top tip right, right tip turned
+        assert all(before[p] == SOLVED[p] for p in TOP_EDGES + [(0, 1, 0)])
+        assert [t for t in TIPS if tip_turn(before, t)] == ["R"]
+        home, o = before[(1, 0, 0)]
+        assert app(o, (1, 1, 1)) == face[where]   # the upper-front sticker sits there
+        after = run(seq, before)
+        assert all(tip_turn(after, t) == 0 for t in TIPS)
+        assert all(after[p] == SOLVED[p] for p in TOP_EDGES + [(0, 1, 0)])
+        print(f"ok  side tip, upper-front colour on the {where}: {seq} turns it right; "
+              "top tip, cross and other tips stay")
+    st = run(inverse(CORNER_IN))
+    assert st[(1, -1, 1)][0] == (1, 1, 1)
+    st = run(CORNER_IN, st)
+    assert st[(1, 1, 1)][0] == (1, 1, 1)
+    for seq, check in ((CORNER_IN, lambda st: st[(1, 1, 1)][0] == (1, -1, 1)),
+                       (CORNER_OUT, lambda st: st[(1, -1, 1)][0] == (1, 1, 1))):
+        st = run(seq)
+        assert check(st)
+        assert all(st[p] == SOLVED[p] for p in TOP_EDGES + TOP_FACES[1:] + [(0, 1, 0)])
+        assert all(tip_turn(st, t) == 0 for t in TIPS)
+    print(f"ok  {CORNER_IN} brings the triangle up from the face below; {CORNER_OUT} takes it "
+          "down there; the rest of the top layer and all tips stay")
+    for seq in BEGINNER:
+        st = run(seq)
+        assert all(tip_turn(st, t) == 0 for t in SIDE_TIPS + ["D"]), seq
+    print("ok  the beginner page's layer 2 and 3 sequences never turn a side tip or the bottom tip")
+
+
 def check_rule():
     # The page's rule: with every piece in place, the tips' turns add up to an
     # even number of quarter turns. So one tip at 180 deg can happen; one at 90 deg can't.
@@ -181,5 +238,6 @@ def check_rule():
 if __name__ == "__main__":
     check_directions()
     check_fix()
+    check_solve()
     check_rule()
     print("all checks passed")

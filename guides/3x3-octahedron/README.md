@@ -8,9 +8,9 @@ A 3x3 cube mechanism inside an octahedron, also called Trajber's Octahedron.
 
 | File | What it is |
 | --- | --- |
-| `index.html` | The page: the pieces, how to hold it, notation, the 180° tip fix, why it works |
+| `index.html` | The page: the pieces, how to hold it, notation, solving with the tips right, the 180° tip fix, why it works |
 | `model.py` | The puzzle model; checks every sequence on the page |
-| `figures.py` | Draws `img/hold.svg`, `img/turns.svg`, `img/fix.svg` and `img/icon.svg`. The three turns come twice: `img/turns.svg` 2 wide for phones and `img/turns-wide.svg` 3 wide for screens 700px and up, and in print; the page's `<picture>` picks the wide one |
+| `figures.py` | Draws every SVG in `img/` from `model.py` states (sticker colours come from the model): `hold`, `turns`, `fix`, `colours` (solved, from above and below), `sides` (the three side-tip cases), `corner` (a top triangle going up) and `icon`. The three turns come twice: `img/turns.svg` 2 wide for phones and `img/turns-wide.svg` 3 wide for screens 700px and up, and in print; the page's `<picture>` picks the wide one |
 
 ## Pieces
 
@@ -40,6 +40,13 @@ Upper half, clockwise seen from above: orange, yellow, pink, blue. Lower half, c
 | Name | Moves | Effect |
 | --- | --- | --- |
 | Tip fix | `(U R L U2 R' L') ×2` | turns only the top tip, 180°. Same result whichever side tip faces you |
+| Side tip, upper-front colour on the upper back | `R2 D R' D' R2` | turns the right tip 90° anticlockwise; top tip, cross and other tips stay |
+| … on the lower front | `R2 D R D' R2` | turns the right tip 90° clockwise |
+| … on the lower back | `R2 D R2 D' R2` | turns the right tip 180° |
+| Triangle up | `D' R' D R` | the triangle on the lower face under the upper front right face goes up into it; rest of the top layer and all tips stay |
+| Triangle down | `R' D' R D` | the reverse: takes a wrong top triangle down |
+
+The model also checks that the beginner 3x3 page's layer 2 and 3 sequences (its steps 3 to 5) never turn a side tip or the bottom tip, which the page's Step 4 relies on.
 
 `model.py` also checks the turn directions used on the page, and that tip quarter turns and face-triangle swap parity always match (300 random scrambles). That's the reason a single tip at 90° can't happen.
 
@@ -51,7 +58,7 @@ Upper half, clockwise seen from above: orange, yellow, pink, blue. Lower half, c
 ## Open items
 
 
-- A full solving method.
+- Try the solving steps on the real puzzle.
 - Check the assumptions on the real puzzle.
 
 ## Picture versions

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>3x3 Octahedron</title>
-<meta name="description" content="The 3x3 Octahedron: its pieces, and how to fix one tip turned 180 degrees. Every sequence is checked on a computer model.">
+<meta name="description" content="The 3x3 Octahedron: its pieces, how to solve it with every tip turned the right way, and how to fix one tip turned 180 degrees. Every sequence is checked on a computer model.">
 <link rel="canonical" href="https://boaznahum.github.io/cubes-solutions/guides/3x3-octahedron/">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/style.css">
@@ -13,14 +13,15 @@
 <main>
   <div class="crumb"><a href="../">← All puzzles</a><button type="button" class="print-btn" onclick="window.print()">Print</button></div>
   <h1>3x3 Octahedron</h1>
-  <p class="credit"><strong>Sources.</strong> The puzzle and its pieces: <a href="https://twistypuzzles.com/museum/museum_showitem.php?pkey=401">TwistyPuzzles museum</a> and <a href="https://www.jaapsch.net/puzzles/octahed.htm">Jaap's Puzzle Page</a>. The tip fix: <a href="https://www.speedsolving.com/wiki/index.php/Supercube">Speedsolving wiki: Supercube</a> and <a href="https://www.math.rwth-aachen.de/~Martin.Schoenert/Cube-Lovers/Dan_Hoey__Re__Supergroup.html">Dan Hoey on Cube-Lovers (1981)</a>. More in <a href="#sources">Sources</a>.</p>
-  <p class="lead">A 3x3 cube inside an octahedron. You solve it like a 3x3, but you can see which way the centres are turned. This page explains the pieces and fixes one tip turned 180°. Every sequence here was checked on a computer model of the puzzle.</p>
+  <p class="credit"><strong>Sources.</strong> The puzzle and its pieces: <a href="https://twistypuzzles.com/museum/museum_showitem.php?pkey=401">TwistyPuzzles museum</a> and <a href="https://www.jaapsch.net/puzzles/octahed.htm">Jaap's Puzzle Page</a>. The tip fix: <a href="https://www.speedsolving.com/wiki/index.php/Supercube">Speedsolving wiki: Supercube</a> and <a href="https://www.math.rwth-aachen.de/~Martin.Schoenert/Cube-Lovers/Dan_Hoey__Re__Supergroup.html">Dan Hoey on Cube-Lovers (1981)</a>. The solve: Boaz's <a href="../beginner-3x3/">beginner 3x3 method</a> and the side-tip trick from <a href="../centre-orientation/">Centre Orientation</a>. More in <a href="#sources">Sources</a>.</p>
+  <p class="lead">A 3x3 cube inside an octahedron. You solve it like a 3x3, but you can see which way the centres are turned. This page explains the pieces, how to solve it so every tip ends the right way, and how to fix one tip turned 180°. Every sequence here was checked on a computer model of the puzzle.</p>
 
   <nav class="toc-box" id="contents" aria-labelledby="contents-title">
   <h2 id="contents-title">Contents</h2>
   <ol class="toc">
     <li><a href="#pieces">The pieces</a></li>
     <li><a href="#notation">How to hold it, and the notation</a></li>
+    <li><a href="#solve">Solve it with the tips right</a></li>
     <li><a href="#fix">Fix a tip turned 180°</a></li>
     <li><a href="#why">Why it works</a></li>
     <li><a href="#sources">Sources</a></li>
@@ -49,7 +50,7 @@
   <h2 id="notation">2. How to hold it, and the notation</h2>
   <p>Point the tip you want to fix <strong>up</strong>. Any other tip can point at you; the result is the same. The tips on your right and left are <strong>right</strong> and <strong>left</strong>.</p>
   <figure>
-    <img src="img/hold.svg?v=5" alt="The puzzle drawn as it looks: black plastic with seven stickers on each face. The top tip marked as the tip to fix, and the left, right, front and down tips labelled. The top tip's stickers are blue on the yellow face and pink on the orange face">
+    <img src="img/hold.svg?v=6" alt="The puzzle drawn as it looks: black plastic with seven stickers on each face. The top tip marked as the tip to fix, and the left, right, front and down tips labelled. The top tip's stickers are blue on the yellow face and pink on the orange face">
     <figcaption>The tip to fix points up. Here its stickers are blue on the yellow face and pink on the orange face.</figcaption>
   </figure>
   <p>A turn grabs the part around one tip and turns it 90°, until the puzzle is an octahedron again.</p>
@@ -58,29 +59,89 @@
     <tr><td><code>U</code></td><td>Turn the part around the top tip 90° clockwise, looking down from above. The side nearest you moves left.</td></tr>
     <tr><td><code>R</code></td><td>Turn the part around the right tip 90° clockwise, looking at the right tip. The side nearest you moves up.</td></tr>
     <tr><td><code>L</code></td><td>Turn the part around the left tip 90° clockwise, looking at the left tip. The side nearest you moves down.</td></tr>
+    <tr><td><code>D</code> <code>F</code> <code>B</code></td><td>The same for the bottom tip, the tip towards you and the tip away from you: 90° clockwise, looking at that tip.</td></tr>
     <tr><td><code>'</code></td><td>The other way, e.g. <code>R'</code></td></tr>
     <tr><td><code>2</code></td><td>180° (two turns), e.g. <code>U2</code></td></tr>
   </table>
   <figure>
-    <picture><source media="(min-width: 700px), print" srcset="img/turns-wide.svg?v=5"><img src="img/turns.svg?v=5" alt="Three octahedra. First: the stickers around the top tip outlined, with an arrow to the left. Second: the part around the right tip, arrow up. Third: the part around the left tip, arrow down"></picture>
+    <picture><source media="(min-width: 700px), print" srcset="img/turns-wide.svg?v=6"><img src="img/turns.svg?v=6" alt="Three octahedra. First: the stickers around the top tip outlined, with an arrow to the left. Second: the part around the right tip, arrow up. Third: the part around the left tip, arrow down"></picture>
     <figcaption>The stickers with a white outline turn. Each arrow shows the side nearest you.</figcaption>
   </figure>
+  <p>Each tip is a 3x3 centre, so these are the 3x3 letters. Sequences from the <a href="../beginner-3x3/">beginner 3x3 page</a> work here as written. That page also uses <code>E</code>: the middle layer between the top and bottom tips, turned like <code>D</code>.</p>
 
   <p class="back"><a href="#contents">↑ Contents</a></p>
-  <h2 id="fix">3. Fix a tip turned 180°</h2>
+  <h2 id="solve">3. Solve it with the tips right</h2>
+  <p>You solve it like a 3x3. The extra work is the tips. The easy way: solve it as a 3x3, then turn each wrong tip (<a href="../centre-orientation/#cases">Centre Orientation: Other cases</a>). The way below keeps the tips right as you go. Then at the end only the last tip can be off, and only by 180°.</p>
+  <p><strong>Where a piece goes:</strong> when solved, each face has one colour. A strip or a triangle belongs where it has its face's colour. A tip is right when each of its four small stickers has the colour of the face it is on.</p>
+  <figure>
+    <img src="img/colours.svg?v=1" alt="The solved puzzle from above: yellow, orange, blue and pink faces. From below: green under yellow, purple under orange, white under blue, red under pink">
+    <figcaption>The solved puzzle. Each lower face sits under one upper face: purple under orange, green under yellow, red under pink, white under blue.</figcaption>
+  </figure>
+
+  <h3>Step 1: the top cross</h3>
+  <p><strong>Goal:</strong> the top tip and the four edges around it right. Each strip next to the top tip has the colour of the top tip's small sticker on the same face.</p>
+  <p>Pick any tip and hold it up. Its four stickers say which colour each upper face gets. Build the cross with the moves of <a href="../beginner-3x3/#cross">Step 1 on the beginner page</a>. One change: an edge's place is where both its strips match the top tip's stickers. On a 3x3 you match the side centres; here they may be turned, so use the top tip.</p>
+
+  <h3>Step 2: the side tips</h3>
+  <p><strong>Goal:</strong> the four side tips right as well, and the cross still done.</p>
+  <p>Do this before the top corners: these moves mix up the corners of the top layer and the lower half.</p>
+  <ol>
+    <li>Keep the top tip up. Turn the whole puzzle so the tip to fix is on the right.</li>
+    <li>Look at the right tip. Find its small sticker with the colour of the <strong>upper front</strong> face (the colour of the cross strip on that face).</li>
+    <li>Where is that sticker?
+      <table>
+        <tr><th>On the face</th><th>Do</th></tr>
+        <tr><td>upper back</td><td><code>R2 D R' D' R2</code></td></tr>
+        <tr><td>lower front</td><td><code>R2 D R D' R2</code></td></tr>
+        <tr><td>lower back</td><td><code>R2 D R2 D' R2</code></td></tr>
+        <tr><td>upper front</td><td>nothing: it's right</td></tr>
+      </table>
+    </li>
+    <li>Do the same for the other three side tips.</li>
+  </ol>
+  <figure>
+    <img src="img/sides.svg?v=1" alt="Three cases, each before and after, seen from the right. The right tip is in the middle with four small stickers, outlined. Before, its orange sticker is at the upper right, the lower left or the lower right. After, orange is at the upper left, blue at the upper right, purple at the lower left and white at the lower right">
+    <figcaption>Seen from the right: the upper front face is on the left, the upper back face on the right. The right tip is outlined. Its orange sticker belongs on the upper front face. Only the cross and the tips are in colour.</figcaption>
+  </figure>
+  <p>How it works: <code>R2</code> parks the cross edge on the right at the bottom. <code>D</code> moves it out of the way. Then <code>R</code> turns the right tip, with no cross edge in its way. <code>D' R2</code> brings the edge back. It's the trick from <a href="../centre-orientation/#sides">Centre Orientation, Step 2</a>.</p>
+
+  <h3>Step 3: the top corners</h3>
+  <p><strong>Goal:</strong> the whole top layer done. Each upper face's middle triangle has that face's colour.</p>
+  <p>A triangle shows one colour, so a corner's twist can't be seen and doesn't matter. That makes this step simpler than on a 3x3: one sequence for every case. Turn the whole puzzle so the triangle's place is the upper front face on the right.</p>
+  <ul>
+    <li><strong>On the lower face right under its place:</strong> <code>D' R' D R</code>.</li>
+    <li><strong>Somewhere else in the lower half:</strong> turn <code>D</code> until it is under its place. Then <code>D' R' D R</code>.</li>
+    <li><strong>In the top layer, on the wrong face:</strong> turn the whole puzzle so that face is the upper front right. <code>R' D' R D</code> takes it down. Then place it as above.</li>
+  </ul>
+  <figure>
+    <img src="img/corner.svg?v=1" alt="Before: the orange triangle is on the purple lower face, right under the orange face. After D' R' D R it is in the middle of the orange face">
+    <figcaption>The orange triangle, outlined, goes up into its face. The cross, the other top triangles and the tips stay.</figcaption>
+  </figure>
+
+  <h3>Step 4: the middle and last layers</h3>
+  <p><strong>Goal:</strong> everything solved, except maybe the last tip.</p>
+  <p>Turn the puzzle over: the top tip goes down and the last tip comes up. Then do <a href="../beginner-3x3/#middle">Steps 3, 4 and 5 of the beginner page</a>. Where it says "yellow", read the colours of the four faces around the last tip. Where it says a centre's colour, read the face's colour (picture above). Skip its Step 6: corner twists can't be seen here.</p>
+  <p>None of those sequences turns a side tip or the bottom tip, so they stay right (checked on the model). The last tip turns with every <code>U</code>, and that's fine.</p>
+
+  <h3>Step 5: the last tip</h3>
+  <p><strong>Goal:</strong> the whole puzzle solved.</p>
+  <p>If the last tip's stickers each sit on the opposite face, it is 180° off. Do the fix in the <a href="#fix">next section</a>. It can't be 90° off: <a href="#why">section 5</a> says why.</p>
+
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+  <h2 id="fix">4. Fix a tip turned 180°</h2>
   <p><strong>Goal:</strong> the top tip's four small stickers match the faces around them, and the whole puzzle is solved.</p>
   <p>Use this when everything is solved except one tip, whose stickers are each on the opposite face. Hold it as above and do:</p>
   <pre>(U R L U2 R' L') ×2</pre>
   <p>That is 12 turns: <code>U R L U2 R' L'</code>, then the same 6 again. Only the top tip changes. It turns 180°.</p>
   <figure>
-    <img src="img/fix.svg?v=5" alt="Before: the top tip's stickers are blue on the yellow face and pink on the orange face. After: they are yellow and orange">
+    <img src="img/fix.svg?v=6" alt="Before: the top tip's stickers are blue on the yellow face and pink on the orange face. After: they are yellow and orange">
     <figcaption>Before and after the fix. The white outline marks the tip, the only piece that changes.</figcaption>
   </figure>
   <p>To keep the other tips right while you solve, see <a href="../centre-orientation/">Centre Orientation</a>. It works on this puzzle: the tips are the centres.</p>
   <p class="note">A tip turned only 90° with everything else solved can't happen. If you see one, something else is also out of place. The next section explains why.</p>
 
   <p class="back"><a href="#contents">↑ Contents</a></p>
-  <h2 id="why">4. Why it works</h2>
+  <h2 id="why">5. Why it works</h2>
   <p><strong>The 6 moves once:</strong> 12 pieces swap in pairs (6 face triangles and 6 edges), and the top tip turns 270°. Nothing else turns.</p>
   <p><strong>The 6 moves again:</strong> every pair swaps back, so all pieces go home. The tip turns another 270°. 270° + 270° = 540°, which is the same as 180°.</p>
   <p>You can also count turns. <code>U</code> turns 1 + 2 + 1 + 2 = 6 quarter turns, so the top tip ends 180° turned. <code>R</code> and <code>L</code> each turn +1 −1 +1 −1 = 0, so their tips end where they started.</p>
@@ -92,13 +153,14 @@
   <ul>
     <li>The puzzle and its pieces: <a href="https://twistypuzzles.com/museum/museum_showitem.php?pkey=401">Trajber's Octahedron at the TwistyPuzzles museum</a> and <a href="https://www.jaapsch.net/puzzles/octahed.htm">Jaap's Puzzle Page: Octahedron</a>.</li>
     <li>The tip fix is the standard way to turn a 3x3 centre 180° on a "supercube" (a 3x3 whose centres show their turn). See the <a href="https://www.speedsolving.com/wiki/index.php/Supercube">Speedsolving wiki: Supercube</a>, which writes it <code>(L R U2 L' R' U)2</code>. It is the same sequence started at a different point. The idea is old: <a href="https://www.math.rwth-aachen.de/~Martin.Schoenert/Cube-Lovers/Dan_Hoey__Re__Supergroup.html">Dan Hoey on Cube-Lovers (1981)</a> gives <code>(U LR UU L'R')^2</code> and credits Singmaster's book.</li>
-    <li>The version on this page was checked on a computer model of the puzzle.</li>
+    <li>The solve: the layers follow Boaz's <a href="../beginner-3x3/">beginner 3x3 method</a>. The side-tip trick (park the edge, turn the tip, bring the edge back) is from <a href="../centre-orientation/">Centre Orientation</a>, Step 2.</li>
+    <li>Every sequence on this page was checked on a computer model of the puzzle.</li>
   </ul>
 
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <h2 id="open">Open items</h2>
   <ul>
-    <li>This page doesn't yet have a full solve. It covers the pieces and the tip fix.</li>
+    <li>The solving steps were checked on the model. Try them on the real puzzle and note anything unclear.</li>
   </ul>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 </main>
