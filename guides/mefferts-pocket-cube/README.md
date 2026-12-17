@@ -15,7 +15,7 @@ Justin Eplett's design, made by Meffert's. It looks like a 2x2 whose top-front-r
 
 ## Source of the method
 
-The Pocket Cube solution guide on Google Drive (file `pocket_guide.pdf`, https://drive.google.com/file/d/1vqq5RdvINSGIYV-MiNM83gZ6UtkP1eA-/view), an untitled Google Doc with no author named. It gives the five steps, the Step 1 table (Cases 1-5, left and right hand) and Algorithms 1-3. Its colours (yellow top, green front, blue right, logo and signature on top) are the ones used here. Ladislav Dubravsky's blog post (https://ladislavdubravsky.wordpress.com/2015/03/21/justin-pocket-cube-colored/) describes the puzzle as a bandaged 3x3. **Open:** who wrote the solution guide? Ask Boaz if he finds out, and credit them.
+The Pocket Cube solution guide on Google Drive (file `pocket_guide.pdf`, https://drive.google.com/file/d/1vqq5RdvINSGIYV-MiNM83gZ6UtkP1eA-/view), an untitled Google Doc with no author named. It gives the five steps, the Step 1 table (Cases 1-5, left and right hand) and Algorithms 1-3. Its colours (yellow top, green front, blue right, logo and signature on top) are the ones used here. Ladislav Dubravsky's blog post (https://ladislavdubravsky.wordpress.com/2015/03/21/justin-pocket-cube-colored/) describes the puzzle as a bandaged 3x3. Its author is unknown: Boaz doesn't know either (2026-12-17). The page credits the guide by name and says the author is not named; add the author if one turns up.
 
 ## The model
 
