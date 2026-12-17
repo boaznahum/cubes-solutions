@@ -556,10 +556,65 @@ def _blocked(s, seq):
         return True
 
 
+def step_examples():
+    """The example positions drawn for Steps 2-5: one scramble followed to the end,
+    so the pictures tell one story. Built backwards from solved with the inverse
+    algorithms; check_examples checks each is the case it is drawn as.
+    Returns {step: [(case name, before, moves)]}; after = before + moves."""
+    inv = inverse
+    s5 = applied(solved(), ALG3)                         # Step 5: front pair flipped
+    s4 = applied(s5, inv(ALG2))                          # Step 4 needs Algorithm 2 once
+    s3 = applied(s4, inv(ALG1 + ' ' + ALG1))             # Step 3 needs Algorithm 1 twice, once
+    ex = {}
+    ex[2] = [('Logo on the front', applied(s3, inv(STEP2['F'])), STEP2['F']),
+             ('Logo on the right', applied(s3, inv(STEP2['R'])), STEP2['R']),
+             ('Logo on top', s3, '')]
+    a2 = ALG1 + ' ' + ALG1
+    ex[3] = [('Corner turned one way', s3, a2),
+             ('Corner turned the other way', applied(s3, inv(a2)), a2 + ' ' + a2),
+             ('Corner matches', s4, '')]
+    ex[4] = [('Corner one turn off', s4, ALG2),
+             ('Corner two turns off', applied(s4, inv(ALG2)), ALG2 + ' ' + ALG2),
+             ('Corner matches the centres', s5, '')]
+    ex[5] = [('Flipped edges on the front', s5, STEP5[('FR', 'UF')]),
+             ('Flipped edges on top', applied(solved(), inv(STEP5[('UF', 'UR')])), STEP5[('UF', 'UR')]),
+             ('Flipped edges on the right', applied(solved(), inv(STEP5[('FR', 'UR')])), STEP5[('FR', 'UR')]),
+             ('No flipped edges', solved(), '')]
+    return ex
+
+
+def check_examples():
+    """Each drawn example is the case it is named, and its moves reach that step's goal."""
+    ex = step_examples()
+    for name, b, m in ex[2]:
+        assert cube_shape(b) and STEP2[logo_face(b)] == m and logo_home(applied(b, m)), name
+    n = 0
+    for name, b, m in ex[3]:
+        k, t = 0, b
+        while not corner_matches_edges(t):
+            t, k = applied(t, ALG1 + ' ' + ALG1), k + 1
+        assert logo_home(b) and m == ' '.join([ALG1 + ' ' + ALG1] * k), name
+        assert not corner_matches_centres(applied(b, m)), name      # the goal is not the solved look
+        n += 1
+    for name, b, m in ex[4]:
+        k, t = 0, b
+        while not corner_matches_centres(t):
+            t, k = applied(t, ALG2), k + 1
+        assert corner_matches_edges(b) and m == ' '.join([ALG2] * k), name
+        assert flipped(applied(b, m)), name                          # edges still to flip in Step 5
+        n += 1
+    for name, b, m in ex[5]:
+        assert corner_matches_centres(b) and STEP5[tuple(flipped(b))] == m, name
+        assert looks_solved(applied(b, m)), name
+        n += 1
+    return n + len(ex[2])
+
+
 CHECKS = [
     ('Algorithms 1, 2, 3 do what the page says', check_algorithms),
     ('Step 1 table: every flat-layer shape reaches the cube in <= 2 entries', check_table),
     ('Step 1 sub-cases: each picture is solved by its moves; together all 42 shapes', check_sub_cases),
+    ('Steps 2-5: every drawn example is its case', check_examples),
     ('Steps 2-5 solve all 108 cube-shape positions, one choice each', check_method),
 ]
 

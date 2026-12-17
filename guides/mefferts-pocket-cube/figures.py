@@ -24,6 +24,7 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 .ink{fill:#ecebe6}.muted{fill:#a6a49b}.hot{stroke:#ecebe6}
 .arrow{stroke:#8fb6f0}.head{fill:#8fb6f0}}
 </style>"""
+GREY = "#bdbab2"   # stickers that don't matter yet in a step (as in the Skewb guide)
 HEX = {"P": "#6a2bb0", "D": "#3b2a55", "Y": "#f2d21b", "G": "#8fd13a", "B": "#2f6fd0"}
 C30, S30 = math.cos(math.radians(30)), 0.5
 DIRS = [(1, 0, 0), (0, 1, 0), (0, 0, 1)]   # faces seen: right, top, front
@@ -86,7 +87,7 @@ def stickers(s):
     return out
 
 
-def draw(f, s, ox, oy, sc, hot=(), track=(), dark=False):
+def draw(f, s, ox, oy, sc, hot=(), track=(), dark=False, grey=()):
     vox = voxels(s)
     st = stickers(s)
     low = bottom_layer(s) if dark else set()
@@ -126,6 +127,8 @@ def draw(f, s, ox, oy, sc, hot=(), track=(), dark=False):
             else:
                 c = st.get((k, d))
                 col = HEX.get(c) if c else None
+                if col and k in grey:
+                    col = GREY
             if col and a1 > a0 and b1 > b0:
                 poly([P(a0 - u0, b0 - w0), P(a1 - u0, b0 - w0), P(a1 - u0, b1 - w0), P(a0 - u0, b1 - w0)],
                      f'fill="{col}" stroke="{col}" stroke-width="{0.03 * sc:.2f}"')
@@ -166,14 +169,27 @@ def bottom_layer(s):
     return {k for k, c in cs.items() if c[1] == low}
 
 
-def panel(f, s, cx, cy, size, hot=(), track=(), dark=False, labels=True):
+CLIPS = [0]
+
+
+def panel(f, s, cx, cy, size, hot=(), track=(), dark=False, labels=True, grey=(), zoom=1):
     """Draw s centred in a box of size x size around (cx, cy), with "front" and
-    "right" under the faces that point that way (lower left, lower right)."""
+    "right" under the faces that point that way (lower left, lower right).
+    zoom > 1 (cube shape only): close up on the small cubes at the near corner,
+    cut to the box."""
     x0, x1, y0, y1 = extent(s)
-    sc = size / 9.0
-    draw(f, s, cx - (x0 + x1) / 2 * sc, cy - (y0 + y1) / 2 * sc, sc, hot, track, dark)
+    sc = size / 9.0 * zoom
+    if zoom != 1:
+        CLIPS[0] += 1
+        cid = f'clip{CLIPS[0]}'
+        f.p.append(f'<clipPath id="{cid}"><rect x="{cx - size / 2:.1f}" y="{cy - size / 2:.1f}" '
+                   f'width="{size:.1f}" height="{size:.1f}" rx="12"/></clipPath><g clip-path="url(#{cid})">')
+    dy = 0.12 * size if zoom != 1 else 0     # close up: show the top (M and J) whole
+    draw(f, s, cx - (x0 + x1) / 2 * sc, cy + dy - (y0 + y1) / 2 * sc, sc, hot, track, dark, grey)
+    if zoom != 1:
+        f.p.append('</g>')
     if labels:
-        yb = cy + (y1 - y0) / 2 * sc + 4
+        yb = cy + (y1 - y0) / 2 * sc + 4 if zoom == 1 else cy + size / 2 + 16
         f.text(cx - 0.27 * size, yb, 'front', size=13, cls='muted')
         f.text(cx + 0.27 * size, yb, 'right', size=13, cls='muted')
 
@@ -241,25 +257,75 @@ def fig_cases():
                      rows, dark=True)
 
 
+def at(s, slot):
+    """The small piece sitting in slot."""
+    return ('small', next(h for h in M.SLOTS if s.pos[h] == slot))
+
+
+def matching_edges(s):
+    """The small edges that show the corner's colours on their faces (Step 3)."""
+    c = M.colours(s)
+    return [at(s, e) for e in M.EDGES.values()
+            if all(c.get((e, d)) == c.get((M.CORNER, d)) for d in M.faces_of(e))]
+
+
+ZOOM = 1.6     # Steps 3-5 are about the small cubes: draw them close up
+SMALL = [M.CORNER] + list(M.EDGES.values()) + M.CENTRES
+# Steps 2-5: what is grey (doesn't matter yet), what is orange (tracked), and the
+# words for each case's moves. Every example comes from M.step_examples().
+STEP_DRAW = {
+    2: dict(grey=SMALL, track=lambda s: [('big', True, False, True)]),
+    3: dict(grey=M.CENTRES, track=lambda s: [at(s, M.CORNER)] + matching_edges(s)),
+    4: dict(grey=list(M.EDGES.values()), track=lambda s: [at(s, M.CORNER)]),
+    5: dict(grey=[], track=lambda s: [at(s, M.EDGES[n]) for n in M.flipped(s)]),
+}
+MOVE_WORDS = {
+    M.STEP2['F']: ['Algorithm 1'],
+    M.STEP2['R']: ["y' x', then Algorithm 1,", "then x y"],
+    M.ALG1 + ' ' + M.ALG1: ['Algorithm 1, twice'],
+    ' '.join([M.ALG1] * 4): ['Algorithm 1, four times'],
+    M.ALG2: ['Algorithm 2'],
+    M.ALG2 + ' ' + M.ALG2: ['Algorithm 2, twice'],
+    M.STEP5[('FR', 'UF')]: ['Algorithm 3'],
+    M.STEP5[('UF', 'UR')]: ["y' x', then Algorithm 3,", "then x y"],
+    M.STEP5[('FR', 'UR')]: ["x y, then Algorithm 3,", "then y' x'"],
+}
+
+
 def fig_steps():
-    s = M.solved()
-    logo_block = ('big', True, False, True)
-    b2 = M.applied(s, M.ALG1)
-    before_after('step2.svg', "Step 2: the logo block (orange) is on the front, diagonal to the small cubes; "
-                 "after Algorithm 1 it is on top, next to the signature",
-                 [(b2, M.ALG1, '', (logo_block,), 'Algorithm 1')])
-    corner = ('small', (1, 1, 1))
-    b3 = M.applied(s, ' '.join([M.ALG1] * 4))
-    before_after('step3.svg', "Step 3: the small corner (orange) is turned the wrong way; "
-                 "Algorithm 1 twice turns it so its colours match the edges",
-                 [(b3, M.ALG1 + ' ' + M.ALG1, '', (corner,), 'Algorithm 1, twice')])
-    b4 = M.applied(s, M.ALG2 + ' ' + M.ALG2)
-    before_after('step4.svg', "Step 4: the small corner and edges are turned round from the centres; "
-                 "Algorithm 2 cycles them into place",
-                 [(b4, M.ALG2, '', (), 'Algorithm 2')])
-    b5 = M.applied(s, M.ALG3)
-    before_after('step5.svg', "Step 5: two small edges on the front are flipped; Algorithm 3 flips them back",
-                 [(b5, M.ALG3, '', (), 'Algorithm 3')])
+    """For each of Steps 2-5: stepN-goal.svg (the goal, pieces that don't matter
+    yet grey) and stepN-cases.svg (each case before -> after, with its moves)."""
+    ex = M.step_examples()
+    size = 220
+    for step, rows in ex.items():
+        d = STEP_DRAW[step]
+        grey = lambda s: {at(s, p) for p in d['grey']}
+        goal = [r for r in rows if not r[2]][0]
+        cases = [r for r in rows if r[2]]
+        # goal: the 'nothing to do' example
+        f = Fig(size + 40, size + 80, f"Step {step} goal: {goal[0]}. Grey: pieces that don't matter yet")
+        f.text(size / 2 + 20, 24, 'Goal', size=18, bold=True)
+        z = 1 if step == 2 else ZOOM
+        panel(f, goal[1], size / 2 + 20, 40 + size / 2, size, track=d['track'](goal[1]), grey=grey(goal[1]), zoom=z)
+        f.save(f'step{step}-goal.svg')
+        w = 2 * size + 90
+        rh = size + 120
+        f = Fig(w, len(cases) * rh + 10,
+                f"Step {step}, every case: before, the moves, after. Grey: pieces that don't matter yet; "
+                "orange: the piece to look at")
+        for i, (name, b, m) in enumerate(cases):
+            a = M.applied(b, m)
+            y = 10 + i * rh
+            f.text(w / 2, y + 22, name, size=18, bold=True)
+            tr_b = d['track'](b) if step != 5 else d['track'](b)
+            tr_a = d['track'](a) if step != 5 else tr_b
+            z = 1 if step == 2 else ZOOM
+            panel(f, b, size / 2 + 10, y + 40 + size / 2, size, track=tr_b, grey=grey(b), zoom=z)
+            f.arrow(size + 20, y + 40 + size / 2, size + 70)
+            panel(f, a, size * 1.5 + 80, y + 40 + size / 2, size, track=tr_a, grey=grey(a), zoom=z)
+            for n, line in enumerate(MOVE_WORDS[m]):
+                f.text(w / 2, y + size + 76 + n * 20, line, size=16, bold=True)
+        f.save(f'step{step}-cases.svg')
 
 
 def top_view(f, s, cx, cy, size):
@@ -379,8 +445,7 @@ def fig_sub_cases():
 
 
 def fig_step3_help():
-    """Step 3 helpers: a map of the 7 small cubes (corner, edges, centres), and
-    the goal next to a 'not yet' example (Boaz: "can't you just give a map")."""
+    """A map of the 7 small cubes: corner, edges, centres (Boaz: "can't you just give a map")."""
     s0 = M.solved()
 
     def at(s, slot):
@@ -400,22 +465,6 @@ def fig_step3_help():
         panel(f, s0, 10 + cw / 2, y0 + 40 + size / 2, size, track=tuple(tr))
     f.save('step3-map.svg')
 
-    bad = M.applied(s0, ' '.join([M.ALG1] * 4))
-    good = M.applied(s0, M.ALG2 + ' ' + M.ALG2)
-    assert not M.corner_matches_edges(bad)
-    assert M.corner_matches_edges(good) and not M.corner_matches_centres(good)
-    c = M.colours(good)
-    match = [at(good, e) for e in M.EDGES.values()
-             if all(c.get((e, d)) == c.get((M.CORNER, d)) for d in M.faces_of(e))]
-    size, cw = 250, 300
-    f = Fig(cw * 2 + 20, size + 80, "Step 3. Left, not yet: no small edge has the corner's colours. "
-            "Right, the goal: the edges next to the corner show the same colours as the corner, on the same sides")
-    for i, (t, s, tr) in enumerate([("Not yet: no edge matches", bad, [at(bad, M.CORNER)]),
-                                    ("Goal: edges match the corner", good, [at(good, M.CORNER)] + match)]):
-        x0 = 10 + i * cw
-        f.text(x0 + cw / 2, 26, t, size=18, bold=True)
-        panel(f, s, x0 + cw / 2, 40 + size / 2, size, track=tuple(tr))
-    f.save('step3-goal.svg')
 
 
 def fig_icon():

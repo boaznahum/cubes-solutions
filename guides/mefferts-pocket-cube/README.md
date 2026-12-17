@@ -10,7 +10,7 @@ Justin Eplett's design, made by Meffert's. It looks like a 2x2 whose top-front-r
 | --- | --- |
 | `index.html` | The page: the moves, Step 1 (shape: a flat layer of four big blocks, then the 5-case table), Steps 2-5 (logo, corner with edges, corner with centres, flip two edges), how it was checked, sources |
 | `model.py` | The model and `CHECKS`. Takes about 2 minutes (it searches every position) |
-| `figures.py` | Draws `img/hold.svg`, `img/case-1.svg` … `case-5.svg`, `img/cases-1.svg` … `cases-5.svg` and `cases-0.svg` (every Step 1 shape with its moves, one chart per case so a tapped chart is not too tall), `img/case-1-sub.svg` … `case-5-sub.svg` (sub-cases b-d: the case with its top half turned, with the moves; Boaz: "There are sub cases"), `img/case-0-sub.svg` (only the top turned), `img/step2.svg` … `step5.svg`, `img/step3-map.svg` (the small corner, edges and centres) and `img/step3-goal.svg` (Step 3 not yet / goal; Boaz asked for a map) and `img/icon.svg` from model states |
+| `figures.py` | Draws `img/hold.svg`, `img/case-1.svg` … `case-5.svg`, `img/cases-1.svg` … `cases-5.svg` and `cases-0.svg` (every Step 1 shape with its moves, one chart per case so a tapped chart is not too tall), `img/case-1-sub.svg` … `case-5-sub.svg` (sub-cases b-d: the case with its top half turned, with the moves; Boaz: "There are sub cases"), `img/case-0-sub.svg` (only the top turned), `img/stepN-goal.svg` and `img/stepN-cases.svg` for Steps 2-5 (the goal, and every case before → after with its moves; pieces that don't matter in the step are grey, Steps 3-5 drawn close up on the small cubes; examples from `model.step_examples()`, one scramble followed to the end), `img/step3-map.svg` (the small corner, edges and centres) and `img/icon.svg` from model states |
 | `img/photo.png`, `img/photo-logo.png` | Boaz's photos (2026-12-17), background removed with rembg `isnet-general-use` |
 
 ## Source of the method
@@ -47,6 +47,7 @@ Findings: 41,760 positions with identical purple blocks, 1,160 shapes, 36 colour
 ## Pictures
 
 - Every picture looks down at the front right corner: front = lower left, right = lower right, with "front" and "right" written under each one (Boaz asked for a convention, 2026-12-17). In the Step 1 cases the bottom layer of four big blocks is drawn darker. Boaz found a top-view chart (front at the bottom) confusing next to these, so every picture uses this one view (2026-12-17).
+- Steps 2-5: each opens with a goal picture, then every case before → after with its moves, so the reader can find their case by looking. Pieces that don't matter in the step are grey, and no goal before Step 5 looks solved (Boaz, 2026-12-17: "it seems the cube is solved", "draw it grey as in other guides").
 
 ## Writing
 

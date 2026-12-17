@@ -27,8 +27,8 @@
     <li><a href="#puzzle">The puzzle and the moves</a></li>
     <li><a href="#step1">Step 1: the cube shape</a></li>
     <li><a href="#step2">Step 2: the logo</a></li>
-    <li><a href="#step3">Step 3: corner with the edges</a></li>
-    <li><a href="#step4">Step 4: corner and edges with the centres</a></li>
+    <li><a href="#step3">Step 3: corner with an edge</a></li>
+    <li><a href="#step4">Step 4: corner with the centres</a></li>
     <li><a href="#step5">Step 5: flip two edges</a></li>
     <li><a href="#checks">How it was checked</a></li>
     <li><a href="#sources">Sources</a></li>
@@ -161,67 +161,74 @@
 
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <h2 id="step2">Step 2: the logo</h2>
-  <p><strong>Goal: Meffert's logo (M) on the top face, diagonal to the small cubes, next to Justin's signature (J).</strong></p>
-  <p>Hold the puzzle as above: small cubes at the top front right, J on top. In the cube shape the logo block is always diagonal to the small cubes, on the top, the front or the right face.</p>
+  <p><strong>Goal: Meffert's logo (M) on top, next to Justin's signature (J).</strong> The small cubes don't matter yet (grey).</p>
+  <figure>
+    <img src="img/step2-goal.svg" style="max-width:260px;margin:0 auto" alt="Step 2 goal: the logo M on top at the back, next to J. The small cubes are grey: they don't matter yet">
+    <figcaption>The goal. Grey: pieces that don't matter in this step.</figcaption>
+  </figure>
+  <p>Hold the puzzle as above: small cubes at the top front right, J on top. Find where the logo is, then do the moves for that case.</p>
+  <figure>
+    <img src="img/step2-cases.svg" style="max-width:520px;margin:0 auto" alt="Step 2 cases. Logo on the front: Algorithm 1 brings it on top. Logo on the right: y' x', then Algorithm 1, then x y brings it on top">
+    <figcaption>Each case: before, the moves, after. Orange: the logo block. Logo already on top: nothing to do.</figcaption>
+  </figure>
   <pre><code>Algorithm 1:
 R U' R' U' R U R' U' R' U
 y  R' F R2 F' R2  U' R U R'  z</code></pre>
-  <ul>
-    <li><strong>Logo on the front:</strong> do Algorithm 1. It swaps the logo block between the front and the top.</li>
-    <li><strong>Logo on the right:</strong> do <code>y' x'</code> (the right face comes to the top), Algorithm 1, then <code>x y</code> to turn back.</li>
-    <li><strong>Logo on top:</strong> nothing to do.</li>
-  </ul>
-  <figure>
-    <img src="img/step2.svg" style="max-width:520px;margin:0 auto" alt="Before: the logo block, outlined in orange, is on the front, bottom left. After Algorithm 1 it is on top, at the back left, next to J">
-    <figcaption>Before: the logo block (orange) on the front. After Algorithm 1: on top, next to J. Algorithm 1 also turns some small cubes; Steps 3 to 5 fix them.</figcaption>
-  </figure>
-
+  <p>Algorithm 1 also moves some small cubes. That's fine: Steps 3 to 5 fix them.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
-  <h2 id="step3">Step 3: corner with the edges</h2>
-  <p><strong>Goal: the small corner is turned the right way.</strong> Its colours carry on into the small edges next to it, on the same sides. The centres don't matter yet.</p>
-  <p>The small cubes, all at the top front right:</p>
+
+  <h2 id="step3">Step 3: corner with an edge</h2>
+  <p><strong>Goal: the small corner's colours carry on into a small edge next to it.</strong> In the goal picture the corner and the edge below it are both blue on the front and yellow on the right. The centres don't matter yet (grey). The other edges may still look wrong: Step 5 flips them.</p>
+  <figure>
+    <img src="img/step3-goal.svg" style="max-width:260px;margin:0 auto" alt="Step 3 goal, close up: the small corner, orange, shows green on top, blue on the front and yellow on the right. The small edge below it, orange, is blue on the front and yellow on the right too. The centres are grey">
+    <figcaption>The goal, close up. Orange: the corner and the edge that matches it. Grey: pieces that don't matter in this step.</figcaption>
+  </figure>
+  <p>Where the small cubes are:</p>
   <figure>
     <img src="img/step3-map.svg" style="max-width:290px;margin:0 auto" alt="Map of the small cubes at the top front right: 1. the small corner, 2. the 3 small edges next to it, 3. the 3 small centres, each in orange">
     <figcaption>1. The small corner (3 colours). 2. The 3 small edges next to it (2 colours each). 3. The 3 small centres (1 colour each).</figcaption>
   </figure>
+  <p>If no edge matches the corner, the corner is turned. Algorithm 1 twice turns only the small corner, clockwise. Find your case:</p>
   <figure>
-    <img src="img/step3-goal.svg" style="max-width:520px;margin:0 auto" alt="Left, not yet: no small edge has the corner's colours. Right, the goal: the edges next to the corner show the same colours as the corner, on the same sides">
-    <figcaption>Left: not yet, no edge has the corner's colours. Right: the goal. The corner is green on top, blue on the front and yellow on the right, and the edges carry on the same colours.</figcaption>
+    <img src="img/step3-cases.svg" style="max-width:520px;margin:0 auto" alt="Step 3 cases, close up. Corner turned one way: Algorithm 1 twice. Corner turned the other way: Algorithm 1 four times. After, the corner matches the edge below it">
+    <figcaption>Each case: before, the moves, after. Orange: the corner, and after, the edge it matches. Grey: pieces that don't matter in this step.</figcaption>
   </figure>
-  <p>Do <strong>Algorithm 1 twice</strong>. That turns only the small corner, clockwise, and leaves the logo where it was. Look again; do it again if needed. You need it 0, 1 or 2 times. Don't turn the whole puzzle between the two runs.</p>
-  <figure>
-    <img src="img/step3.svg" style="max-width:520px;margin:0 auto" alt="Before: the small corner, outlined in orange, is turned so its colours don't match any edge. After Algorithm 1 twice it is turned once clockwise and its colours match">
-    <figcaption>Before: the corner (orange) is turned the wrong way. After Algorithm 1 twice it matches.</figcaption>
-  </figure>
-
+  <p>Not sure which way? Do Algorithm 1 twice and look again. You never need more than two rounds. Don't turn the whole puzzle in between.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
-  <h2 id="step4">Step 4: corner and edges with the centres</h2>
-  <p><strong>Goal: the small corner shows yellow on top, green in front and blue on the right, like the centres.</strong></p>
+
+  <h2 id="step4">Step 4: corner with the centres</h2>
+  <p><strong>Goal: the small corner shows the centre colours: yellow on top, green on the front, blue on the right.</strong> The edges don't matter here (grey): Algorithm 2 moves them round with the corner, so the Step 3 match stays.</p>
+  <figure>
+    <img src="img/step4-goal.svg" style="max-width:260px;margin:0 auto" alt="Step 4 goal, close up: the small corner, orange, is yellow on top, green on the front and blue on the right, like the centres. The edges are grey">
+    <figcaption>The goal, close up. Orange: the corner. Grey: pieces that don't matter in this step.</figcaption>
+  </figure>
   <pre><code>Algorithm 2:
 F R' F'  D R' D R'  D2
 F' D F' D  R' F' R</code></pre>
-  <p>It turns the small corner and moves the three small edges round with it, so the Step 3 match stays. Do it 0, 1 or 2 times.</p>
   <figure>
-    <img src="img/step4.svg" style="max-width:520px;margin:0 auto" alt="Before: the small corner and its three edges are turned round, so the faces of the small cubes show three colours. After Algorithm 2 each face of the small cubes is one colour">
-    <figcaption>Before: corner and edges turned round from the centres. After Algorithm 2: in place. Thick outline: the pieces that moved.</figcaption>
+    <img src="img/step4-cases.svg" style="max-width:520px;margin:0 auto" alt="Step 4 cases, close up. Corner one turn off: Algorithm 2. Corner two turns off: Algorithm 2 twice. After, the corner is yellow on top, green on the front, blue on the right">
+    <figcaption>Each case: before, the moves, after. Orange: the corner. Grey: pieces that don't matter in this step.</figcaption>
   </figure>
-
+  <p>Not sure which? Do Algorithm 2 and look again.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
+
   <h2 id="step5">Step 5: flip two edges</h2>
-  <p><strong>Goal: solved.</strong> If two small edges still show the wrong colours, they are flipped.</p>
-  <pre><code>Algorithm 3, three times:
-R U' R' U' R U R' U' R' U</code></pre>
-  <ul>
-    <li><strong>Flipped edges on the front</strong> (top front and front right): do Algorithm 3.</li>
-    <li><strong>On top</strong> (top front and top right): <code>y' x'</code>, Algorithm 3, <code>x y</code>.</li>
-    <li><strong>On the right</strong> (top right and front right): <code>x y</code>, Algorithm 3, <code>y' x'</code>.</li>
-  </ul>
+  <p><strong>Goal: solved.</strong> Every face of the small cubes is one colour.</p>
   <figure>
-    <img src="img/step5.svg" style="max-width:520px;margin:0 auto" alt="Before: two small edges on the front face are flipped. After Algorithm 3 the puzzle is solved">
-    <figcaption>Before: the two front edges flipped. After Algorithm 3: solved.</figcaption>
+    <img src="img/step5-goal.svg" style="max-width:260px;margin:0 auto" alt="Step 5 goal, close up: the small cubes solved, yellow on top, green on the front, blue on the right">
+    <figcaption>The goal: solved.</figcaption>
   </figure>
-
+  <p>If two small edges show the wrong colours, they are flipped. Find where the two are:</p>
+  <figure>
+    <img src="img/step5-cases.svg" style="max-width:520px;margin:0 auto" alt="Step 5 cases, close up. Flipped edges on the front: Algorithm 3. On top: y' x', then Algorithm 3, then x y. On the right: x y, then Algorithm 3, then y' x'. After: solved">
+    <figcaption>Each case: before, the moves, after. Orange: the two flipped edges.</figcaption>
+  </figure>
+  <pre><code>Algorithm 3 (Algorithm 1's first line, three times):
+R U' R' U' R U R' U' R' U
+R U' R' U' R U R' U' R' U
+R U' R' U' R U R' U' R' U</code></pre>
   <p class="back"><a href="#contents">↑ Contents</a></p>
+
   <h2 id="checks">How it was checked</h2>
   <p>The model (<code>model.py</code> in this folder) is a 3x3 with the pieces glued as on this puzzle. A turn is allowed only if no block sits across its cut. It found:</p>
   <ul>
