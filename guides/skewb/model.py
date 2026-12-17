@@ -555,6 +555,76 @@ def _():
         assert is_solved(solve(run(scramble(rng, 30)))[3])
 
 
+# ---------------------------------------------------------------- the same as the Polaris Cube page
+def _polaris():
+    """The Polaris Cube page's model (../polaris-cube/model.py)."""
+    import importlib.util
+    import os
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "polaris-cube", "model.py")
+    spec = importlib.util.spec_from_file_location("polaris_model", path)
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+FN = {U: "U", D: "D", F: "F", B: "B", R_: "R", L_: "L"}
+HOLDS = [f"{a} {b}".strip() for a in ("", "side", "side'", "side side", "y side", "y' side") for b in TURNS]
+
+
+def centre_map(st):
+    """{face: the face whose centre is on it}, in face letters."""
+    return {FN[f]: FN[st[(f, f)]] for f in FACES}
+
+
+def star_in(h, st):
+    """The star algorithm done in hold h; then back to the first hold (so faces keep their names)."""
+    return run(" ".join(x for x in (h, STAR, "y2", inverse(h)) if x), st)
+
+
+@check("the same as the Polaris Cube page: each of the four moves moves the centres as the Polaris model "
+       "moves the stars, the star algorithm is the same sequence, and the Polaris rule for the stars "
+       "(its cyc) matches the Skewb centres in all 24 holds on all 360 centre arrangements")
+def _():
+    po = _polaris()
+    for word, (pname, pcyc) in zip(("R'", "R", "L", "L'"), po.MOVES.values()):
+        assert WORDS[word] == pname
+        st = run(word)
+        assert {FN[st[(f, f)]]: FN[f] for f in FACES if st[(f, f)] != f} == pcyc, word
+    # The star algorithm, written with the corner names of the Polaris model: after half round
+    # the Right corner is the one first at the top back left (ULB), and Left the top back right (URB).
+    named, half = [], False
+    for mv in STAR.split():
+        if mv == "y2":
+            half = not half
+            continue
+        c = MOVES[mv[0]]
+        c = (-c[0], c[1], -c[2]) if half else c
+        named.append(cname(c) + mv[1:])
+    assert " ".join(named) == po.STAR_ALG, named
+    holds = {}
+    for h in HOLDS:
+        st = run(h)
+        holds[(FN[st[(U, U)]], FN[st[(B, B)]])] = h
+    assert len(holds) == 24
+    seen, todo = {}, [SOLVED]
+    while todo:
+        st = todo.pop()
+        for h in HOLDS:
+            n = star_in(h, st)
+            k = tuple(sorted(centre_map(n).items()))
+            if k not in seen:
+                seen[k] = n
+                todo.append(n)
+    assert len(seen) == 360                                                  # as many as the Polaris stars
+    for st in seen.values():
+        m = centre_map(st)
+        for (top, back), h in holds.items():
+            assert centre_map(star_in(h, st)) == po.cyc(m, top, back)
+    a, b = run("L R' L' R y2 L R' L' R"), run(STAR)                           # the Polaris page's harmless slips
+    assert a == b
+    assert run("R' L L' R") == SOLVED
+
+
 def main():
     for name, fn in CHECKS:
         fn()

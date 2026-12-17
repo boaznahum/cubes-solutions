@@ -18,6 +18,8 @@ Four steps from the [GAN Skewb tutorial](https://www.gancube.com/pages/gancube-t
 3. **Yellow centre:** turn so it is at the back; star algorithm (sledgehammer, half round, sledgehammer: back -> top -> front -> back).
 4. **Last centres:** lay it on its side (white left, yellow right). None right: star, stand up, now one is right. One right: turn it to the right, lay on its side (it goes to the bottom), half round if the top centre belongs at the back, star.
 
+**Cross-reference with the Polaris Cube page** (Boaz, 2026-12-17): Step 3 links to the Polaris stars step, and the Polaris page links back. `model.py` loads `../polaris-cube/model.py` and checks that the four moves move the centres as the Polaris moves move the stars, that the star algorithm is the same sequence (`URF' ULF URF ULF' ULB' URB ULB URB'`), and that the Polaris rule for the stars (`cyc`) matches the Skewb centres in all 24 holds on all 360 centre arrangements. So the Polaris star rule also solves the Skewb centres (a note in Step 3 says so).
+
 ## Files
 
 | File | What it is |

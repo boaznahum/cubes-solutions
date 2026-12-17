@@ -182,6 +182,10 @@ Photos are in [`tools/polaris-cube/photos/`](../../tools/polaris-cube/photos/).
 
 White opposite yellow, red opposite orange, blue opposite green. With white facing you and red on top, green is on the right.
 
+### Link to the Skewb page (2026-12-17)
+
+The Skewb page (`../skewb/`) uses the same four moves and the same star algorithm for its centres; the stars section has a note linking to it. The check lives in `../skewb/model.py` (it loads this model).
+
 ## Files
 
 | File | What it is |
