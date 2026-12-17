@@ -33,8 +33,8 @@
   <p>The Polaris Cube is sold by MoYu, and as the MeiLong Polaris. Some shops call it a 3x3, but it isn't one. It's built on a <strong>Skewb</strong>: each turn goes around a corner and moves half the puzzle.</p>
   <p>On top of that, the corners turn on their own. When they are half way, the puzzle loses its cube shape.</p>
   <figure>
-    <img src="img/photo.jpg" alt="One solved yellow face of the Polaris Cube: a four-pointed star in the middle, a large piece in each corner and small triangles between them">
-    <figcaption>One face, solved.</figcaption>
+    <img src="img/photo.png" alt="One solved yellow face of the Polaris Cube: a four-pointed star in the middle, a large piece in each corner and small triangles between them">
+    <figcaption>One face, solved (photo, background removed).</figcaption>
   </figure>
 
   <p class="back"><a href="#contents">↑ Contents</a></p>
@@ -86,7 +86,7 @@
   <h2 id="plan">4. The plan</h2>
   <ol>
     <li>Twist all 8 corners half a click, so the puzzle can turn.</li>
-    <li><strong>Step 1, the corners.</strong> Put the 8 corners in place, as on a Skewb. Not written here yet.</li>
+    <li><strong>Step 1, the corners.</strong> Put the 8 corners in place, as on a Skewb. The turns are the same, so use <a href="../skewb/#step1">Step 1 of the Skewb page</a>, with the white star at the bottom: it puts the four white corners in place, and then the four top ones are in place too. Ignore the stars and leaves. How a corner is turned where it sits does not matter yet: the last step below puts that right.</li>
     <li><strong>Step 2, the stars.</strong> Put the 6 stars on their faces. See below.</li>
     <li><strong>Step 3, the leaves.</strong> Give every corner its 3 leaves. See below.</li>
     <li>Twist the corners back half a click. The puzzle is a cube again. If a corner closes with the wrong colours, twist it one more click.</li>
@@ -94,6 +94,7 @@
 
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <h2 id="stars">5. Step 2: the stars</h2>
+  <p><strong>Goal:</strong> every star on its own face.</p>
   <p>Start here when all 8 corners are in place. The stars can be anywhere. Ignore the leaves in this step: the algorithm moves them, and Step 3 puts them right.</p>
   <p>A star's face is the one whose 4 corners show its colour.</p>
 
@@ -101,7 +102,7 @@
   <p>Hold the puzzle with one star facing you, one arm pointing up. The step turns around only two corners, the <strong>rotation corners</strong>. To find them, look at the star facing you: they are the two corners <strong>between its upper arms</strong>, one on each side of the arm that points up. They are <strong>Left</strong> and <strong>Right</strong>.</p>
   <figure>
     <img src="img/corners.webp" alt="The puzzle in the turning position with a yellow star facing the camera. The corner pieces at the star's top left and top right are ringed and named Left and Right">
-    <figcaption>The two rotation corners, Left and Right. They sit between the upper arms of the front star, one on each side of the arm that points up.</figcaption>
+    <figcaption>The two rotation corners, Left and Right. They sit between the upper arms of the front star, one on each side of the arm that points up. Photo, background removed.</figcaption>
   </figure>
   <p>To turn around a corner, hold the far half of the puzzle still and turn the half with that corner one click.</p>
   <table>
@@ -124,6 +125,7 @@
     <li>The same four again: <strong>Right down, Left down, Right up, Left up.</strong></li>
   </ol>
   <p>It moves 3 stars: <strong>back → top, top → front, front → back</strong> (named as you held it at the start). The left, right and bottom stars stay. All 8 corners end where they were.</p>
+  <p class="note">The same algorithm swaps the centres of a plain Skewb: see the <a href="../skewb/#step3">Skewb page, Step 3</a>. The Skewb centres move exactly like these stars, so the rule below works there too.</p>
   <figure>
     <img src="img/cycle.svg" alt="The puzzle seen from the front and a little from above. The hidden back star comes over to the top, the top star comes down to the front, and the front star goes round to the back">
     <figcaption>One run of the algorithm, as you see the puzzle while you hold it. The back star is hidden, so it is drawn above.</figcaption>
@@ -147,15 +149,15 @@
   </ol>
   <figure>
     <img src="img/demo-before.webp" alt="The solved cube: a white face, a red face and a green face, each with its own star">
-    <figcaption>Before: solved.</figcaption>
+    <figcaption>Before: solved. Photo, background removed.</figcaption>
   </figure>
   <figure>
     <img src="img/demo-after-1.webp" alt="After the algorithm: the orange star sits on the yellow face. The blue face still has its blue star">
-    <figcaption>After: the orange star is on the yellow face. The blue star stayed.</figcaption>
+    <figcaption>After: the orange star is on the yellow face. The blue star stayed. Photo, background removed.</figcaption>
   </figure>
   <figure>
     <img src="img/demo-after-2.webp" alt="After the algorithm: the white star sits on the orange face and the yellow star on the white face">
-    <figcaption>After: the white star is on the orange face, and the yellow star is on the white face.</figcaption>
+    <figcaption>After: the white star is on the orange face, and the yellow star is on the white face. Photo, background removed.</figcaption>
   </figure>
   <p>Three stars moved round, and every corner is still in place. Some triangles changed colour too. Those are the leaves that travelled with the stars.</p>
   <p>To put the stars back: hold the orange face on top and the white face in front, and do the four steps again.</p>
@@ -186,6 +188,7 @@
 
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <h2 id="leaves">6. Step 3: the leaves</h2>
+  <p><strong>Goal:</strong> every corner has its own 3 leaves, each in its right place.</p>
   <p>Start here when the corners and the stars are in place. You put the leaves right one at a time, almost always with one sequence: the <strong>elevator</strong>, which carries a leaf from one corner to another. Only at the very end you may need a second one: <strong>Up twist, Down twist, Up twist, Down</strong>, which moves the three leaves of one corner one place round.</p>
 
   <h3>Where a leaf belongs</h3>
@@ -213,7 +216,7 @@
   </ul>
   <figure>
     <img src="img/leaves-setup.webp" alt="The puzzle with an orange star facing the camera. Three corners are ringed and numbered: 1 above the star, 2 below it, 3 far to the right">
-    <figcaption>1 = source corner (yellow-orange-blue). 2 = target corner (orange-green-white). The orange star is between them. 3 = rotation corner (white-blue-red).</figcaption>
+    <figcaption>1 = source corner (yellow-orange-blue). 2 = target corner (orange-green-white). The orange star is between them. 3 = rotation corner (white-blue-red). Photo, background removed.</figcaption>
   </figure>
   <p>The main point: the turn cuts past the source and the target. Both corners stay where they are. But one star of the rotation corner touches the source, and another one touches the target. In the photo the blue star touches the source and the white star touches the target. A leaf rides between the two corners in those stars' gaps.</p>
 
@@ -230,19 +233,19 @@
   <div class="grid2">
   <figure>
     <img src="img/elevator-0.webp" alt="The source corner shows a yellow face. A blue star, ringed, is beside it">
-    <figcaption>Before the turn. The blue star (ringed) is beside the source corner. The leaf waits on the far side of the source corner, away from the blue star.</figcaption>
+    <figcaption>Before the turn. The blue star (ringed) is beside the source corner. The leaf waits on the far side of the source corner, away from the blue star. Photo, background removed.</figcaption>
   </figure>
   <figure>
     <img src="img/elevator-1.webp" alt="The same view. A white star, ringed, is now beside the source corner where the blue star was">
-    <figcaption>After Up. The white star (ringed) has come from the target corner. The leaf in its gap beside the source corner, showing blue, is the wrong one from the target.</figcaption>
+    <figcaption>After Up. The white star (ringed) has come from the target corner. The leaf in its gap beside the source corner, showing blue, is the wrong one from the target. Photo, background removed.</figcaption>
   </figure>
   <figure>
     <img src="img/elevator-2.webp" alt="The source corner now shows a blue face. A green leaf beside the white star is ringed">
-    <figcaption>After the twist. The leaf (ringed, showing green) is now in the white star's gap.</figcaption>
+    <figcaption>After the twist. The leaf (ringed, showing green) is now in the white star's gap. Photo, background removed.</figcaption>
   </figure>
   <figure>
     <img src="img/elevator-3.webp" alt="The white star facing the camera. A white leaf between the star and the corner below it is ringed">
-    <figcaption>After Down, seen from the white star. The star is home and the leaf (ringed, showing white) is at the target corner.</figcaption>
+    <figcaption>After Down, seen from the white star. The star is home and the leaf (ringed, showing white) is at the target corner. Photo, background removed.</figcaption>
   </figure>
   </div>
   <p>What else changes: only the source corner. It gets the wrong leaf from the target, and one of its other leaves changes place. The target corner keeps its other two leaves. Nothing else moves.</p>
@@ -266,7 +269,7 @@
   </ol>
   <figure>
     <img src="img/leaves-wrong-place.webp" alt="An orange-green-white corner between a green star and an orange star. Two leaves beside it are ringed: A, a white leaf, and B, a yellow and green leaf">
-    <figcaption>A is a white-orange leaf at its own corner (orange-green-white), but in the wrong place: between the corner's orange and green faces. B is a leaf from another corner.</figcaption>
+    <figcaption>A is a white-orange leaf at its own corner (orange-green-white), but in the wrong place: between the corner's orange and green faces. B is a leaf from another corner. Photo, background removed.</figcaption>
   </figure>
   <p>What else changes: the leaf that was in the right place goes to one other diagonal corner, and a leaf from that corner comes here. So do this while that corner is still unfinished. Nothing else moves.</p>
   <p class="note">The full elevator works here too: send the leaf to a diagonal corner, then bring it back to the right place.</p>
@@ -284,11 +287,11 @@
   <div class="grid2">
   <figure>
     <img src="img/round-before.webp" alt="A corner with a green face and a red face beside a green star. The leaf between the two faces is ringed: it shows green by the green face and red by the red face">
-    <figcaption>Before, on a corner that is right: the ringed leaf shows green beside the green face and red beside the red face.</figcaption>
+    <figcaption>Before, on a corner that is right: the ringed leaf shows green beside the green face and red beside the red face. Photo, background removed.</figcaption>
   </figure>
   <figure>
     <img src="img/round-after.webp" alt="The same corner. The ringed leaf now shows red by the green face and yellow by the red face">
-    <figcaption>After: the leaves are one place round. The ringed leaf shows red beside the green face and yellow beside the red face.</figcaption>
+    <figcaption>After: the leaves are one place round. The ringed leaf shows red beside the green face and yellow beside the red face. Photo, background removed.</figcaption>
   </figure>
   </div>
 

@@ -465,6 +465,37 @@ def in_hold_face(face, top, back):
 
 
 
+def check_corners_from_skewb(n=2000, seed=1):
+    """Step 1 (the corners) links to Step 1 of the Skewb page. Checked here with that page's own model
+    (../skewb/model.py): its turns move corners and stars as these turns do, and its Step 1, held with
+    the white star at the bottom, puts all 8 corners in place (relative to each other) on scrambles of
+    turns and twists. How each corner is turned where it sits is left as it is."""
+    import importlib.util
+    import os
+    import random
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "skewb", "model.py")
+    spec = importlib.util.spec_from_file_location("skewb_model", path)
+    sk = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(sk)
+
+    def to_skewb(ps):                       # a Skewb state: each corner sticker and star by its home face
+        st = {(c, f): AXIS[ps[(c, f)].split(".")[1]] for c in CORNERS for f in faces_of(c)}
+        st.update({(f, f): AXIS[ps[(f, f)].split()[1]] for f in AXIS.values()})
+        return st
+    for c in CORNERS:
+        assert to_skewb(turn(START, cname(c))) == sk.turn(sk.SOLVED, c)
+    placed = lambda st: all({st[(c, f)] for f in faces_of(c)} == set(faces_of(c)) for c in CORNERS)
+    rng = random.Random(seed)
+    for _ in range(n):
+        s = START
+        for _ in range(40):
+            s = run(cname(rng.choice(CORNERS)) + rng.choice(("", "'")), s)
+            if rng.random() < 0.3:
+                s = run(cname(rng.choice(CORNERS)).lower(), s)
+        st = sk.step1(sk.hold_white_down(to_skewb(s)))
+        assert any(placed({k: f(v) for k, v in st.items()}) for f in sk.ALL_TURNS)
+
+
 def main():
     assert len(START) == 8 * 3 + 6 + 24
     names = [cname(p) for p in CORNERS]
@@ -515,6 +546,8 @@ def main():
     check_leaves()
     check_elevator_ring()
     print("ok  one elevator moves three leaves in a ring: sent leaf -> target, target's wrong leaf -> the gap leaf's place, gap leaf -> the sent leaf's place")
+    check_corners_from_skewb()
+    print("ok  corners: Step 1 of the Skewb page (white star at the bottom) puts all 8 corners in place, 2000 scrambles with twists")
 
 
 if __name__ == "__main__":

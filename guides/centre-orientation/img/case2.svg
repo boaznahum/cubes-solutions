@@ -32,6 +32,7 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 <rect x="20" y="139" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
 <g transform="translate(30.0,149.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <rect x="42" y="139" width="20" height="20" rx="3" fill="#f08236" class="ln" stroke-width="1.5"/>
+<rect x="40.5" y="137.5" width="23" height="23" rx="4" fill="none" stroke="#f08236" stroke-width="3.5"/>
 <g transform="translate(52.0,149.0) rotate(90)"><path d="M0,-8 L5.6,-0.8 L2.0,-0.8 L2.0,8 L-2.0,8 L-2.0,-0.8 L-5.6,-0.8 Z" fill="#1f1f1c"/></g>
 <rect x="64" y="139" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
 <g transform="translate(74.0,149.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
@@ -51,6 +52,7 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 <rect x="92" y="139" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
 <g transform="translate(102.0,149.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <rect x="114" y="139" width="20" height="20" rx="3" fill="#2fa35f" class="ln" stroke-width="1.5"/>
+<rect x="112.5" y="137.5" width="23" height="23" rx="4" fill="none" stroke="#f08236" stroke-width="3.5"/>
 <g transform="translate(124.0,149.0) rotate(-90)"><path d="M0,-8 L5.6,-0.8 L2.0,-0.8 L2.0,8 L-2.0,8 L-2.0,-0.8 L-5.6,-0.8 Z" fill="#1f1f1c"/></g>
 <rect x="136" y="139" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
 <g transform="translate(146.0,149.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
@@ -84,22 +86,24 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 <rect x="92" y="245" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
 <g transform="translate(102.0,255.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <rect x="114" y="245" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="113.5" y="244.5" width="21" height="21" rx="3" fill="none" class="ln" stroke-width="3"/>
 <g transform="translate(124.0,255.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <rect x="136" y="245" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
 <g transform="translate(146.0,255.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <rect x="92" y="267" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
 <g transform="translate(102.0,277.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <rect x="114" y="267" width="20" height="20" rx="3" fill="#2fa35f" class="ln" stroke-width="1.5"/>
+<rect x="112.5" y="265.5" width="23" height="23" rx="4" fill="none" stroke="#f08236" stroke-width="3.5"/>
 <g transform="translate(124.0,277.0) rotate(-90)"><path d="M0,-8 L5.6,-0.8 L2.0,-0.8 L2.0,8 L-2.0,8 L-2.0,-0.8 L-5.6,-0.8 Z" fill="#1f1f1c"/></g>
 <rect x="136" y="267" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
 <g transform="translate(146.0,277.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <rect x="92" y="289" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
 <g transform="translate(102.0,299.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <rect x="114" y="289" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="113.5" y="288.5" width="21" height="21" rx="3" fill="none" class="ln" stroke-width="3"/>
 <g transform="translate(124.0,299.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <rect x="136" y="289" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
 <g transform="translate(146.0,299.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
-<rect x="88" y="241" width="72" height="72" rx="6" fill="none" class="arrow" stroke-width="3"/>
 <text x="125.0" y="325" font-size="11" class="ink" text-anchor="middle">U</text>
 <rect x="20" y="317" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
 <g transform="translate(30.0,327.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
@@ -110,6 +114,7 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 <rect x="20" y="339" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
 <g transform="translate(30.0,349.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <rect x="42" y="339" width="20" height="20" rx="3" fill="#f08236" class="ln" stroke-width="1.5"/>
+<rect x="40.5" y="337.5" width="23" height="23" rx="4" fill="none" stroke="#f08236" stroke-width="3.5"/>
 <g transform="translate(52.0,349.0) rotate(90)"><path d="M0,-8 L5.6,-0.8 L2.0,-0.8 L2.0,8 L-2.0,8 L-2.0,-0.8 L-5.6,-0.8 Z" fill="#1f1f1c"/></g>
 <rect x="64" y="339" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
 <g transform="translate(74.0,349.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
@@ -123,22 +128,24 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 <rect x="92" y="317" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
 <g transform="translate(102.0,327.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <rect x="114" y="317" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="113.5" y="316.5" width="21" height="21" rx="3" fill="none" class="ln" stroke-width="3"/>
 <g transform="translate(124.0,327.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <rect x="136" y="317" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
 <g transform="translate(146.0,327.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <rect x="92" y="339" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
 <g transform="translate(102.0,349.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <rect x="114" y="339" width="20" height="20" rx="3" fill="#e3ec1c" class="ln" stroke-width="1.5"/>
+<rect x="113.5" y="338.5" width="21" height="21" rx="3" fill="none" class="ln" stroke-width="3"/>
 <g transform="translate(124.0,349.0) rotate(0)"><path d="M0,-8 L5.6,-0.8 L2.0,-0.8 L2.0,8 L-2.0,8 L-2.0,-0.8 L-5.6,-0.8 Z" fill="#1f1f1c"/></g>
 <rect x="136" y="339" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
 <g transform="translate(146.0,349.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <rect x="92" y="361" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
 <g transform="translate(102.0,371.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <rect x="114" y="361" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="113.5" y="360.5" width="21" height="21" rx="3" fill="none" class="ln" stroke-width="3"/>
 <g transform="translate(124.0,371.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <rect x="136" y="361" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
 <g transform="translate(146.0,371.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
-<rect x="88" y="313" width="72" height="72" rx="6" fill="none" class="arrow" stroke-width="3"/>
 <text x="125.0" y="397" font-size="11" class="ink" text-anchor="middle">F</text>
 <rect x="164" y="317" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
 <g transform="translate(174.0,327.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
@@ -161,34 +168,46 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 <text x="197.0" y="397" font-size="11" class="ink" text-anchor="middle">R</text>
 <text x="124" y="427" font-size="15" font-weight="600" class="ink" text-anchor="middle">U: turn it</text>
 <rect x="92" y="445" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="91.5" y="444.5" width="21" height="21" rx="3" fill="none" class="ln" stroke-width="3"/>
 <g transform="translate(102.0,455.0) rotate(90)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <rect x="114" y="445" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="113.5" y="444.5" width="21" height="21" rx="3" fill="none" class="ln" stroke-width="3"/>
 <g transform="translate(124.0,455.0) rotate(90)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <rect x="136" y="445" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="135.5" y="444.5" width="21" height="21" rx="3" fill="none" class="ln" stroke-width="3"/>
 <g transform="translate(146.0,455.0) rotate(90)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <rect x="92" y="467" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="91.5" y="466.5" width="21" height="21" rx="3" fill="none" class="ln" stroke-width="3"/>
 <g transform="translate(102.0,477.0) rotate(90)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <rect x="114" y="467" width="20" height="20" rx="3" fill="#2fa35f" class="ln" stroke-width="1.5"/>
+<rect x="112.5" y="465.5" width="23" height="23" rx="4" fill="none" stroke="#f08236" stroke-width="3.5"/>
 <g transform="translate(124.0,477.0) rotate(0)"><path d="M0,-8 L5.6,-0.8 L2.0,-0.8 L2.0,8 L-2.0,8 L-2.0,-0.8 L-5.6,-0.8 Z" fill="#1f1f1c"/></g>
 <rect x="136" y="467" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="135.5" y="466.5" width="21" height="21" rx="3" fill="none" class="ln" stroke-width="3"/>
 <g transform="translate(146.0,477.0) rotate(90)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <rect x="92" y="489" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="91.5" y="488.5" width="21" height="21" rx="3" fill="none" class="ln" stroke-width="3"/>
 <g transform="translate(102.0,499.0) rotate(90)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <rect x="114" y="489" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="113.5" y="488.5" width="21" height="21" rx="3" fill="none" class="ln" stroke-width="3"/>
 <g transform="translate(124.0,499.0) rotate(90)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <rect x="136" y="489" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="135.5" y="488.5" width="21" height="21" rx="3" fill="none" class="ln" stroke-width="3"/>
 <g transform="translate(146.0,499.0) rotate(90)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
-<rect x="88" y="441" width="72" height="72" rx="6" fill="none" class="arrow" stroke-width="3"/>
 <text x="125.0" y="525" font-size="11" class="ink" text-anchor="middle">U</text>
 <rect x="20" y="517" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="19.5" y="516.5" width="21" height="21" rx="3" fill="none" class="ln" stroke-width="3"/>
 <g transform="translate(30.0,527.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <rect x="42" y="517" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="41.5" y="516.5" width="21" height="21" rx="3" fill="none" class="ln" stroke-width="3"/>
 <g transform="translate(52.0,527.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <rect x="64" y="517" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="63.5" y="516.5" width="21" height="21" rx="3" fill="none" class="ln" stroke-width="3"/>
 <g transform="translate(74.0,527.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <rect x="20" y="539" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
 <g transform="translate(30.0,549.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <rect x="42" y="539" width="20" height="20" rx="3" fill="#f08236" class="ln" stroke-width="1.5"/>
+<rect x="40.5" y="537.5" width="23" height="23" rx="4" fill="none" stroke="#f08236" stroke-width="3.5"/>
 <g transform="translate(52.0,549.0) rotate(90)"><path d="M0,-8 L5.6,-0.8 L2.0,-0.8 L2.0,8 L-2.0,8 L-2.0,-0.8 L-5.6,-0.8 Z" fill="#1f1f1c"/></g>
 <rect x="64" y="539" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
 <g transform="translate(74.0,549.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
@@ -200,10 +219,13 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 <g transform="translate(74.0,571.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <text x="53.0" y="597" font-size="11" class="ink" text-anchor="middle">L</text>
 <rect x="92" y="517" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="91.5" y="516.5" width="21" height="21" rx="3" fill="none" class="ln" stroke-width="3"/>
 <g transform="translate(102.0,527.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <rect x="114" y="517" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="113.5" y="516.5" width="21" height="21" rx="3" fill="none" class="ln" stroke-width="3"/>
 <g transform="translate(124.0,527.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <rect x="136" y="517" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="135.5" y="516.5" width="21" height="21" rx="3" fill="none" class="ln" stroke-width="3"/>
 <g transform="translate(146.0,527.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <rect x="92" y="539" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
 <g transform="translate(102.0,549.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
@@ -219,10 +241,13 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 <g transform="translate(146.0,571.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <text x="125.0" y="597" font-size="11" class="ink" text-anchor="middle">F</text>
 <rect x="164" y="517" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="163.5" y="516.5" width="21" height="21" rx="3" fill="none" class="ln" stroke-width="3"/>
 <g transform="translate(174.0,527.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <rect x="186" y="517" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="185.5" y="516.5" width="21" height="21" rx="3" fill="none" class="ln" stroke-width="3"/>
 <g transform="translate(196.0,527.0) rotate(180)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <rect x="208" y="517" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="207.5" y="516.5" width="21" height="21" rx="3" fill="none" class="ln" stroke-width="3"/>
 <g transform="translate(218.0,527.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <rect x="164" y="539" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
 <g transform="translate(174.0,549.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
@@ -241,22 +266,24 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 <rect x="92" y="645" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
 <g transform="translate(102.0,655.0) rotate(90)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <rect x="114" y="645" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="113.5" y="644.5" width="21" height="21" rx="3" fill="none" class="ln" stroke-width="3"/>
 <g transform="translate(124.0,655.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <rect x="136" y="645" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
 <g transform="translate(146.0,655.0) rotate(90)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <rect x="92" y="667" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
 <g transform="translate(102.0,677.0) rotate(90)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <rect x="114" y="667" width="20" height="20" rx="3" fill="#f4f4f0" class="ln" stroke-width="1.5"/>
+<rect x="113.5" y="666.5" width="21" height="21" rx="3" fill="none" class="ln" stroke-width="3"/>
 <g transform="translate(124.0,677.0) rotate(0)"><path d="M0,-8 L5.6,-0.8 L2.0,-0.8 L2.0,8 L-2.0,8 L-2.0,-0.8 L-5.6,-0.8 Z" fill="#1f1f1c"/></g>
 <rect x="136" y="667" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
 <g transform="translate(146.0,677.0) rotate(90)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <rect x="92" y="689" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
 <g transform="translate(102.0,699.0) rotate(90)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <rect x="114" y="689" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="113.5" y="688.5" width="21" height="21" rx="3" fill="none" class="ln" stroke-width="3"/>
 <g transform="translate(124.0,699.0) rotate(180)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <rect x="136" y="689" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
 <g transform="translate(146.0,699.0) rotate(90)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
-<rect x="88" y="641" width="72" height="72" rx="6" fill="none" class="arrow" stroke-width="3"/>
 <text x="125.0" y="725" font-size="11" class="ink" text-anchor="middle">U</text>
 <rect x="20" y="717" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
 <g transform="translate(30.0,727.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
@@ -267,6 +294,7 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 <rect x="20" y="739" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
 <g transform="translate(30.0,749.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <rect x="42" y="739" width="20" height="20" rx="3" fill="#f08236" class="ln" stroke-width="1.5"/>
+<rect x="40.5" y="737.5" width="23" height="23" rx="4" fill="none" stroke="#f08236" stroke-width="3.5"/>
 <g transform="translate(52.0,749.0) rotate(90)"><path d="M0,-8 L5.6,-0.8 L2.0,-0.8 L2.0,8 L-2.0,8 L-2.0,-0.8 L-5.6,-0.8 Z" fill="#1f1f1c"/></g>
 <rect x="64" y="739" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
 <g transform="translate(74.0,749.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
@@ -280,22 +308,24 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 <rect x="92" y="717" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
 <g transform="translate(102.0,727.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <rect x="114" y="717" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="113.5" y="716.5" width="21" height="21" rx="3" fill="none" class="ln" stroke-width="3"/>
 <g transform="translate(124.0,727.0) rotate(90)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <rect x="136" y="717" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
 <g transform="translate(146.0,727.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <rect x="92" y="739" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
 <g transform="translate(102.0,749.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <rect x="114" y="739" width="20" height="20" rx="3" fill="#2fa35f" class="ln" stroke-width="1.5"/>
+<rect x="112.5" y="737.5" width="23" height="23" rx="4" fill="none" stroke="#f08236" stroke-width="3.5"/>
 <g transform="translate(124.0,749.0) rotate(0)"><path d="M0,-8 L5.6,-0.8 L2.0,-0.8 L2.0,8 L-2.0,8 L-2.0,-0.8 L-5.6,-0.8 Z" fill="#1f1f1c"/></g>
 <rect x="136" y="739" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
 <g transform="translate(146.0,749.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <rect x="92" y="761" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
 <g transform="translate(102.0,771.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <rect x="114" y="761" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="113.5" y="760.5" width="21" height="21" rx="3" fill="none" class="ln" stroke-width="3"/>
 <g transform="translate(124.0,771.0) rotate(90)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <rect x="136" y="761" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
 <g transform="translate(146.0,771.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
-<rect x="88" y="713" width="72" height="72" rx="6" fill="none" class="arrow" stroke-width="3"/>
 <text x="125.0" y="797" font-size="11" class="ink" text-anchor="middle">F</text>
 <rect x="164" y="717" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
 <g transform="translate(174.0,727.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
@@ -343,10 +373,13 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 <rect x="64" y="917" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
 <g transform="translate(74.0,927.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <rect x="20" y="939" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="19.5" y="938.5" width="21" height="21" rx="3" fill="none" class="ln" stroke-width="3"/>
 <g transform="translate(30.0,949.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <rect x="42" y="939" width="20" height="20" rx="3" fill="#2f7fd0" class="ln" stroke-width="1.5"/>
+<rect x="41.5" y="938.5" width="21" height="21" rx="3" fill="none" class="ln" stroke-width="3"/>
 <g transform="translate(52.0,949.0) rotate(0)"><path d="M0,-8 L5.6,-0.8 L2.0,-0.8 L2.0,8 L-2.0,8 L-2.0,-0.8 L-5.6,-0.8 Z" fill="#1f1f1c"/></g>
 <rect x="64" y="939" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="63.5" y="938.5" width="21" height="21" rx="3" fill="none" class="ln" stroke-width="3"/>
 <g transform="translate(74.0,949.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <rect x="20" y="961" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
 <g transform="translate(30.0,971.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
@@ -354,7 +387,6 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 <g transform="translate(52.0,971.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <rect x="64" y="961" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
 <g transform="translate(74.0,971.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
-<rect x="16" y="913" width="72" height="72" rx="6" fill="none" class="arrow" stroke-width="3"/>
 <text x="53.0" y="997" font-size="11" class="ink" text-anchor="middle">L</text>
 <rect x="92" y="917" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
 <g transform="translate(102.0,927.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
@@ -363,10 +395,13 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 <rect x="136" y="917" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
 <g transform="translate(146.0,927.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <rect x="92" y="939" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="91.5" y="938.5" width="21" height="21" rx="3" fill="none" class="ln" stroke-width="3"/>
 <g transform="translate(102.0,949.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <rect x="114" y="939" width="20" height="20" rx="3" fill="#f08236" class="ln" stroke-width="1.5"/>
+<rect x="112.5" y="937.5" width="23" height="23" rx="4" fill="none" stroke="#f08236" stroke-width="3.5"/>
 <g transform="translate(124.0,949.0) rotate(90)"><path d="M0,-8 L5.6,-0.8 L2.0,-0.8 L2.0,8 L-2.0,8 L-2.0,-0.8 L-5.6,-0.8 Z" fill="#1f1f1c"/></g>
 <rect x="136" y="939" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="135.5" y="938.5" width="21" height="21" rx="3" fill="none" class="ln" stroke-width="3"/>
 <g transform="translate(146.0,949.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <rect x="92" y="961" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
 <g transform="translate(102.0,971.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
@@ -374,7 +409,6 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 <g transform="translate(124.0,971.0) rotate(90)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <rect x="136" y="961" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
 <g transform="translate(146.0,971.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
-<rect x="88" y="913" width="72" height="72" rx="6" fill="none" class="arrow" stroke-width="3"/>
 <text x="125.0" y="997" font-size="11" class="ink" text-anchor="middle">F</text>
 <rect x="164" y="917" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
 <g transform="translate(174.0,927.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
@@ -383,10 +417,13 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 <rect x="208" y="917" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
 <g transform="translate(218.0,927.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <rect x="164" y="939" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="163.5" y="938.5" width="21" height="21" rx="3" fill="none" class="ln" stroke-width="3"/>
 <g transform="translate(174.0,949.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <rect x="186" y="939" width="20" height="20" rx="3" fill="#2fa35f" class="ln" stroke-width="1.5"/>
+<rect x="184.5" y="937.5" width="23" height="23" rx="4" fill="none" stroke="#f08236" stroke-width="3.5"/>
 <g transform="translate(196.0,949.0) rotate(0)"><path d="M0,-8 L5.6,-0.8 L2.0,-0.8 L2.0,8 L-2.0,8 L-2.0,-0.8 L-5.6,-0.8 Z" fill="#1f1f1c"/></g>
 <rect x="208" y="939" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="207.5" y="938.5" width="21" height="21" rx="3" fill="none" class="ln" stroke-width="3"/>
 <g transform="translate(218.0,949.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <rect x="164" y="961" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
 <g transform="translate(174.0,971.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
@@ -394,28 +431,29 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 <g transform="translate(196.0,971.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <rect x="208" y="961" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
 <g transform="translate(218.0,971.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
-<rect x="160" y="913" width="72" height="72" rx="6" fill="none" class="arrow" stroke-width="3"/>
 <text x="197.0" y="997" font-size="11" class="ink" text-anchor="middle">R</text>
 <text x="124" y="1027" font-size="15" font-weight="600" class="ink" text-anchor="middle">M': it goes to the top</text>
 <rect x="92" y="1045" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
 <g transform="translate(102.0,1055.0) rotate(90)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <rect x="114" y="1045" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="113.5" y="1044.5" width="21" height="21" rx="3" fill="none" class="ln" stroke-width="3"/>
 <g transform="translate(124.0,1055.0) rotate(90)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <rect x="136" y="1045" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
 <g transform="translate(146.0,1055.0) rotate(90)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <rect x="92" y="1067" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
 <g transform="translate(102.0,1077.0) rotate(90)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <rect x="114" y="1067" width="20" height="20" rx="3" fill="#f08236" class="ln" stroke-width="1.5"/>
+<rect x="112.5" y="1065.5" width="23" height="23" rx="4" fill="none" stroke="#f08236" stroke-width="3.5"/>
 <g transform="translate(124.0,1077.0) rotate(90)"><path d="M0,-8 L5.6,-0.8 L2.0,-0.8 L2.0,8 L-2.0,8 L-2.0,-0.8 L-5.6,-0.8 Z" fill="#1f1f1c"/></g>
 <rect x="136" y="1067" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
 <g transform="translate(146.0,1077.0) rotate(90)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <rect x="92" y="1089" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
 <g transform="translate(102.0,1099.0) rotate(90)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <rect x="114" y="1089" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="113.5" y="1088.5" width="21" height="21" rx="3" fill="none" class="ln" stroke-width="3"/>
 <g transform="translate(124.0,1099.0) rotate(90)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <rect x="136" y="1089" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
 <g transform="translate(146.0,1099.0) rotate(90)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
-<rect x="88" y="1041" width="72" height="72" rx="6" fill="none" class="arrow" stroke-width="3"/>
 <text x="125.0" y="1125" font-size="11" class="ink" text-anchor="middle">U</text>
 <rect x="20" y="1117" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
 <g transform="translate(30.0,1127.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
@@ -439,22 +477,24 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 <rect x="92" y="1117" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
 <g transform="translate(102.0,1127.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <rect x="114" y="1117" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="113.5" y="1116.5" width="21" height="21" rx="3" fill="none" class="ln" stroke-width="3"/>
 <g transform="translate(124.0,1127.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <rect x="136" y="1117" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
 <g transform="translate(146.0,1127.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <rect x="92" y="1139" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
 <g transform="translate(102.0,1149.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <rect x="114" y="1139" width="20" height="20" rx="3" fill="#e3ec1c" class="ln" stroke-width="1.5"/>
+<rect x="113.5" y="1138.5" width="21" height="21" rx="3" fill="none" class="ln" stroke-width="3"/>
 <g transform="translate(124.0,1149.0) rotate(0)"><path d="M0,-8 L5.6,-0.8 L2.0,-0.8 L2.0,8 L-2.0,8 L-2.0,-0.8 L-5.6,-0.8 Z" fill="#1f1f1c"/></g>
 <rect x="136" y="1139" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
 <g transform="translate(146.0,1149.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <rect x="92" y="1161" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
 <g transform="translate(102.0,1171.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <rect x="114" y="1161" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="113.5" y="1160.5" width="21" height="21" rx="3" fill="none" class="ln" stroke-width="3"/>
 <g transform="translate(124.0,1171.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <rect x="136" y="1161" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
 <g transform="translate(146.0,1171.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
-<rect x="88" y="1113" width="72" height="72" rx="6" fill="none" class="arrow" stroke-width="3"/>
 <text x="125.0" y="1197" font-size="11" class="ink" text-anchor="middle">F</text>
 <rect x="164" y="1117" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
 <g transform="translate(174.0,1127.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
@@ -465,6 +505,7 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 <rect x="164" y="1139" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
 <g transform="translate(174.0,1149.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <rect x="186" y="1139" width="20" height="20" rx="3" fill="#2fa35f" class="ln" stroke-width="1.5"/>
+<rect x="184.5" y="1137.5" width="23" height="23" rx="4" fill="none" stroke="#f08236" stroke-width="3.5"/>
 <g transform="translate(196.0,1149.0) rotate(0)"><path d="M0,-8 L5.6,-0.8 L2.0,-0.8 L2.0,8 L-2.0,8 L-2.0,-0.8 L-5.6,-0.8 Z" fill="#1f1f1c"/></g>
 <rect x="208" y="1139" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
 <g transform="translate(218.0,1149.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
@@ -477,30 +518,41 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 <text x="197.0" y="1197" font-size="11" class="ink" text-anchor="middle">R</text>
 <text x="124" y="1227" font-size="15" font-weight="600" class="ink" text-anchor="middle">U': turn it back</text>
 <rect x="92" y="1245" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="91.5" y="1244.5" width="21" height="21" rx="3" fill="none" class="ln" stroke-width="3"/>
 <g transform="translate(102.0,1255.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <rect x="114" y="1245" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="113.5" y="1244.5" width="21" height="21" rx="3" fill="none" class="ln" stroke-width="3"/>
 <g transform="translate(124.0,1255.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <rect x="136" y="1245" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="135.5" y="1244.5" width="21" height="21" rx="3" fill="none" class="ln" stroke-width="3"/>
 <g transform="translate(146.0,1255.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <rect x="92" y="1267" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="91.5" y="1266.5" width="21" height="21" rx="3" fill="none" class="ln" stroke-width="3"/>
 <g transform="translate(102.0,1277.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <rect x="114" y="1267" width="20" height="20" rx="3" fill="#f08236" class="ln" stroke-width="1.5"/>
+<rect x="112.5" y="1265.5" width="23" height="23" rx="4" fill="none" stroke="#f08236" stroke-width="3.5"/>
 <g transform="translate(124.0,1277.0) rotate(0)"><path d="M0,-8 L5.6,-0.8 L2.0,-0.8 L2.0,8 L-2.0,8 L-2.0,-0.8 L-5.6,-0.8 Z" fill="#1f1f1c"/></g>
 <rect x="136" y="1267" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="135.5" y="1266.5" width="21" height="21" rx="3" fill="none" class="ln" stroke-width="3"/>
 <g transform="translate(146.0,1277.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <rect x="92" y="1289" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="91.5" y="1288.5" width="21" height="21" rx="3" fill="none" class="ln" stroke-width="3"/>
 <g transform="translate(102.0,1299.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <rect x="114" y="1289" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="113.5" y="1288.5" width="21" height="21" rx="3" fill="none" class="ln" stroke-width="3"/>
 <g transform="translate(124.0,1299.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <rect x="136" y="1289" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="135.5" y="1288.5" width="21" height="21" rx="3" fill="none" class="ln" stroke-width="3"/>
 <g transform="translate(146.0,1299.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
-<rect x="88" y="1241" width="72" height="72" rx="6" fill="none" class="arrow" stroke-width="3"/>
 <text x="125.0" y="1325" font-size="11" class="ink" text-anchor="middle">U</text>
 <rect x="20" y="1317" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="19.5" y="1316.5" width="21" height="21" rx="3" fill="none" class="ln" stroke-width="3"/>
 <g transform="translate(30.0,1327.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <rect x="42" y="1317" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="41.5" y="1316.5" width="21" height="21" rx="3" fill="none" class="ln" stroke-width="3"/>
 <g transform="translate(52.0,1327.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <rect x="64" y="1317" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="63.5" y="1316.5" width="21" height="21" rx="3" fill="none" class="ln" stroke-width="3"/>
 <g transform="translate(74.0,1327.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <rect x="20" y="1339" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
 <g transform="translate(30.0,1349.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
@@ -516,10 +568,13 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 <g transform="translate(74.0,1371.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <text x="53.0" y="1397" font-size="11" class="ink" text-anchor="middle">L</text>
 <rect x="92" y="1317" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="91.5" y="1316.5" width="21" height="21" rx="3" fill="none" class="ln" stroke-width="3"/>
 <g transform="translate(102.0,1327.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <rect x="114" y="1317" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="113.5" y="1316.5" width="21" height="21" rx="3" fill="none" class="ln" stroke-width="3"/>
 <g transform="translate(124.0,1327.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <rect x="136" y="1317" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="135.5" y="1316.5" width="21" height="21" rx="3" fill="none" class="ln" stroke-width="3"/>
 <g transform="translate(146.0,1327.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <rect x="92" y="1339" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
 <g transform="translate(102.0,1349.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
@@ -535,14 +590,18 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 <g transform="translate(146.0,1371.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <text x="125.0" y="1397" font-size="11" class="ink" text-anchor="middle">F</text>
 <rect x="164" y="1317" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="163.5" y="1316.5" width="21" height="21" rx="3" fill="none" class="ln" stroke-width="3"/>
 <g transform="translate(174.0,1327.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <rect x="186" y="1317" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="185.5" y="1316.5" width="21" height="21" rx="3" fill="none" class="ln" stroke-width="3"/>
 <g transform="translate(196.0,1327.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <rect x="208" y="1317" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="207.5" y="1316.5" width="21" height="21" rx="3" fill="none" class="ln" stroke-width="3"/>
 <g transform="translate(218.0,1327.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <rect x="164" y="1339" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
 <g transform="translate(174.0,1349.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <rect x="186" y="1339" width="20" height="20" rx="3" fill="#2fa35f" class="ln" stroke-width="1.5"/>
+<rect x="184.5" y="1337.5" width="23" height="23" rx="4" fill="none" stroke="#f08236" stroke-width="3.5"/>
 <g transform="translate(196.0,1349.0) rotate(0)"><path d="M0,-8 L5.6,-0.8 L2.0,-0.8 L2.0,8 L-2.0,8 L-2.0,-0.8 L-5.6,-0.8 Z" fill="#1f1f1c"/></g>
 <rect x="208" y="1339" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
 <g transform="translate(218.0,1349.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
@@ -557,22 +616,24 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 <rect x="92" y="1445" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
 <g transform="translate(102.0,1455.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <rect x="114" y="1445" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="113.5" y="1444.5" width="21" height="21" rx="3" fill="none" class="ln" stroke-width="3"/>
 <g transform="translate(124.0,1455.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <rect x="136" y="1445" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
 <g transform="translate(146.0,1455.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <rect x="92" y="1467" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
 <g transform="translate(102.0,1477.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <rect x="114" y="1467" width="20" height="20" rx="3" fill="#f4f4f0" class="ln" stroke-width="1.5"/>
+<rect x="113.5" y="1466.5" width="21" height="21" rx="3" fill="none" class="ln" stroke-width="3"/>
 <g transform="translate(124.0,1477.0) rotate(0)"><path d="M0,-8 L5.6,-0.8 L2.0,-0.8 L2.0,8 L-2.0,8 L-2.0,-0.8 L-5.6,-0.8 Z" fill="#1f1f1c"/></g>
 <rect x="136" y="1467" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
 <g transform="translate(146.0,1477.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <rect x="92" y="1489" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
 <g transform="translate(102.0,1499.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <rect x="114" y="1489" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="113.5" y="1488.5" width="21" height="21" rx="3" fill="none" class="ln" stroke-width="3"/>
 <g transform="translate(124.0,1499.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <rect x="136" y="1489" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
 <g transform="translate(146.0,1499.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
-<rect x="88" y="1441" width="72" height="72" rx="6" fill="none" class="arrow" stroke-width="3"/>
 <text x="125.0" y="1525" font-size="11" class="ink" text-anchor="middle">U</text>
 <rect x="20" y="1517" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
 <g transform="translate(30.0,1527.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
@@ -596,22 +657,24 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 <rect x="92" y="1517" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
 <g transform="translate(102.0,1527.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <rect x="114" y="1517" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="113.5" y="1516.5" width="21" height="21" rx="3" fill="none" class="ln" stroke-width="3"/>
 <g transform="translate(124.0,1527.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <rect x="136" y="1517" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
 <g transform="translate(146.0,1527.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <rect x="92" y="1539" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
 <g transform="translate(102.0,1549.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <rect x="114" y="1539" width="20" height="20" rx="3" fill="#f08236" class="ln" stroke-width="1.5"/>
+<rect x="112.5" y="1537.5" width="23" height="23" rx="4" fill="none" stroke="#f08236" stroke-width="3.5"/>
 <g transform="translate(124.0,1549.0) rotate(0)"><path d="M0,-8 L5.6,-0.8 L2.0,-0.8 L2.0,8 L-2.0,8 L-2.0,-0.8 L-5.6,-0.8 Z" fill="#1f1f1c"/></g>
 <rect x="136" y="1539" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
 <g transform="translate(146.0,1549.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <rect x="92" y="1561" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
 <g transform="translate(102.0,1571.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <rect x="114" y="1561" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="113.5" y="1560.5" width="21" height="21" rx="3" fill="none" class="ln" stroke-width="3"/>
 <g transform="translate(124.0,1571.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <rect x="136" y="1561" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
 <g transform="translate(146.0,1571.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
-<rect x="88" y="1513" width="72" height="72" rx="6" fill="none" class="arrow" stroke-width="3"/>
 <text x="125.0" y="1597" font-size="11" class="ink" text-anchor="middle">F</text>
 <rect x="164" y="1517" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
 <g transform="translate(174.0,1527.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
@@ -622,6 +685,7 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 <rect x="164" y="1539" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
 <g transform="translate(174.0,1549.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <rect x="186" y="1539" width="20" height="20" rx="3" fill="#2fa35f" class="ln" stroke-width="1.5"/>
+<rect x="184.5" y="1537.5" width="23" height="23" rx="4" fill="none" stroke="#f08236" stroke-width="3.5"/>
 <g transform="translate(196.0,1549.0) rotate(0)"><path d="M0,-8 L5.6,-0.8 L2.0,-0.8 L2.0,8 L-2.0,8 L-2.0,-0.8 L-5.6,-0.8 Z" fill="#1f1f1c"/></g>
 <rect x="208" y="1539" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
 <g transform="translate(218.0,1549.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
@@ -659,10 +723,13 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 <rect x="64" y="1717" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
 <g transform="translate(74.0,1727.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <rect x="20" y="1739" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="19.5" y="1738.5" width="21" height="21" rx="3" fill="none" class="ln" stroke-width="3"/>
 <g transform="translate(30.0,1749.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <rect x="42" y="1739" width="20" height="20" rx="3" fill="#f08236" class="ln" stroke-width="1.5"/>
+<rect x="40.5" y="1737.5" width="23" height="23" rx="4" fill="none" stroke="#f08236" stroke-width="3.5"/>
 <g transform="translate(52.0,1749.0) rotate(0)"><path d="M0,-8 L5.6,-0.8 L2.0,-0.8 L2.0,8 L-2.0,8 L-2.0,-0.8 L-5.6,-0.8 Z" fill="#1f1f1c"/></g>
 <rect x="64" y="1739" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="63.5" y="1738.5" width="21" height="21" rx="3" fill="none" class="ln" stroke-width="3"/>
 <g transform="translate(74.0,1749.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <rect x="20" y="1761" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
 <g transform="translate(30.0,1771.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
@@ -670,7 +737,6 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 <g transform="translate(52.0,1771.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <rect x="64" y="1761" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
 <g transform="translate(74.0,1771.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
-<rect x="16" y="1713" width="72" height="72" rx="6" fill="none" class="arrow" stroke-width="3"/>
 <text x="53.0" y="1797" font-size="11" class="ink" text-anchor="middle">L</text>
 <rect x="92" y="1717" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
 <g transform="translate(102.0,1727.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
@@ -679,10 +745,13 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 <rect x="136" y="1717" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
 <g transform="translate(146.0,1727.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <rect x="92" y="1739" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="91.5" y="1738.5" width="21" height="21" rx="3" fill="none" class="ln" stroke-width="3"/>
 <g transform="translate(102.0,1749.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <rect x="114" y="1739" width="20" height="20" rx="3" fill="#2fa35f" class="ln" stroke-width="1.5"/>
+<rect x="112.5" y="1737.5" width="23" height="23" rx="4" fill="none" stroke="#f08236" stroke-width="3.5"/>
 <g transform="translate(124.0,1749.0) rotate(0)"><path d="M0,-8 L5.6,-0.8 L2.0,-0.8 L2.0,8 L-2.0,8 L-2.0,-0.8 L-5.6,-0.8 Z" fill="#1f1f1c"/></g>
 <rect x="136" y="1739" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="135.5" y="1738.5" width="21" height="21" rx="3" fill="none" class="ln" stroke-width="3"/>
 <g transform="translate(146.0,1749.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <rect x="92" y="1761" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
 <g transform="translate(102.0,1771.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
@@ -690,7 +759,6 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 <g transform="translate(124.0,1771.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <rect x="136" y="1761" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
 <g transform="translate(146.0,1771.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
-<rect x="88" y="1713" width="72" height="72" rx="6" fill="none" class="arrow" stroke-width="3"/>
 <text x="125.0" y="1797" font-size="11" class="ink" text-anchor="middle">F</text>
 <rect x="164" y="1717" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
 <g transform="translate(174.0,1727.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
@@ -699,10 +767,13 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 <rect x="208" y="1717" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
 <g transform="translate(218.0,1727.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <rect x="164" y="1739" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="163.5" y="1738.5" width="21" height="21" rx="3" fill="none" class="ln" stroke-width="3"/>
 <g transform="translate(174.0,1749.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <rect x="186" y="1739" width="20" height="20" rx="3" fill="#d8312c" class="ln" stroke-width="1.5"/>
+<rect x="185.5" y="1738.5" width="21" height="21" rx="3" fill="none" class="ln" stroke-width="3"/>
 <g transform="translate(196.0,1749.0) rotate(0)"><path d="M0,-8 L5.6,-0.8 L2.0,-0.8 L2.0,8 L-2.0,8 L-2.0,-0.8 L-5.6,-0.8 Z" fill="#1f1f1c"/></g>
 <rect x="208" y="1739" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
+<rect x="207.5" y="1738.5" width="21" height="21" rx="3" fill="none" class="ln" stroke-width="3"/>
 <g transform="translate(218.0,1749.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <rect x="164" y="1761" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
 <g transform="translate(174.0,1771.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
@@ -710,5 +781,4 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 <g transform="translate(196.0,1771.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
 <rect x="208" y="1761" width="20" height="20" rx="3" class="grey ln" stroke-width="1.5"/>
 <g transform="translate(218.0,1771.0) rotate(0)"><path d="M0,7 L0,-5" stroke="#4a4944" stroke-width="1.3" fill="none"/><path d="M0,-7 L3.1,-2.4 L-3.1,-2.4 Z" fill="#4a4944"/></g>
-<rect x="160" y="1713" width="72" height="72" rx="6" fill="none" class="arrow" stroke-width="3"/>
 <text x="197.0" y="1797" font-size="11" class="ink" text-anchor="middle">R</text></svg>

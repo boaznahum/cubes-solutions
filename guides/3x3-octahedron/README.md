@@ -8,10 +8,9 @@ A 3x3 cube mechanism inside an octahedron, also called Trajber's Octahedron.
 
 | File | What it is |
 | --- | --- |
-| `index.html` | The page: the pieces, how to hold it, notation, the 180° tip fix, why it works |
+| `index.html` | The page: the pieces, how to hold it, notation, solving with the tips right, the 180° tip fix, why it works |
 | `model.py` | The puzzle model; checks every sequence on the page |
-| `figures.py` | Draws `img/hold.svg`, `img/turns.svg`, `img/fix.svg` and `img/icon.svg`. The three turns come twice: `img/turns.svg` 2 wide for phones and `img/turns-wide.svg` 3 wide for screens 700px and up, and in print; the page's `<picture>` picks the wide one |
-| `img/photo-tip.jpg` | Boaz's puzzle, looking at one tip |
+| `figures.py` | Draws every SVG in `img/` from `model.py` states (sticker colours come from the model): `hold`, `turns`, `fix`, `colours` (solved, from above and below), `sides` (the side-tip flow: forks into three cases and joins again), `corner` (a top triangle going up) and `icon`. The three turns come twice: `img/turns.svg` 2 wide for phones and `img/turns-wide.svg` 3 wide for screens 700px and up, and in print; the page's `<picture>` picks the wide one |
 
 ## Pieces
 
@@ -27,9 +26,10 @@ Hold the tip to fix up (U). Any other tip faces you (F); R and L are the tips on
 
 ## Colours (from Boaz's photos)
 
-Around the tip in the photos, clockwise seen from outside: pink, blue, orange, yellow. The tip's four stickers were each on the opposite face (the tip was turned 180°). The other four faces' colours aren't known yet. The icon's two lower colours are made up.
+Upper half, clockwise seen from above: orange, yellow, pink, blue. Lower half, clockwise seen from below: purple, white, red, green. Purple is under orange. Read off Boaz's photos (`img/photo-tip-turned.png`, `img/photo-bottom.png`, 2026-12-17, background removed with rembg `isnet-general-use`; the mask was filled to its convex outline because rembg left the light stickers half transparent).
 
 ## Assumptions (from photos, not yet checked on the puzzle)
+- The drawings: each face has 7 stickers (a rhombus at each tip, a strip along each edge, a triangle in the middle). The cut position (`A` in `figures.py`) is read off the photos.
 
 - The mechanism is a plain 3x3 with its axes through the tips, so each turn is 90° around a tip.
 - The turning part around a tip is one third of the puzzle, as on a 3x3 (the pictures draw the cut at an approximate depth).
@@ -40,6 +40,11 @@ Around the tip in the photos, clockwise seen from outside: pink, blue, orange, y
 | Name | Moves | Effect |
 | --- | --- | --- |
 | Tip fix | `(U R L U2 R' L') ×2` | turns only the top tip, 180°. Same result whichever side tip faces you |
+| Side tip in front | `F2 D`, then `F`, `F2` or `F'`, then `D' F2` | parks the cross edge, turns the front tip until it is upside down, brings the edge back (the last `F2` flips the tip right). The model checks all three, that the cross is out of the front layer while `F` turns, and that the three middle turns all reach the same state |
+| Triangle up | `D' R' D R` | the triangle on the lower face under the upper front right face goes up into it; rest of the top layer and all tips stay |
+| Triangle down | `R' D' R D` | the reverse: takes a wrong top triangle down |
+
+The model also checks that the beginner 3x3 page's layer 2 and 3 sequences (its steps 3 to 5) never turn a side tip or the bottom tip, which the page's Step 4 relies on.
 
 `model.py` also checks the turn directions used on the page, and that tip quarter turns and face-triangle swap parity always match (300 random scrambles). That's the reason a single tip at 90° can't happen.
 
@@ -50,5 +55,10 @@ Around the tip in the photos, clockwise seen from outside: pink, blue, orange, y
 
 ## Open items
 
-- A full solving method.
-- Colours of the four lower faces; check the assumptions on the real puzzle.
+
+- Try the solving steps on the real puzzle.
+- Check the assumptions on the real puzzle.
+
+## Picture versions
+
+Picture links carry a version tag (`img/x.svg?v=3`) so browsers fetch new pictures. When you re-run `figures.py` and a picture changes, raise the number in `index.html`.

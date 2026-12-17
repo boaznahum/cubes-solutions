@@ -30,7 +30,7 @@ Written 2026-12-06 at Boaz's request. He opened the old session in the wrong pro
 Live: https://boaznahum.github.io/cubes-solutions/guides/polaris-cube/
 
 - Done and on the page: the pieces and their names, the turning position, a turn and what it cuts, a twist, Step 2 (stars: the algorithm, the rule for all six stars, the cases table), Step 3 (leaves: the elevator, the far corner, both corners at once, the last corner in both twist directions).
-- Not written: Step 1 (corners).
+- Step 1 (corners): links to Step 1 of the Skewb page (2026-12-17), checked by `check_corners_from_skewb`. Not tried on the real Polaris yet.
 - Boaz was reviewing the page and sending corrections one at a time. That review is paused for the drawing work below.
 - Waiting on Boaz (not urgent): try the anticlockwise last-corner sequence on the puzzle; try "Solving all six stars" by hand; confirm my reading of the two photos `case13-*.jpg`.
 
@@ -77,7 +77,8 @@ Boaz has **not yet answered** whether that list (point 7) matches what turns on 
 
 Next steps, one at a time:
 
-1. Ask again: does `review/08-what-turns.jpg` match what turns on his puzzle?
+1. ~~Ask again: does `review/08-what-turns.jpg` match what turns on his puzzle?~~ **Yes, it matches** (Boaz, 2026-12-16).
+   (2026-12-16: I tried a straight-on drawing of one face in the cube shape next to the photo. Boaz: "not even close"; stick to the along-the-cut view of `review/07` and `08`. Do not go back to the straight-on face.)
 2. Then the leaves' position: on the labelled picture (`review/07-...`), where is leaf 15 + 20 different on the real puzzle? (Nearer the star's inner corner n? Shorter? Lower, under the star's edge?)
 3. Then draw the Right corner's turn in stages in the along-the-cut view (`turning=`) for him to check.
 4. Only when he is satisfied with the drawings: use the generator for the page's pictures (`figures.py`), replacing the flat SVG drawings he finds unrealistic. He named "the first cube in the turn description" as not good.

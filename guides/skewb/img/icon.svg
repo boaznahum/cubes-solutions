@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Skewb">
+<polygon points="32.0,2.0 58.0,17.0 32.0,32.0 6.0,17.0" fill="#26262a"/>
+<polygon points="32.0,2.8 21.1,9.1 42.9,9.1" fill="#f2d21b"/>
+<polygon points="7.4,17.0 18.3,10.7 18.3,23.3" fill="#f2d21b"/>
+<polygon points="56.6,17.0 45.7,23.3 45.7,10.7" fill="#f2d21b"/>
+<polygon points="32.0,31.2 42.9,24.9 21.1,24.9" fill="#f2d21b"/>
+<polygon points="42.9,23.3 21.1,23.3 21.1,10.7 42.9,10.7" fill="#f2d21b"/>
+<polygon points="6.0,47.0 32.0,62.0 32.0,32.0 6.0,17.0" fill="#26262a"/>
+<polygon points="6.7,46.6 6.7,34.0 17.6,52.9" fill="#2f7fd0"/>
+<polygon points="6.7,18.2 6.7,30.8 17.6,24.5" fill="#2f7fd0"/>
+<polygon points="31.3,60.8 31.3,48.2 20.4,54.5" fill="#2f7fd0"/>
+<polygon points="31.3,32.4 31.3,45.0 20.4,26.1" fill="#2f7fd0"/>
+<polygon points="29.9,45.8 19.0,26.9 8.1,33.2 19.0,52.1" fill="#2f7fd0"/>
+<polygon points="58.0,47.0 58.0,17.0 32.0,32.0 32.0,62.0" fill="#26262a"/>
+<polygon points="57.3,46.6 46.4,52.9 57.3,34.0" fill="#d8312c"/>
+<polygon points="32.7,60.8 43.6,54.5 32.7,48.2" fill="#d8312c"/>
+<polygon points="57.3,18.2 46.4,24.5 57.3,30.8" fill="#d8312c"/>
+<polygon points="32.7,32.4 43.6,26.1 32.7,45.0" fill="#d8312c"/>
+<polygon points="45.0,26.9 34.1,45.8 45.0,52.1 55.9,33.2" fill="#d8312c"/>
+</svg>
