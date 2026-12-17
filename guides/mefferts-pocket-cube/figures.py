@@ -585,6 +585,38 @@ def fig_xy():
     f.save('xy-turns.svg')
 
 
+def fig_step5_right():
+    """Step 5, flipped edges on the right, picture by picture: x, y, Algorithm 3,
+    y' x' (Boaz: "x y put the small corner in a different location, draw it").
+    The start is Boaz's puzzle from his photo (2026-12-17)."""
+    name, b, m = M.step_examples()[5][2]
+    assert name == 'Flipped edges on the right' and m == "x y " + M.ALG3 + " y' x'"
+    tr = (at(b, M.EDGES['UR']), at(b, M.EDGES['FR']))
+    steps = [("Start: flipped on the right", b), ("1. after x", M.applied(b, "x")),
+             ("2. after x y", M.applied(b, "x y")),
+             ("3. after Algorithm 3", M.applied(b, "x y " + M.ALG3)),
+             ("4. after y' x': solved", M.applied(b, m))]
+    assert M.looks_solved(steps[-1][1])
+    notes = [["the two flipped edges", "are on the right face"],
+             ["small cubes at the", "top back right"],
+             ["small cubes back at the top front right,", "J on the right; flipped edges in front"],
+             ["the front edges are flipped back"],
+             ["J and M on top again"]]
+    size, cw, rh = 220, 260, 350
+    f = Fig(2 * cw + 20, 3 * rh + 10,
+            "Step 5, flipped edges on the right, picture by picture: start; after x the small cubes are at the top "
+            "back right; after x y they are back at the top front right with J on the right and the flipped edges "
+            "in front; Algorithm 3 flips them; y' x' turns the puzzle back: solved. Orange: the two flipped edges")
+    for i, ((title, s), words) in enumerate(zip(steps, notes)):
+        x0 = 10 + (i % 2) * cw if i < 4 else 10 + cw / 2
+        y0 = 10 + (i // 2) * rh
+        f.text(x0 + cw / 2, y0 + 22, title, size=17, bold=True)
+        panel(f, s, x0 + cw / 2, y0 + 40 + size / 2, size, track=tr)
+        for n, w in enumerate(words):
+            f.text(x0 + cw / 2, y0 + size + 76 + n * 19, w, size=14)
+    f.save('step5-right.svg')
+
+
 def fig_icon():
     f = Fig(64, 64, "Meffert's Pocket Cube")
     s = M.solved()
@@ -602,5 +634,6 @@ if __name__ == '__main__':
     fig_flow()
     fig_does()
     fig_xy()
+    fig_step5_right()
     fig_steps()
     fig_icon()
