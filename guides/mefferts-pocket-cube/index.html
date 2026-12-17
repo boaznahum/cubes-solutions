@@ -171,6 +171,11 @@
     <img src="img/step2-cases.svg" style="max-width:520px;margin:0 auto" alt="Step 2 cases. Logo on the front: Algorithm 1 brings it on top. Logo on the right: y' x', then Algorithm 1, then x y brings it on top">
     <figcaption>Each case: before, the moves, after. Orange: the logo block. Logo already on top: nothing to do.</figcaption>
   </figure>
+  <ul>
+    <li><strong>Logo on the front:</strong> Algorithm 1.</li>
+    <li><strong>Logo on the right:</strong> <code>y' x'</code>, then Algorithm 1, then <code>x y</code>.</li>
+    <li><strong>Logo on top:</strong> nothing to do.</li>
+  </ul>
   <pre><code>Algorithm 1:
 R U' R' U' R U R' U' R' U
 y  R' F R2 F' R2  U' R U R'  z</code></pre>
@@ -193,6 +198,11 @@ y  R' F R2 F' R2  U' R U R'  z</code></pre>
     <img src="img/step3-cases.svg" style="max-width:520px;margin:0 auto" alt="Step 3 cases, close up. Corner turned one way: Algorithm 1 twice. Corner turned the other way: Algorithm 1 four times. After, the corner matches the edge below it">
     <figcaption>Each case: before, the moves, after. Orange: the corner, and after, the edge it matches. Grey: pieces that don't matter in this step.</figcaption>
   </figure>
+  <ul>
+    <li><strong>Corner turned one way:</strong> Algorithm 1, twice.</li>
+    <li><strong>Corner turned the other way:</strong> Algorithm 1, four times.</li>
+    <li><strong>An edge already matches:</strong> nothing to do.</li>
+  </ul>
   <p>Not sure which way? Do Algorithm 1 twice and look again. You never need more than two rounds. Don't turn the whole puzzle in between.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
@@ -209,6 +219,11 @@ F' D F' D  R' F' R</code></pre>
     <img src="img/step4-cases.svg" style="max-width:520px;margin:0 auto" alt="Step 4 cases, close up. Corner one turn off: Algorithm 2. Corner two turns off: Algorithm 2 twice. After, the corner is yellow on top, green on the front, blue on the right">
     <figcaption>Each case: before, the moves, after. Orange: the corner. Grey: pieces that don't matter in this step.</figcaption>
   </figure>
+  <ul>
+    <li><strong>Corner one turn off:</strong> Algorithm 2.</li>
+    <li><strong>Corner two turns off:</strong> Algorithm 2, twice.</li>
+    <li><strong>Corner already matches the centres:</strong> nothing to do.</li>
+  </ul>
   <p>Not sure which? Do Algorithm 2 and look again.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
@@ -223,6 +238,11 @@ F' D F' D  R' F' R</code></pre>
     <img src="img/step5-cases.svg" style="max-width:520px;margin:0 auto" alt="Step 5 cases, close up. Flipped edges on the front: Algorithm 3. On top: y' x', then Algorithm 3, then x y. On the right: x y, then Algorithm 3, then y' x'. After: solved">
     <figcaption>Each case: before, the moves, after. Orange: the two flipped edges.</figcaption>
   </figure>
+  <ul>
+    <li><strong>Flipped edges on the front:</strong> Algorithm 3.</li>
+    <li><strong>On top:</strong> <code>y' x'</code>, then Algorithm 3, then <code>x y</code>.</li>
+    <li><strong>On the right:</strong> <code>x y</code>, then Algorithm 3, then <code>y' x'</code>.</li>
+  </ul>
   <pre><code>Algorithm 3 (Algorithm 1's first line, three times):
 R U' R' U' R U R' U' R' U
 R U' R' U' R U R' U' R' U
