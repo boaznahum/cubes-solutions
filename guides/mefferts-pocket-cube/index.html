@@ -26,6 +26,7 @@
   <ol class="toc">
     <li><a href="#puzzle">The puzzle and the moves</a></li>
     <li><a href="#step1">Step 1: the cube shape</a></li>
+    <li><a href="#flow">Steps 2 to 5 at a glance</a></li>
     <li><a href="#step2">Step 2: the logo</a></li>
     <li><a href="#step3">Step 3: corner with an edge</a></li>
     <li><a href="#step4">Step 4: corner with the centres</a></li>
@@ -166,6 +167,20 @@
   </figure>
 
   <p class="back"><a href="#contents">↑ Contents</a></p>
+  <h2 id="flow">Steps 2 to 5 at a glance</h2>
+  <p><strong>Goal: from the cube shape to solved, in four steps.</strong> Each step starts where the one before ended and keeps what it fixed. The picture follows one puzzle through them.</p>
+  <figure>
+    <img src="img/flow.svg" style="max-width:520px;margin:0 auto" alt="Steps 2 to 5 at a glance, one puzzle: start with the logo on the front; after Step 2 the logo is on top; after Step 3 the small corner matches an edge; after Step 4 the corner and that edge also match the centres; after Step 5 it is solved. Orange: what the step fixed">
+    <figcaption>One puzzle after each step. Orange: what the step fixed. Steps 3 to 5 close up.</figcaption>
+  </figure>
+  <ol>
+    <li><strong>Step 2:</strong> the logo goes on top.</li>
+    <li><strong>Step 3:</strong> the small corner matches one small edge.</li>
+    <li><strong>Step 4:</strong> the corner (and that edge, which moves with it) matches the centres.</li>
+    <li><strong>Step 5:</strong> the last two edges are flipped. Solved.</li>
+  </ol>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+
   <h2 id="step2">Step 2: the logo</h2>
   <p><strong>Goal: Meffert's logo (M) on top, next to Justin's signature (J).</strong> The small cubes don't matter yet (grey).</p>
   <figure>
@@ -194,55 +209,48 @@ y  R' F R2 F' R2  U' R U R'  z</code></pre>
     <img src="img/step3-goal.svg" style="max-width:260px;margin:0 auto" alt="Step 3 goal, close up: the small corner, orange, shows green on top, blue on the front and yellow on the right. The small edge below it, orange, is blue on the front and yellow on the right too. The centres are grey">
     <figcaption>The goal, close up. Orange: the corner and the edge that matches it. Grey: pieces that don't matter in this step.</figcaption>
   </figure>
-  <p>If no edge matches the corner, the corner is turned. Algorithm 1 twice turns only the small corner, clockwise. Find your case:</p>
+  <p><strong>Your colours will not look like the pictures.</strong> The pictures show one puzzle. Use this test instead: look at the 3 small edges next to the corner. Does one of them show the same colours as the corner, on both of its sides? Then Step 3 is done.</p>
   <figure>
-    <img src="img/step3-cases.svg" style="max-width:520px;margin:0 auto" alt="Step 3 cases, close up. Corner turned one way: Algorithm 1 twice. Corner turned the other way: Algorithm 1 four times. After, the corner matches the edge below it">
-    <figcaption>Each case: before, the moves, after. Orange: the corner, and after, the edge it matches. Grey: pieces that don't matter in this step.</figcaption>
+    <img src="img/step3-does.svg" style="max-width:520px;margin:0 auto" alt="What Algorithm 1 twice does, close up: it turns only the small corner. The front colour goes to the top, the right colour to the front, the top colour to the right. Edges and centres stay">
+    <figcaption>Algorithm 1 twice turns only the corner (orange). Everything else stays.</figcaption>
   </figure>
-  <ul>
-    <li><strong>Corner turned one way:</strong> Algorithm 1, twice.</li>
-    <li><strong>Corner turned the other way:</strong> Algorithm 1, four times.</li>
-    <li><strong>An edge already matches:</strong> nothing to do.</li>
-  </ul>
-  <p>Not sure which way? Do Algorithm 1 twice and look again. You never need more than two rounds. Don't turn the whole puzzle in between.</p>
+  <p><strong>So:</strong> if no edge matches the corner, do Algorithm 1 twice and look again. At most two rounds. Don't turn the whole puzzle in between.</p>
+  <p>Example (Boaz's puzzle): the corner is green on top, blue on the front, yellow on the right, and the edge below it is yellow on the front, green on the right. No edge matches. After Algorithm 1 twice the corner is blue on top, yellow on the front, green on the right: it matches the edge below it.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h2 id="step4">Step 4: corner with the centres</h2>
-  <p><strong>Goal: the small corner shows the centre colours: yellow on top, green on the front, blue on the right.</strong> The edges don't matter here (grey): Algorithm 2 moves them round with the corner, so the Step 3 match stays.</p>
+  <p><strong>Goal: the small corner shows the centre colours: yellow on top, green on the front, blue on the right.</strong></p>
+  <p>Step 4 starts where Step 3 ended: the corner matches one edge (both orange). Algorithm 2 moves the corner and the edges round together, so that pair stays matched. The other edges don't matter here (grey): Step 5 fixes them.</p>
   <figure>
-    <img src="img/step4-goal.svg" style="max-width:260px;margin:0 auto" alt="Step 4 goal, close up: the small corner, orange, is yellow on top, green on the front and blue on the right, like the centres. The edges are grey">
-    <figcaption>The goal, close up. Orange: the corner. Grey: pieces that don't matter in this step.</figcaption>
+    <img src="img/step4-goal.svg" style="max-width:260px;margin:0 auto" alt="Step 4 goal, close up: the small corner, orange, is yellow on top, green on the front and blue on the right, like the centres. The edge that matches it is orange too; the other edges are grey">
+    <figcaption>The goal, close up. Orange: the corner and its matching edge. Grey: pieces that don't matter in this step.</figcaption>
   </figure>
   <pre><code>Algorithm 2:
 F R' F'  D R' D R'  D2
 F' D F' D  R' F' R</code></pre>
   <figure>
-    <img src="img/step4-cases.svg" style="max-width:520px;margin:0 auto" alt="Step 4 cases, close up. Corner one turn off: Algorithm 2. Corner two turns off: Algorithm 2 twice. After, the corner is yellow on top, green on the front, blue on the right">
-    <figcaption>Each case: before, the moves, after. Orange: the corner. Grey: pieces that don't matter in this step.</figcaption>
+    <img src="img/step4-does.svg" style="max-width:520px;margin:0 auto" alt="What Algorithm 2 does, close up: the small corner and its 3 edges turn together, a third of a turn: top colour to the front, front to the right, right to the top. The centres stay">
+    <figcaption>Algorithm 2 turns the corner and its 3 edges together (orange). The centres stay. A corner and edge that match stay matched.</figcaption>
   </figure>
-  <ul>
-    <li><strong>Corner one turn off:</strong> Algorithm 2.</li>
-    <li><strong>Corner two turns off:</strong> Algorithm 2, twice.</li>
-    <li><strong>Corner already matches the centres:</strong> nothing to do.</li>
-  </ul>
-  <p>Not sure which? Do Algorithm 2 and look again.</p>
+  <p><strong>So:</strong> do Algorithm 2 until the corner shows the centre colours. At most twice.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h2 id="step5">Step 5: flip two edges</h2>
   <p><strong>Goal: solved.</strong> Every face of the small cubes is one colour.</p>
+  <p>Step 5 starts where Step 4 ended: the corner, one edge and the centres are right. Only the other two edges can still be wrong: if so, they are flipped.</p>
   <figure>
     <img src="img/step5-goal.svg" style="max-width:260px;margin:0 auto" alt="Step 5 goal, close up: the small cubes solved, yellow on top, green on the front, blue on the right">
     <figcaption>The goal: solved.</figcaption>
   </figure>
-  <p>If two small edges show the wrong colours, they are flipped. Find where the two are:</p>
   <figure>
-    <img src="img/step5-cases.svg" style="max-width:520px;margin:0 auto" alt="Step 5 cases, close up. Flipped edges on the front: Algorithm 3. On top: y' x', then Algorithm 3, then x y. On the right: x y, then Algorithm 3, then y' x'. After: solved">
-    <figcaption>Each case: before, the moves, after. Orange: the two flipped edges.</figcaption>
+    <img src="img/step5-does.svg" style="max-width:520px;margin:0 auto" alt="What Algorithm 3 does, close up: it flips the two front edges, top front and front right. Nothing else moves">
+    <figcaption>Algorithm 3 flips the two front edges (orange). Nothing else moves.</figcaption>
   </figure>
+  <p><strong>So:</strong> bring the two flipped edges to the front, then do Algorithm 3.</p>
   <ul>
-    <li><strong>Flipped edges on the front:</strong> Algorithm 3.</li>
-    <li><strong>On top:</strong> <code>y' x'</code>, then Algorithm 3, then <code>x y</code>.</li>
-    <li><strong>On the right:</strong> <code>x y</code>, then Algorithm 3, then <code>y' x'</code>.</li>
+    <li><strong>On the front</strong> (top front and front right): Algorithm 3.</li>
+    <li><strong>On top</strong> (top front and top right): <code>y' x'</code>, then Algorithm 3, then <code>x y</code>.</li>
+    <li><strong>On the right</strong> (top right and front right): <code>x y</code>, then Algorithm 3, then <code>y' x'</code>.</li>
   </ul>
   <pre><code>Algorithm 3 (Algorithm 1's first line, three times):
 R U' R' U' R U R' U' R' U

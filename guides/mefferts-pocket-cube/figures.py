@@ -276,7 +276,10 @@ SMALL = [M.CORNER] + list(M.EDGES.values()) + M.CENTRES
 STEP_DRAW = {
     2: dict(grey=SMALL, track=lambda s: [('big', True, False, True)]),
     3: dict(grey=M.CENTRES, track=lambda s: [at(s, M.CORNER)] + matching_edges(s)),
-    4: dict(grey=list(M.EDGES.values()), track=lambda s: [at(s, M.CORNER)]),
+    # Step 4: the edge that matched in Step 3 stays orange with the corner (they
+    # move together); the other edges are grey (Step 5). Boaz: "Step 4 start from the goal of 3?"
+    4: dict(grey=lambda s: [e for e in M.EDGES.values() if at(s, e) not in matching_edges(s)],
+            track=lambda s: [at(s, M.CORNER)] + matching_edges(s)),
     5: dict(grey=[], track=lambda s: [at(s, M.EDGES[n]) for n in M.flipped(s)]),
 }
 MOVE_WORDS = {
@@ -299,7 +302,7 @@ def fig_steps():
     size = 220
     for step, rows in ex.items():
         d = STEP_DRAW[step]
-        grey = lambda s: {at(s, p) for p in d['grey']}
+        grey = lambda s: {at(s, p) for p in (d['grey'](s) if callable(d['grey']) else d['grey'])}
         goal = [r for r in rows if not r[2]][0]
         cases = [r for r in rows if r[2]]
         # goal: the 'nothing to do' example
@@ -325,7 +328,8 @@ def fig_steps():
             panel(f, a, size * 1.5 + 80, y + 40 + size / 2, size, track=tr_a, grey=grey(a), zoom=z)
             for n, line in enumerate(MOVE_WORDS[m]):
                 f.text(w / 2, y + size + 76 + n * 20, line, size=16, bold=True)
-        f.save(f'step{step}-cases.svg')
+        if step == 2:
+            f.save('step2-cases.svg')
 
 
 def top_view(f, s, cx, cy, size):
@@ -467,6 +471,62 @@ def fig_step3_help():
 
 
 
+def fig_flow():
+    """Steps 2-5 at a glance: one scramble after each step, orange = what the step fixed."""
+    ex = M.step_examples()
+    s2, s3, s4, s5 = ex[2][0][1], ex[3][0][1], ex[4][0][1], ex[5][0][1]
+    s6 = M.solved()
+    assert M.applied(s2, ex[2][0][2]) is not None
+    cells = [("Start", s2, [], 1, ["logo on the front"]),
+             ("After Step 2", s3, [('big', True, False, True)], 1, ["logo on top"]),
+             ("After Step 3", s4, [at(s4, M.CORNER)] + matching_edges(s4), ZOOM, ["corner matches an edge"]),
+             ("After Step 4", s5, [at(s5, M.CORNER)] + matching_edges(s5), ZOOM, ["corner also matches", "the centres"]),
+             ("After Step 5", s6, [], ZOOM, ["solved"])]
+    size, cw, rh = 220, 260, 330
+    f = Fig(2 * cw + 20, 3 * rh + 10,
+            "Steps 2 to 5 at a glance, one puzzle: start with the logo on the front; after Step 2 the logo is on top; "
+            "after Step 3 the small corner matches an edge; after Step 4 the corner and that edge also match the centres; "
+            "after Step 5 it is solved. Orange: what the step fixed")
+    for i, (t, s, tr, z, words) in enumerate(cells):
+        x0 = 10 + (i % 2) * cw if i < 4 else 10 + cw / 2
+        y0 = 10 + (i // 2) * rh
+        f.text(x0 + cw / 2, y0 + 22, t, size=18, bold=True)
+        panel(f, s, x0 + cw / 2, y0 + 40 + size / 2, size, track=tuple(tr), zoom=z)
+        for n, w in enumerate(words):
+            f.text(x0 + cw / 2, y0 + size + 76 + n * 20, w, size=16)
+    f.save('flow.svg')
+
+
+def fig_does():
+    """Steps 3-5: what each algorithm does, one before -> after each, nothing grey,
+    so the reader sees what moves and what stays (Boaz: "explain what the
+    algorithm does, then you don't need to explain all the cases")."""
+    ex = M.step_examples()
+    rows = {
+        3: (ex[3][0][1], M.ALG1 + ' ' + M.ALG1, "What Algorithm 1 twice does",
+            lambda s: [at(s, M.CORNER)],
+            ["It turns only the corner:", "front → top, right → front, top → right"]),
+        4: (ex[4][0][1], M.ALG2, "What Algorithm 2 does",
+            lambda s: [at(s, M.CORNER)] + [at(s, e) for e in M.EDGES.values()],
+            ["Corner and its 3 edges turn together:", "top → front, front → right, right → top"]),
+        5: (ex[5][0][1], M.ALG3, "What Algorithm 3 does",
+            lambda s: [at(s, M.EDGES['UF']), at(s, M.EDGES['FR'])],
+            ["It flips the two front edges.", "Nothing else moves"]),
+    }
+    size = 220
+    w = 2 * size + 90
+    for step, (b, alg, title, track, words) in rows.items():
+        a = M.applied(b, alg)
+        f = Fig(w, size + 140, title + ", close up: before and after. " + " ".join(words))
+        f.text(w / 2, 24, title, size=18, bold=True)
+        panel(f, b, size / 2 + 10, 40 + size / 2, size, track=track(b), zoom=ZOOM)
+        f.arrow(size + 20, 40 + size / 2, size + 70)
+        panel(f, a, size * 1.5 + 80, 40 + size / 2, size, track=track(b), zoom=ZOOM)
+        for n, line in enumerate(words):
+            f.text(w / 2, size + 92 + n * 22, line, size=16, bold=n == 0)
+        f.save(f'step{step}-does.svg')
+
+
 def fig_icon():
     f = Fig(64, 64, "Meffert's Pocket Cube")
     s = M.solved()
@@ -481,5 +541,7 @@ if __name__ == '__main__':
     fig_case_overview()
     fig_sub_cases()
     fig_step3_help()
+    fig_flow()
+    fig_does()
     fig_steps()
     fig_icon()

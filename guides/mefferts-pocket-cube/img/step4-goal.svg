@@ -8,7 +8,7 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 .arrow{stroke:#8fb6f0}.head{fill:#8fb6f0}}
 </style>
 <text x="130" y="24" font-size="18" font-weight="600" class="ink" text-anchor="middle">Goal</text>
-<clipPath id="clip6"><rect x="20.0" y="40.0" width="220.0" height="220.0" rx="12"/></clipPath><g clip-path="url(#clip6)">
+<clipPath id="clip15"><rect x="20.0" y="40.0" width="220.0" height="220.0" rx="12"/></clipPath><g clip-path="url(#clip15)">
 <polygon points="-5.5,254.6 28.4,274.2 28.4,235.1 -5.5,215.5" class="body"/>
 <polygon points="-1.1,252.1 29.7,269.9 29.7,234.3 -1.1,216.5" fill="#6a2bb0" stroke="#6a2bb0" stroke-width="1.17"/>
 <polygon points="265.5,254.6 265.5,215.5 231.6,235.1 231.6,274.2" class="body"/>
@@ -102,9 +102,17 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 <polygon points="62.3,176.4 96.1,196.0 96.1,156.8 62.3,137.3" class="body"/>
 <polygon points="66.7,173.9 91.7,188.3 91.7,159.4 66.7,144.9" fill="#bdbab2" stroke="#bdbab2" stroke-width="1.17"/>
 <polygon points="197.7,176.4 197.7,137.3 163.9,156.8 163.9,196.0" class="body"/>
-<polygon points="193.3,173.9 193.3,144.9 168.3,159.4 168.3,188.3" fill="#bdbab2" stroke="#bdbab2" stroke-width="1.17"/>
+<polygon points="193.3,173.9 193.3,144.9 168.3,159.4 168.3,188.3" fill="#2f6fd0" stroke="#2f6fd0" stroke-width="1.17"/>
+<path d="M197.7,176.4 L163.9,196.0" class="track" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M197.7,137.3 L163.9,156.8" class="track" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M197.7,176.4 L197.7,137.3" class="track" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M163.9,196.0 L163.9,156.8" class="track" stroke-width="3.5" stroke-linecap="round"/>
 <polygon points="163.9,117.7 197.7,137.3 163.9,156.8 130.0,137.3" class="body"/>
-<polygon points="163.9,122.8 188.9,137.3 163.9,151.8 138.8,137.3" fill="#bdbab2" stroke="#bdbab2" stroke-width="1.17"/>
+<polygon points="163.9,122.8 188.9,137.3 163.9,151.8 138.8,137.3" fill="#f2d21b" stroke="#f2d21b" stroke-width="1.17"/>
+<path d="M163.9,117.7 L130.0,137.3" class="track" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M197.7,137.3 L163.9,156.8" class="track" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M163.9,117.7 L197.7,137.3" class="track" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M130.0,137.3 L163.9,156.8" class="track" stroke-width="3.5" stroke-linecap="round"/>
 <polygon points="163.9,196.0 163.9,156.8 130.0,176.4 130.0,215.5" class="body"/>
 <polygon points="159.5,193.4 159.5,164.5 134.4,178.9 134.4,207.9" fill="#2f6fd0" stroke="#2f6fd0" stroke-width="1.17"/>
 <path d="M163.9,196.0 L130.0,215.5" class="track" stroke-width="3.5" stroke-linecap="round"/>

@@ -596,6 +596,35 @@ def check_examples():
         assert logo_home(b) and m == ' '.join([ALG1 + ' ' + ALG1] * k), name
         assert not corner_matches_centres(applied(b, m)), name      # the goal is not the solved look
         n += 1
+    # the page: Algorithm 1 twice moves the corner's front colour to the top,
+    # right to front, top to right, and moves nothing else
+    U, F, R = (0, 1, 0), (0, 0, 1), (1, 0, 0)
+    for _, b, _ in ex[3]:
+        a = applied(b, ALG1 + ' ' + ALG1)
+        cb, ca = colours(b), colours(a)
+        assert [ca[(CORNER, d)] for d in (U, F, R)] == [cb[(CORNER, d)] for d in (F, R, U)]
+        assert all(ca[k] == cb[k] for k in cb if k[0] != CORNER)
+    # Algorithm 2 turns the corner and its 3 edges together, a third of a turn
+    # about the corner: top -> front, front -> right, right -> top; centres stay
+    turn = {U: F, F: R, R: U}
+    for _, b, _ in ex[4]:
+        a = applied(b, ALG2)
+        cb, ca = colours(b), colours(a)
+        for p in [CORNER] + list(EDGES.values()):
+            fp = faces_of(p)
+            newp = tuple(max(turn[d][i] for d in fp) for i in range(3))   # where the piece goes
+            for d in fp:
+                assert ca[(newp, turn[d])] == cb[(p, d)]
+        assert all(ca[(c, d)] == cb[(c, d)] for c in CENTRES for d in faces_of(c))
+    # Algorithm 3 flips the top-front and front-right edges; nothing else moves
+    for _, b, m in ex[5][:1]:
+        a = applied(b, ALG3)
+        cb, ca = colours(b), colours(a)
+        for name5 in ('UF', 'FR'):
+            e = EDGES[name5]
+            d1, d2 = faces_of(e)
+            assert ca[(e, d1)] == cb[(e, d2)] and ca[(e, d2)] == cb[(e, d1)]
+        assert all(ca[k] == cb[k] for k in cb if k[0] not in (EDGES['UF'], EDGES['FR']))
     for name, b, m in ex[4]:
         k, t = 0, b
         while not corner_matches_centres(t):
