@@ -38,11 +38,44 @@
     <figcaption>The hold. The dot is the corner nearest you, where the three faces you see meet.</figcaption>
   </figure>
   <h3 id="notation">Notation</h3>
-  <p>A turn is named by its corner. A letter alone turns that corner a third of a turn <strong>clockwise as you look straight at that corner</strong>. A <code>'</code> means the other way.</p>
+  <p><strong>The front is a corner, not a face.</strong> It is the corner that points at you, marked with the dot. The two faces next to it are the front left and front right faces.</p>
+  <p><strong>The front is a place, not a piece.</strong> Some turns carry the piece at the dot away. Another piece then points at you. Don't follow the piece: keep holding the puzzle the same way, so the dot stays where it is.</p>
+  <p><strong>A turn is named by its corner.</strong> Six corners have a letter. The corner at the dot has none. A letter alone turns its corner a third of a turn <strong>clockwise as you look straight at that corner</strong>. A <code>'</code> means the other way. Each turn moves half the puzzle: its own corner (which twists in place), the 3 corners next to it and the 3 centres around it. The other half stays.</p>
   <figure>
     <img src="img/turns.svg" style="max-width:440px;margin:0 auto" alt="Six pictures. R: the bottom right corner; the arrow runs up the front right face. L: the bottom left corner; the arrow runs down the front left face. D: the bottom corner nearest you; the arrow runs across both front faces from left to right. r: the top right corner; the arrow runs up the front right face to the top. U: the top corner at the back; the arrow runs across the back of the top from right to left. B: the hidden bottom corner at the back, seen from below. The half that turns is in colour, the rest grey">
-    <figcaption>The six turns. The half that turns is in colour. The dot is the corner that points at you; no letter turns it.</figcaption>
+    <figcaption>All six at a glance. The half that turns is in colour, the half that stays is grey.</figcaption>
   </figure>
+  <p>Each turn in turn below, on a solved puzzle. Before: the turning corner is outlined in orange, with the arrow. After: every piece that moved is outlined.</p>
+  <h4 id="turn-R"><code>R</code>: the bottom right corner</h4>
+  <figure>
+    <img src="img/turn-R.svg" style="max-width:460px;margin:0 auto" alt="The turn R on a solved puzzle, seen from the front. Before: the bottom right corner, outlined in orange, with the arrow. After: the pieces that moved are outlined: the bottom nearest you, top right and hidden bottom back corners and the bottom, front right and back right centres">
+  </figure>
+  <p><strong>Moves:</strong> the orange corner (it twists in place), the bottom nearest you, top right and hidden bottom back corners, and the bottom, front right and back right centres. <strong>Stays:</strong> the corner pointing at you; the top left, top back and bottom left corners; the top, front left and back left centres.</p>
+  <h4 id="turn-L"><code>L</code>: the bottom left corner</h4>
+  <figure>
+    <img src="img/turn-L.svg" style="max-width:460px;margin:0 auto" alt="The turn L on a solved puzzle, seen from the front. Before: the bottom left corner, outlined in orange, with the arrow. After: the pieces that moved are outlined: the top left, bottom nearest you and hidden bottom back corners and the front left, bottom and back left centres">
+  </figure>
+  <p><strong>Moves:</strong> the orange corner (it twists in place), the top left, bottom nearest you and hidden bottom back corners, and the front left, bottom and back left centres. <strong>Stays:</strong> the corner pointing at you; the top right, top back and bottom right corners; the top, front right and back right centres.</p>
+  <h4 id="turn-D"><code>D</code>: the bottom corner nearest you, just below the dot</h4>
+  <figure>
+    <img src="img/turn-D.svg" style="max-width:460px;margin:0 auto" alt="The turn D on a solved puzzle, seen from the front. Before: the bottom corner nearest you, just below the dot, outlined in orange, with the arrow. After: the pieces that moved are outlined: the bottom left, the corner pointing at you and bottom right corners and the front left, front right and bottom centres">
+  </figure>
+  <p><strong>Moves:</strong> the orange corner (it twists in place), the bottom left, the corner pointing at you and bottom right corners, and the front left, front right and bottom centres. <strong>Stays:</strong> the top left, top right, top back and hidden bottom back corners; the top, back left and back right centres. <strong>The piece pointing at you moves away</strong>, and another one comes to point at you. The dot stays: it marks the place, not the piece.</p>
+  <h4 id="turn-small-r"><code>r</code>: the top right corner</h4>
+  <figure>
+    <img src="img/turn-r.svg" style="max-width:460px;margin:0 auto" alt="The turn r on a solved puzzle, seen from the front. Before: the top right corner, outlined in orange, with the arrow. After: the pieces that moved are outlined: the corner pointing at you, top back and bottom right corners and the front right, top and back right centres">
+  </figure>
+  <p><strong>Moves:</strong> the orange corner (it twists in place), the corner pointing at you, top back and bottom right corners, and the front right, top and back right centres. <strong>Stays:</strong> the top left, bottom nearest you, bottom left and hidden bottom back corners; the front left, bottom and back left centres. <strong>The piece pointing at you moves away</strong> (to the top back). The dot stays at the same place.</p>
+  <h4 id="turn-U"><code>U</code>: the top corner at the back</h4>
+  <figure>
+    <img src="img/turn-U.svg" style="max-width:460px;margin:0 auto" alt="The turn U on a solved puzzle, seen from the front. Before: the top corner at the back, outlined in orange, with the arrow. After: the pieces that moved are outlined: the top right, top left and hidden bottom back corners and the back right, top and back left centres">
+  </figure>
+  <p><strong>Moves:</strong> the orange corner (it twists in place), the top right, top left and hidden bottom back corners, and the back right, top and back left centres. <strong>Stays:</strong> the corner pointing at you; the bottom nearest you, bottom left and bottom right corners; the front left, front right and bottom centres.</p>
+  <h4 id="turn-B"><code>B</code>: the hidden bottom corner at the back</h4>
+  <figure>
+    <img src="img/turn-B.svg" style="max-width:460px;margin:0 auto" alt="The turn B on a solved puzzle, seen from below. Before: the hidden bottom corner at the back, outlined in orange, with the arrow. After: the pieces that moved are outlined: the bottom left, bottom right and top back corners and the back left, bottom and back right centres">
+  </figure>
+  <p><strong>Moves:</strong> the orange corner (it twists in place), the bottom left, bottom right and top back corners, and the back left, bottom and back right centres. <strong>Stays:</strong> the corner pointing at you; the top left, top right and bottom nearest you corners; the top, front left and front right centres. This corner is hidden, so the pictures show the puzzle from below.</p>
   <p>Two more letters turn the <strong>whole puzzle</strong>, not one corner:</p>
   <ul>
     <li><code>x</code>: turn the whole puzzle about the front left face, so the front right face goes up to the top. The front left face stays where it is.</li>
@@ -52,6 +85,23 @@
     <img src="img/x.svg" style="max-width:520px;margin:0 auto" alt="Two rows. x: before, yellow on top, blue front left, red front right; after x, red is on top and blue is still front left. x2: after it, white is on top and blue is still front left">
     <figcaption><code>x</code> and <code>x2</code>. Watch the front left face (blue): it stays.</figcaption>
   </figure>
+  <h3 id="test">Test yourself</h3>
+  <p>Each picture shows a solved puzzle, then the same puzzle after one turn. The pieces that moved are outlined. Which turn was it? Look at which half moved, then at which way it went.</p>
+  <figure>
+    <img src="img/quiz-1.svg" style="max-width:460px;margin:0 auto" alt="Test 1: a solved puzzle, then the same puzzle after one turn, with the pieces that moved outlined. Which turn was it?">
+    <figcaption>Test 1.</figcaption>
+  </figure>
+  <details class="answer"><summary>Answer to test 1</summary><p><code>L'</code>. The bottom left corner, turned the other way: the half on the left moved, and the front left centre went to the back left.</p></details>
+  <figure>
+    <img src="img/quiz-2.svg" style="max-width:460px;margin:0 auto" alt="Test 2: a solved puzzle, then the same puzzle after one turn, with the pieces that moved outlined. Which turn was it?">
+    <figcaption>Test 2.</figcaption>
+  </figure>
+  <details class="answer"><summary>Answer to test 2</summary><p><code>r</code>. The top right corner, clockwise: the front right centre went up to the top.</p></details>
+  <figure>
+    <img src="img/quiz-3.svg" style="max-width:460px;margin:0 auto" alt="Test 3: a solved puzzle, then the same puzzle after one turn, with the pieces that moved outlined. Which turn was it?">
+    <figcaption>Test 3.</figcaption>
+  </figure>
+  <details class="answer"><summary>Answer to test 3</summary><p><code>D'</code>. The bottom corner nearest you, the other way: the front right centre went to the front left.</p></details>
 
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <h2 id="step1">Step 1: the white face</h2>

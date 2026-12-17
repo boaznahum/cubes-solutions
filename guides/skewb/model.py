@@ -366,6 +366,25 @@ def solve(st):
     return s1, s2, s3, s4
 
 
+# ---------------------------------------------------------------- the page's words for places (the hold)
+CORNER_WORDS = {URF: "the corner pointing at you", ULF: "top left", URB: "top right", ULB: "top back",
+                DRF: "bottom nearest you", DLF: "bottom left", DRB: "bottom right", DLB: "hidden bottom back"}
+FACE_WORDS = {U: "top", F: "front left", R_: "front right", D: "bottom", L_: "back left", B: "back right"}
+# What each turn moves, as the page's notation section says it: (corner cycle, centre cycle), each in turn order
+TURN_FACTS = {
+    "R": (["bottom nearest you", "top right", "hidden bottom back"], ["bottom", "front right", "back right"]),
+    "L": (["top left", "bottom nearest you", "hidden bottom back"], ["front left", "bottom", "back left"]),
+    "D": (["bottom left", "the corner pointing at you", "bottom right"], ["front left", "front right", "bottom"]),
+    "r": (["the corner pointing at you", "top back", "bottom right"], ["front right", "top", "back right"]),
+    "U": (["top right", "top left", "hidden bottom back"], ["back right", "top", "back left"]),
+    "B": (["bottom left", "bottom right", "top back"], ["back left", "bottom", "back right"]),
+}
+
+
+# The notation self-test: (turn, a centre, where the page says it went)
+QUIZ = [("L'", "front left", "back left"), ("r", "front right", "top"), ("D'", "front right", "front left")]
+
+
 # ---------------------------------------------------------------- checks
 
 LABELLED = {p: p for p in PLACES}          # each place labelled with itself, to see what moves
@@ -438,6 +457,27 @@ def _():
     st = run("r")
     assert st[(U, U)] == R_
     assert corner_moves("U")[URB] == ULF
+
+
+@check("the notation section's words: each turn moves its 3 corners and 3 centres in the order the page gives "
+       "(each piece goes to the place of the next, the last to the first); everything else stays")
+def _():
+    for mv, (cs, fs) in TURN_FACTS.items():
+        a = MOVES[mv]
+        cw = {v: k for k, v in CORNER_WORDS.items()}
+        fw = {v: k for k, v in FACE_WORDS.items()}
+        for cyc, words in ((cs, cw), (fs, fw)):
+            for i, w in enumerate(cyc):
+                assert rot(a, words[w]) == words[cyc[(i + 1) % 3]], (mv, w)
+        assert {p for p, n in moved(mv)} == {a} | {cw[w] for w in cs} | {fw[w] for w in fs}
+
+
+@check("the self-test answers: L' takes the front left centre to the back left, r the front right centre to the top, "
+       "D' the front right centre to the front left")
+def _():
+    fw = {v: k for k, v in FACE_WORDS.items()}
+    for mv, frm, to in QUIZ:
+        assert run(mv)[(fw[to], fw[to])] == fw[frm], mv
 
 
 @check("x turns the whole puzzle about the front left face: the front right face goes to the top; "

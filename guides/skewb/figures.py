@@ -319,6 +319,44 @@ def fig_turns():
     f.save("turns.svg")
 
 
+def fig_turn_rows():
+    """One picture per turn: before (solved) with the turning corner outlined in orange and the arrow,
+    after with every piece that moved outlined."""
+    s = 40
+    for mv in m.MOVES:
+        a = m.MOVES[mv]
+        view = "below" if mv == "B" else "front"
+        after = m.run(mv)
+        f = Fig(620, 270, f"The turn {mv}, on a solved puzzle. Before: the {m.CORNER_WORDS[a]} corner, outlined in "
+                          f"orange, and the arrow. After: the pieces that moved are outlined"
+                          + (". Seen from below" if view == "below" else ""))
+        for x, st, lab in ((150, m.SOLVED, "before"), (470, after, f"after {mv}")):
+            hot = changed(m.SOLVED, after) - {a} if st is after else ()
+            cube(f, st, x, 125, s, view=view, hot=hot, track={a})
+            f.text(x, 125 + 2.75 * s, lab + (", from below" if view == "below" else ""), 20, cls="muted")
+        arrow(f, mv, 150, 125, s, view=view)
+        right_arrow(f, 310, 125)
+        f.save(f"turn-{mv}.svg")
+
+
+QUIZ = [q[0] for q in m.QUIZ]
+
+
+def fig_quiz():
+    s = 40
+    for i, mv in enumerate(QUIZ):
+        after = m.run(mv)
+        f = Fig(620, 260, f"Test {i + 1}: a solved puzzle, then the same puzzle after one turn. The pieces that "
+                          f"moved are outlined. Which turn was it?")
+        cube(f, m.SOLVED, 150, 120, s)
+        f.text(150, 120 + 2.75 * s, "before", 20, cls="muted")
+        right_arrow(f, 310, 120)
+        f.text(310, 95, "?", 30, True)
+        cube(f, after, 470, 120, s, hot=changed(m.SOLVED, after))
+        f.text(470, 120 + 2.75 * s, "after", 20, cls="muted")
+        f.save(f"quiz-{i + 1}.svg")
+
+
 def fig_x():
     s = 36
     f = Fig(640, 470, "Whole-puzzle turns. x: turn the whole puzzle about the front left face, so the front right "
@@ -613,6 +651,8 @@ if __name__ == "__main__":
     fig_icon()
     fig_hold()
     fig_turns()
+    fig_turn_rows()
+    fig_quiz()
     fig_x()
     fig_goal1()
     fig_step1()
