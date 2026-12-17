@@ -463,7 +463,7 @@ def fig_step3_help():
         y0 = i * (size + 60)
         f.text(10 + cw / 2, y0 + 26, t, size=17, bold=True)
         panel(f, s0, 10 + cw / 2, y0 + 40 + size / 2, size, track=tuple(tr))
-    f.save('step3-map.svg')
+    f.save('small-cubes.svg')
 
 
 
