@@ -79,7 +79,7 @@ Next steps, one at a time:
 
 1. ~~Ask again: does `review/08-what-turns.jpg` match what turns on his puzzle?~~ **Yes, it matches** (Boaz, 2026-12-16).
    (2026-12-16: I tried a straight-on drawing of one face in the cube shape next to the photo. Boaz: "not even close"; stick to the along-the-cut view of `review/07` and `08`. Do not go back to the straight-on face.)
-   (2026-12-17: Boaz confirmed the leaf 15 + 20 in `review/10-one-leaf.jpg` looks like that on his puzzle: two triangles joined along AC–Z, between corner 18 + 22 and the yellow star. Next: the corner piece, `review/11-one-corner.jpg`.)
+   (2026-12-17: Boaz confirmed the leaf 15 + 20 in `review/10-one-leaf.jpg` looks like that on his puzzle: two triangles joined along AC–Z, between corner 18 + 22 and the yellow star. Boaz also confirmed the corner piece 18 + 22 in `review/11-one-corner.jpg` (2026-12-17). Next: the star, `review/12-the-star.jpg`.)
 2. Then the leaves' position: on the labelled picture (`review/07-...`), where is leaf 15 + 20 different on the real puzzle? (Nearer the star's inner corner n? Shorter? Lower, under the star's edge?)
 3. Then draw the Right corner's turn in stages in the along-the-cut view (`turning=`) for him to check.
 4. Only when he is satisfied with the drawings: use the generator for the page's pictures (`figures.py`), replacing the flat SVG drawings he finds unrealistic. He named "the first cube in the turn description" as not good.
