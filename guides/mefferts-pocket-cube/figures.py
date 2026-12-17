@@ -306,20 +306,38 @@ def sticking_out(s):
 
 
 def fig_case_overview():
-    """All cases at a glance, in the same view as every other picture."""
-    # the page's rule: one block sticks out in Cases 1, 3, 4; two in Cases 2, 5
+    """Every shape with a flat bottom layer, in one chart, with what to do.
+    Two columns (left hand, right hand), one row per sub-case."""
     for case in M.CASES:
         for hand in 'LR':
             assert len(sticking_out(M.case_start(case, hand))) == (2 if case in (2, 5) else 1)
-    size, cw = 200, 250
-    f = Fig(2 * cw + 20, 5 * (size + 50) + 10,
-            "All Step 1 cases at a glance, left hand and right hand, seen like every picture on the page: "
-            "front lower left, right lower right, bottom layer dark")
-    for i, case in enumerate(M.CASES):
-        for j, hand in enumerate('LR'):
-            x0, y0 = 10 + j * cw, 10 + i * (size + 50)
-            f.text(x0 + cw / 2, y0 + 20, f'Case {case} · {"left" if hand == "L" else "right"} hand', size=16, bold=True)
-            panel(f, M.case_start(case, hand), x0 + cw / 2, y0 + 26 + size / 2, size, dark=True)
+    size, cw, rh = 200, 250, 290
+    rows = [(case, i) for case in M.CASES for i in range(4)] + [(0, i) for i in range(3)]
+    f = Fig(2 * cw + 20, len(rows) * rh + 10,
+            "Every Step 1 shape: Cases 1 to 5, sub-cases a to d, left hand and right hand, and the cube "
+            "with only the top turned; each with the moves to do. Front lower left, right lower right, bottom layer dark")
+    for r, (case, i) in enumerate(rows):
+        for j, hand in enumerate('LR' if case else 'L'):
+            subs = M.sub_cases(case, hand)
+            if i >= len(subs):
+                continue
+            auf, s = subs[i]
+            alg = M.CASES[case]['LR'.index(hand)] if case else ''
+            x0, y0 = 10 + j * cw, 10 + r * rh
+            if case:
+                name = f'{case}{"abcd"[i]} · {"left" if hand == "L" else "right"} hand'
+            else:
+                name = 'only the top turned'
+            f.text(x0 + cw / 2, y0 + 18, name, size=16, bold=True)
+            panel(f, s, x0 + cw / 2, y0 + 24 + size / 2, size, dark=True)
+            moves = (auf + ' · ' + alg if auf and alg else auf or alg)
+            lines = [moves]
+            if len(moves) > 26:            # Case 1: two lines
+                w = moves.split(' ')
+                k = len(w) // 2 + (1 if auf else 0)
+                lines = [' '.join(w[:k]), ' '.join(w[k:])]
+            for n, line in enumerate(lines):
+                f.text(x0 + cw / 2, y0 + size + 50 + n * 17, line, size=13, mono=True)
     f.save('cases.svg')
 
 
