@@ -6,7 +6,7 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 @media screen and (prefers-color-scheme: dark){
 .ink{fill:#ecebe6}.muted{fill:#a6a49b}.body{fill:#0d0d0f}
 .hot{stroke:#ecebe6}.arrow{stroke:#8fb6f0}.head{fill:#8fb6f0}}
-</style><text x="320" y="35" font-size="26" font-weight="600" class="ink" text-anchor="middle">R: the top front right corner</text>
+</style><text x="320" y="35" font-size="24" font-weight="600" class="ink" text-anchor="middle">R: the top front right corner, right up</text>
 <polygon points="235.8,178.0 235.8,102.0 170.0,140.0 170.0,216.0" class="body"/>
 <polygon points="234.7,177.4 205.1,194.5 234.7,143.2" fill="#d8312c" class="ln" stroke-width="1"/>
 <polygon points="171.1,214.1 200.7,197.0 171.1,179.9" fill="#d8312c" class="ln" stroke-width="1"/>
@@ -61,7 +61,7 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 <polygon points="469.7,140.2 469.7,177.1 437.7,121.8" class="hot" fill="none" stroke-width="3.2" stroke-linejoin="round"/>
 <text x="170" y="244" font-size="20" class="muted" text-anchor="middle">before</text>
 <text x="470" y="244" font-size="20" class="muted" text-anchor="middle">after R</text>
-<text x="320" y="305" font-size="26" font-weight="600" class="ink" text-anchor="middle">L: the top front left corner</text>
+<text x="320" y="305" font-size="24" font-weight="600" class="ink" text-anchor="middle">L: the top front left corner, left down</text>
 <polygon points="235.8,448.0 235.8,372.0 170.0,410.0 170.0,486.0" class="body"/>
 <polygon points="234.7,447.4 205.1,464.5 234.7,413.2" fill="#d8312c" class="ln" stroke-width="1"/>
 <polygon points="171.1,484.1 200.7,467.0 171.1,449.9" fill="#d8312c" class="ln" stroke-width="1"/>

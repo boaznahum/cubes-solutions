@@ -6,17 +6,20 @@ The standard Skewb: 8 corners and 6 centres; each turn goes round one corner and
 
 ## The method on the page
 
-1. **White layer** (white on top): hold the white centre on top; put in each white corner at the top front right slot with the bottom turns `FR`, `FL`, `BR`. Six cases (`INSERTS` in `model.py`), plus `FR` to take out a corner that sits on top wrong or twisted.
-2. **Top corners** (turn over: white down): the sledgehammer `R' L R L'`. No yellow up: the two yellows facing the same way go on the right, sledgehammer. Two up: twisted corner at front right with yellow facing you, sledgehammer, then the first case.
-3. **Centres**: 3a the centre cycle `S y2 S y2` (back -> top -> front) with the yellow centre at the back; 3b the side cycle `S y' S y2 S y' H` (left -> front -> right; top and back stay), or the same with `y` for the other way. Hold a right side centre at the back; if none is right, one side cycle leaves exactly one right.
+From [Speedcube Australia: How to solve a Skewb in 4 steps](https://www.speedcube.com.au/blogs/speedcubing-solutions/how-to-solve-a-skewb-in-4-steps-easy-to-follow-beginners-steps) (Boaz, 2026-12-17: "the simplest tutorial"). The tutorial shows its moves only as pictures; the page writes them in our notation and with the Polaris words (right down, left down, right up, left up).
+
+1. **White layer** (white on top): each corner goes in at the top front left with the done corners at the back: bring it to the bottom front right (`FL`, `FL'` or `BR'`, `BRING`), `FR` until white faces right, then `FL'`. The last corner: four cases (`LAST`) plus one fix move `FL` or `FL'` (`LAST_FIX`).
+2. **Top corners** (white down): the sledgehammer `R' L R L'`. No yellow up: the two yellows facing the same way go on the right. Two up: twisted corner at front right with yellow facing you, then the first case.
+3. **Yellow centre**: the centre cycle `S y2 S y2` (back -> top -> front -> back), the Polaris star algorithm, with the yellow centre at the back.
+4. **Last centres**: white and yellow left and right (`rz`). None of the other four right: one cycle (then exactly one is right). One right: hold it on the bottom with the top centre the colour of the front corners, one cycle.
 
 ## Files
 
 | File | What it is |
 | --- | --- |
 | `index.html` | The page |
-| `model.py` | Sticker model, the page's notation, the step rules as code, and `CHECKS`: every sequence and claim, all 540 states after Step 1 for Steps 2 and 3, 2000 random scrambles for Step 1, 500 full solves |
-| `figures.py` | Draws `img/*.svg` and writes `anim.js` (three players: Step 2, centre cycle, side cycle) from `model.py`. Arrows are built from the model's rotation and checked (`check_arrows`). Never edit the SVGs or `anim.js` by hand |
+| `model.py` | Sticker model, the page's notation, the step rules as code, and `CHECKS`: every sequence and claim, all 540 states after Step 1 for Steps 2 and 3, 3000 random scrambles for Step 1, 500 full solves |
+| `figures.py` | Draws `img/*.svg` and writes `anim.js` (three players: Step 2, centre cycle, Step 4) from `model.py`. Arrows are built from the model's rotation and checked (`check_arrows`). Never edit the SVGs or `anim.js` by hand |
 
 ## Assumptions
 
@@ -29,5 +32,4 @@ The standard Skewb: 8 corners and 6 centres; each turn goes round one corner and
 
 - **Photo:** none on the page yet. `rembg` (`isnet-general-use`) could not cut Boaz's three photos out of the wooden table: parts of the puzzle came out faded or missing. Asked Boaz (2026-12-16) for a photo on a plain background with nothing else in the frame.
 
-- **Credit:** the page names the method ("the usual beginner's method ... often taught as the beginner part of Sarah's method") but links no video or page. Ask Boaz which source he learned from and link it in the opening credit.
-- The rules and the two centre sequences were worked out from the model, not taken from a source. Nobody has solved a real Skewb from the page yet.
+- The steps follow the tutorial; the exact case rules for Step 2 and the last-corner fix were worked out from the model. Nobody has solved a real Skewb from the page yet.
