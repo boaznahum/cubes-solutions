@@ -23,10 +23,15 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 
 # Sticker colours seen in Boaz's photos.
 YELLOW, ORANGE, PINK, BLUE = "#e3ec1c", "#f08236", "#f07ac0", "#2f7fd0"
-GREY = "#cfcec8"  # the lower faces: their colours aren't known yet
-# The four upper faces, as in the photos: clockwise from above pink, blue, orange, yellow.
+PURPLE, WHITE, RED, GREEN = "#8b4fb8", "#f7f7f4", "#a8383c", "#6cc24a"
+GREY = "#cfcec8"
+# Solved colours, read off the photos. Upper half, clockwise seen from above:
+# orange, yellow, pink, blue. Under orange is purple; lower half, clockwise seen
+# from below: purple, white, red, green.
 SOLVED = {("U", "L", "F"): YELLOW, ("U", "L", "B"): PINK,
-          ("U", "R", "B"): BLUE, ("U", "R", "F"): ORANGE}
+          ("U", "R", "B"): BLUE, ("U", "R", "F"): ORANGE,
+          ("D", "R", "F"): PURPLE, ("D", "R", "B"): WHITE,
+          ("D", "L", "B"): RED, ("D", "L", "F"): GREEN}
 A = 0.21          # where the 3x3 cuts are, as a fraction from a face edge to the opposite tip
 GAP = 1.6         # black plastic between stickers, in pixels at size 100
 
@@ -235,8 +240,7 @@ def fig_icon():
     o.f.parts = []
     for fc in o.vis:
         pts = [TIP[k] for k in fc]
-        col = {("U", "L", "F"): YELLOW, ("U", "R", "F"): ORANGE,
-               ("D", "L", "F"): PINK, ("D", "R", "F"): BLUE}[fc]
+        col = SOLVED[fc]
         d = "M" + " L".join("%.1f,%.1f" % o.pt(p) for p in pts) + " Z"
         f.add(f'<path d="{d}" fill="{col}" stroke="#1f1f1c" stroke-width="2.5" stroke-linejoin="round"/>')
     with open(os.path.join(OUT, "icon.svg"), "w") as fh:

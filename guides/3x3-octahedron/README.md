@@ -26,10 +26,10 @@ Hold the tip to fix up (U). Any other tip faces you (F); R and L are the tips on
 
 ## Colours (from Boaz's photos)
 
-Around the tip in the photos, clockwise seen from outside: pink, blue, orange, yellow. The tip's four stickers were each on the opposite face (the tip was turned 180°). The other four faces' colours aren't known yet. The icon's two lower colours are made up.
+Upper half, clockwise seen from above: orange, yellow, pink, blue. Lower half, clockwise seen from below: purple, white, red, green. Purple is under orange. Read off Boaz's photos (`img/photo-tip-turned.png`, `img/photo-bottom.png`, 2026-12-17, background removed with rembg `isnet-general-use`; the mask was filled to its convex outline because rembg left the light stickers half transparent).
 
 ## Assumptions (from photos, not yet checked on the puzzle)
-- The drawings: each face has 7 stickers (a rhombus at each tip, a strip along each edge, a triangle in the middle). The cut position (`A` in `figures.py`) is read off the photos. The lower faces are drawn grey because their colours aren't known.
+- The drawings: each face has 7 stickers (a rhombus at each tip, a strip along each edge, a triangle in the middle). The cut position (`A` in `figures.py`) is read off the photos.
 
 - The mechanism is a plain 3x3 with its axes through the tips, so each turn is 90° around a tip.
 - The turning part around a tip is one third of the puzzle, as on a 3x3 (the pictures draw the cut at an approximate depth).
@@ -50,10 +50,9 @@ Around the tip in the photos, clockwise seen from outside: pink, blue, orange, y
 
 ## Open items
 
-- A photo on a plain background. The old photo (on a white desk) lost its sticker colours when the background was removed with rembg, so it was taken off the page (2026-12-16 rule).
 
 - A full solving method.
-- Colours of the four lower faces; check the assumptions on the real puzzle.
+- Check the assumptions on the real puzzle.
 
 ## Picture versions
 
