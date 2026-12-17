@@ -8,6 +8,8 @@ The octahedron is drawn in 3D and projected; tips are on the x, y, z axes
 import math
 import os
 
+import model
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "img")
 
@@ -23,10 +25,15 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 
 # Sticker colours seen in Boaz's photos.
 YELLOW, ORANGE, PINK, BLUE = "#e3ec1c", "#f08236", "#f07ac0", "#2f7fd0"
-GREY = "#cfcec8"  # the lower faces: their colours aren't known yet
-# The four upper faces, as in the photos: clockwise from above pink, blue, orange, yellow.
+PURPLE, WHITE, RED, GREEN = "#8b4fb8", "#f7f7f4", "#a8383c", "#6cc24a"
+GREY = "#cfcec8"
+# Solved colours, read off the photos. Upper half, clockwise seen from above:
+# orange, yellow, pink, blue. Under orange is purple; lower half, clockwise seen
+# from below: purple, white, red, green.
 SOLVED = {("U", "L", "F"): YELLOW, ("U", "L", "B"): PINK,
-          ("U", "R", "B"): BLUE, ("U", "R", "F"): ORANGE}
+          ("U", "R", "B"): BLUE, ("U", "R", "F"): ORANGE,
+          ("D", "R", "F"): PURPLE, ("D", "R", "B"): WHITE,
+          ("D", "L", "B"): RED, ("D", "L", "F"): GREEN}
 A = 0.21          # where the 3x3 cuts are, as a fraction from a face edge to the opposite tip
 GAP = 1.6         # black plastic between stickers, in pixels at size 100
 
@@ -72,6 +79,18 @@ class Fig:
         print("wrote img/" + name)
 
 
+def cubie(letters):
+    """model.py position of the piece named by its tips: "U" a tip, "UR" an edge, "URF" a face."""
+    v = (0, 0, 0)
+    for k in letters:
+        v = add(v, TIP[k])
+    return v
+
+
+def face_of(n):
+    return ("U" if n[1] > 0 else "D", "R" if n[0] > 0 else "L", "F" if n[2] > 0 else "B")
+
+
 def clip(poly, ax, c):
     out = []
     for i in range(len(poly)):
@@ -113,7 +132,7 @@ class Octa:
                 b = [0, 0, 0]; b[i], b[j], b[k] = bi, bj, bk; return P(b)
             out.append((("tip", fc[i]), [bc(1, 0, 0), bc(1 - a, a, 0), bc(1 - 2 * a, a, a), bc(1 - a, 0, a)]))
             out.append((("edge", fc[j] + fc[k]), [bc(0, a, 1 - a), bc(0, 1 - a, a), bc(a, 1 - 2 * a, a), bc(a, a, 1 - 2 * a)]))
-        out.append((("corner", fc), [P((1 - 2 * a, a, a)), P((a, 1 - 2 * a, a)), P((a, a, 1 - 2 * a))]))
+        out.append((("corner", "".join(fc)), [P((1 - 2 * a, a, a)), P((a, 1 - 2 * a, a)), P((a, a, 1 - 2 * a))]))
         return out
 
     def inset(self, pts3):
@@ -136,21 +155,28 @@ class Octa:
             res.append((p1[0] + t * d1[0], p1[1] + t * d1[1]))
         return res
 
-    def body(self, tip_colours=None, moved=lambda piece, pts: False):
+    def body(self, st=None, show=lambda home: True, outline=()):
         """Draw the puzzle like the real one: black plastic, 7 stickers per face.
-        tip_colours: {face: colour} for the U tip's stickers (default: matching the face).
-        moved(piece, pts): True for stickers that get a thick white outline."""
-        tip_colours = tip_colours or {}
+        st: a model.py state (default solved); each sticker's colour comes from it.
+        show(home): False draws that piece grey (pieces the reader can ignore).
+        outline: cubie positions whose stickers get a thick white outline."""
+        st = st or model.SOLVED
         for fc in self.vis:
             d = "M" + " L".join("%.1f,%.1f" % self.pt(TIP[k]) for k in fc) + " Z"
             self.f.add(f'<path d="{d}" class="body" stroke-width="2" stroke-linejoin="round"/>')
         for fc in self.vis:
-            face = SOLVED.get(fc, GREY)
+            normal = cubie(fc)
             for piece, pts in self.stickers(fc):
-                col = tip_colours.get(fc, face) if piece == ("tip", "U") else face
-                d = "M" + " L".join("%.1f,%.1f" % p for p in self.inset(pts)) + " Z"
+                p = cubie(piece[1])
+                home, o = st[p]
+                if show(home):
+                    g = tuple(sum(o[r][c] * normal[r] for r in range(3)) for c in range(3))  # o^T n
+                    col = SOLVED[face_of(g)]
+                else:
+                    col = GREY
+                d = "M" + " L".join("%.1f,%.1f" % q for q in self.inset(pts)) + " Z"
                 self.f.add(f'<path d="{d}" fill="{col}" stroke-linejoin="round"/>')
-                if moved(piece, pts):
+                if p in outline:
                     self.f.add(f'<path d="{d}" class="mv" stroke-width="3" stroke-linejoin="round"/>')
 
     def turn_arrow(self, tip):
@@ -173,16 +199,14 @@ class Octa:
             self.f.text(x + dx, y + dy, label, anchor=anchor)
 
 
-# The two upper faces you see when you hold it as on the page, and the tip stickers on them.
-# The U tip turned 180 deg: each of its stickers shows the colour of the opposite face.
-WRONG = {("U", "L", "F"): BLUE, ("U", "R", "F"): PINK, ("U", "L", "B"): ORANGE, ("U", "R", "B"): YELLOW}
-IS_TIP = lambda piece, pts: piece == ("tip", "U")
+TOP_TIP_TURNED = model.run(model.FIX)      # everything solved, the top tip turned 180 deg
+TOP = [(0, 1, 0)]
 
 
 def fig_hold():
     f = Fig(460, 360, "How to hold it: the tip to fix points up, any other tip towards you")
     o = Octa(f, 230, 185, 120)
-    o.body(WRONG)
+    o.body(TOP_TIP_TURNED)
     o.dot("U", "up: the tip to fix", 0, -14, "middle")
     o.dot("L", "left", -10, 5, "end")
     o.dot("R", "right", 10, 5, "start")
@@ -212,8 +236,8 @@ def fig_turns(cols, name):
     for k, t in enumerate("URL"):
         x, y = cell(k, 3, cols, 300, 360)
         o = Octa(f, x, y + 195, 115)
-        o.body(moved=lambda piece, pts, t=t: dot(mulk(1 / len(pts), (
-            sum(p[0] for p in pts), sum(p[1] for p in pts), sum(p[2] for p in pts))), TIP[t]) > A)
+        ax, sg = model.TIPS[t]
+        o.body(outline=[p for p in model.CUBIES if p[ax] == sg])
         o.turn_arrow(t)
         f.text(x, y + 40, t, size=30, bold=True)
     f.save(name)
@@ -221,12 +245,93 @@ def fig_turns(cols, name):
 
 def fig_fix():
     f = Fig(720, 330, "Before: the top tip's stickers don't match the faces. After the fix they do.")
-    for k, (cols, name) in enumerate(((WRONG, "before"), (None, "after the fix"))):
+    for k, (st, name) in enumerate(((TOP_TIP_TURNED, "before"), (None, "after the fix"))):
         o = Octa(f, 180 + 360 * k, 185, 115)
-        o.body(cols, moved=IS_TIP)
+        o.body(st, outline=TOP)
         f.text(180 + 360 * k, 36, name, size=20, bold=True)
     f.add('<path d="M330,190 L382,190" class="arrow" stroke-width="5" marker-end="url(#ah)"/>')
     f.save("fix.svg")
+
+
+def fig_colours():
+    """The solved puzzle seen from above and from below: where every colour goes."""
+    f = Fig(720, 330, "The solved puzzle seen from above and from below")
+    for k, (pitch, name) in enumerate(((62, "seen from above"), (-62, "seen from below"))):
+        o = Octa(f, 180 + 360 * k, 180, 120, view(pitch, -8))
+        o.body()
+        f.text(180 + 360 * k, 30, name, size=18, bold=True)
+    f.save("colours.svg")
+
+
+SIDE_TIPS = [(1, 0, 0), (-1, 0, 0), (0, 0, 1), (0, 0, -1)]
+CROSS = model.TOP_EDGES + TOP + SIDE_TIPS      # what is in colour while fixing the side tips
+FRONT = (0, 0, 1)
+
+
+def fig_sides():
+    """Step 2 as one flow, the tip to fix in front: F2, D, then a fork (F, F2 or F'
+    until the tip is upside down) that joins again, then D', F2.
+    Moves are written on the arrows; the words under a picture say what you see.
+    Common frames draw the front tip grey (its turn depends on the case).
+    White outline: the cross edge being parked. Blue ring: the front tip."""
+    W, size = 240, 88
+    f = Fig(3 * W, 1060, "Fixing the tip in front: F2, D, turn the tip until it is upside down, D prime, F2")
+    starts = [model.run(model.inverse(q)) for q in model.SIDE]
+    prime = lambda m: m.replace("'", "\u2032")
+
+    def pic(st, x, y, label, tip_in_colour=True):
+        o = Octa(f, x, y, size, view(16, 0))
+        edge = [p for p in st if st[p][0] == (0, 1, 1)][0]
+        keep = CROSS if tip_in_colour else [p for p in CROSS if p != FRONT]
+        o.body(st, lambda home: home in keep, [edge])
+        tx, ty = o.pt(TIP["F"])
+        f.add(f'<circle cx="{tx:.1f}" cy="{ty:.1f}" r="{size * 0.36:.1f}" class="arrow" stroke-width="2.5"/>')
+        if label:
+            f.text(x, y + size + 30, label, size=22)
+
+    def arrow(x1, y1, x2, y2, move=None, dx=0, dy=-14):
+        f.add(f'<path d="M{x1:.0f},{y1:.0f} L{x2:.0f},{y2:.0f}" class="arrow" stroke-width="4" marker-end="url(#ah)"/>')
+        if move:
+            f.text((x1 + x2) / 2 + dx, (y1 + y2) / 2 + dy, prime(move), size=28, bold=True)
+
+    # Row 1: the same for every case.
+    y = 110
+    row = (("tip in front", "", None), ("edge under the tip", "F2", "F2"), ("edge out of the way", "F2 D", "D"))
+    for i, (label, seq, move) in enumerate(row):
+        pic(model.run(seq, starts[0]) if seq else starts[0], W // 2 + W * i, y, label, False)
+        if move:
+            arrow(W * i - 30, y, W * i + 18, y, move)
+    # Row 2: the fork: what the tip can look like now.
+    y = 470
+    f.text(3 * W // 2, y - size - 40, "now look at the tip: one of three", size=22)
+    for i, m in enumerate(model.MIDDLE):
+        pic(model.run(model.PARK, starts[i]), W // 2 + W * i, y, "")
+    # Row 3: joined again.
+    y = 880
+    joined = model.run(model.MIDDLE[0], model.run(model.PARK, starts[0]))
+    for i, m in enumerate(model.MIDDLE):
+        x1, y1 = W // 2 + W * i, 470 + size + 14
+        arrow(x1, y1, W // 2 + (i - 1) * 30, y - size - 20)
+        f.text(x1 + 34, y1 + 36, prime(m), size=28, bold=True)
+    row = (("tip upside down", "", None), ("edge back under", "D'", "D'"), ("done", "D' F2", "F2"))
+    for i, (label, seq, move) in enumerate(row):
+        pic(model.run(seq, joined) if seq else joined, W // 2 + W * i, y, label)
+        if move:
+            arrow(W * i - 30, y, W * i + 18, y, move)
+    f.save("sides.svg")
+
+
+def fig_corner():
+    before = model.run(model.inverse(model.CORNER_IN))
+    f = Fig(720, 300, "A top-layer triangle goes up from the face right under its place")
+    show = lambda home: home in CROSS + model.TOP_FACES
+    for j, st in enumerate((before, None)):
+        o = Octa(f, 180 + 360 * j, 160, 110)
+        o.body(st, show, [(1, -1, 1)] if j == 0 else [(1, 1, 1)])
+    f.add('<path d="M330,165 L382,165" class="arrow" stroke-width="5" marker-end="url(#ah)"/>')
+    f.text(180, 28, "below its place", size=18, bold=True)
+    f.text(540, 28, "after D′ R′ D R", size=18, bold=True)
+    f.save("corner.svg")
 
 
 def fig_icon():
@@ -235,8 +340,7 @@ def fig_icon():
     o.f.parts = []
     for fc in o.vis:
         pts = [TIP[k] for k in fc]
-        col = {("U", "L", "F"): YELLOW, ("U", "R", "F"): ORANGE,
-               ("D", "L", "F"): PINK, ("D", "R", "F"): BLUE}[fc]
+        col = SOLVED[fc]
         d = "M" + " L".join("%.1f,%.1f" % o.pt(p) for p in pts) + " Z"
         f.add(f'<path d="{d}" fill="{col}" stroke="#1f1f1c" stroke-width="2.5" stroke-linejoin="round"/>')
     with open(os.path.join(OUT, "icon.svg"), "w") as fh:
@@ -251,4 +355,7 @@ if __name__ == "__main__":
     fig_turns(2, "turns.svg")
     fig_turns(3, "turns-wide.svg")
     fig_fix()
+    fig_colours()
+    fig_sides()
+    fig_corner()
     fig_icon()
