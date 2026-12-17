@@ -12,6 +12,11 @@
     x.type = 'button'; x.className = 'zoom-x'; x.textContent = '×'; x.setAttribute('aria-label', 'Close');
     img = document.createElement('img');
     img.src = src; img.alt = alt || '';
+    // A tall picture (a chart) would be tiny if fitted to the screen height:
+    // show it at full width and let the reader scroll instead.
+    img.addEventListener('load', function () {
+      if (img.naturalHeight / img.naturalWidth > 1.3 * innerHeight / innerWidth) box.classList.add('tall');
+    });
     box.appendChild(x); box.appendChild(img);
     box.addEventListener('click', function (e) {
       if (e.target === img) { box.classList.toggle('zoom-in'); }

@@ -10,7 +10,7 @@ Justin Eplett's design, made by Meffert's. It looks like a 2x2 whose top-front-r
 | --- | --- |
 | `index.html` | The page: the moves, Step 1 (shape: a flat layer of four big blocks, then the 5-case table), Steps 2-5 (logo, corner with edges, corner with centres, flip two edges), how it was checked, sources |
 | `model.py` | The model and `CHECKS`. Takes about 2 minutes (it searches every position) |
-| `figures.py` | Draws `img/hold.svg`, `img/case-1.svg` … `case-5.svg`, `img/cases.svg` (all cases at a glance), `img/case-1-sub.svg` … `case-5-sub.svg` (sub-cases b-d: the case with its top half turned, with the moves; Boaz: "There are sub cases"), `img/case-0-sub.svg` (only the top turned), `img/step2.svg` … `step5.svg` and `img/icon.svg` from model states |
+| `figures.py` | Draws `img/hold.svg`, `img/case-1.svg` … `case-5.svg`, `img/cases-1.svg` … `cases-5.svg` and `cases-0.svg` (every Step 1 shape with its moves, one chart per case so a tapped chart is not too tall), `img/case-1-sub.svg` … `case-5-sub.svg` (sub-cases b-d: the case with its top half turned, with the moves; Boaz: "There are sub cases"), `img/case-0-sub.svg` (only the top turned), `img/step2.svg` … `step5.svg` and `img/icon.svg` from model states |
 | `img/photo.png`, `img/photo-logo.png` | Boaz's photos (2026-12-17), background removed with rembg `isnet-general-use` |
 
 ## Source of the method

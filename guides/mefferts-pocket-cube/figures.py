@@ -306,22 +306,27 @@ def sticking_out(s):
 
 
 def fig_case_overview():
-    """Every shape with a flat bottom layer, in one chart, with what to do.
-    Two columns (left hand, right hand), one row per sub-case."""
+    """Every shape with a flat bottom layer, with what to do: one chart per case
+    (cases-1.svg ... cases-5.svg, and cases-0.svg for only the top turned).
+    Two columns (left hand, right hand), one row per sub-case. One chart per case
+    so that a tapped (zoomed) chart is not too tall to read."""
     for case in M.CASES:
         for hand in 'LR':
             assert len(sticking_out(M.case_start(case, hand))) == (2 if case in (2, 5) else 1)
     size, cw, rh = 200, 250, 290
-    rows = [(case, i) for case in M.CASES for i in range(4)] + [(0, i) for i in range(3)]
-    f = Fig(2 * cw + 20, len(rows) * rh + 10,
-            "Every Step 1 shape: Cases 1 to 5, sub-cases a to d, left hand and right hand, and the cube "
-            "with only the top turned; each with the moves to do. Front lower left, right lower right, bottom layer dark")
-    for r, (case, i) in enumerate(rows):
-        for j, hand in enumerate('LR' if case else 'L'):
-            subs = M.sub_cases(case, hand)
-            if i >= len(subs):
-                continue
-            auf, s = subs[i]
+    for case in [0] + list(M.CASES):
+        if case:
+            cells = [(r, j, i, hand) for i in range(4) for r, (j, hand) in [(i, (0, 'L'))]] + \
+                    [(i, 1, i, 'R') for i in range(4)]
+        else:
+            cells = [(k // 2, k % 2, k, 'L') for k in range(len(M.sub_cases(0, 'L')))]
+        nrows = max(c[0] for c in cells) + 1
+        what = (f"Case {case}: sub-cases a to d, left hand and right hand" if case
+                else "The cube with only the top turned")
+        f = Fig(2 * cw + 20, nrows * rh + 10,
+                what + ", each with the moves to do. Front lower left, right lower right, bottom layer dark")
+        for r, j, i, hand in cells:
+            auf, s = M.sub_cases(case, hand)[i]
             alg = M.CASES[case]['LR'.index(hand)] if case else ''
             x0, y0 = 10 + j * cw, 10 + r * rh
             if case:
@@ -338,7 +343,7 @@ def fig_case_overview():
                 lines = [' '.join(w[:k]), ' '.join(w[k:])]
             for n, line in enumerate(lines):
                 f.text(x0 + cw / 2, y0 + size + 50 + n * 17, line, size=13, mono=True)
-    f.save('cases.svg')
+        f.save(f'cases-{case}.svg')
 
 
 def fig_sub_cases():
