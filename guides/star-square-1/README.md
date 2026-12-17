@@ -47,7 +47,7 @@ These names are this site's own. Square-1 puzzles have no standard names for pie
 
 From Step 3 on, every numbered piece has a strip on its outer edge in its side colour (`SIDE` in `figures.py`; the animations get it through `anim.js`). Boaz chose stand-in colours (2026-12-12): orange, red, white, yellow, grey, purple, clockwise from RU when solved, one colour per piece, the back piece behind each front piece the same colour. They are not the real puzzle's colours, and the page says so. To use the real ones, change `SIDE` and re-run `figures.py`.
 
-## Assumptions (from photos, not yet checked on the puzzle)
+## Assumptions (checked on Boaz's puzzle, 2026-12-17)
 
 - 6 equal 60° pieces per layer, so the puzzle can't change shape.
 - Layers turn in 60° clicks.
@@ -69,8 +69,7 @@ From Step 3 on, every numbered piece has a strip on its outer edge in its side c
 
 ## Open items
 
-- Check the assumptions on the real puzzle: clicks per turn, number of back pieces, and how the disc behaves.
-- If a middle layer turns out to matter, add it to the model and to Step 4.
+- None. Boaz checked the build on his puzzle (2026-12-17): 6 clicks per full turn, 6 pieces in the back layer, the disc shows two colours after one `/` and one colour after a second, no middle layer.
 
 ## Sources
 

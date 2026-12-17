@@ -23,7 +23,7 @@ Live: https://boaznahum.github.io/cubes-solutions/guides/star-square-1/ (and `ch
 
 - Sections: check, hold and notation, Step 1 (line up the slice), Step 2 (colours), Step 3 (order, beginner way with A only, 3a front and 3b back), Step 4 (parity and disc), Advanced (3-cycles), tips.
 - Every step opens with a Goal line. Pictures and animations are drawn from `model.py` states.
-- Not checked on the real puzzle: the assumptions in the README (60° clicks, 6 pieces per layer, how the centre disc behaves).
+- The build assumptions in the README were checked on Boaz's puzzle (2026-12-17).
 - What's next: Boaz's list and Claude's agreed suggestions under "Planned changes" in `README.md`. Ask Boaz which to do; don't start one on your own.
 
 ## Working notes
