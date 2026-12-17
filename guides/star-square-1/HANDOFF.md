@@ -1,9 +1,8 @@
-# Star Square-1: handoff to a new session
+# Star Square-1: who owns it, and where the work stopped
 
-Written 2026-12-06 at Boaz's request. He wants to start over in a new session.
+**Owner (Boaz, 2026-12-17):** session https://claude.ai/code/session_01YRgLpaNhoB17595JVkd5yD. Other sessions: don't change this guide; shared changes across all guides (layout, rules) are fine.
 
-- **Old session:** https://claude.ai/code/session_01YRgLpaNhoB17595JVkd5yD
-- **Repository:** `boaznahum/cubes-solutions`. Every commit is on **`main`** (the site is published from `main`). Nothing is left unpushed.
+History: this session wrote the guide up to 2026-12-06. "Google indexing check" (session_01YRgLpYF2sWSRg8grh89oWU, now archived) did the Dec 11–12 rework: Print and Contents, beginner Step 3 with A only, Advanced section, animations, cheat sheet, H notation. "Void tutorial continuation" made phone-layout changes on Dec 16. Everything is on `main`.
 
 ## Start here
 
@@ -20,17 +19,12 @@ Written 2026-12-06 at Boaz's request. He wants to start over in a new session.
 
 ## State of the page
 
-Live: https://boaznahum.github.io/cubes-solutions/guides/star-square-1/
+Live: https://boaznahum.github.io/cubes-solutions/guides/star-square-1/ (and `cheat-sheet.html`)
 
-- Done: how to hold it, notation, check, Step 1 (shape), Step 2 (colours), Step 3 (order), Step 4 (last swaps and parity), tips.
-- Every step list has a picture drawn from `model.py` states.
+- Sections: check, hold and notation, Step 1 (line up the slice), Step 2 (colours), Step 3 (order, beginner way with A only, 3a front and 3b back), Step 4 (parity and disc), Advanced (3-cycles), tips.
+- Every step opens with a Goal line. Pictures and animations are drawn from `model.py` states.
 - Not checked on the real puzzle: the assumptions in the README (60° clicks, 6 pieces per layer, how the centre disc behaves).
-
-## Ideas for more pictures (ask Boaz first)
-
-1. Step 4: the centre disc "split" after an odd number of `/`, and the one `/` that fixes it.
-2. Tips: a practice strip showing `A F' A F` done three times returns to solved.
-3. Step 1's 30° shape-restoring stays without a picture unless the puzzle turns out to have 30° steps.
+- What's next: Boaz's list and Claude's agreed suggestions under "Planned changes" in `README.md`. Ask Boaz which to do; don't start one on your own.
 
 ## Working notes
 
