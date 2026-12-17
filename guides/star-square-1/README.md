@@ -91,7 +91,7 @@ Boaz's priorities:
 
 Other suggestions from Claude, agreed to remember and decide later:
 
-- Section numbers clash with step numbers ("3. Step 1"). Drop the section numbers.
+- Section numbers clash with step numbers ("3. Step 1"). Boaz (2026-12-17): keep them; every guide numbers its sections the same way.
 - The centre disc is explained in Step 1 and again in Step 4. Keep it in one place (Step 1).
 - Step 1 is tiny: fold it into a "Before you start" part of Step 2 (three steps instead of four).
 - Add a "Sequences at a glance" cheat sheet (`/ F /`, `A`, the 3-cycles, `P`); good for printing. Top or end: not decided.
