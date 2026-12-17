@@ -509,9 +509,6 @@ def fig_does():
         4: (ex[4][0][1], M.ALG2, "What Algorithm 2 does",
             lambda s: [at(s, M.CORNER)] + [at(s, e) for e in M.EDGES.values()],
             ["Corner and its 3 edges turn together:", "top → front, front → right, right → top"]),
-        5: (ex[5][0][1], M.ALG3, "What Algorithm 3 does",
-            lambda s: [at(s, M.EDGES['UF']), at(s, M.EDGES['FR'])],
-            ["It flips the two front edges.", "Nothing else moves"]),
     }
     size = 220
     w = 2 * size + 90
@@ -586,13 +583,13 @@ def fig_xy():
 
 
 def fig_step5_right():
-    """Step 5, flipped edges on the right, picture by picture: x, y, Algorithm 3,
+    """Step 5, case C (flipped edges on the right), picture by picture: x, y, Algorithm 3,
     y' x' (Boaz: "x y put the small corner in a different location, draw it").
     The start is Boaz's puzzle from his photo (2026-12-17)."""
     name, b, m = M.step_examples()[5][2]
     assert name == 'Flipped edges on the right' and m == "x y " + M.ALG3 + " y' x'"
     tr = (at(b, M.EDGES['UR']), at(b, M.EDGES['FR']))
-    steps = [("Start: flipped on the right", b), ("1. after x", M.applied(b, "x")),
+    steps = [("Start: case C", b), ("1. after x", M.applied(b, "x")),
              ("2. after x y", M.applied(b, "x y")),
              ("3. after Algorithm 3", M.applied(b, "x y " + M.ALG3)),
              ("4. after y' x': solved", M.applied(b, m))]
@@ -617,30 +614,28 @@ def fig_step5_right():
     f.save('step5-right.svg')
 
 
-def fig_step5_pairs():
-    """Which two edges "on the front", "on top", "on the right" means in Step 5
-    (Boaz: "What on the front? What on the top?"). Each pair of the 3 small edges
-    shares one face; drawn on the solved puzzle, close up, the pair in orange."""
-    s = M.solved()
-    rows = [("On the front", ('UF', 'FR'), "top front + front right", "Algorithm 3"),
-            ("On top", ('UF', 'UR'), "top front + top right", "y' x', Algorithm 3, x y"),
-            ("On the right", ('UR', 'FR'), "top right + front right", "x y, Algorithm 3, y' x'")]
-    for _, pair, _, mv in rows:
-        assert M.STEP5[tuple(sorted(pair))].replace(M.ALG3, 'Algorithm 3').replace('  ', ' ').strip() \
-            == mv.replace(',', '')
-    size, cw = 200, 240
-    f = Fig(cw * 3 + 20, size + 150,
-            "Step 5: which two edges. On the front: the top front and front right edges. On top: the top front and "
-            "top right edges. On the right: the top right and front right edges. Each pair in orange")
-    for i, (title, pair, words, mv) in enumerate(rows):
+def fig_step5_cases():
+    """Step 5: the only 3 puzzles you can have (A, B, C), close up, with the moves
+    under each. The reader matches the picture, no words to decode (Boaz: "No! I
+    don't understand" to "two edges share one face"; he chose this, 2026-12-17)."""
+    words = {"Flipped edges on the front": "Algorithm 3",
+             "Flipped edges on top": "y' x', Algorithm 3, x y",
+             "Flipped edges on the right": "x y, Algorithm 3, y' x'"}
+    rows = [r for r in M.step_examples()[5] if r[2]]
+    assert [r[0] for r in rows] == list(words)
+    for name, b, m in rows:
+        assert m.replace(M.ALG3, 'Algorithm 3').split() == words[name].replace(',', '').split()
+    size, cw = 230, 270
+    f = Fig(cw * 3 + 20, size + 120,
+            "Step 5: the only three puzzles you can have, close up, J and M on top. A: do Algorithm 3. "
+            "B: y' x', Algorithm 3, x y. C: x y, Algorithm 3, y' x'. Orange: the two wrong edges")
+    for i, (name, b, m) in enumerate(rows):
         x0 = 10 + i * cw
-        f.text(x0 + cw / 2, 24, title, size=18, bold=True)
-        keep = {at(s, M.EDGES[n]) for n in pair}
-        grey = {at(s, p) for p in SMALL} - keep
-        panel(f, s, x0 + cw / 2, 40 + size / 2, size, track=tuple(keep), grey=grey, zoom=ZOOM)
-        f.text(x0 + cw / 2, size + 82, words, size=14)
-        f.text(x0 + cw / 2, size + 106, mv, size=14, bold=True)
-    f.save('step5-pairs.svg')
+        tr = [at(b, M.EDGES[n]) for n in M.flipped(b)]
+        f.text(x0 + cw / 2, 30, "ABC"[i], size=28, bold=True)
+        panel(f, b, x0 + cw / 2, 46 + size / 2, size, track=tuple(tr), zoom=ZOOM)
+        f.text(x0 + cw / 2, size + 92, words[name], size=17, bold=True)
+    f.save('step5-cases.svg')
 
 
 def fig_icon():
@@ -661,6 +656,6 @@ if __name__ == '__main__':
     fig_does()
     fig_xy()
     fig_step5_right()
-    fig_step5_pairs()
+    fig_step5_cases()
     fig_steps()
     fig_icon()

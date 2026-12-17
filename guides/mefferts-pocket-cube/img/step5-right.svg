@@ -7,7 +7,7 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 .ink{fill:#ecebe6}.muted{fill:#a6a49b}.hot{stroke:#ecebe6}
 .arrow{stroke:#8fb6f0}.head{fill:#8fb6f0}}
 </style>
-<text x="140" y="32" font-size="17" font-weight="600" class="ink" text-anchor="middle">Start: flipped on the right</text>
+<text x="140" y="32" font-size="17" font-weight="600" class="ink" text-anchor="middle">Start: case C</text>
 <polygon points="55.3,208.9 76.5,221.1 76.5,196.7 55.3,184.4" class="body"/>
 <polygon points="58.1,207.3 77.3,218.4 77.3,196.2 58.1,185.1" fill="#6a2bb0" stroke="#6a2bb0" stroke-width="0.73"/>
 <polygon points="224.7,208.9 224.7,184.4 203.5,196.7 203.5,221.1" class="body"/>

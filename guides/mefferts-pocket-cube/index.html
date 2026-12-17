@@ -252,29 +252,20 @@ F' D F' D  R' F' R</code></pre>
     <img src="img/step5-goal.svg" style="max-width:260px;margin:0 auto" alt="Step 5 goal, close up: the small cubes solved, yellow on top, green on the front, blue on the right">
     <figcaption>The goal: solved.</figcaption>
   </figure>
+  <p><strong>Find your picture.</strong> Hold the puzzle with J and M on top. In Step 5 it can only look like one of these three. Do the moves under yours.</p>
   <figure>
-    <img src="img/step5-does.svg" style="max-width:520px;margin:0 auto" alt="What Algorithm 3 does, close up: it flips the two front edges, top front and front right. Nothing else moves">
-    <figcaption>Algorithm 3 flips the two front edges (orange). Nothing else moves.</figcaption>
-  </figure>
-  <p><strong>So:</strong> bring the two flipped edges to the front, then do Algorithm 3. (What <code>x</code> and <code>y</code> do: <a href="#xy">picture</a>.)</p>
-  <p>Every two of the 3 small edges share one face. That face names the case:</p>
-  <figure>
-    <img src="img/step5-pairs.svg" style="max-width:600px;margin:0 auto" alt="Step 5: which two edges. On the front: the top front and front right edges. On top: the top front and top right edges. On the right: the top right and front right edges. Each pair in colour and orange, the other small cubes grey">
-    <figcaption>Which two edges each case means (in colour, orange outline). Under each: the moves.</figcaption>
-  </figure>
-  <ul>
-    <li><strong>On the front</strong> (top front and front right): Algorithm 3.</li>
-    <li><strong>On top</strong> (top front and top right): <code>y' x'</code>, then Algorithm 3, then <code>x y</code>.</li>
-    <li><strong>On the right</strong> (top right and front right): <code>x y</code>, then Algorithm 3, then <code>y' x'</code>.</li>
-  </ul>
-  <figure>
-    <img src="img/step5-right.svg" style="max-width:520px;margin:0 auto" alt="Step 5, flipped edges on the right, picture by picture: start; after x the small cubes are at the top back right; after x y they are back at the top front right with J on the right and the flipped edges in front; Algorithm 3 flips them; y' x' turns the puzzle back: solved. Orange: the two flipped edges">
-    <figcaption>Flipped edges on the right, picture by picture (Boaz's puzzle). After <code>x</code> alone the small cubes are at the back; after <code>x y</code> they are back at the top front right, with J on the right. Orange: the two flipped edges.</figcaption>
+    <img src="img/step5-cases.svg" style="max-width:640px;margin:0 auto" alt="Step 5: the only three puzzles you can have, close up, J and M on top. A: do Algorithm 3. B: y' x', Algorithm 3, x y. C: x y, Algorithm 3, y' x'. Orange: the two wrong edges">
+    <figcaption>A, B or C: match your puzzle, then do the moves under it. Orange: the two wrong edges (you don't need to find them). What <code>x</code> and <code>y</code> do: <a href="#xy">picture</a>.</figcaption>
   </figure>
   <pre><code>Algorithm 3 (Algorithm 1's first line, three times):
 R U' R' U' R U R' U' R' U
 R U' R' U' R U R' U' R' U
 R U' R' U' R U R' U' R' U</code></pre>
+  <p>C, picture by picture (Boaz's puzzle):</p>
+  <figure>
+    <img src="img/step5-right.svg" style="max-width:520px;margin:0 auto" alt="Step 5, flipped edges on the right, picture by picture: start; after x the small cubes are at the top back right; after x y they are back at the top front right with J on the right and the flipped edges in front; Algorithm 3 flips them; y' x' turns the puzzle back: solved. Orange: the two flipped edges">
+    <figcaption>Case C, picture by picture (Boaz's puzzle). After <code>x</code> alone the small cubes are at the back; after <code>x y</code> they are back at the top front right, with J on the right. Orange: the two flipped edges.</figcaption>
+  </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h2 id="checks">How it was checked</h2>
