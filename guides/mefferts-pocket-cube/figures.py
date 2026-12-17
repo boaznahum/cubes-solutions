@@ -527,6 +527,64 @@ def fig_does():
         f.save(f'step{step}-does.svg')
 
 
+def turn_arrow(f, s, cx, cy, size, axis):
+    """A curved arrow drawn on the puzzle in panel(f, s, cx, cy, size), showing
+    the whole-puzzle turn x (axis 0, like R: front goes up) or y (axis 1, like U:
+    front goes left). Same placement as panel()."""
+    x0, x1, y0, y1 = extent(s)
+    sc = size / 9.0
+    ox, oy = cx - (x0 + x1) / 2 * sc, cy - (y0 + y1) / 2 * sc
+    lo, hi, mid, r = -2.5, 1.5, -0.5, 1.6
+    pts = []
+    for k in range(41):
+        if axis == 0:     # on the right face, round the x axis: +z (front) -> +y (top)
+            a = math.radians(-50 + 175 * k / 40)
+            q = (hi + 0.02, mid + r * math.sin(a), mid + r * math.cos(a))
+        else:             # on the top face, round the y axis: +z (front) -> -x (left)
+            a = math.radians(55 - 190 * k / 40)
+            q = (mid + r * math.sin(a), hi + 0.02, mid + r * math.cos(a))
+        X, Y = proj(q)
+        pts.append((ox + X * sc, oy + Y * sc))
+    d = "M" + " L".join(f"{x:.1f},{y:.1f}" for x, y in pts[:-3])
+    f.p.append(f'<path d="{d}" class="arrow" stroke-width="8" fill="none" stroke-linecap="round"/>')
+    (ax, ay), (bx, by) = pts[-6], pts[-1]
+    L = math.hypot(bx - ax, by - ay)
+    ux, uy = (bx - ax) / L, (by - ay) / L
+    w = 15
+    f.p.append(f'<path d="M{bx + ux * 4:.1f},{by + uy * 4:.1f} L{bx - ux * 18 - uy * w:.1f},{by - uy * 18 + ux * w:.1f} '
+               f'L{bx - ux * 18 + uy * w:.1f},{by - uy * 18 - ux * w:.1f} Z" class="head"/>')
+
+
+def fig_xy():
+    """What x and y do (Boaz: "help with x y, no one remembers what it is, draw it").
+    Whole-puzzle turns; x y together brings the right face to the front and keeps
+    the small cubes at the top front right."""
+    s = M.solved()
+    rows = [("x: turn the whole puzzle like R", "x", 0, ["The front goes up to the top."]),
+            ("y: turn the whole puzzle like U", "y", 1, ["The front goes to the left."]),
+            ("x y: first x, then y", "x y", None,
+             ["The right face comes to the front.", "Small cubes: back at the top front right."])]
+    size = 220
+    w = 2 * size + 90
+    rh = size + 130
+    f = Fig(w, len(rows) * rh + 10,
+            "Whole-puzzle turns. x: turn the whole puzzle like R, the front goes up. "
+            "y: turn it like U, the front goes to the left. x y: the right face comes to the front, "
+            "and the small cubes are back at the top front right. y' x' turns it back")
+    for i, (title, mv, axis, words) in enumerate(rows):
+        y = 10 + i * rh
+        a = M.applied(s, mv)
+        f.text(w / 2, y + 22, title, size=18, bold=True)
+        panel(f, s, size / 2 + 10, y + 40 + size / 2, size)
+        if axis is not None:
+            turn_arrow(f, s, size / 2 + 10, y + 40 + size / 2, size, axis)
+        f.arrow(size + 20, y + 40 + size / 2, size + 70)
+        panel(f, a, size * 1.5 + 80, y + 40 + size / 2, size)
+        for n, line in enumerate(words):
+            f.text(w / 2, y + size + 76 + n * 20, line, size=16)
+    f.save('xy-turns.svg')
+
+
 def fig_icon():
     f = Fig(64, 64, "Meffert's Pocket Cube")
     s = M.solved()
@@ -543,5 +601,6 @@ if __name__ == '__main__':
     fig_step3_help()
     fig_flow()
     fig_does()
+    fig_xy()
     fig_steps()
     fig_icon()
