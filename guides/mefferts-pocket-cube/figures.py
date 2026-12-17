@@ -262,6 +262,67 @@ def fig_steps():
                  [(b5, M.ALG3, '', (), 'Algorithm 3')])
 
 
+def top_view(f, s, cx, cy, size):
+    """Look straight down: front at the bottom of the picture, right on the right.
+    Dark: the bottom layer. Purple: big blocks above it. Light: big blocks that
+    stick out past the bottom layer. Small cubes show their top colour."""
+    ps = pieces(s)
+    low = bottom_layer(s)
+    foot = set()
+    for k, lo, n in ps:
+        if k in low:
+            foot |= {(lo[0] + i, lo[2] + j) for i in range(2) for j in range(2)}
+    xs = [lo[0] for k, lo, n in ps] + [lo[0] + n for k, lo, n in ps]
+    zs = [lo[2] for k, lo, n in ps] + [lo[2] + n for k, lo, n in ps]
+    sc = size / 7.0
+    ox = cx - (min(xs) + max(xs)) / 2 * sc
+    oy = cy - (min(zs) + max(zs)) / 2 * sc
+    st = stickers(s)
+    for k, lo, n in sorted(ps, key=lambda p: (p[1][1] + p[2], p[2])):
+        x, z = ox + lo[0] * sc, oy + lo[2] * sc
+        if k[0] == 'big':
+            out = any((lo[0] + i, lo[2] + j) not in foot for i in range(2) for j in range(2))
+            col = HEX['D'] if k in low else '#c7b3e6' if out else HEX['P']
+        else:
+            col = '#9a978f'   # small cube: any colour, so grey
+        m = 0.06 * sc
+        f.p.append(f'<rect x="{x + m:.1f}" y="{z + m:.1f}" width="{n * sc - 2 * m:.1f}" height="{n * sc - 2 * m:.1f}" '
+                   f'rx="{0.12 * sc:.1f}" fill="{col}" stroke="#111" stroke-width="{0.08 * sc:.1f}"/>')
+    fx = [a for a, b in foot]
+    fz = [b for a, b in foot]
+    f.p.append(f'<rect x="{ox + min(fx) * sc:.1f}" y="{oy + min(fz) * sc:.1f}" width="{(max(fx) + 1 - min(fx)) * sc:.1f}" '
+               f'height="{(max(fz) + 1 - min(fz)) * sc:.1f}" fill="none" stroke="#f08a24" stroke-width="2.5" stroke-dasharray="7 5"/>')
+    f.text(cx, cy + (max(zs) - min(zs)) / 2 * sc + 18, 'front', size=13, cls='muted')
+
+
+def sticking_out(s):
+    """Big blocks above the bottom layer that reach past its outline."""
+    ps, low, foot = pieces(s), bottom_layer(s), set()
+    for k, lo, n in ps:
+        if k in low:
+            foot |= {(lo[0] + i, lo[2] + j) for i in range(2) for j in range(2)}
+    return [k for k, lo, n in ps if k[0] == 'big' and k not in low
+            and any((lo[0] + i, lo[2] + j) not in foot for i in range(2) for j in range(2))]
+
+
+def fig_case_chart():
+    """All cases from above, to find yours."""
+    # the page's rule: one block sticks out in Cases 1, 3, 4; two in Cases 2, 5
+    for case in M.CASES:
+        for hand in 'LR':
+            assert len(sticking_out(M.case_start(case, hand))) == (2 if case in (2, 5) else 1)
+    cw, ch = 250, 250
+    f = Fig(2 * cw + 20, 5 * (ch + 40) + 10, "Step 1 cases seen from above, left hand and right hand. Dashed orange square: "
+            "where the bottom layer is. Dark: bottom layer. Purple: big blocks on top of it. Light purple: "
+            "big blocks that stick out past it. Grey small squares: the small cubes")
+    for i, case in enumerate(M.CASES):
+        for j, hand in enumerate('LR'):
+            x0, y0 = 10 + j * cw, 10 + i * (ch + 40)
+            f.text(x0 + cw / 2, y0 + 20, f'Case {case} · {"left" if hand == "L" else "right"} hand', size=17, bold=True)
+            top_view(f, M.case_start(case, hand), x0 + cw / 2, y0 + 30 + ch / 2 - 10, ch - 60)
+    f.save('cases-top.svg')
+
+
 def fig_icon():
     f = Fig(64, 64, "Meffert's Pocket Cube")
     s = M.solved()
@@ -273,5 +334,6 @@ if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
     fig_hold()
     fig_cases()
+    fig_case_chart()
     fig_steps()
     fig_icon()

@@ -56,7 +56,7 @@
   <ol>
     <li><strong>Make one layer of four big purple blocks</strong>: four big blocks lying flat side by side, as the bottom half of a cube. This part is intuitive: turn whichever half can turn, and keep the big blocks that already lie flat together. It takes at most 6 turns, but sometimes a good layer has to come apart first.</li>
     <li><strong>Hold that layer at the bottom.</strong> Its cuts are now the middle cuts for <code>R</code>, <code>L</code>, <code>F</code> and <code>B</code>.</li>
-    <li><strong>Find your shape in the cases below.</strong> Turn the top first (<code>U</code>, <code>U2</code> or <code>U'</code>) if that makes it match. Then do the moves under the picture.
+    <li><strong>Find your shape in <a href="#find-case">the chart</a>.</strong> Turn the top first (<code>U</code>, <code>U2</code> or <code>U'</code>) if that makes it match. Then do the moves under the picture.
       <ul>
         <li>Cases 1, 2, 4 and 5 end in the cube shape.</li>
         <li>Case 3 ends in Case 1: do that next.</li>
@@ -67,6 +67,18 @@
   <p><strong>In the case pictures the dark blocks are the bottom layer.</strong> Hold your puzzle the same way: that layer at the bottom, the face marked "front" toward you, the face marked "right" on your right. Then compare the top part with the picture.</p>
   <p>Each case comes in a left-hand and a right-hand version (mirror images). The model checked that every shape with a flat layer of four big blocks is one of these, and that at most two cases finish the shape.</p>
   <p class="note">Trust the shape, not the colours: the small cubes can be anywhere.</p>
+
+  <h3 id="find-case">Find your case: look from above</h3>
+  <p>Hold the puzzle with the bottom layer down and <strong>look straight down at the top</strong>. Compare what you see with the chart. Turn the whole puzzle about the up-down line, or turn the top half (<code>U</code>), until it matches one picture. Then go to that case below for the moves.</p>
+  <ul>
+    <li><strong>Count the big blocks that stick out</strong> past the bottom layer (light purple). One: Case 1, 3 or 4. Two: Case 2 or 5.</li>
+    <li><strong>One sticks out:</strong> small cubes in a 2x2 square, two big blocks across the back: Case 1. Small cubes in a line from back to front: Case 3. Small cubes along the front: Case 4.</li>
+    <li><strong>Two stick out:</strong> one at the side and one at the back: Case 2. One at the side and one at the front: Case 5.</li>
+  </ul>
+  <figure>
+    <img src="img/cases-top.svg" style="max-width:520px;margin:0 auto" alt="Chart of the ten Step 1 cases seen from above, Cases 1 to 5, left hand and right hand. The dashed orange square shows where the bottom layer is; dark is the bottom layer, purple big blocks on top of it, light purple big blocks that stick out past it, grey the small cubes">
+    <figcaption>All cases from above, front at the bottom. Dashed orange: where the bottom layer is. Dark: bottom layer. Purple: big blocks on top. Light purple: big blocks that stick out. Grey: small cubes (any colour).</figcaption>
+  </figure>
 
   <h3 id="case1">Case 1</h3>
   <figure>

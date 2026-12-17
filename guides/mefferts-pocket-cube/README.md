@@ -10,7 +10,7 @@ Justin Eplett's design, made by Meffert's. It looks like a 2x2 whose top-front-r
 | --- | --- |
 | `index.html` | The page: the moves, Step 1 (shape: a flat layer of four big blocks, then the 5-case table), Steps 2-5 (logo, corner with edges, corner with centres, flip two edges), how it was checked, sources |
 | `model.py` | The model and `CHECKS`. Takes about 2 minutes (it searches every position) |
-| `figures.py` | Draws `img/hold.svg`, `img/case-1.svg` … `case-5.svg`, `img/step2.svg` … `step5.svg` and `img/icon.svg` from model states |
+| `figures.py` | Draws `img/hold.svg`, `img/case-1.svg` … `case-5.svg`, `img/cases-top.svg` (all cases from above, to find yours; Boaz found the cases hard to find, 2026-12-17), `img/step2.svg` … `step5.svg` and `img/icon.svg` from model states |
 | `img/photo.png`, `img/photo-logo.png` | Boaz's photos (2026-12-17), background removed with rembg `isnet-general-use` |
 
 ## Source of the method
