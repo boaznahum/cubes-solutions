@@ -341,6 +341,46 @@ def picture_shapes():
     return pics
 
 
+def sub_cases(case, hand):
+    """[(top turn, start)] : the case's shape with the top half turned the other
+    way first, so that the top turn brings it to the drawn case. Top turn ''
+    is the drawn case itself. Case 0 is the cube with only the top turned."""
+    out = []
+    for auf in AUF:
+        if case == 0:
+            if not auf:
+                continue
+            base = solved()
+        else:
+            base = case_start(case, hand)
+        try:
+            s = applied(base, inverse(auf)) if auf else base
+        except Blocked:
+            continue
+        out.append((auf, s))
+    return out
+
+
+def check_sub_cases():
+    """Every sub-case picture is solved by its top turn and its case's moves,
+    and the sub-cases are exactly the 42 flat-layer shapes."""
+    shapes = set()
+    case1 = {canon(shape(case_start(1, h))) for h in 'LR'}
+    for case in [0] + list(CASES):
+        for hand in ('LR' if case else 'L'):
+            alg = CASES[case]['LR'.index(hand)] if case else ''
+            for auf, s in sub_cases(case, hand):
+                assert bottom_layer_frames(s)
+                u = applied(s, (auf + ' ' + alg).strip())
+                if case == 3:
+                    assert canon(shape(u)) in case1
+                else:
+                    assert is_cube(u)
+                shapes.add(canon(shape(s)))
+    assert len(shapes) == 42, len(shapes)
+    return len(shapes)
+
+
 # ---------------------------------------------------------------- checks
 def check_algorithms():
     s = solved()
@@ -519,6 +559,7 @@ def _blocked(s, seq):
 CHECKS = [
     ('Algorithms 1, 2, 3 do what the page says', check_algorithms),
     ('Step 1 table: every flat-layer shape reaches the cube in <= 2 entries', check_table),
+    ('Step 1 sub-cases: each picture is solved by its moves; together all 42 shapes', check_sub_cases),
     ('Steps 2-5 solve all 108 cube-shape positions, one choice each', check_method),
 ]
 

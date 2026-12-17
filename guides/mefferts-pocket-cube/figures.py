@@ -323,6 +323,30 @@ def fig_case_chart():
     f.save('cases-top.svg')
 
 
+def fig_sub_cases():
+    """Each case with its top half turned: what you may see, and what to do."""
+    size, cw = 210, 255
+    for case in [0] + list(M.CASES):
+        hands = 'LR' if case else 'L'
+        cols = [M.sub_cases(case, h) for h in hands]
+        nrow = max(len(c) for c in cols)
+        f = Fig(cw * len(hands) + 20, nrow * (size + 64) + 40,
+                f"Case {case}: every way it can look, with the top turn to do first" if case else
+                "The cube with only the top half turned: turn the top back")
+        for j, h in enumerate(hands):
+            x0 = 10 + j * cw
+            if case:
+                f.text(x0 + cw / 2, 26, 'Left hand' if h == 'L' else 'Right hand', size=17, bold=True)
+            alg = M.CASES[case]['LR'.index(h)] if case else ''
+            for i, (auf, s) in enumerate(cols[j]):
+                y0 = 40 + i * (size + 64)
+                f.text(x0 + 18, y0 + 22, f'{case}{"abcd"[i]}' if case else '', size=16, bold=True)
+                panel(f, s, x0 + cw / 2, y0 + size / 2 + 6, size, dark=True)
+                moves = (auf + ' · ' + alg if auf and alg else auf or alg)
+                f.text(x0 + cw / 2, y0 + size + 46, moves, size=14, mono=True)
+        f.save(f'case-{case}-sub.svg')
+
+
 def fig_icon():
     f = Fig(64, 64, "Meffert's Pocket Cube")
     s = M.solved()
@@ -335,5 +359,6 @@ if __name__ == '__main__':
     fig_hold()
     fig_cases()
     fig_case_chart()
+    fig_sub_cases()
     fig_steps()
     fig_icon()
