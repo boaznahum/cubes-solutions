@@ -116,6 +116,8 @@ figure img { cursor: zoom-in; }
             display: flex; align-items: center; justify-content: center; padding: 44px 8px 8px; }
 .zoom-box img { width: 100%; max-width: 1600px; max-height: calc(100vh - 56px); object-fit: contain; cursor: zoom-in; }
 .zoom-box.zoom-in { display: block; }
+.zoom-box.tall { display: block; }
+.zoom-box.tall img { display: block; margin: 0 auto; max-width: 900px; max-height: none; }
 .zoom-box.zoom-in img { width: 250%; max-width: none; max-height: none; cursor: zoom-out; }
 .zoom-x { position: fixed; top: 8px; right: 12px; font: 28px/1 system-ui, sans-serif; width: 40px; height: 40px;
           color: var(--fg); background: var(--card); border: 1px solid var(--line); border-radius: 20px; cursor: pointer; }

@@ -11,6 +11,7 @@ A 3x3 with no centres (the centres are holes). It solves like a 3x3 with the col
 | `index.html` | The page: the steps (links to the 3x3 beginner guide), the parity problem, the fix (one E, then repeat Steps 3 to 6, with how to do E), Ruwix's one-sequence algorithm |
 | `model.py` | Corners and edges only; face moves, `M` and `E`. Checks every move and claim on the page |
 | `figures.py` | Draws `img/problem.svg`, `img/e-move.svg`, `img/e-after.svg`, `img/choices.svg`, `img/example.svg`, `img/fix-steps.svg`, `img/ruwix.svg` and `img/icon.svg` from `model.py` states. Pictures with several cubes come twice: `name.svg` 2 wide for phones and `name-wide.svg` 3 wide; the page's `<picture>` picks the wide one from 700px and in print (Boaz asked, 2026-12-16) |
+| `img/photo.png` | Boaz's solved Void Cube, shown under the title. Background removed with `rembg` (`isnet-general-use`), at most 800 px (Boaz, 2026-12-17) |
 | `anim.js` | Animation data for the page's two players (the fix: `E` then the five inserts, round by round; Ruwix's sequence), written by `figures.py` from `model.py` (Boaz asked, 2026-12-16): one base picture with every sticker tagged, then the sticker colours and outlines after each move. The shared player `guides/assets/player.js` shows each move's arrow, then fades the stickers to their new colours. Orange = the edge the round puts in (in round `E`: the two swapped corners). `figures.py` checks every arrow points the way the model turns. Never edit it by hand |
 
 ## The page

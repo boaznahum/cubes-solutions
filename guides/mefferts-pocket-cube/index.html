@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meffert's Pocket Cube</title>
+<meta name="description" content="How to solve Meffert's Pocket Cube (Justin Eplett's shape-shifting 2x2 with a small 2x2 inside one corner): get the cube shape back, then fix the logo and the small pieces with three algorithms.">
+<link rel="canonical" href="https://boaznahum.github.io/cubes-solutions/guides/mefferts-pocket-cube/">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<main>
+  <div class="crumb"><a href="../">← All puzzles</a><button type="button" class="print-btn" onclick="window.print()">Print</button></div>
+  <h1>Meffert's Pocket Cube</h1>
+  <p class="credit"><strong>Source.</strong> The method, the Step 1 table and Algorithms 1, 2 and 3 come from the <a href="https://drive.google.com/file/d/1vqq5RdvINSGIYV-MiNM83gZ6UtkP1eA-/view">Pocket Cube solution guide</a> on Google Drive (its author is not named). How the pieces work: <a href="https://ladislavdubravsky.wordpress.com/2015/03/21/justin-pocket-cube-colored/">Ladislav Dubravsky, "Bandaged 3x3s: Fully colored Justin's Pocket Cube"</a> (2015). The puzzle was designed by Justin Eplett and is made by Meffert's. Photos: Boaz. The page was written with <a href="https://claude.ai/code">Claude Code</a> (December 2026); every sequence on it was checked on a computer model.</p>
+  <p class="lead"><strong>Goal: a cube again, each face of the small cubes one colour, and Meffert's logo next to Justin's signature.</strong> First get the cube shape back (Step 1). Then three algorithms fix the logo and the small cubes (Steps 2 to 5).</p>
+
+  <figure>
+    <img src="img/photo.png" style="max-width:340px;margin:0 auto" alt="Photo of Boaz's Meffert's Pocket Cube, scrambled: big purple blocks stick out at odd places and the small green, yellow and blue cubes are in a line">
+    <figcaption>Boaz's puzzle, scrambled (background removed).</figcaption>
+  </figure>
+
+  <nav class="toc-box" id="contents" aria-labelledby="contents-title">
+  <h2 id="contents-title">Contents</h2>
+  <ol class="toc">
+    <li><a href="#puzzle">The puzzle and the moves</a></li>
+    <li><a href="#step1">Step 1: the cube shape</a></li>
+    <li><a href="#flow">Steps 2 to 5 at a glance</a></li>
+    <li><a href="#step2">Step 2: the logo</a></li>
+    <li><a href="#step3">Step 3: corner with an edge</a></li>
+    <li><a href="#step4">Step 4: corner with the centres</a></li>
+    <li><a href="#step5">Step 5: flip two edges</a></li>
+    <li><a href="#checks">How it was checked</a></li>
+    <li><a href="#sources">Sources</a></li>
+  </ol>
+  </nav>
+
+  <h2 id="puzzle">The puzzle and the moves</h2>
+  <p>Solved, it looks like a 2x2: seven big purple cubes, and in one corner the eighth big cube is split into eight small ones. The small cubes carry the colours (yellow, green and blue). Inside, it is a 3x3 with pieces glued together, and every turn goes round an axis that is off the cube's centre. So a turn makes the puzzle change shape, and <strong>a half can only turn when its cut goes straight through</strong>: no block may sit across it.</p>
+  <p><strong>Hold it</strong> with the small cubes at the top front right. The pictures show yellow on top, green in front and blue on the right. If your colours are on other faces, turn the whole puzzle about that corner until yellow is on top.</p>
+  <p><strong>Moves</strong>, like on a 2x2: <code>R</code> turns the right half clockwise as seen from the right, <code>U</code> the top half as seen from above, <code>F</code> the front half, <code>L</code>, <code>D</code>, <code>B</code> the left, bottom and back halves. <code>'</code> means anticlockwise, <code>2</code> a half turn. <code>x</code>, <code>y</code> and <code>z</code> turn the whole puzzle the way <code>R</code>, <code>U</code> and <code>F</code> turn.</p>
+  <figure id="xy">
+    <img src="img/xy-turns.svg" style="max-width:520px;margin:0 auto" alt="Whole-puzzle turns. x: turn the whole puzzle like R, the front goes up. y: turn it like U, the front goes to the left. x y: the right face comes to the front, and the small cubes are back at the top front right. y' x' turns it back">
+    <figcaption><code>x</code>: the whole puzzle turns like <code>R</code>, the front goes up. <code>y</code>: like <code>U</code>, the front goes left. <code>x y</code> brings the right face to the front; <code>y' x'</code> (first <code>y'</code>, then <code>x'</code>) turns it back.</figcaption>
+  </figure>
+  <p><strong>Reading the pictures.</strong> Every picture looks down at the puzzle's front right corner. The face at the lower left is the <strong>front</strong> (toward you), the face at the lower right is the <strong>right</strong>, and the top is up. The words "front" and "right" under each picture mark them.</p>
+  <figure>
+    <img src="img/hold.svg" style="max-width:520px;margin:0 auto" alt="Left: the solved puzzle from the front, right and above, small cubes at the top front right, yellow on top, green in front, blue on the right. Right: the same after R; the right half has turned and now sticks out at the bottom">
+    <figcaption>Solved, and after one <code>R</code>: the right half turns about an off-centre axis, so it sticks out. Thick outline: the pieces that moved.</figcaption>
+  </figure>
+  <p>Two big blocks have marks: <strong>M</strong> in the pictures is Meffert's logo, <strong>J</strong> is Justin's signature. Solved, both are on the top face: J next to the small cubes, M diagonal to them.</p>
+  <figure>
+    <img src="img/photo-logo.png" style="max-width:340px;margin:0 auto" alt="Photo of the scrambled puzzle showing the block with Justin's signature and, below it, the block with Meffert's logo">
+    <figcaption>Justin's signature and Meffert's logo on Boaz's puzzle (scrambled; background removed).</figcaption>
+  </figure>
+
+  <h3 id="small-cubes">The small cubes</h3>
+  <p>Steps 3 to 5 are about the 7 small cubes at the top front right. Their names:</p>
+  <figure>
+    <img src="img/small-cubes.svg" style="max-width:290px;margin:0 auto" alt="Map of the small cubes at the top front right: 1. the small corner, 2. the 3 small edges next to it, 3. the 3 small centres, each in orange">
+    <figcaption>1. The small corner (3 colours). 2. The 3 small edges next to it (2 colours each). 3. The 3 small centres (1 colour each).</figcaption>
+  </figure>
+  <p>Words used in Steps 3 to 5:</p>
+  <ul>
+    <li>An edge <strong>matches</strong> the corner when it shows the same colours as the corner on both of its sides. Example: the corner is blue on the front and yellow on the right, and the edge below it is also blue on the front and yellow on the right.</li>
+    <li>The corner is <strong>turned</strong> when its colours sit on the wrong sides: it has the right three colours, but rotated round. Algorithm 1 twice turns it round (Step 3).</li>
+    <li>An edge is <strong>flipped</strong> when its two colours are swapped. Example: green on top and yellow on the front, where yellow on top and green on the front is right. Algorithm 3 flips two edges back (Step 5).</li>
+  </ul>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+  <h2 id="step1">Step 1: the cube shape</h2>
+  <p><strong>Goal: the puzzle is a cube again.</strong> Colours don't matter yet.</p>
+  <p>All pictures in this step are drawn the same way: you look down at the front right corner, <strong>front is the lower left face, right is the lower right face</strong> (the words under each picture), and <strong>the bottom layer is dark</strong>.</p>
+
+  <h3 id="layer">1a. Make a flat layer of four big blocks</h3>
+  <p><strong>Goal: four big purple blocks lying flat side by side</strong>, like the bottom half of a cube. This part is intuitive: turn whichever half can turn, and keep big blocks that already lie flat together. It takes at most 6 turns, but sometimes a good layer has to come apart first.</p>
+  <p>Tips that usually help (they are not a method that always works):</p>
+  <ol>
+    <li><strong>Usually only one cut can turn.</strong> So you don't choose what to turn, only how far. Turn it through all four positions and look for a flat layer at each stop.</li>
+    <li><strong>No flat layer at any stop?</strong> Stop where a second cut can turn, and turn that one. Don't turn back the cut you just used.</li>
+    <li><strong>The same shapes keep coming back?</strong> Go back to the last place where you had a choice (two cuts, or two good stops) and take the other one.</li>
+  </ol>
+
+  <h3 id="find-case">1b. Find your picture</h3>
+  <p><strong>Goal: find the picture that looks like your puzzle, then do the moves under it.</strong></p>
+  <ol>
+    <li>Put the flat layer at the bottom (dark in the pictures), and look at the puzzle from the front-right corner, like the pictures.</li>
+    <li>Compare with pictures A to K. No match? Turn only the <strong>top half</strong> a quarter turn and look again.</li>
+    <li>Still no match after a full turn of the top? Turn the <strong>whole puzzle</strong> a quarter turn (layer still down) and start again.</li>
+    <li>Do the moves under your picture. E and F end in A or B: find it and do those moves too.</li>
+  </ol>
+  <figure>
+    <img src="img/step1-cases.svg" style="max-width:520px;margin:0 auto" alt="Step 1: the 11 shapes to look for, A to K, flat layer dark at the bottom, with the moves under each. A, B: Case 1. C, D: Case 2. E, F: Case 3, which ends in A or B. G, H: Case 4. I, J: Case 5. K: the cube with only the top turned">
+    <figcaption>A to K, with the moves under each. Dark: the flat bottom layer. Grey: the small cubes (colours don't matter in Step 1). Tap to enlarge.</figcaption>
+  </figure>
+  <p>When you are done the puzzle is a cube (colours still mixed). Go to Step 2.</p>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+  <h2 id="flow">Steps 2 to 5 at a glance</h2>
+  <p><strong>Goal: from the cube shape to solved, in four steps.</strong> Each step starts where the one before ended and keeps what it fixed. The picture follows one puzzle through them.</p>
+  <figure>
+    <img src="img/flow.svg" style="max-width:520px;margin:0 auto" alt="Steps 2 to 5 at a glance, one puzzle: start with the logo on the front; after Step 2 the logo is on top; after Step 3 the small corner matches an edge; after Step 4 the corner and that edge also match the centres; after Step 5 it is solved. Orange: what the step fixed">
+    <figcaption>One puzzle after each step. Orange: what the step fixed. Steps 3 to 5 close up.</figcaption>
+  </figure>
+  <ol>
+    <li><strong>Step 2:</strong> the logo goes on top.</li>
+    <li><strong>Step 3:</strong> the small corner matches one small edge.</li>
+    <li><strong>Step 4:</strong> the corner (and that edge, which moves with it) matches the centres.</li>
+    <li><strong>Step 5:</strong> the last two edges are flipped. Solved.</li>
+  </ol>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+
+  <h2 id="step2">Step 2: the logo</h2>
+  <p><strong>Goal: Meffert's logo (M) on top, next to Justin's signature (J).</strong> The small cubes don't matter yet (grey).</p>
+  <p><strong>Find your picture.</strong> Hold the puzzle with the small cubes at the top front right and J on top. Where is the logo M?</p>
+  <figure>
+    <img src="img/step2-cases.svg" style="max-width:640px;margin:0 auto" alt="Step 2: where is the logo M? A: on the front, do Algorithm 1. B: on the right, do y' x', Algorithm 1, x y. C: on top, next to J, nothing to do, go to Step 3. The small cubes are grey">
+    <figcaption>A, B or C: where is M? Do the moves under that picture. What <code>x</code> and <code>y</code> do: <a href="#xy">picture</a>.</figcaption>
+  </figure>
+  <pre><code>Algorithm 1:
+R U' R' U' R U R' U' R' U
+y  R' F R2 F' R2  U' R U R'  z</code></pre>
+  <p>Algorithm 1 also moves some small cubes. That's fine: Steps 3 to 5 fix them.</p>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+
+  <h2 id="step3">Step 3: corner with an edge</h2>
+  <p><strong>Goal: the small corner matches one small edge next to it:</strong> on the sides they share, they show the same colours. (Names of the small cubes: <a href="#small-cubes">map</a>.)</p>
+  <p><strong>Find your picture.</strong> Hold the puzzle with J and M on top. Look at the small corner and the 3 edges next to it.</p>
+  <figure>
+    <img src="img/step3-cases.svg" style="max-width:520px;margin:0 auto" alt="Step 3: look at the small corner and the 3 edges next to it. A: the corner matches the top front edge, B: the top right edge, C: the front right edge; then Step 3 is done. D: no edge matches; do Algorithm 1 twice and look again">
+    <figcaption>A, B, C: the corner matches one edge (both orange). Your colours may differ: what counts is that the two show the same colours where they touch. D: no edge matches.</figcaption>
+  </figure>
+  <ul>
+    <li><strong>A, B or C:</strong> Step 3 is done. Go to Step 4.</li>
+    <li><strong>D:</strong> do <a href="#step2">Algorithm 1</a> twice, then look again. It turns only the corner. At most two rounds. Don't turn the whole puzzle in between.</li>
+  </ul>
+  <p>Example (Boaz's puzzle): the corner is green on top, blue on the front, yellow on the right, and the edge below it is yellow on the front, green on the right. No edge matches. After Algorithm 1 twice the corner is blue on top, yellow on the front, green on the right: it matches the edge below it.</p>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+
+  <h2 id="step4">Step 4: corner with the centres</h2>
+  <p><strong>Goal: the small corner shows the centre colours: yellow on top, green on the front, blue on the right.</strong></p>
+  <p><strong>Find your picture.</strong> Hold the puzzle with J and M on top. Look only at the small corner: where is its yellow? Do the moves under that picture.</p>
+  <figure>
+    <img src="img/step4-cases.svg" style="max-width:640px;margin:0 auto" alt="Step 4: look only at the small corner. A: yellow on the right, do Algorithm 2. B: yellow on the front, do Algorithm 2 twice. C: yellow on top, nothing to do, go to Step 5. The edges are grey">
+    <figcaption>A, B or C: where is the corner's yellow? The edges are grey: they don't matter here, Step 5 fixes them.</figcaption>
+  </figure>
+  <pre><code>Algorithm 2:
+F R' F'  D R' D R'  D2
+F' D F' D  R' F' R</code></pre>
+  <p>Algorithm 2 turns the corner together with its edges, so the edge that matched in Step 3 still matches.</p>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+
+  <h2 id="step5">Step 5: flip two edges</h2>
+  <p><strong>Goal: solved.</strong> Every face of the small cubes is one colour.</p>
+  <p>Step 5 starts where Step 4 ended: the corner, one edge and the centres are right. Only the other two edges can still be wrong: if so, they are flipped.</p>
+  <figure>
+    <img src="img/step5-goal.svg" style="max-width:260px;margin:0 auto" alt="Step 5 goal, close up: the small cubes solved, yellow on top, green on the front, blue on the right">
+    <figcaption>The goal: solved.</figcaption>
+  </figure>
+  <figure>
+    <img src="img/photo-solved.png" style="max-width:340px;margin:0 auto" alt="Photo of Boaz's puzzle solved, seen from above: Meffert's logo and Justin's signature on top, the four small cubes yellow on top and green on the front">
+    <figcaption>Boaz's puzzle, solved with this page (seen from above; background removed).</figcaption>
+  </figure>
+  <p><strong>Find your picture.</strong> Hold the puzzle with J and M on top. In Step 5 it can only look like one of these three. Do the moves under yours.</p>
+  <figure>
+    <img src="img/step5-cases.svg" style="max-width:640px;margin:0 auto" alt="Step 5: the only three puzzles you can have, close up, J and M on top. A: do Algorithm 3. B: y' x', Algorithm 3, x y. C: x y, Algorithm 3, y' x'. Orange: the two wrong edges">
+    <figcaption>A, B or C: match your puzzle, then do the moves under it. Orange: the two wrong edges (you don't need to find them). What <code>x</code> and <code>y</code> do: <a href="#xy">picture</a>.</figcaption>
+  </figure>
+  <pre><code>Algorithm 3 (Algorithm 1's first line, three times):
+R U' R' U' R U R' U' R' U
+R U' R' U' R U R' U' R' U
+R U' R' U' R U R' U' R' U</code></pre>
+  <p>C, picture by picture (Boaz's puzzle):</p>
+  <figure>
+    <img src="img/step5-right.svg" style="max-width:520px;margin:0 auto" alt="Step 5, flipped edges on the right, picture by picture: start; after x the small cubes are at the top back right; after x y they are back at the top front right with J on the right and the flipped edges in front; Algorithm 3 flips them; y' x' turns the puzzle back: solved. Orange: the two flipped edges">
+    <figcaption>Case C, picture by picture (Boaz's puzzle). After <code>x</code> alone the small cubes are at the back; after <code>x y</code> they are back at the top front right, with J on the right. Orange: the two flipped edges.</figcaption>
+  </figure>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+
+  <h2 id="checks">How it was checked</h2>
+  <p>The model (<code>model.py</code> in this folder) is a 3x3 with the pieces glued as on this puzzle. A turn is allowed only if no block sits across its cut. It found:</p>
+  <ul>
+    <li>41,760 positions if the purple blocks all look alike, 125,280 with the logo and signature. In the cube shape there are 108: 3 places for the logo × 36 for the small cubes.</li>
+    <li>Steps 2 to 5, done as this page says, solve all 108.</li>
+    <li>Step 1: there are 42 shapes with a flat layer of four big blocks (not counting the cube). 31 are one of Cases 1, 2, 4, 5; 8 are Case 3; the other 3 are the cube with only the top turned. From any shape, a flat layer is at most 6 turns away. Each of the 42 is drawn as a sub-case, and its moves were checked.</li>
+  </ul>
+  <p><strong>Assumptions</strong> (from Boaz's photos and the solution guide, not from taking the puzzle apart): the inside is a 3x3 whose turns all go through its core; the small cubes have colour only on the faces that are outside when solved; the logo and signature sit as described in <a href="#puzzle">the puzzle</a>.</p>
+
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+  <h2 id="sources">Sources</h2>
+  <ul>
+    <li><a href="https://drive.google.com/file/d/1vqq5RdvINSGIYV-MiNM83gZ6UtkP1eA-/view">Pocket Cube solution guide</a>, Google Drive, author not named: the five steps, the Step 1 table, Algorithms 1 to 3.</li>
+    <li><a href="https://ladislavdubravsky.wordpress.com/2015/03/21/justin-pocket-cube-colored/">Ladislav Dubravsky, "Bandaged 3x3s: Fully colored Justin's Pocket Cube"</a>: the puzzle as a glued 3x3, and "solve the shape first".</li>
+  </ul>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+</main>
+<script src="../assets/zoom.js"></script>
+</body>
+</html>

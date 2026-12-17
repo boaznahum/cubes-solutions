@@ -2,11 +2,13 @@
 
 Run:  python3 figures.py
 Each SVG carries its own light/dark colours, so it works as a plain <img>.
-Each puzzle is drawn from above, front and right (top, front, right faces). A second
-drawing of the same state shows the hidden faces: "back" (turned half round: top, back,
-left) or "from below" (bottom, left, back; for Step 1, where white is on top).
+The puzzle is drawn as you hold it: the front face toward you (on the left of the drawing),
+seen a little from above and from the right, so the top and the right face show too. When a
+hidden piece matters, a second drawing shows the puzzle turned half round (top still on top).
 Pieces that moved get a thick outline; the piece the reader tracks is outlined in orange.
-Turn arrows are built from the model's own rotation, so they point the way the model turns.
+Turn arrows run over the top front edge next to the turning corner: down = from the top onto
+the front, up = from the front onto the top (as on the Polaris page). figures.py checks that
+each arrow agrees with the model (a down move brings the top centre to the front).
 """
 import json
 import math
@@ -20,20 +22,19 @@ OUT = os.path.join(HERE, "img")
 STYLE = """<style>
 .ln{stroke:#1f1f1c}.ink{fill:#1f1f1c}.muted{fill:#6b6a64}.body{fill:#26262a}
 .hot{stroke:#1f1f1c;fill:none}.track{stroke:#f08a24;fill:none}.arrow{stroke:#1f62c8;fill:none}.head{fill:#1f62c8}
-.case{stroke:#ffffff;fill:none}
+.case{stroke:#ffffff;fill:none}.mark{fill:#1f1f1c;stroke:#ffffff}
 text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 @media screen and (prefers-color-scheme: dark){
 .ink{fill:#ecebe6}.muted{fill:#a6a49b}.body{fill:#0d0d0f}
-.hot{stroke:#ecebe6}.arrow{stroke:#8fb6f0}.head{fill:#8fb6f0}}
+.hot{stroke:#ecebe6}.mark{fill:#ecebe6;stroke:#0d0d0f}.arrow{stroke:#8fb6f0}.head{fill:#8fb6f0}}
 </style>"""
 HEX = {m.U: "#f2d21b", m.D: "#f4f4f0", m.F: "#2f7fd0", m.B: "#2fa35f", m.R_: "#d8312c", m.L_: "#f08236"}
 GREY = "#c9c7c0"
 C30, S30 = math.cos(math.radians(30)), 0.5
-VIEW = [m.U, m.F, m.R_]                                   # faces the drawing shows
+VIEW = [m.U, m.F, m.R_]                                   # faces the drawing shows: top, front, right
 VIEWS = {"front": lambda v: v,
-         "back": lambda v: (-v[0], v[1], -v[2]),          # turned half round: top, back, left
-         "below": lambda v: (-v[2], -v[1], -v[0])}        # bottom on top, left in front, back on the right
-VIEW_LABEL = {"front": "front", "back": "back (turned round)", "below": "from below"}
+         "back": lambda v: (-v[0], v[1], -v[2])}          # turned half round, top on top: the back is now in front
+VIEW_LABEL = {"front": "as held", "back": "half round"}
 
 
 class Fig:
@@ -55,8 +56,29 @@ class Fig:
         print("wrote img/" + name)
 
 
+CAM = {"mode": "face"}         # the front face toward you, seen a little from above and from the right
+
+
+def _face_basis(pitch_deg=22):
+    yaw, pitch = math.radians(28), math.radians(pitch_deg)
+    d = (math.sin(yaw) * math.cos(pitch), math.sin(pitch), math.cos(yaw) * math.cos(pitch))
+    e1 = (d[2], 0.0, -d[0])
+    n = math.hypot(e1[0], e1[2])
+    e1 = (e1[0] / n, 0.0, e1[2] / n)
+    e2 = (d[1] * e1[2] - d[2] * e1[1], d[2] * e1[0] - d[0] * e1[2], d[0] * e1[1] - d[1] * e1[0])
+    return e1, e2
+
+
+FACE_E1, FACE_E2 = _face_basis()
+LOW_E1, LOW_E2 = _face_basis(-22)        # the same hold, seen a little from below: front, right and bottom
+
+
 def proj(v, ox, oy, s):
     x, y, z = v
+    if CAM["mode"] in ("face", "low"):
+        e1, e2 = (FACE_E1, FACE_E2) if CAM["mode"] == "face" else (LOW_E1, LOW_E2)
+        return (ox + sum(a * b for a, b in zip(v, e1)) * 0.92 * s,
+                oy - sum(a * b for a, b in zip(v, e2)) * 0.92 * s)
     return ox + (x - z) * C30 * s, oy + ((x + z) * S30 - y) * s
 
 
@@ -84,7 +106,7 @@ def sticker_poly(place):
 
 
 def visible(view, n):
-    return VIEWS[view](n) in VIEW
+    return VIEWS[view](n) in ([m.D, m.F, m.R_] if CAM["mode"] == "low" else VIEW)
 
 
 def key(view, place):
@@ -92,7 +114,7 @@ def key(view, place):
     return view + ":" + ",".join(map(str, p)) + ":" + ",".join(map(str, n))
 
 
-def cube(f, st, ox, oy, s=40, view="front", hot=(), track=(), grey=(), tag=False):
+def cube(f, st, ox, oy, s=40, view="front", hot=(), track=(), grey=(), tag=False, mark=True):
     """Draw state st. hot / track = piece positions (corner or centre) to outline; grey = places drawn grey."""
     T = VIEWS[view]
     for n in m.FACES:
@@ -124,86 +146,35 @@ def outline(f, ox, oy, s, view, items):
 
 # ---------------------------------------------------------------- turn arrows
 
-def rot_f(a, v):
-    """The model's rotation (exact on unit vectors), applied to a float point."""
-    cols = [m.rot(a, e) for e in ((1, 0, 0), (0, 1, 0), (0, 0, 1))]
-    return tuple(sum(cols[j][i] * v[j] for j in range(3)) for i in range(3))
-
-
-def turn_path(mv, view="front", k=1.6):
-    """Arrow path for a corner turn: the loop round the corner where the plane dot(p, a) = k cuts the
-    cube, in the direction the model turns. Only the parts on faces the view shows."""
-    name = mv.rstrip("'")
-    a = m.MOVES[name]
-    # a point of the loop on an edge next to the corner: two coordinates at the corner, one inside
-    v0 = (a[0], a[1], a[2] * (k - 2))
-    loop = [v0, rot_f(a, v0), rot_f(a, rot_f(a, v0))]
-    if mv.endswith("'"):
-        loop = loop[::-1]
-    segs = []
-    for i in range(3):
-        p, q = loop[i], loop[(i + 1) % 3]
-        n = next(n for n in m.FACES if m.dot(n, p) == 1 and m.dot(n, q) == 1 and m.dot(n, a) == 1)
-        segs.append((p, q, n))
-    vis = [visible(view, n) for _, _, n in segs]
-    if all(vis):                     # all three faces: leave a gap before the start
-        order = [0, 1, 2]
-    else:                            # start after a hidden segment
-        i = vis.index(False)
-        order = [(i + j) % 3 for j in range(1, 3)]
-        order = [o for o in order if vis[o]]
-    path = []
-    for o in order:
-        p, q, n = segs[o]
-        lift = tuple(0.06 * x for x in n)
-        steps = 8
-        for t in range(steps + 1):
-            if path and t == 0:
-                continue
-            path.append(tuple(p[i] + (q[i] - p[i]) * t / steps + lift[i] for i in range(3)))
-    if all(vis):
-        path = path[2:-3]
-    return path
+def is_down(mv):
+    return m.WORDS[mv].endswith("down")
 
 
 def arrow(f, mv, ox, oy, s, view="front", w=6):
-    T = VIEWS[view]
-    xy = [proj(T(v), ox, oy, s) for v in turn_path(mv, view)]
+    """Polaris-style arrow over the top front edge next to the turning corner."""
+    cx = 0.5 if mv[0] == "R" else -0.5
+    pts_ = [(cx, 1.03, -0.15), (cx, 1.03, 0.55), (cx, 1.03, 1.03), (cx, 0.55, 1.03), (cx, -0.2, 1.03)]
+    if not is_down(mv):
+        pts_ = pts_[::-1]
+    xy = [proj(v, ox, oy, s) for v in pts_]
     (x0, y0), (x1, y1) = xy[-2], xy[-1]
     ang = math.atan2(y1 - y0, x1 - x0)
-    bx, by = x1 - 12 * math.cos(ang), y1 - 12 * math.sin(ang)
+    hl = 2.6 * w + 4
+    bx, by = x1 - 0.6 * hl * math.cos(ang), y1 - 0.6 * hl * math.sin(ang)
     d = "M" + " L".join(f"{a:.1f},{b:.1f}" for a, b in xy[:-1]) + f" L{bx:.1f},{by:.1f}"
-    f.p.append(f'<path d="{d}" class="case" stroke-width="{w + 4}" stroke-linejoin="round" stroke-linecap="round"/>')
+    f.p.append(f'<path d="{d}" class="case" stroke-width="{w + 5}" stroke-linejoin="round" stroke-linecap="round"/>')
     f.p.append(f'<path d="{d}" class="arrow" stroke-width="{w}" stroke-linejoin="round" stroke-linecap="round"/>')
     l, r = ang + 2.6, ang - 2.6
-    f.p.append(f'<path d="M{x1:.1f},{y1:.1f} L{x1 + 18*math.cos(l):.1f},{y1 + 18*math.sin(l):.1f} '
-               f'L{x1 + 18*math.cos(r):.1f},{y1 + 18*math.sin(r):.1f} Z" class="head"/>')
+    f.p.append(f'<path d="M{x1:.1f},{y1:.1f} L{x1 + hl*math.cos(l):.1f},{y1 + hl*math.sin(l):.1f} '
+               f'L{x1 + hl*math.cos(r):.1f},{y1 + hl*math.sin(r):.1f} Z" class="head"/>')
 
 
 def check_arrows():
-    """Each arrow runs the way the model turns: a sticker at a point of the arrow goes forward along it."""
-    for name in m.MOVES:
-        for mv in (name, name + "'"):
-            a = m.MOVES[name]
-            path = turn_path(mv, "front") or []
-            loop_dir = 1 if not mv.endswith("'") else 2
-            # which way round a turns: the model's turn is +120 deg about +a or about -a
-            ax = tuple(x / math.sqrt(3) for x in a)
-            v = (1.0, 0.0, 0.0)
-            c, sn = math.cos(2 * math.pi / 3), math.sin(2 * math.pi / 3)
-            kxv = m.cross(ax, v)
-            rv = tuple(v[i] * c + kxv[i] * sn + ax[i] * m.dot(ax, v) * (1 - c) for i in range(3))
-            sign = 1 if all(abs(rv[i] - rot_f(a, v)[i]) < 1e-9 for i in range(3)) else -1
-            if mv.endswith("'"):
-                sign = -sign
-            for p, q in zip(path, path[1:]):          # each piece of the arrow runs with the turn
-                vel = tuple(sign * x for x in m.cross(ax, p))
-                d = tuple(q[i] - p[i] for i in range(3))
-                assert sum(d[i] * vel[i] for i in range(3)) > 0, mv
-            st = m.run(mv)                         # and the model agrees: the run moves the centre the same way
-            fc = next(n for n in m.FACES if m.dot(n, a) == 1)
-            to = rot_f(a, fc) if not mv.endswith("'") else rot_f(a, rot_f(a, fc))
-            assert st[(tuple(int(x) for x in to),) * 2] == fc
+    """A down arrow runs from the top onto the front: the model must bring the top centre to the front."""
+    for mv in m.WORDS:
+        st = m.run(mv)
+        assert (st[(m.F, m.F)] == m.U) == is_down(mv), mv
+        assert (st[(m.U, m.U)] == m.F) == (not is_down(mv)), mv
     print("ok  every turn arrow points the way the model turns")
 
 
@@ -213,9 +184,41 @@ def changed(a, b):
     return {p for (p, n) in m.PLACES if a[(p, n)] != b[(p, n)]}
 
 
-def right_arrow(f, x, y):
-    f.p.append(f'<path d="M{x-20},{y} L{x+10},{y}" class="arrow" stroke-width="5"/>'
-               f'<path d="M{x+22},{y} L{x+6},{y-10} L{x+6},{y+10} Z" class="head"/>')
+def say(seq):
+    """A sequence as the page writes it on an arrow: one line per part, | between lines.
+    A single corner move gets its words too; whole-puzzle turns are words."""
+    w = {"y": "turn left", "y'": "turn right", "y2": "half round", "side": "lay on its side"}
+    parts = seq.split()
+    if len(parts) == 1 and parts[0] in m.WORDS:
+        return f"{m.WORDS[parts[0]]} ({parts[0]})"
+    out, run_ = [], []
+    for x in parts:
+        if x in w:
+            if run_:
+                out.append(" ".join(run_))
+                run_ = []
+            out.append(w[x])
+        else:
+            run_.append(f"{m.WORDS[x]} ({x})" if len(parts) <= 3 else x)
+    if run_:
+        out.append(" ".join(run_))
+    return "|".join(out)
+
+
+def move_arrow(f, x, y, top="", bottom="", length=100):
+    """A right arrow between two pictures with the move written on it."""
+    f.p.append(f'<path d="M{x - length / 2:.0f},{y} L{x + length / 2 - 16:.0f},{y}" class="arrow" stroke-width="5"/>'
+               f'<path d="M{x + length / 2:.0f},{y} L{x + length / 2 - 20:.0f},{y - 12} L{x + length / 2 - 20:.0f},{y + 12} Z" '
+               f'class="head"/>')
+    for i, line in enumerate(t for t in top.split("|") if t):
+        f.text(x, y - 16 - 24 * (len(top.split("|")) - 1 - i), line, 20, True)
+    if bottom:
+        f.text(x, y + 34, bottom, 20, True)
+
+
+def front_label(f, x, y, s, text="front"):
+    fx, fy = proj((0, -1.0, 1), x, y, s)
+    f.text(fx, fy + 26, text, 17, True)
 
 
 def pair(f, st, x, y, s, views=("front", "back"), **kw):
@@ -224,26 +227,27 @@ def pair(f, st, x, y, s, views=("front", "back"), **kw):
     for i, v in enumerate(views):
         cx = x + (i - 0.5) * gap
         cube(f, st, cx, y, s, view=v, **kw)
-        f.text(cx, y + 2.35 * s, VIEW_LABEL[v], 15, cls="muted")
-
-
-def non_white(st):
-    """Places to grey in Step 1: every piece with no white sticker, and the side centres."""
-    out = set()
-    for c in m.CORNERS:
-        if m.D not in [st[(c, n)] for n in m.faces_of(c)]:
-            out |= {(c, n) for n in m.faces_of(c)}
-    out |= {(f, f) for f in m.FACES if st[(f, f)] != m.D}
-    return out
+        f.text(cx, y + 2.05 * s, VIEW_LABEL[v], 15, cls="muted")
 
 
 def centres(st):
-    return {(f, f) for f in m.FACES}
+    return {(fc, fc) for fc in m.FACES}
 
 
-# ---------------------------------------------------------------- pictures
+def grey_but(st, keep_cols):
+    """Grey every corner except those whose colours are in keep_cols, and the side centres."""
+    out = set()
+    for c in m.CORNERS:
+        if m.colours_of(st, c) not in keep_cols:
+            out |= {(c, n) for n in m.faces_of(c)}
+    out |= {(fc, fc) for fc in m.FACES if st[(fc, fc)] != m.D}
+    return out
+
+
+# ---------------------------------------------------------------- the notation
 
 def fig_icon():
+    CAM["mode"] = "corner"
     f = Fig(64, 64, "Skewb")
     st = m.run("R L'")
     for n in VIEW:
@@ -253,154 +257,192 @@ def fig_icon():
         for pl in m.PLACES:
             if pl[1] == n:
                 f.p.append(f'<polygon points="{pts(shrink(sticker_poly(pl), 0.84), 32, 32, 15)}" fill="{HEX[m.SOLVED[pl]]}"/>')
+    CAM["mode"] = "face"
     with open(os.path.join(OUT, "icon.svg"), "w") as fh:
         fh.write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Skewb">\n'
                  + "\n".join(f.p) + "\n</svg>\n")
     print("wrote img/icon.svg")
 
 
-def fig_turns():
-    """R and L on a solved puzzle (yellow up): the arrow, then the result."""
-    s = 38
-    f = Fig(640, 560, "The two turns. R: the top front right corner turns clockwise as you look at it; the "
-                      "front centre goes up, the top centre to the right, the right centre to the front. L: the top "
-                      "front left corner turns the same way; front goes left, left goes up, top goes to the front")
-    for row, mv in enumerate(("R", "L")):
-        y = 140 + row * 270
-        f.text(320, y - 105, f"{mv}: the top front {'right' if mv == 'R' else 'left'} corner", 26, True)
-        cube(f, m.SOLVED, 170, y, s)
-        arrow(f, mv, 170, y, s)
-        right_arrow(f, 320, y)
+def fig_hold():
+    f = Fig(560, 330, "How to hold the Skewb: a face toward you is the front, the top up. The two corners that turn "
+                      "are the top corners of the front face: the Left corner and the Right corner")
+    s, x, y = 70, 280, 165
+    cube(f, m.SOLVED, x, y, s, hot={m.URF, m.ULF})
+    front_label(f, x, y, s)
+    for c, txt, anchor, dx in ((m.ULF, "Left corner", "end", -60), (m.URF, "Right corner", "start", 60)):
+        px, py = proj(c, x, y, s)
+        f.p.append(f'<path d="M{px:.0f},{py:.0f} L{px + dx:.0f},{py - 55:.0f}" class="arrow" stroke-width="2.5"/>')
+        f.text(px + dx + (6 if anchor == "start" else -6), py - 58, txt, 22, True, anchor=anchor)
+    tx, ty = proj((0, 1, 0), x, y, s)
+    f.text(tx, ty + 6, "top", 18, True)
+    rx, ry_ = proj((1, 0, 0), x, y, s)
+    f.text(rx + 62, ry_, "right", 18, True)
+    f.save("hold.svg")
+
+
+def fig_moves():
+    for mv in ("R'", "R", "L", "L'"):
+        f = Fig(640, 290, f"{m.WORDS[mv]} ({mv}), on a solved puzzle. Before: the arrow next to the "
+                          f"{'Right' if mv[0] == 'R' else 'Left'} corner. After: the pieces that moved are outlined")
+        s = 58
         after = m.run(mv)
-        cube(f, after, 470, y, s, hot=changed(m.SOLVED, after))
-        f.text(170, y + 104, "before", 20, cls="muted")
-        f.text(470, y + 104, f"after {mv}", 20, cls="muted")
-    f.save("turns.svg")
+        cube(f, m.SOLVED, 150, 140, s, hot={m.MOVES[mv[0]]})
+        arrow(f, mv, 150, 140, s)
+        front_label(f, 150, 140, s)
+        move_arrow(f, 320, 140, m.WORDS[mv], mv)
+        cube(f, after, 490, 140, s, hot=changed(m.SOLVED, after))
+        front_label(f, 490, 140, s)
+        f.save(f"move-{m.WORDS[mv].replace(' ', '-').lower()}.svg")
 
 
-def fig_bottom_turns():
-    s = 36
-    st = m.WHITE_TOP
-    f = Fig(660, 260, "The three bottom turns of Step 1, white on top: FR, the bottom front right corner; FL, the "
-                      "bottom front left corner; BR, the bottom back right corner. Each turns clockwise as you look "
-                      "at that corner")
-    for i, (mv, t) in enumerate((("FR", "front right"), ("FL", "front left"), ("BR", "back right"))):
-        x = 110 + i * 220
-        f.text(x, 34, mv, 26, True)
-        f.text(x, 60, t, 20, cls="muted")
-        cube(f, st, x, 150, s, hot={m.MOVES[mv]})
-        arrow(f, mv, x, 150, s)
-    f.save("bottom-turns.svg")
+def fig_whole_turns():
+    for name, seq, top, label in (
+            ("turn-left.svg", "y", "turn left|top stays on top", "Turn the whole puzzle a quarter to the left, the top "
+             "staying on top: the front goes to the left and the right face comes to the front"),
+            ("turn-half.svg", "y2", "turn half round|top stays on top", "Turn the whole puzzle half round, the top "
+             "staying on top: the back comes to the front"),
+            ("turn-side.svg", "side", "lay it on its side|top goes to the right", "Lay the whole puzzle on its side: "
+             "the top goes to the right, the bottom to the left, the front stays in front")):
+        f = Fig(640, 290, label)
+        s = 58
+        cube(f, m.SOLVED, 150, 140, s)
+        front_label(f, 150, 140, s)
+        move_arrow(f, 320, 140, top)
+        cube(f, m.run(seq), 490, 140, s)
+        front_label(f, 490, 140, s)
+        f.save(name)
 
+
+# ---------------------------------------------------------------- Step 1
 
 def fig_goal1():
     import random
     st = m.solve(m.run(m.scramble(random.Random(3), 30)))[0]
-    f = Fig(420, 220, "Goal of Step 1: white centre on top with its four white corners. Seen from the front and "
-                      "turned round: the side colours of the corners match along each side; the side centres "
-                      "can still be wrong")
-    pair(f, st, 210, 100, 34, grey={(c, c) for c in m.FACES if c != m.U})
+    f = Fig(560, 270, "Goal of Step 1, seen a little from below so the bottom shows: the white centre at the bottom "
+                      "with its four white corners, white down; on each side the two bottom corners show the same "
+                      "colour. Left: as held, seen from a little below. Right: turned half round. The top corners "
+                      "and the side centres are grey: they can be anything")
+    keep = [m.colours_of(st, c) for c in m.BOTTOM]
+    CAM["mode"] = "low"
+    try:
+        for x, v in ((150, "front"), (410, "back")):
+            cube(f, st, x, 120, 52, view=v, grey=grey_but(st, keep))
+            f.text(x, 250, "as held, from a little below" if v == "front" else "half round, from a little below", 17,
+                   cls="muted")
+    finally:
+        CAM["mode"] = "face"
     f.save("goal1.svg")
 
 
-def case_state(seq):
-    return m.run(m.inverse(seq), m.WHITE_TOP)
-
-
-def fig_inserts():
-    s = 32
-    cases = [c for c in m.INSERTS]
-    rows = len(cases)
-    h = 220
-    f = Fig(680, h * rows + 10, "The Step 1 cases, white on top, the slot at the top front right. In each row: the "
-                                "white corner, outlined in orange, seen from the front and from below; then the "
-                                "moves; then the corner in its slot, white up. Grey pieces don't matter here")
-    names = {"B": "back", "L": "left", "R": "right", "F": "front", "D": "down"}
-    where_n = {"DRB": "bottom back right", "DLF": "bottom front left"}
-    for r, (where, white, seq) in enumerate(cases):
+def rows_fig(name, rows, label, h=250, s=40):
+    """Rows: title, before (one or two views), the move on the arrow, after.
+    rows: (title, moves, before, [views], tracked colours, keep colours)."""
+    f = Fig(680, h * len(rows) + 10, label)
+    for r, (title, moves, st, views, trk, keep) in enumerate(rows):
         y = h * r
-        st = case_state(seq)
-        after = m.run(seq, st)
-        c = m.NAMED[where]
-        f.text(20, y + 30, f"{r + 1}. {where_n[where]}, white {names[white]}:", 21, True, anchor="start")
-        f.text(660, y + 30, seq, 22, True, anchor="end")
-        grey = non_white(st)
-        cube(f, st, 110, y + 120, s, track={c}, grey=grey)
-        f.text(110, y + 205, "front", 17, cls="muted")
-        cube(f, st, 290, y + 120, s, view="below", track={c}, grey=grey)
-        f.text(290, y + 205, "from below", 17, cls="muted")
-        right_arrow(f, 420, y + 120)
-        white = {p for p in changed(st, after) if p in m.CORNERS and m.D in [after[(p, k)] for k in m.faces_of(p)]}
-        cube(f, after, 560, y + 120, s, hot=white - {m.URF}, track={m.URF}, grey=non_white(after))
-        f.text(560, y + 205, "after", 17, cls="muted")
-    f.save("inserts.svg")
+        after = m.run(moves, st)
+        cy = y + 60 + 1.6 * s
+        f.text(20, y + 30, title, 21, True, anchor="start")
+        xs = [110] if len(views) == 1 else [90, 230]
+        for x, v in zip(xs, views):
+            cube(f, st, x, cy, s, view=v, track={m.piece_at(st, trk)}, grey=grey_but(st, keep))
+            f.text(x, cy + 2.05 * s, VIEW_LABEL[v], 16, cls="muted")
+        ax = 420 if len(views) == 2 else 330
+        move_arrow(f, ax, cy, say(moves), length=110)
+        moved = {p for p in changed(st, after) if p in m.CORNERS and m.colours_of(after, p) in keep}
+        tp = m.piece_at(after, trk)
+        ax2 = 580 if len(views) == 2 else 540
+        cube(f, after, ax2, cy, s, hot=moved - {tp}, track={tp}, grey=grey_but(after, keep))
+        f.text(ax2, cy + 2.05 * s, "after", 16, cls="muted")
+    f.save(name)
 
 
-def piece_at(st, colours):
-    """Where the corner with these colours is."""
-    return next(c for c in m.CORNERS if {st[(c, n)] for n in m.faces_of(c)} == colours)
+def fig_step1():
+    W = m.SOLVED
+    piece = m.colours_of(W, m.DRF)
+    done = m.colours_of(W, m.DLF)
+    keep = [done, piece]
+    rows = []
+    for where, title in (("ULF", "On top at the front left:"), ("URB", "On top at the back right:")):
+        seq = m.BRING[where]
+        before = m.run(m.inverse(seq), W)
+        assert m.piece_at(before, piece) == m.NAMED[where]
+        rows.append((title, seq, before, ["front"], piece, keep))
+    rows_fig("s1-bring.svg", rows, "Bringing the white corner, outlined in orange, down to the bottom front right. "
+             "On top at the front left: Right down. On top at the back right: Right up. The corner already done, at "
+             "the bottom front left, stays")
+    rows = []
+    for w, title in ((m.F, "White facing the front:"), (m.R_, "White facing the right:")):
+        seq = m.TWIST[w]
+        before = m.run(m.inverse(seq), W)
+        rows.append((title, seq, before, ["front"], piece, keep))
+    rows_fig("s1-twist.svg", rows, "Twisting the corner at the bottom front right, outlined in orange, so white faces "
+             "down. White facing the front: L R L prime R prime. White facing the right: R L R prime L prime. The "
+             "corner already done stays")
+    # the second corner at the bottom back left
+    top = m.corner_moves(m.FROM_BACK)[m.DLB]
+    before = m.run(m.inverse(m.FROM_BACK), m.run(m.inverse(m.BRING[m.cname(top)]), W))
+    assert m.piece_at(before, piece) == m.DLB and m.piece_at(m.run(m.FROM_BACK, before), piece) == top
+    rows_fig("s1-back.svg", [("Second corner, at the bottom back left:", m.FROM_BACK, before, ["front", "back"],
+                              piece, keep)],
+             "The second corner, outlined in orange, at the bottom back left, seen as you hold it and turned half "
+             "round. Turn half round, Right up, turn half round back: it is on top. Then bring it down as above",
+             h=280)
+    # the next place: turn left
+    st = m.run("y'", W)
+    first = m.colours_of(st, m.DRF)
+    f = Fig(640, 290, "After a corner is done at the bottom front right, turn the whole puzzle a quarter to the left: "
+                      "the corner goes to the bottom front left, and the next empty place comes to the bottom front "
+                      "right")
+    s = 50
+    cube(f, st, 140, 130, s, track={m.piece_at(st, first)}, grey=grey_but(st, [first]))
+    front_label(f, 140, 130, s)
+    move_arrow(f, 320, 130, "turn left|top stays on top", length=110)
+    t = m.run("y", st)
+    cube(f, t, 500, 130, s, track={m.piece_at(t, first)}, grey=grey_but(t, [first]))
+    front_label(f, 500, 130, s)
+    f.text(320, 270, "the corner done goes to the bottom front left", 17, cls="muted")
+    f.save("s1-next.svg")
 
 
-def fig_take_out():
-    s = 34
-    st = None
-    for where, white, seq in m.INSERTS:                 # a case, then FR': the corner sits in the slot, twisted
-        t = m.run(m.inverse(m.TAKE_OUT), case_state(seq))
-        if m.facing(t, m.URF, m.D) not in (None, m.U):
-            st = t
-            break
-    cols = {st[(m.URF, n)] for n in m.faces_of(m.URF)}
-    after = m.run(m.TAKE_OUT, st)
-    c = piece_at(after, cols)
-    assert c in m.BOTTOM
-    f = Fig(560, 240, "A white corner in the slot but twisted (white not on top), outlined in orange. FR takes it "
-                      "down to the bottom; then it is one of the cases above")
-    cube(f, st, 130, 120, s, track={m.URF}, grey=non_white(st))
-    arrow(f, "FR", 130, 120, s)
-    f.text(130, 210, "twisted in the slot", 19, cls="muted")
-    right_arrow(f, 280, 120)
-    cube(f, after, 430, 120, s, track={c}, grey=non_white(after))
-    f.text(430, 210, "after FR: at the bottom", 19, cls="muted")
-    f.save("take-out.svg")
-
+# ---------------------------------------------------------------- Steps 2 to 4
 
 def down_arrow(f, x, y):
-    f.p.append(f'<path d="M{x},{y-18} L{x},{y+8}" class="arrow" stroke-width="5"/>'
-               f'<path d="M{x},{y+20} L{x-10},{y+4} L{x+10},{y+4} Z" class="head"/>')
+    f.p.append(f'<path d="M{x},{y - 18} L{x},{y + 8}" class="arrow" stroke-width="5"/>'
+               f'<path d="M{x},{y + 20} L{x - 10},{y + 4} L{x + 10},{y + 4} Z" class="head"/>')
 
 
-def before_after(f, st, after, moves, s, kb, ka):
-    """Before (two views) on top, the moves and an arrow, after (two views) below."""
+def before_after(f, st, after, moves, s, kb, ka, views=("front", "back")):
+    """Before (two views) on top, the moves next to a down arrow, after (two views) below."""
     f.text(210, 26, "before", 18, True)
-    pair(f, st, 210, 115, s, **kb)
-    down_arrow(f, 120, 262)
-    f.text(140, 268, moves, 18, True, anchor="start")
-    f.text(210, 316, "after", 18, True)
-    pair(f, after, 210, 405, s, **ka)
+    pair(f, st, 210, 120, s, views=views, **kb)
+    down_arrow(f, 110, 272)
+    f.text(132, 280, moves, 18, True, anchor="start")
+    f.text(210, 330, "after", 18, True)
+    pair(f, after, 210, 425, s, views=views, **ka)
 
 
 def s2_cases():
-    """Example states for Step 2 (white down, hold as the rule says)."""
-    none = m.run(m.inverse(m.SLEDGE))           # the rule's hold: the two right corners show yellow on the right
+    none = m.run(m.inverse(m.SLEDGE))
     assert m.yellow_up(none) == 0 and m.facing(none, m.URF, m.U) == m.R_ and m.facing(none, m.URB, m.U) == m.R_
-    two = next(t for t in (m.run(m.inverse(m.SLEDGE), m.held(none, h)) for h in m.HOLDS)
+    two = next(t for t in (m.run(m.inverse(m.SLEDGE), m.held(none, h)) for h in m.TURNS)
                if m.yellow_up(t) == 2 and m.facing(t, m.URF, m.U) == m.F)
-    assert m.yellow_up(two) == 2 and m.facing(two, m.URF, m.U) == m.F
     return none, two
 
 
 def fig_step2():
     none, two = s2_cases()
-    s = 30
-    for name, st, label in (("s2-none.svg", none, "No yellow on top. Held with the two corners whose yellow faces "
-                             "right on the right, outlined in orange. After the sledgehammer all four top corners "
-                             "show yellow on top"),
-                            ("s2-two.svg", two, "Two corners with yellow on top. Held with a twisted corner at the "
-                             "front right, its yellow facing you, outlined in orange. After the sledgehammer no "
-                             "corner shows yellow on top: the case above")):
+    s = 34
+    for name, st, trk, label in (
+            ("s2-none.svg", none, {m.URF, m.URB}, "No yellow on top. Held with the two right corners, outlined in "
+             "orange, showing their yellow on the right face. After the sledgehammer all four top corners show "
+             "yellow on top"),
+            ("s2-two.svg", two, {m.URF}, "Two corners with yellow on top. Held with a twisted corner at the top front "
+             "right, its yellow facing the front, outlined in orange. After the sledgehammer none does: the case "
+             "above")):
         after = m.run(m.SLEDGE, st)
-        trk = {m.URF, m.URB} if st is none else {m.URF}
-        f = Fig(420, 520, label)
+        f = Fig(420, 540, label)
         before_after(f, st, after, "R' L R L'", s, dict(track=trk, grey=centres(st)),
                      dict(hot=set(m.TOP), grey=centres(after)))
         f.save(name)
@@ -408,94 +450,101 @@ def fig_step2():
 
 def fig_sledge_steps():
     none, _ = s2_cases()
-    s = 30
-    f = Fig(480, 440, "The sledgehammer move by move on the case with no yellow on top: R', L, R, L'. Each "
-                      "arrow shows the next turn; outlined pieces moved in the turn before")
-    st = none
-    prev = None
+    s = 34
+    f = Fig(480, 470, "The sledgehammer move by move: Right down, Left down, Right up, Left up. Each arrow shows the "
+                      "next move; outlined pieces moved in the move before")
+    st, prev = none, None
     for i, mv in enumerate(m.SLEDGE.split() + [None]):
-        x, y = 80 + (i % 3) * 160, 120 + (i // 3) * 215
+        x, y = 80 + (i % 3) * 160, 130 + (i // 3) * 225
         if i >= 3:
             x += 80
         cube(f, st, x, y, s, hot=changed(prev, st) if prev else (), grey=centres(st))
         if mv:
             arrow(f, mv, x, y, s, w=5)
-        f.text(x, y - 82, f"{i + 1}. {mv}" if mv else f"{i + 1}. done", 20, True)
+        f.text(x, y - 82, f"{i + 1}. {m.WORDS[mv]}" if mv else f"{i + 1}. done", 19, True)
         prev, st = st, (m.run(mv, st) if mv else st)
     f.save("sledge-steps.svg")
 
 
-def s3_cases():
-    a = m.run(m.inverse(m.CYCLE))                 # yellow centre at the back
+def s3_case():
+    a = m.run(m.inverse(m.STAR))
     assert a[(m.B, m.B)] == m.U
-    b = m.run(m.inverse(m.SIDES))                 # back right; the front centre belongs on the right
-    assert b[(m.B, m.B)] == m.B and b[(m.F, m.F)] == m.R_
-    c = m.run(m.inverse(m.SIDES_BACK))            # back right; the front centre belongs on the left
-    assert c[(m.B, m.B)] == m.B and c[(m.F, m.F)] == m.L_
-    return a, b, c
+    return a
 
 
-def fig_step3():
-    a, b, c = s3_cases()
-    s = 30
-    for name, st, seq, trk, label in (
-            ("s3a.svg", a, "sledgehammer, y2, sledgehammer", (m.B,), "The yellow centre at the back, outlined in "
-             "orange. After the centre cycle it is on top; the front and back centres moved too, the corners did not"),
-            ("s3b.svg", b, "side cycle", (m.F,), "Yellow on top, the back centre right. The front centre, outlined in "
-             "orange, belongs on the right. After the side cycle the left, front and right centres have each moved "
-             "one place to the right, and all are right"),
-            ("s3b-back.svg", c, "side cycle, other way", (m.F,), "Yellow on top, the back centre right. The front "
-             "centre, outlined in orange, belongs on the left. After the other side cycle the three side centres "
-             "have each moved one place to the left, and all are right")):
-        after = m.run(seq_of(seq), st)
-        f = Fig(420, 520, label)
-        before_after(f, st, after, seq, s, dict(track=set(trk)), dict(hot=changed(st, after)))
+def s4_cases():
+    """Laid on the side (white left, yellow right). go: the bottom one right, the top one's home in front;
+    half: its home at the back; none: no side centre right (white down)."""
+    laid = m.run("side")
+    go = m.run(m.inverse(m.STAR), laid)
+    assert go[(m.D, m.D)] == m.f_colour(go, m.D) and go[(m.U, m.U)] == m.f_colour(go, m.F)
+    half = m.run("y2", go)
+    assert half[(m.U, m.U)] == m.f_colour(half, m.B)
+    return go, half
+
+
+def fig_centres():
+    s = 34
+    a = s3_case()
+    after = m.run(m.STAR, a)
+    f = Fig(420, 540, "The yellow centre at the back, seen turned half round, outlined in orange. After the star "
+                      "algorithm it is on top")
+    before_after(f, a, after, "star algorithm", s, dict(track={m.B}), dict(hot=changed(a, after) & set(m.FACES),
+                                                                            track={m.U}))
+    f.save("s3.svg")
+    go, half = s4_cases()
+    for name, st, pre, label in (
+            ("s4-go.svg", go, "", "Laid on its side, white on the left, yellow on the right. The bottom centre is "
+             "right; the top centre, outlined in orange, belongs in front. After the star algorithm every centre is "
+             "right"),
+            ("s4-half.svg", half, "y2 ", "The top centre, outlined in orange, belongs at the back. Turn half round "
+             "first; then the star algorithm solves the puzzle")):
+        after = m.run(pre + m.STAR, st)
+        f = Fig(420, 540, label)
+        before_after(f, st, after, ("half round, " if pre else "") + "star algorithm", s, dict(track={m.U}),
+                     dict(hot=changed(m.run(pre, st), after) & set(m.FACES)))
         f.save(name)
-
-
-def seq_of(label):
-    return {"sledgehammer, y2, sledgehammer": m.CYCLE, "side cycle": m.SIDES,
-            "side cycle, other way": m.SIDES_BACK}[label]
+    assert m.is_solved(m.run(m.STAR, go)) and m.is_solved(m.run("y2 " + m.STAR, half))
 
 
 # ---------------------------------------------------------------- animations (anim.js)
 
-def anim_data(start, rounds, label, grey_fn=None):
-    """Player data: a base picture (front and back views, every sticker tagged), then the colours after
-    each move. rounds: (title, caption, moves). y and y2 turn the whole puzzle (no arrow)."""
-    s, w, h = 30, 400, 200
+WHOLE_TEXT = {"y": "turn the whole puzzle a quarter left", "y'": "turn the whole puzzle a quarter right",
+              "y2": "turn the whole puzzle half round", "side": "lay the puzzle on its side"}
+
+
+def anim_data(start, rounds, label, views=("front", "back"), grey_fn=None):
+    s, w, h = 34, 400, 210
     f = Fig(w, h, label)
-    xs = {"front": 95, "back": 305}
+    xs = dict(zip(views, (100, 300)))
     for v, x in xs.items():
-        cube(f, start, x, 95, s, view=v, tag=True)
-        f.text(x, 180, VIEW_LABEL[v], 13, cls="muted")
-    for (p, n) in [(c, None) for c in m.CORNERS + m.FACES]:
+        cube(f, start, x, 105, s, view=v, tag=True)
+        f.text(x, 195, VIEW_LABEL[v], 13, cls="muted")
+    for p in m.CORNERS + m.FACES:
         f.p.append(f'<g data-hot="{p}" style="display:none">')
         for v, x in xs.items():
-            outline(f, x, 95, s, v, [(p, "hot", 4)])
+            outline(f, x, 105, s, v, [(p, "hot", 4)])
         f.p.append("</g>")
     for mv in sorted({mv for _, _, ms in rounds for mv in ms}):
         f.p.append(f'<g data-mv="{mv}" style="display:none">')
-        if mv[0] == "y":
-            f.text(200, 24, "turn the whole puzzle " + ("half round" if mv == "y2" else
-                                                         "a quarter left" if mv == "y" else "a quarter right"),
-                   16, True)
+        if mv in WHOLE_TEXT:
+            f.text(200, 22, WHOLE_TEXT[mv], 16, True)
         else:
-            arrow(f, mv, xs["front"], 95, s, w=5)
+            arrow(f, mv, xs["front"], 105, s, w=5)
         f.p.append("</g>")
     keys = [key(v, pl) for v in xs for pl in m.PLACES if visible(v, pl[1])]
     places = [(v, pl) for v in xs for pl in m.PLACES if visible(v, pl[1])]
 
     def frame(st, prev, mv):
         g = grey_fn(st) if grey_fn else set()
-        hot = [] if (prev is None or mv[0] == "y") else [str(p) for p in changed(prev, st)]
+        hot = [] if (prev is None or mv in WHOLE_TEXT) else [str(p) for p in changed(prev, st)]
         return {"c": [GREY if pl in g else HEX[st[pl]] for v, pl in places], "hot": hot, "trk": []}
 
     st, steps = start, []
     for r, (_, _, moves) in enumerate(rounds):
         for mv in moves:
             nxt = m.run(mv, st)
-            steps.append(dict(frame(nxt, st, mv), t=mv, g=r, a=mv))
+            steps.append(dict(frame(nxt, st, mv), t=m.WORDS.get(mv, WHOLE_TEXT.get(mv, mv)), g=r, a=mv))
             st = nxt
     data = {"base": f.svg(), "keys": keys, "dur": 900, "start": frame(start, None, ""),
             "groups": [{"label": t, "cap": c, "moves": [[mv, False] for mv in ms]} for t, c, ms in rounds],
@@ -505,25 +554,26 @@ def anim_data(start, rounds, label, grey_fn=None):
 
 def animations():
     none, two = s2_cases()
-    global STEP2_TURN
     mid = m.run(m.SLEDGE, two)
-    STEP2_TURN = next(h for h in m.HOLDS[1:] if m.facing(m.held(mid, h), m.URF, m.U) == m.R_
-                      and m.facing(m.held(mid, h), m.URB, m.U) == m.R_)
-    a, b, c = s3_cases()
+    turn = next(h for h in m.TURNS[1:] if m.facing(m.held(mid, h), m.URF, m.U) == m.R_
+                and m.facing(m.held(mid, h), m.URB, m.U) == m.R_)
     out = {}
-    out["step2"], end = anim_data(two, [("sledgehammer 1", "no corner shows yellow on top now. Turn the puzzle so the "
+    out["step2"], end = anim_data(two, [("sledgehammer", "no corner shows yellow on top now. Turn the puzzle so the "
                                          "two yellows facing the same way are on the right.", m.SLEDGE.split()),
-                                        ("turn", "the two yellows facing the same way are on the right.", [STEP2_TURN]),
-                                        ("sledgehammer 2", "all four top corners show yellow on top.",
+                                        ("turn", "the two yellows facing the same way are on the right.", [turn]),
+                                        ("sledgehammer", "all four top corners show yellow on top.",
                                          m.SLEDGE.split())],
                                   "Animation of Step 2 from two yellows on top: sledgehammer, turn, sledgehammer",
                                   grey_fn=centres)
     assert m.yellow_up(end) == 4
-    out["cycle"], end = anim_data(a, [("centre cycle", "the yellow centre is on top.", m.CYCLE.split())],
-                                  "Animation of the centre cycle: sledgehammer, turn round, sledgehammer, turn back")
+    out["star"], end = anim_data(s3_case(), [("star algorithm", "the yellow centre is on top.", m.STAR.split())],
+                                 "Animation of the star algorithm: Right down, Left down, Right up, Left up, turn "
+                                 "half round, the same four")
     assert end[(m.U, m.U)] == m.U
-    out["sides"], end = anim_data(b, [("side cycle", "the side centres are right.", m.SIDES.split())],
-                                  "Animation of the side cycle")
+    go, half = s4_cases()
+    out["step4"], end = anim_data(half, [("half round", "the top centre's home is in front now.", ["y2"]),
+                                         ("star algorithm", "every centre is right.", m.STAR.split())],
+                                  "Animation of Step 4: turn half round, then the star algorithm")
     assert m.is_solved(end)
     with open(os.path.join(HERE, "anim.js"), "w") as fh:
         fh.write("// Generated by figures.py from model.py. Do not edit by hand.\n")
@@ -533,14 +583,17 @@ def animations():
 
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
+    for old in os.listdir(OUT):
+        if old.endswith(".svg"):
+            os.remove(os.path.join(OUT, old))
     check_arrows()
     fig_icon()
-    fig_turns()
-    fig_bottom_turns()
+    fig_hold()
+    fig_moves()
+    fig_whole_turns()
     fig_goal1()
-    fig_inserts()
-    fig_take_out()
+    fig_step1()
     fig_step2()
     fig_sledge_steps()
-    fig_step3()
+    fig_centres()
     animations()

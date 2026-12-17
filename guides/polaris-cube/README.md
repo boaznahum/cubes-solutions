@@ -182,6 +182,14 @@ Photos are in [`tools/polaris-cube/photos/`](../../tools/polaris-cube/photos/).
 
 White opposite yellow, red opposite orange, blue opposite green. With white facing you and red on top, green is on the right.
 
+### Link to the Skewb page (2026-12-17)
+
+The Skewb page (`../skewb/`) uses the same four moves and the same star algorithm for its centres; the stars section has a note linking to it. The check lives in `../skewb/model.py` (it loads this model).
+
+### Corners (Step 1) link to the Skewb page (2026-12-17)
+
+Boaz asked to link the corners step to the Skewb page. The plan's Step 1 now says: use Step 1 of the Skewb page with the white star at the bottom; then all 8 corners are in place; how each is turned does not matter until the last step. `check_corners_from_skewb` loads `../skewb/model.py` and checks this on 2000 scrambles with turns and twists. Boaz (2026-12-17): a link that just mentions the Skewb page is fine, keep it; no corners step written out here. Only Skewb Step 1 is linked: Skewb Step 2 (the sledgehammer cases) assumes 0, 2 or 4 yellow on top, and the Polaris corner twists make 1 or 3 possible.
+
 ## Files
 
 | File | What it is |
@@ -285,6 +293,6 @@ A Skewb "centre swap combo" from a beginner guide: in the model its U↔F + D↔
 
 - Boaz to try "Solving all six stars" (his rule and the cases table) by hand on a scrambled puzzle.
 - Leaves: Step 3 is on the page. Boaz to review it. Open: a drawn picture of the setup from the holder's view (now only photos); try a whole solve from the page's text.
-- Corners (Step 1): the page only says "as on a Skewb". Boaz finds it easy; write it if he wants.
+- Corners (Step 1): linked to Step 1 of the Skewb page (2026-12-17), model-checked. Not written out on this page; Boaz has not tried the Skewb steps on the Polaris yet.
 - Videos: the AliExpress video (46 s) showed only a scramble and part of a solve. Two YouTube videos Boaz found could not be read from the session (YouTube blocks it).
 - Fix or replace `img/face.svg`.
