@@ -588,6 +588,31 @@ def step_examples():
     return ex
 
 
+def step3_done_examples():
+    """Step 3 done, one example for each edge that can carry the match (the
+    page's pictures A, B, C): {edge name: state}. Only that edge matches, the
+    corner doesn't show the centre colours yet, and the logo is home. Found by
+    a short search over the page's own algorithms from solved."""
+    words = [ALG1 + ' ' + ALG1, ALG2, ALG3, STEP5[('UF', 'UR')], STEP5[('FR', 'UR')]]
+    found, frontier = {}, [solved()]
+    for _ in range(4):
+        nxt = []
+        for s in frontier:
+            for w in words:
+                t = applied(s, w)
+                nxt.append(t)
+                c = colours(t)
+                m = [n for n, e in EDGES.items()
+                     if all(c.get((e, d)) == c.get((CORNER, d)) for d in faces_of(e))]
+                if len(m) == 1 and not corner_matches_centres(t) and logo_home(t):
+                    found.setdefault(m[0], t)
+        frontier = nxt
+        if len(found) == 3:
+            break
+    assert len(found) == 3, found.keys()
+    return found
+
+
 def check_examples():
     """Each drawn example is the case it is named, and its moves reach that step's goal."""
     ex = step_examples()
@@ -641,6 +666,7 @@ def check_examples():
         assert corner_matches_centres(b) and STEP5[tuple(flipped(b))] == m, name
         assert looks_solved(applied(b, m)), name
         n += 1
+    assert sorted(step3_done_examples()) == ['FR', 'UF', 'UR']    # Step 3 pictures A, B, C
     return n + len(ex[2])
 
 

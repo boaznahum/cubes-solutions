@@ -214,17 +214,16 @@ y  R' F R2 F' R2  U' R U R'  z</code></pre>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h2 id="step3">Step 3: corner with an edge</h2>
-  <p><strong>Goal: the small corner's colours carry on into a small edge next to it.</strong> (Names of the small cubes: <a href="#small-cubes">map</a>.) In the goal picture the corner and the edge below it are both blue on the front and yellow on the right. The centres don't matter yet (grey). The other edges may still look wrong: Step 5 flips them.</p>
+  <p><strong>Goal: the small corner matches one small edge next to it:</strong> on the sides they share, they show the same colours. (Names of the small cubes: <a href="#small-cubes">map</a>.)</p>
+  <p><strong>Find your picture.</strong> Hold the puzzle with J and M on top. Look at the small corner and the 3 edges next to it.</p>
   <figure>
-    <img src="img/step3-goal.svg" style="max-width:260px;margin:0 auto" alt="Step 3 goal, close up: the small corner, orange, shows green on top, blue on the front and yellow on the right. The small edge below it, orange, is blue on the front and yellow on the right too. The centres are grey">
-    <figcaption>The goal, close up. Orange: the corner and the edge that matches it. Grey: pieces that don't matter in this step.</figcaption>
+    <img src="img/step3-cases.svg" style="max-width:520px;margin:0 auto" alt="Step 3: look at the small corner and the 3 edges next to it. A: the corner matches the top front edge, B: the top right edge, C: the front right edge; then Step 3 is done. D: no edge matches; do Algorithm 1 twice and look again">
+    <figcaption>A, B, C: the corner matches one edge (both orange). Your colours may differ: what counts is that the two show the same colours where they touch. D: no edge matches.</figcaption>
   </figure>
-  <p><strong>Your colours will not look like the pictures.</strong> The pictures show one puzzle. Use this test instead: look at the 3 small edges next to the corner. Does one of them show the same colours as the corner, on both of its sides? Then Step 3 is done.</p>
-  <figure>
-    <img src="img/step3-does.svg" style="max-width:520px;margin:0 auto" alt="What Algorithm 1 twice does, close up: it turns only the small corner. The front colour goes to the top, the right colour to the front, the top colour to the right. Edges and centres stay">
-    <figcaption>Algorithm 1 twice turns only the corner (orange). Everything else stays.</figcaption>
-  </figure>
-  <p><strong>So:</strong> if no edge matches the corner, do Algorithm 1 twice and look again. At most two rounds. Don't turn the whole puzzle in between.</p>
+  <ul>
+    <li><strong>A, B or C:</strong> Step 3 is done. Go to Step 4.</li>
+    <li><strong>D:</strong> do <a href="#step2">Algorithm 1</a> twice, then look again. It turns only the corner. At most two rounds. Don't turn the whole puzzle in between.</li>
+  </ul>
   <p>Example (Boaz's puzzle): the corner is green on top, blue on the front, yellow on the right, and the edge below it is yellow on the front, green on the right. No edge matches. After Algorithm 1 twice the corner is blue on top, yellow on the front, green on the right: it matches the edge below it.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 

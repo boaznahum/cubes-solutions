@@ -310,7 +310,7 @@ def fig_steps():
         f.text(size / 2 + 20, 24, 'Goal', size=18, bold=True)
         z = 1 if step == 2 else ZOOM
         panel(f, goal[1], size / 2 + 20, 40 + size / 2, size, track=d['track'](goal[1]), grey=grey(goal[1]), zoom=z)
-        if step != 4:      # Step 4: picture C of step4-cases.svg is the goal
+        if step in (2, 5):  # Steps 3 and 4: their A-B-C pictures show the goal
             f.save(f'step{step}-goal.svg')
         w = 2 * size + 90
         rh = size + 120
@@ -661,6 +661,39 @@ def fig_step4_cases():
     f.save('step4-cases.svg')
 
 
+def fig_step3_cases():
+    """Step 3 as pictures to match: A, B, C = done, the match on each edge it can
+    be on (corner and that edge in colour, the rest grey); D = no edge matches:
+    Algorithm 1 twice, look again. There is no one-piece rule for how many times
+    (model: the matching edge and the count both vary), so the pictures show
+    when to stop."""
+    done = M.step3_done_examples()
+    names = {'UF': 'the top front edge', 'UR': 'the top right edge', 'FR': 'the front right edge'}
+    nomatch = M.step_examples()[3][0][1]
+    assert not M.corner_matches_edges(nomatch)
+    size, cw, rh = 220, 260, 350
+    f = Fig(2 * cw + 20, 2 * rh + 10,
+            "Step 3: look at the small corner and the 3 edges next to it. A: the corner matches the top front edge, "
+            "B: the top right edge, C: the front right edge; then Step 3 is done. D: no edge matches; do Algorithm 1 "
+            "twice and look again")
+    cells = [(n, done[n]) for n in ('UF', 'UR', 'FR')] + [(None, nomatch)]
+    for i, (n, s) in enumerate(cells):
+        x0, y0 = 10 + (i % 2) * cw, 10 + (i // 2) * rh
+        f.text(x0 + cw / 2, y0 + 30, "ABCD"[i], size=28, bold=True)
+        if n:
+            keep = {at(s, M.CORNER), at(s, M.EDGES[n])}
+            grey = {at(s, p) for p in SMALL} - keep
+            panel(f, s, x0 + cw / 2, y0 + 46 + size / 2, size, track=tuple(keep), grey=grey, zoom=ZOOM)
+            lines = [("matches " + names[n], False), ("done: go to Step 4", True)]
+        else:
+            grey = {at(s, p) for p in M.CENTRES}
+            panel(f, s, x0 + cw / 2, y0 + 46 + size / 2, size, track=(at(s, M.CORNER),), grey=grey, zoom=ZOOM)
+            lines = [("no edge matches", False), ("Algorithm 1 twice, look again", True)]
+        for k, (line, bold) in enumerate(lines):
+            f.text(x0 + cw / 2, y0 + size + 92 + k * 24, line, size=15 if not bold else 16, bold=bold)
+    f.save('step3-cases.svg')
+
+
 def fig_icon():
     f = Fig(64, 64, "Meffert's Pocket Cube")
     s = M.solved()
@@ -676,10 +709,10 @@ if __name__ == '__main__':
     fig_sub_cases()
     fig_step3_help()
     fig_flow()
-    fig_does()
     fig_xy()
     fig_step5_right()
     fig_step5_cases()
     fig_step4_cases()
+    fig_step3_cases()
     fig_steps()
     fig_icon()
