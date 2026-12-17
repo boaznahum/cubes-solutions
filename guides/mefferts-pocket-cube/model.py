@@ -15,7 +15,7 @@ The turning centre is the 3x3x3 core, at slot (0, 0, 0). Every turn
 rotates a layer of slots about an axis through the core. A turn is
 possible only if no block sits across its cut.
 
-Notation (as the PDF guide uses it): R turns the part to the right of
+Notation (as the Pocket Cube solution guide uses it): R turns the part to the right of
 the cube's middle cut, clockwise as seen from the right; L the left
 part, clockwise as seen from the left; and so on for U, D, F, B.
 x, y and z turn the whole puzzle like R, U and F. The "middle cut" is

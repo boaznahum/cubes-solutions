@@ -13,7 +13,7 @@
 <main>
   <div class="crumb"><a href="../">← All puzzles</a><button type="button" class="print-btn" onclick="window.print()">Print</button></div>
   <h1>Meffert's Pocket Cube</h1>
-  <p class="credit"><strong>Source.</strong> The method, the Step 1 table and Algorithms 1, 2 and 3 come from a PDF guide on Google Drive, <a href="https://drive.google.com/file/d/1vqq5RdvINSGIYV-MiNM83gZ6UtkP1eA-/view">"pocket_guide.pdf"</a> (its author is not named). How the pieces work: <a href="https://ladislavdubravsky.wordpress.com/2015/03/21/justin-pocket-cube-colored/">Ladislav Dubravsky, "Bandaged 3x3s: Fully colored Justin's Pocket Cube"</a> (2015). The puzzle was designed by Justin Eplett and is made by Meffert's. Photos: Boaz. The page was written with <a href="https://claude.ai/code">Claude Code</a> (December 2026); every sequence on it was checked on a computer model.</p>
+  <p class="credit"><strong>Source.</strong> The method, the Step 1 table and Algorithms 1, 2 and 3 come from the <a href="https://drive.google.com/file/d/1vqq5RdvINSGIYV-MiNM83gZ6UtkP1eA-/view">Pocket Cube solution guide</a> on Google Drive (its author is not named). How the pieces work: <a href="https://ladislavdubravsky.wordpress.com/2015/03/21/justin-pocket-cube-colored/">Ladislav Dubravsky, "Bandaged 3x3s: Fully colored Justin's Pocket Cube"</a> (2015). The puzzle was designed by Justin Eplett and is made by Meffert's. Photos: Boaz. The page was written with <a href="https://claude.ai/code">Claude Code</a> (December 2026); every sequence on it was checked on a computer model.</p>
   <p class="lead"><strong>Goal: a cube again, each face of the small cubes one colour, and Meffert's logo next to Justin's signature.</strong> First get the cube shape back (Step 1). Then three algorithms fix the logo and the small cubes (Steps 2 to 5).</p>
 
   <figure>
@@ -53,7 +53,7 @@
   <h2 id="step1">Step 1: the cube shape</h2>
   <p><strong>Goal: the puzzle is a cube again.</strong> Colours don't matter yet.</p>
   <ol>
-    <li><strong>Make one layer of four big purple blocks</strong>: four big blocks lying flat side by side, as the bottom half of a cube. The PDF calls this part intuitive: turn whichever half can turn, and keep the big blocks that already lie flat together. It takes at most 6 turns, but sometimes a good layer has to come apart first.</li>
+    <li><strong>Make one layer of four big purple blocks</strong>: four big blocks lying flat side by side, as the bottom half of a cube. This part is intuitive: turn whichever half can turn, and keep the big blocks that already lie flat together. It takes at most 6 turns, but sometimes a good layer has to come apart first.</li>
     <li><strong>Hold that layer at the bottom.</strong> Its cuts are now the middle cuts for <code>R</code>, <code>L</code>, <code>F</code> and <code>B</code>.</li>
     <li><strong>Find your shape in the cases below.</strong> Turn the top first (<code>U</code>, <code>U2</code> or <code>U'</code>) if that makes it match. Then do the moves under the picture.
       <ul>
@@ -64,7 +64,7 @@
     </li>
   </ol>
   <p>Each case comes in a left-hand and a right-hand version (mirror images). The model checked that every shape with a flat layer of four big blocks is one of these, and that at most two cases finish the shape.</p>
-  <p class="note">The case pictures are drawn from the model, so they may not look exactly like the PDF's top views. Trust the shape, not the colours: the small cubes can be anywhere.</p>
+  <p class="note">Trust the shape, not the colours: the small cubes can be anywhere.</p>
 
   <h3 id="case1">Case 1</h3>
   <figure>
@@ -153,12 +153,12 @@ R U' R' U' R U R' U' R' U</code></pre>
     <li>Steps 2 to 5, done as this page says, solve all 108.</li>
     <li>Step 1: there are 42 shapes with a flat layer of four big blocks (not counting the cube). 31 are one of Cases 1, 2, 4, 5; 8 are Case 3; the other 3 are the cube with only the top turned. From any shape, a flat layer is at most 6 turns away.</li>
   </ul>
-  <p><strong>Assumptions</strong> (from Boaz's photos and the PDF, not from taking the puzzle apart): the inside is a 3x3 whose turns all go through its core; the small cubes have colour only on the faces that are outside when solved; the logo and signature sit as described in <a href="#puzzle">the puzzle</a>.</p>
+  <p><strong>Assumptions</strong> (from Boaz's photos and the solution guide, not from taking the puzzle apart): the inside is a 3x3 whose turns all go through its core; the small cubes have colour only on the faces that are outside when solved; the logo and signature sit as described in <a href="#puzzle">the puzzle</a>.</p>
 
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <h2 id="sources">Sources</h2>
   <ul>
-    <li><a href="https://drive.google.com/file/d/1vqq5RdvINSGIYV-MiNM83gZ6UtkP1eA-/view">"pocket_guide.pdf"</a>, Google Drive, author not named: the five steps, the Step 1 table, Algorithms 1 to 3.</li>
+    <li><a href="https://drive.google.com/file/d/1vqq5RdvINSGIYV-MiNM83gZ6UtkP1eA-/view">Pocket Cube solution guide</a>, Google Drive, author not named: the five steps, the Step 1 table, Algorithms 1 to 3.</li>
     <li><a href="https://ladislavdubravsky.wordpress.com/2015/03/21/justin-pocket-cube-colored/">Ladislav Dubravsky, "Bandaged 3x3s: Fully colored Justin's Pocket Cube"</a>: the puzzle as a glued 3x3, and "solve the shape first".</li>
   </ul>
   <p class="back"><a href="#contents">↑ Contents</a></p>

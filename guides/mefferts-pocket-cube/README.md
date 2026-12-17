@@ -15,13 +15,13 @@ Justin Eplett's design, made by Meffert's. It looks like a 2x2 whose top-front-r
 
 ## Source of the method
 
-A PDF on Google Drive, `pocket_guide.pdf` (https://drive.google.com/file/d/1vqq5RdvINSGIYV-MiNM83gZ6UtkP1eA-/view), an untitled Google Doc with no author named. It gives the five steps, the Step 1 table (Cases 1-5, left and right hand) and Algorithms 1-3. Its colours (yellow top, green front, blue right, logo and signature on top) are the ones used here. Ladislav Dubravsky's blog post (https://ladislavdubravsky.wordpress.com/2015/03/21/justin-pocket-cube-colored/) describes the puzzle as a bandaged 3x3. **Open:** who wrote the PDF? Ask Boaz if he finds out, and credit them.
+The Pocket Cube solution guide on Google Drive (file `pocket_guide.pdf`, https://drive.google.com/file/d/1vqq5RdvINSGIYV-MiNM83gZ6UtkP1eA-/view), an untitled Google Doc with no author named. It gives the five steps, the Step 1 table (Cases 1-5, left and right hand) and Algorithms 1-3. Its colours (yellow top, green front, blue right, logo and signature on top) are the ones used here. Ladislav Dubravsky's blog post (https://ladislavdubravsky.wordpress.com/2015/03/21/justin-pocket-cube-colored/) describes the puzzle as a bandaged 3x3. **Open:** who wrote the solution guide? Ask Boaz if he finds out, and credit them.
 
 ## The model
 
 - 3x3x3 slots (x right, y up, z front), the core at (0,0,0). The pocket (small cubes) is the slots with all coordinates 0 or 1; the -1 layers are twice as thick. Cubies with -1 in the same coordinates are glued into one big 2x2x2 block.
 - Every turn rotates layers about an axis through the core. A turn is allowed only if no block straddles its cut. The two cuts per axis are at ±0.5 from the core.
-- Notation as in the PDF: `R` turns everything right of the cube's middle cut. The model keeps the cube's centre (`State.centre`); `x`, `y`, `z` move it. In Step 1 the middle cuts are the cuts of the flat bottom layer (`bottom_layer_frames`).
+- Notation as in the solution guide: `R` turns everything right of the cube's middle cut. The model keeps the cube's centre (`State.centre`); `x`, `y`, `z` move it. In Step 1 the middle cuts are the cuts of the flat bottom layer (`bottom_layer_frames`).
 - Visual state: the slot sets of the big blocks (they look alike), the small cubes' stickers, and the logo and signature.
 
 Findings: 41,760 positions with identical purple blocks, 1,160 shapes, 36 colourings per shape. With the logo and signature: 125,280 positions, 108 in cube shape.
@@ -30,7 +30,7 @@ Findings: 41,760 positions with identical purple blocks, 1,160 shapes, 36 colour
 
 - The mechanism is a plain 3x3 whose turns all go through the core (Dubravsky's description; it matches the photos' offsets).
 - Small cubes have stickers only on the faces that are outside when solved.
-- Solved: logo on top, diagonal to the small cubes; signature on top, next to them (left of them with the small cubes at the top front right). Matches the PDF and the shop photos.
+- Solved: logo on top, diagonal to the small cubes; signature on top, next to them (left of them with the small cubes at the top front right). Matches the solution guide and the shop photos.
 
 ## Checks (`python3 model.py`)
 
@@ -40,6 +40,10 @@ Findings: 41,760 positions with identical purple blocks, 1,160 shapes, 36 colour
 
 ## Open items
 
-- Step 1's first part (building the flat layer) is "intuitive" as in the PDF. A simple rule (always make the outline more compact, or always add a block to the layer) does not work from every shape. If Boaz gets stuck there, a better guide is needed.
-- The case pictures are drawn from the model; they may look different from the PDF's top views.
+- Step 1's first part (building the flat layer) is "intuitive" as in the solution guide. A simple rule (always make the outline more compact, or always add a block to the layer) does not work from every shape. If Boaz gets stuck there, a better guide is needed.
+- The case pictures are drawn from the model; they may look different from the solution guide's top views.
 - Nothing has been tried on the real puzzle yet.
+
+## Writing
+
+- Name the source by its name ("the Pocket Cube solution guide"), never "the PDF" (Boaz, 2026-12-17).
