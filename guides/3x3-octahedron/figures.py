@@ -263,29 +263,54 @@ def fig_colours():
     f.save("colours.svg")
 
 
-SIDE_VIEW = lambda: view(14, -84)     # seen from the right, a little from the front and above: all 4 stickers of the right tip show
 SIDE_TIPS = [(1, 0, 0), (-1, 0, 0), (0, 0, 1), (0, 0, -1)]
 CROSS = model.TOP_EDGES + TOP + SIDE_TIPS      # what is in colour while fixing the side tips
+FRONT = (0, 0, 1)
 
 
 def fig_sides():
-    """Fix each side tip: before (cross done, right tip turned), after.
-    The tip's stickers are drawn plain, like the real puzzle; a blue ring marks the tip."""
-    n, size = len(model.SIDE), 150
-    h = 2.6 * size + 70
-    f = Fig(720, int(h * n), "Fixing the right tip: three cases, before and after")
-    show = lambda home: home in CROSS
-    for k, (where, seq) in enumerate(model.SIDE):
-        y = h * k
-        before = model.run(model.inverse(seq))
-        for j, st in enumerate((before, None)):
-            o = Octa(f, 180 + 360 * j, y + 40 + 1.25 * size, size, SIDE_VIEW())
-            o.body(st, show)
-            x, yy = o.pt(TIP["R"])
-            f.add(f'<circle cx="{x:.1f}" cy="{yy:.1f}" r="{size * 0.36:.1f}" class="arrow" stroke-width="3.5"/>')
-        ya = y + 45 + 1.25 * size
-        f.add(f'<path d="M330,{ya:.0f} L382,{ya:.0f}" class="arrow" stroke-width="5" marker-end="url(#ah)"/>')
-        f.text(360, y + 26, f"case {k + 1}: " + seq.replace("'", "\u2032"), size=18, bold=True)
+    """Step 2 as one flow, the tip to fix in front: F2, D, then a fork (F, F2 or F'
+    until the tip is upside down) that joins again, then D', F2.
+    Common frames draw the front tip grey (its turn depends on the case).
+    White outline: the cross edge being parked. Blue ring: the front tip."""
+    W, size = 240, 92
+    f = Fig(3 * W, 1010, "Fixing the tip in front: F2, D, turn the tip until it is upside down, D prime, F2")
+    starts = [model.run(model.inverse(q)) for q in model.SIDE]
+
+    def pic(st, x, y, label, tip_in_colour=True):
+        o = Octa(f, x, y, size, view(16, 0))
+        edge = [p for p in st if st[p][0] == (0, 1, 1)][0]
+        keep = CROSS if tip_in_colour else [p for p in CROSS if p != FRONT]
+        o.body(st, lambda home: home in keep, [edge])
+        tx, ty = o.pt(TIP["F"])
+        f.add(f'<circle cx="{tx:.1f}" cy="{ty:.1f}" r="{size * 0.36:.1f}" class="arrow" stroke-width="2.5"/>')
+        if label:
+            f.text(x, y - size - 18, label, size=26, bold=True)
+
+    def arrow(x1, y1, x2, y2):
+        f.add(f'<path d="M{x1:.0f},{y1:.0f} L{x2:.0f},{y2:.0f}" class="arrow" stroke-width="4" marker-end="url(#ah)"/>')
+
+    # Row 1: the same for every case.
+    y = 150
+    for i, (label, seq) in enumerate((("1. tip in front", ""), ("2. F2", "F2"), ("3. D", "F2 D"))):
+        pic(model.run(seq, starts[0]) if seq else starts[0], W // 2 + W * i, y, label, False)
+        if i:
+            arrow(W * i - 26, y, W * i + 14, y)
+    # Row 2: the fork.
+    y = 470
+    f.text(3 * W // 2, y - size - 52, "4. turn the tip until it is upside down", size=26, bold=True)
+    for i, m in enumerate(model.MIDDLE):
+        pic(model.run(model.PARK, starts[i]), W // 2 + W * i, y, "")
+        f.text(W // 2 + W * i, y + size + 34, m.replace("'", "\u2032"), size=30, bold=True)
+    # Row 3: joined again.
+    y = 850
+    joined = model.run(model.MIDDLE[0], model.run(model.PARK, starts[0]))
+    for i in range(3):
+        arrow(W // 2 + W * i, 470 + size + 48, W // 2 + (i - 1) * 30, y - size - 44)
+    for i, (label, seq) in enumerate((("upside down", ""), ("5. D\u2032", "D'"), ("6. F2", "D' F2"))):
+        pic(model.run(seq, joined) if seq else joined, W // 2 + W * i, y, label)
+        if i:
+            arrow(W * i - 26, y, W * i + 14, y)
     f.save("sides.svg")
 
 
