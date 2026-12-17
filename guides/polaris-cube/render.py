@@ -285,11 +285,11 @@ def draw(state=START, out=None, front="F", top="U", yaw=None, pitch=None, roll=0
         except OSError:
             font = ImageFont.load_default()
         for place, label in marks:
-            key = (place[0], AXIS[place[1]]) if place[0] == "star" else \
+            mk = (place[0], AXIS[place[1]]) if place[0] == "star" else \
                 (place[0], corner(place[1])) + ((AXIS[place[2]],) if place[0] == "leaf" else ())
-            if key not in where:
+            if mk not in where:
                 continue                                     # not seen from here
-            seen = [(c, i) for c, i in where[key]
+            seen = [(c, i) for c, i in where[mk]
                     if ident[int(project(c)[1]), int(project(c)[0])] == i]
             if not seen:
                 continue                                     # hidden behind another piece
