@@ -56,8 +56,27 @@ class Fig:
         print("wrote img/" + name)
 
 
+CAM = {"mode": "corner"}       # "corner": a corner points at you (the page's hold); "face": the front face toward you
+
+
+def _face_basis():
+    yaw, pitch = math.radians(28), math.radians(22)
+    d = (math.sin(yaw) * math.cos(pitch), math.sin(pitch), math.cos(yaw) * math.cos(pitch))
+    e1 = (d[2], 0.0, -d[0])
+    n = math.hypot(e1[0], e1[2])
+    e1 = (e1[0] / n, 0.0, e1[2] / n)
+    e2 = (d[1] * e1[2] - d[2] * e1[1], d[2] * e1[0] - d[0] * e1[2], d[0] * e1[1] - d[1] * e1[0])
+    return e1, e2
+
+
+FACE_E1, FACE_E2 = _face_basis()
+
+
 def proj(v, ox, oy, s):
     x, y, z = v
+    if CAM["mode"] == "face":
+        return (ox + sum(a * b for a, b in zip(v, FACE_E1)) * 0.92 * s,
+                oy - sum(a * b for a, b in zip(v, FACE_E2)) * 0.92 * s)
     return ox + (x - z) * C30 * s, oy + ((x + z) * S30 - y) * s
 
 
@@ -115,7 +134,7 @@ def cube(f, st, ox, oy, s=40, view="front", hot=(), track=(), grey=(), tag=False
                        f'pointer-events="none"/>')
     items = [(p, "hot", 3.2) for p in hot] + [(p, "ln", 6.5) for p in track] + [(p, "track", 3.6) for p in track]
     outline(f, ox, oy, s, view, items)
-    if view == "front" and mark:
+    if view == "front" and mark and CAM["mode"] == "corner":
         x, y = proj(m.URF, ox, oy, s)
         f.p.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{max(3.5, s * 0.11):.1f}" class="mark" stroke-width="2"/>')
 
@@ -355,6 +374,63 @@ def fig_quiz():
         cube(f, after, 470, 120, s, hot=changed(m.SOLVED, after))
         f.text(470, 120 + 2.75 * s, "after", 20, cls="muted")
         f.save(f"quiz-{i + 1}.svg")
+
+
+FACE_HOLD_WORDS = m.FACE_HOLD_WORDS
+
+
+def boaz_hold():
+    """The solved puzzle as in Boaz's photos: orange in front, green on top (yellow right, white left)."""
+    return next(t for t in (m.whole(m.SOLVED, g) for g in m.ALL_TURNS) if t[(m.F, m.F)] == m.L_ and t[(m.U, m.U)] == m.B)
+
+
+def fig_face_hold():
+    """The six letters with a face in front, as in Boaz's photos."""
+    st = boaz_hold()
+    s = 40
+    CAM["mode"] = "face"
+    try:
+        f = Fig(480, 860, "The six turns with a face toward you, as in the photos: orange in front, green on top, "
+                          "yellow on the right. R: bottom right corner at the back. L: bottom left corner at the front. "
+                          "D: bottom right corner at the front. r: top right corner at the back. U: top left corner at "
+                          "the back. B: bottom left corner at the back, hidden. The half that turns is in colour, the "
+                          "rest grey; the turning corner has a thick outline")
+        for i, mv in enumerate(("R", "L", "D", "r", "U", "B")):
+            x, y = 120 + (i % 2) * 240, 140 + (i // 2) * 280
+            a = m.MOVES[mv]
+            still = {pl for pl in m.PLACES if m.dot(pl[0], a) <= 0}
+            f.text(x, y - 96, mv, 30, True)
+            cube(f, st, x, y, s, grey=still, hot={a})
+            path = turn_path(mv, "front")
+            if path:
+                arrow(f, mv, x, y, s)
+            w1, w2 = FACE_HOLD_WORDS[mv]
+            f.text(x, y + 104, w1 + " corner", 19, cls="muted")
+            f.text(x, y + 127, w2 + (" (hidden)" if mv == "B" else ""), 19, True)
+        f.save("face-hold.svg")
+    finally:
+        CAM["mode"] = "corner"
+
+
+def fig_two_holds():
+    """The same solved puzzle in the two holds: face in front (the photos) and corner in front (this page)."""
+    st = boaz_hold()
+    s = 50
+    f = Fig(640, 330, "The same puzzle held two ways. Left: a face toward you, orange in front, green on top, yellow "
+                      "on the right. Right: turned a little to the left so the corner between orange, green and yellow "
+                      "points at you, marked with a dot; orange is now the front left face, yellow the front right face")
+    CAM["mode"] = "face"
+    cube(f, st, 160, 150, s, hot={m.URF})
+    CAM["mode"] = "corner"
+    f.text(160, 40, "face toward you", 21, True)
+    f.text(160, 300, "the photos' hold", 18, cls="muted")
+    right_arrow(f, 320, 150)
+    f.text(320, 128, "turn left", 17, True)
+    f.text(320, 185, "a little", 17, True)
+    cube(f, st, 480, 150, s, hot={m.URF})
+    f.text(480, 40, "corner toward you", 21, True)
+    f.text(480, 300, "this page's hold", 18, cls="muted")
+    f.save("two-holds.svg")
 
 
 def fig_x():
@@ -653,6 +729,8 @@ if __name__ == "__main__":
     fig_turns()
     fig_turn_rows()
     fig_quiz()
+    fig_face_hold()
+    fig_two_holds()
     fig_x()
     fig_goal1()
     fig_step1()

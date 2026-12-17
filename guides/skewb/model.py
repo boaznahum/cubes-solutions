@@ -381,6 +381,12 @@ TURN_FACTS = {
 }
 
 
+# Where each letter's corner is when a face is toward you (Boaz's photos: orange in front, green on top)
+FACE_HOLD_WORDS = {"R": ("bottom right", "at the back"), "L": ("bottom left", "at the front"),
+                   "D": ("bottom right", "at the front"), "r": ("top right", "at the back"),
+                   "U": ("top left", "at the back"), "B": ("bottom left", "at the back")}
+
+
 # The notation self-test: (turn, a centre, where the page says it went)
 QUIZ = [("L'", "front left", "back left"), ("r", "front right", "top"), ("D'", "front right", "front left")]
 
@@ -478,6 +484,16 @@ def _():
     fw = {v: k for k, v in FACE_WORDS.items()}
     for mv, frm, to in QUIZ:
         assert run(mv)[(fw[to], fw[to])] == fw[frm], mv
+
+
+@check("with a face toward you each letter's corner is where the page says (R bottom right at the back, L bottom left "
+       "at the front, ...); the corner the page's hold points at you is the top right corner at the front")
+def _():
+    for mv, (a, b) in FACE_HOLD_WORDS.items():
+        c = MOVES[mv]
+        assert a == ("top" if c[1] > 0 else "bottom") + " " + ("right" if c[0] > 0 else "left"), mv
+        assert b == ("at the front" if c[2] > 0 else "at the back"), mv
+    assert URF == (1, 1, 1)
 
 
 @check("x turns the whole puzzle about the front left face: the front right face goes to the top; "
