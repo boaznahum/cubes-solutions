@@ -31,12 +31,12 @@ Four steps from the [GAN Skewb tutorial](https://www.gancube.com/pages/gancube-t
 ## Assumptions
 
 - A standard Skewb: a turn is a third of a turn round a corner and moves that corner, its 3 neighbours and 3 centres. Turn direction: clockwise looking at the corner (the same rotation as the Polaris Cube model, which was checked on a real puzzle).
-- Colours as on the other pages: U yellow, D white, F blue, B green, R red, L orange. Boaz's photos agree (white opposite yellow; orange next to white, green and yellow); his puzzle's full scheme was not read from the photos.
+- Colours as on the other pages: U yellow, D white, F blue, B green, R red, L orange. Boaz's photos agree (white opposite yellow; orange next to white, green and yellow); his solved-puzzle photo (2026-12-17) shows yellow top, blue front, red right, the model's own hold; the other photos show red/white/blue and blue/yellow/red corners, as in the model.
 - Centres have no orientation.
 - Whole-puzzle turns in `model.py`: `y` = turn left (front goes left), `y2` = half round, `side` = lay it on its side (top to the right).
 
 ## Open items
 
-- **Photo:** none on the page yet. `rembg` (`isnet-general-use`) could not cut Boaz's three photos out of the wooden table: parts of the puzzle came out faded or missing. Asked Boaz (2026-12-16) for a photo on a plain background with nothing else in the frame.
+- **Photo:** done (2026-12-17). Boaz sent a solved Skewb on a white table in the page's hold (blue front, yellow top, red right). Cut out with `rembg` (`isnet-general-use`), cropped to the puzzle, 800 px: `img/photo-hold.png`, in the hold section next to the drawing.
 
 - Nobody has solved a real Skewb from the page yet. The draft (2026-12-17) waits for Boaz's review.
