@@ -3,7 +3,7 @@
 Run:  python3 figures.py
 The puzzle is drawn as you hold it: the front vertical edge toward you, seen a little from
 above, so the top and the right and left faces show. Each SVG carries its own light/dark
-colours. Pieces that moved get a thick outline; the piece the reader tracks is outlined in
+colours. Pieces that moved get a white ring inside the sticker; the piece the reader tracks is outlined in
 orange; pieces that don't matter in a step are grey.
 """
 import math
@@ -16,11 +16,11 @@ OUT = os.path.join(HERE, "img")
 
 STYLE = """<style>
 .ln{stroke:#1f1f1c}.ink{fill:#1f1f1c}.muted{fill:#6b6a64}
-.hot{stroke:#1f1f1c;fill:none}.track{stroke:#f08a24;fill:none}.arrow{stroke:#6b6a64;fill:none}.head{fill:#6b6a64}
+.hot{stroke:#ffffff;fill:none}.track{stroke:#f08a24;fill:none}.arrow{stroke:#6b6a64;fill:none}.frame{stroke:#9a988f}.head{fill:#6b6a64}
 .turn{stroke:#1f62c8;fill:none}.thead{fill:#1f62c8}
 text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 @media screen and (prefers-color-scheme: dark){
-.ink{fill:#ecebe6}.muted{fill:#a6a49b}.hot{stroke:#ecebe6}.arrow{stroke:#a6a49b}.head{fill:#a6a49b}
+.ink{fill:#ecebe6}.muted{fill:#a6a49b}.arrow{stroke:#a6a49b}.head{fill:#a6a49b}
 .turn{stroke:#8fb6f0}.thead{fill:#8fb6f0}}
 </style>"""
 HEX = {"U": "#f2d21b", "D": "#f4f4f0", "L": "#2fa35f", "R": "#d8312c", "B": "#2f7fd0"}
@@ -187,8 +187,13 @@ def puzzle(f, st, ox, oy, s=120, hot=(), track=(), grey=lambda home: False, thin
         elif c in hot:
             marks.append((poly, "hot", 3))
     for poly, cls, w in marks:
-        f.p.append(f'<polygon points="{pstr(shrink(poly, 0.93), ox, oy, s)}" class="{cls}" '
-                   f'stroke-width="{w}" stroke-linejoin="round"/>')
+        if cls == "hot":        # a white ring inside the sticker: shows on every colour and on the dark body
+            pts = pstr(shrink(poly, 0.62), ox, oy, s)    # dark edge under it, so it shows on white too
+            f.p.append(f'<polygon points="{pts}" stroke="{BODY}" fill="none" stroke-width="6" stroke-linejoin="round"/>')
+            f.p.append(f'<polygon points="{pts}" class="hot" stroke-width="2.5" stroke-linejoin="round"/>')
+        else:
+            f.p.append(f'<polygon points="{pstr(shrink(poly, 0.93), ox, oy, s)}" class="{cls}" '
+                       f'stroke-width="{w}" stroke-linejoin="round"/>')
 
 
 def moved_cells(a, b):
@@ -196,28 +201,73 @@ def moved_cells(a, b):
     return {m.cell(p) for p in m.PLACES if a[p] != b[p] and not m.plain(m.cell(p))}
 
 
+def _centre_box():
+    """Bounding box (at scale 1, origin 0) of the side-centre stickers of the two front faces,
+    widened by about one sticker so the reader sees where on the face they sit."""
+    pts = [proj(v, 0, 0, 1) for p, poly in OUTLINE.items()
+           if p[0] in ("R", "L") and m.is_side_centre(m.cell(p)) for v in poly]
+    xs, ys = [a for a, _ in pts], [b for _, b in pts]
+    x0, x1, y0, y1 = min(xs), max(xs), min(ys), max(ys)
+    px, py = (x1 - x0) * 0.12, (y1 - y0) * 0.12
+    return x0 - px, x1 + px, y0 - py, y1 + py
+
+
+def closeup(f, st, cx, cy, size, key, **kw):
+    """Draw st as a close-up of the side centres, filling a size x size square at (cx, cy)."""
+    x0, x1, y0, y1 = _centre_box()
+    k = size / max(x1 - x0, y1 - y0)
+    w, h = (x1 - x0) * k, (y1 - y0) * k
+    ox, oy = cx - k * (x0 + x1) / 2, cy - k * (y0 + y1) / 2
+    f.p.append(f'<clipPath id="cl{key}"><rect x="{cx - w / 2:.1f}" y="{cy - h / 2:.1f}" width="{w:.1f}" '
+               f'height="{h:.1f}" rx="10"/></clipPath><g clip-path="url(#cl{key})">')
+    puzzle(f, st, ox, oy, s=k, **kw)
+    f.p.append(f'</g><rect x="{cx - w / 2:.1f}" y="{cy - h / 2:.1f}" width="{w:.1f}" height="{h:.1f}" rx="10" '
+               f'class="frame" fill="none" stroke-width="2" stroke-dasharray="6 5"/>')
+
+
 def before_after(name, label, before, after, grey=lambda h: False, track=(), caption=("Before", "After"),
-                 block=(), marks=None, moves=""):
+                 block=(), marks=None, moves="", big=False):
     """block: cells (places in space) to outline in orange in both pictures, e.g. a turning layer.
     Pieces that are grey in both pictures get no outline."""
     hot = {c for c in moved_cells(before, after)
            if not all(grey(before[p]) and grey(after[p]) for p in m.PLACES if m.cell(p) == c)}
-    f = Fig(560, 300, label)
     trk_b = {m.cell(p) for p in m.PLACES if m.cell(before[p]) in track} | set(block)
     trk_a = {m.cell(p) for p in m.PLACES if m.cell(after[p]) in track} | set(block)
     if marks:                                    # cells to outline in orange, picture by picture
         trk_b, trk_a = marks
-    puzzle(f, before, 140, 160, hot=hot, track=trk_b, grey=grey)
-    f.arrow(250, 310, 150)
-    if moves:                                    # the moves, written right above the arrow
-        toks = moves.replace("(", "").replace(")", "").split()
+    toks = moves.replace("(", "").replace(")", "").split()
+    lines = []
+    if toks:
         n = -(-len(" ".join(toks)) // 14)              # lines needed at 14 characters each
         per = -(-len(toks) // n)                       # split the moves evenly over them
         lines = [" ".join(toks[i:i + per]) for i in range(0, len(toks), per)]
+
+    def write(x, y, size, anchor):
         for i, ln in enumerate(lines):
-            y = 138 - 19 * (len(lines) - 1 - i)
-            f.p.append(f'<text x="280" y="{y}" font-size="16" font-weight="700" class="ink" text-anchor="middle" xml:space="preserve" '
+            f.p.append(f'<text x="{x:.0f}" y="{y + i * (size + 4):.0f}" font-size="{size}" font-weight="700" '
+                       f'class="ink" text-anchor="{anchor}" xml:space="preserve" '
                        f'font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">{ln}</text>')
+
+    if big:
+        # close-ups stacked: before on top, an arrow down with the moves beside it, after below.
+        # Made for phone width: each close-up gets the whole width.
+        f = Fig(400, 780, label)
+        f.text(200, 30, caption[0], size=22, bold=True)
+        closeup(f, before, 200, 195, 300, "b", hot=hot, track=trk_b, grey=grey)
+        f.p.append('<line x1="110" y1="358" x2="110" y2="404" class="arrow" stroke-width="4"/>')
+        f.p.append('<polygon points="110,418 101,402 119,402" class="head"/>')
+        write(135, 396 - (len(lines) - 1) * 13, 22, "start")
+        closeup(f, after, 200, 585, 300, "a", hot=hot, track=trk_a, grey=grey)
+        f.text(200, 765, caption[1], size=22, bold=True)
+        f.save(name)
+        return
+    f = Fig(560, 300, label)
+    puzzle(f, before, 140, 160, hot=hot, track=trk_b, grey=grey)
+    f.arrow(250, 310, 150)
+    for i, ln in enumerate(lines):
+        y = 138 - 19 * (len(lines) - 1 - i)
+        f.p.append(f'<text x="280" y="{y}" font-size="16" font-weight="700" class="ink" text-anchor="middle" '
+                   f'xml:space="preserve" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">{ln}</text>')
     puzzle(f, after, 420, 160, hot=hot, track=trk_a, grey=grey)
     f.text(140, 290, caption[0], bold=True)
     f.text(420, 290, caption[1], bold=True)
@@ -303,19 +353,19 @@ def main():
     row = m.notation(m.S1_ROW)
     before_after("s1-row.svg", "MU' R MU. Before: the bottom centre row of the red face is green and the top "
                  "centre row of the green face is red. After: they have swapped. Outlined: centre pieces "
-                 "that moved; the two beside the red centre swap too.", m.apply(I, row), I, grey=gx, moves=m.S1_ROW)
+                 "that moved; the two beside the red centre swap too.", m.apply(I, row), I, grey=gx, moves=m.S1_ROW, big=True)
     col = m.notation(m.S1_COL)
     before_after("s1-col.svg", "TB R TB. Before: the left centre column of the red face is green and the left "
                  "centre column of the green face is red. After: they have swapped. Outlined: centre pieces "
-                 "that moved; the two above and below the red centre swap too.", m.apply(I, col), I, grey=gx, moves=m.S1_COL)
+                 "that moved; the two above and below the red centre swap too.", m.apply(I, col), I, grey=gx, moves=m.S1_COL, big=True)
     # 1b worked example: one picture per move; orange = cross pieces still wrong
     wrong_cells = lambda st: {m.cell(p) for p in m.PLACES if m.is_cross(p) and st[p][0] != p[0]}
     st = m.apply(I, m.inverse(m.notation(" ".join(m.S1_EXAMPLE))))
     for k, mv in enumerate(m.S1_EXAMPLE, 1):
         nxt = m.apply(st, m.notation(mv))
         before_after(f"s1-ex{k}.svg", f"Worked example, move {k}: {mv}. Orange: cross pieces of the wrong colour. "
-                     "Thick outline: cross pieces that moved.", st, nxt, grey=gx,
-                     marks=(wrong_cells(st), wrong_cells(nxt)), moves=mv)
+                     "White ring: cross pieces that moved.", st, nxt, grey=gx,
+                     marks=(wrong_cells(st), wrong_cells(nxt)), moves=mv, big=True)
         st = nxt
 
     for k, seq in (("1", m.S1_C1), ("2", m.S1_C2)):
@@ -323,7 +373,7 @@ def main():
         moved = {m.cell(h) for p, h in m.apply(I, mv).items() if m.cell(p) != m.cell(h) and m.is_side_centre(m.cell(h))}
         before_after(f"s1-case{k}.svg", f"Step 1, case {k}. Three centre corners, outlined in orange, go one "
                      "place round; no other centre piece moves.", m.apply(I, m.inverse(mv)), I, grey=g1,
-                     track=moved, moves=seq)
+                     track=moved, moves=seq, big=True)
 
     # step 6: bottom edges
     g6 = lambda h: top(h) or bottom_corner(h)

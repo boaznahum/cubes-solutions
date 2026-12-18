@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 300" role="img" aria-label="Step 7. Before: the bottom front corner is missing; its corner, outlined in orange, sits at the top right-back. After the sequence it is in place."><style>
 .ln{stroke:#1f1f1c}.ink{fill:#1f1f1c}.muted{fill:#6b6a64}
-.hot{stroke:#1f1f1c;fill:none}.track{stroke:#f08a24;fill:none}.arrow{stroke:#6b6a64;fill:none}.head{fill:#6b6a64}
+.hot{stroke:#ffffff;fill:none}.track{stroke:#f08a24;fill:none}.arrow{stroke:#6b6a64;fill:none}.frame{stroke:#9a988f}.head{fill:#6b6a64}
 .turn{stroke:#1f62c8;fill:none}.thead{fill:#1f62c8}
 text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 @media screen and (prefers-color-scheme: dark){
-.ink{fill:#ecebe6}.muted{fill:#a6a49b}.hot{stroke:#ecebe6}.arrow{stroke:#a6a49b}.head{fill:#a6a49b}
+.ink{fill:#ecebe6}.muted{fill:#a6a49b}.arrow{stroke:#a6a49b}.head{fill:#a6a49b}
 .turn{stroke:#8fb6f0}.thead{fill:#8fb6f0}}
 </style><polygon points="140.0,151.0 209.3,80.4 70.7,80.4" fill="#26262a" stroke="#26262a" stroke-width="2" stroke-linejoin="round"/>
 <polygon points="70.7,192.5 140.0,263.1 140.0,151.0 70.7,80.4" fill="#26262a" stroke="#26262a" stroke-width="2" stroke-linejoin="round"/>
@@ -78,9 +78,11 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 <polygon points="129.3,183.3 139.2,193.4 139.2,174.1 129.3,164.0" fill="#2fa35f"/>
 <polygon points="129.3,160.9 139.2,171.0 139.2,151.7 129.3,141.6" fill="#c9c7c0"/>
 <polygon points="197.3,91.8 208.1,80.8 186.6,80.8 175.9,91.8" class="track" stroke-width="4" stroke-linejoin="round"/>
-<polygon points="140.4,261.9 151.1,250.9 151.1,230.1 140.4,241.0" class="hot" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="142.2,256.6 149.4,249.3 149.4,235.4 142.2,242.7" stroke="#26262a" fill="none" stroke-width="6" stroke-linejoin="round"/>
+<polygon points="142.2,256.6 149.4,249.3 149.4,235.4 142.2,242.7" class="hot" stroke-width="2.5" stroke-linejoin="round"/>
 <polygon points="198.1,113.4 208.9,102.5 208.9,81.6 198.1,92.6" class="track" stroke-width="4" stroke-linejoin="round"/>
-<polygon points="128.9,250.9 139.6,261.9 139.6,241.0 128.9,230.1" class="hot" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="130.6,249.3 137.8,256.6 137.8,242.7 130.6,235.4" stroke="#26262a" fill="none" stroke-width="6" stroke-linejoin="round"/>
+<polygon points="130.6,249.3 137.8,256.6 137.8,242.7 130.6,235.4" class="hot" stroke-width="2.5" stroke-linejoin="round"/>
 <line x1="250" y1="150" x2="300" y2="150" class="arrow" stroke-width="3"/>
 <polygon points="310,150 298,143 298,157" class="head"/>
 <text x="280" y="119" font-size="16" font-weight="700" class="ink" text-anchor="middle" xml:space="preserve" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">R U R U' R U'</text>
@@ -156,9 +158,11 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 <polygon points="409.3,205.7 419.2,215.8 419.2,196.6 409.3,186.4" fill="#2fa35f"/>
 <polygon points="409.3,183.3 419.2,193.4 419.2,174.1 409.3,164.0" fill="#2fa35f"/>
 <polygon points="409.3,160.9 419.2,171.0 419.2,151.7 409.3,141.6" fill="#c9c7c0"/>
-<polygon points="477.3,91.8 488.1,80.8 466.6,80.8 455.9,91.8" class="hot" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="475.5,90.0 482.7,82.7 468.4,82.7 461.2,90.0" stroke="#26262a" fill="none" stroke-width="6" stroke-linejoin="round"/>
+<polygon points="475.5,90.0 482.7,82.7 468.4,82.7 461.2,90.0" class="hot" stroke-width="2.5" stroke-linejoin="round"/>
 <polygon points="420.4,261.9 431.1,250.9 431.1,230.1 420.4,241.0" class="track" stroke-width="4" stroke-linejoin="round"/>
-<polygon points="478.1,113.4 488.9,102.5 488.9,81.6 478.1,92.6" class="hot" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="479.9,108.1 487.1,100.8 487.1,86.9 479.9,94.2" stroke="#26262a" fill="none" stroke-width="6" stroke-linejoin="round"/>
+<polygon points="479.9,108.1 487.1,100.8 487.1,86.9 479.9,94.2" class="hot" stroke-width="2.5" stroke-linejoin="round"/>
 <polygon points="408.9,250.9 419.6,261.9 419.6,241.0 408.9,230.1" class="track" stroke-width="4" stroke-linejoin="round"/>
 <text x="140" y="290" font-size="15" font-weight="600" class="ink" text-anchor="middle">Before</text>
 <text x="420" y="290" font-size="15" font-weight="600" class="ink" text-anchor="middle">After</text></svg>
