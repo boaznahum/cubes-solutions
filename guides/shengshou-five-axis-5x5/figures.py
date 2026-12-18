@@ -145,9 +145,25 @@ def pstr(vs, ox, oy, s):
     return " ".join(f"{a:.1f},{b:.1f}" for a, b in (proj(v, ox, oy, s) for v in vs))
 
 
-def puzzle(f, st, ox, oy, s=120, hot=(), track=(), grey=lambda home: False, thin=False):
+def _turned(face, turn):
+    """The face that shows in face's place when the puzzle is drawn turned `turn` thirds
+    (turn=1: the back face shows on the right, the right face on the left)."""
+    if face not in m.SIDES:
+        return face
+    a = (m.FACE_ANG[face] - 120 * turn) % 360
+    return {330: "R", 210: "L", 90: "B"}[a]
+
+
+def _rot_pts(poly, turn):
+    ang = math.radians(-120 * turn)
+    c, s_ = math.cos(ang), math.sin(ang)
+    return [(x * c - y * s_, x * s_ + y * c, z) for x, y, z in poly]
+
+
+def puzzle(f, st, ox, oy, s=120, hot=(), track=(), grey=lambda home: False, thin=False, turn=0):
     """Draw state st (place -> home place). hot / track: cells to outline.
-    grey(home place) -> True draws that sticker grey."""
+    grey(home place) -> True draws that sticker grey. turn: draw the puzzle turned that many
+    thirds round (top on top), to show the back face."""
     # body: the three visible faces as dark shapes
     zt, zb = m.ZH / 2, -m.ZH / 2
     v0, v1, v2 = [(x, y) for x, y in TRI]
@@ -159,8 +175,9 @@ def puzzle(f, st, ox, oy, s=120, hot=(), track=(), grey=lambda home: False, thin
                    f'stroke-width="2" stroke-linejoin="round"/>')
     marks = []
     for place, poly in OUTLINE.items():
-        if place[0] not in VISIBLE:
+        if _turned(place[0], turn) not in VISIBLE:
             continue
+        poly = _rot_pts(poly, turn)
         home = st[place]
         col = GREY if grey(home) else HEX[home[0]]
         f.p.append(f'<polygon points="{pstr(shrink(poly), ox, oy, s)}" fill="{col}"/>')
@@ -203,9 +220,9 @@ def layer_cells(face, bands):
     return {m.cell(p) for p in m.PLACES if m.cell(p)[i] in bands}
 
 
-def single(name, label, st, grey=lambda h: False, hot=(), track=()):
+def single(name, label, st, grey=lambda h: False, hot=(), track=(), turn=0):
     f = Fig(280, 300, label)
-    puzzle(f, st, 140, 160, hot=hot, track=track, grey=grey)
+    puzzle(f, st, 140, 160, hot=hot, track=track, grey=grey, turn=turn)
     f.save(name)
 
 
@@ -252,16 +269,21 @@ def main():
     g1 = lambda h: not m.is_side_centre(m.cell(h))
     single("goal1.svg", "Goal of step 1: the 3 by 3 block of centre pieces in the middle of each side face "
            "is one colour. Everything else is grey: it doesn't matter yet.", I, grey=g1)
+    gx = lambda h: not m.is_cross(h)
+    blue_cross = lambda h: not (m.is_cross(h) and h[0] == "B")
+    single("goal1a.svg", "Goal of 1a: the cross of one side face (here blue, drawn turned so the blue face "
+           "is on the right) is one colour. Everything else is grey.", I, grey=blue_cross, turn=1)
+    single("goal1b.svg", "Goal of 1b: the crosses of the green and red faces are one colour too (the blue "
+           "one at the back is done). The centre corners and everything else are grey.", I, grey=gx)
     row = m.leaflet(m.S1_ROW)
     before_after("s1-row.svg", "TU' R TU. Before: the bottom centre row of the red face is green and the top "
                  "centre row of the green face is red. After: they have swapped. Outlined: centre pieces "
-                 "that moved; the two beside the red centre swap too.", m.apply(I, row), I, grey=g1)
+                 "that moved; the two beside the red centre swap too.", m.apply(I, row), I, grey=gx)
     col = m.leaflet(m.S1_COL)
     before_after("s1-col.svg", "TB R TB. Before: the left centre column of the red face is green and the left "
                  "centre column of the green face is red. After: they have swapped. Outlined: centre pieces "
-                 "that moved; the two above and below the red centre swap too.", m.apply(I, col), I, grey=g1)
+                 "that moved; the two above and below the red centre swap too.", m.apply(I, col), I, grey=gx)
     # 1b worked example: one picture per move; orange = cross pieces still wrong
-    gx = lambda h: not m.is_cross(h)
     wrong_cells = lambda st: {m.cell(p) for p in m.PLACES if m.is_cross(p) and st[p][0] != p[0]}
     st = m.apply(I, m.inverse(m.leaflet(" ".join(m.S1_EXAMPLE))))
     for k, mv in enumerate(m.S1_EXAMPLE, 1):

@@ -100,16 +100,19 @@
 
   <h3 id="step1-first">1a. The first cross</h3>
   <p><strong>Goal: one side face has its cross (the middle piece and the 4 pieces around it) in one colour.</strong> Use any moves, as on a big cube. Then turn the whole puzzle a third of a turn, top still on top, so that face is at the <strong>back</strong>. The next tools never touch the back face's centre.</p>
+  <figure style="max-width:300px"><img src="img/goal1a.svg" alt="The goal of 1a: one side face, here blue, has its middle piece and the four pieces around it in blue. Everything else is grey."><figcaption>The goal of 1a, here on the blue face (drawn on the right). Grey: doesn't matter yet, the centre corners too.</figcaption></figure>
 
   <h3 id="step1-crosses">1b. The crosses on the left and right faces</h3>
-  <p><strong>Goal: the left and right faces have their crosses too.</strong> Every wrong cross piece on the right face belongs on the left face, and the other way round, so they can be swapped. Three tools, none of which touches the back face's centre:</p>
+  <p><strong>Goal: the left and right faces have their crosses too.</strong> The blue cross stays at the back.</p>
+  <figure style="max-width:300px"><img src="img/goal1b.svg" alt="The goal of 1b: the green and red faces each have their middle piece and the four pieces around it in one colour. The centre corners and everything else are grey."><figcaption>The goal of 1b. The blue cross at the back (not seen) stays done. Grey: doesn't matter yet.</figcaption></figure>
+  <p>Every wrong cross piece on the right face belongs on the left face, and the other way round, so they can be swapped. Three tools, none of which touches the back face's centre:</p>
   <ul>
     <li><code>R</code> turns the right face's centre block half round: the piece above the middle goes below it, left goes to right. No other face's centre piece moves. <code>L</code> does the same for the left face.</li>
     <li><code>TU' R TU</code> swaps the right face's <strong>bottom</strong> centre row with the left face's <strong>top</strong> centre row. Use it for pieces above or below a middle piece.</li>
     <li><code>TB R TB</code> swaps the right face's <strong>left</strong> centre column with the left face's <strong>left</strong> centre column. Use it for pieces left or right of a middle piece.</li>
   </ul>
   <div class="grid2">
-  <figure><img src="img/s1-row.svg" alt="Before: the bottom centre row of the red face is green, the top centre row of the green face is red. After TU' R TU both faces are one colour."><figcaption><code>TU' R TU</code>: the rows swap. Outlined: centre pieces that moved. The two pieces beside the right face's middle piece swap too.</figcaption></figure>
+  <figure><img src="img/s1-row.svg" alt="Before: the bottom centre row of the red face is green, the top centre row of the green face is red. After TU' R TU both faces are one colour."><figcaption><code>TU' R TU</code>: the rows swap. Grey: the centre corners, which don't matter yet. Outlined: cross pieces that moved. The two pieces beside the right face's middle piece swap too.</figcaption></figure>
   <figure><img src="img/s1-col.svg" alt="Before: the left centre column of the red face is green, the left centre column of the green face is red. After TB R TB both faces are one colour."><figcaption><code>TB R TB</code>: the columns swap. The pieces above and below the right face's middle piece swap too.</figcaption></figure>
   </div>
   <p>So: find a wrong piece above or below the right face's middle piece and one above or below the left face's. Use <code>R</code> to put the right one <strong>below</strong>, <code>L</code> to put the left one <strong>above</strong>, then <code>TU' R TU</code>. For pieces left or right of the middle: <code>R</code> and <code>L</code> until both are on the <strong>left</strong> of their middle piece, then <code>TB R TB</code>. Each swap also moves centre corners; they come next.</p>
