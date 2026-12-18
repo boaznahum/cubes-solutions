@@ -26,3 +26,7 @@ A triangular prism. Top and bottom turn 120°, three side axes (through the midd
 ## Leaflet sequences not yet on the page
 
 Step 1: `y`, `TU' R TU`, `TB R TB`, `TD MR TD' R TD MR TD'`, `TD' ML TD L TD' ML TD`. Step 2: `TU (R TD' R TD R) TU' (R TD' R TD R)`, `TU' (R TD' R TD R) TU (R TD' R TD R)`. Step 3: `TR U TR U' TR U' TR U TR U' TR`, `MR L MR TL MR ML`, `ML MR ML MR`. Step 4: `TR U R U' TR`, `TL U' L U TL`, `(MR L MR TL MR ML) U (MR L MR TL MR ML) U' (MR L MR TL MR ML)`. Step 5 flip: `(R L R L)(B L B L)`: in the model it flips the right-back and left-back side edges in place and swaps the top and bottom corners at those edges.
+
+## Later (Boaz, 2026-12-18)
+
+For each step, or at least the major ones, either add Boaz's own photos of the puzzle in that state (background removed, as in `CLAUDE.md`), or make the drawings more realistic. Ideas for the drawings: the pillowed (bulging) faces, rounded stickers with gaps, light shading per face, column widths measured from his photos.
