@@ -82,6 +82,8 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 <polygon points="117.3,216.8 128.0,227.7 128.0,206.9 117.3,195.9" class="track" stroke-width="4" stroke-linejoin="round"/>
 <line x1="250" y1="150" x2="300" y2="150" class="arrow" stroke-width="3"/>
 <polygon points="310,150 298,143 298,157" class="head"/>
+<text x="280" y="119" font-size="16" font-weight="700" class="ink" text-anchor="middle" xml:space="preserve" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">L TD' ML TD</text>
+<text x="280" y="138" font-size="16" font-weight="700" class="ink" text-anchor="middle" xml:space="preserve" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">L TD' ML TD</text>
 <polygon points="420.0,151.0 489.3,80.4 350.7,80.4" fill="#26262a" stroke="#26262a" stroke-width="2" stroke-linejoin="round"/>
 <polygon points="350.7,192.5 420.0,263.1 420.0,151.0 350.7,80.4" fill="#26262a" stroke="#26262a" stroke-width="2" stroke-linejoin="round"/>
 <polygon points="420.0,263.1 489.3,192.5 489.3,80.4 420.0,151.0" fill="#26262a" stroke="#26262a" stroke-width="2" stroke-linejoin="round"/>

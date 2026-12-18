@@ -22,6 +22,7 @@ Read `README.md` first (purpose, layout, how to add a puzzle). Then read the REA
   When you add, rename or remove a section, update the contents list and the back links. Print styles and page numbers ("Page N of M") come from `style.css`; keep them working.
 - Figures' dark-mode colours go in `@media screen and (prefers-color-scheme: dark)` in `figures.py`, never plain `prefers-color-scheme`, so printed figures stay dark-on-white.
 - Show what a sequence does with a picture (before and after, drawn from the model), not a table or a list of arrows in words. Humans read pictures; a table of "RD → L, L → LD" is no use to them.
+- In every before → after picture, write the moves in the picture, next to the arrow, so the reader sees the sequence and what it does together (Boaz, 2026-12-18). The text can repeat them, but never only the text.
 - Pictures of a sequence start from the problem it fixes and end with the pieces in order (before = the bad state, after = the good one), never the other way round.
 - In every picture, make the affected pieces stand out so the reader doesn't have to compare frames: a thick outline on the pieces that moved (not on pieces that only rode along with a whole-layer turn), and one other colour (orange) for a piece or pair the reader is tracking.
 - Every step of a method opens by saying its target: what the puzzle looks like when the step is done (for example "Goal: all blue pieces in the front layer"). Put it first in the step, before any moves.

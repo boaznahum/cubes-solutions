@@ -197,7 +197,7 @@ def moved_cells(a, b):
 
 
 def before_after(name, label, before, after, grey=lambda h: False, track=(), caption=("Before", "After"),
-                 block=(), marks=None):
+                 block=(), marks=None, moves=""):
     """block: cells (places in space) to outline in orange in both pictures, e.g. a turning layer.
     Pieces that are grey in both pictures get no outline."""
     hot = {c for c in moved_cells(before, after)
@@ -209,6 +209,15 @@ def before_after(name, label, before, after, grey=lambda h: False, track=(), cap
         trk_b, trk_a = marks
     puzzle(f, before, 140, 160, hot=hot, track=trk_b, grey=grey)
     f.arrow(250, 310, 150)
+    if moves:                                    # the moves, written right above the arrow
+        toks = moves.replace("(", "").replace(")", "").split()
+        n = -(-len(" ".join(toks)) // 14)              # lines needed at 14 characters each
+        per = -(-len(toks) // n)                       # split the moves evenly over them
+        lines = [" ".join(toks[i:i + per]) for i in range(0, len(toks), per)]
+        for i, ln in enumerate(lines):
+            y = 138 - 19 * (len(lines) - 1 - i)
+            f.p.append(f'<text x="280" y="{y}" font-size="16" font-weight="700" class="ink" text-anchor="middle" xml:space="preserve" '
+                       f'font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">{ln}</text>')
     puzzle(f, after, 420, 160, hot=hot, track=trk_a, grey=grey)
     f.text(140, 290, caption[0], bold=True)
     f.text(420, 290, caption[1], bold=True)
@@ -249,21 +258,21 @@ def main():
     # notation
     before_after("move-u.svg", "U: the top layer turns a third of a turn clockwise, seen from above. "
                  "The top row of the red face moves to the green face.", I, m.apply(I, "U"),
-                 caption=("Solved", "After U"))
+                 caption=("Solved", "After U"), moves="U")
     before_after("move-r.svg", "R: the outer layer of the red face turns half round. Its top row "
                  "goes to the bottom, and the column of the green face next to the front edge "
-                 "turns blue.", I, m.apply(I, "R"), caption=("Solved", "After R"))
+                 "turns blue.", I, m.apply(I, "R"), caption=("Solved", "After R"), moves="R")
 
     before_after("move-tu.svg", "TU: only the second layer from the top turns, a third of a turn, the same "
                  "way as U. Outlined in orange: that layer.", I, m.apply(I, "u"),
-                 caption=("Solved", "After TU"), block={c for c in m.ALL_CELLS if c[3] == 3})
+                 caption=("Solved", "After TU"), block={c for c in m.ALL_CELLS if c[3] == 3}, moves="TU")
     # the leaflet's inner moves (as read from the model): TR = outer + middle layer, MR = middle only
     before_after("move-tr.svg", "TR: the right face's outer and middle layers turn together, half round. "
                  "Outlined in orange: that thick block.", I, m.apply(I, "R r"),
-                 caption=("Solved", "After TR"), block=layer_cells("R", (0, 1)))
+                 caption=("Solved", "After TR"), block=layer_cells("R", (0, 1)), moves="TR")
     before_after("move-mr.svg", "MR: only the middle layer of the right face turns, half round. "
                  "Outlined in orange: that thin layer.", I, m.apply(I, "r"),
-                 caption=("Solved", "After MR"), block=layer_cells("R", (1,)))
+                 caption=("Solved", "After MR"), block=layer_cells("R", (1,)), moves="MR")
 
     # step 1: side centres
     g1 = lambda h: not m.is_side_centre(m.cell(h))
@@ -278,11 +287,11 @@ def main():
     row = m.leaflet(m.S1_ROW)
     before_after("s1-row.svg", "TU' R TU. Before: the bottom centre row of the red face is green and the top "
                  "centre row of the green face is red. After: they have swapped. Outlined: centre pieces "
-                 "that moved; the two beside the red centre swap too.", m.apply(I, row), I, grey=gx)
+                 "that moved; the two beside the red centre swap too.", m.apply(I, row), I, grey=gx, moves=m.S1_ROW)
     col = m.leaflet(m.S1_COL)
     before_after("s1-col.svg", "TB R TB. Before: the left centre column of the red face is green and the left "
                  "centre column of the green face is red. After: they have swapped. Outlined: centre pieces "
-                 "that moved; the two above and below the red centre swap too.", m.apply(I, col), I, grey=gx)
+                 "that moved; the two above and below the red centre swap too.", m.apply(I, col), I, grey=gx, moves=m.S1_COL)
     # 1b worked example: one picture per move; orange = cross pieces still wrong
     wrong_cells = lambda st: {m.cell(p) for p in m.PLACES if m.is_cross(p) and st[p][0] != p[0]}
     st = m.apply(I, m.inverse(m.leaflet(" ".join(m.S1_EXAMPLE))))
@@ -290,7 +299,7 @@ def main():
         nxt = m.apply(st, m.leaflet(mv))
         before_after(f"s1-ex{k}.svg", f"Worked example, move {k}: {mv}. Orange: cross pieces of the wrong colour. "
                      "Thick outline: cross pieces that moved.", st, nxt, grey=gx,
-                     caption=("Before " + mv, "After " + mv), marks=(wrong_cells(st), wrong_cells(nxt)))
+                     marks=(wrong_cells(st), wrong_cells(nxt)), moves=mv)
         st = nxt
 
     for k, seq in (("1", m.S1_C1), ("2", m.S1_C2)):
@@ -298,7 +307,7 @@ def main():
         moved = {m.cell(h) for p, h in m.apply(I, mv).items() if m.cell(p) != m.cell(h) and m.is_side_centre(m.cell(h))}
         before_after(f"s1-case{k}.svg", f"Step 1, case {k}. Three centre corners, outlined in orange, go one "
                      "place round; no other centre piece moves.", m.apply(I, m.inverse(mv)), I, grey=g1,
-                     track=moved)
+                     track=moved, moves=seq)
 
     # step 6: bottom edges
     g6 = lambda h: top(h) or bottom_corner(h)
@@ -308,7 +317,7 @@ def main():
     pre6 = m.apply(I, m.inverse(m.STEP6))
     before_after("step6.svg", "Step 6. Before: the bottom edge of the red face is missing; its edge, "
                  "outlined in orange, sits in the top layer above the green face. After R U' R it is "
-                 "in place.", pre6, I, grey=g6, track=m.edge_group(0, "R"))
+                 "in place.", pre6, I, grey=g6, track=m.edge_group(0, "R"), moves=m.STEP6)
 
     # step 7: bottom corners
     g7 = top
@@ -317,15 +326,15 @@ def main():
     pre7 = m.apply(I, m.inverse(m.STEP7))
     before_after("step7.svg", "Step 7. Before: the bottom front corner is missing; its corner, "
                  "outlined in orange, sits at the top right-back. After the sequence it is in place.",
-                 pre7, I, grey=g7, track=[m.corner("B-F")])
+                 pre7, I, grey=g7, track=[m.corner("B-F")], moves=m.STEP7)
 
     # step 8: top corners
     pre8a = m.apply(I, m.inverse(m.STEP8_CW))
     before_after("step8-case1.svg", "Step 8, case 1. Before: the three top corners each need to go one "
-                 "place clockwise, seen from above. After the sequence they are in place.", pre8a, I)
+                 "place clockwise, seen from above. After the sequence they are in place.", pre8a, I, moves=m.STEP8_CW)
     pre8b = m.apply(I, m.inverse(m.STEP8_ACW))
     before_after("step8-case2.svg", "Step 8, case 2. Before: the three top corners each need to go one "
-                 "place anticlockwise, seen from above. After the sequence they are in place.", pre8b, I)
+                 "place anticlockwise, seen from above. After the sequence they are in place.", pre8b, I, moves=m.STEP8_ACW)
     icon()
 
 
