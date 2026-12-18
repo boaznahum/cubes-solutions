@@ -1117,6 +1117,21 @@ def _():
             assert flipped(apply(st, notation(up))) == apply(flipped(st), notation(over)), over
 
 
+@check("step 4a shortcut: 4b's sequences done with yellow on top cycle (or swap) top end pieces only, "
+       "keep the bottom edges and steps 1 to 3")
+def _():
+    want = {S4F_A: {"tL-B": "tR-L", "tR-L": "tB-R", "tB-R": "tL-B"},
+            S4F_B: {"tL-R": "tB-L", "tB-L": "tR-B", "tR-B": "tL-R"},
+            S4F_PARITY: {"tL-B": "tB-R", "tB-R": "tL-B", "tL-R": "tB-L", "tB-L": "tL-R"}}
+    for seq, mv in want.items():
+        st = apply(IDENT, notation(seq))
+        got = {flat_slot(cell(h)): flat_slot(cell(p)) for p, h in st.items()
+               if is_flat_edge(cell(h)) and cell(p) != cell(h)}
+        assert got == mv, (seq, got)
+        col = apply(SOLVED, notation(seq))
+        assert keeps_steps_1_2(col) and all(col[p][0] == p[0] for p in PLACES if plain(cell(p))), seq
+
+
 # ---- step 5: the side edges in place -----------------------------------------------
 S5_FLIP = "R L R L B L B L"                       # leaflet step 5: (R L R L)(B L B L)
 

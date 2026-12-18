@@ -37,7 +37,6 @@
     <li><a href="#step2">Step 2: pair the side edges</a>
       <ol>
         <li><a href="#step2-wings">Which wing goes where</a></li>
-        <li><a href="#step2-tools">The four tools</a></li>
         <li><a href="#step2-recipe">The recipe</a></li>
       </ol></li>
     <li><a href="#step3">Step 3: the top and bottom centres</a>
@@ -131,7 +130,11 @@
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h2 id="step1">Step 1: the side centres</h2>
-  <p><strong>Goal: in the middle of each side face, the 3 by 3 block of centre pieces is one colour.</strong> Starts from a scramble. Only the side centres matter in this step; every other piece is grey in the pictures and can be anywhere.</p>
+  <p><strong>Goal: in the middle of each side face, the 3 by 3 block of centre pieces is one colour.</strong> Starts from a scramble.</p>
+  <ul>
+    <li><strong>Matters:</strong> the 3 by 3 centre block of each side face.</li>
+    <li><strong>Doesn't matter:</strong> everything else: edges, corners, top and bottom.</li>
+  </ul>
   <figure><img src="img/goal1.svg" alt="The goal of step 1, from the front and from the right: on the green, red and blue faces, the 3 by 3 block in the middle is one colour. Everything else is grey."><figcaption>The goal, from the front and turned so the back (blue) face shows. Grey: doesn't matter yet.</figcaption></figure>
   <p>The names. A face's colour is the colour of its <strong>middle piece</strong>. Around it are 4 <strong>cross pieces</strong> (above, below, left, right) and 4 <strong>centre corners</strong>. Two facts from the model help:</p>
   <ul>
@@ -143,14 +146,22 @@
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h3 id="step1-first">1a. The first cross</h3>
-  <p><strong>Goal: the first cross (the middle piece and the 4 pieces around it) is one colour, on the back face.</strong> Build it on any side face with any moves, as on a big cube. Then turn the whole puzzle, top still on top, so that face is at the <strong>back</strong>. Here it is the blue face. The tools of 1b never touch the back face's centre.</p>
+  <p><strong>Goal: the first cross (the middle piece and the 4 pieces around it) is one colour, on the back face.</strong> Build it on any side face with any moves, as on a big cube. Then turn the whole puzzle, top still on top, so that face is at the <strong>back</strong>. Here it is the blue face.</p>
+  <ul>
+    <li><strong>Matters:</strong> one cross, at the back.</li>
+    <li><strong>Doesn't matter:</strong> the other faces, and the centre corners.</li>
+  </ul>
   <figure><img src="img/goal1a.svg" alt="The goal of 1a. From the front everything is grey. Turned so the back face shows: the blue cross."><figcaption>The goal of 1a: the blue cross at the back. From the front nothing is done yet. Grey: doesn't matter yet, the centre corners too.</figcaption></figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h3 id="step1-crosses">1b. The second and third crosses</h3>
-  <p><strong>Goal: the left (green) and right (red) faces have their crosses too.</strong> Starts from 1a: the blue cross at the back, which stays done.</p>
+  <p><strong>Goal: the left (green) and right (red) faces have their crosses too.</strong> Starts from 1a.</p>
+  <ul>
+    <li><strong>Matters:</strong> all three crosses; the blue one stays at the back.</li>
+    <li><strong>Doesn't matter:</strong> the centre corners.</li>
+  </ul>
   <figure><img src="img/goal1b.svg" alt="The goal of 1b. From the front: the green and red crosses. Turned so the back face shows: the red and blue crosses. The centre corners and everything else are grey."><figcaption>The goal of 1b: all three crosses, the blue one still at the back. Grey: doesn't matter yet.</figcaption></figure>
-  <p>Every wrong cross piece on the right face belongs on the left face, and the other way round, so they can be swapped. Three tools, none of which touches the back face's centre:</p>
+  <p>Every wrong cross piece on the right face belongs on the left face, and the other way round, so they can be swapped. Three moves, none of which touches the back face's centre:</p>
   <ul>
     <li><code>R</code> turns the right face's centre block half round: the piece above the middle goes below it, left goes to right. No other face's centre piece moves. <code>L</code> does the same for the left face.</li>
     <li><code>MU' R MU</code> swaps the right face's <strong>bottom</strong> centre row with the left face's <strong>top</strong> centre row. Use it for pieces above or below a middle piece.</li>
@@ -177,7 +188,11 @@
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h3 id="step1-corners">1c. The centre corners</h3>
-  <p><strong>Goal: the whole 3 by 3 block of each side face one colour.</strong> Starts from 1b: the three crosses done.</p>
+  <p><strong>Goal: the whole 3 by 3 block of each side face one colour.</strong> Starts from 1b.</p>
+  <ul>
+    <li><strong>Matters:</strong> the centre corners; the crosses stay done.</li>
+    <li><strong>Doesn't matter:</strong> everything outside the side centres.</li>
+  </ul>
   <figure><img src="img/goal1.svg" alt="The goal of 1c, from the front and turned so the back face shows: on the green, red and blue faces the 3 by 3 block in the middle is one colour. Everything else is grey."><figcaption>The goal of 1c (the same as the goal of step 1). Grey: doesn't matter yet.</figcaption></figure>
   <p>Each case moves three centre corners one place round and no other centre piece, so the crosses stay. All the work happens at the <strong>front edge</strong>, the edge pointing at you.</p>
   <figure style="max-width:340px"><img src="img/s1-look.svg" alt="The side centres from the front. Outlined in orange: the top and bottom centre corners of the green face's column next to the front edge, and the same two on the red face."><figcaption>Where to look: the four centre corners next to the front edge (orange).</figcaption></figure>
@@ -186,7 +201,7 @@
     <li><strong>Left face:</strong> find a centre corner of the wrong colour. If it is not in the column next to the front edge, do <code>L</code>: it turns the block half round and brings it there.</li>
     <li>It is now at the <strong>top</strong> of that column (case 1) or at the <strong>bottom</strong> (case 2).</li>
     <li><strong>Right face:</strong> the case needs a wrong corner in its column next to the front edge, at the <strong>other height</strong>: bottom for case 1, top for case 2. If that spot holds a right one, do <code>R</code>. That brings the right kind of corner there.</li>
-    <li>Do the case. Repeat until both faces are done.</li>
+    <li>Case 1: <code>R MD MR MD' R MD MR MD'</code>. Case 2: <code>L MD' ML MD L MD' ML MD</code>. Repeat until both faces are done.</li>
   </ol>
   <p><strong>Why only two cases.</strong> A centre corner never leaves its diagonal (top-right/bottom-left or top-left/bottom-right). <code>L</code> and <code>R</code> keep it on its diagonal too, and each face's column next to the front edge has one spot of each diagonal. So a wrong corner can always be brought to that column, and its diagonal decides the height: top or bottom, case 1 or case 2. On the right face the same diagonal sits at the other height. Following these steps always finishes both faces (checked on the model from 300 random mixes).</p>
   <p><strong>The back face's corners:</strong> if the right face has no wrong corner of the kind you need, the piece is on the back face. Turn the whole puzzle a third of a turn, top still on top, so the back face becomes the left or right face, and start again. Neither case touches the face at the back.</p>
@@ -200,7 +215,11 @@
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h2 id="step2">Step 2: pair the side edges</h2>
-  <p><strong>Goal: on each of the three side (upright) edges, the three pieces between the corners show the same two colours, the same way round.</strong> Starts from step 1: the side centres done. The edges don't have to be in their own places yet, or the right way up; that comes in step 5.</p>
+  <p><strong>Goal: on each of the three side (upright) edges, the three pieces show the same two colours, the same way round.</strong> Starts from step 1.</p>
+  <ul>
+    <li><strong>Matters:</strong> the three pieces of each side edge match.</li>
+    <li><strong>Doesn't matter:</strong> where the edges are, or which way up (step 5). Leave the middles where they are. The top and bottom.</li>
+  </ul>
   <figure><img src="img/goal2.svg" alt="The goal of step 2, from the front and turned so the back face shows: each upright edge's three middle pieces match, the side centres are done, top and bottom are grey. Here the blue/red edge is at the front, upside down."><figcaption>The goal: each edge's three pieces match. Here the blue and red edge is at the front, upside down. That is fine for now. Grey: doesn't matter yet.</figcaption></figure>
   <p class="note"><strong>No set-up: don't place the middle pieces first.</strong> The middle piece at the front decides which edge you build there; where that edge belongs doesn't matter yet. Placing the middles first wouldn't last anyway: pairing uses <code>R</code>, <code>L</code> and <code>B</code>, which swap whole side edges. Once all three are paired, <a href="#step5">step 5</a> puts them in their places with at most two moves. The leaflet works the same way.</p>
   <p><strong>The names.</strong> Each side edge has an <strong>upper wing</strong>, a <strong>middle piece</strong> and a <strong>lower wing</strong>. The front edge is the one pointing at you. The other two are the <strong>back-right</strong> and <strong>back-left</strong> edges.</p>
@@ -216,68 +235,80 @@
   <p>Below, the <strong>top wing</strong> is the one that belongs at the top of the front edge and the <strong>bottom wing</strong> the one that belongs at its bottom. When the bottom wing sits at the top of the front edge, it looks reversed there. That is what point 2 of the recipe below wants.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
-  <h3 id="step2-tools">The four tools</h3>
-  <p>Each tool moves three wings round and nothing else: <strong>one back wing goes to the top of the front edge, the front's top wing goes to its bottom, and the front's bottom wing goes to that back slot.</strong> There is one tool for each of the four back wings. Doing a tool twice runs it backwards.</p>
-  <ul>
-    <li>Back-right <strong>upper</strong> wing: the leaflet's case 1, <code>MU R MD' R MD R MU' R MD' R MD R</code>.</li>
-    <li>Back-left <strong>upper</strong> wing: the leaflet's case 2, <code>MU' R MD' R MD R MU R MD' R MD R</code>.</li>
-    <li>Back-right <strong>lower</strong> wing: <code>B</code>, case 2, <code>B</code>. (<code>B</code> turns the back-right edge over to the back-left side, so its lower wing becomes an upper wing, then turns it back.)</li>
-    <li>Back-left <strong>lower</strong> wing: <code>B</code>, case 1, <code>B</code>.</li>
-  </ul>
-  <figure><img src="img/s2-case1.svg" alt="Case 1, before, with arrows: the back-right edge's upper wing goes to the top of the front edge, the front's upper wing goes to its bottom, and the front's lower wing goes to the back-right upper slot. After: every edge is paired."><figcaption>Case 1: the back-right upper wing comes in.</figcaption></figure>
-  <figure><img src="img/s2-case2.svg" alt="Case 2, before, with arrows: the back-left edge's upper wing goes to the top of the front edge, the front's upper wing goes to its bottom, and the front's lower wing goes to the back-left upper slot. After: every edge is paired."><figcaption>Case 2: the back-left upper wing comes in.</figcaption></figure>
-  <figure><img src="img/s2-low-br.svg" alt="B, case 2, B, before, with arrows: the back-right edge's lower wing goes to the top of the front edge, the front's upper wing to its bottom, and the front's lower wing to the back-right lower slot. After: every edge is paired."><figcaption><code>B</code>, case 2, <code>B</code>: the back-right lower wing comes in.</figcaption></figure>
-  <p class="back"><a href="#contents">↑ Contents</a></p>
-
   <h3 id="step2-recipe">The recipe</h3>
-  <p>Pair one edge at a time, always at the front.</p>
+  <p>Each of these four sequences moves three wings round and nothing else: a <strong>back wing</strong> goes to the <strong>top of the front edge</strong>, the front's top wing goes to its bottom, and the front's bottom wing goes to that back slot. One for each back slot:</p>
+  <p><strong>Back-right, upper</strong> (the leaflet's case 1):</p>
+  <pre>MU R MD' R MD R MU' R MD' R MD R</pre>
+  <figure><img src="img/s2-case1.svg" alt="Case 1, before, with arrows: the back-right edge's upper wing goes to the top of the front edge, the front's upper wing goes to its bottom, and the front's lower wing goes to the back-right upper slot. After: every edge is paired."><figcaption>Case 1: the back-right upper wing comes in.</figcaption></figure>
+  <p><strong>Back-left, upper</strong> (the leaflet's case 2):</p>
+  <pre>MU' R MD' R MD R MU R MD' R MD R</pre>
+  <figure><img src="img/s2-case2.svg" alt="Case 2, before, with arrows: the back-left edge's upper wing goes to the top of the front edge, the front's upper wing goes to its bottom, and the front's lower wing goes to the back-left upper slot. After: every edge is paired."><figcaption>Case 2: the back-left upper wing comes in.</figcaption></figure>
+  <p><strong>Back-right, lower</strong>: <code>B</code> turns that wing up to the back-left, then the back-left sequence, then <code>B</code> back:</p>
+  <pre>B (MU' R MD' R MD R
+   MU R MD' R MD R) B</pre>
+  <figure><img src="img/s2-low-br.svg" alt="B, case 2, B, before, with arrows: the back-right edge's lower wing goes to the top of the front edge, the front's upper wing to its bottom, and the front's lower wing to the back-right lower slot. After: every edge is paired."><figcaption><code>B</code>, case 2, <code>B</code>: the back-right lower wing comes in.</figcaption></figure>
+  <p><strong>Back-left, lower</strong>, the same way:</p>
+  <pre>B (MU R MD' R MD R
+   MU' R MD' R MD R) B</pre>
+  <p>Pair one edge at a time, at the front:</p>
   <ol>
-    <li>Turn the puzzle (or do <code>R</code> or <code>L</code>) so an edge that isn't paired is at the front. Find its top wing and bottom wing, as above.</li>
-    <li><strong>Put the bottom wing at the top of the front edge</strong> (it looks reversed there):
+    <li>Turn the puzzle (or do <code>R</code> or <code>L</code>) so an unpaired edge is at the front. Find its top wing and bottom wing (above).</li>
+    <li><strong>Bottom wing to the top of the front edge</strong> (it looks reversed there). Where is it now?
       <ul>
-        <li>if it is in a back slot, do that slot's tool;</li>
-        <li>if it is at the bottom of the front edge, do a tool twice, one whose back slot does not hold the top wing.</li>
-      </ul></li>
-    <li><strong>Bring in the top wing:</strong> do the tool of the back slot it is in. That puts the top wing at the top and moves the bottom wing down to the bottom: the front edge is paired.
+        <li>back-right, upper: <code>MU R MD' R MD R MU' R MD' R MD R</code></li>
+        <li>back-left, upper: <code>MU' R MD' R MD R MU R MD' R MD R</code></li>
+        <li>back-right, lower: <code>B (MU' R MD' R MD R MU R MD' R MD R) B</code></li>
+        <li>back-left, lower: <code>B (MU R MD' R MD R MU' R MD' R MD R) B</code></li>
+      </ul>
+      At the bottom of the front edge: do one of the four twice, one whose back slot doesn't hold the top wing.</li>
+    <li><strong>Top wing in.</strong> Where is it now?
       <ul>
-        <li>If the top wing is at the bottom of the front edge instead (the two front wings swapped), do any tool once and go back to 2.</li>
-      </ul></li>
-    <li>Bring the next unpaired edge to the front and repeat. Now one back edge is paired: <strong>use only the tools of the other back edge</strong>, or you break it.</li>
-    <li>When two edges are paired, <strong>the third is paired too</strong>. Its two wings can't be the wrong way round: that would be one swap of two wings, and no move does that (see <a href="#parity">parity</a>).</li>
+        <li>back-right, upper: <code>MU R MD' R MD R MU' R MD' R MD R</code></li>
+        <li>back-left, upper: <code>MU' R MD' R MD R MU R MD' R MD R</code></li>
+        <li>back-right, lower: <code>B (MU' R MD' R MD R MU R MD' R MD R) B</code></li>
+        <li>back-left, lower: <code>B (MU R MD' R MD R MU' R MD' R MD R) B</code></li>
+      </ul>
+      That pairs the front edge. If the top wing is at the bottom of the front edge instead (the two front wings swapped), do any one of the four once and go back to 2.</li>
+    <li>Bring the next unpaired edge to the front and repeat. One back edge is now paired: use only the two sequences of the <strong>other</strong> back edge.</li>
+    <li>When two edges are paired, <strong>the third is paired too</strong> (see <a href="#parity">parity</a>).</li>
   </ol>
-  <p>The model checks this recipe on 150 random mixes: it always pairs all three edges and never breaks step 1.</p>
-  <p class="note">The tools are the leaflet's two step 2 cases, written in this page's notation (its <code>TU</code>, <code>TD</code> are <code>MU</code>, <code>MD</code> here). The leaflet shows the two cases and says other cases can be turned into them; the <code>B</code> versions and the recipe are ours, checked on the model.</p>
+  <p>Checked on the model, 150 random mixes. The leaflet gives the two upper cases (its <code>TU</code>, <code>TD</code> are <code>MU</code>, <code>MD</code> here); the lower ones and the recipe are ours.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h2 id="step3">Step 3: the top and bottom centres</h2>
-  <p><strong>Goal: the six centre pieces of the top are yellow and the six of the bottom are white.</strong> Starts from step 2: side centres done, side edges paired.</p>
+  <p><strong>Goal: the six centre pieces of the top are yellow and the six of the bottom are white.</strong> Starts from step 2.</p>
+  <ul>
+    <li><strong>Matters:</strong> the six centre pieces of the top and of the bottom.</li>
+    <li><strong>Doesn't matter:</strong> the top and bottom edges and the corners.</li>
+  </ul>
   <p class="note"><strong>Which is yellow and which is white?</strong> The top and bottom have no fixed middle piece, so you can't read their colour from the face itself. Read it from the side faces you built in step 1: hold the puzzle with <strong>green on the left, red on the right and blue at the back</strong>. Then the face on top is yellow and the one at the bottom is white. (Looking down from above, green, blue, red go round clockwise.) If you turn the puzzle upside down, green comes to the right, so this way of holding it fixes which face is which. The leaflet says the same: up yellow, down white, left green, right red, back blue.</p>
-  <figure><img src="img/goal3.svg" alt="The goal of step 3, the top and the bottom drawn flat: the six centre pieces of the top are yellow, the six of the bottom white. Everything else is grey."><figcaption>The goal, top and bottom drawn flat. The bottom is drawn as you see it when you tip the top away from you: its front corner points up, and green is still on the left. Grey: doesn't matter yet.</figcaption></figure>
-  <p><strong>Two kinds of piece.</strong> Three of the six centre pieces <strong>point at a corner</strong> (front, back-right, back-left); the other three sit <strong>by a side</strong> (by the right, back and left faces). The two kinds never mix, so each kind is done on its own.</p>
-  <p><strong>Set-up moves:</strong> <code>U</code> and <code>D</code>. They turn the top or bottom layer and keep steps 1 and 2.</p>
+  <figure><img src="img/goal3.svg" alt="The goal of step 3, looking down on the top: as you hold it, the six centre pieces on top are yellow; turned over, the six on the bottom are white. Strips round each picture show the side colours: green left and red right, swapped when turned over. Everything else is grey."><figcaption>The goal, looking down on the top. Left as you hold it, right turned over to see the bottom. The strips show the side colours. Grey: doesn't matter yet.</figcaption></figure>
+  <p>To see the bottom, turn the puzzle over like a steering wheel and look down; turn it back to do the moves. Places are named by the side colours, so they are the same either way.</p>
+  <p><strong>Two kinds of piece.</strong> Three of the six centre pieces <strong>point at a corner</strong>; the other three sit <strong>by a side face</strong>. The two kinds never mix, so each kind is done on its own. <code>U</code> and <code>D</code> line them up and keep steps 1 and 2.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h3 id="step3-corner-pieces">Corner pieces</h3>
   <ol>
-    <li><code>U</code> until a white corner piece is at the <strong>back-right</strong> of the top.</li>
-    <li><code>D</code> until a yellow corner piece is at the <strong>front</strong> of the bottom.</li>
-    <li>Do case 1. Repeat until no white corner piece is on top.</li>
+    <li><code>U</code> until a white corner piece on top points at the <strong>red/blue corner</strong>.</li>
+    <li><code>D</code> until a yellow corner piece at the bottom points at the <strong>front edge</strong> (green/red).</li>
+    <li><code>TR U TR U' TR U' TR U TR U' TR</code>. Repeat until no white corner piece is on top.</li>
   </ol>
   <pre>TR U TR U' TR U' TR U TR U' TR</pre>
-  <figure><img src="img/s3-case1.svg" alt="Case 1. Before: on top, a white corner piece at the back-right; at the bottom, a yellow corner piece at the front. After: the top's centre pieces are all yellow and the bottom's all white."><figcaption>Case 1: the white corner piece goes down, a yellow one comes up. Orange arrow: these two swap colours.</figcaption></figure>
-  <p>Shortcut: with white corner pieces at the <strong>front and back-left</strong> of the top and yellow ones at the <strong>front and back-left</strong> of the bottom, case 3 swaps both pairs at once.</p>
+  <figure><img src="img/s3-case1.svg" alt="Case 1, looking down on the top. As you hold it: a white corner piece points at the red/blue corner. Turned over: a yellow corner piece points at the front edge. An orange double arrow joins them. After: top all yellow, bottom all white."><figcaption>TR U TR U' TR U' TR U TR U' TR: the white corner piece goes down, a yellow one comes up (orange arrow).</figcaption></figure>
+  <p>Shortcut: white corner pieces on top pointing at the <strong>front edge</strong> and the <strong>blue/green corner</strong>, and yellow ones at the bottom pointing at the same two: <code>ML MR ML MR</code> swaps both pairs.</p>
   <pre>ML MR ML MR</pre>
-  <figure><img src="img/s3-case3.svg" alt="Case 3. Before: on top, white corner pieces at the front and back-left; at the bottom, yellow ones at the front and back-left. After: top all yellow, bottom all white."><figcaption>Case 3: two corner pieces each way. Orange arrows: each pair swaps colours.</figcaption></figure>
+  <figure><img src="img/s3-case3.svg" alt="Case 3, looking down on the top. As you hold it: white corner pieces point at the front edge and the blue/green corner. Turned over: yellow ones point at the same two. Orange double arrows join each pair. After: top all yellow, bottom all white."><figcaption>ML MR ML MR: two pairs swap (orange arrows).</figcaption></figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
+
   <h3 id="step3-side-pieces">Side pieces</h3>
   <ol>
-    <li><code>U</code> until a white side piece is <strong>by the right face</strong> on top.</li>
-    <li><code>D</code> until a yellow side piece is by the right face at the bottom.</li>
-    <li>Do case 2. Repeat until no white side piece is on top.</li>
+    <li><code>U</code> until a white side piece on top is by the <strong>red</strong> face.</li>
+    <li><code>D</code> until a yellow side piece at the bottom is by the <strong>red</strong> face.</li>
+    <li><code>MR L MR TL MR ML</code>. Repeat until no white side piece is on top.</li>
   </ol>
   <pre>MR L MR TL MR ML</pre>
-  <figure><img src="img/s3-case2.svg" alt="Case 2. Before: on top, a white side piece by the right face; at the bottom, a yellow side piece by the right face. After: the top's centre pieces are all yellow and the bottom's all white."><figcaption>Case 2: the white side piece goes down, a yellow one comes up. Orange arrow: these two swap colours.</figcaption></figure>
-  <p>The cases are the leaflet's three step 3 cases. They also move top and bottom edge pieces and corners: those come in steps 4 to 8. The model checks that the recipe always ends with the top all yellow and the bottom all white, and never breaks steps 1 and 2 (150 random mixes).</p>
+  <figure><img src="img/s3-case2.svg" alt="Case 2, looking down on the top. As you hold it: a white side piece by the red face. Turned over: a yellow side piece by the red face (now on the left). An orange double arrow joins them. After: top all yellow, bottom all white."><figcaption>MR L MR TL MR ML: the white side piece goes down, a yellow one comes up (orange arrow).</figcaption></figure>
+  <p>These are the leaflet's three step 3 cases. Checked on the model, 150 random mixes.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h2 id="step4">Step 4: pair the top and bottom edges</h2>
@@ -314,6 +345,12 @@
       </ul>
       Only one of the two pieces with those colours can get there.</li>
     <li><strong>If it is on top</strong>, in a wrong place: <code>U</code> until it is at the front corner (it lands on the same side), do that side's sequence to drop it into the bottom: right <code>D' (TR U R U' TR) D (TR U R U' TR)</code>, left <code>D (TL U' L U TL) D' (TL U' L U TL)</code>. <code>U</code> back, then 3.</li>
+  </ol>
+  <p class="note"><strong>Shortcut: all the pieces already on top.</strong> If the six end pieces the top edges need are all on top, use 4b's sequences with yellow on top. They don't touch the bottom edges.</p>
+  <ol>
+    <li>Look at three places: the back end of the left edge, the front end of the right edge and the right end of the back edge. If exactly two are wrong: <code>(ML B ML TB ML MB) U (ML B ML TB ML MB) U' (ML B ML TB ML MB)</code>.</li>
+    <li>If those three are wrong: <code>L (TL D L D' TL) U (TL D L D' TL) U' L</code>. Still wrong: once more.</li>
+    <li>The other three (front end of the left edge, left end of the back edge, back end of the right edge) wrong: <code>R (TR D' R D TR) U' (TR D' R D TR) U R</code>. Still wrong: once more.</li>
   </ol>
   <p>Finished ends stay finished. <code>TR U R U' TR</code> and <code>TL U' L U TL</code> are the leaflet's step 4 cases 1 and 2. Checked on the model, 200 random mixes.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
@@ -359,7 +396,11 @@ U' (TR D' R D TR) U R</pre>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h2 id="step5">Step 5: the side edges in place</h2>
-  <p><strong>Goal: the three side edges in their own places and the right way up.</strong> Each side face is then one colour between its top and bottom rows. Starts from the 3-layer prism.</p>
+  <p><strong>Goal: the three side edges in their own places and the right way up.</strong> Starts from the 3-layer prism.</p>
+  <ul>
+    <li><strong>Matters:</strong> each side edge between the two faces of its colours, the right way up.</li>
+    <li><strong>Doesn't matter:</strong> the top and bottom edges and the corners.</li>
+  </ul>
   <figure><img src="img/goal5.svg" alt="The goal of step 5, from the front and turned so the back face shows: the side faces are one colour from the top row down to the bottom row, the side edges between them match. Top and bottom are grey."><figcaption>The goal. Grey: doesn't matter yet.</figcaption></figure>
   <ol>
     <li><strong>Places:</strong> an edge belongs between the two faces of its colours. <code>R</code>, <code>L</code> and <code>B</code> each swap two side edges. If the front edge isn't the green/red one, bring it there: <code>R</code> if it is at the back-right, <code>L</code> if at the back-left. Then if the back-right edge isn't red/blue, do <code>B</code>. All three are now in place.</li>
@@ -371,7 +412,11 @@ U' (TR D' R D TR) U R</pre>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h2 id="step6">Step 6: the bottom edges</h2>
-  <p><strong>Goal: the three bottom edges in place.</strong> The top layer and the bottom corners don't matter yet (grey).</p>
+  <p><strong>Goal: the three bottom edges in place.</strong></p>
+  <ul>
+    <li><strong>Matters:</strong> each bottom edge under the side face of its colour.</li>
+    <li><strong>Doesn't matter:</strong> the top layer and the bottom corners (grey).</li>
+  </ul>
   <figure style="max-width:300px"><img src="img/goal6.svg" alt="The goal of step 6: the side faces are done except the top layer and the bottom corners, which are grey."><figcaption>The goal. Grey: doesn't matter yet.</figcaption></figure>
   <ol>
     <li>Hold the puzzle so the bottom edge you want to fill is the bottom of the <strong>right</strong> face.</li>
@@ -383,7 +428,11 @@ U' (TR D' R D TR) U R</pre>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h2 id="step7">Step 7: the bottom corners</h2>
-  <p><strong>Goal: everything below the top layer done.</strong> The top layer doesn't matter yet (grey).</p>
+  <p><strong>Goal: everything below the top layer done.</strong></p>
+  <ul>
+    <li><strong>Matters:</strong> the bottom corners; the bottom edges and side faces stay done.</li>
+    <li><strong>Doesn't matter:</strong> the top layer (grey).</li>
+  </ul>
   <figure style="max-width:300px"><img src="img/goal7.svg" alt="The goal of step 7: everything solved except the top layer, which is grey."><figcaption>The goal. Grey: doesn't matter yet.</figcaption></figure>
   <ol>
     <li>Hold the puzzle so the bottom corner you want to fill is at the <strong>front</strong>, at the bottom of the vertical edge facing you.</li>
