@@ -226,59 +226,31 @@ def closeup(f, st, cx, cy, size, key, **kw):
     return ox, oy, k
 
 
-ARROW_DEFS = ('<defs><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" '
-              'orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f08a24"/></marker></defs>')
-
-
-def arrows(name, label, st, nxt, grey=lambda h: False, moves="", only=None):
-    """One close-up of state st, as the leaflet draws its cases: an orange arrow from each piece
-    to the place the moves take it, and the moves written above. Pieces drawn grey get no arrow;
-    only: if given, the cells whose pieces get an arrow."""
-    where = {h: p for p, h in nxt.items()}
-    pairs = []
-    for p, h in st.items():
-        q = where[h]
-        if q == p or grey(h) or p[0] not in ("R", "L") or q[0] not in ("R", "L"):
-            continue
-        if only is not None and m.cell(p) not in only:
-            continue
-        pairs.append((p, q))
-    f = Fig(400, 420, label)
-    f.p.append(ARROW_DEFS)
+def pair(name, label, before, after, show, moves=""):
+    """Before -> after as the tutorial leaflet draws it: two close-ups of the side centres side by
+    side, the moves over the arrow, and only the pieces that matter in colour.
+    show(home place) -> True draws that piece in its colour; every other piece is grey."""
+    f = Fig(720, 320, label)
+    grey = lambda h: not show(h)
+    closeup(f, before, 135, 150, 250, name.split(".")[0] + "b", grey=grey)
+    closeup(f, after, 585, 150, 250, name.split(".")[0] + "a", grey=grey)
     toks = moves.split()
-    n = -(-len(moves) // 22)
+    n = -(-len(moves) // 12)                      # lines of about 12 characters fit between the pictures
     per = -(-len(toks) // n)
-    for i in range(0, len(toks), per):
-        f.p.append(f'<text x="200" y="{34 + (i // per) * 28}" font-size="24" font-weight="700" class="ink" '
-                   f'text-anchor="middle" xml:space="preserve" '
-                   f'font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">{" ".join(toks[i:i + per])}</text>')
-    top = 34 + (n - 1) * 28 + 20
-    ox, oy, k = closeup(f, st, 200, top + 175, 340, name.split(".")[0], grey=grey)
-
-    def at(p):
-        poly = OUTLINE[p]
-        c = tuple(sum(v[i] for v in poly) / len(poly) for i in range(3))
-        return proj(c, ox, oy, k)
-
-    for p, q in pairs:
-        (x0, y0), (x1, y1) = at(p), at(q)
-        dx, dy = x1 - x0, y1 - y0
-        d = math.hypot(dx, dy)
-        ux, uy = dx / d, dy / d
-        x0, y0, x1, y1 = x0 + ux * 9, y0 + uy * 9, x1 - ux * 9, y1 - uy * 9     # stop short of the centres
-        bend = 0.22 * d                                                         # bend to the left, so a swap shows as two arrows
-        cx, cy = (x0 + x1) / 2 + uy * bend, (y0 + y1) / 2 - ux * bend
-        path = f"M{x0:.1f},{y0:.1f} Q{cx:.1f},{cy:.1f} {x1:.1f},{y1:.1f}"
-        f.p.append(f'<path d="{path}" fill="none" stroke="{BODY}" stroke-width="8" stroke-linecap="round"/>')
-        f.p.append(f'<path d="{path}" fill="none" stroke="#f08a24" stroke-width="4.5" stroke-linecap="round" '
-                   f'marker-end="url(#ah)"/>')
-        f.p.append(f'<circle cx="{x0:.1f}" cy="{y0:.1f}" r="4" fill="#f08a24" stroke="{BODY}" stroke-width="1.5"/>')
-    f.h = top + 175 + 190
+    lines = [" ".join(toks[i:i + per]) for i in range(0, len(toks), per)]
+    for i, ln in enumerate(lines):
+        f.p.append(f'<text x="360" y="{150 - 28 * (len(lines) - 1 - i)}" font-size="24" font-weight="700" '
+                   f'class="ink" text-anchor="middle" xml:space="preserve" '
+                   f'font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">{ln}</text>')
+    f.p.append('<line x1="300" y1="172" x2="404" y2="172" class="arrow" stroke-width="5"/>')
+    f.p.append('<polygon points="420,172 400,161 400,183" class="head"/>')
+    f.text(135, 305, "Before", size=20, bold=True)
+    f.text(585, 305, "After", size=20, bold=True)
     f.save(name)
 
 
 def before_after(name, label, before, after, grey=lambda h: False, track=(), caption=("Before", "After"),
-                 block=(), marks=None, moves="", big=False):
+                 block=(), marks=None, moves=""):
     """block: cells (places in space) to outline in orange in both pictures, e.g. a turning layer.
     Pieces that are grey in both pictures get no outline."""
     hot = {c for c in moved_cells(before, after)
@@ -294,25 +266,6 @@ def before_after(name, label, before, after, grey=lambda h: False, track=(), cap
         per = -(-len(toks) // n)                       # split the moves evenly over them
         lines = [" ".join(toks[i:i + per]) for i in range(0, len(toks), per)]
 
-    def write(x, y, size, anchor):
-        for i, ln in enumerate(lines):
-            f.p.append(f'<text x="{x:.0f}" y="{y + i * (size + 4):.0f}" font-size="{size}" font-weight="700" '
-                       f'class="ink" text-anchor="{anchor}" xml:space="preserve" '
-                       f'font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">{ln}</text>')
-
-    if big:
-        # close-ups stacked: before on top, an arrow down with the moves beside it, after below.
-        # Made for phone width: each close-up gets the whole width.
-        f = Fig(400, 780, label)
-        f.text(200, 30, caption[0], size=22, bold=True)
-        closeup(f, before, 200, 195, 300, "b", hot=hot, track=trk_b, grey=grey)
-        f.p.append('<line x1="110" y1="358" x2="110" y2="404" class="arrow" stroke-width="4"/>')
-        f.p.append('<polygon points="110,418 101,402 119,402" class="head"/>')
-        write(135, 396 - (len(lines) - 1) * 13, 22, "start")
-        closeup(f, after, 200, 585, 300, "a", hot=hot, track=trk_a, grey=grey)
-        f.text(200, 765, caption[1], size=22, bold=True)
-        f.save(name)
-        return
     f = Fig(560, 300, label)
     puzzle(f, before, 140, 160, hot=hot, track=trk_b, grey=grey)
     f.arrow(250, 310, 150)
@@ -402,31 +355,31 @@ def main():
     views("goal1b.svg", "Goal of 1b, the second and third crosses: the green (left) and red (right) faces "
           "have their crosses too, and the blue cross at the back stays done. The centre corners and "
           "everything else are grey.", I, grey=gx)
-    # 1b tools and 1c cases, drawn like the leaflet: one picture, arrows where the pieces go
-    gc = lambda h: not m.is_cross(h)
-    for nm, seq, what in (("s1-row.svg", m.S1_ROW, "the cross piece below the red middle and the one above "
-                           "the green middle swap; the two beside the red middle swap too"),
-                          ("s1-col.svg", m.S1_COL, "the cross piece left of the red middle and the one left "
-                           "of the green middle swap; the two above and below the red middle swap too")):
+    # step 1 before -> after, drawn like the leaflet: only the pieces that matter in colour
+    mids = {p for p in m.PLACES if m.is_side_centre(m.cell(p)) and m.centre_spot(p)[1:] == (3, 3)}
+    for nm, seq, what in (("s1-row.svg", m.S1_ROW, "the green piece below the red middle and the red piece "
+                           "above the green middle swap; the two beside the red middle swap too"),
+                          ("s1-col.svg", m.S1_COL, "the green piece left of the red middle and the red piece "
+                           "left of the green middle swap; the two above and below the red middle swap too")):
         mv = m.notation(seq)
-        arrows(nm, f"{seq}: {what}. The centre corners are grey: they don't matter yet.",
-               m.apply(I, mv), m.apply(m.apply(I, mv), mv), grey=gc, moves=seq)
-    # 1b worked example: one picture per move, arrows on the wrong (orange) pieces, then the result
-    wrong_cells = lambda st: {m.cell(p) for p in m.PLACES if m.is_cross(p) and st[p][0] != p[0]}
+        bef = m.apply(I, mv)                      # the swap is its own inverse: this is the problem it fixes
+        keep = {h for p, h in bef.items() if m.is_cross(h) and bef[p] != I[p]} | mids
+        pair(nm, f"{seq}. Before: {what.split(';')[0].replace('swap', 'are in each other' + chr(39) + 's places')}. "
+             f"After: {what}. Only those pieces and the middles are coloured.", bef, I,
+             show=lambda h, k=keep: h in k, moves=seq)
+    # 1b worked example: one picture per move; the cross pieces in colour, the rest grey
     st = m.apply(I, m.inverse(m.notation(" ".join(m.S1_EXAMPLE))))
     for k, mv in enumerate(m.S1_EXAMPLE, 1):
         nxt = m.apply(st, m.notation(mv))
-        arrows(f"s1-ex{k}.svg", f"Worked example, move {k}: {mv}. Arrows: where the moves take the cross pieces "
-               "of the wrong colour.", st, nxt, grey=gx, moves=mv, only=wrong_cells(st))
+        pair(f"s1-ex{k}.svg", f"Worked example, move {k}: {mv}. Only the cross pieces are coloured.",
+             st, nxt, show=lambda h: m.is_cross(h), moves=mv)
         st = nxt
-    f = Fig(400, 380, "Worked example, the result: both crosses are one colour.")
-    closeup(f, st, 200, 190, 340, "s1ex5", grey=gx)
-    f.save("s1-ex5.svg")
-
+    # 1c cases: the side centres in colour
     for k, seq in (("1", m.S1_C1), ("2", m.S1_C2)):
         mv = m.notation(seq)
-        arrows(f"s1-case{k}.svg", f"Step 1, case {k}: {seq}. The arrows show the three centre corners going "
-               "one place round; no other centre piece moves.", m.apply(I, m.inverse(mv)), I, grey=g1, moves=seq)
+        pair(f"s1-case{k}.svg", f"Step 1, case {k}: {seq}. Three centre corners go one place round; "
+             "no other centre piece moves.", m.apply(I, m.inverse(mv)), I,
+             show=lambda h: m.is_side_centre(m.cell(h)), moves=seq)
 
     # step 6: bottom edges
     g6 = lambda h: top(h) or bottom_corner(h)
