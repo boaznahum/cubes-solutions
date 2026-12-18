@@ -45,6 +45,17 @@
         <li><a href="#step3-corner-pieces">Corner pieces</a></li>
         <li><a href="#step3-side-pieces">Side pieces</a></li>
       </ol></li>
+    <li><a href="#step4">Step 4: pair the top and bottom edges</a>
+      <ol>
+        <li><a href="#step4-tools">The pieces and the two tools</a></li>
+        <li><a href="#step4a">4a: the top edges</a></li>
+        <li><a href="#step4b">4b: the bottom edges</a></li>
+        <li><a href="#step4-parity">The parity sequence</a></li>
+      </ol></li>
+    <li><a href="#reduced">The puzzle is now a 3-layer prism</a>
+    </li>
+    <li><a href="#step5">Step 5: the side edges in place</a>
+    </li>
     <li><a href="#step6">Step 6: the bottom edges</a>
     </li>
     <li><a href="#step7">Step 7: the bottom corners</a>
@@ -106,19 +117,18 @@
   <table>
     <tr><th>Step</th><th>Starts from</th><th>Goal when done</th><th>Parity?</th></tr>
     <tr><td><a href="#step1">1. Side centres</a></td><td>A scramble</td><td>Each side face's 3 by 3 centre block is one colour: green, red, blue</td><td>No</td></tr>
-    <tr><td>2. Pair the side edges</td><td>Step 1</td><td>The 3 pieces of each side edge match</td><td>Can't happen</td></tr>
-    <tr><td>3. Top and bottom centres</td><td>Steps 1 and 2</td><td>The middle of the top all yellow, the middle of the bottom all white</td><td>No</td></tr>
-    <tr><td>4. Pair the top and bottom edges</td><td>Steps 1 to 3</td><td>The 3 pieces of every top and bottom edge match. <strong>Now it works like a 3-layer prism.</strong></td><td><a href="#parity">Yes, the one case</a></td></tr>
-    <tr><td>5. Side edges in place</td><td>The reduced puzzle</td><td>The 3 side edges in their places, the right way up</td><td>No: upside-down edges come in twos</td></tr>
+    <tr><td><a href="#step2">2. Pair the side edges</a></td><td>Step 1</td><td>The 3 pieces of each side edge match</td><td>Can't happen</td></tr>
+    <tr><td><a href="#step3">3. Top and bottom centres</a></td><td>Steps 1 and 2</td><td>The middle of the top all yellow, the middle of the bottom all white</td><td>No</td></tr>
+    <tr><td><a href="#step4">4. Pair the top and bottom edges</a></td><td>Steps 1 to 3</td><td>The 3 pieces of every top and bottom edge match. <strong>Now it works like a 3-layer prism.</strong></td><td><a href="#parity">Yes, the one case</a></td></tr>
+    <tr><td><a href="#step5">5. Side edges in place</a></td><td>The reduced puzzle</td><td>The 3 side edges in their places, the right way up</td><td>No: upside-down edges come in twos</td></tr>
     <tr><td><a href="#step6">6. Bottom edges</a></td><td>Step 5</td><td>The 3 bottom edges in place</td><td>No</td></tr>
     <tr><td><a href="#step7">7. Bottom corners</a></td><td>Step 6</td><td>Everything below the top layer done</td><td>No: corners never twist</td></tr>
     <tr><td><a href="#step8">8. Top layer</a></td><td>Step 7</td><td>Solved</td><td>No: two corners swapped can't happen</td></tr>
   </table>
-  <p>Step 1 and steps 6 to 8 are written out below. Steps 2 to 5 are being written.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h3 id="parity">The one parity case: the last two edges of step 4</h3>
-  <p>When two top or bottom edges are left, each has a matching pair of outer pieces, but the pair belongs to the other edge: it looks as if the two edges' middle pieces were swapped. Normal pairing can't fix that. The leaflet's last step 4 sequence does, and with only two edges left, this is the only case there is. It comes from a hidden swap among the plain yellow or white centre pieces, which you can't see in step 3.</p>
+  <p>At the end of step 4, two pieces may need to swap: when two edges are left, each has a matching pair of end pieces, but the pair belongs to the other edge. It looks as if the two edges' middle pieces were swapped. The pairing tools can't fix that, because they move pieces round in threes. The <a href="#step4-parity">parity sequence</a> (the leaflet's last step 4 sequence) does, and this is the only case there is. It comes from a hidden swap among the plain yellow or white centre pieces, which you can't see in step 3.</p>
   <p>Nowhere else can a parity case come up: every turn swaps the corners an even number of times, and it swaps the side edges' pieces in a way that never leaves one side edge upside down on its own.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
@@ -268,6 +278,86 @@
   <pre>MR L MR TL MR ML</pre>
   <figure><img src="img/s3-case2.svg" alt="Case 2. Before: on top, a white side piece by the right face; at the bottom, a yellow side piece by the right face. After: the top's centre pieces are all yellow and the bottom's all white."><figcaption>Case 2: the white side piece goes down, a yellow one comes up.</figcaption></figure>
   <p>The cases are the leaflet's three step 3 cases. They also move top and bottom edge pieces and corners: those come in steps 4 to 8. The model checks that the recipe always ends with the top all yellow and the bottom all white, and never breaks steps 1 and 2 (150 random mixes).</p>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+
+  <h2 id="step4">Step 4: pair the top and bottom edges</h2>
+  <p><strong>Goal: on each of the six top and bottom edges, the three pieces between the corners show the same two colours.</strong> Starts from step 3. An edge can be anywhere, even a yellow one at the bottom: placing the edges comes later.</p>
+  <figure><img src="img/goal4.svg" alt="The goal of step 4: the top and the bottom drawn flat with the side faces' rows folded out round them. Every top and bottom edge has three matching pieces. The right face has been turned, so the top-right edge is white/red and the bottom-right edge yellow/red. Everything else is grey."><figcaption>The goal: the top and the bottom drawn flat, with the side faces' rows folded out so each edge shows both its colours. Grey: doesn't matter yet.</figcaption></figure>
+  <p>The plan: first the three top edges (4a), using the bottom as a store. Then the three bottom edges (4b), with tools that leave the top alone. At the very end, two pieces may need to swap: that is the one <a href="#parity">parity</a> case.</p>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+
+  <h3 id="step4-tools">The pieces and the two tools</h3>
+  <p>Each top or bottom edge has a <strong>middle piece</strong> and two <strong>end pieces</strong>. The middle piece decides what the edge becomes: its two end pieces must have the same two colours as it.</p>
+  <p>End pieces never turn round. So of the two yellow/red end pieces, each fits only one end of the yellow/red edge, and each can only reach half of the end places. Turn <code>D</code> and watch a bottom end piece: it visits three end places. Half of the pieces visit the <strong>front end of the bottom-left edge</strong>: they are the <strong>right tool's</strong> pieces. The other half visit the <strong>front end of the bottom-right edge</strong>: the <strong>left tool's</strong> pieces.</p>
+  <p><strong>The right tool</strong> takes the piece at the front end of the bottom-left edge up to the front end of the top-right edge. Nothing else on top changes:</p>
+  <pre>D' (TR U R U' TR) D (TR U R U' TR)</pre>
+  <figure><img src="img/s4-right.svg" alt="Before: a yellow/red piece at the front end of the bottom-left edge, and a wrong piece at the front end of the top-right edge. Orange arrows: the bottom piece goes up to the top-right front end, that piece goes to the back end of the bottom-right edge, and that one goes to the bottom-left front end. After: all top and bottom edges match."><figcaption>The right tool. The top-right front end's old piece goes to the bottom (back end of the bottom-right edge). Pieces in the bottom don't matter yet.</figcaption></figure>
+  <p><strong>The left tool</strong> is its mirror: the piece at the front end of the bottom-right edge goes up to the front end of the top-left edge.</p>
+  <pre>D (TL U' L U TL) D' (TL U' L U TL)</pre>
+  <figure><img src="img/s4-left.svg" alt="Before: a wrong piece at the front end of the top-left edge and its piece at the front end of the bottom-right edge. Orange arrows show the three pieces going round. After: all edges match."><figcaption>The left tool, the mirror of the right one.</figcaption></figure>
+  <p class="note"><code>TR U R U' TR</code> is the leaflet's step 4 case 1, and <code>TL U' L U TL</code> its case 2. On their own they move many pieces. With <code>D</code> between them, they move just three end pieces (and three corners, which are solved in steps 7 and 8). The model checks both tools.</p>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+
+  <h3 id="step4a">4a: the top edges</h3>
+  <p><strong>Goal: the three top edges paired.</strong> They need not be in their places.</p>
+  <figure><img src="img/goal4a.svg" alt="The goal of 4a: the three top edges each have three matching pieces; the top is turned, so the edges are not in their places. The bottom edges are grey."><figcaption>The goal of 4a. The bottom edges are grey: they come in 4b.</figcaption></figure>
+  <p>Each top edge has two ends. Turn <code>U</code> and each end comes to the front corner once: one end on the right edge, the other on the left edge. Do this for each end that is wrong:</p>
+  <ol>
+    <li>Turn <code>U</code> to bring the wrong end to the front corner. If it is on the right edge, you'll use the right tool; on the left edge, the left tool.</li>
+    <li>Find the piece that belongs there: it has the same two colours as that edge's middle piece.</li>
+    <li><strong>If it is in the bottom:</strong> turn <code>D</code> until it is at the front end of the bottom-left edge (right tool) or bottom-right edge (left tool). Only one of the two pieces with those colours can get there. Do the tool.</li>
+    <li><strong>If it is on top</strong>, at a wrong place: turn <code>U</code> to bring it to the front end of the same side's edge, do the tool to drop it into the bottom, and turn <code>U</code> back. Then go on as in 3.</li>
+  </ol>
+  <p>For example, for a yellow/red top-right edge, the right tool's piece shows yellow on the bottom face and red on the left face when it sits at the bottom-left front end. The tools only ever change one top place, the one you are filling, so finished ends stay finished. The model runs this on 200 random mixes: it always pairs the top.</p>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+
+  <h3 id="step4b">4b: the bottom edges</h3>
+  <p><strong>Goal: the three bottom edges paired too.</strong> This is the goal of step 4.</p>
+  <figure><img src="img/goal4.svg" alt="The goal of 4b, the same as the goal of step 4: every top and bottom edge has three matching pieces."><figcaption>The goal of 4b: all six edges paired.</figcaption></figure>
+  <p>The top is done, so now use tools that don't touch it. Each bottom edge has one right-tool piece and one left-tool piece. These two tools move the three of a kind round, one edge each:</p>
+  <pre>R (TR U R U' TR)
+D (TR U R U' TR) D' R</pre>
+  <figure><img src="img/s4-bot-a.svg" alt="Before: on the bottom, three right-tool end pieces are each one edge away from home. Orange arrows show them going round. After: the bottom edges match. The top doesn't change."><figcaption>Bottom tool A: the right-tool pieces go round (back edge to right, right to left, left to back). The top doesn't change.</figcaption></figure>
+  <pre>L (TL U' L U TL)
+D' (TL U' L U TL) D L</pre>
+  <figure><img src="img/s4-bot-b.svg" alt="Before: on the bottom, three left-tool end pieces are each one edge away from home. Orange arrows show them going round. After: the bottom edges match."><figcaption>Bottom tool B: the left-tool pieces go round (back edge to left, left to right, right to back).</figcaption></figure>
+  <ol>
+    <li>Look at the three right-tool pieces on the bottom (one on each bottom edge). If exactly two are wrong, they need to swap: do the <a href="#step4-parity">parity sequence</a> first.</li>
+    <li>If the right-tool pieces are wrong, do bottom tool A. If they are still wrong, do it once more.</li>
+    <li>The same for the left-tool pieces with bottom tool B.</li>
+  </ol>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+
+  <h3 id="step4-parity">The parity sequence</h3>
+  <p>The tools move pieces round in threes, so they can't swap just two. When two need to swap, this sequence swaps both end pieces of the bottom-right and bottom-back edges. Nothing else changes:</p>
+  <pre>(MR B MR TB MR MB) D
+(MR B MR TB MR MB) D'
+(MR B MR TB MR MB)</pre>
+  <figure><img src="img/s4-parity.svg" alt="Before: the bottom-right and bottom-back edges each hold the other's two end pieces. Orange arrows show the swaps. After: both edges match."><figcaption>The parity sequence swaps the end pieces of the bottom-right and bottom-back edges.</figcaption></figure>
+  <p>It is the leaflet's last step 4 sequence, <code>(MR L MR TL MR ML) U (…) U' (…)</code>, done on the bottom: <code>L</code> becomes <code>B</code> and <code>U</code> becomes <code>D</code>. The leaflet's version swaps the end pieces of the top-right and top-left edges. After it, the two wrong pieces of each kind become three (or none), and the bottom tools finish the job. The model checks that this always works: if two right-tool pieces need to swap, so do two left-tool pieces, and this one sequence fixes both.</p>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+
+  <h2 id="reduced">The puzzle is now a 3-layer prism</h2>
+  <p>After step 4 every group of pieces that belongs together is together:</p>
+  <ul>
+    <li>each side face's 3 by 3 centre block is one colour, and so is the inner triangle of six pieces on the top and on the bottom: each acts as one <strong>centre</strong>;</li>
+    <li>each edge's three middle pieces match: they act as one <strong>edge</strong>;</li>
+    <li>the corners were always single pieces.</li>
+  </ul>
+  <p>So from now on, treat the puzzle as a <strong>3-layer prism</strong> and use only the outer moves <code>U</code>, <code>D</code>, <code>R</code>, <code>L</code>, <code>B</code>. They move whole blocks and never split them. Don't use the inner moves (<code>T</code>, <code>M</code>) any more: they would break the blocks.</p>
+  <p><strong>The top and bottom faces:</strong> their centres are done (step 3), so the top and the bottom each have one colour to aim for, yellow and white. What is left on them is their edges and corners. Steps 6 and 7 finish the bottom, with the side edges kept (step 5); step 8 finishes the top.</p>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+
+  <h2 id="step5">Step 5: the side edges in place</h2>
+  <p><strong>Goal: the three side edges in their own places and the right way up.</strong> Each side face is then one colour between its top and bottom rows. Starts from the 3-layer prism.</p>
+  <figure><img src="img/goal5.svg" alt="The goal of step 5, from the front and turned so the back face shows: the side faces are one colour from the top row down to the bottom row, the side edges between them match. Top and bottom are grey."><figcaption>The goal. Grey: doesn't matter yet.</figcaption></figure>
+  <ol>
+    <li><strong>Places:</strong> an edge belongs between the two faces of its colours. <code>R</code>, <code>L</code> and <code>B</code> each swap two side edges. If the front edge isn't the green/red one, bring it there: <code>R</code> if it is at the back-right, <code>L</code> if at the back-left. Then if the back-right edge isn't red/blue, do <code>B</code>. All three are now in place.</li>
+    <li><strong>Upside down:</strong> now either all three are the right way up, or exactly two are upside down. One alone can't be (see <a href="#parity">parity</a>). Turn the whole puzzle, top still on top, so the good edge is at the front, and do:</li>
+  </ol>
+  <pre>R L R L B L B L</pre>
+  <figure><img src="img/s5-flip.svg" alt="Before: the back-right and back-left edges are upside down: blue stripes on the green and red faces' far edges. After R L R L B L B L they are the right way up."><figcaption><code>R L R L B L B L</code> turns the back-right and back-left edges over in place. It also moves four corners; they come in steps 7 and 8. It doesn't move any top or bottom edge.</figcaption></figure>
+  <p>The model checks this on 200 random mixes: the two moves always place the edges, and the flip, when needed, finishes them.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h2 id="step6">Step 6: the bottom edges</h2>

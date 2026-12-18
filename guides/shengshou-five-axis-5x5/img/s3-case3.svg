@@ -86,7 +86,8 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 <polygon points="535.8,430.1 552.3,401.5 519.4,401.5" fill="#f4f4f0"/>
 <text x="360" y="140" font-size="20" font-weight="600" class="muted" text-anchor="middle">Top</text>
 <text x="360" y="420" font-size="20" font-weight="600" class="muted" text-anchor="middle">Bottom</text>
-<text x="360" y="444" font-size="16" class="muted" text-anchor="middle">(from below)</text>
+<text x="360" y="444" font-size="16" class="muted" text-anchor="middle">(seen through</text>
+<text x="360" y="464" font-size="16" class="muted" text-anchor="middle">the top)</text>
 <text x="360" y="268" font-size="24" font-weight="700" class="ink" text-anchor="middle" xml:space="preserve" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">ML MR ML MR</text>
 <line x1="300" y1="292" x2="404" y2="292" class="arrow" stroke-width="5"/>
 <polygon points="420,292 400,281 400,303" class="head"/></svg>

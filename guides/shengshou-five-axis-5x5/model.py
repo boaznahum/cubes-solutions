@@ -938,6 +938,213 @@ def _():
         assert all(st[p][0] == p[0] for p in PLACES if plain(cell(p)))
         assert keeps_steps_1_2(st)
 
+
+# ---- step 4: the top and bottom edges ----------------------------------------------
+# A top or bottom edge is three pieces: the middle and two end pieces. These pieces never
+# turn round, so an end piece can only go to six of the twelve end places: its orbit.
+C1 = "TR U R U' TR"                           # leaflet step 4, case 1
+C2 = "TL U' L U TL"                           # leaflet step 4, case 2 (the mirror)
+S4_RIGHT = "D' " + C1 + " D " + C1           # bottom-left front end -> top-right front end
+S4_LEFT = "D " + C2 + " D' " + C2            # bottom-right front end -> top-left front end
+S4_BOT_A = "R " + C1 + " D " + C1 + " D' R"  # the three right-tool pieces on the bottom go round
+S4_BOT_B = "L " + C2 + " D' " + C2 + " D L"  # the three left-tool pieces on the bottom go round
+S4_X = "MR L MR TL MR ML"
+S4_PARITY = f"{S4_X} U {S4_X} U' {S4_X}"     # leaflet step 4, last: top-right <-> top-left ends
+S4_PARITY_BOT = S4_PARITY.replace("L", "B").replace("U", "D")   # the same on the bottom: right <-> back
+
+
+def is_flat_edge(c):
+    """A piece of a top or bottom edge (not a corner, not a centre)."""
+    return c[3] in (0, 4) and not plain(c) and not is_corner(c) and sorted(c[:3]).count(0) == 1
+
+
+def flat_slot(c):
+    """'t' or 'b', the side face whose edge it is, and the end: the face of the nearer
+    corner's other side, or M for the middle. E.g. tR-L: the top-right edge, its front end."""
+    lay = "t" if c[3] == 4 else "b"
+    i = [j for j in range(3) if c[j] == 0][0]
+    o = [(SIDES[j], c[j]) for j in range(3) if j != i]
+    if o[0][1] == o[1][1]:
+        return f"{lay}{SIDES[i]}-M"
+    return f"{lay}{SIDES[i]}-{min(o, key=lambda t: t[1])[0]}"
+
+
+ORBIT_A = {"tR-L", "tL-B", "tB-R", "bL-R", "bB-L", "bR-B"}     # the right tool's pieces
+ORBIT_B = {"tL-R", "tR-B", "tB-L", "bR-L", "bB-R", "bL-B"}     # the left tool's pieces
+FSPOT = {}
+for _p in PLACES:
+    if is_flat_edge(cell(_p)):
+        FSPOT.setdefault(flat_slot(cell(_p)), _p)
+
+
+def flat_state(st):
+    """slot -> the slot the piece there belongs to (st made from IDENT)."""
+    return {s: flat_slot(cell(st[p])) for s, p in FSPOT.items()}
+
+
+def wanted(fs, slot):
+    """Where the piece is that belongs at slot, next to the middle piece now in slot's edge."""
+    home_edge = fs[slot[:2] + "-M"][:2]
+    orbit = ORBIT_A if slot in ORBIT_A else ORBIT_B
+    return next(s for s in orbit if fs[s][:2] == home_edge and fs[s] in orbit)
+
+
+def flat_paired(st, edge):
+    fs = flat_state(st)
+    return all(fs[edge + e][:2] == fs[edge + "-M"][:2] for e in ("-R", "-B", "-L") if edge + e in fs)
+
+
+def s4_solve(st):
+    """Top edges with the right and left tools (bottom as the store), then the bottom edges."""
+    used = []
+
+    def do(seq):
+        nonlocal st
+        used.append(seq)
+        st = apply(st, notation(seq))
+
+    for _ in range(3):
+        for target, tool, src in (("tR-L", S4_RIGHT, "bL-R"), ("tL-R", S4_LEFT, "bR-L")):
+            w = wanted(flat_state(st), target)
+            if w == target:
+                continue
+            if w[0] == "t":                       # on top: turn it to the target, drop it, turn back
+                k = next(k for k in range(3) if goes(w, "U " * k) == target)
+                do(" ".join(["U"] * k + [tool] + ["U'"] * k))
+                w = wanted(flat_state(st), target)
+            j = next(j for j in range(3) if goes(w, "D " * j) == src)
+            do(" ".join(["D"] * j + [tool]))
+            assert wanted(flat_state(st), target) == target
+        do("U")
+    fs = flat_state(st)
+    a = [s for s in ORBIT_A if s[0] == "b" and fs[s][:2] != fs[s[:2] + "-M"][:2]]
+    if len(a) == 2:                               # two swapped: parity
+        do(S4_PARITY_BOT)
+    for tool in (S4_BOT_A, S4_BOT_A, S4_BOT_B, S4_BOT_B):
+        orbit = ORBIT_A if tool == S4_BOT_A else ORBIT_B
+        fs = flat_state(st)
+        if any(fs[s][:2] != fs[s[:2] + "-M"][:2] for s in orbit if s[0] == "b"):
+            do(tool)
+    return used, st
+
+
+def goes(slot, moves):
+    """Where the piece in slot goes with these (model) moves."""
+    st = apply(IDENT, moves.strip())
+    return next(flat_slot(cell(p)) for p, h in st.items() if h == FSPOT[slot])
+
+
+@check("step 4 tools: the right and left tools, the two bottom tools and both parity sequences "
+       "only move top/bottom edge end pieces (and corners), and keep steps 1 to 3")
+def _():
+    want = {S4_RIGHT: {"bL-R": "tR-L", "tR-L": "bR-B", "bR-B": "bL-R"},
+            S4_LEFT: {"bR-L": "tL-R", "tL-R": "bL-B", "bL-B": "bR-L"},
+            S4_BOT_A: {"bB-L": "bR-B", "bR-B": "bL-R", "bL-R": "bB-L"},
+            S4_BOT_B: {"bB-R": "bL-B", "bL-B": "bR-L", "bR-L": "bB-R"},
+            S4_PARITY: {"tR-L": "tL-B", "tL-B": "tR-L", "tR-B": "tL-R", "tL-R": "tR-B"},
+            S4_PARITY_BOT: {"bB-L": "bR-B", "bR-B": "bB-L", "bB-R": "bR-L", "bR-L": "bB-R"}}
+    for seq, mv in want.items():
+        st = apply(IDENT, notation(seq))
+        got = {flat_slot(cell(h)): flat_slot(cell(p)) for p, h in st.items()
+               if is_flat_edge(cell(h)) and cell(p) != cell(h)}
+        assert got == mv, (seq, got)
+        assert all(is_corner(cell(p)) or is_flat_edge(cell(p)) or cell(p) == cell(h)
+                   or SOLVED[p] == SOLVED[h] for p, h in st.items()), seq
+        col = apply(SOLVED, notation(seq))
+        assert keeps_steps_1_2(col) and all(col[p][0] == p[0] for p in PLACES if plain(cell(p))), seq
+
+
+@check("step 4 recipe: from random mixes, the top edges with the right/left tools, then the bottom "
+       "with the bottom tools (once or twice each), after the parity sequence if two are swapped")
+def _():
+    import random
+    rnd = random.Random(4)
+    gens = ["U", "D", "R", "L", "B", C1, C2, S4_PARITY]
+    npar = 0
+    for _ in range(200):
+        st = IDENT
+        for _ in range(25):
+            st = apply(st, notation(rnd.choice(gens)))
+        used, st = s4_solve(st)
+        npar += S4_PARITY_BOT in used
+        assert all(flat_paired(st, e) for e in ("tR", "tB", "tL", "bR", "bB", "bL")), used
+    assert 40 < npar < 160, npar
+
+
+
+# ---- step 5: the side edges in place -----------------------------------------------
+S5_FLIP = "R L R L B L B L"                       # leaflet step 5: (R L R L)(B L B L)
+
+
+def turn_names(seq, k):
+    """The same sequence with the whole puzzle turned k thirds round, top still on top:
+    R -> B -> L -> R in the names (U, D and the inner-layer prefixes stay)."""
+    rot = {"R": "B", "B": "L", "L": "R"}
+    out = []
+    for t in seq.split():
+        base = t.rstrip("'")
+        for _ in range(k):
+            base = base[:-1] + rot.get(base[-1], base[-1]) if base[-1] in "RBL" else base
+        out.append(base + t[len(t.rstrip("'")):])
+    return " ".join(out)
+
+
+def side_edges_ok(st):
+    """Each side edge in its place, right way up: its stickers match the faces they are on."""
+    return all(st[p][0] == p[0] for p in PLACES if is_side_edge(cell(p)))
+
+
+@check("step 5: (R L R L)(B L B L) turns the back-right and back-left edges upside down in place; "
+       "it moves no top or bottom edge or centre, only 4 corners besides")
+def _():
+    st = apply(SOLVED, notation(S5_FLIP))
+    moved = {cell(p) for p in PLACES if st[p] != p[0]}
+    assert {edge_slot(c)[:-1] for c in moved if is_side_edge(c)} == {"BR", "BL"}
+    assert all(is_side_edge(c) or is_corner(c) for c in moved)
+    assert sum(1 for c in moved if is_corner(c)) == 4
+
+
+def s5_solve(st):
+    """Place the side edges with R, L, B; then flip the two upside-down ones, if any."""
+    used = []
+
+    def do(seq):
+        nonlocal st
+        used.append(seq)
+        st = apply(st, notation(seq))
+
+    def at(slot):                                 # the faces the middle piece there belongs to
+        return edge_slot(cell(st[SPOT_E[slot]]))[:-1]
+
+    if at("FM") != "F":
+        do("R" if at("BRM") == "F" else "L")
+    if at("BRM") != "BR":
+        do("B")
+    if not side_edges_ok(st):
+        for k in range(3):                        # turn the puzzle so the good edge is in front
+            trial = apply(st, notation(turn_names(S5_FLIP, k)))
+            if side_edges_ok(trial):
+                used.append(turn_names(S5_FLIP, k))
+                st = trial
+                break
+    return used, st
+
+
+SPOT_E = {edge_slot(cell(p)): p for p in PLACES if is_side_edge(cell(p)) and edge_slot(cell(p)).endswith("M")}
+
+
+@check("step 5 recipe: after steps 1-4, at most two of R, L, B put the side edges in place; then "
+       "they are all right way up, or exactly two are upside down and the flip fixes them")
+def _():
+    import random
+    rnd = random.Random(5)
+    for _ in range(200):
+        st = IDENT
+        for _ in range(15):
+            st = apply(st, notation(rnd.choice(["R", "L", "B", "U", "D", "U'", "D'"])))
+        used, st = s5_solve(st)
+        assert side_edges_ok(st), used
+
 if __name__ == "__main__":
     print(len(PLACES), "sticker places")
     for name, fn in CHECKS:

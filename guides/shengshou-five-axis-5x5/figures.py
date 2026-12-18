@@ -244,59 +244,90 @@ def cycle_arrows(f, before, after, t, only):
     for p, h in before.items():
         if m.cell(h) in only and where[h] != m.cell(p):
             moves[m.cell(p)] = where[h]
-    f.p.append('<defs><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="3.2" '
-               'markerHeight="3.2" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#f08a24"/></marker></defs>')
     for c0, c1 in moves.items():
-        (x0, y0), (x1, y1) = at(c0), at(c1)
-        d = math.hypot(x1 - x0, y1 - y0)
-        ux, uy = (x1 - x0) / d, (y1 - y0) / d
-        x0, y0, x1, y1 = x0 + ux * 6, y0 + uy * 6, x1 - ux * 9, y1 - uy * 9
-        f.p.append(f'<line x1="{x0:.1f}" y1="{y0:.1f}" x2="{x1:.1f}" y2="{y1:.1f}" stroke="{BODY}" '
-                   f'stroke-width="7" stroke-linecap="round"/>')
-        f.p.append(f'<line x1="{x0:.1f}" y1="{y0:.1f}" x2="{x1:.1f}" y2="{y1:.1f}" stroke="#f08a24" '
-                   f'stroke-width="4" stroke-linecap="round" marker-end="url(#ah)"/>')
+        orange_arrow(f, *at(c0), *at(c1))
 
 
-def flat(f, st, face, cx, cy, size, grey):
-    """The top (face U) or bottom (face D) drawn flat, as you see it looking straight at it with
-    the front edge toward you (the bottom: looking up at it). The front corner is at the bottom."""
+def orange_arrow(f, x0, y0, x1, y1):
+    if not any('id="ah"' in q for q in f.p):
+        f.p.append('<defs><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="3.2" '
+                   'markerHeight="3.2" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#f08a24"/></marker></defs>')
+    d = math.hypot(x1 - x0, y1 - y0)
+    ux, uy = (x1 - x0) / d, (y1 - y0) / d
+    x0, y0, x1, y1 = x0 + ux * 6, y0 + uy * 6, x1 - ux * 9, y1 - uy * 9
+    f.p.append(f'<line x1="{x0:.1f}" y1="{y0:.1f}" x2="{x1:.1f}" y2="{y1:.1f}" stroke="{BODY}" '
+               f'stroke-width="7" stroke-linecap="round"/>')
+    f.p.append(f'<line x1="{x0:.1f}" y1="{y0:.1f}" x2="{x1:.1f}" y2="{y1:.1f}" stroke="#f08a24" '
+               f'stroke-width="4" stroke-linecap="round" marker-end="url(#ah)"/>')
+
+
+def flat(f, st, face, cx, cy, size, grey, rim=False):
+    """The top (face U) or bottom (face D) drawn flat, as seen from above with the front corner
+    at the bottom of the picture; the bottom as if seen through the top, so left stays left.
+    rim: also draw the side faces' row next to it, folded out flat, so an edge shows both colours."""
     k = size / m.W
     zt = m.ZH / 2 if face == "U" else -m.ZH / 2
     tri = [(cx + x * k, cy - y * k) for x, y in TRI]
     f.p.append(f'<polygon points="{" ".join(f"{a:.1f},{b:.1f}" for a, b in tri)}" fill="{BODY}" '
                f'stroke="{BODY}" stroke-width="3" stroke-linejoin="round"/>')
+    row = 4 if face == "U" else 0
+    centre = {}
     for place, poly in OUTLINE.items():
-        if place[0] != face:
+        if place[0] == face:
+            pts = [(cx + x * k, cy - y * k) for x, y, _ in shrink(poly)]
+            centre[m.cell(place)] = (sum(a for a, _ in pts) / len(pts), sum(b for _, b in pts) / len(pts))
+        elif rim and place[0] in m.SIDES and m.cell(place)[3] == row:
+            nx, ny = m.NORM[place[0]]
+            pts = [(cx + (x + nx * abs(zt - z)) * k, cy - (y + ny * abs(zt - z)) * k)
+                   for x, y, z in shrink(poly)]
+            band = [(cx + (x + nx * abs(zt - z)) * k, cy - (y + ny * abs(zt - z)) * k) for x, y, z in poly]
+            f.p.append(f'<polygon points="{" ".join(f"{a:.1f},{b:.1f}" for a, b in band)}" fill="{BODY}" '
+                       f'stroke="{BODY}" stroke-width="3" stroke-linejoin="round"/>')
+        else:
             continue
         home = st[place]
         col = GREY if grey(home) else HEX[home[0]]
-        pts = [(cx + x * k, cy - y * k) for x, y, _ in shrink(poly)]
         f.p.append(f'<polygon points="{" ".join(f"{a:.1f},{b:.1f}" for a, b in pts)}" fill="{col}"/>')
+    return centre
 
 
-def flat_pair(name, label, before, after, show, moves=""):
+def flat_pair(name, label, before, after, show, moves="", rim=False, arrows=False, lines=None):
     """Before -> after of the top and the bottom, drawn flat: top row the top, bottom row the bottom.
-    The moves and the arrow sit between the rows."""
-    f = Fig(720, 540, label)
+    The moves and the arrow sit between the rows. rim: with the side faces' rows folded out.
+    arrows: orange arrows on the before picture from each moved piece to where it goes."""
+    yt, yb, size, mid = (150, 470, 210, 300) if rim else (120, 400, 230, 268)
+    f = Fig(720, 640 if rim else 540, label)
     grey = lambda h: not show(h)
     f.text(165, 30, "Before", size=22, bold=True)
     f.text(555, 30, "After", size=22, bold=True)
+    pos = {}
     for x, st in ((165, before), (555, after)):
-        flat(f, st, "U", x, 120, 230, grey)
-        flat(f, st, "D", x, 400, 230, grey)
-    f.text(360, 140, "Top", size=20, bold=True, cls="muted")
-    f.text(360, 420, "Bottom", size=20, bold=True, cls="muted")
-    f.text(360, 444, "(from below)", size=16, cls="muted")
-    toks = moves.split()
-    n = -(-len(moves) // 12)
-    per = -(-len(toks) // n)
-    lines = [" ".join(toks[i:i + per]) for i in range(0, len(toks), per)]
+        ct = flat(f, st, "U", x, yt, size, grey, rim)
+        cb = flat(f, st, "D", x, yb, size, grey, rim)
+        if st is before:
+            pos = {**ct, **cb}
+    f.text(360, yt - 70 if rim else yt + 20, "Top", size=20, bold=True, cls="muted")
+    f.text(360, yb + 20, "Bottom", size=20, bold=True, cls="muted")
+    f.text(360, yb + 44, "(seen through", size=16, cls="muted")
+    f.text(360, yb + 64, "the top)", size=16, cls="muted")
+    if arrows:
+        where = {h: m.cell(p) for p, h in after.items()}
+        for c in sorted({m.cell(p) for p, h in before.items()
+                         if show(h) and where[h] != m.cell(p) and m.cell(p) in pos}):
+            h = next(h for p, h in before.items() if m.cell(p) == c)
+            orange_arrow(f, *pos[c], *pos[where[h]])
+    fs, step = (24, 28) if lines is None else (19, 23)
+    if lines is None:
+        toks = moves.split()
+        n = -(-len(moves) // 12)
+        per = -(-len(toks) // n)
+        lines = [" ".join(toks[i:i + per]) for i in range(0, len(toks), per)]
     for i, ln in enumerate(lines):
-        f.p.append(f'<text x="360" y="{268 - 28 * (len(lines) - 1 - i)}" font-size="24" font-weight="700" '
+        f.p.append(f'<text x="360" y="{mid - step * (len(lines) - 1 - i)}" font-size="{fs}" font-weight="700" '
                    f'class="ink" text-anchor="middle" xml:space="preserve" '
                    f'font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">{ln}</text>')
-    f.p.append('<line x1="300" y1="292" x2="404" y2="292" class="arrow" stroke-width="5"/>')
-    f.p.append('<polygon points="420,292 400,281 400,303" class="head"/>')
+    f.p.append(f'<line x1="300" y1="{mid + 24}" x2="404" y2="{mid + 24}" class="arrow" stroke-width="5"/>')
+    f.p.append(f'<polygon points="420,{mid + 24} 400,{mid + 13} 400,{mid + 35}" class="head"/>')
     f.save(name)
 
 
@@ -489,11 +520,11 @@ def main():
     # step 3: the top and bottom centres, drawn flat. Coloured: the plain centre pieces
     s3show = lambda h: m.plain(m.cell(h))
     f = Fig(560, 280, "Goal of step 3: the six centre pieces of the top are yellow and the six of the "
-            "bottom white (the bottom seen from below). Everything else is grey.")
+            "bottom white (the bottom drawn as if seen through the top, so left stays left). Everything else is grey.")
     flat(f, I, "U", 140, 120, 210, lambda h: not s3show(h))
     flat(f, I, "D", 420, 120, 210, lambda h: not s3show(h))
     f.text(140, 268, "Top", size=20, bold=True)
-    f.text(420, 268, "Bottom, from below", size=20, bold=True)
+    f.text(420, 268, "Bottom, seen through the top", size=20, bold=True)
     f.save("goal3.svg")
     for nm, seq, what in (("s3-case1.svg", m.S3_CASE1, "a white corner piece at the back-right of the top and "
                            "a yellow one at the front of the bottom"),
@@ -504,6 +535,59 @@ def main():
         mv = m.notation(seq)
         flat_pair(nm, f"Step 3: {seq}. Before: {what}. After: top all yellow, bottom all white.",
                   m.apply(I, m.inverse(mv)), I, show=s3show, moves=seq)
+
+    # step 4: the top and bottom edges, drawn flat with the side faces' rows folded out
+    s4show = lambda h: m.is_flat_edge(m.cell(h))
+    f = Fig(600, 330, "Goal of step 4: on each top and bottom edge the three pieces between the corners "
+            "show the same two colours. The edges need not be in their places yet: here the right face "
+            "has been turned, so the yellow/red and white/red edges have changed places. Top and bottom "
+            "drawn flat, with the side faces' rows folded out; the bottom as if seen through the top. "
+            "Everything else is grey.")
+    g4 = m.apply(I, "R")
+    flat(f, g4, "U", 150, 140, 190, lambda h: not s4show(h), rim=True)
+    flat(f, g4, "D", 450, 140, 190, lambda h: not s4show(h), rim=True)
+    f.text(150, 318, "Top", size=20, bold=True)
+    f.text(450, 318, "Bottom, seen through the top", size=20, bold=True)
+    f.save("goal4.svg")
+    f = Fig(600, 330, "Goal of 4a: the three top edges paired: on each, the three pieces between the corners "
+            "show the same two colours. Here the top has been turned, so the edges are not in their places "
+            "yet, and that is fine. The bottom edges are grey: they come in 4b.")
+    g4a = m.apply(I, "U")
+    top4 = lambda h: s4show(h) and m.cell(h)[3] == 4
+    flat(f, g4a, "U", 150, 140, 190, lambda h: not top4(h), rim=True)
+    flat(f, g4a, "D", 450, 140, 190, lambda h: not top4(h), rim=True)
+    f.text(150, 318, "Top", size=20, bold=True)
+    f.text(450, 318, "Bottom, seen through the top", size=20, bold=True)
+    f.save("goal4a.svg")
+    for nm, seq, what in (("s4-right.svg", m.S4_RIGHT, "the piece at the front end of the bottom-left edge "
+                           "goes to the front end of the top-right edge"),
+                          ("s4-left.svg", m.S4_LEFT, "the piece at the front end of the bottom-right edge "
+                           "goes to the front end of the top-left edge"),
+                          ("s4-bot-a.svg", m.S4_BOT_A, "three bottom end pieces go round: back edge to right "
+                           "edge, right to left, left to back"),
+                          ("s4-bot-b.svg", m.S4_BOT_B, "the other three bottom end pieces go round: back edge "
+                           "to left edge, left to right, right to back"),
+                          ("s4-parity.svg", m.S4_PARITY_BOT, "the end pieces of the bottom-right and "
+                           "bottom-back edges swap")):
+        mv = m.notation(seq)
+        # the moves in the picture, one group a line, as the page writes them
+        groups = {m.S4_RIGHT: ["D' " + m.C1, "D " + m.C1], m.S4_LEFT: ["D " + m.C2, "D' " + m.C2],
+                  m.S4_BOT_A: ["R " + m.C1, "D " + m.C1, "D' R"], m.S4_BOT_B: ["L " + m.C2, "D' " + m.C2, "D L"]}
+        xb = m.S4_X.replace("L", "B")
+        groups[m.S4_PARITY_BOT] = [xb, "D", xb, "D'", xb]
+        assert " ".join(groups[seq]) == seq
+        flat_pair(nm, f"Step 4: {seq}. {what[0].upper() + what[1:]}.",
+                  m.apply(I, m.inverse(mv)), I, show=s4show, moves=seq, rim=True, arrows=True,
+                  lines=groups[seq])
+
+    # step 5: the side edges in place. Coloured: side centres and side edges
+    views("goal5.svg", "Goal of step 5: the three side edges in their places and the right way up, so each "
+          "side face is one colour between its top and bottom rows. Top and bottom are grey.",
+          I, grey=lambda h: not s2show(h))
+    mv = m.notation(m.S5_FLIP)
+    pair("s5-flip.svg", f"Step 5: {m.S5_FLIP}. Before: the back-right and back-left edges are upside down. "
+         "After: they are the right way up.",
+         m.apply(I, m.inverse(mv)), I, show=s2show, moves=m.S5_FLIP, full=True)
 
     # step 6: bottom edges
     g6 = lambda h: top(h) or bottom_corner(h)
