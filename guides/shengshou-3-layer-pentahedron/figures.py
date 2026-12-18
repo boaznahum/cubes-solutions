@@ -14,6 +14,7 @@ import model as m
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "img")
+OVER = True        # True: drawn as held white on top (steps 1 and 2); False: yellow on top (step 3)
 
 STYLE = """<style>
 .ln{stroke:#1f1f1c}.ink{fill:#1f1f1c}.muted{fill:#6b6a64}
@@ -180,7 +181,7 @@ def puzzle(f, st, ox, oy, s=120, hot=(), track=(), grey=lambda home: False, thin
             continue
         poly = _rot_pts(poly, turn)
         home = st[place]
-        col = GREY if grey(home) else HEX[home[0]]
+        col = GREY if grey(home) else HEX[m.HOLD_OVER[home[0]] if OVER else home[0]]
         f.p.append(f'<polygon points="{pstr(shrink(poly), ox, oy, s)}" fill="{col}"/>')
         c = m.cell(place)
         if c in track:
@@ -259,78 +260,98 @@ def icon():
     print("wrote img/icon.svg")
 
 
+def turn_pic(name, label, x):
+    """The same puzzle before and after turning it over like a steering wheel."""
+    global OVER
+    f = Fig(560, 320, label)
+    OVER = True
+    puzzle(f, x, 140, 160)
+    OVER = False
+    puzzle(f, m.turn_over(x), 420, 160)
+    f.arrow(250, 310, 150)
+    f.text(280, 128, "turn over", size=15, bold=True)
+    f.text(140, 300, "White on top", size=22, bold=True)
+    f.text(420, 300, "Yellow on top", size=22, bold=True)
+    f.save(name)
+
+
 def main():
+    global OVER
     os.makedirs(OUT, exist_ok=True)
     I = m.IDENT
-    kind = lambda h: m.kind(m.cell(h))
-    top = lambda h: m.cell(h)[3] == 2
-    side_only = lambda h: kind(h) not in ("side edge", "side centre")     # step 1: grey the rest
-    bottom_corner = lambda h: kind(h) == "corner" and m.cell(h)[3] == 0
-    g2 = lambda h: top(h) or bottom_corner(h)
     P = m.PIECE
+    kind = lambda h: m.kind(m.cell(h))
+    sides = lambda h: kind(h) in ("side edge", "side centre")
+    g1 = lambda h: not sides(h)
+    g2a = lambda h: not (sides(h) or (m.cell(h)[3] == 2 and kind(h) in ("edge", "centre")))
+    g2 = lambda h: m.cell(h)[3] == 0
+    at = lambda st, nm: m.cell(st[next(p for p in m.PLACES if m.cell(p) == P[nm])])   # the piece at a place
 
-    single("solved.svg", "The puzzle solved, seen from the front edge and a little above: "
-           "yellow top, green left face, red right face.", I)
+    OVER = True        # steps 1 and 2: white on top, red left, green right
+    single("solved.svg", "The puzzle solved, held white on top: white top, red left face, green right face.", I)
     before_after("move-u.svg", "U: the top layer turns a third of a turn clockwise, seen from above. "
-                 "The top row of the red face moves to the green face.", I, m.apply(I, "U"),
+                 "The top row of the green face moves to the red face.", I, m.apply(I, "U"),
                  caption=("Solved", "After U"), moves="U")
-    before_after("move-r.svg", "R: the outer layer of the red face turns half round. Its top row goes "
-                 "to the bottom, the yellow stickers to the bottom, and the front side edge swaps with "
-                 "the red face's back side edge.", I, m.apply(I, "R"), caption=("Solved", "After R"), moves="R")
+    before_after("move-d.svg", "D: the bottom layer turns a third of a turn, clockwise as you look up at it. "
+                 "The bottom row of the red face moves to the green face.", I, m.apply(I, "D"),
+                 caption=("Solved", "After D"), moves="D")
+    before_after("move-r.svg", "R: the right face (green) turns half round. Its top row goes to the bottom, "
+                 "and the front side edge swaps with the one at the far end of the green face.",
+                 I, m.apply(I, "R"), caption=("Solved", "After R"), moves="R")
 
     # step 1
-    views("goal1a.svg", "Goal of 1a: each side edge between the two faces of its colours. Here the two "
-          "back side edges are flipped: that's fine for now. Everything but the side edges is grey.",
-          m.apply(I, m.inverse(m.FLIP)), grey=side_only)
-    before_after("s1-r.svg", "R: the green/red side edge is at the back of the red face. After R it is "
-                 "at the front.", m.apply(I, "R"), I, grey=side_only, track=[P["R-L"]], moves="R")
-    before_after("s1-l.svg", "L: the green/red side edge is at the back of the green face. After L it is "
-                 "at the front.", m.apply(I, "L"), I, grey=side_only, track=[P["R-L"]], moves="L")
-    before_after("s1-b.svg", "B, drawn turned so the blue face shows on the right: the red/blue side edge "
-                 "is at the far end of the blue face. After B it is in front, between red and blue.",
-                 m.apply(I, "B"), I, grey=side_only, track=[P["R-B"]], moves="B", turn=1)
-    views("goal1.svg", "Goal of step 1: the three side edges in place and the right way round. "
-          "Everything else is grey.", I, grey=side_only)
-    before_after("s1-flip.svg", "R L R L B L B L, drawn turned so the blue face shows on the right. "
-                 "Before: the edges at both ends of the blue face are flipped (colours swapped). After: right.",
-                 m.apply(I, m.inverse(m.FLIP)), I, grey=side_only, moves=m.FLIP, turn=1)
+    views("goal1a.svg", "Goal of 1a: each side edge between the two faces of its colours. Here the two back "
+          "side edges are flipped: that's fine for now. Everything but the side edges is grey.",
+          m.apply(I, m.inverse(m.FLIP_SIDE)), grey=g1)
+    before_after("s1-r.svg", "R: the red/green side edge is at the far end of the green face. After R it is at "
+                 "the front.", m.apply(I, "R"), I, grey=g1, track=[P["R-L"]], moves="R")
+    before_after("s1-l.svg", "L: the red/green side edge is at the far end of the red face. After L it is at "
+                 "the front.", m.apply(I, "L"), I, grey=g1, track=[P["R-L"]], moves="L")
+    before_after("s1-b.svg", "B, drawn turned so the blue face shows on the right: the green/blue side edge is "
+                 "at the far end of the blue face. After B it is in front, between green and blue.",
+                 m.apply(I, "B"), I, grey=g1, track=[P["R-B"]], moves="B", turn=1)
+    views("goal1.svg", "Goal of step 1: the three side edges in place and the right way round. Everything "
+          "else is grey.", I, grey=g1)
+    before_after("s1-flip.svg", "R L R L B L B L, drawn turned so the blue face shows on the right. Before: the "
+                 "edges at both ends of the blue face are flipped (colours swapped). After: right.",
+                 m.apply(I, m.inverse(m.FLIP_SIDE)), I, grey=g1, moves=m.FLIP_SIDE, turn=1)
 
-    # step 2
-    views("goal2.svg", "Goal of step 2: the side edges and the three bottom edges in place. The top "
-          "layer and the bottom corners are grey.", I, grey=g2)
-    before_after("s2.svg", "R U' R. Before: the bottom of the red face holds a wrong edge; the white/red "
-                 "edge, outlined in orange, is in the top layer above the green face. After: it is at the "
-                 "bottom of the red face.", m.apply(I, m.inverse(m.STEP2)), I, grey=g2,
-                 track=[P["D-R"]], moves=m.STEP2)
-    pre = m.apply(I, "D")
-    before_after("s2-lift.svg", "R U' R to lift an edge. Before: the edge at the bottom of the red face, "
-                 "outlined, belongs somewhere else on the bottom. After: it is in the top layer.",
-                 pre, m.apply(pre, m.STEP2), grey=g2,
-                 track=[m.cell(pre[next(p for p in m.PLACES if m.cell(p) == P["D-R"])])], moves=m.STEP2)
+    # step 2: the first layer, on top
+    views("goal2a.svg", "Goal of 2a: the three white edges on top, each above the side face of its colour, "
+          "and the side edges still done. Corners and the bottom layer are grey.", I, grey=g2a)
+    before_after("s2a.svg", "R D R. Before: the top of the green face holds a wrong edge; the white/green edge, "
+                 "outlined in orange, is in the bottom layer under the red face. After: it is on top of the green face.",
+                 m.apply(I, m.inverse(m.FIRST_EDGE)), I, grey=g2a, track=[P["U-R"]], moves=m.FIRST_EDGE)
+    pre = m.apply(I, "U")
+    before_after("s2a-lift.svg", "R D R to lift an edge. Before: the white edge on top of the green face, "
+                 "outlined, belongs somewhere else on top. After: it is in the bottom layer.",
+                 pre, m.apply(pre, m.FIRST_EDGE), grey=g2a, track=[at(pre, "U-R")], moves=m.FIRST_EDGE)
+    views("goal2.svg", "Goal of step 2: the first layer done on top (white), and the side edges. The bottom "
+          "layer is grey.", I, grey=g2)
+    before_after("s2b.svg", "R D' R D R D R D' R D R. Before: the top front corner is wrong; its corner, outlined "
+                 "in orange, is at the back right of the bottom layer. After: it is in place.",
+                 m.apply(I, m.inverse(m.FIRST_CORNER)), I, grey=g2, track=[P["U-R-L"]], moves=m.FIRST_CORNER)
+    pre = m.apply(I, m.held(m.FIRST_CORNER, "B") + " " + m.held(m.FIRST_CORNER, "L"))
+    before_after("s2b-lift.svg", "R D' R D R D R D' R D R to lift a corner. Before: the top front corner, "
+                 "outlined, belongs elsewhere on top. After: it is in the bottom layer.",
+                 pre, m.apply(pre, m.FIRST_CORNER), grey=g2, track=[at(pre, "U-R-L")], moves=m.FIRST_CORNER)
 
-    # step 3
-    single("goal3.svg", "Goal of step 3: everything below the top layer done. The top layer is grey.",
-           I, grey=top)
-    before_after("s3.svg", "R U R U' R U' R U R U' R. Before: the bottom front corner is wrong; its corner, "
-                 "outlined in orange, is at the back right of the top. After: it is in place.",
-                 m.apply(I, m.inverse(m.STEP3)), I, grey=top, track=[P["D-R-L"]], moves=m.STEP3)
-    pre = m.apply(I, m.held(m.STEP3, "B") + " " + m.held(m.STEP3, "L"))
-    wrong = m.cell(pre[next(p for p in m.PLACES if m.cell(p) == P["D-R-L"])])
-    before_after("s3-lift.svg", "R U R U' R U' R U R U' R to lift a corner. Before: the bottom front corner, "
-                 "outlined, belongs elsewhere on the bottom. After: it is in the top layer.",
-                 pre, m.apply(pre, m.STEP3), grey=top, track=[wrong], moves=m.STEP3)
-
-    # step 4
-    single("goal4.svg", "Goal of step 4: the puzzle solved.", I)
-    before_after("s4-u.svg", "U: before, the top edges are one place off. After U they match the side faces.",
-                 m.apply(I, "U'"), I, moves="U")
-    before_after("s4-cw.svg", "Case 1. Before: the three top corners each need to go one place clockwise, "
+    # step 3: turned over, yellow on top
+    y = m.apply(I, m.inverse(m.LAST_CW))          # top corners need to go clockwise
+    y0 = m.apply(y, "U'")                         # ... and the top layer is one place off
+    turn_pic("s3-over.svg", "Turning over like a steering wheel: the front edge still points at you. Before: "
+             "white on top, the first layer done. After: yellow on top, green left, red right; the white layer "
+             "is now at the bottom.", m.turn_over(y0))
+    OVER = False
+    single("goal3.svg", "Goal of step 3: the puzzle solved, yellow on top.", I)
+    before_after("s3-u.svg", "U: before, the top layer is one place off. After U the top edges match the side "
+                 "faces.", y0, y, moves="U")
+    before_after("s3-cw.svg", "Case 1. Before: the three top corners each need to go one place clockwise, seen "
+                 "from above. After the sequence they are in place.", y, I, moves=m.LAST_CW)
+    before_after("s3-acw.svg", "Case 2. Before: the three top corners each need to go one place anticlockwise, "
                  "seen from above. After the sequence they are in place.",
-                 m.apply(I, m.inverse(m.STEP4_CW)), I, moves=m.STEP4_CW)
-    before_after("s4-acw.svg", "Case 2. Before: the three top corners each need to go one place "
-                 "anticlockwise, seen from above. After the sequence they are in place.",
-                 m.apply(I, m.inverse(m.STEP4_ACW)), I, moves=m.STEP4_ACW)
-    icon()
+                 m.apply(I, m.inverse(m.LAST_ACW)), I, moves=m.LAST_ACW)
+    icon()          # yellow on top, like the menu's other pictures
 
 
 if __name__ == "__main__":
