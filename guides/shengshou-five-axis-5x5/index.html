@@ -20,16 +20,44 @@
   <nav class="toc-box" id="contents" aria-labelledby="contents-title">
   <h2 id="contents-title">Contents</h2>
   <ol class="toc">
-    <li><a href="#puzzle">The puzzle</a></li>
-    <li><a href="#moves">How to hold it, and the moves</a></li>
-    <li><a href="#steps">The story: all 8 steps</a></li>
-    <li><a href="#step1">Step 1: the side centres</a></li>
-    <li><a href="#step2">Step 2: pair the side edges</a></li>
-    <li><a href="#step6">Step 6: the bottom edges</a></li>
-    <li><a href="#step7">Step 7: the bottom corners</a></li>
-    <li><a href="#step8">Step 8: the top corners</a></li>
-    <li><a href="#no-twist">Why the corners never twist</a></li>
-    <li><a href="#sources">Sources and assumptions</a></li>
+    <li><a href="#puzzle">The puzzle</a>
+    </li>
+    <li><a href="#moves">How to hold it, and the moves</a>
+    </li>
+    <li><a href="#steps">The story: all 8 steps</a>
+      <ol>
+        <li><a href="#parity">The one parity case: the last two edges of step 4</a></li>
+      </ol></li>
+    <li><a href="#step1">Step 1: the side centres</a>
+      <ol>
+        <li><a href="#step1-first">1a. The first cross</a></li>
+        <li><a href="#step1-crosses">1b. The second and third crosses</a></li>
+        <li><a href="#step1-corners">1c. The centre corners</a></li>
+      </ol></li>
+    <li><a href="#step2">Step 2: pair the side edges</a>
+      <ol>
+        <li><a href="#step2-wings">Which wing goes where</a></li>
+        <li><a href="#step2-tools">The four tools</a></li>
+        <li><a href="#step2-recipe">The recipe</a></li>
+      </ol></li>
+    <li><a href="#step3">Step 3: the top and bottom centres</a>
+      <ol>
+        <li><a href="#step3-corner-pieces">Corner pieces</a></li>
+        <li><a href="#step3-side-pieces">Side pieces</a></li>
+      </ol></li>
+    <li><a href="#step6">Step 6: the bottom edges</a>
+    </li>
+    <li><a href="#step7">Step 7: the bottom corners</a>
+    </li>
+    <li><a href="#step8">Step 8: the top corners</a>
+      <ol>
+        <li><a href="#case1">Case 1: the corners need to go clockwise</a></li>
+        <li><a href="#case2">Case 2: the corners need to go anticlockwise</a></li>
+      </ol></li>
+    <li><a href="#no-twist">Why the corners never twist</a>
+    </li>
+    <li><a href="#sources">Sources and assumptions</a>
+    </li>
   </ol>
   </nav>
 
@@ -87,6 +115,8 @@
     <tr><td><a href="#step8">8. Top layer</a></td><td>Step 7</td><td>Solved</td><td>No: two corners swapped can't happen</td></tr>
   </table>
   <p>Step 1 and steps 6 to 8 are written out below. Steps 2 to 5 are being written.</p>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+
   <h3 id="parity">The one parity case: the last two edges of step 4</h3>
   <p>When two top or bottom edges are left, each has a matching pair of outer pieces, but the pair belongs to the other edge: it looks as if the two edges' middle pieces were swapped. Normal pairing can't fix that. The leaflet's last step 4 sequence does, and with only two edges left, this is the only case there is. It comes from a hidden swap among the plain yellow or white centre pieces, which you can't see in step 3.</p>
   <p>Nowhere else can a parity case come up: every turn swaps the corners an even number of times, and it swaps the side edges' pieces in a way that never leaves one side edge upside down on its own.</p>
@@ -102,10 +132,12 @@
   </ul>
   <p class="note"><strong>The colour order takes care of itself.</strong> The three middle pieces never swap two of them; they only go round together. So their order round the puzzle is always the right one, and building each face round its own middle piece always gives the right scheme. It shows up in step 3: yellow goes on the top where, looking down, the sides go green → blue → red clockwise (white on the other end).</p>
   <p>The order, as in the tutorial leaflet: one cross, then the other two crosses, then the centre corners.</p>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h3 id="step1-first">1a. The first cross</h3>
   <p><strong>Goal: the first cross (the middle piece and the 4 pieces around it) is one colour, on the back face.</strong> Build it on any side face with any moves, as on a big cube. Then turn the whole puzzle, top still on top, so that face is at the <strong>back</strong>. Here it is the blue face. The tools of 1b never touch the back face's centre.</p>
   <figure><img src="img/goal1a.svg" alt="The goal of 1a. From the front everything is grey. Turned so the back face shows: the blue cross."><figcaption>The goal of 1a: the blue cross at the back. From the front nothing is done yet. Grey: doesn't matter yet, the centre corners too.</figcaption></figure>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h3 id="step1-crosses">1b. The second and third crosses</h3>
   <p><strong>Goal: the left (green) and right (red) faces have their crosses too.</strong> Starts from 1a: the blue cross at the back, which stays done.</p>
@@ -134,6 +166,7 @@
     <li><strong><code>TB R TB</code></strong>: the left columns swap. Both crosses are done.
       <figure><img src="img/s1-ex4.svg" alt="Before the column swap: a green piece left of the red face's middle and a red piece left of the green face's middle. After: both crosses are one colour."></figure></li>
   </ol>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h3 id="step1-corners">1c. The centre corners</h3>
   <p><strong>Goal: the whole 3 by 3 block of each side face one colour.</strong> Starts from 1b: the three crosses done.</p>
@@ -163,6 +196,7 @@
   <figure><img src="img/goal2.svg" alt="The goal of step 2, from the front and turned so the back face shows: each upright edge's three middle pieces match, the side centres are done, top and bottom are grey. Here the blue/red edge is at the front, upside down."><figcaption>The goal: each edge's three pieces match. Here the blue and red edge is at the front, upside down. That is fine for now. Grey: doesn't matter yet.</figcaption></figure>
   <p><strong>The names.</strong> Each side edge has an <strong>upper wing</strong>, a <strong>middle piece</strong> and a <strong>lower wing</strong>. The front edge is the one pointing at you. The other two are the <strong>back-right</strong> and <strong>back-left</strong> edges.</p>
   <p><strong>Moves that keep step 1:</strong> <code>R</code>, <code>L</code> and <code>B</code>. Each turns a whole outer layer half round: it swaps two side edges and turns them upside down, but keeps each edge's pieces together and each face's centre block one colour. Turning the whole puzzle is fine too.</p>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h3 id="step2-wings">Which wing goes where</h3>
   <p>The front middle piece decides which two wings the front edge needs. They are the two wings with its colours, and they are not the same:</p>
@@ -206,6 +240,36 @@
   <p class="note">The tools are the leaflet's two step 2 cases, written in this page's notation (its <code>TU</code>, <code>TD</code> are <code>MU</code>, <code>MD</code> here). The leaflet shows the two cases and says other cases can be turned into them; the <code>B</code> versions and the recipe are ours, checked on the model.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
+  <h2 id="step3">Step 3: the top and bottom centres</h2>
+  <p><strong>Goal: the six centre pieces of the top are yellow and the six of the bottom are white.</strong> Starts from step 2: side centres done, side edges paired.</p>
+  <figure><img src="img/goal3.svg" alt="The goal of step 3, the top and the bottom drawn flat: the six centre pieces of the top are yellow, the six of the bottom white. Everything else is grey."><figcaption>The goal, top and bottom drawn flat. The bottom is drawn as you see it looking up at it, front edge toward you. Grey: doesn't matter yet.</figcaption></figure>
+  <p><strong>Two kinds of piece.</strong> Three of the six centre pieces <strong>point at a corner</strong> (front, back-right, back-left); the other three sit <strong>by a side</strong> (by the right, back and left faces). The two kinds never mix, so each kind is done on its own.</p>
+  <p><strong>Set-up moves:</strong> <code>U</code> and <code>D</code>. They turn the top or bottom layer and keep steps 1 and 2.</p>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+
+  <h3 id="step3-corner-pieces">Corner pieces</h3>
+  <ol>
+    <li><code>U</code> until a white corner piece is at the <strong>back-right</strong> of the top.</li>
+    <li><code>D</code> until a yellow corner piece is at the <strong>front</strong> of the bottom.</li>
+    <li>Do case 1. Repeat until no white corner piece is on top.</li>
+  </ol>
+  <pre>TR U TR U' TR U' TR U TR U' TR</pre>
+  <figure><img src="img/s3-case1.svg" alt="Case 1. Before: on top, a white corner piece at the back-right; at the bottom, a yellow corner piece at the front. After: the top's centre pieces are all yellow and the bottom's all white."><figcaption>Case 1: the white corner piece goes down, a yellow one comes up.</figcaption></figure>
+  <p>Shortcut: with white corner pieces at the <strong>front and back-left</strong> of the top and yellow ones at the <strong>front and back-left</strong> of the bottom, case 3 swaps both pairs at once.</p>
+  <pre>ML MR ML MR</pre>
+  <figure><img src="img/s3-case3.svg" alt="Case 3. Before: on top, white corner pieces at the front and back-left; at the bottom, yellow ones at the front and back-left. After: top all yellow, bottom all white."><figcaption>Case 3: two corner pieces each way.</figcaption></figure>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+  <h3 id="step3-side-pieces">Side pieces</h3>
+  <ol>
+    <li><code>U</code> until a white side piece is <strong>by the right face</strong> on top.</li>
+    <li><code>D</code> until a yellow side piece is by the right face at the bottom.</li>
+    <li>Do case 2. Repeat until no white side piece is on top.</li>
+  </ol>
+  <pre>MR L MR TL MR ML</pre>
+  <figure><img src="img/s3-case2.svg" alt="Case 2. Before: on top, a white side piece by the right face; at the bottom, a yellow side piece by the right face. After: the top's centre pieces are all yellow and the bottom's all white."><figcaption>Case 2: the white side piece goes down, a yellow one comes up.</figcaption></figure>
+  <p>The cases are the leaflet's three step 3 cases. They also move top and bottom edge pieces and corners: those come in steps 4 to 8. The model checks that the recipe always ends with the top all yellow and the bottom all white, and never breaks steps 1 and 2 (150 random mixes).</p>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+
   <h2 id="step6">Step 6: the bottom edges</h2>
   <p><strong>Goal: the three bottom edges in place.</strong> The top layer and the bottom corners don't matter yet (grey).</p>
   <figure style="max-width:300px"><img src="img/goal6.svg" alt="The goal of step 6: the side faces are done except the top layer and the bottom corners, which are grey."><figcaption>The goal. Grey: doesn't matter yet.</figcaption></figure>
@@ -237,9 +301,13 @@
     <li>Now the three top corners are either all in place (done) or each one is one place off, all the same way round. Two corners swapped can't happen.</li>
     <li>Look down on the top. Pick the case by the way the corners need to go, then do its sequence. The hold doesn't matter: the sequence moves all three top corners.</li>
   </ol>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+
   <h3 id="case1">Case 1: the corners need to go clockwise</h3>
   <pre>R U R U R U R U' R U R U R U R</pre>
   <figure><img src="img/step8-case1.svg" alt="Before: the three top corners are each one place off. After the sequence the puzzle is solved. The three top corners are outlined."><figcaption>Seen from above, each corner goes one place clockwise. Nothing else moves.</figcaption></figure>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+
   <h3 id="case2">Case 2: the corners need to go anticlockwise</h3>
   <pre>R U' R U' R U' R U R U' R U' R U' R</pre>
   <figure><img src="img/step8-case2.svg" alt="Before: the three top corners are each one place off the other way. After the sequence the puzzle is solved. The three top corners are outlined."><figcaption>Seen from above, each corner goes one place anticlockwise. This is case 1 backwards.</figcaption></figure>

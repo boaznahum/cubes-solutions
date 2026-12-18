@@ -44,6 +44,8 @@ figcaption { color: var(--muted); font-size: .9rem; margin-top: 6px; }
 .toc-box { border: 1px solid var(--line); background: var(--card); border-radius: 8px; padding: 8px 14px; margin: 0 0 20px; }
 .toc-box h2 { margin: 0; padding: 0; border: 0; font-size: 1rem; }
 .toc { columns: 2; padding-left: 20px; margin: 6px 0; }
+.toc > li { break-inside: avoid-column; }
+.toc ol { list-style: lower-alpha; padding-left: 18px; margin: 2px 0 4px; font-size: .94em; }
 .back { text-align: right; font-size: .85rem; margin: 16px 0 0; }
 .back a { text-decoration: none; }
 @media (max-width: 560px) { .toc { columns: 1; } }

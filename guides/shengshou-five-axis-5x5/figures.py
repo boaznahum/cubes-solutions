@@ -257,6 +257,49 @@ def cycle_arrows(f, before, after, t, only):
                    f'stroke-width="4" stroke-linecap="round" marker-end="url(#ah)"/>')
 
 
+def flat(f, st, face, cx, cy, size, grey):
+    """The top (face U) or bottom (face D) drawn flat, as you see it looking straight at it with
+    the front edge toward you (the bottom: looking up at it). The front corner is at the bottom."""
+    k = size / m.W
+    zt = m.ZH / 2 if face == "U" else -m.ZH / 2
+    tri = [(cx + x * k, cy - y * k) for x, y in TRI]
+    f.p.append(f'<polygon points="{" ".join(f"{a:.1f},{b:.1f}" for a, b in tri)}" fill="{BODY}" '
+               f'stroke="{BODY}" stroke-width="3" stroke-linejoin="round"/>')
+    for place, poly in OUTLINE.items():
+        if place[0] != face:
+            continue
+        home = st[place]
+        col = GREY if grey(home) else HEX[home[0]]
+        pts = [(cx + x * k, cy - y * k) for x, y, _ in shrink(poly)]
+        f.p.append(f'<polygon points="{" ".join(f"{a:.1f},{b:.1f}" for a, b in pts)}" fill="{col}"/>')
+
+
+def flat_pair(name, label, before, after, show, moves=""):
+    """Before -> after of the top and the bottom, drawn flat: top row the top, bottom row the bottom.
+    The moves and the arrow sit between the rows."""
+    f = Fig(720, 540, label)
+    grey = lambda h: not show(h)
+    f.text(165, 30, "Before", size=22, bold=True)
+    f.text(555, 30, "After", size=22, bold=True)
+    for x, st in ((165, before), (555, after)):
+        flat(f, st, "U", x, 120, 230, grey)
+        flat(f, st, "D", x, 400, 230, grey)
+    f.text(360, 140, "Top", size=20, bold=True, cls="muted")
+    f.text(360, 420, "Bottom", size=20, bold=True, cls="muted")
+    f.text(360, 444, "(from below)", size=16, cls="muted")
+    toks = moves.split()
+    n = -(-len(moves) // 12)
+    per = -(-len(toks) // n)
+    lines = [" ".join(toks[i:i + per]) for i in range(0, len(toks), per)]
+    for i, ln in enumerate(lines):
+        f.p.append(f'<text x="360" y="{268 - 28 * (len(lines) - 1 - i)}" font-size="24" font-weight="700" '
+                   f'class="ink" text-anchor="middle" xml:space="preserve" '
+                   f'font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">{ln}</text>')
+    f.p.append('<line x1="300" y1="292" x2="404" y2="292" class="arrow" stroke-width="5"/>')
+    f.p.append('<polygon points="420,292 400,281 400,303" class="head"/>')
+    f.save(name)
+
+
 def pair(name, label, before, after, show, moves="", cycle=(), full=False):
     """Before -> after as the tutorial leaflet draws it: two close-ups of the side centres side by
     side, the moves over the arrow, and only the pieces that matter in colour.
@@ -442,6 +485,25 @@ def main():
              "the front's upper wing goes to its bottom, and the front's lower wing goes to the back slot.",
              m.apply(I, m.inverse(mv)), I, show=s2show, moves=seq, full=True,
              cycle={m.cell(h) for p, h in m.apply(I, mv).items() if m.cell(p) != m.cell(h)})
+
+    # step 3: the top and bottom centres, drawn flat. Coloured: the plain centre pieces
+    s3show = lambda h: m.plain(m.cell(h))
+    f = Fig(560, 280, "Goal of step 3: the six centre pieces of the top are yellow and the six of the "
+            "bottom white (the bottom seen from below). Everything else is grey.")
+    flat(f, I, "U", 140, 120, 210, lambda h: not s3show(h))
+    flat(f, I, "D", 420, 120, 210, lambda h: not s3show(h))
+    f.text(140, 268, "Top", size=20, bold=True)
+    f.text(420, 268, "Bottom, from below", size=20, bold=True)
+    f.save("goal3.svg")
+    for nm, seq, what in (("s3-case1.svg", m.S3_CASE1, "a white corner piece at the back-right of the top and "
+                           "a yellow one at the front of the bottom"),
+                          ("s3-case2.svg", m.S3_CASE2, "a white side piece by the right face on top and a "
+                           "yellow one by the right face at the bottom"),
+                          ("s3-case3.svg", m.S3_CASE3, "white corner pieces at the front and back-left of the "
+                           "top and yellow ones at the front and back-left of the bottom")):
+        mv = m.notation(seq)
+        flat_pair(nm, f"Step 3: {seq}. Before: {what}. After: top all yellow, bottom all white.",
+                  m.apply(I, m.inverse(mv)), I, show=s3show, moves=seq)
 
     # step 6: bottom edges
     g6 = lambda h: top(h) or bottom_corner(h)

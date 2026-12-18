@@ -856,6 +856,88 @@ def _():
         assert all(edge_paired(st, e) for e in ("F", "BR", "BL"))
         assert all(st[p][0] == p[0] for p in PLACES if is_side_centre(cell(p)))
 
+
+# ---- step 3: the top and bottom centres ---------------------------------------------
+# Six plain pieces on top, six at the bottom. Three of each point at a corner ("V": next
+# to the front, back-right or back-left corner) and three sit by a side ("S": next to the
+# R, B or L face). The two kinds never mix.
+S3_CASE1 = "TR U TR U' TR U' TR U TR U' TR"     # leaflet step 3 case 1 (same in both notations)
+S3_CASE2 = "MR L MR TL MR ML"                    # leaflet step 3 case 2
+S3_CASE3 = "ML MR ML MR"                         # leaflet step 3 case 3
+
+
+def plain_spot(c):
+    """('top' or 'bot', 'V' or 'S', where): where = front / back-right / back-left for V, the face for S."""
+    lay = "top" if c[3] == 4 else "bot"
+    ones = [SIDES[i] for i in range(3) if c[i] == 1]
+    if len(ones) == 2:
+        return lay, "V", {"BR": "back-right", "BL": "back-left", "LR": "front"}["".join(sorted(ones))]
+    return lay, "S", ones[0]
+
+
+PSPOT = {plain_spot(cell(p)): p for p in PLACES if plain(cell(p))}
+
+
+def keeps_steps_1_2(st):
+    return (all(st[p][0] == p[0] for p in PLACES if is_side_centre(cell(p)))
+            and all(edge_paired(st, e) for e in ("F", "BR", "BL")))
+
+
+@check("step 3 cases keep steps 1 and 2; case 1 fixes a white corner piece at the top's back-right "
+       "with a yellow one at the bottom's front, case 2 the side pieces by the right face, case 3 two pairs")
+def _():
+    def swaps(seq):                               # the wrong pieces in the state each case fixes
+        st = apply(SOLVED, inverse(notation(seq)))
+        return sorted(plain_spot(cell(p)) for p in PLACES if plain(cell(p)) and st[p] != p[0])
+    for seq in (S3_CASE1, S3_CASE2, S3_CASE3):
+        assert keeps_steps_1_2(apply(IDENT, notation(seq))), seq
+    assert swaps(S3_CASE1) == [("bot", "V", "front"), ("top", "V", "back-right")]
+    assert swaps(S3_CASE2) == [("bot", "S", "R"), ("top", "S", "R")]
+    assert swaps(S3_CASE3) == sorted([("bot", "V", "front"), ("bot", "V", "back-left"),
+                                      ("top", "V", "front"), ("top", "V", "back-left")])
+
+
+def s3_solve(st):
+    """The step 3 recipe. Returns (moves, state)."""
+    used = []
+    wrong = lambda st, k: st[PSPOT[k]][0] != ("U" if k[0] == "top" else "D")
+
+    def do(seq):
+        nonlocal st
+        used.append(seq)
+        st = apply(st, notation(seq))
+
+    for kind, top_spot, bot_spot, case in (("V", "back-right", "front", S3_CASE1),
+                                           ("S", "R", "R", S3_CASE2)):
+        for _ in range(4):
+            if not any(wrong(st, ("top", kind, w)) for (l, k, w) in PSPOT if l == "top" and k == kind):
+                break
+            for _ in range(3):                    # U until a white piece is at the spot
+                if wrong(st, ("top", kind, top_spot)):
+                    break
+                do("U")
+            for _ in range(3):                    # D until a yellow piece is at the bottom spot
+                if wrong(st, ("bot", kind, bot_spot)):
+                    break
+                do("D")
+            do(case)
+    return used, st
+
+
+@check("step 3 recipe: from random mixes, U/D set-up and the case per kind put all yellow on "
+       "top and all white at the bottom, keeping steps 1 and 2")
+def _():
+    import random
+    rnd = random.Random(3)
+    gens = ["U", "D", "R", "L", "B", S3_CASE1, S3_CASE2, S3_CASE3]
+    for _ in range(150):
+        st = IDENT
+        for _ in range(20):
+            st = apply(st, notation(rnd.choice(gens)))
+        _, st = s3_solve(st)
+        assert all(st[p][0] == p[0] for p in PLACES if plain(cell(p)))
+        assert keeps_steps_1_2(st)
+
 if __name__ == "__main__":
     print(len(PLACES), "sticker places")
     for name, fn in CHECKS:

@@ -17,9 +17,9 @@ Read `README.md` first (purpose, layout, how to add a puzzle). Then read the REA
 - Pages are plain HTML using `guides/assets/style.css`. They must work at phone width and in dark mode. No build step and no third-party or remote scripts. Our own scripts are fine: the shared animation player `guides/assets/player.js`, and per-page data that `figures.py` generates from the model (e.g. `anim.js`; never edit it by hand). A page must still make sense without JavaScript: every animation sits next to a static picture of the same thing, and players are hidden in print.
 - Every guide page (puzzle or technique) has, like `guides/star-square-1/index.html`:
   - a Print button in the crumb line: `<button type="button" class="print-btn" onclick="window.print()">Print</button>`;
-  - a contents box right after the opening text: `<nav class="toc-box" id="contents">` with `<h2 id="contents-title">Contents</h2>` and an `<ol class="toc">` linking every section. Every section `<h2>` has an `id`;
-  - a `<p class="back"><a href="#contents">↑ Contents</a></p>` at the end of each section.
-  When you add, rename or remove a section, update the contents list and the back links. Print styles and page numbers ("Page N of M") come from `style.css`; keep them working.
+  - a contents box right after the opening text: `<nav class="toc-box" id="contents">` with `<h2 id="contents-title">Contents</h2>` and an `<ol class="toc">` linking every section **and every sub-section** (each `<h3>`, in a nested `<ol>` under its section). Every `<h2>` and `<h3>` has an `id`;
+  - a `<p class="back"><a href="#contents">↑ Contents</a></p>` at the end of each section **and each sub-section**, so the reader is never more than a screen or two from the contents (Boaz, 2026-12-18).
+  When you add, rename or remove a section or sub-section, update the contents list and the back links. Print styles and page numbers ("Page N of M") come from `style.css`; keep them working.
 - Figures' dark-mode colours go in `@media screen and (prefers-color-scheme: dark)` in `figures.py`, never plain `prefers-color-scheme`, so printed figures stay dark-on-white.
 - Show what a sequence does with a picture (before and after, drawn from the model), not a table or a list of arrows in words. Humans read pictures; a table of "RD → L, L → LD" is no use to them.
 - In every before → after picture, write the moves in the picture, next to the arrow, so the reader sees the sequence and what it does together (Boaz, 2026-12-18). The text can repeat them, but never only the text.
