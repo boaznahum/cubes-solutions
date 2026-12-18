@@ -585,22 +585,24 @@ def main():
              f"at the bottom, at the front. Arrow: {what}. After: the top edge is filled. "
              "Only the top edges and that piece are in colour.",
              m.apply(I, m.inverse(mv)), I, show=top_edge, moves=seq, cycle={home}, box=lambda c: True)
-    for nm, seq, what in (("s4-bot-a.svg", m.S4_BOT_A, "three bottom end pieces go round: back edge to right "
-                           "edge, right to left, left to back"),
-                          ("s4-bot-b.svg", m.S4_BOT_B, "the other three bottom end pieces go round: back edge "
-                           "to left edge, left to right, right to back"),
-                          ("s4-parity.svg", m.S4_PARITY_BOT, "the end pieces of the bottom-right and "
-                           "bottom-back edges swap")):
-        mv = m.notation(seq)
-        # the moves in the picture, one group a line, as the page writes them
-        groups = {m.S4_RIGHT: ["D' " + m.C1, "D " + m.C1], m.S4_LEFT: ["D " + m.C2, "D' " + m.C2],
-                  m.S4_BOT_A: ["R " + m.C1, "D " + m.C1, "D' R"], m.S4_BOT_B: ["L " + m.C2, "D' " + m.C2, "D L"]}
-        xb = m.S4_X.replace("L", "B")
-        groups[m.S4_PARITY_BOT] = [xb, "D", xb, "D'", xb]
-        assert " ".join(groups[seq]) == seq
-        flat_pair(nm, f"Step 4: {seq}. {what[0].upper() + what[1:]}.",
-                  m.apply(I, m.inverse(mv)), I, show=s4show, moves=seq, rim=True, arrows=True,
-                  lines=groups[seq])
+    # 4b: the puzzle turned over (white on top), drawn from the front like 4a
+    over_top = lambda h: m.is_flat_edge(m.cell(h)) and m.cell(h)[3] == 0     # old bottom, now on top
+    g4b = m.flipped(m.apply(I, "R"))
+    views("goal4b.svg", "Goal of 4b, with the puzzle turned over (white on top, front edge still toward you): "
+          "the three edges now on top are paired too. Here one of them is yellow/red. Everything else is grey.",
+          g4b, grey=lambda h: not (m.is_flat_edge(m.cell(h)) and h in {q for p, q in g4b.items() if m.cell(p)[3] == 4}))
+    for nm, seq, up, what in (("s4-bot-a.svg", m.S4F_A, m.S4_BOT_A, "the end pieces at the back of the left edge, the front of "
+                           "the right edge and the right of the back edge go round"),
+                          ("s4-bot-b.svg", m.S4F_B, m.S4_BOT_B, "the end pieces at the front of the left edge, the left of "
+                           "the back edge and the back of the right edge go round"),
+                          ("s4-parity.svg", m.S4F_PARITY, m.S4_PARITY_BOT, "the left and back edges swap their end pieces")):
+        mv = m.notation(up)                       # the same turns, named upright: the model's frame
+        b4 = m.flipped(m.apply(I, m.inverse(mv)))
+        a4 = m.flipped(I)
+        cyc = {m.cell(h) for p, h in m.apply(I, mv).items() if m.is_flat_edge(m.cell(h)) and m.cell(p) != m.cell(h)}
+        pair(nm, f"Step 4b, puzzle turned over (white on top): {seq}. Arrows: {what}. "
+             "Only the edges now on top are in colour.", b4, a4, show=over_top, moves=seq,
+             cycle=cyc, box=lambda c: c[3] >= 3)     # close up on the top two layers
 
     # step 5: the side edges in place. Coloured: side centres and side edges
     views("goal5.svg", "Goal of step 5: the three side edges in their places and the right way up, so each "

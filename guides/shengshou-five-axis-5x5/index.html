@@ -321,26 +321,30 @@
   <h3 id="step4b">4b: the bottom edges</h3>
   <p><strong>Goal: the three bottom edges paired too</strong> (the goal of step 4).</p>
   <ul>
-    <li><strong>Matters:</strong> the three pieces of each bottom edge match.</li>
-    <li><strong>Doesn't matter:</strong> where the edges are. The top stays as it is.</li>
+    <li><strong>Matters:</strong> the three pieces of each of these edges match.</li>
+    <li><strong>Doesn't matter:</strong> where the edges are. The edges from 4a stay as they are.</li>
   </ul>
-  <figure><img src="img/goal4.svg" alt="The goal of step 4: the top and the bottom drawn flat with the side faces' rows folded out round them. Every top and bottom edge has three matching pieces. The right face has been turned, so the top-right edge is white/red and the bottom-right edge yellow/red. Everything else is grey."><figcaption>The goal of 4b: all six edges paired. Grey: doesn't matter yet.</figcaption></figure>
-  <p>Each bottom edge has two end pieces. These sequences move three of them round, one edge each, and never touch the top.</p>
-  <p><strong>Sequence A:</strong> the pieces at the back end of the bottom-right edge, the front end of the bottom-left edge and the left end of the bottom-back edge go round.</p>
-  <pre>R (TR U R U' TR) D (TR U R U' TR) D' R</pre>
-  <figure><img src="img/s4-bot-a.svg" alt="Before: on the bottom, three end pieces (sequence A's) are each one edge away from home. Orange arrows show them going round. After: the bottom edges match. The top doesn't change."><figcaption>Sequence A: back edge to right, right to left, left to back.</figcaption></figure>
-  <p><strong>Sequence B:</strong> the other three: the front end of the bottom-right edge, the back end of the bottom-left edge and the right end of the bottom-back edge.</p>
-  <pre>L (TL U' L U TL) D' (TL U' L U TL) D L</pre>
-  <figure><img src="img/s4-bot-b.svg" alt="Before: on the bottom, three end pieces (sequence B's) are each one edge away from home. Orange arrows show them going round. After: the bottom edges match."><figcaption>Sequence B: back edge to left, left to right, right to back.</figcaption></figure>
-  <p id="step4-parity"><strong>Parity sequence:</strong> swaps both end pieces of the bottom-right and bottom-back edges. Nothing else changes.</p>
-  <pre>(MR B MR TB MR MB) D (MR B MR TB MR MB) D' (MR B MR TB MR MB)</pre>
-  <figure><img src="img/s4-parity.svg" alt="Before: the bottom-right and bottom-back edges each hold the other's two end pieces. Orange arrows show the swaps. After: both edges match."><figcaption>The parity sequence: the bottom-right and bottom-back edges swap their end pieces.</figcaption></figure>
+  <p><strong>First turn the puzzle over</strong>, like a steering wheel: the front edge still points at you, white is now on top, red on the left and green on the right. Do all of 4b held this way. The sequences below are written for it.</p>
+  <figure><img src="img/goal4b.svg" alt="The goal of 4b, with the puzzle turned over (white on top, red left, green right), from the front and turned so the back shows: the three edges on top each have three matching pieces. Everything else is grey."><figcaption>The goal of 4b, puzzle turned over. Grey: doesn't matter (the 4a edges are now at the bottom and stay done).</figcaption></figure>
+  <p><strong>Sequence A</strong> moves three end pieces round: the back end of the left edge, the front end of the right edge and the right end of the back edge.</p>
+  <pre>L (TL D L D' TL)
+U (TL D L D' TL) U' L</pre>
+  <figure><img src="img/s4-bot-a.svg" alt="Puzzle turned over, from the front. Before: three end pieces on top are wrong. Orange arrows: left edge's back end to the right edge's front end, that one to the back edge's right end, that one back to the left edge. After: all three top edges match."><figcaption>Sequence A: left edge (back end) → right edge (front end) → back edge (right end) → left edge.</figcaption></figure>
+  <p><strong>Sequence B</strong> moves the other three: the front end of the left edge, the left end of the back edge and the back end of the right edge.</p>
+  <pre>R (TR D' R D TR)
+U' (TR D' R D TR) U R</pre>
+  <figure><img src="img/s4-bot-b.svg" alt="Puzzle turned over, from the front. Before: three other end pieces are wrong. Orange arrows: left edge's front end to the back edge's left end, that one to the right edge's back end, that one back to the left edge. After: all match."><figcaption>Sequence B: left edge (front end) → back edge (left end) → right edge (back end) → left edge.</figcaption></figure>
+  <p id="step4-parity"><strong>Parity sequence:</strong> the left and back edges swap their end pieces. Nothing else changes.</p>
+  <pre>(ML B ML TB ML MB) U
+(ML B ML TB ML MB) U'
+(ML B ML TB ML MB)</pre>
+  <figure><img src="img/s4-parity.svg" alt="Puzzle turned over, from the front. Before: the left and back edges on top each hold the other's end pieces. Orange arrows show the swaps. After: both match."><figcaption>The parity sequence: the left and back edges swap their end pieces.</figcaption></figure>
   <ol>
-    <li>Look at A's three pieces. If exactly two are wrong (they need to swap), first do the parity sequence: <code>(MR B MR TB MR MB) D (MR B MR TB MR MB) D' (MR B MR TB MR MB)</code>.</li>
-    <li>If A's pieces are wrong: <code>R (TR U R U' TR) D (TR U R U' TR) D' R</code>. Still wrong: do it once more.</li>
-    <li>If B's pieces are wrong: <code>L (TL U' L U TL) D' (TL U' L U TL) D L</code>. Still wrong: do it once more.</li>
+    <li>Look at A's three places (left edge back end, right edge front end, back edge right end). If exactly two are wrong, they need to swap: first <code>(ML B ML TB ML MB) U (ML B ML TB ML MB) U' (ML B ML TB ML MB)</code>.</li>
+    <li>If A's places are wrong: <code>L (TL D L D' TL) U (TL D L D' TL) U' L</code>. Still wrong: once more.</li>
+    <li>If B's places (left edge front end, back edge left end, right edge back end) are wrong: <code>R (TR D' R D TR) U' (TR D' R D TR) U R</code>. Still wrong: once more.</li>
   </ol>
-  <p>The parity sequence is the leaflet's last step 4 sequence done on the bottom (<code>L</code> becomes <code>B</code>, <code>U</code> becomes <code>D</code>). Checked on the model, 200 random mixes.</p>
+  <p>The model checks each sequence held this way: turning the puzzle over and doing it is the same as the upright version, which pairs the bottom on 200 random mixes. The parity sequence is the leaflet's last step 4 sequence, moved to these edges. Afterwards turn the puzzle back, yellow on top.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h2 id="reduced">The puzzle is now a 3-layer prism</h2>

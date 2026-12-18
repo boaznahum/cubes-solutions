@@ -1072,6 +1072,51 @@ def _():
 
 
 
+# 4b is done with the puzzle turned over (Boaz, 2026-12-18): turned like a steering wheel, half
+# round about the axis from the front edge to the back face's middle. The front edge still faces
+# you; the bottom is now on top, and the left and right faces swap. (x, y, z) -> (-x, y, -z).
+FLIP = {(f, x, y, z): snap({"U": "D", "D": "U", "R": "L", "L": "R", "B": "B"}[f], -x, y, -z)
+        for f, x, y, z in PLACES}
+
+
+def flipped(st):
+    """What you see after turning the puzzle over."""
+    return {FLIP[p]: v for p, v in st.items()}
+
+
+def flip_names(seq):
+    """The same moves, named as they look with the puzzle turned over: U <-> D, R <-> L."""
+    sw = {"U": "D", "D": "U", "R": "L", "L": "R"}
+    out = []
+    for t in seq.split():
+        pre = t[:len(t) - len(t.lstrip("("))]
+        body = t.lstrip("(")
+        post = body[len(body.rstrip("')")):]
+        core = body.rstrip("')")
+        prime = "'" if "'" in post else ""
+        close = post.replace("'", "")
+        core = core[:-1] + sw.get(core[-1], core[-1])
+        out.append(pre + core + prime + close)
+    return " ".join(out)
+
+
+S4F_A = flip_names(S4_BOT_A)                  # with white on top: the 4b sequences
+S4F_B = flip_names(S4_BOT_B)
+S4F_PARITY = flip_names(S4_PARITY_BOT)
+
+
+@check("step 4b turned over: turning the puzzle over and doing the renamed sequence is the same as "
+       "the sequence with the puzzle upright (checked on random states)")
+def _():
+    import random
+    rnd = random.Random(7)
+    assert all(FLIP[FLIP[p]] == p for p in PLACES)
+    for up, over in ((S4_BOT_A, S4F_A), (S4_BOT_B, S4F_B), (S4_PARITY_BOT, S4F_PARITY)):
+        for _ in range(5):
+            st = apply(IDENT, " ".join(rnd.choice(["U", "D", "R", "L", "B", "u", "r", "b"]) for _ in range(30)))
+            assert flipped(apply(st, notation(up))) == apply(flipped(st), notation(over)), over
+
+
 # ---- step 5: the side edges in place -----------------------------------------------
 S5_FLIP = "R L R L B L B L"                       # leaflet step 5: (R L R L)(B L B L)
 
