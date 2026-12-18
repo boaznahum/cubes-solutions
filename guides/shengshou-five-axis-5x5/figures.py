@@ -235,6 +235,17 @@ def single(name, label, st, grey=lambda h: False, hot=(), track=(), turn=0):
     f.save(name)
 
 
+def views(name, label, st, grey=lambda h: False):
+    """The same state twice: from the front (green left, red right) and turned a third
+    so the back face (blue) shows on the right."""
+    f = Fig(560, 320, label)
+    puzzle(f, st, 140, 160, grey=grey)
+    puzzle(f, st, 420, 160, grey=grey, turn=1)
+    f.text(140, 300, "From the front", size=22, bold=True)
+    f.text(420, 300, "Back face on the right", size=22, bold=True)
+    f.save(name)
+
+
 def icon():
     f = Fig(64, 64, "ShengShou Five Axis 5x5")
     s = 40
@@ -276,14 +287,16 @@ def main():
 
     # step 1: side centres
     g1 = lambda h: not m.is_side_centre(m.cell(h))
-    single("goal1.svg", "Goal of step 1: the 3 by 3 block of centre pieces in the middle of each side face "
+    views("goal1.svg", "Goal of step 1: the 3 by 3 block of centre pieces in the middle of each side face "
            "is one colour. Everything else is grey: it doesn't matter yet.", I, grey=g1)
     gx = lambda h: not m.is_cross(h)
     blue_cross = lambda h: not (m.is_cross(h) and h[0] == "B")
-    single("goal1a.svg", "Goal of 1a: the cross of one side face (here blue, drawn turned so the blue face "
-           "is on the right) is one colour. Everything else is grey.", I, grey=blue_cross, turn=1)
-    single("goal1b.svg", "Goal of 1b: the crosses of the green and red faces are one colour too (the blue "
-           "one at the back is done). The centre corners and everything else are grey.", I, grey=gx)
+    views("goal1a.svg", "Goal of 1a, the first cross: the cross of the back face (blue) is one colour. "
+          "Seen from the front everything is still grey; seen from the right the blue cross shows.",
+          I, grey=blue_cross)
+    views("goal1b.svg", "Goal of 1b, the second and third crosses: the green (left) and red (right) faces "
+          "have their crosses too, and the blue cross at the back stays done. The centre corners and "
+          "everything else are grey.", I, grey=gx)
     row = m.leaflet(m.S1_ROW)
     before_after("s1-row.svg", "TU' R TU. Before: the bottom centre row of the red face is green and the top "
                  "centre row of the green face is red. After: they have swapped. Outlined: centre pieces "
