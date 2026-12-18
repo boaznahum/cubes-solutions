@@ -233,6 +233,9 @@ def main():
                  "goes to the bottom, and the column of the green face next to the front edge "
                  "turns blue.", I, m.apply(I, "R"), caption=("Solved", "After R"))
 
+    before_after("move-tu.svg", "TU: only the second layer from the top turns, a third of a turn, the same "
+                 "way as U. Outlined in orange: that layer.", I, m.apply(I, "u"),
+                 caption=("Solved", "After TU"), block={c for c in m.ALL_CELLS if c[3] == 3})
     # the leaflet's inner moves (as read from the model): TR = outer + middle layer, MR = middle only
     before_after("move-tr.svg", "TR: the right face's outer and middle layers turn together, half round. "
                  "Outlined in orange: that thick block.", I, m.apply(I, "R r"),

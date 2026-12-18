@@ -14,7 +14,7 @@
   <div class="crumb"><a href="../">← All puzzles</a><button type="button" class="print-btn" onclick="window.print()">Print</button></div>
   <h1>ShengShou Five Axis 5x5 (5-Layer Pentahedron)</h1>
   <p class="credit"><strong>Credit.</strong> The method and the sequences come from the ShengShou (Sengso) Five Axis 5x5 tutorial leaflet that comes with the puzzle. The name 5-Layer Pentahedron is from the <a href="https://www.twistypuzzles.com/app/museum/museum_showitem.php?pkey=11848">Twisty Puzzles museum</a>; shops such as <a href="https://speedcubeshop.com/products/shengshou-five-axis-5x5">Speedcubeshop</a> sell it as the ShengShou Five Axis 5x5. Boaz's questions shaped the page. Every move on it is checked on a computer model (<a href="model.py">model.py</a>), and every picture is drawn from it. Written with <a href="https://claude.ai/code">Claude Code</a> (December 2026).</p>
-  <p class="lead"><strong>Goal: every face one colour.</strong> This page is <strong>in progress</strong>. It covers the last three steps of the tutorial leaflet: the bottom edges, the bottom corners and the top corners. The first five steps are big-cube work (centres, then pairing edges) and come later.</p>
+  <p class="lead"><strong>Goal: every face one colour.</strong> This page is <strong>in progress</strong>. It has the whole story of the solution (8 steps, and the one parity case) and the details of the last three steps: the bottom edges, the bottom corners and the top corners. The details of steps 1 to 5 come later.</p>
   <figure style="max-width:300px"><img src="img/solved.svg" alt="The puzzle solved, seen from its front edge and a little from above: a triangular yellow top, a green left face and a red right face, each side face 5 by 5 stickers."><figcaption>Solved. Yellow top, green left, red right (blue at the back, white at the bottom).</figcaption></figure>
 
   <nav class="toc-box" id="contents" aria-labelledby="contents-title">
@@ -22,7 +22,7 @@
   <ol class="toc">
     <li><a href="#puzzle">The puzzle</a></li>
     <li><a href="#moves">How to hold it, and the moves</a></li>
-    <li><a href="#steps">The steps</a></li>
+    <li><a href="#steps">The story: all 8 steps</a></li>
     <li><a href="#step6">Step 6: the bottom edges</a></li>
     <li><a href="#step7">Step 7: the bottom corners</a></li>
     <li><a href="#step8">Step 8: the top corners</a></li>
@@ -42,31 +42,47 @@
 
   <h2 id="moves">How to hold it, and the moves</h2>
   <p><strong>Hold the puzzle with a vertical edge toward you.</strong> Then you see the top, the left face and the right face. The back face is behind.</p>
-  <p>This page uses only the outer layers:</p>
+  <p>The outer layers:</p>
   <ul>
     <li><code>U</code>: the top layer, a third of a turn <strong>clockwise</strong> as you look down on it. The front of the top layer goes to the left. <code>U'</code> is the other way.</li>
-    <li><code>R</code>: the outer layer of the right face, a half turn. A half turn is its own reverse, so there is no <code>R'</code>. <code>L</code> and <code>B</code> do the same for the left face and the back face.</li>
+    <li><code>R</code>: the outer layer of the right face, a half turn (two clicks). A half turn is its own reverse, so there is no <code>R'</code>. <code>L</code> and <code>B</code> do the same for the left face and the back face.</li>
   </ul>
   <div class="grid2">
   <figure><img src="img/move-u.svg" alt="Left: the solved puzzle. Right: after U, the top row of the red face is now on the green face, and the top row of the blue face is on the red face. The top layer is outlined."><figcaption><code>U</code>: the top layer turns. The red face's top row moves to the green face.</figcaption></figure>
   <figure><img src="img/move-r.svg" alt="Left: the solved puzzle. Right: after R, the top row of the red face shows white stickers on top, and the column of the green face next to the front edge is blue. The red face's outer layer is outlined."><figcaption><code>R</code>: the right face turns half round. Its top row goes to the bottom, and the green column at the front edge turns blue.</figcaption></figure>
   </div>
-  <p>The leaflet also uses inner-layer moves (<code>TU</code>, <code>TD</code>, <code>TR</code>, <code>TL</code>, <code>TB</code>, <code>MR</code>, <code>ML</code>) in steps 1 to 5, without saying what they turn. Steps 1 to 5 will come here once that is pinned down.</p>
+  <p>The inner layers, used in steps 1 to 5. The tutorial leaflet uses these names without explaining them; this is what they turn:</p>
+  <ul>
+    <li><code>TU</code>: the <strong>second</strong> layer from the top on its own, a third of a turn the same way as <code>U</code>. <code>TD</code>: the second layer from the bottom, the same way as <code>D</code> (clockwise as you look up at the bottom).</li>
+    <li><code>TR</code>: the right face's outer layer <strong>and</strong> the middle layer next to it, together as one thick block, a half turn. <code>TL</code> and <code>TB</code> do the same for the left and back faces.</li>
+    <li><code>MR</code>: the right face's middle layer <strong>alone</strong>, a half turn. <code>ML</code> for the left face.</li>
+  </ul>
+  <figure><img src="img/move-tu.svg" alt="Left: the solved puzzle with the second layer from the top outlined in orange. Right: after TU, the second row of the red face is on the green face and the second row of the blue face is on the red face."><figcaption><code>TU</code>: only the second layer from the top turns (orange).</figcaption></figure>
+  <div class="grid2">
+  <figure><img src="img/move-tr.svg" alt="Left: the solved puzzle with a thick block outlined in orange: the red face, the next layer in, and the first two green columns from the front edge. Right: after TR, the right part of the top is white and the two green columns are blue."><figcaption><code>TR</code>: the thick block (orange) turns half round. Green columns 3 to 5 stay.</figcaption></figure>
+  <figure><img src="img/move-mr.svg" alt="Left: the solved puzzle with a thin layer outlined in orange: the second green column from the front edge and a strip of the top. Right: after MR, that green column is blue and the strip of the top is white. The red face is unchanged."><figcaption><code>MR</code>: only the thin middle layer (orange) turns half round. The red face stays.</figcaption></figure>
+  </div>
+  <p class="note">Boaz checked these layers on his puzzle: each one turns on its own. The leaflet never says which layer its <code>T</code> and <code>M</code> names mean. These are the meanings under which its sequences do what its pictures show, checked on the model.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
-  <h2 id="steps">The steps</h2>
-  <p>The tutorial leaflet solves it in 8 steps, like a 5x5 reduction:</p>
-  <ol>
-    <li>The side centres.</li>
-    <li>Pair the side edges (the three vertical edges).</li>
-    <li>The top and bottom centres.</li>
-    <li>Pair the top and bottom edges.</li>
-    <li>The side edges into place, flipping two of them if needed.</li>
-    <li><a href="#step6">The bottom edges.</a></li>
-    <li><a href="#step7">The bottom corners.</a></li>
-    <li><a href="#step8">The top corners.</a></li>
-  </ol>
-  <p>From step 6 on, the puzzle works like a 3-layer puzzle: every edge is three pieces that move together. Steps 6 to 8 use only <code>U</code> and <code>R</code>.</p>
+  <h2 id="steps">The story: all 8 steps</h2>
+  <p>The solution has two parts. First <strong>reduce</strong> the puzzle, as on a 5x5: build the centres, then match up the 3 pieces of every edge (steps 1 to 4). After that every edge moves as one piece, and the puzzle works like a 3-layer prism. Then <strong>solve that</strong> (steps 5 to 8). Each step starts where the step before it ended and keeps that work.</p>
+  <p>The names: a side face has a 3 by 3 block of <strong>centre</strong> pieces in its middle. An <strong>edge</strong> is 3 pieces in a row along an edge of the prism: 3 <strong>side edges</strong> (the vertical ones) and 6 <strong>top and bottom edges</strong>. The 6 <strong>corners</strong> are the tips.</p>
+  <table>
+    <tr><th>Step</th><th>Starts from</th><th>Goal when done</th><th>Parity?</th></tr>
+    <tr><td>1. Side centres</td><td>A scramble</td><td>Each side face's 3 by 3 centre block is one colour: green, red, blue</td><td>No</td></tr>
+    <tr><td>2. Pair the side edges</td><td>Step 1</td><td>The 3 pieces of each side edge match</td><td>Can't happen</td></tr>
+    <tr><td>3. Top and bottom centres</td><td>Steps 1 and 2</td><td>The middle of the top all yellow, the middle of the bottom all white</td><td>No</td></tr>
+    <tr><td>4. Pair the top and bottom edges</td><td>Steps 1 to 3</td><td>The 3 pieces of every top and bottom edge match. <strong>Now it works like a 3-layer prism.</strong></td><td><a href="#parity">Yes, the one case</a></td></tr>
+    <tr><td>5. Side edges in place</td><td>The reduced puzzle</td><td>The 3 side edges in their places, the right way up</td><td>No: upside-down edges come in twos</td></tr>
+    <tr><td><a href="#step6">6. Bottom edges</a></td><td>Step 5</td><td>The 3 bottom edges in place</td><td>No</td></tr>
+    <tr><td><a href="#step7">7. Bottom corners</a></td><td>Step 6</td><td>Everything below the top layer done</td><td>No: corners never twist</td></tr>
+    <tr><td><a href="#step8">8. Top layer</a></td><td>Step 7</td><td>Solved</td><td>No: two corners swapped can't happen</td></tr>
+  </table>
+  <p>Steps 1 to 5 are being written. Steps 6 to 8 are below.</p>
+  <h3 id="parity">The one parity case: the last two edges of step 4</h3>
+  <p>When two top or bottom edges are left, each has a matching pair of outer pieces, but the pair belongs to the other edge: it looks as if the two edges' middle pieces were swapped. Normal pairing can't fix that. The leaflet's last step 4 sequence does, and with only two edges left, this is the only case there is. It comes from a hidden swap among the plain yellow or white centre pieces, which you can't see in step 3.</p>
+  <p>Nowhere else can a parity case come up: every turn swaps the corners an even number of times, and it swaps the side edges' pieces in a way that never leaves one side edge upside down on its own.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h2 id="step6">Step 6: the bottom edges</h2>

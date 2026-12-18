@@ -357,7 +357,8 @@ def _():
 
 # ---- the leaflet's inner moves -------------------------------------------
 # The leaflet never defines them. The reading below is the one under which its
-# sequences do tidy jobs (checked here); Boaz confirmed the layers exist (2026-12-18):
+# sequences do tidy jobs (checked here). Boaz confirmed the layers exist and that TR
+# turns the outer and middle layer as one block, a half turn of two clicks (2026-12-18):
 #   TU / TD   the second layer from the top / bottom   (model: u, d)
 #   TR TL TB  the outer and middle layer of that face together, a half turn (model: R r ...)
 #   MR ML     the middle layer of that face alone (model: r, l)
@@ -397,6 +398,95 @@ def _():
     x = "(MR L MR TL MR ML)"
     cs = visible_moved(leaflet(f"{x} U {x} U' {x}"))
     assert len(cs) == 4 and all(c[3] == 4 and not is_corner(c) and not plain(c) for c in cs), cs
+
+
+# ---- parity -------------------------------------------------------------
+def cell_perm(mv):
+    pm = MOVES[mv]
+    return {cell(p): cell(pm[p]) for p in PLACES}
+
+
+def perm_parity(pm, cells):
+    seen, par = set(), 0
+    for c in cells:
+        if c in seen:
+            continue
+        n, x = 0, c
+        while x not in seen:
+            seen.add(x)
+            x = pm[x]
+            n += 1
+        par ^= (n - 1) & 1
+    return par
+
+
+ALL_CELLS = sorted({cell(p) for p in PLACES})
+SIDE_WINGS = [c for c in ALL_CELLS if sorted(c[:3]) == [0, 0, 2] and c[3] in (1, 3)]
+SIDE_MIDS = [c for c in ALL_CELLS if sorted(c[:3]) == [0, 0, 2] and c[3] == 2]
+FLAT_MIDS = [c for c in ALL_CELLS if c[3] in (0, 4) and sorted(c[:3]) == [0, 2, 2]]
+
+
+@check("parity: every move swaps the corners, and the side edges' outer pieces, an even number of times")
+def _():
+    for mv in MOVES:
+        pm = cell_perm(mv)
+        assert perm_parity(pm, CORNERS) == 0, mv
+        assert perm_parity(pm, SIDE_WINGS) == 0, mv
+
+
+@check("parity: every move swaps side-edge middles and top/bottom-edge middles equally often (odd with odd)")
+def _():
+    for mv in MOVES:
+        pm = cell_perm(mv)
+        assert perm_parity(pm, SIDE_MIDS) == perm_parity(pm, FLAT_MIDS), mv
+
+
+@check("parity: one side edge upside down on its own can't happen (it would be one swap of outer pieces)")
+def _():
+    c1, c3 = (0, 2, 0, 1), (0, 2, 0, 3)          # the front side edge's pieces in rows 2 and 4
+    assert c1 in SIDE_WINGS and c3 in SIDE_WINGS
+    flip = {c: c for c in SIDE_WINGS}
+    flip[c1], flip[c3] = c3, c1
+    assert perm_parity(flip, SIDE_WINGS) == 1     # odd, but every move is even (check above)
+
+
+def _orbits():
+    parent = {c: c for c in ALL_CELLS}
+
+    def root(c):
+        while parent[c] != c:
+            c = parent[c]
+        return c
+    for mv in MOVES:
+        for a, b in cell_perm(mv).items():
+            parent[root(a)] = root(b)
+    out = {}
+    for c in ALL_CELLS:
+        out.setdefault(root(c), []).append(c)
+    return list(out.values())
+
+
+FLAT_WING_ORBITS = [o for o in _orbits() if all(c[3] in (0, 4) for c in o)
+                    and sorted(o[0][:3]) == [0, 1, 2]]
+
+
+@check("parity: the two kinds of top/bottom edge outer pieces are always swapped equally often; "
+       "so with two edges left the only case is the one the leaflet's last step 4 sequence fixes")
+def _():
+    assert len(FLAT_WING_ORBITS) == 2, FLAT_WING_ORBITS
+    a, b = FLAT_WING_ORBITS
+    for mv in MOVES:
+        pm = cell_perm(mv)
+        assert perm_parity(pm, a) == perm_parity(pm, b), mv
+    # the leaflet's sequence swaps one pair of each kind: exactly that case
+    x = "(MR L MR TL MR ML)"
+    st = apply(IDENT, leaflet(f"{x} U {x} U' {x}"))
+    moved = {cell(h): cell(p) for p, h in st.items() if cell(p) != cell(h) and not plain(cell(h))}
+    assert sum(1 for c in moved if c in a) == 2 and sum(1 for c in moved if c in b) == 2, moved
+    # and it swaps plain yellow/white centre pieces an odd number of times: that hidden swap is the cause
+    pm = {cell(h): cell(p) for p, h in st.items()}
+    plains = [o for o in _orbits() if all(plain(c) for c in o)]
+    assert sorted(perm_parity(pm, o) for o in plains) == [0, 1]
 
 
 if __name__ == "__main__":
