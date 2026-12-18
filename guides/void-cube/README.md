@@ -8,6 +8,7 @@ A 3x3 with no centres (the centres are holes). It solves like a 3x3 with the col
 
 | File | What it is |
 | --- | --- |
+| `cheat-sheet.html` | One printable A4 page: the steps, the parity, the E fix insert by insert and Ruwix's sequence, reusing the page's pictures; linked from the page |
 | `index.html` | The page: the steps (links to the 3x3 beginner guide), the parity problem, the fix (one E, then repeat Steps 3 to 6, with how to do E), Ruwix's one-sequence algorithm |
 | `model.py` | Corners and edges only; face moves, `M` and `E`. Checks every move and claim on the page |
 | `figures.py` | Draws `img/problem.svg`, `img/e-move.svg`, `img/e-after.svg`, `img/choices.svg`, `img/example.svg`, `img/fix-steps.svg`, `img/ruwix.svg` and `img/icon.svg` from `model.py` states. Pictures with several cubes come twice: `name.svg` 2 wide for phones and `name-wide.svg` 3 wide; the page's `<picture>` picks the wide one from 700px and in print (Boaz asked, 2026-12-16) |
