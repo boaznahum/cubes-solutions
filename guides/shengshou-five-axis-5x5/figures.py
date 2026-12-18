@@ -181,8 +181,10 @@ def moved_cells(a, b):
 
 def before_after(name, label, before, after, grey=lambda h: False, track=(), caption=("Before", "After"),
                  block=()):
-    """block: cells (places in space) to outline in orange in both pictures, e.g. a turning layer."""
-    hot = moved_cells(before, after)
+    """block: cells (places in space) to outline in orange in both pictures, e.g. a turning layer.
+    Pieces that are grey in both pictures get no outline."""
+    hot = {c for c in moved_cells(before, after)
+           if not all(grey(before[p]) and grey(after[p]) for p in m.PLACES if m.cell(p) == c)}
     f = Fig(560, 300, label)
     trk_b = {m.cell(p) for p in m.PLACES if m.cell(before[p]) in track} | set(block)
     trk_a = {m.cell(p) for p in m.PLACES if m.cell(after[p]) in track} | set(block)
@@ -243,6 +245,25 @@ def main():
     before_after("move-mr.svg", "MR: only the middle layer of the right face turns, half round. "
                  "Outlined in orange: that thin layer.", I, m.apply(I, "r"),
                  caption=("Solved", "After MR"), block=layer_cells("R", (1,)))
+
+    # step 1: side centres
+    g1 = lambda h: not m.is_side_centre(m.cell(h))
+    single("goal1.svg", "Goal of step 1: the 3 by 3 block of centre pieces in the middle of each side face "
+           "is one colour. Everything else is grey: it doesn't matter yet.", I, grey=g1)
+    row = m.leaflet(m.S1_ROW)
+    before_after("s1-row.svg", "TU' R TU. Before: the bottom centre row of the red face is green and the top "
+                 "centre row of the green face is red. After: they have swapped. Outlined: centre pieces "
+                 "that moved; the two beside the red centre swap too.", m.apply(I, row), I, grey=g1)
+    col = m.leaflet(m.S1_COL)
+    before_after("s1-col.svg", "TB R TB. Before: the left centre column of the red face is green and the left "
+                 "centre column of the green face is red. After: they have swapped. Outlined: centre pieces "
+                 "that moved; the two above and below the red centre swap too.", m.apply(I, col), I, grey=g1)
+    for k, seq in (("1", m.S1_C1), ("2", m.S1_C2)):
+        mv = m.leaflet(seq)
+        moved = {m.cell(h) for p, h in m.apply(I, mv).items() if m.cell(p) != m.cell(h) and m.is_side_centre(m.cell(h))}
+        before_after(f"s1-case{k}.svg", f"Step 1, case {k}. Three centre corners, outlined in orange, go one "
+                     "place round; no other centre piece moves.", m.apply(I, m.inverse(mv)), I, grey=g1,
+                     track=moved)
 
     # step 6: bottom edges
     g6 = lambda h: top(h) or bottom_corner(h)

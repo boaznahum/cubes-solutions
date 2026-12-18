@@ -266,7 +266,7 @@ STEP6 = "R U' R"
 def inverse(seq):
     out = []
     for mv in reversed(parse(seq)):
-        out.append(mv[:-1] if mv.endswith("'") else mv + "'" if mv in "UD" else mv)
+        out.append(mv[:-1] if mv.endswith("'") else mv + "'" if mv[0] in "UuEdD" else mv)
     return " ".join(out)
 
 
@@ -398,6 +398,124 @@ def _():
     x = "(MR L MR TL MR ML)"
     cs = visible_moved(leaflet(f"{x} U {x} U' {x}"))
     assert len(cs) == 4 and all(c[3] == 4 and not is_corner(c) and not plain(c) for c in cs), cs
+
+
+# ---- step 1: side centres -----------------------------------------------
+def is_side_centre(c):
+    """One of the 9 centre pieces of a side face (rows 2 to 4, not on a vertical edge)."""
+    return c[3] in (1, 2, 3) and sum(1 for b in c[:3] if b == 0) == 1
+
+
+def centre_spot(p):
+    """(face, row 2..4 from the top, column 2..4 from the left as you look straight at the face)."""
+    f, x, y, z = p
+    nx, ny = NORM[f]
+    s = (x * -ny + y * nx)          # along the face: the tangent (-ny, nx) points to the viewer's right
+    col = 4 if s > W / 6 else 2 if s < -W / 6 else 3
+    return f, 5 - row(z), col
+
+
+S1_ROW = "TU' R TU"
+S1_COL = "TB R TB"
+S1_CASE1 = "TD MR TD' R TD MR TD'"
+S1_CASE2 = "TD' ML TD L TD' ML TD"
+
+
+def centre_colour_changes(seq):
+    st = apply(SOLVED, leaflet(seq))
+    return sorted((centre_spot(p), st[p]) for p in PLACES if is_side_centre(cell(p)) and st[p] != p[0])
+
+
+@check("step 1: R turns only the right face's centre block (half round); no other face's centre piece moves")
+def _():
+    st = apply(IDENT, "R")
+    for p, h in st.items():
+        if is_side_centre(cell(h)):
+            assert p[0] == h[0] == "R" or p == h, (p, h)
+            if h[0] == "R":
+                f, r, c = centre_spot(h)
+                assert centre_spot(p) == ("R", 6 - r, 6 - c)
+
+
+@check("step 1: TU' R TU swaps the right face's bottom centre row with the left face's top centre row; back untouched")
+def _():
+    ch = centre_colour_changes(S1_ROW)
+    assert ch == sorted([(("R", 4, c), "L") for c in (2, 3, 4)] + [(("L", 2, c), "R") for c in (2, 3, 4)]), ch
+
+
+@check("step 1: TB R TB swaps the right face's left centre column with the left face's left centre column; back untouched")
+def _():
+    ch = centre_colour_changes(S1_COL)
+    assert ch == sorted([(("R", r, 2), "L") for r in (2, 3, 4)] + [(("L", r, 2), "R") for r in (2, 3, 4)]), ch
+
+
+@check("step 1 case 1: swaps the top-right centre corner of the right face with that of the left face; nothing else")
+def _():
+    assert centre_colour_changes(S1_CASE1) == sorted([(("R", 2, 4), "L"), (("L", 2, 4), "R")])
+
+
+@check("step 1 case 2: swaps the top-left centre corner of the right face with that of the left face; nothing else")
+def _():
+    assert centre_colour_changes(S1_CASE2) == sorted([(("R", 2, 2), "L"), (("L", 2, 2), "R")])
+
+
+S1_C1 = "R " + S1_CASE1          # the leaflet's case 1 with R in front: a pure 3-cycle
+S1_C2 = "L " + S1_CASE2
+
+
+def centre_moves(seq):
+    """Side-centre pieces that move: (from spot, to spot)."""
+    st = apply(IDENT, leaflet(seq))
+    return sorted((centre_spot(h), centre_spot(p)) for p, h in st.items()
+                  if is_side_centre(cell(h)) and cell(p) != cell(h))
+
+
+@check("step 1: TU' R TU also swaps the pieces left and right of the right face's centre; nothing else")
+def _():
+    mv = dict(centre_moves(S1_ROW))
+    assert mv[("R", 3, 2)] == ("R", 3, 4) and mv[("R", 3, 4)] == ("R", 3, 2) and len(mv) == 8, mv
+
+
+@check("step 1: TB R TB also swaps the pieces above and below the right face's centre; nothing else")
+def _():
+    mv = dict(centre_moves(S1_COL))
+    assert mv[("R", 2, 3)] == ("R", 4, 3) and mv[("R", 4, 3)] == ("R", 2, 3) and len(mv) == 8, mv
+
+
+@check("step 1 case 1 (R + leaflet case 1): 3-cycle of centre corners, left top-right -> right top-right "
+       "-> right bottom-left -> left top-right; no other centre piece moves")
+def _():
+    assert centre_moves(S1_C1) == sorted([(("L", 2, 4), ("R", 2, 4)), (("R", 2, 4), ("R", 4, 2)),
+                                          (("R", 4, 2), ("L", 2, 4))]), centre_moves(S1_C1)
+    assert centre_moves(S1_C1 + " " + S1_C1) == sorted((b, a) for a, b in centre_moves(S1_C1))
+
+
+@check("step 1 case 2 (L + leaflet case 2): 3-cycle of centre corners, right top-left -> left top-left "
+       "-> left bottom-right -> right top-left; no other centre piece moves")
+def _():
+    assert centre_moves(S1_C2) == sorted([(("R", 2, 2), ("L", 2, 2)), (("L", 2, 2), ("L", 4, 4)),
+                                          (("L", 4, 4), ("R", 2, 2))]), centre_moves(S1_C2)
+
+
+@check("step 1: a piece above or below a centre stays above or below one; left or right stays left or right")
+def _():
+    arms = [p for p in PLACES if is_side_centre(cell(p)) and (centre_spot(p)[1] == 3) != (centre_spot(p)[2] == 3)]
+    assert len(arms) == 12
+    upright = lambda p: centre_spot(p)[2] == 3
+    for mv in MOVES:
+        for p in arms:
+            assert upright(p) == upright(MOVES[mv][p]), (mv, p)
+
+
+@check("step 1: a centre corner stays on its kind of diagonal (top-left/bottom-right or top-right/bottom-left)")
+def _():
+    kind = lambda p: (centre_spot(p)[1] == 2) == (centre_spot(p)[2] == 2)
+    corners = [p for p in PLACES if is_side_centre(cell(p)) and centre_spot(p)[1] != 3 and centre_spot(p)[2] != 3]
+    assert len(corners) == 12
+    for mv in MOVES:
+        pm = MOVES[mv]
+        for p in corners:
+            assert kind(p) == kind(pm[p]), (mv, p)
 
 
 # ---- parity -------------------------------------------------------------
