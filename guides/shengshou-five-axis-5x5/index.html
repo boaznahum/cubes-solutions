@@ -105,7 +105,7 @@
     <tr><td><a href="#step2">2. Pair the side edges</a></td><td>Step 1</td><td>The 3 pieces of each side edge match</td><td>Can't happen</td></tr>
     <tr><td><a href="#step3">3. Top and bottom centres</a></td><td>Steps 1 and 2</td><td>The middle of the top all yellow, the middle of the bottom all white</td><td>No</td></tr>
     <tr><td><a href="#step4">4. Pair the top and bottom edges</a></td><td>Steps 1 to 3</td><td>The 3 pieces of every top and bottom edge match. <strong>Now it works like a 3-layer prism.</strong></td><td><a href="#parity">Yes, the one case</a></td></tr>
-    <tr><td><a href="../shengshou-3-layer-pentahedron/#step1">5. Side edges in place</a> (3-layer guide, step 1)</td><td>The reduced puzzle</td><td>The 3 side edges in their places, the right way up</td><td>No: upside-down edges come in twos</td></tr>
+    <tr><td><a href="../shengshou-3-layer-pentahedron/#step1">5. Side edges in place</a> (3-layer guide, step 1)</td><td>The reduced puzzle</td><td>The 3 side edges in their places, the right way round</td><td>No: flipped edges come in twos</td></tr>
     <tr><td><a href="../shengshou-3-layer-pentahedron/#step2a">6. Bottom edges</a> (3-layer guide, step 2a)</td><td>Step 5</td><td>The 3 bottom edges in place</td><td>No</td></tr>
     <tr><td><a href="../shengshou-3-layer-pentahedron/#step2b">7. Bottom corners</a> (3-layer guide, step 2b)</td><td>Step 6</td><td>Everything below the top layer done</td><td>No: corners never twist</td></tr>
     <tr><td><a href="../shengshou-3-layer-pentahedron/#step3">8. Top layer</a> (3-layer guide, step 3)</td><td>Step 7</td><td>Solved</td><td>No: two corners swapped can't happen</td></tr>
@@ -116,13 +116,13 @@
   <p>As on a big cube, steps 1 to 4 only <strong>build</strong> blocks; the 3-layer steps put them in place.</p>
   <ul>
     <li><strong>Matters: the colour order of the centres</strong> (the scheme, like BOY on a cube). Held <strong>yellow on top, green left, red right, blue back</strong>; looking down, green → blue → red go round clockwise; white at the bottom. Step 1 gets the sides right by itself (build each face round its own middle piece). Step 3 is where you choose: yellow goes on the top that fits this order.</li>
-    <li><strong>Doesn't matter: which edge is where.</strong> Steps 2 and 4 only make the three pieces of each edge match. Any edge can be built in any slot, a white edge on top, a side edge upside down. The 3-layer guide places them.</li>
+    <li><strong>Doesn't matter: which edge is where.</strong> Steps 2 and 4 only make the three pieces of each edge match. Any edge can be built in any slot, a white edge on top, a side edge flipped (its colours swapped). The 3-layer guide places them.</li>
   </ul>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h3 id="parity">The one parity case: the last two edges of step 4</h3>
   <p>At the end of step 4, two pieces may need to swap: when two edges are left, each has a matching pair of end pieces, but the pair belongs to the other edge. It looks as if the two edges' middle pieces were swapped. The pairing sequences can't fix that, because they move pieces round in threes. The <a href="#step4-parity">parity sequence</a> (the leaflet's last step 4 sequence) does, and this is the only case there is. It comes from a hidden swap among the plain yellow or white centre pieces, which you can't see in step 3.</p>
-  <p>Nowhere else can a parity case come up: every turn swaps the corners an even number of times, and it swaps the side edges' pieces in a way that never leaves one side edge upside down on its own.</p>
+  <p>Nowhere else can a parity case come up: every turn swaps the corners an even number of times, and it swaps the side edges' pieces in a way that never leaves one side edge flipped on its own.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h2 id="step1">Step 1: the side centres</h2>
@@ -214,12 +214,12 @@
   <p><strong>Goal: on each of the three side (upright) edges, the three pieces show the same two colours, the same way round.</strong> Starts from step 1.</p>
   <ul>
     <li><strong>Matters:</strong> the three pieces of each side edge match.</li>
-    <li><strong>Doesn't matter:</strong> where the edges are, or which way up: any edge can be built in any slot, as on a big cube (the 3-layer guide places them). Leave the middles where they are. The top and bottom.</li>
+    <li><strong>Doesn't matter:</strong> where the edges are, or which way round (flipped is fine): any edge can be built in any slot, as on a big cube (the 3-layer guide places them). Leave the middles where they are. The top and bottom.</li>
   </ul>
-  <figure><img src="img/goal2.svg?v=1218d" alt="The goal of step 2, from the front and turned so the back face shows: each upright edge's three middle pieces match, the side centres are done, top and bottom are grey. Here the blue/red edge is at the front, upside down."><figcaption>The goal: each edge's three pieces match. Here the blue and red edge is at the front, upside down. That is fine for now. Grey: doesn't matter yet.</figcaption></figure>
+  <figure><img src="img/goal2.svg?v=1218d" alt="The goal of step 2, from the front and turned so the back face shows: each upright edge's three middle pieces match, the side centres are done, top and bottom are grey. Here the blue/red edge is at the front, flipped."><figcaption>The goal: each edge's three pieces match. Here the blue and red edge is at the front, flipped. That is fine for now. Grey: doesn't matter yet.</figcaption></figure>
   <p class="note"><strong>No set-up: don't place the middle pieces first.</strong> The middle piece at the front decides which edge you build there; where that edge belongs doesn't matter yet. Placing the middles first wouldn't last anyway: pairing uses <code>R</code>, <code>L</code> and <code>B</code>, which swap whole side edges. Once all three are paired, step 5 (<a href="../shengshou-3-layer-pentahedron/#step1">step 1 of the 3-layer guide</a>) puts them in their places with at most two moves. The leaflet works the same way.</p>
   <p><strong>The names.</strong> Each side edge has an <strong>upper wing</strong>, a <strong>middle piece</strong> and a <strong>lower wing</strong>. The front edge is the one pointing at you. The other two are the <strong>back-right</strong> and <strong>back-left</strong> edges.</p>
-  <p><strong>Moves that keep step 1:</strong> <code>R</code>, <code>L</code> and <code>B</code>. Each turns a whole outer layer half round: it swaps two side edges and turns them upside down, but keeps each edge's pieces together and each face's centre block one colour. Turning the whole puzzle is fine too.</p>
+  <p><strong>Moves that keep step 1:</strong> <code>R</code>, <code>L</code> and <code>B</code>. Each turns a whole outer layer half round: it swaps two side edges and turns them over, but keeps each edge's pieces together and each face's centre block one colour. Turning the whole puzzle is fine too.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h3 id="step2-wings">Which wing goes where</h3>
