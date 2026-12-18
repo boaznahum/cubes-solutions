@@ -262,25 +262,29 @@ def orange_arrow(f, x0, y0, x1, y1):
 
 
 def flat(f, st, face, cx, cy, size, grey, rim=False):
-    """The top (face U) or bottom (face D) drawn flat, as seen from above with the front corner
-    at the bottom of the picture; the bottom as if seen through the top, so left stays left.
+    """The top (face U) or bottom (face D) drawn flat, as you see it. The top from above, front
+    corner at the bottom of the picture. The bottom as you see it when you tip the puzzle's top away
+    from you: the front corner points up, and left stays left (Boaz, 2026-12-18).
     rim: also draw the side faces' row next to it, folded out flat, so an edge shows both colours."""
     k = size / m.W
     zt = m.ZH / 2 if face == "U" else -m.ZH / 2
-    tri = [(cx + x * k, cy - y * k) for x, y in TRI]
+    up = face == "D"                              # the bottom's triangle points up
+
+    def sc(x, y):                                 # same bounding box either way
+        return (cx + x * k, cy + y * k + m.H * k / 3) if up else (cx + x * k, cy - y * k)
+    tri = [sc(x, y) for x, y in TRI]
     f.p.append(f'<polygon points="{" ".join(f"{a:.1f},{b:.1f}" for a, b in tri)}" fill="{BODY}" '
                f'stroke="{BODY}" stroke-width="3" stroke-linejoin="round"/>')
     row = 4 if face == "U" else 0
     centre = {}
     for place, poly in OUTLINE.items():
         if place[0] == face:
-            pts = [(cx + x * k, cy - y * k) for x, y, _ in shrink(poly)]
+            pts = [sc(x, y) for x, y, _ in shrink(poly)]
             centre[m.cell(place)] = (sum(a for a, _ in pts) / len(pts), sum(b for _, b in pts) / len(pts))
         elif rim and place[0] in m.SIDES and m.cell(place)[3] == row:
             nx, ny = m.NORM[place[0]]
-            pts = [(cx + (x + nx * abs(zt - z)) * k, cy - (y + ny * abs(zt - z)) * k)
-                   for x, y, z in shrink(poly)]
-            band = [(cx + (x + nx * abs(zt - z)) * k, cy - (y + ny * abs(zt - z)) * k) for x, y, z in poly]
+            pts = [sc(x + nx * abs(zt - z), y + ny * abs(zt - z)) for x, y, z in shrink(poly)]
+            band = [sc(x + nx * abs(zt - z), y + ny * abs(zt - z)) for x, y, z in poly]
             f.p.append(f'<polygon points="{" ".join(f"{a:.1f},{b:.1f}" for a, b in band)}" fill="{BODY}" '
                        f'stroke="{BODY}" stroke-width="3" stroke-linejoin="round"/>')
         else:
@@ -308,8 +312,8 @@ def flat_pair(name, label, before, after, show, moves="", rim=False, arrows=Fals
             pos = {**ct, **cb}
     f.text(360, yt - 70 if rim else yt + 20, "Top", size=20, bold=True, cls="muted")
     f.text(360, yb + 20, "Bottom", size=20, bold=True, cls="muted")
-    f.text(360, yb + 44, "(seen through", size=16, cls="muted")
-    f.text(360, yb + 64, "the top)", size=16, cls="muted")
+    f.text(360, yb + 44, "(top tipped", size=16, cls="muted")
+    f.text(360, yb + 64, "away from you)", size=16, cls="muted")
     if arrows:
         where = {h: m.cell(p) for p, h in after.items()}
         for c in sorted({m.cell(p) for p, h in before.items()
@@ -520,11 +524,12 @@ def main():
     # step 3: the top and bottom centres, drawn flat. Coloured: the plain centre pieces
     s3show = lambda h: m.plain(m.cell(h))
     f = Fig(560, 280, "Goal of step 3: the six centre pieces of the top are yellow and the six of the "
-            "bottom white (the bottom drawn as if seen through the top, so left stays left). Everything else is grey.")
+            "bottom white. The bottom is drawn as you see it with the top tipped away from you: front corner up. "
+            "Everything else is grey.")
     flat(f, I, "U", 140, 120, 210, lambda h: not s3show(h))
     flat(f, I, "D", 420, 120, 210, lambda h: not s3show(h))
     f.text(140, 268, "Top", size=20, bold=True)
-    f.text(420, 268, "Bottom, seen through the top", size=20, bold=True)
+    f.text(420, 268, "Bottom, top tipped away", size=20, bold=True)
     f.save("goal3.svg")
     for nm, seq, what in (("s3-case1.svg", m.S3_CASE1, "a white corner piece at the back-right of the top and "
                            "a yellow one at the front of the bottom"),
@@ -541,13 +546,13 @@ def main():
     f = Fig(600, 330, "Goal of step 4: on each top and bottom edge the three pieces between the corners "
             "show the same two colours. The edges need not be in their places yet: here the right face "
             "has been turned, so the yellow/red and white/red edges have changed places. Top and bottom "
-            "drawn flat, with the side faces' rows folded out; the bottom as if seen through the top. "
+            "drawn flat, with the side faces' rows folded out; the bottom as you see it with the top tipped away from you, front corner up. "
             "Everything else is grey.")
     g4 = m.apply(I, "R")
     flat(f, g4, "U", 150, 140, 190, lambda h: not s4show(h), rim=True)
     flat(f, g4, "D", 450, 140, 190, lambda h: not s4show(h), rim=True)
     f.text(150, 318, "Top", size=20, bold=True)
-    f.text(450, 318, "Bottom, seen through the top", size=20, bold=True)
+    f.text(450, 318, "Bottom, top tipped away", size=20, bold=True)
     f.save("goal4.svg")
     f = Fig(600, 330, "Goal of 4a: the three top edges paired: on each, the three pieces between the corners "
             "show the same two colours. Here the top has been turned, so the edges are not in their places "
@@ -557,7 +562,7 @@ def main():
     flat(f, g4a, "U", 150, 140, 190, lambda h: not top4(h), rim=True)
     flat(f, g4a, "D", 450, 140, 190, lambda h: not top4(h), rim=True)
     f.text(150, 318, "Top", size=20, bold=True)
-    f.text(450, 318, "Bottom, seen through the top", size=20, bold=True)
+    f.text(450, 318, "Bottom, top tipped away", size=20, bold=True)
     f.save("goal4a.svg")
     for nm, seq, what in (("s4-right.svg", m.S4_RIGHT, "the piece at the front end of the bottom-left edge "
                            "goes to the front end of the top-right edge"),

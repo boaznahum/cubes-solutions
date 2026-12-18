@@ -27,25 +27,25 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 <polygon points="165.0,116.9 181.5,88.4 148.5,88.4" fill="#f2d21b"/>
 <polygon points="126.0,180.6 142.5,152.0 126.0,123.5 93.0,123.5" fill="#c9c7c0"/>
 <polygon points="145.8,150.1 162.3,121.5 129.3,121.5" fill="#f2d21b"/>
-<polygon points="165.0,532.8 280.0,333.6 50.0,333.6" fill="#26262a" stroke="#26262a" stroke-width="3" stroke-linejoin="round"/>
-<polygon points="259.5,364.5 276.0,335.9 243.0,335.9 226.5,364.5" fill="#c9c7c0"/>
-<polygon points="240.3,397.7 256.8,369.1 223.8,369.1 207.4,397.7" fill="#c9c7c0"/>
-<polygon points="165.0,528.1 181.5,499.6 165.0,471.0 148.5,499.6" fill="#c9c7c0"/>
-<polygon points="184.4,495.4 192.7,481.1 200.9,466.9 184.4,438.3 168.0,466.9" fill="#c9c7c0"/>
-<polygon points="204.0,460.6 237.0,403.5 204.0,403.5 187.5,432.0" fill="#c9c7c0"/>
-<polygon points="237.6,335.9 204.7,335.9 188.2,364.5 221.2,364.5" fill="#c9c7c0"/>
-<polygon points="185.5,369.1 169.0,397.7 202.0,397.7 218.5,369.1" fill="#f4f4f0"/>
-<polygon points="145.6,438.3 129.1,466.9 137.3,481.1 145.6,495.4 162.0,466.9" fill="#c9c7c0"/>
-<polygon points="165.0,404.6 148.5,433.2 165.0,461.7 181.5,433.2" fill="#f4f4f0"/>
-<polygon points="167.7,401.5 184.2,430.1 200.6,401.5" fill="#f2d21b"/>
-<polygon points="87.0,335.9 54.0,335.9 70.5,364.5 103.5,364.5" fill="#c9c7c0"/>
-<polygon points="125.3,335.9 92.4,335.9 108.8,364.5 141.8,364.5" fill="#c9c7c0"/>
-<polygon points="198.0,335.9 132.0,335.9 148.5,364.5 181.5,364.5" fill="#c9c7c0"/>
-<polygon points="89.7,397.7 122.6,397.7 106.2,369.1 73.2,369.1" fill="#c9c7c0"/>
-<polygon points="128.0,397.7 161.0,397.7 144.5,369.1 111.5,369.1" fill="#f4f4f0"/>
-<polygon points="165.0,396.9 181.5,368.4 148.5,368.4" fill="#f4f4f0"/>
-<polygon points="126.0,460.6 142.5,432.0 126.0,403.5 93.0,403.5" fill="#c9c7c0"/>
-<polygon points="145.8,430.1 162.3,401.5 129.3,401.5" fill="#f4f4f0"/>
+<polygon points="165.0,333.6 280.0,532.8 50.0,532.8" fill="#26262a" stroke="#26262a" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="259.5,501.9 276.0,530.5 243.0,530.5 226.5,501.9" fill="#c9c7c0"/>
+<polygon points="240.3,468.7 256.8,497.3 223.8,497.3 207.4,468.7" fill="#c9c7c0"/>
+<polygon points="165.0,338.3 181.5,366.8 165.0,395.4 148.5,366.8" fill="#c9c7c0"/>
+<polygon points="184.4,371.0 192.7,385.3 200.9,399.5 184.4,428.1 168.0,399.5" fill="#c9c7c0"/>
+<polygon points="204.0,405.8 237.0,462.9 204.0,462.9 187.5,434.4" fill="#c9c7c0"/>
+<polygon points="237.6,530.5 204.7,530.5 188.2,501.9 221.2,501.9" fill="#c9c7c0"/>
+<polygon points="185.5,497.3 169.0,468.7 202.0,468.7 218.5,497.3" fill="#f4f4f0"/>
+<polygon points="145.6,428.1 129.1,399.5 137.3,385.3 145.6,371.0 162.0,399.5" fill="#c9c7c0"/>
+<polygon points="165.0,461.7 148.5,433.2 165.0,404.6 181.5,433.2" fill="#f4f4f0"/>
+<polygon points="167.7,464.8 184.2,436.3 200.6,464.8" fill="#f2d21b"/>
+<polygon points="87.0,530.5 54.0,530.5 70.5,501.9 103.5,501.9" fill="#c9c7c0"/>
+<polygon points="125.3,530.5 92.4,530.5 108.8,501.9 141.8,501.9" fill="#c9c7c0"/>
+<polygon points="198.0,530.5 132.0,530.5 148.5,501.9 181.5,501.9" fill="#c9c7c0"/>
+<polygon points="89.7,468.7 122.6,468.7 106.2,497.3 73.2,497.3" fill="#c9c7c0"/>
+<polygon points="128.0,468.7 161.0,468.7 144.5,497.3 111.5,497.3" fill="#f4f4f0"/>
+<polygon points="165.0,469.5 181.5,498.0 148.5,498.0" fill="#f4f4f0"/>
+<polygon points="126.0,405.8 142.5,434.4 126.0,462.9 93.0,462.9" fill="#c9c7c0"/>
+<polygon points="145.8,436.3 162.3,464.8 129.3,464.8" fill="#f4f4f0"/>
 <polygon points="555.0,252.8 670.0,53.6 440.0,53.6" fill="#26262a" stroke="#26262a" stroke-width="3" stroke-linejoin="round"/>
 <polygon points="649.5,84.5 666.0,55.9 633.0,55.9 616.5,84.5" fill="#c9c7c0"/>
 <polygon points="630.3,117.7 646.8,89.1 613.8,89.1 597.4,117.7" fill="#c9c7c0"/>
@@ -65,29 +65,29 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 <polygon points="555.0,116.9 571.5,88.4 538.5,88.4" fill="#f2d21b"/>
 <polygon points="516.0,180.6 532.5,152.0 516.0,123.5 483.0,123.5" fill="#c9c7c0"/>
 <polygon points="535.8,150.1 552.3,121.5 519.4,121.5" fill="#f2d21b"/>
-<polygon points="555.0,532.8 670.0,333.6 440.0,333.6" fill="#26262a" stroke="#26262a" stroke-width="3" stroke-linejoin="round"/>
-<polygon points="649.5,364.5 666.0,335.9 633.0,335.9 616.5,364.5" fill="#c9c7c0"/>
-<polygon points="630.3,397.7 646.8,369.1 613.8,369.1 597.4,397.7" fill="#c9c7c0"/>
-<polygon points="555.0,528.1 571.5,499.6 555.0,471.0 538.5,499.6" fill="#c9c7c0"/>
-<polygon points="574.4,495.4 582.7,481.1 590.9,466.9 574.4,438.3 558.0,466.9" fill="#c9c7c0"/>
-<polygon points="594.0,460.6 627.0,403.5 594.0,403.5 577.5,432.0" fill="#c9c7c0"/>
-<polygon points="627.6,335.9 594.7,335.9 578.2,364.5 611.2,364.5" fill="#c9c7c0"/>
-<polygon points="575.5,369.1 559.0,397.7 592.0,397.7 608.5,369.1" fill="#f4f4f0"/>
-<polygon points="535.6,438.3 519.1,466.9 527.3,481.1 535.6,495.4 552.0,466.9" fill="#c9c7c0"/>
-<polygon points="555.0,404.6 538.5,433.2 555.0,461.7 571.5,433.2" fill="#f4f4f0"/>
-<polygon points="557.7,401.5 574.2,430.1 590.6,401.5" fill="#f4f4f0"/>
-<polygon points="477.0,335.9 444.0,335.9 460.5,364.5 493.5,364.5" fill="#c9c7c0"/>
-<polygon points="515.3,335.9 482.4,335.9 498.8,364.5 531.8,364.5" fill="#c9c7c0"/>
-<polygon points="588.0,335.9 522.0,335.9 538.5,364.5 571.5,364.5" fill="#c9c7c0"/>
-<polygon points="479.7,397.7 512.6,397.7 496.2,369.1 463.2,369.1" fill="#c9c7c0"/>
-<polygon points="518.0,397.7 551.0,397.7 534.5,369.1 501.5,369.1" fill="#f4f4f0"/>
-<polygon points="555.0,396.9 571.5,368.4 538.5,368.4" fill="#f4f4f0"/>
-<polygon points="516.0,460.6 532.5,432.0 516.0,403.5 483.0,403.5" fill="#c9c7c0"/>
-<polygon points="535.8,430.1 552.3,401.5 519.4,401.5" fill="#f4f4f0"/>
+<polygon points="555.0,333.6 670.0,532.8 440.0,532.8" fill="#26262a" stroke="#26262a" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="649.5,501.9 666.0,530.5 633.0,530.5 616.5,501.9" fill="#c9c7c0"/>
+<polygon points="630.3,468.7 646.8,497.3 613.8,497.3 597.4,468.7" fill="#c9c7c0"/>
+<polygon points="555.0,338.3 571.5,366.8 555.0,395.4 538.5,366.8" fill="#c9c7c0"/>
+<polygon points="574.4,371.0 582.7,385.3 590.9,399.5 574.4,428.1 558.0,399.5" fill="#c9c7c0"/>
+<polygon points="594.0,405.8 627.0,462.9 594.0,462.9 577.5,434.4" fill="#c9c7c0"/>
+<polygon points="627.6,530.5 594.7,530.5 578.2,501.9 611.2,501.9" fill="#c9c7c0"/>
+<polygon points="575.5,497.3 559.0,468.7 592.0,468.7 608.5,497.3" fill="#f4f4f0"/>
+<polygon points="535.6,428.1 519.1,399.5 527.3,385.3 535.6,371.0 552.0,399.5" fill="#c9c7c0"/>
+<polygon points="555.0,461.7 538.5,433.2 555.0,404.6 571.5,433.2" fill="#f4f4f0"/>
+<polygon points="557.7,464.8 574.2,436.3 590.6,464.8" fill="#f4f4f0"/>
+<polygon points="477.0,530.5 444.0,530.5 460.5,501.9 493.5,501.9" fill="#c9c7c0"/>
+<polygon points="515.3,530.5 482.4,530.5 498.8,501.9 531.8,501.9" fill="#c9c7c0"/>
+<polygon points="588.0,530.5 522.0,530.5 538.5,501.9 571.5,501.9" fill="#c9c7c0"/>
+<polygon points="479.7,468.7 512.6,468.7 496.2,497.3 463.2,497.3" fill="#c9c7c0"/>
+<polygon points="518.0,468.7 551.0,468.7 534.5,497.3 501.5,497.3" fill="#f4f4f0"/>
+<polygon points="555.0,469.5 571.5,498.0 538.5,498.0" fill="#f4f4f0"/>
+<polygon points="516.0,405.8 532.5,434.4 516.0,462.9 483.0,462.9" fill="#c9c7c0"/>
+<polygon points="535.8,436.3 552.3,464.8 519.4,464.8" fill="#f4f4f0"/>
 <text x="360" y="140" font-size="20" font-weight="600" class="muted" text-anchor="middle">Top</text>
 <text x="360" y="420" font-size="20" font-weight="600" class="muted" text-anchor="middle">Bottom</text>
-<text x="360" y="444" font-size="16" class="muted" text-anchor="middle">(seen through</text>
-<text x="360" y="464" font-size="16" class="muted" text-anchor="middle">the top)</text>
+<text x="360" y="444" font-size="16" class="muted" text-anchor="middle">(top tipped</text>
+<text x="360" y="464" font-size="16" class="muted" text-anchor="middle">away from you)</text>
 <text x="360" y="240" font-size="24" font-weight="700" class="ink" text-anchor="middle" xml:space="preserve" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">MR L MR</text>
 <text x="360" y="268" font-size="24" font-weight="700" class="ink" text-anchor="middle" xml:space="preserve" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">TL MR ML</text>
 <line x1="300" y1="292" x2="404" y2="292" class="arrow" stroke-width="5"/>
