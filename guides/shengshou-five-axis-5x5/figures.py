@@ -179,17 +179,24 @@ def moved_cells(a, b):
     return {m.cell(p) for p in m.PLACES if a[p] != b[p] and not m.plain(m.cell(p))}
 
 
-def before_after(name, label, before, after, grey=lambda h: False, track=(), caption=("Before", "After")):
+def before_after(name, label, before, after, grey=lambda h: False, track=(), caption=("Before", "After"),
+                 block=()):
+    """block: cells (places in space) to outline in orange in both pictures, e.g. a turning layer."""
     hot = moved_cells(before, after)
     f = Fig(560, 300, label)
-    trk_b = {m.cell(p) for p in m.PLACES if m.cell(before[p]) in track}
-    trk_a = {m.cell(p) for p in m.PLACES if m.cell(after[p]) in track}
+    trk_b = {m.cell(p) for p in m.PLACES if m.cell(before[p]) in track} | set(block)
+    trk_a = {m.cell(p) for p in m.PLACES if m.cell(after[p]) in track} | set(block)
     puzzle(f, before, 140, 160, hot=hot, track=trk_b, grey=grey)
     f.arrow(250, 310, 150)
     puzzle(f, after, 420, 160, hot=hot, track=trk_a, grey=grey)
     f.text(140, 290, caption[0], bold=True)
     f.text(420, 290, caption[1], bold=True)
     f.save(name)
+
+
+def layer_cells(face, bands):
+    i = m.SIDES.index(face)
+    return {m.cell(p) for p in m.PLACES if m.cell(p)[i] in bands}
 
 
 def single(name, label, st, grey=lambda h: False, hot=(), track=()):
@@ -225,6 +232,14 @@ def main():
     before_after("move-r.svg", "R: the outer layer of the red face turns half round. Its top row "
                  "goes to the bottom, and the column of the green face next to the front edge "
                  "turns blue.", I, m.apply(I, "R"), caption=("Solved", "After R"))
+
+    # the leaflet's inner moves (as read from the model): TR = outer + middle layer, MR = middle only
+    before_after("move-tr.svg", "TR: the right face's outer and middle layers turn together, half round. "
+                 "Outlined in orange: that thick block.", I, m.apply(I, "R r"),
+                 caption=("Solved", "After TR"), block=layer_cells("R", (0, 1)))
+    before_after("move-mr.svg", "MR: only the middle layer of the right face turns, half round. "
+                 "Outlined in orange: that thin layer.", I, m.apply(I, "r"),
+                 caption=("Solved", "After MR"), block=layer_cells("R", (1,)))
 
     # step 6: bottom edges
     g6 = lambda h: top(h) or bottom_corner(h)
