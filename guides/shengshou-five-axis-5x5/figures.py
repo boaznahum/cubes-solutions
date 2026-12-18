@@ -401,6 +401,12 @@ def main():
         pair(f"s1-ex{k}.svg", f"Worked example, move {k}: {mv}. Only the cross pieces are coloured.",
              st, nxt, show=lambda h: m.is_cross(h), moves=mv)
         st = nxt
+    # 1c: where to look. The four centre corners next to the front edge, outlined in orange
+    look = {m.cell(m.SPOT[k]) for k in (("L", 2, 4), ("L", 4, 4), ("R", 2, 2), ("R", 4, 2))}
+    f = Fig(400, 330, "Where to look in 1c: the four centre corners next to the front edge, outlined in "
+            "orange: the top and bottom of the green face's right column and of the red face's left column.")
+    closeup(f, I, 200, 160, 300, "s1look", track=look, grey=lambda h: not m.is_side_centre(m.cell(h)))
+    f.save("s1-look.svg")
     # 1c cases: the side centres in colour
     for k, seq in (("1", m.S1_C1), ("2", m.S1_C2)):
         mv = m.notation(seq)

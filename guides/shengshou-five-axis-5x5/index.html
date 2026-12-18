@@ -135,18 +135,25 @@
   </ol>
 
   <h3 id="step1-corners">1c. The centre corners</h3>
-  <p><strong>Goal: the whole 3 by 3 block of each side face one colour.</strong> Each case moves three centre corners one place round and no other centre piece, so the crosses stay.</p>
-  <h4>Case 1: top-right / bottom-left corners</h4>
+  <p><strong>Goal: the whole 3 by 3 block of each side face one colour.</strong> Starts from 1b: the three crosses done.</p>
+  <figure><img src="img/goal1.svg" alt="The goal of 1c, from the front and turned so the back face shows: on the green, red and blue faces the 3 by 3 block in the middle is one colour. Everything else is grey."><figcaption>The goal of 1c (the same as the goal of step 1). Grey: doesn't matter yet.</figcaption></figure>
+  <p>Each case moves three centre corners one place round and no other centre piece, so the crosses stay. All the work happens at the <strong>front edge</strong>, the edge pointing at you.</p>
+  <figure style="max-width:340px"><img src="img/s1-look.svg" alt="The side centres from the front. Outlined in orange: the top and bottom centre corners of the green face's column next to the front edge, and the same two on the red face."><figcaption>Where to look: the four centre corners next to the front edge (orange).</figcaption></figure>
+  <p><strong>Find your case:</strong></p>
+  <ol>
+    <li><strong>Left face:</strong> find a centre corner of the wrong colour. If it is not in the column next to the front edge, do <code>L</code>: it turns the block half round and brings it there.</li>
+    <li>It is now at the <strong>top</strong> of that column (case 1) or at the <strong>bottom</strong> (case 2).</li>
+    <li><strong>Right face:</strong> the case needs a wrong corner in its column next to the front edge, at the <strong>other height</strong>: bottom for case 1, top for case 2. If that spot holds a right one, do <code>R</code>. That brings the right kind of corner there.</li>
+    <li>Do the case. Repeat until both faces are done.</li>
+  </ol>
+  <p><strong>Why only two cases.</strong> A centre corner never leaves its diagonal (top-right/bottom-left or top-left/bottom-right). <code>L</code> and <code>R</code> keep it on its diagonal too, and each face's column next to the front edge has one spot of each diagonal. So a wrong corner can always be brought to that column, and its diagonal decides the height: top or bottom, case 1 or case 2. On the right face the same diagonal sits at the other height. Following these steps always finishes both faces (checked on the model from 300 random mixes).</p>
+  <p><strong>The back face's corners:</strong> if the right face has no wrong corner of the kind you need, the piece is on the back face. Turn the whole puzzle a third of a turn, top still on top, so the back face becomes the left or right face, and start again. Neither case touches the face at the back.</p>
+  <h4>Case 1: left face's wrong corner at the top</h4>
   <pre>R MD MR MD' R MD MR MD'</pre>
-  <figure><img src="img/s1-case1.svg" alt="Before, with arrows: the red centre corner at the green face's top-right goes to the red face's top-right, the piece there goes to the red face's bottom-left, and the green piece there goes to the green face's top-right. After: both faces are one colour."><figcaption>The arrows: three centre corners go round. The red piece on the green face goes over to the red face, and a green piece comes back from the red face to the green face. Use it when a red corner is at the green face's top-right (next to the front edge) and a green corner is at the red face's bottom-left.</figcaption></figure>
-  <h4>Case 2: top-left / bottom-right corners</h4>
+  <figure><img src="img/s1-case1.svg" alt="Before, with arrows: the red centre corner at the top of the green face's front-edge column goes to the red face's top-right, the piece there goes to the bottom of the red face's front-edge column, and the green piece there goes to the green face. After: both faces are one colour."><figcaption>Red at the top of the green face's front-edge column, green at the bottom of the red face's. The arrows: the red piece goes over to the red face and the green piece comes back to the green face.</figcaption></figure>
+  <h4>Case 2: left face's wrong corner at the bottom</h4>
   <pre>L MD' ML MD L MD' ML MD</pre>
-  <figure><img src="img/s1-case2.svg" alt="Before, with arrows: the green centre corner at the red face's top-left goes to the green face's top-left, the piece there goes to the green face's bottom-right, and the red piece there goes to the red face's top-left. After: both faces are one colour."><figcaption>The arrows: the mirror of case 1. The green piece on the red face goes over to the green face, and a red piece comes back to the red face. Use it when a green corner is at the red face's top-left (next to the front edge) and a red corner is at the green face's bottom-right.</figcaption></figure>
-  <ul>
-    <li><strong>The other way round:</strong> do the case twice.</li>
-    <li><strong>Other corners:</strong> first turn the right or left face's centre block with <code>R</code> or <code>L</code> (it moves no other centre piece), so the corners you need are where the case wants them.</li>
-    <li><strong>The back face's corners:</strong> turn the whole puzzle a third of a turn, top still on top, so the back face becomes the left or right face. Neither case touches the face at the back.</li>
-  </ul>
+  <figure><img src="img/s1-case2.svg" alt="Before, with arrows: the red centre corner at the bottom of the green face's front-edge column goes to the top of the red face's front-edge column, the green piece there goes to the green face's top-left, and the piece there goes to the bottom of the green face's front-edge column. After: both faces are one colour."><figcaption>Red at the bottom of the green face's front-edge column, green at the top of the red face's. The arrows: the same swap, mirrored.</figcaption></figure>
   <p class="note">Each case is the leaflet's step 1 case with one <code>R</code> (or <code>L</code>) added in front. That makes it a commutator, [<code>R</code>, <code>MD MR MD'</code>], which moves only three centre corners. The leaflet's version without it also turns the right face's centre block half round.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 

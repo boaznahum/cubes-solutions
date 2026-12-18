@@ -686,6 +686,56 @@ def _():
     assert sorted(perm_parity(pm, o) for o in plains) == [0, 1]
 
 
+
+# ---- 1c: how to find the case (Boaz, 2026-12-18) ------------------------------------
+# Left face: turn L until a wrong centre corner is in the column next to the front edge
+# (col 4). Top -> case 1, bottom -> case 2. Right face: turn R until a wrong corner is in
+# ITS column next to the front edge (col 2) at the other height. Then do the case.
+SPOT = {centre_spot(p): p for p in PLACES if is_side_centre(cell(p))}
+
+
+def s1c_step(st):
+    """One round of the 1c recipe on the left and right faces. Returns (moves, new state),
+    or None when both faces are done."""
+    wrong = lambda st, f, r, c: st[SPOT[(f, r, c)]][0] != f
+    if not any(wrong(st, f, r, c) for f in "LR" for r in (2, 4) for c in (2, 4)):
+        return None
+    done = []
+
+    def do(seq):
+        nonlocal st
+        done.append(seq)
+        st = apply(st, notation(seq))
+
+    if not any(wrong(st, "L", r, 4) for r in (2, 4)):
+        do("L")                                   # the wrong corner was in the back column
+    top = wrong(st, "L", 2, 4)
+    need = 4 if top else 2                        # the right face's front-edge column, other height
+    if not wrong(st, "R", need, 2):
+        do("R")
+    assert wrong(st, "R", need, 2), "no wrong corner of that diagonal on the right face"
+    do(S1_C1 if top else S1_C2)
+    return done, st
+
+
+@check("step 1c recipe: from any mix of the left and right faces' centre corners, "
+       "the two cases with L / R set-up always finish both faces")
+def _():
+    import random
+    rnd = random.Random(1)
+    gens = ["R", "L", S1_C1, S1_C2]
+    for _ in range(300):
+        st = SOLVED
+        for _ in range(12):
+            st = apply(st, notation(rnd.choice(gens)))
+        for _ in range(8):
+            r = s1c_step(st)
+            if r is None:
+                break
+            st = r[1]
+        assert s1c_step(st) is None
+        assert all(st[p][0] == p[0] for p in PLACES if is_side_centre(cell(p)))
+
 if __name__ == "__main__":
     print(len(PLACES), "sticker places")
     for name, fn in CHECKS:
