@@ -223,6 +223,58 @@ def closeup(f, st, cx, cy, size, key, **kw):
     puzzle(f, st, ox, oy, s=k, **kw)
     f.p.append(f'</g><rect x="{cx - w / 2:.1f}" y="{cy - h / 2:.1f}" width="{w:.1f}" height="{h:.1f}" rx="10" '
                f'class="frame" fill="none" stroke-width="2" stroke-dasharray="6 5"/>')
+    return ox, oy, k
+
+
+ARROW_DEFS = ('<defs><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" '
+              'orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f08a24"/></marker></defs>')
+
+
+def arrows(name, label, st, nxt, grey=lambda h: False, moves="", only=None):
+    """One close-up of state st, as the leaflet draws its cases: an orange arrow from each piece
+    to the place the moves take it, and the moves written above. Pieces drawn grey get no arrow;
+    only: if given, the cells whose pieces get an arrow."""
+    where = {h: p for p, h in nxt.items()}
+    pairs = []
+    for p, h in st.items():
+        q = where[h]
+        if q == p or grey(h) or p[0] not in ("R", "L") or q[0] not in ("R", "L"):
+            continue
+        if only is not None and m.cell(p) not in only:
+            continue
+        pairs.append((p, q))
+    f = Fig(400, 420, label)
+    f.p.append(ARROW_DEFS)
+    toks = moves.split()
+    n = -(-len(moves) // 22)
+    per = -(-len(toks) // n)
+    for i in range(0, len(toks), per):
+        f.p.append(f'<text x="200" y="{34 + (i // per) * 28}" font-size="24" font-weight="700" class="ink" '
+                   f'text-anchor="middle" xml:space="preserve" '
+                   f'font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">{" ".join(toks[i:i + per])}</text>')
+    top = 34 + (n - 1) * 28 + 20
+    ox, oy, k = closeup(f, st, 200, top + 175, 340, name.split(".")[0], grey=grey)
+
+    def at(p):
+        poly = OUTLINE[p]
+        c = tuple(sum(v[i] for v in poly) / len(poly) for i in range(3))
+        return proj(c, ox, oy, k)
+
+    for p, q in pairs:
+        (x0, y0), (x1, y1) = at(p), at(q)
+        dx, dy = x1 - x0, y1 - y0
+        d = math.hypot(dx, dy)
+        ux, uy = dx / d, dy / d
+        x0, y0, x1, y1 = x0 + ux * 9, y0 + uy * 9, x1 - ux * 9, y1 - uy * 9     # stop short of the centres
+        bend = 0.22 * d                                                         # bend to the left, so a swap shows as two arrows
+        cx, cy = (x0 + x1) / 2 + uy * bend, (y0 + y1) / 2 - ux * bend
+        path = f"M{x0:.1f},{y0:.1f} Q{cx:.1f},{cy:.1f} {x1:.1f},{y1:.1f}"
+        f.p.append(f'<path d="{path}" fill="none" stroke="{BODY}" stroke-width="8" stroke-linecap="round"/>')
+        f.p.append(f'<path d="{path}" fill="none" stroke="#f08a24" stroke-width="4.5" stroke-linecap="round" '
+                   f'marker-end="url(#ah)"/>')
+        f.p.append(f'<circle cx="{x0:.1f}" cy="{y0:.1f}" r="4" fill="#f08a24" stroke="{BODY}" stroke-width="1.5"/>')
+    f.h = top + 175 + 190
+    f.save(name)
 
 
 def before_after(name, label, before, after, grey=lambda h: False, track=(), caption=("Before", "After"),
@@ -350,30 +402,31 @@ def main():
     views("goal1b.svg", "Goal of 1b, the second and third crosses: the green (left) and red (right) faces "
           "have their crosses too, and the blue cross at the back stays done. The centre corners and "
           "everything else are grey.", I, grey=gx)
-    row = m.notation(m.S1_ROW)
-    before_after("s1-row.svg", "MU' R MU. Before: the bottom centre row of the red face is green and the top "
-                 "centre row of the green face is red. After: they have swapped. Outlined: centre pieces "
-                 "that moved; the two beside the red centre swap too.", m.apply(I, row), I, grey=gx, moves=m.S1_ROW, big=True)
-    col = m.notation(m.S1_COL)
-    before_after("s1-col.svg", "TB R TB. Before: the left centre column of the red face is green and the left "
-                 "centre column of the green face is red. After: they have swapped. Outlined: centre pieces "
-                 "that moved; the two above and below the red centre swap too.", m.apply(I, col), I, grey=gx, moves=m.S1_COL, big=True)
-    # 1b worked example: one picture per move; orange = cross pieces still wrong
+    # 1b tools and 1c cases, drawn like the leaflet: one picture, arrows where the pieces go
+    gc = lambda h: not m.is_cross(h)
+    for nm, seq, what in (("s1-row.svg", m.S1_ROW, "the cross piece below the red middle and the one above "
+                           "the green middle swap; the two beside the red middle swap too"),
+                          ("s1-col.svg", m.S1_COL, "the cross piece left of the red middle and the one left "
+                           "of the green middle swap; the two above and below the red middle swap too")):
+        mv = m.notation(seq)
+        arrows(nm, f"{seq}: {what}. The centre corners are grey: they don't matter yet.",
+               m.apply(I, mv), m.apply(m.apply(I, mv), mv), grey=gc, moves=seq)
+    # 1b worked example: one picture per move, arrows on the wrong (orange) pieces, then the result
     wrong_cells = lambda st: {m.cell(p) for p in m.PLACES if m.is_cross(p) and st[p][0] != p[0]}
     st = m.apply(I, m.inverse(m.notation(" ".join(m.S1_EXAMPLE))))
     for k, mv in enumerate(m.S1_EXAMPLE, 1):
         nxt = m.apply(st, m.notation(mv))
-        before_after(f"s1-ex{k}.svg", f"Worked example, move {k}: {mv}. Orange: cross pieces of the wrong colour. "
-                     "White ring: cross pieces that moved.", st, nxt, grey=gx,
-                     marks=(wrong_cells(st), wrong_cells(nxt)), moves=mv, big=True)
+        arrows(f"s1-ex{k}.svg", f"Worked example, move {k}: {mv}. Arrows: where the moves take the cross pieces "
+               "of the wrong colour.", st, nxt, grey=gx, moves=mv, only=wrong_cells(st))
         st = nxt
+    f = Fig(400, 380, "Worked example, the result: both crosses are one colour.")
+    closeup(f, st, 200, 190, 340, "s1ex5", grey=gx)
+    f.save("s1-ex5.svg")
 
     for k, seq in (("1", m.S1_C1), ("2", m.S1_C2)):
         mv = m.notation(seq)
-        moved = {m.cell(h) for p, h in m.apply(I, mv).items() if m.cell(p) != m.cell(h) and m.is_side_centre(m.cell(h))}
-        before_after(f"s1-case{k}.svg", f"Step 1, case {k}. Three centre corners, outlined in orange, go one "
-                     "place round; no other centre piece moves.", m.apply(I, m.inverse(mv)), I, grey=g1,
-                     track=moved, moves=seq, big=True)
+        arrows(f"s1-case{k}.svg", f"Step 1, case {k}: {seq}. The arrows show the three centre corners going "
+               "one place round; no other centre piece moves.", m.apply(I, m.inverse(mv)), I, grey=g1, moves=seq)
 
     # step 6: bottom edges
     g6 = lambda h: top(h) or bottom_corner(h)

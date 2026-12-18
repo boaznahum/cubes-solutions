@@ -116,32 +116,34 @@
     <li><code>TB R TB</code> swaps the right face's <strong>left</strong> centre column with the left face's <strong>left</strong> centre column. Use it for pieces left or right of a middle piece.</li>
   </ul>
   <div class="grid2">
-  <figure><img src="img/s1-row.svg" alt="Before: the bottom centre row of the red face is green, the top centre row of the green face is red. After MU' R MU both faces are one colour."><figcaption><code>MU' R MU</code>: the rows swap. Grey: the centre corners, which don't matter yet. White ring: cross pieces that moved. The two pieces beside the right face's middle piece swap too.</figcaption></figure>
-  <figure><img src="img/s1-col.svg" alt="Before: the left centre column of the red face is green, the left centre column of the green face is red. After TB R TB both faces are one colour."><figcaption><code>TB R TB</code>: the columns swap. The pieces above and below the right face's middle piece swap too.</figcaption></figure>
+  <figure><img src="img/s1-row.svg" alt="MU' R MU. Arrows: the cross piece below the red face's middle and the one above the green face's middle swap; the two pieces beside the red middle swap too."><figcaption><code>MU' R MU</code>: the green piece below the red middle and the red piece above the green middle swap places. The two pieces beside the red middle swap too. Grey: the centre corners, which don't matter yet.</figcaption></figure>
+  <figure><img src="img/s1-col.svg" alt="TB R TB. Arrows: the cross piece left of the red face's middle and the one left of the green face's middle swap; the two above and below the red middle swap too."><figcaption><code>TB R TB</code>: the pieces left of the two middles swap places. The two above and below the red middle swap too.</figcaption></figure>
   </div>
   <p>So: find a wrong piece above or below the right face's middle piece and one above or below the left face's. Use <code>R</code> to put the right one <strong>below</strong>, <code>L</code> to put the left one <strong>above</strong>, then <code>MU' R MU</code>. For pieces left or right of the middle: <code>R</code> and <code>L</code> until both are on the <strong>left</strong> of their middle piece, then <code>TB R TB</code>. Each swap also moves centre corners; they come next.</p>
 
   <h4 id="step1-example">Worked example</h4>
-  <p>The back face's cross is done. The right face has two green cross pieces: one <strong>above</strong> its middle and one on its <strong>left</strong>. The left face has two red ones: one on its <strong>right</strong> and one <strong>below</strong>. Orange marks the wrong pieces; the centre corners are grey because they come in 1c.</p>
+  <p>The back face's cross is done. The right face has two green cross pieces: one <strong>above</strong> its middle and one on its <strong>left</strong>. The left face has two red ones: one on its <strong>right</strong> and one <strong>below</strong>. In each picture the arrows show where the move takes the wrong pieces. The centre corners are grey because they come in 1c.</p>
   <ol>
     <li><strong><code>R</code></strong>: the right face's centre block turns half round. Its green pieces go <strong>below</strong> and to the <strong>right</strong> of the middle.
-      <figure style="max-width:340px"><img src="img/s1-ex1.svg" alt="Before R: on the red face, green pieces above and to the left of the middle; on the green face, red pieces to the right of and below the middle. After R: the red face's green pieces are below and to the right of the middle."></figure></li>
+      <figure style="max-width:340px"><img src="img/s1-ex1.svg" alt="R. Arrows: the red face's green piece above the middle goes below it, the one on the left goes to the right."></figure></li>
     <li><strong><code>L</code></strong>: the left face's centre block turns half round. Its red pieces go <strong>above</strong> and to the <strong>left</strong> of the middle. Now one wrong piece is below the right middle and one above the left middle: ready for the row swap.
-      <figure style="max-width:340px"><img src="img/s1-ex2.svg" alt="Before L: the green face's red pieces are to the right of and below the middle. After L: they are above and to the left of the middle."></figure></li>
+      <figure style="max-width:340px"><img src="img/s1-ex2.svg" alt="L. Arrows: the green face's red piece on the right goes to the left, the one below goes above."></figure></li>
     <li><strong><code>MU' R MU</code></strong>: the rows swap, and the pieces above and below the middles are right. It also swaps the two pieces beside the right face's middle, so its last green piece is now on the <strong>left</strong>, where the column swap wants it.
-      <figure style="max-width:340px"><img src="img/s1-ex3.svg" alt="Before the row swap: green below the red face's middle, red above the green face's middle. After: those are right; the red face's remaining green piece is now to the left of its middle, and the green face's red piece is to the left of its middle."></figure></li>
+      <figure style="max-width:340px"><img src="img/s1-ex3.svg" alt="MU' R MU. Arrows: the green piece below the red middle goes to the green face, the red piece above the green middle goes to the red face, and the red face's last green piece goes from the right of its middle to the left."></figure></li>
     <li><strong><code>TB R TB</code></strong>: the left columns swap. Both crosses are done.
-      <figure style="max-width:340px"><img src="img/s1-ex4.svg" alt="Before the column swap: a green piece left of the red face's middle and a red piece left of the green face's middle. After: both crosses are one colour."></figure></li>
+      <figure style="max-width:340px"><img src="img/s1-ex4.svg" alt="TB R TB. Arrows: the green piece left of the red middle and the red piece left of the green middle swap."></figure></li>
+    <li><strong>Done:</strong> both crosses are one colour.
+      <figure style="max-width:340px"><img src="img/s1-ex5.svg" alt="Both crosses are one colour; the centre corners are grey."></figure></li>
   </ol>
 
   <h3 id="step1-corners">1c. The centre corners</h3>
   <p><strong>Goal: the whole 3 by 3 block of each side face one colour.</strong> Each case moves three centre corners one place round and no other centre piece, so the crosses stay.</p>
   <h4>Case 1: top-right / bottom-left corners</h4>
   <pre>R MD MR MD' R MD MR MD'</pre>
-  <figure style="max-width:340px"><img src="img/s1-case1.svg" alt="Before: three centre corners, outlined in orange, are wrong: the top-right of the green face, and the top-right and bottom-left of the red face. After the sequence all three are right."><figcaption>The left face's top-right corner goes to the right face's top-right, that one goes to the right face's bottom-left, and that one comes back to the left face's top-right.</figcaption></figure>
+  <figure style="max-width:340px"><img src="img/s1-case1.svg" alt="Case 1. Arrows: the left face's top-right centre corner goes to the right face's top-right, that one to the right face's bottom-left, and that one back to the left face's top-right."><figcaption>The arrows show the three centre corners going one place round.</figcaption></figure>
   <h4>Case 2: top-left / bottom-right corners</h4>
   <pre>L MD' ML MD L MD' ML MD</pre>
-  <figure style="max-width:340px"><img src="img/s1-case2.svg" alt="Before: three centre corners, outlined in orange, are wrong: the top-left of the red face, and the top-left and bottom-right of the green face. After the sequence all three are right."><figcaption>The right face's top-left corner goes to the left face's top-left, that one goes to the left face's bottom-right, and that one comes back to the right face's top-left.</figcaption></figure>
+  <figure style="max-width:340px"><img src="img/s1-case2.svg" alt="Case 2. Arrows: the right face's top-left centre corner goes to the left face's top-left, that one to the left face's bottom-right, and that one back to the right face's top-left."><figcaption>The arrows show the three centre corners going one place round.</figcaption></figure>
   <ul>
     <li><strong>The other way round:</strong> do the case twice.</li>
     <li><strong>Other corners:</strong> first turn the right or left face's centre block with <code>R</code> or <code>L</code> (it moves no other centre piece), so the corners you need are where the case wants them.</li>
