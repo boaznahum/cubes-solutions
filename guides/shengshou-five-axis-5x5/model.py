@@ -520,6 +520,27 @@ def wrong_cross(st):
     return sorted((centre_spot(p), st[p]) for p in PLACES if is_cross(p) and st[p] != p[0])
 
 
+MIDDLES = sorted({cell(p) for p in PLACES if is_side_centre(cell(p)) and centre_spot(p)[1:] == (3, 3)})
+
+
+@check("step 1: the 3 side faces' middle pieces never change their order round the puzzle "
+       "(every move turns them round together or leaves them, never swaps two)")
+def _():
+    assert len(MIDDLES) == 3
+    for mv in MOVES:
+        pm = cell_perm(mv)
+        assert perm_parity(pm, MIDDLES) == 0, mv
+
+
+@check("solved: with yellow on top, the side faces go green -> blue -> red clockwise seen from above")
+def _():
+    # clockwise seen from above = U's direction: U takes the right face's top row to the left face
+    st = apply(SOLVED, "U")
+    top_row = lambda f: {st[p] for p in PLACES if p[0] == f and row(p[3]) == 4}
+    # after U, each face's top row shows the colour of the face it came from (clockwise from that one)
+    assert top_row("L") == {"R"} and top_row("B") == {"L"} and top_row("R") == {"B"}
+
+
 S1_EXAMPLE = ["R", "L", S1_ROW, S1_COL]     # the worked example in 1b
 
 
