@@ -216,20 +216,20 @@ def before_after(name, label, before, after, grey=lambda h: False, track=(), cap
     toks = moves.replace("(", "").replace(")", "").split()
     lines = []
     if toks:
-        n = -(-len(" ".join(toks)) // 14)              # lines needed at 14 characters each
+        n = -(-len(" ".join(toks)) // 13)              # lines needed at 13 characters each
         per = -(-len(toks) // n)                       # split the moves evenly over them
-        lines = [" ".join(toks[i:i + per]) for i in range(0, len(toks), per)]
+        lines = ["\u2002".join(toks[i:i + per]) for i in range(0, len(toks), per)]   # wide spaces: readable in print
 
-    f = Fig(560, 300, label)
+    f = Fig(680, 300, label)               # wide gap: the moves are big enough to read in print
     puzzle(f, before, 140, 160, hot=hot, track=trk_b, grey=grey, turn=turn)
-    f.arrow(250, 310, 150)
+    f.arrow(270, 410, 160)
     for i, ln in enumerate(lines):
-        y = 138 - 19 * (len(lines) - 1 - i)
-        f.p.append(f'<text x="280" y="{y}" font-size="16" font-weight="700" class="ink" text-anchor="middle" '
+        y = 140 - 26 * (len(lines) - 1 - i)
+        f.p.append(f'<text x="340" y="{y}" font-size="23" font-weight="700" class="ink" text-anchor="middle" '
                    f'xml:space="preserve" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">{ln}</text>')
-    puzzle(f, after, 420, 160, hot=hot, track=trk_a, grey=grey, turn=turn)
-    f.text(140, 290, caption[0], bold=True)
-    f.text(420, 290, caption[1], bold=True)
+    puzzle(f, after, 540, 160, hot=hot, track=trk_a, grey=grey, turn=turn)
+    f.text(140, 290, caption[0], size=20, bold=True)
+    f.text(540, 290, caption[1], size=20, bold=True)
     f.save(name)
 
 
@@ -263,15 +263,15 @@ def icon():
 def turn_pic(name, label, x):
     """The same puzzle before and after turning it over like a steering wheel."""
     global OVER
-    f = Fig(560, 320, label)
+    f = Fig(680, 320, label)
     OVER = True
     puzzle(f, x, 140, 160)
     OVER = False
-    puzzle(f, m.turn_over(x), 420, 160)
-    f.arrow(250, 310, 150)
-    f.text(280, 128, "turn over", size=15, bold=True)
+    puzzle(f, m.turn_over(x), 540, 160)
+    f.arrow(270, 410, 160)
+    f.text(340, 140, "turn over", size=23, bold=True)
     f.text(140, 300, "White on top", size=22, bold=True)
-    f.text(420, 300, "Yellow on top", size=22, bold=True)
+    f.text(540, 300, "Yellow on top", size=22, bold=True)
     f.save(name)
 
 
