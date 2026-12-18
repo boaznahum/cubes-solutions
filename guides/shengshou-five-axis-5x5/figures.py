@@ -226,13 +226,40 @@ def closeup(f, st, cx, cy, size, key, **kw):
     return ox, oy, k
 
 
-def pair(name, label, before, after, show, moves=""):
+def cycle_arrows(f, before, after, t, only):
+    """Orange arrows on a close-up drawn with transform t = (ox, oy, k): from each piece in
+    `only` (home places) to the place it goes. A 3-cycle shows as a triangle, as in the leaflet."""
+    ox, oy, k = t
+    where = {h: p for p, h in after.items()}
+
+    def at(p):
+        poly = OUTLINE[p]
+        return proj(tuple(sum(v[i] for v in poly) / len(poly) for i in range(3)), ox, oy, k)
+
+    f.p.append('<defs><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="3.2" '
+               'markerHeight="3.2" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#f08a24"/></marker></defs>')
+    for p, h in before.items():
+        if h not in only or where[h] == p:
+            continue
+        (x0, y0), (x1, y1) = at(p), at(where[h])
+        d = math.hypot(x1 - x0, y1 - y0)
+        ux, uy = (x1 - x0) / d, (y1 - y0) / d
+        x0, y0, x1, y1 = x0 + ux * 6, y0 + uy * 6, x1 - ux * 9, y1 - uy * 9
+        f.p.append(f'<line x1="{x0:.1f}" y1="{y0:.1f}" x2="{x1:.1f}" y2="{y1:.1f}" stroke="{BODY}" '
+                   f'stroke-width="7" stroke-linecap="round"/>')
+        f.p.append(f'<line x1="{x0:.1f}" y1="{y0:.1f}" x2="{x1:.1f}" y2="{y1:.1f}" stroke="#f08a24" '
+                   f'stroke-width="4" stroke-linecap="round" marker-end="url(#ah)"/>')
+
+
+def pair(name, label, before, after, show, moves="", cycle=()):
     """Before -> after as the tutorial leaflet draws it: two close-ups of the side centres side by
     side, the moves over the arrow, and only the pieces that matter in colour.
     show(home place) -> True draws that piece in its colour; every other piece is grey."""
     f = Fig(720, 320, label)
     grey = lambda h: not show(h)
-    closeup(f, before, 135, 150, 250, name.split(".")[0] + "b", grey=grey)
+    t = closeup(f, before, 135, 150, 250, name.split(".")[0] + "b", grey=grey)
+    if cycle:                                     # arrows on the before picture: where these pieces go
+        cycle_arrows(f, before, after, t, set(cycle))
     closeup(f, after, 585, 150, 250, name.split(".")[0] + "a", grey=grey)
     toks = moves.split()
     n = -(-len(moves) // 12)                      # lines of about 12 characters fit between the pictures
@@ -378,8 +405,10 @@ def main():
     for k, seq in (("1", m.S1_C1), ("2", m.S1_C2)):
         mv = m.notation(seq)
         pair(f"s1-case{k}.svg", f"Step 1, case {k}: {seq}. Three centre corners go one place round; "
-             "no other centre piece moves.", m.apply(I, m.inverse(mv)), I,
-             show=lambda h: m.is_side_centre(m.cell(h)), moves=seq)
+             "no other centre piece moves. Orange arrows on the before picture: where each of the three goes.",
+             m.apply(I, m.inverse(mv)), I,
+             show=lambda h: m.is_side_centre(m.cell(h)), moves=seq,
+             cycle={h for p, h in m.apply(I, mv).items() if p != h and m.is_side_centre(m.cell(h))})
 
     # step 6: bottom edges
     g6 = lambda h: top(h) or bottom_corner(h)
