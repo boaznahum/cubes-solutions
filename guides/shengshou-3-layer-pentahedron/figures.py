@@ -162,40 +162,84 @@ def _rot_pts(poly, turn):
     return [(x * c - y * s_, x * s_ + y * c, z) for x, y, z in poly]
 
 
+BULGE = 0.10                                  # how much the faces bulge (pillowed, like the real puzzle)
+CORNER_R = math.sqrt((2 * m.H / 3) ** 2 + (m.ZH / 2) ** 2)   # centre to a prism corner
+SHADE = {"U": -0.05, "R": 0.06, "L": 0.16}      # per visible face: lighter (<0) or darker (>0)
+LINE = "#2a2a2e"
+
+
+def bulge(p):
+    """Push a point out from the centre: most in the middle of a face, not at all at the corners."""
+    x, y, z = p
+    r = math.sqrt(x * x + y * y + z * z)
+    g = max(0.0, 1 - (r / CORNER_R) ** 2)
+    k = 1 + BULGE * g * CORNER_R / max(r, 1e-9)
+    return (x * k, y * k, z * k)
+
+
+def dense(poly, n=8):
+    """The polygon with each side cut into n, so it can curve once bulged."""
+    out = []
+    for i in range(len(poly)):
+        a, b = poly[i], poly[(i + 1) % len(poly)]
+        out += [tuple(a[j] + (b[j] - a[j]) * t / n for j in range(3)) for t in range(n)]
+    return out
+
+
+def shade(hexc, k):
+    r, g, b = (int(hexc[i:i + 2], 16) for i in (1, 3, 5))
+    if k >= 0:
+        return "#%02x%02x%02x" % tuple(int(c * (1 - k)) for c in (r, g, b))
+    return "#%02x%02x%02x" % tuple(int(c + (255 - c) * -k) for c in (r, g, b))
+
+
 def puzzle(f, st, ox, oy, s=120, hot=(), track=(), grey=lambda home: False, thin=False, turn=0):
-    """Draw state st (place -> home place). hot / track: cells to outline.
-    grey(home place) -> True draws that sticker grey. turn: draw the puzzle turned that many
-    thirds round (top on top), to show the back face."""
-    # body: the three visible faces as dark shapes
+    """Draw state st (place -> home place), pillowed. hot / track: cells to mark (white ring /
+    orange outline). grey(home place) -> True draws that piece grey. turn: the puzzle turned that
+    many thirds round (top on top), to show the back face."""
+    P = lambda pts: pstr([bulge(q) for q in dense(pts)], ox, oy, s)
     zt, zb = m.ZH / 2, -m.ZH / 2
     v0, v1, v2 = [(x, y) for x, y in TRI]
     body = {"U": [(*v0, zt), (*v1, zt), (*v2, zt)],
             "R": [(*v0, zb), (*v1, zb), (*v1, zt), (*v0, zt)],
             "L": [(*v2, zb), (*v0, zb), (*v0, zt), (*v2, zt)]}
+    if not any('id="shine"' in q for q in f.p):
+        f.p.append('<defs><linearGradient id="shine" x1="0" y1="0" x2="0" y2="1">'
+                   '<stop offset="0" stop-color="#fff" stop-opacity="0.28"/>'
+                   '<stop offset="0.45" stop-color="#fff" stop-opacity="0"/>'
+                   '<stop offset="0.8" stop-color="#fff" stop-opacity="0.12"/>'
+                   '<stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>')
     for face in VISIBLE:
-        f.p.append(f'<polygon points="{pstr(body[face], ox, oy, s)}" fill="{BODY}" stroke="{BODY}" '
-                   f'stroke-width="2" stroke-linejoin="round"/>')
+        f.p.append(f'<polygon points="{P(body[face])}" fill="{BODY}" stroke="{BODY}" stroke-width="3" '
+                   f'stroke-linejoin="round"/>')
     marks = []
     for place, poly in OUTLINE.items():
-        if _turned(place[0], turn) not in VISIBLE:
+        face = _turned(place[0], turn)
+        if face not in VISIBLE:
             continue
         poly = _rot_pts(poly, turn)
         home = st[place]
         col = GREY if grey(home) else HEX[m.HOLD_OVER[home[0]] if OVER else home[0]]
-        f.p.append(f'<polygon points="{pstr(shrink(poly), ox, oy, s)}" fill="{col}"/>')
+        f.p.append(f'<polygon points="{P(poly)}" fill="{shade(col, SHADE[face])}" stroke="{LINE}" '
+                   f'stroke-width="1.6" stroke-linejoin="round"/>')
         c = m.cell(place)
         if c in track:
-            marks.append((poly, "track", 4))
+            marks.append((poly, "track"))
         elif c in hot:
-            marks.append((poly, "hot", 3))
-    for poly, cls, w in marks:
-        if cls == "hot":        # a white ring inside the sticker: shows on every colour and on the dark body
-            pts = pstr(shrink(poly, 0.62), ox, oy, s)    # dark edge under it, so it shows on white too
+            marks.append((poly, "hot"))
+    for face in VISIBLE:                            # the shine, then a firm outline round each face
+        f.p.append(f'<polygon points="{P(body[face])}" fill="url(#shine)"/>')
+    for face in VISIBLE:
+        f.p.append(f'<polygon points="{P(body[face])}" fill="none" stroke="{BODY}" stroke-width="2.5" '
+                   f'stroke-linejoin="round"/>')
+    for poly, cls in marks:
+        if cls == "hot":        # a white ring inside the piece, with a dark edge so it shows on white too
+            pts = P(shrink(poly, 0.62))
             f.p.append(f'<polygon points="{pts}" stroke="{BODY}" fill="none" stroke-width="6" stroke-linejoin="round"/>')
             f.p.append(f'<polygon points="{pts}" class="hot" stroke-width="2.5" stroke-linejoin="round"/>')
         else:
-            f.p.append(f'<polygon points="{pstr(shrink(poly, 0.93), ox, oy, s)}" class="{cls}" '
-                       f'stroke-width="{w}" stroke-linejoin="round"/>')
+            f.p.append(f'<polygon points="{P(shrink(poly, 0.9))}" class="track" stroke-width="4" '
+                       f'stroke-linejoin="round"/>')
 
 
 def moved_cells(a, b):
