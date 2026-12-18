@@ -8,6 +8,7 @@ A 3-layer triangular prism. Top and bottom turn 120°, the three side faces turn
 
 - **Written, waiting for Boaz's review.** 3 steps: 1 side edges (1a place with R/L then B; 1b flip two with `R L R L B L B L`), 2 the first layer **built on top**, white on top (2a edges `R D R`, 2b corners `R D' R D R D R D' R D R`, bottom layer as the store), 3 turn over like a steering wheel and do the last layer (U, then the 3-corner cases).
 - **Why the first layer is on top** (Boaz, 2026-12-18): "what is important is that it is the first layer, so a human can solve it viewing the layer at the top; that's how humans prefer to think, like on a 3x3 you teach the first layer while it is on top". The leaflet builds it at the bottom with `R U' R` and `R U R U' R U' R U R U' R`; ours are those turned over and mirrored, checked on the model.
+- **Checked on the real puzzle by Boaz (2026-12-18):** 2a, `R D R`, works.
 - Side edges must come first: R, L, B swap a face's top and bottom rows, so they would break a finished layer.
 - The 5x5 page calls a wrong-way side edge "upside down"; here it is "flipped" (its two colours swapped).
 - Boaz said not to stop on questions (2026-12-18): guesses are listed below for him to confirm.
