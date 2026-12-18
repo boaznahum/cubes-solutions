@@ -248,17 +248,21 @@ def cycle_arrows(f, before, after, t, only):
         orange_arrow(f, *at(c0), *at(c1))
 
 
-def orange_arrow(f, x0, y0, x1, y1):
+def orange_arrow(f, x0, y0, x1, y1, both=False):
     if not any('id="ah"' in q for q in f.p):
-        f.p.append('<defs><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="3.2" '
-                   'markerHeight="3.2" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#f08a24"/></marker></defs>')
+        f.p.append('<defs><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.6" '
+                   'markerHeight="4.6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#f08a24"/></marker>'
+                   '<marker id="ah2" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.6" '
+                   'markerHeight="4.6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f08a24"/>'
+                   '</marker></defs>')
     d = math.hypot(x1 - x0, y1 - y0)
     ux, uy = (x1 - x0) / d, (y1 - y0) / d
-    x0, y0, x1, y1 = x0 + ux * 6, y0 + uy * 6, x1 - ux * 9, y1 - uy * 9
+    x0, y0, x1, y1 = x0 + ux * (13 if both else 6), y0 + uy * (13 if both else 6), x1 - ux * 13, y1 - uy * 13
     f.p.append(f'<line x1="{x0:.1f}" y1="{y0:.1f}" x2="{x1:.1f}" y2="{y1:.1f}" stroke="{BODY}" '
                f'stroke-width="7" stroke-linecap="round"/>')
     f.p.append(f'<line x1="{x0:.1f}" y1="{y0:.1f}" x2="{x1:.1f}" y2="{y1:.1f}" stroke="#f08a24" '
-               f'stroke-width="4" stroke-linecap="round" marker-end="url(#ah)"/>')
+               f'stroke-width="4" stroke-linecap="round" marker-end="url(#ah)"'
+           + (' marker-start="url(#ah2)"' if both else '') + '/>')
 
 
 def flat(f, st, face, cx, cy, size, grey, rim=False):
@@ -295,7 +299,7 @@ def flat(f, st, face, cx, cy, size, grey, rim=False):
     return centre
 
 
-def flat_pair(name, label, before, after, show, moves="", rim=False, arrows=False, lines=None):
+def flat_pair(name, label, before, after, show, moves="", rim=False, arrows=False, lines=None, swaps=()):
     """Before -> after of the top and the bottom, drawn flat: top row the top, bottom row the bottom.
     The moves and the arrow sit between the rows. rim: with the side faces' rows folded out.
     arrows: orange arrows on the before picture from each moved piece to where it goes."""
@@ -314,6 +318,8 @@ def flat_pair(name, label, before, after, show, moves="", rim=False, arrows=Fals
     f.text(360, yb + 20, "Bottom", size=20, bold=True, cls="muted")
     f.text(360, yb + 44, "(top tipped", size=16, cls="muted")
     f.text(360, yb + 64, "away from you)", size=16, cls="muted")
+    for c0, c1 in swaps:                          # double arrows: these two places trade colours
+        orange_arrow(f, *pos[c0], *pos[c1], both=True)
     if arrows:
         where = {h: m.cell(p) for p, h in after.items()}
         for c in sorted({m.cell(p) for p, h in before.items()
@@ -538,8 +544,14 @@ def main():
                           ("s3-case3.svg", m.S3_CASE3, "white corner pieces at the front and back-left of the "
                            "top and yellow ones at the front and back-left of the bottom")):
         mv = m.notation(seq)
-        flat_pair(nm, f"Step 3: {seq}. Before: {what}. After: top all yellow, bottom all white.",
-                  m.apply(I, m.inverse(mv)), I, show=s3show, moves=seq)
+        b3 = m.apply(I, m.inverse(mv))
+        wrong = sorted({m.cell(p) for p in m.PLACES if m.plain(m.cell(p)) and b3[p][0] != p[0]})
+        swaps = [(c, c[:3] + (0,)) for c in wrong if c[3] == 4]   # top place and the bottom one under it
+        if len(swaps) == 1:                                       # case 1 and 2: one each, wherever they are
+            swaps = [(swaps[0][0], next(c for c in wrong if c[3] == 0))]
+        assert {c for pr in swaps for c in pr} == set(wrong), (seq, wrong)
+        flat_pair(nm, f"Step 3: {seq}. Before: {what}. Arrows: these swap colours. "
+                  "After: top all yellow, bottom all white.", b3, I, show=s3show, moves=seq, swaps=swaps)
 
     # step 4: the top and bottom edges, drawn flat with the side faces' rows folded out
     s4show = lambda h: m.is_flat_edge(m.cell(h))

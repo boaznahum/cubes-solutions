@@ -266,10 +266,10 @@
     <li>Do case 1. Repeat until no white corner piece is on top.</li>
   </ol>
   <pre>TR U TR U' TR U' TR U TR U' TR</pre>
-  <figure><img src="img/s3-case1.svg" alt="Case 1. Before: on top, a white corner piece at the back-right; at the bottom, a yellow corner piece at the front. After: the top's centre pieces are all yellow and the bottom's all white."><figcaption>Case 1: the white corner piece goes down, a yellow one comes up.</figcaption></figure>
+  <figure><img src="img/s3-case1.svg" alt="Case 1. Before: on top, a white corner piece at the back-right; at the bottom, a yellow corner piece at the front. After: the top's centre pieces are all yellow and the bottom's all white."><figcaption>Case 1: the white corner piece goes down, a yellow one comes up. Orange arrow: these two swap colours.</figcaption></figure>
   <p>Shortcut: with white corner pieces at the <strong>front and back-left</strong> of the top and yellow ones at the <strong>front and back-left</strong> of the bottom, case 3 swaps both pairs at once.</p>
   <pre>ML MR ML MR</pre>
-  <figure><img src="img/s3-case3.svg" alt="Case 3. Before: on top, white corner pieces at the front and back-left; at the bottom, yellow ones at the front and back-left. After: top all yellow, bottom all white."><figcaption>Case 3: two corner pieces each way.</figcaption></figure>
+  <figure><img src="img/s3-case3.svg" alt="Case 3. Before: on top, white corner pieces at the front and back-left; at the bottom, yellow ones at the front and back-left. After: top all yellow, bottom all white."><figcaption>Case 3: two corner pieces each way. Orange arrows: each pair swaps colours.</figcaption></figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <h3 id="step3-side-pieces">Side pieces</h3>
   <ol>
@@ -278,7 +278,7 @@
     <li>Do case 2. Repeat until no white side piece is on top.</li>
   </ol>
   <pre>MR L MR TL MR ML</pre>
-  <figure><img src="img/s3-case2.svg" alt="Case 2. Before: on top, a white side piece by the right face; at the bottom, a yellow side piece by the right face. After: the top's centre pieces are all yellow and the bottom's all white."><figcaption>Case 2: the white side piece goes down, a yellow one comes up.</figcaption></figure>
+  <figure><img src="img/s3-case2.svg" alt="Case 2. Before: on top, a white side piece by the right face; at the bottom, a yellow side piece by the right face. After: the top's centre pieces are all yellow and the bottom's all white."><figcaption>Case 2: the white side piece goes down, a yellow one comes up. Orange arrow: these two swap colours.</figcaption></figure>
   <p>The cases are the leaflet's three step 3 cases. They also move top and bottom edge pieces and corners: those come in steps 4 to 8. The model checks that the recipe always ends with the top all yellow and the bottom all white, and never breaks steps 1 and 2 (150 random mixes).</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 

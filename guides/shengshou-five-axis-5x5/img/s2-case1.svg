@@ -152,13 +152,13 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 <polygon points="569.1,167.1 583.8,182.2 583.8,153.5 569.1,138.5" fill="#2fa35f"/>
 <polygon points="569.1,133.9 583.8,148.9 583.8,120.3 569.1,105.3" fill="#c9c7c0"/>
 </g><rect x="457.5" y="23.2" width="255.0" height="253.6" rx="10" class="frame" fill="none" stroke-width="2" stroke-dasharray="6 5"/>
-<defs><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#f08a24"/></marker></defs>
-<line x1="135.0" y1="166.3" x2="135.0" y2="217.9" stroke="#26262a" stroke-width="7" stroke-linecap="round"/>
-<line x1="135.0" y1="166.3" x2="135.0" y2="217.9" stroke="#f08a24" stroke-width="4" stroke-linecap="round" marker-end="url(#ah)"/>
-<line x1="224.9" y1="77.2" x2="141.6" y2="154.2" stroke="#26262a" stroke-width="7" stroke-linecap="round"/>
-<line x1="224.9" y1="77.2" x2="141.6" y2="154.2" stroke="#f08a24" stroke-width="4" stroke-linecap="round" marker-end="url(#ah)"/>
-<line x1="138.1" y1="221.8" x2="224.6" y2="80.8" stroke="#26262a" stroke-width="7" stroke-linecap="round"/>
-<line x1="138.1" y1="221.8" x2="224.6" y2="80.8" stroke="#f08a24" stroke-width="4" stroke-linecap="round" marker-end="url(#ah)"/>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#f08a24"/></marker><marker id="ah2" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f08a24"/></marker></defs>
+<line x1="135.0" y1="166.3" x2="135.0" y2="213.9" stroke="#26262a" stroke-width="7" stroke-linecap="round"/>
+<line x1="135.0" y1="166.3" x2="135.0" y2="213.9" stroke="#f08a24" stroke-width="4" stroke-linecap="round" marker-end="url(#ah)"/>
+<line x1="224.9" y1="77.2" x2="144.5" y2="151.5" stroke="#26262a" stroke-width="7" stroke-linecap="round"/>
+<line x1="224.9" y1="77.2" x2="144.5" y2="151.5" stroke="#f08a24" stroke-width="4" stroke-linecap="round" marker-end="url(#ah)"/>
+<line x1="138.1" y1="221.8" x2="222.5" y2="84.2" stroke="#26262a" stroke-width="7" stroke-linecap="round"/>
+<line x1="138.1" y1="221.8" x2="222.5" y2="84.2" stroke="#f08a24" stroke-width="4" stroke-linecap="round" marker-end="url(#ah)"/>
 <text x="360" y="94" font-size="24" font-weight="700" class="ink" text-anchor="middle" xml:space="preserve" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">MU R MD' R</text>
 <text x="360" y="122" font-size="24" font-weight="700" class="ink" text-anchor="middle" xml:space="preserve" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">MD R MU' R</text>
 <text x="360" y="150" font-size="24" font-weight="700" class="ink" text-anchor="middle" xml:space="preserve" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">MD' R MD R</text>

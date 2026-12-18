@@ -208,13 +208,13 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 <text x="360" y="490" font-size="20" font-weight="600" class="muted" text-anchor="middle">Bottom</text>
 <text x="360" y="514" font-size="16" class="muted" text-anchor="middle">(top tipped</text>
 <text x="360" y="534" font-size="16" class="muted" text-anchor="middle">away from you)</text>
-<defs><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#f08a24"/></marker></defs>
-<line x1="183.3" y1="461.0" x2="147.1" y2="222.6" stroke="#26262a" stroke-width="7" stroke-linecap="round"/>
-<line x1="183.3" y1="461.0" x2="147.1" y2="222.6" stroke="#f08a24" stroke-width="4" stroke-linecap="round" marker-end="url(#ah)"/>
-<line x1="145.0" y1="219.6" x2="104.9" y2="536.8" stroke="#26262a" stroke-width="7" stroke-linecap="round"/>
-<line x1="145.0" y1="219.6" x2="104.9" y2="536.8" stroke="#f08a24" stroke-width="4" stroke-linecap="round" marker-end="url(#ah)"/>
-<line x1="108.0" y1="541.6" x2="177.8" y2="473.3" stroke="#26262a" stroke-width="7" stroke-linecap="round"/>
-<line x1="108.0" y1="541.6" x2="177.8" y2="473.3" stroke="#f08a24" stroke-width="4" stroke-linecap="round" marker-end="url(#ah)"/>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#f08a24"/></marker><marker id="ah2" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f08a24"/></marker></defs>
+<line x1="183.3" y1="461.0" x2="147.7" y2="226.5" stroke="#26262a" stroke-width="7" stroke-linecap="round"/>
+<line x1="183.3" y1="461.0" x2="147.7" y2="226.5" stroke="#f08a24" stroke-width="4" stroke-linecap="round" marker-end="url(#ah)"/>
+<line x1="145.0" y1="219.6" x2="105.4" y2="532.9" stroke="#26262a" stroke-width="7" stroke-linecap="round"/>
+<line x1="145.0" y1="219.6" x2="105.4" y2="532.9" stroke="#f08a24" stroke-width="4" stroke-linecap="round" marker-end="url(#ah)"/>
+<line x1="108.0" y1="541.6" x2="175.0" y2="476.1" stroke="#26262a" stroke-width="7" stroke-linecap="round"/>
+<line x1="108.0" y1="541.6" x2="175.0" y2="476.1" stroke="#f08a24" stroke-width="4" stroke-linecap="round" marker-end="url(#ah)"/>
 <text x="360" y="277" font-size="19" font-weight="700" class="ink" text-anchor="middle" xml:space="preserve" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">D TL U' L U TL</text>
 <text x="360" y="300" font-size="19" font-weight="700" class="ink" text-anchor="middle" xml:space="preserve" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">D' TL U' L U TL</text>
 <line x1="300" y1="324" x2="404" y2="324" class="arrow" stroke-width="5"/>
