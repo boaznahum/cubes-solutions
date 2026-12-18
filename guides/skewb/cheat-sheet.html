@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skewb Cheat Sheet</title>
+<meta name="description" content="The whole Skewb beginner's solve on one printable page: the four steps with only the Left and Right corner moves, every sequence with its before and after picture. All checked on a computer model.">
+<link rel="canonical" href="https://boaznahum.github.io/cubes-solutions/guides/skewb/cheat-sheet.html">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+  .cheat-card .cyc img { max-width: 100%; }
+  .cheat-card img.wide { max-width: 330px; }
+  @media print {
+    /* pack the cards top to bottom in three columns, so the tall pictures fit on one page */
+    body.cheat { font-size: 8.5pt; }
+    .cheat-grid { display: block; columns: 3; column-gap: 6px; }
+    .cheat-card { margin-bottom: 6px; font-size: 8.3pt; line-height: 1.3; padding: 5px 8px; }
+    .cheat-card .cyc { display: block; }
+    .cheat-card .cyc figure { margin: 0 0 2px; }
+    .cheat-card .cyc figcaption { margin: 0; font-size: 8pt; font-weight: 600; }
+    .cheat-card .cyc img, .cheat-card img.wide { max-width: 100%; }
+    .cheat-card img.tall { max-width: 74%; }
+    .cheat-card .cyc img.row { max-width: 82%; }
+    .cheat-card img.hold { max-width: 72%; }
+  }
+</style>
+</head>
+<body class="cheat">
+<main>
+  <div class="crumb"><a href="./">← Skewb guide</a><button type="button" class="print-btn" onclick="window.print()">Print</button></div>
+  <h1>Skewb cheat sheet</h1>
+  <p class="credit"><strong>Sources.</strong> Steps: <a href="https://www.gancube.com/pages/gancube-tutorials-skewb">GAN Skewb tutorial</a>, <a href="https://www.speedcube.com.au/blogs/speedcubing-solutions/how-to-solve-a-skewb-in-4-steps-easy-to-follow-beginners-steps">Speedcube Australia</a>. Notation and star algorithm: the <a href="../polaris-cube/">Polaris Cube</a> page, from <a href="https://youtu.be/-k71Fdnp2j4">How To Solve A Polaris Cube</a> by <a href="https://www.youtube.com/@SimplyBaileyJ">Simply Bailey</a>. Full explanations: <a href="./">the Skewb guide</a>. Every sequence here was checked on a computer model.</p>
+
+  <div class="cheat-grid">
+    <section class="cheat-card">
+      <h2>Hold it and the moves</h2>
+      <p>A face toward you is the front, top up. Only the two top corners of the front turn: <strong>Left</strong> and <strong>Right</strong>.</p>
+      <img class="hold" src="img/hold.svg" alt="A solved Skewb, blue front, yellow top, red right, with the Left and Right corners labelled">
+      <p><strong>Right down</strong> <code>R'</code>, <strong>Left down</strong> <code>L</code>: the top comes down to the front. <strong>Right up</strong> <code>R</code>, <strong>Left up</strong> <code>L'</code>: the front goes up to the top.</p>
+      <p>Whole puzzle: <strong>turn left</strong> (right face to the front, top stays), <strong>half round</strong> (back to the front), <strong>lay it on its side</strong> (top to the right).</p>
+    </section>
+
+    <section class="cheat-card">
+      <h2>Step 1: the white face</h2>
+      <p><strong>Goal:</strong> white centre and 4 white corners at the bottom, white down; each side's two bottom corners the same colour.</p>
+      <p>White centre at the bottom. Fill the bottom front right; <strong>turn left</strong> for the next. It takes the corner with white and the front colour of the bottom front left corner. <strong>Bring it down:</strong></p>
+      <div class="cyc">
+        <figure><img class="row" src="img/cheat-s1-bring-ulf.svg" alt="On top at the front left: Right down (R') brings it to the bottom front right"></figure>
+        <figure><img class="row" src="img/cheat-s1-bring-urb.svg" alt="On top at the back right: Right up (R) brings it to the bottom front right"></figure>
+      </div>
+      <p>Second corner at the bottom back left: half round, <code>R</code>, half round.</p>
+      <img class="wide" src="img/cheat-s1-back.svg" alt="The second corner at the bottom back left: half round, Right up, half round: it is on top at the back right">
+      <p><strong>Twist it</strong> so white faces down:</p>
+      <div class="cyc">
+        <figure><img class="row" src="img/cheat-s1-twist-front.svg" alt="White facing the front: after L R L' R', white faces down"></figure>
+        <figure><img class="row" src="img/cheat-s1-twist-right.svg" alt="White facing the right: after R L R' L', white faces down"></figure>
+      </div>
+    </section>
+
+    <section class="cheat-card">
+      <div>
+        <h2>Step 2: the yellow corners</h2>
+        <p><strong>Goal:</strong> all four top corners show yellow on top.</p>
+        <p>White at the bottom. The sledgehammer:</p>
+        <pre>R' L R L'
+(Right down, Left down, Right up, Left up)</pre>
+        <p><strong>None up:</strong> the two yellows facing the same way on the right, sledgehammer. <strong>Two up:</strong> a twisted corner at the top front right, yellow facing the front, sledgehammer; then the none-up case.</p>
+      </div>
+      <div class="cyc">
+        <figure><figcaption>None up</figcaption><img class="tall" src="img/cheat-s2-none.svg" alt="No yellow on top, the two right corners show yellow on the right. After R' L R L', all four show yellow on top"></figure>
+        <figure><figcaption>Two up</figcaption><img class="tall" src="img/cheat-s2-two.svg" alt="Two with yellow on top, the top front right corner has yellow facing the front. After R' L R L', none shows yellow on top"></figure>
+      </div>
+    </section>
+
+    <section class="cheat-card">
+      <h2>Step 3: the yellow centre</h2>
+      <p><strong>Goal:</strong> the yellow centre on top.</p>
+      <p>White at the bottom, yellow centre at the back. The star algorithm:</p>
+      <pre>R' L R L', half round,
+R' L R L'</pre>
+      <p>Back → top, top → front, front → back. Corners stay.</p>
+      <img class="tall" src="img/cheat-s3.svg" alt="The yellow centre at the back. After the star algorithm it is on top">
+    </section>
+
+    <section class="cheat-card">
+      <div>
+        <h2>Step 4: the last centres</h2>
+        <p><strong>Goal:</strong> every centre the colour of its face: solved.</p>
+        <p><strong>None of the 4 side centres right:</strong> lay it on its side, star algorithm, stand it up. Now one is right.</p>
+        <p><strong>One right:</strong> turn it to the right, lay it on its side (it goes to the bottom). Top centre belongs on the back: half round. Star algorithm.</p>
+      </div>
+      <div class="cyc">
+        <figure><figcaption>Top centre belongs in front</figcaption><img class="tall" src="img/cheat-s4-go.svg" alt="On its side, the bottom centre right, the top centre the colour of the front. After the star algorithm every centre is right"></figure>
+        <figure><figcaption>Top centre belongs on the back</figcaption><img class="tall" src="img/cheat-s4-half.svg" alt="The top centre the colour of the back. After half round and the star algorithm every centre is right"></figure>
+      </div>
+    </section>
+  </div>
+</main>
+</body>
+</html>

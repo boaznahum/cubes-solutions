@@ -27,6 +27,7 @@ Four steps from the [GAN Skewb tutorial](https://www.gancube.com/pages/gancube-t
 | File | What it is |
 | --- | --- |
 | `index.html` | The page |
+| `cheat-sheet.html` | One printable A4 page: every step's sequences with before → after pictures. Uses the `img/cheat-*.svg` copies (`fig_cheat` in `figures.py`), drawn tighter and with bigger text so they stay readable printed small |
 | `model.py` | Sticker model, the page's notation, the step rules as code, and `CHECKS`: every sequence and claim, all 540 states after Step 1 for Steps 2 and 3, 3000 random scrambles for Step 1, 500 full solves |
 | `figures.py` | Draws `img/*.svg` and writes `anim.js` (three players: Step 2, star algorithm, Step 4) from `model.py`. Arrows are built from the model's rotation and checked (`check_arrows`). Never edit the SVGs or `anim.js` by hand |
 

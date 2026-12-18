@@ -507,6 +507,91 @@ def fig_centres():
     assert m.is_solved(m.run(m.STAR, go)) and m.is_solved(m.run("y2 " + m.STAR, half))
 
 
+# ---------------------------------------------------------------- cheat sheet copies
+# Tighter pictures with bigger text, for cheat-sheet.html: printed small, they must still be read.
+
+def cheat_row(name, label, title, moves, st, views, trk, keep, s=38):
+    """One case in one row: before (one or two views), the moves on the arrow, after."""
+    two = len(views) == 2
+    w = 560 if two else 440
+    cy = 56 + 1.6 * s
+    f = Fig(w, cy + 1.7 * s + (30 if two else 8), label)
+    f.text(w / 2, 26, title, 23, True)
+    after = m.run(moves, st)
+    xs = [1.7 * s + 6, 1.7 * s + 6 + 3.6 * s] if two else [1.7 * s + 6]
+    for x, v in zip(xs, views):
+        cube(f, st, x, cy, s, view=v, track={m.piece_at(st, trk)}, grey=grey_but(st, keep))
+        if two:
+            f.text(x, cy + 2.05 * s, VIEW_LABEL[v], 18, cls="muted")
+    xa = w - 1.7 * s - 6
+    moved = {p for p in changed(st, after) if p in m.CORNERS and m.colours_of(after, p) in keep}
+    tp = m.piece_at(after, trk)
+    cube(f, after, xa, cy, s, hot=moved - {tp}, track={tp}, grey=grey_but(after, keep))
+    if two:
+        f.text(xa, cy + 2.05 * s, "after", 18, cls="muted")
+    x0, x1 = xs[-1] + 1.6 * s, xa - 1.6 * s
+    f.p.append(f'<path d="M{x0:.0f},{cy + 14:.0f} L{x1 - 16:.0f},{cy + 14:.0f}" class="arrow" stroke-width="5"/>'
+               f'<path d="M{x1:.0f},{cy + 14:.0f} L{x1 - 20:.0f},{cy + 2:.0f} L{x1 - 20:.0f},{cy + 26:.0f} Z" class="head"/>')
+    lines = say(moves).split("|")
+    for i, line in enumerate(lines):
+        f.text((x0 + x1) / 2, cy - 6 - 26 * (len(lines) - 1 - i), line, 22, True)
+    f.save(name)
+
+
+def cheat_ba(name, label, st, after, lines, kb, ka, s=34):
+    """Before (as held, half round) above, the moves by a down arrow, after below."""
+    w, x = 320, 160
+    f = Fig(w, 336, label)
+    pair(f, st, x, 62, s, **kb)
+    down_arrow(f, 40, 166)
+    for i, line in enumerate(lines):
+        f.text(62, 166 + 8 - 13 * (len(lines) - 1) + 26 * i, line, 22, True, anchor="start")
+    pair(f, after, x, 256, s, **ka)
+    f.save(name)
+
+
+def fig_cheat():
+    W = m.SOLVED
+    piece = m.colours_of(W, m.DRF)
+    keep = [m.colours_of(W, m.DLF), piece]
+    for where, title in (("ULF", "on top at the front left"), ("URB", "on top at the back right")):
+        seq = m.BRING[where]
+        cheat_row(f"cheat-s1-bring-{where.lower()}.svg", f"The white corner, outlined in orange, {title}: "
+                  f"{m.WORDS[seq]} ({seq}) brings it to the bottom front right", title, seq,
+                  m.run(m.inverse(seq), W), ["front"], piece, keep)
+    for w, title in ((m.F, "white facing the front"), (m.R_, "white facing the right")):
+        seq = m.TWIST[w]
+        cheat_row(f"cheat-s1-twist-{'front' if w == m.F else 'right'}.svg", f"The corner at the bottom front "
+                  f"right, outlined in orange, {title}: after {seq} white faces down", title, seq,
+                  m.run(m.inverse(seq), W), ["front"], piece, keep)
+    top = m.corner_moves(m.FROM_BACK)[m.DLB]
+    before = m.run(m.inverse(m.FROM_BACK), m.run(m.inverse(m.BRING[m.cname(top)]), W))
+    cheat_row("cheat-s1-back.svg", "The second corner, outlined in orange, at the bottom back left. Half round, "
+              "Right up, half round: it is on top", "second corner, bottom back left", m.FROM_BACK, before,
+              ["front", "back"], piece, keep)
+    none, two = s2_cases()
+    for name, st, trk, label in (
+            ("cheat-s2-none.svg", none, {m.URF, m.URB}, "No yellow on top, the two right corners (orange) show "
+             "yellow on the right. After R' L R L' all four show yellow on top"),
+            ("cheat-s2-two.svg", two, {m.URF}, "Two with yellow on top, the top front right corner (orange) has "
+             "yellow facing the front. After R' L R L' none does")):
+        after = m.run(m.SLEDGE, st)
+        cheat_ba(name, label, st, after, ["R' L R L'"], dict(track=trk, grey=centres(st)),
+                 dict(hot=set(m.TOP), grey=centres(after)))
+    a = s3_case()
+    after = m.run(m.STAR, a)
+    cheat_ba("cheat-s3.svg", "The yellow centre (orange) at the back. After the star algorithm it is on top", a,
+             after, ["star", "algorithm"], dict(track={m.B}), dict(hot=changed(a, after) & set(m.FACES), track={m.U}))
+    go, half = s4_cases()
+    for name, st, pre, lines, label in (
+            ("cheat-s4-go.svg", go, "", ["star", "algorithm"], "On its side, the top centre (orange) belongs in "
+             "front. After the star algorithm every centre is right"),
+            ("cheat-s4-half.svg", half, "y2 ", ["half round,", "star algorithm"], "The top centre (orange) belongs "
+             "at the back. After half round and the star algorithm every centre is right")):
+        after = m.run(pre + m.STAR, st)
+        cheat_ba(name, label, st, after, lines, dict(track={m.U}), dict(hot=changed(m.run(pre, st), after) & set(m.FACES)))
+
+
 # ---------------------------------------------------------------- animations (anim.js)
 
 WHOLE_TEXT = {"y": "turn the whole puzzle a quarter left", "y'": "turn the whole puzzle a quarter right",
@@ -596,4 +681,5 @@ if __name__ == "__main__":
     fig_step2()
     fig_sledge_steps()
     fig_centres()
+    fig_cheat()
     animations()
