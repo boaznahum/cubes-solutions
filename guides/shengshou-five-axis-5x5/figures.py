@@ -180,7 +180,7 @@ def moved_cells(a, b):
 
 
 def before_after(name, label, before, after, grey=lambda h: False, track=(), caption=("Before", "After"),
-                 block=()):
+                 block=(), marks=None):
     """block: cells (places in space) to outline in orange in both pictures, e.g. a turning layer.
     Pieces that are grey in both pictures get no outline."""
     hot = {c for c in moved_cells(before, after)
@@ -188,6 +188,8 @@ def before_after(name, label, before, after, grey=lambda h: False, track=(), cap
     f = Fig(560, 300, label)
     trk_b = {m.cell(p) for p in m.PLACES if m.cell(before[p]) in track} | set(block)
     trk_a = {m.cell(p) for p in m.PLACES if m.cell(after[p]) in track} | set(block)
+    if marks:                                    # cells to outline in orange, picture by picture
+        trk_b, trk_a = marks
     puzzle(f, before, 140, 160, hot=hot, track=trk_b, grey=grey)
     f.arrow(250, 310, 150)
     puzzle(f, after, 420, 160, hot=hot, track=trk_a, grey=grey)
@@ -258,6 +260,17 @@ def main():
     before_after("s1-col.svg", "TB R TB. Before: the left centre column of the red face is green and the left "
                  "centre column of the green face is red. After: they have swapped. Outlined: centre pieces "
                  "that moved; the two above and below the red centre swap too.", m.apply(I, col), I, grey=g1)
+    # 1b worked example: one picture per move; orange = cross pieces still wrong
+    gx = lambda h: not m.is_cross(h)
+    wrong_cells = lambda st: {m.cell(p) for p in m.PLACES if m.is_cross(p) and st[p][0] != p[0]}
+    st = m.apply(I, m.inverse(m.leaflet(" ".join(m.S1_EXAMPLE))))
+    for k, mv in enumerate(m.S1_EXAMPLE, 1):
+        nxt = m.apply(st, m.leaflet(mv))
+        before_after(f"s1-ex{k}.svg", f"Worked example, move {k}: {mv}. Orange: cross pieces of the wrong colour. "
+                     "Thick outline: cross pieces that moved.", st, nxt, grey=gx,
+                     caption=("Before " + mv, "After " + mv), marks=(wrong_cells(st), wrong_cells(nxt)))
+        st = nxt
+
     for k, seq in (("1", m.S1_C1), ("2", m.S1_C2)):
         mv = m.leaflet(seq)
         moved = {m.cell(h) for p, h in m.apply(I, mv).items() if m.cell(p) != m.cell(h) and m.is_side_centre(m.cell(h))}

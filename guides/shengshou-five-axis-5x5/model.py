@@ -507,6 +507,38 @@ def _():
             assert upright(p) == upright(MOVES[mv][p]), (mv, p)
 
 
+def is_cross(p):
+    """A sticker place of a side face's middle piece or one of the 4 pieces around it."""
+    if not is_side_centre(cell(p)):
+        return False
+    f, r, c = centre_spot(p)
+    return r == 3 or c == 3
+
+
+def wrong_cross(st):
+    """(spot, colour) of the cross stickers that have the wrong colour."""
+    return sorted((centre_spot(p), st[p]) for p in PLACES if is_cross(p) and st[p] != p[0])
+
+
+S1_EXAMPLE = ["R", "L", S1_ROW, S1_COL]     # the worked example in 1b
+
+
+@check("step 1b worked example: R, L, TU' R TU, TB R TB fix the four wrong cross pieces as the page says")
+def _():
+    st = apply(SOLVED, inverse(leaflet(" ".join(S1_EXAMPLE))))
+    want = [
+        [(("L", 3, 4), "R"), (("L", 4, 3), "R"), (("R", 2, 3), "L"), (("R", 3, 2), "L")],   # start
+        [(("L", 3, 4), "R"), (("L", 4, 3), "R"), (("R", 3, 4), "L"), (("R", 4, 3), "L")],   # after R
+        [(("L", 2, 3), "R"), (("L", 3, 2), "R"), (("R", 3, 4), "L"), (("R", 4, 3), "L")],   # after L
+        [(("L", 3, 2), "R"), (("R", 3, 2), "L")],                                           # after the row swap
+        [],                                                                                 # after the column swap
+    ]
+    assert wrong_cross(st) == want[0], wrong_cross(st)
+    for mv, w in zip(S1_EXAMPLE, want[1:]):
+        st = apply(st, leaflet(mv))
+        assert wrong_cross(st) == w, (mv, wrong_cross(st))
+
+
 @check("step 1: a centre corner stays on its kind of diagonal (top-left/bottom-right or top-right/bottom-left)")
 def _():
     kind = lambda p: (centre_spot(p)[1] == 2) == (centre_spot(p)[2] == 2)

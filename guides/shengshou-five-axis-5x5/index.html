@@ -113,6 +113,19 @@
   </div>
   <p>So: find a wrong piece above or below the right face's middle piece and one above or below the left face's. Use <code>R</code> to put the right one <strong>below</strong>, <code>L</code> to put the left one <strong>above</strong>, then <code>TU' R TU</code>. For pieces left or right of the middle: <code>R</code> and <code>L</code> until both are on the <strong>left</strong> of their middle piece, then <code>TB R TB</code>. Each swap also moves centre corners; they come next.</p>
 
+  <h4 id="step1-example">Worked example</h4>
+  <p>The back face's cross is done. The right face has two green cross pieces: one <strong>above</strong> its middle and one on its <strong>left</strong>. The left face has two red ones: one on its <strong>right</strong> and one <strong>below</strong>. Orange marks the wrong pieces; the centre corners are grey because they come in 1c.</p>
+  <ol>
+    <li><strong><code>R</code></strong>: the right face's centre block turns half round. Its green pieces go <strong>below</strong> and to the <strong>right</strong> of the middle.
+      <figure><img src="img/s1-ex1.svg" alt="Before R: on the red face, green pieces above and to the left of the middle; on the green face, red pieces to the right of and below the middle. After R: the red face's green pieces are below and to the right of the middle."></figure></li>
+    <li><strong><code>L</code></strong>: the left face's centre block turns half round. Its red pieces go <strong>above</strong> and to the <strong>left</strong> of the middle. Now one wrong piece is below the right middle and one above the left middle: ready for the row swap.
+      <figure><img src="img/s1-ex2.svg" alt="Before L: the green face's red pieces are to the right of and below the middle. After L: they are above and to the left of the middle."></figure></li>
+    <li><strong><code>TU' R TU</code></strong>: the rows swap, and the pieces above and below the middles are right. It also swaps the two pieces beside the right face's middle, so its last green piece is now on the <strong>left</strong>, where the column swap wants it.
+      <figure><img src="img/s1-ex3.svg" alt="Before the row swap: green below the red face's middle, red above the green face's middle. After: those are right; the red face's remaining green piece is now to the left of its middle, and the green face's red piece is to the left of its middle."></figure></li>
+    <li><strong><code>TB R TB</code></strong>: the left columns swap. Both crosses are done.
+      <figure><img src="img/s1-ex4.svg" alt="Before the column swap: a green piece left of the red face's middle and a red piece left of the green face's middle. After: both crosses are one colour."></figure></li>
+  </ol>
+
   <h3 id="step1-corners">1c. The centre corners</h3>
   <p><strong>Goal: the whole 3 by 3 block of each side face one colour.</strong> Each case moves three centre corners one place round and no other centre piece, so the crosses stay.</p>
   <h4>Case 1: top-right / bottom-left corners</h4>
