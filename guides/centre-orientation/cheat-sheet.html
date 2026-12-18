@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Centre Orientation Cheat Sheet</title>
+<meta name="description" content="The centre orientation technique on one printable page: orient five centres while you solve, fix the last one, and the three cases when centres are off at the end, with before and after pictures. All checked on a computer model.">
+<link rel="canonical" href="https://boaznahum.github.io/cubes-solutions/guides/centre-orientation/cheat-sheet.html">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.cheat-card.span3 > img { max-width: 100%; }
+@media print { .cheat-card img { max-width: 100%; } .cheat-card.span3 { grid-column: 1 / -1; display: grid; grid-template-columns: 2fr 3fr; gap: 0 12px; align-items: start; } .cheat-card.span3 > * { grid-column: 1; } .cheat-card.span3 > img { grid-column: 2; grid-row: 1 / span 5; margin: 0 auto; max-width: 300px; } .cheat-card.span3 { align-content: start; } }</style>
+</head>
+<body class="cheat">
+<main>
+  <div class="crumb"><a href="./">← Centre Orientation guide</a><button type="button" class="print-btn" onclick="window.print()">Print</button></div>
+  <h1>Centre orientation cheat sheet</h1>
+  <p class="credit"><strong>Sources.</strong> <a href="https://www.speedsolving.com/wiki/index.php/Supercube">Speedsolving wiki: Supercube</a>, <a href="https://www.math.rwth-aachen.de/~Martin.Schoenert/Cube-Lovers/Dan_Hoey__Re__Supergroup.html">Dan Hoey on Cube-Lovers (1981)</a>, <a href="https://www.reddit.com/r/Cubers/wiki/center_orientation/">r/Cubers wiki: Center orientation</a>, <a href="https://alchemistmatt.com/cube/rubikcenter.html">alchemistmatt.com: rotating centres</a> and <a href="https://solvethecube.com/notation">solvethecube.com/notation</a>. Full explanations: <a href="./">the Centre Orientation guide</a>. Every sequence here was checked on that model.</p>
+
+  <div class="cheat-grid">
+    <section class="cheat-card">
+      <h2>The rule and the moves</h2>
+      <p>Five centres right and all other pieces solved: the sixth is right or 180° off, never 90°.</p>
+      <p><code>U D L R F B</code>: that face 90° clockwise, looking at it. <code>'</code> the other way, <code>2</code> 180°. <code>M</code>: middle slice, like <code>L</code> (front goes down). <code>E</code>: middle slice, like <code>D</code> (front goes right).</p>
+      <img src="img/notation-wide.svg?v=3" alt="Four front views of a cube. R: the right column, arrow up. U: the top row, arrow left. M: the middle column, arrow down. E: the middle row, arrow right">
+    </section>
+
+    <section class="cheat-card">
+      <h2>Step 1: top centre</h2>
+      <p><strong>Goal:</strong> top centre and 4 top edges in, all pointing the same way. No top corners yet.</p>
+      <img src="img/top.svg?v=3" alt="Two top faces. Left, done: the centre and four edges all point up, corners grey. Right, not yet: the centre points right">
+    </section>
+
+    <section class="cheat-card">
+      <h2>Step 2: side centres</h2>
+      <p><strong>Goal:</strong> the 4 side centres right, top centre and edges still in. Do it before the top corners.</p>
+      <p>Wrong centre on the right. It needs:</p>
+      <table>
+        <tr><td>90° clockwise</td><td><code>R2 D R D' R2</code></td></tr>
+        <tr><td>180°</td><td><code>R2 D R2 D' R2</code></td></tr>
+        <tr><td>90° anticlockwise</td><td><code>R2 D R' D' R2</code></td></tr>
+      </table>
+      <img src="img/fix-side-wide.svg?v=3" alt="Six R faces: R2 D parks the UR edge off the R face, R turns only the centre, D' R2 brings the edge home with both arrows up">
+    </section>
+
+    <section class="cheat-card">
+      <h2>Step 3: solve the rest</h2>
+      <p><strong>Goal:</strong> all pieces solved, five centres right.</p>
+      <p>Solve as usual. A sequence keeps a side centre if it turns that face as far back as forward.</p>
+    </section>
+
+    <section class="cheat-card">
+      <h2>Step 4: last centre</h2>
+      <p><strong>Goal:</strong> solved. If the last centre is 180° off, hold it on top:</p>
+      <pre>(U R L U2 R' L') ×2</pre>
+      <img src="img/last.svg?v=3" alt="Before: every arrow on top points up except the centre, which points down. After (U R L U2 R' L') twice: all point up">
+    </section>
+
+    <section class="cheat-card">
+      <h2>Other cases</h2>
+      <p>All else solved, at least four centres right:</p>
+      <img src="img/cases-wide.svg?v=3" alt="Three nets. Case 1: the U centre 180 degrees off. Case 2: L and F centres 90 degrees off, opposite ways. Case 3: L and F 90 degrees off, the same way">
+      <p><strong>Case 1</strong>, one centre 180°: hold it on top, any of</p>
+      <pre>(U R L U2 R' L') ×2
+(R U R' U) ×5
+(R U R' U' R' F R2 U' R' U' R U R' F') ×2</pre>
+      <p><strong>Case 3</strong>, two 90° the same way: Case 2 (one ends 180° off), then Case 1.</p>
+    </section>
+
+    <section class="cheat-card span3">
+      <h2>Case 2: two centres 90°, opposite ways</h2>
+      <p><strong>Goal:</strong> both right, nothing else changes. Hold them at F and L:</p>
+      <pre>(M' U M E) (M' U' M E')</pre>
+      <p>F turns 90° clockwise, L 90° anticlockwise. Same thing: <code>V' H' V U V' H V U'</code> (<code>V</code> = <code>M'</code>, <code>H</code> = <code>E'</code>) turns L clockwise and U anticlockwise.</p>
+      <img src="img/case2-wide.svg?v=3" alt="Nine nets, one per move of (M' U M E)(M' U' M E'): each centre goes up with M', turns on top, comes back with M; E brings L to the front; E' puts the middle layer home">
+    </section>
+  </div>
+</main>
+</body>
+</html>
