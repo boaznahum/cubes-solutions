@@ -7,11 +7,12 @@ The puzzle (from the ShengShou leaflet and Boaz's puzzle): a triangular prism.
   - Each side axis goes through the middle of a side face, level, and has
     2 cuts parallel to that face. Its layers turn 180 deg.
 
-ASSUMPTION (not yet checked against the puzzle): the side cuts lie at 1/5 and
-2/5 of the way from the face to the opposite vertical edge. That is what gives
-every side face 5 equal columns, as in the leaflet's drawings. Horizontal rows:
-5 equal rows. Only the outer turns U, D, R, L, B are modelled; the leaflet's
-inner-slice moves (TU, TD, TR, TL, TB, MR, ML) wait for their definitions.
+Side cuts: the second cut of each side axis passes through the centre of the
+triangle (Boaz's photo of the top, 2026-12-18: the top pieces meet at a point in
+the middle, with no small piece there). The first cut's depth (1/6 here) only
+changes how wide the columns are drawn, not which piece is where. Horizontal
+rows: 5 equal rows. Boaz confirmed the second layer from the top turns 120 deg on
+its own, and a side face's middle layer turns 180 deg on its own.
 
 Geometry. Seen from above, x right, y away from you, z up. The triangle has its
 centre at the origin and height 1 (vertex to opposite side). The front vertical
@@ -22,11 +23,13 @@ front-left, the back face (blue) at the back. Top yellow, bottom white
 A sticker place is (face, point at the middle of the sticker). The state maps
 each place to the face whose colour sits there.
 
-Moves (outer layers only):
+Moves:
   U  top layer 120 deg clockwise, seen from above;     U' the other way
   D  bottom layer 120 deg clockwise, seen from below;  D' the other way
   R, L, B  the outer layer of the right, left, back face, a half turn (180 deg).
            A half turn is its own reverse: R' = R.
+  u, E, d  the 2nd, 3rd and 4th horizontal layers (u and E turn like U, d like D)
+  r, l, b  the middle layer of the right, left, back face, a half turn
 
 Run:  python3 model.py        (prints each check; fails loudly if one is wrong)
 """
@@ -34,7 +37,7 @@ import math
 from itertools import product
 
 H = 1.0                      # triangle height (vertex to opposite side)
-CUT = (0.2, 0.4)             # side cuts, as a share of H, from the face
+CUT = (1 / 6, 1 / 3)         # side cuts, as a share of H, from the face (the second passes through the centre)
 W = H / math.sin(math.radians(60))   # width of a side face
 ZH = W                       # prism height (side faces about square)
 ROWS = [ZH * (k / 5 - 0.5) for k in range(6)]   # row boundaries, bottom to top
@@ -94,6 +97,8 @@ def _places():
     places = []
     for g, pts in groups.items():
         m = len(pts)
+        if m < 10:                    # a single point (the 3 inner cuts meet at the centre): no sticker
+            continue
         places.append(key(g[0], sum(p[0] for p in pts) / m, sum(p[1] for p in pts) / m,
                           sum(p[2] for p in pts) / m))
     return places
@@ -119,14 +124,21 @@ def _rot_z(x, y, ang):
     return x * c - y * s, x * s + y * c
 
 
+HROWS = {"U": (4, 1), "u": (3, 1), "E": (2, 1), "d": (1, -1), "D": (0, -1)}   # layer row, direction sign
+SIDE_LAYER = {"R": ("R", 0), "r": ("R", 1), "L": ("L", 0), "l": ("L", 1), "B": ("B", 0), "b": ("B", 1)}
+
+
 def _move_point(m, f, x, y, z):
-    """Where the sticker (f, x, y, z) goes under move m, or None if it stays."""
-    if m in ("U", "U'", "D", "D'"):
-        top = m[0] == "U"
-        if (top and row(z) != 4) or (not top and row(z) != 0):
+    """Where the sticker (f, x, y, z) goes under move m, or None if it stays.
+    Horizontal layers, top to bottom: U, u, E, d, D. U, u and E turn clockwise seen from
+    above; d and D clockwise seen from below. Side layers: R (outer), r (middle), and the
+    same for L and B; each a half turn."""
+    name = m.rstrip("'")
+    if name in HROWS:
+        r, sign = HROWS[name]
+        if row(z) != r:
             return None
-        # clockwise seen from above = -120 deg; D clockwise seen from below = +120 deg
-        ang = math.radians(-120 if top else 120) * (-1 if m.endswith("'") else 1)
+        ang = math.radians(-120) * sign * (-1 if m.endswith("'") else 1)
         nx, ny = _rot_z(x, y, ang)
         nf = f
         if f in SIDES:
@@ -134,9 +146,10 @@ def _move_point(m, f, x, y, z):
             nf = min(SIDES, key=lambda g: (NORM[g][0] - fx) ** 2 + (NORM[g][1] - fy) ** 2)
         return nf, nx, ny, z
     # side half turn: rotate 180 deg about the face normal (level, through the centre)
-    if band(dist(m, x, y)) != 0:
+    face, layer = SIDE_LAYER[name]
+    if band(dist(face, x, y)) != layer:
         return None
-    ax, ay = NORM[m]
+    ax, ay = NORM[face]
     p = x * ax + y * ay
     nx, ny = 2 * p * ax - x, 2 * p * ay - y
     if f == "U":
@@ -161,7 +174,8 @@ def _perm(m):
     return out
 
 
-MOVES = {m: _perm(m) for m in ["U", "U'", "D", "D'", "R", "L", "B"]}
+MOVES = {m: _perm(m) for m in ["U", "U'", "u", "u'", "E", "E'", "d", "d'", "D", "D'",
+                                "R", "r", "L", "l", "B", "b"]}
 
 
 def parse(seq):
@@ -339,6 +353,50 @@ def _():
     for p, home in st.items():
         if cell(home) in top_l and home[0] == "L":
             assert p[0] == "R"
+
+
+# ---- the leaflet's inner moves -------------------------------------------
+# The leaflet never defines them. The reading below is the one under which its
+# sequences do tidy jobs (checked here); Boaz confirmed the layers exist (2026-12-18):
+#   TU / TD   the second layer from the top / bottom   (model: u, d)
+#   TR TL TB  the outer and middle layer of that face together, a half turn (model: R r ...)
+#   MR ML     the middle layer of that face alone (model: r, l)
+LEAFLET = {"TU": "u", "TD": "d", "TR": "R r", "TL": "L l", "TB": "B b", "MR": "r", "ML": "l", "MB": "b"}
+
+
+def leaflet(seq):
+    """Translate a sequence in the leaflet's notation into model moves."""
+    out = []
+    for t in parse(seq):
+        prime = t.endswith("'")
+        base = t.rstrip("'")
+        for x in LEAFLET.get(base, base).split():
+            out.append(x + ("'" if prime and x[0] in "UuEdD" else ""))
+    return " ".join(out)
+
+
+def visible_moved(seq):
+    """Cells whose stickers change colour."""
+    return sorted({cell(p) for p in changed(apply(SOLVED, seq))})
+
+
+@check("leaflet step 2, case 1: a 3-cycle of three side-edge pieces, nothing else")
+def _():
+    cs = visible_moved(leaflet("TU (R TD' R TD R) TU' (R TD' R TD R)"))
+    assert len(cs) == 3 and all(c[3] in (1, 2, 3) and sorted(c[:3]) == [0, 0, 2] for c in cs), cs
+
+
+@check("leaflet step 3, case 3: swaps two top centre pieces with two bottom ones, nothing else")
+def _():
+    cs = visible_moved(leaflet("ML MR ML MR"))
+    assert len(cs) == 4 and all(plain(c) for c in cs), cs
+
+
+@check("leaflet step 4, last two edges: swaps two pairs of top edge pieces, nothing else")
+def _():
+    x = "(MR L MR TL MR ML)"
+    cs = visible_moved(leaflet(f"{x} U {x} U' {x}"))
+    assert len(cs) == 4 and all(c[3] == 4 and not is_corner(c) and not plain(c) for c in cs), cs
 
 
 if __name__ == "__main__":

@@ -77,8 +77,10 @@ def _outlines():
         nx, ny = m.NORM[f]
         tx, ty = -ny, nx
         cx, cy = m.RIN * nx, m.RIN * ny
+        a, b = m.CUT[0] / m.H, m.CUT[1] / m.H
+        cols = [0, a, b, 1 - b, 1 - a, 1]          # column edges along the face, from the cuts
         for i in range(5):
-            s0, s1 = -m.W / 2 + m.W * i / 5, -m.W / 2 + m.W * (i + 1) / 5
+            s0, s1 = -m.W / 2 + m.W * cols[i], -m.W / 2 + m.W * cols[i + 1]
             for r in range(5):
                 z0, z1 = m.ROWS[r], m.ROWS[r + 1]
                 pts = [(cx + s * tx, cy + s * ty, z) for s, z in ((s0, z0), (s1, z0), (s1, z1), (s0, z1))]

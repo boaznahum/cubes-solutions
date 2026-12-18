@@ -7,17 +7,19 @@ A triangular prism. Top and bottom turn 120°, three side axes (through the midd
 ## Status (2026-12-18)
 
 - **On the page:** puzzle, outer-move notation, leaflet steps 6, 7, 8 (bottom edges, bottom corners, top corners), why corners never twist. All sequences checked in `model.py`.
-- **Not yet:** leaflet steps 1 to 5. They use inner moves `TU TD TR TL TB MR ML` that the leaflet never defines. Guess: `T*` moves are inner slices (the `TU`/`TD` ones appear with primes, so they turn 120°; `TR`/`TL`/`TB` never have primes, so they are side-axis half turns), `M*` the side axes' middle layer. Ask Boaz before modelling them.
+- **Not yet on the page:** leaflet steps 1 to 5. They use inner moves `TU TD TR TL TB MR ML` that the leaflet never defines.
+- **The inner moves, as far as we know.** Boaz confirmed (2026-12-18, with photos): the second layer from the top turns 120° on its own, and a side face's middle layer turns 180° on its own. The model has them as `u`, `E`, `d` (2nd, 3rd, 4th horizontal layers) and `r`, `l`, `b` (side middle layers).
+- **Reading of the leaflet's notation (from the model, not yet confirmed by Boaz):** `TU`/`TD` = second layer from the top/bottom; `TR`/`TL`/`TB` = outer + middle layer of that face together; `MR`/`ML` = middle layer alone. This is the only reading tried (u or U+u; d or D+d; T and M each middle or outer+middle) under which the sequences do tidy jobs: step 2 case 1 is a 3-cycle of side-edge pieces; step 3 case 3 swaps two top and two bottom centre pieces; step 4's last sequence swaps two pairs of top edge pieces. These three are in `CHECKS`. Next: Boaz checks "TR = two layers together" on the puzzle, then write steps 1 to 5.
 - Boaz was stuck on the corner commutators; step 8 and "why corners never twist" answer that.
 
 ## Model and assumptions
 
-- `model.py` samples sticker regions from the geometry: side cuts at 1/5 and 2/5 of the triangle's height from each side face (gives 5 equal columns per side face), 5 equal rows. **Assumption, not checked on the puzzle.** Only outer moves matter for steps 6 to 8, and those depend only on the 1/5 cut.
+- `model.py` samples sticker regions from the geometry. Side cuts at 1/6 and 1/3 of the triangle's height from each side face. The 1/3 cut passes through the centre: Boaz's photo of the top shows the pieces meeting at a point, with no centre piece (an earlier model had the cut at 2/5 and a small centre piece; that broke step 4's last sequence). The 1/6 depth is a guess that only changes drawing widths, not which piece is where. 5 equal rows.
 - Moves: `U`/`D` 120° clockwise seen from above / below; `R`, `L`, `B` half turns of the outer side layers. `U` direction matches the leaflet's arrows (front of the top goes left).
 - Facts the model checks: corners and top/bottom edges never twist/flip (a side half turn swaps the top and bottom faces); step 8 case 1 cycles the 3 top corners clockwise seen from above (case 2 is its inverse); step 7 takes the top right-back corner to the bottom front, moving only top-layer pieces besides; step 6 takes the top edge on the left face to the bottom of the right face.
-- Step 8 also cycles the three plain yellow pieces in the middle of the top (invisible). Mentioned on the page.
-- Not checked: that a `U` turn always matches the top edges before step 8 (the leaflet says so). With inner moves, edge-group parity could in principle differ; revisit once steps 1 to 5 are modelled.
+- Step 8 also cycles plain yellow pieces in the top (invisible). Mentioned on the page.
+- Not checked: that a `U` turn always matches the top edges before step 8 (the leaflet says so).
 
 ## Leaflet sequences not yet on the page
 
-Step 1: `y`, `TU' R TU`, `TB R TB`. Step 2: `TD MR TD' R TD MR TD'`, `TD' ML TD L TD' ML TD`, `TU (R TD' R TD R) TU' (R TD' R TD R)`, `TU' (R TD' R TD R) TU (R TD' R TD R)`. Step 3: `TR U TR U' TR U' TR U TR U' TR`, `MR L MR TL MR ML`, `ML MR ML MR`. Step 4: `TR U R U' TR`, `TL U' L U TL`, `(MR L MR TL MR ML) U (MR L MR TL MR ML) U' (MR L MR TL MR ML)`. Step 5 flip: `(R L R L)(B L B L)`: in the model it flips the right-back and left-back side edges in place (each turns upside down, colours swapped) and swaps the top and bottom corners at the right-back and left-back edges.
+Step 1: `y`, `TU' R TU`, `TB R TB`, `TD MR TD' R TD MR TD'`, `TD' ML TD L TD' ML TD`. Step 2: `TU (R TD' R TD R) TU' (R TD' R TD R)`, `TU' (R TD' R TD R) TU (R TD' R TD R)`. Step 3: `TR U TR U' TR U' TR U TR U' TR`, `MR L MR TL MR ML`, `ML MR ML MR`. Step 4: `TR U R U' TR`, `TL U' L U TL`, `(MR L MR TL MR ML) U (MR L MR TL MR ML) U' (MR L MR TL MR ML)`. Step 5 flip: `(R L R L)(B L B L)`: in the model it flips the right-back and left-back side edges in place and swaps the top and bottom corners at those edges.

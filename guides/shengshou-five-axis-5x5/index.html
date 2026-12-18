@@ -51,7 +51,7 @@
   <figure><img src="img/move-u.svg" alt="Left: the solved puzzle. Right: after U, the top row of the red face is now on the green face, and the top row of the blue face is on the red face. The top layer is outlined."><figcaption><code>U</code>: the top layer turns. The red face's top row moves to the green face.</figcaption></figure>
   <figure><img src="img/move-r.svg" alt="Left: the solved puzzle. Right: after R, the top row of the red face shows white stickers on top, and the column of the green face next to the front edge is blue. The red face's outer layer is outlined."><figcaption><code>R</code>: the right face turns half round. Its top row goes to the bottom, and the green column at the front edge turns blue.</figcaption></figure>
   </div>
-  <p>The leaflet also uses inner-layer moves (<code>TU</code>, <code>TD</code>, <code>TR</code>, <code>TL</code>, <code>TB</code>, <code>MR</code>, <code>ML</code>) in steps 1 to 5. They aren't defined yet, so those steps aren't on this page yet.</p>
+  <p>The leaflet also uses inner-layer moves (<code>TU</code>, <code>TD</code>, <code>TR</code>, <code>TL</code>, <code>TB</code>, <code>MR</code>, <code>ML</code>) in steps 1 to 5, without saying what they turn. Steps 1 to 5 will come here once that is pinned down.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h2 id="steps">The steps</h2>
@@ -119,8 +119,8 @@
     <li>Steps and sequences: the ShengShou (Sengso) Five Axis 5x5 tutorial leaflet that comes with the puzzle.</li>
     <li>Name: <a href="https://www.twistypuzzles.com/app/museum/museum_showitem.php?pkey=11848">Twisty Puzzles museum</a> (5-Layer Pentahedron) and <a href="https://speedcubeshop.com/products/shengshou-five-axis-5x5">Speedcubeshop</a> (ShengShou Five Axis 5x5).</li>
     <li>What each sequence does, the "never twist" facts and every picture: the computer model (<a href="model.py">model.py</a>).</li>
-    <li><strong>Assumption:</strong> the model puts each side face's cuts so that the face has 5 equal columns and 5 equal rows, as in the leaflet's drawings. It hasn't been checked against the real puzzle yet.</li>
-    <li>In case 1 and case 2 of step 8, the three small all-yellow pieces in the middle of the top also go round. They look alike, so you can't see it.</li>
+    <li><strong>The cuts:</strong> on Boaz's puzzle the pieces on top meet at a point in the middle, so each side face's inner cut runs through the centre of the triangle. The model is built that way. The second layer from the top turns on its own (120°), and so does a side face's middle layer (180°). How wide each column is drawn is a guess; it doesn't change which piece goes where.</li>
+    <li>In case 1 and case 2 of step 8, the six all-yellow pieces around the middle of the top also go a third of the way round. They all look alike, so you can't see it.</li>
   </ul>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 </main>
