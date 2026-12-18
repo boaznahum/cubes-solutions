@@ -567,10 +567,11 @@ def main():
     f.text(450, 318, "Bottom, top tipped away", size=20, bold=True)
     f.save("goal4.svg")
     f = Fig(600, 330, "Goal of 4a: the three top edges paired: on each, the three pieces between the corners "
-            "show the same two colours. Here the top has been turned, so the edges are not in their places "
-            "yet, and that is fine. The bottom edges are grey: they come in 4b.")
-    g4a = m.apply(I, "U")
-    top4 = lambda h: s4show(h) and m.cell(h)[3] == 4
+            "show the same two colours. The top-right edge is white/red: a white edge on top is fine. "
+            "The bottom edges are grey: they come in 4b.")
+    g4a = m.apply(I, "R")
+    on_top = {h for p, h in g4a.items() if m.cell(p)[3] == 4}     # by where the piece is now
+    top4 = lambda h: s4show(h) and h in on_top
     flat(f, g4a, "U", 150, 140, 190, lambda h: not top4(h), rim=True)
     flat(f, g4a, "D", 450, 140, 190, lambda h: not top4(h), rim=True)
     f.text(150, 318, "Top", size=20, bold=True)

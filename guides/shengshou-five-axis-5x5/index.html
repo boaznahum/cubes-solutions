@@ -283,7 +283,11 @@
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h2 id="step4">Step 4: pair the top and bottom edges</h2>
-  <p><strong>Goal: on each of the six top and bottom edges, the three pieces between the corners show the same two colours.</strong> Starts from step 3. An edge can be anywhere, even a yellow one at the bottom. As in step 2, there is no set-up: don't place the middle pieces first. Each edge's middle piece decides what it becomes, and steps 6 and 8 place the edges.</p>
+  <p><strong>Goal: on each of the six top and bottom edges, the three pieces match.</strong> Starts from step 3.</p>
+  <ul>
+    <li><strong>Matters:</strong> the three pieces of each edge match.</li>
+    <li><strong>Doesn't matter:</strong> where the edges are. The middles stay where they are, so a white edge may end up on top. Steps 6 and 8 place the edges.</li>
+  </ul>
   <figure><img src="img/goal4.svg" alt="The goal of step 4: the top and the bottom drawn flat with the side faces' rows folded out round them. Every top and bottom edge has three matching pieces. The right face has been turned, so the top-right edge is white/red and the bottom-right edge yellow/red. Everything else is grey."><figcaption>The goal: the top and the bottom drawn flat, with the side faces' rows folded out so each edge shows both its colours. Grey: doesn't matter yet.</figcaption></figure>
   <p>The plan: first the three top edges (4a), using the bottom as a store. Then the three bottom edges (4b), with tools that leave the top alone. At the very end, two pieces may need to swap: that is the one <a href="#parity">parity</a> case.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
@@ -301,17 +305,20 @@
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h3 id="step4a">4a: the top edges</h3>
-  <p><strong>Goal: the three top edges paired.</strong> They need not be in their places.</p>
-  <figure><img src="img/goal4a.svg" alt="The goal of 4a: the three top edges each have three matching pieces; the top is turned, so the edges are not in their places. The bottom edges are grey."><figcaption>The goal of 4a. The bottom edges are grey: they come in 4b.</figcaption></figure>
-  <p class="note"><strong>Where you start:</strong> steps 1 to 3 done. The six middle pieces of the top and bottom edges can be in any of those six edges: a top edge may well have a white middle. <strong>Leave the middles where they are.</strong> Whatever middle a top edge has, build that edge there: with a white/red middle at the top right, collect the two white/red end pieces for it. Steps 6 and 8 put the whole edges in their places later.</p>
-  <p>Each top edge has two ends. Turn <code>U</code> and each end comes to the front corner once: one end on the right edge, the other on the left edge. Do this for each end that is wrong:</p>
+  <p><strong>Goal: each top edge's two end pieces match its middle piece.</strong></p>
+  <ul>
+    <li><strong>Matters:</strong> the three pieces of each top edge match.</li>
+    <li><strong>Doesn't matter:</strong> which middle is where. Leave the middles as they are. A white middle on top is fine: build a white edge there.</li>
+  </ul>
+  <figure><img src="img/goal4a.svg" alt="The goal of 4a: the three top edges each have three matching pieces. The top-right edge is white/red: a white edge on top is fine. The bottom edges are grey."><figcaption>The goal of 4a. The top-right edge is white/red, and that's fine. Grey: the bottom edges (4b).</figcaption></figure>
+  <p>For each wrong end of a top edge:</p>
   <ol>
-    <li>Turn <code>U</code> to bring the wrong end to the front corner. If it is on the right edge, you'll use the right tool; on the left edge, the left tool.</li>
-    <li>Find the piece that belongs there: it has the same two colours as that edge's middle piece.</li>
-    <li><strong>If it is in the bottom:</strong> turn <code>D</code> until it is at the front end of the bottom-left edge (right tool) or bottom-right edge (left tool). Only one of the two pieces with those colours can get there. Do the tool.</li>
-    <li><strong>If it is on top</strong>, at a wrong place: turn <code>U</code> to bring it to the front end of the same side's edge, do the tool to drop it into the bottom, and turn <code>U</code> back. Then go on as in 3.</li>
+    <li><code>U</code> until that end is at the front corner. On the right edge: right tool. On the left edge: left tool.</li>
+    <li>The piece you need has the colours of that edge's middle.</li>
+    <li><strong>In the bottom:</strong> <code>D</code> until it is at the front end of the bottom-left edge (right tool) or bottom-right edge (left tool). Do the tool.</li>
+    <li><strong>On top</strong>, in a wrong place: <code>U</code> to bring it to that front end, do the tool (it drops into the bottom), <code>U</code> back. Then 3.</li>
   </ol>
-  <p>For example, for a top-right edge with a yellow/red middle, the right tool's piece shows yellow on the bottom face and red on the left face when it sits at the bottom-left front end. With a white/red middle there, it shows white on the bottom face and red on the left face. The tools only ever change one top place, the one you are filling, so finished ends stay finished. The model runs this on 200 random mixes: it always pairs the top.</p>
+  <p>Finished ends stay finished: a tool changes only the top place you fill. Checked on the model, 200 random mixes.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h3 id="step4b">4b: the bottom edges</h3>
