@@ -341,13 +341,16 @@ def flat_pair(name, label, before, after, show, moves="", rim=False, arrows=Fals
     f.save(name)
 
 
-def pair(name, label, before, after, show, moves="", cycle=(), full=False):
+def pair(name, label, before, after, show, moves="", cycle=(), full=False, box=None):
     """Before -> after as the tutorial leaflet draws it: two close-ups of the side centres side by
     side, the moves over the arrow, and only the pieces that matter in colour.
     show(home place) -> True draws that piece in its colour; every other piece is grey."""
     f = Fig(720, 320, label)
     grey = lambda h: not show(h)
-    if full:                                      # the side faces with their edges, e.g. for step 2
+    if box:                                       # the cells passing box, e.g. the whole puzzle
+        t = closeup(f, before, 135, 150, 255, name.split(".")[0] + "b", box=box, grey=grey)
+        closeup(f, after, 585, 150, 255, name.split(".")[0] + "a", box=box, grey=grey)
+    elif full:                                    # the side faces with their edges, e.g. for step 2
         edges = lambda c: m.is_side_centre(c) or m.is_side_edge(c)
         t = closeup(f, before, 135, 150, 255, name.split(".")[0] + "b", box=edges, grey=grey)
         closeup(f, after, 585, 150, 255, name.split(".")[0] + "a", box=edges, grey=grey)
@@ -566,22 +569,23 @@ def main():
     f.text(150, 318, "Top", size=20, bold=True)
     f.text(450, 318, "Bottom, top tipped away", size=20, bold=True)
     f.save("goal4.svg")
-    f = Fig(600, 330, "Goal of 4a: the three top edges paired: on each, the three pieces between the corners "
-            "show the same two colours. The top-right edge is white/red: a white edge on top is fine. "
-            "The bottom edges are grey: they come in 4b.")
     g4a = m.apply(I, "R")
     on_top = {h for p, h in g4a.items() if m.cell(p)[3] == 4}     # by where the piece is now
-    top4 = lambda h: s4show(h) and h in on_top
-    flat(f, g4a, "U", 150, 140, 190, lambda h: not top4(h), rim=True)
-    flat(f, g4a, "D", 450, 140, 190, lambda h: not top4(h), rim=True)
-    f.text(150, 318, "Top", size=20, bold=True)
-    f.text(450, 318, "Bottom, top tipped away", size=20, bold=True)
-    f.save("goal4a.svg")
-    for nm, seq, what in (("s4-right.svg", m.S4_RIGHT, "the piece at the front end of the bottom-left edge "
-                           "goes to the front end of the top-right edge"),
-                          ("s4-left.svg", m.S4_LEFT, "the piece at the front end of the bottom-right edge "
-                           "goes to the front end of the top-left edge"),
-                          ("s4-bot-a.svg", m.S4_BOT_A, "three bottom end pieces go round: back edge to right "
+    views("goal4a.svg", "Goal of 4a: the three top edges paired: on each, the three pieces between the corners "
+          "show the same two colours. The top-right edge is white/red: a white edge on top is fine. "
+          "Everything else is grey.", g4a, grey=lambda h: not (s4show(h) and h in on_top))
+    for nm, seq, slot, what in (("s4-right.svg", m.S4_RIGHT, "tR-L", "the piece at the front end of the "
+                                 "bottom-left edge goes up to the front end of the top-right edge"),
+                                ("s4-left.svg", m.S4_LEFT, "tL-R", "the piece at the front end of the "
+                                 "bottom-right edge goes up to the front end of the top-left edge")):
+        mv = m.notation(seq)
+        home = m.cell(m.FSPOT[slot])
+        top_edge = lambda h: m.is_flat_edge(m.cell(h)) and m.cell(h)[3] == 4
+        pair(nm, f"Step 4a: {seq}. Before: the front end of the top edge is empty (grey); its piece waits "
+             f"at the bottom, at the front. Arrow: {what}. After: the top edge is filled. "
+             "Only the top edges and that piece are in colour.",
+             m.apply(I, m.inverse(mv)), I, show=top_edge, moves=seq, cycle={home}, box=lambda c: True)
+    for nm, seq, what in (("s4-bot-a.svg", m.S4_BOT_A, "three bottom end pieces go round: back edge to right "
                            "edge, right to left, left to back"),
                           ("s4-bot-b.svg", m.S4_BOT_B, "the other three bottom end pieces go round: back edge "
                            "to left edge, left to right, right to back"),

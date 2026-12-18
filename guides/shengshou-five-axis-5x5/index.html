@@ -297,10 +297,10 @@
   <p>End pieces never turn round. So of the two yellow/red end pieces, each fits only one end of the yellow/red edge, and each can only reach half of the end places. Turn <code>D</code> and watch a bottom end piece: it visits three end places. Half of the pieces visit the <strong>front end of the bottom-left edge</strong>: they are the <strong>right tool's</strong> pieces. The other half visit the <strong>front end of the bottom-right edge</strong>: the <strong>left tool's</strong> pieces.</p>
   <p><strong>The right tool</strong> takes the piece at the front end of the bottom-left edge up to the front end of the top-right edge. Nothing else on top changes:</p>
   <pre>D' (TR U R U' TR) D (TR U R U' TR)</pre>
-  <figure><img src="img/s4-right.svg" alt="Before: a yellow/red piece at the front end of the bottom-left edge, and a wrong piece at the front end of the top-right edge. Orange arrows: the bottom piece goes up to the top-right front end, that piece goes to the back end of the bottom-right edge, and that one goes to the bottom-left front end. After: all top and bottom edges match."><figcaption>The right tool. The top-right front end's old piece goes to the bottom (back end of the bottom-right edge). Pieces in the bottom don't matter yet.</figcaption></figure>
+  <figure><img src="img/s4-right.svg" alt="From the front. Before: the front end of the top-right edge is grey (empty); the yellow/red piece waits at the front end of the bottom-left edge, red showing on the green face's bottom row. An orange arrow takes it up. After: the top-right edge is complete."><figcaption>Right tool: the piece at the bottom-left front goes up to the top-right front end. Only the top edges and that piece are in colour; the rest doesn't matter here.</figcaption></figure>
   <p><strong>The left tool</strong> is its mirror: the piece at the front end of the bottom-right edge goes up to the front end of the top-left edge.</p>
   <pre>D (TL U' L U TL) D' (TL U' L U TL)</pre>
-  <figure><img src="img/s4-left.svg" alt="Before: a wrong piece at the front end of the top-left edge and its piece at the front end of the bottom-right edge. Orange arrows show the three pieces going round. After: all edges match."><figcaption>The left tool, the mirror of the right one.</figcaption></figure>
+  <figure><img src="img/s4-left.svg" alt="From the front. Before: the front end of the top-left edge is grey (empty); its piece waits at the front end of the bottom-right edge. An orange arrow takes it up. After: the top-left edge is complete."><figcaption>Left tool: the piece at the bottom-right front goes up to the top-left front end.</figcaption></figure>
   <p class="note"><code>TR U R U' TR</code> is the leaflet's step 4 case 1, and <code>TL U' L U TL</code> its case 2. On their own they move many pieces. With <code>D</code> between them, they move just three end pieces (and three corners, which are solved in steps 7 and 8). The model checks both tools.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
@@ -310,7 +310,7 @@
     <li><strong>Matters:</strong> the three pieces of each top edge match.</li>
     <li><strong>Doesn't matter:</strong> which middle is where. Leave the middles as they are. A white middle on top is fine: build a white edge there.</li>
   </ul>
-  <figure><img src="img/goal4a.svg" alt="The goal of 4a: the three top edges each have three matching pieces. The top-right edge is white/red: a white edge on top is fine. The bottom edges are grey."><figcaption>The goal of 4a. The top-right edge is white/red, and that's fine. Grey: the bottom edges (4b).</figcaption></figure>
+  <figure><img src="img/goal4a.svg" alt="The goal of 4a, from the front and turned so the back face shows: each top edge has three matching pieces. The top-right edge is white/red. Everything else is grey."><figcaption>The goal of 4a. The top-right edge is white/red, and that's fine. Grey: doesn't matter yet.</figcaption></figure>
   <p>For each wrong end of a top edge:</p>
   <ol>
     <li><code>U</code> until that end is at the front corner. On the right edge: right tool. On the left edge: left tool.</li>
