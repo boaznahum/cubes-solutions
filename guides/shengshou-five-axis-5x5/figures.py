@@ -310,6 +310,9 @@ def orange_arrow(f, x0, y0, x1, y1, both=False):
            + (' marker-start="url(#ah2)"' if both else '') + '/>')
 
 
+FLAT_BULGE = 0.035                            # the flat top/bottom drawings bulge a little too
+
+
 def flat(f, st, face, cx, cy, size, grey, rim=False, sides=False):
     """The top (face U) or bottom (face D) drawn flat, as you see it. The top from above, front
     corner at the bottom of the picture. The bottom as you see it when you tip the puzzle's top away
@@ -321,9 +324,29 @@ def flat(f, st, face, cx, cy, size, grey, rim=False, sides=False):
 
     def sc(x, y):                                 # same bounding box either way
         return (cx + x * k, cy + y * k + m.H * k / 3) if up else (cx + x * k, cy - y * k)
-    tri = [sc(x, y) for x, y in TRI]
-    f.p.append(f'<polygon points="{" ".join(f"{a:.1f},{b:.1f}" for a, b in tri)}" fill="{BODY}" '
-               f'stroke="{BODY}" stroke-width="3" stroke-linejoin="round"/>')
+    R0 = 2 * m.H / 3                              # centre to a corner of the triangle
+
+    def bz(x, y):                                 # pillowed: the face bulges out between its corners
+        r = math.hypot(x, y)
+        g = max(0.0, 1 - (r / R0) ** 2)
+        k_ = 1 + FLAT_BULGE * g * R0 / max(r, 1e-9)
+        return x * k_, y * k_
+
+    def dn(pts, n=6):                             # cut each side into n so it can curve
+        out = []
+        for i in range(len(pts)):
+            p, q = pts[i], pts[(i + 1) % len(pts)]
+            out += [tuple(p[j] + (q[j] - p[j]) * t / n for j in range(len(p))) for t in range(n)]
+        return out
+
+    S = lambda pts: " ".join(f"{a:.1f},{b:.1f}" for a, b in pts)
+    tri = [sc(*bz(x, y)) for x, y in dn(TRI, 12)]
+    if not any('id="fshine"' in q for q in f.p):
+        f.p.append('<defs><radialGradient id="fshine" cx="0.4" cy="0.3" r="0.75">'
+                   '<stop offset="0" stop-color="#fff" stop-opacity="0.26"/>'
+                   '<stop offset="0.6" stop-color="#fff" stop-opacity="0.04"/>'
+                   '<stop offset="1" stop-color="#000" stop-opacity="0.10"/></radialGradient></defs>')
+    f.p.append(f'<polygon points="{S(tri)}" fill="{BODY}" stroke="{BODY}" stroke-width="3" stroke-linejoin="round"/>')
     if sides:                                     # a strip in each side face's colour, outside the triangle
         for g in m.SIDES:
             mid = next(p for p in m.PLACES if p[0] == g and m.cell(p)[3] == 2 and m.is_side_centre(m.cell(p))
@@ -331,14 +354,15 @@ def flat(f, st, face, cx, cy, size, grey, rim=False, sides=False):
             nx, ny = m.NORM[g]
             ends = [(x, y) for x, y in TRI if abs(x * nx + y * ny - m.RIN) < 1e-6]
             d1, d2 = m.W * 0.06, m.W * 0.13
-            pts = [sc(x + nx * d1, y + ny * d1) for x, y in ends] + [sc(x + nx * d2, y + ny * d2) for x, y in ends[::-1]]
-            f.p.append(f'<polygon points="{" ".join(f"{a:.1f},{b:.1f}" for a, b in pts)}" '
-                       f'fill="{HEX[st[mid][0]]}" stroke="{BODY}" stroke-width="2"/>')
+            edge = [bz(*q) for q in dn(ends, 10)[:11]] + [bz(*ends[1])]
+            pts = [sc(x + nx * d1, y + ny * d1) for x, y in edge] + [sc(x + nx * d2, y + ny * d2) for x, y in edge[::-1]]
+            f.p.append(f'<polygon points="{S(pts)}" fill="{HEX[st[mid][0]]}" stroke="{LINE}" stroke-width="1.6" '
+                       f'stroke-linejoin="round"/>')
     row = 4 if face == "U" else 0
     centre = {}
     for place, poly in OUTLINE.items():
         if place[0] == face:
-            pts = [sc(x, y) for x, y, _ in shrink(poly)]
+            pts = [sc(*bz(x, y)) for x, y, _ in dn(poly)]
             centre[m.cell(place)] = (sum(a for a, _ in pts) / len(pts), sum(b for _, b in pts) / len(pts))
         elif rim and place[0] in m.SIDES and m.cell(place)[3] == row:
             nx, ny = m.NORM[place[0]]
@@ -350,7 +374,9 @@ def flat(f, st, face, cx, cy, size, grey, rim=False, sides=False):
             continue
         home = st[place]
         col = GREY if grey(home) else HEX[home[0]]
-        f.p.append(f'<polygon points="{" ".join(f"{a:.1f},{b:.1f}" for a, b in pts)}" fill="{col}"/>')
+        f.p.append(f'<polygon points="{S(pts)}" fill="{col}" stroke="{LINE}" stroke-width="2.4" stroke-linejoin="round"/>')
+    f.p.append(f'<polygon points="{S(tri)}" fill="url(#fshine)"/>')
+    f.p.append(f'<polygon points="{S(tri)}" fill="none" stroke="{BODY}" stroke-width="2.5" stroke-linejoin="round"/>')
     return centre
 
 
