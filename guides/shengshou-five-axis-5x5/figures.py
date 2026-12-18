@@ -642,6 +642,10 @@ def main():
                            "the right edge and the right of the back edge go round"),
                           ("s4-bot-b.svg", m.S4F_B, m.S4_BOT_B, "the end pieces at the front of the left edge, the left of "
                            "the back edge and the back of the right edge go round"),
+                          ("s4-bot-a-rev.svg", m.S4F_A_REV, m.flip_names(m.S4F_A_REV), "A backwards: the "
+                           "same three end pieces go round the other way"),
+                          ("s4-bot-b-rev.svg", m.S4F_B_REV, m.flip_names(m.S4F_B_REV), "B backwards: the "
+                           "same three end pieces go round the other way"),
                           ("s4-parity.svg", m.S4F_PARITY, m.S4_PARITY_BOT, "the left and back edges swap their end pieces")):
         mv = m.notation(up)                       # the same turns, named upright: the model's frame
         b4 = m.flipped(m.apply(I, m.inverse(mv)))

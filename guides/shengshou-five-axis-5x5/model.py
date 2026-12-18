@@ -1103,6 +1103,15 @@ def flip_names(seq):
 S4F_A = flip_names(S4_BOT_A)                  # with white on top: the 4b sequences
 S4F_B = flip_names(S4_BOT_B)
 S4F_PARITY = flip_names(S4_PARITY_BOT)
+S4F_A_REV = "L U TL D L D' TL U' TL D L D' TL L"     # A backwards: a shortcut for doing A twice
+S4F_B_REV = "R U' TR D' R D TR U TR D' R D TR R"     # B backwards: a shortcut for doing B twice
+
+
+@check("step 4b reversed A and B: each is the sequence run backwards, and the same as doing it twice")
+def _():
+    for fwd, rev in ((S4F_A, S4F_A_REV), (S4F_B, S4F_B_REV)):
+        assert apply(apply(IDENT, notation(fwd)), notation(rev)) == IDENT, rev     # undoes it
+        assert apply(IDENT, notation(rev)) == apply(IDENT, notation(fwd + " " + fwd)), rev
 
 
 @check("step 4b turned over: turning the puzzle over and doing the renamed sequence is the same as "
