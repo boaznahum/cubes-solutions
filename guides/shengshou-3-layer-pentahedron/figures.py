@@ -351,14 +351,14 @@ def main():
                  "the front.", m.apply(I, "R"), I, grey=g1, track=[P["R-L"]], moves="R")
     before_after("s1-l.svg", "L: the red/green side edge is at the far end of the red face. After L it is at "
                  "the front.", m.apply(I, "L"), I, grey=g1, track=[P["R-L"]], moves="L")
-    before_after("s1-b.svg", "B, drawn turned so the blue face shows on the right: the green/blue side edge is "
-                 "at the far end of the blue face. After B it is in front, between green and blue.",
-                 m.apply(I, "B"), I, grey=g1, track=[P["R-B"]], moves="B", turn=1)
+    before_after("s1-b.svg", "B: the green/blue side edge is at the far end of the red face. After B it is "
+                 "at the far end of the green face, between green and blue.",
+                 m.apply(I, "B"), I, grey=g1, track=[P["R-B"]], moves="B")
     views("goal1.svg", "Goal of step 1: the three side edges in place and the right way round. All but "
           "them and the white top centre is grey.", I, grey=g1)
-    before_after("s1-flip.svg", "R L R L B L B L, drawn turned so the blue face shows on the right. Before: the "
-                 "edges at both ends of the blue face are flipped (colours swapped). After: right.",
-                 m.apply(I, m.inverse(m.FLIP_SIDE)), I, grey=g1, moves=m.FLIP_SIDE, turn=1)
+    before_after("s1-flip.svg", "R L R L B L B L, the good edge at the front. Before: the two back edges (seen at "
+                 "the far ends of the red and green faces) are flipped. After: right.",
+                 m.apply(I, m.inverse(m.FLIP_SIDE)), I, grey=g1, moves=m.FLIP_SIDE)
 
     # step 2: the first layer, on top
     views("goal2a.svg", "Goal of 2a: the three white edges on top, each above the side face of its colour, "
@@ -388,8 +388,11 @@ def main():
              "is now at the bottom.", m.turn_over(y0))
     OVER = False
     single("goal3.svg", "Goal of step 3: the puzzle solved, yellow on top.", I)
-    before_after("s3-u.svg", "U: before, the top layer is one place off. After U the top edges match the side "
-                 "faces.", y0, y, moves="U")
+    g3e = lambda h: m.cell(h)[3] == 2 and kind(h) == "corner"      # top corners: not yet
+    views("goal3e.svg", "Goal of lining up the top edges: each top edge above the side face of its colour. "
+          "The top corners are grey.", I, grey=g3e)
+    before_after("s3-u.svg", "U: before, the top edges are one place off. After U they match the side "
+                 "faces. The top corners are grey: they come next.", y0, y, grey=g3e, moves="U")
     before_after("s3-cw.svg", "Case 1. Before: the three top corners each need to go one place clockwise, seen "
                  "from above. After the sequence they are in place.", y, I, moves=m.LAST_CW)
     before_after("s3-acw.svg", "Case 2. Before: the three top corners each need to go one place anticlockwise, "
