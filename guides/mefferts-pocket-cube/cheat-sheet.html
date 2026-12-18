@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meffert's Pocket Cube Cheat Sheet</title>
+<meta name="description" content="The whole Meffert's Pocket Cube solve on one printable page: the Step 1 shapes with their moves, and Algorithms 1, 2 and 3 with pictures to match. All checked on a computer model.">
+<link rel="canonical" href="https://boaznahum.github.io/cubes-solutions/guides/mefferts-pocket-cube/cheat-sheet.html">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+.cheat-card.full { grid-column: 1 / -1; }
+.cheat-card img.s1-wide { display: none; max-width: 100%; }
+.cheat-card img.s1-tall { max-width: 300px; }
+.cheat-card img.wide { max-width: 330px; }
+@media screen and (min-width: 760px) { .cheat-card img.s1-wide { display: block; } .cheat-card img.s1-tall { display: none; } }
+@media print {
+  .cheat-grid { grid-template-columns: repeat(4, 1fr); }
+  .cheat-card img.s1-wide { display: block; max-width: 80%; } .cheat-card img.s1-tall { display: none; }
+  .cheat-card img.wide { max-width: 100%; }
+  .cheat-card img.tall { max-width: 150px; }
+  .cheat-card pre { font-size: 8pt; padding: 3px 6px; }
+  .cheat-card h2 { font-size: 10pt; }
+}
+</style>
+</head>
+<body class="cheat">
+<main>
+  <div class="crumb"><a href="./">← Meffert's Pocket Cube guide</a><button type="button" class="print-btn" onclick="window.print()">Print</button></div>
+  <h1>Meffert's Pocket Cube cheat sheet</h1>
+  <p class="credit"><strong>Sources.</strong> The method, the Step 1 table and Algorithms 1, 2 and 3 come from the <a href="https://drive.google.com/file/d/1vqq5RdvINSGIYV-MiNM83gZ6UtkP1eA-/view">Pocket Cube solution guide</a> on Google Drive (its author is not named). How the pieces work: <a href="https://ladislavdubravsky.wordpress.com/2015/03/21/justin-pocket-cube-colored/">Ladislav Dubravsky, "Bandaged 3x3s: Fully colored Justin's Pocket Cube"</a>. Full explanations: <a href="./">the Meffert's Pocket Cube guide</a>. Every sequence here was checked on that model.</p>
+
+  <div class="cheat-grid">
+    <section class="cheat-card full">
+      <h2>Hold it and the moves</h2>
+      <p>Small cubes at the top front right: yellow on top, green in front, blue on the right. Pictures look down at the front right corner (front = lower left). <strong>M</strong> = Meffert's logo, <strong>J</strong> = Justin's signature. <code>R U F L D B</code>: turn that half clockwise, seen from that side; <code>'</code> anticlockwise, <code>2</code> a half turn. <code>x y z</code>: turn the whole puzzle like <code>R U F</code>. A half turns only when no block sits across its cut.</p>
+    </section>
+
+    <section class="cheat-card full">
+      <h2>Step 1: the cube shape</h2>
+      <p><strong>Goal:</strong> a cube again. Colours don't matter yet (grey).</p>
+      <p><strong>1a.</strong> Make a flat layer of four big blocks (by feel). Turn the cut that can turn through all four stops. No flat layer? Stop where a second cut turns and turn that one; never turn back the cut you just used.</p>
+      <p><strong>1b.</strong> Flat layer down (dark). Find your picture, do its moves. No match: turn the top a quarter turn, look again. After a full turn of the top, turn the whole puzzle a quarter turn (layer still down). E and F end in A or B.</p>
+      <img class="s1-wide" src="img/cheat-step1.svg" alt="Step 1: the 11 shapes to look for, A to K, flat layer dark at the bottom, with the moves under each. A: L' U' L U L' U' L' U L U' L' U' L. B: R U R' U' R U R U' R' U R U R'. C: L U L'. D: R' U' R. E: L U' L' x', then A or B. F: R' U R x', then A or B. G: L' F L2 U L' U' L. H: R F' R2 U' R U R'. I: L F' L' F L' U' L. J: R' F R F' R U R'. K: only the top turned, turn the top to a cube">
+      <img class="s1-tall" src="img/step1-cases.svg" alt="Step 1: the 11 shapes to look for, A to K, flat layer dark at the bottom, with the moves under each">
+    </section>
+
+    <section class="cheat-card">
+      <h2>Step 2: the logo</h2>
+      <p><strong>Goal:</strong> M on top, next to J. Small cubes don't matter (grey).</p>
+      <p>J on top. Where is M?</p>
+      <img class="wide" src="img/step2-cases.svg" alt="Step 2: where is the logo M? A: on the front, do Algorithm 1. B: on the right, do y' x', Algorithm 1, x y. C: on top, next to J, go to Step 3">
+      <p><strong>A</strong> front: Algorithm 1. <strong>B</strong> right: <code>y' x'</code>, Algorithm 1, <code>x y</code>. <strong>C</strong> top: done.</p>
+      <p>Algorithm 1:</p>
+      <pre>R U' R' U' R U R' U' R' U
+y R' F R2 F' R2 U' R U R' z</pre>
+    </section>
+
+    <section class="cheat-card">
+      <h2>Step 3: corner with an edge</h2>
+      <p><strong>Goal:</strong> the small corner matches one small edge next to it. J and M on top.</p>
+      <img class="tall" src="img/step3-cases.svg" alt="Step 3: A, B, C: the corner matches the top front, top right or front right edge, go to Step 4. D: no edge matches, do Algorithm 1 twice and look again">
+      <p><strong>A, B, C:</strong> done. <strong>D:</strong> Algorithm 1 twice, look again (at most two rounds, don't turn the whole puzzle).</p>
+    </section>
+
+    <section class="cheat-card">
+      <h2>Step 4: corner with the centres</h2>
+      <p><strong>Goal:</strong> the corner yellow on top, green in front, blue on the right. Edges don't matter (grey).</p>
+      <p>J and M on top. Where is the corner's yellow?</p>
+      <img class="wide" src="img/step4-cases.svg" alt="Step 4: A: yellow on the right, do Algorithm 2. B: yellow on the front, do Algorithm 2 twice. C: yellow on top, go to Step 5">
+      <p><strong>A</strong> right: Algorithm 2. <strong>B</strong> front: Algorithm 2 twice. <strong>C</strong> top: done.</p>
+      <p>Algorithm 2:</p>
+      <pre>F R' F' D R' D R' D2
+F' D F' D R' F' R</pre>
+    </section>
+
+    <section class="cheat-card">
+      <h2>Step 5: flip two edges</h2>
+      <p><strong>Goal:</strong> solved.</p>
+      <p>J and M on top. Yours is one of these:</p>
+      <img class="wide" src="img/step5-cases.svg" alt="Step 5: A: do Algorithm 3. B: y' x', Algorithm 3, x y. C: x y, Algorithm 3, y' x'. Orange: the two wrong edges">
+      <p><strong>A:</strong> Algorithm 3. <strong>B:</strong> <code>y' x'</code>, Algorithm 3, <code>x y</code>. <strong>C:</strong> <code>x y</code>, Algorithm 3, <code>y' x'</code>.</p>
+      <p>Algorithm 3:</p>
+      <pre>R U' R' U' R U R' U' R' U
+R U' R' U' R U R' U' R' U
+R U' R' U' R U R' U' R' U</pre>
+    </section>
+  </div>
+</main>
+</body>
+</html>

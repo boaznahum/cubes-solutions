@@ -569,12 +569,14 @@ def fig_step2_cases():
     f.save('step2-cases.svg')
 
 
-def fig_step1_cases():
+def fig_step1_cases(cols=2, name='step1-cases.svg'):
     """Step 1 as pictures to match, like Steps 2-5: the 10 case shapes (Cases 1-5,
     left and right hand) and the cube with its top turned, A to K, with the moves
     under each. The top-turned versions (old sub-cases b, c, d) are not drawn: the
     reader turns the top until the puzzle matches (model.check_sub_cases: they are
-    exactly the top turns of these). Small cubes grey: colours don't matter yet."""
+    exactly the top turns of these). Small cubes grey: colours don't matter yet.
+    cols=6 draws the same cells in two wide rows for the cheat sheet
+    (img/cheat-step1.svg), with bigger move text so it reads when printed."""
     cells = []
     for case in M.CASES:
         for hand in 'LR':
@@ -585,15 +587,15 @@ def fig_step1_cases():
     cells.append((top[1], 'turn the top back', 0))
     letters = "ABCDEFGHIJK"
     case1 = "A or B"
-    size, cw, rh = 220, 260, 350
-    rows = (len(cells) + 1) // 2
-    f = Fig(2 * cw + 20, rows * rh + 10,
+    size, cw, rh, fs, lh, ty = (220, 260, 350, 15, 20, 84) if cols == 2 else (190, 250, 335, 19, 24, 92)
+    rows = (len(cells) + cols - 1) // cols
+    f = Fig(cols * cw + 20, rows * rh + 10,
             "Step 1: the 11 shapes to look for, A to K, flat layer dark at the bottom, with the moves under each. "
             "A, B: Case 1. C, D: Case 2. E, F: Case 3, which ends in A or B. G, H: Case 4. I, J: Case 5. "
             "K: the cube with only the top turned")
     for i, (s, alg, case) in enumerate(cells):
-        x0 = 10 + (i % 2) * cw if i < len(cells) - 1 or len(cells) % 2 == 0 else 10 + cw / 2
-        y0 = 10 + (i // 2) * rh
+        x0 = 10 + (i % cols) * cw if cols != 2 or i < len(cells) - 1 or len(cells) % 2 == 0 else 10 + cw / 2
+        y0 = 10 + (i // cols) * rh
         grey = {k for k in M.BLOCKS if k[0] == 'small'}
         f.text(x0 + cw / 2, y0 + 26, letters[i], size=26, bold=True)
         panel(f, s, x0 + cw / 2, y0 + 44 + size / 2, size, grey=grey, dark=True)
@@ -607,8 +609,11 @@ def fig_step1_cases():
         else:
             lines = [("only the top turned:", False), ("turn the top until it is a cube", True)]
         for k, (line, b) in enumerate(lines):
-            f.text(x0 + cw / 2, y0 + size + 84 + k * 20, line, size=15, mono=b and case != 0, bold=b)
-    f.save('step1-cases.svg')
+            if cols != 2 and case == 0:
+                line = {"only the top turned:": "only the top turned:",
+                        "turn the top until it is a cube": "turn the top to a cube"}[line]
+            f.text(x0 + cw / 2, y0 + size + ty + k * lh, line, size=fs, mono=b and case != 0, bold=b)
+    f.save(name)
 
 
 def fig_icon():
@@ -630,5 +635,6 @@ if __name__ == '__main__':
     fig_step3_cases()
     fig_step2_cases()
     fig_step1_cases()
+    fig_step1_cases(cols=6, name='cheat-step1.svg')
     fig_steps()
     fig_icon()
