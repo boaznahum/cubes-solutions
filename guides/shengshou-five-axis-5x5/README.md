@@ -1,6 +1,10 @@
 # ShengShou Five Axis 5x5 (5-Layer Pentahedron)
 
-Page: https://boaznahum.github.io/cubes-solutions/guides/shengshou-five-axis-5x5/
+Pages (Boaz asked for the split, 2026-12-18):
+- Part 1, steps 1 to 4 (the reduction): `index.html`, https://boaznahum.github.io/cubes-solutions/guides/shengshou-five-axis-5x5/
+- Part 2, steps 5 to 8 (solve it as a 3-layer prism): `3-layer.html`, https://boaznahum.github.io/cubes-solutions/guides/shengshou-five-axis-5x5/3-layer.html
+
+Both use the same `img/` pictures and `model.py`.
 
 A triangular prism. Top and bottom turn 120°, three side axes (through the middle of each side face, level) turn 180°. Sold as the ShengShou (Sengso) Five Axis 5x5; listed in the Twisty Puzzles museum as the 5-Layer Pentahedron (2024). Not related to the Axis Cube (a cube shape mod). Boaz has one with the ShengShou tutorial leaflet (8 steps, Chinese and English).
 
