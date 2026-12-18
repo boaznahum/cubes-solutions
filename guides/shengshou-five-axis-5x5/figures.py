@@ -1,0 +1,257 @@
+"""Draw the pictures for the ShengShou Five Axis 5x5 page into img/*.svg, from model.py states.
+
+Run:  python3 figures.py
+The puzzle is drawn as you hold it: the front vertical edge toward you, seen a little from
+above, so the top and the right and left faces show. Each SVG carries its own light/dark
+colours. Pieces that moved get a thick outline; the piece the reader tracks is outlined in
+orange; pieces that don't matter in a step are grey.
+"""
+import math
+import os
+
+import model as m
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+OUT = os.path.join(HERE, "img")
+
+STYLE = """<style>
+.ln{stroke:#1f1f1c}.ink{fill:#1f1f1c}.muted{fill:#6b6a64}
+.hot{stroke:#1f1f1c;fill:none}.track{stroke:#f08a24;fill:none}.arrow{stroke:#6b6a64;fill:none}.head{fill:#6b6a64}
+.turn{stroke:#1f62c8;fill:none}.thead{fill:#1f62c8}
+text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+@media screen and (prefers-color-scheme: dark){
+.ink{fill:#ecebe6}.muted{fill:#a6a49b}.hot{stroke:#ecebe6}.arrow{stroke:#a6a49b}.head{fill:#a6a49b}
+.turn{stroke:#8fb6f0}.thead{fill:#8fb6f0}}
+</style>"""
+HEX = {"U": "#f2d21b", "D": "#f4f4f0", "L": "#2fa35f", "R": "#d8312c", "B": "#2f7fd0"}
+GREY = "#c9c7c0"
+BODY = "#26262a"
+ELEV = math.radians(36)
+
+
+def proj(v, ox, oy, s):
+    x, y, z = v
+    return ox + x * s, oy - (z * math.cos(ELEV) + y * math.sin(ELEV)) * s
+
+
+# ---- sticker outlines -------------------------------------------------------
+TRI = [(0.0, -2 * m.H / 3), (m.W / 2, m.H / 3), (-m.W / 2, m.H / 3)]
+
+
+def clip(poly, f, lo, hi):
+    """Keep the part of a 2D polygon with lo <= dist(f) <= hi."""
+    for sign, lim in ((1, lo), (-1, hi)):
+        out = []
+        n = len(poly)
+        for i in range(n):
+            a, b = poly[i], poly[(i + 1) % n]
+            da = sign * (m.dist(f, *a) - lim)
+            db = sign * (m.dist(f, *b) - lim)
+            if da >= 0:
+                out.append(a)
+            if da * db < 0:
+                t = da / (da - db)
+                out.append((a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1])))
+        poly = out
+        if not poly:
+            return []
+    return poly
+
+
+BANDS = [(0, m.CUT[0]), (m.CUT[0], m.CUT[1]), (m.CUT[1], m.H)]
+
+
+def _outlines():
+    """place -> list of 3D points of its sticker outline."""
+    out = {}
+    for b in [(i, j, k) for i in range(3) for j in range(3) for k in range(3)]:
+        poly = TRI
+        for f, bi in zip(m.SIDES, b):
+            poly = clip(poly, f, *BANDS[bi])
+        if len(poly) < 3 or abs(_area(poly)) < 1e-6:
+            continue
+        for face, z in (("U", m.ZH / 2), ("D", -m.ZH / 2)):
+            place = m.snap(face, *_area_centroid(poly), z)
+            out[place] = [(x, y, z) for x, y in poly]
+    for f in m.SIDES:
+        nx, ny = m.NORM[f]
+        tx, ty = -ny, nx
+        cx, cy = m.RIN * nx, m.RIN * ny
+        for i in range(5):
+            s0, s1 = -m.W / 2 + m.W * i / 5, -m.W / 2 + m.W * (i + 1) / 5
+            for r in range(5):
+                z0, z1 = m.ROWS[r], m.ROWS[r + 1]
+                pts = [(cx + s * tx, cy + s * ty, z) for s, z in ((s0, z0), (s1, z0), (s1, z1), (s0, z1))]
+                sm, zm = (s0 + s1) / 2, (z0 + z1) / 2
+                place = m.snap(f, cx + sm * tx, cy + sm * ty, zm)
+                out[place] = pts
+    assert len(out) == len(m.PLACES), (len(out), len(m.PLACES))
+    return out
+
+
+def _area(poly):
+    n = len(poly)
+    return sum(poly[i][0] * poly[(i + 1) % n][1] - poly[(i + 1) % n][0] * poly[i][1] for i in range(n)) / 2
+
+
+def _area_centroid(poly):
+    a = cx = cy = 0.0
+    n = len(poly)
+    for i in range(n):
+        x0, y0 = poly[i]
+        x1, y1 = poly[(i + 1) % n]
+        c = x0 * y1 - x1 * y0
+        a += c
+        cx += (x0 + x1) * c
+        cy += (y0 + y1) * c
+    return cx / (3 * a), cy / (3 * a)
+
+
+OUTLINE = _outlines()
+VISIBLE = ["U", "L", "R"]
+
+
+def shrink(poly, k=0.86):
+    c = [sum(p[i] for p in poly) / len(poly) for i in range(3)]
+    return [tuple(c[i] + (p[i] - c[i]) * k for i in range(3)) for p in poly]
+
+
+class Fig:
+    def __init__(self, w, h, label):
+        self.w, self.h, self.label, self.p = w, h, label, []
+
+    def text(self, x, y, s, size=15, bold=False, cls="ink", anchor="middle"):
+        b = ' font-weight="600"' if bold else ""
+        self.p.append(f'<text x="{x:.0f}" y="{y:.0f}" font-size="{size}"{b} class="{cls}" '
+                      f'text-anchor="{anchor}">{s}</text>')
+
+    def arrow(self, x0, x1, y):
+        self.p.append(f'<line x1="{x0}" y1="{y}" x2="{x1 - 10}" y2="{y}" class="arrow" stroke-width="3"/>')
+        self.p.append(f'<polygon points="{x1},{y} {x1 - 12},{y - 7} {x1 - 12},{y + 7}" class="head"/>')
+
+    def svg(self):
+        return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {self.w} {self.h}" role="img" '
+                f'aria-label="{self.label}">{STYLE}' + "\n".join(self.p) + "</svg>")
+
+    def save(self, name):
+        with open(os.path.join(OUT, name), "w") as f:
+            f.write(self.svg() + "\n")
+        print("wrote img/" + name)
+
+
+def pstr(vs, ox, oy, s):
+    return " ".join(f"{a:.1f},{b:.1f}" for a, b in (proj(v, ox, oy, s) for v in vs))
+
+
+def puzzle(f, st, ox, oy, s=120, hot=(), track=(), grey=lambda home: False, thin=False):
+    """Draw state st (place -> home place). hot / track: cells to outline.
+    grey(home place) -> True draws that sticker grey."""
+    # body: the three visible faces as dark shapes
+    zt, zb = m.ZH / 2, -m.ZH / 2
+    v0, v1, v2 = [(x, y) for x, y in TRI]
+    body = {"U": [(*v0, zt), (*v1, zt), (*v2, zt)],
+            "R": [(*v0, zb), (*v1, zb), (*v1, zt), (*v0, zt)],
+            "L": [(*v2, zb), (*v0, zb), (*v0, zt), (*v2, zt)]}
+    for face in VISIBLE:
+        f.p.append(f'<polygon points="{pstr(body[face], ox, oy, s)}" fill="{BODY}" stroke="{BODY}" '
+                   f'stroke-width="2" stroke-linejoin="round"/>')
+    marks = []
+    for place, poly in OUTLINE.items():
+        if place[0] not in VISIBLE:
+            continue
+        home = st[place]
+        col = GREY if grey(home) else HEX[home[0]]
+        f.p.append(f'<polygon points="{pstr(shrink(poly), ox, oy, s)}" fill="{col}"/>')
+        c = m.cell(place)
+        if c in track:
+            marks.append((poly, "track", 4))
+        elif c in hot:
+            marks.append((poly, "hot", 3))
+    for poly, cls, w in marks:
+        f.p.append(f'<polygon points="{pstr(shrink(poly, 0.93), ox, oy, s)}" class="{cls}" '
+                   f'stroke-width="{w}" stroke-linejoin="round"/>')
+
+
+def moved_cells(a, b):
+    """Cells whose piece differs between states a and b (visible pieces only)."""
+    return {m.cell(p) for p in m.PLACES if a[p] != b[p] and not m.plain(m.cell(p))}
+
+
+def before_after(name, label, before, after, grey=lambda h: False, track=(), caption=("Before", "After")):
+    hot = moved_cells(before, after)
+    f = Fig(560, 300, label)
+    trk_b = {m.cell(p) for p in m.PLACES if m.cell(before[p]) in track}
+    trk_a = {m.cell(p) for p in m.PLACES if m.cell(after[p]) in track}
+    puzzle(f, before, 140, 160, hot=hot, track=trk_b, grey=grey)
+    f.arrow(250, 310, 150)
+    puzzle(f, after, 420, 160, hot=hot, track=trk_a, grey=grey)
+    f.text(140, 290, caption[0], bold=True)
+    f.text(420, 290, caption[1], bold=True)
+    f.save(name)
+
+
+def single(name, label, st, grey=lambda h: False, hot=(), track=()):
+    f = Fig(280, 300, label)
+    puzzle(f, st, 140, 160, hot=hot, track=track, grey=grey)
+    f.save(name)
+
+
+def icon():
+    f = Fig(64, 64, "ShengShou Five Axis 5x5")
+    s = 40
+    puzzle(f, m.IDENT, 32, 33, s=s)
+    # drop the outline strokes for a clean small icon
+    with open(os.path.join(OUT, "icon.svg"), "w") as fh:
+        body = "\n".join(p for p in f.p)
+        fh.write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" '
+                 f'aria-label="ShengShou Five Axis 5x5">{body}</svg>\n')
+    print("wrote img/icon.svg")
+
+
+def main():
+    os.makedirs(OUT, exist_ok=True)
+    I = m.IDENT
+    top = lambda h: m.cell(h)[3] == 4
+    bottom_corner = lambda h: m.is_corner(m.cell(h)) and m.cell(h)[3] == 0
+
+    single("solved.svg", "The puzzle solved, seen from the front edge and a little above: "
+           "yellow top, green left face, red right face.", I)
+    # notation
+    before_after("move-u.svg", "U: the top layer turns a third of a turn clockwise, seen from above. "
+                 "The top row of the red face moves to the green face.", I, m.apply(I, "U"),
+                 caption=("Solved", "After U"))
+    before_after("move-r.svg", "R: the outer layer of the red face turns half round. Its top row "
+                 "goes to the bottom, and the column of the green face next to the front edge "
+                 "turns blue.", I, m.apply(I, "R"), caption=("Solved", "After R"))
+
+    # step 6: bottom edges
+    g6 = lambda h: top(h) or bottom_corner(h)
+    single("goal6.svg", "Goal of step 6: the side faces done below the top layer, bottom corners "
+           "grey because they come later, top layer grey.", I, grey=g6)
+    edge = m.edge_group(4, "L")
+    pre6 = m.apply(I, m.inverse(m.STEP6))
+    before_after("step6.svg", "Step 6. Before: the bottom edge of the red face is missing; its edge, "
+                 "outlined in orange, sits in the top layer above the green face. After R U' R it is "
+                 "in place.", pre6, I, grey=g6, track=m.edge_group(0, "R"))
+
+    # step 7: bottom corners
+    g7 = top
+    single("goal7.svg", "Goal of step 7: everything below the top layer done. The top layer is "
+           "grey: it doesn't matter yet.", I, grey=g7)
+    pre7 = m.apply(I, m.inverse(m.STEP7))
+    before_after("step7.svg", "Step 7. Before: the bottom front corner is missing; its corner, "
+                 "outlined in orange, sits at the top right-back. After the sequence it is in place.",
+                 pre7, I, grey=g7, track=[m.corner("B-F")])
+
+    # step 8: top corners
+    pre8a = m.apply(I, m.inverse(m.STEP8_CW))
+    before_after("step8-case1.svg", "Step 8, case 1. Before: the three top corners each need to go one "
+                 "place clockwise, seen from above. After the sequence they are in place.", pre8a, I)
+    pre8b = m.apply(I, m.inverse(m.STEP8_ACW))
+    before_after("step8-case2.svg", "Step 8, case 2. Before: the three top corners each need to go one "
+                 "place anticlockwise, seen from above. After the sequence they are in place.", pre8b, I)
+    icon()
+
+
+if __name__ == "__main__":
+    main()

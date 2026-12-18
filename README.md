@@ -13,6 +13,7 @@ Everything for the website lives in `guides/`, so other things can sit next to i
 | 3x3 Octahedron | [`guides/3x3-octahedron/`](guides/3x3-octahedron/) | [page](https://boaznahum.github.io/cubes-solutions/guides/3x3-octahedron/) |
 | Meffert's Pocket Cube | [`guides/mefferts-pocket-cube/`](guides/mefferts-pocket-cube/) | [page](https://boaznahum.github.io/cubes-solutions/guides/mefferts-pocket-cube/) |
 | Polaris Cube | [`guides/polaris-cube/`](guides/polaris-cube/) | [page](https://boaznahum.github.io/cubes-solutions/guides/polaris-cube/) (in progress) |
+| ShengShou Five Axis 5x5 (5-Layer Pentahedron) | [`guides/shengshou-five-axis-5x5/`](guides/shengshou-five-axis-5x5/) | [page](https://boaznahum.github.io/cubes-solutions/guides/shengshou-five-axis-5x5/) (in progress) |
 | Skewb | [`guides/skewb/`](guides/skewb/) | [page](https://boaznahum.github.io/cubes-solutions/guides/skewb/) |
 | Star Square-1 | [`guides/star-square-1/`](guides/star-square-1/) | [solution](https://boaznahum.github.io/cubes-solutions/guides/star-square-1/) |
 | Void Cube | [`guides/void-cube/`](guides/void-cube/) | [page](https://boaznahum.github.io/cubes-solutions/guides/void-cube/) |
@@ -75,6 +76,7 @@ cd guides/void-cube && python3 model.py && python3 figures.py
 cd guides/beginner-3x3 && python3 model.py && python3 figures.py
 cd guides/void-cube-pyraminx && python3 model.py && python3 figures.py
 cd guides/skewb && python3 model.py && python3 figures.py
+cd guides/shengshou-five-axis-5x5 && python3 model.py && python3 figures.py
 cd guides/mefferts-pocket-cube && python3 model.py && python3 figures.py   # model.py takes about 2 minutes
 ```
 

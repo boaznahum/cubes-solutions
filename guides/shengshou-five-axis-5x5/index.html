@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShengShou Five Axis 5x5 (5-Layer Pentahedron)</title>
+<meta name="description" content="How to finish the ShengShou Five Axis 5x5, also called the 5-Layer Pentahedron (a triangular prism puzzle): the bottom edges, the bottom corners and the top corners, with pictures. Every move is checked on a computer model. In progress.">
+<link rel="canonical" href="https://boaznahum.github.io/cubes-solutions/guides/shengshou-five-axis-5x5/">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<main>
+  <div class="crumb"><a href="../">← All puzzles</a><button type="button" class="print-btn" onclick="window.print()">Print</button></div>
+  <h1>ShengShou Five Axis 5x5 (5-Layer Pentahedron)</h1>
+  <p class="credit"><strong>Credit.</strong> The method and the sequences come from the ShengShou (Sengso) Five Axis 5x5 tutorial leaflet that comes with the puzzle. The name 5-Layer Pentahedron is from the <a href="https://www.twistypuzzles.com/app/museum/museum_showitem.php?pkey=11848">Twisty Puzzles museum</a>; shops such as <a href="https://speedcubeshop.com/products/shengshou-five-axis-5x5">Speedcubeshop</a> sell it as the ShengShou Five Axis 5x5. Boaz's questions shaped the page. Every move on it is checked on a computer model (<a href="model.py">model.py</a>), and every picture is drawn from it. Written with <a href="https://claude.ai/code">Claude Code</a> (December 2026).</p>
+  <p class="lead"><strong>Goal: every face one colour.</strong> This page is <strong>in progress</strong>. It covers the last three steps of the tutorial leaflet: the bottom edges, the bottom corners and the top corners. The first five steps are big-cube work (centres, then pairing edges) and come later.</p>
+  <figure style="max-width:300px"><img src="img/solved.svg" alt="The puzzle solved, seen from its front edge and a little from above: a triangular yellow top, a green left face and a red right face, each side face 5 by 5 stickers."><figcaption>Solved. Yellow top, green left, red right (blue at the back, white at the bottom).</figcaption></figure>
+
+  <nav class="toc-box" id="contents" aria-labelledby="contents-title">
+  <h2 id="contents-title">Contents</h2>
+  <ol class="toc">
+    <li><a href="#puzzle">The puzzle</a></li>
+    <li><a href="#moves">How to hold it, and the moves</a></li>
+    <li><a href="#steps">The steps</a></li>
+    <li><a href="#step6">Step 6: the bottom edges</a></li>
+    <li><a href="#step7">Step 7: the bottom corners</a></li>
+    <li><a href="#step8">Step 8: the top corners</a></li>
+    <li><a href="#no-twist">Why the corners never twist</a></li>
+    <li><a href="#sources">Sources and assumptions</a></li>
+  </ol>
+  </nav>
+
+  <h2 id="puzzle">The puzzle</h2>
+  <p>A triangular prism: a triangle on top, a triangle at the bottom and three rectangular sides. It has five turning axes, which gives it its name: one through the middle of the top, one through the bottom, and one through the middle of each side face.</p>
+  <ul>
+    <li>The <strong>top and bottom</strong> turn a third of a turn (120°). Horizontally there are 5 layers.</li>
+    <li>Each <strong>side face</strong> turns only a <strong>half turn</strong> (180°): its top goes to the bottom. A side axis has 3 layers: the outer layer, a middle layer, and the rest of the puzzle.</li>
+    <li>The top and bottom have no fixed centre, so you can't read their colour off a centre piece. The leaflet's colours are yellow top, white bottom, green left, red right, blue back.</li>
+  </ul>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+
+  <h2 id="moves">How to hold it, and the moves</h2>
+  <p><strong>Hold the puzzle with a vertical edge toward you.</strong> Then you see the top, the left face and the right face. The back face is behind.</p>
+  <p>This page uses only the outer layers:</p>
+  <ul>
+    <li><code>U</code>: the top layer, a third of a turn <strong>clockwise</strong> as you look down on it. The front of the top layer goes to the left. <code>U'</code> is the other way.</li>
+    <li><code>R</code>: the outer layer of the right face, a half turn. A half turn is its own reverse, so there is no <code>R'</code>. <code>L</code> and <code>B</code> do the same for the left face and the back face.</li>
+  </ul>
+  <div class="grid2">
+  <figure><img src="img/move-u.svg" alt="Left: the solved puzzle. Right: after U, the top row of the red face is now on the green face, and the top row of the blue face is on the red face. The top layer is outlined."><figcaption><code>U</code>: the top layer turns. The red face's top row moves to the green face.</figcaption></figure>
+  <figure><img src="img/move-r.svg" alt="Left: the solved puzzle. Right: after R, the top row of the red face shows white stickers on top, and the column of the green face next to the front edge is blue. The red face's outer layer is outlined."><figcaption><code>R</code>: the right face turns half round. Its top row goes to the bottom, and the green column at the front edge turns blue.</figcaption></figure>
+  </div>
+  <p>The leaflet also uses inner-layer moves (<code>TU</code>, <code>TD</code>, <code>TR</code>, <code>TL</code>, <code>TB</code>, <code>MR</code>, <code>ML</code>) in steps 1 to 5. They aren't defined yet, so those steps aren't on this page yet.</p>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+
+  <h2 id="steps">The steps</h2>
+  <p>The tutorial leaflet solves it in 8 steps, like a 5x5 reduction:</p>
+  <ol>
+    <li>The side centres.</li>
+    <li>Pair the side edges (the three vertical edges).</li>
+    <li>The top and bottom centres.</li>
+    <li>Pair the top and bottom edges.</li>
+    <li>The side edges into place, flipping two of them if needed.</li>
+    <li><a href="#step6">The bottom edges.</a></li>
+    <li><a href="#step7">The bottom corners.</a></li>
+    <li><a href="#step8">The top corners.</a></li>
+  </ol>
+  <p>From step 6 on, the puzzle works like a 3-layer puzzle: every edge is three pieces that move together. Steps 6 to 8 use only <code>U</code> and <code>R</code>.</p>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+
+  <h2 id="step6">Step 6: the bottom edges</h2>
+  <p><strong>Goal: the three bottom edges in place.</strong> The top layer and the bottom corners don't matter yet (grey).</p>
+  <figure style="max-width:300px"><img src="img/goal6.svg" alt="The goal of step 6: the side faces are done except the top layer and the bottom corners, which are grey."><figcaption>The goal. Grey: doesn't matter yet.</figcaption></figure>
+  <ol>
+    <li>Hold the puzzle so the bottom edge you want to fill is the bottom of the <strong>right</strong> face.</li>
+    <li>Find its edge in the top layer: white and the right face's colour. Turn <code>U</code> until its side colour is on the top row of the <strong>left</strong> face.</li>
+    <li>Do <code>R U' R</code>.</li>
+  </ol>
+  <figure><img src="img/step6.svg" alt="Before: the bottom row of the red face is grey (wrong pieces) and the red edge, outlined in orange, sits in the top layer above the green face. After R U' R: the red edge is at the bottom of the red face."><figcaption><code>R U' R</code>. Orange: the edge you put in. Thick outline: pieces that moved.</figcaption></figure>
+  <p>The white sticker always ends at the bottom: top and bottom edges never flip on this puzzle. If the edge you need is already in the bottom layer in the wrong place, do <code>R U' R</code> with that place on the right to lift it into the top layer first.</p>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+
+  <h2 id="step7">Step 7: the bottom corners</h2>
+  <p><strong>Goal: everything below the top layer done.</strong> The top layer doesn't matter yet (grey).</p>
+  <figure style="max-width:300px"><img src="img/goal7.svg" alt="The goal of step 7: everything solved except the top layer, which is grey."><figcaption>The goal. Grey: doesn't matter yet.</figcaption></figure>
+  <ol>
+    <li>Hold the puzzle so the bottom corner you want to fill is at the <strong>front</strong>, at the bottom of the vertical edge facing you.</li>
+    <li>Find its corner in the top layer: white and the colours of the left and right faces. Turn <code>U</code> until it sits at the <strong>back right</strong> of the top (the far end of the right face).</li>
+    <li>Do <code>R U R U' R U' R U R U' R</code>.</li>
+  </ol>
+  <figure><img src="img/step7.svg" alt="Before: the bottom front corner is grey (a wrong piece); the corner that belongs there, outlined in orange, is at the back right of the top, white side up. After the sequence it is at the bottom front, with green on the left face and red on the right face."><figcaption><code>R U R U' R U' R U R U' R</code>. Orange: the corner you put in. Thick outline: pieces that moved.</figcaption></figure>
+  <p>The corner can't go in twisted: on this puzzle <a href="#no-twist">corners never twist</a>. Only top-layer pieces move besides it, so the bottom and the side faces stay done. If the corner you need is in the bottom layer in the wrong place, hold that place at the front and do the sequence once to lift it into the top.</p>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+
+  <h2 id="step8">Step 8: the top corners</h2>
+  <p><strong>Goal: the puzzle solved.</strong></p>
+  <ol>
+    <li>Turn <code>U</code> until the top edges match the side faces.</li>
+    <li>Now the three top corners are either all in place (done) or each one is one place off, all the same way round. Two corners swapped can't happen.</li>
+    <li>Look down on the top. Pick the case by the way the corners need to go, then do its sequence. The hold doesn't matter: the sequence moves all three top corners.</li>
+  </ol>
+  <h3 id="case1">Case 1: the corners need to go clockwise</h3>
+  <pre>R U R U R U R U' R U R U R U R</pre>
+  <figure><img src="img/step8-case1.svg" alt="Before: the three top corners are each one place off. After the sequence the puzzle is solved. The three top corners are outlined."><figcaption>Seen from above, each corner goes one place clockwise. Nothing else moves.</figcaption></figure>
+  <h3 id="case2">Case 2: the corners need to go anticlockwise</h3>
+  <pre>R U' R U' R U' R U R U' R U' R U' R</pre>
+  <figure><img src="img/step8-case2.svg" alt="Before: the three top corners are each one place off the other way. After the sequence the puzzle is solved. The three top corners are outlined."><figcaption>Seen from above, each corner goes one place anticlockwise. This is case 1 backwards.</figcaption></figure>
+  <p>Both are 15 moves and differ only in the <code>U</code> turns: case 1 is three times <code>R U</code>, then <code>R U'</code>, then three times <code>R U</code>, then <code>R</code>. Case 2 is the same with every <code>U</code> reversed.</p>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+
+  <h2 id="no-twist">Why the corners never twist</h2>
+  <p>Every turn keeps the top and bottom faces as top and bottom: <code>U</code> and <code>D</code> leave them where they are, and a side half turn swaps them. So a corner's yellow or white sticker always faces up or down, and a corner in its own place is always the right way round. The same holds for the top and bottom edges.</p>
+  <p>The corners also can't end with just two swapped. A top or bottom turn moves three corners round; a side half turn swaps two pairs. Both are even, so the last corners always need a 3-cycle, which step 8 gives.</p>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+
+  <h2 id="sources">Sources and assumptions</h2>
+  <ul>
+    <li>Steps and sequences: the ShengShou (Sengso) Five Axis 5x5 tutorial leaflet that comes with the puzzle.</li>
+    <li>Name: <a href="https://www.twistypuzzles.com/app/museum/museum_showitem.php?pkey=11848">Twisty Puzzles museum</a> (5-Layer Pentahedron) and <a href="https://speedcubeshop.com/products/shengshou-five-axis-5x5">Speedcubeshop</a> (ShengShou Five Axis 5x5).</li>
+    <li>What each sequence does, the "never twist" facts and every picture: the computer model (<a href="model.py">model.py</a>).</li>
+    <li><strong>Assumption:</strong> the model puts each side face's cuts so that the face has 5 equal columns and 5 equal rows, as in the leaflet's drawings. It hasn't been checked against the real puzzle yet.</li>
+    <li>In case 1 and case 2 of step 8, the three small all-yellow pieces in the middle of the top also go round. They look alike, so you can't see it.</li>
+  </ul>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+</main>
+<script src="../assets/zoom.js" defer></script>
+</body>
+</html>
