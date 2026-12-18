@@ -376,6 +376,25 @@ def leaflet(seq):
     return " ".join(out)
 
 
+# ---- the page's notation ---------------------------------------------------
+# Consistent on all five axes (Boaz, 2026-12-18): T = the outer and inner layer together,
+# M = the inner layer alone. It differs from the leaflet only for the top and bottom:
+# the leaflet's TU / TD (the inner layer alone) are MU / MD here.
+PAGE = {"TU": "U u", "TD": "D d", "TR": "R r", "TL": "L l", "TB": "B b",
+        "MU": "u", "MD": "d", "MR": "r", "ML": "l", "MB": "b"}
+
+
+def notation(seq):
+    """Translate a sequence in the page's notation into model moves."""
+    out = []
+    for t in parse(seq):
+        prime = t.endswith("'")
+        base = t.rstrip("'")
+        for x in PAGE.get(base, base).split():
+            out.append(x + ("'" if prime and x[0] in "UuEdD" else ""))
+    return " ".join(out)
+
+
 def visible_moved(seq):
     """Cells whose stickers change colour."""
     return sorted({cell(p) for p in changed(apply(SOLVED, seq))})
@@ -415,14 +434,21 @@ def centre_spot(p):
     return f, 5 - row(z), col
 
 
-S1_ROW = "TU' R TU"
+S1_ROW = "MU' R MU"                      # leaflet: TU' R TU
 S1_COL = "TB R TB"
-S1_CASE1 = "TD MR TD' R TD MR TD'"
-S1_CASE2 = "TD' ML TD L TD' ML TD"
+S1_CASE1 = "MD MR MD' R MD MR MD'"       # leaflet: TD MR TD' R TD MR TD'
+S1_CASE2 = "MD' ML MD L MD' ML MD"       # leaflet: TD' ML TD L TD' ML TD
+
+
+@check("page notation: step 1 sequences are the leaflet's, renamed (TU, TD in the leaflet = MU, MD here)")
+def _():
+    for page, leaf in ((S1_ROW, "TU' R TU"), (S1_COL, "TB R TB"),
+                       (S1_CASE1, "TD MR TD' R TD MR TD'"), (S1_CASE2, "TD' ML TD L TD' ML TD")):
+        assert apply(IDENT, notation(page)) == apply(IDENT, leaflet(leaf)), page
 
 
 def centre_colour_changes(seq):
-    st = apply(SOLVED, leaflet(seq))
+    st = apply(SOLVED, notation(seq))
     return sorted((centre_spot(p), st[p]) for p in PLACES if is_side_centre(cell(p)) and st[p] != p[0])
 
 
@@ -437,7 +463,7 @@ def _():
                 assert centre_spot(p) == ("R", 6 - r, 6 - c)
 
 
-@check("step 1: TU' R TU swaps the right face's bottom centre row with the left face's top centre row; back untouched")
+@check("step 1: MU' R MU swaps the right face's bottom centre row with the left face's top centre row; back untouched")
 def _():
     ch = centre_colour_changes(S1_ROW)
     assert ch == sorted([(("R", 4, c), "L") for c in (2, 3, 4)] + [(("L", 2, c), "R") for c in (2, 3, 4)]), ch
@@ -465,12 +491,12 @@ S1_C2 = "L " + S1_CASE2
 
 def centre_moves(seq):
     """Side-centre pieces that move: (from spot, to spot)."""
-    st = apply(IDENT, leaflet(seq))
+    st = apply(IDENT, notation(seq))
     return sorted((centre_spot(h), centre_spot(p)) for p, h in st.items()
                   if is_side_centre(cell(h)) and cell(p) != cell(h))
 
 
-@check("step 1: TU' R TU also swaps the pieces left and right of the right face's centre; nothing else")
+@check("step 1: MU' R MU also swaps the pieces left and right of the right face's centre; nothing else")
 def _():
     mv = dict(centre_moves(S1_ROW))
     assert mv[("R", 3, 2)] == ("R", 3, 4) and mv[("R", 3, 4)] == ("R", 3, 2) and len(mv) == 8, mv
@@ -544,9 +570,9 @@ def _():
 S1_EXAMPLE = ["R", "L", S1_ROW, S1_COL]     # the worked example in 1b
 
 
-@check("step 1b worked example: R, L, TU' R TU, TB R TB fix the four wrong cross pieces as the page says")
+@check("step 1b worked example: R, L, MU' R MU, TB R TB fix the four wrong cross pieces as the page says")
 def _():
-    st = apply(SOLVED, inverse(leaflet(" ".join(S1_EXAMPLE))))
+    st = apply(SOLVED, inverse(notation(" ".join(S1_EXAMPLE))))
     want = [
         [(("L", 3, 4), "R"), (("L", 4, 3), "R"), (("R", 2, 3), "L"), (("R", 3, 2), "L")],   # start
         [(("L", 3, 4), "R"), (("L", 4, 3), "R"), (("R", 3, 4), "L"), (("R", 4, 3), "L")],   # after R
@@ -556,7 +582,7 @@ def _():
     ]
     assert wrong_cross(st) == want[0], wrong_cross(st)
     for mv, w in zip(S1_EXAMPLE, want[1:]):
-        st = apply(st, leaflet(mv))
+        st = apply(st, notation(mv))
         assert wrong_cross(st) == w, (mv, wrong_cross(st))
 
 

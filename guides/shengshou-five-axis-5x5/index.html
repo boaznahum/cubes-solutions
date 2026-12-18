@@ -52,19 +52,23 @@
   <figure><img src="img/move-u.svg" alt="Left: the solved puzzle. Right: after U, the top row of the red face is now on the green face, and the top row of the blue face is on the red face. The top layer is outlined."><figcaption><code>U</code>: the top layer turns. The red face's top row moves to the green face.</figcaption></figure>
   <figure><img src="img/move-r.svg" alt="Left: the solved puzzle. Right: after R, the top row of the red face shows white stickers on top, and the column of the green face next to the front edge is blue. The red face's outer layer is outlined."><figcaption><code>R</code>: the right face turns half round. Its top row goes to the bottom, and the green column at the front edge turns blue.</figcaption></figure>
   </div>
-  <p>The inner layers, used in steps 1 to 5. The tutorial leaflet uses these names without explaining them; this is what they turn:</p>
+  <p>The inner layers, used in steps 1 to 5. Each axis has an outer layer and an inner layer next to it. The names work the same way on all five axes:</p>
   <ul>
-    <li><code>TU</code>: the <strong>second</strong> layer from the top on its own, a third of a turn the same way as <code>U</code>. <code>TD</code>: the second layer from the bottom, the same way as <code>D</code> (clockwise as you look up at the bottom).</li>
-    <li><code>TR</code>: the right face's outer layer <strong>and</strong> the middle layer next to it, together as one thick block, a half turn. <code>TL</code> and <code>TB</code> do the same for the left and back faces.</li>
-    <li><code>MR</code>: the right face's middle layer <strong>alone</strong>, a half turn. <code>ML</code> for the left face.</li>
+    <li><code>T</code> (thick) turns the outer layer <strong>and</strong> the inner layer next to it, as one block: <code>TU</code>, <code>TD</code>, <code>TR</code>, <code>TL</code>, <code>TB</code>.</li>
+    <li><code>M</code> turns the inner layer <strong>alone</strong>: <code>MU</code>, <code>MD</code>, <code>MR</code>, <code>ML</code>, <code>MB</code>.</li>
+    <li>They turn like the face's own move: a third of a turn for <code>U</code> and <code>D</code> (<code>D</code> clockwise as you look up at the bottom), a half turn for the side faces.</li>
   </ul>
-  <p>In big-cube notation: <code>TR</code> is like <code>Rw2</code> (two layers, a half turn), <code>MR</code> like <code>2R2</code> (only the second layer), and <code>TU</code> like <code>2U</code>.</p>
-  <figure><img src="img/move-tu.svg" alt="Left: the solved puzzle with the second layer from the top outlined in orange. Right: after TU, the second row of the red face is on the green face and the second row of the blue face is on the red face."><figcaption><code>TU</code>: only the second layer from the top turns (orange).</figcaption></figure>
+  <p>In big-cube notation: <code>TR</code> is like <code>Rw2</code> (two layers) and <code>MR</code> like <code>2R2</code> (only the second layer); <code>TU</code> is like <code>Uw</code> and <code>MU</code> like <code>2U</code>.</p>
+  <p class="note"><strong>Not the same as the leaflet.</strong> The leaflet writes <code>TU</code> and <code>TD</code> for the inner layer alone, which is <code>MU</code> and <code>MD</code> here. Its <code>TR</code>, <code>TL</code>, <code>TB</code>, <code>MR</code> and <code>ML</code> mean the same as here. The sequences on this page are the leaflet's, with that one renaming.</p>
+  <div class="grid2">
+  <figure><img src="img/move-tu.svg" alt="Left: the solved puzzle with the top two layers outlined in orange. Right: after TU, the top two rows of the red face are on the green face."><figcaption><code>TU</code>: the top two layers turn together (orange).</figcaption></figure>
+  <figure><img src="img/move-mu.svg" alt="Left: the solved puzzle with the second layer from the top outlined in orange. Right: after MU, the second row of the red face is on the green face and the second row of the blue face is on the red face."><figcaption><code>MU</code>: only the second layer from the top turns (orange).</figcaption></figure>
+  </div>
   <div class="grid2">
   <figure><img src="img/move-tr.svg" alt="Left: the solved puzzle with a thick block outlined in orange: the red face, the next layer in, and the first two green columns from the front edge. Right: after TR, the right part of the top is white and the two green columns are blue."><figcaption><code>TR</code>: the thick block (orange) turns half round. Green columns 3 to 5 stay.</figcaption></figure>
   <figure><img src="img/move-mr.svg" alt="Left: the solved puzzle with a thin layer outlined in orange: the second green column from the front edge and a strip of the top. Right: after MR, that green column is blue and the strip of the top is white. The red face is unchanged."><figcaption><code>MR</code>: only the thin middle layer (orange) turns half round. The red face stays.</figcaption></figure>
   </div>
-  <p class="note">Boaz checked these layers on his puzzle: each one turns on its own. The leaflet never says which layer its <code>T</code> and <code>M</code> names mean. These are the meanings under which its sequences do what its pictures show, checked on the model.</p>
+  <p class="note">Boaz checked these layers on his puzzle: each one turns on its own. The leaflet never says which layer its <code>T</code> and <code>M</code> names mean. Its meanings were read from the model: they are the ones under which its sequences do what its pictures show.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h2 id="steps">The story: all 8 steps</h2>
@@ -108,14 +112,14 @@
   <p>Every wrong cross piece on the right face belongs on the left face, and the other way round, so they can be swapped. Three tools, none of which touches the back face's centre:</p>
   <ul>
     <li><code>R</code> turns the right face's centre block half round: the piece above the middle goes below it, left goes to right. No other face's centre piece moves. <code>L</code> does the same for the left face.</li>
-    <li><code>TU' R TU</code> swaps the right face's <strong>bottom</strong> centre row with the left face's <strong>top</strong> centre row. Use it for pieces above or below a middle piece.</li>
+    <li><code>MU' R MU</code> swaps the right face's <strong>bottom</strong> centre row with the left face's <strong>top</strong> centre row. Use it for pieces above or below a middle piece.</li>
     <li><code>TB R TB</code> swaps the right face's <strong>left</strong> centre column with the left face's <strong>left</strong> centre column. Use it for pieces left or right of a middle piece.</li>
   </ul>
   <div class="grid2">
-  <figure><img src="img/s1-row.svg" alt="Before: the bottom centre row of the red face is green, the top centre row of the green face is red. After TU' R TU both faces are one colour."><figcaption><code>TU' R TU</code>: the rows swap. Grey: the centre corners, which don't matter yet. Outlined: cross pieces that moved. The two pieces beside the right face's middle piece swap too.</figcaption></figure>
+  <figure><img src="img/s1-row.svg" alt="Before: the bottom centre row of the red face is green, the top centre row of the green face is red. After MU' R MU both faces are one colour."><figcaption><code>MU' R MU</code>: the rows swap. Grey: the centre corners, which don't matter yet. Outlined: cross pieces that moved. The two pieces beside the right face's middle piece swap too.</figcaption></figure>
   <figure><img src="img/s1-col.svg" alt="Before: the left centre column of the red face is green, the left centre column of the green face is red. After TB R TB both faces are one colour."><figcaption><code>TB R TB</code>: the columns swap. The pieces above and below the right face's middle piece swap too.</figcaption></figure>
   </div>
-  <p>So: find a wrong piece above or below the right face's middle piece and one above or below the left face's. Use <code>R</code> to put the right one <strong>below</strong>, <code>L</code> to put the left one <strong>above</strong>, then <code>TU' R TU</code>. For pieces left or right of the middle: <code>R</code> and <code>L</code> until both are on the <strong>left</strong> of their middle piece, then <code>TB R TB</code>. Each swap also moves centre corners; they come next.</p>
+  <p>So: find a wrong piece above or below the right face's middle piece and one above or below the left face's. Use <code>R</code> to put the right one <strong>below</strong>, <code>L</code> to put the left one <strong>above</strong>, then <code>MU' R MU</code>. For pieces left or right of the middle: <code>R</code> and <code>L</code> until both are on the <strong>left</strong> of their middle piece, then <code>TB R TB</code>. Each swap also moves centre corners; they come next.</p>
 
   <h4 id="step1-example">Worked example</h4>
   <p>The back face's cross is done. The right face has two green cross pieces: one <strong>above</strong> its middle and one on its <strong>left</strong>. The left face has two red ones: one on its <strong>right</strong> and one <strong>below</strong>. Orange marks the wrong pieces; the centre corners are grey because they come in 1c.</p>
@@ -124,7 +128,7 @@
       <figure><img src="img/s1-ex1.svg" alt="Before R: on the red face, green pieces above and to the left of the middle; on the green face, red pieces to the right of and below the middle. After R: the red face's green pieces are below and to the right of the middle."></figure></li>
     <li><strong><code>L</code></strong>: the left face's centre block turns half round. Its red pieces go <strong>above</strong> and to the <strong>left</strong> of the middle. Now one wrong piece is below the right middle and one above the left middle: ready for the row swap.
       <figure><img src="img/s1-ex2.svg" alt="Before L: the green face's red pieces are to the right of and below the middle. After L: they are above and to the left of the middle."></figure></li>
-    <li><strong><code>TU' R TU</code></strong>: the rows swap, and the pieces above and below the middles are right. It also swaps the two pieces beside the right face's middle, so its last green piece is now on the <strong>left</strong>, where the column swap wants it.
+    <li><strong><code>MU' R MU</code></strong>: the rows swap, and the pieces above and below the middles are right. It also swaps the two pieces beside the right face's middle, so its last green piece is now on the <strong>left</strong>, where the column swap wants it.
       <figure><img src="img/s1-ex3.svg" alt="Before the row swap: green below the red face's middle, red above the green face's middle. After: those are right; the red face's remaining green piece is now to the left of its middle, and the green face's red piece is to the left of its middle."></figure></li>
     <li><strong><code>TB R TB</code></strong>: the left columns swap. Both crosses are done.
       <figure><img src="img/s1-ex4.svg" alt="Before the column swap: a green piece left of the red face's middle and a red piece left of the green face's middle. After: both crosses are one colour."></figure></li>
@@ -133,17 +137,17 @@
   <h3 id="step1-corners">1c. The centre corners</h3>
   <p><strong>Goal: the whole 3 by 3 block of each side face one colour.</strong> Each case moves three centre corners one place round and no other centre piece, so the crosses stay.</p>
   <h4>Case 1: top-right / bottom-left corners</h4>
-  <pre>R TD MR TD' R TD MR TD'</pre>
+  <pre>R MD MR MD' R MD MR MD'</pre>
   <figure><img src="img/s1-case1.svg" alt="Before: three centre corners, outlined in orange, are wrong: the top-right of the green face, and the top-right and bottom-left of the red face. After the sequence all three are right."><figcaption>The left face's top-right corner goes to the right face's top-right, that one goes to the right face's bottom-left, and that one comes back to the left face's top-right.</figcaption></figure>
   <h4>Case 2: top-left / bottom-right corners</h4>
-  <pre>L TD' ML TD L TD' ML TD</pre>
+  <pre>L MD' ML MD L MD' ML MD</pre>
   <figure><img src="img/s1-case2.svg" alt="Before: three centre corners, outlined in orange, are wrong: the top-left of the red face, and the top-left and bottom-right of the green face. After the sequence all three are right."><figcaption>The right face's top-left corner goes to the left face's top-left, that one goes to the left face's bottom-right, and that one comes back to the right face's top-left.</figcaption></figure>
   <ul>
     <li><strong>The other way round:</strong> do the case twice.</li>
     <li><strong>Other corners:</strong> first turn the right or left face's centre block with <code>R</code> or <code>L</code> (it moves no other centre piece), so the corners you need are where the case wants them.</li>
     <li><strong>The back face's corners:</strong> turn the whole puzzle a third of a turn, top still on top, so the back face becomes the left or right face. Neither case touches the face at the back.</li>
   </ul>
-  <p class="note">Each case is the leaflet's step 1 case with one <code>R</code> (or <code>L</code>) added in front. That makes it a commutator, [<code>R</code>, <code>TD MR TD'</code>], which moves only three centre corners. The leaflet's version without it also turns the right face's centre block half round.</p>
+  <p class="note">Each case is the leaflet's step 1 case with one <code>R</code> (or <code>L</code>) added in front. That makes it a commutator, [<code>R</code>, <code>MD MR MD'</code>], which moves only three centre corners. The leaflet's version without it also turns the right face's centre block half round.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h2 id="step6">Step 6: the bottom edges</h2>

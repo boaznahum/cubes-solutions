@@ -274,9 +274,12 @@ def main():
                  "goes to the bottom, and the column of the green face next to the front edge "
                  "turns blue.", I, m.apply(I, "R"), caption=("Solved", "After R"), moves="R")
 
-    before_after("move-tu.svg", "TU: only the second layer from the top turns, a third of a turn, the same "
-                 "way as U. Outlined in orange: that layer.", I, m.apply(I, "u"),
-                 caption=("Solved", "After TU"), block={c for c in m.ALL_CELLS if c[3] == 3}, moves="TU")
+    before_after("move-tu.svg", "TU: the top layer and the inner layer under it turn together, a third of a "
+                 "turn, the same way as U. Outlined in orange: that thick block.", I, m.apply(I, m.notation("TU")),
+                 caption=("Solved", "After TU"), block={c for c in m.ALL_CELLS if c[3] >= 3}, moves="TU")
+    before_after("move-mu.svg", "MU: only the inner layer under the top turns, a third of a turn, the same "
+                 "way as U. Outlined in orange: that layer.", I, m.apply(I, m.notation("MU")),
+                 caption=("Solved", "After MU"), block={c for c in m.ALL_CELLS if c[3] == 3}, moves="MU")
     # the leaflet's inner moves (as read from the model): TR = outer + middle layer, MR = middle only
     before_after("move-tr.svg", "TR: the right face's outer and middle layers turn together, half round. "
                  "Outlined in orange: that thick block.", I, m.apply(I, "R r"),
@@ -297,26 +300,26 @@ def main():
     views("goal1b.svg", "Goal of 1b, the second and third crosses: the green (left) and red (right) faces "
           "have their crosses too, and the blue cross at the back stays done. The centre corners and "
           "everything else are grey.", I, grey=gx)
-    row = m.leaflet(m.S1_ROW)
-    before_after("s1-row.svg", "TU' R TU. Before: the bottom centre row of the red face is green and the top "
+    row = m.notation(m.S1_ROW)
+    before_after("s1-row.svg", "MU' R MU. Before: the bottom centre row of the red face is green and the top "
                  "centre row of the green face is red. After: they have swapped. Outlined: centre pieces "
                  "that moved; the two beside the red centre swap too.", m.apply(I, row), I, grey=gx, moves=m.S1_ROW)
-    col = m.leaflet(m.S1_COL)
+    col = m.notation(m.S1_COL)
     before_after("s1-col.svg", "TB R TB. Before: the left centre column of the red face is green and the left "
                  "centre column of the green face is red. After: they have swapped. Outlined: centre pieces "
                  "that moved; the two above and below the red centre swap too.", m.apply(I, col), I, grey=gx, moves=m.S1_COL)
     # 1b worked example: one picture per move; orange = cross pieces still wrong
     wrong_cells = lambda st: {m.cell(p) for p in m.PLACES if m.is_cross(p) and st[p][0] != p[0]}
-    st = m.apply(I, m.inverse(m.leaflet(" ".join(m.S1_EXAMPLE))))
+    st = m.apply(I, m.inverse(m.notation(" ".join(m.S1_EXAMPLE))))
     for k, mv in enumerate(m.S1_EXAMPLE, 1):
-        nxt = m.apply(st, m.leaflet(mv))
+        nxt = m.apply(st, m.notation(mv))
         before_after(f"s1-ex{k}.svg", f"Worked example, move {k}: {mv}. Orange: cross pieces of the wrong colour. "
                      "Thick outline: cross pieces that moved.", st, nxt, grey=gx,
                      marks=(wrong_cells(st), wrong_cells(nxt)), moves=mv)
         st = nxt
 
     for k, seq in (("1", m.S1_C1), ("2", m.S1_C2)):
-        mv = m.leaflet(seq)
+        mv = m.notation(seq)
         moved = {m.cell(h) for p, h in m.apply(I, mv).items() if m.cell(p) != m.cell(h) and m.is_side_centre(m.cell(h))}
         before_after(f"s1-case{k}.svg", f"Step 1, case {k}. Three centre corners, outlined in orange, go one "
                      "place round; no other centre piece moves.", m.apply(I, m.inverse(mv)), I, grey=g1,
