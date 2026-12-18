@@ -558,16 +558,15 @@ def main():
 
     # step 4: the top and bottom edges, drawn flat with the side faces' rows folded out
     s4show = lambda h: m.is_flat_edge(m.cell(h))
-    f = Fig(600, 330, "Goal of step 4: on each top and bottom edge the three pieces between the corners "
-            "show the same two colours. The edges need not be in their places yet: here the right face "
-            "has been turned, so the yellow/red and white/red edges have changed places. Top and bottom "
-            "drawn flat, with the side faces' rows folded out; the bottom as you see it with the top tipped away from you, front corner up. "
-            "Everything else is grey.")
     g4 = m.apply(I, "R")
-    flat(f, g4, "U", 150, 140, 190, lambda h: not s4show(h), rim=True)
-    flat(f, g4, "D", 450, 140, 190, lambda h: not s4show(h), rim=True)
-    f.text(150, 318, "Top", size=20, bold=True)
-    f.text(450, 318, "Bottom, top tipped away", size=20, bold=True)
+    f = Fig(560, 320, "Goal of step 4, from the front: as you hold it (yellow on top) and turned over like a "
+            "steering wheel (white on top). On every top and bottom edge the three pieces match. The right "
+            "face has been turned, so a white/red edge is on top: that is fine. Everything else is grey.")
+    grey4 = lambda h: not s4show(h)
+    puzzle(f, g4, 140, 160, grey=grey4)
+    puzzle(f, m.flipped(g4), 420, 160, grey=grey4)
+    f.text(140, 300, "Yellow on top", size=22, bold=True)
+    f.text(420, 300, "Turned over", size=22, bold=True)
     f.save("goal4.svg")
     g4a = m.apply(I, "R")
     on_top = {h for p, h in g4a.items() if m.cell(p)[3] == 4}     # by where the piece is now
