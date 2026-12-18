@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Polaris Cube Cheat Sheet</title>
+<meta name="description" content="The Polaris Cube stars and leaves steps on one printable page, with pictures: the four moves, the star algorithm, the elevator and the last-corner sequence. In progress: the corners step is not written yet.">
+<link rel="canonical" href="https://boaznahum.github.io/cubes-solutions/guides/polaris-cube/cheat-sheet.html">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+  .cheat-card .cyc figcaption { font-size: .78rem; line-height: 1.25; }
+  .cheat-card img.photo { max-width: 120px; }
+  .cheat-card .cyc img.photo { max-width: 100%; }
+  .cheat-card ol { margin: 4px 0; padding-left: 1.3em; }
+  .cheat-card li { margin: 1px 0; }
+  .in-progress { color: var(--muted); font-weight: 600; }
+  @media print {
+    .cheat-grid { display: block; column-count: 3; column-gap: 6px; }
+    .cheat-card { display: block; margin: 0 0 6px; }
+    .cheat-card .cyc figcaption { font-size: 6.5pt; }
+    body.cheat .credit { margin-bottom: 4px; }
+    .cheat-card { font-size: 8pt; line-height: 1.27; padding: 4px 7px; margin-bottom: 5px; }
+    .cheat-card h2 { font-size: 9pt; margin-bottom: 2px; }
+    .cheat-card p { margin: 2px 0; }
+    .cheat-card pre { font-size: 8pt; padding: 2px 6px; margin: 2px 0; }
+    .cheat-card ol { margin: 2px 0; }
+    .cheat-card table { margin: 2px 0; }
+    .cheat-card img { margin: 2px auto; }
+    .cheat-card img.photo { max-width: 75px; }
+    .cheat-card img.moves { max-width: 150px; }
+    .cheat-card img.cycle { max-width: 120px; }
+    .cheat-card .cyc { max-width: 150px; margin: 0 auto; }
+    .cheat-card .cyc.wide { max-width: 200px; }
+    .cheat-card img.photo.big { max-width: 115px; }
+  }
+</style>
+</head>
+<body class="cheat">
+<main>
+  <div class="crumb"><a href="./">← Polaris Cube guide</a><button type="button" class="print-btn" onclick="window.print()">Print</button></div>
+  <h1>Polaris Cube cheat sheet <span class="in-progress">(in progress)</span></h1>
+  <p class="credit"><strong>Sources.</strong> The method is from the YouTube video <a href="https://youtu.be/-k71Fdnp2j4">How To Solve A Polaris Cube</a> by <a href="https://www.youtube.com/@SimplyBaileyJ">Simply Bailey</a>, and from Boaz, who learned it there. Full explanations: <a href="./">the Polaris Cube guide</a>. <strong>In progress:</strong> the guide has Steps 2 and 3 so far, so this sheet does too. Every sequence here was checked on a computer model (<a href="model.py">model.py</a>).</p>
+
+  <div class="cheat-grid">
+    <section class="cheat-card">
+      <h2>Hold it and the moves</h2>
+      <p><strong>Turning position:</strong> twist all 8 corners half a click; twist them back at the end.</p>
+      <p><strong>Turn:</strong> one click around a corner (the <strong>rotation corner</strong>); half the puzzle goes round. <strong>Twist:</strong> one corner alone, with its 3 leaves.</p>
+      <p><strong>Leaf:</strong> small 2-colour triangle, 3 per corner. <strong>Gap:</strong> between two star arms; a leaf in a gap goes with that star.</p>
+      <p>Step 1 (corners) is not written yet: see the last card.</p>
+    </section>
+
+    <section class="cheat-card">
+      <h2>Step 2. Stars: the four moves</h2>
+      <p><strong>Goal:</strong> every star on its own face (the face whose 4 corners show its colour).</p>
+      <p>A star facing you, one arm up. <strong>Left</strong> and <strong>Right</strong> are the two corners between its upper arms.</p>
+      <img class="photo" src="img/corners.webp" alt="The puzzle in the turning position with a yellow star facing you. The corners at the star's top left and top right are ringed: Left and Right.">
+      <p><strong>Down</strong>: the top star comes to the front. <strong>Up</strong>: the front star goes to the top.</p>
+      <img class="moves" src="img/moves.svg" alt="Left down, Right down, Left up, Right up: each moves the 3 stars around its corner.">
+    </section>
+
+    <section class="cheat-card">
+      <h2>Step 2. The star algorithm</h2>
+      <pre>Right down, Left down,
+Right up, Left up</pre>
+      <p>Turn the whole puzzle half way round, top still on top. Then the same four:</p>
+      <pre>Right down, Left down,
+Right up, Left up</pre>
+      <p>Back → top → front → back (as held at the start). Left, right and bottom stars and all corners stay.</p>
+      <img class="cycle" src="img/cycle.svg" alt="The hidden back star comes over to the top, the top star comes down to the front, the front star goes round to the back.">
+    </section>
+
+    <section class="cheat-card">
+      <h2>Step 2. All six stars</h2>
+      <p>Keep stars that are home on the left, right or bottom. To bring one more home:</p>
+      <p><strong>Next to its home:</strong> home on top, star at the back (or home in front, star on top). <strong>Opposite:</strong> star in front, home at the back.</p>
+      <p>Pick the hold where the star that also moves is not home. 3 wrong, two of them opposite: the third on top, its home in front, one run.</p>
+    </section>
+
+    <section class="cheat-card">
+      <h2>Step 3. Leaves: which leaf</h2>
+      <p><strong>Goal:</strong> every corner has its own 3 leaves, each between the corner faces of its colours.</p>
+      <p><strong>Twins:</strong> each leaf has a twin. Yours sits at your corner or at one of its 3 <strong>diagonal</strong> corners (opposite corners of one star). Anywhere else: it's the twin.</p>
+      <p><strong>Source</strong> (has the leaf) and <strong>target</strong> (it belongs there): the star between them facing you, source above. <strong>Rotation corner:</strong> behind the star's right corner.</p>
+      <img class="photo" src="img/leaves-setup.webp" alt="An orange star facing you. Ringed: 1 the source corner above it, 2 the target corner below it, 3 the rotation corner far to the right.">
+    </section>
+
+    <section class="cheat-card">
+      <h2>Step 3. The elevator</h2>
+      <ol>
+        <li>Twist the source: leaf <em>not</em> in the rotation corner's star there.</li>
+        <li>Twist the target: the leaf's place <em>in</em> the rotation corner's star there.</li>
+        <li><strong>Up</strong>: turn so that star comes to the source.</li>
+        <li>Twist the source: leaf into that star's gap.</li>
+        <li><strong>Down</strong>: turn back. The leaf is at the target.</li>
+      </ol>
+      <div class="cyc">
+        <figure><img class="photo" src="img/elevator-0.webp" alt="Before: the blue star, ringed, beside the source corner."><figcaption>Before</figcaption></figure>
+        <figure><img class="photo" src="img/elevator-1.webp" alt="After Up: the white star, ringed, has come up beside the source corner."><figcaption>After Up</figcaption></figure>
+        <figure><img class="photo" src="img/elevator-2.webp" alt="After the twist: the leaf, ringed, is in the white star's gap."><figcaption>After the twist</figcaption></figure>
+        <figure><img class="photo" src="img/elevator-3.webp" alt="After Down, seen from the white star: the leaf, ringed, is at the target corner."><figcaption>After Down</figcaption></figure>
+      </div>
+      <p>Only the source corner also changes. Leaf at the far corner (behind the star's left corner): turn the other way.</p>
+    </section>
+
+    <section class="cheat-card">
+      <h2>Step 3. Own corner, wrong place</h2>
+      <p>Short elevator. Rotation corner: any corner diagonal to this one.</p>
+      <ol>
+        <li>Twist the corner: leaf <em>in</em> the rotation corner's star gap.</li>
+        <li><strong>Up</strong>: one click; the star takes the leaf.</li>
+        <li>Twist the corner: the leaf's right place into that gap.</li>
+        <li><strong>Down</strong>: the leaf lands in place.</li>
+      </ol>
+      <img class="photo big" src="img/leaves-wrong-place.webp" alt="A: a white-orange leaf at its own corner, in the wrong place. B: a leaf from another corner.">
+      <p>It mixes up one other diagonal corner: do it while that corner is unfinished.</p>
+    </section>
+
+    <section class="cheat-card">
+      <h2>Step 3. The last corners</h2>
+      <p>A corner has its own 3 leaves, one place round, and no unfinished diagonal corner is left. Rotation corner: one diagonal to it. <strong>twist</strong> = this corner one click clockwise.</p>
+      <pre>Up twist, Down twist,
+Up twist, Down</pre>
+      <p>Leaves go one place anticlockwise. Other way: do it twice, or twist anticlockwise.</p>
+      <div class="cyc wide">
+        <figure><img class="photo" src="img/round-before.webp" alt="Before: the ringed leaf shows green beside the green face and red beside the red face."><figcaption>Before</figcaption></figure>
+        <figure><img class="photo" src="img/round-after.webp" alt="After Up twist, Down twist, Up twist, Down: the ringed leaf has moved one place round."><figcaption>After: one place round</figcaption></figure>
+      </div>
+      <p><strong>Done:</strong> twist the corners back half a click (a corner closes wrong: one more click).</p>
+    </section>
+
+    <section class="cheat-card adv">
+      <h2>In progress: Step 1 not written yet</h2>
+      <p><strong>Step 1, the corners</strong> (first, before the stars) is not written on the guide yet. The turns are a Skewb's: use <a href="../skewb/#step1">Step 1 of the Skewb guide</a>, white star at the bottom, and ignore the stars and leaves. The leaves step has not been tried from start to end yet.</p>
+    </section>
+  </div>
+</main>
+</body>
+</html>
