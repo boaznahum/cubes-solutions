@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 262" role="img" aria-label="Step 4, putting the yellow cross edges in place. R U R' U R U2 R' U swaps the front and left edges; the yellow cross stays"><style>
+.ln{stroke:#1f1f1c}.ink{fill:#1f1f1c}.muted{fill:#6b6a64}.body{fill:#26262a}
+.hot{stroke:#1f1f1c;fill:none}.track{stroke:#f08a24;fill:none}.arrow{stroke:#1f62c8;fill:none}.head{fill:#1f62c8}
+.mv{stroke:#1f1f1c;fill:none}.mvh{fill:#1f1f1c}
+text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+@media screen and (prefers-color-scheme: dark){
+.ink{fill:#ecebe6}.muted{fill:#a6a49b}.body{fill:#0d0d0f}.hot{stroke:#ecebe6}
+.arrow{stroke:#8fb6f0}.head{fill:#8fb6f0}}
+</style><rect x="46.5" y="73.5" width="27.0" height="27.0" rx="4" fill="#c9c7c0" class="ln" stroke-width="1.2"/>
+<rect x="32.4" y="73.5" width="9.6" height="27.0" rx="2" fill="#c9c7c0" class="ln" stroke-width="1"/>
+<rect x="46.5" y="59.4" width="27.0" height="9.6" rx="2" fill="#c9c7c0" class="ln" stroke-width="1"/>
+<rect x="106.5" y="103.5" width="27.0" height="27.0" rx="4" fill="#f2d21b" class="ln" stroke-width="1.2"/>
+<rect x="138.0" y="103.5" width="9.6" height="27.0" rx="2" fill="#d8312c" class="ln" stroke-width="1"/>
+<rect x="46.5" y="133.5" width="27.0" height="27.0" rx="4" fill="#c9c7c0" class="ln" stroke-width="1.2"/>
+<rect x="32.4" y="133.5" width="9.6" height="27.0" rx="2" fill="#c9c7c0" class="ln" stroke-width="1"/>
+<rect x="46.5" y="165.0" width="27.0" height="9.6" rx="2" fill="#c9c7c0" class="ln" stroke-width="1"/>
+<rect x="46.5" y="103.5" width="27.0" height="27.0" rx="4" fill="#f2d21b" class="ln" stroke-width="1.2"/>
+<rect x="32.4" y="103.5" width="9.6" height="27.0" rx="2" fill="#2f7fd0" class="ln" stroke-width="1"/>
+<rect x="106.5" y="73.5" width="27.0" height="27.0" rx="4" fill="#c9c7c0" class="ln" stroke-width="1.2"/>
+<rect x="138.0" y="73.5" width="9.6" height="27.0" rx="2" fill="#c9c7c0" class="ln" stroke-width="1"/>
+<rect x="106.5" y="59.4" width="27.0" height="9.6" rx="2" fill="#c9c7c0" class="ln" stroke-width="1"/>
+<rect x="76.5" y="73.5" width="27.0" height="27.0" rx="4" fill="#f2d21b" class="ln" stroke-width="1.2"/>
+<rect x="76.5" y="59.4" width="27.0" height="9.6" rx="2" fill="#2fa35f" class="ln" stroke-width="1"/>
+<rect x="106.5" y="133.5" width="27.0" height="27.0" rx="4" fill="#c9c7c0" class="ln" stroke-width="1.2"/>
+<rect x="138.0" y="133.5" width="9.6" height="27.0" rx="2" fill="#c9c7c0" class="ln" stroke-width="1"/>
+<rect x="106.5" y="165.0" width="27.0" height="9.6" rx="2" fill="#c9c7c0" class="ln" stroke-width="1"/>
+<rect x="76.5" y="133.5" width="27.0" height="27.0" rx="4" fill="#f2d21b" class="ln" stroke-width="1.2"/>
+<rect x="76.5" y="165.0" width="27.0" height="9.6" rx="2" fill="#f08236" class="ln" stroke-width="1"/>
+<rect x="76.5" y="103.5" width="27.0" height="27.0" rx="4" fill="#f2d21b" class="ln" stroke-width="1.2"/>
+<circle cx="90.0" cy="187.8" r="8.2" fill="#2f7fd0" class="ln" stroke-width="1.2"/>
+<circle cx="90.0" cy="46.1" r="8.2" fill="#2fa35f" class="ln" stroke-width="1.2"/>
+<circle cx="160.8" cy="117.0" r="8.2" fill="#d8312c" class="ln" stroke-width="1.2"/>
+<circle cx="19.1" cy="117.0" r="8.2" fill="#f08236" class="ln" stroke-width="1.2"/>
+<text x="90" y="214" font-size="11" class="muted" text-anchor="middle">front</text>
+<rect x="226.5" y="73.5" width="27.0" height="27.0" rx="4" fill="#c9c7c0" class="ln" stroke-width="1.2"/>
+<rect x="212.4" y="73.5" width="9.6" height="27.0" rx="2" fill="#c9c7c0" class="ln" stroke-width="1"/>
+<rect x="226.5" y="59.4" width="27.0" height="9.6" rx="2" fill="#c9c7c0" class="ln" stroke-width="1"/>
+<rect x="286.5" y="103.5" width="27.0" height="27.0" rx="4" fill="#f2d21b" class="ln" stroke-width="1.2"/>
+<rect x="318.0" y="103.5" width="9.6" height="27.0" rx="2" fill="#d8312c" class="ln" stroke-width="1"/>
+<rect x="226.5" y="133.5" width="27.0" height="27.0" rx="4" fill="#c9c7c0" class="ln" stroke-width="1.2"/>
+<rect x="212.4" y="133.5" width="9.6" height="27.0" rx="2" fill="#c9c7c0" class="ln" stroke-width="1"/>
+<rect x="226.5" y="165.0" width="27.0" height="9.6" rx="2" fill="#c9c7c0" class="ln" stroke-width="1"/>
+<rect x="226.5" y="103.5" width="27.0" height="27.0" rx="4" fill="#f2d21b" class="ln" stroke-width="1.2"/>
+<rect x="212.4" y="103.5" width="9.6" height="27.0" rx="2" fill="#f08236" class="ln" stroke-width="1"/>
+<rect x="286.5" y="73.5" width="27.0" height="27.0" rx="4" fill="#c9c7c0" class="ln" stroke-width="1.2"/>
+<rect x="318.0" y="73.5" width="9.6" height="27.0" rx="2" fill="#c9c7c0" class="ln" stroke-width="1"/>
+<rect x="286.5" y="59.4" width="27.0" height="9.6" rx="2" fill="#c9c7c0" class="ln" stroke-width="1"/>
+<rect x="256.5" y="73.5" width="27.0" height="27.0" rx="4" fill="#f2d21b" class="ln" stroke-width="1.2"/>
+<rect x="256.5" y="59.4" width="27.0" height="9.6" rx="2" fill="#2fa35f" class="ln" stroke-width="1"/>
+<rect x="286.5" y="133.5" width="27.0" height="27.0" rx="4" fill="#c9c7c0" class="ln" stroke-width="1.2"/>
+<rect x="318.0" y="133.5" width="9.6" height="27.0" rx="2" fill="#c9c7c0" class="ln" stroke-width="1"/>
+<rect x="286.5" y="165.0" width="27.0" height="9.6" rx="2" fill="#c9c7c0" class="ln" stroke-width="1"/>
+<rect x="256.5" y="133.5" width="27.0" height="27.0" rx="4" fill="#f2d21b" class="ln" stroke-width="1.2"/>
+<rect x="256.5" y="165.0" width="27.0" height="9.6" rx="2" fill="#2f7fd0" class="ln" stroke-width="1"/>
+<rect x="256.5" y="103.5" width="27.0" height="27.0" rx="4" fill="#f2d21b" class="ln" stroke-width="1.2"/>
+<rect x="225.0" y="102.0" width="30.0" height="30.0" rx="5" class="hot" fill="none" stroke-width="3.5"/>
+<rect x="255.0" y="132.0" width="30.0" height="30.0" rx="5" class="hot" fill="none" stroke-width="3.5"/>
+<circle cx="270.0" cy="187.8" r="8.2" fill="#2f7fd0" class="ln" stroke-width="1.2"/>
+<circle cx="270.0" cy="46.1" r="8.2" fill="#2fa35f" class="ln" stroke-width="1.2"/>
+<circle cx="340.9" cy="117.0" r="8.2" fill="#d8312c" class="ln" stroke-width="1.2"/>
+<circle cx="199.2" cy="117.0" r="8.2" fill="#f08236" class="ln" stroke-width="1.2"/>
+<text x="270" y="214" font-size="11" class="muted" text-anchor="middle">front</text>
+<path d="M166,117.0 L182,117.0" class="arrow" stroke-width="5"/><path d="M194,117.0 L178,107.0 L178,127.0 Z" class="head"/>
+<text x="180" y="24" font-size="22" font-weight="600" class="ink" text-anchor="middle">front and left swapped</text>
+<text x="180" y="254" font-size="23" font-weight="600" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" class="ink" text-anchor="middle">R U R' U R U2 R' U</text></svg>

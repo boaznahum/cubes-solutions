@@ -213,6 +213,40 @@ def case_fig(name, label, cases, show, view="cube", w=900, h=330, s=28, track_fn
             f.arrow(x - 14, 110 + 1.5 * s, x + 14)
         f.text(x, h - 18, label, 15, True, mono=True)
     f.save(name)
+    if n == 1:
+        cheat_fig("cheat-" + name, f.label, cases[0], show, view, track_fn)
+
+
+def cheat_fig(name, label, case, show, view, track_fn):
+    """The cheat sheet's copy of a one-case picture: tighter, with bigger title and moves,
+    so it can be printed small and still be read."""
+    title, sub, st0, seq = case[:4]
+    moves = case[4] if len(case) > 4 and case[4] else seq
+    tfn = case[5] if len(case) > 5 else track_fn
+    st1 = M.run(seq, st0)
+    tr0 = tfn(st0) if tfn else ()
+    tr1 = tfn(st1) if tfn else ()
+    hot = changed(st0, st1) - set(tr1)
+    w = 360
+    if view == "cube":
+        s, h, mid = 30, 262, 126
+        f = Fig(w, h, label)
+        cube(f, st0, 90, mid, s, track=tr0, show=show)
+        cube(f, st1, 270, mid, s, hot={p for p in hot if show(st1, p)}, track=tr1, show=show)
+        f.arrow(166, mid, 194)
+    else:
+        yo, ce = view == "top-yellow", view == "top-cross"
+        c = 30 if ce else 34
+        h = 262 if ce else 236
+        y0 = 72 if ce else 46
+        f = Fig(w, h, label)
+        top(f, st0, 90 - 1.5 * c, y0, c, track=tr0, show=show, yellow_only=yo, centres=ce)
+        top(f, st1, 270 - 1.5 * c, y0, c, hot=() if yo else {p for p in hot if p[1] == 1 and show(st1, p)},
+            track=tr1, show=show, yellow_only=yo, centres=ce)
+        f.arrow(166, y0 + 1.5 * c, 194)
+    f.text(w / 2, 24, title, 22, True)
+    f.text(w / 2, h - 8, moves, 23 if len(moves) < 24 else 19, True, mono=True)
+    f.save(name)
 
 
 Z2 = "z2"
@@ -455,6 +489,12 @@ def fig_corner_cycle():
         corner_arrows(f, seq, x0, 90, s)
         f.text(x, 312, seq, 16, True, mono=True)
         f.save(f"cycle-{i+1}.svg")
+        g = Fig(300, 256, f.label)          # cheat sheet copy: tighter, bigger text
+        g.text(150, 24, f"{title}, front right stays", 20, True)
+        top(g, dict(M.SOLVED), 150 - 1.5 * 46, 46, 46, show=no_corners)
+        corner_arrows(g, seq, 150 - 1.5 * 46, 46, 46)
+        g.text(150, 248, seq, 23, True, mono=True)
+        g.save(f"cheat-cycle-{i+1}.svg")
     if os.path.exists(os.path.join(OUT, "cycle.svg")):
         os.remove(os.path.join(OUT, "cycle.svg"))
 
