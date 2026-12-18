@@ -736,6 +736,126 @@ def _():
         assert s1c_step(st) is None
         assert all(st[p][0] == p[0] for p in PLACES if is_side_centre(cell(p)))
 
+
+# ---- step 2: pairing the side edges -----------------------------------------------
+# A side (vertical) edge has an upper wing, a middle piece and a lower wing (rows 3, 2, 1).
+# Edges: F (front, between L and R), BR (back-right), BL (back-left); slots FU, FM, FL, BRU, ...
+# A wing never flips in its slot: it shows its colours one way at any upper slot and the
+# other way at any lower slot. The tools are the leaflet's two cases, plus each one done
+# as "B, case, B" to reach a back edge's lower wing.
+S2_CASE1 = "MU R MD' R MD R MU' R MD' R MD R"      # leaflet: TU (R TD' R TD R) TU' (R TD' R TD R)
+S2_CASE2 = "MU' R MD' R MD R MU R MD' R MD R"      # leaflet: TU' (R TD' R TD R) TU (R TD' R TD R)
+S2_TOOLS = {"BRU": S2_CASE1, "BLU": S2_CASE2,
+            "BRL": "B " + S2_CASE2 + " B", "BLL": "B " + S2_CASE1 + " B"}
+
+
+def _first(fs):
+    """Of an edge's two faces, the one on your left as you stand in front of that edge."""
+    a, b = fs
+    return a if (SIDES.index(b) - SIDES.index(a)) % 3 == 1 else b
+
+
+def is_side_edge(c):
+    return sorted(c[:3]) == [0, 0, 2] and c[3] in (1, 2, 3)
+
+
+def edge_slot(c):
+    fs = "".join(sorted(SIDES[i] for i in range(3) if c[i] == 0))
+    return {"LR": "F", "BR": "BR", "BL": "BL"}[fs] + {3: "U", 2: "M", 1: "L"}[c[3]]
+
+
+def edge_state(st):
+    """slot -> (home slot of the piece there, reversed?), for side-edge pieces. reversed: the
+    piece's left colour (seen from in front of its home edge) is not on the slot's left face."""
+    out = {}
+    for p, h in st.items():
+        hc, pc = cell(h), cell(p)
+        if is_side_edge(hc) and h[0] == _first([SIDES[i] for i in range(3) if hc[i] == 0]):
+            out[edge_slot(pc)] = (edge_slot(hc), p[0] != _first([SIDES[i] for i in range(3) if pc[i] == 0]))
+    return out
+
+
+def edge_paired(st, e):
+    """Sticker check: the edge's wing, middle and wing show the same colour on each face."""
+    cols = {}
+    for p, h in st.items():
+        c = cell(p)
+        if is_side_edge(c) and edge_slot(c)[:-1] == e:
+            cols.setdefault(p[0], set()).add(h[0])
+    return all(len(v) == 1 for v in cols.values())
+
+
+@check("step 2 tools: each moves one back wing to the front's top, the front's top wing to its "
+       "bottom, and that one to the back slot; nothing else moves")
+def _():
+    for slot, seq in S2_TOOLS.items():
+        st = apply(SOLVED, notation(seq))
+        moved = sorted({edge_slot(cell(p)) for p in changed(st)})
+        assert moved == sorted(["FU", "FL", slot]), (slot, moved)
+        es = edge_state(apply(IDENT, notation(seq)))
+        assert es["FU"][0] == slot and es["FL"][0] == "FU" and es[slot][0] == "FL", (slot, es)
+
+
+@check("step 2: a wing never flips in its slot (reversed exactly when it is at the other height)")
+def _():
+    for mv in MOVES:
+        for slot, (home, rev) in edge_state(apply(IDENT, mv)).items():
+            if slot[-1] != "M":
+                assert rev == (slot[-1] != home[-1]), (mv, slot, home, rev)
+
+
+def s2_pair_front(st, free):
+    """The step 2 recipe for the front edge. free: back edges whose tools may be used.
+    Returns (tools used, new state)."""
+    slots = [f + h for f in free for h in "UL"]
+    used = []
+
+    def do(x, times=1):
+        nonlocal st
+        for _ in range(times):
+            used.append(x)
+            st = apply(st, notation(S2_TOOLS[x]))
+
+    for _ in range(10):
+        if edge_paired(st, "F"):
+            return used, st
+        es = edge_state(st)
+        home, rev = es["FM"]                      # the front middle piece
+        e = home[:-1]
+        a, b = (e + "L", e + "U") if rev else (e + "U", e + "L")
+        where = {h: s for s, (h, _) in es.items()}
+        sa, sb = where[a], where[b]
+        if sb != "FU":                            # 1. the front's bottom wing goes to the front's top
+            if sb == "FL":
+                do(next(x for x in slots if x != sa), 2)
+            else:
+                do(sb)
+            continue
+        if sa == "FL":                            # front wings swapped: any tool once, start again
+            do(slots[0])
+            continue
+        do(sa)                                    # 2. the front's top wing comes in: done
+    raise AssertionError("step 2 recipe did not finish")
+
+
+@check("step 2 recipe: from random mixes, pair the front edge, bring an unpaired edge to the "
+       "front with R or L, pair it using the free back edge only; the last edge is then paired too")
+def _():
+    import random
+    rnd = random.Random(2)
+    gens = ["R", "L", "B", S2_CASE1, S2_CASE2]
+    for _ in range(150):
+        st = IDENT
+        for _ in range(20):
+            st = apply(st, notation(rnd.choice(gens)))
+        _, st = s2_pair_front(st, ["BR", "BL"])
+        if not (edge_paired(st, "BR") and edge_paired(st, "BL")):
+            st = apply(st, "L" if edge_paired(st, "BR") else "R")
+            done = "BL" if edge_paired(st, "BL") else "BR"
+            _, st = s2_pair_front(st, ["BR" if done == "BL" else "BL"])
+        assert all(edge_paired(st, e) for e in ("F", "BR", "BL"))
+        assert all(st[p][0] == p[0] for p in PLACES if is_side_centre(cell(p)))
+
 if __name__ == "__main__":
     print(len(PLACES), "sticker places")
     for name, fn in CHECKS:

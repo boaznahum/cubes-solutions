@@ -24,6 +24,7 @@
     <li><a href="#moves">How to hold it, and the moves</a></li>
     <li><a href="#steps">The story: all 8 steps</a></li>
     <li><a href="#step1">Step 1: the side centres</a></li>
+    <li><a href="#step2">Step 2: pair the side edges</a></li>
     <li><a href="#step6">Step 6: the bottom edges</a></li>
     <li><a href="#step7">Step 7: the bottom corners</a></li>
     <li><a href="#step8">Step 8: the top corners</a></li>
@@ -155,6 +156,54 @@
   <pre>L MD' ML MD L MD' ML MD</pre>
   <figure><img src="img/s1-case2.svg" alt="Before, with arrows: the red centre corner at the bottom of the green face's front-edge column goes to the top of the red face's front-edge column, the green piece there goes to the green face's top-left, and the piece there goes to the bottom of the green face's front-edge column. After: both faces are one colour."><figcaption>Red at the bottom of the green face's front-edge column, green at the top of the red face's. The arrows: the same swap, mirrored.</figcaption></figure>
   <p class="note">Each case is the leaflet's step 1 case with one <code>R</code> (or <code>L</code>) added in front. That makes it a commutator, [<code>R</code>, <code>MD MR MD'</code>], which moves only three centre corners. The leaflet's version without it also turns the right face's centre block half round.</p>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+
+  <h2 id="step2">Step 2: pair the side edges</h2>
+  <p><strong>Goal: on each of the three side (upright) edges, the three pieces between the corners show the same two colours, the same way round.</strong> Starts from step 1: the side centres done. The edges don't have to be in their own places yet, or the right way up; that comes in step 5.</p>
+  <figure><img src="img/goal2.svg" alt="The goal of step 2, from the front and turned so the back face shows: each upright edge's three middle pieces match, the side centres are done, top and bottom are grey. Here the blue/red edge is at the front, upside down."><figcaption>The goal: each edge's three pieces match. Here the blue and red edge is at the front, upside down. That is fine for now. Grey: doesn't matter yet.</figcaption></figure>
+  <p><strong>The names.</strong> Each side edge has an <strong>upper wing</strong>, a <strong>middle piece</strong> and a <strong>lower wing</strong>. The front edge is the one pointing at you. The other two are the <strong>back-right</strong> and <strong>back-left</strong> edges.</p>
+  <p><strong>Moves that keep step 1:</strong> <code>R</code>, <code>L</code> and <code>B</code>. Each turns a whole outer layer half round: it swaps two side edges and turns them upside down, but keeps each edge's pieces together and each face's centre block one colour. Turning the whole puzzle is fine too.</p>
+
+  <h3 id="step2-wings">Which wing goes where</h3>
+  <p>The front middle piece decides which two wings the front edge needs. They are the two wings with its colours, and they are not the same:</p>
+  <ul>
+    <li><strong>A wing never flips in its slot.</strong> At any upper slot it shows its colours one way round; at any lower slot, the other way round. (Checked on the model for every move.)</li>
+    <li>So to read a wing, stand in front of the edge it is on. If it shows the colours <strong>the same way round</strong> as the front middle piece (same colour on the left), it belongs at the <strong>same height</strong> on the front edge as it is now. If it shows them <strong>reversed</strong>, it belongs at the <strong>other height</strong>.</li>
+  </ul>
+  <p>Below, the <strong>top wing</strong> is the one that belongs at the top of the front edge and the <strong>bottom wing</strong> the one that belongs at its bottom. When the bottom wing sits at the top of the front edge, it looks reversed there. That is what point 2 of the recipe below wants.</p>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+
+  <h3 id="step2-tools">The four tools</h3>
+  <p>Each tool moves three wings round and nothing else: <strong>one back wing goes to the top of the front edge, the front's top wing goes to its bottom, and the front's bottom wing goes to that back slot.</strong> There is one tool for each of the four back wings. Doing a tool twice runs it backwards.</p>
+  <ul>
+    <li>Back-right <strong>upper</strong> wing: the leaflet's case 1, <code>MU R MD' R MD R MU' R MD' R MD R</code>.</li>
+    <li>Back-left <strong>upper</strong> wing: the leaflet's case 2, <code>MU' R MD' R MD R MU R MD' R MD R</code>.</li>
+    <li>Back-right <strong>lower</strong> wing: <code>B</code>, case 2, <code>B</code>. (<code>B</code> turns the back-right edge over to the back-left side, so its lower wing becomes an upper wing, then turns it back.)</li>
+    <li>Back-left <strong>lower</strong> wing: <code>B</code>, case 1, <code>B</code>.</li>
+  </ul>
+  <figure><img src="img/s2-case1.svg" alt="Case 1, before, with arrows: the back-right edge's upper wing goes to the top of the front edge, the front's upper wing goes to its bottom, and the front's lower wing goes to the back-right upper slot. After: every edge is paired."><figcaption>Case 1: the back-right upper wing comes in.</figcaption></figure>
+  <figure><img src="img/s2-case2.svg" alt="Case 2, before, with arrows: the back-left edge's upper wing goes to the top of the front edge, the front's upper wing goes to its bottom, and the front's lower wing goes to the back-left upper slot. After: every edge is paired."><figcaption>Case 2: the back-left upper wing comes in.</figcaption></figure>
+  <figure><img src="img/s2-low-br.svg" alt="B, case 2, B, before, with arrows: the back-right edge's lower wing goes to the top of the front edge, the front's upper wing to its bottom, and the front's lower wing to the back-right lower slot. After: every edge is paired."><figcaption><code>B</code>, case 2, <code>B</code>: the back-right lower wing comes in.</figcaption></figure>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+
+  <h3 id="step2-recipe">The recipe</h3>
+  <p>Pair one edge at a time, always at the front.</p>
+  <ol>
+    <li>Turn the puzzle (or do <code>R</code> or <code>L</code>) so an edge that isn't paired is at the front. Find its top wing and bottom wing, as above.</li>
+    <li><strong>Put the bottom wing at the top of the front edge</strong> (it looks reversed there):
+      <ul>
+        <li>if it is in a back slot, do that slot's tool;</li>
+        <li>if it is at the bottom of the front edge, do a tool twice, one whose back slot does not hold the top wing.</li>
+      </ul></li>
+    <li><strong>Bring in the top wing:</strong> do the tool of the back slot it is in. That puts the top wing at the top and moves the bottom wing down to the bottom: the front edge is paired.
+      <ul>
+        <li>If the top wing is at the bottom of the front edge instead (the two front wings swapped), do any tool once and go back to 2.</li>
+      </ul></li>
+    <li>Bring the next unpaired edge to the front and repeat. Now one back edge is paired: <strong>use only the tools of the other back edge</strong>, or you break it.</li>
+    <li>When two edges are paired, <strong>the third is paired too</strong>. Its two wings can't be the wrong way round: that would be one swap of two wings, and no move does that (see <a href="#parity">parity</a>).</li>
+  </ol>
+  <p>The model checks this recipe on 150 random mixes: it always pairs all three edges and never breaks step 1.</p>
+  <p class="note">The tools are the leaflet's two step 2 cases, written in this page's notation (its <code>TU</code>, <code>TD</code> are <code>MU</code>, <code>MD</code> here). The leaflet shows the two cases and says other cases can be turned into them; the <code>B</code> versions and the recipe are ours, checked on the model.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h2 id="step6">Step 6: the bottom edges</h2>

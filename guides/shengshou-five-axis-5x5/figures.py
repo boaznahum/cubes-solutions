@@ -201,20 +201,23 @@ def moved_cells(a, b):
     return {m.cell(p) for p in m.PLACES if a[p] != b[p] and not m.plain(m.cell(p))}
 
 
-def _centre_box():
-    """Bounding box (at scale 1, origin 0) of the side-centre stickers of the two front faces,
-    widened by about one sticker so the reader sees where on the face they sit."""
+def _centre_box(pred=None):
+    """Bounding box (at scale 1, origin 0) of the side-centre stickers of the two front faces
+    (or of the stickers whose cell passes pred), widened by about one sticker so the reader
+    sees where on the face they sit."""
+    pred = pred or (lambda c: m.is_side_centre(c))
     pts = [proj(v, 0, 0, 1) for p, poly in OUTLINE.items()
-           if p[0] in ("R", "L") and m.is_side_centre(m.cell(p)) for v in poly]
+           if p[0] in ("R", "L") and pred(m.cell(p)) for v in poly]
     xs, ys = [a for a, _ in pts], [b for _, b in pts]
     x0, x1, y0, y1 = min(xs), max(xs), min(ys), max(ys)
     px, py = (x1 - x0) * 0.12, (y1 - y0) * 0.12
     return x0 - px, x1 + px, y0 - py, y1 + py
 
 
-def closeup(f, st, cx, cy, size, key, **kw):
-    """Draw st as a close-up of the side centres, filling a size x size square at (cx, cy)."""
-    x0, x1, y0, y1 = _centre_box()
+def closeup(f, st, cx, cy, size, key, box=None, **kw):
+    """Draw st as a close-up of the side centres (or of the cells passing box), filling a
+    size x size square at (cx, cy)."""
+    x0, x1, y0, y1 = _centre_box(box)
     k = size / max(x1 - x0, y1 - y0)
     w, h = (x1 - x0) * k, (y1 - y0) * k
     ox, oy = cx - k * (x0 + x1) / 2, cy - k * (y0 + y1) / 2
@@ -227,21 +230,24 @@ def closeup(f, st, cx, cy, size, key, **kw):
 
 
 def cycle_arrows(f, before, after, t, only):
-    """Orange arrows on a close-up drawn with transform t = (ox, oy, k): from each piece in
-    `only` (home places) to the place it goes. A 3-cycle shows as a triangle, as in the leaflet."""
+    """Orange arrows on a picture drawn with transform t = (ox, oy, k): from each piece whose home
+    cell is in `only` to the cell the moves take it. A 3-cycle shows as a triangle, as in the leaflet."""
     ox, oy, k = t
-    where = {h: p for p, h in after.items()}
 
-    def at(p):
-        poly = OUTLINE[p]
-        return proj(tuple(sum(v[i] for v in poly) / len(poly) for i in range(3)), ox, oy, k)
+    def at(c):                                    # middle of the piece's visible stickers
+        pts = [proj(tuple(sum(v[i] for v in poly) / len(poly) for i in range(3)), ox, oy, k)
+               for p, poly in OUTLINE.items() if m.cell(p) == c and p[0] in VISIBLE]
+        return sum(x for x, _ in pts) / len(pts), sum(y for _, y in pts) / len(pts)
 
+    where = {h: m.cell(p) for p, h in after.items()}
+    moves = {}
+    for p, h in before.items():
+        if m.cell(h) in only and where[h] != m.cell(p):
+            moves[m.cell(p)] = where[h]
     f.p.append('<defs><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="3.2" '
                'markerHeight="3.2" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#f08a24"/></marker></defs>')
-    for p, h in before.items():
-        if h not in only or where[h] == p:
-            continue
-        (x0, y0), (x1, y1) = at(p), at(where[h])
+    for c0, c1 in moves.items():
+        (x0, y0), (x1, y1) = at(c0), at(c1)
         d = math.hypot(x1 - x0, y1 - y0)
         ux, uy = (x1 - x0) / d, (y1 - y0) / d
         x0, y0, x1, y1 = x0 + ux * 6, y0 + uy * 6, x1 - ux * 9, y1 - uy * 9
@@ -251,16 +257,21 @@ def cycle_arrows(f, before, after, t, only):
                    f'stroke-width="4" stroke-linecap="round" marker-end="url(#ah)"/>')
 
 
-def pair(name, label, before, after, show, moves="", cycle=()):
+def pair(name, label, before, after, show, moves="", cycle=(), full=False):
     """Before -> after as the tutorial leaflet draws it: two close-ups of the side centres side by
     side, the moves over the arrow, and only the pieces that matter in colour.
     show(home place) -> True draws that piece in its colour; every other piece is grey."""
     f = Fig(720, 320, label)
     grey = lambda h: not show(h)
-    t = closeup(f, before, 135, 150, 250, name.split(".")[0] + "b", grey=grey)
+    if full:                                      # the side faces with their edges, e.g. for step 2
+        edges = lambda c: m.is_side_centre(c) or m.is_side_edge(c)
+        t = closeup(f, before, 135, 150, 255, name.split(".")[0] + "b", box=edges, grey=grey)
+        closeup(f, after, 585, 150, 255, name.split(".")[0] + "a", box=edges, grey=grey)
+    else:
+        t = closeup(f, before, 135, 150, 250, name.split(".")[0] + "b", grey=grey)
+        closeup(f, after, 585, 150, 250, name.split(".")[0] + "a", grey=grey)
     if cycle:                                     # arrows on the before picture: where these pieces go
         cycle_arrows(f, before, after, t, set(cycle))
-    closeup(f, after, 585, 150, 250, name.split(".")[0] + "a", grey=grey)
     toks = moves.split()
     n = -(-len(moves) // 12)                      # lines of about 12 characters fit between the pictures
     per = -(-len(toks) // n)
@@ -414,7 +425,23 @@ def main():
              "no other centre piece moves. Orange arrows on the before picture: where each of the three goes.",
              m.apply(I, m.inverse(mv)), I,
              show=lambda h: m.is_side_centre(m.cell(h)), moves=seq,
-             cycle={h for p, h in m.apply(I, mv).items() if p != h and m.is_side_centre(m.cell(h))})
+             cycle={m.cell(h) for p, h in m.apply(I, mv).items() if p != h and m.is_side_centre(m.cell(h))})
+
+    # step 2: side edges. Coloured: side centres and side-edge pieces; the rest is grey
+    s2show = lambda h: m.is_side_centre(m.cell(h)) or m.is_side_edge(m.cell(h))
+    views("goal2.svg", "Goal of step 2: on each side edge the upper wing, middle piece and lower wing show "
+          "the same two colours the same way. The edges need not be in their places yet: here the "
+          "blue/red edge is at the front, upside down. Top and bottom are grey.",
+          m.apply(I, "R"), grey=lambda h: not s2show(h))
+    for nm, slot, what in (("s2-case1.svg", "BRU", "the back-right edge's upper wing"),
+                           ("s2-case2.svg", "BLU", "the back-left edge's upper wing"),
+                           ("s2-low-br.svg", "BRL", "the back-right edge's lower wing")):
+        seq = m.S2_TOOLS[slot]
+        mv = m.notation(seq)
+        pair(nm, f"Step 2 tool for {what}: {seq}. Arrows: {what} goes to the top of the front edge, "
+             "the front's upper wing goes to its bottom, and the front's lower wing goes to the back slot.",
+             m.apply(I, m.inverse(mv)), I, show=s2show, moves=seq, full=True,
+             cycle={m.cell(h) for p, h in m.apply(I, mv).items() if m.cell(p) != m.cell(h)})
 
     # step 6: bottom edges
     g6 = lambda h: top(h) or bottom_corner(h)
