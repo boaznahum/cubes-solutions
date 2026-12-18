@@ -25,5 +25,7 @@ Read `README.md` first (purpose, layout, how to add a puzzle). Then read the REA
 - Pictures of a sequence start from the problem it fixes and end with the pieces in order (before = the bad state, after = the good one), never the other way round.
 - In every picture, make the affected pieces stand out so the reader doesn't have to compare frames: a thick outline on the pieces that moved (not on pieces that only rode along with a whole-layer turn), and one other colour (orange) for a piece or pair the reader is tracking.
 - Every step of a method opens by saying its target: what the puzzle looks like when the step is done (for example "Goal: all blue pieces in the front layer"). Put it first in the step, before any moves.
+- Every step **and every sub-step** (1a, 1b, ...) that states a goal has its own goal picture. In it, and in every other picture of that (sub)step (tools, cases, examples), the pieces that don't matter yet are grey, so nothing looks more solved than that step makes it (Boaz, 2026-12-17 and 2026-12-18). Only the last step's goal looks solved.
+- Before writing any step in detail, lay out the story of the whole solution on the page: for each step, what it starts from, its goal, and whether a parity case can come up there (Boaz, 2026-12-18).
 - Writing: short sentences, lead with the answer, plain words, no over-claiming. Use the move notation the page defines.
 - Commit with clear messages and push to `main`. The site updates from `main` in about a minute, so check the live page after pushing.
