@@ -326,7 +326,7 @@ def main():
     P = m.PIECE
     kind = lambda h: m.kind(m.cell(h))
     sides = lambda h: kind(h) in ("side edge", "side centre")
-    g1 = lambda h: not sides(h)
+    g1 = lambda h: not (sides(h) or kind(h) == "centre")    # the white top centre shows the hold
     g2a = lambda h: not (sides(h) or (m.cell(h)[3] == 2 and kind(h) in ("edge", "centre")))
     g2 = lambda h: m.cell(h)[3] == 0
     at = lambda st, nm: m.cell(st[next(p for p in m.PLACES if m.cell(p) == P[nm])])   # the piece at a place
@@ -345,7 +345,7 @@ def main():
 
     # step 1
     views("goal1a.svg", "Goal of 1a: each side edge between the two faces of its colours. Here the two back "
-          "side edges are flipped: that's fine for now. Everything but the side edges is grey.",
+          "side edges are flipped: that's fine for now. Everything but the side edges and the white top centre is grey.",
           m.apply(I, m.inverse(m.FLIP_SIDE)), grey=g1)
     before_after("s1-r.svg", "R: the red/green side edge is at the far end of the green face. After R it is at "
                  "the front.", m.apply(I, "R"), I, grey=g1, track=[P["R-L"]], moves="R")
@@ -354,8 +354,8 @@ def main():
     before_after("s1-b.svg", "B, drawn turned so the blue face shows on the right: the green/blue side edge is "
                  "at the far end of the blue face. After B it is in front, between green and blue.",
                  m.apply(I, "B"), I, grey=g1, track=[P["R-B"]], moves="B", turn=1)
-    views("goal1.svg", "Goal of step 1: the three side edges in place and the right way round. Everything "
-          "else is grey.", I, grey=g1)
+    views("goal1.svg", "Goal of step 1: the three side edges in place and the right way round. All but "
+          "them and the white top centre is grey.", I, grey=g1)
     before_after("s1-flip.svg", "R L R L B L B L, drawn turned so the blue face shows on the right. Before: the "
                  "edges at both ends of the blue face are flipped (colours swapped). After: right.",
                  m.apply(I, m.inverse(m.FLIP_SIDE)), I, grey=g1, moves=m.FLIP_SIDE, turn=1)
