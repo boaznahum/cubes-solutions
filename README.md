@@ -84,7 +84,7 @@ cd guides/mefferts-pocket-cube && python3 model.py && python3 figures.py   # mod
 
 ## Work in progress
 
-- **Cheat sheets still to make** (rule in `CLAUDE.md`, Boaz 2026-12-18: every guide has a one-page printable cheat sheet, linked from its crumb line, a section after the contents box and the first contents line): Beginner 3x3, 3x3 Octahedron, Centre Orientation, Meffert's Pocket Cube, Polaris Cube, ShengShou Five Axis 5x5, Skewb, Void Cube. Done: Star Square-1, Void Cube Pyraminx, ShengShou 3-Layer Pentahedron.
+- **Cheat sheets:** done for every guide (rule in `CLAUDE.md`, Boaz 2026-12-18: every guide has a one-page printable `cheat-sheet.html`, linked from its crumb line, a section after the contents box and the first contents line). When a guide gets a new step or sequence, add it to the sheet too. The Polaris Cube sheet covers only the steps written so far.
 - **Polaris Cube:** the stars and leaves steps are on the page and Boaz is reviewing them; the corners step is not written. The full state is in [`guides/polaris-cube/README.md`](guides/polaris-cube/README.md), section "Where we are". Read it before continuing.
 
 ## Sources
