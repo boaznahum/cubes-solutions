@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3x3 Octahedron Cheat Sheet</title>
+<meta name="description" content="The whole 3x3 Octahedron solve with the tips right on one printable page: the side-tip trick, the top triangles and the 180 degree tip fix, with before and after pictures. All checked on a computer model.">
+<link rel="canonical" href="https://boaznahum.github.io/cubes-solutions/guides/3x3-octahedron/cheat-sheet.html">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<style>@media print { .cheat-card img { max-width: 100%; } }</style>
+</head>
+<body class="cheat">
+<main>
+  <div class="crumb"><a href="./">← 3x3 Octahedron guide</a><button type="button" class="print-btn" onclick="window.print()">Print</button></div>
+  <h1>3x3 Octahedron cheat sheet</h1>
+  <p class="credit"><strong>Sources.</strong> The puzzle: <a href="https://twistypuzzles.com/museum/museum_showitem.php?pkey=401">TwistyPuzzles museum</a>, <a href="https://www.jaapsch.net/puzzles/octahed.htm">Jaap's Puzzle Page</a>. The tip fix: <a href="https://www.speedsolving.com/wiki/index.php/Supercube">Speedsolving wiki: Supercube</a>, <a href="https://www.math.rwth-aachen.de/~Martin.Schoenert/Cube-Lovers/Dan_Hoey__Re__Supergroup.html">Dan Hoey on Cube-Lovers (1981)</a>. The solve: Boaz's <a href="../beginner-3x3/">beginner 3x3 method</a> and the side-tip trick from <a href="../centre-orientation/">Centre Orientation</a>. Full explanations: <a href="./">the 3x3 Octahedron guide</a>. Every sequence here was checked on that model.</p>
+
+  <div class="cheat-grid">
+    <section class="cheat-card">
+      <h2>Hold it and the moves</h2>
+      <p>One tip up (<code>U</code>), one towards you (<code>F</code>); <code>R</code> and <code>L</code> on your right and left, <code>D</code> at the bottom.</p>
+      <p>A move turns the part around that tip 90° clockwise, looking at the tip. <code>'</code> the other way, <code>2</code> 180°.</p>
+      <img src="img/turns-wide.svg?v=6" alt="Three octahedra: the part around the top tip turns with the front side going left, the right tip's part with the front going up, the left tip's part with the front going down">
+      <p>A tip is a 3x3 centre: it is right when each of its 4 small stickers has its face's colour. Triangles (corners) show no twist.</p>
+    </section>
+
+    <section class="cheat-card">
+      <h2>Step 1: top cross</h2>
+      <p><strong>Goal:</strong> top tip and the 4 edges around it right.</p>
+      <p>Hold any tip up. Build the cross as on the <a href="../beginner-3x3/#cross">beginner page</a>, but match each edge's strips to the top tip's small stickers, not to the side tips.</p>
+      <img src="img/colours.svg?v=1" alt="The solved puzzle from above: yellow, orange, blue and pink faces. From below: green under yellow, purple under orange, white under blue, red under pink">
+      <p>Solved colours: purple under orange, green under yellow, red under pink, white under blue.</p>
+    </section>
+
+    <section class="cheat-card">
+      <h2>Step 2: side tips</h2>
+      <p><strong>Goal:</strong> the 4 side tips right too, cross still done.</p>
+      <p>Tip to fix towards you, top tip up:</p>
+      <pre>F2 D
+F or F2 or F' (tip upside down)
+D' F2</pre>
+      <img src="img/sides.svg?v=5" alt="F2 then D park the cross edge, outlined, away from the front. One of F, F2 or F' turns the front tip upside down. D' and F2 bring the edge home and the tip ends right">
+    </section>
+
+    <section class="cheat-card">
+      <h2>Step 3: top triangles</h2>
+      <p><strong>Goal:</strong> top layer done. Place = upper front right face.</p>
+      <p>Below it: <code>D' R' D R</code>. Elsewhere below: <code>D</code> until under, then the same. Wrong top face: hold it at upper front right, <code>R' D' R D</code>, then place it.</p>
+      <img src="img/corner.svg?v=1" alt="Before: the orange triangle, outlined, is on the purple lower face under the orange face. After D' R' D R it is in the middle of the orange face">
+    </section>
+
+    <section class="cheat-card">
+      <h2>Step 4: the rest</h2>
+      <p><strong>Goal:</strong> all solved but maybe the last tip.</p>
+      <p>Turn it over. Do Steps 3 to 5 of the <a href="../beginner-3x3/#middle">beginner page</a> ("yellow" = the faces round the last tip). Skip its Step 6. They keep the other tips right.</p>
+    </section>
+
+    <section class="cheat-card">
+      <h2>Step 5: last tip</h2>
+      <p><strong>Goal:</strong> solved. If the last tip is 180° off, hold it up:</p>
+      <pre>(U R L U2 R' L') ×2</pre>
+      <img src="img/fix.svg?v=6" alt="Before: the top tip's stickers are blue on the yellow face and pink on the orange face. After (U R L U2 R' L') twice: yellow and orange">
+      <p>90° off can't happen alone: something else is out of place.</p>
+    </section>
+  </div>
+</main>
+</body>
+</html>
