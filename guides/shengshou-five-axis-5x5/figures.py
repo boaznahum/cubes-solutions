@@ -324,6 +324,7 @@ def closeup(f, st, cx, cy, size, key, box=None, faces=("R", "L"), **kw):
     f.p.append(f'<clipPath id="cl{key}"><rect x="{cx - w / 2:.1f}" y="{cy - h / 2:.1f}" width="{w:.1f}" '
                f'height="{h:.1f}" rx="10"/></clipPath><g clip-path="url(#cl{key})">')
     f.clip = (cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2)
+    f.frame = f.clip
     puzzle(f, st, ox, oy, s=k, **kw)
     f.clip = None
     f.p.append(f'</g><rect x="{cx - w / 2:.1f}" y="{cy - h / 2:.1f}" width="{w:.1f}" height="{h:.1f}" rx="10" '
@@ -342,6 +343,8 @@ def cycle_arrows(f, before, after, t, only, out=()):
         return sum(x for x, _ in pts) / len(pts), sum(y for _, y in pts) / len(pts)
 
     where = {h: m.cell(p) for p, h in after.items()}
+    if getattr(f, "ring", False):                 # black-and-white single picture: arrows round the outside
+        return ring_arrows(f, before, after, at, where, only, out)
     moves, outs = {}, {}
     for p, h in before.items():
         if m.cell(h) in only and where[h] != m.cell(p):
@@ -364,6 +367,98 @@ def cycle_arrows(f, before, after, t, only, out=()):
         for sx in (1, -1):
             f.p.append(f'<line x1="{x0 - r:.1f}" y1="{y0 - sx * r:.1f}" x2="{x0 + r:.1f}" y2="{y0 + sx * r:.1f}" '
                        f'stroke="#222" stroke-width="4" stroke-linecap="round"/>')
+
+
+def ring_arrows(f, before, after, at, where, only, out):
+    """Black-and-white single picture (Boaz, 2026-12-19, his sketch): an arrow from one face to the other
+    goes round the outside of the picture, not across the stickers: out from the piece to a ring just
+    outside the picture, along it, and in to where the piece goes. A swap is two arrows, the one from the
+    right face over the top and the other under the bottom, so together they make a loop. An arrow that
+    stays on one face is short and straight. A move you can't see (two pieces that look the same trade
+    places) gets no arrow. The wrong piece going out (`out`) gets a cross and a dotted arrow."""
+    x0, y0, x1, y1 = f.frame
+    cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+    rx, ry = (x1 - x0) / 2 + 14, (y1 - y0) / 2 + 14
+    vis = lambda c: [p for p in m.PLACES if m.cell(p) == c and p[0] in VISIBLE]
+    same = lambda c: all(before[p][0] == after[p][0] for p in vis(c))
+    faces = lambda c: {p[0] for p in vis(c)} - {"U"}
+    arrows, seen = [], set()
+    for p, h in before.items():
+        c0, c1 = m.cell(p), where[h]
+        if c0 == c1 or (c0, c1) in seen:
+            continue
+        kind = "in" if m.cell(h) in only else "out" if m.cell(h) in out else None
+        if kind is None or (same(c0) and same(c1)):
+            continue
+        seen.add((c0, c1))
+        arrows.append((c0, c1, kind))
+    swapped = {(c0, c1) for c0, c1, _ in arrows if any(a == c1 and b == c0 for a, b, _ in arrows)}
+
+    def ring(a):                                  # a rounded box just outside the picture
+        c, s_ = math.cos(a), math.sin(a)
+        return (cx + rx * math.copysign(abs(c) ** 0.5, c), cy + ry * math.copysign(abs(s_) ** 0.5, s_))
+    ang = lambda q: math.atan2((q[1] - cy) / ry, (q[0] - cx) / rx)
+    for c0, c1, kind in arrows:
+        p0, p1 = at(c0), at(c1)
+        gap = 0.55 * f.gap + 4
+        if faces(c0) & faces(c1) or not faces(c0) or not faces(c1):     # on one face: short and straight
+            q0, q1 = _toward(p0, p1, gap), _toward(p1, p0, gap + 6)
+            _path_arrow(f, [q0, q1], dotted=(kind == "out"))
+        else:
+            a0, a1 = ang(p0), ang(p1)
+            d = (a1 - a0 + math.pi) % (2 * math.pi) - math.pi          # the shorter way round
+            if (c0, c1) in swapped:                                     # from the right: over the top
+                up = p0[0] > p1[0]
+                mid = a0 + d / 2
+                if (math.sin(mid) < 0) != up:
+                    d -= math.copysign(2 * math.pi, d)
+            e = math.copysign(min(0.3, abs(d) / 4), d)                # legs slant the way they go, so the arrow
+            a0, d = a0 + e, d - 2 * e                                   # out of a piece and the one into it part
+            n = max(2, int(abs(d) / 0.2))
+            pts = [p0] + [ring(a0 + d * i / n) for i in range(n + 1)] + [p1]
+            pts[0] = _toward(pts[0], pts[1], gap)
+            pts[-1] = _toward(pts[-1], pts[-2], gap + 6)
+            _path_arrow(f, pts, dotted=(kind == "out"))
+        if kind == "out":
+            _cross(f, *p0)
+
+
+def _overlap(u0, u1, a0, d):
+    """How much of the sweep (a0, d) lies on the sweep (u0, u1), as a share of the shorter one."""
+    def cover(a, s, k=60):
+        return {round(((a + s * i / k) % (2 * math.pi)) / 0.05) for i in range(k + 1)}
+    x, y = cover(u0, u1), cover(a0, d)
+    return len(x & y) / min(len(x), len(y))
+
+
+def _toward(a, b, g):
+    dx, dy = b[0] - a[0], b[1] - a[1]
+    dd = math.hypot(dx, dy) or 1
+    return a[0] + dx / dd * min(g, dd * 0.5), a[1] + dy / dd * min(g, dd * 0.5)
+
+
+def _cross(f, x0, y0, r=9):
+    for col, w in (("#fff", 8), ("#222", 4)):
+        for sx in (1, -1):
+            f.p.append(f'<line x1="{x0 - r:.1f}" y1="{y0 - sx * r:.1f}" x2="{x0 + r:.1f}" y2="{y0 + sx * r:.1f}" '
+                       f'stroke="{col}" stroke-width="{w}" stroke-linecap="round"/>')
+
+
+def _path_arrow(f, pts, dotted=False):
+    """A smooth arrow through pts (Catmull-Rom curve), black dashed (dotted for a piece going out)."""
+    if not any('id="ah"' in q for q in f.p):
+        orange_arrow(f, -100, -100, -90, -100)    # only to add the arrow-head markers
+        f.p.pop(); f.p.pop()
+    d = f"M{pts[0][0]:.1f},{pts[0][1]:.1f}"
+    for i in range(len(pts) - 1):
+        p0, p1, p2, p3 = pts[max(i - 1, 0)], pts[i], pts[i + 1], pts[min(i + 2, len(pts) - 1)]
+        c1 = (p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6)
+        c2 = (p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6)
+        d += f" C{c1[0]:.1f},{c1[1]:.1f} {c2[0]:.1f},{c2[1]:.1f} {p2[0]:.1f},{p2[1]:.1f}"
+    dash = 'stroke-dasharray="0.1 7" stroke-linecap="round"' if dotted else 'stroke-dasharray="10 6"'
+    f.p.append(f'<path d="{d}" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/>')
+    f.p.append(f'<path d="{d}" fill="none" stroke="#000" stroke-width="{4 if dotted else 4.5}" {dash} '
+               f'marker-end="url(#ah)"/>')
 
 
 def out_arrow(f, x0, y0, x1, y1):
@@ -560,9 +655,10 @@ def pair(name, label, before, after, show, moves="", cycle=(), full=False, box=N
             f.p.append(f'<text x="210" y="{34 + 30 * i}" font-size="27" font-weight="700" class="ink" '
                        f'text-anchor="middle" xml:space="preserve" '
                        f'font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">{ln}</text>')
-        top = 34 + 30 * (len(lines) - 1) + 18
-        size = min(400, 465 - top)
+        top = 34 + 30 * (len(lines) - 1) + 40
+        size = min(340, 440 - top)
         t = closeup(f, before, 210, top + size / 2, size, name.split(".")[0] + "b", box=box or edges, grey=grey)
+        f.ring = True
         cycle_arrows(f, before, after, t, set(cycle), set(out))
         f.save(name)
         return
