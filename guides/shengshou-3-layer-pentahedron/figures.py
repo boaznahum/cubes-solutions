@@ -285,7 +285,7 @@ def moved_cells(a, b):
 
 
 def before_after(name, label, before, after, grey=lambda h: False, track=(), caption=("Before", "After"),
-                 block=(), marks=None, moves="", turn=0, flows=(), to_face=None, bend=0.0):
+                 block=(), marks=None, moves="", turn=0, flows=(), to_face=None, bend=0.0, turn_after=None):
     """block: cells (places in space) to outline in orange in both pictures, e.g. a turning layer.
     Pieces that are grey in both pictures get no outline."""
     hot = {c for c in moved_cells(before, after)
@@ -312,7 +312,8 @@ def before_after(name, label, before, after, grey=lambda h: False, track=(), cap
         y = 140 - 26 * (len(lines) - 1 - i)
         f.p.append(f'<text x="340" y="{y}" font-size="23" font-weight="700" class="ink" text-anchor="middle" '
                    f'xml:space="preserve" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">{ln}</text>')
-    puzzle(f, after, 540, 160, hot=hot, track=trk_a, grey=grey, turn=turn)
+    puzzle(f, after, 540, 160, hot=hot if turn_after is None else (), track=trk_a, grey=grey,
+           turn=turn if turn_after is None else turn_after)
     f.text(140, 290, caption[0], size=20, bold=True)
     f.text(540, 290, caption[1], size=20, bold=True)
     f.save(name)
@@ -547,9 +548,13 @@ def main():
          "of the green face (arrow).", b2a, I, {where(b2a, "U-R")}, moves=m.FIRST_EDGE, grey=g2a, track=[P["U-R"]],
          to_face="U")
     pre = m.apply(I, "U")
+    lift = at(pre, "U-R")                         # the wrong edge: kept in colour after it drops
     before_after("s2a-lift.svg", "R D R to lift an edge. Before: the white edge on top of the green face, "
-                 "outlined, belongs somewhere else on top. After: it is in the bottom layer.",
-                 pre, m.apply(pre, m.FIRST_EDGE), grey=g2a, track=[at(pre, "U-R")], moves=m.FIRST_EDGE)
+                 "outlined in orange, belongs somewhere else on top. After, drawn turned a third so the back face "
+                 "shows on the right: the edge, still outlined, is at the bottom of the back face. A grey edge "
+                 "(doesn't matter) came up in its place.",
+                 pre, m.apply(pre, m.FIRST_EDGE), grey=lambda h: g2a(h) and m.cell(h) != lift, track=[lift],
+                 moves=m.FIRST_EDGE, turn_after=1, caption=("Before", "After (back face on the right)"))
     views("goal2.svg", "Goal of step 2: the first layer done on top (white), and the side edges. The bottom "
           "layer is grey.", I, grey=g2)
     before_after("s2b.svg", "R D' R D R D R D' R D R. Before: the top front corner is wrong; its corner, outlined "
@@ -561,9 +566,12 @@ def main():
          "to the top front corner (arrow).", b2b, I, {where(b2b, "U-R-L")}, moves=m.FIRST_CORNER, grey=g2,
          track=[P["U-R-L"]], to_face="U", bend=0.1)
     pre = m.apply(I, m.held(m.FIRST_CORNER, "B") + " " + m.held(m.FIRST_CORNER, "L"))
+    liftc = at(pre, "U-R-L")                      # the wrong corner: kept in colour after it drops
     before_after("s2b-lift.svg", "R D' R D R D R D' R D R to lift a corner. Before: the top front corner, "
-                 "outlined, belongs elsewhere on top. After: it is in the bottom layer.",
-                 pre, m.apply(pre, m.FIRST_CORNER), grey=g2, track=[at(pre, "U-R-L")], moves=m.FIRST_CORNER)
+                 "outlined in orange, belongs elsewhere on top; an orange arrow goes to the bottom far end of the "
+                 "red face. After: it is there, still outlined. A grey corner (doesn't matter) came up in its place.",
+                 pre, m.apply(pre, m.FIRST_CORNER), grey=lambda h: g2(h) and m.cell(h) != liftc, track=[liftc],
+                 moves=m.FIRST_CORNER, flows={m.PIECE["U-R-L"]})
 
     # step 3: turned over, yellow on top
     y = m.apply(I, m.inverse(m.LAST_CW))          # top corners need to go clockwise
