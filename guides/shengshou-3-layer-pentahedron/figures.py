@@ -565,9 +565,12 @@ def main():
          "to the top front corner (arrow).", b2b, I, {where(b2b, "U-R-L")}, moves=m.FIRST_CORNER, grey=g2,
          track=[P["U-R-L"]], to_face="U", bend=0.1)
     pre = m.apply(I, m.held(m.FIRST_CORNER, "B") + " " + m.held(m.FIRST_CORNER, "L"))
-    before_after("s2b-lift.svg", "R D' R D R D R D' R D R to lift a corner. Before: the top front corner, "
-                 "outlined, belongs elsewhere on top. After: it is in the bottom layer.",
-                 pre, m.apply(pre, m.FIRST_CORNER), grey=g2, track=[at(pre, "U-R-L")], moves=m.FIRST_CORNER)
+    liftc = at(pre, "U-R-L")                      # the wrong corner: kept in colour after it drops
+    flow("s2b-lift.svg", "R D' R D R D R D' R D R (D) to lift a corner. The top front corner, outlined in orange, "
+         "belongs elsewhere on top; the orange arrow takes it straight down to the bottom front corner. The last D "
+         "only brings it back into view.", pre, m.apply(pre, m.LIFT_CORNER),
+         {next(m.cell(p) for p in m.PLACES if m.cell(pre[p]) == liftc)},
+         moves="R D' R D R D R D' R D R (D)", grey=lambda h: g2(h) and m.cell(h) != liftc, track=[liftc])
 
     # step 3: turned over, yellow on top
     y = m.apply(I, m.inverse(m.LAST_CW))          # top corners need to go clockwise
