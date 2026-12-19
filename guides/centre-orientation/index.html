@@ -27,7 +27,12 @@
     <li><a href="#sides">Step 2: the side centres</a></li>
     <li><a href="#rest">Step 3: solve the rest</a></li>
     <li><a href="#last">Step 4: the last centre</a></li>
-    <li><a href="#cases">Other cases</a></li>
+    <li><a href="#cases">Other cases</a>
+      <ol>
+        <li><a href="#cases-case-1-other-sequences">Case 1: other sequences</a></li>
+        <li><a href="#cases-case-2-two-centres">Case 2: two centres 90°, opposite ways</a></li>
+        <li><a href="#cases-case-3-two-centres">Case 3: two centres 90°, the same way</a></li>
+      </ol></li>
     <li><a href="#sources">Sources</a></li>
   </ol>
   </nav>
@@ -114,7 +119,7 @@
   </table>
   <p>There is no case with one centre 90° off on its own. That's the rule at the top of the page.</p>
 
-  <h3>Case 1: other sequences</h3>
+  <h3 id="cases-case-1-other-sequences">Case 1: other sequences</h3>
   <p><strong>Goal:</strong> the one centre that is 180° off is turned round; nothing else changes.</p>
   <p>Any of these turns the top centre 180° and nothing else. Use the one you remember best.</p>
   <ul>
@@ -122,8 +127,9 @@
     <li><code>(R U R' U) ×5</code>: those 4 moves, 5 times. Careful: the last move is <code>U</code>, not <code>U'</code>.</li>
     <li>The T-perm twice: <code>R U R' U' R' F R2 U' R' U' R U R' F'</code>, then the same again.</li>
   </ul>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
 
-  <h3>Case 2: two centres 90°, opposite ways</h3>
+  <h3 id="cases-case-2-two-centres">Case 2: two centres 90°, opposite ways</h3>
   <p><strong>Goal:</strong> both centres point the right way; nothing else changes.</p>
   <p>Turn the cube so the two centres are F and L. Then:</p>
   <pre>(M' U M E) (M' U' M E')</pre>
@@ -144,8 +150,9 @@
     <li><code>E'</code> puts the middle layer home.</li>
   </ol>
   <p>The same idea, written another way: <code>V' H' V U V' H V U'</code> turns L 90° clockwise and U 90° anticlockwise. Here <code>V</code> is the slice between L and R, turned like R (as you look through the right face). <code>H</code> is the slice between U and D, turned like U (as you look through the top). So <code>V</code> = <code>M'</code> and <code>H</code> = <code>E'</code>.</p>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
 
-  <h3>Case 3: two centres 90°, the same way</h3>
+  <h3 id="cases-case-3-two-centres">Case 3: two centres 90°, the same way</h3>
   <p><strong>Goal:</strong> both centres point the right way; nothing else changes.</p>
   <p>Do Case 2 first. It fixes one of the two centres, and turns the other one 90° more, so it ends 180° off. Then fix that one with Case 1, holding it on top.</p>
   <p>Example: F and L both 90° anticlockwise. Case 2 fixes F and leaves L 180° off. Hold L on top and do <code>(U R L U2 R' L') ×2</code>.</p>

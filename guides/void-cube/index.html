@@ -23,7 +23,11 @@
     <li><a href="#cheat-sheet">Cheat sheet: the whole solve on one page, to print</a></li>
     <li><a href="#solve">The steps</a></li>
     <li><a href="#parity">The parity problem</a></li>
-    <li><a href="#fix">The fix</a></li>
+    <li><a href="#fix">The fix</a>
+      <ol>
+        <li><a href="#fix-the-e-move">The E move</a></li>
+        <li><a href="#fix-middle">The middle layer, insert by insert</a></li>
+      </ol></li>
     <li><a href="#one-sequence">Another way: one sequence</a></li>
     <li><a href="#sources">Sources</a></li>
   </ol>
@@ -62,7 +66,7 @@
   </ol>
   <p class="note"><strong>Careful:</strong> while you repeat the steps, don't turn the middle layer again. Another <code>E</code> brings the parity back.</p>
 
-  <h3>The E move</h3>
+  <h3 id="fix-the-e-move">The E move</h3>
   <p>Hold the cube with your solved white face down. <code>E</code> turns only the middle layer, between the top and the bottom. It turns the same way as <code>D</code>: <strong>the front of the middle layer goes to the right</strong>.</p>
   <div class="grid2">
   <figure>
@@ -88,6 +92,7 @@
     <picture><source media="(min-width: 700px), print" srcset="img/example-wide.svg"><img src="img/example.svg" alt="Three cubes. 1: the parity case, two front top corners swapped, outlined in orange. 2: after E, the four middle edges moved, outlined; top and bottom unchanged. 3: after repeating Step 3, the bottom two layers are solved and the top layer is mixed up, a normal case for Steps 4 to 6"></picture>
     <figcaption>The fix on the case above. After <code>E</code> and Step 3, the top is mixed up, but Steps 4 to 6 now finish it. Outlined pieces moved since the previous picture.</figcaption>
   </figure>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h3 id="fix-middle">The middle layer, insert by insert</h3>
   <p><strong>Goal: the middle layer done again.</strong> After <code>E</code> every middle edge sits one slot along, and every top edge has yellow. So start the way the guide does when no edge on top is free of yellow: lift one out. After that, each edge you put in pushes out the edge in its slot, and that is the next one to put in.</p>
