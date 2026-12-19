@@ -1,8 +1,8 @@
-# ShengShou 3-Layer Pentahedron
+# ShengShou Five Axis 3x3 (3-Layer Pentahedron)
 
 Page: https://boaznahum.github.io/cubes-solutions/guides/shengshou-3-layer-pentahedron/
 
-A 3-layer triangular prism. Top and bottom turn 120°, the three side faces turn 180°. Sold as the ShengShou 3-Layer Pentahedron (e.g. TheCubicle). It is also what the ShengShou Five Axis 5x5 becomes after its step 4 (centres built, edges paired): Boaz asked for this part as its own guide and model (2026-12-18), so the 5x5 guide sends readers here for its steps 5 to 8.
+A 3-layer triangular prism. Top and bottom turn 120°, the three side faces turn 180°. Sold as the ShengShou 3-Layer Pentahedron (e.g. TheCubicle). Called Five Axis 3x3 here to match the Five Axis 5x5 (Boaz, 2026-12-19); the folder name and web address stay as they are. It is also what the ShengShou Five Axis 5x5 becomes after its step 4 (centres built, edges paired): Boaz asked for this part as its own guide and model (2026-12-18), so the 5x5 guide sends readers here for its steps 5 to 8.
 
 ## Status (2026-12-18)
 

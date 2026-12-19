@@ -1,4 +1,4 @@
-"""Computer model of the ShengShou 3-Layer Pentahedron (a 3-layer triangular prism), used
+"""Computer model of the ShengShou Five Axis 3x3 (3-Layer Pentahedron), a 3-layer triangular prism, used
 to check every sequence on the page. It is also what the ShengShou Five Axis 5x5 becomes
 after its step 4 (centres built, edges paired).
 

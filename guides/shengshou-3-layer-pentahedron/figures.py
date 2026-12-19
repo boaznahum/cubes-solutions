@@ -1,4 +1,4 @@
-"""Draw the pictures for the ShengShou 3-Layer Pentahedron page into img/*.svg, from model.py states.
+"""Draw the pictures for the ShengShou Five Axis 3x3 page into img/*.svg, from model.py states.
 
 Run:  python3 figures.py
 The puzzle is drawn as you hold it: the front vertical edge toward you, seen a little from
@@ -296,11 +296,11 @@ def views(name, label, st, grey=lambda h: False):
 
 
 def icon():
-    f = Fig(64, 64, "ShengShou 3-Layer Pentahedron")
+    f = Fig(64, 64, "ShengShou Five Axis 3x3")
     puzzle(f, m.IDENT, 32, 33, s=40)
     with open(os.path.join(OUT, "icon.svg"), "w") as fh:
         fh.write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" '
-                 'aria-label="ShengShou 3-Layer Pentahedron">' + "\n".join(f.p) + "</svg>\n")
+                 'aria-label="ShengShou Five Axis 3x3">' + "\n".join(f.p) + "</svg>\n")
     print("wrote img/icon.svg")
 
 
