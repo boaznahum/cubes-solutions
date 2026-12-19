@@ -84,7 +84,7 @@ cd guides/mefferts-pocket-cube && python3 model.py && python3 figures.py   # mod
 
 ## Work in progress
 
-- **Cheat sheets:** done for every guide (rule in `CLAUDE.md`, Boaz 2026-12-18: every guide has a one-page printable `cheat-sheet.html`, linked from its crumb line, a section after the contents box and the first contents line). When a guide gets a new step or sequence, add it to the sheet too. The Polaris Cube sheet covers only the steps written so far. The Five Axis 5x5 sheet covers steps 1 to 4 on one page (pictures tiled four across, Boaz 2026-12-19).
+- **Cheat sheets:** done for every guide (rule in `CLAUDE.md`, Boaz 2026-12-18: every guide has a one-page printable `cheat-sheet.html`, linked from its crumb line, a section after the contents box and the first contents line). When a guide gets a new step or sequence, add it to the sheet too. The Polaris Cube sheet covers only the steps written so far. The Five Axis 5x5 sheet covers steps 1 to 4. Check that every sheet prints on one page with `NODE_PATH=$(npm root -g) node tools/cheat-sheet-fit.js` (A4 and Letter, 15 mm margins). On 2026-12-19 eight sheets lost their sources box to pass it (Boaz: only where a sheet doesn't fit).
 - **Polaris Cube:** the stars and leaves steps are on the page and Boaz is reviewing them; the corners step is not written. The full state is in [`guides/polaris-cube/README.md`](guides/polaris-cube/README.md), section "Where we are". Read it before continuing.
 
 ## Sources

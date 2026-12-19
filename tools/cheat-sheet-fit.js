@@ -1,0 +1,34 @@
+// Does every guide's cheat sheet print on ONE page, on A4 and on Letter, with 15 mm margins forced
+// on every side? (Phones and Safari print with wide margins; a sheet that only just fits our own
+// margins spills onto a second page there: Boaz, 2026-12-19.)
+// Run from the repository root:  NODE_PATH=$(npm root -g) node tools/cheat-sheet-fit.js [guide ...]
+// Needs Playwright with Chromium, and pdfinfo (poppler-utils).
+const {chromium} = require('playwright');
+const fs = require('fs'), os = require('os'), path = require('path');
+const {execSync} = require('child_process');
+(async () => {
+  const G = path.join(__dirname, '..', 'guides');
+  const only = process.argv.slice(2);
+  const b = await chromium.launch();
+  let bad = 0;
+  for (const d of fs.readdirSync(G).sort()) {
+    const f = path.join(G, d, 'cheat-sheet.html');
+    if (!fs.existsSync(f) || (only.length && !only.includes(d))) continue;
+    const res = [];
+    for (const fmt of ['A4', 'Letter']) {
+      const p = await b.newPage();
+      await p.goto('file://' + f);
+      await p.addStyleTag({content: '@page { margin: 15mm !important; }'});
+      const out = path.join(os.tmpdir(), `cheat-${d}-${fmt}.pdf`);
+      await p.pdf({path: out, format: fmt, printBackground: true});
+      const n = +execSync(`pdfinfo "${out}"`).toString().match(/Pages:\s+(\d+)/)[1];
+      if (n !== 1) bad++;
+      res.push(`${fmt}: ${n} page${n > 1 ? 's' : ''}`);
+      await p.close();
+    }
+    console.log(d.padEnd(32), res.join('   '));
+  }
+  await b.close();
+  console.log(bad ? `${bad} print(s) longer than one page: cut text first (sources box, then explanations)` : 'all fit on one page');
+  process.exit(bad ? 1 : 0);
+})();
