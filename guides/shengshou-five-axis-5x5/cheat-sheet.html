@@ -21,7 +21,7 @@
   .tile.txt p { margin: 2px 0; font-size: .8rem; line-height: 1.3; }
   .lead2 { font-size: .88rem; margin: 4px 0; }
   @media print {
-    @page { size: A4; margin: 7mm 8mm 9mm; }
+    @page { margin: 10mm 10mm 12mm; }
     body.cheat { font-size: 8pt; }
     body.cheat h1 { font-size: 13pt; margin: 0 0 2px; }
     body.cheat .credit { font-size: 6.5pt; padding: 2px 6px; margin: 0 0 3px; }
@@ -29,7 +29,7 @@
     .band { margin: 3px 0 2px; break-inside: avoid; }
     .band h2 { font-size: 9.5pt; }
     .band > p { font-size: 8pt; }
-    .tiles { grid-template-columns: repeat(4, 1fr); gap: 3px; margin-top: 2px; }
+    .tiles { grid-template-columns: repeat(5, 1fr); gap: 3px; margin-top: 2px; }
     .tile { padding: 1px 3px; break-inside: avoid; }
     .tile figcaption { font-size: 7.6pt; }
     .tile > code { font-size: 6.9pt; letter-spacing: -0.1px; }
@@ -40,22 +40,21 @@
 <body class="cheat">
 <main>
   <div class="crumb"><a href="./">← Five Axis 5x5 guide</a><button type="button" class="print-btn" onclick="window.print()">Print</button></div>
-  <h1>ShengShou Five Axis 5x5 cheat sheet: steps 1 to 4</h1>
-  <p class="credit"><strong>Sources.</strong> ShengShou (Sengso) Five Axis 5x5 tutorial leaflet; the step 4 recipe and some set-ups are ours. Name: <a href="https://www.twistypuzzles.com/app/museum/museum_showitem.php?pkey=11848">Twisty Puzzles museum</a>, <a href="https://speedcubeshop.com/products/shengshou-five-axis-5x5">Speedcubeshop</a>. Explanations: <a href="./">the guide</a>. Steps 5 to 8: <a href="../shengshou-3-layer-pentahedron/cheat-sheet.html">the 3-Layer Pentahedron cheat sheet</a>. All checked on a model (<a href="model.py">model.py</a>).</p>
-  <p class="lead2"><strong>Hold:</strong> a vertical edge toward you; yellow top, green left, red right, blue back. <code>U</code>/<code>D</code>: a third, clockwise looking at that face. <code>R L B</code>: half turns. <code>T</code> = outer + inner layer, <code>M</code> = inner layer only. Edges may be built anywhere, any way round.</p>
+  <h1>Five Axis 5x5: steps 1 to 4</h1>
+  <p class="lead2"><strong>Hold:</strong> vertical edge toward you; yellow top, green left, red right, blue back. <code>U</code> <code>D</code> a third; <code>R L B</code> half turns. <code>T</code> outer + inner layer, <code>M</code> inner only.</p>
     <section class="band">
       <h2>1. Side centres</h2>
-      <p>Build one cross, turn it to the back. <code>R</code>/<code>L</code> spin a face's centre block. Corners: fix the <strong>right</strong> face; the left is the store (front-edge columns).</p>
+      <p>Crosses, then corners: fix the <strong>right</strong> face, the left is the store.</p>
       <div class="tiles">
       <figure class="tile"><figcaption>Cross: rows</figcaption><img src="img/s1-row.svg?v=1219d" alt="Before: green below the red face's middle, red above the green face's middle. After MU' R MU they have swapped."><code>MU' R MU</code></figure>
       <figure class="tile"><figcaption>Cross: columns</figcaption><img src="img/s1-col.svg?v=1219d" alt="Before: green left of the red face's middle, red left of the green face's middle. After TB R TB they have swapped."><code>TB R TB</code></figure>
-      <figure class="tile"><figcaption>Corner: good one top-left</figcaption><img src="img/s1-case1.svg?v=1219d" alt="Before: red at the top of the green face's front-edge column, green at the bottom of the red face's. After: the red face has one more good corner."><code>L MU ML MU' L MU ML MU'</code></figure>
-      <figure class="tile"><figcaption>Corner: good one bottom-left</figcaption><img src="img/s1-case2.svg?v=1219d" alt="Before: red at the bottom of the green face's front-edge column, green at the top of the red face's. After: the red face has one more good corner."><code>L MD' ML MD L MD' ML MD</code></figure>
+      <figure class="tile"><figcaption>Corner: good one top</figcaption><img src="img/s1-case1.svg?v=1219d" alt="Before: red at the top of the green face's front-edge column, green at the bottom of the red face's. After: the red face has one more good corner."><code>L MU ML MU' L MU ML MU'</code></figure>
+      <figure class="tile"><figcaption>Corner: good one bottom</figcaption><img src="img/s1-case2.svg?v=1219d" alt="Before: red at the bottom of the green face's front-edge column, green at the top of the red face's. After: the red face has one more good corner."><code>L MD' ML MD L MD' ML MD</code></figure>
       </div>
     </section>
     <section class="band">
       <h2>2. Side edges</h2>
-      <p>At the front: bottom wing to its top first, then the top wing. Two paired: the third is too.</p>
+      <p>Front edge: bottom wing in first, then the top wing.</p>
       <div class="tiles">
       <figure class="tile"><figcaption>Back-right upper</figcaption><img src="img/s2-case1.svg?v=1219d" alt="Before, with arrows: the back-right upper wing goes to the top of the front edge. After: every edge paired."><code>MU R MD' R MD R MU' R MD' R MD R</code></figure>
       <figure class="tile"><figcaption>Back-left upper</figcaption><img src="img/s2-case2.svg?v=1219d" alt="Before, with arrows: the back-left upper wing goes to the top of the front edge. After: every edge paired."><code>MU' R MD' R MD R MU R MD' R MD R</code></figure>
@@ -65,36 +64,30 @@
     </section>
     <section class="band">
       <h2>3. Top and bottom centres</h2>
-      <p>Yellow top, white bottom. <code>U</code> and <code>D</code> to line up as shown, then:</p>
+      <p>Yellow top, white bottom. Line up with <code>U</code> <code>D</code> as shown.</p>
       <div class="tiles">
       <figure class="tile"><figcaption>Corner pieces</figcaption><img src="img/s3-case1.svg?v=1219d" alt="Looking down on the top, and turned over. Before: a white corner piece on top, a yellow one at the bottom. After: top all yellow, bottom all white."><code>TR U TR U' TR U' TR U TR U' TR</code></figure>
       <figure class="tile"><figcaption>Side pieces</figcaption><img src="img/s3-case2.svg?v=1219d" alt="Looking down on the top, and turned over. Before: a white side piece on top by red, a yellow one at the bottom by red. After: top all yellow, bottom all white."><code>MR L MR TL MR ML</code></figure>
       <figure class="tile"><figcaption>Two pairs (shortcut)</figcaption><img src="img/s3-case3.svg?v=1219d" alt="Case 3, looking down on the top. As you hold it: white corner pieces point at the front edge and the blue/green corner. Turned over: yellow ones point at the same two. Orange double arrows join each pair. After: top all yellow, bottom all white."><code>ML MR ML MR</code></figure>
-      <figure class="tile txt"><figcaption>Line up first</figcaption><p><strong>Corner pieces:</strong> <code>U</code> until a white one on top points at the red/blue corner; <code>D</code> until a yellow one below points at the front edge. <strong>Side pieces:</strong> <code>U</code> and <code>D</code> until a white one on top and a yellow one below are both by red. <strong>Two pairs:</strong> white on top and yellow below, both at the front edge and the blue/green corner.</p></figure>
       </div>
     </section>
     <section class="band">
       <h2>4a. Top edges</h2>
-      <p><code>U</code> the wrong end to the front corner, <code>D</code> its piece to where shown. A piece on top: the same sequence drops it.</p>
+      <p>Wrong end to the front corner (<code>U</code>), its piece as shown (<code>D</code>).</p>
       <div class="tiles">
       <figure class="tile"><figcaption>End on the right edge</figcaption><img src="img/s4-right.svg?v=1219d" alt="Before: the top-right edge's front end is empty; its piece waits at the bottom-left front. After: the top-right edge is complete."><code>D' (TR U R U' TR) D (TR U R U' TR)</code></figure>
       <figure class="tile"><figcaption>End on the left edge</figcaption><img src="img/s4-left.svg?v=1219d" alt="Before: the top-left edge's front end is empty; its piece waits at the bottom-right front. After: the top-left edge is complete."><code>D (TL U' L U TL) D' (TL U' L U TL)</code></figure>
-      <figure class="tile txt"><figcaption>Where its piece goes</figcaption><p>End on the right edge: <code>D</code> its piece to the front of the bottom-<strong>left</strong> edge. End on the left edge: to the front of the bottom-<strong>right</strong> edge.</p></figure>
-      <figure class="tile txt"><figcaption>Shortcut</figcaption><p>All six end pieces the top edges need already on top: use 4b's A, B and parity, with yellow on top.</p></figure>
       </div>
     </section>
     <section class="band">
       <h2>4b. Bottom edges</h2>
-      <p>Turn over: white on top, red left, green right. Two of A's places wrong: parity first. Then A or B until done. Stay white on top for the 3-layer sheet.</p>
+      <p>Turned over: white on top. Two of A's places wrong: parity first. Then the 3-layer sheet.</p>
       <div class="tiles">
       <figure class="tile"><figcaption>A</figcaption><img src="img/s4-bot-a.svg?v=1219d" alt="Before: three end pieces on top wrong. After sequence A: all three top edges match."><code>L (TL D L D' TL) U (TL D L D' TL) U' L</code></figure>
       <figure class="tile"><figcaption>A backwards</figcaption><img src="img/s4-bot-a-rev.svg?v=1219d" alt="Before: A's three end pieces wrong the other way round. After A backwards: all match."><code>L U (TL D L D' TL) U' (TL D L D' TL) L</code></figure>
       <figure class="tile"><figcaption>B</figcaption><img src="img/s4-bot-b.svg?v=1219d" alt="Before: three other end pieces wrong. After sequence B: all match."><code>R (TR D' R D TR) U' (TR D' R D TR) U R</code></figure>
       <figure class="tile"><figcaption>B backwards</figcaption><img src="img/s4-bot-b-rev.svg?v=1219d" alt="Before: B's three end pieces wrong the other way round. After B backwards: all match."><code>R U' (TR D' R D TR) U (TR D' R D TR) R</code></figure>
       <figure class="tile"><figcaption>Parity</figcaption><img src="img/s4-parity.svg?v=1219d" alt="Before: the left and back edges on top hold each other's end pieces. After the parity sequence: both match."><code>(ML B ML TB ML MB) U (ML B ML TB ML MB) U' (ML B ML TB ML MB)</code></figure>
-      <figure class="tile txt"><figcaption>A's places</figcaption><p>Left edge back end, right edge front end, back edge right end. A backwards = A twice.</p></figure>
-      <figure class="tile txt"><figcaption>B's places</figcaption><p>Left edge front end, back edge left end, right edge back end. B backwards = B twice.</p></figure>
-      <figure class="tile txt"><figcaption>Next: steps 5 to 8</figcaption><p>Keep white on top. Now it works like a 3-layer prism: the <a href="../shengshou-3-layer-pentahedron/cheat-sheet.html">3-Layer Pentahedron cheat sheet</a>.</p></figure>
       </div>
     </section>
 </main>
