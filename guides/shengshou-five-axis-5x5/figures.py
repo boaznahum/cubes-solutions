@@ -1,6 +1,7 @@
 """Draw the pictures for the ShengShou Five Axis 5x5 page into img/*.svg, from model.py states.
 
 Run:  python3 figures.py
+It also draws the cheat sheet's pictures again in black and white, into img/bw/ (see BW).
 The puzzle is drawn as you hold it: the front vertical edge toward you, seen a little from
 above, so the top and the right and left faces show. Each SVG carries its own light/dark
 colours. Pieces that moved get a white ring inside the sticker; the piece the reader tracks is outlined in
@@ -25,6 +26,14 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 </style>"""
 HEX = {"U": "#f2d21b", "D": "#f4f4f0", "L": "#2fa35f", "R": "#d8312c", "B": "#2f7fd0"}
 GREY = "#c9c7c0"
+# Black-and-white print version (img/bw/, for cheat-sheet-bw.html; Boaz prints in black and white,
+# 2026-12-19): every piece that matters carries its colour's letter, a piece that doesn't matter is
+# blank white, and the orange marks and arrows are black and dashed.
+BW = False
+LET = {"U": "Y", "D": "W", "L": "G", "R": "R", "B": "B"}
+BW_PICS = {"s1-row.svg", "s1-col.svg", "s1-case1.svg", "s1-case2.svg", "s2-case1.svg", "s2-case2.svg",
+           "s2-low-br.svg", "s3-case1.svg", "s3-case2.svg", "s3-case3.svg", "s4-right.svg", "s4-left.svg",
+           "s4-bot-a.svg", "s4-bot-a-rev.svg", "s4-bot-b.svg", "s4-bot-b-rev.svg", "s4-parity.svg"}
 BODY = "#26262a"
 ELEV = math.radians(36)
 
@@ -121,6 +130,8 @@ def shrink(poly, k=0.86):
 class Fig:
     def __init__(self, w, h, label):
         self.w, self.h, self.label, self.p = w, h, label, []
+        self.clip = None                          # the close-up's frame while drawing in it (for letters)
+        self.gap = 0                              # black-and-white: letter size, so arrows stop short of letters
 
     def text(self, x, y, s, size=15, bold=False, cls="ink", anchor="middle"):
         b = ' font-weight="600"' if bold else ""
@@ -136,9 +147,36 @@ class Fig:
                 f'aria-label="{self.label}">{STYLE}' + "\n".join(self.p) + "</svg>")
 
     def save(self, name):
-        with open(os.path.join(OUT, name), "w") as f:
+        if BW and name not in BW_PICS:
+            return
+        sub = "bw/" if BW else ""
+        with open(os.path.join(OUT, sub + name), "w") as f:
             f.write(self.svg() + "\n")
-        print("wrote img/" + name)
+        print("wrote img/" + sub + name)
+
+
+def letters(f, items):
+    """Black-and-white: write each (x, y, letter, room) on its sticker; room = the sticker's size.
+    One size for the whole picture, smaller only where a sticker is much too small for it."""
+    if not items:
+        return
+    rooms = sorted(r for *_, r in items)
+    big = 0.8 * rooms[len(rooms) // 2]
+    for x, y, t, r in items:
+        fs = min(big, 1.4 * r)
+        if f.clip:                                # leave out letters cut by the close-up's frame
+            x0, y0, x1, y1 = f.clip
+            if not (x0 + 0.4 * fs < x < x1 - 0.4 * fs and y0 + 0.45 * fs < y < y1 - 0.45 * fs):
+                continue
+        f.gap = max(f.gap, fs)
+        f.p.append(f'<text x="{x:.1f}" y="{y + fs * 0.36:.1f}" font-size="{fs:.1f}" font-weight="800" '
+                   f'text-anchor="middle" style="font-family:Arial,Helvetica,sans-serif" fill="#000" stroke="#fff" '
+                   f'stroke-width="{fs * 0.2:.1f}" stroke-linejoin="round" paint-order="stroke">{t}</text>')
+
+
+def _mid_room(pts):
+    xs, ys = [a for a, _ in pts], [b for _, b in pts]
+    return sum(xs) / len(xs), sum(ys) / len(ys), min(max(xs) - min(xs), max(ys) - min(ys))
 
 
 def pstr(vs, ox, oy, s):
@@ -211,7 +249,7 @@ def puzzle(f, st, ox, oy, s=120, hot=(), track=(), grey=lambda home: False, thin
     for face in VISIBLE:
         f.p.append(f'<polygon points="{P(body[face])}" fill="{BODY}" stroke="{BODY}" stroke-width="{2 * lw:.1f}" '
                    f'stroke-linejoin="round"/>')
-    marks = []
+    marks, lets = [], []
     for place, poly in OUTLINE.items():
         face = _turned(place[0], turn)
         if face not in VISIBLE:
@@ -219,7 +257,13 @@ def puzzle(f, st, ox, oy, s=120, hot=(), track=(), grey=lambda home: False, thin
         poly = _rot_pts(poly, turn)
         home = st[place]
         col = GREY if grey(home) else HEX[home[0]]
-        f.p.append(f'<polygon points="{P(poly)}" fill="{shade(col, SHADE[face])}" stroke="{LINE}" '
+        fill = shade(col, SHADE[face])
+        if BW and grey(home):
+            fill = "#ffffff"
+        elif BW:
+            pts = [proj(bulge(q), ox, oy, s) for q in poly]
+            lets.append((*_mid_room(pts)[:2], LET[home[0]], _mid_room(pts)[2]))
+        f.p.append(f'<polygon points="{P(poly)}" fill="{fill}" stroke="{LINE}" '
                    f'stroke-width="{lw:.1f}" stroke-linejoin="round"/>')
         c = m.cell(place)
         if c in track:
@@ -236,9 +280,13 @@ def puzzle(f, st, ox, oy, s=120, hot=(), track=(), grey=lambda home: False, thin
             pts = P(shrink(poly, 0.62))
             f.p.append(f'<polygon points="{pts}" stroke="{BODY}" fill="none" stroke-width="6" stroke-linejoin="round"/>')
             f.p.append(f'<polygon points="{pts}" class="hot" stroke-width="2.5" stroke-linejoin="round"/>')
+        elif BW:
+            f.p.append(f'<polygon points="{P(shrink(poly, 0.9))}" fill="none" stroke="#000" stroke-dasharray="5 3" '
+                       f'stroke-width="{max(3, min(5, s / 25)):.1f}" stroke-linejoin="round"/>')
         else:
             f.p.append(f'<polygon points="{P(shrink(poly, 0.9))}" class="track" stroke-width="{max(2, min(4, s / 30)):.1f}" '
                        f'stroke-linejoin="round"/>')
+    letters(f, lets)
 
 
 def moved_cells(a, b):
@@ -268,7 +316,9 @@ def closeup(f, st, cx, cy, size, key, box=None, faces=("R", "L"), **kw):
     ox, oy = cx - k * (x0 + x1) / 2, cy - k * (y0 + y1) / 2
     f.p.append(f'<clipPath id="cl{key}"><rect x="{cx - w / 2:.1f}" y="{cy - h / 2:.1f}" width="{w:.1f}" '
                f'height="{h:.1f}" rx="10"/></clipPath><g clip-path="url(#cl{key})">')
+    f.clip = (cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2)
     puzzle(f, st, ox, oy, s=k, **kw)
+    f.clip = None
     f.p.append(f'</g><rect x="{cx - w / 2:.1f}" y="{cy - h / 2:.1f}" width="{w:.1f}" height="{h:.1f}" rx="10" '
                f'class="frame" fill="none" stroke-width="2" stroke-dasharray="6 5"/>')
     return ox, oy, k
@@ -294,15 +344,27 @@ def cycle_arrows(f, before, after, t, only):
 
 
 def orange_arrow(f, x0, y0, x1, y1, both=False):
+    head = "#000" if BW else "#f08a24"
     if not any('id="ah"' in q for q in f.p):
         f.p.append('<defs><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.6" '
-                   'markerHeight="4.6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#f08a24"/></marker>'
+                   f'markerHeight="4.6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="{head}"/></marker>'
                    '<marker id="ah2" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.6" '
-                   'markerHeight="4.6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f08a24"/>'
+                   f'markerHeight="4.6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="{head}"/>'
                    '</marker></defs>')
     d = math.hypot(x1 - x0, y1 - y0)
     ux, uy = (x1 - x0) / d, (y1 - y0) / d
-    x0, y0, x1, y1 = x0 + ux * (13 if both else 6), y0 + uy * (13 if both else 6), x1 - ux * 13, y1 - uy * 13
+    g0, g1 = (13 if both else 6), 13
+    if BW:                                        # stop short of the letters at both ends
+        g0 = 0.55 * f.gap + (10 if both else 3)
+        g1 = 0.55 * f.gap + 10
+    x0, y0, x1, y1 = x0 + ux * g0, y0 + uy * g0, x1 - ux * g1, y1 - uy * g1
+    if BW:
+        f.p.append(f'<line x1="{x0:.1f}" y1="{y0:.1f}" x2="{x1:.1f}" y2="{y1:.1f}" stroke="#fff" '
+                   f'stroke-width="9" stroke-linecap="round"/>')
+        f.p.append(f'<line x1="{x0:.1f}" y1="{y0:.1f}" x2="{x1:.1f}" y2="{y1:.1f}" stroke="#000" stroke-dasharray="9 5" '
+                   f'stroke-width="4.5" stroke-linecap="butt" marker-end="url(#ah)"'
+                   + (' marker-start="url(#ah2)"' if both else '') + '/>')
+        return
     f.p.append(f'<line x1="{x0:.1f}" y1="{y0:.1f}" x2="{x1:.1f}" y2="{y1:.1f}" stroke="{BODY}" '
                f'stroke-width="7" stroke-linecap="round"/>')
     f.p.append(f'<line x1="{x0:.1f}" y1="{y0:.1f}" x2="{x1:.1f}" y2="{y1:.1f}" stroke="#f08a24" '
@@ -358,8 +420,18 @@ def flat(f, st, face, cx, cy, size, grey, rim=False, sides=False):
             pts = [sc(x + nx * d1, y + ny * d1) for x, y in edge] + [sc(x + nx * d2, y + ny * d2) for x, y in edge[::-1]]
             f.p.append(f'<polygon points="{S(pts)}" fill="{HEX[st[mid][0]]}" stroke="{LINE}" stroke-width="1.6" '
                        f'stroke-linejoin="round"/>')
+            if BW:                                # the side's letter just outside its strip
+                ex, ey = [(a + b) / 2 for a, b in zip(*ends)]
+                d3 = m.W * 0.25
+                lx, ly = sc(ex + nx * d3, ey + ny * d3)
+                if abs(nx) < 0.2:                 # the strip along the top or bottom of the picture: its
+                    lx -= m.W * 0.36 * k          # letter off to the left, clear of the labels and arrows
+                fs = size * 0.13
+                f.p.append(f'<text x="{lx:.1f}" y="{ly + fs * 0.36:.1f}" font-size="{fs:.1f}" font-weight="800" '
+                           f'text-anchor="middle" style="font-family:Arial,Helvetica,sans-serif" class="ink">'
+                           f'{LET[st[mid][0]]}</text>')
     row = 4 if face == "U" else 0
-    centre = {}
+    centre, lets = {}, []
     for place, poly in OUTLINE.items():
         if place[0] == face:
             pts = [sc(*bz(x, y)) for x, y, _ in dn(poly)]
@@ -374,9 +446,15 @@ def flat(f, st, face, cx, cy, size, grey, rim=False, sides=False):
             continue
         home = st[place]
         col = GREY if grey(home) else HEX[home[0]]
+        if BW and grey(home):
+            col = "#ffffff"
+        elif BW:
+            x, y, r = _mid_room(pts)
+            lets.append((x, y, LET[home[0]], r))
         f.p.append(f'<polygon points="{S(pts)}" fill="{col}" stroke="{LINE}" stroke-width="2.4" stroke-linejoin="round"/>')
     f.p.append(f'<polygon points="{S(tri)}" fill="url(#fshine)"/>')
     f.p.append(f'<polygon points="{S(tri)}" fill="none" stroke="{BODY}" stroke-width="2.5" stroke-linejoin="round"/>')
+    letters(f, lets)
     return centre
 
 
@@ -557,7 +635,7 @@ def icon():
 
 
 def main():
-    os.makedirs(OUT, exist_ok=True)
+    os.makedirs(os.path.join(OUT, "bw"), exist_ok=True)
     I = m.IDENT
     top = lambda h: m.cell(h)[3] == 4
     bottom_corner = lambda h: m.is_corner(m.cell(h)) and m.cell(h)[3] == 0
@@ -768,8 +846,11 @@ def main():
     pre8b = m.apply(I, m.inverse(m.STEP8_ACW))
     before_after("step8-case2.svg", "Step 8, case 2. Before: the three top corners each need to go one "
                  "place anticlockwise, seen from above. After the sequence they are in place.", pre8b, I, moves=m.STEP8_ACW)
-    icon()
+    if not BW:
+        icon()
 
 
 if __name__ == "__main__":
+    main()
+    BW = True                                     # again, black and white, for the cheat sheet
     main()
