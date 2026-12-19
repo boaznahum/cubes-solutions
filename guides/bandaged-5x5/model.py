@@ -1,0 +1,917 @@
+"""Computer model for the bandaged 5x5 (a 5x5 with some pieces joined in pairs
+by one long tile).
+
+Coordinates: x = right, y = up, z = towards you, each -2..2. A piece is at a
+position p; a sticker is (p, n), n = the outward normal of the face it is on.
+150 stickers; a state is a tuple: state[i] = the home sticker now at slot i.
+
+Notation (the page's): U D L R F B turn that face (the outer layer) 90 deg
+clockwise seen from outside; ' = the other way, 2 = 180 deg.
+  u d l r f b = the second layer alone, turned like its face.
+  Uw Dw Lw Rw Fw Bw = outer + second layer together ("wide").
+  M E S = the middle layer, turned like L, D, F.
+  x y z = the whole cube, like R, U, F.
+
+Colours (as the 3x3 beginner guide): U yellow, D white, F blue, B green,
+R red, L orange.
+
+Bars: a bar joins two neighbouring pieces. Two kinds are seen on Boaz's
+puzzle (photo, 2026-12-19): a corner + the wing next to it, and an edge
+middle + the T-centre next to it. A turn is allowed only if no bar has one
+piece in the turning layers and the other outside them.
+
+Run:  python3 model.py        (prints each check; fails loudly if one is wrong)
+"""
+import random
+
+N = 5
+R2 = range(-2, 3)
+AX = {"x": 0, "y": 1, "z": 2}
+NORMAL = {"U": (0, 1, 0), "D": (0, -1, 0), "F": (0, 0, 1), "B": (0, 0, -1), "R": (1, 0, 0), "L": (-1, 0, 0)}
+FACE_OF = {v: k for k, v in NORMAL.items()}
+COLOUR = {"U": "yellow", "D": "white", "F": "blue", "B": "green", "R": "red", "L": "orange"}
+
+
+def rot(p, ax, k):
+    """Rotate point p about axis ax by k quarter turns, counter-clockwise seen
+    from the + end of the axis (right-hand rule)."""
+    p = list(p)
+    i, j = [(1, 2), (2, 0), (0, 1)][ax]
+    for _ in range(k % 4):
+        p[i], p[j] = -p[j], p[i]
+    return tuple(p)
+
+
+POSITIONS = [(x, y, z) for x in R2 for y in R2 for z in R2 if 2 in map(abs, (x, y, z))]
+STICKERS = []
+for p in POSITIONS:
+    for ax in range(3):
+        if abs(p[ax]) == 2:
+            n = [0, 0, 0]
+            n[ax] = 1 if p[ax] > 0 else -1
+            STICKERS.append((p, tuple(n)))
+SIDX = {s: i for i, s in enumerate(STICKERS)}
+NS = len(STICKERS)
+assert NS == 150
+
+
+def kind(p):
+    a = sorted(abs(c) for c in p)
+    return {(2, 2, 2): "corner", (0, 2, 2): "midge", (1, 2, 2): "wing", (1, 1, 2): "x",
+            (0, 1, 2): "t", (0, 0, 2): "centre"}[tuple(a)]
+
+
+def piece_stickers(p):
+    return [i for i, (q, n) in enumerate(STICKERS) if q == p]
+
+
+PIECE_ST = {p: piece_stickers(p) for p in POSITIONS}
+
+# ---------------------------------------------------------------- moves
+# A move: (axis, set of layers along that axis, quarter turns counter-
+# clockwise seen from + end).
+FACE_MOVE = {"R": (0, 1, -1), "L": (0, -1, 1), "U": (1, 1, -1), "D": (1, -1, 1),
+             "F": (2, 1, -1), "B": (2, -1, 1)}  # axis, side, k for clockwise
+
+
+def move_spec(name):
+    base = name.rstrip("'2")
+    suf = name[len(base):]
+    times = {"": 1, "'": 3, "2": 2}[suf]
+    if base in ("x", "y", "z"):
+        ax = AX[base]
+        k = -1
+        layers = set(R2)
+    elif base in ("M", "E", "S"):
+        ax, k = {"M": (0, 1), "E": (1, 1), "S": (2, -1)}[base]
+        layers = {0}
+    elif base.endswith("w"):
+        ax, side, k = FACE_MOVE[base[0]]
+        layers = {2 * side, side}
+    elif base.upper() in FACE_MOVE and base.islower():
+        ax, side, k = FACE_MOVE[base.upper()]
+        layers = {side}
+    elif base in FACE_MOVE:
+        ax, side, k = FACE_MOVE[base]
+        layers = {2 * side}
+    else:
+        raise ValueError(name)
+    return ax, frozenset(layers), (k * times) % 4
+
+
+_PERM = {}
+
+
+def perm(name):
+    """perm[i] = slot that the sticker in slot i goes to."""
+    if name not in _PERM:
+        ax, layers, k = move_spec(name)
+        out = []
+        for (p, n) in STICKERS:
+            if p[ax] in layers:
+                out.append(SIDX[(rot(p, ax, k), rot(n, ax, k))])
+            else:
+                out.append(SIDX[(p, n)])
+        _PERM[name] = out
+    return _PERM[name]
+
+
+SOLVED = tuple(range(NS))
+
+
+def apply(state, name):
+    pm = perm(name)
+    new = [0] * NS
+    for i, s in enumerate(state):
+        new[pm[i]] = s
+    return tuple(new)
+
+
+def run(seq, state=SOLVED, bars=None, check=False):
+    """Apply a sequence. With check=True, raise if a turn is blocked by a bar."""
+    for mv in seq.split():
+        if check and bars is not None and not allowed(state, mv, bars):
+            raise Blocked(mv)
+        state = apply(state, mv)
+    return state
+
+
+class Blocked(Exception):
+    pass
+
+
+def invert(seq):
+    out = []
+    for mv in reversed(seq.split()):
+        if mv.endswith("2"):
+            out.append(mv)
+        elif mv.endswith("'"):
+            out.append(mv[:-1])
+        else:
+            out.append(mv + "'")
+    return " ".join(out)
+
+
+# ---------------------------------------------------------------- pieces
+def where(state):
+    """home piece position -> current position."""
+    loc = {}
+    for slot, s in enumerate(state):
+        hp = STICKERS[s][0]
+        loc[hp] = STICKERS[slot][0]
+    return loc
+
+
+def colour_at(state, slot):
+    return FACE_OF[STICKERS[state[slot]][1]]
+
+
+def facelet(state, face, row, col):
+    """Colour (home face letter) of the sticker at row, col (1..5) of a face, seen from outside
+    with the usual holding: U seen with F at the bottom, D with F at the top, sides with U on top."""
+    return colour_at(state, SIDX[grid_sticker(face, row, col)])
+
+
+def grid_sticker(face, row, col):
+    a, b = col - 3, 3 - row  # right, up in the face's own view
+    n = NORMAL[face]
+    if face == "F":
+        p = (a, b, 2)
+    elif face == "B":
+        p = (-a, b, -2)
+    elif face == "R":
+        p = (2, b, -a)
+    elif face == "L":
+        p = (-2, b, a)
+    elif face == "U":
+        p = (a, 2, -b)
+    else:  # D
+        p = (a, -2, b)
+    return (p, n)
+
+
+# ---------------------------------------------------------------- bars
+def allowed(state, mv, bars):
+    ax, layers, k = move_spec(mv)
+    loc = where(state)
+    for a, b in bars:
+        pa, pb = loc[a], loc[b]
+        if (pa[ax] in layers) != (pb[ax] in layers):
+            return False
+    return True
+
+
+def blocked_cuts(state, bars):
+    """Outer cuts crossed by a bar, as face letters: 'U' = the cut between the
+    top layer and the second layer."""
+    loc = where(state)
+    out = set()
+    for a, b in bars:
+        pa, pb = loc[a], loc[b]
+        for ax in range(3):
+            if pa[ax] != pb[ax]:
+                lo, hi = sorted((pa[ax], pb[ax]))
+                face = {(0, 1): "R", (0, -1): "L", (1, 1): "U", (1, -1): "D", (2, 1): "F", (2, -1): "B"}
+                if (lo, hi) == (1, 2):
+                    out.add(face[(ax, 1)])
+                elif (lo, hi) == (-2, -1):
+                    out.add(face[(ax, -1)])
+                else:
+                    out.add("inner")
+    return out
+
+
+def neighbours(p):
+    for ax in range(3):
+        for d in (-1, 1):
+            q = list(p)
+            q[ax] += d
+            q = tuple(q)
+            if q in PIECE_ST:
+                yield q
+
+
+def all_bar_slots():
+    """Every possible bar of the two kinds seen, as (piece, piece, face it shows on)."""
+    out = []
+    for p in POSITIONS:
+        if kind(p) not in ("corner", "midge"):
+            continue
+        for q in neighbours(p):
+            if (kind(p), kind(q)) in (("corner", "wing"), ("midge", "t")):
+                # the tile is on a face both pieces share
+                for ax in range(3):
+                    if abs(p[ax]) == 2 and p[ax] == q[ax]:
+                        out.append((p, q, ax))
+    return out
+
+
+def random_layout(rng, n_corner=3, n_midge=3):
+    """A random layout: bars that share no piece, one per face (the face the
+    tile is on), n_corner of the corner + wing kind."""
+    slots = all_bar_slots()
+    while True:
+        faces = list(NORMAL)
+        rng.shuffle(faces)
+        kinds = ["corner"] * n_corner + ["midge"] * n_midge
+        used = set()
+        bars = []
+        ok = True
+        for face, kd in zip(faces, kinds):
+            n = NORMAL[face]
+            ax = [i for i in range(3) if n[i]][0]
+            cand = [(p, q) for p, q, a in slots if a == ax and p[ax] == 2 * n[ax] and kind(p) == kd
+                    and p not in used and q not in used]
+            if not cand:
+                ok = False
+                break
+            p, q = rng.choice(cand)
+            used |= {p, q}
+            bars.append((p, q))
+        if ok:
+            return bars
+
+
+# The layout of the bars when solved. ASSUMED (README.md): Boaz's photo shows
+# two bars, both joining a top piece to the piece under it (a corner + the
+# wing under it on the right-back upright edge; the right edge middle + the
+# T-centre under it). "Two rows on each face are banded": we take it that
+# every top corner and every top edge middle is joined to the piece under it,
+# so the top two layers turn only together when the puzzle is solved.
+BARS = sorted({(p, q) for p, q, a in all_bar_slots() if p[1] == 2 and q[1] == 1})
+
+
+# ---------------------------------------------------------------- big 3x3
+def big_reduced(state):
+    """True if every face looks like a big 3x3: 2x2 squares at the corners,
+    1x2 strips from each edge middle to the centre."""
+    for f in NORMAL:
+        g = [[facelet(state, f, r, c) for c in range(1, 6)] for r in range(1, 6)]
+        for r0, c0 in ((0, 0), (0, 3), (3, 0), (3, 3)):
+            if len({g[r0][c0], g[r0][c0 + 1], g[r0 + 1][c0], g[r0 + 1][c0 + 1]}) != 1:
+                return False
+        if g[0][2] != g[1][2] or g[4][2] != g[3][2] or g[2][0] != g[2][1] or g[2][4] != g[2][3]:
+            return False
+    return True
+
+
+def solved(state):
+    for f in NORMAL:
+        cols = {facelet(state, f, r, c) for r in range(1, 6) for c in range(1, 6)}
+        if len(cols) != 1:
+            return False
+    return True
+
+
+def moved_pieces(state):
+    loc = where(state)
+    return {p for p in POSITIONS if loc[p] != p or any(state[i] != i for i in PIECE_ST[p])}
+
+
+
+# ---------------------------------------------------------------- the method
+# Every sequence on the page. Each is a commutator that moves exactly three
+# pieces (checked in CHECKS) and that no long tile blocks when the frame is
+# solved (checked for every bar of the assumed layout).
+TOOLS = {
+    # Step 2a: top edges. Target: top front edge, right half.
+    "A": "F2 r B2 r' F2 r B2 r'",    # from the bottom front edge, left half
+    "B": "D2 F d' F' D2 F d F'",     # from the bottom front edge, right half
+    "C": "F' r B2 r' F r B2 r'",     # from the front-right upright edge, low half
+    # Step 2b: bottom edges. Target: bottom front edge, right half.
+    "V": "F' r' B r F r' B' r",      # from the front-left upright edge, low half
+    # Step 2c: the four low halves of the upright edges.
+    "Q": "F d B D2 B' d' B D2 B' F'",  # back-left -> front-right -> back-right; front-left stays
+    # Step 3: X-centres, always lifted from the bottom face.
+    "XU": "r2 D f2 D' r2 D f2 D'",   # bottom back-right -> top front-right
+    "XFR": "D f d' f' D' f d f'",    # bottom front-right -> front, lower right
+    "XFL": "D' f' d f D f' d' f",    # bottom front-left -> front, lower left
+    "XUR": "r' f' R f r f' R' f",    # bottom front-left -> front, upper right
+    "XUL": "l f L' f' l' f L f'",    # bottom front-right -> front, upper left
+    # Step 4: T-centres, lifted from the bottom face.
+    "TU": "D M d2 M' D' M d2 M'",    # bottom front -> top front
+    "TFR": "D f E' f' D' f E f'",    # bottom front -> front, right of the centre
+    "TFL": "D' f' E f D f' E' f",    # bottom front -> front, left of the centre
+    "TFD": "D S d' S' D' S d S'",    # bottom right -> front, under the centre
+}
+
+
+def mirror(seq):
+    """The same sequence seen in a mirror (left and right swapped)."""
+    out = []
+    for mv in seq.split():
+        base = mv.rstrip("'2")
+        suf = mv[len(base):]
+        b = {"R": "L", "L": "R", "r": "l", "l": "r", "Rw": "Lw", "Lw": "Rw"}.get(base, base)
+        out.append(b + ("2" if suf == "2" else ("" if suf == "'" else "'")))
+    return " ".join(out)
+
+
+for _k in ("A", "B", "C", "V"):
+    TOOLS[_k + "m"] = mirror(TOOLS[_k])
+PARITY = "d'"  # one turn of the second layer from the bottom: turns the low edge halves round
+# The parity case drawn on the page: the front-left and front-right low halves swapped.
+PARITY_CASE = PARITY + " " + "F d B D2 B' d' B D2 B' F'"   # d', then Q
+
+# Each tool: (source, target, buffer) piece positions. The piece at source goes
+# to target, the one at target to buffer, the one at buffer to source.
+TOOL_CYCLE = {
+    "A": ((-1, -2, 2), (1, 2, 2), (-1, -2, -2)),
+    "B": ((1, -2, 2), (1, 2, 2), (-1, -2, -2)),
+    "C": ((2, -1, 2), (1, 2, 2), (-1, -2, -2)),
+    "V": ((-2, -1, 2), (1, -2, 2), (-2, -1, -2)),
+    "Q": ((-2, -1, -2), (2, -1, 2), (2, -1, -2)),
+    "XU": ((1, -2, -1), (1, 2, 1), (-1, -2, -1)),
+    "XFR": ((1, -2, 1), (1, -1, 2), (-1, -2, 1)),
+    "XFL": ((-1, -2, 1), (-1, -1, 2), (1, -2, 1)),
+    "XUR": ((-1, -2, 1), (1, 1, 2), (1, -2, 1)),
+    "XUL": ((1, -2, 1), (-1, 1, 2), (-1, -2, 1)),
+    "TU": ((0, -2, 1), (0, 2, 1), (-1, -2, 0)),
+    "TFR": ((0, -2, 1), (1, 0, 2), (-1, -2, 0)),
+    "TFL": ((0, -2, 1), (-1, 0, 2), (1, -2, 0)),
+    "TFD": ((1, -2, 0), (0, -1, 2), (0, -2, 1)),
+}
+for _k in ("A", "B", "C", "V"):
+    TOOL_CYCLE[_k + "m"] = tuple((-p[0], p[1], p[2]) for p in TOOL_CYCLE[_k])
+
+
+def tool_cycle(seq):
+    loc = where(run(seq))
+    return {p: loc[p] for p in POSITIONS if loc[p] != p}
+
+
+def legal(seq, state=SOLVED, bars=None):
+    bars = BARS if bars is None else bars
+    try:
+        run(seq, state, bars, check=True)
+        return True
+    except Blocked:
+        return False
+
+
+# ---------------------------------------------------------------- step 1: frame
+def frame_ok(state):
+    """Corners, edge middles and centres all home and turned right."""
+    for p in POSITIONS:
+        if kind(p) in ("corner", "midge", "centre"):
+            if any(state[i] != i for i in PIECE_ST[p]):
+                return False
+    return True
+
+
+def _beginner():
+    import importlib.util
+    import os
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "beginner-3x3", "model.py")
+    spec = importlib.util.spec_from_file_location("beginner", path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def to_3x3(state, bg):
+    """The frame (corners, edge middles, centres) as a 3x3 state of the beginner model."""
+    st = {}
+    for slot_p in bg.PIECES:
+        p5 = tuple(2 * c for c in slot_p)
+        pairs = []
+        for i in PIECE_ST[p5]:
+            hp, hn = STICKERS[state[i]]
+            pairs.append((hn, STICKERS[i][1]))
+        home = tuple(c // 2 for c in STICKERS[state[PIECE_ST[p5][0]]][0])
+        # orientation: rotation o with o * home_normal = current normal
+        for o in ROTATIONS:
+            if all(bg.app(o, hn) == n for hn, n in pairs):
+                st[slot_p] = (home, o)
+                break
+        else:
+            raise AssertionError("no rotation")
+    return st
+
+
+def _rotations():
+    out = set()
+    I3 = ((1, 0, 0), (0, 1, 0), (0, 0, 1))
+    gens = []
+    for ax in range(3):
+        m = [list(r) for r in I3]
+        i, j = [(1, 2), (2, 0), (0, 1)][ax]
+        m[i][i] = m[j][j] = 0
+        m[i][j] = -1
+        m[j][i] = 1
+        gens.append(tuple(tuple(r) for r in m))
+    todo = [I3]
+    out.add(I3)
+    while todo:
+        a = todo.pop()
+        for g in gens:
+            b = tuple(tuple(sum(a[r][k] * g[k][c] for k in range(3)) for c in range(3)) for r in range(3))
+            if b not in out:
+                out.add(b)
+                todo.append(b)
+    return sorted(out)
+
+
+ROTATIONS = _rotations()
+WHOLE_TURNS = [(a + " " + b).strip() for a in ("", "x", "x2", "x'", "z", "z'") for b in ("", "y", "y2", "y'")]
+WIDE = {"U": "Uw", "D": "Dw", "R": "Rw", "L": "Lw", "F": "Fw", "B": "Bw"}
+
+
+def wide(seq):
+    """Beginner 3x3 moves -> the same on the big 3x3: faces become wide turns."""
+    out = []
+    for mv in seq.split():
+        out.append(WIDE.get(mv[0], mv[0]) + mv[1:])
+    return " ".join(out)
+
+
+# ---------------------------------------------------------------- steps 2-4
+class Solver:
+    """Follows the page step by step, checking that no long tile ever blocks a turn."""
+
+    def __init__(self, state, bars=None):
+        self.st = state
+        self.bars = BARS if bars is None else bars
+        self.moves = []
+        self.used = {}
+
+    def play(self, seq, name=None):
+        if not seq:
+            return
+        self.st = run(seq, self.st, self.bars, check=True)
+        self.moves += seq.split()
+        if name:
+            self.used[name] = self.used.get(name, 0) + 1
+
+    def do(self, tool, turn=0, setup="", inverse=False):
+        """Hold the cube turned by y^turn, do the set-up, the tool (or backwards), undo the set-up."""
+        y = {0: "", 1: "y", 2: "y2", 3: "y'"}[turn % 4]
+        t = invert(TOOLS[tool]) if inverse else TOOLS[tool]
+        seq = " ".join(s for s in (y, setup, t, invert(setup) if setup else "", invert(y) if y else "") if s)
+        self.play(seq, tool + ("'" if inverse else ""))
+
+    def loc(self):
+        return where(self.st)
+
+    # -- step 1
+    def frame(self):
+        bg = _beginner()
+        # hold the cube by its centres: yellow up, blue in front
+        for r in WHOLE_TURNS:
+            st = run(r, self.st)
+            if all(st[PIECE_ST[c][0]] == PIECE_ST[c][0] for c in POSITIONS if kind(c) == "centre"):
+                self.play(r)
+                break
+        s = bg.Solver(to_3x3(self.st, bg))
+        s.solve()
+        self.play(wide(" ".join(s.moves)), "frame")
+        # the beginner method turns the cube over; hold it yellow up, blue in front again
+        for r in WHOLE_TURNS:
+            if frame_ok(run(r, self.st)):
+                self.play(r)
+                break
+        assert frame_ok(self.st), "frame"
+
+    # -- helpers
+    @staticmethod
+    def yturn(p, k):
+        """Where position p is seen after turning the cube y k times."""
+        return rot(p, 1, -k)  # y turns like U: clockwise from above
+
+    def turn_to(self, p, target):
+        for k in range(4):
+            if self.yturn(p, k) == target:
+                return k
+        return None
+
+    @staticmethod
+    def dspin(p, target):
+        """Number of D turns taking bottom position p to target (D turns like y', seen from above)."""
+        for m in range(4):
+            if rot(p, 1, m) == target:
+                return m
+        return None
+
+    def piece_ok(self, home):
+        return all(self.st[i] == i for i in PIECE_ST[home])
+
+    # -- step 2: edges (wings)
+    def wings(self):
+        W = [p for p in POSITIONS if kind(p) == "wing" and not any(home_q == p for _, home_q in self.bars)]
+        top = [p for p in W if p[1] == 2]
+        bottom = [p for p in W if p[1] == -2]
+        low = [p for p in W if p[1] == -1]
+        self.wings_top(top)
+        self.wings_bottom(bottom)
+        self.wings_low(low)
+
+    def wings_top(self, top):
+        for t in top:
+            for _ in range(6):
+                if self.piece_ok(t):
+                    break
+                # hold the cube so the empty place is the top front edge, right half (A, B, C)
+                # or left half (the mirrored A, B, C)
+                k = self.turn_to(t, (1, 2, 2))
+                tools = ("A", "B", "C")
+                if k is None:
+                    k = self.turn_to(t, (-1, 2, 2))
+                    tools = ("Am", "Bm", "Cm")
+                p = self.yturn(self.loc()[t], k)
+                if p[1] == -2:  # in the bottom: spin the bottom so it is in the front edge
+                    for tool in tools[:2]:
+                        m = self.dspin(p, TOOL_CYCLE[tool][0])
+                        if m is not None:
+                            self.do(tool, k, {0: "", 1: "D", 2: "D2", 3: "D'"}[m])
+                            break
+                elif p[1] == -1:  # in a low upright edge: spin that layer so it is at the front
+                    m = self.dspin(p, TOOL_CYCLE[tools[2]][0])
+                    self.do(tools[2], k, {0: "", 1: "d", 2: "d2", 3: "d'"}[m])
+                else:  # in the top, wrong place: drop it to the bottom with A (or mirrored A)
+                    k2 = self.turn_to(p, (1, 2, 2))
+                    if k2 is not None:
+                        self.do("A", (k + k2) % 4)
+                    else:
+                        self.do("Am", (k + self.turn_to(p, (-1, 2, 2))) % 4)
+            assert self.piece_ok(t), ("top wing", t)
+
+    def wings_bottom(self, bottom):
+        for t in bottom:
+            for _ in range(6):
+                if self.piece_ok(t):
+                    break
+                p0 = self.loc()[t]
+                if p0[1] == -1:  # in a low upright edge: turn it to the front, spin the bottom
+                    for tool in ("V", "Vm"):
+                        k = self.turn_to(p0, TOOL_CYCLE[tool][0])
+                        m = self.dspin(self.yturn(t, k), TOOL_CYCLE[tool][1])
+                        if m is not None:
+                            self.do(tool, k, {0: "", 1: "D", 2: "D2", 3: "D'"}[m])
+                            break
+                    else:
+                        raise AssertionError("V")
+                else:  # in the bottom, wrong place: V or mirrored V kicks it into a low upright edge
+                    for tool in ("V", "Vm"):
+                        k = self.turn_to(p0, TOOL_CYCLE[tool][1])
+                        if k is not None:
+                            self.do(tool, k)
+                            break
+            assert self.piece_ok(t), ("bottom wing", t)
+
+    def wings_low(self, low):
+        for _ in range(8):
+            loc = self.loc()
+            wrong = [p for p in low if not self.piece_ok(p)]
+            if not wrong:
+                return
+            # permutation of the four low halves
+            perm = {p: loc[p] for p in low}
+            cyc, seen = [], set()
+            for p in low:
+                if p in seen:
+                    continue
+                c, q = [], p
+                while q not in seen:
+                    seen.add(q)
+                    c.append(q)
+                    q = perm[q]
+                cyc.append(c)
+            lengths = sorted(len(c) for c in cyc)
+            if lengths in ([1, 1, 2], [4]):  # odd: one turn of d' makes it even
+                self.play(PARITY, "parity")
+                continue
+            if lengths == [1, 3]:
+                fixed = [c[0] for c in cyc if len(c) == 1][0]
+                k = self.turn_to(fixed, (-2, -1, 2))
+                # Q sends back-left -> front-right -> back-right; try both ways
+                for inv in (False, True):
+                    trial = run(" ".join(s for s in ({0: "", 1: "y", 2: "y2", 3: "y'"}[k],
+                                                     invert(TOOLS["Q"]) if inv else TOOLS["Q"],
+                                                     {0: "", 1: "y'", 2: "y2", 3: "y"}[k]) if s), self.st)
+                    if all(trial[i] == i for p in low for i in PIECE_ST[p]):
+                        self.do("Q", k, inverse=inv)
+                        break
+                else:
+                    raise AssertionError("Q")
+                continue
+            # two swaps: one Q makes it a 3-cycle
+            self.do("Q", 0)
+        assert all(self.piece_ok(p) for p in low), "low wings"
+
+    # -- steps 3 and 4: centres through the bottom face
+    def colour_of(self, pos):
+        """Home face of the sticker on the outside of a centre piece at pos."""
+        i = [j for j in PIECE_ST[pos]][0]
+        return FACE_OF[STICKERS[self.st[i]][1]]
+
+    @staticmethod
+    def face_of(pos):
+        return [f for f, n in NORMAL.items() if any(n[i] and pos[i] == 2 * n[i] for i in range(3))][0]
+
+    def centres(self, kd, top_tool, lifts):
+        slots = [p for p in POSITIONS if kind(p) == kd and not any(q == p for _, q in self.bars)]
+
+        def wrong(f):
+            return [p for p in slots if self.face_of(p) == f and self.colour_of(p) != f]
+
+        # the top face
+        for _ in range(12):
+            w = wrong("U")
+            if not w:
+                break
+            self.lift_or_drop(kd, "U", w[0], top_tool, lifts, slots)
+        assert not wrong("U")
+        # the four sides; the bottom comes out by itself
+        for f in "FRBL":
+            for _ in range(12):
+                w = wrong(f)
+                if not w:
+                    break
+                self.lift_or_drop(kd, f, w[0], None, lifts, slots)
+            assert not wrong(f), (kd, f)
+        assert not wrong("D"), (kd, "D")
+
+    def lift_or_drop(self, kd, f, t, top_tool, lifts, slots):
+        """Fill slot t (on face f) with its colour from the bottom; first drop one there if needed."""
+        want = f
+        on_d = [p for p in slots if self.face_of(p) == "D" and self.colour_of(p) == want]
+        if f == "U":
+            src, tgt, buf = TOOL_CYCLE[top_tool]
+            k = self.turn_to(t, tgt)
+            if on_d:
+                for p in on_d:
+                    m = self.dspin(self.yturn(p, k), src)
+                    if m is not None:
+                        self.do(top_tool, k, {0: "", 1: "D", 2: "D2", 3: "D'"}[m])
+                        return
+            self.drop(want, slots, lifts, avoid="U")
+            return
+        # side face: turn it to the front
+        k = {"F": 0, "R": 1, "B": 2, "L": 3}[f]
+        tf = self.yturn(t, k)
+        name = [n for n in lifts if TOOL_CYCLE[n][1] == tf][0]
+        src = TOOL_CYCLE[name][0]
+        for p in on_d:
+            m = self.dspin(self.yturn(p, k), src)
+            if m is not None:
+                self.do(name, k, {0: "", 1: "D", 2: "D2", 3: "D'"}[m])
+                return
+        done = "U" + "FRBL"[: "FRBL".index(f)]
+        self.drop(want, slots, lifts, avoid=done + f)
+
+    def drop(self, want, slots, lifts, avoid):
+        """Bring a piece of colour `want` from a side face (not in avoid) down to the bottom:
+        hold that face in front and do its lift backwards."""
+        for p in slots:
+            g = self.face_of(p)
+            if g in "FRBL" and g not in avoid and self.colour_of(p) == want:
+                k = {"F": 0, "R": 1, "B": 2, "L": 3}[g]
+                pf = self.yturn(p, k)
+                name = [n for n in lifts if TOOL_CYCLE[n][1] == pf][0]
+                self.do(name, k, inverse=True)
+                return
+        raise AssertionError(("nothing to drop", want, avoid))
+
+    def solve(self):
+        self.frame()
+        s1 = self.st
+        self.wings()
+        s2 = self.st
+        self.centres("x", "XU", ["XFR", "XFL", "XUR", "XUL"])
+        s3 = self.st
+        self.centres("t", "TU", ["TFR", "TFL", "TFD"])
+        assert solved(self.st)
+        return s1, s2, s3
+
+
+class ReaderSolver(Solver):
+    """Step 2 as the page tells it: the sequence is chosen from which way the piece's
+    colours face, not from where the model knows the piece belongs."""
+
+    def seen(self, setup, pos, normal):
+        """Colour (home face letter) of the sticker at pos, normal after doing setup."""
+        return colour_at(run(setup, self.st) if setup else self.st, SIDX[(pos, normal)])
+
+    def wings_top(self, top):
+        Y = {0: "", 1: "y", 2: "y2", 3: "y'"}
+        for t in top:
+            for _ in range(6):
+                if self.piece_ok(t):
+                    break
+                k = self.turn_to(t, (1, 2, 2))
+                side = 1
+                if k is None:
+                    k, side = self.turn_to(t, (-1, 2, 2)), -1
+                m_ = "" if side == 1 else "m"
+                p = self.yturn(self.loc()[t], k)
+                if p[1] == -2:
+                    # spin the bottom until the piece is in the bottom front edge
+                    m = [m for m in range(4) if rot(p, 1, m)[2] == 2][0]
+                    q = rot(p, 1, m)
+                    spin = {0: "", 1: "D", 2: "D2", 3: "D'"}[m]
+                    down = self.seen(" ".join(x for x in (Y[k], spin) if x), q, (0, -1, 0)) == "U"
+                    front = self.seen(" ".join(x for x in (Y[k], spin) if x), q, (0, 0, 1)) == "U"
+                    assert down != front
+                    tool = ("A" if down else "B") + m_
+                    assert TOOL_CYCLE[tool][0] == q, ("page rule", tool, q)
+                    self.do(tool, k, spin)
+                elif p[1] == -1:
+                    m = [m for m in range(4) if rot(p, 1, m) == (2 * side, -1, 2)][0]
+                    spin = {0: "", 1: "d", 2: "d2", 3: "d'"}[m]
+                    q = (2 * side, -1, 2)
+                    assert self.seen(" ".join(x for x in (Y[k], spin) if x), q, (side, 0, 0)) == "U", "C: yellow at the side"
+                    self.do("C" + m_, k, spin)
+                else:
+                    k2 = self.turn_to(p, (1, 2, 2))
+                    if k2 is not None:
+                        self.do("A", (k + k2) % 4)
+                    else:
+                        self.do("Am", (k + self.turn_to(p, (-1, 2, 2))) % 4)
+            assert self.piece_ok(t), ("top wing", t)
+
+    def wings_bottom(self, bottom):
+        Y = {0: "", 1: "y", 2: "y2", 3: "y'"}
+        for t in bottom:
+            for _ in range(6):
+                if self.piece_ok(t):
+                    break
+                p0 = self.loc()[t]
+                if p0[1] == -1:
+                    # turn the cube so the piece is low at the front with its white on the left or right face
+                    found = []
+                    for k in range(4):
+                        p = self.yturn(p0, k)
+                        for tool, pos, n in (("V", (-2, -1, 2), (-1, 0, 0)), ("Vm", (2, -1, 2), (1, 0, 0))):
+                            if p == pos and self.seen(Y[k], pos, n) == "D":
+                                found.append((tool, k))
+                    assert len(found) == 1, ("one hold only", found)
+                    tool, k = found[0]
+                    m = self.dspin(self.yturn(t, k), TOOL_CYCLE[tool][1])
+                    assert m is not None, "its place comes to that half"
+                    self.do(tool, k, {0: "", 1: "D", 2: "D2", 3: "D'"}[m])
+                else:
+                    for tool in ("V", "Vm"):
+                        k = self.turn_to(p0, TOOL_CYCLE[tool][1])
+                        if k is not None:
+                            self.do(tool, k)
+                            break
+            assert self.piece_ok(t), ("bottom wing", t)
+
+
+def scramble(rng, n=120, bars=None):
+    """A random mix of turns the bars allow, from solved."""
+    bars = BARS if bars is None else bars
+    names = [b + s for b in ("U", "D", "R", "L", "F", "B", "u", "d", "r", "l", "f", "b",
+                             "Uw", "Dw", "Rw", "Lw", "Fw", "Bw", "M", "E", "S") for s in ("", "'", "2")]
+    st = SOLVED
+    done = 0
+    while done < n:
+        mv = rng.choice(names)
+        if allowed(st, mv, bars):
+            st = apply(st, mv)
+            done += 1
+    return st
+
+
+def parity_swap(a=(-2, -1, 2), b=(2, -1, 2)):
+    """Solved, but two low edge halves swapped (each turned as a y-turn would carry it)."""
+    st = list(SOLVED)
+    k = [k for k in range(4) if rot(a, 1, k) == b][0]
+    for src, kk in ((a, k), (b, (4 - k) % 4)):
+        for i in PIECE_ST[src]:
+            p, n = STICKERS[i]
+            st[SIDX[(rot(p, 1, kk), rot(n, 1, kk))]] = i
+    return tuple(st)
+
+
+# ---------------------------------------------------------------- checks
+CHECKS = [(name, TOOLS[name]) for name in TOOLS]
+# also on the page: Q backwards, and each centre lift backwards (to drop a piece to the bottom)
+BACKWARDS = ["Q", "XFR", "XFL", "XUR", "XUL", "TFR", "TFL", "TFD"]
+CHECKS += [(name + "'", invert(TOOLS[name])) for name in BACKWARDS]
+CHECKS += [("parity", PARITY), ("parity case", PARITY_CASE)]
+
+
+def check_bars_rule():
+    """Wide turns and middle-layer turns never split a bar of the two kinds seen,
+    wherever it is; a bar always lies across exactly one outer cut."""
+    slots = all_bar_slots()
+    wide_mid = [b + s for b in ("Uw", "Dw", "Rw", "Lw", "Fw", "Bw", "M", "E", "S") for s in ("", "'", "2")]
+    seen = set()
+    for p, q, ax in slots:
+        if (p, q) in seen:
+            continue
+        seen.add((p, q))
+        diff = [i for i in range(3) if p[i] != q[i]]
+        assert len(diff) == 1 and {abs(p[diff[0]]), abs(q[diff[0]])} == {1, 2}
+        for mv in wide_mid:
+            a, layers, k = move_spec(mv)
+            assert (p[a] in layers) == (q[a] in layers), (mv, p, q)
+    print(f"ok  wide and middle-layer turns are never blocked ({len(seen)} places a bar can be)")
+
+
+def check_tools():
+    for name, seq in CHECKS:
+        if name not in TOOL_CYCLE:
+            continue
+        s, t, b = TOOL_CYCLE[name]
+        assert tool_cycle(seq) == {s: t, t: b, b: s}, name
+        assert legal(seq), name
+        # the bars come back home, so the frame stays solved
+        assert frame_ok(run(seq)), name
+    print(f"ok  {len(TOOL_CYCLE)} sequences each move exactly three pieces, and no long tile blocks them")
+    for name in BACKWARDS:
+        s, t, b = TOOL_CYCLE[name]
+        seq = dict(CHECKS)[name + "'"]
+        assert tool_cycle(seq) == {t: s, s: b, b: t} and legal(seq), name
+    print(f"ok  {len(BACKWARDS)} sequences done backwards send the piece back down, and no long tile blocks them")
+    # parity: d turns the four low halves of the upright edges round, and nothing else among the edges
+    c = tool_cycle(PARITY)
+    assert {p for p in c if kind(p) == "wing"} == {p for p in POSITIONS if kind(p) == "wing" and p[1] == -1}
+    assert not any(kind(p) in ("corner", "midge") for p in c) and legal(PARITY)
+    print("ok  the parity turn d' moves the four low edge halves round (an odd swap) and no frame piece")
+    st = parity_swap()
+    st = run(PARITY_CASE, st, BARS, check=True)
+    assert all(st[i] == i for p in POSITIONS if kind(p) in ("wing", "corner", "midge", "centre") for i in PIECE_ST[p])
+    print("ok  the parity case on the page (front low halves swapped) is fixed by d' then Q")
+    # the bottom turns D are free in Steps 3 and 4: they never meet a bar
+    assert all(legal(m) for m in ("D", "D'", "D2", "d", "d'", "d2"))
+    assert not any(kind(p) in ("wing", "x", "t") and p[1] > -2 for p in tool_cycle("D"))
+    print("ok  D and d are never blocked when solved; D moves only bottom pieces")
+
+
+def check_method(n=200, seed=7, solver=None):
+    rng = random.Random(seed)
+    lengths, parity = [], 0
+    for _ in range(n):
+        s = (solver or Solver)(scramble(rng))
+        s.solve()
+        lengths.append(len(s.moves))
+        parity += s.used.get("parity", 0) > 0
+    print(f"ok  the whole method solves {n} random mixes with no blocked turn "
+          f"({min(lengths)}-{max(lengths)} turns; parity in {parity})"
+          + (", choosing step 2's sequences by the page's colour rules" if solver else ""))
+
+
+if __name__ == "__main__":
+    # basic sanity: each move has order 4, Rw = R r, y = U u E' d' D'
+    for mv in "U u Uw D d R r L l F f B b M E S x y z".split():
+        s = SOLVED
+        for _ in range(4):
+            s = apply(s, mv)
+        assert s == SOLVED, mv
+    assert run("Rw") == run("R r")
+    assert run("y") == run("U u E' d' D'"), "y"
+    assert run("x") == run("R r M' l' L'"), "x"
+    assert run("z") == run("F f S b' B'"), "z"
+    # U moves the front top row to the left
+    s = run("U")
+    assert facelet(s, "L", 1, 1) == "F" and facelet(s, "L", 2, 1) == "L"
+    # R moves front stickers up
+    s = run("R")
+    assert facelet(s, "U", 5, 5) == "F"
+    print("ok  moves")
+    check_bars_rule()
+    check_tools()
+    check_method()
+    check_method(n=100, seed=11, solver=ReaderSolver)

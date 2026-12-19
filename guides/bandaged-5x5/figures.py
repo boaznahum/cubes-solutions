@@ -1,0 +1,468 @@
+"""Draw the pictures for the bandaged 5x5 guide into img/*.svg, from model.py states.
+
+Run:  python3 figures.py
+Each SVG carries its own light/dark colours, so it works as a plain <img>.
+The cube is seen from the front, right and above (U, F and R). Under it is
+its bottom face as the reader sees it after tipping the top away (the
+bottom then faces them, its front edge on top). Long tiles are drawn as one
+long tile. Pieces that moved get a thick outline; the piece the reader
+tracks gets an orange one. Grey pieces don't matter yet.
+"""
+import math
+import os
+
+import model as M
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+OUT = os.path.join(HERE, "img")
+
+STYLE = """<style>
+.ln{stroke:#1f1f1c}.ink{fill:#1f1f1c}.muted{fill:#6b6a64}.body{fill:#26262a}
+.hot{stroke:#1f1f1c;fill:none}.track{stroke:#f08a24;fill:none}.arrow{stroke:#1f62c8;fill:none}.head{fill:#1f62c8}
+text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+@media screen and (prefers-color-scheme: dark){
+.ink{fill:#ecebe6}.muted{fill:#a6a49b}.body{fill:#0d0d0f}.hot{stroke:#ecebe6}
+.arrow{stroke:#8fb6f0}.head{fill:#8fb6f0}}
+</style>"""
+HEX = {"U": "#f2d21b", "D": "#f4f4f0", "F": "#2f7fd0", "B": "#2fa35f",
+       "R": "#d8312c", "L": "#f08236", "grey": "#a9a7a0"}
+VIEW = [(0, 1, 0), (0, 0, 1), (1, 0, 0)]
+C30, S30 = math.cos(math.radians(30)), 0.5
+BAR_HOME = {p for b in M.BARS for p in b}
+PARTNER = {a: b for a, b in M.BARS} | {b: a for a, b in M.BARS}
+
+
+class Fig:
+    def __init__(self, w, h, label):
+        self.w, self.h, self.label, self.p = w, h, label, []
+
+    def text(self, x, y, s, size=16, bold=False, cls="ink", anchor="middle", mono=False):
+        b = ' font-weight="600"' if bold else ""
+        m = ' font-family="ui-monospace,SFMono-Regular,Menlo,monospace"' if mono else ""
+        self.p.append(f'<text x="{x:.0f}" y="{y:.0f}" font-size="{size}"{b}{m} class="{cls}" '
+                      f'text-anchor="{anchor}">{s}</text>')
+
+    def arrow(self, x0, y, x1):
+        self.p.append(f'<path d="M{x0},{y} L{x1-12},{y}" class="arrow" stroke-width="5"/>'
+                      f'<path d="M{x1},{y} L{x1-16},{y-10} L{x1-16},{y+10} Z" class="head"/>')
+
+    def save(self, name):
+        with open(os.path.join(OUT, name), "w") as f:
+            f.write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {self.w:.0f} {self.h:.0f}" role="img" '
+                    f'aria-label="{self.label}">{STYLE}' + "\n".join(self.p) + "</svg>\n")
+        print("wrote img/" + name)
+
+
+# ---- geometry -----------------------------------------------------------------
+def proj(v, ox, oy, s):
+    x, y, z = v
+    return ox + (x - z) * C30 * s, oy + ((x + z) * S30 - y) * s
+
+
+def pts(vs, ox, oy, s):
+    return " ".join(f"{a:.1f},{b:.1f}" for a, b in (proj(v, ox, oy, s) for v in vs))
+
+
+def axes(n):
+    return [tuple(1 if k == j else 0 for k in range(3)) for j in range(3) if n[j] == 0]
+
+
+def quad(c, u, v, du, dv):
+    return [tuple(c[i] + a * u[i] * du + b * v[i] * dv for i in range(3))
+            for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+
+
+def home_piece(st, slot):
+    return M.STICKERS[st[slot]][0]
+
+
+def sticker_fill(st, slot, show):
+    hp = home_piece(st, slot)
+    if show is not None and not show(hp):
+        return HEX["grey"]
+    return HEX[M.FACE_OF[M.STICKERS[st[slot]][1]]]
+
+
+def bar_tiles(st, face_normal):
+    """Long tiles on one face: (slot a, slot b) of the two stickers a bar covers there."""
+    out = []
+    for a, b in M.BARS:
+        loc = M.where(st)
+        pa, pb = loc[a], loc[b]
+        n = face_normal
+        ax = [i for i in range(3) if n[i]][0]
+        if pa[ax] == pb[ax] == 2 * n[ax]:
+            out.append((M.SIDX[(pa, n)], M.SIDX[(pb, n)]))
+    return out
+
+
+def cube(f, st, ox, oy, s=13, hot=(), track=(), show=None, bar_line=False):
+    """The cube from the front, right and above. show(home piece) -> colour (else grey)."""
+    lines = []
+    for n in VIEW:
+        u, v = axes(n)
+        f.p.append(f'<polygon points="{pts(quad(tuple(2.5*k for k in n), u, v, 2.5, 2.5), ox, oy, s)}" class="body"/>')
+        ax = [i for i in range(3) if n[i]][0]
+        in_bar = set()
+        for a, b in bar_tiles(st, n):
+            in_bar |= {a, b}
+            pa, pb = M.STICKERS[a][0], M.STICKERS[b][0]
+            c = tuple((pa[i] + pb[i]) / 2 + 0.5 * n[i] for i in range(3))
+            d = [i for i in range(3) if pa[i] != pb[i]][0]
+            du = 0.93 if u[d] else 0.43
+            dv = 0.93 if v[d] else 0.43
+            f.p.append(f'<polygon points="{pts(quad(c, u, v, du, dv), ox, oy, s)}" '
+                       f'fill="{sticker_fill(st, a, show)}" class="ln" stroke-width="1"/>')
+            lines.append(pts(quad(c, u, v, du + 0.04, dv + 0.04), ox, oy, s))
+        for i, (p, nn) in enumerate(M.STICKERS):
+            if nn != n or i in in_bar:
+                continue
+            c = tuple(p[k] + 0.5 * n[k] for k in range(3))
+            f.p.append(f'<polygon points="{pts(quad(c, u, v, 0.43, 0.43), ox, oy, s)}" '
+                       f'fill="{sticker_fill(st, i, show)}" class="ln" stroke-width="1"/>')
+    if bar_line:
+        for q in lines:
+            f.p.append(f'<polygon points="{q}" class="ln" fill="none" stroke-width="7" stroke-linejoin="round"/>'
+                       f'<polygon points="{q}" class="track" fill="none" stroke-width="3.5" stroke-linejoin="round"/>')
+    for p, cls, w, d in [(p, "hot", 2.6, 0.3) for p in hot] + [(p, "ln", 6, 0.47) for p in track] + \
+            [(p, "track", 3, 0.47) for p in track]:
+        for n in VIEW:
+            ax = [i for i in range(3) if n[i]][0]
+            if p[ax] != 2 * n[ax]:
+                continue
+            u, v = axes(n)
+            c = tuple(p[i] + 0.5 * n[i] for i in range(3))
+            f.p.append(f'<polygon points="{pts(quad(c, u, v, d, d), ox, oy, s)}" class="{cls}" fill="none" '
+                       f'stroke-width="{w}" stroke-linejoin="round"/>')
+
+
+def bottom(f, st, x, y, c=15, hot=(), track=(), show=None, label=True):
+    """The bottom face as seen after tipping the top away: front edge on top, right still right."""
+    f.p.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{5*c:.1f}" height="{5*c:.1f}" rx="3" class="body"/>')
+    cell = {}
+    for r in range(1, 6):
+        for col in range(1, 6):
+            p, n = M.grid_sticker("D", r, col)
+            cell[p] = (x + (col - 1) * c, y + (r - 1) * c)
+    tiles = bar_tiles(st, (0, -1, 0))
+    in_bar = {s for t in tiles for s in t}
+    for a, b in tiles:
+        (xa, ya), (xb, yb) = cell[M.STICKERS[a][0]], cell[M.STICKERS[b][0]]
+        x0, y0 = min(xa, xb), min(ya, yb)
+        w = abs(xa - xb) + c
+        h = abs(ya - yb) + c
+        f.p.append(f'<rect x="{x0+1.2:.1f}" y="{y0+1.2:.1f}" width="{w-2.4:.1f}" height="{h-2.4:.1f}" rx="2" '
+                   f'fill="{sticker_fill(st, a, show)}" class="ln" stroke-width="1"/>')
+    for p, (cx, cy) in cell.items():
+        i = M.SIDX[(p, (0, -1, 0))]
+        if i in in_bar:
+            continue
+        f.p.append(f'<rect x="{cx+1.2:.1f}" y="{cy+1.2:.1f}" width="{c-2.4:.1f}" height="{c-2.4:.1f}" rx="2" '
+                   f'fill="{sticker_fill(st, i, show)}" class="ln" stroke-width="1"/>')
+    for p, cls, w, d in [(p, "hot", 2.4, 0.22) for p in hot] + [(p, "ln", 6, 0.03) for p in track] + \
+            [(p, "track", 3, 0.03) for p in track]:
+        if p not in cell:
+            continue
+        cx, cy = cell[p]
+        f.p.append(f'<rect x="{cx+d*c:.1f}" y="{cy+d*c:.1f}" width="{c*(1-2*d):.1f}" height="{c*(1-2*d):.1f}" rx="2" '
+                   f'class="{cls}" fill="none" stroke-width="{w}"/>')
+    if label:
+        f.text(x + 2.5 * c, y + 5 * c + 16, "bottom, tipped up", 12, cls="muted")
+        f.text(x + 2.5 * c, y - 6, "front edge", 10, cls="muted")
+
+
+def unit(f, st, cx, top_y, hot=(), track=(), show=None, s=13, c=15, label=True):
+    """Cube and its bottom, centred on cx; top_y = top of the cube drawing."""
+    oy = top_y + 5 * s    # the cube is 10 s high; its bottom face drawing and label take about 95 more
+    cube(f, st, cx, oy, s, hot=hot, track=track, show=show)
+    bottom(f, st, cx - 2.5 * c, oy + 5 * s + (22 if label else 10), c, hot=hot, track=track, show=show, label=label)
+
+
+# ---- what is shown in colour --------------------------------------------------
+FRAME = {p for p in M.POSITIONS if M.kind(p) in ("corner", "midge", "centre")} | BAR_HOME
+WINGS = {p for p in M.POSITIONS if M.kind(p) == "wing"}
+TOP_W = {p for p in WINGS if p[1] == 2}
+BOT_W = {p for p in WINGS if p[1] == -2}
+XS = {p for p in M.POSITIONS if M.kind(p) == "x"}
+TS = {p for p in M.POSITIONS if M.kind(p) == "t"}
+X_UP = {p for p in XS if p[1] == 2}
+T_UP = {p for p in TS if p[1] == 2}
+
+SHOW = {
+    "1": FRAME,
+    "2a": FRAME | TOP_W,
+    "2b": FRAME | TOP_W | BOT_W,
+    "2c": FRAME | WINGS,
+    "3a": FRAME | WINGS | X_UP,
+    "3b": FRAME | WINGS | XS,
+    "4a": FRAME | WINGS | XS | T_UP,
+    "4b": set(M.POSITIONS),
+}
+
+
+def shower(key, extra=()):
+    keep = SHOW[key] | set(extra)
+    return lambda hp: hp in keep
+
+
+# ---- pictures -----------------------------------------------------------------
+def split_moves(seq):
+    mv = seq.split()
+    if len(mv) <= 5:
+        return [seq]
+    h = (len(mv) + 1) // 2
+    return [" ".join(mv[:h]), " ".join(mv[h:])]
+
+
+def tool_fig(name, step, seq, cycle, title, label, track=None):
+    """Before -> after for a sequence that cycles three pieces: the tracked piece goes from
+    the source to the target, and the after picture has the three pieces home."""
+    src, tgt, buf = cycle
+    if track:          # track another piece of the cycle (one the reader can see)
+        src, tgt = track
+    st1 = M.SOLVED
+    st0 = M.run(M.invert(seq))
+    show = shower(step, extra=(tgt,))
+    w, h = 470, 345
+    f = Fig(w, h, label)
+    f.text(w / 2, 22, title, 17, True)
+    hot = set(cycle)
+    unit(f, st0, 82, 36, hot=hot - {src}, track=(src,), show=show, s=16, c=18)
+    unit(f, st1, w - 82, 36, hot=hot - {tgt}, track=(tgt,), show=show, s=16, c=18)
+    lines = split_moves(seq)
+    y = 104 - 10 * (len(lines) - 1)
+    for i, ln in enumerate(lines):
+        f.text(w / 2, y + 21 * i, ln, 16, True, mono=True)
+    f.arrow(w / 2 - 50, 126, w / 2 + 50)
+    f.save(name)
+
+
+def cheat_fig(name, step, seq, cycle, label, track=None, lines=None, st0=None, st1=None, hot=None):
+    """The cheat sheet's copy: no title (the tile has one), moves big, under the arrow."""
+    src, tgt, buf = cycle if cycle else (None, None, None)
+    if track:
+        src, tgt = track
+    st1 = M.SOLVED if st1 is None else st1
+    st0 = M.run(M.invert(seq)) if st0 is None else st0
+    show = shower(step, extra=(tgt,))
+    hot = set(cycle) if hot is None else set(hot)
+    w, h = 350, 222
+    f = Fig(w, h, label)
+    unit(f, st0, 60, 4, hot=hot - {src}, track=(src,), show=show, label=False)
+    unit(f, st1, w - 60, 4, hot=hot - {tgt}, track=(tgt,), show=show, label=False)
+    f.arrow(w / 2 - 34, 62, w / 2 + 34)
+    lines = lines or split_moves(seq)
+    for i, ln in enumerate(lines):
+        f.text(w / 2, 108 + 24 * i, ln, 19, True, mono=True)
+    f.save(name)
+
+
+def goal_fig(name, key, label, title):
+    w, h = 200, 290
+    f = Fig(w, h, label)
+    f.text(w / 2, 20, title, 15, True)
+    unit(f, M.SOLVED, w / 2, 32, show=shower(key))
+    f.save(name)
+
+
+def parity_fig():
+    st0 = M.parity_swap()
+    st1 = M.run(M.PARITY_CASE, st0)
+    a, b = (-2, -1, 2), (2, -1, 2)
+    show = shower("2c")
+    w, h = 470, 345
+    f = Fig(w, h, "The parity case: the two front low edge halves swapped. Do d' (one turn of the second layer "
+                  "from the bottom), then Q: F d B D2 B' d' B D2 B' F'. The centres it moves are fixed later.")
+    f.text(w / 2, 22, "Parity: two low halves swapped", 17, True)
+    unit(f, st0, 82, 36, hot={a}, track=(b,), show=show, s=16, c=18)
+    unit(f, st1, w - 82, 36, hot={b}, track=(a,), show=show, s=16, c=18)
+    for i, ln in enumerate(("d'  then Q:", "F d B D2 B'", "d' B D2 B' F'")):
+        f.text(w / 2, 84 + 21 * i, ln, 16, True, mono=True)
+    f.arrow(w / 2 - 50, 146, w / 2 + 50)
+    f.save("parity.svg")
+
+
+def solved_fig():
+    w, h = 300, 250
+    f = Fig(w, h, "The puzzle solved, seen from the front, right and above. The four top corners and the "
+                  "four top edge middles each share one long tile with the piece under them.")
+    cube(f, M.SOLVED, w / 2, 125, 22, bar_line=True)
+    f.save("solved.svg")
+
+
+def names_fig():
+    """One face, flat, with each kind of piece named."""
+    c = 46
+    w, h = 560, 300
+    f = Fig(w, h, "The pieces of one face: corners, edge middles, edge halves, centre, X-centres and T-centres.")
+    x0, y0 = 30, 30
+    kinds = {"corner": "#e9c46a", "wing": "#8ab17d", "midge": "#2a9d8f", "x": "#e76f51",
+             "t": "#9c89b8", "centre": "#6b6a64"}
+    for r in range(1, 6):
+        for col in range(1, 6):
+            p, n = M.grid_sticker("F", r, col)
+            k = M.kind(p)
+            f.p.append(f'<rect x="{x0+(col-1)*c+2}" y="{y0+(r-1)*c+2}" width="{c-4}" height="{c-4}" rx="5" '
+                       f'fill="{kinds[k]}" class="ln" stroke-width="1.2"/>')
+            f.text(x0 + (col - 0.5) * c, y0 + (r - 0.5) * c + 6, {"corner": "C", "wing": "E", "midge": "M",
+                                                                  "x": "X", "t": "T", "centre": ""}[k], 16, True)
+    names = [("C", "corner", "corner"), ("M", "edge middle", "midge"), ("E", "edge half (2 per edge)", "wing"),
+             ("X", "X-centre", "x"), ("T", "T-centre", "t"), ("", "centre (fixed)", "centre")]
+    for i, (a, b, k) in enumerate(names):
+        y = y0 + 16 + i * 40
+        f.p.append(f'<rect x="{x0+5*c+40}" y="{y-16}" width="26" height="26" rx="4" fill="{kinds[k]}" '
+                   f'class="ln" stroke-width="1"/>')
+        f.text(x0 + 5 * c + 53, y + 3, a, 13, True)
+        f.text(x0 + 5 * c + 78, y + 3, b, 15, anchor="start")
+    f.save("names.svg")
+
+
+def notation_fig():
+    items = [("R", "right face"), ("r", "second layer, like R"), ("Rw", "both: R and r"),
+             ("M", "middle, like L"), ("D", "bottom face"), ("d", "second from the bottom, like D"),
+             ("E", "middle, like D"), ("F", "front face"), ("f", "second layer, like F"),
+             ("S", "middle, like F"), ("y", "whole cube, like U")]
+    cols = 4
+    cw, ch = 180, 190
+    rows = -(-len(items) // cols)
+    f = Fig(cw * cols, ch * rows, "The moves. Each small cube shows the layer that turns in colour, "
+                                   "with an arrow for where its stickers go.")
+    s = 13
+    for i, (mv, sub) in enumerate(items):
+        row, colm = divmod(i, cols)
+        in_row = min(cols, len(items) - row * cols)
+        x = cw / 2 + cw * colm + cw * (cols - in_row) / 2
+        y = ch * row
+        f.text(x, y + 22, mv, 20, True, mono=True)
+        f.text(x, y + 40, sub, 12, cls="muted")
+        ax, layers, k = M.move_spec(mv)
+        ox, oy = x, y + 112
+        cube(f, M.SOLVED, ox, oy, s, show=lambda hp, ax=ax, layers=layers: hp[ax] in layers)
+        # one arrow on a visible face the layer crosses, along the turn
+        k = k if k <= 2 else k - 4  # -1 = clockwise about +axis end
+        sg = 1 if k > 0 else -1
+        lay = sorted(layers)
+        mid = (lay[0] + lay[-1]) / 2
+        for n in VIEW:
+            nax = [j for j in range(3) if n[j]][0]
+            if nax == ax:
+                continue
+            other = [j for j in range(3) if j not in (ax, nax)][0]
+            c0 = [0.0, 0.0, 0.0]
+            c0[nax] = 2.55
+            c0[ax] = mid
+            # motion of the face point under rotation about ax (sign sg): omega x r
+            w = [0, 0, 0]
+            w[ax] = sg
+            r = c0
+            vel = (w[1] * r[2] - w[2] * r[1], w[2] * r[0] - w[0] * r[2], w[0] * r[1] - w[1] * r[0])
+            if abs(vel[other]) < 1e-9:
+                continue
+            d = 1 if vel[other] > 0 else -1
+            a0 = list(c0)
+            a1 = list(c0)
+            a0[other] = -1.7 * d
+            a1[other] = 1.7 * d
+            (x0, y0), (x1, y1) = proj(a0, ox, oy, s), proj(a1, ox, oy, s)
+            ang = math.atan2(y1 - y0, x1 - x0)
+            f.p.append(f'<path d="M{x0:.1f},{y0:.1f} L{x1 - 6*math.cos(ang):.1f},{y1 - 6*math.sin(ang):.1f}" '
+                       f'stroke="#1f1f1c" stroke-width="3" stroke-linecap="round"/>'
+                       f'<path d="M{x1:.1f},{y1:.1f} L{x1 + 9*math.cos(ang+2.6):.1f},{y1 + 9*math.sin(ang+2.6):.1f} '
+                       f'L{x1 + 9*math.cos(ang-2.6):.1f},{y1 + 9*math.sin(ang-2.6):.1f} Z" fill="#1f1f1c"/>')
+            break
+    f.save("notation.svg")
+
+
+def blocked_fig():
+    """Solved: U alone is blocked by the long tiles; Uw (top two layers) is free."""
+    w, h = 470, 230
+    f = Fig(w, h, "Solved, the long tiles cross the cut under the top layer: U alone is blocked, "
+                  "Uw (the top two layers together) turns freely.")
+    for i, (mv, ok) in enumerate((("U", "blocked"), ("Uw", "free"))):
+        x = w / 4 + i * w / 2
+        ax, layers, k = M.move_spec(mv)
+        f.text(x, 24, f"{mv}: {ok}", 17, True)
+        cube(f, M.SOLVED, x, 125, 13, show=lambda hp, layers=layers: hp[1] in layers, bar_line=(mv == "U"))
+    f.save("blocked.svg")
+
+
+def story_fig():
+    w, h = 4 * 170, 290
+    f = Fig(w, h, "The four steps: 1 the frame (corners, edge middles, centres), 2 the edge halves, "
+                  "3 the X-centres, 4 the T-centres. Grey pieces don't matter yet.")
+    for i, (key, t) in enumerate((("1", "1. Frame"), ("2c", "2. Edges"), ("3b", "3. X-centres"),
+                                  ("4b", "4. T-centres"))):
+        x = 85 + 170 * i
+        f.text(x, 20, t, 15, True)
+        unit(f, M.SOLVED, x, 32, show=shower(key))
+    f.save("story.svg")
+
+
+def icon_fig():
+    s = 5.6
+    f = Fig(64, 64, "Bandaged 5x5")
+    cube(f, M.SOLVED, 32, 32, s)
+    # strip the text style for a light icon
+    with open(os.path.join(OUT, "icon.svg"), "w") as fh:
+        fh.write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Bandaged 5x5">'
+                 '<style>.ln{stroke:#1f1f1c}.body{fill:#26262a}</style>' + "\n".join(f.p) + "</svg>\n")
+    print("wrote img/icon.svg")
+
+
+# The sequences, with the step whose pictures they belong to and their titles.
+TOOL_FIGS = [
+    ("A", "2a", "A: from the bottom, left half"),
+    ("B", "2a", "B: from the bottom, right half"),
+    ("C", "2a", "C: from the front-right upright edge"),
+    ("Am", "2a", "A mirrored: from the bottom, right half"),
+    ("Bm", "2a", "B mirrored: from the bottom, left half"),
+    ("Cm", "2a", "C mirrored: from the front-left upright edge"),
+    ("V", "2b", "V: low front-left half to the bottom"),
+    ("Vm", "2b", "V mirrored: low front-right half to the bottom"),
+    ("Q", "2c", "Q: three low halves round"),
+    ("XU", "3a", "XU: bottom to top"),
+    ("XFR", "3b", "XFR: front, lower right"),
+    ("XFL", "3b", "XFL: front, lower left"),
+    ("XUR", "3b", "XUR: front, upper right"),
+    ("XUL", "3b", "XUL: front, upper left"),
+    ("TU", "4a", "TU: bottom to top"),
+    ("TFR", "4b", "TFR: front, right of the centre"),
+    ("TFL", "4b", "TFL: front, left of the centre"),
+    ("TFD", "4b", "TFD: front, under the centre"),
+]
+
+
+def main():
+    os.makedirs(OUT, exist_ok=True)
+    solved_fig()
+    names_fig()
+    notation_fig()
+    blocked_fig()
+    story_fig()
+    for key, title in (("1", "Goal of step 1"), ("2a", "Goal of 2a"), ("2b", "Goal of 2b"), ("2c", "Goal of 2c"),
+                       ("3a", "Goal of 3a"), ("3b", "Goal of 3b"), ("4a", "Goal of 4a"), ("4b", "Goal of 4b: solved")):
+        goal_fig(f"goal{key}.svg", key, title + ". Grey pieces don't matter yet.", title)
+    for name, key, title in (("goal2.svg", "2c", "Goal of step 2"), ("goal3.svg", "3b", "Goal of step 3"),
+                             ("goal4.svg", "4b", "Goal of step 4: solved")):
+        goal_fig(name, key, title + ". Grey pieces don't matter yet.", title)
+    for name, step, title in TOOL_FIGS:
+        tr = ((2, -1, 2), (2, -1, -2)) if name == "Q" else None
+        tool_fig(f"tool-{name}.svg", step, M.TOOLS[name], M.TOOL_CYCLE[name], title,
+                 f"{title}. Before: the orange piece is at its start. After: it is in its place. "
+                 f"Moves: {M.TOOLS[name]}", track=tr)
+    parity_fig()
+    for name, step, title in TOOL_FIGS:
+        tr = ((2, -1, 2), (2, -1, -2)) if name == "Q" else None
+        cheat_fig(f"cheat-{name}.svg", step, M.TOOLS[name], M.TOOL_CYCLE[name],
+                  f"{title}. Moves: {M.TOOLS[name]}", track=tr)
+    a, b = (-2, -1, 2), (2, -1, 2)
+    st0 = M.parity_swap()
+    cheat_fig("cheat-parity.svg", "2c", M.PARITY_CASE, None,
+              "Parity: two low halves swapped. d' then Q: F d B D2 B' d' B D2 B' F'",
+              track=(b, a), lines=["d' then Q:", "F d B D2 B'", "d' B D2 B' F'"],
+              st0=st0, st1=M.run(M.PARITY_CASE, st0), hot={a, b})
+    icon_fig()
+
+
+if __name__ == "__main__":
+    main()

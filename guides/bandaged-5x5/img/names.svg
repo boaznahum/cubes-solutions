@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 300" role="img" aria-label="The pieces of one face: corners, edge middles, edge halves, centre, X-centres and T-centres."><style>
+.ln{stroke:#1f1f1c}.ink{fill:#1f1f1c}.muted{fill:#6b6a64}.body{fill:#26262a}
+.hot{stroke:#1f1f1c;fill:none}.track{stroke:#f08a24;fill:none}.arrow{stroke:#1f62c8;fill:none}.head{fill:#1f62c8}
+text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+@media screen and (prefers-color-scheme: dark){
+.ink{fill:#ecebe6}.muted{fill:#a6a49b}.body{fill:#0d0d0f}.hot{stroke:#ecebe6}
+.arrow{stroke:#8fb6f0}.head{fill:#8fb6f0}}
+</style><rect x="32" y="32" width="42" height="42" rx="5" fill="#e9c46a" class="ln" stroke-width="1.2"/>
+<text x="53" y="59" font-size="16" font-weight="600" class="ink" text-anchor="middle">C</text>
+<rect x="78" y="32" width="42" height="42" rx="5" fill="#8ab17d" class="ln" stroke-width="1.2"/>
+<text x="99" y="59" font-size="16" font-weight="600" class="ink" text-anchor="middle">E</text>
+<rect x="124" y="32" width="42" height="42" rx="5" fill="#2a9d8f" class="ln" stroke-width="1.2"/>
+<text x="145" y="59" font-size="16" font-weight="600" class="ink" text-anchor="middle">M</text>
+<rect x="170" y="32" width="42" height="42" rx="5" fill="#8ab17d" class="ln" stroke-width="1.2"/>
+<text x="191" y="59" font-size="16" font-weight="600" class="ink" text-anchor="middle">E</text>
+<rect x="216" y="32" width="42" height="42" rx="5" fill="#e9c46a" class="ln" stroke-width="1.2"/>
+<text x="237" y="59" font-size="16" font-weight="600" class="ink" text-anchor="middle">C</text>
+<rect x="32" y="78" width="42" height="42" rx="5" fill="#8ab17d" class="ln" stroke-width="1.2"/>
+<text x="53" y="105" font-size="16" font-weight="600" class="ink" text-anchor="middle">E</text>
+<rect x="78" y="78" width="42" height="42" rx="5" fill="#e76f51" class="ln" stroke-width="1.2"/>
+<text x="99" y="105" font-size="16" font-weight="600" class="ink" text-anchor="middle">X</text>
+<rect x="124" y="78" width="42" height="42" rx="5" fill="#9c89b8" class="ln" stroke-width="1.2"/>
+<text x="145" y="105" font-size="16" font-weight="600" class="ink" text-anchor="middle">T</text>
+<rect x="170" y="78" width="42" height="42" rx="5" fill="#e76f51" class="ln" stroke-width="1.2"/>
+<text x="191" y="105" font-size="16" font-weight="600" class="ink" text-anchor="middle">X</text>
+<rect x="216" y="78" width="42" height="42" rx="5" fill="#8ab17d" class="ln" stroke-width="1.2"/>
+<text x="237" y="105" font-size="16" font-weight="600" class="ink" text-anchor="middle">E</text>
+<rect x="32" y="124" width="42" height="42" rx="5" fill="#2a9d8f" class="ln" stroke-width="1.2"/>
+<text x="53" y="151" font-size="16" font-weight="600" class="ink" text-anchor="middle">M</text>
+<rect x="78" y="124" width="42" height="42" rx="5" fill="#9c89b8" class="ln" stroke-width="1.2"/>
+<text x="99" y="151" font-size="16" font-weight="600" class="ink" text-anchor="middle">T</text>
+<rect x="124" y="124" width="42" height="42" rx="5" fill="#6b6a64" class="ln" stroke-width="1.2"/>
+<text x="145" y="151" font-size="16" font-weight="600" class="ink" text-anchor="middle"></text>
+<rect x="170" y="124" width="42" height="42" rx="5" fill="#9c89b8" class="ln" stroke-width="1.2"/>
+<text x="191" y="151" font-size="16" font-weight="600" class="ink" text-anchor="middle">T</text>
+<rect x="216" y="124" width="42" height="42" rx="5" fill="#2a9d8f" class="ln" stroke-width="1.2"/>
+<text x="237" y="151" font-size="16" font-weight="600" class="ink" text-anchor="middle">M</text>
+<rect x="32" y="170" width="42" height="42" rx="5" fill="#8ab17d" class="ln" stroke-width="1.2"/>
+<text x="53" y="197" font-size="16" font-weight="600" class="ink" text-anchor="middle">E</text>
+<rect x="78" y="170" width="42" height="42" rx="5" fill="#e76f51" class="ln" stroke-width="1.2"/>
+<text x="99" y="197" font-size="16" font-weight="600" class="ink" text-anchor="middle">X</text>
+<rect x="124" y="170" width="42" height="42" rx="5" fill="#9c89b8" class="ln" stroke-width="1.2"/>
+<text x="145" y="197" font-size="16" font-weight="600" class="ink" text-anchor="middle">T</text>
+<rect x="170" y="170" width="42" height="42" rx="5" fill="#e76f51" class="ln" stroke-width="1.2"/>
+<text x="191" y="197" font-size="16" font-weight="600" class="ink" text-anchor="middle">X</text>
+<rect x="216" y="170" width="42" height="42" rx="5" fill="#8ab17d" class="ln" stroke-width="1.2"/>
+<text x="237" y="197" font-size="16" font-weight="600" class="ink" text-anchor="middle">E</text>
+<rect x="32" y="216" width="42" height="42" rx="5" fill="#e9c46a" class="ln" stroke-width="1.2"/>
+<text x="53" y="243" font-size="16" font-weight="600" class="ink" text-anchor="middle">C</text>
+<rect x="78" y="216" width="42" height="42" rx="5" fill="#8ab17d" class="ln" stroke-width="1.2"/>
+<text x="99" y="243" font-size="16" font-weight="600" class="ink" text-anchor="middle">E</text>
+<rect x="124" y="216" width="42" height="42" rx="5" fill="#2a9d8f" class="ln" stroke-width="1.2"/>
+<text x="145" y="243" font-size="16" font-weight="600" class="ink" text-anchor="middle">M</text>
+<rect x="170" y="216" width="42" height="42" rx="5" fill="#8ab17d" class="ln" stroke-width="1.2"/>
+<text x="191" y="243" font-size="16" font-weight="600" class="ink" text-anchor="middle">E</text>
+<rect x="216" y="216" width="42" height="42" rx="5" fill="#e9c46a" class="ln" stroke-width="1.2"/>
+<text x="237" y="243" font-size="16" font-weight="600" class="ink" text-anchor="middle">C</text>
+<rect x="300" y="30" width="26" height="26" rx="4" fill="#e9c46a" class="ln" stroke-width="1"/>
+<text x="313" y="49" font-size="13" font-weight="600" class="ink" text-anchor="middle">C</text>
+<text x="338" y="49" font-size="15" class="ink" text-anchor="start">corner</text>
+<rect x="300" y="70" width="26" height="26" rx="4" fill="#2a9d8f" class="ln" stroke-width="1"/>
+<text x="313" y="89" font-size="13" font-weight="600" class="ink" text-anchor="middle">M</text>
+<text x="338" y="89" font-size="15" class="ink" text-anchor="start">edge middle</text>
+<rect x="300" y="110" width="26" height="26" rx="4" fill="#8ab17d" class="ln" stroke-width="1"/>
+<text x="313" y="129" font-size="13" font-weight="600" class="ink" text-anchor="middle">E</text>
+<text x="338" y="129" font-size="15" class="ink" text-anchor="start">edge half (2 per edge)</text>
+<rect x="300" y="150" width="26" height="26" rx="4" fill="#e76f51" class="ln" stroke-width="1"/>
+<text x="313" y="169" font-size="13" font-weight="600" class="ink" text-anchor="middle">X</text>
+<text x="338" y="169" font-size="15" class="ink" text-anchor="start">X-centre</text>
+<rect x="300" y="190" width="26" height="26" rx="4" fill="#9c89b8" class="ln" stroke-width="1"/>
+<text x="313" y="209" font-size="13" font-weight="600" class="ink" text-anchor="middle">T</text>
+<text x="338" y="209" font-size="15" class="ink" text-anchor="start">T-centre</text>
+<rect x="300" y="230" width="26" height="26" rx="4" fill="#6b6a64" class="ln" stroke-width="1"/>
+<text x="313" y="249" font-size="13" font-weight="600" class="ink" text-anchor="middle"></text>
+<text x="338" y="249" font-size="15" class="ink" text-anchor="start">centre (fixed)</text></svg>
