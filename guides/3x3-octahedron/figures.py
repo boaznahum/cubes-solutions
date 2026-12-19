@@ -321,13 +321,36 @@ def fig_sides():
     f.save("sides.svg")
 
 
+def orange_arrow(f, x0, y0, x1, y1):
+    """The tracked piece's path: orange on a dark halo (house style), ending at (x1, y1)."""
+    d = math.hypot(x1 - x0, y1 - y0)
+    ux, uy = (x1 - x0) / d, (y1 - y0) / d
+    x0, y0 = x0 + ux * 16, y0 + uy * 16              # start clear of the piece
+    hl, hw = 18, 11                                  # head length and half width
+    bx, by = x1 - ux * hl, y1 - uy * hl
+    head = f"M{x1:.1f},{y1:.1f} L{bx - uy * hw:.1f},{by + ux * hw:.1f} L{bx + uy * hw:.1f},{by - ux * hw:.1f} Z"
+    f.add(f'<line x1="{x0:.1f}" y1="{y0:.1f}" x2="{bx:.1f}" y2="{by:.1f}" stroke="#26262a" '
+          'stroke-width="13" stroke-linecap="round"/>')
+    f.add(f'<path d="{head}" fill="#26262a" stroke="#26262a" stroke-width="5" stroke-linejoin="round"/>')
+    f.add(f'<line x1="{x0:.1f}" y1="{y0:.1f}" x2="{bx + ux * 2:.1f}" y2="{by + uy * 2:.1f}" stroke="#f08a24" '
+          'stroke-width="8" stroke-linecap="round"/>')
+    f.add(f'<path d="{head}" fill="#f08a24"/>')
+
+
 def fig_corner():
     before = model.run(model.inverse(model.CORNER_IN))
+    after = model.run(model.CORNER_IN, before)
     f = Fig(720, 300, "A top-layer triangle goes up from the face right under its place")
     show = lambda home: home in CROSS + model.TOP_FACES
+    track = (1, 1, 1)                                    # the triangle that goes up, by its home
+    src = [p for p in before if before[p][0] == track][0]
+    dst = [p for p in after if after[p][0] == track][0]
     for j, st in enumerate((before, None)):
         o = Octa(f, 180 + 360 * j, 160, 110)
-        o.body(st, show, [(1, -1, 1)] if j == 0 else [(1, 1, 1)])
+        o.body(st, show, [src] if j == 0 else [dst])
+        if j == 0:                                       # arrow from its triangle to its place, from the model
+            mid = lambda p: o.pt(mulk(1 / 3, p))          # centre of the face triangle at p
+            orange_arrow(f, *mid(src), *mid(dst))
     f.add('<path d="M330,165 L382,165" class="arrow" stroke-width="5" marker-end="url(#ah)"/>')
     f.text(180, 28, "below its place", size=18, bold=True)
     f.text(540, 28, "after D′ R′ D R", size=18, bold=True)

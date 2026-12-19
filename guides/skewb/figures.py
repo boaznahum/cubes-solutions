@@ -23,6 +23,7 @@ STYLE = """<style>
 .ln{stroke:#1f1f1c}.ink{fill:#1f1f1c}.muted{fill:#6b6a64}.body{fill:#26262a}
 .hot{stroke:#1f1f1c;fill:none}.track{stroke:#f08a24;fill:none}.arrow{stroke:#1f62c8;fill:none}.head{fill:#1f62c8}
 .case{stroke:#ffffff;fill:none}.mark{fill:#1f1f1c;stroke:#ffffff}
+.go{stroke:#f08a24;fill:none}.gohead{fill:#f08a24;stroke:#1f1f1c;stroke-width:1.5}.gohalo{stroke:#1f1f1c;fill:none}
 text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 @media screen and (prefers-color-scheme: dark){
 .ink{fill:#ecebe6}.muted{fill:#a6a49b}.body{fill:#0d0d0f}
@@ -178,6 +179,72 @@ def check_arrows():
     print("ok  every turn arrow points the way the model turns")
 
 
+# ---------------------------------------------------------------- where-it-goes arrows (orange)
+# Not turn arrows (those are blue): an orange arrow with a dark halo runs from a piece in the before
+# picture to where the model puts it (as the reader holds the puzzle at the end).
+
+def where_to(seq):
+    """Piece position -> where the model puts that piece, on the puzzle itself: whole-puzzle turns in the
+    sequence are undone at the end, so e.g. the star algorithm reads back -> top -> front -> back."""
+    turns = [x for x in seq.split() if x.rstrip("'2") in m.WHOLE]
+    lab = m.run(seq + " " + m.inverse(" ".join(turns)), m.LABELLED)
+    out = {lab[(q, q)][0]: q for q in m.FACES}
+    out.update({lab[(d, m.faces_of(d)[0])][0]: d for d in m.CORNERS})
+    return out
+
+
+def piece_pt(p, view, ox, oy, s):
+    """Middle of piece p's visible stickers in this view, or None if none shows."""
+    T = VIEWS[view]
+    xy = [proj(T(q), ox, oy, s) for pl in m.PLACES if pl[0] == p and visible(view, pl[1]) for q in sticker_poly(pl)]
+    if not xy:
+        return None
+    return sum(a for a, _ in xy) / len(xy), sum(b for _, b in xy) / len(xy)
+
+
+def go_arrow(f, p0, p1, c=None, bend=0.3, w=4.5, gap=5):
+    """Orange arrow from p0 to p1 along a curve (control point c, or bent sideways by `bend`)."""
+    (x0, y0), (x1, y1) = p0, p1
+    if c is None:
+        c = ((x0 + x1) / 2 - (y1 - y0) * bend, (y0 + y1) / 2 + (x1 - x0) * bend)
+    hl = 3.0 * w + 6
+    curve = [((1 - t) ** 2 * x0 + 2 * t * (1 - t) * c[0] + t * t * x1,
+              (1 - t) ** 2 * y0 + 2 * t * (1 - t) * c[1] + t * t * y1) for t in (i / 40 for i in range(41))]
+    body = [q for q in curve if math.hypot(q[0] - x1, q[1] - y1) > 0.75 * hl and math.hypot(q[0] - x0, q[1] - y0) > gap]
+    if len(body) < 2:
+        return
+    d = "M" + " L".join(f"{a:.1f},{b:.1f}" for a, b in body)
+    f.p.append(f'<path d="{d}" class="gohalo" stroke-width="{w + 3.5}" stroke-linecap="round" stroke-linejoin="round"/>')
+    f.p.append(f'<path d="{d}" class="go" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round"/>')
+    bx, by = body[-1]
+    ang = math.atan2(y1 - by, x1 - bx)
+    l, r = ang + 2.65, ang - 2.65
+    f.p.append(f'<path d="M{x1:.1f},{y1:.1f} L{x1 + hl*math.cos(l):.1f},{y1 + hl*math.sin(l):.1f} '
+               f'L{x1 + hl*math.cos(r):.1f},{y1 + hl*math.sin(r):.1f} Z" class="gohead" stroke-linejoin="round"/>')
+
+
+def go_arrows(f, seq, pieces, views, s, dip=1.9):
+    """For each piece in `pieces` that the sequence moves: an arrow in the first view (view, ox, oy) that shows
+    both ends; if none does, a curve under the pictures from one view to the other."""
+    to = where_to(seq)
+    n = 0
+    for p in pieces:
+        q = to[p]
+        if q == p:
+            continue
+        both = [(v, ox, oy) for v, ox, oy in views if piece_pt(p, v, ox, oy, s) and piece_pt(q, v, ox, oy, s)]
+        if both:
+            v, ox, oy = both[0]
+            go_arrow(f, piece_pt(p, v, ox, oy, s), piece_pt(q, v, ox, oy, s))
+        else:
+            a = next(piece_pt(p, v, ox, oy, s) for v, ox, oy in views if piece_pt(p, v, ox, oy, s))
+            b = next(piece_pt(q, v, ox, oy, s) for v, ox, oy in views if piece_pt(q, v, ox, oy, s))
+            yb = max(a[1], b[1]) + dip * s
+            go_arrow(f, a, b, c=((a[0] + b[0]) / 2, yb))
+        n += 1
+    return n                                  # 0 for a twist in place: no arrow
+
+
 # ---------------------------------------------------------------- layout helpers
 
 def changed(a, b):
@@ -221,13 +288,21 @@ def front_label(f, x, y, s, text="front"):
     f.text(fx, fy + 26, text, 17, True)
 
 
-def pair(f, st, x, y, s, views=("front", "back"), **kw):
-    """Two views of one state, side by side, centred on x."""
-    gap = 3.9 * s
-    for i, v in enumerate(views):
-        cx = x + (i - 0.5) * gap
+def pair_at(x, y, s, views=("front", "back")):
+    return [(v, x + (i - 0.5) * 3.9 * s, y) for i, v in enumerate(views)]
+
+
+def pair(f, st, x, y, s, views=("front", "back"), go=None, **kw):
+    """Two views of one state, side by side, centred on x. go = a sequence: orange arrows from each centre
+    it moves to where it goes."""
+    for v, cx, _ in pair_at(x, y, s, views):
         cube(f, st, cx, y, s, view=v, **kw)
         f.text(cx, y + 2.05 * s, VIEW_LABEL[v], 15, cls="muted")
+    if go:
+        to = where_to(go)
+        assert {(p, q) for p, q in to.items() if p != q} == {(m.B, m.U), (m.U, m.F), (m.F, m.B)} or \
+            {(p, q) for p, q in to.items() if p != q} == {(m.U, m.B), (m.B, m.F), (m.F, m.U)}, go   # centres only
+        go_arrows(f, go, m.FACES, pair_at(x, y, s, views), s)
 
 
 def centres(st):
@@ -348,6 +423,7 @@ def rows_fig(name, rows, label, h=250, s=40):
         for x, v in zip(xs, views):
             cube(f, st, x, cy, s, view=v, track={m.piece_at(st, trk)}, grey=grey_but(st, keep))
             f.text(x, cy + 2.05 * s, VIEW_LABEL[v], 16, cls="muted")
+        go_arrows(f, moves, [m.piece_at(st, trk)], [(v, x, cy) for x, v in zip(xs, views)], s)
         ax = 420 if len(views) == 2 else 330
         move_arrow(f, ax, cy, say(moves), length=110)
         moved = {p for p in changed(st, after) if p in m.CORNERS and m.colours_of(after, p) in keep}
@@ -489,7 +565,7 @@ def fig_centres():
     after = m.run(m.STAR, a)
     f = Fig(420, 540, "The yellow centre at the back, seen turned half round, outlined in orange. After the star "
                       "algorithm it is on top")
-    before_after(f, a, after, "star algorithm", s, dict(track={m.B}), dict(hot=changed(a, after) & set(m.FACES),
+    before_after(f, a, after, "star algorithm", s, dict(track={m.B}, go=m.STAR), dict(hot=changed(a, after) & set(m.FACES),
                                                                             track={m.U}))
     f.save("s3.svg")
     go, half = s4_cases()
@@ -501,7 +577,7 @@ def fig_centres():
              "first; then the star algorithm solves the puzzle")):
         after = m.run(pre + m.STAR, st)
         f = Fig(420, 540, label)
-        before_after(f, st, after, ("half round, " if pre else "") + "star algorithm", s, dict(track={m.U}),
+        before_after(f, st, after, ("half round, " if pre else "") + "star algorithm", s, dict(track={m.U}, go=pre + m.STAR),
                      dict(hot=changed(m.run(pre, st), after) & set(m.FACES)))
         f.save(name)
     assert m.is_solved(m.run(m.STAR, go)) and m.is_solved(m.run("y2 " + m.STAR, half))
@@ -523,6 +599,7 @@ def cheat_row(name, label, title, moves, st, views, trk, keep, s=38):
         cube(f, st, x, cy, s, view=v, track={m.piece_at(st, trk)}, grey=grey_but(st, keep))
         if two:
             f.text(x, cy + 2.05 * s, VIEW_LABEL[v], 18, cls="muted")
+    go_arrows(f, moves, [m.piece_at(st, trk)], [(v, x, cy) for x, v in zip(xs, views)], s)
     xa = w - 1.7 * s - 6
     moved = {p for p in changed(st, after) if p in m.CORNERS and m.colours_of(after, p) in keep}
     tp = m.piece_at(after, trk)
@@ -581,7 +658,7 @@ def fig_cheat():
     a = s3_case()
     after = m.run(m.STAR, a)
     cheat_ba("cheat-s3.svg", "The yellow centre (orange) at the back. After the star algorithm it is on top", a,
-             after, ["star", "algorithm"], dict(track={m.B}), dict(hot=changed(a, after) & set(m.FACES), track={m.U}))
+             after, ["star", "algorithm"], dict(track={m.B}, go=m.STAR), dict(hot=changed(a, after) & set(m.FACES), track={m.U}))
     go, half = s4_cases()
     for name, st, pre, lines, label in (
             ("cheat-s4-go.svg", go, "", ["star", "algorithm"], "On its side, the top centre (orange) belongs in "
@@ -589,7 +666,7 @@ def fig_cheat():
             ("cheat-s4-half.svg", half, "y2 ", ["half round,", "star algorithm"], "The top centre (orange) belongs "
              "at the back. After half round and the star algorithm every centre is right")):
         after = m.run(pre + m.STAR, st)
-        cheat_ba(name, label, st, after, lines, dict(track={m.U}), dict(hot=changed(m.run(pre, st), after) & set(m.FACES)))
+        cheat_ba(name, label, st, after, lines, dict(track={m.U}, go=pre + m.STAR), dict(hot=changed(m.run(pre, st), after) & set(m.FACES)))
 
 
 # ---------------------------------------------------------------- animations (anim.js)

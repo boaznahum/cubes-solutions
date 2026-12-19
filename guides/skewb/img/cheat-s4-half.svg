@@ -2,6 +2,7 @@
 .ln{stroke:#1f1f1c}.ink{fill:#1f1f1c}.muted{fill:#6b6a64}.body{fill:#26262a}
 .hot{stroke:#1f1f1c;fill:none}.track{stroke:#f08a24;fill:none}.arrow{stroke:#1f62c8;fill:none}.head{fill:#1f62c8}
 .case{stroke:#ffffff;fill:none}.mark{fill:#1f1f1c;stroke:#ffffff}
+.go{stroke:#f08a24;fill:none}.gohead{fill:#f08a24;stroke:#1f1f1c;stroke-width:1.5}.gohalo{stroke:#1f1f1c;fill:none}
 text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 @media screen and (prefers-color-scheme: dark){
 .ink{fill:#ecebe6}.muted{fill:#a6a49b}.body{fill:#0d0d0f}
@@ -48,6 +49,15 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 <polygon points="199.5,27.7 240.5,23.0 253.1,38.3 212.1,43.0" class="ln" fill="none" stroke-width="6.5" stroke-linejoin="round"/>
 <polygon points="199.5,27.7 240.5,23.0 253.1,38.3 212.1,43.0" class="track" fill="none" stroke-width="3.6" stroke-linejoin="round"/>
 <text x="226" y="132" font-size="15" class="muted" text-anchor="middle">half round</text>
+<path d="M221.9,37.0 L221.1,37.8 L220.3,38.6 L219.6,39.5 L218.9,40.3 L218.2,41.2 L217.6,42.1 L216.9,43.0 L216.3,43.9 L215.8,44.8 L215.3,45.7 L214.8,46.6 L214.3,47.6 L213.8,48.5 L213.4,49.5 L213.1,50.5 L212.7,51.5 L212.4,52.5 L212.1,53.5 L211.8,54.5 L211.6,55.5 L211.4,56.6 L211.2,57.6" class="gohalo" stroke-width="8.0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M221.9,37.0 L221.1,37.8 L220.3,38.6 L219.6,39.5 L218.9,40.3 L218.2,41.2 L217.6,42.1 L216.9,43.0 L216.3,43.9 L215.8,44.8 L215.3,45.7 L214.8,46.6 L214.3,47.6 L213.8,48.5 L213.4,49.5 L213.1,50.5 L212.7,51.5 L212.4,52.5 L212.1,53.5 L211.8,54.5 L211.6,55.5 L211.4,56.6 L211.2,57.6" class="go" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M211.6,72.3 L201.9,55.4 L220.3,54.9 Z" class="gohead" stroke-linejoin="round"/>
+<path d="M83.4,68.4 L84.2,67.6 L85.0,66.7 L85.7,65.9 L86.4,65.0 L87.1,64.2 L87.8,63.3 L88.4,62.4 L89.0,61.5 L89.5,60.6 L90.1,59.7 L90.6,58.7 L91.0,57.8 L91.5,56.8 L91.9,55.9 L92.3,54.9 L92.6,53.9 L92.9,52.9 L93.2,51.9 L93.5,50.9 L93.7,49.8 L93.9,48.8 L94.1,47.7" class="gohalo" stroke-width="8.0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M83.4,68.4 L84.2,67.6 L85.0,66.7 L85.7,65.9 L86.4,65.0 L87.1,64.2 L87.8,63.3 L88.4,62.4 L89.0,61.5 L89.5,60.6 L90.1,59.7 L90.6,58.7 L91.0,57.8 L91.5,56.8 L91.9,55.9 L92.3,54.9 L92.6,53.9 L92.9,52.9 L93.2,51.9 L93.5,50.9 L93.7,49.8 L93.9,48.8 L94.1,47.7" class="go" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M93.7,33.0 L103.4,49.9 L85.0,50.4 Z" class="gohead" stroke-linejoin="round"/>
+<path d="M205.0,78.5 L201.7,81.3 L198.4,84.0 L195.0,86.5 L191.7,88.8 L188.4,91.0 L185.1,93.0 L181.8,94.9 L178.5,96.6 L175.1,98.1 L171.8,99.5 L168.5,100.7 L165.2,101.7 L161.9,102.6 L158.6,103.4 L155.3,103.9 L151.9,104.3 L148.6,104.6 L145.3,104.6 L142.0,104.6 L138.7,104.3 L135.4,103.9 L132.1,103.4 L128.7,102.6 L125.4,101.7 L122.1,100.7 L118.8,99.5 L115.5,98.1 L112.2,96.6 L108.8,94.9 L105.5,93.0 L102.2,91.0 L98.9,88.8 L95.6,86.5 L92.3,84.0" class="gohalo" stroke-width="8.0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M205.0,78.5 L201.7,81.3 L198.4,84.0 L195.0,86.5 L191.7,88.8 L188.4,91.0 L185.1,93.0 L181.8,94.9 L178.5,96.6 L175.1,98.1 L171.8,99.5 L168.5,100.7 L165.2,101.7 L161.9,102.6 L158.6,103.4 L155.3,103.9 L151.9,104.3 L148.6,104.6 L145.3,104.6 L142.0,104.6 L138.7,104.3 L135.4,103.9 L132.1,103.4 L128.7,102.6 L125.4,101.7 L122.1,100.7 L118.8,99.5 L115.5,98.1 L112.2,96.6 L108.8,94.9 L105.5,93.0 L102.2,91.0 L98.9,88.8 L95.6,86.5 L92.3,84.0" class="go" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M79.0,72.3 L98.0,76.8 L85.9,90.6 Z" class="gohead" stroke-linejoin="round"/>
 <path d="M40,148 L40,174" class="arrow" stroke-width="5"/><path d="M40,186 L30,170 L50,170 Z" class="head"/>
 <text x="62" y="161" font-size="22" font-weight="600" class="ink" text-anchor="start">half round,</text>
 <text x="62" y="187" font-size="22" font-weight="600" class="ink" text-anchor="start">star algorithm</text>

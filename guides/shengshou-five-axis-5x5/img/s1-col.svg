@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" role="img" aria-label="TB R TB. Before: the green piece left of the red middle and the red piece left of the green middle are in each other's places. After: the green piece left of the red middle and the red piece left of the green middle swap; the two above and below the red middle swap too. Only those pieces and the middles are coloured."><style>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" role="img" aria-label="TB R TB. Before: the green piece left of the red middle and the red piece left of the green middle are in each other's places. After: the green piece left of the red middle and the red piece left of the green middle swap; the two above and below the red middle swap too. Only those pieces and the middles are coloured. Two-headed orange arrows: the pieces that swap."><style>
 .ln{stroke:#1f1f1c}.ink{fill:#1f1f1c}.muted{fill:#6b6a64}
 .hot{stroke:#ffffff;fill:none}.track{stroke:#f08a24;fill:none}.arrow{stroke:#6b6a64;fill:none}.frame{stroke:#9a988f}.head{fill:#6b6a64}
 .turn{stroke:#1f62c8;fill:none}.thead{fill:#1f62c8}
@@ -165,6 +165,11 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 <polygon points="464.0,186.3 481.4,208.9 500.5,232.1 521.1,254.6 542.7,275.1 564.3,293.3 585.0,309.4 585.0,280.8 585.0,249.8 585.0,216.2 585.0,181.4 585.0,146.8 585.0,113.7 564.3,92.2 542.7,69.9 521.1,47.8 500.5,26.9 481.4,7.9 464.0,-9.4 460.7,20.3 458.2,52.2 457.2,86.1 458.2,120.6 460.7,154.3" fill="none" stroke="#26262a" stroke-width="2.6" stroke-linejoin="round"/>
 <polygon points="585.0,309.4 605.7,293.3 627.3,275.1 648.9,254.6 669.5,232.1 688.6,208.9 706.0,186.3 709.3,154.3 711.8,120.6 712.8,86.1 711.8,52.2 709.3,20.3 706.0,-9.4 688.6,7.9 669.5,26.9 648.9,47.8 627.3,69.9 605.7,92.2 585.0,113.7 585.0,146.8 585.0,181.4 585.0,216.2 585.0,249.8 585.0,280.8" fill="none" stroke="#26262a" stroke-width="2.6" stroke-linejoin="round"/>
 </g><rect x="460.0" y="26.3" width="250.0" height="247.4" rx="10" class="frame" fill="none" stroke-width="2" stroke-dasharray="6 5"/>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#f08a24"/></marker><marker id="ah2" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f08a24"/></marker></defs>
+<line x1="205.9" y1="186.4" x2="205.9" y2="120.7" stroke="#26262a" stroke-width="7" stroke-linecap="round"/>
+<line x1="205.9" y1="186.4" x2="205.9" y2="120.7" stroke="#f08a24" stroke-width="4" stroke-linecap="round" marker-end="url(#ah)" marker-start="url(#ah2)"/>
+<line x1="158.2" y1="182.6" x2="42.3" y2="123.6" stroke="#26262a" stroke-width="7" stroke-linecap="round"/>
+<line x1="158.2" y1="182.6" x2="42.3" y2="123.6" stroke="#f08a24" stroke-width="4" stroke-linecap="round" marker-end="url(#ah)" marker-start="url(#ah2)"/>
 <text x="360" y="150" font-size="24" font-weight="700" class="ink" text-anchor="middle" xml:space="preserve" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">TB R TB</text>
 <line x1="300" y1="172" x2="404" y2="172" class="arrow" stroke-width="5"/>
 <polygon points="420,172 400,161 400,183" class="head"/>

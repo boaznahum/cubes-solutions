@@ -48,6 +48,12 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 <polygon points="150.0,159.6 174.9,174.0 150.0,188.4 125.1,174.0" class="track" fill="none" stroke-width="4.5" stroke-linejoin="round"/>
 <polygon points="123.7,205.2 148.6,219.6 148.6,190.8 123.7,176.4" class="track" fill="none" stroke-width="4.5" stroke-linejoin="round"/>
 <polygon points="176.3,205.2 176.3,176.4 151.4,190.8 151.4,219.6" class="track" fill="none" stroke-width="4.5" stroke-linejoin="round"/>
+<path d="M106.3,139.5 Q183.3,122.8 156.5,163.9" fill="none" stroke="#1f1f1c" stroke-width="10.1" stroke-linecap="round"/>
+<path d="M150.0,174.0 L149.8,158.0 L164.7,167.7 Z" fill="#1f1f1c" stroke="#1f1f1c" stroke-width="4" stroke-linejoin="round"/>
+<path d="M94.6,142.0 L105.7,130.5 L109.4,147.9 Z" fill="#1f1f1c" stroke="#1f1f1c" stroke-width="4" stroke-linejoin="round"/>
+<path d="M106.3,139.5 Q183.3,122.8 156.5,163.9" fill="none" stroke="#f08a24" stroke-width="6.1" stroke-linecap="round"/>
+<path d="M150.0,174.0 L149.8,158.0 L164.7,167.7 Z" fill="#f08a24"/>
+<path d="M94.6,142.0 L105.7,130.5 L109.4,147.9 Z" fill="#f08a24"/>
 <text x="450" y="34" font-size="19" font-weight="600" class="ink" text-anchor="middle">2. after E</text>
 <text x="450" y="56" font-size="14" class="muted" text-anchor="middle">only the middle moved</text>
 <polygon points="450.0,94.0 533.1,142.0 450.0,190.0 366.9,142.0" class="body"/>

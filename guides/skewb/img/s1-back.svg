@@ -2,6 +2,7 @@
 .ln{stroke:#1f1f1c}.ink{fill:#1f1f1c}.muted{fill:#6b6a64}.body{fill:#26262a}
 .hot{stroke:#1f1f1c;fill:none}.track{stroke:#f08a24;fill:none}.arrow{stroke:#1f62c8;fill:none}.head{fill:#1f62c8}
 .case{stroke:#ffffff;fill:none}.mark{fill:#1f1f1c;stroke:#ffffff}
+.go{stroke:#f08a24;fill:none}.gohead{fill:#f08a24;stroke:#1f1f1c;stroke-width:1.5}.gohalo{stroke:#1f1f1c;fill:none}
 text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 @media screen and (prefers-color-scheme: dark){
 .ink{fill:#ecebe6}.muted{fill:#a6a49b}.body{fill:#0d0d0f}
@@ -49,6 +50,9 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 <polygon points="245.4,176.3 262.1,164.5 245.4,143.2" class="track" fill="none" stroke-width="3.6" stroke-linejoin="round"/>
 <polygon points="244.9,176.4 244.9,143.3 213.4,170.1" class="track" fill="none" stroke-width="3.6" stroke-linejoin="round"/>
 <text x="230" y="206" font-size="16" class="muted" text-anchor="middle">half round</text>
+<path d="M241.6,155.7 L241.1,153.6 L240.6,151.5 L240.0,149.4 L239.4,147.4 L238.8,145.4 L238.1,143.5 L237.3,141.6 L236.6,139.7 L235.7,137.9 L234.9,136.1 L233.9,134.3 L233.0,132.6 L232.0,130.9 L230.9,129.3 L229.8,127.6 L228.6,126.1 L227.4,124.5 L226.2,123.0 L224.9,121.6 L223.6,120.1 L222.2,118.7 L220.8,117.4 L219.3,116.1 L217.8,114.8 L216.2,113.5 L214.6,112.3 L213.0,111.1 L211.3,110.0 L209.5,108.9 L207.7,107.8" class="gohalo" stroke-width="8.0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M241.6,155.7 L241.1,153.6 L240.6,151.5 L240.0,149.4 L239.4,147.4 L238.8,145.4 L238.1,143.5 L237.3,141.6 L236.6,139.7 L235.7,137.9 L234.9,136.1 L233.9,134.3 L233.0,132.6 L232.0,130.9 L230.9,129.3 L229.8,127.6 L228.6,126.1 L227.4,124.5 L226.2,123.0 L224.9,121.6 L223.6,120.1 L222.2,118.7 L220.8,117.4 L219.3,116.1 L217.8,114.8 L216.2,113.5 L214.6,112.3 L213.0,111.1 L211.3,110.0 L209.5,108.9 L207.7,107.8" class="go" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M193.9,101.4 L213.4,100.3 L205.6,117.0 Z" class="gohead" stroke-linejoin="round"/>
 <path d="M365,124.0 L459,124.0" class="arrow" stroke-width="5"/><path d="M475,124.0 L455,112.0 L455,136.0 Z" class="head"/>
 <text x="420" y="60" font-size="20" font-weight="600" class="ink" text-anchor="middle">half round</text>
 <text x="420" y="84" font-size="20" font-weight="600" class="ink" text-anchor="middle">Right up (R)</text>

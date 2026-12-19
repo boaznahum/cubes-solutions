@@ -2,6 +2,7 @@
 .ln{stroke:#1f1f1c}.ink{fill:#1f1f1c}.muted{fill:#6b6a64}.body{fill:#26262a}
 .hot{stroke:#1f1f1c;fill:none}.track{stroke:#f08a24;fill:none}.arrow{stroke:#1f62c8;fill:none}.head{fill:#1f62c8}
 .case{stroke:#ffffff;fill:none}.mark{fill:#1f1f1c;stroke:#ffffff}
+.go{stroke:#f08a24;fill:none}.gohead{fill:#f08a24;stroke:#1f1f1c;stroke-width:1.5}.gohalo{stroke:#1f1f1c;fill:none}
 text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 @media screen and (prefers-color-scheme: dark){
 .ink{fill:#ecebe6}.muted{fill:#a6a49b}.body{fill:#0d0d0f}
@@ -29,6 +30,9 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 <polygon points="23.6,90.2 23.6,121.6 53.6,96.2" class="ln" fill="none" stroke-width="6.5" stroke-linejoin="round"/>
 <polygon points="23.8,89.7 39.7,78.5 53.7,95.7" class="track" fill="none" stroke-width="3.6" stroke-linejoin="round"/>
 <polygon points="23.6,90.2 23.6,121.6 53.6,96.2" class="track" fill="none" stroke-width="3.6" stroke-linejoin="round"/>
+<path d="M37.4,101.6 L37.9,103.6 L38.3,105.6 L38.9,107.5 L39.4,109.5 L40.1,111.3 L40.7,113.2 L41.4,115.0 L42.2,116.8 L42.9,118.5 L43.8,120.2 L44.7,121.9 L45.6,123.5 L46.5,125.1 L47.5,126.7 L48.6,128.2 L49.7,129.7 L50.8,131.2 L52.0,132.6 L53.2,134.0 L54.5,135.4 L55.8,136.7 L57.1,138.0 L58.5,139.2 L60.0,140.5 L61.5,141.7 L63.0,142.8 L64.6,143.9 L66.2,145.0 L67.8,146.0" class="gohalo" stroke-width="8.0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M37.4,101.6 L37.9,103.6 L38.3,105.6 L38.9,107.5 L39.4,109.5 L40.1,111.3 L40.7,113.2 L41.4,115.0 L42.2,116.8 L42.9,118.5 L43.8,120.2 L44.7,121.9 L45.6,123.5 L46.5,125.1 L47.5,126.7 L48.6,128.2 L49.7,129.7 L50.8,131.2 L52.0,132.6 L53.2,134.0 L54.5,135.4 L55.8,136.7 L57.1,138.0 L58.5,139.2 L60.0,140.5 L61.5,141.7 L63.0,142.8 L64.6,143.9 L66.2,145.0 L67.8,146.0" class="go" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M82.6,153.2 L63.2,154.0 L71.1,137.4 Z" class="gohead" stroke-linejoin="round"/>
 <polygon points="416.7,143.8 416.7,79.0 383.9,102.1 383.9,166.9" class="body"/>
 <polygon points="416.1,143.1 401.4,153.5 416.1,113.9" fill="#c9c7c0" class="ln" stroke-width="1"/>
 <polygon points="384.4,165.5 399.2,155.1 384.4,136.3" fill="#d8312c" class="ln" stroke-width="1"/>

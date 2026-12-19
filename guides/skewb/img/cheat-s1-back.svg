@@ -2,6 +2,7 @@
 .ln{stroke:#1f1f1c}.ink{fill:#1f1f1c}.muted{fill:#6b6a64}.body{fill:#26262a}
 .hot{stroke:#1f1f1c;fill:none}.track{stroke:#f08a24;fill:none}.arrow{stroke:#1f62c8;fill:none}.head{fill:#1f62c8}
 .case{stroke:#ffffff;fill:none}.mark{fill:#1f1f1c;stroke:#ffffff}
+.go{stroke:#f08a24;fill:none}.gohead{fill:#f08a24;stroke:#1f1f1c;stroke-width:1.5}.gohalo{stroke:#1f1f1c;fill:none}
 text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 @media screen and (prefers-color-scheme: dark){
 .ink{fill:#ecebe6}.muted{fill:#a6a49b}.body{fill:#0d0d0f}
@@ -49,6 +50,9 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 <polygon points="222.0,166.5 237.9,155.3 222.0,135.0" class="track" fill="none" stroke-width="3.6" stroke-linejoin="round"/>
 <polygon points="221.5,166.5 221.5,135.1 191.6,160.6" class="track" fill="none" stroke-width="3.6" stroke-linejoin="round"/>
 <text x="207" y="195" font-size="18" class="muted" text-anchor="middle">half round</text>
+<path d="M218.4,146.9 L217.9,144.9 L217.5,142.9 L216.9,141.0 L216.4,139.0 L215.7,137.2 L215.1,135.3 L214.4,133.5 L213.6,131.7 L212.8,130.0 L212.0,128.3 L211.1,126.6 L210.2,125.0 L209.3,123.4 L208.2,121.8 L207.2,120.3 L206.1,118.8 L205.0,117.3 L203.8,115.9 L202.6,114.5 L201.3,113.1 L200.0,111.8 L198.6,110.5 L197.2,109.3 L195.8,108.0 L194.3,106.8 L192.8,105.7 L191.2,104.6 L189.6,103.5 L188.0,102.4" class="gohalo" stroke-width="8.0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M218.4,146.9 L217.9,144.9 L217.5,142.9 L216.9,141.0 L216.4,139.0 L215.7,137.2 L215.1,135.3 L214.4,133.5 L213.6,131.7 L212.8,130.0 L212.0,128.3 L211.1,126.6 L210.2,125.0 L209.3,123.4 L208.2,121.8 L207.2,120.3 L206.1,118.8 L205.0,117.3 L203.8,115.9 L202.6,114.5 L201.3,113.1 L200.0,111.8 L198.6,110.5 L197.2,109.3 L195.8,108.0 L194.3,106.8 L192.8,105.7 L191.2,104.6 L189.6,103.5 L188.0,102.4" class="go" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M173.1,95.3 L192.6,94.5 L184.6,111.1 Z" class="gohead" stroke-linejoin="round"/>
 <polygon points="536.7,143.8 536.7,79.0 503.9,102.1 503.9,166.9" class="body"/>
 <polygon points="536.1,143.1 521.4,153.5 536.1,113.9" fill="#c9c7c0" class="ln" stroke-width="1"/>
 <polygon points="504.4,165.5 519.2,155.1 504.4,136.3" fill="#c9c7c0" class="ln" stroke-width="1"/>

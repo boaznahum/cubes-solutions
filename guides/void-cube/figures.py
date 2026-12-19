@@ -122,6 +122,57 @@ def arrow3d(f, path, ox, oy, s, cls="arrow", head="head", w=6):
                f'L{x1 + 18*math.cos(r):.1f},{y1 + 18*math.sin(r):.1f} Z" class="{head}"/>')
 
 
+def travel_arrow(f, a, c, b, ox, oy, s, both=False):
+    """An orange arrow (dark halo) showing where a piece goes: a curve from point a, bending
+    towards c, to point b (cube coordinates; a 3D quadratic curve projects to a 2D one).
+    Unlike the blue move arrows, it shows a piece's path, not a layer's turn.
+    both: heads at both ends (two pieces that swap)."""
+    (x0, y0), (cx, cy), (x1, y1) = (proj(v, ox, oy, s) for v in (a, c, b))
+    hl = 0.5 * s                                   # head length, in step with the picture
+
+    def head(xe, ye, xc, yc):                       # the tip at (xe, ye), coming from (xc, yc)
+        ang = math.atan2(ye - yc, xe - xc)
+        l, r = ang + 2.55, ang - 2.55
+        return (xe - 0.75 * hl * math.cos(ang), ye - 0.75 * hl * math.sin(ang),
+                f'M{xe:.1f},{ye:.1f} L{xe + hl*math.cos(l):.1f},{ye + hl*math.sin(l):.1f} '
+                f'L{xe + hl*math.cos(r):.1f},{ye + hl*math.sin(r):.1f} Z')
+    x1b, y1b, h1 = head(x1, y1, cx, cy)
+    heads = [h1]
+    if both:
+        x0, y0, h0 = head(x0, y0, cx, cy)
+        heads.append(h0)
+    d = f"M{x0:.1f},{y0:.1f} Q{cx:.1f},{cy:.1f} {x1b:.1f},{y1b:.1f}"
+    w = 0.19 * s
+    f.p.append(f'<path d="{d}" fill="none" stroke="#1f1f1c" stroke-width="{w + 4:.1f}" stroke-linecap="round"/>')
+    for h in heads:
+        f.p.append(f'<path d="{h}" fill="#1f1f1c" stroke="#1f1f1c" stroke-width="4" stroke-linejoin="round"/>')
+    f.p.append(f'<path d="{d}" fill="none" stroke="#f08a24" stroke-width="{w:.1f}" stroke-linecap="round"/>')
+    for h in heads:
+        f.p.append(f'<path d="{h}" fill="#f08a24"/>')
+
+
+def edge_travel(f, st, edge, seq, ox, oy, s):
+    """The arrow for the edge an insert puts in: from its top sticker to the front sticker of the
+    slot where the model puts it after seq."""
+    after = model.run(seq, st)
+    q = next(q for q in model.PIECES if after[q][0] == st[edge][0])
+    assert q[1] == 0 and q[2] == 1 and edge[1] == 1, (edge, q)   # a top edge into a front slot
+    a = (edge[0], 1.5, edge[2])
+    b = (q[0], 0.1, 1.5)
+    c = (q[0] * 1.15, 1.75, 1.75)                   # bend over the top front edge, above the slot
+    travel_arrow(f, a, c, b, ox, oy, s)
+    return q
+
+
+def swap_arrow(f, st, a, b, ox, oy, s):
+    """Two corners that swap: an arrow with two heads between their top stickers, bending back
+    over the hole. Checked: each one's home is the other's place."""
+    assert st[a][0] == b and st[b][0] == a
+    pa, pb = (a[0], 1.5, a[2]), (b[0], 1.5, b[2])
+    c = ((a[0] + b[0]) / 2, 1.5, (a[2] + b[2]) / 2 - 2.2)
+    travel_arrow(f, pa, c, pb, ox, oy, s, both=True)
+
+
 O = 1.75   # just off the faces, so arrows sit in front of the stickers
 E_PATH = [(-1.3, 0, O), (1.5, 0, O), (O, 0, 1.5), (O, 0, -1.3)]      # front -> right
 M_PATH = [(-0.02, 1.3, O), (-0.02, -1.3, O)]                           # front of M goes down
@@ -133,9 +184,10 @@ def changed(a, b):
 
 def fig_problem():
     f = Fig(420, 330, "A Void Cube from the front, right and above. Everything is solved except the two "
-                      "front top corners, which have swapped places; they are outlined in orange")
+                      "front top corners, which have swapped places; they are outlined in orange, with a two-headed arrow between them")
     st = model.parity_case()
     cube(f, st, 210, 165, 44, track=(model.UFL, model.UFR))
+    swap_arrow(f, st, model.UFL, model.UFR, 210, 165, 44)
     f.save("problem.svg")
 
 
@@ -216,6 +268,8 @@ def fig_example(cols, name):
         f.text(x, y + 34, title, 19, True)
         f.text(x, y + 56, sub, 14, cls="muted")
         cube(f, st, x, y + 190, s, hot=hot, track=track)
+        if track:
+            swap_arrow(f, st, *track, x, y + 190, s)
         if i and i % cols:                       # an arrow from the picture before, in the same row
             right_arrow(f, x - 150, y + 190)
     f.save(name)
@@ -228,11 +282,11 @@ def fig_fix_steps(cols, name):
     steps, end = model.fix_steps(p1)
     f = Fig(300 * cols, 310 * (6 // cols) + 10, "Re-solving the middle layer after E, in five inserts. In each picture the edge to put "
                       "in is outlined in orange and the edge it pushes out is outlined in white; that edge is the "
-                      "orange one in the next picture. 1: a yellow edge goes into the front right slot. "
+                      "orange one in the next picture; an orange arrow runs from the orange edge to the slot it goes into. 1: a yellow edge goes into the front right slot. "
                       "2: U2, then the left insert. 3: y2, then the right insert. 4: U2, then the left insert. "
                       "5: y2, then the right insert. 6: the middle layer is done and the yellow edge from "
                       "picture 1 is back on top")
-    s = 30
+    s = 34
     names = {model.RIGHT: "right", model.LEFT: "left"}
     turn = {1: "y", 2: "y2", 3: "y'"}
     uturn = {1: "U", 2: "U2", 3: "U'"}
@@ -248,14 +302,17 @@ def fig_fix_steps(cols, name):
             pre = [t for t in (turn.get(k % 4), uturn.get(u)) if t]
             title = f"{i + 1}. " + ", ".join(pre + [f"then {names[alg]}" if pre else names[alg]])
         slot = (1, 0, 1) if alg == model.RIGHT else (-1, 0, 1)
-        frames.append((held, title, alg, (slot,), (edge,)))
+        seq = " ".join(t for t in (uturn.get(u), alg) if t)
+        frames.append((held, title, alg, (slot,), (edge,), seq))
     yellow = next(p for p in model.PIECES if end[p][0] == first)
-    frames.append((end, "6. middle done", "the yellow edge is back on top", (), (yellow,)))
-    for i, (st, title, sub, hot, track) in enumerate(frames):
+    frames.append((end, "6. middle done", "the yellow edge is back on top", (), (yellow,), None))
+    for i, (st, title, sub, hot, track, seq) in enumerate(frames):
         x, y = 150 + 300 * (i % cols), 40 + 310 * (i // cols)
         f.text(x, y, title, 19, True)
         f.text(x, y + 22, sub, 14, cls="muted")
         cube(f, st, x, y + 150, s, out=hot, track=track)
+        if seq:                                  # orange arrow: where the orange edge goes
+            assert edge_travel(f, st, track[0], seq, x, y + 150, s) == hot[0]
     f.save(name)
 
 
@@ -281,6 +338,8 @@ def fig_ruwix(cols, name):
         f.text(x, y + 34, title, 19, True)
         f.text(x, y + 56, sub, 14, cls="muted")
         cube(f, st, x, y + 190, s, hot=hot, track=track)
+        if track:
+            swap_arrow(f, st, *track, x, y + 190, s)
         if i == 0:
             arrow3d(f, M_PATH, x, y + 190, s)
         if i == 2:

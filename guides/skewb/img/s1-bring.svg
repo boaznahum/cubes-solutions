@@ -2,6 +2,7 @@
 .ln{stroke:#1f1f1c}.ink{fill:#1f1f1c}.muted{fill:#6b6a64}.body{fill:#26262a}
 .hot{stroke:#1f1f1c;fill:none}.track{stroke:#f08a24;fill:none}.arrow{stroke:#1f62c8;fill:none}.head{fill:#1f62c8}
 .case{stroke:#ffffff;fill:none}.mark{fill:#1f1f1c;stroke:#ffffff}
+.go{stroke:#f08a24;fill:none}.gohead{fill:#f08a24;stroke:#1f1f1c;stroke-width:1.5}.gohalo{stroke:#1f1f1c;fill:none}
 text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 @media screen and (prefers-color-scheme: dark){
 .ink{fill:#ecebe6}.muted{fill:#a6a49b}.body{fill:#0d0d0f}
@@ -30,6 +31,9 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 <polygon points="60.7,95.5 77.5,83.7 92.2,101.8" class="track" fill="none" stroke-width="3.6" stroke-linejoin="round"/>
 <polygon points="60.6,96.0 60.6,129.1 92.1,102.3" class="track" fill="none" stroke-width="3.6" stroke-linejoin="round"/>
 <text x="110" y="206" font-size="16" class="muted" text-anchor="middle">as held</text>
+<path d="M75.1,108.0 L75.5,110.1 L76.0,112.2 L76.6,114.3 L77.2,116.3 L77.8,118.3 L78.5,120.2 L79.3,122.1 L80.1,124.0 L80.9,125.8 L81.8,127.6 L82.7,129.4 L83.7,131.1 L84.7,132.8 L85.7,134.4 L86.8,136.0 L88.0,137.6 L89.2,139.2 L90.4,140.7 L91.7,142.1 L93.0,143.6 L94.4,144.9 L95.8,146.3 L97.3,147.6 L98.8,148.9 L100.4,150.2 L102.0,151.4 L103.6,152.5 L105.3,153.7 L107.1,154.8 L108.9,155.8" class="gohalo" stroke-width="8.0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M75.1,108.0 L75.5,110.1 L76.0,112.2 L76.6,114.3 L77.2,116.3 L77.8,118.3 L78.5,120.2 L79.3,122.1 L80.1,124.0 L80.9,125.8 L81.8,127.6 L82.7,129.4 L83.7,131.1 L84.7,132.8 L85.7,134.4 L86.8,136.0 L88.0,137.6 L89.2,139.2 L90.4,140.7 L91.7,142.1 L93.0,143.6 L94.4,144.9 L95.8,146.3 L97.3,147.6 L98.8,148.9 L100.4,150.2 L102.0,151.4 L103.6,152.5 L105.3,153.7 L107.1,154.8 L108.9,155.8" class="go" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M122.7,162.3 L103.2,163.4 L111.0,146.7 Z" class="gohead" stroke-linejoin="round"/>
 <path d="M275,124.0 L369,124.0" class="arrow" stroke-width="5"/><path d="M385,124.0 L365,112.0 L365,136.0 Z" class="head"/>
 <text x="330" y="108" font-size="20" font-weight="600" class="ink" text-anchor="middle">Right down (R')</text>
 <polygon points="589.8,152.4 589.8,84.2 555.2,108.5 555.2,176.8" class="body"/>
@@ -79,6 +83,9 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 <polygon points="159.6,334.6 142.8,346.4 159.6,367.7" class="track" fill="none" stroke-width="3.6" stroke-linejoin="round"/>
 <polygon points="159.3,334.2 142.5,346.0 127.8,328.0" class="track" fill="none" stroke-width="3.6" stroke-linejoin="round"/>
 <text x="110" y="456" font-size="16" class="muted" text-anchor="middle">as held</text>
+<path d="M143.8,347.0 L142.3,348.4 L140.8,349.8 L139.4,351.3 L138.0,352.8 L136.7,354.2 L135.5,355.8 L134.3,357.3 L133.2,358.8 L132.1,360.4 L131.0,362.0 L130.0,363.6 L129.1,365.2 L128.2,366.9 L127.4,368.6 L126.6,370.2 L125.9,372.0 L125.2,373.7 L124.6,375.4 L124.0,377.2 L123.5,379.0 L123.0,380.8 L122.6,382.6 L122.3,384.4 L122.0,386.3 L121.7,388.2 L121.5,390.1 L121.3,392.0 L121.2,393.9 L121.2,395.9" class="gohalo" stroke-width="8.0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M143.8,347.0 L142.3,348.4 L140.8,349.8 L139.4,351.3 L138.0,352.8 L136.7,354.2 L135.5,355.8 L134.3,357.3 L133.2,358.8 L132.1,360.4 L131.0,362.0 L130.0,363.6 L129.1,365.2 L128.2,366.9 L127.4,368.6 L126.6,370.2 L125.9,372.0 L125.2,373.7 L124.6,375.4 L124.0,377.2 L123.5,379.0 L123.0,380.8 L122.6,382.6 L122.3,384.4 L122.0,386.3 L121.7,388.2 L121.5,390.1 L121.3,392.0 L121.2,393.9 L121.2,395.9" class="go" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M122.7,412.3 L112.0,396.0 L130.3,394.3 Z" class="gohead" stroke-linejoin="round"/>
 <path d="M275,374.0 L369,374.0" class="arrow" stroke-width="5"/><path d="M385,374.0 L365,362.0 L365,386.0 Z" class="head"/>
 <text x="330" y="358" font-size="20" font-weight="600" class="ink" text-anchor="middle">Right up (R)</text>
 <polygon points="589.8,402.4 589.8,334.2 555.2,358.5 555.2,426.8" class="body"/>

@@ -371,6 +371,53 @@ def face_arrow(tet, f, ccw=False, r=0.3):
                    'stroke="#fbfaf7" stroke-width="1.5"/>')
 
 
+def edge_spot(tet, e):
+    """Screen point of edge slot e: the middle of the edge if it faces you, else the middle of
+    the part of its strips you see."""
+    vs = sorted(model.EDGE_VERTS[e])
+    m = lerp(V[vs[0]], V[vs[1]], 0.5)
+    if tet.facing(m) > 0.2:
+        return tet.pt(m)
+    pts = []
+    for f in "FRLD":
+        strips = face_parts(f)[3]
+        if e in strips:
+            pts += [tet.pt(p) for p in dense(strips[e], 10) if tet.facing(p) > RUN_MIN]
+    return tuple(sum(c) / len(pts) for c in zip(*pts))
+
+
+def move_arrows(tet, before, after, pieces):
+    """Orange arrows (dark halo) from where each piece is in `before` to where it is in `after`,
+    both computed from the model. Drawn on the before picture."""
+    if not any('id="mh"' in q for q in tet.f.p):
+        tet.f.p.append('<defs><marker id="mh" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.2" '
+                       'markerHeight="3.2" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#f08a24" '
+                       'stroke="#1f1f1c" stroke-width="1.2"/></marker></defs>')
+    trips = [(model.where(before, pc)[0], model.where(after, pc)[0]) for pc in pieces]
+    trips = [(a, b) for a, b in trips if a != b]
+    spots = {e: edge_spot(tet, e) for ab in trips for e in ab}
+    if len(trips) > 1:              # a cycle: bow each arrow away from the cycle's middle, so they make a ring
+        cx = sum(p[0] for p in spots.values()) / len(spots)
+        cy = sum(p[1] for p in spots.values()) / len(spots)
+    else:
+        cx, cy = tet.ox, tet.oy - tet.s * tet.rot(puff((0.0, 0.0, 0.0)))[1]
+    for a, b in trips:
+        (x0, y0), (x1, y1) = spots[a], spots[b]
+        d = math.hypot(x1 - x0, y1 - y0)
+        ux, uy = (x1 - x0) / d, (y1 - y0) / d
+        x0, y0, x1, y1 = x0 + ux * 10, y0 + uy * 10, x1 - ux * 16, y1 - uy * 16
+        # bow the arrow a little away from the middle of the picture, so a cycle reads as a loop
+        mx, my = (x0 + x1) / 2, (y0 + y1) / 2
+        nx, ny = -uy, ux
+        if (mx - cx) * nx + (my - cy) * ny < 0:
+            nx, ny = -nx, -ny
+        qx, qy = mx + nx * 0.18 * d, my + ny * 0.18 * d
+        dd = f"M{x0:.1f},{y0:.1f} Q{qx:.1f},{qy:.1f} {x1:.1f},{y1:.1f}"
+        tet.f.p.append(f'<path d="{dd}" fill="none" stroke="#1f1f1c" stroke-width="9" stroke-linecap="round"/>')
+        tet.f.p.append(f'<path d="{dd}" fill="none" stroke="#f08a24" stroke-width="5" stroke-linecap="round" '
+                       'marker-end="url(#mh)"/>')
+
+
 def extent(rot):
     """Top and bottom of the drawing, in units of the size s (screen y goes down)."""
     ys = []
@@ -391,7 +438,12 @@ def pair(name, label, left, right, seq=None, notes=("before", "after"), w=600, s
     for x, (st, rot, kw), (a, b), n in ((w * 0.22, left, tops[0], notes[0]),
                                        (w * 0.78, right, tops[1], notes[1])):
         oy = 18 + (hi * s - (b - a) * s) / 2 - a * s
-        Tet(f, x, oy, s, rot).draw(st, **kw)
+        kw = dict(kw)
+        mv = kw.pop("moves", None)
+        t = Tet(f, x, oy, s, rot)
+        t.draw(st, **kw)
+        if mv:
+            move_arrows(t, st, *mv)
         mids.append(oy + (a + b) / 2 * s)
         f.text(x, h - 12, n, 16, cls="muted")
     y = sum(mids) / 2
@@ -490,7 +542,7 @@ def fig_step1():
         pair(f"step1-{nm}.svg",
              f"Step 1, from above the front: before, the green-yellow edge (outlined in orange) is at {e}, green "
              f"on the {dict(F='front', R='right', L='left')[case[1]]} face; after {seq} it is in the front's bottom",
-             (before, TOP, dict(colour=YELLOW_EDGES, track=(e,))),
+             (before, TOP, dict(colour=YELLOW_EDGES, track=(e,), moves=(after, ["FD"]))),
              (after, TOP, dict(colour=YELLOW_EDGES, track=("FD",))), seq)
 
 
@@ -565,7 +617,7 @@ def fig_step2():
              f"Step 2, algorithm {i}, from above the front: before, the three top edges are each in another edge's place; "
              f"the front right edge (outlined in orange) belongs {'on the front left' if i == 1 else 'at the back'}. "
              f"After {alg} all are home",
-             (before, TOP, dict(hot=others, track=("FR",))),
+             (before, TOP, dict(hot=others, track=("FR",), moves=(after, model.TOP))),
              (after, TOP, dict(hot=[e for e in model.TOP if e != dest], track=(dest,))), alg)
 
 
@@ -630,7 +682,12 @@ def mini(name, label, before, after, s=120, w=440):
     h = int((b - a) * s) + 16
     f = Fig(w, h, label)
     for x, (st, kw) in ((w * 0.24, before), (w * 0.76, after)):
-        Tet(f, x, 8 - a * s, s, TOP).draw(st, **kw)
+        kw = dict(kw)
+        mv = kw.pop("moves", None)
+        t = Tet(f, x, 8 - a * s, s, TOP)
+        t.draw(st, **kw)
+        if mv:
+            move_arrows(t, st, *mv)
     f.arrow(w * 0.44, h / 2, w * 0.56, h / 2)
     f.save(name)
 
@@ -640,13 +697,14 @@ def fig_cheat():
     before = model.run(model.inverse(seq))
     mini("cheat-step1.svg", f"Step 1, green on the right face: before, the green-yellow edge (outlined in orange) is on "
          f"the front's right side; after {seq} it is in the front's bottom",
-         (before, dict(colour=YELLOW_EDGES, track=("FR",))), (model.run(seq, before), dict(colour=YELLOW_EDGES, track=("FD",))))
+         (before, dict(colour=YELLOW_EDGES, track=("FR",), moves=(model.run(seq, before), ["FD"]))),
+         (model.run(seq, before), dict(colour=YELLOW_EDGES, track=("FD",))))
     for i, alg in ((1, model.ALG1), (2, model.ALG2)):
         before = model.run(model.inverse(alg))
         dest = "FL" if i == 1 else "RL"
         mini(f"cheat-alg{i}.svg", f"Algorithm {i}: before, the front right edge (outlined in orange) belongs "
              f"{'on the front left' if i == 1 else 'at the back'}; after {alg} all top edges are home",
-             (before, dict(track=("FR",))), (model.SOLVED, dict(track=(dest,))))
+             (before, dict(track=("FR",), moves=(model.SOLVED, model.TOP))), (model.SOLVED, dict(track=(dest,))))
     before = model.run(model.inverse(model.ALG3))
     mini("cheat-alg3.svg", f"Algorithm 3: before, the two front top edges are the wrong way round (outlined); "
          f"after {model.ALG3} all is solved",

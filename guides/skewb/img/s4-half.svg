@@ -2,6 +2,7 @@
 .ln{stroke:#1f1f1c}.ink{fill:#1f1f1c}.muted{fill:#6b6a64}.body{fill:#26262a}
 .hot{stroke:#1f1f1c;fill:none}.track{stroke:#f08a24;fill:none}.arrow{stroke:#1f62c8;fill:none}.head{fill:#1f62c8}
 .case{stroke:#ffffff;fill:none}.mark{fill:#1f1f1c;stroke:#ffffff}
+.go{stroke:#f08a24;fill:none}.gohead{fill:#f08a24;stroke:#1f1f1c;stroke-width:1.5}.gohalo{stroke:#1f1f1c;fill:none}
 text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 @media screen and (prefers-color-scheme: dark){
 .ink{fill:#ecebe6}.muted{fill:#a6a49b}.body{fill:#0d0d0f}
@@ -49,6 +50,15 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 <polygon points="249.5,85.7 290.5,81.0 303.1,96.3 262.1,101.0" class="ln" fill="none" stroke-width="6.5" stroke-linejoin="round"/>
 <polygon points="249.5,85.7 290.5,81.0 303.1,96.3 262.1,101.0" class="track" fill="none" stroke-width="3.6" stroke-linejoin="round"/>
 <text x="276" y="190" font-size="15" class="muted" text-anchor="middle">half round</text>
+<path d="M271.9,95.0 L271.1,95.8 L270.3,96.6 L269.6,97.5 L268.9,98.3 L268.2,99.2 L267.6,100.1 L266.9,101.0 L266.3,101.9 L265.8,102.8 L265.3,103.7 L264.8,104.6 L264.3,105.6 L263.8,106.5 L263.4,107.5 L263.1,108.5 L262.7,109.5 L262.4,110.5 L262.1,111.5 L261.8,112.5 L261.6,113.5 L261.4,114.6 L261.2,115.6" class="gohalo" stroke-width="8.0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M271.9,95.0 L271.1,95.8 L270.3,96.6 L269.6,97.5 L268.9,98.3 L268.2,99.2 L267.6,100.1 L266.9,101.0 L266.3,101.9 L265.8,102.8 L265.3,103.7 L264.8,104.6 L264.3,105.6 L263.8,106.5 L263.4,107.5 L263.1,108.5 L262.7,109.5 L262.4,110.5 L262.1,111.5 L261.8,112.5 L261.6,113.5 L261.4,114.6 L261.2,115.6" class="go" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M261.6,130.3 L251.9,113.4 L270.3,112.9 Z" class="gohead" stroke-linejoin="round"/>
+<path d="M133.4,126.4 L134.2,125.6 L135.0,124.7 L135.7,123.9 L136.4,123.0 L137.1,122.2 L137.8,121.3 L138.4,120.4 L139.0,119.5 L139.5,118.6 L140.1,117.7 L140.6,116.7 L141.0,115.8 L141.5,114.8 L141.9,113.9 L142.3,112.9 L142.6,111.9 L142.9,110.9 L143.2,109.9 L143.5,108.9 L143.7,107.8 L143.9,106.8 L144.1,105.7" class="gohalo" stroke-width="8.0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M133.4,126.4 L134.2,125.6 L135.0,124.7 L135.7,123.9 L136.4,123.0 L137.1,122.2 L137.8,121.3 L138.4,120.4 L139.0,119.5 L139.5,118.6 L140.1,117.7 L140.6,116.7 L141.0,115.8 L141.5,114.8 L141.9,113.9 L142.3,112.9 L142.6,111.9 L142.9,110.9 L143.2,109.9 L143.5,108.9 L143.7,107.8 L143.9,106.8 L144.1,105.7" class="go" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M143.7,91.0 L153.4,107.9 L135.0,108.4 Z" class="gohead" stroke-linejoin="round"/>
+<path d="M255.0,136.5 L251.7,139.3 L248.4,142.0 L245.0,144.5 L241.7,146.8 L238.4,149.0 L235.1,151.0 L231.8,152.9 L228.5,154.6 L225.1,156.1 L221.8,157.5 L218.5,158.7 L215.2,159.7 L211.9,160.6 L208.6,161.4 L205.3,161.9 L201.9,162.3 L198.6,162.6 L195.3,162.6 L192.0,162.6 L188.7,162.3 L185.4,161.9 L182.1,161.4 L178.7,160.6 L175.4,159.7 L172.1,158.7 L168.8,157.5 L165.5,156.1 L162.2,154.6 L158.8,152.9 L155.5,151.0 L152.2,149.0 L148.9,146.8 L145.6,144.5 L142.3,142.0" class="gohalo" stroke-width="8.0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M255.0,136.5 L251.7,139.3 L248.4,142.0 L245.0,144.5 L241.7,146.8 L238.4,149.0 L235.1,151.0 L231.8,152.9 L228.5,154.6 L225.1,156.1 L221.8,157.5 L218.5,158.7 L215.2,159.7 L211.9,160.6 L208.6,161.4 L205.3,161.9 L201.9,162.3 L198.6,162.6 L195.3,162.6 L192.0,162.6 L188.7,162.3 L185.4,161.9 L182.1,161.4 L178.7,160.6 L175.4,159.7 L172.1,158.7 L168.8,157.5 L165.5,156.1 L162.2,154.6 L158.8,152.9 L155.5,151.0 L152.2,149.0 L148.9,146.8 L145.6,144.5 L142.3,142.0" class="go" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M129.0,130.3 L148.0,134.8 L135.9,148.6 Z" class="gohead" stroke-linejoin="round"/>
 <path d="M110,254 L110,280" class="arrow" stroke-width="5"/><path d="M110,292 L100,276 L120,276 Z" class="head"/>
 <text x="132" y="280" font-size="18" font-weight="600" class="ink" text-anchor="start">half round, star algorithm</text>
 <text x="210" y="330" font-size="18" font-weight="600" class="ink" text-anchor="middle">after</text>

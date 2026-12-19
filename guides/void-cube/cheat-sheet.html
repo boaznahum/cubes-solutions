@@ -12,7 +12,7 @@
 .cheat-card picture img, .cheat-card img.wide { max-width: 340px; }
 .cheat-card ol { margin: 4px 0; padding-left: 1.3em; }
 .cheat-card li { margin: 2px 0; }
-@media screen and (min-width: 760px) { .cheat-card.span2 { grid-column: span 2; } }
+@media screen and (min-width: 760px) { .cheat-card.span2 { grid-column: span 2; } .cheat-card.span2 picture img { max-width: 100%; } }
 @media print {
   .cheat-card.span2 { grid-column: span 2; grid-row: span 2; }
   .cheat-card picture img, .cheat-card img.wide { max-width: 100%; }
@@ -50,22 +50,22 @@
     <section class="cheat-card">
       <h2>The parity</h2>
       <p>In Step 5, two corners are swapped (or none is in place, even after the step's sequence). No 3x3 algorithm fixes it: a middle layer is a quarter turn off.</p>
-      <img class="wide small" src="img/problem.svg" alt="Everything is solved except the two front top corners, which have swapped places. They are outlined in orange">
+      <img class="wide small" src="img/problem.svg?v=1219ar" alt="Everything is solved except the two front top corners, which have swapped places. They are outlined in orange, with a two-headed arrow between them">
     </section>
 
     <section class="cheat-card">
       <h2>The fix: one <code>E</code></h2>
       <p><strong>Goal:</strong> solved, parity gone.</p>
       <p>White face down. Do one <code>E</code> (<code>E'</code> works too; <code>E2</code> does not). Then repeat Steps 3 to 6, without the <code>x2</code> at the start of Step 3. Don't turn the middle layer again.</p>
-      <picture><source media="(min-width: 700px), print" srcset="img/example-wide.svg"><img src="img/example.svg" alt="1: the parity case, two front top corners swapped, outlined in orange. 2: after E, only the middle moved. 3: after repeating Step 3, a normal last layer"></picture>
+      <picture><source media="(min-width: 700px), print" srcset="img/example-wide.svg?v=1219ar"><img src="img/example.svg?v=1219ar" alt="1: the parity case, two front top corners swapped, outlined in orange, with a two-headed arrow between them. 2: after E, only the middle moved. 3: after repeating Step 3, a normal last layer"></picture>
     </section>
 
     <section class="cheat-card span2">
       <h2>After <code>E</code>: the middle layer, insert by insert</h2>
       <p><strong>Goal:</strong> the middle layer done again. Every top edge has yellow, so first lift one out. Each edge you put in pushes out the next one. 5 inserts; stop when the edge that comes up has yellow.</p>
       <p>Right insert: <code>U R U' R' U' F' U F</code> &nbsp; Left insert: <code>U' L' U L U F U' F'</code></p>
-      <picture><source media="(min-width: 700px), print" srcset="img/fix-steps-wide.svg"><img src="img/fix-steps.svg" alt="1: lift one out with U R U' R' U' F' U F. 2: U2, then the left insert U' L' U L U F U' F'. 3: y2, then the right insert. 4: U2, then the left insert. 5: y2, then the right insert. 6: the middle layer is done and the yellow edge is back on top. Orange: the edge to put in; white outline: the edge it pushes out"></picture>
-      <p>Orange: the edge to put in. White outline: the edge it pushes out, next to put in.</p>
+      <picture><source media="(min-width: 700px), print" srcset="img/fix-steps-wide.svg?v=1219ar"><img src="img/fix-steps.svg?v=1219ar" alt="1: lift one out with U R U' R' U' F' U F. 2: U2, then the left insert U' L' U L U F U' F'. 3: y2, then the right insert. 4: U2, then the left insert. 5: y2, then the right insert. 6: the middle layer is done and the yellow edge is back on top. Orange: the edge to put in, with an arrow to where it goes; white outline: the edge it pushes out"></picture>
+      <p>Orange: the edge to put in; the orange arrow shows where it goes. White outline: the edge it pushes out, next to put in.</p>
     </section>
 
     <section class="cheat-card">
@@ -73,7 +73,7 @@
       <p><strong>Goal:</strong> parity gone, bottom two layers kept. White face down, instead of <code>E</code>:</p>
       <pre>M U M U' M' U' M' U2 M U'</pre>
       <p>Then repeat Steps 4 to 6.</p>
-      <picture><source media="(min-width: 700px), print" srcset="img/ruwix-wide.svg"><img src="img/ruwix.svg" alt="Left: the M move, the vertical middle layer turned like L, front going down. Middle: the parity case, two front top corners swapped. Right: after M U M U' M' U' M' U2 M U', a normal last layer"></picture>
+      <picture><source media="(min-width: 700px), print" srcset="img/ruwix-wide.svg?v=1219ar"><img src="img/ruwix.svg?v=1219ar" alt="Left: the M move, the vertical middle layer turned like L, front going down. Middle: the parity case, two front top corners swapped. Right: after M U M U' M' U' M' U2 M U', a normal last layer"></picture>
     </section>
   </div>
 </main>

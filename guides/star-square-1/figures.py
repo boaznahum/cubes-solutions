@@ -877,39 +877,158 @@ def step4_flip(narrow=False):
 
 # ---------------------------------------------------------------- cheat sheet (cheat-*.svg)
 
-def mini(fname, seq, before, layers=(0, 6), marks="moves"):
+ORANGE, HALO = "#f08a24", "#26262a"   # movement arrows: the site's orange, with a dark halo
+
+
+def move_arrow(f, d, heads, w=2.6):
+    """An orange arrow with a dark halo. d: the path of the body; heads: [(tip, unit direction)]."""
+    hl, hw = 3.1 * w, 1.9 * w                      # head length, half width
+    hp = []
+    for (x, y), (ux, uy) in heads:
+        bx, by = x - ux * hl, y - uy * hl
+        hp.append(f"M{x:.1f} {y:.1f}L{bx - uy * hw:.1f} {by + ux * hw:.1f}L{bx + uy * hw:.1f} {by - ux * hw:.1f}Z")
+    for hd in hp:
+        f.add(f'<path d="{hd}" fill="{HALO}" stroke="{HALO}" stroke-width="3" stroke-linejoin="round"/>')
+    f.add(f'<path d="{d}" fill="none" stroke="{HALO}" stroke-width="{w + 3:.1f}" stroke-linecap="round"/>')
+    f.add(f'<path d="{d}" fill="none" stroke="{ORANGE}" stroke-width="{w}" stroke-linecap="round"/>')
+    for hd in hp:
+        f.add(f'<path d="{hd}" fill="{ORANGE}"/>')
+
+
+def line_arrow(f, p0, p2, both=False, w=2.6):
+    d = math.hypot(p2[0] - p0[0], p2[1] - p0[1])
+    u = ((p2[0] - p0[0]) / d, (p2[1] - p0[1]) / d)
+    k = 2.6 * w                                      # the body stops inside the head
+    e0 = (p0[0] + u[0] * k, p0[1] + u[1] * k) if both else p0
+    e2 = (p2[0] - u[0] * k, p2[1] - u[1] * k)
+    heads = [(p2, u)] + ([(p0, (-u[0], -u[1]))] if both else [])
+    move_arrow(f, f"M{e0[0]:.1f} {e0[1]:.1f}L{e2[0]:.1f} {e2[1]:.1f}", heads, w)
+
+
+def arc_arrow(f, cx, cy, r, a0, a2, both=False, w=2.6):
+    """An arrow along the circle of radius r round (cx, cy), from angle a0 to a2 (degrees, clockwise = +)."""
+    sg = 1 if a2 > a0 else -1
+    k = math.degrees(2.6 * w / r)                    # the body stops inside the head
+
+    def tan(a):                                      # unit direction of travel at angle a
+        t = math.radians(a)
+        return sg * math.cos(t), sg * math.sin(t)
+
+    b0 = a0 + sg * k if both else a0
+    b2 = a2 - sg * k
+    p, q = pt(cx, cy, r, b0), pt(cx, cy, r, b2)
+    big = 1 if abs(b2 - b0) > 180 else 0
+    d = f"M{p[0]:.1f} {p[1]:.1f}A{r:.1f} {r:.1f} 0 {big} {1 if sg > 0 else 0} {q[0]:.1f} {q[1]:.1f}"
+    heads = [(pt(cx, cy, r, a2), tan(a2))]
+    if both:
+        t = tan(a0)
+        heads.append((pt(cx, cy, r, a0), (-t[0], -t[1])))
+    move_arrow(f, d, heads, w)
+
+
+def route_arrow(f, cx, ya, yb, r, a, b, w=2.6):
+    """From angle a on the upper layer (centre y ya) round the outside, on a's side, to angle b on the
+    lower layer (centre yb): along the upper rim to the side, straight down, along the lower rim to b."""
+    side = 270 if a > 180 else 90
+    au = lambda x: (x + 180) % 360 - 180             # upper: angles in -180..180 (never through the bottom)
+    a0, a1 = au(a), au(side)
+    b0, b1 = side, b % 360                           # lower: angles in 0..360 (never through the top)
+    sg = 1 if b1 > b0 else -1
+    k = math.degrees(2.6 * w / r)
+    b1t = b1 - sg * k
+    p0, p1 = pt(cx, ya, r, a0), pt(cx, ya, r, a1)
+    q0, q1 = pt(cx, yb, r, b0), pt(cx, yb, r, b1t)
+    d = (f"M{p0[0]:.1f} {p0[1]:.1f}A{r:.1f} {r:.1f} 0 0 {1 if a1 > a0 else 0} {p1[0]:.1f} {p1[1]:.1f}"
+         f"L{q0[0]:.1f} {q0[1]:.1f}A{r:.1f} {r:.1f} 0 {1 if abs(b1t - b0) > 180 else 0} {1 if sg > 0 else 0} "
+         f"{q1[0]:.1f} {q1[1]:.1f}")
+    t = math.radians(b1)
+    move_arrow(f, d, [(pt(cx, yb, r, b1), (sg * math.cos(t), sg * math.sin(t)))], w)
+
+
+def piece_arrows(f, cx, cys, R, before, after, pieces):
+    """Arrows on the before picture from each piece in pieces to where it is after, read from the model.
+    cys: {layer base (0 front, 6 back): centre y of that layer's drawing}. A swap = one two-headed arrow.
+    Same layer: an arc just outside the rim (neighbours), or a wider one outside that (farther).
+    To the other layer: a straight line, number to number."""
+    ro = R + band(R) + 6                             # just outside the side strips
+
+    def spot(i):
+        return ANG[list(ANG)[i % 6]], cys[i - i % 6]
+
+    done = set()
+    for p in pieces:
+        i, j = before.index(p), after.index(p)
+        if i == j or (i, j) in done:
+            continue
+        swap = before[j] in pieces and after.index(before[j]) == i
+        done |= {(i, j), (j, i)} if swap else {(i, j)}
+        (a, ya), (b, yb) = spot(i), spot(j)
+        if ya != yb:
+            up, dn = (a, b) if ya < yb else (b, a)
+            if up in (150, 210) and dn in (30, 330):          # facing each other across the gap
+                p0, p2 = pt(cx, ya, 0.62 * R, a), pt(cx, yb, 0.62 * R, b)
+                L = math.hypot(p2[0] - p0[0], p2[1] - p0[1])
+                u = ((p2[0] - p0[0]) / L, (p2[1] - p0[1]) / L)
+                line_arrow(f, (p0[0] + 9 * u[0], p0[1] + 9 * u[1]), (p2[0] - 9 * u[0], p2[1] - 9 * u[1]), both=swap)
+            else:
+                assert not swap and ya < yb, "only drawn for a piece going from the upper to the lower layer"
+                route_arrow(f, cx, ya, yb, ro, a, b)
+            continue
+        dlt = (b - a + 180) % 360 - 180               # -180 .. 180, + = clockwise
+        sg = 1 if dlt > 0 else -1
+        if abs(dlt) == 60:
+            arc_arrow(f, cx, ya, ro, a + sg * (4 if swap else 7), a + dlt - sg * (4 if swap else 7), both=swap)
+        else:
+            arc_arrow(f, cx, ya, ro + 9, a + sg * 3, a + dlt - sg * 3, both=swap)
+
+
+def mini(fname, seq, before, layers=(0, 6), marks="moves", R=30, vg=14, bottom=14, mxl=12, gap=72, start=14,
+         only_before=False):
     """A small before -> after picture for the cheat sheet. before = the state seq fixes;
-    after must be in order. Thick = pieces that move (or, marks="layers", that change layer)."""
+    after must be in order. Thick = pieces that move (or, marks="layers", that change layer).
+    Orange arrows on the before picture: where each thick piece goes. Room for them: vg between the
+    layers, bottom under the last one, mxl on the left, gap between the pictures, start: where the
+    black arrow between the pictures starts, past the before picture's edge.
+    only_before: one picture with the arrows, no after (the cheat sheet may do this to save space)."""
     import model
     after = model.run(seq, before)
     assert after == model.START, f"{fname}: after is not in order"
-    R, gap = 30, 72
-    x1, x2 = 12 + R, 12 + 3 * R + gap
-    w, h = x2 + R + 12, 14 + len(layers) * (2 * R + 14)
+    x1, x2 = mxl + R, mxl + 3 * R + gap
+    w = 2 * x1 if only_before else x2 + R + 12
+    h = 14 + len(layers) * 2 * R + (len(layers) - 1) * vg + bottom
     f = Fig(w, h, "")
     if marks == "moves":
         m = changed(before, after)
+        shown = [i for b in layers for i in range(b, b + 6)]
+        assert all(before[i] == after[i] for i in shown if before[i] not in m), f"{fname}: a piece rides along"
     else:
         m = tuple(p for p in range(12) if (before.index(p) < 6) != (after.index(p) < 6))
+    cys = {}
     for r, base in enumerate(layers):
-        cy = 14 + R + r * (2 * R + 14)
+        cy = 14 + R + r * (2 * R + vg)
+        cys[base] = cy
         draw_state(f, x1, cy, R, before, base, label=number, marks=m)
-        draw_state(f, x2, cy, R, after, base, label=number, marks=m)
-    ya = 14 + len(layers) * (2 * R + 14) / 2 - 7
-    f.add(f'<path d="M{x1 + R + 10} {ya}L{x2 - R - 10} {ya}" class="arrow" stroke-width="2.5" marker-end="url(#h)"/>')
+        if not only_before:
+            draw_state(f, x2, cy, R, after, base, label=number, marks=m)
+    piece_arrows(f, x1, cys, R, before, after, [p for p in m if before.index(p) // 6 * 6 in cys])
+    ya = 14 + (len(layers) * 2 * R + (len(layers) - 1) * vg) / 2
+    if not only_before:
+        f.add(f'<path d="M{x1 + R + start} {ya}L{x2 - R - 10} {ya}" class="arrow" stroke-width="2.5" marker-end="url(#h)"/>')
     f.save(fname)
 
 
 def cheat():
     import model
     A, P = model.A, model.P
-    mini("cheat-slash.svg", "/ F /", model.S_STEP2_MAP, marks="layers")
-    mini("cheat-a.svg", A, model.run(A))
+    mini("cheat-slash.svg", "/ F /", model.S_STEP2_MAP, marks="layers", vg=18, bottom=18, mxl=22)
+    mini("cheat-a.svg", A, model.run(A), vg=26, bottom=18)
     ab5 = " ".join([f"{A} H'"] * 5)
-    mini("cheat-ab5.svg", ab5, model.run(ab5), layers=(0,))
-    for k, (seq, layer) in enumerate(((f"{A} F' {A} F", 0), (f"{A} F {A} F'", 0))):
-        mini(f"cheat-cyc{k + 1}.svg", seq, model.run(model.invert(seq)), layers=(layer,))
-    mini("cheat-p.svg", P, model.run(P), layers=(0,))
+    mini("cheat-ab5.svg", ab5, model.run(ab5), layers=(0,), bottom=18)
+    # the 3-cycles: one picture each with the arrows (no room for after); the long arrow runs outside the short ones
+    for k, seq in enumerate((f"{A} F' {A} F", f"{A} F {A} F'")):
+        mini(f"cheat-cyc{k + 1}.svg", seq, model.run(model.invert(seq)), layers=(0,), bottom=26, mxl=26,
+             only_before=True)
+    mini("cheat-p.svg", P, model.run(P), layers=(0,), bottom=18)
 
 
 # ---------------------------------------------------------------- animations (anim.js)

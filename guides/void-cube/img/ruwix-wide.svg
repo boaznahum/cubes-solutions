@@ -82,6 +82,12 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 <polygon points="450.0,159.6 474.9,174.0 450.0,188.4 425.1,174.0" class="track" fill="none" stroke-width="4.5" stroke-linejoin="round"/>
 <polygon points="423.7,205.2 448.6,219.6 448.6,190.8 423.7,176.4" class="track" fill="none" stroke-width="4.5" stroke-linejoin="round"/>
 <polygon points="476.3,205.2 476.3,176.4 451.4,190.8 451.4,219.6" class="track" fill="none" stroke-width="4.5" stroke-linejoin="round"/>
+<path d="M406.3,139.5 Q483.3,122.8 456.5,163.9" fill="none" stroke="#1f1f1c" stroke-width="10.1" stroke-linecap="round"/>
+<path d="M450.0,174.0 L449.8,158.0 L464.7,167.7 Z" fill="#1f1f1c" stroke="#1f1f1c" stroke-width="4" stroke-linejoin="round"/>
+<path d="M394.6,142.0 L405.7,130.5 L409.4,147.9 Z" fill="#1f1f1c" stroke="#1f1f1c" stroke-width="4" stroke-linejoin="round"/>
+<path d="M406.3,139.5 Q483.3,122.8 456.5,163.9" fill="none" stroke="#f08a24" stroke-width="6.1" stroke-linecap="round"/>
+<path d="M450.0,174.0 L449.8,158.0 L464.7,167.7 Z" fill="#f08a24"/>
+<path d="M394.6,142.0 L405.7,130.5 L409.4,147.9 Z" fill="#f08a24"/>
 <text x="750" y="34" font-size="19" font-weight="600" class="ink" text-anchor="middle">2. after the algorithm</text>
 <text x="750" y="56" font-size="14" class="muted" text-anchor="middle">a normal last layer</text>
 <polygon points="750.0,94.0 833.1,142.0 750.0,190.0 666.9,142.0" class="body"/>

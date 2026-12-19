@@ -32,14 +32,14 @@
       <h2>Step 2: colours</h2>
       <p><strong>Goal:</strong> blue front, green back.</p>
       <pre>/ F /</pre>
-      <img src="img/cheat-slash.svg" alt="Before: a green piece at front LU and a blue piece at back RU. After / F /: each layer one colour. The two pieces that change layer are outlined">
+      <img src="img/cheat-slash.svg?v=1219ar" alt="Before: a green piece at front LU and a blue piece at back RU. After / F /: each layer one colour. The two pieces that change layer are outlined">
       <p>Green at front LU, blue at back RU, then <code>/ F /</code>. Repeat.</p>
     </section>
 
     <section class="cheat-card">
       <h2>Step 3: the tool A</h2>
       <pre>A = / H' / F' H / F /</pre>
-      <img src="img/cheat-a.svg" alt="Before: front RD and LD swapped, back RD and LD swapped. After A: both in order">
+      <img src="img/cheat-a.svg?v=1219ar" alt="Before: front RD and LD swapped, back RD and LD swapped. After A: both in order">
       <p>Swaps RD and LD, in front and behind. Other neighbours: turn F, do A, turn F back.</p>
     </section>
 
@@ -59,25 +59,25 @@
       <h2>Step 4: last swapped pair</h2>
       <p><strong>Goal:</strong> solved.</p>
       <pre>(A H') × 5</pre>
-      <img src="img/cheat-ab5.svg" alt="Before: front RD and LD swapped. After A H' five times: in order. The back doesn't change">
+      <img src="img/cheat-ab5.svg?v=1219ar" alt="Before: front RD and LD swapped. After A H' five times: in order. The back doesn't change">
       <p>Pair at RD and LD. Pair in the back? Flip first.</p>
     </section>
 
     <section class="cheat-card">
       <h2>Step 4, shorter: P</h2>
       <pre>F' H' / H2' / H / F / H2' / H' / H2' / H2' /</pre>
-      <img src="img/cheat-p.svg" alt="Before: front RD and LD swapped. After P: in order">
+      <img src="img/cheat-p.svg?v=1219ar" alt="Before: front RD and LD swapped. After P: in order">
       <p>Same job in 17 moves instead of 45. Same setup: pair at RD and LD, flip first if it is in the back.</p>
     </section>
 
     <section class="cheat-card adv">
       <h2>Advanced: 3-cycles</h2>
       <div class="cyc">
-        <figure><code>A F' A F</code><img src="img/cheat-cyc1.svg" alt="Front 3-cycle: LD to RD, L to LD, RD to L"><br>LD one step</figure>
-        <figure><code>A F A F'</code><img src="img/cheat-cyc2.svg" alt="Front 3-cycle: LD to R, R to RD, RD to LD"><br>LD two steps</figure>
+        <figure><code>A F' A F</code><img src="img/cheat-cyc1.svg?v=1219ar" alt="Front 3-cycle: LD to RD, L to LD, RD to L, with arrows">spot at RD</figure>
+        <figure><code>A F A F'</code><img src="img/cheat-cyc2.svg?v=1219ar" alt="Front 3-cycle: LD to R, R to RD, RD to LD, with arrows">spot at R or farther</figure>
       </div>
-      <p>Instead of Step 3. Block = longest run in order. Next piece after it → F to LD. Spot at RD: <code>A F' A F</code>. At R or farther: <code>A F A F'</code> (farther: again). Stop at 4 in the block. Flip, same for the other layer, line up.</p>
-      <p>End: one layer with a swapped pair → Step 4. Both layers → pairs at RD and LD, front and back, A once.</p>
+      <p>Instead of Step 3. Block = longest run in order. F the next piece to LD, do the cycle for its spot (farther than R: again). Stop at 4 in the block. Flip, same for the other layer, line up.</p>
+      <p>End: a pair in one layer → Step 4. In both → pairs at RD and LD, A once.</p>
     </section>
   </div>
 </main>

@@ -3,7 +3,8 @@
 Run:  python3 figures.py
 Each SVG carries its own light/dark colours, so it works as a plain <img>.
 Cube views are from the front, right and above (U, F and R). Pieces that moved
-get a thick outline; the piece the reader tracks gets an orange one. Grey
+get a thick outline; the piece the reader tracks gets an orange one, and on the before
+picture an orange arrow to where the moves take it. Grey
 pieces don't matter for that step.
 """
 import math
@@ -148,6 +149,34 @@ def top(f, st, x, y, c=30, hot=(), track=(), show=None, yellow_only=False, centr
         f.text(x + 1.5 * c, y + 3 * c + g + 20, "front", 11, cls="muted")
 
 
+def travel_arrow(f, a, b, ox, oy, s):
+    """Orange arrow on a before picture: from where the tracked piece is (a) to where the moves
+    take it (b), between the centres of their stickers on a face both show (front first)."""
+    if a == b:
+        return
+    for n in ((0, 0, 1), (1, 0, 0), (0, 1, 0)):
+        ax = [i for i in range(3) if n[i]][0]
+        if a[ax] == n[ax] and b[ax] == n[ax]:
+            break
+    else:
+        raise AssertionError(f"no face shows both {a} and {b}")
+    (x0, y0), (x1, y1) = (proj(tuple(p[i] + 0.5 * n[i] for i in range(3)), ox, oy, s) for p in (a, b))
+    d = math.hypot(x1 - x0, y1 - y0)
+    ux, uy = (x1 - x0) / d, (y1 - y0) / d
+    x0, y0 = x0 - ux * 0.12 * s, y0 - uy * 0.12 * s
+    hl = 0.62 * s                                  # head length
+    hx, hy = x1 - ux * hl * 0.8, y1 - uy * hl * 0.8
+    ang = math.atan2(uy, ux)
+    head = (f"M{x1:.1f},{y1:.1f} L{x1 + hl*math.cos(ang+2.7):.1f},{y1 + hl*math.sin(ang+2.7):.1f} "
+            f"L{x1 + hl*math.cos(ang-2.7):.1f},{y1 + hl*math.sin(ang-2.7):.1f} Z")
+    f.p.append(f'<path d="M{x0:.1f},{y0:.1f} L{hx:.1f},{hy:.1f}" stroke="#1f1f1c" stroke-width="11" '
+               f'stroke-linecap="round"/>'
+               f'<path d="{head}" fill="#1f1f1c" stroke="#1f1f1c" stroke-width="5" stroke-linejoin="round"/>'
+               f'<path d="M{x0:.1f},{y0:.1f} L{hx:.1f},{hy:.1f}" stroke="#f08a24" stroke-width="6.5" '
+               f'stroke-linecap="round"/>'
+               f'<path d="{head}" fill="#f08a24"/>')
+
+
 def changed(a, b, ps=None):
     return {p for p in (ps or M.PIECES) if a[p] != b[p] and M.kind(p) != "centre"}
 
@@ -201,6 +230,8 @@ def case_fig(name, label, cases, show, view="cube", w=900, h=330, s=28, track_fn
         hot = changed(st0, st1) - set(tr1)
         if view == "cube":
             cube(f, st0, x - col * 0.25, 170, s, track=tr0, show=show)
+            if tfn:
+                travel_arrow(f, tr0[0], tr1[0], x - col * 0.25, 170, s)
             cube(f, st1, x + col * 0.25, 170, s, hot={p for p in hot if show(st1, p)}, track=tr1, show=show)
             f.arrow(x - 14, 170, x + 14)
         else:
@@ -232,6 +263,8 @@ def cheat_fig(name, label, case, show, view, track_fn):
         s, h, mid = 30, 262, 126
         f = Fig(w, h, label)
         cube(f, st0, 90, mid, s, track=tr0, show=show)
+        if tfn:
+            travel_arrow(f, tr0[0], tr1[0], 90, mid, s)
         cube(f, st1, 270, mid, s, hot={p for p in hot if show(st1, p)}, track=tr1, show=show)
         f.arrow(166, mid, 194)
     else:

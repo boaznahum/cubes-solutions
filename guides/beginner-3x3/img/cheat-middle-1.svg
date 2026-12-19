@@ -40,6 +40,7 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 <polygon points="39.3,125.2 62.7,138.8 62.7,111.8 39.3,98.2" class="ln" fill="none" stroke-width="8" stroke-linejoin="round"/>
 <polygon points="64.0,82.5 87.4,96.0 64.0,109.5 40.6,96.0" class="track" fill="none" stroke-width="4" stroke-linejoin="round"/>
 <polygon points="39.3,125.2 62.7,138.8 62.7,111.8 39.3,98.2" class="track" fill="none" stroke-width="4" stroke-linejoin="round"/>
+<path d="M49.2,115.4 L69.6,150.6" stroke="#1f1f1c" stroke-width="11" stroke-linecap="round"/><path d="M77.0,163.5 L61.7,152.9 L75.5,145.0 Z" fill="#1f1f1c" stroke="#1f1f1c" stroke-width="5" stroke-linejoin="round"/><path d="M49.2,115.4 L69.6,150.6" stroke="#f08a24" stroke-width="6.5" stroke-linecap="round"/><path d="M77.0,163.5 L61.7,152.9 L75.5,145.0 Z" fill="#f08a24"/>
 <polygon points="270.0,36.0 347.9,81.0 270.0,126.0 192.1,81.0" class="body"/>
 <polygon points="270.0,38.1 292.3,51.0 270.0,63.9 247.7,51.0" fill="#c9c7c0" class="ln" stroke-width="1"/>
 <polygon points="244.0,53.1 266.4,66.0 244.0,78.9 221.7,66.0" fill="#c9c7c0" class="ln" stroke-width="1"/>

@@ -52,7 +52,7 @@
   <h2 id="parity">The parity problem</h2>
   <p>In <a href="#step5">Step 5</a>, the four corners won't all go to their places: two are in place and the other two are swapped (or none is in place, even after the step's sequence). No normal 3x3 algorithm fixes this.</p>
   <figure>
-    <img src="img/problem.svg" style="max-width:340px;margin:0 auto" alt="A Void Cube from the front, right and above, blue in front. Everything is solved except the two front top corners, which have swapped places. They are outlined in orange">
+    <img src="img/problem.svg?v=1219ar" style="max-width:340px;margin:0 auto" alt="A Void Cube from the front, right and above, blue in front. Everything is solved except the two front top corners, which have swapped places. They are outlined in orange, with a two-headed arrow between them">
     <figcaption>The problem: two corners swapped (orange).</figcaption>
   </figure>
   <p>Why: on a normal 3x3, the centres show if the middle layer was turned. A Void Cube has no centres, so the middle layer can be a quarter turn off and you can't see it. That turn shows up at the end as two corners swapped.</p>
@@ -89,7 +89,7 @@
     <li><code>M</code>, the vertical middle layer, also fixes the parity, but it moves pieces of your white face. Use <code>E</code>.</li>
   </ul>
   <figure>
-    <picture><source media="(min-width: 700px), print" srcset="img/example-wide.svg"><img src="img/example.svg" alt="Three cubes. 1: the parity case, two front top corners swapped, outlined in orange. 2: after E, the four middle edges moved, outlined; top and bottom unchanged. 3: after repeating Step 3, the bottom two layers are solved and the top layer is mixed up, a normal case for Steps 4 to 6"></picture>
+    <picture><source media="(min-width: 700px), print" srcset="img/example-wide.svg?v=1219ar"><img src="img/example.svg?v=1219ar" alt="Three cubes. 1: the parity case, two front top corners swapped, outlined in orange, with a two-headed arrow between them. 2: after E, the four middle edges moved, outlined; top and bottom unchanged. 3: after repeating Step 3, the bottom two layers are solved and the top layer is mixed up, a normal case for Steps 4 to 6"></picture>
     <figcaption>The fix on the case above. After <code>E</code> and Step 3, the top is mixed up, but Steps 4 to 6 now finish it. Outlined pieces moved since the previous picture.</figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
@@ -103,8 +103,8 @@
   </ol>
   <p>That is 5 inserts: one lift, then each of the 4 middle edges once. The last one pushes the first yellow edge back up.</p>
   <figure>
-    <picture><source media="(min-width: 700px), print" srcset="img/fix-steps-wide.svg"><img src="img/fix-steps.svg" alt="Six cubes. 1: a yellow edge at the top front, outlined in orange, goes into the front right slot with U R U' R' U' F' U F; the edge there, outlined in white, comes out. 2: U2, then the left insert U' L' U L U F U' F'. 3: y2, then the right insert. 4: U2, then the left insert. 5: y2, then the right insert. Each time the edge pushed out is the one put in next. 6: the middle layer is done and the yellow edge from picture 1 is back on top"></picture>
-    <figcaption>The example above, insert by insert. Orange: the edge to put in. White outline: the edge it pushes out, which is the orange one in the next picture. Pictures 3 and 5 show the cube after the <code>y2</code> (the whole cube turned half round).</figcaption>
+    <picture><source media="(min-width: 700px), print" srcset="img/fix-steps-wide.svg?v=1219ar"><img src="img/fix-steps.svg?v=1219ar" alt="Six cubes. 1: a yellow edge at the top front, outlined in orange, goes into the front right slot with U R U' R' U' F' U F; the edge there, outlined in white, comes out. 2: U2, then the left insert U' L' U L U F U' F'. 3: y2, then the right insert. 4: U2, then the left insert. 5: y2, then the right insert. Each time the edge pushed out is the one put in next. 6: the middle layer is done and the yellow edge from picture 1 is back on top"></picture>
+    <figcaption>The example above, insert by insert. Orange: the edge to put in; the orange arrow shows where it goes. White outline: the edge it pushes out, which is the orange one in the next picture. Pictures 3 and 5 show the cube after the <code>y2</code> (the whole cube turned half round).</figcaption>
   </figure>
   <div class="player" data-anim="fix"><p class="pl-cap">Animation of the fix: E, then the middle layer insert by insert. It needs JavaScript; the picture above shows the same.</p></div>
 
@@ -120,7 +120,7 @@
   <pre>M U M U' M' U' M' U2 M U'</pre>
   <p>Then repeat <a href="#step4">Steps 4 to 6</a>. The bottom two layers end as they were.</p>
   <figure>
-    <picture><source media="(min-width: 700px), print" srcset="img/ruwix-wide.svg"><img src="img/ruwix.svg" alt="Left: the M move, the vertical middle layer turned like L, its front going down. Middle: the parity case, two front top corners swapped, outlined in orange. Right: after M U M U' M' U' M' U2 M U', the bottom two layers are as before and the top layer is a normal last-layer case"></picture>
+    <picture><source media="(min-width: 700px), print" srcset="img/ruwix-wide.svg?v=1219ar"><img src="img/ruwix.svg?v=1219ar" alt="Left: the M move, the vertical middle layer turned like L, its front going down. Middle: the parity case, two front top corners swapped, outlined in orange, with a two-headed arrow between them. Right: after M U M U' M' U' M' U2 M U', the bottom two layers are as before and the top layer is a normal last-layer case"></picture>
     <figcaption>Left: <code>M</code> is the vertical middle layer, turned like <code>L</code>: its front goes <strong>down</strong>. <code>M'</code> takes the front up. Right: the parity case before and after the algorithm. Outlined pieces moved.</figcaption>
   </figure>
   <div class="player" data-anim="ruwix"><p class="pl-cap">Animation of Ruwix's sequence on the parity case. It needs JavaScript; the picture above shows the same.</p></div>
