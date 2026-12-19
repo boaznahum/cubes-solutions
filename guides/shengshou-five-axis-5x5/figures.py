@@ -627,8 +627,8 @@ def main():
     # the left face is only a store, so it is grey except the corner that comes in and the one
     # that goes out. Arrows: only those two.
     sp = lambda k: m.cell(m.SPOT[k])
-    for k, seq, src, out in (("1", m.S1_C2UP, ("R", 4, 2), ("L", 4, 2)),   # home of the piece coming in / going out
-                             ("2", m.S1_C2, ("R", 2, 2), ("L", 2, 2))):
+    for k, seq, src, out in (("1", m.S1_P1, ("R", 4, 2), ("L", 4, 2)),   # home of the piece coming in / going out
+                             ("2", m.S1_P2, ("R", 2, 2), ("L", 2, 2))):
         mv = m.notation(seq)
         keep = {m.SPOT[src], m.SPOT[out]}
         pair(f"s1-case{k}.svg", f"Step 1c, case {k}: {seq}. The red face (right) is the one being fixed. "

@@ -488,6 +488,9 @@ def _():
 S1_C1 = "R " + S1_CASE1          # the leaflet's case 1 with R in front: a pure 3-cycle
 S1_C2 = "L " + S1_CASE2
 S1_C2UP = "L MU ML MU' L MU ML MU'"   # case 2 upside down (MU for MD'): the other diagonal
+# Boaz (2026-12-19): edges don't matter in step 1, so turn two layers (T) for U and D: easier by hand.
+S1_P1 = "L TU ML TU' L TU ML TU'"    # page case 1 (same centre moves as S1_C2UP)
+S1_P2 = "L TD' ML TD L TD' ML TD"    # page case 2 (same centre moves as S1_C2)
 
 
 def centre_moves(seq):
@@ -753,7 +756,7 @@ def s1c_round(st):
                 if good(h2, "R", 4 if top else 2, 2):
                     continue
                 h, seq = h2, seq + ["R"]
-            case = S1_C2UP if top else S1_C2
+            case = S1_P1 if top else S1_P2
             h = apply(h, notation(case))
             back = {v: p for p, v in t.items()}
             return t, seq + [case], {back[p]: v for p, v in h.items()}
@@ -770,6 +773,13 @@ def _():
         mv = dict(centre_moves(seq))
         assert len(mv) == 3 and mv[src] == dst
         assert [a for a in mv if a[0] == "R"] == [dst] and [b for b in mv.values() if b[0] == "R"] == [dst]
+
+
+@check("step 1c with T: TU / TD in place of MU / MD move the same centre pieces (edges don't matter in "
+       "step 1); TL in place of ML would not: it breaks the crosses")
+def _():
+    assert centre_moves(S1_P1) == centre_moves(S1_C2UP) and centre_moves(S1_P2) == centre_moves(S1_C2)
+    assert len(centre_moves(S1_P2.replace("ML", "TL"))) > 3
 
 
 @check("step 1c recipe, one face at a time: the face to fix on the right, its source on the left; "
