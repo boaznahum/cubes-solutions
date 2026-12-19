@@ -487,6 +487,7 @@ def _():
 
 S1_C1 = "R " + S1_CASE1          # the leaflet's case 1 with R in front: a pure 3-cycle
 S1_C2 = "L " + S1_CASE2
+S1_C2UP = "L MU ML MU' L MU ML MU'"   # case 2 upside down (MU for MD'): the other diagonal
 
 
 def centre_moves(seq):
@@ -752,23 +753,23 @@ def s1c_round(st):
                 if good(h2, "R", 4 if top else 2, 2):
                     continue
                 h, seq = h2, seq + ["R"]
-            case = S1_C1 if top else S1_C2
+            case = S1_C2UP if top else S1_C2
             h = apply(h, notation(case))
             back = {v: p for p, v in t.items()}
             return t, seq + [case], {back[p]: v for p, v in h.items()}
     raise AssertionError("no hold gives a case for face " + target)
 
 
-@check("step 1c cases, seen from the right face: case 1 takes the left column's top corner in and "
-       "the right column's bottom corner out; case 2 the left bottom in and the right top out")
+@check("step 1c cases, Boaz's way: each moves three centre corners and only ONE on the right face. "
+       "Case 2 (L MD' ML MD L MD' ML MD): left column bottom -> right column top. Upside down "
+       "(L MU ML MU' L MU ML MU'): left column top -> right column bottom")
 def _():
-    st = apply(IDENT, notation(S1_C1))
-    assert st[SPOT[("R", 2, 4)]] == SPOT[("L", 2, 4)] and st[SPOT[("L", 2, 4)]] == SPOT[("R", 4, 2)]
-    assert st[SPOT[("R", 4, 2)]] == SPOT[("R", 2, 4)]        # the other one only moves within the right face
-    st = apply(IDENT, notation(S1_C2))
-    assert st[SPOT[("R", 2, 2)]] == SPOT[("L", 4, 4)]
-    assert sorted(f for f, _, _ in [centre_spot(p) for p in PLACES if is_side_centre(cell(p))
-                                    and st[p] != p]).count("R") == 1
+    assert centre_moves(S1_C2UP) == sorted([(("L", 2, 4), ("R", 4, 2)), (("R", 4, 2), ("L", 4, 2)),
+                                            (("L", 4, 2), ("L", 2, 4))]), centre_moves(S1_C2UP)
+    for seq, src, dst in ((S1_C2, ("L", 4, 4), ("R", 2, 2)), (S1_C2UP, ("L", 2, 4), ("R", 4, 2))):
+        mv = dict(centre_moves(seq))
+        assert len(mv) == 3 and mv[src] == dst
+        assert [a for a in mv if a[0] == "R"] == [dst] and [b for b in mv.values() if b[0] == "R"] == [dst]
 
 
 @check("step 1c recipe, one face at a time: the face to fix on the right, its source on the left; "

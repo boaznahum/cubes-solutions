@@ -627,14 +627,14 @@ def main():
     # the left face is only a store, so it is grey except the corner that comes in and the one
     # that goes out. Arrows: only those two.
     sp = lambda k: m.cell(m.SPOT[k])
-    for k, seq, src, out in (("1", m.S1_C1, ("R", 2, 4), ("L", 2, 4)),   # home of the piece coming in / going out
+    for k, seq, src, out in (("1", m.S1_C2UP, ("R", 4, 2), ("L", 4, 2)),   # home of the piece coming in / going out
                              ("2", m.S1_C2, ("R", 2, 2), ("L", 2, 2))):
         mv = m.notation(seq)
         keep = {m.SPOT[src], m.SPOT[out]}
         pair(f"s1-case{k}.svg", f"Step 1c, case {k}: {seq}. The red face (right) is the one being fixed. "
              "Before: a red corner on the green face, a green corner on the red face. Orange arrows: the red "
              "one comes in, the green one goes out to the green face. After: the red face has one more good "
-             "corner. The green face is grey: it doesn't matter here.",
+             "corner; nothing else on it moved. The green face is grey: it doesn't matter here.",
              m.apply(I, m.inverse(mv)), I,
              show=lambda h, kp=keep: (m.is_side_centre(m.cell(h)) and h[0] == "R") or h in kp, moves=seq,
              cycle={sp(src), sp(out)})

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" role="img" aria-label="Step 1c, case 2: L MD' ML MD L MD' ML MD. The red face (right) is the one being fixed. Before: a red corner on the green face, a green corner on the red face. Orange arrows: the red one comes in, the green one goes out to the green face. After: the red face has one more good corner. The green face is grey: it doesn't matter here."><style>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" role="img" aria-label="Step 1c, case 2: L MD' ML MD L MD' ML MD. The red face (right) is the one being fixed. Before: a red corner on the green face, a green corner on the red face. Orange arrows: the red one comes in, the green one goes out to the green face. After: the red face has one more good corner; nothing else on it moved. The green face is grey: it doesn't matter here."><style>
 .ln{stroke:#1f1f1c}.ink{fill:#1f1f1c}.muted{fill:#6b6a64}
 .hot{stroke:#ffffff;fill:none}.track{stroke:#f08a24;fill:none}.arrow{stroke:#6b6a64;fill:none}.frame{stroke:#9a988f}.head{fill:#6b6a64}
 .turn{stroke:#1f62c8;fill:none}.thead{fill:#1f62c8}
