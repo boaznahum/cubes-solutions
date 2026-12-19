@@ -360,7 +360,7 @@ def flow(name, label, before, after, cells, moves="", grey=lambda h: False, trac
     after will do the work"): the puzzle before the moves, with an arrow from each piece in `cells`
     to where the moves take it, and the moves beside it. face: put the arrows' ends on that face's
     stickers (e.g. "U" for the top corners). bend: curve the arrows (a cycle reads better curved)."""
-    toks = moves.replace("(", "").replace(")", "").split()
+    toks = moves.split()
     n = -(-len(" ".join(toks)) // 18) if toks else 0
     per = -(-len(toks) // n) if n else 1
     lines = ["\u2002".join(toks[i:i + per]) for i in range(0, len(toks), per)]
@@ -624,17 +624,11 @@ def main():
          to_face="U")
     pre = m.apply(I, "U")
     lift = at(pre, "U-R")                         # the wrong edge: kept in colour after it drops
-    before_after("s2a-lift.svg", "R D R to lift an edge. Before: the white edge on top of the green face, "
-                 "outlined in orange, belongs somewhere else on top. After, drawn turned a third so the back face "
-                 "shows on the right: the edge, still outlined, is at the bottom of the back face. A grey edge "
-                 "(doesn't matter) came up in its place.",
-                 pre, m.apply(pre, m.FIRST_EDGE), grey=lambda h: g2a(h) and m.cell(h) != lift, track=[lift],
-                 moves=m.FIRST_EDGE, turn_after=1, caption=("Before", "After (back face on the right)"))
-    net_flow("s2a-lift-net.svg", "R D R to lift an edge. The puzzle opened flat: the top in the middle, each side "
-             "face folded out round it. The white edge on top of the green face, outlined in orange, belongs "
-             "elsewhere; the orange arrow takes it to the bottom row of the blue face.",
-             pre, m.apply(pre, m.FIRST_EDGE), lift, moves=m.FIRST_EDGE,
-             grey=lambda h: g2a(h) and m.cell(h) != lift)
+    lifted = next(m.cell(p) for p in m.PLACES if m.cell(pre[p]) == lift)
+    flow("s2a-lift.svg", "R D R (D') to lift an edge. The white edge on top of the green face, outlined in "
+         "orange, belongs elsewhere; the orange arrow takes it straight down to the bottom row of the green face. "
+         "The last D' only brings it back into view.", pre, m.apply(pre, m.LIFT_EDGE), {lifted},
+         moves="R D R (D')", grey=lambda h: g2a(h) and m.cell(h) != lift, track=[lift])
     views("goal2.svg", "Goal of step 2: the first layer done on top (white), and the side edges. The bottom "
           "layer is grey.", I, grey=g2)
     before_after("s2b.svg", "R D' R D R D R D' R D R. Before: the top front corner is wrong; its corner, outlined "
