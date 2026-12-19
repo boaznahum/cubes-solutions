@@ -687,54 +687,113 @@ def _():
 
 
 
-# ---- 1c: how to find the case (Boaz, 2026-12-18) ------------------------------------
-# Left face: turn L until a wrong centre corner is in the column next to the front edge
-# (col 4). Top -> case 1, bottom -> case 2. Right face: turn R until a wrong corner is in
-# ITS column next to the front edge (col 2) at the other height. Then do the case.
+# ---- 1c: one face at a time (Boaz, 2026-12-19) ----------------------------------------
+# Turn the puzzle (over if needed) so the face to fix is on the RIGHT and a face holding a
+# corner it needs is on the LEFT; the left face is only a store. Look at the two columns next
+# to the front edge: left col 4, right col 2. Case 1: the piece at the top of the left column,
+# a wrong corner at the bottom of the right column. Case 2: piece at the bottom, wrong corner
+# at the top. L / R first bring them there. The right face gains one good corner each time.
 SPOT = {centre_spot(p): p for p in PLACES if is_side_centre(cell(p))}
 
 
-def s1c_step(st):
-    """One round of the 1c recipe on the left and right faces. Returns (moves, new state),
-    or None when both faces are done."""
-    wrong = lambda st, f, r, c: st[SPOT[(f, r, c)]][0] != f
-    if not any(wrong(st, f, r, c) for f in "LR" for r in (2, 4) for c in (2, 4)):
+def _hold_maps():
+    """The 6 ways to hold the puzzle (a third round k times, turned over or not), each as a map
+    from a physical place to where it is in the held view."""
+    rot = {}
+    for f, x, y, z in PLACES:
+        nx, ny = _rot_z(x, y, math.radians(120))
+        rot[(f, x, y, z)] = snap({"R": "B", "B": "L", "L": "R"}.get(f, f), nx, ny, z)
+    flip = {(f, x, y, z): snap({"U": "D", "D": "U", "R": "L", "L": "R", "B": "B"}[f], -x, y, -z)
+            for f, x, y, z in PLACES}
+    out = []
+    for over in (False, True):
+        for k in range(3):
+            t = {}
+            for p in PLACES:
+                q = flip[p] if over else p
+                for _ in range(k):
+                    q = rot[q]
+                t[p] = q
+            out.append(t)
+    return out
+
+
+HOLDS = _hold_maps()
+MIDDLE = {f: SPOT[(f, 3, 3)] for f in SIDES}
+
+
+def face_done(st, f):
+    """All 9 centre pieces of face f show the colour of its middle piece."""
+    return all(st[SPOT[(f, r, c)]][0] == st[MIDDLE[f]][0] for r in (2, 3, 4) for c in (2, 3, 4))
+
+
+def s1c_round(st):
+    """One case of the one-face-at-a-time recipe. Returns (hold, moves, new state) or None when
+    every side face is done. The face fixed is the first one not done, in R, B, L order."""
+    target = next((f for f in SIDES if not face_done(st, f)), None)
+    if target is None:
         return None
-    done = []
+    for t in HOLDS:
+        hs = {t[p]: v for p, v in st.items()}                # what you see, held this way
+        if hs[MIDDLE["R"]] != st[MIDDLE[target]]:
+            continue                                          # the face to fix must be on the right
+        want = hs[MIDDLE["R"]][0]
+        good = lambda h, f, r, c: h[SPOT[(f, r, c)]][0] == want
+        for top in (True, False):                             # case 1: piece at the top of the left column
+            seq = []
+            h = hs
+            if not good(h, "L", 2 if top else 4, 4):
+                h2 = apply(h, notation("L"))
+                if not good(h2, "L", 2 if top else 4, 4):
+                    continue
+                h, seq = h2, seq + ["L"]
+            if good(h, "R", 4 if top else 2, 2):              # the right face's spot at the other height
+                h2 = apply(h, notation("R"))
+                if good(h2, "R", 4 if top else 2, 2):
+                    continue
+                h, seq = h2, seq + ["R"]
+            case = S1_C1 if top else S1_C2
+            h = apply(h, notation(case))
+            back = {v: p for p, v in t.items()}
+            return t, seq + [case], {back[p]: v for p, v in h.items()}
+    raise AssertionError("no hold gives a case for face " + target)
 
-    def do(seq):
-        nonlocal st
-        done.append(seq)
-        st = apply(st, notation(seq))
 
-    if not any(wrong(st, "L", r, 4) for r in (2, 4)):
-        do("L")                                   # the wrong corner was in the back column
-    top = wrong(st, "L", 2, 4)
-    need = 4 if top else 2                        # the right face's front-edge column, other height
-    if not wrong(st, "R", need, 2):
-        do("R")
-    assert wrong(st, "R", need, 2), "no wrong corner of that diagonal on the right face"
-    do(S1_C1 if top else S1_C2)
-    return done, st
+@check("step 1c cases, seen from the right face: case 1 takes the left column's top corner in and "
+       "the right column's bottom corner out; case 2 the left bottom in and the right top out")
+def _():
+    st = apply(IDENT, notation(S1_C1))
+    assert st[SPOT[("R", 2, 4)]] == SPOT[("L", 2, 4)] and st[SPOT[("L", 2, 4)]] == SPOT[("R", 4, 2)]
+    assert st[SPOT[("R", 4, 2)]] == SPOT[("R", 2, 4)]        # the other one only moves within the right face
+    st = apply(IDENT, notation(S1_C2))
+    assert st[SPOT[("R", 2, 2)]] == SPOT[("L", 4, 4)]
+    assert sorted(f for f, _, _ in [centre_spot(p) for p in PLACES if is_side_centre(cell(p))
+                                    and st[p] != p]).count("R") == 1
 
 
-@check("step 1c recipe: from any mix of the left and right faces' centre corners, "
-       "the two cases with L / R set-up always finish both faces")
+@check("step 1c recipe, one face at a time: the face to fix on the right, its source on the left; "
+       "each case adds a good corner to the right face; from any mix all three faces get done")
 def _():
     import random
-    rnd = random.Random(1)
-    gens = ["R", "L", S1_C1, S1_C2]
+    rnd = random.Random(19)
+    gens = ["R", "L", "B", S1_C1, S1_C2] + [turn_names(g, k) for g in (S1_C1, S1_C2) for k in (1, 2)]
     for _ in range(300):
-        st = SOLVED
-        for _ in range(12):
+        st = IDENT
+        for _ in range(20):
             st = apply(st, notation(rnd.choice(gens)))
-        for _ in range(8):
-            r = s1c_step(st)
+        for _ in range(40):
+            r = s1c_round(st)
             if r is None:
                 break
-            st = r[1]
-        assert s1c_step(st) is None
-        assert all(st[p][0] == p[0] for p in PLACES if is_side_centre(cell(p)))
+            t, seq, st2 = r
+            right = next(g for g in SIDES if t[MIDDLE[g]] == MIDDLE["R"])
+            n = lambda s: sum(s[SPOT[(right, r_, c)]][0] == s[MIDDLE[right]][0] for r_ in (2, 4) for c in (2, 4))
+            assert n(st2) == n(st) + 1, (seq, n(st), n(st2))      # one more good corner on the right
+            for g in SIDES:                                      # finished faces at the back stay finished
+                if g != right and t[MIDDLE[g]] != MIDDLE["L"] and face_done(st, g):
+                    assert face_done(st2, g)
+            st = st2
+        assert all(face_done(st, f) for f in SIDES)
 
 
 # ---- step 2: pairing the side edges -----------------------------------------------

@@ -623,14 +623,21 @@ def main():
             "orange: the top and bottom of the green face's right column and of the red face's left column.")
     closeup(f, I, 200, 160, 300, "s1look", track=look, grey=lambda h: not m.is_side_centre(m.cell(h)))
     f.save("s1-look.svg")
-    # 1c cases: the side centres in colour
-    for k, seq in (("1", m.S1_C1), ("2", m.S1_C2)):
+    # 1c cases, one face at a time (Boaz, 2026-12-19): the face being fixed (red, right) in colour;
+    # the left face is only a store, so it is grey except the corner that comes in and the one
+    # that goes out. Arrows: only those two.
+    sp = lambda k: m.cell(m.SPOT[k])
+    for k, seq, src, out in (("1", m.S1_C1, ("R", 2, 4), ("L", 2, 4)),   # home of the piece coming in / going out
+                             ("2", m.S1_C2, ("R", 2, 2), ("L", 2, 2))):
         mv = m.notation(seq)
-        pair(f"s1-case{k}.svg", f"Step 1, case {k}: {seq}. Three centre corners go one place round; "
-             "no other centre piece moves. Orange arrows on the before picture: where each of the three goes.",
+        keep = {m.SPOT[src], m.SPOT[out]}
+        pair(f"s1-case{k}.svg", f"Step 1c, case {k}: {seq}. The red face (right) is the one being fixed. "
+             "Before: a red corner on the green face, a green corner on the red face. Orange arrows: the red "
+             "one comes in, the green one goes out to the green face. After: the red face has one more good "
+             "corner. The green face is grey: it doesn't matter here.",
              m.apply(I, m.inverse(mv)), I,
-             show=lambda h: m.is_side_centre(m.cell(h)), moves=seq,
-             cycle={m.cell(h) for p, h in m.apply(I, mv).items() if p != h and m.is_side_centre(m.cell(h))})
+             show=lambda h, kp=keep: (m.is_side_centre(m.cell(h)) and h[0] == "R") or h in kp, moves=seq,
+             cycle={sp(src), sp(out)})
 
     # step 2: side edges. Coloured: side centres and side-edge pieces; the rest is grey
     s2show = lambda h: m.is_side_centre(m.cell(h)) or m.is_side_edge(m.cell(h))
