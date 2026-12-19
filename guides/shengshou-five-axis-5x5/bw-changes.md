@@ -14,3 +14,5 @@ and to the guide (`index.html`) where it fits. Tick an item once it is carried o
 | 6 | No repeated moves line under a picture (the moves are in the picture). | [ ] | n/a |
 | 7 | Step 2: ✕ on the wrong front wing and a dotted arrow to where it goes; the incoming wing outlined. | [x] (same pictures) | [x] (same pictures) |
 | 8 | Layout: step 1 four across, step 2 two across, steps 3–4 on page 2. | n/a | n/a |
+| 9 | Arrows between the faces for a swap go round the outside of the picture (one over the top, one under the bottom); a swap you can't see (two look-alike pieces) gets no arrow. | [ ] | [ ] |
+| 10 | Step 1 corners, like step 2: dashed arrow for the piece coming in, dotted arrow for the one going out to the store (the left face); both gently bent so they don't lie on each other. | [ ] | [ ] |

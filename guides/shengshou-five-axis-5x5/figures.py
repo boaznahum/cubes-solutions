@@ -382,6 +382,7 @@ def ring_arrows(f, before, after, at, where, only, out):
     vis = lambda c: [p for p in m.PLACES if m.cell(p) == c and p[0] in VISIBLE]
     same = lambda c: all(before[p][0] == after[p][0] for p in vis(c))
     faces = lambda c: {p[0] for p in vis(c)} - {"U"}
+    shown = lambda c: any(f.shown(before[p]) for p in vis(c))      # it has a letter
     arrows, seen = [], set()
     for p, h in before.items():
         c0, c1 = m.cell(p), where[h]
@@ -401,9 +402,17 @@ def ring_arrows(f, before, after, at, where, only, out):
     for c0, c1, kind in arrows:
         p0, p1 = at(c0), at(c1)
         gap = 0.55 * f.gap + 4
-        if faces(c0) & faces(c1) or not faces(c0) or not faces(c1):     # on one face: short and straight
-            q0, q1 = _toward(p0, p1, gap), _toward(p1, p0, gap + 6)
-            _path_arrow(f, [q0, q1], dotted=(kind == "out"))
+        if (c0, c1) not in swapped or faces(c0) & faces(c1) or not faces(c0) or not faces(c1):
+            # not a swap between the faces (e.g. the step 1 corners): a gently bent arrow, bent to its
+            # right, so an arrow out of a piece and one into it don't lie on each other
+            dx, dy = p1[0] - p0[0], p1[1] - p0[1]
+            b = 0.18 if kind == "in" else -0.18
+            mx, my = (p0[0] + p1[0]) / 2 - dy * b, (p0[1] + p1[1]) / 2 + dx * b
+            pts = [p0] + [((1 - t) ** 2 * p0[0] + 2 * t * (1 - t) * mx + t * t * p1[0],
+                           (1 - t) ** 2 * p0[1] + 2 * t * (1 - t) * my + t * t * p1[1]) for t in (0.25, 0.5, 0.75)] + [p1]
+            pts[0] = _toward(pts[0], pts[1], gap)
+            pts[-1] = _toward(pts[-1], pts[-2], gap + 6)
+            _path_arrow(f, pts, dotted=(kind == "out"))
         else:
             a0, a1 = ang(p0), ang(p1)
             d = (a1 - a0 + math.pi) % (2 * math.pi) - math.pi          # the shorter way round
@@ -419,8 +428,8 @@ def ring_arrows(f, before, after, at, where, only, out):
             pts[0] = _toward(pts[0], pts[1], gap)
             pts[-1] = _toward(pts[-1], pts[-2], gap + 6)
             _path_arrow(f, pts, dotted=(kind == "out"))
-        if kind == "out":
-            _cross(f, *p0)
+        if kind == "out" and not shown(c0):
+            _cross(f, *p0)                        # a cross only where no letter would be hidden
 
 
 def _overlap(u0, u1, a0, d):
@@ -658,7 +667,7 @@ def pair(name, label, before, after, show, moves="", cycle=(), full=False, box=N
         top = 34 + 30 * (len(lines) - 1) + 40
         size = min(340, 440 - top)
         t = closeup(f, before, 210, top + size / 2, size, name.split(".")[0] + "b", box=box or edges, grey=grey)
-        f.ring = True
+        f.ring, f.shown = True, show
         cycle_arrows(f, before, after, t, set(cycle), set(out))
         f.save(name)
         return
@@ -895,7 +904,7 @@ def main():
              "corner; nothing else on it moved. The green face is grey: it doesn't matter here.",
              m.apply(I, m.inverse(mv)), I,
              show=lambda h, kp=keep: (m.is_side_centre(m.cell(h)) and h[0] == "R") or h in kp, moves=seq,
-             cycle={sp(src), sp(out)})
+             cycle={sp(src)}, out={sp(out)})            # like step 2: the one going out to the store gets a cross
 
     # step 2: side edges. Coloured: side centres and side-edge pieces; the rest is grey
     s2show = lambda h: m.is_side_centre(m.cell(h)) or m.is_side_edge(m.cell(h))

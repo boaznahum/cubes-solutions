@@ -112,11 +112,11 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 <text x="197.7" y="293.6" font-size="15.1" font-weight="800" text-anchor="middle" style="font-family:Arial,Helvetica,sans-serif" fill="#000" stroke="#fff" stroke-width="3.0" stroke-linejoin="round" paint-order="stroke">G</text>
 </g><rect x="42.0" y="104.9" width="336.0" height="334.1" rx="10" class="frame" fill="none" stroke-width="2" stroke-dasharray="6 5"/>
 <defs><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><marker id="ah2" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker></defs>
-<path d="M219.0,373.5 C237.4,356.5 310.9,288.5 329.3,271.5" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/>
-<path d="M219.0,373.5 C237.4,356.5 310.9,288.5 329.3,271.5" fill="none" stroke="#000" stroke-width="4" stroke-dasharray="0.1 7" stroke-linecap="round" marker-end="url(#ah)"/>
+<path d="M216.5,371.4 C219.6,366.6 226.8,352.7 234.9,342.2 C243.0,331.7 254.3,318.7 265.3,308.5 C276.4,298.3 291.1,287.6 301.3,280.8 C311.5,273.9 322.3,269.7 326.5,267.5" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/>
+<path d="M216.5,371.4 C219.6,366.6 226.8,352.7 234.9,342.2 C243.0,331.7 254.3,318.7 265.3,308.5 C276.4,298.3 291.1,287.6 301.3,280.8 C311.5,273.9 322.3,269.7 326.5,267.5" fill="none" stroke="#000" stroke-width="4" stroke-dasharray="0.1 7" stroke-linecap="round" marker-end="url(#ah)"/>
 <line x1="201.0" y1="372.9" x2="219.0" y2="390.9" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
 <line x1="201.0" y1="390.9" x2="219.0" y2="372.9" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
 <line x1="201.0" y1="372.9" x2="219.0" y2="390.9" stroke="#222" stroke-width="4" stroke-linecap="round"/>
 <line x1="201.0" y1="390.9" x2="219.0" y2="372.9" stroke="#222" stroke-width="4" stroke-linecap="round"/>
-<path d="M336.3,175.8 C316.8,207.5 239.0,334.5 219.6,366.2" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/>
-<path d="M336.3,175.8 C316.8,207.5 239.0,334.5 219.6,366.2" fill="none" stroke="#000" stroke-width="4.5" stroke-dasharray="10 6" marker-end="url(#ah)"/></svg>
+<path d="M333.8,173.8 C327.3,179.9 307.8,195.8 294.9,210.5 C282.1,225.1 267.9,243.6 256.9,261.6 C245.8,279.7 235.5,301.7 228.6,318.8 C221.6,335.9 217.4,356.7 215.2,364.3" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/>
+<path d="M333.8,173.8 C327.3,179.9 307.8,195.8 294.9,210.5 C282.1,225.1 267.9,243.6 256.9,261.6 C245.8,279.7 235.5,301.7 228.6,318.8 C221.6,335.9 217.4,356.7 215.2,364.3" fill="none" stroke="#000" stroke-width="4.5" stroke-dasharray="10 6" marker-end="url(#ah)"/></svg>
