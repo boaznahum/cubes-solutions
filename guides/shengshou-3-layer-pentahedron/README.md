@@ -12,6 +12,7 @@ A 3-layer triangular prism. Top and bottom turn 120°, the three side faces turn
 - Side edges must come first: R, L, B swap a face's top and bottom rows, so they would break a finished layer.
 - The 5x5 page calls a wrong-way side edge "upside down"; here it is "flipped" (its two colours swapped).
 - Boaz said not to stop on questions (2026-12-18): guesses are listed below for him to confirm.
+- **Arrows (Boaz, 2026-12-19):** in black and white he couldn't follow the moves in 2a, 2b and step 3. The guide's pictures now have arrows from each piece to where it goes (2a, 2b on the 3D view; step 3 as the top seen from above with the side faces' top row folded out, before → after). The cheat sheets use one picture with the arrows and the moves instead of before → after (`*-flow.svg`, drawn by `flow()` and `top_flow()` in `figures.py`).
 
 ## Guesses to confirm with Boaz
 

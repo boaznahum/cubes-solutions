@@ -31,8 +31,8 @@ GREY = "#c9c7c0"
 # blank white, and the orange marks and arrows are black and dashed.
 BW = False
 LET = {"U": "Y", "D": "W", "L": "G", "R": "R", "B": "B"}
-BW_PICS = {"s1-row.svg", "s1-col.svg", "s1-case1.svg", "s1-case2.svg", "s2-case1.svg", "s2-case2.svg",
-           "s2-low-br.svg", "s3-case1.svg", "s3-case2.svg", "s3-case3.svg", "s4-right.svg", "s4-left.svg",
+BW_PICS = {"s1-row.svg", "s1-col.svg", "s1-case1.svg", "s1-case2.svg", "s2-top1.svg", "s2-top2.svg",
+           "s2-bot1.svg", "s2-bot2.svg", "s3-case1.svg", "s3-case2.svg", "s3-case3.svg", "s4-right.svg", "s4-left.svg",
            "s4-bot-a.svg", "s4-bot-a-rev.svg", "s4-bot-b.svg", "s4-bot-b-rev.svg", "s4-parity.svg"}
 BODY = "#26262a"
 ELEV = math.radians(36)
@@ -500,7 +500,7 @@ def flat_pair(name, label, before, after, show, moves="", rim=False, arrows=Fals
     f.save(name)
 
 
-def pair(name, label, before, after, show, moves="", cycle=(), full=False, box=None):
+def pair(name, label, before, after, show, moves="", cycle=(), full=False, box=None, times=1):
     """Before -> after as the tutorial leaflet draws it: two close-ups of the side centres side by
     side, the moves over the arrow, and only the pieces that matter in colour.
     show(home place) -> True draws that piece in its colour; every other piece is grey."""
@@ -522,6 +522,8 @@ def pair(name, label, before, after, show, moves="", cycle=(), full=False, box=N
     n = -(-len(moves) // 12)                      # lines of about 12 characters fit between the pictures
     per = -(-len(toks) // n)
     lines = [" ".join(toks[i:i + per]) for i in range(0, len(toks), per)]
+    if times == 2:
+        lines.append("twice")
     for i, ln in enumerate(lines):
         f.p.append(f'<text x="360" y="{150 - 28 * (len(lines) - 1 - i)}" font-size="24" font-weight="700" '
                    f'class="ink" text-anchor="middle" xml:space="preserve" '
@@ -723,15 +725,25 @@ def main():
           "the same two colours the same way. The edges need not be in their places yet: here the "
           "blue/red edge is at the front, upside down. Top and bottom are grey.",
           m.apply(I, "R"), grey=lambda h: not s2show(h))
-    for nm, slot, what in (("s2-case1.svg", "BRU", "the back-right edge's upper wing"),
-                           ("s2-case2.svg", "BLU", "the back-left edge's upper wing"),
-                           ("s2-low-br.svg", "BRL", "the back-right edge's lower wing")):
-        seq = m.S2_TOOLS[slot]
-        mv = m.notation(seq)
-        pair(nm, f"Step 2 tool for {what}: {seq}. Arrows: {what} goes to the top of the front edge, "
-             "the front's upper wing goes to its bottom, and the front's lower wing goes to the back slot.",
-             m.apply(I, m.inverse(mv)), I, show=s2show, moves=seq, full=True,
-             cycle={m.cell(h) for p, h in m.apply(I, mv).items() if m.cell(p) != m.cell(h)})
+    # Step 2, Boaz's way (2026-12-19): the front edge is built one wing at a time; the back-right
+    # edge is only a store. In colour: the side centres, the front edge's own pieces (the one coming
+    # in among them). Grey: the store's other pieces and the back-left edge (they don't matter here).
+    # Arrow: only the wing that comes in.
+    base = m.apply(I, "L")                        # front edge: green/blue, so its wings stand out on the red face
+    front = {h for p, h in base.items() if m.is_side_edge(m.cell(p)) and m.edge_slot(m.cell(p))[0] == "F"}
+    s2case = lambda h: m.is_side_centre(m.cell(h)) or h in front
+    for nm, seq, times, tgt, src in (("s2-top1.svg", m.S2_TOP, 1, "top", "bottom"),
+                                     ("s2-top2.svg", m.S2_TOP, 2, "top", "top"),
+                                     ("s2-bot1.svg", m.S2_BOT, 1, "bottom", "top"),
+                                     ("s2-bot2.svg", m.S2_BOT, 2, "bottom", "bottom")):
+        mv = m.notation(" ".join([seq] * times))
+        b2 = m.apply(base, m.inverse(mv))
+        comes = {m.cell(h) for p, h in b2.items() if h in front and m.edge_slot(m.cell(p))[0] == "B"}
+        pair(nm, f"Step 2: {seq}" + (", done twice" if times == 2 else "") + f". Before: the front edge's {tgt} "
+             f"wing is wrong; the wing it needs is at the {src} of the back-right edge (the store, at the far end "
+             f"of the red face). Orange arrow: it comes to the front's {tgt}. After: the front edge has one more "
+             "good wing. Grey pieces don't matter here.",
+             b2, base, show=s2case, moves=seq, full=True, cycle=comes, times=times)
 
     # step 3: the top and bottom centres, drawn flat. Coloured: the plain centre pieces
     s3show = lambda h: m.plain(m.cell(h))

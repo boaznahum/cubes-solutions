@@ -227,58 +227,59 @@
     <li><strong>Doesn't matter:</strong> where the edges are, or which way round (flipped is fine): any edge can be built in any slot, as on a big cube (the 3-layer guide places them); the top and bottom (grey). Leave the middle pieces where they are.</li>
   </ul>
   <figure><img src="img/goal2.svg?v=1219c" alt="The goal of step 2, from the front and turned so the back face shows: each upright edge's three middle pieces match, the side centres are done, top and bottom are grey. Here the blue/red edge is at the front, flipped."><figcaption>The goal: each edge's three pieces match. Here the blue and red edge is at the front, flipped. That is fine for now. Grey: doesn't matter yet.</figcaption></figure>
-  <p class="note"><strong>No set-up: don't place the middle pieces first.</strong> The middle piece at the front decides which edge you build there; where that edge belongs doesn't matter yet. Placing the middles first wouldn't last anyway: pairing uses <code>R</code>, <code>L</code> and <code>B</code>, which swap whole side edges. Once all three are paired, step 5 (<a href="../shengshou-3-layer-pentahedron/#step1">step 1 of the 3-layer guide</a>) puts them in their places with at most two moves. The leaflet works the same way.</p>
-  <p><strong>The names.</strong> Each side edge has an <strong>upper wing</strong>, a <strong>middle piece</strong> and a <strong>lower wing</strong>. The front edge is the one pointing at you. The other two are the <strong>back-right</strong> and <strong>back-left</strong> edges.</p>
-  <p><strong>Moves that keep step 1:</strong> <code>R</code>, <code>L</code> and <code>B</code>. Each turns a whole outer layer half round: it swaps two side edges and turns them over, but keeps each edge's pieces together and each face's centre block one colour. Turning the whole puzzle is fine too.</p>
+  <p class="note"><strong>No set-up: don't place the middle pieces first.</strong> The middle piece at the front decides which edge you build there; where that edge belongs doesn't matter yet. Step 5 (<a href="../shengshou-3-layer-pentahedron/#step1">step 1 of the 3-layer guide</a>) puts the edges in their places with at most two moves.</p>
+  <p><strong>One edge at a time, as in step 1c.</strong> Each side edge has an <strong>upper wing</strong>, a <strong>middle piece</strong> and a <strong>lower wing</strong>.</p>
+  <ul>
+    <li>The <strong>front</strong> edge (pointing at you) is the one you build, one wing at a time.</li>
+    <li>The <strong>back-right</strong> edge (the far end of the right face) is the <strong>store</strong>. Its wings come in, the wrong ones go out to it. What happens to it doesn't matter.</li>
+    <li>The <strong>back-left</strong> edge (the far end of the left face) is kept.</li>
+  </ul>
+  <p><strong>Moves that keep step 1:</strong> <code>R</code>, <code>L</code> and <code>B</code> swap two whole side edges (and turn them over) but keep each edge's pieces together and each face's centre block one colour. Turning the whole puzzle is fine too.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h3 id="step2-wings">Which wing goes where</h3>
-  <p>The front middle piece decides which two wings the front edge needs. They are the two wings with its colours, and they are not the same:</p>
+  <p>The front middle piece decides the edge: you need the two wings with its colours. Read a wing in the store <strong>on the right face</strong>:</p>
   <ul>
-    <li><strong>A wing never flips in its slot.</strong> At any upper slot it shows its colours one way round; at any lower slot, the other way round. (Checked on the model for every move.)</li>
-    <li>So to read a wing, stand in front of the edge it is on. If it shows the colours <strong>the same way round</strong> as the front middle piece (same colour on the left), it belongs at the <strong>same height</strong> on the front edge as it is now. If it shows them <strong>reversed</strong>, it belongs at the <strong>other height</strong>.</li>
+    <li>It shows the <strong>same colour</strong> there as the front middle piece shows on the right face: it belongs at the <strong>other height</strong>. A wing at the store's bottom goes to the front's top; one at the store's top goes to the front's bottom. Do its sequence <strong>once</strong>.</li>
+    <li>It shows the <strong>other colour</strong>: it belongs at the <strong>same height</strong>. Do its sequence <strong>twice</strong>.</li>
   </ul>
-  <p>Below, the <strong>top wing</strong> is the one that belongs at the top of the front edge and the <strong>bottom wing</strong> the one that belongs at its bottom. When the bottom wing sits at the top of the front edge, it looks reversed there. That is what point 2 of the recipe below wants.</p>
+  <p>This works because a wing never flips in its slot: at any upper slot it shows its colours one way round, at any lower slot the other way. (Checked on the model.)</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h3 id="step2-recipe">The recipe</h3>
-  <p>Each of these four sequences moves three wings round and nothing else: a <strong>back wing</strong> goes to the <strong>top of the front edge</strong>, the front's top wing goes to its bottom, and the front's bottom wing goes to that back slot. One for each back slot:</p>
-  <p><strong>Back-right, upper</strong> (the leaflet's case 1):</p>
-  <pre>MU R MD' R MD R MU' R MD' R MD R</pre>
-  <figure><img src="img/s2-case1.svg?v=1219c" alt="Case 1, before, with arrows: the back-right edge's upper wing goes to the top of the front edge, the front's upper wing goes to its bottom, and the front's lower wing goes to the back-right upper slot. After: every edge is paired."><figcaption>Case 1: the back-right upper wing comes in.</figcaption></figure>
-  <p><strong>Back-left, upper</strong> (the leaflet's case 2):</p>
-  <pre>MU' R MD' R MD R MU R MD' R MD R</pre>
-  <figure><img src="img/s2-case2.svg?v=1219c" alt="Case 2, before, with arrows: the back-left edge's upper wing goes to the top of the front edge, the front's upper wing goes to its bottom, and the front's lower wing goes to the back-left upper slot. After: every edge is paired."><figcaption>Case 2: the back-left upper wing comes in.</figcaption></figure>
-  <p><strong>Back-right, lower</strong>: <code>B</code> turns that wing up to the back-left, then the back-left sequence, then <code>B</code> back:</p>
-  <pre>B (MU' R MD' R MD R
-   MU R MD' R MD R) B</pre>
-  <figure><img src="img/s2-low-br.svg?v=1219c" alt="B, case 2, B, before, with arrows: the back-right edge's lower wing goes to the top of the front edge, the front's upper wing to its bottom, and the front's lower wing to the back-right lower slot. After: every edge is paired."><figcaption><code>B</code>, case 2, <code>B</code>: the back-right lower wing comes in.</figcaption></figure>
-  <p><strong>Back-left, lower</strong>, the same way:</p>
-  <pre>B (MU R MD' R MD R
-   MU' R MD' R MD R) B</pre>
-  <p>Pair one edge at a time, at the front:</p>
+  <p>Two sequences. Each changes <strong>one</strong> wing of the front edge and the store's two wings, nothing else. Done twice, a sequence brings in the store's other wing.</p>
+  <p><strong>Front top wing:</strong></p>
+  <pre>MU' R MD R MD' R MU R MD R MD' R</pre>
+  <div class="grid2">
+  <figure><img src="img/s2-top1.svg?v=1219s2" alt="Before: the front edge's top wing is grey (wrong); the wing it needs is at the bottom of the back-right edge, showing blue on the red face, like the front middle. Orange arrow: it comes to the front's top. After: the front edge has a good top wing."><figcaption>Its wing at the store's <strong>bottom</strong>: once.</figcaption></figure>
+  <figure><img src="img/s2-top2.svg?v=1219s2" alt="Before: the front edge's top wing is grey (wrong); the wing it needs is at the top of the back-right edge, showing green on the red face. Orange arrow: it comes to the front's top. After the sequence done twice: the front edge has a good top wing."><figcaption>Its wing at the store's <strong>top</strong>: twice.</figcaption></figure>
+  </div>
+  <p><strong>Front bottom wing:</strong></p>
+  <pre>MD R MU' R MU R MD' R MU' R MU R</pre>
+  <div class="grid2">
+  <figure><img src="img/s2-bot1.svg?v=1219s2" alt="Before: the front edge's bottom wing is grey (wrong); the wing it needs is at the top of the back-right edge, showing blue on the red face, like the front middle. Orange arrow: it comes to the front's bottom. After: the front edge is paired."><figcaption>Its wing at the store's <strong>top</strong>: once.</figcaption></figure>
+  <figure><img src="img/s2-bot2.svg?v=1219s2" alt="Before: the front edge's bottom wing is grey (wrong); the wing it needs is at the bottom of the back-right edge, showing green on the red face. Orange arrow: it comes to the front's bottom. After the sequence done twice: the front edge is paired."><figcaption>Its wing at the store's <strong>bottom</strong>: twice.</figcaption></figure>
+  </div>
+  <p>The recipe:</p>
   <ol>
-    <li>Turn the puzzle (or do <code>R</code> or <code>L</code>) so an unpaired edge is at the front. Find its top wing and bottom wing (above).</li>
-    <li><strong>Bottom wing to the top of the front edge</strong> (it looks reversed there). Where is it now?
+    <li><strong>First edge.</strong> Turn the puzzle so an unpaired edge is at the front.</li>
+    <li><strong>Top wing in.</strong> Where is it?
       <ul>
-        <li>back-right, upper: <code>MU R MD' R MD R MU' R MD' R MD R</code></li>
-        <li>back-left, upper: <code>MU' R MD' R MD R MU R MD' R MD R</code></li>
-        <li>back-right, lower: <code>B (MU' R MD' R MD R MU R MD' R MD R) B</code></li>
-        <li>back-left, lower: <code>B (MU R MD' R MD R MU' R MD' R MD R) B</code></li>
-      </ul>
-      At the bottom of the front edge: do one of the four twice, one whose back slot doesn't hold the top wing.</li>
-    <li><strong>Top wing in.</strong> Where is it now?
+        <li>store, bottom: <code>MU' R MD R MD' R MU R MD R MD' R</code></li>
+        <li>store, top: <code>MU' R MD R MD' R MU R MD R MD' R</code>, twice</li>
+        <li>back-left edge (first edge only): <code>B</code> puts it in the store; read it again.</li>
+        <li>front, bottom (the two front wings swapped): <code>MD R MU' R MU R MD' R MU' R MU R</code> sends it to the store; read it again.</li>
+      </ul></li>
+    <li><strong>Bottom wing in.</strong> Where is it?
       <ul>
-        <li>back-right, upper: <code>MU R MD' R MD R MU' R MD' R MD R</code></li>
-        <li>back-left, upper: <code>MU' R MD' R MD R MU R MD' R MD R</code></li>
-        <li>back-right, lower: <code>B (MU' R MD' R MD R MU R MD' R MD R) B</code></li>
-        <li>back-left, lower: <code>B (MU R MD' R MD R MU' R MD' R MD R) B</code></li>
-      </ul>
-      That pairs the front edge. If the top wing is at the bottom of the front edge instead (the two front wings swapped), do any one of the four once and go back to 2.</li>
-    <li>Bring the next unpaired edge to the front and repeat. One back edge is now paired: use only the two sequences of the <strong>other</strong> back edge.</li>
+        <li>store, top: <code>MD R MU' R MU R MD' R MU' R MU R</code></li>
+        <li>store, bottom: <code>MD R MU' R MU R MD' R MU' R MU R</code>, twice</li>
+        <li>back-left edge (first edge only): <code>B</code> puts it in the store; read it again.</li>
+      </ul></li>
+    <li><strong>Second edge:</strong> <code>L</code>. The paired edge goes to the back left, an unpaired one comes to the front. Do 2 and 3 again; its wings are all in the store now.</li>
     <li>When two edges are paired, <strong>the third is paired too</strong> (see <a href="#parity">parity</a>).</li>
   </ol>
-  <p>Checked on the model, 150 random mixes. The leaflet gives the two upper cases (its <code>TU</code>, <code>TD</code> are <code>MU</code>, <code>MD</code> here); the lower ones and the recipe are ours.</p>
+  <p>Checked on the model, 300 random mixes. The two sequences are ours, found by a computer search; they have the same shape as the leaflet's step 2 cases (the leaflet's change two front wings at a time). The leaflet's <code>TU</code> and <code>TD</code> are <code>MU</code> and <code>MD</code> here.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h2 id="step3">Step 3: the top and bottom centres</h2>
