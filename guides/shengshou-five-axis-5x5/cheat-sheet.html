@@ -16,22 +16,24 @@
   .tile { margin: 0; border: 1px solid var(--line); background: var(--card); border-radius: 6px; padding: 3px 5px; text-align: center; }
   .tile figcaption { font-size: .78rem; font-weight: 700; }
   .tile img { display: block; width: 100%; height: auto; }
-  .tile code { display: block; font-size: .72rem; line-height: 1.25; white-space: normal; background: none; padding: 0; }
+  .tile > code { display: block; font-size: .72rem; line-height: 1.25; white-space: normal; background: none; padding: 0; }
   .tile.txt { text-align: left; }
+  .tile.txt p { margin: 2px 0; font-size: .8rem; line-height: 1.3; }
   .lead2 { font-size: .88rem; margin: 4px 0; }
   @media print {
-    @page { size: A4; margin: 9mm 9mm 10mm; }
+    @page { size: A4; margin: 7mm 8mm 9mm; }
     body.cheat { font-size: 8pt; }
     body.cheat h1 { font-size: 13pt; margin: 0 0 2px; }
     body.cheat .credit { font-size: 6.5pt; padding: 2px 6px; margin: 0 0 3px; }
-    .lead2 { font-size: 7.5pt; margin: 2px 0; }
+    .lead2 { font-size: 8pt; margin: 2px 0; }
     .band { margin: 3px 0 2px; break-inside: avoid; }
-    .band h2 { font-size: 8.5pt; }
-    .band > p { font-size: 7.5pt; }
+    .band h2 { font-size: 9.5pt; }
+    .band > p { font-size: 8pt; }
     .tiles { grid-template-columns: repeat(4, 1fr); gap: 3px; margin-top: 2px; }
     .tile { padding: 1px 3px; break-inside: avoid; }
-    .tile figcaption { font-size: 6.8pt; }
-    .tile code { font-size: 6.3pt; }
+    .tile figcaption { font-size: 7.6pt; }
+    .tile > code { font-size: 6.9pt; letter-spacing: -0.1px; }
+    .tile.txt p { font-size: 7.2pt; line-height: 1.25; }
   }
 </style>
 </head>
@@ -68,6 +70,7 @@
       <figure class="tile"><figcaption>Corner pieces</figcaption><img src="img/s3-case1.svg?v=1219d" alt="Looking down on the top, and turned over. Before: a white corner piece on top, a yellow one at the bottom. After: top all yellow, bottom all white."><code>TR U TR U' TR U' TR U TR U' TR</code></figure>
       <figure class="tile"><figcaption>Side pieces</figcaption><img src="img/s3-case2.svg?v=1219d" alt="Looking down on the top, and turned over. Before: a white side piece on top by red, a yellow one at the bottom by red. After: top all yellow, bottom all white."><code>MR L MR TL MR ML</code></figure>
       <figure class="tile"><figcaption>Two pairs (shortcut)</figcaption><img src="img/s3-case3.svg?v=1219d" alt="Case 3, looking down on the top. As you hold it: white corner pieces point at the front edge and the blue/green corner. Turned over: yellow ones point at the same two. Orange double arrows join each pair. After: top all yellow, bottom all white."><code>ML MR ML MR</code></figure>
+      <figure class="tile txt"><figcaption>Line up first</figcaption><p><strong>Corner pieces:</strong> <code>U</code> until a white one on top points at the red/blue corner; <code>D</code> until a yellow one below points at the front edge. <strong>Side pieces:</strong> <code>U</code> and <code>D</code> until a white one on top and a yellow one below are both by red. <strong>Two pairs:</strong> white on top and yellow below, both at the front edge and the blue/green corner.</p></figure>
       </div>
     </section>
     <section class="band">
@@ -76,6 +79,8 @@
       <div class="tiles">
       <figure class="tile"><figcaption>End on the right edge</figcaption><img src="img/s4-right.svg?v=1219d" alt="Before: the top-right edge's front end is empty; its piece waits at the bottom-left front. After: the top-right edge is complete."><code>D' (TR U R U' TR) D (TR U R U' TR)</code></figure>
       <figure class="tile"><figcaption>End on the left edge</figcaption><img src="img/s4-left.svg?v=1219d" alt="Before: the top-left edge's front end is empty; its piece waits at the bottom-right front. After: the top-left edge is complete."><code>D (TL U' L U TL) D' (TL U' L U TL)</code></figure>
+      <figure class="tile txt"><figcaption>Where its piece goes</figcaption><p>End on the right edge: <code>D</code> its piece to the front of the bottom-<strong>left</strong> edge. End on the left edge: to the front of the bottom-<strong>right</strong> edge.</p></figure>
+      <figure class="tile txt"><figcaption>Shortcut</figcaption><p>All six end pieces the top edges need already on top: use 4b's A, B and parity, with yellow on top.</p></figure>
       </div>
     </section>
     <section class="band">
@@ -87,6 +92,9 @@
       <figure class="tile"><figcaption>B</figcaption><img src="img/s4-bot-b.svg?v=1219d" alt="Before: three other end pieces wrong. After sequence B: all match."><code>R (TR D' R D TR) U' (TR D' R D TR) U R</code></figure>
       <figure class="tile"><figcaption>B backwards</figcaption><img src="img/s4-bot-b-rev.svg?v=1219d" alt="Before: B's three end pieces wrong the other way round. After B backwards: all match."><code>R U' (TR D' R D TR) U (TR D' R D TR) R</code></figure>
       <figure class="tile"><figcaption>Parity</figcaption><img src="img/s4-parity.svg?v=1219d" alt="Before: the left and back edges on top hold each other's end pieces. After the parity sequence: both match."><code>(ML B ML TB ML MB) U (ML B ML TB ML MB) U' (ML B ML TB ML MB)</code></figure>
+      <figure class="tile txt"><figcaption>A's places</figcaption><p>Left edge back end, right edge front end, back edge right end. A backwards = A twice.</p></figure>
+      <figure class="tile txt"><figcaption>B's places</figcaption><p>Left edge front end, back edge left end, right edge back end. B backwards = B twice.</p></figure>
+      <figure class="tile txt"><figcaption>Next: steps 5 to 8</figcaption><p>Keep white on top. Now it works like a 3-layer prism: the <a href="../shengshou-3-layer-pentahedron/cheat-sheet.html">3-Layer Pentahedron cheat sheet</a>.</p></figure>
       </div>
     </section>
 </main>
