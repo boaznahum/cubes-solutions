@@ -727,9 +727,8 @@ def main():
           m.apply(I, "R"), grey=lambda h: not s2show(h))
     # Step 2, Boaz's way (2026-12-19): the front edge is built one wing at a time; the back-right
     # edge is only a store. In colour: the side centres, the front edge's own pieces (the one coming
-    # in among them) and the wrong wing that goes out (Boaz, 2026-12-19: "what is replaced with what?").
-    # Grey: the store's other pieces and the back-left edge (they don't matter here).
-    # Arrows: the wing that comes in, and the one that goes out.
+    # in among them). Grey: the store's other pieces and the back-left edge (they don't matter here).
+    # Arrow: only the wing that comes in.
     base = m.apply(I, "L")                        # front edge: green/blue, so its wings stand out on the red face
     front = {h for p, h in base.items() if m.is_side_edge(m.cell(p)) and m.edge_slot(m.cell(p))[0] == "F"}
     s2case = lambda h: m.is_side_centre(m.cell(h)) or h in front
@@ -740,14 +739,11 @@ def main():
         mv = m.notation(" ".join([seq] * times))
         b2 = m.apply(base, m.inverse(mv))
         comes = {m.cell(h) for p, h in b2.items() if h in front and m.edge_slot(m.cell(p))[0] == "B"}
-        slot = "FU" if tgt == "top" else "FL"
-        out = {h for p, h in b2.items() if m.is_side_edge(m.cell(p)) and m.edge_slot(m.cell(p)) == slot}
         pair(nm, f"Step 2: {seq}" + (", done twice" if times == 2 else "") + f". Before: the front edge's {tgt} "
              f"wing is wrong; the wing it needs is at the {src} of the back-right edge (the store, at the far end "
-             f"of the red face). Orange arrows: it comes to the front's {tgt}, and the wrong wing goes out to the "
-             "store. After: the front edge has one more good wing. Grey pieces don't matter here.",
-             b2, base, show=lambda h, o=out: s2case(h) or h in o, moves=seq, full=True,
-             cycle=comes | {m.cell(h) for h in out}, times=times)
+             f"of the red face). Orange arrow: it comes to the front's {tgt}. After: the front edge has one more "
+             "good wing. Grey pieces don't matter here.",
+             b2, base, show=s2case, moves=seq, full=True, cycle=comes, times=times)
 
     # step 3: the top and bottom centres, drawn flat. Coloured: the plain centre pieces
     s3show = lambda h: m.plain(m.cell(h))
