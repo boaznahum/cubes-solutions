@@ -332,7 +332,7 @@ def closeup(f, st, cx, cy, size, key, box=None, faces=("R", "L"), **kw):
     return ox, oy, k
 
 
-def cycle_arrows(f, before, after, t, only, out=()):
+def cycle_arrows(f, before, after, t, only, out=(), more=()):
     """Orange arrows on a picture drawn with transform t = (ox, oy, k): from each piece whose home
     cell is in `only` to the cell the moves take it. A 3-cycle shows as a triangle, as in the leaflet."""
     ox, oy, k = t
@@ -344,7 +344,7 @@ def cycle_arrows(f, before, after, t, only, out=()):
 
     where = {h: m.cell(p) for p, h in after.items()}
     if getattr(f, "ring", False):                 # black-and-white single picture: arrows round the outside
-        return ring_arrows(f, before, after, at, where, only, out)
+        return ring_arrows(f, before, after, at, where, only, out, more)
     moves, outs = {}, {}
     for p, h in before.items():
         if m.cell(h) in only and where[h] != m.cell(p):
@@ -369,7 +369,7 @@ def cycle_arrows(f, before, after, t, only, out=()):
                        f'stroke="#222" stroke-width="4" stroke-linecap="round"/>')
 
 
-def ring_arrows(f, before, after, at, where, only, out):
+def ring_arrows(f, before, after, at, where, only, out, more=()):
     """Black-and-white single picture (Boaz, 2026-12-19, his sketch): an arrow from one face to the other
     goes round the outside of the picture, not across the stickers: out from the piece to a ring just
     outside the picture, along it, and in to where the piece goes. A swap is two arrows, the one from the
@@ -388,7 +388,8 @@ def ring_arrows(f, before, after, at, where, only, out):
         c0, c1 = m.cell(p), where[h]
         if c0 == c1 or (c0, c1) in seen:
             continue
-        kind = "in" if m.cell(h) in only else "out" if m.cell(h) in out else None
+        kind = ("in" if m.cell(h) in only else "out" if m.cell(h) in out else
+                "more" if m.cell(h) in more else None)   # more: the third piece of a 3-cycle (dotted)
         if kind is None or (same(c0) and same(c1)):
             continue
         seen.add((c0, c1))
@@ -406,13 +407,13 @@ def ring_arrows(f, before, after, at, where, only, out):
             # not a swap between the faces (e.g. the step 1 corners): a gently bent arrow, bent to its
             # right, so an arrow out of a piece and one into it don't lie on each other
             dx, dy = p1[0] - p0[0], p1[1] - p0[1]
-            b = 0.18 if kind == "in" else -0.18
+            b = 0.18 if kind == "in" else -0.18 if kind == "out" else 0.25
             mx, my = (p0[0] + p1[0]) / 2 - dy * b, (p0[1] + p1[1]) / 2 + dx * b
             pts = [p0] + [((1 - t) ** 2 * p0[0] + 2 * t * (1 - t) * mx + t * t * p1[0],
                            (1 - t) ** 2 * p0[1] + 2 * t * (1 - t) * my + t * t * p1[1]) for t in (0.25, 0.5, 0.75)] + [p1]
             pts[0] = _toward(pts[0], pts[1], gap)
             pts[-1] = _toward(pts[-1], pts[-2], gap + 6)
-            _path_arrow(f, pts, dotted=(kind == "out"))
+            _path_arrow(f, pts, dotted=(kind != "in"))
         else:
             a0, a1 = ang(p0), ang(p1)
             d = (a1 - a0 + math.pi) % (2 * math.pi) - math.pi          # the shorter way round
@@ -427,7 +428,7 @@ def ring_arrows(f, before, after, at, where, only, out):
             pts = [p0] + [ring(a0 + d * i / n) for i in range(n + 1)] + [p1]
             pts[0] = _toward(pts[0], pts[1], gap)
             pts[-1] = _toward(pts[-1], pts[-2], gap + 6)
-            _path_arrow(f, pts, dotted=(kind == "out"))
+            _path_arrow(f, pts, dotted=(kind != "in"))
         if kind == "out" and not shown(c0):
             _cross(f, *p0)                        # a cross only where no letter would be hidden
 
@@ -651,7 +652,7 @@ def _move_lines(moves, width):
     return [" ".join(toks[i:i + per]) for i in range(0, len(toks), per)]
 
 
-def pair(name, label, before, after, show, moves="", cycle=(), full=False, box=None, times=1, out=()):
+def pair(name, label, before, after, show, moves="", cycle=(), full=False, box=None, times=1, out=(), more=()):
     """Before -> after as the tutorial leaflet draws it: two close-ups of the side centres side by
     side, the moves over the arrow, and only the pieces that matter in colour.
     show(home place) -> True draws that piece in its colour; every other piece is grey."""
@@ -668,7 +669,7 @@ def pair(name, label, before, after, show, moves="", cycle=(), full=False, box=N
         size = min(340, 440 - top)
         t = closeup(f, before, 210, top + size / 2, size, name.split(".")[0] + "b", box=box or edges, grey=grey)
         f.ring, f.shown = True, show
-        cycle_arrows(f, before, after, t, set(cycle), set(out))
+        cycle_arrows(f, before, after, t, set(cycle), set(out), set(more))
         f.save(name)
         return
     f = Fig(720, 320, label)
@@ -904,7 +905,9 @@ def main():
              "corner; nothing else on it moved. The green face is grey: it doesn't matter here.",
              m.apply(I, m.inverse(mv)), I,
              show=lambda h, kp=keep: (m.is_side_centre(m.cell(h)) and h[0] == "R") or h in kp, moves=seq,
-             cycle={sp(src)}, out={sp(out)})            # like step 2: the one going out to the store gets a cross
+             cycle={sp(src)}, out={sp(out)},             # like step 2: the one going out to the store gets a cross
+             more={m.cell(h) for p, h in m.apply(m.IDENT, mv).items()       # and the third: the store piece
+                   if m.cell(p) != m.cell(h)} - {sp(src), sp(out)})          # that fills the place left
 
     # step 2: side edges. Coloured: side centres and side-edge pieces; the rest is grey
     s2show = lambda h: m.is_side_centre(m.cell(h)) or m.is_side_edge(m.cell(h))
@@ -932,7 +935,9 @@ def main():
              f"wing is wrong; the wing it needs is at the {src} of the back-right edge (the store, at the far end "
              f"of the red face). Orange outline and arrow: it comes to the front's {tgt}. Cross and dashed arrow: the wrong wing goes out to the store. After: the front edge has one more "
              "good wing. Grey pieces don't matter here.",
-             b2, base, show=s2case, moves=seq, full=True, cycle=comes, times=times, out=wrong)
+             b2, base, show=s2case, moves=seq, full=True, cycle=comes, times=times, out=wrong,
+             more={m.cell(h) for p, h in m.apply(m.IDENT, mv).items()       # the third piece of the
+                   if m.cell(p) != m.cell(h)} - comes - wrong)               # 3-cycle: store to store
 
     # step 3: the top and bottom centres, drawn flat. Coloured: the plain centre pieces
     s3show = lambda h: m.plain(m.cell(h))

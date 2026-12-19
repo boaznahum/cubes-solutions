@@ -118,5 +118,7 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 <line x1="201.0" y1="390.9" x2="219.0" y2="372.9" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
 <line x1="201.0" y1="372.9" x2="219.0" y2="390.9" stroke="#222" stroke-width="4" stroke-linecap="round"/>
 <line x1="201.0" y1="390.9" x2="219.0" y2="372.9" stroke="#222" stroke-width="4" stroke-linecap="round"/>
+<path d="M347.1,247.5 C347.8,245.5 350.3,241.5 351.5,235.6 C352.8,229.7 354.5,220.0 354.5,212.2 C354.5,204.3 352.7,194.6 351.5,188.7 C350.3,182.9 347.9,179.0 347.1,177.0" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/>
+<path d="M347.1,247.5 C347.8,245.5 350.3,241.5 351.5,235.6 C352.8,229.7 354.5,220.0 354.5,212.2 C354.5,204.3 352.7,194.6 351.5,188.7 C350.3,182.9 347.9,179.0 347.1,177.0" fill="none" stroke="#000" stroke-width="4" stroke-dasharray="0.1 7" stroke-linecap="round" marker-end="url(#ah)"/>
 <path d="M333.8,173.8 C327.3,179.9 307.8,195.8 294.9,210.5 C282.1,225.1 267.9,243.6 256.9,261.6 C245.8,279.7 235.5,301.7 228.6,318.8 C221.6,335.9 217.4,356.7 215.2,364.3" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/>
 <path d="M333.8,173.8 C327.3,179.9 307.8,195.8 294.9,210.5 C282.1,225.1 267.9,243.6 256.9,261.6 C245.8,279.7 235.5,301.7 228.6,318.8 C221.6,335.9 217.4,356.7 215.2,364.3" fill="none" stroke="#000" stroke-width="4.5" stroke-dasharray="10 6" marker-end="url(#ah)"/></svg>
