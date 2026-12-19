@@ -324,7 +324,7 @@ def closeup(f, st, cx, cy, size, key, box=None, faces=("R", "L"), **kw):
     return ox, oy, k
 
 
-def cycle_arrows(f, before, after, t, only):
+def cycle_arrows(f, before, after, t, only, out=()):
     """Orange arrows on a picture drawn with transform t = (ox, oy, k): from each piece whose home
     cell is in `only` to the cell the moves take it. A 3-cycle shows as a triangle, as in the leaflet."""
     ox, oy, k = t
@@ -335,12 +335,39 @@ def cycle_arrows(f, before, after, t, only):
         return sum(x for x, _ in pts) / len(pts), sum(y for _, y in pts) / len(pts)
 
     where = {h: m.cell(p) for p, h in after.items()}
-    moves = {}
+    moves, outs = {}, {}
     for p, h in before.items():
         if m.cell(h) in only and where[h] != m.cell(p):
             moves[m.cell(p)] = where[h]
+        if m.cell(h) in out and where[h] != m.cell(p):
+            outs[m.cell(p)] = where[h]
     for c0, c1 in moves.items():
         orange_arrow(f, *at(c0), *at(c1))
+    for c0, c1 in outs.items():                   # the wrong piece: a cross on it, a dark dashed arrow out
+        x0, y0 = at(c0)
+        out_arrow(f, x0, y0, *at(c1))
+        r = 9
+        for sx in (1, -1):
+            f.p.append(f'<line x1="{x0 - r:.1f}" y1="{y0 - sx * r:.1f}" x2="{x0 + r:.1f}" y2="{y0 + sx * r:.1f}" '
+                       f'stroke="#fff" stroke-width="8" stroke-linecap="round"/>')
+        for sx in (1, -1):
+            f.p.append(f'<line x1="{x0 - r:.1f}" y1="{y0 - sx * r:.1f}" x2="{x0 + r:.1f}" y2="{y0 + sx * r:.1f}" '
+                       f'stroke="#222" stroke-width="4" stroke-linecap="round"/>')
+
+
+def out_arrow(f, x0, y0, x1, y1):
+    """Where the wrong piece goes: a dark dashed arrow on a white halo (black in black-and-white)."""
+    if not any('id="ao"' in q for q in f.p):
+        f.p.append('<defs><marker id="ao" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" '
+                   'orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#222"/></marker></defs>')
+    d = math.hypot(x1 - x0, y1 - y0)
+    ux, uy = (x1 - x0) / d, (y1 - y0) / d
+    x0, y0, x1, y1 = x0 + ux * 14, y0 + uy * 14, x1 - ux * 12, y1 - uy * 12
+    f.p.append(f'<line x1="{x0:.1f}" y1="{y0:.1f}" x2="{x1:.1f}" y2="{y1:.1f}" stroke="#fff" stroke-width="8" '
+               f'stroke-linecap="round"/>')
+    dash = 'stroke-dasharray="0.1 6" stroke-linecap="round"' if BW else 'stroke-dasharray="7 5"'   # B&W: dotted,
+    f.p.append(f'<line x1="{x0:.1f}" y1="{y0:.1f}" x2="{x1:.1f}" y2="{y1:.1f}" stroke="#222" stroke-width="3.5" '   # unlike the
+               f'{dash} marker-end="url(#ao)"/>')                                                                 # dashed one in
 
 
 def orange_arrow(f, x0, y0, x1, y1, both=False):
@@ -500,7 +527,7 @@ def flat_pair(name, label, before, after, show, moves="", rim=False, arrows=Fals
     f.save(name)
 
 
-def pair(name, label, before, after, show, moves="", cycle=(), full=False, box=None, times=1):
+def pair(name, label, before, after, show, moves="", cycle=(), full=False, box=None, times=1, out=()):
     """Before -> after as the tutorial leaflet draws it: two close-ups of the side centres side by
     side, the moves over the arrow, and only the pieces that matter in colour.
     show(home place) -> True draws that piece in its colour; every other piece is grey."""
@@ -511,13 +538,15 @@ def pair(name, label, before, after, show, moves="", cycle=(), full=False, box=N
         closeup(f, after, 585, 150, 255, name.split(".")[0] + "a", box=box, grey=grey)
     elif full:                                    # the side faces with their edges, e.g. for step 2
         edges = lambda c: m.is_side_centre(c) or m.is_side_edge(c)
-        t = closeup(f, before, 135, 150, 255, name.split(".")[0] + "b", box=edges, grey=grey)
-        closeup(f, after, 585, 150, 255, name.split(".")[0] + "a", box=edges, grey=grey)
+        tb = {m.cell(p) for p, h in before.items() if out and m.cell(h) in cycle}   # step 2: the incoming wing
+        ta = {m.cell(p) for p, h in after.items() if out and m.cell(h) in cycle}    # outlined orange in both
+        t = closeup(f, before, 135, 150, 255, name.split(".")[0] + "b", box=edges, grey=grey, track=tb)
+        closeup(f, after, 585, 150, 255, name.split(".")[0] + "a", box=edges, grey=grey, track=ta)
     else:
         t = closeup(f, before, 135, 150, 250, name.split(".")[0] + "b", grey=grey)
         closeup(f, after, 585, 150, 250, name.split(".")[0] + "a", grey=grey)
     if cycle:                                     # arrows on the before picture: where these pieces go
-        cycle_arrows(f, before, after, t, set(cycle))
+        cycle_arrows(f, before, after, t, set(cycle), set(out))
     toks = moves.split()
     n = -(-len(moves) // 12)                      # lines of about 12 characters fit between the pictures
     per = -(-len(toks) // n)
@@ -739,11 +768,13 @@ def main():
         mv = m.notation(" ".join([seq] * times))
         b2 = m.apply(base, m.inverse(mv))
         comes = {m.cell(h) for p, h in b2.items() if h in front and m.edge_slot(m.cell(p))[0] == "B"}
+        wrong = {m.cell(h) for p, h in b2.items() if h not in front and m.is_side_edge(m.cell(p))
+                 and m.edge_slot(m.cell(p))[0] == "F"}   # the wrong wing at the front: it goes out to the store
         pair(nm, f"Step 2: {seq}" + (", done twice" if times == 2 else "") + f". Before: the front edge's {tgt} "
              f"wing is wrong; the wing it needs is at the {src} of the back-right edge (the store, at the far end "
-             f"of the red face). Orange arrow: it comes to the front's {tgt}. After: the front edge has one more "
+             f"of the red face). Orange outline and arrow: it comes to the front's {tgt}. Cross and dashed arrow: the wrong wing goes out to the store. After: the front edge has one more "
              "good wing. Grey pieces don't matter here.",
-             b2, base, show=s2case, moves=seq, full=True, cycle=comes, times=times)
+             b2, base, show=s2case, moves=seq, full=True, cycle=comes, times=times, out=wrong)
 
     # step 3: the top and bottom centres, drawn flat. Coloured: the plain centre pieces
     s3show = lambda h: m.plain(m.cell(h))
