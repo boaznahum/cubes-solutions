@@ -9,17 +9,29 @@
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/style.css">
 <style>
-  .cheat-card h3 { margin: 6px 0 2px; font-size: .95rem; }
+  .band { margin: 8px 0; }
+  .band h2 { font-size: 1rem; margin: 0; padding: 0; border: 0; display: inline; }
+  .band > p { display: inline; margin: 0 0 0 6px; font-size: .9rem; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 6px; margin-top: 4px; }
+  .tile { margin: 0; border: 1px solid var(--line); background: var(--card); border-radius: 6px; padding: 3px 5px; text-align: center; }
+  .tile figcaption { font-size: .78rem; font-weight: 700; }
+  .tile img { display: block; width: 100%; height: auto; }
+  .tile code { display: block; font-size: .72rem; line-height: 1.25; white-space: normal; background: none; padding: 0; }
+  .tile.txt { text-align: left; }
+  .lead2 { font-size: .88rem; margin: 4px 0; }
   @media print {
-    body.cheat { font-size: 8.5pt; }
-    .cheat-grid { display: block; column-count: 3; column-gap: 6px; }
-    .cheat-card { display: block; margin: 0 0 6px; }
-    .cheat-card { font-size: 8pt; line-height: 1.28; padding: 5px 7px; }
-    .cheat-card pre { font-size: 8pt; padding: 2px 6px; margin: 2px 0; }
-    .cheat-card p { margin: 2px 0; }
-    .cheat-card img { max-width: 190px; margin: 2px auto; }
-    .cheat-card img.tall { max-width: 150px; }
-    .cheat-card h3 { font-size: 8.5pt; margin: 4px 0 1px; }
+    @page { size: A4; margin: 9mm 9mm 10mm; }
+    body.cheat { font-size: 8pt; }
+    body.cheat h1 { font-size: 13pt; margin: 0 0 2px; }
+    body.cheat .credit { font-size: 6.5pt; padding: 2px 6px; margin: 0 0 3px; }
+    .lead2 { font-size: 7.5pt; margin: 2px 0; }
+    .band { margin: 3px 0 2px; break-inside: avoid; }
+    .band h2 { font-size: 8.5pt; }
+    .band > p { font-size: 7.5pt; }
+    .tiles { grid-template-columns: repeat(4, 1fr); gap: 3px; margin-top: 2px; }
+    .tile { padding: 1px 3px; break-inside: avoid; }
+    .tile figcaption { font-size: 6.8pt; }
+    .tile code { font-size: 6.3pt; }
   }
 </style>
 </head>
@@ -27,113 +39,56 @@
 <main>
   <div class="crumb"><a href="./">← Five Axis 5x5 guide</a><button type="button" class="print-btn" onclick="window.print()">Print</button></div>
   <h1>ShengShou Five Axis 5x5 cheat sheet: steps 1 to 4</h1>
-  <p class="credit"><strong>Sources.</strong> The method and the sequences come from the ShengShou (Sengso) Five Axis 5x5 tutorial leaflet that comes with the puzzle; the step 4 recipe and some set-ups are ours. Name: <a href="https://www.twistypuzzles.com/app/museum/museum_showitem.php?pkey=11848">Twisty Puzzles museum</a> (5-Layer Pentahedron), <a href="https://speedcubeshop.com/products/shengshou-five-axis-5x5">Speedcubeshop</a>. Full explanations: <a href="./">the Five Axis 5x5 guide</a>. Steps 5 to 8: <a href="../shengshou-3-layer-pentahedron/cheat-sheet.html">the 3-Layer Pentahedron cheat sheet</a>. Every sequence here was checked on a computer model (<a href="model.py">model.py</a>).</p>
-
-  <div class="cheat-grid">
-    <section class="cheat-card">
-      <h2>Hold it and the moves</h2>
-      <p>A vertical edge toward you: you see the top, the left face and the right face. Blue at the back.</p>
-      <p><code>U</code> top layer a third of a turn clockwise from above. <code>D</code> bottom layer, clockwise looking up at it. <code>'</code> the other way.</p>
-      <p><code>R</code> <code>L</code> <code>B</code>: that side face's outer layer a half turn (two clicks); its own reverse.</p>
-      <p><code>T</code> = outer + inner layer as one block (<code>TU TD TR TL TB</code>). <code>M</code> = the inner layer alone (<code>MU MD MR ML MB</code>). The leaflet's <code>TU</code>/<code>TD</code> are <code>MU</code>/<code>MD</code> here.</p>
-      <p><strong>Colour order:</strong> yellow top, green left, red right, blue back, white bottom. Edges may be built anywhere, any way round.</p>
+  <p class="credit"><strong>Sources.</strong> ShengShou (Sengso) Five Axis 5x5 tutorial leaflet; the step 4 recipe and some set-ups are ours. Name: <a href="https://www.twistypuzzles.com/app/museum/museum_showitem.php?pkey=11848">Twisty Puzzles museum</a>, <a href="https://speedcubeshop.com/products/shengshou-five-axis-5x5">Speedcubeshop</a>. Explanations: <a href="./">the guide</a>. Steps 5 to 8: <a href="../shengshou-3-layer-pentahedron/cheat-sheet.html">the 3-Layer Pentahedron cheat sheet</a>. All checked on a model (<a href="model.py">model.py</a>).</p>
+  <p class="lead2"><strong>Hold:</strong> a vertical edge toward you; yellow top, green left, red right, blue back. <code>U</code>/<code>D</code>: a third, clockwise looking at that face. <code>R L B</code>: half turns. <code>T</code> = outer + inner layer, <code>M</code> = inner layer only. Edges may be built anywhere, any way round.</p>
+    <section class="band">
+      <h2>1. Side centres</h2>
+      <p>Build one cross, turn it to the back. <code>R</code>/<code>L</code> spin a face's centre block. Corners: fix the <strong>right</strong> face; the left is the store (front-edge columns).</p>
+      <div class="tiles">
+      <figure class="tile"><figcaption>Cross: rows</figcaption><img src="img/s1-row.svg?v=1219d" alt="Before: green below the red face's middle, red above the green face's middle. After MU' R MU they have swapped."><code>MU' R MU</code></figure>
+      <figure class="tile"><figcaption>Cross: columns</figcaption><img src="img/s1-col.svg?v=1219d" alt="Before: green left of the red face's middle, red left of the green face's middle. After TB R TB they have swapped."><code>TB R TB</code></figure>
+      <figure class="tile"><figcaption>Corner: good one top-left</figcaption><img src="img/s1-case1.svg?v=1219d" alt="Before: red at the top of the green face's front-edge column, green at the bottom of the red face's. After: the red face has one more good corner."><code>L MU ML MU' L MU ML MU'</code></figure>
+      <figure class="tile"><figcaption>Corner: good one bottom-left</figcaption><img src="img/s1-case2.svg?v=1219d" alt="Before: red at the bottom of the green face's front-edge column, green at the top of the red face's. After: the red face has one more good corner."><code>L MD' ML MD L MD' ML MD</code></figure>
+      </div>
     </section>
-
-    <section class="cheat-card">
-      <h2>1a, 1b. Side crosses</h2>
-      <p><strong>Goal:</strong> a one-colour cross round each side face's middle piece.</p>
-      <p>1a: build one cross any way, turn it to the back. 1b: <code>R</code> / <code>L</code> turn a face's centre block half round. Wrong piece below the right middle, wrong one above the left middle:</p>
-      <pre>MU' R MU</pre>
-      <img src="img/s1-row.svg?v=1219c" alt="Before: green below the red face's middle, red above the green face's middle. After MU' R MU they have swapped.">
-      <p>Wrong pieces left of both middles:</p>
-      <pre>TB R TB</pre>
-      <img src="img/s1-col.svg?v=1219c" alt="Before: green left of the red face's middle, red left of the green face's middle. After TB R TB they have swapped.">
+    <section class="band">
+      <h2>2. Side edges</h2>
+      <p>At the front: bottom wing to its top first, then the top wing. Two paired: the third is too.</p>
+      <div class="tiles">
+      <figure class="tile"><figcaption>Back-right upper</figcaption><img src="img/s2-case1.svg?v=1219d" alt="Before, with arrows: the back-right upper wing goes to the top of the front edge. After: every edge paired."><code>MU R MD' R MD R MU' R MD' R MD R</code></figure>
+      <figure class="tile"><figcaption>Back-left upper</figcaption><img src="img/s2-case2.svg?v=1219d" alt="Before, with arrows: the back-left upper wing goes to the top of the front edge. After: every edge paired."><code>MU' R MD' R MD R MU R MD' R MD R</code></figure>
+      <figure class="tile"><figcaption>Back-right lower</figcaption><img src="img/s2-low-br.svg?v=1219d" alt="Before, with arrows: the back-right lower wing goes to the top of the front edge. After: every edge paired."><code>B (MU' R MD' R MD R MU R MD' R MD R) B</code></figure>
+      <figure class="tile txt"><figcaption>Back-left lower</figcaption><code>B (MU R MD' R MD R MU' R MD' R MD R) B</code></figure>
+      </div>
     </section>
-
-    <section class="cheat-card">
-      <h2>1c. Centre corners</h2>
-      <p><strong>Goal:</strong> each side face's 3 by 3 centre block one colour.</p>
-      <p>One face at a time: the face you fix on the <strong>right</strong>, a face with a corner it needs on the left (a store: ignore it). Front-edge columns: <code>L</code> brings the good corner in on the left; <code>R</code> puts a wrong one on the right at the other height.</p>
-      <p><strong>Good corner at the top (left):</strong></p>
-      <pre>L MU ML MU' L MU ML MU'</pre>
-      <img src="img/s1-case1.svg?v=1219c" alt="Before: red at the top of the green face's front-edge column, green at the bottom of the red face's. After: the red face has one more good corner.">
-      <p><strong>Good corner at the bottom (left):</strong></p>
-      <pre>L MD' ML MD L MD' ML MD</pre>
-      <img src="img/s1-case2.svg?v=1219c" alt="Before: red at the bottom of the green face's front-edge column, green at the top of the red face's. After: the red face has one more good corner.">
-    </section>
-
-    <section class="cheat-card">
-      <h2>2. Pair the side edges</h2>
-      <p><strong>Goal:</strong> the 3 pieces of each upright edge match (any slot, any way up).</p>
-      <p>Each sequence: a back wing → top of the front edge → its bottom → that back slot. First bring the front's <strong>bottom</strong> wing to its top (it looks reversed there), then its top wing.</p>
-      <p><strong>Back-right upper:</strong></p>
-      <pre>MU R MD' R MD R MU' R MD' R MD R</pre>
-      <img src="img/s2-case1.svg?v=1219c" alt="Before, with arrows: the back-right upper wing goes to the top of the front edge. After: every edge paired.">
-      <p><strong>Back-left upper:</strong></p>
-      <pre>MU' R MD' R MD R MU R MD' R MD R</pre>
-      <img src="img/s2-case2.svg?v=1219c" alt="Before, with arrows: the back-left upper wing goes to the top of the front edge. After: every edge paired.">
-      <p><strong>Back-right lower:</strong></p>
-      <pre>B (MU' R MD' R MD R MU R MD' R MD R) B</pre>
-      <img src="img/s2-low-br.svg?v=1219c" alt="Before, with arrows: the back-right lower wing goes to the top of the front edge. After: every edge paired.">
-      <p><strong>Back-left lower:</strong> <code>B (MU R MD' R MD R MU' R MD' R MD R) B</code></p>
-      <p>Two edges paired: the third is too.</p>
-    </section>
-
-    <section class="cheat-card">
+    <section class="band">
       <h2>3. Top and bottom centres</h2>
-      <p><strong>Goal:</strong> the 6 centre pieces on top yellow, the 6 at the bottom white (green left, red right).</p>
-      <p><strong>Corner pieces:</strong> <code>U</code> until a white one on top points at the red/blue corner, <code>D</code> until a yellow one below points at the front edge:</p>
-      <pre>TR U TR U' TR U' TR U TR U' TR</pre>
-      <img class="tall" src="img/s3-case1.svg?v=1219c" alt="Looking down on the top, and turned over. Before: a white corner piece on top, a yellow one at the bottom. After: top all yellow, bottom all white.">
-      <p>Shortcut, white on top and yellow below at the front edge and the blue/green corner: <code>ML MR ML MR</code></p>
-      <p><strong>Side pieces:</strong> <code>U</code> until a white one on top is by red, <code>D</code> until a yellow one below is by red:</p>
-      <pre>MR L MR TL MR ML</pre>
-      <img class="tall" src="img/s3-case2.svg?v=1219c" alt="Looking down on the top, and turned over. Before: a white side piece on top by red, a yellow one at the bottom by red. After: top all yellow, bottom all white.">
+      <p>Yellow top, white bottom. <code>U</code> and <code>D</code> to line up as shown, then:</p>
+      <div class="tiles">
+      <figure class="tile"><figcaption>Corner pieces</figcaption><img src="img/s3-case1.svg?v=1219d" alt="Looking down on the top, and turned over. Before: a white corner piece on top, a yellow one at the bottom. After: top all yellow, bottom all white."><code>TR U TR U' TR U' TR U TR U' TR</code></figure>
+      <figure class="tile"><figcaption>Side pieces</figcaption><img src="img/s3-case2.svg?v=1219d" alt="Looking down on the top, and turned over. Before: a white side piece on top by red, a yellow one at the bottom by red. After: top all yellow, bottom all white."><code>MR L MR TL MR ML</code></figure>
+      <figure class="tile"><figcaption>Two pairs (shortcut)</figcaption><img src="img/s3-case3.svg?v=1219d" alt="Case 3, looking down on the top. As you hold it: white corner pieces point at the front edge and the blue/green corner. Turned over: yellow ones point at the same two. Orange double arrows join each pair. After: top all yellow, bottom all white."><code>ML MR ML MR</code></figure>
+      </div>
     </section>
-
-    <section class="cheat-card">
+    <section class="band">
       <h2>4a. Top edges</h2>
-      <p><strong>Goal:</strong> each top edge's two ends match its middle (a white edge on top is fine).</p>
-      <p><code>U</code> until the wrong end is at the front corner. Its piece in the bottom: <code>D</code> until it is at the front of the bottom-left edge (end on the right) or bottom-right edge (end on the left).</p>
-      <pre>D' (TR U R U' TR) D (TR U R U' TR)</pre>
-      <img src="img/s4-right.svg?v=1219c" alt="Before: the top-right edge's front end is empty; its piece waits at the bottom-left front. After: the top-right edge is complete.">
-      <pre>D (TL U' L U TL) D' (TL U' L U TL)</pre>
-      <img src="img/s4-left.svg?v=1219c" alt="Before: the top-left edge's front end is empty; its piece waits at the bottom-right front. After: the top-left edge is complete.">
-      <p>Piece on top in a wrong place: <code>U</code> it to the front corner, same sequence drops it, <code>U</code> back.</p>
+      <p><code>U</code> the wrong end to the front corner, <code>D</code> its piece to where shown. A piece on top: the same sequence drops it.</p>
+      <div class="tiles">
+      <figure class="tile"><figcaption>End on the right edge</figcaption><img src="img/s4-right.svg?v=1219d" alt="Before: the top-right edge's front end is empty; its piece waits at the bottom-left front. After: the top-right edge is complete."><code>D' (TR U R U' TR) D (TR U R U' TR)</code></figure>
+      <figure class="tile"><figcaption>End on the left edge</figcaption><img src="img/s4-left.svg?v=1219d" alt="Before: the top-left edge's front end is empty; its piece waits at the bottom-right front. After: the top-left edge is complete."><code>D (TL U' L U TL) D' (TL U' L U TL)</code></figure>
+      </div>
     </section>
-
-    <section class="cheat-card">
+    <section class="band">
       <h2>4b. Bottom edges</h2>
-      <p><strong>Goal:</strong> the other 3 edges paired too. Turn over like a steering wheel: white on top, red left, green right.</p>
-      <p>A's places: left edge back end, right edge front end, back edge right end. Exactly two wrong: parity first (next card). Then A (or A backwards) until they are right.</p>
-      <p><strong>A:</strong></p>
-      <pre>L (TL D L D' TL) U (TL D L D' TL) U' L</pre>
-      <img src="img/s4-bot-a.svg?v=1219c" alt="Before: three end pieces on top wrong. After sequence A: all three top edges match.">
-      <p><strong>A backwards</strong> (A twice):</p>
-      <pre>L U (TL D L D' TL) U' (TL D L D' TL) L</pre>
-      <img src="img/s4-bot-a-rev.svg?v=1219c" alt="Before: A's three end pieces wrong the other way round. After A backwards: all match.">
+      <p>Turn over: white on top, red left, green right. Two of A's places wrong: parity first. Then A or B until done. Stay white on top for the 3-layer sheet.</p>
+      <div class="tiles">
+      <figure class="tile"><figcaption>A</figcaption><img src="img/s4-bot-a.svg?v=1219d" alt="Before: three end pieces on top wrong. After sequence A: all three top edges match."><code>L (TL D L D' TL) U (TL D L D' TL) U' L</code></figure>
+      <figure class="tile"><figcaption>A backwards</figcaption><img src="img/s4-bot-a-rev.svg?v=1219d" alt="Before: A's three end pieces wrong the other way round. After A backwards: all match."><code>L U (TL D L D' TL) U' (TL D L D' TL) L</code></figure>
+      <figure class="tile"><figcaption>B</figcaption><img src="img/s4-bot-b.svg?v=1219d" alt="Before: three other end pieces wrong. After sequence B: all match."><code>R (TR D' R D TR) U' (TR D' R D TR) U R</code></figure>
+      <figure class="tile"><figcaption>B backwards</figcaption><img src="img/s4-bot-b-rev.svg?v=1219d" alt="Before: B's three end pieces wrong the other way round. After B backwards: all match."><code>R U' (TR D' R D TR) U (TR D' R D TR) R</code></figure>
+      <figure class="tile"><figcaption>Parity</figcaption><img src="img/s4-parity.svg?v=1219d" alt="Before: the left and back edges on top hold each other's end pieces. After the parity sequence: both match."><code>(ML B ML TB ML MB) U (ML B ML TB ML MB) U' (ML B ML TB ML MB)</code></figure>
+      </div>
     </section>
-
-    <section class="cheat-card">
-      <h2>4b. Bottom edges (continued)</h2>
-      <p>B's places: left edge front end, back edge left end, right edge back end. B (or B backwards) until they are right.</p>
-      <p><strong>B:</strong></p>
-      <pre>R (TR D' R D TR) U' (TR D' R D TR) U R</pre>
-      <img src="img/s4-bot-b.svg?v=1219c" alt="Before: three other end pieces wrong. After sequence B: all match.">
-      <p><strong>B backwards</strong> (B twice):</p>
-      <pre>R U' (TR D' R D TR) U (TR D' R D TR) R</pre>
-      <img src="img/s4-bot-b-rev.svg?v=1219c" alt="Before: B's three end pieces wrong the other way round. After B backwards: all match.">
-      <p><strong>Parity</strong>, exactly two of A's places wrong (do it before A): the left and back edges swap ends.</p>
-      <pre>(ML B ML TB ML MB) U (ML B ML TB ML MB) U' (ML B ML TB ML MB)</pre>
-      <img src="img/s4-parity.svg?v=1219c" alt="Before: the left and back edges on top hold each other's end pieces. After the parity sequence: both match.">
-    </section>
-
-    <section class="cheat-card">
-      <h2>Next: steps 5 to 8</h2>
-      <p>Keep white on top (as 4b leaves it). The puzzle now works like a 3-layer prism: use only <code>U D R L B</code>.</p>
-      <p>Finish with the <a href="../shengshou-3-layer-pentahedron/"><strong>3-Layer Pentahedron guide</strong></a>, steps 1 to 3, and its <a href="../shengshou-3-layer-pentahedron/cheat-sheet.html"><strong>cheat sheet</strong></a>.</p>
-    </section>
-  </div>
 </main>
 </body>
 </html>
