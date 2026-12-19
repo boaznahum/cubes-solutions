@@ -24,6 +24,7 @@ A triangular prism. Top and bottom turn 120°, three side axes (through the midd
 - **Checked on Boaz's puzzle (2026-12-18):** steps 1 to 3 (he solved them with the page); 4b sequence A backwards ✓; 4b parity sequence `(ML B ML TB ML MB) U (ML B ML TB ML MB) U' (ML B ML TB ML MB)` ✓.
 - **Waiting for Boaz's review:** steps 2 to 5.
 - Boaz was stuck on the corner commutators; step 8 and "why corners never twist" answer that.
+- **Two cheat sheets (Boaz, 2026-12-19: keep both):** `cheat-sheet.html` in colour, and `cheat-sheet-bw.html` for his black-and-white printer: every piece that matters carries its colour's letter (Y W G R B), pieces that don't matter are blank white (not grey: grey prints like yellow), and the orange marks and arrows are dashed black. Its pictures are in `img/bw/`, drawn by `figures.py` (the `BW` pass, only the pictures in `BW_PICS`). The page itself is made from the colour sheet by `python3 bw_sheet.py`: after changing `cheat-sheet.html`, run `figures.py` then `bw_sheet.py`. Both sheets link to each other and must pass `tools/cheat-sheet-fit.js`.
 
 ## Model and assumptions
 
