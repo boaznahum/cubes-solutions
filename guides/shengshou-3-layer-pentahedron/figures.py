@@ -1,6 +1,7 @@
 """Draw the pictures for the ShengShou Five Axis 3x3 page into img/*.svg, from model.py states.
 
 Run:  python3 figures.py
+It also draws the cheat sheet's pictures again in black and white, into img/bw/ (see BW).
 The puzzle is drawn as you hold it: the front vertical edge toward you, seen a little from
 above, so the top and the right and left faces show ("turned" pictures: the whole puzzle turned
 a third, top still on top, so the back face shows on the right). Pieces that moved get a white
@@ -27,6 +28,12 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 </style>"""
 HEX = {"U": "#f2d21b", "D": "#f4f4f0", "L": "#2fa35f", "R": "#d8312c", "B": "#2f7fd0"}
 GREY = "#c9c7c0"
+# Black-and-white print version (img/bw/, for cheat-sheet-bw.html; Boaz prints in black and white,
+# 2026-12-19), as on the Five Axis 5x5: every piece that matters carries its colour's letter, a piece
+# that doesn't matter is blank white, and the orange outline is black and dashed.
+BW = False
+LET = {"#f2d21b": "Y", "#f4f4f0": "W", "#2fa35f": "G", "#d8312c": "R", "#2f7fd0": "B"}
+BW_PICS = {"s1-r.svg", "s1-flip.svg", "s2a.svg", "s2b.svg", "s3-cw.svg", "s3-acw.svg"}
 BODY = "#26262a"
 ELEV = math.radians(36)
 
@@ -138,9 +145,27 @@ class Fig:
                 f'aria-label="{self.label}">{STYLE}' + "\n".join(self.p) + "</svg>")
 
     def save(self, name):
-        with open(os.path.join(OUT, name), "w") as f:
+        if BW and name not in BW_PICS:
+            return
+        sub = "bw/" if BW else ""
+        with open(os.path.join(OUT, sub + name), "w") as f:
             f.write(self.svg() + "\n")
-        print("wrote img/" + name)
+        print("wrote img/" + sub + name)
+
+
+def letters(f, items, s):
+    """Black-and-white: write each (x, y, letter, room) on its piece; room = the piece's size.
+    One size for the puzzle (from its scale s), smaller only where a piece is much too small for it.
+    Thin slivers at a face's edge get none (it would crowd its neighbours), except white ones, so a
+    white piece never looks like a blank one."""
+    big = 0.2 * s
+    for x, y, t, r in items:
+        if r < 0.45 * big and t != "W":
+            continue
+        fs = min(big, 1.8 * r)
+        f.p.append(f'<text x="{x:.1f}" y="{y + fs * 0.36:.1f}" font-size="{fs:.1f}" font-weight="800" '
+                   f'text-anchor="middle" style="font-family:Arial,Helvetica,sans-serif" fill="#000" stroke="#fff" '
+                   f'stroke-width="{fs * 0.2:.1f}" stroke-linejoin="round" paint-order="stroke">{t}</text>')
 
 
 def pstr(vs, ox, oy, s):
@@ -212,7 +237,7 @@ def puzzle(f, st, ox, oy, s=120, hot=(), track=(), grey=lambda home: False, thin
     for face in VISIBLE:
         f.p.append(f'<polygon points="{P(body[face])}" fill="{BODY}" stroke="{BODY}" stroke-width="3" '
                    f'stroke-linejoin="round"/>')
-    marks = []
+    marks, lets = [], []
     for place, poly in OUTLINE.items():
         face = _turned(place[0], turn)
         if face not in VISIBLE:
@@ -220,7 +245,14 @@ def puzzle(f, st, ox, oy, s=120, hot=(), track=(), grey=lambda home: False, thin
         poly = _rot_pts(poly, turn)
         home = st[place]
         col = GREY if grey(home) else HEX[m.HOLD_OVER[home[0]] if OVER else home[0]]
-        f.p.append(f'<polygon points="{P(poly)}" fill="{shade(col, SHADE[face])}" stroke="{LINE}" '
+        fill = shade(col, SHADE[face])
+        if BW and grey(home):
+            fill = "#ffffff"
+        elif BW:
+            pts = [proj(bulge(q), ox, oy, s) for q in poly]
+            xs, ys = [a for a, _ in pts], [b for _, b in pts]
+            lets.append((sum(xs) / len(xs), sum(ys) / len(ys), LET[col], min(max(xs) - min(xs), max(ys) - min(ys))))
+        f.p.append(f'<polygon points="{P(poly)}" fill="{fill}" stroke="{LINE}" '
                    f'stroke-width="1.6" stroke-linejoin="round"/>')
         c = m.cell(place)
         if c in track:
@@ -237,9 +269,13 @@ def puzzle(f, st, ox, oy, s=120, hot=(), track=(), grey=lambda home: False, thin
             pts = P(shrink(poly, 0.62))
             f.p.append(f'<polygon points="{pts}" stroke="{BODY}" fill="none" stroke-width="6" stroke-linejoin="round"/>')
             f.p.append(f'<polygon points="{pts}" class="hot" stroke-width="2.5" stroke-linejoin="round"/>')
+        elif BW:
+            f.p.append(f'<polygon points="{P(shrink(poly, 0.9))}" fill="none" stroke="#000" stroke-dasharray="6 3" '
+                       f'stroke-width="4.5" stroke-linejoin="round"/>')
         else:
             f.p.append(f'<polygon points="{P(shrink(poly, 0.9))}" class="track" stroke-width="4" '
                        f'stroke-linejoin="round"/>')
+    letters(f, lets, s)
 
 
 def moved_cells(a, b):
@@ -321,7 +357,7 @@ def turn_pic(name, label, x):
 
 def main():
     global OVER
-    os.makedirs(OUT, exist_ok=True)
+    os.makedirs(os.path.join(OUT, "bw"), exist_ok=True)
     I = m.IDENT
     P = m.PIECE
     kind = lambda h: m.kind(m.cell(h))
@@ -398,8 +434,11 @@ def main():
     before_after("s3-acw.svg", "Case 2. Before: the three top corners each need to go one place anticlockwise, "
                  "seen from above. After the sequence they are in place.",
                  m.apply(I, m.inverse(m.LAST_ACW)), I, moves=m.LAST_ACW)
-    icon()          # yellow on top, like the menu's other pictures
+    if not BW:
+        icon()      # yellow on top, like the menu's other pictures
 
 
 if __name__ == "__main__":
+    main()
+    BW = True                                     # again, black and white, for the cheat sheet
     main()
