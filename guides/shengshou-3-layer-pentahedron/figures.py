@@ -417,6 +417,81 @@ def flat_top(f, st, cx, cy, size, grey=lambda h: False):
     return centre
 
 
+def net(f, st, cx, cy, size, grey=lambda h: False, track=()):
+    """The puzzle opened flat like a box: the top seen from above in the middle (front corner at the
+    bottom of the picture), each side face folded out round it, its bottom row on the outside.
+    Every sticker but the bottom face shows. Returns place -> (x, y) of each sticker's middle."""
+    k = size / m.W
+    zt = m.ZH / 2
+    sc = lambda x, y: (cx + x * k, cy - y * k)
+    S = lambda pts: " ".join(f"{a:.1f},{b:.1f}" for a, b in pts)
+    out, lets, marks = {}, [], []
+
+    def flatten(place, poly):
+        if place[0] == "U":
+            return [sc(x, y) for x, y, _ in poly]
+        nx, ny = m.NORM[place[0]]
+        return [sc(x + nx * (zt - z), y + ny * (zt - z)) for x, y, z in poly]
+    for g in ["U"] + m.SIDES:                     # a dark body under each face
+        polys = [flatten(p, q) for p, q in OUTLINE.items() if p[0] == g]
+        for pts in polys:
+            f.p.append(f'<polygon points="{S(pts)}" fill="{BODY}" stroke="{BODY}" stroke-width="5" '
+                       f'stroke-linejoin="round"/>')
+    for place, poly in OUTLINE.items():
+        if place[0] == "D":
+            continue
+        pts = flatten(place, poly)
+        ins = flatten(place, shrink(poly, 0.9))
+        out[place] = (sum(a for a, _ in pts) / len(pts), sum(b for _, b in pts) / len(pts))
+        home = st[place]
+        col = GREY if grey(home) else HEX[m.HOLD_OVER[home[0]] if OVER else home[0]]
+        if BW and grey(home):
+            col = "#ffffff"
+        elif BW:
+            xs, ys = [a for a, _ in ins], [b for _, b in ins]
+            lets.append((*out[place], LET[col], min(max(xs) - min(xs), max(ys) - min(ys))))
+        f.p.append(f'<polygon points="{S(ins)}" fill="{col}" stroke="{LINE}" stroke-width="2" stroke-linejoin="round"/>')
+        if m.cell(place) in track:
+            marks.append(flatten(place, shrink(poly, 0.97)))
+    for pts in marks:
+        if BW:
+            f.p.append(f'<polygon points="{S(pts)}" fill="none" stroke="#000" stroke-dasharray="6 3" '
+                       f'stroke-width="4.5" stroke-linejoin="round"/>')
+        else:
+            f.p.append(f'<polygon points="{S(pts)}" class="track" stroke-width="5" stroke-linejoin="round"/>')
+    letters(f, lets, size * 0.75)
+    return out
+
+
+def net_flow(name, label, before, after, piece, moves="", grey=lambda h: False, names=True):
+    """One picture: the puzzle opened flat (net), the piece (home cell) outlined in orange where it
+    is, and one arrow to where the moves take it. No before -> after."""
+    size = 190
+    f = Fig(560, 600, label)
+    cx, cy = 280, 330
+    pos = net(f, before, cx, cy, size, grey=grey, track={m.cell(p) for p in m.PLACES if m.cell(before[p]) == piece})
+    src = [p for p in m.PLACES if m.cell(before[p]) == piece and p in pos]
+    dst = [p for p in m.PLACES if m.cell(after[p]) == piece and p in pos]
+    a = next((p for p in src if p[0] == "U"), src[0])
+    b = next((p for p in dst if p[0] == "U"), dst[0])
+    flow_arrow(f, *pos[a], *pos[b], 0.25)
+    if names:                                     # which face is which, as you hold it
+        hold = {"R": "green face", "L": "red face", "B": "blue face"} if OVER else \
+               {"R": "red face", "L": "green face", "B": "blue face"}
+        for g in m.SIDES:
+            nx, ny = m.NORM[g]
+            d = m.RIN + m.ZH + 0.13
+            x, y = cx + nx * d * size / m.W, cy - ny * d * size / m.W
+            rot = {"B": 0, "R": -60, "L": 60}[g]
+            f.p.append(f'<text x="{x:.0f}" y="{y:.0f}" font-size="17" font-weight="600" class="muted" '
+                       f'text-anchor="middle" transform="rotate({rot} {x:.0f} {y:.0f})">{hold[g]}</text>')
+    toks = moves.split()
+    f.p.append(f'<text x="{cx}" y="{590}" font-size="26" font-weight="700" class="ink" text-anchor="middle" '
+               f'xml:space="preserve" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">'
+               + "\u2002".join(toks) + '</text>')
+    f.save(name)
+
+
 def top_flow(name, label, before, after, cells, moves="", pair=False):
     """One picture for a sequence that moves top pieces round: the top seen from above (side rows folded
     out), an arrow from each piece in `cells` to where it goes, curving inside the triangle, and the moves."""
@@ -555,6 +630,11 @@ def main():
                  "(doesn't matter) came up in its place.",
                  pre, m.apply(pre, m.FIRST_EDGE), grey=lambda h: g2a(h) and m.cell(h) != lift, track=[lift],
                  moves=m.FIRST_EDGE, turn_after=1, caption=("Before", "After (back face on the right)"))
+    net_flow("s2a-lift-net.svg", "R D R to lift an edge. The puzzle opened flat: the top in the middle, each side "
+             "face folded out round it. The white edge on top of the green face, outlined in orange, belongs "
+             "elsewhere; the orange arrow takes it to the bottom row of the blue face.",
+             pre, m.apply(pre, m.FIRST_EDGE), lift, moves=m.FIRST_EDGE,
+             grey=lambda h: g2a(h) and m.cell(h) != lift)
     views("goal2.svg", "Goal of step 2: the first layer done on top (white), and the side edges. The bottom "
           "layer is grey.", I, grey=g2)
     before_after("s2b.svg", "R D' R D R D R D' R D R. Before: the top front corner is wrong; its corner, outlined "
