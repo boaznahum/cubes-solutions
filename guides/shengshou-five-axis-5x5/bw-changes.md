@@ -1,0 +1,18 @@
+# Black-and-white sheet changes to carry over
+
+Boaz, 2026-12-19: we change the black-and-white cheat sheet (`cheat-sheet-bw.html`) first, until he can
+use it. Each change below is to be applied later to the colour cheat sheet (`cheat-sheet.html`)
+and to the guide (`index.html`) where it fits. Tick an item once it is carried over.
+
+| # | Change on the B&W sheet | Colour sheet | Guide |
+|---|---|---|---|
+| 1 | True black and white: no colours; a piece that matters is white with its colour's letter, a piece that doesn't matter is light grey with no letter (legend: "Grey, no letter = doesn't matter"). | n/a | n/a |
+| 2 | Letters sized to fit their sticker (room = sticker area / its longest span), never bigger than the sticker. | n/a | n/a |
+| 3 | One big "before" picture per sequence, with the moves written above it and the arrows on it; no "after" picture. | [ ] | [ ] (the guide keeps before → after, with arrows on the before picture) |
+| 4 | Swap arrows (two-headed) on step 1 "Cross: rows" and "Cross: columns". | [ ] | [ ] |
+| 5 | Step 3 drawn as one picture: the top above the bottom (top tipped away), arrows from top to bottom. | [ ] | [ ] |
+| 6 | No repeated moves line under a picture (the moves are in the picture). | [ ] | n/a |
+| 7 | Step 2: ✕ on the wrong front wing and a dotted arrow to where it goes; the incoming wing outlined. | [x] (same pictures) | [x] (same pictures) |
+| 8 | Layout: step 1 four across, step 2 two across, steps 3–4 on page 2. | n/a | n/a |
+| 9 | Arrows between the faces for a swap go round the outside of the picture (one over the top, one under the bottom); a swap you can't see (two look-alike pieces) gets no arrow. | [ ] | [ ] |
+| 10 | Step 1 corners, like step 2: dashed arrow for the piece coming in, dotted arrow for the one going out to the store (the left face); both gently bent so they don't lie on each other. Plus the third piece of the 3-cycle (store piece filling the place left), dotted; same in step 2. | [ ] | [ ] |
