@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 330" role="img" aria-label="Case 2, the top seen from above with the side faces' top row folded out: the three top corners each go one place anticlockwise (arrows)."><style>
+.ln{stroke:#1f1f1c}.ink{fill:#1f1f1c}.muted{fill:#6b6a64}
+.hot{stroke:#ffffff;fill:none}.track{stroke:#f08a24;fill:none}.arrow{stroke:#6b6a64;fill:none}.frame{stroke:#9a988f}.head{fill:#6b6a64}
+.turn{stroke:#1f62c8;fill:none}.thead{fill:#1f62c8}
+text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+@media screen and (prefers-color-scheme: dark){
+.ink{fill:#ecebe6}.muted{fill:#a6a49b}.arrow{stroke:#a6a49b}.head{fill:#a6a49b}
+.turn{stroke:#8fb6f0}.thead{fill:#8fb6f0}}
+</style><polygon points="160.0,317.1 267.5,130.9 52.5,130.9" fill="#26262a" stroke="#26262a" stroke-width="4" stroke-linejoin="round"/>
+<polygon points="240.6,177.5 267.5,130.9 213.7,130.9 186.9,177.5" fill="#f2d21b" stroke="#2a2a2e" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="160.0,317.1 186.9,270.6 186.9,270.6 160.0,224.0 133.1,270.6" fill="#f2d21b" stroke="#2a2a2e" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="186.9,270.6 240.6,177.5 186.9,177.5 160.0,224.0" fill="#f2d21b" stroke="#2a2a2e" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="106.2,130.9 52.5,130.9 79.4,177.5 133.1,177.5" fill="#f2d21b" stroke="#2a2a2e" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="213.7,130.9 106.2,130.9 133.1,177.5 186.9,177.5" fill="#f2d21b" stroke="#2a2a2e" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="133.1,270.6 160.0,224.0 133.1,177.5 79.4,177.5" fill="#f2d21b" stroke="#2a2a2e" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="160.0,224.0 186.9,177.5 133.1,177.5" fill="#f2d21b" stroke="#2a2a2e" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="187.9,333.3 214.8,286.7 186.9,270.6 160.0,317.1" fill="#26262a" stroke="#26262a" stroke-width="4" stroke-linejoin="round"/>
+<polygon points="187.9,330.1 212.1,288.2 186.9,273.7 162.7,315.6" fill="#2f7fd0" stroke="#2a2a2e" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="214.8,286.7 268.6,193.6 240.6,177.5 186.9,270.6" fill="#26262a" stroke="#26262a" stroke-width="4" stroke-linejoin="round"/>
+<polygon points="216.1,281.2 264.5,197.5 239.3,182.9 191.0,266.7" fill="#d8312c" stroke="#2a2a2e" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="268.6,193.6 295.4,147.1 267.5,130.9 240.6,177.5" fill="#26262a" stroke="#26262a" stroke-width="4" stroke-linejoin="round"/>
+<polygon points="268.5,190.5 292.7,148.6 267.6,134.1 243.4,176.0" fill="#2f7fd0" stroke="#2a2a2e" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="267.5,98.7 213.8,98.7 213.8,130.9 267.5,130.9" fill="#26262a" stroke="#26262a" stroke-width="4" stroke-linejoin="round"/>
+<polygon points="264.8,100.3 216.4,100.3 216.4,129.3 264.8,129.3" fill="#2fa35f" stroke="#2a2a2e" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="213.8,98.7 106.2,98.7 106.2,130.9 213.8,130.9" fill="#26262a" stroke="#26262a" stroke-width="4" stroke-linejoin="round"/>
+<polygon points="208.4,100.3 111.6,100.3 111.6,129.3 208.4,129.3" fill="#2f7fd0" stroke="#2a2a2e" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="106.2,98.7 52.5,98.7 52.5,130.9 106.2,130.9" fill="#26262a" stroke="#26262a" stroke-width="4" stroke-linejoin="round"/>
+<polygon points="103.6,100.3 55.2,100.3 55.2,129.3 103.6,129.3" fill="#2fa35f" stroke="#2a2a2e" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="24.6,147.1 51.4,193.6 79.4,177.5 52.5,130.9" fill="#26262a" stroke="#26262a" stroke-width="4" stroke-linejoin="round"/>
+<polygon points="27.3,148.6 51.5,190.5 76.6,176.0 52.4,134.1" fill="#d8312c" stroke="#2a2a2e" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="51.4,193.6 105.2,286.7 133.1,270.6 79.4,177.5" fill="#26262a" stroke="#26262a" stroke-width="4" stroke-linejoin="round"/>
+<polygon points="55.5,197.5 103.9,281.2 129.0,266.7 80.7,182.9" fill="#2fa35f" stroke="#2a2a2e" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="105.2,286.7 132.1,333.3 160.0,317.1 133.1,270.6" fill="#26262a" stroke="#26262a" stroke-width="4" stroke-linejoin="round"/>
+<polygon points="107.9,288.2 132.1,330.1 157.3,315.6 133.1,273.7" fill="#d8312c" stroke="#2a2a2e" stroke-width="2" stroke-linejoin="round"/>
+<defs><marker id="fah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#f08a24"/></marker></defs>
+<path d="M218.2,154.2 Q162.0,124.6 105.8,154.2" fill="none" stroke="#26262a" stroke-width="7.5" stroke-linecap="round"/>
+<path d="M218.2,154.2 Q162.0,124.6 105.8,154.2" fill="none" stroke="#f08a24" stroke-width="4" stroke-linecap="round" marker-end="url(#fah)"/>
+<path d="M169.6,262.6 Q220.9,227.8 221.1,165.7" fill="none" stroke="#26262a" stroke-width="7.5" stroke-linecap="round"/>
+<path d="M169.6,262.6 Q220.9,227.8 221.1,165.7" fill="none" stroke="#f08a24" stroke-width="4" stroke-linecap="round" marker-end="url(#fah)"/>
+<path d="M97.6,161.8 Q102.4,226.7 158.5,259.6" fill="none" stroke="#26262a" stroke-width="7.5" stroke-linecap="round"/>
+<path d="M97.6,161.8 Q102.4,226.7 158.5,259.6" fill="none" stroke="#f08a24" stroke-width="4" stroke-linecap="round" marker-end="url(#fah)"/>
+<text x="160" y="34" font-size="23" font-weight="700" class="ink" text-anchor="middle" xml:space="preserve" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">R U' R U' R U' R U</text>
+<text x="160" y="62" font-size="23" font-weight="700" class="ink" text-anchor="middle" xml:space="preserve" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">R U' R U' R U' R</text></svg>

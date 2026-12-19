@@ -534,39 +534,39 @@ def pair(name, label, before, after, show, moves="", cycle=(), full=False, box=N
 
 
 def rows_pair(name, label, before, after, show, moves="", swaps=()):
-    """Before -> after, looking straight down on the top: as you hold it (yellow on top) and turned
-    over like a steering wheel (white on top), so the bottom shows too. A strip on each side in that
-    side face's colour shows how the puzzle is held. swaps: (top cell, bottom cell) pairs, model
-    frame, joined by an orange double arrow from the top row to the bottom row."""
-    f = Fig(720, 600, label)
+    """Before -> after: the top looking down on it as you hold it, and the bottom as you see it when you
+    tip the top away from you: its front corner points up, its base (blue) is nearest you, and green
+    stays on the left (Boaz, 2026-12-19: "if you look at the bottom you see the triangle with the base
+    in front"). A strip on each side in that side face's colour shows how the puzzle is held.
+    swaps: (top cell, bottom cell) pairs, joined by an orange double arrow from the top to the bottom."""
+    f = Fig(720, 660, label)
     grey = lambda h: not show(h)
     pos = {}
     for x, st in ((165, before), (555, after)):
         c1 = flat(f, st, "U", x, 140, 210, grey, sides=True)
-        c2 = flat(f, m.flipped(st), "U", x, 420, 210, grey, sides=True)
+        c2 = flat(f, st, "D", x, 450, 210, grey, sides=True)
         if st is before:
             pos = {"up": c1, "over": c2}
     f.text(165, 30, "Before", size=22, bold=True)
     f.text(555, 30, "After", size=22, bold=True)
-    f.text(360, 120, "Yellow on top", size=19, bold=True, cls="muted")
-    f.text(360, 400, "Turned over", size=19, bold=True, cls="muted")
-    f.text(360, 424, "(white on top)", size=16, cls="muted")
-    flipc = {m.cell(p): m.cell(m.FLIP[p]) for p in m.PLACES}
+    f.text(360, 120, "Top", size=19, bold=True, cls="muted")
+    f.text(360, 470, "Bottom", size=19, bold=True, cls="muted")
+    f.text(360, 494, "(top tipped away)", size=16, cls="muted")
 
     def at(c, t):
         return pos[t][c]
     for ct, cb in swaps:
-        orange_arrow(f, *at(ct, "up"), *at(flipc[cb], "over"), both=True)
+        orange_arrow(f, *at(ct, "up"), *at(cb, "over"), both=True)
     toks = moves.split()
     n = -(-len(moves) // 12)
     per = -(-len(toks) // n)
     lines = [" ".join(toks[i:i + per]) for i in range(0, len(toks), per)]
     for i, ln in enumerate(lines):
-        f.p.append(f'<text x="360" y="{262 - 28 * (len(lines) - 1 - i)}" font-size="24" font-weight="700" '
+        f.p.append(f'<text x="360" y="{282 - 28 * (len(lines) - 1 - i)}" font-size="24" font-weight="700" '
                    f'class="ink" text-anchor="middle" xml:space="preserve" '
                    f'font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">{ln}</text>')
-    f.p.append('<line x1="300" y1="286" x2="404" y2="286" class="arrow" stroke-width="5"/>')
-    f.p.append('<polygon points="420,286 400,275 400,297" class="head"/>')
+    f.p.append('<line x1="300" y1="306" x2="404" y2="306" class="arrow" stroke-width="5"/>')
+    f.p.append('<polygon points="420,306 400,295 400,317" class="head"/>')
     f.save(name)
 
 
@@ -735,13 +735,13 @@ def main():
 
     # step 3: the top and bottom centres, drawn flat. Coloured: the plain centre pieces
     s3show = lambda h: m.plain(m.cell(h))
-    f = Fig(560, 320, "Goal of step 3, looking down on the top: as you hold it (yellow on top) the six centre pieces "
-            "of the top are yellow; turned over (white on top) the six of the bottom are white. "
-            "Everything else is grey.")
+    f = Fig(560, 320, "Goal of step 3. Left, the top seen from above: its six centre pieces are yellow. Right, "
+            "the bottom as you see it with the top tipped away from you (front corner up, blue base nearest "
+            "you, green still on the left): its six centre pieces are white. Everything else is grey.")
     flat(f, I, "U", 140, 140, 210, lambda h: not s3show(h), sides=True)
-    flat(f, m.flipped(I), "U", 420, 140, 210, lambda h: not s3show(h), sides=True)
-    f.text(140, 300, "Yellow on top", size=22, bold=True)
-    f.text(420, 300, "Turned over", size=22, bold=True)
+    flat(f, I, "D", 420, 120, 210, lambda h: not s3show(h), sides=True)
+    f.text(140, 300, "Top", size=22, bold=True)
+    f.text(420, 300, "Bottom (top tipped away)", size=18, bold=True)
     f.save("goal3.svg")
     for nm, seq, what in (("s3-case1.svg", m.S3_CASE1, "a white corner piece at the back-right of the top and "
                            "a yellow one at the front of the bottom"),
@@ -756,7 +756,8 @@ def main():
         if len(swaps) == 1:                                       # case 1 and 2: one each, wherever they are
             swaps = [(swaps[0][0], next(c for c in wrong if c[3] == 0))]
         assert {c for pr in swaps for c in pr} == set(wrong), (seq, wrong)
-        rows_pair(nm, f"Step 3: {seq}. Top row as you hold it, bottom row turned over. Before: {what}. "
+        rows_pair(nm, f"Step 3: {seq}. Top row: the top from above. Bottom row: the bottom, top tipped away "
+                  f"from you (front corner up, green still left). Before: {what}. "
                   "Arrows: these swap colours. After: top all yellow, bottom all white.", b3, I, show=s3show,
                   moves=seq, swaps=swaps)
 

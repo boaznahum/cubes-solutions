@@ -24,15 +24,17 @@ def main():
     rep('cheat-sheet.html">', 'cheat-sheet-bw.html">')                       # the canonical link
     rep('<a class="print-btn" href="cheat-sheet-bw.html">Black and white</a>',
         '<a class="print-btn" href="cheat-sheet.html">In colour</a>')
-    c = c.replace('src="img/s', 'src="img/bw/s').replace(".svg?v=1218g", ".svg?v=1219a")   # bump with the pictures
+    c = c.replace('src="img/s', 'src="img/bw/s').replace(".svg?v=1219f", ".svg?v=1219g")   # bump with the pictures
     c = c.replace("outlined in orange", "outlined with a dashed line")
     rep("<h1>ShengShou Five Axis 3x3 cheat sheet</h1>",
         "<h1>ShengShou Five Axis 3x3 cheat sheet <small>(black and white)</small></h1>\n"
         "  <p class=\"key\"><strong>Letters are colours:</strong> <b>Y</b> yellow, <b>W</b> white, <b>G</b> green, "
-        "<b>R</b> red, <b>B</b> blue. Blank = doesn't matter. Dashed outline: the piece to follow.</p>")
+        "<b>R</b> red, <b>B</b> blue. Blank = doesn't matter. Dashed outline: the piece to follow. "
+        "Dashed arrow: where it goes.</p>")
     rep("</head>", "<style>h1 small { font-size: .6em; font-weight: 600; } .key { margin: 4px 0; }\n"
         ".cheat-card img { max-width: 300px; }\n"
-        "@media print { .key { font-size: 8pt; margin: 2px 0; } .cheat-card img { max-width: none; } }</style>\n</head>")
+        "@media print { .key { font-size: 8pt; margin: 2px 0; } .cheat-card img { max-width: none; }\n"
+        "  .cheat-card img.flow { max-width: 172px; } }</style>\n</head>")
     with open(os.path.join(HERE, "cheat-sheet-bw.html"), "w") as f:
         f.write(c)
     print("wrote cheat-sheet-bw.html")

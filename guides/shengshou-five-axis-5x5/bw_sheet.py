@@ -2,8 +2,8 @@
 
 Run:  python3 bw_sheet.py   (after python3 figures.py, which draws img/bw/)
 Boaz prints in black and white (2026-12-19). The same sheet, with the pictures of img/bw/:
-letters for colours, blank for pieces that don't matter, dashed black arrows. Bigger pictures
-(four across) where the page has room. Change cheat-sheet.html, then run this again.
+letters for colours, blank for pieces that don't matter, dashed black arrows. Two pages,
+three pictures across (Boaz allowed two pages). Change cheat-sheet.html, then run this again.
 """
 import os
 
@@ -20,11 +20,11 @@ def main():
 
     rep("<title>ShengShou Five Axis 5x5 Cheat Sheet</title>",
         "<title>ShengShou Five Axis 5x5 Cheat Sheet (black and white)</title>")
-    rep("on one printable page:", "on one printable page, for a black-and-white printer (letters for colours):")
+    rep("on one printable page:", "on two printable pages, for a black-and-white printer (letters for colours):")
     rep('cheat-sheet.html">', 'cheat-sheet-bw.html">')                       # the canonical link
     rep('<a class="print-btn" href="cheat-sheet-bw.html">Black and white</a>',
         '<a class="print-btn" href="cheat-sheet.html">In colour</a>')
-    c = c.replace('src="img/s', 'src="img/bw/s').replace(".svg?v=1219d", ".svg?v=1219g")   # bump with the pictures
+    c = c.replace('src="img/s', 'src="img/bw/s').replace(".svg?v=1219e", ".svg?v=1219h")   # bump with the pictures
     c = c.replace("Orange double arrows", "Dashed double arrows")
     rep("<h1>Five Axis 5x5: steps 1 to 4</h1>",
         "<h1>Five Axis 5x5: steps 1 to 4 <small>(black and white)</small></h1>")
@@ -33,12 +33,17 @@ def main():
         "Dashed arrow: where a piece goes.</p>")
     rep(".lead2 { font-size: .88rem; margin: 4px 0; }",
         ".lead2 { font-size: .88rem; margin: 4px 0; }\n  h1 small { font-size: .6em; font-weight: 600; }")
+    # Two pages (Boaz, 2026-12-19: "too small when printing b&w ... I allow two pages"):
+    # three pictures across, steps 1 and 2 on page 1, steps 3 and 4 on page 2.
     rep("    .tiles { grid-template-columns: repeat(5, 1fr); gap: 3px; margin-top: 2px; }",
-        "    .tiles { grid-template-columns: repeat(4, 1fr); gap: 3px; margin-top: 2px; }\n"
-        "    .band.five .tiles { grid-template-columns: repeat(5, 1fr); }")
-    i = c.index("<h2>4b. Bottom edges</h2>")                  # 4b stays five across: four spill onto a 2nd Letter page
+        "    .tiles { grid-template-columns: repeat(3, 1fr); gap: 4px; margin-top: 2px; }\n"
+        "    .band.page2 { break-before: page; }\n"
+        "    .tile figcaption { font-size: 9pt; }\n"
+        "    .tile > code { font-size: 8.4pt; }")
+    rep('<meta name="viewport"', '<meta name="print-pages" content="2">\n<meta name="viewport"')
+    i = c.index("<h2>3. Top and bottom centres</h2>")
     j = c.rindex('<section class="band">', 0, i)
-    c = c[:j] + '<section class="band five">' + c[j + len('<section class="band">'):]
+    c = c[:j] + '<section class="band page2">' + c[j + len('<section class="band">'):]
     with open(os.path.join(HERE, "cheat-sheet-bw.html"), "w") as f:
         f.write(c)
     print("wrote cheat-sheet-bw.html")
