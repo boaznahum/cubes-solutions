@@ -35,7 +35,7 @@ GREY = "#c9c7c0"
 BW = False
 BW_GREY = "#dcdcdc"
 LET = {"#f2d21b": "Y", "#f4f4f0": "W", "#2fa35f": "G", "#d8312c": "R", "#2f7fd0": "B"}
-BW_PICS = {"s1-r.svg", "s1-flip.svg", "s2a.svg", "s2b.svg", "s3-cw.svg", "s3-acw.svg",
+BW_PICS = {"s1-r.svg", "s1-flip.svg", "s1-r-flow.svg", "s1-flip-flow.svg", "s2a.svg", "s2b.svg", "s3-cw.svg", "s3-acw.svg",
            "s2a-flow.svg", "s2b-flow.svg", "s3-cw-flow.svg", "s3-acw-flow.svg"}
 BODY = "#26262a"
 ELEV = math.radians(36)
@@ -351,25 +351,30 @@ def before_after(name, label, before, after, grey=lambda h: False, track=(), cap
 def flow_arrow(f, x0, y0, x1, y1, bend=0.0, both=False):
     """An arrow on the puzzle from (x0, y0) to (x1, y1): where a piece goes. bend > 0 curves it to the
     left of its direction, < 0 to the right. Orange with a dark halo; black and dashed with a white
-    halo in black and white."""
+    halo in black and white. both: a head at each end (a swap: the two pieces change places)."""
     head = "#000" if BW else "#f08a24"
+    start = ' marker-start="url(#fas)"' if both else ""
     if not any('id="fah"' in q for q in f.p):
         f.p.append('<defs><marker id="fah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" '
-                   f'orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="{head}"/></marker></defs>')
+                   f'orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="{head}"/></marker>'
+                   '<marker id="fas" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" '
+                   f'orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="{head}"/></marker></defs>')
     d = math.hypot(x1 - x0, y1 - y0)
     ux, uy = (x1 - x0) / d, (y1 - y0) / d
     g0, g1 = (9, 13) if not BW else (12, 16)            # stop short of the pieces' middles (and their letters)
+    if both:
+        g0 = g1
     x0, y0, x1, y1 = x0 + ux * g0, y0 + uy * g0, x1 - ux * g1, y1 - uy * g1
     mx, my = (x0 + x1) / 2 + uy * bend * d, (y0 + y1) / 2 - ux * bend * d
     path = f'M{x0:.1f},{y0:.1f} Q{mx:.1f},{my:.1f} {x1:.1f},{y1:.1f}'
     if BW:
         f.p.append(f'<path d="{path}" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/>')
         f.p.append(f'<path d="{path}" fill="none" stroke="#000" stroke-width="4" stroke-dasharray="8 4" '
-                   f'marker-end="url(#fah)"/>')
+                   f'marker-end="url(#fah)"{start}/>')
     else:
         f.p.append(f'<path d="{path}" fill="none" stroke="{BODY}" stroke-width="7.5" stroke-linecap="round"/>')
         f.p.append(f'<path d="{path}" fill="none" stroke="#f08a24" stroke-width="4" stroke-linecap="round" '
-                   f'marker-end="url(#fah)"/>')
+                   f'marker-end="url(#fah)"{start}/>')
 
 
 def piece_xy(c, ox, oy, s, face=None):
@@ -382,7 +387,7 @@ def piece_xy(c, ox, oy, s, face=None):
 
 
 def flow(name, label, before, after, cells, moves="", grey=lambda h: False, track=(), face=None, bend=0.0,
-         to_face=None):
+         to_face=None, swap=False):
     """One picture instead of before -> after (Boaz, 2026-12-19: "arrows on the cube instead of before
     after will do the work"): the puzzle before the moves, with an arrow from each piece in `cells`
     to where the moves take it, and the moves beside it. face: put the arrows' ends on that face's
@@ -401,7 +406,7 @@ def flow(name, label, before, after, cells, moves="", grey=lambda h: False, trac
         h = next(before[p] for p in m.PLACES if m.cell(p) == c)
         x0, y0 = piece_xy(c, ox, oy, s, face)
         x1, y1 = piece_xy(where[h], ox, oy, s, to_face or face)
-        flow_arrow(f, x0, y0, x1, y1, bend)
+        flow_arrow(f, x0, y0, x1, y1, bend, both=swap)
     f.save(name)
 
 
@@ -548,6 +553,9 @@ def main():
           m.apply(I, m.inverse(m.FLIP_SIDE)), grey=g1)
     before_after("s1-r.svg", "R: the red/green side edge is at the far end of the green face. After R it is at "
                  "the front.", m.apply(I, "R"), I, grey=g1, track=[P["R-L"]], moves="R")
+    flow("s1-r-flow.svg", "R swaps two side edges: the red/green one, outlined, at the far end of the green face, "
+         "and the one at the front (two-headed arrow).", m.apply(I, "R"), I, {P["R-L"]}, moves="R",
+         grey=g1, track=[P["R-L"]], swap=True, bend=0.25)
     before_after("s1-l.svg", "L: the red/green side edge is at the far end of the red face. After L it is at "
                  "the front.", m.apply(I, "L"), I, grey=g1, track=[P["R-L"]], moves="L")
     before_after("s1-b.svg", "B: the green/blue side edge is at the far end of the red face. After B it is "
@@ -558,6 +566,10 @@ def main():
     before_after("s1-flip.svg", "R L R L B L B L, the good edge at the front. Before: the two back edges (seen at "
                  "the far ends of the red and green faces) are flipped. After: right.",
                  m.apply(I, m.inverse(m.FLIP_SIDE)), I, grey=g1, moves=m.FLIP_SIDE)
+
+    flow("s1-flip-flow.svg", "R L R L B L B L, the good edge at the front: the two back edges, outlined (seen at "
+         "the far ends of the red and green faces), are flipped; the sequence turns them round in place.",
+         m.apply(I, m.inverse(m.FLIP_SIDE)), I, set(), moves=m.FLIP_SIDE, grey=g1, track=[P["R-B"], P["L-B"]])
 
     # step 2: the first layer, on top
     views("goal2a.svg", "Goal of 2a: the three white edges on top, each above the side face of its colour, "

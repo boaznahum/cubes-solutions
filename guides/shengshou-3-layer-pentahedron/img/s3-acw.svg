@@ -62,7 +62,7 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 <text x="600" y="316" font-size="20" font-weight="600" class="ink" text-anchor="middle">After</text>
 <line x1="330" y1="200" x2="430" y2="200" class="arrow" stroke-width="3"/>
 <polygon points="440,200 428,193 428,207" class="head"/>
-<defs><marker id="fah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#f08a24"/></marker></defs>
+<defs><marker id="fah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#f08a24"/></marker><marker id="fas" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f08a24"/></marker></defs>
 <path d="M218.2,111.2 Q162.0,81.6 105.8,111.2" fill="none" stroke="#26262a" stroke-width="7.5" stroke-linecap="round"/>
 <path d="M218.2,111.2 Q162.0,81.6 105.8,111.2" fill="none" stroke="#f08a24" stroke-width="4" stroke-linecap="round" marker-end="url(#fah)"/>
 <path d="M169.6,219.6 Q220.9,184.8 221.1,122.7" fill="none" stroke="#26262a" stroke-width="7.5" stroke-linecap="round"/>
