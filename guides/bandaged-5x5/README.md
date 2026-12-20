@@ -2,12 +2,12 @@
 
 Page: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/ (in progress: steps 1, 3 and 4, step 2 with one tile down, step 5a; the rest of step 2, and steps 5b and 5c, to come).
 
-**State (2026-12-20, night):** Boaz: "I finished !!!" (his cube solved, after steps 1 to 4 and 5a went on the page). Not yet recorded: which 5a cases he used, and how he did the edge halves (5b, with a possible parity) and the other centres (5c).
+**State (2026-12-20, night):** Boaz's cube has steps 1 to 4 and 5a done ("I finished !!!": the yellow face all yellow; which 5a cases he used is not recorded). Next: 5b, the edge halves (side and white centres don't matter yet), then 5c, the other centres.
 
 On the page now: steps 1, 3, 4; step 2 with one tile down (six cases); step 5's plan and 5a (four cases, plus a front turn for the other front spots, with the case's last `f` and the turn back joined into one `Fw`, Boaz's ideas). Every sequence is checked on the model.
 
 Still to do:
-- 5b (edge halves, parity) and 5c (other centres) on the page, from what Boaz did.
+- 5b (edge halves, parity) and 5c (other centres): design on the model, then the page.
 - Mark on the page which sequences Boaz has tried. Step 2: two of the six worked, which two isn't recorded; he will review them all. 5a: not yet confirmed.
 - Step 2 with two or more tiles down; a tile flat on yellow.
 - Step 4's pictures redrawn as front-right cube views with arrows, no back-face moves.
