@@ -2,12 +2,23 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="print-pages" content="2">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ShengShou Five Axis 3x3 Cheat Sheet</title>
-<meta name="description" content="The whole ShengShou Five Axis 3x3 (3-Layer Pentahedron) solve on one printable page: side edges, the first layer built on top, the last layer, with before and after pictures. All checked on a computer model.">
+<meta name="description" content="The whole ShengShou Five Axis 3x3 (3-Layer Pentahedron) solve on two printable pages: side edges, the first layer built on top, the last layer, with before and after pictures. All checked on a computer model.">
 <link rel="canonical" href="https://boaznahum.github.io/cubes-solutions/guides/shengshou-3-layer-pentahedron/cheat-sheet.html">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/style.css">
+<style>
+  .cheat-card img.flow { max-width: 260px; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  @media print {                       /* two pages (Boaz, 2026-12-20): two columns, big pictures */
+    .cheat-grid { grid-template-columns: repeat(2, 1fr); }
+    .cheat-card img.flow { max-width: 70%; display: block; margin: 0 auto; }
+    .cheat-card.wide { grid-column: 1 / -1; }
+    .cheat-card .pair img.flow { max-width: 75%; }
+  }
+</style>
 </head>
 <body class="cheat">
 <main>
@@ -28,23 +39,21 @@
       <h2>1a. Side edges in place</h2>
       <p><strong>Goal:</strong> each side edge between its two faces (flipped is fine).</p>
       <p>Red/green edge at the far end of the right face: <code>R</code>. Far end of the left face: <code>L</code>.</p>
-      <img src="img/s1-r.svg?v=1218g" alt="Before: the red/green edge, outlined in orange, at the far end of the green face. After R it is at the front.">
+      <img class="flow" src="img/s1-r-flow.svg?v=1220b" alt="R. The red/green edge, outlined in orange, at the far end of the green face, and the edge at the front: a two-headed arrow, they swap.">
       <p>Edge between green and blue isn't green/blue: <code>B</code>.</p>
     </section>
 
     <section class="cheat-card">
       <h2>1b. Flip two side edges</h2>
       <p><strong>Goal:</strong> side edges right way round. Two flipped (never one): good one in front, then:</p>
-      <pre>R L R L B L B L</pre>
-      <img src="img/s1-flip.svg?v=1218g" alt="Good edge at the front. Before: the two back edges are flipped (blue at the far ends of the red and green faces). After R L R L B L B L they are right.">
+      <img class="flow" src="img/s1-flip-flow.svg?v=1220b" alt="R L R L B L B L. Good edge at the front; the two back edges, outlined (blue at the far ends of the red and green faces), are flipped. The sequence turns them round.">
     </section>
 
     <section class="cheat-card">
       <h2>2a. White edges, on top</h2>
       <p><strong>Goal:</strong> each white edge above its side face.</p>
       <p>Place at the top of the right face. Its edge in the bottom: <code>D</code> until its side colour is on the left face's bottom row.</p>
-      <pre>R D R</pre>
-      <img src="img/s2a.svg?v=1218g" alt="Before: the white/green edge, outlined in orange, in the bottom row of the red face. After R D R it is on top of the green face.">
+      <img class="flow" src="img/s2a-flow.svg?v=1220b" alt="The white/green edge, outlined in orange, in the bottom row of the red face; an arrow takes it to the top of the green face.">
       <p>Wrong edge on top: that place on the right, <code>R D R</code> drops it.</p>
     </section>
 
@@ -52,22 +61,22 @@
       <h2>2b. White corners, on top</h2>
       <p><strong>Goal:</strong> the white layer done.</p>
       <p>Place at the top front. Its corner in the bottom: <code>D</code> until it is at the back right of the bottom.</p>
-      <pre>R D' R D R D R D' R D R</pre>
-      <img src="img/s2b.svg?v=1218g" alt="Before: the corner, outlined in orange, at the far end of the green face's bottom row. After the sequence it is at the top front.">
+      <img class="flow" src="img/s2b-flow.svg?v=1220b" alt="The corner, outlined in orange, at the far end of the green face's bottom row; an arrow takes it to the top front corner.">
       <p>Wrong corner on top: that place in front, same sequence drops it.</p>
     </section>
 
-    <section class="cheat-card">
+    <section class="cheat-card wide">
       <h2>3. Last layer</h2>
       <p>Turn over like a steering wheel: yellow on top, green left, red right. <code>U</code> until the top edges match. Then the 3 top corners, looking down:</p>
-      <p><strong>Clockwise:</strong></p>
-      <pre>R U R U R U R U' R U R U R U R</pre>
-      <img src="img/s3-cw.svg?v=1218g" alt="Before: the three top corners each one place off. After the sequence: solved.">
-      <p><strong>Anticlockwise:</strong></p>
-      <pre>R U' R U' R U' R U R U' R U' R U' R</pre>
-      <img src="img/s3-acw.svg?v=1218g" alt="Before: the three top corners each one place off the other way. After the sequence: solved.">
+      <div class="pair">
+        <div><p><strong>Clockwise:</strong></p>
+        <img class="flow" src="img/s3-cw-flow.svg?v=1220b" alt="R U R U R U R U' R U R U R U R. The top from above, side rows folded out; arrows take each top corner one place clockwise."></div>
+        <div><p><strong>Anticlockwise:</strong></p>
+        <img class="flow" src="img/s3-acw-flow.svg?v=1220b" alt="R U' R U' R U' R U R U' R U' R U' R. The top from above, side rows folded out; arrows take each top corner one place anticlockwise."></div>
+      </div>
     </section>
   </div>
 </main>
+<script src="../assets/zoom.js" defer></script>
 </body>
 </html>

@@ -801,12 +801,20 @@ def _():
 # A side (vertical) edge has an upper wing, a middle piece and a lower wing (rows 3, 2, 1).
 # Edges: F (front, between L and R), BR (back-right), BL (back-left); slots FU, FM, FL, BRU, ...
 # A wing never flips in its slot: it shows its colours one way at any upper slot and the
-# other way at any lower slot. The tools are the leaflet's two cases, plus each one done
-# as "B, case, B" to reach a back edge's lower wing.
-S2_CASE1 = "MU R MD' R MD R MU' R MD' R MD R"      # leaflet: TU (R TD' R TD R) TU' (R TD' R TD R)
+# other way at any lower slot.
+#
+# The page's method (Boaz, 2026-12-19, "as we did in the centres"): build the FRONT edge one
+# wing at a time; the BACK-RIGHT edge is only a store (whatever happens to it doesn't matter);
+# the back-left edge is kept. Two sequences, each a pure 3-cycle of the front wing it fills and
+# the store's two wings (found by search; same shape as the leaflet's [MU, R MD' R MD R]):
+#   S2_TOP: front top wing  <- the store's BOTTOM wing; done twice: <- the store's TOP wing
+#   S2_BOT: front bottom wing <- the store's TOP wing;  done twice: <- the store's BOTTOM wing
+S2_TOP = "MU' R MD R MD' R MU R MD R MD' R"
+S2_BOT = "MD R MU' R MU R MD' R MU' R MU R"
+S2_TOP_BACK = "R MD R MD' R MU' R MD R MD' R MU"   # S2_TOP backwards = S2_TOP twice (Boaz, 2026-12-20:
+S2_BOT_BACK = "R MU' R MU R MD R MU' R MU R MD'"   # one 12-move sequence for cases 2 and 4 instead of twice)
+S2_CASE1 = "MU R MD' R MD R MU' R MD' R MD R"      # the leaflet's two cases (used only to mix here)
 S2_CASE2 = "MU' R MD' R MD R MU R MD' R MD R"      # leaflet: TU' (R TD' R TD R) TU (R TD' R TD R)
-S2_TOOLS = {"BRU": S2_CASE1, "BLU": S2_CASE2,
-            "BRL": "B " + S2_CASE2 + " B", "BLL": "B " + S2_CASE1 + " B"}
 
 
 def _first(fs):
@@ -845,15 +853,46 @@ def edge_paired(st, e):
     return all(len(v) == 1 for v in cols.values())
 
 
-@check("step 2 tools: each moves one back wing to the front's top, the front's top wing to its "
-       "bottom, and that one to the back slot; nothing else moves")
+@check("step 2: S2_TOP brings the store's (back-right) bottom wing to the front's top, twice its top "
+       "wing; S2_BOT brings the store's top wing to the front's bottom, twice its bottom wing; each is a "
+       "3-cycle of that front wing and the store's two wings, and nothing else on the puzzle moves")
 def _():
-    for slot, seq in S2_TOOLS.items():
-        st = apply(SOLVED, notation(seq))
-        moved = sorted({edge_slot(cell(p)) for p in changed(st)})
-        assert moved == sorted(["FU", "FL", slot]), (slot, moved)
-        es = edge_state(apply(IDENT, notation(seq)))
-        assert es["FU"][0] == slot and es["FL"][0] == "FU" and es[slot][0] == "FL", (slot, es)
+    for seq, tgt, once, twice in ((S2_TOP, "FU", "BRL", "BRU"), (S2_BOT, "FL", "BRU", "BRL")):
+        for s_, src in ((seq, once), (seq + " " + seq, twice)):
+            st = apply(SOLVED, notation(s_))
+            moved = sorted({edge_slot(cell(p)) for p in changed(st)})
+            assert moved == sorted([tgt, "BRU", "BRL"]), (s_, moved)
+            es = edge_state(apply(IDENT, notation(s_)))
+            assert es[tgt][0] == src, (s_, es[tgt])
+        assert apply(IDENT, notation(" ".join([seq] * 3))) == IDENT
+
+
+@check("step 2: S2_TOP_BACK and S2_BOT_BACK (the sequences read backwards) do the same as S2_TOP and S2_BOT "
+       "done twice")
+def _():
+    for back, seq in ((S2_TOP_BACK, S2_TOP), (S2_BOT_BACK, S2_BOT)):
+        assert apply(IDENT, notation(back)) == apply(IDENT, notation(seq + " " + seq)), back
+
+
+def turned_over(seq):
+    """A sequence as you do it with the puzzle turned over (front edge still toward you), written in the
+    normal hold: the right and left faces trade places, and so do the top and bottom layers."""
+    sw = {"R": "L", "L": "R", "B": "B", "U": "D", "D": "U", "MU": "MD", "MD": "MU", "TU": "TD", "TD": "TU",
+          "MR": "ML", "ML": "MR", "TR": "TL", "TL": "TR", "MB": "MB", "TB": "TB"}
+    return " ".join(sw[t.rstrip("'")] + ("'" if t.endswith("'") else "") for t in parse(seq))
+
+
+@check("step 2, Boaz's way for the front bottom wing (2026-12-20): turn the puzzle over, B, case 1 (or 2), "
+       "B, turn back. It moves only the front bottom wing and the store's two wings: store bottom -> front "
+       "bottom (case 1), store top -> front bottom (case 2); the centres and the back-left edge stay")
+def _():
+    for seq, src in ((S2_TOP, "BRL"), (S2_TOP_BACK, "BRU")):
+        st = apply(IDENT, notation("B " + turned_over(seq) + " B"))
+        moved = {k for k, v in edge_state(st).items() if k != v[0]}
+        assert moved == {"FL", "BRU", "BRL"}, moved
+        assert edge_state(st)["FL"][0] == src
+        assert all(st[p] == p for p in PLACES if not is_side_edge(cell(p)) and not is_side_centre(cell(p)))
+        assert all(st[p][0] == p[0] for p in PLACES if is_side_centre(cell(p)))
 
 
 @check("step 2: a wing never flips in its slot (reversed exactly when it is at the other height)")
@@ -864,57 +903,88 @@ def _():
                 assert rev == (slot[-1] != home[-1]), (mv, slot, home, rev)
 
 
-def s2_pair_front(st, free):
-    """The step 2 recipe for the front edge. free: back edges whose tools may be used.
-    Returns (tools used, new state)."""
-    slots = [f + h for f in free for h in "UL"]
+@check("step 2 reading rule: a store (back-right) wing with the front middle's colours that shows on the red "
+       "face the same colour as the front middle shows there belongs at the other height on the front edge (do "
+       "its sequence once); one showing the other colour belongs at the same height (twice)")
+def _():
+    import random
+    rnd = random.Random(5)
+    gens = ["R", "L", "B", S2_CASE1, S2_CASE2, S2_TOP, S2_BOT]
+    seen = set()
+    for _ in range(400):
+        st = IDENT
+        for _ in range(12):
+            st = apply(st, notation(rnd.choice(gens)))
+        es = edge_state(st)
+        home, rev = es["FM"]
+        e = home[:-1]
+        top = e + ("L" if rev else "U")
+        on_red = lambda slot: next(st[p][0] for p in PLACES if p[0] == "R" and is_side_edge(cell(p))
+                                   and edge_slot(cell(p)) == slot)
+        for slot in ("BRU", "BRL"):
+            h, _ = es[slot]
+            if h[:-1] != e or h[-1] == "M":
+                continue
+            goes = "U" if h == top else "L"                  # its height on the front edge
+            same = on_red(slot) == on_red("FM")
+            assert same == (goes != slot[-1]), (slot, h, goes, same)
+            seen.add((slot, goes))
+    assert len(seen) == 4, seen
+
+
+def s2_front(st, first):
+    """The page's step 2 recipe for the front edge, the back-right edge as the store. first: the
+    first edge, when the back-left edge isn't built yet (then B may bring a wing from it).
+    Returns (sequences used, new state)."""
     used = []
 
-    def do(x, times=1):
+    def do(x):
         nonlocal st
-        for _ in range(times):
-            used.append(x)
-            st = apply(st, notation(S2_TOOLS[x]))
+        used.append(x)
+        st = apply(st, notation(x))
 
-    for _ in range(10):
+    for _ in range(12):
         if edge_paired(st, "F"):
             return used, st
         es = edge_state(st)
-        home, rev = es["FM"]                      # the front middle piece
+        home, rev = es["FM"]                      # the front middle piece decides the edge
         e = home[:-1]
-        a, b = (e + "L", e + "U") if rev else (e + "U", e + "L")
-        where = {h: s for s, (h, _) in es.items()}
-        sa, sb = where[a], where[b]
-        if sb != "FU":                            # 1. the front's bottom wing goes to the front's top
-            if sb == "FL":
-                do(next(x for x in slots if x != sa), 2)
-            else:
-                do(sb)
-            continue
-        if sa == "FL":                            # front wings swapped: any tool once, start again
-            do(slots[0])
-            continue
-        do(sa)                                    # 2. the front's top wing comes in: done
+        top, bot = (e + "L", e + "U") if rev else (e + "U", e + "L")
+        where = {h: s_ for s_, (h, _) in es.items()}
+        want, slot = (top, "FU") if where[top] != "FU" else (bot, "FL")
+        at = where[want]
+        over = lambda x: "B " + turned_over(x) + " B"   # the bottom wing: turn over, B, case, B, turn back
+        if at.startswith("BL"):                   # on the back-left edge: B puts it in the store
+            assert first, "the back-left edge is built: its wings are its own"
+            do("B")
+        elif at == "FL":                          # the top wing sits at the front's bottom: out to the store
+            do(over(S2_TOP))
+        elif slot == "FU":                        # case 1 (store bottom) or case 2 (store top)
+            do(S2_TOP if at == "BRL" else S2_TOP_BACK)
+        else:                                     # the same, turned over
+            do(over(S2_TOP) if at == "BRL" else over(S2_TOP_BACK))
     raise AssertionError("step 2 recipe did not finish")
 
 
-@check("step 2 recipe: from random mixes, pair the front edge, bring an unpaired edge to the "
-       "front with R or L, pair it using the free back edge only; the last edge is then paired too")
+@check("step 2 recipe: from random mixes, build the front edge (store: back-right; B may fetch a wing "
+       "from the back-left), then L (built edge to the back-left), build the new front edge from the store "
+       "alone; the third edge is then paired too, and the side centres are kept")
 def _():
     import random
     rnd = random.Random(2)
     gens = ["R", "L", "B", S2_CASE1, S2_CASE2]
-    for _ in range(150):
+    counts = []
+    for _ in range(300):
         st = IDENT
         for _ in range(20):
             st = apply(st, notation(rnd.choice(gens)))
-        _, st = s2_pair_front(st, ["BR", "BL"])
-        if not (edge_paired(st, "BR") and edge_paired(st, "BL")):
-            st = apply(st, "L" if edge_paired(st, "BR") else "R")
-            done = "BL" if edge_paired(st, "BL") else "BR"
-            _, st = s2_pair_front(st, ["BR" if done == "BL" else "BL"])
+        u1, st = s2_front(st, True)
+        st = apply(st, "L")                       # the built edge goes to the back-left
+        u2, st = s2_front(st, False)
+        counts.append(len(u1) + len(u2))
         assert all(edge_paired(st, e) for e in ("F", "BR", "BL"))
         assert all(st[p][0] == p[0] for p in PLACES if is_side_centre(cell(p)))
+    assert max(counts) <= 8, max(counts)
 
 
 # ---- step 3: the top and bottom centres ---------------------------------------------
@@ -1130,6 +1200,36 @@ def _():
         assert all(flat_paired(st, e) for e in ("tR", "tB", "tL", "bR", "bB", "bL")), used
     assert 40 < npar < 160, npar
 
+
+
+@check("step 4, fuller end on top (Boaz, 2026-12-20): turning the puzzle over first when the bottom has more "
+       "matching end pieces still pairs every edge, and saves sequences on average")
+def _():
+    import random
+
+    def good_top(st):
+        fs = flat_state(st)
+        return sum(fs[s][:2] == fs[s[:2] + "-M"][:2] for s in fs if s[0] == "t" and not s.endswith("-M"))
+
+    def turned(st):                               # the whole puzzle turned over, pieces renamed with it
+        return {FLIP[p]: FLIP[v] for p, v in st.items()}
+
+    def n_seq(st):
+        used, st = s4_solve(st)
+        assert all(flat_paired(st, e) for e in ("tR", "tB", "tL", "bR", "bB", "bL")), used
+        return sum(u != "U" for u in used)
+
+    rnd = random.Random(7)
+    gens = ["U", "D", "R", "L", "B", C1, C2, S4_PARITY]
+    plain_n = fuller_n = 0
+    for _ in range(300):
+        st = IDENT
+        for _ in range(25):
+            st = apply(st, notation(rnd.choice(gens)))
+        t = turned(st)
+        plain_n += n_seq(st)
+        fuller_n += n_seq(t if good_top(t) > good_top(st) else st)
+    assert fuller_n < 0.9 * plain_n, (plain_n, fuller_n)
 
 
 # 4b is done with the puzzle turned over (Boaz, 2026-12-18): turned like a steering wheel, half

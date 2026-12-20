@@ -29,11 +29,14 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 HEX = {"U": "#f2d21b", "D": "#f4f4f0", "L": "#2fa35f", "R": "#d8312c", "B": "#2f7fd0"}
 GREY = "#c9c7c0"
 # Black-and-white print version (img/bw/, for cheat-sheet-bw.html; Boaz prints in black and white,
-# 2026-12-19), as on the Five Axis 5x5: every piece that matters carries its colour's letter, a piece
-# that doesn't matter is blank white, and the orange outline is black and dashed.
+# 2026-12-19), as on the Five Axis 5x5: no colour at all. A piece that matters is white with its
+# colour's letter, a piece that doesn't matter is light grey with no letter (Boaz, 2026-12-20, as on
+# the 5x5), and the orange outline is black and dashed.
 BW = False
+BW_GREY = "#dcdcdc"
 LET = {"#f2d21b": "Y", "#f4f4f0": "W", "#2fa35f": "G", "#d8312c": "R", "#2f7fd0": "B"}
-BW_PICS = {"s1-r.svg", "s1-flip.svg", "s2a.svg", "s2b.svg", "s3-cw.svg", "s3-acw.svg"}
+BW_PICS = {"s1-r.svg", "s1-flip.svg", "s1-r-flow.svg", "s1-flip-flow.svg", "s2a.svg", "s2b.svg", "s3-cw.svg", "s3-acw.svg",
+           "s2a-flow.svg", "s2b-flow.svg", "s3-cw-flow.svg", "s3-acw-flow.svg"}
 BODY = "#26262a"
 ELEV = math.radians(36)
 
@@ -153,19 +156,29 @@ class Fig:
         print("wrote img/" + sub + name)
 
 
-def letters(f, items, s):
-    """Black-and-white: write each (x, y, letter, room) on its piece; room = the piece's size.
-    One size for the puzzle (from its scale s), smaller only where a piece is much too small for it.
-    Thin slivers at a face's edge get none (it would crowd its neighbours), except white ones, so a
-    white piece never looks like a blank one."""
-    big = 0.2 * s
+def letters(f, items, s=None, k=1.0):
+    """Black-and-white: write each (x, y, letter, room) on its piece; room = the piece's size across.
+    One size for the picture, smaller only where a piece is too small for it, so a letter never
+    spills out of its piece."""
+    if not items:
+        return
+    rooms = sorted(r for *_, r in items)
+    big = 1.25 * k * rooms[len(rooms) // 2]   # k < 1: thin strips (the flat top's folded-out rows)
     for x, y, t, r in items:
-        if r < 0.45 * big and t != "W":
-            continue
-        fs = min(big, 1.8 * r)
+        fs = min(big, 1.6 * k * r)
         f.p.append(f'<text x="{x:.1f}" y="{y + fs * 0.36:.1f}" font-size="{fs:.1f}" font-weight="800" '
                    f'text-anchor="middle" style="font-family:Arial,Helvetica,sans-serif" fill="#000" stroke="#fff" '
                    f'stroke-width="{fs * 0.2:.1f}" stroke-linejoin="round" paint-order="stroke">{t}</text>')
+
+
+def _mid_room(pts):
+    """Middle of a piece and the room a letter has in it: about its width across (area / longest span),
+    so a long thin slanted piece gives a small letter that stays inside it."""
+    xs, ys = [a for a, _ in pts], [b for _, b in pts]
+    n = len(pts)
+    area = abs(sum(pts[i][0] * pts[(i + 1) % n][1] - pts[(i + 1) % n][0] * pts[i][1] for i in range(n))) / 2
+    across = max(math.hypot(a[0] - b[0], a[1] - b[1]) for a in pts for b in pts)
+    return sum(xs) / len(xs), sum(ys) / len(ys), 1.15 * area / across
 
 
 def pstr(vs, ox, oy, s):
@@ -246,12 +259,12 @@ def puzzle(f, st, ox, oy, s=120, hot=(), track=(), grey=lambda home: False, thin
         home = st[place]
         col = GREY if grey(home) else HEX[m.HOLD_OVER[home[0]] if OVER else home[0]]
         fill = shade(col, SHADE[face])
-        if BW and grey(home):
-            fill = "#ffffff"
+        if BW and grey(home):                     # black and white: no colour at all
+            fill = shade(BW_GREY, SHADE[face])
         elif BW:
-            pts = [proj(bulge(q), ox, oy, s) for q in poly]
-            xs, ys = [a for a, _ in pts], [b for _, b in pts]
-            lets.append((sum(xs) / len(xs), sum(ys) / len(ys), LET[col], min(max(xs) - min(xs), max(ys) - min(ys))))
+            fill = shade("#ffffff", SHADE[face] * 0.5)
+            x, y, r = _mid_room([proj(bulge(q), ox, oy, s) for q in poly])
+            lets.append((x, y, LET[col], r))
         f.p.append(f'<polygon points="{P(poly)}" fill="{fill}" stroke="{LINE}" '
                    f'stroke-width="1.6" stroke-linejoin="round"/>')
         c = m.cell(place)
@@ -283,8 +296,27 @@ def moved_cells(a, b):
     return {m.cell(p) for p in m.PLACES if a[p] != b[p]}
 
 
+def move_lines(moves, width, keep_brackets=True):
+    """The moves as lines of about `width` characters. A sequence that is X, one turn, X (2b, step 3)
+    is written as three lines, X / the turn / X, so the reader sees the pattern (Boaz liked this on the
+    5x5's parity, 2026-12-20). A last move in brackets stays at the end of the last line."""
+    if not keep_brackets:
+        moves = moves.replace("(", "").replace(")", "")
+    toks = moves.split()
+    tail = [toks.pop()] if toks and toks[-1].startswith("(") else []
+    k = len(toks) // 2
+    if len(toks) >= 9 and len(toks) % 2 and toks[:k] == toks[k + 1:]:
+        return ["\u2002".join(toks[:k]), toks[k], "\u2002".join(toks[k + 1:] + tail)]
+    toks += tail
+    if not toks:
+        return []
+    n = -(-len(" ".join(toks)) // width)              # lines needed
+    per = -(-len(toks) // n)                          # split the moves evenly over them
+    return ["\u2002".join(toks[i:i + per]) for i in range(0, len(toks), per)]   # wide spaces: readable in print
+
+
 def before_after(name, label, before, after, grey=lambda h: False, track=(), caption=("Before", "After"),
-                 block=(), marks=None, moves="", turn=0):
+                 block=(), marks=None, moves="", turn=0, flows=(), to_face=None, bend=0.0, turn_after=None):
     """block: cells (places in space) to outline in orange in both pictures, e.g. a turning layer.
     Pieces that are grey in both pictures get no outline."""
     hot = {c for c in moved_cells(before, after)
@@ -293,26 +325,161 @@ def before_after(name, label, before, after, grey=lambda h: False, track=(), cap
     trk_a = {m.cell(p) for p in m.PLACES if m.cell(after[p]) in track} | set(block)
     if marks:                                    # cells to outline in orange, picture by picture
         trk_b, trk_a = marks
-    toks = moves.replace("(", "").replace(")", "").split()
-    lines = []
-    if toks:
-        n = -(-len(" ".join(toks)) // 13)              # lines needed at 13 characters each
-        per = -(-len(toks) // n)                       # split the moves evenly over them
-        lines = ["\u2002".join(toks[i:i + per]) for i in range(0, len(toks), per)]   # wide spaces: readable in print
+    lines = move_lines(moves, 13, keep_brackets=False)
 
     f = Fig(680, 300, label)               # wide gap: the moves are big enough to read in print
     puzzle(f, before, 140, 160, hot=hot, track=trk_b, grey=grey, turn=turn)
+    where = {h: m.cell(p) for p, h in after.items()}
+    for c in sorted(flows):                       # arrows on the before picture: where these pieces go
+        h = next(before[p] for p in m.PLACES if m.cell(p) == c)
+        flow_arrow(f, *piece_xy(c, 140, 160, 120), *piece_xy(where[h], 140, 160, 120, to_face), bend)
     f.arrow(270, 410, 160)
     for i, ln in enumerate(lines):
         y = 140 - 26 * (len(lines) - 1 - i)
-        f.p.append(f'<text x="340" y="{y}" font-size="23" font-weight="700" class="ink" text-anchor="middle" '
+        fs = min(23, 23 * 13 / max(len(l) for l in lines))   # long block lines: smaller, so they fit between
+        f.p.append(f'<text x="340" y="{y}" font-size="{fs:.3g}" font-weight="700" class="ink" text-anchor="middle" '
                    f'xml:space="preserve" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">{ln}</text>')
-    puzzle(f, after, 540, 160, hot=hot, track=trk_a, grey=grey, turn=turn)
+    puzzle(f, after, 540, 160, hot=hot if turn_after is None else (), track=trk_a, grey=grey,
+           turn=turn if turn_after is None else turn_after)
     f.text(140, 290, caption[0], size=20, bold=True)
     f.text(540, 290, caption[1], size=20, bold=True)
     f.save(name)
 
 
+
+
+def flow_arrow(f, x0, y0, x1, y1, bend=0.0, both=False):
+    """An arrow on the puzzle from (x0, y0) to (x1, y1): where a piece goes. bend > 0 curves it to the
+    left of its direction, < 0 to the right. Orange with a dark halo; black and dashed with a white
+    halo in black and white. both: a head at each end (a swap: the two pieces change places)."""
+    head = "#000" if BW else "#f08a24"
+    start = ' marker-start="url(#fas)"' if both else ""
+    if not any('id="fah"' in q for q in f.p):
+        f.p.append('<defs><marker id="fah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" '
+                   f'orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="{head}"/></marker>'
+                   '<marker id="fas" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" '
+                   f'orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="{head}"/></marker></defs>')
+    d = math.hypot(x1 - x0, y1 - y0)
+    ux, uy = (x1 - x0) / d, (y1 - y0) / d
+    g0, g1 = (9, 13) if not BW else (12, 16)            # stop short of the pieces' middles (and their letters)
+    if both:
+        g0 = g1
+    x0, y0, x1, y1 = x0 + ux * g0, y0 + uy * g0, x1 - ux * g1, y1 - uy * g1
+    mx, my = (x0 + x1) / 2 + uy * bend * d, (y0 + y1) / 2 - ux * bend * d
+    path = f'M{x0:.1f},{y0:.1f} Q{mx:.1f},{my:.1f} {x1:.1f},{y1:.1f}'
+    if BW:
+        f.p.append(f'<path d="{path}" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/>')
+        f.p.append(f'<path d="{path}" fill="none" stroke="#000" stroke-width="4" stroke-dasharray="8 4" '
+                   f'marker-end="url(#fah)"{start}/>')
+    else:
+        f.p.append(f'<path d="{path}" fill="none" stroke="{BODY}" stroke-width="7.5" stroke-linecap="round"/>')
+        f.p.append(f'<path d="{path}" fill="none" stroke="#f08a24" stroke-width="4" stroke-linecap="round" '
+                   f'marker-end="url(#fah)"{start}/>')
+
+
+def piece_xy(c, ox, oy, s, face=None):
+    """Where piece c shows in a drawing at (ox, oy, s): the middle of its visible stickers
+    (only its sticker on `face`, if given)."""
+    pts = [proj(bulge(q), ox, oy, s) for place, poly in OUTLINE.items()
+           if m.cell(place) == c and place[0] in VISIBLE and (face is None or place[0] == face)
+           for q in [tuple(sum(v[i] for v in poly) / len(poly) for i in range(3))]]
+    return sum(a for a, _ in pts) / len(pts), sum(b for _, b in pts) / len(pts)
+
+
+def flow(name, label, before, after, cells, moves="", grey=lambda h: False, track=(), face=None, bend=0.0,
+         to_face=None, swap=False):
+    """One picture instead of before -> after (Boaz, 2026-12-19: "arrows on the cube instead of before
+    after will do the work"): the puzzle before the moves, with an arrow from each piece in `cells`
+    to where the moves take it, and the moves beside it. face: put the arrows' ends on that face's
+    stickers (e.g. "U" for the top corners). bend: curve the arrows (a cycle reads better curved)."""
+    lines = move_lines(moves, 18)
+    top = 12 + 28 * len(lines)                    # the moves above the puzzle, so the puzzle gets the width
+    ox, oy, s = 140, top + 150, 120
+    where = {h: m.cell(p) for p, h in after.items()}
+    f = Fig(280, top + 290, label)
+    for i, ln in enumerate(lines):
+        f.p.append(f'<text x="140" y="{34 + 28 * i}" font-size="23" font-weight="700" class="ink" text-anchor="middle" '
+                   f'xml:space="preserve" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">{ln}</text>')
+    trk = {m.cell(p) for p in m.PLACES if m.cell(before[p]) in track}
+    puzzle(f, before, ox, oy, s, track=trk, grey=grey)
+    for c in sorted(cells):
+        h = next(before[p] for p in m.PLACES if m.cell(p) == c)
+        x0, y0 = piece_xy(c, ox, oy, s, face)
+        x1, y1 = piece_xy(where[h], ox, oy, s, to_face or face)
+        flow_arrow(f, x0, y0, x1, y1, bend, both=swap)
+    f.save(name)
+
+
+def flat_top(f, st, cx, cy, size, grey=lambda h: False):
+    """The top looking straight down on it, front corner at the bottom of the picture, with the side
+    faces' top row folded out round it, so each top corner shows all three of its colours. Returns
+    cell -> (x, y) of each top sticker's middle."""
+    k = size / m.W
+    zt = m.ZH / 2
+    FOLD = 0.45                                   # the folded-out rows drawn shallower than they are
+    sc = lambda x, y: (cx + x * k, cy - y * k)
+    S = lambda pts: " ".join(f"{a:.1f},{b:.1f}" for a, b in pts)
+    centre, lets = {}, []
+    f.p.append(f'<polygon points="{S([sc(x, y) for x, y in TRI])}" fill="{BODY}" stroke="{BODY}" stroke-width="4" '
+               f'stroke-linejoin="round"/>')
+    for place, poly in OUTLINE.items():
+        if place[0] == "U":
+            pts = [sc(x, y) for x, y, _ in poly]
+            centre[m.cell(place)] = (sum(a for a, _ in pts) / len(pts), sum(b for _, b in pts) / len(pts))
+        elif place[0] in m.SIDES and m.cell(place)[3] == 2:
+            nx, ny = m.NORM[place[0]]
+            band = [sc(x + nx * (zt - z) * FOLD, y + ny * (zt - z) * FOLD) for x, y, z in poly]
+            f.p.append(f'<polygon points="{S(band)}" fill="{BODY}" stroke="{BODY}" stroke-width="4" '
+                       f'stroke-linejoin="round"/>')
+            pts = [sc(x + nx * (zt - z) * FOLD, y + ny * (zt - z) * FOLD) for x, y, z in shrink(poly, 0.9)]
+        else:
+            continue
+        home = st[place]
+        col = GREY if grey(home) else HEX[m.HOLD_OVER[home[0]] if OVER else home[0]]
+        if BW and grey(home):
+            col = BW_GREY
+        elif BW:
+            x, y, r = _mid_room(pts)
+            lets.append((x, y, LET[col], r))
+            col = "#ffffff"
+        f.p.append(f'<polygon points="{S(pts)}" fill="{col}" stroke="{LINE}" stroke-width="2" stroke-linejoin="round"/>')
+    letters(f, lets, k=0.72)
+    return centre
+
+
+def top_flow(name, label, before, after, cells, moves="", pair=False):
+    """One picture for a sequence that moves top pieces round: the top seen from above (side rows folded
+    out), an arrow from each piece in `cells` to where it goes, curving inside the triangle, and the moves."""
+    lines = move_lines(moves, 11 if pair else 22)
+    if pair:
+        cx, cy, size, fw, fh = 160, 150, 215, 760, 330
+    else:
+        nl = len(lines)
+        cx, cy, size, fw, fh = 160, 12 + 28 * nl + 125, 215, 320, 12 + 28 * nl + 262
+    f = Fig(fw, fh, label)
+    pos = flat_top(f, before, cx, cy, size)
+    if pair:
+        flat_top(f, after, 600, cy, size)
+        f.text(cx, 316, "Before", size=20, bold=True)
+        f.text(600, 316, "After", size=20, bold=True)
+        f.arrow(330, 440, 200)
+    mid = (cx, cy - 0 * size)
+    where = {h: m.cell(p) for p, h in after.items()}
+    for c in sorted(cells):
+        h = next(before[p] for p in m.PLACES if m.cell(p) == c)
+        (x0, y0), (x1, y1) = pos[c], pos[where[h]]
+        d = math.hypot(x1 - x0, y1 - y0)
+        ux, uy = (x1 - x0) / d, (y1 - y0) / d
+        nx, ny = -uy, ux                                      # bend toward the middle of the top
+        mx, my = (x0 + x1) / 2, (y0 + y1) / 2
+        bend = 0.22 if (cx - mx) * nx + (cy - my) * ny > 0 else -0.22
+        flow_arrow(f, x0, y0, x1, y1, bend)
+    for i, ln in enumerate(lines):
+        y = (176 - 28 * (len(lines) - 1) + 28 * i) if pair else (34 + 28 * i)
+        fs = min(23, 23 * 11 / max(len(l) for l in lines)) if pair else 23
+        f.p.append(f'<text x="{385 if pair else cx}" y="{y}" font-size="{fs:.3g}" font-weight="700" class="ink" text-anchor="middle" '
+                   f'xml:space="preserve" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">{ln}</text>')
+    f.save(name)
 
 
 def single(name, label, st, grey=lambda h: False, hot=(), track=(), turn=0):
@@ -366,6 +533,7 @@ def main():
     g2a = lambda h: not (sides(h) or (m.cell(h)[3] == 2 and kind(h) in ("edge", "centre")))
     g2 = lambda h: m.cell(h)[3] == 0
     at = lambda st, nm: m.cell(st[next(p for p in m.PLACES if m.cell(p) == P[nm])])   # the piece at a place
+    where = lambda st, nm: next(m.cell(p) for p in m.PLACES if m.cell(st[p]) == P[nm])  # where a piece is
 
     OVER = True        # steps 1 and 2: white on top, red left, green right
     single("solved.svg", "The puzzle solved, held white on top: white top, red left face, green right face.", I)
@@ -385,6 +553,9 @@ def main():
           m.apply(I, m.inverse(m.FLIP_SIDE)), grey=g1)
     before_after("s1-r.svg", "R: the red/green side edge is at the far end of the green face. After R it is at "
                  "the front.", m.apply(I, "R"), I, grey=g1, track=[P["R-L"]], moves="R")
+    flow("s1-r-flow.svg", "R swaps two side edges: the red/green one, outlined, at the far end of the green face, "
+         "and the one at the front (two-headed arrow).", m.apply(I, "R"), I, {P["R-L"]}, moves="R",
+         grey=g1, track=[P["R-L"]], swap=True, bend=0.25)
     before_after("s1-l.svg", "L: the red/green side edge is at the far end of the red face. After L it is at "
                  "the front.", m.apply(I, "L"), I, grey=g1, track=[P["R-L"]], moves="L")
     before_after("s1-b.svg", "B: the green/blue side edge is at the far end of the red face. After B it is "
@@ -396,25 +567,45 @@ def main():
                  "the far ends of the red and green faces) are flipped. After: right.",
                  m.apply(I, m.inverse(m.FLIP_SIDE)), I, grey=g1, moves=m.FLIP_SIDE)
 
+    flow("s1-flip-flow.svg", "R L R L B L B L, the good edge at the front: the two back edges, outlined (seen at "
+         "the far ends of the red and green faces), are flipped; the sequence turns them round in place.",
+         m.apply(I, m.inverse(m.FLIP_SIDE)), I, set(), moves=m.FLIP_SIDE, grey=g1, track=[P["R-B"], P["L-B"]])
+
     # step 2: the first layer, on top
     views("goal2a.svg", "Goal of 2a: the three white edges on top, each above the side face of its colour, "
           "and the side edges still done. Corners and the bottom layer are grey.", I, grey=g2a)
     before_after("s2a.svg", "R D R. Before: the top of the green face holds a wrong edge; the white/green edge, "
                  "outlined in orange, is in the bottom layer under the red face. After: it is on top of the green face.",
-                 m.apply(I, m.inverse(m.FIRST_EDGE)), I, grey=g2a, track=[P["U-R"]], moves=m.FIRST_EDGE)
+                 m.apply(I, m.inverse(m.FIRST_EDGE)), I, grey=g2a, track=[P["U-R"]], moves=m.FIRST_EDGE,
+                 flows={where(m.apply(I, m.inverse(m.FIRST_EDGE)), "U-R")}, to_face="U")
+    b2a = m.apply(I, m.inverse(m.FIRST_EDGE))
+    flow("s2a-flow.svg", "R D R: the white/green edge, outlined, in the bottom row of the red face goes to the top "
+         "of the green face (arrow).", b2a, I, {where(b2a, "U-R")}, moves=m.FIRST_EDGE, grey=g2a, track=[P["U-R"]],
+         to_face="U")
     pre = m.apply(I, "U")
-    before_after("s2a-lift.svg", "R D R to lift an edge. Before: the white edge on top of the green face, "
-                 "outlined, belongs somewhere else on top. After: it is in the bottom layer.",
-                 pre, m.apply(pre, m.FIRST_EDGE), grey=g2a, track=[at(pre, "U-R")], moves=m.FIRST_EDGE)
+    lift = at(pre, "U-R")                         # the wrong edge: kept in colour after it drops
+    lifted = next(m.cell(p) for p in m.PLACES if m.cell(pre[p]) == lift)
+    flow("s2a-lift.svg", "R D R (D') to lift an edge. The white edge on top of the green face, outlined in "
+         "orange, belongs elsewhere; the orange arrow takes it straight down to the bottom row of the green face. "
+         "The last D' only brings it back into view.", pre, m.apply(pre, m.LIFT_EDGE), {lifted},
+         moves="R D R (D')", grey=lambda h: g2a(h) and m.cell(h) != lift, track=[lift])
     views("goal2.svg", "Goal of step 2: the first layer done on top (white), and the side edges. The bottom "
           "layer is grey.", I, grey=g2)
     before_after("s2b.svg", "R D' R D R D R D' R D R. Before: the top front corner is wrong; its corner, outlined "
                  "in orange, is at the back right of the bottom layer. After: it is in place.",
-                 m.apply(I, m.inverse(m.FIRST_CORNER)), I, grey=g2, track=[P["U-R-L"]], moves=m.FIRST_CORNER)
+                 m.apply(I, m.inverse(m.FIRST_CORNER)), I, grey=g2, track=[P["U-R-L"]], moves=m.FIRST_CORNER,
+                 flows={where(m.apply(I, m.inverse(m.FIRST_CORNER)), "U-R-L")}, to_face="U", bend=0.1)
+    b2b = m.apply(I, m.inverse(m.FIRST_CORNER))
+    flow("s2b-flow.svg", "R D' R D R D R D' R D R: the corner, outlined, at the back right of the bottom layer goes "
+         "to the top front corner (arrow).", b2b, I, {where(b2b, "U-R-L")}, moves=m.FIRST_CORNER, grey=g2,
+         track=[P["U-R-L"]], to_face="U", bend=0.1)
     pre = m.apply(I, m.held(m.FIRST_CORNER, "B") + " " + m.held(m.FIRST_CORNER, "L"))
-    before_after("s2b-lift.svg", "R D' R D R D R D' R D R to lift a corner. Before: the top front corner, "
-                 "outlined, belongs elsewhere on top. After: it is in the bottom layer.",
-                 pre, m.apply(pre, m.FIRST_CORNER), grey=g2, track=[at(pre, "U-R-L")], moves=m.FIRST_CORNER)
+    liftc = at(pre, "U-R-L")                      # the wrong corner: kept in colour after it drops
+    flow("s2b-lift.svg", "R D' R D R D R D' R D R (D) to lift a corner. The top front corner, outlined in orange, "
+         "belongs elsewhere on top; the orange arrow takes it straight down to the bottom front corner. The last D "
+         "only brings it back into view.", pre, m.apply(pre, m.LIFT_CORNER),
+         {next(m.cell(p) for p in m.PLACES if m.cell(pre[p]) == liftc)},
+         moves="R D' R D R D R D' R D R (D)", grey=lambda h: g2(h) and m.cell(h) != liftc, track=[liftc])
 
     # step 3: turned over, yellow on top
     y = m.apply(I, m.inverse(m.LAST_CW))          # top corners need to go clockwise
@@ -429,11 +620,19 @@ def main():
           "The top corners are grey.", I, grey=g3e)
     before_after("s3-u.svg", "U: before, the top edges are one place off. After U they match the side "
                  "faces. The top corners are grey: they come next.", y0, y, grey=g3e, moves="U")
-    before_after("s3-cw.svg", "Case 1. Before: the three top corners each need to go one place clockwise, seen "
-                 "from above. After the sequence they are in place.", y, I, moves=m.LAST_CW)
-    before_after("s3-acw.svg", "Case 2. Before: the three top corners each need to go one place anticlockwise, "
-                 "seen from above. After the sequence they are in place.",
-                 m.apply(I, m.inverse(m.LAST_ACW)), I, moves=m.LAST_ACW)
+    top_corners = lambda st: {m.cell(p) for p in m.PLACES if m.cell(p)[3] == 2 and kind(I[p]) == "corner"
+                              and st[p] != I[p]}
+    b3 = m.apply(I, m.inverse(m.LAST_ACW))
+    top_flow("s3-cw.svg", "Case 1, the top seen from above with the side faces' top row folded out. Before: the "
+             "three top corners each need to go one place clockwise (arrows). After the sequence they are in place.",
+             y, I, top_corners(y), moves=m.LAST_CW, pair=True)
+    top_flow("s3-acw.svg", "Case 2, the top seen from above with the side faces' top row folded out. Before: the "
+             "three top corners each need to go one place anticlockwise (arrows). After the sequence they are in "
+             "place.", b3, I, top_corners(b3), moves=m.LAST_ACW, pair=True)
+    top_flow("s3-cw-flow.svg", "Case 1, the top seen from above with the side faces' top row folded out: the "
+             "three top corners each go one place clockwise (arrows).", y, I, top_corners(y), moves=m.LAST_CW)
+    top_flow("s3-acw-flow.svg", "Case 2, the top seen from above with the side faces' top row folded out: the "
+             "three top corners each go one place anticlockwise (arrows).", b3, I, top_corners(b3), moves=m.LAST_ACW)
     if not BW:
         icon()      # yellow on top, like the menu's other pictures
 

@@ -111,7 +111,7 @@
     <tr><td><a href="#step2">2. Pair the side edges</a></td><td>Step 1</td><td>The 3 pieces of each side edge match</td><td>Can't happen</td></tr>
     <tr><td><a href="#step3">3. Top and bottom centres</a></td><td>Steps 1 and 2</td><td>The middle of the top all yellow, the middle of the bottom all white</td><td>No</td></tr>
     <tr><td><a href="#step4">4. Pair the top and bottom edges</a></td><td>Steps 1 to 3</td><td>The 3 pieces of every top and bottom edge match. <strong>Now it works like a 3-layer prism.</strong></td><td><a href="#parity">Yes, the one case</a></td></tr>
-    <tr><td><a href="../shengshou-3-layer-pentahedron/#step1">5. Side edges in place</a> (3-layer guide, step 1)</td><td>The reduced puzzle, held white on top (as 4b leaves it)</td><td>The 3 side edges in their places, the right way round</td><td>No: flipped edges come in twos</td></tr>
+    <tr><td><a href="../shengshou-3-layer-pentahedron/#step1">5. Side edges in place</a> (3-layer guide, step 1)</td><td>The reduced puzzle</td><td>The 3 side edges in their places, the right way round</td><td>No: flipped edges come in twos</td></tr>
     <tr><td><a href="../shengshou-3-layer-pentahedron/#step2a">6. First-layer edges</a> (3-layer guide, step 2a)</td><td>Step 5</td><td>The 3 white edges in place, on top</td><td>No</td></tr>
     <tr><td><a href="../shengshou-3-layer-pentahedron/#step2b">7. First-layer corners</a> (3-layer guide, step 2b)</td><td>Step 6</td><td>The white layer done, on top</td><td>No: corners never twist</td></tr>
     <tr><td><a href="../shengshou-3-layer-pentahedron/#step3">8. Last layer</a> (3-layer guide, step 3)</td><td>Step 7, turned over: yellow on top</td><td>Solved</td><td>No: two corners swapped can't happen</td></tr>
@@ -170,22 +170,22 @@
     <li><code>TB R TB</code> swaps two centre columns that are <strong>not</strong> next to each other: the right face's column next to the <strong>front edge</strong> (the edge pointing at you), and the left face's column next to the <strong>back</strong> (blue) face. Each is the <strong>left</strong> column as you look straight at its own face. <code>TB</code> is the blue face and the inner layer next to it, turned together, a half turn; <code>R</code> is the right face's outer layer only. Use it for pieces left or right of a middle piece.</li>
   </ul>
   <div class="grid2">
-  <figure><img src="img/s1-row.svg?v=1219c" alt="Before: a green piece below the red face's middle and a red piece above the green face's middle. After MU' R MU they have swapped, and the red face's pieces beside its middle have swapped too."><figcaption><code>MU' R MU</code>: the green piece below the red middle and the red piece above the green middle swap. The two beside the red middle swap too. Only the pieces that move, and the middles, are coloured.</figcaption></figure>
-  <figure><img src="img/s1-col.svg?v=1219c" alt="Before: a green piece left of the red face's middle and a red piece left of the green face's middle. After TB R TB they have swapped, and the red face's pieces above and below its middle have swapped too."><figcaption><code>TB R TB</code>: the red face's column by the front edge and the green face's column by the back (blue) face swap. The two above and below the red middle swap too.</figcaption></figure>
+  <figure><img src="img/s1-row.svg?v=1220g" alt="Before: a green piece below the red face's middle and a red piece above the green face's middle. After MU' R MU they have swapped, and the red face's pieces beside its middle have swapped too."><figcaption><code>MU' R MU</code>: the green piece below the red middle and the red piece above the green middle swap. The two beside the red middle swap too. Only the pieces that move, and the middles, are coloured.</figcaption></figure>
+  <figure><img src="img/s1-col.svg?v=1220g" alt="Before: a green piece left of the red face's middle and a red piece left of the green face's middle. After TB R TB they have swapped, and the red face's pieces above and below its middle have swapped too."><figcaption><code>TB R TB</code>: the red face's column by the front edge and the green face's column by the back (blue) face swap. The two above and below the red middle swap too.</figcaption></figure>
   </div>
-  <p>So: find a wrong piece above or below the right face's middle piece and one above or below the left face's. Use <code>R</code> to put the right one <strong>below</strong>, <code>L</code> to put the left one <strong>above</strong>, then <code>MU' R MU</code>. For pieces left or right of the middle: <code>R</code> and <code>L</code> until both are on the <strong>left</strong> of their middle piece, then <code>TB R TB</code>. Each swap also moves centre corners; they come next.</p>
+  <p>So: the right face is the <strong>target</strong>, the left face the <strong>store</strong>. <strong>Rows:</strong> find a wrong piece above or below the right face's middle piece and one above or below the left face's. <code>R</code> puts the right one <strong>below</strong>, <code>L</code> puts the left one <strong>above</strong>, then <code>MU' R MU</code>. <strong>Columns:</strong> for pieces left or right of the middle, <code>R</code> and <code>L</code> until both are on the <strong>left</strong> of their middle piece, then <code>TB R TB</code>. No other sequences are needed: <code>R</code> and <code>L</code> only turn a face's centres round, so they break nothing. Each swap also moves centre corners; they come next.</p>
 
   <h4 id="step1-example">Worked example</h4>
   <p>The back face's cross is done. The right face has two green cross pieces: one <strong>above</strong> its middle and one on its <strong>left</strong>. The left face has two red ones: one on its <strong>right</strong> and one <strong>below</strong>. Only the cross pieces are coloured; the centre corners are grey because they come in 1c.</p>
   <ol>
     <li><strong><code>R</code></strong>: the right face's centre block turns half round. Its green pieces go <strong>below</strong> and to the <strong>right</strong> of the middle.
-      <figure><img src="img/s1-ex1.svg?v=1219c" alt="Before R: on the red face, green pieces above and to the left of the middle. After R: they are below and to the right of it."></figure></li>
+      <figure><img src="img/s1-ex1.svg?v=1220g" alt="Before R: on the red face, green pieces above and to the left of the middle. After R: they are below and to the right of it."></figure></li>
     <li><strong><code>L</code></strong>: the left face's centre block turns half round. Its red pieces go <strong>above</strong> and to the <strong>left</strong> of the middle. Now one wrong piece is below the right middle and one above the left middle: ready for the row swap.
-      <figure><img src="img/s1-ex2.svg?v=1219c" alt="Before L: on the green face, red pieces to the right of and below the middle. After L: they are to the left of and above it."></figure></li>
+      <figure><img src="img/s1-ex2.svg?v=1220g" alt="Before L: on the green face, red pieces to the right of and below the middle. After L: they are to the left of and above it."></figure></li>
     <li><strong><code>MU' R MU</code></strong>: the rows swap, and the pieces above and below the middles are right. It also swaps the two pieces beside the right face's middle, so its last green piece is now on the <strong>left</strong>, where the column swap wants it.
-      <figure><img src="img/s1-ex3.svg?v=1219c" alt="Before the row swap: green below the red face's middle, red above the green face's middle. After: those are right; the red face's last green piece is now left of its middle, and the green face's last red piece is left of its middle."></figure></li>
+      <figure><img src="img/s1-ex3.svg?v=1220g" alt="Before the row swap: green below the red face's middle, red above the green face's middle. After: those are right; the red face's last green piece is now left of its middle, and the green face's last red piece is left of its middle."></figure></li>
     <li><strong><code>TB R TB</code></strong>: the left columns swap. Both crosses are done.
-      <figure><img src="img/s1-ex4.svg?v=1219c" alt="Before the column swap: a green piece left of the red face's middle and a red piece left of the green face's middle. After: both crosses are one colour."></figure></li>
+      <figure><img src="img/s1-ex4.svg?v=1220g" alt="Before the column swap: a green piece left of the red face's middle and a red piece left of the green face's middle. After: both crosses are one colour."></figure></li>
   </ol>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
@@ -212,10 +212,10 @@
   <p><strong>If nothing fits</strong> (no good corner on the left matches a wrong corner on the right), the corner you need is on the back face. Turn the puzzle over about the middle of the right face: the right face stays on the right, and the back and left faces swap.</p>
   <h4>Case 1: the good corner at the top of the left column</h4>
   <pre>L MU ML MU' L MU ML MU'</pre>
-  <figure><img src="img/s1-case1.svg?v=1219c" alt="Before, with arrows: a red centre corner at the top of the green face's column next to the front edge, and a green one at the bottom of the red face's column next to the front edge. The red one goes to the red face, the green one to the green face. After: the red face has one more good corner. The green face is grey: it doesn't matter."><figcaption>The good corner comes in from the top of the left column to the bottom of the right column. The green face is grey: it doesn't matter here.</figcaption></figure>
+  <figure><img src="img/s1-case1.svg?v=1220h" alt="Before, with arrows: a red centre corner at the top of the green face's column next to the front edge, and a green one at the bottom of the red face's column next to the front edge. The red one goes to the red face, the green one to the green face. After: the red face has one more good corner. The green face is grey: it doesn't matter."><figcaption>The good corner comes in from the top of the left column to the bottom of the right column. The green face is grey: it doesn't matter here.</figcaption></figure>
   <h4>Case 2: the good corner at the bottom of the left column</h4>
   <pre>L MD' ML MD L MD' ML MD</pre>
-  <figure><img src="img/s1-case2.svg?v=1219c" alt="Before, with arrows: a red centre corner at the bottom of the green face's column next to the front edge, and a green one at the top of the red face's column next to the front edge. The red one goes to the red face, the green one to the green face. After: the red face has one more good corner. The green face is grey."><figcaption>Case 1 upside down: the good corner comes in from the bottom of the left column to the top of the right column.</figcaption></figure>
+  <figure><img src="img/s1-case2.svg?v=1220h" alt="Before, with arrows: a red centre corner at the bottom of the green face's column next to the front edge, and a green one at the top of the red face's column next to the front edge. The red one goes to the red face, the green one to the green face. After: the red face has one more good corner. The green face is grey."><figcaption>Case 1 upside down: the good corner comes in from the bottom of the left column to the top of the right column.</figcaption></figure>
   <p><strong>Why it always works.</strong> A centre corner never leaves its diagonal (top-right/bottom-left or top-left/bottom-right). <code>L</code> and <code>R</code> keep it on its diagonal too, and each column next to the front edge has one spot of each diagonal. So the corner you need can always be brought to the left column, and its diagonal decides the case. The model checks the whole recipe, one face at a time, on 300 random mixes.</p>
   <p class="note">Case 2 is the leaflet's step 1 case 2 with one <code>L</code> added in front. That makes it a commutator, [<code>L</code>, <code>MD' ML MD</code>], which moves only three centre corners. Case 1 is the same upside down (<code>MU</code> for <code>MD'</code>). The leaflet's case 1 (<code>R MD MR MD' R MD MR MD'</code>, with the <code>R</code> added) also works, but it moves two corners on the right face.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
@@ -227,58 +227,55 @@
     <li><strong>Doesn't matter:</strong> where the edges are, or which way round (flipped is fine): any edge can be built in any slot, as on a big cube (the 3-layer guide places them); the top and bottom (grey). Leave the middle pieces where they are.</li>
   </ul>
   <figure><img src="img/goal2.svg?v=1219c" alt="The goal of step 2, from the front and turned so the back face shows: each upright edge's three middle pieces match, the side centres are done, top and bottom are grey. Here the blue/red edge is at the front, flipped."><figcaption>The goal: each edge's three pieces match. Here the blue and red edge is at the front, flipped. That is fine for now. Grey: doesn't matter yet.</figcaption></figure>
-  <p class="note"><strong>No set-up: don't place the middle pieces first.</strong> The middle piece at the front decides which edge you build there; where that edge belongs doesn't matter yet. Placing the middles first wouldn't last anyway: pairing uses <code>R</code>, <code>L</code> and <code>B</code>, which swap whole side edges. Once all three are paired, step 5 (<a href="../shengshou-3-layer-pentahedron/#step1">step 1 of the 3-layer guide</a>) puts them in their places with at most two moves. The leaflet works the same way.</p>
-  <p><strong>The names.</strong> Each side edge has an <strong>upper wing</strong>, a <strong>middle piece</strong> and a <strong>lower wing</strong>. The front edge is the one pointing at you. The other two are the <strong>back-right</strong> and <strong>back-left</strong> edges.</p>
-  <p><strong>Moves that keep step 1:</strong> <code>R</code>, <code>L</code> and <code>B</code>. Each turns a whole outer layer half round: it swaps two side edges and turns them over, but keeps each edge's pieces together and each face's centre block one colour. Turning the whole puzzle is fine too.</p>
+  <p class="note"><strong>No set-up: don't place the middle pieces first.</strong> The middle piece at the front decides which edge you build there; where that edge belongs doesn't matter yet. Step 5 (<a href="../shengshou-3-layer-pentahedron/#step1">step 1 of the 3-layer guide</a>) puts the edges in their places with at most two moves.</p>
+  <p><strong>One edge at a time, as in step 1c.</strong> Each side edge has an <strong>upper wing</strong>, a <strong>middle piece</strong> and a <strong>lower wing</strong>.</p>
+  <ul>
+    <li>The <strong>front</strong> edge (pointing at you) is the one you build, one wing at a time.</li>
+    <li>The <strong>back-right</strong> edge (the far end of the right face) is the <strong>store</strong>. Its wings come in, the wrong ones go out to it. What happens to it doesn't matter.</li>
+    <li>The <strong>back-left</strong> edge (the far end of the left face) is kept.</li>
+  </ul>
+  <p><strong>Moves that keep step 1:</strong> <code>R</code>, <code>L</code> and <code>B</code> swap two whole side edges (and turn them over) but keep each edge's pieces together and each face's centre block one colour. Turning the whole puzzle is fine too.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h3 id="step2-wings">Which wing goes where</h3>
-  <p>The front middle piece decides which two wings the front edge needs. They are the two wings with its colours, and they are not the same:</p>
+  <p>You always fill the front edge's <strong>top</strong> wing (a bottom wing is turned to the top first, see the recipe). The front middle piece decides the edge: you need the wing with its two colours. Read it in the store <strong>on the right face</strong>:</p>
   <ul>
-    <li><strong>A wing never flips in its slot.</strong> At any upper slot it shows its colours one way round; at any lower slot, the other way round. (Checked on the model for every move.)</li>
-    <li>So to read a wing, stand in front of the edge it is on. If it shows the colours <strong>the same way round</strong> as the front middle piece (same colour on the left), it belongs at the <strong>same height</strong> on the front edge as it is now. If it shows them <strong>reversed</strong>, it belongs at the <strong>other height</strong>.</li>
+    <li><strong>Case 1:</strong> it shows the <strong>same colour</strong> there as the front middle piece shows on the right face. It is at the store's <strong>bottom</strong>.</li>
+    <li><strong>Case 2:</strong> it shows the <strong>other colour</strong>. It is at the store's <strong>top</strong>.</li>
   </ul>
-  <p>Below, the <strong>top wing</strong> is the one that belongs at the top of the front edge and the <strong>bottom wing</strong> the one that belongs at its bottom. When the bottom wing sits at the top of the front edge, it looks reversed there. That is what point 2 of the recipe below wants.</p>
+  <p>This works because a wing never flips in its slot: at any upper slot it shows its colours one way round, at any lower slot the other way. (Checked on the model.)</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h3 id="step2-recipe">The recipe</h3>
-  <p>Each of these four sequences moves three wings round and nothing else: a <strong>back wing</strong> goes to the <strong>top of the front edge</strong>, the front's top wing goes to its bottom, and the front's bottom wing goes to that back slot. One for each back slot:</p>
-  <p><strong>Back-right, upper</strong> (the leaflet's case 1):</p>
-  <pre>MU R MD' R MD R MU' R MD' R MD R</pre>
-  <figure><img src="img/s2-case1.svg?v=1219c" alt="Case 1, before, with arrows: the back-right edge's upper wing goes to the top of the front edge, the front's upper wing goes to its bottom, and the front's lower wing goes to the back-right upper slot. After: every edge is paired."><figcaption>Case 1: the back-right upper wing comes in.</figcaption></figure>
-  <p><strong>Back-left, upper</strong> (the leaflet's case 2):</p>
-  <pre>MU' R MD' R MD R MU R MD' R MD R</pre>
-  <figure><img src="img/s2-case2.svg?v=1219c" alt="Case 2, before, with arrows: the back-left edge's upper wing goes to the top of the front edge, the front's upper wing goes to its bottom, and the front's lower wing goes to the back-left upper slot. After: every edge is paired."><figcaption>Case 2: the back-left upper wing comes in.</figcaption></figure>
-  <p><strong>Back-right, lower</strong>: <code>B</code> turns that wing up to the back-left, then the back-left sequence, then <code>B</code> back:</p>
-  <pre>B (MU' R MD' R MD R
-   MU R MD' R MD R) B</pre>
-  <figure><img src="img/s2-low-br.svg?v=1219c" alt="B, case 2, B, before, with arrows: the back-right edge's lower wing goes to the top of the front edge, the front's upper wing to its bottom, and the front's lower wing to the back-right lower slot. After: every edge is paired."><figcaption><code>B</code>, case 2, <code>B</code>: the back-right lower wing comes in.</figcaption></figure>
-  <p><strong>Back-left, lower</strong>, the same way:</p>
-  <pre>B (MU R MD' R MD R
-   MU' R MD' R MD R) B</pre>
-  <p>Pair one edge at a time, at the front:</p>
+  <p>Two sequences, both for the front's top wing. Each changes that wing and the store's two wings, nothing else.</p>
+  <p><strong>Case 1</strong>, store bottom → front top:</p>
+  <pre>MU' R MD R MD' R MU R MD R MD' R</pre>
+  <p><strong>Case 2</strong>, store top → front top: case 1 backwards.</p>
+  <pre>R MD R MD' R MU' R MD R MD' R MU</pre>
+  <div class="grid2">
+  <figure><img src="img/s2-top1.svg?v=1220h" alt="Case 1. Before: the front edge's top wing is wrong (crossed); the wing it needs is at the bottom of the back-right edge, outlined, showing blue on the red face like the front middle. Orange arrow: it comes to the front's top; dotted arrows: the wrong wing goes to the store. After: the front edge has a good top wing."><figcaption><strong>Case 1:</strong> the wing at the store's bottom.</figcaption></figure>
+  <figure><img src="img/s2-top2.svg?v=1220h" alt="Case 2. Before: the front edge's top wing is wrong (crossed); the wing it needs is at the top of the back-right edge, outlined, showing green on the red face. Orange arrow: it comes to the front's top; dotted arrows: the wrong wing goes to the store. After case 1 backwards: the front edge has a good top wing."><figcaption><strong>Case 2:</strong> the wing at the store's top (case 1 backwards).</figcaption></figure>
+  </div>
+  <p><strong>Target at the bottom:</strong> turn the puzzle over, the front edge staying toward you: the bottom wing is now on top. <code>B</code>, case 1 or 2 as you now see it, <code>B</code>, turn it back. Turning over puts the store at the back left; the first <code>B</code> brings it back to the right, the second puts the back-left edge back. (Checked on the model.)</p>
+  <p>The recipe:</p>
   <ol>
-    <li>Turn the puzzle (or do <code>R</code> or <code>L</code>) so an unpaired edge is at the front. Find its top wing and bottom wing (above).</li>
-    <li><strong>Bottom wing to the top of the front edge</strong> (it looks reversed there). Where is it now?
+    <li><strong>First edge.</strong> Turn the puzzle so an unpaired edge is at the front.</li>
+    <li><strong>Top wing in.</strong> Where is it?
       <ul>
-        <li>back-right, upper: <code>MU R MD' R MD R MU' R MD' R MD R</code></li>
-        <li>back-left, upper: <code>MU' R MD' R MD R MU R MD' R MD R</code></li>
-        <li>back-right, lower: <code>B (MU' R MD' R MD R MU R MD' R MD R) B</code></li>
-        <li>back-left, lower: <code>B (MU R MD' R MD R MU' R MD' R MD R) B</code></li>
-      </ul>
-      At the bottom of the front edge: do one of the four twice, one whose back slot doesn't hold the top wing.</li>
-    <li><strong>Top wing in.</strong> Where is it now?
+        <li><strong>Store, bottom (case 1):</strong> <code>MU' R MD R MD' R MU R MD R MD' R</code></li>
+        <li><strong>Store, top (case 2):</strong> <code>R MD R MD' R MU' R MD R MD' R MU</code></li>
+        <li><strong>Back-left edge</strong> (first edge only): <code>B</code> puts it in the store; read it again.</li>
+        <li><strong>Front, bottom</strong> (the two front wings swapped): turn the puzzle over, <code>B</code>, <code>MU' R MD R MD' R MU R MD R MD' R</code>, <code>B</code>, turn it back. That sends it to the store; read it again.</li>
+      </ul></li>
+    <li><strong>Bottom wing in.</strong> Where is it?
       <ul>
-        <li>back-right, upper: <code>MU R MD' R MD R MU' R MD' R MD R</code></li>
-        <li>back-left, upper: <code>MU' R MD' R MD R MU R MD' R MD R</code></li>
-        <li>back-right, lower: <code>B (MU' R MD' R MD R MU R MD' R MD R) B</code></li>
-        <li>back-left, lower: <code>B (MU R MD' R MD R MU' R MD' R MD R) B</code></li>
-      </ul>
-      That pairs the front edge. If the top wing is at the bottom of the front edge instead (the two front wings swapped), do any one of the four once and go back to 2.</li>
-    <li>Bring the next unpaired edge to the front and repeat. One back edge is now paired: use only the two sequences of the <strong>other</strong> back edge.</li>
+        <li><strong>Store:</strong> turn the puzzle over, <code>B</code>, then case 1 (<code>MU' R MD R MD' R MU R MD R MD' R</code>) or case 2 (<code>R MD R MD' R MU' R MD R MD' R MU</code>) as you now see it, <code>B</code>, turn it back.</li>
+        <li><strong>Back-left edge</strong> (first edge only): <code>B</code> puts it in the store; read it again.</li>
+      </ul></li>
+    <li><strong>Second edge:</strong> <code>L</code>. The paired edge goes to the back left, an unpaired one comes to the front. Do 2 and 3 again; its wings are all in the store now.</li>
     <li>When two edges are paired, <strong>the third is paired too</strong> (see <a href="#parity">parity</a>).</li>
   </ol>
-  <p>Checked on the model, 150 random mixes. The leaflet gives the two upper cases (its <code>TU</code>, <code>TD</code> are <code>MU</code>, <code>MD</code> here); the lower ones and the recipe are ours.</p>
+  <p>Checked on the model, 300 random mixes. Case 1 is ours, found by a computer search; it has the same shape as the leaflet's step 2 cases (the leaflet's change two front wings at a time). The leaflet's <code>TU</code> and <code>TD</code> are <code>MU</code> and <code>MD</code> here. Turning the puzzle over for the bottom wing is Boaz's idea.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h2 id="step3">Step 3: the top and bottom centres</h2>
@@ -288,8 +285,8 @@
     <li><strong>Doesn't matter:</strong> the top and bottom edges and the corners.</li>
   </ul>
   <p class="note"><strong>Which is yellow and which is white?</strong> The top and bottom have no fixed middle piece, so you can't read their colour from the face itself. Read it from the side faces you built in step 1: hold the puzzle with <strong>green on the left, red on the right and blue at the back</strong>. Then the face on top is yellow and the one at the bottom is white. (Looking down from above, green, blue, red go round clockwise.) If you turn the puzzle upside down, green comes to the right, so this way of holding it fixes which face is which. The leaflet says the same: up yellow, down white, left green, right red, back blue.</p>
-  <figure><img src="img/goal3.svg?v=1219c" alt="The goal of step 3, looking down on the top: as you hold it, the six centre pieces on top are yellow; turned over, the six on the bottom are white. Strips round each picture show the side colours: green left and red right, swapped when turned over. Everything else is grey."><figcaption>The goal, looking down on the top. Left as you hold it, right turned over to see the bottom. The strips show the side colours. Grey: doesn't matter yet.</figcaption></figure>
-  <p>To see the bottom, turn the puzzle over like a steering wheel and look down; turn it back to do the moves. Places are named by the side colours, so they are the same either way.</p>
+  <figure><img src="img/goal3.svg?v=1219s3" alt="The goal of step 3. Left, the top seen from above: its six centre pieces are yellow. Right, the bottom as you see it with the top tipped away from you: front corner up, blue side nearest you, green still on the left; its six centre pieces are white. Strips round each picture show the side colours. Everything else is grey."><figcaption>The goal. Left the top, right the bottom (top tipped away from you). The strips show the side colours. Grey: doesn't matter yet.</figcaption></figure>
+  <p><strong>To see the bottom, tip the top away from you</strong> until the bottom faces you. Its front corner now points up, the blue side is nearest you, and green is still on the left. The pictures draw the bottom this way. Tip it back to do the moves.</p>
   <p><strong>Two kinds of piece.</strong> Three of the six centre pieces <strong>point at a corner</strong>; the other three sit <strong>by a side face</strong>. The two kinds never mix, so each kind is done on its own. <code>U</code> and <code>D</code> line them up and keep steps 1 and 2.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
@@ -300,10 +297,10 @@
     <li><code>TR U TR U' TR U' TR U TR U' TR</code>. Repeat until no white corner piece is on top.</li>
   </ol>
   <pre>TR U TR U' TR U' TR U TR U' TR</pre>
-  <figure><img src="img/s3-case1.svg?v=1219c" alt="Case 1, looking down on the top. As you hold it: a white corner piece points at the red/blue corner. Turned over: a yellow corner piece points at the front edge. An orange double arrow joins them. After: top all yellow, bottom all white."><figcaption>TR U TR U' TR U' TR U TR U' TR: the white corner piece goes down, a yellow one comes up (orange arrow).</figcaption></figure>
+  <figure><img src="img/s3-case1.svg?v=1219s3" alt="Case 1. The top from above: a white corner piece points at the red/blue corner. The bottom, top tipped away: a yellow corner piece points at the front edge (up in the picture). An orange double arrow joins them. After: top all yellow, bottom all white."><figcaption>TR U TR U' TR U' TR U TR U' TR: the white corner piece goes down, a yellow one comes up (orange arrow).</figcaption></figure>
   <p>Shortcut: white corner pieces on top pointing at the <strong>front edge</strong> and the <strong>blue/green corner</strong>, and yellow ones at the bottom pointing at the same two: <code>ML MR ML MR</code> swaps both pairs.</p>
   <pre>ML MR ML MR</pre>
-  <figure><img src="img/s3-case3.svg?v=1219c" alt="Case 3, looking down on the top. As you hold it: white corner pieces point at the front edge and the blue/green corner. Turned over: yellow ones point at the same two. Orange double arrows join each pair. After: top all yellow, bottom all white."><figcaption>ML MR ML MR: two pairs swap (orange arrows).</figcaption></figure>
+  <figure><img src="img/s3-case3.svg?v=1219s3" alt="Case 3. The top from above: white corner pieces point at the front edge and the blue/green corner. The bottom, top tipped away: yellow ones point at the same two. Orange double arrows join each pair. After: top all yellow, bottom all white."><figcaption>ML MR ML MR: two pairs swap (orange arrows).</figcaption></figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h3 id="step3-side-pieces">Side pieces</h3>
@@ -313,7 +310,7 @@
     <li><code>MR L MR TL MR ML</code>. Repeat until no white side piece is on top.</li>
   </ol>
   <pre>MR L MR TL MR ML</pre>
-  <figure><img src="img/s3-case2.svg?v=1219c" alt="Case 2, looking down on the top. As you hold it: a white side piece by the red face. Turned over: a yellow side piece by the red face (now on the left). An orange double arrow joins them. After: top all yellow, bottom all white."><figcaption>MR L MR TL MR ML: the white side piece goes down, a yellow one comes up (orange arrow).</figcaption></figure>
+  <figure><img src="img/s3-case2.svg?v=1219s3" alt="Case 2. The top from above: a white side piece by the red face. The bottom, top tipped away: a yellow side piece by the red face (on the right). An orange double arrow joins them. After: top all yellow, bottom all white."><figcaption>MR L MR TL MR ML: the white side piece goes down, a yellow one comes up (orange arrow).</figcaption></figure>
   <p>These are the leaflet's three step 3 cases. Checked on the model, 150 random mixes.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
@@ -325,6 +322,7 @@
   </ul>
   <figure><img src="img/goal4.svg?v=1219c" alt="The goal of step 4, from the front: left as you hold it with yellow on top, right turned over with white on top. Every top and bottom edge has three matching pieces; one white/red edge is on top. Everything else is grey."><figcaption>The goal: left as you hold it, right turned over (white on top). Grey: doesn't matter yet.</figcaption></figure>
   <p>First the top edges (4a). Then turn the puzzle over and do the other three the same way up (4b).</p>
+  <p class="note"><strong>Fuller end on top.</strong> Before 4a, count the end pieces that already match their middle piece, on top and on the bottom. If the bottom has more, turn the puzzle over first (like a steering wheel): 4a then works on the fuller end, and 4b, which fixes three pieces at a time, gets the emptier one. On the model this saves about one sequence in seven (300 random mixes). The pictures show yellow on top; with white on top the sequences are the same.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h3 id="step4a">4a: the top edges</h3>
@@ -336,10 +334,10 @@
   <figure><img src="img/goal4a.svg?v=1219c" alt="The goal of 4a, from the front and turned so the back face shows: each top edge has three matching pieces. The top-right edge is white/red. Everything else is grey."><figcaption>The goal of 4a. The top-right edge is white/red, and that's fine. Grey: doesn't matter yet.</figcaption></figure>
   <p><strong>Right sequence:</strong> the piece at the front end of the bottom-left edge goes up to the front end of the top-right edge. Nothing else on top changes.</p>
   <pre>D' (TR U R U' TR) D (TR U R U' TR)</pre>
-  <figure><img src="img/s4-right.svg?v=1219c" alt="From the front. Before: the front end of the top-right edge is grey (empty); the yellow/red piece waits at the front end of the bottom-left edge, red showing on the green face's bottom row. An orange arrow takes it up. After: the top-right edge is complete."><figcaption>Right sequence: the piece at the bottom-left front goes up to the top-right front end. Only the top edges and that piece are in colour; the rest doesn't matter here.</figcaption></figure>
+  <figure><img src="img/s4-right.svg?v=1220g" alt="From the front. Before: the front end of the top-right edge is grey (empty); the yellow/red piece waits at the front end of the bottom-left edge, red showing on the green face's bottom row. An orange arrow takes it up. After: the top-right edge is complete."><figcaption>Right sequence: the piece at the bottom-left front goes up to the top-right front end. Only the top edges and that piece are in colour; the rest doesn't matter here.</figcaption></figure>
   <p><strong>Left sequence</strong>, the mirror: the piece at the front end of the bottom-right edge goes up to the front end of the top-left edge.</p>
   <pre>D (TL U' L U TL) D' (TL U' L U TL)</pre>
-  <figure><img src="img/s4-left.svg?v=1219c" alt="From the front. Before: the front end of the top-left edge is grey (empty); its piece waits at the front end of the bottom-right edge. An orange arrow takes it up. After: the top-left edge is complete."><figcaption>Left sequence: the piece at the bottom-right front goes up to the top-left front end.</figcaption></figure>
+  <figure><img src="img/s4-left.svg?v=1220g" alt="From the front. Before: the front end of the top-left edge is grey (empty); its piece waits at the front end of the bottom-right edge. An orange arrow takes it up. After: the top-left edge is complete."><figcaption>Left sequence: the piece at the bottom-right front goes up to the top-left front end.</figcaption></figure>
   <p>For each wrong end of a top edge:</p>
   <ol>
     <li><code>U</code> until that end is at the front corner.</li>
@@ -367,40 +365,48 @@
     <li><strong>Matters:</strong> the three pieces of each of these edges match.</li>
     <li><strong>Doesn't matter:</strong> where the edges are. The edges from 4a stay as they are.</li>
   </ul>
-  <p><strong>First turn the puzzle over</strong>, like a steering wheel: the front edge still points at you, white is now on top, red on the left and green on the right. Do all of 4b held this way. The sequences below are written for it.</p>
+  <p><strong>First turn the puzzle over</strong>, like a steering wheel: the front edge still points at you, the other end is now on top (white, if you started with yellow on top), and the left and right faces swap. Do all of 4b held this way. The sequences below are written for it.</p>
   <figure><img src="img/goal4b.svg?v=1219c" alt="The goal of 4b, with the puzzle turned over (white on top, red left, green right), from the front and turned so the back shows: the three edges on top each have three matching pieces. Everything else is grey."><figcaption>The goal of 4b, puzzle turned over. Grey: doesn't matter (the 4a edges are now at the bottom and stay done).</figcaption></figure>
   <p><strong>Sequence A</strong> moves three end pieces round: the back end of the left edge, the front end of the right edge and the right end of the back edge.</p>
-  <pre>L (TL D L D' TL)
-U (TL D L D' TL) U' L</pre>
-  <figure><img src="img/s4-bot-a.svg?v=1219c" alt="Puzzle turned over, from the front. Before: three end pieces on top are wrong. Orange arrows: left edge's back end to the right edge's front end, that one to the back edge's right end, that one back to the left edge. After: all three top edges match."><figcaption>Sequence A: left edge (back end) → right edge (front end) → back edge (right end) → left edge.</figcaption></figure>
+  <pre>L
+(TL D L D' TL) U
+(TL D L D' TL) U'
+L</pre>
+  <figure><img src="img/s4-bot-a.svg?v=1220i" alt="Puzzle turned over, from the front. Before: three end pieces on top are wrong. Orange arrows: left edge's back end to the right edge's front end, that one to the back edge's right end, that one back to the left edge. After: all three top edges match."><figcaption>Sequence A: left edge (back end) → right edge (front end) → back edge (right end) → left edge.</figcaption></figure>
   <p><strong>A backwards</strong> (shortcut): the same three pieces go round the other way. It is exactly A done twice, in one sequence.</p>
-  <pre>L U (TL D L D' TL)
-U' (TL D L D' TL) L</pre>
-  <figure><img src="img/s4-bot-a-rev.svg?v=1219c" alt="Puzzle turned over, from the front. Before: A's three end pieces are wrong the other way round. Orange arrows: left edge's back end to the back edge's right end, that one to the right edge's front end, that one back to the left edge. After: all match."><figcaption>A backwards: left edge (back end) → back edge (right end) → right edge (front end) → left edge.</figcaption></figure>
+  <pre>L U
+(TL D L D' TL) U'
+(TL D L D' TL)
+L</pre>
+  <figure><img src="img/s4-bot-a-rev.svg?v=1220i" alt="Puzzle turned over, from the front. Before: A's three end pieces are wrong the other way round. Orange arrows: left edge's back end to the back edge's right end, that one to the right edge's front end, that one back to the left edge. After: all match."><figcaption>A backwards: left edge (back end) → back edge (right end) → right edge (front end) → left edge.</figcaption></figure>
   <p><strong>Sequence B</strong> moves the other three: the front end of the left edge, the left end of the back edge and the back end of the right edge.</p>
-  <pre>R (TR D' R D TR)
-U' (TR D' R D TR) U R</pre>
-  <figure><img src="img/s4-bot-b.svg?v=1219c" alt="Puzzle turned over, from the front. Before: three other end pieces are wrong. Orange arrows: left edge's front end to the back edge's left end, that one to the right edge's back end, that one back to the left edge. After: all match."><figcaption>Sequence B: left edge (front end) → back edge (left end) → right edge (back end) → left edge.</figcaption></figure>
+  <pre>R
+(TR D' R D TR) U'
+(TR D' R D TR) U
+R</pre>
+  <figure><img src="img/s4-bot-b.svg?v=1220i" alt="Puzzle turned over, from the front. Before: three other end pieces are wrong. Orange arrows: left edge's front end to the back edge's left end, that one to the right edge's back end, that one back to the left edge. After: all match."><figcaption>Sequence B: left edge (front end) → back edge (left end) → right edge (back end) → left edge.</figcaption></figure>
   <p><strong>B backwards</strong> (shortcut): exactly B done twice, in one sequence.</p>
-  <pre>R U' (TR D' R D TR)
-U (TR D' R D TR) R</pre>
-  <figure><img src="img/s4-bot-b-rev.svg?v=1219c" alt="Puzzle turned over, from the front. Before: B's three end pieces are wrong the other way round. Orange arrows show them going round the other way. After: all match."><figcaption>B backwards: left edge (front end) → right edge (back end) → back edge (left end) → left edge.</figcaption></figure>
+  <pre>R U'
+(TR D' R D TR) U
+(TR D' R D TR)
+R</pre>
+  <figure><img src="img/s4-bot-b-rev.svg?v=1220i" alt="Puzzle turned over, from the front. Before: B's three end pieces are wrong the other way round. Orange arrows show them going round the other way. After: all match."><figcaption>B backwards: left edge (front end) → right edge (back end) → back edge (left end) → left edge.</figcaption></figure>
   <p id="step4-parity"><strong>Parity sequence:</strong> the left and back edges swap their end pieces. Nothing else changes.</p>
   <pre>(ML B ML TB ML MB) U
 (ML B ML TB ML MB) U'
 (ML B ML TB ML MB)</pre>
-  <figure><img src="img/s4-parity.svg?v=1219c" alt="Puzzle turned over, from the front. Before: the left and back edges on top each hold the other's end pieces. Orange arrows show the swaps. After: both match."><figcaption>The parity sequence: the left and back edges swap their end pieces.</figcaption></figure>
+  <figure><img src="img/s4-parity.svg?v=1220j" alt="Puzzle turned over, from the front. Before: the left and back edges on top each hold the other's end pieces. Orange arrows show the swaps. After: both match."><figcaption>The parity sequence: the left and back edges swap their end pieces.</figcaption></figure>
   <ol>
     <li>Look at A's three places (left edge back end, right edge front end, back edge right end). If exactly two are wrong, they need to swap: first <code>(ML B ML TB ML MB) U (ML B ML TB ML MB) U' (ML B ML TB ML MB)</code>.</li>
     <li>If A's places are wrong: <code>L (TL D L D' TL) U (TL D L D' TL) U' L</code>. Still wrong: once more. Shortcut: if the piece at the back end of the left edge belongs at the right end of the back edge, do A backwards instead, once: <code>L U (TL D L D' TL) U' (TL D L D' TL) L</code>.</li>
     <li>If B's places (left edge front end, back edge left end, right edge back end) are wrong: <code>R (TR D' R D TR) U' (TR D' R D TR) U R</code>. Still wrong: once more. Shortcut: if the piece at the front end of the left edge belongs at the back end of the right edge, do B backwards instead, once: <code>R U' (TR D' R D TR) U (TR D' R D TR) R</code>.</li>
   </ol>
-  <p>The model checks each sequence held this way: turning the puzzle over and doing it is the same as the upright version, which pairs the bottom on 200 random mixes. The parity sequence is the leaflet's last step 4 sequence, moved to these edges. Afterwards keep holding it this way, white on top, red left, green right: the 3-layer guide starts held like this.</p>
-  <p><strong>Step 4 done?</strong> Still white on top, go on to the <a href="../shengshou-3-layer-pentahedron/">ShengShou Five Axis 3x3 guide</a>, step 1.</p>
+  <p>The model checks each sequence held this way: turning the puzzle over and doing it is the same as the upright version, which pairs the bottom on 200 random mixes. The parity sequence is the leaflet's last step 4 sequence, moved to these edges.</p>
+  <p><strong>Step 4 done?</strong> Go on to the <a href="../shengshou-3-layer-pentahedron/">ShengShou Five Axis 3x3 guide</a>, step 1.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h2 id="part2">Next: steps 5 to 8, the 3-layer guide</h2>
-  <p>After step 4 the puzzle works like a 3-layer prism. Steps 5 to 8 solve it that way, using only <code>U</code>, <code>D</code>, <code>R</code>, <code>L</code>, <code>B</code>. They are the <a href="../shengshou-3-layer-pentahedron/"><strong>ShengShou Five Axis 3x3 guide</strong></a>, steps 1 to 3: the puzzle now works exactly like that one. Keep it as 4b leaves it, white on top: that guide builds the white layer on top first, then turns the puzzle over for the yellow layer.</p>
+  <p>After step 4 the puzzle works like a 3-layer prism. Steps 5 to 8 solve it that way, using only <code>U</code>, <code>D</code>, <code>R</code>, <code>L</code>, <code>B</code>. They are the <a href="../shengshou-3-layer-pentahedron/"><strong>ShengShou Five Axis 3x3 guide</strong></a>, steps 1 to 3: the puzzle now works exactly like that one. Start it as that guide says.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h2 id="sources">Sources and assumptions</h2>
@@ -411,6 +417,7 @@ U (TR D' R D TR) R</pre>
     <li><strong>The cuts:</strong> on Boaz's puzzle the pieces on top meet at a point in the middle, so each side face's inner cut runs through the centre of the triangle. The model is built that way. The second layer from the top turns on its own (120°), and so does a side face's middle layer (180°). How wide each column is drawn is a guess; it doesn't change which piece goes where.</li>
   </ul>
   <p class="back"><a href="#contents">↑ Contents</a></p>
+  <footer class="contact">Questions or corrections: <a href="mailto:boaznahum2@gmail.com">boaznahum2@gmail.com</a></footer>
 </main>
 <script src="../assets/zoom.js" defer></script>
 </body>

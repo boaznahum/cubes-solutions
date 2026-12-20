@@ -12,6 +12,10 @@ A 3-layer triangular prism. Top and bottom turn 120°, the three side faces turn
 - Side edges must come first: R, L, B swap a face's top and bottom rows, so they would break a finished layer.
 - The 5x5 page calls a wrong-way side edge "upside down"; here it is "flipped" (its two colours swapped).
 - Boaz said not to stop on questions (2026-12-18): guesses are listed below for him to confirm.
+- **Arrows (Boaz, 2026-12-19):** in black and white he couldn't follow the moves in 2a, 2b and step 3. The guide's pictures now have arrows from each piece to where it goes (2a, 2b on the 3D view; step 3 as the top seen from above with the side faces' top row folded out, before → after). The cheat sheets use one picture with the arrows and the moves instead of before → after (`*-flow.svg`, drawn by `flow()` and `top_flow()` in `figures.py`).
+- **Cheat sheets on two pages (Boaz, 2026-12-20):** two columns in print, bigger pictures; 1a is one picture with a two-headed arrow (the swap `R` makes), 1b one picture with the two flipped edges outlined (`s1-r-flow.svg`, `s1-flip-flow.svg`); step 3 spans both columns, its two cases side by side.
+- **Move blocks (2026-12-20):** 2b and step 3 are each X, one turn, X (2b: `R D' R D R` `D` `R D' R D R`; case 1: `R U R U R U R` `U'` `R U R U R U R`), so the pictures write them as three lines, as the 5x5's parity (`move_lines` in `figures.py`).
+- **2a lift (Boaz, 2026-12-19):** `R D R (D')`, one picture with an arrow straight down. The extra `D'` brings the dropped edge to the bottom of the same face, where you can see it (plain `R D R` drops it to the back, out of sight); the page says it can be left out once understood. Model: `LIFT_EDGE`.
 
 ## Guesses to confirm with Boaz
 
@@ -27,4 +31,4 @@ A 3-layer triangular prism. Top and bottom turn 120°, the three side faces turn
 
 ## Black-and-white cheat sheet (Boaz, 2026-12-19)
 
-`cheat-sheet-bw.html` is the colour sheet for a black-and-white printer: every piece that matters carries its colour's letter (Y W G R B), pieces that don't matter are blank white (not grey: grey prints like yellow), and the orange outline is dashed black. Thin slivers at a face's edge get no letter (it would crowd its neighbours) unless they are white, so a white piece never looks blank. Its pictures are in `img/bw/`, drawn by `figures.py` (the `BW` pass, only the pictures in `BW_PICS`). The page is made from the colour sheet by `python3 bw_sheet.py`: after changing `cheat-sheet.html`, run `figures.py` then `bw_sheet.py`. Both sheets link to each other and must pass `tools/cheat-sheet-fit.js`.
+`cheat-sheet-bw.html` is the colour sheet for a black-and-white printer: every piece that matters carries its colour's letter (Y W G R B), no colour at all: a piece that matters is white with its letter, one that doesn't matter is light grey with no letter (as on the 5x5, 2026-12-20; with no colour fills, grey can't be mistaken for yellow), and the orange outline is dashed black. Letters are sized to fit inside their piece. Its pictures are in `img/bw/`, drawn by `figures.py` (the `BW` pass, only the pictures in `BW_PICS`). The page is made from the colour sheet by `python3 bw_sheet.py`: after changing `cheat-sheet.html`, run `figures.py` then `bw_sheet.py`. Both sheets link to each other and must pass `tools/cheat-sheet-fit.js`.

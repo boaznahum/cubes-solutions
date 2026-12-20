@@ -257,7 +257,11 @@ def turn_over(st):
 
 # ---- the sequences on the page (named for the hold they are done in) ------------------------
 FLIP_SIDE = "R L R L B L B L"                     # step 1b: flips the back-right and back-left side edges
-FIRST_EDGE = "R D R"                              # step 2a: bottom edge under the left face -> top of the right face
+FIRST_EDGE = "R D R"
+LIFT_CORNER = "R D' R D R D R D' R D R D"         # 2b lift: top front corner -> bottom front corner, straight
+                                                   # down; the last D only brings it into view
+LIFT_EDGE = "R D R D'"                             # 2a lift (Boaz, 2026-12-19): top of the right face -> bottom of
+                                                   # the same face; the D' only brings it back into view                              # step 2a: bottom edge under the left face -> top of the right face
 FIRST_CORNER = "R D' R D R D R D' R D R"          # step 2b: bottom corner at the back right -> top front corner
 LAST_CW = "R U R U R U R U' R U R U R U R"        # step 3: top corners one place clockwise (from above)
 LAST_ACW = "R U' R U' R U' R U R U' R U' R U' R"  # step 3: anticlockwise
@@ -512,6 +516,26 @@ def _():
         used, st = solve(st)
         assert solved(st), used
     assert flips > 50
+
+
+@check("2a lift: R D R D' takes the top edge of the right face to the bottom of the same face; side edges and "
+       "the other top edges stay")
+def _():
+    st = apply(IDENT, LIFT_EDGE)
+    where = {cell(h): cell(p) for p, h in st.items()}
+    assert where[PIECE["U-R"]] == PIECE["D-R"], where[PIECE["U-R"]]
+    for nm in ("U-L", "U-B", "R-L", "R-B", "L-B"):
+        assert all(st[p] == p for p in PLACES if cell(p) == PIECE[nm]), nm
+
+
+@check("2b lift: R D' R D R D R D' R D R D takes the top front corner straight down to the bottom front "
+       "corner; the side edges and the top edges stay")
+def _():
+    st = apply(IDENT, LIFT_CORNER)
+    where = {cell(h): cell(p) for p, h in st.items()}
+    assert where[PIECE["U-R-L"]] == PIECE["D-R-L"], where[PIECE["U-R-L"]]
+    for nm in ("U-R", "U-L", "U-B", "R-L", "R-B", "L-B"):
+        assert all(st[p] == p for p in PLACES if cell(p) == PIECE[nm]), nm
 
 
 if __name__ == "__main__":

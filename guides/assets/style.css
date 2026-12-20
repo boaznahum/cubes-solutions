@@ -114,7 +114,8 @@ a.print-btn { text-decoration: none; }
   .cheat-card pre { font-size: 9pt; }
   .cheat-card img { max-width: 205px; }
 }
-figure img { cursor: zoom-in; }
+main img { cursor: zoom-in; }
+main a img { cursor: pointer; }
 .zoom-box { position: fixed; inset: 0; z-index: 100; background: var(--bg); overflow: auto;
             display: flex; align-items: center; justify-content: center; padding: 44px 8px 8px; }
 .zoom-box img { width: 100%; max-width: 1600px; max-height: calc(100vh - 56px); object-fit: contain; cursor: zoom-in; }
@@ -129,3 +130,6 @@ figure img { cursor: zoom-in; }
 .pair img { width: 100%; height: auto; display: block; }
 @media (max-width: 560px) { .pair { grid-template-columns: 1fr; } }
 @media print { .pair img { max-height: 6cm; } }
+
+/* Contact line at the end of every guide page */
+.contact { margin: 2rem 0 1rem; padding-top: .6rem; border-top: 1px solid var(--line); font-size: .9rem; color: var(--muted); }
