@@ -33,7 +33,7 @@ BW_GREY = "#dcdcdc"                               # black and white: a piece tha
 BW = False
 LET = {"U": "Y", "D": "W", "L": "G", "R": "R", "B": "B"}
 BW_PICS = {"s1-row.svg", "s1-col.svg", "s1-case1.svg", "s1-case2.svg", "s2-top1.svg", "s2-top2.svg",
-           "s2-bot1.svg", "s2-bot2.svg", "s3-case1.svg", "s3-case2.svg", "s3-case3.svg", "s4-right.svg", "s4-left.svg",
+           "s3-case1.svg", "s3-case2.svg", "s3-case3.svg", "s4-right.svg", "s4-left.svg",
            "s4-bot-a.svg", "s4-bot-a-rev.svg", "s4-bot-b.svg", "s4-bot-b-rev.svg", "s4-parity.svg"}
 BODY = "#26262a"
 ELEV = math.radians(36)
@@ -465,6 +465,19 @@ def _path_arrow(f, pts, dotted=False):
         c1 = (p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6)
         c2 = (p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6)
         d += f" C{c1[0]:.1f},{c1[1]:.1f} {c2[0]:.1f},{c2[1]:.1f} {p2[0]:.1f},{p2[1]:.1f}"
+    if not BW and not dotted:                     # colour: the piece you want, orange on a dark halo
+        f.p.append(f'<path d="{d}" fill="none" stroke="{BODY}" stroke-width="7.5" stroke-linecap="round"/>')
+        f.p.append(f'<path d="{d}" fill="none" stroke="#f08a24" stroke-width="4.5" stroke-linecap="round" '
+                   f'marker-end="url(#ah)"/>')
+        return
+    if not BW:                                    # colour: store pieces, dark dotted on a white halo
+        if not any('id="ao"' in q for q in f.p):
+            f.p.append('<defs><marker id="ao" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" '
+                       'markerHeight="4" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#222"/></marker></defs>')
+        f.p.append(f'<path d="{d}" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/>')
+        f.p.append(f'<path d="{d}" fill="none" stroke="#222" stroke-width="4" stroke-dasharray="0.1 7" '
+                   f'stroke-linecap="round" marker-end="url(#ao)"/>')
+        return
     dash = 'stroke-dasharray="0.1 7" stroke-linecap="round"' if dotted else 'stroke-dasharray="10 6"'
     f.p.append(f'<path d="{d}" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/>')
     f.p.append(f'<path d="{d}" fill="none" stroke="#000" stroke-width="{4 if dotted else 4.5}" {dash} '
@@ -652,44 +665,47 @@ def _move_lines(moves, width):
     return [" ".join(toks[i:i + per]) for i in range(0, len(toks), per)]
 
 
+def _single(name, label, before, after, grey, show, moves, cycle, full, box, times, out, more, head, mark):
+    """One big before picture (Boaz, 2026-12-19): the moves above it, the arrows on it, no after picture.
+    The black-and-white sheet and (as one-*.svg) the colour cheat sheet use it."""
+    f = Fig(420, 470, label)                  # the moves above it, arrows on it; no after picture
+    edges = (lambda c: m.is_side_centre(c) or m.is_side_edge(c)) if full else None
+    lines = head or (_move_lines(moves, 18) + (["twice"] if times == 2 else []))   # head: own words
+    for i, ln in enumerate(lines):
+        f.p.append(f'<text x="210" y="{34 + 30 * i}" font-size="27" font-weight="700" class="ink" '
+                   f'text-anchor="middle" xml:space="preserve" '
+                   f'font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">{ln}</text>')
+    top = 34 + 30 * (len(lines) - 1) + 40
+    size = min(340, 440 - top)
+    hl = {m.cell(p) for p, h in before.items() if m.cell(h) in mark}   # mark: the source, outlined bold
+    t = closeup(f, before, 210, top + size / 2, size, name.split(".")[0] + "b", box=box or edges, grey=grey,
+                track=hl)
+    f.ring, f.shown = True, show
+    cycle_arrows(f, before, after, t, set(cycle), set(out), set(more))
+    f.save(name)
+
+
 def pair(name, label, before, after, show, moves="", cycle=(), full=False, box=None, times=1, out=(), more=(),
          head=None, mark=()):
     """Before -> after as the tutorial leaflet draws it: two close-ups of the side centres side by
     side, the moves over the arrow, and only the pieces that matter in colour.
     show(home place) -> True draws that piece in its colour; every other piece is grey."""
     grey = lambda h: not show(h)
-    if BW and cycle:                              # black and white (Boaz, 2026-12-19): one big before picture,
-        f = Fig(420, 470, label)                  # the moves above it, arrows on it; no after picture
-        edges = (lambda c: m.is_side_centre(c) or m.is_side_edge(c)) if full else None
-        lines = head or (_move_lines(moves, 18) + (["twice"] if times == 2 else []))   # head: own words
-        for i, ln in enumerate(lines):
-            f.p.append(f'<text x="210" y="{34 + 30 * i}" font-size="27" font-weight="700" class="ink" '
-                       f'text-anchor="middle" xml:space="preserve" '
-                       f'font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">{ln}</text>')
-        top = 34 + 30 * (len(lines) - 1) + 40
-        size = min(340, 440 - top)
-        hl = {m.cell(p) for p, h in before.items() if m.cell(h) in mark}   # mark: the source, outlined bold
-        t = closeup(f, before, 210, top + size / 2, size, name.split(".")[0] + "b", box=box or edges, grey=grey,
-                    track=hl)
-        f.ring, f.shown = True, show
-        cycle_arrows(f, before, after, t, set(cycle), set(out), set(more))
-        f.save(name)
-        return
-    f = Fig(720, 320, label)
-    if box:                                       # the cells passing box, e.g. the whole puzzle
-        t = closeup(f, before, 135, 150, 255, name.split(".")[0] + "b", box=box, grey=grey)
-        closeup(f, after, 585, 150, 255, name.split(".")[0] + "a", box=box, grey=grey)
-    elif full:                                    # the side faces with their edges, e.g. for step 2
-        edges = lambda c: m.is_side_centre(c) or m.is_side_edge(c)
-        tb = {m.cell(p) for p, h in before.items() if out and m.cell(h) in cycle}   # step 2: the incoming wing
-        ta = {m.cell(p) for p, h in after.items() if out and m.cell(h) in cycle}    # outlined orange in both
-        t = closeup(f, before, 135, 150, 255, name.split(".")[0] + "b", box=edges, grey=grey, track=tb)
-        closeup(f, after, 585, 150, 255, name.split(".")[0] + "a", box=edges, grey=grey, track=ta)
-    else:
-        t = closeup(f, before, 135, 150, 250, name.split(".")[0] + "b", grey=grey)
-        closeup(f, after, 585, 150, 250, name.split(".")[0] + "a", grey=grey)
+    if cycle:                                     # one big before picture for the cheat sheets
+        _single(name if BW else "one-" + name, label, before, after, grey, show, moves, cycle, full, box, times,
+                out, more, head, mark)
+        if BW:
+            return
+    f = Fig(720, 330, label)                      # the guide: before -> after, arrows on the before picture
+    edges = (lambda c: m.is_side_centre(c) or m.is_side_edge(c)) if full else None
+    tb = {m.cell(p) for p, h in before.items() if m.cell(h) in mark}   # the piece you want: outlined,
+    ta = {m.cell(p) for p, h in after.items() if m.cell(h) in mark}    # before and after
+    t = closeup(f, before, 140, 150, 228, name.split(".")[0] + "b", box=box or edges, grey=grey, track=tb)
+    fb = f.frame
+    closeup(f, after, 580, 150, 228, name.split(".")[0] + "a", box=box or edges, grey=grey, track=ta)
     if cycle:                                     # arrows on the before picture: where these pieces go
-        cycle_arrows(f, before, after, t, set(cycle), set(out))
+        f.frame, f.ring, f.shown = fb, True, show
+        cycle_arrows(f, before, after, t, set(cycle), set(out), set(more))
     toks = moves.split()
     n = -(-len(moves) // 12)                      # lines of about 12 characters fit between the pictures
     per = -(-len(toks) // n)
@@ -702,9 +718,31 @@ def pair(name, label, before, after, show, moves="", cycle=(), full=False, box=N
                    f'font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">{ln}</text>')
     f.p.append('<line x1="300" y1="172" x2="404" y2="172" class="arrow" stroke-width="5"/>')
     f.p.append('<polygon points="420,172 400,161 400,183" class="head"/>')
-    f.text(135, 305, "Before", size=20, bold=True)
-    f.text(585, 305, "After", size=20, bold=True)
+    f.text(140, 318, "Before", size=20, bold=True)
+    f.text(580, 318, "After", size=20, bold=True)
     f.save(name)
+
+
+def _rows_single(fname, label, before, grey, moves, swaps):
+    """Step 3 as one big before picture (Boaz, 2026-12-19): the top above the bottom (top tipped away),
+    the moves above, arrows from the top to the bottom. The black-and-white sheet and (as one-*.svg) the
+    colour cheat sheet use it."""
+    lines = _move_lines(moves, 18)            # bottom), the moves above it, the arrows on it
+    top = 34 + 30 * (len(lines) - 1)
+    f = Fig(440, top + 700, label)
+    for i, ln in enumerate(lines):
+        f.p.append(f'<text x="220" y="{34 + 30 * i}" font-size="27" font-weight="700" class="ink" '
+                   f'text-anchor="middle" xml:space="preserve" '
+                   f'font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">{ln}</text>')
+    up = flat(f, before, "U", 220, top + 190, 240, grey, sides=True)
+    over = flat(f, before, "D", 220, top + 480, 240, grey, sides=True)
+    f.text(48, top + 75, "Top", size=19, bold=True, cls="muted")
+    f.text(52, top + 420, "Bottom", size=19, bold=True, cls="muted")
+    f.text(52, top + 440, "(top tipped", size=13, cls="muted")
+    f.text(52, top + 456, "away)", size=13, cls="muted")
+    for ct, cb in swaps:
+        orange_arrow(f, *up[ct], *over[cb], both=True)
+    f.save(fname)
 
 
 def rows_pair(name, label, before, after, show, moves="", swaps=()):
@@ -714,23 +752,8 @@ def rows_pair(name, label, before, after, show, moves="", swaps=()):
     in front"). A strip on each side in that side face's colour shows how the puzzle is held.
     swaps: (top cell, bottom cell) pairs, joined by an orange double arrow from the top to the bottom."""
     grey = lambda h: not show(h)
-    if BW:                                        # black and white: one big before picture (top over the
-        lines = _move_lines(moves, 18)            # bottom), the moves above it, the arrows on it
-        top = 34 + 30 * (len(lines) - 1)
-        f = Fig(440, top + 700, label)
-        for i, ln in enumerate(lines):
-            f.p.append(f'<text x="220" y="{34 + 30 * i}" font-size="27" font-weight="700" class="ink" '
-                       f'text-anchor="middle" xml:space="preserve" '
-                       f'font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">{ln}</text>')
-        up = flat(f, before, "U", 220, top + 190, 240, grey, sides=True)
-        over = flat(f, before, "D", 220, top + 480, 240, grey, sides=True)
-        f.text(48, top + 75, "Top", size=19, bold=True, cls="muted")
-        f.text(52, top + 420, "Bottom", size=19, bold=True, cls="muted")
-        f.text(52, top + 440, "(top tipped", size=13, cls="muted")
-        f.text(52, top + 456, "away)", size=13, cls="muted")
-        for ct, cb in swaps:
-            orange_arrow(f, *up[ct], *over[cb], both=True)
-        f.save(name)
+    _rows_single(name if BW else "one-" + name, label, before, grey, moves, swaps)
+    if BW:
         return
     f = Fig(720, 660, label)
     pos = {}
@@ -925,34 +948,23 @@ def main():
     base = m.apply(I, "L")                        # front edge: green/blue, so its wings stand out on the red face
     front = {h for p, h in base.items() if m.is_side_edge(m.cell(p)) and m.edge_slot(m.cell(p))[0] == "F"}
     s2case = lambda h: m.is_side_centre(m.cell(h)) or h in front
-    for nm, seq, times, tgt, src in (("s2-top1.svg", m.S2_TOP, 1, "top", "bottom"),
-                                     ("s2-top2.svg", m.S2_TOP, 2, "top", "top"),
-                                     ("s2-bot1.svg", m.S2_BOT, 1, "bottom", "top"),
-                                     ("s2-bot2.svg", m.S2_BOT, 2, "bottom", "bottom")):
-        mv = m.notation(" ".join([seq] * times))
+    # Boaz, 2026-12-20: two cases for the top wing; the bottom wing is done the same way with the puzzle
+    # turned over (B, case, B). Case 1: store bottom -> front top. Case 2: store top -> front top, case 1
+    # backwards. Arrows: dashed/orange the wing you want, dotted the store's two other pieces of the cycle.
+    for nm, k, seq, src in (("s2-top1.svg", 1, m.S2_TOP, "bottom"), ("s2-top2.svg", 2, m.S2_TOP_BACK, "top")):
+        mv = m.notation(seq)
         b2 = m.apply(base, m.inverse(mv))
         comes = {m.cell(h) for p, h in b2.items() if h in front and m.edge_slot(m.cell(p))[0] == "B"}
         wrong = {m.cell(h) for p, h in b2.items() if h not in front and m.is_side_edge(m.cell(p))
                  and m.edge_slot(m.cell(p))[0] == "F"}   # the wrong wing at the front: it goes out to the store
-        if BW and times == 2:                     # Boaz, 2026-12-20: case 2 = case 1 backwards (12 moves,
-            k = 1 if tgt == "top" else 3          # the same as case 1 twice); case 4 = case 3 backwards
-            back = m.S2_TOP_BACK if tgt == "top" else m.S2_BOT_BACK
-            pair(nm, f"Step 2, case {k + 1}: the wing the front's {tgt} needs is at the store's {src}. Do case "
-                 f"{k} backwards: {back}. Dashed arrow: the wing comes in; dotted arrows: the wrong wing goes out "
-                 "to the store and the store's other wing moves along.",
-                 b2, base, show=s2case, moves=back, full=True, cycle=comes, out=wrong,
-                 more={m.cell(h) for p, h in m.apply(m.IDENT, m.notation(back)).items()
-                       if m.cell(p) != m.cell(h)} - comes - wrong,
-                 head=[f"Case {k} backwards"] + _move_lines(back, 18), mark=comes)
-            continue
-        pair(nm, f"Step 2: {seq}" + (", done twice" if times == 2 else "") + f". Before: the front edge's {tgt} "
-             f"wing is wrong; the wing it needs is at the {src} of the back-right edge (the store, at the far end "
-             f"of the red face). Orange outline and arrow: it comes to the front's {tgt}. Cross and dashed arrow: the wrong wing goes out to the store. After: the front edge has one more "
-             "good wing. Grey pieces don't matter here.",
-             b2, base, show=s2case, moves=seq, full=True, cycle=comes, times=times, out=wrong,
-             more={m.cell(h) for p, h in m.apply(m.IDENT, mv).items()       # the third piece of the
-                   if m.cell(p) != m.cell(h)} - comes - wrong,               # 3-cycle: store to store
-             mark=comes if BW else ())
+        pair(nm, f"Step 2, case {k}: the front's top wing is wrong; the wing it needs is at the store's {src} (the "
+             f"back-right edge, the far end of the red face), outlined. Moves: {seq}" +
+             (" (case 1 backwards)" if k == 2 else "") + ". Arrows: the wing comes to the front's top; dotted: the "
+             "wrong wing goes out to the store and the store's other wing moves along. After: the front edge has "
+             "one more good wing. Grey pieces don't matter here.",
+             b2, base, show=s2case, moves=seq, full=True, cycle=comes, out=wrong,
+             more={m.cell(h) for p, h in m.apply(m.IDENT, mv).items() if m.cell(p) != m.cell(h)} - comes - wrong,
+             head=(["Case 1 backwards"] + _move_lines(seq, 18)) if k == 2 else None, mark=comes)
 
     # step 3: the top and bottom centres, drawn flat. Coloured: the plain centre pieces
     s3show = lambda h: m.plain(m.cell(h))

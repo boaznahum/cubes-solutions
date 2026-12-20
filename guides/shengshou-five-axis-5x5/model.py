@@ -953,15 +953,16 @@ def s2_front(st, first):
         where = {h: s_ for s_, (h, _) in es.items()}
         want, slot = (top, "FU") if where[top] != "FU" else (bot, "FL")
         at = where[want]
+        over = lambda x: "B " + turned_over(x) + " B"   # the bottom wing: turn over, B, case, B, turn back
         if at.startswith("BL"):                   # on the back-left edge: B puts it in the store
             assert first, "the back-left edge is built: its wings are its own"
             do("B")
         elif at == "FL":                          # the top wing sits at the front's bottom: out to the store
-            do(S2_BOT)
-        elif slot == "FU":
-            do(S2_TOP if at == "BRL" else S2_TOP + " " + S2_TOP)
-        else:
-            do(S2_BOT if at == "BRU" else S2_BOT + " " + S2_BOT)
+            do(over(S2_TOP))
+        elif slot == "FU":                        # case 1 (store bottom) or case 2 (store top)
+            do(S2_TOP if at == "BRL" else S2_TOP_BACK)
+        else:                                     # the same, turned over
+            do(over(S2_TOP) if at == "BRL" else over(S2_TOP_BACK))
     raise AssertionError("step 2 recipe did not finish")
 
 
