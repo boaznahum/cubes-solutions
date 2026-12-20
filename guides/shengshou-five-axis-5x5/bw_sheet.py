@@ -41,7 +41,7 @@ def main():
         "    .band.s1 .tiles { grid-template-columns: repeat(4, 1fr); }\n"
         "    .page2 ~ .band .tiles { grid-template-columns: repeat(5, 1fr); }\n"
         "    .band.s2 .tiles { grid-template-columns: repeat(2, 1fr); }\n"
-        "    .band.s2 .tile img { width: 64%; margin: 0 auto; }\n"
+        "    .band.s2 .tile img { width: 88%; margin: 0 auto; }\n"
         "    .tile figcaption { font-size: 9pt; }\n"
         "    .tile > code { font-size: 8.4pt; }")
     rep('<meta name="viewport"', '<meta name="print-pages" content="2">\n<meta name="viewport"')
@@ -51,13 +51,16 @@ def main():
     # Step 2 cases numbered (Boaz, 2026-12-20); cases 2 and 4 are "case 1 (3) moves, then case 1 (3)".
     for a, b in (("<figcaption>Top ← store bottom</figcaption>", "<figcaption>Case 1: top ← store bottom</figcaption>"),
                  ("<figcaption>Top ← store top: twice</figcaption>", "<figcaption>Case 2: top ← store top</figcaption>"),
-                 ("<figcaption>Bottom ← store top</figcaption>", "<figcaption>Case 3: bottom ← store top</figcaption>"),
-                 ("<figcaption>Bottom ← store bottom: twice</figcaption>",
-                  "<figcaption>Case 4: bottom ← store bottom</figcaption>")):
+                 ):
         rep(a, b)
     rep("Store wing on the right face: front middle's colour there = once, other colour = twice.",
         "Find the wing you need in the store. On the right face it shows the same letter as the front middle: "
-        "case 1 or 3. The other letter: case 2 or 4.")
+        "case 1; the other letter: case 2. <b>Target at the bottom:</b> turn the puzzle over (front edge stays "
+        "toward you), <code>B</code>, case 1 or 2 as you now see it, <code>B</code>, turn it back.")
+    # Two pictures only (Boaz, 2026-12-20): the bottom cases are done by turning the puzzle over.
+    import re as _re
+    c, n = _re.subn(r'\s*<figure class="tile"><figcaption>Bottom ← store (top|bottom: twice)</figcaption>.*?</figure>', '', c)
+    assert n == 2, n
     for h, cls in (("<h2>1. Side centres</h2>", "s1"), ("<h2>2. Side edges</h2>", "s2")):
         i = c.index(h)
         j = c.rindex('<section class="band">', 0, i)
