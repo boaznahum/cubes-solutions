@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bandaged 5x5: How to Solve It</title>
-<meta name="description" content="How to solve the bandaged 5x5 (Calvin's Puzzle B455), where long tiles join pairs of pieces: the whole plan, and step 1, the frame, solved like a 3x3 with two-layer turns. Every move is checked on a computer model.">
+<meta name="description" content="How to solve the bandaged 5x5 (Calvin's Puzzle B455), where long tiles join pairs of pieces: the whole plan; the yellow layer and the rest of the big 3x3 with two-layer turns; then four short swaps that put the long tiles on their own faces. Every move is checked on a computer model.">
 <link rel="canonical" href="https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/style.css">
@@ -13,9 +13,9 @@
 <main>
   <div class="crumb"><a href="../">← All puzzles</a><a class="print-btn" href="cheat-sheet.html">Cheat sheet</a></div>
   <h1>Bandaged 5x5: How to Solve It</h1>
-  <p class="credit"><strong>Credit.</strong> Step 1 is the <a href="../beginner-3x3/">3x3 beginner guide</a> on this site, done with two-layer turns. The solved layout is from the maker's picture of the solved puzzle (Calvin's Puzzle 5x5x5 Bandage Cube B455). The idea of a bandaged cube (pieces joined so some turns are blocked) is described on the Rubik's wiki <a href="https://rubiks.fandom.com/wiki/Bandaged_Cube">Bandaged Cube</a> page. No guide for this puzzle was found, so the method is being worked out with <a href="https://claude.ai/code">Claude Code</a> for Boaz's puzzle, step by step (December 2026). Every move is checked on a computer model (<a href="model.py">model.py</a>), and every picture is drawn from it.</p>
-  <p class="lead"><strong>Goal: every face one colour.</strong> Solve it like a big 3x3 first, with two-layer turns, which the long tiles never block. Then put the small pieces in.</p>
-  <p class="note"><strong>In progress.</strong> The plan and step 1 are here. The next steps come one at a time, as each is tried on the real puzzle.</p>
+  <p class="credit"><strong>Credit.</strong> Steps 1 and 3 are the <a href="../beginner-3x3/">3x3 beginner guide</a> on this site, done with two-layer turns. The plan (yellow layer, long tiles up, the rest of the 3x3, long tiles home) is Boaz's; the step 4 swaps were found with the model. The solved layout is from the maker's picture of the solved puzzle (Calvin's Puzzle 5x5x5 Bandage Cube B455). The idea of a bandaged cube (pieces joined so some turns are blocked) is described on the Rubik's wiki <a href="https://rubiks.fandom.com/wiki/Bandaged_Cube">Bandaged Cube</a> page. No guide for this puzzle was found, so the method is being worked out with <a href="https://claude.ai/code">Claude Code</a> for Boaz's puzzle, step by step (December 2026). Every move is checked on a computer model (<a href="model.py">model.py</a>), and every picture is drawn from it.</p>
+  <p class="lead"><strong>Goal: every face one colour.</strong> See the cube as a big 3x3. Solve its yellow layer, bring the long tiles up, finish the 3x3, then put each long tile on its own face. Then the small pieces.</p>
+  <p class="note"><strong>In progress.</strong> Steps 1, 3 and 4 are here. How to do step 2, and the small pieces, come next, as each is tried on the real puzzle.</p>
   <figure style="max-width:300px"><img src="img/solved.svg?v=1220a" alt="The puzzle solved, seen from the front, right and above: yellow top, blue front, red right. On each side face the top two rows are five upright long tiles, outlined in orange."><figcaption>Solved. On each side face the top two rows are five long tiles (orange outline).</figcaption></figure>
 
   <nav class="toc-box" id="contents" aria-labelledby="contents-title">
@@ -29,7 +29,10 @@
       </ol></li>
     <li><a href="#moves">How to hold it, and the moves</a></li>
     <li><a href="#story">The story</a></li>
-    <li><a href="#step1">Step 1: the frame, like a 3x3</a></li>
+    <li><a href="#step1">Step 1: the yellow layer</a></li>
+    <li><a href="#step2">Step 2: the long tiles up</a></li>
+    <li><a href="#step3">Step 3: finish the 3x3</a></li>
+    <li><a href="#step4">Step 4: the long tiles home</a></li>
     <li><a href="#sources">Sources</a></li>
   </ol>
   </nav>
@@ -68,8 +71,8 @@
   <h2 id="moves">How to hold it, and the moves</h2>
   <ul>
     <li><code>U D R L F B</code>: the outer layer of that face, a quarter turn clockwise as you look at that face. <code>'</code> = the other way, <code>2</code> = a half turn.</li>
-    <li><code>Uw Dw Rw Lw Fw Bw</code>: the outer layer and the one next to it, together. Step 1 uses only these.</li>
-    <li><code>u d r l f b</code>: the <strong>second</strong> layer alone, turned like its face. <code>M</code> <code>E</code> <code>S</code>: the middle layer, turned like <code>L</code>, <code>D</code> and <code>F</code>. For the next steps.</li>
+    <li><code>Uw Dw Rw Lw Fw Bw</code>: the outer layer and the one next to it, together. Steps 1 and 3 use these.</li>
+    <li><code>u d r l f b</code>: the <strong>second</strong> layer alone, turned like its face. Step 4 uses <code>r</code> and <code>l</code>. <code>M</code> <code>E</code> <code>S</code>: the middle layer, turned like <code>L</code>, <code>D</code> and <code>F</code>.</li>
     <li><code>y</code>: the whole cube, like <code>U</code>.</li>
   </ul>
   <figure><img src="img/notation.svg?v=1220a" alt="Eleven small cubes, each with one layer in colour and an arrow showing which way it turns: R, r, Rw, M, D, d, E, F, f, S and y."><figcaption>The moves. The layer that turns is in colour; the arrow shows where its stickers go.</figcaption></figure>
@@ -77,27 +80,26 @@
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h2 id="story">The story</h2>
-  <p>Hold the cube with <strong>yellow on top</strong> all the way: the long tiles belong in the two rows next to yellow.</p>
+  <p>Hold the cube with <strong>yellow on top</strong> (step 3 turns it over for a while): the long tiles belong in the two rows next to yellow.</p>
   <p>Each step starts where the one before ends.</p>
   <table>
     <tr><th>Step</th><th>Goal when done</th><th>Parity?</th></tr>
-    <tr><td><a href="#step1">1. Frame</a></td><td>Corners, edge middles and centres solved, like a 3x3.</td><td>No</td></tr>
-    <tr><td>2. Long tiles up</td><td>The 8 edge-half long tiles upright next to yellow, in any order.</td><td>No</td></tr>
-    <tr><td>3. Long tiles in place</td><td>The top two rows of every side face solved.</td><td>No</td></tr>
-    <tr><td>4. Edge halves</td><td>All edge halves solved.</td><td>Yes: one turn fixes it</td></tr>
-    <tr><td>5. X-centres</td><td>X-centres solved.</td><td>No</td></tr>
-    <tr><td>6. T-centres</td><td>Solved.</td><td>No</td></tr>
+    <tr><td><a href="#step1">1. Yellow layer</a></td><td>The yellow layer of the big 3x3: top corners and edge middles in place, with their long tiles.</td><td>No</td></tr>
+    <tr><td><a href="#step2">2. Long tiles up</a></td><td>The 8 edge-half long tiles up next to yellow, on any face.</td><td>No</td></tr>
+    <tr><td><a href="#step3">3. Finish the 3x3</a></td><td>Every face like a solved 3x3. The long tiles still up.</td><td>No</td></tr>
+    <tr><td><a href="#step4">4. Long tiles home</a></td><td>The top two rows of every side face solved.</td><td>No</td></tr>
+    <tr><td>5. Small pieces</td><td>Solved: the edge halves, X- and T-centres (the 8 inside the yellow face too).</td><td>Not worked out yet</td></tr>
   </table>
-  <p>Steps 2 to 6 are not written yet.</p>
+  <p>Step 2's moves and step 5 are not written yet.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
-  <h2 id="step1">Step 1: the frame, like a 3x3</h2>
-  <p><strong>Goal: on every face, 9 tiles are its colour: the 4 corners, the middle tile of each edge, and the centre.</strong> Starts from a scramble.</p>
+  <h2 id="step1">Step 1: the yellow layer</h2>
+  <p><strong>Goal: the yellow layer of the big 3x3.</strong> Yellow on top; the 4 top corners and 4 top edge middles in place, each with its long tile; their side colours match the centres. Starts from a scramble.</p>
   <ul>
-    <li><strong>Matters:</strong> those 9 tiles on each face.</li>
-    <li><strong>Doesn't matter:</strong> all the other tiles. They stay mixed.</li>
+    <li><strong>Matters:</strong> the yellow corners and edge middles, and their side colours.</li>
+    <li><strong>Doesn't matter:</strong> everything else, the other 8 long tiles too.</li>
   </ul>
-  <figure style="max-width:220px"><img src="img/goal1.svg?v=1220a" alt="The goal of step 1: corners, edge middles and centres in their colours, with the long tiles joined to them; everything else grey. The bottom face below: its corners, edge middles and centre white."><figcaption>The goal of step 1. Grey: doesn't matter yet.</figcaption></figure>
+  <figure style="max-width:220px"><img src="img/goal1.svg?v=1220d" alt="The goal of step 1: yellow on top; the top corners and edge middles in place with their long tiles, side colours matching the centres. Everything else grey; some edge-half tiles are not up yet. The bottom face below: only its centre in colour."><figcaption>The goal of step 1. Grey: doesn't matter yet.</figcaption></figure>
   <p><strong>See the 3x3 in the 5x5.</strong> Split each face into 2 rows, 1 row, 2 rows, and the same across. That is a 3x3: each outer layer is two layers thick, and the middle layer is the one middle layer.</p>
   <figure style="max-width:330px"><img src="img/face3x3.svg?v=1220b" alt="One face of the 5x5, split into a 3x3: two rows, one row, two rows, and the same across. Only nine tiles are in colour: the four corners, the middle tile of each edge, and the centre. The rest are grey."><figcaption>One face seen as a 3x3. Watch only the 9 tiles in colour.</figcaption></figure>
   <p><strong>The 3x3's pieces are chunks of the 5x5.</strong></p>
@@ -108,19 +110,89 @@
   </ul>
   <p>A two-layer turn moves each chunk whole, and no long tile crosses a chunk's border. On a scrambled cube the tiles inside a chunk are <strong>mixed colours</strong>: a chunk is a place, not a colour. Only its real corner (or edge middle, or centre) tells which 3x3 piece it is. Read it by that tile and ignore the others.</p>
   <figure style="max-width:300px"><img src="img/chunks.svg?v=1220c" alt="A scrambled cube. In colour: the 2x2x2 chunk at the top front right corner (a 3x3 corner) and the chunk in the middle of the top front edge (a 3x3 edge). Their tiles are mixed colours. The real corner and the edge middle are outlined."><figcaption>A scrambled cube: one corner chunk and one edge chunk in colour. Their tiles are mixed; the outlined tiles (the corner, the edge middle) say which 3x3 piece each one is.</figcaption></figure>
-  <p><strong>Then solve it like a 3x3:</strong></p>
+  <p><strong>Then solve the first layer like a 3x3:</strong></p>
   <ol>
-    <li>Use your usual 3x3 method, or the <a href="../beginner-3x3/">3x3 beginner guide</a>.</li>
-    <li>For every face turn, grab the face <strong>and the layer next to it</strong>, and turn them together: <code>Rw</code> for <code>R</code>, <code>Uw</code> for <code>U</code>, and so on. The long tiles never block these turns.</li>
-    <li>If your method turns a middle layer, turn the one middle layer of the 5x5.</li>
+    <li>Do the <a href="../beginner-3x3/">3x3 beginner guide</a>'s steps 1 and 2 (cross, corners), with <strong>yellow where it says white</strong>.</li>
+    <li><strong>Every letter gets a w:</strong> <code>Rw</code> for <code>R</code>, <code>Uw</code> for <code>U</code>, and so on. That is, grab the face <strong>and the layer next to it</strong>, and turn them together. The long tiles never block these turns. A middle-layer turn (<code>E</code>) and a whole-cube turn (<code>y</code>) stay as they are.</li>
     <li>Look only at the 9 tiles per face. Ignore the rest.</li>
     <li>End with yellow on top.</li>
   </ol>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
+  <h2 id="step2">Step 2: the long tiles up</h2>
+  <p><strong>Goal: the 8 edge-half long tiles up, next to yellow, on any face.</strong> Starts from step 1.</p>
+  <ul>
+    <li><strong>Matters:</strong> each of the 8 tiles upright in the top two rows of a side face, left or right of the centre; the yellow layer still solved.</li>
+    <li><strong>Doesn't matter:</strong> which face each tile is on (step 4 sorts them); everything else.</li>
+  </ul>
+  <figure style="max-width:220px"><img src="img/goal2.svg?v=1220d" alt="The goal of step 2: the yellow layer solved, and in the top two rows of each side face two long tiles, outlined in orange, drawn grey: any colour."><figcaption>The goal of step 2. The 8 long tiles (orange outline) may be any colour.</figcaption></figure>
+  <p class="note"><strong>Not written yet.</strong> Boaz did this step with moves found for his cube, one position at a time. The method (which short moves to use, and when they are not blocked) comes after steps 3 and 4.</p>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+
+  <h2 id="step3">Step 3: finish the 3x3</h2>
+  <p><strong>Goal: every face like a solved 3x3:</strong> its 4 corners, 4 edge middles and centre all its colour. Starts from step 2: the yellow layer solved, the 8 long tiles up.</p>
+  <ul>
+    <li><strong>Matters:</strong> the 9 tiles on each face.</li>
+    <li><strong>Doesn't matter:</strong> which long tile is on which face (that's step 4); all the other tiles.</li>
+  </ul>
+  <figure style="max-width:220px"><img src="img/goal3.svg?v=1220d" alt="The goal of step 3: on every face the corners, edge middles and centre in its colour. The 8 edge-half long tiles (orange outline) are still up, in grey: any colour. Everything else grey. The bottom face below: its corners, edge middles and centre white."><figcaption>The goal of step 3. The long tiles (orange outline) are still up.</figcaption></figure>
+  <figure style="max-width:400px"><img src="img/nets3.svg?v=1220d" alt="Two unfolded cubes: the yellow face on top, then orange, blue, red and green in a row, white under blue. Top: now, at the end of step 2: only the yellow layer of the big 3x3 and the centres are in colour; the 8 long tiles (orange outline) are up. Bottom: the goal of step 3: on every face the 4 corners, the 4 edge middles and the centre in its colour; the long tiles still up."><figcaption>The whole cube unfolded: where step 3 starts, and its goal. Grey: doesn't matter now.</figcaption></figure>
+  <p><strong>How:</strong></p>
+  <ol>
+    <li><strong>Turn the cube over:</strong> yellow at the bottom. The long tiles are now at the bottom too.</li>
+    <li>Do the <a href="../beginner-3x3/">3x3 beginner guide</a>'s steps 3 to 6 (middle layer, top cross, top corners), with <strong>white where it says yellow</strong>.</li>
+    <li><strong>Every letter gets a w</strong>, as in step 1. Only <code>E</code> (the middle layer) and <code>y</code> (the whole cube) stay as they are. The sequences, ready to use, are below.</li>
+    <li>Each 3x3 layer is two rows thick, except the middle one. Ignore the colours of the inner row (the one next to the middle); it always turns with its outer row.</li>
+    <li>End with yellow on top again.</li>
+  </ol>
+  <p><strong>The long tiles stay up by themselves.</strong> They sit inside the yellow layer's corner chunks, and two-layer turns move chunks whole. In the corner-twisting step the yellow layer looks broken between corners, as in the beginner guide; it comes back after the last corner.</p>
+  <p><strong>The sequences, two-layer</strong> (the pictures of each case are in the beginner guide):</p>
+  <ul>
+    <li><a href="../beginner-3x3/#middle">Middle layer</a>, edge to the right: <code>Uw Rw Uw' Rw' Uw' Fw' Uw Fw</code>; to the left: <code>Uw' Lw' Uw Lw Uw Fw Uw' Fw'</code></li>
+    <li><a href="../beginner-3x3/#yellow-cross">Top cross</a> (white here): a line: <code>Fw Rw Uw Rw' Uw' Fw'</code>; a dot or an L: <code>Fw Uw Rw Uw' Rw' Fw'</code>; the side colours (swap the front and left edges): <code>Rw Uw Rw' Uw Rw Uw2 Rw' Uw</code></li>
+    <li><a href="../beginner-3x3/#corner-places">Top corners to their places</a>: <code>Uw Rw Uw' Lw' Uw Rw' Uw' Lw</code>, or the other way round: <code>Lw' Uw Rw Uw' Lw Uw Rw' Uw'</code></li>
+    <li><a href="../beginner-3x3/#twist">Turn a top corner</a>: <code>(Rw' Dw' Rw Dw) ×2</code></li>
+  </ul>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+
+  <h2 id="step4">Step 4: the long tiles home</h2>
+  <p><strong>Goal: the top two rows of every side face solved:</strong> five long tiles of the face's colour. Starts from step 3: the 3x3 solved, the 8 long tiles up, maybe on the wrong faces.</p>
+  <ul>
+    <li><strong>Matters:</strong> each long tile on the face of its colour. The 3x3 stays solved: these moves keep it.</li>
+    <li><strong>Doesn't matter:</strong> the small pieces below the tiles and inside the yellow face. They get mixed here; step 5 sorts them.</li>
+  </ul>
+  <figure style="max-width:220px"><img src="img/goal4.svg?v=1220d" alt="The goal of step 4: on each side face the top two rows are five long tiles of its colour, and the 3x3 is solved. The small pieces below the tiles and inside the yellow face are grey. The bottom face below: corners, edge middles and centre white."><figcaption>The goal of step 4. Grey: doesn't matter yet.</figcaption></figure>
+  <p>The pictures below show the top <strong>seen from above</strong>, front at the bottom, with each side face's top two rows folded out round it:</p>
+  <figure style="max-width:260px"><img src="img/fold4.svg?v=1220d" alt="The top seen from above, front at the bottom, with each side face's top two rows folded out round it: five long tiles per side, each side in its colour. The small pieces inside the yellow face are grey."><figcaption>The goal of step 4, seen from above.</figcaption></figure>
+  <p><strong>Left stays left.</strong> Each side face has two of these tiles: one left of its centre and one right of it, as you look straight at that face. A tile left of centre always stays left of centre, whatever face it is on. So sort the 4 left tiles among the faces, and the 4 right tiles.</p>
+  <p><strong>How:</strong> hold yellow on top.</p>
+  <ol>
+    <li>Find a tile on the wrong face: its colour isn't the face's colour.</li>
+    <li>Swap it with the tile in its place: on the face of its colour, on the same side of centre.</li>
+    <li>Turn the whole cube (yellow stays on top) so that one of the two places is in front. The other is then at the back, or on the side. Then:
+      <ul>
+        <li>Left of centre, other at the back: <code>F2 r2 F2</code></li>
+        <li>Left of centre, other on the left face: <code>F' Uw F' r2 F Uw' F</code></li>
+        <li>Right of centre, other at the back: <code>F2 l2 F2</code></li>
+        <li>Right of centre, other on the right face: <code>F Uw' F l2 F' Uw F'</code></li>
+      </ul></li>
+    <li>Repeat until every tile is home.</li>
+  </ol>
+  <p>Each swap puts at least one tile home, so it takes at most 3 swaps for each side of centre. There's no parity here: every mix comes out (checked on the model). Easy to remember: each 7-move swap is the 3-move one with its first <code>F2</code> split into <code>F' Uw F'</code> (or <code>F Uw' F</code>).</p>
+  <div class="grid2">
+    <figure><img src="img/swapL-fb.svg?v=1220d" alt="Seen from above. Before: the tiles left of centre on the front and on the back are swapped (arrow between them). F2 r2 F2. After: both on their own faces."><figcaption>Left of centre, front and back: <code>F2 r2 F2</code>.</figcaption></figure>
+    <figure><img src="img/swapL-fl.svg?v=1220d" alt="Seen from above. Before: the tiles left of centre on the front and on the left face are swapped (arrow between them). F' Uw F' r2 F Uw' F. After: both on their own faces."><figcaption>Left of centre, front and left face: <code>F' Uw F' r2 F Uw' F</code>.</figcaption></figure>
+    <figure><img src="img/swapR-fb.svg?v=1220d" alt="Seen from above. Before: the tiles right of centre on the front and on the back are swapped (arrow between them). F2 l2 F2. After: both on their own faces."><figcaption>Right of centre, front and back: <code>F2 l2 F2</code>.</figcaption></figure>
+    <figure><img src="img/swapR-fr.svg?v=1220d" alt="Seen from above. Before: the tiles right of centre on the front and on the right face are swapped (arrow between them). F Uw' F l2 F' Uw F'. After: both on their own faces."><figcaption>Right of centre, front and right face: <code>F Uw' F l2 F' Uw F'</code>.</figcaption></figure>
+  </div>
+  <p>A left-of-centre tile on the <strong>right</strong> face? Turn the cube so that face is in front: the other place is then on the left face. The same, mirrored, for a right-of-centre tile on the left face.</p>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+
   <h2 id="sources">Sources</h2>
   <ul>
-    <li><strong>Step 1</strong> is the <a href="../beginner-3x3/">3x3 beginner guide</a>, with two-layer turns. The model checks that this solves the frame of 200 random scrambles and that no long tile blocks a turn.</li>
+    <li><strong>Steps 1 and 3</strong> are the <a href="../beginner-3x3/">3x3 beginner guide</a>, with two-layer turns. The model checks that this solves the frame of 200 random scrambles and that no long tile blocks a turn; that each of its sequences, two-layer, does the same to the big 3x3; and that the 8 edge-half tiles stay up through step 3.</li>
+    <li><strong>The plan</strong> (yellow layer first, then the long tiles up, then the rest) is Boaz's, from solving his puzzle (December 2026).</li>
+    <li><strong>Step 4's swaps</strong> were found with the model (a search for the shortest moves that swap two of these tiles and keep the 3x3). The model checks that each keeps the 3x3, swaps only its two tiles and is never blocked, and that the rule above solves all 576 orders of the tiles.</li>
     <li><strong>Bandaged cubes</strong> in general: Rubik's wiki, <a href="https://rubiks.fandom.com/wiki/Bandaged_Cube">Bandaged Cube</a>.</li>
     <li><strong>The solved layout</strong> (top two rows of each side face): the maker's picture of the solved puzzle, Calvin's Puzzle 5x5x5 Bandage Cube B455. The model was also checked on Boaz's puzzle: 26 of 26 turn tests (which layers turn, which are blocked) came out as the model said.</li>
   </ul>

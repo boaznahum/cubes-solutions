@@ -115,7 +115,8 @@ def cube(f, st, ox, oy, s=13, hot=(), track=(), show=None, bar_line=False, show_
             dv = 0.93 if v[d] else 0.43
             f.p.append(f'<polygon points="{pts(quad(c, u, v, du, dv), ox, oy, s)}" '
                        f'fill="{sticker_fill(st, a, show, show_pos)}" class="ln" stroke-width="1"/>')
-            lines.append(pts(quad(c, u, v, du + 0.04, dv + 0.04), ox, oy, s))
+            if bar_line is True or (bar_line and (pa in bar_line or pb in bar_line)):
+                lines.append(pts(quad(c, u, v, du + 0.04, dv + 0.04), ox, oy, s))
         for i, (p, nn) in enumerate(M.STICKERS):
             if nn != n or i in in_bar:
                 continue
@@ -173,10 +174,10 @@ def bottom(f, st, x, y, c=15, hot=(), track=(), show=None, label=True):
         f.text(x + 2.5 * c, y - 6, "front edge", 10, cls="muted")
 
 
-def unit(f, st, cx, top_y, hot=(), track=(), show=None, s=13, c=15, label=True):
+def unit(f, st, cx, top_y, hot=(), track=(), show=None, s=13, c=15, label=True, bar_line=False):
     """Cube and its bottom, centred on cx; top_y = top of the cube drawing."""
     oy = top_y + 5 * s    # the cube is 10 s high; its bottom face drawing and label take about 95 more
-    cube(f, st, cx, oy, s, hot=hot, track=track, show=show)
+    cube(f, st, cx, oy, s, hot=hot, track=track, show=show, bar_line=bar_line)
     bottom(f, st, cx - 2.5 * c, oy + 5 * s + (22 if label else 10), c, hot=hot, track=track, show=show, label=label)
 
 
@@ -478,6 +479,234 @@ TOOL_FIGS = [
 ]
 
 
+# ---- the page now: Boaz's plan (2026-12-20) -------------------------------------
+CENTRES = {p for p in M.POSITIONS if M.kind(p) == "centre"}
+TOP_FRAME = {p for p in M.POSITIONS if p[1] == 2 and M.kind(p) in ("corner", "midge")}
+YELLOW_LAYER = TOP_FRAME | {PARTNER[p] for p in TOP_FRAME if p in PARTNER} | CENTRES
+EDGE_TILE = {p for b in M.EDGE_TILES for p in b}          # the 8 edge half + X-centre tiles
+EDGE_WINGS = {p for p, q in M.EDGE_TILES}
+# Tiles mixed among their places (each stays on its side of centre), by step 4's swaps.
+MIX_SEQ = " ".join([M.STEP4["left: front and left face"], "y", M.STEP4["right: front and back"], "y'",
+                    M.STEP4["right: front and right face"], "y2", M.STEP4["left: front and left face"], "y2"])
+MIX = M.run(MIX_SEQ, M.SOLVED, M.BARS, check=True)
+# End of step 2: tiles up and mixed, the yellow layer solved, the rest of the 3x3 mixed (the beginner
+# guide's middle- and last-layer sequences, two-layer, with the cube turned over, never touch it).
+_bg = M._beginner()
+NOW2_SEQ = "x2 " + M.wide(" ".join([_bg.EDGE_RIGHT, "U2", _bg.FRU, "U'", _bg.CYCLE, "U", _bg.EDGE_LEFT, "U",
+                                    _bg.SWAP, "U2", _bg.EDGE_RIGHT, "U'", _bg.FUR])) + " x2"
+NOW2 = M.run(NOW2_SEQ, MIX, M.BARS, check=True)
+assert all(NOW2[i] == MIX[i] for p in YELLOW_LAYER - CENTRES for i in M.PIECE_ST[p]), "yellow layer kept"
+
+
+def goal_new(name, st, keep, label, title, outline=()):
+    w, h = 200, 290
+    f = Fig(w, h, label)
+    f.text(w / 2, 20, title, 15, True)
+    unit(f, st, w / 2, 32, show=lambda hp: hp in keep, bar_line=set(outline) or False)
+    f.save(name)
+
+
+NET_POS = {"U": (1, 0), "L": (0, 1), "F": (1, 1), "R": (2, 1), "B": (3, 1), "D": (1, 2)}
+
+
+def net(f, st, x0, y0, keep, outline=(), c=17, gap=7):
+    """The cube unfolded: yellow on top, then orange, blue, red, green in a row, white under blue."""
+    for face, (i, j) in NET_POS.items():
+        fx, fy = x0 + i * (5 * c + gap), y0 + j * (5 * c + gap)
+        f.p.append(f'<rect x="{fx-2}" y="{fy-2}" width="{5*c+4}" height="{5*c+4}" rx="3" class="body"/>')
+        cell = {}
+        for r in range(1, 6):
+            for col in range(1, 6):
+                p, n = M.grid_sticker(face, r, col)
+                cell[p] = (fx + (col - 1) * c, fy + (r - 1) * c)
+        tiles = bar_tiles(st, M.NORMAL[face])
+        inbar = {s for t in tiles for s in t}
+        fill = lambda slot: sticker_fill(st, slot, lambda hp: hp in keep)
+        for a, b in tiles:
+            (xa, ya), (xb, yb) = cell[M.STICKERS[a][0]], cell[M.STICKERS[b][0]]
+            x, y = min(xa, xb), min(ya, yb)
+            w, h = abs(xa - xb) + c, abs(ya - yb) + c
+            f.p.append(f'<rect x="{x+1.5:.1f}" y="{y+1.5:.1f}" width="{w-3:.1f}" height="{h-3:.1f}" rx="2" '
+                       f'fill="{fill(a)}" class="ln" stroke-width="1"/>')
+            if M.STICKERS[st[a]][0] in outline or M.STICKERS[st[b]][0] in outline:
+                f.p.append(f'<rect x="{x+0.5:.1f}" y="{y+0.5:.1f}" width="{w-1:.1f}" height="{h-1:.1f}" rx="3" '
+                           f'fill="none" class="track" stroke-width="2.4"/>')
+        for p, (x, y) in cell.items():
+            i_ = M.SIDX[(p, M.NORMAL[face])]
+            if i_ in inbar:
+                continue
+            f.p.append(f'<rect x="{x+2:.1f}" y="{y+2:.1f}" width="{c-4}" height="{c-4}" rx="2" '
+                       f'fill="{fill(i_)}" class="ln" stroke-width="1"/>')
+
+
+def nets_fig():
+    c, gap = 17, 7
+    fw = 4 * (5 * c + gap)
+    W = fw + 28
+    H = 2 * (3 * (5 * c + gap) + 40) + 10
+    f = Fig(W, H, "Two unfolded cubes: the yellow face on top, then orange, blue, red and green in a row, "
+                  "white under blue. Top: now, at the end of step 2: only the yellow layer of the big 3x3 and "
+                  "the centres are in colour; the 8 edge-half long tiles (orange outline) are up, in grey. "
+                  "Bottom: the goal of step 3: on every face the 4 corners, the 4 edge middles and the centre "
+                  "in its colour; the 8 long tiles still up.")
+    f.text(W / 2, 22, "Now: end of step 2", 16, True)
+    net(f, NOW2, 14, 36, YELLOW_LAYER, outline=EDGE_TILE, c=c, gap=gap)
+    y2 = 36 + 3 * (5 * c + gap) + 30
+    f.text(W / 2, y2 - 12, "Goal of step 3: every face a solved 3x3", 16, True)
+    net(f, MIX, 14, y2 + 2, FRAME, outline=EDGE_TILE, c=c, gap=gap)
+    f.save("nets3.svg")
+
+
+# -- step 4: the top seen from above, the side faces' top two rows folded out round it
+def fold_cells(c, g):
+    """sticker slot -> (x, y) of its cell, top seen from above with front at the bottom,
+    each side face's two top rows folded out (row next to yellow first)."""
+    cell = {}
+    for i, (p, n) in enumerate(M.STICKERS):
+        x, y, z = p
+        if n == (0, 1, 0):
+            cell[i] = ((x + 4) * c + 0, (z + 4) * c)
+        elif y >= 1 and n == (0, 0, 1):
+            cell[i] = ((x + 4) * c, (6 + 3 - y) * c + g)
+        elif y >= 1 and n == (0, 0, -1):
+            cell[i] = ((x + 4) * c, (y - 1) * c - g)
+        elif y >= 1 and n == (1, 0, 0):
+            cell[i] = ((6 + 3 - y) * c + g, (z + 4) * c)
+        elif y >= 1 and n == (-1, 0, 0):
+            cell[i] = ((y - 1) * c - g, (z + 4) * c)
+    return cell
+
+
+def topfold(f, st, ox, oy, keep, hot=(), c=19, g=4):
+    """Draw it with its top-left cell corner at ox, oy. Returns slot -> cell centre."""
+    cell = fold_cells(c, g)
+    f.p.append(f'<rect x="{ox + 2*c - 3}" y="{oy + 2*c - 3}" width="{5*c + 6}" height="{5*c + 6}" rx="4" class="body"/>')
+    for n, (x, y, w, h) in {(0, 0, 1): (2, 7, 5, 2), (0, 0, -1): (2, 0, 5, 2), (1, 0, 0): (7, 2, 2, 5),
+                            (-1, 0, 0): (0, 2, 2, 5)}.items():
+        dx = g if n == (1, 0, 0) else (-g if n == (-1, 0, 0) else 0)
+        dy = g if n == (0, 0, 1) else (-g if n == (0, 0, -1) else 0)
+        f.p.append(f'<rect x="{ox + x*c - 3 + dx}" y="{oy + y*c - 3 + dy}" width="{w*c + 6}" height="{h*c + 6}" '
+                   f'rx="4" class="body"/>')
+    fill = lambda slot: sticker_fill(st, slot, lambda hp: hp in keep)
+    centre = {}
+    done = set()
+    for n in ((0, 0, 1), (0, 0, -1), (1, 0, 0), (-1, 0, 0)):
+        for a, b in bar_tiles(st, n):
+            if a not in cell or b not in cell:
+                continue
+            (xa, ya), (xb, yb) = cell[a], cell[b]
+            x, y = ox + min(xa, xb), oy + min(ya, yb)
+            w, h = abs(xa - xb) + c, abs(ya - yb) + c
+            pieces = {M.STICKERS[a][0], M.STICKERS[b][0]}
+            f.p.append(f'<rect x="{x+1.5:.1f}" y="{y+1.5:.1f}" width="{w-3:.1f}" height="{h-3:.1f}" rx="3" '
+                       f'fill="{fill(a)}" class="ln" stroke-width="1"/>')
+            if pieces & set(hot):
+                f.p.append(f'<rect x="{x+5:.1f}" y="{y+5:.1f}" width="{w-10:.1f}" height="{h-10:.1f}" rx="2" '
+                           f'fill="none" class="hot" stroke-width="2.6"/>')
+            for p in pieces:
+                centre[p] = (x + w / 2, y + h / 2)
+            done |= {a, b}
+    for i, (x, y) in cell.items():
+        if i in done:
+            continue
+        f.p.append(f'<rect x="{ox + x + 1.5:.1f}" y="{oy + y + 1.5:.1f}" width="{c-3}" height="{c-3}" rx="2" '
+                   f'fill="{fill(i)}" class="ln" stroke-width="1"/>')
+    return centre
+
+
+def swap_arrow(f, a, b, bend):
+    """A two-headed arrow from point a to point b, bowed by `bend` (px, to the left of a->b)."""
+    (x0, y0), (x1, y1) = a, b
+    mx, my = (x0 + x1) / 2, (y0 + y1) / 2
+    dx, dy = x1 - x0, y1 - y0
+    ln = math.hypot(dx, dy)
+    cx, cy = mx - dy / ln * bend, my + dx / ln * bend
+    f.p.append(f'<path d="M{x0:.1f},{y0:.1f} Q{cx:.1f},{cy:.1f} {x1:.1f},{y1:.1f}" class="arrow" '
+               f'stroke-width="4.5" stroke-linecap="round"/>')
+    for (px, py), (qx, qy) in (((x0, y0), (cx, cy)), ((x1, y1), (cx, cy))):
+        ang = math.atan2(py - qy, px - qx)
+        f.p.append(f'<path d="M{px + 4*math.cos(ang):.1f},{py + 4*math.sin(ang):.1f} '
+                   f'L{px + 14*math.cos(ang + 2.55):.1f},{py + 14*math.sin(ang + 2.55):.1f} '
+                   f'L{px + 14*math.cos(ang - 2.55):.1f},{py + 14*math.sin(ang - 2.55):.1f} Z" class="head"/>')
+
+
+STEP4_KEEP = FRAME | EDGE_TILE
+FACE_POS = {"F": (0, 0, 1), "B": (0, 0, -1), "R": (1, 0, 0), "L": (-1, 0, 0)}
+
+
+def place_wing(face, side):
+    return [p for p in EDGE_WINGS if M.tile_place(p) == (face, side)][0]
+
+
+def swap_states(seq):
+    before = M.run(seq, M.SOLVED, M.BARS, check=True)
+    after = M.run(seq, before, M.BARS, check=True)
+    assert all(v == k for k, v in M.tile_places(after).items())
+    return before, after
+
+
+def swap_fig(name, key, title, label, cheat=False):
+    seq = M.STEP4[key]
+    before, after = swap_states(seq)
+    (fa, sa), (fb, sb) = M.STEP4_SWAP[key]
+    wa, wb = place_wing(fa, sa), place_wing(fb, sb)
+    hot_b = {wa, wb} | {PARTNER[wa], PARTNER[wb]}
+    c = 17 if cheat else 19
+    size = 9 * c + 8
+    mid = 128 if cheat else 150
+    top = 8 if cheat else 34
+    w = 2 * size + mid + 24
+    h = top + size + (12 if cheat else 34)
+    f = Fig(w, h, label)
+    if not cheat:
+        f.text(w / 2, 22, title, 17, True)
+    x1 = 12 + 4
+    cen = topfold(f, before, x1, top + 4, STEP4_KEEP, hot=hot_b, c=c)
+    x2 = 12 + size + mid + 4
+    topfold(f, after, x2, top + 4, STEP4_KEEP, hot=hot_b, c=c)
+    # arrows from one tile's place to the other's, ending at the edge of the yellow face
+    def edge_pt(wpos):
+        x, y = cen[wpos]
+        n = FACE_POS[M.tile_place(wpos)[0]]
+        k = 1.25 * c
+        return x - n[0] * k, y - n[2] * k
+    pa, pb = edge_pt(wa), edge_pt(wb)
+    bend = 0 if {fa, fb} == {"F", "B"} else (-1.4 * c if sa == "L" else 1.4 * c)
+    swap_arrow(f, pa, pb, bend)
+    lines = split_moves(seq) if len(seq.split()) > 3 else [seq]
+    ym = top + 4 + size / 2
+    fs = 17 if cheat else 16
+    for i, ln in enumerate(lines):
+        f.text(w / 2, ym - 18 - 22 * (len(lines) - 1) + 22 * i, ln, fs, True, mono=True)
+    f.arrow(w / 2 - 44, ym + 4, w / 2 + 44)
+    if not cheat:
+        for x in (x1, x2):
+            f.text(x + size / 2 - 4, top + size + 26, "front", 12, cls="muted")
+    f.save(name)
+
+
+SWAP_FIGS = [
+    ("swapL-fb", "left: front and back", "Left of centre: front and back"),
+    ("swapL-fl", "left: front and left face", "Left of centre: front and left face"),
+    ("swapR-fb", "right: front and back", "Right of centre: front and back"),
+    ("swapR-fr", "right: front and right face", "Right of centre: front and right face"),
+]
+
+
+def fold_goal_fig():
+    """How to read the tiles: the solved top, seen from above with the side rows folded out."""
+    c = 22
+    size = 9 * c + 8
+    w, h = size + 40, size + 56
+    f = Fig(w, h, "The top seen from above, front at the bottom, with each side face's top two rows folded out "
+                  "round it: five long tiles per side. Solved, each side's tiles are its colour. Small pieces "
+                  "inside the yellow face are grey: they don't matter yet.")
+    f.text(w / 2, 20, "Goal of step 4, seen from above", 15, True)
+    topfold(f, M.SOLVED, 20 + 4, 34, STEP4_KEEP, c=c)
+    f.text(w / 2, 34 + size + 14, "front", 12, cls="muted")
+    f.save("fold4.svg")
+
+
 def main():
     """The pictures on the page now (step 1). The step 2 to 4 pictures of the earlier draft
     (tool_fig, cheat_fig, parity_fig, story_fig) come back as the new steps are written."""
@@ -490,7 +719,28 @@ def main():
     blocked_fig()
     face3x3_fig()
     chunks_fig()
-    goal_fig("goal1.svg", "1", "Goal of step 1. Grey pieces don't matter yet.", "Goal of step 1")
+    st1 = M.run("r2 f2", M.SOLVED, M.BARS, check=True)   # some edge-half tiles still down
+    goal_new("goal1.svg", st1, YELLOW_LAYER, "Goal of step 1: the yellow layer of the big 3x3: yellow on top, "
+             "each top corner and edge middle in place with its long tile, side colours matching the centres. "
+             "Grey pieces don't matter yet.", "Goal of step 1")
+    goal_new("goal2.svg", MIX, YELLOW_LAYER, "Goal of step 2: the yellow layer, and the 8 edge-half long tiles "
+             "(orange outline) up next to yellow, in any colour. Grey pieces don't matter yet.", "Goal of step 2",
+             outline=EDGE_TILE)
+    goal_new("goal3.svg", MIX, FRAME, "Goal of step 3: every face's corners, edge middles and centre in its "
+             "colour, like a solved 3x3; the 8 edge-half long tiles (orange outline) still up, in any colour.",
+             "Goal of step 3", outline=EDGE_TILE)
+    goal_new("goal4.svg", M.SOLVED, STEP4_KEEP, "Goal of step 4: the top two rows of every side face solved: "
+             "five long tiles of the face's colour. Grey pieces don't matter yet.", "Goal of step 4")
+    nets_fig()
+    fold_goal_fig()
+    for nm, key, title in SWAP_FIGS:
+        (fa, sa), (fb, sb) = M.STEP4_SWAP[key]
+        where_ = {"F": "front", "B": "back", "L": "left face", "R": "right face"}
+        lab = (f"Seen from above, front at the bottom, side rows folded out. Before: the long tiles "
+               f"{'left' if sa == 'L' else 'right'} of centre on the {where_[fa]} and the {where_[fb]} are "
+               f"swapped (thick outline, arrow). {M.STEP4[key]}. After: both on their own faces.")
+        swap_fig(nm + ".svg", key, title, lab)
+        swap_fig("cheat-" + nm + ".svg", key, title, lab, cheat=True)
     icon_fig()
 
 

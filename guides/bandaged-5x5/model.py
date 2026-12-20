@@ -833,6 +833,97 @@ def parity_swap(a=(-2, -1, 2), b=(2, -1, 2)):
     return tuple(st)
 
 
+
+# ---------------------------------------------------------------- the page now (Boaz's plan, 2026-12-20)
+# Step 1: the yellow layer of the big 3x3 (the beginner guide's steps 1 and 2, two-layer turns).
+# Step 2: the 8 edge-half long tiles up next to yellow (not written yet).
+# Step 3: finish the 3x3: the beginner guide's steps 3 to 6, every face letter two-layer,
+#         the cube held turned over (yellow at the bottom).
+# Step 4: each of the 8 edge-half long tiles onto its own face, by swaps.
+def step3_seqs():
+    """(name, beginner 3x3 sequence) for each sequence step 3 writes out two-layer."""
+    bg = _beginner()
+    return [("middle layer, edge to the right", bg.EDGE_RIGHT),
+            ("middle layer, edge to the left", bg.EDGE_LEFT),
+            ("white cross, line", bg.FRU),
+            ("white cross, dot or L", bg.FUR),
+            ("white cross, swap two edges", bg.SWAP),
+            ("white corners, three round", bg.CYCLE),
+            ("white corners, three round the other way", bg.CYCLE_BACK),
+            ("twist a white corner", bg.TWIST)]
+
+
+STEP3 = [(name, wide(seq)) for name, seq in step3_seqs()]
+
+# Step 4. A long tile left of the centre of its face (seen straight on, yellow on top) is
+# always left of centre, on whatever face it is; the same for right. Each sequence swaps two
+# tiles on one side of centre and keeps the 3x3 solved; small pieces may move.
+STEP4 = {
+    "left: front and back": "F2 r2 F2",
+    "left: front and left face": "F' Uw F' r2 F Uw' F",
+    "right: front and back": "F2 l2 F2",
+    "right: front and right face": "F Uw' F l2 F' Uw F'",
+}
+# The two tiles each one swaps, as (face, side) of their places.
+STEP4_SWAP = {
+    "left: front and back": (("F", "L"), ("B", "L")),
+    "left: front and left face": (("F", "L"), ("L", "L")),
+    "right: front and back": (("F", "R"), ("B", "R")),
+    "right: front and right face": (("F", "R"), ("R", "R")),
+}
+EDGE_TILES = [(p, q) for p, q in BARS if kind(p) == "wing"]   # the 8 edge half + X-centre tiles
+
+
+def tile_place(wing):
+    """(face, side) of the top place of an edge-half tile whose edge half is at `wing`:
+    the side face it is on, and left or right of that face's centre seen straight on."""
+    x, y, z = wing
+    if z == 2:
+        return ("F", "L" if x < 0 else "R")
+    if z == -2:
+        return ("B", "L" if x > 0 else "R")
+    if x == 2:
+        return ("R", "L" if z > 0 else "R")
+    return ("L", "L" if z < 0 else "R")
+
+
+def tile_places(state):
+    """home place of each edge-half tile -> the place it is in now (None if not up)."""
+    loc = where(state)
+    out = {}
+    for p, q in EDGE_TILES:
+        w, xq = loc[p], loc[q]
+        up = w[1] == 2 and xq[1] == 1 and kind(w) == "wing"
+        out[tile_place(p)] = tile_place(w) if up else None
+    return out
+
+
+def step4_solve(state):
+    """Step 4 as the page says: find a tile on the wrong face, turn the whole cube (yellow on
+    top) so its place and the place it belongs are front and back, or front and the left face
+    (left of centre) / front and the right face (right of centre), and swap them."""
+    turns = ["", "y", "y2", "y'"]
+    centre = {f: tuple(2 * c for c in NORMAL[f]) for f in "FRBL"}
+    moves = []
+    for _ in range(8):
+        now = tile_places(state)
+        wrong = [(home, at) for home, at in now.items() if at != home]
+        if not wrong:
+            return state, moves
+        home, at = wrong[0]
+        side = home[1]
+        want = {"F", "B"} if {home[0], at[0]} in ({"F", "B"}, {"L", "R"}) else {"F", side}
+        name = [k for k, v in STEP4_SWAP.items() if v[0][1] == side and {v[0][0], v[1][0]} == want][0]
+        for t in turns:
+            loc = where(run(t)) if t else {c: c for c in centre.values()}
+            seen = {FACE_OF[tuple(c // 2 for c in loc[centre[f]])] for f in (home[0], at[0])}
+            if seen == want:
+                break
+        seq = " ".join(s for s in (t, STEP4[name], invert(t) if t else "") if s)
+        state = run(seq, state, BARS, check=True)
+        moves.append(name)
+    raise AssertionError("step 4 did not finish")
+
 # ---------------------------------------------------------------- checks
 # The page has no sequences of its own yet: step 1 uses the 3x3 beginner guide's,
 # made two-layer (checked by check_step1). The draft's sequences below are kept for the rework.
@@ -919,6 +1010,71 @@ def check_method(n=200, seed=7, solver=None):
           + (", choosing step 2's sequences by the page's colour rules" if solver else ""))
 
 
+def check_step3():
+    """Step 3: each beginner sequence, made two-layer, does to the big 3x3 what it does to a 3x3,
+    and no long tile blocks it, whichever way the cube is held. Then from mixed cubes with the 8
+    edge-half tiles up (in any order), the beginner method with two-layer turns solves the frame
+    and all 8 tiles are still up."""
+    bg = _beginner()
+    for (name, seq), (_, w) in zip(step3_seqs(), STEP3):
+        a, b = to_3x3(run(w), bg), bg.run(seq)
+        # centres: only their place counts (a plain centre has no way round)
+        assert all(a[k] == b[k] if sum(map(abs, k)) > 1 else a[k][0] == b[k][0] for k in b), name
+        for r in WHOLE_TURNS:
+            assert legal(r + " " + w), (name, r)
+    print(f"ok  step 3: the {len(STEP3)} beginner sequences, two-layer, do the same to the big 3x3 and are never blocked")
+    rng = random.Random(5)
+    wide_moves = [f + "w" + s for f in "UDRLFB" for s in ("", "'", "2")] + [m + s for m in "MES" for s in ("", "'", "2")]
+    n = 60
+    for _ in range(n):
+        st = SOLVED
+        for _ in range(4):   # mix the tiles among their places
+            t = rng.choice(["", "y", "y2", "y'"])
+            st = run(" ".join(s for s in (t, rng.choice(list(STEP4.values())), invert(t) if t else "") if s), st, BARS, check=True)
+        st = run(" ".join(rng.choice(wide_moves) for _ in range(40)), st, BARS, check=True)
+        s = Solver(st, bars=BARS)
+        s.frame()
+        assert all(v is not None for v in tile_places(s.st).values())
+    print(f"ok  step 3 solves the frame of {n} random mixes and the 8 edge-half tiles stay up")
+
+
+def check_step4():
+    """Step 4: each swap keeps the frame (corners, edge middles, centres and their tiles),
+    swaps exactly the two tiles it names, and is never blocked with the tiles up. Every
+    order of the 8 tiles comes out solved by the page's rule, in at most 3 swaps per side."""
+    home = {tile_place(p): tile_place(p) for p, q in EDGE_TILES}
+    for name, seq in STEP4.items():
+        st = run(seq, SOLVED, BARS, check=True)
+        assert frame_ok(st), name
+        loc = where(st)
+        assert all(loc[p] == p and loc[q] == q for p, q in BARS if kind(p) != "wing"), name
+        now = tile_places(st)
+        a, b = STEP4_SWAP[name]
+        assert now == {**home, a: b, b: a}, (name, now)
+    print("ok  step 4: the 4 swaps keep the 3x3, swap only the two tiles they name, and are never blocked")
+    # every order of the tiles: build them all from the swaps, then solve each by the page's rule
+    turns = ["", "y", "y2", "y'"]
+    gens = [" ".join(s for s in (t, seq, invert(t) if t else "") if s) for t in turns for seq in STEP4.values()]
+    seen = {tuple(sorted(home.items())): SOLVED}
+    todo = [SOLVED]
+    while todo:
+        st = todo.pop()
+        for g in gens:
+            n = run(g, st, BARS, check=True)
+            key = tuple(sorted(tile_places(n).items()))
+            if key not in seen:
+                seen[key] = n
+                todo.append(n)
+    worst = 0
+    for st in seen.values():
+        end, moves = step4_solve(st)
+        assert tile_places(end) == home and frame_ok(end)
+        for side in "LR":
+            worst = max(worst, sum(1 for m in moves if m.startswith({"L": "left", "R": "right"}[side])))
+    assert len(seen) == 24 * 24 and worst <= 3
+    print(f"ok  step 4: all {len(seen)} orders of the 8 tiles solved by the page's rule, at most {worst} swaps per side")
+
+
 if __name__ == "__main__":
     # basic sanity: each move has order 4, Rw = R r, y = U u E' d' D'
     for mv in "U u Uw D d R r L l F f B b M E S x y z".split():
@@ -939,6 +1095,8 @@ if __name__ == "__main__":
     print("ok  moves")
     check_bars_rule()
     check_step1()
+    check_step3()
+    check_step4()
     print("--- the earlier draft of steps 2 to 4, for the first guess (8 tiles); not on the page:")
     check_tools()
     check_method(n=60)
