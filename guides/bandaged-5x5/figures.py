@@ -179,7 +179,8 @@ def unit(f, st, cx, top_y, hot=(), track=(), show=None, s=13, c=15, label=True):
 
 
 # ---- what is shown in colour --------------------------------------------------
-FRAME = {p for p in M.POSITIONS if M.kind(p) in ("corner", "midge", "centre")} | BAR_HOME
+FRAME = {p for p in M.POSITIONS if M.kind(p) in ("corner", "midge", "centre")}
+FRAME |= {PARTNER[p] for p in FRAME if p in PARTNER}   # pieces joined to the frame by a long tile
 WINGS = {p for p in M.POSITIONS if M.kind(p) == "wing"}
 TOP_W = {p for p in WINGS if p[1] == 2}
 BOT_W = {p for p in WINGS if p[1] == -2}
@@ -284,8 +285,9 @@ def parity_fig():
 
 def solved_fig():
     w, h = 300, 250
-    f = Fig(w, h, "The puzzle solved, seen from the front, right and above. The four top corners and the "
-                  "four top edge middles each share one long tile with the piece under them.")
+    f = Fig(w, h, "The puzzle solved, seen from the front, right and above. On each side face the top two "
+                  "rows are five upright long tiles: each top corner, top edge half and top edge middle "
+                  "shares a tile with the piece under it.")
     cube(f, M.SOLVED, w / 2, 125, 22, bar_line=True)
     f.save("solved.svg")
 
@@ -433,34 +435,16 @@ TOOL_FIGS = [
 
 
 def main():
+    """The pictures on the page now (step 1). The step 2 to 4 pictures of the earlier draft
+    (tool_fig, cheat_fig, parity_fig, story_fig) come back as the new steps are written."""
     os.makedirs(OUT, exist_ok=True)
+    for old in os.listdir(OUT):
+        os.remove(os.path.join(OUT, old))
     solved_fig()
     names_fig()
     notation_fig()
     blocked_fig()
-    story_fig()
-    for key, title in (("1", "Goal of step 1"), ("2a", "Goal of 2a"), ("2b", "Goal of 2b"), ("2c", "Goal of 2c"),
-                       ("3a", "Goal of 3a"), ("3b", "Goal of 3b"), ("4a", "Goal of 4a"), ("4b", "Goal of 4b: solved")):
-        goal_fig(f"goal{key}.svg", key, title + ". Grey pieces don't matter yet.", title)
-    for name, key, title in (("goal2.svg", "2c", "Goal of step 2"), ("goal3.svg", "3b", "Goal of step 3"),
-                             ("goal4.svg", "4b", "Goal of step 4: solved")):
-        goal_fig(name, key, title + ". Grey pieces don't matter yet.", title)
-    for name, step, title in TOOL_FIGS:
-        tr = ((2, -1, 2), (2, -1, -2)) if name == "Q" else None
-        tool_fig(f"tool-{name}.svg", step, M.TOOLS[name], M.TOOL_CYCLE[name], title,
-                 f"{title}. Before: the orange piece is at its start. After: it is in its place. "
-                 f"Moves: {M.TOOLS[name]}", track=tr)
-    parity_fig()
-    for name, step, title in TOOL_FIGS:
-        tr = ((2, -1, 2), (2, -1, -2)) if name == "Q" else None
-        cheat_fig(f"cheat-{name}.svg", step, M.TOOLS[name], M.TOOL_CYCLE[name],
-                  f"{title}. Moves: {M.TOOLS[name]}", track=tr)
-    a, b = (-2, -1, 2), (2, -1, 2)
-    st0 = M.parity_swap()
-    cheat_fig("cheat-parity.svg", "2c", M.PARITY_CASE, None,
-              "Parity: two low halves swapped. d' then Q: F d B D2 B' d' B D2 B' F'",
-              track=(b, a), lines=["d' then Q:", "F d B D2 B'", "d' B D2 B' F'"],
-              st0=st0, st1=M.run(M.PARITY_CASE, st0), hot={a, b})
+    goal_fig("goal1.svg", "1", "Goal of step 1. Grey pieces don't matter yet.", "Goal of step 1")
     icon_fig()
 
 

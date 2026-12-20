@@ -1,41 +1,29 @@
 # Bandaged 5x5
 
-Page: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/ (draft, on branch `claude/band-cube`; not on `main` until Boaz has seen it).
+Page: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/ (in progress: step 1 only).
 
-A 5x5 cube in which some pieces are joined in pairs by one long tile. Boaz bought it in December 2026; no product name was found. The Rubik's wiki [Bandaged Cube](https://rubiks.fandom.com/wiki/Bandaged_Cube) page covers bandaged cubes in general (the BiCube; "a bunch of 4x4 and 5x5 mods"), but not this one.
+A 5x5 cube in which some pieces are joined in pairs by one long tile; the tiles move with their pieces. Boaz bought it in December 2026; no product name was found. The Rubik's wiki [Bandaged Cube](https://rubiks.fandom.com/wiki/Bandaged_Cube) page covers bandaged cubes in general, not this one.
 
-## What the photo shows, and what is assumed
+## The long tiles (from Boaz's photos)
 
-- Boaz's photo (2026-12-19, scrambled) shows two long tiles. With the scheme yellow top, white bottom, blue front, green back, red right, orange left, they are: the right face's top edge middle + the T-centre under it, and the top right-back corner + the edge half under it (tiles on both the right and back faces).
-- Boaz: "two rows on each face are banded" (the photo had them at the bottom of his view).
-- **Assumed (`BARS` in `model.py`):** every top corner is joined to the edge half under it, and every top edge middle to the T-centre under it: 8 long tiles. So when solved, the top two layers turn only together. Stated on the page and in this file. **Not confirmed: ask Boaz for photos of all six faces.** If the layout differs, the edge sequences need a new search (the X- and T-centre lifts only need their turns to stay legal).
-- Also assumed: the long tiles join pieces only of the two kinds seen (corner + edge half, edge middle + T-centre).
+- Six photos of the scrambled puzzle (2026-12-20) show 16 long tiles: 4 corner + edge half (each a tile on both of its faces), 4 edge middle + T-centre, 8 edge half + X-centre.
+- Every tile is red, blue, green or orange, and each of those colours has 2 corner tiles, 1 edge-middle tile and 2 edge-half tiles; a corner tile's third sticker is yellow. **Read from that:** solved, the top two rows of each side face are five upright tiles (every top corner, top edge half and top edge middle joined to the piece under it). `BARS` in `model.py`. Boaz has never solved it, so this is not confirmed; it is stated on the page.
+- The first guess (one photo, 2026-12-19) had only the 8 corner and edge-middle tiles (`BARS_GUESS`). A full draft of steps 2 to 4 was built for it (`TOOLS`, `Solver` in `model.py`; the page as it was is in commit `bee8f1b` on branch `claude/band-cube`). With the 16 tiles, 10 of its 18 sequences are blocked, so it is not on the page. Kept for the rework.
 
 ## Facts the model checks (`python3 model.py`)
 
-- A long tile always lies across exactly one outer cut (between an outer layer and the layer next to it). So two-layer turns (`Rw`, …) and middle-layer turns (`M`, `E`, `S`) are never blocked, wherever the tiles are (all 48 places checked).
-- Every sequence on the page moves exactly three pieces and puts everything else back, and none of its turns is blocked when the frame is solved (18 sequences, 8 of them also backwards).
-- Parity: `d'` turns the four low edge halves round (an odd permutation) and moves no frame piece; the page's parity case (front low halves swapped) is fixed by `d'` then Q.
-- The whole method solves 200 random legal scrambles (`Solver`), and 100 more choosing step 2's sequences only by the page's colour rules (`ReaderSolver`: "yellow down → A, yellow facing you → B", "white facing left → V", …).
-- Step 1 uses the 3x3 beginner guide's own solver (`../beginner-3x3/model.py`), with every face turn made wide. That solver fails on some held-turned starts, so the model first turns the cube so its centres are home.
+- A long tile of any of the three kinds always lies across exactly one outer cut (between an outer layer and the layer next to it). So two-layer turns and middle-layer turns are never blocked (all 96 places checked).
+- Step 1 (the 3x3 beginner guide's own solver, `../beginner-3x3/model.py`, with every face turn made two-layer) solves the frame of 200 random scrambles of the 16-tile puzzle, with no turn blocked; the corner and edge-middle tiles are then home. That solver fails on some held-turned starts, so the model first turns the cube so its centres are home.
+- The earlier draft's checks, against `BARS_GUESS`.
 
-## The method
+## Plan (Boaz, 2026-12-20: publish and go step by step)
 
-1. **Frame**: the 3x3 beginner guide with two-layer turns. Ends yellow on top, all long tiles home.
-2. **Edge halves**, bottom as the store. 2a top (A, B, C and their mirrors), 2b bottom (V and mirror), 2c the 4 low halves (Q; parity `d'`). The upper halves of the upright edges are joined to the top corners, so they are already in place.
-3. **X-centres**, lifted from the bottom: top (XU), then each side held in front (XFR, XFL, XUR, XUL). A lift done backwards drops a piece to the bottom. The bottom comes out by itself.
-4. **T-centres** the same way (TU; TFR, TFL, TFD). Each side's upper T-centre is joined to its edge middle.
-
-About 650 to 1000 turns per solve in the model.
+1. Frame (on the page).
+2. The 8 edge half + X-centre pairs home, each moved as one piece. To be worked out.
+3. The rest (12 free edge halves, 16 X-centres, 20 T-centres) with sequences the 16 tiles don't block.
 
 ## Files
 
-- `model.py`: sticker model, moves, long tiles, the sequences (`TOOLS`, `TOOL_CYCLE`, `CHECKS`), the solvers and the checks.
-- `figures.py`: draws every picture in `img/` (cube from front, right and above, with its bottom face under it as seen when tipped up), including the cheat sheet's `cheat-*.svg` and `icon.svg`. Run `python3 figures.py`, then bump `?v=` on the pages.
-- `cheat-sheet.html`: every sequence on one page; passes `tools/cheat-sheet-fit.js`.
-
-## Open (2026-12-19)
-
-- Photos of all six faces, to confirm the layout of the long tiles.
-- Not yet tried on the real puzzle.
-- The method is long (it moves pieces three at a time). Shorter ways may exist once the layout is known.
+- `model.py`: sticker model, moves, long tiles, the solvers and the checks.
+- `figures.py`: draws the pictures in `img/` (it empties `img/` first). Run `python3 figures.py`, then bump `?v=` on the pages.
+- `cheat-sheet.html`: the steps so far; passes `tools/cheat-sheet-fit.js`.

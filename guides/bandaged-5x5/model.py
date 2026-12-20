@@ -232,13 +232,13 @@ def neighbours(p):
 
 
 def all_bar_slots():
-    """Every possible bar of the two kinds seen, as (piece, piece, face it shows on)."""
+    """Every possible bar of the three kinds seen, as (piece, piece, face it shows on)."""
     out = []
     for p in POSITIONS:
-        if kind(p) not in ("corner", "midge"):
+        if kind(p) not in ("corner", "midge", "wing"):
             continue
         for q in neighbours(p):
-            if (kind(p), kind(q)) in (("corner", "wing"), ("midge", "t")):
+            if (kind(p), kind(q)) in (("corner", "wing"), ("midge", "t"), ("wing", "x")):
                 # the tile is on a face both pieces share
                 for ax in range(3):
                     if abs(p[ax]) == 2 and p[ax] == q[ax]:
@@ -272,13 +272,21 @@ def random_layout(rng, n_corner=3, n_midge=3):
             return bars
 
 
-# The layout of the bars when solved. ASSUMED (README.md): Boaz's photo shows
-# two bars, both joining a top piece to the piece under it (a corner + the
-# wing under it on the right-back upright edge; the right edge middle + the
-# T-centre under it). "Two rows on each face are banded": we take it that
-# every top corner and every top edge middle is joined to the piece under it,
-# so the top two layers turn only together when the puzzle is solved.
-BARS = sorted({(p, q) for p, q, a in all_bar_slots() if p[1] == 2 and q[1] == 1})
+# The layout of the long tiles when solved, read from Boaz's six photos of his
+# scrambled puzzle (2026-12-20): 16 tiles, all red, blue, green or orange, each
+# colour with 2 corner tiles, 1 edge-middle tile and 2 edge-half tiles. So,
+# solved, the top two rows of each side face are five upright tiles: every
+# top corner, top edge half and top edge middle is joined to the piece under it
+# (a corner to an edge half, an edge half to an X-centre, an edge middle to a
+# T-centre). Not yet seen solved (README.md).
+BARS = sorted((p, (p[0], 1, p[2])) for p in POSITIONS
+              if p[1] == 2 and max(abs(p[0]), abs(p[2])) == 2)
+
+# The first guess (one photo, 2026-12-19): only the corner and edge-middle tiles.
+# The earlier draft of steps 2 to 4 (TOOLS below) was built for it; it is kept
+# for the rework and is not on the page.
+BARS_GUESS = sorted({(p, q) for p, q, a in all_bar_slots()
+                     if p[1] == 2 and q[1] == 1 and kind(p) in ("corner", "midge")})
 
 
 # ---------------------------------------------------------------- big 3x3
@@ -471,7 +479,7 @@ class Solver:
 
     def __init__(self, state, bars=None):
         self.st = state
-        self.bars = BARS if bars is None else bars
+        self.bars = BARS_GUESS if bars is None else bars
         self.moves = []
         self.used = {}
 
@@ -825,6 +833,8 @@ def parity_swap(a=(-2, -1, 2), b=(2, -1, 2)):
 
 
 # ---------------------------------------------------------------- checks
+# The page has no sequences of its own yet: step 1 uses the 3x3 beginner guide's,
+# made two-layer (checked by check_step1). The draft's sequences below are kept for the rework.
 CHECKS = [(name, TOOLS[name]) for name in TOOLS]
 # also on the page: Q backwards, and each centre lift backwards (to drop a piece to the bottom)
 BACKWARDS = ["Q", "XFR", "XFL", "XUR", "XUL", "TFR", "TFL", "TFD"]
@@ -833,7 +843,7 @@ CHECKS += [("parity", PARITY), ("parity case", PARITY_CASE)]
 
 
 def check_bars_rule():
-    """Wide turns and middle-layer turns never split a bar of the two kinds seen,
+    """Wide turns and middle-layer turns never split a bar of the three kinds seen,
     wherever it is; a bar always lies across exactly one outer cut."""
     slots = all_bar_slots()
     wide_mid = [b + s for b in ("Uw", "Dw", "Rw", "Lw", "Fw", "Bw", "M", "E", "S") for s in ("", "'", "2")]
@@ -850,32 +860,47 @@ def check_bars_rule():
     print(f"ok  wide and middle-layer turns are never blocked ({len(seen)} places a bar can be)")
 
 
+def check_step1(n=200, seed=3):
+    """Step 1 on the page: the 3x3 beginner method with two-layer turns solves the
+    frame from any scramble the 16 long tiles allow, and no tile blocks a turn.
+    Then the tiles joined to corners and edge middles are home."""
+    rng = random.Random(seed)
+    for _ in range(n):
+        s = Solver(scramble(rng, bars=BARS), bars=BARS)
+        s.frame()
+        loc = where(s.st)
+        assert all(loc[q] == q for p, q in BARS if kind(p) in ("corner", "midge"))
+    print(f"ok  step 1 (the 3x3 beginner method, two-layer turns) solves the frame of {n} random mixes "
+          f"of the puzzle with its 16 long tiles; no turn blocked")
+
+
 def check_tools():
+    """The earlier draft of steps 2 to 4, for the first guess at the tiles (not on the page)."""
     for name, seq in CHECKS:
         if name not in TOOL_CYCLE:
             continue
         s, t, b = TOOL_CYCLE[name]
         assert tool_cycle(seq) == {s: t, t: b, b: s}, name
-        assert legal(seq), name
+        assert legal(seq, bars=BARS_GUESS), name
         # the bars come back home, so the frame stays solved
         assert frame_ok(run(seq)), name
     print(f"ok  {len(TOOL_CYCLE)} sequences each move exactly three pieces, and no long tile blocks them")
     for name in BACKWARDS:
         s, t, b = TOOL_CYCLE[name]
         seq = dict(CHECKS)[name + "'"]
-        assert tool_cycle(seq) == {t: s, s: b, b: t} and legal(seq), name
+        assert tool_cycle(seq) == {t: s, s: b, b: t} and legal(seq, bars=BARS_GUESS), name
     print(f"ok  {len(BACKWARDS)} sequences done backwards send the piece back down, and no long tile blocks them")
     # parity: d turns the four low halves of the upright edges round, and nothing else among the edges
     c = tool_cycle(PARITY)
     assert {p for p in c if kind(p) == "wing"} == {p for p in POSITIONS if kind(p) == "wing" and p[1] == -1}
-    assert not any(kind(p) in ("corner", "midge") for p in c) and legal(PARITY)
+    assert not any(kind(p) in ("corner", "midge") for p in c) and legal(PARITY, bars=BARS_GUESS)
     print("ok  the parity turn d' moves the four low edge halves round (an odd swap) and no frame piece")
     st = parity_swap()
-    st = run(PARITY_CASE, st, BARS, check=True)
+    st = run(PARITY_CASE, st, BARS_GUESS, check=True)
     assert all(st[i] == i for p in POSITIONS if kind(p) in ("wing", "corner", "midge", "centre") for i in PIECE_ST[p])
     print("ok  the parity case on the page (front low halves swapped) is fixed by d' then Q")
     # the bottom turns D are free in Steps 3 and 4: they never meet a bar
-    assert all(legal(m) for m in ("D", "D'", "D2", "d", "d'", "d2"))
+    assert all(legal(m, bars=BARS_GUESS) for m in ("D", "D'", "D2", "d", "d'", "d2"))
     assert not any(kind(p) in ("wing", "x", "t") and p[1] > -2 for p in tool_cycle("D"))
     print("ok  D and d are never blocked when solved; D moves only bottom pieces")
 
@@ -884,7 +909,7 @@ def check_method(n=200, seed=7, solver=None):
     rng = random.Random(seed)
     lengths, parity = [], 0
     for _ in range(n):
-        s = (solver or Solver)(scramble(rng))
+        s = (solver or Solver)(scramble(rng, bars=BARS_GUESS))
         s.solve()
         lengths.append(len(s.moves))
         parity += s.used.get("parity", 0) > 0
@@ -912,6 +937,11 @@ if __name__ == "__main__":
     assert facelet(s, "U", 5, 5) == "F"
     print("ok  moves")
     check_bars_rule()
+    check_step1()
+    print("--- the earlier draft of steps 2 to 4, for the first guess (8 tiles); not on the page:")
     check_tools()
-    check_method()
-    check_method(n=100, seed=11, solver=ReaderSolver)
+    check_method(n=60)
+    check_method(n=40, seed=11, solver=ReaderSolver)
+    blocked = [k for k, v in TOOLS.items() if not legal(v, bars=BARS)]
+    print(f"    with the 16 tiles of the photos, {len(blocked)} of its {len(TOOLS)} sequences are blocked: "
+          + " ".join(blocked))

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bandaged 5x5: How to Solve It</title>
-<meta name="description" content="How to solve a bandaged 5x5 cube, where long tiles join the top corners and top edge middles to the pieces under them: four steps with pictures. Every sequence is checked on a computer model.">
+<meta name="description" content="How to solve a bandaged 5x5 cube, where long tiles join pairs of pieces: step 1, the frame like a 3x3, with pictures. The next steps are being worked out. Every move is checked on a computer model.">
 <link rel="canonical" href="https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/style.css">
@@ -13,281 +13,99 @@
 <main>
   <div class="crumb"><a href="../">← All puzzles</a><a class="print-btn" href="cheat-sheet.html">Cheat sheet</a></div>
   <h1>Bandaged 5x5: How to Solve It</h1>
-  <p class="credit"><strong>Credit.</strong> Step 1 is the <a href="../beginner-3x3/">3x3 beginner guide</a> on this site, done with two-layer turns. The idea of a bandaged cube (pieces joined so some turns are blocked) is described on the Rubik's wiki <a href="https://rubiks.fandom.com/wiki/Bandaged_Cube">Bandaged Cube</a> page. No guide for this puzzle was found, so steps 2 to 4 were worked out with <a href="https://claude.ai/code">Claude Code</a> for Boaz's puzzle (December 2026). Every sequence is checked on a computer model (<a href="model.py">model.py</a>), and every picture is drawn from it.</p>
-  <p class="lead"><strong>Goal: every face one colour.</strong> Solve it like a big 3x3 first, then put the small pieces in with short sequences that the long tiles never block.</p>
-  <p class="note"><strong>Draft, not yet checked on the real puzzle.</strong> The model assumes where the long tiles are (see <a href="#puzzle">The puzzle</a>). Boaz's photo shows two of them; the others are a guess.</p>
-  <figure style="max-width:300px"><img src="img/solved.svg?v=1219a" alt="The puzzle solved, seen from the front, right and above: yellow top, blue front, red right. Eight long tiles, outlined in orange, each cover the top corner or top edge middle sticker and the sticker under it."><figcaption>Solved. The long tiles (orange outline) join each top corner and top edge middle to the piece under it.</figcaption></figure>
+  <p class="credit"><strong>Credit.</strong> Step 1 is the <a href="../beginner-3x3/">3x3 beginner guide</a> on this site, done with two-layer turns. The idea of a bandaged cube (pieces joined so some turns are blocked) is described on the Rubik's wiki <a href="https://rubiks.fandom.com/wiki/Bandaged_Cube">Bandaged Cube</a> page. No guide for this puzzle was found, so the method is being worked out with <a href="https://claude.ai/code">Claude Code</a> for Boaz's puzzle, step by step (December 2026). Every move is checked on a computer model (<a href="model.py">model.py</a>), and every picture is drawn from it.</p>
+  <p class="lead"><strong>Goal: every face one colour.</strong> Solve it like a big 3x3 first, with two-layer turns, which the long tiles never block. Then put the small pieces in.</p>
+  <p class="note"><strong>In progress.</strong> Step 1 is here. The next steps come one at a time, as each is tried on the real puzzle.</p>
+  <figure style="max-width:300px"><img src="img/solved.svg?v=1220a" alt="The puzzle solved, seen from the front, right and above: yellow top, blue front, red right. On each side face the top two rows are five upright long tiles, outlined in orange."><figcaption>Solved (as read from the photos). On each side face the top two rows are five long tiles (orange outline).</figcaption></figure>
 
   <nav class="toc-box" id="contents" aria-labelledby="contents-title">
   <h2 id="contents-title">Contents</h2>
   <ol class="toc">
-    <li><a href="#cheat-sheet">Cheat sheet: every sequence on one page, to print</a></li>
+    <li><a href="#cheat-sheet">Cheat sheet: to print</a></li>
     <li><a href="#puzzle">The puzzle</a>
       <ol>
         <li><a href="#pieces">The pieces</a></li>
         <li><a href="#tiles">The long tiles</a></li>
       </ol></li>
     <li><a href="#moves">How to hold it, and the moves</a></li>
-    <li><a href="#story">The story: all 4 steps</a></li>
+    <li><a href="#story">The story</a></li>
     <li><a href="#step1">Step 1: the frame, like a 3x3</a></li>
-    <li><a href="#step2">Step 2: the edge halves</a>
-      <ol>
-        <li><a href="#step2a">2a. The top edges</a></li>
-        <li><a href="#step2b">2b. The bottom edges</a></li>
-        <li><a href="#step2c">2c. The low halves of the upright edges</a></li>
-      </ol></li>
-    <li><a href="#step3">Step 3: the X-centres</a>
-      <ol>
-        <li><a href="#step3a">3a. The top</a></li>
-        <li><a href="#step3b">3b. The sides (the bottom follows)</a></li>
-      </ol></li>
-    <li><a href="#step4">Step 4: the T-centres</a>
-      <ol>
-        <li><a href="#step4a">4a. The top</a></li>
-        <li><a href="#step4b">4b. The sides (the bottom follows)</a></li>
-      </ol></li>
     <li><a href="#sources">Sources and assumptions</a></li>
   </ol>
   </nav>
 
   <h2 id="cheat-sheet">Cheat sheet</h2>
-  <p>Every sequence on one printable page, with pictures: <a href="cheat-sheet.html"><strong>open the cheat sheet</strong></a>, then print it from your browser.</p>
+  <p>The steps so far on one printable page: <a href="cheat-sheet.html"><strong>open the cheat sheet</strong></a>, then print it from your browser.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h2 id="puzzle">The puzzle</h2>
-  <p>A 5x5 cube (5 layers each way) in which some pieces are joined in pairs by one long tile. A turn that would pull a pair apart is blocked.</p>
+  <p>A 5x5 cube (5 layers each way) in which some pieces are joined in pairs by one long tile. The tiles move with their pieces. A turn that would pull a pair apart is blocked.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h3 id="pieces">The pieces</h3>
-  <figure style="max-width:460px"><img src="img/names.svg?v=1219a" alt="One face of the 5 by 5, labelled: corners at the four corners; between them on each side an edge half, the edge middle, another edge half; inside, four X-centres on the diagonals, four T-centres next to the centre, and the centre in the middle."><figcaption>One face. Each edge has a middle and two halves; inside are the X-centres, the T-centres and the centre.</figcaption></figure>
+  <figure style="max-width:460px"><img src="img/names.svg?v=1220a" alt="One face of the 5 by 5, labelled: corners at the four corners; between them on each side an edge half, the edge middle, another edge half; inside, four X-centres on the diagonals, four T-centres next to the centre, and the centre in the middle."><figcaption>One face. Each edge has a middle and two halves; inside are the X-centres, the T-centres and the centre.</figcaption></figure>
   <ul>
     <li>The <strong>centres</strong> never move, so each one gives its face's colour. The scheme here: yellow top, white bottom, blue front, green back, red right, orange left.</li>
     <li><strong>Corners, edge middles and centres</strong> together make the <strong>frame</strong>. On its own the frame is a 3x3.</li>
-    <li>The <strong>edge halves</strong> come in pairs on each edge. The two halves of an edge look alike but are mirror images: each fits only one side, the right way round.</li>
   </ul>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h3 id="tiles">The long tiles</h3>
-  <p>A long tile joins two pieces. Two kinds are on the puzzle: a <strong>corner and the edge half next to it</strong>, and an <strong>edge middle and the T-centre next to it</strong>. Each tile lies across the cut between an outer layer and the layer next to it.</p>
+  <p>Boaz's puzzle has 16 long tiles, of three kinds:</p>
   <ul>
-    <li><strong>Always free:</strong> two-layer turns (<code>Rw</code>, <code>Uw</code>, …) and the middle layers (<code>M</code>, <code>E</code>, <code>S</code>). No long tile crosses their cuts.</li>
+    <li>4 join a <strong>corner</strong> and the edge half next to it (a tile on each of its two faces);</li>
+    <li>4 join an <strong>edge middle</strong> and the T-centre next to it;</li>
+    <li>8 join an <strong>edge half</strong> and the X-centre next to it.</li>
+  </ul>
+  <p>All of them are red, blue, green or orange, and each of those faces has the same five. So, solved, they are the <strong>top two rows of each side face</strong>, around the yellow face (picture above). This is read from photos of the scrambled puzzle; it hasn't been seen solved yet.</p>
+  <ul>
+    <li><strong>Always free:</strong> two-layer turns (<code>Rw</code>, <code>Uw</code>, …) and the middle layers (<code>M</code>, <code>E</code>, <code>S</code>). A long tile never crosses their cuts.</li>
     <li><strong>Sometimes blocked:</strong> an outer layer alone (<code>U</code>) or the second layer alone (<code>u</code>), when a long tile crosses that cut.</li>
   </ul>
-  <p><strong>Assumed:</strong> when solved, every top corner and every top edge middle is joined to the piece under it (8 long tiles), so the top two layers turn only together. Boaz's photo shows two of these tiles (a corner on the right-back upright edge, and the right face's top edge middle), and he wrote that two rows of each face are bandaged. If yours are elsewhere, the method needs other sequences: please send photos of all six faces.</p>
-  <figure style="max-width:460px"><img src="img/blocked.svg?v=1219a" alt="Two solved cubes. Left: U, with the top layer coloured and the long tiles outlined: they reach into the second layer, so U is blocked. Right: Uw, the top two layers coloured: they turn freely."><figcaption>Solved, <code>U</code> alone is blocked; <code>Uw</code> (the top two layers) turns.</figcaption></figure>
+  <figure style="max-width:460px"><img src="img/blocked.svg?v=1220a" alt="Two solved cubes. Left: U, with the top layer coloured and the long tiles outlined: they reach into the second layer, so U is blocked. Right: Uw, the top two layers coloured: they turn freely."><figcaption>Solved, <code>U</code> alone is blocked; <code>Uw</code> (the top two layers) turns.</figcaption></figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h2 id="moves">How to hold it, and the moves</h2>
-  <p><strong>From step 2 on, hold the cube yellow on top.</strong> The front face is whichever side faces you; a step says when to turn the whole cube.</p>
   <ul>
     <li><code>U D R L F B</code>: the outer layer of that face, a quarter turn clockwise as you look at that face. <code>'</code> = the other way, <code>2</code> = a half turn.</li>
-    <li><code>u d r l f b</code>: the <strong>second</strong> layer alone, turned like its face.</li>
-    <li><code>Uw Dw Rw Lw Fw Bw</code>: outer and second layer together (step 1 only).</li>
-    <li><code>M</code> <code>E</code> <code>S</code>: the middle layer, turned like <code>L</code>, <code>D</code> and <code>F</code>.</li>
-    <li><code>y</code>: the whole cube, like <code>U</code>. Used only to choose which face is in front.</li>
+    <li><code>Uw Dw Rw Lw Fw Bw</code>: the outer layer and the one next to it, together. Step 1 uses only these.</li>
+    <li><code>u d r l f b</code>: the <strong>second</strong> layer alone, turned like its face. <code>M</code> <code>E</code> <code>S</code>: the middle layer, turned like <code>L</code>, <code>D</code> and <code>F</code>. For the next steps.</li>
+    <li><code>y</code>: the whole cube, like <code>U</code>.</li>
   </ul>
-  <figure><img src="img/notation.svg?v=1219a" alt="Eleven small cubes, each with one layer in colour and an arrow showing which way it turns: R, r, Rw, M, D, d, E, F, f, S and y."><figcaption>The moves. The layer that turns is in colour; the arrow shows where its stickers go.</figcaption></figure>
-  <p><strong>The bottom in the pictures.</strong> Under each cube is its bottom face, drawn as you see it if you tip the top away from you: the bottom faces you, its front edge on top, right still on the right.</p>
+  <figure><img src="img/notation.svg?v=1220a" alt="Eleven small cubes, each with one layer in colour and an arrow showing which way it turns: R, r, Rw, M, D, d, E, F, f, S and y."><figcaption>The moves. The layer that turns is in colour; the arrow shows where its stickers go.</figcaption></figure>
+  <p><strong>The bottom in the pictures.</strong> Under a cube is its bottom face, drawn as you see it if you tip the top away from you: the bottom faces you, its front edge on top, right still on the right.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
-  <h2 id="story">The story: all 4 steps</h2>
-  <p>First solve the frame as a big 3x3, with two-layer turns that are never blocked. Then the frame stays solved and every long tile is back home: from then on, the sequences put the small pieces in, three at a time. Each sequence moves exactly three pieces and puts everything else back, so no step undoes an earlier one.</p>
-  <figure><img src="img/story.svg?v=1219a" alt="Four cubes, each with its bottom face under it. 1 Frame: corners, edge middles and centres coloured, the rest grey. 2 Edges: the edge halves coloured too. 3 X-centres: only the T-centres still grey. 4 T-centres: solved."><figcaption>The four steps. Grey: doesn't matter yet.</figcaption></figure>
+  <h2 id="story">The story</h2>
   <table>
     <tr><th>Step</th><th>Starts from</th><th>Goal when done</th><th>Parity?</th></tr>
-    <tr><td><a href="#step1">1. Frame</a></td><td>A scramble</td><td>Corners, edge middles and centres solved, like a 3x3. The long tiles are home.</td><td>No</td></tr>
-    <tr><td><a href="#step2">2. Edge halves</a>: 2a top, 2b bottom, 2c low upright</td><td>Step 1</td><td>Every edge one colour on each face</td><td><a href="#step2c">Yes, in 2c</a>: two low halves swapped</td></tr>
-    <tr><td><a href="#step3">3. X-centres</a>: 3a top, 3b sides</td><td>Step 2</td><td>The X-centres of each face its colour</td><td>No (same-colour X-centres look alike)</td></tr>
-    <tr><td><a href="#step4">4. T-centres</a>: 4a top, 4b sides</td><td>Step 3</td><td>Solved</td><td>No</td></tr>
+    <tr><td><a href="#step1">1. Frame</a></td><td>A scramble</td><td>Corners, edge middles and centres solved, like a 3x3. The tiles joined to them are home.</td><td>No</td></tr>
+    <tr><td>2. Edge halves and X-centres joined by tiles</td><td>Step 1</td><td>The 8 such pairs home: the top two rows of each side face done</td><td>Being worked out</td></tr>
+    <tr><td>3. The rest</td><td>Step 2</td><td>Solved</td><td>Being worked out</td></tr>
   </table>
+  <p>Steps 2 and 3 are not written yet. After step 1 every long tile that crosses into the top layer is home, which leaves the free pieces to be moved with short sequences.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h2 id="step1">Step 1: the frame, like a 3x3</h2>
   <p><strong>Goal: the corners, edge middles and centres solved, as on a 3x3.</strong> Starts from a scramble.</p>
   <ul>
     <li><strong>Matters:</strong> corners, edge middles, centres. The pieces joined to them by long tiles come along.</li>
-    <li><strong>Doesn't matter:</strong> edge halves, X-centres, T-centres.</li>
+    <li><strong>Doesn't matter:</strong> the other edge halves, X-centres and T-centres.</li>
   </ul>
-  <figure style="max-width:220px"><img src="img/goal1.svg?v=1219a" alt="The goal of step 1: corners, edge middles and centres in their colours, with the long tiles; edge halves, X-centres and T-centres grey. The bottom face below: its corners, edge middles and centre white."><figcaption>The goal of step 1. Grey: doesn't matter yet.</figcaption></figure>
+  <figure style="max-width:220px"><img src="img/goal1.svg?v=1220a" alt="The goal of step 1: corners, edge middles and centres in their colours, with the long tiles joined to them; everything else grey. The bottom face below: its corners, edge middles and centre white."><figcaption>The goal of step 1. Grey: doesn't matter yet.</figcaption></figure>
   <p>Follow the <a href="../beginner-3x3/">3x3 beginner guide</a>, and:</p>
   <ul>
     <li>Turn <strong>two layers</strong> for every face turn: <code>Uw</code> for <code>U</code>, <code>Rw</code> for <code>R</code>, and so on. The long tiles never block these.</li>
     <li>Look only at the corners, the edge middles and the centres. A 3x3 "edge" is the edge middle.</li>
   </ul>
-  <p>It ends with yellow on top. Keep yellow on top from here on.</p>
-  <p class="back"><a href="#contents">↑ Contents</a></p>
-
-  <h2 id="step2">Step 2: the edge halves</h2>
-  <p><strong>Goal: every edge one colour on each face.</strong> Starts from step 1.</p>
-  <ul>
-    <li><strong>Matters:</strong> the edge halves. The frame stays solved.</li>
-    <li><strong>Doesn't matter:</strong> X-centres and T-centres.</li>
-  </ul>
-  <figure style="max-width:220px"><img src="img/goal2.svg?v=1219a" alt="The goal of step 2: frame and all edge halves in their colours; X-centres and T-centres grey."><figcaption>The goal of step 2. Grey: doesn't matter yet.</figcaption></figure>
-  <p>The upper halves of the four upright edges are joined to the top corners, so they are already in place. That leaves 20 halves: 8 on top (2a), 8 at the bottom (2b) and the 4 low halves of the upright edges (2c). The bottom layer is the store: pieces wait there until they go up.</p>
-  <p><strong>Pick the right half.</strong> An edge has two halves of the same colours. They are mirror images: only one fits a place the right way round. Each case below says which way the colours face.</p>
-  <p class="back"><a href="#contents">↑ Contents</a></p>
-
-  <h3 id="step2a">2a. The top edges</h3>
-  <p><strong>Goal: the 8 halves of the top edges in place.</strong> Starts from step 1.</p>
-  <ul>
-    <li><strong>Matters:</strong> the top edges; the frame.</li>
-    <li><strong>Doesn't matter:</strong> the bottom and the low edge halves, the centres.</li>
-  </ul>
-  <figure style="max-width:220px"><img src="img/goal2a.svg?v=1219a" alt="The goal of 2a: the frame and the 8 top edge halves in colour; the bottom edge halves, low edge halves and centres grey."><figcaption>The goal of 2a. Grey: doesn't matter yet.</figcaption></figure>
-  <p><strong>Turn the cube (<code>y</code>) so the place you fill is in the top front edge.</strong> It is the right half or the left half. For the right half use A, B or C; for the left half use the same sequence mirrored. Find the piece (yellow and the front colour):</p>
-  <div class="grid2">
-  <figure><img src="img/tool-A.svg?v=1219a" alt="Before: the piece, outlined orange, in the bottom front edge, left half, yellow facing down. After F2 r B2 r' F2 r B2 r': it is in the top front edge, right half."><figcaption><strong>A</strong> <code>F2 r B2 r' F2 r B2 r'</code>: bottom front edge, <strong>left</strong> half, <strong>yellow down</strong>.</figcaption></figure>
-  <figure><img src="img/tool-B.svg?v=1219a" alt="Before: the piece in the bottom front edge, right half, yellow facing front. After D2 F d' F' D2 F d F': it is in the top front edge, right half."><figcaption><strong>B</strong> <code>D2 F d' F' D2 F d F'</code>: bottom front edge, <strong>right</strong> half, <strong>yellow facing you</strong>.</figcaption></figure>
-  <figure><img src="img/tool-C.svg?v=1219a" alt="Before: the piece in the front-right upright edge, low half, yellow facing right. After F' r B2 r' F r B2 r': it is in the top front edge, right half."><figcaption><strong>C</strong> <code>F' r B2 r' F r B2 r'</code>: front-right upright edge, low half, yellow facing right.</figcaption></figure>
-  </div>
-  <div class="grid2">
-  <figure><img src="img/tool-Am.svg?v=1219a" alt="Before: the piece in the bottom front edge, right half, yellow facing down. After F2 l' B2 l F2 l' B2 l: it is in the top front edge, left half."><figcaption><strong>A mirrored</strong> <code>F2 l' B2 l F2 l' B2 l</code>: bottom front edge, <strong>right</strong> half, <strong>yellow down</strong>.</figcaption></figure>
-  <figure><img src="img/tool-Bm.svg?v=1219a" alt="Before: the piece in the bottom front edge, left half, yellow facing front. After D2 F' d F D2 F' d' F: it is in the top front edge, left half."><figcaption><strong>B mirrored</strong> <code>D2 F' d F D2 F' d' F</code>: bottom front edge, <strong>left</strong> half, <strong>yellow facing you</strong>.</figcaption></figure>
-  <figure><img src="img/tool-Cm.svg?v=1219a" alt="Before: the piece in the front-left upright edge, low half, yellow facing left. After F l' B2 l F' l' B2 l: it is in the top front edge, left half."><figcaption><strong>C mirrored</strong> <code>F l' B2 l F' l' B2 l</code>: front-left upright edge, low half, yellow facing left.</figcaption></figure>
-  </div>
-  <p><strong>The recipe</strong>, for each top place (here the right half; for the left half use the mirrored sequences):</p>
-  <ol>
-    <li><strong>In the bottom:</strong> spin the bottom (<code>D</code>) until the piece is in the bottom front edge. Yellow down (left half): <code>F2 r B2 r' F2 r B2 r'</code> (A). Yellow facing you (right half): <code>D2 F d' F' D2 F d F'</code> (B). Then spin the bottom back.</li>
-    <li><strong>Low in an upright edge:</strong> turn <code>d</code> until it is low in the front-right upright edge. Then <code>F' r B2 r' F r B2 r'</code> (C), and turn <code>d</code> back.</li>
-    <li><strong>In another top place:</strong> turn the cube so that place is in the top front edge, and do A there (<code>F2 r B2 r' F2 r B2 r'</code> for a right half, <code>F2 l' B2 l F2 l' B2 l</code> for a left half). The piece drops into the bottom; go on with case 1.</li>
-  </ol>
-  <p class="back"><a href="#contents">↑ Contents</a></p>
-
-  <h3 id="step2b">2b. The bottom edges</h3>
-  <p><strong>Goal: the 8 halves of the bottom edges in place.</strong> Starts from 2a. Yellow stays on top.</p>
-  <ul>
-    <li><strong>Matters:</strong> the top and bottom edges; the frame.</li>
-    <li><strong>Doesn't matter:</strong> the low halves of the upright edges, the centres.</li>
-  </ul>
-  <figure style="max-width:220px"><img src="img/goal2b.svg?v=1219a" alt="The goal of 2b: the frame, the top edges and the bottom edges in colour; the low halves of the upright edges and the centres grey."><figcaption>The goal of 2b. Grey: doesn't matter yet.</figcaption></figure>
-  <p>The pieces come from the low halves of the upright edges. <strong>Turn the cube (<code>y</code>) so the piece is low in a front upright edge with its white on the left or right face</strong> (not the front).</p>
-  <div class="grid2">
-  <figure><img src="img/tool-V.svg?v=1219a" alt="Before: the piece, low in the front-left upright edge, white facing left. After F' r' B r F r' B' r: it is in the bottom front edge, right half."><figcaption><strong>V</strong> <code>F' r' B r F r' B' r</code>: from low front-left (white facing left) to the bottom front edge, <strong>right</strong> half.</figcaption></figure>
-  <figure><img src="img/tool-Vm.svg?v=1219a" alt="Before: the piece, low in the front-right upright edge, white facing right. After F l B' l' F' l B l': it is in the bottom front edge, left half."><figcaption><strong>V mirrored</strong> <code>F l B' l' F' l B l'</code>: from low front-right (white facing right) to the bottom front edge, <strong>left</strong> half.</figcaption></figure>
-  </div>
-  <p><strong>The recipe</strong>, for each piece:</p>
-  <ol>
-    <li><strong>White facing left:</strong> spin the bottom (<code>D</code>) until the piece's place is in the bottom front edge, right half. Do <code>F' r' B r F r' B' r</code> (V), then spin the bottom back.</li>
-    <li><strong>White facing right:</strong> spin the bottom until its place is in the bottom front edge, left half. Do <code>F l B' l' F' l B l'</code> (V mirrored), then spin the bottom back.</li>
-    <li><strong>A piece in a wrong bottom place:</strong> turn the cube so that place is in the bottom front edge, and do V (right half: <code>F' r' B r F r' B' r</code>) or V mirrored (left half: <code>F l B' l' F' l B l'</code>). The piece goes up into a low half; go on with case 1 or 2.</li>
-  </ol>
-  <p class="back"><a href="#contents">↑ Contents</a></p>
-
-  <h3 id="step2c">2c. The low halves of the upright edges</h3>
-  <p><strong>Goal: all edges done.</strong> Starts from 2b: only the 4 low halves of the upright edges are left.</p>
-  <ul>
-    <li><strong>Matters:</strong> all edge halves; the frame.</li>
-    <li><strong>Doesn't matter:</strong> X-centres and T-centres.</li>
-  </ul>
-  <figure style="max-width:220px"><img src="img/goal2c.svg?v=1219a" alt="The goal of 2c: the frame and every edge half in colour; X-centres and T-centres grey."><figcaption>The goal of 2c. Grey: doesn't matter yet.</figcaption></figure>
-  <p>Q moves three low halves round: back-left → front-right → back-right → back-left. The front-left one stays.</p>
-  <figure style="max-width:470px"><img src="img/tool-Q.svg?v=1219a" alt="Before: the low half at the front-right belongs at the back-right. After F d B D2 B' d' B D2 B' F': it is at the back-right; the back-left one came to the front-right."><figcaption><strong>Q</strong> <code>F d B D2 B' d' B D2 B' F'</code>: front-right → back-right, back-left → front-right. Front-left stays. Backwards (<code>F B D2 B' d B D2 B' d' F'</code>) turns them the other way.</figcaption></figure>
-  <p><strong>The recipe.</strong> Count the low halves in place.</p>
-  <ol>
-    <li><strong>One in place:</strong> turn the cube so it is at the front-left. Do <code>F d B D2 B' d' B D2 B' F'</code> (Q) or, if that is the wrong way round, <code>F B D2 B' d B D2 B' d' F'</code> (Q backwards).</li>
-    <li><strong>None in place, in two swapped pairs:</strong> do <code>F d B D2 B' d' B D2 B' F'</code> (Q) once, then count again.</li>
-    <li><strong>Two in place (the other two swapped), or none in place going round all four:</strong> this is <strong>parity</strong>. Do <code>d'</code> once, then count again.</li>
-  </ol>
-  <figure style="max-width:470px"><img src="img/parity.svg?v=1219a" alt="Before: the two low halves at the front are swapped. After d' and then F d B D2 B' d' B D2 B' F': all four low halves are in place."><figcaption><strong>Parity</strong>: two low halves swapped. <code>d'</code> (one turn of the second layer from the bottom), then Q: <code>F d B D2 B' d' B D2 B' F'</code>. The centres <code>d'</code> moves are grey: steps 3 and 4 fix them.</figcaption></figure>
-  <p class="note"><strong>Why parity happens.</strong> The sequences move pieces round in threes, which can't swap just two. One turn of <code>d'</code> moves the four low halves round once, which can. It is the only parity case: the X- and T-centres of one colour all look alike, so a swap among them can't be seen.</p>
-  <p class="back"><a href="#contents">↑ Contents</a></p>
-
-  <h2 id="step3">Step 3: the X-centres</h2>
-  <p><strong>Goal: the four X-centres of each face its colour.</strong> Starts from step 2.</p>
-  <ul>
-    <li><strong>Matters:</strong> X-centres; the frame and the edges stay done.</li>
-    <li><strong>Doesn't matter:</strong> T-centres.</li>
-  </ul>
-  <figure style="max-width:220px"><img src="img/goal3.svg?v=1219a" alt="The goal of step 3: everything in colour except the T-centres, which are grey."><figcaption>The goal of step 3. Grey: doesn't matter yet.</figcaption></figure>
-  <p>The bottom is the store. Each sequence lifts one X-centre from the bottom to its place. Do the top first, then the four sides; the bottom comes out white by itself.</p>
-  <p><strong>None of the colour you need on the bottom?</strong> Drop one: hold the face it is on in front (not one you have done), and do the lift for its place <strong>backwards</strong> (read the moves from the end, each one the other way). It goes down to the bottom.</p>
-  <p class="back"><a href="#contents">↑ Contents</a></p>
-
-  <h3 id="step3a">3a. The top</h3>
-  <p><strong>Goal: the top's four X-centres yellow.</strong> Starts from step 2.</p>
-  <ul>
-    <li><strong>Matters:</strong> the top's X-centres.</li>
-    <li><strong>Doesn't matter:</strong> the other X-centres, T-centres.</li>
-  </ul>
-  <figure style="max-width:220px"><img src="img/goal3a.svg?v=1219a" alt="The goal of 3a: frame, edges and the four top X-centres in colour; the other centres grey."><figcaption>The goal of 3a. Grey: doesn't matter yet.</figcaption></figure>
-  <figure style="max-width:470px"><img src="img/tool-XU.svg?v=1219a" alt="Before: a yellow X-centre on the bottom, back right in the tipped-up view. After r2 D f2 D' r2 D f2 D': it is the top's front-right X-centre."><figcaption><strong>XU</strong> <code>r2 D f2 D' r2 D f2 D'</code>: from the bottom's back-right X-centre to the top's front-right one.</figcaption></figure>
-  <p><strong>The recipe</strong>, for each wrong top X-centre: turn the cube (<code>y</code>) so it is the top's front-right one. Spin the bottom (<code>D</code>) until a yellow X-centre is at the bottom's back right. Do <code>r2 D f2 D' r2 D f2 D'</code> (XU), then spin the bottom back.</p>
-  <p class="back"><a href="#contents">↑ Contents</a></p>
-
-  <h3 id="step3b">3b. The sides (the bottom follows)</h3>
-  <p><strong>Goal: every X-centre its face's colour.</strong> Starts from 3a.</p>
-  <ul>
-    <li><strong>Matters:</strong> all X-centres; the top stays done.</li>
-    <li><strong>Doesn't matter:</strong> T-centres.</li>
-  </ul>
-  <figure style="max-width:220px"><img src="img/goal3b.svg?v=1219a" alt="The goal of 3b: everything in colour except the T-centres."><figcaption>The goal of 3b. Grey: doesn't matter yet.</figcaption></figure>
-  <p>Do one side at a time, held in front: front, then turn the cube (<code>y</code>) for the next. Four lifts, one per place:</p>
-  <div class="grid2">
-  <figure><img src="img/tool-XFR.svg?v=1219a" alt="Before: a blue X-centre on the bottom, front right. After D f d' f' D' f d f': it is the front face's lower-right X-centre."><figcaption><strong>Lower right</strong> <code>D f d' f' D' f d f'</code>: from the bottom's front-right X-centre.</figcaption></figure>
-  <figure><img src="img/tool-XFL.svg?v=1219a" alt="Before: a blue X-centre on the bottom, front left. After D' f' d f D f' d' f: it is the front face's lower-left X-centre."><figcaption><strong>Lower left</strong> <code>D' f' d f D f' d' f</code>: from the bottom's front-left X-centre.</figcaption></figure>
-  <figure><img src="img/tool-XUR.svg?v=1219a" alt="Before: a blue X-centre on the bottom, front left. After r' f' R f r f' R' f: it is the front face's upper-right X-centre."><figcaption><strong>Upper right</strong> <code>r' f' R f r f' R' f</code>: from the bottom's front-left X-centre.</figcaption></figure>
-  <figure><img src="img/tool-XUL.svg?v=1219a" alt="Before: a blue X-centre on the bottom, front right. After l f L' f' l' f L f': it is the front face's upper-left X-centre."><figcaption><strong>Upper left</strong> <code>l f L' f' l' f L f'</code>: from the bottom's front-right X-centre.</figcaption></figure>
-  </div>
-  <p><strong>The recipe</strong>, for each wrong X-centre on the front: spin the bottom (<code>D</code>) until a piece of the front's colour is where that place's lift takes it from, do the lift, spin the bottom back.</p>
-  <ul>
-    <li>Lower right: bottom front-right, <code>D f d' f' D' f d f'</code>.</li>
-    <li>Lower left: bottom front-left, <code>D' f' d f D f' d' f</code>.</li>
-    <li>Upper right: bottom front-left, <code>r' f' R f r f' R' f</code>.</li>
-    <li>Upper left: bottom front-right, <code>l f L' f' l' f L f'</code>.</li>
-  </ul>
-  <p>To drop a piece from another side that isn't done, hold that side in front and do its place's lift backwards: lower right <code>f d' f' D f d f' D'</code>, lower left <code>f' d f D' f' d' f D</code>, upper right <code>f' R f r' f' R' f r</code>, upper left <code>f L' f' l f L f' l'</code>.</p>
-  <p class="back"><a href="#contents">↑ Contents</a></p>
-
-  <h2 id="step4">Step 4: the T-centres</h2>
-  <p><strong>Goal: solved.</strong> Starts from step 3. The same way as step 3: the bottom is the store, top first, then the sides.</p>
-  <ul>
-    <li><strong>Matters:</strong> everything.</li>
-    <li><strong>Doesn't matter:</strong> nothing; the upper T-centre of each side is joined to its edge middle, so it is already in place.</li>
-  </ul>
-  <figure style="max-width:220px"><img src="img/goal4.svg?v=1219a" alt="The goal of step 4: the cube solved, with the bottom white."><figcaption>The goal of step 4: solved.</figcaption></figure>
-  <p><strong>None of the colour you need on the bottom?</strong> Drop one as in step 3: hold its face in front and do its place's lift backwards.</p>
-  <p class="back"><a href="#contents">↑ Contents</a></p>
-
-  <h3 id="step4a">4a. The top</h3>
-  <p><strong>Goal: the top's four T-centres yellow.</strong> Starts from step 3.</p>
-  <ul>
-    <li><strong>Matters:</strong> the top's T-centres; all X-centres stay done.</li>
-    <li><strong>Doesn't matter:</strong> the other T-centres.</li>
-  </ul>
-  <figure style="max-width:220px"><img src="img/goal4a.svg?v=1219a" alt="The goal of 4a: everything in colour except the T-centres of the sides and bottom, which are grey."><figcaption>The goal of 4a. Grey: doesn't matter yet.</figcaption></figure>
-  <figure style="max-width:470px"><img src="img/tool-TU.svg?v=1219a" alt="Before: a yellow T-centre on the bottom, at the front. After D M d2 M' D' M d2 M': it is the top's front T-centre."><figcaption><strong>TU</strong> <code>D M d2 M' D' M d2 M'</code>: from the bottom's front T-centre to the top's front one.</figcaption></figure>
-  <p><strong>The recipe</strong>, for each wrong top T-centre: turn the cube (<code>y</code>) so it is the top's front one. Spin the bottom (<code>D</code>) until a yellow T-centre is the bottom's front one. Do <code>D M d2 M' D' M d2 M'</code> (TU), then spin the bottom back.</p>
-  <p class="back"><a href="#contents">↑ Contents</a></p>
-
-  <h3 id="step4b">4b. The sides (the bottom follows)</h3>
-  <p><strong>Goal: solved.</strong> Starts from 4a.</p>
-  <ul>
-    <li><strong>Matters:</strong> the three free T-centres of each side.</li>
-    <li><strong>Doesn't matter:</strong> nothing else is left.</li>
-  </ul>
-  <figure style="max-width:220px"><img src="img/goal4b.svg?v=1219a" alt="The goal of 4b: the cube solved, with the bottom white."><figcaption>The goal of 4b: solved.</figcaption></figure>
-  <div class="grid2">
-  <figure><img src="img/tool-TFR.svg?v=1219a" alt="Before: a blue T-centre on the bottom, at the front. After D f E' f' D' f E f': it is the front face's T-centre right of the centre."><figcaption><strong>Right</strong> <code>D f E' f' D' f E f'</code>: from the bottom's front T-centre.</figcaption></figure>
-  <figure><img src="img/tool-TFL.svg?v=1219a" alt="Before: a blue T-centre on the bottom, at the front. After D' f' E f D f' E' f: it is the front face's T-centre left of the centre."><figcaption><strong>Left</strong> <code>D' f' E f D f' E' f</code>: from the bottom's front T-centre.</figcaption></figure>
-  <figure><img src="img/tool-TFD.svg?v=1219a" alt="Before: a blue T-centre on the bottom, at the right. After D S d' S' D' S d S': it is the front face's T-centre under the centre."><figcaption><strong>Below</strong> <code>D S d' S' D' S d S'</code>: from the bottom's right T-centre.</figcaption></figure>
-  </div>
-  <p><strong>The recipe</strong>, for each wrong T-centre on the front: spin the bottom (<code>D</code>) until a piece of the front's colour is where that place's lift takes it from, do the lift, spin the bottom back.</p>
-  <ul>
-    <li>Right of the centre: bottom front, <code>D f E' f' D' f E f'</code>.</li>
-    <li>Left of the centre: bottom front, <code>D' f' E f D f' E' f</code>.</li>
-    <li>Below the centre: bottom right, <code>D S d' S' D' S d S'</code>.</li>
-  </ul>
-  <p>To drop one from another side that isn't done, hold that side in front and do the lift backwards: right <code>f E' f' D f E f' D'</code>, left <code>f' E f D' f' E' f D</code>, below <code>S d' S' D S d S' D'</code>.</p>
+  <p>It ends with yellow on top.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h2 id="sources">Sources and assumptions</h2>
   <ul>
-    <li><strong>Step 1</strong> is the <a href="../beginner-3x3/">3x3 beginner guide</a>, with two-layer turns.</li>
+    <li><strong>Step 1</strong> is the <a href="../beginner-3x3/">3x3 beginner guide</a>, with two-layer turns. The model checks that this solves the frame of 200 random scrambles and that no long tile blocks a turn.</li>
     <li><strong>Bandaged cubes</strong> in general: Rubik's wiki, <a href="https://rubiks.fandom.com/wiki/Bandaged_Cube">Bandaged Cube</a>.</li>
-    <li><strong>Steps 2 to 4</strong> were worked out with Claude Code on a computer model of the puzzle (<a href="model.py">model.py</a>). It checks that each sequence moves exactly the three pieces shown and nothing else, that no long tile blocks any of its turns, and that the whole method solves 200 random scrambles.</li>
-    <li><strong>Assumed:</strong> the 8 long tiles join each top corner and each top edge middle to the piece under it, as in the <a href="#tiles">picture above</a>. Boaz's photo shows two of them. If yours differ, the sequences may be blocked.</li>
-    <li><strong>Not yet checked on the real puzzle.</strong></li>
+    <li><strong>Assumed:</strong> where the 16 long tiles sit when solved (top two rows of each side face), read from photos of the scrambled puzzle. Step 1 does not depend on it.</li>
   </ul>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 </main>
