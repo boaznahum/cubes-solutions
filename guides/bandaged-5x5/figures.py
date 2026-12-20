@@ -178,16 +178,17 @@ def bottom(f, st, x, y, c=15, hot=(), track=(), show=None, label=True):
         cx, cy = cell[p]
         f.p.append(f'<rect x="{cx+d*c:.1f}" y="{cy+d*c:.1f}" width="{c*(1-2*d):.1f}" height="{c*(1-2*d):.1f}" rx="2" '
                    f'class="{cls}" fill="none" stroke-width="{w}"/>')
+    # the edge next to the front is always marked (Boaz, 2026-12-20: never make the reader guess)
+    f.text(x + 2.5 * c, y - 6, "front edge", 10, cls="muted")
     if label:
-        f.text(x + 2.5 * c, y + 5 * c + 16, "bottom, tipped up", 12, cls="muted")
-        f.text(x + 2.5 * c, y - 6, "front edge", 10, cls="muted")
+        f.text(x + 2.5 * c, y + 5 * c + 16, "bottom, top tipped away", 12, cls="muted")
 
 
 def unit(f, st, cx, top_y, hot=(), track=(), show=None, s=13, c=15, label=True, bar_line=False):
     """Cube and its bottom, centred on cx; top_y = top of the cube drawing."""
     oy = top_y + 5 * s    # the cube is 10 s high; its bottom face drawing and label take about 95 more
     cube(f, st, cx, oy, s, hot=hot, track=track, show=show, bar_line=bar_line)
-    bottom(f, st, cx - 2.5 * c, oy + 5 * s + (22 if label else 10), c, hot=hot, track=track, show=show, label=label)
+    bottom(f, st, cx - 2.5 * c, oy + 5 * s + 22, c, hot=hot, track=track, show=show, label=label)
 
 
 # ---- what is shown in colour --------------------------------------------------
@@ -775,10 +776,10 @@ def case_fig(name, kind, side, title, label, cheat=False):
     tr_b, tr_a = target, home
     show = lambda hp: hp in STEP2_SHOW
     if cheat:
-        w, h, s, c, top = 350, 222, 13, 15, 4
+        w, h, s, c, top = 350, 236, 13, 15, 4
         lx, rx = 60, w - 60
     else:
-        w, h, s, c, top = 470, 318, 16, 18, 36
+        w, h, s, c, top = 470, 332, 16, 18, 36
         lx, rx = 82, w - 82
     f = Fig(w, h, label)
     if not cheat:
@@ -798,7 +799,7 @@ def case_fig(name, kind, side, title, label, cheat=False):
             f.text(w / 2, y + 21 * i, ln, 16, True, mono=True)
         f.arrow(w / 2 - 50, 126, w / 2 + 50)
         for cx in (lx, rx):
-            f.text(cx, top + 10 * s + 10 + 5 * c + 16, "bottom, tipped up", 12, cls="muted")
+            f.text(cx, top + 10 * s + 22 + 5 * c + 16, "bottom, top tipped away", 12, cls="muted")
     f.save(name)
 
 
