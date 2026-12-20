@@ -114,8 +114,8 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 <text x="198.6" y="350.0" font-size="13.8" font-weight="800" text-anchor="middle" style="font-family:Arial,Helvetica,sans-serif" fill="#000" stroke="#fff" stroke-width="2.8" stroke-linejoin="round" paint-order="stroke">G</text>
 </g><rect x="57.0" y="134.8" width="306.0" height="304.3" rx="10" class="frame" fill="none" stroke-width="2" stroke-dasharray="6 5"/>
 <defs><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><marker id="ah2" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker></defs>
-<path d="M220.3,296.4 C223.3,294.8 230.5,290.0 238.4,286.9 C246.4,283.8 258.0,279.8 268.1,277.6 C278.1,275.3 291.1,274.2 298.9,273.6 C306.7,273.1 312.2,274.3 314.9,274.4" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/>
-<path d="M220.3,296.4 C223.3,294.8 230.5,290.0 238.4,286.9 C246.4,283.8 258.0,279.8 268.1,277.6 C278.1,275.3 291.1,274.2 298.9,273.6 C306.7,273.1 312.2,274.3 314.9,274.4" fill="none" stroke="#000" stroke-width="4" stroke-dasharray="0.1 7" stroke-linecap="round" marker-end="url(#ah)"/>
+<path d="M221.6,302.3 C225.0,302.4 233.5,303.7 242.0,303.2 C250.6,302.7 262.8,301.5 272.8,299.3 C282.9,297.1 295.1,292.8 302.5,290.0 C309.8,287.2 314.3,283.8 316.7,282.6" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/>
+<path d="M221.6,302.3 C225.0,302.4 233.5,303.7 242.0,303.2 C250.6,302.7 262.8,301.5 272.8,299.3 C282.9,297.1 295.1,292.8 302.5,290.0 C309.8,287.2 314.3,283.8 316.7,282.6" fill="none" stroke="#000" stroke-width="4" stroke-dasharray="0.1 7" stroke-linecap="round" marker-end="url(#ah)"/>
 <line x1="201.0" y1="292.7" x2="219.0" y2="310.7" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
 <line x1="201.0" y1="310.7" x2="219.0" y2="292.7" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
 <line x1="201.0" y1="292.7" x2="219.0" y2="310.7" stroke="#222" stroke-width="4" stroke-linecap="round"/>
