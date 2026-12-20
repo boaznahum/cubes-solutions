@@ -934,13 +934,16 @@ def main():
         comes = {m.cell(h) for p, h in b2.items() if h in front and m.edge_slot(m.cell(p))[0] == "B"}
         wrong = {m.cell(h) for p, h in b2.items() if h not in front and m.is_side_edge(m.cell(p))
                  and m.edge_slot(m.cell(p))[0] == "F"}   # the wrong wing at the front: it goes out to the store
-        if BW and times == 2:                     # Boaz, 2026-12-20: case 2 = case 1's moves, then case 1.
-            k = 1 if tgt == "top" else 3          # The picture shows that first run: the wing moves along
+        if BW and times == 2:                     # Boaz, 2026-12-20: case 2 = case 1 backwards (12 moves,
+            k = 1 if tgt == "top" else 3          # the same as case 1 twice); case 4 = case 3 backwards
+            back = m.S2_TOP_BACK if tgt == "top" else m.S2_BOT_BACK
             pair(nm, f"Step 2, case {k + 1}: the wing the front's {tgt} needs is at the store's {src}. Do case "
-                 f"{k}'s moves ({seq}) once: the arrow shows the wing moving to the store's other end. Now it is "
-                 f"case {k}: do the same moves again.",
-                 b2, m.apply(b2, m.notation(seq)), show=s2case, moves=seq, full=True, cycle=comes,
-                 head=[f"Case {k} moves,", f"then case {k}"], mark=comes)
+                 f"{k} backwards: {back}. Dashed arrow: the wing comes in; dotted arrows: the wrong wing goes out "
+                 "to the store and the store's other wing moves along.",
+                 b2, base, show=s2case, moves=back, full=True, cycle=comes, out=wrong,
+                 more={m.cell(h) for p, h in m.apply(m.IDENT, m.notation(back)).items()
+                       if m.cell(p) != m.cell(h)} - comes - wrong,
+                 head=[f"Case {k} backwards"] + _move_lines(back, 18), mark=comes)
             continue
         pair(nm, f"Step 2: {seq}" + (", done twice" if times == 2 else "") + f". Before: the front edge's {tgt} "
              f"wing is wrong; the wing it needs is at the {src} of the back-right edge (the store, at the far end "

@@ -16,3 +16,5 @@ and to the guide (`index.html`) where it fits. Tick an item once it is carried o
 | 8 | Layout: step 1 four across, step 2 two across, steps 3–4 on page 2. | n/a | n/a |
 | 9 | Arrows between the faces for a swap go round the outside of the picture (one over the top, one under the bottom); a swap you can't see (two look-alike pieces) gets no arrow. | [ ] | [ ] |
 | 10 | Step 1 corners, like step 2: dashed arrow for the piece coming in, dotted arrow for the one going out to the store (the left face); both gently bent so they don't lie on each other. Plus the third piece of the 3-cycle (store piece filling the place left), dotted; same in step 2. | [ ] | [ ] |
+| 11 | Step 2 as cases 1–4: titles "Case 1: top ← store bottom" etc.; the wing you need outlined bold; the rule line in case numbers (same letter on the right face as the front middle: case 1 or 3; other letter: case 2 or 4). | [ ] | [ ] |
+| 12 | Cases 2 and 4 are case 1 / case 3 **backwards** (12 moves, the same as twice; checked on the model: `S2_TOP_BACK`, `S2_BOT_BACK`), not "twice". | [ ] | [ ] |
