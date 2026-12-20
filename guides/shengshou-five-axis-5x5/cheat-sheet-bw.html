@@ -5,7 +5,7 @@
 <meta name="print-pages" content="2">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ShengShou Five Axis 5x5 Cheat Sheet (black and white)</title>
-<meta name="description" content="Steps 1 to 4 of the ShengShou Five Axis 5x5 (5-Layer Pentahedron) on two printable pages, for a black-and-white printer (letters for colours): side centres, side edges, top and bottom centres, top and bottom edges, with before and after pictures. All checked on a computer model.">
+<meta name="description" content="Steps 1 to 4 of the ShengShou Five Axis 5x5 (5-Layer Pentahedron) on two printable pages, for a black-and-white printer (letters for colours): side centres, side edges, top and bottom centres, top and bottom edges, each sequence as one picture with its moves and arrows. All checked on a computer model.">
 <link rel="canonical" href="https://boaznahum.github.io/cubes-solutions/guides/shengshou-five-axis-5x5/cheat-sheet-bw.html">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/style.css">
@@ -31,16 +31,15 @@
     .band { margin: 3px 0 2px; break-inside: avoid; }
     .band h2 { font-size: 9.5pt; }
     .band > p { font-size: 8pt; }
+    /* Two pages (Boaz, 2026-12-20, as the black-and-white sheet): steps 1-2 on page 1, 3-4 on page 2. */
     .tiles { grid-template-columns: repeat(3, 1fr); gap: 4px; margin-top: 2px; }
     .band.page2 { break-before: page; }
     .band.s1 .tiles { grid-template-columns: repeat(4, 1fr); }
     .page2 ~ .band .tiles { grid-template-columns: repeat(5, 1fr); }
     .band.s2 .tiles { grid-template-columns: repeat(2, 1fr); }
     .band.s2 .tile img { width: 88%; margin: 0 auto; }
-    .tile figcaption { font-size: 9pt; }
-    .tile > code { font-size: 8.4pt; }
     .tile { padding: 1px 3px; break-inside: avoid; }
-    .tile figcaption { font-size: 7.6pt; }
+    .tile figcaption { font-size: 9pt; }
     .tile > code { font-size: 6.9pt; letter-spacing: -0.1px; }
     .tile.txt p { font-size: 7.2pt; line-height: 1.25; }
   }
@@ -51,51 +50,52 @@
   <div class="crumb"><a href="./">← Five Axis 5x5 guide</a><button type="button" class="print-btn" onclick="window.print()">Print</button><a class="print-btn" href="cheat-sheet.html">In colour</a></div>
   <h1>Five Axis 5x5: steps 1 to 4 <small>(black and white)</small></h1>
   <p class="lead2"><strong>Hold:</strong> vertical edge toward you; yellow top, green left, red right, blue back. <code>U</code> <code>D</code> a third; <code>R L B</code> half turns. <code>T</code> outer + inner layer, <code>M</code> inner only.</p>
-  <p class="lead2"><strong>Letters are colours:</strong> <b>Y</b> yellow, <b>W</b> white, <b>G</b> green, <b>R</b> red, <b>B</b> blue. Grey, no letter = doesn't matter. Dashed arrow: where a piece goes.</p>
+  <p class="lead2"><strong>Letters are colours:</strong> <b>Y</b> yellow, <b>W</b> white, <b>G</b> green, <b>R</b> red, <b>B</b> blue. Grey, no letter = doesn't matter.</p>
+  <p class="lead2"><strong>Arrows:</strong> dashed, the piece you want and where it goes; dotted, store pieces that only make room.</p>
     <section class="band s1">
       <h2>1. Side centres</h2>
-      <p>Crosses, then corners: fix the <strong>right</strong> face, the left is the store.</p>
+      <p>Crosses, then corners. <strong>Target:</strong> the right face. <strong>Store:</strong> the left face. <strong>Rows:</strong> target piece below the right middle, store piece above the left middle. <strong>Columns:</strong> both left of their middle. <strong>Corners:</strong> the good one in the left face's column by the front edge, a wrong one on the right at the other height. <strong>Not there:</strong> <code>R</code> turns the right face, <code>L</code> the left.</p>
       <div class="tiles">
-      <figure class="tile"><figcaption>Cross: rows</figcaption><img src="img/bw/s1-row.svg?v=1220bw" alt="Before: green below the red face's middle, red above the green face's middle. After MU' R MU they have swapped."></figure>
-      <figure class="tile"><figcaption>Cross: columns</figcaption><img src="img/bw/s1-col.svg?v=1220bw" alt="Before: green left of the red face's middle, red left of the green face's middle. After TB R TB they have swapped."></figure>
-      <figure class="tile"><figcaption>Corner: good one top</figcaption><img src="img/bw/s1-case1.svg?v=1220bw" alt="Before: red at the top of the green face's front-edge column, green at the bottom of the red face's. After: the red face has one more good corner."></figure>
-      <figure class="tile"><figcaption>Corner: good one bottom</figcaption><img src="img/bw/s1-case2.svg?v=1220bw" alt="Before: red at the bottom of the green face's front-edge column, green at the top of the red face's. After: the red face has one more good corner."></figure>
+      <figure class="tile"><figcaption>Cross: rows</figcaption><img src="img/bw/s1-row.svg?v=1220bw2" alt="Before: green below the red face's middle, red above the green face's middle. After MU' R MU they have swapped."></figure>
+      <figure class="tile"><figcaption>Cross: columns</figcaption><img src="img/bw/s1-col.svg?v=1220bw2" alt="Before: green left of the red face's middle, red left of the green face's middle. After TB R TB they have swapped."></figure>
+      <figure class="tile"><figcaption>Corner: good one top</figcaption><img src="img/bw/s1-case1.svg?v=1220bw2" alt="Before: red at the top of the green face's front-edge column, green at the bottom of the red face's. After: the red face has one more good corner."></figure>
+      <figure class="tile"><figcaption>Corner: good one bottom</figcaption><img src="img/bw/s1-case2.svg?v=1220bw2" alt="Before: red at the bottom of the green face's front-edge column, green at the top of the red face's. After: the red face has one more good corner."></figure>
       </div>
     </section>
     <section class="band s2">
       <h2>2. Side edges</h2>
-      <p>Build the front edge one wing at a time; the back-right edge is the store. Find the wing you need in the store. On the right face it shows the same letter as the front middle: case 1; the other letter: case 2. <b>Target at the bottom:</b> turn the puzzle over (front edge stays toward you), <code>B</code>, case 1 or 2 as you now see it, <code>B</code>, turn it back. Next edge: <code>L</code>.</p>
+      <p>Build the front edge one wing at a time. <strong>Store:</strong> the back-right edge. <strong>Case 1:</strong> the wing you need shows the front middle's letter on the right face. <strong>Case 2:</strong> the other colour. <strong>Target at the bottom:</strong> turn the puzzle over (front edge stays toward you), <code>B</code>, case 1 or 2 as you now see it, <code>B</code>, turn it back. <strong>Next edge:</strong> <code>L</code>.</p>
       <div class="tiles">
-      <figure class="tile"><figcaption>Case 1: top ← store bottom</figcaption><img src="img/bw/s2-top1.svg?v=1220bw" alt="The wing at the store's bottom goes to the front's top."></figure>
-      <figure class="tile"><figcaption>Case 2: top ← store top</figcaption><img src="img/bw/s2-top2.svg?v=1220bw" alt="The wing at the store's top goes to the front's top: the sequence done twice."></figure>
+      <figure class="tile"><figcaption>Case 1: top ← store bottom</figcaption><img src="img/bw/s2-top1.svg?v=1220bw2" alt="MU' R MD R MD' R MU R MD R MD' R. The wing at the store's bottom, outlined, goes to the front's top; the wrong wing goes out to the store and the store's other wing moves along."></figure>
+      <figure class="tile"><figcaption>Case 2: top ← store top</figcaption><img src="img/bw/s2-top2.svg?v=1220bw2" alt="Case 1 backwards: R MD R MD' R MU' R MD R MD' R MU. The wing at the store's top, outlined, goes to the front's top."></figure>
       </div>
     </section>
     <section class="band page2">
       <h2>3. Top and bottom centres</h2>
       <p>Yellow top, white bottom. Line up with <code>U</code> <code>D</code> as shown.</p>
       <div class="tiles">
-      <figure class="tile"><figcaption>Corner pieces</figcaption><img src="img/bw/s3-case1.svg?v=1220bw" alt="The top from above, and the bottom with the top tipped away. Before: a white corner piece on top, a yellow one at the bottom. After: top all yellow, bottom all white."></figure>
-      <figure class="tile"><figcaption>Side pieces</figcaption><img src="img/bw/s3-case2.svg?v=1220bw" alt="The top from above, and the bottom with the top tipped away. Before: a white side piece on top by red, a yellow one at the bottom by red. After: top all yellow, bottom all white."></figure>
-      <figure class="tile"><figcaption>Two pairs (shortcut)</figcaption><img src="img/bw/s3-case3.svg?v=1220bw" alt="The top from above, and the bottom with the top tipped away. Before: white corner pieces on top point at the front edge and the blue/green corner; yellow ones at the bottom point at the same two. Dashed double arrows join each pair. After: top all yellow, bottom all white."></figure>
+      <figure class="tile"><figcaption>Corner pieces</figcaption><img src="img/bw/s3-case1.svg?v=1220bw2" alt="The top from above, and the bottom with the top tipped away. Before: a white corner piece on top, a yellow one at the bottom. After: top all yellow, bottom all white."></figure>
+      <figure class="tile"><figcaption>Side pieces</figcaption><img src="img/bw/s3-case2.svg?v=1220bw2" alt="The top from above, and the bottom with the top tipped away. Before: a white side piece on top by red, a yellow one at the bottom by red. After: top all yellow, bottom all white."></figure>
+      <figure class="tile"><figcaption>Two pairs (shortcut)</figcaption><img src="img/bw/s3-case3.svg?v=1220bw2" alt="The top from above, and the bottom with the top tipped away. Before: white corner pieces on top point at the front edge and the blue/green corner; yellow ones at the bottom point at the same two. Dashed double arrows join each pair. After: top all yellow, bottom all white."></figure>
       </div>
     </section>
     <section class="band">
       <h2>4a. Top edges</h2>
       <p>Wrong end to the front corner (<code>U</code>), its piece as shown (<code>D</code>).</p>
       <div class="tiles">
-      <figure class="tile"><figcaption>End on the right edge</figcaption><img src="img/bw/s4-right.svg?v=1220bw" alt="Before: the top-right edge's front end is empty; its piece waits at the bottom-left front. After: the top-right edge is complete."></figure>
-      <figure class="tile"><figcaption>End on the left edge</figcaption><img src="img/bw/s4-left.svg?v=1220bw" alt="Before: the top-left edge's front end is empty; its piece waits at the bottom-right front. After: the top-left edge is complete."></figure>
+      <figure class="tile"><figcaption>End on the right edge</figcaption><img src="img/bw/s4-right.svg?v=1220bw2" alt="Before: the top-right edge's front end is empty; its piece waits at the bottom-left front. After: the top-right edge is complete."></figure>
+      <figure class="tile"><figcaption>End on the left edge</figcaption><img src="img/bw/s4-left.svg?v=1220bw2" alt="Before: the top-left edge's front end is empty; its piece waits at the bottom-right front. After: the top-left edge is complete."></figure>
       </div>
     </section>
     <section class="band">
       <h2>4b. Bottom edges</h2>
       <p>Turned over: white on top. Two of A's places wrong: parity first. Then the 3-layer sheet.</p>
       <div class="tiles">
-      <figure class="tile"><figcaption>A</figcaption><img src="img/bw/s4-bot-a.svg?v=1220bw" alt="Before: three end pieces on top wrong. After sequence A: all three top edges match."></figure>
-      <figure class="tile"><figcaption>A backwards</figcaption><img src="img/bw/s4-bot-a-rev.svg?v=1220bw" alt="Before: A's three end pieces wrong the other way round. After A backwards: all match."></figure>
-      <figure class="tile"><figcaption>B</figcaption><img src="img/bw/s4-bot-b.svg?v=1220bw" alt="Before: three other end pieces wrong. After sequence B: all match."></figure>
-      <figure class="tile"><figcaption>B backwards</figcaption><img src="img/bw/s4-bot-b-rev.svg?v=1220bw" alt="Before: B's three end pieces wrong the other way round. After B backwards: all match."></figure>
-      <figure class="tile"><figcaption>Parity</figcaption><img src="img/bw/s4-parity.svg?v=1220bw" alt="Before: the left and back edges on top hold each other's end pieces. After the parity sequence: both match."></figure>
+      <figure class="tile"><figcaption>A</figcaption><img src="img/bw/s4-bot-a.svg?v=1220bw2" alt="Before: three end pieces on top wrong. After sequence A: all three top edges match."></figure>
+      <figure class="tile"><figcaption>A backwards</figcaption><img src="img/bw/s4-bot-a-rev.svg?v=1220bw2" alt="Before: A's three end pieces wrong the other way round. After A backwards: all match."></figure>
+      <figure class="tile"><figcaption>B</figcaption><img src="img/bw/s4-bot-b.svg?v=1220bw2" alt="Before: three other end pieces wrong. After sequence B: all match."></figure>
+      <figure class="tile"><figcaption>B backwards</figcaption><img src="img/bw/s4-bot-b-rev.svg?v=1220bw2" alt="Before: B's three end pieces wrong the other way round. After B backwards: all match."></figure>
+      <figure class="tile"><figcaption>Parity</figcaption><img src="img/bw/s4-parity.svg?v=1220bw2" alt="Before: the left and back edges on top hold each other's end pieces. After the parity sequence: both match."></figure>
       </div>
     </section>
 </main>
