@@ -6,6 +6,7 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 .ink{fill:#ecebe6}.muted{fill:#a6a49b}.body{fill:#0d0d0f}.hot{stroke:#ecebe6}
 .arrow{stroke:#8fb6f0}.head{fill:#8fb6f0}}
 </style><text x="100" y="20" font-size="15" font-weight="600" class="ink" text-anchor="middle">Goal of step 1</text>
+<text x="57" y="157" font-size="10" class="muted" text-anchor="middle">front</text>
 <polygon points="100.0,32.0 156.3,64.5 100.0,97.0 43.7,64.5" class="body"/>
 <polygon points="100.0,32.9 109.7,38.5 100.0,44.1 90.3,38.5" fill="#f2d21b" class="ln" stroke-width="1"/>
 <polygon points="88.7,39.4 98.4,45.0 88.7,50.6 79.1,45.0" fill="#a9a7a0" class="ln" stroke-width="1"/>

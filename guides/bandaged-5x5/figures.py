@@ -104,8 +104,11 @@ def bar_tiles(st, face_normal):
     return out
 
 
-def cube(f, st, ox, oy, s=13, hot=(), track=(), show=None, bar_line=False, show_pos=None):
-    """The cube from the front, right and above. show(home piece) -> colour (else grey)."""
+def cube(f, st, ox, oy, s=13, hot=(), track=(), show=None, bar_line=False, show_pos=None, front=True):
+    """The cube from the front, right and above, as in every guide: the front is the left half of
+    the drawing, marked "front" (Boaz, 2026-12-20). show(home piece) -> colour (else grey)."""
+    if front:
+        f.text(ox - 3.3 * s, oy + 4.6 * s, "front", max(10, round(0.75 * s)), cls="muted")
     lines = []
     for n in VIEW:
         u, v = axes(n)
@@ -763,18 +766,13 @@ def case_fig(name, kind, side, title, label, cheat=False):
     if kind == "flat":
         start = face_pt(w0, (0, 0, 1))
     else:
-        n = (1 if w0[0] > 0 else -1, 0, 0)
+        n = (0, 0, 1) if x0[2] == 2 else (1 if x0[0] > 0 else -1, 0, 0)
         a, b = face_pt(w0, n), face_pt(x0, n)
         start = tuple((a[i] + b[i]) / 2 for i in range(3))
     end = (home[0][0], 1.5, 2.5)
-    bend = {"standing": -1.2, "lying": 1.4, "flat": -1.4}[kind] * (1 if side == "R" else -1)
-    if side == "L":   # draw the mirror image, then flip it: the cube seen from the front left
-        before, after = mirror_state(before), mirror_state(after)
-        start, end = mx(start), mx(end)
-        tr_b, tr_a = (mx(w0), mx(x0)), (mx(home[0]), mx(home[1]))
-        bend = -bend
-    else:
-        tr_b, tr_a = target, home
+    bend = {("standing", "R"): -1.2, ("lying", "R"): 1.4, ("flat", "R"): -1.4,
+            ("standing", "L"): 1.6, ("lying", "L"): -1.4, ("flat", "L"): 1.4}[(kind, side)]
+    tr_b, tr_a = target, home
     show = lambda hp: hp in STEP2_SHOW
     if cheat:
         w, h, s, c, top = 350, 222, 13, 15, 4
@@ -786,15 +784,9 @@ def case_fig(name, kind, side, title, label, cheat=False):
     if not cheat:
         f.text(w / 2, 22, title, 17, True)
     for cx, st, tr, arrow in ((lx, before, tr_b, True), (rx, after, tr_a, False)):
-        g0 = len(f.p)
-        MIRROR[0] = side == "L"
         unit(f, st, cx, top, track=tr, show=show, s=s, c=c, label=False)
         if arrow:
             arrow3d(f, start, end, cx, top + 5 * s, s, bend * s)
-        if side == "L":
-            f.p.insert(g0, f'<g transform="translate({2 * cx},0) scale(-1,1)">')
-            f.p.append("</g>")
-    MIRROR[0] = False
     lines = split_moves(seq)
     if cheat:
         f.arrow(w / 2 - 34, 62, w / 2 + 34)
@@ -846,17 +838,20 @@ def main():
         swap_fig("cheat-" + nm + ".svg", key, title, lab, cheat=True)
     where2 = {("standing", "R"): "standing in the bottom two rows of the right face, one column in from the front",
               ("lying", "R"): "lying across row 4 of the right face, in its back half",
-              ("flat", "R"): "lying flat on white at its front edge, right of centre",
-              ("standing", "L"): "standing in the bottom two rows of the left face, one column in from the front",
-              ("lying", "L"): "lying across row 4 of the left face, in its back half",
-              ("flat", "L"): "lying flat on white at its front edge, left of centre"}
+              ("flat", "R"): "lying flat on white, its yellow end in the front's bottom row, right under the empty place",
+              ("standing", "L"): "standing in the bottom two rows of the front, right of centre",
+              ("lying", "L"): "lying across row 4 of the front, in its left half",
+              ("flat", "L"): "lying flat on white, its yellow end in the front's bottom row, right under the empty place"}
+    short = {("standing", "R"): "standing on the right face", ("lying", "R"): "row 4 of the right face",
+             ("flat", "R"): "flat on white, under it", ("standing", "L"): "standing on the front",
+             ("lying", "L"): "row 4 of the front", ("flat", "L"): "flat on white, under it"}
     for (kind, side), (target, seq) in M.STEP2.items():
         nm = f"s2-{kind}-{side}"
-        title = f"{CASE_TEXT[kind]}, place {'right' if side == 'R' else 'left'} of centre"
-        lab = (f"{'Seen from the front and right' if side == 'R' else 'Seen from the front and left'}. Before: the "
-               f"front's top two rows have an empty place {'right' if side == 'R' else 'left'} of centre; the tile "
-               f"(orange outline) is {where2[(kind, side)]}. An orange arrow takes it up. {seq}. After: the tile "
-               f"stands in the empty place.")
+        sd = "right" if side == "R" else "left"
+        title = f"Place {sd} of centre: {short[(kind, side)]}"
+        lab = (f"Seen from the front and right; the front is the left half. Before: the front's top two rows have an "
+               f"empty place {sd} of centre; the tile (orange outline) is {where2[(kind, side)]}. An orange arrow "
+               f"takes it up. {seq}. After: the tile stands in the empty place.")
         case_fig(nm + ".svg", kind, side, title, lab)
         case_fig("cheat-" + nm + ".svg", kind, side, title, lab, cheat=True)
     icon_fig()

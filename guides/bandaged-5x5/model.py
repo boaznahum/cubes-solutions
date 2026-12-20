@@ -933,8 +933,9 @@ STEP2 = {
     ("standing", "R"): (((2, -2, 1), (2, -1, 1)), "r Dw r' Dw' r'"),
     ("lying", "R"): (((2, -1, -2), (2, -1, -1)), "F d' F'"),
     ("flat", "R"): (((1, -2, 2), (1, -2, 1)), "B r B'"),
-    ("standing", "L"): (((-2, -2, 1), (-2, -1, 1)), "l' Dw' l Dw l"),
-    ("lying", "L"): (((-2, -1, -2), (-2, -1, -1)), "F' d F"),
+    # left of centre: the tile where the usual front-right view shows it (Boaz, 2026-12-20)
+    ("standing", "L"): (((1, -2, 2), (1, -1, 2)), "l' Dw2 l Dw2 l"),
+    ("lying", "L"): (((-2, -1, 2), (-1, -1, 2)), "Dw' F' d F"),
     ("flat", "L"): (((-1, -2, 2), (-1, -2, 1)), "B' l' B"),
 }
 

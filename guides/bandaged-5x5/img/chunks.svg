@@ -5,7 +5,8 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 @media screen and (prefers-color-scheme: dark){
 .ink{fill:#ecebe6}.muted{fill:#a6a49b}.body{fill:#0d0d0f}.hot{stroke:#ecebe6}
 .arrow{stroke:#8fb6f0}.head{fill:#8fb6f0}}
-</style><polygon points="150.0,15.0 245.3,70.0 150.0,125.0 54.7,70.0" class="body"/>
+</style><text x="77" y="226" font-size="16" class="muted" text-anchor="middle">front</text>
+<polygon points="150.0,15.0 245.3,70.0 150.0,125.0 54.7,70.0" class="body"/>
 <polygon points="130.9,93.5 166.4,114.0 150.0,123.5 114.6,103.0" fill="#2fa35f" class="ln" stroke-width="1"/>
 <polygon points="73.8,60.5 109.2,81.0 92.8,90.5 57.4,70.0" fill="#a9a7a0" class="ln" stroke-width="1"/>
 <polygon points="92.8,49.5 128.3,70.0 111.9,79.5 76.5,59.0" fill="#a9a7a0" class="ln" stroke-width="1"/>
