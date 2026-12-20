@@ -924,6 +924,64 @@ def step4_solve(state):
         moves.append(name)
     raise AssertionError("step 4 did not finish")
 
+
+
+# Step 2, one tile down (the other 7 up, the yellow layer solved). Hold the empty place in
+# front. Turn Dw until the tile is where the case says, then do the case's moves.
+# (kind of place, side of the empty place) -> (where the tile must be: (wing, X), moves)
+STEP2 = {
+    ("standing", "R"): (((2, -2, 1), (2, -1, 1)), "r Dw r' Dw' r'"),
+    ("lying", "R"): (((2, -1, -2), (2, -1, -1)), "F d' F'"),
+    ("flat", "R"): (((1, -2, 2), (1, -2, 1)), "B r B'"),
+    ("standing", "L"): (((-2, -2, 1), (-2, -1, 1)), "l' Dw' l Dw l"),
+    ("lying", "L"): (((-2, -1, -2), (-2, -1, -1)), "F' d F"),
+    ("flat", "L"): (((-1, -2, 2), (-1, -2, 1)), "B' l' B"),
+}
+
+
+def down_kind(w, xq):
+    """standing: in the bottom two rows of a side face; lying: across row 4; flat: on white."""
+    if w[1] == -2 and xq[1] == -1:
+        return "standing"
+    if w[1] == -1:
+        return "lying"
+    if w[1] == -2 and xq[1] == -2:
+        return "flat"
+    return None
+
+
+def step2_one(state):
+    """The page's rule for one tile down: returns the state after it and the moves."""
+    turns = ["", "y", "y2", "y'"]
+    now = tile_places(state)
+    empty = [h for h in now if h not in now.values()]
+    assert len(empty) == 1
+    loc = where(state)
+    down = [(p, q) for p, q in EDGE_TILES if now[tile_place(p)] is None][0]
+    for t in turns:   # turn the whole cube so the empty place is in front
+        st = run(t, state) if t else state
+        nw = tile_places(st)
+        e = [h for h in nw if h not in nw.values()][0]
+        if e[0] == "F":
+            break
+    loc = where(st)
+    w, xq = loc[down[0]], loc[down[1]]
+    kind = down_kind(w, xq)
+    target, seq = STEP2[(kind, e[1])]
+    for a in ("", "Dw", "Dw'", "Dw2"):
+        st2 = run(a, st, BARS, check=True) if a else st
+        l2 = where(st2)
+        if (l2[down[0]], l2[down[1]]) == target:
+            break
+    else:
+        raise AssertionError(("no Dw puts it there", kind, w, xq))
+    st3 = run(seq, st2, BARS, check=True)
+    if t:
+        st3 = run(invert(t), st3)   # hold it as before
+    moves = " ".join(s for s in (t, a, seq) if s)
+    return st3, moves
+
+
 # ---------------------------------------------------------------- checks
 # The page has no sequences of its own yet: step 1 uses the 3x3 beginner guide's,
 # made two-layer (checked by check_step1). The draft's sequences below are kept for the rework.
@@ -1008,6 +1066,33 @@ def check_method(n=200, seed=7, solver=None):
     print(f"ok  the whole method solves {n} random mixes with no blocked turn "
           f"({min(lengths)}-{max(lengths)} turns; parity in {parity})"
           + (", choosing step 2's sequences by the page's colour rules" if solver else ""))
+
+
+def check_step2():
+    """Step 2, one tile down: for every empty place and every place the tile can be below
+    (standing, lying across row 4, flat on white), the page's rule puts it up, never blocked,
+    the yellow layer kept and the other 7 tiles still in their places."""
+    n = 0
+    home = {tile_place(p): tile_place(p) for p, q in EDGE_TILES}
+    for t in ["", "y", "y2", "y'"]:
+        for (kd, side), (target, seq) in STEP2.items():
+            for a in ("", "Dw", "Dw'", "Dw2"):
+                pre = " ".join(s for s in (t, a, seq, invert(t) if t else "") if s)
+                st0 = run(invert(pre))
+                # it really is that case: one tile down, of that kind
+                now = tile_places(st0)
+                assert sum(v is None for v in now.values()) == 1
+                loc = where(st0)
+                down = [(p, q) for p, q in EDGE_TILES if now[tile_place(p)] is None][0]
+                assert down_kind(loc[down[0]], loc[down[1]]) == kd
+                end, moves = step2_one(st0)
+                assert tile_places(end) == home, moves
+                loc = where(end)
+                assert all(loc[p] == p and loc[q] == q for p, q in BARS if kind(p) != "wing"), moves
+                assert all(end[i] == i for p in POSITIONS if kind(p) == "centre" for i in PIECE_ST[p])
+                n += 1
+    print(f"ok  step 2, one tile down: all {n} cases (8 empty places x 3 kinds x 4 places) go up by the page's rule, "
+          f"never blocked, the yellow layer kept")
 
 
 def check_step3():
@@ -1095,6 +1180,7 @@ if __name__ == "__main__":
     print("ok  moves")
     check_bars_rule()
     check_step1()
+    check_step2()
     check_step3()
     check_step4()
     print("--- the earlier draft of steps 2 to 4, for the first guess (8 tiles); not on the page:")

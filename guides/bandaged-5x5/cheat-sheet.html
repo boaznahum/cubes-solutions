@@ -15,12 +15,16 @@
   .cheat-card.wide { grid-column: 1 / -1; }
   .swaps { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 12px; }
   .swaps figure { margin: 0; text-align: center; }
+  .swaps.three { grid-template-columns: 1fr 1fr 1fr; }
   .swaps figcaption { font-size: .8rem; font-weight: 700; }
   .cheat-card .swaps img { max-width: 330px; margin: 0 auto; }
   @media (max-width: 560px) { .swaps { grid-template-columns: 1fr; } }
   @media print {
-    .cheat-card .goal { width: 22mm; }
-    .cheat-card .swaps img { max-width: 78mm; }
+    .cheat-card .goal { width: 18mm; }
+    .cheat-card .swaps img { max-width: 64mm; }
+    .cheat-card .swaps.three img { max-width: 50mm; }
+    .swaps.four { grid-template-columns: 1fr 1fr 1fr 1fr; }
+    .cheat-card .swaps.four img { max-width: 44mm; }
     .swaps figcaption { font-size: 8pt; }
   }
 </style>
@@ -30,34 +34,40 @@
   <div class="crumb"><a href="./">← Bandaged 5x5 guide</a><button type="button" class="print-btn" onclick="window.print()">Print</button></div>
   <h1>Bandaged 5x5: the steps so far</h1>
   <div class="cheat-grid">
-    <section class="cheat-card">
+    <section class="cheat-card wide">
       <img class="goal" src="img/goal1.svg?v=1220d" alt="The goal of step 1: the yellow layer of the big 3x3; everything else grey.">
       <h2>1. Yellow layer</h2>
       <p>The <a href="../beginner-3x3/cheat-sheet.html">3x3 beginner</a> steps 1–2, <strong>yellow for white</strong>.</p>
       <p><strong>Every letter gets a w:</strong> <code>Rw</code> for <code>R</code>, <code>Uw</code> for <code>U</code>… <code>E</code> and <code>y</code> stay. Watch only corners, edge middles, centres.</p>
     </section>
-    <section class="cheat-card">
+    <section class="cheat-card wide">
       <img class="goal" src="img/goal2.svg?v=1220d" alt="The goal of step 2: the yellow layer, and the 8 long tiles up in any colour.">
       <h2>2. Long tiles up</h2>
-      <p>The 8 edge-half long tiles up next to yellow, any face.</p>
-      <p>Moves: being worked out.</p>
+      <p>One tile down: yellow on top (never flip it), <strong>empty place in front</strong>; <code>Dw</code> until the tile is where shown; do the moves.</p>
+      <div class="swaps three">
+        <figure><figcaption>Standing, right</figcaption><img src="img/cheat-s2-standing-R.svg?v=1220e" alt="The tile stands on the right face, one column in from the front. r Dw r' Dw' r'."></figure>
+        <figure><figcaption>Row 4, right</figcaption><img src="img/cheat-s2-lying-R.svg?v=1220e" alt="The tile lies across row 4 of the right face, back half. F d' F'."></figure>
+        <figure><figcaption>Flat, under the place, right</figcaption><img src="img/cheat-s2-flat-R.svg?v=1220e" alt="The tile lies flat on white at the front edge, right of centre. B r B'."></figure>
+        <figure><figcaption>Standing, left</figcaption><img src="img/cheat-s2-standing-L.svg?v=1220e" alt="The tile stands on the left face, one column in from the front. l' Dw' l Dw l."></figure>
+        <figure><figcaption>Row 4, left</figcaption><img src="img/cheat-s2-lying-L.svg?v=1220e" alt="The tile lies across row 4 of the left face, back half. F' d F."></figure>
+        <figure><figcaption>Flat, under the place, left</figcaption><img src="img/cheat-s2-flat-L.svg?v=1220e" alt="The tile lies flat on white at the front edge, left of centre. B' l' B."></figure>
+      </div>
     </section>
-    <section class="cheat-card">
+    <section class="cheat-card wide">
       <img class="goal" src="img/goal3.svg?v=1220d" alt="The goal of step 3: every face a solved 3x3; the long tiles still up.">
       <h2>3. Finish the 3x3</h2>
-      <p><strong>Yellow at the bottom.</strong> Beginner steps 3–6, <strong>white for yellow</strong>, every letter with a w:</p>
+      <p><strong>Yellow at the bottom</strong> (then back on top). Beginner steps 3–6, <strong>white for yellow</strong>, every letter with a w:</p>
       <ul class="seqs">
         <li>Middle: <code>Uw Rw Uw' Rw' Uw' Fw' Uw Fw</code> / <code>Uw' Lw' Uw Lw Uw Fw Uw' Fw'</code></li>
         <li>Cross: line <code>Fw Rw Uw Rw' Uw' Fw'</code>; dot, L <code>Fw Uw Rw Uw' Rw' Fw'</code>; sides <code>Rw Uw Rw' Uw Rw Uw2 Rw' Uw</code></li>
         <li>Corners: <code>Uw Rw Uw' Lw' Uw Rw' Uw' Lw</code> / <code>Lw' Uw Rw Uw' Lw Uw Rw' Uw'</code></li>
         <li>Twist: <code>(Rw' Dw' Rw Dw) ×2</code></li>
       </ul>
-      <p>Then yellow on top again.</p>
     </section>
     <section class="cheat-card wide">
       <h2>4. Long tiles home</h2>
-      <p>Yellow on top, seen from above. Find a tile on the wrong face; swap it with the tile in its place (same side of centre). Turn the cube so one place is in front.</p>
-      <div class="swaps">
+      <p>Yellow on top. Swap a tile on the wrong face with the tile in its place (same side of centre), one place in front.</p>
+      <div class="swaps four">
         <figure><figcaption>Left of centre: front, back</figcaption><img src="img/cheat-swapL-fb.svg?v=1220d" alt="Before: the left-of-centre tiles on the front and back swapped. F2 r2 F2. After: both home."></figure>
         <figure><figcaption>Left of centre: front, left face</figcaption><img src="img/cheat-swapL-fl.svg?v=1220d" alt="Before: the left-of-centre tiles on the front and left face swapped. F' Uw F' r2 F Uw' F. After: both home."></figure>
         <figure><figcaption>Right of centre: front, back</figcaption><img src="img/cheat-swapR-fb.svg?v=1220d" alt="Before: the right-of-centre tiles on the front and back swapped. F2 l2 F2. After: both home."></figure>

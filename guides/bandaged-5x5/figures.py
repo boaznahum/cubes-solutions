@@ -17,7 +17,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "img")
 
 STYLE = """<style>
-.ln{stroke:#1f1f1c}.ink{fill:#1f1f1c}.muted{fill:#6b6a64}.body{fill:#26262a}
+.thead{fill:#f08a24}.ln{stroke:#1f1f1c}.ink{fill:#1f1f1c}.muted{fill:#6b6a64}.body{fill:#26262a}
 .hot{stroke:#1f1f1c;fill:none}.track{stroke:#f08a24;fill:none}.arrow{stroke:#1f62c8;fill:none}.head{fill:#1f62c8}
 text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 @media screen and (prefers-color-scheme: dark){
@@ -76,13 +76,19 @@ def home_piece(st, slot):
     return M.STICKERS[st[slot]][0]
 
 
+MIRROR = [False]   # True while drawing a mirrored state (red and orange swap back)
+
+
 def sticker_fill(st, slot, show, show_pos=None):
     hp = home_piece(st, slot)
     if show_pos is not None and M.STICKERS[slot][0] not in show_pos:
         return HEX["grey"]
     if show is not None and not show(hp):
         return HEX["grey"]
-    return HEX[M.FACE_OF[M.STICKERS[st[slot]][1]]]
+    face = M.FACE_OF[M.STICKERS[st[slot]][1]]
+    if MIRROR[0]:
+        face = {"R": "L", "L": "R"}.get(face, face)
+    return HEX[face]
 
 
 def bar_tiles(st, face_normal):
@@ -707,6 +713,103 @@ def fold_goal_fig():
     f.save("fold4.svg")
 
 
+# -- step 2: one tile down -------------------------------------------------------
+def mx(p):
+    return (-p[0], p[1], p[2])
+
+
+def mirror_state(st):
+    """The state seen in a mirror (x -> -x). Drawn flipped back, it shows the real cube from the front left."""
+    out = [0] * M.NS
+    for i, (p, n) in enumerate(M.STICKERS):
+        hp, hn = M.STICKERS[st[i]]
+        out[M.SIDX[(mx(p), mx(n))]] = M.SIDX[(mx(hp), mx(hn))]
+    return tuple(out)
+
+
+def arrow3d(f, a, b, ox, oy, s, bend=0.0):
+    """An orange arrow on the cube drawing from 3D point a to 3D point b."""
+    (x0, y0), (x1, y1) = proj(a, ox, oy, s), proj(b, ox, oy, s)
+    dx, dy = x1 - x0, y1 - y0
+    ln = math.hypot(dx, dy)
+    cx, cy = (x0 + x1) / 2 - dy / ln * bend, (y0 + y1) / 2 + dx / ln * bend
+    ang = math.atan2(y1 - cy, x1 - cx)
+    ex, ey = x1 - 9 * math.cos(ang), y1 - 9 * math.sin(ang)
+    for cls, wd in (("ln", 7.5), ("track", 4.2)):
+        f.p.append(f'<path d="M{x0:.1f},{y0:.1f} Q{cx:.1f},{cy:.1f} {ex:.1f},{ey:.1f}" class="{cls}" fill="none" '
+                   f'stroke-width="{wd}" stroke-linecap="round"/>')
+    f.p.append(f'<path d="M{x1:.1f},{y1:.1f} L{x1 - 17*math.cos(ang - 0.5):.1f},{y1 - 17*math.sin(ang - 0.5):.1f} '
+               f'L{x1 - 17*math.cos(ang + 0.5):.1f},{y1 - 17*math.sin(ang + 0.5):.1f} Z" class="thead" '
+               f'stroke="#1f1f1c" stroke-width="1.2"/>')
+
+
+def face_pt(p, n):
+    return tuple(p[i] + 0.5 * n[i] for i in range(3))
+
+
+STEP2_SHOW = YELLOW_LAYER | EDGE_TILE
+CASE_TEXT = {"standing": "Standing", "lying": "Lying across row 4", "flat": "Flat on white"}
+
+
+def case_fig(name, kind, side, title, label, cheat=False):
+    target, seq = M.STEP2[(kind, side)]
+    before = M.run(M.invert(seq))
+    after = M.SOLVED
+    home = [(p, q) for p, q in M.EDGE_TILES if M.tile_place(p) == ("F", side)][0]
+    loc = M.where(before)
+    assert (loc[home[0]], loc[home[1]]) == target
+    w0, x0 = target
+    # where the arrow starts: the tile's middle on a face you see (flat: its end on the front's bottom row)
+    if kind == "flat":
+        start = face_pt(w0, (0, 0, 1))
+    else:
+        n = (1 if w0[0] > 0 else -1, 0, 0)
+        a, b = face_pt(w0, n), face_pt(x0, n)
+        start = tuple((a[i] + b[i]) / 2 for i in range(3))
+    end = (home[0][0], 1.5, 2.5)
+    bend = {"standing": -1.2, "lying": 1.4, "flat": -1.4}[kind] * (1 if side == "R" else -1)
+    if side == "L":   # draw the mirror image, then flip it: the cube seen from the front left
+        before, after = mirror_state(before), mirror_state(after)
+        start, end = mx(start), mx(end)
+        tr_b, tr_a = (mx(w0), mx(x0)), (mx(home[0]), mx(home[1]))
+        bend = -bend
+    else:
+        tr_b, tr_a = target, home
+    show = lambda hp: hp in STEP2_SHOW
+    if cheat:
+        w, h, s, c, top = 350, 222, 13, 15, 4
+        lx, rx = 60, w - 60
+    else:
+        w, h, s, c, top = 470, 318, 16, 18, 36
+        lx, rx = 82, w - 82
+    f = Fig(w, h, label)
+    if not cheat:
+        f.text(w / 2, 22, title, 17, True)
+    for cx, st, tr, arrow in ((lx, before, tr_b, True), (rx, after, tr_a, False)):
+        g0 = len(f.p)
+        MIRROR[0] = side == "L"
+        unit(f, st, cx, top, track=tr, show=show, s=s, c=c, label=False)
+        if arrow:
+            arrow3d(f, start, end, cx, top + 5 * s, s, bend * s)
+        if side == "L":
+            f.p.insert(g0, f'<g transform="translate({2 * cx},0) scale(-1,1)">')
+            f.p.append("</g>")
+    MIRROR[0] = False
+    lines = split_moves(seq)
+    if cheat:
+        f.arrow(w / 2 - 34, 62, w / 2 + 34)
+        for i, ln in enumerate(lines):
+            f.text(w / 2, 108 + 24 * i, ln, 19, True, mono=True)
+    else:
+        y = 104 - 10 * (len(lines) - 1)
+        for i, ln in enumerate(lines):
+            f.text(w / 2, y + 21 * i, ln, 16, True, mono=True)
+        f.arrow(w / 2 - 50, 126, w / 2 + 50)
+        for cx in (lx, rx):
+            f.text(cx, top + 10 * s + 10 + 5 * c + 16, "bottom, tipped up", 12, cls="muted")
+    f.save(name)
+
+
 def main():
     """The pictures on the page now (step 1). The step 2 to 4 pictures of the earlier draft
     (tool_fig, cheat_fig, parity_fig, story_fig) come back as the new steps are written."""
@@ -741,6 +844,21 @@ def main():
                f"swapped (thick outline, arrow). {M.STEP4[key]}. After: both on their own faces.")
         swap_fig(nm + ".svg", key, title, lab)
         swap_fig("cheat-" + nm + ".svg", key, title, lab, cheat=True)
+    where2 = {("standing", "R"): "standing in the bottom two rows of the right face, one column in from the front",
+              ("lying", "R"): "lying across row 4 of the right face, in its back half",
+              ("flat", "R"): "lying flat on white at its front edge, right of centre",
+              ("standing", "L"): "standing in the bottom two rows of the left face, one column in from the front",
+              ("lying", "L"): "lying across row 4 of the left face, in its back half",
+              ("flat", "L"): "lying flat on white at its front edge, left of centre"}
+    for (kind, side), (target, seq) in M.STEP2.items():
+        nm = f"s2-{kind}-{side}"
+        title = f"{CASE_TEXT[kind]}, place {'right' if side == 'R' else 'left'} of centre"
+        lab = (f"{'Seen from the front and right' if side == 'R' else 'Seen from the front and left'}. Before: the "
+               f"front's top two rows have an empty place {'right' if side == 'R' else 'left'} of centre; the tile "
+               f"(orange outline) is {where2[(kind, side)]}. An orange arrow takes it up. {seq}. After: the tile "
+               f"stands in the empty place.")
+        case_fig(nm + ".svg", kind, side, title, lab)
+        case_fig("cheat-" + nm + ".svg", kind, side, title, lab, cheat=True)
     icon_fig()
 
 

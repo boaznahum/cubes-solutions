@@ -15,7 +15,7 @@
   <h1>Bandaged 5x5: How to Solve It</h1>
   <p class="credit"><strong>Credit.</strong> Steps 1 and 3 are the <a href="../beginner-3x3/">3x3 beginner guide</a> on this site, done with two-layer turns. The plan (yellow layer, long tiles up, the rest of the 3x3, long tiles home) is Boaz's; the step 4 swaps were found with the model. The solved layout is from the maker's picture of the solved puzzle (Calvin's Puzzle 5x5x5 Bandage Cube B455). The idea of a bandaged cube (pieces joined so some turns are blocked) is described on the Rubik's wiki <a href="https://rubiks.fandom.com/wiki/Bandaged_Cube">Bandaged Cube</a> page. No guide for this puzzle was found, so the method is being worked out with <a href="https://claude.ai/code">Claude Code</a> for Boaz's puzzle, step by step (December 2026). Every move is checked on a computer model (<a href="model.py">model.py</a>), and every picture is drawn from it.</p>
   <p class="lead"><strong>Goal: every face one colour.</strong> See the cube as a big 3x3. Solve its yellow layer, bring the long tiles up, finish the 3x3, then put each long tile on its own face. Then the small pieces.</p>
-  <p class="note"><strong>In progress.</strong> Steps 1, 3 and 4 are here. How to do step 2, and the small pieces, come next, as each is tried on the real puzzle.</p>
+  <p class="note"><strong>In progress.</strong> Steps 1, 3 and 4 are here, and step 2 with one tile down. The rest of step 2, and the small pieces, come next, as each is tried on the real puzzle.</p>
   <figure style="max-width:300px"><img src="img/solved.svg?v=1220a" alt="The puzzle solved, seen from the front, right and above: yellow top, blue front, red right. On each side face the top two rows are five upright long tiles, outlined in orange."><figcaption>Solved. On each side face the top two rows are five long tiles (orange outline).</figcaption></figure>
 
   <nav class="toc-box" id="contents" aria-labelledby="contents-title">
@@ -90,7 +90,7 @@
     <tr><td><a href="#step4">4. Long tiles home</a></td><td>The top two rows of every side face solved.</td><td>No</td></tr>
     <tr><td>5. Small pieces</td><td>Solved: the edge halves, X- and T-centres (the 8 inside the yellow face too).</td><td>Not worked out yet</td></tr>
   </table>
-  <p>Step 2's moves and step 5 are not written yet.</p>
+  <p>Step 2 with two or more tiles down, and step 5, are not written yet.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h2 id="step1">Step 1: the yellow layer</h2>
@@ -126,7 +126,22 @@
     <li><strong>Doesn't matter:</strong> which face each tile is on (step 4 sorts them); everything else.</li>
   </ul>
   <figure style="max-width:220px"><img src="img/goal2.svg?v=1220d" alt="The goal of step 2: the yellow layer solved, and in the top two rows of each side face two long tiles, outlined in orange, drawn grey: any colour."><figcaption>The goal of step 2. The 8 long tiles (orange outline) may be any colour.</figcaption></figure>
-  <p class="note"><strong>Not written yet.</strong> Boaz did this step with moves found for his cube, one position at a time. The method (which short moves to use, and when they are not blocked) comes after steps 3 and 4.</p>
+  <p><strong>One tile down</strong> (the other 7 are up). It always fits the empty place.</p>
+  <ol>
+    <li>Turn the whole cube (yellow on top) so the <strong>empty place is in front</strong>. It is right or left of centre.</li>
+    <li>Find the tile below. It is <strong>standing</strong> in the bottom two rows of a side face, <strong>lying</strong> across row 4 of a side face, or lying <strong>flat on white</strong>. Keep yellow on top: to see white, tip the top away and back. Don't flip the cube over: left and right swap.</li>
+    <li>Turn <code>Dw</code> (the bottom two layers) until the tile is where its picture shows. Then do the moves. A tile flat on white is in place when its yellow end shows in the bottom row of the front face, <strong>right under the empty place</strong>.</li>
+  </ol>
+  <p>The moves never get blocked here, and they keep the yellow layer and the other 7 tiles. In the flat case, the first move (<code>B</code> or <code>B'</code>) only takes the back tile out of the slice, so the slice doesn't take it down (checked on the model for every empty place and every place the tile can be).</p>
+  <div class="grid2">
+    <figure><img src="img/s2-standing-R.svg?v=1220e" alt="Seen from the front and right. Before: an empty place right of centre at the top of the front; the tile stands in the bottom two rows of the right face, one column in from the front. Orange arrow up. r Dw r' Dw' r'. After: the tile stands in the empty place."><figcaption>Standing, place right of centre: <code>r Dw r' Dw' r'</code></figcaption></figure>
+    <figure><img src="img/s2-standing-L.svg?v=1220e" alt="Seen from the front and left. Before: an empty place left of centre at the top of the front; the tile stands in the bottom two rows of the left face, one column in from the front. Orange arrow up. l' Dw' l Dw l. After: the tile stands in the empty place."><figcaption>Standing, place left of centre: <code>l' Dw' l Dw l</code></figcaption></figure>
+    <figure><img src="img/s2-lying-R.svg?v=1220e" alt="Seen from the front and right. Before: an empty place right of centre at the top of the front; the tile lies across row 4 of the right face, in its back half. Orange arrow up. F d' F'. After: the tile stands in the empty place."><figcaption>Lying across row 4, place right of centre: <code>F d' F'</code></figcaption></figure>
+    <figure><img src="img/s2-lying-L.svg?v=1220e" alt="Seen from the front and left. Before: an empty place left of centre at the top of the front; the tile lies across row 4 of the left face, in its back half. Orange arrow up. F' d F. After: the tile stands in the empty place."><figcaption>Lying across row 4, place left of centre: <code>F' d F</code></figcaption></figure>
+    <figure><img src="img/s2-flat-R.svg?v=1220e" alt="Seen from the front and right, with the bottom below. Before: an empty place right of centre at the top of the front; the tile lies flat on white, its yellow end in the front face's bottom row, right under the empty place. Orange arrow up. B r B'. After: the tile stands in the empty place."><figcaption>Flat on white, under the place, right of centre: <code>B r B'</code></figcaption></figure>
+    <figure><img src="img/s2-flat-L.svg?v=1220e" alt="Seen from the front and left, with the bottom below. Before: an empty place left of centre at the top of the front; the tile lies flat on white, its yellow end in the front face's bottom row, right under the empty place. Orange arrow up. B' l' B. After: the tile stands in the empty place."><figcaption>Flat on white, under the place, left of centre: <code>B' l' B</code></figcaption></figure>
+  </div>
+  <p class="note"><strong>Two or more tiles down:</strong> being written. Do one at a time with the moves above; if a move is blocked, send a photo.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h2 id="step3">Step 3: finish the 3x3</h2>

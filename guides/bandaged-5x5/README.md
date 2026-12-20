@@ -1,6 +1,6 @@
 # Bandaged 5x5
 
-Page: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/ (in progress: steps 1, 3 and 4; step 2's moves and the small pieces to come).
+Page: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/ (in progress: steps 1, 3 and 4, step 2 with one tile down; the rest of step 2 and the small pieces to come).
 
 A 5x5 cube in which some pieces are joined in pairs by one long tile; the tiles move with their pieces. Boaz bought it in December 2026: **Calvin's Puzzle 5x5x5 Bandage Cube B455** (name from the shop listing Boaz found, 2026-12-20; the same listing also shows a different Calvin's 5x5 with tiles only on the middle cross of each face, which is not this cube). The Rubik's wiki [Bandaged Cube](https://rubiks.fandom.com/wiki/Bandaged_Cube) page covers bandaged cubes in general, not this one.
 
@@ -23,7 +23,7 @@ Six photos of the scrambled cube were read into the model (each colour 25 times;
 ## Plan (Boaz's, 2026-12-20; the page follows it)
 
 1. **Yellow layer** of the big 3x3 (the beginner guide's steps 1 and 2, two-layer turns). On the page.
-2. **The 8 edge-half + X-centre long tiles up** next to yellow, on any face. Boaz did it on his cube with moves found for each position (`r Dw r' Dw' r'` and its mirror `l' Dw' l Dw l`, `R d2 R'`, `Dw Lw' f Lw`, `Rw' Fw' r2 Fw Rw`, `Dw R' b2 R`). He liked `R' b2 R` (face, inner half turn, face back): when this step is written, say when such short moves are not blocked. Page: goal only.
+2. **The 8 edge-half + X-centre long tiles up** next to yellow, on any face. Boaz did it on his cube with moves found for each position (`r Dw r' Dw' r'` and its mirror `l' Dw' l Dw l`, `R d2 R'`, `Dw Lw' f Lw`, `Rw' Fw' r2 Fw Rw`, `Dw R' b2 R`). He liked `R' b2 R` (face, inner half turn, face back). On the page: **one tile down** (`STEP2`), six cases. Hold the empty place in front; turn `Dw` to bring the tile where its case shows. Standing: `r Dw r' Dw' r'` / `l' Dw' l Dw l`. Lying across row 4: `F d' F'` / `F' d F`. Flat on white: `B r B'` / `B' l' B`. The model checks all 96 positions (4 empty places × 6 cases × 4 `Dw`). No short move only stands a down tile upright, so each place gets its own move instead. Not covered yet: two or more tiles down, and a tile flat on yellow (no solution within 6 moves). Record every new case Boaz meets here and on the page.
 3. **Finish the 3x3**: the beginner guide's steps 3 to 6, cube turned over, every letter two-layer (`STEP3`). The long tiles sit inside the yellow layer's corner chunks, so they stay up. On the page; done by Boaz on his cube.
 4. **Long tiles home** by swaps (`STEP4`). A tile left of centre (seen straight on, yellow on top) stays left of centre on any face, so the 8 tiles are two sets of 4. Four swaps, found by a search for the shortest moves that keep the 3x3: `F2 r2 F2` / `F2 l2 F2` (front and back), `F' Uw F' r2 F Uw' F` / `F Uw' F l2 F' Uw F'` (front and the left / right face). Each is "set up, inner half turn, undo": the inner layers hold no 3x3 piece, so the 3x3 stays solved. Nothing shorter than 7 moves swaps tiles on neighbouring faces, even with only the yellow layer kept (so doing step 4 before step 3 is no easier). The model checks all 576 orders. Not yet tried on Boaz's cube.
 5. **Small pieces** (12 free edge halves, X- and T-centres, the 8 inside the yellow face too). To be worked out.

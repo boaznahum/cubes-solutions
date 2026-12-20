@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 396 642" role="img" aria-label="Two unfolded cubes: the yellow face on top, then orange, blue, red and green in a row, white under blue. Top: now, at the end of step 2: only the yellow layer of the big 3x3 and the centres are in colour; the 8 edge-half long tiles (orange outline) are up, in grey. Bottom: the goal of step 3: on every face the 4 corners, the 4 edge middles and the centre in its colour; the 8 long tiles still up."><style>
-.ln{stroke:#1f1f1c}.ink{fill:#1f1f1c}.muted{fill:#6b6a64}.body{fill:#26262a}
+.thead{fill:#f08a24}.ln{stroke:#1f1f1c}.ink{fill:#1f1f1c}.muted{fill:#6b6a64}.body{fill:#26262a}
 .hot{stroke:#1f1f1c;fill:none}.track{stroke:#f08a24;fill:none}.arrow{stroke:#1f62c8;fill:none}.head{fill:#1f62c8}
 text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 @media screen and (prefers-color-scheme: dark){
