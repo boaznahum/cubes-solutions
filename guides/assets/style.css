@@ -129,3 +129,6 @@ figure img { cursor: zoom-in; }
 .pair img { width: 100%; height: auto; display: block; }
 @media (max-width: 560px) { .pair { grid-template-columns: 1fr; } }
 @media print { .pair img { max-height: 6cm; } }
+
+/* Contact line at the end of every guide page */
+.contact { margin: 2rem 0 1rem; padding-top: .6rem; border-top: 1px solid var(--line); font-size: .9rem; color: var(--muted); }
