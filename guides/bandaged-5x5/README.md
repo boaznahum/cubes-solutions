@@ -2,7 +2,16 @@
 
 Page: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/ (in progress: steps 1, 3 and 4, step 2 with one tile down, step 5a; the rest of step 2, and steps 5b and 5c, to come).
 
-**State (2026-12-20, late):** Boaz's cube has steps 1 to 4 done: the big 3x3 solved and all 16 long tiles home. Next is step 5 (the small pieces). 5a (the yellow centres) is on the page, checked on the model, not yet tried on his cube. Boaz reminded that an edge-half parity can come up (5b).
+**State (2026-12-20, night):** Boaz: "I finished !!!" (his cube solved, after steps 1 to 4 and 5a went on the page). Not yet recorded: which 5a cases he used, and how he did the edge halves (5b, with a possible parity) and the other centres (5c).
+
+On the page now: steps 1, 3, 4; step 2 with one tile down (six cases); step 5's plan and 5a (four cases, plus a front turn for the other front spots, with the case's last `f` and the turn back joined into one `Fw`, Boaz's ideas). Every sequence is checked on the model.
+
+Still to do:
+- 5b (edge halves, parity) and 5c (other centres) on the page, from what Boaz did.
+- Mark on the page which sequences Boaz has tried. Step 2: two of the six worked, which two isn't recorded; he will review them all. 5a: not yet confirmed.
+- Step 2 with two or more tiles down; a tile flat on yellow.
+- Step 4's pictures redrawn as front-right cube views with arrows, no back-face moves.
+- The cheat sheet: Boaz asked to leave it until the guide is finished. It has steps 1 to 4 and 5a (four cases and the front-turn rule written `F'`…`F`, unmerged, also correct); it will need 5b, 5c and the other changes above.
 
 A 5x5 cube in which some pieces are joined in pairs by one long tile; the tiles move with their pieces. Boaz bought it in December 2026: **Calvin's Puzzle 5x5x5 Bandage Cube B455** (name from the shop listing Boaz found, 2026-12-20; the same listing also shows a different Calvin's 5x5 with tiles only on the middle cross of each face, which is not this cube). The Rubik's wiki [Bandaged Cube](https://rubiks.fandom.com/wiki/Bandaged_Cube) page covers bandaged cubes in general, not this one.
 
