@@ -7,89 +7,89 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 .ink{fill:#ecebe6}.muted{fill:#a6a49b}.arrow{stroke:#a6a49b}.head{fill:#a6a49b}
 .turn{stroke:#8fb6f0}.thead{fill:#8fb6f0}}
 </style><polygon points="160.0,274.1 267.5,87.9 52.5,87.9" fill="#26262a" stroke="#26262a" stroke-width="4" stroke-linejoin="round"/>
-<polygon points="240.6,134.5 267.5,87.9 213.7,87.9 186.9,134.5" fill="#f2d21b" stroke="#2a2a2e" stroke-width="2" stroke-linejoin="round"/>
-<polygon points="160.0,274.1 186.9,227.6 186.9,227.6 160.0,181.0 133.1,227.6" fill="#f2d21b" stroke="#2a2a2e" stroke-width="2" stroke-linejoin="round"/>
-<polygon points="186.9,227.6 240.6,134.5 186.9,134.5 160.0,181.0" fill="#f2d21b" stroke="#2a2a2e" stroke-width="2" stroke-linejoin="round"/>
-<polygon points="106.2,87.9 52.5,87.9 79.4,134.5 133.1,134.5" fill="#f2d21b" stroke="#2a2a2e" stroke-width="2" stroke-linejoin="round"/>
-<polygon points="213.7,87.9 106.2,87.9 133.1,134.5 186.9,134.5" fill="#f2d21b" stroke="#2a2a2e" stroke-width="2" stroke-linejoin="round"/>
-<polygon points="133.1,227.6 160.0,181.0 133.1,134.5 79.4,134.5" fill="#f2d21b" stroke="#2a2a2e" stroke-width="2" stroke-linejoin="round"/>
-<polygon points="160.0,181.0 186.9,134.5 133.1,134.5" fill="#f2d21b" stroke="#2a2a2e" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="240.6,134.5 267.5,87.9 213.7,87.9 186.9,134.5" fill="#ffffff" stroke="#2a2a2e" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="160.0,274.1 186.9,227.6 186.9,227.6 160.0,181.0 133.1,227.6" fill="#ffffff" stroke="#2a2a2e" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="186.9,227.6 240.6,134.5 186.9,134.5 160.0,181.0" fill="#ffffff" stroke="#2a2a2e" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="106.2,87.9 52.5,87.9 79.4,134.5 133.1,134.5" fill="#ffffff" stroke="#2a2a2e" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="213.7,87.9 106.2,87.9 133.1,134.5 186.9,134.5" fill="#ffffff" stroke="#2a2a2e" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="133.1,227.6 160.0,181.0 133.1,134.5 79.4,134.5" fill="#ffffff" stroke="#2a2a2e" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="160.0,181.0 186.9,134.5 133.1,134.5" fill="#ffffff" stroke="#2a2a2e" stroke-width="2" stroke-linejoin="round"/>
 <polygon points="187.9,290.3 214.8,243.7 186.9,227.6 160.0,274.1" fill="#26262a" stroke="#26262a" stroke-width="4" stroke-linejoin="round"/>
-<polygon points="187.9,287.1 212.1,245.2 186.9,230.7 162.7,272.6" fill="#2f7fd0" stroke="#2a2a2e" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="187.9,287.1 212.1,245.2 186.9,230.7 162.7,272.6" fill="#ffffff" stroke="#2a2a2e" stroke-width="2" stroke-linejoin="round"/>
 <polygon points="214.8,243.7 268.6,150.6 240.6,134.5 186.9,227.6" fill="#26262a" stroke="#26262a" stroke-width="4" stroke-linejoin="round"/>
-<polygon points="216.1,238.2 264.5,154.5 239.3,139.9 191.0,223.7" fill="#d8312c" stroke="#2a2a2e" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="216.1,238.2 264.5,154.5 239.3,139.9 191.0,223.7" fill="#ffffff" stroke="#2a2a2e" stroke-width="2" stroke-linejoin="round"/>
 <polygon points="268.6,150.6 295.4,104.1 267.5,87.9 240.6,134.5" fill="#26262a" stroke="#26262a" stroke-width="4" stroke-linejoin="round"/>
-<polygon points="268.5,147.5 292.7,105.6 267.6,91.1 243.4,133.0" fill="#2f7fd0" stroke="#2a2a2e" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="268.5,147.5 292.7,105.6 267.6,91.1 243.4,133.0" fill="#ffffff" stroke="#2a2a2e" stroke-width="2" stroke-linejoin="round"/>
 <polygon points="267.5,55.7 213.8,55.7 213.8,87.9 267.5,87.9" fill="#26262a" stroke="#26262a" stroke-width="4" stroke-linejoin="round"/>
-<polygon points="264.8,57.3 216.4,57.3 216.4,86.3 264.8,86.3" fill="#2fa35f" stroke="#2a2a2e" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="264.8,57.3 216.4,57.3 216.4,86.3 264.8,86.3" fill="#ffffff" stroke="#2a2a2e" stroke-width="2" stroke-linejoin="round"/>
 <polygon points="213.8,55.7 106.2,55.7 106.2,87.9 213.8,87.9" fill="#26262a" stroke="#26262a" stroke-width="4" stroke-linejoin="round"/>
-<polygon points="208.4,57.3 111.6,57.3 111.6,86.3 208.4,86.3" fill="#2f7fd0" stroke="#2a2a2e" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="208.4,57.3 111.6,57.3 111.6,86.3 208.4,86.3" fill="#ffffff" stroke="#2a2a2e" stroke-width="2" stroke-linejoin="round"/>
 <polygon points="106.2,55.7 52.5,55.7 52.5,87.9 106.2,87.9" fill="#26262a" stroke="#26262a" stroke-width="4" stroke-linejoin="round"/>
-<polygon points="103.6,57.3 55.2,57.3 55.2,86.3 103.6,86.3" fill="#2fa35f" stroke="#2a2a2e" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="103.6,57.3 55.2,57.3 55.2,86.3 103.6,86.3" fill="#ffffff" stroke="#2a2a2e" stroke-width="2" stroke-linejoin="round"/>
 <polygon points="24.6,104.1 51.4,150.6 79.4,134.5 52.5,87.9" fill="#26262a" stroke="#26262a" stroke-width="4" stroke-linejoin="round"/>
-<polygon points="27.3,105.6 51.5,147.5 76.6,133.0 52.4,91.1" fill="#d8312c" stroke="#2a2a2e" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="27.3,105.6 51.5,147.5 76.6,133.0 52.4,91.1" fill="#ffffff" stroke="#2a2a2e" stroke-width="2" stroke-linejoin="round"/>
 <polygon points="51.4,150.6 105.2,243.7 133.1,227.6 79.4,134.5" fill="#26262a" stroke="#26262a" stroke-width="4" stroke-linejoin="round"/>
-<polygon points="55.5,154.5 103.9,238.2 129.0,223.7 80.7,139.9" fill="#2fa35f" stroke="#2a2a2e" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="55.5,154.5 103.9,238.2 129.0,223.7 80.7,139.9" fill="#ffffff" stroke="#2a2a2e" stroke-width="2" stroke-linejoin="round"/>
 <polygon points="105.2,243.7 132.1,290.3 160.0,274.1 133.1,227.6" fill="#26262a" stroke="#26262a" stroke-width="4" stroke-linejoin="round"/>
-<polygon points="107.9,245.2 132.1,287.1 157.3,272.6 133.1,230.7" fill="#d8312c" stroke="#2a2a2e" stroke-width="2" stroke-linejoin="round"/>
-<text x="227.2" y="122.8" font-size="32.2" font-weight="800" text-anchor="middle" style="font-family:Arial,Helvetica,sans-serif" fill="#000" stroke="#fff" stroke-width="6.5" stroke-linejoin="round" paint-order="stroke">Y</text>
-<text x="165.4" y="239.2" font-size="32.2" font-weight="800" text-anchor="middle" style="font-family:Arial,Helvetica,sans-serif" fill="#000" stroke="#fff" stroke-width="6.5" stroke-linejoin="round" paint-order="stroke">Y</text>
-<text x="193.6" y="181.0" font-size="32.2" font-weight="800" text-anchor="middle" style="font-family:Arial,Helvetica,sans-serif" fill="#000" stroke="#fff" stroke-width="6.5" stroke-linejoin="round" paint-order="stroke">Y</text>
-<text x="92.8" y="122.8" font-size="32.2" font-weight="800" text-anchor="middle" style="font-family:Arial,Helvetica,sans-serif" fill="#000" stroke="#fff" stroke-width="6.5" stroke-linejoin="round" paint-order="stroke">Y</text>
-<text x="160.0" y="122.8" font-size="32.2" font-weight="800" text-anchor="middle" style="font-family:Arial,Helvetica,sans-serif" fill="#000" stroke="#fff" stroke-width="6.5" stroke-linejoin="round" paint-order="stroke">Y</text>
-<text x="126.4" y="181.0" font-size="32.2" font-weight="800" text-anchor="middle" style="font-family:Arial,Helvetica,sans-serif" fill="#000" stroke="#fff" stroke-width="6.5" stroke-linejoin="round" paint-order="stroke">Y</text>
-<text x="160.0" y="161.6" font-size="32.2" font-weight="800" text-anchor="middle" style="font-family:Arial,Helvetica,sans-serif" fill="#000" stroke="#fff" stroke-width="6.5" stroke-linejoin="round" paint-order="stroke">Y</text>
-<text x="187.4" y="270.5" font-size="32.2" font-weight="800" text-anchor="middle" style="font-family:Arial,Helvetica,sans-serif" fill="#000" stroke="#fff" stroke-width="6.5" stroke-linejoin="round" paint-order="stroke">B</text>
-<text x="227.7" y="200.7" font-size="32.2" font-weight="800" text-anchor="middle" style="font-family:Arial,Helvetica,sans-serif" fill="#000" stroke="#fff" stroke-width="6.5" stroke-linejoin="round" paint-order="stroke">R</text>
-<text x="268.0" y="130.9" font-size="32.2" font-weight="800" text-anchor="middle" style="font-family:Arial,Helvetica,sans-serif" fill="#000" stroke="#fff" stroke-width="6.5" stroke-linejoin="round" paint-order="stroke">B</text>
-<text x="240.6" y="83.4" font-size="32.2" font-weight="800" text-anchor="middle" style="font-family:Arial,Helvetica,sans-serif" fill="#000" stroke="#fff" stroke-width="6.5" stroke-linejoin="round" paint-order="stroke">G</text>
-<text x="160.0" y="83.4" font-size="32.2" font-weight="800" text-anchor="middle" style="font-family:Arial,Helvetica,sans-serif" fill="#000" stroke="#fff" stroke-width="6.5" stroke-linejoin="round" paint-order="stroke">B</text>
-<text x="79.4" y="83.4" font-size="32.2" font-weight="800" text-anchor="middle" style="font-family:Arial,Helvetica,sans-serif" fill="#000" stroke="#fff" stroke-width="6.5" stroke-linejoin="round" paint-order="stroke">G</text>
-<text x="52.0" y="130.9" font-size="32.2" font-weight="800" text-anchor="middle" style="font-family:Arial,Helvetica,sans-serif" fill="#000" stroke="#fff" stroke-width="6.5" stroke-linejoin="round" paint-order="stroke">R</text>
-<text x="92.3" y="200.7" font-size="32.2" font-weight="800" text-anchor="middle" style="font-family:Arial,Helvetica,sans-serif" fill="#000" stroke="#fff" stroke-width="6.5" stroke-linejoin="round" paint-order="stroke">G</text>
-<text x="132.6" y="270.5" font-size="32.2" font-weight="800" text-anchor="middle" style="font-family:Arial,Helvetica,sans-serif" fill="#000" stroke="#fff" stroke-width="6.5" stroke-linejoin="round" paint-order="stroke">R</text>
+<polygon points="107.9,245.2 132.1,287.1 157.3,272.6 133.1,230.7" fill="#ffffff" stroke="#2a2a2e" stroke-width="2" stroke-linejoin="round"/>
+<text x="227.2" y="121.2" font-size="27.8" font-weight="800" text-anchor="middle" style="font-family:Arial,Helvetica,sans-serif" fill="#000" stroke="#fff" stroke-width="5.6" stroke-linejoin="round" paint-order="stroke">Y</text>
+<text x="165.4" y="237.6" font-size="27.8" font-weight="800" text-anchor="middle" style="font-family:Arial,Helvetica,sans-serif" fill="#000" stroke="#fff" stroke-width="5.6" stroke-linejoin="round" paint-order="stroke">Y</text>
+<text x="193.6" y="179.4" font-size="27.8" font-weight="800" text-anchor="middle" style="font-family:Arial,Helvetica,sans-serif" fill="#000" stroke="#fff" stroke-width="5.6" stroke-linejoin="round" paint-order="stroke">Y</text>
+<text x="92.8" y="121.2" font-size="27.8" font-weight="800" text-anchor="middle" style="font-family:Arial,Helvetica,sans-serif" fill="#000" stroke="#fff" stroke-width="5.6" stroke-linejoin="round" paint-order="stroke">Y</text>
+<text x="160.0" y="121.2" font-size="27.8" font-weight="800" text-anchor="middle" style="font-family:Arial,Helvetica,sans-serif" fill="#000" stroke="#fff" stroke-width="5.6" stroke-linejoin="round" paint-order="stroke">Y</text>
+<text x="126.4" y="179.4" font-size="27.8" font-weight="800" text-anchor="middle" style="font-family:Arial,Helvetica,sans-serif" fill="#000" stroke="#fff" stroke-width="5.6" stroke-linejoin="round" paint-order="stroke">Y</text>
+<text x="160.0" y="160.0" font-size="27.8" font-weight="800" text-anchor="middle" style="font-family:Arial,Helvetica,sans-serif" fill="#000" stroke="#fff" stroke-width="5.6" stroke-linejoin="round" paint-order="stroke">Y</text>
+<text x="187.4" y="268.9" font-size="27.8" font-weight="800" text-anchor="middle" style="font-family:Arial,Helvetica,sans-serif" fill="#000" stroke="#fff" stroke-width="5.6" stroke-linejoin="round" paint-order="stroke">B</text>
+<text x="227.7" y="199.1" font-size="27.8" font-weight="800" text-anchor="middle" style="font-family:Arial,Helvetica,sans-serif" fill="#000" stroke="#fff" stroke-width="5.6" stroke-linejoin="round" paint-order="stroke">R</text>
+<text x="268.0" y="129.3" font-size="27.8" font-weight="800" text-anchor="middle" style="font-family:Arial,Helvetica,sans-serif" fill="#000" stroke="#fff" stroke-width="5.6" stroke-linejoin="round" paint-order="stroke">B</text>
+<text x="240.6" y="81.8" font-size="27.8" font-weight="800" text-anchor="middle" style="font-family:Arial,Helvetica,sans-serif" fill="#000" stroke="#fff" stroke-width="5.6" stroke-linejoin="round" paint-order="stroke">G</text>
+<text x="160.0" y="81.8" font-size="27.8" font-weight="800" text-anchor="middle" style="font-family:Arial,Helvetica,sans-serif" fill="#000" stroke="#fff" stroke-width="5.6" stroke-linejoin="round" paint-order="stroke">B</text>
+<text x="79.4" y="81.8" font-size="27.8" font-weight="800" text-anchor="middle" style="font-family:Arial,Helvetica,sans-serif" fill="#000" stroke="#fff" stroke-width="5.6" stroke-linejoin="round" paint-order="stroke">G</text>
+<text x="52.0" y="129.3" font-size="27.8" font-weight="800" text-anchor="middle" style="font-family:Arial,Helvetica,sans-serif" fill="#000" stroke="#fff" stroke-width="5.6" stroke-linejoin="round" paint-order="stroke">R</text>
+<text x="92.3" y="199.1" font-size="27.8" font-weight="800" text-anchor="middle" style="font-family:Arial,Helvetica,sans-serif" fill="#000" stroke="#fff" stroke-width="5.6" stroke-linejoin="round" paint-order="stroke">G</text>
+<text x="132.6" y="268.9" font-size="27.8" font-weight="800" text-anchor="middle" style="font-family:Arial,Helvetica,sans-serif" fill="#000" stroke="#fff" stroke-width="5.6" stroke-linejoin="round" paint-order="stroke">R</text>
 <polygon points="600.0,274.1 707.5,87.9 492.5,87.9" fill="#26262a" stroke="#26262a" stroke-width="4" stroke-linejoin="round"/>
-<polygon points="680.6,134.5 707.5,87.9 653.8,87.9 626.9,134.5" fill="#f2d21b" stroke="#2a2a2e" stroke-width="2" stroke-linejoin="round"/>
-<polygon points="600.0,274.1 626.9,227.6 626.9,227.6 600.0,181.0 573.1,227.6" fill="#f2d21b" stroke="#2a2a2e" stroke-width="2" stroke-linejoin="round"/>
-<polygon points="626.9,227.6 680.6,134.5 626.9,134.5 600.0,181.0" fill="#f2d21b" stroke="#2a2a2e" stroke-width="2" stroke-linejoin="round"/>
-<polygon points="546.2,87.9 492.5,87.9 519.4,134.5 573.1,134.5" fill="#f2d21b" stroke="#2a2a2e" stroke-width="2" stroke-linejoin="round"/>
-<polygon points="653.8,87.9 546.2,87.9 573.1,134.5 626.9,134.5" fill="#f2d21b" stroke="#2a2a2e" stroke-width="2" stroke-linejoin="round"/>
-<polygon points="573.1,227.6 600.0,181.0 573.1,134.5 519.4,134.5" fill="#f2d21b" stroke="#2a2a2e" stroke-width="2" stroke-linejoin="round"/>
-<polygon points="600.0,181.0 626.9,134.5 573.1,134.5" fill="#f2d21b" stroke="#2a2a2e" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="680.6,134.5 707.5,87.9 653.8,87.9 626.9,134.5" fill="#ffffff" stroke="#2a2a2e" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="600.0,274.1 626.9,227.6 626.9,227.6 600.0,181.0 573.1,227.6" fill="#ffffff" stroke="#2a2a2e" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="626.9,227.6 680.6,134.5 626.9,134.5 600.0,181.0" fill="#ffffff" stroke="#2a2a2e" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="546.2,87.9 492.5,87.9 519.4,134.5 573.1,134.5" fill="#ffffff" stroke="#2a2a2e" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="653.8,87.9 546.2,87.9 573.1,134.5 626.9,134.5" fill="#ffffff" stroke="#2a2a2e" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="573.1,227.6 600.0,181.0 573.1,134.5 519.4,134.5" fill="#ffffff" stroke="#2a2a2e" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="600.0,181.0 626.9,134.5 573.1,134.5" fill="#ffffff" stroke="#2a2a2e" stroke-width="2" stroke-linejoin="round"/>
 <polygon points="627.9,290.3 654.8,243.7 626.9,227.6 600.0,274.1" fill="#26262a" stroke="#26262a" stroke-width="4" stroke-linejoin="round"/>
-<polygon points="627.9,287.1 652.1,245.2 626.9,230.7 602.7,272.6" fill="#d8312c" stroke="#2a2a2e" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="627.9,287.1 652.1,245.2 626.9,230.7 602.7,272.6" fill="#ffffff" stroke="#2a2a2e" stroke-width="2" stroke-linejoin="round"/>
 <polygon points="654.8,243.7 708.6,150.6 680.6,134.5 626.9,227.6" fill="#26262a" stroke="#26262a" stroke-width="4" stroke-linejoin="round"/>
-<polygon points="656.1,238.2 704.5,154.5 679.3,139.9 631.0,223.7" fill="#d8312c" stroke="#2a2a2e" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="656.1,238.2 704.5,154.5 679.3,139.9 631.0,223.7" fill="#ffffff" stroke="#2a2a2e" stroke-width="2" stroke-linejoin="round"/>
 <polygon points="708.6,150.6 735.4,104.1 707.5,87.9 680.6,134.5" fill="#26262a" stroke="#26262a" stroke-width="4" stroke-linejoin="round"/>
-<polygon points="708.5,147.5 732.7,105.6 707.6,91.1 683.4,133.0" fill="#d8312c" stroke="#2a2a2e" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="708.5,147.5 732.7,105.6 707.6,91.1 683.4,133.0" fill="#ffffff" stroke="#2a2a2e" stroke-width="2" stroke-linejoin="round"/>
 <polygon points="707.5,55.7 653.8,55.7 653.8,87.9 707.5,87.9" fill="#26262a" stroke="#26262a" stroke-width="4" stroke-linejoin="round"/>
-<polygon points="704.8,57.3 656.4,57.3 656.4,86.3 704.8,86.3" fill="#2f7fd0" stroke="#2a2a2e" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="704.8,57.3 656.4,57.3 656.4,86.3 704.8,86.3" fill="#ffffff" stroke="#2a2a2e" stroke-width="2" stroke-linejoin="round"/>
 <polygon points="653.8,55.7 546.2,55.7 546.2,87.9 653.8,87.9" fill="#26262a" stroke="#26262a" stroke-width="4" stroke-linejoin="round"/>
-<polygon points="648.4,57.3 551.6,57.3 551.6,86.3 648.4,86.3" fill="#2f7fd0" stroke="#2a2a2e" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="648.4,57.3 551.6,57.3 551.6,86.3 648.4,86.3" fill="#ffffff" stroke="#2a2a2e" stroke-width="2" stroke-linejoin="round"/>
 <polygon points="546.2,55.7 492.5,55.7 492.5,87.9 546.2,87.9" fill="#26262a" stroke="#26262a" stroke-width="4" stroke-linejoin="round"/>
-<polygon points="543.6,57.3 495.2,57.3 495.2,86.3 543.6,86.3" fill="#2f7fd0" stroke="#2a2a2e" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="543.6,57.3 495.2,57.3 495.2,86.3 543.6,86.3" fill="#ffffff" stroke="#2a2a2e" stroke-width="2" stroke-linejoin="round"/>
 <polygon points="464.6,104.1 491.4,150.6 519.4,134.5 492.5,87.9" fill="#26262a" stroke="#26262a" stroke-width="4" stroke-linejoin="round"/>
-<polygon points="467.3,105.6 491.5,147.5 516.6,133.0 492.4,91.1" fill="#2fa35f" stroke="#2a2a2e" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="467.3,105.6 491.5,147.5 516.6,133.0 492.4,91.1" fill="#ffffff" stroke="#2a2a2e" stroke-width="2" stroke-linejoin="round"/>
 <polygon points="491.4,150.6 545.2,243.7 573.1,227.6 519.4,134.5" fill="#26262a" stroke="#26262a" stroke-width="4" stroke-linejoin="round"/>
-<polygon points="495.5,154.5 543.9,238.2 569.0,223.7 520.7,139.9" fill="#2fa35f" stroke="#2a2a2e" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="495.5,154.5 543.9,238.2 569.0,223.7 520.7,139.9" fill="#ffffff" stroke="#2a2a2e" stroke-width="2" stroke-linejoin="round"/>
 <polygon points="545.2,243.7 572.1,290.3 600.0,274.1 573.1,227.6" fill="#26262a" stroke="#26262a" stroke-width="4" stroke-linejoin="round"/>
-<polygon points="547.9,245.2 572.1,287.1 597.3,272.6 573.1,230.7" fill="#2fa35f" stroke="#2a2a2e" stroke-width="2" stroke-linejoin="round"/>
-<text x="667.2" y="122.8" font-size="32.2" font-weight="800" text-anchor="middle" style="font-family:Arial,Helvetica,sans-serif" fill="#000" stroke="#fff" stroke-width="6.5" stroke-linejoin="round" paint-order="stroke">Y</text>
-<text x="605.4" y="239.2" font-size="32.2" font-weight="800" text-anchor="middle" style="font-family:Arial,Helvetica,sans-serif" fill="#000" stroke="#fff" stroke-width="6.5" stroke-linejoin="round" paint-order="stroke">Y</text>
-<text x="633.6" y="181.0" font-size="32.2" font-weight="800" text-anchor="middle" style="font-family:Arial,Helvetica,sans-serif" fill="#000" stroke="#fff" stroke-width="6.5" stroke-linejoin="round" paint-order="stroke">Y</text>
-<text x="532.8" y="122.8" font-size="32.2" font-weight="800" text-anchor="middle" style="font-family:Arial,Helvetica,sans-serif" fill="#000" stroke="#fff" stroke-width="6.5" stroke-linejoin="round" paint-order="stroke">Y</text>
-<text x="600.0" y="122.8" font-size="32.2" font-weight="800" text-anchor="middle" style="font-family:Arial,Helvetica,sans-serif" fill="#000" stroke="#fff" stroke-width="6.5" stroke-linejoin="round" paint-order="stroke">Y</text>
-<text x="566.4" y="181.0" font-size="32.2" font-weight="800" text-anchor="middle" style="font-family:Arial,Helvetica,sans-serif" fill="#000" stroke="#fff" stroke-width="6.5" stroke-linejoin="round" paint-order="stroke">Y</text>
-<text x="600.0" y="161.6" font-size="32.2" font-weight="800" text-anchor="middle" style="font-family:Arial,Helvetica,sans-serif" fill="#000" stroke="#fff" stroke-width="6.5" stroke-linejoin="round" paint-order="stroke">Y</text>
-<text x="627.4" y="270.5" font-size="32.2" font-weight="800" text-anchor="middle" style="font-family:Arial,Helvetica,sans-serif" fill="#000" stroke="#fff" stroke-width="6.5" stroke-linejoin="round" paint-order="stroke">R</text>
-<text x="667.7" y="200.7" font-size="32.2" font-weight="800" text-anchor="middle" style="font-family:Arial,Helvetica,sans-serif" fill="#000" stroke="#fff" stroke-width="6.5" stroke-linejoin="round" paint-order="stroke">R</text>
-<text x="708.0" y="130.9" font-size="32.2" font-weight="800" text-anchor="middle" style="font-family:Arial,Helvetica,sans-serif" fill="#000" stroke="#fff" stroke-width="6.5" stroke-linejoin="round" paint-order="stroke">R</text>
-<text x="680.6" y="83.4" font-size="32.2" font-weight="800" text-anchor="middle" style="font-family:Arial,Helvetica,sans-serif" fill="#000" stroke="#fff" stroke-width="6.5" stroke-linejoin="round" paint-order="stroke">B</text>
-<text x="600.0" y="83.4" font-size="32.2" font-weight="800" text-anchor="middle" style="font-family:Arial,Helvetica,sans-serif" fill="#000" stroke="#fff" stroke-width="6.5" stroke-linejoin="round" paint-order="stroke">B</text>
-<text x="519.4" y="83.4" font-size="32.2" font-weight="800" text-anchor="middle" style="font-family:Arial,Helvetica,sans-serif" fill="#000" stroke="#fff" stroke-width="6.5" stroke-linejoin="round" paint-order="stroke">B</text>
-<text x="492.0" y="130.9" font-size="32.2" font-weight="800" text-anchor="middle" style="font-family:Arial,Helvetica,sans-serif" fill="#000" stroke="#fff" stroke-width="6.5" stroke-linejoin="round" paint-order="stroke">G</text>
-<text x="532.3" y="200.7" font-size="32.2" font-weight="800" text-anchor="middle" style="font-family:Arial,Helvetica,sans-serif" fill="#000" stroke="#fff" stroke-width="6.5" stroke-linejoin="round" paint-order="stroke">G</text>
-<text x="572.6" y="270.5" font-size="32.2" font-weight="800" text-anchor="middle" style="font-family:Arial,Helvetica,sans-serif" fill="#000" stroke="#fff" stroke-width="6.5" stroke-linejoin="round" paint-order="stroke">G</text>
+<polygon points="547.9,245.2 572.1,287.1 597.3,272.6 573.1,230.7" fill="#ffffff" stroke="#2a2a2e" stroke-width="2" stroke-linejoin="round"/>
+<text x="667.2" y="121.2" font-size="27.8" font-weight="800" text-anchor="middle" style="font-family:Arial,Helvetica,sans-serif" fill="#000" stroke="#fff" stroke-width="5.6" stroke-linejoin="round" paint-order="stroke">Y</text>
+<text x="605.4" y="237.6" font-size="27.8" font-weight="800" text-anchor="middle" style="font-family:Arial,Helvetica,sans-serif" fill="#000" stroke="#fff" stroke-width="5.6" stroke-linejoin="round" paint-order="stroke">Y</text>
+<text x="633.6" y="179.4" font-size="27.8" font-weight="800" text-anchor="middle" style="font-family:Arial,Helvetica,sans-serif" fill="#000" stroke="#fff" stroke-width="5.6" stroke-linejoin="round" paint-order="stroke">Y</text>
+<text x="532.8" y="121.2" font-size="27.8" font-weight="800" text-anchor="middle" style="font-family:Arial,Helvetica,sans-serif" fill="#000" stroke="#fff" stroke-width="5.6" stroke-linejoin="round" paint-order="stroke">Y</text>
+<text x="600.0" y="121.2" font-size="27.8" font-weight="800" text-anchor="middle" style="font-family:Arial,Helvetica,sans-serif" fill="#000" stroke="#fff" stroke-width="5.6" stroke-linejoin="round" paint-order="stroke">Y</text>
+<text x="566.4" y="179.4" font-size="27.8" font-weight="800" text-anchor="middle" style="font-family:Arial,Helvetica,sans-serif" fill="#000" stroke="#fff" stroke-width="5.6" stroke-linejoin="round" paint-order="stroke">Y</text>
+<text x="600.0" y="160.0" font-size="27.8" font-weight="800" text-anchor="middle" style="font-family:Arial,Helvetica,sans-serif" fill="#000" stroke="#fff" stroke-width="5.6" stroke-linejoin="round" paint-order="stroke">Y</text>
+<text x="627.4" y="268.9" font-size="27.8" font-weight="800" text-anchor="middle" style="font-family:Arial,Helvetica,sans-serif" fill="#000" stroke="#fff" stroke-width="5.6" stroke-linejoin="round" paint-order="stroke">R</text>
+<text x="667.7" y="199.1" font-size="27.8" font-weight="800" text-anchor="middle" style="font-family:Arial,Helvetica,sans-serif" fill="#000" stroke="#fff" stroke-width="5.6" stroke-linejoin="round" paint-order="stroke">R</text>
+<text x="708.0" y="129.3" font-size="27.8" font-weight="800" text-anchor="middle" style="font-family:Arial,Helvetica,sans-serif" fill="#000" stroke="#fff" stroke-width="5.6" stroke-linejoin="round" paint-order="stroke">R</text>
+<text x="680.6" y="81.8" font-size="27.8" font-weight="800" text-anchor="middle" style="font-family:Arial,Helvetica,sans-serif" fill="#000" stroke="#fff" stroke-width="5.6" stroke-linejoin="round" paint-order="stroke">B</text>
+<text x="600.0" y="81.8" font-size="27.8" font-weight="800" text-anchor="middle" style="font-family:Arial,Helvetica,sans-serif" fill="#000" stroke="#fff" stroke-width="5.6" stroke-linejoin="round" paint-order="stroke">B</text>
+<text x="519.4" y="81.8" font-size="27.8" font-weight="800" text-anchor="middle" style="font-family:Arial,Helvetica,sans-serif" fill="#000" stroke="#fff" stroke-width="5.6" stroke-linejoin="round" paint-order="stroke">B</text>
+<text x="492.0" y="129.3" font-size="27.8" font-weight="800" text-anchor="middle" style="font-family:Arial,Helvetica,sans-serif" fill="#000" stroke="#fff" stroke-width="5.6" stroke-linejoin="round" paint-order="stroke">G</text>
+<text x="532.3" y="199.1" font-size="27.8" font-weight="800" text-anchor="middle" style="font-family:Arial,Helvetica,sans-serif" fill="#000" stroke="#fff" stroke-width="5.6" stroke-linejoin="round" paint-order="stroke">G</text>
+<text x="572.6" y="268.9" font-size="27.8" font-weight="800" text-anchor="middle" style="font-family:Arial,Helvetica,sans-serif" fill="#000" stroke="#fff" stroke-width="5.6" stroke-linejoin="round" paint-order="stroke">G</text>
 <text x="160" y="316" font-size="20" font-weight="600" class="ink" text-anchor="middle">Before</text>
 <text x="600" y="316" font-size="20" font-weight="600" class="ink" text-anchor="middle">After</text>
 <line x1="330" y1="200" x2="430" y2="200" class="arrow" stroke-width="3"/>
@@ -101,7 +101,6 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 <path d="M171.0,217.0 Q220.9,184.8 219.7,125.3" fill="none" stroke="#000" stroke-width="4" stroke-dasharray="8 4" marker-end="url(#fah)"/>
 <path d="M99.2,121.4 Q102.4,183.7 156.9,214.0" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
 <path d="M99.2,121.4 Q102.4,183.7 156.9,214.0" fill="none" stroke="#000" stroke-width="4" stroke-dasharray="8 4" marker-end="url(#fah)"/>
-<text x="385" y="92" font-size="23" font-weight="700" class="ink" text-anchor="middle" xml:space="preserve" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">R U' R U'</text>
-<text x="385" y="120" font-size="23" font-weight="700" class="ink" text-anchor="middle" xml:space="preserve" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">R U' R U</text>
-<text x="385" y="148" font-size="23" font-weight="700" class="ink" text-anchor="middle" xml:space="preserve" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">R U' R U'</text>
-<text x="385" y="176" font-size="23" font-weight="700" class="ink" text-anchor="middle" xml:space="preserve" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">R U' R</text></svg>
+<text x="385" y="120" font-size="15.8" font-weight="700" class="ink" text-anchor="middle" xml:space="preserve" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">R U' R U' R U' R</text>
+<text x="385" y="148" font-size="15.8" font-weight="700" class="ink" text-anchor="middle" xml:space="preserve" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">U</text>
+<text x="385" y="176" font-size="15.8" font-weight="700" class="ink" text-anchor="middle" xml:space="preserve" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">R U' R U' R U' R</text></svg>
