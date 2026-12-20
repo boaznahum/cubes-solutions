@@ -685,12 +685,14 @@ def _move_lines(moves, width):
 
 
 def _blocks(moves):
-    """A sequence made of one block repeated (Boaz, 2026-12-20: the parity sequence is X U X U' X):
-    one block per line, the turn between blocks at the end of its line, so the pattern shows."""
-    x = m.S4F_PARITY.split()[:6]
-    if moves.split() == x + ["U"] + x + ["U'"] + x:
-        b = " ".join(x)
-        return [b + "  U", b + "  U'", b]
+    """Step 4b's sequences, one block per line (Boaz, 2026-12-20: the parity sequence is X U X U' X;
+    A and B the same way). The turn after a block stays on its line, so the blocks line up."""
+    x, a, b = "ML B ML TB ML MB", "TL D L D' TL", "TR D' R D TR"
+    for lines in ([x + "  U", x + "  U'", x],
+                  ["L", a + "  U", a + "  U'", "L"], ["L  U", a + "  U'", a, "L"],
+                  ["R", b + "  U'", b + "  U", "R"], ["R  U'", b + "  U", b, "R"]):
+        if " ".join(lines).split() == moves.split():
+            return lines
     return None
 
 
