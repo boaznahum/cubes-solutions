@@ -48,6 +48,13 @@ def main():
     i = c.index("<h2>3. Top and bottom centres</h2>")
     j = c.rindex('<section class="band">', 0, i)
     c = c[:j] + '<section class="band page2">' + c[j + len('<section class="band">'):]
+    # Step 2 cases numbered (Boaz, 2026-12-20); cases 2 and 4 are "case 1 (3) moves, then case 1 (3)".
+    for a, b in (("<figcaption>Top ← store bottom</figcaption>", "<figcaption>Case 1: top ← store bottom</figcaption>"),
+                 ("<figcaption>Top ← store top: twice</figcaption>", "<figcaption>Case 2: top ← store top</figcaption>"),
+                 ("<figcaption>Bottom ← store top</figcaption>", "<figcaption>Case 3: bottom ← store top</figcaption>"),
+                 ("<figcaption>Bottom ← store bottom: twice</figcaption>",
+                  "<figcaption>Case 4: bottom ← store bottom</figcaption>")):
+        rep(a, b)
     for h, cls in (("<h2>1. Side centres</h2>", "s1"), ("<h2>2. Side edges</h2>", "s2")):
         i = c.index(h)
         j = c.rindex('<section class="band">', 0, i)
