@@ -1265,7 +1265,7 @@ STEP5B = [
 SIDE_HALVES = [p for p in POSITIONS if kind(p) == "wing" and p[1] == -1]       # homes (yellow up)
 
 
-def colour_at(state, pos, n):
+def seen_colour(state, pos, n):
     """The colour (home normal of the sticker) seen at pos, facing n."""
     return STICKERS[state[SIDX[(pos, n)]]][1]
 
@@ -1280,10 +1280,10 @@ def step5b_one(st):
     for yk in ("", "y", "y2", "y'"):
         for uk in ("", "U", "U2", "U'"):
             s = run(f"{yk} {uk}".strip(), st) if (yk or uk) else st
-            f = colour_at(s, (0, 0, 2), (0, 0, 1))
+            f = seen_colour(s, (0, 0, 2), (0, 0, 1))
             for name, src, tgt, seq in STEP5B:
-                side = colour_at(s, (tgt[0], 0, 0), (1 if tgt[0] > 0 else -1, 0, 0))
-                if colour_at(s, src, (0, 0, 1)) == f and colour_at(s, src, (0, 1, 0)) == side:
+                side = seen_colour(s, (tgt[0], 0, 0), (1 if tgt[0] > 0 else -1, 0, 0))
+                if seen_colour(s, src, (0, 0, 1)) == f and seen_colour(s, src, (0, 1, 0)) == side:
                     s = run(seq, s, BARS, check=True)
                     return run(invert(yk), s) if yk else s
     # none on top: a wrong half in a side edge; turn it to the front right and push it out to the top
