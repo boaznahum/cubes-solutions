@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 470 208" role="img" aria-label="Seen from the front and right; the front is the left half. Before: a yellow X-centre in row 4 of the front, left; F' takes it to row 4 right, then the row 4 case takes it to the top spot nearest the front-right corner, and F turns the front back, which is not yellow (grey). Orange arrow. F' D' r D f' D' r' D f F. After: that top spot is yellow."><style>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 470 208" role="img" aria-label="Seen from the front and right; the front is the left half. Before: a yellow X-centre in row 4 of the front, left; F' takes it to row 4 right, then the row 4 case takes it to the top spot nearest the front-right corner; its last f and the F that turns the front back join into Fw, which is not yellow (grey). Orange arrow. F' D' r D f' D' r' D Fw. After: that top spot is yellow."><style>
 .thead{fill:#f08a24}.ln{stroke:#1f1f1c}.ink{fill:#1f1f1c}.muted{fill:#6b6a64}.body{fill:#26262a}
 .halo{stroke:#fff;stroke-width:4px;paint-order:stroke;stroke-linejoin:round}.hot{stroke:#1f1f1c;fill:none}.track{stroke:#f08a24;fill:none}.arrow{stroke:#1f62c8;fill:none}.head{fill:#1f62c8}
 text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
@@ -157,6 +157,6 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 <path d="M82.0,92.0 L84.9,108.7 L69.5,103.5 Z" class="thead" stroke="#1f1f1c" stroke-width="1.2"/>
 <text x="235" y="52" font-size="15" font-weight="600" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" class="ink" text-anchor="middle">F'</text>
 <text x="235" y="72" font-size="15" font-weight="600" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" class="ink" text-anchor="middle">D' r D f'</text>
-<text x="235" y="92" font-size="15" font-weight="600" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" class="ink" text-anchor="middle">D' r' D f</text>
-<text x="235" y="112" font-size="15" font-weight="600" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" class="ink" text-anchor="middle">F</text>
+<text x="235" y="92" font-size="15" font-weight="600" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" class="ink" text-anchor="middle">D' r' D</text>
+<text x="235" y="112" font-size="15" font-weight="600" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" class="ink" text-anchor="middle">Fw</text>
 <path d="M185.0,126 L273.0,126" class="arrow" stroke-width="5"/><path d="M285.0,126 L269.0,116 L269.0,136 Z" class="head"/></svg>

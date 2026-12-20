@@ -933,11 +933,11 @@ def main():
              "yellow; the 3x3 and the long tiles still home. The other small pieces are grey: they don't matter yet.",
              "Goal of step 5a")
     where5 = {"x-row4-R": "a yellow X-centre in row 4 of the front, right; it goes to the top spot nearest the front-right corner",
-              "x-row4-L": "a yellow X-centre in row 4 of the front, left; F' takes it to row 4 right, then the row 4 case takes it to the top spot nearest the front-right corner, and F turns the front back",
+              "x-row4-L": "a yellow X-centre in row 4 of the front, left; F' takes it to row 4 right, then the row 4 case takes it to the top spot nearest the front-right corner; its last f and the F that turns the front back join into Fw",
               "x-white": "a yellow X-centre on white, nearest the front-left corner (bottom square below); it goes to the top spot nearest the front-right corner",
               "t-row4": "a yellow T-centre in row 4 of the front, middle; it goes to the top spot next to the front edge",
-              "t-row3-R": "a yellow T-centre in row 3 of the front, right of centre; F takes it to row 4, then the row 4 case takes it to the top spot next to the front edge, and F' turns the front back",
-              "t-row3-L": "a yellow T-centre in row 3 of the front, left of centre; F' takes it to row 4, then the row 4 case takes it to the top spot next to the front edge, and F turns the front back",
+              "t-row3-R": "a yellow T-centre in row 3 of the front, right of centre; F takes it to row 4, then the row 4 case takes it to the top spot next to the front edge; its last f' and the F' that turns the front back join into Fw'",
+              "t-row3-L": "a yellow T-centre in row 3 of the front, left of centre; F' takes it to row 4, then the row 4 case, with f the other way, takes it to the top spot next to the front edge; its last f and the F that turns the front back join into Fw",
               "t-white": "a yellow T-centre on white, nearest the front (bottom square below); it goes to the top spot next to the front edge"}
     for case in M.STEP5A:
         lab = (f"Seen from the front and right; the front is the left half. Before: {where5[case[0]]}, which is not "

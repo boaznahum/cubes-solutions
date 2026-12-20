@@ -1172,12 +1172,13 @@ def check_step4():
 STEP5A = [
     ("x-row4-R", "x", (1, -1, 2), (1, 2, 1), "D' r D f' D' r' D f"),
     # Boaz (2026-12-20): fewer cases to remember. These three are a turn of the front that brings
-    # the piece to a case's spot, that case, and the turn undone.
-    ("x-row4-L", "x", (-1, -1, 2), (1, 2, 1), "F' D' r D f' D' r' D f F"),
+    # the piece to a case's spot, that case (its f turned the same way as the front), and the
+    # front turned back; the case's last f and that turn join into one Fw (Boaz: "f F is Fw").
+    ("x-row4-L", "x", (-1, -1, 2), (1, 2, 1), "F' D' r D f' D' r' D Fw"),
     ("x-white", "x", (-1, -2, 1), (1, 2, 1), "f2 Dw' r Dw f2 Dw' r' Dw"),
     ("t-row4", "t", (0, -1, 2), (0, 2, 1), "D M' D' f D M D' f'"),
-    ("t-row3-R", "t", (1, 0, 2), (0, 2, 1), "F D M' D' f D M D' f' F'"),
-    ("t-row3-L", "t", (-1, 0, 2), (0, 2, 1), "F' D M' D' f D M D' f' F"),
+    ("t-row3-R", "t", (1, 0, 2), (0, 2, 1), "F D M' D' f D M D' Fw'"),
+    ("t-row3-L", "t", (-1, 0, 2), (0, 2, 1), "F' D M' D' f' D M D' Fw"),
     ("t-white", "t", (0, -2, 1), (0, 2, 1), "D2 Lw2 f2 Lw2 D2 Lw2 f2 Lw2"),
 ]
 TOP_CENTRES = [p for p in POSITIONS if p[1] == 2 and kind(p) in ("x", "t")]
