@@ -32,7 +32,7 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 <polygon points="55.5,225.5 103.9,309.2 129.0,294.7 80.7,210.9" fill="#2fa35f" stroke="#2a2a2e" stroke-width="2" stroke-linejoin="round"/>
 <polygon points="105.2,314.7 132.1,361.3 160.0,345.1 133.1,298.6" fill="#26262a" stroke="#26262a" stroke-width="4" stroke-linejoin="round"/>
 <polygon points="107.9,316.2 132.1,358.1 157.3,343.6 133.1,301.7" fill="#d8312c" stroke="#2a2a2e" stroke-width="2" stroke-linejoin="round"/>
-<defs><marker id="fah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#f08a24"/></marker></defs>
+<defs><marker id="fah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#f08a24"/></marker><marker id="fas" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f08a24"/></marker></defs>
 <path d="M218.2,182.2 Q162.0,152.6 105.8,182.2" fill="none" stroke="#26262a" stroke-width="7.5" stroke-linecap="round"/>
 <path d="M218.2,182.2 Q162.0,152.6 105.8,182.2" fill="none" stroke="#f08a24" stroke-width="4" stroke-linecap="round" marker-end="url(#fah)"/>
 <path d="M169.6,290.6 Q220.9,255.8 221.1,193.7" fill="none" stroke="#26262a" stroke-width="7.5" stroke-linecap="round"/>

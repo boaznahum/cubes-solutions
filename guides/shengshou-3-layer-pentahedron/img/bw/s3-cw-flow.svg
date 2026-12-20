@@ -48,7 +48,7 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 <text x="52.0" y="200.3" font-size="27.8" font-weight="800" text-anchor="middle" style="font-family:Arial,Helvetica,sans-serif" fill="#000" stroke="#fff" stroke-width="5.6" stroke-linejoin="round" paint-order="stroke">B</text>
 <text x="92.3" y="270.1" font-size="27.8" font-weight="800" text-anchor="middle" style="font-family:Arial,Helvetica,sans-serif" fill="#000" stroke="#fff" stroke-width="5.6" stroke-linejoin="round" paint-order="stroke">G</text>
 <text x="132.6" y="339.9" font-size="27.8" font-weight="800" text-anchor="middle" style="font-family:Arial,Helvetica,sans-serif" fill="#000" stroke="#fff" stroke-width="5.6" stroke-linejoin="round" paint-order="stroke">B</text>
-<defs><marker id="fah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker></defs>
+<defs><marker id="fah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><marker id="fas" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker></defs>
 <path d="M221.6,192.8 Q222.8,252.2 172.9,284.5" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
 <path d="M221.6,192.8 Q222.8,252.2 172.9,284.5" fill="none" stroke="#000" stroke-width="4" stroke-dasharray="8 4" marker-end="url(#fah)"/>
 <path d="M159.0,288.4 Q104.6,258.1 101.3,195.8" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
