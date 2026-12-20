@@ -368,26 +368,34 @@
   <p><strong>First turn the puzzle over</strong>, like a steering wheel: the front edge still points at you, the other end is now on top (white, if you started with yellow on top), and the left and right faces swap. Do all of 4b held this way. The sequences below are written for it.</p>
   <figure><img src="img/goal4b.svg?v=1219c" alt="The goal of 4b, with the puzzle turned over (white on top, red left, green right), from the front and turned so the back shows: the three edges on top each have three matching pieces. Everything else is grey."><figcaption>The goal of 4b, puzzle turned over. Grey: doesn't matter (the 4a edges are now at the bottom and stay done).</figcaption></figure>
   <p><strong>Sequence A</strong> moves three end pieces round: the back end of the left edge, the front end of the right edge and the right end of the back edge.</p>
-  <pre>L (TL D L D' TL)
-U (TL D L D' TL) U' L</pre>
-  <figure><img src="img/s4-bot-a.svg?v=1220g" alt="Puzzle turned over, from the front. Before: three end pieces on top are wrong. Orange arrows: left edge's back end to the right edge's front end, that one to the back edge's right end, that one back to the left edge. After: all three top edges match."><figcaption>Sequence A: left edge (back end) → right edge (front end) → back edge (right end) → left edge.</figcaption></figure>
+  <pre>L
+(TL D L D' TL) U
+(TL D L D' TL) U'
+L</pre>
+  <figure><img src="img/s4-bot-a.svg?v=1220i" alt="Puzzle turned over, from the front. Before: three end pieces on top are wrong. Orange arrows: left edge's back end to the right edge's front end, that one to the back edge's right end, that one back to the left edge. After: all three top edges match."><figcaption>Sequence A: left edge (back end) → right edge (front end) → back edge (right end) → left edge.</figcaption></figure>
   <p><strong>A backwards</strong> (shortcut): the same three pieces go round the other way. It is exactly A done twice, in one sequence.</p>
-  <pre>L U (TL D L D' TL)
-U' (TL D L D' TL) L</pre>
-  <figure><img src="img/s4-bot-a-rev.svg?v=1220h" alt="Puzzle turned over, from the front. Before: A's three end pieces are wrong the other way round. Orange arrows: left edge's back end to the back edge's right end, that one to the right edge's front end, that one back to the left edge. After: all match."><figcaption>A backwards: left edge (back end) → back edge (right end) → right edge (front end) → left edge.</figcaption></figure>
+  <pre>L U
+(TL D L D' TL) U'
+(TL D L D' TL)
+L</pre>
+  <figure><img src="img/s4-bot-a-rev.svg?v=1220i" alt="Puzzle turned over, from the front. Before: A's three end pieces are wrong the other way round. Orange arrows: left edge's back end to the back edge's right end, that one to the right edge's front end, that one back to the left edge. After: all match."><figcaption>A backwards: left edge (back end) → back edge (right end) → right edge (front end) → left edge.</figcaption></figure>
   <p><strong>Sequence B</strong> moves the other three: the front end of the left edge, the left end of the back edge and the back end of the right edge.</p>
-  <pre>R (TR D' R D TR)
-U' (TR D' R D TR) U R</pre>
-  <figure><img src="img/s4-bot-b.svg?v=1220h" alt="Puzzle turned over, from the front. Before: three other end pieces are wrong. Orange arrows: left edge's front end to the back edge's left end, that one to the right edge's back end, that one back to the left edge. After: all match."><figcaption>Sequence B: left edge (front end) → back edge (left end) → right edge (back end) → left edge.</figcaption></figure>
+  <pre>R
+(TR D' R D TR) U'
+(TR D' R D TR) U
+R</pre>
+  <figure><img src="img/s4-bot-b.svg?v=1220i" alt="Puzzle turned over, from the front. Before: three other end pieces are wrong. Orange arrows: left edge's front end to the back edge's left end, that one to the right edge's back end, that one back to the left edge. After: all match."><figcaption>Sequence B: left edge (front end) → back edge (left end) → right edge (back end) → left edge.</figcaption></figure>
   <p><strong>B backwards</strong> (shortcut): exactly B done twice, in one sequence.</p>
-  <pre>R U' (TR D' R D TR)
-U (TR D' R D TR) R</pre>
-  <figure><img src="img/s4-bot-b-rev.svg?v=1220g" alt="Puzzle turned over, from the front. Before: B's three end pieces are wrong the other way round. Orange arrows show them going round the other way. After: all match."><figcaption>B backwards: left edge (front end) → right edge (back end) → back edge (left end) → left edge.</figcaption></figure>
+  <pre>R U'
+(TR D' R D TR) U
+(TR D' R D TR)
+R</pre>
+  <figure><img src="img/s4-bot-b-rev.svg?v=1220i" alt="Puzzle turned over, from the front. Before: B's three end pieces are wrong the other way round. Orange arrows show them going round the other way. After: all match."><figcaption>B backwards: left edge (front end) → right edge (back end) → back edge (left end) → left edge.</figcaption></figure>
   <p id="step4-parity"><strong>Parity sequence:</strong> the left and back edges swap their end pieces. Nothing else changes.</p>
   <pre>(ML B ML TB ML MB) U
 (ML B ML TB ML MB) U'
 (ML B ML TB ML MB)</pre>
-  <figure><img src="img/s4-parity.svg?v=1220g" alt="Puzzle turned over, from the front. Before: the left and back edges on top each hold the other's end pieces. Orange arrows show the swaps. After: both match."><figcaption>The parity sequence: the left and back edges swap their end pieces.</figcaption></figure>
+  <figure><img src="img/s4-parity.svg?v=1220i" alt="Puzzle turned over, from the front. Before: the left and back edges on top each hold the other's end pieces. Orange arrows show the swaps. After: both match."><figcaption>The parity sequence: the left and back edges swap their end pieces.</figcaption></figure>
   <ol>
     <li>Look at A's three places (left edge back end, right edge front end, back edge right end). If exactly two are wrong, they need to swap: first <code>(ML B ML TB ML MB) U (ML B ML TB ML MB) U' (ML B ML TB ML MB)</code>.</li>
     <li>If A's places are wrong: <code>L (TL D L D' TL) U (TL D L D' TL) U' L</code>. Still wrong: once more. Shortcut: if the piece at the back end of the left edge belongs at the right end of the back edge, do A backwards instead, once: <code>L U (TL D L D' TL) U' (TL D L D' TL) L</code>.</li>

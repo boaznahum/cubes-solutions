@@ -684,16 +684,36 @@ def _move_lines(moves, width):
     return [" ".join(toks[i:i + per]) for i in range(0, len(toks), per)]
 
 
+def _blocks(moves):
+    """Step 4b's sequences, one block per line (Boaz, 2026-12-20: the parity sequence is X U X U' X;
+    A and B the same way). The turn after a block stays on its line, so the blocks line up."""
+    x, a, b = "ML B ML TB ML MB", "TL D L D' TL", "TR D' R D TR"
+    for lines in ([x + "  U", x + "  U'", x],
+                  ["L", a + "  U", a + "  U'", "L"], ["L  U", a + "  U'", a, "L"],
+                  ["R", b + "  U'", b + "  U", "R"], ["R  U'", b + "  U", b, "R"]):
+        if " ".join(lines).split() == moves.split():
+            return lines
+    return None
+
+
+def _texts(f, lines, cx, y0, dy, size, left):
+    """Move lines centred on cx; with left=True they start at the same x, so repeated blocks line up."""
+    w = 0.6 * size * max(len(ln) for ln in lines)
+    for i, ln in enumerate(lines):
+        x, anchor = (cx - w / 2, "start") if left else (cx, "middle")
+        f.p.append(f'<text x="{x:.0f}" y="{y0 + dy * i}" font-size="{size}" font-weight="700" class="ink" '
+                   f'text-anchor="{anchor}" xml:space="preserve" '
+                   f'font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">{ln}</text>')
+
+
 def _single(name, label, before, after, grey, show, moves, cycle, full, box, times, out, more, head, mark):
     """One big before picture (Boaz, 2026-12-19): the moves above it, the arrows on it, no after picture.
     The black-and-white sheet and (as one-*.svg) the colour cheat sheet use it."""
     f = Fig(420, 470, label)                  # the moves above it, arrows on it; no after picture
     edges = (lambda c: m.is_side_centre(c) or m.is_side_edge(c)) if full else None
-    lines = head or (_move_lines(moves, 18) + (["twice"] if times == 2 else []))   # head: own words
-    for i, ln in enumerate(lines):
-        f.p.append(f'<text x="210" y="{34 + 30 * i}" font-size="27" font-weight="700" class="ink" '
-                   f'text-anchor="middle" xml:space="preserve" '
-                   f'font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">{ln}</text>')
+    blk = _blocks(moves)
+    lines = head or blk or (_move_lines(moves, 18) + (["twice"] if times == 2 else []))   # head: own words
+    _texts(f, lines, 210, 34, 30, 27, left=bool(blk) and not head)
     top = 34 + 30 * (len(lines) - 1) + 40
     size = min(340, 440 - top)
     hl = {m.cell(p) for p, h in before.items() if m.cell(h) in mark}   # mark: the source, outlined bold
@@ -725,16 +745,17 @@ def pair(name, label, before, after, show, moves="", cycle=(), full=False, box=N
     if cycle:                                     # arrows on the before picture: where these pieces go
         f.frame, f.ring, f.shown = fb, True, show
         cycle_arrows(f, before, after, t, set(cycle), set(out), set(more))
-    toks = moves.split()
-    n = -(-len(moves) // 12)                      # lines of about 12 characters fit between the pictures
-    per = -(-len(toks) // n)
-    lines = [" ".join(toks[i:i + per]) for i in range(0, len(toks), per)]
-    if times == 2:
-        lines.append("twice")
-    for i, ln in enumerate(lines):
-        f.p.append(f'<text x="360" y="{150 - 28 * (len(lines) - 1 - i)}" font-size="24" font-weight="700" '
-                   f'class="ink" text-anchor="middle" xml:space="preserve" '
-                   f'font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">{ln}</text>')
+    blk = _blocks(moves)
+    if blk:                                       # one block per line: smaller, to fit between the pictures
+        _texts(f, blk, 360, 150 - 21 * (len(blk) - 1), 21, 16, left=True)
+    else:
+        toks = moves.split()
+        n = -(-len(moves) // 12)                  # lines of about 12 characters fit between the pictures
+        per = -(-len(toks) // n)
+        lines = [" ".join(toks[i:i + per]) for i in range(0, len(toks), per)]
+        if times == 2:
+            lines.append("twice")
+        _texts(f, lines, 360, 150 - 28 * (len(lines) - 1), 28, 24, left=False)
     f.p.append('<line x1="300" y1="172" x2="404" y2="172" class="arrow" stroke-width="5"/>')
     f.p.append('<polygon points="420,172 400,161 400,183" class="head"/>')
     f.text(140, 318, "Before", size=20, bold=True)

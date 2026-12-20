@@ -172,9 +172,10 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 <path d="M77.9,102.6 C80.5,105.0 87.4,112.5 93.4,117.2 C99.4,121.9 106.7,126.9 113.9,130.8 C121.0,134.6 130.2,138.2 136.4,140.4 C142.7,142.6 148.9,143.4 151.4,143.9" fill="none" stroke="#f08a24" stroke-width="4.5" stroke-linecap="round" marker-end="url(#ah)"/>
 <path d="M176.4,75.8 C172.4,75.6 160.9,74.3 152.4,74.8 C144.0,75.2 134.3,76.4 125.5,78.4 C116.8,80.4 106.7,83.9 99.7,86.7 C92.8,89.5 86.5,93.8 83.8,95.2" fill="none" stroke="#26262a" stroke-width="7.5" stroke-linecap="round"/>
 <path d="M176.4,75.8 C172.4,75.6 160.9,74.3 152.4,74.8 C144.0,75.2 134.3,76.4 125.5,78.4 C116.8,80.4 106.7,83.9 99.7,86.7 C92.8,89.5 86.5,93.8 83.8,95.2" fill="none" stroke="#f08a24" stroke-width="4.5" stroke-linecap="round" marker-end="url(#ah)"/>
-<text x="360" y="94" font-size="24" font-weight="700" class="ink" text-anchor="middle" xml:space="preserve" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">L TL D L D'</text>
-<text x="360" y="122" font-size="24" font-weight="700" class="ink" text-anchor="middle" xml:space="preserve" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">TL U TL D L</text>
-<text x="360" y="150" font-size="24" font-weight="700" class="ink" text-anchor="middle" xml:space="preserve" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">D' TL U' L</text>
+<text x="283" y="87" font-size="16" font-weight="700" class="ink" text-anchor="start" xml:space="preserve" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">L</text>
+<text x="283" y="108" font-size="16" font-weight="700" class="ink" text-anchor="start" xml:space="preserve" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">TL D L D' TL  U</text>
+<text x="283" y="129" font-size="16" font-weight="700" class="ink" text-anchor="start" xml:space="preserve" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">TL D L D' TL  U'</text>
+<text x="283" y="150" font-size="16" font-weight="700" class="ink" text-anchor="start" xml:space="preserve" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">L</text>
 <line x1="300" y1="172" x2="404" y2="172" class="arrow" stroke-width="5"/>
 <polygon points="420,172 400,161 400,183" class="head"/>
 <text x="140" y="318" font-size="20" font-weight="600" class="ink" text-anchor="middle">Before</text>
