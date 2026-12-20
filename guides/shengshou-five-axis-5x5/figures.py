@@ -417,9 +417,37 @@ def ring_arrows(f, before, after, at, where, only, out, more=()):
         span = max(math.dist(a, b) for a in q for b in q)
         if abs(area) > 0.08 * span * span:        # a real triangle, not three pieces in a row
             turn[(c0, c1)] = 1 if area > 0 else -1
+    # Swaps that don't go round the outside (pieces on the top, e.g. the parity sequence): one arrow with a
+    # head at each end. Two such swaps whose ends take turns along the edge would cross (Boaz, 2026-12-20:
+    # the parity picture), so the first bows out, away from the middle of the top, and the second bows in.
+    inner = [(c0, c1) for c0, c1, _ in arrows if (c0, c1) in swapped and c0 < c1
+             and (faces(c0) & faces(c1) or not faces(c0) or not faces(c1))]
+    bow = {}
+    if inner:
+        g = [at(c) for pr in inner for c in pr]
+        gx, gy = sum(x for x, _ in g) / len(g), sum(y for _, y in g) / len(g)
+        inner.sort(key=lambda pr: -math.dist(at(pr[0]), at(pr[1])))      # the longer one outside
+        for i, (c0, c1) in enumerate(inner):
+            p0, p1 = at(c0), at(c1)
+            mx, my = (p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2
+            nx, ny = -(p1[1] - p0[1]), p1[0] - p0[0]                     # the bend direction for b > 0
+            out = (nx * (mx - gx) + ny * (my - gy)) > 0                  # b > 0 bows away from the middle
+            bow[(c0, c1)] = (0.3 if out else -0.3) * (1 if i == 0 else -1)
     for c0, c1, kind in arrows:
         p0, p1 = at(c0), at(c1)
         gap = 0.55 * f.gap + 4
+        if (c0, c1) in swapped and (c1, c0) in bow:
+            continue                              # drawn once, with both heads, from the other end
+        if (c0, c1) in bow:
+            dx, dy = p1[0] - p0[0], p1[1] - p0[1]
+            b = bow[(c0, c1)]
+            mx, my = (p0[0] + p1[0]) / 2 - dy * b, (p0[1] + p1[1]) / 2 + dx * b
+            pts = [p0] + [((1 - t) ** 2 * p0[0] + 2 * t * (1 - t) * mx + t * t * p1[0],
+                           (1 - t) ** 2 * p0[1] + 2 * t * (1 - t) * my + t * t * p1[1]) for t in (0.25, 0.5, 0.75)] + [p1]
+            pts[0] = _toward(pts[0], pts[1], gap + 6)
+            pts[-1] = _toward(pts[-1], pts[-2], gap + 6)
+            _path_arrow(f, pts, dotted=(kind != "in"), both=True)
+            continue
         if (c0, c1) not in swapped or faces(c0) & faces(c1) or not faces(c0) or not faces(c1):
             # not a swap between the faces (e.g. the step 1 corners): a gently bent arrow, bent to its
             # right, so an arrow out of a piece and one into it don't lie on each other
@@ -473,8 +501,14 @@ def _cross(f, x0, y0, r=9):
                        f'stroke="{col}" stroke-width="{w}" stroke-linecap="round"/>')
 
 
-def _path_arrow(f, pts, dotted=False):
-    """A smooth arrow through pts (Catmull-Rom curve), black dashed (dotted for a piece going out)."""
+def _path_arrow(f, pts, dotted=False, both=False):
+    """A smooth arrow through pts (Catmull-Rom curve), black dashed (dotted for a piece going out).
+    both=True: a head at each end (a swap), drawn as two halves from the middle out."""
+    if both:
+        k = len(pts) // 2
+        _path_arrow(f, pts[k:], dotted)
+        _path_arrow(f, pts[k::-1], dotted)
+        return
     if not any('id="ah"' in q for q in f.p):
         orange_arrow(f, -100, -100, -90, -100)    # only to add the arrow-head markers
         f.p.pop(); f.p.pop()
