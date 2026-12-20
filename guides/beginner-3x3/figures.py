@@ -390,7 +390,10 @@ def fig_corners():
         st = M.run(Z2 + " " + M.inverse(M.CORNER_WHITE_DOWN + " " + nxt))
         if M.col(st, M.pos("DFR"), M.NORMAL["D"]) == "white":
             break
-    st_out = M.run(Z2 + " " + M.inverse(M.CORNER_OUT["UFR"]))
+    # Stuck: the corner is in its place but turned (white not on top); R' D' R takes it down.
+    # Before = the problem (turned at the top), after = it waits at the bottom (Boaz's rule: before is the bad state).
+    st_out = M.run(Z2 + " R' D' R D R' D' R D")
+    assert M.col(st_out, M.pos("UFR"), M.NORMAL["U"]) != "white"
     case_fig("corners-other.svg", "Step 2, two other cases. White facing down: R' D2 R D turns it so white faces "
              "the side. Corner in the top layer in the wrong place or turned: R' D' R takes it down", [
                  ("white facing down", "turn it first", st, M.CORNER_WHITE_DOWN),
