@@ -776,16 +776,17 @@ def case_fig(name, kind, side, title, label, cheat=False):
     tr_b, tr_a = target, home
     show = lambda hp: hp in STEP2_SHOW
     if cheat:
-        w, h, s, c, top = 350, 236, 13, 15, 4
+        w, h, s, c, top = 350, 140, 13, 15, 4
         lx, rx = 60, w - 60
     else:
-        w, h, s, c, top = 470, 332, 16, 18, 36
+        w, h, s, c, top = 470, 212, 16, 18, 36
         lx, rx = 82, w - 82
     f = Fig(w, h, label)
     if not cheat:
         f.text(w / 2, 22, title, 17, True)
+    # no bottom square: the tile is always on the front, or its yellow end is (Boaz, 2026-12-20)
     for cx, st, tr, arrow in ((lx, before, tr_b, True), (rx, after, tr_a, False)):
-        unit(f, st, cx, top, track=tr, show=show, s=s, c=c, label=False)
+        cube(f, st, cx, top + 5 * s, s, track=tr, show=show)
         if arrow:
             arrow3d(f, start, end, cx, top + 5 * s, s, bend * s)
     lines = split_moves(seq)
@@ -798,8 +799,6 @@ def case_fig(name, kind, side, title, label, cheat=False):
         for i, ln in enumerate(lines):
             f.text(w / 2, y + 21 * i, ln, 16, True, mono=True)
         f.arrow(w / 2 - 50, 126, w / 2 + 50)
-        for cx in (lx, rx):
-            f.text(cx, top + 10 * s + 22 + 5 * c + 16, "bottom, top tipped away", 12, cls="muted")
     f.save(name)
 
 
