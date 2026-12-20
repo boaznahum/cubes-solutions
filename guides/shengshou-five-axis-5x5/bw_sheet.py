@@ -30,6 +30,7 @@ def main():
         "<h1>Five Axis 5x5: steps 1 to 4 <small>(black and white)</small></h1>")
     rep("inner only.</p>", "inner only.</p>\n  <p class=\"lead2\"><strong>Letters are colours:</strong> <b>Y</b> yellow, "
         "<b>W</b> white, <b>G</b> green, <b>R</b> red, <b>B</b> blue. Grey, no letter = doesn't matter.</p>")
+    rep("shows the front middle's colour on the right face", "shows the front middle's letter on the right face")
     rep("<strong>Arrows:</strong> orange,", "<strong>Arrows:</strong> dashed,")
     rep(" Grey: doesn't matter.</p>", "</p>")
     rep(".lead2 { font-size: .88rem; margin: 4px 0; }",
