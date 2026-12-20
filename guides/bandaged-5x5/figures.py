@@ -76,8 +76,10 @@ def home_piece(st, slot):
     return M.STICKERS[st[slot]][0]
 
 
-def sticker_fill(st, slot, show):
+def sticker_fill(st, slot, show, show_pos=None):
     hp = home_piece(st, slot)
+    if show_pos is not None and M.STICKERS[slot][0] not in show_pos:
+        return HEX["grey"]
     if show is not None and not show(hp):
         return HEX["grey"]
     return HEX[M.FACE_OF[M.STICKERS[st[slot]][1]]]
@@ -96,7 +98,7 @@ def bar_tiles(st, face_normal):
     return out
 
 
-def cube(f, st, ox, oy, s=13, hot=(), track=(), show=None, bar_line=False):
+def cube(f, st, ox, oy, s=13, hot=(), track=(), show=None, bar_line=False, show_pos=None):
     """The cube from the front, right and above. show(home piece) -> colour (else grey)."""
     lines = []
     for n in VIEW:
@@ -112,14 +114,14 @@ def cube(f, st, ox, oy, s=13, hot=(), track=(), show=None, bar_line=False):
             du = 0.93 if u[d] else 0.43
             dv = 0.93 if v[d] else 0.43
             f.p.append(f'<polygon points="{pts(quad(c, u, v, du, dv), ox, oy, s)}" '
-                       f'fill="{sticker_fill(st, a, show)}" class="ln" stroke-width="1"/>')
+                       f'fill="{sticker_fill(st, a, show, show_pos)}" class="ln" stroke-width="1"/>')
             lines.append(pts(quad(c, u, v, du + 0.04, dv + 0.04), ox, oy, s))
         for i, (p, nn) in enumerate(M.STICKERS):
             if nn != n or i in in_bar:
                 continue
             c = tuple(p[k] + 0.5 * n[k] for k in range(3))
             f.p.append(f'<polygon points="{pts(quad(c, u, v, 0.43, 0.43), ox, oy, s)}" '
-                       f'fill="{sticker_fill(st, i, show)}" class="ln" stroke-width="1"/>')
+                       f'fill="{sticker_fill(st, i, show, show_pos)}" class="ln" stroke-width="1"/>')
     if bar_line:
         for q in lines:
             f.p.append(f'<polygon points="{q}" class="ln" fill="none" stroke-width="7" stroke-linejoin="round"/>'
@@ -291,6 +293,21 @@ def face3x3_fig():
         xa = x0 + (off[a] + off[b - 1] + c) / 2
         f.text(xa, y0 - 14, txt, 14, cls="muted")
     f.save("face3x3.svg")
+
+
+def chunks_fig():
+    """A scrambled cube: one 3x3 corner chunk and one 3x3 edge chunk in their real colours,
+    the rest grey. The corner and the edge middle (the tiles that name the chunk) outlined."""
+    import random
+    st = M.scramble(random.Random(3), bars=M.BARS)
+    corner = {p for p in M.POSITIONS if p[0] >= 1 and p[1] >= 1 and p[2] >= 1}
+    edge = {p for p in M.POSITIONS if p[0] == 0 and p[1] >= 1 and p[2] >= 1}
+    w, h = 300, 250
+    f = Fig(w, h, "A scrambled cube. In colour: the 2x2x2 chunk at the top front right corner (a 3x3 corner) "
+                  "and the chunk in the middle of the top front edge (a 3x3 edge). Their tiles are mixed colours. "
+                  "The real corner and the edge middle are outlined.")
+    cube(f, st, w / 2, 125, 22, track=((2, 2, 2), (0, 2, 2)), show_pos=corner | edge)
+    f.save("chunks.svg")
 
 
 def parity_fig():
@@ -472,6 +489,7 @@ def main():
     notation_fig()
     blocked_fig()
     face3x3_fig()
+    chunks_fig()
     goal_fig("goal1.svg", "1", "Goal of step 1. Grey pieces don't matter yet.", "Goal of step 1")
     icon_fig()
 
