@@ -55,6 +55,9 @@ def main():
                  ("<figcaption>Bottom ← store bottom: twice</figcaption>",
                   "<figcaption>Case 4: bottom ← store bottom</figcaption>")):
         rep(a, b)
+    rep("Store wing on the right face: front middle's colour there = once, other colour = twice.",
+        "Find the wing you need in the store. On the right face it shows the same letter as the front middle: "
+        "case 1 or 3. The other letter: case 2 or 4.")
     for h, cls in (("<h2>1. Side centres</h2>", "s1"), ("<h2>2. Side edges</h2>", "s2")):
         i = c.index(h)
         j = c.rindex('<section class="band">', 0, i)
