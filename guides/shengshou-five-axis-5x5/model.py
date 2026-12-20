@@ -874,6 +874,27 @@ def _():
         assert apply(IDENT, notation(back)) == apply(IDENT, notation(seq + " " + seq)), back
 
 
+def turned_over(seq):
+    """A sequence as you do it with the puzzle turned over (front edge still toward you), written in the
+    normal hold: the right and left faces trade places, and so do the top and bottom layers."""
+    sw = {"R": "L", "L": "R", "B": "B", "U": "D", "D": "U", "MU": "MD", "MD": "MU", "TU": "TD", "TD": "TU",
+          "MR": "ML", "ML": "MR", "TR": "TL", "TL": "TR", "MB": "MB", "TB": "TB"}
+    return " ".join(sw[t.rstrip("'")] + ("'" if t.endswith("'") else "") for t in parse(seq))
+
+
+@check("step 2, Boaz's way for the front bottom wing (2026-12-20): turn the puzzle over, B, case 1 (or 2), "
+       "B, turn back. It moves only the front bottom wing and the store's two wings: store bottom -> front "
+       "bottom (case 1), store top -> front bottom (case 2); the centres and the back-left edge stay")
+def _():
+    for seq, src in ((S2_TOP, "BRL"), (S2_TOP_BACK, "BRU")):
+        st = apply(IDENT, notation("B " + turned_over(seq) + " B"))
+        moved = {k for k, v in edge_state(st).items() if k != v[0]}
+        assert moved == {"FL", "BRU", "BRL"}, moved
+        assert edge_state(st)["FL"][0] == src
+        assert all(st[p] == p for p in PLACES if not is_side_edge(cell(p)) and not is_side_centre(cell(p)))
+        assert all(st[p][0] == p[0] for p in PLACES if is_side_centre(cell(p)))
+
+
 @check("step 2: a wing never flips in its slot (reversed exactly when it is at the other height)")
 def _():
     for mv in MOVES:
