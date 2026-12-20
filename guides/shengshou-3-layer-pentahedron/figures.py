@@ -29,9 +29,11 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 HEX = {"U": "#f2d21b", "D": "#f4f4f0", "L": "#2fa35f", "R": "#d8312c", "B": "#2f7fd0"}
 GREY = "#c9c7c0"
 # Black-and-white print version (img/bw/, for cheat-sheet-bw.html; Boaz prints in black and white,
-# 2026-12-19), as on the Five Axis 5x5: every piece that matters carries its colour's letter, a piece
-# that doesn't matter is blank white, and the orange outline is black and dashed.
+# 2026-12-19), as on the Five Axis 5x5: no colour at all. A piece that matters is white with its
+# colour's letter, a piece that doesn't matter is light grey with no letter (Boaz, 2026-12-20, as on
+# the 5x5), and the orange outline is black and dashed.
 BW = False
+BW_GREY = "#dcdcdc"
 LET = {"#f2d21b": "Y", "#f4f4f0": "W", "#2fa35f": "G", "#d8312c": "R", "#2f7fd0": "B"}
 BW_PICS = {"s1-r.svg", "s1-flip.svg", "s2a.svg", "s2b.svg", "s3-cw.svg", "s3-acw.svg",
            "s2a-flow.svg", "s2b-flow.svg", "s3-cw-flow.svg", "s3-acw-flow.svg"}
@@ -154,19 +156,29 @@ class Fig:
         print("wrote img/" + sub + name)
 
 
-def letters(f, items, s):
-    """Black-and-white: write each (x, y, letter, room) on its piece; room = the piece's size.
-    One size for the puzzle (from its scale s), smaller only where a piece is much too small for it.
-    Thin slivers at a face's edge get none (it would crowd its neighbours), except white ones, so a
-    white piece never looks like a blank one."""
-    big = 0.2 * s
+def letters(f, items, s=None, k=1.0):
+    """Black-and-white: write each (x, y, letter, room) on its piece; room = the piece's size across.
+    One size for the picture, smaller only where a piece is too small for it, so a letter never
+    spills out of its piece."""
+    if not items:
+        return
+    rooms = sorted(r for *_, r in items)
+    big = 1.25 * k * rooms[len(rooms) // 2]   # k < 1: thin strips (the flat top's folded-out rows)
     for x, y, t, r in items:
-        if r < 0.45 * big and t != "W":
-            continue
-        fs = min(big, 1.8 * r)
+        fs = min(big, 1.6 * k * r)
         f.p.append(f'<text x="{x:.1f}" y="{y + fs * 0.36:.1f}" font-size="{fs:.1f}" font-weight="800" '
                    f'text-anchor="middle" style="font-family:Arial,Helvetica,sans-serif" fill="#000" stroke="#fff" '
                    f'stroke-width="{fs * 0.2:.1f}" stroke-linejoin="round" paint-order="stroke">{t}</text>')
+
+
+def _mid_room(pts):
+    """Middle of a piece and the room a letter has in it: about its width across (area / longest span),
+    so a long thin slanted piece gives a small letter that stays inside it."""
+    xs, ys = [a for a, _ in pts], [b for _, b in pts]
+    n = len(pts)
+    area = abs(sum(pts[i][0] * pts[(i + 1) % n][1] - pts[(i + 1) % n][0] * pts[i][1] for i in range(n))) / 2
+    across = max(math.hypot(a[0] - b[0], a[1] - b[1]) for a in pts for b in pts)
+    return sum(xs) / len(xs), sum(ys) / len(ys), 1.15 * area / across
 
 
 def pstr(vs, ox, oy, s):
@@ -247,12 +259,12 @@ def puzzle(f, st, ox, oy, s=120, hot=(), track=(), grey=lambda home: False, thin
         home = st[place]
         col = GREY if grey(home) else HEX[m.HOLD_OVER[home[0]] if OVER else home[0]]
         fill = shade(col, SHADE[face])
-        if BW and grey(home):
-            fill = "#ffffff"
+        if BW and grey(home):                     # black and white: no colour at all
+            fill = shade(BW_GREY, SHADE[face])
         elif BW:
-            pts = [proj(bulge(q), ox, oy, s) for q in poly]
-            xs, ys = [a for a, _ in pts], [b for _, b in pts]
-            lets.append((sum(xs) / len(xs), sum(ys) / len(ys), LET[col], min(max(xs) - min(xs), max(ys) - min(ys))))
+            fill = shade("#ffffff", SHADE[face] * 0.5)
+            x, y, r = _mid_room([proj(bulge(q), ox, oy, s) for q in poly])
+            lets.append((x, y, LET[col], r))
         f.p.append(f'<polygon points="{P(poly)}" fill="{fill}" stroke="{LINE}" '
                    f'stroke-width="1.6" stroke-linejoin="round"/>')
         c = m.cell(place)
@@ -284,6 +296,25 @@ def moved_cells(a, b):
     return {m.cell(p) for p in m.PLACES if a[p] != b[p]}
 
 
+def move_lines(moves, width, keep_brackets=True):
+    """The moves as lines of about `width` characters. A sequence that is X, one turn, X (2b, step 3)
+    is written as three lines, X / the turn / X, so the reader sees the pattern (Boaz liked this on the
+    5x5's parity, 2026-12-20). A last move in brackets stays at the end of the last line."""
+    if not keep_brackets:
+        moves = moves.replace("(", "").replace(")", "")
+    toks = moves.split()
+    tail = [toks.pop()] if toks and toks[-1].startswith("(") else []
+    k = len(toks) // 2
+    if len(toks) >= 9 and len(toks) % 2 and toks[:k] == toks[k + 1:]:
+        return ["\u2002".join(toks[:k]), toks[k], "\u2002".join(toks[k + 1:] + tail)]
+    toks += tail
+    if not toks:
+        return []
+    n = -(-len(" ".join(toks)) // width)              # lines needed
+    per = -(-len(toks) // n)                          # split the moves evenly over them
+    return ["\u2002".join(toks[i:i + per]) for i in range(0, len(toks), per)]   # wide spaces: readable in print
+
+
 def before_after(name, label, before, after, grey=lambda h: False, track=(), caption=("Before", "After"),
                  block=(), marks=None, moves="", turn=0, flows=(), to_face=None, bend=0.0, turn_after=None):
     """block: cells (places in space) to outline in orange in both pictures, e.g. a turning layer.
@@ -294,12 +325,7 @@ def before_after(name, label, before, after, grey=lambda h: False, track=(), cap
     trk_a = {m.cell(p) for p in m.PLACES if m.cell(after[p]) in track} | set(block)
     if marks:                                    # cells to outline in orange, picture by picture
         trk_b, trk_a = marks
-    toks = moves.replace("(", "").replace(")", "").split()
-    lines = []
-    if toks:
-        n = -(-len(" ".join(toks)) // 13)              # lines needed at 13 characters each
-        per = -(-len(toks) // n)                       # split the moves evenly over them
-        lines = ["\u2002".join(toks[i:i + per]) for i in range(0, len(toks), per)]   # wide spaces: readable in print
+    lines = move_lines(moves, 13, keep_brackets=False)
 
     f = Fig(680, 300, label)               # wide gap: the moves are big enough to read in print
     puzzle(f, before, 140, 160, hot=hot, track=trk_b, grey=grey, turn=turn)
@@ -310,7 +336,8 @@ def before_after(name, label, before, after, grey=lambda h: False, track=(), cap
     f.arrow(270, 410, 160)
     for i, ln in enumerate(lines):
         y = 140 - 26 * (len(lines) - 1 - i)
-        f.p.append(f'<text x="340" y="{y}" font-size="23" font-weight="700" class="ink" text-anchor="middle" '
+        fs = min(23, 23 * 13 / max(len(l) for l in lines))   # long block lines: smaller, so they fit between
+        f.p.append(f'<text x="340" y="{y}" font-size="{fs:.3g}" font-weight="700" class="ink" text-anchor="middle" '
                    f'xml:space="preserve" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">{ln}</text>')
     puzzle(f, after, 540, 160, hot=hot if turn_after is None else (), track=trk_a, grey=grey,
            turn=turn if turn_after is None else turn_after)
@@ -360,10 +387,7 @@ def flow(name, label, before, after, cells, moves="", grey=lambda h: False, trac
     after will do the work"): the puzzle before the moves, with an arrow from each piece in `cells`
     to where the moves take it, and the moves beside it. face: put the arrows' ends on that face's
     stickers (e.g. "U" for the top corners). bend: curve the arrows (a cycle reads better curved)."""
-    toks = moves.split()
-    n = -(-len(" ".join(toks)) // 18) if toks else 0
-    per = -(-len(toks) // n) if n else 1
-    lines = ["\u2002".join(toks[i:i + per]) for i in range(0, len(toks), per)]
+    lines = move_lines(moves, 18)
     top = 12 + 28 * len(lines)                    # the moves above the puzzle, so the puzzle gets the width
     ox, oy, s = 140, top + 150, 120
     where = {h: m.cell(p) for p, h in after.items()}
@@ -408,23 +432,24 @@ def flat_top(f, st, cx, cy, size, grey=lambda h: False):
         home = st[place]
         col = GREY if grey(home) else HEX[m.HOLD_OVER[home[0]] if OVER else home[0]]
         if BW and grey(home):
-            col = "#ffffff"
+            col = BW_GREY
         elif BW:
-            xs, ys = [a for a, _ in pts], [b for _, b in pts]
-            lets.append((sum(xs) / len(xs), sum(ys) / len(ys), LET[col], min(max(xs) - min(xs), max(ys) - min(ys))))
+            x, y, r = _mid_room(pts)
+            lets.append((x, y, LET[col], r))
+            col = "#ffffff"
         f.p.append(f'<polygon points="{S(pts)}" fill="{col}" stroke="{LINE}" stroke-width="2" stroke-linejoin="round"/>')
-    letters(f, lets, size * 0.75)
+    letters(f, lets, k=0.72)
     return centre
 
 
 def top_flow(name, label, before, after, cells, moves="", pair=False):
     """One picture for a sequence that moves top pieces round: the top seen from above (side rows folded
     out), an arrow from each piece in `cells` to where it goes, curving inside the triangle, and the moves."""
-    toks = moves.split()
+    lines = move_lines(moves, 11 if pair else 22)
     if pair:
         cx, cy, size, fw, fh = 160, 150, 215, 760, 330
     else:
-        nl = -(-len(" ".join(toks)) // 22)
+        nl = len(lines)
         cx, cy, size, fw, fh = 160, 12 + 28 * nl + 125, 215, 320, 12 + 28 * nl + 262
     f = Fig(fw, fh, label)
     pos = flat_top(f, before, cx, cy, size)
@@ -444,12 +469,10 @@ def top_flow(name, label, before, after, cells, moves="", pair=False):
         mx, my = (x0 + x1) / 2, (y0 + y1) / 2
         bend = 0.22 if (cx - mx) * nx + (cy - my) * ny > 0 else -0.22
         flow_arrow(f, x0, y0, x1, y1, bend)
-    n = -(-len(" ".join(toks)) // (11 if pair else 22))
-    per = -(-len(toks) // n)
-    lines = ["\u2002".join(toks[i:i + per]) for i in range(0, len(toks), per)]
     for i, ln in enumerate(lines):
         y = (176 - 28 * (len(lines) - 1) + 28 * i) if pair else (34 + 28 * i)
-        f.p.append(f'<text x="{385 if pair else cx}" y="{y}" font-size="23" font-weight="700" class="ink" text-anchor="middle" '
+        fs = min(23, 23 * 11 / max(len(l) for l in lines)) if pair else 23
+        f.p.append(f'<text x="{385 if pair else cx}" y="{y}" font-size="{fs:.3g}" font-weight="700" class="ink" text-anchor="middle" '
                    f'xml:space="preserve" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">{ln}</text>')
     f.save(name)
 
