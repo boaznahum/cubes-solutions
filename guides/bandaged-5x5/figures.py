@@ -877,6 +877,44 @@ def s5a_fig(name, case, label, cheat=False):
     f.save(name)
 
 
+# ---- step 5b: the side edges, the cube held turned over (yellow at the bottom, blue in front)
+S5B = M.run(M.HOLD5B)
+STEP5B_SHOW = STEP5A_SHOW | set(M.SIDE_HALVES)
+
+
+def s5b_fig(name, case, label, cheat=False):
+    cname, src, tgt, seq = case
+    before, after = M.run(M.invert(seq), S5B), S5B
+    diff = {p for p in M.POSITIONS if any(before[i] != after[i] for i in M.PIECE_ST[p])}
+    show = lambda hp: hp in STEP5B_SHOW
+    if cheat:
+        w, s, top = 390, 13, 4
+        lx, rx = 62, w - 62
+    else:
+        w, s, top = 470, 16, 36
+        lx, rx = 82, w - 82
+    h = top + 10 * s + 12
+    f = Fig(w, h, label)
+    if not cheat:
+        f.text(w / 2, 22, {"right": "Top colour = right face: to the right",
+                           "left": "Top colour = left face: to the left"}[cname], 17, True)
+    oy = top + 5 * s
+    for cx, st, tr in ((lx, before, src), (rx, after, tgt)):
+        cube(f, st, cx, oy, s, hot=diff - {tr}, track=(tr,), show=show)
+    arrow3d(f, face_pt(src, (0, 0, 1)), face_pt(tgt, (0, 0, 1)), lx, oy, s, (1.2 if cname == "right" else -1.2) * s)
+    lines = split_moves(seq)
+    if cheat:
+        f.arrow(w / 2 - 34, 62, w / 2 + 34)
+        for i, ln in enumerate(lines):
+            f.text(w / 2, 104 + 23 * i, ln, 18, True, mono=True)
+    else:
+        y = 104 - 10 * (len(lines) - 1)
+        for i, ln in enumerate(lines):
+            f.text(w / 2, y + 21 * i, ln, 16, True, mono=True)
+        f.arrow(w / 2 - 50, 126, w / 2 + 50)
+    f.save(name)
+
+
 def main():
     """The pictures on the page now (step 1). The step 2 to 4 pictures of the earlier draft
     (tool_fig, cheat_fig, parity_fig, story_fig) come back as the new steps are written."""
@@ -945,6 +983,19 @@ def main():
         s5a_fig(f"s5a-{case[0]}.svg", case, lab)
         if case[0] not in STEP5A_SETUP:     # the sheet gives the front turn in words
             s5a_fig(f"cheat-s5a-{case[0]}.svg", case, lab, cheat=True)
+    goal_new("goal5b.svg", S5B, STEP5B_SHOW, "Goal of step 5b, the cube turned over: yellow at the bottom, white on "
+             "top, blue in front. The upper half of each side edge home, so the side edges are whole; the 3x3, the "
+             "long tiles and the yellow face still solved. Grey: the white edges' halves and the centres, which "
+             "don't matter yet.", "Goal of step 5b")
+    for case in M.STEP5B:
+        where = {"right": "in the top edge in front, left half: blue on the front, the right face's colour on top; "
+                          "it goes to the upper half of the front-right edge",
+                 "left": "in the top edge in front, right half: blue on the front, the left face's colour on top; "
+                         "it goes to the upper half of the front-left edge"}[case[0]]
+        lab = (f"The cube turned over (yellow at the bottom, white on top), seen from the front and right; the "
+               f"front is the left half. Before: an edge half with no white {where} (orange arrow). {case[3]}. "
+               f"After: it is home.")
+        s5b_fig(f"s5b-{case[0]}.svg", case, lab)
     icon_fig()
 
 

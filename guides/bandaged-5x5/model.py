@@ -1250,6 +1250,89 @@ def check_step5a(n=60, seed=5):
           f"8 centres yellow on {n} mixes ({min(counts)}-{max(counts)} cases), then one Uw turn")
 
 
+# ---- step 5b: the 4 side edges (Boaz, 2026-12-20: "we are human, put yellow on the bottom";
+# "start with the side edges, only four of them and only two cases"). Hold the cube turned over
+# (z2 from the yellow-up hold: yellow at the bottom, blue still in front). The free half of each
+# side edge is then its upper half; the white layer on top is the store, as in the 3x3
+# beginner's middle layer. A top edge half with no white is lined up with its centre (U), the
+# cube turned so it is in front; its top colour says right or left.
+HOLD5B = "z2"
+STEP5B = [
+    # (name, the half's spot in the top edge in front, the side edge it goes to, moves)
+    ("right", (-1, 2, 2), (2, 1, 2), "U' f U F' U' f' U F"),
+    ("left", (1, 2, 2), (-2, 1, 2), "U f' U' F U f U' F'"),
+]
+SIDE_HALVES = [p for p in POSITIONS if kind(p) == "wing" and p[1] == -1]       # homes (yellow up)
+
+
+def colour_at(state, pos, n):
+    """The colour (home normal of the sticker) seen at pos, facing n."""
+    return STICKERS[state[SIDX[(pos, n)]]][1]
+
+
+def step5b_one(st):
+    """One step of the 5b recipe on a state held turned over; returns the new state, or None if done."""
+    S0 = run(HOLD5B)
+    def side_ok(s):
+        return all(s[i] == S0[i] for p in SIDE_HALVES for i in PIECE_ST[(-p[0], -p[1], p[2])])
+    if side_ok(st):
+        return None
+    for yk in ("", "y", "y2", "y'"):
+        for uk in ("", "U", "U2", "U'"):
+            s = run(f"{yk} {uk}".strip(), st) if (yk or uk) else st
+            f = colour_at(s, (0, 0, 2), (0, 0, 1))
+            for name, src, tgt, seq in STEP5B:
+                side = colour_at(s, (tgt[0], 0, 0), (1 if tgt[0] > 0 else -1, 0, 0))
+                if colour_at(s, src, (0, 0, 1)) == f and colour_at(s, src, (0, 1, 0)) == side:
+                    s = run(seq, s, BARS, check=True)
+                    return run(invert(yk), s) if yk else s
+    # none on top: a wrong half in a side edge; turn it to the front right and push it out to the top
+    for yk in ("", "y", "y2", "y'"):
+        s, ref = (run(yk, st), run(yk, S0)) if yk else (st, S0)
+        if not all(s[i] == ref[i] for i in PIECE_ST[(2, 1, 2)]):
+            s = run(STEP5B[0][3], s, BARS, check=True)
+            return run(invert(yk), s) if yk else s
+    raise AssertionError("5b: no case")
+
+
+def check_step5b(n=60, seed=5):
+    S0 = run(HOLD5B)
+    rng = random.Random(seed)
+    def moved(st, base):
+        return {p for p in POSITIONS if any(st[i] != base[i] for i in PIECE_ST[p])}
+    for name, src, tgt, seq in STEP5B:
+        for pre in ("", "U", "U2", "U'"):
+            base = run(pre, S0) if pre else S0
+            st = run(seq, base, BARS, check=True)
+            mv = moved(st, base)
+            assert len(mv) == 3 and all(kind(p) == "wing" for p in mv) and tgt in mv and src in mv, (name, pre, mv)
+            assert sum(p[1] == 2 for p in mv) == 2, (name, mv)        # the third half goes to the top layer
+    # mixes of the 12 free edge halves
+    mixers = [seq for _, _, _, seq in STEP5B]
+    counts = []
+    for _ in range(n):
+        st = S0
+        for _ in range(30):
+            c = rng.choice(["", "y", "y2", "y'", "U", "U'", "u", "u'"])
+            m = rng.choice(mixers)
+            m = invert(m) if rng.random() < 0.5 else m
+            st = run(f"{c} {m} {invert(c)}".strip(), st, BARS, check=True)
+        k = 0
+        while True:
+            nxt = step5b_one(st)
+            if nxt is None:
+                break
+            st, k = nxt, k + 1
+            assert k < 40, "5b does not end"
+        counts.append(k)
+        ok = [u for u in ("", "U", "U2", "U'") if all((run(u, st) if u else st)[i] == S0[i]
+              for p in POSITIONS if kind(p) in ("corner", "midge", "centre") or p in {q for b in BARS for q in b}
+              for i in PIECE_ST[(-p[0], -p[1], p[2])])]
+        assert ok, "5b: the 3x3 or a tile moved"
+    print(f"ok  step 5b: the 2 sequences each move 3 edge halves (never blocked, after any U turn); "
+          f"the recipe puts the 4 side-edge halves home on {n} mixes ({min(counts)}-{max(counts)} cases), then one U turn")
+
+
 if __name__ == "__main__":
     # basic sanity: each move has order 4, Rw = R r, y = U u E' d' D'
     for mv in "U u Uw D d R r L l F f B b M E S x y z".split():
@@ -1274,6 +1357,7 @@ if __name__ == "__main__":
     check_step3()
     check_step4()
     check_step5a()
+    check_step5b()
     print("--- the earlier draft of steps 2 to 4, for the first guess (8 tiles); not on the page:")
     check_tools()
     check_method(n=60)
