@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bandaged 5x5: How to Solve It</title>
-<meta name="description" content="How to solve a bandaged 5x5 cube, where long tiles join pairs of pieces: step 1, the frame like a 3x3, with pictures. The next steps are being worked out. Every move is checked on a computer model.">
+<meta name="description" content="How to solve the bandaged 5x5 (Calvin's Puzzle B455), where long tiles join pairs of pieces: the whole plan, and step 1, the frame, solved like a 3x3 with two-layer turns. Every move is checked on a computer model.">
 <link rel="canonical" href="https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/style.css">
@@ -13,10 +13,10 @@
 <main>
   <div class="crumb"><a href="../">← All puzzles</a><a class="print-btn" href="cheat-sheet.html">Cheat sheet</a></div>
   <h1>Bandaged 5x5: How to Solve It</h1>
-  <p class="credit"><strong>Credit.</strong> Step 1 is the <a href="../beginner-3x3/">3x3 beginner guide</a> on this site, done with two-layer turns. The idea of a bandaged cube (pieces joined so some turns are blocked) is described on the Rubik's wiki <a href="https://rubiks.fandom.com/wiki/Bandaged_Cube">Bandaged Cube</a> page. No guide for this puzzle was found, so the method is being worked out with <a href="https://claude.ai/code">Claude Code</a> for Boaz's puzzle, step by step (December 2026). Every move is checked on a computer model (<a href="model.py">model.py</a>), and every picture is drawn from it.</p>
+  <p class="credit"><strong>Credit.</strong> Step 1 is the <a href="../beginner-3x3/">3x3 beginner guide</a> on this site, done with two-layer turns. The solved layout is from the maker's picture of the solved puzzle (Calvin's Puzzle 5x5x5 Bandage Cube B455). The idea of a bandaged cube (pieces joined so some turns are blocked) is described on the Rubik's wiki <a href="https://rubiks.fandom.com/wiki/Bandaged_Cube">Bandaged Cube</a> page. No guide for this puzzle was found, so the method is being worked out with <a href="https://claude.ai/code">Claude Code</a> for Boaz's puzzle, step by step (December 2026). Every move is checked on a computer model (<a href="model.py">model.py</a>), and every picture is drawn from it.</p>
   <p class="lead"><strong>Goal: every face one colour.</strong> Solve it like a big 3x3 first, with two-layer turns, which the long tiles never block. Then put the small pieces in.</p>
-  <p class="note"><strong>In progress.</strong> Step 1 is here. The next steps come one at a time, as each is tried on the real puzzle.</p>
-  <figure style="max-width:300px"><img src="img/solved.svg?v=1220a" alt="The puzzle solved, seen from the front, right and above: yellow top, blue front, red right. On each side face the top two rows are five upright long tiles, outlined in orange."><figcaption>Solved (as read from the photos). On each side face the top two rows are five long tiles (orange outline).</figcaption></figure>
+  <p class="note"><strong>In progress.</strong> The plan and step 1 are here. The next steps come one at a time, as each is tried on the real puzzle.</p>
+  <figure style="max-width:300px"><img src="img/solved.svg?v=1220a" alt="The puzzle solved, seen from the front, right and above: yellow top, blue front, red right. On each side face the top two rows are five upright long tiles, outlined in orange."><figcaption>Solved. On each side face the top two rows are five long tiles (orange outline).</figcaption></figure>
 
   <nav class="toc-box" id="contents" aria-labelledby="contents-title">
   <h2 id="contents-title">Contents</h2>
@@ -30,7 +30,7 @@
     <li><a href="#moves">How to hold it, and the moves</a></li>
     <li><a href="#story">The story</a></li>
     <li><a href="#step1">Step 1: the frame, like a 3x3</a></li>
-    <li><a href="#sources">Sources and assumptions</a></li>
+    <li><a href="#sources">Sources</a></li>
   </ol>
   </nav>
 
@@ -57,7 +57,7 @@
     <li>4 join an <strong>edge middle</strong> and the T-centre next to it;</li>
     <li>8 join an <strong>edge half</strong> and the X-centre next to it.</li>
   </ul>
-  <p>All of them are red, blue, green or orange, and each of those faces has the same five. So, solved, they are the <strong>top two rows of each side face</strong>, around the yellow face (picture above). This is read from photos of the scrambled puzzle; it hasn't been seen solved yet.</p>
+  <p>All of them are red, blue, green or orange, and each of those faces has the same five. So, solved, they are the <strong>top two rows of each side face</strong>, around the yellow face (picture above). The maker's picture of the solved puzzle shows the same.</p>
   <ul>
     <li><strong>Always free:</strong> two-layer turns (<code>Rw</code>, <code>Uw</code>, …) and the middle layers (<code>M</code>, <code>E</code>, <code>S</code>). A long tile never crosses their cuts.</li>
     <li><strong>Sometimes blocked:</strong> an outer layer alone (<code>U</code>) or the second layer alone (<code>u</code>), when a long tile crosses that cut.</li>
@@ -77,35 +77,44 @@
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h2 id="story">The story</h2>
+  <p>Hold the cube with <strong>yellow on top</strong> all the way: the long tiles belong in the two rows next to yellow.</p>
+  <p>Each step starts where the one before ends.</p>
   <table>
-    <tr><th>Step</th><th>Starts from</th><th>Goal when done</th><th>Parity?</th></tr>
-    <tr><td><a href="#step1">1. Frame</a></td><td>A scramble</td><td>Corners, edge middles and centres solved, like a 3x3. The tiles joined to them are home.</td><td>No</td></tr>
-    <tr><td>2. Edge halves and X-centres joined by tiles</td><td>Step 1</td><td>The 8 such pairs home: the top two rows of each side face done</td><td>Being worked out</td></tr>
-    <tr><td>3. The rest</td><td>Step 2</td><td>Solved</td><td>Being worked out</td></tr>
+    <tr><th>Step</th><th>Goal when done</th><th>Parity?</th></tr>
+    <tr><td><a href="#step1">1. Frame</a></td><td>Corners, edge middles and centres solved, like a 3x3.</td><td>No</td></tr>
+    <tr><td>2. Long tiles up</td><td>The 8 edge-half long tiles upright next to yellow, in any order.</td><td>No</td></tr>
+    <tr><td>3. Long tiles in place</td><td>The top two rows of every side face solved.</td><td>No</td></tr>
+    <tr><td>4. Edge halves</td><td>All edge halves solved.</td><td>Yes: one turn fixes it</td></tr>
+    <tr><td>5. X-centres</td><td>X-centres solved.</td><td>No</td></tr>
+    <tr><td>6. T-centres</td><td>Solved.</td><td>No</td></tr>
   </table>
-  <p>Steps 2 and 3 are not written yet. After step 1 every long tile that crosses into the top layer is home, which leaves the free pieces to be moved with short sequences.</p>
+  <p>Steps 2 to 6 are not written yet.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h2 id="step1">Step 1: the frame, like a 3x3</h2>
-  <p><strong>Goal: the corners, edge middles and centres solved, as on a 3x3.</strong> Starts from a scramble.</p>
+  <p><strong>Goal: on every face, 9 tiles are its colour: the 4 corners, the middle tile of each edge, and the centre.</strong> Starts from a scramble.</p>
   <ul>
-    <li><strong>Matters:</strong> corners, edge middles, centres. The pieces joined to them by long tiles come along.</li>
-    <li><strong>Doesn't matter:</strong> the other edge halves, X-centres and T-centres.</li>
+    <li><strong>Matters:</strong> those 9 tiles on each face.</li>
+    <li><strong>Doesn't matter:</strong> all the other tiles. They stay mixed.</li>
   </ul>
   <figure style="max-width:220px"><img src="img/goal1.svg?v=1220a" alt="The goal of step 1: corners, edge middles and centres in their colours, with the long tiles joined to them; everything else grey. The bottom face below: its corners, edge middles and centre white."><figcaption>The goal of step 1. Grey: doesn't matter yet.</figcaption></figure>
-  <p>Follow the <a href="../beginner-3x3/">3x3 beginner guide</a>, and:</p>
-  <ul>
-    <li>Turn <strong>two layers</strong> for every face turn: <code>Uw</code> for <code>U</code>, <code>Rw</code> for <code>R</code>, and so on. The long tiles never block these.</li>
-    <li>Look only at the corners, the edge middles and the centres. A 3x3 "edge" is the edge middle.</li>
-  </ul>
-  <p>It ends with yellow on top.</p>
+  <p><strong>See the 3x3 in the 5x5.</strong> Split each face into 2 rows, 1 row, 2 rows, and the same across. That is a 3x3: each outer layer is two layers thick, and the middle layer is the one middle layer.</p>
+  <figure style="max-width:330px"><img src="img/face3x3.svg?v=1220b" alt="One face of the 5x5, split into a 3x3: two rows, one row, two rows, and the same across. Only nine tiles are in colour: the four corners, the middle tile of each edge, and the centre. The rest are grey."><figcaption>One face seen as a 3x3. Watch only the 9 tiles in colour.</figcaption></figure>
+  <p><strong>Then solve it like a 3x3:</strong></p>
+  <ol>
+    <li>Use your usual 3x3 method, or the <a href="../beginner-3x3/">3x3 beginner guide</a>.</li>
+    <li>For every face turn, grab the face <strong>and the layer next to it</strong>, and turn them together: <code>Rw</code> for <code>R</code>, <code>Uw</code> for <code>U</code>, and so on. The long tiles never block these turns.</li>
+    <li>If your method turns a middle layer, turn the one middle layer of the 5x5.</li>
+    <li>Look only at the 9 tiles per face. Ignore the rest.</li>
+    <li>End with yellow on top.</li>
+  </ol>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
-  <h2 id="sources">Sources and assumptions</h2>
+  <h2 id="sources">Sources</h2>
   <ul>
     <li><strong>Step 1</strong> is the <a href="../beginner-3x3/">3x3 beginner guide</a>, with two-layer turns. The model checks that this solves the frame of 200 random scrambles and that no long tile blocks a turn.</li>
     <li><strong>Bandaged cubes</strong> in general: Rubik's wiki, <a href="https://rubiks.fandom.com/wiki/Bandaged_Cube">Bandaged Cube</a>.</li>
-    <li><strong>Assumed:</strong> where the 16 long tiles sit when solved (top two rows of each side face), read from photos of the scrambled puzzle. Step 1 does not depend on it.</li>
+    <li><strong>The solved layout</strong> (top two rows of each side face): the maker's picture of the solved puzzle, Calvin's Puzzle 5x5x5 Bandage Cube B455. The model was also checked on Boaz's puzzle: 26 of 26 turn tests (which layers turn, which are blocked) came out as the model said.</li>
   </ul>
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <footer class="contact">Questions or corrections: <a href="mailto:boaznahum2@gmail.com">boaznahum2@gmail.com</a></footer>

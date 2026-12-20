@@ -266,6 +266,33 @@ def goal_fig(name, key, label, title):
     f.save(name)
 
 
+def face3x3_fig():
+    """One face split 2-1-2: with two-layer turns the 5x5 is a 3x3. Only the 9 tiles that
+    count in step 1 (corners, edge middles, centre) are in colour."""
+    c, gap = 40, 14
+    w, h = 330, 300
+    f = Fig(w, h, "One face of the 5x5, split into a 3x3: two rows, one row, two rows, and the same across. "
+                  "Only nine tiles are in colour: the four corners, the middle tile of each edge, and the centre. "
+                  "The rest are grey.")
+    x0, y0 = 30, 34
+    off = [0, c, 2 * c + gap, 3 * c + 2 * gap, 4 * c + 2 * gap]   # 2-1-2 blocks
+    size = 5 * c + 2 * gap
+    f.p.append(f'<rect x="{x0 - 6}" y="{y0 - 6}" width="{size + 12}" height="{size + 12}" rx="8" class="body"/>')
+    for r in range(5):
+        for k in range(5):
+            col = HEX["F"] if r in (0, 2, 4) and k in (0, 2, 4) else HEX["grey"]
+            f.p.append(f'<rect x="{x0 + off[k] + 3}" y="{y0 + off[r] + 3}" width="{c - 6}" height="{c - 6}" '
+                       f'rx="5" fill="{col}" class="ln" stroke-width="1"/>')
+    xl = x0 + size + 18
+    for txt, a, b in [("2 layers", 0, 2), ("1", 2, 3), ("2 layers", 3, 5)]:
+        ya = y0 + (off[a] + off[b - 1] + c) / 2 + 5
+        f.text(xl, ya, txt, 14, anchor="start", cls="muted")
+    for txt, a, b in [("2", 0, 2), ("1", 2, 3), ("2", 3, 5)]:
+        xa = x0 + (off[a] + off[b - 1] + c) / 2
+        f.text(xa, y0 - 14, txt, 14, cls="muted")
+    f.save("face3x3.svg")
+
+
 def parity_fig():
     st0 = M.parity_swap()
     st1 = M.run(M.PARITY_CASE, st0)
@@ -444,6 +471,7 @@ def main():
     names_fig()
     notation_fig()
     blocked_fig()
+    face3x3_fig()
     goal_fig("goal1.svg", "1", "Goal of step 1. Grey pieces don't matter yet.", "Goal of step 1")
     icon_fig()
 

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 300" role="img" aria-label="One face of the 5x5, split into a 3x3: two rows, one row, two rows, and the same across. Only nine tiles are in colour: the four corners, the middle tile of each edge, and the centre. The rest are grey."><style>
+.ln{stroke:#1f1f1c}.ink{fill:#1f1f1c}.muted{fill:#6b6a64}.body{fill:#26262a}
+.hot{stroke:#1f1f1c;fill:none}.track{stroke:#f08a24;fill:none}.arrow{stroke:#1f62c8;fill:none}.head{fill:#1f62c8}
+text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+@media screen and (prefers-color-scheme: dark){
+.ink{fill:#ecebe6}.muted{fill:#a6a49b}.body{fill:#0d0d0f}.hot{stroke:#ecebe6}
+.arrow{stroke:#8fb6f0}.head{fill:#8fb6f0}}
+</style><rect x="24" y="28" width="240" height="240" rx="8" class="body"/>
+<rect x="33" y="37" width="34" height="34" rx="5" fill="#2f7fd0" class="ln" stroke-width="1"/>
+<rect x="73" y="37" width="34" height="34" rx="5" fill="#a9a7a0" class="ln" stroke-width="1"/>
+<rect x="127" y="37" width="34" height="34" rx="5" fill="#2f7fd0" class="ln" stroke-width="1"/>
+<rect x="181" y="37" width="34" height="34" rx="5" fill="#a9a7a0" class="ln" stroke-width="1"/>
+<rect x="221" y="37" width="34" height="34" rx="5" fill="#2f7fd0" class="ln" stroke-width="1"/>
+<rect x="33" y="77" width="34" height="34" rx="5" fill="#a9a7a0" class="ln" stroke-width="1"/>
+<rect x="73" y="77" width="34" height="34" rx="5" fill="#a9a7a0" class="ln" stroke-width="1"/>
+<rect x="127" y="77" width="34" height="34" rx="5" fill="#a9a7a0" class="ln" stroke-width="1"/>
+<rect x="181" y="77" width="34" height="34" rx="5" fill="#a9a7a0" class="ln" stroke-width="1"/>
+<rect x="221" y="77" width="34" height="34" rx="5" fill="#a9a7a0" class="ln" stroke-width="1"/>
+<rect x="33" y="131" width="34" height="34" rx="5" fill="#2f7fd0" class="ln" stroke-width="1"/>
+<rect x="73" y="131" width="34" height="34" rx="5" fill="#a9a7a0" class="ln" stroke-width="1"/>
+<rect x="127" y="131" width="34" height="34" rx="5" fill="#2f7fd0" class="ln" stroke-width="1"/>
+<rect x="181" y="131" width="34" height="34" rx="5" fill="#a9a7a0" class="ln" stroke-width="1"/>
+<rect x="221" y="131" width="34" height="34" rx="5" fill="#2f7fd0" class="ln" stroke-width="1"/>
+<rect x="33" y="185" width="34" height="34" rx="5" fill="#a9a7a0" class="ln" stroke-width="1"/>
+<rect x="73" y="185" width="34" height="34" rx="5" fill="#a9a7a0" class="ln" stroke-width="1"/>
+<rect x="127" y="185" width="34" height="34" rx="5" fill="#a9a7a0" class="ln" stroke-width="1"/>
+<rect x="181" y="185" width="34" height="34" rx="5" fill="#a9a7a0" class="ln" stroke-width="1"/>
+<rect x="221" y="185" width="34" height="34" rx="5" fill="#a9a7a0" class="ln" stroke-width="1"/>
+<rect x="33" y="225" width="34" height="34" rx="5" fill="#2f7fd0" class="ln" stroke-width="1"/>
+<rect x="73" y="225" width="34" height="34" rx="5" fill="#a9a7a0" class="ln" stroke-width="1"/>
+<rect x="127" y="225" width="34" height="34" rx="5" fill="#2f7fd0" class="ln" stroke-width="1"/>
+<rect x="181" y="225" width="34" height="34" rx="5" fill="#a9a7a0" class="ln" stroke-width="1"/>
+<rect x="221" y="225" width="34" height="34" rx="5" fill="#2f7fd0" class="ln" stroke-width="1"/>
+<text x="276" y="79" font-size="14" class="muted" text-anchor="start">2 layers</text>
+<text x="276" y="153" font-size="14" class="muted" text-anchor="start">1</text>
+<text x="276" y="227" font-size="14" class="muted" text-anchor="start">2 layers</text>
+<text x="70" y="20" font-size="14" class="muted" text-anchor="middle">2</text>
+<text x="144" y="20" font-size="14" class="muted" text-anchor="middle">1</text>
+<text x="218" y="20" font-size="14" class="muted" text-anchor="middle">2</text></svg>
