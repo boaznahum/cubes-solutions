@@ -18,11 +18,11 @@ OUT = os.path.join(HERE, "img")
 
 STYLE = """<style>
 .thead{fill:#f08a24}.ln{stroke:#1f1f1c}.ink{fill:#1f1f1c}.muted{fill:#6b6a64}.body{fill:#26262a}
-.hot{stroke:#1f1f1c;fill:none}.track{stroke:#f08a24;fill:none}.arrow{stroke:#1f62c8;fill:none}.head{fill:#1f62c8}
+.halo{stroke:#fff;stroke-width:4px;paint-order:stroke;stroke-linejoin:round}.hot{stroke:#1f1f1c;fill:none}.track{stroke:#f08a24;fill:none}.arrow{stroke:#1f62c8;fill:none}.head{fill:#1f62c8}
 text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 @media screen and (prefers-color-scheme: dark){
 .ink{fill:#ecebe6}.muted{fill:#a6a49b}.body{fill:#0d0d0f}.hot{stroke:#ecebe6}
-.arrow{stroke:#8fb6f0}.head{fill:#8fb6f0}}
+.arrow{stroke:#8fb6f0}.head{fill:#8fb6f0}.halo{stroke:#1b1b19}}
 </style>"""
 HEX = {"U": "#f2d21b", "D": "#f4f4f0", "F": "#2f7fd0", "B": "#2fa35f",
        "R": "#d8312c", "L": "#f08236", "grey": "#a9a7a0"}
@@ -802,6 +802,73 @@ def case_fig(name, kind, side, title, label, cheat=False):
     f.save(name)
 
 
+# ---- step 5a: the yellow centres ---------------------------------------------
+STEP5A_SHOW = FRAME | BAR_HOME | {p for p in M.POSITIONS if p[1] == 2 and M.kind(p) in ("x", "t")}
+STEP5A_TITLE = {"x-row4-R": "X-centre: front, row 4, right", "x-row4-L": "X-centre: front, row 4, left",
+                "x-white": "X-centre: on white, front left", "t-row4": "T-centre: front, row 4, middle",
+                "t-row3-R": "T-centre: front, row 3, right", "t-row3-L": "T-centre: front, row 3, left",
+                "t-white": "T-centre: on white, front"}
+
+
+def curve_arrow(f, x0, y0, x1, y1, cx, cy):
+    """The orange arrow of arrow3d, in picture coordinates, through control point (cx, cy)."""
+    ang = math.atan2(y1 - cy, x1 - cx)
+    ex, ey = x1 - 9 * math.cos(ang), y1 - 9 * math.sin(ang)
+    for cls, wd in (("ln", 7.5), ("track", 4.2)):
+        f.p.append(f'<path d="M{x0:.1f},{y0:.1f} Q{cx:.1f},{cy:.1f} {ex:.1f},{ey:.1f}" class="{cls}" fill="none" '
+                   f'stroke-width="{wd}" stroke-linecap="round"/>')
+    f.p.append(f'<path d="M{x1:.1f},{y1:.1f} L{x1 - 17*math.cos(ang - 0.5):.1f},{y1 - 17*math.sin(ang - 0.5):.1f} '
+               f'L{x1 - 17*math.cos(ang + 0.5):.1f},{y1 - 17*math.sin(ang + 0.5):.1f} Z" class="thead" '
+               f'stroke="#1f1f1c" stroke-width="1.2"/>')
+
+
+def s5a_fig(name, case, label, cheat=False):
+    cname, k, src, tgt, seq = case
+    before, after = M.run(M.invert(seq)), M.SOLVED
+    diff = {p for p in M.POSITIONS if any(before[i] != after[i] for i in M.PIECE_ST[p])}
+    white = src[1] == -2
+    show = lambda hp: hp in STEP5A_SHOW
+    if cheat:
+        w, s, c, top = 390, 13, 12, 4
+        lx, rx = 62, w - 62
+    else:
+        w, s, c, top = 470, 16, 18, 36
+        lx, rx = 82, w - 82
+    h = top + 10 * s + (22 + 5 * c + 8 if white else 12)
+    f = Fig(w, h, label)
+    if not cheat:
+        f.text(w / 2, 22, STEP5A_TITLE[cname], 17, True)
+    for cx, st, tr, hot in ((lx, before, src, diff - {src}), (rx, after, tgt, diff - {tgt})):
+        oy = top + 5 * s
+        if white and st is before:
+            unit(f, st, cx, top, hot=hot, track=(tr,), show=show, s=s, c=c, label=False)
+        else:
+            cube(f, st, cx, oy, s, hot=hot, track=(tr,), show=show)
+    oy = top + 5 * s
+    x1, y1 = proj(face_pt(tgt, (0, 1, 0)), lx, oy, s)
+    if white:
+        bx, by = lx - 2.5 * c, oy + 5 * s + 22
+        cell = {M.grid_sticker("D", r, col)[0]: (bx + (col - 0.5) * c, by + (r - 0.5) * c)
+                for r in range(1, 6) for col in range(1, 6)}
+        x0, y0 = cell[src]
+        curve_arrow(f, x0, y0, x1, y1, lx - 2.6 * s, (y0 + y1) / 2 + 2 * s)
+        f.text(bx + 2.5 * c, by - 6, "front edge", 10, cls="muted halo")   # readable over the arrow
+    else:
+        bend = {"x-row4-R": -1.0, "x-row4-L": 1.0, "t-row4": -1.2, "t-row3-R": -1.2, "t-row3-L": 1.2}[cname]
+        arrow3d(f, face_pt(src, (0, 0, 1)), face_pt(tgt, (0, 1, 0)), lx, oy, s, bend * s)
+    lines = split_moves(seq)
+    if cheat:
+        f.arrow(w / 2 - 34, 62, w / 2 + 34)
+        for i, ln in enumerate(lines):
+            f.text(w / 2, 104 + 23 * i, ln, 18, True, mono=True)
+    else:
+        y = 104 - 10 * (len(lines) - 1)
+        for i, ln in enumerate(lines):
+            f.text(w / 2, y + 21 * i, ln, 16, True, mono=True)
+        f.arrow(w / 2 - 50, 126, w / 2 + 50)
+    f.save(name)
+
+
 def main():
     """The pictures on the page now (step 1). The step 2 to 4 pictures of the earlier draft
     (tool_fig, cheat_fig, parity_fig, story_fig) come back as the new steps are written."""
@@ -854,6 +921,21 @@ def main():
                f"takes it up. {seq}. After: the tile stands in the empty place.")
         case_fig(nm + ".svg", kind, side, title, lab)
         case_fig("cheat-" + nm + ".svg", kind, side, title, lab, cheat=True)
+    goal_new("goal5a.svg", M.SOLVED, STEP5A_SHOW, "Goal of step 5a: the 8 small pieces inside the yellow face "
+             "yellow; the 3x3 and the long tiles still home. The other small pieces are grey: they don't matter yet.",
+             "Goal of step 5a")
+    where5 = {"x-row4-R": "a yellow X-centre in row 4 of the front, right; it goes to the top spot nearest the front-right corner",
+              "x-row4-L": "a yellow X-centre in row 4 of the front, left; it goes to the top spot nearest the front-left corner",
+              "x-white": "a yellow X-centre on white, nearest the front-left corner (bottom square below); it goes to the top spot nearest the front-right corner",
+              "t-row4": "a yellow T-centre in row 4 of the front, middle; it goes to the top spot next to the front edge",
+              "t-row3-R": "a yellow T-centre in row 3 of the front, right of centre; it goes to the top spot next to the front edge",
+              "t-row3-L": "a yellow T-centre in row 3 of the front, left of centre; it goes to the top spot next to the front edge",
+              "t-white": "a yellow T-centre on white, nearest the front (bottom square below); it goes to the top spot next to the front edge"}
+    for case in M.STEP5A:
+        lab = (f"Seen from the front and right; the front is the left half. Before: {where5[case[0]]}, which is not "
+               f"yellow (grey). Orange arrow. {case[4]}. After: that top spot is yellow.")
+        s5a_fig(f"s5a-{case[0]}.svg", case, lab)
+        s5a_fig(f"cheat-s5a-{case[0]}.svg", case, lab, cheat=True)
     icon_fig()
 
 

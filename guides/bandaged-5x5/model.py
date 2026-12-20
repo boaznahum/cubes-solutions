@@ -1162,6 +1162,91 @@ def check_step4():
     print(f"ok  step 4: all {len(seen)} orders of the 8 tiles solved by the page's rule, at most {worst} swaps per side")
 
 
+
+# Step 5a, the yellow centres (the 8 small pieces inside the yellow face). Hold yellow on top.
+# Turn the whole cube so a yellow centre from below is on the front at a case's source spot
+# (or on white, nearest the front), turn Uw until the top spot it goes to is not yellow, do the
+# moves. At the end one Uw turn lines the sides up again. Each sequence is a 3-cycle of centres
+# (the third piece is never on top) and no long tile blocks it, Uw turned or not.
+# (name, kind, source, top target, moves)
+STEP5A = [
+    ("x-row4-R", "x", (1, -1, 2), (1, 2, 1), "D' r D f' D' r' D f"),
+    ("x-row4-L", "x", (-1, -1, 2), (-1, 2, 1), "D l' D' f D l D' f'"),
+    ("x-white", "x", (-1, -2, 1), (1, 2, 1), "f2 Dw' r Dw f2 Dw' r' Dw"),
+    ("t-row4", "t", (0, -1, 2), (0, 2, 1), "D M' D' f D M D' f'"),
+    ("t-row3-R", "t", (1, 0, 2), (0, 2, 1), "Dw M2 Dw' r' Dw M2 Dw' r"),
+    ("t-row3-L", "t", (-1, 0, 2), (0, 2, 1), "Dw' M2 Dw l Dw' M2 Dw l'"),
+    ("t-white", "t", (0, -2, 1), (0, 2, 1), "D2 Lw2 f2 Lw2 D2 Lw2 f2 Lw2"),
+]
+TOP_CENTRES = [p for p in POSITIONS if p[1] == 2 and kind(p) in ("x", "t")]
+
+
+def on_top(state, pos):
+    """True if the piece now at pos belongs on the top face (is yellow)."""
+    return STICKERS[state[PIECE_ST[pos][0]]][0][1] == 2
+
+
+def step5a_one(state):
+    """The page's rule, once: returns the state after one case, or None if yellow is done."""
+    if all(on_top(state, p) for p in TOP_CENTRES):
+        return None
+    for y in ("", "y", "y2", "y'"):
+        sy = run(y, state) if y else state
+        for name, k, src, tgt, seq in STEP5A:
+            if not on_top(sy, src):
+                continue
+            for uw in ("", "Uw", "Uw2", "Uw'"):
+                su = run(uw, sy) if uw else sy
+                if on_top(su, tgt):
+                    continue
+                st = run(seq, su, BARS, check=True)
+                return run(invert(y), st) if y else st
+    raise AssertionError("no 5a case fits")
+
+
+def check_step5a(n=60, seed=5):
+    """Step 5a: each sequence is a 3-cycle of centres of its kind, one place on top, never
+    blocked (with the top two layers turned or not); and the page's rule makes the 8 centres
+    inside the yellow face yellow on mixed cubes, after which one Uw turn puts the 3x3 and
+    the long tiles home again."""
+    for name, k, src, tgt, seq in STEP5A:
+        for pre in ("", "Uw", "Uw2", "Uw'"):
+            st0 = run(pre) if pre else SOLVED
+            st = run(seq, st0, BARS, check=True)
+            diff = {p for p in POSITIONS if any(st[i] != st0[i] for i in PIECE_ST[p])}
+            assert len(diff) == 3 and all(kind(p) == k for p in diff), (name, pre, diff)
+            assert sum(p[1] == 2 for p in diff) == 1, name
+        assert where(run(seq))[src] == tgt, name
+    rng = random.Random(seed)
+    mixes = [seq for *_, seq in STEP5A] + [invert(seq) for *_, seq in STEP5A]
+    counts = []
+    for _ in range(n):
+        st = SOLVED
+        for _ in range(30):
+            c = rng.choice(["", "y", "y2", "y'", "d", "d'", "Uw", "Uw'"])
+            m = rng.choice(mixes)
+            st = run(f"{c} {m} {invert(c)}" if c else m, st)
+        cases = 0
+        while True:
+            nxt = step5a_one(st)
+            if nxt is None:
+                break
+            st, cases = nxt, cases + 1
+            assert cases < 40
+        for uw in ("", "Uw", "Uw2", "Uw'"):
+            su = run(uw, st) if uw else st
+            loc = where(su)
+            if all(loc[p] == p for p in POSITIONS if kind(p) in ("corner", "midge")) and \
+                    all(loc[p] == p and loc[q] == q for p, q in BARS):
+                break
+        else:
+            raise AssertionError("5a: the sides don't line up")
+        assert all(on_top(su, p) for p in TOP_CENTRES)
+        counts.append(cases)
+    print(f"ok  step 5a: the 7 sequences each move 3 centres, never blocked; the rule makes yellow's "
+          f"8 centres yellow on {n} mixes ({min(counts)}-{max(counts)} cases), then one Uw turn")
+
+
 if __name__ == "__main__":
     # basic sanity: each move has order 4, Rw = R r, y = U u E' d' D'
     for mv in "U u Uw D d R r L l F f B b M E S x y z".split():
@@ -1185,6 +1270,7 @@ if __name__ == "__main__":
     check_step2()
     check_step3()
     check_step4()
+    check_step5a()
     print("--- the earlier draft of steps 2 to 4, for the first guess (8 tiles); not on the page:")
     check_tools()
     check_method(n=60)

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bandaged 5x5 Cheat Sheet</title>
-<meta name="description" content="The bandaged 5x5 on one printable page: the yellow layer and the rest of the big 3x3 with two-layer turns, and four swaps that put the long tiles on their own faces.">
+<meta name="description" content="The bandaged 5x5 on one printable page: the yellow layer and the rest of the big 3x3 with two-layer turns, four swaps that put the long tiles on their own faces, and the yellow centres.">
 <link rel="canonical" href="https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/cheat-sheet.html">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/style.css">
@@ -21,8 +21,9 @@
   @media (max-width: 560px) { .swaps { grid-template-columns: 1fr; } }
   @media print {
     .cheat-card .goal { width: 18mm; }
+    .cheat-card .goal.small { width: 12mm; }
     .cheat-card .swaps img { max-width: 64mm; }
-    .cheat-card .swaps.three img { max-width: 50mm; }
+    .cheat-card .swaps.three img { max-width: 46mm; }
     .swaps.four { grid-template-columns: 1fr 1fr 1fr 1fr; }
     .cheat-card .swaps.four img { max-width: 44mm; }
     .swaps figcaption { font-size: 8pt; }
@@ -35,15 +36,15 @@
   <h1>Bandaged 5x5: the steps so far</h1>
   <div class="cheat-grid">
     <section class="cheat-card wide">
-      <img class="goal" src="img/goal1.svg?v=1220i" alt="The goal of step 1: the yellow layer of the big 3x3; everything else grey.">
+      <img class="goal small" src="img/goal1.svg?v=1220i" alt="The goal of step 1: the yellow layer of the big 3x3; everything else grey.">
       <h2>1. Yellow layer</h2>
       <p>The <a href="../beginner-3x3/cheat-sheet.html">3x3 beginner</a> steps 1–2, <strong>yellow for white</strong>.</p>
-      <p><strong>Every letter gets a w:</strong> <code>Rw</code> for <code>R</code>, <code>Uw</code> for <code>U</code>… <code>E</code> and <code>y</code> stay. Watch only corners, edge middles, centres.</p>
+      <p><strong>Every letter gets a w:</strong> <code>Rw</code> for <code>R</code>, <code>Uw</code> for <code>U</code>… <code>E</code> and <code>y</code> stay.</p>
     </section>
     <section class="cheat-card wide">
       <img class="goal" src="img/goal2.svg?v=1220i" alt="The goal of step 2: the yellow layer, and the 8 long tiles up in any colour.">
       <h2>2. Long tiles up</h2>
-      <p>One tile down: yellow on top (never flip it), <strong>empty place in front</strong>; <code>Dw</code> until the tile is on the front as shown; do the moves.</p>
+      <p>One tile down: yellow on top (never flip), <strong>empty place in front</strong>, <code>Dw</code> until the tile is as shown, the moves.</p>
       <div class="swaps three">
         <figure><figcaption>Right: standing on the front</figcaption><img src="img/cheat-s2-standing-R.svg?v=1220i" alt="Place right of centre; the tile stands in the front's bottom two rows, left of centre. r Dw2 r' Dw2 r'."></figure>
         <figure><figcaption>Right: row 4 of the front</figcaption><img src="img/cheat-s2-lying-R.svg?v=1220i" alt="Place right of centre; the tile lies across row 4 of the front, right half. Dw F d' F'."></figure>
@@ -72,6 +73,20 @@
         <figure><figcaption>Left of centre: front, left face</figcaption><img src="img/cheat-swapL-fl.svg?v=1220i" alt="Before: the left-of-centre tiles on the front and left face swapped. F' Uw F' r2 F Uw' F. After: both home."></figure>
         <figure><figcaption>Right of centre: front, back</figcaption><img src="img/cheat-swapR-fb.svg?v=1220i" alt="Before: the right-of-centre tiles on the front and back swapped. F2 l2 F2. After: both home."></figure>
         <figure><figcaption>Right of centre: front, right face</figcaption><img src="img/cheat-swapR-fr.svg?v=1220i" alt="Before: the right-of-centre tiles on the front and right face swapped. F Uw' F l2 F' Uw F'. After: both home."></figure>
+      </div>
+    </section>
+    <section class="cheat-card wide">
+      <img class="goal" src="img/goal5a.svg?v=1220j" alt="The goal of step 5a: the yellow face all yellow; the other small pieces grey.">
+      <h2>5a. Yellow centres</h2>
+      <p>Yellow centre from below where shown; <code>Uw</code> until the arrow's top spot isn't yellow; the moves. End: <code>Uw</code> to line up.</p>
+      <div class="swaps four">
+        <figure><figcaption>X: front row 4, right</figcaption><img src="img/cheat-s5a-x-row4-R.svg?v=1220j" alt="A yellow X-centre front row 4, right; it goes to the top spot the arrow shows. D' r D f' D' r' D f."></figure>
+        <figure><figcaption>X: front row 4, left</figcaption><img src="img/cheat-s5a-x-row4-L.svg?v=1220j" alt="A yellow X-centre front row 4, left; it goes to the top spot the arrow shows. D l' D' f D l D' f'."></figure>
+        <figure><figcaption>T: front row 4, middle</figcaption><img src="img/cheat-s5a-t-row4.svg?v=1220j" alt="A yellow T-centre front row 4, middle; it goes to the top spot the arrow shows. D M' D' f D M D' f'."></figure>
+        <figure><figcaption>T: front row 3, right</figcaption><img src="img/cheat-s5a-t-row3-R.svg?v=1220j" alt="A yellow T-centre front row 3, right; it goes to the top spot the arrow shows. Dw M2 Dw' r' Dw M2 Dw' r."></figure>
+        <figure><figcaption>T: front row 3, left</figcaption><img src="img/cheat-s5a-t-row3-L.svg?v=1220j" alt="A yellow T-centre front row 3, left; it goes to the top spot the arrow shows. Dw' M2 Dw l Dw' M2 Dw l'."></figure>
+        <figure><figcaption>X: white, front left</figcaption><img src="img/cheat-s5a-x-white.svg?v=1220j" alt="A yellow X-centre white, front left; it goes to the top spot the arrow shows. f2 Dw' r Dw f2 Dw' r' Dw."></figure>
+        <figure><figcaption>T: white, front</figcaption><img src="img/cheat-s5a-t-white.svg?v=1220j" alt="A yellow T-centre white, front; it goes to the top spot the arrow shows. D2 Lw2 f2 Lw2 D2 Lw2 f2 Lw2."></figure>
       </div>
     </section>
   </div>
