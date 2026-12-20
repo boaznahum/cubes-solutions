@@ -811,6 +811,8 @@ def _():
 #   S2_BOT: front bottom wing <- the store's TOP wing;  done twice: <- the store's BOTTOM wing
 S2_TOP = "MU' R MD R MD' R MU R MD R MD' R"
 S2_BOT = "MD R MU' R MU R MD' R MU' R MU R"
+S2_TOP_BACK = "R MD R MD' R MU' R MD R MD' R MU"   # S2_TOP backwards = S2_TOP twice (Boaz, 2026-12-20:
+S2_BOT_BACK = "R MU' R MU R MD R MU' R MU R MD'"   # one 12-move sequence for cases 2 and 4 instead of twice)
 S2_CASE1 = "MU R MD' R MD R MU' R MD' R MD R"      # the leaflet's two cases (used only to mix here)
 S2_CASE2 = "MU' R MD' R MD R MU R MD' R MD R"      # leaflet: TU' (R TD' R TD R) TU (R TD' R TD R)
 
@@ -863,6 +865,13 @@ def _():
             es = edge_state(apply(IDENT, notation(s_)))
             assert es[tgt][0] == src, (s_, es[tgt])
         assert apply(IDENT, notation(" ".join([seq] * 3))) == IDENT
+
+
+@check("step 2: S2_TOP_BACK and S2_BOT_BACK (the sequences read backwards) do the same as S2_TOP and S2_BOT "
+       "done twice")
+def _():
+    for back, seq in ((S2_TOP_BACK, S2_TOP), (S2_BOT_BACK, S2_BOT)):
+        assert apply(IDENT, notation(back)) == apply(IDENT, notation(seq + " " + seq)), back
 
 
 @check("step 2: a wing never flips in its slot (reversed exactly when it is at the other height)")

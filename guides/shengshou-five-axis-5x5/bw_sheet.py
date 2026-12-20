@@ -24,7 +24,7 @@ def main():
     rep('cheat-sheet.html">', 'cheat-sheet-bw.html">')                       # the canonical link
     rep('<a class="print-btn" href="cheat-sheet-bw.html">Black and white</a>',
         '<a class="print-btn" href="cheat-sheet.html">In colour</a>')
-    c = c.replace('src="img/s', 'src="img/bw/s').replace(".svg?v=1219e", ".svg?v=1219bw")   # bump with the pictures
+    c = c.replace('src="img/s', 'src="img/bw/s').replace(".svg?v=1219e", ".svg?v=1220bw")   # bump with the pictures
     c = c.replace("Orange double arrows", "Dashed double arrows")
     rep("<h1>Five Axis 5x5: steps 1 to 4</h1>",
         "<h1>Five Axis 5x5: steps 1 to 4 <small>(black and white)</small></h1>")
@@ -48,6 +48,16 @@ def main():
     i = c.index("<h2>3. Top and bottom centres</h2>")
     j = c.rindex('<section class="band">', 0, i)
     c = c[:j] + '<section class="band page2">' + c[j + len('<section class="band">'):]
+    # Step 2 cases numbered (Boaz, 2026-12-20); cases 2 and 4 are "case 1 (3) moves, then case 1 (3)".
+    for a, b in (("<figcaption>Top ← store bottom</figcaption>", "<figcaption>Case 1: top ← store bottom</figcaption>"),
+                 ("<figcaption>Top ← store top: twice</figcaption>", "<figcaption>Case 2: top ← store top</figcaption>"),
+                 ("<figcaption>Bottom ← store top</figcaption>", "<figcaption>Case 3: bottom ← store top</figcaption>"),
+                 ("<figcaption>Bottom ← store bottom: twice</figcaption>",
+                  "<figcaption>Case 4: bottom ← store bottom</figcaption>")):
+        rep(a, b)
+    rep("Store wing on the right face: front middle's colour there = once, other colour = twice.",
+        "Find the wing you need in the store. On the right face it shows the same letter as the front middle: "
+        "case 1 or 3. The other letter: case 2 or 4.")
     for h, cls in (("<h2>1. Side centres</h2>", "s1"), ("<h2>2. Side edges</h2>", "s2")):
         i = c.index(h)
         j = c.rindex('<section class="band">', 0, i)

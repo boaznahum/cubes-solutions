@@ -288,8 +288,8 @@ def puzzle(f, st, ox, oy, s=120, hot=(), track=(), grey=lambda home: False, thin
             f.p.append(f'<polygon points="{pts}" stroke="{BODY}" fill="none" stroke-width="6" stroke-linejoin="round"/>')
             f.p.append(f'<polygon points="{pts}" class="hot" stroke-width="2.5" stroke-linejoin="round"/>')
         elif BW:
-            f.p.append(f'<polygon points="{P(shrink(poly, 0.9))}" fill="none" stroke="#000" stroke-dasharray="5 3" '
-                       f'stroke-width="{max(3, min(5, s / 25)):.1f}" stroke-linejoin="round"/>')
+            f.p.append(f'<polygon points="{P(shrink(poly, 0.9))}" fill="none" stroke="#000" '
+                       f'stroke-width="{max(4, min(6, s / 20)):.1f}" stroke-linejoin="round"/>')   # bold: the source
         else:
             f.p.append(f'<polygon points="{P(shrink(poly, 0.9))}" class="track" stroke-width="{max(2, min(4, s / 30)):.1f}" '
                        f'stroke-linejoin="round"/>')
@@ -652,7 +652,8 @@ def _move_lines(moves, width):
     return [" ".join(toks[i:i + per]) for i in range(0, len(toks), per)]
 
 
-def pair(name, label, before, after, show, moves="", cycle=(), full=False, box=None, times=1, out=(), more=()):
+def pair(name, label, before, after, show, moves="", cycle=(), full=False, box=None, times=1, out=(), more=(),
+         head=None, mark=()):
     """Before -> after as the tutorial leaflet draws it: two close-ups of the side centres side by
     side, the moves over the arrow, and only the pieces that matter in colour.
     show(home place) -> True draws that piece in its colour; every other piece is grey."""
@@ -660,14 +661,16 @@ def pair(name, label, before, after, show, moves="", cycle=(), full=False, box=N
     if BW and cycle:                              # black and white (Boaz, 2026-12-19): one big before picture,
         f = Fig(420, 470, label)                  # the moves above it, arrows on it; no after picture
         edges = (lambda c: m.is_side_centre(c) or m.is_side_edge(c)) if full else None
-        lines = _move_lines(moves, 18) + (["twice"] if times == 2 else [])
+        lines = head or (_move_lines(moves, 18) + (["twice"] if times == 2 else []))   # head: own words
         for i, ln in enumerate(lines):
             f.p.append(f'<text x="210" y="{34 + 30 * i}" font-size="27" font-weight="700" class="ink" '
                        f'text-anchor="middle" xml:space="preserve" '
                        f'font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">{ln}</text>')
         top = 34 + 30 * (len(lines) - 1) + 40
         size = min(340, 440 - top)
-        t = closeup(f, before, 210, top + size / 2, size, name.split(".")[0] + "b", box=box or edges, grey=grey)
+        hl = {m.cell(p) for p, h in before.items() if m.cell(h) in mark}   # mark: the source, outlined bold
+        t = closeup(f, before, 210, top + size / 2, size, name.split(".")[0] + "b", box=box or edges, grey=grey,
+                    track=hl)
         f.ring, f.shown = True, show
         cycle_arrows(f, before, after, t, set(cycle), set(out), set(more))
         f.save(name)
@@ -931,13 +934,25 @@ def main():
         comes = {m.cell(h) for p, h in b2.items() if h in front and m.edge_slot(m.cell(p))[0] == "B"}
         wrong = {m.cell(h) for p, h in b2.items() if h not in front and m.is_side_edge(m.cell(p))
                  and m.edge_slot(m.cell(p))[0] == "F"}   # the wrong wing at the front: it goes out to the store
+        if BW and times == 2:                     # Boaz, 2026-12-20: case 2 = case 1 backwards (12 moves,
+            k = 1 if tgt == "top" else 3          # the same as case 1 twice); case 4 = case 3 backwards
+            back = m.S2_TOP_BACK if tgt == "top" else m.S2_BOT_BACK
+            pair(nm, f"Step 2, case {k + 1}: the wing the front's {tgt} needs is at the store's {src}. Do case "
+                 f"{k} backwards: {back}. Dashed arrow: the wing comes in; dotted arrows: the wrong wing goes out "
+                 "to the store and the store's other wing moves along.",
+                 b2, base, show=s2case, moves=back, full=True, cycle=comes, out=wrong,
+                 more={m.cell(h) for p, h in m.apply(m.IDENT, m.notation(back)).items()
+                       if m.cell(p) != m.cell(h)} - comes - wrong,
+                 head=[f"Case {k} backwards"] + _move_lines(back, 18), mark=comes)
+            continue
         pair(nm, f"Step 2: {seq}" + (", done twice" if times == 2 else "") + f". Before: the front edge's {tgt} "
              f"wing is wrong; the wing it needs is at the {src} of the back-right edge (the store, at the far end "
              f"of the red face). Orange outline and arrow: it comes to the front's {tgt}. Cross and dashed arrow: the wrong wing goes out to the store. After: the front edge has one more "
              "good wing. Grey pieces don't matter here.",
              b2, base, show=s2case, moves=seq, full=True, cycle=comes, times=times, out=wrong,
              more={m.cell(h) for p, h in m.apply(m.IDENT, mv).items()       # the third piece of the
-                   if m.cell(p) != m.cell(h)} - comes - wrong)               # 3-cycle: store to store
+                   if m.cell(p) != m.cell(h)} - comes - wrong,               # 3-cycle: store to store
+             mark=comes if BW else ())
 
     # step 3: the top and bottom centres, drawn flat. Coloured: the plain centre pieces
     s3show = lambda h: m.plain(m.cell(h))
