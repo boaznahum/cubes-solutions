@@ -111,7 +111,7 @@
     <tr><td><a href="#step2">2. Pair the side edges</a></td><td>Step 1</td><td>The 3 pieces of each side edge match</td><td>Can't happen</td></tr>
     <tr><td><a href="#step3">3. Top and bottom centres</a></td><td>Steps 1 and 2</td><td>The middle of the top all yellow, the middle of the bottom all white</td><td>No</td></tr>
     <tr><td><a href="#step4">4. Pair the top and bottom edges</a></td><td>Steps 1 to 3</td><td>The 3 pieces of every top and bottom edge match. <strong>Now it works like a 3-layer prism.</strong></td><td><a href="#parity">Yes, the one case</a></td></tr>
-    <tr><td><a href="../shengshou-3-layer-pentahedron/#step1">5. Side edges in place</a> (3-layer guide, step 1)</td><td>The reduced puzzle, held white on top (as 4b leaves it)</td><td>The 3 side edges in their places, the right way round</td><td>No: flipped edges come in twos</td></tr>
+    <tr><td><a href="../shengshou-3-layer-pentahedron/#step1">5. Side edges in place</a> (3-layer guide, step 1)</td><td>The reduced puzzle</td><td>The 3 side edges in their places, the right way round</td><td>No: flipped edges come in twos</td></tr>
     <tr><td><a href="../shengshou-3-layer-pentahedron/#step2a">6. First-layer edges</a> (3-layer guide, step 2a)</td><td>Step 5</td><td>The 3 white edges in place, on top</td><td>No</td></tr>
     <tr><td><a href="../shengshou-3-layer-pentahedron/#step2b">7. First-layer corners</a> (3-layer guide, step 2b)</td><td>Step 6</td><td>The white layer done, on top</td><td>No: corners never twist</td></tr>
     <tr><td><a href="../shengshou-3-layer-pentahedron/#step3">8. Last layer</a> (3-layer guide, step 3)</td><td>Step 7, turned over: yellow on top</td><td>Solved</td><td>No: two corners swapped can't happen</td></tr>
@@ -322,6 +322,7 @@
   </ul>
   <figure><img src="img/goal4.svg?v=1219c" alt="The goal of step 4, from the front: left as you hold it with yellow on top, right turned over with white on top. Every top and bottom edge has three matching pieces; one white/red edge is on top. Everything else is grey."><figcaption>The goal: left as you hold it, right turned over (white on top). Grey: doesn't matter yet.</figcaption></figure>
   <p>First the top edges (4a). Then turn the puzzle over and do the other three the same way up (4b).</p>
+  <p class="note"><strong>Fuller end on top.</strong> Before 4a, count the end pieces that already match their middle piece, on top and on the bottom. If the bottom has more, turn the puzzle over first (like a steering wheel): 4a then works on the fuller end, and 4b, which fixes three pieces at a time, gets the emptier one. On the model this saves about one sequence in seven (300 random mixes). The pictures show yellow on top; with white on top the sequences are the same.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h3 id="step4a">4a: the top edges</h3>
@@ -364,7 +365,7 @@
     <li><strong>Matters:</strong> the three pieces of each of these edges match.</li>
     <li><strong>Doesn't matter:</strong> where the edges are. The edges from 4a stay as they are.</li>
   </ul>
-  <p><strong>First turn the puzzle over</strong>, like a steering wheel: the front edge still points at you, white is now on top, red on the left and green on the right. Do all of 4b held this way. The sequences below are written for it.</p>
+  <p><strong>First turn the puzzle over</strong>, like a steering wheel: the front edge still points at you, the other end is now on top (white, if you started with yellow on top), and the left and right faces swap. Do all of 4b held this way. The sequences below are written for it.</p>
   <figure><img src="img/goal4b.svg?v=1219c" alt="The goal of 4b, with the puzzle turned over (white on top, red left, green right), from the front and turned so the back shows: the three edges on top each have three matching pieces. Everything else is grey."><figcaption>The goal of 4b, puzzle turned over. Grey: doesn't matter (the 4a edges are now at the bottom and stay done).</figcaption></figure>
   <p><strong>Sequence A</strong> moves three end pieces round: the back end of the left edge, the front end of the right edge and the right end of the back edge.</p>
   <pre>L (TL D L D' TL)
@@ -392,12 +393,12 @@ U (TR D' R D TR) R</pre>
     <li>If A's places are wrong: <code>L (TL D L D' TL) U (TL D L D' TL) U' L</code>. Still wrong: once more. Shortcut: if the piece at the back end of the left edge belongs at the right end of the back edge, do A backwards instead, once: <code>L U (TL D L D' TL) U' (TL D L D' TL) L</code>.</li>
     <li>If B's places (left edge front end, back edge left end, right edge back end) are wrong: <code>R (TR D' R D TR) U' (TR D' R D TR) U R</code>. Still wrong: once more. Shortcut: if the piece at the front end of the left edge belongs at the back end of the right edge, do B backwards instead, once: <code>R U' (TR D' R D TR) U (TR D' R D TR) R</code>.</li>
   </ol>
-  <p>The model checks each sequence held this way: turning the puzzle over and doing it is the same as the upright version, which pairs the bottom on 200 random mixes. The parity sequence is the leaflet's last step 4 sequence, moved to these edges. Afterwards keep holding it this way, white on top, red left, green right: the 3-layer guide starts held like this.</p>
-  <p><strong>Step 4 done?</strong> Still white on top, go on to the <a href="../shengshou-3-layer-pentahedron/">ShengShou Five Axis 3x3 guide</a>, step 1.</p>
+  <p>The model checks each sequence held this way: turning the puzzle over and doing it is the same as the upright version, which pairs the bottom on 200 random mixes. The parity sequence is the leaflet's last step 4 sequence, moved to these edges.</p>
+  <p><strong>Step 4 done?</strong> Go on to the <a href="../shengshou-3-layer-pentahedron/">ShengShou Five Axis 3x3 guide</a>, step 1.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h2 id="part2">Next: steps 5 to 8, the 3-layer guide</h2>
-  <p>After step 4 the puzzle works like a 3-layer prism. Steps 5 to 8 solve it that way, using only <code>U</code>, <code>D</code>, <code>R</code>, <code>L</code>, <code>B</code>. They are the <a href="../shengshou-3-layer-pentahedron/"><strong>ShengShou Five Axis 3x3 guide</strong></a>, steps 1 to 3: the puzzle now works exactly like that one. Keep it as 4b leaves it, white on top: that guide builds the white layer on top first, then turns the puzzle over for the yellow layer.</p>
+  <p>After step 4 the puzzle works like a 3-layer prism. Steps 5 to 8 solve it that way, using only <code>U</code>, <code>D</code>, <code>R</code>, <code>L</code>, <code>B</code>. They are the <a href="../shengshou-3-layer-pentahedron/"><strong>ShengShou Five Axis 3x3 guide</strong></a>, steps 1 to 3: the puzzle now works exactly like that one. Start it as that guide says.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h2 id="sources">Sources and assumptions</h2>
