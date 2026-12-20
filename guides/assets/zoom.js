@@ -1,4 +1,4 @@
-// Tap a picture to see it full screen. Tap the picture again to zoom in (then pan),
+// Tap or click a picture (any picture in <main> that is not a link) to see it full screen. Tap the picture again to zoom in (then pan),
 // tap outside it, press Esc or the x to close. Our own script; pages work without it.
 (function () {
   var box, img;
@@ -29,7 +29,7 @@
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
   document.addEventListener('click', function (e) {
     var t = e.target;
-    if (t.tagName === 'IMG' && t.closest('figure') && !t.closest('.zoom-box') && !t.closest('a')) {
+    if (t.tagName === 'IMG' && t.closest('main') && !t.closest('.zoom-box') && !t.closest('a')) {
       open(t.currentSrc || t.src, t.alt);
     }
   });
