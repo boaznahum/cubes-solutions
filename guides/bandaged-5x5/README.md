@@ -16,6 +16,10 @@ A 5x5 cube in which some pieces are joined in pairs by one long tile; the tiles 
 - Step 1 (the 3x3 beginner guide's own solver, `../beginner-3x3/model.py`, with every face turn made two-layer) solves the frame of 200 random scrambles of the 16-tile puzzle, with no turn blocked; the corner and edge-middle tiles are then home. That solver fails on some held-turned starts, so the model first turns the cube so its centres are home.
 - The earlier draft's checks, against `BARS_GUESS`.
 
+## Checked on Boaz's cube (2026-12-20)
+
+Six photos of the scrambled cube were read into the model (each colour 25 times; 16 joined pairs of the three kinds; only one way of fitting the photos together makes every piece real). Boaz then tried every face: outer layer alone, second layer alone, both together, middle. The model said: alone blocked, together and middle turn, on all six faces; it matched on all 24. A new prediction also held: after a half turn of the top two layers (yellow on top, blue in front), the blue outer layer and the second layer each turn alone.
+
 ## Plan (Boaz, 2026-12-20: publish and go step by step)
 
 1. Frame (on the page).
