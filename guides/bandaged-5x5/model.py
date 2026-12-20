@@ -930,13 +930,14 @@ def step4_solve(state):
 # front. Turn Dw until the tile is where the case says, then do the case's moves.
 # (kind of place, side of the empty place) -> (where the tile must be: (wing, X), moves)
 STEP2 = {
-    ("standing", "R"): (((2, -2, 1), (2, -1, 1)), "r Dw r' Dw' r'"),
-    ("lying", "R"): (((2, -1, -2), (2, -1, -1)), "F d' F'"),
-    ("flat", "R"): (((1, -2, 2), (1, -2, 1)), "B r B'"),
-    # left of centre: the tile where the usual front-right view shows it (Boaz, 2026-12-20)
+    # the tile always on the front (or under it, on white), no back-face moves (Boaz, 2026-12-20:
+    # "put the source in front ... you don't need the back view")
+    ("standing", "R"): (((-1, -2, 2), (-1, -1, 2)), "r Dw2 r' Dw2 r'"),
+    ("lying", "R"): (((2, -1, 2), (1, -1, 2)), "Dw F d' F'"),
+    ("flat", "R"): (((1, -2, 2), (1, -2, 1)), "Fw d Fw'"),
     ("standing", "L"): (((1, -2, 2), (1, -1, 2)), "l' Dw2 l Dw2 l"),
     ("lying", "L"): (((-2, -1, 2), (-1, -1, 2)), "Dw' F' d F"),
-    ("flat", "L"): (((-1, -2, 2), (-1, -2, 1)), "B' l' B"),
+    ("flat", "L"): (((-1, -2, 2), (-1, -2, 1)), "Fw' d' Fw"),
 }
 
 

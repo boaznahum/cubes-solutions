@@ -771,7 +771,7 @@ def case_fig(name, kind, side, title, label, cheat=False):
         a, b = face_pt(w0, n), face_pt(x0, n)
         start = tuple((a[i] + b[i]) / 2 for i in range(3))
     end = (home[0][0], 1.5, 2.5)
-    bend = {("standing", "R"): -1.2, ("lying", "R"): 1.4, ("flat", "R"): -1.4,
+    bend = {("standing", "R"): -1.6, ("lying", "R"): 1.4, ("flat", "R"): -1.4,
             ("standing", "L"): 1.6, ("lying", "L"): -1.4, ("flat", "L"): 1.4}[(kind, side)]
     tr_b, tr_a = target, home
     show = lambda hp: hp in STEP2_SHOW
@@ -837,13 +837,13 @@ def main():
                f"swapped (thick outline, arrow). {M.STEP4[key]}. After: both on their own faces.")
         swap_fig(nm + ".svg", key, title, lab)
         swap_fig("cheat-" + nm + ".svg", key, title, lab, cheat=True)
-    where2 = {("standing", "R"): "standing in the bottom two rows of the right face, one column in from the front",
-              ("lying", "R"): "lying across row 4 of the right face, in its back half",
+    where2 = {("standing", "R"): "standing in the bottom two rows of the front, left of centre",
+              ("lying", "R"): "lying across row 4 of the front, in its right half",
               ("flat", "R"): "lying flat on white, its yellow end in the front's bottom row, right under the empty place",
               ("standing", "L"): "standing in the bottom two rows of the front, right of centre",
               ("lying", "L"): "lying across row 4 of the front, in its left half",
               ("flat", "L"): "lying flat on white, its yellow end in the front's bottom row, right under the empty place"}
-    short = {("standing", "R"): "standing on the right face", ("lying", "R"): "row 4 of the right face",
+    short = {("standing", "R"): "standing on the front", ("lying", "R"): "row 4 of the front",
              ("flat", "R"): "flat on white, under it", ("standing", "L"): "standing on the front",
              ("lying", "L"): "row 4 of the front", ("flat", "L"): "flat on white, under it"}
     for (kind, side), (target, seq) in M.STEP2.items():
