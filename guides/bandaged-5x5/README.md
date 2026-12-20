@@ -2,12 +2,12 @@
 
 Page: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/ (in progress: step 1 only).
 
-A 5x5 cube in which some pieces are joined in pairs by one long tile; the tiles move with their pieces. Boaz bought it in December 2026; no product name was found. The Rubik's wiki [Bandaged Cube](https://rubiks.fandom.com/wiki/Bandaged_Cube) page covers bandaged cubes in general, not this one.
+A 5x5 cube in which some pieces are joined in pairs by one long tile; the tiles move with their pieces. Boaz bought it in December 2026: **Calvin's Puzzle 5x5x5 Bandage Cube B455** (name from the shop listing Boaz found, 2026-12-20; the same listing also shows a different Calvin's 5x5 with tiles only on the middle cross of each face, which is not this cube). The Rubik's wiki [Bandaged Cube](https://rubiks.fandom.com/wiki/Bandaged_Cube) page covers bandaged cubes in general, not this one.
 
 ## The long tiles (from Boaz's photos)
 
 - Six photos of the scrambled puzzle (2026-12-20) show 16 long tiles: 4 corner + edge half (each a tile on both of its faces), 4 edge middle + T-centre, 8 edge half + X-centre.
-- Every tile is red, blue, green or orange, and each of those colours has 2 corner tiles, 1 edge-middle tile and 2 edge-half tiles; a corner tile's third sticker is yellow. **Read from that:** solved, the top two rows of each side face are five upright tiles (every top corner, top edge half and top edge middle joined to the piece under it). `BARS` in `model.py`. Boaz has never solved it, so this is not confirmed; it is stated on the page.
+- Every tile is red, blue, green or orange, and each of those colours has 2 corner tiles, 1 edge-middle tile and 2 edge-half tiles; a corner tile's third sticker is yellow. **Read from that:** solved, the top two rows of each side face are five upright tiles (every top corner, top edge half and top edge middle joined to the piece under it). `BARS` in `model.py`. **Confirmed 2026-12-20** by the maker's net in the shop listing: the side faces' two rows next to yellow are five upright tiles each. (The page still calls it an assumption until it is rewritten.)
 - The first guess (one photo, 2026-12-19) had only the 8 corner and edge-middle tiles (`BARS_GUESS`). A full draft of steps 2 to 4 was built for it (`TOOLS`, `Solver` in `model.py`; the page as it was is in commit `bee8f1b` on branch `claude/band-cube`). With the 16 tiles, 10 of its 18 sequences are blocked, so it is not on the page. Kept for the rework.
 
 ## Facts the model checks (`python3 model.py`)

@@ -272,13 +272,14 @@ def random_layout(rng, n_corner=3, n_midge=3):
             return bars
 
 
-# The layout of the long tiles when solved, read from Boaz's six photos of his
-# scrambled puzzle (2026-12-20): 16 tiles, all red, blue, green or orange, each
-# colour with 2 corner tiles, 1 edge-middle tile and 2 edge-half tiles. So,
-# solved, the top two rows of each side face are five upright tiles: every
-# top corner, top edge half and top edge middle is joined to the piece under it
-# (a corner to an edge half, an edge half to an X-centre, an edge middle to a
-# T-centre). Not yet seen solved (README.md).
+# The layout of the long tiles when solved: the maker's net (Calvin's Puzzle
+# 5x5x5 Bandage Cube B455, shop listing found by Boaz, 2026-12-20). On each of
+# the four side faces, the two rows next to the yellow face are five upright
+# tiles: every corner, edge half and edge middle next to yellow is joined to the
+# piece under it (a corner to an edge half, an edge half to an X-centre, an edge
+# middle to a T-centre). 16 pairs, 20 tiles. It agrees with what Boaz's six
+# photos of the scrambled puzzle showed (each side colour with 2 corner tiles,
+# 1 edge-middle tile and 2 edge-half tiles).
 BARS = sorted((p, (p[0], 1, p[2])) for p in POSITIONS
               if p[1] == 2 and max(abs(p[0]), abs(p[2])) == 2)
 
