@@ -24,7 +24,7 @@ def main():
     rep('cheat-sheet.html">', 'cheat-sheet-bw.html">')                       # the canonical link
     rep('<a class="print-btn" href="cheat-sheet-bw.html">Black and white</a>',
         '<a class="print-btn" href="cheat-sheet.html">In colour</a>')
-    c = c.replace('src="img/s', 'src="img/bw/s').replace(".svg?v=1219e", ".svg?v=1219bw")   # bump with the pictures
+    c = c.replace('src="img/s', 'src="img/bw/s').replace(".svg?v=1219e", ".svg?v=1220bw")   # bump with the pictures
     c = c.replace("Orange double arrows", "Dashed double arrows")
     rep("<h1>Five Axis 5x5: steps 1 to 4</h1>",
         "<h1>Five Axis 5x5: steps 1 to 4 <small>(black and white)</small></h1>")
