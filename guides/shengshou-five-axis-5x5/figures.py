@@ -400,6 +400,23 @@ def ring_arrows(f, before, after, at, where, only, out, more=()):
         c, s_ = math.cos(a), math.sin(a)
         return (cx + rx * math.copysign(abs(c) ** 0.5, c), cy + ry * math.copysign(abs(s_) ** 0.5, s_))
     ang = lambda q: math.atan2((q[1] - cy) / ry, (q[0] - cx) / rx)
+    # A cycle of three or more pieces: every arrow bows outward, like a circle (Boaz, 2026-12-20:
+    # some bowed in and some out). The outside of a cycle is on the left of travel when it runs
+    # clockwise on the page, on the right when it runs anticlockwise.
+    nxt = {c0: c1 for c0, c1, _ in arrows}
+    turn = {}
+    for c0, c1, _ in arrows:
+        loop, c = [c0], c1
+        while c != c0 and c in nxt and len(loop) < 8:
+            loop.append(c)
+            c = nxt[c]
+        if c != c0 or len(loop) < 3:
+            continue
+        q = [at(c) for c in loop]
+        area = sum(q[i][0] * q[i - 1][1] - q[i - 1][0] * q[i][1] for i in range(len(q))) / 2
+        span = max(math.dist(a, b) for a in q for b in q)
+        if abs(area) > 0.08 * span * span:        # a real triangle, not three pieces in a row
+            turn[(c0, c1)] = 1 if area > 0 else -1
     for c0, c1, kind in arrows:
         p0, p1 = at(c0), at(c1)
         gap = 0.55 * f.gap + 4
@@ -408,6 +425,8 @@ def ring_arrows(f, before, after, at, where, only, out, more=()):
             # right, so an arrow out of a piece and one into it don't lie on each other
             dx, dy = p1[0] - p0[0], p1[1] - p0[1]
             b = 0.18 if kind == "in" else -0.18 if kind == "out" else 0.25
+            if (c0, c1) in turn:
+                b = turn[(c0, c1)] * abs(b)
             mx, my = (p0[0] + p1[0]) / 2 - dy * b, (p0[1] + p1[1]) / 2 + dx * b
             pts = [p0] + [((1 - t) ** 2 * p0[0] + 2 * t * (1 - t) * mx + t * t * p1[0],
                            (1 - t) ** 2 * p0[1] + 2 * t * (1 - t) * my + t * t * p1[1]) for t in (0.25, 0.5, 0.75)] + [p1]

@@ -1202,6 +1202,36 @@ def _():
 
 
 
+@check("step 4, fuller end on top (Boaz, 2026-12-20): turning the puzzle over first when the bottom has more "
+       "matching end pieces still pairs every edge, and saves sequences on average")
+def _():
+    import random
+
+    def good_top(st):
+        fs = flat_state(st)
+        return sum(fs[s][:2] == fs[s[:2] + "-M"][:2] for s in fs if s[0] == "t" and not s.endswith("-M"))
+
+    def turned(st):                               # the whole puzzle turned over, pieces renamed with it
+        return {FLIP[p]: FLIP[v] for p, v in st.items()}
+
+    def n_seq(st):
+        used, st = s4_solve(st)
+        assert all(flat_paired(st, e) for e in ("tR", "tB", "tL", "bR", "bB", "bL")), used
+        return sum(u != "U" for u in used)
+
+    rnd = random.Random(7)
+    gens = ["U", "D", "R", "L", "B", C1, C2, S4_PARITY]
+    plain_n = fuller_n = 0
+    for _ in range(300):
+        st = IDENT
+        for _ in range(25):
+            st = apply(st, notation(rnd.choice(gens)))
+        t = turned(st)
+        plain_n += n_seq(st)
+        fuller_n += n_seq(t if good_top(t) > good_top(st) else st)
+    assert fuller_n < 0.9 * plain_n, (plain_n, fuller_n)
+
+
 # 4b is done with the puzzle turned over (Boaz, 2026-12-18): turned like a steering wheel, half
 # round about the axis from the front edge to the back face's middle. The front edge still faces
 # you; the bottom is now on top, and the left and right faces swap. (x, y, z) -> (-x, y, -z).
