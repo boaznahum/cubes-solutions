@@ -804,9 +804,10 @@ def case_fig(name, kind, side, title, label, cheat=False):
 
 # ---- step 5a: the yellow centres ---------------------------------------------
 STEP5A_SHOW = FRAME | BAR_HOME | {p for p in M.POSITIONS if p[1] == 2 and M.kind(p) in ("x", "t")}
-STEP5A_TITLE = {"x-row4-R": "X-centre: front, row 4, right", "x-row4-L": "X-centre: front, row 4, left",
+STEP5A_SETUP = {"x-row4-L": "F'", "t-row3-R": "F", "t-row3-L": "F'"}   # turn the front, a case, turn it back
+STEP5A_TITLE = {"x-row4-R": "X-centre: front, row 4, right", "x-row4-L": "X-centre: front, row 4, left: F' first",
                 "x-white": "X-centre: on white, front left", "t-row4": "T-centre: front, row 4, middle",
-                "t-row3-R": "T-centre: front, row 3, right", "t-row3-L": "T-centre: front, row 3, left",
+                "t-row3-R": "T-centre: front, row 3, right: F first", "t-row3-L": "T-centre: front, row 3, left: F' first",
                 "t-white": "T-centre: on white, front"}
 
 
@@ -857,10 +858,17 @@ def s5a_fig(name, case, label, cheat=False):
         bend = {"x-row4-R": -1.0, "x-row4-L": 1.0, "t-row4": -1.2, "t-row3-R": -1.2, "t-row3-L": 1.2}[cname]
         arrow3d(f, face_pt(src, (0, 0, 1)), face_pt(tgt, (0, 1, 0)), lx, oy, s, bend * s)
     lines = split_moves(seq)
+    if cname in STEP5A_SETUP:   # the front turn, the case, the front turn back: one per line
+        mv = seq.split()
+        lines = [mv[0]] + split_moves(" ".join(mv[1:-1])) + [mv[-1]]
     if cheat:
         f.arrow(w / 2 - 34, 62, w / 2 + 34)
         for i, ln in enumerate(lines):
             f.text(w / 2, 104 + 23 * i, ln, 18, True, mono=True)
+    elif len(lines) == 4:
+        for i, ln in enumerate(lines):
+            f.text(w / 2, 52 + 20 * i, ln, 15, True, mono=True)
+        f.arrow(w / 2 - 50, 126, w / 2 + 50)
     else:
         y = 104 - 10 * (len(lines) - 1)
         for i, ln in enumerate(lines):
@@ -925,17 +933,18 @@ def main():
              "yellow; the 3x3 and the long tiles still home. The other small pieces are grey: they don't matter yet.",
              "Goal of step 5a")
     where5 = {"x-row4-R": "a yellow X-centre in row 4 of the front, right; it goes to the top spot nearest the front-right corner",
-              "x-row4-L": "a yellow X-centre in row 4 of the front, left; it goes to the top spot nearest the front-left corner",
+              "x-row4-L": "a yellow X-centre in row 4 of the front, left; F' takes it to row 4 right, then the row 4 case takes it to the top spot nearest the front-right corner, and F turns the front back",
               "x-white": "a yellow X-centre on white, nearest the front-left corner (bottom square below); it goes to the top spot nearest the front-right corner",
               "t-row4": "a yellow T-centre in row 4 of the front, middle; it goes to the top spot next to the front edge",
-              "t-row3-R": "a yellow T-centre in row 3 of the front, right of centre; it goes to the top spot next to the front edge",
-              "t-row3-L": "a yellow T-centre in row 3 of the front, left of centre; it goes to the top spot next to the front edge",
+              "t-row3-R": "a yellow T-centre in row 3 of the front, right of centre; F takes it to row 4, then the row 4 case takes it to the top spot next to the front edge, and F' turns the front back",
+              "t-row3-L": "a yellow T-centre in row 3 of the front, left of centre; F' takes it to row 4, then the row 4 case takes it to the top spot next to the front edge, and F turns the front back",
               "t-white": "a yellow T-centre on white, nearest the front (bottom square below); it goes to the top spot next to the front edge"}
     for case in M.STEP5A:
         lab = (f"Seen from the front and right; the front is the left half. Before: {where5[case[0]]}, which is not "
                f"yellow (grey). Orange arrow. {case[4]}. After: that top spot is yellow.")
         s5a_fig(f"s5a-{case[0]}.svg", case, lab)
-        s5a_fig(f"cheat-s5a-{case[0]}.svg", case, lab, cheat=True)
+        if case[0] not in STEP5A_SETUP:     # the sheet gives the front turn in words
+            s5a_fig(f"cheat-s5a-{case[0]}.svg", case, lab, cheat=True)
     icon_fig()
 
 
