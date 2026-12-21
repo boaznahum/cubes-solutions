@@ -32,6 +32,8 @@ Needs Python with Pillow (`pip install pillow`) and `ffmpeg`. Every turn is chec
 
 Voice: the script's `voice` line, or `--voice am_michael` to try another (see `voice.py` for what it needs; the first run downloads about 120 MB).
 
+Two helpers: `python3 check_video.py X.mp4 sheet.png` checks the drawing and puts the whole video on one picture; `python3 pick_scramble.py 300` lists the scrambles with the shortest solves.
+
 The ideas behind the video, and how to use this for another cube: [`PRINCIPLES.md`](PRINCIPLES.md).
 
 ## The plan (Boaz, 2026-12-21)
