@@ -94,6 +94,8 @@ Same hold. The white top is the store: each case drops a top centre into one fro
 
 ## Files
 
+- `TEST-RESULTS.md`: the watcher's test results (whole guide end to end, turns per step, step 2 design runs): the baseline to compare a different approach with.
+
 - `model.py`: sticker model, moves, long tiles, the solvers and the checks.
 - `figures.py`: draws the pictures in `img/` (it empties `img/` first). Run `python3 figures.py`, then bump `?v=` on the pages. Step 4's pictures show the top from above with the side faces' top two rows folded out (`topfold`).
 - `cheat-sheet.html`: the steps so far; passes `tools/cheat-sheet-fit.js`.
