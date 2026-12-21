@@ -191,13 +191,21 @@ def candidates(st, step):
     return out
 
 
-def verify(seq, step, trailing=()):
+def verify(seq, step, trailing=(), st0=None):
     """The ids of the algs that make up seq (whole-cube turns anywhere, each alg after its allowed
     set-up turns), or None if it isn't made of the step's allowed algs. Turns of the families in
-    `trailing` may end the step (lining up)."""
+    `trailing` may end the step (lining up). Given the cube before seq (st0), each alg must also
+    start where its conditions' check holds."""
     toks = seq.split()
-    algs = [(c["id"], c["conditions"]["setup"], c["moves"].split()) for c in step_algs(step)]
+    algs = [(c["id"], c["conditions"]["setup"], c["moves"].split(), c["conditions"].get("check"))
+            for c in step_algs(step)]
     memo = {}
+    states = {0: st0}
+
+    def state(j):
+        if j not in states:
+            states[j] = m.run(" ".join(toks[:j]), st0)
+        return states[j]
 
     def go(i):
         if i == len(toks):
@@ -213,7 +221,7 @@ def verify(seq, step, trailing=()):
         if all(WHOLE.match(t) or t.rstrip("2'") in trailing for t in toks[i:]):
             memo[i] = []
             return []
-        for cid, fams, mv in algs:
+        for cid, fams, mv, chk in algs:
             starts = [i]
             for fam in fams:            # each family in order, turned as often as needed
                 more = list(starts)
@@ -222,7 +230,7 @@ def verify(seq, step, trailing=()):
                         more.append(j + 1)      # (whole-cube turns may come between: the hold)
                 starts = more
             for j in set(starts):
-                if toks[j:j + len(mv)] == mv:
+                if toks[j:j + len(mv)] == mv and (st0 is None or not chk or holds(state(j), chk)):
                     r = go(j + len(mv))
                     if r is not None:
                         memo[i] = [cid] + r
@@ -249,7 +257,7 @@ class Run:
     def play(self, seq, step, ids=None, trailing=()):
         if not seq:
             return
-        got = verify(seq, step, trailing) if ids is None else ids
+        got = verify(seq, step, trailing, self.st) if ids is None else ids
         if got is None:
             raise Fail(f"step {step}: {seq!r} is not hold + set-up + a page alg of step {step}")
         try:
