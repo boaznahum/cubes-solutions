@@ -1,5 +1,7 @@
 # Bandaged 5x5, step 2 only: prompt for a new session
 
+**Status 2026-12-21 evening:** step 2 is written in full on branch `claude/affectionate-albattani-0ddiwh` (commit a370c04, preview); see the folder README, "Step 2 on the page". Next: the watcher's 1000-cube run, Boaz's review, publish, then tries on his cube.
+
 Written 2026-12-21 at Boaz's request. He wants **a separate session that works only on step 2 problems** ("the long tiles up"), in parallel with another session that works on the rest of the bandaged 5x5 guide. Paste the block below into the new session as its first message (or say "read `guides/bandaged-5x5/HANDOFF-step2.md` and do what it says").
 
 ---

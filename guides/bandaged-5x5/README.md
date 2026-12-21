@@ -2,6 +2,8 @@
 
 Page: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/ (in progress: steps 1 to 4 (step 2 with one tile down) and 5a to 5d (5c without parity); the rest of step 2 and the 5c parity to come).
 
+**Step 2 state (2026-12-21, step 2 session):** the whole of step 2 is on the page on branch `claude/affectionate-albattani-0ddiwh` (commit a370c04, preview, not on `main` yet): phase 1, phase 2 (one tile at a time, plus a tile flat on yellow with the front place full), "When a turn is blocked" (#step2-blocked) and two tiles down. `solve_test.py` with the page's algs only: 200/200 real scrambles solved; the watcher's 1000-cube run is pending. See "Step 2 on the page" below.
+
 **Step 2 has its own session (Boaz, 2026-12-21):** its prompt is [`HANDOFF-step2.md`](HANDOFF-step2.md); his photo of the two-tiles-down case is in `tools/bandaged-5x5/photos/`.
 
 **State (2026-12-21, handoff to a new session):** Boaz's cube has steps 1 to 4, 5a and 5b done (5a: "I finished !!!", which cases he used is not recorded; 5b: "Both works"). He is now at 5c: the 8 white edge halves, all on top in the 5b hold. Boaz approved the 5c approach ("Good start, later we will optimize, now without the parity, let me review guide"), then asked to stop and hand off. **Next:** write 5c on the page without the parity case (design below), draw its goal picture first, send a preview, wait for "publish". Then the parity fix, then 5d.
@@ -17,7 +19,7 @@ Still to do, in order:
 2. **5c parity**: on `main` (published 2026-12-21, not tried on the cube): `u`, then 5b again, then 5c again (`STEP5C_PARITY`, `check_step5c_parity`, picture `s5c-parity.svg`, page `#step5c-parity`). The usual parity sequence `r2 B2 U2 l …` is blocked at `U2` by a long tile; `u` is the only inner quarter turn no tile blocks in this hold, moves no tile, and turns the 4 side halves round (odd), so 5b then leaves the white halves even. 5b takes 5 cases after `u` on the model.
 3. **5d** (the other centres): on `main`, not tried on the cube yet.
 4. Mark on the page which sequences Boaz has tried. **The status of every sequence is kept in [`SEQUENCES.md`](SEQUENCES.md)** (Boaz, 2026-12-21: a permanent table); update its row whenever he tries one. Step 2: two of the six worked, which two isn't recorded; he will review them all. 5a: done on his cube, which cases not recorded. 5b: both tried. Step 2 two tiles down (`Dw2 l Dw l`): tried 2026-12-21, cube messed up (maybe a slip), not confirmed.
-5. Step 2 with two or more tiles down; a tile flat on yellow (Boaz: "I have some idea, not now").
+5. Step 2 with two or more tiles down and a tile flat on yellow: done on the page (branch, see "Step 2 on the page"); waiting for the watcher's 1000-cube run and Boaz's review.
 6. Step 4's pictures redrawn as front-right cube views with arrows, no back-face moves.
 7. The cheat sheet, only after Boaz says the guide is finished. It has steps 1 to 4 and 5a (four cases and the front-turn rule written `F'`…`F`, unmerged, also correct); it will need 5b, 5c, 5d, the merged `Fw` forms and the other changes above.
 
@@ -53,6 +55,18 @@ Six photos of the scrambled cube were read into the model (each colour 25 times;
    - 5c **the white edges** (8 halves, on top in the 5b hold), with the parity case: two halves left swapped. Designed on the model, not on the page yet: see "Step 5c design" below.
    - 5d **the other centres** (side faces, white), last.
    Search so far: no centre 3-cycle of 6 moves or fewer avoids `U`/`u` (so 5a uses 8-move commutators); the old draft's `XU` is blocked by the 16 tiles.
+
+## Step 2 on the page (2026-12-21, step 2 session)
+
+How a reader does step 2 (Boaz's approach: unblock, then back to a one-tile picture):
+1. **Phase 1:** a place whose partner (the other end of its inner layer) is empty too: the easy moves `Dw2 r2`, `l'`/`r`, `l`/`r'`, `F d' F'`/`F' d F` (ids `s2-p1-*`).
+2. **Phase 2:** the one-tile pictures (`s2-standing-*`, `s2-lying-*`, `s2-flat-*`). New: a tile flat on yellow, end at the back edge, the front place **full** and the place behind **empty**: phase 1's `l` / `r'` all the same; the tile goes up, the front tile drops flat on white under the place (`s2-yellow-*`, `STEP2_MORE`).
+3. **When a turn is blocked** (#step2-blocked), each with its mirror, then back to 1 or 2:
+   - flat on white under the empty place: `l Dw' l'` / `r' Dw r` makes it stand on a side face (`s2-unblock-flat-*`);
+   - lying across row 4 of the front at the left / right edge (blocks `l` / `r`), the side face's place next to the front empty: `Lw' f Lw` / `Rw f' Rw'` puts it up there (`s2-unblock-lying-*`);
+   - the same tile: `Fw2 l2 Fw2` / `Fw2 r2 Fw2` turn the layer round it, no condition (`s2-unblock-flip-*`); the quarter turn `Fw2 l' Fw2` / `Fw2 r Fw2` only with the two places it moves empty (front right + back behind the left / front left + back behind the right) (`s2-unblock-turn-*`);
+   - a tile standing in the front's bottom two rows blocks `d`: `Lw' d2 Lw` / `Rw d2 Rw'` with the side face's outer place empty (`s2-unblock-stand-*`).
+Conditions are in `conditions.py` (machine checks), model checks in `check_step2_blocked` and `check_step2_more` (example states in `STEP2_BLOCKED`, `STEP2_MORE`). How they were found: the page-only solver left 487/1000 stuck; `tools/bandaged-5x5/step2_recipe.py`, `step2_unblock_search.py`, `step2_stuck_fixes.py`, `step2_move_conditions.py`, `step2_try_algs.py` (the fewest moves that free every stuck cube of 200, and the empty places each needs). Without `Dw2 l Dw l` (two tiles down) all 200 still pass; it stays on the page as Boaz's case. None of the new moves is tried on Boaz's cube yet.
 
 ## Step 5c design (2026-12-21, model only, not on the page)
 
