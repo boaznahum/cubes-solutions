@@ -104,34 +104,51 @@ def bar_tiles(st, face_normal):
     return out
 
 
-def cube(f, st, ox, oy, s=13, hot=(), track=(), show=None, bar_line=False, show_pos=None, front=True, blk=()):
+HIDDEN = [((-1, 0, 0), "left"), ((0, 0, -1), "back"), ((0, -1, 0), "bottom")]
+SHADOW_D = 6.5     # how far out the shadow faces float (cube half-width 2.5)
+
+
+def _face(f, st, n, ox, oy, s, show, show_pos, off, bar_line, lines):
+    """One face of the cube drawing; off moves it out (a shadow face: left, back or bottom,
+    seen through the cube, Boaz 2026-12-21)."""
+    sh = lambda c: tuple(c[i] + off[i] for i in range(3))  # noqa: E731
+    u, v = axes(n)
+    f.p.append(f'<polygon points="{pts(quad(sh(tuple(2.5*k for k in n)), u, v, 2.5, 2.5), ox, oy, s)}" class="body"/>')
+    in_bar = set()
+    for a, b in bar_tiles(st, n):
+        in_bar |= {a, b}
+        pa, pb = M.STICKERS[a][0], M.STICKERS[b][0]
+        c = sh(tuple((pa[i] + pb[i]) / 2 + 0.5 * n[i] for i in range(3)))
+        d = [i for i in range(3) if pa[i] != pb[i]][0]
+        du = 0.93 if u[d] else 0.43
+        dv = 0.93 if v[d] else 0.43
+        f.p.append(f'<polygon points="{pts(quad(c, u, v, du, dv), ox, oy, s)}" '
+                   f'fill="{sticker_fill(st, a, show, show_pos)}" class="ln" stroke-width="1"/>')
+        if bar_line is True or (bar_line and (pa in bar_line or pb in bar_line)):
+            lines.append(pts(quad(c, u, v, du + 0.04, dv + 0.04), ox, oy, s))
+    for i, (p, nn) in enumerate(M.STICKERS):
+        if nn != n or i in in_bar:
+            continue
+        c = sh(tuple(p[k] + 0.5 * n[k] for k in range(3)))
+        f.p.append(f'<polygon points="{pts(quad(c, u, v, 0.43, 0.43), ox, oy, s)}" '
+                   f'fill="{sticker_fill(st, i, show, show_pos)}" class="ln" stroke-width="1"/>')
+
+
+def cube(f, st, ox, oy, s=13, hot=(), track=(), show=None, bar_line=False, show_pos=None, front=True, blk=(), shadows=False):
     """The cube from the front, right and above, as in every guide: the front is the left half of
     the drawing, marked "front" (Boaz, 2026-12-20). show(home piece) -> colour (else grey)."""
     if front:
         f.text(ox - 3.3 * s, oy + 4.6 * s, "front", max(10, round(0.75 * s)), cls="muted")
     lines = []
+    if shadows:
+        for n, name in HIDDEN:
+            off = tuple(SHADOW_D * k for k in n)
+            _face(f, st, n, ox, oy, s, show, show_pos, off, bar_line, [])
+            c = proj(tuple(2.5 * k + o for k, o in zip(n, off)), ox, oy, s)
+            dy = {"bottom": 3.6 * s + 4}.get(name, -3.6 * s)
+            f.text(c[0], c[1] + dy, name, max(10, round(0.75 * s)), cls="muted")
     for n in VIEW:
-        u, v = axes(n)
-        f.p.append(f'<polygon points="{pts(quad(tuple(2.5*k for k in n), u, v, 2.5, 2.5), ox, oy, s)}" class="body"/>')
-        ax = [i for i in range(3) if n[i]][0]
-        in_bar = set()
-        for a, b in bar_tiles(st, n):
-            in_bar |= {a, b}
-            pa, pb = M.STICKERS[a][0], M.STICKERS[b][0]
-            c = tuple((pa[i] + pb[i]) / 2 + 0.5 * n[i] for i in range(3))
-            d = [i for i in range(3) if pa[i] != pb[i]][0]
-            du = 0.93 if u[d] else 0.43
-            dv = 0.93 if v[d] else 0.43
-            f.p.append(f'<polygon points="{pts(quad(c, u, v, du, dv), ox, oy, s)}" '
-                       f'fill="{sticker_fill(st, a, show, show_pos)}" class="ln" stroke-width="1"/>')
-            if bar_line is True or (bar_line and (pa in bar_line or pb in bar_line)):
-                lines.append(pts(quad(c, u, v, du + 0.04, dv + 0.04), ox, oy, s))
-        for i, (p, nn) in enumerate(M.STICKERS):
-            if nn != n or i in in_bar:
-                continue
-            c = tuple(p[k] + 0.5 * n[k] for k in range(3))
-            f.p.append(f'<polygon points="{pts(quad(c, u, v, 0.43, 0.43), ox, oy, s)}" '
-                       f'fill="{sticker_fill(st, i, show, show_pos)}" class="ln" stroke-width="1"/>')
+        _face(f, st, n, ox, oy, s, show, show_pos, (0, 0, 0), bar_line, lines)
     if bar_line:
         for q in lines:
             f.p.append(f'<polygon points="{q}" class="ln" fill="none" stroke-width="7" stroke-linejoin="round"/>'
@@ -146,29 +163,31 @@ def cube(f, st, ox, oy, s=13, hot=(), track=(), show=None, bar_line=False, show_
             c = tuple(p[i] + 0.5 * n[i] for i in range(3))
             f.p.append(f'<polygon points="{pts(quad(c, u, v, d, d), ox, oy, s)}" class="{cls}" fill="none" '
                        f'stroke-width="{w}" stroke-linejoin="round"/>')
-    blocked_marks(f, blk, ox, oy, s)
+    blocked_marks(f, blk, ox, oy, s, shadows)
 
 
-def blocked_marks(f, blk, ox, oy, s):
+def blocked_marks(f, blk, ox, oy, s, shadows=False):
     """Red outlines where another tile, lying so, would block the moves (M.step2_blockers):
     the tile's shape on each face you see (Boaz 2026-12-21: check before the moves)."""
     if blk and not getattr(f, "blk_style", False):    # only in pictures that have marks
         f.p.insert(0, "<style>.blk{stroke:#e3001b;fill:none}.blkh{stroke:#fff;fill:none}"
                       "@media screen and (prefers-color-scheme: dark){.blk{stroke:#ff4d4d}.blkh{stroke:#1b1b19}}</style>")
         f.blk_style = True
+    faces = [(n, (0, 0, 0)) for n in VIEW] + \
+        ([(n, tuple(SHADOW_D * k for k in n)) for n, _ in HIDDEN] if shadows else [])
     for w, x in blk:
-        for n in VIEW:
+        for n, off in faces:
             ax = [i for i in range(3) if n[i]][0]
             on = [p for p in (w, x) if p[ax] == 2 * n[ax]]
             if not on:
                 continue
             u, v = axes(n)
             if len(on) == 2:
-                c = tuple((w[i] + x[i]) / 2 + 0.5 * n[i] for i in range(3))
+                c = tuple((w[i] + x[i]) / 2 + 0.5 * n[i] + off[i] for i in range(3))
                 d = [i for i in range(3) if w[i] != x[i]][0]
                 q = quad(c, u, v, 0.9 if u[d] else 0.4, 0.9 if v[d] else 0.4)
             else:
-                c = tuple(on[0][i] + 0.5 * n[i] for i in range(3))
+                c = tuple(on[0][i] + 0.5 * n[i] + off[i] for i in range(3))
                 q = quad(c, u, v, 0.4, 0.4)
             for cls, wd in (("blkh", 5), ("blk", 2.6)):
                 f.p.append(f'<polygon points="{pts(q, ox, oy, s)}" class="{cls}" stroke-width="{wd}" '

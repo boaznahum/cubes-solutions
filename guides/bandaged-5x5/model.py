@@ -1501,7 +1501,7 @@ STEP2_MORE = {
 _CELLS = None
 
 
-def step2_blockers(before, seq):
+def step2_blockers(before, seq, own_tile=None):
     """Where another long tile would block seq from the state before (Boaz 2026-12-21: say it
     before the moves). [(wing position, X-centre position)] of each spot where a tile, lying
     so, blocks a turn of seq. Left out: the tiles down in before itself, tiles upright in a
@@ -1510,7 +1510,8 @@ def step2_blockers(before, seq):
     loc = where(before)
     inv = {v: k for k, v in loc.items()}
     tp = tile_places(before)
-    own = {loc[x] for p, q in EDGE_TILES if tp[tile_place(p)] is None for x in (p, q)}
+    own = {loc[x] for p, q in EDGE_TILES if tp[tile_place(p)] is None for x in (p, q)} if own_tile is None \
+        else {loc[x] for x in own_tile}     # a real cube: only the tile the picture moves
     out = []
     for w in POSITIONS:
         if kind(w) != "wing":

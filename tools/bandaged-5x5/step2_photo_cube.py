@@ -13,15 +13,16 @@ import solve_test as T, model as M
 
 # Boaz's photos, 2026-12-21 19:13-19:19, yellow on top, blue in front.
 TILES = [
-    "R12 R22",   # right face, place left of centre: a red tile, upright
-    "R14 R24",   # right face, place right of centre: a blue tile, upright
-    "B12 B22",   # back, place left of centre (behind front-right): a blue tile, upright
-    "B14 B24",   # back, place right of centre (behind front-left): a red tile, upright
-    "L14 L24",   # left face, place right of centre: a green tile, upright
-    "F42 F52",   # front, standing in the bottom two rows, left of centre: orange
-    "D24 D25",   # bottom, flat on white along the right edge, near the front: orange
-    "U44 U54",   # top, flat on yellow in the front-right place's column, end at the front edge: green
+    "R12 R22 red",      # right face, place left of centre, upright
+    "R14 R24 blue",     # right face, place right of centre, upright
+    "B12 B22 blue",     # back, place left of centre (behind front-right), upright
+    "B14 B24 red",      # back, place right of centre (behind front-left), upright
+    "L14 L24 green",    # left face, place right of centre, upright
+    "F42 F52 orange",   # front, standing in the bottom two rows, left of centre
+    "D24 D25 orange",   # bottom, flat on white along the right edge, near the front
+    "U44 U54 green",    # top, flat on yellow in the front-right place's column, end at the front edge
 ]
+COLOUR_FACE = {"blue": "F", "green": "B", "red": "R", "orange": "L"}   # the page's colour scheme
 
 
 def apply(R, v):
@@ -36,9 +37,10 @@ def build(tiles):
     target = {}                          # home position -> (new position, rotation)
     free = list(M.EDGE_TILES)
     for t in tiles:
-        a, b = (pos(c) for c in t.split())
+        c1, c2, col = t.split()
+        a, b = pos(c1), pos(c2)
         w, x = (a, b) if M.kind(a) == "wing" else (b, a)
-        for p, q in free:
+        for p, q in sorted(free, key=lambda pq: M.tile_place(pq[0])[0] != COLOUR_FACE[col]):
             Rs = [R for R in M.ROTATIONS if apply(R, p) == w and apply(R, q) == x]
             if Rs:
                 target[p], target[q] = (w, Rs[0]), (x, Rs[0])
@@ -46,6 +48,8 @@ def build(tiles):
                 break
         else:
             raise ValueError(f"no tile can lie at {t} (left stays left)")
+        if M.tile_place(p)[0] != COLOUR_FACE[col]:
+            print(f"note: no {col} tile fits {c1} {c2} (left stays left); another colour used")
     taken = {v[0] for v in target.values()}
     vacated = [h for h in target if h not in taken]
     for h in [h for h in M.PIECE_ST if h in taken and h not in target]:
