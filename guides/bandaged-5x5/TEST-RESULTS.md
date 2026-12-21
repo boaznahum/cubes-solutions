@@ -4,7 +4,7 @@ Results of the "Bandaged cube the watcher" session, 2026-12-21. Every number is 
 
 ## Strict test (the page's algs only): latest
 
-`python3 guides/bandaged-5x5/solve_test.py 10 100 1000 --no-cache` on `main` 5e95bd0, cases version 9502c635. Rules (`ALG-RULES.md`): only algs that are on the page with a current stamp **and** in `algs.json` with conditions; each one played only in a hold and set-up where its `check` holds; every move verified as hold + set-up + alg; no model search. A cube no page alg can move on is **stuck** (a gap in the guide), not a failure of the test.
+`python3 guides/bandaged-5x5/solve_test.py 10 100 1000 --no-cache` on `main` 5624131, cases version 856e56a8. Rules (`ALG-RULES.md`): only algs that are on the page with a current stamp **and** in `algs.json` with conditions; each one played only in a hold and set-up where its `check` holds; every move verified as hold + set-up + alg; in step 3, which the beginner solver plays, each alg must also pass its check where it starts; no model search. A cube no page alg can move on is **stuck** (a gap in the guide), not a failure of the test.
 
 | Cubes (seed 1) | Solved | Stuck in step 2 | Stuck in 5c | Blocked turn (FAIL) |
 |---|---|---|---|---|
@@ -19,7 +19,7 @@ Gaps found:
 - **Step 2**: 487 of 1000 real cubes have no page case that brings a tile up, even two cases in a row. First ones: `full:1:0 5 10 11 14 18 19 23 26 27 29 34`.
 - **Step 5c**: fixed in 5e95bd0 (version 9502c635). On e36b3a00, 13 cubes stopped with 4 of 8 white halves home (`full:1:93 202 369 843`, `tiles-up:1:77 82 314 386 525 555 615 635 773`); the part 1 and part 2 fallbacks now carry checks for every case, and all solve.
 - **Step 1** is the linked 3x3 beginner guide (Boaz, 2026-12-21: it counts as the page for step 1); the test follows it with that guide's solver.
-- **Not checked yet**: 4 cases have no `check`, so the test lets them play anywhere: s3-white-corners-three-round, s3-white-corners-three-round-the-other-way, s3-white-cross-swap-two-edges, s5c-parity. Results that lean on these are "model", not "the guide".
+- **Every case of steps 2 to 5 has a check** (since 81ce19a0). Step 3: the middle-layer case needed the beginner rule "push a wrong middle edge out" as a fallback (856e56a8).
 
 To see one cube: `python3 guides/bandaged-5x5/solve_test.py --replay full:1:0`.
 
