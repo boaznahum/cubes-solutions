@@ -1425,6 +1425,27 @@ def step2_phase2(state):
     return state, moves, "stuck"
 
 
+# Pictures of phase 1's easy moves: (made from solved by, the move, the tile's place after).
+# Only the yellow layer and the tile are drawn in colour, so other tiles these make don't matter.
+STEP2_FIG_MAKE = {
+    "standing": ("r2 Dw2", "Dw2 r2", ("F", "R")),       # standing on the front, left of centre
+    "flat": ("l", "l'", ("F", "L")),                     # flat on white, its end at the front edge
+    "flat-yellow": ("l'", "l", ("F", "L")),              # flat on yellow, its end at the back edge
+    "lying": ("F d F'", "F d' F'", ("F", "R")),          # lying on the right face, touching the back edge
+}
+
+
+def check_step2_fig():
+    for name, (make, seq, place) in STEP2_FIG_MAKE.items():
+        b = run(make, SOLVED, BARS, check=True)
+        e = step2_empties(b)
+        assert place in e and (name == "lying" or STEP2_PAIR[place] in e), name
+        a = run(seq, b, BARS, check=True)
+        assert a == SOLVED, name
+    print("ok  step 2 phase 1 pictures: each easy move takes its example tile up (" + ", ".join(
+        v[1] for v in STEP2_FIG_MAKE.values()) + ")")
+
+
 def step2_family(seq):
     """Name the parts of one step 2 move (from step2_phase1 / step2_phase2), for counting which
     patterns the page needs: a list such as ['unblock D', 'easy standing']."""
@@ -2087,6 +2108,7 @@ if __name__ == "__main__":
     check_step2()
     check_step2_two()
     check_step2_phase1()
+    check_step2_fig()
     check_step3()
     check_step4()
     check_step5a()

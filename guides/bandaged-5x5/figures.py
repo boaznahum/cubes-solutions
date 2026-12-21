@@ -803,6 +803,43 @@ def case_fig(name, kind, side, title, label, cheat=False):
     f.save(name)
 
 
+# ---- step 2 phase 1: the easy moves (preview; not on the page yet) ------------
+P1_TITLE = {"standing": "Standing on the front", "flat": "Flat on white, end at the front edge",
+            "flat-yellow": "Flat on yellow, end at the back edge", "lying": "Lying on the right face, at the back"}
+P1_START = {"standing": (0, 0, 1), "flat": (0, 0, 1), "flat-yellow": (0, 1, 0), "lying": (1, 0, 0)}
+
+
+def phase1_fig(name, kind, label):
+    make, seq, place = M.STEP2_FIG_MAKE[kind]
+    before = M.run(make)
+    after = M.run(seq, before)
+    lb = M.where(before)
+    home = [(p, q) for p, q in M.EDGE_TILES if M.tile_place(p) == place][0]
+    homes = set(home)
+    show = lambda hp: hp in YELLOW_LAYER or hp in homes  # noqa: E731
+    w0, x0 = lb[home[0]], lb[home[1]]
+    n = P1_START[kind]
+    a, b = face_pt(w0, n), face_pt(x0, n)
+    start = tuple((a[i] + b[i]) / 2 for i in range(3))
+    end = (1 if place[1] == "R" else -1, 1.5, 2.5)
+    bend = {"standing": 1.6, "flat": 1.4, "flat-yellow": -1.2, "lying": -1.4}[kind]
+    w, h, s, top = 470, 212, 16, 36
+    lx, rx = 82, w - 82
+    f = Fig(w, h, label)
+    f.text(w / 2, 22, P1_TITLE[kind], 17, True)
+    for cx, st, arrow in ((lx, before, True), (rx, after, False)):
+        loc = M.where(st)
+        cube(f, st, cx, top + 5 * s, s, track=[loc[x] for x in homes], show=show)
+        if arrow:
+            arrow3d(f, start, end, cx, top + 5 * s, s, bend * s)
+    lines = split_moves(seq)
+    y = 104 - 10 * (len(lines) - 1)
+    for i, ln in enumerate(lines):
+        f.text(w / 2, y + 21 * i, ln, 16, True, mono=True)
+    f.arrow(w / 2 - 50, 126, w / 2 + 50)
+    f.save(name)
+
+
 # ---- step 5a: the yellow centres ---------------------------------------------
 STEP5A_SHOW = FRAME | BAR_HOME | {p for p in M.POSITIONS if p[1] == 2 and M.kind(p) in ("x", "t")}
 STEP5A_SETUP = {"x-row4-L": "F'", "t-row3-R": "F", "t-row3-L": "F'"}   # turn the front, a case, turn it back
@@ -1160,6 +1197,10 @@ def main():
                f"takes it up. {seq}. After: the tile stands in the empty place.")
         case_fig(nm + ".svg", kind, side, title, lab)
         case_fig("cheat-" + nm + ".svg", kind, side, title, lab, cheat=True)
+    for kind in M.STEP2_FIG_MAKE:
+        phase1_fig(f"s2p1-{kind}.svg", kind, f"Step 2 phase 1, {P1_TITLE[kind].lower()}: before, the tile (orange "
+                   f"outline) and an orange arrow to its place; {M.STEP2_FIG_MAKE[kind][1]}; after, the tile up. "
+                   f"Only the yellow layer and the tile are in colour.")
     two_down_fig("s2-two-down.svg", ("L", "R"),
                  "Seen from the front and right, with the bottom (white) drawn below, top tipped away. Before: the "
                  "empty place is left of centre in the front's top two rows; one tile (orange outline) stands in the "
