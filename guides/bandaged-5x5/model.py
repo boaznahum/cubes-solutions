@@ -1500,6 +1500,123 @@ def check_step5c(n=60, seed=5):
           f"{swapped} odd ones (parity)")
 
 
+
+# ---- step 5d: the last centres (the side faces' 20 and white's 8), held as in 5c (white on top).
+# The white top is the store (like the white layer in 5b): fill each side face from the top. Each
+# sequence drops the top piece at its source spot into one spot of the front and sends the front's
+# piece up; it touches only the front and the top. When the 4 side faces are done, the 8 pieces left on
+# top are the white ones. Spots (held, row from the top as seen on that face): F22/F24 the X-centres of
+# row 2, F23 the T of row 2, F32/F34 the Ts of row 3; on the top, U42/U44 the X-centres next to the
+# front edge (left, right), U43 the T next to it, U32/U34 the left and right Ts.
+SPOT5D = {"F22": (-1, 1, 2), "F24": (1, 1, 2), "F23": (0, 1, 2), "F32": (-1, 0, 2), "F34": (1, 0, 2),
+          "U42": (-1, 2, 1), "U44": (1, 2, 1), "U43": (0, 2, 1), "U32": (-1, 2, 0), "U34": (1, 2, 0),
+          "U22": (-1, 2, -1), "U24": (1, 2, -1), "U23": (0, 2, -1)}
+STEP5D = [
+    # (name, front spot, top source spot, moves): one shape, U f <layer> f' U' f <layer back> f'
+    ("x", "F22", "U42", "U f u' f' U' f u f'"),
+    ("x mirror", "F24", "U44", mirror("U f u' f' U' f u f'")),
+    ("t row 2", "F23", "U32", "U S u' S' U' S u S'"),
+    ("t row 3", "F32", "U43", "U f E f' U' f E' f'"),
+    ("t row 3 mirror", "F34", "U43", mirror("U f E f' U' f E' f'")),
+]
+
+
+def check_step5d(n=60, seed=5):
+    S0 = run(HOLD5B)
+    name = {v: k for k, v in SPOT5D.items()}
+    front_spots = [k for k in SPOT5D if k[0] == "F"]
+    def moved(st, base):
+        return {p for p in POSITIONS if any(st[i] != base[i] for i in PIECE_ST[p])}
+    for nm_, tgt, src, seq in STEP5D:
+        for pre in ("", "U", "U2", "U'"):
+            base = run(pre, S0) if pre else S0
+            st = run(seq, base, BARS, check=True)
+            mv = moved(st, base)
+            assert len(mv) == 3 and SPOT5D[tgt] in mv and all(p[1] == 2 for p in mv - {SPOT5D[tgt]}), (nm_, pre, mv)
+        lb, ls = where(S0), where(run(seq, S0))
+        inv = {v: k for k, v in lb.items()}
+        assert ls[inv[SPOT5D[src]]] == SPOT5D[tgt], nm_          # the source piece drops into the spot
+        assert ls[inv[SPOT5D[tgt]]][1] == 2, nm_                  # the front's piece goes up
+    def colour(st, pos):
+        n = [k for k in range(3) if abs(pos[k]) == 2][0]
+        nv = tuple((1 if pos[n] > 0 else -1) if k == n else 0 for k in range(3))
+        return seen_colour(st, pos, nv)
+    KIND = {k: kind(v) for k, v in SPOT5D.items()}
+    def solve(st, log):
+        """The page's recipe; st held with white on top. Returns the state; log gets the moves."""
+        def do(st, seq):
+            log.append(seq)
+            return run(seq, st, BARS, check=True)
+        for face in range(4):
+            if face:
+                st = do(st, "y")
+            for _ in range(12):
+                want = colour(st, (0, 0, 2))                   # the front's centre
+                wrong = [k for k in front_spots if colour(st, SPOT5D[k]) != want]
+                if not wrong:
+                    break
+                done = False
+                for nm_, tgt, src, seq in STEP5D:
+                    if tgt not in wrong:
+                        continue
+                    for u in ("", "U", "U2", "U'"):           # a piece of the front's colour on top?
+                        s = run(u, st) if u else st
+                        if colour(s, SPOT5D[src]) == want:
+                            if u:
+                                st = do(st, u)
+                            st = do(st, seq)
+                            done = True
+                            break
+                    if done:
+                        break
+                if done:
+                    continue
+                # none on top: lift one from a side face not done yet (turn it to the front, do its spot's case)
+                for k in range(1, 4 - face):
+                    yk = {1: "y", 2: "y2", 3: "y'"}[k]
+                    s = run(yk, st)
+                    hit = [c for c in STEP5D if colour(s, SPOT5D[c[1]]) == want and KIND[c[1]] == KIND[wrong[0]]]
+                    if hit:
+                        st = do(st, yk)
+                        st = do(st, hit[0][3])
+                        st = do(st, invert(yk))
+                        done = True
+                        break
+                if not done:
+                    for k in range(1, 4 - face):              # the other kind first
+                        yk = {1: "y", 2: "y2", 3: "y'"}[k]
+                        s = run(yk, st)
+                        hit = [c for c in STEP5D if colour(s, SPOT5D[c[1]]) == want]
+                        if hit:
+                            st = do(st, yk)
+                            st = do(st, hit[0][3])
+                            st = do(st, invert(yk))
+                            done = True
+                            break
+                assert done, "5d: no case"
+            else:
+                raise AssertionError("5d: a face does not end")
+        return do(st, "y")
+    rng = random.Random(seed)
+    counts = []
+    for _ in range(n):
+        st = S0
+        for _ in range(40):
+            c = rng.choice(["", "y", "y2", "y'", "U", "U'", "U2"])
+            m = rng.choice(STEP5D)[3]
+            m = invert(m) if rng.random() < 0.5 else m
+            st = run(f"{c} {m} {invert(c)}".strip(), st, BARS, check=True)
+        log = []
+        st = solve(st, log)
+        look = lambda t: [STICKERS[t[i]][1] for i in range(NS)]     # colours only: same-colour centres look alike
+        ok = [u for u in ("", "U", "U2", "U'") if look(run(u, st) if u else st) == look(S0)]
+        assert ok, "5d: not solved"
+        counts.append(sum(1 for x in log if x not in ("y", "y2", "y'", "U", "U'", "U2")))
+    print(f"ok  step 5d: the 5 sequences each drop one top piece into the front and send the front's piece up "
+          f"(only front and top, never blocked, after any U turn); the recipe solves the 28 centres on {n} "
+          f"mixes ({min(counts)}-{max(counts)} cases), white comes out solved, then one U turn")
+
+
 if __name__ == "__main__":
     # basic sanity: each move has order 4, Rw = R r, y = U u E' d' D'
     for mv in "U u Uw D d R r L l F f B b M E S x y z".split():
@@ -1526,6 +1643,7 @@ if __name__ == "__main__":
     check_step5a()
     check_step5b()
     check_step5c()
+    check_step5d()
     print("--- the earlier draft of steps 2 to 4, for the first guess (8 tiles); not on the page:")
     check_tools()
     check_method(n=60)

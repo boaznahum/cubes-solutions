@@ -15,7 +15,7 @@
   <h1>Bandaged 5x5: How to Solve It</h1>
   <p class="credit"><strong>Credit.</strong> Steps 1 and 3 are the <a href="../beginner-3x3/">3x3 beginner guide</a> on this site, done with two-layer turns. The plan (yellow layer, long tiles up, the rest of the 3x3, long tiles home) is Boaz's; the step 4 swaps and the step 5 moves were found with the model; turning the cube over for the side edges, two cases, is Boaz's idea. The solved layout is from the maker's picture of the solved puzzle (Calvin's Puzzle 5x5x5 Bandage Cube B455). The idea of a bandaged cube (pieces joined so some turns are blocked) is described on the Rubik's wiki <a href="https://rubiks.fandom.com/wiki/Bandaged_Cube">Bandaged Cube</a> page. No guide for this puzzle was found, so the method is being worked out with <a href="https://claude.ai/code">Claude Code</a> for Boaz's puzzle, step by step (December 2026). Every move is checked on a computer model (<a href="model.py">model.py</a>), and every picture is drawn from it.</p>
   <p class="lead"><strong>Goal: every face one colour.</strong> See the cube as a big 3x3. Solve its yellow layer, bring the long tiles up, finish the 3x3, then put each long tile on its own face. Then the small pieces.</p>
-  <p class="note"><strong>In progress.</strong> Steps 1, 3 and 4 are here, step 2 with one tile down, and steps 5a, 5b and 5c (without its parity fix). The rest of step 2, 5c's parity fix and step 5d come next, as each is tried on the real puzzle.</p>
+  <p class="note"><strong>In progress.</strong> Steps 1, 3 and 4 are here, step 2 with one tile down, and steps 5a to 5d (5c without its parity fix). The rest of step 2 and 5c's parity fix come next, as each is tried on the real puzzle.</p>
   <figure style="max-width:300px"><img src="img/solved.svg?v=1220a" alt="The puzzle solved, seen from the front, right and above: yellow top, blue front, red right. On each side face the top two rows are five upright long tiles, outlined in orange."><figcaption>Solved. On each side face the top two rows are five long tiles (orange outline).</figcaption></figure>
 
   <nav class="toc-box" id="contents" aria-labelledby="contents-title">
@@ -42,6 +42,7 @@
             <li><a href="#step5c-part1">Part 1: the front and back edges</a></li>
             <li><a href="#step5c-part2">Part 2: the left and right edges</a></li>
           </ol></li>
+        <li><a href="#step5d">5d: the last centres</a></li>
       </ol></li>
     <li><a href="#sources">Sources</a></li>
   </ol>
@@ -98,9 +99,9 @@
     <tr><td><a href="#step2">2. Long tiles up</a></td><td>The 8 edge-half long tiles up next to yellow, on any face.</td><td>No</td></tr>
     <tr><td><a href="#step3">3. Finish the 3x3</a></td><td>Every face like a solved 3x3. The long tiles still up.</td><td>No</td></tr>
     <tr><td><a href="#step4">4. Long tiles home</a></td><td>The top two rows of every side face solved.</td><td>No</td></tr>
-    <tr><td><a href="#step5">5. Small pieces</a></td><td>Solved. In parts: 5a the 8 centres inside yellow, 5b the side edges, 5c the white edges, 5d the other centres.</td><td>Can be, in 5c: two edge halves swapped</td></tr>
+    <tr><td><a href="#step5">5. Small pieces</a></td><td>Solved. In parts: 5a the 8 centres inside yellow, 5b the side edges, 5c the white edges, 5d the last centres.</td><td>Can be, in 5c: two edge halves swapped</td></tr>
   </table>
-  <p>Step 2 with two or more tiles down, 5c's parity fix and step 5d are not written yet.</p>
+  <p>Step 2 with two or more tiles down and 5c's parity fix are not written yet.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h2 id="step1">Step 1: the yellow layer</h2>
@@ -219,7 +220,7 @@
     <li><strong>5a: the yellow centres.</strong> The 8 small pieces inside the yellow face.</li>
     <li><strong>5b: the side edges.</strong> The cube turned over: the upper half of each of the 4 side edges.</li>
     <li><strong>5c: the white edges.</strong> The 8 halves of the white edges, still turned over. Parity can come up here: two halves left swapped (its fix is to come).</li>
-    <li><strong>5d: the other centres</strong> (to come), last.</li>
+    <li><strong>5d: the last centres.</strong> The side faces' centres, filled from the white top; white comes out by itself.</li>
   </ul>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
@@ -336,6 +337,32 @@
   </div>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
+  <h3 id="step5d">5d: the last centres</h3>
+  <p><strong>Goal: solved.</strong> Starts from 5c, the cube still turned over: yellow at the bottom, white on top.</p>
+  <ul>
+    <li><strong>Matters:</strong> the 5 small centres left on each side face (row 2: two X and a T; row 3: two T). White comes out by itself.</li>
+    <li><strong>Doesn't matter:</strong> which piece of a colour is where (they look alike). No parity here.</li>
+  </ul>
+  <figure style="max-width:220px"><img src="img/goal5d.svg?v=1221f" alt="The goal of step 5d, the cube held as in 5c (white on top): solved."><figcaption>The goal of step 5d: solved.</figcaption></figure>
+  <p><strong>How it works.</strong> The white top is the store, like the white layer in 5b. Fill the side faces one at a time from the top. Each sequence drops a piece from the top into one spot of the front and sends the front's wrong piece up. When the 4 side faces are done, the 8 pieces left on top are the white ones.</p>
+  <p><strong>The pattern.</strong> All five have one shape: <code>U</code>, <code>f</code>, turn the row's layer, <code>f'</code>, <code>U'</code>, <code>f</code>, the layer back, <code>f'</code>. Row 2's layer is <code>u</code>, row 3's is <code>E</code>. The T in the middle of row 2 uses <code>S</code> (the middle layer) in place of <code>f</code>. The right-hand cases are mirror images of the left.</p>
+  <ol>
+    <li>Hold white on top, a side face in front. Its colour is its centre's.</li>
+    <li>Pick a spot on the front with a wrong piece.</li>
+    <li>Find a piece of the front's colour, of the same kind (X or T), on top. Turn <code>U</code> to bring it to the top spot in that spot's picture, then do the moves.</li>
+    <li>None on top? It is on a side face you haven't done yet: turn the cube so that face is in front, do the picture for its spot (it goes up to the top), and turn back.</li>
+    <li>Front done: turn the cube (<code>y</code>) to the next face. After the fourth, turn <code>U</code> until the top lines up.</li>
+  </ol>
+  <p>Each sequence moves only 3 centres: one on the front, two on top. Never blocked, after any <code>U</code> turn (checked on the model). <strong>Not tried on the real puzzle yet.</strong></p>
+  <div class="grid2">
+    <figure><img src="img/s5d-x.svg?v=1221f" alt="The cube held as in 5c (white on top), seen from the front and right; the front is the left half. Before: a piece of the front's colour in the top's X next to the front edge, left; a wrong piece in the front's x-centre, row 2, left. Arrows: the top piece drops into the spot (orange), the wrong piece goes up to the top. U f u' f' U' f u f'. After: the spot has the front's colour."><figcaption>X-centre, row 2, left, from the top's X next to the front edge, left: <code>U f u' f' U' f u f'</code></figcaption></figure>
+    <figure><img src="img/s5d-x-mirror.svg?v=1221f" alt="The cube held as in 5c (white on top), seen from the front and right; the front is the left half. Before: a piece of the front's colour in the top's X next to the front edge, right; a wrong piece in the front's x-centre, row 2, right. Arrows: the top piece drops into the spot (orange), the wrong piece goes up to the top. U' f' u f U f' u' f. After: the spot has the front's colour."><figcaption>X-centre, row 2, right (mirror), from the top's X next to the front edge, right: <code>U' f' u f U f' u' f</code></figcaption></figure>
+    <figure><img src="img/s5d-t-row-3.svg?v=1221f" alt="The cube held as in 5c (white on top), seen from the front and right; the front is the left half. Before: a piece of the front's colour in the top's T next to the front edge; a wrong piece in the front's t-centre, row 3, left. Arrows: the top piece drops into the spot (orange), the wrong piece goes up to the top. U f E f' U' f E' f'. After: the spot has the front's colour."><figcaption>T-centre, row 3, left, from the top's T next to the front edge: <code>U f E f' U' f E' f'</code></figcaption></figure>
+    <figure><img src="img/s5d-t-row-3-mirror.svg?v=1221f" alt="The cube held as in 5c (white on top), seen from the front and right; the front is the left half. Before: a piece of the front's colour in the top's T next to the front edge; a wrong piece in the front's t-centre, row 3, right. Arrows: the top piece drops into the spot (orange), the wrong piece goes up to the top. U' f' E' f U f' E f. After: the spot has the front's colour."><figcaption>T-centre, row 3, right (mirror), from the top's T next to the front edge: <code>U' f' E' f U f' E f</code></figcaption></figure>
+    <figure><img src="img/s5d-t-row-2.svg?v=1221f" alt="The cube held as in 5c (white on top), seen from the front and right; the front is the left half. Before: a piece of the front's colour in the top's left T; a wrong piece in the front's t-centre, row 2, middle. Arrows: the top piece drops into the spot (orange), the wrong piece goes up to the top. U S u' S' U' S u S'. After: the spot has the front's colour."><figcaption>T-centre, row 2, middle, from the top's left T: <code>U S u' S' U' S u S'</code></figcaption></figure>
+  </div>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+
   <h2 id="sources">Sources</h2>
   <ul>
     <li><strong>Steps 1 and 3</strong> are the <a href="../beginner-3x3/">3x3 beginner guide</a>, with two-layer turns. The model checks that this solves the frame of 200 random scrambles and that no long tile blocks a turn; that each of its sequences, two-layer, does the same to the big 3x3; and that the 8 edge-half tiles stay up through step 3.</li>
@@ -344,6 +371,7 @@
     <li><strong>Step 5a's moves</strong> were found with the model (a search for short sequences that move three centres and avoid the blocked turns). The model checks that each moves only its three pieces and is never blocked, after any <code>Uw</code> turn, and that the recipe makes the yellow face yellow on 60 mixes.</li>
     <li><strong>Step 5b</strong>: turning the cube over and doing the 4 side edges first, as two cases, is Boaz's idea. The two sequences were found with the model (a search for short sequences that move three edge halves and keep everything else); the model checks that each moves only its three pieces, is never blocked after any <code>U</code> turn, and that the recipe puts the 4 side halves home on 60 mixes.</li>
     <li><strong>Step 5c</strong>: filling one edge at a time is Boaz's idea. The sequences were found with the model (a search for short sequences that move only white edge halves: each is "set up, inner turn, undo" and moves 3 halves in 3 different edges). The model checks that each moves only its three halves, is never blocked after any <code>U</code> turn, and that the recipe solves all 20160 arrangements of the 8 halves that have no parity.</li>
+    <li><strong>Step 5d</strong>: using the white top as the store is the same idea as Boaz's for 5b. The five sequences were found with the model (a search for short sequences that move 3 centres: one on the front, two on top). The model checks that each moves only those 3, is never blocked after any <code>U</code> turn, and that the recipe solves the 28 centres on 60 mixes.</li>
     <li><strong>Bandaged cubes</strong> in general: Rubik's wiki, <a href="https://rubiks.fandom.com/wiki/Bandaged_Cube">Bandaged Cube</a>.</li>
     <li><strong>The solved layout</strong> (top two rows of each side face): the maker's picture of the solved puzzle, Calvin's Puzzle 5x5x5 Bandage Cube B455. The model was also checked on Boaz's puzzle: 26 of 26 turn tests (which layers turn, which are blocked) came out as the model said.</li>
   </ul>

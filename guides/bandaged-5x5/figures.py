@@ -1005,6 +1005,48 @@ def s5c_fig(fname, name, setup, seq, times, src, tgt, label, base):
     f.save(fname)
 
 
+
+# ---- step 5d: the last centres, filled from the white top (the store)
+S5D_TITLE = {"x": "X-centre, row 2, left", "x mirror": "X-centre, row 2, right", "t row 2": "T-centre, row 2, middle",
+             "t row 3": "T-centre, row 3, left", "t row 3 mirror": "T-centre, row 3, right"}
+
+
+def s5d_fig(fname, case, label):
+    nm_, tgt, src, seq = case
+    base = S5B
+    before, after = M.run(M.invert(seq), base), base
+    diff = {p for p in M.POSITIONS if any(before[i] != after[i] for i in M.PIECE_ST[p])}
+    ps, pt = M.SPOT5D[src], M.SPOT5D[tgt]
+    w, s, s2, top = 470, 22, 15, 36
+    lx, rx = 16 + 4.4 * s, w - 10 - 4.4 * s2
+    h = top + 10.6 * s + 10
+    f = Fig(w, h, label)
+    f.text(w / 2, 22, S5D_TITLE[nm_], 17, True)
+    oy = top + 5.3 * s
+    cube(f, before, lx, oy, s, hot=diff - {ps}, track=(ps,))
+    cube(f, after, rx, oy, s2, hot=diff - {pt}, track=(pt,))
+    # the circle: the dropped piece orange, the other two dark
+    lb, ls = M.where(before), M.where(after)
+    inv = {v: k for k, v in lb.items()}
+    def norm(p):
+        return (0, 0, 1) if p[2] == 2 else (0, 1, 0)
+    pos = {p: proj(face_pt(p, norm(p)), lx, oy, s) for p in diff}
+    cx = sum(v[0] for v in pos.values()) / 3
+    cy = sum(v[1] for v in pos.values()) / 3
+    fx, fy = proj((0, 2.5, 0), lx, oy, s)
+    for a in sorted(diff, key=lambda p: p == ps):
+        b = ls[inv[a]]
+        flat_arrow(f, pos[a], pos[b], (cx, cy), (fx, fy), s, dark=(a != ps))
+    mv = seq.split()
+    lines = [" ".join(mv[:4]), " ".join(mv[4:])]
+    mx = (lx + 4.4 * s + rx - 4.4 * s2) / 2
+    y = oy - 10 * (len(lines) - 1)
+    for i, ln in enumerate(lines):
+        f.text(mx, y + 20 * i, ln, 15, True, mono=True)
+    f.arrow(mx - 38, y + 20 * len(lines) + 4, mx + 38)
+    f.save(fname)
+
+
 def main():
     """The pictures on the page now (step 1). The step 2 to 4 pictures of the earlier draft
     (tool_fig, cheat_fig, parity_fig, story_fig) come back as the new steps are written."""
@@ -1106,6 +1148,19 @@ def main():
                f"{'on top' if times == 1 else 'on the side'}; the {'right' if tgt == 'FR' else 'left'} half of the "
                f"back edge is home. Orange arrow. {M.step5c_moves(seq, times, setup)}. After: it is home.")
         s5c_fig(f"s5c-{name.replace(chr(39), 'm')}.svg", name, setup, seq, times, src, tgt, lab, S5C2)
+    WHERE5D = {"F22": "row 2 of the front, left", "F24": "row 2 of the front, right", "F23": "row 2 of the front, middle",
+               "F32": "row 3 of the front, left", "F34": "row 3 of the front, right",
+               "U42": "the top's X-centre next to the front edge, left", "U44": "the top's X-centre next to the front edge, right",
+               "U43": "the top's T-centre next to the front edge", "U32": "the top's left T-centre"}
+    goal_new("goal5d.svg", S5B, set(M.POSITIONS), "Goal of step 5d, the cube held as in 5c (white on top): solved, "
+             "every face one colour.", "Goal of step 5d")
+    for case in M.STEP5D:
+        nm_, tgt, src, seq = case
+        lab = (f"The cube held as in 5c (white on top), seen from the front and right; the front is the left half. "
+               f"Before: a piece of the front's colour on top, in {WHERE5D[src]}; the spot in {WHERE5D[tgt]} has a wrong "
+               f"piece. Arrows: the top piece drops into the spot (orange), the wrong piece goes up to the top. {seq}. "
+               f"After: the spot has the front's colour.")
+        s5d_fig(f"s5d-{nm_.replace(' ', '-')}.svg", case, lab)
     icon_fig()
 
 
