@@ -1,0 +1,91 @@
+"""When each alg on the page is used: its conditions (ALG-RULES.md, rule 2).
+
+One entry per case id of algs.json. The design session that owns the step owns its entries
+(step 2: the step 2 session; 1, 3, 4, 5: the other session). The watcher owns the format.
+algs.py puts each entry into algs.json and into the case's secret id: change a condition and
+the id changes, like a change of moves.
+
+Format (every key is required):
+  hold    "yellow up" or "white up" (white up = the cube turned over, as in 5b-5d)
+  turns   whole-cube turns the reader may make first, and undo after: [] or ["y"] (any y, y', y2)
+  setup   turns the reader may make after the hold and before the moves, not undone: a list of
+          families, each meaning any one of its quarter, inverse or half turns, made in that
+          order, e.g. ["Dw"], ["Uw"], ["U"], ["Dw", "D"]. [] = none.
+  when    the page's words: what the cube must look like (the tile or piece, where it is, which
+          places must be empty or full). The test can't read this; it is for people and must
+          match the page's text and picture.
+
+First draft by the watcher session (2026-12-21) from the page's text, for the owners to check.
+"""
+
+YU, WU = "yellow up", "white up"
+
+
+def c(hold, turns, setup, when):
+    return {"hold": hold, "turns": turns, "setup": setup, "when": when}
+
+
+CONDITIONS = {
+    # step 2, one tile down (the page's "Phase 2: one tile at a time")
+    "s2-standing-R": c(YU, ["y"], ["Dw"], "Phase 2: empty place in front, right of centre; its tile standing in the front's bottom two rows, left of centre"),
+    "s2-standing-L": c(YU, ["y"], ["Dw"], "Phase 2: empty place in front, left of centre; its tile standing in the front's bottom two rows, right of centre"),
+    "s2-lying-R": c(YU, ["y"], ["Dw"], "Phase 2: empty place in front, right of centre; its tile lying across row 4 of the front, right half"),
+    "s2-lying-L": c(YU, ["y"], ["Dw"], "Phase 2: empty place in front, left of centre; its tile lying across row 4 of the front, left half"),
+    "s2-flat-R": c(YU, ["y"], ["Dw"], "Phase 2: empty place in front, right of centre; its tile flat on white, yellow end in the front's bottom row under the place"),
+    "s2-flat-L": c(YU, ["y"], ["Dw"], "Phase 2: empty place in front, left of centre; its tile flat on white, yellow end in the front's bottom row under the place"),
+    "s2-two": c(YU, ["y"], ["Dw"], "Two tiles down as in Boaz's photo: empty place in front, left of centre; one tile standing in the front's bottom two rows, right of centre; one flat on white across the left edge"),
+    # step 2, phase 1 (an empty place in front and the place behind it empty too)
+    "s2-p1-standing-R": c(YU, ["y"], ["Dw"], "Phase 1: empty place in front, right of centre, the place behind it empty; a tile standing in the front's bottom two rows, left of centre"),
+    "s2-p1-standing-L": c(YU, ["y"], ["Dw"], "Phase 1: empty place in front, left of centre, the place behind it empty; a tile standing in the front's bottom two rows, right of centre"),
+    "s2-p1-flat-R": c(YU, ["y"], ["Dw"], "Phase 1: empty place in front, right of centre, the place behind it empty; a tile flat on white, its end in the front's bottom row under the place"),
+    "s2-p1-flat-L": c(YU, ["y"], ["Dw"], "Phase 1: empty place in front, left of centre, the place behind it empty; a tile flat on white, its end in the front's bottom row under the place"),
+    "s2-p1-flat-yellow-R": c(YU, ["y"], [], "Phase 1: empty place in front, right of centre, the place behind it empty; a tile flat on yellow in the place's column, its end at the back edge (no Dw)"),
+    "s2-p1-flat-yellow-L": c(YU, ["y"], [], "Phase 1: empty place in front, left of centre, the place behind it empty; a tile flat on yellow in the place's column, its end at the back edge (no Dw)"),
+    "s2-p1-lying-R": c(YU, ["y"], ["Dw"], "Phase 1: empty place in front, right of centre, the place behind it empty; a tile lying across row 4 (see the picture)"),
+    "s2-p1-lying-L": c(YU, ["y"], ["Dw"], "Phase 1: empty place in front, left of centre, the place behind it empty; a tile lying across row 4 (see the picture)"),
+    # step 3: the beginner guide's steps 3 to 6, two-layer; set-up turns as there (Uw for U, Dw for D)
+    "s3-middle-layer-edge-to-the-right": c(YU, ["y"], ["Uw"], "Middle layer: the edge in the top front, its side colour matching the front centre, going right"),
+    "s3-middle-layer-edge-to-the-left": c(YU, ["y"], ["Uw"], "Middle layer: the edge in the top front, its side colour matching the front centre, going left"),
+    "s3-white-cross-line": c(YU, ["y"], ["Uw"], "Top cross: a line, held left to right"),
+    "s3-white-cross-dot-or": c(YU, ["y"], ["Uw"], "Top cross: a dot, or an L held at the back left"),
+    "s3-white-cross-swap-two-edges": c(YU, ["y"], ["Uw"], "Top cross side colours: swaps the front and left edges"),
+    "s3-white-corners-three-round": c(YU, ["y"], ["Uw"], "Top corners to their places: the corner in place at the front right"),
+    "s3-white-corners-three-round-the-other-way": c(YU, ["y"], ["Uw"], "Top corners to their places, the other way round: the corner in place at the front right"),
+    "s3-twist-a-white-corner": c(YU, ["y"], ["Uw"], "Turn a top corner: the corner at the front right; repeat, then Uw to the next"),
+    # step 4: swaps (yellow up), turn the cube so the two places are as named
+    "s4-left-front-and-back": c(YU, ["y"], [], "Left of centre: a tile on the front belongs at the back (or the other way)"),
+    "s4-left-front-and-left-face": c(YU, ["y"], [], "Left of centre: the tiles on the front and the left face are swapped"),
+    "s4-right-front-and-back": c(YU, ["y"], [], "Right of centre: a tile on the front belongs at the back (or the other way)"),
+    "s4-right-front-and-right-face": c(YU, ["y"], [], "Right of centre: the tiles on the front and the right face are swapped"),
+    # step 5a: a yellow centre on the front at the case's spot; Uw until the top spot isn't yellow
+    "s5a-x-row4-R": c(YU, ["y"], ["Uw"], "A yellow X-centre in row 4 of the front, right of centre; the top X-centre nearest the front-right corner not yellow"),
+    "s5a-x-row4-L": c(YU, ["y"], ["Uw"], "A yellow X-centre in row 4 of the front, left of centre; the top X-centre nearest the front-right corner not yellow"),
+    "s5a-x-white": c(YU, ["y"], ["Uw"], "A yellow X-centre on white nearest the front-left corner; the top X-centre nearest the front-right corner not yellow"),
+    "s5a-t-row4": c(YU, ["y"], ["Uw"], "A yellow T-centre in row 4 of the front, in the middle; the top T-centre next to the front edge not yellow"),
+    "s5a-t-row3-R": c(YU, ["y"], ["Uw"], "A yellow T-centre in row 3 of the front, right of centre; the top T-centre next to the front edge not yellow"),
+    "s5a-t-row3-L": c(YU, ["y"], ["Uw"], "A yellow T-centre in row 3 of the front, left of centre; the top T-centre next to the front edge not yellow"),
+    "s5a-t-white": c(YU, ["y"], ["Uw"], "A yellow T-centre on white next to the front edge; the top T-centre next to the front edge not yellow"),
+    # step 5b: white up; U until the half's side colour matches the centre below, the cube turned to that face
+    "s5b-right": c(WU, ["y"], ["U"], "An edge half with no white in the top edge in front, left half; its top colour is the right face's"),
+    "s5b-left": c(WU, ["y"], ["U"], "An edge half with no white in the top edge in front, right half; its top colour is the left face's"),
+    # step 5c: white up; part 1 the front and back edges (y2 for the back), part 2 after y
+    "s5c-A": c(WU, ["y"], [], "Part 1: a half of the front edge in the left edge, front half, white on top; goes to the front edge's right half"),
+    "s5c-A2": c(WU, ["y"], [], "Part 1: a half of the front edge in the right edge, front half, white on the side; goes to the front edge's right half"),
+    "s5c-B": c(WU, ["y"], [], "Part 1: a half of the front edge in the right edge, back half, white on top; goes to the front edge's right half"),
+    "s5c-B2": c(WU, ["y"], [], "Part 1: a half of the front edge in the left edge, back half, white on the side; goes to the front edge's right half"),
+    "s5c-Am": c(WU, ["y"], [], "Part 1: a half of the front edge in the right edge, front half, white on top; goes to the front edge's left half"),
+    "s5c-Am2": c(WU, ["y"], [], "Part 1: a half of the front edge in the left edge, front half, white on the side; goes to the front edge's left half"),
+    "s5c-Bm": c(WU, ["y"], [], "Part 1: a half of the front edge in the left edge, back half, white on top; goes to the front edge's left half"),
+    "s5c-Bm2": c(WU, ["y"], [], "Part 1: a half of the front edge in the right edge, back half, white on the side; goes to the front edge's left half"),
+    "s5c-S": c(WU, ["y"], [], "Part 2: last two edges in front and behind; good half at the back right; the half for the front's right half in the back edge, left half, white on top"),
+    "s5c-S2": c(WU, ["y"], [], "Part 2: good half at the back right; the half for the front's right half in the front edge, left half, white on the side"),
+    "s5c-Sm": c(WU, ["y"], [], "Part 2: good half at the back left; the half for the front's left half in the back edge, right half, white on top"),
+    "s5c-Sm2": c(WU, ["y"], [], "Part 2: good half at the back left; the half for the front's left half in the front edge, right half, white on the side"),
+    "s5c-parity": c(WU, [], [], "Parity: at the end of 5c two halves are swapped; then 5b and 5c again"),
+    # step 5d: white up; per face, U until a top centre of the front's colour sits at the case's source spot
+    "s5d-x": c(WU, ["y"], ["U"], "A wrong X-centre in row 2 of the front, left; a top centre of the front's colour at the top's X next to the front edge, left"),
+    "s5d-x-mirror": c(WU, ["y"], ["U"], "A wrong X-centre in row 2 of the front, right; a top centre of the front's colour at the top's X next to the front edge, right"),
+    "s5d-t-row-2": c(WU, ["y"], ["U"], "A wrong T-centre in row 2 of the front, middle; a top T of the front's colour in the middle of the top"),
+    "s5d-t-row-3": c(WU, ["y"], ["U"], "A wrong T-centre in row 3 of the front, left; a top T of the front's colour next to the front edge"),
+    "s5d-t-row-3-mirror": c(WU, ["y"], ["U"], "A wrong T-centre in row 3 of the front, right; a top T of the front's colour next to the front edge"),
+}
