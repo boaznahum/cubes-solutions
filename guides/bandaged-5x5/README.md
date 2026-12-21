@@ -2,7 +2,7 @@
 
 Page: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/ (in progress: steps 1 to 4 (step 2 with one tile down) and 5a to 5d (5c without parity); the rest of step 2 and the 5c parity to come).
 
-**Step 2 state (2026-12-21, step 2 session):** the whole of step 2 is on the page on branch `claude/affectionate-albattani-0ddiwh` (on `main`): phase 1, phase 2 (one tile at a time, plus a tile flat on yellow with the front place full), "When a turn is blocked" (#step2-blocked) and two tiles down. `solve_test.py` with the page's algs only: 200/200 real scrambles solved. The watcher's 1000-cube run on a370c04 gave 984/1000 (16 stuck, all in step 2); with the moves added since (quarter turn without a tile condition, `Fw d' Fw'` / `Fw' d Fw`, the last-resort `Rw' Fw l Fw' Rw` / `Lw Fw' r' Fw Lw'`), the watcher's run on c2ff53d solved 1000/1000 on seed 1 and 1000/1000 on seed 2 (TEST-RESULTS.md). On `main` since 2026-12-21. See "Step 2 on the page" below.
+**Step 2 state (2026-12-21, step 2 session):** the whole of step 2 is on the page on branch `claude/affectionate-albattani-0ddiwh` (on `main`): phase 1, phase 2 (one tile at a time, plus a tile flat on yellow with the front place full), "Phase 2: when a turn is blocked" (#step2-blocked) and two tiles down. `solve_test.py` with the page's algs only: 200/200 real scrambles solved. The watcher's 1000-cube run on a370c04 gave 984/1000 (16 stuck, all in step 2); with the moves added since (quarter turn without a tile condition, `Fw d' Fw'` / `Fw' d Fw`, the last-resort `Rw' Fw l Fw' Rw` / `Lw Fw' r' Fw Lw'`), the watcher's run on c2ff53d solved 1000/1000 on seed 1 and 1000/1000 on seed 2 (TEST-RESULTS.md). On `main` since 2026-12-21. See "Step 2 on the page" below.
 
 **Step 2 has its own session (Boaz, 2026-12-21):** its prompt is [`HANDOFF-step2.md`](HANDOFF-step2.md); his photo of the two-tiles-down case is in `tools/bandaged-5x5/photos/`.
 
@@ -61,7 +61,7 @@ Six photos of the scrambled cube were read into the model (each colour 25 times;
 How a reader does step 2 (Boaz's approach: unblock, then back to a one-tile picture):
 1. **Phase 1:** a place whose partner (the other end of its inner layer) is empty too: the easy moves `Dw2 r2`, `l'`/`r`, `l`/`r'`, `F d' F'`/`F' d F` (ids `s2-p1-*`).
 2. **Phase 2:** the one-tile pictures (`s2-standing-*`, `s2-lying-*`, `s2-flat-*`). New: a tile flat on yellow, end at the back edge, the front place **full** and the place behind **empty**: phase 1's `l` / `r'` all the same; the tile goes up, the front tile drops flat on white under the place (`s2-yellow-*`, `STEP2_MORE`).
-3. **When a turn is blocked** (#step2-blocked), each with its mirror, then back to 1 or 2:
+3. **Phase 2: when a turn is blocked** (#step2-blocked; phase 2 is a loop: a one-tile picture; if blocked, another tile; if all blocked, an unblocking move), each with its mirror, then back to 1 or 2:
    - flat on white under the empty place: `l Dw' l'` / `r' Dw r` makes it stand on a side face (`s2-unblock-flat-*`);
    - lying across row 4 of the front at the left / right edge (blocks `l` / `r`), the side face's place next to the front empty: `Lw' f Lw` / `Rw f' Rw'` puts it up there (`s2-unblock-lying-*`);
    - the same tile: `Fw2 l2 Fw2` / `Fw2 r2 Fw2` turn the layer round it, no condition (`s2-unblock-flip-*`); the quarter turn `Fw2 l' Fw2` / `Fw2 r Fw2` only with the two places it moves empty (front right + back behind the left / front left + back behind the right), whatever tile is down (`s2-unblock-turn-*`);
