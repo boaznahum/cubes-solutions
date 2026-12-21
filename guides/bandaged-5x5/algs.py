@@ -141,11 +141,14 @@ def check(page, cs):
             seen.add(cid)
     from conditions import CONDITIONS
     keys = {"hold", "turns", "setup", "when"}
+    pred = re.compile(r"[UDFBRL][1-5][1-5] !?= [UDFBRL]$|tile [UDFBRL][1-5][1-5] [UDFBRL][1-5][1-5]$|(empty|full) [FBRL] [LR]$")
     for c in cs:
         cd = c.get("conditions")
         if cd is None:
             bad.append(f"conditions.py: case {c['id']} has no conditions (ALG-RULES.md rule 2)")
-        elif set(cd) != keys or cd["hold"] not in ("yellow up", "white up") or not set(cd["turns"]) <= {"y"}:
+        elif any(not pred.match(t) for t in cd.get("check", [])):
+            bad.append(f"conditions.py: {c['id']}: a check test isn't in the format (see conditions.py): {cd['check']}")
+        elif not keys <= set(cd) <= keys | {"check"} or cd["hold"] not in ("yellow up", "white up") or not set(cd["turns"]) <= {"y"}:
             bad.append(f"conditions.py: {c['id']}: conditions must have exactly {sorted(keys)}, hold yellow up / white up, turns [] or ['y']")
     for k in CONDITIONS:
         if k not in {c["id"] for c in cs}:
