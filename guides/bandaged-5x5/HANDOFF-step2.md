@@ -1,6 +1,6 @@
 # Bandaged 5x5, step 2 only: prompt for a new session
 
-**Status 2026-12-21 evening:** step 2 is written in full and on `main`; see the folder README, "Step 2 on the page". The watcher's 1000 on a370c04: 984 solved, 16 stuck in step 2; three moves added since free all 16 (200/200 still pass). The watcher's runs on c2ff53d: 1000/1000 on seeds 1 and 2. Next: Boaz's review, then tries on his cube.
+**Status 2026-12-21, late (main at 03fe9ea): step 2 is now ONE LIST of pictures, top to bottom** (Boaz: "go with the one list top to bottom"). Read "## Step 2 as one list (current)" below first; the older sections further down describe the phase version that it replaced (kept for history).
 
 Written 2026-12-21 at Boaz's request. He wants **a separate session that works only on step 2 problems** ("the long tiles up"), in parallel with another session that works on the rest of the bandaged 5x5 guide. Paste the block below into the new session as its first message (or say "read `guides/bandaged-5x5/HANDOFF-step2.md` and do what it says").
 
@@ -25,12 +25,47 @@ You work on **step 2 of the bandaged 5x5 guide only**, in the repository `boazna
 - Hold for all of step 2: **yellow on top**. To see white, the reader tips the top away and back; never flips the cube (left and right would swap).
 - Model coordinates: x to the right, y up, z towards you (front face z = 2, top y = 2, white bottom y = -2).
 
-## What is on the page now (live)
+## Step 2 as one list (current, on main)
+
+**What the reader does (the loop, said once at the top of step 2):** hold yellow on top; look at Picture 1, turn the whole cube (`y`) and the bottom (`Dw`) to see if the cube can look like it; no match or a tile in a red outline: next picture; a match with the red outlines clear: do its moves; then look again from Picture 1. Done when 8 tiles are up. Boaz wants to be able to solve **by the document only**.
+
+**The pictures** (`model.STEP2_LIST`; label measured on real cubes):
+
+| # | label | ids (moves) |
+|---|---|---|
+| 1 | puts a tile up | s2-flat-R `Fw d Fw'`, s2-flat-L `Fw' d' Fw` |
+| 2 | clears the way | s2-yellow-L `l`, s2-yellow-R `r'` (flat on yellow, front place full: the front tile drops flat on white) |
+| 3 | puts a tile up | s2-p1-standing-R `Dw2 r2`, -L `Dw2 l2` (the place behind empty) |
+| 4 | puts a tile up | s2-standing-R `r Dw2 r' Dw2 r'`, -L `l' Dw2 l Dw2 l` |
+| 5 | puts a tile up | s2-p1-flat-L `l'`, -R `r` (the place behind empty) |
+| 6 | puts a tile up | s2-unblock-lying-L `Lw' f Lw`, -R `Rw f' Rw'` |
+| 7a | puts a tile up | s2-unblock-stand-R `Fw d' Fw'`, -L `Fw' d Fw` (tile lying on the side face at the back; drawn on the right only, the tile on the left face would be hidden) |
+| 7b | clears the way | same ids (a tile standing right under the empty place moves aside) |
+| 8 | clears the way | s2-unblock-wide-L `Rw' Fw l Fw' Rw`, -R `Lw Fw' r' Fw Lw'` (one tile up on the side face, the front place's tile comes down) |
+| 9 | puts a tile up | s2-two `Dw2 l Dw l` (two tiles down, Boaz's cube; added back after his cube got stuck without it) |
+
+- "Clears the way" pictures end with "No tile went up: this only cleared the way. Look again from Picture 1" (link). "Puts a tile up" pictures don't repeat the loop (Boaz).
+- Pictures (`list_fig` in `figures.py`, `img/s2l-<num>-<id>.svg`, `?v=1221b`): the cube big with **red outlines on all six faces** (left, back, bottom as shadow faces close to the cube, `SHADOW_D` 4.6), orange outlines on the tiles that move (also on the hidden faces), the moves, the cube after, small. Cubes for 2, 7b, 8 come from short set-ups in `STEP2_LIST` (found by inverse search), the rest are the moves undone from solved.
+- Page text is written by `tools/bandaged-5x5/step2_list_page.py <version> "<check line>"` (rewrites step 2 from "The loop" to Step 3, and the contents entries). `check_step2_list` in `model.py` checks every picture. `algs.py`: the older step 2 cases (phases, flip, quarter turn, lying, flat-yellow, unblock-flat) stay in `algs.json` but are **off the page**, so the watcher can't use them.
+- Tools: `step2_list_search.py` (runs the list like a reader, random choice among matches; `test "<ids>" N seed`, `search`), `step2_list_preview.py` (the artifact preview), `step2_photo_cube.py` (Boaz's cubes from photos: `TILES`, and `TILES_2` with `PHOTOS=2`).
+- A preview artifact exists (private to Boaz): https://claude.ai/artifact/8D6mszZvf2qM4jGEu6fxXG (built by `step2_list_preview.py`).
+
+**State of the tests:** following the list finished **293 of 300** real cubes (seeds 1 and 2, 150 each) and both of Boaz's photographed cubes; **7 stuck** (nothing fits). The page says so ("the list still has gaps").
+
+**Next, in this order (agreed with Boaz):**
+1. Collect the stuck cubes (run the list on ~500 cubes with `step2_list_search.py`), group them by which tile blocks, add one general picture per group (labelled "puts a tile up" or "clears the way"), repeat until no test cube is stuck. If the groups are many, stop and tell Boaz the list idea doesn't close (he doesn't want "every layout like 9").
+2. Then ask the watcher session (`session_01YRgLpatuVupjY1Dbcuhyo2`) to run the list on thousands of cubes. Note: since step 2 changed, its page-only solver has fewer step 2 algs; tell it.
+3. Boaz's held question (memory note `step2-open-question-standing-under`): why no case for a tile standing right under the empty place. He has now tried the steps; Picture 7b is that case (it clears the way). Answer it if he asks.
+4. Open from before: the `full:1:1948` cube stuck in the watcher's 5000 run (phase version); a wrong-oriented tile up counts as free ("you better push it out", undecided).
+
+**Boaz today (keep to it):** one list, no phases; don't hard-code his case, find general pictures; the tile that moves must be visible in the picture (7a); red outlines must show hidden blockers (shadow faces); say "look again from Picture 1", not "go back to Picture 1" (he read it as "do Picture 1"); picture numbers big and clear; alg ids copyable. He reviews on the live site: build, check, push to main, send the link.
+
+## What was on the page before (the phase version, replaced)
 
 1. **One tile down** (the other 7 up): six cases, always with the tile set up on the front by `Dw`, no back-face moves. Right-of-centre place: standing `r Dw2 r' Dw2 r'`, lying `Dw F d' F'`, flat `Fw d Fw'`; left: `l' Dw2 l Dw2 l`, `Dw' F' d F`, `Fw' d' Fw`. In the model: `STEP2`, `down_kind`, `step2_one`, `check_step2` (all 96 positions). Boaz confirmed two of the six on his cube; he doesn't remember which.
 2. **Two tiles down** (section `#step2-two`, published 2026-12-21, commit a8f0f5b): **one case only**, Boaz's (below). Fix `Dw2 l Dw l`, then the one-tile moves. In the model: `STEP2_TWO`, `STEP2_TWO_DOWN`, `STEP2_TWO_MAKE`, `check_step2_two`. Picture `img/s2-two-down.svg` from `two_down_fig` in `figures.py`.
 
-## Your first job: Boaz's two-tiles-down case
+## (Done, history) Boaz's two-tiles-down case
 
 His words: "The state is that two tiles are down on the downside of the cube. I need a solution for it… Don't try to find all other solutions. That's this case, that I can continue." And: "The solution needs a step that reduces to the case of one tile, or a move that makes one tile not block the other."
 
@@ -46,7 +81,7 @@ His words: "The state is that two tiles are down on the downside of the cube. I 
 
 So: **first ask Boaz whether `Dw2 l Dw l` worked.** If it did, mark it tried on the page and in the README. If it didn't, get a photo of where he is now (and of the faces not in the first photo), rebuild that state in the model, and find a short fix the same way (see "How the fix was found").
 
-## Then, in this order (ask Boaz before starting each)
+## (Old plan, history)
 
 1. **Other two-tiles-down cases.** Classify them by kind (standing/lying/flat) and by whether one tile blocks the other's case. Boaz's idea: one general set-up move that stops one tile blocking the other, then the one-tile cases. Keep the cases few (see "How Boaz works").
 2. **Three or more tiles down.**
@@ -66,7 +101,7 @@ So: **first ask Boaz whether `Dw2 l Dw l` worked.** If it did, mark it tried on 
 - Fewest cases to remember. Show patterns and say why something repeats ("human likes to see patterns, and if something is repeated he likes to know why"; e.g. `f F` written `Fw`).
 - Bring the moving piece to the front first (`Dw`), no back-face moves, the cube drawn from the front and right with "front" marked; a bottom view is drawn "top tipped away" with its "front edge" marked. Pictures before → after, moves written in the picture, an orange arrow for the tile that moves, orange outlines on the tiles. Use `case_fig`, `two_down_fig`, `unit`, `bottom` in `figures.py`.
 - Never guess a case without a photo. Say what is checked on the model and what is only read from a photo.
-- **Preview before `main`:** render the section (Playwright, phone and desktop width), send the picture, ask "Publish?". Push to `main` only after he says so (fixes he asked for outright, like a missing contents link, can go straight in). Then check the live page.
+- **Main, then review (Boaz, 2026-12-21):** he reviews on the live site. Build, run every check, push to `main`, check the live page, send the link. Undo is a revert. A Claude artifact preview is fine for a quick look while you work.
 - Every new `<h3>` gets an `id`, a contents entry and a "↑ Contents" link; run `python3 tools/guide-check.py` and `NODE_PATH=$(npm root -g) node tools/contents-links.js`.
 - Don't touch `cheat-sheet.html` until Boaz says the guide is finished.
 
