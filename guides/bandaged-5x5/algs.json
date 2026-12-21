@@ -1,13 +1,13 @@
 {
- "version": "b0d76ab6",
+ "version": "d2634495",
  "steps": {
   "2": "1dc15db2",
-  "3": "86d3bd0b",
-  "4": "cb8d5d53",
+  "3": "7027a9d2",
+  "4": "4b558c8d",
   "5a": "21c38461",
-  "5b": "50bd5f2f",
+  "5b": "0762f5f3",
   "5c": "9d24ee50",
-  "5d": "26a76f7b"
+  "5d": "afb45ec9"
  },
  "cases": [
   {
@@ -267,7 +267,7 @@
    "name": "middle layer, edge to the right",
    "moves": "Uw Rw Uw' Rw' Uw' Fw' Uw Fw",
    "conditions": {
-    "hold": "yellow up",
+    "hold": "white up",
     "turns": [
      "y"
     ],
@@ -276,7 +276,7 @@
     ],
     "when": "Middle layer: the edge in the top front, its side colour matching the front centre, going right"
    },
-   "secret": "f4d9a4e8"
+   "secret": "ab1eb6a4"
   },
   {
    "step": "3",
@@ -284,7 +284,7 @@
    "name": "middle layer, edge to the left",
    "moves": "Uw' Lw' Uw Lw Uw Fw Uw' Fw'",
    "conditions": {
-    "hold": "yellow up",
+    "hold": "white up",
     "turns": [
      "y"
     ],
@@ -293,7 +293,7 @@
     ],
     "when": "Middle layer: the edge in the top front, its side colour matching the front centre, going left"
    },
-   "secret": "617c882f"
+   "secret": "1663495a"
   },
   {
    "step": "3",
@@ -301,7 +301,7 @@
    "name": "white cross, line",
    "moves": "Fw Rw Uw Rw' Uw' Fw'",
    "conditions": {
-    "hold": "yellow up",
+    "hold": "white up",
     "turns": [
      "y"
     ],
@@ -310,7 +310,7 @@
     ],
     "when": "Top cross: a line, held left to right"
    },
-   "secret": "8db223c8"
+   "secret": "0684a2f7"
   },
   {
    "step": "3",
@@ -318,7 +318,7 @@
    "name": "white cross, dot or L",
    "moves": "Fw Uw Rw Uw' Rw' Fw'",
    "conditions": {
-    "hold": "yellow up",
+    "hold": "white up",
     "turns": [
      "y"
     ],
@@ -327,7 +327,7 @@
     ],
     "when": "Top cross: a dot, or an L held at the back left"
    },
-   "secret": "5111c689"
+   "secret": "34c4e194"
   },
   {
    "step": "3",
@@ -335,7 +335,7 @@
    "name": "white cross, swap two edges",
    "moves": "Rw Uw Rw' Uw Rw Uw2 Rw' Uw",
    "conditions": {
-    "hold": "yellow up",
+    "hold": "white up",
     "turns": [
      "y"
     ],
@@ -344,7 +344,7 @@
     ],
     "when": "Top cross side colours: swaps the front and left edges"
    },
-   "secret": "e80e5bbd"
+   "secret": "2fc18241"
   },
   {
    "step": "3",
@@ -352,16 +352,16 @@
    "name": "white corners, three round",
    "moves": "Uw Rw Uw' Lw' Uw Rw' Uw' Lw",
    "conditions": {
-    "hold": "yellow up",
+    "hold": "white up",
     "turns": [
      "y"
     ],
     "setup": [
      "Uw"
     ],
-    "when": "Top corners to their places: the corner in place at the front right"
+    "when": "Top corners to their places: a corner in its place turned (y) to the top front right; the other three go round anticlockwise, seen from above (none in place: do it once from any side)"
    },
-   "secret": "f457999e"
+   "secret": "4cba9cc9"
   },
   {
    "step": "3",
@@ -369,16 +369,16 @@
    "name": "white corners, three round the other way",
    "moves": "Lw' Uw Rw Uw' Lw Uw Rw' Uw'",
    "conditions": {
-    "hold": "yellow up",
+    "hold": "white up",
     "turns": [
      "y"
     ],
     "setup": [
      "Uw"
     ],
-    "when": "Top corners to their places, the other way round: the corner in place at the front right"
+    "when": "Top corners to their places: a corner in its place turned (y) to the top front right; the other three go round clockwise, seen from above"
    },
-   "secret": "b57723e0"
+   "secret": "8422ff24"
   },
   {
    "step": "3",
@@ -386,16 +386,14 @@
    "name": "twist a white corner",
    "moves": "Rw' Dw' Rw Dw Rw' Dw' Rw Dw",
    "conditions": {
-    "hold": "yellow up",
-    "turns": [
-     "y"
-    ],
+    "hold": "white up",
+    "turns": [],
     "setup": [
      "Uw"
     ],
-    "when": "Turn a top corner: the corner at the front right; repeat, then Uw to the next"
+    "when": "Turn a top corner: Uw' until a corner whose white doesn't face up is at the top front right; white on its right side: once, in front: twice. No whole-cube turns until the last corner"
    },
-   "secret": "4c7204ab"
+   "secret": "bc20295a"
   },
   {
    "step": "4",
@@ -408,9 +406,9 @@
      "y"
     ],
     "setup": [],
-    "when": "Left of centre: a tile on the front belongs at the back (or the other way)"
+    "when": "Left of centre: the tiles on the front and the back are swapped (one place in front, turned there with y)"
    },
-   "secret": "f159e937"
+   "secret": "77e64ba4"
   },
   {
    "step": "4",
@@ -438,9 +436,9 @@
      "y"
     ],
     "setup": [],
-    "when": "Right of centre: a tile on the front belongs at the back (or the other way)"
+    "when": "Right of centre: the tiles on the front and the back are swapped (one place in front, turned there with y)"
    },
-   "secret": "4e484a81"
+   "secret": "06caf389"
   },
   {
    "step": "4",
@@ -589,9 +587,9 @@
     "setup": [
      "U"
     ],
-    "when": "An edge half with no white in the top edge in front, left half; its top colour is the right face's"
+    "when": "An edge half with no white in the top edge in front, left half, its front colour matching the front centre (U to line it up); its top colour is the right face's. Or none on top: a side edge with a wrong upper half turned to the front right"
    },
-   "secret": "1d7980de"
+   "secret": "cac330af"
   },
   {
    "step": "5b",
@@ -606,9 +604,9 @@
     "setup": [
      "U"
     ],
-    "when": "An edge half with no white in the top edge in front, right half; its top colour is the left face's"
+    "when": "An edge half with no white in the top edge in front, right half, its front colour matching the front centre (U to line it up); its top colour is the left face's"
    },
-   "secret": "4880c828"
+   "secret": "62e02cf0"
   },
   {
    "step": "5c",
@@ -850,9 +848,9 @@
     "setup": [
      "U"
     ],
-    "when": "A wrong T-centre in row 2 of the front, middle; a top T of the front's colour in the middle of the top"
+    "when": "A wrong T-centre in row 2 of the front, middle; a top T of the front's colour at the top's left T"
    },
-   "secret": "379d414d"
+   "secret": "2e7db90e"
   },
   {
    "step": "5d",
