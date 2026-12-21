@@ -17,6 +17,19 @@ Results of the "Bandaged cube the watcher" session, 2026-12-21. Every number is 
 
 How step 2 got there (seed 1, real scrambles): 0 of 1000 before c89abdc; 513 with the page's phase 1 and 2 cases (e36b3a00); 984 with the blocked-turn and flat-on-yellow cases (a370c04, 62ce6de9); 1000 with the last 16 freed (c2ff53d). Steps 3 to 5: 13 cubes stuck in 5c fixed in 9502c635; step 3's middle-layer fallback added in 856e56a8.
 
+## Step 2 as one list (the reader goes down the pictures from Picture 1)
+
+`python3 tools/bandaged-5x5/step2_list_search.py stuck 5000 <seed>` and `test "<page order>" 5000 1` on `main` b36e78a, cases version 8cecee7c (74 algs). Real scrambles, step 1 done by the beginner guide; the reader plays the first picture that matches with its outlines clear, then looks again from Picture 1.
+
+| 5000 cubes | Finished | Loop | Stuck |
+|---|---|---|---|
+| Seed 1 | 4998 | 2 (`1:899`, `1:1689`) | 0 |
+| Seed 2 | **5000** | 0 | 0 |
+| Seed 3 | 4999 | 1 (`3:2987`) | 0 |
+| Seed 1, 2 reader choices each (10000 tries) | 9997 | 3 (cubes 899, 1689) | 0 |
+
+All 3 loops are one group: 4 tiles down (1 flat, 3 standing); the pictures that match (s2-flat-L, s2-full-standing-L/R, s2-standing-L/R, s2-unblock-stand-L/R) are blocked, and no other step 2 alg is free there.
+
 ## Earlier results (model level)
 
 The numbers below are older. They let `model.py`'s own search functions do step 2 (`step2_phase1`, `step2_phase2`) and let any case play anywhere in 5c and 5d. They show what the model can do, **not** what a reader with the page can do. Keep them as a baseline for turn counts.
