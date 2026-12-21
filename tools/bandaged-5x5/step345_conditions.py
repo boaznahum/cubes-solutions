@@ -1,8 +1,8 @@
 """The check lists of conditions.py for steps 3-5 (ALG-RULES.md, rule 2), computed from the model's
 cases (the cells of each case's piece and its target), then tested on random cubes of each step:
 wherever a case's check holds (in any hold and set-up its conditions allow), its moves must make
-progress (the step's count of pieces home goes up). Also reports how often no case's check holds on
-an unfinished cube: the "or" parts of the page's text the format can't say yet.
+progress (the step's count of pieces home goes up). The page's "or" parts (fallbacks(), any-of lists)
+are its way out when no main case fits; they only have to leave no unfinished cube without a case.
 
 Usage: python3 tools/bandaged-5x5/step345_conditions.py <guides/bandaged-5x5 folder> [n]
    prints the checks as Python, then the test.
@@ -23,6 +23,11 @@ NRM = {"U": (0, 1, 0), "D": (0, -1, 0), "F": (0, 0, 1), "B": (0, 0, -1), "R": (1
 
 def cl(pos, face):
     return CELLS[(pos, NRM[face])]
+
+
+def whole(slots):
+    """The white-edge halves at these slots home (white on top, side the face's colour)."""
+    return [t for k in slots for t in (f"{cl(m.SLOT5C[k], 'U')} = U", f"{cl(m.SLOT5C[k], k[0])} = {k[0]}")]
 
 
 # ------------------------------------------------------------------ the checks
@@ -54,7 +59,6 @@ def checks():
         top, side = (f"{cl(p, 'U')} = U", f"{cl(p, sideface(frm))} = F") if way == 1 else \
                     (f"{cl(p, sideface(frm))} = U", f"{cl(p, 'U')} = F")
         out["s5c-" + name.replace("'", "m")] = [top, side]
-    whole = lambda slots: [t for s in slots for t in (f"{cl(m.SLOT5C[s], 'U')} = U", f"{cl(m.SLOT5C[s], s[0])} = {s[0]}")]
     for name, setup, seq, way, frm, to in m.STEP5C_LAST:
         p = m.SLOT5C[frm]
         good = "BR" if to == "FR" else "BL"
@@ -65,6 +69,34 @@ def checks():
     for name, spot, src, seq in m.STEP5D:
         out["s5d-" + name.replace(" ", "-")] = [f"{spot} != F", f"{src} = F"]
     return out
+
+
+def fallbacks(main):
+    """The page's "or" parts: case id -> more lists, any one of which is enough."""
+    out = {
+        "s3-white-cross-dot-or": [["U13 != U", "U31 != U", "U35 != U", "U53 != U"]],      # a dot
+        # step 4: or the other face's tile belongs in front
+        "s4-left-front-and-left-face": [["L12 = F"]],
+        "s4-right-front-and-right-face": [["R14 = F"]],
+        # 5b: none on top, but the front-right side edge's upper half is wrong: a white half goes in
+        "s5b-right": [["not home F25", "U52 = U"], ["not home F25", "F12 = U"]],
+        # 5c part 1: none in the store, a wrong half in the front edge: a picture's moves for that place
+        "s5c-A": [["not home U54"]],
+        "s5c-Am": [["not home U52"]],
+        # 5c part 2: all 4 wrong: any picture's moves once
+        "s5c-S": [["not home U54", "not home U52", "not home U14", "not home U12"] + whole(["LF", "LB", "RF", "RB"])],
+    }
+    # 5d: none of the front's colour on top: the case done on the face that has it sends it up
+    for cid, chk in main.items():
+        if cid.startswith("s5d-"):
+            out[cid] = [[chk[0]]]
+    return out
+
+
+def combined():
+    main = checks()
+    fb = fallbacks(main)
+    return {cid: ([c] + fb[cid] if cid in fb else c) for cid, c in main.items()}
 
 
 # ------------------------------------------------------------------ the test (solve_test's check reader)
@@ -181,12 +213,11 @@ def run_test(chk, rng):
         for _ in range(N):
             s = make()
             sc = score(s)
-            any_case = False
+            any_case = any(True for cid in cs if cid in ALL for _ in tries(cid, ALL[cid], s))
             for cid in cs:
                 if cid not in chk:
                     continue
                 for seq in tries(cid, chk[cid], s):
-                    any_case = True
                     used[cid] += 1
                     if not progress(score, s, seq):
                         bad.append((cid, seq))
@@ -201,9 +232,11 @@ def run_test(chk, rng):
     return ok
 
 
+ALL = combined()
+
 if __name__ == "__main__":
     chk = checks()
     print("# checks (paste into conditions.py)")
-    for cid, c in chk.items():
+    for cid, c in ALL.items():
         print(f"    {cid!r}: {c!r},")
     sys.exit(0 if run_test(chk, random.Random(3)) else 1)
