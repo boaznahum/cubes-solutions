@@ -70,10 +70,14 @@ def cases():
         what = {"full-standing": "standing, the place behind full", "full-flat": "flat on white, the place behind full",
                 "two-yellow": "two tiles flat on yellow in one column"}[name[:-2]]
         add("2", f"s2-{name}", f"{what}, {side}", seq)
-    for name, seq in m.STEP3:
-        add("3", "s3-" + re.sub(r"[^a-z0-9]+", "-", name).strip("-"), name, seq)
+    # page order since 2026-12-21 (Boaz: "swap step 3 and 4"): step 3 = model.STEP4 (tiles home),
+    # step 4 = model.STEP3 (finish the 3x3)
     for name, seq in m.STEP4.items():
-        add("4", "s4-" + re.sub(r"[^a-z0-9]+", "-", name).strip("-"), "swap, " + name, seq)
+        add("3", "s3-" + re.sub(r"[^a-z0-9]+", "-", name).strip("-"), "swap, " + name, seq)
+    for name, seq in m.STEP4_DOUBLE.items():
+        add("3", "s3-two-swaps", name, seq)
+    for name, seq in m.STEP3:
+        add("4", "s4-" + re.sub(r"[^a-z0-9]+", "-", name).strip("-"), name, seq)
     for name, *_, seq in m.STEP5A:
         add("5a", "s5a-" + name, name, seq)
     for name, *_, seq in m.STEP5B:

@@ -16,6 +16,8 @@ Page: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/ (all step
 
 On `main` now (commit 840250f, live): steps 1, 3, 4; step 2 with one tile down (six cases); step 5's plan, 5a (four cases plus the front-turn rule with `Fw`) and 5b (two cases, cube turned over). Every sequence is checked on the model (`python3 model.py` passes, `tools/guide-check.py` all OK).
 
+**Steps 3 and 4 swapped (2026-12-21 night, Boaz: "Any way swap"):** the page's step 3 is now the long tiles home (right after step 2, only the yellow layer kept) and step 4 is finish the 3x3. Same moves, same turns; plus a new case, two swaps at once `f2 Uw' f2 Uw f2` (`s3-two-swaps`; model's `STEP4_DOUBLE`, mean turns for this step over all 576 tile orders 22.2 -> 16.6). In `model.py` the tables keep their old names (`STEP3` = finish the 3x3, `STEP4` = tiles home); `algs.py` labels them by the page's numbers (ids `s3-*` = swaps, `s4-*` = finish the 3x3). `solve_test.py`'s `step3` / `step4` follow the page. Every `y` on the page now says which way it turns (Boaz: he always forgets). The plan list below still uses the old numbering.
+
 ## Open issues (updated 2026-12-21 evening)
 
 All steps are on `main`. The watcher's strict test (page algs only, each checked against its conditions) solves 1000/1000 real scrambles (seeds 1 and 2) and 4999/5000, the one stuck cube in step 2 (`TEST-RESULTS.md`). Sequence status on Boaz's cube: [`SEQUENCES.md`](SEQUENCES.md).
@@ -28,7 +30,7 @@ All steps are on `main`. The watcher's strict test (page algs only, each checked
 
 **Step 2 (step 2 session's):**
 
-5. The list's gaps: closed 2026-12-21 night with Pictures 10-12 and one more rule on Picture 2 (it looped). The list finishes 1500 of 1500 test cubes, three reader choices each, and the old stuck cube `full:1:1948` (it was stuck in the phase version). The watcher's run on thousands of cubes is under way.
+5. The list's gaps: closed 2026-12-21 night (Pictures 10-12, one more rule on Pictures 2 and 10). The watcher's run: 25,000 of 25,000 real cubes finish, and 10,000 of 10,000 runs with other reader choices; nothing stuck, no loop.
 6. A tile up the wrong way round: the model counts its place as empty, and the list pushes it out (every test cube ends with all 8 tiles the right way). The page doesn't say so yet, and a reader may take that place for full ("you better push it out", undecided).
 7. Boaz's held question: why no case for a tile standing right under the empty place (Picture 7b covers it).
 

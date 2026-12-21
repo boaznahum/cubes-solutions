@@ -35,18 +35,19 @@ Two sessions edit this file (step 2, and the rest of the guide): each changes on
 | 2 | Turn blocked: right / left place empty, a tile lying at the back of the side face or standing under the place: bring it up | `Fw d' Fw'` / `Fw' d Fw` | Not tried |
 | 2 | Turn blocked, last resort: tile lying at the left / right edge, the side face's place blocked | `Rw' Fw l Fw' Rw` / `Lw Fw' r' Fw Lw'` | Not tried |
 | 2 | Two tiles down (Boaz's photo, 2026-12-21) | `Dw2 l Dw l` | **Not confirmed** (2026-12-21: "The alg mess my cube but maybe I did a mistake") |
-| 3 | Middle layer, edge to the right | `Uw Rw Uw' Rw' Uw' Fw' Uw Fw` | Step done |
-| 3 | Middle layer, edge to the left | `Uw' Lw' Uw Lw Uw Fw Uw' Fw'` | Step done |
-| 3 | Top cross: a line | `Fw Rw Uw Rw' Uw' Fw'` | Step done |
-| 3 | Top cross: a dot or an L | `Fw Uw Rw Uw' Rw' Fw'` | Step done |
-| 3 | Top cross: side colours (swap front and left edges) | `Rw Uw Rw' Uw Rw Uw2 Rw' Uw` | Step done |
-| 3 | Top corners to their places | `Uw Rw Uw' Lw' Uw Rw' Uw' Lw` | Step done |
-| 3 | Top corners, the other way round | `Lw' Uw Rw Uw' Lw Uw Rw' Uw'` | Step done |
-| 3 | Turn a top corner | `(Rw' Dw' Rw Dw) ×2` | Step done |
-| 4 | Swap front and back, left of centre | `F2 r2 F2` | Step done |
-| 4 | Swap front and left face, left of centre | `F' Uw F' r2 F Uw' F` | Step done |
-| 4 | Swap front and back, right of centre | `F2 l2 F2` | Step done |
-| 4 | Swap front and right face, right of centre | `F Uw' F l2 F' Uw F'` | Step done |
+| 3 | Swap front and back, left of centre | `F2 r2 F2` | Step done (in the old order, after the 3x3) |
+| 3 | Swap front and left face, left of centre | `F' Uw F' r2 F Uw' F` | Step done (in the old order, after the 3x3) |
+| 3 | Swap front and back, right of centre | `F2 l2 F2` | Step done (in the old order, after the 3x3) |
+| 3 | Swap front and right face, right of centre | `F Uw' F l2 F' Uw F'` | Step done (in the old order, after the 3x3) |
+| 3 | Two swaps at once: left of centre front and right face, right of centre back and left face (new 2026-12-21) | `f2 Uw' f2 Uw f2` | Not tried |
+| 4 | Middle layer, edge to the right | `Uw Rw Uw' Rw' Uw' Fw' Uw Fw` | Step done |
+| 4 | Middle layer, edge to the left | `Uw' Lw' Uw Lw Uw Fw Uw' Fw'` | Step done |
+| 4 | Top cross: a line | `Fw Rw Uw Rw' Uw' Fw'` | Step done |
+| 4 | Top cross: a dot or an L | `Fw Uw Rw Uw' Rw' Fw'` | Step done |
+| 4 | Top cross: side colours (swap front and left edges) | `Rw Uw Rw' Uw Rw Uw2 Rw' Uw` | Step done |
+| 4 | Top corners to their places | `Uw Rw Uw' Lw' Uw Rw' Uw' Lw` | Step done |
+| 4 | Top corners, the other way round | `Lw' Uw Rw Uw' Lw Uw Rw' Uw'` | Step done |
+| 4 | Turn a top corner | `(Rw' Dw' Rw Dw) ×2` | Step done |
 | 5a | Yellow centre: X on the front | `D' r D f' D' r' D f` | Step done (2026-12-20: "I finished !!!") |
 | 5a | Yellow centre: T on the front | `D M' D' f D M D' f'` | Step done |
 | 5a | Yellow centre: X on white | `f2 Dw' r Dw f2 Dw' r' Dw` | Step done |

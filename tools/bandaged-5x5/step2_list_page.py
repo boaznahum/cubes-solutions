@@ -65,7 +65,7 @@ def section():
     out = ['''  <p><strong>The loop.</strong> Step 2 is one list of pictures, top to bottom:</p>
   <ol>
     <li>Hold yellow on top.</li>
-    <li>Look at ''' + P1 + '''. Turn the whole cube (<code>y</code>) and the bottom (<code>Dw</code>) to see if your cube can look like it.</li>
+    <li>Look at ''' + P1 + '''. Turn the whole cube (<code>y</code>: like <code>U</code>, round the yellow–white axis, so the right face comes to the front) and the bottom (<code>Dw</code>) to see if your cube can look like it.</li>
     <li>No match, or a tile in a red outline? Look at the next picture.</li>
     <li>A match with the red outlines clear: do its moves.</li>
     <li>Then look at the pictures again, from ''' + P1 + '''. Do a picture's moves only when your cube matches it.</li>

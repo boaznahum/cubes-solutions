@@ -569,6 +569,7 @@ _bg = M._beginner()
 NOW2_SEQ = "x2 " + M.wide(" ".join([_bg.EDGE_RIGHT, "U2", _bg.FRU, "U'", _bg.CYCLE, "U", _bg.EDGE_LEFT, "U",
                                     _bg.SWAP, "U2", _bg.EDGE_RIGHT, "U'", _bg.FUR])) + " x2"
 NOW2 = M.run(NOW2_SEQ, MIX, M.BARS, check=True)
+NOW3 = M.run(NOW2_SEQ, M.SOLVED, M.BARS, check=True)     # end of step 3: tiles home, the rest of the 3x3 still mixed
 assert all(NOW2[i] == MIX[i] for p in YELLOW_LAYER - CENTRES for i in M.PIECE_ST[p]), "yellow layer kept"
 
 
@@ -619,15 +620,15 @@ def nets_fig():
     W = fw + 28
     H = 2 * (3 * (5 * c + gap) + 40) + 10
     f = Fig(W, H, "Two unfolded cubes: the yellow face on top, then orange, blue, red and green in a row, "
-                  "white under blue. Top: now, at the end of step 2: only the yellow layer of the big 3x3 and "
-                  "the centres are in colour; the 8 edge-half long tiles (orange outline) are up, in grey. "
-                  "Bottom: the goal of step 3: on every face the 4 corners, the 4 edge middles and the centre "
-                  "in its colour; the 8 long tiles still up.")
-    f.text(W / 2, 22, "Now: end of step 2", 16, True)
-    net(f, NOW2, 14, 36, YELLOW_LAYER, outline=EDGE_TILE, c=c, gap=gap)
+                  "white under blue. Top: now, at the end of step 3: the yellow layer of the big 3x3, the "
+                  "centres and the 8 edge-half long tiles (orange outline) home are in colour. "
+                  "Bottom: the goal of step 4: on every face the 4 corners, the 4 edge middles and the centre "
+                  "in its colour; the long tiles still home.")
+    f.text(W / 2, 22, "Now: end of step 3", 16, True)
+    net(f, NOW3, 14, 36, TILES_KEEP, outline=EDGE_TILE, c=c, gap=gap)
     y2 = 36 + 3 * (5 * c + gap) + 30
-    f.text(W / 2, y2 - 12, "Goal of step 3: every face a solved 3x3", 16, True)
-    net(f, MIX, 14, y2 + 2, FRAME, outline=EDGE_TILE, c=c, gap=gap)
+    f.text(W / 2, y2 - 12, "Goal of step 4: every face a solved 3x3", 16, True)
+    net(f, M.SOLVED, 14, y2 + 2, STEP4_KEEP, outline=EDGE_TILE, c=c, gap=gap)
     f.save("nets3.svg")
 
 
@@ -705,6 +706,8 @@ def swap_arrow(f, a, b, bend):
 
 
 STEP4_KEEP = FRAME | EDGE_TILE
+# Page step 3 (tiles home, since 2026-12-21 before the 3x3 is finished): only the yellow layer and the tiles matter.
+TILES_KEEP = YELLOW_LAYER | EDGE_TILE
 FACE_POS = {"F": (0, 0, 1), "B": (0, 0, -1), "R": (1, 0, 0), "L": (-1, 0, 0)}
 
 
@@ -735,9 +738,9 @@ def swap_fig(name, key, title, label, cheat=False):
     if not cheat:
         f.text(w / 2, 22, title, 17, True)
     x1 = 12 + 4
-    cen = topfold(f, before, x1, top + 4, STEP4_KEEP, hot=hot_b, c=c)
+    cen = topfold(f, before, x1, top + 4, TILES_KEEP, hot=hot_b, c=c)
     x2 = 12 + size + mid + 4
-    topfold(f, after, x2, top + 4, STEP4_KEEP, hot=hot_b, c=c)
+    topfold(f, after, x2, top + 4, TILES_KEEP, hot=hot_b, c=c)
     # arrows from one tile's place to the other's, ending at the edge of the yellow face
     def edge_pt(wpos):
         x, y = cen[wpos]
@@ -800,7 +803,7 @@ def swap_view_fig(name, key, title, label):
     (fa, sa), (fb, sb) = M.STEP4_SWAP[key]
     wa, wb = place_wing(fa, sa), place_wing(fb, sb)
     hot = {wa, wb, PARTNER[wa], PARTNER[wb]}
-    show = lambda hp: hp in STEP4_KEEP
+    show = lambda hp: hp in TILES_KEEP
     hidden = fb if fb in ("B", "L") else None
     s, c, top = 15, 14, 40
     gw = 8.8 * s + 5 * c + 16                         # one group: the cube, and the flat face beside it
@@ -830,6 +833,44 @@ def swap_view_fig(name, key, title, label):
     ym = top + 5.3 * s
     for i, ln in enumerate(lines):
         f.text(mx, ym - 18 - 21 * (len(lines) - 1) + 21 * i, ln, 15, True, mono=True)
+    f.arrow(mx - 40, ym + 4, mx + 40)
+    f.save(name)
+
+
+def double_view_fig(name, title, label):
+    """Two swaps at once (page step 3): the front-right view for the front <-> right face pair, and the
+    left face and the back drawn flat beside it (as seen turned to the front) for the other pair."""
+    key, seq = list(M.STEP4_DOUBLE.items())[0]
+    before, after = swap_states(seq)
+    ((fa, sa), (fb, sb)), ((fc, sc), (fd, sd)) = M.STEP4_DOUBLE_SWAP[key]
+    wa, wb, wc, wd = (place_wing(x, y) for x, y in ((fa, sa), (fb, sb), (fc, sc), (fd, sd)))
+    hot = {w for w in (wa, wb, wc, wd)} | {PARTNER[w] for w in (wa, wb, wc, wd)}
+    show = lambda hp: hp in TILES_KEEP
+    s, c, top = 15, 14, 40
+    gw = 8.8 * s + 2 * (5 * c) + 30
+    mid = 120
+    w = int(2 * gw + mid + 24)
+    h = int(top + 10.4 * s + 40)
+    f = Fig(w, h, label)
+    f.text(w / 2, 22, title, 17, True)
+    for gi, st in enumerate((before, after)):
+        gx = 12 + gi * (gw + mid)
+        ox, oy = gx + 4.4 * s, top + 5.3 * s
+        cube(f, st, ox, oy, s, hot=hot, show=show)
+        mids = lambda p: tuple((face_pt(p, FACE_POS[M.tile_place(p)[0]])[i] + face_pt(PARTNER[p], FACE_POS[M.tile_place(p)[0]])[i]) / 2 for i in range(3))
+        pa, pb = proj(mids(wa), ox, oy, s), proj(mids(wb), ox, oy, s)
+        px, py = gx + 8.8 * s + 10, top + 2.2 * s
+        cl = face_panel(f, st, "L", px, py, c, hot=hot, show=show, label="left face\n(turned to front)")
+        cb = face_panel(f, st, "B", px + 5 * c + 18, py, c, hot=hot, show=show, label="back\n(turned round)")
+        cells = {**cl, **cb}
+        pc = tuple((cells[wc][i] + cells[PARTNER[wc]][i]) / 2 for i in range(2))
+        pd = tuple((cells[wd][i] + cells[PARTNER[wd]][i]) / 2 for i in range(2))
+        if gi == 0:
+            swap_arrow(f, pa, pb, -1.3 * s)
+            swap_arrow(f, pc, pd, -0.9 * s)
+    mx = 12 + gw + mid / 2
+    ym = top + 5.3 * s
+    f.text(mx, ym - 18, seq, 15, True, mono=True)
     f.arrow(mx - 40, ym + 4, mx + 40)
     f.save(name)
 
@@ -1434,11 +1475,18 @@ def main():
     goal_new("goal2.svg", MIX, YELLOW_LAYER, "Goal of step 2: the yellow layer, and the 8 edge-half long tiles "
              "(orange outline) up next to yellow, in any colour. Grey pieces don't matter yet.", "Goal of step 2",
              outline=EDGE_TILE)
-    goal_new("goal3.svg", MIX, FRAME, "Goal of step 3: every face's corners, edge middles and centre in its "
-             "colour, like a solved 3x3; the 8 edge-half long tiles (orange outline) still up, in any colour.",
-             "Goal of step 3", outline=EDGE_TILE)
-    goal_new("goal4.svg", M.SOLVED, STEP4_KEEP, "Goal of step 4: the top two rows of every side face solved: "
-             "five long tiles of the face's colour. Grey pieces don't matter yet.", "Goal of step 4")
+    goal_new("goal3.svg", NOW3, TILES_KEEP, "Goal of step 3: the yellow layer, and the top two rows of every "
+             "side face solved: five long tiles of the face's colour. The rest of the 3x3 and the small pieces "
+             "are grey: they don't matter yet.", "Goal of step 3")
+    goal_new("goal4.svg", M.SOLVED, STEP4_KEEP, "Goal of step 4: every face's corners, edge middles and centre in "
+             "its colour, like a solved 3x3, and the long tiles still home. Grey pieces don't matter yet.",
+             "Goal of step 4")
+    double_view_fig("swap-double.svg", "Two swaps at once",
+                    "Seen from the front and right; the front is the left half, marked front; beside it the left face "
+                    "and the back drawn flat, as you see them turned to the front. Before: the long tiles left of "
+                    "centre on the front and the right face are swapped, and the long tiles right of centre on the "
+                    "back and the left face are swapped (thick outlines, two two-headed arrows). "
+                    + list(M.STEP4_DOUBLE.values())[0] + ". After: all four on their own faces.")
     nets_fig()
     for nm, key, title in SWAP_FIGS:
         (fa, sa), (fb, sb) = M.STEP4_SWAP[key]
