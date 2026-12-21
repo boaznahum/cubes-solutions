@@ -2,6 +2,25 @@
 
 Page: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/ (all steps on the page; open issues below).
 
+## Start here (state 2026-12-21, late night; everything below this box is history and design notes)
+
+**The page's order (on `main`, live):** 1 yellow layer (3x3 beginner, two-layer turns) · 2 long tiles up (one ordered list of 13 pictures) · 3 long tiles home (swaps, incl. two-at-once `f2 Uw' f2 Uw f2`) · 4 yellow centres · 5 finish the 3x3 (cube turned over, stays over) · 6 small pieces, turned over: 6a side edges, 6b white edges (+ parity: `u`, then 6a and 6b again), 6c last centres.
+
+**Names: the page numbers vs the code.** Alg ids in `algs.json` / `data-alg` follow the page (`s2-*`, `s3-*`, `s4-*` yellow centres, `s5-*` finish 3x3, `s6a-*`, `s6b-*`, `s6c-*`). The code keeps the old names: `model.py` `STEP3` = finish the 3x3, `STEP4`/`STEP4_DOUBLE` = tiles home, `STEP5A` = yellow centres, `STEP5B/5C/5D` = 6a/6b/6c; `solve_test.py` `step3` = tiles home, `step5a` = page 4, `step4` = page 5, `step5b/c/d` = 6a/b/c; picture files `s5a-*`, `s5c-*`, `goal5b/5c/5d` likewise. `goal3/4/5.svg` follow the page.
+
+**Sessions (Boaz runs several at once):** step 2 has its own session (prompt `HANDOFF-step2.md`); the **watcher** runs the big tests (`solve_test.py`, page algs only, rules in `ALG-RULES.md`) and writes `TEST-RESULTS.md`; a **video** session makes short videos (`tools/bandaged-5x5/video/` on its branch) and must check its script against this page's story; this guide's other steps had a design session. Design sessions build and push; the watcher tests.
+
+**Before pushing:** `python3 model.py` (all ok), `python3 algs.py` (page ↔ `algs.json`), `python3 figures.py` then bump `?v=`, `python3 tools/guide-check.py`, `NODE_PATH=$(npm root -g) node tools/contents-links.js`, and for the sheet `node tools/cheat-sheet-fit.js`. A quick smoke test: `python3 solve_test.py 10 --no-cache` (big runs are the watcher's). To look at pictures: `node tools/bandaged-5x5/shot.js OUTDIR name ...`. Boaz reviews a preview (a private Claude artifact of the page with inlined pictures) and says "push" before `main`.
+
+**Open:**
+1. Watcher's 1000/5000-cube run on the new order (main 466937c, algs 5f5484c4): results to come in `TEST-RESULTS.md`.
+2. Hidden faces as step 2's "shadow" everywhere (see "Hidden faces" below): step 3 done; the rest of the guide, the cheat sheet, and whether CLAUDE.md's "no x-ray view" rule changes for other guides: ask Boaz.
+3. Cheat sheet: steps 1-5 are on it (4 and 5 in the new order); 6a-6c still to add, **only once Boaz says the guide is finished**.
+4. Not yet tried on Boaz's cube: 6b parity, 6c, the two-swaps move (`SEQUENCES.md`).
+5. Step 6c is a third of all turns (one centre at a time): the place to look for fewer turns, if Boaz asks.
+
+---
+
 **Step 2 now (2026-12-21, evening, Boaz: "one list top to bottom"):** step 2 on the page is one ordered list of pictures (`model.STEP2_LIST`, checked by `check_step2_list`; pictures `img/s2l-*.svg` from `list_fig` in `figures.py`; page text written by `tools/bandaged-5x5/step2_list_page.py`). The reader looks from Picture 1 down, does the first picture that matches with its red outlines clear, then looks again from Picture 1. Each picture is labelled "puts a tile up" or "clears the way" (measured on real cubes). Following the list (`tools/bandaged-5x5/step2_list_search.py`) finished 293 of 300 real cubes; 7 get stuck: gaps still to close, then a big run by the watcher. The older step 2 cases (phases, flip, quarter turn, ...) stay in `algs.json` but are off the page, so the watcher can't use them. The paragraphs below describe the earlier phase version.
 
 **Step 2 state (2026-12-21, step 2 session):** the whole of step 2 is on the page on branch `claude/affectionate-albattani-0ddiwh` (on `main`): phase 1, phase 2 (one tile at a time, plus a tile flat on yellow with the front place full), "Phase 2: when a turn is blocked" (#step2-blocked) and two tiles down. `solve_test.py` with the page's algs only: 200/200 real scrambles solved. The watcher's 1000-cube run on a370c04 gave 984/1000 (16 stuck, all in step 2); with the moves added since (quarter turn without a tile condition, `Fw d' Fw'` / `Fw' d Fw`, the last-resort `Rw' Fw l Fw' Rw` / `Lw Fw' r' Fw Lw'`), the watcher's run on c2ff53d solved 1000/1000 on seed 1 and 1000/1000 on seed 2 (TEST-RESULTS.md). On `main` since 2026-12-21. See "Step 2 on the page" below.
