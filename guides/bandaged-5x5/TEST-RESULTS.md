@@ -19,16 +19,14 @@ How step 2 got there (seed 1, real scrambles): 0 of 1000 before c89abdc; 513 wit
 
 ## Step 2 as one list (the reader goes down the pictures from Picture 1)
 
-`python3 tools/bandaged-5x5/step2_list_search.py stuck 5000 <seed>` and `test "<page order>" 5000 1` on `main` b36e78a, cases version 8cecee7c (74 algs). Real scrambles, step 1 done by the beginner guide; the reader plays the first picture that matches with its outlines clear, then looks again from Picture 1.
+`python3 tools/bandaged-5x5/step2_list_search.py stuck 5000 <seed>` and `test "<page order>" 5000 1` on `main` a76f0ab, cases version 8b73662b (74 algs). Real scrambles, step 1 done by the beginner guide; the reader plays the first picture that matches with its outlines clear, then looks again from Picture 1.
 
 | 5000 cubes | Finished | Loop | Stuck |
 |---|---|---|---|
-| Seed 1 | 4998 | 2 (`1:899`, `1:1689`) | 0 |
-| Seed 2 | **5000** | 0 | 0 |
-| Seed 3 | 4999 | 1 (`3:2987`) | 0 |
-| Seed 1, 2 reader choices each (10000 tries) | 9997 | 3 (cubes 899, 1689) | 0 |
+| Seeds 1, 2, 3, 4, 5 | **5000 each (25000)** | 0 | 0 |
+| Seed 1, 2 reader choices each (10000 tries) | **10000** | 0 | 0 |
 
-All 3 loops are one group: 4 tiles down (1 flat, 3 standing); the pictures that match (s2-flat-L, s2-full-standing-L/R, s2-standing-L/R, s2-unblock-stand-L/R) are blocked, and no other step 2 alg is free there.
+Before (8cecee7c): 3 loops in 15000 cubes, all Picture 10 swapping two tiles back and forth; fixed in a40f1d3 (Picture 10 only when no tile stands right under the empty place). Mean 6.1 pictures played per cube.
 
 ## Earlier results (model level)
 
