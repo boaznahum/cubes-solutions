@@ -1,13 +1,13 @@
 {
- "version": "89d518ec",
+ "version": "5f5484c4",
  "steps": {
   "2": "e421f4d6",
   "3": "81c634b4",
-  "4": "8ae40afe",
-  "5a": "77510725",
-  "5b": "de09a362",
-  "5c": "54d057fb",
-  "5d": "a807e2dd"
+  "5": "effc0210",
+  "4": "c8336595",
+  "6a": "6978a228",
+  "6b": "35d7bbe0",
+  "6c": "418ca0dd"
  },
  "cases": [
   {
@@ -882,8 +882,8 @@
    "secret": "3ce054c1"
   },
   {
-   "step": "4",
-   "id": "s4-middle-layer-edge-to-the-right",
+   "step": "5",
+   "id": "s5-middle-layer-edge-to-the-right",
    "name": "middle layer, edge to the right",
    "moves": "Uw Rw Uw' Rw' Uw' Fw' Uw Fw",
    "conditions": {
@@ -910,11 +910,11 @@
      ]
     ]
    },
-   "secret": "079089b1"
+   "secret": "e504d259"
   },
   {
-   "step": "4",
-   "id": "s4-middle-layer-edge-to-the-left",
+   "step": "5",
+   "id": "s5-middle-layer-edge-to-the-left",
    "name": "middle layer, edge to the left",
    "moves": "Uw' Lw' Uw Lw Uw Fw Uw' Fw'",
    "conditions": {
@@ -931,11 +931,11 @@
      "U53 = L"
     ]
    },
-   "secret": "e8cf71eb"
+   "secret": "bbc331c3"
   },
   {
-   "step": "4",
-   "id": "s4-white-cross-line",
+   "step": "5",
+   "id": "s5-white-cross-line",
    "name": "white cross, line",
    "moves": "Fw Rw Uw Rw' Uw' Fw'",
    "conditions": {
@@ -954,11 +954,11 @@
      "U53 != U"
     ]
    },
-   "secret": "849ceb27"
+   "secret": "b9c98bdf"
   },
   {
-   "step": "4",
-   "id": "s4-white-cross-dot-or",
+   "step": "5",
+   "id": "s5-white-cross-dot-or",
    "name": "white cross, dot or L",
    "moves": "Fw Uw Rw Uw' Rw' Fw'",
    "conditions": {
@@ -985,11 +985,11 @@
      ]
     ]
    },
-   "secret": "0d6728c5"
+   "secret": "6f16ec77"
   },
   {
-   "step": "4",
-   "id": "s4-white-cross-swap-two-edges",
+   "step": "5",
+   "id": "s5-white-cross-swap-two-edges",
    "name": "white cross, swap two edges",
    "moves": "Rw Uw Rw' Uw Rw Uw2 Rw' Uw",
    "conditions": {
@@ -1032,11 +1032,11 @@
      ]
     ]
    },
-   "secret": "e09a8bad"
+   "secret": "7489dfe5"
   },
   {
-   "step": "4",
-   "id": "s4-white-corners-three-round",
+   "step": "5",
+   "id": "s5-white-corners-three-round",
    "name": "white corners, three round",
    "moves": "Uw Rw Uw' Lw' Uw Rw' Uw' Lw",
    "conditions": {
@@ -1061,11 +1061,11 @@
      ]
     ]
    },
-   "secret": "c2449701"
+   "secret": "c2168d17"
   },
   {
-   "step": "4",
-   "id": "s4-white-corners-three-round-the-other-way",
+   "step": "5",
+   "id": "s5-white-corners-three-round-the-other-way",
    "name": "white corners, three round the other way",
    "moves": "Lw' Uw Rw Uw' Lw Uw Rw' Uw'",
    "conditions": {
@@ -1082,11 +1082,11 @@
      "not place U51"
     ]
    },
-   "secret": "5ff6ba2a"
+   "secret": "6edb08bb"
   },
   {
-   "step": "4",
-   "id": "s4-twist-a-white-corner",
+   "step": "5",
+   "id": "s5-twist-a-white-corner",
    "name": "twist a white corner",
    "moves": "Rw' Dw' Rw Dw Rw' Dw' Rw Dw",
    "conditions": {
@@ -1100,11 +1100,11 @@
      "U55 != U"
     ]
    },
-   "secret": "460128b8"
+   "secret": "b1d159f9"
   },
   {
-   "step": "5a",
-   "id": "s5a-x-row4-R",
+   "step": "4",
+   "id": "s4-x-row4-R",
    "name": "x-row4-R",
    "moves": "D' r D f' D' r' D f",
    "conditions": {
@@ -1121,11 +1121,11 @@
      "U44 != U"
     ]
    },
-   "secret": "60c4e32e"
+   "secret": "96f6eab8"
   },
   {
-   "step": "5a",
-   "id": "s5a-x-row4-L",
+   "step": "4",
+   "id": "s4-x-row4-L",
    "name": "x-row4-L",
    "moves": "F' D' r D f' D' r' D Fw",
    "conditions": {
@@ -1142,11 +1142,11 @@
      "U44 != U"
     ]
    },
-   "secret": "fbc129aa"
+   "secret": "0863c7d9"
   },
   {
-   "step": "5a",
-   "id": "s5a-x-white",
+   "step": "4",
+   "id": "s4-x-white",
    "name": "x-white",
    "moves": "f2 Dw' r Dw f2 Dw' r' Dw",
    "conditions": {
@@ -1163,11 +1163,11 @@
      "U44 != U"
     ]
    },
-   "secret": "ab01cf5c"
+   "secret": "e9143922"
   },
   {
-   "step": "5a",
-   "id": "s5a-t-row4",
+   "step": "4",
+   "id": "s4-t-row4",
    "name": "t-row4",
    "moves": "D M' D' f D M D' f'",
    "conditions": {
@@ -1184,11 +1184,11 @@
      "U43 != U"
     ]
    },
-   "secret": "266f33a3"
+   "secret": "daa4d029"
   },
   {
-   "step": "5a",
-   "id": "s5a-t-row3-R",
+   "step": "4",
+   "id": "s4-t-row3-R",
    "name": "t-row3-R",
    "moves": "F D M' D' f D M D' Fw'",
    "conditions": {
@@ -1205,11 +1205,11 @@
      "U43 != U"
     ]
    },
-   "secret": "f4bcfb68"
+   "secret": "31e7545d"
   },
   {
-   "step": "5a",
-   "id": "s5a-t-row3-L",
+   "step": "4",
+   "id": "s4-t-row3-L",
    "name": "t-row3-L",
    "moves": "F' D M' D' f' D M D' Fw",
    "conditions": {
@@ -1226,11 +1226,11 @@
      "U43 != U"
     ]
    },
-   "secret": "fc10b098"
+   "secret": "ef03165d"
   },
   {
-   "step": "5a",
-   "id": "s5a-t-white",
+   "step": "4",
+   "id": "s4-t-white",
    "name": "t-white",
    "moves": "D2 Lw2 f2 Lw2 D2 Lw2 f2 Lw2",
    "conditions": {
@@ -1247,11 +1247,11 @@
      "U43 != U"
     ]
    },
-   "secret": "568096b2"
+   "secret": "1abd126c"
   },
   {
-   "step": "5b",
-   "id": "s5b-right",
+   "step": "6a",
+   "id": "s6a-right",
    "name": "right",
    "moves": "U' f U F' U' f' U F",
    "conditions": {
@@ -1278,11 +1278,11 @@
      ]
     ]
    },
-   "secret": "7082097c"
+   "secret": "4cbb17a3"
   },
   {
-   "step": "5b",
-   "id": "s5b-left",
+   "step": "6a",
+   "id": "s6a-left",
    "name": "left",
    "moves": "U f' U' F U f U' F'",
    "conditions": {
@@ -1299,11 +1299,11 @@
      "U54 = L"
     ]
    },
-   "secret": "60c763c1"
+   "secret": "08b3dbcc"
   },
   {
-   "step": "5c",
-   "id": "s5c-A",
+   "step": "6b",
+   "id": "s6b-A",
    "name": "LF to FR, forwards",
    "moves": "R' F R f R' F' R f'",
    "conditions": {
@@ -1323,11 +1323,11 @@
      ]
     ]
    },
-   "secret": "5225d370"
+   "secret": "00c8729b"
   },
   {
-   "step": "5c",
-   "id": "s5c-A2",
+   "step": "6b",
+   "id": "s6b-A2",
    "name": "RF to FR, backwards",
    "moves": "f R' F R f' R' F' R",
    "conditions": {
@@ -1347,11 +1347,11 @@
      ]
     ]
    },
-   "secret": "d27515a1"
+   "secret": "deed243b"
   },
   {
-   "step": "5c",
-   "id": "s5c-B",
+   "step": "6b",
+   "id": "s6b-B",
    "name": "RB to FR, forwards",
    "moves": "L F' L' b L F L' b'",
    "conditions": {
@@ -1371,11 +1371,11 @@
      ]
     ]
    },
-   "secret": "d53053f4"
+   "secret": "fe4c8546"
   },
   {
-   "step": "5c",
-   "id": "s5c-B2",
+   "step": "6b",
+   "id": "s6b-B2",
    "name": "LB to FR, backwards",
    "moves": "b L F' L' b' L F L'",
    "conditions": {
@@ -1395,11 +1395,11 @@
      ]
     ]
    },
-   "secret": "3073c811"
+   "secret": "b20d61da"
   },
   {
-   "step": "5c",
-   "id": "s5c-Am",
+   "step": "6b",
+   "id": "s6b-Am",
    "name": "RF to FL, forwards",
    "moves": "L F' L' f' L F L' f",
    "conditions": {
@@ -1419,11 +1419,11 @@
      ]
     ]
    },
-   "secret": "5839d3fc"
+   "secret": "1ee5b9b2"
   },
   {
-   "step": "5c",
-   "id": "s5c-Am2",
+   "step": "6b",
+   "id": "s6b-Am2",
    "name": "LF to FL, backwards",
    "moves": "f' L F' L' f L F L'",
    "conditions": {
@@ -1443,11 +1443,11 @@
      ]
     ]
    },
-   "secret": "0f58b1b7"
+   "secret": "1ee0cdae"
   },
   {
-   "step": "5c",
-   "id": "s5c-Bm",
+   "step": "6b",
+   "id": "s6b-Bm",
    "name": "LB to FL, forwards",
    "moves": "R' F R b' R' F' R b",
    "conditions": {
@@ -1467,11 +1467,11 @@
      ]
     ]
    },
-   "secret": "e1928d1e"
+   "secret": "61aef5c4"
   },
   {
-   "step": "5c",
-   "id": "s5c-Bm2",
+   "step": "6b",
+   "id": "s6b-Bm2",
    "name": "RB to FL, backwards",
    "moves": "b' R' F R b R' F' R",
    "conditions": {
@@ -1491,11 +1491,11 @@
      ]
     ]
    },
-   "secret": "9623c6da"
+   "secret": "1f018e94"
   },
   {
-   "step": "5c",
-   "id": "s5c-S",
+   "step": "6b",
+   "id": "s6b-S",
    "name": "part 2, BL to FR, forwards",
    "moves": "r' U' r R' F R f R' F' R f' r' U r",
    "conditions": {
@@ -1536,11 +1536,11 @@
      ]
     ]
    },
-   "secret": "bda821aa"
+   "secret": "6b65af2c"
   },
   {
-   "step": "5c",
-   "id": "s5c-S2",
+   "step": "6b",
+   "id": "s6b-S2",
    "name": "part 2, FL to FR, backwards",
    "moves": "r' U' r f R' F R f' R' F' R r' U r",
    "conditions": {
@@ -1581,11 +1581,11 @@
      ]
     ]
    },
-   "secret": "21d9ae41"
+   "secret": "5bbde412"
   },
   {
-   "step": "5c",
-   "id": "s5c-Sm",
+   "step": "6b",
+   "id": "s6b-Sm",
    "name": "part 2, BR to FL, forwards",
    "moves": "l U l' L F' L' f' L F L' f l U' l'",
    "conditions": {
@@ -1626,11 +1626,11 @@
      ]
     ]
    },
-   "secret": "44094e41"
+   "secret": "73b7682d"
   },
   {
-   "step": "5c",
-   "id": "s5c-Sm2",
+   "step": "6b",
+   "id": "s6b-Sm2",
    "name": "part 2, FR to FL, backwards",
    "moves": "l U l' f' L F' L' f L F L' l U' l'",
    "conditions": {
@@ -1671,11 +1671,11 @@
      ]
     ]
    },
-   "secret": "99696789"
+   "secret": "1560a97e"
   },
   {
-   "step": "5c",
-   "id": "s5c-parity",
+   "step": "6b",
+   "id": "s6b-parity",
    "name": "parity: then 5b and 5c again",
    "moves": "u",
    "conditions": {
@@ -1966,11 +1966,11 @@
      ]
     ]
    },
-   "secret": "f58ec565"
+   "secret": "0d9ee914"
   },
   {
-   "step": "5d",
-   "id": "s5d-x",
+   "step": "6c",
+   "id": "s6c-x",
    "name": "x",
    "moves": "U f u' f' U' f u f'",
    "conditions": {
@@ -1992,11 +1992,11 @@
      ]
     ]
    },
-   "secret": "81050794"
+   "secret": "47806623"
   },
   {
-   "step": "5d",
-   "id": "s5d-x-mirror",
+   "step": "6c",
+   "id": "s6c-x-mirror",
    "name": "x mirror",
    "moves": "U' f' u f U f' u' f",
    "conditions": {
@@ -2018,11 +2018,11 @@
      ]
     ]
    },
-   "secret": "384f8e33"
+   "secret": "28850bae"
   },
   {
-   "step": "5d",
-   "id": "s5d-t-row-2",
+   "step": "6c",
+   "id": "s6c-t-row-2",
    "name": "t row 2",
    "moves": "U S u' S' U' S u S'",
    "conditions": {
@@ -2044,11 +2044,11 @@
      ]
     ]
    },
-   "secret": "11388799"
+   "secret": "c5adda76"
   },
   {
-   "step": "5d",
-   "id": "s5d-t-row-3",
+   "step": "6c",
+   "id": "s6c-t-row-3",
    "name": "t row 3",
    "moves": "U f E f' U' f E' f'",
    "conditions": {
@@ -2070,11 +2070,11 @@
      ]
     ]
    },
-   "secret": "16581aa4"
+   "secret": "fb59f428"
   },
   {
-   "step": "5d",
-   "id": "s5d-t-row-3-mirror",
+   "step": "6c",
+   "id": "s6c-t-row-3-mirror",
    "name": "t row 3 mirror",
    "moves": "U' f' E' f U f' E f",
    "conditions": {
@@ -2096,7 +2096,7 @@
      ]
     ]
    },
-   "secret": "3e5e47aa"
+   "secret": "b6073b4c"
   }
  ]
 }
