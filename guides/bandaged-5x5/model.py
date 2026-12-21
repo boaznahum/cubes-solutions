@@ -1126,18 +1126,41 @@ def check_step2_two():
         assert empty == {("F", "L"), other}, other
         assert {(loc[p], loc[q]) for p, q in EDGE_TILES if now[tile_place(p)] is None} == STEP2_TWO_DOWN
         assert not legal("l' Dw2 l Dw2 l", st, BARS)
+        standing0, flat0 = (next(p for p, q in EDGE_TILES if loc[p] == w) for w in ((1, -2, 2), (-2, -2, 1)))
+        # the page's "why it's stuck": the flat tile blocks l, the standing tile blocks D and d
+        assert not allowed(st, "l", BARS) and not allowed(st, "D", BARS) and not allowed(st, "d", BARS)
+        assert legal("Dw2 l", st, BARS)   # Dw2 unblocks l
+        # no single turn only unblocks: each one that moves the flat tile also moves the standing
+        # tile or a piece of the top face (or is blocked)
+        for base in ("U", "D", "L", "R", "F", "B", "u", "d", "l", "r", "f", "b", "Uw", "Dw", "Lw",
+                     "Rw", "Fw", "Bw", "M", "E", "S"):
+            for mv in (base, base + "'", base + "2"):
+                if not allowed(st, mv, BARS):
+                    continue
+                l2 = where(run(mv, st))
+                if l2[flat0] != loc[flat0]:
+                    assert l2[standing0] != loc[standing0] or any(l2[p] != loc[p] for p in POSITIONS if loc[p][1] == 2), mv
+        standing, flat = (p for p, q in EDGE_TILES if loc[p] in ((1, -2, 2), (-2, -2, 1)))
+        if loc[standing] != (1, -2, 2):
+            standing, flat = flat, standing
         ref = where(st)
         st = run(STEP2_TWO, st, BARS, check=True)
         loc = where(st)
         assert all(loc[p] == ref[p] for p in top)
         now2 = tile_places(st)
         assert ("F", "L") in now2.values()
-        assert sum(v is None for v in now2.values()) <= 1   # at most one tile still down (any one)
+        # both tiles up; if the other empty place wasn't the back's right one, its tile is down,
+        # standing on the front left of centre
+        assert now2[tile_place(standing)] and now2[tile_place(flat)]
+        down2 = [(p, q) for p, q in EDGE_TILES if now2[tile_place(p)] is None]
+        assert len(down2) == (0 if other == ("B", "R") else 1)
+        for p, q in down2:
+            assert (loc[p], loc[q]) == ((-1, -2, 2), (-1, -1, 2))
         if None in now2.values():
             st, moves = step2_one(st)
         assert None not in tile_places(st).values()
-    print(f"ok  step 2, two tiles down (Boaz's cube): the one-tile case is blocked; {STEP2_TWO} puts the standing "
-          f"tile up, then the one-tile rule finishes (all {len(STEP2_TWO_MAKE)} places the other empty place can be)")
+    print(f"ok  step 2, two tiles down (Boaz's cube): the one-tile case is blocked; {STEP2_TWO} (Dw2 unblocks l) puts both tiles "
+          f"up, then the one-tile rule finishes (all {len(STEP2_TWO_MAKE)} places the other empty place can be)")
 
 
 def check_step3():

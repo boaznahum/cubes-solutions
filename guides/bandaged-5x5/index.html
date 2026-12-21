@@ -161,11 +161,13 @@
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h3 id="step2-two">Two tiles down</h3>
-  <p>One case so far, from Boaz's cube. The empty place is on the front, left of centre. Under it, one tile <strong>stands</strong> in the front's bottom two rows, right of centre. The other lies <strong>flat on white</strong> across the left edge, in the second row from the front edge. That flat tile blocks the <code>l</code> turns, so the one-tile moves <code>l' Dw2 l Dw2 l</code> can't be done.</p>
+  <p>One case so far, from Boaz's cube. The empty place is on the front, left of centre. Under it, one tile <strong>stands</strong> in the front's bottom two rows, right of centre. The other lies <strong>flat on white</strong> across the left edge, in the second row from the front edge.</p>
+  <p><strong>Why it's stuck:</strong> each tile blocks the other's one-tile moves. The flat tile blocks <code>l</code>, so <code>l' Dw2 l Dw2 l</code> can't be done for the standing tile. The standing tile blocks <code>D</code> and <code>d</code>, so <code>Fw' d' Fw</code> can't be done for the flat one. And no short move only unblocks: every turn that moves the flat tile also moves the standing one or something on top.</p>
   <ol>
     <li>Hold yellow on top, the empty place in front.</li>
-    <li>Do <code>Dw2 l Dw l</code>. <code>Dw2</code> first moves the flat tile out of the way of <code>l</code>. Then the standing tile goes up into the empty place.</li>
-    <li>Now at most one tile is down (not always the flat one). Put it up with the one-tile moves above.</li>
+    <li><strong>Unblock:</strong> <code>Dw2</code>. Both tiles go to the back half; the flat tile is now out of <code>l</code>'s way.</li>
+    <li><strong>Bring it up:</strong> <code>l Dw l</code>. The first <code>l</code> lifts the standing tile over the top (the yellow layer looks broken for a moment); <code>Dw</code> puts the flat tile under the <code>l</code> column; the last <code>l</code> drops the standing tile into the empty place and lifts the flat tile up at the back. Yellow is whole again.</li>
+    <li>Both tiles are now up. If the second empty place was not on the back, right of centre, the tile that was there is now down (standing on the front, left of centre): put it up with the one-tile moves above.</li>
   </ol>
   <figure style="max-width:470px"><img src="img/s2-two-down.svg?v=1221g" alt="Seen from the front and right, with the bottom (white) drawn below, top tipped away. Before: the empty place is left of centre in the front's top two rows; one tile (orange outline) stands in the front's bottom two rows, right of centre; another lies flat on white across the left edge, in the second row from the front edge. An orange arrow takes the standing tile up. Dw2 l Dw l. After: that tile stands in the place; at most one tile is still down (orange outline)."><figcaption>Two tiles down: <code>Dw2 l Dw l</code>, then the one-tile moves for the tile still down.</figcaption></figure>
   <p>Checked on the model for every face the other empty place can be on. <strong>Not tried on the real puzzle yet.</strong> Another two-tiles-down case: send a photo.</p>
