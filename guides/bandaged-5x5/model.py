@@ -1333,6 +1333,167 @@ def check_step5b(n=60, seed=5):
           f"the recipe puts the 4 side-edge halves home on {n} mixes ({min(counts)}-{max(counts)} cases), then one U turn")
 
 
+
+# ---- step 5c: the white edges (8 halves), held as in 5b (z2: yellow at the bottom, blue in front, white
+# on top). Every short sequence that moves only white edge halves is "set up, inner turn, undo" and moves
+# 3 halves in 3 different edges. So: part 1 fills the front and back edges from the left and right ones
+# (the cube turned round, y2, for the back edge); part 2 turns the cube (y) so the last two edges are in
+# front and behind, and brings their halves round with a set-up that reuses part 1's sequences.
+# Slot names (held): FR = the front edge's right half, RF = the right edge's front half, and so on.
+SLOT5C = {"FR": (1, 2, 2), "FL": (-1, 2, 2), "RF": (2, 2, 1), "RB": (2, 2, -1),
+          "BR": (1, 2, -2), "BL": (-1, 2, -2), "LF": (-2, 2, 1), "LB": (-2, 2, -1)}
+STEP5C_SEQ = {"A": "R' F R f R' F' R f'", "B": "L F' L' b L F L' b'"}
+STEP5C_SEQ["A'"] = mirror(STEP5C_SEQ["A"])     # L F' L' f' L F L' f
+STEP5C_SEQ["B'"] = mirror(STEP5C_SEQ["B"])     # R' F R b' R' F' R b
+STEP5C = [
+    # (name, sequence, times, from, to): white on top -> once; white on the side -> twice
+    ("A", "A", 1, "LF", "FR"), ("A2", "A", 2, "RF", "FR"), ("B", "B", 1, "RB", "FR"), ("B2", "B", 2, "LB", "FR"),
+    ("A'", "A'", 1, "RF", "FL"), ("A'2", "A'", 2, "LF", "FL"), ("B'", "B'", 1, "LB", "FL"), ("B'2", "B'", 2, "RB", "FL"),
+]
+STEP5C_SETUP = {"FR": ("r' U' r", "A"), "FL": ("l U l'", "A'")}   # part 2: the good half at the back right / left
+STEP5C_LAST = [
+    # (name, set-up, sequence, times, from, to)
+    ("S", "r' U' r", "A", 1, "BL", "FR"), ("S2", "r' U' r", "A", 2, "FL", "FR"),
+    ("S'", "l U l'", "A'", 1, "BR", "FL"), ("S'2", "l U l'", "A'", 2, "FR", "FL"),
+]
+
+
+def step5c_moves(seq, times, setup=""):
+    body = " ".join([STEP5C_SEQ[seq]] * times)
+    return f"{setup} {body} {invert(setup)}" if setup else body
+
+
+def _slot_cycle(seq, base):
+    """Where the half in each top slot goes: {from: to}, from slot names; asserts nothing else moves."""
+    st = run(seq, base, BARS, check=True)
+    moved = {p for p in POSITIONS if any(st[i] != base[i] for i in PIECE_ST[p])}
+    assert moved <= set(SLOT5C.values()), (seq, moved)
+    name = {v: k for k, v in SLOT5C.items()}
+    lb, ls = where(base), where(st)
+    inv = {v: k for k, v in lb.items()}
+    return {name[p]: name[ls[inv[p]]] for p in SLOT5C.values() if ls[inv[p]] != p}
+
+
+def check_step5c(n=60, seed=5):
+    S0 = run(HOLD5B)
+    white = (0, -1, 0)                  # a white sticker's home normal
+    # each sequence moves 3 white edge halves, nothing else, never blocked, after any U turn
+    cyc = {}
+    for name, seq, times, src, tgt in STEP5C:
+        for pre in ("", "U", "U2", "U'"):
+            base = run(pre, S0) if pre else S0
+            c = _slot_cycle(step5c_moves(seq, times), base)
+            assert len(c) == 3 and c[src] == tgt, (name, pre, c)
+        cyc[name] = c
+        # the reader's rule: the half that goes in shows white on top -> once, on the side -> twice
+        before = run(invert(step5c_moves(seq, times)), S0)
+        up = seen_colour(before, SLOT5C[src], (0, 1, 0)) == white
+        assert up == (times == 1), (name, up)
+        assert not set(c) & {"BR", "BL"}, name            # part 1 never touches the back edge
+    for name, setup, seq, times, src, tgt in STEP5C_LAST:
+        for pre in ("", "U", "U2", "U'"):
+            base = run(pre, S0) if pre else S0
+            c = _slot_cycle(step5c_moves(seq, times, setup), base)
+            assert len(c) == 3 and c[src] == tgt and set(c) <= {"FR", "FL", "BR", "BL"}, (name, pre, c)
+        cyc[name] = c
+        # after the set-up the half is where part 1's rule sees it (white on top -> once)
+        mid = run(setup, run(invert(step5c_moves(seq, times, setup)), S0))
+        inner = [k for k in STEP5C if k[1] == seq and k[2] == times][0]
+        assert (seen_colour(mid, SLOT5C[inner[3]], (0, 1, 0)) == white) == (times == 1), name
+        before = run(invert(step5c_moves(seq, times, setup)), S0)
+        assert (seen_colour(before, SLOT5C[src], (0, 1, 0)) == white) == (times == 1), name
+    MOVES5C = {k[0]: step5c_moves(k[1], k[2]) for k in STEP5C}
+    MOVES5C.update({k[0]: step5c_moves(k[2], k[3], k[1]) for k in STEP5C_LAST})
+    # the recipe, on every arrangement of the 8 halves (slot model built from the real moves above)
+    import itertools
+    Y = {}
+    lb, ls = where(S0), where(run("y", S0))
+    inv = {v: k for k, v in lb.items()}
+    nm = {v: k for k, v in SLOT5C.items()}
+    for k, p in SLOT5C.items():
+        Y[k] = nm[ls[inv[p]]]
+    def app(st, c):
+        return {c.get(s, s): p for s, p in st.items()}
+    def turn(st, k):
+        for _ in range(k % 4):
+            st = {Y[s]: Y[p] for s, p in st.items()}
+        return st
+    def at(st, p):
+        return next(s for s, q in st.items() if q == p)
+    YT = {0: "", 1: "y", 2: "y2", 3: "y'"}
+    def act(st, r, name, log):
+        s = turn(st, r)
+        log.append(" ".join(x for x in (YT[r % 4], MOVES5C[name], YT[-r % 4]) if x))
+        return turn(app(s, cyc[name]), -r)
+    def solve(st, log):
+        steps = 0
+        while True:                                 # part 1: the front and back edges
+            for r in (0, 2):
+                s = turn(st, r)
+                hit = [k for k in STEP5C if s[k[4]] != k[4] and at(s, k[4]) == k[3]]
+                if hit:
+                    st = act(st, r, hit[0][0], log)
+                    break
+            else:
+                for r, t, k in ((0, "FR", "A"), (0, "FL", "A'"), (2, "FR", "A"), (2, "FL", "A'")):
+                    if turn(st, r)[t] != t:         # a wrong half in the front or back edge: push it out
+                        st = act(st, r, k, log)
+                        break
+                else:
+                    break
+            steps += 1
+            assert steps < 12, "5c part 1 does not end"
+        assert all(st[k] == k for k in ("FR", "FL", "BR", "BL")), "5c part 1"
+        st = turn(st, 1)                            # part 2: the last two edges in front and behind
+        log.append("y")
+        for _ in range(3):
+            if sum(st[k] != k for k in SLOT5C) <= 2:     # done, or parity: two halves swapped
+                return st, steps
+            for r in (0, 2):
+                s = turn(st, r)
+                good = [k for k in ("BR", "BL") if s[k] == k]
+                if good:
+                    tgt = "FR" if good[0] == "BR" else "FL"
+                    case = [c for c in STEP5C_LAST if c[5] == tgt and at(s, tgt) == c[4]][0]
+                    st = act(st, r, case[0], log)
+                    break
+            else:                                   # all four wrong: any part-2 case first
+                st = act(st, 0, "S", log)
+            steps += 1
+        return st, steps
+    names = list(SLOT5C)
+    worst, swapped = 0, 0
+    for perm in itertools.permutations(range(8)):
+        st = {names[i]: names[perm[i]] for i in range(8)}
+        odd = sum(1 for i in range(8) for j in range(i) if perm[j] > perm[i]) % 2
+        end, steps = solve(st, [])
+        wrong = [k for k in names if end[k] != k]
+        if odd:
+            assert len(wrong) == 2, wrong     # parity: two halves left swapped
+            swapped += 1
+        else:
+            assert not wrong, (st, end)
+            worst = max(worst, steps)
+    # and the same recipe, replayed on the real model, on mixes
+    rng = random.Random(seed)
+    for _ in range(n):
+        st = S0
+        for _ in range(20):
+            c = rng.choice(["", "y", "y2", "y'", "U", "U'"])
+            m = step5c_moves(rng.choice(["A", "B", "A'", "B'"]), 1)
+            st = run(f"{c} {m} {invert(c)}".strip(), st, BARS, check=True)
+        lb, ls = where(S0), where(st)
+        slots = {nm[ls[hp]]: nm[p] for hp, p in lb.items() if p in nm}
+        log = []
+        solve(slots, log)
+        st = run(" ".join(log), st, BARS, check=True)
+        assert st == run("y", S0), "5c on the real model"
+    print(f"ok  step 5c: the 8 sequences each move 3 white edge halves (never blocked, after any U turn), "
+          f"white on top = once; the 4 part-2 sequences stay in the front and back edges; the recipe solves "
+          f"all 20160 even arrangements in at most {worst} cases, and leaves two halves swapped on the "
+          f"{swapped} odd ones (parity)")
+
+
 if __name__ == "__main__":
     # basic sanity: each move has order 4, Rw = R r, y = U u E' d' D'
     for mv in "U u Uw D d R r L l F f B b M E S x y z".split():
@@ -1358,6 +1519,7 @@ if __name__ == "__main__":
     check_step4()
     check_step5a()
     check_step5b()
+    check_step5c()
     print("--- the earlier draft of steps 2 to 4, for the first guess (8 tiles); not on the page:")
     check_tools()
     check_method(n=60)

@@ -4,10 +4,12 @@ Page: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/ (in progr
 
 **State (2026-12-21, handoff to a new session):** Boaz's cube has steps 1 to 4, 5a and 5b done (5a: "I finished !!!", which cases he used is not recorded; 5b: "Both works"). He is now at 5c: the 8 white edge halves, all on top in the 5b hold. Boaz approved the 5c approach ("Good start, later we will optimize, now without the parity, let me review guide"), then asked to stop and hand off. **Next:** write 5c on the page without the parity case (design below), draw its goal picture first, send a preview, wait for "publish". Then the parity fix, then 5d.
 
+**Update 2026-12-21 (new session):** 5c without parity is written (`STEP5C`, `STEP5C_LAST`, `check_step5c`; page section `#step5c`; pictures `goal5c.svg`, `s5c-*.svg`) on branch `claude/admiring-knuth-gels4x`, **not on `main`**: a preview was sent to Boaz, waiting for "publish". The recipe (see "Step 5c recipe" below) replaces the edge-by-edge greedy idea.
+
 On `main` now (commit 840250f, live): steps 1, 3, 4; step 2 with one tile down (six cases); step 5's plan, 5a (four cases plus the front-turn rule with `Fw`) and 5b (two cases, cube turned over). Every sequence is checked on the model (`python3 model.py` passes, `tools/guide-check.py` all OK).
 
 Still to do, in order:
-1. **5c** (white edges): on the page, without parity for now. See "Step 5c design" below.
+1. **5c** (white edges): written without parity, on the branch, preview sent (see "Step 5c recipe"). Publish to `main` when Boaz says.
 2. **5c parity**: two halves of the last edge swapped. Not designed.
 3. **5d** (the other centres: side faces and white).
 4. Mark on the page which sequences Boaz has tried. Step 2: two of the six worked, which two isn't recorded; he will review them all. 5a: done on his cube, which cases not recorded. 5b: both tried.
@@ -69,6 +71,14 @@ Hold as in 5b (`HOLD5B = "z2"`): yellow at the bottom, blue in front, white on t
 - **Parity** (left for later, Boaz: "now without the parity"): at the end, the last edge's two halves swapped. A `u` turn (in this hold) is an odd swap but moves the solved side halves; one idea is `u`, then redo 5b, then redo 5c. Not designed.
 - Greedy simulations of a recipe with small case sets converged badly (the "kick a wrong half out" rule was poor); the recipe still needs to be written and checked on mixes in `model.py` (`STEP5C`, `check_step5c`), like `check_step5b`.
 - **Model tip:** identify a piece by `frozenset(st[i] for i in M.PIECE_ST[p])`; comparing a single sticker slot gave wrong answers. Don't name a helper `colour_at` (it exists at line 165).
+
+## Step 5c recipe (2026-12-21, on the branch, preview sent)
+
+Every 3-cycle of white edge halves of 8 moves is `[insert, slice]`, with the two halves on one slice (opposite edges) and a third in a neighbouring edge. So:
+- **Part 1, front and back edges.** Halves come from the left and right edges. Four sequences (two and their mirrors), none touching the back edge: `A = R' F R f R' F' R f'` (left-front half to front-right), `B = L F' L' b L F L' b'` (right-back half to front-right), mirrors `L F' L' f' L F L' f`, `R' F R b' R' F' R b` (to front-left). **White on top: once; white on the side: twice** (twice = the other source: `A` twice takes right-front to front-right). Back edge: turn `y2`. A wrong half stuck in the front or back edge: push it out with `A` or its mirror.
+- **Part 2, left and right edges.** `y` so they are front and back. Good half at the back right: `r' U' r`, `A` (once or twice, same white rule), `r' U r`; at the back left: `l U l'`, mirror of `A`, `l U' l`. All 4 wrong: any of them once.
+- The model checks every sequence moves only its 3 halves after any `U` turn, the white rule, and the recipe on all 40320 arrangements (even ones solved, at most 8 cases; odd ones end with two halves swapped = parity), and replays it on the real model on 60 mixes.
+- Not done: parity fix; cheat sheet (later).
 
 ## Files
 

@@ -915,6 +915,55 @@ def s5b_fig(name, case, label, cheat=False):
     f.save(name)
 
 
+
+# ---- step 5c: the white edges, held as in 5b
+WHITE_HALVES = {p for p in M.POSITIONS if M.kind(p) == "wing" and p[1] == -2}      # homes (yellow up)
+STEP5C_SHOW = STEP5B_SHOW | WHITE_HALVES
+SIDE_NAME = {"FR": "front edge, right half", "FL": "front edge, left half", "RF": "right edge, front half",
+             "RB": "right edge, back half", "LF": "left edge, front half", "LB": "left edge, back half",
+             "BR": "back edge, right half", "BL": "back edge, left half"}
+S5C_TITLE = {"A": "Left edge, front half; white on top", "A2": "Right edge, front half; white on the side",
+             "B": "Right edge, back half; white on top", "B2": "Left edge, back half; white on the side",
+             "A'": "Right edge, front half; white on top", "A'2": "Left edge, front half; white on the side",
+             "B'": "Left edge, back half; white on top", "B'2": "Right edge, back half; white on the side",
+             "S": "Back left to front right; white on top", "S2": "Front left to front right; white on the side",
+             "S'": "Back right to front left; white on top", "S'2": "Front right to front left; white on the side"}
+
+
+def s5c_lines(setup, seq, times):
+    body = M.STEP5C_SEQ[seq].split()
+    lines = [" ".join(body[:4]), " ".join(body[4:])]
+    if times == 2:
+        lines = ["(" + lines[0], lines[1] + ") ×2"]
+    if setup:
+        lines = [setup] + lines + [M.invert(setup)]
+    return lines
+
+
+def s5c_fig(fname, name, setup, seq, times, src, tgt, label, base):
+    moves = M.step5c_moves(seq, times, setup)
+    before, after = M.run(M.invert(moves), base), base
+    diff = {p for p in M.POSITIONS if any(before[i] != after[i] for i in M.PIECE_ST[p])}
+    ps, pt = M.SLOT5C[src], M.SLOT5C[tgt]
+    show = lambda hp: hp in STEP5C_SHOW
+    w, s, top = 470, 16, 36
+    lx, rx = 82, w - 82
+    h = top + 10 * s + 12
+    f = Fig(w, h, label)
+    f.text(w / 2, 22, S5C_TITLE[name], 17, True)
+    oy = top + 5 * s
+    for cx, st, tr in ((lx, before, ps), (rx, after, pt)):
+        cube(f, st, cx, oy, s, hot=diff - {tr}, track=(tr,), show=show)
+    bend = 1.0 if (ps[0] + pt[0]) * (ps[2] - pt[2]) >= 0 else -1.0
+    arrow3d(f, face_pt(ps, (0, 1, 0)), face_pt(pt, (0, 1, 0)), lx, oy, s, bend * 0.8 * s)
+    lines = s5c_lines(setup, seq, times)
+    y = 112 - 10 * (len(lines) - 1)
+    for i, ln in enumerate(lines):
+        f.text(w / 2, y + 20 * i, ln, 15, True, mono=True)
+    f.arrow(w / 2 - 50, y + 20 * len(lines) + 4, w / 2 + 50)
+    f.save(fname)
+
+
 def main():
     """The pictures on the page now (step 1). The step 2 to 4 pictures of the earlier draft
     (tool_fig, cheat_fig, parity_fig, story_fig) come back as the new steps are written."""
@@ -996,6 +1045,23 @@ def main():
                f"front is the left half. Before: an edge half with no white {where} (orange arrow). {case[3]}. "
                f"After: it is home.")
         s5b_fig(f"s5b-{case[0]}.svg", case, lab)
+    goal_new("goal5c.svg", S5B, STEP5C_SHOW, "Goal of step 5c, the cube held as in 5b: yellow at the bottom, "
+             "white on top, blue in front. The 4 white edges whole: both halves of each edge home; everything "
+             "solved before stays solved. Grey: the side and white centres, which don't matter yet.",
+             "Goal of step 5c")
+    for name, seq, times, src, tgt in M.STEP5C:
+        lab = (f"The cube held as in 5b (white on top), seen from the front and right; the front is the left half. "
+               f"Before: a half of the front edge in the {SIDE_NAME[src]}, white "
+               f"{'on top' if times == 1 else 'on the side'}; an orange arrow takes it to the {SIDE_NAME[tgt]}. "
+               f"{M.step5c_moves(seq, times)}. After: it is home.")
+        s5c_fig(f"s5c-{name.replace(chr(39), 'm')}.svg", name, "", seq, times, src, tgt, lab, S5B)
+    S5C2 = M.run("y", S5B)
+    for name, setup, seq, times, src, tgt in M.STEP5C_LAST:
+        lab = (f"Part 2, the cube turned so the last two white edges are in front and behind; seen from the front "
+               f"and right. Before: the half for the {SIDE_NAME[tgt]} is in the {SIDE_NAME[src]}, white "
+               f"{'on top' if times == 1 else 'on the side'}; the {'right' if tgt == 'FR' else 'left'} half of the "
+               f"back edge is home. Orange arrow. {M.step5c_moves(seq, times, setup)}. After: it is home.")
+        s5c_fig(f"s5c-{name.replace(chr(39), 'm')}.svg", name, setup, seq, times, src, tgt, lab, S5C2)
     icon_fig()
 
 

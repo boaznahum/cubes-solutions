@@ -15,7 +15,7 @@
   <h1>Bandaged 5x5: How to Solve It</h1>
   <p class="credit"><strong>Credit.</strong> Steps 1 and 3 are the <a href="../beginner-3x3/">3x3 beginner guide</a> on this site, done with two-layer turns. The plan (yellow layer, long tiles up, the rest of the 3x3, long tiles home) is Boaz's; the step 4 swaps and the step 5 moves were found with the model; turning the cube over for the side edges, two cases, is Boaz's idea. The solved layout is from the maker's picture of the solved puzzle (Calvin's Puzzle 5x5x5 Bandage Cube B455). The idea of a bandaged cube (pieces joined so some turns are blocked) is described on the Rubik's wiki <a href="https://rubiks.fandom.com/wiki/Bandaged_Cube">Bandaged Cube</a> page. No guide for this puzzle was found, so the method is being worked out with <a href="https://claude.ai/code">Claude Code</a> for Boaz's puzzle, step by step (December 2026). Every move is checked on a computer model (<a href="model.py">model.py</a>), and every picture is drawn from it.</p>
   <p class="lead"><strong>Goal: every face one colour.</strong> See the cube as a big 3x3. Solve its yellow layer, bring the long tiles up, finish the 3x3, then put each long tile on its own face. Then the small pieces.</p>
-  <p class="note"><strong>In progress.</strong> Steps 1, 3 and 4 are here, step 2 with one tile down, and steps 5a and 5b. The rest of step 2, and steps 5c and 5d, come next, as each is tried on the real puzzle.</p>
+  <p class="note"><strong>In progress.</strong> Steps 1, 3 and 4 are here, step 2 with one tile down, and steps 5a, 5b and 5c (without its parity fix). The rest of step 2, 5c's parity fix and step 5d come next, as each is tried on the real puzzle.</p>
   <figure style="max-width:300px"><img src="img/solved.svg?v=1220a" alt="The puzzle solved, seen from the front, right and above: yellow top, blue front, red right. On each side face the top two rows are five upright long tiles, outlined in orange."><figcaption>Solved. On each side face the top two rows are five long tiles (orange outline).</figcaption></figure>
 
   <nav class="toc-box" id="contents" aria-labelledby="contents-title">
@@ -37,6 +37,7 @@
       <ol>
         <li><a href="#step5a">5a: the yellow centres</a></li>
         <li><a href="#step5b">5b: the side edges</a></li>
+        <li><a href="#step5c">5c: the white edges</a></li>
       </ol></li>
     <li><a href="#sources">Sources</a></li>
   </ol>
@@ -95,7 +96,7 @@
     <tr><td><a href="#step4">4. Long tiles home</a></td><td>The top two rows of every side face solved.</td><td>No</td></tr>
     <tr><td><a href="#step5">5. Small pieces</a></td><td>Solved. In parts: 5a the 8 centres inside yellow, 5b the side edges, 5c the white edges, 5d the other centres.</td><td>Can be, in 5c: two edge halves swapped</td></tr>
   </table>
-  <p>Step 2 with two or more tiles down, and steps 5c and 5d, are not written yet.</p>
+  <p>Step 2 with two or more tiles down, 5c's parity fix and step 5d are not written yet.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h2 id="step1">Step 1: the yellow layer</h2>
@@ -213,7 +214,7 @@
   <ul>
     <li><strong>5a: the yellow centres.</strong> The 8 small pieces inside the yellow face.</li>
     <li><strong>5b: the side edges.</strong> The cube turned over: the upper half of each of the 4 side edges.</li>
-    <li><strong>5c: the white edges</strong> (to come). Parity can come up here: two edge halves left swapped.</li>
+    <li><strong>5c: the white edges.</strong> The 8 halves of the white edges, still turned over. Parity can come up here: two halves left swapped (its fix is to come).</li>
     <li><strong>5d: the other centres</strong> (to come), last.</li>
   </ul>
   <p class="back"><a href="#contents">↑ Contents</a></p>
@@ -276,6 +277,49 @@
   </div>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
+  <h3 id="step5c">5c: the white edges</h3>
+  <p><strong>Goal: the 4 white edges whole.</strong> Starts from 5b, the cube still turned over: yellow at the bottom, white on top.</p>
+  <ul>
+    <li><strong>Matters:</strong> both free halves of each white edge (8 halves, all in the top layer); everything solved before stays solved.</li>
+    <li><strong>Doesn't matter:</strong> the side and white centres (5d).</li>
+  </ul>
+  <figure style="max-width:220px"><img src="img/goal5c.svg?v=1221a" alt="The goal of step 5c, the cube held as in 5b: yellow at the bottom, white on top, blue in front. The 4 white edges whole; the side and white centres grey: they don't matter yet."><figcaption>The goal of step 5c. Grey: doesn't matter yet.</figcaption></figure>
+  <p>Each sequence moves 3 halves of the white edges and nothing else: it puts one half home, and the other two go to edges not done yet. They are never blocked, after any <code>U</code> turn (checked on the model). <strong>Not tried on the real puzzle yet.</strong></p>
+  <p>The halves of an edge are the pieces with white and the colour of that edge's middle piece. Look at <strong>white</strong>: on top, do the sequence once; on the side, twice.</p>
+  <h4 id="step5c-part1">Part 1: the front and back edges</h4>
+  <ol>
+    <li>Find a half of the front or back edge in the <strong>left or right</strong> edge. If it belongs to the back edge, turn the whole cube round (<code>y2</code>, yellow stays at the bottom).</li>
+    <li>Find its picture below (where it is, and white on top or on the side) and do the moves.</li>
+    <li>Repeat until the front and back edges are whole.</li>
+    <li>None in the left or right edge, but a front or back half is wrong? Hold that edge in front and push the wrong half out: right half <code>R' F R f R' F' R f'</code>, left half <code>L F' L' f' L F L' f</code>.</li>
+  </ol>
+  <p>These sequences never touch the back edge, so a finished back edge stays whole.</p>
+  <div class="grid2">
+    <figure><img src="img/s5c-A.svg?v=1221a" alt="The cube held as in 5b (white on top), seen from the front and right; the front is the left half. Before: a half of the front edge in the left edge, front half, white on top; an orange arrow takes it to the front edge's right half. R' F R f R' F' R f'. After: it is home."><figcaption>To the front edge's right half: <code>R' F R f R' F' R f'</code></figcaption></figure>
+    <figure><img src="img/s5c-A2.svg?v=1221a" alt="The cube held as in 5b (white on top), seen from the front and right; the front is the left half. Before: a half of the front edge in the right edge, front half, white on the side; an orange arrow takes it to the front edge's right half. (R' F R f R' F' R f') ×2. After: it is home."><figcaption>To the front edge's right half: <code>(R' F R f R' F' R f') ×2</code></figcaption></figure>
+    <figure><img src="img/s5c-B.svg?v=1221a" alt="The cube held as in 5b (white on top), seen from the front and right; the front is the left half. Before: a half of the front edge in the right edge, back half, white on top; an orange arrow takes it to the front edge's right half. L F' L' b L F L' b'. After: it is home."><figcaption>To the front edge's right half: <code>L F' L' b L F L' b'</code></figcaption></figure>
+    <figure><img src="img/s5c-B2.svg?v=1221a" alt="The cube held as in 5b (white on top), seen from the front and right; the front is the left half. Before: a half of the front edge in the left edge, back half, white on the side; an orange arrow takes it to the front edge's right half. (L F' L' b L F L' b') ×2. After: it is home."><figcaption>To the front edge's right half: <code>(L F' L' b L F L' b') ×2</code></figcaption></figure>
+    <figure><img src="img/s5c-Am.svg?v=1221a" alt="The cube held as in 5b (white on top), seen from the front and right; the front is the left half. Before: a half of the front edge in the right edge, front half, white on top; an orange arrow takes it to the front edge's left half. L F' L' f' L F L' f. After: it is home."><figcaption>To the front edge's left half: <code>L F' L' f' L F L' f</code></figcaption></figure>
+    <figure><img src="img/s5c-Am2.svg?v=1221a" alt="The cube held as in 5b (white on top), seen from the front and right; the front is the left half. Before: a half of the front edge in the left edge, front half, white on the side; an orange arrow takes it to the front edge's left half. (L F' L' f' L F L' f) ×2. After: it is home."><figcaption>To the front edge's left half: <code>(L F' L' f' L F L' f) ×2</code></figcaption></figure>
+    <figure><img src="img/s5c-Bm.svg?v=1221a" alt="The cube held as in 5b (white on top), seen from the front and right; the front is the left half. Before: a half of the front edge in the left edge, back half, white on top; an orange arrow takes it to the front edge's left half. R' F R b' R' F' R b. After: it is home."><figcaption>To the front edge's left half: <code>R' F R b' R' F' R b</code></figcaption></figure>
+    <figure><img src="img/s5c-Bm2.svg?v=1221a" alt="The cube held as in 5b (white on top), seen from the front and right; the front is the left half. Before: a half of the front edge in the right edge, back half, white on the side; an orange arrow takes it to the front edge's left half. (R' F R b' R' F' R b) ×2. After: it is home."><figcaption>To the front edge's left half: <code>(R' F R b' R' F' R b) ×2</code></figcaption></figure>
+  </div>
+  <h4 id="step5c-part2">Part 2: the left and right edges</h4>
+  <p>Turn the cube (<code>y</code>) so the last two edges are in front and behind. Their 4 halves are now in these two edges. Look for a <strong>good half</strong> (home) in them; turn the cube round (<code>y2</code>) if needed, so it is at the back.</p>
+  <ul>
+    <li><strong>Good half at the back right:</strong> fill the front edge's right half. The set-up <code>r' U' r</code> brings the halves round so part 1's front-right sequence works; <code>r' U r</code> undoes it.</li>
+    <li><strong>Good half at the back left:</strong> the mirror: fill the front edge's left half, set-up <code>l U l'</code>, undo <code>l U' l</code>.</li>
+    <li>All 4 wrong: do any picture's moves once, then look again.</li>
+  </ul>
+  <p>Still white on top: once; on the side: twice. If at the end two halves are left <strong>swapped</strong>, that's parity: its fix is to come.</p>
+  <div class="grid2">
+    <figure><img src="img/s5c-S.svg?v=1221a" alt="Part 2: the last two white edges in front and behind, seen from the front and right. Before: the half for the front edge's right half is in the back edge's left half, white on top; the back edge's right half is home. Orange arrow. r' U' r R' F R f R' F' R f' r' U r. After: it is home."><figcaption>Good half at the back right; from the back edge's left half: <code>r' U' r R' F R f R' F' R f' r' U r</code></figcaption></figure>
+    <figure><img src="img/s5c-S2.svg?v=1221a" alt="Part 2: the last two white edges in front and behind, seen from the front and right. Before: the half for the front edge's right half is in the front edge's left half, white on the side; the back edge's right half is home. Orange arrow. r' U' r (R' F R f R' F' R f') ×2 r' U r. After: it is home."><figcaption>Good half at the back right; from the front edge's left half: <code>r' U' r (R' F R f R' F' R f') ×2 r' U r</code></figcaption></figure>
+    <figure><img src="img/s5c-Sm.svg?v=1221a" alt="Part 2: the last two white edges in front and behind, seen from the front and right. Before: the half for the front edge's left half is in the back edge's right half, white on top; the back edge's left half is home. Orange arrow. l U l' L F' L' f' L F L' f l U' l'. After: it is home."><figcaption>Good half at the back left; from the back edge's right half: <code>l U l' L F' L' f' L F L' f l U' l'</code></figcaption></figure>
+    <figure><img src="img/s5c-Sm2.svg?v=1221a" alt="Part 2: the last two white edges in front and behind, seen from the front and right. Before: the half for the front edge's left half is in the front edge's right half, white on the side; the back edge's left half is home. Orange arrow. l U l' (L F' L' f' L F L' f) ×2 l U' l'. After: it is home."><figcaption>Good half at the back left; from the front edge's right half: <code>l U l' (L F' L' f' L F L' f) ×2 l U' l'</code></figcaption></figure>
+  </div>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+
   <h2 id="sources">Sources</h2>
   <ul>
     <li><strong>Steps 1 and 3</strong> are the <a href="../beginner-3x3/">3x3 beginner guide</a>, with two-layer turns. The model checks that this solves the frame of 200 random scrambles and that no long tile blocks a turn; that each of its sequences, two-layer, does the same to the big 3x3; and that the 8 edge-half tiles stay up through step 3.</li>
@@ -283,6 +327,7 @@
     <li><strong>Step 4's swaps</strong> were found with the model (a search for the shortest moves that swap two of these tiles and keep the 3x3). The model checks that each keeps the 3x3, swaps only its two tiles and is never blocked, and that the rule above solves all 576 orders of the tiles.</li>
     <li><strong>Step 5a's moves</strong> were found with the model (a search for short sequences that move three centres and avoid the blocked turns). The model checks that each moves only its three pieces and is never blocked, after any <code>Uw</code> turn, and that the recipe makes the yellow face yellow on 60 mixes.</li>
     <li><strong>Step 5b</strong>: turning the cube over and doing the 4 side edges first, as two cases, is Boaz's idea. The two sequences were found with the model (a search for short sequences that move three edge halves and keep everything else); the model checks that each moves only its three pieces, is never blocked after any <code>U</code> turn, and that the recipe puts the 4 side halves home on 60 mixes.</li>
+    <li><strong>Step 5c</strong>: filling one edge at a time is Boaz's idea. The sequences were found with the model (a search for short sequences that move only white edge halves: each is "set up, inner turn, undo" and moves 3 halves in 3 different edges). The model checks that each moves only its three halves, is never blocked after any <code>U</code> turn, and that the recipe solves all 20160 arrangements of the 8 halves that have no parity.</li>
     <li><strong>Bandaged cubes</strong> in general: Rubik's wiki, <a href="https://rubiks.fandom.com/wiki/Bandaged_Cube">Bandaged Cube</a>.</li>
     <li><strong>The solved layout</strong> (top two rows of each side face): the maker's picture of the solved puzzle, Calvin's Puzzle 5x5x5 Bandage Cube B455. The model was also checked on Boaz's puzzle: 26 of 26 turn tests (which layers turn, which are blocked) came out as the model said.</li>
   </ul>
