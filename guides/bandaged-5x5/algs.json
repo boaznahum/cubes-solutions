@@ -1,7 +1,7 @@
 {
- "version": "856e56a8",
+ "version": "62ce6de9",
  "steps": {
-  "2": "d0206860",
+  "2": "bc16ca39",
   "3": "1ab62b54",
   "4": "3575aa37",
   "5a": "77510725",
@@ -329,6 +329,256 @@
     ]
    },
    "secret": "bf3a6dee"
+  },
+  {
+   "step": "2",
+   "id": "s2-unblock-flat-L",
+   "name": "a turn blocked, flat tile: make it stand, left",
+   "moves": "l Dw' l'",
+   "conditions": {
+    "hold": "yellow up",
+    "turns": [
+     "y"
+    ],
+    "setup": [
+     "Dw"
+    ],
+    "when": "Turn blocked: empty place in front, left of centre; a tile flat on white, its end at the front edge under the place (l column). Makes it stand",
+    "check": [
+     "empty F L",
+     "tile D12 D22"
+    ]
+   },
+   "secret": "609d027c"
+  },
+  {
+   "step": "2",
+   "id": "s2-unblock-flat-R",
+   "name": "a turn blocked, flat tile: make it stand, right",
+   "moves": "r' Dw r",
+   "conditions": {
+    "hold": "yellow up",
+    "turns": [
+     "y"
+    ],
+    "setup": [
+     "Dw"
+    ],
+    "when": "Turn blocked: empty place in front, right of centre; a tile flat on white, its end at the front edge under the place (r column). Makes it stand",
+    "check": [
+     "empty F R",
+     "tile D14 D24"
+    ]
+   },
+   "secret": "a5cc31ec"
+  },
+  {
+   "step": "2",
+   "id": "s2-unblock-lying-L",
+   "name": "a turn blocked, lying tile at the edge: up on the side face, left",
+   "moves": "Lw' f Lw",
+   "conditions": {
+    "hold": "yellow up",
+    "turns": [
+     "y"
+    ],
+    "setup": [
+     "Dw"
+    ],
+    "when": "Turn blocked: a tile lying across row 4 of the front at the left edge; the right face's place next to the front (left of its centre) empty. Puts it up there",
+    "check": [
+     "empty R L",
+     "tile F41 F42"
+    ]
+   },
+   "secret": "5628841c"
+  },
+  {
+   "step": "2",
+   "id": "s2-unblock-lying-R",
+   "name": "a turn blocked, lying tile at the edge: up on the side face, right",
+   "moves": "Rw f' Rw'",
+   "conditions": {
+    "hold": "yellow up",
+    "turns": [
+     "y"
+    ],
+    "setup": [
+     "Dw"
+    ],
+    "when": "Turn blocked: a tile lying across row 4 of the front at the right edge; the left face's place next to the front (right of its centre) empty. Puts it up there",
+    "check": [
+     "empty L R",
+     "tile F44 F45"
+    ]
+   },
+   "secret": "4fc8f49a"
+  },
+  {
+   "step": "2",
+   "id": "s2-unblock-flip-L",
+   "name": "a turn blocked, lying tile at the edge: turn round it, left",
+   "moves": "Fw2 l2 Fw2",
+   "conditions": {
+    "hold": "yellow up",
+    "turns": [
+     "y"
+    ],
+    "setup": [
+     "Dw"
+    ],
+    "when": "Turn blocked: a tile lying across row 4 of the front at the left edge (it blocks l), the right face's place full. Turns l2 round it",
+    "check": [
+     "tile F41 F42"
+    ]
+   },
+   "secret": "a3c61621"
+  },
+  {
+   "step": "2",
+   "id": "s2-unblock-flip-R",
+   "name": "a turn blocked, lying tile at the edge: turn round it, right",
+   "moves": "Fw2 r2 Fw2",
+   "conditions": {
+    "hold": "yellow up",
+    "turns": [
+     "y"
+    ],
+    "setup": [
+     "Dw"
+    ],
+    "when": "Turn blocked: a tile lying across row 4 of the front at the right edge (it blocks r), the left face's place full. Turns r2 round it",
+    "check": [
+     "tile F44 F45"
+    ]
+   },
+   "secret": "ca1f2115"
+  },
+  {
+   "step": "2",
+   "id": "s2-yellow-L",
+   "name": "flat on yellow, the front place full, the back place empty, left",
+   "moves": "l",
+   "conditions": {
+    "hold": "yellow up",
+    "turns": [
+     "y"
+    ],
+    "setup": [],
+    "when": "Phase 2: a tile flat on yellow in the column of the front place left of centre, its end at the back edge; that front place full, the place behind it empty. The tile goes up, the front tile drops flat on white",
+    "check": [
+     "full F L",
+     "empty B R",
+     "tile U12 U22"
+    ]
+   },
+   "secret": "8503b0be"
+  },
+  {
+   "step": "2",
+   "id": "s2-yellow-R",
+   "name": "flat on yellow, the front place full, the back place empty, right",
+   "moves": "r'",
+   "conditions": {
+    "hold": "yellow up",
+    "turns": [
+     "y"
+    ],
+    "setup": [],
+    "when": "Phase 2: a tile flat on yellow in the column of the front place right of centre, its end at the back edge; that front place full, the place behind it empty. The tile goes up, the front tile drops flat on white",
+    "check": [
+     "full F R",
+     "empty B L",
+     "tile U14 U24"
+    ]
+   },
+   "secret": "454120ea"
+  },
+  {
+   "step": "2",
+   "id": "s2-unblock-turn-L",
+   "name": "a turn blocked, lying tile at the edge: turn the inner layer round it, left",
+   "moves": "Fw2 l' Fw2",
+   "conditions": {
+    "hold": "yellow up",
+    "turns": [
+     "y"
+    ],
+    "setup": [
+     "Dw"
+    ],
+    "when": "Turn blocked: a tile lying across row 4 of the front at the left edge (it blocks l); the front-right and back-right places empty. Turns l' round it",
+    "check": [
+     "empty F R",
+     "empty B R",
+     "tile F41 F42"
+    ]
+   },
+   "secret": "ab3fd4c1"
+  },
+  {
+   "step": "2",
+   "id": "s2-unblock-turn-R",
+   "name": "a turn blocked, lying tile at the edge: turn the inner layer round it, right",
+   "moves": "Fw2 r Fw2",
+   "conditions": {
+    "hold": "yellow up",
+    "turns": [
+     "y"
+    ],
+    "setup": [
+     "Dw"
+    ],
+    "when": "Turn blocked: a tile lying across row 4 of the front at the right edge (it blocks r); the front-left and back-left places empty. Turns r round it",
+    "check": [
+     "empty F L",
+     "empty B L",
+     "tile F44 F45"
+    ]
+   },
+   "secret": "46b8b080"
+  },
+  {
+   "step": "2",
+   "id": "s2-unblock-stand-L",
+   "name": "a turn blocked, standing tile: turn d2 with it lifted out, left",
+   "moves": "Lw' d2 Lw",
+   "conditions": {
+    "hold": "yellow up",
+    "turns": [
+     "y"
+    ],
+    "setup": [
+     "Dw"
+    ],
+    "when": "Turn blocked: a tile standing in the front's bottom two rows, left of centre (it blocks d); the left face's left place empty. Turns d2 with it lifted out",
+    "check": [
+     "empty L L",
+     "tile F42 F52"
+    ]
+   },
+   "secret": "1f7649c8"
+  },
+  {
+   "step": "2",
+   "id": "s2-unblock-stand-R",
+   "name": "a turn blocked, standing tile: turn d2 with it lifted out, right",
+   "moves": "Rw d2 Rw'",
+   "conditions": {
+    "hold": "yellow up",
+    "turns": [
+     "y"
+    ],
+    "setup": [
+     "Dw"
+    ],
+    "when": "Turn blocked: a tile standing in the front's bottom two rows, right of centre (it blocks d); the right face's right place empty. Turns d2 with it lifted out",
+    "check": [
+     "empty R R",
+     "tile F44 F54"
+    ]
+   },
+   "secret": "3a2750df"
   },
   {
    "step": "3",

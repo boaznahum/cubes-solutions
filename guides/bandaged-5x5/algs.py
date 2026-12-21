@@ -52,6 +52,18 @@ def cases():
     for name, (_, seq, (_, side)) in list(m.STEP2_FIG_MAKE.items()) + list(m.STEP2_FIG_MIRROR.items()):
         add("2", f"s2-p1-{name}-{side}", f"phase 1, tile {name}, place {'right' if side == 'R' else 'left'} of centre", seq)
     add("2", "s2-two", "two tiles down (Boaz's photo)", m.STEP2_TWO)
+    for name, (_, seq, kind, _) in m.STEP2_BLOCKED.items():
+        what = {"standing": "flat tile: make it stand", "up": "lying tile at the edge: up on the side face",
+                "same": "lying tile at the edge: turn round it"}[kind]
+        add("2", f"s2-unblock-{name}", f"a turn blocked, {what}, {'right' if name[-1] == 'R' else 'left'}", seq)
+    for name, (_, seq, _) in m.STEP2_MORE.items():
+        side = "right" if name[-1] == "R" else "left"
+        if name.startswith("yellow"):
+            add("2", f"s2-{name}", f"flat on yellow, the front place full, the back place empty, {side}", seq)
+        else:
+            what = {"turn": "lying tile at the edge: turn the inner layer round it",
+                    "stand": "standing tile: turn d2 with it lifted out"}[name.split("-")[0]]
+            add("2", f"s2-unblock-{name}", f"a turn blocked, {what}, {side}", seq)
     for name, seq in m.STEP3:
         add("3", "s3-" + re.sub(r"[^a-z0-9]+", "-", name).strip("-"), name, seq)
     for name, seq in m.STEP4.items():
@@ -104,10 +116,14 @@ def stamp(page, cs):
     by_moves = {}
     for c in cs:
         by_moves.setdefault(c["moves"], c)
+    byid = {c["id"]: c for c in cs}
 
     def one(g):
         attrs, text = STAMP.sub("", g.group("attrs")), g.group("text")
-        c = by_moves.get(norm(text))
+        old = STAMP.search(g.group("attrs"))
+        mine = byid.get(old.group(1).partition(":")[0]) if old else None
+        # two cases can share moves (same move, other conditions): an id already there is kept
+        c = mine if mine and mine["moves"] == norm(text) else by_moves.get(norm(text))
         if c and (len(c["moves"].split()) > 1 or STAMP.search(g.group("attrs"))):
             attrs += f' data-alg="{c["id"]}:{c["secret"]}"'
         return f"<code{attrs}>{text}</code>"

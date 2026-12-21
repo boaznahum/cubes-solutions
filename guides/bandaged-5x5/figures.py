@@ -901,45 +901,69 @@ def phase1_fig(name, kind, label):
     f.save(name)
 
 
-# ---- step 2: when d is blocked ---------------------------------------------------
-BLK_TITLE = {"stand": "Flat on white, d blocked: make it stand",
-             "lying-side": "Lying, d blocked: up on the right face",
-             "lying-back": "Lying, d blocked: up on the back"}
-BLK_START = {"stand": (0, 0, 1), "lying-side": (0, 0, 1), "lying-back": (0, 0, 1)}
-BLK_END = {"stand": (2.5, -1.5, -1), "lying-side": (2.5, 1.5, 1), "lying-back": (1, 2.6, -1.6)}
-BLK_BEND = {"stand": 1.4, "lying-side": -1.6, "lying-back": -1.4}
+# ---- step 2: the extra moves (a turn blocked; flat on yellow, front place full) --------------
+def _tile_at(st, cells):
+    """The home pieces (wing, X-centre) of the edge-half tile that covers these two cells now."""
+    inv = {v: k for k, v in M.where(st).items()}
+    at = {inv[M.grid_sticker(c[0], int(c[1]), int(c[2]))[0]] for c in cells.split()}
+    return [t for t in M.EDGE_TILES if set(t) == at][0]
 
 
-def dblock_fig(name, key, label):
-    make, seq, _, _ = M.STEP2_BLOCKED[key]
+def _tile_mid(st, tile):
+    loc = M.where(st)
+    q = loc[tile[1]]
+    n = [k for k in range(3) if abs(q[k]) == 2][0]
+    normal = tuple((1 if q[n] > 0 else -1) if k == n else 0 for k in range(3))
+    a, b = face_pt(loc[tile[0]], normal), face_pt(q, normal)
+    return tuple((a[i] + b[i]) / 2 for i in range(3))
+
+
+# name: (title, (made from solved by, moves) from model, the tile followed (cells before), the
+# tile that blocks (cells before) or None, the arrow's bend)
+def _x(table, key):
+    v = table[key]
+    return v[0], v[1]
+
+
+STEP2X = {
+    "s2-yellow": ("Flat on yellow, the front place full", lambda: _x(M.STEP2_MORE, "yellow-L"), "U12 U22", None, -1.3),
+    "s2-blk-flat": ("Flat on white: make it stand", lambda: _x(M.STEP2_BLOCKED, "flat-L"), "D12 D22", None, 1.4),
+    "s2-blk-lying": ("Lying at the left edge: up on the right face", lambda: _x(M.STEP2_BLOCKED, "lying-L"), "F41 F42", None, -1.6),
+    "s2-blk-turn": ("Lying at the right edge: turn r round it", lambda: _x(M.STEP2_MORE, "turn-R"), "D12 D22", "F44 F45", 1.4),
+    "s2-blk-flip": ("Lying at the right edge: r2 round it", lambda: _x(M.STEP2_BLOCKED, "flip-R"), "U14 U24", "F44 F45", 1.6),
+    "s2-blk-stand": ("Standing: d2 with it lifted out", lambda: _x(M.STEP2_MORE, "stand-R"), "U24 U25", "F44 F54", 1.4),
+}
+
+
+def step2x_fig(name, label):
+    title, get, cells, blocker, bend = STEP2X[name]
+    make, seq = get()
     before = M.run(make)
     after = M.run(seq, before)
-    tp = M.tile_places(before)
-    home = [(p, q) for p, q in M.EDGE_TILES if tp[M.tile_place(p)] is None][0]
-    homes = set(home)
-    show = lambda hp: hp in YELLOW_LAYER or hp in homes  # noqa: E731
-    lb = M.where(before)
-    n = BLK_START[key]
-    a, b = face_pt(lb[home[0]], n), face_pt(lb[home[1]], n)
-    start = tuple((a[i] + b[i]) / 2 for i in range(3))
-    turned = key == "lying-back"
+    tile = _tile_at(before, cells)
+    homes = set(tile)
+    if name == "s2-yellow":     # the front tile that drops is followed too
+        homes |= set(_tile_at(after, "D12 D22"))
+    shown = set(homes) | (set(_tile_at(before, blocker)) if blocker else set())
+    show = lambda hp: hp in YELLOW_LAYER or hp in shown  # noqa: E731
+    start, end = _tile_mid(before, tile), _tile_mid(after, tile)
+    if name == "s2-blk-turn":    # it goes up at the back: point at its top edge, which shows on top
+        end = face_pt(M.where(after)[tile[0]], (0, 1, 0))
     w, h, s, top = 470, 212, 16, 36
     lx, rx = 82, w - 82
     f = Fig(w, h, label)
-    f.text(w / 2, 22, BLK_TITLE[key], 17, True)
-    for cx, st, first in ((lx, before, True), (rx, M.run("y2", after) if turned else after, False)):
+    f.text(w / 2, 22, title, 17, True)
+    for cx, st, first in ((lx, before, True), (rx, after, False)):
         loc = M.where(st)
-        cube(f, st, cx, top + 5 * s, s, track=[loc[x] for x in homes], show=show, front=first or not turned)
+        cube(f, st, cx, top + 5 * s, s, track=[loc[x] for x in homes], show=show)
         if first:
-            arrow3d(f, start, BLK_END[key], cx, top + 5 * s, s, BLK_BEND[key] * s)
-    if turned:
-        f.text(rx - 3.3 * s, top + 9.6 * s, "back", max(10, round(0.75 * s)), cls="muted")
-        f.text(w / 2, 152, "after: the cube", 13, cls="muted")
-        f.text(w / 2, 168, "turned round (y2)", 13, cls="muted")
-    y = 104
-    f.text(w / 2, y, seq, 16, True, mono=True)
+            arrow3d(f, start, end, cx, top + 5 * s, s, bend * s)
+    lines = split_moves(seq)
+    y = 104 - 10 * (len(lines) - 1)
+    for i, ln in enumerate(lines):
+        f.text(w / 2, y + 21 * i, ln, 16, True, mono=True)
     f.arrow(w / 2 - 50, 126, w / 2 + 50)
-    f.save(name)
+    f.save(name + ".svg")
 
 
 # ---- step 5a: the yellow centres ---------------------------------------------
@@ -1247,6 +1271,32 @@ def two_down_fig(name, other, label):
     f.save(name)
 
 
+STEP2X_LABELS = {
+    "s2-yellow": "Seen from the front and right; the front is the left half, marked front. Before: a tile (orange "
+                 "outline) lies flat on yellow in the left-of-centre column, its end at the back edge; the place under "
+                 "it in front holds a tile (orange outline); the place behind is empty. An orange arrow takes the top "
+                 "tile into the front place. l. After: it stands there; the front tile lies flat on white under it.",
+    "s2-blk-flat": "Seen from the front and right. Before: the place left of centre in front is empty; a tile (orange "
+                   "outline) lies flat on white under it, its end at the front edge. An orange arrow takes it to the "
+                   "right face. l Dw' l'. After: it stands in the right face's bottom two rows.",
+    "s2-blk-lying": "Seen from the front and right. Before: a tile (orange outline) lies across row 4 of the front at "
+                    "the left edge; the right face's place next to the front is empty. An orange arrow takes it there. "
+                    "Lw' f Lw. After: it stands on the right face, next to the front.",
+    "s2-blk-turn": "Seen from the front and right. Before: a tile (in colour) lies across row 4 of the front at the "
+                   "right edge and blocks r; the front-left place is empty; under it a tile (orange outline) lies flat "
+                   "on white, its end at the front edge. An orange arrow takes it up. Fw2 r Fw2. After: it stands in "
+                   "the back place behind the front-right one (its top edge shows on top); the lying tile has not moved.",
+    "s2-blk-flip": "Seen from the front and right. Before: a tile (in colour) lies across row 4 of the front at the "
+                   "right edge and blocks r; a tile (orange outline) lies flat on yellow in the right-of-centre "
+                   "column, its end at the back edge. An orange arrow takes it to the left-of-centre column, end at "
+                   "the front edge. Fw2 r2 Fw2. After: it is there; the lying tile has not moved.",
+    "s2-blk-stand": "Seen from the front and right. Before: a tile (in colour) stands in the front's bottom two rows, "
+                    "right of centre, and blocks d; a tile (orange outline) lies flat on yellow across the right edge. "
+                    "An orange arrow takes it to row 4 of the front, left half. Rw d2 Rw'. After: it lies there; the "
+                    "standing tile has not moved.",
+}
+
+
 def main():
     """The pictures on the page now (step 1). The step 2 to 4 pictures of the earlier draft
     (tool_fig, cheat_fig, parity_fig, story_fig) come back as the new steps are written."""
@@ -1306,10 +1356,8 @@ def main():
         phase1_fig(f"s2p1-{kind}.svg", kind, f"Step 2 phase 1, {P1_TITLE[kind].lower()}: before, the tile (orange "
                    f"outline) and an orange arrow to its place; {M.STEP2_FIG_MAKE[kind][1]}; after, the tile up. "
                    f"Only the yellow layer and the tile are in colour.")
-    for key in BLK_TITLE:
-        dblock_fig(f"s2-blk-{key}.svg", key, f"Step 2, {BLK_TITLE[key].lower()}: before, the tile (orange outline) and an "
-                    f"orange arrow to where it goes; {M.STEP2_BLOCKED[key][1]}; after. Only the yellow layer and the tile "
-                    f"are in colour.")
+    for nm, lab in STEP2X_LABELS.items():
+        step2x_fig(nm, lab)
     two_down_fig("s2-two-down.svg", ("L", "R"),
                  "Seen from the front and right, with the bottom (white) drawn below, top tipped away. Before: the "
                  "empty place is left of centre in the front's top two rows; one tile (orange outline) stands in the "

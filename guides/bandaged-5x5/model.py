@@ -1453,45 +1453,102 @@ def check_step2_fig():
         v[1] for v in STEP2_FIG_MAKE.values()) + "; mirrors " + ", ".join(v[1] for v in STEP2_FIG_MIRROR.values()) + ")")
 
 
-# When phase 2's moves are blocked (2026-12-21): its lying and flat moves turn d, and a standing
-# tile blocks d. Two answers, each with its mirror (name: (made from solved by, the move, what the
-# tile is after it, the place it goes to or None)):
-# - a flat tile on white, its end at the front edge of the l column, the front-left place empty:
-#   l Dw' l' makes it stand on the right face (then a standing move puts it up);
-# - a tile lying across row 4 of the front, touching the left edge: Lw' f Lw puts it up on the
-#   right face (front half), Fw' r2 Fw on the back (behind the front-right place).
+# When a turn is blocked (2026-12-21, Boaz: "unblock, then back to a one-tile case"). Each with
+# its mirror; the tile is held in front with y and Dw, as in the one-tile cases.
+# name: (made from solved by, the move, what the tile is after it, the place it goes to or None)
+# - flat on white, its end at the front edge under the empty place: l Dw' l' / r' Dw r make it
+#   stand on a side face (then a one-tile move puts it up);
+# - lying across row 4 of the front at the left / right edge (it blocks l / r): Lw' f Lw / Rw f' Rw'
+#   put it up on the right / left face, next to the front;
+# - the same tile when that place is full: Fw2 l2 Fw2 / Fw2 r2 Fw2 turn l2 / r2 with the tile moved
+#   out of the way; the tile stays, other tiles move.
 STEP2_BLOCKED = {
-    "stand": ("Fw' d Fw", "l Dw' l'", "standing", None),
-    "stand-mirror": ("Fw d' Fw'", "r' Dw r", "standing", None),
-    "lying-side": ("Lw' f' Lw", "Lw' f Lw", "up", ("R", "L")),
-    "lying-side-mirror": ("Rw f Rw'", "Rw f' Rw'", "up", ("L", "R")),
-    "lying-back": ("Fw' r2 Fw", "Fw' r2 Fw", "up", ("B", "L")),
-    "lying-back-mirror": ("Fw l2 Fw'", "Fw l2 Fw'", "up", ("B", "R")),
+    "flat-L": ("Fw' d Fw", "l Dw' l'", "standing", None),
+    "flat-R": ("Fw d' Fw'", "r' Dw r", "standing", None),
+    "lying-L": ("Lw' f' Lw", "Lw' f Lw", "up", ("R", "L")),
+    "lying-R": ("Rw f Rw'", "Rw f' Rw'", "up", ("L", "R")),
+    "flip-L": ("l' Lw' f' Lw", "Fw2 l2 Fw2", "same", None),
+    "flip-R": ("r Rw f Rw'", "Fw2 r2 Fw2", "same", None),
 }
 STEP2_STAND = {"L": ([(-1, -2, 2), (-1, 2, 2)], "l Dw' l'"), "R": ([(1, -2, 2), (1, 2, 2)], "r' Dw r")}
-STEP2_LIFT = {"L": ((-2, -1, 2), (-1, -1, 2), ("Lw' f Lw", "Fw' r2 Fw")),
-              "R": ((2, -1, 2), (1, -1, 2), ("Rw f' Rw'", "Fw l2 Fw'"))}
+STEP2_LIFT = {"L": ((-2, -1, 2), (-1, -1, 2), ("Lw' f Lw", "Fw2 l2 Fw2")),
+              "R": ((2, -1, 2), (1, -1, 2), ("Rw f' Rw'", "Fw2 r2 Fw2"))}
+
+
+# More step 2 moves, found on the 200 real scrambles the page's moves left stuck (2026-12-21).
+# name: (made from solved by, the move, the tiles down after it: (kind, cells as model.facelet
+# names them)). Each keeps the yellow layer and every place that holds a tile.
+# - yellow: a tile flat on yellow, its end at the back edge, the front place full, the place behind
+#   it empty: phase 1's move all the same; the tile goes up, the front tile drops flat on white.
+# - turn: the tile lying at the right edge blocks r; Fw2 r Fw2 turns r with it out of the way
+#   (the front-left and back-left places empty: their tiles would go down).
+# - stand: a tile standing in the front's bottom rows blocks d; Rw d2 Rw' turns d2 with it lifted
+#   out of the way (the right face's right place empty).
+STEP2_MORE = {
+    "yellow-L": ("l' Fw2 r2 Fw2", "l", [("flat", "D12 D22")]),
+    "yellow-R": ("l Fw2 r2 Fw2", "r'", [("flat", "D14 D24")]),
+    "turn-L": ("Lw' f' Lw Fw2 l Fw2", "Fw2 l' Fw2", [("lying", "F41 F42")]),
+    "turn-R": ("Rw f Rw' Fw2 r Fw2", "Fw2 r Fw2", [("lying", "F44 F45")]),
+    "stand-L": ("r Dw2 r Dw2 r' f Lw2 f2 Lw2", "Lw' d2 Lw",
+                [("lying", "F44 F45"), ("standing", "F42 F52"), ("lying", "B41 B42")]),
+    "stand-R": ("l' Dw2 l' Dw2 l f' Rw2 f2 Rw2", "Rw d2 Rw'",
+                [("lying", "B44 B45"), ("standing", "F44 F54"), ("lying", "F41 F42")]),
+}
+_CELLS = None
+
+
+def step2_down_cells(state):
+    """[(kind, "F44 F45"), ...] for each edge-half tile that is not up."""
+    global _CELLS
+    if _CELLS is None:
+        _CELLS = {grid_sticker(f, r, c): f"{f}{r}{c}" for f in "UDFBLR" for r in range(1, 6) for c in range(1, 6)}
+    loc, tp = where(state), tile_places(state)
+    out = []
+    for p, q in EDGE_TILES:
+        if tp[tile_place(p)] is not None:
+            continue
+        n = [k for k in range(3) if abs(loc[q][k]) == 2][0]
+        normal = tuple((1 if loc[q][n] > 0 else -1) if k == n else 0 for k in range(3))
+        out.append((step2_down_kind(loc, p, q), " ".join(sorted(_CELLS[(loc[x], normal)] for x in (p, q)))))
+    return sorted(out)
+
+
+def check_step2_more():
+    for name, (make, seq, after) in STEP2_MORE.items():
+        b = run(make, SOLVED, BARS, check=True)
+        assert all(where(b)[x] == x for x in _top_frame()), name
+        full = {v for v in tile_places(b).values() if v}
+        a = run(seq, b, BARS, check=True)
+        assert all(where(a)[x] == x for x in _top_frame()), name
+        assert len({v for v in tile_places(a).values() if v}) >= len(full), name
+        assert step2_down_cells(a) == sorted(after), (name, step2_down_cells(a))
+    print("ok  step 2 more moves: " + ", ".join(v[1] for v in STEP2_MORE.values())
+          + " (keep the yellow layer and every tile that is up)")
 
 
 def check_step2_blocked():
     for name, (make, seq, after_kind, place) in STEP2_BLOCKED.items():
+        side = name[-1]
         b = run(make, SOLVED, BARS, check=True)
         loc, tp = where(b), tile_places(b)
         down = [(p, q) for p, q in EDGE_TILES if tp[tile_place(p)] is None]
-        assert len(down) == 1 and all(loc[x] == x for x in _top_frame()), name
-        p, q = down[0]
+        assert (len(down) == 1 or after_kind == "same") and all(loc[x] == x for x in _top_frame()), name
+        p, q = [t for t in down if step2_down_kind(loc, *t) == "lying"][0] if after_kind == "same" else down[0]
         k = step2_down_kind(loc, p, q)
         a = run(seq, b, BARS, check=True)
+        la = where(a)
+        assert all(la[x] == x for x in _top_frame()), name
         if after_kind == "up":
             assert k == "lying" and a == SOLVED and tile_place(p) == place, name
+        elif after_kind == "same":
+            assert k == "lying" and (la[p], la[q]) == (loc[p], loc[q]) and _step2_ups(a) == _step2_ups(b), name
+            assert {loc[p], loc[q]} == set(STEP2_LIFT[side][:2]), name
         else:
-            side = "L" if name == "stand" else "R"
             assert k == "flat" and loc[p] in STEP2_STAND[side][0] and ("F", side) in step2_empties(b), name
-            la = where(a)
             assert step2_down_kind(la, p, q) == "standing" and la[p][0] == 2 * (1 if side == "L" else -1), name
-            assert all(la[x] == x for x in _top_frame()) and _step2_ups(a) == 7, name
-    print("ok  step 2 when d is blocked: " + ", ".join(v[1] for v in STEP2_BLOCKED.values())
-          + " (flat tile stands on the side face; lying tile goes up)")
+            assert _step2_ups(a) == 7, name
+    print("ok  step 2 when a turn is blocked: " + ", ".join(v[1] for v in STEP2_BLOCKED.values())
+          + " (flat tile stands on a side face; lying tile goes up, or stays while l2/r2 turns round it)")
 
 
 def _step2_try(state, seq, up, more):
@@ -2231,6 +2288,7 @@ if __name__ == "__main__":
     check_step2_phase1()
     check_step2_fig()
     check_step2_blocked()
+    check_step2_more()
     check_step3()
     check_step4()
     check_step5a()

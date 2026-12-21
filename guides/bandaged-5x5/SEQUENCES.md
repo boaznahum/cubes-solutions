@@ -27,6 +27,12 @@ Two sessions edit this file (step 2, and the rest of the guide): each changes on
 | 2 | One tile down, place left of centre, tile standing | `l' Dw2 l Dw2 l` | (see above) |
 | 2 | One tile down, left, tile lying across row 4 | `Dw' F' d F` | (see above) |
 | 2 | One tile down, left, tile flat on white | `Fw' d' Fw` | (see above) |
+| 2 | Flat on yellow, end at the back edge, the front place full, the place behind empty: place left / right | `l` / `r'` | Not tried |
+| 2 | Turn blocked: flat on white under the empty place, make it stand: place left / right | `l Dw' l'` / `r' Dw r` | Not tried |
+| 2 | Turn blocked: lying across row 4 of the front at the left / right edge, up on the side face | `Lw' f Lw` / `Rw f' Rw'` | Not tried |
+| 2 | Turn blocked: lying at the right / left edge, turn r2 / l2 round it | `Fw2 r2 Fw2` / `Fw2 l2 Fw2` | Not tried |
+| 2 | Turn blocked: lying at the right / left edge, quarter turn round it | `Fw2 r Fw2` / `Fw2 l' Fw2` | Not tried |
+| 2 | Turn blocked: standing right / left of centre blocks d, d2 with it lifted out | `Rw d2 Rw'` / `Lw' d2 Lw` | Not tried |
 | 2 | Two tiles down (Boaz's photo, 2026-12-21) | `Dw2 l Dw l` | **Not confirmed** (2026-12-21: "The alg mess my cube but maybe I did a mistake") |
 | 3 | Middle layer, edge to the right | `Uw Rw Uw' Rw' Uw' Fw' Uw Fw` | Step done |
 | 3 | Middle layer, edge to the left | `Uw' Lw' Uw Lw Uw Fw Uw' Fw'` | Step done |
