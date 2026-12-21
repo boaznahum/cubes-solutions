@@ -731,19 +731,20 @@ def mirror_state(st):
     return tuple(out)
 
 
-def arrow3d(f, a, b, ox, oy, s, bend=0.0):
-    """An orange arrow on the cube drawing from 3D point a to 3D point b."""
+def arrow3d(f, a, b, ox, oy, s, bend=0.0, dark=False):
+    """An orange arrow on the cube drawing from 3D point a to 3D point b (dark: a thinner dark one)."""
     (x0, y0), (x1, y1) = proj(a, ox, oy, s), proj(b, ox, oy, s)
     dx, dy = x1 - x0, y1 - y0
     ln = math.hypot(dx, dy)
     cx, cy = (x0 + x1) / 2 - dy / ln * bend, (y0 + y1) / 2 + dx / ln * bend
     ang = math.atan2(y1 - cy, x1 - cx)
     ex, ey = x1 - 9 * math.cos(ang), y1 - 9 * math.sin(ang)
-    for cls, wd in (("ln", 7.5), ("track", 4.2)):
+    hl, head = (14, "ink") if dark else (17, "thead")
+    for cls, wd in ((("halo", 5.5), ("hot", 2.6)) if dark else (("ln", 7.5), ("track", 4.2))):
         f.p.append(f'<path d="M{x0:.1f},{y0:.1f} Q{cx:.1f},{cy:.1f} {ex:.1f},{ey:.1f}" class="{cls}" fill="none" '
                    f'stroke-width="{wd}" stroke-linecap="round"/>')
-    f.p.append(f'<path d="M{x1:.1f},{y1:.1f} L{x1 - 17*math.cos(ang - 0.5):.1f},{y1 - 17*math.sin(ang - 0.5):.1f} '
-               f'L{x1 - 17*math.cos(ang + 0.5):.1f},{y1 - 17*math.sin(ang + 0.5):.1f} Z" class="thead" '
+    f.p.append(f'<path d="M{x1:.1f},{y1:.1f} L{x1 - hl*math.cos(ang - 0.5):.1f},{y1 - hl*math.sin(ang - 0.5):.1f} '
+               f'L{x1 - hl*math.cos(ang + 0.5):.1f},{y1 - hl*math.sin(ang + 0.5):.1f} Z" class="{head}" '
                f'stroke="#1f1f1c" stroke-width="1.2"/>')
 
 
@@ -811,15 +812,16 @@ STEP5A_TITLE = {"x-row4-R": "X-centre: front, row 4, right", "x-row4-L": "X-cent
                 "t-white": "T-centre: on white, front"}
 
 
-def curve_arrow(f, x0, y0, x1, y1, cx, cy):
+def curve_arrow(f, x0, y0, x1, y1, cx, cy, dark=False):
     """The orange arrow of arrow3d, in picture coordinates, through control point (cx, cy)."""
     ang = math.atan2(y1 - cy, x1 - cx)
     ex, ey = x1 - 9 * math.cos(ang), y1 - 9 * math.sin(ang)
-    for cls, wd in (("ln", 7.5), ("track", 4.2)):
+    hl, head = (14, "ink") if dark else (17, "thead")
+    for cls, wd in ((("halo", 5.5), ("hot", 2.6)) if dark else (("ln", 7.5), ("track", 4.2))):
         f.p.append(f'<path d="M{x0:.1f},{y0:.1f} Q{cx:.1f},{cy:.1f} {ex:.1f},{ey:.1f}" class="{cls}" fill="none" '
                    f'stroke-width="{wd}" stroke-linecap="round"/>')
-    f.p.append(f'<path d="M{x1:.1f},{y1:.1f} L{x1 - 17*math.cos(ang - 0.5):.1f},{y1 - 17*math.sin(ang - 0.5):.1f} '
-               f'L{x1 - 17*math.cos(ang + 0.5):.1f},{y1 - 17*math.sin(ang + 0.5):.1f} Z" class="thead" '
+    f.p.append(f'<path d="M{x1:.1f},{y1:.1f} L{x1 - hl*math.cos(ang - 0.5):.1f},{y1 - hl*math.sin(ang - 0.5):.1f} '
+               f'L{x1 - hl*math.cos(ang + 0.5):.1f},{y1 - hl*math.sin(ang + 0.5):.1f} Z" class="{head}" '
                f'stroke="#1f1f1c" stroke-width="1.2"/>')
 
 
@@ -922,19 +924,21 @@ STEP5C_SHOW = STEP5B_SHOW | WHITE_HALVES
 SIDE_NAME = {"FR": "front edge, right half", "FL": "front edge, left half", "RF": "right edge, front half",
              "RB": "right edge, back half", "LF": "left edge, front half", "LB": "left edge, back half",
              "BR": "back edge, right half", "BL": "back edge, left half"}
-S5C_TITLE = {"A": "Left edge, front half; white on top", "A2": "Right edge, front half; white on the side",
-             "B": "Right edge, back half; white on top", "B2": "Left edge, back half; white on the side",
-             "A'": "Right edge, front half; white on top", "A'2": "Left edge, front half; white on the side",
-             "B'": "Left edge, back half; white on top", "B'2": "Right edge, back half; white on the side",
-             "S": "Back left to front right; white on top", "S2": "Front left to front right; white on the side",
-             "S'": "Back right to front left; white on top", "S'2": "Front right to front left; white on the side"}
+S5C_TITLE = {"A": "Left edge, front half; white on top: forwards",
+             "A2": "Right edge, front half; white on the side: backwards",
+             "B": "Right edge, back half; white on top: forwards",
+             "B2": "Left edge, back half; white on the side: backwards",
+             "A'": "Right edge, front half; white on top: forwards",
+             "A'2": "Left edge, front half; white on the side: backwards",
+             "B'": "Left edge, back half; white on top: forwards",
+             "B'2": "Right edge, back half; white on the side: backwards",
+             "S": "Back left; white on top: forwards", "S2": "Front left; white on the side: backwards",
+             "S'": "Back right; white on top: forwards", "S'2": "Front right; white on the side: backwards"}
 
 
 def s5c_lines(setup, seq, times):
-    body = M.STEP5C_SEQ[seq].split()
+    body = M.step5c_moves(seq, times).split()
     lines = [" ".join(body[:4]), " ".join(body[4:])]
-    if times == 2:
-        lines = ["(" + lines[0], lines[1] + ") ×2"]
     if setup:
         lines = [setup] + lines + [M.invert(setup)]
     return lines
@@ -954,8 +958,18 @@ def s5c_fig(fname, name, setup, seq, times, src, tgt, label, base):
     oy = top + 5 * s
     for cx, st, tr in ((lx, before, ps), (rx, after, pt)):
         cube(f, st, cx, oy, s, hot=diff - {tr}, track=(tr,), show=show)
-    bend = 1.0 if (ps[0] + pt[0]) * (ps[2] - pt[2]) >= 0 else -1.0
-    arrow3d(f, face_pt(ps, (0, 1, 0)), face_pt(pt, (0, 1, 0)), lx, oy, s, bend * 0.8 * s)
+    # the whole circle: the tracked half's arrow orange, the other two dark (Boaz: show the pattern)
+    cyc = M._slot_cycle(moves, M.run(M.invert(moves), base))
+    pos = {k: face_pt(M.SLOT5C[k], (0, 1, 0)) for k in cyc}
+    cx = sum(proj(v, lx, oy, s)[0] for v in pos.values()) / 3
+    cy = sum(proj(v, lx, oy, s)[1] for v in pos.values()) / 3
+    for a, b in sorted(cyc.items(), key=lambda kv: kv[0] == src):
+        (x0, y0), (x1, y1) = proj(pos[a], lx, oy, s), proj(pos[b], lx, oy, s)
+        mx_, my_ = (x0 + x1) / 2, (y0 + y1) / 2
+        ln = math.hypot(x1 - x0, y1 - y0)
+        nx, ny = -(y1 - y0) / ln, (x1 - x0) / ln          # the side arrow3d bends to with bend > 0
+        out = 1.0 if (mx_ - cx) * nx + (my_ - cy) * ny >= 0 else -1.0
+        arrow3d(f, pos[a], pos[b], lx, oy, s, out * 0.7 * s, dark=(a != src))
     lines = s5c_lines(setup, seq, times)
     y = 112 - 10 * (len(lines) - 1)
     for i, ln in enumerate(lines):

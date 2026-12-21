@@ -5,7 +5,7 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 @media screen and (prefers-color-scheme: dark){
 .ink{fill:#ecebe6}.muted{fill:#a6a49b}.body{fill:#0d0d0f}.hot{stroke:#ecebe6}
 .arrow{stroke:#8fb6f0}.head{fill:#8fb6f0}.halo{stroke:#1b1b19}}
-</style><text x="235" y="22" font-size="17" font-weight="600" class="ink" text-anchor="middle">Right edge, front half; white on top</text>
+</style><text x="235" y="22" font-size="17" font-weight="600" class="ink" text-anchor="middle">Right edge, front half; white on top: forwards</text>
 <text x="29" y="190" font-size="12" class="muted" text-anchor="middle">front</text>
 <polygon points="82.0,36.0 151.3,76.0 82.0,116.0 12.7,76.0" class="body"/>
 <polygon points="82.0,37.1 93.9,44.0 82.0,50.9 70.1,44.0" fill="#f4f4f0" class="ln" stroke-width="1"/>
@@ -158,9 +158,15 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 <polygon points="333.0,99.8 346.0,107.3 346.0,92.2 333.0,84.7" class="ln" fill="none" stroke-width="6" stroke-linejoin="round"/>
 <polygon points="346.4,76.5 359.5,84.0 346.4,91.5 333.4,84.0" class="track" fill="none" stroke-width="3" stroke-linejoin="round"/>
 <polygon points="333.0,99.8 346.0,107.3 346.0,92.2 333.0,84.7" class="track" fill="none" stroke-width="3" stroke-linejoin="round"/>
-<path d="M95.9,100.0 Q64.6,104.3 47.3,89.8" class="ln" fill="none" stroke-width="7.5" stroke-linecap="round"/>
-<path d="M95.9,100.0 Q64.6,104.3 47.3,89.8" class="track" fill="none" stroke-width="4.2" stroke-linecap="round"/>
-<path d="M40.4,84.0 L57.1,87.4 L46.6,99.8 Z" class="thead" stroke="#1f1f1c" stroke-width="1.2"/>
+<path d="M40.4,84.0 Q29.2,76.0 33.1,73.2" class="halo" fill="none" stroke-width="5.5" stroke-linecap="round"/>
+<path d="M40.4,84.0 Q29.2,76.0 33.1,73.2" class="hot" fill="none" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M40.4,68.0 L34.3,80.6 L26.5,69.7 Z" class="ink" stroke="#1f1f1c" stroke-width="1.2"/>
+<path d="M40.4,68.0 Q73.7,74.3 90.0,93.2" class="halo" fill="none" stroke-width="5.5" stroke-linecap="round"/>
+<path d="M40.4,68.0 Q73.7,74.3 90.0,93.2" class="hot" fill="none" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M95.9,100.0 L82.8,95.1 L92.9,86.3 Z" class="ink" stroke="#1f1f1c" stroke-width="1.2"/>
+<path d="M95.9,100.0 Q65.0,102.8 47.6,89.5" class="ln" fill="none" stroke-width="7.5" stroke-linecap="round"/>
+<path d="M95.9,100.0 Q65.0,102.8 47.6,89.5" class="track" fill="none" stroke-width="4.2" stroke-linecap="round"/>
+<path d="M40.4,84.0 L57.2,86.6 L47.4,99.5 Z" class="thead" stroke="#1f1f1c" stroke-width="1.2"/>
 <text x="235" y="102" font-size="15" font-weight="600" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" class="ink" text-anchor="middle">L F' L' f'</text>
 <text x="235" y="122" font-size="15" font-weight="600" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" class="ink" text-anchor="middle">L F L' f</text>
 <path d="M185.0,146 L273.0,146" class="arrow" stroke-width="5"/><path d="M285.0,146 L269.0,136 L269.0,156 Z" class="head"/></svg>

@@ -1346,20 +1346,23 @@ STEP5C_SEQ = {"A": "R' F R f R' F' R f'", "B": "L F' L' b L F L' b'"}
 STEP5C_SEQ["A'"] = mirror(STEP5C_SEQ["A"])     # L F' L' f' L F L' f
 STEP5C_SEQ["B'"] = mirror(STEP5C_SEQ["B"])     # R' F R b' R' F' R b
 STEP5C = [
-    # (name, sequence, times, from, to): white on top -> once; white on the side -> twice
+    # (name, sequence, way, from, to): way 1 = forwards (white on top), 2 = backwards (white on the side).
+    # Each sequence moves 3 halves round a circle; backwards sends them round the other way, the same as
+    # doing it twice (checked below), in half the moves.
     ("A", "A", 1, "LF", "FR"), ("A2", "A", 2, "RF", "FR"), ("B", "B", 1, "RB", "FR"), ("B2", "B", 2, "LB", "FR"),
     ("A'", "A'", 1, "RF", "FL"), ("A'2", "A'", 2, "LF", "FL"), ("B'", "B'", 1, "LB", "FL"), ("B'2", "B'", 2, "RB", "FL"),
 ]
 STEP5C_SETUP = {"FR": ("r' U' r", "A"), "FL": ("l U l'", "A'")}   # part 2: the good half at the back right / left
 STEP5C_LAST = [
-    # (name, set-up, sequence, times, from, to)
+    # (name, set-up, sequence, way, from, to)
     ("S", "r' U' r", "A", 1, "BL", "FR"), ("S2", "r' U' r", "A", 2, "FL", "FR"),
     ("S'", "l U l'", "A'", 1, "BR", "FL"), ("S'2", "l U l'", "A'", 2, "FR", "FL"),
 ]
 
 
 def step5c_moves(seq, times, setup=""):
-    body = " ".join([STEP5C_SEQ[seq]] * times)
+    """times 1: the sequence; times 2: the sequence backwards (= twice, shorter)."""
+    body = STEP5C_SEQ[seq] if times == 1 else invert(STEP5C_SEQ[seq])
     return f"{setup} {body} {invert(setup)}" if setup else body
 
 
@@ -1379,6 +1382,8 @@ def check_step5c(n=60, seed=5):
     white = (0, -1, 0)                  # a white sticker's home normal
     # each sequence moves 3 white edge halves, nothing else, never blocked, after any U turn
     cyc = {}
+    for k, sq in STEP5C_SEQ.items():                       # backwards = twice
+        assert run(invert(sq), S0) == run(sq + " " + sq, S0), k
     for name, seq, times, src, tgt in STEP5C:
         for pre in ("", "U", "U2", "U'"):
             base = run(pre, S0) if pre else S0
@@ -1490,7 +1495,7 @@ def check_step5c(n=60, seed=5):
         st = run(" ".join(log), st, BARS, check=True)
         assert st == run("y", S0), "5c on the real model"
     print(f"ok  step 5c: the 8 sequences each move 3 white edge halves (never blocked, after any U turn), "
-          f"white on top = once; the 4 part-2 sequences stay in the front and back edges; the recipe solves "
+          f"white on top = forwards, on the side = backwards (= twice); the 4 part-2 sequences stay in the front and back edges; the recipe solves "
           f"all 20160 even arrangements in at most {worst} cases, and leaves two halves swapped on the "
           f"{swapped} odd ones (parity)")
 

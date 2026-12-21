@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 470 208" role="img" aria-label="Part 2, the cube turned so the last two white edges are in front and behind; seen from the front and right. Before: the half for the front edge, right half is in the front edge, left half, white on the side; the right half of the back edge is home. Orange arrow. r' U' r R' F R f R' F' R f' R' F R f R' F' R f' r' U r. After: it is home."><style>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 470 208" role="img" aria-label="Part 2, the cube turned so the last two white edges are in front and behind; seen from the front and right. Before: the half for the front edge, right half is in the front edge, left half, white on the side; the right half of the back edge is home. Orange arrow. r' U' r f R' F R f' R' F' R r' U r. After: it is home."><style>
 .thead{fill:#f08a24}.ln{stroke:#1f1f1c}.ink{fill:#1f1f1c}.muted{fill:#6b6a64}.body{fill:#26262a}
 .halo{stroke:#fff;stroke-width:4px;paint-order:stroke;stroke-linejoin:round}.hot{stroke:#1f1f1c;fill:none}.track{stroke:#f08a24;fill:none}.arrow{stroke:#1f62c8;fill:none}.head{fill:#1f62c8}
 text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 @media screen and (prefers-color-scheme: dark){
 .ink{fill:#ecebe6}.muted{fill:#a6a49b}.body{fill:#0d0d0f}.hot{stroke:#ecebe6}
 .arrow{stroke:#8fb6f0}.head{fill:#8fb6f0}.halo{stroke:#1b1b19}}
-</style><text x="235" y="22" font-size="17" font-weight="600" class="ink" text-anchor="middle">Front left to front right; white on the side</text>
+</style><text x="235" y="22" font-size="17" font-weight="600" class="ink" text-anchor="middle">Front left; white on the side: backwards</text>
 <text x="29" y="190" font-size="12" class="muted" text-anchor="middle">front</text>
 <polygon points="82.0,36.0 151.3,76.0 82.0,116.0 12.7,76.0" class="body"/>
 <polygon points="82.0,37.1 93.9,44.0 82.0,50.9 70.1,44.0" fill="#f4f4f0" class="ln" stroke-width="1"/>
@@ -158,11 +158,17 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 <polygon points="360.7,115.8 373.7,123.3 373.7,108.2 360.7,100.7" class="ln" fill="none" stroke-width="6" stroke-linejoin="round"/>
 <polygon points="374.1,92.5 387.2,100.0 374.1,107.5 361.1,100.0" class="track" fill="none" stroke-width="3" stroke-linejoin="round"/>
 <polygon points="360.7,115.8 373.7,123.3 373.7,108.2 360.7,100.7" class="track" fill="none" stroke-width="3" stroke-linejoin="round"/>
-<path d="M40.4,84.0 Q47.9,103.1 59.2,101.4" class="ln" fill="none" stroke-width="7.5" stroke-linecap="round"/>
-<path d="M40.4,84.0 Q47.9,103.1 59.2,101.4" class="track" fill="none" stroke-width="4.2" stroke-linecap="round"/>
-<path d="M68.1,100.0 L54.6,110.3 L52.2,94.2 Z" class="thead" stroke="#1f1f1c" stroke-width="1.2"/>
+<path d="M68.1,100.0 Q91.7,81.6 94.6,60.9" class="halo" fill="none" stroke-width="5.5" stroke-linecap="round"/>
+<path d="M68.1,100.0 Q91.7,81.6 94.6,60.9" class="hot" fill="none" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M95.9,52.0 L100.8,65.1 L87.5,63.2 Z" class="ink" stroke="#1f1f1c" stroke-width="1.2"/>
+<path d="M95.9,52.0 Q62.5,58.3 46.3,77.2" class="halo" fill="none" stroke-width="5.5" stroke-linecap="round"/>
+<path d="M95.9,52.0 Q62.5,58.3 46.3,77.2" class="hot" fill="none" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M40.4,84.0 L43.4,70.3 L53.5,79.1 Z" class="ink" stroke="#1f1f1c" stroke-width="1.2"/>
+<path d="M40.4,84.0 Q48.7,101.7 59.2,100.8" class="ln" fill="none" stroke-width="7.5" stroke-linecap="round"/>
+<path d="M40.4,84.0 Q48.7,101.7 59.2,100.8" class="track" fill="none" stroke-width="4.2" stroke-linecap="round"/>
+<path d="M68.1,100.0 L54.0,109.4 L52.6,93.2 Z" class="thead" stroke="#1f1f1c" stroke-width="1.2"/>
 <text x="235" y="82" font-size="15" font-weight="600" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" class="ink" text-anchor="middle">r' U' r</text>
-<text x="235" y="102" font-size="15" font-weight="600" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" class="ink" text-anchor="middle">(R' F R f</text>
-<text x="235" y="122" font-size="15" font-weight="600" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" class="ink" text-anchor="middle">R' F' R f') ×2</text>
+<text x="235" y="102" font-size="15" font-weight="600" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" class="ink" text-anchor="middle">f R' F R</text>
+<text x="235" y="122" font-size="15" font-weight="600" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" class="ink" text-anchor="middle">f' R' F' R</text>
 <text x="235" y="142" font-size="15" font-weight="600" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" class="ink" text-anchor="middle">r' U r</text>
 <path d="M185.0,166 L273.0,166" class="arrow" stroke-width="5"/><path d="M285.0,166 L269.0,156 L269.0,176 Z" class="head"/></svg>

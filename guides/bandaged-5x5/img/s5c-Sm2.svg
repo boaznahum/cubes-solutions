@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 470 208" role="img" aria-label="Part 2, the cube turned so the last two white edges are in front and behind; seen from the front and right. Before: the half for the front edge, left half is in the front edge, right half, white on the side; the left half of the back edge is home. Orange arrow. l U l' L F' L' f' L F L' f L F' L' f' L F L' f l U' l'. After: it is home."><style>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 470 208" role="img" aria-label="Part 2, the cube turned so the last two white edges are in front and behind; seen from the front and right. Before: the half for the front edge, left half is in the front edge, right half, white on the side; the left half of the back edge is home. Orange arrow. l U l' f' L F' L' f L F L' l U' l'. After: it is home."><style>
 .thead{fill:#f08a24}.ln{stroke:#1f1f1c}.ink{fill:#1f1f1c}.muted{fill:#6b6a64}.body{fill:#26262a}
 .halo{stroke:#fff;stroke-width:4px;paint-order:stroke;stroke-linejoin:round}.hot{stroke:#1f1f1c;fill:none}.track{stroke:#f08a24;fill:none}.arrow{stroke:#1f62c8;fill:none}.head{fill:#1f62c8}
 text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 @media screen and (prefers-color-scheme: dark){
 .ink{fill:#ecebe6}.muted{fill:#a6a49b}.body{fill:#0d0d0f}.hot{stroke:#ecebe6}
 .arrow{stroke:#8fb6f0}.head{fill:#8fb6f0}.halo{stroke:#1b1b19}}
-</style><text x="235" y="22" font-size="17" font-weight="600" class="ink" text-anchor="middle">Front right to front left; white on the side</text>
+</style><text x="235" y="22" font-size="17" font-weight="600" class="ink" text-anchor="middle">Front right; white on the side: backwards</text>
 <text x="29" y="190" font-size="12" class="muted" text-anchor="middle">front</text>
 <polygon points="82.0,36.0 151.3,76.0 82.0,116.0 12.7,76.0" class="body"/>
 <polygon points="82.0,37.1 93.9,44.0 82.0,50.9 70.1,44.0" fill="#f4f4f0" class="ln" stroke-width="1"/>
@@ -158,11 +158,17 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 <polygon points="333.0,99.8 346.0,107.3 346.0,92.2 333.0,84.7" class="ln" fill="none" stroke-width="6" stroke-linejoin="round"/>
 <polygon points="346.4,76.5 359.5,84.0 346.4,91.5 333.4,84.0" class="track" fill="none" stroke-width="3" stroke-linejoin="round"/>
 <polygon points="333.0,99.8 346.0,107.3 346.0,92.2 333.0,84.7" class="track" fill="none" stroke-width="3" stroke-linejoin="round"/>
-<path d="M68.1,100.0 Q60.7,80.9 49.3,82.6" class="ln" fill="none" stroke-width="7.5" stroke-linecap="round"/>
-<path d="M68.1,100.0 Q60.7,80.9 49.3,82.6" class="track" fill="none" stroke-width="4.2" stroke-linecap="round"/>
-<path d="M40.4,84.0 L54.0,73.7 L56.4,89.8 Z" class="thead" stroke="#1f1f1c" stroke-width="1.2"/>
+<path d="M40.4,84.0 Q79.9,65.0 114.6,67.4" class="halo" fill="none" stroke-width="5.5" stroke-linecap="round"/>
+<path d="M40.4,84.0 Q79.9,65.0 114.6,67.4" class="hot" fill="none" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M123.6,68.0 L110.9,73.9 L111.8,60.5 Z" class="ink" stroke="#1f1f1c" stroke-width="1.2"/>
+<path d="M123.6,68.0 Q101.5,93.7 77.0,98.3" class="halo" fill="none" stroke-width="5.5" stroke-linecap="round"/>
+<path d="M123.6,68.0 Q101.5,93.7 77.0,98.3" class="hot" fill="none" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M68.1,100.0 L79.0,91.1 L81.5,104.3 Z" class="ink" stroke="#1f1f1c" stroke-width="1.2"/>
+<path d="M68.1,100.0 Q48.7,101.7 44.2,92.2" class="ln" fill="none" stroke-width="7.5" stroke-linecap="round"/>
+<path d="M68.1,100.0 Q48.7,101.7 44.2,92.2" class="track" fill="none" stroke-width="4.2" stroke-linecap="round"/>
+<path d="M40.4,84.0 L54.1,94.1 L39.4,101.0 Z" class="thead" stroke="#1f1f1c" stroke-width="1.2"/>
 <text x="235" y="82" font-size="15" font-weight="600" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" class="ink" text-anchor="middle">l U l'</text>
-<text x="235" y="102" font-size="15" font-weight="600" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" class="ink" text-anchor="middle">(L F' L' f'</text>
-<text x="235" y="122" font-size="15" font-weight="600" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" class="ink" text-anchor="middle">L F L' f) ×2</text>
+<text x="235" y="102" font-size="15" font-weight="600" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" class="ink" text-anchor="middle">f' L F' L'</text>
+<text x="235" y="122" font-size="15" font-weight="600" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" class="ink" text-anchor="middle">f L F L'</text>
 <text x="235" y="142" font-size="15" font-weight="600" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" class="ink" text-anchor="middle">l U' l'</text>
 <path d="M185.0,166 L273.0,166" class="arrow" stroke-width="5"/><path d="M285.0,166 L269.0,156 L269.0,176 Z" class="head"/></svg>
