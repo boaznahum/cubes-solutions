@@ -13,7 +13,7 @@ Needs Python with Pillow (`pip install pillow`) and `ffmpeg`. Every turn is chec
 | `text TEXT` | what we say: the subtitle (`\|` = new line); later also the voice |
 | `show solved` / `show solve` | the solved cube / the scramble of `solve.txt` |
 | `show full:1:13 x y'` | another test scramble, turned with whole-cube turns |
-| `colour step1` ... `step5d`, `all` | what is in colour; the rest is grey, as in the guide |
+| `colour step1` ... `step5`, `step6a` ... `step6c`, `all` | what is in colour; the rest is grey, as in the guide |
 | `reveal step2` | like `colour`, and the pieces that get their colour now have an orange outline until the next `text` (write the `text` before it) |
 | `wait 3` | hold the picture 3 seconds |
 | `goal 2 step2 5` | the cube splits in two; on the right the goal of step 2 fades in (5 seconds), then shrinks beside the cube. The next `play` ends by merging the two |

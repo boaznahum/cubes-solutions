@@ -31,33 +31,33 @@ text Goal: each long tile on the face of its own colour.
 goal 3 step3 4
 play 3 4
 
-title Step 4: finish the 3x3
-text Goal: the rest of the big 3x3. The long tiles stay home.|We turn the cube over to do it, then back.
+title Step 4: the yellow centres
+text Goal: the 8 small pieces inside the yellow face.|Then the whole yellow side is done.
 goal 4 step4 5
-play 4 7
+play 4 4
 
-title Step 5: the small pieces
-text Only the small pieces are left. They have four parts.
-wait 3
-text First, the yellow centres.
-goal 5a step5a 3
-play 5a 4
-text We turn the cube over: yellow at the bottom.
+title Step 5: finish the 3x3
+text We turn the cube over: yellow at the bottom.|It stays that way to the end.
+wait 1.5
 play over 1
-wait 1
-text Second, the side edges.
-goal 5b step5b 3
-play 5b 3
-text Third, the white edges.
-goal 5c step5c 3
-play 5c 3
+wait 1.5
+text Goal: the rest of the big 3x3.|The yellow side stays solved.
+goal 5 step5 5
+play 5 7
+
+title Step 6: the small pieces
+text Only the small pieces are left. They have three parts.
+wait 3
+text First, the side edges.
+goal 6a step6a 3
+play 6a 3
+text Second, the white edges.
+goal 6b step6b 3
+play 6b 3
 text Last, the centres that are left.
-goal 5d step5d 3
-play 5d 8
+goal 6c step6c 3
+play 6c 8
 
 title Solved
-text We turn the cube back: yellow on top.
-play back 1
-wait 1.5
 text That is the whole story.|Now we go slowly, step by step.
 wait 5

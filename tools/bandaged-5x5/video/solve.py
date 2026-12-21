@@ -30,12 +30,18 @@ class Rec(T.Run):
         self.log = T.join(self.log, seq)
 
 
-def beginner(r, stages, ok):
-    seq = T.beginner_moves(r.st, stages)
+def beginner(r, stages, ok, over=False):
+    """The beginner guide's moves, two-layer. over: the cube is already turned over (HOLD5B) and stays so."""
+    st = m.run(m.HOLD5B, r.st) if over else r.st        # the solver itself starts with yellow on top
+    seq = T.beginner_moves(st, stages)
+    if over:                               # it turns the cube over first: from here only a y is needed
+        toks = seq.split()
+        n = next(i for i, t in enumerate(toks) if t[0] not in "xyz")
+        held = m.run(" ".join(toks[:n]), st)
+        seq = T.join(next(y for y in YS if m.run(y, r.st) == held), " ".join(toks[n:]))
     r.st = m.run(seq, r.st, m.BARS, check=True)
-    end = next(t for t in m.WHOLE_TURNS if ok(m.run(t, r.st)))
     r.log = T.join(r.log, seq)
-    r.turn(end)
+    r.turn(next(t for t in (YS if over else m.WHOLE_TURNS) if ok(m.run(t, r.st))))
 
 
 def step2(r):
@@ -74,8 +80,9 @@ if __name__ == "__main__":
     st, lines = r.st, [f"start full:1:{NUM} {r.log}".rstrip()]
     over = lambda q: q.turn(m.HOLD5B)  # noqa: E731  (the cube turned over: yellow at the bottom)
     for name, f in [("1", lambda q: beginner(q, ["cross", "corners"], T.yellow_ok)), ("2", step2), ("3", T.step3),
-                    ("4", lambda q: beginner(q, ["solve"], m.frame_ok)), ("5a", T.step5a), ("over", over), ("5b", T.step5b),
-                    ("5c", T.step5c), ("5d", T.step5d), ("back", over)]:
+                    ("4", T.step5a), ("over", over),
+                    ("5", lambda q: beginner(q, ["solve"], lambda st: m.frame_ok(m.run(m.HOLD5B, st)), True)),
+                    ("6a", T.step5b), ("6b", T.step5c), ("6c", T.step5d)]:
         r.log = ""
         f(r)
         seq = tidy(r.log)

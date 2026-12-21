@@ -34,8 +34,8 @@ C30 = math.cos(math.radians(30))
 YTEXT = "y: the whole cube turned like U, round the yellow-white axis: the right face comes to the front"
 
 COLOURS = {"all": set(M.POSITIONS), "none": set(), "yellow": G.YELLOW_LAYER, "step1": G.YELLOW_LAYER, "step2": G.TILES_KEEP,
-           "step3": G.TILES_KEEP, "step4": G.FRAME | G.BAR_HOME, "step5a": G.STEP5A_SHOW, "step5b": G.STEP5B_SHOW,
-           "step5c": G.STEP5C_SHOW, "step5d": set(M.POSITIONS)}      # the pieces in colour, by where they belong
+           "step3": G.TILES_KEEP, "step4": G.STEP5A_SHOW, "step5": G.STEP4_KEEP | G.STEP5A_SHOW, "step6a": G.STEP5B_SHOW,
+           "step6b": G.STEP5C_SHOW, "step6c": set(M.POSITIONS)}      # the pieces in colour, by where they belong
 SOLVE = os.path.join(HERE, "solve.txt")   # one whole solve, a line per step (written by solve.py)
 
 
@@ -347,7 +347,7 @@ if __name__ == "__main__":
             voice.track(SAID, length, wav)
             sound = ["-i", wav, "-c:a", "aac", "-b:a", "96k"]
         ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s",
-                               f"{W}x{H}", "-r", str(FPS), "-i", "-", *sound, "-c:v", "libx264", "-crf", "20", "-pix_fmt",
+                               f"{W}x{H}", "-r", str(FPS), "-i", "-", *sound, "-c:v", "libx264", "-crf", "24", "-pix_fmt",
                                "yuv420p", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
         play(lambda im, n: [ff.stdin.write(im) for _ in range(n)])
         ff.stdin.close()
