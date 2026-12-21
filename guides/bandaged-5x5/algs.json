@@ -1,7 +1,7 @@
 {
- "version": "283e8846",
+ "version": "89d518ec",
  "steps": {
-  "2": "702a6e14",
+  "2": "e421f4d6",
   "3": "81c634b4",
   "4": "8ae40afe",
   "5a": "77510725",
@@ -647,14 +647,15 @@
     "setup": [
      "Dw"
     ],
-    "when": "Empty place in front, right of centre, the place behind it full; a tile standing in the front's bottom two rows, left of centre. It goes up; the tile behind comes down",
+    "when": "Empty place in front, right of centre, the place behind it full; a tile standing in the front's bottom two rows, left of centre, and none right under the place. It goes up; the tile behind comes down",
     "check": [
      "empty F R",
      "full B L",
-     "tile F42 F52"
+     "tile F42 F52",
+     "not tile F44 F54"
     ]
    },
-   "secret": "cc96135c"
+   "secret": "9b7e3ef3"
   },
   {
    "step": "2",
@@ -669,14 +670,15 @@
     "setup": [
      "Dw"
     ],
-    "when": "Empty place in front, left of centre, the place behind it full; a tile standing in the front's bottom two rows, right of centre. It goes up; the tile behind comes down",
+    "when": "Empty place in front, left of centre, the place behind it full; a tile standing in the front's bottom two rows, right of centre, and none right under the place. It goes up; the tile behind comes down",
     "check": [
      "empty F L",
      "full B R",
-     "tile F44 F54"
+     "tile F44 F54",
+     "not tile F42 F52"
     ]
    },
-   "secret": "792a590c"
+   "secret": "5618b2d2"
   },
   {
    "step": "2",
