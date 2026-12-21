@@ -2,6 +2,30 @@
 
 Results of the "Bandaged cube the watcher" session, 2026-12-21. Every number is from a script in this repository; rerun it to check. Use these numbers as the **baseline** when you try a different approach to a step: run the same script, same seeds, and compare.
 
+## Strict test (the page's algs only): latest
+
+`python3 guides/bandaged-5x5/solve_test.py 10 100 1000 --no-cache` on `main` 29635a3, cases version e36b3a00. Rules (`ALG-RULES.md`): only algs that are on the page with a current stamp **and** in `algs.json` with conditions; each one played only in a hold and set-up where its `check` holds; every move verified as hold + set-up + alg; no model search. A cube no page alg can move on is **stuck** (a gap in the guide), not a failure of the test.
+
+| Cubes (seed 1) | Solved | Stuck in step 2 | Stuck in 5c | Blocked turn (FAIL) |
+|---|---|---|---|---|
+| Real scrambles, 10 | 8 | 2 | 0 | 0 |
+| Real scrambles, 100 | 57 | 42 | 1 | 0 |
+| Real scrambles, 1000 | **509** | **487** | 4 | 0 |
+| All 8 tiles up, 1000 | 991 | (skipped) | 9 | 0 |
+
+Solved real scrambles took 355 to 613 turns, mean 491.
+
+Gaps found:
+- **Step 2**: 487 of 1000 real cubes have no page case that brings a tile up, even two cases in a row. First ones: `full:1:0 5 10 11 14 18 19 23 26 27 29 34`.
+- **Step 5c**: 13 cubes stop with 4 of the 8 white halves home and no checked case going on: `full:1:93 202 369 843`, `tiles-up:1:77 82 314 386 525 555 615 635 773`. Parity is even in 77 and 82, so this is not only the parity case.
+- **Not checked yet**: step 1 has no algs in `algs.json` (the test uses the 3x3 beginner solver there). 4 cases have no `check`, so the test lets them play anywhere: s3-white-corners-three-round, s3-white-corners-three-round-the-other-way, s3-white-cross-swap-two-edges, s5c-parity. Results that lean on these are "model", not "the guide".
+
+To see one cube: `python3 guides/bandaged-5x5/solve_test.py --replay full:1:0` (or `tiles-up:1:77`).
+
+## Earlier results (model level)
+
+The numbers below are older. They let `model.py`'s own search functions do step 2 (`step2_phase1`, `step2_phase2`) and let any case play anywhere in 5c and 5d. They show what the model can do, **not** what a reader with the page can do. Keep them as a baseline for turn counts.
+
 ## How the tests work
 
 - `guides/bandaged-5x5/algs.py`: `algs.json` lists every case on the page with an id and a secret id (a hash of step, id and moves); the page carries `data-alg="id:secret"`. `python3 algs.py` before each push that adds or changes a sequence.
