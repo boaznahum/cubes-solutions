@@ -141,7 +141,7 @@ def check(page, cs):
             seen.add(cid)
     from conditions import CONDITIONS
     keys = {"hold", "turns", "setup", "when"}
-    pred = re.compile(r"(not )?([UDFBRL][1-5][1-5] !?= [UDFBRL]|tile [UDFBRL][1-5][1-5] [UDFBRL][1-5][1-5]|(empty|full) [FBRL] [LR]|home [UDFBRL][1-5][1-5])$")
+    pred = re.compile(r"(not )?([UDFBRL][1-5][1-5] !?= [UDFBRL]|tile [UDFBRL][1-5][1-5] [UDFBRL][1-5][1-5]|(empty|full) [FBRL] [LR]|(home|place) [UDFBRL][1-5][1-5])$")
 
     def tests(chk):     # a list of tests, or a list of lists (any one)
         return [t for alt in chk for t in (alt if isinstance(alt, list) else [alt])]

@@ -18,7 +18,8 @@ Solved real scrambles took 358 to 599 turns, mean 490; tiles-up cubes 284 to 605
 Gaps found:
 - **Step 2**: 487 of 1000 real cubes have no page case that brings a tile up, even two cases in a row. First ones: `full:1:0 5 10 11 14 18 19 23 26 27 29 34`.
 - **Step 5c**: fixed in 5e95bd0 (version 9502c635). On e36b3a00, 13 cubes stopped with 4 of 8 white halves home (`full:1:93 202 369 843`, `tiles-up:1:77 82 314 386 525 555 615 635 773`); the part 1 and part 2 fallbacks now carry checks for every case, and all solve.
-- **Not checked yet**: step 1 has no algs in `algs.json` (the test uses the 3x3 beginner solver there). 4 cases have no `check`, so the test lets them play anywhere: s3-white-corners-three-round, s3-white-corners-three-round-the-other-way, s3-white-cross-swap-two-edges, s5c-parity. Results that lean on these are "model", not "the guide".
+- **Step 1** is the linked 3x3 beginner guide (Boaz, 2026-12-21: it counts as the page for step 1); the test follows it with that guide's solver.
+- **Not checked yet**: 4 cases have no `check`, so the test lets them play anywhere: s3-white-corners-three-round, s3-white-corners-three-round-the-other-way, s3-white-cross-swap-two-edges, s5c-parity. Results that lean on these are "model", not "the guide".
 
 To see one cube: `python3 guides/bandaged-5x5/solve_test.py --replay full:1:0`.
 

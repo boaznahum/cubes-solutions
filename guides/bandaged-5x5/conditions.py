@@ -24,6 +24,7 @@ step's results "the guide", see below):
             "empty F R"       the tile place on face F, right of centre, holds no tile
             "full B L"        ... holds a tile (any)
             "home F11"        every sticker of the piece at F11 shows the colour of its face's centre
+            "place U55"       the piece at U55 has the colours of the centres of the faces it touches, in any twist
             "not <test>"      the test does not hold, e.g. "not home R21"
           check is a list of tests (all must hold), or a list of such lists (any one of them is
           enough), for a page that says "or": [["F12 = L"], ["L12 = F"]].
