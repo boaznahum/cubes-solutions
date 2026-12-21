@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/tools/scratch-scripts-check.py\"",
+            "timeout": 30,
+            "statusMessage": "Checking for scripts left in the scratch folder"
+          }
+        ]
+      }
+    ]
+  }
+}
