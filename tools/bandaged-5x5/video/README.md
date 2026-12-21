@@ -34,7 +34,7 @@ The ideas behind the video, and how to use this for another cube: [`PRINCIPLES.m
 ## The plan (Boaz, 2026-12-21)
 
 - **Part 1, the story** (`part1-story.txt`): from a scramble, each main step's goal, then a quick animation to it. Made, waiting for Boaz's review.
-- **Then each step slowly**, one script and one video per step. `part2-step1.txt` is step 1: made, waiting for Boaz's review. `python3 pieces.py` lists step 1's moves piece by piece, for writing it. From step 2 on, `make.py` still needs the shadow faces (left, back, bottom).
+- **Then each step slowly**, one script and one video per step. `part2-step1.txt` is step 1: made, approved by Boaz 2026-12-21 ("It is perfect"): keep its pace and style for the next steps. `python3 pieces.py` lists step 1's moves piece by piece, for writing it. From step 2 on, `make.py` still needs the shadow faces (left, back, bottom).
 - **Voice**: `af_heart` (a woman), chosen by Boaz 2026-12-21.
 
 Not on the website yet.
