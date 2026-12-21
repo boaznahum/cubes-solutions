@@ -30,7 +30,7 @@ All steps are on `main`. The watcher's strict test (page algs only, each checked
 
 **Step 2 (step 2 session's):**
 
-5. The list's gaps: closed 2026-12-21 night with Pictures 10-12 and one more rule on Picture 2 (it looped). The list finishes 1500 of 1500 test cubes, three reader choices each, and the old stuck cube `full:1:1948` (it was stuck in the phase version). The watcher's run on thousands of cubes is under way.
+5. The list's gaps: closed 2026-12-21 night (Pictures 10-12, one more rule on Pictures 2 and 10). The watcher's run: 25,000 of 25,000 real cubes finish, and 10,000 of 10,000 runs with other reader choices; nothing stuck, no loop.
 6. A tile up the wrong way round: the model counts its place as empty, and the list pushes it out (every test cube ends with all 8 tiles the right way). The page doesn't say so yet, and a reader may take that place for full ("you better push it out", undecided).
 7. Boaz's held question: why no case for a tile standing right under the empty place (Picture 7b covers it).
 
