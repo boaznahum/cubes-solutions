@@ -31,6 +31,8 @@ GREY = "#a9a7a0"
 ONE = (W / 2, 325, 42)                    # one cube alone: its middle and size
 LEFT, RIGHT = (345, 325, 40), (935, 325, 40)      # split in two: the cube, and its copy that becomes the goal
 BESIDE, SMALL = (545, 325, 42), (1080, 250, 22)   # the goal shrunk, the cube beside it
+SHADOWED = (640, 283, 29)                 # the cube with its shadow faces (left, back, bottom) round it
+SHADOW_D = 4.6                            # how far out they float, as in the guide's step 2 pictures
 C30 = math.cos(math.radians(30))
 YTEXT = "y: the whole cube turned like U, round the yellow-white axis: the right face comes to the front"
 
@@ -96,7 +98,10 @@ def tiles(state):
     return out + [((p,), n, state[i]) for i, (p, n) in enumerate(M.STICKERS) if i not in used]
 
 
-def draw_cube(d, state, colour, move=None, part=0.0, new=(), place=ONE, label="", lines=False):
+def draw_cube(d, state, colour, move=None, part=0.0, new=(), place=ONE, label="", lines=False,
+              shadow=0.0, extra=(), marks=()):
+    """shadow: how far out the left, back and bottom faces float, seen through the cube (0 = not drawn).
+    extra: more pieces in colour. marks: (colour, cells) outlines at fixed places."""
     ox, oy, s = place
 
     def proj(v):
@@ -119,6 +124,52 @@ def draw_cube(d, state, colour, move=None, part=0.0, new=(), place=ONE, label=""
         else:
             slabs.append([[c], c in layers])
     ts, outline = tiles(state), []
+
+    def paint(q, home, seen):
+        hp, hn = M.STICKERS[home]
+        inside = hp in COLOURS[colour] or hp in extra
+        d.polygon(q, fill=HEX[M.FACE_OF[hn]] if inside else GREY)
+        if hp in new:
+            seen.append(q)
+
+    def tile_quad(cells, n):
+        lo2 = [min(c[i] for c in cells) - 0.44 + 0.94 * n[i] for i in range(3)]
+        hi2 = [max(c[i] for c in cells) + 0.44 + 0.06 * n[i] for i in range(3)]
+        for i in range(3):
+            if n[i]:
+                lo2[i] = hi2[i] = cells[0][i] + 0.5 * n[i]
+        return next(q for m, q in box(lo2, hi2) if m == list(n))
+
+    def orange(qs):                        # the pieces that have just got their colour, or are followed
+        for q in qs:
+            d.line(q + q[:2], fill=INK, width=round(s * 0.19 * SS), joint="curve")
+            d.line(q + q[:2], fill="#ff8a00", width=round(s * 0.12 * SS), joint="curve")
+
+    if shadow:                             # a tile that turns out of sight leaves the cube's edge and flies to
+        for want in (False, True):         # its shadow face, so nothing jumps; the turning layers on top
+            seen = []
+            for cs, turning in slabs:
+                if turning != want:
+                    continue
+                a = ang if turning else 0
+
+                def out(q, n):
+                    m = spin(n, ax, a)
+                    g = shadow * min(1, -sum(m))
+                    return [proj([x + g * k for x, k in zip(spin(c, ax, a), m)]) for c in q]
+                lo, hi = [-2.5] * 3, [2.5] * 3
+                lo[ax], hi[ax] = cs[0] - 0.5, cs[-1] + 0.5
+                for n, q in box(lo, hi):
+                    if sum(spin(n, ax, a)) < -1e-6 and abs(q[0][[i for i in range(3) if n[i]][0]]) == 2.5:
+                        d.polygon(out(q, n), fill=BODY)
+                for cells, n, home in ts:
+                    if cells[0][ax] in cs and sum(spin(n, ax, a)) < -1e-6:
+                        paint(out(tile_quad(cells, n), n), home, seen)
+            orange(seen)
+        for name, n, dy in (("left", (-1, 0, 0), -3.6), ("back", (0, 0, -1), -3.6), ("bottom", (0, -1, 0), 3.4)):
+            x, y = proj([(2.5 + shadow) * k for k in n])
+            if shadow == SHADOW_D:
+                d.text((x, y + dy * s * SS), name, font=small, fill=MUTED, anchor="mm")
     for cs, turning in slabs:
         a = ang if turning else 0
         lo, hi = [-2.5] * 3, [2.5] * 3
@@ -129,17 +180,7 @@ def draw_cube(d, state, colour, move=None, part=0.0, new=(), place=ONE, label=""
         for cells, n, home in ts:
             if cells[0][ax] not in cs or sum(spin(n, ax, a)) <= 1e-6:
                 continue
-            lo2 = [min(c[i] for c in cells) - 0.44 + 0.94 * n[i] for i in range(3)]
-            hi2 = [max(c[i] for c in cells) + 0.44 + 0.06 * n[i] for i in range(3)]
-            for i in range(3):
-                if n[i]:
-                    lo2[i] = hi2[i] = cells[0][i] + 0.5 * n[i]
-            q = next(q for m, q in box(lo2, hi2) if m == list(n))
-            hp, hn = M.STICKERS[home]
-            fill = HEX[M.FACE_OF[hn]] if hp in COLOURS[colour] else GREY
-            d.polygon([proj(spin(c, ax, a)) for c in q], fill=fill)
-            if hp in new:
-                outline.append([proj(spin(c, ax, a)) for c in q])
+            paint([proj(spin(c, ax, a)) for c in tile_quad(cells, n)], home, outline)
     if lines and not move:
         for ax in range(3):                # each visible face, cut 2 + 1 + 2 both ways
             u, v = [k for k in range(3) if k != ax]
@@ -151,9 +192,16 @@ def draw_cube(d, state, colour, move=None, part=0.0, new=(), place=ONE, label=""
                         c[ax], c[a], c[b] = 2.5, cut, e
                         q.append(proj(c))
                     d.line(q, fill=BODY, width=round(s * 0.26 * SS))
-    for q in outline:                      # the pieces that have just got their colour
-        d.line(q + q[:2], fill=INK, width=round(s * 0.19 * SS), joint="curve")
-        d.line(q + q[:2], fill="#ff8a00", width=round(s * 0.12 * SS), joint="curve")
+    orange(outline)
+    for fill, cells in () if move else marks:      # a two-cell shape, on every face it shows on
+        for n in ((1, 0, 0), (0, 1, 0), (0, 0, 1), (-1, 0, 0), (0, -1, 0), (0, 0, -1)):
+            k = [i for i in range(3) if n[i]][0]
+            on = [p for p in cells if p[k] == 2 * n[k]]
+            if on and (sum(n) > 0 or shadow):
+                off = 0 if sum(n) > 0 else shadow
+                q = [proj([x + off * m for x, m in zip(c, n)]) for c in tile_quad(on, n)]
+                d.line(q + q[:2], fill="#ffffff", width=round(s * 0.36 * SS), joint="curve")
+                d.line(q + q[:2], fill=fill, width=round(s * 0.2 * SS), joint="curve")
 
 
 def centred(d, y, s, f, fill=INK):
@@ -169,15 +217,17 @@ def render(sc, move, part):
     im = Image.new("RGB", (W * SS, H * SS), BG)
     d = ImageDraw.Draw(im)
     centred(d, 42, sc["title"], F_TITLE)
-    draw_cube(d, sc["state"], sc["colour"], move, part, sc["new"], sc["place"], lines=sc["lines"])
+    draw_cube(d, sc["state"], sc["colour"], move, part, sc["new"], sc["place"], lines=sc["lines"],
+              shadow=sc["shadow"], extra=sc["extra"], marks=sc["marks"])
     if sc["goal"]:
         draw_cube(d, **sc["goal"])
     if sc["moves"]:                        # the moves, the one being done in blue
         gap = 14 * SS
         ws = [d.textlength(t, font=F_MOVE) for t in sc["moves"]]
-        x = (W * SS - sum(ws) - gap * (len(ws) - 1)) / 2
+        mid, y = (1030, 430) if sc["shadow"] else (W / 2, 578)     # the bottom face needs the room under the cube
+        x = (2 * mid * SS - sum(ws) - gap * (len(ws) - 1)) / 2
         for i, (t, w) in enumerate(zip(sc["moves"], ws)):
-            d.text((x, 578 * SS), t, font=F_MOVE, fill=HOT if i == sc["at"] else INK if i > sc["at"] else GREY,
+            d.text((x, y * SS), t, font=F_MOVE, fill=HOT if i == sc["at"] else INK if i > sc["at"] else GREY,
                    anchor="lm")
             x += w + gap
     if any(t[0] == "y" for t in sc["moves"]):
@@ -322,7 +372,8 @@ def merge(emit, sc):
 
 
 def play(emit):
-    sc = {"title": "", "text": "", "colour": "all", "state": M.SOLVED, "moves": [], "at": 0, "new": (), "place": ONE, "goal": None, "lines": False}
+    sc = {"title": "", "text": "", "colour": "all", "state": M.SOLVED, "moves": [], "at": 0, "new": (), "place": ONE, "goal": None, "lines": False,
+          "shadow": 0.0, "extra": (), "marks": ()}
     speed, secs, last, quiet = 0.6, 0.0, None, 0.0      # quiet: when the voice has finished its text
     SAID.clear()
     speaker = VOICE
@@ -348,7 +399,7 @@ def play(emit):
             sc[cmd] = arg
             if cmd == "text":
                 sc["moves"] = []
-            if cmd != "title" and not sc["goal"]:
+            if cmd != "title" and not sc["goal"] and not sc["extra"]:
                 sc["new"] = ()
         elif cmd == "reveal":              # like colour, with an outline on the pieces that get colour
             sc["new"], sc["colour"] = COLOURS[arg] - COLOURS[sc["colour"]], arg
@@ -365,8 +416,27 @@ def play(emit):
             step, colour, t = arg.split()
             sc["moves"] = []
             secs += show_goal(emit, sc, step, colour, float(t))
+        elif cmd == "shadows":             # the hidden faces slide out from behind the cube, or back
+            secs = finish()
+            a, b = (0.0, SHADOW_D) if arg == "on" else (SHADOW_D, 0.0)
+            pa, pb = (ONE, SHADOWED) if arg == "on" else (SHADOWED, ONE)
+            secs += film(emit, 1.8, lambda t: frame({**sc, "place": between(pa, pb, t),
+                                                     "shadow": b if t == 1 else between((a,), (b,), t)[0]}))
+            sc["place"], sc["shadow"] = pb, b
+            last = frame(sc) if emit else None
+        elif cmd == "picture":             # a picture of the guide's step 2 list, by its alg id
+            secs = finish()
+            pic = next(o for _, _, _, opts in M.STEP2_LIST for o in opts if o[0] == arg)
+            sc["state"], sc["moves"], sc["marks"] = M.step2_list_cube(*pic[1:]), [], ()
+            loc, loc2 = M.where(sc["state"]), M.where(M.run(pic[1], sc["state"]))
+            sc["extra"] = sc["new"] = tuple(p for t in M.EDGE_TILES if loc[t[0]] != loc2[t[0]] for p in t)
+        elif cmd == "marks":               # cyan: the empty places; red: where a tile would block the moves
+            full = M.tile_places(sc["state"]).values()
+            sc["marks"] = tuple([("#e3001b", c) for c in M.step2_blockers(sc["state"], pic[1], own_tile=sc["extra"])]
+                                if "blocked" in arg else []) + \
+                tuple([("#00b8e6", t) for t in M.EDGE_TILES if M.tile_place(t[0]) not in full] if "empty" in arg else [])
         elif cmd == "show":
-            sc["state"], sc["moves"] = start(arg), []
+            sc["state"], sc["moves"], sc["extra"], sc["marks"] = start(arg), [], (), ()
         elif cmd == "speed":
             speed = float(arg)
         elif cmd == "wait":
@@ -392,6 +462,7 @@ def play(emit):
                 for i, mv in enumerate(moves):     # turning the whole cube: slow enough to see (Boaz: it looked
                     if mv[0] in "xyz":             # like a jump), slowest when turned over or at the end
                         each[i] = round(FPS * (1.0 if mv[0] in "xz" or i >= len(moves) - 3 else 0.35))
+            sc["marks"] = ()
             for sc["at"], mv in enumerate(moves):
                 if not M.allowed(sc["state"], mv, M.BARS):
                     sys.exit(f"{os.path.basename(SCRIPT)} line {no}: {mv} is blocked by a long tile")

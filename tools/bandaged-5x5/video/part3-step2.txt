@@ -1,0 +1,40 @@
+# Part 3: step 2, slowly. SO FAR ONLY A SAMPLE: the shadow faces and Picture 1.
+# picture s2-flat-R = the cube of that picture in the guide.  marks empty blocked = the cyan and red outlines.
+# All commands: README.md
+
+voice af_heart
+
+title Step 2: the hidden faces
+show solve_step1
+colour step1
+text In step 2 we also need the three faces we can't see.
+shadows on
+text Left, back and bottom float next to the cube.|We see them through the cube.
+wait 1
+text When a layer turns, watch the tiles move|between the cube and the hidden faces.
+speed 1.6
+do Fw Fw'
+
+title Picture 1: flat on white, under the place
+picture s2-flat-R
+marks empty
+text Light blue outline: an empty place in front, right of the centre.|The tile that will go there has an orange outline.
+wait 1
+text It lies flat on white, at the bottom.|One end is at the front edge, right under the place.
+wait 1
+text Red outlines: a long tile lying in one of these spots|blocks the moves. Then go on to the next picture.
+marks empty blocked
+wait 1
+text No tile there? Then three moves put it up.|Small d turns only the second layer from the bottom.
+marks empty
+do Fw d Fw'
+text One more tile is up. Its colour doesn't matter yet.
+wait 1
+
+title Picture 1, the other side
+picture s2-flat-L
+marks empty
+text The same, left of the centre: the mirror moves.
+do Fw' d' Fw
+text Look again, from Picture 1.
+wait 1.5
