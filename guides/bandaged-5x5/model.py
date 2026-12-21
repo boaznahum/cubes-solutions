@@ -1195,6 +1195,12 @@ STEP2_UNBLOCK = ([m + s for m in ("D", "d") for s in ("", "'", "2")]
 # the two-layer turn back (Boaz's kind of move, e.g. Dw Lw' f Lw). Used as a move that puts a tile up.
 STEP2_WIDE = [f"{w} {y} {invert(w)}" for w in [a + b for a in ("Rw", "Lw", "Fw", "Bw") for b in ("", "'", "2")]
               for y in [c + d for c in ("l", "r", "f", "b", "d", "D") for d in ("", "'", "2")]]
+# Last resort, rare (2 in 2000 real cubes): a two-layer turn around a 3-move core, e.g.
+# Rw' Fw l' Fw' Rw or Rw Dw2 l' Dw2 Rw'.
+_WIDE_TURNS = [a + b for a in ("Rw", "Lw", "Fw", "Bw") for b in ("", "'", "2")]
+_SINGLE = [c + d for c in ("l", "r", "f", "b", "d", "D") for d in ("", "'", "2")]
+STEP2_WIDE_CORE = STEP2_WIDE + [f"{k} {y} {invert(k)}" for k in ("Dw", "Dw'", "Dw2") for y in _SINGLE]
+STEP2_WIDE2 = [f"{w} {c} {invert(w)}" for w in _WIDE_TURNS for c in STEP2_WIDE_CORE]
 _TOP_FRAME = None
 
 
@@ -1319,6 +1325,15 @@ def step2_phase1(state, max_unblock=3):
                             a2, sq2 = w2
                     if a2 is not None:
                         found = (a2, u + " " + sq2)
+                        break
+            if not found:
+                n0 = len(up)
+                for u in STEP2_WIDE2:
+                    if not legal(u, state, BARS):
+                        continue
+                    s2 = run(u, state)
+                    if sum(v is not None for v in tile_places(s2).values()) > n0 and _step2_keeps(state, s2, up):
+                        found = (s2, u)
                         break
             if not found:
                 return state, moves, "stuck"
