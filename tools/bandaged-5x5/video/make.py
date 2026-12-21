@@ -169,7 +169,7 @@ def start(what):
 
 def play(emit):
     sc = {"title": "", "text": "", "colour": "all", "state": M.SOLVED, "moves": [], "at": 0}
-    speed, secs = 0.6, 0.0
+    speed, secs, last = 0.6, 0.0, None
     for no, line in enumerate(open(SCRIPT, encoding="utf-8"), 1):
         line = line.strip()
         if not line or line.startswith("#"):
@@ -184,7 +184,13 @@ def play(emit):
         elif cmd == "wait":
             n = round(float(arg) * FPS)
             secs += n / FPS
-            emit and emit(frame(sc), n)
+            if emit:
+                new, k = frame(sc), min(n // 2, FPS // 2) if last else 0     # fade from the last picture
+                for i in range(k):
+                    a, b = (Image.frombytes("RGB", (W, H), x) for x in (last, new))
+                    emit(Image.blend(a, b, (i + 1) / (k + 1)).tobytes(), 1)
+                emit(new, n - k)
+                last = new
         elif cmd in ("do", "play"):
             if cmd == "do":
                 moves = sc["moves"] = arg.split()
@@ -194,6 +200,9 @@ def play(emit):
                 moves, sc["moves"] = solve_line(step).split(), []
                 ends = [round(float(total) * FPS * (i + 1) / len(moves)) for i in range(len(moves))]
                 each = [max(1, b - a) for a, b in zip([0] + ends, ends)]
+                for i, mv in enumerate(moves):     # turning the whole cube: slow enough to see (Boaz: it looked
+                    if mv[0] in "xyz":             # like a jump), slowest when turned over or at the end
+                        each[i] = round(FPS * (1.0 if mv[0] in "xz" or i >= len(moves) - 3 else 0.35))
             for sc["at"], mv in enumerate(moves):
                 if not M.allowed(sc["state"], mv, M.BARS):
                     sys.exit(f"{os.path.basename(SCRIPT)} line {no}: {mv} is blocked by a long tile")
@@ -201,7 +210,8 @@ def play(emit):
                 secs += n / FPS
                 for i in range(n if emit else 0):
                     t = min(1, (i + 1) / (n * 0.85))         # a short rest after each turn
-                    emit(frame(sc, mv, t * t * (3 - 2 * t)), 1)
+                    last = frame(sc, mv, t * t * (3 - 2 * t))
+                    emit(last, 1)
                 sc["state"] = M.apply(sc["state"], mv)
             sc["at"] += 1
         else:
