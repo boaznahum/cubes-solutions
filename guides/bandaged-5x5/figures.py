@@ -1005,6 +1005,38 @@ def s5c_fig(fname, name, setup, seq, times, src, tgt, label, base):
     f.save(fname)
 
 
+def s5c_parity_fig(fname, label):
+    """5c parity: two white halves swapped -> u -> (the side halves turned round) -> 5b again, 5c again -> done."""
+    a, b = M.SLOT5C["FR"], M.SLOT5C["FL"]
+    # the two front white halves swapped as on the real cube (the edge looks flipped in the middle): the
+    # usual big-cube parity sequence does that (it's blocked on this cube, but only the picture uses it);
+    # the centres it moves are put back, they are grey here anyway
+    st = M.run("r2 B2 U2 l U2 r' U2 r U2 F2 r F2 l' B2 r2", S5B)
+    cen = {i for p in M.POSITIONS if M.kind(p) in ("x", "t") for i in M.PIECE_ST[p]}
+    before = tuple(S5B[i] if i in cen else st[i] for i in range(len(st)))
+    assert {p for p in M.POSITIONS if any(before[i] != S5B[i] for i in M.PIECE_ST[p])} == {a, b}
+    mid = M.run(M.STEP5C_PARITY, before)
+    side = {p for p in M.POSITIONS if M.kind(p) == "wing" and p[1] == 1}      # the side halves, held
+    show = lambda hp: hp in STEP5C_SHOW
+    w, s, top = 600, 16, 40
+    xs = (76, 300, 524)
+    h = top + 10.6 * s + 30
+    f = Fig(w, h, label)
+    f.text(w / 2, 22, "Parity: two white halves swapped", 17, True)
+    oy = top + 5.3 * s
+    cube(f, before, xs[0], oy, s, track=(a, b), show=show)
+    cube(f, mid, xs[1], oy, s, hot=side, show=show)
+    cube(f, S5B, xs[2], oy, s, show=show)
+    arrow3d(f, (1.6, 1, 2.5), (-1.4, 1, 2.5), xs[1], oy, s, -1.2 * s, dark=True)   # the row goes left, as U
+    for x0, x1, lines in ((xs[0], xs[1], ["u"]), (xs[1], xs[2], ["5b again,", "then 5c"])):
+        mx = (x0 + x1) / 2
+        y = oy - 18 - 9 * (len(lines) - 1)
+        for i, ln in enumerate(lines):
+            f.text(mx, y + 18 * i, ln, 14, True, mono=(ln == "u"))
+        f.arrow(mx - 26, y + 18 * len(lines) - 2, mx + 26)
+    f.save(fname)
+
+
 
 # ---- step 5d: the last centres, filled from the white top (the store)
 S5D_TITLE = {"x": "X-centre, row 2, left", "x mirror": "X-centre, row 2, right", "t row 2": "T-centre, row 2, middle",
@@ -1176,6 +1208,10 @@ def main():
                f"{'on top' if times == 1 else 'on the side'}; an orange arrow takes it to the {SIDE_NAME[tgt]}. "
                f"{M.step5c_moves(seq, times)}. After: it is home.")
         s5c_fig(f"s5c-{name.replace(chr(39), 'm')}.svg", name, "", seq, times, src, tgt, lab, S5B)
+    s5c_parity_fig("s5c-parity.svg", "The cube held as in 5c (white on top), three pictures. First: the 4 white edges "
+                   "done except two halves of the front edge, swapped (orange outline). u turns the second layer from "
+                   "the top (dark arrow): the 4 side halves from 5b move round (thick outline). Then 5b again and 5c "
+                   "again, by their recipes: everything solved, nothing swapped.")
     S5C2 = M.run("y", S5B)
     for name, setup, seq, times, src, tgt in M.STEP5C_LAST:
         lab = (f"Part 2, the cube turned so the last two white edges are in front and behind; seen from the front "

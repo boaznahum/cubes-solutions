@@ -1544,6 +1544,59 @@ def check_step5c(n=60, seed=5):
 
 
 
+# 5c parity: at the end of 5c two white halves are swapped (an odd arrangement; the 8-move cycles
+# can't fix it). The usual big-cube parity sequences start with r2 and are then blocked by a long
+# tile (r2 U2 ... fails at U2). u is the one quarter turn of an inner layer that no long tile ever
+# blocks in this hold, and it moves no tile, no 3x3 piece and nothing of the yellow face: only the
+# 4 side halves (from 5b) and side centres (5d). It turns the side halves round (an odd move), so
+# after u the 12 free halves together are even again: redo 5b, then 5c, and nothing is left swapped.
+STEP5C_PARITY = "u"
+
+
+def white_parity(st, S0):
+    """Odd (1) or even (0) arrangement of the 8 white edge halves in a state held as in 5c."""
+    lb, ls = where(S0), where(st)
+    nm = {v: k for k, v in SLOT5C.items()}
+    names = list(SLOT5C)
+    perm = [names.index(nm[ls[hp]]) for k in names for hp, p in lb.items() if p == SLOT5C[k]]
+    return sum(1 for i in range(8) for j in range(i) if perm[j] > perm[i]) % 2
+
+
+def check_step5c_parity(n=60, seed=11):
+    S0 = run(HOLD5B)
+    keep = [p for p in POSITIONS if kind(p) in ("corner", "midge") or p in {q for b in BARS for q in b}
+            or (kind(p) in ("x", "t") and p[1] == 2)]          # the 3x3, the tiles, the yellow face (home, yellow up)
+    keep = [(-p[0], -p[1], p[2]) for p in keep]                # where they are, held turned over
+    def solve5b(st):
+        k = 0
+        while (nxt := step5b_one(st)) is not None:
+            st, k = nxt, k + 1
+            assert k < 40
+        return st, k
+    rng = random.Random(seed)
+    counts, odd_seen = [], 0
+    for _ in range(n):
+        st = S0
+        for _ in range(12):                                     # mix the white halves (5c moves)
+            c = rng.choice(["", "y", "y2", "y'", "U", "U'"])
+            m = step5c_moves(rng.choice(["A", "B", "A'", "B'"]), rng.choice([1, 2]))
+            st = run(f"{c} {m} {invert(c)}".strip(), st, BARS, check=True)
+        st, _ = solve5b(run(STEP5C_PARITY, st, BARS, check=True))   # makes the whites odd: a parity state
+        if not white_parity(st, S0):
+            continue
+        odd_seen += 1
+        st = run(STEP5C_PARITY, st, BARS, check=True)               # the fix: u, then 5b again
+        st, k = solve5b(st)
+        counts.append(k)
+        ok = [u for u in ("", "U", "U2", "U'") if all((run(u, st) if u else st)[i] == S0[i]
+              for p in keep for i in PIECE_ST[p])]
+        assert ok, "5c parity: the 3x3, a tile or the yellow face moved"
+        assert white_parity(st, S0) == 0, "5c parity: the whites are still odd"   # 5c's recipe solves every even one
+    assert odd_seen >= n // 2
+    print(f"ok  step 5c parity: u (never blocked, moves no tile) then 5b again leaves the white halves even "
+          f"on {odd_seen} parity states ({min(counts)}-{max(counts)} 5b cases); 5c then solves them (as checked above)")
+
+
 # ---- step 5d: the last centres (the side faces' 20 and white's 8), held as in 5c (white on top).
 # The white top is the store (like the white layer in 5b): fill each side face from the top. Each
 # sequence drops the top piece at its source spot into one spot of the front and sends the front's
@@ -1687,6 +1740,7 @@ if __name__ == "__main__":
     check_step5a()
     check_step5b()
     check_step5c()
+    check_step5c_parity()
     check_step5d()
     print("--- the earlier draft of steps 2 to 4, for the first guess (8 tiles); not on the page:")
     check_tools()

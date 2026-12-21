@@ -15,7 +15,7 @@
   <h1>Bandaged 5x5: How to Solve It</h1>
   <p class="credit"><strong>Credit.</strong> Steps 1 and 3 are the <a href="../beginner-3x3/">3x3 beginner guide</a> on this site, done with two-layer turns. The plan (yellow layer, long tiles up, the rest of the 3x3, long tiles home) is Boaz's; the step 4 swaps and the step 5 moves were found with the model; turning the cube over for the side edges, two cases, is Boaz's idea. The solved layout is from the maker's picture of the solved puzzle (Calvin's Puzzle 5x5x5 Bandage Cube B455). The idea of a bandaged cube (pieces joined so some turns are blocked) is described on the Rubik's wiki <a href="https://rubiks.fandom.com/wiki/Bandaged_Cube">Bandaged Cube</a> page. No guide for this puzzle was found, so the method is being worked out with <a href="https://claude.ai/code">Claude Code</a> for Boaz's puzzle, step by step (December 2026). Every move is checked on a computer model (<a href="model.py">model.py</a>), and every picture is drawn from it.</p>
   <p class="lead"><strong>Goal: every face one colour.</strong> See the cube as a big 3x3. Solve its yellow layer, bring the long tiles up, finish the 3x3, then put each long tile on its own face. Then the small pieces.</p>
-  <p class="note"><strong>In progress.</strong> Steps 1, 3 and 4 are here, step 2 with one tile down, and steps 5a to 5d (5c without its parity fix). The rest of step 2 and 5c's parity fix come next, as each is tried on the real puzzle.</p>
+  <p class="note"><strong>In progress.</strong> Steps 1, 3 and 4 are here, step 2 with one tile down (and one two-tiles-down case), and steps 5a to 5d. The rest of step 2 comes next, as each case is tried on the real puzzle.</p>
   <figure style="max-width:300px"><img src="img/solved.svg?v=1220a" alt="The puzzle solved, seen from the front, right and above: yellow top, blue front, red right. On each side face the top two rows are five upright long tiles, outlined in orange."><figcaption>Solved. On each side face the top two rows are five long tiles (orange outline).</figcaption></figure>
 
   <nav class="toc-box" id="contents" aria-labelledby="contents-title">
@@ -42,6 +42,7 @@
           <ol>
             <li><a href="#step5c-part1">Part 1: the front and back edges</a></li>
             <li><a href="#step5c-part2">Part 2: the left and right edges</a></li>
+            <li><a href="#step5c-parity">Parity: two halves swapped</a></li>
           </ol></li>
         <li><a href="#step5d">5d: the last centres</a></li>
       </ol></li>
@@ -102,7 +103,7 @@
     <tr><td><a href="#step4">4. Long tiles home</a></td><td>The top two rows of every side face solved.</td><td>No</td></tr>
     <tr><td><a href="#step5">5. Small pieces</a></td><td>Solved. In parts: 5a the 8 centres inside yellow, 5b the side edges, 5c the white edges, 5d the last centres.</td><td>Can be, in 5c: two edge halves swapped</td></tr>
   </table>
-  <p>Step 2 with two or more tiles down and 5c's parity fix are not written yet.</p>
+  <p>Step 2 with two or more tiles down has one case so far.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h2 id="step1">Step 1: the yellow layer</h2>
@@ -240,7 +241,7 @@
   <ul>
     <li><strong>5a: the yellow centres.</strong> The 8 small pieces inside the yellow face.</li>
     <li><strong>5b: the side edges.</strong> The cube turned over: the upper half of each of the 4 side edges.</li>
-    <li><strong>5c: the white edges.</strong> The 8 halves of the white edges, still turned over. Parity can come up here: two halves left swapped (its fix is to come).</li>
+    <li><strong>5c: the white edges.</strong> The 8 halves of the white edges, still turned over. Parity can come up here: two halves left swapped (fix: <code>u</code>, then 5b and 5c again).</li>
     <li><strong>5d: the last centres.</strong> The side faces' centres, filled from the white top; white comes out by itself.</li>
   </ul>
   <p class="back"><a href="#contents">↑ Contents</a></p>
@@ -365,7 +366,7 @@
     <li><strong>Good half at the back left:</strong> the mirror: fill the front edge's left half, set-up <code>l U l'</code>, undo <code>l U' l</code>.</li>
     <li>All 4 wrong: do any picture's moves once, then look again.</li>
   </ul>
-  <p>The same rule: white on top, forwards; on the side, backwards. If at the end two halves are left <strong>swapped</strong>, that's parity: its fix is to come.</p>
+  <p>The same rule: white on top, forwards; on the side, backwards. If at the end two halves are left <strong>swapped</strong>, that's parity: see below.</p>
   <div class="grid2">
     <figure><img src="img/s5c-S.svg?v=1221e" alt="Part 2: the last two white edges in front and behind, seen from the front and right. Before: the half for the front edge's right half is in the back edge, left half, white on top; the back edge's right half is home. Arrows show the 3 halves going round, the orange one home. r' U' r R' F R f R' F' R f' r' U r. After: it is home."><figcaption>Good half at the back right; back edge, left half, white on top, forwards: <code>r' U' r R' F R f R' F' R f' r' U r</code></figcaption></figure>
     <figure><img src="img/s5c-S2.svg?v=1221e" alt="Part 2: the last two white edges in front and behind, seen from the front and right. Before: the half for the front edge's right half is in the front edge, left half, white on the side; the back edge's right half is home. Arrows show the 3 halves going round, the orange one home. r' U' r f R' F R f' R' F' R r' U r. After: it is home."><figcaption>Good half at the back right; front edge, left half, white on the side, backwards: <code>r' U' r f R' F R f' R' F' R r' U r</code></figcaption></figure>
@@ -375,6 +376,17 @@
     <figure><img src="img/s5c-Sm.svg?v=1221e" alt="Part 2: the last two white edges in front and behind, seen from the front and right. Before: the half for the front edge's left half is in the back edge, right half, white on top; the back edge's left half is home. Arrows show the 3 halves going round, the orange one home. l U l' L F' L' f' L F L' f l U' l'. After: it is home."><figcaption>Good half at the back left; back edge, right half, white on top, forwards: <code>l U l' L F' L' f' L F L' f l U' l'</code></figcaption></figure>
     <figure><img src="img/s5c-Sm2.svg?v=1221e" alt="Part 2: the last two white edges in front and behind, seen from the front and right. Before: the half for the front edge's left half is in the front edge, right half, white on the side; the back edge's left half is home. Arrows show the 3 halves going round, the orange one home. l U l' f' L F' L' f L F L' l U' l'. After: it is home."><figcaption>Good half at the back left; front edge, right half, white on the side, backwards: <code>l U l' f' L F' L' f L F L' l U' l'</code></figcaption></figure>
   </div>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+
+  <h4 id="step5c-parity">Parity: two halves swapped</h4>
+  <p>At the end of 5c, one white edge may have its two halves <strong>swapped</strong>: the edge looks flipped in the middle. No 3-cycle can fix that.</p>
+  <ol>
+    <li>Turn <code>u</code> once (the second layer from the top, turned like <code>U</code>). It moves no long tile and nothing of the 3x3 or the yellow face, only the 4 side halves from 5b (and centres, which don't matter until 5d).</li>
+    <li>Do <a href="#step5b">5b</a> again: put the 4 side halves back.</li>
+    <li>Do 5c again, from part 1. This time nothing is left swapped.</li>
+  </ol>
+  <p>No new sequence to learn. On the model, 5b takes 5 cases after <code>u</code>, and then 5c always ends with nothing swapped (checked on 60 parity mixes). <strong>Not tried on the real puzzle yet.</strong></p>
+  <figure style="max-width:600px"><img src="img/s5c-parity.svg?v=1221h" alt="The cube held as in 5c (white on top), three pictures. First: the 4 white edges done except two halves of the front edge, swapped (orange outline). u turns the second layer from the top (dark arrow): the 4 side halves from 5b move round (thick outline). Then 5b again and 5c again, by their recipes: everything solved, nothing swapped."><figcaption>Two halves swapped: <code>u</code>, then 5b and 5c again.</figcaption></figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h3 id="step5d">5d: the last centres</h3>
@@ -414,7 +426,7 @@
     <li><strong>Step 4's swaps</strong> were found with the model (a search for the shortest moves that swap two of these tiles and keep the 3x3). The model checks that each keeps the 3x3, swaps only its two tiles and is never blocked, and that the rule above solves all 576 orders of the tiles.</li>
     <li><strong>Step 5a's moves</strong> were found with the model (a search for short sequences that move three centres and avoid the blocked turns). The model checks that each moves only its three pieces and is never blocked, after any <code>Uw</code> turn, and that the recipe makes the yellow face yellow on 60 mixes.</li>
     <li><strong>Step 5b</strong>: turning the cube over and doing the 4 side edges first, as two cases, is Boaz's idea. The two sequences were found with the model (a search for short sequences that move three edge halves and keep everything else); the model checks that each moves only its three pieces, is never blocked after any <code>U</code> turn, and that the recipe puts the 4 side halves home on 60 mixes.</li>
-    <li><strong>Step 5c</strong>: filling one edge at a time is Boaz's idea. The sequences were found with the model (a search for short sequences that move only white edge halves: each is "set up, inner turn, undo" and moves 3 halves in 3 different edges). The model checks that each moves only its three halves, is never blocked after any <code>U</code> turn, and that the recipe solves all 20160 arrangements of the 8 halves that have no parity.</li>
+    <li><strong>Step 5c</strong>: filling one edge at a time is Boaz's idea. The sequences were found with the model (a search for short sequences that move only white edge halves: each is "set up, inner turn, undo" and moves 3 halves in 3 different edges). The model checks that each moves only its three halves, is never blocked after any <code>U</code> turn, and that the recipe solves all 20160 arrangements of the 8 halves that have no parity. The parity fix (<code>u</code>, then 5b and 5c again) uses no new sequence: <code>u</code> is the one inner-layer quarter turn no long tile blocks here; the usual big-cube parity sequence starts with <code>r2</code> and is then blocked at <code>U2</code>.</li>
     <li><strong>Step 5d</strong>: using the white top as the store is the same idea as Boaz's for 5b. The five sequences were found with the model (a search for short sequences that move 3 centres: one on the front, two on top). The model checks that each moves only those 3, is never blocked after any <code>U</code> turn, and that the recipe solves the 28 centres on 60 mixes.</li>
     <li><strong>Bandaged cubes</strong> in general: Rubik's wiki, <a href="https://rubiks.fandom.com/wiki/Bandaged_Cube">Bandaged Cube</a>.</li>
     <li><strong>The solved layout</strong> (top two rows of each side face): the maker's picture of the solved puzzle, Calvin's Puzzle 5x5x5 Bandage Cube B455. The model was also checked on Boaz's puzzle: 26 of 26 turn tests (which layers turn, which are blocked) came out as the model said.</li>

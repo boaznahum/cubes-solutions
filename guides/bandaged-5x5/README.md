@@ -14,7 +14,7 @@ On `main` now (commit 840250f, live): steps 1, 3, 4; step 2 with one tile down (
 
 Still to do, in order:
 1. **5c** (white edges): on `main` without parity.
-2. **5c parity**: two halves of the last edge swapped. Not designed.
+2. **5c parity**: designed on the branch, preview sent (2026-12-21): `u`, then 5b again, then 5c again (`STEP5C_PARITY`, `check_step5c_parity`, picture `s5c-parity.svg`, page `#step5c-parity`). The usual parity sequence `r2 B2 U2 l …` is blocked at `U2` by a long tile; `u` is the only inner quarter turn no tile blocks in this hold, moves no tile, and turns the 4 side halves round (odd), so 5b then leaves the white halves even. 5b takes 5 cases after `u` on the model.
 3. **5d** (the other centres): on `main`, not tried on the cube yet.
 4. Mark on the page which sequences Boaz has tried. Step 2: two of the six worked, which two isn't recorded; he will review them all. 5a: done on his cube, which cases not recorded. 5b: both tried.
 5. Step 2 with two or more tiles down; a tile flat on yellow (Boaz: "I have some idea, not now").
@@ -82,7 +82,7 @@ Every 3-cycle of white edge halves of 8 moves is `[insert, slice]`, with the two
 - **Part 1, front and back edges.** Halves come from the left and right edges. Four sequences (two and their mirrors), none touching the back edge: `A = R' F R f R' F' R f'` (left-front half to front-right), `B = L F' L' b L F L' b'` (right-back half to front-right), mirrors `L F' L' f' L F L' f`, `R' F R b' R' F' R b` (to front-left). **Each sequence is a 3-cycle (arrows on every picture): white on top → forwards; white on the side → backwards** (= twice, half the moves; Boaz, 2026-12-21: show the pattern, like `f F` → `Fw`). Back edge: turn `y2`. A wrong half stuck in the front or back edge: push it out with `A` or its mirror.
 - **Part 2, left and right edges.** `y` so they are front and back. Good half at the back right: `r' U' r`, `A` (forwards or backwards, same white rule), `r' U r`; at the back left: `l U l'`, mirror of `A`, `l U' l`. All 4 wrong: any of them once.
 - The model checks every sequence moves only its 3 halves after any `U` turn, the white rule, and the recipe on all 40320 arrangements (even ones solved, at most 8 cases; odd ones end with two halves swapped = parity), and replays it on the real model on 60 mixes.
-- Not done: parity fix; cheat sheet (later).
+- Parity fix: `u`, then 5b and 5c again (see the to-do list above). Not done: cheat sheet (later).
 
 ## Step 5d recipe (2026-12-21, on `main`)
 
