@@ -22,6 +22,8 @@ On `main` now (commit 840250f, live): steps 1, 3, 4; step 2 with one tile down (
 
 All steps are on `main`. The watcher's strict test (page algs only, each checked against its conditions) solves 1000/1000 real scrambles (seeds 1 and 2) and 4999/5000, the one stuck cube in step 2 (`TEST-RESULTS.md`). Sequence status on Boaz's cube: [`SEQUENCES.md`](SEQUENCES.md).
 
+**Hidden faces: shadow view everywhere (Boaz, 2026-12-21, to do).** Boaz finds the "turned round" drawings of the back and left faces very confusing ("it confuses me very much"). He wants the hidden faces (left, back, bottom) drawn as the shadow faces of step 2 (`cube(..., shadows=True)`): floating next to the cube, seen through it from the front. Step 3's pictures are done (`swap_shadow_fig`), with the convention explained at the start of step 3. **To do: check the whole guide, the cheat sheet and the docs for consistency**: e.g. the "The bottom in the pictures" note in "How to hold it" (it still describes the bottom tipped away), the cheat sheet's step 3 pictures (`topfold`, seen from above), any other flat panel (`face_panel`), and the CLAUDE.md rule against "x-ray" views (now Boaz's own wish for this guide; ask him whether it holds for other guides too).
+
 **Not yet tried on Boaz's cube** (update `SEQUENCES.md` when he does):
 1. 5c parity: `u`, then 5b again, then 5c again.
 2. 5d, all five cases.

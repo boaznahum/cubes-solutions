@@ -795,84 +795,58 @@ def face_panel(f, st, face, x, y, c=14, hot=(), show=None, label=""):
     return {p: (cx + c / 2, cy + c / 2) for p, (cx, cy) in cell.items()}
 
 
-def swap_view_fig(name, key, title, label):
-    """Step 4 swap in the usual front-right view; a face the view can't show (back, left) is drawn flat
-    beside it as the reader sees it when turned to the front (Boaz, 2026-12-21: keep the 4 swaps)."""
-    seq = M.STEP4[key]
+def swap_shadow_fig(name, title, label, seq, pairs):
+    """Step 3 swaps (Boaz, 2026-12-21): the cube from the front and right, the hidden faces (left, back,
+    bottom) floating next to it seen through it, as in step 2's pictures; a two-headed arrow between the two
+    places of each swap; before, the moves, after."""
+    global SHADOW_D
     before, after = swap_states(seq)
-    (fa, sa), (fb, sb) = M.STEP4_SWAP[key]
-    wa, wb = place_wing(fa, sa), place_wing(fb, sb)
-    hot = {wa, wb, PARTNER[wa], PARTNER[wb]}
-    show = lambda hp: hp in TILES_KEEP
-    hidden = fb if fb in ("B", "L") else None
-    s, c, top = 15, 14, 40
-    gw = 8.8 * s + 5 * c + 16                         # one group: the cube, and the flat face beside it
-    pad = 0 if hidden else (5 * c + 16) / 2           # same width for all four; centre a lone cube
-    mid = 120
-    w = int(2 * gw + mid + 24)
-    h = int(top + 10.4 * s + 34)
-    f = Fig(w, h, label)
-    f.text(w / 2, 22, title, 17, True)
-    hname = {"B": "back\n(cube turned round)", "L": "left face\n(turned to front)"}
-    for gi, st in enumerate((before, after)):
-        gx = 12 + gi * (gw + mid)
-        ox, oy = gx + pad + 4.4 * s, top + 5.3 * s
-        cube(f, st, ox, oy, s, hot=hot, show=show)
-        mids = lambda p: tuple((face_pt(p, FACE_POS[M.tile_place(p)[0]])[i] + face_pt(PARTNER[p], FACE_POS[M.tile_place(p)[0]])[i]) / 2 for i in range(3))
-        pa = proj(mids(wa), ox, oy, s)
-        if hidden:
-            px, py = gx + 8.8 * s + 12, top + 2.2 * s
-            cells = face_panel(f, st, hidden, px, py, c, hot=hot, show=show, label=hname[hidden])
-            pb = tuple((cells[wb][i] + cells[PARTNER[wb]][i]) / 2 for i in range(2))
-        else:
-            pb = proj(mids(wb), ox, oy, s)
-        if gi == 0:
-            swap_arrow(f, pa, pb, 0.9 * s if hidden else -1.3 * s)
+    wings = [place_wing(*pl) for pr in pairs for pl in pr]
+    hot = set(wings) | {PARTNER[w] for w in wings}
+    show = lambda hp: hp in TILES_KEEP  # noqa: E731
+    old, SHADOW_D = SHADOW_D, 4.6
+    f = Fig(0, 0, label)
+    s = 13
+
+    def mid(w, ox, oy):
+        n = FACE_POS[M.tile_place(w)[0]]
+        off = tuple(SHADOW_D * k for k in n) if n in ((-1, 0, 0), (0, 0, -1)) else (0, 0, 0)
+        a = [face_pt(x, n)[i] + off[i] for x in (w, PARTNER[w]) for i in range(3)]
+        return proj(tuple((a[i] + a[i + 3]) / 2 for i in range(3)), ox, oy, s)
+    cube(f, before, 0, 0, s, hot=hot, show=show, shadows=True)
+    for (pa, pb) in pairs:
+        wa, wb = place_wing(*pa), place_wing(*pb)
+        swap_arrow(f, mid(wa, 0, 0), mid(wb, 0, 0), 1.2 * s)
+    x0, y0, x1, y1 = _bbox(f.p)
+    ax = x1 + 16
     lines = split_moves(seq) if len(seq.split()) > 3 else [seq]
-    mx = 12 + gw + mid / 2
-    ym = top + 5.3 * s
+    ym = (y0 + y1) / 2
     for i, ln in enumerate(lines):
-        f.text(mx, ym - 18 - 21 * (len(lines) - 1) + 21 * i, ln, 15, True, mono=True)
-    f.arrow(mx - 40, ym + 4, mx + 40)
+        f.text(ax + 60, ym - 14 - 21 * (len(lines) - 1) + 21 * i, ln, 16, True, mono=True)
+    f.arrow(ax, ym + 6, ax + 120)
+    cube(f, after, ax + 136 - x0, 0, s, hot=hot, show=show, shadows=True)
+    SHADOW_D = old
+    f.text((x0 + x1) / 2, y0 - 14, "before", 13, cls="muted")
+    f.text(ax + 136 + (x1 - x0) / 2, y0 - 14, "after", 13, cls="muted")
+    bx0, by0, bx1, by1 = _bbox(f.p)
+    f.text((bx0 + bx1) / 2, by0 - 16, title, 17, True)
+    bx0, by0, bx1, by1 = _bbox(f.p)
+    f.w, f.h = bx1 - bx0 + 16, by1 - by0 + 34
+    f.p = [f'<g transform="translate({8 - bx0:.0f},{26 - by0:.0f})">'] + f.p + ["</g>"]
     f.save(name)
+
+
+SHADOW_SAY = ("Seen from the front and right; the front is the left half, marked front. The left, back and bottom "
+              "faces float next to the cube, seen through it (a shadow), as in step 2. ")
+
+
+def swap_view_fig(name, key, title, label):
+    swap_shadow_fig(name, title, label, M.STEP4[key], [M.STEP4_SWAP[key]])
 
 
 def double_view_fig(name, title, label):
-    """Two swaps at once (page step 3): the front-right view for the front <-> right face pair, and the
-    left face and the back drawn flat beside it (as seen turned to the front) for the other pair."""
     key, seq = list(M.STEP4_DOUBLE.items())[0]
-    before, after = swap_states(seq)
-    ((fa, sa), (fb, sb)), ((fc, sc), (fd, sd)) = M.STEP4_DOUBLE_SWAP[key]
-    wa, wb, wc, wd = (place_wing(x, y) for x, y in ((fa, sa), (fb, sb), (fc, sc), (fd, sd)))
-    hot = {w for w in (wa, wb, wc, wd)} | {PARTNER[w] for w in (wa, wb, wc, wd)}
-    show = lambda hp: hp in TILES_KEEP
-    s, c, top = 15, 14, 40
-    gw = 8.8 * s + 2 * (5 * c) + 30
-    mid = 120
-    w = int(2 * gw + mid + 24)
-    h = int(top + 10.4 * s + 40)
-    f = Fig(w, h, label)
-    f.text(w / 2, 22, title, 17, True)
-    for gi, st in enumerate((before, after)):
-        gx = 12 + gi * (gw + mid)
-        ox, oy = gx + 4.4 * s, top + 5.3 * s
-        cube(f, st, ox, oy, s, hot=hot, show=show)
-        mids = lambda p: tuple((face_pt(p, FACE_POS[M.tile_place(p)[0]])[i] + face_pt(PARTNER[p], FACE_POS[M.tile_place(p)[0]])[i]) / 2 for i in range(3))
-        pa, pb = proj(mids(wa), ox, oy, s), proj(mids(wb), ox, oy, s)
-        px, py = gx + 8.8 * s + 10, top + 2.2 * s
-        cl = face_panel(f, st, "L", px, py, c, hot=hot, show=show, label="left face\n(turned to front)")
-        cb = face_panel(f, st, "B", px + 5 * c + 18, py, c, hot=hot, show=show, label="back\n(turned round)")
-        cells = {**cl, **cb}
-        pc = tuple((cells[wc][i] + cells[PARTNER[wc]][i]) / 2 for i in range(2))
-        pd = tuple((cells[wd][i] + cells[PARTNER[wd]][i]) / 2 for i in range(2))
-        if gi == 0:
-            swap_arrow(f, pa, pb, -1.3 * s)
-            swap_arrow(f, pc, pd, -0.9 * s)
-    mx = 12 + gw + mid / 2
-    ym = top + 5.3 * s
-    f.text(mx, ym - 18, seq, 15, True, mono=True)
-    f.arrow(mx - 40, ym + 4, mx + 40)
-    f.save(name)
+    swap_shadow_fig(name, title, label, seq, list(M.STEP4_DOUBLE_SWAP[key]))
 
 
 SWAP_FIGS = [
@@ -1482,8 +1456,7 @@ def main():
              "its colour, like a solved 3x3, and the long tiles still home. Grey pieces don't matter yet.",
              "Goal of step 4")
     double_view_fig("swap-double.svg", "Two swaps at once",
-                    "Seen from the front and right; the front is the left half, marked front; beside it the left face "
-                    "and the back drawn flat, as you see them turned to the front. Before: the long tiles left of "
+                    SHADOW_SAY + "Before: the long tiles left of "
                     "centre on the front and the right face are swapped, and the long tiles right of centre on the "
                     "back and the left face are swapped (thick outlines, two two-headed arrows). "
                     + list(M.STEP4_DOUBLE.values())[0] + ". After: all four on their own faces.")
@@ -1494,9 +1467,7 @@ def main():
         lab = (f"Seen from above, front at the bottom, side rows folded out. Before: the long tiles "
                f"{'left' if sa == 'L' else 'right'} of centre on the {where_[fa]} and the {where_[fb]} are "
                f"swapped (thick outline, arrow). {M.STEP4[key]}. After: both on their own faces.")
-        lab2 = (f"Seen from the front and right; the front is the left half, marked front"
-                + (f"; beside it the {where_[fb]} drawn flat, as you see it turned to the front" if fb in "BL" else "")
-                + f". Before: the long tiles {'left' if sa == 'L' else 'right'} of centre on the {where_[fa]} and the "
+        lab2 = (SHADOW_SAY + f"Before: the long tiles {'left' if sa == 'L' else 'right'} of centre on the {where_[fa]} and the "
                 f"{where_[fb]} are swapped (thick outline, two-headed arrow). {M.STEP4[key]}. After: both on their own faces.")
         swap_view_fig(nm + ".svg", key, title, lab2)
         swap_fig("cheat-" + nm + ".svg", key, title, lab, cheat=True)
