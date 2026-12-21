@@ -1047,6 +1047,35 @@ def s5d_fig(fname, case, label):
     f.save(fname)
 
 
+def two_down_fig(name, other, label):
+    """Step 2, two tiles down (Boaz's cube): the cube and its bottom, before and after Dw2 l Dw l."""
+    before = M.run(M.STEP2_TWO_MAKE[other])
+    after = M.run(M.STEP2_TWO, before)
+    lb = M.where(before)
+    down = [(p, q) for p, q in M.EDGE_TILES if M.tile_places(before)[M.tile_place(p)] is None]
+    tr_b = [lb[x] for t in down for x in t]
+    la = M.where(after)
+    now = M.tile_places(after)
+    up = [(p, q) for p, q in down if now[M.tile_place(p)] == ("F", "L")][0]
+    still = [(p, q) for p, q in M.EDGE_TILES if now[M.tile_place(p)] is None]
+    tr_a = [la[x] for t in [up] + still for x in t]
+    w, h, s, c, top = 470, 330, 16, 15, 36
+    lx, rx = 92, w - 92
+    f = Fig(w, h, label)
+    f.text(w / 2, 22, "Two tiles down: one stands under the place, one lies on white", 15, True)
+    show = lambda hp: hp in STEP2_SHOW
+    w0, x0 = ((1, -2, 2), (1, -1, 2))
+    a, b = face_pt(w0, (0, 0, 1)), face_pt(x0, (0, 0, 1))
+    start = tuple((a[i] + b[i]) / 2 for i in range(3))
+    for cx, st, tr, arrow in ((lx, before, tr_b, True), (rx, after, tr_a, False)):
+        unit(f, st, cx, top, track=tr, show=show, s=s, c=c)
+        if arrow:
+            arrow3d(f, start, (-1, 1.5, 2.5), cx, top + 5 * s, s, 1.6 * s)
+    f.text(w / 2, 112, M.STEP2_TWO, 16, True, mono=True)
+    f.arrow(w / 2 - 50, 132, w / 2 + 50)
+    f.save(name)
+
+
 def main():
     """The pictures on the page now (step 1). The step 2 to 4 pictures of the earlier draft
     (tool_fig, cheat_fig, parity_fig, story_fig) come back as the new steps are written."""
@@ -1099,6 +1128,12 @@ def main():
                f"takes it up. {seq}. After: the tile stands in the empty place.")
         case_fig(nm + ".svg", kind, side, title, lab)
         case_fig("cheat-" + nm + ".svg", kind, side, title, lab, cheat=True)
+    two_down_fig("s2-two-down.svg", ("L", "R"),
+                 "Seen from the front and right, with the bottom (white) drawn below, top tipped away. Before: the "
+                 "empty place is left of centre in the front's top two rows; one tile (orange outline) stands in the "
+                 "front's bottom two rows, right of centre; another lies flat on white across the left edge, next to "
+                 "the front row; it blocks the l turns. An orange arrow takes the standing tile up. Dw2 l Dw l. "
+                 "After: that tile stands in the place; at most one tile is still down (orange outline).")
     goal_new("goal5a.svg", M.SOLVED, STEP5A_SHOW, "Goal of step 5a: the 8 small pieces inside the yellow face "
              "yellow; the 3x3 and the long tiles still home. The other small pieces are grey: they don't matter yet.",
              "Goal of step 5a")

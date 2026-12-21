@@ -1097,6 +1097,49 @@ def check_step2():
           f"never blocked, the yellow layer kept")
 
 
+# Step 2, two tiles down: Boaz's cube, 2026-12-21 (photo). Hold: yellow on top, the empty place
+# left of centre on the front; one tile standing in the front's bottom two rows right of centre
+# (it belongs in that place), the other flat on white across the left edge, next to the front row.
+# The flat tile blocks l, so the one-tile case l' Dw2 l Dw2 l can't be done. Dw2 first takes it out
+# of l's way (Boaz: "a move that makes one tile not block the other").
+STEP2_TWO = "Dw2 l Dw l"
+STEP2_TWO_DOWN = {((1, -2, 2), (1, -1, 2)), ((-2, -2, 1), (-1, -2, 1))}
+# The other empty place isn't in the photo. Each of these makes Boaz's state with it on that face
+# (found by a search over the step 2 moves; the last two turns only hold it as in the photo).
+STEP2_TWO_MAKE = {
+    ("B", "R"): "Fw d' Fw' y Rw' Fw' r2 Fw Rw y' y2 Dw",
+    ("L", "R"): "Fw d' Fw' Dw' Rw' Fw' r2 Fw Rw y Dw",
+    ("R", "R"): "Fw d' Fw' Dw y2 Rw' Fw' r2 Fw Rw y2 y' Dw",
+    ("F", "R"): "Fw d' Fw' Dw2 l' Dw' l' Dw l Dw",
+}
+
+
+def check_step2_two():
+    """Boaz's two-tiles-down state: the one-tile case is blocked; Dw2 l Dw l puts the standing tile
+    in the empty place, keeps the yellow layer, and leaves at most one
+    tile down (not always the flat one), which the one-tile rule then puts up."""
+    top = [p for p in POSITIONS if kind(p) in ("corner", "midge") and p[1] == 2]
+    for other, make in STEP2_TWO_MAKE.items():
+        st = run(make, SOLVED, BARS, check=True)
+        now, loc = tile_places(st), where(st)
+        empty = {h for h in now if h not in now.values()}
+        assert empty == {("F", "L"), other}, other
+        assert {(loc[p], loc[q]) for p, q in EDGE_TILES if now[tile_place(p)] is None} == STEP2_TWO_DOWN
+        assert not legal("l' Dw2 l Dw2 l", st, BARS)
+        ref = where(st)
+        st = run(STEP2_TWO, st, BARS, check=True)
+        loc = where(st)
+        assert all(loc[p] == ref[p] for p in top)
+        now2 = tile_places(st)
+        assert ("F", "L") in now2.values()
+        assert sum(v is None for v in now2.values()) <= 1   # at most one tile still down (any one)
+        if None in now2.values():
+            st, moves = step2_one(st)
+        assert None not in tile_places(st).values()
+    print(f"ok  step 2, two tiles down (Boaz's cube): the one-tile case is blocked; {STEP2_TWO} puts the standing "
+          f"tile up, then the one-tile rule finishes (all {len(STEP2_TWO_MAKE)} places the other empty place can be)")
+
+
 def check_step3():
     """Step 3: each beginner sequence, made two-layer, does to the big 3x3 what it does to a 3x3,
     and no long tile blocks it, whichever way the cube is held. Then from mixed cubes with the 8
@@ -1638,6 +1681,7 @@ if __name__ == "__main__":
     check_bars_rule()
     check_step1()
     check_step2()
+    check_step2_two()
     check_step3()
     check_step4()
     check_step5a()
