@@ -104,7 +104,7 @@ def bar_tiles(st, face_normal):
     return out
 
 
-def cube(f, st, ox, oy, s=13, hot=(), track=(), show=None, bar_line=False, show_pos=None, front=True):
+def cube(f, st, ox, oy, s=13, hot=(), track=(), show=None, bar_line=False, show_pos=None, front=True, blk=()):
     """The cube from the front, right and above, as in every guide: the front is the left half of
     the drawing, marked "front" (Boaz, 2026-12-20). show(home piece) -> colour (else grey)."""
     if front:
@@ -146,6 +146,33 @@ def cube(f, st, ox, oy, s=13, hot=(), track=(), show=None, bar_line=False, show_
             c = tuple(p[i] + 0.5 * n[i] for i in range(3))
             f.p.append(f'<polygon points="{pts(quad(c, u, v, d, d), ox, oy, s)}" class="{cls}" fill="none" '
                        f'stroke-width="{w}" stroke-linejoin="round"/>')
+    blocked_marks(f, blk, ox, oy, s)
+
+
+def blocked_marks(f, blk, ox, oy, s):
+    """Red outlines where another tile, lying so, would block the moves (M.step2_blockers):
+    the tile's shape on each face you see (Boaz 2026-12-21: check before the moves)."""
+    if blk and not getattr(f, "blk_style", False):    # only in pictures that have marks
+        f.p.insert(0, "<style>.blk{stroke:#e3001b;fill:none}.blkh{stroke:#fff;fill:none}"
+                      "@media screen and (prefers-color-scheme: dark){.blk{stroke:#ff4d4d}.blkh{stroke:#1b1b19}}</style>")
+        f.blk_style = True
+    for w, x in blk:
+        for n in VIEW:
+            ax = [i for i in range(3) if n[i]][0]
+            on = [p for p in (w, x) if p[ax] == 2 * n[ax]]
+            if not on:
+                continue
+            u, v = axes(n)
+            if len(on) == 2:
+                c = tuple((w[i] + x[i]) / 2 + 0.5 * n[i] for i in range(3))
+                d = [i for i in range(3) if w[i] != x[i]][0]
+                q = quad(c, u, v, 0.9 if u[d] else 0.4, 0.9 if v[d] else 0.4)
+            else:
+                c = tuple(on[0][i] + 0.5 * n[i] for i in range(3))
+                q = quad(c, u, v, 0.4, 0.4)
+            for cls, wd in (("blkh", 5), ("blk", 2.6)):
+                f.p.append(f'<polygon points="{pts(q, ox, oy, s)}" class="{cls}" stroke-width="{wd}" '
+                           f'stroke-linejoin="round"/>')
 
 
 def bottom(f, st, x, y, c=15, hot=(), track=(), show=None, label=True):
@@ -847,8 +874,9 @@ def case_fig(name, kind, side, title, label, cheat=False):
     if not cheat:
         f.text(w / 2, 22, title, 17, True)
     # no bottom square: the tile is always on the front, or its yellow end is (Boaz, 2026-12-20)
+    blk = () if cheat else M.step2_blockers(before, seq)    # the cheat sheet waits (Boaz 2026-12-20)
     for cx, st, tr, arrow in ((lx, before, tr_b, True), (rx, after, tr_a, False)):
-        cube(f, st, cx, top + 5 * s, s, track=tr, show=show)
+        cube(f, st, cx, top + 5 * s, s, track=tr, show=show, blk=blk if arrow else ())
         if arrow:
             arrow3d(f, start, end, cx, top + 5 * s, s, bend * s)
     lines = split_moves(seq)

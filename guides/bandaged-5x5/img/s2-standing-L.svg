@@ -5,7 +5,8 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 @media screen and (prefers-color-scheme: dark){
 .ink{fill:#ecebe6}.muted{fill:#a6a49b}.body{fill:#0d0d0f}.hot{stroke:#ecebe6}
 .arrow{stroke:#8fb6f0}.head{fill:#8fb6f0}.halo{stroke:#1b1b19}}
-</style><text x="235" y="22" font-size="17" font-weight="600" class="ink" text-anchor="middle">Place left of centre: standing on the front</text>
+</style><style>.blk{stroke:#e3001b;fill:none}.blkh{stroke:#fff;fill:none}@media screen and (prefers-color-scheme: dark){.blk{stroke:#ff4d4d}.blkh{stroke:#1b1b19}}</style>
+<text x="235" y="22" font-size="17" font-weight="600" class="ink" text-anchor="middle">Place left of centre: standing on the front</text>
 <text x="29" y="190" font-size="12" class="muted" text-anchor="middle">front</text>
 <polygon points="82.0,36.0 151.3,76.0 82.0,116.0 12.7,76.0" class="body"/>
 <polygon points="82.0,37.1 93.9,44.0 82.0,50.9 70.1,44.0" fill="#f2d21b" class="ln" stroke-width="1"/>
@@ -79,6 +80,18 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 <polygon points="54.7,163.8 67.7,171.3 67.7,156.2 54.7,148.7" class="ln" fill="none" stroke-width="6" stroke-linejoin="round"/>
 <polygon points="54.7,179.8 67.7,187.3 67.7,172.2 54.7,164.7" class="track" fill="none" stroke-width="3" stroke-linejoin="round"/>
 <polygon points="54.7,163.8 67.7,171.3 67.7,156.2 54.7,148.7" class="track" fill="none" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="14.1,139.2 39.0,153.6 39.0,140.8 14.1,126.4" class="blkh" stroke-width="5" stroke-linejoin="round"/>
+<polygon points="14.1,139.2 39.0,153.6 39.0,140.8 14.1,126.4" class="blk" stroke-width="2.6" stroke-linejoin="round"/>
+<polygon points="68.1,45.6 93.1,60.0 82.0,66.4 57.1,52.0" class="blkh" stroke-width="5" stroke-linejoin="round"/>
+<polygon points="68.1,45.6 93.1,60.0 82.0,66.4 57.1,52.0" class="blk" stroke-width="2.6" stroke-linejoin="round"/>
+<polygon points="40.4,61.6 65.4,76.0 54.3,82.4 29.3,68.0" class="blkh" stroke-width="5" stroke-linejoin="round"/>
+<polygon points="40.4,61.6 65.4,76.0 54.3,82.4 29.3,68.0" class="blk" stroke-width="2.6" stroke-linejoin="round"/>
+<polygon points="136.0,163.2 136.0,150.4 125.0,156.8 125.0,169.6" class="blkh" stroke-width="5" stroke-linejoin="round"/>
+<polygon points="136.0,163.2 136.0,150.4 125.0,156.8 125.0,169.6" class="blk" stroke-width="2.6" stroke-linejoin="round"/>
+<polygon points="108.3,179.2 108.3,166.4 97.2,172.8 97.2,185.6" class="blkh" stroke-width="5" stroke-linejoin="round"/>
+<polygon points="108.3,179.2 108.3,166.4 97.2,172.8 97.2,185.6" class="blk" stroke-width="2.6" stroke-linejoin="round"/>
+<polygon points="149.9,139.2 149.9,126.4 138.8,132.8 138.8,145.6" class="blkh" stroke-width="5" stroke-linejoin="round"/>
+<polygon points="149.9,139.2 149.9,126.4 138.8,132.8 138.8,145.6" class="blk" stroke-width="2.6" stroke-linejoin="round"/>
 <path d="M61.2,168.0 Q70.9,125.8 41.3,108.5" class="ln" fill="none" stroke-width="7.5" stroke-linecap="round"/>
 <path d="M61.2,168.0 Q70.9,125.8 41.3,108.5" class="track" fill="none" stroke-width="4.2" stroke-linecap="round"/>
 <path d="M33.5,104.0 L50.5,104.5 L42.3,118.6 Z" class="thead" stroke="#1f1f1c" stroke-width="1.2"/>

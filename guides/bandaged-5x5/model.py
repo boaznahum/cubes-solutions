@@ -1501,6 +1501,30 @@ STEP2_MORE = {
 _CELLS = None
 
 
+def step2_blockers(before, seq):
+    """Where another long tile would block seq from the state before (Boaz 2026-12-21: say it
+    before the moves). [(wing position, X-centre position)] of each spot where a tile, lying
+    so, blocks a turn of seq. Left out: the tiles down in before itself, tiles upright in a
+    place (every step 2 move keeps them), and tiles lying across row 2 (in the top two layers,
+    never seen in step 2 on the model: tools/bandaged-5x5/step2_yellow_first.py)."""
+    loc = where(before)
+    inv = {v: k for k, v in loc.items()}
+    tp = tile_places(before)
+    own = {loc[x] for p, q in EDGE_TILES if tp[tile_place(p)] is None for x in (p, q)}
+    out = []
+    for w in POSITIONS:
+        if kind(w) != "wing":
+            continue
+        for x in POSITIONS:
+            if kind(x) != "x" or sum(abs(a - b) for a, b in zip(w, x)) != 1 or w in own or x in own:
+                continue
+            if w[1] >= 1 and x[1] >= 1 and not (w[1] == 2 and x[1] == 2):
+                continue    # upright in a place, or lying across row 2
+            if not legal(seq, before, [(inv[w], inv[x])]):
+                out.append((w, x))
+    return out
+
+
 def step2_down_cells(state):
     """[(kind, "F44 F45"), ...] for each edge-half tile that is not up."""
     global _CELLS
