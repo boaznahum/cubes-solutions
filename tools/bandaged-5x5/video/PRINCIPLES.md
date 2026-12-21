@@ -29,7 +29,7 @@ Boaz's principles, worked out on the bandaged 5x5 (2026-12-21). Look at `part1-s
 
 ## The words
 
-- "We say" = the subtitle now, the voice later. **One text for both**: the voice reads the subtitles.
+- "We say" = the subtitle and the voice. **One text for both**: the voice reads the subtitles.
 - Short, plain sentences. One idea at a time.
 - If the voice needs longer than the picture, the picture waits.
 

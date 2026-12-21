@@ -8,6 +8,7 @@ Needs Pillow and ffmpeg. Every turn is checked on ../../../guides/bandaged-5x5/m
 """
 import functools
 import math
+import multiprocessing
 import os
 import subprocess
 import sys
@@ -33,7 +34,7 @@ BESIDE, SMALL = (545, 325, 42), (1080, 250, 22)   # the goal shrunk, the cube be
 C30 = math.cos(math.radians(30))
 YTEXT = "y: the whole cube turned like U, round the yellow-white axis: the right face comes to the front"
 
-COLOURS = {"all": set(M.POSITIONS), "none": set(), "yellow": G.YELLOW_LAYER, "step1": G.YELLOW_LAYER, "step2": G.TILES_KEEP,
+COLOURS = {"big3x3": {p for p in M.POSITIONS if M.kind(p) in ("corner", "midge", "centre")}, "all": set(M.POSITIONS), "none": set(), "yellow": G.YELLOW_LAYER, "step1": G.YELLOW_LAYER, "step2": G.TILES_KEEP,
            "step3": G.TILES_KEEP, "step4": G.STEP5A_SHOW, "step5": G.STEP4_KEEP | G.STEP5A_SHOW, "step6a": G.STEP5B_SHOW,
            "step6b": G.STEP5C_SHOW, "step6c": set(M.POSITIONS)}      # the pieces in colour, by where they belong
 SOLVE = os.path.join(HERE, "solve.txt")   # one whole solve, a line per step (written by solve.py)
@@ -95,7 +96,7 @@ def tiles(state):
     return out + [((p,), n, state[i]) for i, (p, n) in enumerate(M.STICKERS) if i not in used]
 
 
-def draw_cube(d, state, colour, move=None, part=0.0, new=(), place=ONE, label=""):
+def draw_cube(d, state, colour, move=None, part=0.0, new=(), place=ONE, label="", lines=False):
     ox, oy, s = place
 
     def proj(v):
@@ -139,6 +140,17 @@ def draw_cube(d, state, colour, move=None, part=0.0, new=(), place=ONE, label=""
             d.polygon([proj(spin(c, ax, a)) for c in q], fill=fill)
             if hp in new:
                 outline.append([proj(spin(c, ax, a)) for c in q])
+    if lines and not move:
+        for ax in range(3):                # each visible face, cut 2 + 1 + 2 both ways
+            u, v = [k for k in range(3) if k != ax]
+            for a, b in ((u, v), (v, u)):
+                for cut in (-0.5, 0.5):
+                    q = []
+                    for e in (-2.5, 2.5):
+                        c = [0, 0, 0]
+                        c[ax], c[a], c[b] = 2.5, cut, e
+                        q.append(proj(c))
+                    d.line(q, fill=BODY, width=round(s * 0.26 * SS))
     for q in outline:                      # the pieces that have just got their colour
         d.line(q + q[:2], fill=INK, width=round(s * 0.19 * SS), joint="curve")
         d.line(q + q[:2], fill="#ff8a00", width=round(s * 0.12 * SS), joint="curve")
@@ -149,10 +161,15 @@ def centred(d, y, s, f, fill=INK):
 
 
 def frame(sc, move=None, part=0.0):
+    """A picture to be drawn later (by any of the processes)."""
+    return functools.partial(render, {**sc, "goal": sc["goal"] and dict(sc["goal"])}, move, part)
+
+
+def render(sc, move, part):
     im = Image.new("RGB", (W * SS, H * SS), BG)
     d = ImageDraw.Draw(im)
     centred(d, 42, sc["title"], F_TITLE)
-    draw_cube(d, sc["state"], sc["colour"], move, part, sc["new"], sc["place"])
+    draw_cube(d, sc["state"], sc["colour"], move, part, sc["new"], sc["place"], lines=sc["lines"])
     if sc["goal"]:
         draw_cube(d, **sc["goal"])
     if sc["moves"]:                        # the moves, the one being done in blue
@@ -178,9 +195,33 @@ def solve_line(step):
     sys.exit(f"solve.txt has no line {step!r}")
 
 
+def outlined(words, state):
+    """The pieces to outline: "blocks U" = the long tiles that block U; "yellow blue red" = the corner or
+    edge middle of these colours, with its long tile; "none"."""
+    if words == ["none"]:
+        return set()
+    loc = M.where(state)
+    if words[0] == "blocks":
+        ax, layers, _ = M.move_spec(words[1])
+        return {p for b in M.BARS for p in b if len({loc[q][ax] in layers for q in b}) == 2}
+    for p in M.POSITIONS:
+        if M.kind(p) in ("corner", "midge") and sorted(M.COLOUR[M.FACE_OF[M.STICKERS[i][1]]] for i in M.PIECE_ST[p]) == sorted(words):
+            return {p, G.PARTNER.get(p, p)}
+    sys.exit(f"no piece {' '.join(words)}")
+
+
 def start(what):
     if what == "solve":                    # the scramble solve.txt starts from
         what = solve_line("start")
+    if what.startswith("solve_step"):      # the cube of solve.txt after step 1, 2, ..., then these turns
+        done, _, turns = what[len("solve_step"):].partition(" ")
+        st = start("solve")
+        for ln in open(SOLVE, encoding="utf-8").read().splitlines()[1:]:
+            name, _, seq = ln.partition(" ")
+            st = M.run(seq, st)
+            if name == done:
+                return M.run(turns, st)
+        sys.exit(f"solve.txt has no line {done!r}")
     name, _, turns = what.partition(" ")
     if name == "solved":
         st = M.SOLVED
@@ -199,9 +240,32 @@ def film(emit, secs, picture):
     return n / FPS
 
 
+_drawn = {}
+
+
+def drawn(pic):
+    """The picture, kept while the next ones need it too (a fade uses the same two all along)."""
+    if id(pic) not in _drawn:
+        while len(_drawn) > 3:
+            _drawn.pop(next(iter(_drawn)))
+        _drawn[id(pic)] = pic()
+    return _drawn[id(pic)]
+
+
+def mix(a, b, t):
+    a, b = (Image.frombytes("RGB", (W, H), drawn(x)) for x in (a, b))
+    return Image.blend(a, b, t).tobytes()
+
+
 def fade(a, b):
-    a, b = (Image.frombytes("RGB", (W, H), x) for x in (a, b))
-    return lambda t: Image.blend(a, b, t).tobytes()
+    return lambda t: functools.partial(mix, a, b, t)
+
+
+FRAMES = []                               # (picture, how many frames it stays)
+
+
+def draw_number(i):
+    return FRAMES[i][0]()
 
 
 def show_goal(emit, sc, step, colour, secs):
@@ -258,9 +322,10 @@ def merge(emit, sc):
 
 
 def play(emit):
-    sc = {"title": "", "text": "", "colour": "all", "state": M.SOLVED, "moves": [], "at": 0, "new": (), "place": ONE, "goal": None}
+    sc = {"title": "", "text": "", "colour": "all", "state": M.SOLVED, "moves": [], "at": 0, "new": (), "place": ONE, "goal": None, "lines": False}
     speed, secs, last, quiet = 0.6, 0.0, None, 0.0      # quiet: when the voice has finished its text
     SAID.clear()
+    speaker = VOICE
 
     def finish():
         """Hold the picture until the voice has finished."""
@@ -274,17 +339,28 @@ def play(emit):
             continue
         cmd, _, arg = line.partition(" ")
         if cmd in ("title", "text", "colour"):
-            if cmd == "text" and VOICE:
+            if cmd == "text" and speaker:
                 import voice
                 secs = finish()
-                wav, length = voice.speak(arg, VOICE)
+                wav, length = voice.speak(arg, speaker)
                 SAID.append((secs + 0.3, wav))
                 quiet = secs + length + 0.7
             sc[cmd] = arg
+            if cmd == "text":
+                sc["moves"] = []
             if cmd != "title" and not sc["goal"]:
                 sc["new"] = ()
         elif cmd == "reveal":              # like colour, with an outline on the pieces that get colour
             sc["new"], sc["colour"] = COLOURS[arg] - COLOURS[sc["colour"]], arg
+        elif cmd == "voice":
+            speaker = VOICE or arg
+        elif cmd == "lines":               # the big 3x3 drawn over the cube
+            sc["lines"] = arg == "on"
+        elif cmd == "outline":
+            sc["new"] = outlined(arg.split(), sc["state"])
+        elif cmd == "merge":
+            secs = finish() + merge(emit, sc)
+            last = frame(sc) if emit else None
         elif cmd == "goal":
             step, colour, t = arg.split()
             sc["moves"] = []
@@ -299,13 +375,14 @@ def play(emit):
             if emit:
                 new, k = frame(sc), min(n // 2, FPS // 2) if last else 0     # fade from the last picture
                 for i in range(k):
-                    a, b = (Image.frombytes("RGB", (W, H), x) for x in (last, new))
-                    emit(Image.blend(a, b, (i + 1) / (k + 1)).tobytes(), 1)
+                    emit(fade(last, new)((i + 1) / (k + 1)), 1)
                 emit(new, n - k)
                 last = new
         elif cmd in ("do", "play"):
             if cmd == "do":
                 moves = sc["moves"] = arg.split()
+                sc["at"] = -1
+                secs = finish()            # first we say it (the moves already written), then we do it
                 each = [max(2, round(speed * FPS))] * len(moves)
             else:                          # a whole step of solve.txt, quickly, the moves not written
                 step, _, total = arg.partition(" ")
@@ -326,7 +403,7 @@ def play(emit):
                     emit(last, 1)
                 sc["state"] = M.apply(sc["state"], mv)
             sc["at"] += 1
-            if sc["goal"]:
+            if sc["goal"] and cmd == "play":
                 secs += merge(emit, sc)
             last = frame(sc) if emit else None
         else:
@@ -341,7 +418,7 @@ if __name__ == "__main__":
     if not CHECK:
         out = os.path.splitext(SCRIPT)[0] + ".mp4"
         sound = []
-        if VOICE:
+        if SAID:
             import voice
             wav = os.path.splitext(SCRIPT)[0] + ".tmp.wav"
             voice.track(SAID, length, wav)
@@ -349,7 +426,11 @@ if __name__ == "__main__":
         ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s",
                                f"{W}x{H}", "-r", str(FPS), "-i", "-", *sound, "-c:v", "libx264", "-crf", "24", "-pix_fmt",
                                "yuv420p", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
-        play(lambda im, n: [ff.stdin.write(im) for _ in range(n)])
+        play(lambda pic, n: FRAMES.append((pic, n)))
+        with multiprocessing.get_context("fork").Pool() as pool:
+            for im, (_, n) in zip(pool.imap(draw_number, range(len(FRAMES)), chunksize=16), FRAMES):
+                for _ in range(n):
+                    ff.stdin.write(im)
         ff.stdin.close()
         if ff.wait():
             sys.exit("ffmpeg failed")

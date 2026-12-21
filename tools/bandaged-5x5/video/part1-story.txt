@@ -4,6 +4,8 @@
 # play 2 4 = the whole of step 2 in 4 seconds, up to the goal; then the two cubes merge.
 # All commands: README.md
 
+voice af_heart
+
 title The bandaged 5x5
 show solved
 colour all

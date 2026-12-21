@@ -10,26 +10,31 @@ Needs Python with Pillow (`pip install pillow`) and `ffmpeg`. Every turn is chec
 | Command | What it does |
 |---|---|
 | `title TEXT` | the line on top |
-| `text TEXT` | what we say: the subtitle (`\|` = new line); later also the voice |
+| `text TEXT` | what we say: the subtitle (`\|` = new line), read aloud when there is a voice |
 | `show solved` / `show solve` | the solved cube / the scramble of `solve.txt` |
+| `show solve_step1 Dw Rw` | the cube of `solve.txt` after step 1, then these turns |
 | `show full:1:13 x y'` | another test scramble, turned with whole-cube turns |
 | `colour step1` ... `step5`, `step6a` ... `step6c`, `all` | what is in colour; the rest is grey, as in the guide |
 | `reveal step2` | like `colour`, and the pieces that get their colour now have an orange outline until the next `text` (write the `text` before it) |
 | `wait 3` | hold the picture 3 seconds |
 | `goal 2 step2 5` | the cube splits in two; on the right the goal of step 2 fades in (5 seconds), then shrinks beside the cube. The next `play` ends by merging the two |
 | `play 2 4` | the whole of step 2 of `solve.txt` in 4 seconds, moves not written; turns of the whole cube are slower, so it takes a little longer |
-| `speed 1`, then `do Fw d Fw'` | these moves, 1 second each, written under the cube |
+| `speed 1`, then `do Fw d Fw'` | these moves, 1 second each, written under the cube. They wait until the `text` before them is said |
+| `merge` | the goal beside the cube merges with it; it stops if the cube isn't at the goal |
+| `outline yellow blue red` / `outline blocks U` / `outline none` | an orange outline on that edge or corner with its long tile / on the long tiles that block `U` / off. Write it after the `text` it belongs to |
+| `lines on` / `lines off` | the big 3x3 drawn over the cube (`colour big3x3` = only its tiles in colour) |
+| `voice af_heart` | who speaks (first line of the script); leave it out for no voice |
 
 `solve.txt` is one whole solve, a line per step, following the guide with only its sequences. `python3 solve.py 21` writes it for another scramble.
 
-Voice: add `--voice af_heart` (see `voice.py` for what it needs; the first run downloads about 120 MB).
+Voice: the script's `voice` line, or `--voice am_michael` to try another (see `voice.py` for what it needs; the first run downloads about 120 MB).
 
 The ideas behind the video, and how to use this for another cube: [`PRINCIPLES.md`](PRINCIPLES.md).
 
 ## The plan (Boaz, 2026-12-21)
 
 - **Part 1, the story** (`part1-story.txt`): from a scramble, each main step's goal, then a quick animation to it. Made, waiting for Boaz's review.
-- **Then each step slowly**, one script per step. `step1.txt` is a first sample. From step 2 on, `make.py` still needs the shadow faces (left, back, bottom).
-- **Voice** later: the `text` lines read aloud.
+- **Then each step slowly**, one script and one video per step. `part2-step1.txt` is step 1: made, waiting for Boaz's review. `python3 pieces.py` lists step 1's moves piece by piece, for writing it. From step 2 on, `make.py` still needs the shadow faces (left, back, bottom).
+- **Voice**: `af_heart` (a woman), chosen by Boaz 2026-12-21.
 
 Not on the website yet.
