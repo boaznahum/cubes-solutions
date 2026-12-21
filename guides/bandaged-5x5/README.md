@@ -1,10 +1,10 @@
 # Bandaged 5x5
 
-Page: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/ (in progress: steps 1, 3 and 4, step 2 with one tile down, steps 5a, 5b and 5c without parity; 5d on the branch; the rest of step 2 and the 5c parity to come).
+Page: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/ (in progress: steps 1 to 4 (step 2 with one tile down) and 5a to 5d (5c without parity); the rest of step 2 and the 5c parity to come).
 
 **State (2026-12-21, handoff to a new session):** Boaz's cube has steps 1 to 4, 5a and 5b done (5a: "I finished !!!", which cases he used is not recorded; 5b: "Both works"). He is now at 5c: the 8 white edge halves, all on top in the 5b hold. Boaz approved the 5c approach ("Good start, later we will optimize, now without the parity, let me review guide"), then asked to stop and hand off. **Next:** write 5c on the page without the parity case (design below), draw its goal picture first, send a preview, wait for "publish". Then the parity fix, then 5d.
 
-**Update 2026-12-21, later:** 5c without parity is on `main` (published at Boaz's word). **5d** (the last 28 centres) is written on branch `claude/admiring-knuth-gels4x`, not on `main`; preview sent, waiting for "publish". See "Step 5d recipe" below.
+**Update 2026-12-21, later:** 5c without parity is on `main` (published at Boaz's word). **5d** (the last 28 centres) is on `main` too (published at Boaz's word); not tried on his cube yet. See "Step 5d recipe" below.
 
 **Update 2026-12-21 (new session):** 5c without parity is written (`STEP5C`, `STEP5C_LAST`, `check_step5c`; page section `#step5c`; pictures `goal5c.svg`, `s5c-*.svg`) on branch `claude/admiring-knuth-gels4x`, **not on `main`**: a preview was sent to Boaz, waiting for "publish". The recipe (see "Step 5c recipe" below) replaces the edge-by-edge greedy idea.
 
@@ -13,7 +13,7 @@ On `main` now (commit 840250f, live): steps 1, 3, 4; step 2 with one tile down (
 Still to do, in order:
 1. **5c** (white edges): on `main` without parity.
 2. **5c parity**: two halves of the last edge swapped. Not designed.
-3. **5d** (the other centres: side faces and white): on the branch, preview sent.
+3. **5d** (the other centres): on `main`, not tried on the cube yet.
 4. Mark on the page which sequences Boaz has tried. Step 2: two of the six worked, which two isn't recorded; he will review them all. 5a: done on his cube, which cases not recorded. 5b: both tried.
 5. Step 2 with two or more tiles down; a tile flat on yellow (Boaz: "I have some idea, not now").
 6. Step 4's pictures redrawn as front-right cube views with arrows, no back-face moves.
@@ -82,7 +82,7 @@ Every 3-cycle of white edge halves of 8 moves is `[insert, slice]`, with the two
 - The model checks every sequence moves only its 3 halves after any `U` turn, the white rule, and the recipe on all 40320 arrangements (even ones solved, at most 8 cases; odd ones end with two halves swapped = parity), and replays it on the real model on 60 mixes.
 - Not done: parity fix; cheat sheet (later).
 
-## Step 5d recipe (2026-12-21, on the branch, preview sent)
+## Step 5d recipe (2026-12-21, on `main`)
 
 Same hold. The white top is the store: each case drops a top centre into one front spot and sends the front's wrong piece up. White comes out solved by itself (same-colour centres look alike). No parity.
 - One shape: `U`, `f`, the row's layer, `f'`, `U'`, `f`, layer back, `f'`. Row 2 uses `u`, row 3 uses `E`; the middle T of row 2 uses `S` in place of `f`. Right-side cases are mirrors.
