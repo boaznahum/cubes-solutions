@@ -28,8 +28,8 @@ All steps are on `main`. The watcher's strict test (page algs only, each checked
 
 **Step 2 (step 2 session's):**
 
-5. The one stuck cube `full:1:1948` in the watcher's 5000 run.
-6. A tile up the wrong way round counts as up ("you better push it out", undecided).
+5. The list's gaps: closed 2026-12-21 night with Pictures 10-12 and one more rule on Picture 2 (it looped). The list finishes 1500 of 1500 test cubes, three reader choices each, and the old stuck cube `full:1:1948` (it was stuck in the phase version). The watcher's run on thousands of cubes is under way.
+6. A tile up the wrong way round: the model counts its place as empty, and the list pushes it out (every test cube ends with all 8 tiles the right way). The page doesn't say so yet, and a reader may take that place for full ("you better push it out", undecided).
 7. Boaz's held question: why no case for a tile standing right under the empty place (Picture 7b covers it).
 
 **Steps 3-5 (the other session's):**
