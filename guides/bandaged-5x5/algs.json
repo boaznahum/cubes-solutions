@@ -1,7 +1,7 @@
 {
- "version": "fb1e1c6f",
+ "version": "0e6ffc7b",
  "steps": {
-  "2": "64f9fefe",
+  "2": "d0206860",
   "3": "86d3bd0b",
   "4": "cb8d5d53",
   "5a": "21c38461",
@@ -44,9 +44,13 @@
     "setup": [
      "Dw"
     ],
-    "when": "Phase 2: empty place in front, right of centre; its tile lying across row 4 of the front, right half"
+    "when": "Phase 2: empty place in front, right of centre; its tile lying across row 4 of the front, right half",
+    "check": [
+     "empty F R",
+     "tile F44 F45"
+    ]
    },
-   "secret": "dc07c2c1"
+   "secret": "5d4447fa"
   },
   {
    "step": "2",
@@ -61,9 +65,13 @@
     "setup": [
      "Dw"
     ],
-    "when": "Phase 2: empty place in front, right of centre; its tile flat on white, yellow end in the front's bottom row under the place"
+    "when": "Phase 2: empty place in front, right of centre; its tile flat on white, yellow end in the front's bottom row under the place",
+    "check": [
+     "empty F R",
+     "tile D14 D24"
+    ]
    },
-   "secret": "ab62c6ed"
+   "secret": "af6e7402"
   },
   {
    "step": "2",
@@ -78,9 +86,13 @@
     "setup": [
      "Dw"
     ],
-    "when": "Phase 2: empty place in front, left of centre; its tile standing in the front's bottom two rows, right of centre"
+    "when": "Phase 2: empty place in front, left of centre; its tile standing in the front's bottom two rows, right of centre",
+    "check": [
+     "empty F L",
+     "tile F44 F54"
+    ]
    },
-   "secret": "898135af"
+   "secret": "046d2783"
   },
   {
    "step": "2",
@@ -95,9 +107,13 @@
     "setup": [
      "Dw"
     ],
-    "when": "Phase 2: empty place in front, left of centre; its tile lying across row 4 of the front, left half"
+    "when": "Phase 2: empty place in front, left of centre; its tile lying across row 4 of the front, left half",
+    "check": [
+     "empty F L",
+     "tile F41 F42"
+    ]
    },
-   "secret": "8196c2be"
+   "secret": "75341f0f"
   },
   {
    "step": "2",
@@ -112,9 +128,13 @@
     "setup": [
      "Dw"
     ],
-    "when": "Phase 2: empty place in front, left of centre; its tile flat on white, yellow end in the front's bottom row under the place"
+    "when": "Phase 2: empty place in front, left of centre; its tile flat on white, yellow end in the front's bottom row under the place",
+    "check": [
+     "empty F L",
+     "tile D12 D22"
+    ]
    },
-   "secret": "c20c42aa"
+   "secret": "90aa38d1"
   },
   {
    "step": "2",
@@ -129,9 +149,14 @@
     "setup": [
      "Dw"
     ],
-    "when": "Phase 1: empty place in front, right of centre, the place behind it empty; a tile standing in the front's bottom two rows, left of centre"
+    "when": "Phase 1: empty place in front, right of centre, the place behind it empty; a tile standing in the front's bottom two rows, left of centre",
+    "check": [
+     "empty F R",
+     "empty B L",
+     "tile F42 F52"
+    ]
    },
-   "secret": "ac7c269e"
+   "secret": "970f6bce"
   },
   {
    "step": "2",
@@ -146,9 +171,14 @@
     "setup": [
      "Dw"
     ],
-    "when": "Phase 1: empty place in front, left of centre, the place behind it empty; a tile flat on white, its end in the front's bottom row under the place"
+    "when": "Phase 1: empty place in front, left of centre, the place behind it empty; a tile flat on white, its end in the front's bottom row under the place",
+    "check": [
+     "empty F L",
+     "empty B R",
+     "tile D12 D22"
+    ]
    },
-   "secret": "fbf4a7d3"
+   "secret": "733c43ba"
   },
   {
    "step": "2",
@@ -161,9 +191,14 @@
      "y"
     ],
     "setup": [],
-    "when": "Phase 1: empty place in front, left of centre, the place behind it empty; a tile flat on yellow in the place's column, its end at the back edge (no Dw)"
+    "when": "Phase 1: empty place in front, left of centre, the place behind it empty; a tile flat on yellow in the place's column, its end at the back edge (no Dw)",
+    "check": [
+     "empty F L",
+     "empty B R",
+     "tile U12 U22"
+    ]
    },
-   "secret": "6d40c506"
+   "secret": "52f4c4a7"
   },
   {
    "step": "2",
@@ -178,9 +213,14 @@
     "setup": [
      "Dw"
     ],
-    "when": "Phase 1: empty place in front, right of centre, the place behind it empty; a tile lying across row 4 (see the picture)"
+    "when": "Phase 1: empty place in front, right of centre, the place behind it empty; a tile lying across row 4 of the right face, touching the back edge",
+    "check": [
+     "empty F R",
+     "empty B L",
+     "tile R44 R45"
+    ]
    },
-   "secret": "4ba9db38"
+   "secret": "b6c93f12"
   },
   {
    "step": "2",
@@ -195,9 +235,14 @@
     "setup": [
      "Dw"
     ],
-    "when": "Phase 1: empty place in front, left of centre, the place behind it empty; a tile standing in the front's bottom two rows, right of centre"
+    "when": "Phase 1: empty place in front, left of centre, the place behind it empty; a tile standing in the front's bottom two rows, right of centre",
+    "check": [
+     "empty F L",
+     "empty B R",
+     "tile F44 F54"
+    ]
    },
-   "secret": "4beb1742"
+   "secret": "901b1956"
   },
   {
    "step": "2",
@@ -212,9 +257,14 @@
     "setup": [
      "Dw"
     ],
-    "when": "Phase 1: empty place in front, right of centre, the place behind it empty; a tile flat on white, its end in the front's bottom row under the place"
+    "when": "Phase 1: empty place in front, right of centre, the place behind it empty; a tile flat on white, its end in the front's bottom row under the place",
+    "check": [
+     "empty F R",
+     "empty B L",
+     "tile D14 D24"
+    ]
    },
-   "secret": "75786cd9"
+   "secret": "17f542a5"
   },
   {
    "step": "2",
@@ -227,9 +277,14 @@
      "y"
     ],
     "setup": [],
-    "when": "Phase 1: empty place in front, right of centre, the place behind it empty; a tile flat on yellow in the place's column, its end at the back edge (no Dw)"
+    "when": "Phase 1: empty place in front, right of centre, the place behind it empty; a tile flat on yellow in the place's column, its end at the back edge (no Dw)",
+    "check": [
+     "empty F R",
+     "empty B L",
+     "tile U14 U24"
+    ]
    },
-   "secret": "f5c55524"
+   "secret": "24eed8e1"
   },
   {
    "step": "2",
@@ -244,9 +299,14 @@
     "setup": [
      "Dw"
     ],
-    "when": "Phase 1: empty place in front, left of centre, the place behind it empty; a tile lying across row 4 (see the picture)"
+    "when": "Phase 1: empty place in front, left of centre, the place behind it empty; a tile lying across row 4 of the left face, touching the back edge",
+    "check": [
+     "empty F L",
+     "empty B R",
+     "tile L41 L42"
+    ]
    },
-   "secret": "97fdb2f3"
+   "secret": "a3148e7e"
   },
   {
    "step": "2",
@@ -261,9 +321,14 @@
     "setup": [
      "Dw"
     ],
-    "when": "Two tiles down as in Boaz's photo: empty place in front, left of centre; one tile standing in the front's bottom two rows, right of centre; one flat on white across the left edge"
+    "when": "Two tiles down as in Boaz's photo: empty place in front, left of centre; one tile standing in the front's bottom two rows, right of centre; one flat on white across the left edge",
+    "check": [
+     "empty F L",
+     "tile F44 F54",
+     "tile D21 D22"
+    ]
    },
-   "secret": "957340d2"
+   "secret": "bf3a6dee"
   },
   {
    "step": "3",
