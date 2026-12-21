@@ -135,14 +135,15 @@ def _face(f, st, n, ox, oy, s, show, show_pos, off, bar_line, lines):
                    f'fill="{sticker_fill(st, i, show, show_pos)}" class="ln" stroke-width="1"/>')
 
 
-def cube(f, st, ox, oy, s=13, hot=(), track=(), show=None, bar_line=False, show_pos=None, front=True, blk=(), shadows=False, target=()):
+def cube(f, st, ox, oy, s=13, hot=(), track=(), show=None, bar_line=False, show_pos=None, front=True, blk=(), shadows=False, target=(), only=None):
     """The cube from the front, right and above, as in every guide: the front is the left half of
     the drawing, marked "front" (Boaz, 2026-12-20). show(home piece) -> colour (else grey)."""
     if front:
         f.text(ox - 3.3 * s, oy + 4.6 * s, "front", max(10, round(0.75 * s)), cls="muted")
     lines = []
+    hidden = [(n, name) for n, name in HIDDEN if only is None or name in only]   # only: the shadow faces to draw
     if shadows:
-        for n, name in HIDDEN:
+        for n, name in hidden:
             off = tuple(SHADOW_D * k for k in n)
             _face(f, st, n, ox, oy, s, show, show_pos, off, bar_line, [])
             c = proj(tuple(2.5 * k + o for k, o in zip(n, off)), ox, oy, s)
@@ -157,7 +158,7 @@ def cube(f, st, ox, oy, s=13, hot=(), track=(), show=None, bar_line=False, show_
     for p, cls, w, d in [(p, "hot", 2.6, 0.3) for p in hot] + [(p, "ln", 6, 0.47) for p in track] + \
             [(p, "track", 3, 0.47) for p in track]:
         faces = [(n, (0, 0, 0)) for n in VIEW] + \
-            ([(n, tuple(SHADOW_D * k for k in n)) for n, _ in HIDDEN] if shadows else [])  # hidden tiles too
+            ([(n, tuple(SHADOW_D * k for k in n)) for n, _ in hidden] if shadows else [])  # hidden tiles too
         for n, off in faces:
             ax = [i for i in range(3) if n[i]][0]
             if p[ax] != 2 * n[ax]:
@@ -804,6 +805,7 @@ def swap_shadow_fig(name, title, label, seq, pairs):
     wings = [place_wing(*pl) for pr in pairs for pl in pr]
     hot = set(wings) | {PARTNER[w] for w in wings}
     show = lambda hp: hp in TILES_KEEP  # noqa: E731
+    only = {{"L": "left", "B": "back"}[pl[0]] for pr in pairs for pl in pr if pl[0] in "LB"}   # Boaz: only the faces used
     old, SHADOW_D = SHADOW_D, 4.6
     f = Fig(0, 0, label)
     s = 13
@@ -813,7 +815,7 @@ def swap_shadow_fig(name, title, label, seq, pairs):
         off = tuple(SHADOW_D * k for k in n) if n in ((-1, 0, 0), (0, 0, -1)) else (0, 0, 0)
         a = [face_pt(x, n)[i] + off[i] for x in (w, PARTNER[w]) for i in range(3)]
         return proj(tuple((a[i] + a[i + 3]) / 2 for i in range(3)), ox, oy, s)
-    cube(f, before, 0, 0, s, hot=hot, show=show, shadows=True)
+    cube(f, before, 0, 0, s, hot=hot, show=show, shadows=bool(only), only=only)
     for (pa, pb) in pairs:
         wa, wb = place_wing(*pa), place_wing(*pb)
         swap_arrow(f, mid(wa, 0, 0), mid(wb, 0, 0), 1.2 * s)
@@ -824,7 +826,7 @@ def swap_shadow_fig(name, title, label, seq, pairs):
     for i, ln in enumerate(lines):
         f.text(ax + 60, ym - 14 - 21 * (len(lines) - 1) + 21 * i, ln, 16, True, mono=True)
     f.arrow(ax, ym + 6, ax + 120)
-    cube(f, after, ax + 136 - x0, 0, s, hot=hot, show=show, shadows=True)
+    cube(f, after, ax + 136 - x0, 0, s, hot=hot, show=show, shadows=bool(only), only=only)
     SHADOW_D = old
     f.text((x0 + x1) / 2, y0 - 14, "before", 13, cls="muted")
     f.text(ax + 136 + (x1 - x0) / 2, y0 - 14, "after", 13, cls="muted")
@@ -836,8 +838,8 @@ def swap_shadow_fig(name, title, label, seq, pairs):
     f.save(name)
 
 
-SHADOW_SAY = ("Seen from the front and right; the front is the left half, marked front. The left, back and bottom "
-              "faces float next to the cube, seen through it (a shadow), as in step 2. ")
+SHADOW_SAY = ("Seen from the front and right; the front is the left half, marked front. A hidden face that the swap "
+              "uses (the left face, the back) floats next to the cube, seen through it (a shadow), as in step 2. ")
 
 
 def swap_view_fig(name, key, title, label):
