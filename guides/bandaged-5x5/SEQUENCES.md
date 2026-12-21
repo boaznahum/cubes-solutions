@@ -1,0 +1,54 @@
+# Bandaged 5x5: every sequence and whether it works on Boaz's cube
+
+The one place for the status of each sequence. Every sequence on the page is checked on the model (`python3 model.py`); this table says what happened on **Boaz's real cube**.
+
+**Keep it up to date:** when Boaz tries a sequence, or a sequence is added, changed or removed on the page, change its row here in the same commit (and the page's status line for that section). Write the date and Boaz's words when he reports.
+
+Status words:
+- **Works**: Boaz did it on his cube and it worked.
+- **Step done**: Boaz finished the step on his cube, but which of its sequences he used isn't recorded.
+- **Not confirmed**: Boaz tried it and it went wrong (maybe a slip); try again before trusting it.
+- **Not tried**: model only.
+
+Two sessions edit this file (step 2, and the rest of the guide): each changes only its own steps' rows.
+
+## On the page
+
+| Step | Case | Moves | Boaz's cube |
+|---|---|---|---|
+| 1 | Yellow layer: the 3x3 beginner guide's steps 1-2, every letter two-layer | (beginner guide, `w` form) | Step done |
+| 2 | One tile down, place right of centre, tile standing | `r Dw2 r' Dw2 r'` | Step done; 2 of the 6 one-tile cases worked (2026-12-20: "Done it works", "Case 2 works"), which two isn't recorded |
+| 2 | One tile down, right, tile lying across row 4 | `Dw F d' F'` | (see above) |
+| 2 | One tile down, right, tile flat on white | `Fw d Fw'` | (see above) |
+| 2 | One tile down, place left of centre, tile standing | `l' Dw2 l Dw2 l` | (see above) |
+| 2 | One tile down, left, tile lying across row 4 | `Dw' F' d F` | (see above) |
+| 2 | One tile down, left, tile flat on white | `Fw' d' Fw` | (see above) |
+| 2 | Two tiles down (Boaz's photo, 2026-12-21) | `Dw2 l Dw l` | **Not confirmed** (2026-12-21: "The alg mess my cube but maybe I did a mistake") |
+| 3 | Middle layer, edge to the right | `Uw Rw Uw' Rw' Uw' Fw' Uw Fw` | Step done |
+| 3 | Middle layer, edge to the left | `Uw' Lw' Uw Lw Uw Fw Uw' Fw'` | Step done |
+| 3 | Top cross: a line | `Fw Rw Uw Rw' Uw' Fw'` | Step done |
+| 3 | Top cross: a dot or an L | `Fw Uw Rw Uw' Rw' Fw'` | Step done |
+| 3 | Top cross: side colours (swap front and left edges) | `Rw Uw Rw' Uw Rw Uw2 Rw' Uw` | Step done |
+| 3 | Top corners to their places | `Uw Rw Uw' Lw' Uw Rw' Uw' Lw` | Step done |
+| 3 | Top corners, the other way round | `Lw' Uw Rw Uw' Lw Uw Rw' Uw'` | Step done |
+| 3 | Turn a top corner | `(Rw' Dw' Rw Dw) ×2` | Step done |
+| 4 | Swap front and back, right of centre | `F2 r2 F2` | Step done |
+| 4 | Swap front and right face, right of centre | `F' Uw F' r2 F Uw' F` | Step done |
+| 4 | Swap front and back, left of centre | `F2 l2 F2` | Step done |
+| 4 | Swap front and left face, left of centre | `F Uw' F l2 F' Uw F'` | Step done |
+| 5a | Yellow centre: X on the front | `D' r D f' D' r' D f` | Step done (2026-12-20: "I finished !!!") |
+| 5a | Yellow centre: T on the front | `D M' D' f D M D' f'` | Step done |
+| 5a | Yellow centre: X on white | `f2 Dw' r Dw f2 Dw' r' Dw` | Step done |
+| 5a | Yellow centre: T on white | `D2 Lw2 f2 Lw2 D2 Lw2 f2 Lw2` | Step done |
+| 5a | Front-turn variants (set-up `F'`/`F`, last `f` + turn back = `Fw`) | `F' D' r D f' D' r' D Fw`, `F D M' D' f D M D' Fw'`, `F' D M' D' f' D M D' Fw` | Step done |
+| 5b | Side edge, one way | `U' f U F' U' f' U F` | **Works** (2026-12-20: "Both works") |
+| 5b | Side edge, the mirror | `U f' U' F U f U' F'` | **Works** |
+| 5c | Part 1, front and back edges (and backwards) | `R' F R f R' F' R f'`, `f R' F R f' R' F' R`, `L F' L' b L F L' b'`, `b L F' L' b' L F L'`, `R' F R b' R' F' R b`, `b' R' F R b R' F' R`, `L F' L' f' L F L' f`, `f' L F' L' f L F L'` | Not tried |
+| 5c | Part 2, left and right edges (set-up `r' U' r` / `l U l'` around part 1) | `r' U' r R' F R f R' F' R f' r' U r`, `r' U' r f R' F R f' R' F' R r' U r`, `l U l' L F' L' f' L F L' f l U' l'`, `l U l' f' L F' L' f L F L' l U' l'` | Not tried |
+| 5d | Last centres, one shape and its variants | `U f u' f' U' f u f'`, `U' f' u f U f' u' f`, `U f E f' U' f E' f'`, `U' f' E' f U f' E f`, `U S u' S' U' S u S'` | Not tried |
+
+## Not on the page
+
+| Where | Moves | Boaz's cube |
+|---|---|---|
+| Step 2, before the page had cases: moves found from Boaz's photos for each position | `r Dw r' Dw' r'`, `l' Dw' l Dw l`, `R d2 R'`, `Dw Lw' f Lw`, `Rw' Fw' r2 Fw Rw`, `Dw R' b2 R` | **Works**: with these he got all 8 tiles up (2026-12-20). He liked `R' b2 R` |

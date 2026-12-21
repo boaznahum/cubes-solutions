@@ -16,7 +16,7 @@ Still to do, in order:
 1. **5c** (white edges): on `main` without parity.
 2. **5c parity**: two halves of the last edge swapped. Not designed.
 3. **5d** (the other centres): on `main`, not tried on the cube yet.
-4. Mark on the page which sequences Boaz has tried. Step 2: two of the six worked, which two isn't recorded; he will review them all. 5a: done on his cube, which cases not recorded. 5b: both tried. Step 2 two tiles down (`Dw2 l Dw l`): tried 2026-12-21, cube messed up (maybe a slip), not confirmed.
+4. Mark on the page which sequences Boaz has tried. **The status of every sequence is kept in [`SEQUENCES.md`](SEQUENCES.md)** (Boaz, 2026-12-21: a permanent table); update its row whenever he tries one. Step 2: two of the six worked, which two isn't recorded; he will review them all. 5a: done on his cube, which cases not recorded. 5b: both tried. Step 2 two tiles down (`Dw2 l Dw l`): tried 2026-12-21, cube messed up (maybe a slip), not confirmed.
 5. Step 2 with two or more tiles down; a tile flat on yellow (Boaz: "I have some idea, not now").
 6. Step 4's pictures redrawn as front-right cube views with arrows, no back-face moves.
 7. The cheat sheet, only after Boaz says the guide is finished. It has steps 1 to 4 and 5a (four cases and the front-turn rule written `F'`…`F`, unmerged, also correct); it will need 5b, 5c, 5d, the merged `Fw` forms and the other changes above.

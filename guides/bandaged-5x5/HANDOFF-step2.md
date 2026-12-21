@@ -9,6 +9,7 @@ You work on **step 2 of the bandaged 5x5 guide only**, in the repository `boazna
 ## Read first
 
 1. `CLAUDE.md` (house rules, all of them apply), `README.md` (repository root), `guides/bandaged-5x5/README.md` (the puzzle's full record: the long tiles, the plan, each step's design).
+1b. `guides/bandaged-5x5/SEQUENCES.md`: every sequence and whether it works on Boaz's cube. Update its row whenever he tries one.
 2. This file to the end.
 3. Run `cd guides/bandaged-5x5 && python3 model.py` (every line must say `ok`) and `python3 figures.py` (redraws `img/`; must leave no change to existing pictures unless you meant one).
 4. Look at Boaz's photo of the case below: `tools/bandaged-5x5/photos/step2-two-down-2026-12-21.jpg`.
