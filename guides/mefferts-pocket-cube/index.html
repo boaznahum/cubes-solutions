@@ -52,10 +52,12 @@
   <p>Solved, it looks like a 2x2: seven big purple cubes, and in one corner the eighth big cube is split into eight small ones. The small cubes carry the colours (yellow, green and blue). Inside, it is a 3x3 with pieces glued together, and every turn goes round an axis that is off the cube's centre. So a turn makes the puzzle change shape, and <strong>a half can only turn when its cut goes straight through</strong>: no block may sit across it.</p>
   <p><strong>Hold it</strong> with the small cubes at the top front right. The pictures show yellow on top, green in front and blue on the right. If your colours are on other faces, turn the whole puzzle about that corner until yellow is on top.</p>
   <p><strong>Moves</strong>, like on a 2x2: <code>R</code> turns the right half clockwise as seen from the right, <code>U</code> the top half as seen from above, <code>F</code> the front half, <code>L</code>, <code>D</code>, <code>B</code> the left, bottom and back halves. <code>'</code> means anticlockwise, <code>2</code> a half turn. <code>x</code>, <code>y</code> and <code>z</code> turn the whole puzzle the way <code>R</code>, <code>U</code> and <code>F</code> turn.</p>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
   <figure id="xy">
     <img src="img/xy-turns.svg" style="max-width:520px;margin:0 auto" alt="Whole-puzzle turns. x: turn the whole puzzle like R, the front goes up. y: turn it like U, the front goes to the left. x y: the right face comes to the front, and the small cubes are back at the top front right. y' x' turns it back">
     <figcaption><code>x</code>: the whole puzzle turns like <code>R</code>, the front goes up. <code>y</code>: like <code>U</code>, the front goes left. <code>x y</code> brings the right face to the front; <code>y' x'</code> (first <code>y'</code>, then <code>x'</code>) turns it back.</figcaption>
   </figure>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
   <p><strong>Reading the pictures.</strong> Every picture looks down at the puzzle's front right corner. The face at the lower left is the <strong>front</strong> (toward you), the face at the lower right is the <strong>right</strong>, and the top is up. The words "front" and "right" under each picture mark them.</p>
   <figure>
     <img src="img/hold.svg" style="max-width:520px;margin:0 auto" alt="Left: the solved puzzle from the front, right and above, small cubes at the top front right, yellow on top, green in front, blue on the right. Right: the same after R; the right half has turned and now sticks out at the bottom">
@@ -67,12 +69,14 @@
     <figcaption>Justin's signature and Meffert's logo on Boaz's puzzle (scrambled; background removed).</figcaption>
   </figure>
 
+  <p class="back"><a href="#contents">↑ Contents</a></p>
   <h3 id="small-cubes">The small cubes</h3>
   <p>Steps 3 to 5 are about the 7 small cubes at the top front right. Their names:</p>
   <figure>
     <img src="img/small-cubes.svg" style="max-width:290px;margin:0 auto" alt="Map of the small cubes at the top front right: 1. the small corner, 2. the 3 small edges next to it, 3. the 3 small centres, each in orange">
     <figcaption>1. The small corner (3 colours). 2. The 3 small edges next to it (2 colours each). 3. The 3 small centres (1 colour each).</figcaption>
   </figure>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
   <p>Words used in Steps 3 to 5:</p>
   <ul>
     <li>An edge <strong>matches</strong> the corner when it shows the same colours as the corner on both of its sides. Example: the corner is blue on the front and yellow on the right, and the edge below it is also blue on the front and yellow on the right.</li>
@@ -102,6 +106,7 @@
     <li>Still no match after a full turn of the top? Turn the <strong>whole puzzle</strong> a quarter turn (layer still down) and start again.</li>
     <li>Do the moves under your picture. E and F end in A or B: find it and do those moves too.</li>
   </ol>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
   <figure>
     <img src="img/step1-cases.svg" style="max-width:520px;margin:0 auto" alt="Step 1: the 11 shapes to look for, A to K, flat layer dark at the bottom, with the moves under each. A, B: Case 1. C, D: Case 2. E, F: Case 3, which ends in A or B. G, H: Case 4. I, J: Case 5. K: the cube with only the top turned">
     <figcaption>A to K, with the moves under each. Dark: the flat bottom layer. Grey: the small cubes (colours don't matter in Step 1). Tap to enlarge.</figcaption>
@@ -178,6 +183,7 @@ F' D F' D  R' F' R</code></pre>
     <img src="img/step5-cases.svg" style="max-width:640px;margin:0 auto" alt="Step 5: the only three puzzles you can have, close up, J and M on top. A: do Algorithm 3. B: y' x', Algorithm 3, x y. C: x y, Algorithm 3, y' x'. Orange: the two wrong edges">
     <figcaption>A, B or C: match your puzzle, then do the moves under it. Orange: the two wrong edges (you don't need to find them). What <code>x</code> and <code>y</code> do: <a href="#xy">picture</a>.</figcaption>
   </figure>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
   <pre><code>Algorithm 3 (Algorithm 1's first line, three times):
 R U' R' U' R U R' U' R' U
 R U' R' U' R U R' U' R' U

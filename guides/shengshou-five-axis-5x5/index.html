@@ -90,6 +90,7 @@
     <li>They turn like the face's own move: a third of a turn for <code>U</code> and <code>D</code> (<code>D</code> clockwise as you look up at the bottom), a half turn for the side faces.</li>
   </ul>
   <p>In big-cube notation: <code>TR</code> is like <code>Rw2</code> (two layers) and <code>MR</code> like <code>2R2</code> (only the second layer); <code>TU</code> is like <code>Uw</code> and <code>MU</code> like <code>2U</code>.</p>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
   <p class="note"><strong>Not the same as the leaflet.</strong> The leaflet writes <code>TU</code> and <code>TD</code> for the inner layer alone, which is <code>MU</code> and <code>MD</code> here. Its <code>TR</code>, <code>TL</code>, <code>TB</code>, <code>MR</code> and <code>ML</code> mean the same as here. The sequences on this page are the leaflet's, with that one renaming.</p>
   <div class="grid2">
   <figure><img src="img/move-tu.svg?v=1219c" alt="Left: the solved puzzle with the top two layers outlined in orange. Right: after TU, the top two rows of the red face are on the green face."><figcaption><code>TU</code>: the top two layers turn together (orange).</figcaption></figure>
@@ -105,6 +106,7 @@
   <h2 id="steps">The story: all 8 steps</h2>
   <p>The solution has two parts. First <strong>reduce</strong> the puzzle, as on a 5x5: build the centres, then match up the 3 pieces of every edge (steps 1 to 4). After that every edge moves as one piece, and the puzzle works like a 3-layer prism. Then <strong>solve that</strong> (steps 5 to 8). Each step starts where the step before it ended and keeps that work.</p>
   <p>The names: a side face has a 3 by 3 block of <strong>centre</strong> pieces in its middle. An <strong>edge</strong> is 3 pieces in a row along an edge of the prism: 3 <strong>side edges</strong> (the vertical ones) and 6 <strong>top and bottom edges</strong>. The 6 <strong>corners</strong> are the tips.</p>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
   <table>
     <tr><th>Step</th><th>Starts from</th><th>Goal when done</th><th>Parity?</th></tr>
     <tr><td><a href="#step1">1. Side centres</a></td><td>A scramble</td><td>Each side face's 3 by 3 centre block is one colour: green, red, blue</td><td>No</td></tr>
@@ -169,12 +171,14 @@
     <li><code>MU' R MU</code> swaps the right face's <strong>bottom</strong> centre row with the left face's <strong>top</strong> centre row. Use it for pieces above or below a middle piece.</li>
     <li><code>TB R TB</code> swaps two centre columns that are <strong>not</strong> next to each other: the right face's column next to the <strong>front edge</strong> (the edge pointing at you), and the left face's column next to the <strong>back</strong> (blue) face. Each is the <strong>left</strong> column as you look straight at its own face. <code>TB</code> is the blue face and the inner layer next to it, turned together, a half turn; <code>R</code> is the right face's outer layer only. Use it for pieces left or right of a middle piece.</li>
   </ul>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
   <div class="grid2">
   <figure><img src="img/s1-row.svg?v=1220g" alt="Before: a green piece below the red face's middle and a red piece above the green face's middle. After MU' R MU they have swapped, and the red face's pieces beside its middle have swapped too."><figcaption><code>MU' R MU</code>: the green piece below the red middle and the red piece above the green middle swap. The two beside the red middle swap too. Only the pieces that move, and the middles, are coloured.</figcaption></figure>
   <figure><img src="img/s1-col.svg?v=1220g" alt="Before: a green piece left of the red face's middle and a red piece left of the green face's middle. After TB R TB they have swapped, and the red face's pieces above and below its middle have swapped too."><figcaption><code>TB R TB</code>: the red face's column by the front edge and the green face's column by the back (blue) face swap. The two above and below the red middle swap too.</figcaption></figure>
   </div>
   <p>So: the right face is the <strong>target</strong>, the left face the <strong>store</strong>. <strong>Rows:</strong> find a wrong piece above or below the right face's middle piece and one above or below the left face's. <code>R</code> puts the right one <strong>below</strong>, <code>L</code> puts the left one <strong>above</strong>, then <code>MU' R MU</code>. <strong>Columns:</strong> for pieces left or right of the middle, <code>R</code> and <code>L</code> until both are on the <strong>left</strong> of their middle piece, then <code>TB R TB</code>. No other sequences are needed: <code>R</code> and <code>L</code> only turn a face's centres round, so they break nothing. Each swap also moves centre corners; they come next.</p>
 
+  <p class="back"><a href="#contents">↑ Contents</a></p>
   <h4 id="step1-example">Worked example</h4>
   <p>The back face's cross is done. The right face has two green cross pieces: one <strong>above</strong> its middle and one on its <strong>left</strong>. The left face has two red ones: one on its <strong>right</strong> and one <strong>below</strong>. Only the cross pieces are coloured; the centre corners are grey because they come in 1c.</p>
   <ol>
@@ -203,12 +207,14 @@
   </ul>
   <p>Both cases change <strong>one</strong> corner on the right face and nothing else on it, so the crosses stay. Look only at the two columns next to the <strong>front edge</strong> (the edge pointing at you).</p>
   <figure style="max-width:340px"><img src="img/s1-look.svg?v=1219c" alt="The side centres from the front. Outlined in orange: the top and bottom centre corners of the green face's column next to the front edge, and the same two on the red face."><figcaption>Where to look (orange): on the left, where the good corner comes from; on the right, where the wrong one leaves.</figcaption></figure>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
   <ol>
     <li><strong>Left face:</strong> find a corner of the right face's colour. If it is not in the column next to the front edge, <code>L</code> brings it there. It is now at the <strong>top</strong> (case 1) or the <strong>bottom</strong> (case 2).</li>
     <li><strong>Right face:</strong> you need a wrong corner in its column next to the front edge, at the <strong>other height</strong>. If that spot holds a good one, <code>R</code>.</li>
     <li>Do the case. The right face gains one good corner.</li>
     <li>Repeat until the right face is done. Then turn the puzzle so the next face is on the right. When two faces are done, the third is done too.</li>
   </ol>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
   <p><strong>If nothing fits</strong> (no good corner on the left matches a wrong corner on the right), the corner you need is on the back face. Turn the puzzle over about the middle of the right face: the right face stays on the right, and the back and left faces swap.</p>
   <h4>Case 1: the good corner at the top of the left column</h4>
   <pre>L MU ML MU' L MU ML MU'</pre>
@@ -257,6 +263,7 @@
   <figure><img src="img/s2-top2.svg?v=1220h" alt="Case 2. Before: the front edge's top wing is wrong (crossed); the wing it needs is at the top of the back-right edge, outlined, showing green on the red face. Orange arrow: it comes to the front's top; dotted arrows: the wrong wing goes to the store. After case 1 backwards: the front edge has a good top wing."><figcaption><strong>Case 2:</strong> the wing at the store's top (case 1 backwards).</figcaption></figure>
   </div>
   <p><strong>Target at the bottom:</strong> turn the puzzle over, the front edge staying toward you: the bottom wing is now on top. <code>B</code>, case 1 or 2 as you now see it, <code>B</code>, turn it back. Turning over puts the store at the back left; the first <code>B</code> brings it back to the right, the second puts the back-left edge back. (Checked on the model.)</p>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
   <p>The recipe:</p>
   <ol>
     <li><strong>First edge.</strong> Turn the puzzle so an unpaired edge is at the front.</li>
@@ -338,6 +345,7 @@
   <p><strong>Left sequence</strong>, the mirror: the piece at the front end of the bottom-right edge goes up to the front end of the top-left edge.</p>
   <pre>D (TL U' L U TL) D' (TL U' L U TL)</pre>
   <figure><img src="img/s4-left.svg?v=1220g" alt="From the front. Before: the front end of the top-left edge is grey (empty); its piece waits at the front end of the bottom-right edge. An orange arrow takes it up. After: the top-left edge is complete."><figcaption>Left sequence: the piece at the bottom-right front goes up to the top-left front end.</figcaption></figure>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
   <p>For each wrong end of a top edge:</p>
   <ol>
     <li><code>U</code> until that end is at the front corner.</li>
@@ -374,6 +382,7 @@
 L</pre>
   <figure><img src="img/s4-bot-a.svg?v=1220i" alt="Puzzle turned over, from the front. Before: three end pieces on top are wrong. Orange arrows: left edge's back end to the right edge's front end, that one to the back edge's right end, that one back to the left edge. After: all three top edges match."><figcaption>Sequence A: left edge (back end) → right edge (front end) → back edge (right end) → left edge.</figcaption></figure>
   <p><strong>A backwards</strong> (shortcut): the same three pieces go round the other way. It is exactly A done twice, in one sequence.</p>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
   <pre>L U
 (TL D L D' TL) U'
 (TL D L D' TL)
@@ -392,6 +401,7 @@ R</pre>
 R</pre>
   <figure><img src="img/s4-bot-b-rev.svg?v=1220i" alt="Puzzle turned over, from the front. Before: B's three end pieces are wrong the other way round. Orange arrows show them going round the other way. After: all match."><figcaption>B backwards: left edge (front end) → right edge (back end) → back edge (left end) → left edge.</figcaption></figure>
   <p id="step4-parity"><strong>Parity sequence:</strong> the left and back edges swap their end pieces. Nothing else changes.</p>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
   <pre>(ML B ML TB ML MB) U
 (ML B ML TB ML MB) U'
 (ML B ML TB ML MB)</pre>
