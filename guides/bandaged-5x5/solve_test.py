@@ -545,7 +545,7 @@ class Progress:
     def __init__(self, label, n):
         self.label, self.n, self.k, self.t0 = label, n, 0, time.time()
         self.tty = sys.stderr.isatty()
-        self.last = -1
+        self.last = 0
 
     def line(self):
         el = time.time() - self.t0

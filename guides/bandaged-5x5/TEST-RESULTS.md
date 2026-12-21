@@ -4,24 +4,16 @@ Results of the "Bandaged cube the watcher" session, 2026-12-21. Every number is 
 
 ## Strict test (the page's algs only): latest
 
-`python3 guides/bandaged-5x5/solve_test.py 10 100 1000 --no-cache` on `main` 5624131, cases version 856e56a8. Rules (`ALG-RULES.md`): only algs that are on the page with a current stamp **and** in `algs.json` with conditions; each one played only in a hold and set-up where its `check` holds; every move verified as hold + set-up + alg; in step 3, which the beginner solver plays, each alg must also pass its check where it starts; no model search. A cube no page alg can move on is **stuck** (a gap in the guide), not a failure of the test.
+`python3 guides/bandaged-5x5/solve_test.py 1000 --seed 1|2 --no-cache` on `main` c2ff53d, cases version 692cbf2a (68 algs). Rules (`ALG-RULES.md`): only algs that are on the page with a current stamp **and** in `algs.json` with conditions; each one played only in a hold and set-up where its `check` holds (in step 3, which the beginner solver plays, too); every move verified as hold + set-up + alg; no model search. Step 1 is the linked 3x3 beginner guide (Boaz, 2026-12-21). A cube no page alg can move on is **stuck** (a gap in the guide).
 
-| Cubes (seed 1) | Solved | Stuck in step 2 | Stuck in 5c | Blocked turn (FAIL) |
+| 1000 cubes | Solved | Stuck | Blocked turn (FAIL) | Turns (mean) |
 |---|---|---|---|---|
-| Real scrambles, 10 | 8 | 2 | 0 | 0 |
-| Real scrambles, 100 | 58 | 42 | 0 | 0 |
-| Real scrambles, 1000 | **513** | **487** | 0 | 0 |
-| All 8 tiles up, 1000 | **1000** | (skipped) | 0 | 0 |
+| Real scrambles, seed 1 | **1000** | 0 | 0 | 361-605 (490) |
+| Real scrambles, seed 2 | **1000** | 0 | 0 | 366-601 (490) |
+| All 8 tiles up, seed 1 | 1000 | 0 | 0 | 284-605 (448) |
+| All 8 tiles up, seed 2 | 1000 | 0 | 0 | 282-587 (452) |
 
-Solved real scrambles took 358 to 599 turns, mean 490; tiles-up cubes 284 to 605, mean 448.
-
-Gaps found:
-- **Step 2**: 487 of 1000 real cubes have no page case that brings a tile up, even two cases in a row. First ones: `full:1:0 5 10 11 14 18 19 23 26 27 29 34`.
-- **Step 5c**: fixed in 5e95bd0 (version 9502c635). On e36b3a00, 13 cubes stopped with 4 of 8 white halves home (`full:1:93 202 369 843`, `tiles-up:1:77 82 314 386 525 555 615 635 773`); the part 1 and part 2 fallbacks now carry checks for every case, and all solve.
-- **Step 1** is the linked 3x3 beginner guide (Boaz, 2026-12-21: it counts as the page for step 1); the test follows it with that guide's solver.
-- **Every case of steps 2 to 5 has a check** (since 81ce19a0). Step 3: the middle-layer case needed the beginner rule "push a wrong middle edge out" as a fallback (856e56a8).
-
-To see one cube: `python3 guides/bandaged-5x5/solve_test.py --replay full:1:0`.
+How step 2 got there (seed 1, real scrambles): 0 of 1000 before c89abdc; 513 with the page's phase 1 and 2 cases (e36b3a00); 984 with the blocked-turn and flat-on-yellow cases (a370c04, 62ce6de9); 1000 with the last 16 freed (c2ff53d). Steps 3 to 5: 13 cubes stuck in 5c fixed in 9502c635; step 3's middle-layer fallback added in 856e56a8.
 
 ## Earlier results (model level)
 
