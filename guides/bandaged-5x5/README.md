@@ -1,6 +1,6 @@
 # Bandaged 5x5
 
-Page: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/ (in progress: steps 1 to 4 (step 2 with one tile down) and 5a to 5d (5c without parity); the rest of step 2 and the 5c parity to come).
+Page: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/ (all steps on the page; open issues below).
 
 **Step 2 now (2026-12-21, evening, Boaz: "one list top to bottom"):** step 2 on the page is one ordered list of pictures (`model.STEP2_LIST`, checked by `check_step2_list`; pictures `img/s2l-*.svg` from `list_fig` in `figures.py`; page text written by `tools/bandaged-5x5/step2_list_page.py`). The reader looks from Picture 1 down, does the first picture that matches with its red outlines clear, then looks again from Picture 1. Each picture is labelled "puts a tile up" or "clears the way" (measured on real cubes). Following the list (`tools/bandaged-5x5/step2_list_search.py`) finished 293 of 300 real cubes; 7 get stuck: gaps still to close, then a big run by the watcher. The older step 2 cases (phases, flip, quarter turn, ...) stay in `algs.json` but are off the page, so the watcher can't use them. The paragraphs below describe the earlier phase version.
 
@@ -16,15 +16,32 @@ Page: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/ (in progr
 
 On `main` now (commit 840250f, live): steps 1, 3, 4; step 2 with one tile down (six cases); step 5's plan, 5a (four cases plus the front-turn rule with `Fw`) and 5b (two cases, cube turned over). Every sequence is checked on the model (`python3 model.py` passes, `tools/guide-check.py` all OK).
 
-Still to do, in order:
-1. **5c** (white edges): on `main` without parity.
-2. **5c parity**: on `main` (published 2026-12-21, not tried on the cube): `u`, then 5b again, then 5c again (`STEP5C_PARITY`, `check_step5c_parity`, picture `s5c-parity.svg`, page `#step5c-parity`). The usual parity sequence `r2 B2 U2 l …` is blocked at `U2` by a long tile; `u` is the only inner quarter turn no tile blocks in this hold, moves no tile, and turns the 4 side halves round (odd), so 5b then leaves the white halves even. 5b takes 5 cases after `u` on the model.
-3. **5d** (the other centres): on `main`, not tried on the cube yet.
-4. Mark on the page which sequences Boaz has tried. **The status of every sequence is kept in [`SEQUENCES.md`](SEQUENCES.md)** (Boaz, 2026-12-21: a permanent table); update its row whenever he tries one. Step 2: two of the six worked, which two isn't recorded; he will review them all. 5a: done on his cube, which cases not recorded. 5b: both tried. Step 2 two tiles down (`Dw2 l Dw l`): tried 2026-12-21, cube messed up (maybe a slip), not confirmed.
-5. Step 2 with two or more tiles down and a tile flat on yellow: done on the page (branch, see "Step 2 on the page"); waiting for the watcher's 1000-cube run and Boaz's review.
-6. Step 4's pictures redrawn as front-right cube views with arrows, no back-face moves.
-7. The cheat sheet, only after Boaz says the guide is finished. It has steps 1 to 4 and 5a (four cases and the front-turn rule written `F'`…`F`, unmerged, also correct); it will need 5b, 5c, 5d, the merged `Fw` forms and the other changes above.
-8. **Open question (Boaz, 2026-12-21): would swapping steps 3 and 4 reduce the number of turns?** That is, put the long tiles home (step 4) right after step 2, before finishing the 3x3 (step 3). Not answered yet. Known so far: the swaps are no shorter that way (nothing under 7 moves swaps tiles on neighbouring faces, even with only the yellow layer kept; see step 4 below). Still to check: whether step 3's sequences can be done with the tiles home (none blocked), and the total turns of steps 3 + 4 in each order, counted on real cubes (a run for the watcher).
+## Open issues (updated 2026-12-21 evening)
+
+All steps are on `main`. The watcher's strict test (page algs only, each checked against its conditions) solves 1000/1000 real scrambles (seeds 1 and 2) and 4999/5000, the one stuck cube in step 2 (`TEST-RESULTS.md`). Sequence status on Boaz's cube: [`SEQUENCES.md`](SEQUENCES.md).
+
+**Not yet tried on Boaz's cube** (update `SEQUENCES.md` when he does):
+1. 5c parity: `u`, then 5b again, then 5c again.
+2. 5d, all five cases.
+3. 5a: done on his cube, but which cases he used isn't recorded.
+4. Step 2: the whole one-list version (Pictures 1-12) is new; `Dw2 l Dw l` (two tiles down) is **not confirmed** ("The alg mess my cube but maybe I did a mistake"). Step 2 belongs to the step 2 session ([`HANDOFF-step2.md`](HANDOFF-step2.md)).
+
+**Step 2 (step 2 session's):**
+
+5. The one stuck cube `full:1:1948` in the watcher's 5000 run.
+6. A tile up the wrong way round counts as up ("you better push it out", undecided).
+7. Boaz's held question: why no case for a tile standing right under the empty place (Picture 7b covers it).
+
+**Steps 3-5 (the other session's):**
+
+8. Open question (Boaz): would swapping steps 3 and 4 (tiles home before finishing the 3x3) save turns? Known: the swaps are no shorter that way. Still to check: whether step 3's sequences stay unblocked with the tiles home, and the total turns of steps 3 + 4 in each order on real cubes (a run for the watcher).
+9. Mark on the page which sequences Boaz has tried (now only in `SEQUENCES.md`).
+
+**Later:**
+
+10. The cheat sheet, only after Boaz says the guide is finished. It has steps 1 to 4 and 5a written `F'`...`F` (unmerged, also correct); it needs step 2's list, 5b, 5c (with parity), 5d, the merged `Fw` forms and the new step 4 pictures.
+
+**Done 2026-12-21 (steps 3-5 session):** step 4 pictures redrawn as front-right views (hidden face drawn flat beside the cube); conditions with machine checks for every case of steps 3-5 (`conditions.py`, tested by `tools/bandaged-5x5/step345_conditions.py`); 5c parity text: the two swapped halves can be in one edge or in two.
 
 How Boaz works (keep to it): short answers, lead with the moves; fewest cases to remember (a set-up turn plus a known case, `f F` written `Fw`); source piece brought to the front, no back-face moves; draw the goal first; never guess a case without a photo; preview before `main`; mark what he has tried.
 
