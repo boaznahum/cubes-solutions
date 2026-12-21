@@ -9,6 +9,8 @@ show solved
 colour all
 text Some pieces are joined by long tiles.|A turn that would split a long tile is blocked.
 wait 5
+text We see the cube as a big 3x3. First its yellow side,|then the rest of the 3x3, then the small pieces.
+wait 6
 text First we go quickly over the main steps.|Then we go slowly through each one.
 wait 5
 
@@ -32,7 +34,7 @@ goal 3 step3 4
 play 3 4
 
 title Step 4: the yellow centres
-text Goal: the 8 small pieces inside the yellow face.|Then the whole yellow side is done.
+text Goal: the 8 small pieces inside the yellow face, yellow.|Then the whole yellow side is done.
 goal 4 step4 5
 play 4 4
 
@@ -46,7 +48,7 @@ goal 5 step5 5
 play 5 7
 
 title Step 6: the small pieces
-text Only the small pieces are left. They have three parts.
+text Goal: the whole cube solved.|Only the small pieces are left, in three parts.
 wait 3
 text First, the side edges.
 goal 6a step6a 3
