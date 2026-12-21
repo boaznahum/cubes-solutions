@@ -76,6 +76,7 @@ def load():
 
 
 DB, ALLOWED = load()
+ALLOWED_IDS = {c["id"] for c in ALLOWED}
 BY_ID = {c["id"]: c for c in ALLOWED}
 
 
@@ -378,8 +379,39 @@ def greedy(r, step, score, keep, goal, limit=40, trailing=()):
 
 
 
-def step2(r):
-    greedy(r, "2", lambda st: 8 - len(down(st)), yellow_ok, 8)
+def step2_order():
+    """The page's step 2 list, top to bottom (model.STEP2_LIST; a mirror pair is one picture)."""
+    out = []
+    for _, _, _, opts in m.STEP2_LIST:
+        out += [c for c, _, _ in opts if c not in out]
+    return out
+
+
+def step2(r, limit=60):
+    """Step 2 as the page tells it (Boaz, 2026-12-21: one list): play the first picture from the
+    top that matches (its check holds in some hold and set-up) with no turn blocked, then look again
+    from Picture 1. Stuck if nothing matches, or if the cube comes back to a position (a loop)."""
+    order = [c for c in step2_order() if c in ALLOWED_IDS]
+    seen = {r.st}
+    for _ in range(limit):
+        if not down(r.st):
+            return
+        by = {}
+        for cid, seq in candidates(r.st, "2"):
+            by.setdefault(cid, []).append(seq)
+        for cid in order:
+            ok = [q for q in by.get(cid, ()) if m.legal(q, r.st, m.BARS)]
+            if ok:
+                r.play(ok[0], "2", [cid])
+                if not yellow_ok(r.st):
+                    raise Fail(f"step 2: {cid} broke the yellow layer")
+                if r.st in seen:
+                    raise Stuck(f"step 2: the list loops ({len(down(r.st))} tiles down)")
+                seen.add(r.st)
+                break
+        else:
+            raise Stuck(f"step 2: no picture of the list matches ({len(down(r.st))} tiles down)")
+    raise Stuck("step 2: the list does not end")
 
 
 def step4(r):
