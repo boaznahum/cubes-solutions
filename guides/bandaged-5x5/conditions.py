@@ -107,10 +107,10 @@ CONDITIONS = {
     "s2-yellow-R": c(YU, ["y"], [], "Phase 2: a tile flat on yellow in the column of the front place right of centre, its end at the back edge; that front place full, the place behind it empty. The tile goes up, the front tile drops flat on white",
                        ['full F R', 'empty B L', 'tile U14 U24', 'not tile B42 B52']),
     # the list's gaps (2026-12-21): Pictures 3 and 5 with the place behind full; two tiles flat on yellow
-    "s2-full-standing-R": c(YU, ["y"], ["Dw"], "Empty place in front, right of centre, the place behind it full; a tile standing in the front's bottom two rows, left of centre. It goes up; the tile behind comes down",
-                       ['empty F R', 'full B L', 'tile F42 F52']),
-    "s2-full-standing-L": c(YU, ["y"], ["Dw"], "Empty place in front, left of centre, the place behind it full; a tile standing in the front's bottom two rows, right of centre. It goes up; the tile behind comes down",
-                       ['empty F L', 'full B R', 'tile F44 F54']),
+    "s2-full-standing-R": c(YU, ["y"], ["Dw"], "Empty place in front, right of centre, the place behind it full; a tile standing in the front's bottom two rows, left of centre, and none right under the place. It goes up; the tile behind comes down",
+                       ['empty F R', 'full B L', 'tile F42 F52', 'not tile F44 F54']),   # none standing right under the place (Picture 7b's): else l2 / r2 swapped back and forth (watcher, 3 in 15000)
+    "s2-full-standing-L": c(YU, ["y"], ["Dw"], "Empty place in front, left of centre, the place behind it full; a tile standing in the front's bottom two rows, right of centre, and none right under the place. It goes up; the tile behind comes down",
+                       ['empty F L', 'full B R', 'tile F44 F54', 'not tile F42 F52']),
     "s2-full-flat-R": c(YU, ["y"], ["Dw"], "Empty place in front, right of centre, the place behind it full; a tile flat on white, its end in the front's bottom row under the place. It goes up; the tile behind comes down",
                        ['empty F R', 'full B L', 'tile D14 D24']),
     "s2-full-flat-L": c(YU, ["y"], ["Dw"], "Empty place in front, left of centre, the place behind it full; a tile flat on white, its end in the front's bottom row under the place. It goes up; the tile behind comes down",

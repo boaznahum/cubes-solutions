@@ -45,7 +45,7 @@ You work on **step 2 of the bandaged 5x5 guide only**, in the repository `boazna
 | 7b | clears the way | same ids (a tile standing right under the empty place moves aside) |
 | 8 | clears the way | s2-unblock-wide-L `Rw' Fw l Fw' Rw`, -R `Lw Fw' r' Fw Lw'` (one tile up on the side face, the front place's tile comes down) |
 | 9 | puts a tile up | s2-two `Dw2 l Dw l` (two tiles down, Boaz's cube; added back after his cube got stuck without it) |
-| 10 | clears the way | s2-full-standing-R `Dw2 r2`, -L `Dw2 l2`: Picture 3's moves when the place behind is full (Picture 4 blocked): the standing tile goes up, the tile behind comes down |
+| 10 | clears the way | s2-full-standing-R `Dw2 r2`, -L `Dw2 l2`: Picture 3's moves when the place behind is full (Picture 4 blocked) and no tile stands right under the empty place (`not tile F44 F54` / `F42 F52`: without it `l2` swapped two tiles back and forth, the watcher's 3 loops in 15000): the standing tile goes up, the tile behind comes down |
 | 11 | clears the way | s2-full-flat-L `l'`, -R `r`: Picture 5's moves when the place behind is full (Picture 1 blocked) |
 | 12 | puts a tile up | s2-two-yellow-L `l'`, -R `r`: two tiles flat on yellow in one column, both places of that column empty; the one at the back edge goes up |
 
