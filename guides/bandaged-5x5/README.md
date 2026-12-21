@@ -14,7 +14,7 @@ On `main` now (commit 840250f, live): steps 1, 3, 4; step 2 with one tile down (
 
 Still to do, in order:
 1. **5c** (white edges): on `main` without parity.
-2. **5c parity**: designed on the branch, preview sent (2026-12-21): `u`, then 5b again, then 5c again (`STEP5C_PARITY`, `check_step5c_parity`, picture `s5c-parity.svg`, page `#step5c-parity`). The usual parity sequence `r2 B2 U2 l …` is blocked at `U2` by a long tile; `u` is the only inner quarter turn no tile blocks in this hold, moves no tile, and turns the 4 side halves round (odd), so 5b then leaves the white halves even. 5b takes 5 cases after `u` on the model.
+2. **5c parity**: on `main` (published 2026-12-21, not tried on the cube): `u`, then 5b again, then 5c again (`STEP5C_PARITY`, `check_step5c_parity`, picture `s5c-parity.svg`, page `#step5c-parity`). The usual parity sequence `r2 B2 U2 l …` is blocked at `U2` by a long tile; `u` is the only inner quarter turn no tile blocks in this hold, moves no tile, and turns the 4 side halves round (odd), so 5b then leaves the white halves even. 5b takes 5 cases after `u` on the model.
 3. **5d** (the other centres): on `main`, not tried on the cube yet.
 4. Mark on the page which sequences Boaz has tried. **The status of every sequence is kept in [`SEQUENCES.md`](SEQUENCES.md)** (Boaz, 2026-12-21: a permanent table); update its row whenever he tries one. Step 2: two of the six worked, which two isn't recorded; he will review them all. 5a: done on his cube, which cases not recorded. 5b: both tried. Step 2 two tiles down (`Dw2 l Dw l`): tried 2026-12-21, cube messed up (maybe a slip), not confirmed.
 5. Step 2 with two or more tiles down; a tile flat on yellow (Boaz: "I have some idea, not now").
