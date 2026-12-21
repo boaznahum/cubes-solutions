@@ -2,16 +2,20 @@
 
 Page: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/ (in progress: steps 1, 3 and 4, step 2 with one tile down, steps 5a and 5b; the rest of step 2, and steps 5c and 5d, to come).
 
-**State (2026-12-20, night):** Boaz's cube has steps 1 to 4, 5a and 5b done (5a: "I finished !!!", which cases he used is not recorded; 5b: "both work"). Next: 5c, the white edges (8 halves, parity can come up), then 5d, the other centres.
+**State (2026-12-21, handoff to a new session):** Boaz's cube has steps 1 to 4, 5a and 5b done (5a: "I finished !!!", which cases he used is not recorded; 5b: "Both works"). He is now at 5c: the 8 white edge halves, all on top in the 5b hold. Boaz approved the 5c approach ("Good start, later we will optimize, now without the parity, let me review guide"), then asked to stop and hand off. **Next:** write 5c on the page without the parity case (design below), draw its goal picture first, send a preview, wait for "publish". Then the parity fix, then 5d.
 
-On the page now: steps 1, 3, 4; step 2 with one tile down (six cases); step 5's plan and 5a (four cases, plus a front turn for the other front spots, with the case's last `f` and the turn back joined into one `Fw`, Boaz's ideas). Every sequence is checked on the model.
+On `main` now (commit 840250f, live): steps 1, 3, 4; step 2 with one tile down (six cases); step 5's plan, 5a (four cases plus the front-turn rule with `Fw`) and 5b (two cases, cube turned over). Every sequence is checked on the model (`python3 model.py` passes, `tools/guide-check.py` all OK).
 
-Still to do:
-- 5c (white edges, parity) and 5d (other centres): design on the model, then the page.
-- Mark on the page which sequences Boaz has tried. Step 2: two of the six worked, which two isn't recorded; he will review them all. 5a: not yet confirmed.
-- Step 2 with two or more tiles down; a tile flat on yellow.
-- Step 4's pictures redrawn as front-right cube views with arrows, no back-face moves.
-- The cheat sheet: Boaz asked to leave it until the guide is finished. It has steps 1 to 4 and 5a (four cases and the front-turn rule written `F'`…`F`, unmerged, also correct); it will need 5b, 5c and the other changes above.
+Still to do, in order:
+1. **5c** (white edges): on the page, without parity for now. See "Step 5c design" below.
+2. **5c parity**: two halves of the last edge swapped. Not designed.
+3. **5d** (the other centres: side faces and white).
+4. Mark on the page which sequences Boaz has tried. Step 2: two of the six worked, which two isn't recorded; he will review them all. 5a: done on his cube, which cases not recorded. 5b: both tried.
+5. Step 2 with two or more tiles down; a tile flat on yellow (Boaz: "I have some idea, not now").
+6. Step 4's pictures redrawn as front-right cube views with arrows, no back-face moves.
+7. The cheat sheet, only after Boaz says the guide is finished. It has steps 1 to 4 and 5a (four cases and the front-turn rule written `F'`…`F`, unmerged, also correct); it will need 5b, 5c, 5d, the merged `Fw` forms and the other changes above.
+
+How Boaz works (keep to it): short answers, lead with the moves; fewest cases to remember (a set-up turn plus a known case, `f F` written `Fw`); source piece brought to the front, no back-face moves; draw the goal first; never guess a case without a photo; preview before `main`; mark what he has tried.
 
 A 5x5 cube in which some pieces are joined in pairs by one long tile; the tiles move with their pieces. Boaz bought it in December 2026: **Calvin's Puzzle 5x5x5 Bandage Cube B455** (name from the shop listing Boaz found, 2026-12-20; the same listing also shows a different Calvin's 5x5 with tiles only on the middle cross of each face, which is not this cube). The Rubik's wiki [Bandaged Cube](https://rubiks.fandom.com/wiki/Bandaged_Cube) page covers bandaged cubes in general, not this one.
 
@@ -40,9 +44,31 @@ Six photos of the scrambled cube were read into the model (each colour 25 times;
 5. **Small pieces**: 12 free edge halves (the low halves of the 4 upright edges, both halves of the 4 bottom edges), 16 X-centres and 20 T-centres (4 + 4 inside yellow, 4 + 4 on white, the rest in rows 3 and 4 of the side faces). Once all tiles are home only `U` and `u` alone are blocked. Plan, being checked on the model:
    - 5a **yellow centres** (Boaz's choice to start): the 8 inside the yellow face. A yellow centre already on top is done (same-colour centres look alike), so every source is on white or a side face. **On the page** (`STEP5A`): seven 8-move sequences, each a 3-cycle of X- or T-centres found by a search for commutators that avoid `U` and `u`. The source is always brought to the front (Boaz: "bringing source to front is ok, to save long algs from back"), or on white next to the front; the target is a fixed top spot, made non-yellow by turning `Uw` first. Four cases to remember (Boaz, 2026-12-20: "rotating F brings you to the previous case… less to memorize"): X-centre front row 4 right `D' r D f' D' r' D f`, on white front-left `f2 Dw' r Dw f2 Dw' r' Dw`; T-centre front row 4 middle `D M' D' f D M D' f'`, on white front `D2 Lw2 f2 Lw2 D2 Lw2 f2 Lw2`. Elsewhere on the front, turn the front to a case's spot, do the case, turn it back: the case's `f` turned the same way as the front, so its last `f` and the turn back join into one `Fw` (Boaz: "f F is Fw"): X row 4 left `F' D' r D f' D' r' D Fw`, T row 3 right `F D M' D' f D M D' Fw'`, left `F' D M' D' f' D M D' Fw` (the T case works with `f` either way). They replaced three separate sequences. The cheat sheet still writes them as `F'`…`F` (unmerged, also correct): Boaz asked to leave the sheet until the guide is finished. No single turn sets up the white cases as front ones. The model checks each moves only its 3 pieces, never blocked, after any `Uw` turn, and that the recipe solves the yellow face on 60 mixes; at the end one `Uw` turn lines the sides up. **Not yet tried on Boaz's cube.**
    - 5b **the side edges** (`STEP5B`), on the page. Boaz: "we are human, put yellow on the bottom" and "start with the side edges, only four of them and only two cases". The cube is held turned over (`z2`: yellow at the bottom, blue still in front), so the free half of each side edge is its upper half and the white layer is the store, as in the 3x3 beginner's middle layer. A top half with no white is lined up with its centre (`U`, then a whole-cube turn to bring it in front); its top colour says right or left. Right `U' f U F' U' f' U F`, left `U f' U' F U f U' F'` (mirror images, 3-cycles of edge halves found in a commutator search). The model checks the recipe on 60 mixes. **Both tried on Boaz's cube: "Both works".** (An earlier try broke a corner; the model shows no corner moves, so a move slipped.)
-   - 5c **the white edges** (8 halves, on top in the 5b hold), with the parity case: two halves left swapped. Not designed yet. A `u` turn (in the 5b hold) is an odd swap of edge halves but moves the solved side halves, so the fix needs care.
+   - 5c **the white edges** (8 halves, on top in the 5b hold), with the parity case: two halves left swapped. Designed on the model, not on the page yet: see "Step 5c design" below.
    - 5d **the other centres** (side faces, white), last.
    Search so far: no centre 3-cycle of 6 moves or fewer avoids `U`/`u` (so 5a uses 8-move commutators); the old draft's `XU` is blocked by the 16 tiles.
+
+## Step 5c design (2026-12-21, model only, not on the page)
+
+Hold as in 5b (`HOLD5B = "z2"`): yellow at the bottom, blue in front, white on top. In this hold `D` and `d` are blocked; `U`, `u`, `r`, `l`, `f` turn. Only the 8 white edge halves are left (centres don't matter until 5d). Slot names, top layer seen from the front-right: F-right, F-left (front edge), R-front, R-back (right edge), B-right, B-left (back edge), L-front, L-back (left edge).
+
+**Boaz's approach** ("filling edges: find the one of two targets on the edge and bring them, not too many cases"): fill the front edge's two halves, then turn `U` to bring the next unfilled edge to the front, and so on.
+
+**What the model found:**
+- 12 top-only 8-move 3-cycles (commutators). Each moves exactly 3 white edge halves and nothing else (no centre, no side half, no tile), and is never blocked after any `U` turn: `F R' F' l F R F' l'`, `F R' F' r' F R F' r`, `F' L F l F' L' F l'`, `F' L F r' F' L' F r`, `L F' L' f' L F L' f`, `R' F R f R' F' R f'`, `f R' F R f' R' F' R`, `f' L F' L' f L F L'`, `l F R' F' l' F R F'`, `l F' L F l' F' L' F`, `r' F R' F' r F R F'`, `r' F' L F r F' L' F`.
+- Each always touches 3 **different** edges, so bringing a half into the front edge also moves a third half: it must land in an edge not yet filled.
+- **Into F-right** (checked 2026-12-21; F-left by the mirror images):
+  - from R-front: `F R' F' r' F R F' r` (also F-right → B-right, B-right → R-front)
+  - from B-right: `r' F R' F' r F R F'` (also F-right → R-front, R-front → B-right)
+  - from L-front: `R' F R f R' F' R f'` (also F-right → R-front, R-front → L-front)
+  - from L-back: `F' L F r' F' L' F r` (also F-right → B-right, B-right → L-back)
+  - from R-back: `U f R' F R f' R' F' R U'` (also F-right → B-right, B-right → R-back)
+  - not from F-left or B-left in one sequence.
+- **Last two edges:** no 8-move 3-cycle stays inside two edges. Two sequences back to back (16 moves) do: e.g. `L F' L' f' L F L' f` then `R' F R f R' F' R f'` gives F-left → F-right → R-front → F-left. There are 32 such 16-move 3-cycles.
+- So about 4 cases (each with a mirror), plus one combination for the last two edges, plus the parity fix. Boaz: "Good start, later we will optimize".
+- **Parity** (left for later, Boaz: "now without the parity"): at the end, the last edge's two halves swapped. A `u` turn (in this hold) is an odd swap but moves the solved side halves; one idea is `u`, then redo 5b, then redo 5c. Not designed.
+- Greedy simulations of a recipe with small case sets converged badly (the "kick a wrong half out" rule was poor); the recipe still needs to be written and checked on mixes in `model.py` (`STEP5C`, `check_step5c`), like `check_step5b`.
+- **Model tip:** identify a piece by `frozenset(st[i] for i in M.PIECE_ST[p])`; comparing a single sticker slot gave wrong answers. Don't name a helper `colour_at` (it exists at line 165).
 
 ## Files
 
