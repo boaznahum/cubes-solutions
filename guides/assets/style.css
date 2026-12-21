@@ -148,3 +148,9 @@ main a img { cursor: pointer; }
   .alg-ids-js .alg-id:hover { color: var(--fg); border-color: var(--muted); }
   .alg-ids-js .alg-id.done { color: var(--accent); border-color: var(--accent); }
 }
+
+/* Bandaged 5x5 step 2 list: what kind of picture it is (Boaz, 2026-12-21) */
+.s2-kind { display: inline-block; padding: 1px 8px; border-radius: 4px; font-weight: 600; color: #fff; }
+.s2-kind.up { background: #2e7d32; }
+.s2-kind.clear { background: #8a5a00; }
+@media print { .s2-kind { color: #000; background: none; border: 1.5px solid #000; } }

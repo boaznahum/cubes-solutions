@@ -9,6 +9,7 @@ long tile. Pieces that moved get a thick outline; the piece the reader
 tracks gets an orange one. Grey pieces don't matter yet.
 """
 import math
+import re
 import os
 
 import model as M
@@ -1319,6 +1320,53 @@ def two_down_fig(name, other, label):
     f.save(name)
 
 
+def _bbox(parts):
+    xs, ys = [], []
+    for p in parts:
+        for a, b in re.findall(r"(-?\d+\.?\d*),(-?\d+\.?\d*)", p):
+            xs.append(float(a))
+            ys.append(float(b))
+        xs += [float(a) for a in re.findall(r' x="(-?\d+\.?\d*)"', p)]
+        ys += [float(b) for b in re.findall(r' y="(-?\d+\.?\d*)"', p)]
+    return min(xs), min(ys), max(xs), max(ys)
+
+
+def list_fig(num, cid, moves, make):
+    """Step 2 list picture (Boaz 2026-12-21): the cube big, red outlines where another tile would block
+    the moves on all six faces (left, back, bottom as shadow faces close to the cube), the moves, the
+    cube after, small. The tiles the moves take somewhere are in colour, outlined orange."""
+    global SHADOW_D
+    before = M.step2_list_cube(moves, make)
+    after = M.run(moves, before)
+    moved = [t for t in M.EDGE_TILES if M.where(before)[t[0]] != M.where(after)[t[0]]]
+    own = [x for t in moved for x in t]
+    blk = M.step2_blockers(before, moves, own_tile=own)
+    show = lambda hp: hp in YELLOW_LAYER or hp in own  # noqa: E731
+    side = {"L": "the empty place left of centre", "R": "the empty place right of centre"}.get(cid[-1], "")
+    f = Fig(0, 0, f"Picture {num}{', ' + side if side else ''}. Seen from the front and right, the front the left "
+            f"half, marked front; the left, back and bottom faces float next to the cube, seen through it. The tiles "
+            f"the moves take somewhere have an orange outline. Red outlines: where another tile, lying so, would "
+            f"block the moves. {moves}. After: the cube, small.")
+    old, SHADOW_D = SHADOW_D, 4.6
+    loc = M.where(before)
+    cube(f, before, 0, 0, 15, track=[loc[x] for x in own], show=show, blk=blk, shadows=True)
+    x0, y0, x1, y1 = _bbox(f.p)
+    ax = x1 + 14
+    lines = split_moves(moves)
+    for i, ln in enumerate(lines):
+        f.text(ax + 62, y0 + 40 + 21 * i, ln, 17, True, mono=True)
+    ay = y0 + 40 + 21 * (len(lines) - 1) + 22
+    f.arrow(ax, ay, ax + 124)
+    loc = M.where(after)
+    cube(f, after, ax + 64, ay + 70, 8, track=[loc[x] for x in own], show=show)
+    f.text(ax + 64, ay + 122, "after", 12, cls="muted")
+    SHADOW_D = old
+    bx0, by0, bx1, by1 = _bbox(f.p)
+    f.w, f.h = bx1 - bx0 + 16, by1 - by0 + 16
+    f.p = [f'<g transform="translate({8 - bx0:.0f},{8 - by0:.0f})">'] + f.p + ["</g>"]
+    f.save(f"s2l-{num}-{cid}.svg")
+
+
 STEP2X_LABELS = {
     "s2-yellow": "Seen from the front and right; the front is the left half, marked front. Before: a tile (orange "
                  "outline) lies flat on yellow in the left-of-centre column, its end at the back edge; the place under "
@@ -1415,6 +1463,11 @@ def main():
                  "front's bottom two rows, right of centre; another lies flat on white across the left edge, next to "
                  "the front row; it blocks the l turns. An orange arrow takes the standing tile up. Dw2 l Dw l. "
                  "After: that tile stands in the place; at most one tile is still down (orange outline).")
+    for num, _, _, algs in M.STEP2_LIST:          # step 2 as one list (Boaz 2026-12-21)
+        for i, (cid, moves, make) in enumerate(algs):
+            if num == "2" and i:                     # one drawing; the other side is its mirror
+                continue
+            list_fig(num, cid, moves, make)
     goal_new("goal5a.svg", M.SOLVED, STEP5A_SHOW, "Goal of step 5a: the 8 small pieces inside the yellow face "
              "yellow; the 3x3 and the long tiles still home. The other small pieces are grey: they don't matter yet.",
              "Goal of step 5a")

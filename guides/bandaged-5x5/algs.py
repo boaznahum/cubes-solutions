@@ -174,9 +174,17 @@ def check(page, cs):
     for k in CONDITIONS:
         if k not in {c["id"] for c in cs}:
             bad.append(f"conditions.py: {k} is not a case in model.py")
+    # step 2 is one list of pictures (model.STEP2_LIST, Boaz 2026-12-21): the older step 2 cases stay in
+    # algs.json but are not on the page, so the watcher (page and db only) can't use them
+    on_list = {cid for _, _, _, algs in m.STEP2_LIST for cid, _, _ in algs}
+    off_page = sorted(c["id"] for c in cs if c["step"] == "2" and c["id"] not in on_list)
     for c in cs:
-        if c["id"] not in seen:
+        if c["id"] not in seen and c["id"] not in off_page:
             bad.append(f"page: case {c['id']} ({c['moves']}) is not on the page with its id")
+        if c["id"] in seen and c["id"] in off_page:
+            bad.append(f"page: case {c['id']} is on the page but not in the step 2 list (model.STEP2_LIST)")
+    if off_page:
+        print(f"note: {len(off_page)} older step 2 cases kept in algs.json, not on the page: {' '.join(off_page)}")
     if os.path.exists(DB):
         with open(DB, encoding="utf-8") as f:
             if f.read() != db_text(cs):

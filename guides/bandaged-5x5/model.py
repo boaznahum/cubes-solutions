@@ -1104,6 +1104,41 @@ def check_step2():
 # The flat tile blocks l, so the one-tile case l' Dw2 l Dw2 l can't be done. Dw2 first takes it out
 # of l's way (Boaz: "a move that makes one tile not block the other").
 STEP2_TWO = "Dw2 l Dw l"
+
+# ---- step 2 as one list (Boaz, 2026-12-21): the reader goes down the pictures, does the first that
+# matches with its red outlines clear, then looks again from Picture 1. "up": the picture puts a tile up;
+# "clear": no tile goes up, it moves a tile so a picture above can work (measured on real cubes,
+# tools/bandaged-5x5/step2_list_search.py). (number, kind, short title, [(alg id, moves, make)]):
+# make = the picture's cube from solved; None = the moves undone from solved. The first id is drawn.
+STEP2_LIST = [
+    ("1", "up", "Flat on white, under the place",
+     [("s2-flat-R", "Fw d Fw'", None), ("s2-flat-L", "Fw' d' Fw", None)]),
+    ("2", "clear", "Flat on yellow, the front place full",
+     [("s2-yellow-L", "l", "l Fw2 r' Fw2 l'"), ("s2-yellow-R", "r'", "r' Fw2 l Fw2 r")]),
+    ("3", "up", "Standing, the place behind empty",
+     [("s2-p1-standing-R", "Dw2 r2", None), ("s2-p1-standing-L", "Dw2 l2", None)]),
+    ("4", "up", "Standing",
+     [("s2-standing-R", "r Dw2 r' Dw2 r'", None), ("s2-standing-L", "l' Dw2 l Dw2 l", None)]),
+    ("5", "up", "Flat on white, the place behind empty",
+     [("s2-p1-flat-L", "l'", None), ("s2-p1-flat-R", "r", None)]),
+    ("6", "up", "Lying across the front, at an edge",
+     [("s2-unblock-lying-L", "Lw' f Lw", None), ("s2-unblock-lying-R", "Rw f' Rw'", None)]),
+    ("7a", "up", "Lying on the side face, at the back",
+     [("s2-unblock-stand-L", "Fw' d Fw", None), ("s2-unblock-stand-R", "Fw d' Fw'", None)]),
+    ("7b", "clear", "Standing right under the place",
+     [("s2-unblock-stand-L", "Fw' d Fw", "y2 Lw Fw' r Fw Lw' y2 Dw' Fw' d' Fw"),
+      ("s2-unblock-stand-R", "Fw d' Fw'", "y2 Rw' Fw l' Fw' Rw y2 Dw Fw d Fw'")]),
+    ("8", "clear", "Lying at an edge, Picture 6 blocked",
+     [("s2-unblock-wide-L", "Rw' Fw l Fw' Rw", "y2 F d F' y2 Rw' Fw l' Fw' Rw"),
+      ("s2-unblock-wide-R", "Lw Fw' r' Fw Lw'", "y2 F' d' F y2 Lw Fw' r Fw Lw'")]),
+    ("9", "up", "Two tiles down",
+     [("s2-two", "Dw2 l Dw l", None)]),
+]
+
+
+def step2_list_cube(moves, make):
+    """The picture's cube before its moves."""
+    return run(make) if make else run(invert(moves))
 STEP2_TWO_DOWN = {((1, -2, 2), (1, -1, 2)), ((-2, -2, 1), (-1, -2, 1))}
 # The other empty place isn't in the photo. Each of these makes Boaz's state with it on that face
 # (found by a search over the step 2 moves; the last two turns only hold it as in the photo).
@@ -1440,6 +1475,30 @@ STEP2_FIG_MIRROR = {
     "flat-yellow": ("r", "r'", ("F", "R")),
     "lying": ("F' d' F", "F' d F", ("F", "L")),
 }
+
+
+def check_step2_list():
+    """Every list picture: its cube keeps the yellow layer, its moves are free there, keep the yellow
+    layer, and put a tile up ("up") or none ("clear"); the alg's own check holds (algs.json)."""
+    import solve_test as T          # its conditions reader; imported here (it imports this module)
+    top = [p for p in POSITIONS if p[1] == 2 and kind(p) in ("corner", "midge")]
+    ok_top = lambda st: all(st[i] == i for p in top for i in PIECE_ST[p])  # noqa: E731
+    ups = lambda st: sum(1 for v in tile_places(st).values() if v)  # noqa: E731
+    n = 0
+    for num, kd, _, algs in STEP2_LIST:
+        for cid, moves, make in algs:
+            assert T.BY_ID[cid]["moves"] == moves, cid
+            before = step2_list_cube(moves, make)
+            assert ok_top(before) and legal(moves, before, BARS), (num, cid)
+            after = run(moves, before)
+            assert ok_top(after), (num, cid)
+            gain = ups(after) - ups(before)
+            assert (gain >= 1) if kd == "up" else (gain == 0), (num, cid, gain)
+            chk = T.BY_ID[cid]["conditions"]["check"]
+            assert T.holds(before, chk), (num, cid)
+            n += 1
+    print(f"ok  step 2 list: {len(STEP2_LIST)} pictures, {n} moves: each free on its picture, yellow kept, "
+          "'puts a tile up' / 'clears the way' as labelled")
 
 
 def check_step2_fig():
@@ -2316,6 +2375,7 @@ if __name__ == "__main__":
     check_step2_two()
     check_step2_phase1()
     check_step2_fig()
+    check_step2_list()
     check_step2_blocked()
     check_step2_more()
     check_step3()

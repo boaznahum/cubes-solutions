@@ -31,7 +31,7 @@
     <li><a href="#story">The story</a></li>
     <li><a href="#step1">Step 1: the yellow layer</a></li>
     <li><a href="#step2">Step 2: the long tiles up</a>
-      <ol><li><a href="#step2-phase1">Phase 1: the partner is empty</a></li><li><a href="#step2-phase2">Phase 2: the other tiles</a></li><li><a href="#step2-blocked">Phase 2: when a turn is blocked</a></li><li><a href="#step2-two">Two tiles down</a></li></ol></li>
+      <ol><li><a href="#step2-p1">Picture 1: flat on white, under the place</a></li><li><a href="#step2-p2">Picture 2: flat on yellow, the front place full</a></li><li><a href="#step2-p3">Picture 3: standing, the place behind empty</a></li><li><a href="#step2-p4">Picture 4: standing</a></li><li><a href="#step2-p5">Picture 5: flat on white, the place behind empty</a></li><li><a href="#step2-p6">Picture 6: lying across the front, at an edge</a></li><li><a href="#step2-p7a">Picture 7a: lying on the side face, at the back</a></li><li><a href="#step2-p7b">Picture 7b: standing right under the place</a></li><li><a href="#step2-p8">Picture 8: lying at an edge, Picture 6 blocked</a></li><li><a href="#step2-p9">Picture 9: two tiles down</a></li></ol></li>
     <li><a href="#step3">Step 3: finish the 3x3</a></li>
     <li><a href="#step4">Step 4: the long tiles home</a></li>
     <li><a href="#step5">Step 5: the small pieces</a>
@@ -103,7 +103,6 @@
     <tr><td><a href="#step4">4. Long tiles home</a></td><td>The top two rows of every side face solved.</td><td>No</td></tr>
     <tr><td><a href="#step5">5. Small pieces</a></td><td>Solved. In parts: 5a the 8 centres inside yellow, 5b the side edges, 5c the white edges, 5d the last centres.</td><td>Can be, in 5c: two edge halves swapped</td></tr>
   </table>
-  <p>Step 2 with two or more tiles down has one case so far.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h2 id="step1">Step 1: the yellow layer</h2>
@@ -140,99 +139,105 @@
     <li><strong>Doesn't matter:</strong> which face each tile is on (step 4 sorts them); everything else.</li>
   </ul>
   <figure style="max-width:220px"><img src="img/goal2.svg?v=1220i" alt="The goal of step 2: the yellow layer solved, and in the top two rows of each side face two long tiles, outlined in orange, drawn grey: any colour."><figcaption>The goal of step 2. The 8 long tiles (orange outline) may be any colour.</figcaption></figure>
-  <p><strong>The plan.</strong> The 8 places come in 4 pairs: each place and the place straight across the cube from it, on the opposite face, at the two ends of the same inner layer (<code>l</code>, <code>r</code>, <code>f</code> or <code>b</code>). A front place left of centre pairs with the back place right behind it.</p>
+  <p><strong>The loop.</strong> Step 2 is one list of pictures, top to bottom:</p>
   <ol>
-    <li><strong>Phase 1:</strong> fill places whose partner is empty too. The moves are short: a turn of the inner layer can't bring a tile down. Usually 4 or more tiles go up this way.</li>
-    <li><strong>Phase 2: the other tiles.</strong> The places left have a full partner. Put the tiles up one at a time with the one-tile pictures. If another tile blocks a turn, try another tile; if every one is blocked, do an unblocking move first. Repeat until all 8 are up.</li>
+    <li>Hold yellow on top.</li>
+    <li>Look at <a href="#step2-p1">Picture 1</a>. Turn the whole cube (<code>y</code>) and the bottom (<code>Dw</code>) to see if your cube can look like it.</li>
+    <li>No match, or a tile in a red outline? Look at the next picture.</li>
+    <li>A match with the red outlines clear: do its moves.</li>
+    <li>Then look at the pictures again, from <a href="#step2-p1">Picture 1</a>. Do a picture's moves only when your cube matches it.</li>
+    <li>Done when all 8 tiles are up.</li>
   </ol>
+  <p>Two kinds of pictures: <span class="s2-kind up">Puts a tile up</span> one more tile up, and <span class="s2-kind clear">Clears the way: no tile goes up</span> it moves a tile so that a picture above can work.</p>
+  <p><strong>Red outline:</strong> a tile lying there blocks the moves. The left, back and bottom faces float next to the cube, seen through it. Each picture shows one side; the other side is its mirror, with its own moves under it.</p>
+  <p>Checked on the model: every move is free on its picture and keeps the yellow layer, and each picture does what its label says. Following the list finished 293 of 300 random real cubes; on the other 7 nothing fits: the list still has gaps, which are being closed. <strong>Not confirmed on the real puzzle.</strong> Nothing in the list fits? Send a photo: the list has a gap.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
-  <h3 id="step2-phase1">Phase 1: the partner is empty</h3>
-  <ol>
-    <li>Turn the whole cube (yellow on top) so an <strong>empty place is in front</strong> and the place right behind it, on the back, is <strong>empty too</strong>.</li>
-    <li>Turn <code>Dw</code> (the bottom two layers) until a tile below is where a picture shows it. Do that picture's moves. A tile flat on yellow sits on top, in the place's column; don't turn <code>Dw</code> for it.</li>
-    <li>Repeat. When no place and tile fit, go to phase 2.</li>
-  </ol>
-  <p>Each picture shows the place on one side of centre; the caption gives the moves for the other side too. Checked on the model. <strong>Not tried on the real puzzle yet.</strong></p>
-  <p class="back"><a href="#contents">↑ Contents</a></p>
+  <h3 id="step2-p1">Picture 1: flat on white, under the place</h3>
+  <p><span class="s2-kind up">Puts a tile up</span></p>
+  <p>An empty place in front. Its tile lies flat on white, one end at the front edge, right under the place.</p>
   <div class="grid2">
-    <figure><img src="img/s2p1-standing.svg?v=1221p" alt="Seen from the front and right; the front is the left half, marked front. Before: the place right of centre in the front's top two rows is empty; a tile (orange outline) stands in the front's bottom two rows, left of centre; an orange arrow takes it up. Dw2 r2. After: the tile stands in the place."><figcaption>Standing in the front's bottom two rows, on the other side of centre: <code data-alg="s2-p1-standing-R:970f6bce">Dw2 r2</code>. Place left of centre: <code data-alg="s2-p1-standing-L:901b1956">Dw2 l2</code></figcaption></figure>
-    <figure><img src="img/s2p1-flat.svg?v=1221p" alt="Seen from the front and right; the front is the left half, marked front. Before: the place left of centre in the front's top two rows is empty; a tile (orange outline) lies flat on white under it, its end in the front's bottom row; an orange arrow takes it up. l'. After: the tile stands in the place."><figcaption>Flat on white, its end in the front's bottom row, under the place: <code data-alg="s2-p1-flat-L:733c43ba">l'</code>. Place right of centre: <code data-alg="s2-p1-flat-R:17f542a5">r</code></figcaption></figure>
+    <figure><img src="img/s2l-1-s2-flat-R.svg?v=1221a" alt="Picture 1, place right of centre: the cube seen from the front and right, the front the left half; the left, back and bottom faces float next to it. The tiles the moves take somewhere have an orange outline; red outlines show where another tile would block. Fw d Fw&#x27;. After: the cube, small."><figcaption><strong>Picture 1</strong>. Place right of centre: <code data-alg="s2-flat-R:af6e7402">Fw d Fw&#x27;</code></figcaption></figure>
+    <figure><img src="img/s2l-1-s2-flat-L.svg?v=1221a" alt="Picture 1, place left of centre: the cube seen from the front and right, the front the left half; the left, back and bottom faces float next to it. The tiles the moves take somewhere have an orange outline; red outlines show where another tile would block. Fw&#x27; d&#x27; Fw. After: the cube, small."><figcaption><strong>Picture 1</strong>. Place left of centre: <code data-alg="s2-flat-L:90aa38d1">Fw&#x27; d&#x27; Fw</code></figcaption></figure>
   </div>
-  <p class="back"><a href="#contents">↑ Contents</a></p>
-  <div class="grid2">
-    <figure><img src="img/s2p1-flat-yellow.svg?v=1221p" alt="Seen from the front and right; the front is the left half, marked front. Before: the place left of centre in the front's top two rows is empty; a tile (orange outline) lies flat on yellow in the same column, its end at the back edge; an orange arrow brings it down to the front. l. After: the tile stands in the place."><figcaption>Flat on yellow, in the place's column, its end at the back edge: <code data-alg="s2-p1-flat-yellow-L:52f4c4a7">l</code>. Place right of centre: <code data-alg="s2-p1-flat-yellow-R:24eed8e1">r'</code></figcaption></figure>
-    <figure><img src="img/s2p1-lying.svg?v=1221p" alt="Seen from the front and right; the front is the left half, marked front. Before: the place right of centre in the front's top two rows is empty; a tile (orange outline) lies across row 4 of the right face, at the back; an orange arrow takes it to the place. F d' F'. After: the tile stands in the place."><figcaption>Lying across row 4 of the right face, at the back: <code data-alg="s2-p1-lying-R:b6c93f12">F d' F'</code>. Place left of centre, tile on the left face: <code data-alg="s2-p1-lying-L:a3148e7e">F' d F</code></figcaption></figure>
-  </div>
-  <p>A turn blocked by another tile: see <a href="#step2-blocked">Phase 2: when a turn is blocked</a>.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
-  <h3 id="step2-phase2">Phase 2: the other tiles</h3>
-  <p>Now each empty place's partner is full. Put the other tiles up one at a time. Each picture below puts one tile up and keeps the yellow layer and every tile that is up. Repeat:</p>
-  <ol>
-    <li>Turn the whole cube (yellow on top) so the <strong>empty place is in front</strong>. It is right or left of centre.</li>
-    <li>Find the tile below: <strong>standing</strong> in the bottom two rows of a side face, <strong>lying</strong> across row 4 of a side face, or lying <strong>flat on white</strong>. Keep yellow on top: to see white, tip the top away and back. Don't flip the cube over: left and right swap.</li>
-    <li>Turn <code>Dw</code> (the bottom two layers) until the tile is <strong>on the front</strong> where one of the pictures below shows it (flat on white: its yellow end in the front's bottom row, right under the empty place). The pictures show the cube as you hold it: the front is the left half, marked "front".</li>
-    <li><strong>Before you turn, check the red outlines</strong> in that picture, and the "hidden" spots under it. Each is a spot where another tile, lying so, would block the moves. All clear: do the picture's moves. A tile in one: <strong>don't turn</strong>; try another tile, or another empty place.</li>
-    <li><strong>Every one blocked?</strong> The tile in the red outline is the one that blocks. Find it in <a href="#step2-blocked">Phase 2: when a turn is blocked</a>, do its moves, and go back to 1.</li>
-    <li>Repeat until all 8 tiles are up.</li>
-  </ol>
-  <p>The tile is always on the front, so no move uses the back. With only one tile down the moves never get blocked, and they keep the yellow layer and the other 7 tiles (checked on the model for every empty place and every place the tile can be). With more tiles down, another tile can block a turn: the red outlines show where (worked out on the model from each picture's moves, the <code>Dw2</code> and <code>F</code> turns in them included).</p>
-  <p class="back"><a href="#contents">↑ Contents</a></p>
-  <div class="grid2">
-    <figure><img src="img/s2-standing-R.svg?v=1221x" alt="Seen from the front and right; the front is the left half, marked front. Before: place right of centre: tile standing in the front's bottom two rows, left of centre; an orange arrow takes it up. r Dw2 r' Dw2 r'. Red outlines on the before cube: where another tile would block the moves. After: the tile stands in the empty place."><figcaption><span class="blk-line"><strong>Red outlines: must be clear.</strong> Hidden, must be clear too: bottom: flat on white along the left edge; back: lying across row 4 at the left edge.</span><br>Place right of centre: tile standing in the front's bottom two rows, left of centre: <code data-alg="s2-standing-R:2679185d">r Dw2 r' Dw2 r'</code></figcaption></figure>
-    <figure><img src="img/s2-standing-L.svg?v=1221x" alt="Seen from the front and right; the front is the left half, marked front. Before: place left of centre: tile standing in the front's bottom two rows, right of centre; an orange arrow takes it up. l' Dw2 l Dw2 l. Red outlines on the before cube: where another tile would block the moves. After: the tile stands in the empty place."><figcaption><span class="blk-line"><strong>Red outlines: must be clear.</strong> Hidden, must be clear too: bottom: flat on white along the left edge; back: lying across row 4 at the left edge.</span><br>Place left of centre: tile standing in the front's bottom two rows, right of centre: <code data-alg="s2-standing-L:046d2783">l' Dw2 l Dw2 l</code></figcaption></figure>
-  </div>
-  <p class="back"><a href="#contents">↑ Contents</a></p>
-  <div class="grid2">
-    <figure><img src="img/s2-lying-R.svg?v=1221x" alt="Seen from the front and right; the front is the left half, marked front. Before: place right of centre: tile lying across row 4 of the front, right half; an orange arrow takes it up. Dw F d' F'. Red outlines on the before cube: where another tile would block the moves. After: the tile stands in the empty place."><figcaption><span class="blk-line"><strong>Red outlines: must be clear.</strong> Hidden, must be clear too: bottom: flat on white along the left edge; back: lying across row 4 at the left edge, or standing in its bottom two rows.</span><br>Place right of centre: tile lying across row 4 of the front, right half: <code data-alg="s2-lying-R:5d4447fa">Dw F d' F'</code></figcaption></figure>
-    <figure><img src="img/s2-lying-L.svg?v=1221x" alt="Seen from the front and right; the front is the left half, marked front. Before: place left of centre: tile lying across row 4 of the front, left half; an orange arrow takes it up. Dw' F' d F. Red outlines on the before cube: where another tile would block the moves. After: the tile stands in the empty place."><figcaption><span class="blk-line"><strong>Red outlines: must be clear.</strong> Hidden, must be clear too: standing in the bottom two rows of the back or of the left face.</span><br>Place left of centre: tile lying across row 4 of the front, left half: <code data-alg="s2-lying-L:75341f0f">Dw' F' d F</code></figcaption></figure>
-    <figure><img src="img/s2-flat-R.svg?v=1221x" alt="Seen from the front and right; the front is the left half, marked front. Before: place right of centre: tile flat on white, its yellow end right under the place; an orange arrow takes it up. Fw d Fw'. Red outlines on the before cube: where another tile would block the moves. After: the tile stands in the empty place."><figcaption><span class="blk-line"><strong>Red outlines: must be clear.</strong> Hidden, must be clear too: standing in the bottom two rows of the back, or of the left face next to the back.</span><br>Place right of centre: tile flat on white, its yellow end right under the place: <code data-alg="s2-flat-R:af6e7402">Fw d Fw'</code></figcaption></figure>
-    <figure><img src="img/s2-flat-L.svg?v=1221x" alt="Seen from the front and right; the front is the left half, marked front. Before: place left of centre: tile flat on white, its yellow end right under the place; an orange arrow takes it up. Fw' d' Fw. Red outlines on the before cube: where another tile would block the moves. After: the tile stands in the empty place."><figcaption><span class="blk-line"><strong>Red outlines: must be clear.</strong> Hidden, must be clear too: standing in the bottom two rows of the back, or of the left face next to the back.</span><br>Place left of centre: tile flat on white, its yellow end right under the place: <code data-alg="s2-flat-L:90aa38d1">Fw' d' Fw</code></figcaption></figure>
-  </div>
-  <p class="back"><a href="#contents">↑ Contents</a></p>
-  <p><strong>Flat on yellow, the front place full.</strong> A tile flat on yellow in a front place's column, its end at the back edge, and the place behind it empty: do phase 1's move all the same. The tile goes up; the front place's tile drops flat on white, its end right under the place. Put that one up with the flat-on-white picture.</p>
-  <figure style="max-width:470px"><img src="img/s2-yellow.svg?v=1221u" alt="Seen from the front and right; the front is the left half, marked front. Before: a tile (orange outline) lies flat on yellow in the left-of-centre column, its end at the back edge; the front place under it holds a tile (orange outline); the place behind is empty. An orange arrow takes the top tile into the front place. l. After: it stands there; the front tile lies flat on white under it."><figcaption>Place left of centre: <code data-alg="s2-yellow-L:8503b0be">l</code>. Place right of centre: <code data-alg="s2-yellow-R:454120ea">r'</code> (no <code>Dw</code> first).</figcaption></figure>
+  <h3 id="step2-p2">Picture 2: flat on yellow, the front place full</h3>
+  <p><span class="s2-kind clear">Clears the way: no tile goes up</span></p>
+  <p>A tile lies flat on yellow, in the column of a full front place, its end at the back edge; the place behind that front place is empty. The tile on yellow goes up; the front tile drops flat on white, where the pictures above reach it.</p>
+  <figure style="max-width:480px"><img src="img/s2l-2-s2-yellow-L.svg?v=1221a" alt="Picture 2, place left of centre: the cube seen from the front and right, the front the left half; the left, back and bottom faces float next to it. The tiles the moves take somewhere have an orange outline; red outlines show where another tile would block. l. After: the cube, small."><figcaption><strong>Picture 2</strong>. Place left of centre: <code data-alg="s2-yellow-L:8503b0be">l</code>. Place right of centre: <code data-alg="s2-yellow-R:454120ea">r&#x27;</code></figcaption></figure>
+  <p><strong>No tile went up: this only cleared the way. Look again from <a href="#step2-p1">Picture 1</a>.</strong></p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
-  <h3 id="step2-blocked">Phase 2: when a turn is blocked</h3>
-  <p>When every tile is blocked (phase 2, step 5), use one of these moves, then go back to phase 2, step 1. Each keeps the yellow layer and every tile that is up.</p>
-  <ol>
-    <li>Hold yellow on top. Turn the whole cube and <code>Dw</code> until a tile is where one of the pictures below shows it, and the places it names are empty.</li>
-    <li>Do that picture's moves.</li>
-    <li>Go back to phase 2, step 1 (or phase 1, if a place and its partner are both empty again).</li>
-  </ol>
-  <p>Checked on the model: with these, the page's moves finished step 2 on every one of 2000 random real scrambles (two runs of 1000). <strong>Not tried on the real puzzle yet.</strong></p>
-  <p class="back"><a href="#contents">↑ Contents</a></p>
+  <h3 id="step2-p3">Picture 3: standing, the place behind empty</h3>
+  <p><span class="s2-kind up">Puts a tile up</span></p>
+  <p>An empty place in front, and the place behind it empty too. A tile stands in the front&#x27;s bottom two rows, on the other side of centre.</p>
   <div class="grid2">
-    <figure><img src="img/s2-blk-flat.svg?v=1221u" alt="Seen from the front and right; the front is the left half, marked front. Before: the place left of centre in the front is empty; a tile (orange outline) lies flat on white under it, its end at the front edge. An orange arrow takes it to the right face. l Dw' l'. After: it stands in the right face's bottom two rows."><figcaption>Flat on white, its end under the empty place: <code data-alg="s2-unblock-flat-L:609d027c">l Dw' l'</code> makes it stand on the right face. Place right of centre: <code data-alg="s2-unblock-flat-R:a5cc31ec">r' Dw r</code> (it stands on the left face).</figcaption></figure>
-    <figure><img src="img/s2-blk-lying.svg?v=1221u" alt="Seen from the front and right; the front is the left half, marked front. Before: a tile (orange outline) lies across row 4 of the front at the left edge; the right face's place next to the front is empty. An orange arrow takes it there. Lw' f Lw. After: it stands on the right face, next to the front."><figcaption>Lying across row 4 of the front at the left edge (it blocks <code>l</code>), the right face's place next to the front empty: <code data-alg="s2-unblock-lying-L:5628841c">Lw' f Lw</code> puts it up there. At the right edge, the left face's place empty: <code data-alg="s2-unblock-lying-R:4fc8f49a">Rw f' Rw'</code></figcaption></figure>
+    <figure><img src="img/s2l-3-s2-p1-standing-R.svg?v=1221a" alt="Picture 3, place right of centre: the cube seen from the front and right, the front the left half; the left, back and bottom faces float next to it. The tiles the moves take somewhere have an orange outline; red outlines show where another tile would block. Dw2 r2. After: the cube, small."><figcaption><strong>Picture 3</strong>. Place right of centre: <code data-alg="s2-p1-standing-R:970f6bce">Dw2 r2</code></figcaption></figure>
+    <figure><img src="img/s2l-3-s2-p1-standing-L.svg?v=1221a" alt="Picture 3, place left of centre: the cube seen from the front and right, the front the left half; the left, back and bottom faces float next to it. The tiles the moves take somewhere have an orange outline; red outlines show where another tile would block. Dw2 l2. After: the cube, small."><figcaption><strong>Picture 3</strong>. Place left of centre: <code data-alg="s2-p1-standing-L:901b1956">Dw2 l2</code></figcaption></figure>
   </div>
-  <p class="back"><a href="#contents">↑ Contents</a></p>
-  <p>If that place is full, turn the blocked layer with the tile moved out of the way: <code>Fw2</code>, the turn, <code>Fw2</code>. The tile stays where it is.</p>
-  <div class="grid2">
-    <figure><img src="img/s2-blk-flip.svg?v=1221u" alt="Seen from the front and right; the front is the left half, marked front. Before: a tile lies across row 4 of the front at the right edge and blocks r; a tile (orange outline) lies flat on yellow in the right-of-centre column, its end at the back edge. An orange arrow takes it to the left-of-centre column, end at the front edge. Fw2 r2 Fw2. After: it is there; the lying tile has not moved."><figcaption>Lying at the right edge: <code data-alg="s2-unblock-flip-R:ca1f2115">Fw2 r2 Fw2</code>. The left-of-centre column of the front half and the right-of-centre column of the back half swap places, row for row. At the left edge: <code data-alg="s2-unblock-flip-L:a3c61621">Fw2 l2 Fw2</code></figcaption></figure>
-    <figure><img src="img/s2-blk-turn.svg?v=1221w" alt="Seen from the front and right; the front is the left half, marked front. Before: a tile lies across row 4 of the front at the right edge and blocks r; the front-left place is empty; under it a tile (orange outline) lies flat on white, its end at the front edge. An orange arrow takes it up. Fw2 r Fw2. After: it stands in the back place behind the front-right one (its top edge shows on top); the lying tile has not moved."><figcaption>The quarter turn, when the front place left of centre and the back place behind the right one are both empty (their tiles would go down), whatever blocks <code>r</code>: <code data-alg="s2-unblock-turn-R:3134c2ec">Fw2 r Fw2</code>. Mirror (front right and the back place behind the left empty): <code data-alg="s2-unblock-turn-L:ab79e8d4">Fw2 l' Fw2</code></figcaption></figure>
-  </div>
-  <p class="back"><a href="#contents">↑ Contents</a></p>
-  <p><strong>Lying on the side face at the back</strong> (phase 1's lying picture) while the place behind is full, or a tile <strong>standing right under the empty place</strong> blocks <code>d</code>: use <code>Fw</code> where phase 1 uses <code>F</code>. The lying tile comes up into the place; a standing tile moves aside to the other side face.</p>
-  <figure style="max-width:470px"><img src="img/s2-blk-stand.svg?v=1221v" alt="Seen from the front and right; the front is the left half, marked front. Before: the place right of centre in front is empty; a tile stands in the front's bottom two rows right under it; a tile (orange outline) lies across row 4 of the right face at the back. An orange arrow takes it into the place. Fw d' Fw'. After: it stands in the place; the standing tile has moved to the left face."><figcaption>Place right of centre: <code data-alg="s2-unblock-stand-R:75c68dee">Fw d' Fw'</code>. Place left of centre (lying on the left face at the back, or standing under the place): <code data-alg="s2-unblock-stand-L:8c463e58">Fw' d Fw</code></figcaption></figure>
-  <p class="back"><a href="#contents">↑ Contents</a></p>
-  <p><strong>Last resort</strong>, rare (about 1 cube in 1000): the tile lying at the edge, its side face's place empty, but <code data-alg="s2-unblock-lying-L:5628841c">Lw' f Lw</code> is blocked.</p>
-  <figure style="max-width:470px"><img src="img/s2-blk-wide.svg?v=1221v" alt="Seen from the front and right; the front is the left half, marked front. Before: a tile (orange outline) lies across row 4 of the front at the left edge; the right face's place next to the front is empty. An orange arrow takes it there. Rw' Fw l Fw' Rw. After: it stands on the right face, next to the front."><figcaption>At the left edge: <code data-alg="s2-unblock-wide-L:6241582d">Rw' Fw l Fw' Rw</code>. At the right edge (the left face's place empty): <code data-alg="s2-unblock-wide-R:7db083b5">Lw Fw' r' Fw Lw'</code></figcaption></figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
-  <h3 id="step2-two">Two tiles down</h3>
-  <p>One case so far, from Boaz's cube. The empty place is on the front, left of centre. Under it, one tile <strong>stands</strong> in the front's bottom two rows, right of centre. The other lies <strong>flat on white</strong> across the left edge, in the second row from the front edge.</p>
-  <p><strong>Why it's stuck:</strong> each tile blocks the other's one-tile moves. The flat tile blocks <code>l</code>, so <code data-alg="s2-standing-L:046d2783">l' Dw2 l Dw2 l</code> can't be done for the standing tile. The standing tile blocks <code>D</code> and <code>d</code>, so <code data-alg="s2-flat-L:90aa38d1">Fw' d' Fw</code> can't be done for the flat one. And no short move only unblocks: every turn that moves the flat tile also moves the standing one or something on top.</p>
-  <ol>
-    <li>Hold yellow on top, the empty place in front.</li>
-    <li><strong>Unblock:</strong> <code>Dw2</code>. Both tiles go to the back half; the flat tile is now out of <code>l</code>'s way.</li>
-    <li><strong>Bring it up:</strong> <code>l Dw l</code>. The first <code>l</code> lifts the standing tile over the top (the yellow layer looks broken for a moment); <code>Dw</code> puts the flat tile under the <code>l</code> column; the last <code>l</code> drops the standing tile into the empty place and lifts the flat tile up at the back. Yellow is whole again.</li>
-    <li>Both tiles are now up. If the second empty place was not on the back, right of centre, the tile that was there is now down (standing on the front, left of centre): put it up with the one-tile moves above.</li>
-  </ol>
-  <figure style="max-width:470px"><img src="img/s2-two-down.svg?v=1221g" alt="Seen from the front and right, with the bottom (white) drawn below, top tipped away. Before: the empty place is left of centre in the front's top two rows; one tile (orange outline) stands in the front's bottom two rows, right of centre; another lies flat on white across the left edge, in the second row from the front edge. An orange arrow takes the standing tile up. Dw2 l Dw l. After: that tile stands in the place; at most one tile is still down (orange outline)."><figcaption>Two tiles down: <code data-alg="s2-two:bf3a6dee">Dw2 l Dw l</code>, then the one-tile moves for the tile still down.</figcaption></figure>
-  <p>Checked on the model for every face the other empty place can be on. <strong>Not confirmed on the real puzzle.</strong> Another two-tiles-down case: send a photo.</p>
+  <h3 id="step2-p4">Picture 4: standing</h3>
+  <p><span class="s2-kind up">Puts a tile up</span></p>
+  <p>An empty place in front. A tile stands in the front&#x27;s bottom two rows, on the other side of centre.</p>
+  <div class="grid2">
+    <figure><img src="img/s2l-4-s2-standing-R.svg?v=1221a" alt="Picture 4, place right of centre: the cube seen from the front and right, the front the left half; the left, back and bottom faces float next to it. The tiles the moves take somewhere have an orange outline; red outlines show where another tile would block. r Dw2 r&#x27; Dw2 r&#x27;. After: the cube, small."><figcaption><strong>Picture 4</strong>. Place right of centre: <code data-alg="s2-standing-R:2679185d">r Dw2 r&#x27; Dw2 r&#x27;</code></figcaption></figure>
+    <figure><img src="img/s2l-4-s2-standing-L.svg?v=1221a" alt="Picture 4, place left of centre: the cube seen from the front and right, the front the left half; the left, back and bottom faces float next to it. The tiles the moves take somewhere have an orange outline; red outlines show where another tile would block. l&#x27; Dw2 l Dw2 l. After: the cube, small."><figcaption><strong>Picture 4</strong>. Place left of centre: <code data-alg="s2-standing-L:046d2783">l&#x27; Dw2 l Dw2 l</code></figcaption></figure>
+  </div>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+
+  <h3 id="step2-p5">Picture 5: flat on white, the place behind empty</h3>
+  <p><span class="s2-kind up">Puts a tile up</span></p>
+  <p>An empty place in front, and the place behind it empty too. A tile lies flat on white, its end at the front edge, right under the place.</p>
+  <div class="grid2">
+    <figure><img src="img/s2l-5-s2-p1-flat-L.svg?v=1221a" alt="Picture 5, place left of centre: the cube seen from the front and right, the front the left half; the left, back and bottom faces float next to it. The tiles the moves take somewhere have an orange outline; red outlines show where another tile would block. l&#x27;. After: the cube, small."><figcaption><strong>Picture 5</strong>. Place left of centre: <code data-alg="s2-p1-flat-L:733c43ba">l&#x27;</code></figcaption></figure>
+    <figure><img src="img/s2l-5-s2-p1-flat-R.svg?v=1221a" alt="Picture 5, place right of centre: the cube seen from the front and right, the front the left half; the left, back and bottom faces float next to it. The tiles the moves take somewhere have an orange outline; red outlines show where another tile would block. r. After: the cube, small."><figcaption><strong>Picture 5</strong>. Place right of centre: <code data-alg="s2-p1-flat-R:17f542a5">r</code></figcaption></figure>
+  </div>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+
+  <h3 id="step2-p6">Picture 6: lying across the front, at an edge</h3>
+  <p><span class="s2-kind up">Puts a tile up</span></p>
+  <p>A tile lies across row 4 of the front, at the left or right edge; the place on the side face next to it is empty. It goes up there.</p>
+  <div class="grid2">
+    <figure><img src="img/s2l-6-s2-unblock-lying-L.svg?v=1221a" alt="Picture 6, place left of centre: the cube seen from the front and right, the front the left half; the left, back and bottom faces float next to it. The tiles the moves take somewhere have an orange outline; red outlines show where another tile would block. Lw&#x27; f Lw. After: the cube, small."><figcaption><strong>Picture 6</strong>. Place left of centre: <code data-alg="s2-unblock-lying-L:5628841c">Lw&#x27; f Lw</code></figcaption></figure>
+    <figure><img src="img/s2l-6-s2-unblock-lying-R.svg?v=1221a" alt="Picture 6, place right of centre: the cube seen from the front and right, the front the left half; the left, back and bottom faces float next to it. The tiles the moves take somewhere have an orange outline; red outlines show where another tile would block. Rw f&#x27; Rw&#x27;. After: the cube, small."><figcaption><strong>Picture 6</strong>. Place right of centre: <code data-alg="s2-unblock-lying-R:4fc8f49a">Rw f&#x27; Rw&#x27;</code></figcaption></figure>
+  </div>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+
+  <h3 id="step2-p7a">Picture 7a: lying on the side face, at the back</h3>
+  <p><span class="s2-kind up">Puts a tile up</span></p>
+  <p>An empty place in front. A tile lies across row 4 of the side face, at the back. It comes up into the place.</p>
+  <div class="grid2">
+    <figure><img src="img/s2l-7a-s2-unblock-stand-L.svg?v=1221a" alt="Picture 7a, place left of centre: the cube seen from the front and right, the front the left half; the left, back and bottom faces float next to it. The tiles the moves take somewhere have an orange outline; red outlines show where another tile would block. Fw&#x27; d Fw. After: the cube, small."><figcaption><strong>Picture 7a</strong>. Place left of centre: <code data-alg="s2-unblock-stand-L:8c463e58">Fw&#x27; d Fw</code></figcaption></figure>
+    <figure><img src="img/s2l-7a-s2-unblock-stand-R.svg?v=1221a" alt="Picture 7a, place right of centre: the cube seen from the front and right, the front the left half; the left, back and bottom faces float next to it. The tiles the moves take somewhere have an orange outline; red outlines show where another tile would block. Fw d&#x27; Fw&#x27;. After: the cube, small."><figcaption><strong>Picture 7a</strong>. Place right of centre: <code data-alg="s2-unblock-stand-R:75c68dee">Fw d&#x27; Fw&#x27;</code></figcaption></figure>
+  </div>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+
+  <h3 id="step2-p7b">Picture 7b: standing right under the place</h3>
+  <p><span class="s2-kind clear">Clears the way: no tile goes up</span></p>
+  <p>An empty place in front. A tile stands right under it, in the front&#x27;s bottom two rows. It moves aside, out of the way of the turns above.</p>
+  <div class="grid2">
+    <figure><img src="img/s2l-7b-s2-unblock-stand-L.svg?v=1221a" alt="Picture 7b, place left of centre: the cube seen from the front and right, the front the left half; the left, back and bottom faces float next to it. The tiles the moves take somewhere have an orange outline; red outlines show where another tile would block. Fw&#x27; d Fw. After: the cube, small."><figcaption><strong>Picture 7b</strong>. Place left of centre: <code data-alg="s2-unblock-stand-L:8c463e58">Fw&#x27; d Fw</code></figcaption></figure>
+    <figure><img src="img/s2l-7b-s2-unblock-stand-R.svg?v=1221a" alt="Picture 7b, place right of centre: the cube seen from the front and right, the front the left half; the left, back and bottom faces float next to it. The tiles the moves take somewhere have an orange outline; red outlines show where another tile would block. Fw d&#x27; Fw&#x27;. After: the cube, small."><figcaption><strong>Picture 7b</strong>. Place right of centre: <code data-alg="s2-unblock-stand-R:75c68dee">Fw d&#x27; Fw&#x27;</code></figcaption></figure>
+  </div>
+  <p><strong>No tile went up: this only cleared the way. Look again from <a href="#step2-p1">Picture 1</a>.</strong></p>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+
+  <h3 id="step2-p8">Picture 8: lying at an edge, Picture 6 blocked</h3>
+  <p><span class="s2-kind clear">Clears the way: no tile goes up</span></p>
+  <p>Like Picture 6, but Picture 6 is blocked. The tile goes up on the side face; the front place&#x27;s tile comes down.</p>
+  <div class="grid2">
+    <figure><img src="img/s2l-8-s2-unblock-wide-L.svg?v=1221a" alt="Picture 8, place left of centre: the cube seen from the front and right, the front the left half; the left, back and bottom faces float next to it. The tiles the moves take somewhere have an orange outline; red outlines show where another tile would block. Rw&#x27; Fw l Fw&#x27; Rw. After: the cube, small."><figcaption><strong>Picture 8</strong>. Place left of centre: <code data-alg="s2-unblock-wide-L:6241582d">Rw&#x27; Fw l Fw&#x27; Rw</code></figcaption></figure>
+    <figure><img src="img/s2l-8-s2-unblock-wide-R.svg?v=1221a" alt="Picture 8, place right of centre: the cube seen from the front and right, the front the left half; the left, back and bottom faces float next to it. The tiles the moves take somewhere have an orange outline; red outlines show where another tile would block. Lw Fw&#x27; r&#x27; Fw Lw&#x27;. After: the cube, small."><figcaption><strong>Picture 8</strong>. Place right of centre: <code data-alg="s2-unblock-wide-R:7db083b5">Lw Fw&#x27; r&#x27; Fw Lw&#x27;</code></figcaption></figure>
+  </div>
+  <p><strong>No tile went up: this only cleared the way. Look again from <a href="#step2-p1">Picture 1</a>.</strong></p>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+
+  <h3 id="step2-p9">Picture 9: two tiles down</h3>
+  <p><span class="s2-kind up">Puts a tile up</span></p>
+  <p>An empty place in front, left of centre. A tile stands in the front&#x27;s bottom two rows, right of centre. Another lies flat on white, parallel to the front, one end at the left edge, in the bottom&#x27;s row next to the front edge.</p>
+  <figure style="max-width:480px"><img src="img/s2l-9-s2-two.svg?v=1221a" alt="Picture 9, as described: the cube seen from the front and right, the front the left half; the left, back and bottom faces float next to it. The tiles the moves take somewhere have an orange outline; red outlines show where another tile would block. Dw2 l Dw l. After: the cube, small."><figcaption><strong>Picture 9</strong>. <code data-alg="s2-two:bf3a6dee">Dw2 l Dw l</code></figcaption></figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h2 id="step3">Step 3: finish the 3x3</h2>
