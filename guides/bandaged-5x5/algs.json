@@ -1,9 +1,9 @@
 {
- "version": "8cecee7c",
+ "version": "283e8846",
  "steps": {
   "2": "702a6e14",
-  "3": "1ab62b54",
-  "4": "3575aa37",
+  "3": "81c634b4",
+  "4": "8ae40afe",
   "5a": "77510725",
   "5b": "de09a362",
   "5c": "54d057fb",
@@ -766,7 +766,122 @@
   },
   {
    "step": "3",
-   "id": "s3-middle-layer-edge-to-the-right",
+   "id": "s3-left-front-and-back",
+   "name": "swap, left: front and back",
+   "moves": "F2 r2 F2",
+   "conditions": {
+    "hold": "yellow up",
+    "turns": [
+     "y"
+    ],
+    "setup": [],
+    "when": "Left of centre: the tiles on the front and the back are swapped (one place in front, turned there with y)",
+    "check": [
+     "F12 = B"
+    ]
+   },
+   "secret": "cee5bb4c"
+  },
+  {
+   "step": "3",
+   "id": "s3-left-front-and-left-face",
+   "name": "swap, left: front and left face",
+   "moves": "F' Uw F' r2 F Uw' F",
+   "conditions": {
+    "hold": "yellow up",
+    "turns": [
+     "y"
+    ],
+    "setup": [],
+    "when": "Left of centre: the tile in front belongs on the left face, or the left face's tile belongs in front",
+    "check": [
+     [
+      "F12 = L"
+     ],
+     [
+      "L12 = F"
+     ]
+    ]
+   },
+   "secret": "516255b3"
+  },
+  {
+   "step": "3",
+   "id": "s3-right-front-and-back",
+   "name": "swap, right: front and back",
+   "moves": "F2 l2 F2",
+   "conditions": {
+    "hold": "yellow up",
+    "turns": [
+     "y"
+    ],
+    "setup": [],
+    "when": "Right of centre: the tiles on the front and the back are swapped (one place in front, turned there with y)",
+    "check": [
+     "F14 = B"
+    ]
+   },
+   "secret": "8759a204"
+  },
+  {
+   "step": "3",
+   "id": "s3-right-front-and-right-face",
+   "name": "swap, right: front and right face",
+   "moves": "F Uw' F l2 F' Uw F'",
+   "conditions": {
+    "hold": "yellow up",
+    "turns": [
+     "y"
+    ],
+    "setup": [],
+    "when": "Right of centre: the tile in front belongs on the right face, or the right face's tile belongs in front",
+    "check": [
+     [
+      "F14 = R"
+     ],
+     [
+      "R14 = F"
+     ]
+    ]
+   },
+   "secret": "77a9bdd2"
+  },
+  {
+   "step": "3",
+   "id": "s3-two-swaps",
+   "name": "two swaps: left front and right face, right back and left face",
+   "moves": "f2 Uw' f2 Uw f2",
+   "conditions": {
+    "hold": "yellow up",
+    "turns": [
+     "y"
+    ],
+    "setup": [],
+    "when": "Two swaps at once: a left-of-centre tile goes between the front and the right face (the tile in one belongs in the other), and a right-of-centre tile between the back and the left face",
+    "check": [
+     [
+      "F12 = R",
+      "B14 = L"
+     ],
+     [
+      "F12 = R",
+      "L14 = B"
+     ],
+     [
+      "R12 = F",
+      "B14 = L"
+     ],
+     [
+      "R12 = F",
+      "L14 = B"
+     ]
+    ]
+   },
+   "secret": "3ce054c1"
+  },
+  {
+   "step": "4",
+   "id": "s4-middle-layer-edge-to-the-right",
    "name": "middle layer, edge to the right",
    "moves": "Uw Rw Uw' Rw' Uw' Fw' Uw Fw",
    "conditions": {
@@ -793,11 +908,11 @@
      ]
     ]
    },
-   "secret": "f9d63f6b"
+   "secret": "079089b1"
   },
   {
-   "step": "3",
-   "id": "s3-middle-layer-edge-to-the-left",
+   "step": "4",
+   "id": "s4-middle-layer-edge-to-the-left",
    "name": "middle layer, edge to the left",
    "moves": "Uw' Lw' Uw Lw Uw Fw Uw' Fw'",
    "conditions": {
@@ -814,11 +929,11 @@
      "U53 = L"
     ]
    },
-   "secret": "934a927c"
+   "secret": "e8cf71eb"
   },
   {
-   "step": "3",
-   "id": "s3-white-cross-line",
+   "step": "4",
+   "id": "s4-white-cross-line",
    "name": "white cross, line",
    "moves": "Fw Rw Uw Rw' Uw' Fw'",
    "conditions": {
@@ -837,11 +952,11 @@
      "U53 != U"
     ]
    },
-   "secret": "5ca6cd0f"
+   "secret": "849ceb27"
   },
   {
-   "step": "3",
-   "id": "s3-white-cross-dot-or",
+   "step": "4",
+   "id": "s4-white-cross-dot-or",
    "name": "white cross, dot or L",
    "moves": "Fw Uw Rw Uw' Rw' Fw'",
    "conditions": {
@@ -868,11 +983,11 @@
      ]
     ]
    },
-   "secret": "5e92de6c"
+   "secret": "0d6728c5"
   },
   {
-   "step": "3",
-   "id": "s3-white-cross-swap-two-edges",
+   "step": "4",
+   "id": "s4-white-cross-swap-two-edges",
    "name": "white cross, swap two edges",
    "moves": "Rw Uw Rw' Uw Rw Uw2 Rw' Uw",
    "conditions": {
@@ -915,11 +1030,11 @@
      ]
     ]
    },
-   "secret": "ff935040"
+   "secret": "e09a8bad"
   },
   {
-   "step": "3",
-   "id": "s3-white-corners-three-round",
+   "step": "4",
+   "id": "s4-white-corners-three-round",
    "name": "white corners, three round",
    "moves": "Uw Rw Uw' Lw' Uw Rw' Uw' Lw",
    "conditions": {
@@ -944,11 +1059,11 @@
      ]
     ]
    },
-   "secret": "b7c6770b"
+   "secret": "c2449701"
   },
   {
-   "step": "3",
-   "id": "s3-white-corners-three-round-the-other-way",
+   "step": "4",
+   "id": "s4-white-corners-three-round-the-other-way",
    "name": "white corners, three round the other way",
    "moves": "Lw' Uw Rw Uw' Lw Uw Rw' Uw'",
    "conditions": {
@@ -965,11 +1080,11 @@
      "not place U51"
     ]
    },
-   "secret": "3cadbbde"
+   "secret": "5ff6ba2a"
   },
   {
-   "step": "3",
-   "id": "s3-twist-a-white-corner",
+   "step": "4",
+   "id": "s4-twist-a-white-corner",
    "name": "twist a white corner",
    "moves": "Rw' Dw' Rw Dw Rw' Dw' Rw Dw",
    "conditions": {
@@ -983,89 +1098,7 @@
      "U55 != U"
     ]
    },
-   "secret": "7a9e85d4"
-  },
-  {
-   "step": "4",
-   "id": "s4-left-front-and-back",
-   "name": "swap, left: front and back",
-   "moves": "F2 r2 F2",
-   "conditions": {
-    "hold": "yellow up",
-    "turns": [
-     "y"
-    ],
-    "setup": [],
-    "when": "Left of centre: the tiles on the front and the back are swapped (one place in front, turned there with y)",
-    "check": [
-     "F12 = B"
-    ]
-   },
-   "secret": "50a6eeb0"
-  },
-  {
-   "step": "4",
-   "id": "s4-left-front-and-left-face",
-   "name": "swap, left: front and left face",
-   "moves": "F' Uw F' r2 F Uw' F",
-   "conditions": {
-    "hold": "yellow up",
-    "turns": [
-     "y"
-    ],
-    "setup": [],
-    "when": "Left of centre: the tile in front belongs on the left face, or the left face's tile belongs in front",
-    "check": [
-     [
-      "F12 = L"
-     ],
-     [
-      "L12 = F"
-     ]
-    ]
-   },
-   "secret": "927d5023"
-  },
-  {
-   "step": "4",
-   "id": "s4-right-front-and-back",
-   "name": "swap, right: front and back",
-   "moves": "F2 l2 F2",
-   "conditions": {
-    "hold": "yellow up",
-    "turns": [
-     "y"
-    ],
-    "setup": [],
-    "when": "Right of centre: the tiles on the front and the back are swapped (one place in front, turned there with y)",
-    "check": [
-     "F14 = B"
-    ]
-   },
-   "secret": "ac89ab42"
-  },
-  {
-   "step": "4",
-   "id": "s4-right-front-and-right-face",
-   "name": "swap, right: front and right face",
-   "moves": "F Uw' F l2 F' Uw F'",
-   "conditions": {
-    "hold": "yellow up",
-    "turns": [
-     "y"
-    ],
-    "setup": [],
-    "when": "Right of centre: the tile in front belongs on the right face, or the right face's tile belongs in front",
-    "check": [
-     [
-      "F14 = R"
-     ],
-     [
-      "R14 = F"
-     ]
-    ]
-   },
-   "secret": "6ca31a7c"
+   "secret": "460128b8"
   },
   {
    "step": "5a",

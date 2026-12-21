@@ -33,24 +33,28 @@ def whole(slots):
 # ------------------------------------------------------------------ the checks
 def checks():
     out = {}
-    # step 3, held white up; big-3x3 cells. Only the cases one "and" list can say.
-    out["s3-middle-layer-edge-to-the-right"] = ["F13 = F", "U53 = R"]
-    out["s3-middle-layer-edge-to-the-left"] = ["F13 = F", "U53 = L"]
-    out["s3-white-cross-line"] = ["U31 = U", "U35 = U", "U13 != U", "U53 != U"]
-    out["s3-white-cross-dot-or"] = ["U13 = U", "U31 = U", "U35 != U", "U53 != U"]     # the L; a dot is an "or"
-    out["s3-twist-a-white-corner"] = ["U55 != U"]
+    # step 4 (finish the 3x3; page order since 2026-12-21), held white up; big-3x3 cells. Only the cases one "and" list can say.
+    out["s4-middle-layer-edge-to-the-right"] = ["F13 = F", "U53 = R"]
+    out["s4-middle-layer-edge-to-the-left"] = ["F13 = F", "U53 = L"]
+    out["s4-white-cross-line"] = ["U31 = U", "U35 = U", "U13 != U", "U53 != U"]
+    out["s4-white-cross-dot-or"] = ["U13 = U", "U31 = U", "U35 != U", "U53 != U"]     # the L; a dot is an "or"
+    out["s4-twist-a-white-corner"] = ["U55 != U"]
     # top corners to their places: one in place at the front right, the others not; the first one also
     # when none is in place ("do it once from any side")
-    out["s3-white-corners-three-round"] = [["place U55", "not place U51"],
+    out["s4-white-corners-three-round"] = [["place U55", "not place U51"],
                                            ["not place U55", "not place U51", "not place U11", "not place U15"]]
-    out["s3-white-corners-three-round-the-other-way"] = ["place U55", "not place U51"]
+    out["s4-white-corners-three-round-the-other-way"] = ["place U55", "not place U51"]
     cross = ["U13 = U", "U31 = U", "U35 = U", "U53 = U"]      # the swap: the cross made, its side colours not all lined up
-    out["s3-white-cross-swap-two-edges"] = [cross + [f"{f}13 != {f}"] for f in "FRBL"]
-    # step 4: the tile in front belongs on the other face of the swap
+    out["s4-white-cross-swap-two-edges"] = [cross + [f"{f}13 != {f}"] for f in "FRBL"]
+    # step 3 (tiles home; page order since 2026-12-21): the tile in front belongs on the other face of the swap
     for name, ((f1, s1), (f2, s2)) in m.STEP4_SWAP.items():
-        cid = "s4-" + name.replace(": ", "-").replace(" ", "-")
+        cid = "s3-" + name.replace(": ", "-").replace(" ", "-")
         col = 2 if s1 == "L" else 4
         out[cid] = [f"F1{col} = {f2}"]
+    # two swaps at once: in each of its two swaps, the tile in one place belongs in the other
+    (a1, b1), (a2, b2) = list(m.STEP4_DOUBLE_SWAP.values())[0]
+    cell = lambda pl: f"{pl[0]}1{2 if pl[1] == 'L' else 4}"
+    out["s3-two-swaps"] = [[f"{cell(x)} = {y[0]}", f"{cell(u)} = {v[0]}"] for x, y in ((a1, b1), (b1, a1)) for u, v in ((a2, b2), (b2, a2))]
     # 5a: a yellow piece at the source; the target top spot not yellow
     for name, k, src, tgt, seq in m.STEP5A:
         face = "F" if src[2] == 2 else "D"
@@ -86,13 +90,13 @@ def checks():
 def fallbacks(main):
     """The page's "or" parts: case id -> more lists, any one of which is enough."""
     out = {
-        "s3-white-cross-dot-or": [["U13 != U", "U31 != U", "U35 != U", "U53 != U"]],      # a dot
+        "s4-white-cross-dot-or": [["U13 != U", "U31 != U", "U35 != U", "U53 != U"]],      # a dot
         # middle layer: no edge on top free of white, a wrong (or flipped) edge in the front-right slot:
         # the right case lifts it out (the beginner guide gives only the right case for this)
-        "s3-middle-layer-edge-to-the-right": [["not home F35", "U53 = U"], ["not home F35", "F13 = U"]],
+        "s4-middle-layer-edge-to-the-right": [["not home F35", "U53 = U"], ["not home F35", "F13 = U"]],
         # step 4: or the other face's tile belongs in front
-        "s4-left-front-and-left-face": [["L12 = F"]],
-        "s4-right-front-and-right-face": [["R14 = F"]],
+        "s3-left-front-and-left-face": [["L12 = F"]],
+        "s3-right-front-and-right-face": [["R14 = F"]],
         # 5b: none on top, but the front-right side edge's upper half is wrong: a white half goes in
         "s5b-right": [["not home F25", "U52 = U"], ["not home F25", "F12 = U"]],
     }
@@ -234,7 +238,7 @@ def ids(prefix):
 
 def run_test(chk, rng):
     STEPS = [
-        ("4", ids("s4-"), lambda: mix(m.SOLVED, ids("s4-"), rng, 6), score4),
+        ("3", ids("s3-"), lambda: mix(m.SOLVED, ids("s3-"), rng, 6), score4),
         ("5a", ids("s5a-"), lambda: mix(m.SOLVED, ids("s5a-"), rng, 12, ("Uw", "Uw'")), score5a),
         ("5b", ids("s5b-"), lambda: mix(S0, ids("s5b-") + ids("s5c-") + ids("s5d-"), rng, 14, ("U", "U'")), score5b),
         ("5c part 1", [c for c in ids("s5c-") if "-S" not in c],
@@ -257,7 +261,7 @@ def run_test(chk, rng):
                     used[cid] += 1
                     if not progress(score, s, seq):
                         bad.append((cid, seq))
-            if sc < score(m.SOLVED if step in ("4", "5a") else S0):
+            if sc < score(m.SOLVED if step in ("3", "5a") else S0):
                 unfinished += 1
                 nocase += not any_case
         ok &= not bad
@@ -269,11 +273,11 @@ def run_test(chk, rng):
 
 
 def corners_test(n=300):
-    """Step 3, top corners (held white up, the cross lined up): the checks say yes exactly where the
+    """Step 4 (finish the 3x3), top corners (held white up, the cross lined up): the checks say yes exactly where the
     beginner rule does, and following them puts every corner in its place."""
     rng = random.Random(1)
-    A, B = MOVES["s3-white-corners-three-round"], MOVES["s3-white-corners-three-round-the-other-way"]
-    ca, cb = ALL["s3-white-corners-three-round"], ALL["s3-white-corners-three-round-the-other-way"]
+    A, B = MOVES["s4-white-corners-three-round"], MOVES["s4-white-corners-three-round-the-other-way"]
+    ca, cb = ALL["s4-white-corners-three-round"], ALL["s4-white-corners-three-round-the-other-way"]
     corners = ("U55", "U51", "U11", "U15")
     bad = done = views = 0
     for _ in range(n):
@@ -295,7 +299,7 @@ def corners_test(n=300):
             y = [y for y in YT if st_.holds(m.run(y, s) if y else s, ca)][0]
             s = m.run(" ".join(x for x in (y, A, m.invert(y) if y else "") if x), s)
     ok = not bad and done == n
-    print(f"{'ok ' if ok else 'BAD'} 3 top corners: {views} views, {bad} where a check and the beginner rule differ; "
+    print(f"{'ok ' if ok else 'BAD'} 4 top corners: {views} views, {bad} where a check and the beginner rule differ; "
           f"{done} of {n} cubes get every corner in place")
     return ok
 

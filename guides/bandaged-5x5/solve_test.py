@@ -20,8 +20,9 @@ tests whether the page's algs can finish each cube; it doesn't test the page's o
 (model.py's checks do that). The 'when' words of the conditions are for people: the test doesn't
 read them.
 
-Steps 1 and 3 are the 3x3 beginner guide's solver (yellow where it says white), every letter
-two-layer. Step 3's moves are checked against the page's step 3 algs. Step 1 is the linked
+Steps 1 and 4 are the 3x3 beginner guide's solver (yellow where it says white), every letter
+two-layer. Step 4's moves are checked against the page's step 4 algs. (Page order since
+2026-12-21: step 3 = the long tiles home, step 4 = finish the 3x3.) Step 1 is the linked
 beginner guide's steps 1 and 2, which counts as the page for step 1 (Boaz, 2026-12-21): its
 moves are the beginner guide's own, checked by that guide's model.py, not by algs.json.
 
@@ -381,25 +382,31 @@ def step2(r):
     greedy(r, "2", lambda st: 8 - len(down(st)), yellow_ok, 8)
 
 
-def step3(r):
+def step4(r):
+    """Page step 4 (since 2026-12-21): finish the 3x3; the tiles must stay home."""
     seq = beginner_moves(r.st, ["solve"])
-    r.play(seq, "3", trailing=("Uw", "Dw"))
+    r.play(seq, "4", trailing=("Uw", "Dw"))
     for t in m.WHOLE_TURNS:
         if m.frame_ok(m.run(t, r.st) if t else r.st):
             r.turn(t)
             break
     else:
-        raise Fail("step 3: the 3x3 is not solved")
-    if down(r.st):
-        raise Fail("step 3: a long tile came down")
+        raise Fail("step 4: the 3x3 is not solved")
+    if down(r.st) or tiles_home(r.st) < 8:
+        raise Fail("step 4: a long tile left its home")
 
 
 TILE_ST = [i for p, q in m.EDGE_TILES for x in (p, q) for i in m.PIECE_ST[x]]
 
 
-def step4(r):
-    home = lambda st: sum(all(st[i] == i for x in (p, q) for i in m.PIECE_ST[x]) for p, q in m.EDGE_TILES)
-    greedy(r, "4", home, lambda st: m.frame_ok(st) and not down(st), 8)
+def tiles_home(st):
+    return sum(all(st[i] == i for x in (p, q) for i in m.PIECE_ST[x]) for p, q in m.EDGE_TILES)
+
+
+def step3(r):
+    """Page step 3 (since 2026-12-21, Boaz: "swap step 3 and 4"): the long tiles home, right after
+    step 2. Only the yellow layer must stay; the rest of the 3x3 is finished in step 4."""
+    greedy(r, "3", tiles_home, lambda st: yellow_ok(st) and not down(st), 8)
 
 
 UWT = ["", "Uw", "Uw2", "Uw'"]
@@ -502,7 +509,7 @@ def follow(st):
 def tiles_up_mix(rng):
     """The 8 edge-half tiles up; everything else mixed with page algs and two-layer turns."""
     st = m.SOLVED
-    later = [c for c in ALLOWED if c["step"] in ("4", "5a", "5b", "5c", "5d")]
+    later = [c for c in ALLOWED if c["step"] in ("3", "5a", "5b", "5c", "5d")]
     for _ in range(30):
         c = rng.choice(later)
         hold = m.HOLD5B if c["conditions"]["hold"] == "white up" else ""
