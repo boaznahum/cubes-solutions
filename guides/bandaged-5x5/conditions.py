@@ -5,15 +5,26 @@ One entry per case id of algs.json. The design session that owns the step owns i
 algs.py puts each entry into algs.json and into the case's secret id: change a condition and
 the id changes, like a change of moves.
 
-Format (every key is required):
+Format (hold, turns, setup and when are required; check is required for the test to call a
+step's results "the guide", see below):
   hold    "yellow up" or "white up" (white up = the cube turned over, as in 5b-5d)
   turns   whole-cube turns the reader may make first, and undo after: [] or ["y"] (any y, y', y2)
   setup   turns the reader may make after the hold and before the moves, not undone: a list of
           families, each meaning any one of its quarter, inverse or half turns, made in that
           order, e.g. ["Dw"], ["Uw"], ["U"], ["Dw", "D"]. [] = none.
   when    the page's words: what the cube must look like (the tile or piece, where it is, which
-          places must be empty or full). The test can't read this; it is for people and must
-          match the page's text and picture.
+          places must be empty or full), as on the page's text and picture.
+  check   the same as data the test applies: a list of tests, all of which must hold on the cube
+          as the reader holds it after the hold (y) and the set-up turns. A cell is face, row,
+          column as model.facelet() reads it (rows 1-5 from the top, columns 1-5 from the left,
+          each face seen from outside; U with F at the bottom, D with F at the top), e.g. F52.
+            "F52 = U"         the sticker at F52 has the colour of the U centre
+            "U42 != U"        ... does not have it
+            "tile F52 F42"    one long tile covers these two cells
+            "empty F R"       the tile place on face F, right of centre, holds no tile
+            "full B L"        ... holds a tile (any)
+          A case without check is used wherever it helps, and the test names it: the results
+          for its step are then "model", not "the guide".
 
 First draft by the watcher session (2026-12-21) from the page's text, for the owners to check.
 """
@@ -21,13 +32,17 @@ First draft by the watcher session (2026-12-21) from the page's text, for the ow
 YU, WU = "yellow up", "white up"
 
 
-def c(hold, turns, setup, when):
-    return {"hold": hold, "turns": turns, "setup": setup, "when": when}
+def c(hold, turns, setup, when, check=None):
+    d = {"hold": hold, "turns": turns, "setup": setup, "when": when}
+    if check:
+        d["check"] = check
+    return d
 
 
 CONDITIONS = {
     # step 2, one tile down (the page's "Phase 2: one tile at a time")
-    "s2-standing-R": c(YU, ["y"], ["Dw"], "Phase 2: empty place in front, right of centre; its tile standing in the front's bottom two rows, left of centre"),
+    "s2-standing-R": c(YU, ["y"], ["Dw"], "Phase 2: empty place in front, right of centre; its tile standing in the front's bottom two rows, left of centre",
+                       ["empty F R", "tile F42 F52"]),     # example of check (the watcher, from model.STEP2)
     "s2-standing-L": c(YU, ["y"], ["Dw"], "Phase 2: empty place in front, left of centre; its tile standing in the front's bottom two rows, right of centre"),
     "s2-lying-R": c(YU, ["y"], ["Dw"], "Phase 2: empty place in front, right of centre; its tile lying across row 4 of the front, right half"),
     "s2-lying-L": c(YU, ["y"], ["Dw"], "Phase 2: empty place in front, left of centre; its tile lying across row 4 of the front, left half"),

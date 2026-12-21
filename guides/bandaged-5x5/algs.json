@@ -1,7 +1,7 @@
 {
- "version": "d2634495",
+ "version": "6ceafcf3",
  "steps": {
-  "2": "1dc15db2",
+  "2": "64f9fefe",
   "3": "7027a9d2",
   "4": "4b558c8d",
   "5a": "21c38461",
@@ -23,9 +23,13 @@
     "setup": [
      "Dw"
     ],
-    "when": "Phase 2: empty place in front, right of centre; its tile standing in the front's bottom two rows, left of centre"
+    "when": "Phase 2: empty place in front, right of centre; its tile standing in the front's bottom two rows, left of centre",
+    "check": [
+     "empty F R",
+     "tile F42 F52"
+    ]
    },
-   "secret": "9a9a4e0c"
+   "secret": "2679185d"
   },
   {
    "step": "2",
