@@ -131,6 +131,13 @@ def test(st, pred, loc_cache):
         return all(m.STICKERS[st[i]][1] == m.STICKERS[st[m.PIECE_ST[cpos][0]]][1]
                    for i in m.PIECE_ST[pos]
                    for cpos in [tuple(2 * k for k in m.STICKERS[i][1])])
+    if w[0] == "place" and len(w) == 2:
+        f, r, c_ = CELL.match(w[1]).groups()
+        pos = m.grid_sticker(f, int(r), int(c_))[0]
+        # the piece there has the colours of the centres of the faces it touches, in any twist
+        centre_col = lambda i: m.STICKERS[st[m.PIECE_ST[tuple(2 * k for k in m.STICKERS[i][1])][0]]][1]
+        return (sorted(m.STICKERS[st[i]][1] for i in m.PIECE_ST[pos])
+                == sorted(centre_col(i) for i in m.PIECE_ST[pos]))
     if len(w) == 3 and w[1] in ("=", "!="):
         same = cell(st, w[0]) == centre(st, w[2])
         return same if w[1] == "=" else not same
