@@ -80,7 +80,7 @@ for n, (f, cids) in enumerate(groups, 1):
 <p><strong>{html.escape(LOOK.get(f, f))}</strong></p>
 <div class="grid2">{figs}</div>
 <ul>{moves}</ul>
-<p class="small">Red outlines clear? Do the moves, then <strong>go back to picture 1</strong>. {f"A tile in a red outline: go on to picture {n + 1}." if n < len(groups) else "Nothing in the list matches: send a photo (the list has a gap)."}</p>
+<p class="small">Your cube matches and the red outlines are clear: do the moves, then <strong>look again from Picture 1</strong>. {f"No match, or a tile in a red outline: look at Picture {n + 1}." if n < len(groups) else "No match, or a tile in a red outline: nothing in the list fits. Send a photo (the list has a gap)."}</p>
 </section>""")
 
 page = f"""<!DOCTYPE html>
@@ -96,9 +96,10 @@ page = f"""<!DOCTYPE html>
 <p><strong>How:</strong></p>
 <ol>
 <li>Hold yellow on top.</li>
-<li>Start at picture 1. Turn the whole cube (<code>y</code>) and the bottom (<code>Dw</code>) until your cube looks like the picture.</li>
-<li>No match, or a tile in a red outline? Go on to the next picture.</li>
-<li>A match with the red outlines clear: do its moves. Then <strong>start again at picture 1</strong>.</li>
+<li>Look at Picture 1. Turn the whole cube (<code>y</code>) and the bottom (<code>Dw</code>) to see if your cube can look like it.</li>
+<li>No match, or a tile in a red outline? Look at the next picture.</li>
+<li>A match with the red outlines clear: do its moves.</li>
+<li>Then <strong>look at the pictures again, from Picture 1</strong>. Do a picture's moves only when your cube matches it.</li>
 <li>Done when all 8 tiles are up.</li>
 </ol>
 <p class="small">Each picture shows the place left of centre or right of centre; the other side is its mirror, with its own moves under it.
