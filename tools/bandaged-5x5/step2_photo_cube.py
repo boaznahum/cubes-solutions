@@ -22,6 +22,17 @@ TILES = [
     "D24 D25 orange",   # bottom, flat on white along the right edge, near the front
     "U44 U54 green",    # top, flat on yellow in the front-right place's column, end at the front edge
 ]
+# Boaz's second set of photos, 2026-12-21 evening (after trying the one-list preview; he gave up there).
+TILES_2 = [
+    "L14 L24 green",    # left face, place right of centre, upright
+    "B12 B22 blue",     # back, both places full
+    "B14 B24 red",
+    "R12 R22 red",      # right face, both places full
+    "R14 R24 blue",
+    "R44 R54 green",    # right face, standing in the bottom two rows, right of centre (near the back)
+    "F12 F22 orange",   # front, place left of centre, upright; front-right place empty
+    "D14 D24 orange",   # bottom, flat on white under the front-right place, end at the front edge
+]
 COLOUR_FACE = {"blue": "F", "green": "B", "red": "R", "orange": "L"}   # the page's colour scheme
 
 
@@ -70,7 +81,7 @@ def show(st):
 
 
 if __name__ == "__main__":
-    st = build(TILES)
+    st = build(TILES_2 if os.environ.get("PHOTOS") == "2" else TILES)
     assert T.yellow_ok(st)
     show(st)
     n0 = len([v for v in M.tile_places(st).values() if v])
