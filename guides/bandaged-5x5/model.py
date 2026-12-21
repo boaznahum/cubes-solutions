@@ -1481,18 +1481,22 @@ STEP2_LIFT = {"L": ((-2, -1, 2), (-1, -1, 2), ("Lw' f Lw", "Fw2 l2 Fw2")),
 # - yellow: a tile flat on yellow, its end at the back edge, the front place full, the place behind
 #   it empty: phase 1's move all the same; the tile goes up, the front tile drops flat on white.
 # - turn: the tile lying at the right edge blocks r; Fw2 r Fw2 turns r with it out of the way
-#   (the front-left and back-left places empty: their tiles would go down).
-# - stand: a tile standing in the front's bottom rows blocks d; Rw d2 Rw' turns d2 with it lifted
-#   out of the way (the right face's right place empty).
+#   (the front-left and back-left places empty: their tiles would go down); any tile may block r.
+# - stand: the empty place in front; a tile lying across row 4 of the side face at the back comes up
+#   into it (phase 1's F d' F' with Fw: the place behind may be full), and a tile standing right
+#   under the place (it blocks d) moves aside: Fw' d Fw / Fw d' Fw' (found on 1000 real scrambles,
+#   2026-12-21 evening).
+# - wide: the tile lying at the left / right edge when Lw' f Lw / Rw f' Rw' is blocked:
+#   Rw' Fw l Fw' Rw / Lw Fw' r' Fw Lw' (the side face's place next to the front empty).
 STEP2_MORE = {
     "yellow-L": ("l' Fw2 r2 Fw2", "l", [("flat", "D12 D22")]),
     "yellow-R": ("l Fw2 r2 Fw2", "r'", [("flat", "D14 D24")]),
     "turn-L": ("Lw' f' Lw Fw2 l Fw2", "Fw2 l' Fw2", [("lying", "F41 F42")]),
     "turn-R": ("Rw f Rw' Fw2 r Fw2", "Fw2 r Fw2", [("lying", "F44 F45")]),
-    "stand-L": ("r Dw2 r Dw2 r' f Lw2 f2 Lw2", "Lw' d2 Lw",
-                [("lying", "F44 F45"), ("standing", "F42 F52"), ("lying", "B41 B42")]),
-    "stand-R": ("l' Dw2 l' Dw2 l f' Rw2 f2 Rw2", "Rw d2 Rw'",
-                [("lying", "B44 B45"), ("standing", "F44 F54"), ("lying", "F41 F42")]),
+    "stand-L": ("Rw f2 Rw' Fw' d' Fw", "Fw' d Fw", [("lying", "R44 R45")]),
+    "stand-R": ("Rw' d2 Rw Fw d Fw'", "Fw d' Fw'", [("lying", "L41 L42")]),
+    "wide-L": ("Lw' f' Lw Fw2 l Fw2", "Rw' Fw l Fw' Rw", [("flat", "D14 D24")]),
+    "wide-R": ("Rw f Rw' Fw2 r Fw2", "Lw Fw' r' Fw Lw'", [("flat", "D12 D22")]),
 }
 _CELLS = None
 

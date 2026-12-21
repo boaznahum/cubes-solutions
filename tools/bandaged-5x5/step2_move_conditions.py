@@ -1,12 +1,13 @@
-"""For each extra step 2 move, the empty places that make it keep every tile that is up (over states from real scrambles).
+"""MOVES: json [[name, tile cells, moves], ...] (default: the first extra moves). For each extra step 2 move, the empty places that make it keep every tile that is up (over states from real scrambles).
 Design tool of the step 2 session (2026-12-21); run from anywhere."""
-import sys, os, multiprocessing as mp, itertools
+import sys, os, json, multiprocessing as mp, itertools
 sys.argv=sys.argv[:1]
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import step2_stuck_fixes as S
 T,m,C=S.T,S.m,S.C
-U=[("turn-R","F44 F45","Fw2 r Fw2"),("turn-L","F41 F42","Fw2 l' Fw2"),("stand-R","F44 F54","Rw d2 Rw'"),("stand-L","F42 F52","Lw' d2 Lw"),
+U0=[("turn-R","F44 F45","Fw2 r Fw2"),("turn-L","F41 F42","Fw2 l' Fw2"),("stand-R","F44 F54","Rw d2 Rw'"),("stand-L","F42 F52","Lw' d2 Lw"),
    ("flip-R","F44 F45","Fw2 r2 Fw2"),("ys-R","U44 U54","r"),("ys-L","U42 U52","l'")]
+U=[tuple(x) for x in json.loads(os.environ["MOVES"])] if os.environ.get("MOVES") else U0
 PL=[(f,s) for f in "FRBL" for s in "LR"]
 def places(s): return {v for v in m.tile_places(s).values() if v}
 def fr(s): return [m.where(s)[x] for x in m._top_frame()]

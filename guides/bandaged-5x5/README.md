@@ -2,7 +2,7 @@
 
 Page: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/ (in progress: steps 1 to 4 (step 2 with one tile down) and 5a to 5d (5c without parity); the rest of step 2 and the 5c parity to come).
 
-**Step 2 state (2026-12-21, step 2 session):** the whole of step 2 is on the page on branch `claude/affectionate-albattani-0ddiwh` (commit a370c04, preview, not on `main` yet): phase 1, phase 2 (one tile at a time, plus a tile flat on yellow with the front place full), "When a turn is blocked" (#step2-blocked) and two tiles down. `solve_test.py` with the page's algs only: 200/200 real scrambles solved; the watcher's 1000-cube run is pending. See "Step 2 on the page" below.
+**Step 2 state (2026-12-21, step 2 session):** the whole of step 2 is on the page on branch `claude/affectionate-albattani-0ddiwh` (preview, not on `main` yet): phase 1, phase 2 (one tile at a time, plus a tile flat on yellow with the front place full), "When a turn is blocked" (#step2-blocked) and two tiles down. `solve_test.py` with the page's algs only: 200/200 real scrambles solved. The watcher's 1000-cube run on a370c04 gave 984/1000 (16 stuck, all in step 2); the moves added since (quarter turn without a tile condition, `Fw d' Fw'` / `Fw' d Fw`, the last-resort `Rw' Fw l Fw' Rw` / `Lw Fw' r' Fw Lw'`) free all 16, and 200/200 still pass; a new 1000 run is pending. See "Step 2 on the page" below.
 
 **Step 2 has its own session (Boaz, 2026-12-21):** its prompt is [`HANDOFF-step2.md`](HANDOFF-step2.md); his photo of the two-tiles-down case is in `tools/bandaged-5x5/photos/`.
 
@@ -64,9 +64,10 @@ How a reader does step 2 (Boaz's approach: unblock, then back to a one-tile pict
 3. **When a turn is blocked** (#step2-blocked), each with its mirror, then back to 1 or 2:
    - flat on white under the empty place: `l Dw' l'` / `r' Dw r` makes it stand on a side face (`s2-unblock-flat-*`);
    - lying across row 4 of the front at the left / right edge (blocks `l` / `r`), the side face's place next to the front empty: `Lw' f Lw` / `Rw f' Rw'` puts it up there (`s2-unblock-lying-*`);
-   - the same tile: `Fw2 l2 Fw2` / `Fw2 r2 Fw2` turn the layer round it, no condition (`s2-unblock-flip-*`); the quarter turn `Fw2 l' Fw2` / `Fw2 r Fw2` only with the two places it moves empty (front right + back behind the left / front left + back behind the right) (`s2-unblock-turn-*`);
-   - a tile standing in the front's bottom two rows blocks `d`: `Lw' d2 Lw` / `Rw d2 Rw'` with the side face's outer place empty (`s2-unblock-stand-*`).
-Conditions are in `conditions.py` (machine checks), model checks in `check_step2_blocked` and `check_step2_more` (example states in `STEP2_BLOCKED`, `STEP2_MORE`). How they were found: the page-only solver left 487/1000 stuck; `tools/bandaged-5x5/step2_recipe.py`, `step2_unblock_search.py`, `step2_stuck_fixes.py`, `step2_move_conditions.py`, `step2_try_algs.py` (the fewest moves that free every stuck cube of 200, and the empty places each needs). Without `Dw2 l Dw l` (two tiles down) all 200 still pass; it stays on the page as Boaz's case. None of the new moves is tried on Boaz's cube yet.
+   - the same tile: `Fw2 l2 Fw2` / `Fw2 r2 Fw2` turn the layer round it, no condition (`s2-unblock-flip-*`); the quarter turn `Fw2 l' Fw2` / `Fw2 r Fw2` only with the two places it moves empty (front right + back behind the left / front left + back behind the right), whatever tile is down (`s2-unblock-turn-*`);
+   - the right / left place empty, a tile lying at the back of the side face or standing under the place: `Fw d' Fw'` / `Fw' d Fw` brings it up (`s2-unblock-stand-*`);
+   - last resort, the tile lying at the left / right edge with its side face's place blocked: `Rw' Fw l Fw' Rw` / `Lw Fw' r' Fw Lw'` (`s2-unblock-wide-*`).
+Conditions are in `conditions.py` (machine checks), model checks in `check_step2_blocked` and `check_step2_more` (example states in `STEP2_BLOCKED`, `STEP2_MORE`). How they were found: the page-only solver left 487/1000 stuck; `tools/bandaged-5x5/step2_recipe.py`, `step2_unblock_search.py`, `step2_stuck_fixes.py`, `step2_move_conditions.py`, `step2_try_algs.py`, `step2_cover.py`, `step2_two_unblocks.py`, `step2_example_search.py` (the fewest moves that free every stuck cube of 200, and the empty places each needs). Without `Dw2 l Dw l` (two tiles down) all 200 still pass; it stays on the page as Boaz's case. None of the new moves is tried on Boaz's cube yet.
 
 ## Step 5c design (2026-12-21, model only, not on the page)
 

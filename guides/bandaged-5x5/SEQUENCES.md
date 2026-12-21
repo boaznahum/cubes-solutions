@@ -31,8 +31,9 @@ Two sessions edit this file (step 2, and the rest of the guide): each changes on
 | 2 | Turn blocked: flat on white under the empty place, make it stand: place left / right | `l Dw' l'` / `r' Dw r` | Not tried |
 | 2 | Turn blocked: lying across row 4 of the front at the left / right edge, up on the side face | `Lw' f Lw` / `Rw f' Rw'` | Not tried |
 | 2 | Turn blocked: lying at the right / left edge, turn r2 / l2 round it | `Fw2 r2 Fw2` / `Fw2 l2 Fw2` | Not tried |
-| 2 | Turn blocked: lying at the right / left edge, quarter turn round it | `Fw2 r Fw2` / `Fw2 l' Fw2` | Not tried |
-| 2 | Turn blocked: standing right / left of centre blocks d, d2 with it lifted out | `Rw d2 Rw'` / `Lw' d2 Lw` | Not tried |
+| 2 | Turn blocked: quarter turn of the right / left inner layer, with the two places it moves empty (any tile) | `Fw2 r Fw2` / `Fw2 l' Fw2` | Not tried |
+| 2 | Turn blocked: right / left place empty, a tile lying at the back of the side face or standing under the place: bring it up | `Fw d' Fw'` / `Fw' d Fw` | Not tried |
+| 2 | Turn blocked, last resort: tile lying at the left / right edge, the side face's place blocked | `Rw' Fw l Fw' Rw` / `Lw Fw' r' Fw Lw'` | Not tried |
 | 2 | Two tiles down (Boaz's photo, 2026-12-21) | `Dw2 l Dw l` | **Not confirmed** (2026-12-21: "The alg mess my cube but maybe I did a mistake") |
 | 3 | Middle layer, edge to the right | `Uw Rw Uw' Rw' Uw' Fw' Uw Fw` | Step done |
 | 3 | Middle layer, edge to the left | `Uw' Lw' Uw Lw Uw Fw Uw' Fw'` | Step done |

@@ -61,8 +61,9 @@ def cases():
         if name.startswith("yellow"):
             add("2", f"s2-{name}", f"flat on yellow, the front place full, the back place empty, {side}", seq)
         else:
-            what = {"turn": "lying tile at the edge: turn the inner layer round it",
-                    "stand": "standing tile: turn d2 with it lifted out"}[name.split("-")[0]]
+            what = {"turn": "turn the inner layer with the front half turned round",
+                    "stand": "standing under the empty place: up",
+                    "wide": "lying tile at the edge, its usual move blocked"}[name.split("-")[0]]
             add("2", f"s2-unblock-{name}", f"a turn blocked, {what}, {side}", seq)
     for name, seq in m.STEP3:
         add("3", "s3-" + re.sub(r"[^a-z0-9]+", "-", name).strip("-"), name, seq)

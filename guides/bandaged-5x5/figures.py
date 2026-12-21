@@ -931,7 +931,8 @@ STEP2X = {
     "s2-blk-lying": ("Lying at the left edge: up on the right face", lambda: _x(M.STEP2_BLOCKED, "lying-L"), "F41 F42", None, -1.6),
     "s2-blk-turn": ("Lying at the right edge: turn r round it", lambda: _x(M.STEP2_MORE, "turn-R"), "D12 D22", "F44 F45", 1.4),
     "s2-blk-flip": ("Lying at the right edge: r2 round it", lambda: _x(M.STEP2_BLOCKED, "flip-R"), "U14 U24", "F44 F45", 1.6),
-    "s2-blk-stand": ("Standing: d2 with it lifted out", lambda: _x(M.STEP2_MORE, "stand-R"), "U24 U25", "F44 F54", 1.4),
+    "s2-blk-stand": ("Lying on the side at the back, F blocked", lambda: _x(M.STEP2_MORE, "stand-R"), "R44 R45", "F44 F54", -1.4),
+    "s2-blk-wide": ("Lying at the left edge, Lw' f Lw blocked", lambda: _x(M.STEP2_MORE, "wide-L"), "F41 F42", None, -1.6),
 }
 
 
@@ -1290,10 +1291,13 @@ STEP2X_LABELS = {
                    "right edge and blocks r; a tile (orange outline) lies flat on yellow in the right-of-centre "
                    "column, its end at the back edge. An orange arrow takes it to the left-of-centre column, end at "
                    "the front edge. Fw2 r2 Fw2. After: it is there; the lying tile has not moved.",
-    "s2-blk-stand": "Seen from the front and right. Before: a tile (in colour) stands in the front's bottom two rows, "
-                    "right of centre, and blocks d; a tile (orange outline) lies flat on yellow across the right edge. "
-                    "An orange arrow takes it to row 4 of the front, left half. Rw d2 Rw'. After: it lies there; the "
-                    "standing tile has not moved.",
+    "s2-blk-stand": "Seen from the front and right. Before: the place right of centre in front is empty; a tile "
+                    "(in colour) stands in the front's bottom two rows right under it; a tile (orange outline) lies "
+                    "across row 4 of the right face at the back. An orange arrow takes it into the place. Fw d' Fw'. "
+                    "After: it stands in the place; the standing tile has moved to the left face.",
+    "s2-blk-wide": "Seen from the front and right. Before: a tile (orange outline) lies across row 4 of the front at "
+                   "the left edge; the right face's place next to the front is empty. An orange arrow takes it there. "
+                   "Rw' Fw l Fw' Rw. After: it stands on the right face, next to the front.",
 }
 
 
