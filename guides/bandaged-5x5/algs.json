@@ -1,12 +1,12 @@
 {
- "version": "9502c635",
+ "version": "751ff2fb",
  "steps": {
   "2": "d0206860",
-  "3": "dff39c25",
+  "3": "9eb631aa",
   "4": "3575aa37",
   "5a": "77510725",
   "5b": "de09a362",
-  "5c": "3410d287",
+  "5c": "54d057fb",
   "5d": "a807e2dd"
  },
  "cases": [
@@ -439,9 +439,39 @@
     "setup": [
      "Uw"
     ],
-    "when": "Top cross side colours: swaps the front and left edges"
+    "when": "Top cross side colours: the cross made, its side colours not all lined up; swaps the front and left edges (with Uw turns, as the beginner guide says)",
+    "check": [
+     [
+      "U13 = U",
+      "U31 = U",
+      "U35 = U",
+      "U53 = U",
+      "F13 != F"
+     ],
+     [
+      "U13 = U",
+      "U31 = U",
+      "U35 = U",
+      "U53 = U",
+      "R13 != R"
+     ],
+     [
+      "U13 = U",
+      "U31 = U",
+      "U35 = U",
+      "U53 = U",
+      "B13 != B"
+     ],
+     [
+      "U13 = U",
+      "U31 = U",
+      "U35 = U",
+      "U53 = U",
+      "L13 != L"
+     ]
+    ]
    },
-   "secret": "2fc18241"
+   "secret": "ff935040"
   },
   {
    "step": "3",
@@ -1157,9 +1187,291 @@
     "hold": "white up",
     "turns": [],
     "setup": [],
-    "when": "Parity: at the end of 5c two halves are swapped; then 5b and 5c again"
+    "when": "Parity: at the end of 5c two halves are left swapped (in one edge, or in two); then 5b and 5c again",
+    "check": [
+     [
+      "not home U54",
+      "not home U52",
+      "home U45",
+      "home U25",
+      "home U14",
+      "home U12",
+      "home U41",
+      "home U21"
+     ],
+     [
+      "not home U54",
+      "not home U45",
+      "home U52",
+      "home U25",
+      "home U14",
+      "home U12",
+      "home U41",
+      "home U21"
+     ],
+     [
+      "not home U54",
+      "not home U25",
+      "home U52",
+      "home U45",
+      "home U14",
+      "home U12",
+      "home U41",
+      "home U21"
+     ],
+     [
+      "not home U54",
+      "not home U14",
+      "home U52",
+      "home U45",
+      "home U25",
+      "home U12",
+      "home U41",
+      "home U21"
+     ],
+     [
+      "not home U54",
+      "not home U12",
+      "home U52",
+      "home U45",
+      "home U25",
+      "home U14",
+      "home U41",
+      "home U21"
+     ],
+     [
+      "not home U54",
+      "not home U41",
+      "home U52",
+      "home U45",
+      "home U25",
+      "home U14",
+      "home U12",
+      "home U21"
+     ],
+     [
+      "not home U54",
+      "not home U21",
+      "home U52",
+      "home U45",
+      "home U25",
+      "home U14",
+      "home U12",
+      "home U41"
+     ],
+     [
+      "not home U52",
+      "not home U45",
+      "home U54",
+      "home U25",
+      "home U14",
+      "home U12",
+      "home U41",
+      "home U21"
+     ],
+     [
+      "not home U52",
+      "not home U25",
+      "home U54",
+      "home U45",
+      "home U14",
+      "home U12",
+      "home U41",
+      "home U21"
+     ],
+     [
+      "not home U52",
+      "not home U14",
+      "home U54",
+      "home U45",
+      "home U25",
+      "home U12",
+      "home U41",
+      "home U21"
+     ],
+     [
+      "not home U52",
+      "not home U12",
+      "home U54",
+      "home U45",
+      "home U25",
+      "home U14",
+      "home U41",
+      "home U21"
+     ],
+     [
+      "not home U52",
+      "not home U41",
+      "home U54",
+      "home U45",
+      "home U25",
+      "home U14",
+      "home U12",
+      "home U21"
+     ],
+     [
+      "not home U52",
+      "not home U21",
+      "home U54",
+      "home U45",
+      "home U25",
+      "home U14",
+      "home U12",
+      "home U41"
+     ],
+     [
+      "not home U45",
+      "not home U25",
+      "home U54",
+      "home U52",
+      "home U14",
+      "home U12",
+      "home U41",
+      "home U21"
+     ],
+     [
+      "not home U45",
+      "not home U14",
+      "home U54",
+      "home U52",
+      "home U25",
+      "home U12",
+      "home U41",
+      "home U21"
+     ],
+     [
+      "not home U45",
+      "not home U12",
+      "home U54",
+      "home U52",
+      "home U25",
+      "home U14",
+      "home U41",
+      "home U21"
+     ],
+     [
+      "not home U45",
+      "not home U41",
+      "home U54",
+      "home U52",
+      "home U25",
+      "home U14",
+      "home U12",
+      "home U21"
+     ],
+     [
+      "not home U45",
+      "not home U21",
+      "home U54",
+      "home U52",
+      "home U25",
+      "home U14",
+      "home U12",
+      "home U41"
+     ],
+     [
+      "not home U25",
+      "not home U14",
+      "home U54",
+      "home U52",
+      "home U45",
+      "home U12",
+      "home U41",
+      "home U21"
+     ],
+     [
+      "not home U25",
+      "not home U12",
+      "home U54",
+      "home U52",
+      "home U45",
+      "home U14",
+      "home U41",
+      "home U21"
+     ],
+     [
+      "not home U25",
+      "not home U41",
+      "home U54",
+      "home U52",
+      "home U45",
+      "home U14",
+      "home U12",
+      "home U21"
+     ],
+     [
+      "not home U25",
+      "not home U21",
+      "home U54",
+      "home U52",
+      "home U45",
+      "home U14",
+      "home U12",
+      "home U41"
+     ],
+     [
+      "not home U14",
+      "not home U12",
+      "home U54",
+      "home U52",
+      "home U45",
+      "home U25",
+      "home U41",
+      "home U21"
+     ],
+     [
+      "not home U14",
+      "not home U41",
+      "home U54",
+      "home U52",
+      "home U45",
+      "home U25",
+      "home U12",
+      "home U21"
+     ],
+     [
+      "not home U14",
+      "not home U21",
+      "home U54",
+      "home U52",
+      "home U45",
+      "home U25",
+      "home U12",
+      "home U41"
+     ],
+     [
+      "not home U12",
+      "not home U41",
+      "home U54",
+      "home U52",
+      "home U45",
+      "home U25",
+      "home U14",
+      "home U21"
+     ],
+     [
+      "not home U12",
+      "not home U21",
+      "home U54",
+      "home U52",
+      "home U45",
+      "home U25",
+      "home U14",
+      "home U41"
+     ],
+     [
+      "not home U41",
+      "not home U21",
+      "home U54",
+      "home U52",
+      "home U45",
+      "home U25",
+      "home U14",
+      "home U12"
+     ]
+    ]
    },
-   "secret": "c24f1359"
+   "secret": "f58ec565"
   },
   {
    "step": "5d",

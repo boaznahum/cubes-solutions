@@ -39,6 +39,8 @@ def checks():
     out["s3-white-cross-line"] = ["U31 = U", "U35 = U", "U13 != U", "U53 != U"]
     out["s3-white-cross-dot-or"] = ["U13 = U", "U31 = U", "U35 != U", "U53 != U"]     # the L; a dot is an "or"
     out["s3-twist-a-white-corner"] = ["U55 != U"]
+    cross = ["U13 = U", "U31 = U", "U35 = U", "U53 = U"]      # the swap: the cross made, its side colours not all lined up
+    out["s3-white-cross-swap-two-edges"] = [cross + [f"{f}13 != {f}"] for f in "FRBL"]
     # step 4: the tile in front belongs on the other face of the swap
     for name, ((f1, s1), (f2, s2)) in m.STEP4_SWAP.items():
         cid = "s4-" + name.replace(": ", "-").replace(" ", "-")
@@ -65,6 +67,11 @@ def checks():
         top, side = (f"{cl(p, 'U')} = U", f"{cl(p, frm[0])} = F") if way == 1 else \
                     (f"{cl(p, frm[0])} = U", f"{cl(p, 'U')} = F")
         out["s5c-" + name.replace("'", "m")] = [top, side] + whole([good]) + whole(["LF", "LB", "RF", "RB"])
+    # 5c parity: 6 of the 8 white halves home, 2 not (in one edge, or in two: both happen)
+    keys = list(m.SLOT5C)
+    top = {k: cl(m.SLOT5C[k], "U") for k in keys}
+    out["s5c-parity"] = [[f"not home {top[a]}", f"not home {top[b]}"] + [f"home {top[k]}" for k in keys if k not in (a, b)]
+                         for i, a in enumerate(keys) for b in keys[i + 1:]]
     # 5d: a wrong piece at the front spot, a piece of the front's colour at the top spot
     for name, spot, src, seq in m.STEP5D:
         out["s5d-" + name.replace(" ", "-")] = [f"{spot} != F", f"{src} = F"]
@@ -98,7 +105,26 @@ def fallbacks(main):
 def combined():
     main = checks()
     fb = fallbacks(main)
-    return {cid: ([c] + fb[cid] if cid in fb else c) for cid, c in main.items()}
+    anyof = lambda c: c if c and isinstance(c[0], list) else [c]
+    return {cid: (anyof(c) + fb[cid] if cid in fb else c) for cid, c in main.items()}
+
+
+def parity_test(n=30):
+    """The parity check holds wherever the test's solver plays s5c-parity (6 of 8 home, odd)."""
+    rec = []
+    orig = st_.Run.play
+    def play(self, seq, step, ids=None, trailing=()):
+        if ids == ["s5c-parity"]:
+            rec.append(self.st)
+        return orig(self, seq, step, ids, trailing)
+    st_.Run.play = play
+    for i in range(n):
+        st_.follow(st_.make("tiles-up", 7, i))
+    st_.Run.play = orig
+    good = sum(st_.holds(s, ALL["s5c-parity"]) for s in rec)
+    print(f"{'ok ' if good == len(rec) else 'BAD'} 5c parity: the check holds on {good} of the {len(rec)} parity plays "
+          f"in {n} test cubes")
+    return good == len(rec)
 
 
 # ------------------------------------------------------------------ the test (solve_test's check reader)
@@ -241,4 +267,5 @@ if __name__ == "__main__":
     print("# checks (paste into conditions.py)")
     for cid, c in ALL.items():
         print(f"    {cid!r}: {c!r},")
-    sys.exit(0 if run_test(chk, random.Random(3)) else 1)
+    ok = run_test(chk, random.Random(3))
+    sys.exit(0 if parity_test() and ok else 1)
