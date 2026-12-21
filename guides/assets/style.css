@@ -133,3 +133,10 @@ main a img { cursor: pointer; }
 
 /* Contact line at the end of every guide page */
 .contact { margin: 2rem 0 1rem; padding-top: .6rem; border-top: 1px solid var(--line); font-size: .9rem; color: var(--muted); }
+
+/* Each sequence's id (data-alg="case:hash", the alg database's id) in small grey after it, so a
+   reader can name a sequence; on screen only (Boaz, 2026-12-21). */
+@media screen {
+  code[data-alg]::after { content: attr(data-alg); margin-left: .45em; font-size: .72em; color: var(--muted);
+    font-family: system-ui, sans-serif; white-space: nowrap; }
+}
