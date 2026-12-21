@@ -24,6 +24,7 @@ Still to do, in order:
 5. Step 2 with two or more tiles down and a tile flat on yellow: done on the page (branch, see "Step 2 on the page"); waiting for the watcher's 1000-cube run and Boaz's review.
 6. Step 4's pictures redrawn as front-right cube views with arrows, no back-face moves.
 7. The cheat sheet, only after Boaz says the guide is finished. It has steps 1 to 4 and 5a (four cases and the front-turn rule written `F'`…`F`, unmerged, also correct); it will need 5b, 5c, 5d, the merged `Fw` forms and the other changes above.
+8. **Open question (Boaz, 2026-12-21): would swapping steps 3 and 4 reduce the number of turns?** That is, put the long tiles home (step 4) right after step 2, before finishing the 3x3 (step 3). Not answered yet. Known so far: the swaps are no shorter that way (nothing under 7 moves swaps tiles on neighbouring faces, even with only the yellow layer kept; see step 4 below). Still to check: whether step 3's sequences can be done with the tiles home (none blocked), and the total turns of steps 3 + 4 in each order, counted on real cubes (a run for the watcher).
 
 How Boaz works (keep to it): short answers, lead with the moves; fewest cases to remember (a set-up turn plus a known case, `f F` written `Fw`); source piece brought to the front, no back-face moves; draw the goal first; never guess a case without a photo; preview before `main`; mark what he has tried.
 
