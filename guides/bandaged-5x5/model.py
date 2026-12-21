@@ -1433,17 +1433,24 @@ STEP2_FIG_MAKE = {
     "flat-yellow": ("l'", "l", ("F", "L")),              # flat on yellow, its end at the back edge
     "lying": ("F d F'", "F d' F'", ("F", "R")),          # lying on the right face, touching the back edge
 }
+# The mirror of each picture (place on the other side of centre), given in the page's captions.
+STEP2_FIG_MIRROR = {
+    "standing": ("l2 Dw2", "Dw2 l2", ("F", "L")),
+    "flat": ("r'", "r", ("F", "R")),
+    "flat-yellow": ("r", "r'", ("F", "R")),
+    "lying": ("F' d' F", "F' d F", ("F", "L")),
+}
 
 
 def check_step2_fig():
-    for name, (make, seq, place) in STEP2_FIG_MAKE.items():
+    for name, (make, seq, place) in list(STEP2_FIG_MAKE.items()) + list(STEP2_FIG_MIRROR.items()):
         b = run(make, SOLVED, BARS, check=True)
         e = step2_empties(b)
         assert place in e and (name == "lying" or STEP2_PAIR[place] in e), name
         a = run(seq, b, BARS, check=True)
         assert a == SOLVED, name
     print("ok  step 2 phase 1 pictures: each easy move takes its example tile up (" + ", ".join(
-        v[1] for v in STEP2_FIG_MAKE.values()) + ")")
+        v[1] for v in STEP2_FIG_MAKE.values()) + "; mirrors " + ", ".join(v[1] for v in STEP2_FIG_MIRROR.values()) + ")")
 
 
 def step2_family(seq):

@@ -1,7 +1,7 @@
 {
- "version": "b383b9e9",
+ "version": "8f9760af",
  "steps": {
-  "2": "36d3f4fc",
+  "2": "58f651e5",
   "3": "734f1057",
   "4": "be16b8af",
   "5a": "3979525d",
@@ -51,6 +51,62 @@
    "name": "one tile down, place left of centre, tile flat",
    "moves": "Fw' d' Fw",
    "secret": "4333923d"
+  },
+  {
+   "step": "2",
+   "id": "s2-p1-standing-R",
+   "name": "phase 1, tile standing, place right of centre",
+   "moves": "Dw2 r2",
+   "secret": "24a38c9f"
+  },
+  {
+   "step": "2",
+   "id": "s2-p1-flat-L",
+   "name": "phase 1, tile flat, place left of centre",
+   "moves": "l'",
+   "secret": "228d168f"
+  },
+  {
+   "step": "2",
+   "id": "s2-p1-flat-yellow-L",
+   "name": "phase 1, tile flat-yellow, place left of centre",
+   "moves": "l",
+   "secret": "da10e332"
+  },
+  {
+   "step": "2",
+   "id": "s2-p1-lying-R",
+   "name": "phase 1, tile lying, place right of centre",
+   "moves": "F d' F'",
+   "secret": "ba7d0fff"
+  },
+  {
+   "step": "2",
+   "id": "s2-p1-standing-L",
+   "name": "phase 1, tile standing, place left of centre",
+   "moves": "Dw2 l2",
+   "secret": "bffcbaa4"
+  },
+  {
+   "step": "2",
+   "id": "s2-p1-flat-R",
+   "name": "phase 1, tile flat, place right of centre",
+   "moves": "r",
+   "secret": "07ea4329"
+  },
+  {
+   "step": "2",
+   "id": "s2-p1-flat-yellow-R",
+   "name": "phase 1, tile flat-yellow, place right of centre",
+   "moves": "r'",
+   "secret": "b6633d16"
+  },
+  {
+   "step": "2",
+   "id": "s2-p1-lying-L",
+   "name": "phase 1, tile lying, place left of centre",
+   "moves": "F' d F",
+   "secret": "2c595cbb"
   },
   {
    "step": "2",

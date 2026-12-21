@@ -47,6 +47,8 @@ def cases():
 
     for (kind, side), (_, seq) in m.STEP2.items():
         add("2", f"s2-{kind}-{side}", f"one tile down, place {'right' if side == 'R' else 'left'} of centre, tile {kind}", seq)
+    for name, (_, seq, (_, side)) in list(m.STEP2_FIG_MAKE.items()) + list(m.STEP2_FIG_MIRROR.items()):
+        add("2", f"s2-p1-{name}-{side}", f"phase 1, tile {name}, place {'right' if side == 'R' else 'left'} of centre", seq)
     add("2", "s2-two", "two tiles down (Boaz's photo)", m.STEP2_TWO)
     for name, seq in m.STEP3:
         add("3", "s3-" + re.sub(r"[^a-z0-9]+", "-", name).strip("-"), name, seq)

@@ -17,6 +17,10 @@ Two sessions edit this file (step 2, and the rest of the guide): each changes on
 | Step | Case | Moves | Boaz's cube |
 |---|---|---|---|
 | 1 | Yellow layer: the 3x3 beginner guide's steps 1-2, every letter two-layer | (beginner guide, `w` form) | Step done |
+| 2 | Phase 1 (partner empty), tile standing, place right / left | `Dw2 r2` / `Dw2 l2` | Not tried |
+| 2 | Phase 1, tile flat on white, place left / right | `l'` / `r` | Not tried |
+| 2 | Phase 1, tile flat on yellow, place left / right | `l` / `r'` | Not tried |
+| 2 | Phase 1, tile lying on the side face at the back, place right / left | `F d' F'` / `F' d F` | Not tried |
 | 2 | One tile down, place right of centre, tile standing | `r Dw2 r' Dw2 r'` | Step done; 2 of the 6 one-tile cases worked (2026-12-20: "Done it works", "Case 2 works"), which two isn't recorded |
 | 2 | One tile down, right, tile lying across row 4 | `Dw F d' F'` | (see above) |
 | 2 | One tile down, right, tile flat on white | `Fw d Fw'` | (see above) |
