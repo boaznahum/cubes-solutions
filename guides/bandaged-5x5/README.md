@@ -16,6 +16,8 @@ Page: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/ (all step
 
 On `main` now (commit 840250f, live): steps 1, 3, 4; step 2 with one tile down (six cases); step 5's plan, 5a (four cases plus the front-turn rule with `Fw`) and 5b (two cases, cube turned over). Every sequence is checked on the model (`python3 model.py` passes, `tools/guide-check.py` all OK).
 
+**Yellow side first (2026-12-21 night, Boaz: "I want to finish the yellow layer before doing 3x3"):** the page order is now 1 yellow layer, 2 long tiles up, 3 long tiles home, **4 yellow centres** (was 5a), **5 finish the 3x3** (was 4; ends turned over), **6 small pieces**: 6a side edges, 6b white edges (+ parity), 6c last centres (were 5b-5d). Same moves. Measured (`tools/bandaged-5x5/yellow_centres_first.py`, 30 real scrambles): never blocked, finishing the 3x3 keeps the yellow centres, same turns (156.8 vs 156.4 for the two steps), one cube flip fewer. Model check `check_step5a_first`. Alg ids follow the page: `s4-*` yellow centres, `s5-*` finish the 3x3, `s6a-*`/`s6b-*`/`s6c-*`. Model, figures and `solve_test.py` function names keep the old numbers (`STEP5A`, `step5a`, `goal5b.svg`...). Picture files `s5a-*`, `goal5b/5c/5d` keep their names; `goal4.svg` is now the yellow-centres goal and `goal5.svg` the 3x3 goal. Sections below written before this use the old numbers.
+
 **Steps 3 and 4 swapped (2026-12-21 night, Boaz: "Any way swap"):** the page's step 3 is now the long tiles home (right after step 2, only the yellow layer kept) and step 4 is finish the 3x3. Same moves, same turns; plus a new case, two swaps at once `f2 Uw' f2 Uw f2` (`s3-two-swaps`; model's `STEP4_DOUBLE`, mean turns for this step over all 576 tile orders 22.2 -> 16.6). In `model.py` the tables keep their old names (`STEP3` = finish the 3x3, `STEP4` = tiles home); `algs.py` labels them by the page's numbers (ids `s3-*` = swaps, `s4-*` = finish the 3x3). `solve_test.py`'s `step3` / `step4` follow the page. Every `y` on the page now says which way it turns (Boaz: he always forgets). The plan list below still uses the old numbering.
 
 ## Open issues (updated 2026-12-21 evening)
@@ -33,7 +35,7 @@ All steps are on `main`. The watcher's strict test (page algs only, each checked
 **Step 2 (step 2 session's):**
 
 5. The list's gaps: closed 2026-12-21 night (Pictures 10-12, one more rule on Pictures 2 and 10). The watcher's run: 25,000 of 25,000 real cubes finish, and 10,000 of 10,000 runs with other reader choices; nothing stuck, no loop.
-6. A tile up the wrong way round: the model counts its place as empty, and the list pushes it out (every test cube ends with all 8 tiles the right way). The page doesn't say so yet, and a reader may take that place for full ("you better push it out", undecided).
+6. A tile up the wrong way round: can't happen. A tile is an edge half joined to an X-centre; the edge half only fits at the top edge and the X-centre in row 2, so a tile standing in a place is always the right way round (checked on the model, 150 cubes followed through the list, every place after every move). A tile on the wrong face is fine: step 3 sorts the colours. If Boaz sees one that looks wrong, ask for a photo.
 7. Boaz's held question: why no case for a tile standing right under the empty place (Picture 7b covers it).
 
 **Steps 3-5 (the other session's):**

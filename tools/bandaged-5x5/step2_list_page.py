@@ -73,10 +73,12 @@ def section():
   </ol>
 ''' + BACK + '''  <p>Two kinds of pictures: ''' + KIND["up"] + ''' one more tile up, and ''' + KIND["clear"] + ''' it moves a tile so that a picture above can work.</p>
   <p><strong>Cyan outline:</strong> an empty place, where a tile goes. <strong>Red outline:</strong> a tile lying there blocks the moves. The left, back and bottom faces float next to the cube, seen through it. Each picture shows one side; the other side is its mirror, with its own moves under it.</p>
+  <p><strong>A tile standing in a place is always the right way round. If its colour is wrong for that face, leave it: step 3 sorts the colours.</strong></p>
   <p>''' + CHECKED + ''' <strong>Not confirmed on the real puzzle.</strong> Nothing in the list fits? Send a photo: the list has a gap.</p>
 ''' + BACK]
     for num, kd, title, algs in M.STEP2_LIST:
-        out.append(f'\n  <h3 id="step2-p{num}">Picture {num}: {html.escape(title[0].lower() + title[1:])}</h3>\n')
+        # h4, not h3: the pictures stay out of the contents box (Boaz 2026-12-21: "each move in step two is now in the toc")
+        out.append(f'\n  <h4 id="step2-p{num}">Picture {num}: {html.escape(title[0].lower() + title[1:])}</h4>\n')
         out.append(f'  <p>{KIND[kd]}</p>\n  <p>{html.escape(LOOK[num])}</p>\n')
         figs = []
         one = M.STEP2_LIST_ONE_DRAWING.get(num)
@@ -105,9 +107,9 @@ start = page.index('  <p><strong>The plan.</strong>') if '<p><strong>The plan.</
     else page.index('  <p><strong>The loop.</strong>')
 end = page.index('  <h2 id="step3">')
 page = page[:start] + section() + "\n" + page[end:]
-toc = "".join(f'<li><a href="#step2-p{n}">Picture {n}: {html.escape(t[0].lower() + t[1:])}</a></li>' for n, _, t, _ in M.STEP2_LIST)
-page = re.sub(r'(<li><a href="#step2">Step 2: the long tiles up</a>\n\s*<ol>).*?(</ol></li>)',
-              lambda m: m.group(1) + toc + m.group(2), page, count=1, flags=re.S)
+# Step 2 is one line in the contents (no picture entries); drop a nested list if an old page has one
+page = re.sub(r'(<li><a href="#step2">Step 2: the long tiles up</a>)\n\s*<ol>.*?</ol>(</li>)',
+              lambda m: m.group(1) + m.group(2), page, count=1, flags=re.S)
 page = page.replace("  <p>Step 2 with two or more tiles down has one case so far.</p>\n", "")
 open("index.html", "w", encoding="utf-8").write(page)
 print("step 2 written:", len(M.STEP2_LIST), "pictures")

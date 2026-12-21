@@ -34,18 +34,18 @@ def whole(slots):
 def checks():
     out = {}
     # step 4 (finish the 3x3; page order since 2026-12-21), held white up; big-3x3 cells. Only the cases one "and" list can say.
-    out["s4-middle-layer-edge-to-the-right"] = ["F13 = F", "U53 = R"]
-    out["s4-middle-layer-edge-to-the-left"] = ["F13 = F", "U53 = L"]
-    out["s4-white-cross-line"] = ["U31 = U", "U35 = U", "U13 != U", "U53 != U"]
-    out["s4-white-cross-dot-or"] = ["U13 = U", "U31 = U", "U35 != U", "U53 != U"]     # the L; a dot is an "or"
-    out["s4-twist-a-white-corner"] = ["U55 != U"]
+    out["s5-middle-layer-edge-to-the-right"] = ["F13 = F", "U53 = R"]
+    out["s5-middle-layer-edge-to-the-left"] = ["F13 = F", "U53 = L"]
+    out["s5-white-cross-line"] = ["U31 = U", "U35 = U", "U13 != U", "U53 != U"]
+    out["s5-white-cross-dot-or"] = ["U13 = U", "U31 = U", "U35 != U", "U53 != U"]     # the L; a dot is an "or"
+    out["s5-twist-a-white-corner"] = ["U55 != U"]
     # top corners to their places: one in place at the front right, the others not; the first one also
     # when none is in place ("do it once from any side")
-    out["s4-white-corners-three-round"] = [["place U55", "not place U51"],
+    out["s5-white-corners-three-round"] = [["place U55", "not place U51"],
                                            ["not place U55", "not place U51", "not place U11", "not place U15"]]
-    out["s4-white-corners-three-round-the-other-way"] = ["place U55", "not place U51"]
+    out["s5-white-corners-three-round-the-other-way"] = ["place U55", "not place U51"]
     cross = ["U13 = U", "U31 = U", "U35 = U", "U53 = U"]      # the swap: the cross made, its side colours not all lined up
-    out["s4-white-cross-swap-two-edges"] = [cross + [f"{f}13 != {f}"] for f in "FRBL"]
+    out["s5-white-cross-swap-two-edges"] = [cross + [f"{f}13 != {f}"] for f in "FRBL"]
     # step 3 (tiles home; page order since 2026-12-21): the tile in front belongs on the other face of the swap
     for name, ((f1, s1), (f2, s2)) in m.STEP4_SWAP.items():
         cid = "s3-" + name.replace(": ", "-").replace(" ", "-")
@@ -58,58 +58,58 @@ def checks():
     # 5a: a yellow piece at the source; the target top spot not yellow
     for name, k, src, tgt, seq in m.STEP5A:
         face = "F" if src[2] == 2 else "D"
-        out["s5a-" + name] = [f"{cl(src, face)} = U", f"{cl(tgt, 'U')} != U"]
+        out["s4-" + name] = [f"{cl(src, face)} = U", f"{cl(tgt, 'U')} != U"]
     # 5b (white up): the half in the top edge in front, its front colour the front's, top colour the side's
     for name, spot, dest, seq in m.STEP5B:
         side = "R" if dest[0] > 0 else "L"
-        out["s5b-" + name] = [f"{cl(spot, 'F')} = F", f"{cl(spot, 'U')} = {side}"]
+        out["s6a-" + name] = [f"{cl(spot, 'F')} = F", f"{cl(spot, 'U')} = {side}"]
     # 5c: a half of the front edge (white + the front's colour) at `from`, white on top (way 1) or on the side
     sideface = lambda slot: slot[0]
     for name, seq, way, frm, to in m.STEP5C:
         p = m.SLOT5C[frm]
         top, side = (f"{cl(p, 'U')} = U", f"{cl(p, sideface(frm))} = F") if way == 1 else \
                     (f"{cl(p, sideface(frm))} = U", f"{cl(p, 'U')} = F")
-        out["s5c-" + name.replace("'", "m")] = [top, side]
+        out["s6b-" + name.replace("'", "m")] = [top, side]
     for name, setup, seq, way, frm, to in m.STEP5C_LAST:
         p = m.SLOT5C[frm]
         good = "BR" if to == "FR" else "BL"
         top, side = (f"{cl(p, 'U')} = U", f"{cl(p, frm[0])} = F") if way == 1 else \
                     (f"{cl(p, frm[0])} = U", f"{cl(p, 'U')} = F")
-        out["s5c-" + name.replace("'", "m")] = [top, side] + whole([good]) + whole(["LF", "LB", "RF", "RB"])
+        out["s6b-" + name.replace("'", "m")] = [top, side] + whole([good]) + whole(["LF", "LB", "RF", "RB"])
     # 5c parity: 6 of the 8 white halves home, 2 not (in one edge, or in two: both happen)
     keys = list(m.SLOT5C)
     top = {k: cl(m.SLOT5C[k], "U") for k in keys}
-    out["s5c-parity"] = [[f"not home {top[a]}", f"not home {top[b]}"] + [f"home {top[k]}" for k in keys if k not in (a, b)]
+    out["s6b-parity"] = [[f"not home {top[a]}", f"not home {top[b]}"] + [f"home {top[k]}" for k in keys if k not in (a, b)]
                          for i, a in enumerate(keys) for b in keys[i + 1:]]
     # 5d: a wrong piece at the front spot, a piece of the front's colour at the top spot
     for name, spot, src, seq in m.STEP5D:
-        out["s5d-" + name.replace(" ", "-")] = [f"{spot} != F", f"{src} = F"]
+        out["s6c-" + name.replace(" ", "-")] = [f"{spot} != F", f"{src} = F"]
     return out
 
 
 def fallbacks(main):
     """The page's "or" parts: case id -> more lists, any one of which is enough."""
     out = {
-        "s4-white-cross-dot-or": [["U13 != U", "U31 != U", "U35 != U", "U53 != U"]],      # a dot
+        "s5-white-cross-dot-or": [["U13 != U", "U31 != U", "U35 != U", "U53 != U"]],      # a dot
         # middle layer: no edge on top free of white, a wrong (or flipped) edge in the front-right slot:
         # the right case lifts it out (the beginner guide gives only the right case for this)
-        "s4-middle-layer-edge-to-the-right": [["not home F35", "U53 = U"], ["not home F35", "F13 = U"]],
+        "s5-middle-layer-edge-to-the-right": [["not home F35", "U53 = U"], ["not home F35", "F13 = U"]],
         # step 4: or the other face's tile belongs in front
         "s3-left-front-and-left-face": [["L12 = F"]],
         "s3-right-front-and-right-face": [["R14 = F"]],
         # 5b: none on top, but the front-right side edge's upper half is wrong: a white half goes in
-        "s5b-right": [["not home F25", "U52 = U"], ["not home F25", "F12 = U"]],
+        "s6a-right": [["not home F25", "U52 = U"], ["not home F25", "F12 = U"]],
     }
     # 5c part 1: none in the store, a wrong half in the front edge: any picture's moves for that place
     for name, seq, way, frm, to in m.STEP5C:
-        out["s5c-" + name.replace("'", "m")] = [[f"not home {cl(m.SLOT5C[to], 'U')}"]]
+        out["s6b-" + name.replace("'", "m")] = [[f"not home {cl(m.SLOT5C[to], 'U')}"]]
     # 5c part 2: all 4 wrong: any picture's moves once
     for name, *_ in m.STEP5C_LAST:
-        out["s5c-" + name.replace("'", "m")] = [[f"not home {cl(m.SLOT5C[k], 'U')}" for k in ("FR", "FL", "BR", "BL")]
+        out["s6b-" + name.replace("'", "m")] = [[f"not home {cl(m.SLOT5C[k], 'U')}" for k in ("FR", "FL", "BR", "BL")]
                                                 + whole(["LF", "LB", "RF", "RB"])]
     # 5d: none of the front's colour on top: the case done on the face that has it sends it up
     for cid, chk in main.items():
-        if cid.startswith("s5d-"):
+        if cid.startswith("s6c-"):
             out[cid] = [[chk[0]]]
     return out
 
@@ -122,18 +122,18 @@ def combined():
 
 
 def parity_test(n=30):
-    """The parity check holds wherever the test's solver plays s5c-parity (6 of 8 home, odd)."""
+    """The parity check holds wherever the test's solver plays s6b-parity (6 of 8 home, odd)."""
     rec = []
     orig = st_.Run.play
     def play(self, seq, step, ids=None, trailing=()):
-        if ids == ["s5c-parity"]:
+        if ids == ["s6b-parity"]:
             rec.append(self.st)
         return orig(self, seq, step, ids, trailing)
     st_.Run.play = play
     for i in range(n):
         st_.follow(st_.make("tiles-up", 7, i))
     st_.Run.play = orig
-    good = sum(st_.holds(s, ALL["s5c-parity"]) for s in rec)
+    good = sum(st_.holds(s, ALL["s6b-parity"]) for s in rec)
     print(f"{'ok ' if good == len(rec) else 'BAD'} 5c parity: the check holds on {good} of the {len(rec)} parity plays "
           f"in {n} test cubes")
     return good == len(rec)
@@ -233,19 +233,19 @@ def progress(score, s, seq):
 
 
 def ids(prefix):
-    return [c for c in MOVES if c.startswith(prefix) and c != "s5c-parity"]
+    return [c for c in MOVES if c.startswith(prefix) and c != "s6b-parity"]
 
 
 def run_test(chk, rng):
     STEPS = [
         ("3", ids("s3-"), lambda: mix(m.SOLVED, ids("s3-"), rng, 6), score4),
-        ("5a", ids("s5a-"), lambda: mix(m.SOLVED, ids("s5a-"), rng, 12, ("Uw", "Uw'")), score5a),
-        ("5b", ids("s5b-"), lambda: mix(S0, ids("s5b-") + ids("s5c-") + ids("s5d-"), rng, 14, ("U", "U'")), score5b),
-        ("5c part 1", [c for c in ids("s5c-") if "-S" not in c],
-         lambda: mix(S0, [c for c in ids("s5c-") if "-S" not in c] + ids("s5d-"), rng, 14), score5c1),
-        ("5c part 2", [c for c in ids("s5c-") if "-S" in c],
-         lambda: mix(S0, [c for c in ids("s5c-") if "-S" in c], rng, 10, ys=("", "y2")), score5c),
-        ("5d", ids("s5d-"), lambda: mix(S0, ids("s5d-"), rng, 14, ("U", "U'")), score5d),
+        ("4", ids("s4-"), lambda: mix(m.SOLVED, ids("s4-"), rng, 12, ("Uw", "Uw'")), score5a),
+        ("6a", ids("s6a-"), lambda: mix(S0, ids("s6a-") + ids("s6b-") + ids("s6c-"), rng, 14, ("U", "U'")), score5b),
+        ("5c part 1", [c for c in ids("s6b-") if "-S" not in c],
+         lambda: mix(S0, [c for c in ids("s6b-") if "-S" not in c] + ids("s6c-"), rng, 14), score5c1),
+        ("5c part 2", [c for c in ids("s6b-") if "-S" in c],
+         lambda: mix(S0, [c for c in ids("s6b-") if "-S" in c], rng, 10, ys=("", "y2")), score5c),
+        ("6c", ids("s6c-"), lambda: mix(S0, ids("s6c-"), rng, 14, ("U", "U'")), score5d),
     ]
     ok = True
     for step, cs, make, score in STEPS:
@@ -261,7 +261,7 @@ def run_test(chk, rng):
                     used[cid] += 1
                     if not progress(score, s, seq):
                         bad.append((cid, seq))
-            if sc < score(m.SOLVED if step in ("3", "5a") else S0):
+            if sc < score(m.SOLVED if step in ("3", "4") else S0):
                 unfinished += 1
                 nocase += not any_case
         ok &= not bad
@@ -276,8 +276,8 @@ def corners_test(n=300):
     """Step 4 (finish the 3x3), top corners (held white up, the cross lined up): the checks say yes exactly where the
     beginner rule does, and following them puts every corner in its place."""
     rng = random.Random(1)
-    A, B = MOVES["s4-white-corners-three-round"], MOVES["s4-white-corners-three-round-the-other-way"]
-    ca, cb = ALL["s4-white-corners-three-round"], ALL["s4-white-corners-three-round-the-other-way"]
+    A, B = MOVES["s5-white-corners-three-round"], MOVES["s5-white-corners-three-round-the-other-way"]
+    ca, cb = ALL["s5-white-corners-three-round"], ALL["s5-white-corners-three-round-the-other-way"]
     corners = ("U55", "U51", "U11", "U15")
     bad = done = views = 0
     for _ in range(n):

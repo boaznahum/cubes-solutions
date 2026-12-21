@@ -37,14 +37,14 @@ def one(a):
     r = T.Run(T.make("full", seed, i))
     steps = {}
     try:
-        for name, f in (("1", T.step1), ("2", step2), ("3", T.step3), ("4", T.step4), ("5a", T.step5a)):
+        for name, f in (("1", T.step1), ("2", step2), ("3", T.step3), ("4", T.step5a), ("5", T.step4)):
             n0 = r.n
             gap = f(r)
             if gap:
                 return i, "stuck", f"step {name}: {gap}", steps
             steps[name] = r.n - n0
         r.st = m.run(m.HOLD5B, r.st)
-        for name, f in (("5b", T.step5b), ("5c", T.step5c), ("5d", T.step5d)):
+        for name, f in (("6a", T.step5b), ("6b", T.step5c), ("6c", T.step5d)):
             n0 = r.n
             f(r)
             steps[name] = r.n - n0

@@ -1,5 +1,7 @@
 # Bandaged 5x5: every sequence and whether it works on Boaz's cube
 
+Step numbers follow the page (2026-12-21: 4 = yellow centres, was 5a; 5 = finish the 3x3, was 4; 6a-6c = was 5b-5d).
+
 The one place for the status of each sequence. Every sequence on the page is checked on the model (`python3 model.py`); this table says what happened on **Boaz's real cube**.
 
 **Keep it up to date:** when Boaz tries a sequence, or a sequence is added, changed or removed on the page, change its row here in the same commit (and the page's status line for that section). Write the date and Boaz's words when he reports.
@@ -40,25 +42,25 @@ Two sessions edit this file (step 2, and the rest of the guide): each changes on
 | 3 | Swap front and back, right of centre | `F2 l2 F2` | Step done (in the old order, after the 3x3) |
 | 3 | Swap front and right face, right of centre | `F Uw' F l2 F' Uw F'` | Step done (in the old order, after the 3x3) |
 | 3 | Two swaps at once: left of centre front and right face, right of centre back and left face (new 2026-12-21) | `f2 Uw' f2 Uw f2` | Not tried |
-| 4 | Middle layer, edge to the right | `Uw Rw Uw' Rw' Uw' Fw' Uw Fw` | Step done |
-| 4 | Middle layer, edge to the left | `Uw' Lw' Uw Lw Uw Fw Uw' Fw'` | Step done |
-| 4 | Top cross: a line | `Fw Rw Uw Rw' Uw' Fw'` | Step done |
-| 4 | Top cross: a dot or an L | `Fw Uw Rw Uw' Rw' Fw'` | Step done |
-| 4 | Top cross: side colours (swap front and left edges) | `Rw Uw Rw' Uw Rw Uw2 Rw' Uw` | Step done |
-| 4 | Top corners to their places | `Uw Rw Uw' Lw' Uw Rw' Uw' Lw` | Step done |
-| 4 | Top corners, the other way round | `Lw' Uw Rw Uw' Lw Uw Rw' Uw'` | Step done |
-| 4 | Turn a top corner | `(Rw' Dw' Rw Dw) ×2` | Step done |
-| 5a | Yellow centre: X on the front | `D' r D f' D' r' D f` | Step done (2026-12-20: "I finished !!!") |
-| 5a | Yellow centre: T on the front | `D M' D' f D M D' f'` | Step done |
-| 5a | Yellow centre: X on white | `f2 Dw' r Dw f2 Dw' r' Dw` | Step done |
-| 5a | Yellow centre: T on white | `D2 Lw2 f2 Lw2 D2 Lw2 f2 Lw2` | Step done |
-| 5a | Front-turn variants (set-up `F'`/`F`, last `f` + turn back = `Fw`) | `F' D' r D f' D' r' D Fw`, `F D M' D' f D M D' Fw'`, `F' D M' D' f' D M D' Fw` | Step done |
-| 5b | Side edge, one way | `U' f U F' U' f' U F` | **Works** (2026-12-20: "Both works") |
-| 5b | Side edge, the mirror | `U f' U' F U f U' F'` | **Works** |
-| 5c | Part 1, front and back edges (and backwards) | `R' F R f R' F' R f'`, `f R' F R f' R' F' R`, `L F' L' b L F L' b'`, `b L F' L' b' L F L'`, `R' F R b' R' F' R b`, `b' R' F R b R' F' R`, `L F' L' f' L F L' f`, `f' L F' L' f L F L'` | Not tried |
-| 5c | Part 2, left and right edges (set-up `r' U' r` / `l U l'` around part 1) | `r' U' r R' F R f R' F' R f' r' U r`, `r' U' r f R' F R f' R' F' R r' U r`, `l U l' L F' L' f' L F L' f l U' l'`, `l U l' f' L F' L' f L F L' l U' l'` | Not tried |
-| 5c | Parity: two halves swapped | `u`, then 5b again, then 5c again | Not tried |
-| 5d | Last centres, one shape and its variants | `U f u' f' U' f u f'`, `U' f' u f U f' u' f`, `U f E f' U' f E' f'`, `U' f' E' f U f' E f`, `U S u' S' U' S u S'` | Not tried |
+| 4 | Yellow centre: X on the front | `D' r D f' D' r' D f` | Step done (2026-12-20: "I finished !!!") |
+| 4 | Yellow centre: T on the front | `D M' D' f D M D' f'` | Step done |
+| 4 | Yellow centre: X on white | `f2 Dw' r Dw f2 Dw' r' Dw` | Step done |
+| 4 | Yellow centre: T on white | `D2 Lw2 f2 Lw2 D2 Lw2 f2 Lw2` | Step done |
+| 4 | Front-turn variants (set-up `F'`/`F`, last `f` + turn back = `Fw`) | `F' D' r D f' D' r' D Fw`, `F D M' D' f D M D' Fw'`, `F' D M' D' f' D M D' Fw` | Step done |
+| 5 | Middle layer, edge to the right | `Uw Rw Uw' Rw' Uw' Fw' Uw Fw` | Step done |
+| 5 | Middle layer, edge to the left | `Uw' Lw' Uw Lw Uw Fw Uw' Fw'` | Step done |
+| 5 | Top cross: a line | `Fw Rw Uw Rw' Uw' Fw'` | Step done |
+| 5 | Top cross: a dot or an L | `Fw Uw Rw Uw' Rw' Fw'` | Step done |
+| 5 | Top cross: side colours (swap front and left edges) | `Rw Uw Rw' Uw Rw Uw2 Rw' Uw` | Step done |
+| 5 | Top corners to their places | `Uw Rw Uw' Lw' Uw Rw' Uw' Lw` | Step done |
+| 5 | Top corners, the other way round | `Lw' Uw Rw Uw' Lw Uw Rw' Uw'` | Step done |
+| 5 | Turn a top corner | `(Rw' Dw' Rw Dw) ×2` | Step done |
+| 6a | Side edge, one way | `U' f U F' U' f' U F` | **Works** (2026-12-20: "Both works") |
+| 6a | Side edge, the mirror | `U f' U' F U f U' F'` | **Works** |
+| 6b | Part 1, front and back edges (and backwards) | `R' F R f R' F' R f'`, `f R' F R f' R' F' R`, `L F' L' b L F L' b'`, `b L F' L' b' L F L'`, `R' F R b' R' F' R b`, `b' R' F R b R' F' R`, `L F' L' f' L F L' f`, `f' L F' L' f L F L'` | Not tried |
+| 6b | Part 2, left and right edges (set-up `r' U' r` / `l U l'` around part 1) | `r' U' r R' F R f R' F' R f' r' U r`, `r' U' r f R' F R f' R' F' R r' U r`, `l U l' L F' L' f' L F L' f l U' l'`, `l U l' f' L F' L' f L F L' l U' l'` | Not tried |
+| 6b | Parity: two halves swapped | `u`, then 6a again, then 6b again | Not tried |
+| 6c | Last centres, one shape and its variants | `U f u' f' U' f u f'`, `U' f' u f U f' u' f`, `U f E f' U' f E' f'`, `U' f' E' f U f' E f`, `U S u' S' U' S u S'` | Not tried |
 
 ## Not on the page
 
