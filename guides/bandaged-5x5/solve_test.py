@@ -1,7 +1,7 @@
 """Solve random bandaged 5x5s with the page's algs only (ALG-RULES.md, rule 4).
 
     python3 solve_test.py                 # 10, 100, 1000 cubes of each kind
-    python3 solve_test.py 5000
+    python3 solve_test.py 5000 --progress progress.txt   # the bar also in a file, open it while it runs
     python3 solve_test.py 10 100 --seed 3 --no-cache
     python3 solve_test.py --replay full:1:7          # one cube, with the ids it used
 
@@ -539,9 +539,14 @@ def code_key():
     return h.hexdigest()[:12]
 
 
+PROGRESS_FILE = None     # --progress FILE: the bar also goes to this file, rewritten at every 1%
+PROGRESS_DONE = []       # finished runs, kept at the top of that file
+
+
 class Progress:
     """A progress bar on stderr: share done, cubes, time so far and time left. On a terminal it
-    redraws one line; in a log (CI) it prints a line at every 10%."""
+    redraws one line; in a log (CI) it prints a line at every 10%. With --progress FILE it also
+    rewrites FILE at every 1%, so someone can open it while the test runs."""
     def __init__(self, label, n):
         self.label, self.n, self.k, self.t0 = label, n, 0, time.time()
         self.tty = sys.stderr.isatty()
@@ -558,6 +563,9 @@ class Progress:
     def step(self):
         self.k += 1
         pct = 100 * self.k // self.n
+        if PROGRESS_FILE and (pct != self.last or self.k == self.n):
+            with open(PROGRESS_FILE, "w") as f:
+                f.write("\n".join(PROGRESS_DONE + [self.line(), time.strftime("updated %H:%M:%S UTC", time.gmtime())]) + "\n")
         if self.tty:
             if pct != self.last or self.k == self.n:
                 sys.stderr.write("\r" + self.line())
@@ -568,6 +576,7 @@ class Progress:
         self.last = pct
 
     def done(self):
+        PROGRESS_DONE.append(self.line())
         if self.tty:
             sys.stderr.write("\r" + " " * 90 + "\r")
             sys.stderr.flush()
@@ -605,6 +614,9 @@ def main():
         return
     seed = int(args[args.index("--seed") + 1]) if "--seed" in args else 1
     use_cache = "--no-cache" not in args
+    global PROGRESS_FILE
+    if "--progress" in args:
+        PROGRESS_FILE = args[args.index("--progress") + 1]
     sizes = [int(a) for k, a in enumerate(args) if a.isdigit() and (k == 0 or args[k - 1] != "--seed")] or [10, 100, 1000]
     key = code_key()
     cache = {}
