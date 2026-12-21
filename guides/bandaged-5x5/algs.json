@@ -1,12 +1,12 @@
 {
- "version": "e36b3a00",
+ "version": "9502c635",
  "steps": {
   "2": "d0206860",
   "3": "dff39c25",
   "4": "3575aa37",
   "5a": "77510725",
   "5b": "de09a362",
-  "5c": "0e061b05",
+  "5c": "3410d287",
   "5d": "a807e2dd"
  },
  "cases": [
@@ -811,13 +811,18 @@
      "y"
     ],
     "setup": [],
-    "when": "Part 1: a half of the front edge in the right edge, front half, white on the side; goes to the front edge's right half",
+    "when": "Part 1: a half of the front edge in the right edge, front half, white on the side; goes to the front edge's right half. Or none in the store and the front edge's right half wrong",
     "check": [
-     "R12 = U",
-     "U45 = F"
+     [
+      "R12 = U",
+      "U45 = F"
+     ],
+     [
+      "not home U54"
+     ]
     ]
    },
-   "secret": "550d4f83"
+   "secret": "d27515a1"
   },
   {
    "step": "5c",
@@ -830,13 +835,18 @@
      "y"
     ],
     "setup": [],
-    "when": "Part 1: a half of the front edge in the right edge, back half, white on top; goes to the front edge's right half",
+    "when": "Part 1: a half of the front edge in the right edge, back half, white on top; goes to the front edge's right half. Or none in the store and the front edge's right half wrong",
     "check": [
-     "U25 = U",
-     "R14 = F"
+     [
+      "U25 = U",
+      "R14 = F"
+     ],
+     [
+      "not home U54"
+     ]
     ]
    },
-   "secret": "26751ec7"
+   "secret": "d53053f4"
   },
   {
    "step": "5c",
@@ -849,13 +859,18 @@
      "y"
     ],
     "setup": [],
-    "when": "Part 1: a half of the front edge in the left edge, back half, white on the side; goes to the front edge's right half",
+    "when": "Part 1: a half of the front edge in the left edge, back half, white on the side; goes to the front edge's right half. Or none in the store and the front edge's right half wrong",
     "check": [
-     "L12 = U",
-     "U21 = F"
+     [
+      "L12 = U",
+      "U21 = F"
+     ],
+     [
+      "not home U54"
+     ]
     ]
    },
-   "secret": "17d38f4b"
+   "secret": "3073c811"
   },
   {
    "step": "5c",
@@ -892,13 +907,18 @@
      "y"
     ],
     "setup": [],
-    "when": "Part 1: a half of the front edge in the left edge, front half, white on the side; goes to the front edge's left half",
+    "when": "Part 1: a half of the front edge in the left edge, front half, white on the side; goes to the front edge's left half. Or none in the store and the front edge's left half wrong",
     "check": [
-     "L14 = U",
-     "U41 = F"
+     [
+      "L14 = U",
+      "U41 = F"
+     ],
+     [
+      "not home U52"
+     ]
     ]
    },
-   "secret": "b7a69062"
+   "secret": "0f58b1b7"
   },
   {
    "step": "5c",
@@ -911,13 +931,18 @@
      "y"
     ],
     "setup": [],
-    "when": "Part 1: a half of the front edge in the left edge, back half, white on top; goes to the front edge's left half",
+    "when": "Part 1: a half of the front edge in the left edge, back half, white on top; goes to the front edge's left half. Or none in the store and the front edge's left half wrong",
     "check": [
-     "U21 = U",
-     "L12 = F"
+     [
+      "U21 = U",
+      "L12 = F"
+     ],
+     [
+      "not home U52"
+     ]
     ]
    },
-   "secret": "9aea8cd2"
+   "secret": "e1928d1e"
   },
   {
    "step": "5c",
@@ -930,13 +955,18 @@
      "y"
     ],
     "setup": [],
-    "when": "Part 1: a half of the front edge in the right edge, back half, white on the side; goes to the front edge's left half",
+    "when": "Part 1: a half of the front edge in the right edge, back half, white on the side; goes to the front edge's left half. Or none in the store and the front edge's left half wrong",
     "check": [
-     "R14 = U",
-     "U25 = F"
+     [
+      "R14 = U",
+      "U25 = F"
+     ],
+     [
+      "not home U52"
+     ]
     ]
    },
-   "secret": "e20e4db6"
+   "secret": "9623c6da"
   },
   {
    "step": "5c",
@@ -994,23 +1024,39 @@
      "y"
     ],
     "setup": [],
-    "when": "Part 2: good half at the back right; the half for the front's right half in the front edge, left half, white on the side",
+    "when": "Part 2: good half at the back right; the half for the front's right half in the front edge, left half, white on the side. Or all 4 wrong: once",
     "check": [
-     "F12 = U",
-     "U52 = F",
-     "U14 = U",
-     "B12 = B",
-     "U41 = U",
-     "L14 = L",
-     "U21 = U",
-     "L12 = L",
-     "U45 = U",
-     "R12 = R",
-     "U25 = U",
-     "R14 = R"
+     [
+      "F12 = U",
+      "U52 = F",
+      "U14 = U",
+      "B12 = B",
+      "U41 = U",
+      "L14 = L",
+      "U21 = U",
+      "L12 = L",
+      "U45 = U",
+      "R12 = R",
+      "U25 = U",
+      "R14 = R"
+     ],
+     [
+      "not home U54",
+      "not home U52",
+      "not home U14",
+      "not home U12",
+      "U41 = U",
+      "L14 = L",
+      "U21 = U",
+      "L12 = L",
+      "U45 = U",
+      "R12 = R",
+      "U25 = U",
+      "R14 = R"
+     ]
     ]
    },
-   "secret": "0b8fcacb"
+   "secret": "21d9ae41"
   },
   {
    "step": "5c",
@@ -1023,23 +1069,39 @@
      "y"
     ],
     "setup": [],
-    "when": "Part 2: good half at the back left; the half for the front's left half in the back edge, right half, white on top",
+    "when": "Part 2: good half at the back left; the half for the front's left half in the back edge, right half, white on top. Or all 4 wrong: once",
     "check": [
-     "U14 = U",
-     "B12 = F",
-     "U12 = U",
-     "B14 = B",
-     "U41 = U",
-     "L14 = L",
-     "U21 = U",
-     "L12 = L",
-     "U45 = U",
-     "R12 = R",
-     "U25 = U",
-     "R14 = R"
+     [
+      "U14 = U",
+      "B12 = F",
+      "U12 = U",
+      "B14 = B",
+      "U41 = U",
+      "L14 = L",
+      "U21 = U",
+      "L12 = L",
+      "U45 = U",
+      "R12 = R",
+      "U25 = U",
+      "R14 = R"
+     ],
+     [
+      "not home U54",
+      "not home U52",
+      "not home U14",
+      "not home U12",
+      "U41 = U",
+      "L14 = L",
+      "U21 = U",
+      "L12 = L",
+      "U45 = U",
+      "R12 = R",
+      "U25 = U",
+      "R14 = R"
+     ]
     ]
    },
-   "secret": "93f41f46"
+   "secret": "44094e41"
   },
   {
    "step": "5c",
@@ -1052,23 +1114,39 @@
      "y"
     ],
     "setup": [],
-    "when": "Part 2: good half at the back left; the half for the front's left half in the front edge, right half, white on the side",
+    "when": "Part 2: good half at the back left; the half for the front's left half in the front edge, right half, white on the side. Or all 4 wrong: once",
     "check": [
-     "F14 = U",
-     "U54 = F",
-     "U12 = U",
-     "B14 = B",
-     "U41 = U",
-     "L14 = L",
-     "U21 = U",
-     "L12 = L",
-     "U45 = U",
-     "R12 = R",
-     "U25 = U",
-     "R14 = R"
+     [
+      "F14 = U",
+      "U54 = F",
+      "U12 = U",
+      "B14 = B",
+      "U41 = U",
+      "L14 = L",
+      "U21 = U",
+      "L12 = L",
+      "U45 = U",
+      "R12 = R",
+      "U25 = U",
+      "R14 = R"
+     ],
+     [
+      "not home U54",
+      "not home U52",
+      "not home U14",
+      "not home U12",
+      "U41 = U",
+      "L14 = L",
+      "U21 = U",
+      "L12 = L",
+      "U45 = U",
+      "R12 = R",
+      "U25 = U",
+      "R14 = R"
+     ]
     ]
    },
-   "secret": "5fc7db02"
+   "secret": "99696789"
   },
   {
    "step": "5c",

@@ -80,12 +80,14 @@ def fallbacks(main):
         "s4-right-front-and-right-face": [["R14 = F"]],
         # 5b: none on top, but the front-right side edge's upper half is wrong: a white half goes in
         "s5b-right": [["not home F25", "U52 = U"], ["not home F25", "F12 = U"]],
-        # 5c part 1: none in the store, a wrong half in the front edge: a picture's moves for that place
-        "s5c-A": [["not home U54"]],
-        "s5c-Am": [["not home U52"]],
-        # 5c part 2: all 4 wrong: any picture's moves once
-        "s5c-S": [["not home U54", "not home U52", "not home U14", "not home U12"] + whole(["LF", "LB", "RF", "RB"])],
     }
+    # 5c part 1: none in the store, a wrong half in the front edge: any picture's moves for that place
+    for name, seq, way, frm, to in m.STEP5C:
+        out["s5c-" + name.replace("'", "m")] = [[f"not home {cl(m.SLOT5C[to], 'U')}"]]
+    # 5c part 2: all 4 wrong: any picture's moves once
+    for name, *_ in m.STEP5C_LAST:
+        out["s5c-" + name.replace("'", "m")] = [[f"not home {cl(m.SLOT5C[k], 'U')}" for k in ("FR", "FL", "BR", "BL")]
+                                                + whole(["LF", "LB", "RF", "RB"])]
     # 5d: none of the front's colour on top: the case done on the face that has it sends it up
     for cid, chk in main.items():
         if cid.startswith("s5d-"):
