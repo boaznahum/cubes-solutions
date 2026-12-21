@@ -100,6 +100,78 @@ def options(step):
     return out
 
 
+# ---------------------------------------------------------------- conditions as data
+# A case's conditions may have "check": a list of tests on the cube as the reader holds it after
+# the hold and the set-up turns (conditions.py gives the format). The solver plays a case only
+# where all of them hold. A case without "check" may be played wherever it helps, and every
+# result names those cases: their "when" isn't machine-checked yet.
+CELL = re.compile(r"([UDFBRL])([1-5])([1-5])$")
+
+
+def cell(st, name):
+    f, r, c = CELL.match(name).groups()
+    return m.facelet(st, f, int(r), int(c))
+
+
+def centre(st, f):
+    return m.facelet(st, f, 3, 3)
+
+
+BAR_SET = {frozenset(b) for b in m.BARS}
+
+
+def test(st, pred, loc_cache):
+    w = pred.split()
+    if len(w) == 3 and w[1] in ("=", "!="):
+        same = cell(st, w[0]) == centre(st, w[2])
+        return same if w[1] == "=" else not same
+    if w[0] == "tile" and len(w) == 3:
+        if "inv" not in loc_cache:
+            loc_cache["inv"] = {v: k for k, v in m.where(st).items()}    # place -> home piece
+        a, b = (m.grid_sticker(*(lambda g: (g[0], int(g[1]), int(g[2])))(CELL.match(x).groups()))[0] for x in w[1:])
+        return frozenset((loc_cache["inv"][a], loc_cache["inv"][b])) in BAR_SET
+    if w[0] in ("empty", "full") and len(w) == 3:
+        if "tp" not in loc_cache:
+            loc_cache["tp"] = set(v for v in m.tile_places(st).values() if v)
+        has = (w[1], w[2]) in loc_cache["tp"]
+        return has if w[0] == "full" else not has
+    raise ValueError(f"unknown condition test {pred!r}")
+
+
+def holds(st, preds):
+    cache = {}
+    return all(test(st, p, cache) for p in preds)
+
+
+UNCHECKED = sorted(c["id"] for c in ALLOWED if not c["conditions"].get("check"))
+
+
+def candidates(st, step):
+    """(id, move) for each allowed case of the step, in each hold and set-up its conditions
+    allow, where its check holds (cases without a check: everywhere)."""
+    out = []
+    groups = {}
+    for c in step_algs(step):
+        cd = c["conditions"]
+        groups.setdefault(("y" in cd["turns"], tuple(cd["setup"])), []).append(c)
+    for (ty, fams), cs in groups.items():
+        setups = [""]
+        for fam in fams:
+            setups = [join(x, q) for x in setups for q in [""] + powers(fam)]
+        for t in (YT if ty else [""]):
+            for su in setups:
+                pre = join(t, su)
+                if su and not m.legal(su, m.run(t, st) if t else st, m.BARS):
+                    continue
+                s1 = m.run(pre, st) if pre else st
+                for c in cs:
+                    chk = c["conditions"].get("check")
+                    if chk and not holds(s1, chk):
+                        continue
+                    out.append((c["id"], join(pre, c["moves"], inv(t))))
+    return out
+
+
 def verify(seq, step, trailing=()):
     """The ids of the algs that make up seq (whole-cube turns anywhere, each alg after its allowed
     set-up turns), or None if it isn't made of the step's allowed algs. Turns of the families in
@@ -240,14 +312,13 @@ def step1(r):
 
 def greedy(r, step, score, keep, goal, limit=40, trailing=()):
     """Play allowed moves that raise score (keeping keep), one at a time; if none, two in a row."""
-    opts = OPTS[step]
     cur = score(r.st)
     for _ in range(limit):
         if cur >= goal:
             return
         best = None
         firsts = []
-        for cid, seq in opts:
+        for cid, seq in candidates(r.st, step):
             if not m.legal(seq, r.st, m.BARS):
                 continue
             nx = m.run(seq, r.st)
@@ -258,7 +329,7 @@ def greedy(r, step, score, keep, goal, limit=40, trailing=()):
                     best = (s, [cid], seq)
         if best is None:
             for cid1, seq1, st1 in firsts:
-                for cid, seq in opts:
+                for cid, seq in candidates(st1, step):
                     if not m.legal(seq, st1, m.BARS):
                         continue
                     nx = m.run(seq, st1)
@@ -276,7 +347,6 @@ def greedy(r, step, score, keep, goal, limit=40, trailing=()):
         raise Stuck(f"step {step}: does not end (score {cur} of {goal})")
 
 
-OPTS = {s: options(s) for s in ("2", "4", "5a", "5b", "5c", "5d")}
 
 
 def step2(r):
@@ -464,6 +534,9 @@ def main():
     args = sys.argv[1:]
     print(f"cases version {DB['version']}: {len(ALLOWED)} algs on the page and in algs.json"
           + ("" if STEP1_CHECKED else "; step 1 = the linked beginner guide, not checked (no step 1 algs in algs.json)"))
+    if UNCHECKED:
+        print(f"conditions without a machine check ({len(UNCHECKED)}): used wherever they help, so results for "
+              "their steps are 'model', not 'the guide': " + " ".join(UNCHECKED))
     if "--replay" in args:
         kind, seed, i = args[args.index("--replay") + 1].split(":")
         print(follow(make(kind, int(seed), int(i))))
