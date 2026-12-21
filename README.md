@@ -46,6 +46,7 @@ guides/                     the puzzle guides website
     img/                    icon.svg (64x64, for the menu), photo.png (background removed), and the generated *.svg pictures
 tools/                      working scripts that are not part of the website
   polaris-cube/             searches and drawings for the Polaris Cube (see its README)
+  bandaged-5x5/photos/      Boaz's photos of his bandaged 5x5 (resized, no EXIF)
 ```
 Plain HTML and CSS, no build step. GitHub Pages serves the `main` branch root (the `.nojekyll` file turns off Jekyll).
 

@@ -2,6 +2,8 @@
 
 Page: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/ (in progress: steps 1 to 4 (step 2 with one tile down) and 5a to 5d (5c without parity); the rest of step 2 and the 5c parity to come).
 
+**Step 2 has its own session (Boaz, 2026-12-21):** its prompt is [`HANDOFF-step2.md`](HANDOFF-step2.md); his photo of the two-tiles-down case is in `tools/bandaged-5x5/photos/`.
+
 **State (2026-12-21, handoff to a new session):** Boaz's cube has steps 1 to 4, 5a and 5b done (5a: "I finished !!!", which cases he used is not recorded; 5b: "Both works"). He is now at 5c: the 8 white edge halves, all on top in the 5b hold. Boaz approved the 5c approach ("Good start, later we will optimize, now without the parity, let me review guide"), then asked to stop and hand off. **Next:** write 5c on the page without the parity case (design below), draw its goal picture first, send a preview, wait for "publish". Then the parity fix, then 5d.
 
 **Update 2026-12-21, later:** 5c without parity is on `main` (published at Boaz's word). **5d** (the last 28 centres) is on `main` too (published at Boaz's word); not tried on his cube yet. See "Step 5d recipe" below.
