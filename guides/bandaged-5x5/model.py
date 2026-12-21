@@ -1453,6 +1453,120 @@ def check_step2_fig():
         v[1] for v in STEP2_FIG_MAKE.values()) + "; mirrors " + ", ".join(v[1] for v in STEP2_FIG_MIRROR.values()) + ")")
 
 
+# When phase 2's moves are blocked (2026-12-21): its lying and flat moves turn d, and a standing
+# tile blocks d. Two answers, each with its mirror (name: (made from solved by, the move, what the
+# tile is after it, the place it goes to or None)):
+# - a flat tile on white, its end at the front edge of the l column, the front-left place empty:
+#   l Dw' l' makes it stand on the right face (then a standing move puts it up);
+# - a tile lying across row 4 of the front, touching the left edge: Lw' f Lw puts it up on the
+#   right face (front half), Fw' r2 Fw on the back (behind the front-right place).
+STEP2_BLOCKED = {
+    "stand": ("Fw' d Fw", "l Dw' l'", "standing", None),
+    "stand-mirror": ("Fw d' Fw'", "r' Dw r", "standing", None),
+    "lying-side": ("Lw' f' Lw", "Lw' f Lw", "up", ("R", "L")),
+    "lying-side-mirror": ("Rw f Rw'", "Rw f' Rw'", "up", ("L", "R")),
+    "lying-back": ("Fw' r2 Fw", "Fw' r2 Fw", "up", ("B", "L")),
+    "lying-back-mirror": ("Fw l2 Fw'", "Fw l2 Fw'", "up", ("B", "R")),
+}
+STEP2_STAND = {"L": ([(-1, -2, 2), (-1, 2, 2)], "l Dw' l'"), "R": ([(1, -2, 2), (1, 2, 2)], "r' Dw r")}
+STEP2_LIFT = {"L": ((-2, -1, 2), (-1, -1, 2), ("Lw' f Lw", "Fw' r2 Fw")),
+              "R": ((2, -1, 2), (1, -1, 2), ("Rw f' Rw'", "Fw l2 Fw'"))}
+
+
+def check_step2_blocked():
+    for name, (make, seq, after_kind, place) in STEP2_BLOCKED.items():
+        b = run(make, SOLVED, BARS, check=True)
+        loc, tp = where(b), tile_places(b)
+        down = [(p, q) for p, q in EDGE_TILES if tp[tile_place(p)] is None]
+        assert len(down) == 1 and all(loc[x] == x for x in _top_frame()), name
+        p, q = down[0]
+        k = step2_down_kind(loc, p, q)
+        a = run(seq, b, BARS, check=True)
+        if after_kind == "up":
+            assert k == "lying" and a == SOLVED and tile_place(p) == place, name
+        else:
+            side = "L" if name == "stand" else "R"
+            assert k == "flat" and loc[p] in STEP2_STAND[side][0] and ("F", side) in step2_empties(b), name
+            la = where(a)
+            assert step2_down_kind(la, p, q) == "standing" and la[p][0] == 2 * (1 if side == "L" else -1), name
+            assert all(la[x] == x for x in _top_frame()) and _step2_ups(a) == 7, name
+    print("ok  step 2 when d is blocked: " + ", ".join(v[1] for v in STEP2_BLOCKED.values())
+          + " (flat tile stands on the side face; lying tile goes up)")
+
+
+def _step2_try(state, seq, up, more):
+    if not legal(seq, state, BARS):
+        return None
+    a = run(seq, state)
+    if not _step2_keeps(state, a, up) or (more and _step2_ups(a) <= len(up)):
+        return None
+    return a
+
+
+def step2_page_move(state):
+    """One move of step 2 using only what the page shows, in the page's order: phase 1's easy moves
+    (Dw, or D alone, to set up), the one-tile cases, then the moves for a blocked d (lift a lying
+    tile, make a flat tile stand). Returns (state, moves, kind) or None."""
+    up = [h for h, v in tile_places(state).items() if v is not None]
+    a, s = step2_easy(state)
+    if a is not None:
+        return a, s, "easy"
+    for d in ("D", "D'", "D2"):
+        if legal(d, state, BARS):
+            a, s = step2_easy(run(d, state))
+            if a is not None and _step2_keeps(state, a, up):
+                return a, d + " " + s, "easy"
+    r = step2_one_case(state, up)
+    if r:
+        return r[0], r[1], "one-tile"
+    tp = tile_places(state)
+    downs = [(p, q) for p, q in EDGE_TILES if tp[tile_place(p)] is None]
+    for p, q in downs:
+        for h in ("", "y", "y2", "y'"):
+            s = run(h, state) if h else state
+            for a0 in ("", "Dw", "Dw'", "Dw2"):
+                loc = where(run(a0, s) if a0 else s)
+                if step2_down_kind(loc, p, q) != "lying":
+                    continue
+                for side, (e0, e1, seqs) in STEP2_LIFT.items():
+                    if {loc[p], loc[q]} == {e0, e1}:
+                        for m in seqs:
+                            seq = " ".join(x for x in (h, a0, m, invert(h) if h else "") if x)
+                            a = _step2_try(state, seq, up, True)
+                            if a is not None:
+                                return a, seq, "lift"
+    for p, q in downs:
+        for h in ("", "y", "y2", "y'"):
+            s = run(h, state) if h else state
+            e = step2_empties(s)
+            for a0 in ("", "Dw", "Dw'", "Dw2", "D", "D'", "D2"):
+                loc = where(run(a0, s) if a0 else s)
+                if step2_down_kind(loc, p, q) not in ("flat", "flat-yellow"):
+                    continue
+                for side, (spots, m) in STEP2_STAND.items():
+                    if loc[p] in spots and ("F", side) in e:
+                        seq = " ".join(x for x in (h, a0, m, invert(h) if h else "") if x)
+                        a = _step2_try(state, seq, up, False)
+                        if a is not None and step2_down_kind(where(a), p, q) == "standing":
+                            return a, seq, "stand"
+    return None
+
+
+def step2_page(state):
+    """Step 2 with the page's moves only. Returns (state, moves, status, kinds used)."""
+    moves, kinds = [], []
+    for _ in range(60):
+        if _step2_ups(state) == 8:
+            return state, moves, "done", kinds
+        r = step2_page_move(state)
+        if r is None:
+            return state, moves, "stuck", kinds
+        state = r[0]
+        moves.append(r[1])
+        kinds.append(r[2])
+    return state, moves, "loop", kinds
+
+
 def step2_family(seq):
     """Name the parts of one step 2 move (from step2_phase1 / step2_phase2), for counting which
     patterns the page needs: a list such as ['unblock D', 'easy standing']."""
@@ -2116,6 +2230,7 @@ if __name__ == "__main__":
     check_step2_two()
     check_step2_phase1()
     check_step2_fig()
+    check_step2_blocked()
     check_step3()
     check_step4()
     check_step5a()

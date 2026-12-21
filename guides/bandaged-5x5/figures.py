@@ -840,6 +840,47 @@ def phase1_fig(name, kind, label):
     f.save(name)
 
 
+# ---- step 2: when d is blocked ---------------------------------------------------
+BLK_TITLE = {"stand": "Flat on white, d blocked: make it stand",
+             "lying-side": "Lying, d blocked: up on the right face",
+             "lying-back": "Lying, d blocked: up on the back"}
+BLK_START = {"stand": (0, 0, 1), "lying-side": (0, 0, 1), "lying-back": (0, 0, 1)}
+BLK_END = {"stand": (2.5, -1.5, -1), "lying-side": (2.5, 1.5, 1), "lying-back": (1, 2.6, -1.6)}
+BLK_BEND = {"stand": 1.4, "lying-side": -1.6, "lying-back": -1.4}
+
+
+def dblock_fig(name, key, label):
+    make, seq, _, _ = M.STEP2_BLOCKED[key]
+    before = M.run(make)
+    after = M.run(seq, before)
+    tp = M.tile_places(before)
+    home = [(p, q) for p, q in M.EDGE_TILES if tp[M.tile_place(p)] is None][0]
+    homes = set(home)
+    show = lambda hp: hp in YELLOW_LAYER or hp in homes  # noqa: E731
+    lb = M.where(before)
+    n = BLK_START[key]
+    a, b = face_pt(lb[home[0]], n), face_pt(lb[home[1]], n)
+    start = tuple((a[i] + b[i]) / 2 for i in range(3))
+    turned = key == "lying-back"
+    w, h, s, top = 470, 212, 16, 36
+    lx, rx = 82, w - 82
+    f = Fig(w, h, label)
+    f.text(w / 2, 22, BLK_TITLE[key], 17, True)
+    for cx, st, first in ((lx, before, True), (rx, M.run("y2", after) if turned else after, False)):
+        loc = M.where(st)
+        cube(f, st, cx, top + 5 * s, s, track=[loc[x] for x in homes], show=show, front=first or not turned)
+        if first:
+            arrow3d(f, start, BLK_END[key], cx, top + 5 * s, s, BLK_BEND[key] * s)
+    if turned:
+        f.text(rx - 3.3 * s, top + 9.6 * s, "back", max(10, round(0.75 * s)), cls="muted")
+        f.text(w / 2, 152, "after: the cube", 13, cls="muted")
+        f.text(w / 2, 168, "turned round (y2)", 13, cls="muted")
+    y = 104
+    f.text(w / 2, y, seq, 16, True, mono=True)
+    f.arrow(w / 2 - 50, 126, w / 2 + 50)
+    f.save(name)
+
+
 # ---- step 5a: the yellow centres ---------------------------------------------
 STEP5A_SHOW = FRAME | BAR_HOME | {p for p in M.POSITIONS if p[1] == 2 and M.kind(p) in ("x", "t")}
 STEP5A_SETUP = {"x-row4-L": "F'", "t-row3-R": "F", "t-row3-L": "F'"}   # turn the front, a case, turn it back
@@ -1201,6 +1242,10 @@ def main():
         phase1_fig(f"s2p1-{kind}.svg", kind, f"Step 2 phase 1, {P1_TITLE[kind].lower()}: before, the tile (orange "
                    f"outline) and an orange arrow to its place; {M.STEP2_FIG_MAKE[kind][1]}; after, the tile up. "
                    f"Only the yellow layer and the tile are in colour.")
+    for key in BLK_TITLE:
+        dblock_fig(f"s2-blk-{key}.svg", key, f"Step 2, {BLK_TITLE[key].lower()}: before, the tile (orange outline) and an "
+                    f"orange arrow to where it goes; {M.STEP2_BLOCKED[key][1]}; after. Only the yellow layer and the tile "
+                    f"are in colour.")
     two_down_fig("s2-two-down.svg", ("L", "R"),
                  "Seen from the front and right, with the bottom (white) drawn below, top tipped away. Before: the "
                  "empty place is left of centre in the front's top two rows; one tile (orange outline) stands in the "
