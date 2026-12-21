@@ -74,8 +74,8 @@ if __name__ == "__main__":
     st, lines = r.st, [f"start full:1:{NUM} {r.log}".rstrip()]
     over = lambda q: q.turn(m.HOLD5B)  # noqa: E731  (the cube turned over: yellow at the bottom)
     for name, f in [("1", lambda q: beginner(q, ["cross", "corners"], T.yellow_ok)), ("2", step2), ("3", T.step3),
-                    ("4", lambda q: beginner(q, ["solve"], m.frame_ok)), ("5a", T.step5a), ("5b", lambda q: (over(q), T.step5b(q))),
-                    ("5c", T.step5c), ("5d", lambda q: (T.step5d(q), over(q)))]:
+                    ("4", lambda q: beginner(q, ["solve"], m.frame_ok)), ("5a", T.step5a), ("over", over), ("5b", T.step5b),
+                    ("5c", T.step5c), ("5d", T.step5d), ("back", over)]:
         r.log = ""
         f(r)
         seq = tidy(r.log)

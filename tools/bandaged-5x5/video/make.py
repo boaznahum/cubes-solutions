@@ -5,6 +5,7 @@
 
 Needs Pillow and ffmpeg. Every turn is checked on ../../../guides/bandaged-5x5/model.py.
 """
+import functools
 import math
 import os
 import subprocess
@@ -23,16 +24,19 @@ W, H, FPS, SS = 1280, 720, 30, 2          # SS: drawn this much bigger, then shr
 BG, INK, MUTED, BODY, HOT = "#fbfaf7", "#1f1f1c", "#6b6a64", "#26262a", "#1f62c8"
 HEX = {"U": "#f2d21b", "D": "#ffffff", "F": "#2f7fd0", "B": "#2fa35f", "R": "#d8312c", "L": "#f08236"}
 GREY = "#a9a7a0"
-OX, OY, S = W / 2, 325, 42                # the cube: middle and size
+ONE = (W / 2, 325, 42)                    # one cube alone: its middle and size
+LEFT, RIGHT = (345, 325, 40), (935, 325, 40)      # split in two: the cube, and its copy that becomes the goal
+BESIDE, SMALL = (545, 325, 42), (1080, 250, 22)   # the goal shrunk, the cube beside it
 C30 = math.cos(math.radians(30))
 YTEXT = "y: the whole cube turned like U, round the yellow-white axis: the right face comes to the front"
 
-COLOURS = {"all": set(M.POSITIONS), "yellow": G.YELLOW_LAYER, "step1": G.YELLOW_LAYER, "step2": G.TILES_KEEP,
+COLOURS = {"all": set(M.POSITIONS), "none": set(), "yellow": G.YELLOW_LAYER, "step1": G.YELLOW_LAYER, "step2": G.TILES_KEEP,
            "step3": G.TILES_KEEP, "step4": G.FRAME | G.BAR_HOME, "step5a": G.STEP5A_SHOW, "step5b": G.STEP5B_SHOW,
            "step5c": G.STEP5C_SHOW, "step5d": set(M.POSITIONS)}      # the pieces in colour, by where they belong
 SOLVE = os.path.join(HERE, "solve.txt")   # one whole solve, a line per step (written by solve.py)
 
 
+@functools.lru_cache(None)
 def font(size, bold=False):
     names = ["Inter-Bold.otf" if bold else "Inter-Regular.otf",
              "DejaVuSans-Bold.ttf" if bold else "DejaVuSans.ttf"]
@@ -44,7 +48,7 @@ def font(size, bold=False):
     return ImageFont.load_default(size * SS)
 
 
-F_TITLE, F_TEXT, F_MOVE, F_SMALL = font(38, True), font(29), font(34, True), font(20)
+F_TITLE, F_TEXT, F_MOVE, F_SMALL, F_LABEL = font(38, True), font(29), font(34, True), font(20), font(24)
 
 
 def spin(v, ax, a):
@@ -54,9 +58,10 @@ def spin(v, ax, a):
     return v
 
 
-def proj(v):
-    x, y, z = v
-    return (OX + (x - z) * C30 * S) * SS, (OY + ((x + z) / 2 - y) * S) * SS
+def between(a, b, t):
+    """From place a to place b, starting and stopping softly."""
+    t = t * t * (3 - 2 * t)
+    return tuple(x + (y - x) * t for x, y in zip(a, b))
 
 
 def box(lo, hi):
@@ -87,7 +92,17 @@ def tiles(state):
     return out + [((p,), n, state[i]) for i, (p, n) in enumerate(M.STICKERS) if i not in used]
 
 
-def draw_cube(d, state, colour, move=None, part=0.0, new=()):
+def draw_cube(d, state, colour, move=None, part=0.0, new=(), place=ONE, label=""):
+    ox, oy, s = place
+
+    def proj(v):
+        x, y, z = v
+        return (ox + (x - z) * C30 * s) * SS, (oy + ((x + z) / 2 - y) * s) * SS
+
+    small = font(max(12, round(s * 0.48)))
+    d.text(((ox - 3.6 * s) * SS, (oy + 4.6 * s) * SS), "front", font=small, fill=MUTED, anchor="mm")
+    if label:
+        d.text((ox * SS, (oy - 5.7 * s) * SS), label, font=F_LABEL, fill=MUTED, anchor="mm")
     ax, layers, k = M.move_spec(move) if move else (0, frozenset(range(-2, 3)), 0)
     quarter = k - 4 if k == 3 else k
     if move and move.endswith("2"):       # a half turn goes the way the plain letter does
@@ -122,8 +137,8 @@ def draw_cube(d, state, colour, move=None, part=0.0, new=()):
             if hp in new:
                 outline.append([proj(spin(c, ax, a)) for c in q])
     for q in outline:                      # the pieces that have just got their colour
-        d.line(q + q[:2], fill=INK, width=8 * SS, joint="curve")
-        d.line(q + q[:2], fill="#ff8a00", width=5 * SS, joint="curve")
+        d.line(q + q[:2], fill=INK, width=round(s * 0.19 * SS), joint="curve")
+        d.line(q + q[:2], fill="#ff8a00", width=round(s * 0.12 * SS), joint="curve")
 
 
 def centred(d, y, s, f, fill=INK):
@@ -134,8 +149,9 @@ def frame(sc, move=None, part=0.0):
     im = Image.new("RGB", (W * SS, H * SS), BG)
     d = ImageDraw.Draw(im)
     centred(d, 42, sc["title"], F_TITLE)
-    draw_cube(d, sc["state"], sc["colour"], move, part, sc["new"])
-    d.text(((OX - 3.6 * S) * SS, (OY + 4.6 * S) * SS), "front", font=F_SMALL, fill=MUTED, anchor="mm")
+    draw_cube(d, sc["state"], sc["colour"], move, part, sc["new"], sc["place"])
+    if sc["goal"]:
+        draw_cube(d, **sc["goal"])
     if sc["moves"]:                        # the moves, the one being done in blue
         gap = 14 * SS
         ws = [d.textlength(t, font=F_MOVE) for t in sc["moves"]]
@@ -172,8 +188,74 @@ def start(what):
     return M.run(turns, st)
 
 
+def film(emit, secs, picture):
+    """picture(t) for t from 0 to 1, over this many seconds."""
+    n = round(secs * FPS)
+    for i in range(n if emit else 0):
+        emit(picture((i + 1) / n), 1)
+    return n / FPS
+
+
+def fade(a, b):
+    a, b = (Image.frombytes("RGB", (W, H), x) for x in (a, b))
+    return lambda t: Image.blend(a, b, t).tobytes()
+
+
+def show_goal(emit, sc, step, colour, secs):
+    """The cube splits in two; on the right the step's new pieces fade in at their goal places; the
+    goal shrinks; then the same pieces get their colour on the left (Boaz's idea, 2026-12-21)."""
+    end = M.run(solve_line(step), sc["state"])
+    old, new = sc["colour"], COLOURS[colour] - COLOURS[sc["colour"]]
+    if old == "all":                       # the first step: the copy starts all grey
+        old, new = "none", COLOURS[colour]
+    if not new:                            # the same pieces as before: outline the ones that must move
+        a, b = M.where(sc["state"]), M.where(end)
+        new = {p for p in COLOURS[colour] if a[p] != b[p]}
+    sc["new"] = ()
+    t0 = 0
+    copy = dict(state=sc["state"], colour=sc["colour"], label="")
+
+    def split(t):
+        return frame({**sc, "place": between(ONE, LEFT, t), "goal": {**copy, "place": between(ONE, RIGHT, t)}})
+    t0 += film(emit, 1, split)
+    goal = dict(state=end, colour=colour, new=new, label="the goal", place=RIGHT)
+    sc["place"], sc["goal"] = LEFT, {**copy, "place": RIGHT}
+    if emit:
+        bare = frame({**sc, "goal": {**goal, "colour": old, "new": ()}})
+        full = frame({**sc, "goal": goal})
+        film(emit, 0.6, fade(frame(sc), bare))
+        film(emit, secs * 0.55, fade(bare, full))     # slowly
+        emit(full, round(secs * 0.45 * FPS))
+    t0 += 0.6 + secs
+    t0 += film(emit, 1, lambda t: frame({**sc, "place": between(LEFT, BESIDE, t),
+                                         "goal": {**goal, "place": between(RIGHT, SMALL, t)}}))
+    sc["place"], sc["goal"] = BESIDE, {**goal, "place": SMALL}
+    if emit:
+        a = frame(sc)
+    sc["colour"], sc["new"] = colour, new
+    if emit:
+        film(emit, 0.8, fade(a, frame(sc)))
+        emit(frame(sc), round(0.6 * FPS))
+    return t0 + 1.4
+
+
+def merge(emit, sc):
+    """The cube has reached the goal: the two become one again."""
+    goal = sc["goal"]
+    if sc["state"] != goal["state"]:
+        sys.exit("the cube did not reach the goal picture")
+    emit and emit(frame(sc), round(0.7 * FPS))
+    t0 = 0.7 + film(emit, 1.2, lambda t: frame({**sc, "place": between(BESIDE, ONE, t),
+                                                "goal": {**goal, "place": between(SMALL, ONE, t)}}))
+    both = {**sc, "place": ONE, "goal": {**goal, "place": ONE, "label": ""}}
+    sc["place"], sc["goal"], sc["new"] = ONE, None, ()
+    if emit:
+        film(emit, 0.5, fade(frame(both), frame(sc)))
+    return t0 + 0.5
+
+
 def play(emit):
-    sc = {"title": "", "text": "", "colour": "all", "state": M.SOLVED, "moves": [], "at": 0, "new": ()}
+    sc = {"title": "", "text": "", "colour": "all", "state": M.SOLVED, "moves": [], "at": 0, "new": (), "place": ONE, "goal": None}
     speed, secs, last = 0.6, 0.0, None
     for no, line in enumerate(open(SCRIPT, encoding="utf-8"), 1):
         line = line.strip()
@@ -182,10 +264,14 @@ def play(emit):
         cmd, _, arg = line.partition(" ")
         if cmd in ("title", "text", "colour"):
             sc[cmd] = arg
-            if cmd != "title":
+            if cmd != "title" and not sc["goal"]:
                 sc["new"] = ()
         elif cmd == "reveal":              # like colour, with an outline on the pieces that get colour
             sc["new"], sc["colour"] = COLOURS[arg] - COLOURS[sc["colour"]], arg
+        elif cmd == "goal":
+            step, colour, t = arg.split()
+            sc["moves"] = []
+            secs += show_goal(emit, sc, step, colour, float(t))
         elif cmd == "show":
             sc["state"], sc["moves"] = start(arg), []
         elif cmd == "speed":
@@ -223,6 +309,9 @@ def play(emit):
                     emit(last, 1)
                 sc["state"] = M.apply(sc["state"], mv)
             sc["at"] += 1
+            if sc["goal"]:
+                secs += merge(emit, sc)
+            last = frame(sc) if emit else None
         else:
             sys.exit(f"{os.path.basename(SCRIPT)} line {no}: unknown command {cmd!r}")
     print(f"moves ok, {secs:.1f} s; the cube at the end: {'solved' if M.solved(sc['state']) else 'not solved'}")
