@@ -2,11 +2,28 @@
 
 A video is one small text file (the script) and one command. No Claude needed to change it:
 
-1. Edit `step1.txt`: the texts, the times, the moves. The commands are listed at its top.
-2. Run `python3 make.py step1.txt` (about 10 seconds). It writes `step1.mp4`.
+1. Edit the script, e.g. `part1-story.txt`: the texts, the times, the moves.
+2. Run `python3 make.py part1-story.txt`. It writes `part1-story.mp4`.
 
-Needs Python with Pillow (`pip install pillow`) and `ffmpeg`. Every turn is checked on the guide's `model.py`: if a long tile blocks one, it stops and names the line. `--check` only checks.
+Needs Python with Pillow (`pip install pillow`) and `ffmpeg`. Every turn is checked on the guide's `model.py`: if a long tile blocks one, it stops and names the line. `--check` only checks, no video.
 
-A new step is a new text file, e.g. `step2.txt`.
+| Command | What it does |
+|---|---|
+| `title TEXT` | the line on top |
+| `text TEXT` | what we say: the subtitle (`\|` = new line); later also the voice |
+| `show solved` / `show solve` | the solved cube / the scramble of `solve.txt` |
+| `show full:1:13 x y'` | another test scramble, turned with whole-cube turns |
+| `colour step1` ... `step5d`, `all` | what is in colour; the rest is grey, as in the guide |
+| `wait 3` | hold the picture 3 seconds |
+| `play 2 4` | the whole of step 2 of `solve.txt` in 4 seconds, moves not written |
+| `speed 1`, then `do Fw d Fw'` | these moves, 1 second each, written under the cube |
 
-State (2026-12-21): a short sample of step 1, waiting for Boaz's review; not on the website. Later, if Boaz wants: voice (a `say` line in the script), the other steps. For step 2 on, `make.py` still needs more colour sets than `yellow` and the shadow faces.
+`solve.txt` is one whole solve, a line per step, following the guide with only its sequences. `python3 solve.py 21` writes it for another scramble.
+
+## The plan (Boaz, 2026-12-21)
+
+- **Part 1, the story** (`part1-story.txt`): from a scramble, each main step's goal, then a quick animation to it. Made, waiting for Boaz's review.
+- **Then each step slowly**, one script per step. `step1.txt` is a first sample. From step 2 on, `make.py` needs the shadow faces (left, back, bottom).
+- **Voice** later: the `text` lines read aloud.
+
+Not on the website yet.

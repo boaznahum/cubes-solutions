@@ -1,4 +1,4 @@
-"""Makes a short video from a script file (see step1.txt for the commands).
+"""Makes a short video from a script file (see README.md for the commands).
 
     python3 make.py step1.txt            # writes step1.mp4 next to it
     python3 make.py step1.txt --check    # only checks the moves, no video
@@ -16,6 +16,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "..", "..", "guides", "bandaged-5x5"))
 SCRIPT, CHECK = os.path.abspath(sys.argv[1]), "--check" in sys.argv
 sys.argv = sys.argv[:1]
+import figures as G  # noqa: E402  (the guide's own lists of what is grey in each step)
 import model as M  # noqa: E402
 
 W, H, FPS, SS = 1280, 720, 30, 2          # SS: drawn this much bigger, then shrunk (smooth edges)
@@ -26,8 +27,10 @@ OX, OY, S = W / 2, 325, 42                # the cube: middle and size
 C30 = math.cos(math.radians(30))
 YTEXT = "y: the whole cube turned like U, round the yellow-white axis: the right face comes to the front"
 
-TOP = {p for p in M.POSITIONS if p[1] == 2 and M.kind(p) in ("corner", "midge")}
-YELLOW = TOP | {b for a, b in M.BARS if a in TOP} | {p for p in M.POSITIONS if M.kind(p) == "centre"}
+COLOURS = {"all": set(M.POSITIONS), "yellow": G.YELLOW_LAYER, "step1": G.YELLOW_LAYER, "step2": G.TILES_KEEP,
+           "step3": G.TILES_KEEP, "step4": G.FRAME | G.BAR_HOME, "step5a": G.STEP5A_SHOW, "step5b": G.STEP5B_SHOW,
+           "step5c": G.STEP5C_SHOW, "step5d": set(M.POSITIONS)}      # the pieces in colour, by where they belong
+SOLVE = os.path.join(HERE, "solve.txt")   # one whole solve, a line per step (written by solve.py)
 
 
 def font(size, bold=False):
@@ -114,7 +117,7 @@ def draw_cube(d, state, colour, move=None, part=0.0):
                     lo2[i] = hi2[i] = cells[0][i] + 0.5 * n[i]
             q = next(q for m, q in box(lo2, hi2) if m == list(n))
             hp, hn = M.STICKERS[home]
-            fill = HEX[M.FACE_OF[hn]] if colour == "all" or hp in YELLOW else GREY
+            fill = HEX[M.FACE_OF[hn]] if hp in COLOURS[colour] else GREY
             d.polygon([proj(spin(c, ax, a)) for c in q], fill=fill)
 
 
@@ -143,7 +146,17 @@ def frame(sc, move=None, part=0.0):
     return im.resize((W, H), Image.LANCZOS).tobytes()
 
 
+def solve_line(step):
+    for ln in open(SOLVE, encoding="utf-8"):
+        name, _, rest = ln.strip().partition(" ")
+        if name == step:
+            return rest
+    sys.exit(f"solve.txt has no line {step!r}")
+
+
 def start(what):
+    if what == "solve":                    # the scramble solve.txt starts from
+        what = solve_line("start")
     name, _, turns = what.partition(" ")
     if name == "solved":
         st = M.SOLVED
@@ -172,12 +185,19 @@ def play(emit):
             n = round(float(arg) * FPS)
             secs += n / FPS
             emit and emit(frame(sc), n)
-        elif cmd == "do":
-            sc["moves"] = arg.split()
-            for sc["at"], mv in enumerate(sc["moves"]):
+        elif cmd in ("do", "play"):
+            if cmd == "do":
+                moves = sc["moves"] = arg.split()
+                each = [max(2, round(speed * FPS))] * len(moves)
+            else:                          # a whole step of solve.txt, quickly, the moves not written
+                step, _, total = arg.partition(" ")
+                moves, sc["moves"] = solve_line(step).split(), []
+                ends = [round(float(total) * FPS * (i + 1) / len(moves)) for i in range(len(moves))]
+                each = [max(1, b - a) for a, b in zip([0] + ends, ends)]
+            for sc["at"], mv in enumerate(moves):
                 if not M.allowed(sc["state"], mv, M.BARS):
                     sys.exit(f"{os.path.basename(SCRIPT)} line {no}: {mv} is blocked by a long tile")
-                n = max(2, round(speed * FPS))
+                n = each[sc["at"]]
                 secs += n / FPS
                 for i in range(n if emit else 0):
                     t = min(1, (i + 1) / (n * 0.85))         # a short rest after each turn
@@ -186,9 +206,7 @@ def play(emit):
             sc["at"] += 1
         else:
             sys.exit(f"{os.path.basename(SCRIPT)} line {no}: unknown command {cmd!r}")
-    ends = [M.run(y, sc["state"]) for y in ("", "y", "y2", "y'")]      # whichever side is in front
-    done = any(all(st[i] == i for p in YELLOW if p in TOP or M.kind(p) == "centre" for i in M.PIECE_ST[p]) for st in ends)
-    print(f"moves ok, {secs:.1f} s; yellow layer {'solved' if done else 'NOT solved'} at the end")
+    print(f"moves ok, {secs:.1f} s; the cube at the end: {'solved' if M.solved(sc['state']) else 'not solved'}")
 
 
 if __name__ == "__main__":
