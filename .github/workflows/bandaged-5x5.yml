@@ -1,0 +1,42 @@
+# The bandaged 5x5: the page matches model.py (algs.py), the model checks pass, and random
+# cubes are solved from start to finish with only the page's cases (solve_test.py).
+# A failed run means a real problem: GitHub emails it. Step 2 gaps are counted, not failures.
+name: Bandaged 5x5 check
+on:
+  push:
+    paths:
+      - "guides/bandaged-5x5/**"
+      - "guides/beginner-3x3/model.py"
+      - ".github/workflows/bandaged-5x5.yml"
+  schedule:
+    - cron: "17 2 * * *"      # every night: 1000 and 5000 mixes
+  workflow_dispatch:
+    inputs:
+      sizes:
+        description: "how many mixes, e.g. 10 100 1000 5000"
+        default: "10 100"
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    defaults:
+      run:
+        shell: bash
+        working-directory: guides/bandaged-5x5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: guides/bandaged-5x5/.solve-cache.json
+          key: solve-${{ github.run_id }}
+          restore-keys: solve-
+      - name: Page and algs.json match model.py
+        run: python3 algs.py check
+      - name: Model checks
+        run: python3 model.py
+      - name: Solve random cubes
+        run: |
+          if [ "${{ github.event_name }}" = schedule ]; then sizes="1000 5000";
+          elif [ -n "${{ github.event.inputs.sizes }}" ]; then sizes="${{ github.event.inputs.sizes }}";
+          else sizes="10 100"; fi
+          python3 solve_test.py $sizes | tee -a "$GITHUB_STEP_SUMMARY"

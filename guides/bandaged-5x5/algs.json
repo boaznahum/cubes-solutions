@@ -1,0 +1,336 @@
+{
+ "version": "b383b9e9",
+ "steps": {
+  "2": "36d3f4fc",
+  "3": "734f1057",
+  "4": "be16b8af",
+  "5a": "3979525d",
+  "5b": "4cecad37",
+  "5c": "69da1e92",
+  "5d": "61213cad"
+ },
+ "cases": [
+  {
+   "step": "2",
+   "id": "s2-standing-R",
+   "name": "one tile down, place right of centre, tile standing",
+   "moves": "r Dw2 r' Dw2 r'",
+   "secret": "44315c99"
+  },
+  {
+   "step": "2",
+   "id": "s2-lying-R",
+   "name": "one tile down, place right of centre, tile lying",
+   "moves": "Dw F d' F'",
+   "secret": "39e1b2ec"
+  },
+  {
+   "step": "2",
+   "id": "s2-flat-R",
+   "name": "one tile down, place right of centre, tile flat",
+   "moves": "Fw d Fw'",
+   "secret": "bdbfb3ee"
+  },
+  {
+   "step": "2",
+   "id": "s2-standing-L",
+   "name": "one tile down, place left of centre, tile standing",
+   "moves": "l' Dw2 l Dw2 l",
+   "secret": "2d91aea7"
+  },
+  {
+   "step": "2",
+   "id": "s2-lying-L",
+   "name": "one tile down, place left of centre, tile lying",
+   "moves": "Dw' F' d F",
+   "secret": "0430a3c2"
+  },
+  {
+   "step": "2",
+   "id": "s2-flat-L",
+   "name": "one tile down, place left of centre, tile flat",
+   "moves": "Fw' d' Fw",
+   "secret": "4333923d"
+  },
+  {
+   "step": "2",
+   "id": "s2-two",
+   "name": "two tiles down (Boaz's photo)",
+   "moves": "Dw2 l Dw l",
+   "secret": "17f508cc"
+  },
+  {
+   "step": "3",
+   "id": "s3-middle-layer-edge-to-the-right",
+   "name": "middle layer, edge to the right",
+   "moves": "Uw Rw Uw' Rw' Uw' Fw' Uw Fw",
+   "secret": "1c348440"
+  },
+  {
+   "step": "3",
+   "id": "s3-middle-layer-edge-to-the-left",
+   "name": "middle layer, edge to the left",
+   "moves": "Uw' Lw' Uw Lw Uw Fw Uw' Fw'",
+   "secret": "6d889a11"
+  },
+  {
+   "step": "3",
+   "id": "s3-white-cross-line",
+   "name": "white cross, line",
+   "moves": "Fw Rw Uw Rw' Uw' Fw'",
+   "secret": "c4ddc698"
+  },
+  {
+   "step": "3",
+   "id": "s3-white-cross-dot-or",
+   "name": "white cross, dot or L",
+   "moves": "Fw Uw Rw Uw' Rw' Fw'",
+   "secret": "f72623c6"
+  },
+  {
+   "step": "3",
+   "id": "s3-white-cross-swap-two-edges",
+   "name": "white cross, swap two edges",
+   "moves": "Rw Uw Rw' Uw Rw Uw2 Rw' Uw",
+   "secret": "0ca6a6b4"
+  },
+  {
+   "step": "3",
+   "id": "s3-white-corners-three-round",
+   "name": "white corners, three round",
+   "moves": "Uw Rw Uw' Lw' Uw Rw' Uw' Lw",
+   "secret": "71df1269"
+  },
+  {
+   "step": "3",
+   "id": "s3-white-corners-three-round-the-other-way",
+   "name": "white corners, three round the other way",
+   "moves": "Lw' Uw Rw Uw' Lw Uw Rw' Uw'",
+   "secret": "0544e64c"
+  },
+  {
+   "step": "3",
+   "id": "s3-twist-a-white-corner",
+   "name": "twist a white corner",
+   "moves": "Rw' Dw' Rw Dw Rw' Dw' Rw Dw",
+   "secret": "7c0ab70f"
+  },
+  {
+   "step": "4",
+   "id": "s4-left-front-and-back",
+   "name": "swap, left: front and back",
+   "moves": "F2 r2 F2",
+   "secret": "e730af01"
+  },
+  {
+   "step": "4",
+   "id": "s4-left-front-and-left-face",
+   "name": "swap, left: front and left face",
+   "moves": "F' Uw F' r2 F Uw' F",
+   "secret": "aeabdd24"
+  },
+  {
+   "step": "4",
+   "id": "s4-right-front-and-back",
+   "name": "swap, right: front and back",
+   "moves": "F2 l2 F2",
+   "secret": "ffba3243"
+  },
+  {
+   "step": "4",
+   "id": "s4-right-front-and-right-face",
+   "name": "swap, right: front and right face",
+   "moves": "F Uw' F l2 F' Uw F'",
+   "secret": "21d5d91f"
+  },
+  {
+   "step": "5a",
+   "id": "s5a-x-row4-R",
+   "name": "x-row4-R",
+   "moves": "D' r D f' D' r' D f",
+   "secret": "f987bff0"
+  },
+  {
+   "step": "5a",
+   "id": "s5a-x-row4-L",
+   "name": "x-row4-L",
+   "moves": "F' D' r D f' D' r' D Fw",
+   "secret": "e53e5f0e"
+  },
+  {
+   "step": "5a",
+   "id": "s5a-x-white",
+   "name": "x-white",
+   "moves": "f2 Dw' r Dw f2 Dw' r' Dw",
+   "secret": "62aa80fb"
+  },
+  {
+   "step": "5a",
+   "id": "s5a-t-row4",
+   "name": "t-row4",
+   "moves": "D M' D' f D M D' f'",
+   "secret": "17e7f6a5"
+  },
+  {
+   "step": "5a",
+   "id": "s5a-t-row3-R",
+   "name": "t-row3-R",
+   "moves": "F D M' D' f D M D' Fw'",
+   "secret": "dd988775"
+  },
+  {
+   "step": "5a",
+   "id": "s5a-t-row3-L",
+   "name": "t-row3-L",
+   "moves": "F' D M' D' f' D M D' Fw",
+   "secret": "efd715ca"
+  },
+  {
+   "step": "5a",
+   "id": "s5a-t-white",
+   "name": "t-white",
+   "moves": "D2 Lw2 f2 Lw2 D2 Lw2 f2 Lw2",
+   "secret": "7b488ac9"
+  },
+  {
+   "step": "5b",
+   "id": "s5b-right",
+   "name": "right",
+   "moves": "U' f U F' U' f' U F",
+   "secret": "f9c544ae"
+  },
+  {
+   "step": "5b",
+   "id": "s5b-left",
+   "name": "left",
+   "moves": "U f' U' F U f U' F'",
+   "secret": "4f14eb01"
+  },
+  {
+   "step": "5c",
+   "id": "s5c-A",
+   "name": "LF to FR, forwards",
+   "moves": "R' F R f R' F' R f'",
+   "secret": "3bddfaa4"
+  },
+  {
+   "step": "5c",
+   "id": "s5c-A2",
+   "name": "RF to FR, backwards",
+   "moves": "f R' F R f' R' F' R",
+   "secret": "8ee36f0f"
+  },
+  {
+   "step": "5c",
+   "id": "s5c-B",
+   "name": "RB to FR, forwards",
+   "moves": "L F' L' b L F L' b'",
+   "secret": "79b99c8f"
+  },
+  {
+   "step": "5c",
+   "id": "s5c-B2",
+   "name": "LB to FR, backwards",
+   "moves": "b L F' L' b' L F L'",
+   "secret": "1a20b635"
+  },
+  {
+   "step": "5c",
+   "id": "s5c-Am",
+   "name": "RF to FL, forwards",
+   "moves": "L F' L' f' L F L' f",
+   "secret": "e460618c"
+  },
+  {
+   "step": "5c",
+   "id": "s5c-Am2",
+   "name": "LF to FL, backwards",
+   "moves": "f' L F' L' f L F L'",
+   "secret": "062a795c"
+  },
+  {
+   "step": "5c",
+   "id": "s5c-Bm",
+   "name": "LB to FL, forwards",
+   "moves": "R' F R b' R' F' R b",
+   "secret": "2adbe998"
+  },
+  {
+   "step": "5c",
+   "id": "s5c-Bm2",
+   "name": "RB to FL, backwards",
+   "moves": "b' R' F R b R' F' R",
+   "secret": "270b1c34"
+  },
+  {
+   "step": "5c",
+   "id": "s5c-S",
+   "name": "part 2, BL to FR, forwards",
+   "moves": "r' U' r R' F R f R' F' R f' r' U r",
+   "secret": "0b927bcc"
+  },
+  {
+   "step": "5c",
+   "id": "s5c-S2",
+   "name": "part 2, FL to FR, backwards",
+   "moves": "r' U' r f R' F R f' R' F' R r' U r",
+   "secret": "f04476b7"
+  },
+  {
+   "step": "5c",
+   "id": "s5c-Sm",
+   "name": "part 2, BR to FL, forwards",
+   "moves": "l U l' L F' L' f' L F L' f l U' l'",
+   "secret": "cd19398c"
+  },
+  {
+   "step": "5c",
+   "id": "s5c-Sm2",
+   "name": "part 2, FR to FL, backwards",
+   "moves": "l U l' f' L F' L' f L F L' l U' l'",
+   "secret": "655256cb"
+  },
+  {
+   "step": "5c",
+   "id": "s5c-parity",
+   "name": "parity: then 5b and 5c again",
+   "moves": "u",
+   "secret": "bc0f556f"
+  },
+  {
+   "step": "5d",
+   "id": "s5d-x",
+   "name": "x",
+   "moves": "U f u' f' U' f u f'",
+   "secret": "dbdbe84c"
+  },
+  {
+   "step": "5d",
+   "id": "s5d-x-mirror",
+   "name": "x mirror",
+   "moves": "U' f' u f U f' u' f",
+   "secret": "c714dd97"
+  },
+  {
+   "step": "5d",
+   "id": "s5d-t-row-2",
+   "name": "t row 2",
+   "moves": "U S u' S' U' S u S'",
+   "secret": "0b0eb09f"
+  },
+  {
+   "step": "5d",
+   "id": "s5d-t-row-3",
+   "name": "t row 3",
+   "moves": "U f E f' U' f E' f'",
+   "secret": "8a2b172f"
+  },
+  {
+   "step": "5d",
+   "id": "s5d-t-row-3-mirror",
+   "name": "t row 3 mirror",
+   "moves": "U' f' E' f U f' E f",
+   "secret": "dc945a6c"
+  }
+ ]
+}
