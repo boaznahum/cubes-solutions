@@ -40,8 +40,14 @@ def fam(cid):
     return re.sub(r"-[LR]$", "", cid)
 
 
+FIGS = os.environ.get("LISTFIGS")      # step2_list_figs.py output: pictures with red outlines on all faces
+
+
 def pics(cid):
-    """The page's picture(s) just before the alg's stamp."""
+    """The page's picture(s) just before the alg's stamp (or, with LISTFIGS, the list picture)."""
+    if FIGS:
+        n = f"list-{cid}.svg"
+        return [f"img/{n}"] if os.path.exists(os.path.join(FIGS, n)) else []
     a = PAGE.index(f'data-alg="{cid}:')
     return re.findall(r'src="(img/[^"?]+)', PAGE[max(0, a - 1500):a])[-1:]
 
@@ -64,7 +70,7 @@ for n, (f, cids) in enumerate(groups, 1):
         for p in pics(c):
             if p not in imgs:
                 imgs.append(p)
-                shutil.copy(os.path.join(G, p), os.path.join(OUT, p))
+                shutil.copy(os.path.join(FIGS, p[4:]) if FIGS else os.path.join(G, p), os.path.join(OUT, p))
     side = lambda c: {"L": "Place left of centre", "R": "Place right of centre"}.get(c[-1], "")
     moves = "".join(f'<li>{html.escape(side(c))}{": " if side(c) else ""}<code data-alg="{c}:{DB[c]['secret']}">{html.escape(DB[c]["moves"])}</code></li>'
                     for c in cids)
