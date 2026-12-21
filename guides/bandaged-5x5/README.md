@@ -34,7 +34,7 @@ All steps are on `main`. The watcher's strict test (page algs only, each checked
 
 **Steps 3-5 (the other session's):**
 
-8. Open question (Boaz): would swapping steps 3 and 4 (tiles home before finishing the 3x3) save turns? Known: the swaps are no shorter that way. Still to check: whether step 3's sequences stay unblocked with the tiles home, and the total turns of steps 3 + 4 in each order on real cubes (a run for the watcher).
+8. **Answered 2026-12-21: swapping steps 3 and 4 saves no turns.** Both orders work (no turn blocked) and take exactly the same turns, cube for cube. Why: step 4's swaps are "set up, inner half turn, undo", and the inner layers hold no 3x3 piece, so step 4 never changes the 3x3; step 3 never changes which tile is where (the tiles ride inside the yellow layer's corner chunks). So each step sees the same thing in either order and does the same moves. Checked by `tools/bandaged-5x5/step34_order.py` (20 real scrambles, seed 1: 122 turns for steps 3 + 4 both ways, same on every cube; a bigger run is the watcher's). The page keeps its order unless Boaz wants it changed for another reason.
 9. Mark on the page which sequences Boaz has tried (now only in `SEQUENCES.md`).
 
 **Later:**
