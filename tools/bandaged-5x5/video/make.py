@@ -2,6 +2,7 @@
 
     python3 make.py step1.txt            # writes step1.mp4 next to it
     python3 make.py step1.txt --check    # only checks the moves, no video
+    python3 make.py step1.txt --voice af_heart     # the texts read aloud (voice.py)
 
 Needs Pillow and ffmpeg. Every turn is checked on ../../../guides/bandaged-5x5/model.py.
 """
@@ -16,6 +17,8 @@ from PIL import Image, ImageDraw, ImageFont
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "..", "..", "guides", "bandaged-5x5"))
 SCRIPT, CHECK = os.path.abspath(sys.argv[1]), "--check" in sys.argv
+VOICE = sys.argv[sys.argv.index("--voice") + 1] if "--voice" in sys.argv else None
+SAID = []                                 # (when, wav file) of every text read aloud
 sys.argv = sys.argv[:1]
 import figures as G  # noqa: E402  (the guide's own lists of what is grey in each step)
 import model as M  # noqa: E402
@@ -256,13 +259,27 @@ def merge(emit, sc):
 
 def play(emit):
     sc = {"title": "", "text": "", "colour": "all", "state": M.SOLVED, "moves": [], "at": 0, "new": (), "place": ONE, "goal": None}
-    speed, secs, last = 0.6, 0.0, None
+    speed, secs, last, quiet = 0.6, 0.0, None, 0.0      # quiet: when the voice has finished its text
+    SAID.clear()
+
+    def finish():
+        """Hold the picture until the voice has finished."""
+        n = max(0, math.ceil((quiet - secs) * FPS))
+        if n and emit:
+            emit(frame(sc), n)
+        return secs + n / FPS
     for no, line in enumerate(open(SCRIPT, encoding="utf-8"), 1):
         line = line.strip()
         if not line or line.startswith("#"):
             continue
         cmd, _, arg = line.partition(" ")
         if cmd in ("title", "text", "colour"):
+            if cmd == "text" and VOICE:
+                import voice
+                secs = finish()
+                wav, length = voice.speak(arg, VOICE)
+                SAID.append((secs + 0.3, wav))
+                quiet = secs + length + 0.7
             sc[cmd] = arg
             if cmd != "title" and not sc["goal"]:
                 sc["new"] = ()
@@ -314,18 +331,28 @@ def play(emit):
             last = frame(sc) if emit else None
         else:
             sys.exit(f"{os.path.basename(SCRIPT)} line {no}: unknown command {cmd!r}")
+    secs = finish()
     print(f"moves ok, {secs:.1f} s; the cube at the end: {'solved' if M.solved(sc['state']) else 'not solved'}")
+    return secs
 
 
 if __name__ == "__main__":
-    play(None)
+    length = play(None)
     if not CHECK:
         out = os.path.splitext(SCRIPT)[0] + ".mp4"
+        sound = []
+        if VOICE:
+            import voice
+            wav = os.path.splitext(SCRIPT)[0] + ".tmp.wav"
+            voice.track(SAID, length, wav)
+            sound = ["-i", wav, "-c:a", "aac", "-b:a", "96k"]
         ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s",
-                               f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-crf", "20", "-pix_fmt",
+                               f"{W}x{H}", "-r", str(FPS), "-i", "-", *sound, "-c:v", "libx264", "-crf", "20", "-pix_fmt",
                                "yuv420p", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
         play(lambda im, n: [ff.stdin.write(im) for _ in range(n)])
         ff.stdin.close()
         if ff.wait():
             sys.exit("ffmpeg failed")
+        if sound:
+            os.remove(wav)
         print("wrote", out)

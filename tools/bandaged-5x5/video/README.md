@@ -22,6 +22,10 @@ Needs Python with Pillow (`pip install pillow`) and `ffmpeg`. Every turn is chec
 
 `solve.txt` is one whole solve, a line per step, following the guide with only its sequences. `python3 solve.py 21` writes it for another scramble.
 
+Voice: add `--voice af_heart` (see `voice.py` for what it needs; the first run downloads about 120 MB).
+
+The ideas behind the video, and how to use this for another cube: [`PRINCIPLES.md`](PRINCIPLES.md).
+
 ## The plan (Boaz, 2026-12-21)
 
 - **Part 1, the story** (`part1-story.txt`): from a scramble, each main step's goal, then a quick animation to it. Made, waiting for Boaz's review.

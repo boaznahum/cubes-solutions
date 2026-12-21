@@ -47,7 +47,7 @@ guides/                     the puzzle guides website
 tools/                      working scripts that are not part of the website
   polaris-cube/             searches and drawings for the Polaris Cube (see its README)
   bandaged-5x5/photos/      Boaz's photos of his bandaged 5x5 (resized, no EXIF)
-  bandaged-5x5/video/       short videos: a text script + make.py (see its README)
+  bandaged-5x5/video/       short videos: a text script + make.py; PRINCIPLES.md: how to make one for any cube
 ```
 Plain HTML and CSS, no build step. GitHub Pages serves the `main` branch root (the `.nojekyll` file turns off Jekyll).
 
