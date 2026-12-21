@@ -2,6 +2,25 @@
 
 Page: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/ (all steps on the page; open issues below).
 
+## Start here (state 2026-12-21, late night; everything below this box is history and design notes)
+
+**The page's order (on `main`, live):** 1 yellow layer (3x3 beginner, two-layer turns) · 2 long tiles up (one ordered list of 13 pictures) · 3 long tiles home (swaps, incl. two-at-once `f2 Uw' f2 Uw f2`) · 4 yellow centres · 5 finish the 3x3 (cube turned over, stays over) · 6 small pieces, turned over: 6a side edges, 6b white edges (+ parity: `u`, then 6a and 6b again), 6c last centres.
+
+**Names: the page numbers vs the code.** Alg ids in `algs.json` / `data-alg` follow the page (`s2-*`, `s3-*`, `s4-*` yellow centres, `s5-*` finish 3x3, `s6a-*`, `s6b-*`, `s6c-*`). The code keeps the old names: `model.py` `STEP3` = finish the 3x3, `STEP4`/`STEP4_DOUBLE` = tiles home, `STEP5A` = yellow centres, `STEP5B/5C/5D` = 6a/6b/6c; `solve_test.py` `step3` = tiles home, `step5a` = page 4, `step4` = page 5, `step5b/c/d` = 6a/b/c; picture files `s5a-*`, `s5c-*`, `goal5b/5c/5d` likewise. `goal3/4/5.svg` follow the page.
+
+**Sessions (Boaz runs several at once):** step 2 has its own session (prompt `HANDOFF-step2.md`); the **watcher** runs the big tests (`solve_test.py`, page algs only, rules in `ALG-RULES.md`) and writes `TEST-RESULTS.md`; a **video** session makes short videos (`tools/bandaged-5x5/video/` on its branch) and must check its script against this page's story; this guide's other steps had a design session. Design sessions build and push; the watcher tests.
+
+**Before pushing:** `python3 model.py` (all ok), `python3 algs.py` (page ↔ `algs.json`), `python3 figures.py` then bump `?v=`, `python3 tools/guide-check.py`, `NODE_PATH=$(npm root -g) node tools/contents-links.js`, and for the sheet `node tools/cheat-sheet-fit.js`. A quick smoke test: `python3 solve_test.py 10 --no-cache` (big runs are the watcher's). To look at pictures: `node tools/bandaged-5x5/shot.js OUTDIR name ...`. Boaz reviews a preview (a private Claude artifact of the page with inlined pictures) and says "push" before `main`.
+
+**Open:**
+1. Watcher's 1000/5000-cube run on the new order (main 466937c, algs 5f5484c4): results to come in `TEST-RESULTS.md`.
+2. Hidden faces as step 2's "shadow" everywhere (see "Hidden faces" below): step 3 done; the rest of the guide, the cheat sheet, and whether CLAUDE.md's "no x-ray view" rule changes for other guides: ask Boaz.
+3. Cheat sheet: steps 1-5 are on it (4 and 5 in the new order); 6a-6c still to add, **only once Boaz says the guide is finished**.
+4. Not yet tried on Boaz's cube: 6b parity, 6c, the two-swaps move (`SEQUENCES.md`).
+5. Step 6c is a third of all turns (one centre at a time): the place to look for fewer turns, if Boaz asks.
+
+---
+
 **Step 2 now (2026-12-21, evening, Boaz: "one list top to bottom"):** step 2 on the page is one ordered list of pictures (`model.STEP2_LIST`, checked by `check_step2_list`; pictures `img/s2l-*.svg` from `list_fig` in `figures.py`; page text written by `tools/bandaged-5x5/step2_list_page.py`). The reader looks from Picture 1 down, does the first picture that matches with its red outlines clear, then looks again from Picture 1. Each picture is labelled "puts a tile up" or "clears the way" (measured on real cubes). Following the list (`tools/bandaged-5x5/step2_list_search.py`) finished 293 of 300 real cubes; 7 get stuck: gaps still to close, then a big run by the watcher. The older step 2 cases (phases, flip, quarter turn, ...) stay in `algs.json` but are off the page, so the watcher can't use them. The paragraphs below describe the earlier phase version.
 
 **Step 2 state (2026-12-21, step 2 session):** the whole of step 2 is on the page on branch `claude/affectionate-albattani-0ddiwh` (on `main`): phase 1, phase 2 (one tile at a time, plus a tile flat on yellow with the front place full), "Phase 2: when a turn is blocked" (#step2-blocked) and two tiles down. `solve_test.py` with the page's algs only: 200/200 real scrambles solved. The watcher's 1000-cube run on a370c04 gave 984/1000 (16 stuck, all in step 2); with the moves added since (quarter turn without a tile condition, `Fw d' Fw'` / `Fw' d Fw`, the last-resort `Rw' Fw l Fw' Rw` / `Lw Fw' r' Fw Lw'`), the watcher's run on c2ff53d solved 1000/1000 on seed 1 and 1000/1000 on seed 2 (TEST-RESULTS.md). On `main` since 2026-12-21. See "Step 2 on the page" below.
@@ -112,7 +131,7 @@ Hold as in 5b (`HOLD5B = "z2"`): yellow at the bottom, blue in front, white on t
   - from L-back: `F' L F r' F' L' F r` (also F-right → B-right, B-right → L-back)
   - from R-back: `U f R' F R f' R' F' R U'` (also F-right → B-right, B-right → R-back)
   - not from F-left or B-left in one sequence.
-- **Last two edges:** no 8-move 3-cycle stays inside two edges. Two sequences back to back (16 moves) do: e.g. `L F' L' f' L F L' f` then `R' F R f R' F' R f'` gives F-left → F-right → R-front → F-left. There are 32 such 16-move 3-cycles.
+- **Last two edges:** no 8-move 3-cycle stays inside two edges. Two sequences back to back (16 moves) do: e.g. `L F' L' f' L F L' f` then `R' F R f R' F' R f'` gives F-left → F-right → R-front → F-left. There are 4 such pairs (16 with a `U` turn around them; `tools/bandaged-5x5/white_edges_search.py`).
 - So about 4 cases (each with a mirror), plus one combination for the last two edges, plus the parity fix. Boaz: "Good start, later we will optimize".
 - **Parity** (left for later, Boaz: "now without the parity"): at the end, the last edge's two halves swapped. A `u` turn (in this hold) is an odd swap but moves the solved side halves; one idea is `u`, then redo 5b, then redo 5c. Not designed.
 - Greedy simulations of a recipe with small case sets converged badly (the "kick a wrong half out" rule was poor); the recipe still needs to be written and checked on mixes in `model.py` (`STEP5C`, `check_step5c`), like `check_step5b`.
@@ -139,6 +158,7 @@ Same hold. The white top is the store: each case drops a top centre into one fro
 - `TEST-RESULTS.md`: the watcher's test results (whole guide end to end, turns per step, step 2 design runs): the baseline to compare a different approach with.
 
 - `model.py`: sticker model, moves, long tiles, the solvers and the checks.
+- Design searches for steps 4, 6a and 6b (code `STEP5A`, `STEP5B`, `STEP5C`), in `tools/bandaged-5x5/`: `yellow_centres_search.py` (centre 3-cycles that avoid `U` / `u`), `side_edges_search.py` (edge-half 3-cycles, turned over to the yellow-down hold), `white_edges_search.py` (the top-only ones, what each brings into the front edge, two back to back for the last two edges). Each takes under a minute.
 - `figures.py`: draws the pictures in `img/` (it empties `img/` first). Run `python3 figures.py`, then bump `?v=` on the pages. Step 4's pictures are front-right views with hidden faces drawn flat beside them (`swap_view_fig`, `face_panel`); the cheat sheet's swap pictures still use the top seen from above with the side rows folded out (`topfold`).
 - `cheat-sheet.html`: the steps so far; passes `tools/cheat-sheet-fit.js`.
 - **Read `ALG-RULES.md` first** (Boaz, 2026-12-21): every sequence has an id in the page and the database; a change makes a new id; the watcher tests only with sequences that are on the page and in the database.
