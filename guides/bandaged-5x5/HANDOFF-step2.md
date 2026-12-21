@@ -1,6 +1,6 @@
 # Bandaged 5x5, step 2 only: prompt for a new session
 
-**Status 2026-12-21, late (main at 03fe9ea): step 2 is now ONE LIST of pictures, top to bottom** (Boaz: "go with the one list top to bottom"). Read "## Step 2 as one list (current)" below first; the older sections further down describe the phase version that it replaced (kept for history).
+**Status 2026-12-21, night: step 2 is ONE LIST of pictures (now 1-12), top to bottom, and the gaps found in testing are closed** (Boaz: "go with the one list top to bottom"). Read "## Step 2 as one list (current)" below first; the older sections further down describe the phase version that it replaced (kept for history).
 
 Written 2026-12-21 at Boaz's request. He wants **a separate session that works only on step 2 problems** ("the long tiles up"), in parallel with another session that works on the rest of the bandaged 5x5 guide. Paste the block below into the new session as its first message (or say "read `guides/bandaged-5x5/HANDOFF-step2.md` and do what it says").
 
@@ -29,7 +29,7 @@ You work on **step 2 of the bandaged 5x5 guide only**, in the repository `boazna
 
 **What the reader does (the loop, said once at the top of step 2):** hold yellow on top; look at Picture 1, turn the whole cube (`y`) and the bottom (`Dw`) to see if the cube can look like it; no match or a tile in a red outline: next picture; a match with the red outlines clear: do its moves; then look again from Picture 1. Done when 8 tiles are up. Boaz wants to be able to solve **by the document only**.
 
-**Marks in each picture** (`figures.list_fig`): cyan bold outline = the empty places, where tiles go (Boaz asked, 2026-12-21); red = where another tile would block; orange = the tiles the moves take somewhere. Rebuild the page part with `python3 tools/bandaged-5x5/step2_list_page.py <v> "<check sentence only; the tool adds 'Not confirmed… send a photo'>"` (now `?v=1221c`).
+**Marks in each picture** (`figures.list_fig`): cyan bold outline = the empty places, where tiles go (Boaz asked, 2026-12-21); red = where another tile would block; orange = the tiles the moves take somewhere. Rebuild the page part with `python3 tools/bandaged-5x5/step2_list_page.py <v> "<check sentence only; the tool adds 'Not confirmed… send a photo'>"` (now `?v=1221d`).
 
 **The pictures** (`model.STEP2_LIST`; label measured on real cubes):
 
@@ -45,6 +45,11 @@ You work on **step 2 of the bandaged 5x5 guide only**, in the repository `boazna
 | 7b | clears the way | same ids (a tile standing right under the empty place moves aside) |
 | 8 | clears the way | s2-unblock-wide-L `Rw' Fw l Fw' Rw`, -R `Lw Fw' r' Fw Lw'` (one tile up on the side face, the front place's tile comes down) |
 | 9 | puts a tile up | s2-two `Dw2 l Dw l` (two tiles down, Boaz's cube; added back after his cube got stuck without it) |
+| 10 | clears the way | s2-full-standing-R `Dw2 r2`, -L `Dw2 l2`: Picture 3's moves when the place behind is full (Picture 4 blocked): the standing tile goes up, the tile behind comes down |
+| 11 | clears the way | s2-full-flat-L `l'`, -R `r`: Picture 5's moves when the place behind is full (Picture 1 blocked) |
+| 12 | puts a tile up | s2-two-yellow-L `l'`, -R `r`: two tiles flat on yellow in one column, both places of that column empty; the one at the back edge goes up |
+
+Picture 2 has one more rule (conditions.py): no tile standing at the back right under the empty back place (`not tile B44 B54`); without it `l` cycled 4 tiles round the slice forever. The "clears the way" label now reads "as many tiles up as before" (a tile may go up while another comes down).
 
 - "Clears the way" pictures end with "No tile went up: this only cleared the way. Look again from Picture 1" (link). "Puts a tile up" pictures don't repeat the loop (Boaz).
 - Pictures (`list_fig` in `figures.py`, `img/s2l-<num>-<id>.svg`, `?v=1221b`): the cube big with **red outlines on all six faces** (left, back, bottom as shadow faces close to the cube, `SHADOW_D` 4.6), orange outlines on the tiles that move (also on the hidden faces), the moves, the cube after, small. Cubes for 2, 7b, 8 come from short set-ups in `STEP2_LIST` (found by inverse search), the rest are the moves undone from solved.
@@ -52,10 +57,11 @@ You work on **step 2 of the bandaged 5x5 guide only**, in the repository `boazna
 - Tools: `step2_list_search.py` (runs the list like a reader, random choice among matches; `test "<ids>" N seed`, `search`), `step2_list_preview.py` (the artifact preview), `step2_photo_cube.py` (Boaz's cubes from photos: `TILES`, and `TILES_2` with `PHOTOS=2`).
 - A preview artifact exists (private to Boaz): https://claude.ai/artifact/8D6mszZvf2qM4jGEu6fxXG (built by `step2_list_preview.py`).
 
-**State of the tests:** following the list finished **293 of 300** real cubes (seeds 1 and 2, 150 each) and both of Boaz's photographed cubes; **7 stuck** (nothing fits). The page says so ("the list still has gaps").
+**State of the tests (2026-12-21 night):** the list finished **all 1500** real cubes (seeds 1-3, 500 each), three times each with different reader choices (`step2_list_search.py stuck 500 <seed>` and `test "<page order>" 500 <seed>`), and both photo cubes (20 tries each). Before the fix: 484/500 (15 stuck: Picture 3's / 5's tile with the place behind full; 1 loop: Picture 2), then 13 more stuck in 3000 runs: two tiles flat on yellow. Big run (thousands) asked of the watcher.
+New tool modes: `step2_list_search.py stuck N seed` (groups the cubes the page's list can't finish) and `make <id> <up|clear>` (a clean cube to draw a picture from).
 
 **Next, in this order (agreed with Boaz):**
-1. Collect the stuck cubes (run the list on ~500 cubes with `step2_list_search.py`), group them by which tile blocks, add one general picture per group (labelled "puts a tile up" or "clears the way"), repeat until no test cube is stuck. If the groups are many, stop and tell Boaz the list idea doesn't close (he doesn't want "every layout like 9").
+1. Done 2026-12-21 night: the gaps closed with Pictures 10-12 and Picture 2's extra rule. If the watcher's big run finds more, group them the same way (`stuck` mode); if the groups are many, tell Boaz.
 2. Then ask the watcher session (`session_01YRgLpatuVupjY1Dbcuhyo2`) to run the list on thousands of cubes. Note: since step 2 changed, its page-only solver has fewer step 2 algs; tell it.
 3. Boaz's held question (memory note `step2-open-question-standing-under`): why no case for a tile standing right under the empty place. He has now tried the steps; Picture 7b is that case (it clears the way). Answer it if he asks.
 4. Open from before: the `full:1:1948` cube stuck in the watcher's 5000 run (phase version); a wrong-oriented tile up counts as free ("you better push it out", undecided).

@@ -1110,6 +1110,14 @@ STEP2_TWO = "Dw2 l Dw l"
 # "clear": no tile goes up, it moves a tile so a picture above can work (measured on real cubes,
 # tools/bandaged-5x5/step2_list_search.py). (number, kind, short title, [(alg id, moves, make)]):
 # make = the picture's cube from solved; None = the moves undone from solved. The first id is drawn.
+# The list's gaps, closed 2026-12-21 (tools/bandaged-5x5/step2_list_search.py stuck / make): on real
+# cubes the list got stuck where Picture 3's or Picture 5's tile had the place behind full. The same
+# moves work there: the tile goes up into the front place, the tile behind comes down (clears the
+# way). And two tiles flat on yellow in one column, both places of that column empty: l' / r puts
+# the one at the back edge up into the back place.
+STEP2_GAPS = {"full-standing-R": "Dw2 r2", "full-standing-L": "Dw2 l2",
+              "full-flat-R": "r", "full-flat-L": "l'",
+              "two-yellow-L": "l'", "two-yellow-R": "r"}
 STEP2_LIST = [
     ("1", "up", "Flat on white, under the place",
      [("s2-flat-R", "Fw d Fw'", None), ("s2-flat-L", "Fw' d' Fw", None)]),
@@ -1133,6 +1141,12 @@ STEP2_LIST = [
       ("s2-unblock-wide-R", "Lw Fw' r' Fw Lw'", "y2 F' d' F y2 Lw Fw' r Fw Lw'")]),
     ("9", "up", "Two tiles down",
      [("s2-two", "Dw2 l Dw l", None)]),
+    ("10", "clear", "Standing, the place behind full",
+     [("s2-full-standing-R", "Dw2 r2", "r Dw2 r Dw2 r'"), ("s2-full-standing-L", "Dw2 l2", "l' Dw2 l' Dw2 l")]),
+    ("11", "clear", "Flat on white, the place behind full",
+     [("s2-full-flat-L", "l'", "Fw' d Fw"), ("s2-full-flat-R", "r", "Fw d' Fw'")]),
+    ("12", "up", "Two tiles flat on yellow, in one column",
+     [("s2-two-yellow-L", "l'", "l' Dw2 l' Dw2 l Dw2 l"), ("s2-two-yellow-R", "r", "r Dw2 r Dw2 r' Dw2 r'")]),
 ]
 
 

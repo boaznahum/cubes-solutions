@@ -39,9 +39,15 @@ LOOK = {
     "9": "An empty place in front, left of centre. A tile stands in the front's bottom two rows, right of centre. "
          "Another lies flat on white, parallel to the front, one end at the left edge, in the bottom's row next to "
          "the front edge.",
+    "10": "Like Picture 3, but the place behind the empty one is full (and Picture 4 is blocked). The same moves: "
+          "the standing tile goes up; the tile behind comes down, where the pictures above reach it.",
+    "11": "Like Picture 5, but the place behind the empty one is full (and Picture 1 is blocked). The same moves: "
+          "the flat tile goes up; the tile behind comes down, where the pictures above reach it.",
+    "12": "Two tiles lie flat on yellow in one column, one at each end; the front place of that column and the place "
+          "behind it are empty. The one at the back edge goes up into the back place.",
 }
 KIND = {"up": '<span class="s2-kind up">Puts a tile up</span>',
-        "clear": '<span class="s2-kind clear">Clears the way: no tile goes up</span>'}
+        "clear": '<span class="s2-kind clear">Clears the way: as many tiles up as before</span>'}
 P1 = '<a href="#step2-p1">Picture 1</a>'
 BACK = '  <p class="back"><a href="#contents">↑ Contents</a></p>\n'
 
@@ -88,7 +94,7 @@ def section():
         out.append('  <div class="grid2">\n' + "".join(figs) + '  </div>\n' if len(figs) > 1
                    else figs[0].replace("    <figure>", '  <figure style="max-width:480px">'))
         if kd == "clear":
-            out.append(f'  <p><strong>No tile went up: this only cleared the way. Look again from {P1}.</strong></p>\n')
+            out.append(f'  <p><strong>No more tiles are up: this only cleared the way. Look again from {P1}.</strong></p>\n')
         out.append(BACK)
     return "".join(out)
 

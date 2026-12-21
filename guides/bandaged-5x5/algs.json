@@ -1,7 +1,7 @@
 {
- "version": "692cbf2a",
+ "version": "8cecee7c",
  "steps": {
-  "2": "98e1a83e",
+  "2": "702a6e14",
   "3": "1ab62b54",
   "4": "3575aa37",
   "5a": "77510725",
@@ -469,10 +469,11 @@
     "check": [
      "full F L",
      "empty B R",
-     "tile U12 U22"
+     "tile U12 U22",
+     "not tile B44 B54"
     ]
    },
-   "secret": "8503b0be"
+   "secret": "5e3557e6"
   },
   {
    "step": "2",
@@ -489,10 +490,11 @@
     "check": [
      "full F R",
      "empty B L",
-     "tile U14 U24"
+     "tile U14 U24",
+     "not tile B42 B52"
     ]
    },
-   "secret": "454120ea"
+   "secret": "f484d77a"
   },
   {
    "step": "2",
@@ -631,6 +633,136 @@
     ]
    },
    "secret": "7db083b5"
+  },
+  {
+   "step": "2",
+   "id": "s2-full-standing-R",
+   "name": "standing, the place behind full, right",
+   "moves": "Dw2 r2",
+   "conditions": {
+    "hold": "yellow up",
+    "turns": [
+     "y"
+    ],
+    "setup": [
+     "Dw"
+    ],
+    "when": "Empty place in front, right of centre, the place behind it full; a tile standing in the front's bottom two rows, left of centre. It goes up; the tile behind comes down",
+    "check": [
+     "empty F R",
+     "full B L",
+     "tile F42 F52"
+    ]
+   },
+   "secret": "cc96135c"
+  },
+  {
+   "step": "2",
+   "id": "s2-full-standing-L",
+   "name": "standing, the place behind full, left",
+   "moves": "Dw2 l2",
+   "conditions": {
+    "hold": "yellow up",
+    "turns": [
+     "y"
+    ],
+    "setup": [
+     "Dw"
+    ],
+    "when": "Empty place in front, left of centre, the place behind it full; a tile standing in the front's bottom two rows, right of centre. It goes up; the tile behind comes down",
+    "check": [
+     "empty F L",
+     "full B R",
+     "tile F44 F54"
+    ]
+   },
+   "secret": "792a590c"
+  },
+  {
+   "step": "2",
+   "id": "s2-full-flat-R",
+   "name": "flat on white, the place behind full, right",
+   "moves": "r",
+   "conditions": {
+    "hold": "yellow up",
+    "turns": [
+     "y"
+    ],
+    "setup": [
+     "Dw"
+    ],
+    "when": "Empty place in front, right of centre, the place behind it full; a tile flat on white, its end in the front's bottom row under the place. It goes up; the tile behind comes down",
+    "check": [
+     "empty F R",
+     "full B L",
+     "tile D14 D24"
+    ]
+   },
+   "secret": "6b6eac75"
+  },
+  {
+   "step": "2",
+   "id": "s2-full-flat-L",
+   "name": "flat on white, the place behind full, left",
+   "moves": "l'",
+   "conditions": {
+    "hold": "yellow up",
+    "turns": [
+     "y"
+    ],
+    "setup": [
+     "Dw"
+    ],
+    "when": "Empty place in front, left of centre, the place behind it full; a tile flat on white, its end in the front's bottom row under the place. It goes up; the tile behind comes down",
+    "check": [
+     "empty F L",
+     "full B R",
+     "tile D12 D22"
+    ]
+   },
+   "secret": "6c05ce51"
+  },
+  {
+   "step": "2",
+   "id": "s2-two-yellow-L",
+   "name": "two tiles flat on yellow in one column, left",
+   "moves": "l'",
+   "conditions": {
+    "hold": "yellow up",
+    "turns": [
+     "y"
+    ],
+    "setup": [],
+    "when": "Two tiles flat on yellow in the column left of centre, one at each end; the front place left of centre and the place behind it empty. The one at the back edge goes up",
+    "check": [
+     "empty F L",
+     "empty B R",
+     "tile U12 U22",
+     "tile U42 U52"
+    ]
+   },
+   "secret": "fca1cca5"
+  },
+  {
+   "step": "2",
+   "id": "s2-two-yellow-R",
+   "name": "two tiles flat on yellow in one column, right",
+   "moves": "r",
+   "conditions": {
+    "hold": "yellow up",
+    "turns": [
+     "y"
+    ],
+    "setup": [],
+    "when": "Two tiles flat on yellow in the column right of centre, one at each end; the front place right of centre and the place behind it empty. The one at the back edge goes up",
+    "check": [
+     "empty F R",
+     "empty B L",
+     "tile U14 U24",
+     "tile U44 U54"
+    ]
+   },
+   "secret": "d7b2bb96"
   },
   {
    "step": "3",

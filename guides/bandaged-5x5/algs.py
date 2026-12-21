@@ -65,6 +65,11 @@ def cases():
                     "stand": "standing under the empty place: up",
                     "wide": "lying tile at the edge, its usual move blocked"}[name.split("-")[0]]
             add("2", f"s2-unblock-{name}", f"a turn blocked, {what}, {side}", seq)
+    for name, seq in m.STEP2_GAPS.items():
+        side = "right" if name[-1] == "R" else "left"
+        what = {"full-standing": "standing, the place behind full", "full-flat": "flat on white, the place behind full",
+                "two-yellow": "two tiles flat on yellow in one column"}[name[:-2]]
+        add("2", f"s2-{name}", f"{what}, {side}", seq)
     for name, seq in m.STEP3:
         add("3", "s3-" + re.sub(r"[^a-z0-9]+", "-", name).strip("-"), name, seq)
     for name, seq in m.STEP4.items():
