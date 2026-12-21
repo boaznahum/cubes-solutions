@@ -22,6 +22,7 @@ piece in the turning layers and the other outside them.
 
 Run:  python3 model.py        (prints each check; fails loudly if one is wrong)
 """
+import itertools
 import random
 
 N = 5
@@ -1163,6 +1164,157 @@ def check_step2_two():
           f"up, then the one-tile rule finishes (all {len(STEP2_TWO_MAKE)} places the other empty place can be)")
 
 
+# Step 2, phase 1 (Boaz's plan, 2026-12-21; designed on the model, not on the page yet).
+# The 8 places make 4 pairs: the two ends of one inner layer (front-left and back-right: l;
+# front-right and back-left: r; right face and left face: f and b). Phase 1 fills a place whose
+# pair is fully empty, so nothing at the other end needs saving. One tile at a time:
+# hold yellow on top with an empty pair front and back (y), turn Dw until the tile is where its
+# kind says, then the easy move. Lying tiles don't need the pair empty (only the front place).
+# Ends when no pair is fully empty; at least 4 tiles are then up (pigeonhole), and every empty
+# place left has its opposite full (phase 2).
+STEP2_PAIR = {("F", "L"): ("B", "R"), ("F", "R"): ("B", "L"), ("B", "R"): ("F", "L"),
+              ("B", "L"): ("F", "R"), ("R", "L"): ("L", "R"), ("L", "R"): ("R", "L"),
+              ("R", "R"): ("L", "L"), ("L", "L"): ("R", "R")}
+# (kind, column of the front's empty place) -> (where the tile's edge half must be, moves)
+STEP2_EASY = {
+    ("standing", "L"): ((-1, -2, 2), "l2"),      # standing right under the front's empty place
+    ("standing", "R"): ((1, -2, 2), "r2"),
+    ("flat", "L"): ((-1, -2, 2), "l'"),          # flat on white in that column, end at the front edge
+    ("flat", "R"): ((1, -2, 2), "r"),
+    ("flat-yellow", "L"): ((-1, 2, -2), "l"),    # flat on yellow in that column, end at the back edge
+    ("flat-yellow", "R"): ((1, 2, -2), "r'"),
+}
+STEP2_LYING = {(2, -1, -2): "F d' F'",           # lying on the right face, touching the back edge
+               (-2, -1, -2): "F' d F"}           # lying on the left face, touching the back edge
+# Unblock when every easy move is blocked: D (or d), or an inner layer, Dw, the layer back.
+STEP2_UNBLOCK = ([m + s for m in ("D", "d") for s in ("", "'", "2")]
+                 + [f"{x} {k} {invert(x)}" for x in ("l", "l'", "r", "r'", "f", "f'", "b", "b'")
+                    for k in ("Dw", "Dw'", "Dw2")])
+_TOP_FRAME = None
+
+
+def _top_frame():
+    global _TOP_FRAME
+    if _TOP_FRAME is None:
+        _TOP_FRAME = [p for p in POSITIONS if kind(p) in ("corner", "midge") and p[1] == 2]
+    return _TOP_FRAME
+
+
+def step2_down_kind(loc, p, q):
+    k = down_kind(loc[p], loc[q])
+    if k:
+        return k
+    if loc[p][1] == 2 and loc[q][1] == 2:
+        return "flat-yellow"
+    return None
+
+
+def step2_empties(state):
+    tp = tile_places(state)
+    return {h for h in tp if h not in tp.values()}
+
+
+def step2_full_pair(state):
+    e = step2_empties(state)
+    return any(STEP2_PAIR[h] in e for h in e)
+
+
+def _step2_keeps(state, after, up):
+    tp, loc = tile_places(after), where(after)
+    return all(tp[h] for h in up) and all(loc[t] == t for t in _top_frame())
+
+
+def step2_easy(state):
+    """One easy move of phase 1 that puts a tile up. Returns (state, moves) or (None, None)."""
+    tp = tile_places(state)
+    up = [h for h, v in tp.items() if v is not None]
+    for want in ("standing", "flat", "flat-yellow", "lying"):
+        for p, q in EDGE_TILES:
+            if tp[tile_place(p)] is not None:
+                continue
+            for hold in ("", "y", "y2", "y'"):
+                s = run(hold, state) if hold else state
+                e = step2_empties(s)
+                for a in ("", "Dw", "Dw'", "Dw2"):
+                    s2 = run(a, s) if a else s
+                    loc = where(s2)
+                    k = step2_down_kind(loc, p, q)
+                    if k != want:
+                        continue
+                    seqs = []
+                    if k == "lying":
+                        if loc[p] in STEP2_LYING:
+                            seqs.append(STEP2_LYING[loc[p]])
+                    else:
+                        for side in ("L", "R"):
+                            spot, m = STEP2_EASY[(k, side)]
+                            if loc[p] == spot and ("F", side) in e and STEP2_PAIR[("F", side)] in e:
+                                seqs.append(m)
+                    for m in seqs:
+                        seq = " ".join(x for x in (hold, a, m, invert(hold) if hold else "") if x)
+                        if not legal(seq, state, BARS):
+                            continue
+                        after = run(seq, state)
+                        if tile_places(after)[tile_place(p)] and _step2_keeps(state, after, up):
+                            return after, seq
+    return None, None
+
+
+def step2_phase1(state, max_unblock=3):
+    """Phase 1 of step 2: easy moves while a pair is fully empty; when stuck, one unblock move
+    (or two in a row) first. Returns (state, moves, status) with status 'done' or 'stuck'."""
+    moves = []
+    for _ in range(40):
+        if not step2_full_pair(state):
+            return state, moves, "done"
+        after, seq = step2_easy(state)
+        if after is None:
+            up = [h for h, v in tile_places(state).items() if v is not None]
+            found = None
+            for n in range(1, max_unblock + 1):
+                for us in itertools.product(STEP2_UNBLOCK, repeat=n):
+                    u = " ".join(us)
+                    if not legal(u, state, BARS):
+                        continue
+                    s2 = run(u, state)
+                    if _step2_keeps(state, s2, up):
+                        a2, sq2 = step2_easy(s2)
+                        if a2 is not None:
+                            found = (a2, u + " " + sq2)
+                            break
+                if found:
+                    break
+            if not found:
+                return state, moves, "stuck"
+            after, seq = found
+        state = after
+        moves.append(seq)
+    return state, moves, "stuck"
+
+
+def check_step2_phase1(n=40, seed=11):
+    """Phase 1 of step 2 on random cubes with the yellow layer solved: each easy or unblock move
+    keeps yellow and never brings an up tile down (checked inside), and when it ends no pair is
+    fully empty. Stuck cubes are counted, not a failure (the design is still open)."""
+    gens = [f"{f + k} {s} {invert(f + k)}" for f in "FRBL" for k in ("", "'") for s in ("d", "d'", "d2")]
+    gens += [m + s for m in ("Dw", "d", "D", "l", "r", "f", "b", "E") for s in ("", "'", "2")]
+    rng = random.Random(seed)
+    done = 0
+    for _ in range(n):
+        st = SOLVED
+        for _ in range(30):
+            g = rng.choice(gens)
+            if legal(g, st, BARS):
+                st = run(g, st, BARS)
+        end, moves, status = step2_phase1(st)
+        if status == "done":
+            assert not step2_full_pair(end)
+            assert sum(v is not None for v in tile_places(end).values()) >= 4
+            done += 1
+    print(f"ok  step 2 phase 1 (not on the page yet): {done} of {n} random cubes reach its end, "
+          f"{n - done} stuck; at least 4 tiles up at the end")
+
+
 def check_step3():
     """Step 3: each beginner sequence, made two-layer, does to the big 3x3 what it does to a 3x3,
     and no long tile blocks it, whichever way the cube is held. Then from mixed cubes with the 8
@@ -1758,6 +1910,7 @@ if __name__ == "__main__":
     check_step1()
     check_step2()
     check_step2_two()
+    check_step2_phase1()
     check_step3()
     check_step4()
     check_step5a()
