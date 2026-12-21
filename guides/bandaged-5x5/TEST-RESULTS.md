@@ -32,10 +32,12 @@ Note on 5c and 5d: the test lets any page case be used in any hold if it makes p
 
 ## With the page as it is on `main` now
 
-`python3 guides/bandaged-5x5/solve_test.py 1000` (cases version b383b9e9):
+Since commit c89abdc both step 2 phases are on the page, and `solve_test.py` follows them (`step2_phase1`, `step2_phase2`, every turn replayed). `python3 guides/bandaged-5x5/solve_test.py 10 100` (cases version 8f9760af):
 
-- Cubes with all 8 edge-half tiles already up: **1000 of 1000 solved**, steps 1 to 5d, 324 to 627 turns, mean 481.
-- Real scrambles: **0 of 1000 get past step 2**. After step 1 a real cube has 5 or 6 tiles down (2 to 8), often one flat on yellow; the page only covers one tile down and one two-tile case. The step 2 design below fixes that once it is on the page.
+- Real scrambles: **110 of 110 solved** end to end, 439 to 672 turns, mean 531.
+- Cubes with all 8 edge-half tiles already up: 110 of 110 solved, mean 481 turns.
+
+Before c89abdc (cases version b383b9e9) real scrambles stopped at step 2: 0 of 1000 got past it.
 
 ## Step 2 design (phases 1 and 2), branch `claude/affectionate-albattani-0ddiwh`
 
