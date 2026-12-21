@@ -32,7 +32,7 @@ LOOK = {
     "s2-unblock-flat": "An empty place in front; a tile flat on white under it.",
     "s2-p1-lying": "An empty place in front, the place behind it empty; a tile lies across row 4 of the side face at the back.",
     "s2-p1-flat-yellow": "An empty place in front, the place behind it empty; a tile flat on yellow in its column.",
-    "s2-two": "Two tiles down as in the picture.",
+    "s2-two": "An empty place in front, left of centre. A tile stands in the front's bottom two rows, right of centre. Another lies flat on white, parallel to the front, one end at the left edge, in the bottom's row next to the front edge.",
 }
 
 
@@ -74,7 +74,7 @@ for n, (f, cids) in enumerate(groups, 1):
 <p><strong>{html.escape(LOOK.get(f, f))}</strong></p>
 <div class="grid2">{figs}</div>
 <ul>{moves}</ul>
-<p class="small">Red outlines clear? Do the moves, then <strong>go back to picture 1</strong>. A tile in a red outline: go on to picture {n + 1}.</p>
+<p class="small">Red outlines clear? Do the moves, then <strong>go back to picture 1</strong>. {f"A tile in a red outline: go on to picture {n + 1}." if n < len(groups) else "Nothing in the list matches: send a photo (the list has a gap)."}</p>
 </section>""")
 
 page = f"""<!DOCTYPE html>
