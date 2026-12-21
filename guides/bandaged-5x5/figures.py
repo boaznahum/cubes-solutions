@@ -929,7 +929,7 @@ STEP2X = {
     "s2-yellow": ("Flat on yellow, the front place full", lambda: _x(M.STEP2_MORE, "yellow-L"), "U12 U22", None, -1.3),
     "s2-blk-flat": ("Flat on white: make it stand", lambda: _x(M.STEP2_BLOCKED, "flat-L"), "D12 D22", None, 1.4),
     "s2-blk-lying": ("Lying at the left edge: up on the right face", lambda: _x(M.STEP2_BLOCKED, "lying-L"), "F41 F42", None, -1.6),
-    "s2-blk-turn": ("Lying at the right edge: turn r round it", lambda: _x(M.STEP2_MORE, "turn-R"), "D12 D22", "F44 F45", 1.4),
+    "s2-blk-turn": ("r blocked: quarter turn round it", lambda: _x(M.STEP2_MORE, "turn-R"), "D12 D22", "F44 F45", 1.4),
     "s2-blk-flip": ("Lying at the right edge: r2 round it", lambda: _x(M.STEP2_BLOCKED, "flip-R"), "U14 U24", "F44 F45", 1.6),
     "s2-blk-stand": ("Lying on the side at the back, F blocked", lambda: _x(M.STEP2_MORE, "stand-R"), "R44 R45", "F44 F54", -1.4),
     "s2-blk-wide": ("Lying at the left edge, Lw' f Lw blocked", lambda: _x(M.STEP2_MORE, "wide-L"), "F41 F42", None, -1.6),
