@@ -1045,6 +1045,9 @@ def main():
                f"front is the left half. Before: an edge half with no white {where} (orange arrow). {case[3]}. "
                f"After: it is home.")
         s5b_fig(f"s5b-{case[0]}.svg", case, lab)
+    goal_new("goal5c1.svg", S5B, STEP5B_SHOW | {p for p in WHITE_HALVES if abs(p[2]) == 2},
+             "Goal of part 1 of step 5c, the cube held as in 5b: the front and back white edges whole. Grey: the "
+             "left and right white edges' halves and the centres, which don't matter yet.", "Goal of 5c part 1")
     goal_new("goal5c.svg", S5B, STEP5C_SHOW, "Goal of step 5c, the cube held as in 5b: yellow at the bottom, "
              "white on top, blue in front. The 4 white edges whole: both halves of each edge home; everything "
              "solved before stays solved. Grey: the side and white centres, which don't matter yet.",

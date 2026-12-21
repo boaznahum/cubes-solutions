@@ -1390,6 +1390,7 @@ def check_step5c(n=60, seed=5):
         up = seen_colour(before, SLOT5C[src], (0, 1, 0)) == white
         assert up == (times == 1), (name, up)
         assert not set(c) & {"BR", "BL"}, name            # part 1 never touches the back edge
+        assert c[tgt] in ("RF", "RB", "LF", "LB"), name  # and pushes the half it replaces into the left or right edge
     for name, setup, seq, times, src, tgt in STEP5C_LAST:
         for pre in ("", "U", "U2", "U'"):
             base = run(pre, S0) if pre else S0

@@ -287,17 +287,22 @@
     <li><strong>Matters:</strong> both free halves of each white edge (8 halves, all in the top layer); everything solved before stays solved.</li>
     <li><strong>Doesn't matter:</strong> the side and white centres (5d).</li>
   </ul>
-  <figure style="max-width:220px"><img src="img/goal5c.svg?v=1221a" alt="The goal of step 5c, the cube held as in 5b: yellow at the bottom, white on top, blue in front. The 4 white edges whole; the side and white centres grey: they don't matter yet."><figcaption>The goal of step 5c. Grey: doesn't matter yet.</figcaption></figure>
-  <p>Each sequence moves 3 halves of the white edges and nothing else: it puts one half home, and the other two go to edges not done yet. They are never blocked, after any <code>U</code> turn (checked on the model). <strong>Not tried on the real puzzle yet.</strong></p>
-  <p>The halves of an edge are the pieces with white and the colour of that edge's middle piece. Look at <strong>white</strong>: on top, do the sequence once; on the side, twice.</p>
+  <figure style="max-width:220px"><img src="img/goal5c.svg?v=1221c" alt="The goal of step 5c, the cube held as in 5b: yellow at the bottom, white on top, blue in front. The 4 white edges whole; the side and white centres grey: they don't matter yet."><figcaption>The goal of step 5c. Grey: doesn't matter yet.</figcaption></figure>
+  <p><strong>How it works.</strong> No sequence moves halves inside one edge: each moves 3 halves, in 3 different edges. So the left and right edges are the store, like the white layer in 5b.</p>
+  <ul>
+    <li><strong>Part 1:</strong> fill the front and back edges with halves from the store. The sequences never touch the back edge, so turn the cube round and fill the back the same way.</li>
+    <li><strong>Part 2:</strong> the store is used up. Turn the cube so the last two edges are in front and behind; a set-up brings their halves to where part 1's sequences work, then undo it.</li>
+  </ul>
+  <p>The halves of an edge are the pieces with white and the colour of that edge's middle piece. Look at <strong>white</strong>: on top, do the sequence once; on the side, twice. The sequences are never blocked, after any <code>U</code> turn (checked on the model). <strong>Not tried on the real puzzle yet.</strong></p>
   <h4 id="step5c-part1">Part 1: the front and back edges</h4>
+  <p><strong>Goal: the front and back edges whole.</strong> Doesn't matter yet: the left and right edges' halves.</p>
+  <figure style="max-width:220px"><img src="img/goal5c1.svg?v=1221c" alt="The goal of part 1 of step 5c: the front and back white edges whole; the left and right white edges' halves and the centres grey: they don't matter yet."><figcaption>The goal of part 1. Grey: doesn't matter yet.</figcaption></figure>
   <ol>
     <li>Find a half of the front or back edge in the <strong>left or right</strong> edge. If it belongs to the back edge, turn the whole cube round (<code>y2</code>, yellow stays at the bottom).</li>
-    <li>Find its picture below (where it is, and white on top or on the side) and do the moves.</li>
+    <li>Find its picture below (where it is, and white on top or on the side) and do the moves. The half that was in its place goes out to the store.</li>
     <li>Repeat until the front and back edges are whole.</li>
-    <li>None in the left or right edge, but a front or back half is wrong? Hold that edge in front and push the wrong half out: right half <code>R' F R f R' F' R f'</code>, left half <code>L F' L' f' L F L' f</code>.</li>
+    <li>None in the store, but a front or back half is in the wrong place? Hold its edge in front and do any picture's moves for that place: they bring in a half from the store and push the wrong one out to the store. Then look again.</li>
   </ol>
-  <p>These sequences never touch the back edge, so a finished back edge stays whole.</p>
   <div class="grid2">
     <figure><img src="img/s5c-A.svg?v=1221a" alt="The cube held as in 5b (white on top), seen from the front and right; the front is the left half. Before: a half of the front edge in the left edge, front half, white on top; an orange arrow takes it to the front edge's right half. R' F R f R' F' R f'. After: it is home."><figcaption>To the front edge's right half: <code>R' F R f R' F' R f'</code></figcaption></figure>
     <figure><img src="img/s5c-A2.svg?v=1221a" alt="The cube held as in 5b (white on top), seen from the front and right; the front is the left half. Before: a half of the front edge in the right edge, front half, white on the side; an orange arrow takes it to the front edge's right half. (R' F R f R' F' R f') ×2. After: it is home."><figcaption>To the front edge's right half: <code>(R' F R f R' F' R f') ×2</code></figcaption></figure>
