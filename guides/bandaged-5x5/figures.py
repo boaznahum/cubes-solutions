@@ -936,6 +936,35 @@ S5C_TITLE = {"A": "Left edge, front half; white on top: forwards",
              "S'": "Back right; white on top: forwards", "S'2": "Front right; white on the side: backwards"}
 
 
+def flat_arrow(f, p0, p1, cen, face, s, dark=False):
+    """An arrow between two stickers on the drawing, bent away from the circle's middle; a short one
+    (neighbouring stickers at a corner) loops out past the corner. Ends stop short of the stickers."""
+    (x0, y0), (x1, y1) = p0, p1
+    ln = math.hypot(x1 - x0, y1 - y0)
+    nx, ny = -(y1 - y0) / ln, (x1 - x0) / ln
+    mx_, my_ = (x0 + x1) / 2, (y0 + y1) / 2
+    if ln < 2.6 * s:
+        ref, k = face, 1.9 * s
+    else:
+        ref, k = cen, 0.75 * s
+    side = 1.0 if (mx_ - ref[0]) * nx + (my_ - ref[1]) * ny >= 0 else -1.0
+    qx, qy = mx_ + side * k * nx, my_ + side * k * ny
+    def towards(px, py, d):                                 # move a point d towards the control point
+        dl = math.hypot(qx - px, qy - py)
+        return px + (qx - px) * d / dl, py + (qy - py) * d / dl
+    x0, y0 = towards(x0, y0, 0.45 * s)
+    x1, y1 = towards(x1, y1, 0.45 * s)
+    ang = math.atan2(y1 - qy, x1 - qx)
+    hl = 12 if dark else 15
+    ex, ey = x1 - 0.6 * hl * math.cos(ang), y1 - 0.6 * hl * math.sin(ang)
+    for cls, wd in ((("halo", 5.5), ("hot", 2.4)) if dark else (("ln", 7.5), ("track", 4.2))):
+        f.p.append(f'<path d="M{x0:.1f},{y0:.1f} Q{qx:.1f},{qy:.1f} {ex:.1f},{ey:.1f}" class="{cls}" fill="none" '
+                   f'stroke-width="{wd}" stroke-linecap="round"/>')
+    f.p.append(f'<path d="M{x1:.1f},{y1:.1f} L{x1 - hl*math.cos(ang - 0.5):.1f},{y1 - hl*math.sin(ang - 0.5):.1f} '
+               f'L{x1 - hl*math.cos(ang + 0.5):.1f},{y1 - hl*math.sin(ang + 0.5):.1f} Z" '
+               f'class="{"ink" if dark else "thead"}" stroke="#1f1f1c" stroke-width="1.2"/>')
+
+
 def s5c_lines(setup, seq, times):
     body = M.step5c_moves(seq, times).split()
     lines = [" ".join(body[:4]), " ".join(body[4:])]
@@ -950,31 +979,29 @@ def s5c_fig(fname, name, setup, seq, times, src, tgt, label, base):
     diff = {p for p in M.POSITIONS if any(before[i] != after[i] for i in M.PIECE_ST[p])}
     ps, pt = M.SLOT5C[src], M.SLOT5C[tgt]
     show = lambda hp: hp in STEP5C_SHOW
-    w, s, top = 470, 16, 36
-    lx, rx = 82, w - 82
-    h = top + 10 * s + 12
+    # the before cube, with the arrows, drawn bigger (Boaz: "the arrow is not clear")
+    w, s, s2, top = 470, 22, 15, 36
+    lx, rx = 16 + 4.4 * s, w - 10 - 4.4 * s2
+    h = top + 10.6 * s + 10
     f = Fig(w, h, label)
     f.text(w / 2, 22, S5C_TITLE[name], 17, True)
-    oy = top + 5 * s
-    for cx, st, tr in ((lx, before, ps), (rx, after, pt)):
-        cube(f, st, cx, oy, s, hot=diff - {tr}, track=(tr,), show=show)
+    oy = top + 5.3 * s
+    cube(f, before, lx, oy, s, hot=diff - {ps}, track=(ps,), show=show)
+    cube(f, after, rx, oy, s2, hot=diff - {pt}, track=(pt,), show=show)
     # the whole circle: the tracked half's arrow orange, the other two dark (Boaz: show the pattern)
     cyc = M._slot_cycle(moves, M.run(M.invert(moves), base))
-    pos = {k: face_pt(M.SLOT5C[k], (0, 1, 0)) for k in cyc}
-    cx = sum(proj(v, lx, oy, s)[0] for v in pos.values()) / 3
-    cy = sum(proj(v, lx, oy, s)[1] for v in pos.values()) / 3
+    pos = {k: proj(face_pt(M.SLOT5C[k], (0, 1, 0)), lx, oy, s) for k in cyc}
+    cx = sum(v[0] for v in pos.values()) / 3
+    cy = sum(v[1] for v in pos.values()) / 3
+    fx, fy = proj((0, 2.5, 0), lx, oy, s)                 # the middle of the top face
     for a, b in sorted(cyc.items(), key=lambda kv: kv[0] == src):
-        (x0, y0), (x1, y1) = proj(pos[a], lx, oy, s), proj(pos[b], lx, oy, s)
-        mx_, my_ = (x0 + x1) / 2, (y0 + y1) / 2
-        ln = math.hypot(x1 - x0, y1 - y0)
-        nx, ny = -(y1 - y0) / ln, (x1 - x0) / ln          # the side arrow3d bends to with bend > 0
-        out = 1.0 if (mx_ - cx) * nx + (my_ - cy) * ny >= 0 else -1.0
-        arrow3d(f, pos[a], pos[b], lx, oy, s, out * 0.7 * s, dark=(a != src))
+        flat_arrow(f, pos[a], pos[b], (cx, cy), (fx, fy), s, dark=(a != src))
     lines = s5c_lines(setup, seq, times)
-    y = 112 - 10 * (len(lines) - 1)
+    mx = (lx + 4.4 * s + rx - 4.4 * s2) / 2
+    y = oy - 10 * (len(lines) - 1)
     for i, ln in enumerate(lines):
-        f.text(w / 2, y + 20 * i, ln, 15, True, mono=True)
-    f.arrow(w / 2 - 50, y + 20 * len(lines) + 4, w / 2 + 50)
+        f.text(mx, y + 20 * i, ln, 15, True, mono=True)
+    f.arrow(mx - 38, y + 20 * len(lines) + 4, mx + 38)
     f.save(fname)
 
 
