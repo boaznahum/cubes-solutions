@@ -1,8 +1,8 @@
 {
- "version": "81ce19a0",
+ "version": "856e56a8",
  "steps": {
   "2": "d0206860",
-  "3": "e59f0300",
+  "3": "1ab62b54",
   "4": "3575aa37",
   "5a": "77510725",
   "5b": "de09a362",
@@ -343,13 +343,23 @@
     "setup": [
      "Uw"
     ],
-    "when": "Middle layer: the edge in the top front, its side colour matching the front centre, going right",
+    "when": "Middle layer: the edge in the top front, its side colour matching the front centre, going right. Or no top edge free of white and a wrong or flipped edge in the front-right slot: lifts it out",
     "check": [
-     "F13 = F",
-     "U53 = R"
+     [
+      "F13 = F",
+      "U53 = R"
+     ],
+     [
+      "not home F35",
+      "U53 = U"
+     ],
+     [
+      "not home F35",
+      "F13 = U"
+     ]
     ]
    },
-   "secret": "0b8b98da"
+   "secret": "f9d63f6b"
   },
   {
    "step": "3",
