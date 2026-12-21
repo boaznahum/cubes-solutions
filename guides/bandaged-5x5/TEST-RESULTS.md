@@ -4,23 +4,23 @@ Results of the "Bandaged cube the watcher" session, 2026-12-21. Every number is 
 
 ## Strict test (the page's algs only): latest
 
-`python3 guides/bandaged-5x5/solve_test.py 10 100 1000 --no-cache` on `main` 29635a3, cases version e36b3a00. Rules (`ALG-RULES.md`): only algs that are on the page with a current stamp **and** in `algs.json` with conditions; each one played only in a hold and set-up where its `check` holds; every move verified as hold + set-up + alg; no model search. A cube no page alg can move on is **stuck** (a gap in the guide), not a failure of the test.
+`python3 guides/bandaged-5x5/solve_test.py 10 100 1000 --no-cache` on `main` 5e95bd0, cases version 9502c635. Rules (`ALG-RULES.md`): only algs that are on the page with a current stamp **and** in `algs.json` with conditions; each one played only in a hold and set-up where its `check` holds; every move verified as hold + set-up + alg; no model search. A cube no page alg can move on is **stuck** (a gap in the guide), not a failure of the test.
 
 | Cubes (seed 1) | Solved | Stuck in step 2 | Stuck in 5c | Blocked turn (FAIL) |
 |---|---|---|---|---|
 | Real scrambles, 10 | 8 | 2 | 0 | 0 |
-| Real scrambles, 100 | 57 | 42 | 1 | 0 |
-| Real scrambles, 1000 | **509** | **487** | 4 | 0 |
-| All 8 tiles up, 1000 | 991 | (skipped) | 9 | 0 |
+| Real scrambles, 100 | 58 | 42 | 0 | 0 |
+| Real scrambles, 1000 | **513** | **487** | 0 | 0 |
+| All 8 tiles up, 1000 | **1000** | (skipped) | 0 | 0 |
 
-Solved real scrambles took 355 to 613 turns, mean 491.
+Solved real scrambles took 358 to 599 turns, mean 490; tiles-up cubes 284 to 605, mean 448.
 
 Gaps found:
 - **Step 2**: 487 of 1000 real cubes have no page case that brings a tile up, even two cases in a row. First ones: `full:1:0 5 10 11 14 18 19 23 26 27 29 34`.
-- **Step 5c**: 13 cubes stop with 4 of the 8 white halves home and no checked case going on: `full:1:93 202 369 843`, `tiles-up:1:77 82 314 386 525 555 615 635 773`. Parity is even in 77 and 82, so this is not only the parity case.
+- **Step 5c**: fixed in 5e95bd0 (version 9502c635). On e36b3a00, 13 cubes stopped with 4 of 8 white halves home (`full:1:93 202 369 843`, `tiles-up:1:77 82 314 386 525 555 615 635 773`); the part 1 and part 2 fallbacks now carry checks for every case, and all solve.
 - **Not checked yet**: step 1 has no algs in `algs.json` (the test uses the 3x3 beginner solver there). 4 cases have no `check`, so the test lets them play anywhere: s3-white-corners-three-round, s3-white-corners-three-round-the-other-way, s3-white-cross-swap-two-edges, s5c-parity. Results that lean on these are "model", not "the guide".
 
-To see one cube: `python3 guides/bandaged-5x5/solve_test.py --replay full:1:0` (or `tiles-up:1:77`).
+To see one cube: `python3 guides/bandaged-5x5/solve_test.py --replay full:1:0`.
 
 ## Earlier results (model level)
 
