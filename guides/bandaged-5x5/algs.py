@@ -5,8 +5,9 @@ with model.py and the page.
     python3 algs.py check    # check only (what CI runs): exits 1 on any mismatch
 
 Each case has
-  id      readable and stable, e.g. "s2-standing-R"
-  secret  8 hex digits from step, id and moves: it changes whenever the moves change
+  id          readable and stable, e.g. "s2-standing-R"
+  conditions  when it is used (conditions.py; format there): hold, turns, set-up turns, the page's words
+  secret      8 hex digits from step, id, moves and conditions: it changes whenever any of them changes
 On the page every sequence of a case carries data-alg="id:secret" on its <code>. The secret
 is not shown to the reader; tools (solve_test.py's cache, CI) use it to see what changed.
 
@@ -28,8 +29,9 @@ PAGE = os.path.join(HERE, "index.html")
 DB = os.path.join(HERE, "algs.json")
 
 
-def secret(step, cid, moves):
-    return hashlib.sha1(f"{step}|{cid}|{norm(moves)}".encode()).hexdigest()[:8]
+def secret(step, cid, moves, conditions=None):
+    cond = json.dumps(conditions, sort_keys=True, ensure_ascii=False) if conditions else ""
+    return hashlib.sha1(f"{step}|{cid}|{norm(moves)}|{cond}".encode()).hexdigest()[:8]
 
 
 def norm(moves):
@@ -66,8 +68,11 @@ def cases():
     add("5c", "s5c-parity", "parity: then 5b and 5c again", m.STEP5C_PARITY)
     for name, *_, seq in m.STEP5D:
         add("5d", "s5d-" + name.replace(" ", "-"), name, seq)
+    from conditions import CONDITIONS
     for c in out:
-        c["secret"] = secret(c["step"], c["id"], c["moves"])
+        if c["id"] in CONDITIONS:
+            c["conditions"] = CONDITIONS[c["id"]]
+        c["secret"] = secret(c["step"], c["id"], c["moves"], c.get("conditions"))
     ids = [c["id"] for c in out]
     assert len(ids) == len(set(ids)), "two cases with one id"
     return out
@@ -134,6 +139,17 @@ def check(page, cs):
             bad.append(f"page: {cid} has an old secret id {sec} (now {c['secret']}): run python3 algs.py")
         else:
             seen.add(cid)
+    from conditions import CONDITIONS
+    keys = {"hold", "turns", "setup", "when"}
+    for c in cs:
+        cd = c.get("conditions")
+        if cd is None:
+            bad.append(f"conditions.py: case {c['id']} has no conditions (ALG-RULES.md rule 2)")
+        elif set(cd) != keys or cd["hold"] not in ("yellow up", "white up") or not set(cd["turns"]) <= {"y"}:
+            bad.append(f"conditions.py: {c['id']}: conditions must have exactly {sorted(keys)}, hold yellow up / white up, turns [] or ['y']")
+    for k in CONDITIONS:
+        if k not in {c["id"] for c in cs}:
+            bad.append(f"conditions.py: {k} is not a case in model.py")
     for c in cs:
         if c["id"] not in seen:
             bad.append(f"page: case {c['id']} ({c['moves']}) is not on the page with its id")

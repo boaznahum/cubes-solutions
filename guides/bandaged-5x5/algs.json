@@ -1,13 +1,13 @@
 {
- "version": "8f9760af",
+ "version": "b0d76ab6",
  "steps": {
-  "2": "58f651e5",
-  "3": "734f1057",
-  "4": "be16b8af",
-  "5a": "3979525d",
-  "5b": "4cecad37",
-  "5c": "69da1e92",
-  "5d": "61213cad"
+  "2": "1dc15db2",
+  "3": "86d3bd0b",
+  "4": "cb8d5d53",
+  "5a": "21c38461",
+  "5b": "50bd5f2f",
+  "5c": "9d24ee50",
+  "5d": "26a76f7b"
  },
  "cases": [
   {
@@ -15,378 +15,878 @@
    "id": "s2-standing-R",
    "name": "one tile down, place right of centre, tile standing",
    "moves": "r Dw2 r' Dw2 r'",
-   "secret": "44315c99"
+   "conditions": {
+    "hold": "yellow up",
+    "turns": [
+     "y"
+    ],
+    "setup": [
+     "Dw"
+    ],
+    "when": "Phase 2: empty place in front, right of centre; its tile standing in the front's bottom two rows, left of centre"
+   },
+   "secret": "9a9a4e0c"
   },
   {
    "step": "2",
    "id": "s2-lying-R",
    "name": "one tile down, place right of centre, tile lying",
    "moves": "Dw F d' F'",
-   "secret": "39e1b2ec"
+   "conditions": {
+    "hold": "yellow up",
+    "turns": [
+     "y"
+    ],
+    "setup": [
+     "Dw"
+    ],
+    "when": "Phase 2: empty place in front, right of centre; its tile lying across row 4 of the front, right half"
+   },
+   "secret": "dc07c2c1"
   },
   {
    "step": "2",
    "id": "s2-flat-R",
    "name": "one tile down, place right of centre, tile flat",
    "moves": "Fw d Fw'",
-   "secret": "bdbfb3ee"
+   "conditions": {
+    "hold": "yellow up",
+    "turns": [
+     "y"
+    ],
+    "setup": [
+     "Dw"
+    ],
+    "when": "Phase 2: empty place in front, right of centre; its tile flat on white, yellow end in the front's bottom row under the place"
+   },
+   "secret": "ab62c6ed"
   },
   {
    "step": "2",
    "id": "s2-standing-L",
    "name": "one tile down, place left of centre, tile standing",
    "moves": "l' Dw2 l Dw2 l",
-   "secret": "2d91aea7"
+   "conditions": {
+    "hold": "yellow up",
+    "turns": [
+     "y"
+    ],
+    "setup": [
+     "Dw"
+    ],
+    "when": "Phase 2: empty place in front, left of centre; its tile standing in the front's bottom two rows, right of centre"
+   },
+   "secret": "898135af"
   },
   {
    "step": "2",
    "id": "s2-lying-L",
    "name": "one tile down, place left of centre, tile lying",
    "moves": "Dw' F' d F",
-   "secret": "0430a3c2"
+   "conditions": {
+    "hold": "yellow up",
+    "turns": [
+     "y"
+    ],
+    "setup": [
+     "Dw"
+    ],
+    "when": "Phase 2: empty place in front, left of centre; its tile lying across row 4 of the front, left half"
+   },
+   "secret": "8196c2be"
   },
   {
    "step": "2",
    "id": "s2-flat-L",
    "name": "one tile down, place left of centre, tile flat",
    "moves": "Fw' d' Fw",
-   "secret": "4333923d"
+   "conditions": {
+    "hold": "yellow up",
+    "turns": [
+     "y"
+    ],
+    "setup": [
+     "Dw"
+    ],
+    "when": "Phase 2: empty place in front, left of centre; its tile flat on white, yellow end in the front's bottom row under the place"
+   },
+   "secret": "c20c42aa"
   },
   {
    "step": "2",
    "id": "s2-p1-standing-R",
    "name": "phase 1, tile standing, place right of centre",
    "moves": "Dw2 r2",
-   "secret": "24a38c9f"
+   "conditions": {
+    "hold": "yellow up",
+    "turns": [
+     "y"
+    ],
+    "setup": [
+     "Dw"
+    ],
+    "when": "Phase 1: empty place in front, right of centre, the place behind it empty; a tile standing in the front's bottom two rows, left of centre"
+   },
+   "secret": "ac7c269e"
   },
   {
    "step": "2",
    "id": "s2-p1-flat-L",
    "name": "phase 1, tile flat, place left of centre",
    "moves": "l'",
-   "secret": "228d168f"
+   "conditions": {
+    "hold": "yellow up",
+    "turns": [
+     "y"
+    ],
+    "setup": [
+     "Dw"
+    ],
+    "when": "Phase 1: empty place in front, left of centre, the place behind it empty; a tile flat on white, its end in the front's bottom row under the place"
+   },
+   "secret": "fbf4a7d3"
   },
   {
    "step": "2",
    "id": "s2-p1-flat-yellow-L",
    "name": "phase 1, tile flat-yellow, place left of centre",
    "moves": "l",
-   "secret": "da10e332"
+   "conditions": {
+    "hold": "yellow up",
+    "turns": [
+     "y"
+    ],
+    "setup": [],
+    "when": "Phase 1: empty place in front, left of centre, the place behind it empty; a tile flat on yellow in the place's column, its end at the back edge (no Dw)"
+   },
+   "secret": "6d40c506"
   },
   {
    "step": "2",
    "id": "s2-p1-lying-R",
    "name": "phase 1, tile lying, place right of centre",
    "moves": "F d' F'",
-   "secret": "ba7d0fff"
+   "conditions": {
+    "hold": "yellow up",
+    "turns": [
+     "y"
+    ],
+    "setup": [
+     "Dw"
+    ],
+    "when": "Phase 1: empty place in front, right of centre, the place behind it empty; a tile lying across row 4 (see the picture)"
+   },
+   "secret": "4ba9db38"
   },
   {
    "step": "2",
    "id": "s2-p1-standing-L",
    "name": "phase 1, tile standing, place left of centre",
    "moves": "Dw2 l2",
-   "secret": "bffcbaa4"
+   "conditions": {
+    "hold": "yellow up",
+    "turns": [
+     "y"
+    ],
+    "setup": [
+     "Dw"
+    ],
+    "when": "Phase 1: empty place in front, left of centre, the place behind it empty; a tile standing in the front's bottom two rows, right of centre"
+   },
+   "secret": "4beb1742"
   },
   {
    "step": "2",
    "id": "s2-p1-flat-R",
    "name": "phase 1, tile flat, place right of centre",
    "moves": "r",
-   "secret": "07ea4329"
+   "conditions": {
+    "hold": "yellow up",
+    "turns": [
+     "y"
+    ],
+    "setup": [
+     "Dw"
+    ],
+    "when": "Phase 1: empty place in front, right of centre, the place behind it empty; a tile flat on white, its end in the front's bottom row under the place"
+   },
+   "secret": "75786cd9"
   },
   {
    "step": "2",
    "id": "s2-p1-flat-yellow-R",
    "name": "phase 1, tile flat-yellow, place right of centre",
    "moves": "r'",
-   "secret": "b6633d16"
+   "conditions": {
+    "hold": "yellow up",
+    "turns": [
+     "y"
+    ],
+    "setup": [],
+    "when": "Phase 1: empty place in front, right of centre, the place behind it empty; a tile flat on yellow in the place's column, its end at the back edge (no Dw)"
+   },
+   "secret": "f5c55524"
   },
   {
    "step": "2",
    "id": "s2-p1-lying-L",
    "name": "phase 1, tile lying, place left of centre",
    "moves": "F' d F",
-   "secret": "2c595cbb"
+   "conditions": {
+    "hold": "yellow up",
+    "turns": [
+     "y"
+    ],
+    "setup": [
+     "Dw"
+    ],
+    "when": "Phase 1: empty place in front, left of centre, the place behind it empty; a tile lying across row 4 (see the picture)"
+   },
+   "secret": "97fdb2f3"
   },
   {
    "step": "2",
    "id": "s2-two",
    "name": "two tiles down (Boaz's photo)",
    "moves": "Dw2 l Dw l",
-   "secret": "17f508cc"
+   "conditions": {
+    "hold": "yellow up",
+    "turns": [
+     "y"
+    ],
+    "setup": [
+     "Dw"
+    ],
+    "when": "Two tiles down as in Boaz's photo: empty place in front, left of centre; one tile standing in the front's bottom two rows, right of centre; one flat on white across the left edge"
+   },
+   "secret": "957340d2"
   },
   {
    "step": "3",
    "id": "s3-middle-layer-edge-to-the-right",
    "name": "middle layer, edge to the right",
    "moves": "Uw Rw Uw' Rw' Uw' Fw' Uw Fw",
-   "secret": "1c348440"
+   "conditions": {
+    "hold": "yellow up",
+    "turns": [
+     "y"
+    ],
+    "setup": [
+     "Uw"
+    ],
+    "when": "Middle layer: the edge in the top front, its side colour matching the front centre, going right"
+   },
+   "secret": "f4d9a4e8"
   },
   {
    "step": "3",
    "id": "s3-middle-layer-edge-to-the-left",
    "name": "middle layer, edge to the left",
    "moves": "Uw' Lw' Uw Lw Uw Fw Uw' Fw'",
-   "secret": "6d889a11"
+   "conditions": {
+    "hold": "yellow up",
+    "turns": [
+     "y"
+    ],
+    "setup": [
+     "Uw"
+    ],
+    "when": "Middle layer: the edge in the top front, its side colour matching the front centre, going left"
+   },
+   "secret": "617c882f"
   },
   {
    "step": "3",
    "id": "s3-white-cross-line",
    "name": "white cross, line",
    "moves": "Fw Rw Uw Rw' Uw' Fw'",
-   "secret": "c4ddc698"
+   "conditions": {
+    "hold": "yellow up",
+    "turns": [
+     "y"
+    ],
+    "setup": [
+     "Uw"
+    ],
+    "when": "Top cross: a line, held left to right"
+   },
+   "secret": "8db223c8"
   },
   {
    "step": "3",
    "id": "s3-white-cross-dot-or",
    "name": "white cross, dot or L",
    "moves": "Fw Uw Rw Uw' Rw' Fw'",
-   "secret": "f72623c6"
+   "conditions": {
+    "hold": "yellow up",
+    "turns": [
+     "y"
+    ],
+    "setup": [
+     "Uw"
+    ],
+    "when": "Top cross: a dot, or an L held at the back left"
+   },
+   "secret": "5111c689"
   },
   {
    "step": "3",
    "id": "s3-white-cross-swap-two-edges",
    "name": "white cross, swap two edges",
    "moves": "Rw Uw Rw' Uw Rw Uw2 Rw' Uw",
-   "secret": "0ca6a6b4"
+   "conditions": {
+    "hold": "yellow up",
+    "turns": [
+     "y"
+    ],
+    "setup": [
+     "Uw"
+    ],
+    "when": "Top cross side colours: swaps the front and left edges"
+   },
+   "secret": "e80e5bbd"
   },
   {
    "step": "3",
    "id": "s3-white-corners-three-round",
    "name": "white corners, three round",
    "moves": "Uw Rw Uw' Lw' Uw Rw' Uw' Lw",
-   "secret": "71df1269"
+   "conditions": {
+    "hold": "yellow up",
+    "turns": [
+     "y"
+    ],
+    "setup": [
+     "Uw"
+    ],
+    "when": "Top corners to their places: the corner in place at the front right"
+   },
+   "secret": "f457999e"
   },
   {
    "step": "3",
    "id": "s3-white-corners-three-round-the-other-way",
    "name": "white corners, three round the other way",
    "moves": "Lw' Uw Rw Uw' Lw Uw Rw' Uw'",
-   "secret": "0544e64c"
+   "conditions": {
+    "hold": "yellow up",
+    "turns": [
+     "y"
+    ],
+    "setup": [
+     "Uw"
+    ],
+    "when": "Top corners to their places, the other way round: the corner in place at the front right"
+   },
+   "secret": "b57723e0"
   },
   {
    "step": "3",
    "id": "s3-twist-a-white-corner",
    "name": "twist a white corner",
    "moves": "Rw' Dw' Rw Dw Rw' Dw' Rw Dw",
-   "secret": "7c0ab70f"
+   "conditions": {
+    "hold": "yellow up",
+    "turns": [
+     "y"
+    ],
+    "setup": [
+     "Uw"
+    ],
+    "when": "Turn a top corner: the corner at the front right; repeat, then Uw to the next"
+   },
+   "secret": "4c7204ab"
   },
   {
    "step": "4",
    "id": "s4-left-front-and-back",
    "name": "swap, left: front and back",
    "moves": "F2 r2 F2",
-   "secret": "e730af01"
+   "conditions": {
+    "hold": "yellow up",
+    "turns": [
+     "y"
+    ],
+    "setup": [],
+    "when": "Left of centre: a tile on the front belongs at the back (or the other way)"
+   },
+   "secret": "f159e937"
   },
   {
    "step": "4",
    "id": "s4-left-front-and-left-face",
    "name": "swap, left: front and left face",
    "moves": "F' Uw F' r2 F Uw' F",
-   "secret": "aeabdd24"
+   "conditions": {
+    "hold": "yellow up",
+    "turns": [
+     "y"
+    ],
+    "setup": [],
+    "when": "Left of centre: the tiles on the front and the left face are swapped"
+   },
+   "secret": "fdef0cfa"
   },
   {
    "step": "4",
    "id": "s4-right-front-and-back",
    "name": "swap, right: front and back",
    "moves": "F2 l2 F2",
-   "secret": "ffba3243"
+   "conditions": {
+    "hold": "yellow up",
+    "turns": [
+     "y"
+    ],
+    "setup": [],
+    "when": "Right of centre: a tile on the front belongs at the back (or the other way)"
+   },
+   "secret": "4e484a81"
   },
   {
    "step": "4",
    "id": "s4-right-front-and-right-face",
    "name": "swap, right: front and right face",
    "moves": "F Uw' F l2 F' Uw F'",
-   "secret": "21d5d91f"
+   "conditions": {
+    "hold": "yellow up",
+    "turns": [
+     "y"
+    ],
+    "setup": [],
+    "when": "Right of centre: the tiles on the front and the right face are swapped"
+   },
+   "secret": "91d8b062"
   },
   {
    "step": "5a",
    "id": "s5a-x-row4-R",
    "name": "x-row4-R",
    "moves": "D' r D f' D' r' D f",
-   "secret": "f987bff0"
+   "conditions": {
+    "hold": "yellow up",
+    "turns": [
+     "y"
+    ],
+    "setup": [
+     "Uw"
+    ],
+    "when": "A yellow X-centre in row 4 of the front, right of centre; the top X-centre nearest the front-right corner not yellow"
+   },
+   "secret": "daf1e642"
   },
   {
    "step": "5a",
    "id": "s5a-x-row4-L",
    "name": "x-row4-L",
    "moves": "F' D' r D f' D' r' D Fw",
-   "secret": "e53e5f0e"
+   "conditions": {
+    "hold": "yellow up",
+    "turns": [
+     "y"
+    ],
+    "setup": [
+     "Uw"
+    ],
+    "when": "A yellow X-centre in row 4 of the front, left of centre; the top X-centre nearest the front-right corner not yellow"
+   },
+   "secret": "e7cc743b"
   },
   {
    "step": "5a",
    "id": "s5a-x-white",
    "name": "x-white",
    "moves": "f2 Dw' r Dw f2 Dw' r' Dw",
-   "secret": "62aa80fb"
+   "conditions": {
+    "hold": "yellow up",
+    "turns": [
+     "y"
+    ],
+    "setup": [
+     "Uw"
+    ],
+    "when": "A yellow X-centre on white nearest the front-left corner; the top X-centre nearest the front-right corner not yellow"
+   },
+   "secret": "eeff509d"
   },
   {
    "step": "5a",
    "id": "s5a-t-row4",
    "name": "t-row4",
    "moves": "D M' D' f D M D' f'",
-   "secret": "17e7f6a5"
+   "conditions": {
+    "hold": "yellow up",
+    "turns": [
+     "y"
+    ],
+    "setup": [
+     "Uw"
+    ],
+    "when": "A yellow T-centre in row 4 of the front, in the middle; the top T-centre next to the front edge not yellow"
+   },
+   "secret": "63b02ad4"
   },
   {
    "step": "5a",
    "id": "s5a-t-row3-R",
    "name": "t-row3-R",
    "moves": "F D M' D' f D M D' Fw'",
-   "secret": "dd988775"
+   "conditions": {
+    "hold": "yellow up",
+    "turns": [
+     "y"
+    ],
+    "setup": [
+     "Uw"
+    ],
+    "when": "A yellow T-centre in row 3 of the front, right of centre; the top T-centre next to the front edge not yellow"
+   },
+   "secret": "ccd9ed65"
   },
   {
    "step": "5a",
    "id": "s5a-t-row3-L",
    "name": "t-row3-L",
    "moves": "F' D M' D' f' D M D' Fw",
-   "secret": "efd715ca"
+   "conditions": {
+    "hold": "yellow up",
+    "turns": [
+     "y"
+    ],
+    "setup": [
+     "Uw"
+    ],
+    "when": "A yellow T-centre in row 3 of the front, left of centre; the top T-centre next to the front edge not yellow"
+   },
+   "secret": "1077b6fe"
   },
   {
    "step": "5a",
    "id": "s5a-t-white",
    "name": "t-white",
    "moves": "D2 Lw2 f2 Lw2 D2 Lw2 f2 Lw2",
-   "secret": "7b488ac9"
+   "conditions": {
+    "hold": "yellow up",
+    "turns": [
+     "y"
+    ],
+    "setup": [
+     "Uw"
+    ],
+    "when": "A yellow T-centre on white next to the front edge; the top T-centre next to the front edge not yellow"
+   },
+   "secret": "2c3d815b"
   },
   {
    "step": "5b",
    "id": "s5b-right",
    "name": "right",
    "moves": "U' f U F' U' f' U F",
-   "secret": "f9c544ae"
+   "conditions": {
+    "hold": "white up",
+    "turns": [
+     "y"
+    ],
+    "setup": [
+     "U"
+    ],
+    "when": "An edge half with no white in the top edge in front, left half; its top colour is the right face's"
+   },
+   "secret": "1d7980de"
   },
   {
    "step": "5b",
    "id": "s5b-left",
    "name": "left",
    "moves": "U f' U' F U f U' F'",
-   "secret": "4f14eb01"
+   "conditions": {
+    "hold": "white up",
+    "turns": [
+     "y"
+    ],
+    "setup": [
+     "U"
+    ],
+    "when": "An edge half with no white in the top edge in front, right half; its top colour is the left face's"
+   },
+   "secret": "4880c828"
   },
   {
    "step": "5c",
    "id": "s5c-A",
    "name": "LF to FR, forwards",
    "moves": "R' F R f R' F' R f'",
-   "secret": "3bddfaa4"
+   "conditions": {
+    "hold": "white up",
+    "turns": [
+     "y"
+    ],
+    "setup": [],
+    "when": "Part 1: a half of the front edge in the left edge, front half, white on top; goes to the front edge's right half"
+   },
+   "secret": "cc63adf1"
   },
   {
    "step": "5c",
    "id": "s5c-A2",
    "name": "RF to FR, backwards",
    "moves": "f R' F R f' R' F' R",
-   "secret": "8ee36f0f"
+   "conditions": {
+    "hold": "white up",
+    "turns": [
+     "y"
+    ],
+    "setup": [],
+    "when": "Part 1: a half of the front edge in the right edge, front half, white on the side; goes to the front edge's right half"
+   },
+   "secret": "87bd5a2a"
   },
   {
    "step": "5c",
    "id": "s5c-B",
    "name": "RB to FR, forwards",
    "moves": "L F' L' b L F L' b'",
-   "secret": "79b99c8f"
+   "conditions": {
+    "hold": "white up",
+    "turns": [
+     "y"
+    ],
+    "setup": [],
+    "when": "Part 1: a half of the front edge in the right edge, back half, white on top; goes to the front edge's right half"
+   },
+   "secret": "9764e09f"
   },
   {
    "step": "5c",
    "id": "s5c-B2",
    "name": "LB to FR, backwards",
    "moves": "b L F' L' b' L F L'",
-   "secret": "1a20b635"
+   "conditions": {
+    "hold": "white up",
+    "turns": [
+     "y"
+    ],
+    "setup": [],
+    "when": "Part 1: a half of the front edge in the left edge, back half, white on the side; goes to the front edge's right half"
+   },
+   "secret": "ac69e554"
   },
   {
    "step": "5c",
    "id": "s5c-Am",
    "name": "RF to FL, forwards",
    "moves": "L F' L' f' L F L' f",
-   "secret": "e460618c"
+   "conditions": {
+    "hold": "white up",
+    "turns": [
+     "y"
+    ],
+    "setup": [],
+    "when": "Part 1: a half of the front edge in the right edge, front half, white on top; goes to the front edge's left half"
+   },
+   "secret": "1551c71f"
   },
   {
    "step": "5c",
    "id": "s5c-Am2",
    "name": "LF to FL, backwards",
    "moves": "f' L F' L' f L F L'",
-   "secret": "062a795c"
+   "conditions": {
+    "hold": "white up",
+    "turns": [
+     "y"
+    ],
+    "setup": [],
+    "when": "Part 1: a half of the front edge in the left edge, front half, white on the side; goes to the front edge's left half"
+   },
+   "secret": "b2308cf8"
   },
   {
    "step": "5c",
    "id": "s5c-Bm",
    "name": "LB to FL, forwards",
    "moves": "R' F R b' R' F' R b",
-   "secret": "2adbe998"
+   "conditions": {
+    "hold": "white up",
+    "turns": [
+     "y"
+    ],
+    "setup": [],
+    "when": "Part 1: a half of the front edge in the left edge, back half, white on top; goes to the front edge's left half"
+   },
+   "secret": "69fcb7fc"
   },
   {
    "step": "5c",
    "id": "s5c-Bm2",
    "name": "RB to FL, backwards",
    "moves": "b' R' F R b R' F' R",
-   "secret": "270b1c34"
+   "conditions": {
+    "hold": "white up",
+    "turns": [
+     "y"
+    ],
+    "setup": [],
+    "when": "Part 1: a half of the front edge in the right edge, back half, white on the side; goes to the front edge's left half"
+   },
+   "secret": "cc9951ec"
   },
   {
    "step": "5c",
    "id": "s5c-S",
    "name": "part 2, BL to FR, forwards",
    "moves": "r' U' r R' F R f R' F' R f' r' U r",
-   "secret": "0b927bcc"
+   "conditions": {
+    "hold": "white up",
+    "turns": [
+     "y"
+    ],
+    "setup": [],
+    "when": "Part 2: last two edges in front and behind; good half at the back right; the half for the front's right half in the back edge, left half, white on top"
+   },
+   "secret": "fbf8d0d7"
   },
   {
    "step": "5c",
    "id": "s5c-S2",
    "name": "part 2, FL to FR, backwards",
    "moves": "r' U' r f R' F R f' R' F' R r' U r",
-   "secret": "f04476b7"
+   "conditions": {
+    "hold": "white up",
+    "turns": [
+     "y"
+    ],
+    "setup": [],
+    "when": "Part 2: good half at the back right; the half for the front's right half in the front edge, left half, white on the side"
+   },
+   "secret": "0877bef2"
   },
   {
    "step": "5c",
    "id": "s5c-Sm",
    "name": "part 2, BR to FL, forwards",
    "moves": "l U l' L F' L' f' L F L' f l U' l'",
-   "secret": "cd19398c"
+   "conditions": {
+    "hold": "white up",
+    "turns": [
+     "y"
+    ],
+    "setup": [],
+    "when": "Part 2: good half at the back left; the half for the front's left half in the back edge, right half, white on top"
+   },
+   "secret": "19efbcd4"
   },
   {
    "step": "5c",
    "id": "s5c-Sm2",
    "name": "part 2, FR to FL, backwards",
    "moves": "l U l' f' L F' L' f L F L' l U' l'",
-   "secret": "655256cb"
+   "conditions": {
+    "hold": "white up",
+    "turns": [
+     "y"
+    ],
+    "setup": [],
+    "when": "Part 2: good half at the back left; the half for the front's left half in the front edge, right half, white on the side"
+   },
+   "secret": "5f7db370"
   },
   {
    "step": "5c",
    "id": "s5c-parity",
    "name": "parity: then 5b and 5c again",
    "moves": "u",
-   "secret": "bc0f556f"
+   "conditions": {
+    "hold": "white up",
+    "turns": [],
+    "setup": [],
+    "when": "Parity: at the end of 5c two halves are swapped; then 5b and 5c again"
+   },
+   "secret": "c24f1359"
   },
   {
    "step": "5d",
    "id": "s5d-x",
    "name": "x",
    "moves": "U f u' f' U' f u f'",
-   "secret": "dbdbe84c"
+   "conditions": {
+    "hold": "white up",
+    "turns": [
+     "y"
+    ],
+    "setup": [
+     "U"
+    ],
+    "when": "A wrong X-centre in row 2 of the front, left; a top centre of the front's colour at the top's X next to the front edge, left"
+   },
+   "secret": "d802cc69"
   },
   {
    "step": "5d",
    "id": "s5d-x-mirror",
    "name": "x mirror",
    "moves": "U' f' u f U f' u' f",
-   "secret": "c714dd97"
+   "conditions": {
+    "hold": "white up",
+    "turns": [
+     "y"
+    ],
+    "setup": [
+     "U"
+    ],
+    "when": "A wrong X-centre in row 2 of the front, right; a top centre of the front's colour at the top's X next to the front edge, right"
+   },
+   "secret": "031cd259"
   },
   {
    "step": "5d",
    "id": "s5d-t-row-2",
    "name": "t row 2",
    "moves": "U S u' S' U' S u S'",
-   "secret": "0b0eb09f"
+   "conditions": {
+    "hold": "white up",
+    "turns": [
+     "y"
+    ],
+    "setup": [
+     "U"
+    ],
+    "when": "A wrong T-centre in row 2 of the front, middle; a top T of the front's colour in the middle of the top"
+   },
+   "secret": "379d414d"
   },
   {
    "step": "5d",
    "id": "s5d-t-row-3",
    "name": "t row 3",
    "moves": "U f E f' U' f E' f'",
-   "secret": "8a2b172f"
+   "conditions": {
+    "hold": "white up",
+    "turns": [
+     "y"
+    ],
+    "setup": [
+     "U"
+    ],
+    "when": "A wrong T-centre in row 3 of the front, left; a top T of the front's colour next to the front edge"
+   },
+   "secret": "f81742db"
   },
   {
    "step": "5d",
    "id": "s5d-t-row-3-mirror",
    "name": "t row 3 mirror",
    "moves": "U' f' E' f U f' E f",
-   "secret": "dc945a6c"
+   "conditions": {
+    "hold": "white up",
+    "turns": [
+     "y"
+    ],
+    "setup": [
+     "U"
+    ],
+    "when": "A wrong T-centre in row 3 of the front, right; a top T of the front's colour next to the front edge"
+   },
+   "secret": "b0dac6d8"
   }
  ]
 }

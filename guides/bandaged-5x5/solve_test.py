@@ -1,40 +1,48 @@
-"""Solve random bandaged 5x5s from start to finish using only the page's cases.
+"""Solve random bandaged 5x5s with the page's algs only (ALG-RULES.md, rule 4).
 
-    python3 solve_test.py                 # 10, 100, 1000 mixes of each kind
-    python3 solve_test.py 5000            # 5000 of each kind
+    python3 solve_test.py                 # 10, 100, 1000 cubes of each kind
+    python3 solve_test.py 5000
     python3 solve_test.py 10 100 --seed 3 --no-cache
+    python3 solve_test.py --replay full:1:7          # one cube, with the ids it used
 
-Two kinds of mix:
-  full     a real scramble (any turn the tiles allow). Tests step 1, then how often step 2's
-           cases on the page cover the cube (one tile down, or the two-tile case), and the rest.
-  tiles-up a mix that keeps the 8 edge-half tiles up (whatever the 3x3 and the small pieces):
-           every step from 1 to 5d, end to end, as a reader would.
+What the solver may do. Only algs that are both on the page (a data-alg stamp in index.html with
+the current secret id) and in algs.json, with conditions. Every move is
+    a whole-cube turn (the hold), the set-up turns the alg's conditions allow, the alg's moves,
+    and the hold undone
+and every move the solver plays is checked against that (verify()), and its ids are recorded.
+No search function of model.py is used (step2_phase1, step2_phase2, STEP2_UNBLOCK, STEP2_WIDE ...).
+At the end of a step, turns of the step's set-up families line the cube up (the page's "turn Uw
+until the sides line up").
 
-Each mix ends as one of
-  solved   followed the page to a solved cube, no turn blocked
-  gap      step 2 with tiles down in a way the page has no case for yet (counted, not a failure)
-  FAIL     anything else: a blocked turn, a step that doesn't reach its goal, no case fits,
-           or not solved at the end. Exit code 1, with the mix's number to replay it:
-           python3 solve_test.py --replay full:7:123     (kind:seed:number)
+How each step picks its alg: it tries every allowed alg in every hold and set-up the conditions
+allow, and plays one that brings the step closer to its goal (if none does, two in a row). That
+tests whether the page's algs can finish each cube; it doesn't test the page's order of cases
+(model.py's checks do that). The 'when' words of the conditions are for people: the test doesn't
+read them.
 
-How each step is followed
-  1, 3     the 3x3 beginner guide's solver (yellow where it says white), every letter two-layer
-  2, 4, 5a, 5b   model.py's functions that do what the page says (step2_one, step4_solve, ...)
-  2        model.step2_phase1 then step2_phase2 (the page's phases); every turn replayed
-  2 (older model, no phases)   the one-tile cases; two down: the page's case Dw2 l Dw l, tried in every hold (y, Dw), kept if it leaves at
-                 most one tile down and yellow whole
-  5c, 5d   any of the page's cases (from algs.json), in any hold, each one bringing the step
-           closer; if none does, two in a row. 5c parity: u, then 5b and 5c again.
+Steps 1 and 3 are the 3x3 beginner guide's solver (yellow where it says white), every letter
+two-layer. Step 3's moves are checked against the page's step 3 algs. Step 1 is the linked
+beginner guide's steps 1 and 2: while algs.json has no step 1 algs, its moves are not checked,
+and every result says so.
 
-Results are cached in .solve-cache.json by the secret ids of algs.json and the code of
-model.py and this file: if none changed, a run is not done again.
+Two kinds of cube:
+  full      a real scramble (any turn the tiles allow)
+  tiles-up  a cube with the 8 edge-half tiles up: random page algs of steps 4-5 in random holds,
+            then two-layer and middle turns
+Each cube ends as
+  solved    page algs only, solved
+  stuck     the page's algs can't go on (a gap in the guide), with the step
+  FAIL      a check broke: a move that isn't hold + set-up + alg, a turn blocked, a step that
+            broke what an earlier step did, or not solved at the end (a bug: exit code 1)
 """
 import hashlib
 import json
 import multiprocessing as mp
 import os
 import random
+import re
 import sys
+from collections import Counter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -44,23 +52,92 @@ CACHE = os.path.join(HERE, ".solve-cache.json")
 YT = ["", "y", "y2", "y'"]
 UT = ["", "U", "U2", "U'"]
 S0 = m.run(m.HOLD5B)            # solved, held turned over (white on top), as in 5b-5d
+WHOLE = re.compile(r"[xyz][2']?$")
 
 
 class Fail(Exception):
     pass
 
 
-def algs():
+class Stuck(Exception):
+    pass
+
+
+# ---------------------------------------------------------------- the allowed algs
+def load():
     with open(os.path.join(HERE, "algs.json"), encoding="utf-8") as f:
-        return json.load(f)
+        db = json.load(f)
+    with open(os.path.join(HERE, "index.html"), encoding="utf-8") as f:
+        stamps = set(re.findall(r'data-alg="([^"]+)"', f.read()))
+    allowed = [c for c in db["cases"] if f'{c["id"]}:{c["secret"]}' in stamps and c.get("conditions")]
+    return db, allowed
 
 
-ALGS = algs()
-CASES = {c["id"]: c["moves"] for c in ALGS["cases"]}
+DB, ALLOWED = load()
+BY_ID = {c["id"]: c for c in ALLOWED}
 
 
-def by_step(step):
-    return [(c["id"], c["moves"]) for c in ALGS["cases"] if c["step"] == step]
+def step_algs(step):
+    return [c for c in ALLOWED if c["step"] == step]
+
+
+def powers(fam):
+    return [fam, fam + "'", fam + "2"]
+
+
+def options(step):
+    """(id, move) for every allowed alg of the step, in every hold and set-up its conditions allow."""
+    out = []
+    for c in step_algs(step):
+        cd = c["conditions"]
+        holds = YT if "y" in cd["turns"] else [""]
+        setups = [""]
+        for fam in cd["setup"]:
+            setups = [join(s, p) for s in setups for p in [""] + powers(fam)]
+        for t in holds:
+            for s in setups:
+                out.append((c["id"], join(t, s, c["moves"], inv(t))))
+    return out
+
+
+def verify(seq, step, trailing=()):
+    """The ids of the algs that make up seq (whole-cube turns anywhere, each alg after its allowed
+    set-up turns), or None if it isn't made of the step's allowed algs. Turns of the families in
+    `trailing` may end the step (lining up)."""
+    toks = seq.split()
+    algs = [(c["id"], c["conditions"]["setup"], c["moves"].split()) for c in step_algs(step)]
+    memo = {}
+
+    def go(i):
+        if i == len(toks):
+            return []
+        if i in memo:
+            return memo[i]
+        memo[i] = None
+        if WHOLE.match(toks[i]):
+            r = go(i + 1)
+            if r is not None:
+                memo[i] = r
+                return r
+        if all(WHOLE.match(t) or t.rstrip("2'") in trailing for t in toks[i:]):
+            memo[i] = []
+            return []
+        for cid, fams, mv in algs:
+            starts = [i]
+            for fam in fams:            # each family in order, turned as often as needed
+                more = list(starts)
+                for j in more:
+                    if j < len(toks) and (toks[j].rstrip("2'") == fam or WHOLE.match(toks[j])) and j + 1 not in more:
+                        more.append(j + 1)      # (whole-cube turns may come between: the hold)
+                starts = more
+            for j in set(starts):
+                if toks[j:j + len(mv)] == mv:
+                    r = go(j + len(mv))
+                    if r is not None:
+                        memo[i] = [cid] + r
+                        return memo[i]
+        return None
+    return go(0)
 
 
 def join(*parts):
@@ -71,30 +148,43 @@ def inv(s):
     return m.invert(s) if s else ""
 
 
+# ---------------------------------------------------------------- following the page
 class Run:
     def __init__(self, st):
         self.st = st
         self.n = 0
+        self.used = Counter()
 
-    def play(self, seq, step):
+    def play(self, seq, step, ids=None, trailing=()):
         if not seq:
             return
+        got = verify(seq, step, trailing) if ids is None else ids
+        if got is None:
+            raise Fail(f"step {step}: {seq!r} is not hold + set-up + a page alg of step {step}")
         try:
             self.st = m.run(seq, self.st, m.BARS, check=True)
         except m.Blocked as e:
             raise Fail(f"step {step}: turn {e} blocked in {seq}")
-        self.n += len(seq.split())
+        self.n += sum(1 for t in seq.split() if not WHOLE.match(t))
+        self.used.update(got)
 
-    def hold(self, ok, step):
-        for r in m.WHOLE_TURNS:
-            if ok(m.run(r, self.st) if r else self.st):
-                self.st = m.run(r, self.st) if r else self.st
-                return
-        raise Fail(f"step {step}: no way to hold the cube")
+    def turn(self, seq):
+        """Whole-cube turns only (the hold)."""
+        if seq:
+            assert all(WHOLE.match(t) for t in seq.split()), seq
+            self.st = m.run(seq, self.st)
 
 
 def centres_home(st):
     return all(st[m.PIECE_ST[c][0]] == m.PIECE_ST[c][0] for c in m.POSITIONS if m.kind(c) == "centre")
+
+
+def hold_by_centres(r):
+    for t in m.WHOLE_TURNS:
+        if centres_home(m.run(t, r.st) if t else r.st):
+            r.turn(t)
+            return
+    raise Fail("no hold with the centres home")
 
 
 def beginner():
@@ -106,18 +196,6 @@ def beginner():
 YELLOW_LAYER = [p for p in m.POSITIONS if p[1] == 2 and m.kind(p) in ("corner", "midge")]
 
 
-def step1(r):
-    r.hold(centres_home, "1")
-    bg = beginner()
-    s = bg.Solver(m.to_3x3(r.st, bg))
-    s.cross()
-    s.corners()
-    r.play(m.wide(" ".join(s.moves)), "1")
-    r.hold(centres_home, "1")
-    if not all(r.st[i] == i for p in YELLOW_LAYER for i in m.PIECE_ST[p]):
-        raise Fail("step 1: the yellow layer is not done")
-
-
 def yellow_ok(st):
     return centres_home(st) and all(st[i] == i for p in YELLOW_LAYER for i in m.PIECE_ST[p])
 
@@ -126,167 +204,148 @@ def down(st):
     return [h for h, at in m.tile_places(st).items() if at is None]
 
 
-def step2(r):
-    if hasattr(m, "step2_page"):        # the page's moves only: what a reader can do
-        st, moves, status = m.step2_page(r.st)[:3]
-        if status != "done":
-            return f"page moves stuck, {len(down(st))} down"
-        r.play(" ".join(moves), "2")           # replayed: every turn checked against the tiles
-        if r.st != st or down(r.st) or not yellow_ok(r.st):
-            raise Fail("step 2: not all tiles up, or yellow broken")
-        return None
-    if hasattr(m, "step2_phase2"):      # the model's full search (not only page moves)      # the page's step 2: phase 1, then phase 2
-        e1, mv1, s1 = m.step2_phase1(r.st)
-        if s1 != "done":
-            return f"phase 1 stuck, {len(down(e1))} down"
-        e2, mv2, s2 = m.step2_phase2(e1)
-        if s2 != "done":
-            return f"phase 2 stuck, {len(down(e2))} down"
-        r.play(" ".join(mv1 + mv2), "2")       # replayed: every turn checked against the tiles
-        if r.st != e2 or down(r.st) or not yellow_ok(r.st):
-            raise Fail("step 2: not all tiles up, or yellow broken")
-        return None
-    for _ in range(10):
-        d = down(r.st)
-        if not d:
-            return None
-        if len(d) == 1:
-            st, moves = m.step2_one(r.st)
-            r.play(moves, "2")
-            if len(down(r.st)) != 0 or not yellow_ok(r.st):
-                raise Fail("step 2: the one-tile case did not bring the tile up")
-            continue
-        if len(d) == 2:
-            done = False
-            for t in YT:
-                for a in ("", "Dw", "Dw'", "Dw2"):
-                    seq = join(t, a, CASES["s2-two"], inv(a), inv(t))
-                    if not m.legal(seq, r.st, m.BARS):
-                        continue
-                    nx = m.run(seq, r.st)
-                    nx_held = nx
-                    for b in ("", "Dw", "Dw'", "Dw2"):     # the reader turns Dw back as needed
-                        c = m.run(b, nx) if b else nx
-                        if yellow_ok(c):
-                            nx_held, seq = c, join(seq, b)
-                            break
-                    if yellow_ok(nx_held) and len(down(nx_held)) <= 1:
-                        r.play(seq, "2")
-                        done = True
-                        break
-                if done:
-                    break
-            if done:
-                continue
-        loc = m.where(r.st)
-        kinds = sorted(m.down_kind(loc[p], loc[q]) or ("flat on yellow" if loc[p][1] == 2 and loc[q][1] == 2 else "other")
-                       for p, q in m.EDGE_TILES if m.tile_places(r.st)[m.tile_place(p)] is None)
-        return f"{len(d)} down ({', '.join(kinds)})"
-    raise Fail("step 2 does not end")
+STEP1_CHECKED = bool(step_algs("1"))
 
 
-def step3(r):
+def beginner_moves(st, stages):
+    """The beginner solver's moves (two-layer), one string per play()."""
     bg = beginner()
-    s = bg.Solver(m.to_3x3(r.st, bg))
-    s.solve()
-    r.play(m.wide(" ".join(s.moves)), "3")
-    r.hold(m.frame_ok, "3")
-    if down(r.st):
-        raise Fail("step 3: a long tile came down")
+    s = bg.Solver(m.to_3x3(st, bg))
+    segs = []
+    orig = s.play
+
+    def play(seq):
+        if seq:
+            segs.append(m.wide(seq))
+        orig(seq)
+    s.play = play
+    for st_ in stages:
+        getattr(s, st_)()
+    return " ".join(segs)
 
 
-def step4(r):
-    try:
-        st, names = m.step4_solve(r.st)
-    except (AssertionError, IndexError) as e:
-        raise Fail(f"step 4: {e}")
-    r.st, r.n = st, r.n + sum(len(CASES["s4-" + n.replace(": ", "-").replace(" ", "-")].split()) for n in names)
-    if not all(r.st[i] == i for p, q in m.EDGE_TILES for x in (p, q) for i in m.PIECE_ST[x]) or not m.frame_ok(r.st):
-        raise Fail("step 4: tiles not home")
+def step1(r):
+    hold_by_centres(r)
+    seq = beginner_moves(r.st, ["cross", "corners"])
+    if STEP1_CHECKED:
+        r.play(seq, "1", trailing=("Uw", "Dw"))
+    else:                                    # the linked beginner guide: not in algs.json yet
+        r.st = m.run(seq, r.st, m.BARS, check=True)
+        r.n += len(seq.split())
+        r.used["(step 1: beginner guide, not checked)"] += 1
+    hold_by_centres(r)
+    if not yellow_ok(r.st):
+        raise Fail("step 1: the yellow layer is not done")
 
 
-def step5a(r):
-    for _ in range(40):
-        try:
-            nx = m.step5a_one(r.st)
-        except AssertionError as e:
-            raise Fail(f"step 5a: {e}")
-        if nx is None:
-            break
-        r.st, r.n = nx, r.n + 8
-    else:
-        raise Fail("step 5a does not end")
-    for u in ("", "Uw", "Uw2", "Uw'"):     # one Uw turn lines the sides up
-        if m.frame_ok(m.run(u, r.st) if u else r.st):
-            r.play(u, "5a")
-            break
-    else:
-        raise Fail("step 5a: no Uw turn lines the sides up")
-    if not all(m.on_top(r.st, p) for p in m.TOP_CENTRES):
-        raise Fail("step 5a: yellow centres not done")
-
-
-def step5b(r):
-    for _ in range(40):
-        try:
-            nx = m.step5b_one(r.st)
-        except AssertionError as e:
-            raise Fail(f"step 5b: {e}")
-        if nx is None:
-            break
-        r.st, r.n = nx, r.n + 8
-    else:
-        raise Fail("step 5b does not end")
-    for u in UT:                            # turn U until the white layer lines up
-        if keep5c(m.run(u, r.st) if u else r.st):
-            r.play(u, "5b")
-            return
-    raise Fail("step 5b: the cube is not as 5c starts (after any U turn)")
-
-
-def greedy(r, step, options, score, keep, goal, limit=30):
-    """Play the option that raises score most (keeping keep); if none, the best pair."""
+def greedy(r, step, score, keep, goal, limit=40, trailing=()):
+    """Play allowed moves that raise score (keeping keep), one at a time; if none, two in a row."""
+    opts = OPTS[step]
     cur = score(r.st)
     for _ in range(limit):
         if cur >= goal:
-            return True
+            return
         best = None
-        for name, seq in options:
+        firsts = []
+        for cid, seq in opts:
             if not m.legal(seq, r.st, m.BARS):
                 continue
             nx = m.run(seq, r.st)
             if keep(nx):
                 s = score(nx)
+                firsts.append((cid, seq, nx))
                 if s > cur and (best is None or s > best[0]):
-                    best = (s, seq)
+                    best = (s, [cid], seq)
         if best is None:
-            firsts = []
-            for name, seq in options:
-                if m.legal(seq, r.st, m.BARS):
-                    nx = m.run(seq, r.st)
-                    if keep(nx):
-                        firsts.append((seq, nx))
-            for seq1, st1 in firsts:
-                for name, seq in options:
+            for cid1, seq1, st1 in firsts:
+                for cid, seq in opts:
                     if not m.legal(seq, st1, m.BARS):
                         continue
                     nx = m.run(seq, st1)
                     if keep(nx):
                         s = score(nx)
                         if s > cur and (best is None or s > best[0]):
-                            best = (s, join(seq1, seq))
+                            best = (s, [cid1, cid], join(seq1, seq))
         if best is None:
-            return False
-        r.play(best[1], step)
+            raise Stuck(f"step {step}: no page alg goes on (score {cur} of {goal})")
+        if verify(best[2], step) is None:
+            raise Fail(f"step {step}: the solver's own move {best[2]!r} doesn't verify")
+        r.play(best[2], step, best[1])
         cur = best[0]
-    return cur >= goal
+    if cur < goal:
+        raise Stuck(f"step {step}: does not end (score {cur} of {goal})")
+
+
+OPTS = {s: options(s) for s in ("2", "4", "5a", "5b", "5c", "5d")}
+
+
+def step2(r):
+    greedy(r, "2", lambda st: 8 - len(down(st)), yellow_ok, 8)
+
+
+def step3(r):
+    seq = beginner_moves(r.st, ["solve"])
+    r.play(seq, "3", trailing=("Uw", "Dw"))
+    for t in m.WHOLE_TURNS:
+        if m.frame_ok(m.run(t, r.st) if t else r.st):
+            r.turn(t)
+            break
+    else:
+        raise Fail("step 3: the 3x3 is not solved")
+    if down(r.st):
+        raise Fail("step 3: a long tile came down")
+
+
+TILE_ST = [i for p, q in m.EDGE_TILES for x in (p, q) for i in m.PIECE_ST[x]]
+
+
+def step4(r):
+    home = lambda st: sum(all(st[i] == i for x in (p, q) for i in m.PIECE_ST[x]) for p, q in m.EDGE_TILES)
+    greedy(r, "4", home, lambda st: m.frame_ok(st) and not down(st), 8)
+
+
+UWT = ["", "Uw", "Uw2", "Uw'"]
+
+
+def aligned(st, turns, ok):
+    for u in turns:
+        if ok(m.run(u, st) if u else st):
+            return u
+    return None
+
+
+def step5a(r):
+    def keep(st):
+        return aligned(st, UWT, lambda s: m.frame_ok(s) and all(s[i] == i for i in TILE_ST)) is not None
+    greedy(r, "5a", lambda st: sum(m.on_top(st, p) for p in m.TOP_CENTRES), keep, len(m.TOP_CENTRES))
+    u = aligned(r.st, UWT, lambda s: m.frame_ok(s) and all(s[i] == i for i in TILE_ST))
+    r.play(u, "5a", trailing=("Uw",))
 
 
 SLOTS5C = list(m.SLOT5C.values())
-SIDE_CENTRES = [p for p in m.POSITIONS if m.kind(p) in ("x", "t") and p[1] != -2]   # held turned over: yellow at y = -2
-KEEP5C = [i for p in m.POSITIONS if p not in SLOTS5C and m.kind(p) not in ("x", "t") for i in m.PIECE_ST[p]]
+SIDE5B = [(-p[0], -p[1], p[2]) for p in m.SIDE_HALVES]           # held turned over
 YELLOW_CENTRE_ST = [i for p in m.POSITIONS if m.kind(p) in ("x", "t") and p[1] == -2 for i in m.PIECE_ST[p]]
-OPT5C = [(f"{t}{cid}", join(t, mv, inv(t))) for t in YT for cid, mv in by_step("5c") if cid != "s5c-parity"]
+NONCENTRE = [p for p in m.POSITIONS if m.kind(p) not in ("x", "t")]
+S0U = [m.run(u, S0) if u else S0 for u in UT]
+
+
+def yellow_centres_ok(st):
+    return all(m.STICKERS[st[i]][1] == m.STICKERS[S0[i]][1] for i in YELLOW_CENTRE_ST)
+
+
+def keep_except(st, free):
+    """Every non-centre piece but `free` as solved (after some U), yellow centres yellow."""
+    ps = [i for p in NONCENTRE if p not in free for i in m.PIECE_ST[p]]
+    return yellow_centres_ok(st) and any(all(st[i] == s[i] for i in ps) for s in S0U)
+
+
+def step5b(r):
+    score = lambda st: max(sum(all(st[i] == s[i] for i in m.PIECE_ST[p]) for p in SIDE5B) for s in S0U)
+    greedy(r, "5b", score, lambda st: keep_except(st, set(SIDE5B) | set(SLOTS5C)), len(SIDE5B))
+    u = aligned(r.st, UT, keep5c)          # the white layer lined up: as 5c starts
+    if u is None:
+        raise Fail("step 5b: the cube doesn't line up")
+    r.play(u, "5b", trailing=("U",))
 
 
 def score5c(st):
@@ -294,89 +353,68 @@ def score5c(st):
 
 
 def keep5c(st):
-    """Everything but the white edge halves and the side centres stays; yellow centres by colour."""
-    return all(st[i] == S0[i] for i in KEEP5C) and all(m.STICKERS[st[i]][1] == m.STICKERS[S0[i]][1] for i in YELLOW_CENTRE_ST)
+    return all(st[i] == S0[i] for p in NONCENTRE if p not in SLOTS5C for i in m.PIECE_ST[p]) and yellow_centres_ok(st)
 
 
 def step5c(r, parity_done=False):
-    if greedy(r, "5c", OPT5C, score5c, keep5c, 8):
-        return
-    if not parity_done and score5c(r.st) == 6 and m.white_parity(r.st, S0):
-        r.play(CASES["s5c-parity"], "5c parity")
+    try:
+        greedy(r, "5c", score5c, keep5c, 8)
+    except Stuck:
+        if parity_done or score5c(r.st) != 6 or not m.white_parity(r.st, S0) or "s5c-parity" not in BY_ID:
+            raise
+        r.play(BY_ID["s5c-parity"]["moves"], "5c", ["s5c-parity"])
         step5b(r)
-        return step5c(r, True)
-    raise Fail(f"step 5c: stuck with {score5c(r.st)} of 8 halves home"
-               + (" after the parity fix" if parity_done else ""))
+        step5c(r, True)
 
 
-CENTRES = [p for p in m.POSITIONS if m.kind(p) in ("x", "t")]
-CENTRE_ST = [i for p in CENTRES for i in m.PIECE_ST[p]]
-OTHER_ST = [i for p in m.POSITIONS if m.kind(p) not in ("x", "t") for i in m.PIECE_ST[p]]
-S0U = [m.run(u, S0) if u else S0 for u in UT]
-OPT5D = [(f"{t}{u}{cid}", join(t, u, mv, inv(t))) for t in YT for u in UT for cid, mv in by_step("5d")]
-
-
+CENTRE_ST = [i for p in m.POSITIONS if m.kind(p) in ("x", "t") for i in m.PIECE_ST[p]]
 SIDE_CENTRE_ST = [i for i in CENTRE_ST if m.STICKERS[i][0][1] != 2]     # white top is the store
-
-
-def score5d(st):
-    """Side centre stickers showing their face's colour (same-colour centres look alike).
-    The white top doesn't count: it is the store, and comes out white when the sides are done."""
-    return sum(m.STICKERS[st[i]][1] == m.STICKERS[S0[i]][1] for i in SIDE_CENTRE_ST)
-
-
-def keep5d(st):
-    return any(all(st[i] == s[i] for i in OTHER_ST) for s in S0U)
+OTHER_ST = [i for p in NONCENTRE for i in m.PIECE_ST[p]]
 
 
 def step5d(r):
-    if not greedy(r, "5d", OPT5D, score5d, keep5d, len(SIDE_CENTRE_ST), limit=80):
-        raise Fail(f"step 5d: stuck with {len(SIDE_CENTRE_ST) - score5d(r.st)} side centre stickers wrong")
-    for u in UT:
-        st = m.run(u, r.st) if u else r.st
-        if m.solved(st):
-            r.st = st
-            return
-    raise Fail("5d: not solved after any U turn")
+    score = lambda st: sum(m.STICKERS[st[i]][1] == m.STICKERS[S0[i]][1] for i in SIDE_CENTRE_ST)
+    keep = lambda st: any(all(st[i] == s[i] for i in OTHER_ST) for s in S0U)
+    greedy(r, "5d", score, keep, len(SIDE_CENTRE_ST), limit=80)
+    u = aligned(r.st, UT, m.solved)
+    if u is None:
+        raise Fail("step 5d: not solved after any U turn")
+    r.play(u, "5d", trailing=("U",))
+
+
+STEPS = [("1", step1), ("2", step2), ("3", step3), ("4", step4), ("5a", step5a),
+         ("hold", lambda r: r.turn(m.HOLD5B)), ("5b", step5b), ("5c", step5c), ("5d", step5d)]
 
 
 def follow(st):
-    """('solved', turns) or ('gap', what) or ('FAIL', why)."""
+    """(result, info, ids used, turns): result solved / stuck / FAIL."""
     r = Run(st)
     try:
-        step1(r)
-        gap = step2(r)
-        if gap:
-            return "gap", "step 2: " + gap
-        step3(r)
-        step4(r)
-        step5a(r)
-        r.st = m.run(m.HOLD5B, r.st)
-        step5b(r)
-        step5c(r)
-        step5d(r)
-        return "solved", r.n
+        for name, f in STEPS:
+            f(r)
+        return "solved", "", dict(r.used), r.n
+    except Stuck as e:
+        return "stuck", str(e), dict(r.used), r.n
     except Fail as e:
-        return "FAIL", str(e)
-    except Exception as e:      # a bug in a rule function counts as a failure too
-        return "FAIL", f"{type(e).__name__}: {e}"
+        return "FAIL", str(e), dict(r.used), r.n
+    except Exception as e:      # a bug in the test or the model counts as a failure too
+        return "FAIL", f"{type(e).__name__}: {e}", dict(r.used), r.n
 
 
 def tiles_up_mix(rng):
-    """A cube with the 8 edge-half tiles up: the later steps' sequences in random holds
-    (they move the tiles round and mix the small pieces, parity too), then two-layer and
-    middle turns (they mix the 3x3; each tile rides inside its corner chunk)."""
+    """The 8 edge-half tiles up; everything else mixed with page algs and two-layer turns."""
     st = m.SOLVED
-    later = [c for c in ALGS["cases"] if c["step"] in ("4", "5a", "5b", "5c", "5d")]
+    later = [c for c in ALLOWED if c["step"] in ("4", "5a", "5b", "5c", "5d")]
     for _ in range(30):
         c = rng.choice(later)
-        hold = "" if c["step"] in ("4", "5a") else m.HOLD5B
-        t, u = rng.choice(YT), rng.choice(UT if c["step"] in ("5b", "5c", "5d") else [""])
+        hold = m.HOLD5B if c["conditions"]["hold"] == "white up" else ""
+        t = rng.choice(YT)
+        u = rng.choice(UT) if c["step"] in ("5b", "5d") else ""
         seq = join(hold, t, u, c["moves"], inv(t), inv(hold))
         if m.legal(seq, st, m.BARS):
             st = m.run(seq, st)
-    if rng.random() < 0.5:
-        st = m.run(join(m.HOLD5B, CASES["s5c-parity"], inv(m.HOLD5B)), st)
+    if rng.random() < 0.5 and "s5c-parity" in BY_ID:
+        st = m.run(join(m.HOLD5B, BY_ID["s5c-parity"]["moves"], inv(m.HOLD5B)), st)
     turns = [f + "w" + s for f in "UDRLFB" for s in ("", "'", "2")] + [x + s for x in "MES" for s in ("", "'", "2")]
     st = m.run(" ".join(rng.choice(turns) for _ in range(40)), st)
     w = rng.choice(m.WHOLE_TURNS)
@@ -392,34 +430,31 @@ def make(kind, seed, i):
 
 def one(args):
     kind, seed, i = args
-    res, info = follow(make(kind, seed, i))
-    return kind, i, res, info
+    return (kind, i) + follow(make(kind, seed, i))
 
 
 def code_key():
-    h = hashlib.sha1(ALGS["version"].encode())
-    for f in ("model.py", "solve_test.py", os.path.join("..", "beginner-3x3", "model.py")):
+    h = hashlib.sha1(DB["version"].encode())
+    for f in ("model.py", "solve_test.py", "index.html", os.path.join("..", "beginner-3x3", "model.py")):
         with open(os.path.join(HERE, f), "rb") as fh:
             h.update(fh.read())
     return h.hexdigest()[:12]
 
 
 def report(kind, n, seed, rows):
-    solved = [x for _, _, r, x in rows if r == "solved"]
-    gaps = {}
-    for _, _, r, x in rows:
-        if r == "gap":
-            gaps[x] = gaps.get(x, 0) + 1
-    fails = [(i, x) for _, i, r, x in rows if r == "FAIL"]
+    solved = [t for _, _, r, _, _, t in rows if r == "solved"]
+    stuck = Counter(x.split(":")[0] for _, _, r, x, _, _ in rows if r == "stuck")
+    fails = [(i, x) for _, i, r, x, _, _ in rows if r == "FAIL"]
     line = f"{kind:8} {n:5}: {len(solved)} solved"
     if solved:
         line += f" ({min(solved)}-{max(solved)} turns, mean {sum(solved) // len(solved)})"
-    if gaps:
-        line += f", {sum(gaps.values())} stop at a step 2 gap"
-    line += f", {len(fails)} FAIL"
+    line += f", {sum(stuck.values())} stuck, {len(fails)} FAIL"
     out = [line]
-    for g, k in sorted(gaps.items(), key=lambda z: -z[1])[:6]:
-        out.append(f"           gap x{k}: {g}")
+    for k, v in sorted(stuck.items()):
+        ex = [i for _, i, r, x, _, _ in rows if r == "stuck" and x.startswith(k + ":")][:12]
+        out.append(f"           stuck in {k}: {v}   e.g. {kind}:{seed}:" + " ".join(map(str, ex)))
+    cubes = Counter(k for *_, u, _ in rows for k in u)
+    out.append("           ids used (cubes): " + ", ".join(f"{k} {v}" for k, v in sorted(cubes.items())))
     for i, x in fails[:10]:
         out.append(f"   FAIL {kind}:{seed}:{i}  {x}")
     return out, len(fails)
@@ -427,23 +462,24 @@ def report(kind, n, seed, rows):
 
 def main():
     args = sys.argv[1:]
+    print(f"cases version {DB['version']}: {len(ALLOWED)} algs on the page and in algs.json"
+          + ("" if STEP1_CHECKED else "; step 1 = the linked beginner guide, not checked (no step 1 algs in algs.json)"))
     if "--replay" in args:
         kind, seed, i = args[args.index("--replay") + 1].split(":")
         print(follow(make(kind, int(seed), int(i))))
         return
     seed = int(args[args.index("--seed") + 1]) if "--seed" in args else 1
     use_cache = "--no-cache" not in args
-    sizes = [int(a) for a in args if a.isdigit() and not (args.index(a) > 0 and args[args.index(a) - 1] == "--seed")] or [10, 100, 1000]
+    sizes = [int(a) for k, a in enumerate(args) if a.isdigit() and (k == 0 or args[k - 1] != "--seed")] or [10, 100, 1000]
     key = code_key()
     cache = {}
     if use_cache and os.path.exists(CACHE):
         with open(CACHE) as f:
             cache = json.load(f)
-    print(f"cases version {ALGS['version']}, code {key}")
     total_fail = 0
     with mp.Pool() as pool:
         for n in sizes:
-            for kind in ("tiles-up", "full"):
+            for kind in ("full", "tiles-up"):
                 ck = f"{key}:{kind}:{n}:{seed}"
                 if ck in cache:
                     lines, nf = cache[ck]
@@ -459,9 +495,9 @@ def main():
         with open(CACHE, "w") as f:
             json.dump(cache, f, indent=0)
     if total_fail:
-        print(f"FAIL: {total_fail} mixes failed")
+        print(f"FAIL: {total_fail} cubes failed a check")
         sys.exit(1)
-    print("ok  no failures")
+    print("ok  no check failed (stuck cubes are gaps in the guide, not failures)")
 
 
 if __name__ == "__main__":
