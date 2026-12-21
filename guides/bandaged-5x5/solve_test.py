@@ -127,7 +127,15 @@ def down(st):
 
 
 def step2(r):
-    if hasattr(m, "step2_phase2"):      # the page's step 2: phase 1, then phase 2
+    if hasattr(m, "step2_page"):        # the page's moves only: what a reader can do
+        st, moves, status = m.step2_page(r.st)[:3]
+        if status != "done":
+            return f"page moves stuck, {len(down(st))} down"
+        r.play(" ".join(moves), "2")           # replayed: every turn checked against the tiles
+        if r.st != st or down(r.st) or not yellow_ok(r.st):
+            raise Fail("step 2: not all tiles up, or yellow broken")
+        return None
+    if hasattr(m, "step2_phase2"):      # the model's full search (not only page moves)      # the page's step 2: phase 1, then phase 2
         e1, mv1, s1 = m.step2_phase1(r.st)
         if s1 != "done":
             return f"phase 1 stuck, {len(down(e1))} down"

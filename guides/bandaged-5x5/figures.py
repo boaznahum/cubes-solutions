@@ -695,26 +695,87 @@ def swap_fig(name, key, title, label, cheat=False):
     f.save(name)
 
 
+def face_panel(f, st, face, x, y, c=14, hot=(), show=None, label=""):
+    """One side face drawn flat as the reader sees it when that face is turned to the front (yellow up,
+    left still left). Returns position -> cell centre."""
+    n = M.NORMAL[face]
+    f.p.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{5*c:.1f}" height="{5*c:.1f}" rx="3" class="body"/>')
+    cell = {}
+    for r in range(1, 6):
+        for col in range(1, 6):
+            p, _ = M.grid_sticker(face, r, col)
+            cell[p] = (x + (col - 1) * c, y + (r - 1) * c)
+    tiles = bar_tiles(st, n)
+    in_bar = {s_ for t in tiles for s_ in t}
+    for a, b in tiles:
+        (xa, ya), (xb, yb) = cell[M.STICKERS[a][0]], cell[M.STICKERS[b][0]]
+        x0, y0 = min(xa, xb), min(ya, yb)
+        f.p.append(f'<rect x="{x0+1.2:.1f}" y="{y0+1.2:.1f}" width="{abs(xa-xb)+c-2.4:.1f}" height="{abs(ya-yb)+c-2.4:.1f}" '
+                   f'rx="2" fill="{sticker_fill(st, a, show)}" class="ln" stroke-width="1"/>')
+    for p, (cx, cy) in cell.items():
+        i = M.SIDX[(p, n)]
+        if i in in_bar:
+            continue
+        f.p.append(f'<rect x="{cx+1.2:.1f}" y="{cy+1.2:.1f}" width="{c-2.4:.1f}" height="{c-2.4:.1f}" rx="2" '
+                   f'fill="{sticker_fill(st, i, show)}" class="ln" stroke-width="1"/>')
+    for p in hot:
+        if p in cell:
+            cx, cy = cell[p]
+            f.p.append(f'<rect x="{cx+0.6:.1f}" y="{cy+0.6:.1f}" width="{c-1.2:.1f}" height="{c-1.2:.1f}" rx="2" '
+                       f'class="hot" fill="none" stroke-width="2.6"/>')
+    for i, ln in enumerate(label.split("\n") if label else []):
+        f.text(x + 2.5 * c, y + 5 * c + 15 + 13 * i, ln, 11, cls="muted")
+    return {p: (cx + c / 2, cy + c / 2) for p, (cx, cy) in cell.items()}
+
+
+def swap_view_fig(name, key, title, label):
+    """Step 4 swap in the usual front-right view; a face the view can't show (back, left) is drawn flat
+    beside it as the reader sees it when turned to the front (Boaz, 2026-12-21: keep the 4 swaps)."""
+    seq = M.STEP4[key]
+    before, after = swap_states(seq)
+    (fa, sa), (fb, sb) = M.STEP4_SWAP[key]
+    wa, wb = place_wing(fa, sa), place_wing(fb, sb)
+    hot = {wa, wb, PARTNER[wa], PARTNER[wb]}
+    show = lambda hp: hp in STEP4_KEEP
+    hidden = fb if fb in ("B", "L") else None
+    s, c, top = 15, 14, 40
+    gw = 8.8 * s + 5 * c + 16                         # one group: the cube, and the flat face beside it
+    pad = 0 if hidden else (5 * c + 16) / 2           # same width for all four; centre a lone cube
+    mid = 120
+    w = int(2 * gw + mid + 24)
+    h = int(top + 10.4 * s + 34)
+    f = Fig(w, h, label)
+    f.text(w / 2, 22, title, 17, True)
+    hname = {"B": "back\n(cube turned round)", "L": "left face\n(turned to front)"}
+    for gi, st in enumerate((before, after)):
+        gx = 12 + gi * (gw + mid)
+        ox, oy = gx + pad + 4.4 * s, top + 5.3 * s
+        cube(f, st, ox, oy, s, hot=hot, show=show)
+        mids = lambda p: tuple((face_pt(p, FACE_POS[M.tile_place(p)[0]])[i] + face_pt(PARTNER[p], FACE_POS[M.tile_place(p)[0]])[i]) / 2 for i in range(3))
+        pa = proj(mids(wa), ox, oy, s)
+        if hidden:
+            px, py = gx + 8.8 * s + 12, top + 2.2 * s
+            cells = face_panel(f, st, hidden, px, py, c, hot=hot, show=show, label=hname[hidden])
+            pb = tuple((cells[wb][i] + cells[PARTNER[wb]][i]) / 2 for i in range(2))
+        else:
+            pb = proj(mids(wb), ox, oy, s)
+        if gi == 0:
+            swap_arrow(f, pa, pb, 0.9 * s if hidden else -1.3 * s)
+    lines = split_moves(seq) if len(seq.split()) > 3 else [seq]
+    mx = 12 + gw + mid / 2
+    ym = top + 5.3 * s
+    for i, ln in enumerate(lines):
+        f.text(mx, ym - 18 - 21 * (len(lines) - 1) + 21 * i, ln, 15, True, mono=True)
+    f.arrow(mx - 40, ym + 4, mx + 40)
+    f.save(name)
+
+
 SWAP_FIGS = [
     ("swapL-fb", "left: front and back", "Left of centre: front and back"),
     ("swapL-fl", "left: front and left face", "Left of centre: front and left face"),
     ("swapR-fb", "right: front and back", "Right of centre: front and back"),
     ("swapR-fr", "right: front and right face", "Right of centre: front and right face"),
 ]
-
-
-def fold_goal_fig():
-    """How to read the tiles: the solved top, seen from above with the side rows folded out."""
-    c = 22
-    size = 9 * c + 8
-    w, h = size + 40, size + 56
-    f = Fig(w, h, "The top seen from above, front at the bottom, with each side face's top two rows folded out "
-                  "round it: five long tiles per side. Solved, each side's tiles are its colour. Small pieces "
-                  "inside the yellow face are grey: they don't matter yet.")
-    f.text(w / 2, 20, "Goal of step 4, seen from above", 15, True)
-    topfold(f, M.SOLVED, 20 + 4, 34, STEP4_KEEP, c=c)
-    f.text(w / 2, 34 + size + 14, "front", 12, cls="muted")
-    f.save("fold4.svg")
 
 
 # -- step 2: one tile down -------------------------------------------------------
@@ -1211,14 +1272,17 @@ def main():
     goal_new("goal4.svg", M.SOLVED, STEP4_KEEP, "Goal of step 4: the top two rows of every side face solved: "
              "five long tiles of the face's colour. Grey pieces don't matter yet.", "Goal of step 4")
     nets_fig()
-    fold_goal_fig()
     for nm, key, title in SWAP_FIGS:
         (fa, sa), (fb, sb) = M.STEP4_SWAP[key]
         where_ = {"F": "front", "B": "back", "L": "left face", "R": "right face"}
         lab = (f"Seen from above, front at the bottom, side rows folded out. Before: the long tiles "
                f"{'left' if sa == 'L' else 'right'} of centre on the {where_[fa]} and the {where_[fb]} are "
                f"swapped (thick outline, arrow). {M.STEP4[key]}. After: both on their own faces.")
-        swap_fig(nm + ".svg", key, title, lab)
+        lab2 = (f"Seen from the front and right; the front is the left half, marked front"
+                + (f"; beside it the {where_[fb]} drawn flat, as you see it turned to the front" if fb in "BL" else "")
+                + f". Before: the long tiles {'left' if sa == 'L' else 'right'} of centre on the {where_[fa]} and the "
+                f"{where_[fb]} are swapped (thick outline, two-headed arrow). {M.STEP4[key]}. After: both on their own faces.")
+        swap_view_fig(nm + ".svg", key, title, lab2)
         swap_fig("cheat-" + nm + ".svg", key, title, lab, cheat=True)
     where2 = {("standing", "R"): "standing in the bottom two rows of the front, left of centre",
               ("lying", "R"): "lying across row 4 of the front, in its right half",
