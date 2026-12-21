@@ -68,9 +68,10 @@ for n, (f, cids) in enumerate(groups, 1):
     side = lambda c: {"L": "Place left of centre", "R": "Place right of centre"}.get(c[-1], "")
     moves = "".join(f'<li>{html.escape(side(c))}{": " if side(c) else ""}<code data-alg="{c}:{DB[c]['secret']}">{html.escape(DB[c]["moves"])}</code></li>'
                     for c in cids)
-    figs = "".join(f'<img src="{p}" alt="picture {n}" style="max-width:100%">' for p in imgs)
+    figs = "".join(f'<figure style="margin:0"><img src="{p}" alt="picture {n}" style="max-width:100%"><figcaption><strong>Picture {n}</strong></figcaption></figure>' for p in imgs)
     rows.append(f"""<section class="item" id="p{n}">
-<h3>{n}. {html.escape(LOOK.get(f, f))}</h3>
+<h2 style="font-size:2em;margin:1.2em 0 .2em;border-top:3px solid currentColor;padding-top:.4em">Picture {n}</h2>
+<p><strong>{html.escape(LOOK.get(f, f))}</strong></p>
 <div class="grid2">{figs}</div>
 <ul>{moves}</ul>
 <p class="small">Red outlines clear? Do the moves, then <strong>go back to picture 1</strong>. A tile in a red outline: go on to picture {n + 1}.</p>
