@@ -20,7 +20,8 @@ Each mix ends as one of
 How each step is followed
   1, 3     the 3x3 beginner guide's solver (yellow where it says white), every letter two-layer
   2, 4, 5a, 5b   model.py's functions that do what the page says (step2_one, step4_solve, ...)
-  2 (two down)   the page's case Dw2 l Dw l, tried in every hold (y, Dw), kept if it leaves at
+  2        model.step2_phase1 then step2_phase2 (the page's phases); every turn replayed
+  2 (older model, no phases)   the one-tile cases; two down: the page's case Dw2 l Dw l, tried in every hold (y, Dw), kept if it leaves at
                  most one tile down and yellow whole
   5c, 5d   any of the page's cases (from algs.json), in any hold, each one bringing the step
            closer; if none does, two in a row. 5c parity: u, then 5b and 5c again.
@@ -126,6 +127,17 @@ def down(st):
 
 
 def step2(r):
+    if hasattr(m, "step2_phase2"):      # the page's step 2: phase 1, then phase 2
+        e1, mv1, s1 = m.step2_phase1(r.st)
+        if s1 != "done":
+            return f"phase 1 stuck, {len(down(e1))} down"
+        e2, mv2, s2 = m.step2_phase2(e1)
+        if s2 != "done":
+            return f"phase 2 stuck, {len(down(e2))} down"
+        r.play(" ".join(mv1 + mv2), "2")       # replayed: every turn checked against the tiles
+        if r.st != e2 or down(r.st) or not yellow_ok(r.st):
+            raise Fail("step 2: not all tiles up, or yellow broken")
+        return None
     for _ in range(10):
         d = down(r.st)
         if not d:
