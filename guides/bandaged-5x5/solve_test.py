@@ -122,6 +122,15 @@ BAR_SET = {frozenset(b) for b in m.BARS}
 
 def test(st, pred, loc_cache):
     w = pred.split()
+    if w[0] == "not":
+        return not test(st, " ".join(w[1:]), loc_cache)
+    if w[0] == "home" and len(w) == 2:
+        f, r, c_ = CELL.match(w[1]).groups()
+        pos = m.grid_sticker(f, int(r), int(c_))[0]
+        # every sticker of the piece there shows the colour of the centre of the face it is on
+        return all(m.STICKERS[st[i]][1] == m.STICKERS[st[m.PIECE_ST[cpos][0]]][1]
+                   for i in m.PIECE_ST[pos]
+                   for cpos in [tuple(2 * k for k in m.STICKERS[i][1])])
     if len(w) == 3 and w[1] in ("=", "!="):
         same = cell(st, w[0]) == centre(st, w[2])
         return same if w[1] == "=" else not same
@@ -139,7 +148,10 @@ def test(st, pred, loc_cache):
 
 
 def holds(st, preds):
+    """preds: a list of tests (all must hold), or a list of such lists (any one of them)."""
     cache = {}
+    if preds and isinstance(preds[0], list):
+        return any(all(test(st, p, cache) for p in alt) for alt in preds)
     return all(test(st, p, cache) for p in preds)
 
 

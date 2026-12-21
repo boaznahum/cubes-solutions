@@ -23,6 +23,10 @@ step's results "the guide", see below):
             "tile F52 F42"    one long tile covers these two cells
             "empty F R"       the tile place on face F, right of centre, holds no tile
             "full B L"        ... holds a tile (any)
+            "home F11"        every sticker of the piece at F11 shows the colour of its face's centre
+            "not <test>"      the test does not hold, e.g. "not home R21"
+          check is a list of tests (all must hold), or a list of such lists (any one of them is
+          enough), for a page that says "or": [["F12 = L"], ["L12 = F"]].
           A case without check is used wherever it helps, and the test names it: the results
           for its step are then "model", not "the guide".
 
