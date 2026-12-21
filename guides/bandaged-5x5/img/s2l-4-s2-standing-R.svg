@@ -148,8 +148,10 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 <polygon points="25.1,29.5 25.1,16.6 13.9,23.0 13.9,35.9" fill="#a9a7a0" class="ln" stroke-width="1"/>
 <polygon points="12.1,37.0 12.1,24.1 0.9,30.5 0.9,43.4" fill="#a9a7a0" class="ln" stroke-width="1"/>
 <polygon points="-51.6,44.8 -39.4,51.8 -39.4,37.7 -51.6,30.7" class="ln" fill="none" stroke-width="6" stroke-linejoin="round"/>
+<polygon points="-39.0,107.0 -26.8,114.0 -39.0,121.1 -51.2,114.0" class="ln" fill="none" stroke-width="6" stroke-linejoin="round"/>
 <polygon points="-51.6,29.8 -39.4,36.8 -39.4,22.7 -51.6,15.7" class="ln" fill="none" stroke-width="6" stroke-linejoin="round"/>
 <polygon points="-51.6,44.8 -39.4,51.8 -39.4,37.7 -51.6,30.7" class="track" fill="none" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="-39.0,107.0 -26.8,114.0 -39.0,121.1 -51.2,114.0" class="track" fill="none" stroke-width="3" stroke-linejoin="round"/>
 <polygon points="-51.6,29.8 -39.4,36.8 -39.4,22.7 -51.6,15.7" class="track" fill="none" stroke-width="3" stroke-linejoin="round"/>
 <polygon points="-74.0,-27.8 -74.0,-39.8 -84.4,-33.7 -84.4,-21.7" class="blkh" stroke-width="5" stroke-linejoin="round"/>
 <polygon points="-74.0,-27.8 -74.0,-39.8 -84.4,-33.7 -84.4,-21.7" class="blk" stroke-width="2.6" stroke-linejoin="round"/>

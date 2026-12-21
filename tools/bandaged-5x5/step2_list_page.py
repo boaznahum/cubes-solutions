@@ -72,11 +72,12 @@ def section():
         out.append(f'\n  <h3 id="step2-p{num}">Picture {num}: {html.escape(title[0].lower() + title[1:])}</h3>\n')
         out.append(f'  <p>{KIND[kd]}</p>\n  <p>{html.escape(LOOK[num])}</p>\n')
         figs = []
-        for i, (cid, moves, _) in enumerate(algs):
-            if num == "2" and i:
+        one = M.STEP2_LIST_ONE_DRAWING.get(num)
+        for cid, moves, _ in algs:
+            if one and cid != one:                  # one drawing; the other side is its mirror
                 continue
-            others = "" if num != "2" else "".join(
-                f'. {side(c)}: {code(c, mv)}' for c, mv, _ in algs[1:])
+            others = "" if not one else "".join(
+                f'. Mirror, {side(c)[0].lower() + side(c)[1:]}: {code(c, mv)}' for c, mv, _ in algs if c != one)
             alt = (f"Picture {num}, {side(cid).lower() or 'as described'}: the cube seen from the front and right, "
                    f"the front the left half; the left, back and bottom faces float next to it. The tiles the moves "
                    f"take somewhere have an orange outline; red outlines show where another tile would block. "

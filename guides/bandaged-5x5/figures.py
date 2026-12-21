@@ -156,12 +156,14 @@ def cube(f, st, ox, oy, s=13, hot=(), track=(), show=None, bar_line=False, show_
                        f'<polygon points="{q}" class="track" fill="none" stroke-width="3.5" stroke-linejoin="round"/>')
     for p, cls, w, d in [(p, "hot", 2.6, 0.3) for p in hot] + [(p, "ln", 6, 0.47) for p in track] + \
             [(p, "track", 3, 0.47) for p in track]:
-        for n in VIEW:
+        faces = [(n, (0, 0, 0)) for n in VIEW] + \
+            ([(n, tuple(SHADOW_D * k for k in n)) for n, _ in HIDDEN] if shadows else [])  # hidden tiles too
+        for n, off in faces:
             ax = [i for i in range(3) if n[i]][0]
             if p[ax] != 2 * n[ax]:
                 continue
             u, v = axes(n)
-            c = tuple(p[i] + 0.5 * n[i] for i in range(3))
+            c = tuple(p[i] + 0.5 * n[i] + off[i] for i in range(3))
             f.p.append(f'<polygon points="{pts(quad(c, u, v, d, d), ox, oy, s)}" class="{cls}" fill="none" '
                        f'stroke-width="{w}" stroke-linejoin="round"/>')
     blocked_marks(f, blk, ox, oy, s, shadows)
@@ -1465,7 +1467,7 @@ def main():
                  "After: that tile stands in the place; at most one tile is still down (orange outline).")
     for num, _, _, algs in M.STEP2_LIST:          # step 2 as one list (Boaz 2026-12-21)
         for i, (cid, moves, make) in enumerate(algs):
-            if num == "2" and i:                     # one drawing; the other side is its mirror
+            if num in M.STEP2_LIST_ONE_DRAWING and cid != M.STEP2_LIST_ONE_DRAWING[num]:   # the other side: its mirror
                 continue
             list_fig(num, cid, moves, make)
     goal_new("goal5a.svg", M.SOLVED, STEP5A_SHOW, "Goal of step 5a: the 8 small pieces inside the yellow face "

@@ -1136,6 +1136,11 @@ STEP2_LIST = [
 ]
 
 
+# pictures drawn for one side only (the other side is its mirror): Picture 7a on the right, where the
+# tile lies on the right face you see (on the left face it would be hidden; Boaz 2026-12-21)
+STEP2_LIST_ONE_DRAWING = {"2": "s2-yellow-L", "7a": "s2-unblock-stand-R"}
+
+
 def step2_list_cube(moves, make):
     """The picture's cube before its moves."""
     return run(make) if make else run(invert(moves))

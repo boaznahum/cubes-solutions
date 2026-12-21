@@ -147,9 +147,17 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 <polygon points="38.1,22.0 38.1,9.1 26.9,15.5 26.9,28.4" fill="#d8312c" class="ln" stroke-width="1"/>
 <polygon points="25.1,29.5 25.1,16.6 13.9,23.0 13.9,35.9" fill="#a9a7a0" class="ln" stroke-width="1"/>
 <polygon points="12.1,37.0 12.1,24.1 0.9,30.5 0.9,43.4" fill="#a9a7a0" class="ln" stroke-width="1"/>
+<polygon points="99.1,-12.2 111.3,-5.2 111.3,-19.3 99.1,-26.3" class="ln" fill="none" stroke-width="6" stroke-linejoin="round"/>
+<polygon points="39.0,92.0 51.2,99.0 39.0,106.0 26.8,99.0" class="ln" fill="none" stroke-width="6" stroke-linejoin="round"/>
+<polygon points="99.1,-27.2 111.3,-20.2 111.3,-34.3 99.1,-41.3" class="ln" fill="none" stroke-width="6" stroke-linejoin="round"/>
 <polygon points="-25.6,59.8 -13.4,66.8 -13.4,52.7 -25.6,45.7" class="ln" fill="none" stroke-width="6" stroke-linejoin="round"/>
+<polygon points="-13.0,121.9 -0.8,129.0 -13.0,136.1 -25.2,129.0" class="ln" fill="none" stroke-width="6" stroke-linejoin="round"/>
 <polygon points="-25.6,44.8 -13.4,51.8 -13.4,37.7 -25.6,30.7" class="ln" fill="none" stroke-width="6" stroke-linejoin="round"/>
+<polygon points="99.1,-12.2 111.3,-5.2 111.3,-19.3 99.1,-26.3" class="track" fill="none" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="39.0,92.0 51.2,99.0 39.0,106.0 26.8,99.0" class="track" fill="none" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="99.1,-27.2 111.3,-20.2 111.3,-34.3 99.1,-41.3" class="track" fill="none" stroke-width="3" stroke-linejoin="round"/>
 <polygon points="-25.6,59.8 -13.4,66.8 -13.4,52.7 -25.6,45.7" class="track" fill="none" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="-13.0,121.9 -0.8,129.0 -13.0,136.1 -25.2,129.0" class="track" fill="none" stroke-width="3" stroke-linejoin="round"/>
 <polygon points="-25.6,44.8 -13.4,51.8 -13.4,37.7 -25.6,30.7" class="track" fill="none" stroke-width="3" stroke-linejoin="round"/>
 <polygon points="-13.0,-66.0 10.4,-52.5 0.0,-46.5 -23.4,-60.0" class="blkh" stroke-width="5" stroke-linejoin="round"/>
 <polygon points="-13.0,-66.0 10.4,-52.5 0.0,-46.5 -23.4,-60.0" class="blk" stroke-width="2.6" stroke-linejoin="round"/>
