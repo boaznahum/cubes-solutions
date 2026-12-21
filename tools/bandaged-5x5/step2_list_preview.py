@@ -1,0 +1,102 @@
+"""Preview page of step 2 as one ordered list (Boaz, 2026-12-21), from a list of alg ids.
+Writes <out>/index.html + style.css + the pictures, ready to look at or publish as a preview.
+    python3 tools/bandaged-5x5/step2_list_preview.py <out folder> "id id ..." "<result line>"
+Design tool of the step 2 session (2026-12-21)."""
+import html
+import json
+import os
+import re
+import shutil
+import sys
+
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
+G = os.path.join(ROOT, "guides", "bandaged-5x5")
+OUT, IDS, RESULT = sys.argv[1], sys.argv[2].split(), sys.argv[3] if len(sys.argv) > 3 else ""
+
+DB = {c["id"]: c for c in json.load(open(os.path.join(G, "algs.json")))["cases"]}
+PAGE = open(os.path.join(G, "index.html"), encoding="utf-8").read()
+
+# what the reader looks for, per picture family (short; the picture shows the rest)
+LOOK = {
+    "s2-flat": "An empty place in front. Its tile lies flat on white, one end at the front edge under the place.",
+    "s2-yellow": "A tile lies flat on yellow, in the column of a full front place; the place behind it is empty.",
+    "s2-p1-standing": "An empty place in front, and the place behind it empty too. A tile stands in the front's bottom two rows, on the other side of centre.",
+    "s2-standing": "An empty place in front. Its tile stands in the front's bottom two rows, on the other side of centre.",
+    "s2-p1-flat": "An empty place in front, and the place behind it empty too. A tile lies flat on white, its end at the front edge under the place.",
+    "s2-unblock-lying": "A tile lies across row 4 of the front at an edge; the place on the side face next to it is empty.",
+    "s2-unblock-stand": "An empty place in front. A tile lies across row 4 of the side face at the back, or stands right under the place.",
+    "s2-unblock-wide": "A tile lies across row 4 of the front at an edge; the place on the side face next to it is empty, and the picture above is blocked.",
+    "s2-lying": "An empty place in front. Its tile lies across row 4 of the front.",
+    "s2-unblock-flip": "A tile lies across row 4 of the front at an edge.",
+    "s2-unblock-turn": "Two places empty (see picture).",
+    "s2-unblock-flat": "An empty place in front; a tile flat on white under it.",
+    "s2-p1-lying": "An empty place in front, the place behind it empty; a tile lies across row 4 of the side face at the back.",
+    "s2-p1-flat-yellow": "An empty place in front, the place behind it empty; a tile flat on yellow in its column.",
+    "s2-two": "Two tiles down as in the picture.",
+}
+
+
+def fam(cid):
+    return re.sub(r"-[LR]$", "", cid)
+
+
+def pics(cid):
+    """The page's picture(s) just before the alg's stamp."""
+    a = PAGE.index(f'data-alg="{cid}:')
+    return re.findall(r'src="(img/[^"?]+)', PAGE[max(0, a - 1500):a])[-1:]
+
+
+groups = []
+for cid in IDS:
+    f = fam(cid)
+    if groups and groups[-1][0] == f:
+        groups[-1][1].append(cid)
+    else:
+        groups.append((f, [cid]))
+
+os.makedirs(os.path.join(OUT, "img"), exist_ok=True)
+shutil.copy(os.path.join(ROOT, "guides", "assets", "style.css"), os.path.join(OUT, "style.css"))
+rows = []
+for n, (f, cids) in enumerate(groups, 1):
+    imgs = []
+    for c in cids:
+        for p in pics(c):
+            if p not in imgs:
+                imgs.append(p)
+                shutil.copy(os.path.join(G, p), os.path.join(OUT, p))
+    side = lambda c: {"L": "Place left of centre", "R": "Place right of centre"}.get(c[-1], "")
+    moves = "".join(f'<li>{html.escape(side(c))}{": " if side(c) else ""}<code>{html.escape(DB[c]["moves"])}</code></li>'
+                    for c in cids)
+    figs = "".join(f'<img src="{p}" alt="picture {n}" style="max-width:100%">' for p in imgs)
+    rows.append(f"""<section class="item" id="p{n}">
+<h3>{n}. {html.escape(LOOK.get(f, f))}</h3>
+<div class="grid2">{figs}</div>
+<ul>{moves}</ul>
+<p class="small">Red outlines clear? Do the moves, then <strong>go back to picture 1</strong>. A tile in a red outline: go on to picture {n + 1}.</p>
+</section>""")
+
+page = f"""<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bandaged 5x5 step 2 preview</title>
+<meta name="claude:search" content="Draft of step 2 of a bandaged 5x5 cube guide, written as one ordered list of pictures. The reader goes down the list, does the first picture that matches the cube, then starts again from the top. Cube drawings with move sequences.">
+<link rel="stylesheet" href="style.css">
+</head><body><main>
+<p class="crumb">Preview, not on the site</p>
+<h1>Step 2: one list, top to bottom (draft)</h1>
+<p><strong>Goal:</strong> all 8 edge tiles up, yellow layer kept.</p>
+<p><strong>How:</strong></p>
+<ol>
+<li>Hold yellow on top.</li>
+<li>Start at picture 1. Turn the whole cube (<code>y</code>) and the bottom (<code>Dw</code>) until your cube looks like the picture.</li>
+<li>No match, or a tile in a red outline? Go on to the next picture.</li>
+<li>A match with the red outlines clear: do its moves. Then <strong>start again at picture 1</strong>.</li>
+<li>Done when all 8 tiles are up.</li>
+</ol>
+<p class="small">Each picture shows the place left of centre or right of centre; the other side is its mirror, with its own moves under it.
+{html.escape(RESULT)}</p>
+{"".join(rows)}
+</main></body></html>
+"""
+open(os.path.join(OUT, "index.html"), "w", encoding="utf-8").write(page)
+print("wrote", OUT, len(groups), "pictures")
