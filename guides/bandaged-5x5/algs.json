@@ -1,13 +1,13 @@
 {
- "version": "0e6ffc7b",
+ "version": "856e56a8",
  "steps": {
   "2": "d0206860",
-  "3": "86d3bd0b",
-  "4": "cb8d5d53",
-  "5a": "21c38461",
-  "5b": "50bd5f2f",
-  "5c": "9d24ee50",
-  "5d": "26a76f7b"
+  "3": "1ab62b54",
+  "4": "3575aa37",
+  "5a": "77510725",
+  "5b": "de09a362",
+  "5c": "54d057fb",
+  "5d": "a807e2dd"
  },
  "cases": [
   {
@@ -336,16 +336,30 @@
    "name": "middle layer, edge to the right",
    "moves": "Uw Rw Uw' Rw' Uw' Fw' Uw Fw",
    "conditions": {
-    "hold": "yellow up",
+    "hold": "white up",
     "turns": [
      "y"
     ],
     "setup": [
      "Uw"
     ],
-    "when": "Middle layer: the edge in the top front, its side colour matching the front centre, going right"
+    "when": "Middle layer: the edge in the top front, its side colour matching the front centre, going right. Or no top edge free of white and a wrong or flipped edge in the front-right slot: lifts it out",
+    "check": [
+     [
+      "F13 = F",
+      "U53 = R"
+     ],
+     [
+      "not home F35",
+      "U53 = U"
+     ],
+     [
+      "not home F35",
+      "F13 = U"
+     ]
+    ]
    },
-   "secret": "f4d9a4e8"
+   "secret": "f9d63f6b"
   },
   {
    "step": "3",
@@ -353,16 +367,20 @@
    "name": "middle layer, edge to the left",
    "moves": "Uw' Lw' Uw Lw Uw Fw Uw' Fw'",
    "conditions": {
-    "hold": "yellow up",
+    "hold": "white up",
     "turns": [
      "y"
     ],
     "setup": [
      "Uw"
     ],
-    "when": "Middle layer: the edge in the top front, its side colour matching the front centre, going left"
+    "when": "Middle layer: the edge in the top front, its side colour matching the front centre, going left",
+    "check": [
+     "F13 = F",
+     "U53 = L"
+    ]
    },
-   "secret": "617c882f"
+   "secret": "934a927c"
   },
   {
    "step": "3",
@@ -370,16 +388,22 @@
    "name": "white cross, line",
    "moves": "Fw Rw Uw Rw' Uw' Fw'",
    "conditions": {
-    "hold": "yellow up",
+    "hold": "white up",
     "turns": [
      "y"
     ],
     "setup": [
      "Uw"
     ],
-    "when": "Top cross: a line, held left to right"
+    "when": "Top cross: a line, held left to right",
+    "check": [
+     "U31 = U",
+     "U35 = U",
+     "U13 != U",
+     "U53 != U"
+    ]
    },
-   "secret": "8db223c8"
+   "secret": "5ca6cd0f"
   },
   {
    "step": "3",
@@ -387,16 +411,30 @@
    "name": "white cross, dot or L",
    "moves": "Fw Uw Rw Uw' Rw' Fw'",
    "conditions": {
-    "hold": "yellow up",
+    "hold": "white up",
     "turns": [
      "y"
     ],
     "setup": [
      "Uw"
     ],
-    "when": "Top cross: a dot, or an L held at the back left"
+    "when": "Top cross: a dot, or an L held at the back left",
+    "check": [
+     [
+      "U13 = U",
+      "U31 = U",
+      "U35 != U",
+      "U53 != U"
+     ],
+     [
+      "U13 != U",
+      "U31 != U",
+      "U35 != U",
+      "U53 != U"
+     ]
+    ]
    },
-   "secret": "5111c689"
+   "secret": "5e92de6c"
   },
   {
    "step": "3",
@@ -404,16 +442,46 @@
    "name": "white cross, swap two edges",
    "moves": "Rw Uw Rw' Uw Rw Uw2 Rw' Uw",
    "conditions": {
-    "hold": "yellow up",
+    "hold": "white up",
     "turns": [
      "y"
     ],
     "setup": [
      "Uw"
     ],
-    "when": "Top cross side colours: swaps the front and left edges"
+    "when": "Top cross side colours: the cross made, its side colours not all lined up; swaps the front and left edges (with Uw turns, as the beginner guide says)",
+    "check": [
+     [
+      "U13 = U",
+      "U31 = U",
+      "U35 = U",
+      "U53 = U",
+      "F13 != F"
+     ],
+     [
+      "U13 = U",
+      "U31 = U",
+      "U35 = U",
+      "U53 = U",
+      "R13 != R"
+     ],
+     [
+      "U13 = U",
+      "U31 = U",
+      "U35 = U",
+      "U53 = U",
+      "B13 != B"
+     ],
+     [
+      "U13 = U",
+      "U31 = U",
+      "U35 = U",
+      "U53 = U",
+      "L13 != L"
+     ]
+    ]
    },
-   "secret": "e80e5bbd"
+   "secret": "ff935040"
   },
   {
    "step": "3",
@@ -421,16 +489,28 @@
    "name": "white corners, three round",
    "moves": "Uw Rw Uw' Lw' Uw Rw' Uw' Lw",
    "conditions": {
-    "hold": "yellow up",
+    "hold": "white up",
     "turns": [
      "y"
     ],
     "setup": [
      "Uw"
     ],
-    "when": "Top corners to their places: the corner in place at the front right"
+    "when": "Top corners to their places: a corner in its place turned (y) to the top front right; the other three go round anticlockwise, seen from above (none in place: do it once from any side)",
+    "check": [
+     [
+      "place U55",
+      "not place U51"
+     ],
+     [
+      "not place U55",
+      "not place U51",
+      "not place U11",
+      "not place U15"
+     ]
+    ]
    },
-   "secret": "f457999e"
+   "secret": "b7c6770b"
   },
   {
    "step": "3",
@@ -438,16 +518,20 @@
    "name": "white corners, three round the other way",
    "moves": "Lw' Uw Rw Uw' Lw Uw Rw' Uw'",
    "conditions": {
-    "hold": "yellow up",
+    "hold": "white up",
     "turns": [
      "y"
     ],
     "setup": [
      "Uw"
     ],
-    "when": "Top corners to their places, the other way round: the corner in place at the front right"
+    "when": "Top corners to their places: a corner in its place turned (y) to the top front right; the other three go round clockwise, seen from above",
+    "check": [
+     "place U55",
+     "not place U51"
+    ]
    },
-   "secret": "b57723e0"
+   "secret": "3cadbbde"
   },
   {
    "step": "3",
@@ -455,16 +539,17 @@
    "name": "twist a white corner",
    "moves": "Rw' Dw' Rw Dw Rw' Dw' Rw Dw",
    "conditions": {
-    "hold": "yellow up",
-    "turns": [
-     "y"
-    ],
+    "hold": "white up",
+    "turns": [],
     "setup": [
      "Uw"
     ],
-    "when": "Turn a top corner: the corner at the front right; repeat, then Uw to the next"
+    "when": "Turn a top corner: Uw' until a corner whose white doesn't face up is at the top front right; white on its right side: once, in front: twice. No whole-cube turns until the last corner",
+    "check": [
+     "U55 != U"
+    ]
    },
-   "secret": "4c7204ab"
+   "secret": "7a9e85d4"
   },
   {
    "step": "4",
@@ -477,9 +562,12 @@
      "y"
     ],
     "setup": [],
-    "when": "Left of centre: a tile on the front belongs at the back (or the other way)"
+    "when": "Left of centre: the tiles on the front and the back are swapped (one place in front, turned there with y)",
+    "check": [
+     "F12 = B"
+    ]
    },
-   "secret": "f159e937"
+   "secret": "50a6eeb0"
   },
   {
    "step": "4",
@@ -492,9 +580,17 @@
      "y"
     ],
     "setup": [],
-    "when": "Left of centre: the tiles on the front and the left face are swapped"
+    "when": "Left of centre: the tile in front belongs on the left face, or the left face's tile belongs in front",
+    "check": [
+     [
+      "F12 = L"
+     ],
+     [
+      "L12 = F"
+     ]
+    ]
    },
-   "secret": "fdef0cfa"
+   "secret": "927d5023"
   },
   {
    "step": "4",
@@ -507,9 +603,12 @@
      "y"
     ],
     "setup": [],
-    "when": "Right of centre: a tile on the front belongs at the back (or the other way)"
+    "when": "Right of centre: the tiles on the front and the back are swapped (one place in front, turned there with y)",
+    "check": [
+     "F14 = B"
+    ]
    },
-   "secret": "4e484a81"
+   "secret": "ac89ab42"
   },
   {
    "step": "4",
@@ -522,9 +621,17 @@
      "y"
     ],
     "setup": [],
-    "when": "Right of centre: the tiles on the front and the right face are swapped"
+    "when": "Right of centre: the tile in front belongs on the right face, or the right face's tile belongs in front",
+    "check": [
+     [
+      "F14 = R"
+     ],
+     [
+      "R14 = F"
+     ]
+    ]
    },
-   "secret": "91d8b062"
+   "secret": "6ca31a7c"
   },
   {
    "step": "5a",
@@ -539,9 +646,13 @@
     "setup": [
      "Uw"
     ],
-    "when": "A yellow X-centre in row 4 of the front, right of centre; the top X-centre nearest the front-right corner not yellow"
+    "when": "A yellow X-centre in row 4 of the front, right of centre; the top X-centre nearest the front-right corner not yellow",
+    "check": [
+     "F44 = U",
+     "U44 != U"
+    ]
    },
-   "secret": "daf1e642"
+   "secret": "60c4e32e"
   },
   {
    "step": "5a",
@@ -556,9 +667,13 @@
     "setup": [
      "Uw"
     ],
-    "when": "A yellow X-centre in row 4 of the front, left of centre; the top X-centre nearest the front-right corner not yellow"
+    "when": "A yellow X-centre in row 4 of the front, left of centre; the top X-centre nearest the front-right corner not yellow",
+    "check": [
+     "F42 = U",
+     "U44 != U"
+    ]
    },
-   "secret": "e7cc743b"
+   "secret": "fbc129aa"
   },
   {
    "step": "5a",
@@ -573,9 +688,13 @@
     "setup": [
      "Uw"
     ],
-    "when": "A yellow X-centre on white nearest the front-left corner; the top X-centre nearest the front-right corner not yellow"
+    "when": "A yellow X-centre on white nearest the front-left corner; the top X-centre nearest the front-right corner not yellow",
+    "check": [
+     "D22 = U",
+     "U44 != U"
+    ]
    },
-   "secret": "eeff509d"
+   "secret": "ab01cf5c"
   },
   {
    "step": "5a",
@@ -590,9 +709,13 @@
     "setup": [
      "Uw"
     ],
-    "when": "A yellow T-centre in row 4 of the front, in the middle; the top T-centre next to the front edge not yellow"
+    "when": "A yellow T-centre in row 4 of the front, in the middle; the top T-centre next to the front edge not yellow",
+    "check": [
+     "F43 = U",
+     "U43 != U"
+    ]
    },
-   "secret": "63b02ad4"
+   "secret": "266f33a3"
   },
   {
    "step": "5a",
@@ -607,9 +730,13 @@
     "setup": [
      "Uw"
     ],
-    "when": "A yellow T-centre in row 3 of the front, right of centre; the top T-centre next to the front edge not yellow"
+    "when": "A yellow T-centre in row 3 of the front, right of centre; the top T-centre next to the front edge not yellow",
+    "check": [
+     "F34 = U",
+     "U43 != U"
+    ]
    },
-   "secret": "ccd9ed65"
+   "secret": "f4bcfb68"
   },
   {
    "step": "5a",
@@ -624,9 +751,13 @@
     "setup": [
      "Uw"
     ],
-    "when": "A yellow T-centre in row 3 of the front, left of centre; the top T-centre next to the front edge not yellow"
+    "when": "A yellow T-centre in row 3 of the front, left of centre; the top T-centre next to the front edge not yellow",
+    "check": [
+     "F32 = U",
+     "U43 != U"
+    ]
    },
-   "secret": "1077b6fe"
+   "secret": "fc10b098"
   },
   {
    "step": "5a",
@@ -641,9 +772,13 @@
     "setup": [
      "Uw"
     ],
-    "when": "A yellow T-centre on white next to the front edge; the top T-centre next to the front edge not yellow"
+    "when": "A yellow T-centre on white next to the front edge; the top T-centre next to the front edge not yellow",
+    "check": [
+     "D23 = U",
+     "U43 != U"
+    ]
    },
-   "secret": "2c3d815b"
+   "secret": "568096b2"
   },
   {
    "step": "5b",
@@ -658,9 +793,23 @@
     "setup": [
      "U"
     ],
-    "when": "An edge half with no white in the top edge in front, left half; its top colour is the right face's"
+    "when": "An edge half with no white in the top edge in front, left half, its front colour matching the front centre (U to line it up); its top colour is the right face's. Or none on top: a side edge with a wrong upper half turned to the front right",
+    "check": [
+     [
+      "F12 = F",
+      "U52 = R"
+     ],
+     [
+      "not home F25",
+      "U52 = U"
+     ],
+     [
+      "not home F25",
+      "F12 = U"
+     ]
+    ]
    },
-   "secret": "1d7980de"
+   "secret": "7082097c"
   },
   {
    "step": "5b",
@@ -675,9 +824,13 @@
     "setup": [
      "U"
     ],
-    "when": "An edge half with no white in the top edge in front, right half; its top colour is the left face's"
+    "when": "An edge half with no white in the top edge in front, right half, its front colour matching the front centre (U to line it up); its top colour is the left face's",
+    "check": [
+     "F14 = F",
+     "U54 = L"
+    ]
    },
-   "secret": "4880c828"
+   "secret": "60c763c1"
   },
   {
    "step": "5c",
@@ -690,9 +843,18 @@
      "y"
     ],
     "setup": [],
-    "when": "Part 1: a half of the front edge in the left edge, front half, white on top; goes to the front edge's right half"
+    "when": "Part 1: a half of the front edge in the left edge, front half, white on top; goes to the front edge's right half. Or none in the store and the front edge's right half wrong",
+    "check": [
+     [
+      "U41 = U",
+      "L14 = F"
+     ],
+     [
+      "not home U54"
+     ]
+    ]
    },
-   "secret": "cc63adf1"
+   "secret": "5225d370"
   },
   {
    "step": "5c",
@@ -705,9 +867,18 @@
      "y"
     ],
     "setup": [],
-    "when": "Part 1: a half of the front edge in the right edge, front half, white on the side; goes to the front edge's right half"
+    "when": "Part 1: a half of the front edge in the right edge, front half, white on the side; goes to the front edge's right half. Or none in the store and the front edge's right half wrong",
+    "check": [
+     [
+      "R12 = U",
+      "U45 = F"
+     ],
+     [
+      "not home U54"
+     ]
+    ]
    },
-   "secret": "87bd5a2a"
+   "secret": "d27515a1"
   },
   {
    "step": "5c",
@@ -720,9 +891,18 @@
      "y"
     ],
     "setup": [],
-    "when": "Part 1: a half of the front edge in the right edge, back half, white on top; goes to the front edge's right half"
+    "when": "Part 1: a half of the front edge in the right edge, back half, white on top; goes to the front edge's right half. Or none in the store and the front edge's right half wrong",
+    "check": [
+     [
+      "U25 = U",
+      "R14 = F"
+     ],
+     [
+      "not home U54"
+     ]
+    ]
    },
-   "secret": "9764e09f"
+   "secret": "d53053f4"
   },
   {
    "step": "5c",
@@ -735,9 +915,18 @@
      "y"
     ],
     "setup": [],
-    "when": "Part 1: a half of the front edge in the left edge, back half, white on the side; goes to the front edge's right half"
+    "when": "Part 1: a half of the front edge in the left edge, back half, white on the side; goes to the front edge's right half. Or none in the store and the front edge's right half wrong",
+    "check": [
+     [
+      "L12 = U",
+      "U21 = F"
+     ],
+     [
+      "not home U54"
+     ]
+    ]
    },
-   "secret": "ac69e554"
+   "secret": "3073c811"
   },
   {
    "step": "5c",
@@ -750,9 +939,18 @@
      "y"
     ],
     "setup": [],
-    "when": "Part 1: a half of the front edge in the right edge, front half, white on top; goes to the front edge's left half"
+    "when": "Part 1: a half of the front edge in the right edge, front half, white on top; goes to the front edge's left half. Or none in the store and the front edge's left half wrong",
+    "check": [
+     [
+      "U45 = U",
+      "R12 = F"
+     ],
+     [
+      "not home U52"
+     ]
+    ]
    },
-   "secret": "1551c71f"
+   "secret": "5839d3fc"
   },
   {
    "step": "5c",
@@ -765,9 +963,18 @@
      "y"
     ],
     "setup": [],
-    "when": "Part 1: a half of the front edge in the left edge, front half, white on the side; goes to the front edge's left half"
+    "when": "Part 1: a half of the front edge in the left edge, front half, white on the side; goes to the front edge's left half. Or none in the store and the front edge's left half wrong",
+    "check": [
+     [
+      "L14 = U",
+      "U41 = F"
+     ],
+     [
+      "not home U52"
+     ]
+    ]
    },
-   "secret": "b2308cf8"
+   "secret": "0f58b1b7"
   },
   {
    "step": "5c",
@@ -780,9 +987,18 @@
      "y"
     ],
     "setup": [],
-    "when": "Part 1: a half of the front edge in the left edge, back half, white on top; goes to the front edge's left half"
+    "when": "Part 1: a half of the front edge in the left edge, back half, white on top; goes to the front edge's left half. Or none in the store and the front edge's left half wrong",
+    "check": [
+     [
+      "U21 = U",
+      "L12 = F"
+     ],
+     [
+      "not home U52"
+     ]
+    ]
    },
-   "secret": "69fcb7fc"
+   "secret": "e1928d1e"
   },
   {
    "step": "5c",
@@ -795,9 +1011,18 @@
      "y"
     ],
     "setup": [],
-    "when": "Part 1: a half of the front edge in the right edge, back half, white on the side; goes to the front edge's left half"
+    "when": "Part 1: a half of the front edge in the right edge, back half, white on the side; goes to the front edge's left half. Or none in the store and the front edge's left half wrong",
+    "check": [
+     [
+      "R14 = U",
+      "U25 = F"
+     ],
+     [
+      "not home U52"
+     ]
+    ]
    },
-   "secret": "cc9951ec"
+   "secret": "9623c6da"
   },
   {
    "step": "5c",
@@ -810,9 +1035,39 @@
      "y"
     ],
     "setup": [],
-    "when": "Part 2: last two edges in front and behind; good half at the back right; the half for the front's right half in the back edge, left half, white on top"
+    "when": "Part 2: last two edges in front and behind; good half at the back right; the half for the front's right half in the back edge, left half, white on top. Or all 4 wrong: once",
+    "check": [
+     [
+      "U12 = U",
+      "B14 = F",
+      "U14 = U",
+      "B12 = B",
+      "U41 = U",
+      "L14 = L",
+      "U21 = U",
+      "L12 = L",
+      "U45 = U",
+      "R12 = R",
+      "U25 = U",
+      "R14 = R"
+     ],
+     [
+      "not home U54",
+      "not home U52",
+      "not home U14",
+      "not home U12",
+      "U41 = U",
+      "L14 = L",
+      "U21 = U",
+      "L12 = L",
+      "U45 = U",
+      "R12 = R",
+      "U25 = U",
+      "R14 = R"
+     ]
+    ]
    },
-   "secret": "fbf8d0d7"
+   "secret": "bda821aa"
   },
   {
    "step": "5c",
@@ -825,9 +1080,39 @@
      "y"
     ],
     "setup": [],
-    "when": "Part 2: good half at the back right; the half for the front's right half in the front edge, left half, white on the side"
+    "when": "Part 2: good half at the back right; the half for the front's right half in the front edge, left half, white on the side. Or all 4 wrong: once",
+    "check": [
+     [
+      "F12 = U",
+      "U52 = F",
+      "U14 = U",
+      "B12 = B",
+      "U41 = U",
+      "L14 = L",
+      "U21 = U",
+      "L12 = L",
+      "U45 = U",
+      "R12 = R",
+      "U25 = U",
+      "R14 = R"
+     ],
+     [
+      "not home U54",
+      "not home U52",
+      "not home U14",
+      "not home U12",
+      "U41 = U",
+      "L14 = L",
+      "U21 = U",
+      "L12 = L",
+      "U45 = U",
+      "R12 = R",
+      "U25 = U",
+      "R14 = R"
+     ]
+    ]
    },
-   "secret": "0877bef2"
+   "secret": "21d9ae41"
   },
   {
    "step": "5c",
@@ -840,9 +1125,39 @@
      "y"
     ],
     "setup": [],
-    "when": "Part 2: good half at the back left; the half for the front's left half in the back edge, right half, white on top"
+    "when": "Part 2: good half at the back left; the half for the front's left half in the back edge, right half, white on top. Or all 4 wrong: once",
+    "check": [
+     [
+      "U14 = U",
+      "B12 = F",
+      "U12 = U",
+      "B14 = B",
+      "U41 = U",
+      "L14 = L",
+      "U21 = U",
+      "L12 = L",
+      "U45 = U",
+      "R12 = R",
+      "U25 = U",
+      "R14 = R"
+     ],
+     [
+      "not home U54",
+      "not home U52",
+      "not home U14",
+      "not home U12",
+      "U41 = U",
+      "L14 = L",
+      "U21 = U",
+      "L12 = L",
+      "U45 = U",
+      "R12 = R",
+      "U25 = U",
+      "R14 = R"
+     ]
+    ]
    },
-   "secret": "19efbcd4"
+   "secret": "44094e41"
   },
   {
    "step": "5c",
@@ -855,9 +1170,39 @@
      "y"
     ],
     "setup": [],
-    "when": "Part 2: good half at the back left; the half for the front's left half in the front edge, right half, white on the side"
+    "when": "Part 2: good half at the back left; the half for the front's left half in the front edge, right half, white on the side. Or all 4 wrong: once",
+    "check": [
+     [
+      "F14 = U",
+      "U54 = F",
+      "U12 = U",
+      "B14 = B",
+      "U41 = U",
+      "L14 = L",
+      "U21 = U",
+      "L12 = L",
+      "U45 = U",
+      "R12 = R",
+      "U25 = U",
+      "R14 = R"
+     ],
+     [
+      "not home U54",
+      "not home U52",
+      "not home U14",
+      "not home U12",
+      "U41 = U",
+      "L14 = L",
+      "U21 = U",
+      "L12 = L",
+      "U45 = U",
+      "R12 = R",
+      "U25 = U",
+      "R14 = R"
+     ]
+    ]
    },
-   "secret": "5f7db370"
+   "secret": "99696789"
   },
   {
    "step": "5c",
@@ -868,9 +1213,291 @@
     "hold": "white up",
     "turns": [],
     "setup": [],
-    "when": "Parity: at the end of 5c two halves are swapped; then 5b and 5c again"
+    "when": "Parity: at the end of 5c two halves are left swapped (in one edge, or in two); then 5b and 5c again",
+    "check": [
+     [
+      "not home U54",
+      "not home U52",
+      "home U45",
+      "home U25",
+      "home U14",
+      "home U12",
+      "home U41",
+      "home U21"
+     ],
+     [
+      "not home U54",
+      "not home U45",
+      "home U52",
+      "home U25",
+      "home U14",
+      "home U12",
+      "home U41",
+      "home U21"
+     ],
+     [
+      "not home U54",
+      "not home U25",
+      "home U52",
+      "home U45",
+      "home U14",
+      "home U12",
+      "home U41",
+      "home U21"
+     ],
+     [
+      "not home U54",
+      "not home U14",
+      "home U52",
+      "home U45",
+      "home U25",
+      "home U12",
+      "home U41",
+      "home U21"
+     ],
+     [
+      "not home U54",
+      "not home U12",
+      "home U52",
+      "home U45",
+      "home U25",
+      "home U14",
+      "home U41",
+      "home U21"
+     ],
+     [
+      "not home U54",
+      "not home U41",
+      "home U52",
+      "home U45",
+      "home U25",
+      "home U14",
+      "home U12",
+      "home U21"
+     ],
+     [
+      "not home U54",
+      "not home U21",
+      "home U52",
+      "home U45",
+      "home U25",
+      "home U14",
+      "home U12",
+      "home U41"
+     ],
+     [
+      "not home U52",
+      "not home U45",
+      "home U54",
+      "home U25",
+      "home U14",
+      "home U12",
+      "home U41",
+      "home U21"
+     ],
+     [
+      "not home U52",
+      "not home U25",
+      "home U54",
+      "home U45",
+      "home U14",
+      "home U12",
+      "home U41",
+      "home U21"
+     ],
+     [
+      "not home U52",
+      "not home U14",
+      "home U54",
+      "home U45",
+      "home U25",
+      "home U12",
+      "home U41",
+      "home U21"
+     ],
+     [
+      "not home U52",
+      "not home U12",
+      "home U54",
+      "home U45",
+      "home U25",
+      "home U14",
+      "home U41",
+      "home U21"
+     ],
+     [
+      "not home U52",
+      "not home U41",
+      "home U54",
+      "home U45",
+      "home U25",
+      "home U14",
+      "home U12",
+      "home U21"
+     ],
+     [
+      "not home U52",
+      "not home U21",
+      "home U54",
+      "home U45",
+      "home U25",
+      "home U14",
+      "home U12",
+      "home U41"
+     ],
+     [
+      "not home U45",
+      "not home U25",
+      "home U54",
+      "home U52",
+      "home U14",
+      "home U12",
+      "home U41",
+      "home U21"
+     ],
+     [
+      "not home U45",
+      "not home U14",
+      "home U54",
+      "home U52",
+      "home U25",
+      "home U12",
+      "home U41",
+      "home U21"
+     ],
+     [
+      "not home U45",
+      "not home U12",
+      "home U54",
+      "home U52",
+      "home U25",
+      "home U14",
+      "home U41",
+      "home U21"
+     ],
+     [
+      "not home U45",
+      "not home U41",
+      "home U54",
+      "home U52",
+      "home U25",
+      "home U14",
+      "home U12",
+      "home U21"
+     ],
+     [
+      "not home U45",
+      "not home U21",
+      "home U54",
+      "home U52",
+      "home U25",
+      "home U14",
+      "home U12",
+      "home U41"
+     ],
+     [
+      "not home U25",
+      "not home U14",
+      "home U54",
+      "home U52",
+      "home U45",
+      "home U12",
+      "home U41",
+      "home U21"
+     ],
+     [
+      "not home U25",
+      "not home U12",
+      "home U54",
+      "home U52",
+      "home U45",
+      "home U14",
+      "home U41",
+      "home U21"
+     ],
+     [
+      "not home U25",
+      "not home U41",
+      "home U54",
+      "home U52",
+      "home U45",
+      "home U14",
+      "home U12",
+      "home U21"
+     ],
+     [
+      "not home U25",
+      "not home U21",
+      "home U54",
+      "home U52",
+      "home U45",
+      "home U14",
+      "home U12",
+      "home U41"
+     ],
+     [
+      "not home U14",
+      "not home U12",
+      "home U54",
+      "home U52",
+      "home U45",
+      "home U25",
+      "home U41",
+      "home U21"
+     ],
+     [
+      "not home U14",
+      "not home U41",
+      "home U54",
+      "home U52",
+      "home U45",
+      "home U25",
+      "home U12",
+      "home U21"
+     ],
+     [
+      "not home U14",
+      "not home U21",
+      "home U54",
+      "home U52",
+      "home U45",
+      "home U25",
+      "home U12",
+      "home U41"
+     ],
+     [
+      "not home U12",
+      "not home U41",
+      "home U54",
+      "home U52",
+      "home U45",
+      "home U25",
+      "home U14",
+      "home U21"
+     ],
+     [
+      "not home U12",
+      "not home U21",
+      "home U54",
+      "home U52",
+      "home U45",
+      "home U25",
+      "home U14",
+      "home U41"
+     ],
+     [
+      "not home U41",
+      "not home U21",
+      "home U54",
+      "home U52",
+      "home U45",
+      "home U25",
+      "home U14",
+      "home U12"
+     ]
+    ]
    },
-   "secret": "c24f1359"
+   "secret": "f58ec565"
   },
   {
    "step": "5d",
@@ -885,9 +1512,18 @@
     "setup": [
      "U"
     ],
-    "when": "A wrong X-centre in row 2 of the front, left; a top centre of the front's colour at the top's X next to the front edge, left"
+    "when": "A wrong X-centre in row 2 of the front, left; a top centre of the front's colour at the top's X next to the front edge, left. Or none of the front's colour on top: done on the face that has one, it goes up",
+    "check": [
+     [
+      "F22 != F",
+      "U42 = F"
+     ],
+     [
+      "F22 != F"
+     ]
+    ]
    },
-   "secret": "d802cc69"
+   "secret": "81050794"
   },
   {
    "step": "5d",
@@ -902,9 +1538,18 @@
     "setup": [
      "U"
     ],
-    "when": "A wrong X-centre in row 2 of the front, right; a top centre of the front's colour at the top's X next to the front edge, right"
+    "when": "A wrong X-centre in row 2 of the front, right; a top centre of the front's colour at the top's X next to the front edge, right. Or none of the front's colour on top: done on the face that has one, it goes up",
+    "check": [
+     [
+      "F24 != F",
+      "U44 = F"
+     ],
+     [
+      "F24 != F"
+     ]
+    ]
    },
-   "secret": "031cd259"
+   "secret": "384f8e33"
   },
   {
    "step": "5d",
@@ -919,9 +1564,18 @@
     "setup": [
      "U"
     ],
-    "when": "A wrong T-centre in row 2 of the front, middle; a top T of the front's colour in the middle of the top"
+    "when": "A wrong T-centre in row 2 of the front, middle; a top T of the front's colour at the top's left T. Or none of the front's colour on top: done on the face that has one, it goes up",
+    "check": [
+     [
+      "F23 != F",
+      "U32 = F"
+     ],
+     [
+      "F23 != F"
+     ]
+    ]
    },
-   "secret": "379d414d"
+   "secret": "11388799"
   },
   {
    "step": "5d",
@@ -936,9 +1590,18 @@
     "setup": [
      "U"
     ],
-    "when": "A wrong T-centre in row 3 of the front, left; a top T of the front's colour next to the front edge"
+    "when": "A wrong T-centre in row 3 of the front, left; a top T of the front's colour next to the front edge. Or none of the front's colour on top: done on the face that has one, it goes up",
+    "check": [
+     [
+      "F32 != F",
+      "U43 = F"
+     ],
+     [
+      "F32 != F"
+     ]
+    ]
    },
-   "secret": "f81742db"
+   "secret": "16581aa4"
   },
   {
    "step": "5d",
@@ -953,9 +1616,18 @@
     "setup": [
      "U"
     ],
-    "when": "A wrong T-centre in row 3 of the front, right; a top T of the front's colour next to the front edge"
+    "when": "A wrong T-centre in row 3 of the front, right; a top T of the front's colour next to the front edge. Or none of the front's colour on top: done on the face that has one, it goes up",
+    "check": [
+     [
+      "F34 != F",
+      "U43 = F"
+     ],
+     [
+      "F34 != F"
+     ]
+    ]
    },
-   "secret": "b0dac6d8"
+   "secret": "3e5e47aa"
   }
  ]
 }

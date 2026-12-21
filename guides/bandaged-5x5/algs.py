@@ -141,12 +141,16 @@ def check(page, cs):
             seen.add(cid)
     from conditions import CONDITIONS
     keys = {"hold", "turns", "setup", "when"}
-    pred = re.compile(r"[UDFBRL][1-5][1-5] !?= [UDFBRL]$|tile [UDFBRL][1-5][1-5] [UDFBRL][1-5][1-5]$|(empty|full) [FBRL] [LR]$")
+    pred = re.compile(r"(not )?([UDFBRL][1-5][1-5] !?= [UDFBRL]|tile [UDFBRL][1-5][1-5] [UDFBRL][1-5][1-5]|(empty|full) [FBRL] [LR]|(home|place) [UDFBRL][1-5][1-5])$")
+
+    def tests(chk):     # a list of tests, or a list of lists (any one)
+        return [t for alt in chk for t in (alt if isinstance(alt, list) else [alt])]
     for c in cs:
         cd = c.get("conditions")
         if cd is None:
             bad.append(f"conditions.py: case {c['id']} has no conditions (ALG-RULES.md rule 2)")
-        elif any(not pred.match(t) for t in cd.get("check", [])):
+        elif any(not isinstance(t, str) or not pred.match(t) for t in tests(cd.get("check", []))) or \
+                len({isinstance(a, list) for a in cd.get("check", [])}) > 1:
             bad.append(f"conditions.py: {c['id']}: a check test isn't in the format (see conditions.py): {cd['check']}")
         elif not keys <= set(cd) <= keys | {"check"} or cd["hold"] not in ("yellow up", "white up") or not set(cd["turns"]) <= {"y"}:
             bad.append(f"conditions.py: {c['id']}: conditions must have exactly {sorted(keys)}, hold yellow up / white up, turns [] or ['y']")

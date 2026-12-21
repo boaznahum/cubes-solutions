@@ -2,6 +2,31 @@
 
 Results of the "Bandaged cube the watcher" session, 2026-12-21. Every number is from a script in this repository; rerun it to check. Use these numbers as the **baseline** when you try a different approach to a step: run the same script, same seeds, and compare.
 
+## Strict test (the page's algs only): latest
+
+`python3 guides/bandaged-5x5/solve_test.py 10 100 1000 --no-cache` on `main` 5624131, cases version 856e56a8. Rules (`ALG-RULES.md`): only algs that are on the page with a current stamp **and** in `algs.json` with conditions; each one played only in a hold and set-up where its `check` holds; every move verified as hold + set-up + alg; in step 3, which the beginner solver plays, each alg must also pass its check where it starts; no model search. A cube no page alg can move on is **stuck** (a gap in the guide), not a failure of the test.
+
+| Cubes (seed 1) | Solved | Stuck in step 2 | Stuck in 5c | Blocked turn (FAIL) |
+|---|---|---|---|---|
+| Real scrambles, 10 | 8 | 2 | 0 | 0 |
+| Real scrambles, 100 | 58 | 42 | 0 | 0 |
+| Real scrambles, 1000 | **513** | **487** | 0 | 0 |
+| All 8 tiles up, 1000 | **1000** | (skipped) | 0 | 0 |
+
+Solved real scrambles took 358 to 599 turns, mean 490; tiles-up cubes 284 to 605, mean 448.
+
+Gaps found:
+- **Step 2**: 487 of 1000 real cubes have no page case that brings a tile up, even two cases in a row. First ones: `full:1:0 5 10 11 14 18 19 23 26 27 29 34`.
+- **Step 5c**: fixed in 5e95bd0 (version 9502c635). On e36b3a00, 13 cubes stopped with 4 of 8 white halves home (`full:1:93 202 369 843`, `tiles-up:1:77 82 314 386 525 555 615 635 773`); the part 1 and part 2 fallbacks now carry checks for every case, and all solve.
+- **Step 1** is the linked 3x3 beginner guide (Boaz, 2026-12-21: it counts as the page for step 1); the test follows it with that guide's solver.
+- **Every case of steps 2 to 5 has a check** (since 81ce19a0). Step 3: the middle-layer case needed the beginner rule "push a wrong middle edge out" as a fallback (856e56a8).
+
+To see one cube: `python3 guides/bandaged-5x5/solve_test.py --replay full:1:0`.
+
+## Earlier results (model level)
+
+The numbers below are older. They let `model.py`'s own search functions do step 2 (`step2_phase1`, `step2_phase2`) and let any case play anywhere in 5c and 5d. They show what the model can do, **not** what a reader with the page can do. Keep them as a baseline for turn counts.
+
 ## How the tests work
 
 - `guides/bandaged-5x5/algs.py`: `algs.json` lists every case on the page with an id and a secret id (a hash of step, id and moves); the page carries `data-alg="id:secret"`. `python3 algs.py` before each push that adds or changes a sequence.

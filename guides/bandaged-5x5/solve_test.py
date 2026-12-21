@@ -22,8 +22,8 @@ read them.
 
 Steps 1 and 3 are the 3x3 beginner guide's solver (yellow where it says white), every letter
 two-layer. Step 3's moves are checked against the page's step 3 algs. Step 1 is the linked
-beginner guide's steps 1 and 2: while algs.json has no step 1 algs, its moves are not checked,
-and every result says so.
+beginner guide's steps 1 and 2, which counts as the page for step 1 (Boaz, 2026-12-21): its
+moves are the beginner guide's own, checked by that guide's model.py, not by algs.json.
 
 Two kinds of cube:
   full      a real scramble (any turn the tiles allow)
@@ -122,6 +122,22 @@ BAR_SET = {frozenset(b) for b in m.BARS}
 
 def test(st, pred, loc_cache):
     w = pred.split()
+    if w[0] == "not":
+        return not test(st, " ".join(w[1:]), loc_cache)
+    if w[0] == "home" and len(w) == 2:
+        f, r, c_ = CELL.match(w[1]).groups()
+        pos = m.grid_sticker(f, int(r), int(c_))[0]
+        # every sticker of the piece there shows the colour of the centre of the face it is on
+        return all(m.STICKERS[st[i]][1] == m.STICKERS[st[m.PIECE_ST[cpos][0]]][1]
+                   for i in m.PIECE_ST[pos]
+                   for cpos in [tuple(2 * k for k in m.STICKERS[i][1])])
+    if w[0] == "place" and len(w) == 2:
+        f, r, c_ = CELL.match(w[1]).groups()
+        pos = m.grid_sticker(f, int(r), int(c_))[0]
+        # the piece there has the colours of the centres of the faces it touches, in any twist
+        centre_col = lambda i: m.STICKERS[st[m.PIECE_ST[tuple(2 * k for k in m.STICKERS[i][1])][0]]][1]
+        return (sorted(m.STICKERS[st[i]][1] for i in m.PIECE_ST[pos])
+                == sorted(centre_col(i) for i in m.PIECE_ST[pos]))
     if len(w) == 3 and w[1] in ("=", "!="):
         same = cell(st, w[0]) == centre(st, w[2])
         return same if w[1] == "=" else not same
@@ -139,7 +155,10 @@ def test(st, pred, loc_cache):
 
 
 def holds(st, preds):
+    """preds: a list of tests (all must hold), or a list of such lists (any one of them)."""
     cache = {}
+    if preds and isinstance(preds[0], list):
+        return any(all(test(st, p, cache) for p in alt) for alt in preds)
     return all(test(st, p, cache) for p in preds)
 
 
@@ -172,13 +191,21 @@ def candidates(st, step):
     return out
 
 
-def verify(seq, step, trailing=()):
+def verify(seq, step, trailing=(), st0=None):
     """The ids of the algs that make up seq (whole-cube turns anywhere, each alg after its allowed
     set-up turns), or None if it isn't made of the step's allowed algs. Turns of the families in
-    `trailing` may end the step (lining up)."""
+    `trailing` may end the step (lining up). Given the cube before seq (st0), each alg must also
+    start where its conditions' check holds."""
     toks = seq.split()
-    algs = [(c["id"], c["conditions"]["setup"], c["moves"].split()) for c in step_algs(step)]
+    algs = [(c["id"], c["conditions"]["setup"], c["moves"].split(), c["conditions"].get("check"))
+            for c in step_algs(step)]
     memo = {}
+    states = {0: st0}
+
+    def state(j):
+        if j not in states:
+            states[j] = m.run(" ".join(toks[:j]), st0)
+        return states[j]
 
     def go(i):
         if i == len(toks):
@@ -194,7 +221,7 @@ def verify(seq, step, trailing=()):
         if all(WHOLE.match(t) or t.rstrip("2'") in trailing for t in toks[i:]):
             memo[i] = []
             return []
-        for cid, fams, mv in algs:
+        for cid, fams, mv, chk in algs:
             starts = [i]
             for fam in fams:            # each family in order, turned as often as needed
                 more = list(starts)
@@ -203,7 +230,7 @@ def verify(seq, step, trailing=()):
                         more.append(j + 1)      # (whole-cube turns may come between: the hold)
                 starts = more
             for j in set(starts):
-                if toks[j:j + len(mv)] == mv:
+                if toks[j:j + len(mv)] == mv and (st0 is None or not chk or holds(state(j), chk)):
                     r = go(j + len(mv))
                     if r is not None:
                         memo[i] = [cid] + r
@@ -230,7 +257,7 @@ class Run:
     def play(self, seq, step, ids=None, trailing=()):
         if not seq:
             return
-        got = verify(seq, step, trailing) if ids is None else ids
+        got = verify(seq, step, trailing, self.st) if ids is None else ids
         if got is None:
             raise Fail(f"step {step}: {seq!r} is not hold + set-up + a page alg of step {step}")
         try:
@@ -301,10 +328,10 @@ def step1(r):
     seq = beginner_moves(r.st, ["cross", "corners"])
     if STEP1_CHECKED:
         r.play(seq, "1", trailing=("Uw", "Dw"))
-    else:                                    # the linked beginner guide: not in algs.json yet
+    else:                                    # the linked beginner guide counts as step 1 (Boaz)
         r.st = m.run(seq, r.st, m.BARS, check=True)
         r.n += len(seq.split())
-        r.used["(step 1: beginner guide, not checked)"] += 1
+        r.used["(step 1: the linked beginner guide)"] += 1
     hold_by_centres(r)
     if not yellow_ok(r.st):
         raise Fail("step 1: the yellow layer is not done")
@@ -533,7 +560,7 @@ def report(kind, n, seed, rows):
 def main():
     args = sys.argv[1:]
     print(f"cases version {DB['version']}: {len(ALLOWED)} algs on the page and in algs.json"
-          + ("" if STEP1_CHECKED else "; step 1 = the linked beginner guide, not checked (no step 1 algs in algs.json)"))
+          + ("" if STEP1_CHECKED else "; step 1 = the linked beginner guide (counts as the page, Boaz 2026-12-21)"))
     if UNCHECKED:
         print(f"conditions without a machine check ({len(UNCHECKED)}): used wherever they help, so results for "
               "their steps are 'model', not 'the guide': " + " ".join(UNCHECKED))
