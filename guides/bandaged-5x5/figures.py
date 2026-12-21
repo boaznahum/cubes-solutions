@@ -135,14 +135,15 @@ def _face(f, st, n, ox, oy, s, show, show_pos, off, bar_line, lines):
                    f'fill="{sticker_fill(st, i, show, show_pos)}" class="ln" stroke-width="1"/>')
 
 
-def cube(f, st, ox, oy, s=13, hot=(), track=(), show=None, bar_line=False, show_pos=None, front=True, blk=(), shadows=False, target=()):
+def cube(f, st, ox, oy, s=13, hot=(), track=(), show=None, bar_line=False, show_pos=None, front=True, blk=(), shadows=False, target=(), only=None):
     """The cube from the front, right and above, as in every guide: the front is the left half of
     the drawing, marked "front" (Boaz, 2026-12-20). show(home piece) -> colour (else grey)."""
     if front:
         f.text(ox - 3.3 * s, oy + 4.6 * s, "front", max(10, round(0.75 * s)), cls="muted")
     lines = []
+    hidden = [(n, name) for n, name in HIDDEN if only is None or name in only]   # only: the shadow faces to draw
     if shadows:
-        for n, name in HIDDEN:
+        for n, name in hidden:
             off = tuple(SHADOW_D * k for k in n)
             _face(f, st, n, ox, oy, s, show, show_pos, off, bar_line, [])
             c = proj(tuple(2.5 * k + o for k, o in zip(n, off)), ox, oy, s)
@@ -157,7 +158,7 @@ def cube(f, st, ox, oy, s=13, hot=(), track=(), show=None, bar_line=False, show_
     for p, cls, w, d in [(p, "hot", 2.6, 0.3) for p in hot] + [(p, "ln", 6, 0.47) for p in track] + \
             [(p, "track", 3, 0.47) for p in track]:
         faces = [(n, (0, 0, 0)) for n in VIEW] + \
-            ([(n, tuple(SHADOW_D * k for k in n)) for n, _ in HIDDEN] if shadows else [])  # hidden tiles too
+            ([(n, tuple(SHADOW_D * k for k in n)) for n, _ in hidden] if shadows else [])  # hidden tiles too
         for n, off in faces:
             ax = [i for i in range(3) if n[i]][0]
             if p[ax] != 2 * n[ax]:
@@ -620,15 +621,15 @@ def nets_fig():
     W = fw + 28
     H = 2 * (3 * (5 * c + gap) + 40) + 10
     f = Fig(W, H, "Two unfolded cubes: the yellow face on top, then orange, blue, red and green in a row, "
-                  "white under blue. Top: now, at the end of step 3: the yellow layer of the big 3x3, the "
+                  "white under blue. Top: now, at the end of step 4: the yellow layer of the big 3x3 with its centres, the "
                   "centres and the 8 edge-half long tiles (orange outline) home are in colour. "
-                  "Bottom: the goal of step 4: on every face the 4 corners, the 4 edge middles and the centre "
+                  "Bottom: the goal of step 5: on every face the 4 corners, the 4 edge middles and the centre "
                   "in its colour; the long tiles still home.")
-    f.text(W / 2, 22, "Now: end of step 3", 16, True)
-    net(f, NOW3, 14, 36, TILES_KEEP, outline=EDGE_TILE, c=c, gap=gap)
+    f.text(W / 2, 22, "Now: end of step 4", 16, True)
+    net(f, NOW3, 14, 36, TILES_KEEP | YELLOW_CENTRES, outline=EDGE_TILE, c=c, gap=gap)
     y2 = 36 + 3 * (5 * c + gap) + 30
-    f.text(W / 2, y2 - 12, "Goal of step 4: every face a solved 3x3", 16, True)
-    net(f, M.SOLVED, 14, y2 + 2, STEP4_KEEP, outline=EDGE_TILE, c=c, gap=gap)
+    f.text(W / 2, y2 - 12, "Goal of step 5: every face a solved 3x3", 16, True)
+    net(f, M.SOLVED, 14, y2 + 2, STEP4_KEEP | YELLOW_CENTRES, outline=EDGE_TILE, c=c, gap=gap)
     f.save("nets3.svg")
 
 
@@ -795,84 +796,59 @@ def face_panel(f, st, face, x, y, c=14, hot=(), show=None, label=""):
     return {p: (cx + c / 2, cy + c / 2) for p, (cx, cy) in cell.items()}
 
 
-def swap_view_fig(name, key, title, label):
-    """Step 4 swap in the usual front-right view; a face the view can't show (back, left) is drawn flat
-    beside it as the reader sees it when turned to the front (Boaz, 2026-12-21: keep the 4 swaps)."""
-    seq = M.STEP4[key]
+def swap_shadow_fig(name, title, label, seq, pairs):
+    """Step 3 swaps (Boaz, 2026-12-21): the cube from the front and right, the hidden faces (left, back,
+    bottom) floating next to it seen through it, as in step 2's pictures; a two-headed arrow between the two
+    places of each swap; before, the moves, after."""
+    global SHADOW_D
     before, after = swap_states(seq)
-    (fa, sa), (fb, sb) = M.STEP4_SWAP[key]
-    wa, wb = place_wing(fa, sa), place_wing(fb, sb)
-    hot = {wa, wb, PARTNER[wa], PARTNER[wb]}
-    show = lambda hp: hp in TILES_KEEP
-    hidden = fb if fb in ("B", "L") else None
-    s, c, top = 15, 14, 40
-    gw = 8.8 * s + 5 * c + 16                         # one group: the cube, and the flat face beside it
-    pad = 0 if hidden else (5 * c + 16) / 2           # same width for all four; centre a lone cube
-    mid = 120
-    w = int(2 * gw + mid + 24)
-    h = int(top + 10.4 * s + 34)
-    f = Fig(w, h, label)
-    f.text(w / 2, 22, title, 17, True)
-    hname = {"B": "back\n(cube turned round)", "L": "left face\n(turned to front)"}
-    for gi, st in enumerate((before, after)):
-        gx = 12 + gi * (gw + mid)
-        ox, oy = gx + pad + 4.4 * s, top + 5.3 * s
-        cube(f, st, ox, oy, s, hot=hot, show=show)
-        mids = lambda p: tuple((face_pt(p, FACE_POS[M.tile_place(p)[0]])[i] + face_pt(PARTNER[p], FACE_POS[M.tile_place(p)[0]])[i]) / 2 for i in range(3))
-        pa = proj(mids(wa), ox, oy, s)
-        if hidden:
-            px, py = gx + 8.8 * s + 12, top + 2.2 * s
-            cells = face_panel(f, st, hidden, px, py, c, hot=hot, show=show, label=hname[hidden])
-            pb = tuple((cells[wb][i] + cells[PARTNER[wb]][i]) / 2 for i in range(2))
-        else:
-            pb = proj(mids(wb), ox, oy, s)
-        if gi == 0:
-            swap_arrow(f, pa, pb, 0.9 * s if hidden else -1.3 * s)
+    wings = [place_wing(*pl) for pr in pairs for pl in pr]
+    hot = set(wings) | {PARTNER[w] for w in wings}
+    show = lambda hp: hp in TILES_KEEP  # noqa: E731
+    only = {{"L": "left", "B": "back"}[pl[0]] for pr in pairs for pl in pr if pl[0] in "LB"}   # Boaz: only the faces used
+    old, SHADOW_D = SHADOW_D, 4.6
+    f = Fig(0, 0, label)
+    s = 13
+
+    def mid(w, ox, oy):
+        n = FACE_POS[M.tile_place(w)[0]]
+        off = tuple(SHADOW_D * k for k in n) if n in ((-1, 0, 0), (0, 0, -1)) else (0, 0, 0)
+        a = [face_pt(x, n)[i] + off[i] for x in (w, PARTNER[w]) for i in range(3)]
+        return proj(tuple((a[i] + a[i + 3]) / 2 for i in range(3)), ox, oy, s)
+    cube(f, before, 0, 0, s, hot=hot, show=show, shadows=bool(only), only=only)
+    for (pa, pb) in pairs:
+        wa, wb = place_wing(*pa), place_wing(*pb)
+        swap_arrow(f, mid(wa, 0, 0), mid(wb, 0, 0), 1.2 * s)
+    x0, y0, x1, y1 = _bbox(f.p)
+    ax = x1 + 16
     lines = split_moves(seq) if len(seq.split()) > 3 else [seq]
-    mx = 12 + gw + mid / 2
-    ym = top + 5.3 * s
+    ym = (y0 + y1) / 2
     for i, ln in enumerate(lines):
-        f.text(mx, ym - 18 - 21 * (len(lines) - 1) + 21 * i, ln, 15, True, mono=True)
-    f.arrow(mx - 40, ym + 4, mx + 40)
+        f.text(ax + 60, ym - 14 - 21 * (len(lines) - 1) + 21 * i, ln, 16, True, mono=True)
+    f.arrow(ax, ym + 6, ax + 120)
+    cube(f, after, ax + 136 - x0, 0, s, hot=hot, show=show, shadows=bool(only), only=only)
+    SHADOW_D = old
+    f.text((x0 + x1) / 2, y0 - 14, "before", 13, cls="muted")
+    f.text(ax + 136 + (x1 - x0) / 2, y0 - 14, "after", 13, cls="muted")
+    bx0, by0, bx1, by1 = _bbox(f.p)
+    f.text((bx0 + bx1) / 2, by0 - 16, title, 17, True)
+    bx0, by0, bx1, by1 = _bbox(f.p)
+    f.w, f.h = bx1 - bx0 + 16, by1 - by0 + 34
+    f.p = [f'<g transform="translate({8 - bx0:.0f},{26 - by0:.0f})">'] + f.p + ["</g>"]
     f.save(name)
+
+
+SHADOW_SAY = ("Seen from the front and right; the front is the left half, marked front. A hidden face that the swap "
+              "uses (the left face, the back) floats next to the cube, seen through it (a shadow), as in step 2. ")
+
+
+def swap_view_fig(name, key, title, label):
+    swap_shadow_fig(name, title, label, M.STEP4[key], [M.STEP4_SWAP[key]])
 
 
 def double_view_fig(name, title, label):
-    """Two swaps at once (page step 3): the front-right view for the front <-> right face pair, and the
-    left face and the back drawn flat beside it (as seen turned to the front) for the other pair."""
     key, seq = list(M.STEP4_DOUBLE.items())[0]
-    before, after = swap_states(seq)
-    ((fa, sa), (fb, sb)), ((fc, sc), (fd, sd)) = M.STEP4_DOUBLE_SWAP[key]
-    wa, wb, wc, wd = (place_wing(x, y) for x, y in ((fa, sa), (fb, sb), (fc, sc), (fd, sd)))
-    hot = {w for w in (wa, wb, wc, wd)} | {PARTNER[w] for w in (wa, wb, wc, wd)}
-    show = lambda hp: hp in TILES_KEEP
-    s, c, top = 15, 14, 40
-    gw = 8.8 * s + 2 * (5 * c) + 30
-    mid = 120
-    w = int(2 * gw + mid + 24)
-    h = int(top + 10.4 * s + 40)
-    f = Fig(w, h, label)
-    f.text(w / 2, 22, title, 17, True)
-    for gi, st in enumerate((before, after)):
-        gx = 12 + gi * (gw + mid)
-        ox, oy = gx + 4.4 * s, top + 5.3 * s
-        cube(f, st, ox, oy, s, hot=hot, show=show)
-        mids = lambda p: tuple((face_pt(p, FACE_POS[M.tile_place(p)[0]])[i] + face_pt(PARTNER[p], FACE_POS[M.tile_place(p)[0]])[i]) / 2 for i in range(3))
-        pa, pb = proj(mids(wa), ox, oy, s), proj(mids(wb), ox, oy, s)
-        px, py = gx + 8.8 * s + 10, top + 2.2 * s
-        cl = face_panel(f, st, "L", px, py, c, hot=hot, show=show, label="left face\n(turned to front)")
-        cb = face_panel(f, st, "B", px + 5 * c + 18, py, c, hot=hot, show=show, label="back\n(turned round)")
-        cells = {**cl, **cb}
-        pc = tuple((cells[wc][i] + cells[PARTNER[wc]][i]) / 2 for i in range(2))
-        pd = tuple((cells[wd][i] + cells[PARTNER[wd]][i]) / 2 for i in range(2))
-        if gi == 0:
-            swap_arrow(f, pa, pb, -1.3 * s)
-            swap_arrow(f, pc, pd, -0.9 * s)
-    mx = 12 + gw + mid / 2
-    ym = top + 5.3 * s
-    f.text(mx, ym - 18, seq, 15, True, mono=True)
-    f.arrow(mx - 40, ym + 4, mx + 40)
-    f.save(name)
+    swap_shadow_fig(name, title, label, seq, list(M.STEP4_DOUBLE_SWAP[key]))
 
 
 SWAP_FIGS = [
@@ -1074,7 +1050,10 @@ def step2x_fig(name, label):
 
 
 # ---- step 5a: the yellow centres ---------------------------------------------
-STEP5A_SHOW = FRAME | BAR_HOME | {p for p in M.POSITIONS if p[1] == 2 and M.kind(p) in ("x", "t")}
+YELLOW_CENTRES = {p for p in M.POSITIONS if p[1] == 2 and M.kind(p) in ("x", "t")}
+# Page step 4 (since 2026-12-21, Boaz: the yellow side before the 3x3): the rest of the 3x3 is grey.
+STEP5A_SHOW = TILES_KEEP | BAR_HOME | YELLOW_CENTRES
+STEP5A_ALL = FRAME | BAR_HOME | YELLOW_CENTRES       # after page step 5: the 3x3 done too
 STEP5A_SETUP = {"x-row4-L": "F'", "t-row3-R": "F", "t-row3-L": "F'"}   # turn the front, a case, turn it back
 STEP5A_TITLE = {"x-row4-R": "X-centre: front, row 4, right", "x-row4-L": "X-centre: front, row 4, left: F' first",
                 "x-white": "X-centre: on white, front left", "t-row4": "T-centre: front, row 4, middle",
@@ -1151,7 +1130,7 @@ def s5a_fig(name, case, label, cheat=False):
 
 # ---- step 5b: the side edges, the cube held turned over (yellow at the bottom, blue in front)
 S5B = M.run(M.HOLD5B)
-STEP5B_SHOW = STEP5A_SHOW | set(M.SIDE_HALVES)
+STEP5B_SHOW = STEP5A_ALL | set(M.SIDE_HALVES)
 
 
 def s5b_fig(name, case, label, cheat=False):
@@ -1298,7 +1277,7 @@ def s5c_parity_fig(fname, label):
     cube(f, mid, xs[1], oy, s, hot=side, show=show)
     cube(f, S5B, xs[2], oy, s, show=show)
     arrow3d(f, (1.6, 1, 2.5), (-1.4, 1, 2.5), xs[1], oy, s, -1.2 * s, dark=True)   # the row goes left, as U
-    for x0, x1, lines in ((xs[0], xs[1], ["u"]), (xs[1], xs[2], ["5b again,", "then 5c"])):
+    for x0, x1, lines in ((xs[0], xs[1], ["u"]), (xs[1], xs[2], ["6a again,", "then 6b"])):
         mx = (x0 + x1) / 2
         y = oy - 18 - 9 * (len(lines) - 1)
         for i, ln in enumerate(lines):
@@ -1478,12 +1457,11 @@ def main():
     goal_new("goal3.svg", NOW3, TILES_KEEP, "Goal of step 3: the yellow layer, and the top two rows of every "
              "side face solved: five long tiles of the face's colour. The rest of the 3x3 and the small pieces "
              "are grey: they don't matter yet.", "Goal of step 3")
-    goal_new("goal4.svg", M.SOLVED, STEP4_KEEP, "Goal of step 4: every face's corners, edge middles and centre in "
+    goal_new("goal5.svg", M.SOLVED, STEP4_KEEP | YELLOW_CENTRES, "Goal of step 5: every face's corners, edge middles and centre in "
              "its colour, like a solved 3x3, and the long tiles still home. Grey pieces don't matter yet.",
-             "Goal of step 4")
+             "Goal of step 5")
     double_view_fig("swap-double.svg", "Two swaps at once",
-                    "Seen from the front and right; the front is the left half, marked front; beside it the left face "
-                    "and the back drawn flat, as you see them turned to the front. Before: the long tiles left of "
+                    SHADOW_SAY + "Before: the long tiles left of "
                     "centre on the front and the right face are swapped, and the long tiles right of centre on the "
                     "back and the left face are swapped (thick outlines, two two-headed arrows). "
                     + list(M.STEP4_DOUBLE.values())[0] + ". After: all four on their own faces.")
@@ -1494,9 +1472,7 @@ def main():
         lab = (f"Seen from above, front at the bottom, side rows folded out. Before: the long tiles "
                f"{'left' if sa == 'L' else 'right'} of centre on the {where_[fa]} and the {where_[fb]} are "
                f"swapped (thick outline, arrow). {M.STEP4[key]}. After: both on their own faces.")
-        lab2 = (f"Seen from the front and right; the front is the left half, marked front"
-                + (f"; beside it the {where_[fb]} drawn flat, as you see it turned to the front" if fb in "BL" else "")
-                + f". Before: the long tiles {'left' if sa == 'L' else 'right'} of centre on the {where_[fa]} and the "
+        lab2 = (SHADOW_SAY + f"Before: the long tiles {'left' if sa == 'L' else 'right'} of centre on the {where_[fa]} and the "
                 f"{where_[fb]} are swapped (thick outline, two-headed arrow). {M.STEP4[key]}. After: both on their own faces.")
         swap_view_fig(nm + ".svg", key, title, lab2)
         swap_fig("cheat-" + nm + ".svg", key, title, lab, cheat=True)
@@ -1535,9 +1511,9 @@ def main():
             if num in M.STEP2_LIST_ONE_DRAWING and cid != M.STEP2_LIST_ONE_DRAWING[num]:   # the other side: its mirror
                 continue
             list_fig(num, cid, moves, make)
-    goal_new("goal5a.svg", M.SOLVED, STEP5A_SHOW, "Goal of step 5a: the 8 small pieces inside the yellow face "
-             "yellow; the 3x3 and the long tiles still home. The other small pieces are grey: they don't matter yet.",
-             "Goal of step 5a")
+    goal_new("goal4.svg", NOW3, STEP5A_SHOW, "Goal of step 4: the 8 small pieces inside the yellow face "
+             "yellow; the yellow layer and the long tiles still home. The rest of the 3x3 and the other small pieces "
+             "are grey: they don't matter yet.", "Goal of step 4")
     where5 = {"x-row4-R": "a yellow X-centre in row 4 of the front, right; it goes to the top spot nearest the front-right corner",
               "x-row4-L": "a yellow X-centre in row 4 of the front, left; F' takes it to row 4 right, then the row 4 case takes it to the top spot nearest the front-right corner; its last f and the F that turns the front back join into Fw",
               "x-white": "a yellow X-centre on white, nearest the front-left corner (bottom square below); it goes to the top spot nearest the front-right corner",
@@ -1551,10 +1527,10 @@ def main():
         s5a_fig(f"s5a-{case[0]}.svg", case, lab)
         if case[0] not in STEP5A_SETUP:     # the sheet gives the front turn in words
             s5a_fig(f"cheat-s5a-{case[0]}.svg", case, lab, cheat=True)
-    goal_new("goal5b.svg", S5B, STEP5B_SHOW, "Goal of step 5b, the cube turned over: yellow at the bottom, white on "
+    goal_new("goal5b.svg", S5B, STEP5B_SHOW, "Goal of step 6a, the cube turned over: yellow at the bottom, white on "
              "top, blue in front. The upper half of each side edge home, so the side edges are whole; the 3x3, the "
              "long tiles and the yellow face still solved. Grey: the white edges' halves and the centres, which "
-             "don't matter yet.", "Goal of step 5b")
+             "don't matter yet.", "Goal of step 6a")
     for case in M.STEP5B:
         where = {"right": "in the top edge in front, left half: blue on the front, the right face's colour on top; "
                           "it goes to the upper half of the front-right edge",
@@ -1565,21 +1541,21 @@ def main():
                f"After: it is home.")
         s5b_fig(f"s5b-{case[0]}.svg", case, lab)
     goal_new("goal5c1.svg", S5B, STEP5B_SHOW | {p for p in WHITE_HALVES if abs(p[2]) == 2},
-             "Goal of part 1 of step 5c, the cube held as in 5b: the front and back white edges whole. Grey: the "
-             "left and right white edges' halves and the centres, which don't matter yet.", "Goal of 5c part 1")
-    goal_new("goal5c.svg", S5B, STEP5C_SHOW, "Goal of step 5c, the cube held as in 5b: yellow at the bottom, "
+             "Goal of part 1 of step 6b, the cube held as in 6a: the front and back white edges whole. Grey: the "
+             "left and right white edges' halves and the centres, which don't matter yet.", "Goal of 6b part 1")
+    goal_new("goal5c.svg", S5B, STEP5C_SHOW, "Goal of step 6b, the cube held as in 6a: yellow at the bottom, "
              "white on top, blue in front. The 4 white edges whole: both halves of each edge home; everything "
              "solved before stays solved. Grey: the side and white centres, which don't matter yet.",
-             "Goal of step 5c")
+             "Goal of step 6b")
     for name, seq, times, src, tgt in M.STEP5C:
-        lab = (f"The cube held as in 5b (white on top), seen from the front and right; the front is the left half. "
+        lab = (f"The cube held as in 6a (white on top), seen from the front and right; the front is the left half. "
                f"Before: a half of the front edge in the {SIDE_NAME[src]}, white "
                f"{'on top' if times == 1 else 'on the side'}; an orange arrow takes it to the {SIDE_NAME[tgt]}. "
                f"{M.step5c_moves(seq, times)}. After: it is home.")
         s5c_fig(f"s5c-{name.replace(chr(39), 'm')}.svg", name, "", seq, times, src, tgt, lab, S5B)
-    s5c_parity_fig("s5c-parity.svg", "The cube held as in 5c (white on top), three pictures. First: the 4 white edges "
+    s5c_parity_fig("s5c-parity.svg", "The cube held as in 6b (white on top), three pictures. First: the 4 white edges "
                    "done except two halves of the front edge, swapped (orange outline). u turns the second layer from "
-                   "the top (dark arrow): the 4 side halves from 5b move round (thick outline). Then 5b again and 5c "
+                   "the top (dark arrow): the 4 side halves from 6a move round (thick outline). Then 6a again and 6b "
                    "again, by their recipes: everything solved, nothing swapped.")
     S5C2 = M.run("y", S5B)
     for name, setup, seq, times, src, tgt in M.STEP5C_LAST:
@@ -1592,11 +1568,11 @@ def main():
                "F32": "row 3 of the front, left", "F34": "row 3 of the front, right",
                "U42": "the top's X-centre next to the front edge, left", "U44": "the top's X-centre next to the front edge, right",
                "U43": "the top's T-centre next to the front edge", "U32": "the top's left T-centre"}
-    goal_new("goal5d.svg", S5B, set(M.POSITIONS), "Goal of step 5d, the cube held as in 5c (white on top): solved, "
-             "every face one colour.", "Goal of step 5d")
+    goal_new("goal5d.svg", S5B, set(M.POSITIONS), "Goal of step 6c, the cube held as in 6b (white on top): solved, "
+             "every face one colour.", "Goal of step 6c")
     for case in M.STEP5D:
         nm_, tgt, src, seq = case
-        lab = (f"The cube held as in 5c (white on top), seen from the front and right; the front is the left half. "
+        lab = (f"The cube held as in 6b (white on top), seen from the front and right; the front is the left half. "
                f"Before: a piece of the front's colour on top, in {WHERE5D[src]}; the spot in {WHERE5D[tgt]} has a wrong "
                f"piece. Arrows: the top piece drops into the spot (orange), the wrong piece goes up to the top. {seq}. "
                f"After: the spot has the front's colour.")

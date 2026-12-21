@@ -2027,6 +2027,42 @@ def check_step5a(n=60, seed=5):
           f"8 centres yellow on {n} mixes ({min(counts)}-{max(counts)} cases), then one Uw turn")
 
 
+def check_step5a_first(n=40, seed=13):
+    """Page order since 2026-12-21 (Boaz: "finish the yellow layer before doing 3x3"): the yellow centres
+    (STEP5A, page step 4) right after the tiles are home, the 3x3 below not finished; then finishing the
+    3x3 (STEP3's two-layer solver, page step 5) keeps the yellow centres and the tiles home."""
+    rng = random.Random(seed)
+    bg = _beginner()
+    algs = [bg.EDGE_RIGHT, bg.EDGE_LEFT, bg.FRU, bg.FUR, bg.SWAP, bg.CYCLE, bg.CYCLE_BACK]
+    mixes = [seq for *_, seq in STEP5A] + [invert(seq) for *_, seq in STEP5A]
+    home = {tile_place(p): tile_place(p) for p, q in EDGE_TILES}
+    for _ in range(n):
+        st = SOLVED
+        for _ in range(20):                  # yellow centres mixed
+            c = rng.choice(["", "y", "y2", "y'", "d", "d'", "Uw", "Uw'"])
+            m = rng.choice(mixes)
+            st = run(f"{c} {m} {invert(c)}" if c else m, st)
+        mix = " ".join(rng.choice(algs) + " " + rng.choice(["U", "U2", "U'"]) for _ in range(6))
+        st = run("x2 " + wide(mix) + " x2", st, BARS, check=True)      # the 3x3 below yellow mixed
+        while True:
+            nxt = step5a_one(st)
+            if nxt is None:
+                break
+            st = nxt
+        for uw in ("", "Uw", "Uw2", "Uw'"):
+            su = run(uw, st) if uw else st
+            if all(su[i] == i for p in POSITIONS if p[1] == 2 and kind(p) in ("corner", "midge") for i in PIECE_ST[p]):
+                break
+        else:
+            raise AssertionError("5a first: the yellow layer doesn't line up")
+        s = Solver(su, bars=BARS)
+        s.frame()
+        assert frame_ok(s.st) and tile_places(s.st) == home
+        assert all(on_top(s.st, p) for p in TOP_CENTRES), "finishing the 3x3 moved a yellow centre"
+    print(f"ok  yellow centres (page step 4) before the 3x3 is finished ({n} mixes): never blocked, and "
+          f"finishing the 3x3 (page step 5) keeps them and the tiles home")
+
+
 # ---- step 5b: the 4 side edges (Boaz, 2026-12-20: "we are human, put yellow on the bottom";
 # "start with the side edges, only four of them and only two cases"). Hold the cube turned over
 # (z2 from the yellow-up hold: yellow at the bottom, blue still in front). The free half of each
@@ -2478,6 +2514,7 @@ if __name__ == "__main__":
     check_step4()
     check_step4_first()
     check_step5a()
+    check_step5a_first()
     check_step5b()
     check_step5c()
     check_step5c_parity()

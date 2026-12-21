@@ -77,19 +77,19 @@ def cases():
     for name, seq in m.STEP4_DOUBLE.items():
         add("3", "s3-two-swaps", name, seq)
     for name, seq in m.STEP3:
-        add("4", "s4-" + re.sub(r"[^a-z0-9]+", "-", name).strip("-"), name, seq)
+        add("5", "s5-" + re.sub(r"[^a-z0-9]+", "-", name).strip("-"), name, seq)
     for name, *_, seq in m.STEP5A:
-        add("5a", "s5a-" + name, name, seq)
+        add("4", "s4-" + name, name, seq)
     for name, *_, seq in m.STEP5B:
-        add("5b", "s5b-" + name, name, seq)
+        add("6a", "s6a-" + name, name, seq)
     for name, seq, way, a, b in m.STEP5C:
-        add("5c", "s5c-" + name.replace("'", "m"), f"{a} to {b}, {'forwards' if way == 1 else 'backwards'}", m.step5c_moves(seq, way))
+        add("6b", "s6b-" + name.replace("'", "m"), f"{a} to {b}, {'forwards' if way == 1 else 'backwards'}", m.step5c_moves(seq, way))
     for name, setup, seq, way, a, b in m.STEP5C_LAST:
-        add("5c", "s5c-" + name.replace("'", "m"), f"part 2, {a} to {b}, {'forwards' if way == 1 else 'backwards'}",
+        add("6b", "s6b-" + name.replace("'", "m"), f"part 2, {a} to {b}, {'forwards' if way == 1 else 'backwards'}",
             m.step5c_moves(seq, way, setup))
-    add("5c", "s5c-parity", "parity: then 5b and 5c again", m.STEP5C_PARITY)
+    add("6b", "s6b-parity", "parity: then 5b and 5c again", m.STEP5C_PARITY)
     for name, *_, seq in m.STEP5D:
-        add("5d", "s5d-" + name.replace(" ", "-"), name, seq)
+        add("6c", "s6c-" + name.replace(" ", "-"), name, seq)
     from conditions import CONDITIONS
     for c in out:
         if c["id"] in CONDITIONS:

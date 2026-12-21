@@ -13,9 +13,9 @@
 <main>
   <div class="crumb"><a href="../">← All puzzles</a><a class="print-btn" href="cheat-sheet.html">Cheat sheet</a></div>
   <h1>Bandaged 5x5: How to Solve It</h1>
-  <p class="credit"><strong>Credit.</strong> Steps 1 and 4 are the <a href="../beginner-3x3/">3x3 beginner guide</a> on this site, done with two-layer turns. The plan (yellow layer, long tiles up, long tiles home, the rest of the 3x3) is Boaz's; the step 3 swaps and the step 5 moves were found with the model; turning the cube over for the side edges, two cases, is Boaz's idea. The solved layout is from the maker's picture of the solved puzzle (Calvin's Puzzle 5x5x5 Bandage Cube B455). The idea of a bandaged cube (pieces joined so some turns are blocked) is described on the Rubik's wiki <a href="https://rubiks.fandom.com/wiki/Bandaged_Cube">Bandaged Cube</a> page. No guide for this puzzle was found, so the method is being worked out with <a href="https://claude.ai/code">Claude Code</a> for Boaz's puzzle, step by step (December 2026). Every move is checked on a computer model (<a href="model.py">model.py</a>), and every picture is drawn from it.</p>
-  <p class="lead"><strong>Goal: every face one colour.</strong> See the cube as a big 3x3. Solve its yellow layer, bring the long tiles up, put each long tile on its own face, then finish the 3x3. Then the small pieces.</p>
-  <p class="note"><strong>New (21 December 2026):</strong> steps 3 and 4 have changed places. The long tiles now go home (step 3) before the 3x3 is finished (step 4): the same moves, plus a new one that does two swaps at once.</p>
+  <p class="credit"><strong>Credit.</strong> Steps 1 and 5 are the <a href="../beginner-3x3/">3x3 beginner guide</a> on this site, done with two-layer turns. The plan (yellow layer, long tiles up, long tiles home, the yellow centres, the rest of the 3x3) is Boaz's; the step 3 swaps and the step 4 and 6 moves were found with the model; turning the cube over for the side edges, two cases, is Boaz's idea. The solved layout is from the maker's picture of the solved puzzle (Calvin's Puzzle 5x5x5 Bandage Cube B455). The idea of a bandaged cube (pieces joined so some turns are blocked) is described on the Rubik's wiki <a href="https://rubiks.fandom.com/wiki/Bandaged_Cube">Bandaged Cube</a> page. No guide for this puzzle was found, so the method is being worked out with <a href="https://claude.ai/code">Claude Code</a> for Boaz's puzzle, step by step (December 2026). Every move is checked on a computer model (<a href="model.py">model.py</a>), and every picture is drawn from it.</p>
+  <p class="lead"><strong>Goal: every face one colour.</strong> See the cube as a big 3x3. Solve its yellow layer, bring the long tiles up, put each long tile on its own face, and fill the yellow face: the yellow side is done. Then finish the 3x3, then the small pieces.</p>
+  <p class="note"><strong>New (21 December 2026):</strong> the yellow side is finished first. The long tiles go home (step 3, with a new move that does two swaps at once) and the yellow centres are filled (step 4, was 5a) before the 3x3 is finished (step 5). The same moves; the small pieces are now step 6.</p>
   <figure style="max-width:300px"><img src="img/solved.svg?v=1220a" alt="The puzzle solved, seen from the front, right and above: yellow top, blue front, red right. On each side face the top two rows are five upright long tiles, outlined in orange."><figcaption>Solved. On each side face the top two rows are five long tiles (orange outline).</figcaption></figure>
 
   <nav class="toc-box" id="contents" aria-labelledby="contents-title">
@@ -30,21 +30,20 @@
     <li><a href="#moves">How to hold it, and the moves</a></li>
     <li><a href="#story">The story</a></li>
     <li><a href="#step1">Step 1: the yellow layer</a></li>
-    <li><a href="#step2">Step 2: the long tiles up</a>
-      <ol><li><a href="#step2-p1">Picture 1: flat on white, under the place</a></li><li><a href="#step2-p2">Picture 2: flat on yellow, the front place full</a></li><li><a href="#step2-p3">Picture 3: standing, the place behind empty</a></li><li><a href="#step2-p4">Picture 4: standing</a></li><li><a href="#step2-p5">Picture 5: flat on white, the place behind empty</a></li><li><a href="#step2-p6">Picture 6: lying across the front, at an edge</a></li><li><a href="#step2-p7a">Picture 7a: lying on the side face, at the back</a></li><li><a href="#step2-p7b">Picture 7b: standing right under the place</a></li><li><a href="#step2-p8">Picture 8: lying at an edge, Picture 6 blocked</a></li><li><a href="#step2-p9">Picture 9: two tiles down</a></li><li><a href="#step2-p10">Picture 10: standing, the place behind full</a></li><li><a href="#step2-p11">Picture 11: flat on white, the place behind full</a></li><li><a href="#step2-p12">Picture 12: two tiles flat on yellow, in one column</a></li></ol></li>
+    <li><a href="#step2">Step 2: the long tiles up</a></li>
     <li><a href="#step3">Step 3: the long tiles home</a></li>
-    <li><a href="#step4">Step 4: finish the 3x3</a></li>
-    <li><a href="#step5">Step 5: the small pieces</a>
+    <li><a href="#step4">Step 4: the yellow centres</a></li>
+    <li><a href="#step5">Step 5: finish the 3x3</a></li>
+    <li><a href="#step6">Step 6: the small pieces</a>
       <ol>
-        <li><a href="#step5a">5a: the yellow centres</a></li>
-        <li><a href="#step5b">5b: the side edges</a></li>
-        <li><a href="#step5c">5c: the white edges</a>
+        <li><a href="#step6a">6a: the side edges</a></li>
+        <li><a href="#step6b">6b: the white edges</a>
           <ol>
-            <li><a href="#step5c-part1">Part 1: the front and back edges</a></li>
-            <li><a href="#step5c-part2">Part 2: the left and right edges</a></li>
-            <li><a href="#step5c-parity">Parity: two halves swapped</a></li>
+            <li><a href="#step6b-part1">Part 1: the front and back edges</a></li>
+            <li><a href="#step6b-part2">Part 2: the left and right edges</a></li>
+            <li><a href="#step6b-parity">Parity: two halves swapped</a></li>
           </ol></li>
-        <li><a href="#step5d">5d: the last centres</a></li>
+        <li><a href="#step6c">6c: the last centres</a></li>
       </ol></li>
     <li><a href="#sources">Sources</a></li>
   </ol>
@@ -93,15 +92,16 @@
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h2 id="story">The story</h2>
-  <p>Hold the cube with <strong>yellow on top</strong> (step 4 turns it over for a while): the long tiles belong in the two rows next to yellow.</p>
+  <p>Hold the cube with <strong>yellow on top</strong> until step 5 turns it over (yellow at the bottom) for the rest: the long tiles belong in the two rows next to yellow.</p>
   <p>Each step starts where the one before ends.</p>
   <table>
     <tr><th>Step</th><th>Goal when done</th><th>Parity?</th></tr>
     <tr><td><a href="#step1">1. Yellow layer</a></td><td>The yellow layer of the big 3x3: top corners and edge middles in place, with their long tiles.</td><td>No</td></tr>
     <tr><td><a href="#step2">2. Long tiles up</a></td><td>The 8 edge-half long tiles up next to yellow, on any face.</td><td>No</td></tr>
     <tr><td><a href="#step3">3. Long tiles home</a></td><td>The yellow layer, and the top two rows of every side face solved.</td><td>No</td></tr>
-    <tr><td><a href="#step4">4. Finish the 3x3</a></td><td>Every face like a solved 3x3. The long tiles still home.</td><td>No</td></tr>
-    <tr><td><a href="#step5">5. Small pieces</a></td><td>Solved. In parts: 5a the 8 centres inside yellow, 5b the side edges, 5c the white edges, 5d the last centres.</td><td>Can be, in 5c: two edge halves swapped</td></tr>
+    <tr><td><a href="#step4">4. Yellow centres</a></td><td>The 8 small pieces inside the yellow face yellow: the yellow side done.</td><td>No</td></tr>
+    <tr><td><a href="#step5">5. Finish the 3x3</a></td><td>Every face like a solved 3x3. The long tiles and yellow centres still home.</td><td>No</td></tr>
+    <tr><td><a href="#step6">6. Small pieces</a></td><td>Solved. In parts: 6a the side edges, 6b the white edges, 6c the last centres.</td><td>Can be, in 6b: two edge halves swapped</td></tr>
   </table>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
@@ -151,10 +151,11 @@
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <p>Two kinds of pictures: <span class="s2-kind up">Puts a tile up</span> one more tile up, and <span class="s2-kind clear">Clears the way: as many tiles up as before</span> it moves a tile so that a picture above can work.</p>
   <p><strong>Cyan outline:</strong> an empty place, where a tile goes. <strong>Red outline:</strong> a tile lying there blocks the moves. The left, back and bottom faces float next to the cube, seen through it. Each picture shows one side; the other side is its mirror, with its own moves under it.</p>
+  <p><strong>A tile standing in a place is always the right way round. If its colour is wrong for that face, leave it: step 3 sorts the colours.</strong></p>
   <p>Checked on the model: every move is free on its picture and keeps the yellow layer, and each picture does what its label says. Following the list finished all 25,000 random real cubes tested, and 5,000 of them again with two other choices each: nothing stuck, no loop. <strong>Not confirmed on the real puzzle.</strong> Nothing in the list fits? Send a photo: the list has a gap.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
-  <h3 id="step2-p1">Picture 1: flat on white, under the place</h3>
+  <h4 id="step2-p1">Picture 1: flat on white, under the place</h4>
   <p><span class="s2-kind up">Puts a tile up</span></p>
   <p>An empty place in front. Its tile lies flat on white, one end at the front edge, right under the place.</p>
   <div class="grid2">
@@ -163,14 +164,14 @@
   </div>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
-  <h3 id="step2-p2">Picture 2: flat on yellow, the front place full</h3>
+  <h4 id="step2-p2">Picture 2: flat on yellow, the front place full</h4>
   <p><span class="s2-kind clear">Clears the way: as many tiles up as before</span></p>
   <p>A tile lies flat on yellow, in the column of a full front place, its end at the back edge; the place behind that front place is empty. The tile on yellow goes up; the front tile drops flat on white, where the pictures above reach it.</p>
   <figure style="max-width:480px"><img src="img/s2l-2-s2-yellow-L.svg?v=1221d" alt="Picture 2, place left of centre: the cube seen from the front and right, the front the left half; the left, back and bottom faces float next to it. The tiles the moves take somewhere have an orange outline; red outlines show where another tile would block; cyan outlines show the empty places. l. After: the cube, small."><figcaption><strong>Picture 2</strong>. Place left of centre: <code data-alg="s2-yellow-L:5e3557e6">l</code>. Mirror, place right of centre: <code data-alg="s2-yellow-R:f484d77a">r&#x27;</code></figcaption></figure>
   <p><strong>No more tiles are up: this only cleared the way. Look again from <a href="#step2-p1">Picture 1</a>.</strong></p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
-  <h3 id="step2-p3">Picture 3: standing, the place behind empty</h3>
+  <h4 id="step2-p3">Picture 3: standing, the place behind empty</h4>
   <p><span class="s2-kind up">Puts a tile up</span></p>
   <p>An empty place in front, and the place behind it empty too. A tile stands in the front&#x27;s bottom two rows, on the other side of centre.</p>
   <div class="grid2">
@@ -179,7 +180,7 @@
   </div>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
-  <h3 id="step2-p4">Picture 4: standing</h3>
+  <h4 id="step2-p4">Picture 4: standing</h4>
   <p><span class="s2-kind up">Puts a tile up</span></p>
   <p>An empty place in front. A tile stands in the front&#x27;s bottom two rows, on the other side of centre.</p>
   <div class="grid2">
@@ -188,7 +189,7 @@
   </div>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
-  <h3 id="step2-p5">Picture 5: flat on white, the place behind empty</h3>
+  <h4 id="step2-p5">Picture 5: flat on white, the place behind empty</h4>
   <p><span class="s2-kind up">Puts a tile up</span></p>
   <p>An empty place in front, and the place behind it empty too. A tile lies flat on white, its end at the front edge, right under the place.</p>
   <div class="grid2">
@@ -197,7 +198,7 @@
   </div>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
-  <h3 id="step2-p6">Picture 6: lying across the front, at an edge</h3>
+  <h4 id="step2-p6">Picture 6: lying across the front, at an edge</h4>
   <p><span class="s2-kind up">Puts a tile up</span></p>
   <p>A tile lies across row 4 of the front, at the left or right edge; the place on the side face next to it is empty. It goes up there.</p>
   <div class="grid2">
@@ -206,13 +207,13 @@
   </div>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
-  <h3 id="step2-p7a">Picture 7a: lying on the side face, at the back</h3>
+  <h4 id="step2-p7a">Picture 7a: lying on the side face, at the back</h4>
   <p><span class="s2-kind up">Puts a tile up</span></p>
   <p>An empty place in front. A tile lies across row 4 of the side face, at the back. It comes up into the place.</p>
   <figure style="max-width:480px"><img src="img/s2l-7a-s2-unblock-stand-R.svg?v=1221d" alt="Picture 7a, place right of centre: the cube seen from the front and right, the front the left half; the left, back and bottom faces float next to it. The tiles the moves take somewhere have an orange outline; red outlines show where another tile would block; cyan outlines show the empty places. Fw d&#x27; Fw&#x27;. After: the cube, small."><figcaption><strong>Picture 7a</strong>. Place right of centre: <code data-alg="s2-unblock-stand-R:75c68dee">Fw d&#x27; Fw&#x27;</code>. Mirror, place left of centre: <code data-alg="s2-unblock-stand-L:8c463e58">Fw&#x27; d Fw</code></figcaption></figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
-  <h3 id="step2-p7b">Picture 7b: standing right under the place</h3>
+  <h4 id="step2-p7b">Picture 7b: standing right under the place</h4>
   <p><span class="s2-kind clear">Clears the way: as many tiles up as before</span></p>
   <p>An empty place in front. A tile stands right under it, in the front&#x27;s bottom two rows. It moves aside, out of the way of the turns above.</p>
   <div class="grid2">
@@ -222,7 +223,7 @@
   <p><strong>No more tiles are up: this only cleared the way. Look again from <a href="#step2-p1">Picture 1</a>.</strong></p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
-  <h3 id="step2-p8">Picture 8: lying at an edge, Picture 6 blocked</h3>
+  <h4 id="step2-p8">Picture 8: lying at an edge, Picture 6 blocked</h4>
   <p><span class="s2-kind clear">Clears the way: as many tiles up as before</span></p>
   <p>Like Picture 6, but Picture 6 is blocked. The tile goes up on the side face; the front place&#x27;s tile comes down.</p>
   <div class="grid2">
@@ -232,13 +233,13 @@
   <p><strong>No more tiles are up: this only cleared the way. Look again from <a href="#step2-p1">Picture 1</a>.</strong></p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
-  <h3 id="step2-p9">Picture 9: two tiles down</h3>
+  <h4 id="step2-p9">Picture 9: two tiles down</h4>
   <p><span class="s2-kind up">Puts a tile up</span></p>
   <p>An empty place in front, left of centre. A tile stands in the front&#x27;s bottom two rows, right of centre. Another lies flat on white, parallel to the front, one end at the left edge, in the bottom&#x27;s row next to the front edge.</p>
   <figure style="max-width:480px"><img src="img/s2l-9-s2-two.svg?v=1221d" alt="Picture 9, as described: the cube seen from the front and right, the front the left half; the left, back and bottom faces float next to it. The tiles the moves take somewhere have an orange outline; red outlines show where another tile would block; cyan outlines show the empty places. Dw2 l Dw l. After: the cube, small."><figcaption><strong>Picture 9</strong>. <code data-alg="s2-two:bf3a6dee">Dw2 l Dw l</code></figcaption></figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
-  <h3 id="step2-p10">Picture 10: standing, the place behind full</h3>
+  <h4 id="step2-p10">Picture 10: standing, the place behind full</h4>
   <p><span class="s2-kind clear">Clears the way: as many tiles up as before</span></p>
   <p>Like Picture 3, but the place behind the empty one is full (and Picture 4 is blocked); no tile stands right under the empty place (that is Picture 7b). The same moves: the standing tile goes up; the tile behind comes down, where the pictures above reach it.</p>
   <div class="grid2">
@@ -248,7 +249,7 @@
   <p><strong>No more tiles are up: this only cleared the way. Look again from <a href="#step2-p1">Picture 1</a>.</strong></p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
-  <h3 id="step2-p11">Picture 11: flat on white, the place behind full</h3>
+  <h4 id="step2-p11">Picture 11: flat on white, the place behind full</h4>
   <p><span class="s2-kind clear">Clears the way: as many tiles up as before</span></p>
   <p>Like Picture 5, but the place behind the empty one is full (and Picture 1 is blocked). The same moves: the flat tile goes up; the tile behind comes down, where the pictures above reach it.</p>
   <div class="grid2">
@@ -258,7 +259,7 @@
   <p><strong>No more tiles are up: this only cleared the way. Look again from <a href="#step2-p1">Picture 1</a>.</strong></p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
-  <h3 id="step2-p12">Picture 12: two tiles flat on yellow, in one column</h3>
+  <h4 id="step2-p12">Picture 12: two tiles flat on yellow, in one column</h4>
   <p><span class="s2-kind up">Puts a tile up</span></p>
   <p>Two tiles lie flat on yellow in one column, one at each end; the front place of that column and the place behind it are empty. The one at the back edge goes up into the back place.</p>
   <div class="grid2">
@@ -268,10 +269,11 @@
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h2 id="step3">Step 3: the long tiles home</h2>
+  <p><strong>The pictures:</strong> the cube from the front and right, as always. A face you can't see that a swap uses (the left face, the back) floats next to it as its <strong>shadow</strong>: seen <strong>through the cube</strong>, from where you stand. So the back's left side is on your left, as you look at the front; don't turn the cube round to compare. Same as in step 2.</p>
   <p><strong>Goal: the top two rows of every side face solved:</strong> five long tiles of the face's colour. Starts from step 2: the yellow layer solved, the 8 long tiles up, maybe on the wrong faces.</p>
   <ul>
     <li><strong>Matters:</strong> each long tile on the face of its colour, and the yellow layer (these moves keep it).</li>
-    <li><strong>Doesn't matter:</strong> the rest of the 3x3 (step 4; these moves don't change it either); the small pieces below the tiles and inside the yellow face (they get mixed here; step 5 sorts them).</li>
+    <li><strong>Doesn't matter:</strong> the rest of the 3x3 (step 5; these moves don't change it either); the small pieces below the tiles and inside the yellow face (they get mixed here; steps 4 and 6 sort them).</li>
   </ul>
   <figure style="max-width:220px"><img src="img/goal3.svg?v=1221w" alt="The goal of step 3: yellow on top; on each side face the top two rows are five long tiles of its colour. The rest of the 3x3 and the small pieces are grey. The bottom face below: only its centre in colour."><figcaption>The goal of step 3. Grey: doesn't matter yet.</figcaption></figure>
   <p><strong>Left stays left.</strong> Each side face has two of these tiles: one left of its centre and one right of it, as you look straight at that face. A tile left of centre always stays left of centre, whatever face it is on. So sort the 4 left tiles among the faces, and the 4 right tiles.</p>
@@ -290,110 +292,108 @@
     <li>Repeat until every tile is home.</li>
   </ol>
   <p><strong>Two swaps at once</strong> (saves turns: 5 moves for two 7-move swaps). A left-of-centre tile has to go between two faces side by side, and a right-of-centre tile between the other two faces. Turn the cube with <code>y</code> (<code>y</code>: the whole cube turned like <code>U</code>, round the yellow–white axis; the right face comes to the front) so the left-of-centre pair is on the front and the right face. The right-of-centre pair is then on the back and the left face. Do <code data-alg="s3-two-swaps:3ce054c1">f2 Uw' f2 Uw f2</code>. Look for this first.</p>
-  <figure><img src="img/swap-double.svg?v=1221w" alt="Front-right view, with the left face and the back drawn beside it as seen turned to the front. Before: the tiles left of centre on the front and the right face are swapped, and the tiles right of centre on the back and the left face are swapped (two two-headed arrows). f2 Uw' f2 Uw f2. After: all four on their own faces."><figcaption>Two swaps at once: <code data-alg="s3-two-swaps:3ce054c1">f2 Uw' f2 Uw f2</code>.</figcaption></figure>
+  <figure><img src="img/swap-double.svg?v=1221y" alt="Front-right view; a hidden face that the swap uses floats next to the cube as its shadow, seen through it. Before: the tiles left of centre on the front and the right face are swapped, and the tiles right of centre on the back and the left face are swapped (two two-headed arrows). f2 Uw' f2 Uw f2. After: all four on their own faces."><figcaption>Two swaps at once: <code data-alg="s3-two-swaps:3ce054c1">f2 Uw' f2 Uw f2</code>.</figcaption></figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <p>Each swap puts at least one tile home, so it takes at most 3 swaps for each side of centre. There's no parity here: every mix comes out (checked on the model). These moves don't change the 3x3 (the set-up is undone, and the inner layers hold no 3x3 piece), so it doesn't matter that it isn't finished yet. Easy to remember: each 7-move swap is the 3-move one with its first <code>F2</code> split into <code>F' Uw F'</code> (or <code>F Uw' F</code>).</p>
-  <p>In the pictures, a face the cube hides (the back, the left face) is drawn flat beside it, as you see it when you turn the cube to look at it, yellow still on top.</p>
   <div class="grid2">
-    <figure><img src="img/swapL-fb.svg?v=1221w" alt="Front-right view, with the back drawn beside it as seen with the cube turned round. Before: the tiles left of centre on the front and on the back are swapped (arrow between them). F2 r2 F2. After: both on their own faces."><figcaption>Left of centre, front and back: <code data-alg="s3-left-front-and-back:cee5bb4c">F2 r2 F2</code>.</figcaption></figure>
-    <figure><img src="img/swapL-fl.svg?v=1221w" alt="Front-right view, with the left face drawn beside it as seen turned to the front. Before: the tiles left of centre on the front and on the left face are swapped (arrow between them). F' Uw F' r2 F Uw' F. After: both on their own faces."><figcaption>Left of centre, front and left face: <code data-alg="s3-left-front-and-left-face:516255b3">F' Uw F' r2 F Uw' F</code>.</figcaption></figure>
+    <figure><img src="img/swapL-fb.svg?v=1221y" alt="Front-right view; a hidden face that the swap uses floats next to the cube as its shadow, seen through it. Before: the tiles left of centre on the front and on the back are swapped (arrow between them). F2 r2 F2. After: both on their own faces."><figcaption>Left of centre, front and back: <code data-alg="s3-left-front-and-back:cee5bb4c">F2 r2 F2</code>.</figcaption></figure>
+    <figure><img src="img/swapL-fl.svg?v=1221y" alt="Front-right view; a hidden face that the swap uses floats next to the cube as its shadow, seen through it. Before: the tiles left of centre on the front and on the left face are swapped (arrow between them). F' Uw F' r2 F Uw' F. After: both on their own faces."><figcaption>Left of centre, front and left face: <code data-alg="s3-left-front-and-left-face:516255b3">F' Uw F' r2 F Uw' F</code>.</figcaption></figure>
   </div>
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <div class="grid2">
-    <figure><img src="img/swapR-fb.svg?v=1221w" alt="Front-right view, with the back drawn beside it as seen with the cube turned round. Before: the tiles right of centre on the front and on the back are swapped (arrow between them). F2 l2 F2. After: both on their own faces."><figcaption>Right of centre, front and back: <code data-alg="s3-right-front-and-back:8759a204">F2 l2 F2</code>.</figcaption></figure>
-    <figure><img src="img/swapR-fr.svg?v=1221w" alt="Front-right view. Before: the tiles right of centre on the front and on the right face are swapped (arrow between them). F Uw' F l2 F' Uw F'. After: both on their own faces."><figcaption>Right of centre, front and right face: <code data-alg="s3-right-front-and-right-face:77a9bdd2">F Uw' F l2 F' Uw F'</code>.</figcaption></figure>
+    <figure><img src="img/swapR-fb.svg?v=1221y" alt="Front-right view; a hidden face that the swap uses floats next to the cube as its shadow, seen through it. Before: the tiles right of centre on the front and on the back are swapped (arrow between them). F2 l2 F2. After: both on their own faces."><figcaption>Right of centre, front and back: <code data-alg="s3-right-front-and-back:8759a204">F2 l2 F2</code>.</figcaption></figure>
+    <figure><img src="img/swapR-fr.svg?v=1221y" alt="Front-right view; a hidden face that the swap uses floats next to the cube as its shadow, seen through it. Before: the tiles right of centre on the front and on the right face are swapped (arrow between them). F Uw' F l2 F' Uw F'. After: both on their own faces."><figcaption>Right of centre, front and right face: <code data-alg="s3-right-front-and-right-face:77a9bdd2">F Uw' F l2 F' Uw F'</code>.</figcaption></figure>
   </div>
   <p>A left-of-centre tile on the <strong>right</strong> face? Turn the cube so that face is in front: the other place is then on the left face. The same, mirrored, for a right-of-centre tile on the left face.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
-  <h2 id="step4">Step 4: finish the 3x3</h2>
-  <p><strong>Goal: every face like a solved 3x3:</strong> its 4 corners, 4 edge middles and centre all its colour. Starts from step 3: the yellow layer solved, the 8 long tiles home.</p>
+  <h2 id="step4">Step 4: the yellow centres</h2>
+  <p><strong>Goal: the 8 small pieces inside the yellow face yellow.</strong> Starts from step 3: the yellow layer and the 8 long tiles home. With this step the whole yellow side is done.</p>
   <ul>
-    <li><strong>Matters:</strong> the 9 tiles on each face.</li>
-    <li><strong>Doesn't matter:</strong> all the other tiles. The long tiles stay home by themselves.</li>
+    <li><strong>Matters:</strong> the 4 X-centres and 4 T-centres around the yellow centre; the yellow layer and the long tiles stay home.</li>
+    <li><strong>Doesn't matter:</strong> which yellow piece is where (they look alike); the rest of the 3x3 (step 5); all the other small pieces.</li>
   </ul>
-  <figure style="max-width:220px"><img src="img/goal4.svg?v=1221w" alt="The goal of step 4: on every face the corners, edge middles and centre in its colour, and the long tiles home. The small pieces are grey. The bottom face below: its corners, edge middles and centre white."><figcaption>The goal of step 4. The long tiles are still home.</figcaption></figure>
-  <figure style="max-width:400px"><img src="img/nets3.svg?v=1221w" alt="Two unfolded cubes: the yellow face on top, then orange, blue, red and green in a row, white under blue. Top: now, at the end of step 3: the yellow layer of the big 3x3, the centres and the 8 long tiles (orange outline) home are in colour. Bottom: the goal of step 4: on every face the 4 corners, the 4 edge middles and the centre in its colour; the long tiles still home."><figcaption>The whole cube unfolded: where step 4 starts, and its goal. Grey: doesn't matter now.</figcaption></figure>
-  <p class="back"><a href="#contents">↑ Contents</a></p>
-  <p><strong>How:</strong></p>
-  <ol>
-    <li><strong>Turn the cube over:</strong> yellow at the bottom. The long tiles are now at the bottom too.</li>
-    <li>Do the <a href="../beginner-3x3/">3x3 beginner guide</a>'s steps 3 to 6 (middle layer, top cross, top corners), with <strong>white where it says yellow</strong>.</li>
-    <li><strong>Every letter gets a w</strong>, as in step 1. Only <code>E</code> (the middle layer) and <code>y</code> stay as they are (<code>y</code>: the whole cube turned like <code>U</code>, round the yellow–white axis; the right face comes to the front). The sequences, ready to use, are below.</li>
-    <li>Each 3x3 layer is two rows thick, except the middle one. Ignore the colours of the inner row (the one next to the middle); it always turns with its outer row.</li>
-    <li>End with yellow on top again.</li>
-  </ol>
-  <p><strong>The long tiles stay home by themselves.</strong> They sit inside the yellow layer's corner chunks, and two-layer turns move chunks whole. In the corner-twisting step the yellow layer looks broken between corners, as in the beginner guide; it comes back after the last corner.</p>
-  <p><strong>The sequences, two-layer</strong> (the pictures of each case are in the beginner guide):</p>
-  <ul>
-    <li><a href="../beginner-3x3/#middle">Middle layer</a>, edge to the right: <code data-alg="s4-middle-layer-edge-to-the-right:079089b1">Uw Rw Uw' Rw' Uw' Fw' Uw Fw</code>; to the left: <code data-alg="s4-middle-layer-edge-to-the-left:e8cf71eb">Uw' Lw' Uw Lw Uw Fw Uw' Fw'</code></li>
-    <li><a href="../beginner-3x3/#yellow-cross">Top cross</a> (white here): a line: <code data-alg="s4-white-cross-line:849ceb27">Fw Rw Uw Rw' Uw' Fw'</code>; a dot or an L: <code data-alg="s4-white-cross-dot-or:0d6728c5">Fw Uw Rw Uw' Rw' Fw'</code>; the side colours (swap the front and left edges): <code data-alg="s4-white-cross-swap-two-edges:e09a8bad">Rw Uw Rw' Uw Rw Uw2 Rw' Uw</code></li>
-    <li><a href="../beginner-3x3/#corner-places">Top corners to their places</a>: <code data-alg="s4-white-corners-three-round:c2449701">Uw Rw Uw' Lw' Uw Rw' Uw' Lw</code>, or the other way round: <code data-alg="s4-white-corners-three-round-the-other-way:5ff6ba2a">Lw' Uw Rw Uw' Lw Uw Rw' Uw'</code></li>
-    <li><a href="../beginner-3x3/#twist">Turn a top corner</a>: <code data-alg="s4-twist-a-white-corner:460128b8">(Rw' Dw' Rw Dw) ×2</code></li>
-  </ul>
-  <p class="back"><a href="#contents">↑ Contents</a></p>
-
-  <h2 id="step5">Step 5: the small pieces</h2>
-  <p><strong>Goal: solved.</strong> Starts from step 4: the big 3x3 and all 16 long tiles home. Left: the small pieces not on a long tile (12 edge halves, 16 X-centres, 20 T-centres).</p>
-  <ul>
-    <li><strong>5a: the yellow centres.</strong> The 8 small pieces inside the yellow face.</li>
-    <li><strong>5b: the side edges.</strong> The cube turned over: the upper half of each of the 4 side edges.</li>
-    <li><strong>5c: the white edges.</strong> The 8 halves of the white edges, still turned over. Parity can come up here: two halves left swapped (fix: <code>u</code>, then 5b and 5c again).</li>
-    <li><strong>5d: the last centres.</strong> The side faces' centres, filled from the white top; white comes out by itself.</li>
-  </ul>
-  <p class="back"><a href="#contents">↑ Contents</a></p>
-
-  <h3 id="step5a">5a: the yellow centres</h3>
-  <p><strong>Goal: the 8 small pieces inside the yellow face yellow.</strong> Starts from step 4.</p>
-  <ul>
-    <li><strong>Matters:</strong> the 4 X-centres and 4 T-centres around the yellow centre; the 3x3 and the long tiles stay home.</li>
-    <li><strong>Doesn't matter:</strong> which yellow piece is where (they look alike); all the other small pieces.</li>
-  </ul>
-  <figure style="max-width:220px"><img src="img/goal5a.svg?v=1220j" alt="The goal of step 5a: the yellow face all yellow; the 3x3 and the long tiles home; the other small pieces grey: they don't matter yet."><figcaption>The goal of step 5a. Grey: doesn't matter yet.</figcaption></figure>
+  <figure style="max-width:220px"><img src="img/goal4.svg?v=1221z" alt="The goal of step 4: the yellow face all yellow; the yellow layer and the long tiles home; the rest of the 3x3 and the other small pieces grey: they don't matter yet."><figcaption>The goal of step 4. Grey: doesn't matter yet.</figcaption></figure>
   <p>Each sequence moves 3 small pieces of one kind and nothing else: a yellow one up into the top, the top one down.</p>
   <ol>
     <li>Yellow on top. Find a yellow X- or T-centre that isn't on top: on a side face, or on white (tip the top away to see it).</li>
     <li>Turn the whole cube (yellow stays on top) so the piece is on the front, or on white next to the front, where a picture below shows it.</li>
     <li>Look at the top spot the arrow points to. If it is yellow, turn <code>Uw</code> (the top two layers) until it isn't.</li>
     <li>Do the picture's moves.</li>
-    <li>Repeat until the top is all yellow. Then turn <code>Uw</code> until the sides line up.</li>
+    <li>Repeat until the top is all yellow. Then turn <code>Uw</code> until the yellow layer lines up with the side centres.</li>
   </ol>
-  <p>After a <code>Uw</code> turn the sides don't line up; that's fine. The moves are never blocked and keep the 3x3 and the long tiles, with or without a <code>Uw</code> turn first (checked on the model). <strong>Not tried on the real puzzle yet.</strong></p>
+  <p>After a <code>Uw</code> turn the sides don't line up; that's fine. Each sequence moves only its 3 small pieces, so the yellow layer and the long tiles stay home; the unfinished 3x3 below is never in the way (checked on the model, with or without a <code>Uw</code> turn first). <strong>Not tried on the real puzzle yet.</strong></p>
   <p>Four cases to remember: an X-centre and a T-centre on the front, and one of each on white.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <div class="grid2">
-    <figure><img src="img/s5a-x-row4-R.svg?v=1220j" alt="Seen from the front and right; the front is the left half, marked front. Before: a yellow X-centre in row 4 of the front, right of centre; an orange arrow takes it to the top X-centre nearest the front-right corner, which is not yellow. D' r D f' D' r' D f. After: that spot is yellow."><figcaption>X-centre in row 4 of the front, right of centre: <code data-alg="s5a-x-row4-R:60c4e32e">D' r D f' D' r' D f</code></figcaption></figure>
-    <figure><img src="img/s5a-t-row4.svg?v=1220j" alt="Seen from the front and right; the front is the left half, marked front. Before: a yellow T-centre in row 4 of the front, in the middle; an orange arrow takes it to the top T-centre next to the front edge, which is not yellow. D M' D' f D M D' f'. After: that spot is yellow."><figcaption>T-centre in row 4 of the front, in the middle: <code data-alg="s5a-t-row4:266f33a3">D M' D' f D M D' f'</code></figcaption></figure>
+    <figure><img src="img/s5a-x-row4-R.svg?v=1221z" alt="Seen from the front and right; the front is the left half, marked front. Before: a yellow X-centre in row 4 of the front, right of centre; an orange arrow takes it to the top X-centre nearest the front-right corner, which is not yellow. D' r D f' D' r' D f. After: that spot is yellow."><figcaption>X-centre in row 4 of the front, right of centre: <code data-alg="s4-x-row4-R:96f6eab8">D' r D f' D' r' D f</code></figcaption></figure>
+    <figure><img src="img/s5a-t-row4.svg?v=1221z" alt="Seen from the front and right; the front is the left half, marked front. Before: a yellow T-centre in row 4 of the front, in the middle; an orange arrow takes it to the top T-centre next to the front edge, which is not yellow. D M' D' f D M D' f'. After: that spot is yellow."><figcaption>T-centre in row 4 of the front, in the middle: <code data-alg="s4-t-row4:daa4d029">D M' D' f D M D' f'</code></figcaption></figure>
   </div>
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <div class="grid2">
-    <figure><img src="img/s5a-x-white.svg?v=1220j" alt="Seen from the front and right; the front is the left half, marked front. Before: a yellow X-centre on white, nearest the front-left corner (bottom square below, front edge marked); an orange arrow takes it to the top X-centre nearest the front-right corner, which is not yellow. f2 Dw' r Dw f2 Dw' r' Dw. After: that spot is yellow."><figcaption>X-centre on white, nearest the front-left corner: <code data-alg="s5a-x-white:ab01cf5c">f2 Dw' r Dw f2 Dw' r' Dw</code></figcaption></figure>
-    <figure><img src="img/s5a-t-white.svg?v=1220j" alt="Seen from the front and right; the front is the left half, marked front. Before: a yellow T-centre on white, next to the front edge (bottom square below, front edge marked); an orange arrow takes it to the top T-centre next to the front edge, which is not yellow. D2 Lw2 f2 Lw2 D2 Lw2 f2 Lw2. After: that spot is yellow."><figcaption>T-centre on white, next to the front edge: <code data-alg="s5a-t-white:568096b2">D2 Lw2 f2 Lw2 D2 Lw2 f2 Lw2</code></figcaption></figure>
+    <figure><img src="img/s5a-x-white.svg?v=1221z" alt="Seen from the front and right; the front is the left half, marked front. Before: a yellow X-centre on white, nearest the front-left corner (bottom square below, front edge marked); an orange arrow takes it to the top X-centre nearest the front-right corner, which is not yellow. f2 Dw' r Dw f2 Dw' r' Dw. After: that spot is yellow."><figcaption>X-centre on white, nearest the front-left corner: <code data-alg="s4-x-white:e9143922">f2 Dw' r Dw f2 Dw' r' Dw</code></figcaption></figure>
+    <figure><img src="img/s5a-t-white.svg?v=1221z" alt="Seen from the front and right; the front is the left half, marked front. Before: a yellow T-centre on white, next to the front edge (bottom square below, front edge marked); an orange arrow takes it to the top T-centre next to the front edge, which is not yellow. D2 Lw2 f2 Lw2 D2 Lw2 f2 Lw2. After: that spot is yellow."><figcaption>T-centre on white, next to the front edge: <code data-alg="s4-t-white:1abd126c">D2 Lw2 f2 Lw2 D2 Lw2 f2 Lw2</code></figcaption></figure>
   </div>
   <p><strong>Elsewhere on the front</strong> (Boaz's idea): turn the front to bring the piece to a case's spot, do that case, then turn the front back. Turn the case's <code>f</code> the same way as the front: then its last <code>f</code> and the turn back go together, as one <code>Fw</code>.</p>
   <ul>
-    <li>X-centre in row 4, left (<code>F'</code> takes it to row 4, right): <code data-alg="s5a-x-row4-L:fbc129aa">F' D' r D f' D' r' D Fw</code></li>
-    <li>T-centre in row 3, right (<code>F</code> takes it to row 4, middle): <code data-alg="s5a-t-row3-R:f4bcfb68">F D M' D' f D M D' Fw'</code></li>
-    <li>T-centre in row 3, left (<code>F'</code> takes it to row 4, middle; the case's <code>f</code> the other way): <code data-alg="s5a-t-row3-L:fc10b098">F' D M' D' f' D M D' Fw</code></li>
+    <li>X-centre in row 4, left (<code>F'</code> takes it to row 4, right): <code data-alg="s4-x-row4-L:0863c7d9">F' D' r D f' D' r' D Fw</code></li>
+    <li>T-centre in row 3, right (<code>F</code> takes it to row 4, middle): <code data-alg="s4-t-row3-R:31e7545d">F D M' D' f D M D' Fw'</code></li>
+    <li>T-centre in row 3, left (<code>F'</code> takes it to row 4, middle; the case's <code>f</code> the other way): <code data-alg="s4-t-row3-L:ef03165d">F' D M' D' f' D M D' Fw</code></li>
   </ul>
   <div class="grid2">
-    <figure><img src="img/s5a-x-row4-L.svg?v=1220l" alt="Seen from the front and right; the front is the left half. Before: a yellow X-centre in row 4 of the front, left; F' takes it to row 4 right, then the row 4 case takes it to the top spot nearest the front-right corner; its last f and the F that turns the front back join into Fw, which is not yellow (grey). Orange arrow. F' D' r D f' D' r' D Fw. After: that top spot is yellow."><figcaption>X-centre in row 4 of the front, left of centre: <code data-alg="s5a-x-row4-L:fbc129aa">F' D' r D f' D' r' D Fw</code></figcaption></figure>
-    <figure><img src="img/s5a-t-row3-R.svg?v=1220l" alt="Seen from the front and right; the front is the left half. Before: a yellow T-centre in row 3 of the front, right of centre; F takes it to row 4, then the row 4 case takes it to the top spot next to the front edge; its last f' and the F' that turns the front back join into Fw', which is not yellow (grey). Orange arrow. F D M' D' f D M D' Fw'. After: that top spot is yellow."><figcaption>T-centre in row 3 of the front, right of centre: <code data-alg="s5a-t-row3-R:f4bcfb68">F D M' D' f D M D' Fw'</code></figcaption></figure>
+    <figure><img src="img/s5a-x-row4-L.svg?v=1221z" alt="Seen from the front and right; the front is the left half. Before: a yellow X-centre in row 4 of the front, left; F' takes it to row 4 right, then the row 4 case takes it to the top spot nearest the front-right corner; its last f and the F that turns the front back join into Fw, which is not yellow (grey). Orange arrow. F' D' r D f' D' r' D Fw. After: that top spot is yellow."><figcaption>X-centre in row 4 of the front, left of centre: <code data-alg="s4-x-row4-L:0863c7d9">F' D' r D f' D' r' D Fw</code></figcaption></figure>
+    <figure><img src="img/s5a-t-row3-R.svg?v=1221z" alt="Seen from the front and right; the front is the left half. Before: a yellow T-centre in row 3 of the front, right of centre; F takes it to row 4, then the row 4 case takes it to the top spot next to the front edge; its last f' and the F' that turns the front back join into Fw', which is not yellow (grey). Orange arrow. F D M' D' f D M D' Fw'. After: that top spot is yellow."><figcaption>T-centre in row 3 of the front, right of centre: <code data-alg="s4-t-row3-R:31e7545d">F D M' D' f D M D' Fw'</code></figcaption></figure>
   </div>
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <div class="grid2">
-    <figure><img src="img/s5a-t-row3-L.svg?v=1220l" alt="Seen from the front and right; the front is the left half. Before: a yellow T-centre in row 3 of the front, left of centre; F' takes it to row 4, then the row 4 case, with f the other way, takes it to the top spot next to the front edge; its last f and the F that turns the front back join into Fw, which is not yellow (grey). Orange arrow. F' D M' D' f' D M D' Fw. After: that top spot is yellow."><figcaption>T-centre in row 3 of the front, left of centre: <code data-alg="s5a-t-row3-L:fc10b098">F' D M' D' f' D M D' Fw</code></figcaption></figure>
+    <figure><img src="img/s5a-t-row3-L.svg?v=1221z" alt="Seen from the front and right; the front is the left half. Before: a yellow T-centre in row 3 of the front, left of centre; F' takes it to row 4, then the row 4 case, with f the other way, takes it to the top spot next to the front edge; its last f and the F that turns the front back join into Fw, which is not yellow (grey). Orange arrow. F' D M' D' f' D M D' Fw. After: that top spot is yellow."><figcaption>T-centre in row 3 of the front, left of centre: <code data-alg="s4-t-row3-L:ef03165d">F' D M' D' f' D M D' Fw</code></figcaption></figure>
   </div>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
-  <h3 id="step5b">5b: the side edges</h3>
-  <p><strong>Goal: the 4 side edges whole.</strong> Starts from 5a.</p>
+  <h2 id="step5">Step 5: finish the 3x3</h2>
+  <p><strong>Goal: every face like a solved 3x3:</strong> its 4 corners, 4 edge middles and centre all its colour. Starts from step 4: the yellow side done (the yellow layer, the 8 long tiles and the yellow centres home).</p>
+  <ul>
+    <li><strong>Matters:</strong> the 9 tiles on each face.</li>
+    <li><strong>Doesn't matter:</strong> all the other tiles. The long tiles and the yellow centres stay home by themselves.</li>
+  </ul>
+  <figure style="max-width:220px"><img src="img/goal5.svg?v=1221z" alt="The goal of step 5: on every face the corners, edge middles and centre in its colour, and the long tiles home. The small pieces are grey. The bottom face below: its corners, edge middles and centre white."><figcaption>The goal of step 5. The long tiles and the yellow centres are still home.</figcaption></figure>
+  <figure style="max-width:400px"><img src="img/nets3.svg?v=1221z" alt="Two unfolded cubes: the yellow face on top, then orange, blue, red and green in a row, white under blue. Top: now, at the end of step 4: the yellow layer of the big 3x3 with its centres, the centres and the 8 long tiles (orange outline) home are in colour. Bottom: the goal of step 5: on every face the 4 corners, the 4 edge middles and the centre in its colour; the long tiles still home."><figcaption>The whole cube unfolded: where step 5 starts, and its goal. Grey: doesn't matter now.</figcaption></figure>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+  <p><strong>How:</strong></p>
+  <ol>
+    <li><strong>Turn the cube over</strong> like a steering wheel: yellow at the bottom, white on top. The long tiles are now at the bottom too.</li>
+    <li>Do the <a href="../beginner-3x3/">3x3 beginner guide</a>'s steps 3 to 6 (middle layer, top cross, top corners), with <strong>white where it says yellow</strong>.</li>
+    <li><strong>Every letter gets a w</strong>, as in step 1. Only <code>E</code> (the middle layer) and <code>y</code> stay as they are (<code>y</code>: the whole cube turned like <code>U</code>, round the yellow–white axis; the right face comes to the front). The sequences, ready to use, are below.</li>
+    <li>Each 3x3 layer is two rows thick, except the middle one. Ignore the colours of the inner row (the one next to the middle); it always turns with its outer row.</li>
+    <li><strong>Stay turned over</strong> (yellow at the bottom): step 6 starts there.</li>
+  </ol>
+  <p><strong>The long tiles and the yellow centres stay home by themselves.</strong> They sit inside the yellow layer's two rows, and two-layer turns move them with the corners and edge middles. In the corner-twisting step the yellow layer looks broken between corners, as in the beginner guide; it comes back after the last corner.</p>
+  <p><strong>The sequences, two-layer</strong> (the pictures of each case are in the beginner guide):</p>
+  <ul>
+    <li><a href="../beginner-3x3/#middle">Middle layer</a>, edge to the right: <code data-alg="s5-middle-layer-edge-to-the-right:e504d259">Uw Rw Uw' Rw' Uw' Fw' Uw Fw</code>; to the left: <code data-alg="s5-middle-layer-edge-to-the-left:bbc331c3">Uw' Lw' Uw Lw Uw Fw Uw' Fw'</code></li>
+    <li><a href="../beginner-3x3/#yellow-cross">Top cross</a> (white here): a line: <code data-alg="s5-white-cross-line:b9c98bdf">Fw Rw Uw Rw' Uw' Fw'</code>; a dot or an L: <code data-alg="s5-white-cross-dot-or:6f16ec77">Fw Uw Rw Uw' Rw' Fw'</code>; the side colours (swap the front and left edges): <code data-alg="s5-white-cross-swap-two-edges:7489dfe5">Rw Uw Rw' Uw Rw Uw2 Rw' Uw</code></li>
+    <li><a href="../beginner-3x3/#corner-places">Top corners to their places</a>: <code data-alg="s5-white-corners-three-round:c2168d17">Uw Rw Uw' Lw' Uw Rw' Uw' Lw</code>, or the other way round: <code data-alg="s5-white-corners-three-round-the-other-way:6edb08bb">Lw' Uw Rw Uw' Lw Uw Rw' Uw'</code></li>
+    <li><a href="../beginner-3x3/#twist">Turn a top corner</a>: <code data-alg="s5-twist-a-white-corner:b1d159f9">(Rw' Dw' Rw Dw) ×2</code></li>
+  </ul>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+
+  <h2 id="step6">Step 6: the small pieces</h2>
+  <p><strong>Goal: solved.</strong> Starts from step 5, the cube still turned over: the big 3x3, all 16 long tiles and the yellow centres home. Left: the small pieces not on a long tile (12 edge halves, 12 X-centres, 16 T-centres).</p>
+  <ul>
+    <li><strong>6a: the side edges.</strong> The upper half of each of the 4 side edges.</li>
+    <li><strong>6b: the white edges.</strong> The 8 halves of the white edges, still turned over. Parity can come up here: two halves left swapped (fix: <code>u</code>, then 6a and 6b again).</li>
+    <li><strong>6c: the last centres.</strong> The side faces' centres, filled from the white top; white comes out by itself.</li>
+  </ul>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+
+  <h3 id="step6a">6a: the side edges</h3>
+  <p><strong>Goal: the 4 side edges whole.</strong> Starts from step 5, the cube turned over.</p>
   <ul>
     <li><strong>Matters:</strong> the free half of each side edge (the 4 upright edges); the 3x3, the long tiles and the yellow face stay solved.</li>
-    <li><strong>Doesn't matter:</strong> the white edges' halves (5c); the side and white centres.</li>
+    <li><strong>Doesn't matter:</strong> the white edges' halves (6b); the side and white centres.</li>
   </ul>
-  <p><strong>Turn the cube over</strong> like a steering wheel: yellow at the bottom, blue still in front, white on top. The free half of each side edge is now its upper half. The white layer is the store, as in the 3x3 beginner guide's middle layer.</p>
-  <figure style="max-width:220px"><img src="img/goal5b.svg?v=1220m" alt="The goal of step 5b, the cube turned over: yellow at the bottom, white on top; the upper half of each side edge home; the white edges' halves and the centres grey: they don't matter yet."><figcaption>The goal of step 5b, the cube turned over. Grey: doesn't matter yet.</figcaption></figure>
+  <p><strong>The cube is still turned over</strong> from step 5: yellow at the bottom, white on top. The free half of each side edge is now its upper half. The white layer is the store, as in the 3x3 beginner guide's middle layer.</p>
+  <figure style="max-width:220px"><img src="img/goal5b.svg?v=1221z" alt="The goal of step 6a, the cube turned over: yellow at the bottom, white on top; the upper half of each side edge home; the white edges' halves and the centres grey: they don't matter yet."><figcaption>The goal of step 6a, the cube turned over. Grey: doesn't matter yet.</figcaption></figure>
   <ol>
     <li>Find an edge half in the top layer with <strong>no white</strong>. It belongs in a side edge.</li>
     <li>Turn <code>U</code> until its side colour matches the centre below it. Turn the whole cube (yellow stays at the bottom) so that face is in front.</li>
@@ -404,28 +404,28 @@
   <p>The two cases are mirror images. Each moves only 3 edge halves: the one you insert, the one it pushes out, and a third in the white layer. They are never blocked, after any <code>U</code> turn (checked on the model). <strong>Both tried on Boaz's cube (2026-12-20): they work.</strong> Halfway through, after <code>F</code> or <code>F'</code>, a yellow column and a long tile come up to the top; the last turn puts them back.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <div class="grid2">
-    <figure><img src="img/s5b-right.svg?v=1220m" alt="The cube turned over (yellow at the bottom, white on top), seen from the front and right; the front is the left half. Before: an edge half with no white in the top edge in front, left half: blue on the front, the right face's colour on top; it goes to the upper half of the front-right edge (orange arrow). U' f U F' U' f' U F. After: it is home."><figcaption>Top colour is the right face's: to the right: <code data-alg="s5b-right:7082097c">U' f U F' U' f' U F</code></figcaption></figure>
-    <figure><img src="img/s5b-left.svg?v=1220m" alt="The cube turned over (yellow at the bottom, white on top), seen from the front and right; the front is the left half. Before: an edge half with no white in the top edge in front, right half: blue on the front, the left face's colour on top; it goes to the upper half of the front-left edge (orange arrow). U f' U' F U f U' F'. After: it is home."><figcaption>Top colour is the left face's: to the left: <code data-alg="s5b-left:60c763c1">U f' U' F U f U' F'</code></figcaption></figure>
+    <figure><img src="img/s5b-right.svg?v=1220m" alt="The cube turned over (yellow at the bottom, white on top), seen from the front and right; the front is the left half. Before: an edge half with no white in the top edge in front, left half: blue on the front, the right face's colour on top; it goes to the upper half of the front-right edge (orange arrow). U' f U F' U' f' U F. After: it is home."><figcaption>Top colour is the right face's: to the right: <code data-alg="s6a-right:4cbb17a3">U' f U F' U' f' U F</code></figcaption></figure>
+    <figure><img src="img/s5b-left.svg?v=1220m" alt="The cube turned over (yellow at the bottom, white on top), seen from the front and right; the front is the left half. Before: an edge half with no white in the top edge in front, right half: blue on the front, the left face's colour on top; it goes to the upper half of the front-left edge (orange arrow). U f' U' F U f U' F'. After: it is home."><figcaption>Top colour is the left face's: to the left: <code data-alg="s6a-left:08b3dbcc">U f' U' F U f U' F'</code></figcaption></figure>
   </div>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
-  <h3 id="step5c">5c: the white edges</h3>
-  <p><strong>Goal: the 4 white edges whole.</strong> Starts from 5b, the cube still turned over: yellow at the bottom, white on top.</p>
+  <h3 id="step6b">6b: the white edges</h3>
+  <p><strong>Goal: the 4 white edges whole.</strong> Starts from 6a, the cube still turned over: yellow at the bottom, white on top.</p>
   <ul>
     <li><strong>Matters:</strong> both free halves of each white edge (8 halves, all in the top layer); everything solved before stays solved.</li>
-    <li><strong>Doesn't matter:</strong> the side and white centres (5d).</li>
+    <li><strong>Doesn't matter:</strong> the side and white centres (6c).</li>
   </ul>
-  <figure style="max-width:220px"><img src="img/goal5c.svg?v=1221d" alt="The goal of step 5c, the cube held as in 5b: yellow at the bottom, white on top, blue in front. The 4 white edges whole; the side and white centres grey: they don't matter yet."><figcaption>The goal of step 5c. Grey: doesn't matter yet.</figcaption></figure>
-  <p><strong>How it works.</strong> No sequence moves halves inside one edge: each moves 3 halves, in 3 different edges. So the left and right edges are the store, like the white layer in 5b.</p>
+  <figure style="max-width:220px"><img src="img/goal5c.svg?v=1221z" alt="The goal of step 6b, the cube held as in 6a: yellow at the bottom, white on top, blue in front. The 4 white edges whole; the side and white centres grey: they don't matter yet."><figcaption>The goal of step 6b. Grey: doesn't matter yet.</figcaption></figure>
+  <p><strong>How it works.</strong> No sequence moves halves inside one edge: each moves 3 halves, in 3 different edges. So the left and right edges are the store, like the white layer in 6a.</p>
   <ul>
     <li><strong>Part 1:</strong> fill the front and back edges with halves from the store. The sequences never touch the back edge, so turn the cube round and fill the back the same way.</li>
     <li><strong>Part 2:</strong> the store is used up. Turn the cube so the last two edges are in front and behind; a set-up brings their halves to where part 1's sequences work, then undo it.</li>
   </ul>
   <p>The halves of an edge are the pieces with white and the colour of that edge's middle piece. The sequences are never blocked, after any <code>U</code> turn (checked on the model). <strong>Not tried on the real puzzle yet.</strong></p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
-  <h4 id="step5c-part1">Part 1: the front and back edges</h4>
+  <h4 id="step6b-part1">Part 1: the front and back edges</h4>
   <p><strong>Goal: the front and back edges whole.</strong> Doesn't matter yet: the left and right edges' halves.</p>
-  <figure style="max-width:220px"><img src="img/goal5c1.svg?v=1221d" alt="The goal of part 1 of step 5c: the front and back white edges whole; the left and right white edges' halves and the centres grey: they don't matter yet."><figcaption>The goal of part 1. Grey: doesn't matter yet.</figcaption></figure>
+  <figure style="max-width:220px"><img src="img/goal5c1.svg?v=1221z" alt="The goal of part 1 of step 6b: the front and back white edges whole; the left and right white edges' halves and the centres grey: they don't matter yet."><figcaption>The goal of part 1. Grey: doesn't matter yet.</figcaption></figure>
   <ol>
     <li>Find a half of the front or back edge in the <strong>left or right</strong> edge. If it belongs to the back edge, turn the whole cube round (<code>y2</code>: half a turn round the yellow–white axis, yellow stays at the bottom).</li>
     <li>Find its picture below (where it is, and white on top or on the side) and do the moves. The half that was in its place goes out to the store.</li>
@@ -440,23 +440,23 @@
   <p>Two sequences fill the front edge's right half: one for a half in the front half of a side edge, one for a back half. Their mirror images fill the left half.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <div class="grid2">
-    <figure><img src="img/s5c-A.svg?v=1221e" alt="The cube held as in 5b (white on top), seen from the front and right; the front is the left half. Before: a half of the front edge in the left edge, front half, white on top. Arrows show the 3 halves going round: the orange one to the front edge's right half. R' F R f R' F' R f'. After: it is home."><figcaption>White on top, forwards: <code data-alg="s5c-A:5225d370">R' F R f R' F' R f'</code></figcaption></figure>
-    <figure><img src="img/s5c-A2.svg?v=1221e" alt="The cube held as in 5b (white on top), seen from the front and right; the front is the left half. Before: a half of the front edge in the right edge, front half, white on the side. Arrows show the 3 halves going round: the orange one to the front edge's right half. f R' F R f' R' F' R. After: it is home."><figcaption>White on the side, backwards: <code data-alg="s5c-A2:d27515a1">f R' F R f' R' F' R</code></figcaption></figure>
+    <figure><img src="img/s5c-A.svg?v=1221z" alt="The cube held as in 6a (white on top), seen from the front and right; the front is the left half. Before: a half of the front edge in the left edge, front half, white on top. Arrows show the 3 halves going round: the orange one to the front edge's right half. R' F R f R' F' R f'. After: it is home."><figcaption>White on top, forwards: <code data-alg="s6b-A:00c8729b">R' F R f R' F' R f'</code></figcaption></figure>
+    <figure><img src="img/s5c-A2.svg?v=1221z" alt="The cube held as in 6a (white on top), seen from the front and right; the front is the left half. Before: a half of the front edge in the right edge, front half, white on the side. Arrows show the 3 halves going round: the orange one to the front edge's right half. f R' F R f' R' F' R. After: it is home."><figcaption>White on the side, backwards: <code data-alg="s6b-A2:deed243b">f R' F R f' R' F' R</code></figcaption></figure>
   </div>
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <div class="grid2">
-    <figure><img src="img/s5c-B.svg?v=1221e" alt="The cube held as in 5b (white on top), seen from the front and right; the front is the left half. Before: a half of the front edge in the right edge, back half, white on top. Arrows show the 3 halves going round: the orange one to the front edge's right half. L F' L' b L F L' b'. After: it is home."><figcaption>White on top, forwards: <code data-alg="s5c-B:d53053f4">L F' L' b L F L' b'</code></figcaption></figure>
-    <figure><img src="img/s5c-B2.svg?v=1221e" alt="The cube held as in 5b (white on top), seen from the front and right; the front is the left half. Before: a half of the front edge in the left edge, back half, white on the side. Arrows show the 3 halves going round: the orange one to the front edge's right half. b L F' L' b' L F L'. After: it is home."><figcaption>White on the side, backwards: <code data-alg="s5c-B2:3073c811">b L F' L' b' L F L'</code></figcaption></figure>
-    <figure><img src="img/s5c-Am.svg?v=1221e" alt="The cube held as in 5b (white on top), seen from the front and right; the front is the left half. Before: a half of the front edge in the right edge, front half, white on top. Arrows show the 3 halves going round: the orange one to the front edge's left half. L F' L' f' L F L' f. After: it is home."><figcaption>White on top, forwards: <code data-alg="s5c-Am:5839d3fc">L F' L' f' L F L' f</code></figcaption></figure>
-    <figure><img src="img/s5c-Am2.svg?v=1221e" alt="The cube held as in 5b (white on top), seen from the front and right; the front is the left half. Before: a half of the front edge in the left edge, front half, white on the side. Arrows show the 3 halves going round: the orange one to the front edge's left half. f' L F' L' f L F L'. After: it is home."><figcaption>White on the side, backwards: <code data-alg="s5c-Am2:0f58b1b7">f' L F' L' f L F L'</code></figcaption></figure>
+    <figure><img src="img/s5c-B.svg?v=1221z" alt="The cube held as in 6a (white on top), seen from the front and right; the front is the left half. Before: a half of the front edge in the right edge, back half, white on top. Arrows show the 3 halves going round: the orange one to the front edge's right half. L F' L' b L F L' b'. After: it is home."><figcaption>White on top, forwards: <code data-alg="s6b-B:fe4c8546">L F' L' b L F L' b'</code></figcaption></figure>
+    <figure><img src="img/s5c-B2.svg?v=1221z" alt="The cube held as in 6a (white on top), seen from the front and right; the front is the left half. Before: a half of the front edge in the left edge, back half, white on the side. Arrows show the 3 halves going round: the orange one to the front edge's right half. b L F' L' b' L F L'. After: it is home."><figcaption>White on the side, backwards: <code data-alg="s6b-B2:b20d61da">b L F' L' b' L F L'</code></figcaption></figure>
+    <figure><img src="img/s5c-Am.svg?v=1221z" alt="The cube held as in 6a (white on top), seen from the front and right; the front is the left half. Before: a half of the front edge in the right edge, front half, white on top. Arrows show the 3 halves going round: the orange one to the front edge's left half. L F' L' f' L F L' f. After: it is home."><figcaption>White on top, forwards: <code data-alg="s6b-Am:1ee5b9b2">L F' L' f' L F L' f</code></figcaption></figure>
+    <figure><img src="img/s5c-Am2.svg?v=1221z" alt="The cube held as in 6a (white on top), seen from the front and right; the front is the left half. Before: a half of the front edge in the left edge, front half, white on the side. Arrows show the 3 halves going round: the orange one to the front edge's left half. f' L F' L' f L F L'. After: it is home."><figcaption>White on the side, backwards: <code data-alg="s6b-Am2:1ee0cdae">f' L F' L' f L F L'</code></figcaption></figure>
   </div>
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <div class="grid2">
-    <figure><img src="img/s5c-Bm.svg?v=1221e" alt="The cube held as in 5b (white on top), seen from the front and right; the front is the left half. Before: a half of the front edge in the left edge, back half, white on top. Arrows show the 3 halves going round: the orange one to the front edge's left half. R' F R b' R' F' R b. After: it is home."><figcaption>White on top, forwards: <code data-alg="s5c-Bm:e1928d1e">R' F R b' R' F' R b</code></figcaption></figure>
-    <figure><img src="img/s5c-Bm2.svg?v=1221e" alt="The cube held as in 5b (white on top), seen from the front and right; the front is the left half. Before: a half of the front edge in the right edge, back half, white on the side. Arrows show the 3 halves going round: the orange one to the front edge's left half. b' R' F R b R' F' R. After: it is home."><figcaption>White on the side, backwards: <code data-alg="s5c-Bm2:9623c6da">b' R' F R b R' F' R</code></figcaption></figure>
+    <figure><img src="img/s5c-Bm.svg?v=1221z" alt="The cube held as in 6a (white on top), seen from the front and right; the front is the left half. Before: a half of the front edge in the left edge, back half, white on top. Arrows show the 3 halves going round: the orange one to the front edge's left half. R' F R b' R' F' R b. After: it is home."><figcaption>White on top, forwards: <code data-alg="s6b-Bm:61aef5c4">R' F R b' R' F' R b</code></figcaption></figure>
+    <figure><img src="img/s5c-Bm2.svg?v=1221z" alt="The cube held as in 6a (white on top), seen from the front and right; the front is the left half. Before: a half of the front edge in the right edge, back half, white on the side. Arrows show the 3 halves going round: the orange one to the front edge's left half. b' R' F R b R' F' R. After: it is home."><figcaption>White on the side, backwards: <code data-alg="s6b-Bm2:1f018e94">b' R' F R b R' F' R</code></figcaption></figure>
   </div>
   <p class="back"><a href="#contents">↑ Contents</a></p>
-  <h4 id="step5c-part2">Part 2: the left and right edges</h4>
+  <h4 id="step6b-part2">Part 2: the left and right edges</h4>
   <p>Turn the cube (<code>y</code>: like <code>U</code>, round the yellow–white axis; the right face comes to the front) so the last two edges are in front and behind. Their 4 halves are now in these two edges. Look for a <strong>good half</strong> (home) in them; turn the cube round (<code>y2</code>) if needed, so it is at the back.</p>
   <ul>
     <li><strong>Good half at the back right:</strong> fill the front edge's right half. The set-up <code>r' U' r</code> brings the halves round so part 1's front-right sequence works; <code>r' U r</code> undoes it.</li>
@@ -465,35 +465,35 @@
   </ul>
   <p>The same rule: white on top, forwards; on the side, backwards. If at the end two halves are left <strong>swapped</strong>, that's parity: see below.</p>
   <div class="grid2">
-    <figure><img src="img/s5c-S.svg?v=1221e" alt="Part 2: the last two white edges in front and behind, seen from the front and right. Before: the half for the front edge's right half is in the back edge, left half, white on top; the back edge's right half is home. Arrows show the 3 halves going round, the orange one home. r' U' r R' F R f R' F' R f' r' U r. After: it is home."><figcaption>Good half at the back right; back edge, left half, white on top, forwards: <code data-alg="s5c-S:bda821aa">r' U' r R' F R f R' F' R f' r' U r</code></figcaption></figure>
-    <figure><img src="img/s5c-S2.svg?v=1221e" alt="Part 2: the last two white edges in front and behind, seen from the front and right. Before: the half for the front edge's right half is in the front edge, left half, white on the side; the back edge's right half is home. Arrows show the 3 halves going round, the orange one home. r' U' r f R' F R f' R' F' R r' U r. After: it is home."><figcaption>Good half at the back right; front edge, left half, white on the side, backwards: <code data-alg="s5c-S2:21d9ae41">r' U' r f R' F R f' R' F' R r' U r</code></figcaption></figure>
+    <figure><img src="img/s5c-S.svg?v=1221e" alt="Part 2: the last two white edges in front and behind, seen from the front and right. Before: the half for the front edge's right half is in the back edge, left half, white on top; the back edge's right half is home. Arrows show the 3 halves going round, the orange one home. r' U' r R' F R f R' F' R f' r' U r. After: it is home."><figcaption>Good half at the back right; back edge, left half, white on top, forwards: <code data-alg="s6b-S:6b65af2c">r' U' r R' F R f R' F' R f' r' U r</code></figcaption></figure>
+    <figure><img src="img/s5c-S2.svg?v=1221e" alt="Part 2: the last two white edges in front and behind, seen from the front and right. Before: the half for the front edge's right half is in the front edge, left half, white on the side; the back edge's right half is home. Arrows show the 3 halves going round, the orange one home. r' U' r f R' F R f' R' F' R r' U r. After: it is home."><figcaption>Good half at the back right; front edge, left half, white on the side, backwards: <code data-alg="s6b-S2:5bbde412">r' U' r f R' F R f' R' F' R r' U r</code></figcaption></figure>
   </div>
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <div class="grid2">
-    <figure><img src="img/s5c-Sm.svg?v=1221e" alt="Part 2: the last two white edges in front and behind, seen from the front and right. Before: the half for the front edge's left half is in the back edge, right half, white on top; the back edge's left half is home. Arrows show the 3 halves going round, the orange one home. l U l' L F' L' f' L F L' f l U' l'. After: it is home."><figcaption>Good half at the back left; back edge, right half, white on top, forwards: <code data-alg="s5c-Sm:44094e41">l U l' L F' L' f' L F L' f l U' l'</code></figcaption></figure>
-    <figure><img src="img/s5c-Sm2.svg?v=1221e" alt="Part 2: the last two white edges in front and behind, seen from the front and right. Before: the half for the front edge's left half is in the front edge, right half, white on the side; the back edge's left half is home. Arrows show the 3 halves going round, the orange one home. l U l' f' L F' L' f L F L' l U' l'. After: it is home."><figcaption>Good half at the back left; front edge, right half, white on the side, backwards: <code data-alg="s5c-Sm2:99696789">l U l' f' L F' L' f L F L' l U' l'</code></figcaption></figure>
+    <figure><img src="img/s5c-Sm.svg?v=1221e" alt="Part 2: the last two white edges in front and behind, seen from the front and right. Before: the half for the front edge's left half is in the back edge, right half, white on top; the back edge's left half is home. Arrows show the 3 halves going round, the orange one home. l U l' L F' L' f' L F L' f l U' l'. After: it is home."><figcaption>Good half at the back left; back edge, right half, white on top, forwards: <code data-alg="s6b-Sm:73b7682d">l U l' L F' L' f' L F L' f l U' l'</code></figcaption></figure>
+    <figure><img src="img/s5c-Sm2.svg?v=1221e" alt="Part 2: the last two white edges in front and behind, seen from the front and right. Before: the half for the front edge's left half is in the front edge, right half, white on the side; the back edge's left half is home. Arrows show the 3 halves going round, the orange one home. l U l' f' L F' L' f L F L' l U' l'. After: it is home."><figcaption>Good half at the back left; front edge, right half, white on the side, backwards: <code data-alg="s6b-Sm2:1560a97e">l U l' f' L F' L' f L F L' l U' l'</code></figcaption></figure>
   </div>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
-  <h4 id="step5c-parity">Parity: two halves swapped</h4>
-  <p>At the end of 5c, two white halves may be left <strong>swapped</strong>: in one edge (it looks flipped in the middle) or in two different edges. No 3-cycle can fix that.</p>
+  <h4 id="step6b-parity">Parity: two halves swapped</h4>
+  <p>At the end of 6b, two white halves may be left <strong>swapped</strong>: in one edge (it looks flipped in the middle) or in two different edges. No 3-cycle can fix that.</p>
   <ol>
-    <li>Turn <code data-alg="s5c-parity:f58ec565">u</code> once (the second layer from the top, turned like <code>U</code>). It moves no long tile and nothing of the 3x3 or the yellow face, only the 4 side halves from 5b (and centres, which don't matter until 5d).</li>
-    <li>Do <a href="#step5b">5b</a> again: put the 4 side halves back.</li>
-    <li>Do 5c again, from part 1. This time nothing is left swapped.</li>
+    <li>Turn <code data-alg="s6b-parity:0d9ee914">u</code> once (the second layer from the top, turned like <code>U</code>). It moves no long tile and nothing of the 3x3 or the yellow face, only the 4 side halves from 6a (and centres, which don't matter until 6c).</li>
+    <li>Do <a href="#step6a">6a</a> again: put the 4 side halves back.</li>
+    <li>Do 6b again, from part 1. This time nothing is left swapped.</li>
   </ol>
-  <p>No new sequence to learn. On the model, 5b takes 5 cases after <code>u</code>, and then 5c always ends with nothing swapped (checked on 60 parity mixes). <strong>Not tried on the real puzzle yet.</strong></p>
-  <figure style="max-width:600px"><img src="img/s5c-parity.svg?v=1221h" alt="The cube held as in 5c (white on top), three pictures. First: the 4 white edges done except two halves of the front edge, swapped (orange outline). u turns the second layer from the top (dark arrow): the 4 side halves from 5b move round (thick outline). Then 5b again and 5c again, by their recipes: everything solved, nothing swapped."><figcaption>Two halves swapped: <code>u</code>, then 5b and 5c again.</figcaption></figure>
+  <p>No new sequence to learn. On the model, 6a takes 5 cases after <code>u</code>, and then 6b always ends with nothing swapped (checked on 60 parity mixes). <strong>Not tried on the real puzzle yet.</strong></p>
+  <figure style="max-width:600px"><img src="img/s5c-parity.svg?v=1221z" alt="The cube held as in 6b (white on top), three pictures. First: the 4 white edges done except two halves of the front edge, swapped (orange outline). u turns the second layer from the top (dark arrow): the 4 side halves from 6a move round (thick outline). Then 6a again and 6b again, by their recipes: everything solved, nothing swapped."><figcaption>Two halves swapped: <code>u</code>, then 6a and 6b again.</figcaption></figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
-  <h3 id="step5d">5d: the last centres</h3>
-  <p><strong>Goal: solved.</strong> Starts from 5c, the cube still turned over: yellow at the bottom, white on top.</p>
+  <h3 id="step6c">6c: the last centres</h3>
+  <p><strong>Goal: solved.</strong> Starts from 6b, the cube still turned over: yellow at the bottom, white on top.</p>
   <ul>
     <li><strong>Matters:</strong> the 5 small centres left on each side face (row 2: two X and a T; row 3: two T). White comes out by itself.</li>
     <li><strong>Doesn't matter:</strong> which piece of a colour is where (they look alike). No parity here.</li>
   </ul>
-  <figure style="max-width:220px"><img src="img/goal5d.svg?v=1221f" alt="The goal of step 5d, the cube held as in 5c (white on top): solved."><figcaption>The goal of step 5d: solved.</figcaption></figure>
-  <p><strong>How it works.</strong> The white top is the store, like the white layer in 5b. Fill the side faces one at a time from the top. Each sequence drops a piece from the top into one spot of the front and sends the front's wrong piece up. When the 4 side faces are done, the 8 pieces left on top are the white ones.</p>
+  <figure style="max-width:220px"><img src="img/goal5d.svg?v=1221z" alt="The goal of step 6c, the cube held as in 6b (white on top): solved."><figcaption>The goal of step 6c: solved.</figcaption></figure>
+  <p><strong>How it works.</strong> The white top is the store, like the white layer in 6a. Fill the side faces one at a time from the top. Each sequence drops a piece from the top into one spot of the front and sends the front's wrong piece up. When the 4 side faces are done, the 8 pieces left on top are the white ones.</p>
   <p><strong>The pattern.</strong> All five have one shape: <code>U</code>, <code>f</code>, turn the row's layer, <code>f'</code>, <code>U'</code>, <code>f</code>, the layer back, <code>f'</code>. Row 2's layer is <code>u</code>, row 3's is <code>E</code>. The T in the middle of row 2 uses <code>S</code> (the middle layer) in place of <code>f</code>. The right-hand cases are mirror images of the left.</p>
   <ol>
     <li>Hold white on top, a side face in front. Its colour is its centre's.</li>
@@ -505,26 +505,26 @@
   <p>Each sequence moves only 3 centres: one on the front, two on top. Never blocked, after any <code>U</code> turn (checked on the model). <strong>Not tried on the real puzzle yet.</strong></p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <div class="grid2">
-    <figure><img src="img/s5d-x.svg?v=1221f" alt="The cube held as in 5c (white on top), seen from the front and right; the front is the left half. Before: a piece of the front's colour in the top's X next to the front edge, left; a wrong piece in the front's x-centre, row 2, left. Arrows: the top piece drops into the spot (orange), the wrong piece goes up to the top. U f u' f' U' f u f'. After: the spot has the front's colour."><figcaption>X-centre, row 2, left, from the top's X next to the front edge, left: <code data-alg="s5d-x:81050794">U f u' f' U' f u f'</code></figcaption></figure>
-    <figure><img src="img/s5d-x-mirror.svg?v=1221f" alt="The cube held as in 5c (white on top), seen from the front and right; the front is the left half. Before: a piece of the front's colour in the top's X next to the front edge, right; a wrong piece in the front's x-centre, row 2, right. Arrows: the top piece drops into the spot (orange), the wrong piece goes up to the top. U' f' u f U f' u' f. After: the spot has the front's colour."><figcaption>X-centre, row 2, right (mirror), from the top's X next to the front edge, right: <code data-alg="s5d-x-mirror:384f8e33">U' f' u f U f' u' f</code></figcaption></figure>
+    <figure><img src="img/s5d-x.svg?v=1221z" alt="The cube held as in 6b (white on top), seen from the front and right; the front is the left half. Before: a piece of the front's colour in the top's X next to the front edge, left; a wrong piece in the front's x-centre, row 2, left. Arrows: the top piece drops into the spot (orange), the wrong piece goes up to the top. U f u' f' U' f u f'. After: the spot has the front's colour."><figcaption>X-centre, row 2, left, from the top's X next to the front edge, left: <code data-alg="s6c-x:47806623">U f u' f' U' f u f'</code></figcaption></figure>
+    <figure><img src="img/s5d-x-mirror.svg?v=1221z" alt="The cube held as in 6b (white on top), seen from the front and right; the front is the left half. Before: a piece of the front's colour in the top's X next to the front edge, right; a wrong piece in the front's x-centre, row 2, right. Arrows: the top piece drops into the spot (orange), the wrong piece goes up to the top. U' f' u f U f' u' f. After: the spot has the front's colour."><figcaption>X-centre, row 2, right (mirror), from the top's X next to the front edge, right: <code data-alg="s6c-x-mirror:28850bae">U' f' u f U f' u' f</code></figcaption></figure>
   </div>
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <div class="grid2">
-    <figure><img src="img/s5d-t-row-3.svg?v=1221f" alt="The cube held as in 5c (white on top), seen from the front and right; the front is the left half. Before: a piece of the front's colour in the top's T next to the front edge; a wrong piece in the front's t-centre, row 3, left. Arrows: the top piece drops into the spot (orange), the wrong piece goes up to the top. U f E f' U' f E' f'. After: the spot has the front's colour."><figcaption>T-centre, row 3, left, from the top's T next to the front edge: <code data-alg="s5d-t-row-3:16581aa4">U f E f' U' f E' f'</code></figcaption></figure>
-    <figure><img src="img/s5d-t-row-3-mirror.svg?v=1221f" alt="The cube held as in 5c (white on top), seen from the front and right; the front is the left half. Before: a piece of the front's colour in the top's T next to the front edge; a wrong piece in the front's t-centre, row 3, right. Arrows: the top piece drops into the spot (orange), the wrong piece goes up to the top. U' f' E' f U f' E f. After: the spot has the front's colour."><figcaption>T-centre, row 3, right (mirror), from the top's T next to the front edge: <code data-alg="s5d-t-row-3-mirror:3e5e47aa">U' f' E' f U f' E f</code></figcaption></figure>
-    <figure><img src="img/s5d-t-row-2.svg?v=1221f" alt="The cube held as in 5c (white on top), seen from the front and right; the front is the left half. Before: a piece of the front's colour in the top's left T; a wrong piece in the front's t-centre, row 2, middle. Arrows: the top piece drops into the spot (orange), the wrong piece goes up to the top. U S u' S' U' S u S'. After: the spot has the front's colour."><figcaption>T-centre, row 2, middle, from the top's left T: <code data-alg="s5d-t-row-2:11388799">U S u' S' U' S u S'</code></figcaption></figure>
+    <figure><img src="img/s5d-t-row-3.svg?v=1221z" alt="The cube held as in 6b (white on top), seen from the front and right; the front is the left half. Before: a piece of the front's colour in the top's T next to the front edge; a wrong piece in the front's t-centre, row 3, left. Arrows: the top piece drops into the spot (orange), the wrong piece goes up to the top. U f E f' U' f E' f'. After: the spot has the front's colour."><figcaption>T-centre, row 3, left, from the top's T next to the front edge: <code data-alg="s6c-t-row-3:fb59f428">U f E f' U' f E' f'</code></figcaption></figure>
+    <figure><img src="img/s5d-t-row-3-mirror.svg?v=1221z" alt="The cube held as in 6b (white on top), seen from the front and right; the front is the left half. Before: a piece of the front's colour in the top's T next to the front edge; a wrong piece in the front's t-centre, row 3, right. Arrows: the top piece drops into the spot (orange), the wrong piece goes up to the top. U' f' E' f U f' E f. After: the spot has the front's colour."><figcaption>T-centre, row 3, right (mirror), from the top's T next to the front edge: <code data-alg="s6c-t-row-3-mirror:b6073b4c">U' f' E' f U f' E f</code></figcaption></figure>
+    <figure><img src="img/s5d-t-row-2.svg?v=1221z" alt="The cube held as in 6b (white on top), seen from the front and right; the front is the left half. Before: a piece of the front's colour in the top's left T; a wrong piece in the front's t-centre, row 2, middle. Arrows: the top piece drops into the spot (orange), the wrong piece goes up to the top. U S u' S' U' S u S'. After: the spot has the front's colour."><figcaption>T-centre, row 2, middle, from the top's left T: <code data-alg="s6c-t-row-2:c5adda76">U S u' S' U' S u S'</code></figcaption></figure>
   </div>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h2 id="sources">Sources</h2>
   <ul>
-    <li><strong>Steps 1 and 4</strong> are the <a href="../beginner-3x3/">3x3 beginner guide</a>, with two-layer turns. The model checks that this solves the frame of 200 random scrambles and that no long tile blocks a turn; that each of its sequences, two-layer, does the same to the big 3x3; and that the 8 edge-half tiles stay home through step 4.</li>
+    <li><strong>Steps 1 and 5</strong> are the <a href="../beginner-3x3/">3x3 beginner guide</a>, with two-layer turns. The model checks that this solves the frame of 200 random scrambles and that no long tile blocks a turn; that each of its sequences, two-layer, does the same to the big 3x3; and that the 8 edge-half tiles and the yellow centres stay home through step 5.</li>
     <li><strong>The plan</strong> (yellow layer first, then the long tiles up, then the rest) is Boaz's, from solving his puzzle (December 2026).</li>
-    <li><strong>Step 3's swaps</strong> were found with the model (a search for the shortest moves that swap two of these tiles and keep the 3x3; a second search, keeping only the yellow layer, found nothing shorter, and found the two-swaps-at-once). The model checks that each keeps the 3x3, swaps only its tiles and is never blocked, that the rule above solves all 576 orders of the tiles, and that doing them before the 3x3 is finished changes nothing else (the long tiles stay home through step 4).</li>
-    <li><strong>Step 5a's moves</strong> were found with the model (a search for short sequences that move three centres and avoid the blocked turns). The model checks that each moves only its three pieces and is never blocked, after any <code>Uw</code> turn, and that the recipe makes the yellow face yellow on 60 mixes.</li>
-    <li><strong>Step 5b</strong>: turning the cube over and doing the 4 side edges first, as two cases, is Boaz's idea. The two sequences were found with the model (a search for short sequences that move three edge halves and keep everything else); the model checks that each moves only its three pieces, is never blocked after any <code>U</code> turn, and that the recipe puts the 4 side halves home on 60 mixes.</li>
-    <li><strong>Step 5c</strong>: filling one edge at a time is Boaz's idea. The sequences were found with the model (a search for short sequences that move only white edge halves: each is "set up, inner turn, undo" and moves 3 halves in 3 different edges). The model checks that each moves only its three halves, is never blocked after any <code>U</code> turn, and that the recipe solves all 20160 arrangements of the 8 halves that have no parity. The parity fix (<code>u</code>, then 5b and 5c again) uses no new sequence: <code>u</code> is the one inner-layer quarter turn no long tile blocks here; the usual big-cube parity sequence starts with <code>r2</code> and is then blocked at <code>U2</code>.</li>
-    <li><strong>Step 5d</strong>: using the white top as the store is the same idea as Boaz's for 5b. The five sequences were found with the model (a search for short sequences that move 3 centres: one on the front, two on top). The model checks that each moves only those 3, is never blocked after any <code>U</code> turn, and that the recipe solves the 28 centres on 60 mixes.</li>
+    <li><strong>Step 3's swaps</strong> were found with the model (a search for the shortest moves that swap two of these tiles and keep the 3x3; a second search, keeping only the yellow layer, found nothing shorter, and found the two-swaps-at-once). The model checks that each keeps the 3x3, swaps only its tiles and is never blocked, that the rule above solves all 576 orders of the tiles, and that doing them before the 3x3 is finished changes nothing else (the long tiles stay home through step 5).</li>
+    <li><strong>Step 4's moves</strong> were found with the model (a search for short sequences that move three centres and avoid the blocked turns). The model checks that each moves only its three pieces and is never blocked, after any <code>Uw</code> turn, and that the recipe makes the yellow face yellow on 60 mixes, also before the 3x3 is finished (40 mixes), and that finishing the 3x3 then keeps it.</li>
+    <li><strong>Step 6a</strong>: turning the cube over and doing the 4 side edges first, as two cases, is Boaz's idea. The two sequences were found with the model (a search for short sequences that move three edge halves and keep everything else); the model checks that each moves only its three pieces, is never blocked after any <code>U</code> turn, and that the recipe puts the 4 side halves home on 60 mixes.</li>
+    <li><strong>Step 6b</strong>: filling one edge at a time is Boaz's idea. The sequences were found with the model (a search for short sequences that move only white edge halves: each is "set up, inner turn, undo" and moves 3 halves in 3 different edges). The model checks that each moves only its three halves, is never blocked after any <code>U</code> turn, and that the recipe solves all 20160 arrangements of the 8 halves that have no parity. The parity fix (<code>u</code>, then 6a and 6b again) uses no new sequence: <code>u</code> is the one inner-layer quarter turn no long tile blocks here; the usual big-cube parity sequence starts with <code>r2</code> and is then blocked at <code>U2</code>.</li>
+    <li><strong>Step 6c</strong>: using the white top as the store is the same idea as Boaz's for 6a. The five sequences were found with the model (a search for short sequences that move 3 centres: one on the front, two on top). The model checks that each moves only those 3, is never blocked after any <code>U</code> turn, and that the recipe solves the 28 centres on 60 mixes.</li>
     <li><strong>Bandaged cubes</strong> in general: Rubik's wiki, <a href="https://rubiks.fandom.com/wiki/Bandaged_Cube">Bandaged Cube</a>.</li>
     <li><strong>The solved layout</strong> (top two rows of each side face): the maker's picture of the solved puzzle, Calvin's Puzzle 5x5x5 Bandage Cube B455. The model was also checked on Boaz's puzzle: 26 of 26 turn tests (which layers turn, which are blocked) came out as the model said.</li>
   </ul>

@@ -415,17 +415,19 @@ def step2(r, limit=60):
 
 
 def step4(r):
-    """Page step 4 (since 2026-12-21): finish the 3x3; the tiles must stay home."""
+    """Page step 5 (since 2026-12-21): finish the 3x3; the tiles and the yellow centres must stay home."""
     seq = beginner_moves(r.st, ["solve"])
-    r.play(seq, "4", trailing=("Uw", "Dw"))
+    r.play(seq, "5", trailing=("Uw", "Dw"))
     for t in m.WHOLE_TURNS:
         if m.frame_ok(m.run(t, r.st) if t else r.st):
             r.turn(t)
             break
     else:
-        raise Fail("step 4: the 3x3 is not solved")
+        raise Fail("step 5: the 3x3 is not solved")
     if down(r.st) or tiles_home(r.st) < 8:
-        raise Fail("step 4: a long tile left its home")
+        raise Fail("step 5: a long tile left its home")
+    if sum(m.on_top(r.st, p) for p in m.TOP_CENTRES) < len(m.TOP_CENTRES):
+        raise Fail("step 5: a yellow centre left the yellow face")
 
 
 TILE_ST = [i for p, q in m.EDGE_TILES for x in (p, q) for i in m.PIECE_ST[x]]
@@ -452,11 +454,14 @@ def aligned(st, turns, ok):
 
 
 def step5a(r):
+    """Page step 4 (since 2026-12-21): the yellow centres, before the 3x3 is finished: keep the yellow
+    layer and the tiles home (lined up by a Uw turn)."""
+    base = lambda s: yellow_ok(s) and all(s[i] == i for i in TILE_ST)  # noqa: E731
     def keep(st):
-        return aligned(st, UWT, lambda s: m.frame_ok(s) and all(s[i] == i for i in TILE_ST)) is not None
-    greedy(r, "5a", lambda st: sum(m.on_top(st, p) for p in m.TOP_CENTRES), keep, len(m.TOP_CENTRES))
-    u = aligned(r.st, UWT, lambda s: m.frame_ok(s) and all(s[i] == i for i in TILE_ST))
-    r.play(u, "5a", trailing=("Uw",))
+        return aligned(st, UWT, base) is not None
+    greedy(r, "4", lambda st: sum(m.on_top(st, p) for p in m.TOP_CENTRES), keep, len(m.TOP_CENTRES))
+    u = aligned(r.st, UWT, base)
+    r.play(u, "4", trailing=("Uw",))
 
 
 SLOTS5C = list(m.SLOT5C.values())
@@ -478,11 +483,11 @@ def keep_except(st, free):
 
 def step5b(r):
     score = lambda st: max(sum(all(st[i] == s[i] for i in m.PIECE_ST[p]) for p in SIDE5B) for s in S0U)
-    greedy(r, "5b", score, lambda st: keep_except(st, set(SIDE5B) | set(SLOTS5C)), len(SIDE5B))
+    greedy(r, "6a", score, lambda st: keep_except(st, set(SIDE5B) | set(SLOTS5C)), len(SIDE5B))
     u = aligned(r.st, UT, keep5c)          # the white layer lined up: as 5c starts
     if u is None:
         raise Fail("step 5b: the cube doesn't line up")
-    r.play(u, "5b", trailing=("U",))
+    r.play(u, "6a", trailing=("U",))
 
 
 def score5c(st):
@@ -495,11 +500,11 @@ def keep5c(st):
 
 def step5c(r, parity_done=False):
     try:
-        greedy(r, "5c", score5c, keep5c, 8)
+        greedy(r, "6b", score5c, keep5c, 8)
     except Stuck:
-        if parity_done or score5c(r.st) != 6 or not m.white_parity(r.st, S0) or "s5c-parity" not in BY_ID:
+        if parity_done or score5c(r.st) != 6 or not m.white_parity(r.st, S0) or "s6b-parity" not in BY_ID:
             raise
-        r.play(BY_ID["s5c-parity"]["moves"], "5c", ["s5c-parity"])
+        r.play(BY_ID["s6b-parity"]["moves"], "6b", ["s6b-parity"])
         step5b(r)
         step5c(r, True)
 
@@ -512,15 +517,17 @@ OTHER_ST = [i for p in NONCENTRE for i in m.PIECE_ST[p]]
 def step5d(r):
     score = lambda st: sum(m.STICKERS[st[i]][1] == m.STICKERS[S0[i]][1] for i in SIDE_CENTRE_ST)
     keep = lambda st: any(all(st[i] == s[i] for i in OTHER_ST) for s in S0U)
-    greedy(r, "5d", score, keep, len(SIDE_CENTRE_ST), limit=80)
+    greedy(r, "6c", score, keep, len(SIDE_CENTRE_ST), limit=80)
     u = aligned(r.st, UT, m.solved)
     if u is None:
         raise Fail("step 5d: not solved after any U turn")
-    r.play(u, "5d", trailing=("U",))
+    r.play(u, "6c", trailing=("U",))
 
 
-STEPS = [("1", step1), ("2", step2), ("3", step3), ("4", step4), ("5a", step5a),
-         ("hold", lambda r: r.turn(m.HOLD5B)), ("5b", step5b), ("5c", step5c), ("5d", step5d)]
+# Page order since 2026-12-21 (Boaz): 1, 2, 3 tiles home, 4 yellow centres (step5a below), 5 finish the
+# 3x3 (step4 below), then 6a-6c turned over (step5b-step5d below). Function names are the old ones.
+STEPS = [("1", step1), ("2", step2), ("3", step3), ("4", step5a), ("5", step4),
+         ("hold", lambda r: r.turn(m.HOLD5B)), ("6a", step5b), ("6b", step5c), ("6c", step5d)]
 
 
 def follow(st):
@@ -541,17 +548,17 @@ def follow(st):
 def tiles_up_mix(rng):
     """The 8 edge-half tiles up; everything else mixed with page algs and two-layer turns."""
     st = m.SOLVED
-    later = [c for c in ALLOWED if c["step"] in ("3", "5a", "5b", "5c", "5d")]
+    later = [c for c in ALLOWED if c["step"] in ("3", "4", "6a", "6b", "6c")]
     for _ in range(30):
         c = rng.choice(later)
         hold = m.HOLD5B if c["conditions"]["hold"] == "white up" else ""
         t = rng.choice(YT)
-        u = rng.choice(UT) if c["step"] in ("5b", "5d") else ""
+        u = rng.choice(UT) if c["step"] in ("6a", "6c") else ""
         seq = join(hold, t, u, c["moves"], inv(t), inv(hold))
         if m.legal(seq, st, m.BARS):
             st = m.run(seq, st)
-    if rng.random() < 0.5 and "s5c-parity" in BY_ID:
-        st = m.run(join(m.HOLD5B, BY_ID["s5c-parity"]["moves"], inv(m.HOLD5B)), st)
+    if rng.random() < 0.5 and "s6b-parity" in BY_ID:
+        st = m.run(join(m.HOLD5B, BY_ID["s6b-parity"]["moves"], inv(m.HOLD5B)), st)
     turns = [f + "w" + s for f in "UDRLFB" for s in ("", "'", "2")] + [x + s for x in "MES" for s in ("", "'", "2")]
     st = m.run(" ".join(rng.choice(turns) for _ in range(40)), st)
     w = rng.choice(m.WHOLE_TURNS)
