@@ -29,6 +29,8 @@ You work on **step 2 of the bandaged 5x5 guide only**, in the repository `boazna
 
 **What the reader does (the loop, said once at the top of step 2):** hold yellow on top; look at Picture 1, turn the whole cube (`y`) and the bottom (`Dw`) to see if the cube can look like it; no match or a tile in a red outline: next picture; a match with the red outlines clear: do its moves; then look again from Picture 1. Done when 8 tiles are up. Boaz wants to be able to solve **by the document only**.
 
+**Marks in each picture** (`figures.list_fig`): cyan bold outline = the empty places, where tiles go (Boaz asked, 2026-12-21); red = where another tile would block; orange = the tiles the moves take somewhere. Rebuild the page part with `python3 tools/bandaged-5x5/step2_list_page.py <v> "<check sentence only; the tool adds 'Not confirmed… send a photo'>"` (now `?v=1221c`).
+
 **The pictures** (`model.STEP2_LIST`; label measured on real cubes):
 
 | # | label | ids (moves) |
