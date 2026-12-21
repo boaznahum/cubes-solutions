@@ -1,0 +1,205 @@
+"""Makes a short video from a script file (see step1.txt for the commands).
+
+    python3 make.py step1.txt            # writes step1.mp4 next to it
+    python3 make.py step1.txt --check    # only checks the moves, no video
+
+Needs Pillow and ffmpeg. Every turn is checked on ../../../guides/bandaged-5x5/model.py.
+"""
+import math
+import os
+import subprocess
+import sys
+
+from PIL import Image, ImageDraw, ImageFont
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, "..", "..", "..", "guides", "bandaged-5x5"))
+SCRIPT, CHECK = os.path.abspath(sys.argv[1]), "--check" in sys.argv
+sys.argv = sys.argv[:1]
+import model as M  # noqa: E402
+
+W, H, FPS, SS = 1280, 720, 30, 2          # SS: drawn this much bigger, then shrunk (smooth edges)
+BG, INK, MUTED, BODY, HOT = "#fbfaf7", "#1f1f1c", "#6b6a64", "#26262a", "#1f62c8"
+HEX = {"U": "#f2d21b", "D": "#ffffff", "F": "#2f7fd0", "B": "#2fa35f", "R": "#d8312c", "L": "#f08236"}
+GREY = "#a9a7a0"
+OX, OY, S = W / 2, 325, 42                # the cube: middle and size
+C30 = math.cos(math.radians(30))
+YTEXT = "y: the whole cube turned like U, round the yellow-white axis: the right face comes to the front"
+
+TOP = {p for p in M.POSITIONS if p[1] == 2 and M.kind(p) in ("corner", "midge")}
+YELLOW = TOP | {b for a, b in M.BARS if a in TOP} | {p for p in M.POSITIONS if M.kind(p) == "centre"}
+
+
+def font(size, bold=False):
+    names = ["Inter-Bold.otf" if bold else "Inter-Regular.otf",
+             "DejaVuSans-Bold.ttf" if bold else "DejaVuSans.ttf"]
+    for n in names:
+        try:
+            return ImageFont.truetype(n, size * SS)
+        except OSError:
+            pass
+    return ImageFont.load_default(size * SS)
+
+
+F_TITLE, F_TEXT, F_MOVE, F_SMALL = font(38, True), font(29), font(34, True), font(20)
+
+
+def spin(v, ax, a):
+    i, j = [(1, 2), (2, 0), (0, 1)][ax]
+    v = list(v)
+    v[i], v[j] = v[i] * math.cos(a) - v[j] * math.sin(a), v[i] * math.sin(a) + v[j] * math.cos(a)
+    return v
+
+
+def proj(v):
+    x, y, z = v
+    return (OX + (x - z) * C30 * S) * SS, (OY + ((x + z) / 2 - y) * S) * SS
+
+
+def box(lo, hi):
+    """The six sides of a box: (normal, corners)."""
+    for ax in range(3):
+        for side in (-1, 1):
+            n = [0, 0, 0]
+            n[ax] = side
+            u, v = [k for k in range(3) if k != ax]
+            q = []
+            for a, b in ((0, 0), (1, 0), (1, 1), (0, 1)):
+                c = [0, 0, 0]
+                c[ax], c[u], c[v] = (hi if side > 0 else lo)[ax], (lo, hi)[a][u], (lo, hi)[b][v]
+                q.append(c)
+            yield n, q
+
+
+def tiles(state):
+    """The stickers as (cells, normal, home sticker); a long tile is one tile of two cells."""
+    loc, used, out = M.where(state), set(), []
+    for a, b in M.BARS:
+        for i in M.PIECE_ST[loc[a]]:
+            n = M.STICKERS[i][1]
+            j = M.SIDX.get((loc[b], n))
+            if j is not None:
+                used |= {i, j}
+                out.append(((loc[a], loc[b]), n, state[i]))
+    return out + [((p,), n, state[i]) for i, (p, n) in enumerate(M.STICKERS) if i not in used]
+
+
+def draw_cube(d, state, colour, move=None, part=0.0):
+    ax, layers, k = M.move_spec(move) if move else (0, frozenset(range(-2, 3)), 0)
+    quarter = k - 4 if k == 3 else k
+    if move and move.endswith("2"):       # a half turn goes the way the plain letter does
+        quarter = 2 if M.move_spec(move[:-1])[2] == 1 else -2
+    ang = quarter * math.pi / 2 * part
+    slabs = []                             # runs of layers that move together, far to near
+    for c in range(-2, 3):
+        if slabs and (c in layers) == slabs[-1][1]:
+            slabs[-1][0].append(c)
+        else:
+            slabs.append([[c], c in layers])
+    ts = tiles(state)
+    for cs, turning in slabs:
+        a = ang if turning else 0
+        lo, hi = [-2.5] * 3, [2.5] * 3
+        lo[ax], hi[ax] = cs[0] - 0.5, cs[-1] + 0.5
+        for n, q in box(lo, hi):
+            if sum(spin(n, ax, a)) > 1e-6:
+                d.polygon([proj(spin(c, ax, a)) for c in q], fill=BODY)
+        for cells, n, home in ts:
+            if cells[0][ax] not in cs or sum(spin(n, ax, a)) <= 1e-6:
+                continue
+            lo2 = [min(c[i] for c in cells) - 0.44 + 0.94 * n[i] for i in range(3)]
+            hi2 = [max(c[i] for c in cells) + 0.44 + 0.06 * n[i] for i in range(3)]
+            for i in range(3):
+                if n[i]:
+                    lo2[i] = hi2[i] = cells[0][i] + 0.5 * n[i]
+            q = next(q for m, q in box(lo2, hi2) if m == list(n))
+            hp, hn = M.STICKERS[home]
+            fill = HEX[M.FACE_OF[hn]] if colour == "all" or hp in YELLOW else GREY
+            d.polygon([proj(spin(c, ax, a)) for c in q], fill=fill)
+
+
+def centred(d, y, s, f, fill=INK):
+    d.text((W / 2 * SS, y * SS), s, font=f, fill=fill, anchor="mm")
+
+
+def frame(sc, move=None, part=0.0):
+    im = Image.new("RGB", (W * SS, H * SS), BG)
+    d = ImageDraw.Draw(im)
+    centred(d, 42, sc["title"], F_TITLE)
+    draw_cube(d, sc["state"], sc["colour"], move, part)
+    d.text(((OX - 3.6 * S) * SS, (OY + 4.6 * S) * SS), "front", font=F_SMALL, fill=MUTED, anchor="mm")
+    if sc["moves"]:                        # the moves, the one being done in blue
+        gap = 14 * SS
+        ws = [d.textlength(t, font=F_MOVE) for t in sc["moves"]]
+        x = (W * SS - sum(ws) - gap * (len(ws) - 1)) / 2
+        for i, (t, w) in enumerate(zip(sc["moves"], ws)):
+            d.text((x, 578 * SS), t, font=F_MOVE, fill=HOT if i == sc["at"] else INK if i > sc["at"] else GREY,
+                   anchor="lm")
+            x += w + gap
+    if any(t[0] == "y" for t in sc["moves"]):
+        centred(d, 622, YTEXT, F_SMALL, HOT)
+    for i, ln in enumerate(sc["text"].split("|")):
+        centred(d, 653 + 36 * i, ln, F_TEXT)
+    return im.resize((W, H), Image.LANCZOS).tobytes()
+
+
+def start(what):
+    name, _, turns = what.partition(" ")
+    if name == "solved":
+        st = M.SOLVED
+    else:                                  # full:seed:number, a scramble of solve_test.py
+        import solve_test as T
+        kind, seed, i = name.split(":")
+        st = T.make(kind, int(seed), int(i))
+    return M.run(turns, st)
+
+
+def play(emit):
+    sc = {"title": "", "text": "", "colour": "all", "state": M.SOLVED, "moves": [], "at": 0}
+    speed, secs = 0.6, 0.0
+    for no, line in enumerate(open(SCRIPT, encoding="utf-8"), 1):
+        line = line.strip()
+        if not line or line.startswith("#"):
+            continue
+        cmd, _, arg = line.partition(" ")
+        if cmd in ("title", "text", "colour"):
+            sc[cmd] = arg
+        elif cmd == "show":
+            sc["state"], sc["moves"] = start(arg), []
+        elif cmd == "speed":
+            speed = float(arg)
+        elif cmd == "wait":
+            n = round(float(arg) * FPS)
+            secs += n / FPS
+            emit and emit(frame(sc), n)
+        elif cmd == "do":
+            sc["moves"] = arg.split()
+            for sc["at"], mv in enumerate(sc["moves"]):
+                if not M.allowed(sc["state"], mv, M.BARS):
+                    sys.exit(f"{os.path.basename(SCRIPT)} line {no}: {mv} is blocked by a long tile")
+                n = max(2, round(speed * FPS))
+                secs += n / FPS
+                for i in range(n if emit else 0):
+                    t = min(1, (i + 1) / (n * 0.85))         # a short rest after each turn
+                    emit(frame(sc, mv, t * t * (3 - 2 * t)), 1)
+                sc["state"] = M.apply(sc["state"], mv)
+            sc["at"] += 1
+        else:
+            sys.exit(f"{os.path.basename(SCRIPT)} line {no}: unknown command {cmd!r}")
+    ends = [M.run(y, sc["state"]) for y in ("", "y", "y2", "y'")]      # whichever side is in front
+    done = any(all(st[i] == i for p in YELLOW if p in TOP or M.kind(p) == "centre" for i in M.PIECE_ST[p]) for st in ends)
+    print(f"moves ok, {secs:.1f} s; yellow layer {'solved' if done else 'NOT solved'} at the end")
+
+
+if __name__ == "__main__":
+    play(None)
+    if not CHECK:
+        out = os.path.splitext(SCRIPT)[0] + ".mp4"
+        ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s",
+                               f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-crf", "20", "-pix_fmt",
+                               "yuv420p", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
+        play(lambda im, n: [ff.stdin.write(im) for _ in range(n)])
+        ff.stdin.close()
+        if ff.wait():
+            sys.exit("ffmpeg failed")
+        print("wrote", out)
