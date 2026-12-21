@@ -87,6 +87,9 @@ def fallbacks(main):
     """The page's "or" parts: case id -> more lists, any one of which is enough."""
     out = {
         "s3-white-cross-dot-or": [["U13 != U", "U31 != U", "U35 != U", "U53 != U"]],      # a dot
+        # middle layer: no edge on top free of white, a wrong (or flipped) edge in the front-right slot:
+        # the right case lifts it out (the beginner guide gives only the right case for this)
+        "s3-middle-layer-edge-to-the-right": [["not home F35", "U53 = U"], ["not home F35", "F13 = U"]],
         # step 4: or the other face's tile belongs in front
         "s4-left-front-and-left-face": [["L12 = F"]],
         "s4-right-front-and-right-face": [["R14 = F"]],

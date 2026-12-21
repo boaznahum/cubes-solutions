@@ -78,8 +78,8 @@ CONDITIONS = {
     "s2-p1-lying-L": c(YU, ["y"], ["Dw"], "Phase 1: empty place in front, left of centre, the place behind it empty; a tile lying across row 4 of the left face, touching the back edge",
                        ['empty F L', 'empty B R', 'tile L41 L42']),
     # step 3: the beginner guide's steps 3 to 6, two-layer; set-up turns as there (Uw for U, Dw for D)
-    "s3-middle-layer-edge-to-the-right": c(WU, ["y"], ["Uw"], "Middle layer: the edge in the top front, its side colour matching the front centre, going right",
-                       ['F13 = F', 'U53 = R']),
+    "s3-middle-layer-edge-to-the-right": c(WU, ["y"], ["Uw"], "Middle layer: the edge in the top front, its side colour matching the front centre, going right. Or no top edge free of white and a wrong or flipped edge in the front-right slot: lifts it out",
+                       [['F13 = F', 'U53 = R'], ['not home F35', 'U53 = U'], ['not home F35', 'F13 = U']]),
     "s3-middle-layer-edge-to-the-left": c(WU, ["y"], ["Uw"], "Middle layer: the edge in the top front, its side colour matching the front centre, going left",
                        ['F13 = F', 'U53 = L']),
     "s3-white-cross-line": c(WU, ["y"], ["Uw"], "Top cross: a line, held left to right",
