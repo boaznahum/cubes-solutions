@@ -22,8 +22,8 @@ read them.
 
 Steps 1 and 3 are the 3x3 beginner guide's solver (yellow where it says white), every letter
 two-layer. Step 3's moves are checked against the page's step 3 algs. Step 1 is the linked
-beginner guide's steps 1 and 2: while algs.json has no step 1 algs, its moves are not checked,
-and every result says so.
+beginner guide's steps 1 and 2, which counts as the page for step 1 (Boaz, 2026-12-21): its
+moves are the beginner guide's own, checked by that guide's model.py, not by algs.json.
 
 Two kinds of cube:
   full      a real scramble (any turn the tiles allow)
@@ -320,10 +320,10 @@ def step1(r):
     seq = beginner_moves(r.st, ["cross", "corners"])
     if STEP1_CHECKED:
         r.play(seq, "1", trailing=("Uw", "Dw"))
-    else:                                    # the linked beginner guide: not in algs.json yet
+    else:                                    # the linked beginner guide counts as step 1 (Boaz)
         r.st = m.run(seq, r.st, m.BARS, check=True)
         r.n += len(seq.split())
-        r.used["(step 1: beginner guide, not checked)"] += 1
+        r.used["(step 1: the linked beginner guide)"] += 1
     hold_by_centres(r)
     if not yellow_ok(r.st):
         raise Fail("step 1: the yellow layer is not done")
@@ -552,7 +552,7 @@ def report(kind, n, seed, rows):
 def main():
     args = sys.argv[1:]
     print(f"cases version {DB['version']}: {len(ALLOWED)} algs on the page and in algs.json"
-          + ("" if STEP1_CHECKED else "; step 1 = the linked beginner guide, not checked (no step 1 algs in algs.json)"))
+          + ("" if STEP1_CHECKED else "; step 1 = the linked beginner guide (counts as the page, Boaz 2026-12-21)"))
     if UNCHECKED:
         print(f"conditions without a machine check ({len(UNCHECKED)}): used wherever they help, so results for "
               "their steps are 'model', not 'the guide': " + " ".join(UNCHECKED))
