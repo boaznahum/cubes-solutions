@@ -22,7 +22,9 @@ play 1 5
 wait 1.5
 
 title Step 2: the long tiles up
-colour step2
+text The same cube. Now the other 8 long tiles matter too,|so they get their colours.
+reveal step2
+wait 4
 text Goal: the other 8 long tiles up, next to yellow.|Any face will do.
 wait 4.5
 play 2 4
@@ -35,31 +37,35 @@ play 3 4
 wait 1.5
 
 title Step 4: finish the 3x3
-colour step4
+text The same cube. Now the rest of the big 3x3 matters too,|so it gets its colours.
+reveal step4
+wait 4
 text Goal: the rest of the big 3x3. The long tiles stay home.|We turn the cube over: yellow at the bottom.
 wait 4.5
 play 4 7
 wait 1.5
 
 title Step 5: the small pieces
-colour step5a
-text Goal: the whole cube solved. It has four parts.|First, the yellow centres.
-wait 4.5
+text Goal: the whole cube solved. It has four parts.
+wait 3
+text First, the yellow centres. They get their colour.
+reveal step5a
+wait 4
 play 5a 4
 wait 1
-colour step5b
-text Second, the side edges.|We turn the cube over: yellow at the bottom.
-wait 3
+text Second, the side edges. They get their colours.|Then we turn the cube over: yellow at the bottom.
+reveal step5b
+wait 4
 play 5b 3
 wait 1
-colour step5c
-text Third, the white edges.
-wait 2.5
+text Third, the white edges. They get their colours.
+reveal step5c
+wait 4
 play 5c 3
 wait 1
-colour step5d
-text Last, the centres that are left.
-wait 2.5
+text Last, the centres that are left. Now everything has its colour.
+reveal step5d
+wait 4
 play 5d 8
 
 title Solved

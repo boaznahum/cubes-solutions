@@ -87,7 +87,7 @@ def tiles(state):
     return out + [((p,), n, state[i]) for i, (p, n) in enumerate(M.STICKERS) if i not in used]
 
 
-def draw_cube(d, state, colour, move=None, part=0.0):
+def draw_cube(d, state, colour, move=None, part=0.0, new=()):
     ax, layers, k = M.move_spec(move) if move else (0, frozenset(range(-2, 3)), 0)
     quarter = k - 4 if k == 3 else k
     if move and move.endswith("2"):       # a half turn goes the way the plain letter does
@@ -99,7 +99,7 @@ def draw_cube(d, state, colour, move=None, part=0.0):
             slabs[-1][0].append(c)
         else:
             slabs.append([[c], c in layers])
-    ts = tiles(state)
+    ts, outline = tiles(state), []
     for cs, turning in slabs:
         a = ang if turning else 0
         lo, hi = [-2.5] * 3, [2.5] * 3
@@ -119,6 +119,11 @@ def draw_cube(d, state, colour, move=None, part=0.0):
             hp, hn = M.STICKERS[home]
             fill = HEX[M.FACE_OF[hn]] if hp in COLOURS[colour] else GREY
             d.polygon([proj(spin(c, ax, a)) for c in q], fill=fill)
+            if hp in new:
+                outline.append([proj(spin(c, ax, a)) for c in q])
+    for q in outline:                      # the pieces that have just got their colour
+        d.line(q + q[:2], fill=INK, width=8 * SS, joint="curve")
+        d.line(q + q[:2], fill="#ff8a00", width=5 * SS, joint="curve")
 
 
 def centred(d, y, s, f, fill=INK):
@@ -129,7 +134,7 @@ def frame(sc, move=None, part=0.0):
     im = Image.new("RGB", (W * SS, H * SS), BG)
     d = ImageDraw.Draw(im)
     centred(d, 42, sc["title"], F_TITLE)
-    draw_cube(d, sc["state"], sc["colour"], move, part)
+    draw_cube(d, sc["state"], sc["colour"], move, part, sc["new"])
     d.text(((OX - 3.6 * S) * SS, (OY + 4.6 * S) * SS), "front", font=F_SMALL, fill=MUTED, anchor="mm")
     if sc["moves"]:                        # the moves, the one being done in blue
         gap = 14 * SS
@@ -168,7 +173,7 @@ def start(what):
 
 
 def play(emit):
-    sc = {"title": "", "text": "", "colour": "all", "state": M.SOLVED, "moves": [], "at": 0}
+    sc = {"title": "", "text": "", "colour": "all", "state": M.SOLVED, "moves": [], "at": 0, "new": ()}
     speed, secs, last = 0.6, 0.0, None
     for no, line in enumerate(open(SCRIPT, encoding="utf-8"), 1):
         line = line.strip()
@@ -177,6 +182,10 @@ def play(emit):
         cmd, _, arg = line.partition(" ")
         if cmd in ("title", "text", "colour"):
             sc[cmd] = arg
+            if cmd != "title":
+                sc["new"] = ()
+        elif cmd == "reveal":              # like colour, with an outline on the pieces that get colour
+            sc["new"], sc["colour"] = COLOURS[arg] - COLOURS[sc["colour"]], arg
         elif cmd == "show":
             sc["state"], sc["moves"] = start(arg), []
         elif cmd == "speed":

@@ -14,6 +14,7 @@ Needs Python with Pillow (`pip install pillow`) and `ffmpeg`. Every turn is chec
 | `show solved` / `show solve` | the solved cube / the scramble of `solve.txt` |
 | `show full:1:13 x y'` | another test scramble, turned with whole-cube turns |
 | `colour step1` ... `step5d`, `all` | what is in colour; the rest is grey, as in the guide |
+| `reveal step2` | like `colour`, and the pieces that get their colour now have an orange outline until the next `text` (write the `text` before it) |
 | `wait 3` | hold the picture 3 seconds |
 | `play 2 4` | the whole of step 2 of `solve.txt` in 4 seconds, moves not written; turns of the whole cube are slower, so it takes a little longer |
 | `speed 1`, then `do Fw d Fw'` | these moves, 1 second each, written under the cube |
