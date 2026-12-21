@@ -1186,10 +1186,15 @@ STEP2_EASY = {
 }
 STEP2_LYING = {(2, -1, -2): "F d' F'",           # lying on the right face, touching the back edge
                (-2, -1, -2): "F' d F"}           # lying on the left face, touching the back edge
-# Unblock when every easy move is blocked: D (or d), or an inner layer, Dw, the layer back.
+# Unblock when every easy move is blocked: D (or d), or an inner layer, Dw, the layer back;
+# if that fails too, a STEP2_WIDE move.
 STEP2_UNBLOCK = ([m + s for m in ("D", "d") for s in ("", "'", "2")]
                  + [f"{x} {k} {invert(x)}" for x in ("l", "l'", "r", "r'", "f", "f'", "b", "b'")
                     for k in ("Dw", "Dw'", "Dw2")])
+# When every single layer is blocked (as often right after step 1): a two-layer turn, one layer,
+# the two-layer turn back (Boaz's kind of move, e.g. Dw Lw' f Lw). Used as a move that puts a tile up.
+STEP2_WIDE = [f"{w} {y} {invert(w)}" for w in [a + b for a in ("Rw", "Lw", "Fw", "Bw") for b in ("", "'", "2")]
+              for y in [c + d for c in ("l", "r", "f", "b", "d", "D") for d in ("", "'", "2")]]
 _TOP_FRAME = None
 
 
@@ -1260,6 +1265,20 @@ def step2_easy(state):
     return None, None
 
 
+def step2_wide(state, up):
+    """A STEP2_WIDE move (after a Dw set-up) that puts at least one more tile up and keeps the rest."""
+    n0 = len(up)
+    for a in ("", "Dw", "Dw'", "Dw2"):
+        for w in STEP2_WIDE:
+            seq = f"{a} {w}".strip()
+            if not legal(seq, state, BARS):
+                continue
+            after = run(seq, state)
+            if sum(v is not None for v in tile_places(after).values()) > n0 and _step2_keeps(state, after, up):
+                return after, seq
+    return None
+
+
 def step2_phase1(state, max_unblock=3):
     """Phase 1 of step 2: easy moves while a pair is fully empty; when stuck, one unblock move
     (or two in a row) first. Returns (state, moves, status) with status 'done' or 'stuck'."""
@@ -1284,6 +1303,23 @@ def step2_phase1(state, max_unblock=3):
                             break
                 if found:
                     break
+            if not found:
+                found = step2_wide(state, up)
+            if not found:   # a wide move or an unblock move first, then an easy or a wide move
+                for u in [f"{a} {w}".strip() for a in ("", "Dw", "Dw'", "Dw2") for w in STEP2_WIDE] + STEP2_UNBLOCK:
+                    if not legal(u, state, BARS):
+                        continue
+                    s2 = run(u, state)
+                    if not _step2_keeps(state, s2, up):
+                        continue
+                    a2, sq2 = step2_easy(s2)
+                    if a2 is None:
+                        w2 = step2_wide(s2, up)
+                        if w2:
+                            a2, sq2 = w2
+                    if a2 is not None:
+                        found = (a2, u + " " + sq2)
+                        break
             if not found:
                 return state, moves, "stuck"
             after, seq = found
