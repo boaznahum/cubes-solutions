@@ -45,6 +45,7 @@ Two sessions edit this file (step 2, and the rest of the guide): each changes on
 | 5b | Side edge, the mirror | `U f' U' F U f U' F'` | **Works** |
 | 5c | Part 1, front and back edges (and backwards) | `R' F R f R' F' R f'`, `f R' F R f' R' F' R`, `L F' L' b L F L' b'`, `b L F' L' b' L F L'`, `R' F R b' R' F' R b`, `b' R' F R b R' F' R`, `L F' L' f' L F L' f`, `f' L F' L' f L F L'` | Not tried |
 | 5c | Part 2, left and right edges (set-up `r' U' r` / `l U l'` around part 1) | `r' U' r R' F R f R' F' R f' r' U r`, `r' U' r f R' F R f' R' F' R r' U r`, `l U l' L F' L' f' L F L' f l U' l'`, `l U l' f' L F' L' f L F L' l U' l'` | Not tried |
+| 5c | Parity: two halves swapped | `u`, then 5b again, then 5c again | Not tried |
 | 5d | Last centres, one shape and its variants | `U f u' f' U' f u f'`, `U' f' u f U f' u' f`, `U f E f' U' f E' f'`, `U' f' E' f U f' E f`, `U S u' S' U' S u S'` | Not tried |
 
 ## Not on the page
