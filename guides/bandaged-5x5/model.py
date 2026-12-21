@@ -1343,6 +1343,88 @@ def step2_phase1(state, max_unblock=3):
     return state, moves, "stuck"
 
 
+# Step 2, phase 2 (2026-12-21; on the model, not on the page): the places left after phase 1 each
+# have their opposite full, so a move must keep that tile up. Tries, in order: phase 1's easy moves
+# (a pair may have become fully empty; lying tiles never need one), the page's one-tile cases (STEP2,
+# which keep the opposite), a STEP2_WIDE move; else an unblock or wide move first; else STEP2_WIDE2.
+def _step2_ups(state):
+    return sum(v is not None for v in tile_places(state).values())
+
+
+def step2_one_case(state, up):
+    """A page one-tile case (STEP2) in any hold (y) and Dw set-up that puts a tile up."""
+    n0 = len(up)
+    tp = tile_places(state)
+    for hold in ("", "y", "y2", "y'"):
+        s = run(hold, state) if hold else state
+        e = step2_empties(s)
+        for side in ("L", "R"):
+            if ("F", side) not in e:
+                continue
+            for a in ("", "Dw", "Dw'", "Dw2"):
+                s2 = run(a, s) if a else s
+                loc = where(s2)
+                for p, q in EDGE_TILES:
+                    if tp[tile_place(p)] is not None:
+                        continue
+                    k = down_kind(loc[p], loc[q])
+                    if (k, side) not in STEP2:
+                        continue
+                    target, m = STEP2[(k, side)]
+                    if (loc[p], loc[q]) != target:
+                        continue
+                    seq = " ".join(x for x in (hold, a, m, invert(hold) if hold else "") if x)
+                    if not legal(seq, state, BARS):
+                        continue
+                    after = run(seq, state)
+                    if _step2_ups(after) > n0 and _step2_keeps(state, after, up):
+                        return after, seq
+    return None
+
+
+def _step2_direct(state, up):
+    after, seq = step2_easy(state)
+    if after is not None:
+        return after, seq
+    return step2_one_case(state, up) or step2_wide(state, up)
+
+
+def step2_phase2(state):
+    """Phase 2 of step 2, on step2_phase1's result: put the remaining tiles up, one at a time.
+    Returns (state, moves, status) with status 'done' (all 8 tiles up) or 'stuck'."""
+    moves = []
+    for _ in range(40):
+        tp = tile_places(state)
+        up = [h for h, v in tp.items() if v is not None]
+        if len(up) == 8:
+            return state, moves, "done"
+        found = _step2_direct(state, up)
+        if not found:
+            pre = [f"{a} {w}".strip() for a in ("", "Dw", "Dw'", "Dw2") for w in STEP2_WIDE] + STEP2_UNBLOCK
+            for u in pre:
+                if not legal(u, state, BARS):
+                    continue
+                s2 = run(u, state)
+                if not _step2_keeps(state, s2, up):
+                    continue
+                d = _step2_direct(s2, up)
+                if d:
+                    found = (d[0], u + " " + d[1])
+                    break
+        if not found:
+            for u in STEP2_WIDE2:
+                if legal(u, state, BARS):
+                    s2 = run(u, state)
+                    if _step2_ups(s2) > len(up) and _step2_keeps(state, s2, up):
+                        found = (s2, u)
+                        break
+        if not found:
+            return state, moves, "stuck"
+        state = found[0]
+        moves.append(found[1])
+    return state, moves, "stuck"
+
+
 def check_step2_phase1(n=40, seed=11):
     """Phase 1 of step 2 on random cubes with the yellow layer solved: each easy or unblock move
     keeps yellow and never brings an up tile down (checked inside), and when it ends no pair is
@@ -1350,7 +1432,7 @@ def check_step2_phase1(n=40, seed=11):
     gens = [f"{f + k} {s} {invert(f + k)}" for f in "FRBL" for k in ("", "'") for s in ("d", "d'", "d2")]
     gens += [m + s for m in ("Dw", "d", "D", "l", "r", "f", "b", "E") for s in ("", "'", "2")]
     rng = random.Random(seed)
-    done = 0
+    done = done2 = 0
     for _ in range(n):
         st = SOLVED
         for _ in range(30):
@@ -1362,8 +1444,12 @@ def check_step2_phase1(n=40, seed=11):
             assert not step2_full_pair(end)
             assert sum(v is not None for v in tile_places(end).values()) >= 4
             done += 1
+            end, moves2, status2 = step2_phase2(end)
+            if status2 == "done":
+                assert all(tile_places(end).values()) and all(where(end)[t] == t for t in _top_frame())
+                done2 += 1
     print(f"ok  step 2 phase 1 (not on the page yet): {done} of {n} random cubes reach its end, "
-          f"{n - done} stuck; at least 4 tiles up at the end")
+          f"{n - done} stuck; at least 4 tiles up at the end; phase 2 puts all 8 up on {done2}")
 
 
 def check_step3():
