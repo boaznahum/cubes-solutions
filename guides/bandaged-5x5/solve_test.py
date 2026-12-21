@@ -37,6 +37,7 @@ Each cube ends as
 """
 import hashlib
 import json
+import time
 import multiprocessing as mp
 import os
 import random
@@ -538,6 +539,40 @@ def code_key():
     return h.hexdigest()[:12]
 
 
+class Progress:
+    """A progress bar on stderr: share done, cubes, time so far and time left. On a terminal it
+    redraws one line; in a log (CI) it prints a line at every 10%."""
+    def __init__(self, label, n):
+        self.label, self.n, self.k, self.t0 = label, n, 0, time.time()
+        self.tty = sys.stderr.isatty()
+        self.last = -1
+
+    def line(self):
+        el = time.time() - self.t0
+        left = el / self.k * (self.n - self.k) if self.k else 0
+        pct = 100 * self.k // self.n
+        fill = pct // 5
+        return (f"  {self.label:14} [{'#' * fill}{'.' * (20 - fill)}] {pct:3}%  {self.k}/{self.n}"
+                f"  {el:5.0f}s so far, about {left:4.0f}s left")
+
+    def step(self):
+        self.k += 1
+        pct = 100 * self.k // self.n
+        if self.tty:
+            if pct != self.last or self.k == self.n:
+                sys.stderr.write("\r" + self.line())
+                sys.stderr.flush()
+        elif pct // 10 != self.last // 10 and pct % 10 == 0 or self.k == self.n:
+            sys.stderr.write(self.line() + "\n")
+            sys.stderr.flush()
+        self.last = pct
+
+    def done(self):
+        if self.tty:
+            sys.stderr.write("\r" + " " * 90 + "\r")
+            sys.stderr.flush()
+
+
 def report(kind, n, seed, rows):
     solved = [t for _, _, r, _, _, t in rows if r == "solved"]
     stuck = Counter(x.split(":")[0] for _, _, r, x, _, _ in rows if r == "stuck")
@@ -548,7 +583,7 @@ def report(kind, n, seed, rows):
     line += f", {sum(stuck.values())} stuck, {len(fails)} FAIL"
     out = [line]
     for k, v in sorted(stuck.items()):
-        ex = [i for _, i, r, x, _, _ in rows if r == "stuck" and x.startswith(k + ":")][:12]
+        ex = [i for _, i, r, x, _, _ in rows if r == "stuck" and x.startswith(k + ":")][:40]
         out.append(f"           stuck in {k}: {v}   e.g. {kind}:{seed}:" + " ".join(map(str, ex)))
     cubes = Counter(k for *_, u, _ in rows for k in u)
     out.append("           ids used (cubes): " + ", ".join(f"{k} {v}" for k, v in sorted(cubes.items())))
@@ -585,7 +620,12 @@ def main():
                     lines, nf = cache[ck]
                     print("\n".join(lines) + "   (cached)")
                 else:
-                    rows = pool.map(one, [(kind, seed, i) for i in range(n)], chunksize=4)
+                    rows = []
+                    bar = Progress(f"{kind} {n}", n)
+                    for row in pool.imap(one, [(kind, seed, i) for i in range(n)], chunksize=4):
+                        rows.append(row)
+                        bar.step()
+                    bar.done()
                     lines, nf = report(kind, n, seed, rows)
                     print("\n".join(lines))
                     cache[ck] = [lines, nf]
