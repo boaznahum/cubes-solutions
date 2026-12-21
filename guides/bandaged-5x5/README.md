@@ -131,7 +131,7 @@ Hold as in 5b (`HOLD5B = "z2"`): yellow at the bottom, blue in front, white on t
   - from L-back: `F' L F r' F' L' F r` (also F-right → B-right, B-right → L-back)
   - from R-back: `U f R' F R f' R' F' R U'` (also F-right → B-right, B-right → R-back)
   - not from F-left or B-left in one sequence.
-- **Last two edges:** no 8-move 3-cycle stays inside two edges. Two sequences back to back (16 moves) do: e.g. `L F' L' f' L F L' f` then `R' F R f R' F' R f'` gives F-left → F-right → R-front → F-left. There are 32 such 16-move 3-cycles.
+- **Last two edges:** no 8-move 3-cycle stays inside two edges. Two sequences back to back (16 moves) do: e.g. `L F' L' f' L F L' f` then `R' F R f R' F' R f'` gives F-left → F-right → R-front → F-left. There are 4 such pairs (16 with a `U` turn around them; `tools/bandaged-5x5/white_edges_search.py`).
 - So about 4 cases (each with a mirror), plus one combination for the last two edges, plus the parity fix. Boaz: "Good start, later we will optimize".
 - **Parity** (left for later, Boaz: "now without the parity"): at the end, the last edge's two halves swapped. A `u` turn (in this hold) is an odd swap but moves the solved side halves; one idea is `u`, then redo 5b, then redo 5c. Not designed.
 - Greedy simulations of a recipe with small case sets converged badly (the "kick a wrong half out" rule was poor); the recipe still needs to be written and checked on mixes in `model.py` (`STEP5C`, `check_step5c`), like `check_step5b`.
@@ -158,6 +158,7 @@ Same hold. The white top is the store: each case drops a top centre into one fro
 - `TEST-RESULTS.md`: the watcher's test results (whole guide end to end, turns per step, step 2 design runs): the baseline to compare a different approach with.
 
 - `model.py`: sticker model, moves, long tiles, the solvers and the checks.
+- Design searches for steps 4, 6a and 6b (code `STEP5A`, `STEP5B`, `STEP5C`), in `tools/bandaged-5x5/`: `yellow_centres_search.py` (centre 3-cycles that avoid `U` / `u`), `side_edges_search.py` (edge-half 3-cycles, turned over to the yellow-down hold), `white_edges_search.py` (the top-only ones, what each brings into the front edge, two back to back for the last two edges). Each takes under a minute.
 - `figures.py`: draws the pictures in `img/` (it empties `img/` first). Run `python3 figures.py`, then bump `?v=` on the pages. Step 4's pictures are front-right views with hidden faces drawn flat beside them (`swap_view_fig`, `face_panel`); the cheat sheet's swap pictures still use the top seen from above with the side rows folded out (`topfold`).
 - `cheat-sheet.html`: the steps so far; passes `tools/cheat-sheet-fit.js`.
 - **Read `ALG-RULES.md` first** (Boaz, 2026-12-21): every sequence has an id in the page and the database; a change makes a new id; the watcher tests only with sequences that are on the page and in the database.
