@@ -6,11 +6,13 @@ Results of the "Bandaged cube the watcher" session, 2026-12-21. Every number is 
 
 `python3 guides/bandaged-5x5/solve_test.py 1000 --seed 1|2 --no-cache` on `main` c2ff53d, cases version 692cbf2a (68 algs). Rules (`ALG-RULES.md`): only algs that are on the page with a current stamp **and** in `algs.json` with conditions; each one played only in a hold and set-up where its `check` holds (in step 3, which the beginner solver plays, too); every move verified as hold + set-up + alg; no model search. Step 1 is the linked 3x3 beginner guide (Boaz, 2026-12-21). A cube no page alg can move on is **stuck** (a gap in the guide).
 
-| 1000 cubes | Solved | Stuck | Blocked turn (FAIL) | Turns (mean) |
+| Cubes | Solved | Stuck | Blocked turn (FAIL) | Turns (mean) |
 |---|---|---|---|---|
 | Real scrambles, seed 1 | **1000** | 0 | 0 | 361-605 (490) |
 | Real scrambles, seed 2 | **1000** | 0 | 0 | 366-601 (490) |
+| Real scrambles, 5000, seed 1 | **4999** | 1 (step 2: `full:1:1948`) | 0 | 311-617 (491) |
 | All 8 tiles up, seed 1 | 1000 | 0 | 0 | 284-605 (448) |
+| All 8 tiles up, 5000, seed 1 | 5000 | 0 | 0 | 276-631 (449) |
 | All 8 tiles up, seed 2 | 1000 | 0 | 0 | 282-587 (452) |
 
 How step 2 got there (seed 1, real scrambles): 0 of 1000 before c89abdc; 513 with the page's phase 1 and 2 cases (e36b3a00); 984 with the blocked-turn and flat-on-yellow cases (a370c04, 62ce6de9); 1000 with the last 16 freed (c2ff53d). Steps 3 to 5: 13 cubes stuck in 5c fixed in 9502c635; step 3's middle-layer fallback added in 856e56a8.
