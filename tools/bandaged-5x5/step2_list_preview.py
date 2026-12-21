@@ -55,7 +55,8 @@ for cid in IDS:
         groups.append((f, [cid]))
 
 os.makedirs(os.path.join(OUT, "img"), exist_ok=True)
-shutil.copy(os.path.join(ROOT, "guides", "assets", "style.css"), os.path.join(OUT, "style.css"))
+for a in ("style.css", "alg-ids.js"):
+    shutil.copy(os.path.join(ROOT, "guides", "assets", a), os.path.join(OUT, a))
 rows = []
 for n, (f, cids) in enumerate(groups, 1):
     imgs = []
@@ -65,7 +66,7 @@ for n, (f, cids) in enumerate(groups, 1):
                 imgs.append(p)
                 shutil.copy(os.path.join(G, p), os.path.join(OUT, p))
     side = lambda c: {"L": "Place left of centre", "R": "Place right of centre"}.get(c[-1], "")
-    moves = "".join(f'<li>{html.escape(side(c))}{": " if side(c) else ""}<code>{html.escape(DB[c]["moves"])}</code></li>'
+    moves = "".join(f'<li>{html.escape(side(c))}{": " if side(c) else ""}<code data-alg="{c}:{DB[c]['secret']}">{html.escape(DB[c]["moves"])}</code></li>'
                     for c in cids)
     figs = "".join(f'<img src="{p}" alt="picture {n}" style="max-width:100%">' for p in imgs)
     rows.append(f"""<section class="item" id="p{n}">
@@ -96,7 +97,7 @@ page = f"""<!DOCTYPE html>
 <p class="small">Each picture shows the place left of centre or right of centre; the other side is its mirror, with its own moves under it.
 {html.escape(RESULT)}</p>
 {"".join(rows)}
-</main></body></html>
+</main><script src="alg-ids.js"></script></body></html>
 """
 open(os.path.join(OUT, "index.html"), "w", encoding="utf-8").write(page)
 print("wrote", OUT, len(groups), "pictures")
