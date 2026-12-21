@@ -36,10 +36,10 @@ Two sessions edit this file (step 2, and the rest of the guide): each changes on
 | 3 | Top corners to their places | `Uw Rw Uw' Lw' Uw Rw' Uw' Lw` | Step done |
 | 3 | Top corners, the other way round | `Lw' Uw Rw Uw' Lw Uw Rw' Uw'` | Step done |
 | 3 | Turn a top corner | `(Rw' Dw' Rw Dw) ×2` | Step done |
-| 4 | Swap front and back, right of centre | `F2 r2 F2` | Step done |
-| 4 | Swap front and right face, right of centre | `F' Uw F' r2 F Uw' F` | Step done |
-| 4 | Swap front and back, left of centre | `F2 l2 F2` | Step done |
-| 4 | Swap front and left face, left of centre | `F Uw' F l2 F' Uw F'` | Step done |
+| 4 | Swap front and back, left of centre | `F2 r2 F2` | Step done |
+| 4 | Swap front and left face, left of centre | `F' Uw F' r2 F Uw' F` | Step done |
+| 4 | Swap front and back, right of centre | `F2 l2 F2` | Step done |
+| 4 | Swap front and right face, right of centre | `F Uw' F l2 F' Uw F'` | Step done |
 | 5a | Yellow centre: X on the front | `D' r D f' D' r' D f` | Step done (2026-12-20: "I finished !!!") |
 | 5a | Yellow centre: T on the front | `D M' D' f D M D' f'` | Step done |
 | 5a | Yellow centre: X on white | `f2 Dw' r Dw f2 Dw' r' Dw` | Step done |
