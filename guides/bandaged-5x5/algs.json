@@ -1,8 +1,8 @@
 {
- "version": "751ff2fb",
+ "version": "81ce19a0",
  "steps": {
   "2": "d0206860",
-  "3": "9eb631aa",
+  "3": "e59f0300",
   "4": "3575aa37",
   "5a": "77510725",
   "5b": "de09a362",
@@ -486,9 +486,21 @@
     "setup": [
      "Uw"
     ],
-    "when": "Top corners to their places: a corner in its place turned (y) to the top front right; the other three go round anticlockwise, seen from above (none in place: do it once from any side)"
+    "when": "Top corners to their places: a corner in its place turned (y) to the top front right; the other three go round anticlockwise, seen from above (none in place: do it once from any side)",
+    "check": [
+     [
+      "place U55",
+      "not place U51"
+     ],
+     [
+      "not place U55",
+      "not place U51",
+      "not place U11",
+      "not place U15"
+     ]
+    ]
    },
-   "secret": "4cba9cc9"
+   "secret": "b7c6770b"
   },
   {
    "step": "3",
@@ -503,9 +515,13 @@
     "setup": [
      "Uw"
     ],
-    "when": "Top corners to their places: a corner in its place turned (y) to the top front right; the other three go round clockwise, seen from above"
+    "when": "Top corners to their places: a corner in its place turned (y) to the top front right; the other three go round clockwise, seen from above",
+    "check": [
+     "place U55",
+     "not place U51"
+    ]
    },
-   "secret": "8422ff24"
+   "secret": "3cadbbde"
   },
   {
    "step": "3",

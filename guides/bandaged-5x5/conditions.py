@@ -88,8 +88,10 @@ CONDITIONS = {
                        [['U13 = U', 'U31 = U', 'U35 != U', 'U53 != U'], ['U13 != U', 'U31 != U', 'U35 != U', 'U53 != U']]),
     "s3-white-cross-swap-two-edges": c(WU, ["y"], ["Uw"], "Top cross side colours: the cross made, its side colours not all lined up; swaps the front and left edges (with Uw turns, as the beginner guide says)",
                        [['U13 = U', 'U31 = U', 'U35 = U', 'U53 = U', 'F13 != F'], ['U13 = U', 'U31 = U', 'U35 = U', 'U53 = U', 'R13 != R'], ['U13 = U', 'U31 = U', 'U35 = U', 'U53 = U', 'B13 != B'], ['U13 = U', 'U31 = U', 'U35 = U', 'U53 = U', 'L13 != L']]),
-    "s3-white-corners-three-round": c(WU, ["y"], ["Uw"], "Top corners to their places: a corner in its place turned (y) to the top front right; the other three go round anticlockwise, seen from above (none in place: do it once from any side)"),
-    "s3-white-corners-three-round-the-other-way": c(WU, ["y"], ["Uw"], "Top corners to their places: a corner in its place turned (y) to the top front right; the other three go round clockwise, seen from above"),
+    "s3-white-corners-three-round": c(WU, ["y"], ["Uw"], "Top corners to their places: a corner in its place turned (y) to the top front right; the other three go round anticlockwise, seen from above (none in place: do it once from any side)",
+                       [['place U55', 'not place U51'], ['not place U55', 'not place U51', 'not place U11', 'not place U15']]),
+    "s3-white-corners-three-round-the-other-way": c(WU, ["y"], ["Uw"], "Top corners to their places: a corner in its place turned (y) to the top front right; the other three go round clockwise, seen from above",
+                       ['place U55', 'not place U51']),
     "s3-twist-a-white-corner": c(WU, [], ["Uw"], "Turn a top corner: Uw' until a corner whose white doesn't face up is at the top front right; white on its right side: once, in front: twice. No whole-cube turns until the last corner",
                        ['U55 != U']),
     # step 4: swaps (yellow up), turn the cube so the two places are as named

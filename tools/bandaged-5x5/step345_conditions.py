@@ -39,6 +39,11 @@ def checks():
     out["s3-white-cross-line"] = ["U31 = U", "U35 = U", "U13 != U", "U53 != U"]
     out["s3-white-cross-dot-or"] = ["U13 = U", "U31 = U", "U35 != U", "U53 != U"]     # the L; a dot is an "or"
     out["s3-twist-a-white-corner"] = ["U55 != U"]
+    # top corners to their places: one in place at the front right, the others not; the first one also
+    # when none is in place ("do it once from any side")
+    out["s3-white-corners-three-round"] = [["place U55", "not place U51"],
+                                           ["not place U55", "not place U51", "not place U11", "not place U15"]]
+    out["s3-white-corners-three-round-the-other-way"] = ["place U55", "not place U51"]
     cross = ["U13 = U", "U31 = U", "U35 = U", "U53 = U"]      # the swap: the cross made, its side colours not all lined up
     out["s3-white-cross-swap-two-edges"] = [cross + [f"{f}13 != {f}"] for f in "FRBL"]
     # step 4: the tile in front belongs on the other face of the swap
@@ -260,6 +265,38 @@ def run_test(chk, rng):
     return ok
 
 
+def corners_test(n=300):
+    """Step 3, top corners (held white up, the cross lined up): the checks say yes exactly where the
+    beginner rule does, and following them puts every corner in its place."""
+    rng = random.Random(1)
+    A, B = MOVES["s3-white-corners-three-round"], MOVES["s3-white-corners-three-round-the-other-way"]
+    ca, cb = ALL["s3-white-corners-three-round"], ALL["s3-white-corners-three-round-the-other-way"]
+    corners = ("U55", "U51", "U11", "U15")
+    bad = done = views = 0
+    for _ in range(n):
+        s = S0
+        for _ in range(4):
+            s = m.run(" ".join(x for x in (rng.choice(YT), rng.choice([A, B, "Uw", "Uw'"])) if x), s)
+        u = [u for u in ("", "Uw", "Uw2", "Uw'") if st_.holds(m.run(u, s) if u else s, ["F13 = F", "R13 = R", "B13 = B", "L13 = L"])][0]
+        s = m.run(u, s) if u else s
+        for _ in range(6):
+            if all(st_.holds(s, [f"place {c}"]) for c in corners):
+                done += 1
+                break
+            for y in YT:
+                sy = m.run(y, s) if y else s
+                views += 1
+                here, others = st_.holds(sy, ["place U55"]), [st_.holds(sy, [f"place {c}"]) for c in corners[1:]]
+                bad += ((here and not all(others)) or (not here and not any(others))) != st_.holds(sy, ca)
+                bad += (here and not all(others)) != st_.holds(sy, cb)
+            y = [y for y in YT if st_.holds(m.run(y, s) if y else s, ca)][0]
+            s = m.run(" ".join(x for x in (y, A, m.invert(y) if y else "") if x), s)
+    ok = not bad and done == n
+    print(f"{'ok ' if ok else 'BAD'} 3 top corners: {views} views, {bad} where a check and the beginner rule differ; "
+          f"{done} of {n} cubes get every corner in place")
+    return ok
+
+
 ALL = combined()
 
 if __name__ == "__main__":
@@ -268,4 +305,5 @@ if __name__ == "__main__":
     for cid, c in ALL.items():
         print(f"    {cid!r}: {c!r},")
     ok = run_test(chk, random.Random(3))
+    ok = corners_test() and ok
     sys.exit(0 if parity_test() and ok else 1)
