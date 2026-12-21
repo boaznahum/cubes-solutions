@@ -1425,6 +1425,45 @@ def step2_phase2(state):
     return state, moves, "stuck"
 
 
+def step2_family(seq):
+    """Name the parts of one step 2 move (from step2_phase1 / step2_phase2), for counting which
+    patterns the page needs: a list such as ['unblock D', 'easy standing']."""
+    w = seq.split()
+    while w and w[0] in ("y", "y'", "y2"):
+        w = w[1:]
+    while w and w[-1] in ("y", "y'", "y2"):
+        w = w[:-1]
+    s = " ".join(w)
+    out = []
+    for u in STEP2_WIDE2:
+        if s.startswith(u):
+            return ["wide around 3"] + step2_family(s[len(u):]) if s != u else ["wide around 3"]
+    while w and w[0] in ("Dw", "Dw'", "Dw2"):
+        w = w[1:]
+    s = " ".join(w)
+    for (k, side), (_, m) in STEP2.items():   # whole one-tile cases first (they contain Dw2 / F)
+        if s == m:
+            return out + ["one-tile " + k]
+    for name, table in (("unblock D", [m for m in STEP2_UNBLOCK if len(m.split()) == 1]),
+                        ("unblock layer Dw back", [m for m in STEP2_UNBLOCK if len(m.split()) == 3]),
+                        ("wide", STEP2_WIDE)):
+        for u in sorted(table, key=len, reverse=True):
+            if s == u:
+                return out + [name if name == "wide" else name + " (alone)"]
+            if s.startswith(u + " "):
+                out.append(name if name == "wide" else name)
+                return out + step2_family(s[len(u) + 1:])
+    if s in STEP2_LYING.values():
+        return out + ["lying"]
+    for (k, side), (_, m) in STEP2_EASY.items():
+        if s == m:
+            return out + ["easy " + k]
+    for (k, side), (_, m) in STEP2.items():
+        if s == m:
+            return out + ["one-tile " + k]
+    return out + ["other: " + s]
+
+
 def check_step2_phase1(n=40, seed=11):
     """Phase 1 of step 2 on random cubes with the yellow layer solved: each easy or unblock move
     keeps yellow and never brings an up tile down (checked inside), and when it ends no pair is
