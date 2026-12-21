@@ -64,8 +64,8 @@ def section():
     <li>Then look at the pictures again, from ''' + P1 + '''. Do a picture's moves only when your cube matches it.</li>
     <li>Done when all 8 tiles are up.</li>
   </ol>
-  <p>Two kinds of pictures: ''' + KIND["up"] + ''' one more tile up, and ''' + KIND["clear"] + ''' it moves a tile so that a picture above can work.</p>
-  <p><strong>Red outline:</strong> a tile lying there blocks the moves. The left, back and bottom faces float next to the cube, seen through it. Each picture shows one side; the other side is its mirror, with its own moves under it.</p>
+''' + BACK + '''  <p>Two kinds of pictures: ''' + KIND["up"] + ''' one more tile up, and ''' + KIND["clear"] + ''' it moves a tile so that a picture above can work.</p>
+  <p><strong>Cyan outline:</strong> an empty place, where a tile goes. <strong>Red outline:</strong> a tile lying there blocks the moves. The left, back and bottom faces float next to the cube, seen through it. Each picture shows one side; the other side is its mirror, with its own moves under it.</p>
   <p>''' + CHECKED + ''' <strong>Not confirmed on the real puzzle.</strong> Nothing in the list fits? Send a photo: the list has a gap.</p>
 ''' + BACK]
     for num, kd, title, algs in M.STEP2_LIST:
@@ -80,7 +80,7 @@ def section():
                 f'. Mirror, {side(c)[0].lower() + side(c)[1:]}: {code(c, mv)}' for c, mv, _ in algs if c != one)
             alt = (f"Picture {num}, {side(cid).lower() or 'as described'}: the cube seen from the front and right, "
                    f"the front the left half; the left, back and bottom faces float next to it. The tiles the moves "
-                   f"take somewhere have an orange outline; red outlines show where another tile would block. "
+                   f"take somewhere have an orange outline; red outlines show where another tile would block; cyan outlines show the empty places. "
                    f"{moves}. After: the cube, small.")
             figs.append(f'    <figure><img src="img/s2l-{num}-{cid}.svg?v={V}" alt="{html.escape(alt)}">'
                         f'<figcaption><strong>Picture {num}</strong>. {side(cid) + ": " if side(cid) else ""}'

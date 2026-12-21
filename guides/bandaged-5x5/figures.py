@@ -135,7 +135,7 @@ def _face(f, st, n, ox, oy, s, show, show_pos, off, bar_line, lines):
                    f'fill="{sticker_fill(st, i, show, show_pos)}" class="ln" stroke-width="1"/>')
 
 
-def cube(f, st, ox, oy, s=13, hot=(), track=(), show=None, bar_line=False, show_pos=None, front=True, blk=(), shadows=False):
+def cube(f, st, ox, oy, s=13, hot=(), track=(), show=None, bar_line=False, show_pos=None, front=True, blk=(), shadows=False, target=()):
     """The cube from the front, right and above, as in every guide: the front is the left half of
     the drawing, marked "front" (Boaz, 2026-12-20). show(home piece) -> colour (else grey)."""
     if front:
@@ -166,6 +166,7 @@ def cube(f, st, ox, oy, s=13, hot=(), track=(), show=None, bar_line=False, show_
             c = tuple(p[i] + 0.5 * n[i] + off[i] for i in range(3))
             f.p.append(f'<polygon points="{pts(quad(c, u, v, d, d), ox, oy, s)}" class="{cls}" fill="none" '
                        f'stroke-width="{w}" stroke-linejoin="round"/>')
+    target_marks(f, target, ox, oy, s, shadows)
     blocked_marks(f, blk, ox, oy, s, shadows)
 
 
@@ -176,9 +177,23 @@ def blocked_marks(f, blk, ox, oy, s, shadows=False):
         f.p.insert(0, "<style>.blk{stroke:#e3001b;fill:none}.blkh{stroke:#fff;fill:none}"
                       "@media screen and (prefers-color-scheme: dark){.blk{stroke:#ff4d4d}.blkh{stroke:#1b1b19}}</style>")
         f.blk_style = True
+    _pair_marks(f, blk, ox, oy, s, shadows, (("blkh", 5), ("blk", 2.6)), 0.9, 0.4)
+
+
+def target_marks(f, places, ox, oy, s, shadows=False):
+    """Bold cyan outlines on the empty places, where tiles go (Boaz 2026-12-21)."""
+    if places and not getattr(f, "tgt_style", False):
+        f.p.insert(0, "<style>.tgt{stroke:#00b8e6;fill:none}.tgth{stroke:#fff;fill:none}"
+                      "@media screen and (prefers-color-scheme: dark){.tgt{stroke:#33d6ff}.tgth{stroke:#1b1b19}}</style>")
+        f.tgt_style = True
+    _pair_marks(f, places, ox, oy, s, shadows, (("tgth", 7.5), ("tgt", 4.5)), 0.95, 0.46)
+
+
+def _pair_marks(f, pairs, ox, oy, s, shadows, strokes, long, short):
+    """Outline a two-cell shape (or the one cell of it that shows) on every face it is on."""
     faces = [(n, (0, 0, 0)) for n in VIEW] + \
         ([(n, tuple(SHADOW_D * k for k in n)) for n, _ in HIDDEN] if shadows else [])
-    for w, x in blk:
+    for w, x in pairs:
         for n, off in faces:
             ax = [i for i in range(3) if n[i]][0]
             on = [p for p in (w, x) if p[ax] == 2 * n[ax]]
@@ -188,11 +203,11 @@ def blocked_marks(f, blk, ox, oy, s, shadows=False):
             if len(on) == 2:
                 c = tuple((w[i] + x[i]) / 2 + 0.5 * n[i] + off[i] for i in range(3))
                 d = [i for i in range(3) if w[i] != x[i]][0]
-                q = quad(c, u, v, 0.9 if u[d] else 0.4, 0.9 if v[d] else 0.4)
+                q = quad(c, u, v, long if u[d] else short, long if v[d] else short)
             else:
                 c = tuple(on[0][i] + 0.5 * n[i] + off[i] for i in range(3))
-                q = quad(c, u, v, 0.4, 0.4)
-            for cls, wd in (("blkh", 5), ("blk", 2.6)):
+                q = quad(c, u, v, short, short)
+            for cls, wd in strokes:
                 f.p.append(f'<polygon points="{pts(q, ox, oy, s)}" class="{cls}" stroke-width="{wd}" '
                            f'stroke-linejoin="round"/>')
 
@@ -1348,10 +1363,12 @@ def list_fig(num, cid, moves, make):
     f = Fig(0, 0, f"Picture {num}{', ' + side if side else ''}. Seen from the front and right, the front the left "
             f"half, marked front; the left, back and bottom faces float next to the cube, seen through it. The tiles "
             f"the moves take somewhere have an orange outline. Red outlines: where another tile, lying so, would "
-            f"block the moves. {moves}. After: the cube, small.")
+            f"block the moves. Bold cyan outlines: the empty places, where tiles go. {moves}. After: the cube, small.")
     old, SHADOW_D = SHADOW_D, 4.6
     loc = M.where(before)
-    cube(f, before, 0, 0, 15, track=[loc[x] for x in own], show=show, blk=blk, shadows=True)
+    places = M.tile_places(before)
+    empty = [(p, q) for p, q in M.EDGE_TILES if M.tile_place(p) not in places.values()]
+    cube(f, before, 0, 0, 15, track=[loc[x] for x in own], show=show, blk=blk, shadows=True, target=empty)
     x0, y0, x1, y1 = _bbox(f.p)
     ax = x1 + 14
     lines = split_moves(moves)
