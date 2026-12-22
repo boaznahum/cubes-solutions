@@ -2,6 +2,7 @@
 
     python3 youtube.py OUTDIR [part8-step6b ...]     # all nine parts, or these
     python3 youtube.py OUTDIR full                   # all nine joined: the video, its text and its subtitles
+    python3 youtube.py OUTDIR full --real            # the same with the realistic videos (PART-real.mp4)
 
 Writes "8 Step 6b, the white edges.txt" and ".srt" (upload it under Subtitles, "With timing"). Times come from the
 scripts and the stored voice lines, so nothing is said or drawn again. "full" needs all nine mp4 files; the joined
@@ -12,7 +13,8 @@ import os
 import subprocess
 import sys
 
-OUT, ONLY = sys.argv[1], sys.argv[2:]
+REAL = "-real" if "--real" in sys.argv else ""
+OUT, ONLY = sys.argv[1], [a for a in sys.argv[2:] if a != "--real"]
 sys.argv = ["make.py", os.devnull, "--check"]
 import make as K  # noqa: E402
 
@@ -105,7 +107,7 @@ def one(part):
 def full(logs):
     """All the parts in one video, one chapter per part."""
     label, start, chapters, said, text = "0 The full video", 0.0, [], [], ""
-    films = [os.path.join(K.HERE, p[0] + ".mp4") for p in PARTS]
+    films = [os.path.join(K.HERE, p[0] + REAL + ".mp4") for p in PARTS]
     for part, film, (length, log) in zip(PARTS, films, logs):
         real = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0",
                                               film]))

@@ -1,6 +1,7 @@
 """A private page (artifact) with all the finished videos: play one, save it to the phone, copy its title and description.
 
     python3 videos_page.py YTDIR OUTDIR      # YTDIR: the text files youtube.py wrote
+    python3 videos_page.py YTDIR OUTDIR --real       # the realistic videos (publish them as part1-story.mp4, ... too)
 
 Writes OUTDIR/index.html and a still of each video. A video goes on the page once its mp4 is here. Then publish index.html,
 the stills and the mp4 files (as part1-story.mp4, ...) with the "downloads" capability declared. The full video (YTDIR/0 The full video.mp4) is over the 32 MB a file may have there,
@@ -13,6 +14,7 @@ import subprocess
 import sys
 
 YT, OUT = sys.argv[1], sys.argv[2]
+REAL = "-real" if "--real" in sys.argv else ""
 sys.argv = ["youtube.py", os.path.join(OUT, "unused")]
 import youtube as Y  # noqa: E402
 
@@ -80,7 +82,7 @@ for(const v of V){
 os.makedirs(os.path.join(OUT, "full"), exist_ok=True)
 data = []
 for name, label, *_ in [*Y.PARTS, ("full", "0 The full video")]:
-    film = os.path.join(YT, label + ".mp4") if name == "full" else os.path.join(Y.K.HERE, name + ".mp4")
+    film = os.path.join(YT, label + ".mp4") if name == "full" else os.path.join(Y.K.HERE, name + REAL + ".mp4")
     text = os.path.join(YT, label + ".txt")
     if not (os.path.exists(film) and os.path.exists(text)):
         continue

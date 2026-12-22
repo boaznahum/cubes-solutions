@@ -81,4 +81,5 @@ Bandaged Cube. The videos are saved there by hand: the Drive connection takes fi
 `python3 videos_page.py YTDIR OUTDIR` makes a private page (artifact) with all the finished videos: play, save to the
 phone, copy the title and description. It is https://claude.ai/artifact/QpdTkgCTg5gTa6sP6cCCAH (only Boaz can open it), with a link to
 the full video's own page, https://claude.ai/artifact/5rbLeGzR7BTSt3NUKJFtor.
+Both scripts take `--real` for the realistic videos: the text and subtitles are the same for both.
 `node videos_page_check.js OUTDIR shot.png` checks that every video saves whole.
