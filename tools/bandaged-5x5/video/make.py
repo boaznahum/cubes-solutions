@@ -8,6 +8,7 @@
 Needs Pillow and ffmpeg. Every turn is checked on ../../../guides/bandaged-5x5/model.py.
 """
 import functools
+import json
 import math
 import multiprocessing
 import os
@@ -25,6 +26,7 @@ VOICE_OFF = False                         # realistic.py: count the pictures wit
 REAL = sys.argv[sys.argv.index("--real") + 1] if "--real" in sys.argv else None      # the folder of realistic.py
 RAISED = 0.085 if REAL else 0             # the realistic tiles stand out: marks and arrows lie on top of them
 HALF = "--half" in sys.argv               # turns drawn with 15 pictures a second, not 30: half the work for realistic.py
+OLD_SOUND = "--old-sound" in sys.argv     # the sound of the finished PART.mp4 (for a computer without the voice)
 SAID = []                                 # (when, wav file) of every text read aloud
 sys.argv = sys.argv[:1]
 import figures as G  # noqa: E402  (the guide's own lists of what is grey in each step)
@@ -53,7 +55,7 @@ SOLVE = os.path.join(HERE, "solve.txt")   # one whole solve, a line per step (wr
 
 @functools.lru_cache(None)
 def font(size, bold=False):
-    names = ["Inter-Bold.otf" if bold else "Inter-Regular.otf",
+    names = [os.path.join(HERE, "fonts", "Inter-Bold.otf" if bold else "Inter-Regular.otf"),
              "DejaVuSans-Bold.ttf" if bold else "DejaVuSans.ttf"]
     for n in names:
         try:
@@ -494,6 +496,12 @@ def match(sc, cid):
                        label=f"Picture {num} in the guide")
 
 
+@functools.lru_cache(None)
+def voice_lengths():
+    """Seconds of every sentence as it was read aloud (written by voice_lengths.py)."""
+    return json.load(open(os.path.join(HERE, "voice_lengths.json"), encoding="utf-8"))
+
+
 def film(emit, secs, picture):
     """picture(t) for t from 0 to 1, over this many seconds."""
     n = round(secs * FPS)
@@ -626,10 +634,13 @@ def play(emit):
             if cmd == "title":
                 secs = finish()
             if cmd == "text" and speaker and not VOICE_OFF:
-                import voice
                 secs = finish()
-                wav, length = voice.speak(arg, speaker)
-                SAID.append((secs + 0.3, wav))
+                if OLD_SOUND:
+                    length = voice_lengths()[f"{speaker}|{arg}"]
+                else:
+                    import voice
+                    wav, length = voice.speak(arg, speaker)
+                    SAID.append((secs + 0.3, wav))
                 quiet = secs + length + 0.7
             if cmd == "text" and speaker and HOLD:
                 secs = finish()
@@ -751,12 +762,14 @@ if __name__ == "__main__":
     if not CHECK:
         out = os.path.splitext(SCRIPT)[0] + ("-real.mp4" if REAL else ".mp4")
         sound = []
+        if OLD_SOUND:
+            sound = ["-i", os.path.splitext(SCRIPT)[0] + ".mp4", "-map", "0:v", "-map", "1:a", "-c:a", "copy"]
         if SAID:
             import voice
             wav = os.path.splitext(SCRIPT)[0] + ".tmp.wav"
             voice.track(SAID, length, wav)
             sound = ["-i", wav, "-c:a", "aac", "-b:a", "96k"]
-        ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s",
+        ff = subprocess.Popen([os.environ.get("FFMPEG", "ffmpeg"), "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s",
                                f"{OW}x{OH}", "-r", str(FPS), "-i", "-", *sound, "-c:v", "libx264", "-crf", "24", "-pix_fmt",
                                "yuv420p", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
         play(lambda pic, n: FRAMES.append((pic, n)))
@@ -767,6 +780,6 @@ if __name__ == "__main__":
         ff.stdin.close()
         if ff.wait():
             sys.exit("ffmpeg failed")
-        if sound:
+        if SAID:
             os.remove(wav)
         print("wrote", out)
