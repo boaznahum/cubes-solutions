@@ -72,7 +72,7 @@ def background(w, h):
     """A plain grey table, lighter towards the reader."""
     im = Image.new("RGB", (1, h))
     for y in range(h):
-        im.putpixel((0, y), tuple(round(a + (b - a) * y / h) for a, b in zip((196, 195, 192), (240, 239, 236))))
+        im.putpixel((0, y), tuple(round(a + (b - a) * y / h) for a, b in zip((150, 156, 166), (200, 204, 210))))
     return im.resize((w, h))
 
 
