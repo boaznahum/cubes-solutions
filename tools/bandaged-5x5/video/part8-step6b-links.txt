@@ -1,0 +1,4 @@
+Bandaged 5x5, step 6b: the white edges
+
+The written guide: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/
+Step 6b, all the pictures: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/#step6b

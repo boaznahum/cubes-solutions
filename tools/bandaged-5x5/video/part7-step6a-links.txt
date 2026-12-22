@@ -1,0 +1,4 @@
+Bandaged 5x5, step 6a: the side edges
+
+The written guide: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/
+Step 6a, all the pictures: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/#step6a

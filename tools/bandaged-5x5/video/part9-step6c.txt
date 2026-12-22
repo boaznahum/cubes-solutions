@@ -1,0 +1,200 @@
+# Part 9: step 6c, slowly. Edit, then run:  python3 make.py part9-step6c.txt
+# cube ID = a real scrambled cube (step6_cubes.txt) where this case works, the guide's picture beside it.
+# IDs: 6c-x, 6c-xm (mirror), 6c-t2, 6c-t3, 6c-t3m.  The whole solve at the end: python3 last_centres.py
+
+voice af_heart
+
+title Step 6c: the last centres
+show solve_step6b
+text The last part. All the edges and corners are done.
+wait 0.5
+text Goal: the whole cube solved.
+goal 6c step6c 5 keep
+text On the left is our cube:|only small centres are still wrong.
+wait 0.5
+goal off
+note boaznahum.github.io/cubes-solutions/guides/bandaged-5x5
+text The moves are also in the written guide.|The link is under this video.
+wait 0.3
+note
+
+title How it works
+text We fill the side faces, one at a time, from the top.|Each side face has five places to fill.
+outline front todo
+wait 0.7
+text Here are the wrong ones on the front face.|Which piece of a colour goes where doesn't matter.
+outline front todo
+wait 0.7
+text Every case brings one piece down from the top,|and sends the wrong one up. White comes out by itself.
+wait 0.7
+
+title X-centre, left
+cube 6c-x
+text An X-centre of the front colour is on top,|next to the front edge, on the left.
+wait 0.5
+text It goes to row 2, left. If it is not there yet,|turn U until it is.
+speed 1.2
+do U f u' f' U' f u f'
+wait 0.7
+
+title X-centre, right
+cube 6c-xm
+text On the right side: the mirror moves.
+do U' f' u f U f' u' f
+wait 0.7
+
+title T-centre, row 3
+cube 6c-t3
+text A T-centre on top, in the middle, next to the front edge.|It goes to row 3, left.
+wait 0.5
+text The same shape, with E in place of u.|E is the middle layer. It turns the same way as D.
+do U f E f' U' f E' f'
+wait 0.7
+cube 6c-t3m
+text Row 3, right: the mirror moves.
+do U' f' E' f U f' E f
+wait 0.7
+
+title T-centre, row 2
+cube 6c-t2
+text The place in the middle of row 2.|Now the piece must be on top, on the left.
+wait 0.5
+text The same shape again, with S in place of f.|S is the middle layer behind f. It turns the same way as F.
+do U S u' S' U' S u S'
+wait 0.7
+
+title The colour is not on top?
+alone
+text Then the piece is still on another side face.|Turn the cube, so that face is in front.
+wait 0.3
+text Do the case for its place: it goes up to the top.|Then turn back, and bring it down where you need it.
+wait 0.7
+
+title The last centres: the blue face
+show solve_step6b
+text Now our cube. The blue face:|only the middle of row 2 is wrong.
+outline front todo
+wait 0.7
+text No blue T-centre is on top. One is on the left face.|Turn the cube, y': the left face comes to the front.
+do y'
+text Here it is, in row 2. The case for this place sends it up.
+outline spot 6c-t2
+do U S u' S' U' S u S'
+text Turn back, y.
+do y
+match 6c-t2
+text It is already in the right place on top.
+do U S u' S' U' S u S'
+alone
+text Blue is done.
+wait 0.5
+
+title The last centres: the orange face
+text Turn the cube, y: the right face comes to the front.|The orange face. Three pieces are wrong.
+do y
+outline front todo
+wait 0.7
+text An orange X-centre is on the back face.|Turn the cube round, y2.
+do y2
+text This case sends it up.
+outline spot 6c-xm
+do U' f' u f U f' u' f
+text Turn back.
+do y2
+text Turn the top, until the piece is in its place.
+do U2
+match 6c-x
+text X-centre, row 2, left.
+do U f u' f' U' f u f'
+alone
+text The next orange piece is on the back face too.|Turn round, y2.
+do y2
+text This case sends it up.
+outline spot 6c-t2
+do U S u' S' U' S u S'
+text Turn back.
+do y2
+text Turn the top, until the piece is in its place.
+do U'
+match 6c-t2
+text T-centre, the middle of row 2.
+do U S u' S' U' S u S'
+alone
+text And the last one is there too.
+do y2
+text This case sends it up.
+outline spot 6c-t3m
+do U' f' E' f U f' E f
+text Turn back.
+do y2
+text Turn the top, until the piece is in its place.
+do U
+match 6c-t3m
+text T-centre, row 3, right.
+do U' f' E' f U f' E f
+alone
+text Orange is done.
+wait 0.5
+title The last centres: the green face
+text Turn the cube, y: the right face comes to the front.|The green face. Three pieces are wrong.
+do y
+outline front todo
+wait 0.7
+text A green T-centre is on top already.|Turn the top, until it is next to the front edge.
+do U'
+match 6c-t3
+text T-centre, row 3, left.
+do U f E f' U' f E' f'
+alone
+text The green X-centre is on the right face.|Turn the cube, y.
+do y
+text This case sends it up.
+outline spot 6c-xm
+do U' f' u f U f' u' f
+text Turn back.
+do y'
+text Turn the top, until the piece is in its place.
+do U
+match 6c-x
+text X-centre, row 2, left.
+do U f u' f' U' f u f'
+alone
+text The last green one is on the right face too.
+do y
+text This case sends it up.
+outline spot 6c-t3m
+do U' f' E' f U f' E f
+text Turn back.
+do y'
+match 6c-t3m
+text T-centre, row 3, right.
+do U' f' E' f U f' E f
+alone
+text Green is done.
+wait 0.5
+title The last centres: the red face
+text Turn the cube, y: the right face comes to the front.|The red face. Now everything is on top.
+do y
+outline front todo
+wait 0.7
+text Turn the top, until the piece is in its place.
+do U2
+match 6c-xm
+text X-centre, row 2, right.
+do U' f' u f U f' u' f
+alone
+text Turn the top, until the piece is in its place.
+do U
+match 6c-t3
+text T-centre, row 3, left.
+do U f E f' U' f E' f'
+alone
+text Look: the other red pieces came down by themselves.|All four side faces are done.
+wait 0.7
+
+title Solved
+text Turn the top, until it lines up.
+do U'
+wait 1
+text The cube is solved!
+wait 3

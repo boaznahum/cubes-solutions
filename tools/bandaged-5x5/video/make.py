@@ -33,6 +33,7 @@ LEFT, RIGHT = (345, 325, 40), (935, 325, 40)      # split in two: the cube, and 
 BESIDE, SMALL = (545, 325, 42), (1080, 250, 22)   # the goal shrunk, the cube beside it
 SHADOWED = (640, 283, 29)                 # the cube with its shadow faces (left, back, bottom) round it
 SHADOWED2, INSET = (395, 283, 29), (1010, 245, 20)      # the same with the guide's picture beside it
+INSET6 = (1040, 262, 26)                  # step 6: no shadow faces, so both are bigger
 SHADOW_D = 4.6                            # how far out they float, as in the guide's step 2 pictures
 C30 = math.cos(math.radians(30))
 YTEXT = "y: the whole cube turned like U, round the yellow-white axis: the right face comes to the front"
@@ -207,7 +208,8 @@ def draw_cube(d, state, colour, move=None, part=0.0, new=(), place=ONE, label=""
                 d.line(q + q[:2], fill=fill, width=round(s * 0.2 * SS), joint="curve")
     for a, b in () if move else arrows:    # from tile to tile, bowed upwards
         single, colour = len(a) == 3, "#ff8a00" if len(a) == 3 else HOT
-        ends = [(p, M.STICKERS[M.PIECE_ST[p][0]][1]) if single else tile_side(*p) for p in (a, b)]
+        ends = [(p, max((M.STICKERS[i][1] for i in M.PIECE_ST[p]), key=sum)) if single else tile_side(*p)
+                for p in (a, b)]
         (x0, y0), (x1, y1) = [proj([x + (0.5 + (shadow if sum(n) < 0 else 0)) * k for x, k in zip(p, n)])
                               for p, n in ends]
         flip = x0 > x1
@@ -279,6 +281,8 @@ def solve_line(step):
         name, _, rest = ln.strip().partition(" ")
         if name == step:
             return rest
+    if step == "fix":                      # the end of the parity cube of step 6b
+        return next(ln.split(" ", 3)[3] for ln in open(os.path.join(HERE, "step6_cubes.txt")) if ln.startswith("fix "))
     sys.exit(f"solve.txt has no line {step!r}")
 
 
@@ -306,6 +310,20 @@ def outlined(words, state):
     if words[0] == "blocks":
         ax, layers, _ = M.move_spec(words[1])
         return {p for b in M.BARS for p in b if len({loc[q][ax] in layers for q in b}) == 2}
+    if words == ["white", "up"]:           # step 5: the white edge middles on top with white up
+        return {p for p in M.POSITIONS if M.kind(p) == "midge" and p[1] == -2 and
+                M.STICKERS[state[M.SIDX[(loc[p], (0, 1, 0))]] if loc[p][1] == 2 else 0][1] == (0, -1, 0) and loc[p][1] == 2}
+    if words[0] in ("spot", "front"):      # step 6c: the piece now at a case's goal; the wrong small centres in front
+        import step6_cubes as S
+        if words[0] == "spot":             # (for 6a too)
+            return {S.piece_at(state, S.CASES[words[1]][1])}
+        want = S.face_colour(state, (0, 0, 2))
+        cells = [c[1] for k, c in S.CASES.items() if k[:2] == "6c"]
+        return {S.piece_at(state, c) for c in cells if S.face_colour(state, c) != want}
+    if words == ["halves", "swapped"]:     # step 6b: the white edge halves not home
+        import step6_cubes
+        home = step6_cubes.hold(state)[1]
+        return {p for p in G.WHITE_HALVES if loc[p] != home[p]}
     for p in M.POSITIONS:
         if M.kind(p) in ("corner", "midge") and sorted(M.COLOUR[M.FACE_OF[M.STICKERS[i][1]]] for i in M.PIECE_ST[p]) == sorted(words):
             return {p, G.PARTNER.get(p, p)}
@@ -343,7 +361,7 @@ def start(what):
 
 def real_cube(cid):
     """The real cube of step2_cubes.txt, step3_cubes.txt or step4_cubes.txt for this picture (or "blocked"), held as in the picture."""
-    for name in ("step2_cubes.txt", "step3_cubes.txt", "step4_cubes.txt"):
+    for name in ("step2_cubes.txt", "step3_cubes.txt", "step4_cubes.txt", "step6_cubes.txt"):
         for ln in open(os.path.join(HERE, name), encoding="utf-8"):
             name, _, scramble, moves = ln.strip().split(" ", 3)
             if name == cid:
@@ -385,9 +403,34 @@ def match_centre(sc, cid):
                        marks=sc["marks"], label="In the guide")
 
 
+def go(sc, words):
+    """The edge or corner of these colours outlined, an arrow to its place, and that place in light blue."""
+    p = next(p for p in outlined(words, sc["state"]) if M.kind(p) in ("corner", "midge"))
+    centres = [M.PIECE_ST[c][0] for c in M.POSITIONS if M.kind(c) == "centre"]
+    held = next(s for t in M.WHOLE_TURNS for s in [M.run(t, M.SOLVED)] if all(s[i] == sc["state"][i] for i in centres))
+    a, b = M.where(sc["state"])[p], M.where(held)[p]
+    sc["new"], sc["marks"], sc["arrows"] = {p}, (("#00b8e6", (b,)),), ((a, b),) if a != b else ()
+
+
+def match_small(sc, cid):
+    """Step 6: the guide's picture of this case (6a-right, 6b-A2, 6c-x, ... of step6_cubes.py) small beside the cube;
+    on both, the piece in orange, an arrow to its place, and that place in light blue."""
+    import step6_cubes as S
+    src, tgt, seq, colour = S.CASES[cid]
+    if not S.fits(sc["state"], cid):
+        sys.exit(f"the cube does not look like the case {cid}")
+    pic = M.run(M.invert(seq), S.S0)
+    sc["new"], sc["marks"], sc["arrows"] = (S.piece_at(sc["state"], src),), (("#00b8e6", (tgt,)),), ((src, tgt),)
+    p = S.piece_at(pic, src)
+    sc["inset"] = dict(state=pic, colour=colour, extra=(p,), new=(p,), place=INSET6, arrows=((src, tgt),),
+                       marks=sc["marks"], label="In the guide")
+
+
 def match(sc, cid):
     """The guide's picture cid (7-L: the empty place is left of centre) small beside the cube; on the cube, the same tiles in orange, the same empty
     places in light blue, and in red any tile that lies in one of the picture's red spots."""
+    if cid[:2] in ("6a", "6b", "6c"):
+        return match_small(sc, cid)
     if cid[:2] in ("x-", "t-"):
         return match_centre(sc, cid)
     if cid[0] in "LRd":
@@ -464,7 +507,9 @@ def show_goal(emit, sc, step, colour, secs, keep=False):
         a, b = M.where(sc["state"]), M.where(end)
         new = {p for p in COLOURS[colour] if a[p] != b[p]}
     if keep:
-        new = set(M.TOP_CENTRES) if colour == "step4" else G.EDGE_TILE
+        new = {"step4": set(M.TOP_CENTRES), "step5": COLOURS["step5"] - COLOURS["step4"],
+               "step6a": set(M.SIDE_HALVES), "step6b": G.WHITE_HALVES, "step6c": COLOURS["all"] - COLOURS["step6b"]
+               }.get(colour, G.EDGE_TILE)
     sc["new"] = ()
     t0 = 0
     copy = dict(state=sc["state"], colour=sc["colour"], label="")
@@ -486,7 +531,10 @@ def show_goal(emit, sc, step, colour, secs, keep=False):
     sc["place"], sc["goal"] = BESIDE, {**goal, "place": SMALL}
     if emit:
         a = frame(sc)
-    if keep:                               # step 2: the tiles still down; step 3: the ones on a wrong face
+    if keep and colour in ("step5", "step6a", "step6b", "step6c"):      # the pieces that must still move
+        a, b = M.where(sc["state"]), M.where(end)
+        sc["new"] = () if colour in ("step5", "step6c") else tuple(p for p in new if a[p] != b[p])
+    elif keep:                             # step 2: the tiles still down; step 3: the ones on a wrong face
         at = M.tile_places(sc["state"])
         sc["new"] = tuple(p for t in M.EDGE_TILES if at[M.tile_place(t[0])] is None for p in t) or \
             tuple(outlined(["tiles", "wrong"] if colour == "step3" else ["centres", "todo"], sc["state"]))
@@ -550,6 +598,9 @@ def play(emit):
                 sc["moves"] = []
             if cmd != "title" and not sc["goal"] and not sc["extra"] and not sc["inset"]:
                 sc["new"] = ()
+                sc["marks"] = sc["arrows"] = ()
+        elif cmd == "go":                  # step 5: a piece and its place
+            go(sc, arg.split())
         elif cmd == "reveal":              # like colour, with an outline on the pieces that get colour
             sc["new"], sc["colour"] = COLOURS[arg] - COLOURS[sc["colour"]], arg
         elif cmd == "note":                # a small blue line above the subtitle, until the next note
@@ -565,7 +616,7 @@ def play(emit):
             if cmd == "alone":
                 sc["new"], sc["marks"], sc["arrows"], sc["inset"], sc["place"] = (), (), (), None, SHADOWED if sc["shadow"] else ONE
             else:
-                sc["place"], sc["shadow"] = SHADOWED2, SHADOW_D
+                sc["place"], sc["shadow"] = (BESIDE, 0.0) if arg[:2] in ("6a", "6b", "6c") else (SHADOWED2, SHADOW_D)
                 match(sc, arg)
             last = frame(sc)
             secs += film(emit, 0.6, fade(before, last))
