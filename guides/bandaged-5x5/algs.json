@@ -1,7 +1,7 @@
 {
- "version": "90cb79d7",
+ "version": "0e12ca53",
  "steps": {
-  "2": "2d568a36",
+  "2": "57a43473",
   "3": "81c634b4",
   "5": "effc0210",
   "4": "c8336595",
@@ -551,13 +551,26 @@
     "setup": [
      "Dw"
     ],
-    "when": "Picture 7: empty place in front, left of centre; a tile standing in the front's bottom two rows right under the place (it blocks d; it moves aside)",
+    "when": "Picture 7: empty place in front, left of centre; a tile standing in the front's bottom two rows right under the place (it blocks d; it moves aside). Not when three more tiles lie where the moves take it: flat on yellow from the top of the place, across row 4 of the back on that side, across row 4 of the right face at the back (the moves would only swap the four round)",
     "check": [
-     "empty F L",
-     "tile F42 F52"
+     [
+      "empty F L",
+      "tile F42 F52",
+      "not tile U42 U52"
+     ],
+     [
+      "empty F L",
+      "tile F42 F52",
+      "not tile B44 B45"
+     ],
+     [
+      "empty F L",
+      "tile F42 F52",
+      "not tile R44 R45"
+     ]
     ]
    },
-   "secret": "38c5772c"
+   "secret": "c97ad369"
   },
   {
    "step": "2",
@@ -572,13 +585,26 @@
     "setup": [
      "Dw"
     ],
-    "when": "Picture 7: empty place in front, right of centre; a tile standing in the front's bottom two rows right under the place (it blocks d; it moves aside)",
+    "when": "Picture 7: empty place in front, right of centre; a tile standing in the front's bottom two rows right under the place (it blocks d; it moves aside). Not when three more tiles lie where the moves take it: flat on yellow from the top of the place, across row 4 of the back on that side, across row 4 of the left face at the back (the moves would only swap the four round)",
     "check": [
-     "empty F R",
-     "tile F44 F54"
+     [
+      "empty F R",
+      "tile F44 F54",
+      "not tile U44 U54"
+     ],
+     [
+      "empty F R",
+      "tile F44 F54",
+      "not tile B41 B42"
+     ],
+     [
+      "empty F R",
+      "tile F44 F54",
+      "not tile L41 L42"
+     ]
     ]
    },
-   "secret": "9f090246"
+   "secret": "f21cf461"
   },
   {
    "step": "2",
@@ -723,7 +749,7 @@
      "y"
     ],
     "setup": [],
-    "when": "Two tiles flat on yellow in the column left of centre, one at each end; the front place left of centre and the place behind it empty. The one at the back edge goes up",
+    "when": "Two tiles flat on yellow in the column left of centre, one at each end; the front place left of centre and the place behind it empty. The one at the front edge goes up into the back place; the one at the back edge comes down",
     "check": [
      "empty F L",
      "empty B R",
@@ -731,7 +757,7 @@
      "tile U42 U52"
     ]
    },
-   "secret": "fca1cca5"
+   "secret": "f982573a"
   },
   {
    "step": "2",
@@ -744,7 +770,7 @@
      "y"
     ],
     "setup": [],
-    "when": "Two tiles flat on yellow in the column right of centre, one at each end; the front place right of centre and the place behind it empty. The one at the back edge goes up",
+    "when": "Two tiles flat on yellow in the column right of centre, one at each end; the front place right of centre and the place behind it empty. The one at the front edge goes up into the back place; the one at the back edge comes down",
     "check": [
      "empty F R",
      "empty B L",
@@ -752,7 +778,7 @@
      "tile U44 U54"
     ]
    },
-   "secret": "d7b2bb96"
+   "secret": "0a3e9980"
   },
   {
    "step": "3",

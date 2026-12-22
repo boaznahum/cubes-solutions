@@ -31,7 +31,9 @@ LOOK = {
     "6": "A tile lies across row 4 of the front, at the left or right edge; the place on the other side face, next "
          "to the front, is empty. The tile goes up there.",
     "7": "An empty place in front. A tile stands right under it, in the front's bottom two rows. It moves aside, "
-          "out of the way of the turns above.",
+          "out of the way of the turns above. Not when three more tiles lie where the moves take it: one flat on "
+          "yellow from the top of the place, one across row 4 of the back on that side, one across row 4 of the other "
+          "side face at the back. Then the moves only swap the four round.",
     "8": "Like Picture 6, but Picture 6 is blocked. The tile goes up on the other side face; a tile from the back "
          "comes down.",
     "9": "Like Picture 3, but the place behind the empty one is full (and Picture 4 is blocked); no tile stands right "

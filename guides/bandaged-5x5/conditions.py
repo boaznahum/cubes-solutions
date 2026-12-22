@@ -94,10 +94,12 @@ CONDITIONS = {
                        ['empty F R', 'empty B R']),
     "s2-unblock-turn-R": c(YU, ["y"], ["Dw"], "Turn blocked: Fw2 r Fw2 turns r with the front half turned round; the front-left place and the back place behind the right one empty (their tiles would go down)",
                        ['empty F L', 'empty B L']),
-    "s2-unblock-stand-L": c(YU, ["y"], ["Dw"], "Picture 7: empty place in front, left of centre; a tile standing in the front's bottom two rows right under the place (it blocks d; it moves aside)",
-                       ['empty F L', 'tile F42 F52']),   # the lying case (old Picture 7a) left the page 2026-12-22
-    "s2-unblock-stand-R": c(YU, ["y"], ["Dw"], "Picture 7: empty place in front, right of centre; a tile standing in the front's bottom two rows right under the place (it blocks d; it moves aside)",
-                       ['empty F R', 'tile F44 F54']),
+    "s2-unblock-stand-L": c(YU, ["y"], ["Dw"], "Picture 7: empty place in front, left of centre; a tile standing in the front's bottom two rows right under the place (it blocks d; it moves aside). Not when three more tiles lie where the moves take it: flat on yellow from the top of the place, across row 4 of the back on that side, across row 4 of the right face at the back (the moves would only swap the four round)",
+                       [['empty F L', 'tile F42 F52', 'not tile U42 U52'], ['empty F L', 'tile F42 F52', 'not tile B44 B45'],
+                        ['empty F L', 'tile F42 F52', 'not tile R44 R45']]),   # the lying case (old Picture 7a) left the page 2026-12-22; the "not" rule: the watcher's loop full:2:3771 (2026-12-22)
+    "s2-unblock-stand-R": c(YU, ["y"], ["Dw"], "Picture 7: empty place in front, right of centre; a tile standing in the front's bottom two rows right under the place (it blocks d; it moves aside). Not when three more tiles lie where the moves take it: flat on yellow from the top of the place, across row 4 of the back on that side, across row 4 of the left face at the back (the moves would only swap the four round)",
+                       [['empty F R', 'tile F44 F54', 'not tile U44 U54'], ['empty F R', 'tile F44 F54', 'not tile B41 B42'],
+                        ['empty F R', 'tile F44 F54', 'not tile L41 L42']]),
     "s2-unblock-wide-L": c(YU, ["y"], ["Dw"], "Turn blocked: a tile lying across row 4 of the front at the left edge, the right face's place next to the front empty, and Lw' f Lw blocked. Puts it up",
                        ['empty R L', 'tile F41 F42']),
     "s2-unblock-wide-R": c(YU, ["y"], ["Dw"], "Turn blocked: a tile lying across row 4 of the front at the right edge, the left face's place next to the front empty, and Rw f' Rw' blocked. Puts it up",
@@ -115,9 +117,9 @@ CONDITIONS = {
                        ['empty F R', 'full B L', 'tile D14 D24']),
     "s2-full-flat-L": c(YU, ["y"], ["Dw"], "Empty place in front, left of centre, the place behind it full; a tile flat on white, its end in the front's bottom row under the place. It goes up; the tile behind comes down",
                        ['empty F L', 'full B R', 'tile D12 D22']),
-    "s2-two-yellow-L": c(YU, ["y"], [], "Two tiles flat on yellow in the column left of centre, one at each end; the front place left of centre and the place behind it empty. The one at the back edge goes up",
+    "s2-two-yellow-L": c(YU, ["y"], [], "Two tiles flat on yellow in the column left of centre, one at each end; the front place left of centre and the place behind it empty. The one at the front edge goes up into the back place; the one at the back edge comes down",
                        ['empty F L', 'empty B R', 'tile U12 U22', 'tile U42 U52']),
-    "s2-two-yellow-R": c(YU, ["y"], [], "Two tiles flat on yellow in the column right of centre, one at each end; the front place right of centre and the place behind it empty. The one at the back edge goes up",
+    "s2-two-yellow-R": c(YU, ["y"], [], "Two tiles flat on yellow in the column right of centre, one at each end; the front place right of centre and the place behind it empty. The one at the front edge goes up into the back place; the one at the back edge comes down",
                        ['empty F R', 'empty B L', 'tile U14 U24', 'tile U44 U54']),
     # step 4 (page order since 2026-12-21): the beginner guide's steps 3 to 6, two-layer; set-up turns as there (Uw for U, Dw for D)
     "s5-middle-layer-edge-to-the-right": c(WU, ["y"], ["Uw"], "Middle layer: the edge in the top front, its side colour matching the front centre, going right. Or no top edge free of white and a wrong or flipped edge in the front-right slot: lifts it out",
