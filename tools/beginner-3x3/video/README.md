@@ -67,7 +67,8 @@ The 3x3 needs about 3 to 5 minutes a part there.
 - **Parts 2 to 7**: one slow video per step (white cross, white corners, middle layer, yellow cross, yellow corners in place,
   turn the yellow corners). Real colours all the time, the moves written and then done, every case of the guide. For each
   case first the guide's picture and how to recognise it, then the turn (Boaz, 2026-12-22, about the 5x5 videos).
-- **The full video**: all parts joined (`full.py`); if too large for here, into Boaz's Google Drive folder (`My-Videos-ai/3x3`). Then titles, descriptions, subtitles and thumbnails for YouTube.
+- **The full video** (`full-real.mp4`, 24:19, made by `full.py`): done 2026-12-22, for Boaz's review. All of it, with titles, descriptions and
+  subtitles, is also in Boaz's Google Drive folder `My-Videos-ai/3x3`. Not made yet: thumbnails.
 
 Rules: follow the guide, only its sequences; nothing on the website and no upload before Boaz says so; the drawing runs here,
 not on GitHub Actions (Boaz, 2026-12-22); no video says how things were checked. Only finished realistic videos are in git (`git add -f`), on the branch
