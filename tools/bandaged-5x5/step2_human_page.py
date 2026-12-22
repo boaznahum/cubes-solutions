@@ -52,6 +52,11 @@ PICS = {
 }
 
 
+# the same tile, the other state of the opposite slot (Boaz, 2026-12-22: is there an "occupied" with no similar "free"?)
+PARTNER = {"1": ("Both are free?", "7"), "7": ("The opposite is occupied?", "1"),
+           "2": ("Both are free?", "5"), "5": ("The opposite is occupied?", "2")}
+
+
 def undo(num, k):
     """What to do when a turn won't go: the turn, and the turns before it taken back."""
     mv = F.PLACES[PICS[num][0]][k][1].split()
@@ -126,6 +131,9 @@ def page():
     def pic(num):
         place, title, see, _, _, _ = PICS[num]
         out = [f'<h3 id="p{num}"><span class="n">{num}</span>{html.escape(title)}</h3>']
+        if num in PARTNER:
+            ask, other = PARTNER[num]
+            out.append(f'<p class="partner">{ask} Use <a href="#p{other}">Picture {other}</a>.</p>')
         out += [f"<p>{see}</p>"] if see else []
         out.append('<div class="two">')
         for k, side in enumerate(("right", "left")):
@@ -173,7 +181,7 @@ def page():
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,sans-serif}main{max-width:860px;margin:0 auto;padding:20px 16px 60px}
 h1{font-size:1.6rem;margin:0 0 8px}h2{font-size:1.25rem;margin:36px 0 8px;padding-top:14px;border-top:1px solid var(--line)}h3{font-size:1.1rem;margin:28px 0 4px;display:flex;align-items:center;gap:10px}
 .n{display:inline-grid;place-items:center;width:1.9em;height:1.9em;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:700}
-.do li{margin:0 0 10px}.do ul{margin:8px 0 0;padding-left:20px}.do ul li{margin:0 0 4px}.box{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:10px 0}
+.partner{margin:0 0 6px;color:var(--mut)}.do li{margin:0 0 10px}.do ul{margin:8px 0 0;padding-left:20px}.do ul li{margin:0 0 4px}.box{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:10px 0}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px}figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px}
 figure img{width:100%;display:block;max-height:300px}figcaption{margin-top:6px}figcaption>code{display:block;white-space:nowrap}figcaption small{display:block;color:var(--mut);font-size:.88em;margin-top:4px}.goal{max-width:210px}code{font:600 1.02em ui-monospace,Menlo,monospace}.cy{color:var(--cy);font-weight:700}.or{color:var(--or);font-weight:700}a{color:var(--cy)}"""
     open(os.path.join(OUT, "page.html"), "w", encoding="utf-8").write(
