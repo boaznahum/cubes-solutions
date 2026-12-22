@@ -1,0 +1,48 @@
+# The video button: paste the line of the tap page (tools/bandaged-5x5/video/tap-page.html), get a video that
+# solves step 2 of the bandaged 5x5 on that cube. Started only by hand. The video is kept 14 days under Artifacts.
+name: Cube video
+on:
+  workflow_dispatch:
+    inputs:
+      tiles:
+        description: "Your cube: paste the line from the tap page"
+        required: true
+permissions:
+  contents: read
+jobs:
+  video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+        working-directory: tools/bandaged-5x5/video
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: claude/affectionate-shannon-ic7x4a      # the video tools live on this branch
+      - name: Read your cube
+        env:
+          TILES: ${{ inputs.tiles }}
+        run: |
+          python3 -m venv ~/venv
+          ~/venv/bin/pip install -q pillow numpy onnxruntime
+          { echo '```'; ~/venv/bin/python my_cube.py --tiles "$TILES" --check 2>&1; } | tee -a "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+      - run: sudo apt-get update -qq && sudo apt-get install -qq -y ffmpeg fonts-inter libfribidi0 > /dev/null
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/bandaged-video
+          key: voice-${{ github.run_id }}
+          restore-keys: voice-
+      - name: Make the video
+        env:
+          TILES: ${{ inputs.tiles }}
+        run: |
+          ~/venv/bin/python my_cube.py --tiles "$TILES"
+          mv tapped-cube-step2.mp4 cube-video.mp4
+      - uses: actions/upload-artifact@v7
+        with:
+          path: tools/bandaged-5x5/video/cube-video.mp4
+          archive: false
+          retention-days: 14
