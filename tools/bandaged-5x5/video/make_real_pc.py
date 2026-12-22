@@ -1,4 +1,4 @@
-"""Makes the videos with the realistic cube on a Windows computer with an NVIDIA card (Boaz's: about 3 hours for parts 3 to 9).
+"""Makes the videos with the realistic cube on a Windows computer with an NVIDIA card (Boaz's: about 4 hours for parts 3 to 9).
 
     set PYTHONUTF8=1
     python make_real_pc.py OUTDIR part3-step2 part4-step3 ...      # one video after the other, in this order
