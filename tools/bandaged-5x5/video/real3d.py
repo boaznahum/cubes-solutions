@@ -102,7 +102,9 @@ def main():
     bpy.ops.wm.read_factory_settings(use_empty=True)
     state = M.SOLVED if WHAT == "solved" else K.start(WHAT) if WHAT == "solve" else M.run(WHAT, check=True)
     cube(state, TURN, float(PART))
-    bpy.ops.mesh.primitive_plane_add(size=200, location=(0, 0, -2.6))
+    # a layer turning about a level axis swings its corners below the cube: the table goes lower, or it hides them
+    level = TURN != "-" and M.move_spec(TURN)[0] != 1
+    bpy.ops.mesh.primitive_plane_add(size=200, location=(0, 0, -3.8 if level else -2.6))
     bpy.context.object.data.materials.append(material("table", BACK, 0.8))
     light("AREA", (-7, -6, 11), 900, 5)
     light("AREA", (10, -7, 6), 350, 7)
