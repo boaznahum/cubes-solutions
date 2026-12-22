@@ -61,3 +61,10 @@ The ideas behind the video, and how to use this for another cube: [`PRINCIPLES.m
 - **Transcript**, later (Boaz asked 2026-12-21, not now): made by `make.py` from the script's `text` and `do` lines, with their times.
 
 Not on the website yet.
+
+## YouTube
+
+`python3 youtube.py OUTDIR` writes, for each part, one text file (title, description with links and chapters, script)
+and the subtitles (`.srt`, upload "With timing"). `python3 youtube.py OUTDIR full` joins the nine videos into one, with
+its own text and subtitles. The text and subtitle files are kept in Google Drive, in Puzzles / Cubic-Solvig /
+Bandaged Cube. The videos are saved there by hand: the Drive connection takes files up to about 7 MB.

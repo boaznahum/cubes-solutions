@@ -566,11 +566,15 @@ def merge(emit, sc):
     return t0 + 0.5
 
 
+LOG = []                                  # (second, title / text / do, words): for youtube.py
+
+
 def play(emit):
     sc = {"title": "", "text": "", "colour": "all", "state": M.SOLVED, "moves": [], "at": 0, "new": (), "place": ONE, "goal": None, "lines": False,
           "shadow": 0.0, "extra": (), "marks": (), "inset": None, "note": "", "arrows": ()}
     speed, secs, last, quiet = 0.6, 0.0, None, 0.0      # quiet: when the voice has finished its text
     SAID.clear()
+    LOG.clear()
     speaker, shown, put = VOICE, [None], emit
 
     def emit_(pic, n):
@@ -598,6 +602,8 @@ def play(emit):
                 wav, length = voice.speak(arg, speaker)
                 SAID.append((secs + 0.3, wav))
                 quiet = secs + length + 0.7
+            if cmd != "colour":
+                LOG.append((secs, cmd, arg))
             sc[cmd] = arg
             if cmd == "text":
                 sc["moves"] = []
@@ -671,6 +677,7 @@ def play(emit):
             if cmd == "do":
                 moves = sc["moves"] = arg.split()
                 sc["at"] = -1
+                LOG.append((secs, "do", arg))
                 secs = finish()            # first we say it (the moves already written), then we do it
                 each = [max(2, round(speed * FPS))] * len(moves)
             else:                          # a whole step of solve.txt, quickly, the moves not written
