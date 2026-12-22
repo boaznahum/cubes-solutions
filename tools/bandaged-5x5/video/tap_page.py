@@ -1,4 +1,4 @@
-"""Writes tap-page.html: tap the 8 long tiles of your cube on its six faces; the page writes them as one line for
+"""Writes tap-page.html: it finds the 8 long tiles in six photos of your cube (or you tap them) and writes them as one line for
 my_cube.py --tiles (or for the "Cube video" button on GitHub, .github/workflows/cube-video.yml).
 
     python3 tap_page.py
@@ -21,25 +21,22 @@ CELL = {M.grid_sticker(f, r, c): f"{f}{r}{c}" for f in "FRBLUD" for r in range(1
 def turned(R, v):
     return tuple(sum(R[i][k] * v[k] for k in range(3)) for i in range(3))
 
-# The 7 corners of a cube in a photo: near, back, left up, right up, left down, right down, below near.
-CORNERS = [(1, 1, 1), (-1, 1, -1), (-1, 1, 1), (1, 1, -1), (-1, -1, 1), (1, -1, -1), (1, -1, 1)]
-
-
-def holds():
-    """The 24 ways to hold the cube for a photo: the colours up, left and right, and for each of these faces
-    which of the 7 corners its squares row 1 column 1, 1-5, 5-5 and 5-1 are at."""
+def pieces():
+    """The squares of each corner and edge piece, always listed the same way round (so the two edge pieces of the
+    same colours differ), and their colours on the solved cube."""
     out = []
-    for R in M.ROTATIONS:
-        at = {turned(R, n): f for f, n in M.NORMAL.items()}
-        see = [at[n] for n in ((0, 1, 0), (0, 0, 1), (1, 0, 0))]
-        faces = {}
-        for f in see:
-            faces[f] = []
-            for r, c in ((1, 1), (1, 5), (5, 5), (5, 1)):
-                p, _ = M.grid_sticker(f, r, c)
-                faces[f].append(CORNERS.index(tuple(v // 2 for v in turned(R, p))))
-        out.append({"see": "".join(LETTER[f] for f in see), "faces": faces})
-    assert len({h["see"] for h in out}) == 24
+    for start in ((2, 2, 2), (0, 2, 2), (1, 2, 2)):
+        first, done = [M.STICKERS[i][1] for i in M.PIECE_ST[start]], set()
+        if len(first) == 3 and sum(first[0][i] * (first[1][(i + 1) % 3] * first[2][(i + 2) % 3]
+                                                  - first[1][(i + 2) % 3] * first[2][(i + 1) % 3]) for i in range(3)) < 0:
+            first.reverse()
+        for R in M.ROTATIONS:
+            p = turned(R, start)
+            if p not in done:
+                done.add(p)
+                cs = [CELL[p, turned(R, n)] for n in first]
+                out.append([cs, "".join(LETTER[c[0]] for c in cs)])
+    assert len(out) == 8 + 12 + 24
     return out
 
 
@@ -57,7 +54,7 @@ def data():
                 other = next(CELL[a, k] for a, k in M.STICKERS if a == p and k != n)
                 spots[cell] = [CELL[q, n], other, kinds.pop()]
     assert len(spots) == 48
-    return {"fixed": fixed, "spots": spots, "holds": holds()}
+    return {"fixed": fixed, "spots": spots, "pieces": pieces()}
 
 
 if __name__ == "__main__":
