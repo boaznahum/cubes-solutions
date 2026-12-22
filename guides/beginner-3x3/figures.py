@@ -315,10 +315,14 @@ def fig_notation(cols, name):
                 a1 = tuple(c[i] + v[i] for i in range(3))
                 (x0, y0), (x1, y1) = proj(a0, x, y, s), proj(a1, x, y, s)
                 ang = math.atan2(y1 - y0, x1 - x0)
-                f.p.append(f'<path d="M{x0:.1f},{y0:.1f} L{x1 - 6*math.cos(ang):.1f},{y1 - 6*math.sin(ang):.1f}" '
-                           f'stroke="#1f1f1c" stroke-width="3.2" stroke-linecap="round"/>'
-                           f'<path d="M{x1:.1f},{y1:.1f} L{x1 + 9*math.cos(ang+2.6):.1f},{y1 + 9*math.sin(ang+2.6):.1f} '
-                           f'L{x1 + 9*math.cos(ang-2.6):.1f},{y1 + 9*math.sin(ang-2.6):.1f} Z" fill="#1f1f1c"/>')
+                line = f'M{x0:.1f},{y0:.1f} L{x1 - 6*math.cos(ang):.1f},{y1 - 6*math.sin(ang):.1f}'
+                head = (f'M{x1:.1f},{y1:.1f} L{x1 + 9*math.cos(ang+2.6):.1f},{y1 + 9*math.sin(ang+2.6):.1f} '
+                        f'L{x1 + 9*math.cos(ang-2.6):.1f},{y1 + 9*math.sin(ang-2.6):.1f} Z')
+                # a white edge under the black arrow, so it shows on the dark colours too
+                f.p.append(f'<path d="{line}" stroke="#fff" stroke-width="6" stroke-linecap="round"/>'
+                           f'<path d="{head}" fill="#fff" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>'
+                           f'<path d="{line}" stroke="#1f1f1c" stroke-width="3.2" stroke-linecap="round"/>'
+                           f'<path d="{head}" fill="#1f1f1c"/>')
     f.save(name)
 
 
