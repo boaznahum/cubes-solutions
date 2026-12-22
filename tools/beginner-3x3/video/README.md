@@ -38,6 +38,7 @@ Needs `pip install pillow numpy onnxruntime bpy`, `ffmpeg`, node and npm (the vo
 | `stills.py` | every scene of a script on sheets, in seconds, without voice: look before making the video |
 | `full.py` | joins the seven finished parts into the full video, with a chapter for each |
 | `youtube.py`, `hebrew.txt` | the titles, descriptions and chapters of every video, and its subtitles in English and Hebrew: `python3 youtube.py youtube` writes `youtube/` |
+| `thumb.py`, `thumbnails/` | the YouTube thumbnails, before → after, in the look of the 5x5 ones |
 | `speed.py` | how long Blender needs for one picture |
 | `make_real_pc.py` | the realistic videos on Boaz's Windows computer with its NVIDIA card |
 | `sound/`, `fonts/` | the voice of each finished script, with the seconds of every sentence (written by `make.py`); the letters |
@@ -68,7 +69,7 @@ The 3x3 needs about 3 to 5 minutes a part there.
   turn the yellow corners). Real colours all the time, the moves written and then done, every case of the guide. For each
   case first the guide's picture and how to recognise it, then the turn (Boaz, 2026-12-22, about the 5x5 videos).
 - **The full video** (`full-real.mp4`, 24:19, made by `full.py`): done 2026-12-22, for Boaz's review. All of it, with titles, descriptions and
-  subtitles, is also in Boaz's Google Drive folder `My-Videos-ai/3x3`. Not made yet: thumbnails.
+  subtitles, is also in Boaz's Google Drive folder `My-Videos-ai/3x3`. Thumbnails: `thumbnails/`.
 
 Rules: follow the guide, only its sequences; nothing on the website and no upload before Boaz says so; the drawing runs here,
 not on GitHub Actions (Boaz, 2026-12-22); no video says how things were checked. Only finished realistic videos are in git (`git add -f`), on the branch
