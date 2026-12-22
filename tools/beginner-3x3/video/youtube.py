@@ -58,7 +58,7 @@ def hebrew():
 
 def subtitles(out, name, said, length):
     """said = [(second, English)]. The marks round each Hebrew line keep it right to left, with the full stop on the left."""
-    he, mark = hebrew(), "\u200f"
+    he = hebrew()
     missing = [w for _, w in said if w not in he]
     if missing:
         sys.exit("hebrew.txt has no line for: " + "\n".join(missing))
@@ -66,7 +66,7 @@ def subtitles(out, name, said, length):
         with open(os.path.join(out, f"{name}.{lang}.srt"), "w", encoding="utf-8", newline="\n") as f:
             for i, (t, w) in enumerate(said):
                 end = min(said[i + 1][0] if i + 1 < len(said) else length, t + 12) - 0.05
-                lines = w.split("|") if lang == "en" else [mark + x + mark for x in he[w].split("|")]
+                lines = w.split("|") if lang == "en" else ["\u202b" + x + "\u202c" for x in he[w].split("|")]
                 f.write(f"{i + 1}\n{stamp(t)} --> {stamp(end)}\n" + "\n".join(lines) + "\n\n")
 
 
