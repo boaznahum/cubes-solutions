@@ -8,8 +8,8 @@ blocks the moves (red, step2_reds.py). Whatever case of the colour the reader ta
 and the finished page is played by step2_robot.py, which reads only the page.
     python3 tools/bandaged-5x5/step2_human_page.py OUTDIR            # OUTDIR/img/h1R.svg ... and OUTDIR/page.html
     python3 tools/bandaged-5x5/step2_human_page.py OUTDIR 1R 1L      # only these pictures, no page
-Cases 1 to 9 keep the numbers Boaz knows; 11 is 8 with the opposite occupied. (10, 7 with the opposite occupied, went in a circle on
-the watcher's cube w500:227; case 6 has moves that always go since then, and 10 and the rescue line were dropped.) Run from anywhere."""
+Numbered by colour, then by how the tile lies (Boaz, 2026-12-22: renumbering is fine, he makes the video again), each with a rank, so
+that the video can skip the very rare ones. Case 9 closes the watcher's circle w500:227, case 5 its circle w5000:1758. Run from anywhere."""
 import base64
 import html
 import os
@@ -26,37 +26,42 @@ SLOT = {M.tile_place(t[0]): tuple(t) for t in M.EDGE_TILES}      # ("F", "R") ->
 S = 17
 
 GREEN, BLUE, GREY = "green", "blue", "grey"
-# number: (place, the marked second slot: "+" free, "-" occupied, "" doesn't matter, title, colour, what to see), in page order
+COMMON, SOMETIMES, RARE = "common", "sometimes", "very rare"
+# number: (place, the marked second slot: "+" free, "-" occupied, "" doesn't matter, title, colour, what to see, rank), in page
+# order: by colour, then by how the tile lies. Ranks from the watcher's 8500 cubes of 2026-12-22 (test-runs/step2-recipe-1b6a818):
+# common = used on more than a third of the cubes, sometimes = 18%, very rare = needed by less than 1 cube in 300
 PICS = {
     "1": ("S", "-", "Standing, the opposite is occupied", GREEN, "The tile stands in the bottom two rows of the front, on the "
-          "<strong>other side of the centre</strong> from the free slot."),
-    "2": ("W", "-", "Flat on white, the opposite is occupied", GREEN, "The tile lies flat on white. Its end shows in the "
-          "bottom row of the front, <strong>right under</strong> the free slot."),
-    "3": ("L", "", "Lying across, the opposite is free or occupied", GREEN, "The tile lies across the front, in the second row "
-          "from the bottom, at one edge. The free slot is round the corner of the <strong>other</strong> edge."),
-    "4": ("L2", "+", "Lying across, the back slot is free", GREEN, "The tile lies as in case 3 and goes to the same slot, by "
-          "another way. One slot on the back must be free too."),
-    "5": ("W2", "+", "Flat on white, both are free", GREEN, "The tile lies as in case 2."),
-    "7": ("S2", "+", "Standing, both are free", GREEN, "The tile stands as in case 1."),
+          "<strong>other side of the centre</strong> from the free slot.", COMMON),
+    "2": ("S2", "+", "Standing, both are free", GREEN, "The tile stands as in case 1.", COMMON),
+    "3": ("W", "-", "Flat on white, the opposite is occupied", GREEN, "The tile lies flat on white. Its end shows in the "
+          "bottom row of the front, <strong>right under</strong> the free slot.", COMMON),
+    "4": ("W2", "+", "Flat on white, both are free", GREEN, "The tile lies as in case 3.", COMMON),
+    "5": ("W3", "+", "Flat on white, another back slot is free", GREEN, "The tile lies as in case 3. You need this case only "
+          "when cases 3 and 4 don't fit. The slot on the back that must be free is <strong>not</strong> the opposite one: see the thin line.", RARE),
+    "6": ("L", "", "Lying across, the opposite is free or occupied", GREEN, "The tile lies across the front, in the second row "
+          "from the bottom, at one edge. The free slot is round the corner of the <strong>other</strong> edge.", COMMON),
+    "7": ("L2", "+", "Lying across, the back slot is free", GREEN, "The tile lies as in case 6 and goes to the same slot, by "
+          "another way. One slot on the back must be free too.", COMMON),
     "8": ("Y", "+", "Flat on yellow, both are free", GREEN, "The tile lies flat on yellow, its end <strong>right above</strong> "
-          "the free slot. It goes over to the <strong>opposite</strong> slot."),
-    "6": ("T", "", "Standing", BLUE, "The tile stands in the bottom two rows of the front. Which slots are free and where the "
-          "other tiles are doesn't matter. The moves lay it flat on white, with its end at the back."),
-    "9": ("L2", "-", "Lying across, the back tile comes down", GREY, "As case 4, but the back slot is occupied. The tile there "
-          "comes down."),
-    "11": ("Y", "-", "Flat on yellow, the opposite tile comes down", GREY, "As case 8, but the opposite is occupied. The tile "
-           "there comes down."),
+          "the free slot. It goes over to the <strong>opposite</strong> slot.", COMMON),
+    "9": ("T", "", "Standing", BLUE, "The tile stands in the bottom two rows of the front. Which slots are free and where the "
+          "other tiles are doesn't matter. The moves lay it flat on white, with its end at the back.", SOMETIMES),
+    "10": ("Y", "-", "Flat on yellow, the opposite tile comes down", GREY, "As case 8, but the opposite is occupied. The tile "
+           "there comes down.", RARE),
+    "11": ("L2", "-", "Lying across, the back tile comes down", GREY, "As case 7, but the back slot is occupied. The tile there "
+           "comes down.", RARE),
 }
 KINDS = {GREEN: "A tile goes up, nothing comes down.", BLUE: "The tile only turns. Nothing goes up or down.",
          GREY: "One tile goes up, another comes down."}
 # the same tile, the other state of the opposite slot (Boaz, 2026-12-22)
-PARTNER = {"1": ("Both are free?", "7"), "7": ("The opposite is occupied?", "1"), "2": ("Both are free?", "5"),
-           "5": ("The opposite is occupied?", "2")}
+PARTNER = {"1": ("Both are free?", "2"), "2": ("The opposite is occupied?", "1"), "3": ("Both are free?", "4"),
+           "4": ("The opposite is occupied?", "3")}
 
 
 def second(num, k):
-    """The slot marked with a thin line: the opposite (back face), or in Pictures 4 and 9 the slot whose tile comes down."""
-    return ("B", "LR"[k])
+    """The slot marked with a thin line: the opposite (back face), or for L2 and W3 the back slot whose tile would come down."""
+    return ("B", "LR"[k != (PICS[num][0] == "W3")])
 
 
 def look(st):
@@ -116,7 +121,7 @@ def state(num, k):
 
 
 def fig(num, k):
-    place, sign, title, _, _ = PICS[num]
+    place, sign, title, _, _, _ = PICS[num]
     see, mv = F.PLACES[place][k]
     st = state(num, k)
     after = M.run(mv, st)
@@ -147,7 +152,7 @@ def fig(num, k):
         f.p[n:] = f.p[n:][-2:]                       # on the floating back face only
         x = G.proj((2.5, 0, -2.5), 0, 0, S)[0] + 10
         y = G.proj((2.5, -2.5, -2.5 - G.SHADOW_D), 0, 0, S)[1]
-        f.text(x, y + 24, "back slot:" if place == "L2" else "opposite slot:", 13, cls="muted", anchor="start")
+        f.text(x, y + 24, "back slot:" if place in ("L2", "W3") else "opposite slot:", 13, cls="muted", anchor="start")
         f.text(x, y + 42, "occupied" if behind else "free", 16, True, anchor="start")
     if "left" in only:
         x, y = G.proj((-2.5 - G.SHADOW_D, -2.5, 2.5), 0, 0, S)
@@ -182,8 +187,8 @@ def page():
         return "data:image/svg+xml;base64," + base64.b64encode(open(os.path.join(OUT, "img", name), "rb").read()).decode()
 
     def pic(num):
-        place, _, title, colour, see = PICS[num]
-        out = [f'<section class="case {colour}"><h3 id="p{num}" data-colour="{colour}"><span class="n">{num}</span>{html.escape(title)}</h3>']
+        place, _, title, colour, see, rank = PICS[num]
+        out = [f'<section class="case {colour}"><h3 id="p{num}" data-colour="{colour}"><span class="n">{num}</span>{html.escape(title)} <span class="rank">{rank}</span></h3>']
         ask, other = PARTNER.get(num, ("", ""))
         more = f' {ask} That is <a href="#p{other}">case {other}</a>.' if ask else ""
         out.append(f'<p>{see}{more}</p><div class="two">')
@@ -220,12 +225,13 @@ def page():
 <ul class="kinds">
 {"".join(f'<li><span class="{c} w">{c.capitalize()}</span> {KINDS[c]}<br>{links(c)}</li>' for c in KINDS)}
 </ul>
+<p><strong>How often?</strong> Each case has a rank. <span class="rank">common</span> comes up on more than 1 cube in 3, <span class="rank">sometimes</span> on about 1 in 5, <span class="rank">very rare</span> is needed on fewer than 1 in 300. Learn the common ones first.</p>
 <h2>How to read a picture</h2>
 <ul class="do">
 <li><strong>Long tile:</strong> one of the 8 tiles from the goal picture. The corner tiles and the tiles in the centre columns don't count.</li>
 <li><strong>Slot:</strong> the place for one long tile, in the top two rows, next to the centre. It is <strong>free</strong> when no long tile stands in it (a tile lying flat on yellow may have its end above it).</li>
 <li><span class="or">Orange:</span> the source, the tile that the moves take. In front it can stand, lie across, lie flat on white (its end shows in the bottom row) or lie flat on yellow (its end is at the front edge).</li>
-<li><span class="cy">Cyan:</span> the free slot. The tile goes there. (Cases 8 and 11: it goes to the opposite slot. Case 6 has no cyan: the tile only turns.)</li>
+<li><span class="cy">Cyan:</span> the free slot. The tile goes there. (Cases 8 and 10: it goes to the opposite slot. Case 9 has no cyan: the tile only turns.)</li>
 <li><strong>Thin line:</strong> a slot on the back that must be free (dashed) or occupied (full). No thin line: it doesn't matter.</li>
 <li><strong>Opposite:</strong> the slot straight across the cube, on the opposite face. <strong>Both are free</strong> means: the cyan slot and its opposite.</li>
 <li><span class="rd">Red:</span> a long tile that lies exactly there blocks the moves.</li>
@@ -239,13 +245,13 @@ def page():
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,sans-serif}main{max-width:860px;margin:0 auto;padding:20px 16px 60px}
 h1{font-size:1.6rem;margin:0 0 8px}h2{font-size:1.25rem;margin:36px 0 8px;padding-top:14px;border-top:1px solid var(--line)}h3{font-size:1.1rem;margin:28px 0 4px;display:flex;align-items:center;gap:10px}
 .n{display:inline-grid;place-items:center;width:1.9em;height:1.9em;border-radius:50%;background:var(--c);color:#fff;font-weight:700;flex:none}
-.rd{font-weight:700}.mut{color:var(--mut)}.green{--c:var(--gr)}.blue{--c:var(--bl)}.grey{--c:var(--gy)}.w{font-weight:700;color:var(--c)}.dot{display:inline-block;width:.8em;height:.8em;border-radius:50%;background:var(--c);margin-right:10px}.case{border-left:6px solid var(--c);padding-left:14px;margin:26px 0}.case h3{margin-top:0}a.n{color:#fff;text-decoration:none;margin:6px 4px 0 0}.kinds{list-style:none;padding:0}.kinds li{margin:0 0 14px}.loop{border:2px solid var(--line);border-radius:10px;padding:8px 10px;margin:8px 0;background:var(--card)}.loop p{margin:0 0 4px}.loop .do{margin:4px 0;padding-left:20px}.loop .do li{margin:0 0 4px}.yes{border-top:1px solid var(--line);padding-top:6px}.rd{color:var(--rd)}.back{margin:8px 0 0;font-size:.92em}.do li{margin:0 0 10px}.do ul{margin:8px 0 0;padding-left:20px}.do ul li{margin:0 0 4px}.box{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:10px 0}
+.rd{font-weight:700}.mut{color:var(--mut)}.rank{font-size:13px;font-weight:600;color:var(--mut);border:1px solid var(--line);border-radius:99px;padding:1px 9px;white-space:nowrap}.green{--c:var(--gr)}.blue{--c:var(--bl)}.grey{--c:var(--gy)}.w{font-weight:700;color:var(--c)}.dot{display:inline-block;width:.8em;height:.8em;border-radius:50%;background:var(--c);margin-right:10px}.case{border-left:6px solid var(--c);padding-left:14px;margin:26px 0}.case h3{margin-top:0}a.n{color:#fff;text-decoration:none;margin:6px 4px 0 0}.kinds{list-style:none;padding:0}.kinds li{margin:0 0 14px}.loop{border:2px solid var(--line);border-radius:10px;padding:8px 10px;margin:8px 0;background:var(--card)}.loop p{margin:0 0 4px}.loop .do{margin:4px 0;padding-left:20px}.loop .do li{margin:0 0 4px}.yes{border-top:1px solid var(--line);padding-top:6px}.rd{color:var(--rd)}.back{margin:8px 0 0;font-size:.92em}.do li{margin:0 0 10px}.do ul{margin:8px 0 0;padding-left:20px}.do ul li{margin:0 0 4px}.box{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:10px 0}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px}figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px}
 figure img{width:100%;display:block;max-height:340px}figcaption{margin-top:6px}figcaption>code{display:block;white-space:nowrap}figcaption small{display:block;color:var(--mut);font-size:.88em;margin-top:4px}.goal{max-width:210px}code{font:600 1.02em ui-monospace,Menlo,monospace}.cy{color:var(--cy);font-weight:700}.or{color:var(--or);font-weight:700}a{color:var(--cy)}"""
     open(os.path.join(OUT, "page.html"), "w", encoding="utf-8").write(
         f'<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
         "<title>Bandaged 5x5, step 2 (preview)</title>"
-        '<meta name="claude:search" content="A step-by-step guide page for step 2 of the bandaged 5x5 cube: putting the 8 long tiles next to yellow. One recipe of four loops and ten numbered cases in three colours, each with its mirror picture, the free slot, the tile, the places where another tile blocks, the moves and the cube after them.">'
+        '<meta name="claude:search" content="A step-by-step guide page for step 2 of the bandaged 5x5 cube: putting the 8 long tiles next to yellow. One recipe of four loops and eleven numbered cases in three colours, each with its mirror picture, the free slot, the tile, the places where another tile blocks, the moves and the cube after them.">'
         f"<style>{css}</style></head><body><main>{body}</main></body></html>\n")
     print("wrote page.html")
 
