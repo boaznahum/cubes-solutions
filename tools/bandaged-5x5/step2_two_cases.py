@@ -2,7 +2,7 @@
 the opposite face) is free too, so the move is simple; case B, it is occupied, so the move must preserve it.
 Only the destination is cyan and only the tile that goes up is orange. The opposite slot is information, not part of the
 move ("mark somehow the opposite free slot, but without confusing that it's a part of the movement"): it is marked only on
-the floating back face, with a thin dashed line and the word "free", or with its tile and the word "occupied".
+the floating back face, with a thin dashed line and the word "free", or with its tile, a thin full line and the word "occupied".
     python3 tools/bandaged-5x5/step2_two_cases.py OUTDIR     # OUTDIR/img/opp-{A,B}{1,2}{R,L}.svg (flat pictures), and
                                                              # OUTDIR/two.html: pictures and text for the chat (page-shot.js)
 Preview tool; run from anywhere."""
@@ -20,15 +20,16 @@ G.OUT = os.path.join(OUT, "img")
 G.SHADOW_D = 4.2
 SLOT = {M.tile_place(t[0]): t for t in M.EDGE_TILES}      # ("F", "R") -> (edge half position, X-centre position)
 S = 17
-PLACE = {("A", 1): "W2", ("A", 2): "S2", ("B", 1): "W", ("B", 2): "S"}        # 1 flat on white, 2 standing
+PLACE = {("A", 1): "W2", ("A", 2): "S2", ("B", 1): "W", ("B", 2): "S",
+         ("C", 1): "W2", ("C", 2): "S2"}        # 1 flat on white, 2 standing; C: A's moves in B (the opposite tile comes down)
 
 
 def state(case, num, k):
     """The moves and a cube for the picture: 7 tiles up in case B, 6 in case A (the opposite slot free too)."""
     see, mv = F.PLACES[PLACE[case, num]][k]
     keep = F.PLACES[PLACE["B", num]][k][1]                # the longer moves leave the opposite slot as it is
-    if case == "B":
-        return see, mv, M.run(T.inv(mv))
+    if case in "BC":                                      # the same cube: only the opposite slot's tile is up
+        return see, mv, M.run(T.inv(keep))
     opp = "LR"[k]                                         # its letter as seen from the back
     best = None
     for (s, m), d in itertools.product([x for v in F.PLACES.values() for x in v], ("", "Dw", "Dw'", "Dw2")):
@@ -48,7 +49,7 @@ def state(case, num, k):
     return see, mv, best[1]
 
 
-def fig(case, num, k):
+def fig(case, num, k, name=None):
     see, mv, st = state(case, num, k)
     after = M.run(mv, st)
     assert M.tile_places(after) and T.holds(st, see)
@@ -57,22 +58,22 @@ def fig(case, num, k):
     who = lambda cells, s: [t for t in M.EDGE_TILES if {M.where(s)[x] for x in t} == set(cells)]  # noqa: E731
     tile = who(at, st)[0]
     behind = who(opp, st)
-    assert bool(behind) == (case == "B") and set(dest) == {M.where(after)[x] for x in tile}
-    if behind:
+    assert bool(behind) == (case != "A") and set(dest) == {M.where(after)[x] for x in tile}
+    if case == "B":
         assert who(opp, after) == behind                 # preserved
     show = lambda hp: hp in G.YELLOW_LAYER or hp in tile or any(hp in t for t in behind)  # noqa: E731
     f = G.Fig(0, 0, f"The tile (orange outline) goes to the free slot in front (cyan outline). The opposite slot, on the back, is "
                     f"{'occupied' if behind else 'free'}. {mv}. After.")
     only = ("back", "bottom") if num == 1 else ("back",)
     G.cube(f, st, 0, 0, S, track=[M.where(st)[x] for x in tile], show=show, shadows=True, only=only, target=[dest])
-    f.p.insert(0, "<style>.look{fill:none;stroke:#1f1f1c;stroke-dasharray:3 2.5}.lookh{fill:none;stroke:#fff}</style>")
+    f.p.insert(0, "<style>.look{fill:none;stroke:#1f1f1c;stroke-dasharray:3 2.5}.lookb{fill:none;stroke:#1f1f1c}.lookh{fill:none;stroke:#fff}</style>")
     n = len(f.p)
-    if not behind:
-        G._pair_marks(f, [("whole",) + tuple(opp)], 0, 0, S, True, (("lookh", 3.4), ("look", 1.6)), 0.93, 0.43)
-        f.p[n:] = f.p[n:][-2:]                            # on the floating back face only
+    G._pair_marks(f, [("whole",) + tuple(opp)], 0, 0, S, True, (("lookh", 3.6), ("lookb" if behind else "look", 1.6)), 0.93, 0.43)
+    f.p[n:] = f.p[n:][-2:]                                # on the floating back face only
     x, y = G.proj((2.5, -2.5, -2.5 - G.SHADOW_D), 0, 0, S)
-    f.text(x + 4, y + 2, "opposite slot:", 12, cls="muted", anchor="end")
-    f.text(x + 4, y + 17, "occupied" if behind else "free", 14, True, anchor="end")
+    right = G.proj((2.5, 0, -2.5), 0, 0, S)[0] + 8        # clear of the cube
+    f.text(right, y + 20, "opposite slot:", 12, cls="muted", anchor="start")
+    f.text(right, y + 36, "occupied" if behind else "free", 15, True, anchor="start")
     ax = G._bbox(f.p)[2] + 14
     long = max(96, 11.5 * len(mv) + 16)
     f.text(ax + long / 2, -20, mv, 18, True, mono=True)
@@ -81,7 +82,7 @@ def fig(case, num, k):
     x0, y0, x1, y1 = G._bbox(f.p)
     f.w, f.h = x1 - x0 + 16, y1 - y0 + 20
     f.p = [f'<g transform="translate({8 - x0:.0f},{12 - y0:.0f})">'] + f.p + ["</g>"]
-    f.save(f"opp-{case}{num}{'RL'[k]}.svg")
+    f.save(name or f"opp-{case}{num}{'RL'[k]}.svg")
 
 
 TEXT = """<!DOCTYPE html><meta charset="utf-8"><style>body{margin:0;padding:16px;background:#fbfaf6;color:#1d1d1b;font:17px/1.45 system-ui,sans-serif}

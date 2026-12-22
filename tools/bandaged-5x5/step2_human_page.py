@@ -1,8 +1,7 @@
-"""Step 2 as a page a person can follow (Boaz, 2026-12-22): PREVIEW page, not yet the guide. Try Pictures 1 to 3, each
-once; a turn that won't go is undone (the undo is printed); if none goes, the first of Pictures 4 to 8 that goes. The
-places are step2_five_places.py's, the order and "each once, not the same as last time" step2_try_order.py's (other-1),
-the wording after a blind reader's report (2026-12-22: contradiction of "empty place in front" with Picture 3, circles,
-no clear end to the search, undoing).
+"""Step 2 as a page a person can follow (Boaz, 2026-12-22): PREVIEW page, not yet the guide. His two cases: the slot
+opposite the destination (on the opposite face) is free, so the move is simple (Case A, Pictures 1 and 2), or occupied, so
+the move must preserve it (Case B, Pictures 3 and 4); Picture 5, a tile lying across; else the first of Pictures 6 to 10 that
+goes, never the same twice in a row. A turn that won't go is undone (the undo is printed). Tested as step2_two_free.py page.
     VENV/bin/python tools/bandaged-5x5/step2_human_page.py OUTDIR            # realistic pictures (real3d_guide.py)
     python3 tools/bandaged-5x5/step2_human_page.py OUTDIR plain              # quick, flat pictures
     ... OUTDIR [plain] 1R 1L                                                 # only these pictures
@@ -16,33 +15,42 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT, REST = os.path.abspath(sys.argv[1]), sys.argv[2:]
-sys.argv = [sys.argv[0], "none"]
+sys.argv = [sys.argv[0], OUT]
 sys.path.insert(0, HERE)
+import step2_two_cases as C  # noqa: E402
+sys.argv = [sys.argv[0], "none"]
 import step2_five_places as F  # noqa: E402  (chdirs to the guide folder)
 import figures as G  # noqa: E402
 M, T = F.M, F.T
 sys.argv = sys.argv[:1]
 
-# number: (place in step2_five_places, title, what to see, shadow faces drawn, how the cube is made (right, left; None:
-# moves undone), the turns at which it can be felt to be blocked (step2_try_order.py rates))
+# number: (place in step2_five_places, title, what to see, shadow faces drawn or the case of step2_two_cases.py, how the
+# cube is made (right, left; None: moves undone), the turns at which it can be felt to be blocked (step2_try_order.py rates))
 PICS = {
-    "1": ("S", "Standing", "The empty place is in front. A tile stands in the bottom two rows of the front, on the "
-          "<strong>other side of centre</strong> from the empty place, not right under it.",
-          (), (None, None), (1, 3)),
-    "2": ("W", "Flat on white", "The empty place is in front. A tile lies flat on white. Its end shows in the bottom row "
-          "of the front, <strong>right under</strong> the empty place.", ("bottom",), (None, None), (2,)),
-    "3": ("L", "Lying across", "A tile lies across the front, in the second row from the bottom, at one edge. The empty "
-          "place is <strong>not in front</strong>: it is round the corner at the other end of that row, on the side, in the "
-          "place nearest the front.", ("left",), (None, None), (2,)),
-    "4": ("L2", "Lying across, as Picture 3", "", ("left",),
+    "1": ("W2", "Flat on white", "The tile lies flat on white. Its end shows in the bottom row of the front, <strong>right "
+          "under</strong> the destination.", "A1", None, (1,)),
+    "2": ("S2", "Standing", "The tile stands in the bottom two rows of the front, on the <strong>other side of the "
+          "centre</strong> from the destination.", "A2", None, (2,)),
+    "3": ("W", "Flat on white", "The tile lies as in Picture 1: its end right under the destination.", "B1", None, (2,)),
+    "4": ("S", "Standing", "The tile stands as in Picture 2: on the other side of the centre from the destination.",
+          "B2", None, (1, 3)),
+    "5": ("L", "Lying across", "The tile lies across the front, in the second row from the bottom, at one edge. The "
+          "destination is <strong>not in front</strong>: it is on the side, round the corner at the other end of that row, "
+          "in the slot nearest the front. Its opposite can be free or occupied: these moves preserve it.",
+          ("left",), (None, None), (2,)),
+    "6": ("L2", "Lying across, as Picture 5", "", ("left",),
           ("y2 F' d' F y2 Lw Fw' r Fw Lw'", "y2 F d F' y2 Rw' Fw l' Fw' Rw"), (3,)),
-    "5": ("W2", "Flat on white, as Picture 2", "", ("bottom",), ("Fw d' Fw'", "Fw' d Fw"), (1,)),
-    "6": ("U", "Standing right under the empty place", "The empty place is in front. A tile stands in the bottom two rows "
-          "of the front, right under it.", ("left",),
+    "7": ("W2", "Flat on white, the opposite occupied", "The simple move of Picture 1. The opposite tile comes down.",
+          "C1", None, (1,)),
+    "8": ("U", "Standing right under the free slot", "The free slot is in front. A tile stands in the bottom two rows "
+          "of the front, right under it. These moves don't put it up: they turn it so that it lies across. Then start again.",
+          ("left",),
           ("y2 Rw' Fw l' Fw' Rw y2 Dw Fw d Fw'", "y2 Lw Fw' r Fw Lw' y2 Dw' Fw' d' Fw"), (2,)),
-    "7": ("S2", "Standing, as Picture 1", "", (), ("r Dw2 r Dw2 r'", "l' Dw2 l' Dw2 l"), (2,)),
-    "8": ("Y", "Flat on yellow", "A tile lies flat on yellow, its end at the back. The place at the back, right under that "
-          "end, is empty.", ("back",), ("r' Fw2 l Fw2 r", "l Fw2 r' Fw2 l'"), (1,)),
+    "9": ("S2", "Standing, the opposite occupied", "The simple move of Picture 2. The opposite tile comes down.",
+          "C2", None, (2,)),
+    "10": ("Y", "Flat on yellow", "A tile lies flat on yellow, its end at the back. The slot at the back, right under that "
+           "end, is free (dashed). The tile comes down into the front slot. A tile that was there goes to the bottom.",
+           ("back",), ("r' Fw2 l Fw2 r", "l Fw2 r' Fw2 l'"), (1,)),
 }
 
 
@@ -66,6 +74,8 @@ def cube_of(num, k):
 
 
 def fig(num, k):
+    if isinstance(PICS[num][3], str):               # one of the two cases: with the opposite slot on the back face
+        return C.fig(PICS[num][3][0], int(PICS[num][3][1]), k, f"h{num}{'RL'[k]}.svg")
     see, moves, st = cube_of(num, k)
     after = M.run(moves, st)
     cells = [w for s in see if s.startswith("tile") for w in s.split()[1:]]
@@ -74,13 +84,17 @@ def fig(num, k):
     need = {tuple(s.split()[1:]) for s in see if s.startswith("empty")}
     empty = [t for t in M.EDGE_TILES if M.tile_place(t[0]) in need]
     show = lambda hp: hp in G.YELLOW_LAYER or hp in tile  # noqa: E731
-    left_needed = num in "346" and k == 0
+    left_needed = num in ("5", "6", "8") and k == 0
     only = tuple(s for s in PICS[num][3] if s != "left" or left_needed)
     side = ("right", "left")[k]
     f = G.Fig(0, 0, f"Picture {num}, empty place {side} of centre. Before: the tile has an orange outline, the empty place "
                     f"a cyan one. {moves}. After.")
     G.SHADOW_D = 4.2
-    G.cube(f, st, 0, 0, 17, track=[M.where(st)[x] for x in tile], show=show, shadows=bool(only), only=only or None, target=empty)
+    G.cube(f, st, 0, 0, 17, track=[M.where(st)[x] for x in tile], show=show, shadows=bool(only), only=only or None,
+           target=() if num in ("8", "10") else empty)
+    if num in ("8", "10"):                          # the tile doesn't go to this slot: no cyan, only the thin mark
+        f.p.insert(0, "<style>.look{fill:none;stroke:#1f1f1c;stroke-dasharray:3 2.5}.lookh{fill:none;stroke:#fff}</style>")
+        G._pair_marks(f, empty, 0, 0, 17, bool(only), (("lookh", 3.6), ("look", 1.6)), 0.93, 0.43)
     if left_needed:                                 # the floating left face: which end is next to the front
         x, y = G.proj((-2.5 - G.SHADOW_D, -2.5, 2.5), 0, 0, 17)
         f.text(x - 4, y + 16, "front edge", 12, cls="muted", anchor="start")
@@ -104,7 +118,7 @@ WANT = [r for r in REST if r in NAMES] or NAMES
 def main():
     os.makedirs(G.OUT, exist_ok=True)
     for n in WANT:
-        fig(n[0], "RL".index(n[1]))
+        fig(n[:-1], "RL".index(n[-1]))
 
 
 def page():
@@ -117,8 +131,7 @@ def page():
         out += [f"<p>{see}</p>"] if see else []
         out.append('<div class="two">')
         for k, side in enumerate(("right", "left")):
-            cap = {"3": f"Tile at the {side} edge", "4": f"Tile at the {side} edge",
-                   "8": f"Tile {side} of centre"}.get(num, f"Empty place {side} of centre")
+            cap = ("Moves", "Mirror")[k]
             mv = F.PLACES[place][k][1]
             out.append(f'<figure><img src="{img(f"h{num}{"RL"[k]}.svg")}" alt="Picture {num}. {cap}: '
                        f'{html.escape(mv)}"><figcaption>{cap}: <code>{html.escape(mv)}</code><small>{undo(num, k)}</small></figcaption></figure>')
@@ -127,24 +140,36 @@ def page():
     body = f"""<h1>Step 2: the long tiles up</h1>
 <p class="lead"><strong>Goal:</strong> the 8 long tiles left and right of the centres (orange outline) stand in the top two rows, next to yellow. Any colour, on any side.</p>
 <figure class="goal"><img src="{'data:image/svg+xml;base64,' + base64.b64encode(open('img/goal2.svg', 'rb').read()).decode()}" alt="The goal of step 2"></figure>
+<h2>Words</h2>
+<ul class="do">
+<li><strong>Slot:</strong> the place for one long tile, in the top two rows, next to the centre. It is <strong>free</strong> when no long tile stands in it (a tile lying flat on yellow may have its end above it).</li>
+<li><strong class="cy">Destination:</strong> the free slot where the tile goes. The moves take <strong>one tile to one slot</strong>.</li>
+<li><strong>Opposite:</strong> the slot straight across the cube from the destination. Destination on the front: the opposite is on the back. You only look at it, to know which moves to take.</li>
+</ul>
 <h2>What to do</h2>
-<p><strong>Empty place:</strong> a place in the top two rows, left or right of centre, where no long tile stands. It is still empty if the end of a tile lying flat on yellow is above it.</p>
 <ol class="do">
-<li>Hold yellow on top. Look all round the cube: <strong>where are the empty places, and where are the tiles that aren't up?</strong></li>
-<li>Try <strong>Picture 1, then 2, then 3</strong>. Bring an empty place to where the picture has it (turn the whole cube). Then turn the bottom two layers (<code>Dw</code>), up to a full round, until a tile lies as in the picture. It fits at more than one place? Take any.</li>
-<li><strong>It fits: do the moves.</strong> One more tile is up. Start again at Picture 1.</li>
-<li><strong>It doesn't fit, or a turn won't go: next picture.</strong> A turn that won't go is blocked by another tile. Undo as written under the picture. One blocked try is enough: go on to the next picture, don't look for another place for the same one.</li>
-<li><strong>None of the three goes?</strong> Do the first of <a href="#second">Pictures 4 to 8</a> that goes. Then start again at Picture 1.</li>
+<li>Hold yellow on top. Turn the whole cube until a <strong>free slot is in front</strong>. That is the destination.</li>
+<li>Look at its <strong>opposite</strong>, on the back. <strong>Free: <a href="#a">Case A</a>. Occupied: <a href="#b">Case B</a>.</strong> If you can choose, take Case A: it is simpler.</li>
+<li>Turn the bottom two layers (<code>Dw</code>), up to a full round, until a tile lies as in a picture of your case.</li>
+<li>Do the moves. One more tile is up. Start again at 1.</li>
+<li><strong>A turn won't go?</strong> Another tile blocks it. Undo as written under the picture, and try the other picture.</li>
+<li><strong>Neither goes?</strong> Take another free slot. If none works: <a href="#c">Picture 5</a>, then <a href="#second">Pictures 6 to 10</a>.</li>
 </ol>
 <p>Done when all 8 tiles are up.</p>
-<p>In the pictures, <span class="cy">cyan</span> is the empty place and <span class="or">orange</span> is the tile. A side that you can't see from the front floats next to the cube. The other tiles are grey: they can be anywhere.</p>
+<p>In the pictures, <span class="cy">cyan</span> is the destination and <span class="or">orange</span> is the tile. A face that you can't see from the front floats next to the cube, as if you look through the cube. A thin line is only something to look at: it is free (dashed) or occupied (full line). Grey: can be anything.</p>
 <p>The moves: <code>Fw</code> turns the front two layers together (<code>Rw</code>, <code>Lw</code>, <code>Dw</code> the same way). A small letter (<code>r</code>, <code>l</code>, <code>d</code>, <code>f</code>) turns only the second layer, the one behind that face. Each turns clockwise as you look at that face; <code>'</code> is the other way, <code>2</code> is twice.</p>
-<h2>Pictures 1 to 3: a tile goes up</h2>
-{pic("1")}{pic("2")}{pic("3")}
-<h2 id="second">Pictures 4 to 8: only when none of 1 to 3 goes</h2>
-<p>Do the first one that goes, once, and start again at Picture 1. These move the tiles round so that Pictures 1 to 3 can work. Another tile may come down, but you never end with fewer tiles up.</p>
-<p class="box"><strong>Here again next time?</strong> Don't do the same picture twice in a row, or you go in a circle. Take the next one that goes.<br><strong>All eight blocked?</strong> Try them at another empty place.</p>
-{pic("4")}{pic("5")}{pic("6")}{pic("7")}{pic("8")}
+<h2 id="a">Case A: the opposite is free</h2>
+<p>There is nothing to preserve, so the moves are simple.</p>
+{pic("1")}{pic("2")}
+<h2 id="b">Case B: the opposite is occupied</h2>
+<p>The simple moves would bring the opposite tile down. These moves preserve it.</p>
+{pic("3")}{pic("4")}
+<h2 id="c">A tile lies across</h2>
+{pic("5")}
+<h2 id="second">Pictures 6 to 10: only when nothing above goes</h2>
+<p>Do the first one that goes, once, and start again at 1. These move the tiles round so that the pictures above can work. Another tile may come down, but you never end with fewer tiles up.</p>
+<p class="box"><strong>Here again next time?</strong> Don't do the same picture twice in a row, or you go in a circle. Take the next one that goes.</p>
+{pic("6")}{pic("7")}{pic("8")}{pic("9")}{pic("10")}
 """
     css = """:root{--bg:#fbfaf6;--ink:#1d1d1b;--mut:#66645e;--line:#dcd9cf;--card:#fff;--cy:#007fa3;--or:#b85c00}
 @media (prefers-color-scheme:dark){:root{--bg:#191917;--ink:#ecebe6;--mut:#aaa89f;--line:#3a3934;--card:#22211e;--cy:#33d6ff;--or:#ffa24d}}
@@ -157,7 +182,7 @@ figure img{width:100%;display:block;max-height:300px}figcaption{margin-top:6px}f
     open(os.path.join(OUT, "page.html"), "w", encoding="utf-8").write(
         f'<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
         "<title>Bandaged 5x5, step 2 (preview)</title>"
-        '<meta name="claude:search" content="A step-by-step guide page for step 2 of the bandaged 5x5 cube: putting the 8 long tiles next to yellow. Eight numbered pictures, each drawn for the left and the right side, with the moves, the cube after them and how to undo a turn that is blocked.">'
+        '<meta name="claude:search" content="A step-by-step guide page for step 2 of the bandaged 5x5 cube: putting the 8 long tiles next to yellow. Two cases, the opposite slot free or occupied, and numbered pictures, each with its mirror picture, with the moves, the cube after them and how to undo a turn that is blocked.">'
         f"<style>{css}</style></head><body><main>{body}</main></body></html>\n")
     print("wrote page.html")
 

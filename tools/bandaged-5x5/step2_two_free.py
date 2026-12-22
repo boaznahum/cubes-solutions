@@ -10,6 +10,7 @@ step2_five_places.py) are looked at per side the tile goes to, on every cube met
                                                                      layer, opposite side), and tiles up won or lost
     python3 tools/bandaged-5x5/step2_two_free.py CACHE.json cases    a reader who first looks for a free slot whose opposite
                                                                      (back) is free too: short moves S2, W2; else S, W, L
+    python3 tools/bandaged-5x5/step2_two_free.py CACHE.json page     the page of step2_human_page.py, followed as written
 Design tool; run from anywhere."""
 import json
 import multiprocessing as mp
@@ -164,6 +165,53 @@ def cases(a):
     return res
 
 
+def page(a):
+    """The page of step2_human_page.py as written: free slots with a free opposite first (Pictures 1, 2), then the others (3, 4),
+    then 5, then the first of 6 to 10 that goes, not the same as last time while another one goes."""
+    i, st = a
+    pics = blocked = 0
+    last = None
+    used = Counter()
+    for _ in range(60):
+        if not T.down(st):
+            return "finished", pics, blocked, used
+        full = {v for v in M.tile_places(st).values() if v}
+        slots = [(f, c) for f in "FRBL" for c in "RL" if (f, c) not in full]
+        across = lambda f, c: ({"F": "B", "B": "F", "L": "R", "R": "L"}[f], "L" if c == "R" else "R")  # noqa: E731
+        def at(n, slot):
+            out = []
+            for x in tries(st, [n]).get(slot[0], []):
+                see = next(see for see, m in F.PLACES[n] if m == x[2])
+                out += [x] if see[0].split()[2] == slot[1] else []
+            return out
+        a_slots = [q for q in slots if across(*q) not in full]
+        b_slots = [q for q in slots if across(*q) in full]
+        plan = [(num, at(n, q)) for q in a_slots for num, n in ((1, "W2"), (2, "S2"))] + \
+               [(num, at(n, q)) for q in b_slots for num, n in ((3, "W"), (4, "S"))] + [(5, at("L", q)) for q in slots]
+        more = [(6, "L2", slots), (7, "W2", b_slots), (8, "U", slots), (9, "S2", b_slots), (10, "Y", slots)]
+        plan += [(num, [x for q in qs for x in at(n, q)]) for num, n, qs in sorted(more, key=lambda m: m[0] == last)]
+        go = None
+        for num, xs in plan:
+            for x in xs:
+                if x[3]:
+                    go = (num, x)
+                    break
+                blocked += 1
+            if go:
+                break
+        if not go:
+            return "stuck", pics, blocked, used
+        num, x = go
+        up = len(T.down(st))
+        st = M.run(x[2], x[1])
+        assert any(T.yellow_ok(M.run(y, st) if y else st) for y, _ in F.HOLDS), ("yellow broken", num)
+        assert len(T.down(st)) < up or num > 5 and len(T.down(st)) == up, ("tiles lost", num)
+        last = num if num > 5 else last
+        used[num] += 1
+        pics += 1
+    return "circle", pics, blocked, used
+
+
 def job(a):
     i, st = a
     stat = Counter()
@@ -173,6 +221,12 @@ def job(a):
 
 if __name__ == "__main__":
     cubes = [tuple(s) for s in json.load(open(CACHE))][:int(os.environ.get("CUBES", 400))]
+    if MODE == "page":
+        with mp.Pool() as p:
+            r = p.map(page, list(enumerate(cubes)), chunksize=5)
+        print(dict(Counter(x[0] for x in r)), f"pictures {sum(x[1] for x in r) / len(r):.1f} (most {max(x[1] for x in r)}), blocked tries "
+              f"{sum(x[2] for x in r) / len(r):.1f}; played:", dict(sorted(sum((x[3] for x in r), Counter()).items())))
+        sys.exit()
     if MODE == "cases":
         with mp.Pool() as p:
             out = p.map(cases, list(enumerate(cubes)), chunksize=5)
