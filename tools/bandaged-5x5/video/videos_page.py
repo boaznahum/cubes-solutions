@@ -102,7 +102,7 @@ for name, label, *_ in [*Y.PARTS, ("full", "0 The full video")]:
     print(label)
 for sub, title, some, more in (
         ("", "Bandaged cube videos", [d for d in data if d["still"] != "full.jpg"],
-         f'<footer><a href="{FULL}">All nine in one video, 52 minutes</a></footer>'),
+         f'<footer><a href="{FULL}">All nine in one video, 53 minutes</a></footer>'),
         ("full", "Bandaged cube full video", [d for d in data if d["still"] == "full.jpg"], "")):
     page = PAGE.replace("Bandaged cube videos", title).replace("MORE", more).replace("DRIVE", DRIVE)
     page = page.replace("DATA", json.dumps(some, ensure_ascii=False).replace("<", "\\u003c"))
