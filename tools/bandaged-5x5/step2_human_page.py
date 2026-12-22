@@ -27,12 +27,13 @@ sys.argv = sys.argv[:1]
 # moves undone), the turns at which it can be felt to be blocked (step2_try_order.py rates))
 PICS = {
     "1": ("S", "Standing", "The empty place is in front. A tile stands in the bottom two rows of the front, on the "
-          "<strong>other side of centre</strong>. (Is it right under the empty place? Turn the bottom on.)",
+          "<strong>other side of centre</strong> from the empty place, not right under it.",
           (), (None, None), (1, 3)),
-    "2": ("W", "Flat on white", "The empty place is in front. A tile lies flat on white, its end in front, <strong>right "
-          "under</strong> the empty place.", ("bottom",), (None, None), (2,)),
-    "3": ("L", "Lying across", "A tile lies across row 4 of the front, at one edge. The empty place is <strong>not in "
-          "front</strong>: it is on the side, round the corner at the other end of the row.", ("left",), (None, None), (2,)),
+    "2": ("W", "Flat on white", "The empty place is in front. A tile lies flat on white. Its end shows in the bottom row "
+          "of the front, <strong>right under</strong> the empty place.", ("bottom",), (None, None), (2,)),
+    "3": ("L", "Lying across", "A tile lies across the front, in the second row from the bottom, at one edge. The empty "
+          "place is <strong>not in front</strong>: it is round the corner at the other end of that row, on the side, in the "
+          "place nearest the front.", ("left",), (None, None), (2,)),
     "4": ("L2", "Lying across, as Picture 3", "", ("left",),
           ("y2 F' d' F y2 Lw Fw' r Fw Lw'", "y2 F d F' y2 Rw' Fw l' Fw' Rw"), (3,)),
     "5": ("W2", "Flat on white, as Picture 2", "", ("bottom",), ("Fw d' Fw'", "Fw' d Fw"), (1,)),
@@ -124,14 +125,15 @@ def page():
         return "\n".join(out + ["</div>"])
 
     body = f"""<h1>Step 2: the long tiles up</h1>
-<p class="lead"><strong>Goal:</strong> the 8 long tiles stand in the top two rows, next to yellow. Any colour, on any side.</p>
+<p class="lead"><strong>Goal:</strong> the 8 long tiles left and right of the centres (orange outline) stand in the top two rows, next to yellow. Any colour, on any side.</p>
 <figure class="goal"><img src="{'data:image/svg+xml;base64,' + base64.b64encode(open('img/goal2.svg', 'rb').read()).decode()}" alt="The goal of step 2"></figure>
 <h2>What to do</h2>
 <p><strong>Empty place:</strong> a place in the top two rows, left or right of centre, where no long tile stands. It is still empty if the end of a tile lying flat on yellow is above it.</p>
 <ol class="do">
-<li>Hold yellow on top. Try <strong>Picture 1, then 2, then 3</strong>. For each one, turn the whole cube and the bottom two layers (<code>Dw</code>) until your cube looks like it.</li>
+<li>Hold yellow on top. Look all round the cube: <strong>where are the empty places, and where are the tiles that aren't up?</strong></li>
+<li>Try <strong>Picture 1, then 2, then 3</strong>. Bring an empty place to where the picture has it (turn the whole cube). Then turn the bottom two layers (<code>Dw</code>), up to a full round, until a tile lies as in the picture. It fits at more than one place? Take any.</li>
 <li><strong>It fits: do the moves.</strong> One more tile is up. Start again at Picture 1.</li>
-<li><strong>It doesn't fit, or a turn won't go: next picture.</strong> A turn that won't go is blocked by another tile. Undo as written under the picture. Try each picture only once.</li>
+<li><strong>It doesn't fit, or a turn won't go: next picture.</strong> A turn that won't go is blocked by another tile. Undo as written under the picture. One blocked try is enough: go on to the next picture, don't look for another place for the same one.</li>
 <li><strong>None of the three goes?</strong> Do the first of <a href="#second">Pictures 4 to 8</a> that goes. Then start again at Picture 1.</li>
 </ol>
 <p>Done when all 8 tiles are up.</p>
