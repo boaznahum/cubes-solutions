@@ -10,7 +10,7 @@ from the top. Which order, and which free / occupied condition per picture, alwa
     python3 tools/bandaged-5x5/step2_one_loop.py CACHE.json loops           # all orders of the pictures that win nothing, on
                                      # every cube where no picture wins: can a reader go in a circle, even with bad luck?
 A name with + : only where its second slot (SECOND below) is free, so that a tile is won for sure; with - : only where it is
-occupied; bare: either. CUBES=100: fewer cubes, READERS=3: random readers a cube. Design tool; run from anywhere."""
+occupied; bare: either. In "safe" and "ends" a name can be a group, A/B/C: any of them, in no order. CUBES=100: fewer cubes, READERS=3: random readers a cube. Design tool; run from anywhere."""
 import contextlib
 import io
 import itertools
@@ -200,11 +200,11 @@ def follow(a):
         if ups(st) == 8:
             break
         ok = fits(st)
-        at = next((j for j, n in enumerate(names) if any(n in (x[0], x[0][:-1]) for x in ok)), None)
+        at = next((j for j, n in enumerate(names) if any({x[0], x[0][:-1]} & set(n.split("/")) for x in ok)), None)
         if at is None:
             met.add(canon(st))
             break
-        hit = [x for x in ok if names[at] in (x[0], x[0][:-1])]
+        hit = [x for x in ok if {x[0], x[0][:-1]} & set(names[at].split("/"))]
         if any(x[0] not in WIN for x in hit):
             met.add(canon(st))
         name, s, mv = rng.choice(hit)
@@ -220,7 +220,7 @@ def turnout(a):
     st, order = a
     ok = fits(st)
     for n in order.split():
-        hit = [x for x in ok if n in (x[0], x[0][:-1])]
+        hit = [x for x in ok if {x[0], x[0][:-1]} & set(n.split("/"))]
         if hit:
             after = [M.run(mv, s) for _, s, mv in hit]
             return st, {canon(x) if ups(x) <= ups(st) else None for x in after}
