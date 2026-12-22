@@ -2,7 +2,23 @@
 
 Results of the "Bandaged cube the watcher" session, 2026-12-21. Every number is from a script in this repository; rerun it to check. Use these numbers as the **baseline** when you try a different approach to a step: run the same script, same seeds, and compare.
 
-## Whole guide, the page's algs only: latest
+## Latest: step 2 as 11 pictures (old 7a and 9 removed)
+
+On `main` e231af5, cases version 90cb79d7 (62 algs on the page). Page step order: 1 yellow layer, 2 long tiles up, 3 long tiles home, 4 yellow centres, 5 finish the 3x3, 6a side edges, 6b white edges, 6c last centres. Only the page's algs, each where its check holds; step 1 = the linked beginner guide; step 2 follows the page's list (first picture that matches with no turn blocked, then look again from Picture 1; a loop counts as stuck).
+
+| Run | Cubes | Finished | Loop / stuck | Blocked turn |
+|---|---|---|---|---|
+| Step 2 list, `step2_list_search.py stuck 5000 <seed>`, seeds 1, 2, 3 | 15000 | **15000** | 0 | — |
+| Step 2 list, other reader choices, `test "<page order>" 5000 1` (2 tries each) | 10000 | **10000** | 0 | — |
+| Whole guide, `solve_test.py 5000 --seed 1` | 5000 | **5000** | 0 | 0 |
+| Whole guide, `solve_test.py 5000 --seed 2` | 5000 | 4999 | 1 loop in step 2 (`full:2:3771`) | 0 |
+| Cubes with all tiles up, seeds 1 and 2 | 10000 | **10000** | 0 | 0 |
+
+The one loop, `full:2:3771`: 6 tiles down; the reader plays Picture 3 (s2-flat-R) twice, then Picture 7 (s2-unblock-stand-R) five times and comes back to a position it had. It happens when Picture 7 matches in more than one way and the reader always takes the same (first) way; with random choices (the list runs) the same cube finishes. Replay: `python3 guides/bandaged-5x5/solve_test.py --replay full:2:3771`.
+
+Whole guide, real scrambles: 333-642 turns, mean 491.
+
+## Whole guide in the new step order (13-picture step 2 list, 5f5484c4)
 
 `python3 guides/bandaged-5x5/solve_test.py 1000 --seed 1|2 --no-cache` and `5000 --seed 1`, on `main` 466937c, cases version 5f5484c4 (63 algs on the page). Page step order since 2026-12-21: 1 yellow layer, 2 long tiles up, 3 long tiles home, 4 yellow centres, 5 finish the 3x3 (turned over), 6a side edges, 6b white edges (with parity), 6c last centres.
 
