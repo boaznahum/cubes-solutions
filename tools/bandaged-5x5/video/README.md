@@ -24,8 +24,9 @@ Needs Python with Pillow (`pip install pillow`) and `ffmpeg`. Every turn is chec
 | `outline yellow blue red` / `outline blocks U` / `outline none` | an orange outline on that edge or corner with its long tile / on the long tiles that block `U` / off. Write it after the `text` it belongs to |
 | `lines on` / `lines off` | the big 3x3 drawn over the cube (`colour big3x3` = only its tiles in colour) |
 | `shadows on` / `shadows off` | the left, back and bottom faces slide out next to the cube, seen through it, as in the guide / back in. In a turn, tiles travel between the cube and them |
-| `picture s2-flat-R` | the cube of that picture of the guide's step 2 list (ids: `STEP2_LIST` in `model.py`), its tile in orange |
-| `marks empty` / `marks empty blocked` / `marks none` | after `picture`: light blue on the empty places / also red where a tile would block the moves / off. Write it after its `text` |
+| `cube 7-L` / `match 7-L` / `alone` | a real scrambled cube from `step2_cubes.txt` that matches Picture 7 of the guide's step 2 (empty place left of centre), the guide's picture beside it / the picture beside the cube as it is now / the picture away. `cube blocked 1-R`: like Picture 1, but a red spot is taken |
+| `goal 2 step2 5 keep`, `goal off` | the goal, but the cube on the left stays in its real colours / the goal away |
+| `note TEXT` | a small blue line above the subtitle, e.g. a link; `note` alone takes it away |
 | `voice af_heart` | who speaks (first line of the script); leave it out for no voice |
 
 `solve.txt` is one whole solve, a line per step, following the guide with only its sequences. `python3 solve.py 21` writes it for another scramble.
@@ -40,7 +41,7 @@ The ideas behind the video, and how to use this for another cube: [`PRINCIPLES.m
 
 - **Part 1, the story** (`part1-story.txt`): from a scramble, each main step's goal, then a quick animation to it. Made, waiting for Boaz's review.
 - **Then each step slowly**, one script and one video per step. `part2-step1.txt` is step 1: made, approved by Boaz 2026-12-21 ("It is perfect"): keep its pace and style for the next steps. `python3 pieces.py` lists step 1's moves piece by piece, for writing it.
-- `part3-step2.txt` is step 2: so far a sample (the shadow faces and Picture 1), waiting for Boaz's review.
+- `part3-step2.txt` is step 2 (8:38): made, waiting for Boaz's review. Real colours all the time (Boaz, 2026-12-22), the guide's picture beside the cube. `part3-step2-links.txt`: the links to put under the video. When the guide's list changes: run `python3 step2_cubes.py 2800` (about a minute), fix the script, look at `python3 check_video.py --cubes sheet.png`.
 - **Voice**: `af_heart` (a woman), chosen by Boaz 2026-12-21.
 - **Transcript**, later (Boaz asked 2026-12-21, not now): made by `make.py` from the script's `text` and `do` lines, with their times.
 

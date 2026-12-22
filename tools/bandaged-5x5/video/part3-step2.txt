@@ -16,7 +16,7 @@ goal off
 
 title The pictures are in the guide
 note boaznahum.github.io/cubes-solutions/guides/bandaged-5x5
-text Step 2 is one list of 12 pictures. You don't learn them by heart.|They are in the written guide. The links are under this video.
+text Step 2 is one list of 11 pictures. You don't learn them by heart.|They are in the written guide. The links are under this video.
 wait 1
 text Keep the guide open next to your cube.|In this video we show how to use each picture.
 wait 1
@@ -167,54 +167,46 @@ text The mirror.
 do Lw Fw' r' Fw Lw'
 wait 0.7
 
-title Picture 9: two tiles down
-cube 9
-text Picture 9: two tiles are in the way of each other.|One stands at the bottom, right of the centre.
-wait 0.3
-text The other lies flat on white, at the left edge.|The empty place is in front, left of the centre.
-do Dw2 l Dw l
-wait 0.7
-
-title Picture 10: standing, the place behind full
-cube 10-R
-text Picture 10 clears the way. It looks like Picture 3,|but the place behind is full.
+title Picture 9: standing, the place behind full
+cube 9-R
+text Picture 9 clears the way. It looks like Picture 3,|but the place behind is full.
 wait 0.3
 text The same moves: the standing tile goes up,|and the tile behind comes down.
 do Dw2 r2
 text As many tiles up as before.|Now look again, from Picture 1.
 wait 0.7
 
-title Picture 10, the other side
-cube 10-L
+title Picture 9, the other side
+cube 9-L
 text The mirror.
 do Dw2 l2
 wait 0.7
 
-title Picture 11: flat on white, the place behind full
-cube 11-L
-text Picture 11 clears the way. It looks like Picture 5,|but the place behind is full.
+title Picture 10: flat on white, the place behind full
+cube 10-L
+text Picture 10 clears the way. It looks like Picture 5,|but the place behind is full.
 wait 0.3
 text The same move: the flat tile goes up,|and the tile behind comes down.
 do l'
 text As many tiles up as before.|Now look again, from Picture 1.
 wait 0.7
 
-title Picture 11, the other side
-cube 11-R
+title Picture 10, the other side
+cube 10-R
 text The mirror.
 do r
 wait 0.7
 
-title Picture 12: two tiles flat on yellow, in one column
-cube 12-L
-text Picture 12, the last one: two tiles lie flat on yellow,|in one column.
+title Picture 11: two tiles flat on yellow, in one column
+cube 11-L
+text Picture 11, the last one: two tiles lie flat on yellow,|in one column.
 wait 0.3
 text Both places of that column are empty.|One move takes the tile at the front edge up into the back place.
 do l'
 wait 0.7
 
-title Picture 12, the other side
-cube 12-R
+title Picture 11, the other side
+cube 11-R
 text The mirror.
 do r
 wait 0.7

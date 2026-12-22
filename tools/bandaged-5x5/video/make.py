@@ -301,7 +301,7 @@ def match(sc, cid):
     """The guide's picture cid (7-L: the empty place is left of centre) small beside the cube; on the cube, the same tiles in orange, the same empty
     places in light blue, and in red any tile that lies in one of the picture's red spots."""
     num, _, side = cid.partition("-")
-    mv, make = next((o[1], o[2]) for n, _, _, opts in M.STEP2_LIST for o in opts if n in (num, num + "b") and
+    mv, make = next((o[1], o[2]) for n, _, _, opts in M.STEP2_LIST for o in opts if n == num and
                     (not side or o[0].endswith("-" + side)))
     pic = M.step2_list_cube(mv, make)
     a, b = M.where(pic), M.where(M.run(mv, pic))
@@ -504,17 +504,6 @@ def play(emit):
                                                      "shadow": b if t == 1 else between((a,), (b,), t)[0]}))
             sc["place"], sc["shadow"] = pb, b
             last = frame(sc) if emit else None
-        elif cmd == "picture":             # a picture of the guide's step 2 list, by its alg id
-            secs = finish()
-            pic = next(o for _, _, _, opts in M.STEP2_LIST for o in opts if o[0] == arg)
-            sc["state"], sc["moves"], sc["marks"] = M.step2_list_cube(*pic[1:]), [], ()
-            loc, loc2 = M.where(sc["state"]), M.where(M.run(pic[1], sc["state"]))
-            sc["extra"] = sc["new"] = tuple(p for t in M.EDGE_TILES if loc[t[0]] != loc2[t[0]] for p in t)
-        elif cmd == "marks":               # cyan: the empty places; red: where a tile would block the moves
-            full = M.tile_places(sc["state"]).values()
-            sc["marks"] = tuple([("#e3001b", c) for c in M.step2_blockers(sc["state"], pic[1], own_tile=sc["extra"])]
-                                if "blocked" in arg else []) + \
-                tuple([("#00b8e6", t) for t in M.EDGE_TILES if M.tile_place(t[0]) not in full] if "empty" in arg else [])
         elif cmd == "show":
             sc["state"], sc["moves"], sc["extra"], sc["marks"] = start(arg), [], (), ()
         elif cmd == "speed":

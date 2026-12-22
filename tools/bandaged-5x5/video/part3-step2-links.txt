@@ -11,7 +11,6 @@ Picture 5, flat on white, the place behind empty: https://boaznahum.github.io/cu
 Picture 6, lying across the front, at an edge: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/#step2-p6
 Picture 7, standing right under the place: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/#step2-p7
 Picture 8, lying at an edge, Picture 6 blocked: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/#step2-p8
-Picture 9, two tiles down: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/#step2-p9
-Picture 10, standing, the place behind full: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/#step2-p10
-Picture 11, flat on white, the place behind full: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/#step2-p11
-Picture 12, two tiles flat on yellow, in one column: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/#step2-p12
+Picture 9, standing, the place behind full: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/#step2-p9
+Picture 10, flat on white, the place behind full: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/#step2-p10
+Picture 11, two tiles flat on yellow, in one column: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/#step2-p11

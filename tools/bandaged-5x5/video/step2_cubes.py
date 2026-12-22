@@ -17,9 +17,6 @@ from solve import HERE, T, m  # noqa: E402
 
 OPTS = {}                                  # "7-L" (picture, side of the empty place): (alg id, kind, moves, make)
 for num_, kind_, _, opts_ in m.STEP2_LIST:
-    if num_ == "7a":                       # the same case as Picture 6 (Boaz 2026-12-22: remove it); 7b is 7 now
-        continue
-    num_ = num_.replace("7b", "7")
     for c_, mv_, make_ in opts_:
         OPTS[num_ + (c_[-2:] if c_[-2:] in ("-L", "-R") else "")] = (c_, kind_, mv_, make_)
 HOLDS = [(y, su) for y in ("", "y", "y2", "y'") for su in ("", "Dw", "Dw2", "Dw'")]
@@ -87,7 +84,7 @@ def one(i):
             met += [(c, (2 + same, n), i, V.tidy(T.join(r.log, pre))) for pre, same in v if same is not None]
         met += [("blocked", (0, n), i, V.tidy(T.join(r.log, pre)) + " ; " + nxt) for pre, nxt in blocked(r.st, fit)]
         for num, *_ in m.STEP2_LIST:
-            ok = [(pre, c, same) for c in OPTS if c.split("-")[0] == num.replace("7b", "7") for pre, same in fit.get(c, ())]
+            ok = [(pre, c, same) for c in OPTS if c.split("-")[0] == num for pre, same in fit.get(c, ())]
             if ok:
                 met += [(c, (same, n), i, V.tidy(T.join(r.log, pre))) for pre, c, same in ok if same is not None]
                 pre, c, _ = min(ok, key=lambda o: (len(o[0].split()), o[:2]))
