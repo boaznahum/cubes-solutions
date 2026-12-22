@@ -6,6 +6,10 @@ step2_five_places.py) are looked at per side the tile goes to, on every cube met
     python3 tools/bandaged-5x5/step2_two_free.py CACHE.json          (CUBES=100: fewer; CACHE from step2_human_list.py)
     python3 tools/bandaged-5x5/step2_two_free.py CACHE.json other    each picture, by whether the slot next to the free one
                                                                      is free or full: how often it goes, does that slot change
+    python3 tools/bandaged-5x5/step2_two_free.py CACHE.json across   the same for the slot straight across the cube (same
+                                                                     layer, opposite side), and tiles up won or lost
+    python3 tools/bandaged-5x5/step2_two_free.py CACHE.json cases    a reader who first looks for a free slot whose opposite
+                                                                     (back) is free too: short moves S2, W2; else S, W, L
 Design tool; run from anywhere."""
 import json
 import multiprocessing as mp
@@ -99,7 +103,8 @@ def other(a):
         for n, s, mv, ok in t:
             see = next(see for see, m in F.PLACES[n] if m == mv)
             _, f, side = see[0].split()
-            slot = (f, "L" if side == "R" else "R")
+            across = {"F": "B", "B": "F", "L": "R", "R": "L"}[f]     # the same layer: the other letter, seen from there
+            slot = (f if MODE == "other" else across, "L" if side == "R" else "R")
             was = {v: k for k, v in M.tile_places(s).items() if v}.get(slot)
             k = (n, "full" if was else "free")
             c[k, "fits"] += 1
@@ -108,12 +113,55 @@ def other(a):
                 c[k, "goes"] += 1
                 c[k, "same"] += now.get(slot) == was
                 c[k, "filled"] += (f, side) in now
+                c[k, "up", len(now) - (8 - len(T.down(s)))] += 1
         good = [x for x in t if x[3] and x[0] in ("S", "W", "L")] or [x for x in t if x[3]]
         if not good:
             break
         _, s, mv, _ = rng.choice(good)
         st = M.run(mv, s)
     return c
+
+
+def cases(a):
+    """[with the cases, without]: (how it ended, pictures, blocked tries), each picture tried at one place, then the rest."""
+    i, st0 = a
+    res = []
+    for split in (True, False):
+        st, pics, blocked, last = st0, 0, 0, None
+        for _ in range(60):
+            if not T.down(st):
+                break
+            t = {n: [x for v in tries(st, [n]).values() for x in v] for n in F.PLACES}
+            def opp_free(n, s, mv):
+                _, f, side = next(see for see, m in F.PLACES[n] if m == mv)[0].split()
+                return ({"F": "B", "B": "F", "L": "R", "R": "L"}[f], "L" if side == "R" else "R") not in M.tile_places(s).values()
+            first = ([("short", n, [x for x in t[n] if opp_free(x[0], x[1], x[2])]) for n in ("S2", "W2")] if split else []) + \
+                    [("long", n, t[n]) for n in ("S", "W", "L")]
+            second = [("second", n, t[n]) for n in sorted(("L2", "W2", "U", "S2", "Y"), key=lambda n: n == last)]
+            go = None
+            for cut in (1, None):                 # each picture at one place; if nothing goes, at the others too
+                for g, n, xs in first + second:
+                    for x in xs[:cut] if cut else xs[1:]:
+                        if x[3]:
+                            go = (g, n, x)
+                            break
+                        blocked += 1
+                    if go:
+                        break
+                if go:
+                    break
+            if not go:
+                break
+            g, n, x = go
+            last = n if g == "second" else None if g == "short" else last
+            up = len(T.down(st))
+            st = M.run(x[2], x[1])
+            held = [M.run(y, st) if y else st for y, _ in F.HOLDS]           # yellow_ok wants the page's hold
+            assert any(T.yellow_ok(h) for h in held), ("yellow broken", n)
+            assert g == "second" or len(T.down(st)) < up, ("no tile won", g, n)
+            pics += 1
+        res.append(("finished" if not T.down(st) else "not finished", pics, blocked))
+    return res
 
 
 def job(a):
@@ -125,14 +173,23 @@ def job(a):
 
 if __name__ == "__main__":
     cubes = [tuple(s) for s in json.load(open(CACHE))][:int(os.environ.get("CUBES", 400))]
-    if MODE == "other":
+    if MODE == "cases":
+        with mp.Pool() as p:
+            out = p.map(cases, list(enumerate(cubes)), chunksize=5)
+        for j, name in enumerate(("opposite looked at", "not looked at")):
+            r = [x[j] for x in out]
+            print(f"{name:20} {dict(Counter(x[0] for x in r))}  pictures {sum(x[1] for x in r) / len(r):.1f} (most {max(x[1] for x in r)})"
+                  f"  blocked tries {sum(x[2] for x in r) / len(r):.1f}")
+        sys.exit()
+    if MODE:
         with mp.Pool() as p:
             c = sum(p.map(other, list(enumerate(cubes)), chunksize=5), Counter())
         for n in F.PLACES:
             for o in ("free", "full"):
                 k = (n, o)
-                print(f"{n:3} other slot {o}: fits {c[k, 'fits']:5}  goes {100 * c[k, 'goes'] / max(1, c[k, 'fits']):3.0f}%  "
-                      f"of these: slot filled {c[k, 'filled']}/{c[k, 'goes']}, other slot as it was {c[k, 'same']}/{c[k, 'goes']}")
+                print(f"{n:3} {MODE} slot {o}: fits {c[k, 'fits']:5}  goes {100 * c[k, 'goes'] / max(1, c[k, 'fits']):3.0f}%  "
+                      f"of these: slot filled {c[k, 'filled']}/{c[k, 'goes']}, that slot as it was {c[k, 'same']}/{c[k, 'goes']}, tiles up "
+                      f"{ {d: c[k, 'up', d] for d in (-1, 0, 1, 2) if c[k, 'up', d]} }")
         sys.exit()
     with mp.Pool() as p:
         out = p.map(job, list(enumerate(cubes)), chunksize=5)
