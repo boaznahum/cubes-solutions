@@ -70,7 +70,7 @@ def section():
     <li>Done when all 8 tiles are up.</li>
   </ol>
 ''' + BACK + '''  <p>Two kinds of pictures: ''' + KIND["up"] + ''' one more tile up, and ''' + KIND["clear"] + ''' it moves a tile so that a picture above can work.</p>
-  <p><strong>Cyan outline:</strong> an empty place, where a tile goes. <strong>Red outline:</strong> a tile lying there blocks the moves. The left, back and bottom faces float next to the cube, seen through it. Each picture shows one side; the other side is its mirror, with its own moves under it.</p>
+  <p><strong>Cyan outline:</strong> an empty place, where a tile goes. <strong>Red outline:</strong> a tile lying there blocks the moves. The left, back and bottom faces float next to the cube, seen through it. Each picture is drawn twice: once for a place left of centre, once for right of centre. Compare your cube with both.</p>
   <p><strong>A tile standing in a place is always the right way round. If its colour is wrong for that face, leave it: step 3 sorts the colours.</strong></p>
   <p>Nothing in the list fits? Send a photo: the list has a gap.</p>
 ''' + BACK]

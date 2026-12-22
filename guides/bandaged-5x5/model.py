@@ -23,6 +23,7 @@ piece in the turning layers and the other outside them.
 Run:  python3 model.py        (prints each check; fails loudly if one is wrong)
 """
 import itertools
+import os
 import random
 
 N = 5
@@ -1183,8 +1184,9 @@ STEP2_LIST = [
 # Fw' d Fw: the same case as Picture 6 after a y turn, and Picture 6 is never blocked when 7a is
 # free) and Picture 9 (s2-two, Dw2 l Dw l: the two-tiles-down case made for his own cube). 7b is
 # now Picture 7, 10-12 are 9-11.
-# pictures drawn for one side only (the other side is its mirror)
-STEP2_LIST_ONE_DRAWING = {"2": "s2-yellow-L"}
+# pictures drawn for one side only (the other side is its mirror). Empty since 2026-12-22: Boaz got
+# stuck on Picture 2's right side, which had moves on the page but no drawing.
+STEP2_LIST_ONE_DRAWING = {}
 
 
 def step2_list_cube(moves, make):
@@ -1536,8 +1538,11 @@ def check_step2_list():
     ok_top = lambda st: all(st[i] == i for p in top for i in PIECE_ST[p])  # noqa: E731
     ups = lambda st: sum(1 for v in tile_places(st).values() if v)  # noqa: E731
     n = 0
+    page = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "index.html"), encoding="utf-8").read()
     for num, kd, _, algs in STEP2_LIST:
         for cid, moves, make in algs:
+            # the solver may only use what the reader can see: every move has its own drawing on the page
+            assert f'src="img/s2l-{num}-{cid}.svg' in page, f"Picture {num}: {cid} has moves but no drawing"
             assert T.BY_ID[cid]["moves"] == moves, cid
             before = step2_list_cube(moves, make)
             assert ok_top(before) and legal(moves, before, BARS), (num, cid)
