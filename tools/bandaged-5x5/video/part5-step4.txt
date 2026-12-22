@@ -143,7 +143,7 @@ match x-white
 text The X-centre on white.
 do f2 Dw' r Dw f2 Dw' r' Dw
 alone
-text The yellow face is all yellow. Turn the whole cube, y,|so blue is in front again.
+text The yellow face is all yellow. Turn the whole cube, y,|so the blue centre is in front again.
 do y
 text Now turn the top two layers, until the sides line up.
 do Uw'
