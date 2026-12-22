@@ -7,6 +7,7 @@
 
 Needs Pillow and ffmpeg. Every turn is checked on ../../../guides/bandaged-5x5/model.py.
 """
+import collections
 import functools
 import json
 import math
@@ -534,8 +535,20 @@ def fade(a, b):
 FRAMES = []                               # (picture, how many frames it stays)
 
 
-def draw_number(i):
-    return FRAMES[i][0]()
+def draw_some(first):
+    return [pic() for pic, _ in FRAMES[first:first + 8]]
+
+
+def in_order(pool, ahead):
+    """All the pictures, in order. Only a few are drawn ahead: each is 6 MB, and a fast computer draws faster than ffmpeg
+    writes, so without a limit they fill the memory."""
+    waiting = collections.deque()
+    for first in range(0, len(FRAMES), 8):
+        waiting.append(pool.apply_async(draw_some, (first,)))
+        if len(waiting) >= ahead:
+            yield from waiting.popleft().get()
+    while waiting:
+        yield from waiting.popleft().get()
 
 
 def show_goal(emit, sc, step, colour, secs, keep=False):
@@ -773,8 +786,9 @@ if __name__ == "__main__":
                                f"{OW}x{OH}", "-r", str(FPS), "-i", "-", *sound, "-c:v", "libx264", "-crf", "24", "-pix_fmt",
                                "yuv420p", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
         play(lambda pic, n: FRAMES.append((pic, n)))
-        with multiprocessing.get_context("fork").Pool() as pool:
-            for im, (_, n) in zip(pool.imap(draw_number, range(len(FRAMES)), chunksize=16), FRAMES):
+        runs = min(12, os.cpu_count())
+        with multiprocessing.get_context("fork").Pool(runs) as pool:
+            for im, (_, n) in zip(in_order(pool, runs + 4), FRAMES):
                 for _ in range(n):
                     ff.stdin.write(im)
         ff.stdin.close()
