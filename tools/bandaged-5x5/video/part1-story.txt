@@ -6,11 +6,29 @@
 
 voice af_heart
 
-title The bandaged 5x5
+title Welcome
+card How to solve|the bandaged 5x5
 show solved
 colour all
-text Some pieces are joined by long tiles.|A turn that would split a long tile is blocked.
+text Hello, and welcome!|This is the bandaged 5x5 cube, and here we learn to solve it.
 wait 5
+show solve
+text Mixed up, it looks like this.|We bring it back one step at a time.
+wait 4
+text It helps if you can already solve a normal 3x3.|Some of the steps are the same.
+wait 4
+
+card off
+title What is a bandaged cube?
+show solved
+text It looks like a normal 5x5. But some pieces|are joined together by long tiles, so they always move together.
+outline tiles
+wait 5
+text A turn that would split a long tile is blocked.|Here the top layer alone can't turn.
+outline blocks U
+wait 5
+
+title The plan
 text We see the cube as a big 3x3. First its yellow side,|then the rest of the 3x3, then the small pieces.
 wait 6
 text First we go quickly over the main steps.|Then we go slowly through each one.

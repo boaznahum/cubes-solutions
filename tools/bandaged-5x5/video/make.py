@@ -57,6 +57,7 @@ def font(size, bold=False):
 
 
 F_TITLE, F_TEXT, F_MOVE, F_SMALL, F_LABEL = font(38, True), font(29), font(34, True), font(20), font(24)
+F_CARD = font(58, True)
 
 
 def spin(v, ax, a):
@@ -248,7 +249,12 @@ def frame(sc, move=None, part=0.0):
 def render(sc, move, part):
     im = Image.new("RGB", (W * SS, H * SS), BG)
     d = ImageDraw.Draw(im)
-    centred(d, 42, sc["title"], F_TITLE)
+    if sc["card"]:                         # the opening: big words beside the cube, in place of the title
+        rows = sc["card"].split("|")
+        for i, ln in enumerate(rows):
+            d.text((600 * SS, (325 + 76 * (i - (len(rows) - 1) / 2)) * SS), ln, font=F_CARD, fill=INK, anchor="lm")
+    else:
+        centred(d, 42, sc["title"], F_TITLE)
     draw_cube(d, sc["state"], sc["colour"], move, part, sc["new"], sc["place"], lines=sc["lines"],
               shadow=sc["shadow"], extra=sc["extra"], marks=sc["marks"], arrows=sc["arrows"])
     if sc["goal"]:
@@ -299,6 +305,8 @@ def outlined(words, state):
         if words[1] == "todo":
             return {p for p in M.TOP_CENTRES if loc[p][1] != 2}
         return {p for p in M.POSITIONS if loc[p] in M.TOP_CENTRES and M.kind(p) == words[1]}
+    if words == ["tiles"]:                 # every long tile
+        return {p for b in M.BARS for p in b}
     if words[0] == "tiles":                # the long tiles left or right of centre, or on a wrong face
         if words[1] == "down":             # step 2: the ones not up yet
             up = M.tile_places(state)
@@ -571,7 +579,7 @@ LOG = []                                  # (second, title / text / do, words): 
 
 def play(emit):
     sc = {"title": "", "text": "", "colour": "all", "state": M.SOLVED, "moves": [], "at": 0, "new": (), "place": ONE, "goal": None, "lines": False,
-          "shadow": 0.0, "extra": (), "marks": (), "inset": None, "note": "", "arrows": ()}
+          "shadow": 0.0, "extra": (), "marks": (), "inset": None, "note": "", "arrows": (), "card": ""}
     speed, secs, last, quiet = 0.6, 0.0, None, 0.0      # quiet: when the voice has finished its text
     SAID.clear()
     LOG.clear()
@@ -614,6 +622,9 @@ def play(emit):
             go(sc, arg.split())
         elif cmd == "reveal":              # like colour, with an outline on the pieces that get colour
             sc["new"], sc["colour"] = COLOURS[arg] - COLOURS[sc["colour"]], arg
+        elif cmd == "card":                # the opening: big words, the cube on the left; "card off": the cube alone again
+            secs = finish()
+            sc["card"], sc["place"] = ("", ONE) if arg == "off" else (arg, LEFT)
         elif cmd == "note":                # a small blue line above the subtitle, until the next note
             secs = finish()
             sc["note"] = arg

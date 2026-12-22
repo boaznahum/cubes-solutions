@@ -35,6 +35,7 @@ Needs Python with Pillow (`pip install pillow`) and `ffmpeg`. Every turn is chec
 | `play fix 26` | the end of the parity cube `6b-parity` (6a and 6b again), quickly |
 | `outline tiles left` | outlines long tiles: `left` / `right` of centre, on a `wrong` face, or still `down` |
 | `show cube L-left y'`, `show tiles F12 F22 blue; ...` | a real cube after these turns; a cube ready for step 2, from its 8 long tiles |
+| `card TEXT\|TEXT` | an opening: big words beside the cube, in place of the title; `card off` takes it away |
 | `note TEXT` | a small blue line above the subtitle, e.g. a link; `note` alone takes it away |
 | `voice af_heart` | who speaks (first line of the script); leave it out for no voice |
 
