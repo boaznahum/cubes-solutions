@@ -308,7 +308,7 @@ def safe(pool, cubes, order):
           f"{len(graph) - len(good)}{', not all followed' if todo else ''}", flush=True)
 
 
-WIN = {n + "+" for n in F.PLACES if n != "U"} | {"S-", "W-", "L-"}          # these always win a tile
+WIN = {n + "+" for n in F.PLACES if n not in "UT"} | {"S-", "W-", "L-"}          # these always win a tile
 if __name__ == "__main__":
     cubes = [tuple(s) for s in json.load(open(CACHE))][:int(os.environ.get("CUBES", 400))]
     if REST[0] == "slots":

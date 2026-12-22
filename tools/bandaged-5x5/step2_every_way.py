@@ -8,6 +8,7 @@ can go wrong: there every case of the first colour that fits is followed, whatev
     python3 tools/bandaged-5x5/step2_every_way.py PAGE.html starts SEED N OUT.json     # only makes N real start cubes (scramble, step 1)
     python3 tools/bandaged-5x5/step2_every_way.py PAGE.html real STARTS.json [GAMES] [VISITS.json]    # and how often real cubes end
                                      # in a bad way; VISITS: how often each way with no green case was met
+    python3 tools/bandaged-5x5/step2_every_way.py PAGE.html risk VISITS.json     # how often real cubes were in a bad way (a circle possible)
     python3 tools/bandaged-5x5/step2_every_way.py PAGE.html search [N]    # and short moves (N turns, 3) that help in the bad ways
 Extra cases to try, before the mode: "blue: F12 F22 <- F42 F52: Fw' d Fw" (colour: free slot <- tile: moves; then optionally
 "; occupied B12 B22", "; alsofree B12 B22", "; not F42 F52"); red outlines are worked out. "drop 10" takes a case (and its mirror) out;
@@ -85,7 +86,7 @@ def cases():
         for k, tag in enumerate(re.findall(r"<img[^>]*data-[^>]*>", part)):
             d = {a: html.unescape(v) for a, v in re.findall(r'data-(\w+)="([^"]*)"', tag)}
             need = bit(d["tile"]) | bit(d.get("occupied", d["tile"]))
-            no = bit(d["free"]) | (bit(d["alsofree"]) if "alsofree" in d else 0) | sum(map(bit, d["red"].split(", ")))
+            no = bit(d.get("free", "")) | (bit(d["alsofree"]) if "alsofree" in d else 0) | sum(map(bit, d["red"].split(", ")))
             out.append([num + "m" * k, colour, need, no, d["moves"]])
     for a in REST:
         if a.startswith("drop "):
@@ -303,6 +304,9 @@ if __name__ == "__main__":
     print("of these, no way out whatever is chosen:", len([s for s in BAD if s not in out]))
     for s in (sorted(none, key=down)[:3] + sorted(bad, key=down)[:3]):
         print("  ", down(s), "down |", show(s), "| cases:", sorted(graph[s][1]))
+    if "risk" in REST:
+        met = json.load(open(REST[REST.index("risk") + 1]))
+        print("real games met", sum(k for _, k in met), "ways with no green case; of these bad:", sum(k for s, k in met if s in BAD))
     if "search" in REST:
         import time
         t0 = time.time()

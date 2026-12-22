@@ -18,6 +18,8 @@ import step2_five_places as F  # noqa: E402
 M, T = F.M, F.T
 # Flat on yellow: held with the free slot in front, right under the tile's end; the tile goes over to the opposite slot
 F.PLACES["Y"] = [(["empty F R", "tile U44 U54"], "r"), (["empty F L", "tile U42 U52"], "l'")]
+# Standing low, anywhere: it only turns, to flat on white with its end on the back. Needs no free slot, and no tile blocks it
+F.PLACES["T"] = [(["tile F42 F52"], "Lw2 Dw2 Lw Dw2 Lw2"), (["tile F44 F54"], "Rw2 Dw2 Rw' Dw2 Rw2")]
 GRID = {M.grid_sticker(f, r, c)[0]: [] for f in "FRBLUD" for r in range(1, 6) for c in range(1, 6)}
 for _f in "FRBLUD":
     for _r in range(1, 6):

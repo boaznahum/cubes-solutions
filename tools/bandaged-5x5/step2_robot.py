@@ -9,8 +9,7 @@ random order, as people do.
     python3 tools/bandaged-5x5/step2_robot.py PAGE.html new SEED N OUT.txt     # the watcher's run: Boaz's stuck cube, then N
                                      # fresh cubes, scrambled at random, step 1 done by the beginner guide; one robot each
 OUT.txt has one line for every cube, none left out: the cube, how many tiles were down, how it ended, every case played.
-What counts as failed: a blocked turn, more than 60 cases, yellow broken. "rescue" is the page's last line (nothing in any
-colour) and is counted, not hidden. Run from anywhere. (Until the evening of 2026-12-22 the page was one list, "the first picture that fits", with a
+What counts as failed: a blocked turn, no case that fits, more than 60 cases (a circle), yellow broken. Run from anywhere. (Until the evening of 2026-12-22 the page was one list, "the first picture that fits", with a
 recipe that went through the free slots; that robot is in the git history of this file.)"""
 import html
 import json
@@ -24,7 +23,7 @@ from collections import Counter
 
 class Robot:
     def __init__(self, page, rng):
-        self.rng, self.rescues, self.colours = rng, 0, []
+        self.rng, self.colours = rng, []
         self.cases = []                                 # [(number, colour, one drawing)]
         for num, colour, part in re.findall(r'<h3 id="p(\d+)" data-colour="(\w+)">(.*?)</section>', page, re.S):
             both = [{k: html.unescape(v) for k, v in re.findall(r'data-(\w+)="([^"]*)"', tag)} for tag in re.findall(r"<img[^>]*data-[^>]*>", part)]
@@ -33,7 +32,7 @@ class Robot:
             self.colours += [colour] if colour not in self.colours else []
 
     def fits(self, drawn, seen):
-        return (drawn["free"] not in seen and drawn["tile"] in seen and drawn.get("alsofree") not in seen
+        return (drawn.get("free") not in seen and drawn["tile"] in seen and drawn.get("alsofree") not in seen
                 and drawn.get("occupied", drawn["tile"]) in seen and not set(drawn["red"].split(", ")) & seen)
 
     def solve(self, cube, limit=60):
@@ -43,11 +42,8 @@ class Robot:
             if len(used) == limit:
                 return "in a circle", used, 0
             hit = self.search(cube)
-            if not hit:                                 # "Nothing in any colour?": a free slot in front, r (left of its centre: l')
-                self.rescues += 1
-                while {"F12 F22", "F14 F24"} <= cube.look():
-                    cube.turn("y")
-                hit = ("rescue", "", "", "r" if "F14 F24" not in cube.look() else "l'")
+            if not hit:                                 # the page has nothing more to say
+                return "no case fits", used, 0
             used.append(hit)
             if not cube.turn(hit[3]):
                 return "blocked", used, 1
@@ -67,8 +63,8 @@ class Robot:
                         for num, _, drawn in cases:
                             if self.fits(drawn, seen):
                                 return num, colour, f"{dw} Dw, {side} y", drawn["moves"]
-                    cube.turn("y")
-                cube.turn("Dw")
+                    assert cube.turn("y")
+                assert cube.turn("Dw"), "a Dw while looking was blocked"
         return None
 
 
@@ -107,7 +103,7 @@ MINE = ["B12 B22 green", "B44 B54 orange", "L14 L24 orange", "F14 F24 red", "F12
 
 
 def fresh(a):
-    """One cube of the watcher's run: (line for the file, ended how, cases, rescues, tiles down)."""
+    """One cube of the watcher's run: (line for the file, ended how, cases, tiles down)."""
     seed, i = a
     if i == 0:
         import step2_photo_cube as P
@@ -121,10 +117,10 @@ def fresh(a):
     end, used, _ = bot.solve(c)
     if end == "finished" and not any(T.yellow_ok(M.run(y, c.st) if y else c.st) for y, _ in R.F.HOLDS):
         end = "yellow broken"
-    line = f"{name} | {down} down | {end} | " + "; ".join(f"after {t}: {colour} {n}: {m}" if colour else f"rescue: {m}" for n, colour, t, m in used)
+    line = f"{name} | {down} down | {end} | " + "; ".join(f"after {t}: {colour} {n}: {m}" for n, colour, t, m in used)
     if end != "finished":
         line += " | tiles now at " + ", ".join(sorted(c.look()))
-    return line, end, used, bot.rescues, down
+    return line, end, used, down
 
 
 def job(a):
@@ -135,7 +131,7 @@ def job(a):
         bot = Robot(PAGE, random.Random(f"{i}:{r}"))
         end, used, blocked = bot.solve(c)
         yellow = any(T.yellow_ok(M.run(y, c.st) if y else c.st) for y, _ in R.F.HOLDS)
-        out.append((end if yellow else "yellow broken", used, blocked, bot.rescues))
+        out.append((end if yellow else "yellow broken", used, blocked))
     return out
 
 
@@ -160,8 +156,8 @@ if __name__ == "__main__":
                     print(f"[{'#' * (20 * k // (n + 1)):20}] {100 * k // (n + 1)}%, {left:.0f} s left, failed so far {sum(y[1] != 'finished' for y in got)}", flush=True)
         print(got[0][0])
         print(f"{n} fresh cubes, seed {seed}:", dict(Counter(y[1] for y in got[1:])), f"| cases a cube {sum(len(y[2]) for y in got) / len(got):.1f}, most "
-              f"{max(len(y[2]) for y in got)} | rescue used on {sum(y[3] > 0 for y in got)} cubes, most {max(y[3] for y in got)} times on one")
-        print("tiles down at the start:", dict(sorted(Counter(y[4] for y in got[1:]).items())), "| colours:", dict(Counter(u[1] or "rescue" for y in got for u in y[2])))
+              f"{max(len(y[2]) for y in got)}")
+        print("tiles down at the start:", dict(sorted(Counter(y[3] for y in got[1:]).items())), "| colours:", dict(Counter(u[1] for y in got for u in y[2])))
         for y in got:
             if y[1] != "finished":
                 print("FAILED:", y[0])
@@ -169,5 +165,5 @@ if __name__ == "__main__":
         with mp.Pool() as p:
             res = [x for r in p.map(job, list(enumerate(CUBES)), chunksize=4) for x in r]
         print(len(CUBES), "cubes, 3 robots each:", dict(Counter(x[0] for x in res)), "| blocked turns", sum(x[2] for x in res),
-              f"| cases a cube {sum(len(x[1]) for x in res) / len(res):.1f}, most {max(len(x[1]) for x in res)} | nothing in any colour: {sum(x[3] for x in res)} times")
-        print("colours:", dict(Counter(u[1] or "rescue" for x in res for u in x[1])), "| cases:", dict(sorted(Counter(u[0].rstrip("m") for x in res for u in x[1]).items())))
+              f"| cases a cube {sum(len(x[1]) for x in res) / len(res):.1f}, most {max(len(x[1]) for x in res)}")
+        print("colours:", dict(Counter(u[1] for x in res for u in x[1])), "| cases:", dict(sorted(Counter(u[0].rstrip("m") for x in res for u in x[1]).items())))
