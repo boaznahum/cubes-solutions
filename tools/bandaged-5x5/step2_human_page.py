@@ -3,8 +3,8 @@ memory, so that a script that has only the page can solve it ("imagine you need 
 document without access to model"): take the first picture that fits, then start again from Picture 1. Everything that decides
 is drawn: the free slot (cyan), the tile (orange), the slot that must be free (thin dashed line) or occupied (thin full line),
 and every place where another long tile blocks the moves (red, step2_reds.py). The list was found and checked with
-    step2_one_loop.py CACHE safe "S- W- L L2+ W2+ U S2 Y+ L2"
-and the finished page is played by step2_robot.py, which reads only the page.
+    step2_one_loop.py CACHE safe "S- W- L L2+ W2+ U S2 Y L2"
+and step2_one_loop.py CACHE ends (every way the last tiles can lie), and the finished page is played by step2_robot.py, which reads only the page.
     python3 tools/bandaged-5x5/step2_human_page.py OUTDIR            # OUTDIR/img/h1R.svg ... and OUTDIR/page.html
     python3 tools/bandaged-5x5/step2_human_page.py OUTDIR 1R 1L      # only these pictures, no page
 Pictures 1 to 8 keep the numbers Boaz knows. Design tool; run from anywhere."""
@@ -39,8 +39,9 @@ PICS = {
           "<strong>right under</strong> the free slot. The moves turn it so that it lies across the side."),
     "7": ("S2", "", "Standing, the opposite is free or occupied", UP, "The tile stands as in Picture 1. If the opposite is "
           "occupied, that tile comes down."),
-    "8": ("Y", "+", "Flat on yellow, both are free", UP, "The tile lies flat on yellow, straight behind the free slot. Its end "
-          "is at the back, above the opposite slot, so that one is always free."),
+    "8": ("Y", "", "Flat on yellow, the opposite is free or occupied", UP, "The tile lies flat on yellow, its end <strong>right "
+          "above</strong> the free slot. It goes over to the <strong>opposite</strong> slot. If that is occupied, the tile there "
+          "comes down."),
     "9": ("L2", "-", "Lying across, the back slot is occupied", WAY, "The same as Picture 4, but the tile in the back slot "
           "comes down: one up, one down."),
 }
@@ -118,7 +119,8 @@ def fig(num, k):
     tile = who([M.grid_sticker(c[0], int(c[1]), int(c[2]))[0] for c in cells], st)[0]
     dest = SLOT[tuple(see[0].split()[1:])]
     n0, n1 = (sum(1 for v in M.tile_places(x).values() if v) for x in (st, after))
-    lands = {M.where(after)[x] for x in tile} == set(dest)
+    goal = SLOT[second(num, k)] if num == "8" else dest
+    lands = {M.where(after)[x] for x in tile} == set(goal)
     assert lands == (num != "6") and n1 - n0 == (PICS[num][3] == UP), (num, k, n0, n1)      # the picture shows what it promises
     red = reds(num, k)
     behind = who(SLOT[second(num, k)], st) if sign else []
@@ -148,8 +150,8 @@ def fig(num, k):
     long = max(96, 11.5 * len(mv) + 16)
     f.text(ax + long / 2, -20, mv, 18, True, mono=True)
     f.arrow(ax, -6, ax + long)
-    aside = ("left",) if see[0].split()[1] == "L" else ()
-    G.cube(f, after, ax + long + (122 if aside else 64), 0, 13, track=[M.where(after)[x] for x in tile], show=show,
+    aside = ("left",) if see[0].split()[1] == "L" else ("back",) if num == "8" else ()
+    G.cube(f, after, ax + long + (122 if "left" in aside else 64), 0, 13, track=[M.where(after)[x] for x in tile], show=show,
            shadows=bool(aside), only=aside or None, front=False)
     x0, y0, x1, y1 = G._bbox(f.p)
     f.w, f.h = x1 - x0 + 16, y1 - y0 + 20
@@ -202,7 +204,7 @@ def page():
 <h2>How to read a picture</h2>
 <ul class="do">
 <li><strong>Slot:</strong> the place for one long tile, in the top two rows, next to the centre. It is <strong>free</strong> when no long tile stands in it (a tile lying flat on yellow may have its end above it).</li>
-<li><span class="cy">Cyan:</span> the free slot. <span class="or">Orange:</span> the tile. The moves take this one tile to this one slot (only Picture 6 doesn't).</li>
+<li><span class="cy">Cyan:</span> the free slot. <span class="or">Orange:</span> the tile. The moves take this one tile to this one slot (only Pictures 6 and 8 don't).</li>
 <li><strong>Opposite:</strong> the slot straight across the cube, on the opposite face. <strong>Both are free</strong> means: the cyan slot and its opposite. A thin line marks it on the back: dashed is free, full is occupied. No thin line: free or occupied, it doesn't matter.</li>
 <li><span class="rd">Red:</span> a long tile that lies exactly in a red outline blocks the moves. A tile that covers only one end of it doesn't.</li>
 <li>The left, back and bottom faces float next to the cube, as if you look through it.</li>

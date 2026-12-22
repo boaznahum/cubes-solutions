@@ -16,8 +16,8 @@ if __name__ == "__main__":
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import step2_five_places as F  # noqa: E402
 M, T = F.M, F.T
-# Flat on yellow: the slot in front, where the tile goes, must be free (step2_five_places only asks for the one under its end)
-F.PLACES["Y"] = [(["empty F R", "tile U14 U24"], "r'"), (["empty F L", "tile U12 U22"], "l")]
+# Flat on yellow: held with the free slot in front, right under the tile's end; the tile goes over to the opposite slot
+F.PLACES["Y"] = [(["empty F R", "tile U44 U54"], "r"), (["empty F L", "tile U42 U52"], "l'")]
 GRID = {M.grid_sticker(f, r, c)[0]: [] for f in "FRBLUD" for r in range(1, 6) for c in range(1, 6)}
 for _f in "FRBLUD":
     for _r in range(1, 6):

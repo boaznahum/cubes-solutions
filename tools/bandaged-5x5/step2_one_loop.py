@@ -4,11 +4,15 @@ from the top. Which order, and which free / occupied condition per picture, alwa
     python3 tools/bandaged-5x5/step2_one_loop.py CACHE.json slots           # which slots each picture fills, empties, moves
     python3 tools/bandaged-5x5/step2_one_loop.py CACHE.json stuck           # cubes where no picture wins a tile: what helps
     python3 tools/bandaged-5x5/step2_one_loop.py CACHE.json safe "S W L ..." ...    # these lists: every choice followed
+    python3 tools/bandaged-5x5/step2_one_loop.py CACHE.json ends "S W L ..." ...    # EVERY way one or two tiles can lie, not
+                                     # only those met from the start cubes: does a picture always fit, is a circle possible?
     python3 tools/bandaged-5x5/step2_one_loop.py CACHE.json "S2+ W2+ S W L ..." ...   # play these lists
     python3 tools/bandaged-5x5/step2_one_loop.py CACHE.json loops           # all orders of the pictures that win nothing, on
                                      # every cube where no picture wins: can a reader go in a circle, even with bad luck?
 A name with + : only where its second slot (SECOND below) is free, so that a tile is won for sure; with - : only where it is
 occupied; bare: either. CUBES=100: fewer cubes, READERS=3: random readers a cube. Design tool; run from anywhere."""
+import contextlib
+import io
 import itertools
 import json
 import multiprocessing as mp
@@ -223,6 +227,70 @@ def turnout(a):
     return st, set()
 
 
+def spots(st):
+    loc = M.where(st)
+    return frozenset((loc[p], loc[q]) for p, q in M.EDGE_TILES)
+
+
+def shape(st):
+    """Where the long tiles lie, the same for every hold and Dw (which tile is which doesn't matter)."""
+    return min(tuple(sorted(spots(M.run(f"{y} {d}".strip(), st) if y or d else st))) for y, _ in F.HOLDS for d in ("", "Dw", "Dw2", "Dw'"))
+
+
+def ends(loose):
+    """One cube for every way that so many tiles can lie loose, the others up."""
+    import step2_photo_cube as P
+    slots = {tuple(t): n for n, t in SLOT.items()}
+    free_spots = [s for s in R.SPOTS if s not in slots and not (s[0][1] == 1 and abs(s[0][0]) == abs(s[0][2]) == 2)]
+    out = {}
+    for low in itertools.combinations(free_spots, loose):
+        if len({p for s in low for p in s}) < 2 * loose:
+            continue
+        for gone in itertools.combinations(slots, loose):
+            lie = [s for s in slots if s not in gone] + list(low)
+            if len({p for s in lie for p in s}) < 16:
+                continue
+            key = min(tuple(sorted(tuple(turn(p, k, d) for p in s) for s in lie)) for k in range(4) for d in range(4))
+            out.setdefault(key, lie)
+    names = ["blue", "blue", "green", "green", "red", "red", "orange", "orange"]
+    cubes = []
+    with contextlib.redirect_stdout(io.StringIO()):
+        for lie in out.values():
+            try:
+                cubes.append(P.build([f"{R.grid(s)} {c}" for s, c in zip(lie, names)]))
+            except ValueError:                       # no tile can lie so: left of centre stays left
+                pass
+    return cubes
+
+
+def turn(p, k, d):
+    """A position after k quarter turns of the whole cube, and d more of the bottom two layers."""
+    for _ in range((k + (d if p[1] < 0 else 0)) % 4):
+        p = (-p[2], p[1], p[0])
+    return p
+
+
+def fate(a):
+    st, order = a
+    return shape(st), {None if n is None else shape(n) for n in turnout((st, order))[1]}
+
+
+def every_end(pool, order):
+    for n in map(int, os.environ.get("LOOSE", "1 2").split()):
+        cubes = ends(n)
+        graph = dict(pool.map(fate, [(s, order) for s in cubes], chunksize=8))
+        good, more = set(), True
+        while more:
+            new = {s for s, v in graph.items() if s not in good and v and all(x is None or x in good for x in v)}
+            good |= new
+            more = bool(new)
+        none = [s for s, v in graph.items() if not v]
+        print(f"{order}: {n} loose: {len(graph)} ways to lie, no picture {len(none)}, circle possible {len(graph) - len(good) - len(none)}", flush=True)
+        for s in none[:4]:
+            print("   no picture:", sorted(R.grid(x) for x in s if x not in map(tuple, SLOT.values())), "free:",
+                  sorted(n for n, t in SLOT.items() if tuple(t) not in s))
+
+
 def safe(pool, cubes, order):
     res = pool.map(follow, [(i, s, order) for i, s in enumerate(cubes)], chunksize=4)
     graph, todo = {}, set().union(*(x[0] for x in res))
@@ -250,6 +318,10 @@ if __name__ == "__main__":
         with mp.Pool() as p:
             for o in REST[1:]:
                 safe(p, cubes, o)
+    elif REST[0] == "ends":
+        with mp.Pool() as p:
+            for o in REST[1:]:
+                every_end(p, o)
     elif REST[0] == "loops":
         with mp.Pool() as p:
             loops(p, cubes)

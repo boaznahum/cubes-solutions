@@ -2,11 +2,12 @@
 cube. Take a free slot and a loose tile; how the tile lies says which picture it is; one Dw brings it to the orange outline;
 only then look at the red outlines of that one picture. Three things are measured, with a random reader:
   1. is there at most one Dw for a slot and a tile, and does every loose tile lie in one of four ways?
-  2. any picture that wins a tile, in any order (1 and 2 also when the opposite is free: without that 2 of 400 got stuck); only if no pair gives one, Pictures 6, 7 (opposite occupied), 9: does it
+  2. any picture that wins a tile, in any order (1 and 2 also when the opposite is free); only if no pair gives one, Pictures 6, 7 (opposite occupied), 9: does it
      always finish, and can a circle come up whatever the reader takes?
   3. how many looks (slot + tile pairs) it takes, against the looks of the list read picture by picture.
     python3 tools/bandaged-5x5/step2_tile_first.py CACHE.json        (CUBES=100: fewer)
-Design tool; run from anywhere."""
+It showed that a picture for a tile flat on yellow with the opposite occupied was missing (2 of 400 stuck). Boaz then chose
+picture by picture, so the page does not use this search. Design tool; run from anywhere."""
 import json
 import multiprocessing as mp
 import os
@@ -20,9 +21,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import step2_one_loop as L  # noqa: E402
 F, M, T, R = L.F, L.M, L.T, L.R
 NUM = {"S-": "1", "W-": "2", "S+": "1", "W+": "2",          # 1 and 2 go with the opposite free too, if 7 or 5 is red
-        "L+": "3", "L-": "3", "L2+": "4", "W2+": "5", "S2+": "7", "Y+": "8", "U+": "6", "S2-": "7o", "L2-": "9"}
+        "L+": "3", "L-": "3", "L2+": "4", "W2+": "5", "S2+": "7", "Y+": "8", "Y-": "8o", "U+": "6", "S2-": "7o", "L2-": "9"}
 FIRST = {"1", "2", "3", "4", "5", "7", "8"}
-LATER = ["6", "7o", "9"]
+LATER = ["6", "7o", "8o", "9"]
 
 
 def lie(spot):
@@ -125,5 +126,10 @@ if __name__ == "__main__":
         more = bool(new)
     for k, v in sorted(c.items(), key=str):
         print(k, v)
+    for st in [s for s, v in graph.items() if not v]:
+        print("stuck:", sorted(map(R.grid, {(M.where(st)[a], M.where(st)[b]) for a, b in M.EDGE_TILES})), "| list:", sorted({x[0] for x in L.fits(st)}),
+              "| blocked:", sorted({(num, R.grid(x)) for v in pairs(st)[0].values() for num, ways in v.items() for w in ways
+                                    for n, k in [(n, k) for n in F.PLACES for k in (0, 1) if F.PLACES[n][k][1] == w[3]]
+                                    for x in R.RED[n, k] if x in {(M.where(w[2])[a], M.where(w[2])[b]) for a, b in M.EDGE_TILES}}))
     print(f"looks a turn {c['looks'] / c['turns']:.1f}; pictures a cube {c['turns'] / len(cubes):.1f}")
     print(f"cubes without a winning pair, and all that follow: {len(graph)}; stuck {sum(not v for v in graph.values())}, circle possible {len(graph) - len(good)}{', not all followed' if todo else ''}")
