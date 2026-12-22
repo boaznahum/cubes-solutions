@@ -90,6 +90,7 @@ text Blue is done.
 wait 0.5
 
 title The last centres: the orange face
+speed 0.9
 text Turn the cube, y: the right face comes to the front.|The orange face. Three pieces are wrong.
 do y
 outline front todo
@@ -173,7 +174,7 @@ alone
 text Green is done.
 wait 0.5
 title The last centres: the red face
-text Turn the cube, y: the right face comes to the front.|The red face. Now everything is on top.
+text Turn the cube, y: the right face comes to the front.|The red face. Only two pieces are wrong.
 do y
 outline front todo
 wait 0.7
@@ -189,7 +190,7 @@ match 6c-t3
 text T-centre, row 3, left.
 do U f E f' U' f E' f'
 alone
-text Look: the other red pieces came down by themselves.|All four side faces are done.
+text The other red pieces came home on the way.|All four side faces are done.
 wait 0.7
 
 title Solved

@@ -20,6 +20,7 @@ note
 
 title How it works
 text Each white edge has two small halves,|left and right of its middle piece.
+outline halves swapped
 wait 0.5
 text Every case moves three halves in a circle:|one goes home, and pushes the wrong one out.
 wait 0.5
@@ -87,7 +88,7 @@ text The front and back edges are done. Turn the cube,|so that the last two edge
 wait 0.5
 text Look for a half that is home already.|Hold the cube so that it is at the back.
 wait 0.5
-text Here it is at the back right.|So we fill the front edge, right of the middle.
+text Here it is at the back right, with the green frame.|So we fill the front edge, right of the middle.
 wait 0.5
 text Three moves first, r' U' r. Then the case you know,|and at the end the three moves back, r' U r.
 do r' U' r R' F R f R' F' R f' r' U r

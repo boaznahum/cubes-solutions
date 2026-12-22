@@ -421,6 +421,11 @@ def match_small(sc, cid):
         sys.exit(f"the cube does not look like the case {cid}")
     pic = M.run(M.invert(seq), S.S0)
     sc["new"], sc["marks"], sc["arrows"] = (S.piece_at(sc["state"], src),), (("#00b8e6", (tgt,)),), ((src, tgt),)
+    if cid.startswith("6b-S"):             # part 2: the half that is home already, at the back, in green
+        good = (tgt[0], 2, -2)
+        if any(S.hold(st)[1][S.piece_at(st, good)] != good for st in (sc["state"], pic)):
+            sys.exit(f"no good half at the back for {cid}")
+        sc["marks"] += (("#1f9d55", (good,)),)
     p = S.piece_at(pic, src)
     sc["inset"] = dict(state=pic, colour=colour, extra=(p,), new=(p,), place=INSET6, arrows=((src, tgt),),
                        marks=sc["marks"], label="In the guide")
