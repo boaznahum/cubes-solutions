@@ -257,16 +257,17 @@ def picture(num, cid, moves, make):
 
 
 def page(names):
-    """The guide's page with only its opening and step 2, step 2's pictures swapped for the realistic ones; with
-    style.css and the few pictures it still uses, ready to publish from OUT as a private preview."""
+    """The guide's page with its opening and steps 2 to 6: step 2's list pictures swapped for the realistic ones drawn
+    here, steps 3 to 6 with the realistic pictures real3d_guide.py drew into OUT/img (where it hasn't, the guide's
+    own); with style.css and zoom.js, ready to publish from OUT as a private preview."""
     import shutil
     html = open(os.path.join(GUIDE, "index.html")).read()
     head, body = html.split("<main", 1)
     start = body.index('<h2 id="step2"')
-    end = body.index("<h2", start + 10)
+    end = body.index('<h2 id="sources"')
     intro = body[:body.index("<nav")]
-    note = ('<p class="credit"><b>Sample, not the live guide:</b> step 2 (below the opening) with realistic pictures '
-            "(grey: doesn't matter yet; orange rim: the tiles that move).</p>\n")
+    note = ('<p class="credit"><b>Sample, not the live guide:</b> steps 2 to 6 (below the opening) with realistic '
+            "pictures. Tap a picture to see it bigger.</p>\n")
     h1 = intro.index("</h1>") + 5
     main = "<main" + intro[:h1] + "\n" + note + intro[h1:] + body[start:end] + "</main>\n"
     for svg, jpg in names.items():
@@ -274,19 +275,25 @@ def page(names):
     main = main.replace("have an orange outline;", "have an orange rim;")
     main = main.replace('<a class="print-btn" href="cheat-sheet.html">Cheat sheet</a>', "")
     main = main.replace('<a href="../">', '<a href="https://boaznahum.github.io/cubes-solutions/guides/">', 1)
+    main = main.replace('href="../', 'href="https://boaznahum.github.io/cubes-solutions/guides/')
+    main = re.sub(r'(src="img/[^"?]+)\?v=\w+', r"\1", main)
     head = re.sub(r'<link rel="canonical"[^>]*>\n?', "", head.replace("../assets/", ""))
     head = re.sub(r'style\.css\?v=\w+', "style.css", head)
-    head = re.sub(r"<title>.*?</title>", '<title>Bandaged 5x5 step 2: realistic pictures (sample)</title>\n'
-                  '<meta name="claude:search" content="A sample of the bandaged 5x5 cube guide\'s step 2 drawn with '
+    head = re.sub(r"<title>.*?</title>", '<title>Bandaged 5x5: realistic pictures (sample)</title>\n'
+                  '<meta name="claude:search" content="A sample of the bandaged 5x5 cube guide\'s steps 2 to 6 drawn with '
                   "realistic 3D renders of the cube: each picture shows the cube before, the moves, and the cube after, "
                   'with grey for pieces that do not matter yet and an orange rim on the tiles that move.">', head,
                   count=1, flags=re.S)
-    out = re.sub(r'<script[^>]*src="[^"]*"[^>]*></script>', "", head + main + "</body></html>\n")
+    out = re.sub(r'<script[^>]*src="[^"]*"[^>]*></script>', "", head + main)
+    out += '<script src="zoom.js" defer></script>\n</body></html>\n'   # tap a picture: full screen
     open(os.path.join(OUT, "index.html"), "w").write(out)
-    shutil.copy(os.path.join(ROOT, "guides", "assets", "style.css"), OUT)
+    for js in ("style.css", "zoom.js"):
+        shutil.copy(os.path.join(ROOT, "guides", "assets", js), OUT)
+    os.makedirs(os.path.join(OUT, "img"), exist_ok=True)
     for pic in set(re.findall(r'src="(img/[^"?]+)', out)) | {"img/icon.svg"}:
-        os.makedirs(os.path.join(OUT, "img"), exist_ok=True)
-        shutil.copy(os.path.join(GUIDE, pic), os.path.join(OUT, pic))
+        to = os.path.join(OUT, pic)
+        if not (os.path.exists(to) and "data:image/webp" in open(to).read()):    # keep real3d_guide.py's
+            shutil.copy(os.path.join(GUIDE, pic), to)
 
 
 names = {}
