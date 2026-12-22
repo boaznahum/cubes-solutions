@@ -28,7 +28,7 @@ Needs Python with Pillow (`pip install pillow`) and `ffmpeg`. Every turn is chec
 | `goal 2 step2 5 keep`, `goal off` | the goal, but the cube on the left stays in its real colours / the goal away |
 | `cube L-back` / `match L-back` | the same for a swap of step 3, with arrows: `L-back`, `L-left` (left of centre: front and back / left face), `R-back`, `R-right`, `double` |
 | `cube x-row4-R` / `match x-row4-R` | the same for a case of step 4, with an arrow from the yellow piece to its place: `x-row4-R`, `x-row4-L`, `x-white`, `t-row4`, `t-row3-R`, `t-row3-L`, `t-white`; `show cube full` = its place on top is yellow already |
-| `outline centres todo` | outlines the small yellow pieces not on top yet; `x` / `t`: what is at the four X- / T-places on top |
+| `outline centres todo` | outlines the small yellow pieces not on top yet; `x` / `t`: what is at the four X- / T-places on top; `outline case x-row4-R`: the pieces at that case's start and at its place on top |
 | `outline tiles left` | outlines long tiles: `left` / `right` of centre, on a `wrong` face, or still `down` |
 | `show cube L-left y'`, `show tiles F12 F22 blue; ...` | a real cube after these turns; a cube ready for step 2, from its 8 long tiles |
 | `note TEXT` | a small blue line above the subtitle, e.g. a link; `note` alone takes it away |

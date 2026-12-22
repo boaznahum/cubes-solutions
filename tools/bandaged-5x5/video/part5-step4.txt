@@ -77,7 +77,8 @@ wait 0.7
 title The place on top is yellow already?
 alone
 show cube full
-text The piece is right for the first case.|But its place on top is yellow already.
+text The piece on the front is right for the first case.|But its place on top is yellow already.
+outline case x-row4-R
 wait 1
 text Turn Uw, the top two layers, until that place is not yellow.
 do Uw

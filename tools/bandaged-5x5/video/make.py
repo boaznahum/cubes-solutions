@@ -254,14 +254,17 @@ def render(sc, move, part):
     if sc["inset"]:
         draw_cube(d, **sc["inset"])
     if sc["moves"]:                        # the moves, the one being done in blue
-        gap = 14 * SS
+        gap, n = 14 * SS, len(sc["moves"])
         ws = [d.textlength(t, font=F_MOVE) for t in sc["moves"]]
         mid, y = (1010, 490 if sc["inset"] else 430) if sc["shadow"] else (W / 2, 578)     # the bottom face needs the room under the cube
-        x = (2 * mid * SS - sum(ws) - gap * (len(ws) - 1)) / 2
-        for i, (t, w) in enumerate(zip(sc["moves"], ws)):
-            d.text((x, y * SS), t, font=F_MOVE, fill=HOT if i == sc["at"] else INK if i > sc["at"] else GREY,
-                   anchor="lm")
-            x += w + gap
+        wide = sum(ws) + gap * (n - 1) > 2 * (W - 40 - mid) * SS           # too wide for its place: two rows
+        for row in ([range((n + 1) // 2), range((n + 1) // 2, n)] if wide else [range(n)]):
+            x = (2 * mid * SS - sum(ws[i] for i in row) - gap * (len(row) - 1)) / 2
+            for i in row:
+                d.text((x, y * SS), sc["moves"][i], font=F_MOVE,
+                       fill=HOT if i == sc["at"] else INK if i > sc["at"] else GREY, anchor="lm")
+                x += ws[i] + gap
+            y += 46
     if any(t[0] == "y" for t in sc["moves"]):
         centred(d, 622, YTEXT, F_SMALL, HOT)
     elif sc["note"]:
@@ -280,11 +283,14 @@ def solve_line(step):
 
 
 def outlined(words, state):
-    """The pieces to outline: "blocks U" = the long tiles that block U; "centres todo / x / t"; "tiles left / right / wrong / down"; "yellow blue red" = the corner or
+    """The pieces to outline: "blocks U" = the long tiles that block U; "centres todo / x / t"; "case x-row4-R"; "tiles left / right / wrong / down"; "yellow blue red" = the corner or
     edge middle of these colours, with its long tile; "none"."""
     if words == ["none"]:
         return set()
     loc = M.where(state)
+    if words[0] == "case":                 # step 4: the pieces now at a case's start and at its place on top
+        places = next(c[2:4] for c in M.STEP5A if c[0] == words[1])
+        return {p for p in M.POSITIONS if loc[p] in places}
     if words[0] == "centres":              # the small yellow pieces not on top yet, or what is at the top places
         if words[1] == "todo":
             return {p for p in M.TOP_CENTRES if loc[p][1] != 2}
