@@ -28,19 +28,20 @@ LOOK = {
     "4": "An empty place in front. A tile stands in the front's bottom two rows, on the other side of centre.",
     "5": "An empty place in front, and the place behind it empty too. A tile lies flat on white, its end at the "
          "front edge, right under the place.",
-    "6": "A tile lies across row 4 of the front, at the left or right edge; the place on the side face next to it "
-         "is empty. It goes up there.",
+    "6": "A tile lies across row 4 of the front, at the left or right edge; the place on the other side face, next "
+         "to the front, is empty. The tile goes up there.",
     "7": "An empty place in front. A tile stands right under it, in the front's bottom two rows. It moves aside, "
           "out of the way of the turns above.",
-    "8": "Like Picture 6, but Picture 6 is blocked. The tile goes up on the side face; the front place's tile comes "
-         "down.",
+    "8": "Like Picture 6, but Picture 6 is blocked. The tile goes up on the other side face; a tile from the back "
+         "comes down.",
     "9": "Like Picture 3, but the place behind the empty one is full (and Picture 4 is blocked); no tile stands right "
           "under the empty place (that is Picture 7). The same moves: "
           "the standing tile goes up; the tile behind comes down, where the pictures above reach it.",
     "10": "Like Picture 5, but the place behind the empty one is full (and Picture 1 is blocked). The same moves: "
           "the flat tile goes up; the tile behind comes down, where the pictures above reach it.",
     "11": "Two tiles lie flat on yellow in one column, one at each end; the front place of that column and the place "
-          "behind it are empty. The one at the back edge goes up into the back place.",
+          "behind it are empty. The one at the front edge goes up into the back place; the one at the back edge comes down, "
+          "standing at the bottom of the back.",
 }
 KIND = {"up": '<span class="s2-kind up">Puts a tile up</span>',
         "clear": '<span class="s2-kind clear">Clears the way: as many tiles up as before</span>'}

@@ -19,6 +19,7 @@ Page: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/ (all step
 4. Not yet tried on Boaz's cube: 6b parity, 6c, the two-swaps move (`SEQUENCES.md`).
 5. Step 6c is a third of all turns (one centre at a time): the place to look for fewer turns, if Boaz asks.
 6. **Done 2026-12-22 (Boaz): Pictures 7a and 9 removed from step 2.** 7a (a tile lying on the side face at the back, `Fw d' Fw'` / `Fw' d Fw`) was Picture 6 after a `y` turn (found by the video session); 9 (`s2-two`, `Dw2 l Dw l`) was the case made for his own cube. Step 2 is now 11 pictures: old 7b is 7, 10-12 are 9-11. `s2-unblock-stand-L/R` (Picture 7) keep their ids, with only the standing check (new secret ids). Quick checks passed: `model.py`, 300 real cubes (`step2_list_search.py stuck`), both photo cubes 50/50, `solve_test.py` 30 full + 30 tiles-up. The watcher's run of a few thousand cubes: asked for, results to come in `TEST-RESULTS.md`.
+7. After the watcher's run: `conditions.py` `when` of `s2-two-yellow-L/R` says "the one at the back edge goes up"; it is the one at the FRONT edge (the page was fixed 2026-12-22, from the video session's check). Fixing the text changes their secret ids, so it waits until the run on 90cb79d7 is done.
 
 ---
 
