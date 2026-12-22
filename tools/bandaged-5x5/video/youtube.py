@@ -18,9 +18,9 @@ import make as K  # noqa: E402
 
 URL = "https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/"
 PARTS = [
-    ("part1-story", "1 The story", "the whole solution in 3 minutes", "",
-     "The whole solution of the bandaged 5x5 cube, quickly: each main step, its goal, and how the cube gets there. "
-     "The next videos go slowly through each step."),
+    ("part1-story", "1 The story", "the story of the solution, in 3 minutes", "",
+     "Video 1 of 9: the story, a quick look at the main steps, 3 minutes. Each step, its goal, and how the cube gets "
+     "there. The next 8 videos go slowly through each step."),
     ("part2-step1", "2 Step 1, the yellow layer", "step 1, the yellow layer", "step1",
      "How to see a big 3x3 in the 5x5, why we turn two layers together, and how to build the yellow layer."),
     ("part3-step2", "3 Step 2, the long tiles up", "step 2, the long tiles up", "step2",
