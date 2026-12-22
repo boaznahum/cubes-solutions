@@ -145,7 +145,7 @@ def cube(f, st, ox, oy, s=13, hot=(), track=(), show=None, bar_line=False, show_
     if shadows:
         for n, name in hidden:
             off = tuple(SHADOW_D * k for k in n)
-            _face(f, st, n, ox, oy, s, show, show_pos, off, bar_line, [])
+            _face(f, st, n, ox, oy, s, show, show_pos, off, bar_line, lines)   # their long tiles outlined too
             c = proj(tuple(2.5 * k + o for k, o in zip(n, off)), ox, oy, s)
             dy = {"bottom": 3.6 * s + 4}.get(name, -3.6 * s)
             f.text(c[0], c[1] + dy, name, max(10, round(0.75 * s)), cls="muted")
@@ -616,20 +616,27 @@ def net(f, st, x0, y0, keep, outline=(), c=17, gap=7):
 
 
 def nets_fig():
-    c, gap = 17, 7
-    fw = 4 * (5 * c + gap)
-    W = fw + 28
-    H = 2 * (3 * (5 * c + gap) + 40) + 10
-    f = Fig(W, H, "Two unfolded cubes: the yellow face on top, then orange, blue, red and green in a row, "
-                  "white under blue. Top: now, at the end of step 4: the yellow layer of the big 3x3 with its centres, the "
-                  "centres and the 8 edge-half long tiles (orange outline) home are in colour. "
-                  "Bottom: the goal of step 5: on every face the 4 corners, the 4 edge middles and the centre "
-                  "in its colour; the long tiles still home.")
-    f.text(W / 2, 22, "Now: end of step 4", 16, True)
-    net(f, NOW3, 14, 36, TILES_KEEP | YELLOW_CENTRES, outline=EDGE_TILE, c=c, gap=gap)
-    y2 = 36 + 3 * (5 * c + gap) + 30
-    f.text(W / 2, y2 - 12, "Goal of step 5: every face a solved 3x3", 16, True)
-    net(f, M.SOLVED, 14, y2 + 2, STEP4_KEEP | YELLOW_CENTRES, outline=EDGE_TILE, c=c, gap=gap)
+    """Where step 5 starts and its goal: two cubes, the left, back and bottom faces floating close by, seen through
+    it, as in step 2 (Boaz, 2026-12-22: shadow faces "much better" than the unfolded nets; "make the shadow closer
+    as possible to the cube but still make it clear")."""
+    global SHADOW_D
+    f = Fig(0, 0, "Two cubes, seen from the front and right, the front the left half, marked front; the left, back and "
+                  "bottom faces float next to each, seen through it. Left: now, at the end of step 4: the yellow layer "
+                  "of the big 3x3 with its centres, the centres and the 8 edge-half long tiles (orange outline) home "
+                  "are in colour. Right: the goal of step 5: on every face the 4 corners, the 4 edge middles and the "
+                  "centre in its colour; the long tiles still home.")
+    old, SHADOW_D = SHADOW_D, 4.6                 # as close as step 2's pictures
+    s = 12
+    for i, (st, keep, title) in enumerate(((NOW3, TILES_KEEP | YELLOW_CENTRES, "Now: end of step 4"),
+                                           (M.SOLVED, STEP4_KEEP | YELLOW_CENTRES, "Goal of step 5"))):
+        ox = i * 21.5 * s
+        f.text(ox, -9.2 * s, title, 15, True)
+        cube(f, st, ox, 0, s, show=lambda hp, k=keep: hp in k, bar_line=set(EDGE_TILE), shadows=True)
+    SHADOW_D = old
+    x0, y0, x1, y1 = _bbox(f.p)
+    y0 -= 16                                        # the titles' tops (_bbox sees the text's baseline)
+    f.w, f.h = x1 - x0 + 16, y1 - y0 + 16
+    f.p = [f'<g transform="translate({8 - x0:.0f},{8 - y0:.0f})">'] + f.p + ["</g>"]
     f.save("nets3.svg")
 
 
