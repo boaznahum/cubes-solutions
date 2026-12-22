@@ -4,6 +4,8 @@ step2_five_places.py) are looked at per side the tile goes to, on every cube met
   2. the same by how many tiles are still down on the whole cube;
   3. three readers (two-free sides first, one-free sides first, no care): pictures and blocked tries a cube.
     python3 tools/bandaged-5x5/step2_two_free.py CACHE.json          (CUBES=100: fewer; CACHE from step2_human_list.py)
+    python3 tools/bandaged-5x5/step2_two_free.py CACHE.json other    each picture, by whether the slot next to the free one
+                                                                     is free or full: how often it goes, does that slot change
 Design tool; run from anywhere."""
 import json
 import multiprocessing as mp
@@ -12,7 +14,7 @@ import random
 import sys
 from collections import Counter, defaultdict
 
-CACHE = os.path.abspath(sys.argv[1])
+CACHE, MODE = os.path.abspath(sys.argv[1]), (sys.argv[2:] or [""])[0]
 sys.argv = [sys.argv[0], "none"]
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import step2_five_places as F  # noqa: E402
@@ -86,6 +88,34 @@ def solve(st, prefer, rng, stat=None, limit=60):
     return "over", pics, blocked
 
 
+def other(a):
+    """Every picture that fits on the cubes met on the way: (picture, other slot) -> fits, goes, other slot left as it was."""
+    i, st = a
+    c, rng = Counter(), random.Random(f"o{i}")
+    for _ in range(30):
+        if not T.down(st):
+            break
+        t = [x for v in tries(st, list(F.PLACES)).values() for x in v]
+        for n, s, mv, ok in t:
+            see = next(see for see, m in F.PLACES[n] if m == mv)
+            _, f, side = see[0].split()
+            slot = (f, "L" if side == "R" else "R")
+            was = {v: k for k, v in M.tile_places(s).items() if v}.get(slot)
+            k = (n, "full" if was else "free")
+            c[k, "fits"] += 1
+            if ok:
+                now = {v: k for k, v in M.tile_places(M.run(mv, s)).items() if v}
+                c[k, "goes"] += 1
+                c[k, "same"] += now.get(slot) == was
+                c[k, "filled"] += (f, side) in now
+        good = [x for x in t if x[3] and x[0] in ("S", "W", "L")] or [x for x in t if x[3]]
+        if not good:
+            break
+        _, s, mv, _ = rng.choice(good)
+        st = M.run(mv, s)
+    return c
+
+
 def job(a):
     i, st = a
     stat = Counter()
@@ -95,6 +125,15 @@ def job(a):
 
 if __name__ == "__main__":
     cubes = [tuple(s) for s in json.load(open(CACHE))][:int(os.environ.get("CUBES", 400))]
+    if MODE == "other":
+        with mp.Pool() as p:
+            c = sum(p.map(other, list(enumerate(cubes)), chunksize=5), Counter())
+        for n in F.PLACES:
+            for o in ("free", "full"):
+                k = (n, o)
+                print(f"{n:3} other slot {o}: fits {c[k, 'fits']:5}  goes {100 * c[k, 'goes'] / max(1, c[k, 'fits']):3.0f}%  "
+                      f"of these: slot filled {c[k, 'filled']}/{c[k, 'goes']}, other slot as it was {c[k, 'same']}/{c[k, 'goes']}")
+        sys.exit()
     with mp.Pool() as p:
         out = p.map(job, list(enumerate(cubes)), chunksize=5)
     stat = sum((x[1] for x in out), Counter())
