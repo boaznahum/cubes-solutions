@@ -9,6 +9,8 @@ With a third word the robot follows the recipe of the chat word for word instead
     ... CACHE.json|photo short       # free slot, opposite, first Dw that brings a tile to orange, red; any no: next free slot
     ... CACHE.json|photo long        # the recipe on the page: red filled, go on with the Dw round first (short: 4 of 1200 stuck)
     ... CACHE.json|photo opposite    # as long, but "opposite" taken as the slot opposite the cyan one in every picture
+    ... CACHE.json|photo tiles       # Boaz: "you need to iterate the store the tiles": every loose tile that can come to orange,
+                                     # each looked at once (a tile on yellow, Picture 8, stays at orange: only the first look)
     photo with a third word prints every question and its answer (first robot)
 Design tool; run from anywhere."""
 import html
@@ -82,6 +84,10 @@ class Recipe(Robot):
     """Picture by picture, one free slot at a time, four questions in order."""
     how, talk = "long", False
 
+    def __init__(self, page, rng):
+        super().__init__(page, rng)
+        self.after_red = []                                 # (tiles with red filled first, tiles down, the answers) of each fit
+
     def one(self, cube, used):
         side = {"2": "left", "4": "right"}
         faces = "FRBL"
@@ -118,11 +124,16 @@ class Recipe(Robot):
             if now != want:
                 say.append("no")
                 return False
+        self.red_first = 0                                  # tiles that came to orange with red filled, before the one that fits
         for i in range(4):
+            if self.how == "tiles" and i and draw["tile"][0] == "U":
+                break
             if draw["tile"] in cube.look():
                 filled = set(draw["red"].split(", ")) & cube.look()
                 say.append(f"tile at orange after {i} Dw, red {'filled ' + str(sorted(filled)) if filled else 'empty'}")
+                self.red_first += bool(filled)
                 if not filled:
+                    self.after_red.append((self.red_first, 8 - sum(f"{f}1{c} {f}2{c}" in cube.look() for f in "FRBL" for c in "24"), "; ".join(say)))
                     self.dw = ["", "Dw", "Dw2", "Dw'"][i]
                     return True
                 if self.how == "short":
@@ -163,9 +174,10 @@ def job(a):
     out = []
     for r in range(3):
         c = Cube(tuple(st))
-        end, used, blocked = PLAYER(PAGE, random.Random(f"{i}:{r}")).solve(c)
+        bot = PLAYER(PAGE, random.Random(f"{i}:{r}"))
+        end, used, blocked = bot.solve(c)
         yellow = any(T.yellow_ok(M.run(y, c.st) if y else c.st) for y, _ in R.F.HOLDS)
-        out.append((end if yellow else "yellow broken", [u[0] for u in used], blocked))
+        out.append((end if yellow else "yellow broken", [u[0] for u in used], blocked, getattr(bot, "after_red", [])))
     return out
 
 
@@ -181,6 +193,11 @@ if __name__ == "__main__":
     else:
         with mp.Pool() as p:
             res = [x for r in p.map(job, list(enumerate(CUBES)), chunksize=4) for x in r]
-        print(len(CUBES), "cubes, 3 robots each:", dict(Counter(e for e, _, _ in res)), "| blocked turns", sum(b for _, _, b in res),
-              f"| pictures a cube {sum(len(u) for _, u, _ in res) / len(res):.1f}, most {max(len(u) for _, u, _ in res)}")
-        print("used:", dict(sorted(Counter(n.rstrip('m') for _, u, _ in res for n in u).items())))
+        print(len(CUBES), "cubes, 3 robots each:", dict(Counter(x[0] for x in res)), "| blocked turns", sum(x[2] for x in res),
+              f"| pictures a cube {sum(len(x[1]) for x in res) / len(res):.1f}, most {max(len(x[1]) for x in res)}")
+        print("used:", dict(sorted(Counter(n.rstrip('m') for x in res for n in x[1]).items())))
+        fits = [x for r in res for x in r[3]]
+        if fits:
+            late = [x for x in fits if x[0]]
+            print(f"pictures that fit only with a later tile, the first one had a red outline filled: {len(late)} of {len(fits)}")
+            print("  e.g. 3 tiles down:", *[x[2] for x in late if x[1] == 3 and x[2].startswith("Picture 1")][:3], sep="\n    ")
