@@ -2,20 +2,37 @@
 
 Results of the "Bandaged cube the watcher" session, 2026-12-21. Every number is from a script in this repository; rerun it to check. Use these numbers as the **baseline** when you try a different approach to a step: run the same script, same seeds, and compare.
 
-## Strict test (the page's algs only): latest
+## Whole guide, the page's algs only: latest
 
-`python3 guides/bandaged-5x5/solve_test.py 1000 --seed 1|2 --no-cache` on `main` c2ff53d, cases version 692cbf2a (68 algs). Rules (`ALG-RULES.md`): only algs that are on the page with a current stamp **and** in `algs.json` with conditions; each one played only in a hold and set-up where its `check` holds (in step 3, which the beginner solver plays, too); every move verified as hold + set-up + alg; no model search. Step 1 is the linked 3x3 beginner guide (Boaz, 2026-12-21). A cube no page alg can move on is **stuck** (a gap in the guide).
+`python3 guides/bandaged-5x5/solve_test.py 1000 --seed 1|2 --no-cache` and `5000 --seed 1`, on `main` 466937c, cases version 5f5484c4 (63 algs on the page). Page step order since 2026-12-21: 1 yellow layer, 2 long tiles up, 3 long tiles home, 4 yellow centres, 5 finish the 3x3 (turned over), 6a side edges, 6b white edges (with parity), 6c last centres.
+
+Rules (`ALG-RULES.md`): only algs that are on the page with a current stamp **and** in `algs.json` with conditions; each played only in a hold and set-up where its `check` holds (also in step 5, which the beginner solver plays); every move verified as hold + set-up + alg; no model search. Step 1 is the linked 3x3 beginner guide (Boaz). **Step 2 follows the page's one list**: the first picture that matches with no turn blocked, then look again from Picture 1; a loop counts as stuck. A cube no page alg can move on is **stuck** (a gap in the guide).
 
 | Cubes | Solved | Stuck | Blocked turn (FAIL) | Turns (mean) |
 |---|---|---|---|---|
-| Real scrambles, seed 1 | **1000** | 0 | 0 | 361-605 (490) |
-| Real scrambles, seed 2 | **1000** | 0 | 0 | 366-601 (490) |
-| Real scrambles, 5000, seed 1 | **4999** | 1 (step 2: `full:1:1948`) | 0 | 311-617 (491) |
-| All 8 tiles up, seed 1 | 1000 | 0 | 0 | 284-605 (448) |
-| All 8 tiles up, 5000, seed 1 | 5000 | 0 | 0 | 276-631 (449) |
-| All 8 tiles up, seed 2 | 1000 | 0 | 0 | 282-587 (452) |
+| Real scrambles, 1000, seed 1 | **1000** | 0 | 0 | 352-606 (491) |
+| Real scrambles, 1000, seed 2 | **1000** | 0 | 0 | 328-610 (492) |
+| Real scrambles, 5000, seed 1 | **5000** | 0 | 0 | 333-607 (491) |
+| All 8 tiles up, 1000 + 1000 + 5000 | **all** | 0 | 0 | 289-625 (462) |
 
-How step 2 got there (seed 1, real scrambles): 0 of 1000 before c89abdc; 513 with the page's phase 1 and 2 cases (e36b3a00); 984 with the blocked-turn and flat-on-yellow cases (a370c04, 62ce6de9); 1000 with the last 16 freed (c2ff53d). Steps 3 to 5: 13 cubes stuck in 5c fixed in 9502c635; step 3's middle-layer fallback added in 856e56a8.
+Turns per step, 1000 real scrambles, seed 1 (`python3 tools/bandaged-5x5/step_turns.py 1000 1`):
+
+| Page step | Mean turns | Share |
+|---|---|---|
+| 1 yellow layer | 56.0 | 11% |
+| 2 long tiles up | 21.8 | 4% |
+| 3 long tiles home | 14.0 | 3% |
+| 4 yellow centres | 54.7 | 11% |
+| 5 finish the 3x3 | 105.5 | 21% |
+| 6a side edges | 31.1 | 6% |
+| 6b white edges | 60.6 | 12% |
+| 6c last centres | 147.8 | 30% |
+| **Whole solve** | **491.5** | |
+
+- Step 3 (tiles home), now right after step 2: 14.0 turns, was 16.7 as old step 4; the new s3-two-swaps is used in 379 of 1000 cubes.
+- 6c (last centres) is still the biggest step, 30%.
+- History, real scrambles, seed 1: 0/1000 before c89abdc; 513 (e36b3a00, step 2 gaps); 984 (62ce6de9); 1000/1000 (692cbf2a); step 2 as one list, 25000/25000 (8b73662b); new step order, 5000/5000 (5f5484c4).
+- To clean up: 12 old step 2 cases are in `algs.json` but no longer on the page (s2-lying-*, s2-p1-lying-*, s2-p1-flat-yellow-*, s2-unblock-flat/flip/turn-*). The test ignores them.
 
 ## Step 2 as one list (the reader goes down the pictures from Picture 1)
 
@@ -41,7 +58,7 @@ The numbers below are older. They let `model.py`'s own search functions do step 
 
 ## Whole guide, end to end
 
-`python3 tools/bandaged-5x5/whole_guide_real.py <folder> 1000 1`, step 2 from the step 2 design (branch `claude/affectionate-albattani-0ddiwh`, commit 0cbde14: `step2_phase1` + `step2_phase2`):
+`python3 tools/bandaged-5x5/archive/watcher/whole_guide_real.py <folder> 1000 1`, step 2 from the step 2 design (branch `claude/affectionate-albattani-0ddiwh`, commit 0cbde14: `step2_phase1` + `step2_phase2`):
 
 **1000 of 1000 real scrambles solved**, no turn blocked. Turns per cube 403 to 672, mean 530.
 
