@@ -3,6 +3,7 @@
     python3 make.py part1-story.txt --check       # only checks the moves and the length, no video
     python3 make.py part1-story.txt               # the drawn cube, quick, to judge the story: part1-story.mp4
     python3 make.py part1-story.txt --real DIR    # the realistic cube (first realistic.py): part1-story-real.mp4
+    python3 make.py part1-story.txt --sound       # only the voice, into sound/: all that make_real_pc.py needs
     ... --old-sound                               # the voice as saved in sound/ (a computer without the voice)
     ... --half                                    # turns with 15 pictures a second, not 30: half the work for Blender
 
@@ -506,6 +507,8 @@ def main():
         os.remove(wav)
         with open(table, "w", encoding="utf-8") as f:
             json.dump({s[2]: s[3] for s in said}, f, indent=0, ensure_ascii=False)
+    if "--sound" in sys.argv:
+        return
     sound = ["-i", track, "-map", "0:v", "-map", "1:a", "-c:a", "copy"] if said or old else []
     ff = subprocess.Popen([ffmpeg, "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{OW}x{OH}",
                            "-r", str(FPS), "-i", "-", *sound, "-c:v", "libx264", "-preset", "fast", "-crf", "23", "-pix_fmt",
