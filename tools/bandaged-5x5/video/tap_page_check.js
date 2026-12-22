@@ -8,7 +8,7 @@ const assert = require('assert');
 const fs = require('fs');
 async function photos(p, dir, out) {
   const cubes = JSON.parse(fs.readFileSync(path.join(dir, 'cubes.json')));
-  let good = 0, told = 0, found = 0, auto = 0, worst = [0, 0];
+  let good = 0, told = 0, found = 0, auto = 0, warned = 0, worst = [0, 0];
   for (const [i, c] of cubes.entries()) {
     const urls = [1, 2].map(k => 'data:image/png;base64,' + fs.readFileSync(path.join(dir, `${i}-${k}.png`)).toString('base64'));
     const [got, got2, own] = await p.evaluate(async ([urls, pts]) => { const l = await Promise.all(urls.map(async (u, k) => {
@@ -21,11 +21,13 @@ async function photos(p, dir, out) {
       found++; auto += JSON.stringify((got2.tiles || []).sort()) === JSON.stringify(c.answer);
       own.forEach((o, k) => o.forEach((q, n) => { const d = Math.hypot(q[0] - c.points[k][n][0], q[1] - c.points[k][n][1]); worst[n ? 1 : 0] = Math.max(worst[n ? 1 : 0], d); }));
     }
+    if (c.wrong) { warned += !!(got.error || '').startsWith('Both photos'); continue; }
     const ok = JSON.stringify((got.tiles || []).sort()) === JSON.stringify(c.answer);
     good += ok; told += !ok && !!(got.error || got.unsure.length);
     if (!ok) console.log(i, got.error || JSON.stringify(got), JSON.stringify(c.answer));
   }
-  console.log(`photos: ${good} of ${cubes.length} cubes read right; ${told} of the others say so`);
+  console.log(`photos: ${good} of ${cubes.filter(c => !c.wrong).length} cubes read right; ${told} of the others say so`);
+  console.log(`photo 2 shows a face twice: ${cubes.filter(c => c.wrong).length} cubes, ${warned} told`);
   console.log(`corners found by the page itself: ${found}; then read right: ${auto}; furthest off: near corner ${worst[0].toFixed()} px, others ${worst[1].toFixed()} px`);
   await p.locator('#clear').tap();
   for (const k of [0, 1]) {

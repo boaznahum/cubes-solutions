@@ -16,11 +16,10 @@ import numpy as np  # noqa: E402
 import solve as V  # noqa: E402
 from make import M  # noqa: E402
 from PIL import Image, ImageDraw, ImageFilter  # noqa: E402
-from tap_page import CELL, data  # noqa: E402
+from tap_page import CELL, CORNERS, data  # noqa: E402
 
 T = V.T
 make.HEX.update({"U": "#e4df35", "D": "#dcdad8", "F": "#5aa4d8", "B": "#2f9f50", "R": "#bd2f45", "L": "#ee7a2c"})
-CORNERS = [(1, 1, 1), (-1, 1, -1), (-1, 1, 1), (1, 1, -1), (-1, -1, 1), (1, -1, -1), (1, -1, 1)]
 NAME = {"F": "B", "R": "R", "B": "G", "L": "O"}
 
 
@@ -66,8 +65,15 @@ def one(i):
                 answer.append([cell, NAME[c]])
     assert len(loc) and len(answer) == 8
     rnd = random.Random(i)
-    pts = [shot(M.run(t, r.st) if t else r.st, rnd, os.path.join(OUT, f"{i}-{k}.png")) for k, t in ((1, ""), (2, "x2 y'"))]
-    return {"points": pts, "answer": sorted(answer)}
+
+    def see(t):
+        st = M.run(t, r.st) if t else r.st
+        return {M.STICKERS[st[M.SIDX[n, tuple(v // 2 for v in n)]]] for n in ((0, 2, 0), (0, 0, 2), (2, 0, 0))}
+    ways = [T.join(a, b) for a in ("", "x", "x2", "x'", "z", "z'") for b in ("", "y", "y2", "y'")]
+    turns = [rnd.choice(ways)]            # held any way; every tenth cube: photo 2 shows a face twice
+    turns.append(rnd.choice([t for t in ways if bool(see(t) & see(turns[0])) == (i % 10 == 9)]))
+    pts = [shot(M.run(t, r.st) if t else r.st, rnd, os.path.join(OUT, f"{i}-{k}.png")) for k, t in ((1, turns[0]), (2, turns[1]))]
+    return {"wrong": bool(i % 10 == 9), "points": pts, "answer": sorted(answer)}
 
 
 if __name__ == "__main__":
