@@ -190,17 +190,18 @@ def page():
 <p class="lead"><strong>Goal:</strong> the 8 long tiles left and right of the centres (orange outline) stand in the top two rows, next to yellow. Any colour, on any side.</p>
 <figure class="goal"><img src="{'data:image/svg+xml;base64,' + base64.b64encode(open('img/goal2.svg', 'rb').read()).decode()}" alt="The goal of step 2"></figure>
 <h2>What to do</h2>
-<p>Keep yellow on top. Always take the <strong>first</strong> picture that fits.</p>
+<p>Keep yellow on top. Go <strong>picture by picture</strong>, starting with <a href="#p1">Picture 1</a>. For each picture:</p>
 <ol class="do">
-<li>Look at <a href="#p1">Picture 1</a>.</li>
-<li>Turn the whole cube until a free slot is where the picture has <span class="cy">cyan</span>.</li>
-<li>Turn the bottom two layers (<code>Dw</code>), up to a full round, until a long tile lies where the picture has <span class="or">orange</span>.</li>
-<li>Is the slot with the thin line as the title says? Is <strong>no</strong> long tile in a <span class="rd">red</span> outline?
-<ul><li><strong>Yes, it fits:</strong> do the moves. Then start again from Picture 1.</li>
-<li><strong>No:</strong> turn <code>Dw</code> further, or try another free slot. Look at the mirror picture too.</li></ul></li>
-<li><strong>It fits nowhere?</strong> Go on to the next picture.</li>
+<li><span class="cy">Cyan.</span> Turn the whole cube until a free slot is where the picture has cyan. A free slot right of its centre: use the first drawing. Left of its centre: use the mirror.</li>
+<li><strong>Thin line on the back.</strong> Is that slot free or occupied, as the picture says? No: go to 5. (No thin line: go on.)</li>
+<li><span class="or">Orange.</span> Turn the bottom two layers (<code>Dw</code>) until a long tile lies where the picture has orange. None after a full round: go to 5.</li>
+<li><span class="rd">Red.</span> Look at the red outlines only now. Is every one empty?
+<ul><li><strong>Yes: the picture fits.</strong> Do the moves. Start again with Picture 1.</li>
+<li><strong>No:</strong> go on turning <code>Dw</code> (back to 3), until the round is full.</li></ul></li>
+<li><strong>Next free slot,</strong> same picture: back to 1. All free slots tried: next picture.</li>
 </ol>
-<p>When a picture fits, its moves go: nothing blocks them. Done when all 8 tiles are up.</p>
+<p><strong>No picture fits at all?</strong> This is very rare. Put a free slot in front and do <code>r</code> (slot left of its centre: <code>l'</code>). One tile comes down. Start again with Picture 1.</p>
+<p>Done when all 8 tiles are up.</p>
 <h2>How to read a picture</h2>
 <ul class="do">
 <li><strong>Slot:</strong> the place for one long tile, in the top two rows, next to the centre. It is <strong>free</strong> when no long tile stands in it (a tile lying flat on yellow may have its end above it).</li>

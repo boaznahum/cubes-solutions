@@ -5,6 +5,11 @@ It has no model, remembers nothing between two pictures and does what "What to d
 turn and the mirror are tried in a random order, as people do.
     python3 tools/bandaged-5x5/step2_robot.py PAGE.html CACHE.json       # every start cube, 3 robots each
     python3 tools/bandaged-5x5/step2_robot.py PAGE.html photo            # Boaz's stuck cube of 2026-12-22, move by move
+With a third word the robot follows the recipe of the chat word for word instead (Boaz: "I think you have a bug on the recipe"):
+    ... CACHE.json|photo short       # free slot, opposite, first Dw that brings a tile to orange, red; any no: next free slot
+    ... CACHE.json|photo long        # the recipe on the page: red filled, go on with the Dw round first (short: 4 of 1200 stuck)
+    ... CACHE.json|photo opposite    # as long, but "opposite" taken as the slot opposite the cyan one in every picture
+    photo with a third word prints every question and its answer (first robot)
 Design tool; run from anywhere."""
 import html
 import json
@@ -64,12 +69,68 @@ class Robot:
 
 if __name__ == "__main__":
     PAGE, WHAT = open(sys.argv[1], encoding="utf-8").read(), sys.argv[2]
+    HOW = sys.argv[3] if len(sys.argv) > 3 else ""
     CUBES = [None] if WHAT == "photo" else json.load(open(WHAT))
     sys.argv = [sys.argv[0], "none"]
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import step2_reds as R  # noqa: E402  (only for the cube in the hand)
 M, T = R.F.M, R.F.T
 SEEN_AS = {tuple(s): R.grid(s) for s in R.SPOTS}
+
+
+class Recipe(Robot):
+    """Picture by picture, one free slot at a time, four questions in order."""
+    how, talk = "long", False
+
+    def one(self, cube, used):
+        side = {"2": "left", "4": "right"}
+        faces = "FRBL"
+        for num, both in self.pictures:
+            free = [(f, c) for f in faces for c in "24" if f"{f}1{c} {f}2{c}" not in cube.look()]
+            self.rng.shuffle(free)
+            for f, c in free:
+                draw = both[c == "2"]                       # right of its centre: first drawing; left: mirror
+                turns = (faces.index(f) - faces.index(draw["free"][0])) % 4
+                hold = ["", "y", "y2", "y'"][turns]
+                cube.turn(hold)
+                assert draw["free"] not in cube.look()
+                say = [f"Picture {num}{'m' if c == '2' else ''}, free slot {f} {side[c]} (turn {hold or 'nothing'})"]
+                if self.questions(num, draw, cube, say):
+                    self.moves = draw["moves"]
+                    used.append((num + ("m" if c == "2" else ""), hold, self.dw, self.moves))
+                    if self.talk:
+                        print("  ", "; ".join(say), "-> FITS:", self.moves)
+                    return True
+                if self.talk:
+                    print("  ", "; ".join(say))
+                cube.turn(["", "y'", "y2", "y"][turns])
+        return False
+
+    def questions(self, num, draw, cube, say):
+        want = "free" if "alsofree" in draw else "occupied" if "occupied" in draw else ""
+        if want:
+            slot = draw.get("alsofree") or draw["occupied"]
+            if self.how == "opposite":
+                a, b = draw["free"].split()
+                slot = " ".join({"F": "B", "B": "F", "L": "R", "R": "L"}[x[0]] + x[1] + {"2": "4", "4": "2"}[x[2]] for x in (a, b))
+            now = "occupied" if slot in cube.look() else "free"
+            say.append(f"opposite {now}")
+            if now != want:
+                say.append("no")
+                return False
+        for i in range(4):
+            if draw["tile"] in cube.look():
+                filled = set(draw["red"].split(", ")) & cube.look()
+                say.append(f"tile at orange after {i} Dw, red {'filled ' + str(sorted(filled)) if filled else 'empty'}")
+                if not filled:
+                    self.dw = ["", "Dw", "Dw2", "Dw'"][i]
+                    return True
+                if self.how == "short":
+                    cube.turn(["", "Dw'", "Dw2", "Dw"][i])
+                    return False
+            cube.turn("Dw")
+        say.append("no tile with red empty" if "orange" in say[-1] else "no tile comes to orange")
+        return False
 
 
 class Cube:
@@ -92,12 +153,17 @@ class Cube:
         return True
 
 
+if __name__ == "__main__":
+    Recipe.how = HOW
+    PLAYER = Recipe if HOW else Robot
+
+
 def job(a):
     i, st = a
     out = []
     for r in range(3):
         c = Cube(tuple(st))
-        end, used, blocked = Robot(PAGE, random.Random(f"{i}:{r}")).solve(c)
+        end, used, blocked = PLAYER(PAGE, random.Random(f"{i}:{r}")).solve(c)
         yellow = any(T.yellow_ok(M.run(y, c.st) if y else c.st) for y, _ in R.F.HOLDS)
         out.append((end if yellow else "yellow broken", [u[0] for u in used], blocked))
     return out
@@ -109,7 +175,8 @@ if __name__ == "__main__":
         TILES = ["B12 B22 green", "B44 B54 orange", "L14 L24 orange", "F14 F24 red", "F12 F22 blue", "R12 R22 red", "R14 R24 green", "U21 U22 blue"]
         for seed in range(3):
             c = Cube(P.build(TILES))
-            end, used, _ = Robot(PAGE, random.Random(seed)).solve(c)
+            Recipe.talk = seed == 0
+            end, used, _ = PLAYER(PAGE, random.Random(seed)).solve(c)
             print(f"robot {seed + 1}: {end};", "; ".join(f"[{h or 'as held'}] {d or 'no Dw'}, Picture {n}: {m}" for n, h, d, m in used))
     else:
         with mp.Pool() as p:
