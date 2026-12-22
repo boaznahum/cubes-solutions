@@ -1,7 +1,8 @@
 """Write step 2 of guides/bandaged-5x5/index.html as one ordered list of pictures (Boaz, 2026-12-21),
 from model.STEP2_LIST (the pictures, kinds, moves) and algs.json (the ids). Replaces the page from
 "The loop" (or the old "The plan") up to Step 3, and step 2's contents entries.
-    python3 tools/bandaged-5x5/step2_list_page.py [picture version, e.g. 1221a] ["<check line>"]
+    python3 tools/bandaged-5x5/step2_list_page.py [picture version, e.g. 1221a]
+The page says nothing about how the list was checked or tried (Boaz, 2026-12-22: "not interesting").
 Design tool of the step 2 session (2026-12-21)."""
 import html
 import json
@@ -13,7 +14,6 @@ G = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "guides
 sys.path.insert(0, G)
 os.chdir(G)
 V = sys.argv[1] if len(sys.argv) > 1 else "1221a"
-CHECKED = sys.argv[2] if len(sys.argv) > 2 else ""
 sys.argv = sys.argv[:1]
 import model as M  # noqa: E402
 
@@ -30,21 +30,16 @@ LOOK = {
          "front edge, right under the place.",
     "6": "A tile lies across row 4 of the front, at the left or right edge; the place on the side face next to it "
          "is empty. It goes up there.",
-    "7a": "An empty place in front. A tile lies across row 4 of the side face, at the back. It comes up into the "
-          "place.",
-    "7b": "An empty place in front. A tile stands right under it, in the front's bottom two rows. It moves aside, "
+    "7": "An empty place in front. A tile stands right under it, in the front's bottom two rows. It moves aside, "
           "out of the way of the turns above.",
     "8": "Like Picture 6, but Picture 6 is blocked. The tile goes up on the side face; the front place's tile comes "
          "down.",
-    "9": "An empty place in front, left of centre. A tile stands in the front's bottom two rows, right of centre. "
-         "Another lies flat on white, parallel to the front, one end at the left edge, in the bottom's row next to "
-         "the front edge.",
-    "10": "Like Picture 3, but the place behind the empty one is full (and Picture 4 is blocked); no tile stands right "
-          "under the empty place (that is Picture 7b). The same moves: "
+    "9": "Like Picture 3, but the place behind the empty one is full (and Picture 4 is blocked); no tile stands right "
+          "under the empty place (that is Picture 7). The same moves: "
           "the standing tile goes up; the tile behind comes down, where the pictures above reach it.",
-    "11": "Like Picture 5, but the place behind the empty one is full (and Picture 1 is blocked). The same moves: "
+    "10": "Like Picture 5, but the place behind the empty one is full (and Picture 1 is blocked). The same moves: "
           "the flat tile goes up; the tile behind comes down, where the pictures above reach it.",
-    "12": "Two tiles lie flat on yellow in one column, one at each end; the front place of that column and the place "
+    "11": "Two tiles lie flat on yellow in one column, one at each end; the front place of that column and the place "
           "behind it are empty. The one at the back edge goes up into the back place.",
 }
 KIND = {"up": '<span class="s2-kind up">Puts a tile up</span>',
@@ -74,7 +69,7 @@ def section():
 ''' + BACK + '''  <p>Two kinds of pictures: ''' + KIND["up"] + ''' one more tile up, and ''' + KIND["clear"] + ''' it moves a tile so that a picture above can work.</p>
   <p><strong>Cyan outline:</strong> an empty place, where a tile goes. <strong>Red outline:</strong> a tile lying there blocks the moves. The left, back and bottom faces float next to the cube, seen through it. Each picture shows one side; the other side is its mirror, with its own moves under it.</p>
   <p><strong>A tile standing in a place is always the right way round. If its colour is wrong for that face, leave it: step 3 sorts the colours.</strong></p>
-  <p>''' + CHECKED + ''' <strong>Not confirmed on the real puzzle.</strong> Nothing in the list fits? Send a photo: the list has a gap.</p>
+  <p>Nothing in the list fits? Send a photo: the list has a gap.</p>
 ''' + BACK]
     for num, kd, title, algs in M.STEP2_LIST:
         # h4, not h3: the pictures stay out of the contents box (Boaz 2026-12-21: "each move in step two is now in the toc")

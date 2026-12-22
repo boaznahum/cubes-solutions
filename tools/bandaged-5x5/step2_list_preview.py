@@ -1,4 +1,6 @@
-"""Preview page of step 2 as one ordered list of pictures (Boaz, 2026-12-21).
+"""Out of date (2026-12-22): a snapshot of the list as Pictures 1-9 of 2026-12-21; the page's list is
+model.STEP2_LIST (Pictures 7a and 9 were removed, 10-12 became 9-11). Kept for history.
+Preview page of step 2 as one ordered list of pictures (Boaz, 2026-12-21).
 
 Each picture is either "puts a tile up" or "clears the way" (no tile goes up; it lets a picture
 above work), as measured on real cubes. The loop (look from Picture 1 down, do the first match whose

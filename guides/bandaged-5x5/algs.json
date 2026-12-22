@@ -1,7 +1,7 @@
 {
- "version": "5f5484c4",
+ "version": "90cb79d7",
  "steps": {
-  "2": "e421f4d6",
+  "2": "2d568a36",
   "3": "81c634b4",
   "5": "effc0210",
   "4": "c8336595",
@@ -551,19 +551,13 @@
     "setup": [
      "Dw"
     ],
-    "when": "Empty place in front, left of centre; a tile lying across row 4 of the left face at the back (it comes up into the place), or a tile standing in the front's bottom two rows right under the place (it blocks d; it moves aside)",
+    "when": "Picture 7: empty place in front, left of centre; a tile standing in the front's bottom two rows right under the place (it blocks d; it moves aside)",
     "check": [
-     [
-      "empty F L",
-      "tile L41 L42"
-     ],
-     [
-      "empty F L",
-      "tile F42 F52"
-     ]
+     "empty F L",
+     "tile F42 F52"
     ]
    },
-   "secret": "8c463e58"
+   "secret": "38c5772c"
   },
   {
    "step": "2",
@@ -578,19 +572,13 @@
     "setup": [
      "Dw"
     ],
-    "when": "Empty place in front, right of centre; a tile lying across row 4 of the right face at the back (it comes up into the place), or a tile standing in the front's bottom two rows right under the place (it blocks d; it moves aside)",
+    "when": "Picture 7: empty place in front, right of centre; a tile standing in the front's bottom two rows right under the place (it blocks d; it moves aside)",
     "check": [
-     [
-      "empty F R",
-      "tile R44 R45"
-     ],
-     [
-      "empty F R",
-      "tile F44 F54"
-     ]
+     "empty F R",
+     "tile F44 F54"
     ]
    },
-   "secret": "75c68dee"
+   "secret": "9f090246"
   },
   {
    "step": "2",

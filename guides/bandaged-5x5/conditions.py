@@ -94,10 +94,10 @@ CONDITIONS = {
                        ['empty F R', 'empty B R']),
     "s2-unblock-turn-R": c(YU, ["y"], ["Dw"], "Turn blocked: Fw2 r Fw2 turns r with the front half turned round; the front-left place and the back place behind the right one empty (their tiles would go down)",
                        ['empty F L', 'empty B L']),
-    "s2-unblock-stand-L": c(YU, ["y"], ["Dw"], "Empty place in front, left of centre; a tile lying across row 4 of the left face at the back (it comes up into the place), or a tile standing in the front's bottom two rows right under the place (it blocks d; it moves aside)",
-                       [['empty F L', 'tile L41 L42'], ['empty F L', 'tile F42 F52']]),
-    "s2-unblock-stand-R": c(YU, ["y"], ["Dw"], "Empty place in front, right of centre; a tile lying across row 4 of the right face at the back (it comes up into the place), or a tile standing in the front's bottom two rows right under the place (it blocks d; it moves aside)",
-                       [['empty F R', 'tile R44 R45'], ['empty F R', 'tile F44 F54']]),
+    "s2-unblock-stand-L": c(YU, ["y"], ["Dw"], "Picture 7: empty place in front, left of centre; a tile standing in the front's bottom two rows right under the place (it blocks d; it moves aside)",
+                       ['empty F L', 'tile F42 F52']),   # the lying case (old Picture 7a) left the page 2026-12-22
+    "s2-unblock-stand-R": c(YU, ["y"], ["Dw"], "Picture 7: empty place in front, right of centre; a tile standing in the front's bottom two rows right under the place (it blocks d; it moves aside)",
+                       ['empty F R', 'tile F44 F54']),
     "s2-unblock-wide-L": c(YU, ["y"], ["Dw"], "Turn blocked: a tile lying across row 4 of the front at the left edge, the right face's place next to the front empty, and Lw' f Lw blocked. Puts it up",
                        ['empty R L', 'tile F41 F42']),
     "s2-unblock-wide-R": c(YU, ["y"], ["Dw"], "Turn blocked: a tile lying across row 4 of the front at the right edge, the left face's place next to the front empty, and Rw f' Rw' blocked. Puts it up",
@@ -108,7 +108,7 @@ CONDITIONS = {
                        ['full F R', 'empty B L', 'tile U14 U24', 'not tile B42 B52']),
     # the list's gaps (2026-12-21): Pictures 3 and 5 with the place behind full; two tiles flat on yellow
     "s2-full-standing-R": c(YU, ["y"], ["Dw"], "Empty place in front, right of centre, the place behind it full; a tile standing in the front's bottom two rows, left of centre, and none right under the place. It goes up; the tile behind comes down",
-                       ['empty F R', 'full B L', 'tile F42 F52', 'not tile F44 F54']),   # none standing right under the place (Picture 7b's): else l2 / r2 swapped back and forth (watcher, 3 in 15000)
+                       ['empty F R', 'full B L', 'tile F42 F52', 'not tile F44 F54']),   # none standing right under the place (Picture 7's): else l2 / r2 swapped back and forth (watcher, 3 in 15000)
     "s2-full-standing-L": c(YU, ["y"], ["Dw"], "Empty place in front, left of centre, the place behind it full; a tile standing in the front's bottom two rows, right of centre, and none right under the place. It goes up; the tile behind comes down",
                        ['empty F L', 'full B R', 'tile F44 F54', 'not tile F42 F52']),
     "s2-full-flat-R": c(YU, ["y"], ["Dw"], "Empty place in front, right of centre, the place behind it full; a tile flat on white, its end in the front's bottom row under the place. It goes up; the tile behind comes down",
