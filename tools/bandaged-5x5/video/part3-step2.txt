@@ -127,7 +127,7 @@ title Picture 6: lying across the front, at an edge
 cube 6-L
 text Picture 6: a tile lies across the front, in row 4,|at the left or the right edge.
 wait 0.3
-text The empty place is round the corner,|on the side face next to it.
+text The empty place is on the opposite side face,|next to the front. The tile goes across and up.
 do Lw' f Lw
 wait 0.7
 
@@ -137,31 +137,17 @@ text The mirror.
 do Rw f' Rw'
 wait 0.7
 
-title Picture 7a: lying on the side face, at the back
-cube 7a-R
-text Picture 7a: a tile lies across the side face,|in row 4, at the back.
-wait 0.3
-text It comes up into the empty place in front.
-do Fw d' Fw'
-wait 0.7
-
-title Picture 7a, the other side
-cube 7a-L
-text The mirror.
-do Fw' d Fw
-wait 0.7
-
-title Picture 7b: standing right under the place
-cube 7b-L
-text Picture 7b clears the way.
+title Picture 7: standing right under the place
+cube 7-L
+text Picture 7 clears the way.
 wait 0.3
 text A tile stands right under the empty place.|It must first move aside.
 do Fw' d Fw
 text It is out of the way.|Now look again, from Picture 1.
 wait 0.7
 
-title Picture 7b, the other side
-cube 7b-R
+title Picture 7, the other side
+cube 7-R
 text The mirror.
 do Fw d' Fw'
 wait 0.7
@@ -170,7 +156,7 @@ title Picture 8: lying at an edge, Picture 6 blocked
 cube 8-L
 text Picture 8 clears the way. It looks like Picture 6,|but Picture 6 is blocked.
 wait 0.3
-text The lying tile goes up on the side face,|and a tile from the front comes down.
+text The lying tile goes up on the opposite side face,|and a tile from the back comes down.
 do Rw' Fw l Fw' Rw
 text As many tiles up as before.|Now look again, from Picture 1.
 wait 0.7
@@ -223,7 +209,7 @@ title Picture 12: two tiles flat on yellow, in one column
 cube 12-L
 text Picture 12, the last one: two tiles lie flat on yellow,|in one column.
 wait 0.3
-text Both places of that column are empty.|One move puts one of the tiles up.
+text Both places of that column are empty.|One move takes the tile at the front edge up into the back place.
 do l'
 wait 0.7
 
@@ -253,12 +239,12 @@ match 1-R
 text Picture 1 fits.
 do Fw d Fw'
 alone
-text One tile is left, and it lies across the back.|Picture 1? No. Pictures 2 to 5? No.
+text One tile is left, and it lies across the back.|Pictures 1 to 5 need a tile that lies flat or stands. So, Picture 6.
 wait 0.5
 text Turn the whole cube and the bottom:|the tile lies across the front, at the left edge.
 do y Dw'
 match 6-L
-text Picture 6 fits. The empty place is on the left face.
+text Picture 6 fits. The empty place is on the right face.
 do Lw' f Lw
 alone
 text All 8 long tiles are up. Step 2 is done.

@@ -2,6 +2,7 @@
 
     python3 check_video.py                               # the drawing only (about 20 s)
     python3 check_video.py part3-step2.mp4 sheet.png     # also this video; sheet.png gets a frame every 5 s
+    python3 check_video.py --cubes sheet.png             # every real cube of step2_cubes.txt beside its picture
 
 The drawing: the last frame of a turn must look like the cube after the turn, with and without the
 shadow faces (else the cube seems to jump). The video: the biggest changes between two neighbouring
@@ -53,7 +54,25 @@ def video(path, sheet=None):
         print("wrote", sheet)
 
 
+def cubes(sheet):
+    """Before and after of every step 2 cube, beside the guide's picture, on one sheet."""
+    names = [ln.split()[0] for ln in open(os.path.join(HERE, "step2_cubes.txt"), encoding="utf-8")]
+    names = [(n, "1-R" if n == "blocked" else n) for n in names]
+    out = Image.new("RGB", (640 * 4, 360 * -(-len(names) // 4)), "white")
+    for k, (name, pic) in enumerate(names):
+        sc = {"title": name, "text": "", "colour": "all", "state": K.real_cube(name), "moves": [], "at": -1, "goal": None,
+              "place": K.SHADOWED2, "lines": False, "shadow": K.SHADOW_D, "extra": (), "note": "", "new": (), "marks": ()}
+        K.match(sc, pic)
+        im = Image.frombytes("RGB", (K.W, K.H), K.render(sc, None, 0.0))
+        out.paste(im.resize((640, 360)), (640 * (k % 4), 360 * (k // 4)))
+    out.save(sheet)
+    print("wrote", sheet)
+
+
 if __name__ == "__main__":
+    if VIDEO[:1] == ["--cubes"]:
+        cubes(VIDEO[1])
+        sys.exit()
     jobs = [(mv, sh) for mv in MOVES for sh in (0.0, K.SHADOW_D)]
     with multiprocessing.Pool() as pool:
         res = pool.map(differs, jobs)

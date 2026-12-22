@@ -32,7 +32,7 @@ ONE = (W / 2, 325, 42)                    # one cube alone: its middle and size
 LEFT, RIGHT = (345, 325, 40), (935, 325, 40)      # split in two: the cube, and its copy that becomes the goal
 BESIDE, SMALL = (545, 325, 42), (1080, 250, 22)   # the goal shrunk, the cube beside it
 SHADOWED = (640, 283, 29)                 # the cube with its shadow faces (left, back, bottom) round it
-SHADOWED2, INSET = (395, 283, 29), (1010, 245, 17)      # the same with the guide's picture beside it
+SHADOWED2, INSET = (395, 283, 29), (1010, 245, 20)      # the same with the guide's picture beside it
 SHADOW_D = 4.6                            # how far out they float, as in the guide's step 2 pictures
 C30 = math.cos(math.radians(30))
 YTEXT = "y: the whole cube turned like U, round the yellow-white axis: the right face comes to the front"
@@ -143,8 +143,9 @@ def draw_cube(d, state, colour, move=None, part=0.0, new=(), place=ONE, label=""
 
     def orange(qs):                        # the pieces that have just got their colour, or are followed
         for q in qs:
-            d.line(q + q[:2], fill=INK, width=round(s * 0.19 * SS), joint="curve")
-            d.line(q + q[:2], fill="#ff8a00", width=round(s * 0.12 * SS), joint="curve")
+            wide = 2 if colour == "all" else 1       # among all the colours it must stand out more
+            d.line(q + q[:2], fill=INK, width=round(s * 0.19 * wide * SS), joint="curve")
+            d.line(q + q[:2], fill="#ff8a00", width=round(s * 0.11 * wide * SS), joint="curve")
 
     if shadow:                             # a tile that turns out of sight leaves the cube's edge and flies to
         for want in (False, True):         # its shadow face, so nothing jumps; the turning layers on top
@@ -205,8 +206,8 @@ def draw_cube(d, state, colour, move=None, part=0.0, new=(), place=ONE, label=""
                 d.line(q + q[:2], fill=fill, width=round(s * 0.2 * SS), joint="curve")
 
 
-def centred(d, y, s, f, fill=INK):
-    d.text((W / 2 * SS, y * SS), s, font=f, fill=fill, anchor="mm")
+def centred(d, y, s, f, fill=INK, **more):
+    d.text((W / 2 * SS, y * SS), s, font=f, fill=fill, anchor="mm", **more)
 
 
 def frame(sc, move=None, part=0.0):
@@ -227,7 +228,7 @@ def render(sc, move, part):
     if sc["moves"]:                        # the moves, the one being done in blue
         gap = 14 * SS
         ws = [d.textlength(t, font=F_MOVE) for t in sc["moves"]]
-        mid, y = (1010, 480 if sc["inset"] else 430) if sc["shadow"] else (W / 2, 578)     # the bottom face needs the room under the cube
+        mid, y = (1010, 490 if sc["inset"] else 430) if sc["shadow"] else (W / 2, 578)     # the bottom face needs the room under the cube
         x = (2 * mid * SS - sum(ws) - gap * (len(ws) - 1)) / 2
         for i, (t, w) in enumerate(zip(sc["moves"], ws)):
             d.text((x, y * SS), t, font=F_MOVE, fill=HOT if i == sc["at"] else INK if i > sc["at"] else GREY,
@@ -236,7 +237,7 @@ def render(sc, move, part):
     if any(t[0] == "y" for t in sc["moves"]):
         centred(d, 622, YTEXT, F_SMALL, HOT)
     elif sc["note"]:
-        centred(d, 622, sc["note"], F_SMALL, HOT)
+        centred(d, 622, sc["note"], F_SMALL, HOT, features=["-calt"])     # a link: 5x5, not 5×5
     for i, ln in enumerate(sc["text"].split("|")):
         centred(d, 653 + 36 * i, ln, F_TEXT)
     return im.resize((W, H), Image.LANCZOS).tobytes()
@@ -297,10 +298,10 @@ def real_cube(cid):
 
 
 def match(sc, cid):
-    """The guide's picture cid (7a-L: the empty place is left of centre) small beside the cube; on the cube, the same tiles in orange, the same empty
+    """The guide's picture cid (7-L: the empty place is left of centre) small beside the cube; on the cube, the same tiles in orange, the same empty
     places in light blue, and in red any tile that lies in one of the picture's red spots."""
     num, _, side = cid.partition("-")
-    mv, make = next((o[1], o[2]) for n, _, _, opts in M.STEP2_LIST for o in opts if n == num and
+    mv, make = next((o[1], o[2]) for n, _, _, opts in M.STEP2_LIST for o in opts if n in (num, num + "b") and
                     (not side or o[0].endswith("-" + side)))
     pic = M.step2_list_cube(mv, make)
     a, b = M.where(pic), M.where(M.run(mv, pic))
@@ -424,7 +425,12 @@ def play(emit):
           "shadow": 0.0, "extra": (), "marks": (), "inset": None, "note": ""}
     speed, secs, last, quiet = 0.6, 0.0, None, 0.0      # quiet: when the voice has finished its text
     SAID.clear()
-    speaker = VOICE
+    speaker, shown, put = VOICE, [None], emit
+
+    def emit_(pic, n):
+        shown[0] = pic
+        put(pic, n)
+    emit = emit_ if put else None
 
     def finish():
         """Hold the picture until the voice has finished."""
@@ -517,9 +523,10 @@ def play(emit):
             n = round(float(arg) * FPS)
             secs += n / FPS
             if emit:
-                new, k = frame(sc), min(n // 2, FPS // 2) if last else 0     # fade from the last picture
+                new, k = frame(sc), min(n // 2, FPS // 2) if shown[0] else 0     # fade from the last picture shown
+                old = shown[0]
                 for i in range(k):
-                    emit(fade(last, new)((i + 1) / (k + 1)), 1)
+                    emit(fade(old, new)((i + 1) / (k + 1)), 1)
                 emit(new, n - k)
                 last = new
         elif cmd in ("do", "play"):

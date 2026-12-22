@@ -10,10 +10,8 @@
 5-R 4 full:1:1319 x' y' Dw' Fw2 y Dw Fw2 y2 Dw' Fw' Rw' Dw' Rw Fw2 y Rw' Dw2 Rw Dw2 Fw Dw' Fw' y Dw2 Fw Dw' Fw' y Dw2 Fw Dw' Fw' y2 Dw2 Fw' d' Fw Dw2
 6-L 1 full:1:1240 x y' Fw Bw y2 Rw' Dw' Rw Fw2 y Fw' Rw' Dw' Rw Fw2 y2 Dw' Rw' Dw Rw y Dw Rw' Dw Rw Fw d Fw' y' Dw2 l2 y2 Dw Fw d Fw' Dw Lw' f Lw y' Dw
 6-R 1 full:1:283 x2 y' Fw y Fw2 y2 Fw y2 Rw' Dw Rw y Dw Fw Dw' Fw' y Dw Rw' Dw Rw y Fw d Fw' y' Dw2 Fw d Fw' y Dw' l2 y2 Dw Fw' d' Fw y Dw2
-7a-L 1 full:1:1240 x y' Fw Bw y2 Rw' Dw' Rw Fw2 y Fw' Rw' Dw' Rw Fw2 y2 Dw' Rw' Dw Rw y Dw Rw' Dw Rw Fw d Fw' y' Dw2 l2 y2 Dw Fw d Fw' Dw Lw' f Lw Dw
-7a-R 1 full:1:283 x2 y' Fw y Fw2 y2 Fw y2 Rw' Dw Rw y Dw Fw Dw' Fw' y Dw Rw' Dw Rw y Fw d Fw' y' Dw2 Fw d Fw' y Dw' l2 y2 Dw Fw' d' Fw Dw2
-7b-L 2 full:1:2192 Dw2 Fw2 y Dw Fw' Rw' Dw' Rw Fw2 y2 Fw Dw' Fw' y Rw' Dw' Rw Dw Rw' Dw2 Rw Dw2 Fw Dw' Fw' y Rw' Dw' Rw Dw2 Fw Dw' Fw' y Dw2 Fw Dw' Fw' y' Rw f' Rw' y' Dw'
-7b-R 2 full:1:1238 x2 y Rw E2 Fw' E2 Fw2 Bw y E2 Fw' E2 Fw2 y Rw' Dw' Rw Fw2 y' Dw Rw' Dw2 Rw Dw2 Fw Dw' Fw' y2 Dw' Fw Dw' Fw' y l y Dw Fw' d' Fw Dw r2 y2 Fw' d' Fw Dw2 r2 y' Dw'
+7-L 2 full:1:2192 Dw2 Fw2 y Dw Fw' Rw' Dw' Rw Fw2 y2 Fw Dw' Fw' y Rw' Dw' Rw Dw Rw' Dw2 Rw Dw2 Fw Dw' Fw' y Rw' Dw' Rw Dw2 Fw Dw' Fw' y Dw2 Fw Dw' Fw' y' Rw f' Rw' y' Dw'
+7-R 2 full:1:1238 x2 y Rw E2 Fw' E2 Fw2 Bw y E2 Fw' E2 Fw2 y Rw' Dw' Rw Fw2 y' Dw Rw' Dw2 Rw Dw2 Fw Dw' Fw' y2 Dw' Fw Dw' Fw' y l y Dw Fw' d' Fw Dw r2 y2 Fw' d' Fw Dw2 r2 y' Dw'
 8-L 3 full:1:2546 z y2 E Fw' E' Fw' Rw' Dw' Rw Fw2 y E Fw' E' Fw' Rw' Dw' Rw Fw2 y Dw' Fw2 y Bw' Dw' Bw Dw Fw Dw' Fw' y Bw Dw' Bw' Dw2 Rw' Dw2 Rw Dw2 Fw Dw' Fw' y Dw2 Fw Dw' Fw' y Rw' Dw Rw r2 y' Fw d Fw' y' Dw2 Fw d Fw' y Dw
 8-R 3 full:1:1092 z' Fw2 Rw' Dw' Rw Fw2 Rw y Rw' Dw' Rw Fw2 y Fw y Fw' y Dw' Rw' Dw Rw y Rw' Dw2 Rw Dw2 Fw Dw' Fw' y Fw Dw' Fw' y Dw2 Fw Dw' Fw' y2 Dw Fw' d' Fw y Dw
 9 3 full:1:1942 z y Fw y Fw2 y Fw2 y E2 Fw' E2 Fw' Rw' Dw' Rw Fw2 y Dw2 Rw' Dw2 Rw Dw2 Fw Dw' Fw' y Dw Rw' Dw2 Rw Dw2 Fw Dw' Fw' y Dw' Fw Dw' Fw' y Dw' Fw Dw' Fw' Dw'
