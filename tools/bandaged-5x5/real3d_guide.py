@@ -1,22 +1,22 @@
-"""Steps 3 to 6 of the bandaged 5x5 guide with realistic cubes (Boaz, 2026-12-22: "yes do steps 3-6", after the
-step 2 sample made by real3d_sample.py).
+"""The bandaged 5x5 guide's pictures with realistic cubes (Boaz, 2026-12-22: step 2 as a sample, then "yes do steps
+3-6", then "Finish and push all to main").
 
 The guide's own figures.py draws every picture; this only swaps how a cube is drawn. Where figures.cube() or
-figures.bottom() would draw the cube's body and tiles as flat polygons, a Blender picture of the same cube goes in
-(the video session's realistic cube, tools/bandaged-5x5/video/real3d.py on branch claude/affectionate-shannon-ic7x4a):
-raised tiles on a shiny black body, the same colours, grey where the guide has grey. The camera is orthographic and
-looks along the same (1, 1, 1) direction as the guide's drawing, at the same scale, so everything figures.py draws
-on top (arrows, thick and orange outlines, red and cyan marks, "front", the moves) stays where it was. Hidden faces
-floating out from the cube are drawn the same way, on their own (under the cube). The bottom face ("top tipped
-away") is a picture straight up at the bottom. Flat drawings (the unfolded nets) are left as they are.
+figures.bottom() would draw the cube's body and tiles as flat polygons, a Blender picture of the same cube goes in:
+raised tiles on a shiny black body, as Boaz's real cube (the look of the video session's real3d.py, branch
+claude/affectionate-shannon-ic7x4a, whose few Blender helpers are copied below), the same colours, grey where the
+guide has grey. The camera is orthographic and looks along the same (1, 1, 1) direction as the guide's drawing, at the
+same scale, so everything figures.py draws on top (arrows, thick and orange outlines, red and cyan marks, "front",
+the moves) stays where it was. Hidden faces floating out from the cube are drawn the same way, on their own (under
+the cube). The bottom face ("top tipped away") is a picture straight up at the bottom. Flat drawings (the unfolded
+nets) are left as figures.py draws them.
 
-    pip install bpy pillow
-    git worktree add /tmp/vid origin/claude/affectionate-shannon-ic7x4a
-    python3 tools/bandaged-5x5/real3d_guide.py /tmp/vid/tools/bandaged-5x5/video OUTDIR [samples] [name.svg ...]
+    pip install bpy pillow             # Blender as a Python package (Python 3.13, about 430 MB)
+    python3 tools/bandaged-5x5/real3d_guide.py [--out DIR] [--samples N] [name.svg ...]
 
-Writes OUTDIR/img/<name>.svg for each picture of steps 3 to 6 on the guide's page (or the names given), each cube
-inside as a WebP picture. Then `python3 tools/bandaged-5x5/real3d_sample.py VIDEO OUTDIR 36 page` writes the sample
-page with step 2 and these.
+Run it after every change to figures.py, in place of figures.py: it writes each picture that index.html or
+cheat-sheet.html shows (or the names given) into guides/bandaged-5x5/img/ (or DIR/img/), each cube inside as a WebP
+picture. About 25 minutes on 4 processors for all of them.
 """
 import base64
 import io
@@ -27,23 +27,94 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 GUIDE = os.path.join(ROOT, "guides", "bandaged-5x5")
-VIDEO, OUT = os.path.abspath(sys.argv[1]), os.path.abspath(sys.argv[2])
-SAMPLES = sys.argv[3] if len(sys.argv) > 3 else "32"
-NAMES = sys.argv[4:]
-IMG = os.path.join(OUT, "img")
+ARGS = sys.argv[1:]
+OUT, SAMPLES, NAMES = None, "32", []
+while ARGS:
+    a = ARGS.pop(0)
+    if a == "--out":
+        OUT = os.path.abspath(ARGS.pop(0))
+    elif a == "--samples":
+        SAMPLES = ARGS.pop(0)
+    else:
+        NAMES.append(a)
+IMG = os.path.join(OUT, "img") if OUT else os.path.join(GUIDE, "img")
 os.makedirs(IMG, exist_ok=True)
 
 sys.path.insert(0, GUIDE)
 sys.argv = sys.argv[:1]
 import model as M  # noqa: E402
 import figures as G  # noqa: E402
-sys.path.insert(0, VIDEO)
-os.chdir(VIDEO)
-sys.argv = ["real3d.py", os.devnull, "solved", "-", "0", "900", SAMPLES]
-import real3d as R  # noqa: E402
 import bpy  # noqa: E402
 from PIL import Image  # noqa: E402
-os.chdir(ROOT)
+
+
+class R:
+    """The realistic cube's look, from the video session's real3d.py (shapes and colours measured on Boaz's photos)."""
+    PLASTIC = {"U": "#ece22e", "D": "#f1f1ee", "F": "#4d9fe0", "B": "#22a045", "R": "#c01f35", "L": "#f97a14"}
+    BODY = "#0a0a0b"
+    RAISED = 0.085                            # how far a tile stands out of the body
+
+    @staticmethod
+    def linear(h):
+        c = [int(h[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+        return [x / 12.92 if x <= 0.04045 else ((x + 0.055) / 1.055) ** 2.4 for x in c] + [1]
+
+    @staticmethod
+    def material(name, colour, rough, coat=0.0):
+        m = bpy.data.materials.new(name)
+        m.use_nodes = True
+        b = next(n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
+        b.inputs["Base Color"].default_value = R.linear(colour)
+        b.inputs["Roughness"].default_value = rough
+        b.inputs["Coat Weight"].default_value = coat
+        return m
+
+    @staticmethod
+    def turned(v):
+        """Model (right, up, front) to Blender (right, back, up)."""
+        return v[0], -v[2], v[1]
+
+    @staticmethod
+    def rounded(lo, hi, mat, bevel, parent):
+        """A box with rounded edges, given by two corners in the model's axes."""
+        a, b = R.turned(lo), R.turned(hi)
+        bpy.ops.mesh.primitive_cube_add(size=1, location=[(x + y) / 2 for x, y in zip(a, b)])
+        o = bpy.context.object
+        o.scale = [abs(x - y) for x, y in zip(a, b)]
+        bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
+        m = o.modifiers.new("round", "BEVEL")
+        m.width, m.segments = bevel, 4
+        o.data.materials.append(mat)
+        for p in o.data.polygons:
+            p.use_smooth = True
+        o.modifiers.new("flat", "WEIGHTED_NORMAL")
+        o.parent = parent
+
+    @staticmethod
+    def aim(o, at):
+        from mathutils import Vector
+        o.rotation_euler = (Vector(at) - o.location).to_track_quat("-Z", "Y").to_euler()
+
+    @staticmethod
+    def light(kind, at, power, size):
+        bpy.ops.object.light_add(type=kind, location=at)
+        o = bpy.context.object
+        o.data.energy, o.data.size = power, size
+        R.aim(o, (0, 0, 0))
+
+    @staticmethod
+    def tiles(state):
+        """The stickers as (cells, normal, home sticker); a long tile is one tile of two cells."""
+        loc, used, out = M.where(state), set(), []
+        for a, b in M.BARS:
+            for i in M.PIECE_ST[loc[a]]:
+                n = M.STICKERS[i][1]
+                j = M.SIDX.get((loc[b], n))
+                if j is not None:
+                    used |= {i, j}
+                    out.append(((loc[a], loc[b]), n, state[i]))
+        return out + [((p,), n, state[i]) for i, (p, n) in enumerate(M.STICKERS) if i not in used]
+
 
 GREY = "#8d8b86"
 FACE_BY_HEX = {v: k for k, v in G.HEX.items() if k != "grey"}
@@ -52,13 +123,15 @@ SS = 3                    # picture pixels per drawing unit (sharp when zoomed o
 
 
 def wanted():
-    """The pictures in steps 3 to 6 of the guide's page."""
-    html = open(os.path.join(GUIDE, "index.html")).read()
-    part = html[html.index('<h2 id="step3"'):html.index('<h2 id="sources"')]
-    return set(re.findall(r'src="img/([^"?]+\.svg)', part))
+    """The pictures the guide and its cheat sheet show."""
+    out = set()
+    for page in ("index.html", "cheat-sheet.html"):
+        out |= set(re.findall(r'src="img/([^"?]+\.svg)', open(os.path.join(GUIDE, page)).read()))
+    return out
 
 
 WANTED = set(NAMES) or wanted()
+DONE = set()
 
 
 # ---- Blender ------------------------------------------------------------------------------------
@@ -107,7 +180,7 @@ def build_cube(st, fills):
     for p in M.POSITIONS:
         R.rounded([c - 0.492 for c in p], [c + 0.492 for c in p], body, 0.07, None)
     R.rounded([-1.4] * 3, [1.4] * 3, body, 0.1, None)
-    for cells, n, _ in R.K.tiles(st):
+    for cells, n, _ in R.tiles(st):
         lo, hi = [0] * 3, [0] * 3
         for i in range(3):
             if n[i]:
@@ -129,7 +202,7 @@ def build_plates(st, fills, plates):
         lo, hi = [-2.5] * 3, [2.5] * 3
         lo[ax], hi[ax] = sorted((out, out + n[ax] * 0.12))
         R.rounded(lo, hi, body, 0.05, None)
-    for cells, n, _ in R.K.tiles(st):
+    for cells, n, _ in R.tiles(st):
         hit = [d for m, d in plates if tuple(m) == tuple(n)]
         if not hit:
             continue
@@ -147,7 +220,7 @@ def build_plates(st, fills, plates):
 
 
 def draw():
-    path = os.path.join(OUT, "_tmp.png")
+    path = os.path.join(IMG, "_tmp.png")
     bpy.context.scene.render.filepath = path
     bpy.ops.render.render(write_still=True)
     img = Image.open(path).convert("RGBA")
@@ -238,7 +311,9 @@ def bottom(f, st, x, y, c=15, hot=(), track=(), show=None, label=True):
 
 
 def save(self, name):
-    if name not in WANTED:
+    if name not in WANTED:            # a picture no page shows: as figures.py draws it (figures.main empties img/)
+        self.p = [re.sub(r' data-flat="1"', "", e) for e in self.p if not re.fullmatch(r"<!--REAL\d+-->", e)]
+        ORIG_SAVE(self, name)
         return
     parts = []
     for e in self.p:
@@ -259,11 +334,12 @@ def save(self, name):
         fh.write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {self.w:.0f} {self.h:.0f}" role="img" '
                  f'aria-label="{self.label}">{G.STYLE}' + "\n".join(parts) + "</svg>\n")
     print(f"wrote img/{name}", flush=True)
-    WANTED.discard(name)
+    DONE.add(name)
 
 
 G.cube, G.bottom, G.Fig.save = cube, bottom, save
 G.OUT = IMG
 G.main()
-if WANTED:
-    print("not drawn by figures.main():", sorted(WANTED))
+left = WANTED - DONE - {"icon.svg"}  # icon.svg: drawn by figures.icon_fig, not a Fig
+if left:
+    print("not drawn by figures.main():", sorted(left))
