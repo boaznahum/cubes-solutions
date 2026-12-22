@@ -1,13 +1,14 @@
-"""Step 2 as a page a person can follow (Boaz, 2026-12-22): PREVIEW page, not yet the guide. One ordered list with no
-memory, so that a script that has only the page can solve it ("imagine you need to develop a python script that follow the
-document without access to model"): take the first picture that fits, then start again from Picture 1. Everything that decides
-is drawn: the free slot (cyan), the tile (orange), the slot that must be free (thin dashed line) or occupied (thin full line),
-and every place where another long tile blocks the moves (red, step2_reds.py). The list was found and checked with
-    step2_one_loop.py CACHE safe "S- W- L L2+ W2+ U S2 Y L2"
-and step2_one_loop.py CACHE ends (every way the last tiles can lie), and the finished page is played by step2_robot.py, which reads only the page.
+"""Step 2 as a page a person can follow (Boaz, 2026-12-22): PREVIEW page, not yet the guide. One recipe, the same for every
+case, as four loops (his design): colour (green, blue, grey), Dw (four positions), side in front, source in front. No case
+numbers in the recipe; the colour of a case says what its moves do: green, a tile goes up and nothing comes down; blue, the
+tile only turns; grey, one tile goes up, another comes down. Everything that decides is drawn: the free slot (cyan), the tile
+(orange), the slot that must be free (thin dashed line) or occupied (thin full line), and every place where another long tile
+blocks the moves (red, step2_reds.py). Whatever case of the colour the reader takes, it finishes:
+    step2_one_loop.py CACHE safe|ends "S-/W-/L/L2+/W2+/S2+/Y+ U S2-/Y-/L2-"
+and the finished page is played by step2_robot.py, which reads only the page.
     python3 tools/bandaged-5x5/step2_human_page.py OUTDIR            # OUTDIR/img/h1R.svg ... and OUTDIR/page.html
     python3 tools/bandaged-5x5/step2_human_page.py OUTDIR 1R 1L      # only these pictures, no page
-Pictures 1 to 8 keep the numbers Boaz knows. Design tool; run from anywhere."""
+Cases 1 to 9 keep the numbers Boaz knows; 10 and 11 are 7 and 8 with the opposite occupied. Run from anywhere."""
 import base64
 import html
 import os
@@ -23,31 +24,35 @@ F, M, T = R.F, R.M, R.T
 SLOT = {M.tile_place(t[0]): tuple(t) for t in M.EDGE_TILES}      # ("F", "R") -> (edge half position, X-centre position)
 S = 17
 
-UP, WAY = "Puts a tile up.", "Clears the way."
-# number: (place, the marked second slot: "+" free, "-" occupied, "" doesn't matter, title, effect, what to see)
+GREEN, BLUE, GREY = "green", "blue", "grey"
+# number: (place, the marked second slot: "+" free, "-" occupied, "" doesn't matter, title, colour, what to see), in page order
 PICS = {
-    "1": ("S", "-", "Standing, the opposite is occupied", UP, "The tile stands in the bottom two rows of the front, on the "
+    "1": ("S", "-", "Standing, the opposite is occupied", GREEN, "The tile stands in the bottom two rows of the front, on the "
           "<strong>other side of the centre</strong> from the free slot."),
-    "2": ("W", "-", "Flat on white, the opposite is occupied", UP, "The tile lies flat on white. Its end shows in the bottom "
-          "row of the front, <strong>right under</strong> the free slot."),
-    "3": ("L", "", "Lying across, the opposite is free or occupied", UP, "The tile lies across the front, in the second row "
+    "2": ("W", "-", "Flat on white, the opposite is occupied", GREEN, "The tile lies flat on white. Its end shows in the "
+          "bottom row of the front, <strong>right under</strong> the free slot."),
+    "3": ("L", "", "Lying across, the opposite is free or occupied", GREEN, "The tile lies across the front, in the second row "
           "from the bottom, at one edge. The free slot is round the corner of the <strong>other</strong> edge."),
-    "4": ("L2", "+", "Lying across, the back slot is free", UP, "The tile lies as in Picture 3 and goes to the same slot, by "
+    "4": ("L2", "+", "Lying across, the back slot is free", GREEN, "The tile lies as in case 3 and goes to the same slot, by "
           "another way. One slot on the back must be free too."),
-    "5": ("W2", "+", "Flat on white, both are free", UP, "The tile lies as in Picture 2."),
-    "6": ("U", "", "Standing right under the free slot", WAY, "The tile stands in the bottom two rows of the front, "
+    "5": ("W2", "+", "Flat on white, both are free", GREEN, "The tile lies as in case 2."),
+    "7": ("S2", "+", "Standing, both are free", GREEN, "The tile stands as in case 1."),
+    "8": ("Y", "+", "Flat on yellow, both are free", GREEN, "The tile lies flat on yellow, its end <strong>right above</strong> "
+          "the free slot. It goes over to the <strong>opposite</strong> slot."),
+    "6": ("U", "", "Standing right under the free slot", BLUE, "The tile stands in the bottom two rows of the front, "
           "<strong>right under</strong> the free slot. The moves turn it so that it lies across the side."),
-    "7": ("S2", "", "Standing, the opposite is free or occupied", UP, "The tile stands as in Picture 1. If the opposite is "
-          "occupied, that tile comes down."),
-    "8": ("Y", "", "Flat on yellow, the opposite is free or occupied", UP, "The tile lies flat on yellow, its end <strong>right "
-          "above</strong> the free slot. It goes over to the <strong>opposite</strong> slot. If that is occupied, the tile there "
+    "9": ("L2", "-", "Lying across, the back tile comes down", GREY, "As case 4, but the back slot is occupied. The tile there "
           "comes down."),
-    "9": ("L2", "-", "Lying across, the back slot is occupied", WAY, "The same as Picture 4, but the tile in the back slot "
-          "comes down: one up, one down."),
+    "10": ("S2", "-", "Standing, the opposite tile comes down", GREY, "As case 7, but the opposite is occupied. The tile there "
+           "comes down."),
+    "11": ("Y", "-", "Flat on yellow, the opposite tile comes down", GREY, "As case 8, but the opposite is occupied. The tile "
+           "there comes down."),
 }
-# the same tile, the other state of the marked slot (Boaz, 2026-12-22)
-PARTNER = {"1": ("Both are free?", "7"), "7": ("", ""), "2": ("Both are free?", "5"), "5": ("The opposite is occupied?", "2"),
-           "4": ("The back slot is occupied?", "9"), "9": ("The back slot is free?", "4")}
+KINDS = {GREEN: "A tile goes up, nothing comes down.", BLUE: "The tile only turns. Nothing goes up or down.",
+         GREY: "One tile goes up, another comes down."}
+# the same tile, the other state of the opposite slot (Boaz, 2026-12-22)
+PARTNER = {"1": ("Both are free?", "7"), "7": ("The opposite is occupied?", "1"), "2": ("Both are free?", "5"),
+           "5": ("The opposite is occupied?", "2")}
 
 
 def second(num, k):
@@ -86,6 +91,8 @@ def state(num, k):
     for _ in range(3):
         nxt, good = [], []
         for st in level:
+            if len(good) >= 8:                      # enough to choose from
+                break
             for q in steps:
                 if not M.legal(q, st, M.BARS):
                     continue
@@ -99,7 +106,7 @@ def state(num, k):
                     if not fits(c, num, k):
                         continue
                     e = M.run(F.PLACES[PICS[num][0]][k][1], c)
-                    if T.yellow_ok(e) and len(T.down(c)) - len(T.down(e)) == (PICS[num][3] == UP):
+                    if T.yellow_ok(e) and len(T.down(c)) - len(T.down(e)) == (PICS[num][3] == GREEN):
                         loose = [t for t in look(c) if t != own and t not in map(frozenset, SLOT.values())]
                         vis = sum(1 for t in loose for p in t if p[0] == 2 or p[1] == 2 or p[2] == 2)
                         good.append((vis, len(loose), c))
@@ -119,15 +126,15 @@ def fig(num, k):
     tile = who([M.grid_sticker(c[0], int(c[1]), int(c[2]))[0] for c in cells], st)[0]
     dest = SLOT[tuple(see[0].split()[1:])]
     n0, n1 = (sum(1 for v in M.tile_places(x).values() if v) for x in (st, after))
-    goal = SLOT[second(num, k)] if num == "8" else dest
+    goal = SLOT[second(num, k)] if place == "Y" else dest
     lands = {M.where(after)[x] for x in tile} == set(goal)
-    assert lands == (num != "6") and n1 - n0 == (PICS[num][3] == UP), (num, k, n0, n1)      # the picture shows what it promises
+    assert lands == (num != "6") and n1 - n0 == (PICS[num][3] == GREEN), (num, k, n0, n1)      # the picture shows what it promises
     red = reds(num, k)
     behind = who(SLOT[second(num, k)], st) if sign else []
     show = lambda hp: hp in G.YELLOW_LAYER or hp in tile or any(hp in t for t in behind)  # noqa: E731
     faces = {R.grid(s)[0] for s in red} | {see[0].split()[1], cells[0][0]} | ({"B"} if sign else set())
     only = tuple(n for n, f in (("left", "L"), ("back", "B"), ("bottom", "D")) if f in faces)
-    f = G.Fig(0, 0, f"Picture {num}{' mirror' if k else ''}: {title}. Orange outline: the tile. Cyan outline: the free slot. "
+    f = G.Fig(0, 0, f"Case {num}{' mirror' if k else ''}: {title}. Orange outline: the tile. Cyan outline: the free slot. "
                     f"Red outlines: another long tile there blocks the moves. {mv}. After.")
     f.whole_marks = True
     G.SHADOW_D = 4.6
@@ -141,7 +148,7 @@ def fig(num, k):
         f.p[n:] = f.p[n:][-2:]                       # on the floating back face only
         x = G.proj((2.5, 0, -2.5), 0, 0, S)[0] + 10
         y = G.proj((2.5, -2.5, -2.5 - G.SHADOW_D), 0, 0, S)[1]
-        f.text(x, y + 24, "back slot:" if num in "49" else "opposite slot:", 13, cls="muted", anchor="start")
+        f.text(x, y + 24, "back slot:" if place == "L2" else "opposite slot:", 13, cls="muted", anchor="start")
         f.text(x, y + 42, "occupied" if behind else "free", 16, True, anchor="start")
     if "left" in only:
         x, y = G.proj((-2.5 - G.SHADOW_D, -2.5, 2.5), 0, 0, S)
@@ -150,7 +157,7 @@ def fig(num, k):
     long = max(96, 11.5 * len(mv) + 16)
     f.text(ax + long / 2, -20, mv, 18, True, mono=True)
     f.arrow(ax, -6, ax + long)
-    aside = ("left",) if see[0].split()[1] == "L" else ("back",) if num == "8" else ()
+    aside = ("left",) if see[0].split()[1] == "L" else ("back",) if place == "Y" else ()
     G.cube(f, after, ax + long + (122 if "left" in aside else 64), 0, 13, track=[M.where(after)[x] for x in tile], show=show,
            shadows=bool(aside), only=aside or None, front=False)
     x0, y0, x1, y1 = G._bbox(f.p)
@@ -175,58 +182,71 @@ def page():
         return "data:image/svg+xml;base64," + base64.b64encode(open(os.path.join(OUT, "img", name), "rb").read()).decode()
 
     def pic(num):
-        place, _, title, effect, see = PICS[num]
-        out = [f'<h3 id="p{num}"><span class="n">{num}</span>{html.escape(title)}</h3>']
+        place, _, title, colour, see = PICS[num]
+        out = [f'<section class="case {colour}"><h3 id="p{num}" data-colour="{colour}"><span class="n">{num}</span>{html.escape(title)}</h3>']
         ask, other = PARTNER.get(num, ("", ""))
-        more = f' {ask} That is <a href="#p{other}">Picture {other}</a>.' if ask else ""
-        out.append(f'<p><strong class="{"up" if effect == UP else "way"}">{effect}</strong> {see}{more}</p><div class="two">')
+        more = f' {ask} That is <a href="#p{other}">case {other}</a>.' if ask else ""
+        out.append(f'<p>{see}{more}</p><div class="two">')
         for k in (0, 1):
             cap, mv = ("Moves", "Mirror")[k], html.escape(F.PLACES[place][k][1])
-            out.append(f'<figure><img src="{img(f"h{num}{"RL"[k]}.svg")}" {data(num, k)} alt="Picture {num}. {cap}: {mv}">'
+            out.append(f'<figure><img src="{img(f"h{num}{"RL"[k]}.svg")}" {data(num, k)} alt="Case {num}. {cap}: {mv}">'
                        f"<figcaption>{cap}: <code>{mv}</code></figcaption></figure>")
-        return "\n".join(out + ["</div>", '<p class="back"><a href="#p1">Moves done? Start again from Picture 1 ↑</a></p>'])
+        return "\n".join(out + ["</div>", '<p class="back"><a href="#recipe">Moves done? Start again with green ↑</a></p></section>'])
+
+    def group(colour):
+        return f'<h2 id="{colour}" class="{colour}"><span class="dot"></span>{colour.capitalize()} cases</h2><p>{KINDS[colour]}</p>' + "".join(
+            pic(n) for n in PICS if PICS[n][3] == colour)
+
+    def links(colour):
+        return " ".join(f'<a class="n {colour}" href="#p{n}">{n}</a>' for n in PICS if PICS[n][3] == colour)
 
     body = f"""<h1>Step 2: the long tiles up</h1>
 <p class="lead"><strong>Goal:</strong> the 8 long tiles left and right of the centres (orange outline) stand in the top two rows, next to yellow. Any colour, on any side.</p>
 <figure class="goal"><img src="{'data:image/svg+xml;base64,' + base64.b64encode(open('img/goal2.svg', 'rb').read()).decode()}" alt="The goal of step 2"></figure>
-<h2>What to do</h2>
-<p>Keep yellow on top. Go <strong>picture by picture</strong>, starting with <a href="#p1">Picture 1</a>. For each picture:</p>
-<ol class="do">
-<li><span class="cy">Cyan.</span> Turn the whole cube until a free slot is where the picture has cyan. A free slot right of its centre: use the first drawing. Left of its centre: use the mirror.</li>
-<li><strong>Thin line on the back.</strong> Is that slot free or occupied, as the picture says? No: go to 5. (No thin line: go on.)</li>
-<li><span class="or">Orange.</span> Turn the bottom two layers (<code>Dw</code>) until a long tile lies where the picture has orange. None after a full round: go to 5.</li>
-<li><span class="rd">Red.</span> Look at the red outlines only now. Is every one empty?
-<ul><li><strong>Yes: the picture fits.</strong> Do the moves. Start again with Picture 1.</li>
-<li><strong>No:</strong> go on turning <code>Dw</code> (back to 3), until the round is full.</li></ul></li>
-<li><strong>Next free slot,</strong> same picture: back to 1. All free slots tried: next picture.</li>
-</ol>
-<p><strong>No picture fits at all?</strong> This is very rare. Put a free slot in front and do <code>r</code> (slot left of its centre: <code>l'</code>). One tile comes down. Start again with Picture 1.</p>
+<h2 id="recipe">The recipe</h2>
+<p>Keep yellow on top. The recipe is the same for every case: four loops, one inside the other.</p>
+<div class="loop"><p><b>1. Colour:</b> <span class="green w">green</span>, then <span class="blue w">blue</span>, then <span class="grey w">grey</span>. Look only at the cases of this colour.</p>
+<div class="loop"><p><b>2. <code>Dw</code>:</b> the four positions of the bottom two layers.</p>
+<div class="loop"><p><b>3. Side:</b> hold each of the four sides in front.</p>
+<div class="loop"><p><b>4. Source:</b> every long tile that is down and shows in front. Find its case, then check:</p>
+<ul class="do"><li>Is the <span class="cy">cyan</span> slot free?</li>
+<li>Is the slot with the thin line free or occupied, as drawn?</li>
+<li>Is every <span class="rd">red</span> outline empty? Only a tile that lies exactly in it counts, not one that covers just one end.</li></ul>
+<p class="yes"><b>All yes: it fits.</b> Do the moves. Start again with <span class="green w">green</span>.</p>
+</div></div></div></div>
+<p><strong>Nothing fits?</strong> Take the next source in front, then the next side, then the next <code>Dw</code> position. Only then the next colour.</p>
+<p class="mut"><strong>Nothing in any colour?</strong> Very rare. Put a free slot in front and do <code>r</code> (slot left of its centre: <code>l'</code>). One tile comes down. Start again with green.</p>
 <p>Done when all 8 tiles are up.</p>
+<h2>The colours</h2>
+<ul class="kinds">
+{"".join(f'<li><span class="{c} w">{c.capitalize()}</span> {KINDS[c]}<br>{links(c)}</li>' for c in KINDS)}
+</ul>
 <h2>How to read a picture</h2>
 <ul class="do">
+<li><strong>Long tile:</strong> one of the 8 tiles from the goal picture. The corner tiles and the tiles in the centre columns don't count.</li>
 <li><strong>Slot:</strong> the place for one long tile, in the top two rows, next to the centre. It is <strong>free</strong> when no long tile stands in it (a tile lying flat on yellow may have its end above it).</li>
-<li><span class="cy">Cyan:</span> the free slot. <span class="or">Orange:</span> the tile. The moves take this one tile to this one slot (only Pictures 6 and 8 don't).</li>
-<li><strong>Opposite:</strong> the slot straight across the cube, on the opposite face. <strong>Both are free</strong> means: the cyan slot and its opposite. A thin line marks it on the back: dashed is free, full is occupied. No thin line: free or occupied, it doesn't matter.</li>
-<li><span class="rd">Red:</span> a long tile that lies exactly in a red outline blocks the moves. A tile that covers only one end of it doesn't.</li>
-<li>The left, back and bottom faces float next to the cube, as if you look through it.</li>
-<li>Grey: can be anything.</li>
+<li><span class="or">Orange:</span> the source, the tile that the moves take. In front it can stand, lie across, lie flat on white (its end shows in the bottom row) or lie flat on yellow (its end is at the front edge).</li>
+<li><span class="cy">Cyan:</span> the free slot. The tile goes there. (Case 6: it only turns. Cases 8 and 11: it goes to the opposite slot.)</li>
+<li><strong>Thin line:</strong> a slot on the back that must be free (dashed) or occupied (full). No thin line: it doesn't matter.</li>
+<li><strong>Opposite:</strong> the slot straight across the cube, on the opposite face. <strong>Both are free</strong> means: the cyan slot and its opposite.</li>
+<li><span class="rd">Red:</span> a long tile that lies exactly there blocks the moves.</li>
+<li>The left, back and bottom faces float next to the cube, as if you look through it. Grey stickers can be anything.</li>
 </ul>
 <p>The moves: <code>Fw</code> turns the front two layers together (<code>Rw</code>, <code>Lw</code>, <code>Dw</code> the same way). A small letter (<code>r</code>, <code>l</code>, <code>d</code>, <code>f</code>) turns only the second layer, the one behind that face. Each turns clockwise as you look at that face; <code>'</code> is the other way, <code>2</code> is twice.</p>
-<h2>The pictures</h2>
-{"".join(pic(n) for n in PICS)}
+{"".join(group(c) for c in KINDS)}
 """
-    css = """:root{--bg:#fbfaf6;--ink:#1d1d1b;--mut:#66645e;--line:#dcd9cf;--card:#fff;--cy:#007fa3;--or:#b85c00;--rd:#d0021b;--gr:#1a7f37}
-@media (prefers-color-scheme:dark){:root{--bg:#191917;--ink:#ecebe6;--mut:#aaa89f;--line:#3a3934;--card:#22211e;--cy:#33d6ff;--or:#ffa24d;--rd:#ff6b6b;--gr:#5fd17a}}
+    css = """:root{--bg:#fbfaf6;--ink:#1d1d1b;--mut:#66645e;--line:#dcd9cf;--card:#fff;--cy:#007fa3;--or:#b85c00;--rd:#d0021b;--gr:#1a7f37;--bl:#1f5fd6;--gy:#6d6b64}
+@media (prefers-color-scheme:dark){:root{--bg:#191917;--ink:#ecebe6;--mut:#aaa89f;--line:#3a3934;--card:#22211e;--cy:#33d6ff;--or:#ffa24d;--rd:#ff6b6b;--gr:#3fa65a;--bl:#4c86f0;--gy:#8b897f}}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,sans-serif}main{max-width:860px;margin:0 auto;padding:20px 16px 60px}
 h1{font-size:1.6rem;margin:0 0 8px}h2{font-size:1.25rem;margin:36px 0 8px;padding-top:14px;border-top:1px solid var(--line)}h3{font-size:1.1rem;margin:28px 0 4px;display:flex;align-items:center;gap:10px}
-.n{display:inline-grid;place-items:center;width:1.9em;height:1.9em;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:700}
-.up,.rd{font-weight:700}.up{color:var(--gr)}.way{color:var(--mut)}.rd{color:var(--rd)}.back{margin:8px 0 0;font-size:.92em}.do li{margin:0 0 10px}.do ul{margin:8px 0 0;padding-left:20px}.do ul li{margin:0 0 4px}.box{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:10px 0}
+.n{display:inline-grid;place-items:center;width:1.9em;height:1.9em;border-radius:50%;background:var(--c);color:#fff;font-weight:700;flex:none}
+.rd{font-weight:700}.mut{color:var(--mut)}.green{--c:var(--gr)}.blue{--c:var(--bl)}.grey{--c:var(--gy)}.w{font-weight:700;color:var(--c)}.dot{display:inline-block;width:.8em;height:.8em;border-radius:50%;background:var(--c);margin-right:10px}.case{border-left:6px solid var(--c);padding-left:14px;margin:26px 0}.case h3{margin-top:0}a.n{color:#fff;text-decoration:none;margin:6px 4px 0 0}.kinds{list-style:none;padding:0}.kinds li{margin:0 0 14px}.loop{border:2px solid var(--line);border-radius:10px;padding:8px 10px;margin:8px 0;background:var(--card)}.loop p{margin:0 0 4px}.loop .do{margin:4px 0;padding-left:20px}.loop .do li{margin:0 0 4px}.yes{border-top:1px solid var(--line);padding-top:6px}.rd{color:var(--rd)}.back{margin:8px 0 0;font-size:.92em}.do li{margin:0 0 10px}.do ul{margin:8px 0 0;padding-left:20px}.do ul li{margin:0 0 4px}.box{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:10px 0}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px}figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px}
 figure img{width:100%;display:block;max-height:340px}figcaption{margin-top:6px}figcaption>code{display:block;white-space:nowrap}figcaption small{display:block;color:var(--mut);font-size:.88em;margin-top:4px}.goal{max-width:210px}code{font:600 1.02em ui-monospace,Menlo,monospace}.cy{color:var(--cy);font-weight:700}.or{color:var(--or);font-weight:700}a{color:var(--cy)}"""
     open(os.path.join(OUT, "page.html"), "w", encoding="utf-8").write(
         f'<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
         "<title>Bandaged 5x5, step 2 (preview)</title>"
-        '<meta name="claude:search" content="A step-by-step guide page for step 2 of the bandaged 5x5 cube: putting the 8 long tiles next to yellow. Nine numbered pictures in order, each with its mirror picture, the free slot, the tile, the places where another tile blocks, the moves and the cube after them.">'
+        '<meta name="claude:search" content="A step-by-step guide page for step 2 of the bandaged 5x5 cube: putting the 8 long tiles next to yellow. One recipe of four loops and eleven numbered cases in three colours, each with its mirror picture, the free slot, the tile, the places where another tile blocks, the moves and the cube after them.">'
         f"<style>{css}</style></head><body><main>{body}</main></body></html>\n")
     print("wrote page.html")
 
