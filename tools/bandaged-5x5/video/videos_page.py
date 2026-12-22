@@ -3,7 +3,8 @@
     python3 videos_page.py YTDIR OUTDIR      # YTDIR: the text files youtube.py wrote
 
 Writes OUTDIR/index.html and a still of each video. A video goes on the page once its mp4 is here. Then publish index.html,
-the stills and the mp4 files (as part1-story.mp4, ...) with the "downloads" capability declared.
+the stills and the mp4 files (as part1-story.mp4, ...) with the "downloads" capability declared. The full video (YTDIR/0 The full video.mp4) is over the 32 MB a file may have there,
+so it is cut in pieces (OUTDIR/full-1.mp4, ...) that Save video puts together again; it has a still and no player.
 """
 import json
 import os
@@ -14,6 +15,7 @@ YT, OUT = sys.argv[1], sys.argv[2]
 sys.argv = ["youtube.py", os.path.join(OUT, "unused")]
 import youtube as Y  # noqa: E402
 
+PIECE = 30_000_000
 DRIVE = "https://drive.google.com/drive/folders/16QHvUg-F5Mw1znIDpf4tbN6vD1KB8LxT"
 PAGE = """<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Bandaged cube videos</title>
@@ -46,16 +48,18 @@ const make=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.classNa
 const saver=window.claude?.use?window.claude.use('downloads'):Promise.resolve(null);
 for(const v of V){
   const s=make('section'),film=make('video'),h=make('h2','',v.name+' '),row=make('div','row'),say=make('p','say');
-  film.controls=true;film.playsInline=true;film.preload='none';film.poster=v.still;film.src=v.film;
+  film.poster=v.still;film.preload='none';
+  if(v.films.length===1){film.controls=true;film.playsInline=true;film.src=v.films[0]}
   h.append(make('span','',v.length));say.setAttribute('role','status');
   const save=make('button','save','Save video');
   save.onclick=async()=>{
     save.disabled=true;film.pause();
     try{
       say.textContent='Getting the video…';
-      const r=await fetch(v.film);if(!r.ok)throw new Error('The video did not load.');
-      const bits=[],reader=r.body.getReader();let got=0;
-      for(;;){const {done,value}=await reader.read();if(done)break;bits.push(value);got+=value.length;say.textContent='Getting the video… '+Math.min(100,Math.round(got/v.size*100))+'%'}
+      const bits=[];let got=0;
+      for(const f of v.films){const r=await fetch(f);if(!r.ok)throw new Error('The video did not load.');const reader=r.body.getReader();
+      for(;;){const {done,value}=await reader.read();if(done)break;bits.push(value);got+=value.length;say.textContent='Getting the video… '+Math.min(100,Math.round(got/v.size*100))+'%'}}
+      if(got!==v.size)throw new Error('The video did not load whole. Try again.');
       const d=await saver;
       if(!d)throw new Error('Saving does not work in this view. Open the page in the Claude app.');
       say.textContent='Confirm, then choose where to save.';
@@ -72,8 +76,9 @@ for(const v of V){
 
 os.makedirs(OUT, exist_ok=True)
 data = []
-for name, label, *_ in Y.PARTS:
-    film, text = os.path.join(Y.K.HERE, name + ".mp4"), os.path.join(YT, label + ".txt")
+for name, label, *_ in [*Y.PARTS, ("full", "0 The full video")]:
+    film = os.path.join(YT, label + ".mp4") if name == "full" else os.path.join(Y.K.HERE, name + ".mp4")
+    text = os.path.join(YT, label + ".txt")
     if not (os.path.exists(film) and os.path.exists(text)):
         continue
     words = open(text, encoding="utf-8").read()
@@ -82,7 +87,14 @@ for name, label, *_ in Y.PARTS:
     secs = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", film]))
     subprocess.check_call(["ffmpeg", "-y", "-loglevel", "error", "-ss", str(secs * 0.3), "-i", film, "-frames:v", "1",
                            "-q:v", "4", os.path.join(OUT, name + ".jpg")])
-    data.append({"name": label.replace(" ", ". ", 1), "film": name + ".mp4", "still": name + ".jpg", "file": label + ".mp4",
+    films = [name + ".mp4"]
+    if name == "full":
+        whole = open(film, "rb").read()
+        bits = [whole[i:i + PIECE] for i in range(0, len(whole), PIECE)]
+        films = [f"full-{i + 1}.mp4" for i in range(len(bits))]
+        for f, b in zip(films, bits):
+            open(os.path.join(OUT, f), "wb").write(b)
+    data.append({"name": label[2:] if name == "full" else label.replace(" ", ". ", 1), "films": films, "still": name + ".jpg", "file": label + ".mp4",
                  "size": os.path.getsize(film), "length": Y.clock(secs), "title": title, "about": about})
     print(label)
 page = PAGE.replace("DRIVE", DRIVE).replace("DATA", json.dumps(data, ensure_ascii=False).replace("<", "\\u003c"))
