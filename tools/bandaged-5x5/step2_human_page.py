@@ -1,5 +1,5 @@
 """Step 2 as a page a person can follow (Boaz, 2026-12-22): PREVIEW page, not yet the guide. One recipe, the same for every
-case, as four loops (his design): colour (green, blue, grey), Dw (four positions), side in front, source in front. No case
+case, as four loops (his design): colour (green, blue, grey), side in front, Dw (four positions), source in front. No case
 numbers in the recipe; the colour of a case says what its moves do: green, a tile goes up and nothing comes down; blue, the
 tile only turns; grey, one tile goes up, another comes down. Everything that decides is drawn: the free slot (cyan), the tile
 (orange), the slot that must be free (thin dashed line) or occupied (thin full line), and every place where another long tile
@@ -206,15 +206,15 @@ def page():
 <h2 id="recipe">The recipe</h2>
 <p>Keep yellow on top. The recipe is the same for every case: four loops, one inside the other.</p>
 <div class="loop"><p><b>1. Colour:</b> <span class="green w">green</span>, then <span class="blue w">blue</span>, then <span class="grey w">grey</span>. Look only at the cases of this colour.</p>
-<div class="loop"><p><b>2. <code>Dw</code>:</b> the four positions of the bottom two layers.</p>
-<div class="loop"><p><b>3. Side:</b> turn the whole cube (<code>y</code>) and look at the next side. Four sides.</p>
+<div class="loop"><p><b>2. Side:</b> hold one side in front. Four sides: <code>y</code> turns the whole cube to the next one, yellow stays on top.</p>
+<div class="loop"><p><b>3. <code>Dw</code>:</b> keep that side in front and turn the bottom two layers. Four positions.</p>
 <div class="loop"><p><b>4. Source:</b> every long tile that is down and shows in front. Find its case, then check:</p>
 <ul class="do"><li>Is the <span class="cy">cyan</span> slot free?</li>
 <li>Is the slot with the thin line free or occupied, as drawn?</li>
 <li>Is every <span class="rd">red</span> outline empty? Only a tile that lies exactly in it counts, not one that covers just one end.</li></ul>
 <p class="yes"><b>All yes: it fits.</b> Do the moves. Start again with <span class="green w">green</span>.</p>
 </div></div></div></div>
-<p><strong>Nothing fits?</strong> Take the next source in front, then the next side, then the next <code>Dw</code> position. Only then the next colour.</p>
+<p><strong>Nothing fits?</strong> Take the next source in front, then the next <code>Dw</code> position, then the next side. Only then the next colour.</p>
 <p>Done when all 8 tiles are up.</p>
 <h2>The colours</h2>
 <ul class="kinds">

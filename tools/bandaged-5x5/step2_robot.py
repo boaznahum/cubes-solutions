@@ -1,7 +1,7 @@
 """Can a script that has only the document solve step 2 (Boaz, 2026-12-22)? The robot (class Robot) gets two things:
   1. the page of step2_human_page.py: its pictures in order, and in each the outlines that are drawn and the moves;
   2. a cube in the hand: it can see where the long tiles lie, and it can turn. A blocked turn is refused.
-It has no model and does what "The recipe" on the page says, loop by loop (Boaz's four loops): colour, Dw, side in front, source
+It has no model and does what "The recipe" on the page says, loop by loop (Boaz's four loops): colour, side in front, Dw, source
 in front; a case that fits is played and it starts again with green. Sources in front and cases of one colour are tried in a
 random order, as people do.
     python3 tools/bandaged-5x5/step2_robot.py PAGE.html CACHE.json       # every start cube, 3 robots each
@@ -52,8 +52,8 @@ class Robot:
     def search(self, cube):
         """The four loops. The cube stays as it is turned; the next search starts from there."""
         for colour in self.colours:
-            for dw in range(4):
-                for side in range(4):
+            for side in range(4):
+                for dw in range(4):
                     seen = cube.look()
                     sources = sorted({d["tile"] for _, c, d in self.cases if c == colour} & seen)
                     self.rng.shuffle(sources)
@@ -62,9 +62,9 @@ class Robot:
                         self.rng.shuffle(cases)
                         for num, _, drawn in cases:
                             if self.fits(drawn, seen):
-                                return num, colour, f"{dw} Dw, {side} y", drawn["moves"]
-                    assert cube.turn("y")
-                assert cube.turn("Dw"), "a Dw while looking was blocked"
+                                return num, colour, f"{side} y, {dw} Dw", drawn["moves"]
+                    assert cube.turn("Dw"), "a Dw while looking was blocked"
+                assert cube.turn("y")
         return None
 
 
