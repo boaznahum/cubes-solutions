@@ -4,7 +4,7 @@
     python3 realistic.py part1-story.txt CUBES_DIR 0/4         # draws a quarter of the missing ones; run 0/4 to 3/4 together
     ... --half, here and for make.py                           # turns with 15 pictures a second: half the work
 
-Then make.py part1-story.txt --real CUBES_DIR. A stopped run goes on where it was. Each picture is one cube on a clear
+CUBE_GPU=1 draws with an NVIDIA card. Then make.py part1-story.txt --real CUBES_DIR. A stopped run goes on where it was. Each picture is one cube on a clear
 background, named after what it shows, so the same cube is drawn once for all places and all videos. Same look, light and
 camera as the guide's pictures (pip install bpy pillow).
 """
@@ -82,6 +82,8 @@ def scene(R, K, stickers, move):
     c.samples, c.max_bounces, c.diffuse_bounces, c.glossy_bounces = SAMPLES, 2, 2, 2
     c.denoising_quality, c.denoising_prefilter = "FAST", "FAST"
     ax, layers, quarters = K.turn_of(move) if move else (0, (), 0)
+    if os.environ.get("CUBE_GPU") == "1":
+        c.device = graphics_card()
     turning = bpy.data.objects.new("turning", None)
     bpy.context.collection.objects.link(turning)
     body = R.material("body", R.BODY, 0.3, 0.15)
@@ -117,6 +119,24 @@ def scene(R, K, stickers, move):
     def set_part(part):
         turning.rotation_euler[axis] = quarters * math.pi / 2 * part * (-1 if ax == 2 else 1)
     return set_part
+
+
+def graphics_card():
+    """Switches Blender to the NVIDIA card (OptiX, else CUDA); stops when there is none."""
+    import bpy
+    prefs = bpy.context.preferences.addons["cycles"].preferences
+    for kind in ("OPTIX", "CUDA"):
+        try:
+            prefs.compute_device_type = kind
+        except TypeError:                  # not in this build
+            continue
+        prefs.refresh_devices()
+        found = [d for d in prefs.devices if d.type == kind]
+        for d in prefs.devices:
+            d.use = d.type == kind
+        if found:
+            return "GPU"
+    sys.exit("no NVIDIA card that Blender can use")
 
 
 def draw(path):
@@ -159,7 +179,7 @@ def main():
     def look(pic, n):
         for key in cubes(pic, K):
             need[key] = None
-    K.play(script, look, voiced=False, half="--half" in sys.argv)      # the cubes are the same without the voice
+    K.play(script, look, voiced=False, half="--half" in sys.argv)
     missing = [k for k in need if not os.path.exists(file_of(folder, k))]
     print(f"{len(need)} cube pictures, {len(missing)} missing", flush=True)
     if "--count" in sys.argv:

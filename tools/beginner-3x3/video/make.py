@@ -3,11 +3,14 @@
     python3 make.py part1-story.txt --check       # only checks the moves and the length, no video
     python3 make.py part1-story.txt               # the drawn cube, quick, to judge the story: part1-story.mp4
     python3 make.py part1-story.txt --real DIR    # the realistic cube (first realistic.py): part1-story-real.mp4
+    ... --old-sound                               # the voice as saved in sound/ (a computer without the voice)
     ... --half                                    # turns with 15 pictures a second, not 30: half the work for Blender
 
 Needs Pillow and ffmpeg, and for the voice what voice.py needs. Turns and colours come from guides/beginner-3x3/model.py.
 """
+import collections
 import functools
+import json
 import math
 import multiprocessing
 import os
@@ -40,7 +43,8 @@ COLOURS = {"none": set(), "centres": CENTRES, "step1": CENTRES | {p for p in WHI
 
 @functools.lru_cache(None)
 def font(size, bold=False):
-    for n in ("Inter-Bold.otf" if bold else "Inter-Regular.otf", "DejaVuSans-Bold.ttf" if bold else "DejaVuSans.ttf"):
+    for n in (os.path.join(HERE, "fonts", "Inter-Bold.otf" if bold else "Inter-Regular.otf"),
+              "DejaVuSans-Bold.ttf" if bold else "DejaVuSans.ttf"):
         try:
             return ImageFont.truetype(n, size * SS)
         except OSError:
@@ -295,8 +299,16 @@ def merge(emit, sc):
     return t0 + film(emit, 0.5, fade(both, frame(sc)))
 
 
-def play(script, emit=None, voiced=True, half=False):
-    """Runs the script; emit(picture, frames) gets every picture. Returns (seconds, [(when, wav)], [(when, kind, words)])."""
+def saved_sound(script):
+    """The voice of this script in sound/: the track, and the seconds of every sentence."""
+    name = os.path.join(HERE, "sound", os.path.splitext(os.path.basename(script))[0])
+    return name + ".m4a", name + ".json"
+
+
+def play(script, emit=None, voiced=True, half=False, lengths=None):
+    """Runs the script; emit(picture, frames) gets every picture. Returns (seconds, [(when, wav)], [(when, kind, words)]).
+    voiced False: every picture that may have to wait for the voice is held, so that realistic.py sees them all.
+    lengths: the seconds of every sentence, when the voice itself is not here."""
     sc = {"title": "", "text": "", "card": "", "colour": "all", "state": M.SOLVED, "moves": [], "at": 0, "new": (),
           "place": ONE, "goal": None}
     speed, secs, quiet, speaker, said, log, last = 0.6, 0.0, 0.0, None, [], [], [None]
@@ -324,11 +336,18 @@ def play(script, emit=None, voiced=True, half=False):
             sc["title"] = arg
             log.append((secs, cmd, arg))
         elif cmd == "text":
-            if speaker and voiced:
-                import voice
+            if speaker:
                 secs = finish()
-                wav, length = voice.speak(arg, speaker)
-                said.append((secs + 0.3, wav))
+                if not voiced:
+                    length = 60
+                elif lengths is not None:
+                    if arg not in lengths:
+                        sys.exit(f"sound/ has no voice for {arg!r}: run make.py where the voice is")
+                    length = lengths[arg]
+                else:
+                    import voice
+                    wav, length = voice.speak(arg, speaker)
+                    said.append((secs + 0.3, wav, arg, length))
                 quiet = secs + length + 0.7
             log.append((secs, cmd, arg))
             sc["text"], sc["moves"] = arg, []
@@ -393,8 +412,20 @@ def play(script, emit=None, voiced=True, half=False):
 FRAMES = []                               # (picture, how many frames it stays)
 
 
-def draw_number(i):
-    return FRAMES[i][0]()
+def draw_some(first):
+    return [pic() for pic, _ in FRAMES[first:first + 8]]
+
+
+def in_order(pool, ahead):
+    """All the pictures, in order. Only a few are drawn ahead: each is 6 MB, and a fast computer draws faster than ffmpeg
+    writes, so without a limit they fill the memory."""
+    waiting = collections.deque()
+    for first in range(0, len(FRAMES), 8):
+        waiting.append(pool.apply_async(draw_some, (first,)))
+        if len(waiting) >= ahead:
+            yield from waiting.popleft().get()
+    while waiting:
+        yield from waiting.popleft().get()
 
 
 def main():
@@ -406,27 +437,34 @@ def main():
     if "--real" in sys.argv:
         Real.folder = sys.argv[sys.argv.index("--real") + 1]
     out = os.path.splitext(script)[0] + ("-real.mp4" if Real.folder else ".mp4")
-    length, said, _ = play(script, lambda pic, n: FRAMES.append((pic, n)), half=half)
+    track, table = saved_sound(script)
+    old = json.load(open(table, encoding="utf-8")) if "--old-sound" in sys.argv else None
+    length, said, _ = play(script, lambda pic, n: FRAMES.append((pic, n)), half=half, lengths=old)
     total = sum(n for _, n in FRAMES) / FPS
     if abs(total - length) > 0.1:
         sys.exit(f"the pictures last {total:.2f} s, the voice counts on {length:.2f} s")
-    sound, wav = [], os.path.splitext(script)[0] + ".tmp.wav"
+    ffmpeg = os.environ.get("FFMPEG", "ffmpeg")
     if said:
         import voice
-        voice.track(said, length, wav)
-        sound = ["-i", wav, "-c:a", "aac", "-b:a", "96k"]
-    ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{OW}x{OH}",
+        wav = os.path.splitext(script)[0] + ".tmp.wav"
+        voice.track([s[:2] for s in said], length, wav)
+        os.makedirs(os.path.dirname(track), exist_ok=True)
+        subprocess.run([ffmpeg, "-y", "-loglevel", "error", "-i", wav, "-c:a", "aac", "-b:a", "96k", track], check=True)
+        os.remove(wav)
+        with open(table, "w", encoding="utf-8") as f:
+            json.dump({s[2]: s[3] for s in said}, f, indent=0, ensure_ascii=False)
+    sound = ["-i", track, "-map", "0:v", "-map", "1:a", "-c:a", "copy"] if said or old else []
+    ff = subprocess.Popen([ffmpeg, "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{OW}x{OH}",
                            "-r", str(FPS), "-i", "-", *sound, "-c:v", "libx264", "-preset", "fast", "-crf", "23", "-pix_fmt",
                            "yuv420p", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
-    with multiprocessing.get_context("fork").Pool() as pool:
-        for im, (_, n) in zip(pool.imap(draw_number, range(len(FRAMES)), chunksize=8), FRAMES):
+    runs = min(12, os.cpu_count())
+    with multiprocessing.get_context("fork").Pool(runs) as pool:
+        for im, (_, n) in zip(in_order(pool, runs + 4), FRAMES):
             for _ in range(n):
                 ff.stdin.write(im)
     ff.stdin.close()
     if ff.wait():
         sys.exit("ffmpeg failed")
-    if sound:
-        os.remove(wav)
     print("wrote", out)
 
 

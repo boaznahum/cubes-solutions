@@ -32,6 +32,22 @@ Needs `pip install pillow numpy onnxruntime bpy`, `ffmpeg`, node and npm (the vo
 | `voice.py` | the voice (the same file as the 5x5's) |
 | `check.py` | checks: every turn ends as the cube after it; the realistic cube shows the right colours; a sheet of a finished video |
 | `speed.py` | how long Blender needs for one picture |
+| `make_real_pc.py` | the realistic videos on Boaz's Windows computer with its NVIDIA card |
+| `sound/`, `fonts/` | the voice of each finished script, with the seconds of every sentence (written by `make.py`); the letters |
+
+## On Boaz's Windows computer
+
+The way of the bandaged 5x5 videos (2026-12-22, about 50 pictures a minute there with the card, for the 5x5). The script and the
+drawn video are made first in the cloud, which also saves the voice in `sound/`; commit both. Then on the computer, in this folder:
+
+    set PYTHONUTF8=1
+    python -m pip install bpy pillow numpy                # Python 3.13
+    python make_real_pc.py D:\cube-video-3x3 --setup      # once: what WSL's Ubuntu-24.04 needs, into that folder
+    python make_real_pc.py D:\cube-video-3x3 sample-step2 # the test: 84 pictures, 18 seconds of video
+    python make_real_pc.py D:\cube-video-3x3 part2-step1  # then the real ones
+
+Windows draws the cubes, Ubuntu puts the video together. OUTDIR outside the repository, and not the 5x5 videos' folder. Don't run
+it while the 5x5 videos are being drawn: they share the card and the memory. Not tried on that computer yet for the 3x3.
 
 ## Plan
 
