@@ -537,8 +537,8 @@ def show_goal(emit, sc, step, colour, secs, keep=False):
     if emit:
         a = frame(sc)
     if keep and colour in ("step5", "step6a", "step6b", "step6c"):      # the pieces that must still move
-        a, b = M.where(sc["state"]), M.where(end)
-        sc["new"] = () if colour in ("step5", "step6c") else tuple(p for p in new if a[p] != b[p])
+        now, then = M.where(sc["state"]), M.where(end)
+        sc["new"] = () if colour in ("step5", "step6c") else tuple(p for p in new if now[p] != then[p])
     elif keep:                             # step 2: the tiles still down; step 3: the ones on a wrong face
         at = M.tile_places(sc["state"])
         sc["new"] = tuple(p for t in M.EDGE_TILES if at[M.tile_place(t[0])] is None for p in t) or \

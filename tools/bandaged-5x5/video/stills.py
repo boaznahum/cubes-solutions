@@ -24,6 +24,9 @@ def small(i):
 
 
 if __name__ == "__main__":
+    def fades(pic, n):                     # a fade must be between two pictures (it is not drawn here)
+        assert pic.func is not K.mix or all(callable(x) for x in pic.args[:2]), pic.args[2]
+    K.play(fades)
     was, K.film = K.film, lambda emit, secs, picture: was(None, secs, picture)      # no fades
     K.play(lambda pic, n: PICS.append(pic) if n > 7 else None)
     name = os.path.splitext(os.path.basename(SCRIPT))[0]
