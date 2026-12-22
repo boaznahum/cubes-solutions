@@ -67,7 +67,8 @@ def cube(state, move, part):
     bpy.context.collection.objects.link(turning)
     quarter = 2 if move.endswith("2") else k - 4 if k == 3 else k
     axis = [0, 2, 1][ax]
-    turning.rotation_euler[axis] = quarter * math.pi / 2 * part * (-1 if ax == 2 else 1)
+    full = quarter * math.pi / 2 * (-1 if ax == 2 else 1)
+    turning.rotation_euler[axis] = full * part
     body = material("body", BODY, 0.22, 0.5)
     for p in M.POSITIONS:
         rounded([c - 0.492 for c in p], [c + 0.492 for c in p], body, 0.07, turning if p[ax] in layers else None)
@@ -84,6 +85,7 @@ def cube(state, move, part):
                 half = 0.40 if max(map(abs, cs)) == 2 and len(set(cs)) == 1 else 0.36
                 lo[i], hi[i] = min(cs) - half, max(cs) + half
         rounded(lo, hi, mats[M.FACE_OF[M.STICKERS[home][1]]], 0.035, turning if cells[0][ax] in layers else None)
+    return turning, axis, full
 
 
 def light(kind, at, power, size):
@@ -98,13 +100,11 @@ def aim(o, at):
     o.rotation_euler = (Vector(at) - o.location).to_track_quat("-Z", "Y").to_euler()
 
 
-def main():
+def scene(state, move, part, low):
+    """Everything in the picture. low: the table lower, so that a layer's corners can swing below the cube."""
     bpy.ops.wm.read_factory_settings(use_empty=True)
-    state = M.SOLVED if WHAT == "solved" else K.start(WHAT) if WHAT == "solve" else M.run(WHAT, check=True)
-    cube(state, TURN, float(PART))
-    # a layer turning about a level axis swings its corners below the cube: the table goes lower, or it hides them
-    level = TURN != "-" and M.move_spec(TURN)[0] != 1
-    bpy.ops.mesh.primitive_plane_add(size=200, location=(0, 0, -3.8 if level else -2.6))
+    turn = cube(state, move, part)
+    bpy.ops.mesh.primitive_plane_add(size=200, location=(0, 0, -3.8 if low else -2.6))
     bpy.context.object.data.materials.append(material("table", BACK, 0.8))
     light("AREA", (-7, -6, 11), 900, 5)
     light("AREA", (10, -7, 6), 350, 7)
@@ -123,10 +123,21 @@ def main():
     r.engine, sc.cycles.samples, sc.cycles.use_denoising = "CYCLES", int(SAMPLES), True
     r.resolution_x, r.resolution_y = int(WIDTH), int(WIDTH) * 9 // 16
     sc.view_settings.view_transform = "Standard"
-    r.image_settings.file_format, r.filepath = "PNG", os.path.abspath(OUT)
+    r.image_settings.file_format, r.use_persistent_data = "PNG", True
+    return turn
+
+
+def draw(path):
     t = time.time()
+    bpy.context.scene.render.filepath = os.path.abspath(path)
     bpy.ops.render.render(write_still=True)
-    print(f"{OUT}: drawn in {time.time() - t:.1f} s")
+    print(f"{path}: drawn in {time.time() - t:.1f} s", flush=True)
 
 
-main()
+def start(what):
+    return M.SOLVED if what == "solved" else K.start(what) if what == "solve" else M.run(what, check=True)
+
+
+if __name__ == "__main__":
+    scene(start(WHAT), TURN, float(PART), TURN != "-" and M.move_spec(TURN)[0] != 1)
+    draw(OUT)
