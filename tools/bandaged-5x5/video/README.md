@@ -78,6 +78,9 @@ and the subtitles (`.srt`, upload "With timing"). `python3 youtube.py OUTDIR ful
 its own text and subtitles. The text and subtitle files are kept in Google Drive, in Puzzles / Cubic-Solvig /
 Bandaged Cube. The videos are saved there by hand: the Drive connection takes files up to about 7 MB.
 
+`python3 youtube_he.py YTDIR OUTDIR` makes the Hebrew subtitles, titles and descriptions of all of them (the words are in
+`subtitles-he.txt` and `youtube-he.txt`; the word list was approved by Boaz, 2026-12-22).
+
 `python3 videos_page.py YTDIR OUTDIR` makes a private page (artifact) with all the finished videos: play, save to the
 phone, copy the title and description. It is https://claude.ai/artifact/QpdTkgCTg5gTa6sP6cCCAH (only Boaz can open it), with a link to
 the full video's own page, https://claude.ai/artifact/5rbLeGzR7BTSt3NUKJFtor. The realistic full video is on https://claude.ai/artifact/SHtTDWDLndMKxRTAu79xMU.
