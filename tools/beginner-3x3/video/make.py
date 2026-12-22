@@ -40,7 +40,7 @@ YELLOW_CORNERS = {p for p in M.PIECES if p[1] == 1 and M.kind(p) == "corner"}
 ALL = set(M.PIECES)
 COLOURS = {"none": set(), "centres": CENTRES, "step1": CENTRES | {p for p in WHITE if M.kind(p) == "edge"},
            "step2": CENTRES | WHITE, "step3": CENTRES | {p for p in ALL if p[1] < 1}, "step4": ALL - YELLOW_CORNERS,
-           "step5": ALL, "step6": ALL, "all": ALL}       # the pieces in colour, as in the guide's pictures
+           "step5": ALL, "step6": ALL, "all": ALL, "top": {p for p in ALL if p[1] == 1}}       # the pieces in colour, as in the guide's pictures
 
 
 CROSS = ("z2 F2", ("white", "blue"), "step1")     # the cross done but for white-blue: at the bottom front, white down
@@ -50,7 +50,18 @@ PICTURES = {                               # the guide's pictures: (turns from s
     **{name: ("z2 " + turns, ("white", "blue", "orange"), "step2") for name, turns in {
         "corners-1": M.inverse(M.CORNER_WHITE_FRONT), "corners-2": M.inverse(M.CORNER_WHITE_RIGHT),
         "corners-other-1": M.inverse(M.CORNER_WHITE_DOWN + " " + M.CORNER_WHITE_RIGHT),
-        "corners-other-2": M.TWIST}.items()}}
+        "corners-other-2": M.TWIST}.items()},
+    "layer-1": (M.inverse(M.EDGE_RIGHT), ("blue", "red"), "step3"),        # step 3; the guide's middle-1 and middle-2
+    "layer-2": (M.inverse(M.EDGE_LEFT), ("blue", "orange"), "step3"),
+    "twist-1": (M.inverse(M.TWIST), ("yellow", "blue", "red"), "top"),
+    "twist-2": (M.inverse(M.TWIST + " " + M.TWIST), ("yellow", "blue", "red"), "top")}
+TOPS = {                                   # the guide's pictures seen from above: (turns from solved, what is shown, the moves
+    "top-line": (M.inverse(M.FRU), "yellow", M.FRU, ""),       # that solve it, whose arrows: edge, corner or none)
+    "top-L": (M.inverse(M.FUR), "yellow", M.FUR, ""),
+    "top-dot": (M.inverse(M.FUR + " U " + M.FRU), "yellow", M.FUR + " U " + M.FRU, ""),
+    "top-swap": (M.inverse(M.SWAP), "cross", M.SWAP, "edge"),
+    "top-cycle-1": ("", "cross", M.CYCLE, "corner"), "top-cycle-2": ("", "cross", M.CYCLE_BACK, "corner")}
+RING = [p for p in M.PIECES if p[1] == 1 and M.kind(p) != "centre"]
 
 
 @functools.lru_cache(None)
@@ -138,6 +149,75 @@ def draw_flat(d, key, ox, oy, s):
                 d.polygon(put(q), fill=fill)
 
 
+def draw_top(d, state, shows, ox, oy, s, new=(), arrows=()):
+    """The top layer seen from above, front at the bottom; round it the side stickers, then the side centres (dots).
+    shows: yellow (only yellow, no corners), cross (no corners) or corners (all)."""
+    c = 1.12 * s
+
+    def box(x, y, w, h, fill):
+        d.rounded_rectangle((ox + (x - w / 2) * c, oy + (y - h / 2) * c, ox + (x + w / 2) * c, oy + (y + h / 2) * c),
+                            radius=0.07 * c, fill=fill)
+
+    def paint(p, n):
+        colour = M.col(state, p, n)
+        if M.kind(p) == "corner" and shows != "corners" or shows == "yellow" and colour != "yellow":
+            return GREY
+        return HEX[colour]
+    box(0, 0, 3.08, 3.08, BODY)
+    for p in [q for q in state if q[1] == 1]:
+        outlined = state[p][0] in new
+        if outlined:
+            box(p[0], p[2], 0.99, 0.99, PINK)
+        box(p[0], p[2], 0.82, 0.82, paint(p, (0, 1, 0)))
+        for n in M.normals(p):
+            if n[1] == 0:
+                x, y, long, wide = p[0] + 0.79 * n[0], p[2] + 0.79 * n[2], 0.82, 0.24
+                for grow, fill in ((0.14, PINK),) * outlined + ((0, paint(p, n)),):
+                    box(x, y, (wide if n[0] else long) + grow, (long if n[0] else wide) + grow, fill)
+    if shows != "yellow":
+        for n in ((1, 0, 0), (-1, 0, 0), (0, 0, 1), (0, 0, -1)):
+            x, y, q = ox + 2.18 * n[0] * c, oy + 2.18 * n[2] * c, 0.15 * c
+            d.ellipse((x - q, y - q, x + q, y + q), fill=HEX[M.col(state, n, n)], outline=INK, width=round(0.03 * c))
+    for a, b in arrows:
+        (ax, ay), (bx, by) = ((ox + q[0] * c, oy + q[2] * c) for q in (a, b))
+        far = math.hypot(bx - ax, by - ay)
+        ux, uy = (bx - ax) / far, (by - ay) / far
+        shift = 0.13 * c if (b, a) in arrows else 0        # a swap: two arrows side by side
+        ax, ay, bx, by = ax - uy * shift, ay + ux * shift, bx - uy * shift, by + ux * shift
+        ax, ay, bx, by = ax + ux * 0.2 * c, ay + uy * 0.2 * c, bx - ux * 0.2 * c, by - uy * 0.2 * c
+        for more, fill in ((0.035 * c, INK), (0, PINK)):
+            w, h = 0.05 * c + more, 0.17 * c + more
+            tx, ty = bx - ux * 0.28 * c, by - uy * 0.28 * c
+            d.line((ax, ay, tx, ty), fill=fill, width=round(2 * w))
+            d.polygon([(bx + ux * more * 1.6, by + uy * more * 1.6), (tx - ux * more - uy * h, ty - uy * more + ux * h),
+                       (tx - ux * more + uy * h, ty - uy * more - ux * h)], fill=fill)
+    d.text((ox, oy + 2.55 * c), "front", font=font(max(13, round(s / SS * 0.29))), fill=MUTED, anchor="mm")
+
+
+def arrows_of(moves, kind):
+    """Where these moves take the top pieces of one kind: [(from, to)]."""
+    return [(home, p) for p, (home, _) in M.run(moves).items() if M.kind(p) == kind and p[1] == 1 and home != p]
+
+
+def at_home(st, p):
+    """A top piece in its place: its colours are those of the centres round it (it may be turned)."""
+    return M.colours(st, p) == {M.col(st, n, n) for n in M.normals(p)}
+
+
+def fits(st, p):
+    return all(M.col(st, p, n) == M.col(st, n, n) for n in M.normals(p))
+
+
+def like_top(st, name):
+    """Does the cube match this picture? The picture's moves must do on it what they do there."""
+    turns, shows, moves, kind = TOPS[name]
+    up = lambda s: {p for p in RING if M.kind(p) == "edge" and M.col(s, p, (0, 1, 0)) == "yellow"}  # noqa: E731
+    if shows == "yellow":
+        return up(st) == up(M.run(turns))
+    done = M.run(moves, st)
+    return all((fits if kind == "edge" else at_home)(done, p) for p in RING if M.kind(p) == kind)
+
+
 class Real:
     """Where the realistic pictures are (set by --real)."""
     folder = None
@@ -176,7 +256,12 @@ def render(sc, move, part):
     else:
         centred(42, sc["title"], font(38, True))
     draw_cube(im, d, sc["state"], sc["colour"], move, part, sc["new"], sc["place"])
-    if sc["goal"]:
+    if sc["goal"] and "shows" in sc["goal"]:
+        g = sc["goal"]                     # seen from above: a picture of the guide, or (no state) our cube, after each turn
+        ox, oy, s = (v * SS for v in g["place"])
+        draw_top(d, g.get("state") or sc["state"], g["shows"], ox, oy, s, () if "state" in g else sc["new"], g.get("arrows", ()))
+        d.text((ox, oy - 3.5 * s), g["label"], font=font(24), fill=INK, anchor="mm")
+    elif sc["goal"]:
         draw_cube(im, d, **sc["goal"])
     if sc["moves"]:                        # the moves, the one being done in blue
         f, gap = font(34, True), 14 * SS
@@ -228,8 +313,11 @@ def outlined(words):
 
 
 def lies(st, piece):
-    """Where a piece is, and which way its white (or yellow) sticker faces."""
+    """Where a piece is, and which way its white (or yellow) sticker faces; for an edge with neither: for each of its
+    sides, where the centre of that colour is."""
     p = next(p for p, (home, _) in st.items() if home == piece)
+    if not {"white", "yellow"} & M.colours(st, p):
+        return p, {n: next(c for c in CENTRES if M.col(st, c, c) == M.col(st, p, n)) for n in M.normals(p)}
     return p, next(n for n in M.normals(p) if M.col(st, p, n) in ("white", "yellow"))
 
 
@@ -278,17 +366,27 @@ def show_picture(emit, sc, name, words):
         t0 = film(emit, 0.4, fade(old, frame(sc)))
         place, sc["place"] = sc["place"], ONE
         return t0 + film(emit, 0.6, lambda t: frame({**sc, "place": between(place, ONE, t)}))
-    turns, piece, colour = PICTURES[name]
-    st, piece = M.run(turns), outlined(" ".join(piece))
-    ours = outlined(words)
-    if lies(st, *piece) != lies(sc["state"], *ours):
-        sys.exit(f"the cube does not match picture {name}: {lies(sc['state'], *ours)}, not {lies(st, *piece)}")
+    if name in TOPS:
+        turns, shows, moves, kind = TOPS[name]
+        if not like_top(sc["state"], name):
+            sys.exit(f"the cube does not match picture {name}")
+        goal = dict(state=M.run(turns), shows=shows, arrows=arrows_of(moves, kind))
+        ours = outlined(words) if words else ()
+    elif name == "above":                  # picture above cross: our own cube, seen from above
+        goal, ours = dict(shows=words), sc["new"]
+    else:
+        turns, piece, colour = PICTURES[name]
+        st, piece = M.run(turns), outlined(" ".join(piece))
+        ours = outlined(words)
+        if lies(st, *piece) != lies(sc["state"], *ours):
+            sys.exit(f"the cube does not match picture {name}: {lies(sc['state'], *ours)}, not {lies(st, *piece)}")
+        goal = dict(state=st, colour=colour, new=piece)
     t0, place, old = 0, sc["place"], frame(sc)
     if place != LEFT:
         t0 = film(emit, 0.6, lambda t: frame({**sc, "place": between(place, LEFT, t)}))
         sc["place"] = LEFT
         old = frame(sc)
-    sc["goal"] = dict(state=st, colour=colour, new=piece, label="the guide's picture", place=PICTURE)
+    sc["goal"] = {**goal, "label": "your cube, seen from above" if name == "above" else "the guide's picture", "place": PICTURE}
     sc["new"] = ours
     return t0 + film(emit, 0.6, fade(old, frame(sc)))
 

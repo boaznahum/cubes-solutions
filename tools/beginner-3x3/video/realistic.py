@@ -68,7 +68,7 @@ def cubes(pic, K):
         return
     sc, move, part = pic.args
     yield K.cube_key(sc["state"], sc["colour"], move, part, sc["new"])
-    if sc["goal"]:
+    if sc["goal"] and "shows" not in sc["goal"]:
         yield K.cube_key(sc["goal"]["state"], sc["goal"]["colour"], new=sc["goal"].get("new", ()))
 
 

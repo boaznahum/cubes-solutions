@@ -1,0 +1,84 @@
+# Part 6: step 5, slowly. Edit, then run:  python3 make.py part6-step5.txt
+# picture above corners = our cube seen from above, it follows every turn.  picture top-cycle-1 = the guide's picture with
+# the arrows; it stops if these moves don't bring every corner home.  The solve is the story's (solve.txt, line 5).
+# All commands: README.md
+
+voice af_heart
+
+title Step 5: the yellow corners in place
+show solve_step4
+colour step4
+text Step 5, slowly. The yellow cross is done.
+wait 1.5
+colour all
+text Four corners are left.
+wait 0.5
+text Goal: each yellow corner in its own place.|It may still be turned the wrong way.
+goal 5 step5 5 keep
+text Turning them comes later, in step 6.
+wait 1
+goal off
+
+title Is a corner in its place?
+text A corner is in its place, when its colours|are the colours of the centres around it.
+wait 1.5
+picture above corners
+text Look at this corner, at the back right:|yellow, green and orange.
+outline yellow green orange
+wait 1.5
+text The centres next to it are green and orange.|So it is in its place. The other three are not.
+wait 1.5
+text Turn the whole cube,|until this corner is at the front right.
+do y
+
+title The other three go round
+picture top-cycle-1 yellow green orange
+text The front right corner stays.|The other three must go round, as the arrows show.
+wait 2
+text This way, anticlockwise, these eight moves do it.
+do U R U' L' U R' U' L
+picture above corners
+text Now every corner is in its place.|Some are turned the wrong way. That is fine.
+wait 2
+picture off
+
+title The other way round
+show solve_step5 U R U' L' U R' U' L
+picture above corners
+text On another cube, the three corners|must go the other way: clockwise.
+wait 1.5
+picture top-cycle-2 yellow green orange
+text Again, the corner at the front right is in its place, and it stays.
+wait 1.5
+text Then these eight moves. They are the same moves, backwards.
+do L' U R U' L U R' U'
+picture above corners
+text Every corner is in its place.
+wait 1
+text Not sure which way? Do the first moves.|If the corners are not in place yet, do them once more.
+wait 1
+picture off
+
+title No corner in its place
+show solve_step5 L' U R U' L U R' U' y' L' U R U' L U R' U'
+picture above corners
+text Sometimes no corner is in its place.
+wait 1.5
+text Then do the first moves once, from any side.
+do U R U' L' U R' U' L
+text Now one corner is in its place: here, at the back right.
+outline yellow green orange
+wait 1.5
+text Turn the whole cube, to bring it to the front right.|And go on as before.
+do y
+picture top-cycle-1 yellow green orange
+text Anticlockwise.
+do U R U' L' U R' U' L
+picture above corners
+text Every corner is in its place.
+wait 1
+picture off
+
+title Step 5 is done
+text The corners are in their places.|Next, the last step: turn them.
+wait 3
