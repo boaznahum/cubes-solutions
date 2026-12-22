@@ -1,6 +1,9 @@
-"""The document for YouTube: the title and the description, with links and chapter times, of every video and of the full one.
+"""What YouTube needs beside the videos: titles, descriptions (links, chapter times) and subtitles in English and Hebrew.
 
-    python3 youtube.py "OUTDIR/Titles and descriptions.txt"
+    python3 youtube.py OUTDIR
+
+Writes "Titles and descriptions.txt", and for every video and the full one PART.en.srt and PART.he.srt (YouTube: Subtitles,
+Add language, Upload file, With timing). The Hebrew is in hebrew.txt; it stops if a sentence is missing there.
 
 Times come from the scripts and the stored voice (sound/), so nothing is said or drawn; it takes a few seconds. After
 tools/bandaged-5x5/video/youtube.py.
@@ -37,10 +40,34 @@ def clock(t):
     return f"{int(t) // 60}:{int(t) % 60:02}"
 
 
+def stamp(t):
+    ms = round(t * 1000)
+    return f"{ms // 3600000:02}:{ms // 60000 % 60:02}:{ms // 1000 % 60:02},{ms % 1000:03}"
+
+
 def timed(part):
     lengths = json.load(open(os.path.join(K.HERE, "sound", part + ".json"), encoding="utf-8"))
     seconds, _, log = K.play(os.path.join(K.HERE, part + ".txt"), lengths=lengths)
-    return seconds, [(t, words) for t, kind, words in log if kind == "title"]
+    return seconds, [(t, words) for t, kind, words in log if kind == "title"], [(t, w) for t, kind, w in log if kind == "text"]
+
+
+def hebrew():
+    lines = [x for x in open(os.path.join(K.HERE, "hebrew.txt"), encoding="utf-8").read().splitlines() if x and x[0] != "#"]
+    return dict(zip(lines[::2], lines[1::2]))
+
+
+def subtitles(out, name, said, length):
+    """said = [(second, English)]. The marks round each Hebrew line keep it right to left, with the full stop on the left."""
+    he, mark = hebrew(), "\u200f"
+    missing = [w for _, w in said if w not in he]
+    if missing:
+        sys.exit("hebrew.txt has no line for: " + "\n".join(missing))
+    for lang in ("en", "he"):
+        with open(os.path.join(out, f"{name}.{lang}.srt"), "w", encoding="utf-8", newline="\n") as f:
+            for i, (t, w) in enumerate(said):
+                end = min(said[i + 1][0] if i + 1 < len(said) else length, t + 12) - 0.05
+                lines = w.split("|") if lang == "en" else [mark + x + mark for x in he[w].split("|")]
+                f.write(f"{i + 1}\n{stamp(t)} --> {stamp(end)}\n" + "\n".join(lines) + "\n\n")
 
 
 def chapters(titles, length):
@@ -61,20 +88,23 @@ def entry(name, title, lines):
 
 
 def main(out):
+    os.makedirs(out, exist_ok=True)
     times = [timed(part) for part, _ in PARTS]
-    starts = [sum(s for s, _ in times[:i]) for i in range(len(PARTS))]
-    total = sum(s for s, _ in times)
+    starts = [sum(x[0] for x in times[:i]) for i in range(len(PARTS))]
+    total = sum(x[0] for x in times)
     text = [entry(f"THE FULL VIDEO ({clock(total)}), full-real.mp4", "How to solve the 3x3 cube: the full solution, step by step", [
         "The whole beginner solution of the 3x3 cube, layer by layer: first the story in short, then every step slowly, "
         "with every case.", "", *GUIDE, "", "Chapters", *[f"{clock(t)} {name}" for t, (_, name) in zip(starts, PARTS)], "", TAGS])]
-    for i, ((part, _), (title, anchor, about), (length, titles)) in enumerate(zip(PARTS, ABOUT, times), 1):
+    for i, ((part, _), (title, anchor, about), (length, titles, said)) in enumerate(zip(PARTS, ABOUT, times), 1):
+        subtitles(out, part + "-real", said, length)
         lines = [about, "", *GUIDE, *([f"This step in the guide: {URL}#{anchor}"] if anchor else []), *chapters(titles, length),
                  "", "The other videos in this series",
                  *[f"Video {j}: {a[0]}" for j, a in enumerate(ABOUT, 1) if j != i], "", TAGS]
         text.append(entry(f"VIDEO {i} ({clock(length)}), {part}-real.mp4", f"How to solve the 3x3 cube: {title}", lines))
-    with open(out, "w", encoding="utf-8", newline="\r\n") as f:
+    subtitles(out, "full-real", [(start + t, w) for start, x in zip(starts, times) for t, w in x[2]], total)
+    with open(os.path.join(out, "Titles and descriptions.txt"), "w", encoding="utf-8", newline="\r\n") as f:
         f.write("\n\n".join(text))
-    print(f"wrote {out}: {len(text)} videos, {clock(total)} in all")
+    print(f"wrote {out}: titles, descriptions and subtitles of {len(text)} videos, {clock(total)} in all")
 
 
 if __name__ == "__main__":

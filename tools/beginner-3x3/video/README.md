@@ -37,7 +37,7 @@ Needs `pip install pillow numpy onnxruntime bpy`, `ffmpeg`, node and npm (the vo
 | `check.py` | checks: every turn ends as the cube after it; the realistic cube shows the right colours; a sheet of a finished video |
 | `stills.py` | every scene of a script on sheets, in seconds, without voice: look before making the video |
 | `full.py` | joins the seven finished parts into the full video, with a chapter for each |
-| `youtube.py` | the document with the title, description and chapters of every video |
+| `youtube.py`, `hebrew.txt` | the titles, descriptions and chapters of every video, and its subtitles in English and Hebrew: `python3 youtube.py youtube` writes `youtube/` |
 | `speed.py` | how long Blender needs for one picture |
 | `make_real_pc.py` | the realistic videos on Boaz's Windows computer with its NVIDIA card |
 | `sound/`, `fonts/` | the voice of each finished script, with the seconds of every sentence (written by `make.py`); the letters |
