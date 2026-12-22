@@ -47,6 +47,7 @@ guides/                     the puzzle guides website
 tools/                      working scripts that are not part of the website
   polaris-cube/             searches and drawings for the Polaris Cube (see its README)
   bandaged-5x5/photos/      Boaz's photos of his bandaged 5x5 (resized, no EXIF)
+  beginner-3x3/video/       the 3x3 videos: script files and the tools that make them (see its README)
 ```
 Plain HTML and CSS, no build step. GitHub Pages serves the `main` branch root (the `.nojekyll` file turns off Jekyll).
 

@@ -1,0 +1,9 @@
+# A short realistic sample: step 2 of the story, to judge the look.  python3 realistic.py sample-step2.txt CUBES_DIR 0/4 --half
+voice af_heart
+show solve_step1
+colour step1
+title Step 2: the white corners
+text Goal: the four white corners in place.|Then the whole white layer is done.
+goal 2 step2 5
+play 2 5
+wait 1

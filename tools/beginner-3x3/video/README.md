@@ -1,0 +1,45 @@
+# 3x3 beginner videos
+
+The videos of the guide `guides/beginner-3x3/`, made as the bandaged 5x5 ones (branch `claude/affectionate-shannon-ic7x4a`,
+`tools/bandaged-5x5/video/`: its `PRINCIPLES.md` holds Boaz's rules for a video). A video is one small text file and one command:
+
+1. Edit the script, e.g. `part1-story.txt`: the texts, the times, the moves.
+2. `python3 make.py part1-story.txt` writes `part1-story.mp4` with the drawn cube: quick, to judge the story.
+3. Only when the story is approved, the realistic cube: `python3 realistic.py part1-story.txt CUBES_DIR 0/4 --half` (and 1/4,
+   2/4, 3/4 at the same time), then `python3 make.py part1-story.txt --real CUBES_DIR --half` writes `part1-story-real.mp4`.
+   Same script, voice and timing.
+
+Needs `pip install pillow numpy onnxruntime bpy`, `ffmpeg`, node and npm (the voice downloads about 120 MB from npm once).
+
+| Command | What it does |
+|---|---|
+| `voice af_heart` | who speaks (first line); leave it out for no voice |
+| `title TEXT` / `text TEXT` | the line on top / what we say: subtitle and voice (`\|` = new line) |
+| `card TEXT\|TEXT`, `card off` | big words beside the cube, in place of the title |
+| `show solved` / `show solve` / `show solve_step2` | the solved cube / the scramble of `solve.txt` / its cube after step 2; turns can follow |
+| `colour step1` ... `step6`, `all` | what is in colour; the rest is grey, as in the guide |
+| `outline centres` / `edges` / `corners` / `yellow blue red` / `none` | an orange outline on these pieces, until the next `text` |
+| `wait 3` | hold the picture 3 seconds (longer if the voice needs it) |
+| `goal 2 step2 5` | the cube splits in two; on the right the goal of step 2 fades in (5 seconds), then shrinks beside the cube |
+| `play 2 4` | the whole of step 2 of `solve.txt` in about 4 seconds, moves not written; ends by merging the two cubes |
+| `speed 1`, then `do U R U' R'` | these moves, 1 second each, written under the cube |
+
+| File | What it is |
+|---|---|
+| `solve.txt` | one whole solve, a line per step, by the guide's own method; `python3 solve.py 506` writes it, `--pick` finds short ones |
+| `make.py` | script to video |
+| `realistic.py` | the Blender cube of the guide's pictures (`../real3d_guide.py`), with turning layers |
+| `voice.py` | the voice (the same file as the 5x5's) |
+| `check.py` | checks: every turn ends as the cube after it; the realistic cube shows the right colours; a sheet of a finished video |
+| `speed.py` | how long Blender needs for one picture |
+
+## Plan
+
+- **Part 1, the story** (`part1-story.txt`): waiting for Boaz's review of the story line.
+- **Parts 2 to 7**: one slow video per step (white cross, white corners, middle layer, yellow cross, yellow corners in place,
+  turn the yellow corners). Real colours all the time, the moves written and then done, every case of the guide. For each
+  case first the guide's picture and how to recognise it, then the turn (Boaz, 2026-12-22, about the 5x5 videos).
+- **The full video**: all parts joined. Then titles, descriptions, subtitles and thumbnails for YouTube.
+
+Rules: follow the guide, only its sequences; nothing on the website and no upload before Boaz says so; the drawing runs here,
+not on GitHub Actions (Boaz, 2026-12-22); no video says how things were checked. The `.mp4` files are not in git yet.
