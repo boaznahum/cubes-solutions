@@ -217,7 +217,8 @@ def page(a):
 LABEL = {1: ("S", "occupied"), 2: ("W", "occupied"), 3: ("L", ""), 4: ("L2", ""), 5: ("W2", "free"), 6: ("U", ""), 7: ("S2", "free"),
          8: ("Y", "")}
 LABEL |= {50 + n: (LABEL[n][0], "occupied") for n in (5, 7)}      # 55, 57: Pictures 5 and 7 although the opposite is occupied
-ORDERS = ["5 7 1 2 3 4 6 8", "1 2 3 4 5 6 7 8 55 57", "5 7 1 2 3 4 6 8 55 57", "5 7 1 2 3 4 55 57 6 8", "1 2 3 5 7 4 6 8 55 57"]
+ORDERS = ["5 7 1 2 3 4 6 8", "1 2 3 4 5 6 7 8 55 57", "5 7 1 2 3 4 6 8 55 57", "5 7 1 2 3 4 55 57 6 8", "1 2 3 5 7 4 6 8 55 57",
+          "3 4 5 7 1 2 6 8 55 57", "5 7 3 4 1 2 6 8 55 57"]       # Picture 4 as soon as Picture 3 is blocked
 
 
 def labels(a):

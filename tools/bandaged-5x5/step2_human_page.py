@@ -1,8 +1,9 @@
 """Step 2 as a page a person can follow (Boaz, 2026-12-22): PREVIEW page, not yet the guide. One flat list,
 each title says what must be free (Boaz: "just add to each picture", no groups, no new numbers): both are free (the slot the
 tile goes to and its opposite, on the opposite face), so the move is simple (5, 7), or the opposite is occupied, so the move
-must preserve it (1, 2); 3 for either; 4, 6, 8 only when nothing else goes. A turn that won't go is undone (the undo is
-printed). Tested as step2_two_free.py labels, order "5 7 1 2 3 4 6 8 55 57".
+must preserve it (1, 2); 3 for either, 4 when 3 is blocked; 6, 8 only when nothing else goes. A turn that won't go is undone (the undo is
+printed). Tested as step2_two_free.py labels, orders "5 7 1 2 3 4 6 8 55 57" and
+"5 7 3 4 1 2 6 8 55 57".
     VENV/bin/python tools/bandaged-5x5/step2_human_page.py OUTDIR            # realistic pictures (real3d_guide.py)
     python3 tools/bandaged-5x5/step2_human_page.py OUTDIR plain              # quick, flat pictures
     ... OUTDIR [plain] 1R 1L                                                 # only these pictures
@@ -37,7 +38,8 @@ PICS = {
     "3": ("L", "Lying across, the opposite is free or occupied", "The tile lies across the front, in the second row from the "
           "bottom, at one edge. The destination is <strong>not in front</strong>. It is round the corner of the other edge: on "
           "the side, in the slot nearest the front.", ("left",), (None, None), (2,)),
-    "4": ("L2", "Lying across, " + ONLY, "The tile lies as in Picture 3. Another tile may come down.", ("left",),
+    "4": ("L2", "Lying across, when Picture 3 is blocked", "The tile lies as in Picture 3 and goes to the same slot, but these "
+          "moves take another way there. Another tile may come down, so don't do this picture twice in a row.", ("left",),
           ("y2 F' d' F y2 Lw Fw' r Fw Lw'", "y2 F d F' y2 Rw' Fw l' Fw' Rw"), (3,)),
     "5": ("W2", "Flat on white, both are free", "The tile lies as in Picture 2: its end right under the destination. There is "
           "nothing to preserve, so the move is simple.", "A1", None, (1,)),
@@ -53,7 +55,9 @@ PICS = {
 
 
 # the same tile, the other state of the opposite slot (Boaz, 2026-12-22: is there an "occupied" with no similar "free"?)
-PARTNER = {"1": ("Both are free?", "7"), "7": ("The opposite is occupied?", "1"),
+FIRST = "First try the other pictures, at every free slot."
+PARTNER = {"3": ("A turn won't go?", "4"), "4": ("Always try Picture 3 first.", "3"), "6": (FIRST, ""), "8": (FIRST, ""),
+           "1": ("Both are free?", "7"), "7": ("The opposite is occupied?", "1"),
            "2": ("Both are free?", "5"), "5": ("The opposite is occupied?", "2")}
 
 
@@ -133,7 +137,8 @@ def page():
         out = [f'<h3 id="p{num}"><span class="n">{num}</span>{html.escape(title)}</h3>']
         if num in PARTNER:
             ask, other = PARTNER[num]
-            out.append(f'<p class="partner">{ask} Use <a href="#p{other}">Picture {other}</a>.</p>')
+            use = f' Use <a href="#p{other}">Picture {other}</a>.' if ask.endswith("?") else ""
+            out.append(f'<p class="partner">{ask.replace("Picture 3", """<a href="#p3">Picture 3</a>""")}{use}</p>')
         out += [f"<p>{see}</p>"] if see else []
         out.append('<div class="two">')
         for k, side in enumerate(("right", "left")):
@@ -160,13 +165,13 @@ def page():
 <ul>
 <li><strong>Both are free:</strong> Pictures <a href="#p5">5</a> and <a href="#p7">7</a>. </li>
 <li><strong>The opposite is occupied:</strong> Pictures <a href="#p1">1</a> and <a href="#p2">2</a>.</li>
-<li><strong>Free or occupied:</strong> Picture <a href="#p3">3</a>. Only here the destination is not in front: turn the whole cube until it is on the right or left side, in the slot nearest the front.</li>
+<li><strong>Free or occupied:</strong> Picture <a href="#p3">3</a>. Only here the destination is not in front: turn the whole cube until it is on the right or left side, in the slot nearest the front. If it is blocked: Picture <a href="#p4">4</a>.</li>
 </ul></li>
 <li>Turn the bottom two layers (<code>Dw</code>), up to a full round, until a tile lies as in the picture.</li>
 <li>Do the moves. One more tile is up (sometimes two). Start again at 1.</li>
 <li><strong>No tile lies like that?</strong> Try the next picture, or another free slot. (A tile that stands right under the free slot can't go up there. It can go to a free slot on the other side of a centre.)</li>
 <li><strong>A turn won't go?</strong> Another tile blocks it. Undo as written under the picture. Then also try the next picture, or another free slot.</li>
-<li><strong>None of these goes, at any free slot?</strong> Do the first of Pictures <a href="#p4">4</a>, <a href="#p6">6</a> and <a href="#p8">8</a> that goes, once. Start again at 1. If you come here again, don't do the same one twice in a row.</li>
+<li><strong>None of these goes, at any free slot?</strong> Do Picture <a href="#p6">6</a>, or if it doesn't go, Picture <a href="#p8">8</a>. Once, then start again at 1. If you come here again, don't do the same one twice in a row.</li>
 <li><strong>Still nothing?</strong> This is rare. Do Picture 5 or 7 although the opposite is occupied. The opposite tile comes down. Start again at 1.</li>
 </ol>
 <p>Done when all 8 tiles are up.</p>
