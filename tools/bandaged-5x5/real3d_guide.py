@@ -188,12 +188,12 @@ def picture(key):
         img = Image.alpha_composite(out, img) if out else img
         res = (img, -rx, -ry, 2 * rx, 2 * ry)
     else:                                               # the bottom face; s = the guide's cell size
-        span = 5.1                                      # the face alone: the side tiles stand out round it
+        span = 4.98                                     # the face alone: the side tiles stand out round it
         w = h = round(span * s * SS)
         setup("bottom", span, w, h)
         build_cube(st, fills)
         img = draw()
-        res = (img, -0.05 * s, -0.05 * s, span * s, span * s)
+        res = (img, 0.01 * s, 0.01 * s, span * s, span * s)
     print(f"  drawn: {view} {len(plates)} hidden faces, {res[0].size}", flush=True)
     CACHE[key] = res
     return res
