@@ -149,6 +149,12 @@ def page(names):
     main = "<main" + intro[:h1] + "\n" + note + intro[h1:] + body[start:end] + "</main>\n"
     for svg, jpg in names.items():
         main = re.sub(r'img/' + re.escape(svg) + r'\?v=\w+', jpg, main)
+    # The guide's alt text describes what only its own pictures draw (floating faces, red and cyan outlines).
+    main = re.sub(r"(<img src=\"s2l-[^\"]+\" alt=\"[^\"]*?); the left, back and bottom faces float next to it\.",
+                  r"\1.", main)
+    main = re.sub(r" red outlines show where another tile would block; cyan outlines show the empty places\.", "",
+                  main)
+    main = main.replace("have an orange outline;", "have an orange rim.")
     main = main.replace('<a class="print-btn" href="cheat-sheet.html">Cheat sheet</a>', "")
     main = main.replace('<a href="../">', '<a href="https://boaznahum.github.io/cubes-solutions/guides/">', 1)
     head = re.sub(r'<link rel="canonical"[^>]*>\n?', "", head.replace("../assets/", ""))
