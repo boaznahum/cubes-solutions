@@ -7,9 +7,6 @@ on:
       tiles:
         description: "Your cube: paste the line from the tap page"
         required: true
-  push:       # TEST
-    branches: ["claude/affectionate-shannon-ic7x4a"]      # TEST
-    paths: [".github/workflows/cube-video.yml"]      # TEST
 permissions:
   contents: read
 jobs:
@@ -26,7 +23,7 @@ jobs:
           ref: claude/affectionate-shannon-ic7x4a      # the video tools live on this branch
       - name: Read your cube
         env:
-          TILES: ${{ inputs.tiles || 'B12 B22 blue; R14 R24 blue; B14 B24 red; R12 R22 red; L14 L24 green; R54 R44 green; F12 F22 orange; D14 D24 orange' }}
+          TILES: ${{ inputs.tiles }}
         run: |
           python3 -m venv ~/venv
           ~/venv/bin/pip install -q pillow numpy onnxruntime
@@ -40,7 +37,7 @@ jobs:
           restore-keys: voice-
       - name: Make the video
         env:
-          TILES: ${{ inputs.tiles || 'B12 B22 blue; R14 R24 blue; B14 B24 red; R12 R22 red; L14 L24 green; R54 R44 green; F12 F22 orange; D14 D24 orange' }}
+          TILES: ${{ inputs.tiles }}
         run: |
           ~/venv/bin/python my_cube.py --tiles "$TILES"
           mv tapped-cube-step2.mp4 cube-video.mp4
