@@ -1,0 +1,137 @@
+"""The videos with the realistic cube: make.py's cube replaced by pictures of real3d.py's Blender cube.
+
+    python3 realistic.py part1-story.txt CUBES_DIR --count       # how many pictures it needs, and how many are missing
+    python3 realistic.py part1-story.txt CUBES_DIR               # draws the missing ones (a stopped run goes on)
+    python3 realistic.py part1-story.txt CUBES_DIR 0/3           # the same, shared by 3 runs: 0/3, 1/3 and 2/3
+    python3 make.py part1-story.txt --real CUBES_DIR             # then the video: part1-story-real.mp4
+
+Same script, same voice, same timing as the drawn video; only the cube looks different. Each picture is one cube on a
+clear background, named after what it shows, so the same cube is drawn once for all places and all videos.
+"""
+import functools
+import hashlib
+import math
+import os
+import sys
+
+from PIL import Image, ImageDraw, ImageEnhance, ImageFilter
+
+SIZE, SAMPLES = 640, 24                   # pixels and quality of one cube picture
+VIEW = 9.6                                # how many cubies wide that picture is (room for a turning corner)
+SCALE = VIEW * math.sqrt(1.5)             # its width on the screen, for make.py's size 1
+
+
+def cube_key(K, state, colour, move=None, part=0.0, new=(), extra=()):
+    """All that decides how the cube looks: (tiles, turn, how far); a tile is (cells, side, colour or None, outlined)."""
+    if move and part >= 1:
+        state, move = K.M.apply(state, move), None
+    if not move or part <= 0:
+        move, part = None, 0.0
+    ts = []
+    for cells, n, home in K.tiles(state):
+        hp, hn = K.M.STICKERS[home]
+        ts.append((tuple(cells), tuple(n), K.M.FACE_OF[hn] if hp in K.COLOURS[colour] or hp in extra else None, hp in new))
+    return tuple(sorted(ts, key=lambda t: t[:2])), move, round(part, 4)
+
+
+def file_of(folder, key):
+    return os.path.join(folder, hashlib.sha1(repr((key, SIZE, SAMPLES)).encode()).hexdigest()[:16] + ".png")
+
+
+@functools.lru_cache(48)
+def loaded(path, px):
+    im = Image.open(path).convert("RGBA")
+    bright = ImageEnhance.Brightness(im.convert("RGB")).enhance(1.12)
+    bright.putalpha(im.getchannel("A"))
+    return bright.resize((px, px), Image.LANCZOS)
+
+
+@functools.lru_cache(4)
+def background(w, h):
+    """A plain grey table, lighter towards the reader."""
+    im = Image.new("RGB", (1, h))
+    for y in range(h):
+        im.putpixel((0, y), tuple(round(a + (b - a) * y / h) for a, b in zip((196, 195, 192), (240, 239, 236))))
+    return im.resize((w, h))
+
+
+@functools.lru_cache(16)
+def shade(px):
+    m = Image.new("L", (px, px // 3), 0)
+    ImageDraw.Draw(m).ellipse((px * 0.14, px * 0.07, px * 0.86, px * 0.26), fill=95)
+    return m.filter(ImageFilter.GaussianBlur(px * 0.03))
+
+
+def paste(K, folder, im, ox, oy, s, key):
+    """The cube with its middle at (ox, oy), as big as make.py draws it at size s."""
+    px = round(SCALE * s)
+    m = shade(px)
+    im.paste((70, 68, 64), (round(ox - px / 2), round(oy + 0.40 * px - m.height / 2)), m)
+    c = loaded(file_of(folder, key), px)
+    im.paste(c, (round(ox - px / 2), round(oy - px / 2)), c)
+
+
+def cubes(pic, K):
+    """Every cube a frame shows (a frame is a make.render or a make.mix of two)."""
+    if pic.func is K.mix:
+        for p in pic.args[:2]:
+            yield from cubes(p, K)
+        return
+    sc, move, part = pic.args
+    yield cube_key(K, sc["state"], sc["colour"], move, part, sc["new"], sc["extra"])
+    for c in (sc["goal"], sc["inset"]):
+        if c:
+            yield cube_key(K, c["state"], c["colour"], new=c.get("new", ()), extra=c.get("extra", ()))
+
+
+def draw_missing(R, folder, missing):
+    """R: the module real3d."""
+    by_turn = {}
+    for key in missing:
+        by_turn.setdefault(key[:2], []).append(key)
+    done = 0
+    for (ts, move), keys in by_turn.items():
+        turning, axis, full = R.scene(ts, move or "-", 0, True)
+        R.close_up(VIEW)
+        for key in keys:
+            turning.rotation_euler[axis] = full * key[2]
+            path = file_of(folder, key)
+            R.draw(path[:-4] + ".part.png")
+            os.replace(path[:-4] + ".part.png", path)
+            done += 1
+            print(f"cube {done} of {len(missing)}", flush=True)
+
+
+def main():
+    script, folder = os.path.abspath(sys.argv[1]), sys.argv[2]
+    count, sys_args = "--count" in sys.argv, [a for a in sys.argv[1:] if a != "--count"]
+    os.makedirs(folder, exist_ok=True)
+    sys.argv = ["real3d.py", os.devnull, "solved", "-", "0", str(SIZE), str(SAMPLES)]
+    if count:
+        sys.argv = ["make.py", os.devnull]
+        import make as K
+    else:
+        import real3d as R
+        K = R.K
+    K.SCRIPT = script
+    need, frames = {}, [0]
+
+    def look(pic, n):
+        frames[0] += n
+        for key in cubes(pic, K):
+            need[key] = None
+    K.VOICE_OFF = True                     # the turns are the same with and without the voice
+    K.play(look)
+    missing = [k for k in need if not os.path.exists(file_of(folder, k))]
+    print(f"{frames[0]} frames without the voice; {len(need)} cube pictures, {len(missing)} missing", flush=True)
+    if count:
+        return
+    if len(sys_args) > 2:                  # this run's share, whole turns together
+        i, n = map(int, sys_args[2].split("/"))
+        turns = list(dict.fromkeys(k[:2] for k in need))
+        mine = set(turns[i::n])
+        missing = [k for k in missing if k[:2] in mine]
+    draw_missing(R, folder, missing)
+
+if __name__ == "__main__":
+    main()

@@ -62,6 +62,9 @@ def rounded(lo, hi, mat, bevel, parent):
 
 
 def cube(state, move, part):
+    """state: a state of the model, or a list of tiles (cells, side, colour letter or None = grey, outlined)."""
+    if len(state) == M.NS:
+        state = [(c, n, M.FACE_OF[M.STICKERS[home][1]], False) for c, n, home in K.tiles(state)]
     ax, layers, k = M.move_spec(move) if move != "-" else (0, frozenset(), 0)
     turning = bpy.data.objects.new("turning", None)
     bpy.context.collection.objects.link(turning)
@@ -73,8 +76,14 @@ def cube(state, move, part):
     for p in M.POSITIONS:
         rounded([c - 0.492 for c in p], [c + 0.492 for c in p], body, 0.07, turning if p[ax] in layers else None)
     rounded([-1.4] * 3, [1.4] * 3, body, 0.1, None)
+    ring = bpy.data.materials.new("ring")          # an outlined tile: an orange frame round its foot
+    ring.use_nodes = True
+    b = next(n for n in ring.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
+    b.inputs["Base Color"].default_value = linear("#ff8a00")
+    b.inputs["Emission Color"].default_value, b.inputs["Emission Strength"].default_value = linear("#ff8a00"), 0.6
     mats = {f: material(f, c, 0.42, 0.15) for f, c in PLASTIC.items()}
-    for cells, n, home in K.tiles(state):
+    mats[None] = material("grey", "#aaa8a2", 0.5)
+    for cells, n, colour, outlined in state:
         lo, hi = [0] * 3, [0] * 3
         for i in range(3):
             if n[i]:
@@ -84,7 +93,12 @@ def cube(state, move, part):
                 cs = [c[i] for c in cells]
                 half = 0.40 if max(map(abs, cs)) == 2 and len(set(cs)) == 1 else 0.36
                 lo[i], hi[i] = min(cs) - half, max(cs) + half
-        rounded(lo, hi, mats[M.FACE_OF[M.STICKERS[home][1]]], 0.035, turning if cells[0][ax] in layers else None)
+        parent = turning if cells[0][ax] in layers else None
+        rounded(lo, hi, mats[colour], 0.035, parent)
+        if outlined:
+            a = [x - 0.1 if not k else min(0.47 * k, 0.53 * k) + cells[0][i] for i, (x, k) in enumerate(zip(lo, n))]
+            b = [x + 0.1 if not k else max(0.47 * k, 0.53 * k) + cells[0][i] for i, (x, k) in enumerate(zip(hi, n))]
+            rounded(a, b, ring, 0.02, parent)
     return turning, axis, full
 
 
@@ -125,6 +139,15 @@ def scene(state, move, part, low):
     sc.view_settings.view_transform = "Standard"
     r.image_settings.file_format, r.use_persistent_data = "PNG", True
     return turn
+
+
+def close_up(view):
+    """A square picture of the cube alone on a clear background, view cubies wide, the cube's middle in its middle."""
+    sc, cam = bpy.context.scene, bpy.context.scene.camera
+    bpy.data.objects["Plane"].visible_camera = False        # it still throws light back on the cube
+    aim(cam, (0, 0, 0))
+    cam.data.lens = 36 * cam.location.length / view
+    sc.render.film_transparent, sc.render.resolution_y = True, sc.render.resolution_x
 
 
 def draw(path):

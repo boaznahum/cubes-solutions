@@ -2,6 +2,7 @@
 
     python3 make.py step1.txt            # writes step1.mp4 next to it
     python3 make.py step1.txt --check    # only checks the moves, no video
+    python3 make.py step1.txt --real DIR           # with the realistic cube (see realistic.py): step1-real.mp4
     python3 make.py step1.txt --voice af_heart     # the texts read aloud (voice.py)
 
 Needs Pillow and ffmpeg. Every turn is checked on ../../../guides/bandaged-5x5/model.py.
@@ -19,12 +20,15 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "..", "..", "guides", "bandaged-5x5"))
 SCRIPT, CHECK = os.path.abspath(sys.argv[1]), "--check" in sys.argv
 VOICE = sys.argv[sys.argv.index("--voice") + 1] if "--voice" in sys.argv else None
+VOICE_OFF = False                         # realistic.py: count the pictures without the voice
+REAL = sys.argv[sys.argv.index("--real") + 1] if "--real" in sys.argv else None      # the folder of realistic.py
 SAID = []                                 # (when, wav file) of every text read aloud
 sys.argv = sys.argv[:1]
 import figures as G  # noqa: E402  (the guide's own lists of what is grey in each step)
 import model as M  # noqa: E402
 
 W, H, FPS, SS = 1280, 720, 30, 2          # SS: drawn this much bigger, then shrunk (smooth edges)
+OW, OH = (1920, 1080) if REAL else (W, H)          # the size of the video
 BG, INK, MUTED, BODY, HOT = "#fbfaf7", "#1f1f1c", "#6b6a64", "#26262a", "#1f62c8"
 HEX = {"U": "#f2d21b", "D": "#ffffff", "F": "#2f7fd0", "B": "#2fa35f", "R": "#d8312c", "L": "#f08236"}
 GREY = "#a9a7a0"
@@ -107,6 +111,17 @@ def draw_cube(d, state, colour, move=None, part=0.0, new=(), place=ONE, label=""
     extra: more pieces in colour. marks: (colour, cells) outlines at fixed places.
     arrows: pairs of tile places (face, side) that swap, or of positions: a small piece and where it goes."""
     ox, oy, s = place
+    if REAL:                               # the realistic cube, drawn before by realistic.py
+        import realistic
+        if lines or shadow or marks or arrows:
+            sys.exit("the realistic cube has no lines, shadow faces, marks or arrows yet")
+        realistic.paste(sys.modules[__name__], REAL, d._image, ox * SS, oy * SS, s * SS,
+                        realistic.cube_key(sys.modules[__name__], state, colour, move, part, new, extra))
+        small = font(max(12, round(s * 0.48)))
+        d.text(((ox - 3.6 * s) * SS, (oy + 4.6 * s) * SS), "front", font=small, fill="#4a4944", anchor="mm")
+        if label:
+            d.text((ox * SS, (oy - 5.9 * s) * SS), label, font=F_LABEL, fill=INK, anchor="mm")
+        return
 
     def proj(v):
         x, y, z = v
@@ -248,6 +263,9 @@ def frame(sc, move=None, part=0.0):
 
 def render(sc, move, part):
     im = Image.new("RGB", (W * SS, H * SS), BG)
+    if REAL:
+        import realistic
+        im.paste(realistic.background(W * SS, H * SS))
     d = ImageDraw.Draw(im)
     if sc["card"]:                         # the opening: big words beside the cube, in place of the title
         rows = sc["card"].split("|")
@@ -279,7 +297,7 @@ def render(sc, move, part):
         centred(d, 622, sc["note"], F_SMALL, HOT, features=["-calt"])     # a link: 5x5, not 5×5
     for i, ln in enumerate(sc["text"].split("|")):
         centred(d, 653 + 36 * i, ln, F_TEXT)
-    return im.resize((W, H), Image.LANCZOS).tobytes()
+    return im.resize((OW, OH), Image.LANCZOS).tobytes()
 
 
 def solve_line(step):
@@ -494,7 +512,7 @@ def drawn(pic):
 
 
 def mix(a, b, t):
-    a, b = (Image.frombytes("RGB", (W, H), drawn(x)) for x in (a, b))
+    a, b = (Image.frombytes("RGB", (OW, OH), drawn(x)) for x in (a, b))
     return Image.blend(a, b, t).tobytes()
 
 
@@ -604,7 +622,7 @@ def play(emit):
         if cmd in ("title", "text", "colour"):
             if cmd == "title":
                 secs = finish()
-            if cmd == "text" and speaker:
+            if cmd == "text" and speaker and not VOICE_OFF:
                 import voice
                 secs = finish()
                 wav, length = voice.speak(arg, speaker)
@@ -724,7 +742,7 @@ def play(emit):
 if __name__ == "__main__":
     length = play(None)
     if not CHECK:
-        out = os.path.splitext(SCRIPT)[0] + ".mp4"
+        out = os.path.splitext(SCRIPT)[0] + ("-real.mp4" if REAL else ".mp4")
         sound = []
         if SAID:
             import voice
@@ -732,7 +750,7 @@ if __name__ == "__main__":
             voice.track(SAID, length, wav)
             sound = ["-i", wav, "-c:a", "aac", "-b:a", "96k"]
         ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s",
-                               f"{W}x{H}", "-r", str(FPS), "-i", "-", *sound, "-c:v", "libx264", "-crf", "24", "-pix_fmt",
+                               f"{OW}x{OH}", "-r", str(FPS), "-i", "-", *sound, "-c:v", "libx264", "-crf", "24", "-pix_fmt",
                                "yuv420p", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
         play(lambda pic, n: FRAMES.append((pic, n)))
         with multiprocessing.get_context("fork").Pool() as pool:
