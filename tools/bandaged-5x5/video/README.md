@@ -68,3 +68,7 @@ Not on the website yet.
 and the subtitles (`.srt`, upload "With timing"). `python3 youtube.py OUTDIR full` joins the nine videos into one, with
 its own text and subtitles. The text and subtitle files are kept in Google Drive, in Puzzles / Cubic-Solvig /
 Bandaged Cube. The videos are saved there by hand: the Drive connection takes files up to about 7 MB.
+
+`python3 videos_page.py YTDIR OUTDIR` makes a private page (artifact) with all the finished videos: play, save to the
+phone, copy the title and description. It is https://claude.ai/artifact/QpdTkgCTg5gTa6sP6cCCAH (only Boaz can open it).
+`node videos_page_check.js OUTDIR shot.png` checks that every video saves whole.
