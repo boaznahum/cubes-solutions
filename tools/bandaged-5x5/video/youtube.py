@@ -94,8 +94,9 @@ def one(part):
         extra = open(os.path.join(K.HERE, "part3-step2-links.txt"), encoding="utf-8").read().split("\n\n")[-1]
         lines += ["", extra.strip()]
     if len(chapters) >= 3:
-        lines += ["", "Chapters", *[f"{clock(t)} {w}" for t, w in chapters]]
-    lines += ["", "All the videos, in order"] + [p[1].replace(" ", ". ", 1) for p in PARTS] + ["", TAGS]
+        lines += ["", "Chapters of this video", *[f"{clock(t)} {w}" for t, w in chapters]]
+    lines += ["", "The other videos in this series"]    # "Video 2: ...", so it can't be read as chapters
+    lines += ["Video " + p[1].replace(" ", ": ", 1) for p in PARTS if p[0] != name] + ["", TAGS]
     said = [(t, w) for t, cmd, w in log if cmd == "text"]
     write(label, f"Bandaged 5x5 cube: {title}", "\n".join(lines), said, script(log), length)
     return f"{label}: {clock(length)}, {len(chapters)} chapters, {len(said)} subtitles"
