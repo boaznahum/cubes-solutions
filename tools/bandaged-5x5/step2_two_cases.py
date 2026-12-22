@@ -20,15 +20,14 @@ G.OUT = os.path.join(OUT, "img")
 G.SHADOW_D = 4.2
 SLOT = {M.tile_place(t[0]): t for t in M.EDGE_TILES}      # ("F", "R") -> (edge half position, X-centre position)
 S = 17
-PLACE = {("A", 1): "W2", ("A", 2): "S2", ("B", 1): "W", ("B", 2): "S",
-         ("C", 1): "W2", ("C", 2): "S2"}        # 1 flat on white, 2 standing; C: A's moves in B (the opposite tile comes down)
+PLACE = {("A", 1): "W2", ("A", 2): "S2", ("B", 1): "W", ("B", 2): "S"}        # 1 flat on white, 2 standing
 
 
 def state(case, num, k):
     """The moves and a cube for the picture: 7 tiles up in case B, 6 in case A (the opposite slot free too)."""
     see, mv = F.PLACES[PLACE[case, num]][k]
     keep = F.PLACES[PLACE["B", num]][k][1]                # the longer moves leave the opposite slot as it is
-    if case in "BC":                                      # the same cube: only the opposite slot's tile is up
+    if case == "B":
         return see, mv, M.run(T.inv(keep))
     opp = "LR"[k]                                         # its letter as seen from the back
     best = None

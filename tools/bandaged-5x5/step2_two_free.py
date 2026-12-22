@@ -10,7 +10,8 @@ step2_five_places.py) are looked at per side the tile goes to, on every cube met
                                                                      layer, opposite side), and tiles up won or lost
     python3 tools/bandaged-5x5/step2_two_free.py CACHE.json cases    a reader who first looks for a free slot whose opposite
                                                                      (back) is free too: short moves S2, W2; else S, W, L
-    python3 tools/bandaged-5x5/step2_two_free.py CACHE.json page     the page of step2_human_page.py, followed as written
+    python3 tools/bandaged-5x5/step2_two_free.py CACHE.json page     the page of step2_human_page.py with two groups, followed as written
+    python3 tools/bandaged-5x5/step2_two_free.py CACHE.json labels   one flat list with labels, in several orders
 Design tool; run from anywhere."""
 import json
 import multiprocessing as mp
@@ -212,6 +213,56 @@ def page(a):
     return "circle", pics, blocked, used
 
 
+# one flat list, the old numbers, each picture labelled with what the opposite slot must be (Boaz: "just add to each picture")
+LABEL = {1: ("S", "occupied"), 2: ("W", "occupied"), 3: ("L", ""), 4: ("L2", ""), 5: ("W2", "free"), 6: ("U", ""), 7: ("S2", "free"),
+         8: ("Y", "")}
+LABEL |= {50 + n: (LABEL[n][0], "occupied") for n in (5, 7)}      # 55, 57: Pictures 5 and 7 although the opposite is occupied
+ORDERS = ["5 7 1 2 3 4 6 8", "1 2 3 4 5 6 7 8 55 57", "5 7 1 2 3 4 6 8 55 57", "5 7 1 2 3 4 55 57 6 8", "1 2 3 5 7 4 6 8 55 57"]
+
+
+def labels(a):
+    """Each order of ORDERS: the first picture in it that fits (its label too) and goes; 4, 6, 8, 55, 57 never twice in a row
+    while another one goes. (Without 55 and 57, 10 to 16 of 400 cubes stay stuck.)"""
+    i, st0 = a
+    res = []
+    for order in ORDERS:
+        st, pics, blocked, last, used = st0, 0, 0, None, Counter()
+        nums = [int(n) for n in order.split()]
+        how = "circle"
+        for _ in range(60):
+            if not T.down(st):
+                how = "finished"
+                break
+            full = {v for v in M.tile_places(st).values() if v}
+            go = None
+            for num in sorted(nums, key=lambda n: n == last):
+                n, want = LABEL[num]
+                for f, xs in tries(st, [n]).items():
+                    for x in xs:
+                        c = next(see for see, m in F.PLACES[n] if m == x[2])[0].split()[2]
+                        opp = ({"F": "B", "B": "F", "L": "R", "R": "L"}[f], "L" if c == "R" else "R")
+                        if want and (opp in full) != (want == "occupied"):
+                            continue
+                        if x[3]:
+                            go = go or (num, x)
+                        elif not go:
+                            blocked += 1
+                if go:
+                    break
+            if not go:
+                how = "stuck"
+                break
+            last = go[0] if go[0] in (4, 6, 8, 55, 57) else last
+            up = len(T.down(st))
+            st = M.run(go[1][2], go[1][1])
+            assert any(T.yellow_ok(M.run(y, st) if y else st) for y, _ in F.HOLDS), ("yellow broken", go[0])
+            assert len(T.down(st)) < up or go[0] in (4, 6, 8, 55, 57) and len(T.down(st)) == up, ("no tile won", go[0])
+            used[go[0]] += 1
+            pics += 1
+        res.append((how, pics, blocked, used))
+    return res
+
+
 def job(a):
     i, st = a
     stat = Counter()
@@ -221,6 +272,14 @@ def job(a):
 
 if __name__ == "__main__":
     cubes = [tuple(s) for s in json.load(open(CACHE))][:int(os.environ.get("CUBES", 400))]
+    if MODE == "labels":
+        with mp.Pool() as p:
+            out = p.map(labels, list(enumerate(cubes)), chunksize=5)
+        for j, order in enumerate(ORDERS):
+            r = [x[j] for x in out]
+            print(f"{order:24}", dict(Counter(x[0] for x in r)), f"pictures {sum(x[1] for x in r) / len(r):.1f} (most {max(x[1] for x in r)}), blocked "
+                  f"{sum(x[2] for x in r) / len(r):.1f}; played", dict(sorted(sum((x[3] for x in r), Counter()).items())))
+        sys.exit()
     if MODE == "page":
         with mp.Pool() as p:
             r = p.map(page, list(enumerate(cubes)), chunksize=5)

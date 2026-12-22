@@ -1,7 +1,8 @@
-"""Step 2 as a page a person can follow (Boaz, 2026-12-22): PREVIEW page, not yet the guide. His two cases: the slot
-opposite the destination (on the opposite face) is free, so the move is simple (Case A, Pictures 1 and 2), or occupied, so
-the move must preserve it (Case B, Pictures 3 and 4); Picture 5, a tile lying across; else the first of Pictures 6 to 10 that
-goes, never the same twice in a row. A turn that won't go is undone (the undo is printed). Tested as step2_two_free.py page.
+"""Step 2 as a page a person can follow (Boaz, 2026-12-22): PREVIEW page, not yet the guide. One flat list,
+each title says what must be free (Boaz: "just add to each picture", no groups, no new numbers): both are free (the slot the
+tile goes to and its opposite, on the opposite face), so the move is simple (5, 7), or the opposite is occupied, so the move
+must preserve it (1, 2); 3 for either; 4, 6, 8 only when nothing else goes. A turn that won't go is undone (the undo is
+printed). Tested as step2_two_free.py labels, order "5 7 1 2 3 4 6 8 55 57".
     VENV/bin/python tools/bandaged-5x5/step2_human_page.py OUTDIR            # realistic pictures (real3d_guide.py)
     python3 tools/bandaged-5x5/step2_human_page.py OUTDIR plain              # quick, flat pictures
     ... OUTDIR [plain] 1R 1L                                                 # only these pictures
@@ -26,31 +27,27 @@ sys.argv = sys.argv[:1]
 
 # number: (place in step2_five_places, title, what to see, shadow faces drawn or the case of step2_two_cases.py, how the
 # cube is made (right, left; None: moves undone), the turns at which it can be felt to be blocked (step2_try_order.py rates))
+ONLY = "only when nothing else goes"
 PICS = {
-    "1": ("W2", "Flat on white", "The tile lies flat on white. Its end shows in the bottom row of the front, <strong>right "
-          "under</strong> the destination.", "A1", None, (1,)),
-    "2": ("S2", "Standing", "The tile stands in the bottom two rows of the front, on the <strong>other side of the "
-          "centre</strong> from the destination.", "A2", None, (2,)),
-    "3": ("W", "Flat on white", "The tile lies as in Picture 1: its end right under the destination.", "B1", None, (2,)),
-    "4": ("S", "Standing", "The tile stands as in Picture 2: on the other side of the centre from the destination.",
-          "B2", None, (1, 3)),
-    "5": ("L", "Lying across", "The tile lies across the front, in the second row from the bottom, at one edge. The "
-          "destination is <strong>not in front</strong>: it is on the side, round the corner at the other end of that row, "
-          "in the slot nearest the front. Its opposite can be free or occupied: these moves preserve it.",
-          ("left",), (None, None), (2,)),
-    "6": ("L2", "Lying across, as Picture 5", "", ("left",),
+    "1": ("S", "Standing, the opposite is occupied", "The tile stands in the bottom two rows of the front, on the <strong>"
+          "other side of the centre</strong> from the destination. The moves preserve the opposite tile.", "B2", None, (1, 3)),
+    "2": ("W", "Flat on white, the opposite is occupied", "The tile lies flat on white. Its end shows in the bottom row of "
+          "the front, <strong>right under</strong> the destination. The moves preserve the opposite tile.", "B1", None, (2,)),
+    "3": ("L", "Lying across, the opposite is free or occupied", "The tile lies across the front, in the second row from the "
+          "bottom, at one edge. The destination is <strong>not in front</strong>: it is on the side, round the corner at the "
+          "other end of that row, in the slot nearest the front.", ("left",), (None, None), (2,)),
+    "4": ("L2", "Lying across, " + ONLY, "The tile lies as in Picture 3. Another tile may come down.", ("left",),
           ("y2 F' d' F y2 Lw Fw' r Fw Lw'", "y2 F d F' y2 Rw' Fw l' Fw' Rw"), (3,)),
-    "7": ("W2", "Flat on white, the opposite occupied", "The simple move of Picture 1. The opposite tile comes down.",
-          "C1", None, (1,)),
-    "8": ("U", "Standing right under the free slot", "The free slot is in front. A tile stands in the bottom two rows "
-          "of the front, right under it. These moves don't put it up: they turn it so that it lies across. Then start again.",
-          ("left",),
-          ("y2 Rw' Fw l' Fw' Rw y2 Dw Fw d Fw'", "y2 Lw Fw' r Fw Lw' y2 Dw' Fw' d' Fw"), (2,)),
-    "9": ("S2", "Standing, the opposite occupied", "The simple move of Picture 2. The opposite tile comes down.",
-          "C2", None, (2,)),
-    "10": ("Y", "Flat on yellow", "A tile lies flat on yellow, its end at the back. The slot at the back, right under that "
-           "end, is free (dashed). The tile comes down into the front slot. A tile that was there goes to the bottom.",
-           ("back",), ("r' Fw2 l Fw2 r", "l Fw2 r' Fw2 l'"), (1,)),
+    "5": ("W2", "Flat on white, both are free", "The tile lies as in Picture 2: its end right under the destination. There is "
+          "nothing to preserve, so the move is simple.", "A1", None, (1,)),
+    "6": ("U", "Standing right under the free slot, " + ONLY, "The free slot is in front. A tile stands in the bottom two "
+          "rows of the front, right under it. These moves don't put it up: they turn it so that it lies across. Then start "
+          "again.", ("left",), ("y2 Rw' Fw l' Fw' Rw y2 Dw Fw d Fw'", "y2 Lw Fw' r Fw Lw' y2 Dw' Fw' d' Fw"), (2,)),
+    "7": ("S2", "Standing, both are free", "The tile stands as in Picture 1: on the other side of the centre from the "
+          "destination. There is nothing to preserve, so the move is simple.", "A2", None, (2,)),
+    "8": ("Y", "Flat on yellow, " + ONLY, "A tile lies flat on yellow, its end at the back. The slot at the back, right under "
+          "that end, is free (dashed). The tile comes down into the front slot. A tile that was there goes to the bottom.",
+          ("back",), ("r' Fw2 l Fw2 r", "l Fw2 r' Fw2 l'"), (1,)),
 }
 
 
@@ -84,15 +81,15 @@ def fig(num, k):
     need = {tuple(s.split()[1:]) for s in see if s.startswith("empty")}
     empty = [t for t in M.EDGE_TILES if M.tile_place(t[0]) in need]
     show = lambda hp: hp in G.YELLOW_LAYER or hp in tile  # noqa: E731
-    left_needed = num in ("5", "6", "8") and k == 0
+    left_needed = num in "346" and k == 0
     only = tuple(s for s in PICS[num][3] if s != "left" or left_needed)
     side = ("right", "left")[k]
     f = G.Fig(0, 0, f"Picture {num}, empty place {side} of centre. Before: the tile has an orange outline, the empty place "
                     f"a cyan one. {moves}. After.")
     G.SHADOW_D = 4.2
     G.cube(f, st, 0, 0, 17, track=[M.where(st)[x] for x in tile], show=show, shadows=bool(only), only=only or None,
-           target=() if num in ("8", "10") else empty)
-    if num in ("8", "10"):                          # the tile doesn't go to this slot: no cyan, only the thin mark
+           target=() if num in "68" else empty)
+    if num in "68":                          # the tile doesn't go to this slot: no cyan, only the thin mark
         f.p.insert(0, "<style>.look{fill:none;stroke:#1f1f1c;stroke-dasharray:3 2.5}.lookh{fill:none;stroke:#fff}</style>")
         G._pair_marks(f, empty, 0, 0, 17, bool(only), (("lookh", 3.6), ("look", 1.6)), 0.93, 0.43)
     if left_needed:                                 # the floating left face: which end is next to the front
@@ -149,40 +146,37 @@ def page():
 <h2>What to do</h2>
 <ol class="do">
 <li>Hold yellow on top. Turn the whole cube until a <strong>free slot is in front</strong>. That is the destination.</li>
-<li>Look at its <strong>opposite</strong>, on the back. <strong>Free: <a href="#a">Case A</a>. Occupied: <a href="#b">Case B</a>.</strong> If you can choose, take Case A: it is simpler.</li>
-<li>Turn the bottom two layers (<code>Dw</code>), up to a full round, until a tile lies as in a picture of your case.</li>
+<li>Look at its <strong>opposite</strong>, on the back: is it free too, or occupied? The title of each picture says when to use it:
+<ul>
+<li><strong>Both are free:</strong> Pictures <a href="#p5">5</a> and <a href="#p7">7</a>. These are the simplest, so look for them first.</li>
+<li><strong>The opposite is occupied:</strong> Pictures <a href="#p1">1</a> and <a href="#p2">2</a>.</li>
+<li><strong>Free or occupied:</strong> Picture <a href="#p3">3</a>.</li>
+</ul></li>
+<li>Turn the bottom two layers (<code>Dw</code>), up to a full round, until a tile lies as in the picture.</li>
 <li>Do the moves. One more tile is up. Start again at 1.</li>
-<li><strong>A turn won't go?</strong> Another tile blocks it. Undo as written under the picture, and try the other picture.</li>
-<li><strong>Neither goes?</strong> Take another free slot. If none works: <a href="#c">Picture 5</a>, then <a href="#second">Pictures 6 to 10</a>.</li>
+<li><strong>A turn won't go?</strong> Another tile blocks it. Undo as written under the picture, and try the next picture, or another free slot.</li>
+<li><strong>None of these goes, at any free slot?</strong> Do the first of Pictures <a href="#p4">4</a>, <a href="#p6">6</a> and <a href="#p8">8</a> that goes, once. Start again at 1. If you come here again, don't do the same one twice in a row.</li>
+<li><strong>Still nothing?</strong> This is rare. Do Picture 5 or 7 although the opposite is occupied. The opposite tile comes down. Start again at 1.</li>
 </ol>
 <p>Done when all 8 tiles are up.</p>
 <p>In the pictures, <span class="cy">cyan</span> is the destination and <span class="or">orange</span> is the tile. A face that you can't see from the front floats next to the cube, as if you look through the cube. A thin line is only something to look at: it is free (dashed) or occupied (full line). Grey: can be anything.</p>
 <p>The moves: <code>Fw</code> turns the front two layers together (<code>Rw</code>, <code>Lw</code>, <code>Dw</code> the same way). A small letter (<code>r</code>, <code>l</code>, <code>d</code>, <code>f</code>) turns only the second layer, the one behind that face. Each turns clockwise as you look at that face; <code>'</code> is the other way, <code>2</code> is twice.</p>
-<h2 id="a">Case A: the opposite is free</h2>
-<p>There is nothing to preserve, so the moves are simple.</p>
-{pic("1")}{pic("2")}
-<h2 id="b">Case B: the opposite is occupied</h2>
-<p>The simple moves would bring the opposite tile down. These moves preserve it.</p>
-{pic("3")}{pic("4")}
-<h2 id="c">A tile lies across</h2>
-{pic("5")}
-<h2 id="second">Pictures 6 to 10: only when nothing above goes</h2>
-<p>Do the first one that goes, once, and start again at 1. These move the tiles round so that the pictures above can work. Another tile may come down, but you never end with fewer tiles up.</p>
-<p class="box"><strong>Here again next time?</strong> Don't do the same picture twice in a row, or you go in a circle. Take the next one that goes.</p>
-{pic("6")}{pic("7")}{pic("8")}{pic("9")}{pic("10")}
+<h2>The pictures</h2>
+<p><strong>Both are free</strong> means: the destination and its opposite.</p>
+{"".join(pic(n) for n in PICS)}
 """
     css = """:root{--bg:#fbfaf6;--ink:#1d1d1b;--mut:#66645e;--line:#dcd9cf;--card:#fff;--cy:#007fa3;--or:#b85c00}
 @media (prefers-color-scheme:dark){:root{--bg:#191917;--ink:#ecebe6;--mut:#aaa89f;--line:#3a3934;--card:#22211e;--cy:#33d6ff;--or:#ffa24d}}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,sans-serif}main{max-width:860px;margin:0 auto;padding:20px 16px 60px}
 h1{font-size:1.6rem;margin:0 0 8px}h2{font-size:1.25rem;margin:36px 0 8px;padding-top:14px;border-top:1px solid var(--line)}h3{font-size:1.1rem;margin:28px 0 4px;display:flex;align-items:center;gap:10px}
 .n{display:inline-grid;place-items:center;width:1.9em;height:1.9em;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:700}
-.do li{margin:0 0 10px}.box{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:10px 0}
+.do li{margin:0 0 10px}.do ul{margin:8px 0 0;padding-left:20px}.do ul li{margin:0 0 4px}.box{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:10px 0}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px}figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px}
 figure img{width:100%;display:block;max-height:300px}figcaption{margin-top:6px}figcaption>code{display:block;white-space:nowrap}figcaption small{display:block;color:var(--mut);font-size:.88em;margin-top:4px}.goal{max-width:210px}code{font:600 1.02em ui-monospace,Menlo,monospace}.cy{color:var(--cy);font-weight:700}.or{color:var(--or);font-weight:700}a{color:var(--cy)}"""
     open(os.path.join(OUT, "page.html"), "w", encoding="utf-8").write(
         f'<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
         "<title>Bandaged 5x5, step 2 (preview)</title>"
-        '<meta name="claude:search" content="A step-by-step guide page for step 2 of the bandaged 5x5 cube: putting the 8 long tiles next to yellow. Two cases, the opposite slot free or occupied, and numbered pictures, each with its mirror picture, with the moves, the cube after them and how to undo a turn that is blocked.">'
+        '<meta name="claude:search" content="A step-by-step guide page for step 2 of the bandaged 5x5 cube: putting the 8 long tiles next to yellow. Eight numbered pictures, each with its mirror picture and a title that says which slots must be free, with the moves, the cube after them and how to undo a turn that is blocked.">'
         f"<style>{css}</style></head><body><main>{body}</main></body></html>\n")
     print("wrote page.html")
 
