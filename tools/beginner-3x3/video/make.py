@@ -30,6 +30,7 @@ HEX = {"yellow": "#f2e01c", "white": "#f8f8f6", "blue": "#2f58cc", "green": "#46
 ONE = (W / 2, 325, 70)                    # one cube alone: its middle and size
 LEFT, RIGHT = (345, 325, 66), (935, 325, 66)      # split in two: the cube, and its copy that becomes the goal
 BESIDE, SMALL = (545, 325, 70), (1080, 250, 37)   # the goal shrunk, the cube beside it
+PICTURE = (985, 330, 56)                  # the guide's picture, the cube on the left
 C30 = math.cos(math.radians(30))
 
 CENTRES = {p for p in M.PIECES if M.kind(p) == "centre"}
@@ -39,6 +40,12 @@ ALL = set(M.PIECES)
 COLOURS = {"none": set(), "centres": CENTRES, "step1": CENTRES | {p for p in WHITE if M.kind(p) == "edge"},
            "step2": CENTRES | WHITE, "step3": CENTRES | {p for p in ALL if p[1] < 1}, "step4": ALL - YELLOW_CORNERS,
            "step5": ALL, "step6": ALL, "all": ALL}       # the pieces in colour, as in the guide's pictures
+
+
+CROSS = ("z2 F2", ("white", "blue"), "step1")     # the cross done but for white-blue: at the bottom front, white down
+PICTURES = {                               # the guide's pictures: (turns from solved, the edge or corner, what is in colour)
+    "bottom-1": CROSS, "bottom-2": ("z2 " + M.inverse(M.CROSS_DOWN_FRONT), *CROSS[1:]),
+    "middle-1": ("z2 F2 F'", *CROSS[1:]), "middle-2": ("z2 F2 F", *CROSS[1:])}
 
 
 @functools.lru_cache(None)
@@ -215,6 +222,12 @@ def outlined(words):
     sys.exit(f"no piece {words!r}")
 
 
+def lies(st, piece):
+    """Where a piece is, and which way its white (or yellow) sticker faces."""
+    p = next(p for p, (home, _) in st.items() if home == piece)
+    return p, next(n for n in M.normals(p) if M.col(st, p, n) in ("white", "yellow"))
+
+
 def soft(t):
     return t * t * (3 - 2 * t)
 
@@ -252,9 +265,33 @@ def fade(a, b):
     return lambda t: functools.partial(mix, a, b, t)
 
 
-def show_goal(emit, sc, step, colour, secs):
+def show_picture(emit, sc, name, words):
+    """The guide's picture beside the cube; stops if our piece doesn't lie as in the picture. "off": the cube alone."""
+    if name == "off":
+        old = frame(sc)
+        sc["goal"], sc["new"] = None, ()
+        t0 = film(emit, 0.4, fade(old, frame(sc)))
+        place, sc["place"] = sc["place"], ONE
+        return t0 + film(emit, 0.6, lambda t: frame({**sc, "place": between(place, ONE, t)}))
+    turns, piece, colour = PICTURES[name]
+    st, piece = M.run(turns), outlined(" ".join(piece))
+    ours = outlined(words)
+    if lies(st, *piece) != lies(sc["state"], *ours):
+        sys.exit(f"the cube does not match picture {name}: {lies(sc['state'], *ours)}, not {lies(st, *piece)}")
+    t0, place, old = 0, sc["place"], frame(sc)
+    if place != LEFT:
+        t0 = film(emit, 0.6, lambda t: frame({**sc, "place": between(place, LEFT, t)}))
+        sc["place"] = LEFT
+        old = frame(sc)
+    sc["goal"] = dict(state=st, colour=colour, new=piece, label="the guide's picture", place=PICTURE)
+    sc["new"] = ours
+    return t0 + film(emit, 0.6, fade(old, frame(sc)))
+
+
+def show_goal(emit, sc, step, colour, secs, keep=False):
     """The cube splits in two; on the right the step's new pieces fade in at their goal places; the goal shrinks; then
-    the same pieces get their colour on the left (Boaz's idea for the bandaged 5x5, 2026-12-21)."""
+    the same pieces get their colour on the left (Boaz's idea for the bandaged 5x5, 2026-12-21).
+    keep: the cube on the left stays in its real colours."""
     end = M.run(solve_line(step), sc["state"])
     old = "none" if sc["colour"] == "all" and colour != "step6" else sc["colour"]
     new = COLOURS[colour] - COLOURS[old]
@@ -278,7 +315,7 @@ def show_goal(emit, sc, step, colour, secs):
                                          "goal": {**goal, "place": between(RIGHT, SMALL, t)}}))
     sc["place"], sc["goal"] = BESIDE, {**goal, "place": SMALL}
     before = frame(sc)
-    sc["colour"], sc["new"] = colour, new
+    sc["colour"], sc["new"] = sc["colour"] if keep else colour, new
     if emit:
         film(emit, 0.8, fade(before, frame(sc)))
         emit(frame(sc), round(0.6 * FPS))
@@ -364,8 +401,18 @@ def play(script, emit=None, voiced=True, half=False, lengths=None):
         elif cmd == "outline":
             sc["new"] = outlined(arg)
         elif cmd == "goal":
-            step, colour, t = arg.split()
-            secs += show_goal(emit, sc, step, colour, float(t))
+            sc["moves"] = []
+            if arg == "off":
+                secs = finish()
+                secs += show_picture(emit, sc, "off", "")
+                continue
+            step, colour, t, *keep = arg.split()
+            secs += show_goal(emit, sc, step, colour, float(t), bool(keep))
+        elif cmd == "picture":
+            secs = finish()
+            sc["moves"] = []
+            name, _, words = arg.partition(" ")
+            secs += show_picture(emit, sc, name, words)
         elif cmd == "speed":
             speed = float(arg)
         elif cmd == "wait":
