@@ -10,6 +10,7 @@ tracks gets an orange one. Grey pieces don't matter yet.
 """
 import math
 import re
+import json
 import os
 
 import model as M
@@ -178,6 +179,8 @@ def blocked_marks(f, blk, ox, oy, s, shadows=False):
         f.p.insert(0, "<style>.blk{stroke:#e3001b;fill:none}.blkh{stroke:#fff;fill:none}"
                       "@media screen and (prefers-color-scheme: dark){.blk{stroke:#ff4d4d}.blkh{stroke:#1b1b19}}</style>")
         f.blk_style = True
+    if getattr(f, "whole_marks", False):    # step 2's list: only whole outlines (every tile shows whole on one face)
+        blk = [("whole",) + tuple(p) for p in blk]
     _pair_marks(f, blk, ox, oy, s, shadows, (("blkh", 5), ("blk", 2.6)), 0.9, 0.4)
 
 
@@ -194,11 +197,11 @@ def _pair_marks(f, pairs, ox, oy, s, shadows, strokes, long, short):
     """Outline a two-cell shape (or the one cell of it that shows) on every face it is on."""
     faces = [(n, (0, 0, 0)) for n in VIEW] + \
         ([(n, tuple(SHADOW_D * k for k in n)) for n, _ in HIDDEN] if shadows else [])
-    for w, x in pairs:
+    for *whole, w, x in pairs:
         for n, off in faces:
             ax = [i for i in range(3) if n[i]][0]
             on = [p for p in (w, x) if p[ax] == 2 * n[ax]]
-            if not on:
+            if not on or whole and len(on) == 1:    # whole: no small square for the end round the corner
                 continue
             u, v = axes(n)
             if len(on) == 2:
@@ -1386,6 +1389,14 @@ def _bbox(parts):
     return min(xs), min(ys), max(xs), max(ys)
 
 
+def _needs_empty(cid):
+    """The places an alg's own check (algs.json) wants empty: {("F", "L"), ...}."""
+    with open(os.path.join(HERE, "algs.json"), encoding="utf-8") as fh:
+        chk = next(c for c in json.load(fh)["cases"] if c["id"] == cid)["conditions"]["check"]
+    chk = chk[0] if isinstance(chk[0], list) else chk
+    return {tuple(w.split()[1:]) for w in chk if w.startswith("empty ")}
+
+
 def list_fig(num, cid, moves, make):
     """Step 2 list picture (Boaz 2026-12-21): the cube big, red outlines where another tile would block
     the moves on all six faces (left, back, bottom as shadow faces close to the cube), the moves, the
@@ -1405,7 +1416,10 @@ def list_fig(num, cid, moves, make):
     old, SHADOW_D = SHADOW_D, 4.6
     loc = M.where(before)
     places = M.tile_places(before)
-    empty = [(p, q) for p, q in M.EDGE_TILES if M.tile_place(p) not in places.values()]
+    need = _needs_empty(cid)      # only the empty places the moves need (Boaz stuck, 2026-12-22)
+    empty = [(p, q) for p, q in M.EDGE_TILES if M.tile_place(p) in need]
+    assert empty and not {M.tile_place(p) for p, _ in empty} & set(places.values()), cid
+    f.whole_marks = True
     cube(f, before, 0, 0, 15, track=[loc[x] for x in own], show=show, blk=blk, shadows=True, target=empty)
     x0, y0, x1, y1 = _bbox(f.p)
     ax = x1 + 14

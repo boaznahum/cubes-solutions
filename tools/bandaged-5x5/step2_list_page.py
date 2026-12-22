@@ -20,9 +20,9 @@ import model as M  # noqa: E402
 DB = {c["id"]: c for c in json.load(open("algs.json"))["cases"]}
 LOOK = {
     "1": "An empty place in front. Its tile lies flat on white, one end at the front edge, right under the place.",
-    "2": "A tile lies flat on yellow, in the column of a full front place, its end at the back edge; the place "
-         "behind that front place is empty. The tile on yellow goes up; the front tile drops flat on white, where "
-         "the pictures above reach it.",
+    "2": "Here the front has no empty place: the empty one is behind, at the back. A tile lies flat on yellow, its end "
+         "at the back edge, right above the empty place. It comes down in front; the front tile drops flat on white, "
+         "where the pictures above reach it.",
     "3": "An empty place in front, and the place behind it empty too. A tile stands in the front's bottom two rows, "
          "on the other side of centre.",
     "4": "An empty place in front. A tile stands in the front's bottom two rows, on the other side of centre.",
@@ -62,15 +62,15 @@ def code(cid, moves):
 def section():
     out = ['''  <p><strong>The loop.</strong> Step 2 is one list of pictures, top to bottom:</p>
   <ol>
-    <li>Hold yellow on top.</li>
-    <li>Look at ''' + P1 + '''. Turn the whole cube (<code>y</code>: like <code>U</code>, round the yellow–white axis, so the right face comes to the front) and the bottom (<code>Dw</code>) to see if your cube can look like it.</li>
+    <li>Hold yellow on top. See where your tiles that aren't up are, and look only at their pictures: <strong>flat on white</strong> 1, 5, 10; <strong>flat on yellow</strong> 2, 11; <strong>standing</strong> 3, 4, 7, 9; <strong>lying across</strong> 6, 8.</li>
+    <li>Start with the lowest number (from ''' + P1 + ''' down). Turn the whole cube (<code>y</code>: like <code>U</code>, round the yellow–white axis, so the right face comes to the front) and the bottom (<code>Dw</code>) to see if your cube can look like it.</li>
     <li>No match, or a tile in a red outline? Look at the next picture.</li>
     <li>A match with the red outlines clear: do its moves.</li>
     <li>Then look at the pictures again, from ''' + P1 + '''. Do a picture's moves only when your cube matches it.</li>
     <li>Done when all 8 tiles are up.</li>
   </ol>
 ''' + BACK + '''  <p>Two kinds of pictures: ''' + KIND["up"] + ''' one more tile up, and ''' + KIND["clear"] + ''' it moves a tile so that a picture above can work.</p>
-  <p><strong>Cyan outline:</strong> an empty place, where a tile goes. <strong>Red outline:</strong> a tile lying there blocks the moves. The left, back and bottom faces float next to the cube, seen through it. Each picture is drawn twice: once for a place left of centre, once for right of centre. Compare your cube with both.</p>
+  <p><strong>Cyan outline:</strong> an empty place, where a tile goes. <strong>Red outline:</strong> a tile that fills the whole outline blocks the moves. A tile that only touches or crosses it doesn't. The left, back and bottom faces float next to the cube, seen through it. Each picture is drawn twice: once for a place left of centre, once for right of centre. Compare your cube with both.</p>
   <p><strong>A tile standing in a place is always the right way round. If its colour is wrong for that face, leave it: step 3 sorts the colours.</strong></p>
   <p>Nothing in the list fits? Send a photo: the list has a gap.</p>
 ''' + BACK]
