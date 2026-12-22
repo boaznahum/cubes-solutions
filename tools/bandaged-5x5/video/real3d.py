@@ -158,7 +158,7 @@ def draw(path):
 
 
 def start(what):
-    return M.SOLVED if what == "solved" else K.start(what) if what == "solve" else M.run(what, check=True)
+    return M.SOLVED if what == "solved" else K.start(what) if what.startswith("solve") else M.run(what, check=True)
 
 
 if __name__ == "__main__":
