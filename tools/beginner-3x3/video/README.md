@@ -35,11 +35,13 @@ Needs `pip install pillow numpy onnxruntime bpy`, `ffmpeg`, node and npm (the vo
 
 ## Plan
 
-- **Part 1, the story** (`part1-story.txt`): waiting for Boaz's review of the story line.
+- **Part 1, the story** (`part1-story.txt`): made with the realistic cube, `part1-story-real.mp4` (2:26;
+  496 cube pictures, 45 minutes here with `--half`), waiting for Boaz's review.
 - **Parts 2 to 7**: one slow video per step (white cross, white corners, middle layer, yellow cross, yellow corners in place,
   turn the yellow corners). Real colours all the time, the moves written and then done, every case of the guide. For each
   case first the guide's picture and how to recognise it, then the turn (Boaz, 2026-12-22, about the 5x5 videos).
 - **The full video**: all parts joined. Then titles, descriptions, subtitles and thumbnails for YouTube.
 
 Rules: follow the guide, only its sequences; nothing on the website and no upload before Boaz says so; the drawing runs here,
-not on GitHub Actions (Boaz, 2026-12-22); no video says how things were checked. The `.mp4` files are not in git yet.
+not on GitHub Actions (Boaz, 2026-12-22); no video says how things were checked. Only finished realistic videos are in git (`git add -f`), on the branch
+`claude/3x3-realistic-guide`, not on `main`.
