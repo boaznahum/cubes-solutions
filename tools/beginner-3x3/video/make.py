@@ -25,7 +25,7 @@ import model as M  # noqa: E402
 
 W, H, FPS, SS = 1280, 720, 30, 2          # SS: drawn this much bigger, then shrunk (smooth edges)
 OW, OH = 1920, 1080                       # the size of the video
-INK, MUTED, BODY, HOT, GREY, ORANGE = "#1f1f1c", "#4a4944", "#26262a", "#1f62c8", "#a9a7a0", "#ff8a00"
+INK, MUTED, BODY, HOT, GREY, PINK = "#1f1f1c", "#4a4944", "#26262a", "#1f62c8", "#a9a7a0", "#ff1f9c"
 HEX = {"yellow": "#f2e01c", "white": "#f8f8f6", "blue": "#2f58cc", "green": "#46b84a", "red": "#c8202e", "orange": "#fb8a1c"}
 ONE = (W / 2, 325, 70)                    # one cube alone: its middle and size
 LEFT, RIGHT = (345, 325, 66), (935, 325, 66)      # split in two: the cube, and its copy that becomes the goal
@@ -45,7 +45,11 @@ COLOURS = {"none": set(), "centres": CENTRES, "step1": CENTRES | {p for p in WHI
 CROSS = ("z2 F2", ("white", "blue"), "step1")     # the cross done but for white-blue: at the bottom front, white down
 PICTURES = {                               # the guide's pictures: (turns from solved, the edge or corner, what is in colour)
     "bottom-1": CROSS, "bottom-2": ("z2 " + M.inverse(M.CROSS_DOWN_FRONT), *CROSS[1:]),
-    "middle-1": ("z2 F2 F'", *CROSS[1:]), "middle-2": ("z2 F2 F", *CROSS[1:])}
+    "middle-1": ("z2 F2 F'", *CROSS[1:]), "middle-2": ("z2 F2 F", *CROSS[1:]),
+    **{name: ("z2 " + turns, ("white", "blue", "orange"), "step2") for name, turns in {
+        "corners-1": M.inverse(M.CORNER_WHITE_FRONT), "corners-2": M.inverse(M.CORNER_WHITE_RIGHT),
+        "corners-other-1": M.inverse(M.CORNER_WHITE_DOWN + " " + M.CORNER_WHITE_RIGHT),
+        "corners-other-2": M.TWIST}.items()}}
 
 
 @functools.lru_cache(None)
@@ -126,7 +130,7 @@ def draw_flat(d, key, ox, oy, s):
             if p[ax] not in cs or sum(spin(n, ax, a)) <= 1e-6:
                 continue
             k = next(i for i in range(3) if n[i])
-            for half, fill in ((0.475, ORANGE),) * outlined + ((0.39, HEX.get(colour, GREY)),):
+            for half, fill in ((0.475, PINK),) * outlined + ((0.39, HEX.get(colour, GREY)),):
                 q = side(k, n[k], [c - half for c in p], [c + half for c in p])
                 for c in q:
                     c[k] = 1.5 * n[k]
@@ -294,6 +298,8 @@ def show_goal(emit, sc, step, colour, secs, keep=False):
     keep: the cube on the left stays in its real colours."""
     end = M.run(solve_line(step), sc["state"])
     old = "none" if sc["colour"] == "all" and colour != "step6" else sc["colour"]
+    if keep and step != "1":               # on the right, what the step before has done stays in colour
+        old = f"step{int(step) - 1}"
     new = COLOURS[colour] - COLOURS[old]
     if not new:                            # the same pieces as before: outline the ones that must still turn
         new = {home for p, (home, o) in end.items() if sc["state"][p] != (home, o)}

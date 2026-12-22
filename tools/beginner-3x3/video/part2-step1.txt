@@ -30,7 +30,7 @@ text White centre on top.
 wait 1
 text Goal: a white cross on top.|The side of each white edge matches its centre.
 goal 1 step1 5 keep
-text On the right, grey doesn't matter yet.|On the left is the real cube. The four white edges have an orange outline.
+text On the right, grey doesn't matter yet.|On the left is the real cube. The four white edges have a pink outline.
 wait 1
 goal off
 text We bring the four white edges to the top, one at a time.

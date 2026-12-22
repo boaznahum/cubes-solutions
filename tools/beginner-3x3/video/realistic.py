@@ -22,7 +22,8 @@ LOOK = 1                                  # raise it when the cube's look change
 
 
 def file_of(folder, key):
-    return os.path.join(folder, hashlib.sha1(repr((key, SIZE, SAMPLES, LOOK)).encode()).hexdigest()[:16] + ".png")
+    look = (LOOK, "pink") if any(s[3] for s in key[0]) else LOOK         # the outlined cubes were orange before
+    return os.path.join(folder, hashlib.sha1(repr((key, SIZE, SAMPLES, look)).encode()).hexdigest()[:16] + ".png")
 
 
 @functools.lru_cache(48)
@@ -88,9 +89,9 @@ def scene(R, K, stickers, move):
     bpy.context.collection.objects.link(turning)
     body = R.material("body", R.BODY, 0.3, 0.15)
     paint = {c: R.material(c, h, 0.35 if c != "grey" else 0.5, 0.2) for c, h in R.PLASTIC.items()}
-    ring = R.material("ring", K.ORANGE, 0.5)
+    ring = R.material("ring", K.PINK, 0.5)
     b = next(n for n in ring.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
-    b.inputs["Emission Color"].default_value, b.inputs["Emission Strength"].default_value = R.linear(K.ORANGE), 0.5
+    b.inputs["Emission Color"].default_value, b.inputs["Emission Strength"].default_value = R.linear(K.PINK), 0.5
     for c in (-1, 0, 1):                   # a core for each layer, touching: no light shows through between them
         lo, hi = [-1.4] * 3, [1.4] * 3
         lo[ax], hi[ax] = max(c - 0.5, -1.4), min(c + 0.5, 1.4)
@@ -103,7 +104,7 @@ def scene(R, K, stickers, move):
             o.parent = turning
     for p, n, colour, outlined in stickers:
         made = [R.sticker(p, n, paint[colour or "grey"])]
-        if outlined:                       # an orange frame round the sticker, standing out a little
+        if outlined:                       # a pink frame round the sticker, standing out a little
             i = next(k for k in range(3) if n[k])
             for half, top, mat in ((0.475, 0.500, ring), (0.402, 0.5005, body)):
                 lo, hi = [c - half for c in p], [c + half for c in p]

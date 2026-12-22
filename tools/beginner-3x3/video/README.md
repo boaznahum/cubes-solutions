@@ -18,7 +18,7 @@ Needs `pip install pillow numpy onnxruntime bpy`, `ffmpeg`, node and npm (the vo
 | `card TEXT\|TEXT`, `card off` | big words beside the cube, in place of the title |
 | `show solved` / `show solve` / `show solve_step2` | the solved cube / the scramble of `solve.txt` / its cube after step 2; turns can follow |
 | `colour step1` ... `step6`, `all` | what is in colour; the rest is grey, as in the guide |
-| `outline centres` / `edges` / `corners` / `yellow blue red` / `none` | an orange outline on these pieces, until the next `text` |
+| `outline centres` / `edges` / `corners` / `yellow blue red` / `none` | a pink outline (Boaz, 2026-12-22: orange was hard to see) on these pieces, until the next `text` |
 | `wait 3` | hold the picture 3 seconds (longer if the voice needs it) |
 | `goal 2 step2 5` | the cube splits in two; on the right the goal of step 2 fades in (5 seconds), then shrinks beside the cube |
 | `goal 1 step1 5 keep`, `goal off` | the same, but the cube on the left stays in its real colours / the goal away (the slow parts) |
@@ -56,8 +56,12 @@ it while the 5x5 videos are being drawn: they share the card and the memory. Not
 
 - **Part 1, the story** (`part1-story.txt`): made with the realistic cube, `part1-story-real.mp4` (2:26;
   496 cube pictures, 45 minutes here with `--half`), waiting for Boaz's review.
-- **Part 2, the white cross** (`part2-step1.txt`): the drawn version, for Boaz's review (2026-12-22). The four pictures of the
+- **Part 2, the white cross** (`part2-step1.txt`, 5:03): the story approved by Boaz (2026-12-22, "part 2 is good, use pink, continue
+  with part 3"); the realistic one is for the Windows computer. The four pictures of the
   guide, three met on the story's own solve, then the right-hand case and an edge on top but wrong.
+- **Part 3, the white corners** (`part3-step2.txt`): the drawn version, for Boaz's review. The solve has white in front four
+  times; two more cubes show the guide's other three pictures.
+- Part 1 must be drawn again for the pink outline.
 - **Parts 2 to 7**: one slow video per step (white cross, white corners, middle layer, yellow cross, yellow corners in place,
   turn the yellow corners). Real colours all the time, the moves written and then done, every case of the guide. For each
   case first the guide's picture and how to recognise it, then the turn (Boaz, 2026-12-22, about the 5x5 videos).

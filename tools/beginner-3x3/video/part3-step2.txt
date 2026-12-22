@@ -1,0 +1,136 @@
+# Part 3: step 2, slowly. Edit, then run:  python3 make.py part3-step2.txt
+# do = these moves, written under the cube.  picture corners-1 white blue red = the guide's picture beside the cube; it
+# stops if our corner doesn't lie as in the picture.  The same solve as the story's (solve.txt, line 2; D D' written out).
+# All commands: README.md
+
+voice af_heart
+
+title Step 2: the white corners
+show solve_step1
+colour step1
+text Step 2, slowly. The white cross is done.
+wait 1.5
+colour all
+text White stays on top.
+wait 1
+text Goal: the four white corners in place.|Then the top row of each side is one colour.
+goal 2 step2 5 keep
+text On the right, grey doesn't matter yet.|On the left is the real cube. The white corners have a pink outline.
+wait 1
+goal off
+text We put in the four white corners, one at a time.
+wait 1
+
+title White, blue and red: its place
+text First the corner with white, blue and red.|Its place is between the red centre and the blue centre.
+wait 0.5
+text Turn the whole cube, until that place|is at the top, at the front right.
+do y2
+text Red in front, and blue on the right.
+wait 1
+
+title Under its place, white in front
+picture corners-1 white blue red
+text The corner is at the bottom, right under its place.|Its white side faces the front.
+wait 1.5
+text This is the first picture. These four moves put it in.
+do D' R' D R
+text What did they do? The corner went aside, the right side came down,|the corner came back, and the right side took it up.
+wait 1
+text The white cross is still there.
+wait 0.5
+picture off
+
+title White, red and green
+text Next, the corner with white, red and green.|Green in front, and red on the right.
+do y'
+picture corners-1 white red green
+text Under its place, white in front. The same picture.
+wait 0.5
+text So, the same four moves.
+do D' R' D R
+text Two corners are in place.
+wait 0.5
+picture off
+
+title White, green and orange
+text Next, white, green and orange.|Orange in front, and green on the right.
+do y'
+text The corner is at the bottom, but at the front left.
+outline white green orange
+wait 1
+text Turn the bottom, until the corner is under its place.
+outline white green orange
+do D
+picture corners-1 white green orange
+text Now look at it: white in front again.
+wait 0.5
+text The same four moves.
+do D' R' D R
+text Three corners are in place.
+wait 0.5
+picture off
+
+title White, orange and blue
+text The last one: white, orange and blue.|Blue in front, and orange on the right.
+do y'
+text Again, turn the bottom first.
+outline white orange blue
+do D
+picture corners-1 white orange blue
+text White in front. You know the moves.
+do D' R' D R
+picture off
+
+title The white layer is done
+colour step2
+text The white layer is done.|Check each side: turn the whole cube.
+wait 1
+do y y y y
+text The top row of each side is one colour,|the same as its centre.
+wait 1
+
+title Under its place, white on the right
+colour all
+show solve_step2 F D F' D'
+text On this cube, white was always in front.|Your cube will also show you the other cases.
+wait 1
+picture corners-2 white blue orange
+text Here the corner is under its place,|but its white side faces right.
+wait 1.5
+text Now the front face does the work, with these four moves.
+do D F D' F'
+text In place.
+wait 0.5
+picture off
+
+title On top, but wrong
+show solve_step2 R' D' R D R' D' R D
+picture corners-other-2 white blue orange
+text This corner is on top already, but turned the wrong way:|white is on the side.
+wait 1.5
+text First take it down, with these three moves.
+do R' D' R
+text Or it may be on top in the wrong place. Do the same:|turn the whole cube, until it is at the front right, and take it down.
+wait 1
+picture off
+text Then turn the bottom, until it is under its own place.
+outline white blue orange
+do D
+
+title Under its place, white facing down
+picture corners-other-1 white blue orange
+text Now white faces down, so we don't see it.|On the side are only blue and orange.
+wait 1.5
+text First we turn the corner,|so that white comes to a side.
+do R' D2 R D
+picture corners-2 white blue orange
+text The corner is under its place again.|Now white is on the right, and we know this picture.
+wait 0.5
+do D F D' F'
+picture off
+
+title Step 2 is done
+colour step2
+text The white layer is done.|Next, step 3: the middle layer.
+wait 3
