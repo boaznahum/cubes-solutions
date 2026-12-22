@@ -18,6 +18,7 @@
   .swaps.three { grid-template-columns: 1fr 1fr 1fr; }
   .swaps figcaption { font-size: .8rem; font-weight: 700; }
   .cheat-card .swaps img { max-width: 330px; margin: 0 auto; }
+  .cheat-card .swaps.same img { height: 190px; width: auto; max-width: 100%; }  /* one scale: the step 3 swaps */
   @media (max-width: 560px) { .swaps { grid-template-columns: 1fr; } }
   @media print {
     .cheat-card .goal { width: 18mm; }
@@ -26,6 +27,7 @@
     .cheat-card .swaps.three img { max-width: 46mm; }
     .swaps.four { grid-template-columns: 1fr 1fr 1fr 1fr; }
     .cheat-card .swaps.four img { max-width: 44mm; }
+    .cheat-card .swaps.same img { height: 28mm; width: auto; }
     .swaps figcaption { font-size: 8pt; }
   }
 </style>
@@ -56,12 +58,12 @@
     </section>
     <section class="cheat-card wide">
       <h2>3. Long tiles home</h2>
-      <p>Yellow on top. Swap a tile on the wrong face with the tile in its place (same side of centre), one place in front (<code>y</code>: whole cube like <code>U</code>, round the yellow–white axis). First look for <strong>two at once</strong> (left of centre front ↔ right face, right of centre back ↔ left face): <code>f2 Uw' f2 Uw f2</code>.</p>
-      <div class="swaps four">
-        <figure><figcaption>Left of centre: front, back</figcaption><img src="img/cheat-swapL-fb.svg?v=1221w" alt="Before: the left-of-centre tiles on the front and back swapped. F2 r2 F2. After: both home."></figure>
-        <figure><figcaption>Left of centre: front, left face</figcaption><img src="img/cheat-swapL-fl.svg?v=1221w" alt="Before: the left-of-centre tiles on the front and left face swapped. F' Uw F' r2 F Uw' F. After: both home."></figure>
-        <figure><figcaption>Right of centre: front, back</figcaption><img src="img/cheat-swapR-fb.svg?v=1221w" alt="Before: the right-of-centre tiles on the front and back swapped. F2 l2 F2. After: both home."></figure>
-        <figure><figcaption>Right of centre: front, right face</figcaption><img src="img/cheat-swapR-fr.svg?v=1221w" alt="Before: the right-of-centre tiles on the front and right face swapped. F Uw' F l2 F' Uw F'. After: both home."></figure>
+      <p>Yellow on top. Swap a tile on the wrong face with the tile in its place (same side of centre), one place in front (turn with <code>y</code>). First look for <strong>two at once</strong> (left of centre front ↔ right face, right of centre back ↔ left face): <code>f2 Uw' f2 Uw f2</code>.</p>
+      <div class="swaps four same">
+        <figure><figcaption>Left: front ↔ back</figcaption><img src="img/cheat-swapL-fb.svg?v=1222s" alt="The back floating next to the cube. Before: the left-of-centre tiles on the front and back swapped. F2 r2 F2. After: both home."></figure>
+        <figure><figcaption>Left: front ↔ left</figcaption><img src="img/cheat-swapL-fl.svg?v=1222s" alt="The left face floating next to the cube. Before: the left-of-centre tiles on the front and left face swapped. F' Uw F' r2 F Uw' F. After: both home."></figure>
+        <figure><figcaption>Right: front ↔ back</figcaption><img src="img/cheat-swapR-fb.svg?v=1222s" alt="The back floating next to the cube. Before: the right-of-centre tiles on the front and back swapped. F2 l2 F2. After: both home."></figure>
+        <figure><figcaption>Right: front ↔ right</figcaption><img src="img/cheat-swapR-fr.svg?v=1222s" alt="Before: the right-of-centre tiles on the front and right face swapped. F Uw' F l2 F' Uw F'. After: both home."></figure>
       </div>
     </section>
     <section class="cheat-card wide">

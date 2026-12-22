@@ -803,7 +803,7 @@ def face_panel(f, st, face, x, y, c=14, hot=(), show=None, label=""):
     return {p: (cx + c / 2, cy + c / 2) for p, (cx, cy) in cell.items()}
 
 
-def swap_shadow_fig(name, title, label, seq, pairs):
+def swap_shadow_fig(name, title, label, seq, pairs, cheat=False):
     """Step 3 swaps (Boaz, 2026-12-21): the cube from the front and right, the hidden faces (left, back,
     bottom) floating next to it seen through it, as in step 2's pictures; a two-headed arrow between the two
     places of each swap; before, the moves, after."""
@@ -827,6 +827,16 @@ def swap_shadow_fig(name, title, label, seq, pairs):
         wa, wb = place_wing(*pa), place_wing(*pb)
         swap_arrow(f, mid(wa, 0, 0), mid(wb, 0, 0), 1.2 * s)
     x0, y0, x1, y1 = _bbox(f.p)
+    if cheat:       # the cheat sheet: the before picture alone, with the arrow and the moves under it (CLAUDE.md)
+        lines = split_moves(seq) if len(seq.split()) > 3 else [seq]
+        for i, ln in enumerate(lines):
+            f.text((x0 + x1) / 2, y1 + 22 + 21 * i, ln, 17, True, mono=True)
+        SHADOW_D = old
+        bx0, by0, bx1, by1 = _bbox(f.p)
+        f.w, f.h = bx1 - bx0 + 16, by1 - by0 + 16
+        f.p = [f'<g transform="translate({8 - bx0:.0f},{8 - by0:.0f})">'] + f.p + ["</g>"]
+        f.save(name)
+        return
     ax = x1 + 16
     lines = split_moves(seq) if len(seq.split()) > 3 else [seq]
     ym = (y0 + y1) / 2
@@ -838,8 +848,9 @@ def swap_shadow_fig(name, title, label, seq, pairs):
     f.text((x0 + x1) / 2, y0 - 14, "before", 13, cls="muted")
     f.text(ax + 136 + (x1 - x0) / 2, y0 - 14, "after", 13, cls="muted")
     bx0, by0, bx1, by1 = _bbox(f.p)
-    f.text((bx0 + bx1) / 2, by0 - 16, title, 17, True)
-    bx0, by0, bx1, by1 = _bbox(f.p)
+    if title:                                   # the cheat sheet has its own captions
+        f.text((bx0 + bx1) / 2, by0 - 16, title, 17, True)
+        bx0, by0, bx1, by1 = _bbox(f.p)
     f.w, f.h = bx1 - bx0 + 16, by1 - by0 + 34
     f.p = [f'<g transform="translate({8 - bx0:.0f},{26 - by0:.0f})">'] + f.p + ["</g>"]
     f.save(name)
@@ -1476,13 +1487,13 @@ def main():
     for nm, key, title in SWAP_FIGS:
         (fa, sa), (fb, sb) = M.STEP4_SWAP[key]
         where_ = {"F": "front", "B": "back", "L": "left face", "R": "right face"}
-        lab = (f"Seen from above, front at the bottom, side rows folded out. Before: the long tiles "
-               f"{'left' if sa == 'L' else 'right'} of centre on the {where_[fa]} and the {where_[fb]} are "
-               f"swapped (thick outline, arrow). {M.STEP4[key]}. After: both on their own faces.")
         lab2 = (SHADOW_SAY + f"Before: the long tiles {'left' if sa == 'L' else 'right'} of centre on the {where_[fa]} and the "
                 f"{where_[fb]} are swapped (thick outline, two-headed arrow). {M.STEP4[key]}. After: both on their own faces.")
         swap_view_fig(nm + ".svg", key, title, lab2)
-        swap_fig("cheat-" + nm + ".svg", key, title, lab, cheat=True)
+        # the cheat sheet too: floating faces, as the guide (Boaz, 2026-12-22: "redraw the cheat sheet swap
+        # pictures with floating faces"; they were the top seen from above, side rows folded out)
+        swap_shadow_fig("cheat-" + nm + ".svg", "", lab2.replace(" After: both on their own faces.", " Then both are on "
+                        "their own faces."), M.STEP4[key], [M.STEP4_SWAP[key]], cheat=True)
     where2 = {("standing", "R"): "standing in the bottom two rows of the front, left of centre",
               ("lying", "R"): "lying across row 4 of the front, in its right half",
               ("flat", "R"): "lying flat on white, its yellow end in the front's bottom row, right under the empty place",
