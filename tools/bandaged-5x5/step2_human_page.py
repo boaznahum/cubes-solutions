@@ -32,10 +32,11 @@ PICS = {
     "1": ("S", "Standing, the opposite is occupied", "The tile stands in the bottom two rows of the front, on the <strong>"
           "other side of the centre</strong> from the destination. The moves preserve the opposite tile.", "B2", None, (1, 3)),
     "2": ("W", "Flat on white, the opposite is occupied", "The tile lies flat on white. Its end shows in the bottom row of "
-          "the front, <strong>right under</strong> the destination. The moves preserve the opposite tile.", "B1", None, (2,)),
+          "the front, <strong>right under</strong> the destination (tip the cube to check the bottom). The moves preserve the "
+          "opposite tile.", "B1", None, (2,)),
     "3": ("L", "Lying across, the opposite is free or occupied", "The tile lies across the front, in the second row from the "
-          "bottom, at one edge. The destination is <strong>not in front</strong>: it is on the side, round the corner at the "
-          "other end of that row, in the slot nearest the front.", ("left",), (None, None), (2,)),
+          "bottom, at one edge. The destination is <strong>not in front</strong>. It is round the corner of the other edge: on "
+          "the side, in the slot nearest the front.", ("left",), (None, None), (2,)),
     "4": ("L2", "Lying across, " + ONLY, "The tile lies as in Picture 3. Another tile may come down.", ("left",),
           ("y2 F' d' F y2 Lw Fw' r Fw Lw'", "y2 F d F' y2 Rw' Fw l' Fw' Rw"), (3,)),
     "5": ("W2", "Flat on white, both are free", "The tile lies as in Picture 2: its end right under the destination. There is "
@@ -141,20 +142,22 @@ def page():
 <ul class="do">
 <li><strong>Slot:</strong> the place for one long tile, in the top two rows, next to the centre. It is <strong>free</strong> when no long tile stands in it (a tile lying flat on yellow may have its end above it).</li>
 <li><strong class="cy">Destination:</strong> the free slot where the tile goes. The moves take <strong>one tile to one slot</strong>.</li>
-<li><strong>Opposite:</strong> the slot straight across the cube from the destination. Destination on the front: the opposite is on the back. You only look at it, to know which moves to take.</li>
+<li><strong>Opposite:</strong> the slot straight across the cube. Follow the line over yellow from the destination in front to the back: the slot at its other end is the opposite. (If you turn the cube round to look, left and right swap.) You only look at it, to know which moves to take.</li>
 </ul>
 <h2>What to do</h2>
 <ol class="do">
-<li>Hold yellow on top. Turn the whole cube until a <strong>free slot is in front</strong>. That is the destination.</li>
-<li>Look at its <strong>opposite</strong>, on the back: is it free too, or occupied? The title of each picture says when to use it:
+<li>Hold yellow on top. Look all round for the free slots. <strong>Are two of them opposite each other? Start with one of those:</strong> it is the simplest. If not, take any free slot.</li>
+<li>Turn the whole cube until that slot is <strong>in front</strong>. That is the destination.</li>
+<li>Is its <strong>opposite</strong> free too, or occupied? The title of each picture says when to use it:
 <ul>
-<li><strong>Both are free:</strong> Pictures <a href="#p5">5</a> and <a href="#p7">7</a>. These are the simplest, so look for them first.</li>
+<li><strong>Both are free:</strong> Pictures <a href="#p5">5</a> and <a href="#p7">7</a>. </li>
 <li><strong>The opposite is occupied:</strong> Pictures <a href="#p1">1</a> and <a href="#p2">2</a>.</li>
-<li><strong>Free or occupied:</strong> Picture <a href="#p3">3</a>.</li>
+<li><strong>Free or occupied:</strong> Picture <a href="#p3">3</a>. Only here the destination is not in front: turn the whole cube until it is on the right or left side, in the slot nearest the front.</li>
 </ul></li>
 <li>Turn the bottom two layers (<code>Dw</code>), up to a full round, until a tile lies as in the picture.</li>
-<li>Do the moves. One more tile is up. Start again at 1.</li>
-<li><strong>A turn won't go?</strong> Another tile blocks it. Undo as written under the picture, and try the next picture, or another free slot.</li>
+<li>Do the moves. One more tile is up (sometimes two). Start again at 1.</li>
+<li><strong>No tile lies like that?</strong> Try the next picture, or another free slot. (A tile that stands right under the free slot can't go up there. It can go to a free slot on the other side of a centre.)</li>
+<li><strong>A turn won't go?</strong> Another tile blocks it. Undo as written under the picture. Then also try the next picture, or another free slot.</li>
 <li><strong>None of these goes, at any free slot?</strong> Do the first of Pictures <a href="#p4">4</a>, <a href="#p6">6</a> and <a href="#p8">8</a> that goes, once. Start again at 1. If you come here again, don't do the same one twice in a row.</li>
 <li><strong>Still nothing?</strong> This is rare. Do Picture 5 or 7 although the opposite is occupied. The opposite tile comes down. Start again at 1.</li>
 </ol>
