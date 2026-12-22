@@ -29,7 +29,7 @@ You work on **step 2 of the bandaged 5x5 guide only**, in the repository `boazna
 
 **What the reader does (the loop, said once at the top of step 2):** hold yellow on top; look at Picture 1, turn the whole cube (`y`) and the bottom (`Dw`) to see if the cube can look like it; no match or a tile in a red outline: next picture; a match with the red outlines clear: do its moves; then look again from Picture 1. Done when 8 tiles are up. Boaz wants to be able to solve **by the document only**.
 
-**Marks in each picture** (`figures.list_fig`): cyan bold outline = the empty places, where tiles go (Boaz asked, 2026-12-21); red = where another tile would block; orange = the tiles the moves take somewhere. Rebuild the page part with `python3 tools/bandaged-5x5/step2_list_page.py <v> "<check sentence only; the tool adds 'Not confirmed… send a photo'>"` (now `?v=1221d`).
+**Marks in each picture** (`figures.list_fig`): cyan bold outline = the empty places, where tiles go (Boaz asked, 2026-12-21); red = where another tile would block; orange = the tiles the moves take somewhere. Rebuild the page part with `python3 tools/bandaged-5x5/step2_list_page.py <v>` (no line about how it was checked: Boaz, 2026-12-22) (now `?v=1221d`).
 
 **The pictures** (`model.STEP2_LIST`; label measured on real cubes):
 
@@ -65,6 +65,7 @@ New tool modes: `step2_list_search.py stuck N seed` (groups the cubes the page's
 2. Boaz's held question (memory note `step2-open-question-standing-under`): why no case for a tile standing right under the empty place. Picture 7b is that case (it clears the way). Answer it if he asks.
 3. Settled: `full:1:1948` finishes with the list. A tile up "the wrong way round" can't happen (a tile is an edge half joined to an X-centre; the edge half only fits at the top edge); the page says so in a bold line (Boaz said yes): "A tile standing in a place is always the right way round. If its colour is wrong for that face, leave it: step 3 sorts the colours."
 4. The cheat sheet only after Boaz says the guide is finished (it will need step 2's list).
+5. **To do (Boaz, 2026-12-22): remove Picture 9** (`s2-two`, `Dw2 l Dw l`, made for his cube) and make sure every test still passes without it; see item 6 of "Open" in `README.md`.
 
 **Shared files, other sessions:** the steps 1/3-6 session (`session_01YRgLpZ53e9oWhFWyKg1Uo1`) owns the rest of the page; it swapped steps 3 and 4 (3 = long tiles home, 4 = finish the 3x3; on main) and has a further renumbering on its branch `claude/admiring-knuth-gels4x` (4 = yellow centres, 5 = finish the 3x3, 6a-6c = small pieces), going to main after Boaz's review; step 2's `s2-*` ids are untouched. On an `algs.json` conflict take main's and rerun `python3 algs.py`. The README's "Open issues" list has step 2's items (4-7): keep them current. Picture headings are `<h4>` and step 2 is one line in the contents box (Boaz): the generator keeps it so. Wherever step 2 uses `y`, remind what it turns (Boaz): the loop line does.
 

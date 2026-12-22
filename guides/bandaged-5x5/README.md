@@ -18,6 +18,7 @@ Page: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/ (all step
 3. Cheat sheet: steps 1-5 are on it (4 and 5 in the new order); 6a-6c still to add, **only once Boaz says the guide is finished**.
 4. Not yet tried on Boaz's cube: 6b parity, 6c, the two-swaps move (`SEQUENCES.md`).
 5. Step 6c is a third of all turns (one centre at a time): the place to look for fewer turns, if Boaz asks.
+6. **Remove Picture 9 from step 2** (Boaz, 2026-12-22: "remove my case"): `s2-two`, `Dw2 l Dw l`, the two-tiles-down case made for his own cube. Take it out of `model.STEP2_LIST`, the page (`tools/bandaged-5x5/step2_list_page.py`) and `algs.json` (`python3 algs.py`), renumber the pictures, and make sure the tests still pass without it: `model.check_step2_list`, `step2_list_search.py stuck` on several seeds, and the watcher's `solve_test.py` run. If cubes get stuck without it, find a general picture for them instead.
 
 ---
 

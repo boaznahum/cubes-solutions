@@ -1,7 +1,8 @@
 """Write step 2 of guides/bandaged-5x5/index.html as one ordered list of pictures (Boaz, 2026-12-21),
 from model.STEP2_LIST (the pictures, kinds, moves) and algs.json (the ids). Replaces the page from
 "The loop" (or the old "The plan") up to Step 3, and step 2's contents entries.
-    python3 tools/bandaged-5x5/step2_list_page.py [picture version, e.g. 1221a] ["<check line>"]
+    python3 tools/bandaged-5x5/step2_list_page.py [picture version, e.g. 1221a]
+The page says nothing about how the list was checked or tried (Boaz, 2026-12-22: "not interesting").
 Design tool of the step 2 session (2026-12-21)."""
 import html
 import json
@@ -13,7 +14,6 @@ G = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "guides
 sys.path.insert(0, G)
 os.chdir(G)
 V = sys.argv[1] if len(sys.argv) > 1 else "1221a"
-CHECKED = sys.argv[2] if len(sys.argv) > 2 else ""
 sys.argv = sys.argv[:1]
 import model as M  # noqa: E402
 
@@ -74,7 +74,7 @@ def section():
 ''' + BACK + '''  <p>Two kinds of pictures: ''' + KIND["up"] + ''' one more tile up, and ''' + KIND["clear"] + ''' it moves a tile so that a picture above can work.</p>
   <p><strong>Cyan outline:</strong> an empty place, where a tile goes. <strong>Red outline:</strong> a tile lying there blocks the moves. The left, back and bottom faces float next to the cube, seen through it. Each picture shows one side; the other side is its mirror, with its own moves under it.</p>
   <p><strong>A tile standing in a place is always the right way round. If its colour is wrong for that face, leave it: step 3 sorts the colours.</strong></p>
-  <p>''' + CHECKED + ''' <strong>Not confirmed on the real puzzle.</strong> Nothing in the list fits? Send a photo: the list has a gap.</p>
+  <p>Nothing in the list fits? Send a photo: the list has a gap.</p>
 ''' + BACK]
     for num, kd, title, algs in M.STEP2_LIST:
         # h4, not h3: the pictures stay out of the contents box (Boaz 2026-12-21: "each move in step two is now in the toc")

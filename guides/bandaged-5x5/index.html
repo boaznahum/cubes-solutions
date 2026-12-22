@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bandaged 5x5: How to Solve It</title>
-<meta name="description" content="How to solve the bandaged 5x5 (Calvin's Puzzle B455), where long tiles join pairs of pieces: the whole plan; the yellow layer with two-layer turns; the long tiles up; short swaps that put them on their own faces; then the rest of the big 3x3 and the small pieces. Every move is checked on a computer model.">
+<meta name="description" content="How to solve the bandaged 5x5 (Calvin's Puzzle B455), where long tiles join pairs of pieces: the whole plan; the yellow layer with two-layer turns; the long tiles up; short swaps that put them on their own faces; then the rest of the big 3x3 and the small pieces.">
 <link rel="canonical" href="https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/style.css?v=1221copy">
@@ -13,7 +13,7 @@
 <main>
   <div class="crumb"><a href="../">← All puzzles</a><a class="print-btn" href="cheat-sheet.html">Cheat sheet</a></div>
   <h1>Bandaged 5x5: How to Solve It</h1>
-  <p class="credit"><strong>Credit.</strong> Steps 1 and 5 are the <a href="../beginner-3x3/">3x3 beginner guide</a> on this site, done with two-layer turns. The plan (yellow layer, long tiles up, long tiles home, the yellow centres, the rest of the 3x3) is Boaz's; the step 3 swaps and the step 4 and 6 moves were found with the model; turning the cube over for the side edges, two cases, is Boaz's idea. The solved layout is from the maker's picture of the solved puzzle (Calvin's Puzzle 5x5x5 Bandage Cube B455). The idea of a bandaged cube (pieces joined so some turns are blocked) is described on the Rubik's wiki <a href="https://rubiks.fandom.com/wiki/Bandaged_Cube">Bandaged Cube</a> page. No guide for this puzzle was found, so the method is being worked out with <a href="https://claude.ai/code">Claude Code</a> for Boaz's puzzle, step by step (December 2026). Every move is checked on a computer model (<a href="model.py">model.py</a>), and every picture is drawn from it.</p>
+  <p class="credit"><strong>Credit.</strong> Steps 1 and 5 are the <a href="../beginner-3x3/">3x3 beginner guide</a> on this site, done with two-layer turns. The solved layout is from the maker's picture of the solved puzzle (Calvin's Puzzle 5x5x5 Bandage Cube B455). The idea of a bandaged cube (pieces joined so some turns are blocked) is described on the Rubik's wiki <a href="https://rubiks.fandom.com/wiki/Bandaged_Cube">Bandaged Cube</a> page. No guide for this puzzle was found, so the method was worked out with <a href="https://claude.ai/code">Claude Code</a> (December 2026).</p>
   <p class="lead"><strong>Goal: every face one colour.</strong> See the cube as a big 3x3. Solve its yellow layer, bring the long tiles up, put each long tile on its own face, and fill the yellow face: the yellow side is done. Then finish the 3x3, then the small pieces.</p>
   <p class="note"><strong>New (21 December 2026):</strong> the yellow side is finished first. The long tiles go home (step 3, with a new move that does two swaps at once) and the yellow centres are filled (step 4, was 5a) before the 3x3 is finished (step 5). The same moves; the small pieces are now step 6.</p>
   <figure style="max-width:300px"><img src="img/solved.svg?v=1220a" alt="The puzzle solved, seen from the front, right and above: yellow top, blue front, red right. On each side face the top two rows are five upright long tiles, outlined in orange."><figcaption>Solved. On each side face the top two rows are five long tiles (orange outline).</figcaption></figure>
@@ -66,7 +66,7 @@
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h3 id="tiles">The long tiles</h3>
-  <p>Boaz's puzzle has 16 long tiles, of three kinds:</p>
+  <p>The puzzle has 16 long tiles, of three kinds:</p>
   <ul>
     <li>4 join a <strong>corner</strong> and the edge half next to it (a tile on each of its two faces);</li>
     <li>4 join an <strong>edge middle</strong> and the T-centre next to it;</li>
@@ -152,7 +152,7 @@
   <p>Two kinds of pictures: <span class="s2-kind up">Puts a tile up</span> one more tile up, and <span class="s2-kind clear">Clears the way: as many tiles up as before</span> it moves a tile so that a picture above can work.</p>
   <p><strong>Cyan outline:</strong> an empty place, where a tile goes. <strong>Red outline:</strong> a tile lying there blocks the moves. The left, back and bottom faces float next to the cube, seen through it. Each picture shows one side; the other side is its mirror, with its own moves under it.</p>
   <p><strong>A tile standing in a place is always the right way round. If its colour is wrong for that face, leave it: step 3 sorts the colours.</strong></p>
-  <p>Checked on the model: every move is free on its picture and keeps the yellow layer, and each picture does what its label says. Following the list finished all 25,000 random real cubes tested, and 5,000 of them again with two other choices each: nothing stuck, no loop. <strong>Not confirmed on the real puzzle.</strong> Nothing in the list fits? Send a photo: the list has a gap.</p>
+  <p>Nothing in the list fits? Send a photo: the list has a gap.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h4 id="step2-p1">Picture 1: flat on white, under the place</h4>
@@ -294,7 +294,7 @@
   <p><strong>Two swaps at once</strong> (saves turns: 5 moves for two 7-move swaps). A left-of-centre tile has to go between two faces side by side, and a right-of-centre tile between the other two faces. Turn the cube with <code>y</code> (<code>y</code>: the whole cube turned like <code>U</code>, round the yellow–white axis; the right face comes to the front) so the left-of-centre pair is on the front and the right face. The right-of-centre pair is then on the back and the left face. Do <code data-alg="s3-two-swaps:3ce054c1">f2 Uw' f2 Uw f2</code>. Look for this first.</p>
   <figure><img src="img/swap-double.svg?v=1221y" alt="Front-right view; a hidden face that the swap uses floats next to the cube as its shadow, seen through it. Before: the tiles left of centre on the front and the right face are swapped, and the tiles right of centre on the back and the left face are swapped (two two-headed arrows). f2 Uw' f2 Uw f2. After: all four on their own faces."><figcaption>Two swaps at once: <code data-alg="s3-two-swaps:3ce054c1">f2 Uw' f2 Uw f2</code>.</figcaption></figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
-  <p>Each swap puts at least one tile home, so it takes at most 3 swaps for each side of centre. There's no parity here: every mix comes out (checked on the model). These moves don't change the 3x3 (the set-up is undone, and the inner layers hold no 3x3 piece), so it doesn't matter that it isn't finished yet. Easy to remember: each 7-move swap is the 3-move one with its first <code>F2</code> split into <code>F' Uw F'</code> (or <code>F Uw' F</code>).</p>
+  <p>Each swap puts at least one tile home, so it takes at most 3 swaps for each side of centre. There's no parity here: every mix comes out. These moves don't change the 3x3 (the set-up is undone, and the inner layers hold no 3x3 piece), so it doesn't matter that it isn't finished yet. Easy to remember: each 7-move swap is the 3-move one with its first <code>F2</code> split into <code>F' Uw F'</code> (or <code>F Uw' F</code>).</p>
   <div class="grid2">
     <figure><img src="img/swapL-fb.svg?v=1221y" alt="Front-right view; a hidden face that the swap uses floats next to the cube as its shadow, seen through it. Before: the tiles left of centre on the front and on the back are swapped (arrow between them). F2 r2 F2. After: both on their own faces."><figcaption>Left of centre, front and back: <code data-alg="s3-left-front-and-back:cee5bb4c">F2 r2 F2</code>.</figcaption></figure>
     <figure><img src="img/swapL-fl.svg?v=1221y" alt="Front-right view; a hidden face that the swap uses floats next to the cube as its shadow, seen through it. Before: the tiles left of centre on the front and on the left face are swapped (arrow between them). F' Uw F' r2 F Uw' F. After: both on their own faces."><figcaption>Left of centre, front and left face: <code data-alg="s3-left-front-and-left-face:516255b3">F' Uw F' r2 F Uw' F</code>.</figcaption></figure>
@@ -322,7 +322,7 @@
     <li>Do the picture's moves.</li>
     <li>Repeat until the top is all yellow. Then turn <code>Uw</code> until the yellow layer lines up with the side centres.</li>
   </ol>
-  <p>After a <code>Uw</code> turn the sides don't line up; that's fine. Each sequence moves only its 3 small pieces, so the yellow layer and the long tiles stay home; the unfinished 3x3 below is never in the way (checked on the model, with or without a <code>Uw</code> turn first). <strong>Not tried on the real puzzle yet.</strong></p>
+  <p>After a <code>Uw</code> turn the sides don't line up; that's fine. Each sequence moves only its 3 small pieces, so the yellow layer and the long tiles stay home; the unfinished 3x3 below is never in the way, also after a <code>Uw</code> turn.</p>
   <p>Four cases to remember: an X-centre and a T-centre on the front, and one of each on white.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <div class="grid2">
@@ -334,7 +334,7 @@
     <figure><img src="img/s5a-x-white.svg?v=1221z" alt="Seen from the front and right; the front is the left half, marked front. Before: a yellow X-centre on white, nearest the front-left corner (bottom square below, front edge marked); an orange arrow takes it to the top X-centre nearest the front-right corner, which is not yellow. f2 Dw' r Dw f2 Dw' r' Dw. After: that spot is yellow."><figcaption>X-centre on white, nearest the front-left corner: <code data-alg="s4-x-white:e9143922">f2 Dw' r Dw f2 Dw' r' Dw</code></figcaption></figure>
     <figure><img src="img/s5a-t-white.svg?v=1221z" alt="Seen from the front and right; the front is the left half, marked front. Before: a yellow T-centre on white, next to the front edge (bottom square below, front edge marked); an orange arrow takes it to the top T-centre next to the front edge, which is not yellow. D2 Lw2 f2 Lw2 D2 Lw2 f2 Lw2. After: that spot is yellow."><figcaption>T-centre on white, next to the front edge: <code data-alg="s4-t-white:1abd126c">D2 Lw2 f2 Lw2 D2 Lw2 f2 Lw2</code></figcaption></figure>
   </div>
-  <p><strong>Elsewhere on the front</strong> (Boaz's idea): turn the front to bring the piece to a case's spot, do that case, then turn the front back. Turn the case's <code>f</code> the same way as the front: then its last <code>f</code> and the turn back go together, as one <code>Fw</code>.</p>
+  <p><strong>Elsewhere on the front:</strong> turn the front to bring the piece to a case's spot, do that case, then turn the front back. Turn the case's <code>f</code> the same way as the front: then its last <code>f</code> and the turn back go together, as one <code>Fw</code>.</p>
   <ul>
     <li>X-centre in row 4, left (<code>F'</code> takes it to row 4, right): <code data-alg="s4-x-row4-L:0863c7d9">F' D' r D f' D' r' D Fw</code></li>
     <li>T-centre in row 3, right (<code>F</code> takes it to row 4, middle): <code data-alg="s4-t-row3-R:31e7545d">F D M' D' f D M D' Fw'</code></li>
@@ -401,7 +401,7 @@
     <li>None on top, but a side edge has the wrong upper half? Turn that edge to the front right and do the right case: the wrong half goes up to the white layer.</li>
     <li>Repeat until the 4 side edges are whole. Then turn <code>U</code> until the white layer lines up.</li>
   </ol>
-  <p>The two cases are mirror images. Each moves only 3 edge halves: the one you insert, the one it pushes out, and a third in the white layer. They are never blocked, after any <code>U</code> turn (checked on the model). <strong>Both tried on Boaz's cube (2026-12-20): they work.</strong> Halfway through, after <code>F</code> or <code>F'</code>, a yellow column and a long tile come up to the top; the last turn puts them back.</p>
+  <p>The two cases are mirror images. Each moves only 3 edge halves: the one you insert, the one it pushes out, and a third in the white layer. They are never blocked, after any <code>U</code> turn. Halfway through, after <code>F</code> or <code>F'</code>, a yellow column and a long tile come up to the top; the last turn puts them back.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <div class="grid2">
     <figure><img src="img/s5b-right.svg?v=1220m" alt="The cube turned over (yellow at the bottom, white on top), seen from the front and right; the front is the left half. Before: an edge half with no white in the top edge in front, left half: blue on the front, the right face's colour on top; it goes to the upper half of the front-right edge (orange arrow). U' f U F' U' f' U F. After: it is home."><figcaption>Top colour is the right face's: to the right: <code data-alg="s6a-right:4cbb17a3">U' f U F' U' f' U F</code></figcaption></figure>
@@ -421,7 +421,7 @@
     <li><strong>Part 1:</strong> fill the front and back edges with halves from the store. The sequences never touch the back edge, so turn the cube round and fill the back the same way.</li>
     <li><strong>Part 2:</strong> the store is used up. Turn the cube so the last two edges are in front and behind; a set-up brings their halves to where part 1's sequences work, then undo it.</li>
   </ul>
-  <p>The halves of an edge are the pieces with white and the colour of that edge's middle piece. The sequences are never blocked, after any <code>U</code> turn (checked on the model). <strong>Not tried on the real puzzle yet.</strong></p>
+  <p>The halves of an edge are the pieces with white and the colour of that edge's middle piece. The sequences are never blocked, after any <code>U</code> turn.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <h4 id="step6b-part1">Part 1: the front and back edges</h4>
   <p><strong>Goal: the front and back edges whole.</strong> Doesn't matter yet: the left and right edges' halves.</p>
@@ -482,7 +482,7 @@
     <li>Do <a href="#step6a">6a</a> again: put the 4 side halves back.</li>
     <li>Do 6b again, from part 1. This time nothing is left swapped.</li>
   </ol>
-  <p>No new sequence to learn. On the model, 6a takes 5 cases after <code>u</code>, and then 6b always ends with nothing swapped (checked on 60 parity mixes). <strong>Not tried on the real puzzle yet.</strong></p>
+  <p>No new sequence to learn. After <code>u</code>, 6a takes 5 cases, and then 6b always ends with nothing swapped.</p>
   <figure style="max-width:600px"><img src="img/s5c-parity.svg?v=1221z" alt="The cube held as in 6b (white on top), three pictures. First: the 4 white edges done except two halves of the front edge, swapped (orange outline). u turns the second layer from the top (dark arrow): the 4 side halves from 6a move round (thick outline). Then 6a again and 6b again, by their recipes: everything solved, nothing swapped."><figcaption>Two halves swapped: <code>u</code>, then 6a and 6b again.</figcaption></figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
@@ -502,7 +502,7 @@
     <li>None on top? It is on a side face you haven't done yet: turn the cube so that face is in front, do the picture for its spot (it goes up to the top), and turn back.</li>
     <li>Front done: turn the cube (<code>y</code>: like <code>U</code>, round the yellow–white axis; the right face comes to the front) to the next face. After the fourth, turn <code>U</code> until the top lines up.</li>
   </ol>
-  <p>Each sequence moves only 3 centres: one on the front, two on top. Never blocked, after any <code>U</code> turn (checked on the model). <strong>Not tried on the real puzzle yet.</strong></p>
+  <p>Each sequence moves only 3 centres: one on the front, two on top. Never blocked, after any <code>U</code> turn.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <div class="grid2">
     <figure><img src="img/s5d-x.svg?v=1221z" alt="The cube held as in 6b (white on top), seen from the front and right; the front is the left half. Before: a piece of the front's colour in the top's X next to the front edge, left; a wrong piece in the front's x-centre, row 2, left. Arrows: the top piece drops into the spot (orange), the wrong piece goes up to the top. U f u' f' U' f u f'. After: the spot has the front's colour."><figcaption>X-centre, row 2, left, from the top's X next to the front edge, left: <code data-alg="s6c-x:47806623">U f u' f' U' f u f'</code></figcaption></figure>
@@ -518,15 +518,10 @@
 
   <h2 id="sources">Sources</h2>
   <ul>
-    <li><strong>Steps 1 and 5</strong> are the <a href="../beginner-3x3/">3x3 beginner guide</a>, with two-layer turns. The model checks that this solves the frame of 200 random scrambles and that no long tile blocks a turn; that each of its sequences, two-layer, does the same to the big 3x3; and that the 8 edge-half tiles and the yellow centres stay home through step 5.</li>
-    <li><strong>The plan</strong> (yellow layer first, then the long tiles up, then the rest) is Boaz's, from solving his puzzle (December 2026).</li>
-    <li><strong>Step 3's swaps</strong> were found with the model (a search for the shortest moves that swap two of these tiles and keep the 3x3; a second search, keeping only the yellow layer, found nothing shorter, and found the two-swaps-at-once). The model checks that each keeps the 3x3, swaps only its tiles and is never blocked, that the rule above solves all 576 orders of the tiles, and that doing them before the 3x3 is finished changes nothing else (the long tiles stay home through step 5).</li>
-    <li><strong>Step 4's moves</strong> were found with the model (a search for short sequences that move three centres and avoid the blocked turns). The model checks that each moves only its three pieces and is never blocked, after any <code>Uw</code> turn, and that the recipe makes the yellow face yellow on 60 mixes, also before the 3x3 is finished (40 mixes), and that finishing the 3x3 then keeps it.</li>
-    <li><strong>Step 6a</strong>: turning the cube over and doing the 4 side edges first, as two cases, is Boaz's idea. The two sequences were found with the model (a search for short sequences that move three edge halves and keep everything else); the model checks that each moves only its three pieces, is never blocked after any <code>U</code> turn, and that the recipe puts the 4 side halves home on 60 mixes.</li>
-    <li><strong>Step 6b</strong>: filling one edge at a time is Boaz's idea. The sequences were found with the model (a search for short sequences that move only white edge halves: each is "set up, inner turn, undo" and moves 3 halves in 3 different edges). The model checks that each moves only its three halves, is never blocked after any <code>U</code> turn, and that the recipe solves all 20160 arrangements of the 8 halves that have no parity. The parity fix (<code>u</code>, then 6a and 6b again) uses no new sequence: <code>u</code> is the one inner-layer quarter turn no long tile blocks here; the usual big-cube parity sequence starts with <code>r2</code> and is then blocked at <code>U2</code>.</li>
-    <li><strong>Step 6c</strong>: using the white top as the store is the same idea as Boaz's for 6a. The five sequences were found with the model (a search for short sequences that move 3 centres: one on the front, two on top). The model checks that each moves only those 3, is never blocked after any <code>U</code> turn, and that the recipe solves the 28 centres on 60 mixes.</li>
+    <li><strong>Steps 1 and 5</strong> are the <a href="../beginner-3x3/">3x3 beginner guide</a>, with two-layer turns.</li>
+    <li><strong>Step 6b's parity fix</strong> (<code>u</code>, then 6a and 6b again) needs no new sequence: <code>u</code> is the one inner-layer quarter turn no long tile blocks here; the usual big-cube parity sequence starts with <code>r2</code> and is then blocked at <code>U2</code>.</li>
     <li><strong>Bandaged cubes</strong> in general: Rubik's wiki, <a href="https://rubiks.fandom.com/wiki/Bandaged_Cube">Bandaged Cube</a>.</li>
-    <li><strong>The solved layout</strong> (top two rows of each side face): the maker's picture of the solved puzzle, Calvin's Puzzle 5x5x5 Bandage Cube B455. The model was also checked on Boaz's puzzle: 26 of 26 turn tests (which layers turn, which are blocked) came out as the model said.</li>
+    <li><strong>The solved layout</strong> (top two rows of each side face): the maker's picture of the solved puzzle, Calvin's Puzzle 5x5x5 Bandage Cube B455.</li>
   </ul>
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <footer class="contact">Questions or corrections: <a href="mailto:boaznahum2@gmail.com">boaznahum2@gmail.com</a></footer>
