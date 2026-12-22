@@ -1,5 +1,7 @@
 # Bandaged 5x5, step 2 only: prompt for a new session
 
+**2026-12-22 (Boaz): Pictures 7a and 9 removed; the list is 11 pictures, 1-11 (old 7b = 7, old 10-12 = 9-11).** 7a was Picture 6 after a `y` turn; 9 (`s2-two`) was made for his cube. Quick checks passed; the watcher's run of a few thousand cubes was asked for (`TEST-RESULTS.md`). The table below is updated; the rest of this file is history.
+
 **Status 2026-12-21, late night (main at the commit that adds this line): step 2 is DONE in the model.** One list of 12 pictures (1-12, 7 split into 7a/7b), top to bottom; the watcher ran it on 25,000 real cubes plus 10,000 runs with other reader choices: nothing stuck, no loop. Everything is on main; no step 2 work on any branch. **Not yet tried on Boaz's real cube**: that is the next thing (if he gets stuck, ask for photos of all 6 faces and rebuild the cube with `step2_photo_cube.py`). Read "## Step 2 as one list (current)" below first; the older sections further down describe the phase version that it replaced (kept for history).
 
 Written 2026-12-21 at Boaz's request. He wants **a separate session that works only on step 2 problems** ("the long tiles up"), in parallel with another session that works on the rest of the bandaged 5x5 guide. Paste the block below into the new session as its first message (or say "read `guides/bandaged-5x5/HANDOFF-step2.md` and do what it says").
@@ -41,19 +43,17 @@ You work on **step 2 of the bandaged 5x5 guide only**, in the repository `boazna
 | 4 | puts a tile up | s2-standing-R `r Dw2 r' Dw2 r'`, -L `l' Dw2 l Dw2 l` |
 | 5 | puts a tile up | s2-p1-flat-L `l'`, -R `r` (the place behind empty) |
 | 6 | puts a tile up | s2-unblock-lying-L `Lw' f Lw`, -R `Rw f' Rw'` |
-| 7a | puts a tile up | s2-unblock-stand-R `Fw d' Fw'`, -L `Fw' d Fw` (tile lying on the side face at the back; drawn on the right only, the tile on the left face would be hidden) |
-| 7b | clears the way | same ids (a tile standing right under the empty place moves aside) |
+| 7 | clears the way | s2-unblock-stand-R `Fw d' Fw'`, -L `Fw' d Fw` (a tile standing right under the empty place moves aside; was 7b; 7a, the same moves for a tile lying on the side face at the back, removed 2026-12-22) |
 | 8 | clears the way | s2-unblock-wide-L `Rw' Fw l Fw' Rw`, -R `Lw Fw' r' Fw Lw'` (one tile up on the side face, the front place's tile comes down) |
-| 9 | puts a tile up | s2-two `Dw2 l Dw l` (two tiles down, Boaz's cube; added back after his cube got stuck without it) |
-| 10 | clears the way | s2-full-standing-R `Dw2 r2`, -L `Dw2 l2`: Picture 3's moves when the place behind is full (Picture 4 blocked) and no tile stands right under the empty place (`not tile F44 F54` / `F42 F52`: without it `l2` swapped two tiles back and forth, the watcher's 3 loops in 15000): the standing tile goes up, the tile behind comes down |
-| 11 | clears the way | s2-full-flat-L `l'`, -R `r`: Picture 5's moves when the place behind is full (Picture 1 blocked) |
-| 12 | puts a tile up | s2-two-yellow-L `l'`, -R `r`: two tiles flat on yellow in one column, both places of that column empty; the one at the back edge goes up |
+| 9 | clears the way | s2-full-standing-R `Dw2 r2`, -L `Dw2 l2`: Picture 3's moves when the place behind is full (Picture 4 blocked) and no tile stands right under the empty place (`not tile F44 F54` / `F42 F52`: without it `l2` swapped two tiles back and forth, the watcher's 3 loops in 15000): the standing tile goes up, the tile behind comes down |
+| 10 | clears the way | s2-full-flat-L `l'`, -R `r`: Picture 5's moves when the place behind is full (Picture 1 blocked) |
+| 11 | puts a tile up | s2-two-yellow-L `l'`, -R `r`: two tiles flat on yellow in one column, both places of that column empty; the one at the back edge goes up |
 
 Picture 2 has one more rule (conditions.py): no tile standing at the back right under the empty back place (`not tile B44 B54`); without it `l` cycled 4 tiles round the slice forever. The "clears the way" label now reads "as many tiles up as before" (a tile may go up while another comes down).
 
 - "Clears the way" pictures end with "No tile went up: this only cleared the way. Look again from Picture 1" (link). "Puts a tile up" pictures don't repeat the loop (Boaz).
 - Pictures (`list_fig` in `figures.py`, `img/s2l-<num>-<id>.svg`, `?v=1221b`): the cube big with **red outlines on all six faces** (left, back, bottom as shadow faces close to the cube, `SHADOW_D` 4.6), orange outlines on the tiles that move (also on the hidden faces), the moves, the cube after, small. Cubes for 2, 7b, 8 come from short set-ups in `STEP2_LIST` (found by inverse search), the rest are the moves undone from solved.
-- Page text is written by `tools/bandaged-5x5/step2_list_page.py <version> "<check line>"` (rewrites step 2 from "The loop" to Step 3). Picture headings are `<h4>` and step 2 is ONE line in the contents box (Boaz 2026-12-21: the 13 pictures in the contents looked broken); keep it so. `check_step2_list` in `model.py` checks every picture. `algs.py`: the older step 2 cases (phases, flip, quarter turn, lying, flat-yellow, unblock-flat) stay in `algs.json` but are **off the page**, so the watcher can't use them.
+- Page text is written by `tools/bandaged-5x5/step2_list_page.py <version>` (rewrites step 2 from "The loop" to Step 3). Picture headings are `<h4>` and step 2 is ONE line in the contents box (Boaz 2026-12-21: the 13 pictures in the contents looked broken); keep it so. `check_step2_list` in `model.py` checks every picture. `algs.py`: the older step 2 cases (phases, flip, quarter turn, lying, flat-yellow, unblock-flat) stay in `algs.json` but are **off the page**, so the watcher can't use them.
 - Tools: `step2_list_search.py` (runs the list like a reader, random choice among matches; `test "<ids>" N seed`, `search`), `step2_list_preview.py` (the artifact preview), `step2_photo_cube.py` (Boaz's cubes from photos: `TILES`, and `TILES_2` with `PHOTOS=2`).
 - A preview artifact exists (private to Boaz): https://claude.ai/artifact/8D6mszZvf2qM4jGEu6fxXG (built by `step2_list_preview.py`).
 
@@ -62,14 +62,14 @@ New tool modes: `step2_list_search.py stuck N seed` (groups the cubes the page's
 
 **Next:**
 1. Boaz tries the list on his real cube. If nothing fits: photos of all 6 faces, build the cube (`step2_photo_cube.py`, like `TILES_2`), say which picture fits or add a general picture (group with `step2_list_search.py stuck`; if the groups are many, tell Boaz). After any change to the list: `python3 model.py`, `python3 algs.py`, guide-check and contents-links; then ask the watcher (`session_01YRgLpatuVupjY1Dbcuhyo2`) to rerun `stuck 5000` on seeds 1-5 and `test page_order() 5000 1` with 2 choices.
-2. Boaz's held question (memory note `step2-open-question-standing-under`): why no case for a tile standing right under the empty place. Picture 7b is that case (it clears the way). Answer it if he asks.
+2. Boaz's held question (memory note `step2-open-question-standing-under`): why no case for a tile standing right under the empty place. Picture 7 (was 7b) is that case (it clears the way). Answer it if he asks.
 3. Settled: `full:1:1948` finishes with the list. A tile up "the wrong way round" can't happen (a tile is an edge half joined to an X-centre; the edge half only fits at the top edge); the page says so in a bold line (Boaz said yes): "A tile standing in a place is always the right way round. If its colour is wrong for that face, leave it: step 3 sorts the colours."
 4. The cheat sheet only after Boaz says the guide is finished (it will need step 2's list).
-5. **To do (Boaz, 2026-12-22): remove Picture 9** (`s2-two`, `Dw2 l Dw l`, made for his cube) and make sure every test still passes without it; see item 6 of "Open" in `README.md`.
+5. Done 2026-12-22: Pictures 9 and 7a removed (see the top of this file).
 
 **Shared files, other sessions:** the steps 1/3-6 session (`session_01YRgLpZ53e9oWhFWyKg1Uo1`) owns the rest of the page; it swapped steps 3 and 4 (3 = long tiles home, 4 = finish the 3x3; on main) and has a further renumbering on its branch `claude/admiring-knuth-gels4x` (4 = yellow centres, 5 = finish the 3x3, 6a-6c = small pieces), going to main after Boaz's review; step 2's `s2-*` ids are untouched. On an `algs.json` conflict take main's and rerun `python3 algs.py`. The README's "Open issues" list has step 2's items (4-7): keep them current. Picture headings are `<h4>` and step 2 is one line in the contents box (Boaz): the generator keeps it so. Wherever step 2 uses `y`, remind what it turns (Boaz): the loop line does.
 
-**Boaz today (keep to it):** one list, no phases; don't hard-code his case, find general pictures; the tile that moves must be visible in the picture (7a); red outlines must show hidden blockers (shadow faces); say "look again from Picture 1", not "go back to Picture 1" (he read it as "do Picture 1"); picture numbers big and clear; alg ids copyable. He reviews on the live site: build, check, push to main, send the link.
+**Boaz today (keep to it):** one list, no phases; don't hard-code his case, find general pictures; the tile that moves must be visible in the picture (old 7a); red outlines must show hidden blockers (shadow faces); say "look again from Picture 1", not "go back to Picture 1" (he read it as "do Picture 1"); picture numbers big and clear; alg ids copyable. He reviews on the live site: build, check, push to main, send the link.
 
 ## What was on the page before (the phase version, replaced)
 

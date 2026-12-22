@@ -1164,28 +1164,27 @@ STEP2_LIST = [
      [("s2-p1-flat-L", "l'", None), ("s2-p1-flat-R", "r", None)]),
     ("6", "up", "Lying across the front, at an edge",
      [("s2-unblock-lying-L", "Lw' f Lw", None), ("s2-unblock-lying-R", "Rw f' Rw'", None)]),
-    ("7a", "up", "Lying on the side face, at the back",
-     [("s2-unblock-stand-L", "Fw' d Fw", None), ("s2-unblock-stand-R", "Fw d' Fw'", None)]),
-    ("7b", "clear", "Standing right under the place",
+    ("7", "clear", "Standing right under the place",
      [("s2-unblock-stand-L", "Fw' d Fw", "y2 Lw Fw' r Fw Lw' y2 Dw' Fw' d' Fw"),
       ("s2-unblock-stand-R", "Fw d' Fw'", "y2 Rw' Fw l' Fw' Rw y2 Dw Fw d Fw'")]),
     ("8", "clear", "Lying at an edge, Picture 6 blocked",
      [("s2-unblock-wide-L", "Rw' Fw l Fw' Rw", "y2 F d F' y2 Rw' Fw l' Fw' Rw"),
       ("s2-unblock-wide-R", "Lw Fw' r' Fw Lw'", "y2 F' d' F y2 Lw Fw' r Fw Lw'")]),
-    ("9", "up", "Two tiles down",
-     [("s2-two", "Dw2 l Dw l", None)]),
-    ("10", "clear", "Standing, the place behind full",
+    ("9", "clear", "Standing, the place behind full",
      [("s2-full-standing-R", "Dw2 r2", "r Dw2 r Dw2 r'"), ("s2-full-standing-L", "Dw2 l2", "l' Dw2 l' Dw2 l")]),
-    ("11", "clear", "Flat on white, the place behind full",
+    ("10", "clear", "Flat on white, the place behind full",
      [("s2-full-flat-L", "l'", "Fw' d Fw"), ("s2-full-flat-R", "r", "Fw d' Fw'")]),
-    ("12", "up", "Two tiles flat on yellow, in one column",
+    ("11", "up", "Two tiles flat on yellow, in one column",
      [("s2-two-yellow-L", "l'", "l' Dw2 l' Dw2 l Dw2 l"), ("s2-two-yellow-R", "r", "r Dw2 r Dw2 r' Dw2 r'")]),
 ]
 
 
-# pictures drawn for one side only (the other side is its mirror): Picture 7a on the right, where the
-# tile lies on the right face you see (on the left face it would be hidden; Boaz 2026-12-21)
-STEP2_LIST_ONE_DRAWING = {"2": "s2-yellow-L", "7a": "s2-unblock-stand-R"}
+# Removed 2026-12-22 (Boaz): Picture 7a (a tile lying on the side face at the back, Fw d' Fw' /
+# Fw' d Fw: the same case as Picture 6 after a y turn, and Picture 6 is never blocked when 7a is
+# free) and Picture 9 (s2-two, Dw2 l Dw l: the two-tiles-down case made for his own cube). 7b is
+# now Picture 7, 10-12 are 9-11.
+# pictures drawn for one side only (the other side is its mirror)
+STEP2_LIST_ONE_DRAWING = {"2": "s2-yellow-L"}
 
 
 def step2_list_cube(moves, make):

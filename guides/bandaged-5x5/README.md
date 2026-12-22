@@ -4,7 +4,7 @@ Page: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/ (all step
 
 ## Start here (state 2026-12-21, late night; everything below this box is history and design notes)
 
-**The page's order (on `main`, live):** 1 yellow layer (3x3 beginner, two-layer turns) · 2 long tiles up (one ordered list of 13 pictures) · 3 long tiles home (swaps, incl. two-at-once `f2 Uw' f2 Uw f2`) · 4 yellow centres · 5 finish the 3x3 (cube turned over, stays over) · 6 small pieces, turned over: 6a side edges, 6b white edges (+ parity: `u`, then 6a and 6b again), 6c last centres.
+**The page's order (on `main`, live):** 1 yellow layer (3x3 beginner, two-layer turns) · 2 long tiles up (one ordered list of 11 pictures; 7a and 9 removed 2026-12-22) · 3 long tiles home (swaps, incl. two-at-once `f2 Uw' f2 Uw f2`) · 4 yellow centres · 5 finish the 3x3 (cube turned over, stays over) · 6 small pieces, turned over: 6a side edges, 6b white edges (+ parity: `u`, then 6a and 6b again), 6c last centres.
 
 **Names: the page numbers vs the code.** Alg ids in `algs.json` / `data-alg` follow the page (`s2-*`, `s3-*`, `s4-*` yellow centres, `s5-*` finish 3x3, `s6a-*`, `s6b-*`, `s6c-*`). The code keeps the old names: `model.py` `STEP3` = finish the 3x3, `STEP4`/`STEP4_DOUBLE` = tiles home, `STEP5A` = yellow centres, `STEP5B/5C/5D` = 6a/6b/6c; `solve_test.py` `step3` = tiles home, `step5a` = page 4, `step4` = page 5, `step5b/c/d` = 6a/b/c; picture files `s5a-*`, `s5c-*`, `goal5b/5c/5d` likewise. `goal3/4/5.svg` follow the page.
 
@@ -18,7 +18,7 @@ Page: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/ (all step
 3. Cheat sheet: steps 1-5 are on it (4 and 5 in the new order); 6a-6c still to add, **only once Boaz says the guide is finished**.
 4. Not yet tried on Boaz's cube: 6b parity, 6c, the two-swaps move (`SEQUENCES.md`).
 5. Step 6c is a third of all turns (one centre at a time): the place to look for fewer turns, if Boaz asks.
-6. **Remove Picture 9 from step 2** (Boaz, 2026-12-22: "remove my case"): `s2-two`, `Dw2 l Dw l`, the two-tiles-down case made for his own cube. Take it out of `model.STEP2_LIST`, the page (`tools/bandaged-5x5/step2_list_page.py`) and `algs.json` (`python3 algs.py`), renumber the pictures, and make sure the tests still pass without it: `model.check_step2_list`, `step2_list_search.py stuck` on several seeds, and the watcher's `solve_test.py` run. If cubes get stuck without it, find a general picture for them instead.
+6. **Done 2026-12-22 (Boaz): Pictures 7a and 9 removed from step 2.** 7a (a tile lying on the side face at the back, `Fw d' Fw'` / `Fw' d Fw`) was Picture 6 after a `y` turn (found by the video session); 9 (`s2-two`, `Dw2 l Dw l`) was the case made for his own cube. Step 2 is now 11 pictures: old 7b is 7, 10-12 are 9-11. `s2-unblock-stand-L/R` (Picture 7) keep their ids, with only the standing check (new secret ids). Quick checks passed: `model.py`, 300 real cubes (`step2_list_search.py stuck`), both photo cubes 50/50, `solve_test.py` 30 full + 30 tiles-up. The watcher's run of a few thousand cubes: asked for, results to come in `TEST-RESULTS.md`.
 
 ---
 
@@ -50,13 +50,13 @@ All steps are on `main`. The watcher's strict test (page algs only, each checked
 1. 5c parity: `u`, then 5b again, then 5c again.
 2. 5d, all five cases.
 3. 5a: done on his cube, but which cases he used isn't recorded.
-4. Step 2: the whole one-list version (Pictures 1-12) is new; `Dw2 l Dw l` (two tiles down) is **not confirmed** ("The alg mess my cube but maybe I did a mistake"). Step 2 belongs to the step 2 session ([`HANDOFF-step2.md`](HANDOFF-step2.md)).
+4. Step 2: the whole one-list version (Pictures 1-11) is new. `Dw2 l Dw l` (two tiles down, never confirmed) left the page on 2026-12-22. Step 2 belongs to the step 2 session ([`HANDOFF-step2.md`](HANDOFF-step2.md)).
 
 **Step 2 (step 2 session's):**
 
 5. The list's gaps: closed 2026-12-21 night (Pictures 10-12, one more rule on Pictures 2 and 10). The watcher's run: 25,000 of 25,000 real cubes finish, and 10,000 of 10,000 runs with other reader choices; nothing stuck, no loop.
 6. A tile up the wrong way round: can't happen. A tile is an edge half joined to an X-centre; the edge half only fits at the top edge and the X-centre in row 2, so a tile standing in a place is always the right way round (checked on the model, 150 cubes followed through the list, every place after every move). A tile on the wrong face is fine: step 3 sorts the colours. If Boaz sees one that looks wrong, ask for a photo.
-7. Boaz's held question: why no case for a tile standing right under the empty place (Picture 7b covers it).
+7. Boaz's held question: why no case for a tile standing right under the empty place (Picture 7 covers it; it was 7b).
 
 **Steps 3-5 (the other session's):**
 
