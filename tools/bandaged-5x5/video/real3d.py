@@ -63,6 +63,11 @@ def rounded(lo, hi, mat, bevel, parent):
     o.parent = parent
 
 
+def backwards(move):
+    """A half turn whose quarter turn goes the negative way round its axis."""
+    return move.endswith("2") and M.move_spec(move[:-1])[2] == 3
+
+
 def cube(state, move, part):
     """state: a state of the model, or a list of tiles (cells, side, colour letter or None = grey, outlined)."""
     if len(state) == M.NS:
@@ -71,7 +76,9 @@ def cube(state, move, part):
     ax, layers, k = M.move_spec(move) if move != "-" else (0, frozenset(), 0)
     turning = bpy.data.objects.new("turning", None)
     bpy.context.collection.objects.link(turning)
-    quarter = 2 if move.endswith("2") else k - 4 if k == 3 else k
+    quarter = k - 4 if k == 3 else k
+    if backwards(move):                    # F2 turns the way F does, as in make.py
+        quarter = -2
     axis = [0, 2, 1][ax]
     full = quarter * math.pi / 2 * (-1 if ax == 2 else 1)
     turning.rotation_euler[axis] = full * part

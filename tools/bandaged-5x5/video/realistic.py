@@ -17,6 +17,9 @@ import sys
 
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter
 
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "guides", "bandaged-5x5"))
+import model as M  # noqa: E402
+
 SIZE, SAMPLES = 640, 24                   # pixels and quality of one cube picture
 VIEW = 9.6                                # how many cubies wide that picture is (room for a turning corner)
 VIEW_SHADOW, SIZE_SHADOW = 17.5, 960      # the same with the hidden faces round the cube
@@ -56,6 +59,8 @@ def on_screen(v, ox, oy, s):
 
 
 def file_of(folder, key):
+    if key[1] and key[1].endswith("2") and M.move_spec(key[1][:-1])[2] == 3:
+        key += ("turns like the quarter turn",)      # until 2026-12-22 these were drawn turning the other way
     return os.path.join(folder, hashlib.sha1(repr((key, SIZE, SAMPLES)).encode()).hexdigest()[:16] + ".png")
 
 

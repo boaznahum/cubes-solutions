@@ -2,6 +2,7 @@
 
     set PYTHONUTF8=1
     python make_real_pc.py OUTDIR part3-step2 part4-step3 ...      # one video after the other, in this order
+    python make_real_pc.py OUTDIR --again part3-step2              # make it again, drawing only the pictures that are new
     python make_real_pc.py OUTDIR --setup                          # once: what the Ubuntu side needs, into OUTDIR\\wsl-lib
 
 Windows draws the cubes with the card (realistic.py, 3 runs at once); WSL's Ubuntu puts the video together (make.py). The
@@ -52,7 +53,7 @@ def pictures(part, share=()):
 
 def make(part):
     done = os.path.join(OUT, part + "-real.mp4")
-    if os.path.exists(done):
+    if os.path.exists(done) and "--again" not in sys.argv:
         return say(part, "is there already")
     start = time.time()
     say(part, "drawing")
@@ -80,6 +81,6 @@ if __name__ == "__main__":
         setup()
     else:
         ctypes.windll.kernel32.SetThreadExecutionState(0x80000001)     # stay awake until this program ends
-        for name in sys.argv[2:]:
+        for name in [a for a in sys.argv[2:] if a[:2] != "--"]:
             make(name)
         say("all done")
