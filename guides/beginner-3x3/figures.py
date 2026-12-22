@@ -236,7 +236,7 @@ def cheat_fig(name, label, case, show, view, track_fn):
         f.arrow(166, mid, 194)
     else:
         yo, ce = view == "top-yellow", view == "top-cross"
-        c = 30 if ce else 34
+        c = 27 if ce else 34
         h = 262 if ce else 236
         y0 = 72 if ce else 46
         f = Fig(w, h, label)
@@ -361,7 +361,8 @@ def fig_corners():
         st = M.run(Z2 + " " + M.inverse(M.CORNER_WHITE_DOWN + " " + nxt))
         if M.col(st, M.pos("DFR"), M.NORMAL["D"]) == "white":
             break
-    st_out = M.run(Z2 + " " + M.inverse(M.CORNER_OUT["UFR"]))
+    st_out = M.run(Z2 + " " + M.TWIST)       # the corner is on top but turned (the mess below is grey)
+    assert at_ufr(st_out) == (M.pos("UFR"),) and at_ufr(M.run(M.CORNER_OUT["UFR"], st_out))[0][1] == -1
     case_fig("corners-other.svg", "Step 2, two other cases. White facing down: R' D2 R D turns it so white faces "
              "the side. Corner in the top layer in the wrong place or turned: R' D' R takes it down", [
                  ("white facing down", "turn it first", st, M.CORNER_WHITE_DOWN),
@@ -446,7 +447,7 @@ def fig_cross_sides():
     case_fig("swap.svg", "Step 4, putting the yellow cross edges in place. R U R' U R U2 R' U swaps the front and "
              "left edges; the yellow cross stays", [
                  ("front and left swapped", "the others fit", st, M.SWAP)],
-             cross_only, view="top-cross", w=450, h=340, s=40)
+             cross_only, view="top-cross", w=450, h=340, s=34)
 
 
 # ---- step 5 and 6 ------------------------------------------------------------
