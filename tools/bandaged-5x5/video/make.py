@@ -22,6 +22,8 @@ SCRIPT, CHECK = os.path.abspath(sys.argv[1]), "--check" in sys.argv
 VOICE = sys.argv[sys.argv.index("--voice") + 1] if "--voice" in sys.argv else None
 VOICE_OFF = False                         # realistic.py: count the pictures without the voice
 REAL = sys.argv[sys.argv.index("--real") + 1] if "--real" in sys.argv else None      # the folder of realistic.py
+RAISED = 0.085 if REAL else 0             # the realistic tiles stand out: marks and arrows lie on top of them
+HALF = "--half" in sys.argv               # turns drawn with 15 pictures a second, not 30: half the work for realistic.py
 SAID = []                                 # (when, wav file) of every text read aloud
 sys.argv = sys.argv[:1]
 import figures as G  # noqa: E402  (the guide's own lists of what is grey in each step)
@@ -113,23 +115,23 @@ def draw_cube(d, state, colour, move=None, part=0.0, new=(), place=ONE, label=""
     ox, oy, s = place
     if REAL:                               # the realistic cube, drawn before by realistic.py
         import realistic
-        if lines or shadow or marks or arrows:
-            sys.exit("the realistic cube has no lines, shadow faces, marks or arrows yet")
         realistic.paste(sys.modules[__name__], REAL, d._image, ox * SS, oy * SS, s * SS,
-                        realistic.cube_key(sys.modules[__name__], state, colour, move, part, new, extra))
+                        realistic.cube_key(sys.modules[__name__], state, colour, move, part, new, extra, shadow))
         small = font(max(12, round(s * 0.48)))
         d.text(((ox - 3.6 * s) * SS, (oy + 4.6 * s) * SS), "front", font=small, fill="#4a4944", anchor="mm")
         if label:
-            d.text((ox * SS, (oy - 5.9 * s) * SS), label, font=F_LABEL, fill=INK, anchor="mm")
-        return
+            d.text((ox * SS, (oy - (7.9 if shadow else 5.9) * s) * SS), label, font=F_LABEL, fill=INK, anchor="mm")
 
     def proj(v):
+        if REAL:
+            return realistic.on_screen(v, ox * SS, oy * SS, s * SS)
         x, y, z = v
         return (ox + (x - z) * C30 * s) * SS, (oy + ((x + z) / 2 - y) * s) * SS
 
     small = font(max(12, round(s * 0.48)))
-    d.text(((ox - 3.6 * s) * SS, (oy + 4.6 * s) * SS), "front", font=small, fill=MUTED, anchor="mm")
-    if label:
+    if not REAL:
+        d.text(((ox - 3.6 * s) * SS, (oy + 4.6 * s) * SS), "front", font=small, fill=MUTED, anchor="mm")
+    if label and not REAL:
         d.text((ox * SS, (oy - (8.4 if shadow else 5.7) * s) * SS), label, font=F_LABEL, fill=MUTED, anchor="mm")
     ax, layers, k = M.move_spec(move) if move else (0, frozenset(range(-2, 3)), 0)
     quarter = k - 4 if k == 3 else k
@@ -166,7 +168,7 @@ def draw_cube(d, state, colour, move=None, part=0.0, new=(), place=ONE, label=""
             d.line(q + q[:2], fill="#ff8a00", width=round(s * 0.11 * wide * SS), joint="curve")
 
     if shadow:                             # a tile that turns out of sight leaves the cube's edge and flies to
-        for want in (False, True):         # its shadow face, so nothing jumps; the turning layers on top
+        for want in () if REAL else (False, True):         # its shadow face, so nothing jumps; the turning layers on top
             seen = []
             for cs, turning in slabs:
                 if turning != want:
@@ -189,8 +191,8 @@ def draw_cube(d, state, colour, move=None, part=0.0, new=(), place=ONE, label=""
         for name, n, dy in (("left", (-1, 0, 0), -3.6), ("back", (0, 0, -1), -3.6), ("bottom", (0, -1, 0), 3.4)):
             x, y = proj([(2.5 + shadow) * k for k in n])
             if shadow == SHADOW_D:
-                d.text((x, y + dy * s * SS), name, font=small, fill=MUTED, anchor="mm")
-    for cs, turning in slabs:
+                d.text((x, y + dy * s * SS), name, font=small, fill="#4a4944" if REAL else MUTED, anchor="mm")
+    for cs, turning in () if REAL else slabs:
         a = ang if turning else 0
         lo, hi = [-2.5] * 3, [2.5] * 3
         lo[ax], hi[ax] = cs[0] - 0.5, cs[-1] + 0.5
@@ -209,7 +211,7 @@ def draw_cube(d, state, colour, move=None, part=0.0, new=(), place=ONE, label=""
                     q = []
                     for e in (-2.5, 2.5):
                         c = [0, 0, 0]
-                        c[ax], c[a], c[b] = 2.5, cut, e
+                        c[ax], c[a], c[b] = 2.5 + RAISED, cut, e
                         q.append(proj(c))
                     d.line(q, fill=BODY, width=round(s * 0.26 * SS))
     orange(outline)
@@ -218,7 +220,7 @@ def draw_cube(d, state, colour, move=None, part=0.0, new=(), place=ONE, label=""
             k = [i for i in range(3) if n[i]][0]
             on = [p for p in cells if p[k] == 2 * n[k]]
             if on and (sum(n) > 0 or shadow):
-                off = 0 if sum(n) > 0 else shadow
+                off = RAISED if sum(n) > 0 else shadow - RAISED
                 q = [proj([x + off * m for x, m in zip(c, n)]) for c in tile_quad(on, n)]
                 d.line(q + q[:2], fill="#ffffff", width=round(s * 0.36 * SS), joint="curve")
                 d.line(q + q[:2], fill=fill, width=round(s * 0.2 * SS), joint="curve")
@@ -226,7 +228,7 @@ def draw_cube(d, state, colour, move=None, part=0.0, new=(), place=ONE, label=""
         single, colour = len(a) == 3, "#ff8a00" if len(a) == 3 else HOT
         ends = [(p, max((M.STICKERS[i][1] for i in M.PIECE_ST[p]), key=sum)) if single else tile_side(*p)
                 for p in (a, b)]
-        (x0, y0), (x1, y1) = [proj([x + (0.5 + (shadow if sum(n) < 0 else 0)) * k for x, k in zip(p, n)])
+        (x0, y0), (x1, y1) = [proj([x + (0.5 + (shadow - RAISED if sum(n) < 0 else RAISED)) * k for x, k in zip(p, n)])
                               for p, n in ends]
         flip = x0 > x1
         if flip:
@@ -684,8 +686,8 @@ def play(emit):
             secs = finish()
             a, b = (0.0, SHADOW_D) if arg == "on" else (SHADOW_D, 0.0)
             pa, pb = (ONE, SHADOWED) if arg == "on" else (SHADOWED, ONE)
-            secs += film(emit, 1.8, lambda t: frame({**sc, "place": between(pa, pb, t),
-                                                     "shadow": b if t == 1 else between((a,), (b,), t)[0]}))
+            secs += film(emit, 1.8, lambda t: frame({**sc, "place": between(pa, pb, t), "shadow": b if t == 1 else
+                                                     between((a,), (b,), min(1, math.ceil(t * 27) / 27) if HALF else t)[0]}))
             sc["place"], sc["shadow"] = pb, b
             last = frame(sc) if emit else None
         elif cmd == "show":
@@ -724,7 +726,8 @@ def play(emit):
                 n = each[sc["at"]]
                 secs += n / FPS
                 for i in range(n if emit else 0):
-                    t = min(1, (i + 1) / (n * 0.85))         # a short rest after each turn
+                    j = min(n, i + 2 - i % 2) if HALF else i + 1
+                    t = min(1, j / (n * 0.85))         # a short rest after each turn
                     last = frame(sc, mv, t * t * (3 - 2 * t))
                     emit(last, 1)
                 sc["state"] = M.apply(sc["state"], mv)

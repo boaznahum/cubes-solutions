@@ -22,6 +22,7 @@ import bpy  # noqa: E402
 M = K.M
 PLASTIC = {"U": "#ece22e", "D": "#f1f1ee", "F": "#4d9fe0", "B": "#22a045", "R": "#c01f35", "L": "#f97a14"}
 BODY, BACK = "#0a0a0b", "#d9d7d2"
+AXES = "XZY"                              # Blender's name of the model's axes right, up, front
 RAISED = 0.085                            # how far a tile stands out of the body
 
 
@@ -65,6 +66,7 @@ def cube(state, move, part):
     """state: a state of the model, or a list of tiles (cells, side, colour letter or None = grey, outlined)."""
     if len(state) == M.NS:
         state = [(c, n, M.FACE_OF[M.STICKERS[home][1]], False) for c, n, home in K.tiles(state)]
+    strong = all(t[2] for t in state)
     ax, layers, k = M.move_spec(move) if move != "-" else (0, frozenset(), 0)
     turning = bpy.data.objects.new("turning", None)
     bpy.context.collection.objects.link(turning)
@@ -87,7 +89,7 @@ def cube(state, move, part):
         lo, hi = [0] * 3, [0] * 3
         for i in range(3):
             if n[i]:
-                ends = sorted((cells[0][i] + 0.45 * n[i], cells[0][i] + (0.492 + RAISED) * n[i]))
+                ends = sorted((cells[0][i] + 0.45 * n[i], cells[0][i] + (0.63 if outlined and strong else 0.492 + RAISED) * n[i]))
                 lo[i], hi[i] = ends
             else:
                 cs = [c[i] for c in cells]
@@ -95,10 +97,16 @@ def cube(state, move, part):
                 lo[i], hi[i] = min(cs) - half, max(cs) + half
         parent = turning if cells[0][ax] in layers else None
         rounded(lo, hi, mats[colour], 0.035, parent)
-        if outlined:
-            a = [x - 0.1 if not k else min(0.47 * k, 0.53 * k) + cells[0][i] for i, (x, k) in enumerate(zip(lo, n))]
-            b = [x + 0.1 if not k else max(0.47 * k, 0.53 * k) + cells[0][i] for i, (x, k) in enumerate(zip(hi, n))]
-            rounded(a, b, ring, 0.02, parent)
+        if outlined:                       # among grey pieces a thin frame; among all the colours a thick, raised one
+            for out, top, mat in ((0.19, 0.592, ring), (0.08, 0.6, body)) if strong else \
+                    ((0.1, 0.53, ring), (0.045, 0.54, body))[:2 if colour == "L" else 1]:
+                a, b = list(lo), list(hi)
+                for i, k in enumerate(n):
+                    if k:
+                        a[i], b[i] = sorted((cells[0][i] + 0.47 * k, cells[0][i] + top * k))
+                    else:
+                        a[i], b[i] = a[i] - out, b[i] + out
+                rounded(a, b, mat, 0.02, parent)
     return turning, axis, full
 
 
@@ -141,13 +149,55 @@ def scene(state, move, part, low):
     return turn
 
 
-def close_up(view):
+def hidden_faces(tiles, move):
+    """The left, back and bottom faces, floating round the cube as if seen through it (make.py's "shadows on"): a thin
+    plate each, its tiles on the side towards the reader. Returns place(angle, distance), for each picture."""
+    from mathutils import Matrix, Vector
+    ax, layers, _ = M.move_spec(move) if move != "-" else (0, frozenset(), 0)
+    mats = {m.name: m for m in bpy.data.materials}
+    named = {}
+    for f, c in {**PLASTIC, None: "#aaa8a2"}.items():      # with some light of their own: the cube's shadow falls on them
+        named[f] = (mats[f] if f else mats["grey"]).copy()
+        b = next(n for n in named[f].node_tree.nodes if n.type == "BSDF_PRINCIPLED")
+        b.inputs["Base Color"].default_value = [x * 0.35 for x in linear(c)[:3]] + [1]
+        b.inputs["Emission Color"].default_value, b.inputs["Emission Strength"].default_value = linear(c), 0.62
+    groups, strong = {}, all(t[2] for t in tiles)
+    for cells, n, colour, outlined in tiles:
+        g = groups.setdefault((n, cells[0][ax] in layers), bpy.data.objects.new("ghost", None))
+        if not g.users_collection:
+            bpy.context.collection.objects.link(g)
+        i = next(k for k in range(3) if n[k])
+
+        def slab(half, a, b, mat, bevel):
+            lo, hi = [min(c[k] for c in cells) - half for k in range(3)], [max(c[k] for c in cells) + half for k in range(3)]
+            lo[i], hi[i] = sorted((n[i] * a, n[i] * b))
+            rounded(lo, hi, mat, bevel, g)
+        slab(0.495, 2.5, 2.56, mats["body"], 0.02)
+        slab(0.40 if max(abs(c[k]) for c in cells for k in range(3) if k != i) == 2 else 0.37, 2.37 if outlined and strong else 2.5 - RAISED, 2.52, named[colour], 0.03)
+        if outlined:
+            for half, top, mat in ((0.59, 2.4, "ring"), (0.46, 2.39, "body")) if strong else \
+                    ((0.49, 2.46, "ring"), (0.43, 2.45, "body"))[:2 if colour == "L" else 1]:
+                slab(half, top, 2.52, mats[mat], 0.01)
+
+    def place(angle, distance):
+        for (n, turning), g in groups.items():
+            a = angle if turning else 0.0          # real3d's full angle: about the level axis, Blender's way round
+            spin = Matrix.Rotation(a, 4, AXES[ax])
+            m = spin @ Vector(turned(n))
+            out = min(1.0, -(m[0] - m[1] + m[2]))  # as in make.py: a face that comes round slides back into the cube
+            g.matrix_world = Matrix.Translation(m * distance * max(out, 0)) @ spin
+            for o in g.children:
+                o.hide_render = out <= 1e-6
+    return place
+
+
+def close_up(view, size):
     """A square picture of the cube alone on a clear background, view cubies wide, the cube's middle in its middle."""
     sc, cam = bpy.context.scene, bpy.context.scene.camera
     bpy.data.objects["Plane"].visible_camera = False        # it still throws light back on the cube
     aim(cam, (0, 0, 0))
     cam.data.lens = 36 * cam.location.length / view
-    sc.render.film_transparent, sc.render.resolution_y = True, sc.render.resolution_x
+    sc.render.film_transparent, sc.render.resolution_x, sc.render.resolution_y = True, size, size
 
 
 def draw(path):

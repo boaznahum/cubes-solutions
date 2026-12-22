@@ -37,7 +37,7 @@ def cutout(what):
         os.makedirs(DIR, exist_ok=True)
         state, _, colour = what.partition("@")
         R.scene(Q.cube_key(R.K, R.start(state), colour or "all")[0], "-", 0, False)
-        R.close_up(Q.VIEW)
+        R.close_up(Q.VIEW, 800)
         R.draw(path)
     im = Image.open(path).convert("RGBA")
     return im.crop(im.getchannel("A").point(lambda a: 255 * (a > 20)).getbbox())
