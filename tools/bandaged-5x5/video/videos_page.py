@@ -4,7 +4,8 @@
 
 Writes OUTDIR/index.html and a still of each video. A video goes on the page once its mp4 is here. Then publish index.html,
 the stills and the mp4 files (as part1-story.mp4, ...) with the "downloads" capability declared. The full video (YTDIR/0 The full video.mp4) is over the 32 MB a file may have there,
-so it is cut in pieces (OUTDIR/full-1.mp4, ...) that Save video puts together again; it has a still and no player.
+so it is cut in pieces that Save video puts together again; it has a still and no player. A page holds 256 MB at most, so
+the full video has a page of its own (OUTDIR/full: publish all its files), linked from the first one (FULL below).
 """
 import json
 import os
@@ -16,6 +17,7 @@ sys.argv = ["youtube.py", os.path.join(OUT, "unused")]
 import youtube as Y  # noqa: E402
 
 PIECE = 30_000_000
+FULL = "https://claude.ai/artifact/5rbLeGzR7BTSt3NUKJFtor"      # the full video's own page
 DRIVE = "https://drive.google.com/drive/folders/16QHvUg-F5Mw1znIDpf4tbN6vD1KB8LxT"
 PAGE = """<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Bandaged cube videos</title>
@@ -29,6 +31,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Inter,system-u
 header{background:#ffd21f;color:#15171b;padding:26px max(5vw,16px)}
 h1{margin:0;font-size:clamp(32px,6vw,46px);line-height:1.05}
 header p{margin:10px 0 0;max-width:60ch}header a{color:inherit}
+footer{padding:0 max(5vw,16px) 60px;font-size:19px}footer a{color:var(--go)}
 main{padding:24px max(5vw,16px) 60px;display:grid;gap:40px 28px;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));max-width:1320px}
 h2{margin:12px 0 8px;font-size:21px;line-height:1.2}h2 span{color:var(--soft);font-weight:400}
 video{display:block;width:100%;aspect-ratio:16/9;background:#fcfaf5;border:1px solid var(--line);border-radius:6px}
@@ -40,7 +43,7 @@ button:focus-visible{outline:3px solid var(--go);outline-offset:2px}button:disab
 </style></head><body>
 <header><h1>Bandaged cube videos</h1>
 <p>Tap Save video, then choose Save Video in the menu. The subtitles files are in <a href="DRIVE">your Drive folder</a>.</p></header>
-<main id="list"></main>
+<main id="list"></main>MORE
 <script>{
 const V=DATA;
 const list=document.getElementById('list');
@@ -74,7 +77,7 @@ for(const v of V){
 }</script></body></html>
 """
 
-os.makedirs(OUT, exist_ok=True)
+os.makedirs(os.path.join(OUT, "full"), exist_ok=True)
 data = []
 for name, label, *_ in [*Y.PARTS, ("full", "0 The full video")]:
     film = os.path.join(YT, label + ".mp4") if name == "full" else os.path.join(Y.K.HERE, name + ".mp4")
@@ -86,16 +89,21 @@ for name, label, *_ in [*Y.PARTS, ("full", "0 The full video")]:
     about = words.split("DESCRIPTION\n")[1].split("\n\n\nSCRIPT\n")[0]
     secs = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", film]))
     subprocess.check_call(["ffmpeg", "-y", "-loglevel", "error", "-ss", str(secs * 0.3), "-i", film, "-frames:v", "1",
-                           "-q:v", "4", os.path.join(OUT, name + ".jpg")])
+                           "-q:v", "4", os.path.join(OUT, "full" if name == "full" else "", name + ".jpg")])
     films = [name + ".mp4"]
     if name == "full":
         whole = open(film, "rb").read()
         bits = [whole[i:i + PIECE] for i in range(0, len(whole), PIECE)]
         films = [f"full-{i + 1}.mp4" for i in range(len(bits))]
         for f, b in zip(films, bits):
-            open(os.path.join(OUT, f), "wb").write(b)
+            open(os.path.join(OUT, "full", f), "wb").write(b)
     data.append({"name": label[2:] if name == "full" else label.replace(" ", ". ", 1), "films": films, "still": name + ".jpg", "file": label + ".mp4",
                  "size": os.path.getsize(film), "length": Y.clock(secs), "title": title, "about": about})
     print(label)
-page = PAGE.replace("DRIVE", DRIVE).replace("DATA", json.dumps(data, ensure_ascii=False).replace("<", "\\u003c"))
-open(os.path.join(OUT, "index.html"), "w", encoding="utf-8").write(page)
+for sub, title, some, more in (
+        ("", "Bandaged cube videos", [d for d in data if d["still"] != "full.jpg"],
+         f'<footer><a href="{FULL}">All nine in one video, 52 minutes</a></footer>'),
+        ("full", "Bandaged cube full video", [d for d in data if d["still"] == "full.jpg"], "")):
+    page = PAGE.replace("Bandaged cube videos", title).replace("MORE", more).replace("DRIVE", DRIVE)
+    page = page.replace("DATA", json.dumps(some, ensure_ascii=False).replace("<", "\\u003c"))
+    open(os.path.join(OUT, sub, "index.html"), "w", encoding="utf-8").write(page)

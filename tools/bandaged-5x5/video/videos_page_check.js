@@ -15,7 +15,7 @@ const { chromium } = require('playwright'); const http = require('http'), fs = r
   saved.forEach(s => console.log(s.join('  ')));
   const sizes = fs.readdirSync(dir).filter(f => /^part.*mp4$/.test(f)).sort().map(f => fs.statSync(path.join(dir, f)).size);
   const full = fs.readdirSync(dir).filter(f => /^full-.*mp4$/.test(f)).reduce((n, f) => n + fs.statSync(path.join(dir, f)).size, 0);
-  if (full) sizes.push(full);
+  if (full) sizes.push(full);   // the full video, on its own page (PAGEDIR/full)
   console.log(JSON.stringify(saved.map(s => s[1])) === JSON.stringify(sizes) ? 'every video saves whole' : 'WRONG SIZE', '| width', wide, '| errors', bad.length);
   await p.screenshot({ path: out }); await b.close(); srv.close();
 })();
