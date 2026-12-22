@@ -12,7 +12,8 @@ hidden faces and the red "would block" outlines. The cubes come from this guide'
     python3 tools/bandaged-5x5/real3d_sample.py /tmp/vid/tools/bandaged-5x5/video OUTDIR [samples] [only]
 
 Writes OUTDIR/s2l-<num>-<id>.jpg (about 15 s each on 4 processors at 40 samples) and OUTDIR/index.html: the
-guide's page with step 2's pictures swapped for these (the rest of the page left out). only: one id, to try.
+guide's page with step 2's pictures swapped for these (the rest of the page left out). only: one id, to try;
+or `page` to write the page again from the pictures already drawn.
 """
 import os
 import re
@@ -29,11 +30,12 @@ sys.path.insert(0, GUIDE)
 sys.argv = sys.argv[:1]
 import model as M  # noqa: E402  (main's model and figures, loaded before the video tools can load theirs)
 import figures as G  # noqa: E402
-sys.path.insert(0, VIDEO)
-os.chdir(VIDEO)
-sys.argv = ["real3d.py", os.devnull, "solved", "-", "0", "900", SAMPLES]
-import real3d as R  # noqa: E402
-import bpy  # noqa: E402
+if ONLY != "page":                         # the page alone needs no Blender
+    sys.path.insert(0, VIDEO)
+    os.chdir(VIDEO)
+    sys.argv = ["real3d.py", os.devnull, "solved", "-", "0", "900", SAMPLES]
+    import real3d as R  # noqa: E402
+    import bpy  # noqa: E402
 from PIL import Image, ImageDraw, ImageFont  # noqa: E402
 
 GREY, RIM, PAGE = "#8d8b86", "#ff8a1c", "#fbfaf7"
@@ -77,17 +79,18 @@ def cube(state, move, part):
     return None
 
 
-R.cube = cube
+if ONLY != "page":
+    R.cube = cube
 
 
 def render(state, path, w, h):
     R.scene(state, "-", 0, False)
     r = bpy.context.scene.render
     r.resolution_x, r.resolution_y = w, h
-    r.film_transparent = True                       # the page's own background; the table only catches shadows
-    for o in bpy.data.objects:
+    r.film_transparent = True                       # the page's own background
+    for o in bpy.data.objects:                      # no table: its shadow showed as a grey box (Boaz, 2026-12-22)
         if o.type == "MESH" and o.name.startswith("Plane"):
-            o.is_shadow_catcher = True
+            o.hide_render = True
     R.draw(path)
     img = Image.open(path).convert("RGBA")
     bg = Image.new("RGBA", img.size, PAGE)
@@ -108,7 +111,7 @@ def picture(num, cid, moves, make):
     SHOW.update(G.YELLOW_LAYER)
     tmp = os.path.join(OUT, "tmp.png")
     a = render(before, tmp, 1000, 760).crop((110, 20, 890, 740))       # 780 x 720, the cube big
-    b = render(after, tmp, 1000, 760).crop((110, 20, 890, 740)).resize((390, 360), Image.LANCZOS)
+    b = render(after, tmp, 500, 380).crop((55, 10, 445, 370))           # drawn small: half the time
     os.remove(tmp)
     lines = G.split_moves(moves)
     W = 780 + 280 + 390
@@ -131,28 +134,45 @@ def picture(num, cid, moves, make):
 
 
 def page(names):
-    """The guide's page with only its opening and step 2, step 2's pictures swapped for the realistic ones."""
+    """The guide's page with only its opening and step 2, step 2's pictures swapped for the realistic ones; with
+    style.css and the few pictures it still uses, ready to publish from OUT as a private preview."""
+    import shutil
     html = open(os.path.join(GUIDE, "index.html")).read()
     head, body = html.split("<main", 1)
     start = body.index('<h2 id="step2"')
     end = body.index("<h2", start + 10)
     intro = body[:body.index("<nav")]
-    main = "<main" + intro + ('<p class="credit"><b>Sample, not the live guide:</b> step 2 with realistic pictures '
-                              "(grey: doesn't matter yet; orange rim: the tiles that move). The hidden faces and red "
-                              "outlines of the guide's own pictures aren't drawn here.</p>\n" + body[start:end] + "</main>\n")
+    note = ('<p class="credit"><b>Sample, not the live guide:</b> step 2 (below the opening) with realistic pictures '
+            "(grey: doesn't matter yet; orange rim: the tiles that move). The hidden faces and red outlines of the "
+            "guide's own pictures aren't drawn here.</p>\n")
+    h1 = intro.index("</h1>") + 5
+    main = "<main" + intro[:h1] + "\n" + note + intro[h1:] + body[start:end] + "</main>\n"
     for svg, jpg in names.items():
         main = re.sub(r'img/' + re.escape(svg) + r'\?v=\w+', jpg, main)
-    head = head.replace("../assets/", "")
+    main = main.replace('<a class="print-btn" href="cheat-sheet.html">Cheat sheet</a>', "")
+    main = main.replace('<a href="../">', '<a href="https://boaznahum.github.io/cubes-solutions/guides/">', 1)
+    head = re.sub(r'<link rel="canonical"[^>]*>\n?', "", head.replace("../assets/", ""))
+    head = re.sub(r'style\.css\?v=\w+', "style.css", head)
+    head = re.sub(r"<title>.*?</title>", '<title>Bandaged 5x5 step 2: realistic pictures (sample)</title>\n'
+                  '<meta name="claude:search" content="A sample of the bandaged 5x5 cube guide\'s step 2 drawn with '
+                  "realistic 3D renders of the cube: each picture shows the cube before, the moves, and the cube after, "
+                  'with grey for pieces that do not matter yet and an orange rim on the tiles that move.">', head,
+                  count=1, flags=re.S)
     out = re.sub(r'<script[^>]*src="[^"]*"[^>]*></script>', "", head + main + "</body></html>\n")
     open(os.path.join(OUT, "index.html"), "w").write(out)
+    shutil.copy(os.path.join(ROOT, "guides", "assets", "style.css"), OUT)
+    for pic in set(re.findall(r'src="(img/[^"?]+)', out)) | {"img/icon.svg"}:
+        os.makedirs(os.path.join(OUT, "img"), exist_ok=True)
+        shutil.copy(os.path.join(GUIDE, pic), os.path.join(OUT, pic))
 
 
 names = {}
 for num, kind, title, algs in M.STEP2_LIST:
     for cid, moves, make in algs:
-        if ONLY and cid != ONLY:
+        if ONLY and ONLY != "page" and cid != ONLY or num in M.STEP2_LIST_ONE_DRAWING and cid != M.STEP2_LIST_ONE_DRAWING[num]:
             continue
-        names[f"s2l-{num}-{cid}.svg"] = picture(num, cid, moves, make)
-if not ONLY:
+        jpg = f"s2l-{num}-{cid}.jpg"
+        names[f"s2l-{num}-{cid}.svg"] = jpg if ONLY == "page" else picture(num, cid, moves, make)
+if not ONLY or ONLY == "page":
     page(names)
 print(f"{len(names)} pictures in {OUT}")
