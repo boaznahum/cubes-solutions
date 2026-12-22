@@ -3,6 +3,7 @@
     python3 my_cube.py                    # reads my-cube.txt (how to fill it in: see there)
     python3 my_cube.py other.txt          # another cube
     python3 my_cube.py other.txt --check  # only prints the solution
+    python3 my_cube.py --tiles "F12 F22 blue; ..."    # the 8 tiles as one line, from the tap page (tap_page.py)
     python3 my_cube.py --test 200         # checks this tool on 200 test scrambles
 
 Follows the guide's step 2 list (model.STEP2_LIST): always the first picture from the top that fits with no
@@ -28,8 +29,8 @@ ID = {cid: f"{num}-{cid[-1]}" for num, _, _, opts in M.STEP2_LIST for cid, _, _ 
 FACES = {"F": "blue", "R": "red", "B": "green", "L": "orange"}
 
 
-def read(path):
-    tiles = [ln.split("#")[0].strip() for ln in open(path, encoding="utf-8")]
+def read(lines):
+    tiles = [ln.split("#")[0].strip() for ln in lines]
     tiles = [" ".join(t.replace(",", " ").split()) for t in tiles if t]
     seen = {}
     for t in tiles:
@@ -167,7 +168,11 @@ if __name__ == "__main__":
         print(*bad, sep="\n")
         sys.exit(bool(bad))
     path = os.path.abspath(next((a for a in ARGS if a[0] != "-"), os.path.join(HERE, "my-cube.txt")))
-    show = "tiles " + "; ".join(read(path))
+    if "--tiles" in ARGS:
+        path, lines = os.path.join(HERE, "tapped-cube.txt"), ARGS[ARGS.index("--tiles") + 1].split(";")
+    else:
+        lines = open(path, encoding="utf-8").read().splitlines()
+    show = "tiles " + "; ".join(read(lines))
     said = io.StringIO()
     try:
         with contextlib.redirect_stdout(said):

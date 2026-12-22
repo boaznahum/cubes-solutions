@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Tap your cube</title>
+<meta name="claude:search" content="A phone page for the bandaged 5x5 cube. You pick a colour and tap where each of the 8 long tiles lies on the six faces. It then writes one line of text to copy, which a program turns into a video that solves step 2 on that cube.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#171716);--ink:light-dark(#1f1f1c,#f1efe8);--soft:light-dark(#5f5e58,#b5b2a8);--none:light-dark(#cfccc4,#4a4944);--panel:light-dark(#f2d21b,#e0c21a);--go:light-dark(#1f62c8,#7fb0ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 Inter,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--panel);color:#1f1f1c;padding:18px 16px}
+h1{font-size:32px;line-height:1.05;margin:0 0 8px}h2{font-size:22px;margin:0 0 6px}
+header p{margin:0}header>*,main{max-width:760px;margin-inline:auto}
+main{padding:0 16px 40px}ol{padding-left:22px;margin:8px 0}li{margin:6px 0}
+#bar{position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:2}
+#colours{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+button,.go{font:600 16px/1.2 inherit;font-family:inherit;min-height:48px;border-radius:8px;border:2px solid transparent;cursor:pointer;color:#fff;padding:6px}
+#colours button{border:3px solid transparent}#colours button[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 2px var(--bg) inset}
+#colours small{display:block;font-weight:400;font-size:13px}
+#say{margin:8px 0 0;min-height:2.9em}#say.bad{color:light-dark(#b3170f,#ff9a90);font-weight:600}
+#faces{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px}
+figure{margin:0}figcaption{line-height:1.25;margin-bottom:6px;min-height:3.6em}figcaption span{display:block;color:var(--soft);font-size:14px}
+svg{display:block;width:100%;height:auto;background:#26262a;border-radius:6px;touch-action:manipulation}
+.spot{cursor:pointer}.spot:focus-visible{outline:3px solid var(--go)}
+.plain{background:none;color:var(--ink);border-color:var(--soft);padding:6px 14px}
+#row{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+#done{border-top:3px solid var(--ink);padding-top:16px}
+textarea{width:100%;font:16px/1.4 ui-monospace,monospace;padding:8px;border-radius:8px;border:2px solid var(--soft);background:var(--bg);color:var(--ink)}
+#copy{background:#1f62c8;width:100%}a{color:var(--go)}
+@media(min-width:700px){#faces{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style></head><body>
+<header><h1>Tap your cube</h1>
+<p>For the bandaged 5x5, when step 1 is done. Hold the cube yellow on top, blue in front. Then tap where the 8 long tiles are.</p></header>
+<main>
+<div id="bar"><div id="colours"></div><p id="say" role="status"></p></div>
+<div id="faces"></div>
+<div id="row"><button class="plain" id="example">Show an example</button><button class="plain" id="clear">Start again</button></div>
+<section id="done" hidden>
+<h2>Your cube is ready</h2>
+<ol>
+<li><button id="copy">Copy my cube</button></li>
+<li>Open <a href="https://github.com/boaznahum/cubes-solutions/actions/workflows/cube-video.yml" target="_blank" rel="noopener">the video button on GitHub</a>. Sign in if it asks.</li>
+<li>Press “Run workflow”, paste your cube in the box, and press the green “Run workflow”.</li>
+<li>Wait a few minutes. Open the finished run, and tap the video at the bottom, under “Artifacts”.</li>
+</ol>
+<label for="line">Your cube, as text:</label>
+<textarea id="line" rows="4" readonly></textarea>
+</section>
+</main>
+<script>{
+const D=/*DATA*/null;
+const HEX={Y:'#f2d21b',W:'#ffffff',B:'#2f7fd0',G:'#2fa35f',R:'#d8312c',O:'#f08236'};
+const NAMES={B:'blue',R:'red',G:'green',O:'orange'};
+const FACES=[['F','Front','blue centre'],['R','Right','red centre'],['B','Back','green centre. Turn the cube to look at it'],['L','Left','orange centre'],['U','Top','yellow. The front is at the bottom of this square'],['D','Bottom','white. Tip the top away from you: the front is at the top of this square']];
+const EXAMPLE=[['L14','G'],['B12','B'],['B14','R'],['R12','R'],['R14','B'],['R54','G'],['F12','O'],['D14','O']];
+const $=id=>document.getElementById(id);
+let tiles=[],colour='B',note='';
+try{tiles=(JSON.parse(localStorage.getItem('tap-cube'))||[]).filter(t=>D.spots[t[0]]&&NAMES[t[1]])}catch(e){}
+const count=c=>tiles.filter(t=>t[1]===c).length;
+const covers=s=>[s,D.spots[s][0],D.spots[s][1]];
+function twins(){for(const c in NAMES){const k=tiles.filter(t=>t[1]===c).map(t=>D.spots[t[0]][2]);if(k.length===2&&k[0]===k[1])return c}return null}
+function tap(s){
+  note='';
+  const cell=covers(s),hit=tiles.find(t=>covers(t[0]).some(x=>cell.includes(x)));
+  if(hit&&hit[0]===s)tiles=tiles.filter(t=>t!==hit);
+  else if(hit)note='Another long tile is already there. Tap that tile to take it away.';
+  else if(count(colour)===2)note='Both '+NAMES[colour]+' tiles are placed. Tap one of them to take it away, or choose another colour.';
+  else{tiles.push([s,colour]);if(count(colour)===2){const n=Object.keys(NAMES).find(c=>count(c)<2);if(n)colour=n}}
+  draw();
+}
+function draw(){
+  try{localStorage.setItem('tap-cube',JSON.stringify(tiles))}catch(e){}
+  $('colours').innerHTML=Object.keys(NAMES).map(c=>`<button data-c="${c}" aria-pressed="${c===colour}" style="background:${{B:'#1f66b0',R:'#c22a25',G:'#1f7a45',O:'#b4520c'}[c]}">${NAMES[c]}<small>${count(c)} of 2</small></button>`).join('');
+  const on={},yellow={};
+  for(const [s,c] of tiles){on[s]=c;yellow[D.spots[s][1]]=1}
+  $('faces').innerHTML=FACES.map(([f,name,hint])=>{
+    let a='',b='';
+    for(let r=1;r<6;r++)for(let c=1;c<6;c++){
+      const id=f+r+c,x=c*20-18,y=r*20-18,mid=r===3&&c===3;
+      const fill=mid?{F:'B',R:'R',B:'G',L:'O',U:'Y',D:'W'}[f]:D.fixed[id]||(yellow[id]?'Y':'');
+      const can=D.spots[id]&&!D.fixed[id];
+      a+=`<rect x="${x}" y="${y}" width="18" height="18" rx="2" style="fill:${fill?HEX[fill]:'var(--none)'}"${can?` class="spot" data-s="${id}" tabindex="0" role="button" aria-label="${name}, row ${r}, column ${c}"`:` data-n="${id}"`}/>`;
+      if(can&&!on[id]&&!yellow[id])a+=`<circle cx="${x+9}" cy="${y+9}" r="2.6" style="fill:var(--ink);opacity:.45;pointer-events:none"/>`;
+      if(on[id]){const q=D.spots[id][0],x2=q[2]*20-18,y2=q[1]*20-18;
+        b+=`<rect x="${Math.min(x,x2)}" y="${Math.min(y,y2)}" width="${Math.abs(x-x2)+18}" height="${Math.abs(y-y2)+18}" rx="2" class="spot" data-s="${id}" style="fill:${HEX[on[id]]};stroke:#fff;stroke-width:1.6"/>`}
+    }
+    return `<figure><figcaption><b>${name}</b><span>${hint}</span></figcaption><svg viewBox="0 0 102 102" id="face-${f}">${a}${b}</svg></figure>`}).join('');
+  const bad=twins(),ready=tiles.length===8&&!bad;
+  $('say').className=note||bad?'bad':'';
+  $('say').textContent=note||(bad?`These two ${NAMES[bad]} tiles can't both be right: the cube has one left and one right ${NAMES[bad]} tile. Look at them again.`:ready?'All 8 tiles are in. Go down to “Your cube is ready”.':`Find a long ${NAMES[colour]} tile on your cube. Tap its end at the edge of the face (a square with a dot). Its other half fills in by itself.`);
+  $('done').hidden=!ready;
+  $('line').value=tiles.map(([s,c])=>`${s} ${D.spots[s][0]} ${NAMES[c]}`).join('; ');
+}
+$('colours').onclick=e=>{const b=e.target.closest('button');if(b){colour=b.dataset.c;note='';draw()}};
+$('faces').onclick=e=>{const s=e.target.dataset.s;if(s)tap(s);else if(e.target.dataset.n){note='Tap a square with a dot: the end of the tile, at the edge of the face.';draw()}};
+$('faces').onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&e.target.dataset.s){e.preventDefault();tap(e.target.dataset.s)}};
+$('example').onclick=()=>{tiles=EXAMPLE.map(t=>[...t]);note='';draw()};
+$('clear').onclick=()=>{tiles=[];colour='B';note='';draw()};
+$('copy').onclick=async()=>{const l=$('line');try{await navigator.clipboard.writeText(l.value)}catch(e){l.select();document.execCommand('copy')}$('copy').textContent='Copied';setTimeout(()=>{$('copy').textContent='Copy my cube'},2000)};
+draw();
+}</script></body></html>
