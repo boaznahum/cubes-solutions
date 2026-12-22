@@ -22,6 +22,7 @@ import bpy  # noqa: E402
 M = K.M
 PLASTIC = {"U": "#ece22e", "D": "#f1f1ee", "F": "#4d9fe0", "B": "#22a045", "R": "#c01f35", "L": "#f97a14"}
 BODY, BACK = "#0a0a0b", "#d9d7d2"
+GPU = os.environ.get("CUBE_GPU") == "1"   # draw with the NVIDIA card: CUBE_GPU=1 python3 realistic.py ...
 AXES = "XZY"                              # Blender's name of the model's axes right, up, front
 RAISED = 0.085                            # how far a tile stands out of the body
 
@@ -143,10 +144,29 @@ def scene(state, move, part, low):
     sc.camera = cam
     r = sc.render
     r.engine, sc.cycles.samples, sc.cycles.use_denoising = "CYCLES", int(SAMPLES), True
+    if GPU:
+        sc.cycles.device = graphics_card()
     r.resolution_x, r.resolution_y = int(WIDTH), int(WIDTH) * 9 // 16
     sc.view_settings.view_transform = "Standard"
     r.image_settings.file_format, r.use_persistent_data = "PNG", True
     return turn
+
+
+def graphics_card():
+    """Switches Blender to the NVIDIA card (OptiX, else CUDA); stops when there is none."""
+    prefs = bpy.context.preferences.addons["cycles"].preferences
+    for kind in ("OPTIX", "CUDA"):
+        try:
+            prefs.compute_device_type = kind
+        except TypeError:                  # not in this build
+            continue
+        prefs.refresh_devices()
+        found = [d for d in prefs.devices if d.type == kind]
+        for d in prefs.devices:
+            d.use = d.type == kind
+        if found:
+            return "GPU"
+    sys.exit("no NVIDIA card that Blender can use")
 
 
 def hidden_faces(tiles, move):
