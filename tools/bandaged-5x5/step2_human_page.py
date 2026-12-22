@@ -151,10 +151,12 @@ h1{font-size:1.6rem;margin:0 0 8px}h2{font-size:1.25rem;margin:36px 0 8px;paddin
 .n{display:inline-grid;place-items:center;width:1.9em;height:1.9em;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:700}
 .do li{margin:0 0 10px}.box{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:10px 0}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px}figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px}
-figure img{width:100%;display:block;max-height:300px}figcaption{margin-top:6px}figcaption small{display:block;color:var(--mut);font-size:.88em;margin-top:4px}.goal{max-width:210px}code{font:600 1.02em ui-monospace,Menlo,monospace}.cy{color:var(--cy);font-weight:700}.or{color:var(--or);font-weight:700}a{color:var(--cy)}"""
+figure img{width:100%;display:block;max-height:300px}figcaption{margin-top:6px}figcaption>code{display:block;white-space:nowrap}figcaption small{display:block;color:var(--mut);font-size:.88em;margin-top:4px}.goal{max-width:210px}code{font:600 1.02em ui-monospace,Menlo,monospace}.cy{color:var(--cy);font-weight:700}.or{color:var(--or);font-weight:700}a{color:var(--cy)}"""
     open(os.path.join(OUT, "page.html"), "w", encoding="utf-8").write(
         f'<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
-        f"<title>Step 2, easier to follow (preview)</title><style>{css}</style></head><body><main>{body}</main></body></html>\n")
+        "<title>Bandaged 5x5, step 2 (preview)</title>"
+        '<meta name="claude:search" content="A step-by-step guide page for step 2 of the bandaged 5x5 cube: putting the 8 long tiles next to yellow. Eight numbered pictures, each drawn for the left and the right side, with the moves, the cube after them and how to undo a turn that is blocked.">'
+        f"<style>{css}</style></head><body><main>{body}</main></body></html>\n")
     print("wrote page.html")
 
 
