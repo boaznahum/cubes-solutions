@@ -1,0 +1,26 @@
+1-R 1 full:1:1747 x y E Fw' E' Fw2 y Dw' Fw2 y Fw y Dw' Fw2 y Bw' Dw' Bw Dw' Rw' Dw Rw y Fw Dw' Fw' y' l y2 Dw' l2 y' Dw2 Fw' d' Fw Rw f' Rw' y Dw
+1-L 1 full:1:2043 x' Fw Rw' Dw' Rw Fw2 y Fw Bw y E2 Fw' E2 Fw2 Dw' Rw' Dw Rw y Fw Dw' Fw' y Dw2 r2 Fw' d' Fw y' Dw' Fw d Fw' y' Dw' r Dw2 r' Dw2 r' y Dw'
+2-L 2 full:1:551 x2 y' Rw' Dw' Rw Fw2 y Fw2 y2 Fw Dw' Fw' y Dw' Rw' Dw Rw y Dw' Fw Dw' Fw' y Dw Rw' Dw Rw y Dw Fw d Fw' y' Fw' d' Fw
+2-R 2 full:1:1652 y2 Fw2 Lw y2 E2 Fw' E2 Fw2 y Fw2 Rw' Dw' Rw Fw2 y Dw2 Fw Dw' Fw' y Rw' Dw Rw y Dw Fw Dw' Fw' y Dw2 Rw' Dw Rw y' Dw l2 y' Lw Fw' r' Fw Lw'
+3-R 2 full:1:2335 x' y2 Fw' Rw' Dw' Rw Fw2 y E2 Fw' E2 Fw2 y Dw2 Fw2 y Dw Fw2 y2 Dw2 Fw Dw' Fw' y Dw Rw' Dw Rw y Dw2 Fw Dw' Fw' y r2 y2 Fw' d' Fw y' Dw'
+3-L 2 full:1:490 y' Lw Fw y Fw' y Fw2 y E Fw' E' Fw' Rw' Dw' Rw Fw2 y Rw' Dw Rw y Fw Dw' Fw' y Fw Dw' Fw' y Fw Dw' Fw' y Dw2 r2 y2 Fw' d' Fw y Dw
+4-R 1 full:1:2322 x y Dw2 Fw2 y Fw' y Dw Fw Dw' Fw' y Dw' Rw' Dw Rw y Dw' Fw Dw' Fw' y Dw2 Rw' Dw2 Rw Dw2 Fw Dw' Fw' y Dw2 Fw d Fw' y2 Dw2 Fw' d' Fw y
+4-L 1 full:1:2882 z' y Fw Rw' Dw' Rw Fw2 y Dw Fw2 y Dw' Fw2 y Fw2 y2 Dw' Fw Dw' Fw' y Dw Fw Dw' Fw' y2 r2 Dw2 Fw' d' Fw y2 Fw d Fw' y2 Rw f' Rw' y2
+5-L 4 full:1:1693 x' E Fw' E' Fw2 y Fw y Fw y Dw2 Fw' Rw' Dw' Rw Fw2 y Dw' Rw' Dw2 Rw Dw2 Fw Dw' Fw' y Rw' Dw2 Rw Dw2 Fw Dw' Fw' y Fw Dw' Fw' y Dw' Fw Dw' Fw' y r y' Dw'
+5-R 4 full:1:1319 x' y' Dw' Fw2 y Dw Fw2 y2 Dw' Fw' Rw' Dw' Rw Fw2 y Rw' Dw2 Rw Dw2 Fw Dw' Fw' y Dw2 Fw Dw' Fw' y Dw2 Fw Dw' Fw' y2 Dw2 Fw' d' Fw Dw2
+6-L 1 full:1:1240 x y' Fw Bw y2 Rw' Dw' Rw Fw2 y Fw' Rw' Dw' Rw Fw2 y2 Dw' Rw' Dw Rw y Dw Rw' Dw Rw Fw d Fw' y' Dw2 l2 y2 Dw Fw d Fw' Dw Lw' f Lw y' Dw
+6-R 1 full:1:283 x2 y' Fw y Fw2 y2 Fw y2 Rw' Dw Rw y Dw Fw Dw' Fw' y Dw Rw' Dw Rw y Fw d Fw' y' Dw2 Fw d Fw' y Dw' l2 y2 Dw Fw' d' Fw y Dw2
+7a-L 1 full:1:1240 x y' Fw Bw y2 Rw' Dw' Rw Fw2 y Fw' Rw' Dw' Rw Fw2 y2 Dw' Rw' Dw Rw y Dw Rw' Dw Rw Fw d Fw' y' Dw2 l2 y2 Dw Fw d Fw' Dw Lw' f Lw Dw
+7a-R 1 full:1:283 x2 y' Fw y Fw2 y2 Fw y2 Rw' Dw Rw y Dw Fw Dw' Fw' y Dw Rw' Dw Rw y Fw d Fw' y' Dw2 Fw d Fw' y Dw' l2 y2 Dw Fw' d' Fw Dw2
+7b-L 2 full:1:2192 Dw2 Fw2 y Dw Fw' Rw' Dw' Rw Fw2 y2 Fw Dw' Fw' y Rw' Dw' Rw Dw Rw' Dw2 Rw Dw2 Fw Dw' Fw' y Rw' Dw' Rw Dw2 Fw Dw' Fw' y Dw2 Fw Dw' Fw' y' Rw f' Rw' y' Dw'
+7b-R 2 full:1:1238 x2 y Rw E2 Fw' E2 Fw2 Bw y E2 Fw' E2 Fw2 y Rw' Dw' Rw Fw2 y' Dw Rw' Dw2 Rw Dw2 Fw Dw' Fw' y2 Dw' Fw Dw' Fw' y l y Dw Fw' d' Fw Dw r2 y2 Fw' d' Fw Dw2 r2 y' Dw'
+8-L 3 full:1:2546 z y2 E Fw' E' Fw' Rw' Dw' Rw Fw2 y E Fw' E' Fw' Rw' Dw' Rw Fw2 y Dw' Fw2 y Bw' Dw' Bw Dw Fw Dw' Fw' y Bw Dw' Bw' Dw2 Rw' Dw2 Rw Dw2 Fw Dw' Fw' y Dw2 Fw Dw' Fw' y Rw' Dw Rw r2 y' Fw d Fw' y' Dw2 Fw d Fw' y Dw
+8-R 3 full:1:1092 z' Fw2 Rw' Dw' Rw Fw2 Rw y Rw' Dw' Rw Fw2 y Fw y Fw' y Dw' Rw' Dw Rw y Rw' Dw2 Rw Dw2 Fw Dw' Fw' y Fw Dw' Fw' y Dw2 Fw Dw' Fw' y2 Dw Fw' d' Fw y Dw
+9 3 full:1:1942 z y Fw y Fw2 y Fw2 y E2 Fw' E2 Fw' Rw' Dw' Rw Fw2 y Dw2 Rw' Dw2 Rw Dw2 Fw Dw' Fw' y Dw Rw' Dw2 Rw Dw2 Fw Dw' Fw' y Dw' Fw Dw' Fw' y Dw' Fw Dw' Fw' Dw'
+10-R 2 full:1:1238 x2 y Rw E2 Fw' E2 Fw2 Bw y E2 Fw' E2 Fw2 y Rw' Dw' Rw Fw2 y' Dw Rw' Dw2 Rw Dw2 Fw Dw' Fw' y2 Dw' Fw Dw' Fw' y l y Dw Fw' d' Fw Dw r2 y2 Fw' d' Fw
+10-L 2 full:1:284 y Dw' Fw' Rw' Dw' Rw Fw2 y Fw y Fw2 Rw' Dw' Rw Fw2 y Dw2 Fw2 y Dw' Rw' Dw Rw y Dw Rw' Dw Rw y Dw2 Fw Dw' Fw' y Rw' Dw Rw y Dw r2 Fw' d' Fw y Dw Fw d Fw' y Dw2
+11-L 3 full:1:1833 y Fw' y Dw2 Fw2 y Dw Fw' Rw' Dw' Rw Fw2 y E Fw' E' Fw' Rw' Dw' Rw Fw2 y Dw' Fw Dw' Fw' y Rw' Dw' Rw Dw2 Fw Dw' Fw' y2 Dw Rw' Dw2 Rw Dw2 Fw Dw' Fw' y
+11-R 3 full:1:565 z' y E2 Fw' E2 Fw' Rw' Dw' Rw Fw2 y E Fw' E' Fw2 y E Fw' E' Fw' Rw' Dw' Rw Fw2 y E2 Fw' E2 Fw2 y Bw Dw' Bw' Dw2 Rw' Dw2 Rw Dw2 Fw Dw' Fw' y Dw Fw Dw' Fw' y Dw' Rw' Dw Rw y Dw Rw' Dw Rw y' r' l2 y Dw Fw d Fw' y2 l' Dw2 Fw d Fw' y2
+12-L 2 full:1:183 x' Lw Fw y E Fw' E' Fw2 Rw y Rw' Dw' Rw Fw2 y2 Fw Dw' Fw' y Rw' Dw Rw y Dw2 Rw' Dw Rw y Rw' Dw Rw y Dw2 Fw' d' Fw y Dw Fw d' Fw' y' Lw' f Lw Rw f' Rw' y'
+12-R 2 full:1:183 x' Lw Fw y E Fw' E' Fw2 Rw y Rw' Dw' Rw Fw2 y2 Fw Dw' Fw' y Rw' Dw Rw y Dw2 Rw' Dw Rw y Rw' Dw Rw y Dw2 Fw' d' Fw y Dw Fw d' Fw' y' Lw' f Lw Rw f' Rw' y
+blocked 3 full:1:1747 x y E Fw' E' Fw2 y Dw' Fw2 y Fw y Dw' Fw2 y Bw' Dw' Bw Dw' Rw' Dw Rw y Fw Dw' Fw' y' l y2 Dw' l2 Dw' ; Dw y' Dw2

@@ -1,0 +1,18 @@
+Bandaged 5x5, step 2: the long tiles up
+
+The written guide: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/
+Step 2, all the pictures: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/#step2
+
+Picture 1, flat on white, under the place: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/#step2-p1
+Picture 2, flat on yellow, the front place full: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/#step2-p2
+Picture 3, standing, the place behind empty: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/#step2-p3
+Picture 4, standing: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/#step2-p4
+Picture 5, flat on white, the place behind empty: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/#step2-p5
+Picture 6, lying across the front, at an edge: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/#step2-p6
+Picture 7a, lying on the side face, at the back: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/#step2-p7a
+Picture 7b, standing right under the place: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/#step2-p7b
+Picture 8, lying at an edge, Picture 6 blocked: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/#step2-p8
+Picture 9, two tiles down: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/#step2-p9
+Picture 10, standing, the place behind full: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/#step2-p10
+Picture 11, flat on white, the place behind full: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/#step2-p11
+Picture 12, two tiles flat on yellow, in one column: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/#step2-p12

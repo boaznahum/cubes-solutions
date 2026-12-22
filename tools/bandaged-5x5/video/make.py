@@ -32,6 +32,7 @@ ONE = (W / 2, 325, 42)                    # one cube alone: its middle and size
 LEFT, RIGHT = (345, 325, 40), (935, 325, 40)      # split in two: the cube, and its copy that becomes the goal
 BESIDE, SMALL = (545, 325, 42), (1080, 250, 22)   # the goal shrunk, the cube beside it
 SHADOWED = (640, 283, 29)                 # the cube with its shadow faces (left, back, bottom) round it
+SHADOWED2, INSET = (395, 283, 29), (1010, 245, 17)      # the same with the guide's picture beside it
 SHADOW_D = 4.6                            # how far out they float, as in the guide's step 2 pictures
 C30 = math.cos(math.radians(30))
 YTEXT = "y: the whole cube turned like U, round the yellow-white axis: the right face comes to the front"
@@ -111,7 +112,7 @@ def draw_cube(d, state, colour, move=None, part=0.0, new=(), place=ONE, label=""
     small = font(max(12, round(s * 0.48)))
     d.text(((ox - 3.6 * s) * SS, (oy + 4.6 * s) * SS), "front", font=small, fill=MUTED, anchor="mm")
     if label:
-        d.text((ox * SS, (oy - 5.7 * s) * SS), label, font=F_LABEL, fill=MUTED, anchor="mm")
+        d.text((ox * SS, (oy - (8.4 if shadow else 5.7) * s) * SS), label, font=F_LABEL, fill=MUTED, anchor="mm")
     ax, layers, k = M.move_spec(move) if move else (0, frozenset(range(-2, 3)), 0)
     quarter = k - 4 if k == 3 else k
     if move and move.endswith("2"):       # a half turn goes the way the plain letter does
@@ -221,10 +222,12 @@ def render(sc, move, part):
               shadow=sc["shadow"], extra=sc["extra"], marks=sc["marks"])
     if sc["goal"]:
         draw_cube(d, **sc["goal"])
+    if sc["inset"]:
+        draw_cube(d, **sc["inset"])
     if sc["moves"]:                        # the moves, the one being done in blue
         gap = 14 * SS
         ws = [d.textlength(t, font=F_MOVE) for t in sc["moves"]]
-        mid, y = (1030, 430) if sc["shadow"] else (W / 2, 578)     # the bottom face needs the room under the cube
+        mid, y = (1010, 480 if sc["inset"] else 430) if sc["shadow"] else (W / 2, 578)     # the bottom face needs the room under the cube
         x = (2 * mid * SS - sum(ws) - gap * (len(ws) - 1)) / 2
         for i, (t, w) in enumerate(zip(sc["moves"], ws)):
             d.text((x, y * SS), t, font=F_MOVE, fill=HOT if i == sc["at"] else INK if i > sc["at"] else GREY,
@@ -232,6 +235,8 @@ def render(sc, move, part):
             x += w + gap
     if any(t[0] == "y" for t in sc["moves"]):
         centred(d, 622, YTEXT, F_SMALL, HOT)
+    elif sc["note"]:
+        centred(d, 622, sc["note"], F_SMALL, HOT)
     for i, ln in enumerate(sc["text"].split("|")):
         centred(d, 653 + 36 * i, ln, F_TEXT)
     return im.resize((W, H), Image.LANCZOS).tobytes()
@@ -282,6 +287,43 @@ def start(what):
     return M.run(turns, st)
 
 
+def real_cube(cid):
+    """The real cube of step2_cubes.txt for this picture (or "blocked"), held as in the picture."""
+    for ln in open(os.path.join(HERE, "step2_cubes.txt"), encoding="utf-8"):
+        name, _, scramble, moves = ln.strip().split(" ", 3)
+        if name == cid:
+            return start(f"{scramble} {moves.partition(' ; ')[0]}")
+    sys.exit(f"step2_cubes.txt has no line {cid!r}")
+
+
+def match(sc, cid):
+    """The guide's picture cid (7a-L: the empty place is left of centre) small beside the cube; on the cube, the same tiles in orange, the same empty
+    places in light blue, and in red any tile that lies in one of the picture's red spots."""
+    num, _, side = cid.partition("-")
+    mv, make = next((o[1], o[2]) for n, _, _, opts in M.STEP2_LIST for o in opts if n == num and
+                    (not side or o[0].endswith("-" + side)))
+    pic = M.step2_list_cube(mv, make)
+    a, b = M.where(pic), M.where(M.run(mv, pic))
+    own = [t for t in M.EDGE_TILES if a[t[0]] != b[t[0]]]
+    flat = tuple(p for t in own for p in t)
+    spots = {frozenset((a[p], a[q])) for p, q in own}
+
+    def empty(st):
+        full = M.tile_places(st).values()
+        return [t for t in M.EDGE_TILES if M.tile_place(t[0]) not in full]
+    red = M.step2_blockers(pic, mv, own_tile=flat)
+    loc = M.where(sc["state"])
+    here = {frozenset((loc[p], loc[q])): (p, q) for p, q in M.EDGE_TILES}
+    if not spots & set(here):
+        sys.exit(f"the cube does not look like the picture {cid}")
+    sc["new"] = tuple(p for c in spots & set(here) for p in here[c])
+    sc["marks"] = tuple([("#00b8e6", t) for t in empty(sc["state"]) if t in empty(pic)] +
+                        [("#e3001b", c) for c in red if frozenset(c) in here])
+    sc["inset"] = dict(state=pic, colour="step1", extra=flat, new=flat, place=INSET, shadow=SHADOW_D,
+                       marks=tuple([("#e3001b", c) for c in red] + [("#00b8e6", t) for t in empty(pic)]),
+                       label=f"Picture {num} in the guide")
+
+
 def film(emit, secs, picture):
     """picture(t) for t from 0 to 1, over this many seconds."""
     n = round(secs * FPS)
@@ -318,9 +360,9 @@ def draw_number(i):
     return FRAMES[i][0]()
 
 
-def show_goal(emit, sc, step, colour, secs):
+def show_goal(emit, sc, step, colour, secs, keep=False):
     """The cube splits in two; on the right the step's new pieces fade in at their goal places; the
-    goal shrinks; then the same pieces get their colour on the left (Boaz's idea, 2026-12-21)."""
+    goal shrinks (keep: the cube on the left stays in its real colours, the long tiles still down outlined); then the same pieces get their colour on the left (Boaz's idea, 2026-12-21)."""
     end = M.run(solve_line(step), sc["state"])
     old, new = sc["colour"], COLOURS[colour] - COLOURS[sc["colour"]]
     if old == "all":                       # the first step: the copy starts all grey
@@ -328,6 +370,8 @@ def show_goal(emit, sc, step, colour, secs):
     if not new:                            # the same pieces as before: outline the ones that must move
         a, b = M.where(sc["state"]), M.where(end)
         new = {p for p in COLOURS[colour] if a[p] != b[p]}
+    if keep:
+        new = G.EDGE_TILE
     sc["new"] = ()
     t0 = 0
     copy = dict(state=sc["state"], colour=sc["colour"], label="")
@@ -349,7 +393,11 @@ def show_goal(emit, sc, step, colour, secs):
     sc["place"], sc["goal"] = BESIDE, {**goal, "place": SMALL}
     if emit:
         a = frame(sc)
-    sc["colour"], sc["new"] = colour, new
+    if keep:
+        at = M.tile_places(sc["state"])
+        sc["new"] = tuple(p for t in M.EDGE_TILES if at[M.tile_place(t[0])] is None for p in t)
+    else:
+        sc["colour"], sc["new"] = colour, new
     if emit:
         film(emit, 0.8, fade(a, frame(sc)))
         emit(frame(sc), round(0.6 * FPS))
@@ -373,7 +421,7 @@ def merge(emit, sc):
 
 def play(emit):
     sc = {"title": "", "text": "", "colour": "all", "state": M.SOLVED, "moves": [], "at": 0, "new": (), "place": ONE, "goal": None, "lines": False,
-          "shadow": 0.0, "extra": (), "marks": ()}
+          "shadow": 0.0, "extra": (), "marks": (), "inset": None, "note": ""}
     speed, secs, last, quiet = 0.6, 0.0, None, 0.0      # quiet: when the voice has finished its text
     SAID.clear()
     speaker = VOICE
@@ -390,6 +438,8 @@ def play(emit):
             continue
         cmd, _, arg = line.partition(" ")
         if cmd in ("title", "text", "colour"):
+            if cmd == "title":
+                secs = finish()
             if cmd == "text" and speaker:
                 import voice
                 secs = finish()
@@ -399,10 +449,27 @@ def play(emit):
             sc[cmd] = arg
             if cmd == "text":
                 sc["moves"] = []
-            if cmd != "title" and not sc["goal"] and not sc["extra"]:
+            if cmd != "title" and not sc["goal"] and not sc["extra"] and not sc["inset"]:
                 sc["new"] = ()
         elif cmd == "reveal":              # like colour, with an outline on the pieces that get colour
             sc["new"], sc["colour"] = COLOURS[arg] - COLOURS[sc["colour"]], arg
+        elif cmd == "note":                # a small blue line above the subtitle, until the next note
+            secs = finish()
+            sc["note"] = arg
+        elif cmd in ("cube", "match", "alone"):      # see match(); alone: no picture beside the cube
+            secs = finish()
+            before = frame(sc)
+            sc["moves"], sc["extra"] = [], ()
+            if cmd == "cube":
+                name, _, cid = arg.partition(" ")
+                sc["state"], arg = real_cube(name), cid or name
+            if cmd == "alone":
+                sc["new"], sc["marks"], sc["inset"], sc["place"] = (), (), None, SHADOWED if sc["shadow"] else ONE
+            else:
+                sc["place"], sc["shadow"] = SHADOWED2, SHADOW_D
+                match(sc, arg)
+            last = frame(sc)
+            secs += film(emit, 0.6, fade(before, last))
         elif cmd == "voice":
             speaker = VOICE or arg
         elif cmd == "lines":               # the big 3x3 drawn over the cube
@@ -413,9 +480,16 @@ def play(emit):
             secs = finish() + merge(emit, sc)
             last = frame(sc) if emit else None
         elif cmd == "goal":
-            step, colour, t = arg.split()
+            if arg == "off":
+                secs = finish()
+                before = frame(sc)
+                sc["goal"], sc["place"], sc["new"] = None, ONE, ()
+                last = frame(sc)
+                secs += film(emit, 0.6, fade(before, last))
+                continue
+            step, colour, t, *keep = arg.split()
             sc["moves"] = []
-            secs += show_goal(emit, sc, step, colour, float(t))
+            secs += show_goal(emit, sc, step, colour, float(t), bool(keep))
         elif cmd == "shadows":             # the hidden faces slide out from behind the cube, or back
             secs = finish()
             a, b = (0.0, SHADOW_D) if arg == "on" else (SHADOW_D, 0.0)

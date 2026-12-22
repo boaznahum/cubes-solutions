@@ -1,40 +1,270 @@
-# Part 3: step 2, slowly. SO FAR ONLY A SAMPLE: the shadow faces and Picture 1.
-# picture s2-flat-R = the cube of that picture in the guide.  marks empty blocked = the cyan and red outlines.
-# All commands: README.md
+# Part 3: step 2, slowly. Edit, then run:  python3 make.py part3-step2.txt
+# cube ID = a real scrambled cube (step2_cubes.txt) that matches this picture of the guide, the picture beside it.
+# The links for under the video: part3-step2-links.txt.  All commands: README.md
 
 voice af_heart
 
-title Step 2: the hidden faces
+title Step 2: the long tiles up
 show solve_step1
-colour step1
+text Step 2, slowly. The yellow layer is done.
+wait 1
+text Goal: the other 8 long tiles up, next to yellow.|Any face will do: the next step sorts the colours.
+goal 2 step2 5 keep
+text On the right, grey doesn't matter yet.|On the left, the real cube. The tiles still down have an orange outline.
+wait 1
+goal off
+
+title The pictures are in the guide
+note boaznahum.github.io/cubes-solutions/guides/bandaged-5x5
+text Step 2 is one list of 12 pictures. You don't learn them by heart.|They are in the written guide. The links are under this video.
+wait 1
+text Keep the guide open next to your cube.|In this video we show how to use each picture.
+wait 1
+note
+
+title The hidden faces
 text In step 2 we also need the three faces we can't see.
 shadows on
 text Left, back and bottom float next to the cube.|We see them through the cube.
 wait 1
 text When a layer turns, watch the tiles move|between the cube and the hidden faces.
-speed 1.6
+speed 1.5
 do Fw Fw'
 
-title Picture 1: flat on white, under the place
-picture s2-flat-R
-marks empty
-text Light blue outline: an empty place in front, right of the centre.|The tile that will go there has an orange outline.
+title How to read a picture
+cube 1-R
+text On the left is a real cube, in its real colours.|On the right is the picture from the guide.
 wait 1
-text It lies flat on white, at the bottom.|One end is at the front edge, right under the place.
+text Light blue: an empty place, where a tile goes.|Orange: the tile that goes there. Find the same tile on your cube.
 wait 1
-text Red outlines: a long tile lying in one of these spots|blocks the moves. Then go on to the next picture.
-marks empty blocked
-wait 1
-text No tile there? Then three moves put it up.|Small d turns only the second layer from the bottom.
-marks empty
-do Fw d Fw'
-text One more tile is up. Its colour doesn't matter yet.
+text Red: a tile lying in one of these spots blocks the moves.|Look only at long tiles. The small pieces don't matter.
 wait 1
 
+title Picture 1: flat on white, under the place
+text Picture 1: a tile lies flat on white, right under|the empty place, one end at the front edge.
+wait 0.5
+text Nothing lies in a red spot. So do the moves.|Small d turns only the second layer from the bottom.
+do Fw d Fw'
+text One more tile is up.
+wait 0.5
+
 title Picture 1, the other side
-picture s2-flat-L
-marks empty
-text The same, left of the centre: the mirror moves.
+cube 1-L
+text Left of the centre: the mirror moves.
 do Fw' d' Fw
-text Look again, from Picture 1.
+wait 0.5
+
+title A red spot is taken? Try another tile
+cube blocked 1-R
+text This also looks like Picture 1. But a tile lies in a red spot:|across the front, at the right edge. The moves are blocked.
 wait 1.5
+text Don't go to Picture 2 yet. First try your other tiles:|turn the whole cube, and the bottom.
+do Dw y' Dw2
+match 1-L
+text Here is another tile under another empty place,|and no red spot is taken. Now Picture 1 works.
+do Fw' d' Fw
+text Only when no tile fits Picture 1, look at Picture 2.
+wait 0.5
+
+title Picture 2: flat on yellow, the front place full
+cube 2-L
+text Picture 2 clears the way. The number of tiles up stays the same.
+wait 0.3
+text A tile lies flat on yellow, its end at the back edge.|The front place of its column is full.
+do l
+text The yellow tile went up, and the front tile came down.|Now look again, from Picture 1.
+wait 0.7
+
+title Picture 2, the other side
+cube 2-R
+text The mirror.
+do r'
+wait 0.7
+
+title Picture 3: standing, the place behind empty
+cube 3-R
+text Picture 3 puts a tile up. A tile stands at the bottom,|on the other side of the centre.
+wait 0.3
+text The place in front is empty,|and the place behind it is empty too.
+do Dw2 r2
+wait 0.7
+
+title Picture 3, the other side
+cube 3-L
+text The mirror.
+do Dw2 l2
+wait 0.7
+
+title Picture 4: standing
+cube 4-R
+text Picture 4: again a tile stands at the bottom,|on the other side of the centre.
+wait 0.3
+text But the place behind doesn't have to be empty.|So it takes five moves, and that place stays as it was.
+do r Dw2 r' Dw2 r'
+wait 0.7
+
+title Picture 4, the other side
+cube 4-L
+text The mirror.
+do l' Dw2 l Dw2 l
+wait 0.7
+
+title Picture 5: flat on white, the place behind empty
+cube 5-L
+text Picture 5: a tile lies flat on white, under the empty place,|as in Picture 1, but Picture 1 is blocked.
+wait 0.3
+text The place behind is empty too.|Then one move is enough.
+do l'
+wait 0.7
+
+title Picture 5, the other side
+cube 5-R
+text The mirror.
+do r
+wait 0.7
+
+title Picture 6: lying across the front, at an edge
+cube 6-L
+text Picture 6: a tile lies across the front, in row 4,|at the left or the right edge.
+wait 0.3
+text The empty place is round the corner,|on the side face next to it.
+do Lw' f Lw
+wait 0.7
+
+title Picture 6, the other side
+cube 6-R
+text The mirror.
+do Rw f' Rw'
+wait 0.7
+
+title Picture 7a: lying on the side face, at the back
+cube 7a-R
+text Picture 7a: a tile lies across the side face,|in row 4, at the back.
+wait 0.3
+text It comes up into the empty place in front.
+do Fw d' Fw'
+wait 0.7
+
+title Picture 7a, the other side
+cube 7a-L
+text The mirror.
+do Fw' d Fw
+wait 0.7
+
+title Picture 7b: standing right under the place
+cube 7b-L
+text Picture 7b clears the way.
+wait 0.3
+text A tile stands right under the empty place.|It must first move aside.
+do Fw' d Fw
+text It is out of the way.|Now look again, from Picture 1.
+wait 0.7
+
+title Picture 7b, the other side
+cube 7b-R
+text The mirror.
+do Fw d' Fw'
+wait 0.7
+
+title Picture 8: lying at an edge, Picture 6 blocked
+cube 8-L
+text Picture 8 clears the way. It looks like Picture 6,|but Picture 6 is blocked.
+wait 0.3
+text The lying tile goes up on the side face,|and a tile from the front comes down.
+do Rw' Fw l Fw' Rw
+text As many tiles up as before.|Now look again, from Picture 1.
+wait 0.7
+
+title Picture 8, the other side
+cube 8-R
+text The mirror.
+do Lw Fw' r' Fw Lw'
+wait 0.7
+
+title Picture 9: two tiles down
+cube 9
+text Picture 9: two tiles are in the way of each other.|One stands at the bottom, right of the centre.
+wait 0.3
+text The other lies flat on white, at the left edge.|The empty place is in front, left of the centre.
+do Dw2 l Dw l
+wait 0.7
+
+title Picture 10: standing, the place behind full
+cube 10-R
+text Picture 10 clears the way. It looks like Picture 3,|but the place behind is full.
+wait 0.3
+text The same moves: the standing tile goes up,|and the tile behind comes down.
+do Dw2 r2
+text As many tiles up as before.|Now look again, from Picture 1.
+wait 0.7
+
+title Picture 10, the other side
+cube 10-L
+text The mirror.
+do Dw2 l2
+wait 0.7
+
+title Picture 11: flat on white, the place behind full
+cube 11-L
+text Picture 11 clears the way. It looks like Picture 5,|but the place behind is full.
+wait 0.3
+text The same move: the flat tile goes up,|and the tile behind comes down.
+do l'
+text As many tiles up as before.|Now look again, from Picture 1.
+wait 0.7
+
+title Picture 11, the other side
+cube 11-R
+text The mirror.
+do r
+wait 0.7
+
+title Picture 12: two tiles flat on yellow, in one column
+cube 12-L
+text Picture 12, the last one: two tiles lie flat on yellow,|in one column.
+wait 0.3
+text Both places of that column are empty.|One move puts one of the tiles up.
+do l'
+wait 0.7
+
+title Picture 12, the other side
+cube 12-R
+text The mirror.
+do r
+wait 0.7
+
+title The whole step 2
+note
+alone
+show solve_step1
+text Now all of step 2, on the cube we started with.|Four tiles are down. Always start from Picture 1.
+wait 1
+text Picture 1? No tile lies flat on white.|Picture 2? A tile on yellow, but the front place of its column is empty.
+wait 1
+text Picture 3? Yes. Turn the whole cube:|a tile stands at the bottom, and both places on the other side are empty.
+do y
+match 3-L
+text No red spot is taken. These are the moves.
+do Dw2 l2
+alone
+text Two tiles went up at once. Two are left.|Again from Picture 1. Turn the bottom, to bring a tile under a place.
+do Dw2
+match 1-R
+text Picture 1 fits.
+do Fw d Fw'
+alone
+text One tile is left, and it lies across the back.|Picture 1? No. Pictures 2 to 5? No.
+wait 0.5
+text Turn the whole cube and the bottom:|the tile lies across the front, at the left edge.
+do y Dw'
+match 6-L
+text Picture 6 fits. The empty place is on the left face.
+do Lw' f Lw
+alone
+text All 8 long tiles are up. Step 2 is done.
+do y2
+wait 1
+
+title Step 2 is done
+text Next, step 3: each long tile to the face of its own colour.
+wait 3
