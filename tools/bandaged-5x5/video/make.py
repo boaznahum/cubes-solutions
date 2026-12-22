@@ -100,9 +100,10 @@ def tiles(state):
 
 
 def draw_cube(d, state, colour, move=None, part=0.0, new=(), place=ONE, label="", lines=False,
-              shadow=0.0, extra=(), marks=()):
+              shadow=0.0, extra=(), marks=(), arrows=()):
     """shadow: how far out the left, back and bottom faces float, seen through the cube (0 = not drawn).
-    extra: more pieces in colour. marks: (colour, cells) outlines at fixed places."""
+    extra: more pieces in colour. marks: (colour, cells) outlines at fixed places.
+    arrows: pairs of tile places (face, side) that swap."""
     ox, oy, s = place
 
     def proj(v):
@@ -204,6 +205,27 @@ def draw_cube(d, state, colour, move=None, part=0.0, new=(), place=ONE, label=""
                 q = [proj([x + off * m for x, m in zip(c, n)]) for c in tile_quad(on, n)]
                 d.line(q + q[:2], fill="#ffffff", width=round(s * 0.36 * SS), joint="curve")
                 d.line(q + q[:2], fill=fill, width=round(s * 0.2 * SS), joint="curve")
+    for a, b in () if move else arrows:    # from tile to tile, bowed upwards
+        (x0, y0), (x1, y1) = [proj([x + (0.5 + (shadow if sum(n) < 0 else 0)) * k for x, k in zip(p, n)])
+                              for p, n in (tile_side(*t) for t in (a, b))]
+        if x0 > x1:
+            x0, y0, x1, y1 = x1, y1, x0, y0
+        cx, cy = (x0 + x1) / 2 + (y1 - y0) * 0.18, (y0 + y1) / 2 - (x1 - x0) * 0.18
+        curve = [((1 - t) ** 2 * x0 + 2 * t * (1 - t) * cx + t * t * x1,
+                  (1 - t) ** 2 * y0 + 2 * t * (1 - t) * cy + t * t * y1) for t in (i / 40 for i in range(41))]
+        for fill, w in (("#ffffff", 0.34), (HOT, 0.17)):
+            d.line(curve[3:-3], fill=fill, width=round(s * w * SS), joint="curve")
+            for (px, py), (qx, qy) in ((curve[0], curve[4]), (curve[-1], curve[-5])):
+                g, h = math.atan2(py - qy, px - qx), s * SS * (0.75 if fill == HOT else 0.95)
+                px, py = px + (h - s * SS * 0.75) / 2 * math.cos(g), py + (h - s * SS * 0.75) / 2 * math.sin(g)
+                d.polygon([(px, py)] + [(px - h * math.cos(g + e), py - h * math.sin(g + e)) for e in (-0.5, 0.5)],
+                          fill=fill)
+
+
+def tile_side(face, side):
+    """The middle of a long tile's place on a side face, and the way that face looks."""
+    w = G.place_wing(face, side)
+    return [(x + y) / 2 for x, y in zip(w, G.PARTNER[w])], G.FACE_POS[face]
 
 
 def centred(d, y, s, f, fill=INK, **more):
@@ -220,7 +242,7 @@ def render(sc, move, part):
     d = ImageDraw.Draw(im)
     centred(d, 42, sc["title"], F_TITLE)
     draw_cube(d, sc["state"], sc["colour"], move, part, sc["new"], sc["place"], lines=sc["lines"],
-              shadow=sc["shadow"], extra=sc["extra"], marks=sc["marks"])
+              shadow=sc["shadow"], extra=sc["extra"], marks=sc["marks"], arrows=sc["arrows"])
     if sc["goal"]:
         draw_cube(d, **sc["goal"])
     if sc["inset"]:
@@ -252,11 +274,19 @@ def solve_line(step):
 
 
 def outlined(words, state):
-    """The pieces to outline: "blocks U" = the long tiles that block U; "yellow blue red" = the corner or
+    """The pieces to outline: "blocks U" = the long tiles that block U; "tiles left / right / wrong / down"; "yellow blue red" = the corner or
     edge middle of these colours, with its long tile; "none"."""
     if words == ["none"]:
         return set()
     loc = M.where(state)
+    if words[0] == "tiles":                # the long tiles left or right of centre, or on a wrong face
+        if words[1] == "down":             # step 2: the ones not up yet
+            up = M.tile_places(state)
+            return {p for t in M.EDGE_TILES if up[M.tile_place(t[0])] is None for p in t}
+        import step3_cubes
+        bad = step3_cubes.wrong_places(state)
+        return {p for t in M.EDGE_TILES for at in [M.tile_place(loc[t[0]])] for p in t if loc[t[0]][1] == 2 and
+                (at in bad if words[1] == "wrong" else at[1] == words[1][0].upper())}
     if words[0] == "blocks":
         ax, layers, _ = M.move_spec(words[1])
         return {p for b in M.BARS for p in b if len({loc[q][ax] in layers for q in b}) == 2}
@@ -269,6 +299,13 @@ def outlined(words, state):
 def start(what):
     if what == "solve":                    # the scramble solve.txt starts from
         what = solve_line("start")
+    if what.startswith("tiles "):          # a cube ready for step 2, from its 8 long tiles (my_cube.py)
+        sys.path.insert(0, os.path.join(HERE, ".."))
+        import step2_photo_cube
+        return step2_photo_cube.build([t.strip() for t in what[len("tiles "):].split(";")])
+    if what.startswith("cube "):           # the real cube of a picture, then these turns
+        _, cid, *turns = what.split()
+        return M.run(" ".join(turns), real_cube(cid)) if turns else real_cube(cid)
     if what.startswith("solve_step"):      # the cube of solve.txt after step 1, 2, ..., then these turns
         done, _, turns = what[len("solve_step"):].partition(" ")
         st = start("solve")
@@ -289,17 +326,39 @@ def start(what):
 
 
 def real_cube(cid):
-    """The real cube of step2_cubes.txt for this picture (or "blocked"), held as in the picture."""
-    for ln in open(os.path.join(HERE, "step2_cubes.txt"), encoding="utf-8"):
-        name, _, scramble, moves = ln.strip().split(" ", 3)
-        if name == cid:
-            return start(f"{scramble} {moves.partition(' ; ')[0]}")
-    sys.exit(f"step2_cubes.txt has no line {cid!r}")
+    """The real cube of step2_cubes.txt or step3_cubes.txt for this picture (or "blocked"), held as in the picture."""
+    for name in ("step2_cubes.txt", "step3_cubes.txt"):
+        for ln in open(os.path.join(HERE, name), encoding="utf-8"):
+            name, _, scramble, moves = ln.strip().split(" ", 3)
+            if name == cid:
+                return start(f"{scramble} {moves.partition(' ; ')[0]}")
+    sys.exit(f"no real cube {cid!r} in step2_cubes.txt or step3_cubes.txt")
+
+
+def match_swap(sc, cid):
+    """Step 3: the guide's picture of this swap (L-back, L-left, R-back, R-right, double) small beside the
+    cube; on both, the tiles it swaps outlined in orange, and an arrow for each swap."""
+    import step3_cubes
+    pairs = step3_cubes.PLACES[cid]
+    spots = [w for pair in pairs for t in pair for w in [G.place_wing(*t)]]
+
+    def there(st):
+        loc = M.where(st)
+        return tuple(p for t in M.EDGE_TILES if loc[t[0]] in spots for p in t)
+    bad, st = step3_cubes.wrong_places(sc["state"]), sc["state"]
+    if not {t for pair in pairs for t in pair} <= set(bad) or len(there(st)) != 2 * len(spots):
+        sys.exit(f"the cube does not look like the swap {cid}")
+    pic = M.run(step3_cubes.SWAPS[cid], M.SOLVED)
+    sc["new"], sc["marks"], sc["arrows"] = there(st), (), tuple(pairs)
+    sc["inset"] = dict(state=pic, colour="step3", new=there(pic), place=INSET, shadow=SHADOW_D, arrows=tuple(pairs),
+                       label="In the guide")
 
 
 def match(sc, cid):
     """The guide's picture cid (7-L: the empty place is left of centre) small beside the cube; on the cube, the same tiles in orange, the same empty
     places in light blue, and in red any tile that lies in one of the picture's red spots."""
+    if cid[0] in "LRd":
+        return match_swap(sc, cid)
     num, _, side = cid.partition("-")
     mv, make = next((o[1], o[2]) for n, _, _, opts in M.STEP2_LIST for o in opts if n == num and
                     (not side or o[0].endswith("-" + side)))
@@ -394,9 +453,10 @@ def show_goal(emit, sc, step, colour, secs, keep=False):
     sc["place"], sc["goal"] = BESIDE, {**goal, "place": SMALL}
     if emit:
         a = frame(sc)
-    if keep:
+    if keep:                               # step 2: the tiles still down; step 3: the ones on a wrong face
         at = M.tile_places(sc["state"])
-        sc["new"] = tuple(p for t in M.EDGE_TILES if at[M.tile_place(t[0])] is None for p in t)
+        sc["new"] = tuple(p for t in M.EDGE_TILES if at[M.tile_place(t[0])] is None for p in t) or \
+            tuple(outlined(["tiles", "wrong"], sc["state"]))
     else:
         sc["colour"], sc["new"] = colour, new
     if emit:
@@ -422,7 +482,7 @@ def merge(emit, sc):
 
 def play(emit):
     sc = {"title": "", "text": "", "colour": "all", "state": M.SOLVED, "moves": [], "at": 0, "new": (), "place": ONE, "goal": None, "lines": False,
-          "shadow": 0.0, "extra": (), "marks": (), "inset": None, "note": ""}
+          "shadow": 0.0, "extra": (), "marks": (), "inset": None, "note": "", "arrows": ()}
     speed, secs, last, quiet = 0.6, 0.0, None, 0.0      # quiet: when the voice has finished its text
     SAID.clear()
     speaker, shown, put = VOICE, [None], emit
@@ -470,7 +530,7 @@ def play(emit):
                 name, _, cid = arg.partition(" ")
                 sc["state"], arg = real_cube(name), cid or name
             if cmd == "alone":
-                sc["new"], sc["marks"], sc["inset"], sc["place"] = (), (), None, SHADOWED if sc["shadow"] else ONE
+                sc["new"], sc["marks"], sc["arrows"], sc["inset"], sc["place"] = (), (), (), None, SHADOWED if sc["shadow"] else ONE
             else:
                 sc["place"], sc["shadow"] = SHADOWED2, SHADOW_D
                 match(sc, arg)
@@ -505,7 +565,7 @@ def play(emit):
             sc["place"], sc["shadow"] = pb, b
             last = frame(sc) if emit else None
         elif cmd == "show":
-            sc["state"], sc["moves"], sc["extra"], sc["marks"] = start(arg), [], (), ()
+            sc["state"], sc["moves"], sc["extra"], sc["marks"], sc["arrows"] = start(arg), [], (), (), ()
         elif cmd == "speed":
             speed = float(arg)
         elif cmd == "wait":
@@ -532,7 +592,7 @@ def play(emit):
                 for i, mv in enumerate(moves):     # turning the whole cube: slow enough to see (Boaz: it looked
                     if mv[0] in "xyz":             # like a jump), slowest when turned over or at the end
                         each[i] = round(FPS * (1.0 if mv[0] in "xz" or i >= len(moves) - 3 else 0.35))
-            sc["marks"] = ()
+            sc["marks"] = sc["arrows"] = ()
             for sc["at"], mv in enumerate(moves):
                 if not M.allowed(sc["state"], mv, M.BARS):
                     sys.exit(f"{os.path.basename(SCRIPT)} line {no}: {mv} is blocked by a long tile")

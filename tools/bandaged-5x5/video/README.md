@@ -26,6 +26,9 @@ Needs Python with Pillow (`pip install pillow`) and `ffmpeg`. Every turn is chec
 | `shadows on` / `shadows off` | the left, back and bottom faces slide out next to the cube, seen through it, as in the guide / back in. In a turn, tiles travel between the cube and them |
 | `cube 7-L` / `match 7-L` / `alone` | a real scrambled cube from `step2_cubes.txt` that matches Picture 7 of the guide's step 2 (empty place left of centre), the guide's picture beside it / the picture beside the cube as it is now / the picture away. `cube blocked 1-R`: like Picture 1, but a red spot is taken |
 | `goal 2 step2 5 keep`, `goal off` | the goal, but the cube on the left stays in its real colours / the goal away |
+| `cube L-back` / `match L-back` | the same for a swap of step 3, with arrows: `L-back`, `L-left` (left of centre: front and back / left face), `R-back`, `R-right`, `double` |
+| `outline tiles left` | outlines long tiles: `left` / `right` of centre, on a `wrong` face, or still `down` |
+| `show cube L-left y'`, `show tiles F12 F22 blue; ...` | a real cube after these turns; a cube ready for step 2, from its 8 long tiles |
 | `note TEXT` | a small blue line above the subtitle, e.g. a link; `note` alone takes it away |
 | `voice af_heart` | who speaks (first line of the script); leave it out for no voice |
 
@@ -42,6 +45,8 @@ The ideas behind the video, and how to use this for another cube: [`PRINCIPLES.m
 - **Part 1, the story** (`part1-story.txt`): from a scramble, each main step's goal, then a quick animation to it. Made, waiting for Boaz's review.
 - **Then each step slowly**, one script and one video per step. `part2-step1.txt` is step 1: made, approved by Boaz 2026-12-21 ("It is perfect"): keep its pace and style for the next steps. `python3 pieces.py` lists step 1's moves piece by piece, for writing it.
 - `part3-step2.txt` is step 2 (8:38): made, waiting for Boaz's review. Real colours all the time (Boaz, 2026-12-22), the guide's picture beside the cube. `part3-step2-links.txt`: the links to put under the video. When the guide's list changes: run `python3 step2_cubes.py 2800` (about a minute), fix the script, look at `python3 check_video.py --cubes sheet.png`.
+- `part4-step3.txt` is step 3 (4:53): made, waiting for Boaz's review. Its real cubes: `python3 step3_cubes.py 400` (a few seconds) writes `step3_cubes.txt`.
+- **`my_cube.py`: step 2 on your own cube, without Claude** (Boaz, 2026-12-22). Write the 8 long tiles in `my-cube.txt` (how: see there), run `python3 my_cube.py`: it follows the guide's list and writes the script and the video (`my-cube-step2.mp4`). `--check` only prints the solution, `--test 1000` checks the tool on test scrambles (1000 of 1000 solved, at most 11 pictures). When the guide's list changes it follows by itself; run `--test` again.
 - **Voice**: `af_heart` (a woman), chosen by Boaz 2026-12-21.
 - **Transcript**, later (Boaz asked 2026-12-21, not now): made by `make.py` from the script's `text` and `do` lines, with their times.
 
