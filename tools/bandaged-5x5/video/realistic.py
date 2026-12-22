@@ -148,10 +148,10 @@ def main():
         frames[0] += n
         for key in cubes(pic, K):
             need[key] = None
-    K.VOICE_OFF = True                     # the turns are the same with and without the voice
+    K.HOLD = K.VOICE_OFF = True                     # the turns are the same with and without the voice
     K.play(look)
     missing = [k for k in need if not os.path.exists(file_of(folder, k))]
-    print(f"{frames[0]} frames without the voice; {len(need)} cube pictures, {len(missing)} missing", flush=True)
+    print(f"{frames[0]} frames; {len(need)} cube pictures, {len(missing)} missing", flush=True)
     if count:
         return
     if len(sys_args) > 2:                  # this run's share, whole turns together

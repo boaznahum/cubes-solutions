@@ -20,6 +20,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "..", "..", "guides", "bandaged-5x5"))
 SCRIPT, CHECK = os.path.abspath(sys.argv[1]), "--check" in sys.argv
 VOICE = sys.argv[sys.argv.index("--voice") + 1] if "--voice" in sys.argv else None
+HOLD = False                              # with VOICE_OFF: hold every picture that may wait for the voice, so all are listed
 VOICE_OFF = False                         # realistic.py: count the pictures without the voice
 REAL = sys.argv[sys.argv.index("--real") + 1] if "--real" in sys.argv else None      # the folder of realistic.py
 RAISED = 0.085 if REAL else 0             # the realistic tiles stand out: marks and arrows lie on top of them
@@ -630,6 +631,9 @@ def play(emit):
                 wav, length = voice.speak(arg, speaker)
                 SAID.append((secs + 0.3, wav))
                 quiet = secs + length + 0.7
+            if cmd == "text" and speaker and HOLD:
+                secs = finish()
+                quiet = secs + 60
             if cmd != "colour":
                 LOG.append((secs, cmd, arg))
             sc[cmd] = arg
