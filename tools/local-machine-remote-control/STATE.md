@@ -59,7 +59,7 @@ and texts. The videos are kept in Google Drive, not in git (Boaz): git ignores `
 - **3x3:** its README says parts 1 to 7 and the full video (24:19) are done, the full one waiting for Boaz's review.
 - Checked from here: the length of the three videos of 2026-12-23, that they play without errors, and one picture. Nobody watched them through.
 - Joining the full video in WSL, which has no voice: `youtube.py OUTDIR full --real --old-sound`. The option is on
-  `claude/affectionate-shannon-ic7x4a` since the join of 2026-12-23, so pull first; not run on this computer yet.
+  `main` since 2026-12-23, so pull first; not run on this computer yet.
 
 ## How to make a video here
 
