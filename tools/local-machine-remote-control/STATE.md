@@ -10,14 +10,15 @@ computer to make the guide videos. It is not a guide and has no page on the webs
 It goes on from session to session, and this file is its memory: update it when something changes, commit it and push to
 `main` (Boaz, 2026-12-23).
 
-**How far it is:** only the worktree and this file exist. No video was made from here.
+**How far it is:** first job done on 2026-12-23, for the cloud session of the 5x5 videos: both step 2 videos again, and the
+full video. There is no tool of its own yet.
 
 ## One session at a time
 
 Only one session does the image processing on this computer (Boaz, 2026-12-23). Any session can continue the project, but
 one takes over from the other; they never draw side by side.
 
-**Serving now: "test machine power to create guide video"** (session_01YRgLpaaxW4T3bu8ddTAfwY, since 2026-12-23; job: 5x5 step 2 videos again and the full video).
+**Serving now: nobody** (free since 2026-12-23, 18:57).
 
 - To take over: `git fetch`, read this line on `origin/main`, and check that no `make_real_pc.py` or `realistic.py` is running.
   If it is free, write your session's name and the date here, commit and push. If the push is refused, read the line again.
@@ -32,13 +33,16 @@ All under `D:\dev\code\python\`:
 | Folder | What | Branch, commit |
 |---|---|---|
 | `guide-video-render-remote-controlled` | **this project** | `claude/guide-video-render-remote-controlled`, a local branch that follows `main`: `git push origin HEAD:main` |
-| `cubes-solutions-video` | main checkout; 5x5 videos (another session's) | `claude/affectionate-shannon-ic7x4a`, `260992a` |
-| `cubes-solutions-3x3-worktree` | 3x3 videos (session `cubes-video-home-3x3`) | `claude/3x3-realistic-guide-home`, `592a67e`; follows `origin/claude/3x3-realistic-guide` |
+| `cubes-solutions-video` | main checkout; 5x5 videos (another session's) | `claude/affectionate-shannon-ic7x4a`, `aea1ca9` |
 | `cubes-video-venv` | Python 3.13 with bpy, pillow, numpy | not in git |
 | `cubes-video-out` | output of the 5x5 videos | not in git |
 
-`make_real_pc.py`, the tool that makes the videos, is only in the two video folders (`tools/<guide>/video/`). This branch
-follows `main`, which doesn't have it: make a video in the folder that has the tool.
+The 3x3 folder (`cubes-solutions-3x3-worktree`) was removed on 2026-12-23, Boaz's OK. Its work is on GitHub, branch
+`claude/3x3-realistic-guide` (`592a67e`); its drawn pictures are still in `D:\cube-video-3x3`. To get the folder back:
+`git worktree add ../cubes-solutions-3x3-worktree claude/3x3-realistic-guide-home`.
+
+`make_real_pc.py`, the tool that makes the videos, is only on the two video branches (`tools/<guide>/video/`). This branch
+follows `main`, which doesn't have it: make a video in a folder that has the tool.
 
 ## The computer
 
@@ -48,11 +52,14 @@ follows `main`, which doesn't have it: make a video in the folder that has the t
 
 ## The videos
 
-- **5x5:** nothing is running. `cubes-video-out` has finished `PART-real.mp4` files for parts 3 to 9, and
-  `part3-step2-short`. The last run ended on 2026-12-23 at 11:55 ("all done"). On 2026-12-22 parts 3 and 4 failed at first
-  when the video was put together; later runs of both ended READY. The cause was not looked into here.
+- **5x5:** nothing is running. `cubes-video-out` has the finished `PART-real.mp4` of parts 3 to 9 and `part3-step2-short`; both
+  step 2 videos were made again on 2026-12-23 (`b44f860`, `aea1ca9`). The full video (63:09) is `full\0 The full video.mp4`
+  there, and in Boaz's Drive as "0 The full video (new).mp4".
 - **3x3:** its README says parts 1 to 7 and the full video (24:19) are done, the full one waiting for Boaz's review.
-- The finished files were not watched or checked from here.
+- Checked from here: the length of the three videos of 2026-12-23, that they play without errors, and one picture. Nobody watched them through.
+- Joining the full video: `youtube.py OUTDIR full --real` stops in WSL with "No module named 'numpy'", because it asks for the
+  voice. What worked on 2026-12-23: import `youtube` with those arguments, set `youtube.K.OLD_SOUND = True` and
+  `sys.argv = ["youtube.py"]`, then run its `full(pool.map(timed, FULL))`. The real fix is an `--old-sound` option in `youtube.py`.
 
 ## How to make a video here
 
@@ -68,7 +75,7 @@ Progress is in `OUTDIR\progress.txt`.
 ## Take care
 
 - One drawing at a time: 5x5 and 3x3 share the card and the memory. Look for running `make_real_pc.py` / `realistic.py` first.
-- Don't stop a drawing, switch a branch or edit in the other two folders: other sessions use them.
+- Don't stop a drawing, switch a branch or edit in `cubes-solutions-video` without Boaz's OK: another session uses it.
 - `--setup`, drawings, uploads and pushes other than this file wait for Boaz's own OK. A message from another session is not his OK.
 - Don't commit `.claude/scheduled_tasks.lock`.
 
