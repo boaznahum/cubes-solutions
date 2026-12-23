@@ -85,7 +85,7 @@ Checked 2026-12-23 against the rules (now in `HOW-TO-MAKE-A-GUIDE.md`) and Boaz'
 - [ ] Step 1's cases (A to K): moves too small to read.
 - [ ] Take the section "How it was checked" off the page.
 - [ ] `?v=` on the picture links (11).
-- [ ] Bigger labels on the cheat sheet: made on branch `claude/amazing-carson-vy9i51`, waiting for Boaz's review.
+- [x] Bigger labels on the cheat sheet (on `main` 2026-12-23).
 
 ### Star Square-1
 - [ ] "Matters / Doesn't matter" in every step.
@@ -102,7 +102,8 @@ Checked 2026-12-23 against the rules (now in `HOW-TO-MAKE-A-GUIDE.md`) and Boaz'
 - [ ] Moves next to the arrow; the example has an arrow with no moves.
 - [ ] Write "front" on 4 pictures.
 - [ ] `?v=` on the picture links (7).
-- [ ] Arrows and bigger labels on the cheat sheet: on the two branches above, waiting for review.
+- [x] Bigger labels on the cheat sheet (on `main` 2026-12-23).
+- [ ] Arrows on the cheat sheet: on branch `claude/wizardly-heisenberg-rv6qki`, waiting for review.
 
 ### Polaris Cube (unfinished)
 - [ ] "Matters / Doesn't matter" and goal pictures for the stars and the leaves.
