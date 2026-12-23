@@ -144,7 +144,7 @@ Tools, scripts and texts: `tools/<guide>/video/`, on `main`. All the principles:
 
 - One text for voice and subtitles: the voice reads the subtitles.
 - The Hebrew description is the whole one: links, chapters, moves.
-- Hebrew words: edge = צלע, slot = משבצת, case = מקרה, source = מקור, recipe = מתכון.
+- Hebrew words: slot = משבצת, case = מקרה, source = מקור, recipe = מתכון.
 - `tools/srt_to_ytt.py` makes the `.ytt`; `tools/youtube_description_he.py` makes the Hebrew description. Check the subtitles on the normal YouTube page, not in the Studio preview.
 
 ## 8. The files that come with each video
