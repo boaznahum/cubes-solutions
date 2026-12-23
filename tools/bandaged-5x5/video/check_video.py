@@ -2,7 +2,7 @@
 
     python3 check_video.py                               # the drawing only (about 20 s)
     python3 check_video.py part3-step2.mp4 sheet.png     # also this video; sheet.png gets a frame every 5 s
-    python3 check_video.py --cubes sheet.png             # every real cube of step2_cubes.txt beside its picture
+    python3 check_video.py --cubes sheet.png             # every real cube of step 2 (../step2_video_cubes.txt) beside its picture
 
 The drawing: the last frame of a turn must look like the cube after the turn, with and without the
 shadow faces (else the cube seems to jump). The video: the biggest changes between two neighbouring
@@ -55,16 +55,16 @@ def video(path, sheet=None):
 
 
 def cubes(sheet):
-    """Before and after of every step 2 cube, beside the guide's picture, on one sheet."""
-    names = [ln.split()[0] for ln in open(os.path.join(HERE, "step2_cubes.txt"), encoding="utf-8")]
-    names = [(n, "1-R" if n == "blocked" else n) for n in names]
-    out = Image.new("RGB", (640 * 4, 360 * -(-len(names) // 4)), "white")
-    for k, (name, pic) in enumerate(names):
-        sc = {"title": name, "text": "", "colour": "all", "state": K.real_cube(name), "moves": [], "at": -1, "goal": None,
-              "place": K.SHADOWED2, "lines": False, "shadow": K.SHADOW_D, "extra": (), "note": "", "new": (), "marks": ()}
-        K.match(sc, pic)
+    """Every step 2 cube of the video's file with its outlines, beside the guide's picture, on one sheet."""
+    import step2_cases as C
+    names = [f"{k}:{i}" for k, v in C._lines().items() if k[:5] != "whole" for i in range(1, len(v) + 1)]
+    out = Image.new("RGB", (640 * 6, 360 * -(-len(names) // 6)), "white")
+    for k, name in enumerate(names):
+        sc = K.blank(state=K.real_cube(name), title=name, place=K.BOARDED, shadow=K.SHADOW_D, board=4)
+        cid = name.split(":")[0].replace("red-", "")
+        K.match(sc, cid, name[0] != "r")
         im = Image.frombytes("RGB", (K.W, K.H), K.render(sc, None, 0.0))
-        out.paste(im.resize((640, 360)), (640 * (k % 4), 360 * (k // 4)))
+        out.paste(im.resize((640, 360)), (640 * (k % 6), 360 * (k // 6)))
     out.save(sheet)
     print("wrote", sheet)
 

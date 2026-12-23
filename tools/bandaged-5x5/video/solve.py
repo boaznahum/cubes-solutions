@@ -45,21 +45,7 @@ def beginner(r, stages, ok, over=False):
 
 
 def step2(r):
-    while T.down(r.st):
-        found = {}
-        for cid, seq in T.candidates(r.st, "2"):
-            if m.legal(seq, r.st, m.BARS):
-                found.setdefault(cid, []).append(seq)
-        for num, kind, _, opts in m.STEP2_LIST:
-            ok = [(len(s.split()), s, c) for c, _, _ in opts for s in found.get(c, ())
-                  if (len(T.down(m.run(s, r.st))) < len(T.down(r.st))) == (kind == "up")]
-            if ok:
-                _, s, c = min(ok)
-                r.play(s, "2", [c])
-                print("  step 2: Picture", num)
-                break
-        else:
-            sys.exit("step 2: no picture fits")
+    T.step2(r)                             # the page's recipe
 
 
 def tidy(seq):

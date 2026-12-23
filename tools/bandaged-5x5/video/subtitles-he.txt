@@ -133,167 +133,11 @@ If yellow is in front, use the mirror moves.
 Next, step 2: the long tiles up.
 הבא בתור, שלב 2: האריחים הארוכים למעלה.
 
-Step 2, slowly. The yellow layer is done.
-שלב 2, לאט. השכבה הצהובה גמורה.
-
-Goal: the other 8 long tiles up, next to yellow.|Any face will do: the next step sorts the colours.
-המטרה: 8 האריחים הארוכים האחרים למעלה, ליד הצהוב.|כל פאה מתאימה: השלב הבא מסדר את הצבעים.
-
-On the right, grey doesn't matter yet.|On the left, the real cube. The tiles still down have an orange outline.
-מימין, האפור עוד לא חשוב.|משמאל, הקובייה האמיתית. לאריחים שעדיין למטה יש מסגרת כתומה.
-
-Step 2 is one list of 11 pictures. You don't learn them by heart.|They are in the written guide. The links are under this video.
-שלב 2 הוא רשימה אחת של 11 תמונות. לא צריך לזכור אותן בעל פה.|הן נמצאות במדריך הכתוב. הקישורים מתחת לסרטון.
-
-Keep the guide open next to your cube.|In this video we show how to use each picture.
-כדאי שהמדריך יהיה פתוח ליד הקובייה.|בסרטון הזה רואים איך משתמשים בכל תמונה.
-
-In step 2 we also need the three faces we can't see.
-בשלב 2 צריך גם את שלוש הפאות שלא רואים.
-
 Left, back and bottom float next to the cube.|We see them through the cube.
 שמאל, אחור ותחתית מרחפות ליד הקובייה.|רואים אותן דרך הקובייה.
 
-When a layer turns, watch the tiles move|between the cube and the hidden faces.
-כששכבה מסתובבת, שימו לב לאריחים שעוברים|בין הקובייה לפאות הנסתרות.
-
-On the left is a real cube, in its real colours.|On the right is the picture from the guide.
-משמאל קובייה אמיתית, בצבעים האמיתיים שלה.|מימין התמונה מהמדריך.
-
-Light blue: an empty place, where a tile goes.|Orange: the tile that goes there. Find the same tile on your cube.
-תכלת: מקום ריק, שאליו נכנס אריח.|כתום: האריח שנכנס לשם. מוצאים את אותו אריח בקובייה שלכם.
-
-Red: a tile lying in one of these spots blocks the moves.|Look only at long tiles. The small pieces don't matter.
-אדום: אריח שנמצא באחד המקומות האלה חוסם את המהלכים.|מסתכלים רק על אריחים ארוכים. החלקים הקטנים לא חשובים.
-
-Picture 1: a tile lies flat on white, right under|the empty place, one end at the front edge.
-תמונה 1: אריח שוכב על הלבן, בדיוק מתחת|למקום הריק, וצד אחד שלו בקצה הקדמי.
-
-Nothing lies in a red spot. So do the moves.|Small d turns only the second layer from the bottom.
-אין אריח במקום אדום. אז עושים את המהלכים.|האות d הקטנה מסובבת רק את השכבה השנייה מלמטה.
-
 One more tile is up.
 עוד אריח אחד למעלה.
-
-Left of the centre: the mirror moves.
-משמאל למרכז: מהלכי הראי.
-
-This also looks like Picture 1. But a tile lies in a red spot:|across the front, at the right edge. The moves are blocked.
-גם זה נראה כמו תמונה 1. אבל יש אריח במקום אדום:|לרוחב החזית, בקצה הימני. המהלכים חסומים.
-
-Don't go to Picture 2 yet. First try your other tiles:|turn the whole cube, and the bottom.
-עוד לא עוברים לתמונה 2. קודם מנסים את האריחים האחרים:|מסובבים את כל הקובייה, ואת התחתית.
-
-Here is another tile under another empty place,|and no red spot is taken. Now Picture 1 works.
-הנה אריח אחר מתחת למקום ריק אחר,|ואין אריח במקום אדום. עכשיו תמונה 1 עובדת.
-
-Only when no tile fits Picture 1, look at Picture 2.
-רק כשאף אריח לא מתאים לתמונה 1, מסתכלים על תמונה 2.
-
-Picture 2 clears the way. The number of tiles up stays the same.
-תמונה 2 מפנה את הדרך. מספר האריחים למעלה לא משתנה.
-
-A tile lies flat on yellow, its end at the back edge.|The front place of its column is full.
-אריח שוכב על הצהוב, וצד אחד שלו בקצה האחורי.|המקום הקדמי בעמודה שלו מלא.
-
-The yellow tile went up, and the front tile came down.|Now look again, from Picture 1.
-האריח מהצהוב עלה, והאריח הקדמי ירד.|עכשיו בודקים שוב, מתמונה 1.
-
-The mirror.
-תמונת הראי.
-
-Picture 3 puts a tile up. A tile stands at the bottom,|on the other side of the centre.
-תמונה 3 מעלה אריח. אריח עומד למטה,|בצד השני של המרכז.
-
-The place in front is empty,|and the place behind it is empty too.
-המקום מלפנים ריק,|וגם המקום שמאחוריו ריק.
-
-Picture 4: again a tile stands at the bottom,|on the other side of the centre.
-תמונה 4: שוב אריח עומד למטה,|בצד השני של המרכז.
-
-But the place behind doesn't have to be empty.|So it takes five moves, and that place stays as it was.
-אבל המקום מאחור לא חייב להיות ריק.|לכן צריך חמישה מהלכים, והמקום ההוא נשאר כמו שהיה.
-
-Picture 5: a tile lies flat on white, under the empty place,|as in Picture 1, but Picture 1 is blocked.
-תמונה 5: אריח שוכב על הלבן, מתחת למקום הריק,|כמו בתמונה 1, אבל תמונה 1 חסומה.
-
-The place behind is empty too.|Then one move is enough.
-גם המקום מאחור ריק.|אז מספיק מהלך אחד.
-
-Picture 6: a tile lies across the front, in row 4,|at the left or the right edge.
-תמונה 6: אריח שוכב לרוחב החזית, בשורה 4,|בקצה השמאלי או בקצה הימני.
-
-The empty place is on the opposite side face,|next to the front. The tile goes across and up.
-המקום הריק נמצא בפאה הצדדית שממול,|ליד החזית. האריח עובר לצד השני ועולה.
-
-Picture 7 clears the way.
-תמונה 7 מפנה את הדרך.
-
-A tile stands right under the empty place.|It must first move aside.
-אריח עומד בדיוק מתחת למקום הריק.|קודם הוא צריך לזוז הצידה.
-
-It is out of the way.|Now look again, from Picture 1.
-הוא כבר לא בדרך.|עכשיו בודקים שוב, מתמונה 1.
-
-Picture 8 clears the way. It looks like Picture 6,|but Picture 6 is blocked.
-תמונה 8 מפנה את הדרך. היא נראית כמו תמונה 6,|אבל תמונה 6 חסומה.
-
-The lying tile goes up on the opposite side face,|and a tile from the back comes down.
-האריח השוכב עולה בפאה הצדדית שממול,|ואריח מאחור יורד.
-
-As many tiles up as before.|Now look again, from Picture 1.
-מספר האריחים למעלה כמו קודם.|עכשיו בודקים שוב, מתמונה 1.
-
-Picture 9 clears the way. It looks like Picture 3,|but the place behind is full.
-תמונה 9 מפנה את הדרך. היא נראית כמו תמונה 3,|אבל המקום מאחור מלא.
-
-The same moves: the standing tile goes up,|and the tile behind comes down.
-אותם מהלכים: האריח העומד עולה,|והאריח שמאחור יורד.
-
-Picture 10 clears the way. It looks like Picture 5,|but the place behind is full.
-תמונה 10 מפנה את הדרך. היא נראית כמו תמונה 5,|אבל המקום מאחור מלא.
-
-The same move: the flat tile goes up,|and the tile behind comes down.
-אותו מהלך: האריח השוכב עולה,|והאריח שמאחור יורד.
-
-Picture 11, the last one: two tiles lie flat on yellow,|in one column.
-תמונה 11, האחרונה: שני אריחים שוכבים על הצהוב,|באותה עמודה.
-
-Both places of that column are empty.|One move takes the tile at the front edge up into the back place.
-שני המקומות של העמודה הזאת ריקים.|מהלך אחד מעלה את האריח שבקצה הקדמי אל המקום האחורי.
-
-Now all of step 2, on the cube we started with.|Four tiles are down. Always start from Picture 1.
-עכשיו כל שלב 2, על הקובייה שהתחלנו איתה.|ארבעה אריחים למטה. תמיד מתחילים מתמונה 1.
-
-Picture 1? No tile lies flat on white.|Picture 2? A tile on yellow, but the front place of its column is empty.
-תמונה 1? אף אריח לא שוכב על הלבן.|תמונה 2? יש אריח על הצהוב, אבל המקום הקדמי בעמודה שלו ריק.
-
-Picture 3? Yes. Turn the whole cube:|a tile stands at the bottom, and both places on the other side are empty.
-תמונה 3? כן. מסובבים את כל הקובייה:|אריח עומד למטה, ושני המקומות בצד השני ריקים.
-
-No red spot is taken. These are the moves.
-אין אריח במקום אדום. אלה המהלכים.
-
-Two tiles went up at once. Two are left.|Again from Picture 1. Turn the bottom, to bring a tile under a place.
-שני אריחים עלו בבת אחת. נשארו שניים.|שוב מתמונה 1. מסובבים את התחתית, כדי להביא אריח אל מתחת למקום.
-
-Picture 1 fits.
-תמונה 1 מתאימה.
-
-One tile is left, and it lies across the back.|Pictures 1 to 5 need a tile that lies flat or stands. So, Picture 6.
-נשאר אריח אחד, והוא שוכב לרוחב הפאה האחורית.|תמונות 1 עד 5 צריכות אריח ששוכב על הצהוב או הלבן, או עומד. לכן תמונה 6.
-
-Turn the whole cube and the bottom:|the tile lies across the front, at the left edge.
-מסובבים את כל הקובייה ואת התחתית:|האריח שוכב לרוחב החזית, בקצה השמאלי.
-
-Picture 6 fits. The empty place is on the right face.
-תמונה 6 מתאימה. המקום הריק בפאה הימנית.
-
-All 8 long tiles are up. Step 2 is done.
-כל 8 האריחים הארוכים למעלה. שלב 2 גמור.
-
-Next, step 3: each long tile to the face of its own colour.
-הבא בתור, שלב 3: כל אריח ארוך לפאה בצבע שלו.
 
 Step 3, slowly. The yellow layer is done,|and the 8 long tiles are up. Some are on the wrong face.
 שלב 3, לאט. השכבה הצהובה גמורה,|ו-8 האריחים הארוכים למעלה. חלקם בפאה הלא נכונה.
@@ -993,3 +837,486 @@ Turn the top, until it lines up.
 
 The cube is solved!
 הקובייה פתורה!
+
+This is step 2 of the bandaged 5x5 cube:|the long tiles up.
+זה שלב 2 של קוביית 5x5 חסומה:|האריחים הארוכים למעלה.
+
+The yellow layer is solved. That was step 1.
+השכבה הצהובה פתורה. זה היה שלב 1.
+
+Goal: the 8 long tiles up, next to yellow.|Any face will do: step 3 sorts the colours.
+המטרה: 8 האריחים הארוכים למעלה, ליד הצהוב.|כל פאה מתאימה: שלב 3 מסדר את הצבעים.
+
+On the right, grey doesn't matter yet.|On the left, the tiles still down have an orange outline.
+מימין, האפור עוד לא חשוב.|משמאל, לאריחים שעדיין למטה יש מסגרת כתומה.
+
+Everything here is in the written guide.|Open it next to your cube: the link is under this video.
+כל מה שכאן נמצא במדריך הכתוב.|פתחו אותו ליד הקובייה: הקישור מתחת לסרטון.
+
+There are 11 cases. You don't have to learn them by heart.|The recipe is the same for all of them.
+יש 11 מקרים. לא צריך ללמוד אותם בעל פה.|המתכון זהה לכולם.
+
+A long tile is one of these 8.|The tiles of the corners and of the centre columns don't count.
+אריח ארוך הוא אחד מ-8 אלה.|האריחים של הפינות ושל עמודות המרכז לא נחשבים.
+
+A slot is the place for one long tile:|in the top two rows, next to the centre.
+משבצת היא המקום של אריח ארוך אחד:|בשתי השורות העליונות, ליד המרכז.
+
+This slot is free. The light blue outline is called cyan.
+המשבצת הזאת פנויה. המסגרת שלה בצבע תכלת.
+
+And this slot is occupied: a long tile stands in it.
+והמשבצת הזאת תפוסה: עומד בה אריח ארוך.
+
+We also need the three faces we can't see.
+אנחנו צריכים גם את שלוש הפאות שלא רואים.
+
+When a layer turns, the tiles travel|between the cube and the hidden faces.
+כששכבה מסתובבת, האריחים עוברים|בין הקובייה לפאות הנסתרות.
+
+Opposite is the slot straight across the cube,|on the opposite face: front and back, or left and right.
+ממול פירושו המשבצת ישר מעבר לקובייה,|בפאה הנגדית: חזית ואחור, או שמאל וימין.
+
+Two layers together have a w: Fw is the two front layers.|A small letter, like f, turns only the second layer.
+לשתי שכבות יחד יש w: המהלך Fw הוא שתי השכבות הקדמיות.|אות קטנה, כמו f, מסובבת רק את השכבה השנייה.
+
+The source is a long tile that is down.|In front, it can lie in four ways.
+המקור הוא אריח ארוך שנמצא למטה.|בחזית הוא יכול להיות בארבעה מצבים.
+
+It stands in the bottom two rows. It lies flat on white:|then only its end shows, in the bottom row.
+הוא עומד בשתי השורות התחתונות. הוא שוכב על הלבן:|ואז רואים רק את הקצה שלו, בשורה התחתונה.
+
+It lies across the front, at one edge.|Or it lies flat on yellow, with its end at the front.
+הוא שוכב לרוחב החזית, בצד אחד.|או שהוא שוכב על הצהוב, והקצה שלו בחזית.
+
+This is the recipe. It is the same for every case:|four loops, one inside the other.
+זה המתכון. הוא זהה לכל מקרה:|ארבע לולאות, אחת בתוך השנייה.
+
+One, the colour. First we look only at the green cases,|then the blue one, then the grey ones.
+אחת, הצבע. קודם מחפשים רק במקרים הירוקים,|אחר כך בכחול, ואחר כך באפורים.
+
+Two, the side. Hold one side in front, yellow on top.
+שתיים, הצד. מחזיקים צד אחד מלפנים, צהוב למעלה.
+
+Three, Dw: the bottom two layers.|There are four positions.
+שלוש, Dw: שתי השכבות התחתונות.|יש ארבעה מצבים.
+
+Four, the source. Look at every long tile that is down|and shows in front. Does its case fit?
+ארבע, המקור. מסתכלים על כל אריח ארוך שנמצא למטה|ורואים אותו בחזית. האם המקרה שלו מתאים?
+
+If not, turn Dw and look again.
+אם לא, מסובבים Dw ומסתכלים שוב.
+
+After four Dw positions, take the next side.
+אחרי ארבעה מצבים של Dw, עוברים לצד הבא.
+
+y turns the whole cube like U, round the yellow-white axis:|the right face comes to the front.
+המהלך y מסובב את כל הקובייה כמו U, סביב הציר צהוב-לבן:|הפאה הימנית עוברת לחזית.
+
+After four sides, take the next colour.
+אחרי ארבעה צדדים, עוברים לצבע הבא.
+
+When a case fits, do its moves.|Then start again with green.
+כשמקרה מתאים, עושים את המהלכים שלו.|ואז מתחילים שוב בירוק.
+
+Done when all 8 tiles are up.
+מסיימים כשכל 8 האריחים למעלה.
+
+Let's do one search. Green, this side in front.|A tile lies across the front. Does its case fit?
+נעשה חיפוש אחד. ירוק, הצד הזה מלפנים.|אריח שוכב לרוחב החזית. האם המקרה שלו מתאים?
+
+No. So we turn Dw. Now a tile stands in front.
+לא. אז מסובבים Dw. עכשיו אריח עומד בחזית.
+
+Its case doesn't fit either. We turn Dw again.
+גם המקרה שלו לא מתאים. מסובבים שוב Dw.
+
+Another tile stands in front. And here a case fits.
+אריח אחר עומד בחזית. וכאן יש מקרה שמתאים.
+
+How do we know that it fits?|For that we read the guide's picture.
+איך יודעים שהוא מתאים?|בשביל זה קוראים את התמונה שבמדריך.
+
+This is the picture of case 1 in the guide.|The cube before the moves, the moves, and the cube after.
+זו התמונה של מקרה 1 במדריך.|הקובייה לפני המהלכים, המהלכים, והקובייה אחריהם.
+
+Orange is the source, the tile that the moves take.|Cyan is the free slot. The tile goes there.
+כתום הוא המקור, האריח שהמהלכים לוקחים.|תכלת היא המשבצת הפנויה. לשם האריח הולך.
+
+The thin line is a slot on the back. A full line: it must be occupied.|A dashed line: it must be free.
+הקו הדק הוא משבצת מאחור. קו מלא: היא חייבת להיות תפוסה.|קו מקווקו: היא חייבת להיות פנויה.
+
+Red: a long tile that lies exactly here blocks the moves.|A tile that covers only one end doesn't count.
+אדום: אריח ארוך ששוכב בדיוק כאן חוסם את המהלכים.|אריח שמכסה רק קצה אחד לא נחשב.
+
+Now we find it on a real cube.
+עכשיו מוצאים את זה על קובייה אמיתית.
+
+This tile is the source. Then come three checks,|always in this order.
+האריח הזה הוא המקור. אחריו שלוש בדיקות,|תמיד בסדר הזה.
+
+Cyan: free? Yes, no long tile stands there.
+תכלת: פנויה? כן, לא עומד שם אריח ארוך.
+
+Thin line: as drawn? Yes, the opposite slot is occupied.
+קו דק: כמו בציור? כן, המשבצת ממול תפוסה.
+
+Red: all empty? Yes, no long tile lies in a red outline.
+אדום: הכול ריק? כן, אין אריח ארוך במסגרת אדומה.
+
+All three are yes. So case 1 fits.
+שלוש פעמים כן. אז מקרה 1 מתאים.
+
+Another cube. The source is right, cyan is free,|and the thin line is as drawn.
+קובייה אחרת. המקור נכון, התכלת פנויה,|והקו הדק כמו בציור.
+
+But here a long tile lies exactly in a red outline.|So it doesn't fit. Take the next source.
+אבל כאן אריח ארוך שוכב בדיוק במסגרת אדומה.|אז זה לא מתאים. עוברים למקור הבא.
+
+Now the green cases.|Green: a tile goes up, nothing comes down.
+עכשיו המקרים הירוקים.|ירוק: אריח עולה, ושום אריח לא יורד.
+
+Case 1. The tile stands in front,|on the other side of the centre from the free slot.
+מקרה 1. האריח עומד בחזית,|בצד השני של המרכז מהמשבצת הפנויה.
+
+The opposite slot is occupied: the thin line is full.
+המשבצת ממול תפוסה: הקו הדק מלא.
+
+Here is the tile, on a real cube.
+הנה האריח, על קובייה אמיתית.
+
+Cyan: free? Thin line: as drawn? Red: all empty?
+תכלת: פנויה? קו דק: כמו בציור? אדום: הכול ריק?
+
+All yes. Small r turns only the second layer from the right.|Dw2 is the bottom two layers, twice.
+הכול כן. האות הקטנה r מסובבת רק את השכבה השנייה מימין.|המהלך Dw2 הוא שתי השכבות התחתונות, פעמיים.
+
+Do the moves.
+עושים את המהלכים.
+
+The mirror.|Cyan: free? Thin line: as drawn? Red: all empty?
+תמונת הראי.|תכלת: פנויה? קו דק: כמו בציור? אדום: הכול ריק?
+
+Cases 1 and 2 are a pair. Look at the thin line:|full in case 1, dashed in case 2.
+מקרים 1 ו-2 הם זוג. הסתכלו על הקו הדק:|מלא במקרה 1, מקווקו במקרה 2.
+
+Case 2. The same tile. But the opposite is free too:|the thin line is dashed.
+מקרה 2. אותו אריח. אבל גם המשבצת ממול פנויה:|הקו הדק מקווקו.
+
+Then two moves are enough.
+אז מספיקים שני מהלכים.
+
+All yes. Do the moves.
+הכול כן. עושים את המהלכים.
+
+One more tile is up, with only two moves.
+עוד אריח למעלה, בשני מהלכים בלבד.
+
+Case 3. The tile lies flat on white. Only its end shows,|in the bottom row, right under the free slot.
+מקרה 3. האריח שוכב על הלבן. רואים רק את הקצה שלו,|בשורה התחתונה, בדיוק מתחת למשבצת הפנויה.
+
+The opposite slot is occupied.
+המשבצת ממול תפוסה.
+
+All yes. Do the moves.|Small d turns only the second layer from the bottom.
+הכול כן. עושים את המהלכים.|האות הקטנה d מסובבת רק את השכבה השנייה מלמטה.
+
+Cases 3 and 4 are a pair too.|Again, look at the thin line.
+גם מקרים 3 ו-4 הם זוג.|שוב, הסתכלו על הקו הדק.
+
+Case 4. The same tile, but the opposite slot is free.
+מקרה 4. אותו אריח, אבל המשבצת ממול פנויה.
+
+Then one move is enough.
+אז מספיק מהלך אחד.
+
+One more tile is up, with one move.
+עוד אריח למעלה, במהלך אחד.
+
+Let's look back. The tile stands: case 1 or 2.|It lies flat on white: case 3 or 4.
+נסכם. האריח עומד: מקרה 1 או 2.|הוא שוכב על הלבן: מקרה 3 או 4.
+
+Which of the two? Look at the opposite slot.|Occupied: case 1 or 3. Free: case 2 or 4.
+איזה מהשניים? הסתכלו על המשבצת ממול.|תפוסה: מקרה 1 או 3. פנויה: מקרה 2 או 4.
+
+Case 5 is a backup. The same tile again,|only when cases 3 and 4 don't fit.
+מקרה 5 הוא גיבוי. שוב אותו אריח,|רק כשמקרים 3 ו-4 לא מתאימים.
+
+Here the thin line is not the opposite slot.|Look where it is: the other slot on the back.
+כאן הקו הדק הוא לא המשבצת ממול.|שימו לב איפה הוא: המשבצת השנייה מאחור.
+
+Case 6. The tile lies across the front, at one edge.|The free slot is round the corner of the other edge.
+מקרה 6. האריח שוכב לרוחב החזית, בצד אחד.|המשבצת הפנויה מעבר לפינה, בצד השני.
+
+There is no thin line: the opposite doesn't matter.
+אין קו דק: המשבצת ממול לא חשובה.
+
+Cyan: free? There is no thin line. Red: all empty?
+תכלת: פנויה? אין קו דק. אדום: הכול ריק?
+
+The mirror.|Cyan: free? There is no thin line. Red: all empty?
+תמונת הראי.|תכלת: פנויה? אין קו דק. אדום: הכול ריק?
+
+Cases 6 and 7 are a pair.|The red outlines are not the same.
+מקרים 6 ו-7 הם זוג.|המסגרות האדומות שונות.
+
+Case 7. The same tile, the same slot, another way.|One slot on the back must be free.
+מקרה 7. אותו אריח, אותה משבצת, דרך אחרת.|משבצת אחת מאחור חייבת להיות פנויה.
+
+Is a red outline taken in case 6? Then try case 7.
+מסגרת אדומה תפוסה במקרה 6? אז מנסים את מקרה 7.
+
+Case 8. The tile lies flat on yellow,|its end right above the free slot.
+מקרה 8. האריח שוכב על הצהוב,|והקצה שלו בדיוק מעל המשבצת הפנויה.
+
+Both slots are free, the cyan one and the opposite one.|The tile goes over, to the opposite slot.
+שתי המשבצות פנויות, זו שבתכלת וזו שממול.|האריח עובר לצד השני, למשבצת ממול.
+
+All yes. Do the moves.|Watch the tile go over to the back.
+הכול כן. עושים את המהלכים.|שימו לב איך האריח עובר לאחור.
+
+One more tile is up, in the slot at the back.
+עוד אריח למעלה, במשבצת שמאחור.
+
+Let's look back. First see how the tile lies.|Then only one, two or three cases are left.
+נסכם. קודם רואים איך האריח שוכב.|אז נשארים רק מקרה אחד, שניים או שלושה.
+
+It stands: cases 1 and 2.|Flat on white: cases 3, 4 and 5.
+הוא עומד: מקרים 1 ו-2.|שוכב על הלבן: מקרים 3, 4 ו-5.
+
+It lies across: cases 6 and 7.|Flat on yellow: case 8.
+הוא שוכב לרוחב: מקרים 6 ו-7.|שוכב על הצהוב: מקרה 8.
+
+No green case fits, on any side? Then blue, case 9.|A standing tile only turns. Nothing goes up or down.
+שום מקרה ירוק לא מתאים, בשום צד? אז כחול, מקרה 9.|אריח עומד רק מסתובב. שום אריח לא עולה ולא יורד.
+
+There is no cyan, no thin line and no red.|So there is nothing more to check.
+אין תכלת, אין קו דק ואין אדום.|אז אין עוד מה לבדוק.
+
+On this cube no green case fits.|A tile stands in front, so we do case 9.
+בקובייה הזאת שום מקרה ירוק לא מתאים.|אריח עומד בחזית, אז עושים את מקרה 9.
+
+Now it lies flat on white.|Start again with green.
+עכשיו הוא שוכב על הלבן.|מתחילים שוב בירוק.
+
+And here is a green case: case 6, the mirror.|Cyan: free? Red: all empty? Yes.
+והנה מקרה ירוק: מקרה 6, תמונת הראי.|תכלת: פנויה? אדום: הכול ריק? כן.
+
+Case 9, the mirror.
+מקרה 9, תמונת הראי.
+
+No green case and no blue case fits? Then grey, case 10 or 11.|They are very rare. You find them in the guide in the same way.
+שום מקרה ירוק או כחול לא מתאים? אז אפור, מקרה 10 או 11.|הם נדירים מאוד. מוצאים אותם במדריך באותה דרך.
+
+Case 10: flat on yellow, but the opposite is occupied.|One tile goes up, and the opposite tile comes down.
+מקרה 10: שוכב על הצהוב, אבל המשבצת ממול תפוסה.|אריח אחד עולה, והאריח שממול יורד.
+
+Case 11: a tile lies across. It only turns.|Then start again with green.
+מקרה 11: אריח שוכב לרוחב. הוא רק מסתובב.|ואז מתחילים שוב בירוק.
+
+Now more cubes. Look at the tile with the orange outline,|and find its case before you see the answer.
+עכשיו עוד קוביות. הסתכלו על האריח עם המסגרת הכתומה,|ומצאו את המקרה שלו לפני שרואים את התשובה.
+
+Cube 1. The tile lies across the front.
+קובייה 1. האריח שוכב לרוחב החזית.
+
+Case 6. Cyan is free, and red is all empty.
+מקרה 6. התכלת פנויה, וכל האדום ריק.
+
+Cube 2. The tile stands. Is the opposite slot free?
+קובייה 2. האריח עומד. האם המשבצת ממול פנויה?
+
+Yes. Case 2, the mirror.
+כן. מקרה 2, תמונת הראי.
+
+Cube 3. The tile lies flat on white. Is the opposite slot free?
+קובייה 3. האריח שוכב על הלבן. האם המשבצת ממול פנויה?
+
+No, it is occupied. Case 3.
+לא, היא תפוסה. מקרה 3.
+
+Cube 4. The tile lies across. Case 6?
+קובייה 4. האריח שוכב לרוחב. מקרה 6?
+
+No. A long tile lies in a red outline.|So it doesn't fit: take the next source.
+לא. אריח ארוך שוכב במסגרת אדומה.|אז זה לא מתאים: עוברים למקור הבא.
+
+Cube 5. The tile lies flat on yellow.
+קובייה 5. האריח שוכב על הצהוב.
+
+Case 8, the mirror. Both slots are free.
+מקרה 8, תמונת הראי. שתי המשבצות פנויות.
+
+Cube 6. The tile stands. Is the opposite slot free?
+קובייה 6. האריח עומד. האם המשבצת ממול פנויה?
+
+No, it is occupied. Case 1, the mirror.
+לא, היא תפוסה. מקרה 1, תמונת הראי.
+
+Cube 7. The tile lies flat on white. Is the opposite slot free?
+קובייה 7. האריח שוכב על הלבן. האם המשבצת ממול פנויה?
+
+Yes. Case 4, one move.
+כן. מקרה 4, מהלך אחד.
+
+Cube 8. The tile lies across. In case 6 a red outline is taken.
+קובייה 8. האריח שוכב לרוחב. במקרה 6 מסגרת אדומה תפוסה.
+
+But case 7, the mirror, fits.
+אבל מקרה 7, תמונת הראי, מתאים.
+
+Cube 9. The tile lies flat on white, and the opposite is occupied. Case 3?
+קובייה 9. האריח שוכב על הלבן, והמשבצת ממול תפוסה. מקרה 3?
+
+Cube 10. The tile lies flat on yellow.
+קובייה 10. האריח שוכב על הצהוב.
+
+Case 8. Both slots are free.
+מקרה 8. שתי המשבצות פנויות.
+
+Cube 11. The tile lies across, at the left edge.
+קובייה 11. האריח שוכב לרוחב, בצד שמאל.
+
+Case 6, the mirror.
+מקרה 6, תמונת הראי.
+
+Cube 12. The tile lies flat on white. Is the opposite slot free?
+קובייה 12. האריח שוכב על הלבן. האם המשבצת ממול פנויה?
+
+Yes. Case 4, the mirror.
+כן. מקרה 4, תמונת הראי.
+
+Cube 13. The last one. The tile stands. Is the opposite slot free?
+קובייה 13. האחרונה. האריח עומד. האם המשבצת ממול פנויה?
+
+Yes. Case 2: two moves.
+כן. מקרה 2: שני מהלכים.
+
+Now a whole step 2, slowly. On this cube three tiles are down.|Start with green, this side in front.
+עכשיו שלב 2 שלם, לאט. בקובייה הזאת שלושה אריחים למטה.|מתחילים בירוק, הצד הזה מלפנים.
+
+A tile lies flat on yellow, its end above a free slot.|Case 8.
+אריח שוכב על הצהוב, והקצה שלו מעל משבצת פנויה.|מקרה 8.
+
+Cyan: free? Thin line: as drawn? Red: all empty?|All yes.
+תכלת: פנויה? קו דק: כמו בציור? אדום: הכול ריק?|הכול כן.
+
+One is up. Start again with green, on the same side.|No long tile that is down shows in front. So, Dw.
+אחד למעלה. מתחילים שוב בירוק, באותו צד.|לא רואים בחזית אריח ארוך שנמצא למטה. אז Dw.
+
+Now a tile lies across, at the left edge.|Case 6, the mirror.
+עכשיו אריח שוכב לרוחב, בצד שמאל.|מקרה 6, תמונת הראי.
+
+Cyan: free? There is no thin line. Red: all empty?|All yes.
+תכלת: פנויה? אין קו דק. אדום: הכול ריק?|הכול כן.
+
+One tile is left. Start again with green.|It isn't in front here. So, Dw.
+נשאר אריח אחד. מתחילים שוב בירוק.|הוא לא בחזית כאן. אז Dw.
+
+It lies flat on white, right under the free slot.|The opposite is occupied: case 3.
+הוא שוכב על הלבן, בדיוק מתחת למשבצת הפנויה.|המשבצת ממול תפוסה: מקרה 3.
+
+All 8 tiles are up.
+כל 8 האריחים למעלה.
+
+The next cube, with four tiles down.|Here we also see why a case doesn't fit.
+הקובייה הבאה, עם ארבעה אריחים למטה.|כאן רואים גם למה מקרה לא מתאים.
+
+Green, this side. A tile lies across: case 6?|No, a tile lies in a red outline.
+ירוק, הצד הזה. אריח שוכב לרוחב: מקרה 6?|לא, אריח שוכב במסגרת אדומה.
+
+Case 7, for the same tile? No, the same red outline|is taken, and the slot on the back isn't free.
+מקרה 7, לאותו אריח? לא, אותה מסגרת אדומה|תפוסה, והמשבצת מאחור לא פנויה.
+
+So, the next Dw position.
+אז המצב הבא של Dw.
+
+A tile stands: case 1 or 2, the mirror?|No, the cyan slot is occupied.
+אריח עומד: מקרה 1 או 2, תמונת הראי?|לא, המשבצת בתכלת תפוסה.
+
+The next Dw position.
+המצב הבא של Dw.
+
+A tile stands on the left. Case 1?|No: the opposite slot is free, not occupied.
+אריח עומד משמאל. מקרה 1?|לא: המשבצת ממול פנויה, לא תפוסה.
+
+Then it is case 2. Cyan: free? Thin line: as drawn?|Red: all empty? All yes.
+אז זה מקרה 2. תכלת: פנויה? קו דק: כמו בציור?|אדום: הכול ריק? הכול כן.
+
+One is up. Start again with green.|The tile that lies across doesn't fit, as before.
+אחד למעלה. מתחילים שוב בירוק.|האריח ששוכב לרוחב לא מתאים, כמו קודם.
+
+Three more Dw positions. No case fits on this side.
+עוד שלושה מצבים של Dw. שום מקרה לא מתאים בצד הזה.
+
+So, the next side: y.|y turns the whole cube, and the right face comes to the front.
+אז הצד הבא: y.|המהלך y מסובב את כל הקובייה, והפאה הימנית עוברת לחזית.
+
+A tile stands, and the opposite is occupied: case 1.
+אריח עומד, והמשבצת ממול תפוסה: מקרה 1.
+
+Start again with green. A tile lies flat on white,|and the opposite is occupied: case 3, the mirror.
+מתחילים שוב בירוק. אריח שוכב על הלבן,|והמשבצת ממול תפוסה: מקרה 3, תמונת הראי.
+
+One tile is left. Start again with green,|and turn Dw until it shows in front.
+נשאר אריח אחד. מתחילים שוב בירוק,|ומסובבים Dw עד שרואים אותו בחזית.
+
+It lies across: case 6, the mirror.
+הוא שוכב לרוחב: מקרה 6, תמונת הראי.
+
+Cyan: free? Red: all empty? Both yes.
+תכלת: פנויה? אדום: הכול ריק? שניהם כן.
+
+The last cube, a little faster. Seven tiles are down.
+הקובייה האחרונה, קצת יותר מהר. שבעה אריחים למטה.
+
+A tile stands in front. Case 1 or 2?|No, a tile lies in a red outline.
+אריח עומד בחזית. מקרה 1 או 2?|לא, אריח שוכב במסגרת אדומה.
+
+The next source, flat on yellow: case 8.|All three checks are yes.
+המקור הבא, שוכב על הצהוב: מקרה 8.|שלוש הבדיקות: כן.
+
+Green again. Three Dw positions, and nothing fits.
+שוב ירוק. שלושה מצבים של Dw, ושום דבר לא מתאים.
+
+In the fourth position a tile stands,|and the opposite is occupied: case 1.
+במצב הרביעי אריח עומד,|והמשבצת ממול תפוסה: מקרה 1.
+
+Green again. No case fits on this side.|So the next side, y.
+שוב ירוק. שום מקרה לא מתאים בצד הזה.|אז הצד הבא, y.
+
+On this side, the last Dw position fits.
+בצד הזה, המצב האחרון של Dw מתאים.
+
+A tile stands, and both slots are free: case 2, the mirror.
+אריח עומד, ושתי המשבצות פנויות: מקרה 2, תמונת הראי.
+
+Green again. Nothing fits on this side, nor on the next.|We go on to the third side.
+שוב ירוק. שום דבר לא מתאים בצד הזה, וגם לא בבא.|ממשיכים לצד השלישי.
+
+A tile lies flat on white, and both slots are free:|case 4, the mirror. One move.
+אריח שוכב על הלבן, ושתי המשבצות פנויות:|מקרה 4, תמונת הראי. מהלך אחד.
+
+Green again. This time no green case fits,|on any of the four sides.
+שוב ירוק. הפעם שום מקרה ירוק לא מתאים,|באף אחד מארבעת הצדדים.
+
+So we take the next colour, blue:|a standing tile in front.
+אז עוברים לצבע הבא, כחול:|אריח עומד בחזית.
+
+Case 9. There is nothing to check. The tile only turns.
+מקרה 9. אין מה לבדוק. האריח רק מסתובב.
+
+Back to green. A tile lies across:|case 6, the mirror.
+חזרה לירוק. אריח שוכב לרוחב:|מקרה 6, תמונת הראי.
+
+One tile is left. We turn Dw until it shows in front.
+נשאר אריח אחד. מסובבים Dw עד שרואים אותו בחזית.
+
+It lies flat on white, and the opposite is occupied:|case 3.
+הוא שוכב על הלבן, והמשבצת ממול תפוסה:|מקרה 3.
+
+All 8 long tiles are up. Step 2 is done.|The recipe and all the cases are in the guide.
+כל 8 האריחים הארוכים למעלה. שלב 2 הסתיים.|המתכון וכל המקרים נמצאים במדריך.
+
+Next, step 3: each long tile|to the face of its own colour.
+הבא, שלב 3: כל אריח ארוך|לפאה בצבע שלו.

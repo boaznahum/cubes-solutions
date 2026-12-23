@@ -26,8 +26,8 @@ PARTS = [
     ("part2-step1", "2 Step 1, the yellow layer", "step 1, the yellow layer", "step1",
      "How to see a big 3x3 in the 5x5, why we turn two layers together, and how to build the yellow layer."),
     ("part3-step2", "3 Step 2, the long tiles up", "step 2, the long tiles up", "step2",
-     "How to bring the other 8 long tiles up next to yellow. One list of pictures: take the first one that fits. "
-     "Every picture is shown on a real scrambled cube, then the whole step on one cube."),
+     "Step 2 of the bandaged 5x5 cube: bring the 8 long tiles up, next to yellow. One recipe that is the same for every "
+     "position, 11 cases to look up, and three whole solves of this step, on real scrambled cubes."),
     ("part4-step3", "4 Step 3, the long tiles home", "step 3, the long tiles home", "step3",
      "How to bring each long tile to the face of its own colour, with a few swaps."),
     ("part5-step4", "5 Step 4, the yellow centres", "step 4, the yellow centres", "step4",
@@ -62,6 +62,23 @@ def write(label, title, body, said, script, length):
             f.write(f"{i + 1}\n{clock(t, True)} --> {clock(end, True)}\n" + w.replace("|", "\n") + "\n\n")
 
 
+def step2_words():
+    """The recipe, the cases and the notation, for the description of the step 2 video."""
+    import step2_cases
+    cases = [(step2_cases.CASES[f"{n}-R"], step2_cases.CASES[f"{n}-L"]) for n in range(1, 12)]
+    links = open(os.path.join(K.HERE, "part3-step2-links.txt"), encoding="utf-8").read().split("\n\n")[-1]
+    return ["", "The recipe, the same for every case", "1. Colour: green, then blue, then grey.",
+            "2. Side: hold one side in front, yellow on top. y turns to the next side.", "3. Dw: four positions of the bottom two layers.",
+            "4. Source: every long tile that is down and shows in front. Does its case fit?",
+            "Three checks: Cyan: free? Thin line: as drawn? Red: all empty?", "It fits: do the moves, and start again with green.",
+            "", "The cases: moves / mirror moves",
+            *[f"{a['num']} ({a['colour']}) {a['title']}: {a['moves']} / {b['moves']}" for a, b in cases],
+            "", "Every case in the guide", *links.strip().split("\n"),
+            "", "Notation", "Capital letter with w: two layers together. Rw is the two right layers, Dw the two bottom layers.",
+            "Small letter: only the second layer. r is the second layer from the right.",
+            "y: the whole cube turns like U, the right face comes to the front. ' is the other way, 2 is twice."]
+
+
 def timed(part):
     """(length, [(second, title / text / do, words)]) of one part."""
     K.SCRIPT = os.path.join(K.HERE, part[0] + ".txt")
@@ -73,6 +90,7 @@ def script(log, start=0):
                     "do": f"    Moves: {w}\n"}[cmd] for t, cmd, w in log)
 
 
+FULL = [(p[0] + "-short",) + p[1:] if p[0] == "part3-step2" else p for p in PARTS]      # step2_short.py: without its opening and "More cubes"
 GUIDE = [f"The written guide, with every picture: {URL}", f"Cheat sheet to print: {URL}cheat-sheet.html"]
 TAGS = "#cube #bandagedcube #5x5cube"
 
@@ -92,9 +110,8 @@ def one(part):
     if anchor:
         lines.insert(3, f"This step in the guide: {URL}#{anchor}")
     lines += [f"{a}: {b}" for a, b in MORE.get(anchor, [])]
-    if name == "part3-step2":              # every picture of step 2 has its own link
-        extra = open(os.path.join(K.HERE, "part3-step2-links.txt"), encoding="utf-8").read().split("\n\n")[-1]
-        lines += ["", extra.strip()]
+    if name == "part3-step2":
+        lines += step2_words()
     if len(chapters) >= 3:
         lines += ["", "Chapters of this video", *[f"{clock(t)} {w}" for t, w in chapters]]
     lines += ["", "The other videos in this series"]    # "Video 2: ...", so it can't be read as chapters
@@ -107,8 +124,8 @@ def one(part):
 def full(logs):
     """All the parts in one video, one chapter per part."""
     label, start, chapters, said, text = "0 The full video", 0.0, [], [], ""
-    films = [os.path.join(K.HERE, p[0] + REAL + ".mp4") for p in PARTS]
-    for part, film, (length, log) in zip(PARTS, films, logs):
+    films = [os.path.join(K.HERE, p[0] + REAL + ".mp4") for p in FULL]
+    for part, film, (length, log) in zip(FULL, films, logs):
         real = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0",
                                               film]))
         assert abs(real - length) < 1.5, f"{part[0]}: the video is {real:.1f} s, its script {length:.1f} s"
@@ -135,7 +152,7 @@ if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     with multiprocessing.get_context("fork").Pool(4) as pool:
         if ONLY == ["full"]:
-            print(full(pool.map(timed, PARTS, chunksize=1)))
+            print(full(pool.map(timed, FULL, chunksize=1)))
         else:
             for ln in pool.imap(one, [p for p in PARTS if not ONLY or p[0] in ONLY], chunksize=1):
                 print(ln)

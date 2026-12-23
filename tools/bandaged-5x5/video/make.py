@@ -757,10 +757,15 @@ def merge(emit, sc):
 LOG = []                                  # (second, title / text / do, words): for youtube.py
 
 
+def blank(**more):
+    """An empty scene: what is on the screen."""
+    return {"title": "", "text": "", "colour": "all", "state": M.SOLVED, "moves": [], "at": 0, "new": (), "place": ONE, "goal": None, "lines": False,
+            "shadow": 0.0, "extra": (), "marks": (), "inset": None, "note": "", "arrows": (), "card": "",
+            "board": 0, "tint": "", "big": (), "pic": "", "row": (), "case": None, "hold": False, **more}
+
+
 def play(emit):
-    sc = {"title": "", "text": "", "colour": "all", "state": M.SOLVED, "moves": [], "at": 0, "new": (), "place": ONE, "goal": None, "lines": False,
-          "shadow": 0.0, "extra": (), "marks": (), "inset": None, "note": "", "arrows": (), "card": "",
-          "board": 0, "tint": "", "big": (), "pic": "", "row": (), "case": None, "hold": False}
+    sc = blank()
     speed, secs, last, quiet = 0.6, 0.0, None, 0.0      # quiet: when the voice has finished its text
     SAID.clear()
     LOG.clear()

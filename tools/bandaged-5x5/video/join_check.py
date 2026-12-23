@@ -24,6 +24,7 @@ def frames(files):
             sys.exit(f"{f}: damaged")
 
 
+PARTS.remove(os.path.join(HERE, "part3-step2" + END))     # the full video has part3-step2-short
 assert len(PARTS) == 9, PARTS
 total = wrong = 0
 one, two = frames([sys.argv[1]]), frames(PARTS)

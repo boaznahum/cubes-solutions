@@ -1,16 +1,21 @@
 Bandaged 5x5, step 2: the long tiles up
 
 The written guide: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/
-Step 2, all the pictures: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/#step2
+Step 2: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/#step2
+The recipe: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/#step2-recipe
+How to read a picture: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/#step2-read
+Green cases: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/#step2-green
+Blue case: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/#step2-blue
+Grey cases: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/#step2-grey
 
-Picture 1, flat on white, under the place: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/#step2-p1
-Picture 2, flat on yellow, the front place full: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/#step2-p2
-Picture 3, standing, the place behind empty: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/#step2-p3
-Picture 4, standing: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/#step2-p4
-Picture 5, flat on white, the place behind empty: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/#step2-p5
-Picture 6, lying across the front, at an edge: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/#step2-p6
-Picture 7, standing right under the place: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/#step2-p7
-Picture 8, lying at an edge, Picture 6 blocked: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/#step2-p8
-Picture 9, standing, the place behind full: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/#step2-p9
-Picture 10, flat on white, the place behind full: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/#step2-p10
-Picture 11, two tiles flat on yellow, in one column: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/#step2-p11
+Case 1: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/#step2-p1
+Case 2: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/#step2-p2
+Case 3: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/#step2-p3
+Case 4: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/#step2-p4
+Case 5: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/#step2-p5
+Case 6: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/#step2-p6
+Case 7: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/#step2-p7
+Case 8: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/#step2-p8
+Case 9: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/#step2-p9
+Case 10: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/#step2-p10
+Case 11: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/#step2-p11
