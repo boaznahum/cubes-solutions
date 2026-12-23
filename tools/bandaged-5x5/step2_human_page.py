@@ -1,24 +1,24 @@
 """Step 2 as a page a person can follow (Boaz, 2026-12-22): PREVIEW page, not yet the guide. One recipe, the same for every
 case, as four loops (his design): colour (green, blue, grey), side in front, Dw (four positions), source in front. No case
 numbers in the recipe; the colour of a case says what its moves do: green, a tile goes up and nothing comes down; blue, the
-tile only turns; grey, one tile goes up, another comes down. Everything that decides is drawn: the free slot (cyan), the tile
+tile only turns; grey, the last ones to try. Everything that decides is drawn: the free slot (cyan), the tile
 (orange), the slot that must be free (thin dashed line) or occupied (thin full line), and every place where another long tile
 blocks the moves (red, step2_reds.py). Whatever case of the colour the reader takes, it finishes:
     step2_one_loop.py CACHE safe|ends "S-/W-/L/L2+/W2+/S2+/Y+ U S2-/Y-/L2-"
 and the finished page is played by step2_robot.py, which reads only the page.
     python3 tools/bandaged-5x5/step2_human_page.py OUTDIR            # OUTDIR/img/h1R.svg ... and OUTDIR/page.html
     python3 tools/bandaged-5x5/step2_human_page.py OUTDIR 1R 1L      # only these pictures, no page
-    python3 tools/bandaged-5x5/step2_human_page.py OUTDIR draft      # with DRAFT, what is proposed to Boaz and not agreed yet
 Numbered by colour, then by how the tile lies (Boaz, 2026-12-22: renumbering is fine, he makes the video again), each with a rank, so
-that the video can skip the very rare ones. Case 9 closes the watcher's circle w500:227, case 5 its circle w5000:1758. Run from anywhere."""
+that the video can skip the very rare ones. Case 9 closes the watcher's circle w500:227, case 5 its circle w5000:1758.
+Case 11 (Boaz's yes, 2026-12-23) replaced "lying across, the back tile comes down": with it no real position is without a case. It only turns the tile, but must stay
+grey, tried last: as a blue case it can go in a circle. Run from anywhere."""
 import base64
 import html
 import os
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-OUT, REST = os.path.abspath(sys.argv[1]), [a for a in sys.argv[2:] if a != "draft"]
-IS_DRAFT = "draft" in sys.argv[2:]
+OUT, REST = os.path.abspath(sys.argv[1]), sys.argv[2:]
 sys.argv = [sys.argv[0], "none"]
 sys.path.insert(0, HERE)
 import step2_reds as R  # noqa: E402  (chdirs to the guide folder)
@@ -52,17 +52,11 @@ PICS = {
           "other tiles are doesn't matter. The moves lay it flat on white, with its end at the back.", SOMETIMES),
     "10": ("Y", "-", "Flat on yellow, the opposite tile comes down", GREY, "As case 8, but the opposite is occupied. The tile "
            "there comes down.", RARE),
-    "11": ("L2", "-", "Lying across, the back tile comes down", GREY, "As case 7, but the back slot is occupied. The tile there "
-           "comes down.", RARE),
+    "11": ("A", "", "Lying across", GREY, "The tile lies across the front, as in case 6. Which slots are free and where the "
+           "other tiles are doesn't matter. The moves lay it flat on white.", RARE),
 }
 KINDS = {GREEN: "A tile goes up, nothing comes down.", BLUE: "The tile only turns. Nothing goes up or down.",
-         GREY: "One tile goes up, another comes down."}
-# Proposed 2026-12-23, instead of case 11 (then no real position is left without a case, step2_every_way.py); waits for Boaz's yes
-DRAFT = {"11": ("A", "", "Lying across", GREY, "The tile lies across the front, as in case 6. Which slots are free and where the "
-                "other tiles are doesn't matter. The moves lay it flat on white.", RARE)}
-if IS_DRAFT:
-    PICS |= DRAFT
-    KINDS[GREY] = "The last ones to try. One tile goes up and another comes down, or the tile only turns."
+         GREY: "The last ones to try. One tile goes up and another comes down, or the tile only turns."}
 # the same tile, the other state of the opposite slot (Boaz, 2026-12-22)
 PARTNER = {"1": ("Both are free?", "2"), "2": ("The opposite is occupied?", "1"), "3": ("Both are free?", "4"),
            "4": ("The opposite is occupied?", "3")}
@@ -240,7 +234,7 @@ def page():
 <li><strong>Long tile:</strong> one of the 8 tiles from the goal picture. The corner tiles and the tiles in the centre columns don't count.</li>
 <li><strong>Slot:</strong> the place for one long tile, in the top two rows, next to the centre. It is <strong>free</strong> when no long tile stands in it (a tile lying flat on yellow may have its end above it).</li>
 <li><span class="or">Orange:</span> the source, the tile that the moves take. In front it can stand, lie across, lie flat on white (its end shows in the bottom row) or lie flat on yellow (its end is at the front edge).</li>
-<li><span class="cy">Cyan:</span> the free slot. The tile goes there. (Cases 8 and 10: it goes to the opposite slot. {"Cases 9 and 11 have" if IS_DRAFT else "Case 9 has"} no cyan: the tile only turns.)</li>
+<li><span class="cy">Cyan:</span> the free slot. The tile goes there. (Cases 8 and 10: it goes to the opposite slot. Cases 9 and 11 have no cyan: the tile only turns.)</li>
 <li><strong>Thin line:</strong> a slot on the back that must be free (dashed) or occupied (full). No thin line: it doesn't matter.</li>
 <li><strong>Opposite:</strong> the slot straight across the cube, on the opposite face. <strong>Both are free</strong> means: the cyan slot and its opposite.</li>
 <li><span class="rd">Red:</span> a long tile that lies exactly there blocks the moves.</li>

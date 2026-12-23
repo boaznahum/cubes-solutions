@@ -5,6 +5,8 @@ It has no model and does what "The recipe" on the page says, loop by loop (Boaz'
 in front; a case that fits is played and it starts again with green. Sources in front and cases of one colour are tried in a
 random order, as people do.
     python3 tools/bandaged-5x5/step2_robot.py PAGE.html CACHE.json       # every start cube, 3 robots each
+    python3 tools/bandaged-5x5/step2_robot.py PAGE.html tools/bandaged-5x5/step2_stuck_cubes.json    # the 4 real cubes on which
+                                     # the page of 2026-12-22 had no case (found by step2_way_out.py); must always finish
     python3 tools/bandaged-5x5/step2_robot.py PAGE.html photo            # Boaz's stuck cube of 2026-12-22, move by move
     python3 tools/bandaged-5x5/step2_robot.py PAGE.html new SEED N OUT.txt     # the watcher's run: Boaz's stuck cube, then N
                                      # fresh cubes, scrambled at random, step 1 done by the beginner guide; one robot each
