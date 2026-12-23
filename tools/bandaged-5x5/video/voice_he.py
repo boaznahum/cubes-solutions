@@ -1,9 +1,10 @@
 """The Hebrew voice: reads the Hebrew subtitles aloud with Google Cloud Text-to-Speech, each one at its own time.
 
     python3 voice_he.py list                                                   # the Hebrew voices
-    python3 voice_he.py VIDEO.mp4 HEBREW.srt OUT.mp4 --voice Kore [--part 5-5,9-10]
+    python3 voice_he.py VIDEO.mp4 HEBREW.srt OUT.mp4 --voice Kore [--part 5-5,9-10] [--small]
 
 OUT.m4a makes only the sound, as long as the video: for YouTube's Hebrew audio track.
+--small: a full video's sound in under 7 MB, which the Drive connection takes.
 
 Puts the Hebrew in place of the English sound; the pictures don't change. --part keeps only these subtitles (by number), for
 a sample.
@@ -28,6 +29,9 @@ from concurrent.futures import ThreadPoolExecutor
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", ".."))
 from srt_to_ytt import cues
+ARGS = sys.argv[:]
+from youtube import seconds       # (it changes sys.argv)
+sys.argv = ARGS
 from voice import CACHE, RATE, track
 
 FFMPEG = os.environ.get("FFMPEG", "ffmpeg")
@@ -37,12 +41,16 @@ LATE = 1.0                    # a sentence may start this much late (s), when th
 LONG = []
 SENT = []                     # characters sent to Google: what is billed
 LETTER = {"U": "יוּ", "D": "דִי", "F": "אֶף", "B": "בִּי", "L": "אֶל", "R": "אָר", "M": "אֶם", "E": "אִי", "S": "אֶס", "T": "טִי", "X": "אֶקס", "y": "וואי"}
+SHORTER = [(r"הבא: שלב \d, ", "הבא: "), (r" במדריך הכתוב יש את כל התמונות\.", ""),       # subtitles with too little time to say
+           (r"^שלב 2, לאט\. הצלב הלבן גמור\.$", "שלב 2, לאט.")]
 AFTER = {"'": " גֵרֵש", "2": " שתיים", "": ""}
 
 
 def spoken(text):
     """The subtitle as it is said: moves and sizes in Hebrew words, no direction marks."""
     text = re.sub("[\u200e\u200f\u202a-\u202e]", "", text).replace("\n", " ")
+    for a, b in SHORTER:
+        text = re.sub(a, b, text)
     text = re.sub(r" \([a-z]+\)", "", text)                   # an English word shown only for the eye
     text = re.sub(r"\b3x3\b", "שלוש על שלוש", text)
     text = re.sub(r"\b5x5\b", "חמש על חמש", text)
@@ -101,7 +109,7 @@ if __name__ == "__main__":
     said, cuts, at = [], [], 0.0
     for first, last in parts:
         start = lines[first - 1][0] / 1000
-        end = lines[last][0] / 1000 if last < len(lines) else lines[-1][1] / 1000
+        end = lines[last][0] / 1000 if last < len(lines) else seconds(video)
         with ThreadPoolExecutor(4) as pool:                      # read them all at normal speed first
             list(pool.map(lambda x: speak(spoken(x[2]), voice), lines[first - 1:last]))
         free = 0.0
@@ -124,6 +132,6 @@ if __name__ == "__main__":
         picture = ["-vn"] if out.endswith(".m4a") else ["-map", "0:v", "-c:v", "copy"] if "--part" not in sys.argv else \
                   ["-filter_complex", cut + ";" + join, "-map", "[v]", "-c:v", "libx264", "-crf", "20", "-pix_fmt", "yuv420p"]
         subprocess.run([FFMPEG, "-y", "-v", "error", "-i", video, "-i", os.path.join(d, "a.wav"), *picture, "-map", "1:a",
-                        "-af", "loudnorm=I=-16:TP=-1.5", "-ar", "48000", "-c:a", "aac", "-b:a", "128k", "-metadata:s:a:0", "language=heb",
+                        "-af", "loudnorm=I=-16:TP=-1.5", *(["-ar", "24000", "-c:a", "aac", "-b:a", "36k"] if "--small" in sys.argv else ["-ar", "48000", "-c:a", "aac", "-b:a", "128k"]), "-metadata:s:a:0", "language=heb",
                         "-movflags", "+faststart", out], check=True)
     print(out, f"{at:.1f} s")
