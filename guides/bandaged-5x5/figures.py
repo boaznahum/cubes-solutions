@@ -1425,8 +1425,7 @@ def list_fig(num, cid, moves, make):
                   f"{'Red outlines: another long tile there blocks the moves. ' * bool(red)}{moves}. After.")
     f.whole_marks = True
     old, SHADOW_D = SHADOW_D, 4.6
-    one = os.environ.get("ONE_OUTLINE")
-    at = lambda st: [tuple(M.where(st)[x] for x in tile)] if one else [M.where(st)[x] for x in tile]  # noqa: E731
+    at = lambda st: [tuple(M.where(st)[x] for x in tile)]  # noqa: E731  one outline round the long tile (Boaz, 2026-12-23: "B is beautiful")
     cube(f, before, 0, 0, S, track=at(before), show=show, shadows=True, only=only,
          target=[slot[tuple(w)] for w in front], blk=[spot(r) for r in red])
     if back:

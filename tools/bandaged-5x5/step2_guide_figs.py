@@ -1,4 +1,5 @@
-"""Draw step 2's pictures for the guide (figures.list_fig, from model.STEP2_LIST and algs.json) without touching the other
+"""Draw step 2's pictures FLAT (figures.list_fig, from model.STEP2_LIST and algs.json), a quick look while working. The site has
+the realistic ones (Boaz, 2026-12-23): real3d_guide.py with the s2l-*.svg names, after this. Doesn't touch the other
 pictures in img/ (figures.py empties img/ and draws everything flat). Old s2l-*.svg that are no case any more are removed.
     python3 tools/bandaged-5x5/step2_guide_figs.py                 # after algs.py, before step2_list_page.py
     python3 tools/bandaged-5x5/step2_guide_figs.py same DIR        # only compare them with the preview page's DIR/img/h1R.svg ...

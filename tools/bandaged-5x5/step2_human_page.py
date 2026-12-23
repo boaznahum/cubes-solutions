@@ -153,7 +153,7 @@ def fig(num, k):
                     f"{'Red outlines: another long tile there blocks the moves. ' * bool(red)}{mv}. After.")
     f.whole_marks = True
     G.SHADOW_D = 4.6
-    G.cube(f, st, 0, 0, S, track=[M.where(st)[x] for x in tile], show=show, shadows=True, only=only, target=[dest] if dest else [], blk=red)
+    G.cube(f, st, 0, 0, S, track=[tuple(M.where(st)[x] for x in tile)], show=show, shadows=True, only=only, target=[dest] if dest else [], blk=red)
     if len(only) < 3:                                # no marks where a hidden face isn't drawn
         assert not any(R.grid(s)[0] in "LBD" and {"L": "left", "B": "back", "D": "bottom"}[R.grid(s)[0]] not in only for s in red)
     if sign:
@@ -173,7 +173,7 @@ def fig(num, k):
     f.text(ax + long / 2, -20, mv, 18, True, mono=True)
     f.arrow(ax, -6, ax + long)
     aside = ("left",) if see[0].split()[1] == "L" else ("back",) if place == "Y" else ("bottom",) if place in ("T", "A") else ()
-    G.cube(f, after, ax + long + (122 if "left" in aside else 64), 0, 13, track=[M.where(after)[x] for x in tile], show=show,
+    G.cube(f, after, ax + long + (122 if "left" in aside else 64), 0, 13, track=[tuple(M.where(after)[x] for x in tile)], show=show,
            shadows=bool(aside), only=aside or None, front=False)
     x0, y0, x1, y1 = G._bbox(f.p)
     f.w, f.h = x1 - x0 + 16, y1 - y0 + 20
