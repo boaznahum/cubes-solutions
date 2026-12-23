@@ -977,6 +977,7 @@ if __name__ == "__main__":
     length = play(None)
     if not CHECK:
         out = os.path.splitext(SCRIPT)[0] + ("-real.mp4" if REAL else ".mp4")
+        part = out[:-4] + ".tmp.mp4"        # its name only when it is finished
         sound = []
         if OLD_SOUND:
             sound = ["-i", os.path.splitext(SCRIPT)[0] + ".mp4", "-map", "0:v", "-map", "1:a", "-c:a", "copy"]
@@ -987,7 +988,7 @@ if __name__ == "__main__":
             sound = ["-i", wav, "-c:a", "aac", "-b:a", "96k"]
         ff = subprocess.Popen([os.environ.get("FFMPEG", "ffmpeg"), "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s",
                                f"{OW}x{OH}", "-r", str(FPS), "-i", "-", *sound, "-c:v", "libx264", "-crf", "24", "-pix_fmt",
-                               "yuv420p", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
+                               "yuv420p", "-movflags", "+faststart", part], stdin=subprocess.PIPE)
         play(lambda pic, n: FRAMES.append((pic, n)))
         runs = min(12, os.cpu_count())
         with multiprocessing.get_context("fork").Pool(runs) as pool:
@@ -997,6 +998,7 @@ if __name__ == "__main__":
         ff.stdin.close()
         if ff.wait():
             sys.exit("ffmpeg failed")
+        os.replace(part, out)
         if SAID:
             os.remove(wav)
         print("wrote", out)

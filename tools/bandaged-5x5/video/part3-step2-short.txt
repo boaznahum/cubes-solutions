@@ -98,11 +98,11 @@ text Let's do one search. Green, this side in front.|A tile lies across the fron
 board 4 green
 outline tile F41 F42
 wait 1
-text No. So we turn Dw. Now a tile stands in front.
+text No. So we turn Dw.
 do Dw
 outline tile F54 F44
 wait 0.5
-text Its case doesn't fit either. We turn Dw again.
+text Now a tile stands in front. Its case doesn't fit either.|We turn Dw again.
 do Dw
 outline tile F52 F42
 wait 0.5
@@ -148,6 +148,9 @@ alone
 text Now the green cases.|Green: a tile goes up, nothing comes down.
 board 1 green
 wait 1
+text The small word next to the title says how often a case comes up.|Learn the common ones first.
+pic 1-R
+wait 1
 
 title Case 1: Standing, the opposite is occupied
 pic 1-R
@@ -170,6 +173,7 @@ wait 0.7
 cube 1-L:1
 text The mirror.|Cyan: free? Thin line: as drawn? Red: all empty?
 wait 0.8
+text Small l is the second layer from the left.
 speed 0.6
 do l' Dw2 l Dw2 l
 wait 0.8
@@ -375,7 +379,7 @@ do Lw2 Dw2 Lw Dw2 Lw2
 text Now it lies flat on white.|Start again with green.
 wait 0.7
 match 6-L
-text And here is a green case: case 6, the mirror.|Cyan: free? Red: all empty? Yes.
+text Another tile lies across: case 6, the mirror.|Cyan: free? Red: all empty? Yes.
 do Lw' f Lw
 text One more tile is up.
 wait 0.5
@@ -467,7 +471,7 @@ text One is up. Start again with green.|The tile that lies across doesn't fit, a
 nofit 6-L
 wait 1
 alone
-text Three more Dw positions. No case fits on this side.
+text Three more Dw positions. No green case fits on this side.
 do Dw Dw Dw Dw
 text So, the next side: y.|y turns the whole cube, and the right face comes to the front.
 do y
@@ -500,8 +504,8 @@ board 1 green
 text The last cube, a little faster. Seven tiles are down.
 outline tiles down
 wait 1
-nofit 1-R
-text A tile stands in front. Case 1 or 2?|No, a tile lies in a red outline.
+nofit 2-R
+text A tile stands in front, and the opposite is free: case 2?|No, a tile lies in a red outline.
 wait 0.5
 match 8-R
 text The next source, flat on yellow: case 8.|All three checks are yes.
@@ -509,14 +513,14 @@ speed 0.6
 do r
 alone
 board 1 green
-text Green again. Three Dw positions, and nothing fits.
+text Green again. Three Dw positions, and no green case fits.
 do Dw Dw Dw
 match 1-R
 text In the fourth position a tile stands,|and the opposite is occupied: case 1.
 do r Dw2 r' Dw2 r'
 alone
 board 1 green
-text Green again. No case fits on this side.|So the next side, y.
+text Green again. No green case fits on this side.|So the next side, y.
 do Dw Dw Dw Dw y
 text On this side, the last Dw position fits.
 do Dw Dw Dw
@@ -525,7 +529,7 @@ text A tile stands, and both slots are free: case 2, the mirror.
 do Dw2 l2
 alone
 board 1 green
-text Green again. Nothing fits on this side, nor on the next.|We go on to the third side.
+text Green again. No green case fits on this side,|nor on the next. We go on to the third side.
 do Dw Dw Dw Dw y Dw Dw Dw Dw y
 match 4-L
 text A tile lies flat on white, and both slots are free:|case 4, the mirror. One move.
@@ -542,7 +546,7 @@ text Case 9. There is nothing to check. The tile only turns.
 do Lw2 Dw2 Lw Dw2 Lw2
 alone
 board 1 green
-text Back to green. A tile lies across:|case 6, the mirror.
+text Back to green. Another tile lies across:|case 6, the mirror.
 match 6-L
 text Cyan: free? Red: all empty? Both yes.
 do Lw' f Lw

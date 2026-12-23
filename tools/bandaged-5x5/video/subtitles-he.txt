@@ -925,12 +925,6 @@ Done when all 8 tiles are up.
 Let's do one search. Green, this side in front.|A tile lies across the front. Does its case fit?
 נעשה חיפוש אחד. ירוק, הצד הזה מלפנים.|אריח שוכב לרוחב החזית. האם המקרה שלו מתאים?
 
-No. So we turn Dw. Now a tile stands in front.
-לא. אז מסובבים Dw. עכשיו אריח עומד בחזית.
-
-Its case doesn't fit either. We turn Dw again.
-גם המקרה שלו לא מתאים. מסובבים שוב Dw.
-
 Another tile stands in front. And here a case fits.
 אריח אחר עומד בחזית. וכאן יש מקרה שמתאים.
 
@@ -1099,9 +1093,6 @@ On this cube no green case fits.|A tile stands in front, so we do case 9.
 Now it lies flat on white.|Start again with green.
 עכשיו הוא שוכב על הלבן.|מתחילים שוב בירוק.
 
-And here is a green case: case 6, the mirror.|Cyan: free? Red: all empty? Yes.
-והנה מקרה ירוק: מקרה 6, תמונת הראי.|תכלת: פנויה? אדום: הכול ריק? כן.
-
 Case 9, the mirror.
 מקרה 9, תמונת הראי.
 
@@ -1246,9 +1237,6 @@ Then it is case 2. Cyan: free? Thin line: as drawn?|Red: all empty? All yes.
 One is up. Start again with green.|The tile that lies across doesn't fit, as before.
 אחד למעלה. מתחילים שוב בירוק.|האריח ששוכב לרוחב לא מתאים, כמו קודם.
 
-Three more Dw positions. No case fits on this side.
-עוד שלושה מצבים של Dw. שום מקרה לא מתאים בצד הזה.
-
 So, the next side: y.|y turns the whole cube, and the right face comes to the front.
 אז הצד הבא: y.|המהלך y מסובב את כל הקובייה, והפאה הימנית עוברת לחזית.
 
@@ -1270,29 +1258,17 @@ Cyan: free? Red: all empty? Both yes.
 The last cube, a little faster. Seven tiles are down.
 הקובייה האחרונה, קצת יותר מהר. שבעה אריחים למטה.
 
-A tile stands in front. Case 1 or 2?|No, a tile lies in a red outline.
-אריח עומד בחזית. מקרה 1 או 2?|לא, אריח שוכב במסגרת אדומה.
-
 The next source, flat on yellow: case 8.|All three checks are yes.
 המקור הבא, שוכב על הצהוב: מקרה 8.|שלוש הבדיקות: כן.
 
-Green again. Three Dw positions, and nothing fits.
-שוב ירוק. שלושה מצבים של Dw, ושום דבר לא מתאים.
-
 In the fourth position a tile stands,|and the opposite is occupied: case 1.
 במצב הרביעי אריח עומד,|והמשבצת ממול תפוסה: מקרה 1.
-
-Green again. No case fits on this side.|So the next side, y.
-שוב ירוק. שום מקרה לא מתאים בצד הזה.|אז הצד הבא, y.
 
 On this side, the last Dw position fits.
 בצד הזה, המצב האחרון של Dw מתאים.
 
 A tile stands, and both slots are free: case 2, the mirror.
 אריח עומד, ושתי המשבצות פנויות: מקרה 2, תמונת הראי.
-
-Green again. Nothing fits on this side, nor on the next.|We go on to the third side.
-שוב ירוק. שום דבר לא מתאים בצד הזה, וגם לא בבא.|ממשיכים לצד השלישי.
 
 A tile lies flat on white, and both slots are free:|case 4, the mirror. One move.
 אריח שוכב על הלבן, ושתי המשבצות פנויות:|מקרה 4, תמונת הראי. מהלך אחד.
@@ -1306,9 +1282,6 @@ So we take the next colour, blue:|a standing tile in front.
 Case 9. There is nothing to check. The tile only turns.
 מקרה 9. אין מה לבדוק. האריח רק מסתובב.
 
-Back to green. A tile lies across:|case 6, the mirror.
-חזרה לירוק. אריח שוכב לרוחב:|מקרה 6, תמונת הראי.
-
 One tile is left. We turn Dw until it shows in front.
 נשאר אריח אחד. מסובבים Dw עד שרואים אותו בחזית.
 
@@ -1320,3 +1293,42 @@ All 8 long tiles are up. Step 2 is done.|The recipe and all the cases are in the
 
 Next, step 3: each long tile|to the face of its own colour.
 הבא, שלב 3: כל אריח ארוך|לפאה בצבע שלו.
+
+No. So we turn Dw.
+לא. אז מסובבים Dw.
+
+Now a tile stands in front. Its case doesn't fit either.|We turn Dw again.
+עכשיו אריח עומד בחזית. גם המקרה שלו לא מתאים.|מסובבים שוב Dw.
+
+The small word next to the title says how often a case comes up.|Learn the common ones first.
+המילה הקטנה ליד הכותרת אומרת כמה פעמים המקרה מופיע.|קודם לומדים את הנפוצים (common).
+
+Small l is the second layer from the left.
+האות הקטנה l היא השכבה השנייה משמאל.
+
+Another tile lies across: case 6, the mirror.|Cyan: free? Red: all empty? Yes.
+אריח אחר שוכב לרוחב: מקרה 6, תמונת הראי.|תכלת: פנויה? אדום: הכול ריק? כן.
+
+No. A long tile lies in a red outline.
+לא. אריח ארוך שוכב במסגרת אדומה.
+
+Case 7? No, the slot on the back isn't free.|So take the next source.
+מקרה 7? לא, המשבצת מאחור לא פנויה.|אז עוברים למקור הבא.
+
+Three more Dw positions. No green case fits on this side.
+עוד שלושה מצבים של Dw. שום מקרה ירוק לא מתאים בצד הזה.
+
+A tile stands in front, and the opposite is free: case 2?|No, a tile lies in a red outline.
+אריח עומד בחזית, והמשבצת ממול פנויה: מקרה 2?|לא, אריח שוכב במסגרת אדומה.
+
+Green again. Three Dw positions, and no green case fits.
+שוב ירוק. שלושה מצבים של Dw, ושום מקרה ירוק לא מתאים.
+
+Green again. No green case fits on this side.|So the next side, y.
+שוב ירוק. שום מקרה ירוק לא מתאים בצד הזה.|אז הצד הבא, y.
+
+Green again. No green case fits on this side,|nor on the next. We go on to the third side.
+שוב ירוק. שום מקרה ירוק לא מתאים בצד הזה,|וגם לא בבא. ממשיכים לצד השלישי.
+
+Back to green. Another tile lies across:|case 6, the mirror.
+חזרה לירוק. אריח אחר שוכב לרוחב:|מקרה 6, תמונת הראי.
