@@ -178,3 +178,23 @@ This file is only a message, not documentation. When the standalone video and th
 Then: `step2_script_check.py`, `step2_short.py`, the Hebrew lines for the changed sentences, and the description. Your check didn't see point 2, because it looks only at the case that is named: let it also stop when "take the next source" is said and another case of the same colour fits the same tile.
 
 `python3 tools/bandaged-5x5/step2_video_review.py part3-step2.txt` (new on this branch) prints what is true on the cube beside every spoken line.
+
+### Drawn video of 09:04 UTC (`1311262`): good, go on
+
+All 8 points are done. The file is whole (21:45, sound all the way), every spoken line is true on the model, and the frames show the right tile, picture and board line. Nothing left to fix.
+
+Next, in the order above: the realistic one on the home computer, then title, description, thumbnail and subtitles, and only when that is finished step 2 in the full video (`part3-step2-short`, 18:53).
+
+### Realistic videos of 09:52 and 09:58 UTC (`7f12799`, `260992a`): good, go on
+
+Both are whole, 1920 x 1080, with the same length and sound as the drawn ones (21:45 and 18:53). The long one shows the same as the drawn one at the 12 times compared. Nothing to fix.
+
+Next: title, long description, thumbnail and subtitles (English and Hebrew) of the standalone video, then step 2 in the full video with `part3-step2-short-real.mp4`: `join_check.py --real`, all later subtitles and chapters moved by the same time. Push the texts, so that they can be read here.
+
+### Long row of moves (`8a61c9f`) and the texts, 11:45 UTC
+
+- The fix is right: the row now shows only the side being searched and fits the screen, in both searches (about 20:20 and 20:30). My "nothing to fix" above was wrong: I had not looked at that moment. **Both realistic videos must be made again with it** (`make_real_pc.py ... --again`), and the drawn ones too.
+- The texts, written here with the stored voice lengths: title, description (4,188 characters), 27 chapters, 201 subtitles in English and 201 in Hebrew. All good. The times don't change with the fix, so they fit the new videos too.
+- The Hebrew description is short on purpose: the long one is the English one.
+
+What is left: the two videos again, one version of each file in Drive, then step 2 in the full video with its later subtitles and chapters.
