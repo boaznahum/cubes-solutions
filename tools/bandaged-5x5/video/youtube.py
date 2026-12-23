@@ -10,9 +10,12 @@ video is too big for GitHub (100 MB), so it is kept in Drive only.
 """
 import multiprocessing
 import os
+import re
+import shutil
 import subprocess
 import sys
 
+FFMPEG = os.environ.get("FFMPEG", "ffmpeg")
 REAL = "-real" if "--real" in sys.argv else ""
 OUT, ONLY = sys.argv[1], [a for a in sys.argv[2:] if a != "--real"]
 sys.argv = ["make.py", os.devnull, "--check"]
@@ -123,13 +126,21 @@ def one(part):
     return f"{label}: {clock(length)}, {len(chapters)} chapters, {len(said)} subtitles"
 
 
+def seconds(film):
+    """How long a video is. Without ffprobe: from ffmpeg, to 1/100 s."""
+    if shutil.which("ffprobe"):
+        return float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", film]))
+    words = subprocess.run([FFMPEG, "-i", film], stderr=subprocess.PIPE, encoding="utf-8").stderr
+    h, m, s = re.search(r"Duration: (\d+):(\d+):([\d.]+)", words).groups()
+    return int(h) * 3600 + int(m) * 60 + float(s)
+
+
 def full(logs):
     """All the parts in one video, one chapter per part."""
     label, start, chapters, said, text = "0 The full video", 0.0, [], [], ""
     films = [os.path.join(K.HERE, p[0] + REAL + ".mp4") for p in FULL]
     for part, film, (length, log) in zip(FULL, films, logs):
-        real = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0",
-                                              film]))
+        real = seconds(film)
         assert abs(real - length) < 1.5, f"{part[0]}: the video is {real:.1f} s, its script {length:.1f} s"
         chapters.append((start, part[1].split(" ", 1)[1]))
         said += [(start + t, w) for t, cmd, w in log if cmd == "text"]
@@ -144,7 +155,7 @@ def full(logs):
     with open(films_txt, "w", encoding="utf-8") as f:
         f.writelines(f"file '{x}'\n" for x in films)
     out = os.path.join(OUT, label + ".mp4")
-    subprocess.check_call(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", films_txt, "-c", "copy",
+    subprocess.check_call([FFMPEG, "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", films_txt, "-c", "copy",
                            "-movflags", "+faststart", out])
     os.remove(films_txt)
     return f"{label}: {clock(start)}, {len(said)} subtitles, {os.path.getsize(out) / 1e6:.0f} MB"
