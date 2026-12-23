@@ -3,6 +3,7 @@
     python3 youtube.py OUTDIR [part8-step6b ...]     # all nine parts, or these
     python3 youtube.py OUTDIR full                   # all nine joined: the video, its text and its subtitles
     python3 youtube.py OUTDIR full --real            # the same with the realistic videos (PART-real.mp4)
+    python3 youtube.py OUTDIR full --real --old-sound     # on a computer without the voice (FFMPEG=... if it isn't on the PATH)
 
 Writes "8 Step 6b, the white edges.txt" and ".srt" (upload it under Subtitles, "With timing"). Times come from the
 scripts and the stored voice lines, so nothing is said or drawn again. "full" needs all nine mp4 files; the joined
@@ -16,10 +17,13 @@ import subprocess
 import sys
 
 FFMPEG = os.environ.get("FFMPEG", "ffmpeg")
+OLD = "--old-sound" in sys.argv          # a computer without the voice: the lengths from voice_lengths.json
 REAL = "-real" if "--real" in sys.argv else ""
-OUT, ONLY = sys.argv[1], [a for a in sys.argv[2:] if a != "--real"]
+OUT, ONLY = sys.argv[1], [a for a in sys.argv[2:] if a not in ("--real", "--old-sound")]
 sys.argv = ["make.py", os.devnull, "--check"]
 import make as K  # noqa: E402
+
+K.OLD_SOUND = OLD
 
 URL = "https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/"
 PARTS = [
