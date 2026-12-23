@@ -66,21 +66,28 @@ PICS = {
           "The tile lies flat on yellow, its end at the front. It goes over to the <strong>opposite</strong> slot, "
           "on the back.", COMMON),
     "9": ("T", "", "Standing", BLUE,
-          "The tile stands in the bottom two rows of the front.<br><strong>Changes:</strong> the tile turns and "
-          "lies flat on white. Other tiles that are down may move, and stay down.<br><strong>Stays:</strong> every "
-          "tile that is up.<br><strong>Check:</strong> nothing. Do the moves, then start again with green.", SOMETIMES),
+          "The tile stands in the bottom two rows of the front.<br><strong>Changes:</strong> the orange tile turns "
+          "and lies flat on white. Some other tiles that are down move too.<br><strong>Stays:</strong> every tile "
+          "that is up.<br><strong>Check:</strong> nothing.<br><strong>Next:</strong> start again with green. Most "
+          "often the orange tile goes up, now flat on white. If it can't, look at the other tiles.", SOMETIMES),
     "10": ("Y", "-", "Flat on yellow, the opposite is occupied", GREY,
-          "The tile lies flat on yellow, its end at the front. It goes over to the <strong>opposite</strong> slot, "
-          "on the back. The purple tile there comes down.", RARE),
+          "The tile lies flat on yellow, its end at the front.<br><strong>Changes:</strong> the orange tile goes "
+          "up, to the opposite slot on the back. The purple tile there comes down and lies flat on "
+          "white.<br><strong>Stays:</strong> every other tile that is up.<br><strong>Check:</strong> every red "
+          "outline is empty.<br><strong>Next:</strong> the purple tile goes up with <a href='#step2-p3'>case 3</a>. "
+          "Look for it, flat on white: turn <code>Dw</code>, then try the next side.", RARE),
     "11": ("A", "", "Lying across", GREY,
           "The tile lies across the front, in the second row from the bottom, at one "
-          "edge.<br><strong>Changes:</strong> the tile turns and lies flat on white. Other tiles that are down may "
-          "move, and stay down.<br><strong>Stays:</strong> every tile that is up.<br><strong>Check:</strong> "
-          "nothing. Do the moves, then start again with green.", RARE),
+          "edge.<br><strong>Changes:</strong> the orange tile turns and lies flat on white. Some other tiles that "
+          "are down move too.<br><strong>Stays:</strong> every tile that is up.<br><strong>Check:</strong> "
+          "nothing.<br><strong>Next:</strong> the orange tile goes up with <a href='#step2-p5'>case 5</a>, "
+          "sometimes with <a href='#step2-p3'>case 3</a> or <a href='#step2-p4'>4</a>. Look for it, flat on white: "
+          "turn <code>Dw</code>, then try the next side.", RARE),
 }
 KINDS = {GREEN: "A tile goes up, nothing comes down.", BLUE: "The tile only turns. Nothing goes up or down.",
          GREY: "The last ones to try. One tile goes up and another comes down, or the tile only turns."}
 # no case sends the reader to another one (Boaz, 2026-12-23: "don't refer to other images, it make iteration more complicated");
+# only "Next" in 10 and 11 names the green case that always comes after (step2_what_unlocks.py; Boaz, 2026-12-23: "this is different, you shorten the recipe");
 # until then: the same tile, the other state of the opposite slot (his wish of 2026-12-22)
 PARTNER = {}
 

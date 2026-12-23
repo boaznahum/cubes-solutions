@@ -1,7 +1,7 @@
 {
- "version": "1f8390c5",
+ "version": "2e53846e",
  "steps": {
-  "2": "eba3f807",
+  "2": "f0d5fb68",
   "3": "81c634b4",
   "5": "effc0210",
   "4": "c8336595",
@@ -977,12 +977,12 @@
     "setup": [
      "Dw"
     ],
-    "when": "Case 9: standing. The tile stands in the bottom two rows of the front. Changes: the tile turns and lies flat on white. Other tiles that are down may move, and stay down. Stays: every tile that is up. Check: nothing. Do the moves, then start again with green.",
+    "when": "Case 9: standing. The tile stands in the bottom two rows of the front. Changes: the orange tile turns and lies flat on white. Some other tiles that are down move too. Stays: every tile that is up. Check: nothing. Next: start again with green. Most often the orange tile goes up, now flat on white. If it can't, look at the other tiles.",
     "check": [
      "tile F52 F42"
     ]
    },
-   "secret": "8b18b2fa"
+   "secret": "cc5f4abd"
   },
   {
    "step": "2",
@@ -997,12 +997,12 @@
     "setup": [
      "Dw"
     ],
-    "when": "Case 9, mirror: standing. The tile stands in the bottom two rows of the front. Changes: the tile turns and lies flat on white. Other tiles that are down may move, and stay down. Stays: every tile that is up. Check: nothing. Do the moves, then start again with green.",
+    "when": "Case 9, mirror: standing. The tile stands in the bottom two rows of the front. Changes: the orange tile turns and lies flat on white. Some other tiles that are down move too. Stays: every tile that is up. Check: nothing. Next: start again with green. Most often the orange tile goes up, now flat on white. If it can't, look at the other tiles.",
     "check": [
      "tile F54 F44"
     ]
    },
-   "secret": "5e9774f3"
+   "secret": "0f359658"
   },
   {
    "step": "2",
@@ -1017,7 +1017,7 @@
     "setup": [
      "Dw"
     ],
-    "when": "Case 10: flat on yellow, the opposite is occupied. The tile lies flat on yellow, its end at the front. It goes over to the opposite slot, on the back. The purple tile there comes down.",
+    "when": "Case 10: flat on yellow, the opposite is occupied. The tile lies flat on yellow, its end at the front. Changes: the orange tile goes up, to the opposite slot on the back. The purple tile there comes down and lies flat on white. Stays: every other tile that is up. Check: every red outline is empty. Next: the purple tile goes up with case 3. Look for it, flat on white: turn Dw, then try the next side.",
     "check": [
      "tile U54 U44",
      "full B L",
@@ -1028,7 +1028,7 @@
      "not tile U25 U24"
     ]
    },
-   "secret": "853a2108"
+   "secret": "3e786141"
   },
   {
    "step": "2",
@@ -1043,7 +1043,7 @@
     "setup": [
      "Dw"
     ],
-    "when": "Case 10, mirror: flat on yellow, the opposite is occupied. The tile lies flat on yellow, its end at the front. It goes over to the opposite slot, on the back. The purple tile there comes down.",
+    "when": "Case 10, mirror: flat on yellow, the opposite is occupied. The tile lies flat on yellow, its end at the front. Changes: the orange tile goes up, to the opposite slot on the back. The purple tile there comes down and lies flat on white. Stays: every other tile that is up. Check: every red outline is empty. Next: the purple tile goes up with case 3. Look for it, flat on white: turn Dw, then try the next side.",
     "check": [
      "tile U52 U42",
      "full B R",
@@ -1054,7 +1054,7 @@
      "not tile U21 U22"
     ]
    },
-   "secret": "2ddae94e"
+   "secret": "9e3c2208"
   },
   {
    "step": "2",
@@ -1069,12 +1069,12 @@
     "setup": [
      "Dw"
     ],
-    "when": "Case 11: lying across. The tile lies across the front, in the second row from the bottom, at one edge. Changes: the tile turns and lies flat on white. Other tiles that are down may move, and stay down. Stays: every tile that is up. Check: nothing. Do the moves, then start again with green.",
+    "when": "Case 11: lying across. The tile lies across the front, in the second row from the bottom, at one edge. Changes: the orange tile turns and lies flat on white. Some other tiles that are down move too. Stays: every tile that is up. Check: nothing. Next: the orange tile goes up with case 5, sometimes with case 3 or 4. Look for it, flat on white: turn Dw, then try the next side.",
     "check": [
      "tile F41 F42"
     ]
    },
-   "secret": "e0df8bc6"
+   "secret": "cf29c6ed"
   },
   {
    "step": "2",
@@ -1089,12 +1089,12 @@
     "setup": [
      "Dw"
     ],
-    "when": "Case 11, mirror: lying across. The tile lies across the front, in the second row from the bottom, at one edge. Changes: the tile turns and lies flat on white. Other tiles that are down may move, and stay down. Stays: every tile that is up. Check: nothing. Do the moves, then start again with green.",
+    "when": "Case 11, mirror: lying across. The tile lies across the front, in the second row from the bottom, at one edge. Changes: the orange tile turns and lies flat on white. Some other tiles that are down move too. Stays: every tile that is up. Check: nothing. Next: the orange tile goes up with case 5, sometimes with case 3 or 4. Look for it, flat on white: turn Dw, then try the next side.",
     "check": [
      "tile F45 F44"
     ]
    },
-   "secret": "62214c84"
+   "secret": "38ee01f1"
   },
   {
    "step": "3",

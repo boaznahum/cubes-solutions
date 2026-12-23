@@ -1,10 +1,12 @@
 # Bandaged 5x5, step 2 only: prompt for a new session
 
-**2026-12-23/24: purple, and every case on its own (branch `claude/practical-einstein-0pc592`; on `main` only after Boaz says so).** His rules:
+**2026-12-23/24: purple, and every case on its own (on `main` since 2026-12-24, Boaz: "do it publish I will review").** His rules:
 - **Purple** ("any time the x is free that mean you destroy it use purple before after ... instead the dash"): the other slot from which the moves bring a tile down, and in the cube after, where that tile lies. In the green cases (2, 4, 5, 7) it must be free; in case 10 a tile stands there. Cases 1, 3, 6, 9, 11 bring nothing down: no purple. `figures.list_fig` works it out from the moves. No thin lines any more; the words "opposite slot: free / occupied" stay.
 - **Cases 8 and 10** (flat on yellow): the front slot is where the orange tile lies, so it is always free and has no mark ("empty F R/L" is out of the checks). Case 8: cyan on the opposite slot, where the tile goes. Case 10: purple only (his choice).
 - **No case refers to another case** ("don't refer to other images, it make iteration more complicated"): each says everything itself.
-- **Cases 9 and 11** say what changes, what stays and what to check; "which slots are free and where the other tiles are doesn't matter" was not understood ("what who where").
+- **Cases 9, 10 and 11** say what changes, what stays, what to check and what comes next; "which slots are free and where the other tiles are doesn't matter" was not understood ("what who where").
+- **Next** (`tools/bandaged-5x5/step2_what_unlocks.py every`: all 999 real ways with no green case): after 10 the purple tile always goes up with case 3; after 11 the orange one always can, with case 5 (164 of 168), else 3 or 4; after 9 it isn't sure. Naming the next case is fine with Boaz ("this is different, you shorten the recipe").
+- **A note at the start of step 2** says that it was improved after the video was made. Take it out when the new videos are up.
 The step 2 video and the full video still show the older marks, titles and texts.
 
 **2026-12-23: PUBLISHED.** Boaz: "Please push publish to main", and "easily solved my case with the new guide" (his real cube). The recipe of four loops and the 11 cases in three colours are step 2 on `main`, in place of the list of 11 pictures. How the page, the tables, the pictures and the tests hang together: `README.md`, "Step 2 now". The watcher's run of the same cases (021f103): 34,000 of 34,000 cubes finished (`test-runs/step2-recipe-021f103/` on its branch `claude/cool-meitner-vydxdf`); case 10 came up on about 1 cube in 225, case 11 on about 1 in 2000. The case pictures are realistic since later that day, with one orange outline round the whole long tile (Boaz chose it: "B is beautiful"; before, two squares). Open: the video (he makes it again). The paragraphs below were written while it was a preview; "NOT on main" in them is history.
