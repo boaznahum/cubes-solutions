@@ -1,10 +1,10 @@
-"""The Hebrew subtitles, title and description of each video, made from the English files that youtube.py wrote.
+"""The Hebrew subtitles, title, description and tags of each video, made from the English files that youtube.py wrote.
 
     python3 youtube_he.py YTDIR OUTDIR      # writes "0 The full video, Hebrew.srt" and ".txt", ... for every .srt in YTDIR
 
-The words are in subtitles-he.txt (English line, Hebrew line; "|" is a new line) and youtube-he.txt. It stops when a
-subtitle has no Hebrew, or when the moves or numbers of the two languages differ. Moves stay in English letters. Invisible
-direction marks keep them, and the full stops, in the right place in the Hebrew text.
+The words are in subtitles-he.txt (English line, Hebrew line; "|" is a new line), youtube-he.txt (titles, opening lines) and
+description-he.txt (the other lines, and the tags). It stops when a line has no Hebrew, or when the moves or numbers of the
+two languages differ. Moves stay in English letters. Invisible direction marks keep them, and the full stops, in the right place in the Hebrew text.
 """
 import glob
 import os
@@ -12,8 +12,9 @@ import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, "..", ".."))
+from youtube_description_he import hebrew, words
 RTL, LTR, END = "\u202b", "\u202a", "\u202c"      # they work in a player that lays every line out left to right too
-GUIDE = "https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/"
 
 
 def blocks(name):
@@ -45,16 +46,9 @@ if __name__ == "__main__":
             out.append("\n".join([number, time, *map(marked, HEBREW["|".join(text)].split("|"))]))
         with open(os.path.join(OUT, label + ", Hebrew.srt"), "w", encoding="utf-8") as g:
             g.write("\n\n".join(out) + "\n")
-        title, about = WORDS[label]
-        lines = [about, "", f"המדריך הכתוב (באנגלית), עם כל התמונות: {GUIDE}", f"דף מהלכים להדפסה: {GUIDE}cheat-sheet.html"]
-        if label[0] == "0":                # the chapters, at the times of the English description
-            times = re.findall(r"^(\d+:\d\d) (.+)$", open(f[:-4] + ".txt", encoding="utf-8").read().split("Chapters\n")[1].split("\n\n")[0], re.M)
-            names = ["הסיפור"] + [WORDS[k][0].split(": ", 1)[1] for k in sorted(WORDS) if k[0] > "1"]
-            assert len(times) == len(names) == 9
-            lines += ["", "פרקים", *[f"{t} {n}" for (t, _), n in zip(times, names)]]
-        lines += ["", "#cube #bandagedcube #5x5cube"]
-        assert len(title) <= 100
-        tags = open(f[:-4] + ".txt", encoding="utf-8").read().split("\nTAGS\n")[1].split("\n")[0]
+        english = open(f[:-4] + ".txt", encoding="utf-8").read()
+        title, about = re.match(r"TITLE\n(.+)\n\nDESCRIPTION\n(.+)\n", english).groups()
+        text = hebrew(english, {**words(os.path.join(HERE, "description-he.txt")), **dict(zip((title, about), WORDS[label]))})
         with open(os.path.join(OUT, label + ", Hebrew.txt"), "w", encoding="utf-8") as g:
-            g.write(f"TITLE\n{title}\n\nDESCRIPTION\n" + "\n".join(lines) + f"\n\n\nTAGS\n{tags}\n")
+            g.write(text)
         print(label, len(out), "subtitles")

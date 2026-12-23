@@ -87,8 +87,11 @@ Bandaged Cube. The videos are saved there by hand: the Drive connection takes fi
 Every title-and-description file that goes to Drive also has a `TAGS` part (the words for YouTube's Tags box, with commas
 between them), and its name ends in `.txt` (Boaz, 2026-12-23). The scripts write it; the words are `VIDEO_TAGS` in `youtube.py`.
 
-`python3 youtube_he.py YTDIR OUTDIR` makes the Hebrew subtitles, titles and descriptions of all of them (the words are in
-`subtitles-he.txt` and `youtube-he.txt`; the word list was approved by Boaz, 2026-12-22).
+**Hebrew needs four things for every video: subtitles, title, description and tags** (Boaz, 2026-12-23).
+`python3 youtube_he.py YTDIR OUTDIR` makes them all, one `.srt` and one `.txt` per video. The words are in `subtitles-he.txt`,
+`youtube-he.txt` (titles, opening lines) and `description-he.txt` (links, chapters, moves, tags); the word list was approved
+by Boaz, 2026-12-22. It stops when an English line has no Hebrew.
+The 3x3: `python3 tools/youtube_description_he.py ENGLISH.txt tools/beginner-3x3/video/description-he.txt HEBREW.txt`.
 
 `python3 videos_page.py YTDIR OUTDIR` makes a private page (artifact) with all the finished videos: play, save to the
 phone, copy the title and description. It is https://claude.ai/artifact/QpdTkgCTg5gTa6sP6cCCAH (only Boaz can open it), with a link to
