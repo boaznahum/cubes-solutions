@@ -88,7 +88,7 @@ for name, label, *_ in [*Y.PARTS, ("full", "0 The full video")]:
         continue
     words = open(text, encoding="utf-8").read()
     title = words.split("TITLE\n")[1].split("\n")[0]
-    about = words.split("DESCRIPTION\n")[1].split("\n\n\nSCRIPT\n")[0]
+    about = words.split("DESCRIPTION\n")[1].split("\n\n\nTAGS\n")[0]
     secs = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", film]))
     subprocess.check_call(["ffmpeg", "-y", "-loglevel", "error", "-ss", str(secs * 0.3), "-i", film, "-frames:v", "1",
                            "-q:v", "4", os.path.join(OUT, "full" if name == "full" else "", name + ".jpg")])

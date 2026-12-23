@@ -79,10 +79,13 @@ Not on the website yet.
 
 ## YouTube
 
-`python3 youtube.py OUTDIR` writes, for each part, one text file (title, description with links and chapters, script)
+`python3 youtube.py OUTDIR` writes, for each part, one text file (title, description with links and chapters, tags, script)
 and the subtitles (`.srt`, upload "With timing"). `python3 youtube.py OUTDIR full` joins the nine videos into one, with
 its own text and subtitles. The text and subtitle files are kept in Google Drive, in Puzzles / Cubic-Solvig /
 Bandaged Cube. The videos are saved there by hand: the Drive connection takes files up to about 7 MB.
+
+Every title-and-description file that goes to Drive also has a `TAGS` part (the words for YouTube's Tags box, with commas
+between them), and its name ends in `.txt` (Boaz, 2026-12-23). The scripts write it; the words are `VIDEO_TAGS` in `youtube.py`.
 
 `python3 youtube_he.py YTDIR OUTDIR` makes the Hebrew subtitles, titles and descriptions of all of them (the words are in
 `subtitles-he.txt` and `youtube-he.txt`; the word list was approved by Boaz, 2026-12-22).

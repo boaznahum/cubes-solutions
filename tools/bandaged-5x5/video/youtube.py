@@ -1,4 +1,4 @@
-"""What YouTube needs beside each video: one text file (title, description with links and chapters, script), and subtitles.
+"""What YouTube needs beside each video: one text file (title, description with links and chapters, tags, script), and subtitles.
 
     python3 youtube.py OUTDIR [part8-step6b ...]     # all nine parts, or these
     python3 youtube.py OUTDIR full                   # all nine joined: the video, its text and its subtitles
@@ -62,7 +62,7 @@ def write(label, title, body, said, script, length):
     assert len(title) <= 100 and len(body) <= 5000 and not set("<>") & set(title + body), label  # YouTube's limits
     base = os.path.join(OUT, label)
     with open(base + ".txt", "w", encoding="utf-8") as f:
-        f.write(f"TITLE\n{title}\n\nDESCRIPTION\n{body}\n\n\nSCRIPT\n{script}")
+        f.write(f"TITLE\n{title}\n\nDESCRIPTION\n{body}\n\n\nTAGS\n{VIDEO_TAGS}\n\n\nSCRIPT\n{script}")
     with open(base + ".srt", "w", encoding="utf-8") as f:
         for i, (t, w) in enumerate(said):
             end = min(said[i + 1][0] if i + 1 < len(said) else length, t + 12) - 0.05
@@ -100,6 +100,7 @@ def script(log, start=0):
 FULL = [(p[0] + "-short",) + p[1:] if p[0] == "part3-step2" else p for p in PARTS]      # step2_short.py: without its opening and "More cubes"
 GUIDE = [f"The written guide, with every picture: {URL}", f"Cheat sheet to print: {URL}cheat-sheet.html"]
 TAGS = "#cube #bandagedcube #5x5cube"
+VIDEO_TAGS = "bandaged cube, bandaged 5x5, 5x5 cube, cube solving, puzzle tutorial, how to solve, twisty puzzle"     # YouTube's Tags box
 
 
 def one(part):

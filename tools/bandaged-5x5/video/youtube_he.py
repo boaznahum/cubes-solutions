@@ -54,6 +54,7 @@ if __name__ == "__main__":
             lines += ["", "פרקים", *[f"{t} {n}" for (t, _), n in zip(times, names)]]
         lines += ["", "#cube #bandagedcube #5x5cube"]
         assert len(title) <= 100
+        tags = open(f[:-4] + ".txt", encoding="utf-8").read().split("\nTAGS\n")[1].split("\n")[0]
         with open(os.path.join(OUT, label + ", Hebrew.txt"), "w", encoding="utf-8") as g:
-            g.write(f"TITLE\n{title}\n\nDESCRIPTION\n" + "\n".join(lines) + "\n")
+            g.write(f"TITLE\n{title}\n\nDESCRIPTION\n" + "\n".join(lines) + f"\n\n\nTAGS\n{tags}\n")
         print(label, len(out), "subtitles")

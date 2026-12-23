@@ -40,6 +40,12 @@ Boaz's principles, worked out on the bandaged 5x5 (2026-12-21). Look at `part1-s
 - Every turn is checked on the puzzle's model, and the cube must match the goal picture exactly before they merge.
 - Everything is in the video's own folder. Nothing goes on the website before Boaz says so.
 
+## The files for YouTube (Boaz, 2026-12-23)
+
+- For each video, one text file in Google Drive with the title, the description **and the tags** that fit that cube. Its name ends in `.txt`.
+- The tags go in YouTube's Tags box: words with commas between them, no `#`, at most 500 characters together.
+- Beside it: the subtitles (`.srt`) in English and Hebrew, and the thumbnail.
+
 ## For another cube
 
 Copy this folder to `tools/<puzzle>/video/`. Then:
@@ -51,6 +57,7 @@ Copy this folder to `tools/<puzzle>/video/`. Then:
 | `make.py`, the folder of the guide | the path to `guides/<puzzle>` at the top |
 | `make.py`, `COLOURS` | which pieces are in colour in each step |
 | `make.py`, `draw_cube` | how the puzzle is drawn. It draws a 5x5 with long tiles: another cube shape or size needs its own version |
+| `youtube.py`, `VIDEO_TAGS` and `TAGS` | the tags and the hashtags of that cube |
 | `voice.py` | nothing (only `SAY`, how to say names such as "5x5") |
 
 The commands for the script file are in [`README.md`](README.md).
