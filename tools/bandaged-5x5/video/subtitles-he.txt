@@ -1,5 +1,5 @@
 Hello, and welcome!|This is the bandaged 5x5 cube, and here we learn to solve it.
-שלום, וברוכים הבאים!|זאת קוביית 5x5 חבושה, וכאן לומדים לפתור אותה.
+שלום, וברוכים הבאים!|זאת קוביית 5x5 חסומה, וכאן לומדים לפתור אותה.
 
 Mixed up, it looks like this.|We bring it back one step at a time.
 כשהיא מעורבבת, היא נראית כך.|מחזירים אותה לסדר, שלב אחרי שלב.
