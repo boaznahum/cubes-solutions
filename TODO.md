@@ -115,6 +115,6 @@ Checked 2026-12-23 against `CLAUDE.md` and Boaz's later rules, all 12 guides: by
 
 ## Not about one guide
 
-- [ ] The general document on how to make a guide: waits for Boaz's answers on the conflicts between the rules.
+- [ ] The general document, `HOW-TO-MAKE-A-GUIDE.md`: first version written, waits for Boaz's review. Then shorten `CLAUDE.md` so that no rule stands in two places.
 - [ ] `tools/bandaged-5x5/video/sample-step2.txt` fails its check (it uses step 2 from before 2026-12-23): fix it or remove it.
 - [ ] Eight realistic 5x5 videos (the story, step 1, steps 3 to 6c) were not found in Boaz's Drive folders; they are on branch `claude/affectionate-shannon-ic7x4a`. Save them to Drive before that branch is deleted.

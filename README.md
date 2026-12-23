@@ -89,6 +89,7 @@ cd guides/mefferts-pocket-cube && python3 model.py && python3 figures.py   # mod
 
 ## Work in progress
 
+- **How to make a guide, from the story to the videos:** [`HOW-TO-MAKE-A-GUIDE.md`](HOW-TO-MAKE-A-GUIDE.md).
 - **To-do list per guide:** [`TODO.md`](TODO.md): where each guide doesn't follow the general rules yet (checked 2026-12-23 with `tools/guide-rules-check.py` and by eye).
 - **Cheat sheets:** done for every guide (rule in `CLAUDE.md`, Boaz 2026-12-18: every guide has a one-page printable `cheat-sheet.html`, linked from its crumb line, a section after the contents box and the first contents line). When a guide gets a new step or sequence, add it to the sheet too. The Polaris Cube sheet covers only the steps written so far. The Five Axis 5x5 sheet covers steps 1 to 4, and has a black-and-white twin, `cheat-sheet-bw.html` (letters for colours, for black-and-white printers; Boaz 2026-12-19); so does the Five Axis 3x3 sheet. Check that every sheet (every `cheat-sheet*.html`) prints on one page with `NODE_PATH=$(npm root -g) node tools/cheat-sheet-fit.js` (A4 and Letter, 15 mm margins). On 2026-12-19 eight sheets lost their sources box to pass it (Boaz: only where a sheet doesn't fit).
 - **Arrows on six more cheat sheets: waiting for Boaz's review (2026-12-20).** Done on branch `claude/wizardly-heisenberg-rv6qki` only, not on `main`, as on the Five Axis sheets: arrows from each piece to where it goes, where the movement is hard to see. Models, `tools/guide-check.py` and the fit check pass. Per guide:

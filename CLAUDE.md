@@ -2,7 +2,7 @@
 
 Boaz's website of twisty-puzzle solutions (GitHub Pages from `main`): https://boaznahum.github.io/cubes-solutions/guides/
 
-Read `README.md` first (purpose, layout, how to add a puzzle). Then read the README of the puzzle folder you're working on.
+Read `README.md` first (purpose, layout, how to add a puzzle), and `HOW-TO-MAKE-A-GUIDE.md` before making a page, a picture, a cheat sheet or a video. Then read the README of the puzzle folder you're working on.
 
 ## Rules
 
