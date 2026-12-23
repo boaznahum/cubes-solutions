@@ -6,12 +6,13 @@ Checked 2026-12-23 against `CLAUDE.md` and Boaz's later rules, all 12 guides: by
 
 ## Decided by Boaz (2026-12-23)
 
-- [ ] **Text about the model and about Boaz:** out of every guide, except one plain line for a real assumption.
+- [x] **Text about the model and about Boaz:** out of every guide, except one plain line for a real assumption.
 - [ ] **Hidden faces:** wherever a picture has hidden elements, suggest shadow faces, as in the bandaged 5x5. Never change it automatically, because not all cases fit: show Boaz the picture before and after, and change it only when he approves.
 - [ ] **Black-and-white cheat sheet for every guide.** Now only the two Five Axis guides have one; 10 to make.
 - [ ] **Realistic pictures for every guide.** Now only the bandaged 5x5 and the beginner 3x3 have them; 10 to make.
 - [ ] **Videos:** one text file per video; joined videos get one joined file. The 3x3 has one shared file (`tools/beginner-3x3/video/youtube/Titles and descriptions.txt`) to split.
 - [ ] **Hebrew "edge" = צלע.** The 5x5 texts still say קצה (`youtube-he.txt`, `description-he.txt`, `subtitles-he.txt` in `tools/bandaged-5x5/video/`): change them before the 5x5 Hebrew sound is made. צלע is feminine, so the words around it change too.
+- [ ] **Pink outline in videos.** The 5x5 tools still draw orange: change them when a 5x5 video is made again. Finished videos stay as they are.
 - [x] **"Cube video" button on GitHub Actions:** removed.
 
 ## Close to the rules
