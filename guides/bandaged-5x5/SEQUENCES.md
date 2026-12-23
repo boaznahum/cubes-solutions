@@ -19,24 +19,17 @@ Two sessions edit this file (step 2, and the rest of the guide): each changes on
 | Step | Case | Moves | Boaz's cube |
 |---|---|---|---|
 | 1 | Yellow layer: the 3x3 beginner guide's steps 1-2, every letter two-layer | (beginner guide, `w` form) | Step done |
-| 2 | Phase 1 (partner empty), tile standing, place right / left | `Dw2 r2` / `Dw2 l2` | Not tried |
-| 2 | Phase 1, tile flat on white, place left / right | `l'` / `r` | Not tried |
-| 2 | Phase 1, tile flat on yellow, place left / right | `l` / `r'` | Not tried |
-| 2 | Phase 1, tile lying on the side face at the back, place right / left | `F d' F'` / `F' d F` | Not tried |
-| 2 | One tile down, place right of centre, tile standing | `r Dw2 r' Dw2 r'` | Step done; 2 of the 6 one-tile cases worked (2026-12-20: "Done it works", "Case 2 works"), which two isn't recorded |
-| 2 | One tile down, right, tile lying across row 4 | `Dw F d' F'` | (see above) |
-| 2 | One tile down, right, tile flat on white | `Fw d Fw'` | (see above) |
-| 2 | One tile down, place left of centre, tile standing | `l' Dw2 l Dw2 l` | (see above) |
-| 2 | One tile down, left, tile lying across row 4 | `Dw' F' d F` | (see above) |
-| 2 | One tile down, left, tile flat on white | `Fw' d' Fw` | (see above) |
-| 2 | Flat on yellow, end at the back edge, the front place full, the place behind empty: place left / right | `l` / `r'` | Not tried |
-| 2 | Turn blocked: flat on white under the empty place, make it stand: place left / right | `l Dw' l'` / `r' Dw r` | Not tried |
-| 2 | Turn blocked: lying across row 4 of the front at the left / right edge, up on the side face | `Lw' f Lw` / `Rw f' Rw'` | Not tried |
-| 2 | Turn blocked: lying at the right / left edge, turn r2 / l2 round it | `Fw2 r2 Fw2` / `Fw2 l2 Fw2` | Not tried |
-| 2 | Turn blocked: quarter turn of the right / left inner layer, with the two places it moves empty (any tile) | `Fw2 r Fw2` / `Fw2 l' Fw2` | Not tried |
-| 2 | Turn blocked: right / left place empty, a tile lying at the back of the side face or standing under the place: bring it up | `Fw d' Fw'` / `Fw' d Fw` | Not tried |
-| 2 | Turn blocked, last resort: tile lying at the left / right edge, the side face's place blocked | `Rw' Fw l Fw' Rw` / `Lw Fw' r' Fw Lw'` | Not tried |
-| 2 | Two tiles down (Boaz's photo, 2026-12-21; off the page since 2026-12-22) | `Dw2 l Dw l` | **Not confirmed** (2026-12-21: "The alg mess my cube but maybe I did a mistake") |
+| 2 | Case 1 (green): standing, the opposite is occupied; moves / mirror | `r Dw2 r' Dw2 r'` / `l' Dw2 l Dw2 l` | The new step 2 solved Boaz's stuck cube (2026-12-23: "easily solved my case with the new guide"); which cases he used isn't recorded. The same moves worked on 2026-12-20 ("Done it works", "Case 2 works": 2 of the 6 one-tile cases, which two isn't recorded; cases 1 and 3 here were four of those six) |
+| 2 | Case 2 (green): standing, both are free; moves / mirror | `Dw2 r2` / `Dw2 l2` | (see case 1) |
+| 2 | Case 3 (green): flat on white, the opposite is occupied; moves / mirror | `Fw d Fw'` / `Fw' d' Fw` | (see case 1) |
+| 2 | Case 4 (green): flat on white, both are free; moves / mirror | `r` / `l'` | (see case 1) |
+| 2 | Case 5 (green): flat on white, another back slot is free; moves / mirror | `Fw2 l Fw2` / `Fw2 r' Fw2` | (see case 1) |
+| 2 | Case 6 (green): lying across, the opposite is free or occupied; moves / mirror | `Rw f' Rw'` / `Lw' f Lw` | (see case 1) |
+| 2 | Case 7 (green): lying across, the back slot is free; moves / mirror | `Lw Fw' r' Fw Lw'` / `Rw' Fw l Fw' Rw` | (see case 1) |
+| 2 | Case 8 (green): flat on yellow, both are free; moves / mirror | `r` / `l'` | (see case 1) |
+| 2 | Case 9 (blue): standing; moves / mirror | `Lw2 Dw2 Lw Dw2 Lw2` / `Rw2 Dw2 Rw' Dw2 Rw2` | (see case 1) |
+| 2 | Case 10 (grey): flat on yellow, the opposite tile comes down; moves / mirror | `r` / `l'` | (see case 1) |
+| 2 | Case 11 (grey): lying across; moves / mirror | `Lw2 Dw2 Lw Dw2 Lw2` / `Rw2 Dw2 Rw' Dw2 Rw2` | (see case 1) |
 | 3 | Swap front and back, left of centre | `F2 r2 F2` | Step done (in the old order, after the 3x3) |
 | 3 | Swap front and left face, left of centre | `F' Uw F' r2 F Uw' F` | Step done (in the old order, after the 3x3) |
 | 3 | Swap front and back, right of centre | `F2 l2 F2` | Step done (in the old order, after the 3x3) |
@@ -67,3 +60,26 @@ Two sessions edit this file (step 2, and the rest of the guide): each changes on
 | Where | Moves | Boaz's cube |
 |---|---|---|
 | Step 2, before the page had cases: moves found from Boaz's photos for each position | `r Dw r' Dw' r'`, `l' Dw' l Dw l`, `R d2 R'`, `Dw Lw' f Lw`, `Rw' Fw' r2 Fw Rw`, `Dw R' b2 R` | **Works**: with these he got all 8 tiles up (2026-12-20). He liked `R' b2 R` |
+
+## Step 2 sequences off the page (the phase version and the 11-picture list, replaced 2026-12-23)
+
+| Step | Case | Moves | Boaz's cube |
+|---|---|---|---|
+| 2 | Phase 1 (partner empty), tile standing, place right / left | `Dw2 r2` / `Dw2 l2` | Not tried |
+| 2 | Phase 1, tile flat on white, place left / right | `l'` / `r` | Not tried |
+| 2 | Phase 1, tile flat on yellow, place left / right | `l` / `r'` | Not tried |
+| 2 | Phase 1, tile lying on the side face at the back, place right / left | `F d' F'` / `F' d F` | Not tried |
+| 2 | One tile down, place right of centre, tile standing | `r Dw2 r' Dw2 r'` | Step done; 2 of the 6 one-tile cases worked (2026-12-20: "Done it works", "Case 2 works"), which two isn't recorded |
+| 2 | One tile down, right, tile lying across row 4 | `Dw F d' F'` | (see above) |
+| 2 | One tile down, right, tile flat on white | `Fw d Fw'` | (see above) |
+| 2 | One tile down, place left of centre, tile standing | `l' Dw2 l Dw2 l` | (see above) |
+| 2 | One tile down, left, tile lying across row 4 | `Dw' F' d F` | (see above) |
+| 2 | One tile down, left, tile flat on white | `Fw' d' Fw` | (see above) |
+| 2 | Flat on yellow, end at the back edge, the front place full, the place behind empty: place left / right | `l` / `r'` | Not tried |
+| 2 | Turn blocked: flat on white under the empty place, make it stand: place left / right | `l Dw' l'` / `r' Dw r` | Not tried |
+| 2 | Turn blocked: lying across row 4 of the front at the left / right edge, up on the side face | `Lw' f Lw` / `Rw f' Rw'` | Not tried |
+| 2 | Turn blocked: lying at the right / left edge, turn r2 / l2 round it | `Fw2 r2 Fw2` / `Fw2 l2 Fw2` | Not tried |
+| 2 | Turn blocked: quarter turn of the right / left inner layer, with the two places it moves empty (any tile) | `Fw2 r Fw2` / `Fw2 l' Fw2` | Not tried |
+| 2 | Turn blocked: right / left place empty, a tile lying at the back of the side face or standing under the place: bring it up | `Fw d' Fw'` / `Fw' d Fw` | Not tried |
+| 2 | Turn blocked, last resort: tile lying at the left / right edge, the side face's place blocked | `Rw' Fw l Fw' Rw` / `Lw Fw' r' Fw Lw'` | Not tried |
+| 2 | Two tiles down (Boaz's photo, 2026-12-21; off the page since 2026-12-22) | `Dw2 l Dw l` | **Not confirmed** (2026-12-21: "The alg mess my cube but maybe I did a mistake") |

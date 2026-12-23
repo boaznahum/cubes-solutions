@@ -10,6 +10,7 @@ tracks gets an orange one. Grey pieces don't matter yet.
 """
 import math
 import re
+import json
 import os
 
 import model as M
@@ -106,6 +107,7 @@ def bar_tiles(st, face_normal):
 
 
 HIDDEN = [((-1, 0, 0), "left"), ((0, 0, -1), "back"), ((0, -1, 0), "bottom")]
+UNIT_D = 4.6       # the same, as close as in step 2's pictures
 SHADOW_D = 6.5     # how far out the shadow faces float (cube half-width 2.5)
 
 
@@ -145,7 +147,7 @@ def cube(f, st, ox, oy, s=13, hot=(), track=(), show=None, bar_line=False, show_
     if shadows:
         for n, name in hidden:
             off = tuple(SHADOW_D * k for k in n)
-            _face(f, st, n, ox, oy, s, show, show_pos, off, bar_line, [])
+            _face(f, st, n, ox, oy, s, show, show_pos, off, bar_line, lines)   # their long tiles outlined too
             c = proj(tuple(2.5 * k + o for k, o in zip(n, off)), ox, oy, s)
             dy = {"bottom": 3.6 * s + 4}.get(name, -3.6 * s)
             f.text(c[0], c[1] + dy, name, max(10, round(0.75 * s)), cls="muted")
@@ -155,6 +157,8 @@ def cube(f, st, ox, oy, s=13, hot=(), track=(), show=None, bar_line=False, show_
         for q in lines:
             f.p.append(f'<polygon points="{q}" class="ln" fill="none" stroke-width="7" stroke-linejoin="round"/>'
                        f'<polygon points="{q}" class="track" fill="none" stroke-width="3.5" stroke-linejoin="round"/>')
+    tiles, track = [p for p in track if isinstance(p[0], tuple)], [p for p in track if not isinstance(p[0], tuple)]
+    _pair_marks(f, tiles, ox, oy, s, shadows, (("ln", 6), ("track", 3)), 0.97, 0.47, hidden, ' fill="none"')  # a long tile: one outline
     for p, cls, w, d in [(p, "hot", 2.6, 0.3) for p in hot] + [(p, "ln", 6, 0.47) for p in track] + \
             [(p, "track", 3, 0.47) for p in track]:
         faces = [(n, (0, 0, 0)) for n in VIEW] + \
@@ -178,6 +182,8 @@ def blocked_marks(f, blk, ox, oy, s, shadows=False):
         f.p.insert(0, "<style>.blk{stroke:#e3001b;fill:none}.blkh{stroke:#fff;fill:none}"
                       "@media screen and (prefers-color-scheme: dark){.blk{stroke:#ff4d4d}.blkh{stroke:#1b1b19}}</style>")
         f.blk_style = True
+    if getattr(f, "whole_marks", False):    # step 2's list: only whole outlines (every tile shows whole on one face)
+        blk = [("whole",) + tuple(p) for p in blk]
     _pair_marks(f, blk, ox, oy, s, shadows, (("blkh", 5), ("blk", 2.6)), 0.9, 0.4)
 
 
@@ -190,15 +196,15 @@ def target_marks(f, places, ox, oy, s, shadows=False):
     _pair_marks(f, places, ox, oy, s, shadows, (("tgth", 7.5), ("tgt", 4.5)), 0.95, 0.46)
 
 
-def _pair_marks(f, pairs, ox, oy, s, shadows, strokes, long, short):
+def _pair_marks(f, pairs, ox, oy, s, shadows, strokes, long, short, hidden=HIDDEN, more=""):
     """Outline a two-cell shape (or the one cell of it that shows) on every face it is on."""
     faces = [(n, (0, 0, 0)) for n in VIEW] + \
-        ([(n, tuple(SHADOW_D * k for k in n)) for n, _ in HIDDEN] if shadows else [])
-    for w, x in pairs:
+        ([(n, tuple(SHADOW_D * k for k in n)) for n, _ in hidden] if shadows else [])
+    for *whole, w, x in pairs:
         for n, off in faces:
             ax = [i for i in range(3) if n[i]][0]
             on = [p for p in (w, x) if p[ax] == 2 * n[ax]]
-            if not on:
+            if not on or whole and len(on) == 1:    # whole: no small square for the end round the corner
                 continue
             u, v = axes(n)
             if len(on) == 2:
@@ -209,7 +215,7 @@ def _pair_marks(f, pairs, ox, oy, s, shadows, strokes, long, short):
                 c = tuple(on[0][i] + 0.5 * n[i] + off[i] for i in range(3))
                 q = quad(c, u, v, short, short)
             for cls, wd in strokes:
-                f.p.append(f'<polygon points="{pts(q, ox, oy, s)}" class="{cls}" stroke-width="{wd}" '
+                f.p.append(f'<polygon points="{pts(q, ox, oy, s)}" class="{cls}"{more} stroke-width="{wd}" '
                            f'stroke-linejoin="round"/>')
 
 
@@ -249,11 +255,14 @@ def bottom(f, st, x, y, c=15, hot=(), track=(), show=None, label=True):
         f.text(x + 2.5 * c, y + 5 * c + 16, "bottom, top tipped away", 12, cls="muted")
 
 
-def unit(f, st, cx, top_y, hot=(), track=(), show=None, s=13, c=15, label=True, bar_line=False):
-    """Cube and its bottom, centred on cx; top_y = top of the cube drawing."""
-    oy = top_y + 5 * s    # the cube is 10 s high; its bottom face drawing and label take about 95 more
-    cube(f, st, cx, oy, s, hot=hot, track=track, show=show, bar_line=bar_line)
-    bottom(f, st, cx - 2.5 * c, oy + 5 * s + 22, c, hot=hot, track=track, show=show, label=label)
+def unit(f, st, cx, top_y, hot=(), track=(), show=None, s=13, bar_line=False):
+    """Cube and its bottom, centred on cx; top_y = top of the cube drawing. The bottom floats under the cube, seen
+    through it, as in steps 2 and 3 (Boaz, 2026-12-23: the hidden faces the same way everywhere); until then it was
+    bottom(), the square you see with the top tipped away. About 16 s high with its label."""
+    global SHADOW_D
+    old, SHADOW_D = SHADOW_D, UNIT_D
+    cube(f, st, cx, top_y + 5 * s, s, hot=hot, track=track, show=show, bar_line=bar_line, shadows=True, only={"bottom"})
+    SHADOW_D = old
 
 
 # ---- what is shown in colour --------------------------------------------------
@@ -306,8 +315,8 @@ def tool_fig(name, step, seq, cycle, title, label, track=None):
     f = Fig(w, h, label)
     f.text(w / 2, 22, title, 17, True)
     hot = set(cycle)
-    unit(f, st0, 82, 36, hot=hot - {src}, track=(src,), show=show, s=16, c=18)
-    unit(f, st1, w - 82, 36, hot=hot - {tgt}, track=(tgt,), show=show, s=16, c=18)
+    unit(f, st0, 82, 36, hot=hot - {src}, track=(src,), show=show, s=16)
+    unit(f, st1, w - 82, 36, hot=hot - {tgt}, track=(tgt,), show=show, s=16)
     lines = split_moves(seq)
     y = 104 - 10 * (len(lines) - 1)
     for i, ln in enumerate(lines):
@@ -327,8 +336,8 @@ def cheat_fig(name, step, seq, cycle, label, track=None, lines=None, st0=None, s
     hot = set(cycle) if hot is None else set(hot)
     w, h = 350, 222
     f = Fig(w, h, label)
-    unit(f, st0, 60, 4, hot=hot - {src}, track=(src,), show=show, label=False)
-    unit(f, st1, w - 60, 4, hot=hot - {tgt}, track=(tgt,), show=show, label=False)
+    unit(f, st0, 60, 4, hot=hot - {src}, track=(src,), show=show)
+    unit(f, st1, w - 60, 4, hot=hot - {tgt}, track=(tgt,), show=show)
     f.arrow(w / 2 - 34, 62, w / 2 + 34)
     lines = lines or split_moves(seq)
     for i, ln in enumerate(lines):
@@ -395,8 +404,8 @@ def parity_fig():
     f = Fig(w, h, "The parity case: the two front low edge halves swapped. Do d' (one turn of the second layer "
                   "from the bottom), then Q: F d B D2 B' d' B D2 B' F'. The centres it moves are fixed later.")
     f.text(w / 2, 22, "Parity: two low halves swapped", 17, True)
-    unit(f, st0, 82, 36, hot={a}, track=(b,), show=show, s=16, c=18)
-    unit(f, st1, w - 82, 36, hot={b}, track=(a,), show=show, s=16, c=18)
+    unit(f, st0, 82, 36, hot={a}, track=(b,), show=show, s=16)
+    unit(f, st1, w - 82, 36, hot={b}, track=(a,), show=show, s=16)
     for i, ln in enumerate(("d'  then Q:", "F d B D2 B'", "d' B D2 B' F'")):
         f.text(w / 2, 84 + 21 * i, ln, 16, True, mono=True)
     f.arrow(w / 2 - 50, 146, w / 2 + 50)
@@ -575,7 +584,7 @@ assert all(NOW2[i] == MIX[i] for p in YELLOW_LAYER - CENTRES for i in M.PIECE_ST
 
 
 def goal_new(name, st, keep, label, title, outline=()):
-    w, h = 200, 290
+    w, h = 200, 248
     f = Fig(w, h, label)
     f.text(w / 2, 20, title, 15, True)
     unit(f, st, w / 2, 32, show=lambda hp: hp in keep, bar_line=set(outline) or False)
@@ -616,20 +625,27 @@ def net(f, st, x0, y0, keep, outline=(), c=17, gap=7):
 
 
 def nets_fig():
-    c, gap = 17, 7
-    fw = 4 * (5 * c + gap)
-    W = fw + 28
-    H = 2 * (3 * (5 * c + gap) + 40) + 10
-    f = Fig(W, H, "Two unfolded cubes: the yellow face on top, then orange, blue, red and green in a row, "
-                  "white under blue. Top: now, at the end of step 4: the yellow layer of the big 3x3 with its centres, the "
-                  "centres and the 8 edge-half long tiles (orange outline) home are in colour. "
-                  "Bottom: the goal of step 5: on every face the 4 corners, the 4 edge middles and the centre "
-                  "in its colour; the long tiles still home.")
-    f.text(W / 2, 22, "Now: end of step 4", 16, True)
-    net(f, NOW3, 14, 36, TILES_KEEP | YELLOW_CENTRES, outline=EDGE_TILE, c=c, gap=gap)
-    y2 = 36 + 3 * (5 * c + gap) + 30
-    f.text(W / 2, y2 - 12, "Goal of step 5: every face a solved 3x3", 16, True)
-    net(f, M.SOLVED, 14, y2 + 2, STEP4_KEEP | YELLOW_CENTRES, outline=EDGE_TILE, c=c, gap=gap)
+    """Where step 5 starts and its goal: two cubes, the left, back and bottom faces floating close by, seen through
+    it, as in step 2 (Boaz, 2026-12-22: shadow faces "much better" than the unfolded nets; "make the shadow closer
+    as possible to the cube but still make it clear")."""
+    global SHADOW_D
+    f = Fig(0, 0, "Two cubes, seen from the front and right, the front the left half, marked front; the left, back and "
+                  "bottom faces float next to each, seen through it. Left: now, at the end of step 4: the yellow layer "
+                  "of the big 3x3 with its centres, the centres and the 8 edge-half long tiles (orange outline) home "
+                  "are in colour. Right: the goal of step 5: on every face the 4 corners, the 4 edge middles and the "
+                  "centre in its colour; the long tiles still home.")
+    old, SHADOW_D = SHADOW_D, 4.6                 # as close as step 2's pictures
+    s = 12
+    for i, (st, keep, title) in enumerate(((NOW3, TILES_KEEP | YELLOW_CENTRES, "Now: end of step 4"),
+                                           (M.SOLVED, STEP4_KEEP | YELLOW_CENTRES, "Goal of step 5"))):
+        ox = i * 21.5 * s
+        f.text(ox, -9.2 * s, title, 15, True)
+        cube(f, st, ox, 0, s, show=lambda hp, k=keep: hp in k, bar_line=set(EDGE_TILE), shadows=True)
+    SHADOW_D = old
+    x0, y0, x1, y1 = _bbox(f.p)
+    y0 -= 16                                        # the titles' tops (_bbox sees the text's baseline)
+    f.w, f.h = x1 - x0 + 16, y1 - y0 + 16
+    f.p = [f'<g transform="translate({8 - x0:.0f},{8 - y0:.0f})">'] + f.p + ["</g>"]
     f.save("nets3.svg")
 
 
@@ -796,7 +812,7 @@ def face_panel(f, st, face, x, y, c=14, hot=(), show=None, label=""):
     return {p: (cx + c / 2, cy + c / 2) for p, (cx, cy) in cell.items()}
 
 
-def swap_shadow_fig(name, title, label, seq, pairs):
+def swap_shadow_fig(name, title, label, seq, pairs, cheat=False):
     """Step 3 swaps (Boaz, 2026-12-21): the cube from the front and right, the hidden faces (left, back,
     bottom) floating next to it seen through it, as in step 2's pictures; a two-headed arrow between the two
     places of each swap; before, the moves, after."""
@@ -820,6 +836,16 @@ def swap_shadow_fig(name, title, label, seq, pairs):
         wa, wb = place_wing(*pa), place_wing(*pb)
         swap_arrow(f, mid(wa, 0, 0), mid(wb, 0, 0), 1.2 * s)
     x0, y0, x1, y1 = _bbox(f.p)
+    if cheat:       # the cheat sheet: the before picture alone, with the arrow and the moves under it (CLAUDE.md)
+        lines = split_moves(seq) if len(seq.split()) > 3 else [seq]
+        for i, ln in enumerate(lines):
+            f.text((x0 + x1) / 2, y1 + 22 + 21 * i, ln, 17, True, mono=True)
+        SHADOW_D = old
+        bx0, by0, bx1, by1 = _bbox(f.p)
+        f.w, f.h = bx1 - bx0 + 16, by1 - by0 + 16
+        f.p = [f'<g transform="translate({8 - bx0:.0f},{8 - by0:.0f})">'] + f.p + ["</g>"]
+        f.save(name)
+        return
     ax = x1 + 16
     lines = split_moves(seq) if len(seq.split()) > 3 else [seq]
     ym = (y0 + y1) / 2
@@ -831,8 +857,9 @@ def swap_shadow_fig(name, title, label, seq, pairs):
     f.text((x0 + x1) / 2, y0 - 14, "before", 13, cls="muted")
     f.text(ax + 136 + (x1 - x0) / 2, y0 - 14, "after", 13, cls="muted")
     bx0, by0, bx1, by1 = _bbox(f.p)
-    f.text((bx0 + bx1) / 2, by0 - 16, title, 17, True)
-    bx0, by0, bx1, by1 = _bbox(f.p)
+    if title:                                   # the cheat sheet has its own captions
+        f.text((bx0 + bx1) / 2, by0 - 16, title, 17, True)
+        bx0, by0, bx1, by1 = _bbox(f.p)
     f.w, f.h = bx1 - bx0 + 16, by1 - by0 + 34
     f.p = [f'<g transform="translate({8 - bx0:.0f},{26 - by0:.0f})">'] + f.p + ["</g>"]
     f.save(name)
@@ -1081,30 +1108,27 @@ def s5a_fig(name, case, label, cheat=False):
     white = src[1] == -2
     show = lambda hp: hp in STEP5A_SHOW
     if cheat:
-        w, s, c, top = 390, 13, 12, 4
+        w, s, top = 390, 13, 4
         lx, rx = 62, w - 62
     else:
-        w, s, c, top = 470, 16, 18, 36
+        w, s, top = 470, 16, 36
         lx, rx = 82, w - 82
-    h = top + 10 * s + (22 + 5 * c + 8 if white else 12)
+    h = top + (15.7 * s + 12 if white else 10 * s + 12)
     f = Fig(w, h, label)
     if not cheat:
         f.text(w / 2, 22, STEP5A_TITLE[cname], 17, True)
     for cx, st, tr, hot in ((lx, before, src, diff - {src}), (rx, after, tgt, diff - {tgt})):
         oy = top + 5 * s
         if white and st is before:
-            unit(f, st, cx, top, hot=hot, track=(tr,), show=show, s=s, c=c, label=False)
+            unit(f, st, cx, top, hot=hot, track=(tr,), show=show, s=s)
         else:
             cube(f, st, cx, oy, s, hot=hot, track=(tr,), show=show)
     oy = top + 5 * s
     x1, y1 = proj(face_pt(tgt, (0, 1, 0)), lx, oy, s)
     if white:
-        bx, by = lx - 2.5 * c, oy + 5 * s + 22
-        cell = {M.grid_sticker("D", r, col)[0]: (bx + (col - 0.5) * c, by + (r - 0.5) * c)
-                for r in range(1, 6) for col in range(1, 6)}
-        x0, y0 = cell[src]
+        q = face_pt(src, (0, -1, 0))
+        x0, y0 = proj((q[0], q[1] - UNIT_D, q[2]), lx, oy, s)              # on the floating bottom
         curve_arrow(f, x0, y0, x1, y1, lx - 2.6 * s, (y0 + y1) / 2 + 2 * s)
-        f.text(bx + 2.5 * c, by - 6, "front edge", 10, cls="muted halo")   # readable over the arrow
     else:
         bend = {"x-row4-R": -1.0, "x-row4-L": 1.0, "t-row4": -1.2, "t-row3-R": -1.2, "t-row3-L": 1.2}[cname]
         arrow3d(f, face_pt(src, (0, 0, 1)), face_pt(tgt, (0, 1, 0)), lx, oy, s, bend * s)
@@ -1349,7 +1373,7 @@ def two_down_fig(name, other, label):
     a, b = face_pt(w0, (0, 0, 1)), face_pt(x0, (0, 0, 1))
     start = tuple((a[i] + b[i]) / 2 for i in range(3))
     for cx, st, tr, arrow in ((lx, before, tr_b, True), (rx, after, tr_a, False)):
-        unit(f, st, cx, top, track=tr, show=show, s=s, c=c)
+        unit(f, st, cx, top, track=tr, show=show, s=s)
         if arrow:
             arrow3d(f, start, (-1, 1.5, 2.5), cx, top + 5 * s, s, 1.6 * s)
     f.text(w / 2, 112, M.STEP2_TWO, 16, True, mono=True)
@@ -1368,41 +1392,67 @@ def _bbox(parts):
     return min(xs), min(ys), max(xs), max(ys)
 
 
+def _check_of(cid):
+    """An alg's own check (algs.json): what the reader must see before the moves."""
+    with open(os.path.join(HERE, "algs.json"), encoding="utf-8") as fh:
+        return next(c for c in json.load(fh)["cases"] if c["id"] == cid)["conditions"]["check"]
+
+
 def list_fig(num, cid, moves, make):
-    """Step 2 list picture (Boaz 2026-12-21): the cube big, red outlines where another tile would block
-    the moves on all six faces (left, back, bottom as shadow faces close to the cube), the moves, the
-    cube after, small. The tiles the moves take somewhere are in colour, outlined orange."""
+    """A step 2 case (Boaz 2026-12-22): drawn from the alg's own check, so the picture and the data can't differ.
+    Orange: the tile; cyan: the free slot it needs; a thin line on the floating back face: the slot there that must be
+    free (dashed) or occupied (full); red: every place where another long tile blocks the moves. The left, back and
+    bottom faces float next to the cube only when something is marked on them. Then the moves and the cube after."""
     global SHADOW_D
+    S, mirror, chk = 17, cid.endswith("-L"), _check_of(cid)
+    cells = lambda w: w.split()[-2:]  # noqa: E731
+    spot = lambda cs: tuple(M.grid_sticker(c[0], int(c[1]), int(c[2]))[0] for c in cs)  # noqa: E731
+    slot = {M.tile_place(t[0]): tuple(t) for t in M.EDGE_TILES}
     before = M.step2_list_cube(moves, make)
     after = M.run(moves, before)
-    moved = [t for t in M.EDGE_TILES if M.where(before)[t[0]] != M.where(after)[t[0]]]
-    own = [x for t in moved for x in t]
-    blk = M.step2_blockers(before, moves, own_tile=own)
-    show = lambda hp: hp in YELLOW_LAYER or hp in own  # noqa: E731
-    side = {"L": "the empty place left of centre", "R": "the empty place right of centre"}.get(cid[-1], "")
-    f = Fig(0, 0, f"Picture {num}{', ' + side if side else ''}. Seen from the front and right, the front the left "
-            f"half, marked front; the left, back and bottom faces float next to the cube, seen through it. The tiles "
-            f"the moves take somewhere have an orange outline. Red outlines: where another tile, lying so, would "
-            f"block the moves. Bold cyan outlines: the empty places, where tiles go. {moves}. After: the cube, small.")
+    who = lambda at: [t for t in M.EDGE_TILES if {M.where(before)[x] for x in t} == set(at)]  # noqa: E731
+    src = cells(next(w for w in chk if w.startswith("tile")))
+    tile = who(spot(src))[0]
+    free = [w.split()[1:] for w in chk if w.startswith("empty")]
+    front = [w for w in free if w[0] != "B"]
+    back = [w for w in free if w[0] == "B"] + [w.split()[1:] for w in chk if w.startswith("full")]
+    red = [cells(w) for w in chk if w.startswith("not tile")]
+    there = who(slot[tuple(back[0])]) if back else []       # the tile that stands in the slot with the thin line
+    over = src[0][0] == "U"                                 # flat on yellow: it goes to the opposite slot
+    show = lambda hp: hp in YELLOW_LAYER or hp in tile or any(hp in t for t in there)  # noqa: E731
+    faces = {r[0][0] for r in red} | {w[0] for w in front} | {src[0][0]} | {w[0] for w in back}
+    only = tuple(n for n, c in (("left", "L"), ("back", "B"), ("bottom", "D")) if c in faces)
+    f = Fig(0, 0, f"Case {num}{' mirror' if mirror else ''}. Orange outline: the tile. {'Cyan outline: the free slot. ' * bool(front)}"
+                  f"{'Red outlines: another long tile there blocks the moves. ' * bool(red)}{moves}. After.")
+    f.whole_marks = True
     old, SHADOW_D = SHADOW_D, 4.6
-    loc = M.where(before)
-    places = M.tile_places(before)
-    empty = [(p, q) for p, q in M.EDGE_TILES if M.tile_place(p) not in places.values()]
-    cube(f, before, 0, 0, 15, track=[loc[x] for x in own], show=show, blk=blk, shadows=True, target=empty)
-    x0, y0, x1, y1 = _bbox(f.p)
-    ax = x1 + 14
-    lines = split_moves(moves)
-    for i, ln in enumerate(lines):
-        f.text(ax + 62, y0 + 40 + 21 * i, ln, 17, True, mono=True)
-    ay = y0 + 40 + 21 * (len(lines) - 1) + 22
-    f.arrow(ax, ay, ax + 124)
-    loc = M.where(after)
-    cube(f, after, ax + 64, ay + 70, 8, track=[loc[x] for x in own], show=show)
-    f.text(ax + 64, ay + 122, "after", 12, cls="muted")
+    at = lambda st: [tuple(M.where(st)[x] for x in tile)]  # noqa: E731  one outline round the long tile (Boaz, 2026-12-23: "B is beautiful")
+    cube(f, before, 0, 0, S, track=at(before), show=show, shadows=True, only=only,
+         target=[slot[tuple(w)] for w in front], blk=[spot(r) for r in red])
+    if back:
+        f.p.insert(0, "<style>.look{fill:none;stroke:#1f1f1c;stroke-dasharray:3 2.5}.lookb{fill:none;stroke:#1f1f1c}.lookh{fill:none;stroke:#fff}</style>")
+        n = len(f.p)
+        _pair_marks(f, [("whole",) + slot[tuple(back[0])]], 0, 0, S, True, (("lookh", 4), ("lookb" if there else "look", 1.9)), 0.93, 0.43)
+        f.p[n:] = f.p[n:][-2:]                              # on the floating back face only
+        x = proj((2.5, 0, -2.5), 0, 0, S)[0] + 10
+        y = proj((2.5, -2.5, -2.5 - SHADOW_D), 0, 0, S)[1]
+        opposite = front[0][0] == "F" and front[0][1] != back[0][1]     # straight across; L and R as seen from outside each face
+        f.text(x, y + 24, "opposite slot:" if opposite else "back slot:", 13, cls="muted", anchor="start")
+        f.text(x, y + 42, "occupied" if there else "free", 16, True, anchor="start")
+    if "left" in only:
+        x, y = proj((-2.5 - SHADOW_D, -2.5, 2.5), 0, 0, S)
+        f.text(x - 4, y + 16, "front edge", 12, cls="muted", anchor="start")
+    ax = _bbox(f.p)[2] + 14
+    long = max(96, 11.5 * len(moves) + 16)
+    f.text(ax + long / 2, -20, moves, 18, True, mono=True)
+    f.arrow(ax, -6, ax + long)
+    aside = ("left",) if front and front[0][0] == "L" else ("back",) if over else () if front else ("bottom",)
+    cube(f, after, ax + long + (122 if "left" in aside else 64), 0, 13, track=at(after), show=show,
+         shadows=bool(aside), only=aside or None, front=False)
     SHADOW_D = old
-    bx0, by0, bx1, by1 = _bbox(f.p)
-    f.w, f.h = bx1 - bx0 + 16, by1 - by0 + 16
-    f.p = [f'<g transform="translate({8 - bx0:.0f},{8 - by0:.0f})">'] + f.p + ["</g>"]
+    x0, y0, x1, y1 = _bbox(f.p)
+    f.w, f.h = x1 - x0 + 16, y1 - y0 + 20
+    f.p = [f'<g transform="translate({8 - x0:.0f},{12 - y0:.0f})">'] + f.p + ["</g>"]
     f.save(f"s2l-{num}-{cid}.svg")
 
 
@@ -1469,13 +1519,13 @@ def main():
     for nm, key, title in SWAP_FIGS:
         (fa, sa), (fb, sb) = M.STEP4_SWAP[key]
         where_ = {"F": "front", "B": "back", "L": "left face", "R": "right face"}
-        lab = (f"Seen from above, front at the bottom, side rows folded out. Before: the long tiles "
-               f"{'left' if sa == 'L' else 'right'} of centre on the {where_[fa]} and the {where_[fb]} are "
-               f"swapped (thick outline, arrow). {M.STEP4[key]}. After: both on their own faces.")
         lab2 = (SHADOW_SAY + f"Before: the long tiles {'left' if sa == 'L' else 'right'} of centre on the {where_[fa]} and the "
                 f"{where_[fb]} are swapped (thick outline, two-headed arrow). {M.STEP4[key]}. After: both on their own faces.")
         swap_view_fig(nm + ".svg", key, title, lab2)
-        swap_fig("cheat-" + nm + ".svg", key, title, lab, cheat=True)
+        # the cheat sheet too: floating faces, as the guide (Boaz, 2026-12-22: "redraw the cheat sheet swap
+        # pictures with floating faces"; they were the top seen from above, side rows folded out)
+        swap_shadow_fig("cheat-" + nm + ".svg", "", lab2.replace(" After: both on their own faces.", " Then both are on "
+                        "their own faces."), M.STEP4[key], [M.STEP4_SWAP[key]], cheat=True)
     where2 = {("standing", "R"): "standing in the bottom two rows of the front, left of centre",
               ("lying", "R"): "lying across row 4 of the front, in its right half",
               ("flat", "R"): "lying flat on white, its yellow end in the front's bottom row, right under the empty place",
@@ -1506,10 +1556,8 @@ def main():
                  "front's bottom two rows, right of centre; another lies flat on white across the left edge, next to "
                  "the front row; it blocks the l turns. An orange arrow takes the standing tile up. Dw2 l Dw l. "
                  "After: that tile stands in the place; at most one tile is still down (orange outline).")
-    for num, _, _, algs in M.STEP2_LIST:          # step 2 as one list (Boaz 2026-12-21)
-        for i, (cid, moves, make) in enumerate(algs):
-            if num in M.STEP2_LIST_ONE_DRAWING and cid != M.STEP2_LIST_ONE_DRAWING[num]:   # the other side: its mirror
-                continue
+    for num, _, _, algs in M.STEP2_LIST:          # step 2's cases (Boaz 2026-12-22)
+        for cid, moves, make in algs:
             list_fig(num, cid, moves, make)
     goal_new("goal4.svg", NOW3, STEP5A_SHOW, "Goal of step 4: the 8 small pieces inside the yellow face "
              "yellow; the yellow layer and the long tiles still home. The rest of the 3x3 and the other small pieces "

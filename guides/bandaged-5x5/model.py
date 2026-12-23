@@ -23,6 +23,7 @@ piece in the turning layers and the other outside them.
 Run:  python3 model.py        (prints each check; fails loudly if one is wrong)
 """
 import itertools
+import os
 import random
 
 N = 5
@@ -1138,13 +1139,17 @@ def check_step2():
 # of l's way (Boaz: "a move that makes one tile not block the other").
 STEP2_TWO = "Dw2 l Dw l"
 
-# ---- step 2 as one list (Boaz, 2026-12-21): the reader goes down the pictures, does the first that
-# matches with its red outlines clear, then looks again from Picture 1. "up": the picture puts a tile up;
-# "clear": no tile goes up, it moves a tile so a picture above can work (measured on real cubes,
-# tools/bandaged-5x5/step2_list_search.py). (number, kind, short title, [(alg id, moves, make)]):
-# make = the picture's cube from solved; None = the moves undone from solved. The first id is drawn.
-# The list's gaps, closed 2026-12-21 (tools/bandaged-5x5/step2_list_search.py stuck / make): on real
-# cubes the list got stuck where Picture 3's or Picture 5's tile had the place behind full. The same
+# ---- step 2 on the page (Boaz, 2026-12-22/23): one recipe of four loops (colour, side in front, Dw, source in
+# front) and 11 cases in three colours. "green": the tile goes up, nothing comes down; "blue": the tile only turns;
+# "grey": the last to try (one up and one down, or the tile only turns). STEP2_LIST: (number, colour, title,
+# [(alg id, moves, make)]): make = the picture's cube from solved (None = the moves undone); the second alg is the mirror.
+# What must be free, occupied or empty is each alg's check in conditions.py, which is also what the picture draws
+# (figures.list_fig). Rows written by tools/bandaged-5x5/step2_to_guide.py from the agreed preview page.
+# From every position a real cube can reach, a case fits and no circle is possible (tools/bandaged-5x5/step2_every_way.py).
+# The list before it (11 pictures, top to bottom; on main until 2026-12-23) is in git at commit fbce0dd.
+
+# Off the page since 2026-12-23, kept for algs.json: the older list's gaps, closed 2026-12-21
+# (tools/bandaged-5x5/step2_list_search.py stuck / make): on real cubes the older list got stuck where Picture 3's or Picture 5's tile had the place behind full. The same
 # moves work there: the tile goes up into the front place, the tile behind comes down (clears the
 # way). And two tiles flat on yellow in one column, both places of that column empty: l' / r puts
 # the one at the back edge up into the back place.
@@ -1152,39 +1157,40 @@ STEP2_GAPS = {"full-standing-R": "Dw2 r2", "full-standing-L": "Dw2 l2",
               "full-flat-R": "r", "full-flat-L": "l'",
               "two-yellow-L": "l'", "two-yellow-R": "r"}
 STEP2_LIST = [
-    ("1", "up", "Flat on white, under the place",
-     [("s2-flat-R", "Fw d Fw'", None), ("s2-flat-L", "Fw' d' Fw", None)]),
-    ("2", "clear", "Flat on yellow, the front place full",
-     [("s2-yellow-L", "l", "l Fw2 r' Fw2 l'"), ("s2-yellow-R", "r'", "r' Fw2 l Fw2 r")]),
-    ("3", "up", "Standing, the place behind empty",
-     [("s2-p1-standing-R", "Dw2 r2", None), ("s2-p1-standing-L", "Dw2 l2", None)]),
-    ("4", "up", "Standing",
-     [("s2-standing-R", "r Dw2 r' Dw2 r'", None), ("s2-standing-L", "l' Dw2 l Dw2 l", None)]),
-    ("5", "up", "Flat on white, the place behind empty",
-     [("s2-p1-flat-L", "l'", None), ("s2-p1-flat-R", "r", None)]),
-    ("6", "up", "Lying across the front, at an edge",
-     [("s2-unblock-lying-L", "Lw' f Lw", None), ("s2-unblock-lying-R", "Rw f' Rw'", None)]),
-    ("7", "clear", "Standing right under the place",
-     [("s2-unblock-stand-L", "Fw' d Fw", "y2 Lw Fw' r Fw Lw' y2 Dw' Fw' d' Fw"),
-      ("s2-unblock-stand-R", "Fw d' Fw'", "y2 Rw' Fw l' Fw' Rw y2 Dw Fw d Fw'")]),
-    ("8", "clear", "Lying at an edge, Picture 6 blocked",
-     [("s2-unblock-wide-L", "Rw' Fw l Fw' Rw", "y2 F d F' y2 Rw' Fw l' Fw' Rw"),
-      ("s2-unblock-wide-R", "Lw Fw' r' Fw Lw'", "y2 F' d' F y2 Lw Fw' r Fw Lw'")]),
-    ("9", "clear", "Standing, the place behind full",
-     [("s2-full-standing-R", "Dw2 r2", "r Dw2 r Dw2 r'"), ("s2-full-standing-L", "Dw2 l2", "l' Dw2 l' Dw2 l")]),
-    ("10", "clear", "Flat on white, the place behind full",
-     [("s2-full-flat-L", "l'", "Fw' d Fw"), ("s2-full-flat-R", "r", "Fw d' Fw'")]),
-    ("11", "up", "Two tiles flat on yellow, in one column",
-     [("s2-two-yellow-L", "l'", "l' Dw2 l' Dw2 l Dw2 l"), ("s2-two-yellow-R", "r", "r Dw2 r Dw2 r' Dw2 r'")]),
+    ("1", "green", "Standing, the opposite is occupied",
+     [("s2-standing-R", "r Dw2 r' Dw2 r'", "r Dw2 r Dw2 r'"),
+      ("s2-standing-L", "l' Dw2 l Dw2 l", "l' Dw2 l' Dw2 l")]),
+    ("2", "green", "Standing, both are free",
+     [("s2-p1-standing-R", "Dw2 r2", "r Dw2 r Dw2 r' r"),
+      ("s2-p1-standing-L", "Dw2 l2", "l' Dw2 l' Dw2 l l'")]),
+    ("3", "green", "Flat on white, the opposite is occupied",
+     [("s2-flat-R", "Fw d Fw'", "r Dw2 r' Dw2 r'"),
+      ("s2-flat-L", "Fw' d' Fw", "l' Dw2 l Dw2 l")]),
+    ("4", "green", "Flat on white, both are free",
+     [("s2-p1-flat-R", "r", "r Dw2 r' Dw2 r' y2 l' Dw2 l Dw2 l y2"),
+      ("s2-p1-flat-L", "l'", "l' Dw2 l Dw2 l Dw2 l2 Dw2")]),
+    ("5", "green", "Flat on white, another back slot is free",
+     [("s2-flat-other-R", "Fw2 l Fw2", "r Dw2 r Dw2 r' Dw Fw2 l' Fw2 Dw2"),
+      ("s2-flat-other-L", "Fw2 r' Fw2", "l' Dw2 l' Dw2 l Dw y2 Fw' d Fw y2 Dw2")]),
+    ("6", "green", "Lying across, the opposite is free or occupied",
+     [("s2-unblock-lying-R", "Rw f' Rw'", "Rw f Rw'"),
+      ("s2-unblock-lying-L", "Lw' f Lw", "y Fw' d' Fw y'")]),
+    ("7", "green", "Lying across, the back slot is free",
+     [("s2-unblock-wide-R", "Lw Fw' r' Fw Lw'", "y Rw' Fw l Fw' Rw y'"),
+      ("s2-unblock-wide-L", "Rw' Fw l Fw' Rw", "y' Lw Fw' r' Fw Lw' y")]),
+    ("8", "green", "Flat on yellow, both are free",
+     [("s2-yellow-over-R", "r", "Dw2 r' Dw2"),
+      ("s2-yellow-over-L", "l'", "Dw2 l Dw2")]),
+    ("9", "blue", "Standing",
+     [("s2-turn-standing-R", "Lw2 Dw2 Lw Dw2 Lw2", "Dw2 y2 r Dw2 r Dw2 r' y2 Dw2"),
+      ("s2-turn-standing-L", "Rw2 Dw2 Rw' Dw2 Rw2", "l' Dw2 l' Dw2 l")]),
+    ("10", "grey", "Flat on yellow, the opposite tile comes down",
+     [("s2-yellow-swap-R", "r", "l' Dw2 l' Dw2 l r Dw2 r Dw2 r' Dw'"),
+      ("s2-yellow-swap-L", "l'", "r Dw2 r Dw2 r' y' Lw' f' Lw y")]),
+    ("11", "grey", "Lying across",
+     [("s2-turn-lying-R", "Lw2 Dw2 Lw Dw2 Lw2", "Dw' y' Lw' f' Lw y Dw"),
+      ("s2-turn-lying-L", "Rw2 Dw2 Rw' Dw2 Rw2", "Dw Fw d Fw' Dw'")]),
 ]
-
-
-# Removed 2026-12-22 (Boaz): Picture 7a (a tile lying on the side face at the back, Fw d' Fw' /
-# Fw' d Fw: the same case as Picture 6 after a y turn, and Picture 6 is never blocked when 7a is
-# free) and Picture 9 (s2-two, Dw2 l Dw l: the two-tiles-down case made for his own cube). 7b is
-# now Picture 7, 10-12 are 9-11.
-# pictures drawn for one side only (the other side is its mirror)
-STEP2_LIST_ONE_DRAWING = {"2": "s2-yellow-L"}
 
 
 def step2_list_cube(moves, make):
@@ -1529,27 +1535,44 @@ STEP2_FIG_MIRROR = {
 
 
 def check_step2_list():
-    """Every list picture: its cube keeps the yellow layer, its moves are free there, keep the yellow
-    layer, and put a tile up ("up") or none ("clear"); the alg's own check holds (algs.json)."""
+    """Every step 2 case on the page: its picture's cube keeps the yellow layer, fits the case's own check (algs.json),
+    its moves are free there, keep the yellow layer, and do what the colour says. And its red outlines ("not tile")
+    are exactly the spots where another long tile blocks the moves, each spot tried alone (left out: spots the tile
+    itself touches, and the corner tiles of step 1)."""
     import solve_test as T          # its conditions reader; imported here (it imports this module)
     top = [p for p in POSITIONS if p[1] == 2 and kind(p) in ("corner", "midge")]
     ok_top = lambda st: all(st[i] == i for p in top for i in PIECE_ST[p])  # noqa: E731
-    ups = lambda st: sum(1 for v in tile_places(st).values() if v)  # noqa: E731
+    ups = lambda st: {h for h, v in tile_places(st).items() if v}  # noqa: E731
+    at = lambda w: frozenset(grid_sticker(c[0], int(c[1]), int(c[2]))[0] for c in w.split()[-2:])  # noqa: E731
+    spots = [(w, x) for w in POSITIONS if kind(w) == "wing" for x in POSITIONS
+             if kind(x) == "x" and sum(abs(a - b) for a, b in zip(w, x)) == 1]
     n = 0
-    for num, kd, _, algs in STEP2_LIST:
+    page = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "index.html"), encoding="utf-8").read()
+    for num, colour, _, algs in STEP2_LIST:
         for cid, moves, make in algs:
+            # the solver may only use what the reader can see: every move has its own drawing on the page
+            assert f'src="img/s2l-{num}-{cid}.svg' in page, f"Case {num}: {cid} has moves but no drawing"
             assert T.BY_ID[cid]["moves"] == moves, cid
             before = step2_list_cube(moves, make)
             assert ok_top(before) and legal(moves, before, BARS), (num, cid)
             after = run(moves, before)
             assert ok_top(after), (num, cid)
-            gain = ups(after) - ups(before)
-            assert (gain >= 1) if kd == "up" else (gain == 0), (num, cid, gain)
             chk = T.BY_ID[cid]["conditions"]["check"]
             assert T.holds(before, chk), (num, cid)
+            own, red = at(next(w for w in chk if w.startswith("tile"))), {at(w) for w in chk if w.startswith("not tile")}
+            for w, x in spots:
+                if not own & {w, x} and not (w[1] == 1 and abs(w[0]) == abs(w[2]) == 2):
+                    assert legal(moves, SOLVED, [(w, x)]) == ({w, x} not in red), (num, cid, w, x)
+            was, now = ups(before), ups(after)
+            if colour == "green":           # one more up, and every tile that was up still is
+                assert len(now) == len(was) + 1 and was < now, (num, cid)
+            elif any(w.startswith("empty") for w in chk):       # grey: one up, one down
+                assert colour == "grey" and len(now) == len(was) and len(now - was) == 1, (num, cid)
+            else:                           # the tile only turns
+                assert was == now, (num, cid)
             n += 1
-    print(f"ok  step 2 list: {len(STEP2_LIST)} pictures, {n} moves: each free on its picture, yellow kept, "
-          "'puts a tile up' / 'clears the way' as labelled")
+    print(f"ok  step 2: {len(STEP2_LIST)} cases, {n} sequences: each fits and is free on its picture, yellow kept, "
+          "the red outlines are exactly what blocks, green / blue / grey do what they say")
 
 
 def check_step2_fig():

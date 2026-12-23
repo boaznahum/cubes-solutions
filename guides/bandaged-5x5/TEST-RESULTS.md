@@ -2,7 +2,21 @@
 
 Results of the "Bandaged cube the watcher" session, 2026-12-21. Every number is from a script in this repository; rerun it to check. Use these numbers as the **baseline** when you try a different approach to a step: run the same script, same seeds, and compare.
 
-## Latest: step 2 as 11 pictures (old 7a and 9 removed)
+## Latest: step 2 as 11 pictures, with the Picture 7 rule
+
+On `main` 722aca3, cases version 0e12ca53 (62 algs on the page). Picture 7 (s2-unblock-stand-L/R) is not played when its moves only take four tiles round. Same tests as below.
+
+| Run | Cubes | Finished | Loop / stuck | Blocked turn |
+|---|---|---|---|---|
+| Step 2 list, `step2_list_search.py stuck 5000 <seed>`, seeds 1, 2, 3 | 15000 | **15000** | 0 | — |
+| Step 2 list, other reader choices, `test "<page order>" 5000 1` (2 tries each) | 10000 | **10000** | 0 | — |
+| Whole guide, `solve_test.py 5000 --seed 1` | 5000 | **5000** | 0 | 0 |
+| Whole guide, `solve_test.py 5000 --seed 2` | 5000 | **5000** | 0 (`full:2:3771` now solves) | 0 |
+| Cubes with all tiles up, seeds 1 and 2 | 10000 | **10000** | 0 | 0 |
+
+Whole guide, real scrambles: 328-642 turns, mean 491.
+
+## Step 2 as 11 pictures, before the Picture 7 rule (90cb79d7)
 
 On `main` e231af5, cases version 90cb79d7 (62 algs on the page). Page step order: 1 yellow layer, 2 long tiles up, 3 long tiles home, 4 yellow centres, 5 finish the 3x3, 6a side edges, 6b white edges, 6c last centres. Only the page's algs, each where its check holds; step 1 = the linked beginner guide; step 2 follows the page's list (first picture that matches with no turn blocked, then look again from Picture 1; a loop counts as stuck).
 

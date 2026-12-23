@@ -379,39 +379,30 @@ def greedy(r, step, score, keep, goal, limit=40, trailing=()):
 
 
 
-def step2_order():
-    """The page's step 2 list, top to bottom (model.STEP2_LIST; a mirror pair is one picture)."""
-    out = []
-    for _, _, _, opts in m.STEP2_LIST:
-        out += [c for c, _, _ in opts if c not in out]
-    return out
-
-
 def step2(r, limit=60):
-    """Step 2 as the page tells it (Boaz, 2026-12-21: one list): play the first picture from the
-    top that matches (its check holds in some hold and set-up) with no turn blocked, then look again
-    from Picture 1. Stuck if nothing matches, or if the cube comes back to a position (a loop)."""
-    order = [c for c in step2_order() if c in ALLOWED_IDS]
+    """Step 2 as the page's recipe tells it (Boaz, 2026-12-22): colour (green, blue, grey), side in front (y), Dw,
+    source in front; the first case that fits (its check holds: free slot, tile, slot with the thin line, no tile in a
+    red outline) is played, then again from green. The page shows everything that decides, so a fit whose turn is
+    blocked is a FAIL; no fit at all, or a position that comes back (a loop), is stuck."""
+    colour = {cid: c for _, c, _, algs in m.STEP2_LIST for cid, _, _ in algs if cid in ALLOWED_IDS}
     seen = {r.st}
     for _ in range(limit):
         if not down(r.st):
             return
-        by = {}
-        for cid, seq in candidates(r.st, "2"):
-            by.setdefault(cid, []).append(seq)
-        for cid in order:
-            ok = [q for q in by.get(cid, ()) if m.legal(q, r.st, m.BARS)]
-            if ok:
-                r.play(ok[0], "2", [cid])
-                if not yellow_ok(r.st):
-                    raise Fail(f"step 2: {cid} broke the yellow layer")
-                if r.st in seen:
-                    raise Stuck(f"step 2: the list loops ({len(down(r.st))} tiles down)")
-                seen.add(r.st)
-                break
-        else:
-            raise Stuck(f"step 2: no picture of the list matches ({len(down(r.st))} tiles down)")
-    raise Stuck("step 2: the list does not end")
+        fits = [x for x in candidates(r.st, "2") if x[0] in colour]       # in the recipe's order: side, Dw, case
+        fits = [x for c in ("green", "blue", "grey") for x in fits if colour[x[0]] == c]
+        if not fits:
+            raise Stuck(f"step 2: no case fits ({len(down(r.st))} tiles down)")
+        cid, seq = fits[0]
+        if not m.legal(seq, r.st, m.BARS):
+            raise Fail(f"step 2: {cid} fits but a turn is blocked")
+        r.play(seq, "2", [cid])
+        if not yellow_ok(r.st):
+            raise Fail(f"step 2: {cid} broke the yellow layer")
+        if r.st in seen:
+            raise Stuck(f"step 2: the recipe loops ({len(down(r.st))} tiles down)")
+        seen.add(r.st)
+    raise Stuck("step 2: the recipe does not end")
 
 
 def step4(r):
