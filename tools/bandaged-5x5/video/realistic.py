@@ -106,8 +106,9 @@ def cubes(pic, K):
             yield from cubes(p, K)
         return
     sc, move, part = pic.args
-    yield cube_key(K, sc["state"], sc["colour"], move, part, sc["new"], sc["extra"], sc["shadow"])
-    for c in (sc["goal"], sc["inset"]):
+    if not sc["big"] and not sc["row"]:
+        yield cube_key(K, sc["state"], sc["colour"], move, part, sc["new"], sc["extra"], sc["shadow"])
+    for c in (sc["goal"], sc["inset"], *sc["row"]):
         if c:
             yield cube_key(K, c["state"], c["colour"], new=c.get("new", ()), extra=c.get("extra", ()),
                            shadow=c.get("shadow", 0.0))

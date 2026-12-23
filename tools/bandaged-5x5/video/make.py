@@ -43,11 +43,15 @@ LEFT, RIGHT = (345, 325, 40), (935, 325, 40)      # split in two: the cube, and 
 BESIDE, SMALL = (545, 325, 42), (1080, 250, 22)   # the goal shrunk, the cube beside it
 SHADOWED = (640, 283, 29)                 # the cube with its shadow faces (left, back, bottom) round it
 SHADOWED2, INSET = (395, 283, 29), (1010, 245, 20)      # the same with the guide's picture beside it
+BOARDED = (325, 287, 29)                   # the same with the recipe and the case at the right
 INSET6 = (1040, 262, 26)                  # step 6: no shadow faces, so both are bigger
 SHADOW_D = 4.6                            # how far out they float, as in the guide's step 2 pictures
 C30 = math.cos(math.radians(30))
 YTEXT = "y: the whole cube turned like U, round the yellow-white axis: the right face comes to the front"
 
+RECIPE = (("Colour", "green, blue, grey"), ("Side", "y"), ("Dw", "four positions"), ("Source", "does its case fit?"))
+TINT = {"green": "#1a7f37", "blue": "#1f5fd6", "grey": "#6d6b64"}        # the guide's colours of the cases
+MARK = {"free": "#00b8e6", "red": "#e3001b", "yes": "#00b8e6", "no": "#e3001b"}
 COLOURS = {"big3x3": {p for p in M.POSITIONS if M.kind(p) in ("corner", "midge", "centre")}, "all": set(M.POSITIONS), "none": set(), "yellow": G.YELLOW_LAYER, "step1": G.YELLOW_LAYER, "step2": G.TILES_KEEP,
            "step3": G.TILES_KEEP, "step4": G.STEP5A_SHOW, "step5": G.STEP4_KEEP | G.STEP5A_SHOW, "step6a": G.STEP5B_SHOW,
            "step6b": G.STEP5C_SHOW, "step6c": set(M.POSITIONS)}      # the pieces in colour, by where they belong
@@ -219,13 +223,23 @@ def draw_cube(d, state, colour, move=None, part=0.0, new=(), place=ONE, label=""
                         q.append(proj(c))
                     d.line(q, fill=BODY, width=round(s * 0.26 * SS))
     orange(outline)
-    for fill, cells in () if move else marks:      # a two-cell shape, on every face it shows on
+    for fill, cells, *only in () if move else marks:      # a two-cell shape, on every face it shows on, or only on one (see outlines())
         for n in ((1, 0, 0), (0, 1, 0), (0, 0, 1), (-1, 0, 0), (0, -1, 0), (0, 0, -1)):
             k = [i for i in range(3) if n[i]][0]
             on = [p for p in cells if p[k] == 2 * n[k]]
+            if only and only[0] and M.FACE_OF[n] != only[0]:
+                continue
             if on and (sum(n) > 0 or shadow):
                 off = RAISED if sum(n) > 0 else shadow - RAISED
                 q = [proj([x + off * m for x, m in zip(c, n)]) for c in tile_quad(on, n)]
+                if only and only[1] != "bold":           # thin: a red outline to check; full or dashed: the second slot
+                    kind = only[1]
+                    d.line(q + q[:2], fill="#ffffff", width=round(s * (0.2 if kind == "thin" else 0.3) * SS), joint="curve")
+                    if kind == "dashed":
+                        dashes(d, q, fill, round(s * 0.13 * SS), s * SS * 0.28)
+                    else:
+                        d.line(q + q[:2], fill=fill, width=round(s * (0.11 if kind == "thin" else 0.13) * SS), joint="curve")
+                    continue
                 d.line(q + q[:2], fill="#ffffff", width=round(s * 0.36 * SS), joint="curve")
                 d.line(q + q[:2], fill=fill, width=round(s * 0.2 * SS), joint="curve")
     for a, b in () if move else arrows:    # from tile to tile, bowed upwards
@@ -252,6 +266,13 @@ def draw_cube(d, state, colour, move=None, part=0.0, new=(), place=ONE, label=""
                           fill=fill)
 
 
+def dashes(d, q, fill, width, step):
+    for (x0, y0), (x1, y1) in zip(q, q[1:] + q[:1]):
+        n = max(1, round(math.hypot(x1 - x0, y1 - y0) / step / 2)) * 2 + 1
+        for i in range(0, n, 2):
+            d.line([(x0 + (x1 - x0) * k / n, y0 + (y1 - y0) * k / n) for k in (i, i + 1)], fill=fill, width=width)
+
+
 def tile_side(face, side):
     """The middle of a long tile's place on a side face, and the way that face looks."""
     w = G.place_wing(face, side)
@@ -267,6 +288,107 @@ def frame(sc, move=None, part=0.0):
     return functools.partial(render, {**sc, "goal": sc["goal"] and dict(sc["goal"])}, move, part)
 
 
+def chip(d, x, y, words, f, fill, ink="#ffffff"):
+    """Words on a small coloured plate, left middle at (x, y); returns where it ends."""
+    w = d.textlength(words, font=f) / SS
+    d.rounded_rectangle([x * SS, (y - 13) * SS, (x + w + 16) * SS, (y + 13) * SS], 13 * SS, fill=fill)
+    d.text(((x + 8) * SS, y * SS), words, font=f, fill=ink, anchor="lm")
+    return x + w + 16
+
+
+def board(d, sc):
+    """The recipe, always at the same place, its line at work lit."""
+    x0, y0, x1, y1 = 925, 78, 1262, 214
+    d.rounded_rectangle([x0 * SS, y0 * SS, x1 * SS, y1 * SS], 10 * SS, fill="#ffffff", outline="#8d8b84", width=2 * SS)
+    f, b = font(18), font(18, True)
+    for i, (name, words) in enumerate(RECIPE, 1):
+        y, lit = y0 + 4 + 32 * (i - 0.5), i == sc["board"]
+        if lit:
+            d.rounded_rectangle([(x0 + 5) * SS, (y - 15) * SS, (x1 - 5) * SS, (y + 15) * SS], 7 * SS, fill="#ffdf9e")
+        d.text(((x0 + 14) * SS, y * SS), f"{i}  {name}", font=b, fill=INK, anchor="lm")
+        if i > 1:
+            d.text(((x0 + 112) * SS, y * SS), words, font=f, fill=INK, anchor="lm")
+            continue
+        x = x0 + 112
+        for c in ("green", "blue", "grey"):
+            if c == sc["tint"]:
+                x = chip(d, x - 6, y, c, b, TINT[c]) + 10
+            else:
+                d.text((x * SS, y * SS), c, font=f, fill=MUTED, anchor="lm")
+                x += d.textlength(c, font=f) / SS + 14
+
+
+def wrapped(d, words, f, wide):
+    rows = [""]
+    for w in words.split():
+        if d.textlength(f"{rows[-1]} {w}".strip(), font=f) > wide * SS:
+            rows.append("")
+        rows[-1] = f"{rows[-1]} {w}".strip()
+    return rows
+
+
+def case_name(d, cid, x, y, wide):
+    """The number, the rank and the title of a case, as in the guide."""
+    import step2_cases
+    c = step2_cases.CASES[cid]
+    d.ellipse([x * SS, (y - 17) * SS, (x + 34) * SS, (y + 17) * SS], fill=TINT[c["colour"]])
+    d.text(((x + 17) * SS, y * SS), c["num"], font=font(21, True), fill="#ffffff", anchor="mm")
+    rank, f = font(15, True), font(19, True)
+    w = d.textlength(c["rank"], font=rank) / SS
+    if wide > 400:                         # all in one row
+        d.text(((x + 44) * SS, y * SS), c["title"], font=f, fill=INK, anchor="lm")
+        at = x + 44 + d.textlength(c["title"], font=f) / SS + 12
+    else:
+        for i, row in enumerate(wrapped(d, c["title"], f, wide)):
+            d.text((x * SS, (y + 34 + 24 * i) * SS), row, font=f, fill=INK, anchor="lm")
+        at = x + 44
+    d.rounded_rectangle([at * SS, (y - 12) * SS, (at + w + 16) * SS, (y + 12) * SS], 12 * SS, outline=BODY, width=SS)
+    d.text(((at + 8) * SS, y * SS), c["rank"], font=rank, fill=BODY, anchor="lm")
+
+
+@functools.lru_cache(12)
+def guide_picture(cid, w, h):
+    """The guide's own picture, as big as fits."""
+    im = Image.open(os.path.join(HERE, "guide-pictures", cid + ".png")).convert("RGB")
+    k = min(w * SS / im.width, h * SS / im.height)
+    return im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)
+
+
+def card(im, d, cid, x0, y0, x1, y1, name=False):
+    """The guide's picture on a white card."""
+    import step2_cases
+    d.rounded_rectangle([x0 * SS, y0 * SS, x1 * SS, y1 * SS], 12 * SS, fill="#ffffff",
+                        outline=TINT[step2_cases.CASES[cid]["colour"]], width=3 * SS)
+    top = y0 + 48 if name else y0 + 8
+    if name:
+        case_name(d, cid, x0 + 14, y0 + 28, x1 - x0)
+    p = guide_picture(cid, x1 - x0 - 24, y1 - top - 8)
+    im.paste(p, (round((x0 + x1) / 2 * SS - p.width / 2), round((top + y1 - 8) / 2 * SS - p.height / 2)))
+
+
+def outlines(cid, state=None):
+    """The guide's outlines of this case as marks; with the cube, the red ones that are taken stand out."""
+    import step2_cases
+    c, loc = step2_cases.CASES[cid], M.where(state or M.SOLVED)
+    lie = {frozenset((loc[p], loc[q])) for p, q in M.EDGE_TILES} if state else set()
+    red = [(MARK["red"], at, *((None, "bold") if frozenset(at) in lie else (face, "thin"))) for face, at in c["red"]]
+    red.sort(key=lambda m: m[3] == "bold")
+    out = []
+    if c["thin"]:
+        kind, (face, at) = c["thin"]
+        out.append((INK, at, face, "dashed" if kind == "alsofree" else "full"))
+    if c["free"]:
+        out.append((MARK["free"], c["free"][1]))
+    return tuple(out + red)
+
+
+def source(state, cid):
+    """The pieces of the long tile that lies where this case has its source."""
+    import step2_cases
+    loc, at = M.where(state), set(step2_cases.CASES[cid]["tile"][1])
+    return next((t for t in M.EDGE_TILES if {loc[p] for p in t} == at), None)
+
+
 def render(sc, move, part):
     im = Image.new("RGB", (W * SS, H * SS), BG)
     if REAL:
@@ -279,8 +401,25 @@ def render(sc, move, part):
             d.text((600 * SS, (325 + 76 * (i - (len(rows) - 1) / 2)) * SS), ln, font=F_CARD, fill=INK, anchor="lm")
     else:
         centred(d, 42, sc["title"], F_TITLE)
-    draw_cube(d, sc["state"], sc["colour"], move, part, sc["new"], sc["place"], lines=sc["lines"],
-              shadow=sc["shadow"], extra=sc["extra"], marks=sc["marks"], arrows=sc["arrows"])
+    if sc["board"]:
+        board(d, sc)
+    if sc["big"]:                          # the guide's pictures instead of the cube: one, or two side by side
+        if len(sc["big"]) == 1:
+            card(im, d, sc["big"][0], 30, 80, 905, 604, True)
+        else:
+            card(im, d, sc["big"][0], 18, 226, 633, 604, True)
+            card(im, d, sc["big"][1], 647, 226, 1262, 604, True)
+    if sc["pic"]:                          # the guide's picture beside the cube
+        case_name(d, sc["pic"], 662, 98, 250)
+        card(im, d, sc["pic"], 655, 224, 1262, 562)
+    for c in sc["row"]:                    # small cubes in a row, words under each
+        below = c["below"].split("/")
+        draw_cube(d, **{k: v for k, v in c.items() if k != "below"})
+        for i, words in enumerate(below):
+            d.text((c["place"][0] * SS, (c["place"][1] + 150 + 32 * i) * SS), words, font=font(23, not i), fill=INK, anchor="mm")
+    if not sc["big"] and not sc["row"]:
+        draw_cube(d, sc["state"], sc["colour"], move, part, sc["new"], sc["place"], lines=sc["lines"],
+                  shadow=sc["shadow"], extra=sc["extra"], marks=sc["marks"], arrows=sc["arrows"])
     if sc["goal"]:
         draw_cube(d, **sc["goal"])
     if sc["inset"]:
@@ -288,8 +427,8 @@ def render(sc, move, part):
     if sc["moves"]:                        # the moves, the one being done in blue
         gap, n = 14 * SS, len(sc["moves"])
         ws = [d.textlength(t, font=F_MOVE) for t in sc["moves"]]
-        mid, y = (1010, 490 if sc["inset"] else 430) if sc["shadow"] else (W / 2, 578)     # the bottom face needs the room under the cube
-        wide = sum(ws) + gap * (n - 1) > 2 * (W - 40 - mid) * SS           # too wide for its place: two rows
+        mid, y = (958, 588) if sc["board"] or sc["pic"] else (1010, 490 if sc["inset"] else 430) if sc["shadow"] else (W / 2, 578)     # the bottom face needs the room under the cube
+        wide = not sc["board"] and sum(ws) + gap * (n - 1) > 2 * (W - 40 - mid) * SS           # too wide for its place: two rows
         for row in ([range((n + 1) // 2), range((n + 1) // 2, n)] if wide else [range(n)]):
             x = (2 * mid * SS - sum(ws[i] for i in row) - gap * (len(row) - 1)) / 2
             for i in row:
@@ -329,9 +468,15 @@ def outlined(words, state):
         if words[1] == "todo":
             return {p for p in M.TOP_CENTRES if loc[p][1] != 2}
         return {p for p in M.POSITIONS if loc[p] in M.TOP_CENTRES and M.kind(p) == words[1]}
+    if words[0] == "tile":                 # step 2: the long tile that lies there ("tile F41 F42")
+        import step2_cases
+        at = set(step2_cases.cells(" ".join(words[1:]))[1])
+        return set(next(t for t in M.EDGE_TILES if {loc[p] for p in t} == at))
     if words == ["tiles"]:                 # every long tile
         return {p for b in M.BARS for p in b}
     if words[0] == "tiles":                # the long tiles left or right of centre, or on a wrong face
+        if words[1] == "eight":            # step 2: its 8 long tiles
+            return set(G.EDGE_TILE)
         if words[1] == "down":             # step 2: the ones not up yet
             up = M.tile_places(state)
             return {p for t in M.EDGE_TILES if up[M.tile_place(t[0])] is None for p in t}
@@ -369,6 +514,10 @@ def start(what):
         sys.path.insert(0, os.path.join(HERE, ".."))
         import step2_photo_cube
         return step2_photo_cube.build([t.strip() for t in what[len("tiles "):].split(";")])
+    if what.startswith("step2 "):          # the scramble full:1:48 with step 1 done, as step2_video_cases.py holds it
+        import step2_cases
+        _, i, *turns = what.split()
+        return M.run(" ".join(turns), step2_cases.after_step1(i))
     if what.startswith("cube "):           # the real cube of a picture, then these turns
         _, cid, *turns = what.split()
         return M.run(" ".join(turns), real_cube(cid)) if turns else real_cube(cid)
@@ -392,13 +541,17 @@ def start(what):
 
 
 def real_cube(cid):
-    """The real cube of step2_cubes.txt, step3_cubes.txt or step4_cubes.txt for this picture (or "blocked"), held as in the picture."""
-    for name in ("step2_cubes.txt", "step3_cubes.txt", "step4_cubes.txt", "step6_cubes.txt"):
+    """The real cube of step3_cubes.txt, step4_cubes.txt or step6_cubes.txt for this picture, held as in the picture; of
+    step 2: "1-R:2", "red-1-R" (see step2_cases.py)."""
+    import step2_cases
+    if step2_cases.cube(cid):
+        return start(step2_cases.cube(cid))
+    for name in ("step3_cubes.txt", "step4_cubes.txt", "step6_cubes.txt"):
         for ln in open(os.path.join(HERE, name), encoding="utf-8"):
             name, _, scramble, moves = ln.strip().split(" ", 3)
             if name == cid:
                 return start(f"{scramble} {moves.partition(' ; ')[0]}")
-    sys.exit(f"no real cube {cid!r} in step2_cubes.txt, step3_cubes.txt or step4_cubes.txt")
+    sys.exit(f"no real cube {cid!r}")
 
 
 def match_swap(sc, cid):
@@ -463,38 +616,23 @@ def match_small(sc, cid):
                        marks=sc["marks"], label="In the guide")
 
 
-def match(sc, cid):
-    """The guide's picture cid (7-L: the empty place is left of centre) small beside the cube; on the cube, the same tiles in orange, the same empty
-    places in light blue, and in red any tile that lies in one of the picture's red spots."""
+def match(sc, cid, fits=True):
+    """The guide's picture of case 7-L (its slot left of the centre) beside the cube, and the same outlines on the cube.
+    fits=False: it only looks like that case; what is wrong must be something the reader can see."""
     if cid[:2] in ("6a", "6b", "6c"):
         return match_small(sc, cid)
     if cid[:2] in ("x-", "t-"):
         return match_centre(sc, cid)
     if cid[0] in "LRd":
         return match_swap(sc, cid)
-    num, _, side = cid.partition("-")
-    mv, make = next((o[1], o[2]) for n, _, _, opts in M.STEP2_LIST for o in opts if n == num and
-                    (not side or o[0].endswith("-" + side)))
-    pic = M.step2_list_cube(mv, make)
-    a, b = M.where(pic), M.where(M.run(mv, pic))
-    own = [t for t in M.EDGE_TILES if a[t[0]] != b[t[0]]]
-    flat = tuple(p for t in own for p in t)
-    spots = {frozenset((a[p], a[q])) for p, q in own}
-
-    def empty(st):
-        full = M.tile_places(st).values()
-        return [t for t in M.EDGE_TILES if M.tile_place(t[0]) not in full]
-    red = M.step2_blockers(pic, mv, own_tile=flat)
-    loc = M.where(sc["state"])
-    here = {frozenset((loc[p], loc[q])): (p, q) for p, q in M.EDGE_TILES}
-    if not spots & set(here):
-        sys.exit(f"the cube does not look like the picture {cid}")
-    sc["new"] = tuple(p for c in spots & set(here) for p in here[c])
-    sc["marks"] = tuple([("#00b8e6", t) for t in empty(sc["state"]) if t in empty(pic)] +
-                        [("#e3001b", c) for c in red if frozenset(c) in here])
-    sc["inset"] = dict(state=pic, colour="step1", extra=flat, new=flat, place=INSET, shadow=SHADOW_D,
-                       marks=tuple([("#e3001b", c) for c in red] + [("#00b8e6", t) for t in empty(pic)]),
-                       label=f"Picture {num} in the guide")
+    import step2_cases
+    bad, c = step2_cases.why_not(sc["state"], cid), step2_cases.CASES[cid]
+    if any(b.startswith("tile") for b in bad) or bool(bad) == fits:
+        sys.exit(f"case {cid}: the cube " + (f"breaks {bad}" if bad else "fits it"))
+    sc["new"], sc["marks"], sc["pic"], sc["tint"] = source(sc["state"], cid), outlines(cid, sc["state"]), cid, c["colour"]
+    sc["note"], sc["case"] = f"{step2_cases.URL}#step2-p{c['num']}", (cid, c["moves"] if fits else "")
+    if sc["board"]:
+        sc["board"] = 4
 
 
 @functools.lru_cache(None)
@@ -621,7 +759,8 @@ LOG = []                                  # (second, title / text / do, words): 
 
 def play(emit):
     sc = {"title": "", "text": "", "colour": "all", "state": M.SOLVED, "moves": [], "at": 0, "new": (), "place": ONE, "goal": None, "lines": False,
-          "shadow": 0.0, "extra": (), "marks": (), "inset": None, "note": "", "arrows": (), "card": ""}
+          "shadow": 0.0, "extra": (), "marks": (), "inset": None, "note": "", "arrows": (), "card": "",
+          "board": 0, "tint": "", "big": (), "pic": "", "row": (), "case": None, "hold": False}
     speed, secs, last, quiet = 0.6, 0.0, None, 0.0      # quiet: when the voice has finished its text
     SAID.clear()
     LOG.clear()
@@ -663,7 +802,7 @@ def play(emit):
             sc[cmd] = arg
             if cmd == "text":
                 sc["moves"] = []
-            if cmd != "title" and not sc["goal"] and not sc["extra"] and not sc["inset"]:
+            if cmd != "title" and not sc["goal"] and not sc["extra"] and not sc["inset"] and not sc["pic"] and not sc["hold"]:
                 sc["new"] = ()
                 sc["marks"] = sc["arrows"] = ()
         elif cmd == "go":                  # step 5: a piece and its place
@@ -676,15 +815,66 @@ def play(emit):
         elif cmd == "note":                # a small blue line above the subtitle, until the next note
             secs = finish()
             sc["note"] = arg
-        elif cmd in ("cube", "match", "alone"):      # see match(); alone: no picture beside the cube
+        elif cmd == "board":               # the recipe at the side: "on", "off", or the line at work, with its colour: "1 blue"
+            if arg in ("on", "off"):
+                secs = finish()
+                pa, pb = (SHADOWED, BOARDED) if arg == "on" else (BOARDED, SHADOWED)
+                if emit:
+                    film(emit, 0.8, lambda t: frame({**sc, "board": 0, "place": between(pa, pb, t)}))
+                secs += 0.8
+                before = frame({**sc, "board": 0, "place": pb})
+                sc["board"], sc["tint"], sc["place"] = 5 if arg == "on" else 0, "", pb
+                last = frame(sc)
+                secs += film(emit, 0.6, fade(before, last))
+            else:
+                line_no, _, tint = arg.partition(" ")
+                sc["board"], sc["tint"] = int(line_no), tint or sc["tint"]
+        elif cmd == "mark":                # step 2, on this cube: "free F14 F24", "full B12 B22", "dashed B12 B22", "source 1-R", "red ..."
+            kind, _, words = arg.partition(" ")
+            if kind == "source":
+                sc["new"] = source(sc["state"], words) or sys.exit(f"line {no}: no tile there")
+            else:
+                import step2_cases
+                face, at = step2_cases.cells(words)
+                up = {frozenset((M.where(sc["state"])[p], M.where(sc["state"])[q])) for p, q in M.EDGE_TILES}
+                if kind != "red" and (frozenset(at) in up) != (kind == "full"):
+                    sys.exit(f"line {no}: the slot {words} is not {kind}")
+                sc["marks"] += ((MARK["free"], at),) if kind == "free" else ((INK, at, None, kind),)
+        elif cmd in ("pic", "pair", "row"):      # the guide's pictures alone; four cubes "1-R Standing/cases 1, 2, 9 | 3-R ..."
             secs = finish()
             before = frame(sc)
-            sc["moves"], sc["extra"] = [], ()
+            sc["moves"], sc["pic"], sc["new"], sc["marks"], sc["case"], sc["big"], sc["row"] = [], "", (), (), None, (), ()
+            if cmd == "row":
+                items = [w.strip().split(" ", 1) for w in arg.split("|")]
+                sc["row"], sc["note"] = tuple(dict(state=real_cube(c), colour="all", new=source(real_cube(c), c.split(":")[0]), below=words,
+                                                   place=(W * (2 * i + 1) / 2 / len(items), 385, 23)) for i, (c, words) in enumerate(items)), ""
+            else:
+                import step2_cases
+                sc["big"] = tuple(arg.split())
+                c = step2_cases.CASES[sc["big"][0]]
+                sc["note"], sc["tint"] = f"{step2_cases.URL}#step2-p{c['num']}", c["colour"]
+            last = frame(sc)
+            secs += film(emit, 0.6, fade(before, last))
+        elif cmd in ("cube", "match", "nofit", "alone"):      # see match(); alone: no picture beside the cube
+            secs = finish()
+            before = frame(sc)
+            sc["moves"], sc["extra"], sc["big"], sc["row"], sc["case"] = [], (), (), (), None
             if cmd == "cube":
                 name, _, cid = arg.partition(" ")
-                sc["state"], arg = real_cube(name), cid or name
-            if cmd == "alone":
+                sc["state"], arg = real_cube(name), cid or name.partition(":")[0]
+            sc["hold"] = arg == "source"           # cube 2-L:3 source: no picture yet, only the source outlined, until match
+            if cmd == "alone" or sc["hold"]:
                 sc["new"], sc["marks"], sc["arrows"], sc["inset"], sc["place"] = (), (), (), None, SHADOWED if sc["shadow"] else ONE
+                if sc["pic"]:
+                    sc["pic"] = sc["note"] = ""
+                if sc["board"]:
+                    sc["place"] = BOARDED
+                    sc["board"] = 4 if sc["hold"] else sc["board"]
+                if sc["hold"]:
+                    sc["new"] = source(sc["state"], name.partition(":")[0].replace("red-", ""))
+            elif arg[0] in "123456789r" and arg[1:2] not in ("a", "b", "c"):       # a case of step 2
+                sc["place"], sc["shadow"] = BOARDED, SHADOW_D
+                match(sc, arg.replace("red-", ""), cmd != "nofit" and arg[0] != "r")
             else:
                 sc["place"], sc["shadow"] = (BESIDE, 0.0) if arg[:2] in ("6a", "6b", "6c") else (SHADOWED2, SHADOW_D)
                 match(sc, arg)
@@ -720,6 +910,7 @@ def play(emit):
             last = frame(sc) if emit else None
         elif cmd == "show":
             sc["state"], sc["moves"], sc["extra"], sc["marks"], sc["arrows"] = start(arg), [], (), (), ()
+            sc["big"], sc["row"], sc["case"], sc["new"] = (), (), None, () if sc["board"] else sc["new"]
         elif cmd == "speed":
             speed = float(arg)
         elif cmd == "wait":
@@ -735,6 +926,11 @@ def play(emit):
         elif cmd in ("do", "play"):
             if cmd == "do":
                 moves = sc["moves"] = arg.split()
+                if sc["case"] and sc["case"][1] != arg:
+                    sys.exit(f"line {no}: these are not the moves of case {sc['case'][0]}")
+                if sc["board"] and not sc["case"] and set(m[0] if m[0] == "y" else m[:2] for m in moves) - {"y", "Dw"}:
+                    sys.exit(f"line {no}: no case, so only y and Dw")
+                sc["case"] = None
                 sc["at"] = -1
                 LOG.append((secs, "do", arg))
                 secs = finish()            # first we say it (the moves already written), then we do it
@@ -749,6 +945,8 @@ def play(emit):
                         each[i] = round(FPS * (1.0 if mv[0] in "xz" or i >= len(moves) - 3 else 0.35))
             sc["marks"] = sc["arrows"] = ()
             for sc["at"], mv in enumerate(moves):
+                if sc["board"] and cmd == "do" and not sc["pic"]:      # looking for a case: y is line 2, Dw line 3
+                    sc["board"] = 2 if mv[0] == "y" else 3
                 if not M.allowed(sc["state"], mv, M.BARS):
                     sys.exit(f"{os.path.basename(SCRIPT)} line {no}: {mv} is blocked by a long tile")
                 n = each[sc["at"]]

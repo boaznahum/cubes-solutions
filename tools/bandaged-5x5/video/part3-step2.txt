@@ -1,248 +1,686 @@
-# Part 3: step 2, slowly. Edit, then run:  python3 make.py part3-step2.txt
-# cube ID = a real scrambled cube (step2_cubes.txt) that matches this picture of the guide, the picture beside it.
+# Part 3: step 2, slowly, a video that stands alone (Boaz, 2026-12-23). Edit, then run:  python3 make.py part3-step2.txt
+# cube 1-R:2 = the second real cube of case 1 in ../step2_video_cubes.txt, the guide's picture beside it. The cases: step2_cases.py.
+# The lines between "# only alone" and "# end" are not in the full video: python3 step2_short.py writes part3-step2-short.txt.
 # The links for under the video: part3-step2-links.txt.  All commands: README.md
 
 voice af_heart
 
+# only alone
 title Step 2: the long tiles up
 show solve_step1
-text Step 2, slowly. The yellow layer is done.
+card Bandaged 5x5 · Step 2|The long tiles up
+text This is step 2 of the bandaged 5x5 cube:|the long tiles up.
 wait 1
-text Goal: the other 8 long tiles up, next to yellow.|Any face will do: the next step sorts the colours.
+card off
+# end
+title Step 2: the long tiles up
+show solve_step1
+text The yellow layer is solved. That was step 1.
+wait 0.5
+text Goal: the 8 long tiles up, next to yellow.|Any face will do: step 3 sorts the colours.
 goal 2 step2 5 keep
-text On the right, grey doesn't matter yet.|On the left, the real cube. The tiles still down have an orange outline.
+text On the right, grey doesn't matter yet.|On the left, the tiles still down have an orange outline.
 wait 1
 goal off
 
-title The pictures are in the guide
-note boaznahum.github.io/cubes-solutions/guides/bandaged-5x5
-text Step 2 is one list of 11 pictures. You don't learn them by heart.|They are in the written guide. The links are under this video.
+title Everything is in the guide
+note boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/#step2
+text Everything here is in the written guide.|Open it next to your cube: the link is under this video.
 wait 1
-text Keep the guide open next to your cube.|In this video we show how to use each picture.
+text There are 11 cases. You don't have to learn them by heart.|The recipe is the same for all of them.
 wait 1
 note
 
-title The hidden faces
-text In step 2 we also need the three faces we can't see.
+title The words: long tile and slot
+show step2 48
+text A long tile is one of these 8.|The tiles of the corners and of the centre columns don't count.
+outline tiles eight
+wait 2
+text A slot is the place for one long tile:|in the top two rows, next to the centre.
+wait 0.5
+text This slot is free. The light blue outline is called cyan.
+mark free F14 F24
+wait 1.5
+text And this slot is occupied: a long tile stands in it.
+mark full F12 F22
+wait 1.5
+
+title The words: hidden faces and opposite
+text We also need the three faces we can't see.
 shadows on
 text Left, back and bottom float next to the cube.|We see them through the cube.
-wait 1
-text When a layer turns, watch the tiles move|between the cube and the hidden faces.
+wait 0.5
+text When a layer turns, the tiles travel|between the cube and the hidden faces.
 speed 1.5
 do Fw Fw'
+text Opposite is the slot straight across the cube,|on the opposite face: front and back, or left and right.
+mark free F14 F24
+mark dashed B12 B22
+wait 2.5
+text Two layers together have a w: Fw is the two front layers.|A small letter, like f, turns only the second layer.
+wait 0.5
+
+title The words: the source
+text The source is a long tile that is down.|In front, it can lie in four ways.
+row 1-R:2 It stands | 3-R:2 It lies flat on white | 6-R:2 It lies across | 8-R:2 It lies flat on yellow
+wait 0.5
+text It stands in the bottom two rows. It lies flat on white:|then only its end shows, in the bottom row.
+wait 0.5
+text It lies across the front, at one edge.|Or it lies flat on yellow, with its end at the front.
+wait 1
+
+title The recipe
+show step2 48
+alone
+board on
+text This is the recipe. It is the same for every case:|four loops, one inside the other.
+wait 0.5
+text One, the colour. First we look only at the green cases,|then the blue one, then the grey ones.
+board 1 green
+wait 0.3
+text Two, the side. Hold one side in front, yellow on top.
+board 2
+wait 0.3
+text Three, Dw: the bottom two layers.|There are four positions.
+board 3
+wait 0.3
+text Four, the source. Look at every long tile that is down|and shows in front. Does its case fit?
+board 4
+wait 0.5
+text If not, turn Dw and look again.
+speed 0.8
+do Dw
+text After four Dw positions, take the next side.
+do Dw Dw Dw
+text y turns the whole cube like U, round the yellow-white axis:|the right face comes to the front.
+do y
+text After four sides, take the next colour.
+board 1 blue
+wait 0.8
+text When a case fits, do its moves.|Then start again with green.
+board 1 green
+wait 0.5
+text Done when all 8 tiles are up.
+wait 0.8
+
+title The recipe: a first search
+show step2 48
+text Let's do one search. Green, this side in front.|A tile lies across the front. Does its case fit?
+board 4 green
+outline tile F41 F42
+wait 1
+text No. So we turn Dw. Now a tile stands in front.
+do Dw
+outline tile F54 F44
+wait 0.5
+text Its case doesn't fit either. We turn Dw again.
+do Dw
+outline tile F52 F42
+wait 0.5
+text Another tile stands in front. And here a case fits.
+match 2-R
+wait 1.5
+text How do we know that it fits?|For that we read the guide's picture.
+wait 0.5
 
 title How to read a picture
+pic 1-R
+text This is the picture of case 1 in the guide.|The cube before the moves, the moves, and the cube after.
+wait 1
+text Orange is the source, the tile that the moves take.|Cyan is the free slot. The tile goes there.
+wait 1
+text The thin line is a slot on the back. A full line: it must be occupied.|A dashed line: it must be free.
+wait 1
+text Red: a long tile that lies exactly here blocks the moves.|A tile that covers only one end doesn't count.
+wait 1
+text Now we find it on a real cube.
 cube 1-R
-text On the left is a real cube, in its real colours.|On the right is the picture from the guide.
+text This tile is the source. Then come three checks,|always in this order.
+wait 0.5
+text Cyan: free? Yes, no long tile stands there.
+wait 0.7
+text Thin line: as drawn? Yes, the opposite slot is occupied.
+wait 0.7
+text Red: all empty? Yes, no long tile lies in a red outline.
+wait 0.7
+text All three are yes. So case 1 fits.
+wait 0.7
+
+title When it doesn't fit
+cube red-1-R
+text Another cube. The source is right, cyan is free,|and the thin line is as drawn.
 wait 1
-text Light blue: an empty place, where a tile goes.|Orange: the tile that goes there. Find the same tile on your cube.
-wait 1
-text Red: a tile lying in one of these spots blocks the moves.|Look only at long tiles. The small pieces don't matter.
+text But here a long tile lies exactly in a red outline.|So it doesn't fit. Take the next source.
+wait 1.5
+
+title Green cases
+show step2 48
+alone
+text Now the green cases.|Green: a tile goes up, nothing comes down.
+board 1 green
 wait 1
 
-title Picture 1: flat on white, under the place
-text Picture 1: a tile lies flat on white, right under|the empty place, one end at the front edge.
-wait 0.5
-text Nothing lies in a red spot. So do the moves.|Small d turns only the second layer from the bottom.
+title Case 1: Standing, the opposite is occupied
+pic 1-R
+text Case 1. The tile stands in front,|on the other side of the centre from the free slot.
+wait 0.7
+text The opposite slot is occupied: the thin line is full.
+wait 0.7
+cube 1-R:2
+text Here is the tile, on a real cube.
+wait 0.7
+text Cyan: free? Thin line: as drawn? Red: all empty?
+wait 1.2
+text All yes. Small r turns only the second layer from the right.|Dw2 is the bottom two layers, twice.
+wait 0.4
+text Do the moves.
+speed 0.8
+do r Dw2 r' Dw2 r'
+text One more tile is up.
+wait 0.7
+cube 1-L:1
+text The mirror.|Cyan: free? Thin line: as drawn? Red: all empty?
+wait 0.8
+speed 0.6
+do l' Dw2 l Dw2 l
+wait 0.8
+
+title Case 2: Standing, both are free
+pair 1-R 2-R
+text Cases 1 and 2 are a pair. Look at the thin line:|full in case 1, dashed in case 2.
+wait 1.5
+pic 2-R
+text Case 2. The same tile. But the opposite is free too:|the thin line is dashed.
+wait 0.7
+text Then two moves are enough.
+wait 0.7
+cube 2-R:1
+text Here is the tile, on a real cube.
+wait 0.7
+text Cyan: free? Thin line: as drawn? Red: all empty?
+wait 1.2
+text All yes. Do the moves.
+speed 0.8
+do Dw2 r2
+text One more tile is up, with only two moves.
+wait 0.7
+cube 2-L:1
+text The mirror.|Cyan: free? Thin line: as drawn? Red: all empty?
+wait 0.8
+speed 0.6
+do Dw2 l2
+wait 0.8
+
+title Case 3: Flat on white, the opposite is occupied
+pic 3-R
+text Case 3. The tile lies flat on white. Only its end shows,|in the bottom row, right under the free slot.
+wait 0.7
+text The opposite slot is occupied.
+wait 0.7
+cube 3-R:1
+text Here is the tile, on a real cube.
+wait 0.7
+text Cyan: free? Thin line: as drawn? Red: all empty?
+wait 1.2
+text All yes. Do the moves.|Small d turns only the second layer from the bottom.
+speed 0.8
 do Fw d Fw'
 text One more tile is up.
-wait 0.5
-
-title Picture 1, the other side
-cube 1-L
-text Left of the centre: the mirror moves.
+wait 0.7
+cube 3-L:1
+text The mirror.|Cyan: free? Thin line: as drawn? Red: all empty?
+wait 0.8
+speed 0.6
 do Fw' d' Fw
-wait 0.5
+wait 0.8
 
-title A red spot is taken? Try another tile
-cube blocked 1-R
-text This also looks like Picture 1. But a tile lies in a red spot:|across the front, at the right edge. The moves are blocked.
+title Case 4: Flat on white, both are free
+pair 3-R 4-R
+text Cases 3 and 4 are a pair too.|Again, look at the thin line.
 wait 1.5
-text Don't go to Picture 2 yet. First try your other tiles:|turn the whole cube, and the bottom.
-do Dw y' Dw2
-match 1-L
-text Here is another tile under another empty place,|and no red spot is taken. Now Picture 1 works.
-do Fw' d' Fw
-text Only when no tile fits Picture 1, look at Picture 2.
-wait 0.5
-
-title Picture 2: flat on yellow, the front place full
-cube 2-L
-text Picture 2 clears the way. The number of tiles up stays the same.
-wait 0.3
-text A tile lies flat on yellow, its end at the back edge.|The front place of its column is full.
-do l
-text The yellow tile went up, and the front tile came down.|Now look again, from Picture 1.
+pic 4-R
+text Case 4. The same tile, but the opposite slot is free.
 wait 0.7
-
-title Picture 2, the other side
-cube 2-R
-text The mirror.
-do r'
+text Then one move is enough.
 wait 0.7
-
-title Picture 3: standing, the place behind empty
-cube 3-R
-text Picture 3 puts a tile up. A tile stands at the bottom,|on the other side of the centre.
-wait 0.3
-text The place in front is empty,|and the place behind it is empty too.
-do Dw2 r2
+cube 4-R:1
+text Here is the tile, on a real cube.
 wait 0.7
-
-title Picture 3, the other side
-cube 3-L
-text The mirror.
-do Dw2 l2
-wait 0.7
-
-title Picture 4: standing
-cube 4-R
-text Picture 4: again a tile stands at the bottom,|on the other side of the centre.
-wait 0.3
-text But the place behind doesn't have to be empty.|So it takes five moves, and that place stays as it was.
-do r Dw2 r' Dw2 r'
-wait 0.7
-
-title Picture 4, the other side
-cube 4-L
-text The mirror.
-do l' Dw2 l Dw2 l
-wait 0.7
-
-title Picture 5: flat on white, the place behind empty
-cube 5-L
-text Picture 5: a tile lies flat on white, under the empty place,|as in Picture 1, but Picture 1 is blocked.
-wait 0.3
-text The place behind is empty too.|Then one move is enough.
-do l'
-wait 0.7
-
-title Picture 5, the other side
-cube 5-R
-text The mirror.
+text Cyan: free? Thin line: as drawn? Red: all empty?
+wait 1.2
+text All yes. Do the moves.
+speed 0.8
 do r
+text One more tile is up, with one move.
 wait 0.7
+cube 4-L:1
+text The mirror.|Cyan: free? Thin line: as drawn? Red: all empty?
+wait 0.8
+speed 0.6
+do l'
+wait 0.8
 
-title Picture 6: lying across the front, at an edge
-cube 6-L
-text Picture 6: a tile lies across the front, in row 4,|at the left or the right edge.
-wait 0.3
-text The empty place is on the opposite side face,|next to the front. The tile goes across and up.
-do Lw' f Lw
+title Looking back: the tile stands, or lies flat on white
+row 1-R:2 It stands/cases 1 and 2 | 3-R:2 It lies flat on white/cases 3 and 4
+text Let's look back. The tile stands: case 1 or 2.|It lies flat on white: case 3 or 4.
+wait 1
+text Which of the two? Look at the opposite slot.|Occupied: case 1 or 3. Free: case 2 or 4.
+wait 1.5
+
+title Case 5: Flat on white, another back slot is free
+pic 5-R
+text Case 5 is a backup. The same tile again,|only when cases 3 and 4 don't fit.
 wait 0.7
+text Here the thin line is not the opposite slot.|Look where it is: the other slot on the back.
+wait 0.7
+cube 5-R:1
+text Here is the tile, on a real cube.
+wait 0.7
+text Cyan: free? Thin line: as drawn? Red: all empty?
+wait 1.2
+text All yes. Do the moves.
+speed 0.8
+do Fw2 l Fw2
+text One more tile is up.
+wait 0.7
+cube 5-L:1
+text The mirror.|Cyan: free? Thin line: as drawn? Red: all empty?
+wait 0.8
+speed 0.6
+do Fw2 r' Fw2
+wait 0.8
 
-title Picture 6, the other side
-cube 6-R
-text The mirror.
+title Case 6: Lying across, the opposite is free or occupied
+pic 6-R
+text Case 6. The tile lies across the front, at one edge.|The free slot is round the corner of the other edge.
+wait 0.7
+text There is no thin line: the opposite doesn't matter.
+wait 0.7
+cube 6-R:1
+text Here is the tile, on a real cube.
+wait 0.7
+text Cyan: free? There is no thin line. Red: all empty?
+wait 1.2
+text All yes. Do the moves.
+speed 0.8
 do Rw f' Rw'
+text One more tile is up.
 wait 0.7
+cube 6-L:1
+text The mirror.|Cyan: free? There is no thin line. Red: all empty?
+wait 0.8
+speed 0.6
+do Lw' f Lw
+wait 0.8
 
-title Picture 7: standing right under the place
-cube 7-L
-text Picture 7 clears the way.
-wait 0.3
-text A tile stands right under the empty place.|It must first move aside.
-do Fw' d Fw
-text It is out of the way.|Now look again, from Picture 1.
+title Case 7: Lying across, the back slot is free
+pair 6-R 7-R
+text Cases 6 and 7 are a pair.|The red outlines are not the same.
+wait 1.5
+pic 7-R
+text Case 7. The same tile, the same slot, another way.|One slot on the back must be free.
 wait 0.7
-
-title Picture 7, the other side
-cube 7-R
-text The mirror.
-do Fw d' Fw'
+text Is a red outline taken in case 6? Then try case 7.
 wait 0.7
-
-title Picture 8: lying at an edge, Picture 6 blocked
-cube 8-L
-text Picture 8 clears the way. It looks like Picture 6,|but Picture 6 is blocked.
-wait 0.3
-text The lying tile goes up on the opposite side face,|and a tile from the back comes down.
-do Rw' Fw l Fw' Rw
-text As many tiles up as before.|Now look again, from Picture 1.
+cube 7-R:1
+text Here is the tile, on a real cube.
 wait 0.7
-
-title Picture 8, the other side
-cube 8-R
-text The mirror.
+text Cyan: free? Thin line: as drawn? Red: all empty?
+wait 1.2
+text All yes. Do the moves.
+speed 0.8
 do Lw Fw' r' Fw Lw'
+text One more tile is up.
 wait 0.7
+cube 7-L:1
+text The mirror.|Cyan: free? Thin line: as drawn? Red: all empty?
+wait 0.8
+speed 0.6
+do Rw' Fw l Fw' Rw
+wait 0.8
 
-title Picture 9: standing, the place behind full
-cube 9-R
-text Picture 9 clears the way. It looks like Picture 3,|but the place behind is full.
-wait 0.3
-text The same moves: the standing tile goes up,|and the tile behind comes down.
-do Dw2 r2
-text As many tiles up as before.|Now look again, from Picture 1.
+title Case 8: Flat on yellow, both are free
+pic 8-R
+text Case 8. The tile lies flat on yellow,|its end right above the free slot.
 wait 0.7
+text Both slots are free, the cyan one and the opposite one.|The tile goes over, to the opposite slot.
+wait 0.7
+cube 8-R:1
+text Here is the tile, on a real cube.
+wait 0.7
+text Cyan: free? Thin line: as drawn? Red: all empty?
+wait 1.2
+text All yes. Do the moves.|Watch the tile go over to the back.
+speed 0.8
+do r
+text One more tile is up, in the slot at the back.
+wait 0.7
+cube 8-L:1
+text The mirror.|Cyan: free? Thin line: as drawn? Red: all empty?
+wait 0.8
+speed 0.6
+do l'
+wait 0.8
 
-title Picture 9, the other side
+title Looking back: the four ways
+row 1-R:2 It stands/cases 1 and 2 | 3-R:2 Flat on white/cases 3, 4 and 5 | 6-R:2 It lies across/cases 6 and 7 | 8-R:2 Flat on yellow/case 8
+text Let's look back. First see how the tile lies.|Then only one, two or three cases are left.
+wait 1
+text It stands: cases 1 and 2.|Flat on white: cases 3, 4 and 5.
+wait 0.7
+text It lies across: cases 6 and 7.|Flat on yellow: case 8.
+wait 1.5
+
+title Case 9: Standing
+pic 9-R
+board 1 blue
+text No green case fits, on any side? Then blue, case 9.|A standing tile only turns. Nothing goes up or down.
+wait 1
+text There is no cyan, no thin line and no red.|So there is nothing more to check.
+wait 0.7
+show step2 5554 r Dw' r Dw2 r' Dw2 r' y Dw' Dw2 l2 y2 l' Dw'
+match 9-R
+text On this cube no green case fits.|A tile stands in front, so we do case 9.
+speed 0.6
+do Lw2 Dw2 Lw Dw2 Lw2
+text Now it lies flat on white.|Start again with green.
+wait 0.7
+match 6-L
+text And here is a green case: case 6, the mirror.|Cyan: free? Red: all empty? Yes.
+do Lw' f Lw
+text One more tile is up.
+wait 0.5
 cube 9-L
-text The mirror.
-do Dw2 l2
+text Case 9, the mirror.
+do Rw2 Dw2 Rw' Dw2 Rw2
 wait 0.7
 
-title Picture 10: flat on white, the place behind full
-cube 10-L
-text Picture 10 clears the way. It looks like Picture 5,|but the place behind is full.
-wait 0.3
-text The same move: the flat tile goes up,|and the tile behind comes down.
-do l'
-text As many tiles up as before.|Now look again, from Picture 1.
-wait 0.7
-
-title Picture 10, the other side
+title Cases 10 and 11: very rare
+pair 10-R 11-R
+board 1 grey
+text No green case and no blue case fits? Then grey, case 10 or 11.|They are very rare. You find them in the guide in the same way.
+wait 1
 cube 10-R
-text The mirror.
+text Case 10: flat on yellow, but the opposite is occupied.|One tile goes up, and the opposite tile comes down.
 do r
-wait 0.7
-
-title Picture 11: two tiles flat on yellow, in one column
-cube 11-L
-text Picture 11, the last one: two tiles lie flat on yellow,|in one column.
-wait 0.3
-text Both places of that column are empty.|One move takes the tile at the front edge up into the back place.
-do l'
-wait 0.7
-
-title Picture 11, the other side
+wait 0.5
 cube 11-R
-text The mirror.
-do r
-wait 0.7
+text Case 11: a tile lies across. It only turns.|Then start again with green.
+do Lw2 Dw2 Lw Dw2 Lw2
+wait 0.8
 
-title The whole step 2
-note
-alone
-show solve_step1
-text Now all of step 2, on the cube we started with.|Four tiles are down. Always start from Picture 1.
+# only alone
+title More cubes
+cube 6-R:3 source
+board 4 green
+text Now more cubes. Look at the tile with the orange outline,|and find its case before you see the answer.
 wait 1
-text Picture 1? No tile lies flat on white.|Picture 2? A tile on yellow, but the front place of its column is empty.
-wait 1
-text Picture 3? Yes. Turn the whole cube:|a tile stands at the bottom, and both places on the other side are empty.
-do y
-match 3-L
-text No red spot is taken. These are the moves.
+speed 0.55
+text Cube 1. The tile lies across the front.
+wait 1.5
+match 6-R
+text Case 6. Cyan is free, and red is all empty.
+do Rw f' Rw'
+wait 0.6
+
+cube 2-L:3 source
+text Cube 2. The tile stands. Is the opposite slot free?
+wait 1.5
+match 2-L
+text Yes. Case 2, the mirror.
 do Dw2 l2
+wait 0.6
+
+cube 3-R:3 source
+text Cube 3. The tile lies flat on white. Is the opposite slot free?
+wait 1.5
+match 3-R
+text No, it is occupied. Case 3.
+do Fw d Fw'
+wait 0.6
+
+cube red-6-L source
+text Cube 4. The tile lies across. Case 6?
+wait 1.5
+nofit 6-L
+text No. A long tile lies in a red outline.|So it doesn't fit: take the next source.
+wait 1
+
+cube 8-L:3 source
+text Cube 5. The tile lies flat on yellow.
+wait 1.5
+match 8-L
+text Case 8, the mirror. Both slots are free.
+do l'
+wait 0.6
+
+cube 1-L:3 source
+text Cube 6. The tile stands. Is the opposite slot free?
+wait 1.5
+match 1-L
+text No, it is occupied. Case 1, the mirror.
+do l' Dw2 l Dw2 l
+wait 0.6
+
+cube 4-R:3 source
+text Cube 7. The tile lies flat on white. Is the opposite slot free?
+wait 1.5
+match 4-R
+text Yes. Case 4, one move.
+do r
+wait 0.6
+
+cube 7-L:3 source
+text Cube 8. The tile lies across. In case 6 a red outline is taken.
+wait 1.5
+match 7-L
+text But case 7, the mirror, fits.
+do Rw' Fw l Fw' Rw
+wait 0.6
+
+cube red-3-R source
+text Cube 9. The tile lies flat on white, and the opposite is occupied. Case 3?
+wait 1.5
+nofit 3-R
+text No. A long tile lies in a red outline.|So it doesn't fit: take the next source.
+wait 1
+
+cube 8-R:3 source
+text Cube 10. The tile lies flat on yellow.
+wait 1.5
+match 8-R
+text Case 8. Both slots are free.
+do r
+wait 0.6
+
+cube 6-L:3 source
+text Cube 11. The tile lies across, at the left edge.
+wait 1.5
+match 6-L
+text Case 6, the mirror.
+do Lw' f Lw
+wait 0.6
+
+cube 4-L:3 source
+text Cube 12. The tile lies flat on white. Is the opposite slot free?
+wait 1.5
+match 4-L
+text Yes. Case 4, the mirror.
+do l'
+wait 0.6
+
+cube 2-R:3 source
+text Cube 13. The last one. The tile stands. Is the opposite slot free?
+wait 1.5
+match 2-R
+text Yes. Case 2: two moves.
+do Dw2 r2
+wait 0.6
+
+# end
+title A whole step 2: three tiles down
+show step2 335
 alone
-text Two tiles went up at once. Two are left.|Again from Picture 1. Turn the bottom, to bring a tile under a place.
-do Dw2
-match 1-R
-text Picture 1 fits.
+board 1 green
+text Now a whole step 2, slowly. On this cube three tiles are down.|Start with green, this side in front.
+outline tiles down
+wait 1
+text A tile lies flat on yellow, its end above a free slot.|Case 8.
+match 8-R
+wait 0.5
+text Cyan: free? Thin line: as drawn? Red: all empty?|All yes.
+speed 0.8
+do r
+alone
+board 1 green
+text One is up. Start again with green, on the same side.|No long tile that is down shows in front. So, Dw.
+do Dw
+text Now a tile lies across, at the left edge.|Case 6, the mirror.
+match 6-L
+wait 0.5
+text Cyan: free? There is no thin line. Red: all empty?|All yes.
+do Lw' f Lw
+alone
+board 1 green
+text One tile is left. Start again with green.|It isn't in front here. So, Dw.
+do Dw
+text It lies flat on white, right under the free slot.|The opposite is occupied: case 3.
+match 3-R
+wait 0.5
+text Cyan: free? Thin line: as drawn? Red: all empty?|All yes.
 do Fw d Fw'
 alone
-text One tile is left, and it lies across the back.|Pictures 1 to 5 need a tile that lies flat or stands. So, Picture 6.
-wait 0.5
-text Turn the whole cube and the bottom:|the tile lies across the front, at the left edge.
-do y Dw'
+text All 8 tiles are up.
+wait 1
+
+title A whole step 2: four tiles down
+show step2 48
+alone
+board 1 green
+text The next cube, with four tiles down.|Here we also see why a case doesn't fit.
+outline tiles down
+wait 1
+nofit 6-L
+text Green, this side. A tile lies across: case 6?|No, a tile lies in a red outline.
+wait 1
+nofit 7-L
+text Case 7, for the same tile? No, the same red outline|is taken, and the slot on the back isn't free.
+wait 1
+alone
+text So, the next Dw position.
+do Dw
+nofit 1-L
+text A tile stands: case 1 or 2, the mirror?|No, the cyan slot is occupied.
+wait 1
+alone
+text The next Dw position.
+do Dw
+nofit 1-R
+text A tile stands on the left. Case 1?|No: the opposite slot is free, not occupied.
+wait 1
+match 2-R
+text Then it is case 2. Cyan: free? Thin line: as drawn?|Red: all empty? All yes.
+do Dw2 r2
+alone
+board 1 green
+text One is up. Start again with green.|The tile that lies across doesn't fit, as before.
+nofit 6-L
+wait 1
+alone
+text Three more Dw positions. No case fits on this side.
+do Dw Dw Dw Dw
+text So, the next side: y.|y turns the whole cube, and the right face comes to the front.
+do y
+text A tile stands, and the opposite is occupied: case 1.
+match 1-R
+text Cyan: free? Thin line: as drawn? Red: all empty?|All yes.
+do r Dw2 r' Dw2 r'
+alone
+board 1 green
+text Start again with green. A tile lies flat on white,|and the opposite is occupied: case 3, the mirror.
+match 3-L
+text Cyan: free? Thin line: as drawn? Red: all empty?|All yes.
+do Fw' d' Fw
+alone
+board 1 green
+text One tile is left. Start again with green,|and turn Dw until it shows in front.
+do Dw Dw
+text It lies across: case 6, the mirror.
 match 6-L
-text Picture 6 fits. The empty place is on the right face.
+text Cyan: free? Red: all empty? Both yes.
 do Lw' f Lw
 alone
-text All 8 long tiles are up. Step 2 is done.
-do y2
+text All 8 tiles are up.
+wait 1
+
+title A whole step 2: seven tiles down
+show step2 5554
+alone
+board 1 green
+text The last cube, a little faster. Seven tiles are down.
+outline tiles down
+wait 1
+nofit 1-R
+text A tile stands in front. Case 1 or 2?|No, a tile lies in a red outline.
+wait 0.5
+match 8-R
+text The next source, flat on yellow: case 8.|All three checks are yes.
+speed 0.6
+do r
+alone
+board 1 green
+text Green again. Three Dw positions, and nothing fits.
+do Dw Dw Dw
+match 1-R
+text In the fourth position a tile stands,|and the opposite is occupied: case 1.
+do r Dw2 r' Dw2 r'
+alone
+board 1 green
+text Green again. No case fits on this side.|So the next side, y.
+do Dw Dw Dw Dw y
+text On this side, the last Dw position fits.
+do Dw Dw Dw
+match 2-L
+text A tile stands, and both slots are free: case 2, the mirror.
+do Dw2 l2
+alone
+board 1 green
+text Green again. Nothing fits on this side, nor on the next.|We go on to the third side.
+do Dw Dw Dw Dw y Dw Dw Dw Dw y
+match 4-L
+text A tile lies flat on white, and both slots are free:|case 4, the mirror. One move.
+do l'
+alone
+board 1 green
+text Green again. This time no green case fits,|on any of the four sides.
+do Dw Dw Dw Dw y Dw Dw Dw Dw y Dw Dw Dw Dw y Dw Dw Dw Dw y
+board 1 blue
+text So we take the next colour, blue:|a standing tile in front.
+do Dw Dw Dw
+match 9-R
+text Case 9. There is nothing to check. The tile only turns.
+do Lw2 Dw2 Lw Dw2 Lw2
+alone
+board 1 green
+text Back to green. A tile lies across:|case 6, the mirror.
+match 6-L
+text Cyan: free? Red: all empty? Both yes.
+do Lw' f Lw
+alone
+board 1 green
+text One tile is left. We turn Dw until it shows in front.
+do Dw Dw
+match 3-R
+text It lies flat on white, and the opposite is occupied:|case 3.
+do Fw d Fw'
+alone
+text All 8 tiles are up.
 wait 1
 
 title Step 2 is done
-text Next, step 3: each long tile to the face of its own colour.
+board off
+note boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/#step2
+text All 8 long tiles are up. Step 2 is done.|The recipe and all the cases are in the guide.
+wait 1
+text Next, step 3: each long tile|to the face of its own colour.
 wait 3
