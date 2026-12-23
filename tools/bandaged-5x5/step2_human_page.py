@@ -9,6 +9,8 @@ blocks the moves (red, step2_reds.py). Whatever case of the colour the reader ta
 and the finished page is played by step2_robot.py, which reads only the page.
     python3 tools/bandaged-5x5/step2_human_page.py OUTDIR            # OUTDIR/img/h1R.svg ... and OUTDIR/page.html
     python3 tools/bandaged-5x5/step2_human_page.py OUTDIR 1R 1L      # only these pictures, no page
+    python3 tools/bandaged-5x5/step2_human_page.py OUTDIR page DIR   # only the page, with the guide's pictures DIR/s2l-1-....svg
+                                                                     # (e.g. realistic ones: real3d_guide.py --out)
 Numbered by colour, then by how the tile lies (Boaz, 2026-12-22: renumbering is fine, he makes the video again), each with a rank, so
 that the video can skip the very rare ones. Case 9 closes the watcher's circle w500:227, case 5 its circle w5000:1758.
 Case 11 (Boaz's yes, 2026-12-23) replaced "lying across, the back tile comes down": with it no real position is without a case. It only turns the tile, but must stay
@@ -16,10 +18,12 @@ grey, tried last: as a blue case it can go in a circle. Run from anywhere."""
 import base64
 import html
 import os
+import shutil
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT, REST = os.path.abspath(sys.argv[1]), sys.argv[2:]
+REST[1:] = map(os.path.abspath, REST[1:]) if REST[:1] == ["page"] else REST[1:]
 sys.argv = [sys.argv[0], "none"]
 sys.path.insert(0, HERE)
 import step2_reds as R  # noqa: E402  (chdirs to the guide folder)
@@ -267,6 +271,12 @@ if __name__ == "__main__":
     import multiprocessing as mp
     G.OUT = os.path.join(OUT, "img")
     os.makedirs(G.OUT, exist_ok=True)
+    if REST[:1] == ["page"]:
+        for num, _, _, algs in M.STEP2_LIST:
+            for cid, _, _ in algs:
+                shutil.copy(os.path.join(REST[1], f"s2l-{num}-{cid}.svg"), os.path.join(G.OUT, f"h{num}{cid[-1]}.svg"))
+        page()
+        sys.exit()
     want = [r for r in REST] or [n + s for n in PICS for s in "RL"]
     with mp.Pool() as pool:
         pool.starmap(fig, [(w[:-1], "RL".index(w[-1])) for w in want], chunksize=1)

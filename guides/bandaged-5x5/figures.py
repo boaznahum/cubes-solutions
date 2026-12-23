@@ -156,6 +156,8 @@ def cube(f, st, ox, oy, s=13, hot=(), track=(), show=None, bar_line=False, show_
         for q in lines:
             f.p.append(f'<polygon points="{q}" class="ln" fill="none" stroke-width="7" stroke-linejoin="round"/>'
                        f'<polygon points="{q}" class="track" fill="none" stroke-width="3.5" stroke-linejoin="round"/>')
+    tiles, track = [p for p in track if isinstance(p[0], tuple)], [p for p in track if not isinstance(p[0], tuple)]
+    _pair_marks(f, tiles, ox, oy, s, shadows, (("ln", 6), ("track", 3)), 0.97, 0.47, hidden, ' fill="none"')  # a long tile: one outline
     for p, cls, w, d in [(p, "hot", 2.6, 0.3) for p in hot] + [(p, "ln", 6, 0.47) for p in track] + \
             [(p, "track", 3, 0.47) for p in track]:
         faces = [(n, (0, 0, 0)) for n in VIEW] + \
@@ -193,10 +195,10 @@ def target_marks(f, places, ox, oy, s, shadows=False):
     _pair_marks(f, places, ox, oy, s, shadows, (("tgth", 7.5), ("tgt", 4.5)), 0.95, 0.46)
 
 
-def _pair_marks(f, pairs, ox, oy, s, shadows, strokes, long, short):
+def _pair_marks(f, pairs, ox, oy, s, shadows, strokes, long, short, hidden=HIDDEN, more=""):
     """Outline a two-cell shape (or the one cell of it that shows) on every face it is on."""
     faces = [(n, (0, 0, 0)) for n in VIEW] + \
-        ([(n, tuple(SHADOW_D * k for k in n)) for n, _ in HIDDEN] if shadows else [])
+        ([(n, tuple(SHADOW_D * k for k in n)) for n, _ in hidden] if shadows else [])
     for *whole, w, x in pairs:
         for n, off in faces:
             ax = [i for i in range(3) if n[i]][0]
@@ -212,7 +214,7 @@ def _pair_marks(f, pairs, ox, oy, s, shadows, strokes, long, short):
                 c = tuple(on[0][i] + 0.5 * n[i] + off[i] for i in range(3))
                 q = quad(c, u, v, short, short)
             for cls, wd in strokes:
-                f.p.append(f'<polygon points="{pts(q, ox, oy, s)}" class="{cls}" stroke-width="{wd}" '
+                f.p.append(f'<polygon points="{pts(q, ox, oy, s)}" class="{cls}"{more} stroke-width="{wd}" '
                            f'stroke-linejoin="round"/>')
 
 
@@ -1423,7 +1425,9 @@ def list_fig(num, cid, moves, make):
                   f"{'Red outlines: another long tile there blocks the moves. ' * bool(red)}{moves}. After.")
     f.whole_marks = True
     old, SHADOW_D = SHADOW_D, 4.6
-    cube(f, before, 0, 0, S, track=[M.where(before)[x] for x in tile], show=show, shadows=True, only=only,
+    one = os.environ.get("ONE_OUTLINE")
+    at = lambda st: [tuple(M.where(st)[x] for x in tile)] if one else [M.where(st)[x] for x in tile]  # noqa: E731
+    cube(f, before, 0, 0, S, track=at(before), show=show, shadows=True, only=only,
          target=[slot[tuple(w)] for w in front], blk=[spot(r) for r in red])
     if back:
         f.p.insert(0, "<style>.look{fill:none;stroke:#1f1f1c;stroke-dasharray:3 2.5}.lookb{fill:none;stroke:#1f1f1c}.lookh{fill:none;stroke:#fff}</style>")
@@ -1443,7 +1447,7 @@ def list_fig(num, cid, moves, make):
     f.text(ax + long / 2, -20, moves, 18, True, mono=True)
     f.arrow(ax, -6, ax + long)
     aside = ("left",) if front and front[0][0] == "L" else ("back",) if over else () if front else ("bottom",)
-    cube(f, after, ax + long + (122 if "left" in aside else 64), 0, 13, track=[M.where(after)[x] for x in tile], show=show,
+    cube(f, after, ax + long + (122 if "left" in aside else 64), 0, 13, track=at(after), show=show,
          shadows=bool(aside), only=aside or None, front=False)
     SHADOW_D = old
     x0, y0, x1, y1 = _bbox(f.p)

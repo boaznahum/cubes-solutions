@@ -12,14 +12,17 @@ the cube). The bottom face ("top tipped away") is a picture straight up at the b
 topfold) are left as figures.py draws them.
 
     pip install bpy pillow             # Blender as a Python package (Python 3.13, about 430 MB)
-    python3 tools/bandaged-5x5/real3d_guide.py [--out DIR] [--samples N] [name.svg ...]
+    python3 tools/bandaged-5x5/real3d_guide.py [--out DIR] [--samples N] [--cache DIR] [name.svg ...]
 
 Run it after every change to figures.py, in place of figures.py: it writes each picture that index.html or
 cheat-sheet.html shows into guides/bandaged-5x5/img/ (or DIR/img/), each cube inside as a WebP picture, and the
 pictures no page shows flat, as figures.py does (about 30 minutes on 4 processors). With names, only those pictures
-are drawn and nothing else in img/ changes.
+are drawn and nothing else in img/ changes. --cache keeps each drawn cube in DIR (outside the repository): a change
+to what lies on top (outlines, arrows, words) then takes seconds, and several runs can share the work (about 20 s a
+picture; three runs with 7 names each are done in about 5 minutes on 4 processors).
 """
 import base64
+import hashlib
 import io
 import math
 import os
@@ -31,13 +34,16 @@ import tempfile
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 GUIDE = os.path.join(ROOT, "guides", "bandaged-5x5")
 ARGS = sys.argv[1:]
-OUT, SAMPLES, NAMES = None, "32", []
+OUT, SAMPLES, NAMES, KEEP = None, "32", [], None
 while ARGS:
     a = ARGS.pop(0)
     if a == "--out":
         OUT = os.path.abspath(ARGS.pop(0))
     elif a == "--samples":
         SAMPLES = ARGS.pop(0)
+    elif a == "--cache":
+        KEEP = os.path.abspath(ARGS.pop(0))
+        os.makedirs(KEEP, exist_ok=True)
     else:
         NAMES.append(a)
 IMG = os.path.join(OUT, "img") if OUT else os.path.join(GUIDE, "img")
@@ -240,6 +246,9 @@ def picture(key):
     if key in CACHE:
         return CACHE[key]
     view, st, fills, plates, s = key
+    kept = KEEP and os.path.join(KEEP, hashlib.sha1(repr((SAMPLES, view, fills, plates, s, sorted(
+        (c, n) for c, n, _ in R.tiles(st)))).encode()).hexdigest()[:16] + ".png")
+    drawn = kept and os.path.exists(kept)
     if view == "iso":
         pts = [(a, b, c) for a in (-2.6, 2.6) for b in (-2.6, 2.6) for c in (-2.6, 2.6)]
         for n, d in plates:
@@ -254,23 +263,32 @@ def picture(key):
         w, h = round(2 * rx * SS), round(2 * ry * SS)
         scale = 2 * max(rx, ry) / (s * K3)
         out = None
-        if plates:
+        if plates and not drawn:
             setup("iso", scale, w, h)
             build_plates(st, fills, plates)
             out = draw()
-        setup("iso", scale, w, h)
-        build_cube(st, fills)
-        img = draw()
-        img = Image.alpha_composite(out, img) if out else img
+        if drawn:
+            img = Image.open(kept).convert("RGBA")
+        else:
+            setup("iso", scale, w, h)
+            build_cube(st, fills)
+            img = draw()
+            img = Image.alpha_composite(out, img) if out else img
         res = (img, -rx, -ry, 2 * rx, 2 * ry)
     else:                                               # the bottom face; s = the guide's cell size
         span = 4.98                                     # the face alone: the side tiles stand out round it
         w = h = round(span * s * SS)
-        setup("bottom", span, w, h)
-        build_cube(st, fills)
-        img = draw()
+        if drawn:
+            img = Image.open(kept).convert("RGBA")
+        else:
+            setup("bottom", span, w, h)
+            build_cube(st, fills)
+            img = draw()
         res = (img, 0.01 * s, 0.01 * s, span * s, span * s)
-    print(f"  drawn: {view} {len(plates)} hidden faces, {res[0].size}", flush=True)
+    if kept and not drawn:
+        res[0].save(kept + f".{os.getpid()}.png")
+        os.replace(kept + f".{os.getpid()}.png", kept)      # whole or not there: other runs may read it
+    print(f"  {'kept' if drawn else 'drawn'}: {view} {len(plates)} hidden faces, {res[0].size}", flush=True)
     CACHE[key] = res
     return res
 
