@@ -40,8 +40,7 @@ def marks(cid):
 def case(num, colour, title, algs):
     _, _, was, col, see, rank = P.PICS[num]
     assert (was, col) == (title, colour), num
-    ask, other = P.PARTNER.get(num, ("", ""))
-    more = f' {ask} That is <a href="#step2-p{other}">case {other}</a>.' if ask else ""
+    more = P.partner(num, "step2-p")
     figs = []
     for (cid, mv, _), cap in zip(algs, ("Moves", "Mirror")):
         red = " Red outlines: another long tile there blocks the moves." if "not" in str(DB[cid]["conditions"]["check"]) else ""

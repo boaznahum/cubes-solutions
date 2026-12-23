@@ -19,6 +19,7 @@ the opposite slot, where the tile goes; purple on the tile that comes down); the
 import base64
 import html
 import os
+import re
 import shutil
 import sys
 
@@ -88,8 +89,18 @@ KINDS = {GREEN: "A tile goes up, nothing comes down.", BLUE: "The tile only turn
          GREY: "The last ones to try. One tile goes up and another comes down, or the tile only turns."}
 # no case sends the reader to another one (Boaz, 2026-12-23: "don't refer to other images, it make iteration more complicated");
 # only "Next" in 10 and 11 names the green case that always comes after (step2_what_unlocks.py; Boaz, 2026-12-23: "this is different, you shorten the recipe");
-# until then: the same tile, the other state of the opposite slot (his wish of 2026-12-22)
-PARTNER = {}
+# and a case whose purple slot must be free names the case that takes the same tile to the same slot when that slot is occupied
+# (Boaz, 2026-12-23: "where something need to be free and there is case that can do the same even if opposite is occupied add its
+# reference"). Not in 8: with the opposite slot occupied only case 10 is left, and there a tile comes down.
+PARTNER = {"2": "{1}", "4": "{3}", "5": "{3}, or {4} if the opposite is free", "7": "{6}"}
+
+
+def partner(num, anchor):
+    """The line that names the other case, or nothing; anchor: the id of a case without its number."""
+    if num not in PARTNER:
+        return ""
+    use = re.sub(r"\{(\d+)\}", rf'<a href="#{anchor}\1">case \1</a>', PARTNER[num])
+    return f"<br><strong>The purple slot is occupied?</strong> Try {use}: the same tile goes to the same slot."
 
 
 def second(num, k):
@@ -225,8 +236,7 @@ def page():
     def pic(num):
         place, _, title, colour, see, rank = PICS[num]
         out = [f'<section class="case {colour}"><h3 id="p{num}" data-colour="{colour}"><span class="n">{num}</span>{html.escape(title)} <span class="rank">{rank}</span></h3>']
-        ask, other = PARTNER.get(num, ("", ""))
-        more = f' {ask} That is <a href="#p{other}">case {other}</a>.' if ask else ""
+        more = partner(num, "p")
         out.append(f'<p>{see}{more}</p><div class="two">')
         for k in (0, 1):
             cap, mv = ("Moves", "Mirror")[k], html.escape(F.PLACES[place][k][1])
