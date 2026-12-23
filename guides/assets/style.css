@@ -149,8 +149,31 @@ main a img { cursor: pointer; }
   .alg-ids-js .alg-id.done { color: var(--accent); border-color: var(--accent); }
 }
 
-/* Bandaged 5x5 step 2 list: what kind of picture it is (Boaz, 2026-12-21) */
-.s2-kind { display: inline-block; padding: 1px 8px; border-radius: 4px; font-weight: 600; color: #fff; }
-.s2-kind.up { background: #2e7d32; }
-.s2-kind.clear { background: #8a5a00; }
-@media print { .s2-kind { color: #000; background: none; border: 1.5px solid #000; } }
+/* Bandaged 5x5 step 2: the recipe's four loops, the cases in three colours with their rank (Boaz, 2026-12-22) */
+.s2-green { --c: #1a7f37; } .s2-blue { --c: #1f5fd6; } .s2-grey { --c: #6d6b64; }
+.s2-w { color: var(--c); }
+.s2-cy { color: #007fa3; } .s2-or { color: #b85c00; } .s2-rd { color: #d0021b; }
+@media screen and (prefers-color-scheme: dark) {
+  .s2-green { --c: #3fa65a; } .s2-blue { --c: #5c98f5; } .s2-grey { --c: #8b897f; }
+  .s2-cy { color: #33d6ff; } .s2-or { color: #ffa24d; } .s2-rd { color: #ff6b6b; }
+}
+.s2-loop { border: 2px solid var(--line); border-radius: 10px; padding: 8px 10px; margin: 8px 0; background: var(--card); }
+.s2-loop p { margin: 0 0 4px; }
+.s2-loop ul { margin: 4px 0; padding-left: 20px; }
+.s2-yes { border-top: 1px solid var(--line); padding-top: 6px; }
+.s2-kinds { list-style: none; padding: 0; }
+.s2-kinds li { margin: 0 0 14px; }
+.s2-dot { display: inline-block; width: .8em; height: .8em; border-radius: 50%; background: var(--c); margin-right: 8px; }
+.s2-n { display: inline-grid; place-items: center; width: 1.9em; height: 1.9em; border-radius: 50%; flex: none;
+        background: var(--c); color: #fff; font-weight: 700; text-decoration: none; }
+a.s2-n { margin: 6px 4px 0 0; }
+.s2-rank { display: inline-block; font-size: .8rem; font-weight: 600; color: var(--muted); border: 1px solid var(--line);
+           border-radius: 99px; padding: 0 9px; white-space: nowrap; }
+.s2-case { border-left: 6px solid var(--c); padding-left: 14px; margin: 24px 0 0; }
+.s2-case h4 { display: flex; align-items: center; gap: 10px; font-size: 1.05rem; margin: 0 0 4px; }
+.s2-case p { margin: 4px 0; }
+.s2-case code { white-space: nowrap; }
+@media print {
+  .s2-n { background: none; color: #000; border: 1.5px solid #000; }
+  .s2-loop, .s2-case { break-inside: avoid; }
+}

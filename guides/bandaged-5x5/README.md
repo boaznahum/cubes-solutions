@@ -4,7 +4,7 @@ Page: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/ (all step
 
 ## Start here (state 2026-12-21, late night; everything below this box is history and design notes)
 
-**The page's order (on `main`, live):** 1 yellow layer (3x3 beginner, two-layer turns) · 2 long tiles up (one ordered list of 11 pictures; 7a and 9 removed 2026-12-22) · 3 long tiles home (swaps, incl. two-at-once `f2 Uw' f2 Uw f2`) · 4 yellow centres · 5 finish the 3x3 (cube turned over, stays over) · 6 small pieces, turned over: 6a side edges, 6b white edges (+ parity: `u`, then 6a and 6b again), 6c last centres.
+**The page's order (on `main`, live):** 1 yellow layer (3x3 beginner, two-layer turns) · 2 long tiles up (since 2026-12-23: one recipe of four loops and 11 cases in three colours) · 3 long tiles home (swaps, incl. two-at-once `f2 Uw' f2 Uw f2`) · 4 yellow centres · 5 finish the 3x3 (cube turned over, stays over) · 6 small pieces, turned over: 6a side edges, 6b white edges (+ parity: `u`, then 6a and 6b again), 6c last centres.
 
 **Names: the page numbers vs the code.** Alg ids in `algs.json` / `data-alg` follow the page (`s2-*`, `s3-*`, `s4-*` yellow centres, `s5-*` finish 3x3, `s6a-*`, `s6b-*`, `s6c-*`). The code keeps the old names: `model.py` `STEP3` = finish the 3x3, `STEP4`/`STEP4_DOUBLE` = tiles home, `STEP5A` = yellow centres, `STEP5B/5C/5D` = 6a/6b/6c; `solve_test.py` `step3` = tiles home, `step5a` = page 4, `step4` = page 5, `step5b/c/d` = 6a/b/c; picture files `s5a-*`, `s5c-*`, `goal5b/5c/5d` likewise. `goal3/4/5.svg` follow the page.
 
@@ -23,7 +23,12 @@ Page: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/ (all step
 
 ---
 
-**Step 2 now (2026-12-21, evening, Boaz: "one list top to bottom"):** step 2 on the page is one ordered list of pictures (`model.STEP2_LIST`, checked by `check_step2_list`; pictures `img/s2l-*.svg` from `list_fig` in `figures.py`; page text written by `tools/bandaged-5x5/step2_list_page.py`). The reader looks from Picture 1 down, does the first picture that matches with its red outlines clear, then looks again from Picture 1. Each picture is labelled "puts a tile up" or "clears the way" (measured on real cubes). Following the list (`tools/bandaged-5x5/step2_list_search.py`) finished 293 of 300 real cubes; 7 get stuck: gaps still to close, then a big run by the watcher. The older step 2 cases (phases, flip, quarter turn, ...) stay in `algs.json` but are off the page, so the watcher can't use them. The paragraphs below describe the earlier phase version.
+**Step 2 now (2026-12-23, Boaz: "Please push publish to main"; on his real cube that day: "easily solved my case with the new guide"):** the recipe is the same for every case, four loops: 1. colour (green, blue, grey), 2. side in front (`y`), 3. `Dw`, 4. source in front; it fits when the cyan slot is free, the thin-line slot is as drawn and no tile lies exactly in a red outline; then again from green. 11 cases, each with its mirror and a rank.
+- **One source:** `model.STEP2_LIST` (number, colour, title, moves) and each alg's `check` in `conditions.py` (free slot, tile, thin-line slot, every red outline). `figures.list_fig` draws the picture from that check, `solve_test.step2` plays the recipe from it, `check_step2_list` proves that the red outlines are exactly the spots that block.
+- **After a change** (all in `tools/bandaged-5x5/`): `step2_human_page.py` (words, ranks) and `step2_to_guide.py` (tables for `model.py` and `conditions.py`), `algs.py`, `step2_guide_figs.py` (only step 2's pictures, flat; realistic ones: later, Boaz), `step2_list_page.py 1223a` (the page's section), `algs.py` again, `cheat_sheet_page.py`. Then `step2_robot.py` and `step2_every_way.py` on `index.html`: they read only the page.
+- **Results:** every position a real cube can reach (3,786,730) has a case and no circle is possible. Tools that read the older list (`step2_list_search.py`, `step2_reader_walk.py`, `step2_red_rule.py`, `step2_human_list.py`) belong to the page before 2026-12-23 (commit fbce0dd).
+
+**Step 2 before that (2026-12-21, evening, Boaz: "one list top to bottom"; history):** step 2 on the page is one ordered list of pictures (`model.STEP2_LIST`, checked by `check_step2_list`; pictures `img/s2l-*.svg` from `list_fig` in `figures.py`; page text written by `tools/bandaged-5x5/step2_list_page.py`). The reader looks from Picture 1 down, does the first picture that matches with its red outlines clear, then looks again from Picture 1. Each picture is labelled "puts a tile up" or "clears the way" (measured on real cubes). Following the list (`tools/bandaged-5x5/step2_list_search.py`) finished 293 of 300 real cubes; 7 get stuck: gaps still to close, then a big run by the watcher. The older step 2 cases (phases, flip, quarter turn, ...) stay in `algs.json` but are off the page, so the watcher can't use them. The paragraphs below describe the earlier phase version.
 
 **Step 2 state (2026-12-21, step 2 session):** the whole of step 2 is on the page on branch `claude/affectionate-albattani-0ddiwh` (on `main`): phase 1, phase 2 (one tile at a time, plus a tile flat on yellow with the front place full), "Phase 2: when a turn is blocked" (#step2-blocked) and two tiles down. `solve_test.py` with the page's algs only: 200/200 real scrambles solved. The watcher's 1000-cube run on a370c04 gave 984/1000 (16 stuck, all in step 2); with the moves added since (quarter turn without a tile condition, `Fw d' Fw'` / `Fw' d Fw`, the last-resort `Rw' Fw l Fw' Rw` / `Lw Fw' r' Fw Lw'`), the watcher's run on c2ff53d solved 1000/1000 on seed 1 and 1000/1000 on seed 2 (TEST-RESULTS.md). On `main` since 2026-12-21. See "Step 2 on the page" below.
 
@@ -51,7 +56,7 @@ All steps are on `main`. The watcher's strict test (page algs only, each checked
 1. 5c parity: `u`, then 5b again, then 5c again.
 2. 5d, all five cases.
 3. 5a: done on his cube, but which cases he used isn't recorded.
-4. Step 2: the whole one-list version (Pictures 1-11) is new. `Dw2 l Dw l` (two tiles down, never confirmed) left the page on 2026-12-22. Step 2 belongs to the step 2 session ([`HANDOFF-step2.md`](HANDOFF-step2.md)).
+4. Step 2: the recipe with 11 cases (2026-12-23) solved Boaz's stuck cube; not every case has been used on it yet. `Dw2 l Dw l` (two tiles down, never confirmed) left the page on 2026-12-22. Step 2 belongs to the step 2 session ([`HANDOFF-step2.md`](HANDOFF-step2.md)).
 
 **Step 2 (step 2 session's):**
 
@@ -104,7 +109,7 @@ Six photos of the scrambled cube were read into the model (each colour 25 times;
    - 5d **the other centres** (side faces, white), last.
    Search so far: no centre 3-cycle of 6 moves or fewer avoids `U`/`u` (so 5a uses 8-move commutators); the old draft's `XU` is blocked by the 16 tiles.
 
-## Step 2 on the page (2026-12-21, step 2 session)
+## Step 2 on the page (2026-12-21, step 2 session; history, replaced 2026-12-23)
 
 How a reader does step 2 (Boaz's approach: unblock, then back to a one-tile picture):
 1. **Phase 1:** a place whose partner (the other end of its inner layer) is empty too: the easy moves `Dw2 r2`, `l'`/`r`, `l`/`r'`, `F d' F'`/`F' d F` (ids `s2-p1-*`).

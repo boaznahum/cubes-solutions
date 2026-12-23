@@ -83,7 +83,7 @@ for side, seed in (("left", "F12 F22"), ("right", "F14 F24")):
 def cases():
     """[(name, colour, must be there, must be empty, moves)] from the page and the command line."""
     page, out = open(PAGE, encoding="utf-8").read(), []
-    for num, colour, part in re.findall(r'<h3 id="p(\d+)" data-colour="(\w+)">(.*?)</section>', page, re.S):
+    for num, colour, part in re.findall(r'<h[34] id="(?:step2-)?p(\d+)" data-colour="(\w+)">(.*?)</section>', page, re.S):
         for k, tag in enumerate(re.findall(r"<img[^>]*data-[^>]*>", part)):
             d = {a: html.unescape(v) for a, v in re.findall(r'data-(\w+)="([^"]*)"', tag)}
             need = bit(d["tile"]) | bit(d.get("occupied", d["tile"]))

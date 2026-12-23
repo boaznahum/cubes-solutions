@@ -27,7 +27,7 @@ class Robot:
     def __init__(self, page, rng):
         self.rng, self.colours = rng, []
         self.cases = []                                 # [(number, colour, one drawing)]
-        for num, colour, part in re.findall(r'<h3 id="p(\d+)" data-colour="(\w+)">(.*?)</section>', page, re.S):
+        for num, colour, part in re.findall(r'<h[34] id="(?:step2-)?p(\d+)" data-colour="(\w+)">(.*?)</section>', page, re.S):
             both = [{k: html.unescape(v) for k, v in re.findall(r'data-(\w+)="([^"]*)"', tag)} for tag in re.findall(r"<img[^>]*data-[^>]*>", part)]
             assert len(both) == 2
             self.cases += [(num, colour, both[0]), (num + "m", colour, both[1])]

@@ -8,7 +8,7 @@ guides/bandaged-5x5/cheat-sheet.html has marked blocks, e.g.
 Each block is rewritten with the guide's own figures (picture + caption with the moves) for that part, so the
 sheet shows exactly the pictures and sequences the guide has, and never drifts from it:
 
-    step2        step 2's list: per picture its number, title and kind, then its left and right figures
+    step2        step 2's cases, by colour: per case its number, title and rank, then its figure and the mirror
     figs:A:B     every figure in the guide between the headings with ids A and B, goal pictures left out
     fig:NAME     the guide's figure with the picture img/NAME
 
@@ -26,7 +26,6 @@ import model as M  # noqa: E402
 page = open(os.path.join(GUIDE, "index.html")).read()
 SHEET = os.path.join(GUIDE, "cheat-sheet.html")
 sheet = open(SHEET).read()
-KIND = {"up": "puts a tile up", "clear": "clears the way, then look again from 1"}
 
 
 def between(a, b):
@@ -39,7 +38,7 @@ def figures(html):
     for f in re.findall(r"<figure[^>]*>.*?</figure>", html, re.S):
         if re.search(r'src="img/goal', f):
             continue
-        f = re.sub(r' data-alg="[^"]*"', "", f)        # the guide's copyable ids: clutter on a sheet
+        f = re.sub(r' data-[a-z]+="[^"]*"', "", f)     # the guide's copyable ids and the robot's data: clutter on a sheet
         out.append(re.sub(r"<figure[^>]*>", "<figure>", f, count=1))
     return out
 
@@ -47,11 +46,12 @@ def figures(html):
 def step2():
     out = []
     nums = [n for n, _, _, _ in M.STEP2_LIST]
-    for k, (num, kind, title, _) in enumerate(M.STEP2_LIST):
+    for k, (num, colour, title, _) in enumerate(M.STEP2_LIST):
         nxt = f"step2-p{nums[k + 1]}" if k + 1 < len(nums) else "step3"
-        figs = figures(between(f"step2-p{num}", nxt))
-        out.append(f'<div class="pic"><p class="pic-h"><b>{num}</b> {title} <span>({KIND[kind]})</span></p>'
-                   f'<div class="pair">{"".join(figs)}</div></div>')
+        part = between(f"step2-p{num}", nxt)
+        rank = re.search(r'class="s2-rank">([^<]+)<', part).group(1)
+        out.append(f'<div class="pic"><p class="pic-h"><b>{num}</b> {title} <span>({colour}, {rank})</span></p>'
+                   f'<div class="pair">{"".join(figures(part))}</div></div>')
     return "\n".join(out)
 
 

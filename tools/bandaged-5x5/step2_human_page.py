@@ -1,4 +1,5 @@
-"""Step 2 as a page a person can follow (Boaz, 2026-12-22): PREVIEW page, not yet the guide. One recipe, the same for every
+"""Step 2 as a page a person can follow (Boaz, 2026-12-22): the preview page. In the guide since 2026-12-23
+(step2_to_guide.py, step2_guide_figs.py, step2_list_page.py), which takes its words, colours and ranks from here. One recipe, the same for every
 case, as four loops (his design): colour (green, blue, grey), side in front, Dw (four positions), source in front. No case
 numbers in the recipe; the colour of a case says what its moves do: green, a tile goes up and nothing comes down; blue, the
 tile only turns; grey, the last ones to try. Everything that decides is drawn: the free slot (cyan), the tile
@@ -88,13 +89,14 @@ def fits(st, num, k):
     return ok
 
 
-def state(num, k):
-    """A cube for the picture, blue in front: as few other loose tiles in sight as possible, then as many up as possible."""
+def state(num, k, path=False):
+    """A cube for the picture, blue in front: as few other loose tiles in sight as possible, then as many up as possible.
+    path: the moves that make it from the solved cube, instead of the cube."""
     seqs = [q for v in F.PLACES.values() for _, m in v for q in (T.inv(m), m)]
     steps = [" ".join(x for x in (d, y, q, b) if x) for y, b in F.HOLDS for d in ("", "Dw", "Dw2", "Dw'") for q in seqs]
     own = {M.grid_sticker(c[0], int(c[1]), int(c[2]))[0] for s in F.PLACES[PICS[num][0]][k][0] if s.startswith("tile")
            for c in s.split()[1:]}
-    level, seen = [M.SOLVED], set()
+    level, seen, how = [M.SOLVED], set(), {M.SOLVED: ""}
     for _ in range(3):
         nxt, good = [], []
         for st in level:
@@ -107,6 +109,7 @@ def state(num, k):
                 if a in seen or not T.yellow_ok(a):
                     continue
                 seen.add(a)
+                how[a] = f"{how[st]} {q}".strip()
                 nxt.append(a)
                 for d in ("", "Dw", "Dw2", "Dw'"):
                     c = M.run(d, a) if d else a
@@ -117,8 +120,9 @@ def state(num, k):
                         loose = [t for t in look(c) if t != own and t not in map(frozenset, SLOT.values())]
                         vis = sum(1 for t in loose for p in t if p[0] == 2 or p[1] == 2 or p[2] == 2)
                         good.append((vis, len(loose), c))
+                        how.setdefault(c, f"{how[a]} {d}".strip())
         if good:
-            return min(good)[2]
+            return how[min(good)[2]] if path else min(good)[2]
         level = sorted(nxt, key=lambda x: len(T.down(x)))[:60]
     raise SystemExit(f"no cube for Picture {num} {k}")
 
