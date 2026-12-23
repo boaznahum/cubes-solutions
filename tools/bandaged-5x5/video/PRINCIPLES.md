@@ -20,7 +20,7 @@ Boaz's principles, worked out on the bandaged 5x5 (2026-12-21). Look at `part1-s
 
 ## The picture
 
-- **Grey** = doesn't matter yet. Pieces get their colour only when their step starts.
+- **Grey** = the piece doesn't matter. **Colour** = it matters: it is already solved, or it is being worked on now (Boaz, 2026-12-23; the same in the story and in every step video, and in the guides). Example: for the cross on top, the corners are grey. Pieces get their colour only when their step starts.
 - **Never change something without showing it.** When grey pieces suddenly got colours, it looked like the cube had jumped. Fade them in, outline them, and say it.
 - **Orange outline** = the pieces this step is about. It stays on while they travel.
 - **Turning the whole cube** is slow enough to see (a full second when it is turned over), with a subtitle. Fast, it looks like a jump.

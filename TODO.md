@@ -4,15 +4,15 @@ Checked 2026-12-23 against `CLAUDE.md` and Boaz's later rules, all 12 guides: by
 
 **Fine in all 12:** contents box, back links, credit under the title, contact line, page description and `sitemap.xml`, cheat sheet with Print button and full-screen pictures, every sheet fits its pages.
 
-## Waiting for Boaz's answer (it decides work in many guides)
+## Decided by Boaz (2026-12-23)
 
-- [ ] **Text about the model and about Boaz** ("checked on a computer model", "Boaz's idea"): he had it removed from the bandaged 5x5. The other 11 still have it. Remove everywhere? (`CLAUDE.md` still asks for assumptions to be named on the page.)
-- [ ] **Black-and-white cheat sheet:** only the two Five Axis guides have one. Make one for the other 10?
-- [ ] **Realistic pictures:** only the bandaged 5x5 and the beginner 3x3 have them. Other guides too?
-
-## Decided by Boaz
-
-- [ ] **Hidden faces** (2026-12-23): wherever a picture has hidden elements, suggest shadow faces, as in the bandaged 5x5. Never change it automatically, because not all cases fit: show Boaz the picture before and after, and change it only when he approves.
+- [ ] **Text about the model and about Boaz:** out of every guide, except one plain line for a real assumption.
+- [ ] **Hidden faces:** wherever a picture has hidden elements, suggest shadow faces, as in the bandaged 5x5. Never change it automatically, because not all cases fit: show Boaz the picture before and after, and change it only when he approves.
+- [ ] **Black-and-white cheat sheet for every guide.** Now only the two Five Axis guides have one; 10 to make.
+- [ ] **Realistic pictures for every guide.** Now only the bandaged 5x5 and the beginner 3x3 have them; 10 to make.
+- [ ] **Videos:** one text file per video; joined videos get one joined file. The 3x3 has one shared file (`tools/beginner-3x3/video/youtube/Titles and descriptions.txt`) to split.
+- [ ] **Hebrew "edge" = צלע.** The 5x5 texts still say קצה (`youtube-he.txt`, `description-he.txt`, `subtitles-he.txt` in `tools/bandaged-5x5/video/`): change them before the 5x5 Hebrew sound is made. צלע is feminine, so the words around it change too.
+- [x] **"Cube video" button on GitHub Actions:** removed.
 
 ## Close to the rules
 

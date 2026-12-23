@@ -1,5 +1,5 @@
 """Writes tap-page.html: it finds the 8 long tiles in six photos of your cube (or you tap them) and writes them as one line for
-my_cube.py --tiles (or for the "Cube video" button on GitHub, .github/workflows/cube-video.yml).
+my_cube.py --tiles.
 
     python3 tap_page.py
 
