@@ -107,6 +107,7 @@ def bar_tiles(st, face_normal):
 
 
 HIDDEN = [((-1, 0, 0), "left"), ((0, 0, -1), "back"), ((0, -1, 0), "bottom")]
+UNIT_D = 4.6       # the same, as close as in step 2's pictures
 SHADOW_D = 6.5     # how far out the shadow faces float (cube half-width 2.5)
 
 
@@ -254,11 +255,14 @@ def bottom(f, st, x, y, c=15, hot=(), track=(), show=None, label=True):
         f.text(x + 2.5 * c, y + 5 * c + 16, "bottom, top tipped away", 12, cls="muted")
 
 
-def unit(f, st, cx, top_y, hot=(), track=(), show=None, s=13, c=15, label=True, bar_line=False):
-    """Cube and its bottom, centred on cx; top_y = top of the cube drawing."""
-    oy = top_y + 5 * s    # the cube is 10 s high; its bottom face drawing and label take about 95 more
-    cube(f, st, cx, oy, s, hot=hot, track=track, show=show, bar_line=bar_line)
-    bottom(f, st, cx - 2.5 * c, oy + 5 * s + 22, c, hot=hot, track=track, show=show, label=label)
+def unit(f, st, cx, top_y, hot=(), track=(), show=None, s=13, bar_line=False):
+    """Cube and its bottom, centred on cx; top_y = top of the cube drawing. The bottom floats under the cube, seen
+    through it, as in steps 2 and 3 (Boaz, 2026-12-23: the hidden faces the same way everywhere); until then it was
+    bottom(), the square you see with the top tipped away. About 16 s high with its label."""
+    global SHADOW_D
+    old, SHADOW_D = SHADOW_D, UNIT_D
+    cube(f, st, cx, top_y + 5 * s, s, hot=hot, track=track, show=show, bar_line=bar_line, shadows=True, only={"bottom"})
+    SHADOW_D = old
 
 
 # ---- what is shown in colour --------------------------------------------------
@@ -311,8 +315,8 @@ def tool_fig(name, step, seq, cycle, title, label, track=None):
     f = Fig(w, h, label)
     f.text(w / 2, 22, title, 17, True)
     hot = set(cycle)
-    unit(f, st0, 82, 36, hot=hot - {src}, track=(src,), show=show, s=16, c=18)
-    unit(f, st1, w - 82, 36, hot=hot - {tgt}, track=(tgt,), show=show, s=16, c=18)
+    unit(f, st0, 82, 36, hot=hot - {src}, track=(src,), show=show, s=16)
+    unit(f, st1, w - 82, 36, hot=hot - {tgt}, track=(tgt,), show=show, s=16)
     lines = split_moves(seq)
     y = 104 - 10 * (len(lines) - 1)
     for i, ln in enumerate(lines):
@@ -332,8 +336,8 @@ def cheat_fig(name, step, seq, cycle, label, track=None, lines=None, st0=None, s
     hot = set(cycle) if hot is None else set(hot)
     w, h = 350, 222
     f = Fig(w, h, label)
-    unit(f, st0, 60, 4, hot=hot - {src}, track=(src,), show=show, label=False)
-    unit(f, st1, w - 60, 4, hot=hot - {tgt}, track=(tgt,), show=show, label=False)
+    unit(f, st0, 60, 4, hot=hot - {src}, track=(src,), show=show)
+    unit(f, st1, w - 60, 4, hot=hot - {tgt}, track=(tgt,), show=show)
     f.arrow(w / 2 - 34, 62, w / 2 + 34)
     lines = lines or split_moves(seq)
     for i, ln in enumerate(lines):
@@ -400,8 +404,8 @@ def parity_fig():
     f = Fig(w, h, "The parity case: the two front low edge halves swapped. Do d' (one turn of the second layer "
                   "from the bottom), then Q: F d B D2 B' d' B D2 B' F'. The centres it moves are fixed later.")
     f.text(w / 2, 22, "Parity: two low halves swapped", 17, True)
-    unit(f, st0, 82, 36, hot={a}, track=(b,), show=show, s=16, c=18)
-    unit(f, st1, w - 82, 36, hot={b}, track=(a,), show=show, s=16, c=18)
+    unit(f, st0, 82, 36, hot={a}, track=(b,), show=show, s=16)
+    unit(f, st1, w - 82, 36, hot={b}, track=(a,), show=show, s=16)
     for i, ln in enumerate(("d'  then Q:", "F d B D2 B'", "d' B D2 B' F'")):
         f.text(w / 2, 84 + 21 * i, ln, 16, True, mono=True)
     f.arrow(w / 2 - 50, 146, w / 2 + 50)
@@ -580,7 +584,7 @@ assert all(NOW2[i] == MIX[i] for p in YELLOW_LAYER - CENTRES for i in M.PIECE_ST
 
 
 def goal_new(name, st, keep, label, title, outline=()):
-    w, h = 200, 290
+    w, h = 200, 248
     f = Fig(w, h, label)
     f.text(w / 2, 20, title, 15, True)
     unit(f, st, w / 2, 32, show=lambda hp: hp in keep, bar_line=set(outline) or False)
@@ -1104,30 +1108,27 @@ def s5a_fig(name, case, label, cheat=False):
     white = src[1] == -2
     show = lambda hp: hp in STEP5A_SHOW
     if cheat:
-        w, s, c, top = 390, 13, 12, 4
+        w, s, top = 390, 13, 4
         lx, rx = 62, w - 62
     else:
-        w, s, c, top = 470, 16, 18, 36
+        w, s, top = 470, 16, 36
         lx, rx = 82, w - 82
-    h = top + 10 * s + (22 + 5 * c + 8 if white else 12)
+    h = top + (15.7 * s + 12 if white else 10 * s + 12)
     f = Fig(w, h, label)
     if not cheat:
         f.text(w / 2, 22, STEP5A_TITLE[cname], 17, True)
     for cx, st, tr, hot in ((lx, before, src, diff - {src}), (rx, after, tgt, diff - {tgt})):
         oy = top + 5 * s
         if white and st is before:
-            unit(f, st, cx, top, hot=hot, track=(tr,), show=show, s=s, c=c, label=False)
+            unit(f, st, cx, top, hot=hot, track=(tr,), show=show, s=s)
         else:
             cube(f, st, cx, oy, s, hot=hot, track=(tr,), show=show)
     oy = top + 5 * s
     x1, y1 = proj(face_pt(tgt, (0, 1, 0)), lx, oy, s)
     if white:
-        bx, by = lx - 2.5 * c, oy + 5 * s + 22
-        cell = {M.grid_sticker("D", r, col)[0]: (bx + (col - 0.5) * c, by + (r - 0.5) * c)
-                for r in range(1, 6) for col in range(1, 6)}
-        x0, y0 = cell[src]
+        q = face_pt(src, (0, -1, 0))
+        x0, y0 = proj((q[0], q[1] - UNIT_D, q[2]), lx, oy, s)              # on the floating bottom
         curve_arrow(f, x0, y0, x1, y1, lx - 2.6 * s, (y0 + y1) / 2 + 2 * s)
-        f.text(bx + 2.5 * c, by - 6, "front edge", 10, cls="muted halo")   # readable over the arrow
     else:
         bend = {"x-row4-R": -1.0, "x-row4-L": 1.0, "t-row4": -1.2, "t-row3-R": -1.2, "t-row3-L": 1.2}[cname]
         arrow3d(f, face_pt(src, (0, 0, 1)), face_pt(tgt, (0, 1, 0)), lx, oy, s, bend * s)
@@ -1372,7 +1373,7 @@ def two_down_fig(name, other, label):
     a, b = face_pt(w0, (0, 0, 1)), face_pt(x0, (0, 0, 1))
     start = tuple((a[i] + b[i]) / 2 for i in range(3))
     for cx, st, tr, arrow in ((lx, before, tr_b, True), (rx, after, tr_a, False)):
-        unit(f, st, cx, top, track=tr, show=show, s=s, c=c)
+        unit(f, st, cx, top, track=tr, show=show, s=s)
         if arrow:
             arrow3d(f, start, (-1, 1.5, 2.5), cx, top + 5 * s, s, 1.6 * s)
     f.text(w / 2, 112, M.STEP2_TWO, 16, True, mono=True)

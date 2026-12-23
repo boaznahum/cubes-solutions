@@ -8,7 +8,8 @@ claude/affectionate-shannon-ic7x4a, whose few Blender helpers are copied below),
 guide has grey. The camera is orthographic and looks along the same (1, 1, 1) direction as the guide's drawing, at the
 same scale, so everything figures.py draws on top (arrows, thick and orange outlines, red and cyan marks, "front",
 the moves) stays where it was. Hidden faces floating out from the cube are drawn the same way, on their own (under
-the cube). The bottom face ("top tipped away") is a picture straight up at the bottom. Flat drawings (face_panel,
+the cube). (figures.bottom(), the square with the top
+tipped away, is not used by any picture since 2026-12-23: the bottom floats too.) Flat drawings (face_panel,
 topfold) are left as figures.py draws them.
 
     pip install bpy pillow             # Blender as a Python package (Python 3.13, about 430 MB)
