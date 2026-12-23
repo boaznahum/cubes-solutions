@@ -2,8 +2,9 @@
 
     python3 tools/srt_to_ytt.py IN.srt OUT.ytt
 
-An .srt has only text and times, so YouTube chooses the side itself. A .ytt says it: ju="1" is "lines aligned to the right",
-in a box at the bottom middle, as usual. The words and times stay the same. (Format: ytt.ytt in github.com/arcusmaximus/YTSubConverter.)
+Upload the .ytt to YouTube in place of the .srt (tried on YouTube by Boaz, 2026-12-23: it works).
+An .srt has only text and times, so YouTube chooses the side itself, and it chose left. A .ytt says it: ju="1" is "lines
+aligned to the right", in a box at the bottom middle, as usual. The words and times stay the same. (Format: ytt.ytt in github.com/arcusmaximus/YTSubConverter.)
 """
 import re
 import sys
@@ -25,11 +26,14 @@ def cues(path):
         yield *map(ms, time.split(" --> ")), "\n".join(text)
 
 
-if __name__ == "__main__":
-    source, target = sys.argv[1:3]
+def convert(source, target):
     want = [(max(a, 1), b, x) for a, b, x in cues(source)]        # a subtitle at exactly 0 is ignored on Android
     with open(target, "w", encoding="utf-8") as f:
         f.write(HEAD + "".join(f'<p t="{a}" d="{b - a}" wp="1" ws="1">{escape(x)}</p>\n' for a, b, x in want) + "</body>\n</timedtext>\n")
     got = [(int(p.get("t")), int(p.get("t")) + int(p.get("d")), p.text) for p in ET.parse(target).iter("p")]
     assert got == want, "the .ytt doesn't say the same as the .srt"
-    print(target, len(got), "subtitles")
+    return len(got)
+
+
+if __name__ == "__main__":
+    print(sys.argv[2], convert(*sys.argv[1:3]), "subtitles")

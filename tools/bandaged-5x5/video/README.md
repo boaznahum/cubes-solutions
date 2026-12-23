@@ -88,10 +88,15 @@ Every title-and-description file that goes to Drive also has a `TAGS` part (the 
 between them), and its name ends in `.txt` (Boaz, 2026-12-23). The scripts write it; the words are `VIDEO_TAGS` in `youtube.py`.
 
 **Hebrew needs four things for every video: subtitles, title, description and tags** (Boaz, 2026-12-23).
-`python3 youtube_he.py YTDIR OUTDIR` makes them all, one `.srt` and one `.txt` per video. The words are in `subtitles-he.txt`,
+`python3 youtube_he.py YTDIR OUTDIR` makes them all, one `.ytt` (subtitles) and one `.txt` per video, and an `.srt` with the same subtitles.
+**On YouTube use the Hebrew `.ytt`, not the `.srt`**: YouTube shows a Hebrew `.srt` aligned to the left; the `.ytt` says "right" (it works, Boaz, 2026-12-23). The words are in `subtitles-he.txt`,
 `youtube-he.txt` (titles, opening lines) and `description-he.txt` (links, chapters, moves, tags); the word list was approved
 by Boaz, 2026-12-22. It stops when an English line has no Hebrew.
 The 3x3: `python3 tools/youtube_description_he.py ENGLISH.txt tools/beginner-3x3/video/description-he.txt HEBREW.txt`.
+Any other `.srt`: `python3 tools/srt_to_ytt.py IN.srt OUT.ytt`.
+
+To upload Hebrew subtitles: YouTube Studio, the video, Languages, Hebrew; delete the old subtitles; Upload file, With timing,
+the `.ytt`; Publish. Check on the normal YouTube page: the Studio preview doesn't show the alignment.
 
 `python3 videos_page.py YTDIR OUTDIR` makes a private page (artifact) with all the finished videos: play, save to the
 phone, copy the title and description. It is https://claude.ai/artifact/QpdTkgCTg5gTa6sP6cCCAH (only Boaz can open it), with a link to

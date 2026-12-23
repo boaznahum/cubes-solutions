@@ -1,6 +1,8 @@
 """The Hebrew subtitles, title, description and tags of each video, made from the English files that youtube.py wrote.
 
-    python3 youtube_he.py YTDIR OUTDIR      # writes "0 The full video, Hebrew.srt" and ".txt", ... for every .srt in YTDIR
+    python3 youtube_he.py YTDIR OUTDIR      # writes "0 The full video, Hebrew.ytt", ".srt" and ".txt", ... for every .srt in YTDIR
+
+The .ytt is the one for YouTube: its lines are aligned to the right (tools/srt_to_ytt.py). An .srt shows them on the left.
 
 The words are in subtitles-he.txt (English line, Hebrew line; "|" is a new line), youtube-he.txt (titles, opening lines) and
 description-he.txt (the other lines, and the tags). It stops when a line has no Hebrew, or when the moves or numbers of the
@@ -13,6 +15,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", ".."))
+from srt_to_ytt import convert
 from youtube_description_he import hebrew, words
 RTL, LTR, END = "\u202b", "\u202a", "\u202c"      # they work in a player that lays every line out left to right too
 
@@ -46,6 +49,7 @@ if __name__ == "__main__":
             out.append("\n".join([number, time, *map(marked, HEBREW["|".join(text)].split("|"))]))
         with open(os.path.join(OUT, label + ", Hebrew.srt"), "w", encoding="utf-8") as g:
             g.write("\n\n".join(out) + "\n")
+        convert(os.path.join(OUT, label + ", Hebrew.srt"), os.path.join(OUT, label + ", Hebrew.ytt"))      # aligned right
         english = open(f[:-4] + ".txt", encoding="utf-8").read()
         title, about = re.match(r"TITLE\n(.+)\n\nDESCRIPTION\n(.+)\n", english).groups()
         text = hebrew(english, {**words(os.path.join(HERE, "description-he.txt")), **dict(zip((title, about), WORDS[label]))})

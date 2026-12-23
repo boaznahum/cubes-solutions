@@ -44,8 +44,9 @@ Boaz's principles, worked out on the bandaged 5x5 (2026-12-21). Look at `part1-s
 
 - For each video, one text file in Google Drive with the title, the description **and the tags** that fit that cube. Its name ends in `.txt`.
 - The tags go in YouTube's Tags box: words with commas between them, no `#`, at most 500 characters together.
-- Beside it: the subtitles (`.srt`) in English and Hebrew, and the thumbnail.
+- Beside it: the subtitles in English (`.srt`) and Hebrew (`.ytt`), and the thumbnail.
 - **Hebrew: always all four: subtitles, title, description and tags.** The description is the whole one (links, chapters, moves), not only the opening line. `tools/youtube_description_he.py` makes it from the English file and a word list (`description-he.txt`).
+- **Hebrew subtitles go to YouTube as `.ytt`** (YouTube's own format), never `.srt`: an `.srt` comes out aligned to the left. `tools/srt_to_ytt.py` makes the `.ytt`, aligned to the right. Check on the normal YouTube page, not in the Studio preview. English stays `.srt`.
 - YouTube has one Tags box for all languages: the Hebrew tags go in after the English ones, together at most 500 characters.
 
 ## For another cube
