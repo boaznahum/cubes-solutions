@@ -8,6 +8,7 @@ blocks the moves (red, step2_reds.py). Whatever case of the colour the reader ta
 and the finished page is played by step2_robot.py, which reads only the page.
     python3 tools/bandaged-5x5/step2_human_page.py OUTDIR            # OUTDIR/img/h1R.svg ... and OUTDIR/page.html
     python3 tools/bandaged-5x5/step2_human_page.py OUTDIR 1R 1L      # only these pictures, no page
+    python3 tools/bandaged-5x5/step2_human_page.py OUTDIR draft      # with DRAFT, what is proposed to Boaz and not agreed yet
 Numbered by colour, then by how the tile lies (Boaz, 2026-12-22: renumbering is fine, he makes the video again), each with a rank, so
 that the video can skip the very rare ones. Case 9 closes the watcher's circle w500:227, case 5 its circle w5000:1758. Run from anywhere."""
 import base64
@@ -16,7 +17,8 @@ import os
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-OUT, REST = os.path.abspath(sys.argv[1]), sys.argv[2:]
+OUT, REST = os.path.abspath(sys.argv[1]), [a for a in sys.argv[2:] if a != "draft"]
+IS_DRAFT = "draft" in sys.argv[2:]
 sys.argv = [sys.argv[0], "none"]
 sys.path.insert(0, HERE)
 import step2_reds as R  # noqa: E402  (chdirs to the guide folder)
@@ -26,10 +28,11 @@ SLOT = {M.tile_place(t[0]): tuple(t) for t in M.EDGE_TILES}      # ("F", "R") ->
 S = 17
 
 GREEN, BLUE, GREY = "green", "blue", "grey"
-COMMON, SOMETIMES, RARE = "common", "sometimes", "very rare"
+COMMON, SOMETIMES, RARE, BACKUP = "common", "sometimes", "very rare", "backup"
 # number: (place, the marked second slot: "+" free, "-" occupied, "" doesn't matter, title, colour, what to see, rank), in page
-# order: by colour, then by how the tile lies. Ranks from the watcher's 8500 cubes of 2026-12-22 (test-runs/step2-recipe-1b6a818):
-# common = used on more than a third of the cubes, sometimes = 18%, very rare = needed by less than 1 cube in 300
+# order: by colour, then by how the tile lies. Ranks from the watcher's 8500 new cubes of 2026-12-22 (test-runs/step2-recipe-9655ced):
+# common = used on 31% of the cubes or more, sometimes = 17%, very rare = under 0.5%; backup = used on 28%, but without it only
+# 1 cube in 8500 didn't finish (Boaz, 2026-12-23: yes to "backup" and to these texts)
 PICS = {
     "1": ("S", "-", "Standing, the opposite is occupied", GREEN, "The tile stands in the bottom two rows of the front, on the "
           "<strong>other side of the centre</strong> from the free slot.", COMMON),
@@ -38,7 +41,7 @@ PICS = {
           "bottom row of the front, <strong>right under</strong> the free slot.", COMMON),
     "4": ("W2", "+", "Flat on white, both are free", GREEN, "The tile lies as in case 3.", COMMON),
     "5": ("W3", "+", "Flat on white, another back slot is free", GREEN, "The tile lies as in case 3. You need this case only "
-          "when cases 3 and 4 don't fit. The slot on the back that must be free is <strong>not</strong> the opposite one: see the thin line.", RARE),
+          "when cases 3 and 4 don't fit. The slot on the back that must be free is <strong>not</strong> the opposite one: see the thin line.", BACKUP),
     "6": ("L", "", "Lying across, the opposite is free or occupied", GREEN, "The tile lies across the front, in the second row "
           "from the bottom, at one edge. The free slot is round the corner of the <strong>other</strong> edge.", COMMON),
     "7": ("L2", "+", "Lying across, the back slot is free", GREEN, "The tile lies as in case 6 and goes to the same slot, by "
@@ -54,6 +57,12 @@ PICS = {
 }
 KINDS = {GREEN: "A tile goes up, nothing comes down.", BLUE: "The tile only turns. Nothing goes up or down.",
          GREY: "One tile goes up, another comes down."}
+# Proposed 2026-12-23, instead of case 11 (then no real position is left without a case, step2_every_way.py); waits for Boaz's yes
+DRAFT = {"11": ("A", "", "Lying across", GREY, "The tile lies across the front, as in case 6. Which slots are free and where the "
+                "other tiles are doesn't matter. The moves lay it flat on white.", RARE)}
+if IS_DRAFT:
+    PICS |= DRAFT
+    KINDS[GREY] = "The last ones to try. One tile goes up and another comes down, or the tile only turns."
 # the same tile, the other state of the opposite slot (Boaz, 2026-12-22)
 PARTNER = {"1": ("Both are free?", "2"), "2": ("The opposite is occupied?", "1"), "3": ("Both are free?", "4"),
            "4": ("The opposite is occupied?", "3")}
@@ -161,7 +170,7 @@ def fig(num, k):
     long = max(96, 11.5 * len(mv) + 16)
     f.text(ax + long / 2, -20, mv, 18, True, mono=True)
     f.arrow(ax, -6, ax + long)
-    aside = ("left",) if see[0].split()[1] == "L" else ("back",) if place == "Y" else ("bottom",) if place == "T" else ()
+    aside = ("left",) if see[0].split()[1] == "L" else ("back",) if place == "Y" else ("bottom",) if place in ("T", "A") else ()
     G.cube(f, after, ax + long + (122 if "left" in aside else 64), 0, 13, track=[M.where(after)[x] for x in tile], show=show,
            shadows=bool(aside), only=aside or None, front=False)
     x0, y0, x1, y1 = G._bbox(f.p)
@@ -225,13 +234,13 @@ def page():
 <ul class="kinds">
 {"".join(f'<li><span class="{c} w">{c.capitalize()}</span> {KINDS[c]}<br>{links(c)}</li>' for c in KINDS)}
 </ul>
-<p><strong>How often?</strong> Each case has a rank. <span class="rank">common</span> comes up on more than 1 cube in 3, <span class="rank">sometimes</span> on about 1 in 5, <span class="rank">very rare</span> is needed on fewer than 1 in 300. Learn the common ones first.</p>
+<p><strong>How often?</strong> Each case has a rank. <span class="rank">common</span> comes up on about 1 cube in 3 or more, <span class="rank">sometimes</span> on about 1 in 5, <span class="rank">very rare</span> on fewer than 1 in 200. <span class="rank">backup</span> fits often, but nearly always another case fits too. Learn the common ones first.</p>
 <h2>How to read a picture</h2>
 <ul class="do">
 <li><strong>Long tile:</strong> one of the 8 tiles from the goal picture. The corner tiles and the tiles in the centre columns don't count.</li>
 <li><strong>Slot:</strong> the place for one long tile, in the top two rows, next to the centre. It is <strong>free</strong> when no long tile stands in it (a tile lying flat on yellow may have its end above it).</li>
 <li><span class="or">Orange:</span> the source, the tile that the moves take. In front it can stand, lie across, lie flat on white (its end shows in the bottom row) or lie flat on yellow (its end is at the front edge).</li>
-<li><span class="cy">Cyan:</span> the free slot. The tile goes there. (Cases 8 and 10: it goes to the opposite slot. Case 9 has no cyan: the tile only turns.)</li>
+<li><span class="cy">Cyan:</span> the free slot. The tile goes there. (Cases 8 and 10: it goes to the opposite slot. {"Cases 9 and 11 have" if IS_DRAFT else "Case 9 has"} no cyan: the tile only turns.)</li>
 <li><strong>Thin line:</strong> a slot on the back that must be free (dashed) or occupied (full). No thin line: it doesn't matter.</li>
 <li><strong>Opposite:</strong> the slot straight across the cube, on the opposite face. <strong>Both are free</strong> means: the cyan slot and its opposite.</li>
 <li><span class="rd">Red:</span> a long tile that lies exactly there blocks the moves.</li>

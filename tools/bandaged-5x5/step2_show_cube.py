@@ -1,15 +1,18 @@
 """Show one cube of the watcher's runs (Boaz, 2026-12-22: "Can you show me the case that failed 8 tiles down"): the cube as it
 starts, every loose long tile outlined, then each case that the page's robot plays on it, before and after.
     python3 tools/bandaged-5x5/step2_show_cube.py PAGE.html w5000 1758 OUTDIR [READER]
+    python3 tools/bandaged-5x5/step2_show_cube.py PAGE.html CUBES.json 0 OUTDIR [READER]      # cube 0 of a file of cubes
 Writes OUTDIR/start.html and OUTDIR/steps.html (screenshot: page-shot.js). READER: another number, another order of choices.
 Orange: the long tiles that are down (in the steps: the tile the moves take). Cyan: the free slot. Run from anywhere."""
 import html
+import json
 import os
 import random
 import sys
 
 PAGE_FILE, SEED, INDEX, OUT = sys.argv[1], sys.argv[2], int(sys.argv[3]), os.path.abspath(sys.argv[4])
 READER = sys.argv[5] if len(sys.argv) > 5 else f"{SEED}:{INDEX}"
+FILE = os.path.abspath(SEED) if os.path.exists(SEED) else None
 PAGE = open(PAGE_FILE, encoding="utf-8").read()
 sys.argv = [sys.argv[0], "none"]
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -44,9 +47,12 @@ def write(name, body):
 
 
 if __name__ == "__main__":
-    run = B.T.Run(B.T.make("full", SEED, INDEX))
-    B.T.step1(run)
-    cube = B.Cube(run.st)
+    if FILE:
+        cube = B.Cube(tuple(json.load(open(FILE))[INDEX]))
+    else:
+        run = B.T.Run(B.T.make("full", SEED, INDEX))
+        B.T.step1(run)
+        cube = B.Cube(run.st)
     ups = {f"{f}1{c} {f}2{c}" for f in "FRBL" for c in "24"}
     down = sorted(cube.look() - ups)
     write("start.html", f"<h2>{len(down)} long tiles are down (orange)</h2>" + draw("start", cube.st, down, size=24))

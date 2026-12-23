@@ -4,6 +4,7 @@ in every hold; a way out is one after which the page's own cases finish (200 gam
 argument: every turn can be undone): the whole solution, way out and page cases, is played backwards from the SOLVED cube, no
 turn blocked, and must land in that position with yellow whole.
     python3 tools/bandaged-5x5/step2_way_out.py PAGE.html OUT.json
+OUT.json.cubes: those real cubes, to play the page on (step2_robot.py PAGE.html OUT.json.cubes) or to draw (step2_show_cube.py).
 OUT.json: [position, tiles down, "no way out" or "depends", way out, page cases after it]. Design tool; run from anywhere."""
 import json
 import multiprocessing as mp
@@ -109,24 +110,24 @@ def ways(state):
 
 
 def proof(a):
-    """True if undoing the whole solution from the solved cube lands in the position, no turn blocked, yellow whole."""
+    """The real cube, yellow on top, that undoing the whole solution from the solved cube gives, if it lies in the position and
+    no turn was blocked; else None."""
     state, steps = a
     q = " ".join(x for h, mv in steps for x in (h, mv) if x)
     back = M.invert(q)
     if not M.legal(back, M.SOLVED, M.BARS):
-        return False
+        return None
     st = M.run(back, M.SOLVED)
     loc = M.where(st)
     got = sum(W.bit(W.R.grid((loc[p], loc[q2]))) for p, q2 in M.EDGE_TILES)
-    return W.canon(got) == state and any(T.yellow_ok(M.run(h, st) if h else st) for h, _ in W.R.F.HOLDS)
+    up = [x for h, _ in W.R.F.HOLDS for x in [M.run(h, st) if h else st] if T.yellow_ok(x)]
+    return up[0] if W.canon(got) == state and up else None
 
 
 if __name__ == "__main__":
     t0 = time.time()
     with mp.Pool() as p:
-        left = [sum(c) for c in S.itertools.combinations(W.LEFT, 4)]
-        states = np.concatenate(p.map(W.no_green, [left[i::200] for i in range(200)], chunksize=1))
-        todo = sorted(set(p.map(W.canon, map(int, states), chunksize=500)))
+        todo, _ = W.hard_ways(p)                     # real cubes only
         graph = {s: n for s, n, _ in p.map(W.after, todo, chunksize=50)}
         table = {}
         for part in p.imap(S.play, (np.array(s, dtype=np.uint8) for s in S.shapes()), chunksize=1):
@@ -161,7 +162,7 @@ if __name__ == "__main__":
         real = dict(zip(full, p.map(proof, list(full.items()), chunksize=2)))
     for k in ("no way out", "depends"):
         mine = [s for s in bad if kind[s] == k]
-        print(f"{k}: {len(mine)} positions, solved {sum(s in full for s in mine)}, proved real from a solved cube {sum(real.get(s, False) for s in mine)}")
+        print(f"{k}: {len(mine)} positions, solved {sum(s in full for s in mine)}, proved real from a solved cube {sum(real.get(s) is not None for s in mine)}")
     n_turns = Counter(sum(len(mv.split()) for _, mv in done[s][0]) for s in done if kind[s] == "no way out")
     print("turns in the way out of the 'no way out' ones:", dict(sorted(n_turns.items())))
     print("most used ways out:", Counter(" | ".join(mv for _, mv in done[s][0] if mv) for s in done if kind[s] == "no way out").most_common(12))
@@ -169,4 +170,5 @@ if __name__ == "__main__":
         print("   NOT SOLVED:", W.show(s))
     json.dump([[W.show(s), 8 - bin(s & W.UP).count("1"), kind[s], done[s][0] if s in done else None, full.get(s, [])[len(done[s][0]):] if s in done else None]
                for s in bad], open(OUT, "w"), indent=0)
+    json.dump([list(map(int, real[s])) for s in bad if real.get(s) is not None], open(OUT + ".cubes", "w"))
     print(f"{time.time() - t0:.0f} s")

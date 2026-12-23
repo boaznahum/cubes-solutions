@@ -1,5 +1,6 @@
-"""Step 2: does the page always finish, for EVERY way the 8 long tiles can lie, not only on random cubes? (After the watcher's
-cube w500:227 went in a circle, 2026-12-22.) Reads the cases from the page's own data, as step2_robot.py does. A loose tile
+"""Step 2: does the page always finish, for EVERY way the 8 long tiles can lie on a REAL cube, not only on random cubes? (After the
+watcher's cube w500:227 went in a circle, 2026-12-22.) Real = the solved cube can reach it (Boaz, 2026-12-23: "stop create fake
+cubes"; a way that no scramble gives is no failure); step2_real_cubes.py tests that list itself. Reads the cases from the page's own data, as step2_robot.py does. A loose tile
 can stand low, lie flat on white, lie across (row 4) or lie flat on yellow; which tile is which doesn't matter; four tiles are
 always left of a centre and four right. A green case puts a tile up and takes none down, so only the ways with no green case
 can go wrong: there every case of the first colour that fits is followed, whatever the reader takes.
@@ -169,6 +170,86 @@ RIGHT = np.array([sum(c) for c in itertools.combinations(RIGHT_BITS, 4)], dtype=
 CLASH = (None, np.array([sum(b for b in LEFT if any(PARTS[b] & PARTS[x] for x in c)) for c in itertools.combinations(RIGHT_BITS, 4)], dtype=np.uint64))
 
 
+# ---------------------------------------------------------------- real cubes: what the solved cube can reach
+OTHERS = [b for b in M.BARS if tuple(b) not in {tuple(t) for t in M.EDGE_TILES}]
+SIDE = [[i for i in range(40) if KIND[1 << i] == k] for k in ("left", "right")]
+SETS = list(itertools.combinations(range(20), 4))    # the places of the 4 left tiles, and of the 4 right ones
+ARR = np.array(SETS)
+KEY = np.full(1 << 20, -1, dtype=np.int16)
+KEY[(1 << ARR).sum(1)] = np.arange(len(SETS))
+SPREAD = ["y", "Dw", "D", "r", "l", "f", "b", "d"] + [f"{a} {b} {c}" for a, c in (("Fw", "Fw'"), ("Fw'", "Fw"), ("Fw2", "Fw2"), ("Rw", "Rw'"), ("Rw'", "Rw"),
+          ("Rw2", "Rw2"), ("F", "F'"), ("F'", "F"), ("F2", "F2")) for b in ("r", "r'", "l", "l'", "f", "f'", "b", "b'", "d", "d'", "D", "D'", "Dw", "Dw'", "r2", "d2", "f2")] + [
+    "Lw Bw' d' Bw Lw'", "Lw Dw b' Dw' Lw'", "Lw Bw r Bw' Lw'", "Lw2 Dw2 Lw Dw2 Lw2"]         # found missing by step2_real_cubes.py
+
+
+def tables(tab):
+    """For the 4845 places of 4 left tiles and of 4 right tiles: the place after the sequence, -1 = blocked."""
+    out = []
+    for side in SIDE:
+        back = {b: k for k, b in enumerate(side)}
+        t = np.array([back.get(int(tab[b]), 63) for b in side])[ARR]
+        ok = (t < 63).all(1)
+        new = np.full(len(SETS), -1, dtype=np.int16)
+        new[ok] = KEY[(1 << t[ok]).sum(1)]
+        out.append(new)
+    return out
+
+
+def row(moves):
+    """The new spot of each of the 40 (0-39, 255 = cut), or None if the sequence is blocked or breaks yellow on every cube."""
+    return [255 if not b else b.bit_length() - 1 for b in carry(moves)] if keeps_yellow(moves) else None
+
+
+def places(states):
+    """(place of the left tiles, place of the right tiles) of many states."""
+    states = np.asarray(states, dtype=np.uint64)
+    return [KEY[sum(((states >> np.uint64(b)) & np.uint64(1)).astype(np.int64) << k for k, b in enumerate(side))] for side in SIDE]
+
+
+def state_of(i, j):
+    return sum(1 << side[k] for side, c in zip(SIDE, (SETS[i], SETS[j])) for k in c)
+
+
+def spread(starts, gens, seen):
+    """Everything reached from the starts, marked in seen; returns the places found."""
+    new = np.array(starts, dtype=np.int64).reshape(-1, 2)
+    seen[new[:, 0], new[:, 1]] = True
+    found = [new]
+    while len(new):
+        more = []
+        for a, b in gens:
+            i, j = a[new[:, 0]], b[new[:, 1]]
+            k = (i >= 0) & (j >= 0)
+            i, j = i[k], j[k]
+            k = ~seen[i, j]
+            i, j = i[k], j[k]
+            if len(i):
+                u = np.unique(i.astype(np.int64) * len(SETS) + j)
+                u = np.stack([u // len(SETS), u % len(SETS)], 1)
+                seen[u[:, 0], u[:, 1]] = True
+                more.append(u)
+        new = np.concatenate(more) if more else np.zeros((0, 2), dtype=np.int64)
+        found.append(new)
+    return np.concatenate(found)
+
+
+def real_cubes(p):
+    """(table: can the solved cube reach these places?, the places reached, the sequences used)."""
+    gens = [tables(r) for r in p.map(row, SPREAD) if r]
+    seen = np.zeros((len(SETS), len(SETS)), dtype=bool)
+    at = spread([[int(x[0]) for x in places([UP])]], gens, seen)
+    return seen, at, gens
+
+
+def hard_ways(p):
+    """(the ways that real cubes can have and no green case fits, one for all holds; how many real ways there are)."""
+    seen, at, _ = real_cubes(p)
+    left = [sum(c) for c in itertools.combinations(LEFT, 4)]
+    states = np.concatenate(p.map(no_green, [left[i::200] for i in range(200)], chunksize=1))
+    i, j = places(states)
+    return sorted(set(p.map(canon, map(int, states[seen[i, j]]), chunksize=500))), len(at)
+
+
 def start(a):
     seed, i = a
     run = R.T.Run(R.T.make("full", seed, i))
@@ -278,12 +359,10 @@ if __name__ == "__main__":
             print(f"   {k} times {why}:", show(s))
         sys.exit()
     print(len(ALL), "spots;", len(LEFT), "left,", len(RIGHT_BITS), "right;", len(CASES), "cases")
-    left = [sum(c) for c in itertools.combinations(LEFT, 4)]
     with mp.Pool() as p:
-        states = np.concatenate(p.map(no_green, [left[i::200] for i in range(200)], chunksize=1))
-        todo = set(p.map(canon, map(int, states), chunksize=500))
-        print(f"no green case fits in {len(states)} ways the tiles can lie, {len(todo)} when the hold and Dw don't count", flush=True)
-        graph = {s: (n, u) for s, n, u in p.map(after, sorted(todo), chunksize=50)}
+        todo, n = hard_ways(p)
+        print(f"real cubes: {n} ways the tiles can lie; no green case fits in {len(todo)} of them (the hold and Dw don't count)", flush=True)
+        graph = {s: (n, u) for s, n, u in p.map(after, todo, chunksize=50)}
     good, more = set(), True
     while more:                                      # good: whatever the reader takes, it comes to a green case
         new = {s for s, (n, _) in graph.items() if s not in good and n and all(x in good or x not in graph for x in n)}
@@ -313,7 +392,6 @@ if __name__ == "__main__":
         turns = [a + b for a in ("r", "l", "f", "d", "Rw", "Lw", "Fw", "Dw", "R", "L", "F", "D") for b in ("", "'", "2")]
         n = int(REST[REST.index("search") + 1]) if REST[-1] != "search" else 3
         one, SEQ = {t: carry(t) for t in turns}, {}
-        OTHERS = [b for b in M.BARS if tuple(b) not in {tuple(t) for t in M.EDGE_TILES}]
         layer = lambda t: t.rstrip("'2").replace("w", "")  # noqa: E731
         inv = lambda t: t if t.endswith("2") else t[:-1] if t.endswith("'") else t + "'"  # noqa: E731
         there_and_back = ((a, b, x, inv(b), inv(a)) for a, b, x in itertools.product(turns, repeat=3)) if "5" in REST else ()

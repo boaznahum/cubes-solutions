@@ -20,6 +20,8 @@ M, T = F.M, F.T
 F.PLACES["Y"] = [(["empty F R", "tile U44 U54"], "r"), (["empty F L", "tile U42 U52"], "l'")]
 # Standing low, anywhere: it only turns, to flat on white with its end on the back. Needs no free slot, and no tile blocks it
 F.PLACES["T"] = [(["tile F42 F52"], "Lw2 Dw2 Lw Dw2 Lw2"), (["tile F44 F54"], "Rw2 Dw2 Rw' Dw2 Rw2")]
+# Lying across, anywhere: the same moves only turn it, to flat on white; needs no free slot either (the 4 real ways with no case)
+F.PLACES["A"] = [(["tile F41 F42"], "Lw2 Dw2 Lw Dw2 Lw2"), (["tile F44 F45"], "Rw2 Dw2 Rw' Dw2 Rw2")]
 # Flat on white under the free slot, by another way than W2 (other red places); the other back slot must be free (cube w5000:1758)
 F.PLACES["W3"] = [(["empty F R", "tile D14 D24"], "Fw2 l Fw2"), (["empty F L", "tile D12 D22"], "Fw2 r' Fw2")]
 GRID = {M.grid_sticker(f, r, c)[0]: [] for f in "FRBLUD" for r in range(1, 6) for c in range(1, 6)}

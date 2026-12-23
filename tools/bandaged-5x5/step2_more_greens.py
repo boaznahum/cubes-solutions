@@ -139,9 +139,7 @@ def words(q):
 if __name__ == "__main__":
     t0 = time.time()
     with mp.Pool() as p:
-        left = [sum(c) for c in itertools.combinations(W.LEFT, 4)]
-        states = np.concatenate(p.map(W.no_green, [left[i::200] for i in range(200)], chunksize=1))
-        todo = sorted(set(p.map(W.canon, map(int, states), chunksize=500)))
+        todo, _ = W.hard_ways(p)                     # real cubes only
         graph = {s: n for s, n, _ in p.map(W.after, todo, chunksize=50)}
         table = {}
         for part in p.imap(play, (np.array(s, dtype=np.uint8) for s in shapes()), chunksize=1):
