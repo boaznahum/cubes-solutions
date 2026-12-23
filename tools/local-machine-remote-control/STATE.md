@@ -17,7 +17,7 @@ It goes on from session to session, and this file is its memory: update it when 
 Only one session does the image processing on this computer (Boaz, 2026-12-23). Any session can continue the project, but
 one takes over from the other; they never draw side by side.
 
-**Serving now: nobody** (free since 2026-12-23).
+**Serving now: "test machine power to create guide video"** (session_01YRgLpaaxW4T3bu8ddTAfwY, since 2026-12-23; job: 5x5 step 2 videos again and the full video).
 
 - To take over: `git fetch`, read this line on `origin/main`, and check that no `make_real_pc.py` or `realistic.py` is running.
   If it is free, write your session's name and the date here, commit and push. If the push is refused, read the line again.
