@@ -178,3 +178,9 @@ This file is only a message, not documentation. When the standalone video and th
 Then: `step2_script_check.py`, `step2_short.py`, the Hebrew lines for the changed sentences, and the description. Your check didn't see point 2, because it looks only at the case that is named: let it also stop when "take the next source" is said and another case of the same colour fits the same tile.
 
 `python3 tools/bandaged-5x5/step2_video_review.py part3-step2.txt` (new on this branch) prints what is true on the cube beside every spoken line.
+
+### Drawn video of 09:04 UTC (`1311262`): good, go on
+
+All 8 points are done. The file is whole (21:45, sound all the way), every spoken line is true on the model, and the frames show the right tile, picture and board line. Nothing left to fix.
+
+Next, in the order above: the realistic one on the home computer, then title, description, thumbnail and subtitles, and only when that is finished step 2 in the full video (`part3-step2-short`, 18:53).
