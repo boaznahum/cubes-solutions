@@ -1,0 +1,175 @@
+1
+00:00:00,000 --> 00:00:03,950
+Step 2, slowly. The white cross is done.
+
+2
+00:00:04,000 --> 00:00:06,617
+White stays on top.
+
+3
+00:00:06,667 --> 00:00:15,617
+Goal: the four white corners in place.
+Then the top row of each side is one colour.
+
+4
+00:00:15,667 --> 00:00:24,517
+On the right, grey doesn't matter yet.
+On the left is the real cube. The white corners have a pink outline.
+
+5
+00:00:24,567 --> 00:00:28,750
+We put in the four white corners, one at a time.
+
+6
+00:00:28,800 --> 00:00:36,083
+First the corner with white, blue and red.
+Its place is between the red centre and the blue centre.
+
+7
+00:00:36,133 --> 00:00:41,917
+Turn the whole cube, until that place
+is at the top, at the front right.
+
+8
+00:00:41,967 --> 00:00:46,517
+Red in front, and blue on the right.
+
+9
+00:00:46,567 --> 00:00:52,950
+The corner is at the bottom, right under its place.
+Its white side faces the front.
+
+10
+00:00:53,000 --> 00:00:59,750
+This is the first picture. These four moves put it in.
+
+11
+00:00:59,800 --> 00:01:07,750
+What did they do? The corner went aside, the right side came down,
+the corner came back, and the right side took it up.
+
+12
+00:01:07,800 --> 00:01:11,683
+The white cross is still there.
+
+13
+00:01:11,733 --> 00:01:19,583
+Next, the corner with white, red and green.
+Green in front, and red on the right.
+
+14
+00:01:19,633 --> 00:01:24,017
+Under its place, white in front. The same picture.
+
+15
+00:01:24,067 --> 00:01:29,350
+So, the same four moves.
+
+16
+00:01:29,400 --> 00:01:33,183
+Two corners are in place.
+
+17
+00:01:33,233 --> 00:01:39,583
+Next, white, green and orange.
+Orange in front, and green on the right.
+
+18
+00:01:39,633 --> 00:01:43,717
+The corner is at the bottom, but at the front left.
+
+19
+00:01:43,767 --> 00:01:49,850
+Turn the bottom, until the corner is under its place.
+
+20
+00:01:49,900 --> 00:01:53,483
+Now look at it: white in front again.
+
+21
+00:01:53,533 --> 00:01:58,517
+The same four moves.
+
+22
+00:01:58,567 --> 00:02:02,383
+Three corners are in place.
+
+23
+00:02:02,433 --> 00:02:09,117
+The last one: white, orange and blue.
+Blue in front, and orange on the right.
+
+24
+00:02:09,167 --> 00:02:14,117
+Again, turn the bottom first.
+
+25
+00:02:14,167 --> 00:02:20,917
+White in front. You know the moves.
+
+26
+00:02:20,967 --> 00:02:28,317
+The white layer is done.
+Check each side: turn the whole cube.
+
+27
+00:02:28,367 --> 00:02:33,417
+The top row of each side is one colour,
+the same as its centre.
+
+28
+00:02:33,467 --> 00:02:41,317
+On this cube, white was always in front.
+Your cube will also show you the other cases.
+
+29
+00:02:41,367 --> 00:02:46,717
+Here the corner is under its place,
+but its white side faces right.
+
+30
+00:02:46,767 --> 00:02:53,483
+Now the front face does the work, with these four moves.
+
+31
+00:02:53,533 --> 00:02:57,983
+In place.
+
+32
+00:02:58,033 --> 00:03:03,850
+This corner is on top already, but turned the wrong way:
+white is on the side.
+
+33
+00:03:03,900 --> 00:03:09,350
+First take it down, with these three moves.
+
+34
+00:03:09,400 --> 00:03:18,883
+Or it may be on top in the wrong place. Do the same:
+turn the whole cube, until it is at the front right, and take it down.
+
+35
+00:03:18,933 --> 00:03:25,083
+Then turn the bottom, until it is under its own place.
+
+36
+00:03:25,133 --> 00:03:31,417
+Now white faces down, so we don't see it.
+On the side are only blue and orange.
+
+37
+00:03:31,467 --> 00:03:38,983
+First we turn the corner,
+so that white comes to a side.
+
+38
+00:03:39,033 --> 00:03:48,883
+The corner is under its place again.
+Now white is on the right, and we know this picture.
+
+39
+00:03:48,933 --> 00:03:53,983
+The white layer is done.
+Next, step 3: the middle layer.
+

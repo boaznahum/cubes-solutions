@@ -1,0 +1,137 @@
+"""The Hebrew voice: reads the Hebrew subtitles aloud with Google Cloud Text-to-Speech, each one at its own time.
+
+    python3 voice_he.py list                                                   # the Hebrew voices
+    python3 voice_he.py VIDEO.mp4 HEBREW.srt OUT.mp4 --voice Kore [--part 5-5,9-10] [--small]
+
+OUT.m4a makes only the sound, as long as the video: for YouTube's Hebrew audio track.
+--small: a full video's sound in under 7 MB, which the Drive connection takes.
+
+Puts the Hebrew in place of the English sound; the pictures don't change. --part keeps only these subtitles (by number), for
+a sample.
+A long sentence may push the next one up to a second; if that is not enough it is read a little faster (it says how
+much, and stops above 1.35 times).
+The key is a network secret of the cloud environment (host texttospeech.googleapis.com, header X-Goog-Api-Key), added to the
+request on its way out: it is never in this script. Spoken sentences are kept in ~/.cache/bandaged-video, so nothing is
+paid for twice. 30 seconds are about 350 characters; about 1 million a month are free (cloud.google.com/text-to-speech/pricing).
+"""
+import base64
+import hashlib
+import json
+import os
+import re
+import subprocess
+import sys
+import tempfile
+import urllib.request
+import wave
+from concurrent.futures import ThreadPoolExecutor
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, "..", ".."))
+from srt_to_ytt import cues
+ARGS = sys.argv[:]
+from youtube import seconds       # (it changes sys.argv)
+sys.argv = ARGS
+from voice import CACHE, RATE, track
+
+FFMPEG = os.environ.get("FFMPEG", "ffmpeg")
+URL = "https://texttospeech.googleapis.com/v1/"
+FASTEST = 1.35
+LATE = 1.0                    # a sentence may start this much late (s), when the one before it is long
+LONG = []
+SENT = []                     # characters sent to Google: what is billed
+LETTER = {"U": "יוּ", "D": "דִי", "F": "אֶף", "B": "בִּי", "L": "אֶל", "R": "אָר", "M": "אֶם", "E": "אִי", "S": "אֶס", "T": "טִי", "X": "אֶקס", "y": "וואי"}
+SHORTER = [(r"הבא: שלב \d, ", "הבא: "), (r" במדריך הכתוב יש את כל התמונות\.", ""),       # subtitles with too little time to say
+           (r"^שלב 2, לאט\. הצלב הלבן גמור\.$", "שלב 2, לאט.")]
+AFTER = {"'": " גֵרֵש", "2": " שתיים", "": ""}
+
+
+def spoken(text):
+    """The subtitle as it is said: moves and sizes in Hebrew words, no direction marks."""
+    text = re.sub("[\u200e\u200f\u202a-\u202e]", "", text).replace("\n", " ")
+    for a, b in SHORTER:
+        text = re.sub(a, b, text)
+    text = re.sub(r" \([a-z]+\)", "", text)                   # an English word shown only for the eye
+    text = re.sub(r"\b3x3\b", "שלוש על שלוש", text)
+    text = re.sub(r"\b5x5\b", "חמש על חמש", text)
+    text = re.sub(r"(?<![A-Za-z])([UDFBLRMESTXy])(w?)(['2]?)(?![A-Za-z0-9])",
+                  lambda m: LETTER[m[1]] + (" דאבל יוּ" if m[2] else "") + AFTER[m[3]], text)
+    text = re.sub(r"(?<![A-Za-z])([udfblr])(['2]?)(?![A-Za-z0-9])", lambda m: LETTER[m[1].upper()] + " קטנה" + AFTER[m[2]], text)
+    text = re.sub(r"\b6([abc])\b", lambda m: "שש " + {"a": "אֵיי", "b": "בִּי", "c": "סִי"}[m[1]], text)
+    text = re.sub(r"\bw\b", "דאבל יוּ", text)
+    text = re.sub(r"(?<![א-ת])([והבלכמש])-(?=[א-ת])", r"\1", text)          # ה-3x3 is said as one word
+    assert not re.search("[A-Za-z]", text), text
+    return text
+
+
+def ask(path, body=None):
+    r = urllib.request.Request(URL + path, json.dumps(body).encode() if body else None, {"Content-Type": "application/json"})
+    return json.load(urllib.request.urlopen(r, timeout=60))
+
+
+def speak(text, voice, speed=1.0):
+    os.makedirs(CACHE, exist_ok=True)
+    path = os.path.join(CACHE, "he-" + hashlib.sha256(f"{voice}|{speed:.2f}|{text}".encode()).hexdigest()[:16] + ".wav")
+    if not os.path.exists(path):
+        SENT.append(len(text))
+        a = ask("text:synthesize", {"input": {"text": text}, "voice": {"languageCode": "he-IL", "name": f"he-IL-Chirp3-HD-{voice}"},
+                                    "audioConfig": {"audioEncoding": "LINEAR16", "sampleRateHertz": RATE, "speakingRate": round(speed, 2)}})
+        with open(path, "wb") as f:
+            f.write(base64.b64decode(a["audioContent"]))
+    with wave.open(path) as f:
+        assert (f.getnchannels(), f.getsampwidth(), f.getframerate()) == (1, 2, RATE)
+        return path, f.getnframes() / RATE
+
+
+def fitted(text, voice, room):
+    speed = 1.0
+    path, length = speak(text, voice)
+    while length > room:
+        speed = max(speed + 0.03, speed * length / room)
+        if speed > FASTEST:
+            LONG.append(f"too long ({length:.1f} s for {room:.1f} s), shorten it: {text}")
+            break
+        path, length = speak(text, voice, speed)
+    return path, length, speed
+
+
+if __name__ == "__main__":
+    if sys.argv[1] == "list":
+        for v in ask("voices?languageCode=he-IL")["voices"]:
+            print(v["name"], v["ssmlGender"])
+        sys.exit()
+    video, srt, out = sys.argv[1:4]
+    voice = sys.argv[sys.argv.index("--voice") + 1]
+    lines = list(cues(srt))
+    parts = [(1, len(lines))]
+    if "--part" in sys.argv:
+        parts = [tuple(map(int, p.split("-"))) for p in sys.argv[sys.argv.index("--part") + 1].split(",")]
+    said, cuts, at = [], [], 0.0
+    for first, last in parts:
+        start = lines[first - 1][0] / 1000
+        end = lines[last][0] / 1000 if last < len(lines) else seconds(video)
+        with ThreadPoolExecutor(4) as pool:                      # read them all at normal speed first
+            list(pool.map(lambda x: speak(spoken(x[2]), voice), lines[first - 1:last]))
+        free = 0.0
+        for n in range(first, last + 1):
+            a = max(lines[n - 1][0] / 1000, free)
+            until = lines[n][0] / 1000 + LATE if n < last else end
+            path, length, speed = fitted(spoken(lines[n - 1][2]), voice, until - a - 0.15)
+            free = a + length + 0.15
+            said.append((at + a - start, path))
+            print(f"{n}: {length:.1f} s, {a - lines[n - 1][0] / 1000:.1f} s late, speed {speed:.2f}")
+        cuts.append((start, end))
+        at += end - start
+    print("characters sent to Google:", sum(SENT))
+    if LONG:
+        sys.exit("\n".join(LONG))
+    with tempfile.TemporaryDirectory() as d:
+        track(said, at, os.path.join(d, "a.wav"))
+        cut = ";".join(f"[0:v]trim={a}:{b},setpts=PTS-STARTPTS[v{i}]" for i, (a, b) in enumerate(cuts))
+        join = "".join(f"[v{i}]" for i in range(len(cuts))) + f"concat=n={len(cuts)}:v=1:a=0[v]"
+        picture = ["-vn"] if out.endswith(".m4a") else ["-map", "0:v", "-c:v", "copy"] if "--part" not in sys.argv else \
+                  ["-filter_complex", cut + ";" + join, "-map", "[v]", "-c:v", "libx264", "-crf", "20", "-pix_fmt", "yuv420p"]
+        subprocess.run([FFMPEG, "-y", "-v", "error", "-i", video, "-i", os.path.join(d, "a.wav"), *picture, "-map", "1:a",
+                        "-af", "loudnorm=I=-16:TP=-1.5", *(["-ar", "24000", "-c:a", "aac", "-b:a", "36k"] if "--small" in sys.argv else ["-ar", "48000", "-c:a", "aac", "-b:a", "128k"]), "-metadata:s:a:0", "language=heb",
+                        "-movflags", "+faststart", out], check=True)
+    print(out, f"{at:.1f} s")

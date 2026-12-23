@@ -41,8 +41,8 @@ The 3x3 folder (`cubes-solutions-3x3-worktree`) was removed on 2026-12-23, Boaz'
 `claude/3x3-realistic-guide` (`592a67e`); its drawn pictures are still in `D:\cube-video-3x3`. To get the folder back:
 `git worktree add ../cubes-solutions-3x3-worktree claude/3x3-realistic-guide-home`.
 
-`make_real_pc.py`, the tool that makes the videos, is only on the two video branches (`tools/<guide>/video/`). This branch
-follows `main`, which doesn't have it: make a video in a folder that has the tool.
+`make_real_pc.py`, the tool that makes the videos, is on `main` since 2026-12-23 (`tools/<guide>/video/`), with all the video tools
+and texts. The videos are kept in Google Drive, not in git (Boaz): git ignores `*.mp4`, so don't commit them.
 
 ## The computer
 

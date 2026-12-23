@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Scan your cube</title>
+<meta name="claude:search" content="A phone page for the bandaged 5x5 cube. You choose six photos, one of each face, in any order. It shows the cube it read, with the 8 long tiles marked, and gives one line of text to copy, which a program turns into a video that solves step 2 on that cube.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#171716);--ink:light-dark(#1f1f1c,#f1efe8);--soft:light-dark(#5f5e58,#b5b2a8);--none:light-dark(#cfccc4,#4a4944);--panel:light-dark(#f2d21b,#e0c21a);--link:light-dark(#1f62c8,#7fb0ff);--bad:light-dark(#b3170f,#ff9a90)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 Inter,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--panel);color:#1f1f1c;padding:18px 16px 20px}
+header>*,main{max-width:760px;margin-inline:auto}
+h1{font-size:32px;line-height:1.05;margin:0 0 10px}h2{font-size:24px;line-height:1.15;margin:0 0 8px}
+header ul{margin-block:0 16px;padding-left:20px}
+main{padding:0 16px 48px}section{padding-top:22px}p{margin:0 0 10px}
+.big{display:grid;place-items:center;width:100%;min-height:56px;border:0;border-radius:10px;background:#1f62c8;color:#fff;font:600 19px/1.2 inherit;font-family:inherit;cursor:pointer;text-align:center;text-decoration:none;padding:8px 12px}
+.big:focus-within,.big:focus-visible{outline:3px solid var(--ink);outline-offset:2px}.big input{position:absolute;opacity:0;width:1px;height:1px}
+.plain{min-height:44px;border-radius:8px;border:2px solid var(--soft);background:none;color:inherit;font:600 16px/1.2 inherit;font-family:inherit;padding:6px 14px;cursor:pointer}
+#say{font-weight:600}#say.bad,#warn{color:var(--bad);font-weight:600}
+#thumbs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+#thumbs button{padding:0;border:3px solid var(--soft);border-radius:6px;background:none;cursor:pointer;display:block;aspect-ratio:1;overflow:hidden}
+#thumbs button.odd{border-color:var(--bad)}#thumbs canvas{width:100%;height:100%;object-fit:cover;display:block}
+#one canvas{width:100%;display:block;border-radius:6px;touch-action:none;cursor:grab;margin-bottom:10px}
+#one div,#fix{display:flex;gap:10px;flex-wrap:wrap}
+#faces{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 10px;margin:14px 0}
+figure{margin:0}figcaption{font-weight:600;margin-bottom:4px}svg{display:block;width:100%;height:auto;background:#26262a;border-radius:6px;touch-action:manipulation}
+.edit #faces{grid-template-columns:repeat(2,minmax(0,1fr))}.edit .spot{cursor:pointer}.spot:focus-visible{outline:3px solid var(--link)}
+#colours{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:2}
+#colours button{min-height:48px;border-radius:8px;border:3px solid transparent;color:#fff;font:600 15px/1.2 inherit;font-family:inherit;cursor:pointer}
+#colours button[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 2px var(--bg) inset}
+ol{padding-left:22px;margin:14px 0 0}li{margin:6px 0}a{color:var(--link)}
+textarea{width:100%;font:15px/1.4 ui-monospace,monospace;padding:8px;border-radius:8px;border:2px solid var(--soft);background:var(--bg);color:var(--ink)}
+@media(min-width:700px){.edit #faces{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style></head><body>
+<header><h1>Scan your cube</h1>
+<ul><li>Finish step 1 on the cube first.</li><li>Put it on white paper. Photograph each face straight from above: 6 photos.</li><li>Any order, any way round.</li></ul>
+<label class="big"><span id="add">Choose the 6 photos</span><input type="file" accept="image/*" multiple id="file"></label></header>
+<main>
+<section id="photos" hidden><p id="say" role="status"></p><div id="thumbs"></div></section>
+<section id="one" hidden><h2>Put the 4 points on the corners of the face</h2><canvas id="view"></canvas><div><button class="plain" id="ok">Done</button><button class="plain" id="drop">Remove this photo</button></div></section>
+<section id="cube" hidden>
+<h2 id="ask">Is this your cube?</h2>
+<p id="how">Yellow on top, blue in front. Check only the 8 tiles with a white frame.</p>
+<p id="warn" role="status"></p>
+<div id="colours"></div>
+<div id="faces"></div>
+<div id="fix"><button class="plain" id="edit">Something is wrong: fix it</button><button class="plain" id="clear">Take all tiles away</button></div>
+</section>
+<section id="done" hidden>
+<h2>Yes? Make the video</h2>
+<button class="big" id="copy">Copy my cube</button>
+<ol><li>Open <a href="https://github.com/boaznahum/cubes-solutions/actions/workflows/cube-video.yml" target="_blank" rel="noopener">the video page on GitHub</a>.</li>
+<li>Press “Run workflow”, paste, press the green button.</li>
+<li>After 2 minutes, open the finished run. The video is at the bottom.</li></ol>
+<details><summary>The text that is copied</summary><textarea id="line" rows="4" readonly aria-label="Your cube, as text"></textarea></details>
+</section>
+<section id="none"><button class="plain" id="hand">No photos? Tap the tiles yourself</button></section>
+</main>
+<script>{
+const D={"fixed":{"L33":"O","L21":"O","B25":"G","L23":"O","L25":"O","F21":"B","L11":"O","U11":"Y","B15":"G","L13":"O","U31":"Y","L15":"O","U51":"Y","F11":"B","D33":"W","B33":"G","F33":"B","B23":"G","F23":"B","U13":"Y","B13":"G","U33":"Y","U53":"Y","F13":"B","R33":"R","R25":"R","B21":"G","R23":"R","R21":"R","F25":"B","R15":"R","U15":"Y","B11":"G","R13":"R","U35":"Y","R11":"R","U55":"Y","F15":"B"},"spots":{"F12":["F22","U52","L"],"F14":["F24","U54","R"],"F21":["F22","L25","R"],"F25":["F24","R21","L"],"F41":["F42","L45","L"],"F45":["F44","R41","R"],"F52":["F42","D12","R"],"F54":["F44","D14","L"],"R12":["R22","U45","L"],"R14":["R24","U25","R"],"R21":["R22","F25","R"],"R25":["R24","B21","L"],"R41":["R42","F45","L"],"R45":["R44","B41","R"],"R52":["R42","D25","R"],"R54":["R44","D45","L"],"B12":["B22","U14","L"],"B14":["B24","U12","R"],"B21":["B22","R25","R"],"B25":["B24","L21","L"],"B41":["B42","R45","L"],"B45":["B44","L41","R"],"B52":["B42","D54","R"],"B54":["B44","D52","L"],"L12":["L22","U21","L"],"L14":["L24","U41","R"],"L21":["L22","B25","R"],"L25":["L24","F21","L"],"L41":["L42","B45","L"],"L45":["L44","F41","R"],"L52":["L42","D41","R"],"L54":["L44","D21","L"],"U12":["U22","B14","L"],"U14":["U24","B12","R"],"U21":["U22","L12","R"],"U25":["U24","R14","L"],"U41":["U42","L14","L"],"U45":["U44","R12","R"],"U52":["U42","F12","R"],"U54":["U44","F14","L"],"D12":["D22","F52","L"],"D14":["D24","F54","R"],"D21":["D22","L54","R"],"D25":["D24","R52","L"],"D41":["D42","L52","L"],"D45":["D44","R54","R"],"D52":["D42","B54","R"],"D54":["D44","B52","L"]},"pieces":[[["L55","D11","F51"],"OWB"],[["L51","B55","D51"],"OGW"],[["L15","F11","U51"],"OBY"],[["L11","U11","B15"],"OYG"],[["D55","B51","R55"],"WGR"],[["F55","D15","R51"],"BWR"],[["B11","U15","R15"],"GYR"],[["U55","F15","R11"],"YBR"],[["D13","F53"],"WB"],[["B53","D53"],"GW"],[["F13","U53"],"BY"],[["U13","B13"],"YG"],[["L31","B35"],"OG"],[["L53","D31"],"OW"],[["L13","U31"],"OY"],[["L35","F31"],"OB"],[["B31","R35"],"GR"],[["D35","R53"],"WR"],[["U35","R13"],"YR"],[["F35","R31"],"BR"],[["D12","F52"],"WB"],[["B54","D52"],"GW"],[["F12","U52"],"BY"],[["U12","B14"],"YG"],[["L41","B45"],"OG"],[["L54","D21"],"OW"],[["L12","U21"],"OY"],[["L25","F21"],"OB"],[["F41","L45"],"BO"],[["D41","L52"],"WO"],[["U41","L14"],"YO"],[["B25","L21"],"GO"],[["B41","R45"],"GR"],[["D25","R52"],"WR"],[["U25","R14"],"YR"],[["F25","R21"],"BR"],[["R41","F45"],"RB"],[["R54","D45"],"RW"],[["R12","U45"],"RY"],[["R25","B21"],"RG"],[["D54","B52"],"WG"],[["F54","D14"],"BW"],[["B12","U14"],"GY"],[["U54","F14"],"YB"]]};
+const HEX={Y:'#f2d21b',W:'#ffffff',B:'#2f7fd0',G:'#2fa35f',R:'#d8312c',O:'#f08236'};
+const NAMES={B:'blue',R:'red',G:'green',O:'orange'},ALL={...NAMES,Y:'yellow',W:'white'};
+const FACES=[['F','Front'],['R','Right'],['B','Back'],['L','Left'],['U','Top'],['D','Bottom']],OF={F:'B',R:'R',B:'G',L:'O',U:'Y',D:'W'};
+const KNOWN={...D.fixed};for(const f in OF)KNOWN[f+'33']=OF[f];
+const $=id=>document.getElementById(id);
+let tiles=[],look={},colour='B',note='',edit=false;
+const count=c=>tiles.filter(t=>t[1]===c).length,covers=s=>[s,D.spots[s][0],D.spots[s][1]];
+const list=l=>l.join(', ').replace(/, ([^,]*)$/,' and $1');
+function twins(){for(const c in NAMES){const k=tiles.filter(t=>t[1]===c).map(t=>D.spots[t[0]][2]);if(k.length===2&&k[0]===k[1])return c}return null}
+function tap(s){
+  note='';look={};
+  const cell=covers(s),hit=tiles.find(t=>covers(t[0]).some(x=>cell.includes(x)));
+  if(hit&&hit[0]===s)tiles=tiles.filter(t=>t!==hit);
+  else if(hit)note='Another long tile is already there. Tap that tile to take it away.';
+  else if(count(colour)===2)note='Both '+NAMES[colour]+' tiles are placed. Tap one to take it away, or choose another colour.';
+  else{tiles.push([s,colour]);if(count(colour)===2){const n=Object.keys(NAMES).find(c=>count(c)<2);if(n)colour=n}}
+  draw();
+}
+function draw(){
+  document.body.classList.toggle('edit',edit);
+  $('colours').hidden=$('clear').hidden=!edit;$('edit').hidden=edit;
+  $('ask').textContent=edit?'Tap the 8 long tiles':'Is this your cube?';
+  $('how').textContent=edit?'Hold yellow on top, blue in front. Choose a colour, then tap the end of that long tile: a square with a dot. Tap a tile to take it away. For the bottom, tip the top away from you.':'Yellow on top, blue in front. Check only the 8 tiles with a white frame.';
+  $('colours').innerHTML=Object.keys(NAMES).map(c=>`<button data-c="${c}" aria-pressed="${c===colour}" style="background:${{B:'#1f66b0',R:'#c22a25',G:'#1f7a45',O:'#b4520c'}[c]}">${NAMES[c]}<br>${count(c)} of 2</button>`).join('');
+  const on={},yellow={};
+  for(const [s,c] of tiles){on[s]=c;yellow[D.spots[s][1]]=1}
+  $('faces').innerHTML=FACES.map(([f,name])=>{
+    let a='',b='';
+    for(let r=1;r<6;r++)for(let c=1;c<6;c++){
+      const id=f+r+c,x=c*20-18,y=r*20-18,fill=KNOWN[id]||(yellow[id]?'Y':look[id]||''),can=edit&&D.spots[id]&&!D.fixed[id];
+      a+=`<rect x="${x}" y="${y}" width="18" height="18" rx="2" style="fill:${fill?HEX[fill]:'var(--none)'};${!edit&&look[id]&&!KNOWN[id]&&!yellow[id]?'opacity:.55':''}"${can?` class="spot" data-s="${id}" tabindex="0" role="button" aria-label="${name}, row ${r}, column ${c}"`:''}/>`;
+      if(can&&!on[id]&&!yellow[id])a+=`<circle cx="${x+9}" cy="${y+9}" r="2.6" style="fill:var(--ink);opacity:.5;pointer-events:none"/>`;
+      if(on[id]){const q=D.spots[id][0],x2=q[2]*20-18,y2=q[1]*20-18;
+        b+=`<rect x="${Math.min(x,x2)}" y="${Math.min(y,y2)}" width="${Math.abs(x-x2)+18}" height="${Math.abs(y-y2)+18}" rx="2" class="spot" data-s="${id}" style="fill:${HEX[on[id]]};stroke:#fff;stroke-width:2.6"/>`}
+    }
+    return `<figure><figcaption>${name}</figcaption><svg viewBox="0 0 102 102">${a}${b}</svg></figure>`}).join('');
+  const bad=twins(),ready=tiles.length===8&&!bad;
+  $('warn').textContent=note||(bad?`These two ${NAMES[bad]} tiles can't both be right: the cube has one left and one right ${NAMES[bad]} tile. Look at them again.`:'');
+  $('done').hidden=!ready;$('line').value=tiles.map(([s,c])=>`${s} ${D.spots[s][0]} ${NAMES[c]}`).join('; ');
+}
+
+// ---- six photos -> the cube
+function onto(q,u,v){            // the place of (u,v), each 0..1, in the four-cornered q: tl, tr, br, bl
+  const [a,b,c,d]=q,x1=b[0]-c[0],x2=d[0]-c[0],x3=a[0]-b[0]+c[0]-d[0],y1=b[1]-c[1],y2=d[1]-c[1],y3=a[1]-b[1]+c[1]-d[1];
+  const k=x1*y2-x2*y1,g=(x3*y2-x2*y3)/k,h=(x1*y3-x3*y1)/k,w=g*u+h*v+1;
+  return [((b[0]-a[0]+g*b[0])*u+(d[0]-a[0]+h*d[0])*v+a[0])/w,((b[1]-a[1]+g*b[1])*u+(d[1]-a[1]+h*d[1])*v+a[1])/w];
+}
+function lab(rgb){
+  const [r,g,b]=rgb.map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4}),f=t=>t>.008856?Math.cbrt(t):7.787*t+16/116;
+  const x=f((.4124*r+.3576*g+.1805*b)/.9505),y=f(.2126*r+.7152*g+.0722*b),z=f((.0193*r+.1192*g+.9505*b)/1.089);
+  return [(116*y-16)*.5,500*(x-y),200*(y-z)];                // brightness counts half: shadows
+}
+const mid=a=>a.slice().sort((x,y)=>x-y)[a.length>>1],far=(a,b)=>Math.min(45,Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]));
+const NOMINAL=Object.fromEntries(Object.entries({...HEX,B:'#4f97d3',R:'#c62f3f'}).map(([k,h])=>[k,lab([1,3,5].map(i=>parseInt(h.slice(i,i+2),16)))]));
+function outline(data,w,h){            // on a plain background: the 4 corners of what lies on it, or null
+  const step=Math.max(1,Math.round(w/320)),W=Math.floor(w/step),H=Math.floor(h/step),px=[];
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const s=[0,0,0];let n=0;
+    for(let j=0;j<step;j+=2)for(let i=0;i<step;i+=2){const a=((y*step+j)*w+x*step+i)*4;for(let k=0;k<3;k++)s[k]+=data[a+k];n++}
+    px.push(lab(s.map(v=>v/n)))}
+  const edge=[];for(let i=0;i<W*H;i++){const x=i%W,y=(i-x)/W;if(x<3||y<3||x>W-4||y>H-4)edge.push(px[i])}
+  const bg=[0,1,2].map(k=>mid(edge.map(v=>v[k])));
+  if(edge.filter(v=>far(v,bg)>14).length>edge.length*.2)return null;            // not a plain background
+  const on=px.map(v=>far(v,bg)>14),seen=new Uint8Array(W*H);let big=[];
+  for(let i=0;i<W*H;i++)if(on[i]&&!seen[i]){
+    const q=[i];seen[i]=1;
+    for(let k=0;k<q.length;k++){const x=q[k]%W;for(const [j,ok] of [[q[k]-1,x>0],[q[k]+1,x<W-1],[q[k]-W,q[k]>=W],[q[k]+W,q[k]<W*(H-1)]])if(ok&&on[j]&&!seen[j]){seen[j]=1;q.push(j)}}
+    if(q.length>big.length)big=q}
+  if(big.length<W*H*.06)return null;
+  const P=big.map(i=>[i%W+.5,Math.floor(i/W)+.5]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
+  const turn=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);
+  const half=l=>{const o=[];for(const p of l){while(o.length>1&&turn(o[o.length-2],o[o.length-1],p)<=0)o.pop();o.push(p)}o.pop();return o};
+  let hull=[...half(P),...half(P.slice().reverse())];
+  const area=l=>Math.abs(l.reduce((t,p,i)=>{const q=l[(i+1)%l.length];return t+p[0]*q[1]-q[0]*p[1]},0))/2,all=area(hull);
+  while(hull.length>4){            // take away the side whose going adds the least: its neighbours meet further out
+    let best=[1e9,null];
+    hull.forEach((b,i)=>{const n=hull.length,a=hull[(i+n-1)%n],c=hull[(i+1)%n],d=hull[(i+2)%n];
+      const r=[b[0]-a[0],b[1]-a[1]],s=[c[0]-d[0],c[1]-d[1]],k=r[0]*s[1]-r[1]*s[0];if(Math.abs(k)<1e-9)return;
+      const t=((d[0]-a[0])*s[1]-(d[1]-a[1])*s[0])/k,u=((d[0]-a[0])*r[1]-(d[1]-a[1])*r[0])/k;if(t<1||u<1)return;
+      const m=[a[0]+t*r[0],a[1]+t*r[1]],g=Math.abs(turn(b,m,c))/2;if(g<best[0])best=[g,i,m]});
+    if(best[1]===null)return null;
+    const j=(best[1]+1)%hull.length;hull[best[1]]=best[2];hull.splice(j,1);
+  }
+  if(hull.length<4||area(hull)>all*1.12)return null;
+  return hull.map(p=>[p[0]*step,p[1]*step]);
+}
+// The face: where the 25 squares are bright and the 36 crossings of the black lines are dark.
+function fit(data,w,h,q){
+  const v=(a,b)=>{const p=onto(q,a,b),x=Math.round(p[0]),y=Math.round(p[1]);if(!(x>=0&&y>=0&&x<w&&y<h))return null;const i=(y*w+x)*4;return Math.max(data[i],data[i+1],data[i+2])};
+  const light=[];let dark=0;
+  for(let r=0;r<5;r++)for(let c=0;c<5;c++){let s=0;for(const [i,j] of [[0,0],[-.18,-.18],[.18,-.18],[-.18,.18],[.18,.18]])s+=v((c+.5+i)/5,(r+.5+j)/5)??0;light.push(s/5)}
+  for(let i=0;i<6;i++)for(let j=0;j<6;j++)dark+=v(i===0?.012:i===5?.988:i/5,j===0?.012:j===5?.988:j/5)??255;
+  light.sort((a,b)=>a-b);
+  return (light.reduce((a,b)=>a+b,0)/25+light[2]-2*dark/36)/2/Math.max(60,light[20]);
+}
+function better(data,w,h,q){            // move the corners a little, as long as the squares fit better
+  let best=fit(data,w,h,q);q=q.map(p=>[...p]);
+  const size=Math.sqrt(Math.abs((q[2][0]-q[0][0])*(q[3][1]-q[1][1])-(q[3][0]-q[1][0])*(q[2][1]-q[0][1]))/2);
+  const ways=[];for(let k=0;k<4;k++)ways.push([[k,1,0]],[[k,0,1]]);
+  ways.push([0,1,2,3].map(k=>[k,1,0]),[0,1,2,3].map(k=>[k,0,1]),[[0,-1,-1],[1,1,-1],[2,1,1],[3,-1,1]],[[0,1,-1],[1,1,1],[2,-1,1],[3,-1,-1]]);
+  for(let d=size*.08;d>size*.003;d/=1.8)for(let n=0,go=true;go&&n<12;n++){go=false;
+    for(const way of ways)for(const s of [d,-d]){const t=q.map(p=>[...p]);for(const [k,x,y] of way){t[k][0]+=x*s;t[k][1]+=y*s}
+      const f=fit(data,w,h,t);if(f>best+1e-4){best=f;q=t;go=true}}}
+  return [q,best];
+}
+function findFace(data,w,h){
+  const o=outline(data,w,h),tries=[];
+  if(o)tries.push(better(data,w,h,o));
+  if(!o||tries[0][1]<.45)for(const k of [.92,.75,.6,.48])for(const [dx,dy] of [[0,0],[.08,0],[-.08,0],[0,.08],[0,-.08]]){const s=Math.min(w,h)*k/2,x=w*(.5+dx),y=h*(.5+dy);tries.push(better(data,w,h,[[x-s,y-s],[x+s,y-s],[x+s,y+s],[x-s,y+s]]))}
+  const b=tries.sort((a,b)=>b[1]-a[1])[0];
+  return {q:b[0],sure:b[1]>.4};
+}
+function grid(data,w,h,q){            // the colours of the 25 squares, as the photo shows them
+  const out=[];
+  for(let r=0;r<5;r++)for(let c=0;c<5;c++){const s=[[],[],[]];
+    for(let i=-2;i<3;i++)for(let j=-2;j<3;j++){const [x,y]=onto(q,(c+.5+i*.09)/5,(r+.5+j*.09)/5).map(Math.round);if(x>=0&&y>=0&&x<w&&y<h)for(let k=0;k<3;k++)s[k].push(data[(y*w+x)*4+k])}
+    out.push(s[0].length?lab(s.map(mid)):[0,0,0])}
+  return out;
+}
+const spin=(g,n)=>{for(;n--;)g=g.map((_,i)=>g[(4-i%5)*5+Math.floor(i/5)]);return g};            // a quarter turn, n times
+function perms(l){return l.length<2?[l]:l.flatMap((x,i)=>perms([...l.slice(0,i),...l.slice(i+1)]).map(p=>[x,...p]))}
+function readCube(grids){            // six grids, any order, any way round. {tiles, look, unsure} or {error}
+  const CS=Object.keys(HEX),near=g=>CS.slice().sort((a,b)=>far(g[12],NOMINAL[a])-far(g[12],NOMINAL[b]));
+  let best=[1e9];for(const p of perms(CS)){const d=p.reduce((s,c,i)=>s+far(grids[i][12],NOMINAL[c]),0);if(d<best[0])best=[d,p]}
+  const centre=best[1],own=grids.map(g=>near(g)[0]);
+  const extra=grids.map((g,i)=>own[i]!==centre[i]&&far(g[12],NOMINAL[centre[i]])-far(g[12],NOMINAL[own[i]])>14?i:-1).filter(i=>i>=0);
+  if(extra.length){const has=[...new Set(extra.map(i=>ALL[own[i]]))];
+    return {error:`Two photos show the ${list(has)} face, and there is no photo of ${list(extra.map(i=>ALL[centre[i]]))}. Tap the extra small picture to remove it, then add the missing one.`}}
+  const light=grids.map((g,i)=>{            // each photo has its own light: move the six colours to where its squares are
+    let now=NOMINAL;
+    for(let n=0;n<4;n++){const to={};g.forEach((v,k)=>{const c=k===12?centre[i]:CS.slice().sort((a,b)=>far(v,now[a])-far(v,now[b]))[0];(to[c]=to[c]||[]).push(v)});
+      now=Object.fromEntries(CS.map(c=>[c,to[c]?[0,1,2].map(j=>{const m=mid(to[c].map(v=>v[j])),k=Math.min(1,to[c].length/3);return NOMINAL[c][j]*(1-k)+m*k}):NOMINAL[c]]))}
+    return now;
+  });
+  const cost=grids.map((g,i)=>g.map(v=>Object.fromEntries(CS.map(c=>[c,far(v,light[i][c])]))));
+  const side={};FACES.forEach(([f])=>{const i=centre.indexOf(OF[f]);side[f]=[0,1,2,3].map(n=>{const g=spin(cost[i],n);let d=0;
+    g.forEach((v,k)=>{const id=f+(Math.floor(k/5)+1)+(k%5+1);if(KNOWN[id])d+=v[KNOWN[id]]});return {g,d}}).sort((a,b)=>a.d-b.d)});
+  const word=side.F[0].d+side.R[0].d+side.B[0].d+side.L[0].d>28*14||side.U[0].d>17*14;
+  const pick=v=>CS.reduce((a,b)=>v[b]<v[a]?b:a);
+  const name=(cs,t)=>{const l=[t];if(cs.length===3)l.push(t.slice(1)+t[0],t.slice(2)+t.slice(0,2));if(cs.length===2&&cs[0][1]!=2&&cs[0][1]!=4&&cs[0][2]!=2&&cs[0][2]!=4)l.push(t[1]+t[0]);return cs.length+(l.length)+l.sort()[0]};
+  const want={};for(const [cs,t] of D.pieces)want[name(cs,t)]=1;
+  let top=[1e9];            // which way round: the edge and corner pieces must be pieces this cube has
+  const go=(k,faces,d)=>{
+    if(k===6){const at=id=>faces[id[0]][(id[1]-1)*5+ +id[2]-1],n={};
+      for(const [cs] of D.pieces){const t=name(cs,cs.map(c=>pick(at(c))).join(''));n[t]=(n[t]||0)+1}
+      let bad=0;for(const t in {...n,...want})bad+=Math.abs((n[t]||0)-(want[t]||0));
+      const s=bad*12+d;if(s<top[0])top=[s,at,bad];return}
+    const f=FACES[k][0];for(const o of side[f])if(o.d<side[f][0].d+30)go(k+1,{...faces,[f]:o.g},d+o.d);
+  };
+  go(0,{},0);
+  const at=top[1],spots=Object.keys(D.spots).filter(s=>!D.fixed[s]),jobs=[];
+  for(const c in NAMES)for(const lr of 'LR')jobs.push({c,list:spots.filter(s=>D.spots[s][2]===lr).map(s=>[at(s)[c]+at(D.spots[s][0])[c]+1.5*at(D.spots[s][1]).Y,s]).sort((a,b)=>a[0]-b[0]).slice(0,9)});
+  jobs.sort((a,b)=>(b.list[1][0]-b.list[0][0])-(a.list[1][0]-a.list[0][0]));
+  const least=jobs.map((_,i)=>jobs.slice(i).reduce((t,j)=>t+j.list[0][0],0)).concat(0);let end=[1e9,null];
+  (function put(i,sum,used,got){
+    if(sum+least[i]>=end[0])return;if(i===8){end=[sum,got];return}
+    for(const [v,s] of jobs[i].list){const cv=covers(s);if(!cv.some(x=>used.has(x)))put(i+1,sum+v,new Set([...used,...cv]),[...got,[s,jobs[i].c,v]])}
+  })(0,0,new Set(),[]);
+  if(!end[1]||word)return {error:'The yellow layer doesn\'t look finished on these photos. Finish step 1 first, or take the photos again, straight from above.'};
+  if(top[2]>16)return {error:'These six photos don\'t fit together as one cube. Did a layer turn between two photos? Take them again, straight from above.',odd:top[2]};
+  const look={};for(const [f] of FACES)for(let r=1;r<6;r++)for(let c=1;c<6;c++)look[f+r+c]=pick(at(f+r+c));
+  return {tiles:end[1].map(t=>t.slice(0,2)),look,unsure:end[1].filter(t=>t[2]>38).map(t=>t.slice(0,2)),odd:top[2]};
+}
+self.scan={findFace,better,grid,readCube,nearest:v=>Object.keys(HEX).sort((a,b)=>far(v,NOMINAL[a])-far(v,NOMINAL[b]))[0]};            // for tap_page_check.js
+
+let photos=[],open=null,held=null;
+function lines(g,o,k){const [tl,tr,br,bl]=o.q,q=[tl,tr,br,bl];g.lineCap='round';
+  for(const [c,wd] of [['#000',3.4*k],['#fff',1.6*k]]){g.strokeStyle=c;g.lineWidth=wd;g.beginPath();for(let i=0;i<6;i++){g.moveTo(...onto(q,i/5,0));g.lineTo(...onto(q,i/5,1));g.moveTo(...onto(q,0,i/5));g.lineTo(...onto(q,1,i/5))}g.stroke()}}
+function show(){
+  $('photos').hidden=!photos.length;$('add').textContent=photos.length?(photos.length<6?'Add photos':'Choose 6 other photos'):'Choose the 6 photos';
+  $('thumbs').innerHTML='';
+  photos.forEach((o,i)=>{const b=document.createElement('button'),c=document.createElement('canvas');b.append(c);b.setAttribute('aria-label','Photo '+(i+1)+': look or correct');b.className=o.sure?'':'odd';
+    const m=Math.min(o.w,o.h);c.width=c.height=160;const g=c.getContext('2d');g.scale(160/m,160/m);g.translate(-(o.w-m)/2,-(o.h-m)/2);g.drawImage(o.im,0,0,o.w,o.h);lines(g,o,m/160);b.onclick=()=>{open=i;held=null;show();$('one').scrollIntoView({block:'nearest'})};$('thumbs').append(b)});
+  $('one').hidden=open===null;if(open!==null){const o=photos[open];$('view').width=o.w;$('view').height=o.h;paint()}
+}
+function paint(){
+  const o=photos[open],g=$('view').getContext('2d'),u=o.w/360,w=o.w;g.drawImage(o.im,0,0,o.w,o.h);lines(g,o,u);
+  o.q.forEach((p,k)=>{g.beginPath();g.arc(...p,(k===held?5:11)*u,0,7);g.fillStyle=k===held?'#ff8a0055':'#ff8a00';g.fill();g.strokeStyle='#fff';g.lineWidth=2*u;g.stroke()});
+  if(held!==null){const [x,y]=o.q[held],z=w*.36,m=z*.02,X=x>w/2?m:w-z-m,k=z/6;            // a magnifying glass, away from the finger
+    g.save();g.beginPath();g.rect(X,m,z,z);g.clip();g.fillStyle='#000';g.fillRect(X,m,z,z);g.drawImage(o.im,(x-k)*o.im.width/w,(y-k)*o.im.height/o.h,2*k*o.im.width/w,2*k*o.im.height/o.h,X,m,z,z);
+    g.strokeStyle='#ff8a00';g.lineWidth=2*u;g.beginPath();g.moveTo(X+z/2,m);g.lineTo(X+z/2,m+z);g.moveTo(X,m+z/2);g.lineTo(X+z,m+z/2);g.stroke();g.restore()}
+}
+function read(){
+  const say=(t,bad)=>{$('say').textContent=t;$('say').className=bad?'bad':''};
+  if(photos.length<6)return say(photos.length?`${photos.length} of 6 photos.`:'');
+  const lost=photos.map((o,i)=>o.sure?0:i+1).filter(Boolean);
+  if(lost.length){$('cube').hidden=$('done').hidden=true;return say(`I can't find the face in photo ${list(lost.map(String))}. Tap the small picture with the red frame and put the 4 points on the corners, or take it again.`,true)}
+  const got=readCube(photos.map(o=>grid(o.data,o.w,o.h,o.q)));
+  if(got.error){$('cube').hidden=$('done').hidden=true;return say(got.error,true)}
+  tiles=got.tiles;look=got.look;edit=false;note=got.unsure.length||got.odd?(got.unsure.length?`Look well at ${list(got.unsure.map(([s,c])=>'the '+NAMES[c]+' one on the '+FACES.find(f=>f[0]===s[0])[1].toLowerCase()))}.`:'Some squares were hard to read. Check the 8 tiles well.'):'';
+  say('All 6 faces found.');$('cube').hidden=false;$('none').hidden=true;draw();
+}
+$('file').onchange=async e=>{
+  const files=[...e.target.files];e.target.value='';if(!files.length)return;
+  if(photos.length>=6)photos=[];open=null;$('photos').hidden=false;
+  for(const [n,f] of files.slice(0,6-photos.length).entries()){
+    $('say').className='';$('say').textContent=`Reading photo ${n+1} of ${files.length} …`;await new Promise(r=>setTimeout(r,30));
+    const im=new Image();im.src=URL.createObjectURL(f);
+    try{await im.decode()}catch(x){$('say').textContent='One photo can\'t be opened here.';continue}
+    const w=Math.min(900,im.naturalWidth),h=Math.round(im.naturalHeight*w/im.naturalWidth),c=document.createElement('canvas');c.width=w;c.height=h;
+    const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0,w,h);const data=g.getImageData(0,0,w,h).data;
+    photos.push({im,w,h,data,...findFace(data,w,h)});show();
+  }
+  show();read();if(!$('cube').hidden)$('cube').scrollIntoView({block:'start'});
+};
+$('view').onpointerdown=e=>{const o=photos[open],b=$('view').getBoundingClientRect(),k=o.w/b.width,p=[(e.clientX-b.left)*k,(e.clientY-b.top)*k];$('view').setPointerCapture(e.pointerId);
+  held=o.q.map((q,i)=>[Math.hypot(q[0]-p[0],q[1]-p[1]),i]).sort((a,b)=>a[0]-b[0])[0][1];const from=[...o.q[held]];paint();
+  $('view').onpointermove=m=>{o.q[held]=[from[0]+(m.clientX-e.clientX)*k,from[1]+(m.clientY-e.clientY)*k];paint()};
+  $('view').onpointerup=$('view').onpointercancel=()=>{$('view').onpointermove=null;held=null;o.sure=true;paint()}};
+$('ok').onclick=()=>{photos[open].sure=true;open=null;show();read()};
+$('drop').onclick=()=>{photos.splice(open,1);open=null;$('cube').hidden=$('done').hidden=true;show();read()};
+$('colours').onclick=e=>{const b=e.target.closest('button');if(b){colour=b.dataset.c;note='';draw()}};
+$('faces').onclick=e=>{const s=e.target.dataset.s;if(edit&&s)tap(s)};
+$('faces').onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&edit&&e.target.dataset.s){e.preventDefault();tap(e.target.dataset.s)}};
+$('edit').onclick=()=>{edit=true;note='';draw()};
+$('hand').onclick=()=>{edit=true;$('cube').hidden=false;$('none').hidden=true;draw()};
+$('clear').onclick=()=>{tiles=[];look={};colour='B';note='';draw()};
+$('copy').onclick=async()=>{const l=$('line');try{await navigator.clipboard.writeText(l.value)}catch(e){l.closest('details').open=true;l.select();document.execCommand('copy')}$('copy').textContent='Copied';setTimeout(()=>{$('copy').textContent='Copy my cube'},2500)};
+}</script></body></html>

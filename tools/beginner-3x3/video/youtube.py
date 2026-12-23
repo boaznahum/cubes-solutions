@@ -1,0 +1,111 @@
+"""What YouTube needs beside the videos: titles, descriptions (links, chapter times) and subtitles in English and Hebrew.
+
+    python3 youtube.py OUTDIR
+
+Writes "Titles and descriptions.txt", and for every video and the full one PART.en.srt and PART.he.srt (YouTube: Subtitles,
+Add language, Upload file, With timing). The Hebrew is in hebrew.txt; it stops if a sentence is missing there.
+
+Times come from the scripts and the stored voice (sound/), so nothing is said or drawn; it takes a few seconds. After
+tools/bandaged-5x5/video/youtube.py.
+"""
+import json
+import os
+import sys
+
+import make as K
+from full import PARTS
+
+URL = "https://boaznahum.github.io/cubes-solutions/guides/beginner-3x3/"
+TAGS = "#cube #3x3cube #beginner"
+ABOUT = [                                  # title, the step in the guide, what the video shows
+    ("the whole solution in short", "", "The story of the solution: the six steps, the goal of each, and one cube solved from "
+     "start to end. The next videos go slowly through each step."),
+    ("step 1, the white cross", "cross", "How we write the turns, and how to bring the four white edges to the top. "
+     "Where the edge can be, and the moves for each place."),
+    ("step 2, the white corners", "corners", "How to put in the four white corners, so that the white layer is done. "
+     "White in front, on the right, facing down, or the corner on top but wrong."),
+    ("step 3, the middle layer", "middle", "The cube is turned over: yellow on top, until the end. How to put in the four edges "
+     "of the middle layer, to the left and to the right, and what to do when an edge is stuck."),
+    ("step 4, the yellow cross", "yellow-cross", "How to make the yellow cross from a line, an L or a dot, and how to match the "
+     "side colours of its four edges."),
+    ("step 5, the yellow corners in place", "corner-places", "How to bring each yellow corner to its own place, and what to do "
+     "when no corner is in its place."),
+    ("step 6, turn the yellow corners", "twist", "The last step: turn the yellow corners until the cube is solved. One rule, "
+     "and one short sequence."),
+]
+GUIDE = [f"The written guide, with every picture: {URL}", f"Cheat sheet to print: {URL}cheat-sheet.html"]
+
+
+def clock(t):
+    return f"{int(t) // 60}:{int(t) % 60:02}"
+
+
+def stamp(t):
+    ms = round(t * 1000)
+    return f"{ms // 3600000:02}:{ms // 60000 % 60:02}:{ms // 1000 % 60:02},{ms % 1000:03}"
+
+
+def timed(part):
+    lengths = json.load(open(os.path.join(K.HERE, "sound", part + ".json"), encoding="utf-8"))
+    seconds, _, log = K.play(os.path.join(K.HERE, part + ".txt"), lengths=lengths)
+    return seconds, [(t, words) for t, kind, words in log if kind == "title"], [(t, w) for t, kind, w in log if kind == "text"]
+
+
+def hebrew():
+    lines = [x for x in open(os.path.join(K.HERE, "hebrew.txt"), encoding="utf-8").read().splitlines() if x and x[0] != "#"]
+    return dict(zip(lines[::2], lines[1::2]))
+
+
+def subtitles(out, name, said, length):
+    """said = [(second, English)]. The marks round each Hebrew line keep it right to left, with the full stop on the left."""
+    he = hebrew()
+    missing = [w for _, w in said if w not in he]
+    if missing:
+        sys.exit("hebrew.txt has no line for: " + "\n".join(missing))
+    for lang in ("en", "he"):
+        with open(os.path.join(out, f"{name}.{lang}.srt"), "w", encoding="utf-8", newline="\n") as f:
+            for i, (t, w) in enumerate(said):
+                end = min(said[i + 1][0] if i + 1 < len(said) else length, t + 12) - 0.05
+                lines = w.split("|") if lang == "en" else ["\u202b" + x + "\u202c" for x in he[w].split("|")]
+                f.write(f"{i + 1}\n{stamp(t)} --> {stamp(end)}\n" + "\n".join(lines) + "\n\n")
+
+
+def chapters(titles, length):
+    """YouTube wants the first at 0:00, at least 3, and each 10 seconds or longer."""
+    out = []
+    for t, words in titles:
+        if not out:
+            out.append((0, words))
+        elif words != out[-1][1] and t - out[-1][0] >= 10 and length - t >= 10:
+            out.append((t, words))
+    return ["", "Chapters", *[f"{clock(t)} {words}" for t, words in out]] if len(out) >= 3 else []
+
+
+def entry(name, title, lines):
+    body = "\n".join(lines)
+    assert len(title) <= 100 and len(body) <= 5000 and not set("<>") & set(title + body), name      # YouTube's limits
+    return f"{'=' * 70}\n{name}\n{'=' * 70}\n\nTITLE\n{title}\n\nDESCRIPTION\n{body}\n"
+
+
+def main(out):
+    os.makedirs(out, exist_ok=True)
+    times = [timed(part) for part, _ in PARTS]
+    starts = [sum(x[0] for x in times[:i]) for i in range(len(PARTS))]
+    total = sum(x[0] for x in times)
+    text = [entry(f"THE FULL VIDEO ({clock(total)}), full-real.mp4", "How to solve the 3x3 cube: the full solution, step by step", [
+        "The whole beginner solution of the 3x3 cube, layer by layer: first the story in short, then every step slowly, "
+        "with every case.", "", *GUIDE, "", "Chapters", *[f"{clock(t)} {name}" for t, (_, name) in zip(starts, PARTS)], "", TAGS])]
+    for i, ((part, _), (title, anchor, about), (length, titles, said)) in enumerate(zip(PARTS, ABOUT, times), 1):
+        subtitles(out, part + "-real", said, length)
+        lines = [about, "", *GUIDE, *([f"This step in the guide: {URL}#{anchor}"] if anchor else []), *chapters(titles, length),
+                 "", "The other videos in this series",
+                 *[f"Video {j}: {a[0]}" for j, a in enumerate(ABOUT, 1) if j != i], "", TAGS]
+        text.append(entry(f"VIDEO {i} ({clock(length)}), {part}-real.mp4", f"How to solve the 3x3 cube: {title}", lines))
+    subtitles(out, "full-real", [(start + t, w) for start, x in zip(starts, times) for t, w in x[2]], total)
+    with open(os.path.join(out, "Titles and descriptions.txt"), "w", encoding="utf-8", newline="\r\n") as f:
+        f.write("\n\n".join(text))
+    print(f"wrote {out}: titles, descriptions and subtitles of {len(text)} videos, {clock(total)} in all")
+
+
+if __name__ == "__main__":
+    main(sys.argv[1])

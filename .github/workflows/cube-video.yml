@@ -19,8 +19,6 @@ jobs:
         working-directory: tools/bandaged-5x5/video
     steps:
       - uses: actions/checkout@v4
-        with:
-          ref: claude/affectionate-shannon-ic7x4a      # the video tools live on this branch
       - name: Read your cube
         env:
           TILES: ${{ inputs.tiles }}

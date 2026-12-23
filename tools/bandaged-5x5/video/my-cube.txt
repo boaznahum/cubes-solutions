@@ -1,0 +1,19 @@
+# Your cube, ready for step 2 (the yellow layer done). Then run:  python3 my_cube.py
+#
+# Hold it yellow on top, blue in front, red on the right.
+# Write the 8 long tiles (not the corner tiles, not the middle ones): the two squares it covers, then the
+# colour of its long side.
+# A square = face, row, column.  F front, B back, R right, L left, U top (yellow), D bottom (white).
+#   F, B, R, L: look straight at that face, yellow up. Row 1 is at the top, column 1 on the left.
+#   U: row 5 is next to the front, column 1 on the left.
+#   D: tip the top away from you. Row 1 is next to the front, column 1 on the left.
+# Example: "F12 F22 blue" = up, on the front, left of the centre.  "D14 D24 orange" = flat on white.
+
+L14 L24 green
+B12 B22 blue
+B14 B24 red
+R12 R22 red
+R14 R24 blue
+R44 R54 green
+F12 F22 orange
+D14 D24 orange

@@ -1,0 +1,5 @@
+Bandaged 5x5, step 5: finish the 3x3
+
+The written guide: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/
+Step 5, all the pictures: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/#step5
+The 3x3 beginner guide (its steps 3 to 6): https://boaznahum.github.io/cubes-solutions/guides/beginner-3x3/

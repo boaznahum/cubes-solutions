@@ -1,0 +1,65 @@
+# Written by my_cube.py: step 2 on this cube. You can edit it; then: python3 make.py THIS-FILE
+
+voice af_heart
+speed 1.5
+
+title Step 2 on your cube
+colour step2
+show tiles L14 L24 green; B12 B22 blue; B14 B24 red; R12 R22 red; R14 R24 blue; R44 R54 green; F12 F22 orange; D14 D24 orange
+text This is your cube: yellow on top, blue in front.|The small pieces are grey: they don't matter now.
+wait 0.5
+text Three faces are hidden. They float next to the cube:|we see them through it.
+shadows on
+wait 0.5
+text 2 long tiles are still down.|We look for the first picture that fits, from Picture 1.
+outline tiles down
+wait 1
+
+title 1. Picture 7: standing right under the place
+text Pictures 1 and 4 look right, but a red spot is taken.|The first picture that fits is Picture 7.
+outline tiles down
+wait 0.5
+text Turn the two bottom layers.
+outline tiles down
+do Dw'
+match 7-R
+text Your cube looks like the picture now.|No red spot is taken. These are the moves.
+do Fw d' Fw'
+alone
+text This cleared the way. Now look again, from Picture 1.|2 long tiles are still down.
+outline tiles down
+wait 0.5
+
+title 2. Picture 1: flat on white, under the place
+text Picture 1 fits.
+outline tiles down
+wait 0.5
+text Turn the two bottom layers.
+outline tiles down
+do Dw
+match 1-R
+text Your cube looks like the picture now.|No red spot is taken. These are the moves.
+do Fw d Fw'
+alone
+text One more tile is up.|1 long tile is still down.
+outline tiles down
+wait 0.5
+
+title 3. Picture 6: lying across the front, at an edge
+text Look from Picture 1 down.|The first picture that fits is Picture 6.
+outline tiles down
+wait 0.5
+text Turn the whole cube:|the back comes to the front.
+outline tiles down
+do y2
+text Turn the two bottom layers.
+outline tiles down
+do Dw2
+match 6-L
+text Your cube looks like the picture now.|No red spot is taken. These are the moves.
+do Lw' f Lw
+alone
+
+title Step 2 is done
+text All 8 long tiles are up.|Next, step 3: each long tile to the face of its own colour.
+wait 3
