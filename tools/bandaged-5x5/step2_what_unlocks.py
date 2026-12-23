@@ -3,7 +3,9 @@ tile is moved but also other, so the case is unlocked by this or this, is it tru
 which a grey case came up (and the first N with a blue one), the cube is made again and played up to that case as the
 run's file says; after its moves every green case that fits, in all 16 holds, is found, and whether its source is the tile that
 the case marked orange, the tile it marked purple (case 10) or another one.
-    python3 tools/bandaged-5x5/step2_what_unlocks.py [RUNDIR] [N]      # default: step2-recipe-021f103, 200 blue; about half a minute"""
+    python3 tools/bandaged-5x5/step2_what_unlocks.py [RUNDIR] [N]      # default: step2-recipe-021f103, 200 blue; a few seconds
+    python3 tools/bandaged-5x5/step2_what_unlocks.py every             # the same for EVERY way the tiles can lie on a real cube
+                                     # with no green case (step2_every_way.py), and which green case, in which hold, always fits next"""
 import glob
 import multiprocessing as mp
 import os
@@ -17,6 +19,10 @@ ARGS, sys.argv = sys.argv[1:], sys.argv[:1]
 sys.path.insert(0, HERE)
 import step2_video_cases as V  # noqa: E402
 M, T = V.M, V.T
+EVERY = ARGS[:1] == ["every"]
+if EVERY:
+    sys.argv = [sys.argv[0], os.path.join(GUIDE, "index.html")]
+    import step2_every_way as E  # noqa: E402  (reads the page's cases)
 RUN = os.path.join(GUIDE, "test-runs", ARGS[0] if ARGS else "step2-recipe-021f103")
 N = int(ARGS[1]) if len(ARGS) > 1 else 200
 
@@ -30,6 +36,32 @@ def at(st, cells):
 
 def ups(st):
     return {h for h, v in M.tile_places(st).items() if v}
+
+
+def next_green(state):
+    """[(case, {(turns, green case): which tile it takes})] for each case of the first colour that fits, in each hold."""
+    name = lambda n: f"{n.rstrip('m')}-{'L' if n.endswith('m') else 'R'}"  # noqa: E731
+    tile = {k: E.bit(" ".join(next(c for c in chk if c.startswith("tile")).split()[1:])) for k, _, _, chk in V.CASES}
+    out = []
+    for colour in ("blue", "grey"):
+        for n, c, need, no, moves in E.CASES:
+            for to in E.HOLD.values():
+                s = E.move(state, to)
+                if c != colour or s & need != need or s & no:
+                    continue
+                go = E.CARRY[moves]
+                orange, purple = (go[b.bit_length() - 1] if b else 0 for b in (tile[name(n)], need & ~tile[name(n)]))
+                s, fit = E.move(s, go), {}
+                for h, turn in E.HOLD.items():
+                    q = E.move(s, turn)
+                    for g, gc, gneed, gno, _ in E.CASES:
+                        if gc == "green" and q & gneed == gneed and not q & gno:
+                            it = tile[name(g)]
+                            fit[h, g] = "orange" if it == E.move(orange, turn) else "purple" if purple and it == E.move(purple, turn) else "another"
+                out.append((n, fit))
+        if out:
+            break
+    return out
 
 
 def after(a):
@@ -62,7 +94,23 @@ def after(a):
     return num.rstrip("m"), " or ".join(sorted(src, key=["orange", "purple", "another"].index)) or "no green yet", other
 
 
-if __name__ == "__main__":
+if __name__ == "__main__" and EVERY:
+    with mp.Pool() as p:
+        ways, n = E.hard_ways(p)
+        got = [x for r in p.map(next_green, ways, chunksize=10) for x in r]
+    print(f"{len(ways)} real ways with no green case, of {n}")
+    for c in sorted({x[0] for x in got}, key=lambda c: (int(c.rstrip("m")), c)):
+        mine = [f for x, f in got if x == c]
+        print(f"case {c}: fits {len(mine)} times")
+        for what, k in Counter(" or ".join(sorted(set(f.values()), key=["orange", "purple", "another"].index)) or "no green yet" for f in mine).most_common():
+            print(f"    next green can take: {what}: {k}")
+        for who in ("orange", "purple", "another"):         # by the kind of green case, the hold left out
+            print(f"    {who}:", dict(Counter(", ".join(sorted({g.rstrip('m') for (_, g), w in f.items() if w == who}, key=int)) or "-" for f in mine).most_common(8)))
+        same = Counter(tuple(sorted(x for x in f if "y" not in x[0])) for f in mine)
+        print("    the same side stays in front:", {" / ".join(f"{h or 'no Dw'}: {g}" for h, g in k) or "nothing": n for k, n in same.most_common(3)})
+        for (h, g), k in Counter(x for f in mine for x in f).most_common(4):
+            print(f"    then {h or 'no turn'}, green case {g} fits: {k} ({dict(Counter(f[h, g] for f in mine if (h, g) in f))})")
+elif __name__ == "__main__":
     jobs, blue = [], 0
     for name in sorted(glob.glob(os.path.join(RUN, "*.txt"))):
         for line in open(name, encoding="utf-8"):
