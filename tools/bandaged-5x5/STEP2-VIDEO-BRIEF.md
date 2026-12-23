@@ -184,3 +184,9 @@ Then: `step2_script_check.py`, `step2_short.py`, the Hebrew lines for the change
 All 8 points are done. The file is whole (21:45, sound all the way), every spoken line is true on the model, and the frames show the right tile, picture and board line. Nothing left to fix.
 
 Next, in the order above: the realistic one on the home computer, then title, description, thumbnail and subtitles, and only when that is finished step 2 in the full video (`part3-step2-short`, 18:53).
+
+### Realistic videos of 09:52 and 09:58 UTC (`7f12799`, `260992a`): good, go on
+
+Both are whole, 1920 x 1080, with the same length and sound as the drawn ones (21:45 and 18:53). The long one shows the same as the drawn one at the 12 times compared. Nothing to fix.
+
+Next: title, long description, thumbnail and subtitles (English and Hebrew) of the standalone video, then step 2 in the full video with `part3-step2-short-real.mp4`: `join_check.py --real`, all later subtitles and chapters moved by the same time. Push the texts, so that they can be read here.
