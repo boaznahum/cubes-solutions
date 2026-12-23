@@ -87,3 +87,14 @@ the full video's own page, https://claude.ai/artifact/5rbLeGzR7BTSt3NUKJFtor. Th
 `join_check.py` compares a joined video with its nine parts, frame by frame.
 Both scripts take `--real` for the realistic videos: the text and subtitles are the same for both.
 `node videos_page_check.js OUTDIR shot.png` checks that every video saves whole.
+
+## Plan: the new step 2 (agreed with Boaz, 2026-12-23; waiting)
+
+Step 2 of the guide is being rewritten (one recipe of four loops, 11 cases in green, blue and grey, each with a rank; branch `claude/practical-einstein-0pc592`, not on `main`). **Start only when Boaz says the new step 2 is final.**
+
+1. Script `part3-step2.txt`, text shown to Boaz first: the recipe, the common cases slowly, cases 5 and 9 short, cases 10 and 11 only a mention with a link to the guide (numbers as of 2026-12-23: check them again).
+2. The whole step is shown on **another cube**, not the one of `solve.txt`: there the second move (`Fw d Fw'`) no longer follows the recipe (case 4, `r`, fits). So the pictures of parts 1, 2 and 4 to 9 stay. Don't say "the cube we started with" in part 3.
+3. Drawn video, Boaz approves; then the realistic one on his computer (`make_real_pc.py`).
+4. Join the full video again; `join_check.py --real`.
+5. Subtitles: part 3 new in English and Hebrew. In the full video **all** subtitles again in both languages (everything after step 2 moves) and the chapter times; check that every later subtitle moved by the same time and that Hebrew times equal the English. The other eight separate videos keep theirs. Replace the old files in Drive "Realistic", one version of each.
+6. The new guide page and the new videos go out together. YouTube can't replace a video: upload again, the old one private.
