@@ -190,3 +190,11 @@ Next, in the order above: the realistic one on the home computer, then title, de
 Both are whole, 1920 x 1080, with the same length and sound as the drawn ones (21:45 and 18:53). The long one shows the same as the drawn one at the 12 times compared. Nothing to fix.
 
 Next: title, long description, thumbnail and subtitles (English and Hebrew) of the standalone video, then step 2 in the full video with `part3-step2-short-real.mp4`: `join_check.py --real`, all later subtitles and chapters moved by the same time. Push the texts, so that they can be read here.
+
+### Long row of moves (`8a61c9f`) and the texts, 11:45 UTC
+
+- The fix is right: the row now shows only the side being searched and fits the screen, in both searches (about 20:20 and 20:30). My "nothing to fix" above was wrong: I had not looked at that moment. **Both realistic videos must be made again with it** (`make_real_pc.py ... --again`), and the drawn ones too.
+- The texts, written here with the stored voice lengths: title, description (4,188 characters), 27 chapters, 201 subtitles in English and 201 in Hebrew. All good. The times don't change with the fix, so they fit the new videos too.
+- The Hebrew description is short on purpose: the long one is the English one.
+
+What is left: the two videos again, one version of each file in Drive, then step 2 in the full video with its later subtitles and chapters.
