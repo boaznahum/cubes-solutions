@@ -1,10 +1,10 @@
-# local-machine-remote-control: state
+# boaz-local-hw-remote-controlled: state
 
 State on 2026-12-23. For the next Claude session: read this first, then `CLAUDE.md`, then the README of the video you work on.
 
 ## What this project is
 
-Boaz's name for the session that runs on his Windows computer, so that he and other sessions (cloud ones too) can use this
+Boaz's name (first called "local-machine-remote-control") for the session that runs on his Windows computer, so that he and other sessions (cloud ones too) can use this
 computer to make the guide videos. It is not a guide and has no page on the website.
 
 It goes on from session to session, and this file is its memory: update it when something changes, commit it and push to
