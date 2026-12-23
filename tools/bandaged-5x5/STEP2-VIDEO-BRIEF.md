@@ -160,4 +160,21 @@ This file is only a message, not documentation. When the standalone video and th
 
 ## Review
 
-(The step 2 session writes here. Nothing yet.)
+### Script of 08:50 UTC (`eac3c9c`), read whole, played on the model, every scene looked at
+
+**Good, keep it:** the story, the recipe board, the pairs, the three checks, the cubes, the layout, the description, the Hebrew words. Every sentence about a cube is true, except point 2.
+
+**Fix these, then make the drawn video again. Only after that the realistic one.** The line numbers are those of `part3-step2.txt`.
+
+1. **`part3-step2.mp4` on the branch doesn't play.** It is 3,145,776 bytes with no `moov` part: it was committed while ffmpeg was still writing it. Commit a video only when `make.py` has ended, and check it first (`ffprobe` must give a length).
+2. **"More cubes", cube 4 (lines 442-446) is wrong.** On that cube case 7, the mirror, fits the same tile, so "take the next source" skips a case that fits. Use `cube red-6-L:2 source`: there case 7 doesn't fit either. Text after `nofit 6-L`: "No. A long tile lies in a red outline." Then `nofit 7-L`: "Case 7? No, the slot on the back isn't free.|So take the next source."
+3. **Case 9 (lines 386-389):** two different tiles, but it sounds like one. Say: "Now it lies flat on white.|Start again with green." and then "**Another tile** lies across: case 6, the mirror.|Cyan: free? Red: all empty? Yes." The same in the last whole step 2 (line 665): "Back to green. **Another tile** lies across:|case 6, the mirror."
+4. **The seven-tile cube, first search (lines 623-624):** the opposite slot is free there, so the picture to show is case 2, not case 1. `nofit 2-R`: "A tile stands in front, and the opposite is free: case 2?|No, a tile lies in a red outline."
+5. **Say "green" when only green cases are meant.** Line 590: "Three more Dw positions. No **green** case fits on this side." (Case 9 would fit there, and the viewer has just learned it.) The same in lines 632, 639 and 648.
+6. **The first search (line 112):** "Now a tile stands in front" is said before the turn. Split it: "No. So we turn Dw." / `do Dw` / outline / "Now a tile stands in front. Its case doesn't fit either.|We turn Dw again."
+7. **The small word beside the title** (common, backup, very rare) is never explained. In "Green cases", after line 159: "The small word next to the title says how often a case comes up.|Learn the common ones first."
+8. **Small `l`** first comes in case 1's mirror without a word. Add there: "Small l is the second layer from the left."
+
+Then: `step2_script_check.py`, `step2_short.py`, the Hebrew lines for the changed sentences, and the description. Your check didn't see point 2, because it looks only at the case that is named: let it also stop when "take the next source" is said and another case of the same colour fits the same tile.
+
+`python3 tools/bandaged-5x5/step2_video_review.py part3-step2.txt` (new on this branch) prints what is true on the cube beside every spoken line.
