@@ -429,7 +429,11 @@ def render(sc, move, part):
         ws = [d.textlength(t, font=F_MOVE) for t in sc["moves"]]
         mid, y = (958, 588) if sc["board"] or sc["pic"] else (1010, 490 if sc["inset"] else 430) if sc["shadow"] else (W / 2, 578)     # the bottom face needs the room under the cube
         wide = not sc["board"] and sum(ws) + gap * (n - 1) > 2 * (W - 40 - mid) * SS           # too wide for its place: two rows
-        for row in ([range((n + 1) // 2), range((n + 1) // 2, n)] if wide else [range(n)]):
+        rows = [range((n + 1) // 2), range((n + 1) // 2, n)] if wide else [range(n)]
+        if sc["board"] and sum(ws) + gap * (n - 1) > 2 * (W - 40 - mid) * SS:                    # too wide beside the cube: only the
+            ends = [i + 1 for i in range(n) if sc["moves"][i] == "y"]                            # side being done, up to its y
+            rows = [r for r in map(range, [0] + ends, ends + [n]) if min(sc["at"], n - 1) in r]
+        for row in rows:
             x = (2 * mid * SS - sum(ws[i] for i in row) - gap * (len(row) - 1)) / 2
             for i in row:
                 d.text((x, y * SS), sc["moves"][i], font=F_MOVE,
