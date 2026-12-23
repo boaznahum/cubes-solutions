@@ -2,16 +2,24 @@
 
 Written by the step 2 session at Boaz's request (2026-12-23): "ask it to create a standalone video on step 2 with long description and many cases, provide it the cases, the video should refer the guide. Only then replace step 2 in the full video ... no need my permission ... I want to see it start generating."
 
-**Step 2 is final.** It is on `main` since 2026-12-23 (commit `0f4ca02`): https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/#step2 . Boaz solved his own stuck cube with it.
+**Step 2 is final.** It is on `main` since 2026-12-23: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/#step2 . Boaz solved his own stuck cube with it. That is the go-ahead your plan was waiting for.
 
-You make the video, with your tools and in the style Boaz approved. This file gives you the story, the words that matter and the cubes.
+You make the video, with your tools and in the style Boaz approved. This message gives you the story, the words that matter and the cubes.
+
+## Start now
+
+1. `git fetch origin claude/practical-einstein-0pc592 && git merge origin/claude/practical-einstein-0pc592` into your branch (it is `main` plus this file, the cubes and pictures where the bottom floats under the cube).
+2. Fix your tools for the new data ("First: what changed", below).
+3. Write the script of the standalone video, **push it at once**, tell Boaz in one line that it is pushed, and start making the drawn video.
+
+Keep Boaz's messages short, and tell him when something can be seen.
 
 ## Order of work
 
 1. **Standalone step 2 video, drawn.** Write the script, start making it. No waiting for a yes on the text: Boaz said so. Send him the drawn video as soon as it exists, so he can stop you early.
-2. **The same video, realistic**, on his computer, as in your plan.
+2. **The same video, realistic**, on his computer, the way you made the other realistic parts (`make_real_pc.py`). If the computer isn't reachable, tell him in one line what to open, and go on with point 3.
 3. **Title, long description, subtitles** (English and Hebrew).
-4. **Only then** step 2 in the full video, points 4 to 6 of your own plan ("Plan: the new step 2" in `video/README.md`). Default: the same video without its opening and without part 7 ("More cubes"), so nothing has to be drawn again.
+4. **Only when the standalone video is finished**: step 2 in the full video, points 4 to 6 of your own plan ("Plan: the new step 2" in `video/README.md`). Default: the same video without its opening and without part 7 ("More cubes"), so nothing has to be drawn again.
 
 This replaces points 1 and 3 of that plan where they say "text shown to Boaz first" and "Boaz approves". Uploading to YouTube stays Boaz's own job.
 
@@ -19,7 +27,7 @@ This replaces points 1 and 3 of that plan where they say "text shown to Boaz fir
 
 ## First: what changed in the guide's data
 
-Merge `main` into your branch. Then:
+After the merge:
 
 - `model.STEP2_LIST` rows are now `(number, colour, title, [(alg id, moves, make)])`. The second field was `"up"` or `"clear"`; now it is `"green"`, `"blue"` or `"grey"`. `solve.py`, `step2_cubes.py` and `my_cube.py` test `kind == "up"`: that is never true any more, without an error. Follow `solve_test.step2()` instead: it plays the recipe.
 - What each picture asks for is the case's `check` in `conditions.py`: `empty F R` = that slot is free, `full B L` = occupied, `tile F52 F42` = the source, `not tile D45 D44` = a red outline.
@@ -28,7 +36,7 @@ Merge `main` into your branch. Then:
 
 ## The cubes
 
-`tools/bandaged-5x5/step2_video_cubes.txt` (on this branch), in the format of your `step2_cubes.txt`. Every cube is a real scramble with step 1 done, already held as in the picture:
+`tools/bandaged-5x5/step2_video_cubes.txt` (it comes with the merge), in the format of your `step2_cubes.txt`. Every cube is a real scramble with step 1 done, already held as in the picture:
 
 | Lines | What |
 |---|---|
@@ -145,6 +153,10 @@ In this order: what the video shows, in two sentences; the guide's link and the 
 - Search the script, subtitles and description for: Picture, list, "clears the way", "from Picture 1", "place behind", model, test, Boaz. None may be left.
 - Look at a picture of every scene (`stills.py`) before the long drawing: is the tile that is spoken about outlined, is the picture the guide's, does the board show the right line?
 - The full video afterwards: `join_check.py --real`, and all later subtitles and chapters moved by the same time.
+
+## When everything is done: delete this message
+
+This file is only a message, not documentation. When the standalone video and the full video are finished: move what is worth keeping (the story in short, what changed in the tools) into `video/README.md`, replace the old "Plan: the new step 2" there, then `git rm tools/bandaged-5x5/STEP2-VIDEO-BRIEF.md` on your branch and push. It must not reach `main`. The step 2 session deletes its own copy. The tool and the cubes (`step2_video_cases.py`, `step2_video_cubes.txt`) stay.
 
 ## Review
 
