@@ -99,7 +99,7 @@ Both scripts take `--real` for the realistic videos: the text and subtitles are 
 1. The guide first, final and on `main`. Then the script, `--check`, the stills, the drawn video, the realistic one (`make_real_pc.py`), the texts.
 2. The whole step is shown on other cubes than the one of `solve.txt`, so the other parts keep their pictures. Don't say "the cube we started with".
 3. The full video: `python3 youtube.py OUTDIR full --real` joins the parts and writes its text; `join_check.py --real` compares every frame.
-4. **All** its subtitles again, in both languages, and the chapter times: everything after the changed part moves. The other separate videos keep theirs.
+4. **All** its subtitles again, in both languages, and the chapter times: everything after the changed part moves. `python3 full_shift_check.py OLD.srt NEW.srt NEW-Hebrew.srt` checks it. The other separate videos keep theirs.
 5. One version of each file in Drive. YouTube can't replace a video: upload again, set the old one private.
 6. Step 2 rules (Boaz): the recipe is the star; the guide's picture first, then the cube, then the turns; three checks, always "Cyan: free? Thin line: as drawn? Red: all empty?"; "opposite" is only the slot on the opposite face; they are cases, not pictures; say what `y` does where it first comes. In Hebrew: slot = משבצת, case = מקרה, source = מקור, recipe = מתכון.
 
