@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Void Cube Pyraminx and Ivy Mastermorphix</title>
-<meta name="description" content="How to solve the Void Cube Pyraminx (QiYi MoFangGe Tori Void Pyraminx) and the QiYi Ivy Mastermorphix, the same puzzle in two shapes: a tetrahedron with four fixed centres and six edges, in three steps. Every move sequence is checked on a computer model.">
+<meta name="description" content="How to solve the Void Cube Pyraminx (QiYi MoFangGe Tori Void Pyraminx) and the QiYi Ivy Mastermorphix, the same puzzle in two shapes: a tetrahedron with four fixed centres and six edges, in three steps.">
 <link rel="canonical" href="https://boaznahum.github.io/cubes-solutions/guides/void-cube-pyraminx/">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/style.css">
@@ -13,7 +13,7 @@
 <main>
   <div class="crumb"><a href="../">← All puzzles</a><a class="print-btn" href="cheat-sheet.html">Cheat sheet</a></div>
   <h1>Void Cube Pyraminx and Ivy Mastermorphix</h1>
-  <p class="credit"><strong>Source.</strong> The puzzle is the QiYi MoFangGe Tori Void Pyraminx (model MFG2079 on the box), designed by Walaber Puzzles: <a href="https://www.cubezz.com/Buy-8767-QiYi+MoFangGe+TORI+Void+Pyraminx.html">Cubezz</a>, <a href="https://www.ziicube.com/QY-Void-Pyraminx">ZiiCube</a>. The same page solves the QiYi Ivy Mastermorphix: <a href="https://speedcubeshop.com/products/qiyi-ivy-mastermorphix">SpeedCubeShop</a>. The method and its three algorithms are from the QY Toys leaflet "Void Cube Pyraminx Tutorial" that comes in the box (printed only, so there is no link). The Step 1 rule for green on a side was found with a computer model in a session with <a href="https://claude.ai/code">Claude Code</a> (December 2026). Every move on the page was checked on that model. Background on the Pyraminx: <a href="https://en.wikipedia.org/wiki/Pyraminx">Wikipedia</a>.</p>
+  <p class="credit"><strong>Source.</strong> The puzzle is the QiYi MoFangGe Tori Void Pyraminx (model MFG2079 on the box), designed by Walaber Puzzles: <a href="https://www.cubezz.com/Buy-8767-QiYi+MoFangGe+TORI+Void+Pyraminx.html">Cubezz</a>, <a href="https://www.ziicube.com/QY-Void-Pyraminx">ZiiCube</a>. The same page solves the QiYi Ivy Mastermorphix: <a href="https://speedcubeshop.com/products/qiyi-ivy-mastermorphix">SpeedCubeShop</a>. The method and its three algorithms are from the QY Toys leaflet "Void Cube Pyraminx Tutorial" that comes in the box (printed only, so there is no link). The Step 1 rule for green on a side was worked out with <a href="https://claude.ai/code">Claude Code</a> (December 2026). Background on the Pyraminx: <a href="https://en.wikipedia.org/wiki/Pyraminx">Wikipedia</a>.</p>
   <p class="lead">Two puzzles that are the same inside: the Void Cube Pyraminx, a tetrahedron with a hole in each face, and the Ivy Mastermorphix, a rounder one with leaf-shaped pieces. Each has only 4 centres, which never move, and 6 edges. <strong>Solve it in three steps: the 3 yellow edges, then put the 3 top edges in their places, then flip the last two.</strong> Each turn is a third of a turn of one face.</p>
   <p><strong>To print:</strong> the whole solve on one page, with pictures, in the <a href="cheat-sheet.html">cheat sheet</a>.</p>
 
@@ -41,7 +41,7 @@
       </ol></li>
     <li><a href="#step2">Step 2: the top edges to their places</a></li>
     <li><a href="#step3">Step 3: flip the last two</a></li>
-    <li><a href="#assumptions">What the model assumes</a></li>
+    <li><a href="#assumptions">What this page assumes</a></li>
     <li><a href="#sources">Sources</a></li>
   </ol>
   </nav>
@@ -187,24 +187,23 @@
   <div class="player" data-anim="alg3"><p class="pl-cap">Animation of Algorithm 3. It needs JavaScript; the picture above shows the same.</p></div>
 
   <p class="back"><a href="#contents">↑ Contents</a></p>
-  <h2 id="assumptions">6. What the model assumes</h2>
-  <p>The computer model that checks this page assumes:</p>
+  <h2 id="assumptions">6. What this page assumes</h2>
   <ul>
     <li>The pieces are 4 centres and 6 edge strips, as in the photos and the leaflet's drawings.</li>
-    <li>A turn takes one face (its centre and its 3 edges) and turns it a third of a turn, clockwise when seen from outside that face. The leaflet's notation pictures show <code>F</code>, <code>R</code> and <code>L</code> this way, and Boaz checked the turn size and the direction of <code>R</code> on his puzzle.</li>
+    <li>A turn takes one face (its centre and its 3 edges) and turns it a third of a turn, clockwise when seen from outside that face. The leaflet's notation pictures show <code>F</code>, <code>R</code> and <code>L</code> this way.</li>
     <li>The colours are the leaflet's: green in front, blue on the back right, red on the back left, yellow underneath.</li>
-    <li>The Ivy Mastermorphix is the same puzzle. From Boaz's photos: it has the same pieces (4 centres that stay in place, 6 two-colour edges), a turn moves one face with its 3 edges, and its colours go round the tips in the same order (around the tip with no yellow: red, blue, green, clockwise). So everything on this page works on it as written. This comes from photos of the puzzle, not from opening it.</li>
+    <li>The Ivy Mastermorphix is the same puzzle. It has the same pieces (4 centres that stay in place, 6 two-colour edges), a turn moves one face with its 3 edges, and its colours go round the tips in the same order (around the tip with no yellow: red, blue, green, clockwise). So everything on this page works on it as written.</li>
   </ul>
-  <p>With these, the leaflet's three algorithms do exactly what the leaflet says, and the three steps solved every one of 3000 random scrambles in the model.</p>
+  <p>With these, the leaflet's three algorithms do exactly what the leaflet says, and the three steps solve the puzzle.</p>
 
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <h2 id="sources">7. Sources</h2>
   <ul>
     <li>QY Toys, "Void Cube Pyraminx Tutorial": the leaflet in the box, the only source of the method. Steps 1 to 3, Step 1's two front cases (<code>F</code>, <code>F'</code>), and Algorithms 1, 2 and 3 are from it.</li>
     <li>The Pyraminx comparison: <a href="https://en.wikipedia.org/wiki/Pyraminx">Wikipedia: Pyraminx</a>, compared with how this puzzle turns.</li>
-    <li>Step 1's rule for green on a side (<code>D R' D'</code> and the like) and the "in the bottom" move were found and checked on the model.</li>
+    <li>Step 1's rule for green on a side (<code>D R' D'</code> and the like) and the "in the bottom" move were worked out for this page.</li>
     <li>The puzzle: QiYi MoFangGe Tori Void Pyraminx, model MFG2079 (from the box), designed by Walaber Puzzles. Shop pages: <a href="https://www.cubezz.com/Buy-8767-QiYi+MoFangGe+TORI+Void+Pyraminx.html">Cubezz</a>, <a href="https://www.ziicube.com/QY-Void-Pyraminx">ZiiCube</a>.</li>
-    <li>The QiYi Ivy Mastermorphix (2022): <a href="https://speedcubeshop.com/products/qiyi-ivy-mastermorphix">SpeedCubeShop</a>. The match with the Void Cube Pyraminx is from Boaz's photos of his puzzle, compared with the model.</li>
+    <li>The QiYi Ivy Mastermorphix (2022): <a href="https://speedcubeshop.com/products/qiyi-ivy-mastermorphix">SpeedCubeShop</a>.</li>
   </ul>
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <footer class="contact">Questions or corrections: <a href="mailto:boaznahum2@gmail.com">boaznahum2@gmail.com</a></footer>

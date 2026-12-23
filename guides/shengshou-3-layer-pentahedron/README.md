@@ -20,7 +20,7 @@ A 3-layer triangular prism. Top and bottom turn 120°, the three side faces turn
 ## Guesses to confirm with Boaz
 
 - The name and the product: is his "3-on-3" this puzzle (ShengShou 3-Layer Pentahedron), or only the reduced 5x5?
-- The cut depth (1/4 of the triangle's height, giving a small top centre): only changes the drawings.
+- The cut depth (1/4 of the triangle's height, giving a small top centre): only changes the drawings. Not yet checked on a real 3-Layer Pentahedron.
 - The hold for steps 1 and 2: white on top, red left, green right (the 5x5 turned over like a steering wheel, as in its step 4b).
 
 ## Model
