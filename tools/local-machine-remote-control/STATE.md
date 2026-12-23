@@ -54,12 +54,12 @@ and texts. The videos are kept in Google Drive, not in git (Boaz): git ignores `
 
 - **5x5:** nothing is running. `cubes-video-out` has the finished `PART-real.mp4` of parts 3 to 9 and `part3-step2-short`; both
   step 2 videos were made again on 2026-12-23 (`b44f860`, `aea1ca9`). The full video (63:09) is `full\0 The full video.mp4`
-  there, and in Boaz's Drive as "0 The full video (new).mp4".
+  there, and in Boaz's Drive (`Realistic`) as "0 The full video.mp4". The version of 2026-12-22 is in the Drive trash since
+  2026-12-23, under the name "0 The full video (new).mp4" (187 MB): Drive swapped the two when they were renamed.
 - **3x3:** its README says parts 1 to 7 and the full video (24:19) are done, the full one waiting for Boaz's review.
 - Checked from here: the length of the three videos of 2026-12-23, that they play without errors, and one picture. Nobody watched them through.
-- Joining the full video: `youtube.py OUTDIR full --real` stops in WSL with "No module named 'numpy'", because it asks for the
-  voice. What worked on 2026-12-23: import `youtube` with those arguments, set `youtube.K.OLD_SOUND = True` and
-  `sys.argv = ["youtube.py"]`, then run its `full(pool.map(timed, FULL))`. The real fix is an `--old-sound` option in `youtube.py`.
+- Joining the full video in WSL, which has no voice: `youtube.py OUTDIR full --real --old-sound`. The option is on
+  `claude/affectionate-shannon-ic7x4a` since the join of 2026-12-23, so pull first; not run on this computer yet.
 
 ## How to make a video here
 
