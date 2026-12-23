@@ -7,9 +7,12 @@ Checked 2026-12-23 against `CLAUDE.md` and Boaz's later rules, all 12 guides: by
 ## Waiting for Boaz's answer (it decides work in many guides)
 
 - [ ] **Text about the model and about Boaz** ("checked on a computer model", "Boaz's idea"): he had it removed from the bandaged 5x5. The other 11 still have it. Remove everywhere? (`CLAUDE.md` still asks for assumptions to be named on the page.)
-- [ ] **Hidden faces:** shadow faces, as in the bandaged 5x5, in every cube guide?
 - [ ] **Black-and-white cheat sheet:** only the two Five Axis guides have one. Make one for the other 10?
 - [ ] **Realistic pictures:** only the bandaged 5x5 and the beginner 3x3 have them. Other guides too?
+
+## Decided by Boaz
+
+- [ ] **Hidden faces** (2026-12-23): wherever a picture has hidden elements, suggest shadow faces, as in the bandaged 5x5. Never change it automatically, because not all cases fit: show Boaz the picture before and after, and change it only when he approves.
 
 ## Close to the rules
 
