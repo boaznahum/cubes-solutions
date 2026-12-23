@@ -26,9 +26,9 @@ Two sessions edit this file (step 2, and the rest of the guide): each changes on
 | 2 | Case 5 (green): flat on white, another back slot is free; moves / mirror | `Fw2 l Fw2` / `Fw2 r' Fw2` | (see case 1) |
 | 2 | Case 6 (green): lying across, the opposite is free or occupied; moves / mirror | `Rw f' Rw'` / `Lw' f Lw` | (see case 1) |
 | 2 | Case 7 (green): lying across, the back slot is free; moves / mirror | `Lw Fw' r' Fw Lw'` / `Rw' Fw l Fw' Rw` | (see case 1) |
-| 2 | Case 8 (green): flat on yellow, both are free; moves / mirror | `r` / `l'` | (see case 1) |
+| 2 | Case 8 (green): flat on yellow, the opposite is free; moves / mirror | `r` / `l'` | (see case 1) |
 | 2 | Case 9 (blue): standing; moves / mirror | `Lw2 Dw2 Lw Dw2 Lw2` / `Rw2 Dw2 Rw' Dw2 Rw2` | (see case 1) |
-| 2 | Case 10 (grey): flat on yellow, the opposite tile comes down; moves / mirror | `r` / `l'` | (see case 1) |
+| 2 | Case 10 (grey): flat on yellow, the opposite is occupied; moves / mirror | `r` / `l'` | (see case 1) |
 | 2 | Case 11 (grey): lying across; moves / mirror | `Lw2 Dw2 Lw Dw2 Lw2` / `Rw2 Dw2 Rw' Dw2 Rw2` | (see case 1) |
 | 3 | Swap front and back, left of centre | `F2 r2 F2` | Step done (in the old order, after the 3x3) |
 | 3 | Swap front and left face, left of centre | `F' Uw F' r2 F Uw' F` | Step done (in the old order, after the 3x3) |

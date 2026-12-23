@@ -318,10 +318,10 @@ ORIG_CUBE, ORIG_BOTTOM, ORIG_SAVE = G.cube, G.bottom, G.Fig.save
 
 
 def cube(f, st, ox, oy, s=13, hot=(), track=(), show=None, bar_line=False, show_pos=None, front=True, blk=(),
-         shadows=False, target=(), only=None):
+         shadows=False, target=(), only=None, away=()):
     k = len(f.p)
     ORIG_CUBE(f, st, ox, oy, s, hot=hot, track=track, show=show, bar_line=bar_line, show_pos=show_pos, front=front,
-              blk=blk, shadows=shadows, target=target, only=only)
+              blk=blk, shadows=shadows, target=target, only=only, away=away)
     plates = tuple((n, G.SHADOW_D) for n, name in G.HIDDEN if shadows and (only is None or name in only))
     mark(f, k, ("iso", tuple(st), fills_of(st, show, show_pos), plates, s), ox, oy)
 

@@ -137,7 +137,7 @@ def _face(f, st, n, ox, oy, s, show, show_pos, off, bar_line, lines):
                    f'fill="{sticker_fill(st, i, show, show_pos)}" class="ln" stroke-width="1"/>')
 
 
-def cube(f, st, ox, oy, s=13, hot=(), track=(), show=None, bar_line=False, show_pos=None, front=True, blk=(), shadows=False, target=(), only=None):
+def cube(f, st, ox, oy, s=13, hot=(), track=(), show=None, bar_line=False, show_pos=None, front=True, blk=(), shadows=False, target=(), only=None, away=()):
     """The cube from the front, right and above, as in every guide: the front is the left half of
     the drawing, marked "front" (Boaz, 2026-12-20). show(home piece) -> colour (else grey)."""
     if front:
@@ -171,6 +171,11 @@ def cube(f, st, ox, oy, s=13, hot=(), track=(), show=None, bar_line=False, show_
             c = tuple(p[i] + 0.5 * n[i] + off[i] for i in range(3))
             f.p.append(f'<polygon points="{pts(quad(c, u, v, d, d), ox, oy, s)}" class="{cls}" fill="none" '
                        f'stroke-width="{w}" stroke-linejoin="round"/>')
+    if away:                                     # a tile that comes down (Boaz, 2026-12-23: "the same color in its new position")
+        if not getattr(f, "away_style", False):
+            f.p.insert(0, "<style>.away{stroke:#a22be0}@media screen and (prefers-color-scheme: dark){.away{stroke:#cf7bff}}</style>")
+            f.away_style = True
+        _pair_marks(f, away, ox, oy, s, shadows, (("ln", 6), ("away", 3)), 0.97, 0.47, hidden, ' fill="none"')
     target_marks(f, target, ox, oy, s, shadows)
     blocked_marks(f, blk, ox, oy, s, shadows)
 
@@ -1400,8 +1405,10 @@ def _check_of(cid):
 
 def list_fig(num, cid, moves, make):
     """A step 2 case (Boaz 2026-12-22): drawn from the alg's own check, so the picture and the data can't differ.
-    Orange: the tile; cyan: the free slot it needs; a thin line on the floating back face: the slot there that must be
-    free (dashed) or occupied (full); red: every place where another long tile blocks the moves. The left, back and
+    Orange: the tile; cyan: the free slot it goes to; a thin line on the floating back face: the slot there that must be
+    free (dashed) or occupied (full); red: every place where another long tile blocks the moves. Flat on yellow the tile
+    goes to the opposite slot, so that one is cyan, or, when a tile stands in it, that tile is purple before and after:
+    it comes down (Boaz, 2026-12-23). The front slot, where the tile lies, is always free: no mark. The left, back and
     bottom faces float next to the cube only when something is marked on them. Then the moves and the cube after."""
     global SHADOW_D
     S, mirror, chk = 17, cid.endswith("-L"), _check_of(cid)
@@ -1414,29 +1421,31 @@ def list_fig(num, cid, moves, make):
     src = cells(next(w for w in chk if w.startswith("tile")))
     tile = who(spot(src))[0]
     free = [w.split()[1:] for w in chk if w.startswith("empty")]
-    front = [w for w in free if w[0] != "B"]
-    back = [w for w in free if w[0] == "B"] + [w.split()[1:] for w in chk if w.startswith("full")]
+    over = src[0][0] == "U"                                 # flat on yellow: it goes to the opposite slot
+    front = [w for w in free if over or w[0] != "B"]        # where the tile goes (cyan)
+    back = [w for w in free if not over and w[0] == "B"] + [w.split()[1:] for w in chk if w.startswith("full")]
     red = [cells(w) for w in chk if w.startswith("not tile")]
     there = who(slot[tuple(back[0])]) if back else []       # the tile that stands in the slot with the thin line
-    over = src[0][0] == "U"                                 # flat on yellow: it goes to the opposite slot
+    away = there if over else []                            # ... and comes down (purple)
     show = lambda hp: hp in YELLOW_LAYER or hp in tile or any(hp in t for t in there)  # noqa: E731
     faces = {r[0][0] for r in red} | {w[0] for w in front} | {src[0][0]} | {w[0] for w in back}
     only = tuple(n for n, c in (("left", "L"), ("back", "B"), ("bottom", "D")) if c in faces)
     f = Fig(0, 0, f"Case {num}{' mirror' if mirror else ''}. Orange outline: the tile. {'Cyan outline: the free slot. ' * bool(front)}"
-                  f"{'Red outlines: another long tile there blocks the moves. ' * bool(red)}{moves}. After.")
+                  f"{'Purple outline: the tile that comes down. ' * bool(away)}{'Red outlines: another long tile there blocks the moves. ' * bool(red)}{moves}. After.")
     f.whole_marks = True
     old, SHADOW_D = SHADOW_D, 4.6
-    at = lambda st: [tuple(M.where(st)[x] for x in tile)]  # noqa: E731  one outline round the long tile (Boaz, 2026-12-23: "B is beautiful")
+    at = lambda st, ts=(tile,): [tuple(M.where(st)[x] for x in t) for t in ts]  # noqa: E731  one outline round the long tile (Boaz, 2026-12-23: "B is beautiful")
     cube(f, before, 0, 0, S, track=at(before), show=show, shadows=True, only=only,
-         target=[slot[tuple(w)] for w in front], blk=[spot(r) for r in red])
-    if back:
+         target=[slot[tuple(w)] for w in front], blk=[spot(r) for r in red], away=at(before, away))
+    if back and not away:
         f.p.insert(0, "<style>.look{fill:none;stroke:#1f1f1c;stroke-dasharray:3 2.5}.lookb{fill:none;stroke:#1f1f1c}.lookh{fill:none;stroke:#fff}</style>")
         n = len(f.p)
         _pair_marks(f, [("whole",) + slot[tuple(back[0])]], 0, 0, S, True, (("lookh", 4), ("lookb" if there else "look", 1.9)), 0.93, 0.43)
         f.p[n:] = f.p[n:][-2:]                              # on the floating back face only
+    if back or over:
         x = proj((2.5, 0, -2.5), 0, 0, S)[0] + 10
         y = proj((2.5, -2.5, -2.5 - SHADOW_D), 0, 0, S)[1]
-        opposite = front[0][0] == "F" and front[0][1] != back[0][1]     # straight across; L and R as seen from outside each face
+        opposite = over or front[0][0] == "F" and front[0][1] != back[0][1]     # straight across; L and R as seen from outside each face
         f.text(x, y + 24, "opposite slot:" if opposite else "back slot:", 13, cls="muted", anchor="start")
         f.text(x, y + 42, "occupied" if there else "free", 16, True, anchor="start")
     if "left" in only:
@@ -1446,9 +1455,9 @@ def list_fig(num, cid, moves, make):
     long = max(96, 11.5 * len(moves) + 16)
     f.text(ax + long / 2, -20, moves, 18, True, mono=True)
     f.arrow(ax, -6, ax + long)
-    aside = ("left",) if front and front[0][0] == "L" else ("back",) if over else () if front else ("bottom",)
+    aside = ("left",) if front and front[0][0] == "L" else ("back", "bottom")[:1 + bool(away)] if over else () if front else ("bottom",)
     cube(f, after, ax + long + (122 if "left" in aside else 64), 0, 13, track=at(after), show=show,
-         shadows=bool(aside), only=aside or None, front=False)
+         shadows=bool(aside), only=aside or None, front=False, away=at(after, away))
     SHADOW_D = old
     x0, y0, x1, y1 = _bbox(f.p)
     f.w, f.h = x1 - x0 + 16, y1 - y0 + 20

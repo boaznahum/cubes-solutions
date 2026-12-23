@@ -23,7 +23,8 @@ def rows():
     for num, (place, sign, title, colour, see, rank) in P.PICS.items():
         for k in (0, 1):
             spots, mv = F.PLACES[place][k]
-            chk = [s for s in spots if s.startswith("empty")]
+            # flat on yellow (Y): the tile itself lies at the front slot, so that slot is always free (Boaz, 2026-12-23)
+            chk = [s for s in spots if s.startswith("empty") and place != "Y"]
             chk += ["tile " + P.R.grid(next(s for s in R.SPOTS if set(s) == {M.grid_sticker(c[0], int(c[1]), int(c[2]))[0]
                                                                              for c in spots[-1].split()[1:]}))]
             if sign:

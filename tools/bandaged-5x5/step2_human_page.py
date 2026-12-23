@@ -14,7 +14,8 @@ and the finished page is played by step2_robot.py, which reads only the page.
 Numbered by colour, then by how the tile lies (Boaz, 2026-12-22: renumbering is fine, he makes the video again), each with a rank, so
 that the video can skip the very rare ones. Case 9 closes the watcher's circle w500:227, case 5 its circle w5000:1758.
 Case 11 (Boaz's yes, 2026-12-23) replaced "lying across, the back tile comes down": with it no real position is without a case. It only turns the tile, but must stay
-grey, tried last: as a blue case it can go in a circle. Run from anywhere."""
+grey, tried last: as a blue case it can go in a circle. Since 2026-12-23 the guide draws cases 8 and 10 another way (figures.list_fig: cyan on
+the opposite slot, where the tile goes; purple on the tile that comes down); the pictures drawn here are the older ones. Run from anywhere."""
 import base64
 import html
 import os
@@ -51,12 +52,12 @@ PICS = {
           "from the bottom, at one edge. The free slot is round the corner of the <strong>other</strong> edge.", COMMON),
     "7": ("L2", "+", "Lying across, the back slot is free", GREEN, "The tile lies as in case 6 and goes to the same slot, by "
           "another way. One slot on the back must be free too.", COMMON),
-    "8": ("Y", "+", "Flat on yellow, both are free", GREEN, "The tile lies flat on yellow, its end <strong>right above</strong> "
-          "the free slot. It goes over to the <strong>opposite</strong> slot.", COMMON),
+    "8": ("Y", "+", "Flat on yellow, the opposite is free", GREEN, "The tile lies flat on yellow, its end at the front. It goes "
+          "over to the <strong>opposite</strong> slot, on the back.", COMMON),
     "9": ("T", "", "Standing", BLUE, "The tile stands in the bottom two rows of the front. Which slots are free and where the "
           "other tiles are doesn't matter. The moves lay it flat on white, with its end at the back.", SOMETIMES),
-    "10": ("Y", "-", "Flat on yellow, the opposite tile comes down", GREY, "As case 8, but the opposite is occupied. The tile "
-           "there comes down.", RARE),
+    "10": ("Y", "-", "Flat on yellow, the opposite is occupied", GREY, "The tile lies as in case 8. It goes over to the "
+           "opposite slot, and the tile there comes down.", RARE),
     "11": ("A", "", "Lying across", GREY, "The tile lies across the front, as in case 6. Which slots are free and where the "
            "other tiles are doesn't matter. The moves lay it flat on white.", RARE),
 }
@@ -64,7 +65,7 @@ KINDS = {GREEN: "A tile goes up, nothing comes down.", BLUE: "The tile only turn
          GREY: "The last ones to try. One tile goes up and another comes down, or the tile only turns."}
 # the same tile, the other state of the opposite slot (Boaz, 2026-12-22)
 PARTNER = {"1": ("Both are free?", "2"), "2": ("The opposite is occupied?", "1"), "3": ("Both are free?", "4"),
-           "4": ("The opposite is occupied?", "3")}
+           "4": ("The opposite is occupied?", "3"), "8": ("The opposite is occupied?", "10")}
 
 
 def second(num, k):
@@ -242,7 +243,7 @@ def page():
 <li><strong>Long tile:</strong> one of the 8 tiles from the goal picture. The corner tiles and the tiles in the centre columns don't count.</li>
 <li><strong>Slot:</strong> the place for one long tile, in the top two rows, next to the centre. It is <strong>free</strong> when no long tile stands in it (a tile lying flat on yellow may have its end above it).</li>
 <li><span class="or">Orange:</span> the source, the tile that the moves take. In front it can stand, lie across, lie flat on white (its end shows in the bottom row) or lie flat on yellow (its end is at the front edge).</li>
-<li><span class="cy">Cyan:</span> the free slot. The tile goes there. (Cases 8 and 10: it goes to the opposite slot. Cases 9 and 11 have no cyan: the tile only turns.)</li>
+<li><span class="cy">Cyan:</span> the free slot. The tile goes there. (Cases 9, 10 and 11 have no cyan.)</li>
 <li><strong>Thin line:</strong> a slot on the back that must be free (dashed) or occupied (full). No thin line: it doesn't matter.</li>
 <li><strong>Opposite:</strong> the slot straight across the cube, on the opposite face. <strong>Both are free</strong> means: the cyan slot and its opposite.</li>
 <li><span class="rd">Red:</span> a long tile that lies exactly there blocks the moves.</li>

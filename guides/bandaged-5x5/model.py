@@ -1178,13 +1178,13 @@ STEP2_LIST = [
     ("7", "green", "Lying across, the back slot is free",
      [("s2-unblock-wide-R", "Lw Fw' r' Fw Lw'", "y Rw' Fw l Fw' Rw y'"),
       ("s2-unblock-wide-L", "Rw' Fw l Fw' Rw", "y' Lw Fw' r' Fw Lw' y")]),
-    ("8", "green", "Flat on yellow, both are free",
+    ("8", "green", "Flat on yellow, the opposite is free",
      [("s2-yellow-over-R", "r", "Dw2 r' Dw2"),
       ("s2-yellow-over-L", "l'", "Dw2 l Dw2")]),
     ("9", "blue", "Standing",
      [("s2-turn-standing-R", "Lw2 Dw2 Lw Dw2 Lw2", "Dw2 y2 r Dw2 r Dw2 r' y2 Dw2"),
       ("s2-turn-standing-L", "Rw2 Dw2 Rw' Dw2 Rw2", "l' Dw2 l' Dw2 l")]),
-    ("10", "grey", "Flat on yellow, the opposite tile comes down",
+    ("10", "grey", "Flat on yellow, the opposite is occupied",
      [("s2-yellow-swap-R", "r", "l' Dw2 l' Dw2 l r Dw2 r Dw2 r' Dw'"),
       ("s2-yellow-swap-L", "l'", "r Dw2 r Dw2 r' y' Lw' f' Lw y")]),
     ("11", "grey", "Lying across",
@@ -1566,7 +1566,7 @@ def check_step2_list():
             was, now = ups(before), ups(after)
             if colour == "green":           # one more up, and every tile that was up still is
                 assert len(now) == len(was) + 1 and was < now, (num, cid)
-            elif any(w.startswith("empty") for w in chk):       # grey: one up, one down
+            elif any(w.startswith("full") for w in chk):        # grey: one up, one down
                 assert colour == "grey" and len(now) == len(was) and len(now - was) == 1, (num, cid)
             else:                           # the tile only turns
                 assert was == now, (num, cid)

@@ -1,7 +1,7 @@
 {
- "version": "652ed7b6",
+ "version": "6e11077b",
  "steps": {
-  "2": "4fac7ce6",
+  "2": "f760d2de",
   "3": "81c634b4",
   "5": "effc0210",
   "4": "c8336595",
@@ -915,7 +915,7 @@
   {
    "step": "2",
    "id": "s2-yellow-over-R",
-   "name": "case 8 (green): flat on yellow, both are free",
+   "name": "case 8 (green): flat on yellow, the opposite is free",
    "moves": "r",
    "conditions": {
     "hold": "yellow up",
@@ -925,9 +925,8 @@
     "setup": [
      "Dw"
     ],
-    "when": "Case 8: flat on yellow, both are free. The tile lies flat on yellow, its end right above the free slot. It goes over to the opposite slot.",
+    "when": "Case 8: flat on yellow, the opposite is free. The tile lies flat on yellow, its end at the front. It goes over to the opposite slot, on the back.",
     "check": [
-     "empty F R",
      "tile U54 U44",
      "empty B L",
      "not tile D45 D44",
@@ -937,12 +936,12 @@
      "not tile U25 U24"
     ]
    },
-   "secret": "cb6faef2"
+   "secret": "6a121329"
   },
   {
    "step": "2",
    "id": "s2-yellow-over-L",
-   "name": "case 8, mirror (green): flat on yellow, both are free",
+   "name": "case 8, mirror (green): flat on yellow, the opposite is free",
    "moves": "l'",
    "conditions": {
     "hold": "yellow up",
@@ -952,9 +951,8 @@
     "setup": [
      "Dw"
     ],
-    "when": "Case 8, mirror: flat on yellow, both are free. The tile lies flat on yellow, its end right above the free slot. It goes over to the opposite slot.",
+    "when": "Case 8, mirror: flat on yellow, the opposite is free. The tile lies flat on yellow, its end at the front. It goes over to the opposite slot, on the back.",
     "check": [
-     "empty F L",
      "tile U52 U42",
      "empty B R",
      "not tile D41 D42",
@@ -964,7 +962,7 @@
      "not tile U21 U22"
     ]
    },
-   "secret": "7646a14c"
+   "secret": "152339bc"
   },
   {
    "step": "2",
@@ -1009,7 +1007,7 @@
   {
    "step": "2",
    "id": "s2-yellow-swap-R",
-   "name": "case 10 (grey): flat on yellow, the opposite tile comes down",
+   "name": "case 10 (grey): flat on yellow, the opposite is occupied",
    "moves": "r",
    "conditions": {
     "hold": "yellow up",
@@ -1019,9 +1017,8 @@
     "setup": [
      "Dw"
     ],
-    "when": "Case 10: flat on yellow, the opposite tile comes down. As case 8, but the opposite is occupied. The tile there comes down.",
+    "when": "Case 10: flat on yellow, the opposite is occupied. The tile lies as in case 8. It goes over to the opposite slot, and the tile there comes down.",
     "check": [
-     "empty F R",
      "tile U54 U44",
      "full B L",
      "not tile D45 D44",
@@ -1031,12 +1028,12 @@
      "not tile U25 U24"
     ]
    },
-   "secret": "77113cc8"
+   "secret": "356eede6"
   },
   {
    "step": "2",
    "id": "s2-yellow-swap-L",
-   "name": "case 10, mirror (grey): flat on yellow, the opposite tile comes down",
+   "name": "case 10, mirror (grey): flat on yellow, the opposite is occupied",
    "moves": "l'",
    "conditions": {
     "hold": "yellow up",
@@ -1046,9 +1043,8 @@
     "setup": [
      "Dw"
     ],
-    "when": "Case 10, mirror: flat on yellow, the opposite tile comes down. As case 8, but the opposite is occupied. The tile there comes down.",
+    "when": "Case 10, mirror: flat on yellow, the opposite is occupied. The tile lies as in case 8. It goes over to the opposite slot, and the tile there comes down.",
     "check": [
-     "empty F L",
      "tile U52 U42",
      "full B R",
      "not tile D41 D42",
@@ -1058,7 +1054,7 @@
      "not tile U21 U22"
     ]
    },
-   "secret": "67fbf0e2"
+   "secret": "9a406dac"
   },
   {
    "step": "2",
