@@ -30,7 +30,7 @@ def rows():
             if sign:
                 chk.append(("empty " if sign == "+" else "full ") + " ".join(P.second(num, k)))
             chk += ["not tile " + R.grid(s) for s in P.reds(num, k)]
-            words = f"{title[0].lower() + title[1:]}. " + re.sub(r"<[^>]+>", "", see)
+            words = f"{title[0].lower() + title[1:]}. " + re.sub(r"<[^>]+>", "", see.replace("<br>", " "))
             yield num, k, f"{IDS[num]}-{'RL'[k]}", title, colour, mv, chk, words
 
 

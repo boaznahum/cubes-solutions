@@ -1,7 +1,7 @@
 {
- "version": "6e11077b",
+ "version": "1f8390c5",
  "steps": {
-  "2": "f760d2de",
+  "2": "eba3f807",
   "3": "81c634b4",
   "5": "effc0210",
   "4": "c8336595",
@@ -23,7 +23,7 @@
     "setup": [
      "Dw"
     ],
-    "when": "Case 1: standing, the opposite is occupied. The tile stands in the bottom two rows of the front, on the other side of the centre from the free slot.",
+    "when": "Case 1: standing, the opposite is occupied. The tile stands in the bottom two rows of the front, on the other side of the centre from the cyan slot. The opposite tile stays up.",
     "check": [
      "empty F R",
      "tile F52 F42",
@@ -39,7 +39,7 @@
      "not tile U45 U44"
     ]
    },
-   "secret": "a48f3bb7"
+   "secret": "280f58fa"
   },
   {
    "step": "2",
@@ -75,7 +75,7 @@
     "setup": [
      "Dw"
     ],
-    "when": "Case 3: flat on white, the opposite is occupied. The tile lies flat on white. Its end shows in the bottom row of the front, right under the free slot.",
+    "when": "Case 3: flat on white, the opposite is occupied. The tile lies flat on white. Its end shows in the bottom row of the front, right under the cyan slot. The opposite tile stays up.",
     "check": [
      "empty F R",
      "tile D14 D24",
@@ -88,7 +88,7 @@
      "not tile U45 U44"
     ]
    },
-   "secret": "3e9b9c92"
+   "secret": "f7492c9e"
   },
   {
    "step": "2",
@@ -103,7 +103,7 @@
     "setup": [
      "Dw"
     ],
-    "when": "Case 1, mirror: standing, the opposite is occupied. The tile stands in the bottom two rows of the front, on the other side of the centre from the free slot.",
+    "when": "Case 1, mirror: standing, the opposite is occupied. The tile stands in the bottom two rows of the front, on the other side of the centre from the cyan slot. The opposite tile stays up.",
     "check": [
      "empty F L",
      "tile F54 F44",
@@ -119,7 +119,7 @@
      "not tile B41 B42"
     ]
    },
-   "secret": "67b9eaba"
+   "secret": "651d6615"
   },
   {
    "step": "2",
@@ -155,7 +155,7 @@
     "setup": [
      "Dw"
     ],
-    "when": "Case 3, mirror: flat on white, the opposite is occupied. The tile lies flat on white. Its end shows in the bottom row of the front, right under the free slot.",
+    "when": "Case 3, mirror: flat on white, the opposite is occupied. The tile lies flat on white. Its end shows in the bottom row of the front, right under the cyan slot. The opposite tile stays up.",
     "check": [
      "empty F L",
      "tile D12 D22",
@@ -168,7 +168,7 @@
      "not tile R54 R44"
     ]
    },
-   "secret": "5441dda9"
+   "secret": "ffcd32a8"
   },
   {
    "step": "2",
@@ -183,7 +183,7 @@
     "setup": [
      "Dw"
     ],
-    "when": "Case 2: standing, both are free. The tile stands as in case 1.",
+    "when": "Case 2: standing, both are free. The tile stands in the bottom two rows of the front, on the other side of the centre from the cyan slot.",
     "check": [
      "empty F R",
      "tile F52 F42",
@@ -195,7 +195,7 @@
      "not tile U45 U44"
     ]
    },
-   "secret": "637851d8"
+   "secret": "23ebbdc3"
   },
   {
    "step": "2",
@@ -210,7 +210,7 @@
     "setup": [
      "Dw"
     ],
-    "when": "Case 4, mirror: flat on white, both are free. The tile lies as in case 3.",
+    "when": "Case 4, mirror: flat on white, both are free. The tile lies flat on white. Its end shows in the bottom row of the front, right under the cyan slot.",
     "check": [
      "empty F L",
      "tile D12 D22",
@@ -222,7 +222,7 @@
      "not tile U41 U42"
     ]
    },
-   "secret": "5610d7f9"
+   "secret": "ec2ed37c"
   },
   {
    "step": "2",
@@ -279,7 +279,7 @@
     "setup": [
      "Dw"
     ],
-    "when": "Case 2, mirror: standing, both are free. The tile stands as in case 1.",
+    "when": "Case 2, mirror: standing, both are free. The tile stands in the bottom two rows of the front, on the other side of the centre from the cyan slot.",
     "check": [
      "empty F L",
      "tile F54 F44",
@@ -291,7 +291,7 @@
      "not tile B41 B42"
     ]
    },
-   "secret": "60b025d1"
+   "secret": "8e444da0"
   },
   {
    "step": "2",
@@ -306,7 +306,7 @@
     "setup": [
      "Dw"
     ],
-    "when": "Case 4: flat on white, both are free. The tile lies as in case 3.",
+    "when": "Case 4: flat on white, both are free. The tile lies flat on white. Its end shows in the bottom row of the front, right under the cyan slot.",
     "check": [
      "empty F R",
      "tile D14 D24",
@@ -318,7 +318,7 @@
      "not tile U45 U44"
     ]
    },
-   "secret": "7be04cee"
+   "secret": "8e102c80"
   },
   {
    "step": "2",
@@ -439,7 +439,7 @@
     "setup": [
      "Dw"
     ],
-    "when": "Case 6, mirror: lying across, the opposite is free or occupied. The tile lies across the front, in the second row from the bottom, at one edge. The free slot is round the corner of the other edge.",
+    "when": "Case 6, mirror: lying across, the opposite is free or occupied. The tile lies across the front, in the second row from the bottom, at one edge. The cyan slot is round the corner of the other edge.",
     "check": [
      "empty R L",
      "tile F41 F42",
@@ -451,7 +451,7 @@
      "not tile R41 R42"
     ]
    },
-   "secret": "39fb6397"
+   "secret": "00919b37"
   },
   {
    "step": "2",
@@ -466,7 +466,7 @@
     "setup": [
      "Dw"
     ],
-    "when": "Case 6: lying across, the opposite is free or occupied. The tile lies across the front, in the second row from the bottom, at one edge. The free slot is round the corner of the other edge.",
+    "when": "Case 6: lying across, the opposite is free or occupied. The tile lies across the front, in the second row from the bottom, at one edge. The cyan slot is round the corner of the other edge.",
     "check": [
      "empty L R",
      "tile F45 F44",
@@ -478,7 +478,7 @@
      "not tile R52 R42"
     ]
    },
-   "secret": "2df6abcd"
+   "secret": "ac46fcc4"
   },
   {
    "step": "2",
@@ -685,7 +685,7 @@
     "setup": [
      "Dw"
     ],
-    "when": "Case 7, mirror: lying across, the back slot is free. The tile lies as in case 6 and goes to the same slot, by another way. One slot on the back must be free too.",
+    "when": "Case 7, mirror: lying across, the back slot is free. The tile lies across the front, in the second row from the bottom, at one edge. The cyan slot is round the corner of the other edge. The purple slot is on the back.",
     "check": [
      "empty R L",
      "tile F41 F42",
@@ -697,7 +697,7 @@
      "not tile U54 U44"
     ]
    },
-   "secret": "d679495a"
+   "secret": "1ed8783b"
   },
   {
    "step": "2",
@@ -712,7 +712,7 @@
     "setup": [
      "Dw"
     ],
-    "when": "Case 7: lying across, the back slot is free. The tile lies as in case 6 and goes to the same slot, by another way. One slot on the back must be free too.",
+    "when": "Case 7: lying across, the back slot is free. The tile lies across the front, in the second row from the bottom, at one edge. The cyan slot is round the corner of the other edge. The purple slot is on the back.",
     "check": [
      "empty L R",
      "tile F45 F44",
@@ -724,7 +724,7 @@
      "not tile U25 U24"
     ]
    },
-   "secret": "74ad2ba6"
+   "secret": "99b99af3"
   },
   {
    "step": "2",
@@ -871,7 +871,7 @@
     "setup": [
      "Dw"
     ],
-    "when": "Case 5: flat on white, another back slot is free. The tile lies as in case 3. You need this case only when cases 3 and 4 don't fit. The slot on the back that must be free is not the opposite one: see the thin line.",
+    "when": "Case 5: flat on white, another back slot is free. The tile lies flat on white. Its end shows in the bottom row of the front, right under the cyan slot. The purple slot is not the opposite one: it is the other slot on the back.",
     "check": [
      "empty F R",
      "tile D14 D24",
@@ -883,7 +883,7 @@
      "not tile U45 U44"
     ]
    },
-   "secret": "bfb6234f"
+   "secret": "e5613420"
   },
   {
    "step": "2",
@@ -898,7 +898,7 @@
     "setup": [
      "Dw"
     ],
-    "when": "Case 5, mirror: flat on white, another back slot is free. The tile lies as in case 3. You need this case only when cases 3 and 4 don't fit. The slot on the back that must be free is not the opposite one: see the thin line.",
+    "when": "Case 5, mirror: flat on white, another back slot is free. The tile lies flat on white. Its end shows in the bottom row of the front, right under the cyan slot. The purple slot is not the opposite one: it is the other slot on the back.",
     "check": [
      "empty F L",
      "tile D12 D22",
@@ -910,7 +910,7 @@
      "not tile U25 U24"
     ]
    },
-   "secret": "8a4d1e6e"
+   "secret": "0a7b4def"
   },
   {
    "step": "2",
@@ -977,12 +977,12 @@
     "setup": [
      "Dw"
     ],
-    "when": "Case 9: standing. The tile stands in the bottom two rows of the front. Which slots are free and where the other tiles are doesn't matter. The moves lay it flat on white, with its end at the back.",
+    "when": "Case 9: standing. The tile stands in the bottom two rows of the front. Changes: the tile turns and lies flat on white. Other tiles that are down may move, and stay down. Stays: every tile that is up. Check: nothing. Do the moves, then start again with green.",
     "check": [
      "tile F52 F42"
     ]
    },
-   "secret": "43bb7c70"
+   "secret": "8b18b2fa"
   },
   {
    "step": "2",
@@ -997,12 +997,12 @@
     "setup": [
      "Dw"
     ],
-    "when": "Case 9, mirror: standing. The tile stands in the bottom two rows of the front. Which slots are free and where the other tiles are doesn't matter. The moves lay it flat on white, with its end at the back.",
+    "when": "Case 9, mirror: standing. The tile stands in the bottom two rows of the front. Changes: the tile turns and lies flat on white. Other tiles that are down may move, and stay down. Stays: every tile that is up. Check: nothing. Do the moves, then start again with green.",
     "check": [
      "tile F54 F44"
     ]
    },
-   "secret": "0b3a0e5e"
+   "secret": "5e9774f3"
   },
   {
    "step": "2",
@@ -1017,7 +1017,7 @@
     "setup": [
      "Dw"
     ],
-    "when": "Case 10: flat on yellow, the opposite is occupied. The tile lies as in case 8. It goes over to the opposite slot, and the tile there comes down.",
+    "when": "Case 10: flat on yellow, the opposite is occupied. The tile lies flat on yellow, its end at the front. It goes over to the opposite slot, on the back. The purple tile there comes down.",
     "check": [
      "tile U54 U44",
      "full B L",
@@ -1028,7 +1028,7 @@
      "not tile U25 U24"
     ]
    },
-   "secret": "356eede6"
+   "secret": "853a2108"
   },
   {
    "step": "2",
@@ -1043,7 +1043,7 @@
     "setup": [
      "Dw"
     ],
-    "when": "Case 10, mirror: flat on yellow, the opposite is occupied. The tile lies as in case 8. It goes over to the opposite slot, and the tile there comes down.",
+    "when": "Case 10, mirror: flat on yellow, the opposite is occupied. The tile lies flat on yellow, its end at the front. It goes over to the opposite slot, on the back. The purple tile there comes down.",
     "check": [
      "tile U52 U42",
      "full B R",
@@ -1054,7 +1054,7 @@
      "not tile U21 U22"
     ]
    },
-   "secret": "9a406dac"
+   "secret": "2ddae94e"
   },
   {
    "step": "2",
@@ -1069,12 +1069,12 @@
     "setup": [
      "Dw"
     ],
-    "when": "Case 11: lying across. The tile lies across the front, as in case 6. Which slots are free and where the other tiles are doesn't matter. The moves lay it flat on white.",
+    "when": "Case 11: lying across. The tile lies across the front, in the second row from the bottom, at one edge. Changes: the tile turns and lies flat on white. Other tiles that are down may move, and stay down. Stays: every tile that is up. Check: nothing. Do the moves, then start again with green.",
     "check": [
      "tile F41 F42"
     ]
    },
-   "secret": "cc80ba64"
+   "secret": "e0df8bc6"
   },
   {
    "step": "2",
@@ -1089,12 +1089,12 @@
     "setup": [
      "Dw"
     ],
-    "when": "Case 11, mirror: lying across. The tile lies across the front, as in case 6. Which slots are free and where the other tiles are doesn't matter. The moves lay it flat on white.",
+    "when": "Case 11, mirror: lying across. The tile lies across the front, in the second row from the bottom, at one edge. Changes: the tile turns and lies flat on white. Other tiles that are down may move, and stay down. Stays: every tile that is up. Check: nothing. Do the moves, then start again with green.",
     "check": [
      "tile F45 F44"
     ]
    },
-   "secret": "8fe1b0f4"
+   "secret": "62214c84"
   },
   {
    "step": "3",

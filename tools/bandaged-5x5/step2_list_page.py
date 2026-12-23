@@ -46,7 +46,7 @@ def case(num, colour, title, algs):
     for (cid, mv, _), cap in zip(algs, ("Moves", "Mirror")):
         red = " Red outlines: another long tile there blocks the moves." if "not" in str(DB[cid]["conditions"]["check"]) else ""
         cy = " Cyan outline: the free slot." if any(w.startswith("empty") for w in DB[cid]["conditions"]["check"]) else ""
-        cy += " Purple outline: the tile that comes down." if num == "10" else ""
+        cy += " Purple outline: the tile that comes down." if num == "10" else " Purple outline: the slot that must be free too." if "alsofree" in marks(cid) else ""
         alt = f"Case {num}{', mirror' if cap == 'Mirror' else ''}: {title[0].lower() + title[1:]}. The cube from the front and right; hidden faces float next to it. Orange outline: the tile.{cy}{red} {mv}. After: the cube, small."
         figs.append(f'    <figure><img src="img/s2l-{num}-{cid}.svg?v={V}" {marks(cid)} data-moves="{html.escape(mv)}" alt="{html.escape(alt)}">'
                     f'<figcaption>{cap}: <code data-alg="{cid}:{DB[cid]["secret"]}">{html.escape(mv)}</code></figcaption></figure>\n')
@@ -74,7 +74,7 @@ def section():
   <div class="s2-loop"><p><strong>4. Source:</strong> every long tile that is down and shows in front. Find its case, then check:</p>
   <ul>
     <li>Is the <strong class="s2-cy">cyan</strong> slot free?</li>
-    <li>Is the slot with the thin line free or occupied, as drawn?</li>
+    <li>Is the <strong class="s2-pu">purple</strong> slot free? (In case 10 a tile stands there.)</li>
     <li>Is every <strong class="s2-rd">red</strong> outline empty? Only a tile that lies exactly in it counts, not one that covers just one end.</li>
   </ul>
   <p class="s2-yes"><strong>All yes: it fits.</strong> Do the moves. Start again with {W["green"]}.</p>
@@ -93,8 +93,7 @@ def section():
     <li><strong>Slot:</strong> the place for one long tile, in the top two rows, next to the centre. It is <strong>free</strong> when no long tile stands in it (a tile lying flat on yellow may have its end above it).</li>
     <li><strong class="s2-or">Orange:</strong> the source, the tile that the moves take. In front it can stand, lie across, lie flat on white (its end shows in the bottom row) or lie flat on yellow (its end is at the front edge).</li>
     <li><strong class="s2-cy">Cyan:</strong> the free slot. The tile goes there. (Cases 9, 10 and 11 have no cyan.)</li>
-    <li><strong class="s2-pu">Purple:</strong> the tile that stands in the opposite slot and comes down (only in case 10). After the moves, the same colour shows where it lies.</li>
-    <li><strong>Thin line:</strong> a slot on the back that must be free (dashed) or occupied (full). No thin line: it doesn't matter.</li>
+    <li><strong class="s2-pu">Purple:</strong> a tile standing in this slot comes down. After the moves, purple shows where it lies. So in the green cases the slot must be free. In case 10 a tile stands there. No purple: every tile that is up stays up.</li>
     <li><strong>Opposite:</strong> the slot straight across the cube, on the opposite face. <strong>Both are free</strong> means: the cyan slot and its opposite.</li>
     <li><strong class="s2-rd">Red:</strong> a long tile that lies exactly there blocks the moves.</li>
     <li>The left, back and bottom faces float next to the cube, as if you look through it. Grey stickers can be anything.</li>
