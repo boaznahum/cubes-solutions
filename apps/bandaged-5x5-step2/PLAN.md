@@ -126,7 +126,7 @@ Checked 2026-12-24 on `main` 24d605d, with the page broken on purpose:
 
 Point 5 is tested (`tools/bandaged-5x5/faces_any_way_round.py`, 5000 simulated cubes, step 1 done, read without mistakes): 4990 had exactly one way. The other 10 had two ways, but the 8 long tiles lie in the same places in both. So the reader never has to say which way a face was held.
 
-**The biggest risk is points 2 to 4:** shadows, reflections, red against orange. Only real photos can test that, so it is built first.
+**The biggest risk is points 2 to 4:** shadows, reflections, red against orange. Only real photos can test that, so it comes before the guiding (part 2 below).
 
 ## Guiding the reader
 
