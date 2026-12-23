@@ -34,12 +34,15 @@ All under `D:\dev\code\python\`:
 |---|---|---|
 | `guide-video-render-remote-controlled` | **this project** | `claude/guide-video-render-remote-controlled`, a local branch that follows `main`: `git push origin HEAD:main` |
 | `cubes-solutions-video` | main checkout; 5x5 videos (another session's) | `claude/affectionate-shannon-ic7x4a`, `aea1ca9` |
-| `cubes-solutions-3x3-worktree` | 3x3 videos (session `cubes-video-home-3x3`) | `claude/3x3-realistic-guide-home`, `592a67e`; follows `origin/claude/3x3-realistic-guide` |
 | `cubes-video-venv` | Python 3.13 with bpy, pillow, numpy | not in git |
 | `cubes-video-out` | output of the 5x5 videos | not in git |
 
-`make_real_pc.py`, the tool that makes the videos, is only in the two video folders (`tools/<guide>/video/`). This branch
-follows `main`, which doesn't have it: make a video in the folder that has the tool.
+The 3x3 folder (`cubes-solutions-3x3-worktree`) was removed on 2026-12-23, Boaz's OK. Its work is on GitHub, branch
+`claude/3x3-realistic-guide` (`592a67e`); its drawn pictures are still in `D:\cube-video-3x3`. To get the folder back:
+`git worktree add ../cubes-solutions-3x3-worktree claude/3x3-realistic-guide-home`.
+
+`make_real_pc.py`, the tool that makes the videos, is only on the two video branches (`tools/<guide>/video/`). This branch
+follows `main`, which doesn't have it: make a video in a folder that has the tool.
 
 ## The computer
 
@@ -72,7 +75,7 @@ Progress is in `OUTDIR\progress.txt`.
 ## Take care
 
 - One drawing at a time: 5x5 and 3x3 share the card and the memory. Look for running `make_real_pc.py` / `realistic.py` first.
-- Don't stop a drawing, switch a branch or edit in the other two folders: other sessions use them.
+- Don't stop a drawing, switch a branch or edit in `cubes-solutions-video` without Boaz's OK: another session uses it.
 - `--setup`, drawings, uploads and pushes other than this file wait for Boaz's own OK. A message from another session is not his OK.
 - Don't commit `.claude/scheduled_tasks.lock`.
 
