@@ -1,4 +1,4 @@
-"""Check every guide page against the contents rule in CLAUDE.md: every <h2>/<h3> has an id and a
+"""Check every guide page against the contents rule in HOW-TO-MAKE-A-GUIDE.md: every <h2>/<h3> has an id and a
 contents entry, and every section and sub-section ends with a "↑ Contents" link (an <h2> that goes
 straight on into its first <h3> needs none there: the section ends after its last <h3>).
 Run from the repository root:  python3 tools/guide-check.py

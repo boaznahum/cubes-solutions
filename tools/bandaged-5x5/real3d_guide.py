@@ -3,8 +3,8 @@
 
 The guide's own figures.py draws every picture; this only swaps how a cube is drawn. Where figures.cube() or
 figures.bottom() would draw the cube's body and tiles as flat polygons, a Blender picture of the same cube goes in:
-raised tiles on a shiny black body, as Boaz's real cube (the look of the video session's real3d.py, branch
-claude/affectionate-shannon-ic7x4a, whose few Blender helpers are copied below), the same colours, grey where the
+raised tiles on a shiny black body, as Boaz's real cube (the look of the video session's real3d.py,
+whose few Blender helpers are copied below), the same colours, grey where the
 guide has grey. The camera is orthographic and looks along the same (1, 1, 1) direction as the guide's drawing, at the
 same scale, so everything figures.py draws on top (arrows, thick and orange outlines, red and cyan marks, "front",
 the moves) stays where it was. Hidden faces floating out from the cube are drawn the same way, on their own (under

@@ -462,6 +462,26 @@ def fig_step5_right():
     f.save('step5-right.svg')
 
 
+def cheat_column(name, label, cells):
+    """The cheat sheet's version of a cases picture: one case per row, the cube
+    on the left and the letter and what to do on its right, in big type, so the
+    words can be read in a quarter-page column when printed (the wide 3-across
+    pictures printed their words at about 3 pt). cells: (letter, state, panel
+    keyword arguments, [(line, bold), ...])."""
+    size, rh, tx = 210, 232, 236
+    f = Fig(560, rh * len(cells) + 6, label)
+    for i, (letter, s, kw, lines) in enumerate(cells):
+        y0 = 4 + i * rh
+        panel(f, s, 6 + size / 2, y0 + size / 2 + 6, size, labels=False, **kw)
+        n = len(lines)
+        top = y0 + rh / 2 - (44 + 36 * n) / 2 + 36
+        f.p.append(f'<text x="{tx}" y="{top:.0f}" font-size="44" font-weight="700" class="ink">{letter}</text>')
+        for k, (line, bold) in enumerate(lines):
+            b = ' font-weight="600"' if bold else ""
+            f.p.append(f'<text x="{tx}" y="{top + 44 + k * 36:.0f}" font-size="31"{b} class="ink">{line}</text>')
+    f.save(name)
+
+
 def fig_step5_cases():
     """Step 5: the only 3 puzzles you can have (A, B, C), close up, with the moves
     under each. The reader matches the picture, no words to decode (Boaz: "No! I
@@ -484,6 +504,12 @@ def fig_step5_cases():
         panel(f, b, x0 + cw / 2, 46 + size / 2, size, track=tuple(tr), zoom=ZOOM)
         f.text(x0 + cw / 2, size + 92, words[name], size=17, bold=True)
     f.save('step5-cases.svg')
+    lines = {"Algorithm 3": [("Algorithm 3", True)],
+             "y' x', Algorithm 3, x y": [("y' x'", True), ("Algorithm 3", True), ("x y", True)],
+             "x y, Algorithm 3, y' x'": [("x y", True), ("Algorithm 3", True), ("y' x'", True)]}
+    cheat_column('cheat-step5.svg', f.label,
+                 [("ABC"[i], b, dict(track=tuple(at(b, M.EDGES[n]) for n in M.flipped(b)), zoom=ZOOM),
+                   lines[words[name]]) for i, (name, b, m) in enumerate(rows)])
 
 
 def fig_step4_cases():
@@ -509,6 +535,11 @@ def fig_step4_cases():
         f.text(x0 + cw / 2, size + 92, where, size=16)
         f.text(x0 + cw / 2, size + 116, mv, size=17, bold=True)
     f.save('step4-cases.svg')
+    todo = {"Algorithm 2": [("Algorithm 2", True)], "Algorithm 2, twice": [("Algorithm 2", True), ("twice", True)],
+            "nothing: go to Step 5": [("done", True)]}
+    cheat_column('cheat-step4.svg', f.label,
+                 [("ABC"[i], b, dict(track=(at(b, M.CORNER),), grey={at(b, e) for e in M.EDGES.values()}, zoom=ZOOM),
+                   [(where, False)] + todo[mv]) for i, ((name, b, m), mv, where) in enumerate(rows)])
 
 
 def fig_step3_cases():
@@ -542,6 +573,17 @@ def fig_step3_cases():
         for k, (line, bold) in enumerate(lines):
             f.text(x0 + cw / 2, y0 + size + 92 + k * 24, line, size=15 if not bold else 16, bold=bold)
     f.save('step3-cases.svg')
+    short = {'UF': 'top front', 'UR': 'top right', 'FR': 'front right'}
+    col = []
+    for i, (n, s) in enumerate(cells):
+        if n:
+            keep = {at(s, M.CORNER), at(s, M.EDGES[n])}
+            col.append(("ABCD"[i], s, dict(track=tuple(keep), grey={at(s, p) for p in SMALL} - keep, zoom=ZOOM),
+                        [("matches the", False), (short[n] + " edge", False), ("done", True)]))
+        else:
+            col.append(("D", s, dict(track=(at(s, M.CORNER),), grey={at(s, p) for p in M.CENTRES}, zoom=ZOOM),
+                        [("no match", False), ("Algorithm 1 twice", True), ("look again", False)]))
+    cheat_column('cheat-step3.svg', f.label, col)
 
 
 def fig_step2_cases():
@@ -567,6 +609,12 @@ def fig_step2_cases():
         f.text(x0 + cw / 2, size + 116, "logo " + where, size=16)
         f.text(x0 + cw / 2, size + 140, mv, size=17, bold=True)
     f.save('step2-cases.svg')
+    todo = {"Algorithm 1": [("Algorithm 1", True)],
+            "y' x', Algorithm 1, x y": [("y' x'", True), ("Algorithm 1", True), ("x y", True)],
+            "done: go to Step 3": [("done", True)]}
+    cheat_column('cheat-step2.svg', f.label,
+                 [("ABC"[i], b, dict(track=(('big', True, False, True),), grey={at(b, p) for p in SMALL}, scale=1.2),
+                   [("M " + where, False)] + todo[mv]) for i, ((name, b, m), where, mv) in enumerate(rows)])
 
 
 def fig_step1_cases(cols=2, name='step1-cases.svg'):

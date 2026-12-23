@@ -1,0 +1,159 @@
+# Part 2: step 1, slowly. Edit, then run:  python3 make.py part2-step1.txt
+# do = these moves, written under the cube.  picture bottom-1 white red = the guide's picture beside the cube; it stops if
+# our white-red edge doesn't lie as in the picture.  The same solve as the story's (solve.txt, line 1).
+# All commands: README.md
+
+voice af_heart
+
+title Step 1: the white cross
+show solve
+text Step 1, slowly. We start from the same scramble.
+wait 2
+
+title How we write the turns
+show solved
+speed 1.2
+text F is the front face. F turns it clockwise.|With a mark, it turns the other way.
+do F F'
+text With a 2, it makes half a turn.
+do F2 F2
+text R is the right face, U is up, and D is down.
+do R R' U U' D D'
+text E is the middle layer. Its front goes to the right.
+do E E'
+text y turns the whole cube.|The right face comes to the front.
+do y y'
+
+title Step 1: the white cross
+show solve
+text White centre on top.
+wait 1
+text Goal: a white cross on top.|The side of each white edge matches its centre.
+goal 1 step1 5 keep
+text On the right, grey doesn't matter yet.|On the left is the real cube. The four white edges have a pink outline.
+wait 1
+goal off
+text We bring the four white edges to the top, one at a time.
+wait 1
+
+title White and blue
+text First the white and blue edge.|Turn the whole cube, until the blue centre is in front.
+do y2
+text Here it is, already in place:|white on top, and blue next to the blue centre.
+outline white blue
+wait 1.5
+
+title White and red: find it
+text Next, white and red. Red in front.|Its place is at the top, in front.
+do y'
+text Where is the edge? Not here, so look at the back.
+do y2
+text Here it is, in the middle layer.
+outline white red
+wait 1
+text Red in front again. The edge is at the back now.
+outline white red
+do y2
+
+title In the middle layer, on the left
+text Turn the middle layer, until the edge is on the front face.
+outline white red
+do E
+picture middle-2 white red
+text This is the picture: the edge is in the middle layer,|on the left of the front face.
+wait 1
+text Its white side is on the left face, so we don't see it here.
+wait 1
+text Turn the front face, so that the edge goes down.|From the left, that is the turn with the mark.
+do F'
+text Now turn the middle layer back.|Always do this, so that the centres are home again.
+do E'
+
+title At the bottom, white facing down
+picture bottom-1 white red
+text Now the edge is right under its place,|and its white side faces down, where we don't see it.
+wait 1.5
+text Then half a turn brings it up.
+do F2
+text White and red is in place.
+wait 1
+picture off
+
+title White and green
+text Next, white and green. Green in front.
+do y'
+text The edge is in the middle layer, on the right face, at the back.
+outline white green
+wait 1.5
+text Bring it to the front face.
+outline white green
+do E2
+picture middle-2 white green
+text The same picture again: in the middle layer, on the left.
+wait 0.5
+text Down, and the middle layer back.
+do F' E2
+picture bottom-1 white green
+text Under its place, white facing down. So, half a turn.
+do F2
+text Three edges are in place.
+wait 0.5
+picture off
+
+title White and orange: find it
+text The last one: white and orange. Orange in front.
+do y'
+text It is at the bottom, at the back. Turn the bottom,|until the edge is under its place.
+outline white orange
+do D2
+
+title At the bottom, white facing the front
+picture bottom-2 white orange
+text Now white faces the front, not down.
+wait 1.5
+text Half a turn would bring it up the wrong way round.|So here we need these five moves.
+do F' R' D' R F2
+text The edge goes to the side, down, back under its place,|and up. The other white edges stay in place.
+wait 1
+picture off
+
+title The white cross is done
+colour step1
+text The white cross is done.|Check each side: turn the whole cube.
+wait 1
+do y y y y
+text Each edge matches its centre.
+wait 1
+
+title In the middle layer, on the right
+colour all
+show solve_step1 F2 F'
+text Two more cases, that we didn't meet on the way.
+wait 1
+picture middle-1 white orange
+text Here the edge is in the middle layer,|on the right of the front face.
+wait 1.5
+text From the right, turn the front face clockwise.|Then it is under its place, and half a turn brings it up.
+do F F2
+picture off
+
+title On top, but wrong
+show solve_step1 F2 R' D R F'
+text This edge is on top, but turned the wrong way round:|white is on the side.
+outline white orange
+wait 1.5
+text Or it may be on top in the wrong place. Do the same for both:|turn its face once. That takes it down to the middle layer.
+outline white orange
+do F
+text Now it is in the middle layer, on the right.|White faces the front this time, but the turn is the same.
+outline white orange
+do F
+picture bottom-2 white orange
+text Under its place, white facing the front.|We know this picture: five moves.
+do F' R' D' R F2
+picture off
+
+title Step 1 is done
+colour step1
+text The white cross is done.|Next, step 2: the white corners.
+wait 3

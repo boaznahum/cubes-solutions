@@ -99,6 +99,7 @@ def rounded(lo, hi, mat, bevel):
     for p in o.data.polygons:
         p.use_smooth = True
     o.modifiers.new("flat", "WEIGHTED_NORMAL")
+    return o
 
 
 def sticker(p, n, mat):
@@ -125,6 +126,7 @@ def sticker(p, n, mat):
     bpy.context.collection.objects.link(o)
     m = o.modifiers.new("round", "BEVEL")
     m.width, m.segments = 0.008, 2
+    return o
 
 
 def aim(o, at):
@@ -261,12 +263,13 @@ def main():
     G.fig_icon()
 
 
-G.cube, G.Fig.save = cube, save
-G.OUT = tempfile.mkdtemp()          # figures may remove old files in its folder: draw elsewhere, then copy
-main()
-for name in os.listdir(G.OUT):
-    if not NAMES or name in NAMES:
-        shutil.copy(os.path.join(G.OUT, name), os.path.join(IMG, name))
-shutil.rmtree(G.OUT)
-if NAMES and set(NAMES) - DONE:
-    print("not drawn:", sorted(set(NAMES) - DONE))
+if __name__ == "__main__":             # video/realistic.py imports the cube from here
+    G.cube, G.Fig.save = cube, save
+    G.OUT = tempfile.mkdtemp()          # figures may remove old files in its folder: draw elsewhere, then copy
+    main()
+    for name in os.listdir(G.OUT):
+        if not NAMES or name in NAMES:
+            shutil.copy(os.path.join(G.OUT, name), os.path.join(IMG, name))
+    shutil.rmtree(G.OUT)
+    if NAMES and set(NAMES) - DONE:
+        print("not drawn:", sorted(set(NAMES) - DONE))

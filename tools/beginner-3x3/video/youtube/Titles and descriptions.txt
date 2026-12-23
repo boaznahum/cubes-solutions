@@ -1,0 +1,269 @@
+======================================================================
+THE FULL VIDEO (24:19), full-real.mp4
+======================================================================
+
+TITLE
+How to solve the 3x3 cube: the full solution, step by step
+
+DESCRIPTION
+The whole beginner solution of the 3x3 cube, layer by layer: first the story in short, then every step slowly, with every case.
+
+The written guide, with every picture: https://boaznahum.github.io/cubes-solutions/guides/beginner-3x3/
+Cheat sheet to print: https://boaznahum.github.io/cubes-solutions/guides/beginner-3x3/cheat-sheet.html
+
+Chapters
+0:00 The whole method in short
+2:26 Step 1: the white cross
+7:29 Step 2: the white corners
+11:23 Step 3: the middle layer
+15:37 Step 4: the yellow cross
+19:35 Step 5: the yellow corners in place
+21:59 Step 6: turn the yellow corners
+
+#cube #3x3cube #beginner
+
+
+======================================================================
+VIDEO 1 (2:26), part1-story-real.mp4
+======================================================================
+
+TITLE
+How to solve the 3x3 cube: the whole solution in short
+
+DESCRIPTION
+The story of the solution: the six steps, the goal of each, and one cube solved from start to end. The next videos go slowly through each step.
+
+The written guide, with every picture: https://boaznahum.github.io/cubes-solutions/guides/beginner-3x3/
+Cheat sheet to print: https://boaznahum.github.io/cubes-solutions/guides/beginner-3x3/cheat-sheet.html
+
+Chapters
+0:00 Welcome
+0:11 The pieces
+0:21 The plan
+0:37 Step 1: the white cross
+0:53 Step 2: the white corners
+1:10 Step 3: the middle layer
+1:33 Step 4: the yellow cross
+1:47 Step 5: the yellow corners in place
+2:03 Step 6: turn the yellow corners
+
+The other videos in this series
+Video 2: step 1, the white cross
+Video 3: step 2, the white corners
+Video 4: step 3, the middle layer
+Video 5: step 4, the yellow cross
+Video 6: step 5, the yellow corners in place
+Video 7: step 6, turn the yellow corners
+
+#cube #3x3cube #beginner
+
+
+======================================================================
+VIDEO 2 (5:02), part2-step1-real.mp4
+======================================================================
+
+TITLE
+How to solve the 3x3 cube: step 1, the white cross
+
+DESCRIPTION
+How we write the turns, and how to bring the four white edges to the top. Where the edge can be, and the moves for each place.
+
+The written guide, with every picture: https://boaznahum.github.io/cubes-solutions/guides/beginner-3x3/
+Cheat sheet to print: https://boaznahum.github.io/cubes-solutions/guides/beginner-3x3/cheat-sheet.html
+This step in the guide: https://boaznahum.github.io/cubes-solutions/guides/beginner-3x3/#cross
+
+Chapters
+0:00 Step 1: the white cross
+1:09 White and blue
+1:23 White and red: find it
+1:44 In the middle layer, on the left
+2:16 At the bottom, white facing down
+2:32 White and green
+3:07 White and orange: find it
+3:20 At the bottom, white facing the front
+3:45 The white cross is done
+3:58 In the middle layer, on the right
+4:18 On top, but wrong
+
+The other videos in this series
+Video 1: the whole solution in short
+Video 3: step 2, the white corners
+Video 4: step 3, the middle layer
+Video 5: step 4, the yellow cross
+Video 6: step 5, the yellow corners in place
+Video 7: step 6, turn the yellow corners
+
+#cube #3x3cube #beginner
+
+
+======================================================================
+VIDEO 3 (3:54), part3-step2-real.mp4
+======================================================================
+
+TITLE
+How to solve the 3x3 cube: step 2, the white corners
+
+DESCRIPTION
+How to put in the four white corners, so that the white layer is done. White in front, on the right, facing down, or the corner on top but wrong.
+
+The written guide, with every picture: https://boaznahum.github.io/cubes-solutions/guides/beginner-3x3/
+Cheat sheet to print: https://boaznahum.github.io/cubes-solutions/guides/beginner-3x3/cheat-sheet.html
+This step in the guide: https://boaznahum.github.io/cubes-solutions/guides/beginner-3x3/#corners
+
+Chapters
+0:00 Step 2: the white corners
+0:28 White, blue and red: its place
+0:45 Under its place, white in front
+1:11 White, red and green
+1:33 White, green and orange
+2:02 White, orange and blue
+2:20 The white layer is done
+2:33 Under its place, white on the right
+2:56 On top, but wrong
+3:23 Under its place, white facing down
+
+The other videos in this series
+Video 1: the whole solution in short
+Video 2: step 1, the white cross
+Video 4: step 3, the middle layer
+Video 5: step 4, the yellow cross
+Video 6: step 5, the yellow corners in place
+Video 7: step 6, turn the yellow corners
+
+#cube #3x3cube #beginner
+
+
+======================================================================
+VIDEO 4 (4:14), part4-step3-real.mp4
+======================================================================
+
+TITLE
+How to solve the 3x3 cube: step 3, the middle layer
+
+DESCRIPTION
+The cube is turned over: yellow on top, until the end. How to put in the four edges of the middle layer, to the left and to the right, and what to do when an edge is stuck.
+
+The written guide, with every picture: https://boaznahum.github.io/cubes-solutions/guides/beginner-3x3/
+Cheat sheet to print: https://boaznahum.github.io/cubes-solutions/guides/beginner-3x3/cheat-sheet.html
+This step in the guide: https://boaznahum.github.io/cubes-solutions/guides/beginner-3x3/#middle
+
+Chapters
+0:00 Step 3: the middle layer
+0:31 Which edges?
+0:42 Orange and green: above its centre
+1:03 To the left
+1:35 Blue and orange
+2:05 Red and blue
+2:37 Two layers are done
+2:47 To the right
+3:17 No edge on top?
+
+The other videos in this series
+Video 1: the whole solution in short
+Video 2: step 1, the white cross
+Video 3: step 2, the white corners
+Video 5: step 4, the yellow cross
+Video 6: step 5, the yellow corners in place
+Video 7: step 6, turn the yellow corners
+
+#cube #3x3cube #beginner
+
+
+======================================================================
+VIDEO 5 (3:58), part5-step4-real.mp4
+======================================================================
+
+TITLE
+How to solve the 3x3 cube: step 4, the yellow cross
+
+DESCRIPTION
+How to make the yellow cross from a line, an L or a dot, and how to match the side colours of its four edges.
+
+The written guide, with every picture: https://boaznahum.github.io/cubes-solutions/guides/beginner-3x3/
+Cheat sheet to print: https://boaznahum.github.io/cubes-solutions/guides/beginner-3x3/cheat-sheet.html
+This step in the guide: https://boaznahum.github.io/cubes-solutions/guides/beginner-3x3/#yellow-cross
+
+Chapters
+0:00 Step 4: the yellow cross
+0:28 First part: yellow up
+0:47 A line
+1:08 Second part: the side colours
+1:35 An L
+2:03 Only a dot
+2:32 Two edges must change places
+2:59 The back edge is on the left
+3:20 The back edge is in front
+
+The other videos in this series
+Video 1: the whole solution in short
+Video 2: step 1, the white cross
+Video 3: step 2, the white corners
+Video 4: step 3, the middle layer
+Video 6: step 5, the yellow corners in place
+Video 7: step 6, turn the yellow corners
+
+#cube #3x3cube #beginner
+
+
+======================================================================
+VIDEO 6 (2:23), part6-step5-real.mp4
+======================================================================
+
+TITLE
+How to solve the 3x3 cube: step 5, the yellow corners in place
+
+DESCRIPTION
+How to bring each yellow corner to its own place, and what to do when no corner is in its place.
+
+The written guide, with every picture: https://boaznahum.github.io/cubes-solutions/guides/beginner-3x3/
+Cheat sheet to print: https://boaznahum.github.io/cubes-solutions/guides/beginner-3x3/cheat-sheet.html
+This step in the guide: https://boaznahum.github.io/cubes-solutions/guides/beginner-3x3/#corner-places
+
+Chapters
+0:00 Step 5: the yellow corners in place
+0:20 Is a corner in its place?
+0:45 The other three go round
+1:08 The other way round
+1:41 No corner in its place
+
+The other videos in this series
+Video 1: the whole solution in short
+Video 2: step 1, the white cross
+Video 3: step 2, the white corners
+Video 4: step 3, the middle layer
+Video 5: step 4, the yellow cross
+Video 7: step 6, turn the yellow corners
+
+#cube #3x3cube #beginner
+
+
+======================================================================
+VIDEO 7 (2:20), part7-step6-real.mp4
+======================================================================
+
+TITLE
+How to solve the 3x3 cube: step 6, turn the yellow corners
+
+DESCRIPTION
+The last step: turn the yellow corners until the cube is solved. One rule, and one short sequence.
+
+The written guide, with every picture: https://boaznahum.github.io/cubes-solutions/guides/beginner-3x3/
+Cheat sheet to print: https://boaznahum.github.io/cubes-solutions/guides/beginner-3x3/cheat-sheet.html
+This step in the guide: https://boaznahum.github.io/cubes-solutions/guides/beginner-3x3/#twist
+
+Chapters
+0:00 Step 6: turn the yellow corners
+0:22 One rule
+0:42 Yellow in front
+1:28 The next corner
+1:56 The last turn
+
+The other videos in this series
+Video 1: the whole solution in short
+Video 2: step 1, the white cross
+Video 3: step 2, the white corners
+Video 4: step 3, the middle layer
+Video 5: step 4, the yellow cross
+Video 6: step 5, the yellow corners in place
+
+#cube #3x3cube #beginner

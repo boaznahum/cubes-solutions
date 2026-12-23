@@ -14,7 +14,7 @@ Page: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/ (all step
 
 **Open:**
 1. Watcher's 1000/5000-cube run on the new order (main 466937c, algs 5f5484c4): results to come in `TEST-RESULTS.md`.
-2. Hidden faces as step 2's "shadow": done in the whole guide and the cheat sheet (2026-12-23). Still to ask Boaz: whether CLAUDE.md's "no x-ray view" rule changes for other guides.
+2. Hidden faces as step 2's "shadow": done in the whole guide and the cheat sheet (2026-12-23). Other guides (Boaz, 2026-12-23): suggest shadow faces, he approves each change.
 3. Cheat sheet: all steps are on it (4 pages, allowed 4); Boaz said he would review this first version.
 4. Not yet tried on Boaz's cube: 6b, its parity, 6c, the two-swaps move (`SEQUENCES.md`).
 5. Step 6c is a third of all turns (one centre at a time): the place to look for fewer turns, if Boaz asks.

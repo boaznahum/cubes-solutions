@@ -1,0 +1,86 @@
+"""Makes the videos with the realistic cube on a Windows computer with an NVIDIA card (Boaz's: about 4 hours for parts 3 to 9).
+
+    set PYTHONUTF8=1
+    python make_real_pc.py OUTDIR part3-step2 part4-step3 ...      # one video after the other, in this order
+    python make_real_pc.py OUTDIR --again part3-step2              # make it again, drawing only the pictures that are new
+    python make_real_pc.py OUTDIR --setup                          # once: what the Ubuntu side needs, into OUTDIR\\wsl-lib
+
+Windows draws the cubes with the card (realistic.py, 3 runs at once); WSL's Ubuntu puts the video together (make.py). The
+sound is copied from the drawn video, so the voice isn't needed. Run it again after a stop: finished pictures and videos
+are kept. A finished video is OUTDIR\\PART-real.mp4, then copied beside its script. The computer doesn't go to sleep while
+this runs (no setting is changed). Needs Python 3.13 with bpy, pillow, numpy. Stop it with Ctrl+C.
+"""
+import ctypes
+import os
+import shutil
+import subprocess
+import sys
+import time
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+OUT = os.path.abspath(sys.argv[1])
+CUBES, LIB = os.path.join(OUT, "cubes"), os.path.join(OUT, "wsl-lib")
+RUNS = 3
+
+
+def linux(path):
+    return f"/mnt/{path[0].lower()}{path[2:]}".replace("\\", "/")
+
+
+def say(*words):
+    line = time.strftime("%H:%M:%S ") + " ".join(map(str, words))
+    print(line, flush=True)
+    with open(os.path.join(OUT, "progress.txt"), "a", encoding="utf-8") as f:
+        f.write(line + "\n")
+
+
+def setup():
+    subprocess.run([sys.executable, "-m", "pip", "install", "--target", LIB, "--upgrade", "--only-binary=:all:", "--python-version",
+                    "3.12", "--implementation", "cp", "--platform", "manylinux_2_28_x86_64", "--platform",
+                    "manylinux_2_27_x86_64", "--platform", "manylinux2014_x86_64", "pillow", "imageio-ffmpeg"], check=True)
+
+
+def ffmpeg():
+    d = os.path.join(LIB, "imageio_ffmpeg", "binaries")
+    return linux(os.path.join(d, next(n for n in os.listdir(d) if n.startswith("ffmpeg"))))
+
+
+def pictures(part, share=()):
+    log = open(os.path.join(OUT, f"{part}-{share[0][0] if share else 'end'}.log"), "w", encoding="utf-8")
+    return subprocess.Popen([sys.executable, "realistic.py", part + ".txt", CUBES, "--half", *share], cwd=HERE, stdout=log,
+                            stderr=subprocess.STDOUT, env={**os.environ, "CUBE_GPU": "1", "PYTHONUTF8": "1"})
+
+
+def make(part):
+    done = os.path.join(OUT, part + "-real.mp4")
+    if os.path.exists(done) and "--again" not in sys.argv:
+        return say(part, "is there already")
+    start = time.time()
+    say(part, "drawing")
+    for p in [pictures(part, (f"{i}/{RUNS}",)) for i in range(RUNS)]:
+        p.wait()
+    if pictures(part).wait():              # what a run that stopped left over
+        return say(part, "FAILED: the pictures, see", part + "-end.log")
+    say(part, f"pictures ready after {(time.time() - start) / 60:.0f} min; putting the video together")
+    log = os.path.join(OUT, part + "-make.log")
+    here = os.path.join(HERE, part + "-real.mp4")
+    with open(log, "w", encoding="utf-8") as f:
+        bad = subprocess.run(["wsl", "-d", "Ubuntu-24.04", "--cd", HERE, "-e", "env", "PYTHONPATH=" + linux(LIB), "PYTHONUTF8=1",
+                              "PYTHONDONTWRITEBYTECODE=1", "FFMPEG=" + ffmpeg(), "python3", "make.py", part + ".txt", "--real",
+                              linux(CUBES), "--half", "--old-sound"], stdout=f, stderr=subprocess.STDOUT).returncode
+    if bad:
+        return say(part, "FAILED: the video, see", log)
+    shutil.copy(here, done + ".tmp")
+    os.replace(done + ".tmp", done)
+    say(part, f"READY after {(time.time() - start) / 60:.0f} min, {os.path.getsize(done) / 1e6:.0f} MB")
+
+
+if __name__ == "__main__":
+    os.makedirs(CUBES, exist_ok=True)
+    if "--setup" in sys.argv:
+        setup()
+    else:
+        ctypes.windll.kernel32.SetThreadExecutionState(0x80000001)     # stay awake until this program ends
+        for name in [a for a in sys.argv[2:] if a[:2] != "--"]:
+            make(name)
+        say("all done")

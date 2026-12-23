@@ -1,0 +1,244 @@
+# The YouTube titles and descriptions of the 3x3 videos: English, and under it the Hebrew. Used by tools/youtube_description_he.py.
+
+TAGS
+קובייה הונגרית, קוביית רוביק, איך פותרים קובייה הונגרית, פתרון קובייה הונגרית, מדריך קובייה הונגרית, קובייה 3x3, פתרון קובייה 3x3, קובייה הונגרית למתחילים, שכבה אחרי שכבה, הצלב הלבן, הצלב הצהוב
+
+How to solve the 3x3 cube: the full solution, step by step
+איך פותרים קובייה הונגרית 3x3: הפתרון המלא, שלב אחרי שלב
+
+The whole beginner solution of the 3x3 cube, layer by layer: first the story in short, then every step slowly, with every case.
+כל הפתרון למתחילים של קובייה 3x3, שכבה אחרי שכבה: קודם הסיפור בקצרה, ואחר כך כל שלב לאט, עם כל המקרים.
+
+How to solve the 3x3 cube: the whole solution in short
+איך פותרים קובייה הונגרית 3x3: כל הפתרון בקצרה
+
+The story of the solution: the six steps, the goal of each, and one cube solved from start to end. The next videos go slowly through each step.
+סיפור הפתרון: ששת השלבים, המטרה של כל אחד, וקובייה אחת שנפתרת מההתחלה ועד הסוף. הסרטונים הבאים עוברים לאט על כל שלב.
+
+How to solve the 3x3 cube: step 1, the white cross
+איך פותרים קובייה הונגרית 3x3: שלב 1, הצלב הלבן
+
+How we write the turns, and how to bring the four white edges to the top. Where the edge can be, and the moves for each place.
+איך כותבים את הסיבובים, ואיך מביאים את ארבע הצלעות הלבנות למעלה. איפה הצלע יכולה להיות, והמהלכים לכל מקום.
+
+How to solve the 3x3 cube: step 2, the white corners
+איך פותרים קובייה הונגרית 3x3: שלב 2, הפינות הלבנות
+
+How to put in the four white corners, so that the white layer is done. White in front, on the right, facing down, or the corner on top but wrong.
+איך מכניסים את ארבע הפינות הלבנות, כך שהשכבה הלבנה גמורה. הלבן מקדימה, מימין או פונה למטה, או שהפינה למעלה אבל לא נכון.
+
+How to solve the 3x3 cube: step 3, the middle layer
+איך פותרים קובייה הונגרית 3x3: שלב 3, השכבה האמצעית
+
+The cube is turned over: yellow on top, until the end. How to put in the four edges of the middle layer, to the left and to the right, and what to do when an edge is stuck.
+הופכים את הקובייה: צהוב למעלה, עד הסוף. איך מכניסים את ארבע הצלעות של השכבה האמצעית, שמאלה וימינה, ומה עושים כשצלע תקועה.
+
+How to solve the 3x3 cube: step 4, the yellow cross
+איך פותרים קובייה הונגרית 3x3: שלב 4, הצלב הצהוב
+
+How to make the yellow cross from a line, an L or a dot, and how to match the side colours of its four edges.
+איך עושים את הצלב הצהוב מקו, מצורת L או מנקודה, ואיך מתאימים את צבעי הצדדים של ארבע הצלעות שלו.
+
+How to solve the 3x3 cube: step 5, the yellow corners in place
+איך פותרים קובייה הונגרית 3x3: שלב 5, הפינות הצהובות למקומן
+
+How to bring each yellow corner to its own place, and what to do when no corner is in its place.
+איך מביאים כל פינה צהובה למקום שלה, ומה עושים כשאף פינה לא במקום שלה.
+
+How to solve the 3x3 cube: step 6, turn the yellow corners
+איך פותרים קובייה הונגרית 3x3: שלב 6, מסובבים את הפינות הצהובות
+
+The last step: turn the yellow corners until the cube is solved. One rule, and one short sequence.
+השלב האחרון: מסובבים את הפינות הצהובות עד שהקובייה פתורה. כלל אחד, ורצף קצר אחד.
+
+The written guide, with every picture
+המדריך הכתוב (באנגלית), עם כל התמונות
+
+Cheat sheet to print
+דף מהלכים להדפסה
+
+This step in the guide
+השלב הזה במדריך
+
+Chapters
+פרקים
+
+The other videos in this series
+הסרטונים האחרים בסדרה
+
+The whole method in short
+כל השיטה בקצרה
+
+the whole solution in short
+כל הפתרון בקצרה
+
+Welcome
+ברוכים הבאים
+
+The pieces
+החלקים
+
+The plan
+התוכנית
+
+White and blue
+לבן וכחול
+
+White and red: find it
+לבן ואדום: מוצאים אותה
+
+In the middle layer, on the left
+בשכבה האמצעית, משמאל
+
+At the bottom, white facing down
+למטה, הלבן פונה למטה
+
+White and green
+לבן וירוק
+
+White and orange: find it
+לבן וכתום: מוצאים אותה
+
+At the bottom, white facing the front
+למטה, הלבן פונה קדימה
+
+The white cross is done
+הצלב הלבן גמור
+
+In the middle layer, on the right
+בשכבה האמצעית, מימין
+
+On top, but wrong
+למעלה, אבל לא נכון
+
+White, blue and red: its place
+לבן, כחול ואדום: המקום שלה
+
+Under its place, white in front
+מתחת למקום שלה, הלבן מקדימה
+
+White, red and green
+לבן, אדום וירוק
+
+White, green and orange
+לבן, ירוק וכתום
+
+White, orange and blue
+לבן, כתום וכחול
+
+The white layer is done
+השכבה הלבנה גמורה
+
+Under its place, white on the right
+מתחת למקום שלה, הלבן מימין
+
+Under its place, white facing down
+מתחת למקום שלה, הלבן פונה למטה
+
+Which edges?
+אילו צלעות?
+
+Orange and green: above its centre
+כתום וירוק: מעל המרכז שלה
+
+To the left
+שמאלה
+
+Blue and orange
+כחול וכתום
+
+Red and blue
+אדום וכחול
+
+Two layers are done
+שתי שכבות גמורות
+
+To the right
+ימינה
+
+No edge on top?
+אין צלע למעלה?
+
+First part: yellow up
+החלק הראשון: צהוב למעלה
+
+A line
+קו
+
+Second part: the side colours
+החלק השני: צבעי הצדדים
+
+An L
+צורת L
+
+Only a dot
+רק נקודה
+
+Two edges must change places
+שתי צלעות צריכות להתחלף
+
+The back edge is on the left
+הצלע האחורית נמצאת משמאל
+
+The back edge is in front
+הצלע האחורית נמצאת מקדימה
+
+Is a corner in its place?
+האם יש פינה במקום שלה?
+
+The other three go round
+שלוש האחרות מתחלפות במעגל
+
+The other way round
+לכיוון השני
+
+No corner in its place
+אף פינה לא במקום שלה
+
+One rule
+כלל אחד
+
+Yellow in front
+הצהוב מקדימה
+
+The next corner
+הפינה הבאה
+
+The last turn
+הסיבוב האחרון
+
+Step 1, the white cross
+שלב 1, הצלב הלבן
+
+step 1, the white cross
+שלב 1, הצלב הלבן
+
+Step 2, the white corners
+שלב 2, הפינות הלבנות
+
+step 2, the white corners
+שלב 2, הפינות הלבנות
+
+Step 3, the middle layer
+שלב 3, השכבה האמצעית
+
+step 3, the middle layer
+שלב 3, השכבה האמצעית
+
+Step 4, the yellow cross
+שלב 4, הצלב הצהוב
+
+step 4, the yellow cross
+שלב 4, הצלב הצהוב
+
+Step 5, the yellow corners in place
+שלב 5, הפינות הצהובות למקומן
+
+step 5, the yellow corners in place
+שלב 5, הפינות הצהובות למקומן
+
+Step 6, turn the yellow corners
+שלב 6, מסובבים את הפינות הצהובות
+
+step 6, turn the yellow corners
+שלב 6, מסובבים את הפינות הצהובות

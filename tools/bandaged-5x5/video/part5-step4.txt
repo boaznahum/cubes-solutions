@@ -1,0 +1,156 @@
+# Part 5: step 4, slowly. Edit, then run:  python3 make.py part5-step4.txt
+# cube ID = a real scrambled cube (step4_cubes.txt) where this case works, the guide's picture beside it.
+# IDs: x-row4-R, t-row4, x-white, t-white, x-row4-L, t-row3-R, t-row3-L.  All commands: README.md
+
+voice af_heart
+
+title Step 4: the yellow centres
+show solve_step3
+text Step 4, slowly. The yellow layer is done,|and the 8 long tiles are home.
+wait 0.5
+text Goal: the 8 small pieces inside the yellow face, all yellow.|Then the whole yellow side is done.
+goal 4 step4 5 keep
+text On the right, grey doesn't matter yet. On the left, the places|with an orange outline still need a yellow piece.
+wait 0.5
+goal off
+
+title Two kinds of small pieces
+note boaznahum.github.io/cubes-solutions/guides/bandaged-5x5
+text The moves are also in the written guide.|The link is under this video.
+wait 0.3
+note
+text There are two kinds. These four are the X-centres:|they touch the yellow centre only at a corner.
+outline centres x
+wait 1
+text And these four are the T-centres:|they lie right next to the yellow centre.
+outline centres t
+wait 1
+text An X-centre always stays an X-centre, and a T-centre a T-centre.|Which yellow piece goes where doesn't matter.
+wait 0.5
+
+title Find the yellow pieces
+text The missing yellow pieces are on the sides or on the bottom.
+shadows on
+text Here they are, with an orange outline.
+outline centres todo
+wait 1.5
+text Every case moves only three small pieces:|a yellow one goes up, and the one in its place comes down.
+wait 0.5
+text So nothing else can break. Four cases to remember.
+wait 0.5
+
+title X-centre on the front
+cube x-row4-R
+text A yellow X-centre on the front, in row 4, right of the centre.|The arrow shows its place on top. That place must not be yellow.
+wait 1
+speed 1.2
+text D turns only the bottom layer. Small r and small f turn|only the second layer.
+do D' r D f' D' r' D f
+text One more yellow piece is up.
+wait 0.7
+
+title T-centre on the front
+cube t-row4
+text A yellow T-centre on the front, in row 4, in the middle.|It goes to the place next to the front edge.
+wait 0.5
+text M is the middle layer between left and right.|It turns the same way as L.
+do D M' D' f D M D' f'
+text One more is up.
+wait 0.7
+
+title X-centre on white
+cube x-white
+text A yellow X-centre on the bottom,|nearest to the front left corner.
+wait 0.5
+text It goes to the place nearest to the front right corner.
+do f2 Dw' r Dw f2 Dw' r' Dw
+wait 0.7
+
+title T-centre on white
+cube t-white
+text A yellow T-centre on the bottom, next to the front edge.
+wait 0.5
+text Easy to remember: the same four moves, two times.
+do D2 Lw2 f2 Lw2 D2 Lw2 f2 Lw2
+wait 0.7
+
+title The place on top is yellow already?
+alone
+show cube full
+text The piece on the front is right for the first case.|But its place on top is yellow already.
+outline case x-row4-R
+wait 1
+text Turn Uw, the top two layers, until that place is not yellow.
+do Uw
+match x-row4-R
+text Now the sides don't line up. That is fine.|Do the case as always.
+do D' r D f' D' r' D f
+wait 0.7
+
+title Another place on the front: turn the front first
+cube x-row4-L
+text This X-centre is on the front, but left of the centre.|Turn the front, F', and it is in the place of the first case.
+wait 0.5
+text Then do that case, and turn the front back.|The last small f and F together are one Fw.
+do F' D' r D f' D' r' D Fw
+wait 0.7
+
+title T-centre in row 3, right
+cube t-row3-R
+text A T-centre in row 3, right of the centre.|F brings it to row 4. Then the T-centre case, and the front back.
+do F D M' D' f D M D' Fw'
+wait 0.7
+
+title T-centre in row 3, left
+cube t-row3-L
+text On the left: F' brings it to row 4.|Now small f turns the other way, like the front.
+do F' D M' D' f' D M D' Fw
+wait 0.7
+
+title The whole step 4
+alone
+show solve_step3
+text Now all of step 4, on the cube we started with.|Four yellow pieces are not on top.
+outline centres todo
+wait 1
+text One is on the bottom, next to the front edge: a T-centre.|But its place on top is yellow. So, first Uw.
+outline centres todo
+do Uw
+match t-white
+text Now the place is free.
+do D2 Lw2 f2 Lw2 D2 Lw2 f2 Lw2
+alone
+text Three are left. The next T-centre must come to the front edge:|turn the whole cube, y.
+outline centres todo
+text Remember: y turns the whole cube the same way as U.|Yellow stays on top, and the right face comes to the front.
+outline centres todo
+do y
+match t-white
+text The same case again.
+do D2 Lw2 f2 Lw2 D2 Lw2 f2 Lw2
+alone
+text Two are left, both X-centres. One is on the front, left of the centre.|Its place on top is yellow, so turn the top two layers.
+outline centres todo
+do Uw'
+match x-row4-L
+text Turn the front first, then the X-centre case.
+do F' D' r D f' D' r' D Fw
+alone
+text The last one is on the bottom. Turn the whole cube twice, y2,|then the top two layers.
+outline centres todo
+do y2 Uw
+match x-white
+text The X-centre on white.
+do f2 Dw' r Dw f2 Dw' r' Dw
+alone
+text The yellow face is all yellow. Turn the whole cube, y,|so the blue centre is in front again.
+do y
+text Now turn the top two layers, until the sides line up.
+do Uw'
+wait 1
+
+title Step 4 is done
+text The whole yellow side is done.
+wait 0.5
+text Next, step 5: finish the big 3x3.
+wait 3

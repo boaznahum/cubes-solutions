@@ -1,7 +1,6 @@
 """Second look at the step 2 video's script, apart from the video session's own check: are the things it SAYS true?
 
-    git show origin/claude/affectionate-shannon-ic7x4a:tools/bandaged-5x5/video/part3-step2.txt > /tmp/s.txt
-    python3 tools/bandaged-5x5/step2_video_review.py /tmp/s.txt
+    python3 tools/bandaged-5x5/step2_video_review.py tools/bandaged-5x5/video/part3-step2.txt
 
 Plays the script on the model. For each line spoken about a cube it prints what is true there: the tiles that are down and
 show in front, the cases that fit, and why the case named by nofit doesn't. Read it beside the script. It also stops at moves

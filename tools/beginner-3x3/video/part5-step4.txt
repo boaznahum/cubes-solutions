@@ -1,0 +1,131 @@
+# Part 5: step 4, slowly. Edit, then run:  python3 make.py part5-step4.txt
+# picture above cross = our cube seen from above, it follows every turn (yellow: only yellow; cross: no corners; corners: all).
+# picture top-line = the guide's picture seen from above; it stops if our cube doesn't look like that.
+# The same solve as the story's (solve.txt, line 4).  All commands: README.md
+
+voice af_heart
+
+title Step 4: the yellow cross
+show solve_step3
+colour step3
+text Step 4, slowly. The two lower layers are done.
+wait 1.5
+colour all
+text Yellow stays on top.
+wait 1
+text Goal: a yellow cross on top.|The side of each edge matches its centre.
+goal 4 step4 5 keep
+text The four yellow corners don't matter yet: they are grey.
+wait 1
+goal off
+text We do it in two parts. First, yellow up on the edges.|Then, the side colours.
+wait 1
+
+title First part: yellow up
+picture above yellow
+text Here is the same cube, seen from above.|We look only at the edges: where is yellow on top?
+wait 1.5
+text You see a line, an L, or only a dot.|Or the cross is there already. Then skip this part.
+wait 1
+text On our cube it is a line, from the front to the back.
+wait 1
+
+title A line
+text For the moves, the line must go from left to right.|So turn the top once.
+do U
+picture top-line
+text This is the picture in the guide:|a line from left to right.
+wait 1.5
+text Now these six moves.
+do F R U R' U' F'
+picture above yellow
+text The yellow cross is there.
+wait 1.5
+
+title Second part: the side colours
+picture above cross
+text Now the sides of the four edges. The round dots are the centres.|Each edge must match the dot next to it.
+wait 2
+text Turn the top, until the edge on the right matches its centre.
+do U'
+text Here, the other three match too. We are lucky.
+wait 1
+picture off
+colour step4
+text The yellow cross is done.|Check each side: turn the whole cube.
+wait 1
+do y y y y
+
+title An L
+colour all
+show solve_step4 F R U R' U' F'
+text Your cube may look different.
+wait 0.5
+picture above yellow
+text This is an L: two yellow edges, next to each other.
+wait 1
+picture top-L
+text Turn the top, until the L is on the left and at the back.|Here it is there already.
+wait 1.5
+text Then these six moves. Look carefully:|here U comes before R.
+do F U R U' R' F'
+picture above yellow
+text The cross.
+wait 0.7
+picture off
+
+title Only a dot
+show solve_step4 F U R U' R' F' U' F R U R' U' F'
+picture top-dot
+text Only the centre is yellow. No edge shows yellow on top.
+wait 1.5
+text Do the moves for the L.
+do F U R U' R' F'
+picture above yellow
+text Now there is a line. Turn the top once,|to make it go from left to right.
+do U
+text And the moves for the line.
+do F R U R' U' F'
+text From the dot to the cross.
+wait 0.7
+picture off
+
+title Two edges must change places
+show solve_step4 U' R U2 R' U' R U' R'
+picture above cross
+text Now the side colours. Here the right edge and the back edge match.|But the front edge and the left edge must change places.
+wait 2
+picture top-swap
+text This is the picture in the guide.
+wait 1.5
+text These eight moves swap the front and the left edge.|We call them the swap.
+do R U R' U R U2 R' U
+picture above cross
+text All four match.
+wait 1
+
+title The back edge is on the left
+show solve_step4 U' U' R U2 R' U' R U' R' U
+text First, turn the top until the right edge matches.|Then look at the back.
+wait 1.5
+text The edge for the back is on the left.|So turn the top once, do the swap, and turn the top back.
+do U' R U R' U R U2 R' U U
+text All four match.
+wait 1
+
+title The back edge is in front
+show solve_step4 U' U' R U2 R' U' R U' R' U U' R U2 R' U' R U' R'
+text Again the right edge matches.|Now the edge for the back is in front.
+wait 1.5
+text First one swap: it brings that edge to the left.
+do R U R' U R U2 R' U
+text And now it is the case we just saw.
+do U' R U R' U R U2 R' U U
+text All four match. If the front and the left are still wrong at the end,|do the swap once more.
+wait 1
+picture off
+
+title Step 4 is done
+colour step4
+text The yellow cross is done.|Next, step 5: the yellow corners to their places.
+wait 3
