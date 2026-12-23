@@ -2,7 +2,7 @@
 
 Everything needed for one puzzle, from the first look to the videos: the story, the page, the pictures, the cheat sheets, the videos, the two languages, the files. It holds for every puzzle. What is true for one puzzle only is in that puzzle's `README.md`.
 
-- The short list of rules every session loads by itself: [`CLAUDE.md`](CLAUDE.md). If the two ever disagree, tell Boaz; don't pick one.
+- **The rules are here, and only here.** [`CLAUDE.md`](CLAUDE.md), which every session loads by itself, holds only what must never be missed and points here. A new rule from Boaz goes in this file, with its date. If the two ever disagree, tell Boaz; don't pick one.
 - What each guide still lacks: [`TODO.md`](TODO.md). Folders and the site: [`README.md`](README.md).
 - Good examples: step pages, Five Axis 5x5 and bandaged 5x5; realistic pictures, bandaged 5x5 and beginner 3x3; videos, beginner 3x3.
 
@@ -14,7 +14,7 @@ Everything needed for one puzzle, from the first look to the videos: the story, 
 4. **Preview or push?** When a visible change is ready and checked, ask Boaz with buttons. He decides each time.
 5. **A question is not an order.** When Boaz asks or discusses, answer in short; change things when he says so.
 6. **Order:** guide, cheat sheets, realistic pictures, videos. The cheat sheet waits until the guide is finished; the videos wait until the guide is final and on `main`.
-7. **Every script goes in `tools/`** and is committed with the work. Videos never go in git.
+7. **No session leaves a script behind** (Boaz, 2026-12-21). Every script written for the work (searches, tests, figure or screenshot helpers) goes in `tools/<guide>/`, shared ones in `tools/`, from the start. It imports the guide's `model.py`, never a copy, opens with a docstring (what it is for, how to run it), and is committed with the work that used it. The scratch folder is only for output. A Stop hook runs `tools/scratch-scripts-check.py` and stops the session until this is right. Videos never go in git.
 8. Keep it simple: the fewest buttons, options and patterns to remember.
 
 ## 2. The story
@@ -27,7 +27,8 @@ Before any step in detail, write the story of the whole solution, and put it on 
 How to split it:
 
 - One step = one goal the reader can see on the puzzle. A big step gets sub-steps (1a, 1b), each with its own goal.
-- The first layer is built on top, as in the 3x3 beginner method. Then the puzzle is turned over for the last layer.
+- The first layer is built on top, as in the 3x3 beginner method, with the other layer as the store. Then the puzzle is turned over for the last layer. If a source builds it at the bottom, turn its sequences over (and mirror them), and check them on the model.
+- If the reader works with the puzzle turned, give the sequences named for that hold.
 - Related cases are one pattern, not a list: say what links them (the same sequence backwards, a mirror).
 - **Test:** could a script that has only this page, and no model, solve the puzzle? Every condition must be something the reader can see on the puzzle. "Only when nothing else goes" is not.
 
@@ -38,7 +39,7 @@ One folder per puzzle in `guides/`: `index.html`, `README.md`, `model.py`, `figu
 From top to bottom:
 
 1. Crumb line, with the "Cheat sheet" and "B&W cheat" buttons.
-2. Title, and right under it the credit.
+2. Title, and right under it the credit: every video, web page, book or person the guide is built on, by name (never "the PDF"), with a link. A Sources section at the end can add detail but doesn't replace it.
 3. A few lines: what this puzzle is. A photo with its background removed.
 4. The contents box, with every section and sub-section.
 5. The cheat sheet section.
@@ -60,9 +61,18 @@ The words:
 - Short sentences, plain words, the answer first.
 - Introduce a sequence where it is used. No "tools" section, no "do Algorithm 1".
 - Wherever `y` is used, say there what it does: turn the whole cube like `U`, so the right face comes to the front.
-- No text about the computer model, how something was checked, or Boaz. That goes in the `README.md`.
+- No text about the computer model, how something was checked, or Boaz. Status such as "not tried on the real puzzle" goes in the folder's `README.md`, and so does every assumption (piece shapes, turn angles). The credit links and the contact line stay.
+- No over-claiming. Use the notation the page defines.
 
 **Nothing goes on a page before the model has checked it:** every sequence is in the `CHECKS` table of `model.py`, and `python3 model.py` passes.
+
+**The frame, exactly:**
+
+- Contents: `<nav class="toc-box" id="contents">` with `<h2 id="contents-title">Contents</h2>` and `<ol class="toc">`; sub-sections in a nested `<ol>`. Every `<h2>` and `<h3>` has an `id`. Update it with every section added, renamed or removed.
+- Back link: `<p class="back"><a href="#contents">↑ Contents</a></p>` at the end of every section and sub-section, and more inside long ones. `tools/contents-links.js` measures the 2 screens. Put an extra one at a natural break: before a heading, before "How:" or a sequence, or between rows of a picture grid (close the `<div class="grid2">`, open a new one, two pictures per row). Never between a picture and its player, nor within a third of a screen of another link. Only one item that is itself taller than 2 screens may leave a bigger gap.
+- Contact line, last in `<main>`, on the menu too: `<footer class="contact">Questions or corrections: <a href="mailto:boaznahum2@gmail.com">boaznahum2@gmail.com</a></footer>`
+- Plain HTML with `guides/assets/style.css`: no build step, no scripts from other sites. Our own are fine (`assets/player.js`, `assets/zoom.js`, and `anim.js`, which `figures.py` writes; never edit it by hand). The page must make sense without them: every animation has a still picture beside it, and players don't print. Print styles and "Page N of M" come from `style.css`.
+- In `<head>`: `<meta name="description">` and an absolute `<link rel="canonical">`. Every page, sub-pages and sheets too, is in `sitemap.xml`; change it when a page is renamed or removed. Never delete `googlec6abcc18119706a3.html` (Google's ownership check).
 
 ## 4. The pictures
 
@@ -70,12 +80,19 @@ The words:
 
 - **View:** always from the front and right, a little above. "front" is written under the front face. Never a mirrored view.
 - **Grey = the piece doesn't matter. Colour = it matters:** it is already solved, or it is being worked on now. Example: for the cross on top, the corners are grey. Only the last goal looks solved.
-- **Before → after:** starts from the problem, ends in order, the moves next to the arrow.
-- **Make it stand out:** a thick outline on the pieces that moved, orange for the one piece to follow. Arrows where the movement is hard to see.
+- **Show it, don't describe it:** a picture of what a sequence does, never a table or arrows in words.
+- **Every step and sub-step with a goal has its own goal picture,** and it shows what matters and what doesn't.
+- **Before → after:** starts from the problem, ends in order, the moves in the picture next to the arrow. The text may repeat them, but never only the text.
+- **Make it stand out:** a thick outline on the pieces that moved (not on those that only rode along with a layer), orange for the one piece or pair to follow.
+- **Arrows are a must where the movement is hard to see** (a piece crossing the puzzle, a cycle of look-alike pieces): from each piece to where it goes, on the before picture. Draw a cycle where it shows best, e.g. the top from above with its side rows folded out.
 - **Bring the moving piece to the front** first (`Dw`, `D2`), and use moves on faces the reader sees.
+- **Draw the puzzle as the reader holds it.** To look at the bottom, the reader tips the top away: left stays left, and on a prism the bottom's front corner points up. Say how to turn it. A hidden face drawn beside the puzzle has its front edge marked "front edge".
 - **Hidden faces:** suggest shadow faces (the hidden face floats beside the puzzle, seen through it), as in the bandaged 5x5. Not all cases fit: show Boaz before and after, and change it only when he approves.
 - The text and its picture show the same hold and the same pieces.
-- Light and dark mode, and phone width.
+- Light and dark mode, and phone width. Dark colours go in `@media screen and (prefers-color-scheme: dark)` in `figures.py`, never without `screen`, so that printed pictures stay dark on white.
+- **`?v=`:** e.g. `img/goal4.svg?v=1218c`. Phones keep the old picture for 10 minutes otherwise.
+
+**Photos** have their background removed: `rembg` (`pip install rembg onnxruntime`, model `isnet-general-use`), PNG in `img/`, at most 800 px on the long side, "background removed" in the caption. Look at the result. If a box stays or a part of the puzzle is gone, don't patch it by hand: ask Boaz for a photo on a plain background with nothing else in the frame.
 
 **Realistic pictures: every guide gets them,** after its drawn pictures are final. `real3d_guide.py` uses the same `figures.py`, but Blender draws the cube; arrows, outlines and moves stay where they were.
 
@@ -88,7 +105,11 @@ The words:
 For someone who only wants to remember the sequences: pictures in a grid, the moves, one short line per step.
 
 - **Two for every guide:** colour (`cheat-sheet.html`) and black-and-white (`cheat-sheet-bw.html`), linked to each other. Boaz prints in black and white.
-- **One page,** on A4 and Letter. More pages only where Boaz says so. Doesn't fit: cut the sources, then text, and only then make pictures smaller.
+- **One page,** on A4 and Letter with 15 mm margins (`tools/cheat-sheet-fit.js` measures it). Doesn't fit: cut the sources, then text, and only then make pictures smaller. A sheet that fits may keep its sources.
+- **More pages only where Boaz said so,** with `<meta name="print-pages" content="2">`: both sheets of the Five Axis 5x5 and of the Five Axis 3x3 (2), the bandaged 5x5 (4, first version).
+- One picture with arrows and the moves may replace before → after to save space. The guide keeps before → after.
+- `body class="cheat"`, `../assets/zoom.js` (a tap shows a picture full screen), and the Print button in its crumb line: `<button type="button" class="print-btn" onclick="window.print()">Print</button>`. The guide itself has no Print button.
+- **The guide links it in three places:** the crumb line (`<a class="print-btn" href="cheat-sheet.html">Cheat sheet</a>`, with "B&W cheat" before it in the HTML, so it shows to its right), `<h2 id="cheat-sheet">` right after the contents box, and the first line of the contents.
 - **Black-and-white:** no colours at all. A piece that matters has its colour's letter; one that doesn't is light grey with no letter. One big "before" picture for each sequence, with arrows on it and the moves above. Swaps go round the outside; the arrows of a 3-cycle all bow outward.
 - It is made from the colour sheet: `bw_sheet.py`, as in `guides/shengshou-five-axis-5x5/`.
 

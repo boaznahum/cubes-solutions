@@ -1,6 +1,6 @@
 # To-do: bring every guide in line with the general rules
 
-Checked 2026-12-23 against `CLAUDE.md` and Boaz's later rules, all 12 guides: by script (`python3 tools/guide-rules-check.py`) and by looking at every picture (`tools/contact-sheet.js` draws a guide's pictures on one sheet). Work on one guide at a time; Boaz sees a visible change before it goes to `main`. Tick a line when it is on `main`.
+Checked 2026-12-23 against the rules (now in `HOW-TO-MAKE-A-GUIDE.md`) and Boaz's later rules, all 12 guides: by script (`python3 tools/guide-rules-check.py`) and by looking at every picture (`tools/contact-sheet.js` draws a guide's pictures on one sheet). Work on one guide at a time; Boaz sees a visible change before it goes to `main`. Tick a line when it is on `main`.
 
 **Fine in all 12:** contents box, back links, credit under the title, contact line, page description and `sitemap.xml`, cheat sheet with Print button and full-screen pictures, every sheet fits its pages.
 
@@ -115,6 +115,6 @@ Checked 2026-12-23 against `CLAUDE.md` and Boaz's later rules, all 12 guides: by
 
 ## Not about one guide
 
-- [ ] The general document, `HOW-TO-MAKE-A-GUIDE.md`: first version written, waits for Boaz's review. Then shorten `CLAUDE.md` so that no rule stands in two places.
+- [ ] The general document, `HOW-TO-MAKE-A-GUIDE.md`: first version, waits for Boaz's review. (`CLAUDE.md` is short since 2026-12-23 and points to it.)
 - [ ] `tools/bandaged-5x5/video/sample-step2.txt` fails its check (it uses step 2 from before 2026-12-23): fix it or remove it.
 - [ ] Eight realistic 5x5 videos (the story, step 1, steps 3 to 6c) were not found in Boaz's Drive folders; they are on branch `claude/affectionate-shannon-ic7x4a`. Save them to Drive before that branch is deleted.

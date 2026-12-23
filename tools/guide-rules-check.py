@@ -1,4 +1,4 @@
-"""List, for every guide, where its page, cheat sheet or pictures don't follow the house rules in CLAUDE.md and Boaz's later
+"""List, for every guide, where its page, cheat sheet or pictures don't follow the house rules in HOW-TO-MAKE-A-GUIDE.md and Boaz's later
 rules (no model talk on the page, a goal with "Matters / Doesn't matter" in every step, "front" written on cube pictures...).
 It only reads files and finds what a script can see; pictures still need a look by eye. Contents boxes and back links have
 their own checks (tools/guide-check.py, tools/contents-links.js).
