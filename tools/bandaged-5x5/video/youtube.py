@@ -102,6 +102,8 @@ def one(part):
     for t, cmd, words in log:
         if cmd == "title" and (not chapters or words != chapters[-1][1]):
             if chapters and t - chapters[-1][0] < 10:
+                if words[:4] == "Case":    # a case must have its chapter: it takes the place of the short one before it
+                    chapters[-1] = (chapters[-1][0], words)
                 continue
             chapters.append((t if chapters else 0, words))
     if len(chapters) > 1 and length - chapters[-1][0] < 10:
