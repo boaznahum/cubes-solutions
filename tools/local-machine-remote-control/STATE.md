@@ -116,8 +116,10 @@ Checking a script in WSL needs it too: `python3 make.py PART.txt --check --old-s
 - The connector may read but not change these files (`canTrash`, `canEdit` are false), and takes files up to about 7 MB.
 - Whatever must not be lost and isn't in git goes to Drive (Boaz, 2026-12-24): after a new video, its drawn version too, in `Needed by the tools, keep`.
 - The rule for this computer (Boaz, 2026-12-24): all that isn't git goes in `NW`, sorted by cube, and what takes long to make again has a backup
-  in Drive. The drawn 3x3 pictures: `3x3\Temp, not for YouTube\Needed by the tools, keep\drawn pictures, cubes.zip` (3308 pictures, 1.7 GB; unpack it
-  in `NW\video-output\beginner-3x3`). After new pictures, make that zip again. The drawn 5x5 pictures (8 GB) have no backup yet.
+  in Drive. The drawn pictures of each cube: `<cube>\Temp, not for YouTube\Needed by the tools, keep\drawn pictures, cubes.zip` (2026-12-24: 5x5
+  14402 pictures, 8.1 GB; 3x3 3308 pictures, 1.7 GB). To get them back, unpack it in `NW\video-output\<guide>`. After new pictures, make that zip again
+  (not compressed: they are PNG), and compare it with the pictures before it replaces the old one. On 2026-12-24 both were copied to
+  `G:` but still uploading: check with the Drive connector that both are in the cloud, then delete this sentence.
 - One version of each file. Folder and file names: `HOW-TO-MAKE-A-GUIDE.md`, section 8.
 - Replacing a file: deleting the old one and at once giving the new one its name makes Drive swap the two; the old video then lies in the trash under
   the *new* file's name. Keep a local copy of the old one until you see it in the trash (`trashed = true`).
