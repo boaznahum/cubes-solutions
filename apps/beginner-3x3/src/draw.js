@@ -1,10 +1,12 @@
 // Shows the cube in a canvas of the page: the realistic cube (render.js), the hidden faces floating next to it, outlines that fade, flash and
-// turn with their piece. marks: [{at: 'UF', colour: 'orange'}]: the outline of the piece at this place.
-import { PLACES, carry, spec, square, squares } from './cube.js';
+// turn with their piece. marks: [{at: 'UF', colour: 'orange'}]: the outline of the piece at this place; {ids}: only of these squares.
+import { CELLS, PLACE, PLACES, SPIN, carry, spec, square, squares } from './cube.js';
 import { C30, OUT, floating, scene, solid } from './render.js';
 
 const frameTime = () => new Promise(r => { let done = false; const go = () => { if (!done) { done = true; r(); } }; requestAnimationFrame(go); setTimeout(go, 100); });      // (a hidden page gets no frames)
 const PLACE_OF = Object.fromEntries(PLACES.flatMap(p => squares(p).map(id => [id, p])));
+/** The piece that a square is on; none for a centre. */
+export const placeOf = id => PLACE_OF[id];
 /** Where a piece is after this move. */
 export const movedTo = (at, move) => PLACE_OF[carry(move)[square(at, at[0])]];
 
@@ -18,6 +20,20 @@ export class Drawing {
   }
   at([x, y, z]) { return [this.ox + (x - z) * C30 * this.s, this.oy + ((x + z) / 2 - y) * this.s]; }
 
+  /** The square under a tap (x, y in the canvas's own CSS pixels), or null. The cube itself is in front of the floating faces. */
+  squareAt(x, y) {
+    const k = this.el.width / this.el.clientWidth, P = [x * k, y * k];
+    for (const float of [false, true]) for (const id of CELLS) {
+      const n = SPIN[id], back = n.some(v => v < 0);
+      if (back !== float || float && this.small) continue;
+      const mid = PLACE[id].map((v, i) => (n[i] ? n[i] * (float ? 1.5 + OUT : 1.5) : v)), [i, j] = [0, 1, 2].filter(a => !n[a]);
+      const q = [[-.5, -.5], [.5, -.5], [.5, .5], [-.5, .5]].map(([a, b]) => { const c = [...mid]; c[i] += a; c[j] += b; return this.at(c); });
+      const side = q.map((a, m) => { const b = q[(m + 1) % 4]; return (b[0] - a[0]) * (P[1] - a[1]) - (b[1] - a[1]) * (P[0] - a[0]) > 0; });
+      if (side.every(v => v === side[0])) return id;
+    }
+    return null;
+  }
+
   /** this.matters(piece, colour, square) = false: that square is drawn grey. A piece keeps its colour or its grey when it moves. */
   show(cube, marks = [], turning) {
     this.size();
@@ -25,7 +41,7 @@ export class Drawing {
     const grey = {};
     if (this.matters) for (const p of PLACES) { const name = cube.piece(p); for (const id of squares(p)) grey[id] = !this.matters(name, cube.colours[id]); }
     const shown = id => (grey[id] ? 'grey' : cube.colours[id]);
-    const M = [...marks].sort((a, b) => (a.colour === 'orange') - (b.colour === 'orange')).map(m => ({ ...m, ids: squares(m.at) }));      // the orange one on top
+    const M = [...marks].sort((a, b) => (a.colour === 'orange') - (b.colour === 'orange')).map(m => ({ ...m, ids: m.ids || squares(m.at) }));      // the orange one on top
     const layer = (draw, alpha) => { S.start(w, h, this.s, this.ox, this.oy); draw(); g.globalAlpha = alpha; g.drawImage(S.el, 0, 0, w, h, 0, 0, w, h); g.globalAlpha = 1; };
     g.clearRect(0, 0, w, h);
     if (!this.small) layer(() => floating(S, shown, turning ? [] : M), turning ? .3 : 1);          // the floating faces wait until the turn is over

@@ -3,5 +3,5 @@
 //   the corners' places: only the first sequence, once or twice. The reverse is never spoken of
 export function simple(cases) {
   const line = cases.find(c => c.case === 'cross-up' && c.top === 'UL UR'), round = cases.find(c => c.case === 'places');
-  return cases.filter(c => c.case !== 'places').map(c => (c.case === 'cross-up' && c.moves.length > 1 ? { ...c, moves: line.moves } : c)).concat({ ...round, at: undefined, to: undefined });
+  return cases.filter(c => c.case !== 'places').map(c => (c.case === 'cross-up' && c.moves.length > 1 ? { ...c, moves: line.moves, parts: line.parts } : c)).concat({ ...round, at: undefined, to: undefined });
 }

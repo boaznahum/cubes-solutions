@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beginner 3x3: guided</title>
+<meta name="description" content="Photograph your 3x3 and be guided to a solved cube, move by move, with voice and pictures.">
+<link rel="icon" href="../../guides/beginner-3x3/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../guides/assets/style.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<main>
+  <div class="crumb"><a href="../../guides/beginner-3x3/">← The guide</a></div>
+  <h1 id="name">Beginner 3x3: guided</h1>
+  <p class="notice" id="notice" hidden></p>
+
+  <section id="photos">
+    <p class="lead">Take six photos, one of each face, in any order and any way round.</p>
+    <p>Hold the phone straight above each face, and don't turn any layer between the photos. They stay on your phone.</p>
+    <label class="main-btn">Add photos<input type="file" id="files" accept="image/*" multiple></label>
+    <div id="thumbs"></div>
+    <p id="problem" role="alert"></p>
+  </section>
+
+  <section id="corners" hidden>
+    <h2>Put the four dots on the corners of the face</h2>
+    <canvas id="big"></canvas>
+    <div class="row"><button id="remove">Remove photo</button><button id="cornersOk" class="go">Done</button></div>
+  </section>
+
+  <section id="which" hidden>
+    <h2>Which one is your cube?</h2>
+    <p>The photos fit more than one cube. Hold yours with the yellow face on top and the blue face in front, and tap the one that is the same.</p>
+    <div id="cubes"></div>
+    <div class="row"><button id="whichBack">Back to the photos</button></div>
+  </section>
+
+  <section id="check" hidden>
+    <h2>Is this your cube?</h2>
+    <p>Hold it with the yellow face on top and the blue face in front, and compare. Is a square wrong? Tap it.</p>
+    <canvas id="checkCube" class="cube" role="img" aria-label="Your cube from the front and right, the hidden faces next to it"></canvas>
+    <div id="palette" role="group" aria-label="The right colour" hidden></div>
+    <p id="warn" role="alert"></p>
+    <div class="row"><button id="no">Back to the photos</button><button id="yes" class="go">Yes</button></div>
+  </section>
+</main>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>
