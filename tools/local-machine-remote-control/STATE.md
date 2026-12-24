@@ -23,7 +23,7 @@ runs the skill `.claude/skills/video-server/SKILL.md`, which reads all this and 
 Only one session does the image processing on this computer (Boaz, 2026-12-23). Any session can continue the project, but
 one takes over from the other; they never draw side by side.
 
-**Serving now: nobody** (free since 2026-12-24, 13:25).
+**Serving now: video-creation-hw-server** (since 2026-12-24, 13:35: the whole realistic `step2-advanced-1`).
 
 - To take over: `git fetch`, read this line on `origin/main`, and check that no `make_real_pc.py` or `realistic.py` is running.
   If it is free, write your session's name and the date here, commit and push. If the push is refused, read the line again.
@@ -176,7 +176,7 @@ Checking a script in WSL needs it too: `python3 make.py PART.txt --check --old-s
   "not the moves of case 1-R". Steps 1 and 3 pass. So: first the new script, then `step2_script_check.py`, `--check`, stills, video. The new full video
   speaks with Umbriel in all its parts (Boaz, 2026-12-24), so the other parts are put together again too, with new timing, subtitles and Hebrew voice. The full video, its subtitles and texts come after it.
 - **New series "step 2 cases: advanced 1"** (goes before the new step 2 video): the sample `sample-advanced-1-real.mp4` (27.6 s, 47 pictures, 92 seconds in all) was drawn and
-  checked on 2026-12-24, in `NW\video-output\bandaged-5x5`. The whole video `step2-advanced-1` (2,463 pictures, about an hour) waits for Boaz's OK on the sample. Its code is only on the branch
+  checked on 2026-12-24, in `NW\video-output\bandaged-5x5`. The whole video `step2-advanced-1` (2,463 pictures, about an hour) is being made, before Boaz's OK on the sample: Boaz needs it on 2026-12-24. Its code is only on the branch
   `claude/affectionate-shannon-ic7x4a`; it runs in a separate worktree of commit `2783cc5`, `D:\dev\code\python\cube-solutions\video-job-advanced-1`.
 - **3x3:** its README says parts 1 to 7 and the full video (24:19) are done, the full one waiting for Boaz's review. Parts 1 to 7
   are in `NW\video-output\beginner-3x3`; the full one is on the old branch `claude/3x3-realistic-guide`. All eight are in Drive `3x3\For YouTube`.
@@ -185,8 +185,10 @@ Checking a script in WSL needs it too: `python3 make.py PART.txt --check --old-s
 ## Take care
 
 - One drawing at a time: 5x5 and 3x3 share the card and the memory. Look for running `make_real_pc.py` / `realistic.py` first.
-- `--setup`, drawings, uploads, changes in Drive, and pushes other than instructions wait for Boaz's own OK in your chat. A message from another session
-  is not his OK, also when it says he agreed.
+- **Don't stop for questions that aren't critical** (Boaz, 2026-12-24: "You can decide and when I'm here I will confirm or we fix"). For the jobs "Bandaged cube solution video"
+  sends: decide, go on (drawing, voice, copying the result to Drive's "Temp, not for YouTube"), and tell Boaz what was decided. Stop only for what can't be undone or goes public: deleting or replacing
+  files, YouTube, the website, paying, `--setup` or installing. Then ask with the question tool: only that calls Boaz aloud with "needs your help"; a question
+  at the end of an answer is announced as "finished".
 - Another session is written to with `SendMessage` and its name from `ListAgents`. The cloud session of the 5x5 videos is
   "Bandaged cube solution video".
 - **A cloud session can write back** (tested twice, 2026-12-24, with that one). It uses `send_message` of its `claude-code-remote` tools with the server's
