@@ -1,0 +1,9 @@
+== broken
+the real page: all finished
+a move left out in case 4: found {'finished': 42, 'the orange tile is not in its slot': 23}
+case 4 with the wrong turn: found {'finished': 42, 'the orange tile is not in its slot': 23}
+red outlines gone: found {'finished': 11, 'blocked': 54}
+case 2 gone: found {'finished': 59, 'in a circle': 6}
+case 11 gone: found {'finished': 61, 'no case fits': 4}
+cyan and purple mixed up: found {'finished': 14, 'the orange tile is not in its slot': 51}
+exit 0
