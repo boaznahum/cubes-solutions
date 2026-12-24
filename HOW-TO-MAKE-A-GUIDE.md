@@ -133,7 +133,8 @@ Tools, scripts and texts: `tools/<guide>/video/`, on `main`. All the principles:
 2. `make.py SCRIPT --check` checks every move; `stills.py` shows every scene in seconds.
 3. The drawn video. Boaz approves the story here.
 4. The realistic video: same script, voice and timing. Drawn here or on Boaz's Windows computer (`make_real_pc.py`; the session there starts with the skill `video-server`), never on GitHub Actions. A short sample first.
-5. The files of section 8.
+5. The Hebrew voice, one sound file per video (section 7). A video isn't finished without it (Boaz, 2026-12-24).
+6. The files of section 8.
 
 ## 7. English and Hebrew
 
@@ -141,9 +142,13 @@ Tools, scripts and texts: `tools/<guide>/video/`, on `main`. All the principles:
 |---|---|---|
 | Title, description, tags | yes | yes |
 | Subtitles | `.srt` | `.ytt`, because YouTube puts a Hebrew `.srt` on the left |
-| Voice | `af_heart`, a woman | being tried (`tools/bandaged-5x5/video/voice_he.py`); Boaz hasn't chosen a voice yet |
+| Voice | `af_heart`, a woman | Kore, a woman: a sound file of its own, `.m4a`, for YouTube's Hebrew audio track |
 
 - One text for voice and subtitles: the voice reads the subtitles.
+- **Every video needs both voices, and the voices are made on Boaz's computer** (Boaz, 2026-12-24), by the session `video-creation-hw-server`:
+  - English: `voice.py`, through `make.py`. Works there; how: `tools/local-machine-remote-control/STATE.md`.
+  - Hebrew: `tools/bandaged-5x5/video/voice_he.py VIDEO.mp4 HEBREW.srt OUT.m4a --voice Kore`, for every cube. It needs the Google key, which is only in the cloud now: until the key is on the computer too, a cloud session makes this file.
+- New words or new timing in a video: make its Hebrew voice again too, also the full video's.
 - The Hebrew description is the whole one: links, chapters, moves.
 - Hebrew words: slot = משבצת, case = מקרה, source = מקור, recipe = מתכון.
 - `tools/srt_to_ytt.py` makes the `.ytt`; `tools/youtube_description_he.py` makes the Hebrew description. Check the subtitles on the normal YouTube page, not in the Studio preview.
@@ -174,7 +179,7 @@ Drive is sorted by cube, and Boaz must see at once what to upload (Boaz, 2026-12
 | English subtitles, `.srt` | one per video |
 | Hebrew subtitles, `.ytt` | one per video |
 | Thumbnail | one per video |
-| Hebrew voice, `.m4a` (being tried) | one per video |
+| Hebrew voice, `.m4a` | one per video |
 
 - Five parts = five text files. When they are joined into one video, their texts are joined into one file too.
 - Tags: commas between them, no `#`, at most 500 characters for both languages together.
@@ -192,7 +197,7 @@ Drive is sorted by cube, and Boaz must see at once what to upload (Boaz, 2026-12
 - [ ] Shadow faces suggested where something is hidden
 - [ ] Colour and black-and-white cheat sheets
 - [ ] Realistic pictures
-- [ ] Videos: story, steps, full, each with the files of section 8
+- [ ] Videos: story, steps, full, each with the files of section 8, the Hebrew voice too
 
 Checks before every push:
 

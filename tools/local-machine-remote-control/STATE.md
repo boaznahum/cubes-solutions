@@ -76,7 +76,7 @@ on 2026-12-24: Ubuntu 24.04, 20 processors, 15 GB of memory, 932 GB free on its 
 - Good for: ffmpeg, the Linux-only shell scripts (`make_part.sh`, `make_real_all.sh`), work that splits over many processors, tools that are hard to
   install on Windows. Many small files are faster on its own disk (`~/`) than on `/mnt/d`.
 - **The English voice is made there** (`voice.py`, `af_heart`; first used 2026-12-24, on a 10-second clip), so it doesn't need the cloud any more. How: below.
-  The Hebrew voice stays in the cloud (its Google key is there).
+  The Hebrew voice, which every video needs, is to be made here too (Boaz, 2026-12-24). Not yet: its Google key is only in the cloud, so a cloud session makes it until then.
 - Not tried yet: drawing with Blender there with the card (Windows works, about 50 pictures a minute). Measure a small sample first; change over only if it is really faster or does something Windows can't.
 - It shares the card and the memory with Windows: still one drawing at a time.
 - It has no pip and no ffmpeg of its own: python packages go into a folder with Windows' pip, as `make_real_pc.py --setup` does. Ask Boaz before
