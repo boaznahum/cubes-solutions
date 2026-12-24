@@ -26,7 +26,7 @@ NODE_PATH=$(npm root -g) node test/browser.cjs [OUTDIR] [six photos]     # the w
 node test/light.mjs [six photos, raw]      # the same photos in other light: warm, cold, dark, bright
 ```
 
-GitHub runs all but the last two after every change of the guide or the app (`.github/workflows/bandaged-5x5-step2-app.yml`).
+GitHub runs all but the last three after every change of the guide or the app (`.github/workflows/bandaged-5x5-step2-app.yml`).
 
 ## When step 2 changes
 
