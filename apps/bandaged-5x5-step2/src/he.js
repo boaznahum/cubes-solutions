@@ -67,7 +67,7 @@ export const EXACT = {
   'The guide could not be read. Check your connection and open the page again.': 'לא ניתן לקרוא את המדריך. בדקו את החיבור לאינטרנט ופתחו את הדף שוב.',
   'The cubes could not be loaded. Check your connection and try again.': 'לא ניתן לטעון את הקוביות. בדקו את החיבור לאינטרנט ונסו שוב.',
   // the first screen
-  'Bandaged 5x5, step 2: guided': 'קוביית 5x5 חסומה, שלב 2: הדרכה',
+  'Bandaged 5x5, step 2: guided': 'קוביית 5x5 חסומה, שלב\u00a02: הדרכה',
   'Photograph your bandaged 5x5 and be guided through step 2, move by move, with voice and pictures.': 'מצלמים את קוביית ה-5x5 החסומה ומקבלים הדרכה בשלב 2, מהלך אחר מהלך, בקול ובתמונות.',
   'Take six photos, one of each face, in any order and any way round. Then follow the voice.': 'צלמו שש תמונות, אחת לכל פאה, בכל סדר ובכל כיוון. אחר כך עקבו אחרי הקול.',
   'The yellow layer must be done (': 'השכבה הצהובה צריכה להיות גמורה (', 'step 1': 'שלב 1',
@@ -126,7 +126,7 @@ export const PATTERNS = [
   [/^Front face (\d) of 4 · Dw position (\d) of 4$/, (_, a, b) => `פאה קדמית ${a} מתוך 4 · מצב Dw ${b} מתוך 4`],
   [/^Turn ((?:Dw|y)['2]?(?: (?:Dw|y)['2]?)*)$/, (_, m) => `מסובבים ${m}`],
   [/^(?:[UDFBLR]w?|[udfblry])['2]?\.?$/, m => m],                                 // a move
-  [/^(\d+) tiles not in place · (\d+) cases to play$/, (_, a, b) => `${OF(+a)} אריחים לא במקום · ${b} מקרים לפתרון`],
+  [/^(\d+) tiles not in place · (\d+) cases to play$/, (_, a, b) => `${OF(+a)} אריחים לא במקום · ${b} מקרים`],
   [/^(green|blue|grey) ([\d, ]+)$/, (_, c, n) => `${CHIP[c]} ${n}`],
   // photos and lost
   [/^(.*): this browser can't open the photo\. Use a JPG or PNG\.$/s, (_, f) => `${f}: הדפדפן לא יכול לפתוח את התמונה. השתמשו ב-JPG או ב-PNG.`],

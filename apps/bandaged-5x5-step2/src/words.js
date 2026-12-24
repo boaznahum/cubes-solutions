@@ -14,4 +14,4 @@ export function hebrew(text) {
 /** The text as it is said. */
 export const T = text => (lang === 'he' ? hebrew(text) : text);
 /** The text as it is shown: in Hebrew the moves keep their own direction, so that Dw' does not become 'Dw. */
-export const show = text => (lang === 'he' ? T(text).replace(/(?<![A-Za-z\d])(?:[UDFBLR]w?|[udfblry])['2]?(?: (?:[UDFBLR]w?|[udfblry])['2]?)*(?![A-Za-z\d])/g, m => `\u2066${m}\u2069`) : text);
+export const show = text => (lang === 'he' && text ? T(text).replace(/(?<![A-Za-z\d])(?:[UDFBLR]w?|[udfblry])['2]?(?: (?:[UDFBLR]w?|[udfblry])['2]?)*(?![A-Za-z\d])/g, m => `\u2066${m}\u2069`) : text);

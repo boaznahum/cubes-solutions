@@ -8,10 +8,14 @@
 <link rel="icon" href="../../guides/bandaged-5x5/img/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../guides/assets/style.css">
 <link rel="stylesheet" href="app.css">
+<script>
+// Hebrew is known before anything is drawn: the choice in the address (?lang=he), else the one that was kept
+{ let l = new URLSearchParams(location.search).get('lang'); try { l = l || localStorage.getItem('bandaged-step2-lang'); } catch { /* private window */ } if (l === 'he') { document.documentElement.lang = 'he'; document.documentElement.dir = 'rtl'; } }
+</script>
 </head>
 <body>
 <main>
-  <div class="crumb"><a href="../../guides/bandaged-5x5/#step2">← The guide<span id="guideStep">, step 2</span></a><span id="tools" hidden><button class="link" id="lostBtn">I'm lost</button><button class="link" id="again">Start again</button><button class="link" id="restart">New cube</button></span></div>
+  <div class="crumb"><a href="../../guides/bandaged-5x5/#step2">← The guide<span id="guideStep">, step 2</span></a><span id="tools" hidden><button class="link" id="lostBtn">I'm lost</button><button class="link" id="again">Start again</button><button class="link" id="restart">New cube</button></span><button class="link lang" id="lang"></button></div>
   <h1 id="name">Bandaged 5x5, step 2: guided</h1>
   <p class="notice" id="notice" hidden></p>
 
@@ -69,7 +73,7 @@
     <nav class="row" id="bar"><button id="back">Back</button><button id="pause">Pause</button><button id="next" class="go">Next</button></nav>
     </div>
     <p class="quiet" id="more"></p>
-    <p class="quiet"><button class="link" id="sound"></button></p>
+    <p class="quiet"><button class="link" id="sound"></button> <button class="link lang"></button></p>
   </section>
 </main>
 <script type="module" src="src/app.js"></script>
