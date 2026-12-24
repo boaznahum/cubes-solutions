@@ -14,6 +14,9 @@ const all = [...new Set(Object.entries(SAY).flatMap(([k, v]) => (typeof v === 's
 const file = t => createHash('sha256').update(t).digest('hex').slice(0, 10) + '.m4a';
 if (process.argv[2] === 'index') {
   const got = all.filter(t => fs.existsSync(new URL('voice/' + file(t), here)));
-  fs.writeFileSync(new URL('voice/index.json', here), JSON.stringify(Object.fromEntries(got.map(t => [t, file(t)])), null, 1));
+  // sentences that aren't used any more stay while their file is there: a phone may still have the old app for some minutes after an update
+  const index = new URL('voice/index.json', here), old = Object.entries(JSON.parse(fs.readFileSync(index, 'utf8'))).filter(([t, f]) => !all.includes(t) && fs.existsSync(new URL('voice/' + f, here)));
+  fs.writeFileSync(index, JSON.stringify(Object.fromEntries([...got.map(t => [t, file(t)]), ...old]), null, 1));
+  if (old.length) console.log(`${old.length} old sentences kept: delete their files at the next update`);
   console.log(`${got.length} of ${all.length} sentences have a clip`);
 } else console.log(all.map(t => [file(t), t, spoken(t)].join('\t')).join('\n'));

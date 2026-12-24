@@ -1,7 +1,7 @@
 // The whole page in a phone-size browser.  NODE_PATH=$(npm root -g) node test/browser.cjs [OUTDIR for pictures] [six photos, JPG]
 // A ready cube goes to the end in both ways, and voice and turns come one after the other; with photos: they are read, checked by the reader, and guided to the end.
 const { chromium, devices } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path');
-// PART=1..4: only that part, so that they can run at the same time (4: the photos). APP=DIR: another copy of the page (build/preview.py).
+// PART=1..5: only that part, so that they can run at the same time (4: the photos, 5: clips that are missing or fail). APP=DIR: another copy of the page (build/preview.py).
 const own = path.join(__dirname, '..'), APP = process.env.APP || own, root = APP === own ? path.join(own, '../..') : APP, [out, ...photos] = process.argv.slice(2), TYPE = { html: 'text/html', js: 'text/javascript', css: 'text/css', svg: 'image/svg+xml', json: 'application/json' };
 const server = http.createServer((q, r) => {
   let f = path.join(root, decodeURIComponent(q.url.split('?')[0])); if (f.endsWith('/')) f += 'index.html';
@@ -11,7 +11,8 @@ const server = http.createServer((q, r) => {
 (async () => {
   await new Promise(r => server.listen(0, r));
   const url = `http://localhost:${server.address().port}${APP === own ? '/apps/bandaged-5x5-step2/' : '/'}`, b = await chromium.launch(), c = await b.newContext(devices['iPhone 13']), p = await c.newPage(), errors = [];
-  p.on('pageerror', e => errors.push(e.message)); p.on('console', m => { if (m.type() === 'error' && !/404/.test(m.text())) errors.push(m.text()); });
+  // (ERR_FAILED: part 5 makes clips fail on purpose)
+  p.on('pageerror', e => errors.push(e.message)); p.on('console', m => { if (m.type() === 'error' && !/404|net::ERR_FAILED/.test(m.text())) errors.push(m.text()); });
   const shot = n => out && p.screenshot({ path: path.join(out, n + '.png'), fullPage: n[0] === '6' });
   // to the next step. While the page speaks Next is off: Pause first, then Next
   const next = () => p.evaluate(async () => {
@@ -46,6 +47,18 @@ const server = http.createServer((q, r) => {
     let back = 0; while (!(await p.locator('#lostNo').isDisabled())) { await p.click('#lostNo'); back++; }
     await shot('8-lost-start'); console.log(`lost: ${back} turns back to the start`); if (!back) errors.push('lost: nothing to go back to');
     await p.click('#lostYes'); await end('from the start again after being lost, step by step');
+  }
+  if (APP === own && await part('5')) {
+    // never two voices: a sentence that isn't in the list of clips, and a clip that doesn't load, are left to the subtitle; a clip that fails once is played
+    const list = JSON.parse(fs.readFileSync(path.join(APP, 'voice/index.json'), 'utf8')), first = 'This is the cube you chose.', second = 'The yellow face is on top, the blue face is in front.';
+    const asked = {}; delete list[first];
+    await p.route('**/voice/index.json', r => r.fulfill({ json: list }));
+    await p.route(`**/voice/${list[second]}`, r => { asked.second = (asked.second || 0) + 1; return asked.second === 1 ? r.abort() : r.fulfill({ contentType: 'audio/wav', body: wav }); });
+    await p.route('**/voice/' + list['Press Next to start.'], r => { asked.start = (asked.start || 0) + 1; return r.abort(); });
+    await p.goto(url); await choose(1); await p.waitForFunction(() => document.querySelector('#pause').textContent === 'Repeat', null, { timeout: 40000 });
+    const by = await p.evaluate(() => window.byPhone); console.log(`clips that are missing or fail: tried ${JSON.stringify(asked)}, by the phone's voice: ${by.length}`);
+    if (by.length || asked.second !== 2 || asked.start !== 2) errors.push('two voices');
+    await p.unroute('**/voice/index.json'); await p.unroute(`**/voice/${list[second]}`); await p.unroute('**/voice/' + list['Press Next to start.']); await p.goto(url);
   }
   if (await part('2')) {
     // the start: only the cube, then the tiles that are not in place, then clean again; it waits

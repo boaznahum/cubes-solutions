@@ -1,7 +1,9 @@
-// Says sentences one after the other: a recorded clip if there is one (voice/index.json: sentence -> file), else the phone's own voice.
+// Says sentences one after the other with recorded clips (voice/index.json: sentence -> file). Never two voices (Boaz, 2026-12-24): a clip that is
+// missing or doesn't load leaves its sentence to the subtitle. The phone's own voice speaks only when there are no clips at all, and then all of it.
 export class Voice {
   constructor(onSentence) { this.on = true; this.run = 0; this.clips = {}; this.audio = new Audio(); this.onSentence = onSentence; }
-  async load(url) { try { const r = await fetch(url); if (r.ok) { const base = url.replace(/[^/]*$/, ''); this.clips = Object.fromEntries(Object.entries(await r.json()).map(([t, f]) => [t, f.startsWith('data:') ? packed(f) : base + f])); } } catch { /* no clips: the phone's voice */ } }
+  async load(url) { try { const r = await fetch(url, { cache: 'no-cache' });      // always the newest list: an old one doesn't know the new sentences
+    if (r.ok) { const base = url.replace(/[^/]*$/, ''); this.clips = Object.fromEntries(Object.entries(await r.json()).map(([t, f]) => [t, f.startsWith('data:') ? packed(f) : base + f])); } } catch { /* no clips: the phone's voice */ } }
   /** Call from a tap: a phone lets a page speak only after one. */
   unlock() {
     this.audio.src = 'data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQIAAAAAAA=='; this.audio.play().catch(() => {});
@@ -14,8 +16,12 @@ export class Voice {
     const run = this.run, cut = new Promise(r => { this.cut = r; });
     for (const text of list) {
       this.onSentence(text);
-      const least = new Promise(r => setTimeout(r, this.on ? 0 : 900 + text.length * 45));      // no voice: time to read the subtitle
-      if (this.on) { if (!this.clips[text] || !(await this.clip(this.clips[text])) && run === this.run) await Promise.race([this.phone(text), cut]); }
+      const least = new Promise(r => this.on ? r() : read(text).then(r));
+      if (this.on) {
+        const src = this.clips[text];
+        if (!Object.keys(this.clips).length) await Promise.race([this.phone(text), cut]);
+        else if (!src || !(await this.clip(src)) && run === this.run && !(await this.clip(src)) && run === this.run) await Promise.race([read(text), cut]);      // a second try, then only the subtitle
+      }
       await Promise.race([least, cut]);
       if (run !== this.run) return false;
     }
@@ -34,6 +40,8 @@ export class Voice {
     });
   }
 }
+/** No voice: time to read the subtitle. */
+const read = text => new Promise(r => setTimeout(r, 900 + text.length * 45));
 /** A clip that is packed in the index itself (build/preview.py). */
 const packed = uri => URL.createObjectURL(new Blob([Uint8Array.from(atob(uri.split(',')[1]), c => c.charCodeAt(0))], { type: 'audio/mpeg' }));
 /** Written -> spoken: Fw' -> F W prime, r -> small R, Dw2 -> D W 2 */
