@@ -1,6 +1,6 @@
 # local-machine-remote-control: state
 
-State on 2026-12-23. For the next Claude session: read this first, then `CLAUDE.md`, then the README of the video you work on.
+State on 2026-12-24. For the next Claude session: read this first, then `CLAUDE.md`, then the README of the video you work on.
 
 ## What this project is
 
@@ -32,7 +32,7 @@ All under `D:\dev\code\python\`:
 
 | Folder | What | Branch, commit |
 |---|---|---|
-| `guide-video-render-remote-controlled` | **this project** | `claude/guide-video-render-remote-controlled`, a local branch that follows `main`: `git push origin HEAD:main` |
+| `guide-video-render-remote-controlled` | **this project** | `claude/local-machine-remote-control`, started from `main` on 2026-12-24, no videos in its history: `git push origin HEAD:main` |
 | `cubes-solutions-video` | main checkout; 5x5 videos (another session's) | `claude/affectionate-shannon-ic7x4a`, `aea1ca9` |
 | `cubes-video-venv` | Python 3.13 with bpy, pillow, numpy | not in git |
 | `cubes-video-out` | output of the 5x5 videos | not in git |
@@ -56,6 +56,8 @@ and texts. The videos are kept in Google Drive, not in git (Boaz): git ignores `
   step 2 videos were made again on 2026-12-23 (`b44f860`, `aea1ca9`). The full video (63:09) is `full\0 The full video.mp4`
   there, and in Boaz's Drive (`Realistic`) as "0 The full video.mp4". The version of 2026-12-22 is in the Drive trash since
   2026-12-23, under the name "0 The full video (new).mp4" (187 MB): Drive swapped the two when they were renamed.
+  All ten realistic videos (the full one and parts 1 to 9) are in that Drive folder since 2026-12-23. `part3-step2-short` is not:
+  it is in `cubes-video-out` and on the old branch `claude/affectionate-shannon-ic7x4a`.
 - **3x3:** its README says parts 1 to 7 and the full video (24:19) are done, the full one waiting for Boaz's review.
 - Checked from here: the length of the three videos of 2026-12-23, that they play without errors, and one picture. Nobody watched them through.
 - Joining the full video in WSL, which has no voice: `youtube.py OUTDIR full --real --old-sound`. The option is on
