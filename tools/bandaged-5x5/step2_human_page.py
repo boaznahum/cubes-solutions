@@ -260,7 +260,7 @@ def page():
 <div class="loop"><p><b>1. Colour:</b> <span class="green w">green</span>, then <span class="blue w">blue</span>, then <span class="grey w">grey</span>. Look only at the cases of this colour.</p>
 <div class="loop"><p><b>2. Side:</b> hold one side in front. Four sides: <code>y</code> turns the whole cube to the next one, yellow stays on top.</p>
 <div class="loop"><p><b>3. <code>Dw</code>:</b> keep that side in front and turn the bottom two layers. Four positions.</p>
-<div class="loop"><p><b>4. Source:</b> every long tile that is not in place yet and shows in front. Find its case, then check:</p>
+<div class="loop"><p><b>4. Source:</b> every long tile that is not in place yet, at the top or at the bottom, and shows in front. Find its case, then check:</p>
 <ul class="do"><li>Is the <span class="cy">cyan</span> slot free?</li>
 <li>Is the slot with the thin line free or occupied, as drawn?</li>
 <li>Is every <span class="rd">red</span> outline empty? Only a tile that lies exactly in it counts, not one that covers just one end.</li></ul>
