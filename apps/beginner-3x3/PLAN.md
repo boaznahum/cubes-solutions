@@ -1,0 +1,85 @@
+# The beginner 3x3 app: the plan
+
+Stage 1, 2026-12-24. The request: [`../PROMPT-beginner-3x3-app.md`](../PROMPT-beginner-3x3-app.md). What the first app taught: [`../HOW-TO-MAKE-AN-APP.md`](../HOW-TO-MAKE-AN-APP.md). Nothing of the app is written yet.
+
+**Boaz's answers:** none yet. They go here, with their date.
+
+## 1. The rules come from the guide's page
+
+**Marks in the guide's HTML.** They don't change how the page looks. A mark says which case it is and what the reader sees. **The moves are not in the mark:** the app takes them from the text that the reader sees, so there is no second copy that can go wrong.
+
+```html
+<li data-case="corner-front" data-at="DFR" data-white="F">White facing front: <code>D' R' D R</code>.</li>
+```
+
+30 marks: step 1 has 8, step 2 has 7, step 3 has 3, step 4a has 4, step 4b has 3, step 5 has 3, step 6 has 2. `tools/beginner-3x3/marks.py` puts them in, and checks each on `model.py`: do these moves do what the case says?
+
+**The rest is code** in `engine.js`: the order of the steps, "turn `U` until ...", "one at a time". Each step's words have a hash. A changed sentence fails a check until someone has looked at the code.
+
+**The engine can't cheat.** It gets the rules, the step we are in, and the 54 colours as they are now. It answers with one thing to do. It gets no cube that it can turn, so it can't try or look ahead. After every case it looks again.
+
+It must be told the step: in step 6 the bottom looks broken, and from the colours alone it would think that it is in step 1.
+
+## 2. Open choices
+
+Where the guide leaves a choice, the app needs one fixed answer. For choices 2 and 3 the order hardly matters: on 200 random cubes every way took 158 to 160 turns on average (`build/choices.py`). So the suggestion is always the one that is easiest to say.
+
+| | The guide says | Suggestion |
+| --- | --- | --- |
+| 1 | step 1: four edges "one at a time (white-blue, white-red, white-green, white-orange)" | this order; an edge that is right is skipped, and the app says so |
+| 2 | step 2: four corners "one at a time" | **first the place that is at the top front right now, then `y` to the next one** |
+| 3 | step 3: "find such an edge" on top | **look at the front, right, back, left; take the first with no yellow** |
+| 4 | step 3: a middle edge is stuck; which one, if several? | the same way round: the front right slot first, then `y` until a wrong one is there |
+| 5 | "turn `D` (or `U`, `E`, `y`) until ..." | the shorter way: `U'`, not `U` three times. Only step 6 always uses `U'`, as the guide says |
+| 6 | step 5: "see which way the other three must go round" | look at the front left corner: it belongs at the back right = anticlockwise; at the back left = clockwise |
+| 7 | step 5: no corner in place, "from any side" | as the cube is held now |
+| 8 | step 4b: how the cube is held | as it is held now |
+| 9 | the start | white on top, blue in front. If the white layer is done already: yellow on top |
+
+**Two choices about the guiding:**
+
+| | Suggestion |
+| --- | --- |
+| 10 | A solve is about 150 turns. One press of Next for each is a lot. **"Step by step": the first time a sequence comes, one turn for each Next. When it comes again, its turns are said and shown one after the other, and the app waits at the end.** Pause stops it anywhere |
+| 11 | Step 6: before the first corner the app says that the bottom will look broken, and shows it, so that nobody stops there |
+
+**Gaps in the guide:** none found. `model.py` solves 300 of 300 random cubes with it. One thing to know: in 4b, "swap, `U'`, swap, `U`" makes the reader turn `U` and at once `U'`, because the swap ends with `U`. The app plays it as it is written.
+
+## 3. The photos
+
+Six photos, any order, any way round, as in the first app. That is safe: of 500 scrambled cubes 497 fit in one way only, and of 500 with only the last layer left to solve 490 (`build/photo_ways.py`). For the rest the app never guesses: it shows the 2 to 4 cubes that fit and the reader taps theirs.
+
+"Is this your cube?": tap a square to change its colour. Then the check: each colour nine times, every piece once, and solvable. If not, say which: a square read wrong, or a piece put in wrong.
+
+## 4. The screens
+
+The same as in the first app: photos, ready cubes, four dots, "Is this your cube?", guiding, "I'm lost". New:
+
+- **At the top:** "Step 2 of 6: white corners, 3 of 4".
+- **Orange outline:** the piece we take now; it stays on it during the moves. **Cyan outline:** where it goes.
+- **Grey:** what doesn't matter yet, as in the guide's pictures.
+- **Hidden faces** float beside the cube, as in the first app.
+- **Ready cubes** also start late in the method (only step 6 left, only the yellow layer left), so that one step can be practised. The last one is the hardest. Together they use all 30 cases.
+
+## 5. The sentences
+
+Each is one sound file, about 130 in all; some 15 exist already in the first app. A sentence of explanation is said once, the second time shorter. Drafts:
+
+- **Start:** This is your cube. · The white face is on top, the blue face is in front. · Six steps, layer by layer. · Press Next to start.
+- **Every step:** Step 1: the white cross. · The goal: a white cross on top, and each edge fits the centre below it. · Grey pieces don't matter yet. · The white cross is done already. · Step 1 is done.
+- **1:** Now the white and blue edge: orange. · Its place is at the top front: cyan. · It is in the middle layer. · Turn the middle layer until the edge is in front. · Now turn the middle layer back. · It is at the bottom, white faces down.
+- **2:** Now the corner for the front right: white, red and green. · It is on top, but wrong. First we take it down. · Turn D until it is right below its place. · White is in front.
+- **3:** Turn the whole cube over, x2: yellow comes to the top. · This edge has no yellow. · Its front colour fits the centre now. · Its top colour is red: it goes to the right. · No edge on top without yellow: one is stuck. We lift it out.
+- **4a:** Look only at the four edges on top. · A line. · An L. · A dot. · Hold the line from left to right.
+- **4b:** Turn U until the right edge fits. · The back edge fits. · The back's edge is on the left. · Swap the front and left edges.
+- **5:** This corner is in its place: it stays. · The other three go anticlockwise. · No corner is in its place. We do the moves once, then one is.
+- **6:** From now on, don't turn the whole cube. · The bottom will look broken. That's expected: keep going. · Yellow is on the right: once. · Yellow is in front: twice. · The cube is solved.
+
+## 6. The order of the work
+
+1. **Plan** (this page), and Boaz's answers.
+2. **The solution:** marks, `page.js`, `engine.js`, `cube.js`; the stress test with a referee after every case, and spoiled rules that it must catch.
+3. **The guiding** with ready cubes, subtitles only. 4. **Boaz tries it.**
+5. **Photos,** with his real cube. He sends six photos of it, scrambled; they stay out of git.
+6. **The voice,** when the words are final: `video-creation-hw-server`, in its own folder `beginner-3x3-app-voice`.
+7. **The site,** when he says yes. The marks change the guide's page, so they go live only then too. 8. **Hebrew,** later.
