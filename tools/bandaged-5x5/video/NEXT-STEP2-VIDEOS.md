@@ -25,7 +25,7 @@ Then: the full video, the subtitles in both languages, the Hebrew voice, the cha
 
 ## Job 2: a new series, only step 2 cases on real cubes
 
-Boaz: "I want a special video only for step 2 cases even more then one video we will add cases when we find interesting one". The first video is about cubes where blue and grey cases are needed. Boaz's name for it: "bandaged 5x5 step 3 cases advanced 1"; ask whether it is step 2 before a title is made.
+Boaz: "I want a special video only for step 2 cases even more then one video we will add cases when we find interesting one". The first video is about cubes where blue and grey cases are needed. Its title (Boaz, 2026-12-24): "Bandaged 5x5, step 2 cases: advanced 1".
 
 The six cubes, easy to hard, are in `../step2_advanced_cubes.txt`: how many tiles are down, the start, every hold and case, and why the cube is interesting. More cubes: `python3 ../step2_advanced_cubes.py find`, add to `PICKS`, `write`, `check`. In 34,000 scrambled cubes none needed blue and grey together.
 
