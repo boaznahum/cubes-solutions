@@ -12,6 +12,9 @@
 #
 # A question sends two events: the second one within 30 seconds is skipped. Two sessions never speak at the same time.
 # The last calls are in ~/.claude/hooks/call-boaz.log.
+#
+# Boaz said "don't call me" for one task: make an empty file ~/.claude/hooks/quiet-SESSION_ID. The next "is finished" call of that session is
+# skipped and the file is deleted; questions and permissions still call.
 param([switch]$Quiet)
 
 $home_ = Join-Path $env:USERPROFILE '.claude'
@@ -41,6 +44,9 @@ $words = switch ("$($in.notification_type)$($in.tool_name)") {
     default           { $help }
 }
 if ($Quiet) { $words; exit 0 }
+
+$once = Join-Path $home_ "hooks\quiet-$id"
+if ($in.notification_type -eq 'idle_prompt' -and (Test-Path -LiteralPath $once)) { Remove-Item -LiteralPath $once; exit 0 }
 
 $one = New-Object System.Threading.Mutex($false, 'Local\call-boaz')
 try { $mine = $one.WaitOne(30000) } catch [System.Threading.AbandonedMutexException] { $mine = $true }

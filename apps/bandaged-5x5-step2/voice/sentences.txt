@@ -1,0 +1,139 @@
+57e9d2ac51.m4a	This is your cube.	This is your cube.
+021df52012.m4a	This is the cube you chose.	This is the cube you chose.
+3249251db8.m4a	The yellow face is on top, the blue face is in front.	The yellow face is on top, the blue face is in front.
+a670c9ae51.m4a	The yellow face is on top, the red face is in front.	The yellow face is on top, the red face is in front.
+3496c23196.m4a	The yellow face is on top, the green face is in front.	The yellow face is on top, the green face is in front.
+7ac2f86d98.m4a	The yellow face is on top, the orange face is in front.	The yellow face is on top, the orange face is in front.
+4b84a7f6ee.m4a	One long tile is not in place yet.	One long tile is not in place yet.
+f8e55ab019.m4a	2 long tiles are not in place yet.	2 long tiles are not in place yet.
+edcc02c340.m4a	3 long tiles are not in place yet.	3 long tiles are not in place yet.
+dcfcd4c5ed.m4a	4 long tiles are not in place yet.	4 long tiles are not in place yet.
+653fddf291.m4a	5 long tiles are not in place yet.	5 long tiles are not in place yet.
+a2fbee0046.m4a	6 long tiles are not in place yet.	6 long tiles are not in place yet.
+4670743f70.m4a	7 long tiles are not in place yet.	7 long tiles are not in place yet.
+7e2ceee5b5.m4a	8 long tiles are not in place yet.	8 long tiles are not in place yet.
+3cc0d2e963.m4a	It is at the top.	It is at the top.
+462b262a84.m4a	All of them are at the top.	All of them are at the top.
+46b5ad6f91.m4a	One at the top.	One at the top.
+802f167806.m4a	Two at the top.	Two at the top.
+fe23a3552f.m4a	Three at the top.	Three at the top.
+9f99d12c35.m4a	Four at the top.	Four at the top.
+9d5225094e.m4a	Five at the top.	Five at the top.
+dd5770b5b0.m4a	Six at the top.	Six at the top.
+8602d2d013.m4a	Seven at the top.	Seven at the top.
+b5dcac5184.m4a	It is at the bottom.	It is at the bottom.
+90b364be05.m4a	All of them are at the bottom.	All of them are at the bottom.
+4edd3b5d22.m4a	One at the bottom.	One at the bottom.
+c63a075ff1.m4a	Two at the bottom.	Two at the bottom.
+1251ab501b.m4a	Three at the bottom.	Three at the bottom.
+7e880f865f.m4a	Four at the bottom.	Four at the bottom.
+b8c9442a56.m4a	Five at the bottom.	Five at the bottom.
+ca31e85677.m4a	Six at the bottom.	Six at the bottom.
+dfd0d83ea9.m4a	Seven at the bottom.	Seven at the bottom.
+2bab24e316.m4a	We go over the cases one by one, until one fits. Green cases first.	We go over the cases one by one, until one fits. Green cases first.
+e7a1fcd14b.m4a	We go straight to the case that fits.	We go straight to the case that fits.
+de172a002d.m4a	We look only at the cases for the tiles in front, and skip the others.	We look only at the cases for the tiles in front, and skip the others.
+8d06b9be74.m4a	Press Next to start.	Press Next to start.
+ed4d02b0cf.m4a	Now only the green cases.	Now only the green cases.
+369d2a2906.m4a	Now only the blue cases.	Now only the blue cases.
+1486552da4.m4a	Now only the grey cases.	Now only the grey cases.
+86613f3976.m4a	Turn Dw: the bottom two layers.	Turn D W: the bottom two layers.
+c2bf304a5b.m4a	Turn Dw once more: the bottom is back where it was.	Turn D W once more: the bottom is back where it was.
+824c44a7a5.m4a	Then turn the whole cube, y: like U, so the right face comes to the front.	Then turn the whole cube, Y: like U, so the right face comes to the front.
+b3ea8f9b75.m4a	The blue face is in front now.	The blue face is in front now.
+44939da54c.m4a	The red face is in front now.	The red face is in front now.
+ef8b668807.m4a	The green face is in front now.	The green face is in front now.
+6b908f25d2.m4a	The orange face is in front now.	The orange face is in front now.
+e060a6ded9.m4a	No tile to check in front.	No tile to check in front.
+eafa949f19.m4a	There is one tile to check in front: orange.	There is one tile to check in front: orange.
+57af10b5e8.m4a	No tile in front is one for the blue cases.	No tile in front is one for the blue cases.
+74fb77d1e7.m4a	No tile in front is one for the grey cases.	No tile in front is one for the grey cases.
+d4ec98086f.m4a	There are two tiles to check in front. We take them one by one.	There are two tiles to check in front. We take them one by one.
+e2557cba35.m4a	There are three tiles to check in front. We take them one by one.	There are three tiles to check in front. We take them one by one.
+e3f640b28b.m4a	There are four tiles to check in front. We take them one by one.	There are four tiles to check in front. We take them one by one.
+d7234d35da.m4a	There are five tiles to check in front. We take them one by one.	There are five tiles to check in front. We take them one by one.
+223f41c8fe.m4a	There are six tiles to check in front. We take them one by one.	There are six tiles to check in front. We take them one by one.
+4cd00ed4db.m4a	The first tile: orange.	The first tile: orange.
+04e5c36403.m4a	Now the second tile: orange.	Now the second tile: orange.
+2dd9c442b3.m4a	Now the third tile: orange.	Now the third tile: orange.
+c41c0c3ee4.m4a	Now the fourth tile: orange.	Now the fourth tile: orange.
+8b4b92f1ed.m4a	Now the fifth tile: orange.	Now the fifth tile: orange.
+4206308b1d.m4a	Now the sixth tile: orange.	Now the sixth tile: orange.
+1f4752c793.m4a	Look at case 1.	Look at case 1.
+b62cc02079.m4a	Look at case 2.	Look at case 2.
+ad60e01cdf.m4a	Look at case 3.	Look at case 3.
+efced3f698.m4a	Look at case 4.	Look at case 4.
+602d5d286d.m4a	Look at case 5.	Look at case 5.
+ca6544e812.m4a	Look at case 6.	Look at case 6.
+a57dacc6d8.m4a	Look at case 7.	Look at case 7.
+833850b069.m4a	Look at case 8.	Look at case 8.
+5289c5cc5b.m4a	Look at case 9.	Look at case 9.
+29b9ef31c1.m4a	Look at case 10.	Look at case 10.
+07d848c2bd.m4a	Look at case 11.	Look at case 11.
+ddf047e199.m4a	Case 1 doesn't fit.	Case 1 doesn't fit.
+ca6d7f1cd8.m4a	Case 2 doesn't fit.	Case 2 doesn't fit.
+5fe926dc97.m4a	Case 3 doesn't fit.	Case 3 doesn't fit.
+b25e14a206.m4a	Case 4 doesn't fit.	Case 4 doesn't fit.
+6859a89537.m4a	Case 5 doesn't fit.	Case 5 doesn't fit.
+59f601eb74.m4a	Case 6 doesn't fit.	Case 6 doesn't fit.
+ada62ec4f8.m4a	Case 7 doesn't fit.	Case 7 doesn't fit.
+e0668906fe.m4a	Case 8 doesn't fit.	Case 8 doesn't fit.
+234d8b3dc3.m4a	Case 9 doesn't fit.	Case 9 doesn't fit.
+c49f65b3fd.m4a	Case 10 doesn't fit.	Case 10 doesn't fit.
+92a9a5052b.m4a	Case 11 doesn't fit.	Case 11 doesn't fit.
+ff2f3348ef.m4a	A tile stands in the cyan slot.	A tile stands in the cyan slot.
+b50d00ff2f.m4a	A tile stands in the purple slot.	A tile stands in the purple slot.
+a3e20e6b4d.m4a	The purple slot is empty.	The purple slot is empty.
+42fb50fc9c.m4a	A tile lies in a red outline.	A tile lies in a red outline.
+9eea3bc352.m4a	Case 1 fits.	Case 1 fits.
+4ba0d4d314.m4a	Case 2 fits.	Case 2 fits.
+97c975bb9e.m4a	Case 3 fits.	Case 3 fits.
+68b5831c14.m4a	Case 4 fits.	Case 4 fits.
+66d11cdc4b.m4a	Case 5 fits.	Case 5 fits.
+9b9acbf731.m4a	Case 6 fits.	Case 6 fits.
+6c5935813f.m4a	Case 7 fits.	Case 7 fits.
+d48e52bd3d.m4a	Case 8 fits.	Case 8 fits.
+e88af168b4.m4a	Case 9 fits.	Case 9 fits.
+22e56a8816.m4a	Case 10 fits.	Case 10 fits.
+b92afb31ec.m4a	Case 11 fits.	Case 11 fits.
+fe12823a7b.m4a	Standing, both are free.	Standing, both are free.
+182a0f4100.m4a	Standing, the opposite is free or occupied.	Standing, the opposite is free or occupied.
+df5bd4d0e9.m4a	Flat on white, both are free.	Flat on white, both are free.
+4d506703bb.m4a	Flat on white, the opposite is free or occupied.	Flat on white, the opposite is free or occupied.
+bfb8293638.m4a	Flat on white, another back slot is free.	Flat on white, another back slot is free.
+f44010b24e.m4a	Lying across, the opposite is free or occupied.	Lying across, the opposite is free or occupied.
+26f5e9d93f.m4a	Lying across, the back slot is free.	Lying across, the back slot is free.
+a2ba5b60be.m4a	Flat on yellow, the opposite is free.	Flat on yellow, the opposite is free.
+3d3f59b922.m4a	Standing.	Standing.
+ecfbde069a.m4a	Flat on yellow, the opposite is occupied.	Flat on yellow, the opposite is occupied.
+79f60b9ee4.m4a	Lying across.	Lying across.
+7b2b5b13dc.m4a	Turn the whole cube, y: like U, so the right face comes to the front.	Turn the whole cube, Y: like U, so the right face comes to the front.
+ec6c46d31d.m4a	Turn the whole cube twice, y2: the back face comes to the front.	Turn the whole cube twice, Y 2: the back face comes to the front.
+43237bb131.m4a	Turn the whole cube back, y': the left face comes to the front.	Turn the whole cube back, Y prime: the left face comes to the front.
+935baa918e.m4a	Turn Dw2: the bottom two layers, twice.	Turn D W 2: the bottom two layers, twice.
+34e25fb56d.m4a	Turn Dw': the bottom two layers, the other way.	Turn D W prime: the bottom two layers, the other way.
+10c302e469.m4a	The cube is held right already.	The cube is held right already.
+89a2a60824.m4a	Now do the moves.	Now do the moves.
+dac3b16d3f.m4a	Dw2.	D W 2.
+6b8000d82e.m4a	r2.	small R 2.
+36255b1396.m4a	l2.	small L 2.
+2159771579.m4a	r.	small R.
+5c42938ce5.m4a	r'.	small R prime.
+93642e5461.m4a	l'.	small L prime.
+a12519bdc2.m4a	l.	small L.
+b75a2b8967.m4a	Fw.	F W.
+87486c2713.m4a	d.	small D.
+d88b5969b5.m4a	Fw'.	F W prime.
+7fd638abd1.m4a	d'.	small D prime.
+0c0c42229b.m4a	Fw2.	F W 2.
+7016fddef7.m4a	Rw.	R W.
+a08210a833.m4a	f'.	small F prime.
+6182e95ad8.m4a	Rw'.	R W prime.
+bee3b1bc6b.m4a	Lw'.	L W prime.
+5980a792ab.m4a	f.	small F.
+1aae57ea98.m4a	Lw.	L W.
+7fe4cfa834.m4a	Lw2.	L W 2.
+74003680bd.m4a	Rw2.	R W 2.
+c07624a83b.m4a	Good. Start again with green.	Good. Start again with green.
+d751e6c9e0.m4a	All eight long tiles are up. Step 2 is done.	All eight long tiles are up. Step 2 is done.
+003404a3c4.m4a	The guide has no case for this cube.	The guide has no case for this cube.

@@ -1,6 +1,7 @@
 """What YouTube needs beside each video: one text file (title, description with links and chapters, tags, script), and subtitles.
 
     python3 youtube.py OUTDIR [part8-step6b ...]     # all nine parts, or these
+    python3 youtube.py OUTDIR step2-advanced-1       # a video beside the nine (EXTRA)
     python3 youtube.py OUTDIR full                   # all nine joined: the video, its text and its subtitles
     python3 youtube.py OUTDIR full --real            # the same with the realistic videos (PART-real.mp4)
     python3 youtube.py OUTDIR full --real --old-sound     # on a computer without the voice (FFMPEG=... if it isn't on the PATH)
@@ -48,6 +49,10 @@ PARTS = [
     ("part9-step6c", "9 Step 6c, the last centres", "step 6c, the last centres", "step6c",
      "The last small centres, one side face at a time, until the cube is solved."),
 ]
+# Beside the nine: made by name only, not in the full video.
+EXTRA = [("step2-advanced-1", "Step 2 cases, advanced 1", "step 2 cases, advanced 1", "step2",
+          "The cases of step 2 that come up less often: blue (case 9) and grey (cases 10 and 11). Six real cubes, from easy "
+          "to hard, with the search for the cases and the reasons why a case doesn't fit. For you if you know step 2.")]
 MORE = {"step5": [("The 3x3 beginner guide (its steps 3 to 6)", "https://boaznahum.github.io/cubes-solutions/guides/beginner-3x3/")]}
 
 
@@ -77,7 +82,7 @@ def step2_words():
     return ["", "The recipe, the same for every case", "1. Colour: green, then blue, then grey.",
             "2. Side: hold one side in front, yellow on top. y turns to the next side.", "3. Dw: four positions of the bottom two layers.",
             "4. Source: every long tile that is down and shows in front. Does its case fit?",
-            "Three checks: Cyan: free? Thin line: as drawn? Red: all empty?", "It fits: do the moves, and start again with green.",
+            "Three checks: Cyan: free? Purple: free? Red: all empty?", "It fits: do the moves, and start again with green.",
             "", "The cases: moves / mirror moves",
             *[f"{a['num']} ({a['colour']}) {a['title']}: {a['moves']} / {b['moves']}" for a, b in cases],
             "", "Every case in the guide", *links.strip().split("\n"),
@@ -97,7 +102,8 @@ def script(log, start=0):
                     "do": f"    Moves: {w}\n"}[cmd] for t, cmd, w in log)
 
 
-FULL = [(p[0] + "-short",) + p[1:] if p[0] == "part3-step2" else p for p in PARTS]      # step2_short.py: without its opening and "More cubes"
+FULL = [((p[0] + "-short") if p[0] == "part3-step2" else "full-" + p[0],) + p[1:] for p in PARTS]
+# step2_short.py: step 2 without its opening and "More cubes"; full_parts.py: the others with the voice Umbriel
 GUIDE = [f"The written guide, with every picture: {URL}", f"Cheat sheet to print: {URL}cheat-sheet.html"]
 TAGS = "#cube #bandagedcube #5x5cube"
 VIDEO_TAGS = "bandaged cube, bandaged 5x5, 5x5 cube, cube solving, puzzle tutorial, how to solve, twisty puzzle"     # YouTube's Tags box
@@ -120,7 +126,7 @@ def one(part):
     if anchor:
         lines.insert(3, f"This step in the guide: {URL}#{anchor}")
     lines += [f"{a}: {b}" for a, b in MORE.get(anchor, [])]
-    if name == "part3-step2":
+    if anchor == "step2":
         lines += step2_words()
     if len(chapters) >= 3:
         lines += ["", "Chapters of this video", *[f"{clock(t)} {w}" for t, w in chapters]]
@@ -172,5 +178,5 @@ if __name__ == "__main__":
         if ONLY == ["full"]:
             print(full(pool.map(timed, FULL, chunksize=1)))
         else:
-            for ln in pool.imap(one, [p for p in PARTS if not ONLY or p[0] in ONLY], chunksize=1):
+            for ln in pool.imap(one, [p for p in PARTS + EXTRA if p[0] in (ONLY or [q[0] for q in PARTS])], chunksize=1):
                 print(ln)

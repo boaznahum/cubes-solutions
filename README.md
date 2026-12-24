@@ -44,6 +44,10 @@ guides/                     the puzzle guides website
     model.py                computer model + asserts for every sequence on the page
     figures.py              draws the pictures into img/
     img/                    icon.svg (64x64, for the menu), photo.png (background removed), and the generated *.svg pictures
+apps/                       web pages that do something with a guide
+  HOW-TO-MAKE-AN-APP.md     what was learned from the first app: read it before you make another one
+  PROMPT-beginner-3x3-app.md  the first message for the session that makes the beginner 3x3 app
+  bandaged-5x5-step2/       reads a bandaged 5x5 from six photos and guides through step 2 (see its README)
 tools/                      working scripts that are not part of the website
   polaris-cube/             searches and drawings for the Polaris Cube (see its README)
   bandaged-5x5/photos/      Boaz's photos of his bandaged 5x5 (resized, no EXIF)

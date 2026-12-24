@@ -14,13 +14,14 @@ DRIVE = os.environ.get("CUBE_DRIVE", r"G:\My Drive\Puzzles\Cubic-Solvig\My-Video
 TOOLS = os.path.dirname(os.path.abspath(__file__))
 YOUTUBE, KEEP = "For YouTube", os.path.join("Temp, not for YouTube", "Needed by the tools, keep")
 PARTS = [".mp4", ", thumbnail.png"] + [f", {lang} {what}" for lang, what in (
-    ("English", "text.txt"), ("English", "subtitles.srt"), ("Hebrew", "text.txt"), ("Hebrew", "subtitles.ytt"), ("Hebrew", "voice.m4a"))]
+    ("English", "title, description, tags.txt"), ("English", "subtitles.srt"), ("Hebrew", "title, description, tags.txt"), ("Hebrew", "subtitles.ytt"), ("Hebrew", "voice.m4a"))]
 CUBES = {                    # folder in Drive: (folder in tools/, {folder of a video: its name for the tools}, drawn videos needed too)
     "Bandaged Cube": ("bandaged-5x5", {
         "0 The full video": None, "1 The story": "part1-story", "2 Step 1, the yellow layer": "part2-step1",
         "3 Step 2, the long tiles up": "part3-step2", "4 Step 3, the long tiles home": "part4-step3",
         "5 Step 4, the yellow centres": "part5-step4", "6 Step 5, finish the 3x3": "part6-step5", "7 Step 6a, the side edges": "part7-step6a",
-        "8 Step 6b, the white edges": "part8-step6b", "9 Step 6c, the last centres": "part9-step6c"},
+        "8 Step 6b, the white edges": "part8-step6b", "9 Step 6c, the last centres": "part9-step6c",
+        "Step 2 cases, advanced 1": None},
         ["part3-step2-short.mp4", "part3-step2-short-real.mp4"]),
     "3x3": ("beginner-3x3", {
         "0 The full video": None, "1 The story": "part1-story", "2 Step 1, the white cross": "part2-step1",
@@ -38,11 +39,23 @@ def needed(cube):
     return pairs + [(os.path.join(DRIVE, cube, KEEP, n), os.path.join(here, n)) for n in names]
 
 
+def there(path):
+    """Is the file in Drive? A new file can show on the disk as "name (1).srt" while an old one of its name is in the trash."""
+    base, end = os.path.splitext(path)
+    return os.path.exists(path) or os.path.exists(f"{base} (1){end}")
+
+
+def parts(cube):
+    """The files of every video; a Hebrew thumbnail too where the guide has them (tools/thumb_he.py)."""
+    pictures = os.path.join(TOOLS, CUBES[cube][0], "video", "thumbnails")
+    return PARTS + [", Hebrew thumbnail.png"] * any(f.endswith("-he.png") for f in os.listdir(pictures))
+
+
 def check():
     bad = 0
     for cube, (_, videos, _) in CUBES.items():
-        want = [os.path.join(DRIVE, cube, YOUTUBE, v, v + p) for v in videos for p in PARTS]
-        lost = [f for f in dict.fromkeys(want + [a for a, _ in needed(cube)]) if not os.path.exists(f)]
+        want = [os.path.join(DRIVE, cube, YOUTUBE, v, v + p) for v in videos for p in parts(cube)]
+        lost = [f for f in dict.fromkeys(want + [a for a, _ in needed(cube)]) if not there(f)]
         other = [a for a, b in needed(cube) if os.path.exists(a) and os.path.exists(b) and os.path.getsize(a) != os.path.getsize(b)]
         print(f"{cube}: {len(videos)} videos;", "everything is there" if not lost + other else "")
         for f in lost:

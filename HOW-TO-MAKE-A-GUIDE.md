@@ -141,6 +141,7 @@ Tools, scripts and texts: `tools/<guide>/video/`, on `main`. All the principles:
 | | English | Hebrew |
 |---|---|---|
 | Title, description, tags | yes | yes |
+| Thumbnail | `thumb.py` | `tools/thumb_he.py`, from the English one: Hebrew words, the cube before the step on the right, the arrow to the left |
 | Subtitles | `.srt` | `.ytt`, because YouTube puts a Hebrew `.srt` on the left |
 | Voice, new videos (Boaz, 2026-12-24) | Umbriel, a man (Google): `voice Umbriel` in the script | Umbriel too: a sound file of its own, `.m4a`, for YouTube's Hebrew audio track |
 | Voice, videos finished before that; they stay as they are for now | `af_heart`, a woman | Kore, a woman |
@@ -151,6 +152,7 @@ Tools, scripts and texts: `tools/<guide>/video/`, on `main`. All the principles:
   - Hebrew: `tools/bandaged-5x5/video/voice_he.py VIDEO.mp4 HEBREW.srt OUT.m4a --voice Umbriel`, for every cube. The Google key it needs is on Boaz's computer since 2026-12-24 (how to run it there: `tools/local-machine-remote-control/STATE.md`), and in the cloud. The key is never in git, in Drive or in a chat.
 - New words or new timing in a video: make its Hebrew voice again too, also the full video's.
 - The Hebrew description is the whole one: links, chapters, moves.
+- The Hebrew thumbnail goes in YouTube Studio, on the video's Languages page, beside the Hebrew audio: add the audio first. (From guides on the web, not tried yet; not every channel has it.)
 - Hebrew words: slot = משבצת, case = מקרה, source = מקור, recipe = מתכון.
 - `tools/srt_to_ytt.py` makes the `.ytt`; `tools/youtube_description_he.py` makes the Hebrew description. Check the subtitles on the normal YouTube page, not in the Studio preview.
 
@@ -168,18 +170,19 @@ Drive is sorted by cube, and Boaz must see at once what to upload (Boaz, 2026-12
     Needed by the tools, keep/       what a new video is made from (the 5x5's drawn videos with the voice); don't delete
 ```
 
-- A file's name starts with its video's: `1 The story.mp4`, `1 The story, English text.txt`, `..., English subtitles.srt`, `..., Hebrew text.txt`, `..., Hebrew subtitles.ytt`, `..., Hebrew voice.m4a`, `..., thumbnail.png`.
+- A file's name starts with its video's: `1 The story.mp4`, `1 The story, English title, description, tags.txt`, `..., English subtitles.srt`, `..., Hebrew title, description, tags.txt`, `..., Hebrew subtitles.ytt`, `..., Hebrew voice.m4a`, `..., thumbnail.png`, `..., Hebrew thumbnail.png`.
 - One version of each file. A new one replaces the old one; no "(new)" or "(1)" in a name. Not final yet: it goes in Temp.
 - `python tools/drive_videos.py` (on Boaz's computer) says what is missing; with `restore` it brings the videos back to a new folder. Run it after every change in Drive. A new cube is added to its list.
 
 | File | How many |
 |---|---|
 | The video, `.mp4` | one |
-| English text, `.txt`: title, description with links and chapters, tags | one per video |
-| Hebrew text, `.txt`: the same | one per video |
+| `..., English title, description, tags.txt`: title, description with links and chapters, tags. The name says what is in it, so that Boaz finds it (Boaz, 2026-12-24) | one per video |
+| `..., Hebrew title, description, tags.txt`: the same in Hebrew | one per video |
 | English subtitles, `.srt` | one per video |
 | Hebrew subtitles, `.ytt` | one per video |
-| Thumbnail | one per video |
+| Thumbnail, English | one per video |
+| Thumbnail, Hebrew (Boaz, 2026-12-24; the 3x3 has none yet) | one per video |
 | Hebrew voice, `.m4a` | one per video |
 
 - Five parts = five text files. When they are joined into one video, their texts are joined into one file too.
