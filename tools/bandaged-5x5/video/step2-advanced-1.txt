@@ -47,8 +47,8 @@ wait 1
 title Cube 1: two tiles down, and nothing green fits
 note
 show step2 adv1-1
-alone
 board 1 green
+alone
 text Cube 1. Two tiles are down.|Start with green, this side in front.
 outline tiles down
 wait 1
@@ -108,8 +108,8 @@ wait 1
 
 title Cube 2: after blue, look at all the tiles
 show step2 adv1-2
-alone
 board 1 green
+alone
 text Cube 2. Again two tiles are down.
 outline tiles down
 wait 1
@@ -174,8 +174,8 @@ wait 1
 
 title Cube 3: blue, and blue again
 show step2 adv1-3
-alone
 board 1 green
+alone
 text Cube 3, the hardest one here. Four tiles are down.
 outline tiles down
 wait 1
@@ -288,8 +288,8 @@ wait 1
 
 title Cube 4: grey, one up and one down
 show step2 adv1-4
-alone
 board 1 green
+alone
 text Cube 4. Three tiles are down.
 outline tiles down
 wait 1
@@ -352,8 +352,8 @@ wait 1
 
 title Cube 5: two tiles up with one move
 show step2 adv1-5
-alone
 board 1 green
+alone
 text Cube 5. Four tiles are down.
 outline tiles down
 wait 1
@@ -421,8 +421,8 @@ wait 1
 
 title Cube 6: the rarest case
 show step2 adv1-6
-alone
 board 1 green
+alone
 text Cube 6. Five tiles are down.
 outline tiles down
 wait 1

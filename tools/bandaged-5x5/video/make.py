@@ -767,6 +767,7 @@ def blank(**more):
 def play(emit):
     sc = blank()
     speed, secs, last, quiet = 0.6, 0.0, None, 0.0      # quiet: when the voice has finished its text
+    new_cube = False
     SAID.clear()
     LOG.clear()
     speaker, shown, put = VOICE, [None], emit
@@ -862,7 +863,8 @@ def play(emit):
             secs += film(emit, 0.6, fade(before, last))
         elif cmd in ("cube", "match", "nofit", "alone"):      # see match(); alone: no picture beside the cube
             secs = finish()
-            before = frame(sc)
+            before = (new_cube and shown[0]) or frame(sc)      # a new cube fades in from the last picture shown
+            new_cube = False
             sc["moves"], sc["extra"], sc["big"], sc["row"], sc["case"] = [], (), (), (), None
             if cmd == "cube":
                 name, _, cid = arg.partition(" ")
@@ -915,6 +917,8 @@ def play(emit):
             last = frame(sc) if emit else None
         elif cmd == "show":
             sc["state"], sc["moves"], sc["extra"], sc["marks"], sc["arrows"] = start(arg), [], (), (), ()
+            if sc["board"]:                # the next cube of step 2: the words of the last one go away with it
+                sc["text"], new_cube = "", True
             sc["big"], sc["row"], sc["case"], sc["new"] = (), (), None, () if sc["board"] else sc["new"]
         elif cmd == "speed":
             speed = float(arg)
