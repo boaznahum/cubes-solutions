@@ -39,11 +39,17 @@ def needed(cube):
     return pairs + [(os.path.join(DRIVE, cube, KEEP, n), os.path.join(here, n)) for n in names]
 
 
+def there(path):
+    """Is the file in Drive? A new file can show on the disk as "name (1).srt" while an old one of its name is in the trash."""
+    base, end = os.path.splitext(path)
+    return os.path.exists(path) or os.path.exists(f"{base} (1){end}")
+
+
 def check():
     bad = 0
     for cube, (_, videos, _) in CUBES.items():
         want = [os.path.join(DRIVE, cube, YOUTUBE, v, v + p) for v in videos for p in PARTS]
-        lost = [f for f in dict.fromkeys(want + [a for a, _ in needed(cube)]) if not os.path.exists(f)]
+        lost = [f for f in dict.fromkeys(want + [a for a, _ in needed(cube)]) if not there(f)]
         other = [a for a, b in needed(cube) if os.path.exists(a) and os.path.exists(b) and os.path.getsize(a) != os.path.getsize(b)]
         print(f"{cube}: {len(videos)} videos;", "everything is there" if not lost + other else "")
         for f in lost:
