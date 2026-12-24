@@ -23,7 +23,7 @@ runs the skill `.claude/skills/video-server/SKILL.md`, which reads all this and 
 Only one session does the image processing on this computer (Boaz, 2026-12-23). Any session can continue the project, but
 one takes over from the other; they never draw side by side.
 
-**Serving now: nobody** (free since 2026-12-24, 14:45).
+**Serving now: nobody** (free since 2026-12-24, 18:40).
 
 - To take over: `git fetch`, read this line on `origin/main`, and check that no `make_real_pc.py` or `realistic.py` is running.
   If it is free, write your session's name and the date here, commit and push. If the push is refused, read the line again.
@@ -160,6 +160,8 @@ Checking a script in WSL needs it too: `python3 make.py PART.txt --check --old-s
   (not compressed: they are PNG), and compare it with the pictures before it replaces the old one. Both are in the cloud at
   their full size (checked 2026-12-24).
 - One version of each file. Folder and file names: `HOW-TO-MAKE-A-GUIDE.md`, section 8.
+- A " (1)" in a name on `G:` only means that the old file of that name is in the trash; in Drive itself the name is right (so says "Bandaged cube solution video", 2026-12-24).
+  `drive_videos.py` then says "missing" for it.
 - Replacing a file: deleting the old one and at once giving the new one its name makes Drive swap the two; the old video then lies in the trash under
   the *new* file's name. Keep a local copy of the old one until you see it in the trash (`trashed = true`).
 
@@ -168,15 +170,18 @@ Checking a script in WSL needs it too: `python3 make.py PART.txt --check --old-s
 - **5x5:** nothing is running. The full video (63:09) and parts 1 to 9, all realistic, are in Drive `Bandaged Cube\For YouTube` since 2026-12-23,
   fully uploaded; the finished parts are also beside the scripts. `part3-step2-short` (18:54, the step 2 inside the full video) is
   in Drive too, in `Needed by the tools, keep`, with the ten drawn videos. The full video of 2026-12-22 is in the Drive trash (187 MB, "0 The full video (new).mp4") until about 2027-01-22.
-- **To do: the 5x5's step 2 video is made again** (Boaz, 2026-12-24: "today we will regenerate step 2"). **Wait for the instructions of
-  "Bandaged cube solution video"** (cloud), not of "step 2 bandaged" (Boaz, 2026-12-24); don't start before they come. The plan is on `main`: `tools/bandaged-5x5/video/NEXT-STEP2-VIDEOS.md` (two jobs: step 2 and the
-  full video again; then a new series "step 2 cases: advanced 1"). By it, "Bandaged cube solution video" writes the scripts and this server draws; Boaz looks at
-  the script and stills first, then the drawn video, and says yes before the realistic one. Why: the guide's step 2 changed after the video was made (2026-12-23, and its cases again on
-  2026-12-24), so `part3-step2.txt` doesn't fit it any more: `make.py part3-step2.txt --check` stops with "case 2-R: the cube breaks", `sample-step2.txt` with
-  "not the moves of case 1-R". Steps 1 and 3 pass. So: first the new script, then `step2_script_check.py`, `--check`, stills, video. The new full video
-  speaks with Umbriel in all its parts (Boaz, 2026-12-24), so the other parts are put together again too, with new timing, subtitles and Hebrew voice. The full video, its subtitles and texts come after it.
+- **The new step 2 video is made** (2026-12-24): `part3-step2-new-real.mp4`, 23:32, 84,650,552 bytes, for the guide's new case order and purple marks. Checked: decodes, sound equal to the approved one, a frame every
+  12 seconds looked at. In `NW\video-output\bandaged-5x5` and Drive `Temp, not for YouTube`; with Boaz's yes it also replaced the old one in `For YouTube\3 Step 2, the long tiles up`. The old one is kept as `part3-step2-real.mp4` in `NW\video-output\bandaged-5x5`.
+  - From commit `2e2fd53` of `claude/affectionate-shannon-ic7x4a` in `video-job-advanced-1`, with its script copied to `part3-step2-new.txt`: another name, so nothing old is written over. Only 72 of its 1,747 pictures
+    were new, so it took 7 minutes. `make_real_pc.py` says "is there already" for a name that is finished, also when the script has changed: a new name or `--again` is needed.
+  - The approved sound came in two parts (the connector's size limit): `part3-step2.sound-only.mp4.part0` and `.part1`, joined with `cat`.
+- **The new full 5x5 video is made** (2026-12-24): 63:02, 223,551,347 bytes, Umbriel in all parts, the new step 2 inside. In `NW\video-output\bandaged-5x5\full-new`, and in Drive `Temp, not for YouTube` as
+  `0 The full video, new.mp4` (+ `.srt`, `.txt`). Checked: equal to its nine parts frame by frame, decodes, a frame every 42 seconds looked at. With Boaz's yes it replaced the old one in `For YouTube\0 The full video`, with the new Hebrew voice; the old video and voice are kept in `full\`. Boaz hasn't said yet that they watched it.
+  - From commit `021f145` of `claude/affectionate-shannon-ic7x4a`: scripts `full-part*.txt` and `part3-step2-short.txt`, sound from that session (`full-sound.tar`). 35 minutes for all, 1,650 new pictures (parts 1 and 2 only).
+  - The old short step 2 is `part3-step2-short-old-real.mp4`. The scripts on `main` are still the old ones; the new ones are on that branch.
+  - `join_check.py` needs `ffmpeg` on the PATH: in WSL, `mkdir -p /tmp/ffbin; ln -sf $FFMPEG /tmp/ffbin/ffmpeg; export PATH=/tmp/ffbin:$PATH`.
 - **New series "step 2 cases: advanced 1"** (goes before the new step 2 video): `step2-advanced-1-real.mp4` is made (2026-12-24): 15:45, 65,320,988 bytes, 2,463 pictures, 65 minutes in all.
-  Checked: decodes, sound equal to the one Boaz approved, a frame every 10 seconds looked at. **Boaz hasn't seen it yet.** In `NW\video-output\bandaged-5x5` and Drive `Bandaged Cube\Temp, not for YouTube`, with
+  Checked: decodes, sound equal to the one Boaz approved, a frame every 10 seconds looked at. **Boaz: "It is beautiful"** (2026-12-24). The final one, with all its 7 files, is in Drive `Bandaged Cube\For YouTube\Step 2 cases, advanced 1` (same SHA-256); not on YouTube yet. Copies in `NW\video-output\bandaged-5x5` and Drive `Bandaged Cube\Temp, not for YouTube`, with
   `sample-advanced-1-real.mp4`. "Bandaged cube solution video" makes the subtitles, chapters and descriptions. The code is only on the branch `claude/affectionate-shannon-ic7x4a`; the worktree
   `D:\dev\code\python\cube-solutions\video-job-advanced-1` (commit `2783cc5`) is kept for corrections.
   - The sound came from the cloud session as `step2-advanced-1.sound-only.mp4` (Drive Temp), copied beside the script as `step2-advanced-1.mp4`. Don't make a voice again for a video whose
@@ -190,9 +195,10 @@ Checking a script in WSL needs it too: `python3 make.py PART.txt --check --old-s
 
 - One drawing at a time: 5x5 and 3x3 share the card and the memory. Look for running `make_real_pc.py` / `realistic.py` first.
 - **Don't stop for questions that aren't critical** (Boaz, 2026-12-24: "You can decide and when I'm here I will confirm or we fix"). For the jobs "Bandaged cube solution video"
-  sends: decide, go on (drawing, voice, copying the result to Drive's "Temp, not for YouTube"), and tell Boaz what was decided. Stop only for what can't be undone or goes public: deleting or replacing
-  files, YouTube, the website, paying, `--setup` or installing. Then ask with the question tool: only that calls Boaz aloud with "needs your help"; a question
-  at the end of an answer is announced as "finished".
+  sends: decide, go on (drawing, voice, copying the result to Drive's "Temp, not for YouTube"), and tell Boaz what was decided. **Replacing a video in
+  Drive, `For YouTube` too, isn't critical** when the old file is kept on this computer: do it, and tell Boaz (they said so twice on 2026-12-24, after two such questions had cost them hours). Stop only for what really
+  can't be undone or goes public: deleting the only copy of something, YouTube, the website, paying, installing. Then finish all other work first, and ask with the question tool: it calls Boaz
+  aloud with "needs your help", but the session stands still until they answer. A question at the end of an answer is only announced as "finished".
 - Another session is written to with `SendMessage` and its name from `ListAgents`. The cloud session of the 5x5 videos is
   "Bandaged cube solution video".
 - **A cloud session can write back** (tested twice, 2026-12-24, with that one). It uses `send_message` of its `claude-code-remote` tools with the server's
