@@ -1332,3 +1332,348 @@ Green again. No green case fits on this side,|nor on the next. We go on to the t
 
 Back to green. Another tile lies across:|case 6, the mirror.
 חזרה לירוק. אריח אחר שוכב לרוחב:|מקרה 6, תמונת הראי.
+
+This video is about the cases that come up less often:|blue, case 9, and grey, cases 10 and 11.
+הסרטון הזה הוא על המקרים שמופיעים פחות:|כחול, מקרה 9, ואפור, מקרים 10 ו-11.
+
+It is for you if you know step 2 from the guide.|Here are six real cubes, from easy to hard.
+הוא מתאים למי שמכיר את שלב 2 מהמדריך.|הנה שש קוביות אמיתיות, מהקל אל הקשה.
+
+The recipe and all the cases are in the written guide.|The link is under this video.
+המתכון וכל המקרים נמצאים במדריך הכתוב.|הקישור מתחת לסרטון.
+
+Four loops: the colour, the side, Dw, the source.|Go through its cases from the top. Take the first that fits.
+ארבע לולאות: הצבע, הצד, Dw, המקור.|עוברים על המקרים שלו מלמעלה, ולוקחים את הראשון שמתאים.
+
+After every case, start again with green.
+אחרי כל מקרה מתחילים שוב בירוק.
+
+So blue comes only when no green case fits, on any side.|And grey only when no blue case fits either.
+לכן כחול בא רק כששום מקרה ירוק לא מתאים, בשום צד.|ואפור רק כשגם שום מקרה כחול לא מתאים.
+
+Orange is the tile that the moves take.|Cyan is the free slot. The tile goes there.
+בכתום האריח שזז.|בתכלת המשבצת הפנויה שאליה הוא הולך.
+
+Red: a long tile that lies exactly there blocks the moves.
+אריח ארוך בדיוק באדום חוסם.
+
+Purple: a tile here would come down. So this slot must be free.|After the moves, purple is where it would lie.
+אריח בסגול היה יורד, לכן הסגול חייב להיות פנוי.|אחרי המהלכים הסגול מראה לאן.
+
+Three checks:|Cyan: free? Purple: free? Red: all empty?
+שלוש בדיקות:|תכלת פנויה? סגול פנויה? אדום ריק?
+
+Case 10 is different. Here a tile stands in purple.|It comes down.
+מקרה 10 שונה. כאן עומד אריח בסגול.|הוא יורד.
+
+Cube 1. Two tiles are down.|Start with green, this side in front.
+קובייה 1. שני אריחים למטה.|מתחילים בירוק, בצד הזה.
+
+A tile stands in front. Case 1, the mirror?|No: the purple slot is occupied.
+אריח עומד בחזית. מקרה 1, תמונת הראי?|לא: המשבצת הסגולה תפוסה.
+
+Then case 2, for the same tile?|No: a long tile lies in a red outline.
+אז מקרה 2, לאותו אריח?|לא: אריח ארוך שוכב במסגרת אדומה.
+
+The next Dw positions.
+המצבים הבאים של Dw.
+
+Here the other tile lies across. Case 6, the mirror?|No: the cyan slot is occupied.
+כאן האריח השני שוכב לרוחב. מקרה 6, תמונת הראי?|לא: משבצת התכלת תפוסה.
+
+y turns the whole cube:|the right face comes to the front.
+y מסובב את כל הקובייה:|הפאה הימנית באה לחזית.
+
+We look on all four sides, in every Dw position.|No green case fits.
+מחפשים בכל ארבעת הצדדים, בכל מצב של Dw.|שום מקרה ירוק לא מתאים.
+
+So the next colour, blue. The tile stands in front:|case 9, the mirror. There is nothing to check.
+אז הצבע הבא, כחול. האריח עומד בחזית:|מקרה 9, תמונת הראי. אין מה לבדוק.
+
+The tile only turns. Nothing goes up or down.
+האריח רק מסתובב. שום אריח לא עולה ולא יורד.
+
+Start again with green. One Dw, and the other tile shows in front.|The blue moves turned it too: now it lies flat on white.
+מתחילים שוב בירוק. Dw אחד, והאריח השני מופיע בחזית.|המהלכים הכחולים סובבו גם אותו: עכשיו הוא שוכב על הלבן.
+
+Case 3, the mirror? No: the purple slot is occupied.
+מקרה 3, תמונת הראי? לא: המשבצת הסגולה תפוסה.
+
+Then case 4, for the same tile. It has no purple.|Cyan: free? Red: all empty? Both yes.
+אז מקרה 4, לאותו אריח. אין בו סגול.|תכלת: פנויה? אדום: הכול ריק? שניהם כן.
+
+One is up. The blue case made this possible.
+אחד למעלה. המקרה הכחול אפשר את זה.
+
+Green again. The last tile lies flat on white too.|We turn until its cyan slot is free.
+שוב ירוק. גם האריח האחרון שוכב על הלבן.|מסובבים עד שמשבצת התכלת שלו פנויה.
+
+Two sides further, case 4 fits again.|Cyan: free? Red: all empty? Both yes.
+שני צדדים הלאה, מקרה 4 מתאים שוב.|תכלת: פנויה? אדום: הכול ריק? שניהם כן.
+
+Cube 2. Again two tiles are down.
+קובייה 2. שוב שני אריחים למטה.
+
+Nothing fits on the first two sides.|We stop on the third.
+שום דבר לא מתאים בשני הצדדים הראשונים.|עוצרים בשלישי.
+
+A tile lies flat on white, and three cases take it.|Case 3, the mirror? No: the purple slot is occupied.
+אריח שוכב על הלבן, ושלושה מקרים לוקחים אותו.|מקרה 3, תמונת הראי? לא: המשבצת הסגולה תפוסה.
+
+Case 4? No: a long tile lies in a red outline.
+מקרה 4? לא: אריח ארוך שוכב במסגרת אדומה.
+
+Case 5? Its purple slot is the other one on the back.|No: this purple slot is occupied too.
+מקרה 5? המשבצת הסגולה שלו היא השנייה שמאחור.|לא: גם המשבצת הסגולה הזאת תפוסה.
+
+Nothing green fits on the last side either.
+גם בצד האחרון שום מקרה ירוק לא מתאים.
+
+So blue. We turn Dw until a tile stands in front.
+אז כחול. מסובבים Dw עד שאריח עומד בחזית.
+
+Case 9. The tile only turns.
+מקרה 9. האריח רק מסתובב.
+
+Now it lies flat on white.|Can it go up at once?
+עכשיו הוא שוכב על הלבן.|האם הוא יכול לעלות מיד?
+
+Green again, from the start of the recipe.
+שוב ירוק, מתחילת המתכון.
+
+Here is our tile. Case 4?|No: the cyan slot is occupied.
+הנה האריח שלנו. מקרה 4?|לא: משבצת התכלת תפוסה.
+
+So don't look only at this tile. Look at all of them.
+לכן לא מסתכלים רק על האריח הזה. מסתכלים על כולם.
+
+On the next side the other tile lies across.|Case 6, the mirror.
+בצד הבא האריח השני שוכב לרוחב.|מקרה 6, תמונת הראי.
+
+One is up. Green again.|Two Dw, and the tile that blue turned is in front.
+אחד למעלה. שוב ירוק.|פעמיים Dw, והאריח שהכחול סובב נמצא בחזית.
+
+Now its cyan slot is free. Case 3?|No: the purple slot is occupied.
+עכשיו משבצת התכלת שלו פנויה. מקרה 3?|לא: המשבצת הסגולה תפוסה.
+
+But case 4 fits.
+אבל מקרה 4 מתאים.
+
+Cube 3, the hardest one here. Four tiles are down.
+קובייה 3, הקשה מכולן כאן. ארבעה אריחים למטה.
+
+A tile lies across. Case 6?|No: a long tile lies in a red outline.
+אריח שוכב לרוחב. מקרה 6?|לא: אריח ארוך שוכב במסגרת אדומה.
+
+Case 7, for the same tile?|No: the purple slot is occupied, and red isn't empty.
+מקרה 7, לאותו אריח?|לא: המשבצת הסגולה תפוסה, והאדום לא ריק.
+
+The other tiles don't fit either.|No green case fits, on any side.
+גם שאר האריחים לא מתאימים.|שום מקרה ירוק לא מתאים, בשום צד.
+
+Case 9.
+מקרה 9.
+
+Green again.
+שוב ירוק.
+
+Now two tiles stand in front. The right one: case 1, the mirror?|No: the purple slot is occupied.
+עכשיו שני אריחים עומדים בחזית. הימני: מקרה 1, תמונת הראי?|לא: המשבצת הסגולה תפוסה.
+
+Case 2, the mirror?|No: a long tile lies in a red outline.
+מקרה 2, תמונת הראי?|לא: אריח ארוך שוכב במסגרת אדומה.
+
+We look on all four sides.|Still no green case fits.
+מחפשים בכל ארבעת הצדדים.|עדיין שום מקרה ירוק לא מתאים.
+
+It feels like going round in a circle. But it isn't a circle:|the tiles now lie in other places than before.
+זה מרגיש כמו ללכת במעגל. אבל זה לא מעגל:|האריחים נמצאים עכשיו במקומות אחרים מקודם.
+
+So blue again. One Dw, and two tiles stand in front.
+אז שוב כחול. Dw אחד, ושני אריחים עומדים בחזית.
+
+The left one, with case 9.
+השמאלי, עם מקרה 9.
+
+Green again. And now a case fits at once:|case 4, the mirror.
+שוב ירוק. ועכשיו מקרה מתאים מיד:|מקרה 4, תמונת הראי.
+
+One is up. Green again. After three Dw, a tile lies across.
+אחד למעלה. שוב ירוק. אחרי שלוש פעמים Dw, אריח שוכב לרוחב.
+
+Case 6.|Cyan: free? Red: all empty? Both yes.
+מקרה 6.|תכלת: פנויה? אדום: הכול ריק? שניהם כן.
+
+Two are up, two are left. Green again.
+שניים למעלה, שניים נשארו. שוב ירוק.
+
+This tile lies flat on white, and its cyan slot is free.|Case 4? No: a long tile lies in a red outline.
+האריח הזה שוכב על הלבן, ומשבצת התכלת שלו פנויה.|מקרה 4? לא: אריח ארוך שוכב במסגרת אדומה.
+
+We look on all four sides.|No green case fits.
+מחפשים בכל ארבעת הצדדים.|שום מקרה ירוק לא מתאים.
+
+Blue, for the third time.
+כחול, בפעם השלישית.
+
+A tile stands on the right: case 9, the mirror.
+אריח עומד מימין: מקרה 9, תמונת הראי.
+
+Green again. Nothing fits on this side. The next one.
+שוב ירוק. שום דבר לא מתאים בצד הזה. עוברים לצד הבא.
+
+A tile lies across: case 6.|Cyan: free? Red: all empty? Both yes.
+אריח שוכב לרוחב: מקרה 6.|תכלת: פנויה? אדום: הכול ריק? שניהם כן.
+
+One is left. It lies flat on white.|Two sides further its cyan slot is free.
+נשאר אחד. הוא שוכב על הלבן.|שני צדדים הלאה, משבצת התכלת שלו פנויה.
+
+Case 4, the mirror.
+מקרה 4, תמונת הראי.
+
+All 8 tiles are up. Seven cases, and three of them blue.
+כל 8 האריחים למעלה. שבעה מקרים, ושלושה מהם כחולים.
+
+Cube 4. Three tiles are down.
+קובייה 4. שלושה אריחים למטה.
+
+Nothing fits on the first side. The next one.
+שום דבר לא מתאים בצד הראשון. עוברים לצד הבא.
+
+A tile lies flat on white: case 4.|Cyan: free? Red: all empty? Both yes.
+אריח שוכב על הלבן: מקרה 4.|תכלת: פנויה? אדום: הכול ריק? שניהם כן.
+
+Green again. A tile lies flat on yellow. Case 8, the mirror?|No: the cyan slot, on the back, is occupied.
+שוב ירוק. אריח שוכב על הצהוב. מקרה 8, תמונת הראי?|לא: משבצת התכלת, מאחור, תפוסה.
+
+Dw doesn't move this tile, so Dw doesn't help.|No green case fits, on any side.
+Dw לא מזיז את האריח הזה, ולכן Dw לא עוזר.|שום מקרה ירוק לא מתאים, בשום צד.
+
+Blue? Blue needs a tile that stands.|Here no tile stands, on any side.
+כחול? כחול צריך אריח שעומד.|כאן שום אריח לא עומד, בשום צד.
+
+So the last colour, grey. The tile lies flat on yellow,|and the opposite is occupied: case 10, the mirror.
+אז הצבע האחרון, אפור. האריח שוכב על הצהוב,|והמשבצת ממול תפוסה: מקרה 10, תמונת הראי.
+
+Red: all empty? Yes.|One move: orange goes up, purple comes down.
+אדום: הכול ריק? כן.|מהלך אחד: הכתום עולה, הסגול יורד.
+
+Purple now lies flat on white, at the back.|One up, one down. It looks like no progress.
+הסגול שוכב עכשיו על הלבן, מאחור.|אחד עלה, אחד ירד. זה נראה כאילו לא התקדמנו.
+
+But now the purple tile can go up again, with case 4.|Watch.
+אבל עכשיו האריח הסגול יכול לעלות שוב, עם מקרה 4.|שימו לב.
+
+Here is the tile that came down.|Case 4. Cyan: free? Red: all empty? Both yes.
+הנה האריח שירד.|מקרה 4. תכלת: פנויה? אדום: הכול ריק? שניהם כן.
+
+One is left. Two sides further it fits.
+נשאר אחד. שני צדדים הלאה הוא מתאים.
+
+Cube 5. Four tiles are down.
+קובייה 5. ארבעה אריחים למטה.
+
+A tile lies flat on white: case 3, the mirror.
+אריח שוכב על הלבן: מקרה 3, תמונת הראי.
+
+Cyan: free? Purple: free? Red: all empty?|All yes. One move.
+תכלת: פנויה? סגול: פנויה? אדום: הכול ריק?|הכול כן. מהלך אחד.
+
+Two tiles went up at once. That can happen in a green case:|another tile comes along.
+שני אריחים עלו בבת אחת. זה יכול לקרות במקרה ירוק:|עוד אריח מצטרף.
+
+Green again. Nothing on this side. On the next one,|two tiles lie flat on yellow.
+שוב ירוק. אין כלום בצד הזה. בצד הבא|שני אריחים שוכבים על הצהוב.
+
+Case 8, for the left one?|No: its cyan slot, on the back, is occupied.
+מקרה 8, לשמאלי?|לא: משבצת התכלת שלו, מאחור, תפוסה.
+
+Case 8, for the right one?|No: this cyan slot is occupied too.
+מקרה 8, לימני?|לא: גם משבצת התכלת הזאת תפוסה.
+
+No green case fits, on any side.|And no tile stands, so blue doesn't fit either.
+שום מקרה ירוק לא מתאים, בשום צד.|ושום אריח לא עומד, אז גם כחול לא מתאים.
+
+Grey. On the next side these two tiles are in front again.
+אפור. בצד הבא שני האריחים האלה שוב בחזית.
+
+The right one: case 10.
+הימני: מקרה 10.
+
+Red: all empty? Yes.|Orange goes up, purple comes down.
+אדום: הכול ריק? כן.|הכתום עולה, הסגול יורד.
+
+Green again. We turn Dw|until the tile that came down shows in front.
+שוב ירוק. מסובבים Dw|עד שהאריח שירד מופיע בחזית.
+
+Case 3, the mirror?|No: the purple slot is occupied.
+מקרה 3, תמונת הראי?|לא: המשבצת הסגולה תפוסה.
+
+Case 4, the mirror, fits.|After case 10, case 4 brings this tile up again.
+מקרה 4, תמונת הראי, מתאים.|אחרי מקרה 10, מקרה 4 מעלה את האריח הזה שוב.
+
+One is left. Nothing on this side. The next one.
+נשאר אחד. אין כלום בצד הזה. עוברים לצד הבא.
+
+It lies across: case 6.|Cyan: free? Red: all empty? Both yes.
+הוא שוכב לרוחב: מקרה 6.|תכלת: פנויה? אדום: הכול ריק? שניהם כן.
+
+Cube 6. Five tiles are down.
+קובייה 6. חמישה אריחים למטה.
+
+A tile lies flat on yellow, and the opposite is free.|Case 8: all the checks are yes.
+אריח שוכב על הצהוב, והמשבצת ממול פנויה.|מקרה 8: כל הבדיקות כן.
+
+One is up, four are left.|One Dw, and all four show in front.
+אחד למעלה, ארבעה נשארו.|Dw אחד, וכל הארבעה מופיעים בחזית.
+
+Two lie across, two lie flat on white.|They are in each other's way.
+שניים שוכבים לרוחב, שניים שוכבים על הלבן.|הם מפריעים זה לזה.
+
+Case 6? No: a long tile lies in a red outline.
+מקרה 6? לא: אריח ארוך שוכב במסגרת אדומה.
+
+Case 7? No: the purple slot is occupied.
+מקרה 7? לא: המשבצת הסגולה תפוסה.
+
+On the other sides nothing green fits either.|And no tile stands, so blue doesn't fit.
+גם בצדדים האחרים שום מקרה ירוק לא מתאים.|ושום אריח לא עומד, אז כחול לא מתאים.
+
+Grey. No tile lies flat on yellow, so not case 10.
+אפור. שום אריח לא שוכב על הצהוב, אז לא מקרה 10.
+
+Two tiles lie across. The left one: case 11, the rarest one.|There is nothing to check.
+שני אריחים שוכבים לרוחב. השמאלי: מקרה 11, הנדיר ביותר.|אין מה לבדוק.
+
+Nothing goes up. The tile only turns.
+שום אריח לא עולה. האריח רק מסתובב.
+
+Green again. One Dw, and look:|the two tiles that lay across now lie flat on white.
+שוב ירוק. Dw אחד, ותראו:|שני האריחים ששכבו לרוחב שוכבים עכשיו על הלבן.
+
+Case 4.|Cyan: free? Red: all empty? Both yes.
+מקרה 4.|תכלת: פנויה? אדום: הכול ריק? שניהם כן.
+
+Green again. Now the tile that case 11 turned:|case 4, the mirror.
+שוב ירוק. עכשיו האריח שמקרה 11 סובב:|מקרה 4, תמונת הראי.
+
+Two are left. Nothing on this side. The next one.
+נשארו שניים. אין כלום בצד הזה. עוברים לצד הבא.
+
+A tile stands, and both slots are free:|case 1, the mirror. All three checks are yes.
+אריח עומד, ושתי המשבצות פנויות:|מקרה 1, תמונת הראי. כל שלוש הבדיקות כן.
+
+And again two tiles go up at once.|All 8 tiles are up.
+ושוב שני אריחים עולים בבת אחת.|כל 8 האריחים למעלה.
+
+Blue and grey don't bring you nearer at once.|They change the cube, until a green case fits again.
+כחול ואפור לא מקרבים אתכם מיד.|הם משנים את הקובייה, עד שמקרה ירוק מתאים שוב.
+
+After case 9 or 11, look at all the tiles,|not only at the one that turned.
+אחרי מקרה 9 או 11, מסתכלים על כל האריחים,|לא רק על זה שהסתובב.
+
+After case 10, look for the purple tile, flat on white.|It goes up again with case 4.
+אחרי מקרה 10, מחפשים את האריח הסגול, ששוכב על הלבן.|הוא עולה שוב עם מקרה 4.
+
+And after every case, start again with green.
+ואחרי כל מקרה, מתחילים שוב בירוק.
