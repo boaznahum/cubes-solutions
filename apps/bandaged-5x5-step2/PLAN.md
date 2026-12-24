@@ -58,6 +58,8 @@ On `main` with the recorded voice since 2026-12-24, on Boaz's word.
 
 ## After it went on the site (Boaz, 2026-12-24)
 
-- The newest case must always be seen: the list has its own place above the buttons, and a new case pushes the older ones up.
+- The newest case must always be seen: the list has its own place between the cube and the buttons. The newest line is on top and pushes the older ones down (his idea: a FIFO, as far as there is place).
+- Several tiles in front: the cases of the tile before stay under those of the new one. During the moves the line "Case N fits" stays.
+- The guide's step 2 links to the app.
 - Several tiles in front: say at the start how many, show them all, then take them one by one.
 - Step by step says at the start that cases for tiles that aren't in front are skipped.

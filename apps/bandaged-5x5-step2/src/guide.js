@@ -106,33 +106,40 @@ export function script(start, cases, way, from = 'photos') {
       const none = s.colour !== 'green' && stops.find(x => x.side === s.side && x.dw === s.dw).sources.length ? SAY.emptyFor(s.colour) : SAY.empty, many = s.sources.length;
       if (!many) { step({ title, acts: [...acts, none], place, lines: [{ ok: false, text: none }] }); return; }
       // one step for every tile that shows in front: its cases from the top, each with its own outlines
-      const seen = [...new Set(s.tried.map(t => t.source))];
+      const seen = [...new Set(s.tried.map(t => t.source))], told = [];      // told: the lines of the tiles before, the newest on top
       seen.forEach((source, k) => {
         const mine = s.tried.filter(t => t.source === source), last = mine[mine.length - 1];
-        const tries = mine.filter(t => !t.found.fits).map(t => ({ number: t.number, say: [SAY.no(t.number), reason(t)], all: marks(t.picture, t.picture.red), marks: marks(t.picture, t.found.red), line: { ok: false, text: `Case ${t.number}: ${reason(t)}` } }));
+        const tries = mine.filter(t => !t.found.fits).map(t => ({ number: t.number, say: [SAY.no(t.number), reason(t)], all: marks(t.picture, t.picture.red), line: { ok: false, text: `Case ${t.number}: ${reason(t)}`, marks: marks(t.picture, t.found.red) } }));
         // more than one tile: said at the start, with all of them in orange, and then one by one
         const all = s.sources.map(tile => ({ place: tile, colour: 'orange' })), one = marks(mine[0].picture);
         const words = [...(k ? [] : acts), ...(!k && many > 1 ? [{ say: SAY.several(many), marks: all, rest: true }] : []), { say: many > 1 ? SAY.nth(k + 1) : SAY.source, marks: one }], name = k ? `Tile ${k + 1} of ${many} in front` : title;
-        if (last.found.fits) show({ fit: last }, words, tries, place, name);
-        else step({ title: name, acts: words, tries, place, lines: tries.map(t => t.line), open: marks(mine[0].picture), marks: marks(mine[0].picture) });
+        if (last.found.fits) show({ fit: last }, words, tries, place, name, [...told]);
+        else step({ title: name, acts: words, place, ...list(tries, told), open: marks(mine[0].picture), marks: marks(mine[0].picture) });
+        told.unshift({ text: `Tile ${k + 1}`, head: true }, ...tries.map(t => t.line).reverse());
       });
     });
     else {
       const turn = [...short('y', fit.side), ...short('Dw', fit.dw)];
       show(fit, [...(turn.length ? turn.map(m => ({ move: m, say: SAY.turnTo[m] })) : [SAY.stay]), { say: SAY.source, marks: marks(fit.fit.picture) }], [], { colour: fit.colour, side: fit.side, dw: fit.dw }, turn.length ? 'Turn ' + turn.join(' ') : 'Hold it as it is');
     }
-    const { number, title, colour, picture } = named(fit.fit), moves = picture.moves.split(' '), all = { number, name: title, colour };
-    if (way === 'learn') moves.forEach((m, i) => step({ title: m, big: true, acts: [...(i ? [] : [SAY.moves]), { move: m, say: SAY.move(m) }], place: { ...all }, sequence: moves, at: i }));
-    else step({ title: moves.join(' '), big: true, acts: [SAY.moves, ...moves.map(m => ({ move: m, say: SAY.move(m) }))], together: true, place: { ...all }, sequence: moves });
+    const { number, title, colour, picture } = named(fit.fit), moves = picture.moves.split(' '), all = { number, name: title, colour }, lines = [{ ok: true, text: `Case ${number} fits` }];
+    if (way === 'learn') moves.forEach((m, i) => step({ title: m, big: true, acts: [...(i ? [] : [SAY.moves]), { move: m, say: SAY.move(m) }], place: { ...all }, lines, sequence: moves, at: i }));
+    else step({ title: moves.join(' '), big: true, acts: [SAY.moves, ...moves.map(m => ({ move: m, say: SAY.move(m) }))], together: true, place: { ...all }, lines, sequence: moves });
     round++;
   }
   step({ title: 'Step 2 is done', acts: [SAY.done], lines: [{ ok: true, text: 'All 8 long tiles are up.' }], end: true, done: true });
   return steps;
 
   function named(f) { const c = cases.find(x => x.number === f.number); return { number: c.number, title: c.title, colour: c.colour, picture: f.picture }; }
-  function show(s, acts, tries, place, title) {
+  /** The cases of this step over those of the tiles before, the newest on top. Each case knows its lines: row, rows. */
+  function list(tries, told) {
+    const lines = [], out = [];
+    for (const t of [...tries].reverse()) { const mine = t.line ? [t.line] : t.more; out.unshift({ ...t, row: lines.length, rows: mine.length }); lines.push(...mine); }
+    return { tries: out, lines: [...lines, ...told] };
+  }
+  function show(s, acts, tries, place, title, told = []) {
     const c = named(s.fit), all = marks(c.picture, c.picture.red);
-    const yes = { number: c.number, all, say: [SAY.yes(c.number), SAY.title(c.title)], marks: all };
-    step({ title, acts, tries: [...tries, yes], place: { ...place, number: c.number, name: c.title }, lines: [...tries.map(t => t.line), { ok: true, text: `Case ${c.number} fits` }, ...checks(s.fit).map(x => ({ ...x, small: true }))], open: marks(c.picture), marks: all });
+    const yes = { number: c.number, all, say: [SAY.yes(c.number), SAY.title(c.title)], more: [{ ok: true, text: `Case ${c.number} fits` }, ...checks(s.fit).map(x => ({ ...x, small: true }))] };
+    step({ title, acts, place: { ...place, number: c.number, name: c.title }, ...list([...tries, yes], told), open: marks(c.picture), marks: all });
   }
 }

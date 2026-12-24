@@ -136,9 +136,9 @@ function paint(s, told = true) {
   const p = s.place;
   where(s, told);
   title(s);
-  $('lines').replaceChildren(...s.lines.map(l => { const li = document.createElement('li'); li.textContent = l.text; if (l.ok !== undefined) li.dataset.ok = l.ok; if (l.small) li.className = 'small'; return li; }));
+  $('lines').replaceChildren(...s.lines.map(l => { const li = document.createElement('li'); li.textContent = l.text; if (l.ok !== undefined) li.dataset.ok = l.ok; if (l.small) li.className = 'small'; if (l.head) li.className = 'head'; return li; }));
   // tap a case that doesn't fit: its outlines again
-  (s.tries || []).forEach((t, i) => { const li = $('lines').children[i]; if (li && t.line) { const b = document.createElement('button'); b.className = 'case'; b.textContent = li.textContent; b.onclick = () => { halt(); outlines(s, i); }; li.replaceChildren(b); } });
+  s.lines.forEach((l, i) => { const li = $('lines').children[i]; if (l.marks) { const b = document.createElement('button'); b.className = 'case'; b.textContent = li.textContent; b.onclick = () => { halt(); outlines(s, i); }; li.replaceChildren(b); } });
   const m = $('more'); m.replaceChildren();
   if (p && p.number && told) { const a = document.createElement('a'); a.href = `../../guides/bandaged-5x5/#step2-p${p.number}`; a.target = '_blank'; a.textContent = `Case ${p.number} in the guide`; m.append(a); }
   if (s.done) { const a = document.createElement('a'); a.href = '../../guides/bandaged-5x5/#step3'; a.textContent = 'Go on with step 3'; m.append(a); }
@@ -148,18 +148,13 @@ function paint(s, told = true) {
 /** The heading; for moves the whole row, with the one that is played now in colour. */
 function title(s, now = s.at) {
   const h = $('title'); h.className = s.big ? 'big' : ''; h.replaceChildren();
+  h.style.fontSize = s.big ? `${Math.max(1.4, Math.min(2.2, 35 / s.sequence.join(' ').length))}rem` : '';      // the moves stay in one row
   if (!s.sequence) { h.textContent = s.title; return; }
   s.sequence.forEach((m, i) => { const e = document.createElement('span'); e.textContent = m; e.className = i === now ? 'now' : 'seq'; h.append(e, ' '); });
 }
-/** The list has only the place between the cube and the buttons: the lines from..to come into view and push the older ones up, with a bit of the last one left to see. */
-const box = $('lines'), PEEK = 26;
-function edges() { box.classList.toggle('above', box.scrollTop > 3); box.classList.toggle('below', box.scrollHeight - box.clientHeight - box.scrollTop > 3); }
-function reveal(from, to = from) {
-  const top = from.offsetTop - PEEK, bottom = to.offsetTop + to.offsetHeight - box.clientHeight, y = box.scrollTop;
-  if (y >= bottom && y <= from.offsetTop) { edges(); return; }          // seen already
-  box.scrollTo({ top: Math.min(top, Math.max(bottom, y > top ? 0 : y)), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-  edges();
-}
+/** The list under the cube: the newest line is on top and pushes the older ones down, as far as there is place; the rest can be scrolled to. */
+const box = $('lines');
+function edges() { const c = box.parentNode.classList; c.toggle('above', box.scrollTop > 3); c.toggle('below', box.scrollHeight - box.clientHeight - box.scrollTop > 3); }
 box.onscroll = edges;
 // a case: its outlines start to fade in at the words "case 2" of "Look at case 2"; time to find them on the cube; time to take in the answer
 const WORD = 450, FADE = 2000, LOOK = 2000, AFTER = 1200;
@@ -180,8 +175,8 @@ async function go(i, done = 0) {               // done: turns of this step that 
   let cube = s.cube.copy().turn(s.turn.slice(0, done).join(' ')), acts = s.acts;
   if (done) { let n = 0; acts = acts.slice(acts.findIndex(a => a.move && ++n === done) + 1); }
   drawing.stop(); paint(s, !tries.length); $('pause').textContent = 'Pause'; turnOf(false);
-  const lines = [...$('lines').children];
-  if (tries.length) lines.forEach(li => { li.hidden = true; });     // the answers come when they are said
+  const rows = t => [...box.children].slice(t.row, t.row + t.rows);
+  tries.forEach(t => rows(t).forEach(li => { li.hidden = true; }));     // the answers come when they are said
   box.scrollTop = 0; edges();
   let drawn = done < moves || s.acts.some(a => a.marks) ? [] : open;   // the outlines that are on the cube now
   drawing.show(cube, drawn);
@@ -201,8 +196,9 @@ async function go(i, done = 0) {               // done: turns of this step that 
   for (const [k, t] of tries.entries()) {
     if (k) { drawn = open; drawing.show(cube, drawn); }
     if (!(await point(SAY.look(t.number), t.all)) || !(await wait(LOOK))) return;
-    if (t.line) lines[k].hidden = false; else { lines.forEach(li => { li.hidden = false; }); where(s, true); }
-    outlines(s, k);
+    rows(t).forEach(li => { li.hidden = false; li.classList.add('new'); });
+    if (!t.line) where(s, true);
+    box.scrollTop = 0; outlines(s, t.row);
     if (!(await speak(t.say)) || (k < tries.length - 1 && !(await wait(AFTER)))) return;
   }
   if (!tries.length) drawing.show(cube, s.marks);
@@ -210,8 +206,8 @@ async function go(i, done = 0) {               // done: turns of this step that 
   if (!s.wait && !s.end) { await new Promise(r => setTimeout(r, 700)); if (on() && !busy) go(i + 1); }
 }
 go.run = 0;
-/** The outlines of one of the cases that were tried in this step, and its line. */
-function outlines(s, k) { drawing.show(s.after, s.tries[k].marks); [...$('lines').children].forEach((li, i) => li.classList.toggle('now', i === k && !!s.tries[k].line)); const li = box.children[k]; if (li) reveal(li, s.tries[k].line ? li : box.lastElementChild); }
+/** The outlines of the case in line i: one that doesn't fit, now or on a tile before, or the one that fits, with its checks under it. */
+function outlines(s, i) { const l = s.lines[i], li = box.children[i]; drawing.show(s.after, l.marks || s.marks); [...box.children].forEach(e => e.classList.toggle('now', e === li && !!l.marks)); edges(); }
 function halt() { go.run++; busy = false; free(); voice.stop(); drawing.stop(); const y = box.scrollTop; paint(steps[at]); box.scrollTop = y; edges(); drawing.show(steps[at].after, steps[at].marks); title(steps[at]); $('pause').textContent = 'Repeat'; turnOf(true); }
 $('next').onclick = () => { if (at < steps.length - 1) go(at + 1); };
 $('back').onclick = () => { if (at) go(at - 1); };

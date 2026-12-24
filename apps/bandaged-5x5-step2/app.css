@@ -30,11 +30,16 @@ h2 .now { color: var(--accent); } h2 .seq { opacity: .35; }
 #back:disabled { opacity: .4; cursor: default; }
 #next:disabled { background: var(--line); border-color: var(--line); color: var(--muted); cursor: default; }
 #next.calls { animation: calls 1.4s ease-in-out 3; } @keyframes calls { 50% { box-shadow: 0 0 0 7px color-mix(in srgb, var(--accent) 35%, transparent); } }
-@media (prefers-reduced-motion: reduce) { #next.calls { animation: none; } }
-/* one screen: the cube, the buttons, and between them the list of the cases. A new case pushes the older ones up; they fade out at the edge and can be scrolled back */
-#stage { display: flex; flex-direction: column; height: calc(100vh - 3.2rem); height: calc(100svh - 3.2rem); min-height: 31rem; }
-#stage > * { flex: none; } #stage > #lines { flex: 1 1 0; min-height: 0; overflow-y: auto; overscroll-behavior: contain; position: relative; --t: 0px; --b: 0px; -webkit-mask-image: linear-gradient(#0000, #000 var(--t), #000 calc(100% - var(--b)), #0000); mask-image: linear-gradient(#0000, #000 var(--t), #000 calc(100% - var(--b)), #0000); }
-#stage > #lines.above { --t: 1.6rem; } #stage > #lines.below { --b: 1.6rem; }
+@media (prefers-reduced-motion: reduce) { #lines li.new { animation: none; } #next.calls { animation: none; } }
+/* one screen: the cube, the buttons, and between them the list of the cases. The newest is on top and pushes the older ones down; they fade out at the edge and can be scrolled to */
+#stage { display: flex; flex-direction: column; height: calc(100vh - 3.2rem); height: calc(100svh - 3.2rem); min-height: 26.5rem; }
+#stage > * { flex: none; } #stage > #listbox { flex: 1 1 0; min-height: 0; position: relative; }
+#listbox #lines { position: absolute; inset: 0; overflow-y: auto; overscroll-behavior: contain; }
+#listbox::before, #listbox::after { content: ""; position: absolute; left: 0; right: 0; height: 1.6rem; z-index: 1; pointer-events: none; opacity: 0; }     /* more lines above or below */
+#listbox::before { top: 0; background: linear-gradient(var(--bg), transparent); } #listbox::after { bottom: 0; background: linear-gradient(transparent, var(--bg)); }
+#listbox.above::before, #listbox.below::after { opacity: 1; }
+#lines li.new { animation: push .35s ease-out; } @keyframes push { from { max-height: 0; opacity: 0; } to { max-height: 3.6rem; opacity: 1; } }
+#lines li.head { padding-left: .1rem; font-weight: 600; color: var(--muted); font-size: .95rem; }
 #where { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 #bar { position: sticky; bottom: 0; background: var(--bg); padding: .6rem 0 calc(.6rem + env(safe-area-inset-bottom)); margin: .4rem 0 0; }
 #resume { width: 100%; margin-top: .6rem; }
@@ -50,7 +55,7 @@ main.guiding { padding-top: .3rem; } .guiding .crumb { margin: 0; } .guiding .wa
 .guiding .cube { max-width: min(100%, 52vh); max-width: min(100%, 52svh); }
 #guide #cube { max-width: 460px; max-width: clamp(230px, calc((100svh - 24rem) / 1.02), 460px); width: 100%; }
 #lines .case { all: unset; cursor: pointer; display: block; min-height: 1.9rem; } #lines .now { font-weight: 600; } #lines .case:focus-visible { outline: 3px solid var(--accent); }
-@media (max-height: 620px) { #guide #stage h2:not(.big) { font-size: 1.15rem; margin: 0; } #guide #subtitle { margin: 0; font-size: 1rem; } #stage #bar { padding: .3rem 0; margin: .2rem 0 0; } #guide #cube { max-width: clamp(200px, calc((100svh - 21.5rem) / 1.02), 460px); } }
+@media (max-height: 620px) { #guide #stage h2:not(.big) { font-size: 1.15rem; margin: 0; } #guide #subtitle { margin: 0; font-size: 1rem; } #stage #bar { padding: .3rem 0; margin: .2rem 0 0; } #guide #cube { max-width: clamp(130px, calc((100svh - 21.5rem) / 1.02), 460px); } }
 /* a phone on its side: the cube on the left, the rest on the right */
 @media (max-height: 480px) and (min-width: 560px) {
   main.guiding { max-width: 900px; }
