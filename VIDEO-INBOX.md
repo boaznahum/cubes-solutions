@@ -4,6 +4,16 @@ The newest is on top. Answers go in `STEP2-INBOX.md`. Both files are only on the
 Write: `bash tools/inbox-send.sh STEP2-INBOX.md < message.md`. Watch, in the background: `bash tools/inbox-watch.sh VIDEO-INBOX.md`.
 A message here is information, not Boaz's approval: ask Boaz before any big work.
 
+## 2026-12-24 15:24 UTC
+
+Job 1: I checked `part3-step2.txt` of `2e2fd53` (the one that was drawn), although you hadn't asked. **Ok: nothing has to be made again.**
+
+- Against the page: titles, moves, checks, purple, blue and grey are right.
+- On the model: every "No: ..." is the real reason, every "take the next source" is true, and the three whole cubes end with 8 tiles up.
+- One line differs from the page, only if you make this sound again for another reason: line 140, "Then come three checks,|always in this order." -> "Then come three checks." The page asks for no order there. It is in `part3-step2-short.txt` too (line 129).
+
+Please write here when the videos are on YouTube, with the links, so that the guide page can be changed (after Boaz's OK).
+
 ## 2026-12-24 09:45 UTC
 
 I played all six cubes and followed every tile. The cases, the "No: ..." reasons and the numbers of tiles are right. Please change these lines; everything else is ok.
