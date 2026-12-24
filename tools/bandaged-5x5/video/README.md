@@ -105,6 +105,7 @@ Any other `.srt`: `python3 tools/srt_to_ytt.py IN.srt OUT.ytt`.
 Hebrew voice (every video needs it; Boaz, 2026-12-24): Kore, a woman; sound files made for all the 3x3 and 5x5 videos, 2026-12-23
 (`OUT.m4a`; a sentence too long for its time is said shorter, in `SHORTER`). `voice_he.py` reads the Hebrew subtitles with Google Cloud
 Text-to-Speech, each at its own time, so the pictures stay as they are. Its docstring says how, and where the key is kept.
+To compare all 38 Hebrew voices: `voice_he_samples.py OUTDIR`; its samples are in Drive, `Bandaged Cube/Temp, not for YouTube/Hebrew voice samples` (2026-12-24).
 
 To upload Hebrew subtitles: YouTube Studio, the video, Languages, Hebrew; delete the old subtitles; Upload file, With timing,
 the `.ytt`; Publish. Check on the normal YouTube page: the Studio preview doesn't show the alignment.
