@@ -8,6 +8,8 @@ import { search } from './engine.js';
 import { UP } from './cube.js';
 import { NAMES } from './assemble.js';
 
+const NUMBER = [, 'one', 'two', 'three', 'four', 'five', 'six'], NTH = [, 'first', 'second', 'third', 'fourth', 'fifth', 'sixth'];
+
 // Every sentence is one of a limited number, so that each can be a sound file (build/voice_list.mjs lists them all).
 export const SAY = {
   cube: { photos: 'This is your cube.', bank: 'This is the cube you chose.' },
@@ -22,7 +24,9 @@ export const SAY = {
   hold: name => `The ${name} face is in front now.`,
   empty: 'No long tile that is down shows in front.',
   source: 'A tile that is down shows in front: orange.',
-  another: 'Another tile that is down shows in front.',
+  emptyFor: colour => `No tile in front is one for the ${colour} cases.`,
+  several: n => `There are ${NUMBER[n]} tiles to check in front. We take them one by one.`,
+  nth: n => (n === 1 ? 'The first tile: orange.' : `Now the ${NTH[n]} tile: orange.`),
   look: n => `Look at case ${n}.`,
   no: n => `Case ${n} doesn't fit.`,
   cyanFull: 'A tile stands in the cyan slot.',
@@ -97,13 +101,17 @@ export function script(start, cases, way, from = 'photos') {
       if (i && !s.dw && !s.side) acts.push(SAY.only(s.colour));
       if (!s.dw) acts.push(SAY.hold(NAMES[cube.copy().turn(turn.join(' ')).colours.F33]));
       const title = turn.length ? 'Turn ' + turn.join(' ') : 'Look at the front';
-      if (!s.sources.length) { step({ title, acts: [...acts, SAY.empty], place, lines: [{ ok: false, text: SAY.empty }] }); return; }
+      // blue and grey look at fewer tiles: one that is down can show in front and still not be theirs
+      const none = s.colour !== 'green' && stops.find(x => x.side === s.side && x.dw === s.dw).sources.length ? SAY.emptyFor(s.colour) : SAY.empty, many = s.sources.length;
+      if (!many) { step({ title, acts: [...acts, none], place, lines: [{ ok: false, text: none }] }); return; }
       // one step for every tile that shows in front: its cases from the top, each with its own outlines
       const seen = [...new Set(s.tried.map(t => t.source))];
       seen.forEach((source, k) => {
         const mine = s.tried.filter(t => t.source === source), last = mine[mine.length - 1];
         const tries = mine.filter(t => !t.found.fits).map(t => ({ number: t.number, say: [SAY.no(t.number), reason(t)], all: marks(t.picture, t.picture.red), marks: marks(t.picture, t.found.red), line: { ok: false, text: `Case ${t.number}: ${reason(t)}` } }));
-        const words = [...(k ? [] : acts), { say: k ? SAY.another : SAY.source, marks: marks(mine[0].picture) }], name = k ? 'Another tile in front' : title;
+        // more than one tile: said at the start, with all of them in orange, and then one by one
+        const all = s.sources.map(tile => ({ place: tile, colour: 'orange' })), one = marks(mine[0].picture);
+        const words = [...(k ? [] : acts), ...(!k && many > 1 ? [{ say: SAY.several(many), marks: all, rest: true }] : []), { say: many > 1 ? SAY.nth(k + 1) : SAY.source, marks: one }], name = k ? `Tile ${k + 1} of ${many} in front` : title;
         if (last.found.fits) show({ fit: last }, words, tries, place, name);
         else step({ title: name, acts: words, tries, place, lines: tries.map(t => t.line), open: marks(mine[0].picture), marks: marks(mine[0].picture) });
       });

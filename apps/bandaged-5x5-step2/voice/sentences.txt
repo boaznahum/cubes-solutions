@@ -27,7 +27,19 @@ ef8b668807.m4a	The green face is in front now.	The green face is in front now.
 6b908f25d2.m4a	The orange face is in front now.	The orange face is in front now.
 931a08d2b1.m4a	No long tile that is down shows in front.	No long tile that is down shows in front.
 fb72f6ca9f.m4a	A tile that is down shows in front: orange.	A tile that is down shows in front: orange.
-21822ed912.m4a	Another tile that is down shows in front.	Another tile that is down shows in front.
+57af10b5e8.m4a	No tile in front is one for the blue cases.	No tile in front is one for the blue cases.
+74fb77d1e7.m4a	No tile in front is one for the grey cases.	No tile in front is one for the grey cases.
+d4ec98086f.m4a	There are two tiles to check in front. We take them one by one.	There are two tiles to check in front. We take them one by one.
+e2557cba35.m4a	There are three tiles to check in front. We take them one by one.	There are three tiles to check in front. We take them one by one.
+e3f640b28b.m4a	There are four tiles to check in front. We take them one by one.	There are four tiles to check in front. We take them one by one.
+d7234d35da.m4a	There are five tiles to check in front. We take them one by one.	There are five tiles to check in front. We take them one by one.
+223f41c8fe.m4a	There are six tiles to check in front. We take them one by one.	There are six tiles to check in front. We take them one by one.
+4cd00ed4db.m4a	The first tile: orange.	The first tile: orange.
+04e5c36403.m4a	Now the second tile: orange.	Now the second tile: orange.
+2dd9c442b3.m4a	Now the third tile: orange.	Now the third tile: orange.
+c41c0c3ee4.m4a	Now the fourth tile: orange.	Now the fourth tile: orange.
+8b4b92f1ed.m4a	Now the fifth tile: orange.	Now the fifth tile: orange.
+4206308b1d.m4a	Now the sixth tile: orange.	Now the sixth tile: orange.
 1f4752c793.m4a	Look at case 1.	Look at case 1.
 b62cc02079.m4a	Look at case 2.	Look at case 2.
 ad60e01cdf.m4a	Look at case 3.	Look at case 3.

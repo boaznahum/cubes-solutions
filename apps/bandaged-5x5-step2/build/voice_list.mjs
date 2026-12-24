@@ -9,7 +9,7 @@ import { spoken } from '../src/voice.js';
 import { NAMES } from '../src/assemble.js';
 import { COLOURS } from '../src/engine.js';
 const here = new URL('..', import.meta.url), { cases } = readPage(fs.readFileSync(new URL('../../guides/bandaged-5x5/index.html', here), 'utf8'));
-const FOR = { down: [1, 2, 3, 4, 5, 6, 7, 8], only: COLOURS, hold: ['blue', 'red', 'green', 'orange'], look: cases.map(c => c.number), facing: ['blue', 'red', 'green', 'orange'], no: cases.map(c => c.number), yes: cases.map(c => c.number), title: cases.map(c => c.title), move: [...new Set(cases.flatMap(c => c.pictures.flatMap(p => p.moves.split(' '))))] };
+const FOR = { emptyFor: ['blue', 'grey'], several: [2, 3, 4, 5, 6], nth: [1, 2, 3, 4, 5, 6], down: [1, 2, 3, 4, 5, 6, 7, 8], only: COLOURS, hold: ['blue', 'red', 'green', 'orange'], look: cases.map(c => c.number), facing: ['blue', 'red', 'green', 'orange'], no: cases.map(c => c.number), yes: cases.map(c => c.number), title: cases.map(c => c.title), move: [...new Set(cases.flatMap(c => c.pictures.flatMap(p => p.moves.split(' '))))] };
 const all = [...new Set(Object.entries(SAY).flatMap(([k, v]) => (typeof v === 'string' ? [v] : typeof v === 'object' ? Object.values(v) : FOR[k].map(v))))];
 const file = t => createHash('sha256').update(t).digest('hex').slice(0, 10) + '.m4a';
 if (process.argv[2] === 'index') {
