@@ -9,7 +9,7 @@ The Claude session that runs on Boaz's Windows computer and makes the guide vide
 (cloud ones too, which can't open this computer's folders). It is not a guide and has no page on the website. It goes on from session to session, and
 this file is its memory: update it when something changes, commit it and push to `main` (Boaz, 2026-12-23).
 
-**To start it:** in `D:\dev\code\python\cubes-solutions-video`, `claude --remote-control video-creation-hw-server`, then say "video server". That
+**To start it:** in `D:\dev\code\python\cube-solutions\video-creation-hw-server`, `claude --remote-control video-creation-hw-server`, then say "video server". That
 runs the skill `.claude/skills/video-server/SKILL.md`, which reads all this and checks the session (Boaz, 2026-12-24).
 
 ## One session at a time
@@ -29,7 +29,8 @@ one takes over from the other; they never draw side by side.
 
 | Folder | What |
 |---|---|
-| `D:\dev\code\python\cubes-solutions-video` | **work here.** Branch `video-creation-server`, started from `main` on 2026-12-24. It is also the main checkout: other worktrees keep their git data in it, so never delete it |
+| `D:\dev\code\python\cube-solutions\video-creation-hw-server` | **the server's folder**, made by Boaz on 2026-12-24: a worktree on branch `video-creation-hw-server`. Its git data is in `cube-solutions-main-repo` beside it (a clone, on `main`): never delete that one |
+| `D:\dev\code\python\cubes-solutions-video` | the folder before that, branch `video-creation-server`, everything pushed. `guide-video-render-remote-controlled` keeps its git data in it |
 | `D:\dev\code\python\cubes-video-venv` | Python 3.13 with bpy 5.3.1, pillow, numpy. Not in git |
 | `D:\dev\code\python\cubes-video-out` | output of the 5x5 videos, about 8 GB: `cubes\` (every drawn picture, reused), `wsl-lib\` (pillow and ffmpeg for Ubuntu), `PART-real.mp4`, `full\`, logs. Not in git |
 | `D:\cube-video-3x3` | the same for the 3x3 videos |
@@ -38,7 +39,7 @@ one takes over from the other; they never draw side by side.
 
 **Git:**
 
-- Commit on `video-creation-server`, then `git fetch origin`, `git merge --ff-only origin/main` (or rebase), `git push origin HEAD:main`.
+- Commit on the folder's own branch, then `git fetch origin`, `git merge --ff-only origin/main` (or rebase), `git push origin HEAD:main`.
 - **Never merge an old video branch into `main`** (`claude/affectionate-shannon-ic7x4a`, `claude/3x3-realistic-guide`): their
   history has the mp4 files. If one has something `main` lacks, bring over only that file: `git checkout origin/BRANCH -- FILE`.
 - Don't delete or force-push the old branches, and don't delete finished videos (Boaz, 2026-12-23).
@@ -46,11 +47,11 @@ one takes over from the other; they never draw side by side.
   the GitHub Actions workflow `cube-video.yml` (Boaz removed it) and `tools/bandaged-5x5/STEP2-VIDEO-BRIEF.md` (also deleted on its own
   branch; last in commit `aea1ca9`).
 
-**The videos in `tools/bandaged-5x5/video/`:** 23 mp4 files lie there and git ignores them, so `git status` doesn't show them.
-Keep them: `make_real_pc.py` and `--old-sound` take the sound of the drawn `PART.mp4`. Never run `git clean -x` here. Backups are in
+**The videos beside the scripts** (`tools/<guide>/video/`): git ignores them, so `git status` doesn't show them, and a new folder doesn't have
+them: `python tools/drive_videos.py restore` copies the 20 of the 5x5 and the 7 of the 3x3 from Drive. Keep them: `make_real_pc.py` and `--old-sound` take the sound of the drawn `PART.mp4`. Never run `git clean -x` here. Backups are in
 Drive: `python tools/drive_videos.py restore` brings back what is missing (all but three small samples). Also:
 `git show origin/claude/affectionate-shannon-ic7x4a:tools/bandaged-5x5/video/PART.mp4 > PART.mp4` (in Git Bash, not PowerShell).
-The 3x3 has none here: `make_real_pc.py` there takes the sound from `sound/`, `full.py` needs the finished parts (from `D:\cube-video-3x3`).
+The 3x3's `make_real_pc.py` takes the sound from `sound/`, `full.py` needs the finished parts.
 
 ## The computer
 
@@ -85,7 +86,7 @@ pictures are kept. Progress is in `OUTDIR\progress.txt`. Run it in the backgroun
 **The full 5x5 video** (WSL has no voice, so `--old-sound`; Git Bash):
 
     wsl.exe -d Ubuntu-24.04 -- bash -s <<'X'
-    cd /mnt/d/dev/code/python/cubes-solutions-video/tools/bandaged-5x5/video
+    cd /mnt/d/dev/code/python/cube-solutions/video-creation-hw-server/tools/bandaged-5x5/video      # your own folder
     O=/mnt/d/dev/code/python/cubes-video-out
     export PYTHONUTF8=1 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=$O/wsl-lib FFMPEG=$(ls $O/wsl-lib/imageio_ffmpeg/binaries/ffmpeg-linux* | head -1)
     python3 youtube.py $O/full full --real --old-sound

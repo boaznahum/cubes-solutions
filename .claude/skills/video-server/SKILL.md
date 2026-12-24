@@ -10,7 +10,7 @@ no upload, no change in Drive. Boaz: use they/them; English, short, the answer f
 
 ## 1. Are you in the right place?
 
-Only on Boaz's Windows computer, in `D:\dev\code\python\cubes-solutions-video`. In the cloud, or on another computer: stop here, and say that
+Only on Boaz's Windows computer, in any folder with this repository (a worktree is fine; which one Boaz uses: `STATE.md`). In the cloud, or on another computer: stop here, and say that
 this session can't be the server; it can ask the server (`SendMessage`).
 
 ## 2. Remote Control
@@ -22,7 +22,7 @@ The server must have been started with Remote Control and the name `video-creati
 - It has `--remote-control video-creation-hw-server`: good. (It says how the session was started, not that it is connected now.)
 - It doesn't: a session can't add this to itself. Give Boaz these lines, and wait for their choice: start again, or go on without it.
 
-      cd D:\dev\code\python\cubes-solutions-video
+      cd THE FOLDER YOU ARE IN
       claude --remote-control video-creation-hw-server
 
   Then they say "video server" there. No `--resume`: that opens an old session.
@@ -35,11 +35,12 @@ First `git status -sb`, `git fetch origin`, and if nothing is unsaved `git merge
 2. `CLAUDE.md` and `HOW-TO-MAKE-A-GUIDE.md` (sections 6 to 8 are about videos and Drive)
 3. `tools/bandaged-5x5/video/README.md`, `tools/bandaged-5x5/video/PRINCIPLES.md`, `tools/beginner-3x3/video/README.md`
 
-## 4. Check, changing nothing
+## 4. Check
 
 - Does the "Serving now" line in `STATE.md` on `origin/main` say nobody? If it names another session, ask Boaz before you take over.
 - Is a drawing running? `Get-CimInstance Win32_Process | Where-Object CommandLine -match 'make_real_pc|realistic\.py'` (your own command shows too).
-- Are the videos there? `$env:PYTHONUTF8='1'; python tools/drive_videos.py`
+- Are the videos there? `$env:PYTHONUTF8='1'; python tools/drive_videos.py restore`: it copies the videos the tools need from Drive to this folder
+  if they aren't here yet (about 600 MB, git ignores them), writes over nothing, and says what is missing in Drive.
 
 ## 5. Can others reach you?
 
