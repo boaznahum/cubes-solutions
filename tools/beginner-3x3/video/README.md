@@ -49,11 +49,11 @@ drawn video are made first in the cloud, which also saves the voice in `sound/`;
 
     set PYTHONUTF8=1
     python -m pip install bpy pillow numpy                # Python 3.13
-    python make_real_pc.py D:\cube-video-3x3 --setup      # once: what WSL's Ubuntu-24.04 needs, into that folder
-    python make_real_pc.py D:\cube-video-3x3 sample-step2 # the test: 84 pictures, 18 seconds of video
-    python make_real_pc.py D:\cube-video-3x3 part2-step1  # then the real ones
+    python make_real_pc.py OUTDIR --setup      # once: what WSL's Ubuntu-24.04 needs, into that folder
+    python make_real_pc.py OUTDIR sample-step2 # the test: 84 pictures, 18 seconds of video
+    python make_real_pc.py OUTDIR part2-step1  # then the real ones
 
-Windows draws the cubes, Ubuntu puts the video together. OUTDIR outside the repository, and not the 5x5 videos' folder. Don't run
+Windows draws the cubes, Ubuntu puts the video together. OUTDIR is `D:\dev\code\python\cube-solutions\not-worktrees\video-output\beginner-3x3` (not the 5x5 videos' folder); which Python: `tools/local-machine-remote-control/STATE.md`. Don't run
 it while the 5x5 videos are being drawn: they share the card and the memory.
 The 3x3 needs about 3 to 5 minutes a part there.
 

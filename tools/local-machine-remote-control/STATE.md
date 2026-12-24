@@ -36,7 +36,7 @@ If it moves, only this line and the two commands below change; no tool has the p
 | `D:\dev\code\python\cubes-solutions-video` | the folder before that, branch `video-creation-server`, everything pushed. `guide-video-render-remote-controlled` keeps its git data in it |
 | `NW\video-python` | Python 3.13 with bpy 5.3.1, pillow, numpy (until 2026-12-24 `cubes-video-venv`). It was moved, so use `Scripts\python.exe -m pip`, never `pip.exe` |
 | `NW\video-output\bandaged-5x5` | output of the 5x5 videos (until 2026-12-24 `cubes-video-out`), about 8 GB: `cubes\` (every drawn picture, reused), `wsl-lib\` (pillow and ffmpeg for Ubuntu), `PART-real.mp4`, `full\`, logs |
-| `D:\cube-video-3x3` | the same for the 3x3 videos; Boaz left it there (2026-12-24) |
+| `NW\video-output\beginner-3x3` | the same for the 3x3 videos (until 2026-12-24 `D:\cube-video-3x3`), 1.9 GB |
 | `D:\dev\code\python\guide-video-render-remote-controlled` | the folder of the session before 2026-12-24; nothing in it that isn't on `main` |
 | `G:\My Drive\Puzzles\Cubic-Solvig\My-Videos-ai` | Boaz's Drive, sorted by cube on 2026-12-24: `For YouTube\<video>\` and `Temp, not for YouTube\` (`HOW-TO-MAKE-A-GUIDE.md`, section 8). `python tools/drive_videos.py` checks it |
 
@@ -82,7 +82,7 @@ From the `video` folder of the guide (PowerShell):
     $env:PYTHONUTF8 = "1"
     D:\dev\code\python\cube-solutions\not-worktrees\video-python\Scripts\python.exe make_real_pc.py OUTDIR PART
 
-`OUTDIR` is `NW\video-output\bandaged-5x5` for the 5x5 and `D:\cube-video-3x3` for the 3x3. `--setup` is needed once per `OUTDIR`
+`OUTDIR` is `NW\video-output\bandaged-5x5` for the 5x5 and `NW\video-output\beginner-3x3` for the 3x3. `--setup` is needed once per `OUTDIR`
 (done for both). `--again` makes a finished part again and draws only the new pictures. After a stop, run it again: finished
 pictures are kept. Progress is in `OUTDIR\progress.txt`. Run it in the background: a new part can take an hour.
 
@@ -115,6 +115,9 @@ Checking a script in WSL needs it too: `python3 make.py PART.txt --check --old-s
   cloud with the Drive connector (`search_files`): right there = uploaded.
 - The connector may read but not change these files (`canTrash`, `canEdit` are false), and takes files up to about 7 MB.
 - Whatever must not be lost and isn't in git goes to Drive (Boaz, 2026-12-24): after a new video, its drawn version too, in `Needed by the tools, keep`.
+- The rule for this computer (Boaz, 2026-12-24): all that isn't git goes in `NW`, sorted by cube, and what takes long to make again has a backup
+  in Drive. The drawn 3x3 pictures: `3x3\Temp, not for YouTube\Needed by the tools, keep\drawn pictures, cubes.zip` (3308 pictures, 1.7 GB; unpack it
+  in `NW\video-output\beginner-3x3`). After new pictures, make that zip again. The drawn 5x5 pictures (8 GB) have no backup yet.
 - One version of each file. Folder and file names: `HOW-TO-MAKE-A-GUIDE.md`, section 8.
 - Replacing a file: deleting the old one and at once giving the new one its name makes Drive swap the two; the old video then lies in the trash under
   the *new* file's name. Keep a local copy of the old one until you see it in the trash (`trashed = true`).
@@ -127,7 +130,7 @@ Checking a script in WSL needs it too: `python3 make.py PART.txt --check --old-s
 - **The guide's step 2 changed after its video was made** (`cfc10af`, `24d605d`, 2026-12-23 late: purple marks, other words for the cases). The
   script `part3-step2.txt` didn't change. Ask Boaz whether step 2 and the full video should be made again; don't start by yourself.
 - **3x3:** its README says parts 1 to 7 and the full video (24:19) are done, the full one waiting for Boaz's review. Parts 1 to 7
-  are in `D:\cube-video-3x3`; the full one is on the old branch `claude/3x3-realistic-guide`. All eight are in Drive `3x3\For YouTube`.
+  are in `NW\video-output\beginner-3x3`; the full one is on the old branch `claude/3x3-realistic-guide`. All eight are in Drive `3x3\For YouTube`.
 - Checked: lengths, and that all realistic 5x5 videos play through without errors. **Nobody watched them through.**
 
 ## Take care
