@@ -998,7 +998,7 @@ if __name__ == "__main__":
             sound = ["-i", wav, "-c:a", "aac", "-b:a", "96k"]
         if SOUND_ONLY:
             out = SOUND_ONLY
-            subprocess.check_call([os.environ.get("FFMPEG", "ffmpeg"), "-y", "-loglevel", "error", "-f", "lavfi", "-i", "color=black:s=64x36:r=1",
+            subprocess.check_call([os.environ.get("FFMPEG", "ffmpeg"), "-y", "-loglevel", "error", "-f", "lavfi", "-i", f"color=black:s=64x36:r={FPS}",
                                    *sound, "-c:v", "libx264", "-t", f"{length:.3f}", "-movflags", "+faststart", out])
             os.remove(wav)
             print(f"wrote {out}, {length:.2f} s")
