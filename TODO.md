@@ -8,7 +8,7 @@ Checked 2026-12-23 against the rules (now in `HOW-TO-MAKE-A-GUIDE.md`) and Boaz'
 
 - [x] **Text about the model and about Boaz:** out of every guide, except one plain line for a real assumption.
 - [ ] **Hidden faces:** wherever a picture has hidden elements, suggest shadow faces, as in the bandaged 5x5. Never change it automatically, because not all cases fit: show Boaz the picture before and after, and change it only when he approves.
-- [ ] **Black-and-white cheat sheet for every guide.** Now only the two Five Axis guides have one; 10 to make.
+- [ ] **Black-and-white cheat sheet for every guide.** Now the two Five Axis guides and the bandaged 5x5 have one; 9 to make.
 - [ ] **Realistic pictures for every guide.** Now only the bandaged 5x5 and the beginner 3x3 have them; 10 to make.
 - [ ] **Videos:** one text file per video; joined videos get one joined file. The 3x3 has one shared file (`tools/beginner-3x3/video/youtube/Titles and descriptions.txt`) to split.
 - [ ] **Pink outline in videos.** The 5x5 tools still draw orange: change them when a 5x5 video is made again. Finished videos stay as they are.
@@ -20,7 +20,7 @@ Checked 2026-12-23 against the rules (now in `HOW-TO-MAKE-A-GUIDE.md`) and Boaz'
 - [ ] Step 3 opens with how to read the pictures; the goal must come first.
 - [ ] Step 6: no "Matters / Doesn't matter" and no goal picture of its own (6a, 6b and 6c have theirs).
 - [ ] 6b part 2: no goal, no goal picture.
-- [ ] Cheat sheet: 4 pages, first version, waits for Boaz's review.
+- [ ] Cheat sheet: the colour one is 4 pages, first version, waits for Boaz's review. The black-and-white one is one page, steps 2, 3, 4 and 6.
 - [ ] Not tried on Boaz's cube yet: see "Open issues" in its README.
 - [ ] The new videos (step 2, the full video, step 2 cases advanced 1) were made on 2026-12-24. When Boaz gives their YouTube links: put them on the page and take off the note `id="step2-video-note"`.
 

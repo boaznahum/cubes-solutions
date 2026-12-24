@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bandaged 5x5 Cheat Sheet (black and white)</title>
+<meta name="description" content="The bandaged 5x5's own steps on one page, for a black-and-white printer (letters for colours): the long tiles up and home, the yellow centres and the small pieces.">
+<link rel="canonical" href="https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/cheat-sheet-bw.html">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<!-- Made by tools/bandaged-5x5/bw_sheet.py: change that, not this page. -->
+<style>
+  .bw { --u: 11px; }
+  .bw h1 small { font-size: .6em; font-weight: 600; }
+  .bw section { border-top: 2px solid currentColor; margin-top: 10px; padding-top: 4px; }
+  .bw h2 { display: inline; margin: 0 5px 0 0; padding: 0; border: 0; font-size: 1.05rem; }
+  .bw section { line-height: 1.4; }
+  .bw .say { display: inline; font-size: .9rem; }
+  .bw .row { display: flex; flex-wrap: wrap; justify-content: space-around; gap: 10px 14px; margin-top: 6px; }
+  .bw .part { margin-top: 6px; }
+  .bw figure { margin: 0; text-align: center; }
+  .bw figure p { margin: 0; font-size: .85rem; line-height: 1.3; }
+  .bw figure .t b { font-size: 1.15em; }
+  .bw figure .mv code { font-weight: 700; font-size: .95rem; }
+  .bw figure .mi code { font-size: .8rem; }
+  .bw code { background: none; padding: 0; white-space: nowrap; color: inherit; }
+  .bw img { display: block; width: calc(var(--w) * var(--u)); height: auto; margin: 3px auto 0; background: #fff; }
+  .bw .key { display: inline-block; box-sizing: border-box; width: .5em; height: .95em; border: 2px solid currentColor; vertical-align: -.12em; }
+  .bw .key.t { background: currentColor; }
+  @media print {
+    .bw { color: #000; }
+    body.cheat .bw h1 { font-size: 11pt; margin: 0 0 .8mm; }
+    .bw section { margin-top: 1.2mm; padding-top: .4mm; border-top-width: 1pt; font-size: 7.6pt; line-height: 1.22; }
+    .bw .part { margin-top: .6mm; }
+    .bw h2 { font-size: 9.5pt; }
+    .bw .say { font-size: 7.6pt; }
+    .bw .row { gap: 1mm 1.5mm; margin-top: .8mm; flex-wrap: nowrap; }
+    .bw .two { display: grid; gap: 0 4mm; }
+    .bw .s2 { --u: 1.88mm; } .bw .s2 .row { justify-content: space-between; }
+    .bw .s34 { --u: 1.9mm; grid-template-columns: 1.12fr 1fr; }
+    .bw .s6 { --u: 2.25mm; }
+    .bw .key { border-width: 1px; width: .55em; }
+    .bw figure { break-inside: avoid; }
+    .bw figure p { font-size: 7pt; line-height: 1.2; }
+    .bw figure .mv code { font-size: 8pt; }
+    .bw .over .mi { margin: 0 -6mm; } .bw figure .mi code { font-size: 7pt; }
+    .bw img { margin-top: .4mm; }
+  }
+</style>
+</head>
+<body class="cheat">
+<main class="bw">
+  <div class="crumb"><a href="./">← Bandaged 5x5 guide</a><button type="button" class="print-btn" onclick="window.print()">Print</button><a class="print-btn" href="cheat-sheet.html">In colour</a></div>
+  <h1>Bandaged 5x5: steps 2, 3, 4 and 6 <small>Letters are colours. Grey doesn't matter.</small></h1>
+  <section class="s2">
+    <h2>2. Long tiles up</h2><p class="say">Yellow on top. Loops, outside to inside: green (1 to 8), blue (9), grey (10, 11); side in front (<code>y</code>: like <code>U</code>); <code>Dw</code>; a tile in front, not in place yet. All marks fit: do the moves, start again with green.
+    <span class="key t"></span> the tile. <span class="key"></span> it goes here: free. <b>○</b> free too. <b>●</b> a tile stands here. <b>✕</b> no tile exactly here.</p>
+    <div class="row over"><figure><p class="t"><b>1</b> Standing</p><p class="mv"><code>Dw2 r2</code></p><p class="mi">mirror <code>Dw2 l2</code></p><img src="img/bw/s2-1.svg?v=1224bw3" style="--w:13.84" alt="Case 1: standing, both are free. Dw2 r2."></figure>
+<figure><p class="t"><b>2</b> Standing</p><p class="mv"><code>r Dw2 r' Dw2 r'</code></p><p class="mi">mirror <code>l' Dw2 l Dw2 l</code></p><img src="img/bw/s2-2.svg?v=1224bw3" style="--w:13.84" alt="Case 2: standing, the opposite is free or occupied. r Dw2 r' Dw2 r'."></figure>
+<figure><p class="t"><b>3</b> Flat on white</p><p class="mv"><code>r</code></p><p class="mi">mirror <code>l'</code></p><img src="img/bw/s2-3.svg?v=1224bw3" style="--w:13.84" alt="Case 3: flat on white, both are free. r."></figure>
+<figure><p class="t"><b>4</b> Flat on white</p><p class="mv"><code>Fw d Fw'</code></p><p class="mi">mirror <code>Fw' d' Fw</code></p><img src="img/bw/s2-4.svg?v=1224bw3" style="--w:17.29" alt="Case 4: flat on white, the opposite is free or occupied. Fw d Fw'."></figure>
+<figure><p class="t"><b>5</b> Flat on white</p><p class="mv"><code>Fw2 l Fw2</code></p><p class="mi">mirror <code>Fw2 r' Fw2</code></p><img src="img/bw/s2-5.svg?v=1224bw3" style="--w:13.84" alt="Case 5: flat on white, another back slot is free. Fw2 l Fw2."></figure>
+<figure><p class="t"><b>6</b> Lying across</p><p class="mv"><code>Rw f' Rw'</code></p><p class="mi">mirror <code>Lw' f Lw</code></p><img src="img/bw/s2-6.svg?v=1224bw3" style="--w:17.29" alt="Case 6: lying across, the opposite is free or occupied. Rw f' Rw'."></figure></div>
+    <div class="row"><figure><p class="t"><b>7</b> Lying across</p><p class="mv"><code>Lw Fw' r' Fw Lw'</code></p><p class="mi">mirror <code>Rw' Fw l Fw' Rw</code></p><img src="img/bw/s2-7.svg?v=1224bw3" style="--w:17.29" alt="Case 7: lying across, the back slot is free. Lw Fw' r' Fw Lw'."></figure>
+<figure><p class="t"><b>8</b> Flat on yellow</p><p class="mv"><code>r</code></p><p class="mi">mirror <code>l'</code></p><img src="img/bw/s2-8.svg?v=1224bw3" style="--w:13.84" alt="Case 8: flat on yellow, the opposite is free. r."></figure>
+<figure><p class="t"><b>9</b> Standing, nothing to check</p><p class="mv"><code>Lw2 Dw2 Lw Dw2 Lw2</code></p><p class="mi">mirror <code>Rw2 Dw2 Rw' Dw2 Rw2</code></p><img src="img/bw/s2-9.svg?v=1224bw3" style="--w:11.10" alt="Case 9: standing. Lw2 Dw2 Lw Dw2 Lw2."></figure>
+<figure><p class="t"><b>10</b> Flat on yellow</p><p class="mv"><code>r</code></p><p class="mi">mirror <code>l'</code></p><img src="img/bw/s2-10.svg?v=1224bw3" style="--w:13.84" alt="Case 10: flat on yellow, the opposite is occupied. r."></figure>
+<figure><p class="t"><b>11</b> Lying across, nothing to check</p><p class="mv"><code>Lw2 Dw2 Lw Dw2 Lw2</code></p><p class="mi">mirror <code>Rw2 Dw2 Rw' Dw2 Rw2</code></p><img src="img/bw/s2-11.svg?v=1224bw3" style="--w:11.10" alt="Case 11: lying across. Lw2 Dw2 Lw Dw2 Lw2."></figure></div>
+  </section>
+  <div class="two s34">
+  <section>
+    <h2>3. Long tiles home</h2><p class="say">Yellow on top. A tile on the wrong face: <code>y</code> until it or its place is in front (same side of the centre). First look for two at once.</p>
+    <div class="row over"><figure><p class="t">Two swaps at once</p><p class="mv"><code>f2 Uw' f2 Uw f2</code></p><img src="img/bw/s3-double.svg?v=1224bw3" style="--w:17.29" alt="Two swaps at once. f2 Uw' f2 Uw f2. The two long tiles swap."></figure>
+<figure><p class="t">Front ↔ back</p><p class="mv"><code>F2 r2 F2</code></p><p class="mi">mirror <code>F2 l2 F2</code></p><img src="img/bw/s3-fb.svg?v=1224bw3" style="--w:13.84" alt="Front ↔ back. F2 r2 F2. The two long tiles swap."></figure>
+<figure><p class="t">Front ↔ side</p><p class="mv"><code>F' Uw F' r2 F Uw' F</code></p><p class="mi">mirror <code>F Uw' F l2 F' Uw F'</code></p><img src="img/bw/s3-fl.svg?v=1224bw3" style="--w:13.17" alt="Front ↔ side. F' Uw F' r2 F Uw' F. The two long tiles swap."></figure></div>
+  </section>
+  <section>
+    <h2>4. Yellow centres</h2><p class="say"><code>Uw</code> until the framed spot isn't yellow. X row 4 left: <code>F'</code> … <code>F</code>. T row 3 left: <code>F'</code> … <code>F</code>, right: <code>F</code> … <code>F'</code>. End: line up.</p>
+    <div class="row"><figure><p class="t">X in front</p><p class="mv"><code>D' r D f'</code><br><code>D' r' D f</code></p><img src="img/bw/s4-x-row4-R.svg?v=1224bw3" style="--w:9.73" alt="X in front: the yellow centre goes to the framed top spot. D' r D f' D' r' D f."></figure>
+<figure><p class="t">X on white</p><p class="mv"><code>f2 Dw' r Dw</code><br><code>f2 Dw' r' Dw</code></p><img src="img/bw/s4-x-white.svg?v=1224bw3" style="--w:11.10" alt="X on white: the yellow centre goes to the framed top spot. f2 Dw' r Dw f2 Dw' r' Dw."></figure>
+<figure><p class="t">T in front</p><p class="mv"><code>D M' D' f</code><br><code>D M D' f'</code></p><img src="img/bw/s4-t-row4.svg?v=1224bw3" style="--w:9.73" alt="T in front: the yellow centre goes to the framed top spot. D M' D' f D M D' f'."></figure>
+<figure><p class="t">T on white</p><p class="mv"><code>D2 Lw2 f2 Lw2</code><br><code>D2 Lw2 f2 Lw2</code></p><img src="img/bw/s4-t-white.svg?v=1224bw3" style="--w:11.10" alt="T on white: the yellow centre goes to the framed top spot. D2 Lw2 f2 Lw2 D2 Lw2 f2 Lw2."></figure></div>
+  </section>
+  </div>
+  <section class="s6">
+    <h2>6. Small pieces</h2><p class="say">Yellow at the bottom, white on top. <b>6a. Side edges:</b> a half without white on top: <code>U</code> until its side matches the centre, that face in front. Its top colour says right or left. None on top: a wrong side half front right, the moves once. <b>6b. White edges,</b> front, then back (<code>y2</code>): a half of the front edge in a side edge, as in a picture.</p>
+    <div class="row"><figure><p class="t"><b>6a</b> To the right</p><p class="mv"><code>U' f U F'</code><br><code>U' f' U F</code></p><p class="mi">mirror <code>U f' U' F</code><br><code>U f U' F'</code></p><img src="img/bw/s6a.svg?v=1224bw3" style="--w:9.73" alt="An edge half on top goes to the right. U' f U F' U' f' U F."></figure>
+<figure><p class="t"><b>6b</b> White on top</p><p class="mv"><code>R' F R f</code><br><code>R' F' R f'</code></p><p class="mi">mirror <code>L F' L' f'</code><br><code>L F L' f</code></p><img src="img/bw/s6b-A.svg?v=1224bw3" style="--w:9.73" alt="White on top. R' F R f R' F' R f'."></figure>
+<figure><p class="t"><b>6b</b> White on top</p><p class="mv"><code>L F' L' b</code><br><code>L F L' b'</code></p><p class="mi">mirror <code>R' F R b'</code><br><code>R' F' R b</code></p><img src="img/bw/s6b-B.svg?v=1224bw3" style="--w:9.73" alt="White on top. L F' L' b L F L' b'."></figure>
+<figure><p class="t"><b>6b</b> White on the side</p><p class="mv"><code>f R' F R</code><br><code>f' R' F' R</code></p><p class="mi">mirror <code>f' L F' L'</code><br><code>f L F L'</code></p><img src="img/bw/s6b-A2.svg?v=1224bw3" style="--w:9.73" alt="White on the side. f R' F R f' R' F' R."></figure>
+<figure><p class="t"><b>6b</b> White on the side</p><p class="mv"><code>b L F' L'</code><br><code>b' L F L'</code></p><p class="mi">mirror <code>b' R' F R</code><br><code>b R' F' R</code></p><img src="img/bw/s6b-B2.svg?v=1224bw3" style="--w:9.73" alt="White on the side. b L F' L' b' L F L'."></figure></div>
+    <div class="part"><p class="say"><b>6b, the last two edges:</b> <code>y</code>: in front and behind, a good half at the back (if not, <code>y2</code>). All 4 wrong: do one, look again. Two halves swapped: <code>u</code>, then 6a and 6b again. <b>6c. Last centres:</b> a top piece of the front's colour, <code>U</code> to the spot shown, the moves. Next face: <code>y</code>. End: <code>U</code> to line up.</p></div>
+    <div class="row"><figure><p class="t"><b>6b</b> White on top</p><p class="mv"><code>r' U' r R' F R f</code><br><code>R' F' R f' r' U r</code></p><p class="mi">mirror <code>l U l' L F' L' f'</code><br><code>L F L' f l U' l'</code></p><img src="img/bw/s6b-S.svg?v=1224bw3" style="--w:9.73" alt="White on top. r' U' r R' F R f R' F' R f' r' U r."></figure>
+<figure><p class="t"><b>6b</b> White on the side</p><p class="mv"><code>r' U' r f R' F R</code><br><code>f' R' F' R r' U r</code></p><p class="mi">mirror <code>l U l' f' L F' L'</code><br><code>f L F L' l U' l'</code></p><img src="img/bw/s6b-S2.svg?v=1224bw3" style="--w:9.73" alt="White on the side. r' U' r f R' F R f' R' F' R r' U r."></figure>
+<figure><p class="t"><b>6c</b> X, row 2</p><p class="mv"><code>U f u' f'</code><br><code>U' f u f'</code></p><p class="mi">mirror <code>U' f' u f</code><br><code>U f' u' f</code></p><img src="img/bw/s6c-x.svg?v=1224bw3" style="--w:9.73" alt="X, row 2. U f u' f' U' f u f'."></figure>
+<figure><p class="t"><b>6c</b> T, row 3</p><p class="mv"><code>U f E f'</code><br><code>U' f E' f'</code></p><p class="mi">mirror <code>U' f' E' f</code><br><code>U f' E f</code></p><img src="img/bw/s6c-t-row-3.svg?v=1224bw3" style="--w:9.73" alt="T, row 3. U f E f' U' f E' f'."></figure>
+<figure><p class="t"><b>6c</b> T, row 2</p><p class="mv"><code>U S u' S'</code><br><code>U' S u S'</code></p><p class="mi">&nbsp;<br>&nbsp;</p><img src="img/bw/s6c-t-row-2.svg?v=1224bw3" style="--w:9.73" alt="T, row 2. U S u' S' U' S u S'."></figure></div>
+  </section>
+</main>
+<script src="../assets/zoom.js"></script>
+</body>
+</html>
