@@ -11,7 +11,8 @@ a sample.
 A long sentence may push the next one up to a second; if that is not enough it is read a little faster (it says how
 much, and stops above 1.35 times).
 The key is a network secret of the cloud environment (host texttospeech.googleapis.com, header X-Goog-Api-Key), added to the
-request on its way out: it is never in this script. Spoken sentences are kept in ~/.cache/bandaged-video, so nothing is
+request on its way out: it is never in this script. On Boaz's computer it is in a file outside git and Drive, KEY_FILE below
+(saved with tools/local-machine-remote-control/save-google-key.ps1; in WSL set GOOGLE_TTS_KEY_FILE to it). Never print it. Spoken sentences are kept in ~/.cache/bandaged-video, so nothing is
 paid for twice. 30 seconds are about 350 characters; about 1 million a month are free (cloud.google.com/text-to-speech/pricing).
 """
 import base64
@@ -38,6 +39,7 @@ from voice import CACHE, RATE, track
 
 FFMPEG = os.environ.get("FFMPEG", "ffmpeg")
 URL = "https://texttospeech.googleapis.com/v1/"
+KEY_FILE = os.environ.get("GOOGLE_TTS_KEY_FILE") or os.path.expanduser("~/.config/cube-solutions/google-tts-key.txt")
 FASTEST = 1.35
 LATE = 1.0                    # a sentence may start this much late (s), when the one before it is long
 LONG = []
@@ -76,7 +78,10 @@ def spoken(text):
 
 
 def ask(path, body=None):
-    r = urllib.request.Request(URL + path, json.dumps(body).encode() if body else None, {"Content-Type": "application/json"})
+    headers = {"Content-Type": "application/json"}
+    if os.path.exists(KEY_FILE):                             # not in the cloud: there the key is added on the way out
+        headers["X-Goog-Api-Key"] = open(KEY_FILE, encoding="utf-8").read().strip()
+    r = urllib.request.Request(URL + path, json.dumps(body).encode() if body else None, headers)
     for wait in (15, 30, 60, 60, None):
         try:
             return json.load(urllib.request.urlopen(r, timeout=60))
