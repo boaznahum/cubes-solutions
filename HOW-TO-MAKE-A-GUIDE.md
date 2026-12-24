@@ -30,6 +30,7 @@ How to split it:
 - The first layer is built on top, as in the 3x3 beginner method, with the other layer as the store. Then the puzzle is turned over for the last layer. If a source builds it at the bottom, turn its sequences over (and mirror them), and check them on the model.
 - If the reader works with the puzzle turned, give the sequences named for that hold.
 - Related cases are one pattern, not a list: say what links them (the same sequence backwards, a mirror).
+- **The order on the page is the order to try** (Boaz, 2026-12-24): put the easiest case first, so that the reader only goes from top to bottom and has no order to remember.
 - **Test:** could a script that has only this page, and no model, solve the puzzle? Every condition must be something the reader can see on the puzzle. "Only when nothing else goes" is not.
 
 ## 3. The guide page

@@ -2,8 +2,9 @@
   1. the page of step2_human_page.py: its pictures in order, and in each the outlines that are drawn and the moves;
   2. a cube in the hand: it can see where the long tiles lie, and it can turn. A blocked turn is refused.
 It has no model and does what "The recipe" on the page says, loop by loop (Boaz's four loops): colour, side in front, Dw, source
-in front; a case that fits is played and it starts again with green. Sources in front and cases of one colour are tried in a
-random order, as people do.
+in front, its cases from the top of the page (since 2026-12-24 the page's order is the order to try); a case that fits is played and
+it starts again with green. Sources in front are tried in a random order, as people do. Of the 3 robots, two take the cases in a
+random order too: it must finish even for a reader who doesn't keep to the page's order.
     python3 tools/bandaged-5x5/step2_robot.py PAGE.html CACHE.json       # every start cube, 3 robots each
     python3 tools/bandaged-5x5/step2_robot.py PAGE.html tools/bandaged-5x5/step2_stuck_cubes.json    # the 4 real cubes on which
                                      # the page of 2026-12-22 had no case (found by step2_way_out.py); must always finish
@@ -24,8 +25,8 @@ from collections import Counter
 
 
 class Robot:
-    def __init__(self, page, rng):
-        self.rng, self.colours = rng, []
+    def __init__(self, page, rng, any_order=False):
+        self.rng, self.colours, self.any_order = rng, [], any_order
         self.cases = []                                 # [(number, colour, one drawing)]
         for num, colour, part in re.findall(r'<h[34] id="(?:step2-)?p(\d+)" data-colour="(\w+)">(.*?)</section>', page, re.S):
             both = [{k: html.unescape(v) for k, v in re.findall(r'data-(\w+)="([^"]*)"', tag)} for tag in re.findall(r"<img[^>]*data-[^>]*>", part)]
@@ -61,7 +62,8 @@ class Robot:
                     self.rng.shuffle(sources)
                     for source in sources:
                         cases = [x for x in self.cases if x[1] == colour and x[2]["tile"] == source]
-                        self.rng.shuffle(cases)
+                        if self.any_order:
+                            self.rng.shuffle(cases)
                         for num, _, drawn in cases:
                             if self.fits(drawn, seen):
                                 return num, colour, f"{side} y, {dw} Dw", drawn["moves"]
@@ -130,7 +132,7 @@ def job(a):
     out = []
     for r in range(3):
         c = Cube(tuple(st))
-        bot = Robot(PAGE, random.Random(f"{i}:{r}"))
+        bot = Robot(PAGE, random.Random(f"{i}:{r}"), any_order=r > 0)
         end, used, blocked = bot.solve(c)
         yellow = any(T.yellow_ok(M.run(y, c.st) if y else c.st) for y, _ in R.F.HOLDS)
         out.append((end if yellow else "yellow broken", used, blocked))
