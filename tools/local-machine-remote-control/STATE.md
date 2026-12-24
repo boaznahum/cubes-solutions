@@ -161,7 +161,7 @@ Checking a script in WSL needs it too: `python3 make.py PART.txt --check --old-s
   their full size (checked 2026-12-24).
 - One version of each file. Folder and file names: `HOW-TO-MAKE-A-GUIDE.md`, section 8.
 - A " (1)" in a name on `G:` only means that the old file of that name is in the trash; in Drive itself the name is right (so says "Bandaged cube solution video", 2026-12-24).
-  `drive_videos.py` then says "missing" for it.
+  `drive_videos.py` knows this.
 - Replacing a file: deleting the old one and at once giving the new one its name makes Drive swap the two; the old video then lies in the trash under
   the *new* file's name. Keep a local copy of the old one until you see it in the trash (`trashed = true`).
 
