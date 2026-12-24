@@ -9,6 +9,9 @@ The Claude session that runs on Boaz's Windows computer and makes the guide vide
 (cloud ones too, which can't open this computer's folders). It is not a guide and has no page on the website. It goes on from session to session, and
 this file is its memory: update it when something changes, commit it and push to `main` (Boaz, 2026-12-23).
 
+**To start it:** in `D:\dev\code\python\cubes-solutions-video`, `claude --remote-control video-creation-hw-server`, then say "video server". That
+runs the skill `.claude/skills/video-server/SKILL.md`, which reads all this and checks the session (Boaz, 2026-12-24).
+
 ## One session at a time
 
 Only one session does the image processing on this computer (Boaz, 2026-12-23). Any session can continue the project, but
@@ -55,6 +58,18 @@ The 3x3 has none here: `make_real_pc.py` there takes the sound from `sound/`, `f
 - Windows draws the cubes with the card; WSL `Ubuntu-24.04` puts the video together.
 - Speed: about 50 pictures a minute for the 5x5; 3 to 5 minutes a part for the 3x3. Step 2 again with all its pictures already
   there: 5 minutes, the short one 4.
+
+**WSL2 may be used for any part of the work where it is better than Windows** (Boaz, 2026-12-24). It already puts the videos together. Seen
+on 2026-12-24: Ubuntu 24.04, 20 processors, 15 GB of memory, 932 GB free on its own disk, node and npm, Python 3.12, and it sees the NVIDIA card
+(`/usr/lib/wsl/lib/nvidia-smi`).
+
+- Good for: ffmpeg, the Linux-only shell scripts (`make_part.sh`, `make_real_all.sh`), work that splits over many processors, tools that are hard to
+  install on Windows. Many small files are faster on its own disk (`~/`) than on `/mnt/d`.
+- Not tried yet: drawing with Blender there with the card (Windows works, about 50 pictures a minute), and making the voice there (`voice.py`
+  needs onnxruntime, numpy and npm). Measure a small sample first; change over only if it is really faster or does something Windows can't.
+- It shares the card and the memory with Windows: still one drawing at a time.
+- It has no pip and no ffmpeg of its own: python packages go into a folder with Windows' pip, as `make_real_pc.py --setup` does. Ask Boaz before
+  installing anything in the system. Keep nothing important only on its disk.
 
 ## How to make a video here
 

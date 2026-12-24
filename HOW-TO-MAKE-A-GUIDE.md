@@ -131,7 +131,7 @@ Tools, scripts and texts: `tools/<guide>/video/`, on `main`. All the principles:
 1. The script: a small text file Boaz can edit himself.
 2. `make.py SCRIPT --check` checks every move; `stills.py` shows every scene in seconds.
 3. The drawn video. Boaz approves the story here.
-4. The realistic video: same script, voice and timing. Drawn here or on Boaz's Windows computer (`make_real_pc.py`), never on GitHub Actions. A short sample first.
+4. The realistic video: same script, voice and timing. Drawn here or on Boaz's Windows computer (`make_real_pc.py`; the session there starts with the skill `video-server`), never on GitHub Actions. A short sample first.
 5. The files of section 8.
 
 ## 7. English and Hebrew
