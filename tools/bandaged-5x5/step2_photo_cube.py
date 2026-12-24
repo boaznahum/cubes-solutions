@@ -4,7 +4,7 @@ don't block anything and are put anywhere), then list what the page offers on it
 every step 2 picture whose condition holds, whether a tile blocks it, and what it does.
 Cells are written as on the page: face, row (1 = top; on U row 5 = front edge; on D row 1 =
 front edge), column (1 = left as you look at that face with yellow up; on U and D, left = left).
-Usage: python3 step2_photo_cube.py   (the cube is in TILES below)
+Usage: python3 step2_photo_cube.py   (the cube is in TILES below; PHOTOS=2 or 3 for the later photos)
 Design tool of the step 2 session (2026-12-21); run from anywhere."""
 import sys, os
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "guides", "bandaged-5x5")); sys.path.insert(0, ".")
@@ -32,6 +32,16 @@ TILES_2 = [
     "R44 R54 green",    # right face, standing in the bottom two rows, right of centre (near the back)
     "F12 F22 orange",   # front, place left of centre, upright; front-right place empty
     "D14 D24 orange",   # bottom, flat on white under the front-right place, end at the front edge
+]
+# Boaz's photo, 2026-12-22, green in front (so orange right): two tiles not in place, the other 6 up.
+# Only the places matter here; colours of the tiles not in the photo are guesses.
+TILES_3 = [
+    "F12 F22 green",
+    "R14 R24 red",
+    "B12 B22 blue", "B14 B24 blue",
+    "L12 L22 red", "L14 L24 orange",
+    "F44 F54 orange",   # front, standing right under the empty front-right place
+    "U44 U45 blue",     # top, flat on yellow, end at the right edge, over the right face's empty left place
 ]
 COLOUR_FACE = {"blue": "F", "green": "B", "red": "R", "orange": "L"}   # the page's colour scheme
 
@@ -81,7 +91,7 @@ def show(st):
 
 
 if __name__ == "__main__":
-    st = build(TILES_2 if os.environ.get("PHOTOS") == "2" else TILES)
+    st = build({"2": TILES_2, "3": TILES_3}.get(os.environ.get("PHOTOS"), TILES))
     assert T.yellow_ok(st)
     show(st)
     n0 = len([v for v in M.tile_places(st).values() if v])

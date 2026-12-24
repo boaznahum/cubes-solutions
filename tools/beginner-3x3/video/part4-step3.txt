@@ -1,0 +1,130 @@
+# Part 4: step 3, slowly. Edit, then run:  python3 make.py part4-step3.txt
+# do = these moves, written under the cube.  picture layer-2 orange green = the guide's picture (middle-2) beside the cube;
+# it stops if our edge doesn't lie as in the picture.  The same solve as the story's (solve.txt, line 3).
+# All commands: README.md
+
+voice af_heart
+
+title Step 3: the middle layer
+show solve_step2
+colour step2
+text Step 3, slowly. The white layer is done.
+wait 1.5
+colour all
+text First we turn the whole cube over.|White goes down, and yellow comes up.
+speed 1.5
+do x2
+speed 1.2
+text Yellow stays on top, until the end.
+wait 1
+text Goal: the four edges of the middle layer.|Then the two lower layers are done.
+goal 3 step3 5 keep
+text On the right, grey doesn't matter yet.|On the left, the four middle edges have a pink outline.
+wait 1
+goal off
+
+title Which edges?
+text The middle edges are the edges without yellow.|Look for them in the top layer.
+wait 1
+text Here is one: orange on the side, and green on top.|No yellow.
+outline orange green
+wait 1.5
+
+title Orange and green: above its centre
+text Look at the colour on the side: orange.|Turn the whole cube, until the orange centre is in front.
+outline orange green
+do y
+text The edge is on the left now. Turn the top,|until the edge is above the orange centre.
+outline orange green
+do U'
+text Orange above orange: the edge and the centre match.
+outline orange green
+wait 1.5
+
+title To the left
+picture layer-2 orange green
+text Now look at the colour on top: green.|The green centre is on the left, so the edge goes to the left.
+wait 1.5
+text These eight moves bring it there.
+do U' L' U L U F U' F'
+text The edge first moves away. A white corner comes up to meet it,|and they go down together.
+wait 1
+text The white layer is whole again.
+wait 0.5
+picture off
+
+title Blue and orange
+text The next edge: blue on the side, orange on top.
+outline blue orange
+wait 1
+text Blue in front. The edge is above its centre at once.
+outline blue orange
+do y
+picture layer-2 blue orange
+text On top is orange, and the orange centre is on the left.|The same picture.
+wait 1
+text The same eight moves.
+do U' L' U L U F U' F'
+picture off
+
+title Red and blue
+text One more: red on the side, blue on top.
+outline red blue
+wait 1
+text Red in front.
+outline red blue
+do y
+text Turn the top, until red is above red.
+outline red blue
+do U'
+picture layer-2 red blue
+text Blue is on the left. To the left again.
+wait 0.5
+do U' L' U L U F U' F'
+picture off
+text The fourth edge, red and green, was already in place.
+outline red green
+wait 1.5
+
+title Two layers are done
+colour step3
+text The two lower layers are done.|Check each side: turn the whole cube.
+wait 1
+do y y y y
+
+title To the right
+colour all
+show solve_step3 F' U' F U R U R' U'
+text On this cube, every edge went to the left.|It can also go to the right.
+wait 1
+picture layer-1 red green
+text Red is above red. On top is green,|and the green centre is on the right.
+wait 1.5
+text So the edge goes to the right: the mirror moves.
+do U R U' R' U' F' U F
+text In place.
+wait 0.5
+picture off
+
+title No edge on top?
+show solve_step3 F' U' F U R U R' U' U2 F' U' F U R U R' U'
+text Sometimes every edge on top has yellow,|but the middle layer is not done.
+wait 1
+text Then a middle edge is stuck: in the wrong place,|or in its own place, turned the wrong way, as here.
+outline red green
+wait 1.5
+text Turn the whole cube, so that it is at the front right.|Then the moves to the right bring it up to the top.
+outline red green
+do U R U' R' U' F' U F
+text Now it is on top, and we go on as before:|red above red.
+outline red green
+do U2
+picture layer-1 red green
+text Green is on the right. So, to the right.
+do U R U' R' U' F' U F
+picture off
+
+title Step 3 is done
+colour step3
+text The two lower layers are done.|Next, step 4: the yellow cross.
+wait 3

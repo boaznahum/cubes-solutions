@@ -1,0 +1,103 @@
+# Written by full_parts.py from part2-step1.txt, for the full video. Don't edit it here.
+# Part 2: step 1, slowly. Edit, then run:  python3 make.py part2-step1.txt
+# do = these moves, written under the cube.  outline yellow blue = an orange outline on that piece.
+# The same solve as the story's (solve.txt, line 1), one line per piece, no back-face moves.
+# All commands: README.md
+
+voice Umbriel
+
+title Step 1: the yellow layer
+show solve
+text Step 1, slowly. We start from the same scramble.
+wait 3
+
+title See the 3x3 in the 5x5
+show solved
+colour big3x3
+lines on
+text See each face as a big 3x3:|two rows, one row, two rows. The same across.
+wait 6
+text Only these nine tiles on each face matter now.|Ignore the rest.
+wait 5
+lines off
+
+title Two layers together
+colour all
+text The top layer alone is blocked:|these long tiles cross into the layer below.
+outline blocks U
+wait 5
+outline none
+text So we turn two layers together. Uw is the top two layers.|A two-layer turn is never blocked.
+wait 3
+speed 1
+do Uw Uw' Rw Rw' Fw Fw'
+
+title Step 1: the yellow layer
+show solve
+text Goal: the yellow layer of the big 3x3, on top.|The side colours match the centres.
+goal 1 step1 6
+text We solve it like the first layer of a 3x3.|First the four edges, then the four corners.
+wait 5
+
+title Step 1: the edges
+text First, find the yellow and blue edge.|Turn the whole cube to look for it.
+outline yellow blue
+do y'
+text Here it is: at the bottom, yellow facing down.|Now blue in front. Bring the edge under its place, then Fw2.
+do y Dw Fw2
+text Yellow and red. Turn the whole cube: red in front.|The edge is on the front, in the middle: one turn brings it up.
+outline yellow red
+do y Fw'
+text Yellow and green is on top, but in the wrong place.|Bring it to the front, and turn it down to the middle.
+outline yellow green
+do y2 Fw y'
+text Turn the middle layer until the edge is in front.|Turn it down, and turn the middle layer back.
+do E2 Fw' E2
+text Now it is under its place, but yellow faces the front.|Then we need these five moves.
+do Fw' Rw' Dw' Rw Fw2
+text Now the yellow and orange edge. Find it first.
+outline yellow orange
+do y'
+text At the bottom, yellow facing down: the same as the first one.|Orange in front, bring the edge under its place, then Fw2.
+do y2 Dw2 Fw2
+outline none
+text The four edges are done.
+wait 2.5
+
+title Step 1: the corners
+text This corner is on top, but it is in the wrong place.|Bring it to the front right, and take it down.
+outline yellow blue red
+do y2 Rw' Dw' Rw y'
+text Bring it under its place, at the front right. Yellow is on the right.|These moves put it in.
+do Dw Fw Dw' Fw'
+text The next corner: yellow, red and green.|Red in front, green on the right.
+outline yellow red green
+do y
+text The corner is already one turn past the front right.|So we skip the first move, and do the other three.
+do Fw Dw' Fw'
+text Again yellow on the right: the same four moves.
+outline yellow green orange
+do y Dw Fw Dw' Fw'
+text The last corner. Bring it under its place. Yellow faces down.|First, turn the corner, so that yellow faces a side.
+outline yellow orange blue
+do y Dw Rw' Dw2 Rw Dw
+text Now yellow is on the right: the same four moves.
+do Dw Fw Dw' Fw'
+outline none
+text The yellow layer is done, with its long tiles.
+do y
+merge
+wait 1
+
+title One more case
+show solve_step1 Rw' Dw' Rw Dw
+colour step1
+text If yellow is in front, use the mirror moves.
+outline yellow blue red
+do Dw' Rw' Dw Rw
+outline none
+wait 1
+
+title Step 1 is done
+text Next, step 2: the long tiles up.
+wait 3

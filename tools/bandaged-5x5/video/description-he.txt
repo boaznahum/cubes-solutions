@@ -1,0 +1,463 @@
+# Lines of the YouTube descriptions: English, and under it the Hebrew. Titles and opening lines are in youtube-he.txt.
+
+TAGS
+קובייה חסומה, קוביית 5x5, קוביית 5x5 חסומה, קובייה הונגרית, קוביית רוביק, פתרון קובייה הונגרית, איך פותרים קובייה הונגרית, מדריך קובייה הונגרית
+
+The written guide, with every picture
+המדריך הכתוב (באנגלית), עם כל התמונות
+
+Cheat sheet to print
+דף מהלכים להדפסה
+
+This step in the guide
+השלב הזה במדריך
+
+The 3x3 beginner guide (its steps 3 to 6)
+המדריך ל-3x3 למתחילים (שלבים 3 עד 6 שלו)
+
+Chapters
+פרקים
+
+Chapters of this video
+הפרקים בסרטון הזה
+
+The other videos in this series
+הסרטונים האחרים בסדרה
+
+The story
+הסיפור
+
+Step 1, the yellow layer
+שלב 1, השכבה הצהובה
+
+Step 2, the long tiles up
+שלב 2, האריחים הארוכים למעלה
+
+Step 3, the long tiles home
+שלב 3, האריחים הארוכים למקומם
+
+Step 4, the yellow centres
+שלב 4, המרכזים הצהובים
+
+Step 5, finish the 3x3
+שלב 5, מסיימים את ה-3x3
+
+Step 6, the small pieces
+שלב 6, החלקים הקטנים
+
+Step 6a, the side edges
+שלב 6a, הקצוות הצדדיים
+
+Step 6b, the white edges
+שלב 6b, הקצוות הלבנים
+
+Step 6c, the last centres
+שלב 6c, המרכזים האחרונים
+
+Welcome
+ברוכים הבאים
+
+What is a bandaged cube?
+מהי קובייה חסומה?
+
+The plan
+התוכנית
+
+Two layers together
+שתי שכבות יחד
+
+Step 1, the edges
+שלב 1, הקצוות
+
+Step 1, the corners
+שלב 1, הפינות
+
+One more case
+עוד מקרה אחד
+
+The recipe, the same for every case
+המתכון, זהה לכל מקרה
+
+1. Colour: green, then blue, then grey.
+1. צבע: ירוק, אחר כך כחול, אחר כך אפור.
+
+2. Side: hold one side in front, yellow on top. y turns to the next side.
+2. צד: מחזיקים צד אחד מלפנים, הצהוב למעלה. y עובר לצד הבא.
+
+3. Dw: four positions of the bottom two layers.
+3. סיבוב Dw: ארבעה מצבים של שתי השכבות התחתונות.
+
+4. Source: every long tile that is down and shows in front. Does its case fit?
+4. מקור: כל אריח ארוך שנמצא למטה ורואים אותו בחזית. האם המקרה שלו מתאים?
+
+Three checks: Cyan: free? Purple: free? Red: all empty?
+שלוש בדיקות: תכלת: פנויה? סגול: פנויה? אדום: הכול ריק?
+
+It fits: do the moves, and start again with green.
+מתאים: עושים את המהלכים, ומתחילים שוב בירוק.
+
+The cases: moves / mirror moves
+המקרים: המהלכים, ואחרי המילה "ראי" מהלכי הראי
+
+2 (green) Standing, the opposite is free or occupied: r Dw2 r' Dw2 r' / l' Dw2 l Dw2 l
+2 (ירוק) עומד, המשבצת ממול פנויה או תפוסה: r Dw2 r' Dw2 r' ראי: l' Dw2 l Dw2 l
+
+1 (green) Standing, both are free: Dw2 r2 / Dw2 l2
+1 (ירוק) עומד, שתי המשבצות פנויות: Dw2 r2 ראי: Dw2 l2
+
+4 (green) Flat on white, the opposite is free or occupied: Fw d Fw' / Fw' d' Fw
+4 (ירוק) שוכב על הלבן, המשבצת ממול פנויה או תפוסה: Fw d Fw' ראי: Fw' d' Fw
+
+3 (green) Flat on white, both are free: r / l'
+3 (ירוק) שוכב על הלבן, שתי המשבצות פנויות: r ראי: l'
+
+5 (green) Flat on white, another back slot is free: Fw2 l Fw2 / Fw2 r' Fw2
+5 (ירוק) שוכב על הלבן, משבצת אחרת מאחור פנויה: Fw2 l Fw2 ראי: Fw2 r' Fw2
+
+6 (green) Lying across, the opposite is free or occupied: Rw f' Rw' / Lw' f Lw
+6 (ירוק) שוכב לרוחב, המשבצת ממול פנויה או תפוסה: Rw f' Rw' ראי: Lw' f Lw
+
+7 (green) Lying across, the back slot is free: Lw Fw' r' Fw Lw' / Rw' Fw l Fw' Rw
+7 (ירוק) שוכב לרוחב, המשבצת מאחור פנויה: Lw Fw' r' Fw Lw' ראי: Rw' Fw l Fw' Rw
+
+8 (green) Flat on yellow, the opposite is free: r / l'
+8 (ירוק) שוכב על הצהוב, המשבצת ממול פנויה: r ראי: l'
+
+9 (blue) Standing: Lw2 Dw2 Lw Dw2 Lw2 / Rw2 Dw2 Rw' Dw2 Rw2
+9 (כחול) עומד: Lw2 Dw2 Lw Dw2 Lw2 ראי: Rw2 Dw2 Rw' Dw2 Rw2
+
+10 (grey) Flat on yellow, the opposite is occupied: r / l'
+10 (אפור) שוכב על הצהוב, המשבצת ממול תפוסה: r ראי: l'
+
+11 (grey) Lying across: Lw2 Dw2 Lw Dw2 Lw2 / Rw2 Dw2 Rw' Dw2 Rw2
+11 (אפור) שוכב לרוחב: Lw2 Dw2 Lw Dw2 Lw2 ראי: Rw2 Dw2 Rw' Dw2 Rw2
+
+Every case in the guide
+כל המקרים במדריך
+
+Notation
+איך כותבים את המהלכים
+
+Capital letter with w: two layers together. Rw is the two right layers, Dw the two bottom layers.
+אות גדולה עם w: שתי שכבות יחד. Rw הוא שתי השכבות הימניות, Dw שתי השכבות התחתונות.
+
+Small letter: only the second layer. r is the second layer from the right.
+אות קטנה: רק השכבה השנייה. r הוא השכבה השנייה מימין.
+
+y: the whole cube turns like U, the right face comes to the front. ' is the other way, 2 is twice.
+האות y: כל הקובייה מסתובבת כמו U, והפאה הימנית עוברת לחזית. גרש פירושו לכיוון השני, 2 פירושו פעמיים.
+
+Everything is in the guide
+הכול נמצא במדריך
+
+The words: long tile and slot
+המילים: אריח ארוך ומשבצת
+
+The words: hidden faces and opposite
+המילים: פאות נסתרות וממול
+
+The words: the source
+המילים: המקור
+
+The recipe
+המתכון
+
+The recipe: a first search
+המתכון: חיפוש ראשון
+
+How to read a picture
+איך קוראים תמונה
+
+When it doesn't fit
+כשזה לא מתאים
+
+Green cases
+המקרים הירוקים
+
+Case 1: Standing, both are free
+מקרה 1: עומד, שתי המשבצות פנויות
+
+Case 2: Standing, the opposite is free or occupied
+מקרה 2: עומד, המשבצת ממול פנויה או תפוסה
+
+Case 3: Flat on white, both are free
+מקרה 3: שוכב על הלבן, שתי המשבצות פנויות
+
+Case 4: Flat on white, the opposite is free or occupied
+מקרה 4: שוכב על הלבן, המשבצת ממול פנויה או תפוסה
+
+Looking back: the tile stands, or lies flat on white
+מבט לאחור: האריח עומד, או שוכב על הלבן
+
+Case 5: Flat on white, another back slot is free
+מקרה 5: שוכב על הלבן, משבצת אחרת מאחור פנויה
+
+Case 6: Lying across, the opposite is free or occupied
+מקרה 6: שוכב לרוחב, המשבצת ממול פנויה או תפוסה
+
+Case 7: Lying across, the back slot is free
+מקרה 7: שוכב לרוחב, המשבצת מאחור פנויה
+
+Case 8: Flat on yellow, the opposite is free
+מקרה 8: שוכב על הצהוב, המשבצת ממול פנויה
+
+Looking back: the four ways
+מבט לאחור: ארבעת המצבים
+
+Case 9: Standing
+מקרה 9: עומד
+
+Case 10: Flat on yellow, the opposite is occupied
+מקרה 10: שוכב על הצהוב, המשבצת ממול תפוסה
+
+Case 11: Lying across
+מקרה 11: שוכב לרוחב
+
+Cases 10 and 11: very rare
+מקרים 10 ו-11: נדירים מאוד
+
+More cubes
+עוד קוביות
+
+A whole step 2: three tiles down
+שלב 2 שלם: שלושה אריחים למטה
+
+A whole step 2: four tiles down
+שלב 2 שלם: ארבעה אריחים למטה
+
+A whole step 2: seven tiles down
+שלב 2 שלם: שבעה אריחים למטה
+
+Step 2 is done
+שלב 2 הסתיים
+
+Left stays left
+שמאל נשאר שמאל
+
+How to find a swap
+איך מוצאים החלפה
+
+Left of centre: front and back
+משמאל למרכז: מלפנים ומאחור
+
+Left of centre: front and left face
+משמאל למרכז: החזית והפאה השמאלית
+
+Front and right face? Turn the cube
+החזית והפאה הימנית? מסובבים את הקובייה
+
+Right of centre: front and back
+מימין למרכז: מלפנים ומאחור
+
+Right of centre: front and right face
+מימין למרכז: החזית והפאה הימנית
+
+Two swaps at once
+שתי החלפות בבת אחת
+
+The whole step 3
+כל שלב 3
+
+Two kinds of small pieces
+שני סוגים של חלקים קטנים
+
+Find the yellow pieces
+מוצאים את החלקים הצהובים
+
+X-centre on the front
+מרכז X בחזית
+
+T-centre on the front
+מרכז T בחזית
+
+X-centre on white
+מרכז X על הלבן
+
+T-centre on white
+מרכז T על הלבן
+
+The place on top is yellow already?
+המקום למעלה כבר צהוב?
+
+Another place on the front: turn the front first
+מקום אחר בחזית: קודם מסובבים את החזית
+
+T-centre in row 3, right
+מרכז T בשורה 3, מימין
+
+T-centre in row 3, left
+מרכז T בשורה 3, משמאל
+
+The whole step 4
+כל שלב 4
+
+A 3x3, with a w on every letter
+קובייה 3x3, עם w ליד כל אות
+
+The middle layer: edge to the right
+השכבה האמצעית: קצה ימינה
+
+The middle layer: edge to the left
+השכבה האמצעית: קצה שמאלה
+
+The middle layer: the last two
+השכבה האמצעית: שני האחרונים
+
+No edge on top fits?
+אף קצה למעלה לא מתאים?
+
+The white cross
+הצלב הלבן
+
+The cross: the side colours
+הצלב: צבעי הצדדים
+
+The white corners: to their places
+הפינות הלבנות: למקומן
+
+The white corners: twist them
+הפינות הלבנות: מסובבים אותן
+
+Two more cases
+עוד שני מקרים
+
+Step 5 is done
+שלב 5 הסתיים
+
+What is missing
+מה חסר
+
+To the right
+ימינה
+
+To the left
+שמאלה
+
+Before the case: line it up
+לפני המקרה: מיישרים
+
+No half on top fits?
+אף חצי למעלה לא מתאים?
+
+The whole step 6a
+כל שלב 6a
+
+How it works
+איך זה עובד
+
+Part 1: white on top
+חלק 1: הלבן למעלה
+
+Part 1: white on the side
+חלק 1: הלבן בצד
+
+Part 1: from the back halves
+חלק 1: מהחצאים האחוריים
+
+Part 1: left of the middle
+חלק 1: משמאל לאמצע
+
+The back edge, and an empty store
+הקצה האחורי, ומחסן ריק
+
+Part 2: the last two edges
+חלק 2: שני הקצוות האחרונים
+
+Part 2: good half at the back left
+חלק 2: החצי הנכון מאחור משמאל
+
+Two halves swapped: parity
+שני חצאים מוחלפים: פריטי
+
+The whole step 6b
+כל שלב 6b
+
+X-centre, left
+מרכז X, משמאל
+
+X-centre, right
+מרכז X, מימין
+
+T-centre, row 3
+מרכז T, שורה 3
+
+T-centre, row 2
+מרכז T, שורה 2
+
+The colour is not on top?
+הצבע לא למעלה?
+
+The last centres: the blue face
+המרכזים האחרונים: הפאה הכחולה
+
+The last centres: the orange face
+המרכזים האחרונים: הפאה הכתומה
+
+The last centres: the green face
+המרכזים האחרונים: הפאה הירוקה
+
+The last centres: the red face
+המרכזים האחרונים: הפאה האדומה
+
+Case 1
+מקרה 1
+
+Case 2
+מקרה 2
+
+Case 3
+מקרה 3
+
+Case 4
+מקרה 4
+
+Case 5
+מקרה 5
+
+Case 6
+מקרה 6
+
+Case 7
+מקרה 7
+
+Case 8
+מקרה 8
+
+Case 9
+מקרה 9
+
+Case 10
+מקרה 10
+
+Case 11
+מקרה 11
+
+Step 2 cases: advanced 1
+המקרים של שלב 2: מתקדמים 1
+
+The recipe, once more
+המתכון, שוב
+
+The marks, once more
+הסימונים, שוב
+
+Cube 1: two tiles down, and nothing green fits
+קובייה 1: שני אריחים למטה, ושום מקרה ירוק לא מתאים
+
+Cube 2: after blue, look at all the tiles
+קובייה 2: אחרי כחול, מסתכלים על כל האריחים
+
+Cube 3: blue, and blue again
+קובייה 3: כחול, ושוב כחול
+
+Cube 4: grey, one up and one down
+קובייה 4: אפור, אחד עולה ואחד יורד
+
+Cube 5: two tiles up with one move
+קובייה 5: שני אריחים עולים במהלך אחד
+
+Cube 6: the rarest case
+קובייה 6: המקרה הנדיר ביותר
+
+What to remember
+מה לזכור

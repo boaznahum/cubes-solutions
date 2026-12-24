@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Skewb: Beginner's Method</title>
-<meta name="description" content="How to solve the Skewb in four steps with only two corner moves, Left and Right (the Polaris Cube notation): the white face, the yellow corners, the yellow centre and the last centres. Every move is checked on a computer model.">
+<meta name="description" content="How to solve the Skewb in four steps with only two corner moves, Left and Right (the Polaris Cube notation): the white face, the yellow corners, the yellow centre and the last centres.">
 <link rel="canonical" href="https://boaznahum.github.io/cubes-solutions/guides/skewb/">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/style.css">
@@ -13,7 +13,7 @@
 <main>
   <div class="crumb"><a href="../">← All puzzles</a><a class="print-btn" href="cheat-sheet.html">Cheat sheet</a></div>
   <h1>Skewb: Beginner's Method</h1>
-  <p class="credit"><strong>Credit.</strong> The four steps follow the <a href="https://www.gancube.com/pages/gancube-tutorials-skewb">GAN Skewb tutorial</a> (gancube.com) and <a href="https://www.speedcube.com.au/blogs/speedcubing-solutions/how-to-solve-a-skewb-in-4-steps-easy-to-follow-beginners-steps">Speedcube Australia: How to solve a Skewb in 4 steps</a>. The notation and the centre algorithm are the ones on Boaz's <a href="../polaris-cube/">Polaris Cube</a> page, which takes the algorithm from the video <a href="https://youtu.be/-k71Fdnp2j4">How To Solve A Polaris Cube</a> by <a href="https://www.youtube.com/@SimplyBaileyJ">Simply Bailey</a>. The photo is Boaz's. Every move on this page is checked on a computer model (<a href="model.py">model.py</a>), and every picture is drawn from it. Written with <a href="https://claude.ai/code">Claude Code</a> (December 2026).</p>
+  <p class="credit"><strong>Credit.</strong> The four steps follow the <a href="https://www.gancube.com/pages/gancube-tutorials-skewb">GAN Skewb tutorial</a> (gancube.com) and <a href="https://www.speedcube.com.au/blogs/speedcubing-solutions/how-to-solve-a-skewb-in-4-steps-easy-to-follow-beginners-steps">Speedcube Australia: How to solve a Skewb in 4 steps</a>. The notation and the centre algorithm are the ones on the <a href="../polaris-cube/">Polaris Cube</a> page, which takes the algorithm from the video <a href="https://youtu.be/-k71Fdnp2j4">How To Solve A Polaris Cube</a> by <a href="https://www.youtube.com/@SimplyBaileyJ">Simply Bailey</a>. Written with <a href="https://claude.ai/code">Claude Code</a> (December 2026).</p>
   <p class="lead"><strong>Goal: every face one colour.</strong> Four steps: the white face, the yellow corners, the yellow centre, the last centres. You turn only two corners, Left and Right, as on the Polaris page.</p>
 
   <nav class="toc-box" id="contents" aria-labelledby="contents-title">
@@ -182,7 +182,7 @@
 turn half round,
 Right down, Left down, Right up, Left up</pre>
   <p>Named as you held it at the start, it moves three centres: <strong>back → top, top → front, front → back</strong>. The left, right and bottom centres stay, and so do all the corners. The puzzle ends turned half round.</p>
-  <p class="note">The Skewb centres move exactly like the Polaris stars: the same four moves, the same algorithm, the same 360 ways the six can be mixed up. So if you know the <a href="../polaris-cube/#stars">Polaris rule for the stars</a>, you can use it here for Steps 3 and 4 together. The model checks this.</p>
+  <p class="note">The Skewb centres move exactly like the Polaris stars: the same four moves, the same algorithm, the same 360 ways the six can be mixed up. So if you know the <a href="../polaris-cube/#stars">Polaris rule for the stars</a>, you can use it here for Steps 3 and 4 together.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <figure>
     <img src="img/s3.svg" style="max-width:380px;margin:0 auto" alt="Before: the yellow centre, outlined in orange, at the back, seen turned half round. After the star algorithm it is on top. Outlined centres moved">
@@ -213,11 +213,9 @@ Right down, Left down, Right up, Left up</pre>
   <h2 id="sources">Sources and assumptions</h2>
   <ul>
     <li>The four steps: the <a href="https://www.gancube.com/pages/gancube-tutorials-skewb">GAN Skewb tutorial</a> and <a href="https://www.speedcube.com.au/blogs/speedcubing-solutions/how-to-solve-a-skewb-in-4-steps-easy-to-follow-beginners-steps">Speedcube Australia</a>.</li>
-    <li>The hold, the move names and the star algorithm: the <a href="../polaris-cube/">Polaris Cube</a> page (Boaz asked for the same notation, 2026-12-17). That page takes the star algorithm from <a href="https://youtu.be/-k71Fdnp2j4">How To Solve A Polaris Cube</a> by <a href="https://www.youtube.com/@SimplyBaileyJ">Simply Bailey</a>.</li>
-    <li>The photo: Boaz's own Skewb.</li>
-    <li>Step 1 is GAN's step 1 rewritten for the Left and Right corners: GAN's <code>D R D' R'</code> and <code>D' L' D L</code> become <code>L R L' R'</code> and <code>R L R' L'</code>. The bring moves, the Step 2 holds and the Step 4 rule were worked out on the model.</li>
-    <li>The model checks every step on every case: all 540 ways the puzzle can be once the white face is done, 3000 random scrambles for Step 1, and 500 full solves.</li>
-    <li>The model assumes a standard Skewb: each turn goes round a corner, moves half the puzzle and is a third of a turn; the centres have no visible turn. The turn directions match the Polaris page, which was checked on a real puzzle.</li>
+    <li>The hold, the move names and the star algorithm: the <a href="../polaris-cube/">Polaris Cube</a> page. That page takes the star algorithm from <a href="https://youtu.be/-k71Fdnp2j4">How To Solve A Polaris Cube</a> by <a href="https://www.youtube.com/@SimplyBaileyJ">Simply Bailey</a>.</li>
+    <li>Step 1 is GAN's step 1 rewritten for the Left and Right corners: GAN's <code>D R D' R'</code> and <code>D' L' D L</code> become <code>L R L' R'</code> and <code>R L R' L'</code>. The bring moves, the Step 2 holds and the Step 4 rule were worked out for this page.</li>
+    <li>This page assumes a standard Skewb: each turn goes round a corner, moves half the puzzle and is a third of a turn; the centres have no visible turn. The turn directions are the same as on the Polaris page.</li>
   </ul>
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <footer class="contact">Questions or corrections: <a href="mailto:boaznahum2@gmail.com">boaznahum2@gmail.com</a></footer>

@@ -1,113 +1,116 @@
-"""Write step 2 of guides/bandaged-5x5/index.html as one ordered list of pictures (Boaz, 2026-12-21),
-from model.STEP2_LIST (the pictures, kinds, moves) and algs.json (the ids). Replaces the page from
-"The loop" (or the old "The plan") up to Step 3, and step 2's contents entries.
-    python3 tools/bandaged-5x5/step2_list_page.py [picture version, e.g. 1221a]
-The page says nothing about how the list was checked or tried (Boaz, 2026-12-22: "not interesting").
-Design tool of the step 2 session (2026-12-21)."""
+"""Write step 2 of guides/bandaged-5x5/index.html (Boaz, 2026-12-23: "publish to main"): the recipe of four loops and the 11
+cases in three colours, as agreed on the preview page. Words from step2_human_page.py (PICS, KINDS, PARTNER), cases and moves from
+model.STEP2_LIST, ids from algs.json, what each picture marks (data-..., read by step2_robot.py and step2_every_way.py) from
+the alg's own check. Replaces the page from the line after step 2's goal picture up to Step 3, and step 2's contents entries.
+    python3 tools/bandaged-5x5/step2_list_page.py 1223a        # the pictures' version (?v=)
+Order after a change: step2_to_guide.py (tables), algs.py, step2_guide_figs.py, this, algs.py again, cheat_sheet_page.py.
+The page says nothing about how the cases were checked or tried (Boaz, 2026-12-22: "not interesting"). Run from anywhere."""
 import html
 import json
 import os
 import re
 import sys
 
-G = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "guides", "bandaged-5x5")
-sys.path.insert(0, G)
-os.chdir(G)
-V = sys.argv[1] if len(sys.argv) > 1 else "1221a"
-sys.argv = sys.argv[:1]
-import model as M  # noqa: E402
+V = sys.argv[1]
+sys.argv = [sys.argv[0], "/nowhere"]
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import step2_human_page as P  # noqa: E402  (chdirs to the guide folder)
+M = P.M
 
-DB = {c["id"]: c for c in json.load(open("algs.json"))["cases"]}
-LOOK = {
-    "1": "An empty place in front. Its tile lies flat on white, one end at the front edge, right under the place.",
-    "2": "A tile lies flat on yellow, in the column of a full front place, its end at the back edge; the place "
-         "behind that front place is empty. The tile on yellow goes up; the front tile drops flat on white, where "
-         "the pictures above reach it.",
-    "3": "An empty place in front, and the place behind it empty too. A tile stands in the front's bottom two rows, "
-         "on the other side of centre.",
-    "4": "An empty place in front. A tile stands in the front's bottom two rows, on the other side of centre.",
-    "5": "An empty place in front, and the place behind it empty too. A tile lies flat on white, its end at the "
-         "front edge, right under the place.",
-    "6": "A tile lies across row 4 of the front, at the left or right edge; the place on the other side face, next "
-         "to the front, is empty. The tile goes up there.",
-    "7": "An empty place in front. A tile stands right under it, in the front's bottom two rows. It moves aside, "
-          "out of the way of the turns above. Not when three more tiles lie where the moves take it: one flat on "
-          "yellow from the top of the place, one across row 4 of the back on that side, one across row 4 of the other "
-          "side face at the back. Then the moves only swap the four round.",
-    "8": "Like Picture 6, but Picture 6 is blocked. The tile goes up on the other side face; a tile from the back "
-         "comes down.",
-    "9": "Like Picture 3, but the place behind the empty one is full (and Picture 4 is blocked); no tile stands right "
-          "under the empty place (that is Picture 7). The same moves: "
-          "the standing tile goes up; the tile behind comes down, where the pictures above reach it.",
-    "10": "Like Picture 5, but the place behind the empty one is full (and Picture 1 is blocked). The same moves: "
-          "the flat tile goes up; the tile behind comes down, where the pictures above reach it.",
-    "11": "Two tiles lie flat on yellow in one column, one at each end; the front place of that column and the place "
-          "behind it are empty. The one at the front edge goes up into the back place; the one at the back edge comes down, "
-          "standing at the bottom of the back.",
-}
-KIND = {"up": '<span class="s2-kind up">Puts a tile up</span>',
-        "clear": '<span class="s2-kind clear">Clears the way: as many tiles up as before</span>'}
-P1 = '<a href="#step2-p1">Picture 1</a>'
-BACK = '  <p class="back"><a href="#contents">↑ Contents</a></p>\n'
+DB = {c["id"]: c for c in json.load(open("algs.json", encoding="utf-8"))["cases"]}
+UP = '<a href="#contents">↑ Contents</a>'
+BACK = f'  <p class="back">{UP}</p>\n'
+AGAIN = f'  <p class="back"><a href="#step2-recipe">Moves done? Start again with green ↑</a> · {UP}</p>\n'
+W = {c: f'<strong class="s2-w s2-{c}">{c}</strong>' for c in P.KINDS}
+RANK = lambda r: f'<span class="s2-rank">{r}</span>'  # noqa: E731
 
 
-def side(cid):
-    return {"L": "Place left of centre", "R": "Place right of centre"}.get(cid[-1], "")
+def marks(cid):
+    chk = DB[cid]["conditions"]["check"]
+    cells = lambda w: " ".join(w.split()[-2:])  # noqa: E731
+    slot = lambda w: P.R.grid(P.SLOT[tuple(w.split()[1:])])  # noqa: E731
+    out = {"tile": cells(next(w for w in chk if w.startswith("tile"))), "red": ", ".join(cells(w) for w in chk if w.startswith("not"))}
+    for w in chk:
+        if w.startswith(("empty", "full")):
+            # flat on yellow: the free slot at the back is where the tile goes (cyan)
+            out["occupied" if w[0] == "f" else "alsofree" if w.split()[1] == "B" and out["tile"][0] != "U" else "free"] = slot(w)
+    return " ".join(f'data-{k}="{v}"' for k, v in out.items())
 
 
-def code(cid, moves):
-    return f'<code data-alg="{cid}:{DB[cid]["secret"]}">{html.escape(moves)}</code>'
+def case(num, colour, title, algs):
+    _, _, was, col, see, rank = P.PICS[num]
+    assert (was, col) == (title, colour), num
+    more = P.partner(num, "step2-p")
+    figs = []
+    for (cid, mv, _), cap in zip(algs, ("Moves", "Mirror")):
+        red = " Red outlines: another long tile there blocks the moves." if "not" in str(DB[cid]["conditions"]["check"]) else ""
+        cy = " Cyan outline: the free slot." if any(w.startswith("empty") for w in DB[cid]["conditions"]["check"]) else ""
+        cy += " Purple outline: the tile that comes down." if num == "10" else " Purple outline: the slot that must be free too." if "alsofree" in marks(cid) else ""
+        alt = f"Case {num}{', mirror' if cap == 'Mirror' else ''}: {title[0].lower() + title[1:]}. The cube from the front and right; hidden faces float next to it. Orange outline: the tile.{cy}{red} {mv}. After: the cube, small."
+        figs.append(f'    <figure><img src="img/s2l-{num}-{cid}.svg?v={V}" {marks(cid)} data-moves="{html.escape(mv)}" alt="{html.escape(alt)}">'
+                    f'<figcaption>{cap}: <code data-alg="{cid}:{DB[cid]["secret"]}">{html.escape(mv)}</code></figcaption></figure>\n')
+    # h4: the cases stay out of the contents box (Boaz, 2026-12-21)
+    return (f'\n  <section class="s2-case s2-{colour}">\n  <h4 id="step2-p{num}" data-colour="{colour}"><span class="s2-n">{num}</span> {html.escape(title)} {RANK(rank)}</h4>\n'
+            f'  <p>{see}{more}</p>\n  <div class="grid2">\n{"".join(figs)}  </div>\n  </section>\n{AGAIN}')
+
+
+def group(colour):
+    return (f'\n  <h3 id="step2-{colour}"><span class="s2-dot s2-{colour}"></span>{colour.capitalize()} cases</h3>\n  <p>{P.KINDS[colour]}</p>\n'
+            + "".join(case(*row) for row in M.STEP2_LIST if row[1] == colour))
+
+
+def links(colour):
+    return " ".join(f'<a class="s2-n s2-{colour}" href="#step2-p{n}">{n}</a>' for n, c, _, _ in M.STEP2_LIST if c == colour)
 
 
 def section():
-    out = ['''  <p><strong>The loop.</strong> Step 2 is one list of pictures, top to bottom:</p>
-  <ol>
-    <li>Hold yellow on top.</li>
-    <li>Look at ''' + P1 + '''. Turn the whole cube (<code>y</code>: like <code>U</code>, round the yellow–white axis, so the right face comes to the front) and the bottom (<code>Dw</code>) to see if your cube can look like it.</li>
-    <li>No match, or a tile in a red outline? Look at the next picture.</li>
-    <li>A match with the red outlines clear: do its moves.</li>
-    <li>Then look at the pictures again, from ''' + P1 + '''. Do a picture's moves only when your cube matches it.</li>
-    <li>Done when all 8 tiles are up.</li>
-  </ol>
-''' + BACK + '''  <p>Two kinds of pictures: ''' + KIND["up"] + ''' one more tile up, and ''' + KIND["clear"] + ''' it moves a tile so that a picture above can work.</p>
-  <p><strong>Cyan outline:</strong> an empty place, where a tile goes. <strong>Red outline:</strong> a tile lying there blocks the moves. The left, back and bottom faces float next to the cube, seen through it. Each picture shows one side; the other side is its mirror, with its own moves under it.</p>
-  <p><strong>A tile standing in a place is always the right way round. If its colour is wrong for that face, leave it: step 3 sorts the colours.</strong></p>
-  <p>Nothing in the list fits? Send a photo: the list has a gap.</p>
-''' + BACK]
-    for num, kd, title, algs in M.STEP2_LIST:
-        # h4, not h3: the pictures stay out of the contents box (Boaz 2026-12-21: "each move in step two is now in the toc")
-        out.append(f'\n  <h4 id="step2-p{num}">Picture {num}: {html.escape(title[0].lower() + title[1:])}</h4>\n')
-        out.append(f'  <p>{KIND[kd]}</p>\n  <p>{html.escape(LOOK[num])}</p>\n')
-        figs = []
-        one = M.STEP2_LIST_ONE_DRAWING.get(num)
-        for cid, moves, _ in algs:
-            if one and cid != one:                  # one drawing; the other side is its mirror
-                continue
-            others = "" if not one else "".join(
-                f'. Mirror, {side(c)[0].lower() + side(c)[1:]}: {code(c, mv)}' for c, mv, _ in algs if c != one)
-            alt = (f"Picture {num}, {side(cid).lower() or 'as described'}: the cube seen from the front and right, "
-                   f"the front the left half; the left, back and bottom faces float next to it. The tiles the moves "
-                   f"take somewhere have an orange outline; red outlines show where another tile would block; cyan outlines show the empty places. "
-                   f"{moves}. After: the cube, small.")
-            figs.append(f'    <figure><img src="img/s2l-{num}-{cid}.svg?v={V}" alt="{html.escape(alt)}">'
-                        f'<figcaption><strong>Picture {num}</strong>. {side(cid) + ": " if side(cid) else ""}'
-                        f'{code(cid, moves)}{others}</figcaption></figure>\n')
-        out.append('  <div class="grid2">\n' + "".join(figs) + '  </div>\n' if len(figs) > 1
-                   else figs[0].replace("    <figure>", '  <figure style="max-width:480px">'))
-        if kd == "clear":
-            out.append(f'  <p><strong>No more tiles are up: this only cleared the way. Look again from {P1}.</strong></p>\n')
-        out.append(BACK)
-    return "".join(out)
+    return f'''{BACK}
+  <h3 id="step2-recipe">The recipe</h3>
+  <p>Keep yellow on top. The recipe is the same for every case: four loops, one inside the other.</p>
+  <div class="s2-loop"><p><strong>1. Colour:</strong> {W["green"]}, then {W["blue"]}, then {W["grey"]}. Look only at the cases of this colour.</p>
+  <div class="s2-loop"><p><strong>2. Side:</strong> hold one side in front. Four sides: <code>y</code> turns the whole cube to the next one (like <code>U</code>, round the yellow–white axis: the right face comes to the front).</p>
+  <div class="s2-loop"><p><strong>3. <code>Dw</code>:</strong> keep that side in front and turn the bottom two layers. Four positions.</p>
+  <div class="s2-loop"><p><strong>4. Source:</strong> every long tile that is down and shows in front. Go through its cases from the top, and take the first that fits. For each case, check:</p>
+  <ul>
+    <li>Is the <strong class="s2-cy">cyan</strong> slot free?</li>
+    <li>Is the <strong class="s2-pu">purple</strong> slot free? (In case 10 a tile stands there.)</li>
+    <li>Is every <strong class="s2-rd">red</strong> outline empty? Only a tile that lies exactly in it counts, not one that covers just one end.</li>
+  </ul>
+  <p class="s2-yes"><strong>All yes: it fits.</strong> Do the moves. Start again with {W["green"]}.</p>
+  </div></div></div></div>
+  <p><strong>Nothing fits?</strong> Take the next source in front, then the next <code>Dw</code> position, then the next side. Only then the next colour.</p>
+  <p>Done when all 8 tiles are up.</p>
+{BACK}
+  <h3 id="step2-colours">The colours</h3>
+  <ul class="s2-kinds">
+''' + "".join(f'    <li><strong class="s2-w s2-{c}">{c.capitalize()}</strong> {P.KINDS[c]}<br>{links(c)}</li>\n' for c in P.KINDS) + f'''  </ul>
+  <p><strong>How often?</strong> Each case has a rank. {RANK("common")} comes up on about 1 cube in 3 or more, {RANK("sometimes")} on about 1 in 5, {RANK("very rare")} on fewer than 1 in 200. {RANK("backup")} fits often, but nearly always another case fits too. Learn the common ones first.</p>
+{BACK}
+  <h3 id="step2-read">How to read a picture</h3>
+  <ul>
+    <li><strong>Long tile:</strong> one of the 8 tiles from the goal picture. The corner tiles and the tiles in the centre columns don't count.</li>
+    <li><strong>Slot:</strong> the place for one long tile, in the top two rows, next to the centre. It is <strong>free</strong> when no long tile stands in it (a tile lying flat on yellow may have its end above it).</li>
+    <li><strong class="s2-or">Orange:</strong> the source, the tile that the moves take. In front it can stand, lie across, lie flat on white (its end shows in the bottom row) or lie flat on yellow (its end is at the front edge).</li>
+    <li><strong class="s2-cy">Cyan:</strong> the free slot. The tile goes there. (Cases 9, 10 and 11 have no cyan.)</li>
+    <li><strong class="s2-pu">Purple:</strong> a tile standing in this slot comes down. After the moves, purple shows where it lies. So in the green cases the slot must be free. In case 10 a tile stands there. No purple: every tile that is up stays up.</li>
+    <li><strong>Opposite:</strong> the slot straight across the cube, on the opposite face. <strong>Both are free</strong> means: the cyan slot and its opposite.</li>
+    <li><strong class="s2-rd">Red:</strong> a long tile that lies exactly there blocks the moves.</li>
+    <li>The left, back and bottom faces float next to the cube, as if you look through it. Grey stickers can be anything.</li>
+  </ul>
+{BACK}''' + "".join(group(c) for c in P.KINDS)
 
 
-page = open("index.html", encoding="utf-8").read()
-start = page.index('  <p><strong>The plan.</strong>') if '<p><strong>The plan.</strong>' in page \
-    else page.index('  <p><strong>The loop.</strong>')
-end = page.index('  <h2 id="step3">')
-page = page[:start] + section() + "\n" + page[end:]
-# Step 2 is one line in the contents (no picture entries); drop a nested list if an old page has one
-page = re.sub(r'(<li><a href="#step2">Step 2: the long tiles up</a>)\n\s*<ol>.*?</ol>(</li>)',
-              lambda m: m.group(1) + m.group(2), page, count=1, flags=re.S)
-page = page.replace("  <p>Step 2 with two or more tiles down has one case so far.</p>\n", "")
-open("index.html", "w", encoding="utf-8").write(page)
-print("step 2 written:", len(M.STEP2_LIST), "pictures")
+if __name__ == "__main__":
+    page = open("index.html", encoding="utf-8").read()
+    # after the goal picture of step 2 (its caption ends the figure)
+    a = page.index("</figure>\n", page.index('src="img/goal2.svg')) + len("</figure>\n")
+    b = page.index('  <h2 id="step3">')
+    page = page[:a] + section() + "\n" + page[b:]
+    toc = '<li><a href="#step2">Step 2: the long tiles up</a>'
+    entry = toc + "\n      <ol>\n" + "".join(f'        <li><a href="#step2-{i}">{t}</a></li>\n' for i, t in (
+        ("recipe", "The recipe"), ("colours", "The colours"), ("read", "How to read a picture"),
+        ("green", "Green cases"), ("blue", "Blue cases"), ("grey", "Grey cases"))) + "      </ol></li>\n"
+    page, n = re.subn(re.escape(toc) + r"(</li>\n|\n\s*<ol>.*?</ol></li>\n)", lambda _: entry, page, count=1, flags=re.S)
+    assert n == 1
+    open("index.html", "w", encoding="utf-8").write(page)
+    print("step 2 written:", len(M.STEP2_LIST), "cases")

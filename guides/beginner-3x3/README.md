@@ -13,6 +13,16 @@ A full beginner (layer-by-layer) guide for the 3x3, following Boaz's cubesolve b
 | `model.py` | A 3x3 with centres; every sequence on the page in `CHECKS`; `Solver` runs the whole method and solves 300 random scrambles |
 | `figures.py` | Draws every picture in `img/` from `model.py` states. Pictures with several cases are one file per case (`name-1.svg`, `name-2.svg`, ...), shown in a `.pair` grid: side by side on a computer, one above the other on a phone. The two multi-picture figures, `steps` and `notation`, come twice: `name.svg` 2 wide for phones and `name-wide.svg` in one row (5 wide; notation 4 wide) for screens 700px and up, and in print; the page's `<picture>` picks the wide one |
 
+## Realistic pictures
+
+The cubes in the pictures are Blender renders that look like Boaz's own 3x3 (his photos, 2026-12-22). After a change to `figures.py`, run this instead of it:
+
+    pip install bpy pillow
+    python3 tools/beginner-3x3/real3d_guide.py            # all pictures, about 10 minutes
+    python3 tools/beginner-3x3/real3d_guide.py swap.svg   # only the named ones
+
+Running `figures.py` itself puts the flat pictures back. The top views (steps 4 and 5) are flat on purpose. To look at the result: `tools/beginner-3x3/shot.js` (pictures on one sheet) and `preview_page.py` (a copy of the guide to publish as a private page).
+
 ## The method (as in cubesolve)
 
 1. White cross, **white on top** (cubesolve brings white up). Edge on top wrong: turn that face once. Edge in the middle layer: E-turn it to the front, `F`/`F'`, E back. Edge on the bottom under its place: `F2` (white down) or `F' R' D' R F2` (white front).

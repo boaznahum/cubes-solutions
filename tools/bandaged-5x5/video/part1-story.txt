@@ -1,0 +1,85 @@
+# Part 1: the story. Edit, then run:  python3 make.py part1-story.txt
+# title = the step.  text = what we say (| = new line).  wait = seconds.
+# goal 2 step2 5 = the cube splits in two; on the right the goal of step 2 fades in, for 5 seconds; it shrinks.
+# play 2 4 = the whole of step 2 in 4 seconds, up to the goal; then the two cubes merge.
+# All commands: README.md
+
+voice af_heart
+
+title Welcome
+card How to solve|the bandaged 5x5
+show solved
+colour all
+text Hello, and welcome!|This is the bandaged 5x5 cube, and here we learn to solve it.
+wait 5
+show solve
+text Mixed up, it looks like this.|We bring it back one step at a time.
+wait 4
+text It helps if you can already solve a normal 3x3.|Some of the steps are the same.
+wait 4
+
+card off
+title What is a bandaged cube?
+show solved
+text It looks like a normal 5x5. But some pieces|are joined together by long tiles, so they always move together.
+outline tiles
+wait 5
+text A turn that would split a long tile is blocked.|Here the top layer alone can't turn.
+outline blocks U
+wait 5
+
+title The plan
+text We see the cube as a big 3x3. First its yellow side,|then the rest of the 3x3, then the small pieces.
+wait 6
+text First we go quickly over the main steps.|Then we go slowly through each one.
+wait 5
+
+show solve
+text We start from a scramble.
+wait 3
+
+title Step 1: the yellow layer
+text Goal: the yellow layer of the big 3x3.|Grey pieces don't matter yet.
+goal 1 step1 5
+play 1 5
+
+title Step 2: the long tiles up
+text Goal: the other 8 long tiles up, next to yellow.|Any face will do.
+goal 2 step2 5
+play 2 4
+
+title Step 3: the long tiles home
+text Goal: each long tile on the face of its own colour.
+goal 3 step3 4
+play 3 4
+
+title Step 4: the yellow centres
+text Goal: the 8 small pieces inside the yellow face, yellow.|Then the whole yellow side is done.
+goal 4 step4 5
+play 4 4
+
+title Step 5: finish the 3x3
+text We turn the cube over: yellow at the bottom.|It stays that way to the end.
+wait 1.5
+play over 1
+wait 1.5
+text Goal: the rest of the big 3x3.|The yellow side stays solved.
+goal 5 step5 5
+play 5 7
+
+title Step 6: the small pieces
+text Goal: the whole cube solved.|Only the small pieces are left, in three parts.
+wait 3
+text First, the side edges.
+goal 6a step6a 3
+play 6a 3
+text Second, the white edges.
+goal 6b step6b 3
+play 6b 3
+text Last, the centres that are left.
+goal 6c step6c 3
+play 6c 8
+
+title Solved
+text That is the whole story.|Now we go slowly, step by step.
+wait 5

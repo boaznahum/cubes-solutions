@@ -8,7 +8,7 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 .arrow{stroke:#8fb6f0}.head{fill:#8fb6f0}}
 </style>
 <text x="140" y="40" font-size="28" font-weight="600" class="ink" text-anchor="middle">A</text>
-<clipPath id="clip10"><rect x="30.0" y="56.0" width="220.0" height="220.0" rx="12"/></clipPath><g clip-path="url(#clip10)">
+<clipPath id="clip16"><rect x="30.0" y="56.0" width="220.0" height="220.0" rx="12"/></clipPath><g clip-path="url(#clip16)">
 <polygon points="4.5,270.6 38.4,290.2 38.4,251.1 4.5,231.5" class="body"/>
 <polygon points="8.9,268.1 39.7,285.9 39.7,250.3 8.9,232.5" fill="#6a2bb0" stroke="#6a2bb0" stroke-width="1.17"/>
 <polygon points="275.5,270.6 275.5,231.5 241.6,251.1 241.6,290.2" class="body"/>
@@ -139,7 +139,7 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 <text x="140" y="322" font-size="15" class="ink" text-anchor="middle">matches the top front edge</text>
 <text x="140" y="346" font-size="16" font-weight="600" class="ink" text-anchor="middle">done: go to Step 4</text>
 <text x="400" y="40" font-size="28" font-weight="600" class="ink" text-anchor="middle">B</text>
-<clipPath id="clip11"><rect x="290.0" y="56.0" width="220.0" height="220.0" rx="12"/></clipPath><g clip-path="url(#clip11)">
+<clipPath id="clip17"><rect x="290.0" y="56.0" width="220.0" height="220.0" rx="12"/></clipPath><g clip-path="url(#clip17)">
 <polygon points="264.5,270.6 298.4,290.2 298.4,251.1 264.5,231.5" class="body"/>
 <polygon points="268.9,268.1 299.7,285.9 299.7,250.3 268.9,232.5" fill="#6a2bb0" stroke="#6a2bb0" stroke-width="1.17"/>
 <polygon points="535.5,270.6 535.5,231.5 501.6,251.1 501.6,290.2" class="body"/>
@@ -270,7 +270,7 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 <text x="400" y="322" font-size="15" class="ink" text-anchor="middle">matches the top right edge</text>
 <text x="400" y="346" font-size="16" font-weight="600" class="ink" text-anchor="middle">done: go to Step 4</text>
 <text x="140" y="390" font-size="28" font-weight="600" class="ink" text-anchor="middle">C</text>
-<clipPath id="clip12"><rect x="30.0" y="406.0" width="220.0" height="220.0" rx="12"/></clipPath><g clip-path="url(#clip12)">
+<clipPath id="clip18"><rect x="30.0" y="406.0" width="220.0" height="220.0" rx="12"/></clipPath><g clip-path="url(#clip18)">
 <polygon points="4.5,620.6 38.4,640.2 38.4,601.1 4.5,581.5" class="body"/>
 <polygon points="8.9,618.1 39.7,635.9 39.7,600.3 8.9,582.5" fill="#6a2bb0" stroke="#6a2bb0" stroke-width="1.17"/>
 <polygon points="275.5,620.6 275.5,581.5 241.6,601.1 241.6,640.2" class="body"/>
@@ -401,7 +401,7 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 <text x="140" y="672" font-size="15" class="ink" text-anchor="middle">matches the front right edge</text>
 <text x="140" y="696" font-size="16" font-weight="600" class="ink" text-anchor="middle">done: go to Step 4</text>
 <text x="400" y="390" font-size="28" font-weight="600" class="ink" text-anchor="middle">D</text>
-<clipPath id="clip13"><rect x="290.0" y="406.0" width="220.0" height="220.0" rx="12"/></clipPath><g clip-path="url(#clip13)">
+<clipPath id="clip19"><rect x="290.0" y="406.0" width="220.0" height="220.0" rx="12"/></clipPath><g clip-path="url(#clip19)">
 <polygon points="264.5,620.6 298.4,640.2 298.4,601.1 264.5,581.5" class="body"/>
 <polygon points="268.9,618.1 299.7,635.9 299.7,600.3 268.9,582.5" fill="#6a2bb0" stroke="#6a2bb0" stroke-width="1.17"/>
 <polygon points="535.5,620.6 535.5,581.5 501.6,601.1 501.6,640.2" class="body"/>

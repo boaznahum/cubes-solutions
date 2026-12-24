@@ -8,7 +8,7 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 .arrow{stroke:#8fb6f0}.head{fill:#8fb6f0}}
 </style>
 <text x="145" y="30" font-size="28" font-weight="600" class="ink" text-anchor="middle">A</text>
-<clipPath id="clip7"><rect x="30.0" y="46.0" width="230.0" height="230.0" rx="12"/></clipPath><g clip-path="url(#clip7)">
+<clipPath id="clip10"><rect x="30.0" y="46.0" width="230.0" height="230.0" rx="12"/></clipPath><g clip-path="url(#clip10)">
 <polygon points="3.4,270.4 38.8,290.8 38.8,249.9 3.4,229.5" class="body"/>
 <polygon points="8.0,267.7 40.2,286.3 40.2,249.1 8.0,230.5" fill="#6a2bb0" stroke="#6a2bb0" stroke-width="1.23"/>
 <polygon points="286.6,270.4 286.6,229.5 251.2,249.9 251.2,290.8" class="body"/>
@@ -131,7 +131,7 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 <text x="145" y="322" font-size="16" class="ink" text-anchor="middle">yellow on the right</text>
 <text x="145" y="346" font-size="17" font-weight="600" class="ink" text-anchor="middle">Algorithm 2</text>
 <text x="415" y="30" font-size="28" font-weight="600" class="ink" text-anchor="middle">B</text>
-<clipPath id="clip8"><rect x="300.0" y="46.0" width="230.0" height="230.0" rx="12"/></clipPath><g clip-path="url(#clip8)">
+<clipPath id="clip11"><rect x="300.0" y="46.0" width="230.0" height="230.0" rx="12"/></clipPath><g clip-path="url(#clip11)">
 <polygon points="273.4,270.4 308.8,290.8 308.8,249.9 273.4,229.5" class="body"/>
 <polygon points="278.0,267.7 310.2,286.3 310.2,249.1 278.0,230.5" fill="#6a2bb0" stroke="#6a2bb0" stroke-width="1.23"/>
 <polygon points="556.6,270.4 556.6,229.5 521.2,249.9 521.2,290.8" class="body"/>
@@ -254,7 +254,7 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 <text x="415" y="322" font-size="16" class="ink" text-anchor="middle">yellow on the front</text>
 <text x="415" y="346" font-size="17" font-weight="600" class="ink" text-anchor="middle">Algorithm 2, twice</text>
 <text x="685" y="30" font-size="28" font-weight="600" class="ink" text-anchor="middle">C</text>
-<clipPath id="clip9"><rect x="570.0" y="46.0" width="230.0" height="230.0" rx="12"/></clipPath><g clip-path="url(#clip9)">
+<clipPath id="clip12"><rect x="570.0" y="46.0" width="230.0" height="230.0" rx="12"/></clipPath><g clip-path="url(#clip12)">
 <polygon points="543.4,270.4 578.8,290.8 578.8,249.9 543.4,229.5" class="body"/>
 <polygon points="548.0,267.7 580.2,286.3 580.2,249.1 548.0,230.5" fill="#6a2bb0" stroke="#6a2bb0" stroke-width="1.23"/>
 <polygon points="826.6,270.4 826.6,229.5 791.2,249.9 791.2,290.8" class="body"/>

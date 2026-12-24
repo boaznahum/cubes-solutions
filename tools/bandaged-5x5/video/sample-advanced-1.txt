@@ -1,0 +1,20 @@
+# A short sample of "advanced 1" with the realistic cube, for Boaz (2026-12-24): the start of cube 5. The same words and moves.
+voice Umbriel
+title Cube 5: two tiles up with one move
+show step2 adv1-5
+shadows on
+board on
+board 1 green
+text Cube 5. Four tiles are down.
+outline tiles down
+wait 1
+text A tile lies flat on white: case 3, the mirror.
+match 3-L
+wait 0.5
+text Cyan: free? Purple: free? Red: all empty?|All yes. One move.
+speed 1.2
+do l'
+alone
+text Two tiles went up at once. That can happen in a green case:|another tile comes along.
+outline tiles down
+wait 2

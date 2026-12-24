@@ -1,0 +1,131 @@
+# Part 4: step 3, slowly. Edit, then run:  python3 make.py part4-step3.txt
+# cube ID = a real scrambled cube (step3_cubes.txt) where this swap brings its tiles home, the guide's picture beside it.
+# IDs: L-back, L-left, R-back, R-right, double.  All commands: README.md
+
+voice af_heart
+
+title Step 3: the long tiles home
+show solve_step2
+text Step 3, slowly. The yellow layer is done,|and the 8 long tiles are up. Some are on the wrong face.
+wait 0.5
+text Goal: each long tile on the face of its own colour.|Then the top two rows of every side face are solved.
+goal 3 step3 5 keep
+text On the right, grey doesn't matter yet.|On the left, the tiles on a wrong face have an orange outline.
+wait 0.5
+goal off
+
+title Left stays left
+note boaznahum.github.io/cubes-solutions/guides/bandaged-5x5
+text The moves are also in the written guide.|The link is under this video.
+wait 0.3
+note
+text Each side face has two of these tiles:|one left of its centre, and one right of it.
+shadows on
+text These four are the left ones. Look straight at a face to see it.|A left tile always stays left, whatever face it is on.
+outline tiles left
+wait 1
+text Be careful with the floating faces. We see them from behind,|so there a left tile shows on the right side.
+outline tiles left
+wait 1.5
+text And these four are the right ones.|So a left tile only changes places with a left tile, and right with right.
+outline tiles right
+wait 1
+outline none
+
+title How to find a swap
+cube L-back
+text Find a tile on the wrong face.|Here, one is on the front, left of the centre.
+wait 0.5
+text Its own place is on the face of its colour, on the same side of centre.|Here that is the back. So these two tiles must change places.
+wait 0.5
+text Always turn the whole cube first,|so that one of the two is in front.
+wait 0.5
+
+title Left of centre: front and back
+speed 1.5
+text Front and back: only three moves.|Small r turns only the second layer from the right.
+do F2 r2 F2
+text Both tiles are home. The yellow layer is still done.
+wait 0.5
+text Some small pieces moved too. That is fine:|we sort them later.
+wait 0.5
+
+title Left of centre: front and left face
+cube L-left
+text Now the other tile is on the left face, next to the front.
+wait 0.5
+text Almost the same moves. But the first F2 becomes F' Uw F',|and the last F2 becomes F Uw' F.
+do F' Uw F' r2 F Uw' F
+text Both tiles are home.
+wait 0.7
+
+title Front and right face? Turn the cube
+alone
+show cube L-left y'
+text Two left tiles again, but now on the front and the right face.
+outline tiles wrong
+wait 0.5
+text Turn the whole cube, so that the right face comes to the front.
+outline tiles wrong
+do y
+match L-left
+text Now they are on the front and the left face.|These are the moves we know.
+do F' Uw F' r2 F Uw' F
+wait 0.7
+
+title Right of centre: front and back
+cube R-back
+text Right of the centre, everything is the mirror.|Front and back: l2 in place of r2.
+do F2 l2 F2
+wait 0.7
+
+title Right of centre: front and right face
+cube R-right
+text The mirror again. Now the other tile is on the right face.
+do F Uw' F l2 F' Uw F'
+wait 0.7
+
+title Two swaps at once
+cube double
+text Sometimes one short sequence does two swaps.|It saves turns, so look for it first.
+wait 0.5
+text Two left tiles change places between the front and the right face.|Two right tiles change places between the back and the left face.
+wait 1
+text Small f turns only the second layer from the front.
+do f2 Uw' f2 Uw f2
+text All four tiles are home.
+wait 0.7
+
+title The whole step 3
+alone
+show solve_step2
+text Now all of step 3, on the cube we started with.|Five tiles are on the wrong face.
+outline tiles wrong
+wait 1
+text Look for two swaps at once.|Left tiles: the front has an orange one, and the blue one is on the right face.
+match double
+wait 0.5
+text Right tiles: the back and the left face have each other's tile.|So it fits.
+wait 0.5
+text These are the moves.
+do f2 Uw' f2 Uw f2
+alone
+text Three tiles went home. Two are left:|left tiles, on the right face and the left face.
+outline tiles wrong
+wait 0.5
+text Turn the whole cube. Now they are on the front and the back.
+outline tiles wrong
+do y
+match L-back
+text Front and back, left of the centre: the three moves.
+do F2 r2 F2
+alone
+text All 8 long tiles are home. Step 3 is done.
+do y'
+wait 1
+
+title Step 3 is done
+text There is no parity in this step: it always works out.
+wait 0.5
+text Next, step 4: the small pieces inside the yellow face.
+wait 3

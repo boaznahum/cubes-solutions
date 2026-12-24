@@ -221,7 +221,7 @@ def fig_example(cols, name):
     f.save(name)
 
 
-def fig_fix_steps(cols, name):
+def fig_fix_steps(cols, name, big=False):
     """The fix, step by step: the five inserts after E, each as the reader holds the cube.
     cols = pictures per row (2 for phones, 3 for wide screens)."""
     p1 = model.run("E", model.parity_case())
@@ -253,8 +253,8 @@ def fig_fix_steps(cols, name):
     frames.append((end, "6. middle done", "the yellow edge is back on top", (), (yellow,)))
     for i, (st, title, sub, hot, track) in enumerate(frames):
         x, y = 150 + 300 * (i % cols), 40 + 310 * (i // cols)
-        f.text(x, y, title, 19, True)
-        f.text(x, y + 22, sub, 14, cls="muted")
+        f.text(x, y, title, 22 if big else 19, True)
+        f.text(x, y + 26 if big else y + 22, sub, 20 if big else 14, cls="ink" if big else "muted")
         cube(f, st, x, y + 150, s, out=hot, track=track)
     f.save(name)
 
@@ -290,6 +290,35 @@ def fig_ruwix(cols, name):
             else:                                # on its own row: the moves under the picture
                 f.text(x, y + 320, "M U M U' M' U' M' U2 M U'", 17, True)
     f.save(name)
+
+
+def cheat_pair(name, label, before, after, moves, after_word, hot):
+    """The cheat sheet's before -> after for a one-third-page card: the parity case,
+    an arrow with the moves on it, and the result, in type big enough to read when
+    printed (the 3-frame pictures printed their words at about 3 pt)."""
+    f = Fig(600, 290 if len(moves) < 4 else 330, label)
+    s = 30
+    f.text(150, 40, "two corners", 30, True)
+    f.text(150, 74, "swapped", 30, True)
+    cube(f, before, 150, 190, s, track=(model.UFL, model.UFR))
+    f.text(450, 40, after_word[0], 30, True)
+    f.text(450, 74, after_word[1], 30, True)
+    cube(f, after, 450, 190, s, hot=hot)
+    right_arrow(f, 300, 190)
+    if len(moves) < 4:                      # short: on the arrow
+        f.text(300, 170, moves, 34, True)
+    else:                                   # too long for the gap: right under the arrow, across the card
+        f.text(300, 318, moves, 30, True)
+    f.save(name)
+
+
+def fig_cheat():
+    p0, p1, p2 = model.check_fix_quiet()
+    cheat_pair("cheat-fix.svg", "The parity case, two front top corners swapped; after E only the middle layer moved",
+               p0, p1, "E", ("only the", "middle moved"), changed(p0, p1))
+    q1 = model.run(model.RUWIX, p0)
+    cheat_pair("cheat-ruwix.svg", "The parity case, two front top corners swapped; after M U M U' M' U' M' U2 M U', "
+               "a normal last layer", p0, q1, model.RUWIX, ("a normal", "last layer"), changed(p0, q1))
 
 
 def fig_icon():
@@ -494,6 +523,8 @@ if __name__ == "__main__":
     fig_fix_steps(3, "fix-steps-wide.svg")
     fig_ruwix(2, "ruwix.svg")
     fig_ruwix(3, "ruwix-wide.svg")
+    fig_fix_steps(3, "cheat-fix-steps.svg", big=True)
+    fig_cheat()
     fig_icon()
     check_arrows()
     animations()

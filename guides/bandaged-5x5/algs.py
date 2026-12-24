@@ -70,6 +70,16 @@ def cases():
         what = {"full-standing": "standing, the place behind full", "full-flat": "flat on white, the place behind full",
                 "two-yellow": "two tiles flat on yellow in one column"}[name[:-2]]
         add("2", f"s2-{name}", f"{what}, {side}", seq)
+    # the cases on the page (2026-12-23): an older id with the same moves gets its new name, the others are added
+    byid = {c["id"]: c for c in out}
+    for num, colour, title, algs in m.STEP2_LIST:
+        for k, (cid, seq, _) in enumerate(algs):
+            name = f"case {num}{', mirror' if k else ''} ({colour}): {title[0].lower() + title[1:]}"
+            if cid in byid:
+                assert byid[cid]["moves"] == norm(seq), f"{cid}: two sequences"
+                byid[cid]["name"] = name
+            else:
+                add("2", cid, name, seq)
     # page order since 2026-12-21 (Boaz: "swap step 3 and 4"): step 3 = model.STEP4 (tiles home),
     # step 4 = model.STEP3 (finish the 3x3)
     for name, seq in m.STEP4.items():
@@ -183,7 +193,7 @@ def check(page, cs):
     for k in CONDITIONS:
         if k not in {c["id"] for c in cs}:
             bad.append(f"conditions.py: {k} is not a case in model.py")
-    # step 2 is one list of pictures (model.STEP2_LIST, Boaz 2026-12-21): the older step 2 cases stay in
+    # step 2's cases are model.STEP2_LIST: the older step 2 cases stay in
     # algs.json but are not on the page, so the watcher (page and db only) can't use them
     on_list = {cid for _, _, _, algs in m.STEP2_LIST for cid, _, _ in algs}
     off_page = sorted(c["id"] for c in cs if c["step"] == "2" and c["id"] not in on_list)
@@ -191,7 +201,7 @@ def check(page, cs):
         if c["id"] not in seen and c["id"] not in off_page:
             bad.append(f"page: case {c['id']} ({c['moves']}) is not on the page with its id")
         if c["id"] in seen and c["id"] in off_page:
-            bad.append(f"page: case {c['id']} is on the page but not in the step 2 list (model.STEP2_LIST)")
+            bad.append(f"page: case {c['id']} is on the page but not one of step 2's cases (model.STEP2_LIST)")
     if off_page:
         print(f"note: {len(off_page)} older step 2 cases kept in algs.json, not on the page: {' '.join(off_page)}")
     if os.path.exists(DB):

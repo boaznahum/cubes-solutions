@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ShengShou Five Axis 5x5 (5-Layer Pentahedron)</title>
-<meta name="description" content="How to finish the ShengShou Five Axis 5x5, also called the 5-Layer Pentahedron (a triangular prism puzzle): part 1, the centres and pairing the edges (steps 1 to 4), with pictures. Every move is checked on a computer model.">
+<meta name="description" content="How to finish the ShengShou Five Axis 5x5, also called the 5-Layer Pentahedron (a triangular prism puzzle): part 1, the centres and pairing the edges (steps 1 to 4), with pictures.">
 <link rel="canonical" href="https://boaznahum.github.io/cubes-solutions/guides/shengshou-five-axis-5x5/">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/style.css">
@@ -13,8 +13,8 @@
 <main>
   <div class="crumb"><a href="../">← All puzzles</a><a class="print-btn" href="cheat-sheet-bw.html">B&amp;W cheat</a><a class="print-btn" href="cheat-sheet.html">Cheat sheet</a></div>
   <h1>ShengShou Five Axis 5x5 (5-Layer Pentahedron)</h1>
-  <p class="credit"><strong>Credit.</strong> The method and the sequences come from the ShengShou (Sengso) Five Axis 5x5 tutorial leaflet that comes with the puzzle. The name 5-Layer Pentahedron is from the <a href="https://www.twistypuzzles.com/app/museum/museum_showitem.php?pkey=11848">Twisty Puzzles museum</a>; shops such as <a href="https://speedcubeshop.com/products/shengshou-five-axis-5x5">Speedcubeshop</a> sell it as the ShengShou Five Axis 5x5. Boaz's questions shaped the page. Every move on it is checked on a computer model (<a href="model.py">model.py</a>), and every picture is drawn from it. Written with <a href="https://claude.ai/code">Claude Code</a> (December 2026).</p>
-  <p class="lead"><strong>Goal: every face one colour.</strong> Steps 1 to 4 here make it work like a 3-layer prism. Then finish it with the <a href="../shengshou-3-layer-pentahedron/">ShengShou Five Axis 3x3 guide</a> (it does the leaflet's steps 5 to 8 in 3 steps, with the white layer built on top). Steps 2 to 5 are new and still being checked on the real puzzle.</p>
+  <p class="credit"><strong>Credit.</strong> The method and the sequences come from the ShengShou (Sengso) Five Axis 5x5 tutorial leaflet that comes with the puzzle. The name 5-Layer Pentahedron is from the <a href="https://www.twistypuzzles.com/app/museum/museum_showitem.php?pkey=11848">Twisty Puzzles museum</a>; shops such as <a href="https://speedcubeshop.com/products/shengshou-five-axis-5x5">Speedcubeshop</a> sell it as the ShengShou Five Axis 5x5. Written with <a href="https://claude.ai/code">Claude Code</a> (December 2026).</p>
+  <p class="lead"><strong>Goal: every face one colour.</strong> Steps 1 to 4 here make it work like a 3-layer prism. Then finish it with the <a href="../shengshou-3-layer-pentahedron/">ShengShou Five Axis 3x3 guide</a> (it does the leaflet's steps 5 to 8 in 3 steps, with the white layer built on top).</p>
   <figure style="max-width:300px"><img src="img/solved.svg?v=1219c" alt="The puzzle solved, seen from its front edge and a little from above: a triangular yellow top, a green left face and a red right face, each side face 5 by 5 stickers."><figcaption>Solved. Yellow top, green left, red right (blue at the back, white at the bottom).</figcaption></figure>
 
   <nav class="toc-box" id="contents" aria-labelledby="contents-title">
@@ -100,7 +100,7 @@
   <figure><img src="img/move-tr.svg?v=1219c" alt="Left: the solved puzzle with a thick block outlined in orange: the red face, the next layer in, and the first two green columns from the front edge. Right: after TR, the right part of the top is white and the two green columns are blue."><figcaption><code>TR</code>: the thick block (orange) turns half round. Green columns 3 to 5 stay.</figcaption></figure>
   <figure><img src="img/move-mr.svg?v=1219c" alt="Left: the solved puzzle with a thin layer outlined in orange: the second green column from the front edge and a strip of the top. Right: after MR, that green column is blue and the strip of the top is white. The red face is unchanged."><figcaption><code>MR</code>: only the thin middle layer (orange) turns half round. The red face stays.</figcaption></figure>
   </div>
-  <p class="note">Boaz checked these layers on his puzzle: each one turns on its own. The leaflet never says which layer its <code>T</code> and <code>M</code> names mean. Its meanings were read from the model: they are the ones under which its sequences do what its pictures show.</p>
+  <p class="note">Each of these layers turns on its own. The leaflet never says which layer its <code>T</code> and <code>M</code> names mean; the meanings here are the ones under which its sequences do what its pictures show.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h2 id="steps">The story: all 8 steps</h2>
@@ -140,7 +140,7 @@
     <li><strong>Doesn't matter:</strong> everything else: edges, corners, top and bottom.</li>
   </ul>
   <figure><img src="img/goal1.svg?v=1219c" alt="The goal of step 1, from the front and from the right: on the green, red and blue faces, the 3 by 3 block in the middle is one colour. Everything else is grey."><figcaption>The goal, from the front and turned so the back (blue) face shows. Grey: doesn't matter yet.</figcaption></figure>
-  <p>The names. A face's colour is the colour of its <strong>middle piece</strong>. Around it are 4 <strong>cross pieces</strong> (above, below, left, right) and 4 <strong>centre corners</strong>. Two facts from the model help:</p>
+  <p>The names. A face's colour is the colour of its <strong>middle piece</strong>. Around it are 4 <strong>cross pieces</strong> (above, below, left, right) and 4 <strong>centre corners</strong>. Two facts help:</p>
   <ul>
     <li>A cross piece above or below a middle piece always stays above or below one. A piece left or right of it always stays left or right.</li>
     <li>A centre corner on the top-right/bottom-left diagonal of a face always stays on that kind of diagonal, and the same for top-left/bottom-right. (Always as you look straight at that face.)</li>
@@ -222,7 +222,7 @@
   <h4>Case 2: the good corner at the bottom of the left column</h4>
   <pre>L MD' ML MD L MD' ML MD</pre>
   <figure><img src="img/s1-case2.svg?v=1220h" alt="Before, with arrows: a red centre corner at the bottom of the green face's column next to the front edge, and a green one at the top of the red face's column next to the front edge. The red one goes to the red face, the green one to the green face. After: the red face has one more good corner. The green face is grey."><figcaption>Case 1 upside down: the good corner comes in from the bottom of the left column to the top of the right column.</figcaption></figure>
-  <p><strong>Why it always works.</strong> A centre corner never leaves its diagonal (top-right/bottom-left or top-left/bottom-right). <code>L</code> and <code>R</code> keep it on its diagonal too, and each column next to the front edge has one spot of each diagonal. So the corner you need can always be brought to the left column, and its diagonal decides the case. The model checks the whole recipe, one face at a time, on 300 random mixes.</p>
+  <p><strong>Why it always works.</strong> A centre corner never leaves its diagonal (top-right/bottom-left or top-left/bottom-right). <code>L</code> and <code>R</code> keep it on its diagonal too, and each column next to the front edge has one spot of each diagonal. So the corner you need can always be brought to the left column, and its diagonal decides the case.</p>
   <p class="note">Case 2 is the leaflet's step 1 case 2 with one <code>L</code> added in front. That makes it a commutator, [<code>L</code>, <code>MD' ML MD</code>], which moves only three centre corners. Case 1 is the same upside down (<code>MU</code> for <code>MD'</code>). The leaflet's case 1 (<code>R MD MR MD' R MD MR MD'</code>, with the <code>R</code> added) also works, but it moves two corners on the right face.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
@@ -249,7 +249,7 @@
     <li><strong>Case 1:</strong> it shows the <strong>same colour</strong> there as the front middle piece shows on the right face. It is at the store's <strong>bottom</strong>.</li>
     <li><strong>Case 2:</strong> it shows the <strong>other colour</strong>. It is at the store's <strong>top</strong>.</li>
   </ul>
-  <p>This works because a wing never flips in its slot: at any upper slot it shows its colours one way round, at any lower slot the other way. (Checked on the model.)</p>
+  <p>This works because a wing never flips in its slot: at any upper slot it shows its colours one way round, at any lower slot the other way.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h3 id="step2-recipe">The recipe</h3>
@@ -262,7 +262,7 @@
   <figure><img src="img/s2-top1.svg?v=1220h" alt="Case 1. Before: the front edge's top wing is wrong (crossed); the wing it needs is at the bottom of the back-right edge, outlined, showing blue on the red face like the front middle. Orange arrow: it comes to the front's top; dotted arrows: the wrong wing goes to the store. After: the front edge has a good top wing."><figcaption><strong>Case 1:</strong> the wing at the store's bottom.</figcaption></figure>
   <figure><img src="img/s2-top2.svg?v=1220h" alt="Case 2. Before: the front edge's top wing is wrong (crossed); the wing it needs is at the top of the back-right edge, outlined, showing green on the red face. Orange arrow: it comes to the front's top; dotted arrows: the wrong wing goes to the store. After case 1 backwards: the front edge has a good top wing."><figcaption><strong>Case 2:</strong> the wing at the store's top (case 1 backwards).</figcaption></figure>
   </div>
-  <p><strong>Target at the bottom:</strong> turn the puzzle over, the front edge staying toward you: the bottom wing is now on top. <code>B</code>, case 1 or 2 as you now see it, <code>B</code>, turn it back. Turning over puts the store at the back left; the first <code>B</code> brings it back to the right, the second puts the back-left edge back. (Checked on the model.)</p>
+  <p><strong>Target at the bottom:</strong> turn the puzzle over, the front edge staying toward you: the bottom wing is now on top. <code>B</code>, case 1 or 2 as you now see it, <code>B</code>, turn it back. Turning over puts the store at the back left; the first <code>B</code> brings it back to the right, the second puts the back-left edge back.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <p>The recipe:</p>
   <ol>
@@ -282,7 +282,7 @@
     <li><strong>Second edge:</strong> <code>L</code>. The paired edge goes to the back left, an unpaired one comes to the front. Do 2 and 3 again; its wings are all in the store now.</li>
     <li>When two edges are paired, <strong>the third is paired too</strong> (see <a href="#parity">parity</a>).</li>
   </ol>
-  <p>Checked on the model, 300 random mixes. Case 1 is ours, found by a computer search; it has the same shape as the leaflet's step 2 cases (the leaflet's change two front wings at a time). The leaflet's <code>TU</code> and <code>TD</code> are <code>MU</code> and <code>MD</code> here. Turning the puzzle over for the bottom wing is Boaz's idea.</p>
+  <p>Case 1 is not from the leaflet; it has the same shape as the leaflet's step 2 cases (the leaflet's change two front wings at a time). The leaflet's <code>TU</code> and <code>TD</code> are <code>MU</code> and <code>MD</code> here.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h2 id="step3">Step 3: the top and bottom centres</h2>
@@ -318,7 +318,7 @@
   </ol>
   <pre>MR L MR TL MR ML</pre>
   <figure><img src="img/s3-case2.svg?v=1219s3" alt="Case 2. The top from above: a white side piece by the red face. The bottom, top tipped away: a yellow side piece by the red face (on the right). An orange double arrow joins them. After: top all yellow, bottom all white."><figcaption>MR L MR TL MR ML: the white side piece goes down, a yellow one comes up (orange arrow).</figcaption></figure>
-  <p>These are the leaflet's three step 3 cases. Checked on the model, 150 random mixes.</p>
+  <p>These are the leaflet's three step 3 cases.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h2 id="step4">Step 4: pair the top and bottom edges</h2>
@@ -329,7 +329,7 @@
   </ul>
   <figure><img src="img/goal4.svg?v=1219c" alt="The goal of step 4, from the front: left as you hold it with yellow on top, right turned over with white on top. Every top and bottom edge has three matching pieces; one white/red edge is on top. Everything else is grey."><figcaption>The goal: left as you hold it, right turned over (white on top). Grey: doesn't matter yet.</figcaption></figure>
   <p>First the top edges (4a). Then turn the puzzle over and do the other three the same way up (4b).</p>
-  <p class="note"><strong>Fuller end on top.</strong> Before 4a, count the end pieces that already match their middle piece, on top and on the bottom. If the bottom has more, turn the puzzle over first (like a steering wheel): 4a then works on the fuller end, and 4b, which fixes three pieces at a time, gets the emptier one. On the model this saves about one sequence in seven (300 random mixes). The pictures show yellow on top; with white on top the sequences are the same.</p>
+  <p class="note"><strong>Fuller end on top.</strong> Before 4a, count the end pieces that already match their middle piece, on top and on the bottom. If the bottom has more, turn the puzzle over first (like a steering wheel): 4a then works on the fuller end, and 4b, which fixes three pieces at a time, gets the emptier one. This saves about one sequence in seven. The pictures show yellow on top; with white on top the sequences are the same.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h3 id="step4a">4a: the top edges</h3>
@@ -364,7 +364,7 @@
     <li>If those three are wrong: <code>L (TL D L D' TL) U (TL D L D' TL) U' L</code>. Still wrong: once more (or, as a shortcut, A backwards once: <code>L U (TL D L D' TL) U' (TL D L D' TL) L</code>).</li>
     <li>The other three (front end of the left edge, left end of the back edge, back end of the right edge) wrong: <code>R (TR D' R D TR) U' (TR D' R D TR) U R</code>. Still wrong: once more (or B backwards once: <code>R U' (TR D' R D TR) U (TR D' R D TR) R</code>).</li>
   </ol>
-  <p>Finished ends stay finished. <code>TR U R U' TR</code> and <code>TL U' L U TL</code> are the leaflet's step 4 cases 1 and 2. Checked on the model, 200 random mixes.</p>
+  <p>Finished ends stay finished. <code>TR U R U' TR</code> and <code>TL U' L U TL</code> are the leaflet's step 4 cases 1 and 2.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h3 id="step4b">4b: the bottom edges</h3>
@@ -411,7 +411,7 @@ R</pre>
     <li>If A's places are wrong: <code>L (TL D L D' TL) U (TL D L D' TL) U' L</code>. Still wrong: once more. Shortcut: if the piece at the back end of the left edge belongs at the right end of the back edge, do A backwards instead, once: <code>L U (TL D L D' TL) U' (TL D L D' TL) L</code>.</li>
     <li>If B's places (left edge front end, back edge left end, right edge back end) are wrong: <code>R (TR D' R D TR) U' (TR D' R D TR) U R</code>. Still wrong: once more. Shortcut: if the piece at the front end of the left edge belongs at the back end of the right edge, do B backwards instead, once: <code>R U' (TR D' R D TR) U (TR D' R D TR) R</code>.</li>
   </ol>
-  <p>The model checks each sequence held this way: turning the puzzle over and doing it is the same as the upright version, which pairs the bottom on 200 random mixes. The parity sequence is the leaflet's last step 4 sequence, moved to these edges.</p>
+  <p>The parity sequence is the leaflet's last step 4 sequence, moved to these edges.</p>
   <p><strong>Step 4 done?</strong> Go on to the <a href="../shengshou-3-layer-pentahedron/">ShengShou Five Axis 3x3 guide</a>, step 1.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
@@ -423,8 +423,7 @@ R</pre>
   <ul>
     <li>Steps and sequences: the ShengShou (Sengso) Five Axis 5x5 tutorial leaflet that comes with the puzzle.</li>
     <li>Name: <a href="https://www.twistypuzzles.com/app/museum/museum_showitem.php?pkey=11848">Twisty Puzzles museum</a> (5-Layer Pentahedron) and <a href="https://speedcubeshop.com/products/shengshou-five-axis-5x5">Speedcubeshop</a> (ShengShou Five Axis 5x5).</li>
-    <li>What each sequence does, the "never twist" facts and every picture: the computer model (<a href="model.py">model.py</a>).</li>
-    <li><strong>The cuts:</strong> on Boaz's puzzle the pieces on top meet at a point in the middle, so each side face's inner cut runs through the centre of the triangle. The model is built that way. The second layer from the top turns on its own (120°), and so does a side face's middle layer (180°). How wide each column is drawn is a guess; it doesn't change which piece goes where.</li>
+    <li><strong>The cuts:</strong> the pieces on top meet at a point in the middle, so each side face's inner cut runs through the centre of the triangle. The second layer from the top turns on its own (120°), and so does a side face's middle layer (180°). How wide each column is drawn is a guess; it doesn't change which piece goes where.</li>
   </ul>
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <footer class="contact">Questions or corrections: <a href="mailto:boaznahum2@gmail.com">boaznahum2@gmail.com</a></footer>
