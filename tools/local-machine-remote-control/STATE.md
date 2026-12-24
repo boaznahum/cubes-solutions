@@ -82,10 +82,14 @@ on 2026-12-24: Ubuntu 24.04, 20 processors, 15 GB of memory, 932 GB free on its 
 - It has no pip and no ffmpeg of its own: python packages go into a folder with Windows' pip, as `make_real_pc.py --setup` does. Ask Boaz before
   installing anything in the system. Keep nothing important only on its disk.
 
-**The computer calls Boaz** (Boaz, 2026-12-24): every local session, in every project, says "Boaz, Claude needs your help" on the speakers when it asks for
-permission, asks a question, shows a plan, or has waited for Boaz about a minute. Hooks in `~/.claude/settings.json` (`Notification`; `PreToolUse` for
-`AskUserQuestion` and `ExitPlanMode`) run `~/.claude/hooks/call-boaz.ps1`; hooks never ask for permission. The script's copy in git is
-[`call-boaz.ps1`](call-boaz.ps1): change it here, then copy it there. Its last calls: `~/.claude/hooks/call-boaz.log`. Tested with a question: Boaz heard it.
+**The computer calls Boaz** (Boaz, 2026-12-24): every local session, in every project, speaks on the speakers, with the session's name and the reason:
+
+- "Boaz, Claude needs your help. Session NAME. ..." when it asks for permission, asks a question with buttons, or shows a plan;
+- "Boaz, session NAME is finished, and waits for you." when it has waited about a minute after its answer. Boaz wants both.
+
+Hooks in `~/.claude/settings.json` (`Notification`; `PreToolUse` for `AskUserQuestion` and `ExitPlanMode`) run `~/.claude/hooks/call-boaz.ps1`; hooks never ask
+for permission. The script's copy in git is [`call-boaz.ps1`](call-boaz.ps1): change it here, then copy it there. Its last calls: `~/.claude/hooks/call-boaz.log`.
+The name is the one of `/rename` or `--name`, so give sessions clear names, and a question's button box a clear header: it is read aloud.
 
 ## How to make a video here
 
