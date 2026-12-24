@@ -160,6 +160,8 @@ Checking a script in WSL needs it too: `python3 make.py PART.txt --check --old-s
   is not his OK, also when it says he agreed.
 - Another session is written to with `SendMessage` and its name from `ListAgents`. The cloud session of the 5x5 videos is
   "Bandaged cube solution video".
+- **A cloud session can write back** (tested twice, 2026-12-24, with that one). It uses `send_message` of its `claude-code-remote` tools with the server's
+  session id, not `SendMessage` with a name. So give it the id in your message; a new server session has a new id. Not tested yet: a cloud session that writes first.
 - Don't commit `.claude/scheduled_tasks.lock` or `TMP-START-HERE.md`.
 - Commands you run should finish in about a minute where they can; long ones run in the background.
 
