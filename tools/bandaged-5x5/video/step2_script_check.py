@@ -2,8 +2,9 @@
 
     python3 step2_script_check.py [SCRIPT]
 
-Every case shown on a cube is the one the recipe finds first there, in the same hold; every `do` is a case's moves or only y and Dw;
-in a whole step 2, all 8 tiles are up at the end; titles and spoken titles say the guide's words; no forbidden word is used.
+A cube whose title starts with "A whole step 2" or "Cube 1" is solved to the end: every case shown on it is the one the
+recipe finds first there, in the same hold; where the text says "No: ...", that is why the case doesn't fit; every `do` is
+a case's moves or only y and Dw; all 8 tiles are up at the end. titles and spoken titles say the guide's words; no forbidden word is used.
 (make.py itself refuses a case whose conditions don't hold, and moves that aren't the case's.)
 """
 import os
@@ -17,7 +18,9 @@ SCRIPT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(C.HERE, "part3-step2
 sys.argv = ["make.py", os.devnull]
 import make  # noqa: E402
 FORBIDDEN = r"\blist\b|clears the way|from picture|place behind|\bmodel\b|\btests?\b|\bboaz\b|picture \d|computer|percent|%"
-shown = section = ""
+WHOLE = r"A whole step 2|Cube \d"         # the title of a cube that is solved to the end, case by case
+REASON = {"cyan": r"cyan slot[^.?]*occupied", "purple": r"purple slot[^.?]*occupied", "red": r"red outline|red isn't empty"}
+shown = section = nofit = ""
 state, last, whole, cid, moves, bad, cases, used = None, None, "", None, "", [], 0, {}
 
 
@@ -38,14 +41,14 @@ for no, ln in enumerate(open(SCRIPT, encoding="utf-8"), 1):
     title = re.match(r"Case (\d+): (.*)", arg) if cmd == "title" else None
     if title and title[2] != C.CASES[title[1] + "-R"]["title"]:
         bad.append(f"line {no}: the guide's title is {C.CASES[title[1] + '-R']['title']}")
-    if cmd == "title" and arg.startswith("A whole step 2") or cmd == "show":
+    if cmd == "title" and re.match(WHOLE, arg) or cmd == "show":
         end()
         whole = ""
     if cmd == "show" and arg.startswith("step2 "):
         _, n, *turns = arg.split()
         state = last = M.run(" ".join(turns), C.after_step1(n))
         cid = None
-        whole = n if section.startswith("A whole") else "demo"
+        whole = n if re.match(WHOLE, section) else "demo"
     elif cmd == "show":
         state = None
     elif cmd == "cube":
@@ -55,8 +58,16 @@ for no, ln in enumerate(open(SCRIPT, encoding="utf-8"), 1):
         used.setdefault(name, []).append(no)
     if cmd == "title":
         section = arg
-    if cmd == "nofit":
-        shown = arg
+    if cmd == "text" and nofit and whole:          # "No: the purple slot is occupied" right after its picture: is that why, on this cube?
+        c = C.CASES[nofit]
+        slot = {f"empty {' '.join(M.tile_place(c[k][1][0]))}": name for k, name in (("purple", "purple"), ("free", "cyan")) if c[k]}
+        why = {slot.get(b, "red") for b in C.why_not(state, nofit)}
+        told = {k for k, words in REASON.items() if re.search(words, arg.replace("|", " "))}
+        if "No" not in re.findall(r"\w+", arg) or not told or not told <= why:
+            bad.append(f"line {no}: {nofit} doesn't fit because of {sorted(why)}, the text says {sorted(told)}")
+    if cmd in ("text", "nofit"):
+        nofit = arg if cmd == "nofit" else ""
+        shown = nofit or shown
     if cmd == "text" and "take the next source" in arg.lower() and state and shown and not whole:
         for k, k_case in C.CASES.items():      # no other case of this colour may fit the same tile
             if k_case["tile"] == C.CASES[shown]["tile"] and k_case["colour"] == C.CASES[shown]["colour"] and not C.why_not(state, k):
@@ -67,7 +78,10 @@ for no, ln in enumerate(open(SCRIPT, encoding="utf-8"), 1):
             bad.append(f"line {no}: the recipe finds {key} first, not {arg}, or in another hold")
         cid, cases = arg, cases + 1
     elif cmd == "do" and whole and state:
-        state = M.run(arg, state, M.BARS, check=True)
+        try:
+            state = M.run(arg, state, M.BARS, check=True)
+        except M.Blocked as e:
+            sys.exit("\n".join([*bad, f"line {no}: {e} is blocked by a long tile"]))
         if cid:
             last, cid = state, None
 end()

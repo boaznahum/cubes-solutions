@@ -51,7 +51,7 @@ YTEXT = "y: the whole cube turned like U, round the yellow-white axis: the right
 
 RECIPE = (("Colour", "green, blue, grey"), ("Side", "y"), ("Dw", "four positions"), ("Source", "does its case fit?"))
 TINT = {"green": "#1a7f37", "blue": "#1f5fd6", "grey": "#6d6b64"}        # the guide's colours of the cases
-MARK = {"free": "#00b8e6", "red": "#e3001b", "yes": "#00b8e6", "no": "#e3001b"}
+MARK = {"free": "#00b8e6", "purple": "#a22be0", "red": "#e3001b", "yes": "#00b8e6", "no": "#e3001b"}
 COLOURS = {"big3x3": {p for p in M.POSITIONS if M.kind(p) in ("corner", "midge", "centre")}, "all": set(M.POSITIONS), "none": set(), "yellow": G.YELLOW_LAYER, "step1": G.YELLOW_LAYER, "step2": G.TILES_KEEP,
            "step3": G.TILES_KEEP, "step4": G.STEP5A_SHOW, "step5": G.STEP4_KEEP | G.STEP5A_SHOW, "step6a": G.STEP5B_SHOW,
            "step6b": G.STEP5C_SHOW, "step6c": set(M.POSITIONS)}      # the pieces in colour, by where they belong
@@ -232,13 +232,10 @@ def draw_cube(d, state, colour, move=None, part=0.0, new=(), place=ONE, label=""
             if on and (sum(n) > 0 or shadow):
                 off = RAISED if sum(n) > 0 else shadow - RAISED
                 q = [proj([x + off * m for x, m in zip(c, n)]) for c in tile_quad(on, n)]
-                if only and only[1] != "bold":           # thin: a red outline to check; full or dashed: the second slot
+                if only and only[1] != "bold":           # thin: a red outline to check; full: an occupied slot
                     kind = only[1]
                     d.line(q + q[:2], fill="#ffffff", width=round(s * (0.2 if kind == "thin" else 0.3) * SS), joint="curve")
-                    if kind == "dashed":
-                        dashes(d, q, fill, round(s * 0.13 * SS), s * SS * 0.28)
-                    else:
-                        d.line(q + q[:2], fill=fill, width=round(s * (0.11 if kind == "thin" else 0.13) * SS), joint="curve")
+                    d.line(q + q[:2], fill=fill, width=round(s * (0.11 if kind == "thin" else 0.13) * SS), joint="curve")
                     continue
                 d.line(q + q[:2], fill="#ffffff", width=round(s * 0.36 * SS), joint="curve")
                 d.line(q + q[:2], fill=fill, width=round(s * 0.2 * SS), joint="curve")
@@ -264,13 +261,6 @@ def draw_cube(d, state, colour, move=None, part=0.0, new=(), place=ONE, label=""
                 px, py = px + (h - s * SS * 0.75) / 2 * math.cos(g), py + (h - s * SS * 0.75) / 2 * math.sin(g)
                 d.polygon([(px, py)] + [(px - h * math.cos(g + e), py - h * math.sin(g + e)) for e in (-0.5, 0.5)],
                           fill=fill)
-
-
-def dashes(d, q, fill, width, step):
-    for (x0, y0), (x1, y1) in zip(q, q[1:] + q[:1]):
-        n = max(1, round(math.hypot(x1 - x0, y1 - y0) / step / 2)) * 2 + 1
-        for i in range(0, n, 2):
-            d.line([(x0 + (x1 - x0) * k / n, y0 + (y1 - y0) * k / n) for k in (i, i + 1)], fill=fill, width=width)
 
 
 def tile_side(face, side):
@@ -374,12 +364,18 @@ def outlines(cid, state=None):
     red = [(MARK["red"], at, *((None, "bold") if frozenset(at) in lie else (face, "thin"))) for face, at in c["red"]]
     red.sort(key=lambda m: m[3] == "bold")
     out = []
-    if c["thin"]:
-        kind, (face, at) = c["thin"]
-        out.append((INK, at, face, "dashed" if kind == "alsofree" else "full"))
+    if c["purple"]:
+        out.append((MARK["purple"], c["purple"][1]))
     if c["free"]:
         out.append((MARK["free"], c["free"][1]))
     return tuple(out + red)
+
+
+def step2_down(case):
+    """After the moves of case 10: purple round the tile that came down (in the green cases that slot was free)."""
+    import step2_cases
+    c = step2_cases.CASES.get(case[0]) if case else None
+    return ((MARK["purple"], step2_cases.landed(case[0])),) if c and c["num"] == "10" else ()
 
 
 def source(state, cid):
@@ -838,7 +834,7 @@ def play(emit):
             else:
                 line_no, _, tint = arg.partition(" ")
                 sc["board"], sc["tint"] = int(line_no), tint or sc["tint"]
-        elif cmd == "mark":                # step 2, on this cube: "free F14 F24", "full B12 B22", "dashed B12 B22", "source 1-R", "red ..."
+        elif cmd == "mark":                # step 2, on this cube: "free F14 F24", "full B12 B22", "purple B12 B22", "source 1-R", "red ..."
             kind, _, words = arg.partition(" ")
             if kind == "source":
                 sc["new"] = source(sc["state"], words) or sys.exit(f"line {no}: no tile there")
@@ -846,9 +842,9 @@ def play(emit):
                 import step2_cases
                 face, at = step2_cases.cells(words)
                 up = {frozenset((M.where(sc["state"])[p], M.where(sc["state"])[q])) for p, q in M.EDGE_TILES}
-                if kind != "red" and (frozenset(at) in up) != (kind == "full"):
+                if kind in ("free", "full") and (frozenset(at) in up) != (kind == "full"):
                     sys.exit(f"line {no}: the slot {words} is not {kind}")
-                sc["marks"] += ((MARK["free"], at),) if kind == "free" else ((INK, at, None, kind),)
+                sc["marks"] += ((INK, at, None, kind),) if kind == "full" else ((MARK[kind], at),)
         elif cmd in ("pic", "pair", "row"):      # the guide's pictures alone; four cubes "1-R Standing/cases 1, 2, 9 | 3-R ..."
             secs = finish()
             before = frame(sc)
@@ -939,6 +935,7 @@ def play(emit):
                     sys.exit(f"line {no}: these are not the moves of case {sc['case'][0]}")
                 if sc["board"] and not sc["case"] and set(m[0] if m[0] == "y" else m[:2] for m in moves) - {"y", "Dw"}:
                     sys.exit(f"line {no}: no case, so only y and Dw")
+                came_down = step2_down(sc["case"])
                 sc["case"] = None
                 sc["at"] = -1
                 LOG.append((secs, "do", arg))
@@ -967,6 +964,8 @@ def play(emit):
                     emit(last, 1)
                 sc["state"] = M.apply(sc["state"], mv)
             sc["at"] += 1
+            if cmd == "do":
+                sc["marks"] = came_down
             if sc["goal"] and cmd == "play":
                 secs += merge(emit, sc)
             last = frame(sc) if emit else None

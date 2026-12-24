@@ -1,0 +1,509 @@
+# "Bandaged 5x5, step 2 cases: advanced 1" (Boaz, 2026-12-24): six real cubes that need blue and grey cases.
+# The cubes: ../step2_advanced_cubes.txt; `show step2 adv1-1` holds one as its recipe starts. Edit, then run:
+#   python3 step2_script_check.py step2-advanced-1.txt     (the recipe finds the same cases, and every "No: ..." is the real reason)
+#   python3 make.py step2-advanced-1.txt                   All commands: README.md
+
+voice Umbriel
+
+title Step 2 cases: advanced 1
+show step2 adv1-1
+card Bandaged 5x5|Step 2 cases:|advanced 1
+text This video is about the rare cases of step 2:|blue, case 9, and grey, cases 10 and 11.
+wait 0.7
+text It is for you if you know step 2 from the guide.|Here are six real cubes, from easy to hard.
+wait 0.7
+card off
+note boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/#step2
+text The recipe and all the cases are in the written guide.|The link is under this video.
+wait 0.7
+note
+
+title The recipe, once more
+shadows on
+board on
+text Four loops: the colour, the side, Dw, the source.|Go through its cases from the top. Take the first that fits.
+wait 0.7
+text After every case, start again with green.
+board 1 green
+wait 0.7
+text So blue comes only when no green case fits, on any side.|And grey only when no blue case fits either.
+board 1 grey
+wait 1
+
+title The marks, once more
+pic 1-R
+text Orange is the tile that the moves take.|Cyan is the free slot. The tile goes there.
+wait 0.7
+text Red: a long tile that lies exactly there blocks the moves.
+wait 0.7
+text Purple: a tile here would come down. So this slot must be free.|After the moves, purple is where it would lie.
+wait 0.7
+text Three checks, always in this order.|Cyan: free? Purple: free? Red: all empty?
+wait 1
+pic 10-R
+text Case 10 is different. Here a tile stands in purple.|It comes down.
+wait 1
+
+title Cube 1: two tiles down, and nothing green fits
+note
+show step2 adv1-1
+alone
+board 1 green
+text Cube 1. Two tiles are down.|Start with green, this side in front.
+outline tiles down
+wait 1
+nofit 1-L
+text A tile stands in front. Case 1, the mirror?|No: the purple slot is occupied.
+wait 1
+nofit 2-L
+text Then case 2, for the same tile?|No: a long tile lies in a red outline.
+wait 1
+alone
+text The next Dw positions.
+speed 0.6
+do Dw Dw
+nofit 6-L
+text Here the other tile lies across. Case 6, the mirror?|No: the cyan slot is occupied.
+wait 1
+alone
+text We look on all four sides, in every Dw position.|No green case fits.
+speed 0.35
+do Dw Dw y Dw Dw Dw Dw y Dw Dw Dw Dw y Dw Dw Dw Dw y
+board 1 blue
+text So the next colour, blue. The tile stands in front:|case 9, the mirror. There is nothing to check.
+match 9-L
+wait 0.5
+text The tile only turns. Nothing goes up or down.
+speed 0.8
+do Rw2 Dw2 Rw' Dw2 Rw2
+wait 0.5
+alone
+board 1 green
+text Start again with green. One Dw, and the tile shows in front.|Now it lies flat on white.
+do Dw
+nofit 3-L
+text Case 3, the mirror? No: the purple slot is occupied.
+wait 1
+text Then case 4, for the same tile. It has no purple.|Cyan: free? Red: all empty? Both yes.
+match 4-L
+wait 0.5
+text Do the moves.
+do Fw' d' Fw
+text One is up. The blue case made this possible.
+wait 0.5
+alone
+board 1 green
+text Green again. The last tile lies flat on white too.|We turn until its cyan slot is free.
+speed 0.5
+do Dw Dw Dw Dw y Dw Dw Dw Dw y Dw Dw Dw
+text Two sides further, case 4 fits again.|Cyan: free? Red: all empty? Both yes.
+match 4-L
+wait 0.5
+speed 0.8
+do Fw' d' Fw
+alone
+text All 8 tiles are up.
+wait 1
+
+title Cube 2: after blue, look at all the tiles
+show step2 adv1-2
+alone
+board 1 green
+text Cube 2. Again two tiles are down.
+outline tiles down
+wait 1
+text Nothing fits on the first two sides.|We stop on the third.
+speed 0.35
+do Dw Dw Dw Dw y Dw Dw Dw Dw y Dw Dw Dw
+nofit 3-L
+text A tile lies flat on white, and three cases take it.|Case 3, the mirror? No: the purple slot is occupied.
+wait 1
+nofit 4-L
+text Case 4? No: a long tile lies in a red outline.
+wait 1
+nofit 5-L
+text Case 5? Its purple slot is the other one on the back.|No: this purple slot is occupied too.
+wait 1
+alone
+text Nothing green fits on the last side either.
+speed 0.35
+do Dw y Dw Dw Dw Dw y
+board 1 blue
+text So blue. We turn Dw until a tile stands in front.
+speed 0.6
+do Dw Dw
+text Case 9. The tile only turns.
+match 9-R
+wait 0.5
+speed 0.8
+do Lw2 Dw2 Lw Dw2 Lw2
+text Now it lies flat on white.|Can it go up at once?
+wait 0.5
+alone
+board 1 green
+text Green again, from the start of the recipe.
+speed 0.6
+do Dw Dw
+nofit 4-R
+text Here is our tile. Case 4?|No: the cyan slot is occupied.
+wait 1
+alone
+text So don't look only at this tile. Look at all of them.
+do Dw Dw y Dw
+text On the next side the other tile lies across.|Case 6, the mirror.
+match 6-L
+wait 0.5
+text Cyan: free? Red: all empty? Both yes.
+speed 0.8
+do Lw' f Lw
+alone
+board 1 green
+text One is up. Green again.|Two Dw, and our first tile is in front.
+do Dw Dw
+nofit 3-R
+text Now its cyan slot is free. Case 3?|No: the purple slot is occupied.
+wait 1
+text But case 4 fits.
+match 4-R
+wait 0.5
+do Fw d Fw'
+alone
+text All 8 tiles are up.
+wait 1
+
+title Cube 3: blue, and blue again
+show step2 adv1-3
+alone
+board 1 green
+text Cube 3, the hardest one here. Four tiles are down.
+outline tiles down
+wait 1
+nofit 6-R
+text A tile lies across. Case 6?|No: a long tile lies in a red outline.
+wait 1
+nofit 7-R
+text Case 7, for the same tile?|No: the purple slot is occupied, and red isn't empty.
+wait 1
+alone
+text It is the same with the other tiles.|No green case fits, on any side.
+speed 0.35
+do Dw Dw Dw Dw y Dw Dw Dw Dw y Dw Dw Dw Dw y Dw Dw Dw Dw y
+board 1 blue
+text So blue. We turn Dw until a tile stands in front.
+speed 0.5
+do Dw Dw Dw
+text Case 9.
+match 9-R
+wait 0.5
+speed 0.8
+do Lw2 Dw2 Lw Dw2 Lw2
+alone
+board 1 green
+text Green again.
+speed 0.6
+do Dw
+nofit 1-L
+text Now two tiles stand in front. The right one: case 1, the mirror?|No: the purple slot is occupied.
+wait 1
+nofit 2-L
+text Case 2, the mirror?|No: a long tile lies in a red outline.
+wait 1
+alone
+text We look on all four sides.|Still no green case fits.
+speed 0.35
+do Dw Dw Dw y Dw Dw Dw Dw y Dw Dw Dw Dw y Dw Dw Dw Dw y
+text It feels like going round in a circle. But it isn't a circle:|the tiles now lie in other places than before.
+wait 1
+board 1 blue
+text So blue again. One Dw, and two tiles stand in front.
+speed 0.6
+do Dw
+text The left one, with case 9.
+match 9-R
+wait 0.5
+speed 0.8
+do Lw2 Dw2 Lw Dw2 Lw2
+alone
+board 1 green
+text Green again. And now a case fits at once:|case 4, the mirror.
+match 4-L
+wait 0.5
+text Cyan: free? Red: all empty? Both yes.
+do Fw' d' Fw
+alone
+board 1 green
+text One is up. Green again. After three Dw, a tile lies across.
+speed 0.5
+do Dw Dw Dw
+text Case 6.|Cyan: free? Red: all empty? Both yes.
+match 6-R
+wait 0.5
+speed 0.8
+do Rw f' Rw'
+alone
+board 1 green
+text Two are up, two are left. Green again.
+speed 0.5
+do Dw Dw Dw
+nofit 4-R
+text This tile lies flat on white, and its cyan slot is free.|Case 4? No: a long tile lies in a red outline.
+wait 1
+alone
+text We look on all four sides.|No green case fits.
+speed 0.35
+do Dw y Dw Dw Dw Dw y Dw Dw Dw Dw y Dw Dw Dw Dw y
+board 1 blue
+text Blue, for the third time.
+speed 0.6
+do Dw Dw
+text A tile stands on the right: case 9, the mirror.
+match 9-L
+wait 0.5
+speed 0.8
+do Rw2 Dw2 Rw' Dw2 Rw2
+alone
+board 1 green
+text Green again. Nothing fits on this side. The next one.
+speed 0.5
+do Dw Dw Dw Dw y Dw
+text A tile lies across: case 6.|Cyan: free? Red: all empty? Both yes.
+match 6-R
+wait 0.5
+speed 0.8
+do Rw f' Rw'
+alone
+board 1 green
+text One is left. It lies flat on white.|Two sides further its cyan slot is free.
+speed 0.5
+do Dw Dw Dw Dw y Dw Dw Dw Dw y
+text Case 4, the mirror.
+match 4-L
+wait 0.5
+speed 0.8
+do Fw' d' Fw
+alone
+text All 8 tiles are up. Seven cases, and three of them blue.
+wait 1
+
+title Cube 4: grey, one up and one down
+show step2 adv1-4
+alone
+board 1 green
+text Cube 4. Three tiles are down.
+outline tiles down
+wait 1
+text Nothing fits on the first side. The next one.
+speed 0.5
+do Dw Dw Dw Dw y
+text A tile lies flat on white: case 4.|Cyan: free? Red: all empty? Both yes.
+match 4-R
+wait 0.5
+speed 0.8
+do Fw d Fw'
+alone
+board 1 green
+nofit 8-L
+text Green again. A tile lies flat on yellow. Case 8, the mirror?|No: the cyan slot, on the back, is occupied.
+wait 1
+alone
+text Dw doesn't move this tile, so Dw doesn't help.|No green case fits, on any side.
+speed 0.35
+do Dw Dw Dw Dw y Dw Dw Dw Dw y Dw Dw Dw Dw y Dw Dw Dw Dw y
+board 1 blue
+text Blue? Blue needs a tile that stands.|Here no tile stands, on any side.
+speed 0.35
+do Dw Dw Dw Dw y Dw Dw Dw Dw y Dw Dw Dw Dw y Dw Dw Dw Dw y
+board 1 grey
+text So the last colour, grey. The tile lies flat on yellow,|and the opposite is occupied: case 10, the mirror.
+match 10-L
+wait 1
+text Red: all empty? Yes.|One move: orange goes up, purple comes down.
+speed 1.2
+do l'
+wait 1
+text Purple now lies flat on white, at the back.|One up, one down. It looks like no progress.
+wait 1
+text But a tile flat on white is easier to bring up.|Watch.
+wait 0.5
+alone
+board 1 green
+text Green again. Nothing fits on this side. The next one.
+speed 0.5
+do Dw Dw Dw Dw y Dw Dw Dw
+text Here is the tile that came down.|Case 4. Cyan: free? Red: all empty? Both yes.
+match 4-R
+wait 0.5
+speed 0.8
+do Fw d Fw'
+alone
+board 1 green
+text One is left. Two sides further it fits.
+speed 0.5
+do Dw Dw Dw Dw y Dw Dw Dw Dw y
+text It lies across: case 6, the mirror.
+match 6-L
+wait 0.5
+speed 0.8
+do Lw' f Lw
+alone
+text All 8 tiles are up.
+wait 1
+
+title Cube 5: two tiles up with one move
+show step2 adv1-5
+alone
+board 1 green
+text Cube 5. Four tiles are down.
+outline tiles down
+wait 1
+text A tile lies flat on white: case 3, the mirror.
+match 3-L
+wait 0.5
+text Cyan: free? Purple: free? Red: all empty?|All yes. One move.
+speed 1.2
+do l'
+alone
+text Two tiles went up at once. That can happen in a green case:|another tile comes along.
+outline tiles down
+wait 1
+board 1 green
+text Green again. Nothing on this side. On the next one,|two tiles lie flat on yellow.
+speed 0.5
+do Dw Dw Dw Dw y
+nofit 8-L
+text Case 8, for the left one?|No: its cyan slot, on the back, is occupied.
+wait 1
+nofit 8-R
+text Case 8, for the right one?|No: this cyan slot is occupied too.
+wait 1
+alone
+text No green case fits, on any side.|And no tile stands, so blue doesn't fit either.
+speed 0.35
+do Dw Dw Dw Dw y Dw Dw Dw Dw y Dw Dw Dw Dw y Dw Dw Dw Dw
+board 1 grey
+text Grey. On the next side these two tiles are in front again.
+speed 0.5
+do Dw Dw Dw Dw y
+text The right one: case 10.
+match 10-R
+wait 0.5
+text Red: all empty? Yes.|Orange goes up, purple comes down.
+speed 1.2
+do r
+wait 1
+alone
+board 1 green
+text Green again. We turn Dw|until the tile that came down shows in front.
+speed 0.6
+do Dw Dw
+nofit 3-L
+text Case 3, the mirror?|No: the purple slot is occupied.
+wait 1
+text Case 4, the mirror, fits.|After case 10, case 4 brings this tile up again.
+match 4-L
+wait 0.5
+speed 0.8
+do Fw' d' Fw
+alone
+board 1 green
+text One is left. Nothing on this side. The next one.
+speed 0.5
+do Dw Dw Dw Dw y Dw Dw Dw
+text It lies across: case 6.|Cyan: free? Red: all empty? Both yes.
+match 6-R
+wait 0.5
+speed 0.8
+do Rw f' Rw'
+alone
+text All 8 tiles are up.
+wait 1
+
+title Cube 6: the rarest case
+show step2 adv1-6
+alone
+board 1 green
+text Cube 6. Five tiles are down.
+outline tiles down
+wait 1
+text Nothing fits on the first side. The next one.
+speed 0.5
+do Dw Dw Dw Dw y
+text A tile lies flat on yellow, and the opposite is free.|Case 8: all the checks are yes.
+match 8-R
+wait 0.5
+speed 1
+do r
+alone
+board 1 green
+text One is up, four are left.|One Dw, and all four show in front.
+speed 0.6
+do Dw
+outline tiles down
+wait 1
+text Two lie across, two lie flat on white.|They are in each other's way.
+wait 0.7
+nofit 4-R
+text Case 4? No: a long tile lies in a red outline.
+wait 1
+nofit 6-R
+text Case 6? No: a long tile lies in a red outline.
+wait 1
+nofit 7-R
+text Case 7? No: the purple slot is occupied.
+wait 1
+alone
+text It is the same on every side. No green case fits.|And no tile stands, so blue doesn't fit either.
+speed 0.35
+do Dw Dw Dw y Dw Dw Dw Dw y Dw Dw Dw Dw y Dw Dw Dw Dw y
+board 1 grey
+text Grey. No tile lies flat on yellow, so not case 10.
+speed 0.6
+do Dw
+text A tile lies across: case 11, the rarest one.|There is nothing to check.
+match 11-R
+wait 0.5
+text Nothing goes up. The tile only turns.
+speed 0.8
+do Lw2 Dw2 Lw Dw2 Lw2
+alone
+board 1 green
+text Green again. One Dw, and look:|now a tile lies flat on white, with nothing in its way.
+speed 0.6
+do Dw
+text Case 4.|Cyan: free? Red: all empty? Both yes.
+match 4-R
+wait 0.5
+speed 0.8
+do Fw d Fw'
+alone
+board 1 green
+text Green again. The next tile, at once:|case 4, the mirror.
+match 4-L
+wait 0.5
+do Fw' d' Fw
+alone
+board 1 green
+text Two are left. Nothing on this side. The next one.
+outline tiles down
+speed 0.5
+do Dw Dw Dw Dw y Dw Dw
+text A tile stands, and both slots are free:|case 1, the mirror. All three checks are yes.
+match 1-L
+wait 0.5
+speed 0.8
+do Dw2 l2
+alone
+text And again two tiles go up at once.|All 8 tiles are up.
+wait 1
+
+title What to remember
+board off
+note boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/#step2
+text Blue and grey don't bring you nearer at once.|They change the cube, so that a green case fits again.
+wait 1
+text After case 9 or 11, look at all the tiles,|not only at the one that turned.
+wait 1
+text After case 10, look for the purple tile, flat on white.|It goes up again with case 4.
+wait 1
+text And after every case, start again with green.
+wait 3
