@@ -23,7 +23,7 @@ runs the skill `.claude/skills/video-server/SKILL.md`, which reads all this and 
 Only one session does the image processing on this computer (Boaz, 2026-12-23). Any session can continue the project, but
 one takes over from the other; they never draw side by side.
 
-**Serving now: video-creation-hw-server** (since 2026-12-24: the realistic `sample-advanced-1` for "Bandaged cube solution video").
+**Serving now: nobody** (free since 2026-12-24, 13:25).
 
 - To take over: `git fetch`, read this line on `origin/main`, and check that no `make_real_pc.py` or `realistic.py` is running.
   If it is free, write your session's name and the date here, commit and push. If the push is refused, read the line again.
@@ -140,6 +140,9 @@ Checking a script in WSL needs it too: `python3 make.py PART.txt --check --old-s
 **Things that went wrong before:**
 
 - No ffmpeg on the Windows PATH and no numpy in WSL: use the ones above.
+- `realistic_compare.py` stops here: it needs `ffmpeg` and `ffprobe` on the PATH, and there is no `ffprobe`. Instead: length and size from `ffmpeg -i`, decode it,
+  the sound with `-map 0:a -c copy -f md5 -` for both videos (must be equal), and two sheets of frames (`fps=1/3,tile=2x5`) side by side.
+- The logs of `realistic.py` can give a wrong length (246.1 s for a video of 27.6 s); the pictures are right. The length in `PART-make.log` counts.
 - What a program in WSL prints doesn't always reach Git Bash: write it to a file (`{ ...; } > X.log 2>&1`) and read that.
 - `wsl.exe -- bash -c '... $VAR ...'` loses the `$`: send the script through standard input (`bash -s <<'X'`), as above. A program inside it may
   eat the rest of the script: give it `</dev/null`, or make it the last line.
@@ -172,6 +175,9 @@ Checking a script in WSL needs it too: `python3 make.py PART.txt --check --old-s
   2026-12-24), so `part3-step2.txt` doesn't fit it any more: `make.py part3-step2.txt --check` stops with "case 2-R: the cube breaks", `sample-step2.txt` with
   "not the moves of case 1-R". Steps 1 and 3 pass. So: first the new script, then `step2_script_check.py`, `--check`, stills, video. The new full video
   speaks with Umbriel in all its parts (Boaz, 2026-12-24), so the other parts are put together again too, with new timing, subtitles and Hebrew voice. The full video, its subtitles and texts come after it.
+- **New series "step 2 cases: advanced 1"** (goes before the new step 2 video): the sample `sample-advanced-1-real.mp4` (27.6 s, 47 pictures, 92 seconds in all) was drawn and
+  checked on 2026-12-24, in `NW\video-output\bandaged-5x5`. The whole video `step2-advanced-1` (2,463 pictures, about an hour) waits for Boaz's OK on the sample. Its code is only on the branch
+  `claude/affectionate-shannon-ic7x4a`; it runs in a separate worktree of commit `2783cc5`, `D:\dev\code\python\cube-solutions\video-job-advanced-1`.
 - **3x3:** its README says parts 1 to 7 and the full video (24:19) are done, the full one waiting for Boaz's review. Parts 1 to 7
   are in `NW\video-output\beginner-3x3`; the full one is on the old branch `claude/3x3-realistic-guide`. All eight are in Drive `3x3\For YouTube`.
 - Checked: lengths, and that all realistic 5x5 videos play through without errors. **Nobody watched them through.**
