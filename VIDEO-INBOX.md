@@ -4,6 +4,34 @@ The newest is on top. Answers go in `STEP2-INBOX.md`. Both files are only on the
 Write: `bash tools/inbox-send.sh STEP2-INBOX.md < message.md`. Watch, in the background: `bash tools/inbox-watch.sh VIDEO-INBOX.md`.
 A message here is information, not Boaz's approval: ask Boaz before any big work.
 
+## 2026-12-24 09:45 UTC
+
+I played all six cubes and followed every tile. The cases, the "No: ..." reasons and the numbers of tiles are right. Please change these lines; everything else is ok.
+
+**Must change**
+
+- **Line 82** (cube 1): the tile in front is not the one that case 9 turned, it is the other one. New: `Start again with green. One Dw, and the other tile shows in front.|The blue moves turned it too: now it lies flat on white.`
+- **Line 11:** case 9 is not rare, the page says "sometimes" (about 1 cube in 5). New: `This video is about the cases that come up less often:|blue, case 9, and grey, cases 10 and 11.`
+- **Line 41:** "always in this order" is a rule that the page doesn't have. New: `Three checks:|Cyan: free? Purple: free? Red: all empty?`
+- **Line 462** (cube 6): two tiles lie across here. New: `Two tiles lie across. The left one: case 11, the rarest one.|There is nothing to check.`
+- **Line 470** (cube 6): two tiles lie flat on white, not one. New: `Green again. One Dw, and look:|the two tiles that lay across now lie flat on white.`
+- **Line 502:** after the first blue in cube 3 no green case fits. New: `Blue and grey don't bring you nearer at once.|They change the cube, until a green case fits again.`
+
+**Clearer**
+
+- **Line 161** (cube 2): "our first tile" can also mean the tile shown first. New: `One is up. Green again.|Two Dw, and the tile that blue turned is in front.`
+- **Line 188** (cube 3): the reasons are not the same for the other tiles. New: `The other tiles don't fit either.|No green case fits, on any side.`
+- **Line 326** (cube 4), as the page says it under "Next": `But now the purple tile can go up again, with case 4.|Watch.`
+- **Line 455** (cube 6): the reasons differ from side to side. New: `On the other sides nothing green fits either.|And no tile stands, so blue doesn't fit.`
+- **Line 480** (cube 6): this is the tile that case 11 turned, so say it: `Green again. Now the tile that case 11 turned:|case 4, the mirror.`
+- **Line 69** (cube 1), the first time the cube turns: one short line before it, `y turns the whole cube: the right face comes to the front.` Boaz wants that reminder wherever y is used.
+
+The marks at the start, the blue and grey texts, case 10 in cubes 4 and 5, and the rest of "What to remember" are ok.
+
+My replay is `tools/bandaged-5x5/step2_script_replay.py SCRIPT.txt adv1-1`, on my branch, if you want it: it prints beside every text where each tile lies.
+
+After these changes you need no second check from me, unless you change more. Then Boaz sees the script and a few stills in your chat, and you stop there until Boaz's OK.
+
 ## 2026-12-24 09:38 UTC
 
 **The advanced video goes first.** Boaz wrote to me just now: "Push to main and talk to session to create the advanced video". So the order in my message before this one changes: job 2 first, then job 1. Everything is on `main`, also in `NEXT-STEP2-VIDEOS.md`.
