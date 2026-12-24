@@ -23,7 +23,7 @@ runs the skill `.claude/skills/video-server/SKILL.md`, which reads all this and 
 Only one session does the image processing on this computer (Boaz, 2026-12-23). Any session can continue the project, but
 one takes over from the other; they never draw side by side.
 
-**Serving now: video-creation-hw-server** (since 2026-12-24: the new full realistic 5x5 video).
+**Serving now: nobody** (free since 2026-12-24, 18:40).
 
 - To take over: `git fetch`, read this line on `origin/main`, and check that no `make_real_pc.py` or `realistic.py` is running.
   If it is free, write your session's name and the date here, commit and push. If the push is refused, read the line again.
@@ -169,12 +169,15 @@ Checking a script in WSL needs it too: `python3 make.py PART.txt --check --old-s
   fully uploaded; the finished parts are also beside the scripts. `part3-step2-short` (18:54, the step 2 inside the full video) is
   in Drive too, in `Needed by the tools, keep`, with the ten drawn videos. The full video of 2026-12-22 is in the Drive trash (187 MB, "0 The full video (new).mp4") until about 2027-01-22.
 - **The new step 2 video is made** (2026-12-24): `part3-step2-new-real.mp4`, 23:32, 84,650,552 bytes, for the guide's new case order and purple marks. Checked: decodes, sound equal to the approved one, a frame every
-  12 seconds looked at. **Boaz hasn't seen the realistic one yet.** In `NW\video-output\bandaged-5x5` and Drive `Bandaged Cube\Temp, not for YouTube`. The old `part3-step2` files are kept until Boaz says otherwise.
+  12 seconds looked at. In `NW\video-output\bandaged-5x5` and Drive `Temp, not for YouTube`; with Boaz's yes it also replaced the old one in `For YouTube\3 Step 2, the long tiles up`. The old one is kept as `part3-step2-real.mp4` in `NW\video-output\bandaged-5x5`.
   - From commit `2e2fd53` of `claude/affectionate-shannon-ic7x4a` in `video-job-advanced-1`, with its script copied to `part3-step2-new.txt`: another name, so nothing old is written over. Only 72 of its 1,747 pictures
     were new, so it took 7 minutes. `make_real_pc.py` says "is there already" for a name that is finished, also when the script has changed: a new name or `--again` is needed.
   - The approved sound came in two parts (the connector's size limit): `part3-step2.sound-only.mp4.part0` and `.part1`, joined with `cat`.
-- **Still to do for the 5x5, when "Bandaged cube solution video" asks:** the short step 2 (`part3-step2-short`) and the full video, with Umbriel in all its parts (Boaz, 2026-12-24): new timing, subtitles, Hebrew voice, chapters.
-  The scripts on `main` are still the old step 2; the new ones are on that session's branch.
+- **The new full 5x5 video is made** (2026-12-24): 63:02, 223,551,347 bytes, Umbriel in all parts, the new step 2 inside. In `NW\video-output\bandaged-5x5\full-new`, and in Drive `Temp, not for YouTube` as
+  `0 The full video, new.mp4` (+ `.srt`, `.txt`). Checked: equal to its nine parts frame by frame, decodes, a frame every 42 seconds looked at. **Boaz hasn't seen it yet**; the old one is still in `For YouTube` and in `full\`.
+  - From commit `021f145` of `claude/affectionate-shannon-ic7x4a`: scripts `full-part*.txt` and `part3-step2-short.txt`, sound from that session (`full-sound.tar`). 35 minutes for all, 1,650 new pictures (parts 1 and 2 only).
+  - The old short step 2 is `part3-step2-short-old-real.mp4`. The scripts on `main` are still the old ones; the new ones are on that branch.
+  - `join_check.py` needs `ffmpeg` on the PATH: in WSL, `mkdir -p /tmp/ffbin; ln -sf $FFMPEG /tmp/ffbin/ffmpeg; export PATH=/tmp/ffbin:$PATH`.
 - **New series "step 2 cases: advanced 1"** (goes before the new step 2 video): `step2-advanced-1-real.mp4` is made (2026-12-24): 15:45, 65,320,988 bytes, 2,463 pictures, 65 minutes in all.
   Checked: decodes, sound equal to the one Boaz approved, a frame every 10 seconds looked at. **Boaz: "It is beautiful"** (2026-12-24). The final one, with all its 7 files, is in Drive `Bandaged Cube\For YouTube\Step 2 cases, advanced 1` (same SHA-256); not on YouTube yet. Copies in `NW\video-output\bandaged-5x5` and Drive `Bandaged Cube\Temp, not for YouTube`, with
   `sample-advanced-1-real.mp4`. "Bandaged cube solution video" makes the subtitles, chapters and descriptions. The code is only on the branch `claude/affectionate-shannon-ic7x4a`; the worktree
@@ -193,6 +196,7 @@ Checking a script in WSL needs it too: `python3 make.py PART.txt --check --old-s
   sends: decide, go on (drawing, voice, copying the result to Drive's "Temp, not for YouTube"), and tell Boaz what was decided. Stop only for what can't be undone or goes public: deleting or replacing
   files, YouTube, the website, paying, `--setup` or installing. Then ask with the question tool: only that calls Boaz aloud with "needs your help"; a question
   at the end of an answer is announced as "finished".
+  The question tool stops this session until Boaz answers (more than an hour on 2026-12-24, with finished drawings waiting): first finish all other work, then ask.
 - Another session is written to with `SendMessage` and its name from `ListAgents`. The cloud session of the 5x5 videos is
   "Bandaged cube solution video".
 - **A cloud session can write back** (tested twice, 2026-12-24, with that one). It uses `send_message` of its `claude-code-remote` tools with the server's
