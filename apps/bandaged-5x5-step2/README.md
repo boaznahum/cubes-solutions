@@ -24,7 +24,7 @@ python3 test/cube_model.py                # the app's cube = the guide's model.p
 python3 test/stress.py SEED N OUT.txt     # the solution on N random cubes; a referee checks after every case (big runs: the watcher)
 python3 test/stress.py broken             # is that test strict? Spoiled pages must be caught
 python3 test/photos.py DIR or six photos  # the photo reader (DIR: from tools/bandaged-5x5/video/tap_page_photos.py)
-NODE_PATH=$(npm root -g) node test/browser.cjs [OUTDIR] [six photos]     # the whole page, phone size
+NODE_PATH=$(npm root -g) node test/browser.cjs [OUTDIR] [six photos]     # the whole page, phone size (PART=1..4: a part)
 node test/light.mjs [six photos, raw]      # the same photos in other light: warm, cold, dark, bright
 ```
 

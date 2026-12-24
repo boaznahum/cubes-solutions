@@ -1,5 +1,7 @@
 // Turns the solution (engine.js) into steps for the reader. Every step: what is said, what to turn, what to see.
 // acts: in order, a sentence, or {move, say}: the sentence first, and when it is over the turn.
+// tries: the cases to look at, one by one: its name while its outlines (all) fade in, time to look, then the answer (say, with marks: what decides it).
+// open: the outlines before the first case, only the orange tile.
 // Two ways. "learn" walks the recipe stop by stop, also where nothing fits. "quick" goes straight to the case that fits.
 import { search } from './engine.js';
 import { UP } from './cube.js';
@@ -17,6 +19,7 @@ export const SAY = {
   empty: 'No long tile that is down shows in front.',
   source: 'A tile that is down shows in front: orange.',
   another: 'Another tile that is down shows in front.',
+  look: n => `Look at case ${n}.`,
   no: n => `Case ${n} doesn't fit.`,
   cyanFull: 'A tile stands in the cyan slot.',
   purpleFull: 'A tile stands in the purple slot.',
@@ -92,10 +95,10 @@ export function script(start, cases, way) {
       const seen = [...new Set(s.tried.map(t => t.source))];
       seen.forEach((source, k) => {
         const mine = s.tried.filter(t => t.source === source), last = mine[mine.length - 1];
-        const tries = mine.filter(t => !t.found.fits).map(t => ({ say: [SAY.no(t.number), reason(t)], marks: marks(t.picture, t.found.red), line: { ok: false, text: `Case ${t.number}: ${reason(t)}` } }));
+        const tries = mine.filter(t => !t.found.fits).map(t => ({ number: t.number, say: [SAY.no(t.number), reason(t)], all: marks(t.picture, t.picture.red), marks: marks(t.picture, t.found.red), line: { ok: false, text: `Case ${t.number}: ${reason(t)}` } }));
         const words = [...(k ? [] : acts), k ? SAY.another : SAY.source], name = k ? 'Another tile in front' : title;
         if (last.found.fits) show({ fit: last }, words, tries, place, name);
-        else step({ title: name, acts: words, tries, place, lines: tries.map(t => t.line), marks: marks(mine[0].picture) });
+        else step({ title: name, acts: words, tries, place, lines: tries.map(t => t.line), open: marks(mine[0].picture), marks: marks(mine[0].picture) });
       });
     });
     else {
@@ -113,7 +116,7 @@ export function script(start, cases, way) {
   function named(f) { const c = cases.find(x => x.number === f.number); return { number: c.number, title: c.title, colour: c.colour, picture: f.picture }; }
   function show(s, acts, tries, place, title) {
     const c = named(s.fit), all = marks(c.picture, c.picture.red);
-    const yes = { say: [SAY.yes(c.number), SAY.title(c.title)], marks: all };
-    step({ title, acts, tries: [...tries, yes], place: { ...place, number: c.number, name: c.title }, lines: [...tries.map(t => t.line), { ok: true, text: `Case ${c.number} fits: ${c.title}` }, ...checks(s.fit).map(x => ({ ...x, small: true }))], marks: all });
+    const yes = { number: c.number, all, say: [SAY.yes(c.number), SAY.title(c.title)], marks: all };
+    step({ title, acts, tries: [...tries, yes], place: { ...place, number: c.number, name: c.title }, lines: [...tries.map(t => t.line), { ok: true, text: `Case ${c.number} fits: ${c.title}` }, ...checks(s.fit).map(x => ({ ...x, small: true }))], open: marks(c.picture), marks: all });
   }
 }

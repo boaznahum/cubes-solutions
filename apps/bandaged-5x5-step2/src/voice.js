@@ -7,16 +7,16 @@ export class Voice {
     this.audio.src = 'data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQIAAAAAAA=='; this.audio.play().catch(() => {});
     if (window.speechSynthesis) speechSynthesis.speak(new SpeechSynthesisUtterance(''));
   }
-  stop() { this.run++; this.audio.pause(); if (window.speechSynthesis) speechSynthesis.cancel(); }
+  stop() { this.run++; if (this.cut) this.cut(); this.audio.pause(); if (window.speechSynthesis) speechSynthesis.cancel(); }
 
   async say(list) {
     this.stop();
-    const run = this.run;
+    const run = this.run, cut = new Promise(r => { this.cut = r; });
     for (const text of list) {
       this.onSentence(text);
       const least = new Promise(r => setTimeout(r, this.on ? 0 : 900 + text.length * 45));      // no voice: time to read the subtitle
-      if (this.on) { if (!this.clips[text] || !(await this.clip(this.clips[text])) && run === this.run) await this.phone(text); }
-      await least;
+      if (this.on) { if (!this.clips[text] || !(await this.clip(this.clips[text])) && run === this.run) await Promise.race([this.phone(text), cut]); }
+      await Promise.race([least, cut]);
       if (run !== this.run) return false;
     }
     return true;

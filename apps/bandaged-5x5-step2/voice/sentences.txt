@@ -20,6 +20,17 @@ ef8b668807.m4a	The green face is in front now.	The green face is in front now.
 931a08d2b1.m4a	No long tile that is down shows in front.	No long tile that is down shows in front.
 fb72f6ca9f.m4a	A tile that is down shows in front: orange.	A tile that is down shows in front: orange.
 21822ed912.m4a	Another tile that is down shows in front.	Another tile that is down shows in front.
+1f4752c793.m4a	Look at case 1.	Look at case 1.
+b62cc02079.m4a	Look at case 2.	Look at case 2.
+ad60e01cdf.m4a	Look at case 3.	Look at case 3.
+efced3f698.m4a	Look at case 4.	Look at case 4.
+602d5d286d.m4a	Look at case 5.	Look at case 5.
+ca6544e812.m4a	Look at case 6.	Look at case 6.
+a57dacc6d8.m4a	Look at case 7.	Look at case 7.
+833850b069.m4a	Look at case 8.	Look at case 8.
+5289c5cc5b.m4a	Look at case 9.	Look at case 9.
+29b9ef31c1.m4a	Look at case 10.	Look at case 10.
+07d848c2bd.m4a	Look at case 11.	Look at case 11.
 ddf047e199.m4a	Case 1 doesn't fit.	Case 1 doesn't fit.
 ca6d7f1cd8.m4a	Case 2 doesn't fit.	Case 2 doesn't fit.
 5fe926dc97.m4a	Case 3 doesn't fit.	Case 3 doesn't fit.

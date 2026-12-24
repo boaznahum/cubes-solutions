@@ -61,7 +61,7 @@ export class Drawing {
     }
     g.globalAlpha = 1;
     this.solid(cube, turning);
-    for (const c of ['red', 'purple', 'cyan', 'orange']) for (const m of marks) if (m.colour === c) this.outline(m.place, c);
+    for (const c of ['red', 'purple', 'cyan', 'orange']) for (const m of marks) if (m.colour === c) { g.globalAlpha = m.alpha ?? 1; this.outline(m.place, c); g.globalAlpha = 1; }
     const dark = matchMedia('(prefers-color-scheme: dark)').matches;
     g.fillStyle = dark ? '#b9b7ae' : '#6b6a64'; g.font = `${.62 * this.s}px system-ui, sans-serif`; g.textAlign = 'center';
     for (const [t, p] of [['left', [-7.1, 3.1, -.6]], ['back', [-.6, 3.1, -7.1]], ['front', [-3.7, -4.2, 2.5]], ['right', [2.5, -4.2, -3.7]], ['bottom', [3.2, -7.1, 3.2]]]) g.fillText(t, ...this.at(p));
@@ -84,6 +84,18 @@ export class Drawing {
     }
   }
   stop() { this.run++; }
+
+  /** The outlines `more` fade in slowly; `marks` are there already. Resolves true when they are all there. */
+  async fade(cube, marks, more, ms) {
+    const run = ++this.run, t0 = performance.now(), there = new Set(marks.map(m => m.place + m.colour)), come = more.filter(m => !there.has(m.place + m.colour));
+    for (let f = 0; f < 1;) {
+      f = Math.min(1, (performance.now() - t0) / ms);
+      this.show(cube, [...marks, ...come.map(m => ({ ...m, alpha: f }))]);
+      await new Promise(r => setTimeout(r, 30));
+      if (run !== this.run) return false;
+    }
+    return true;
+  }
 
   /** Plays moves one after the other from `cube`; before(move, i) is called as each starts. Resolves true when it reached the end. */
   async play(cube, moves, before = () => {}, slow = 1) {

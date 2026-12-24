@@ -122,17 +122,22 @@ async function begin(cube, from = 0) {
   start = cube; steps = script(start, cases, way); at = Math.min(from, steps.length - 1);
   screen('guide'); go(at);
 }
-function paint(s) {
-  document.querySelectorAll('[data-way]').forEach(b => b.setAttribute('aria-pressed', b.dataset.way === way));
+/** The line at the top: the colour, and the case that fits (told: it has been said) or the hold. */
+function where(s, told) {
   const w = $('where'), p = s.place;
   w.replaceChildren();
-  if (p) { const b = document.createElement('b'); b.className = p.colour; b.textContent = p.colour; w.append(b, p.number ? ` Case ${p.number}: ${p.name}` : ` Front face ${p.side + 1} of 4 · Dw position ${p.dw + 1} of 4`); }
+  if (p) { const b = document.createElement('b'); b.className = p.colour; b.textContent = p.colour; w.append(b, p.number && told ? ` Case ${p.number}: ${p.name}` : ` Front face ${p.side + 1} of 4 · Dw position ${p.dw + 1} of 4`); }
+}
+function paint(s, told = true) {
+  document.querySelectorAll('[data-way]').forEach(b => b.setAttribute('aria-pressed', b.dataset.way === way));
+  const p = s.place;
+  where(s, told);
   title(s);
   $('lines').replaceChildren(...s.lines.map(l => { const li = document.createElement('li'); li.textContent = l.text; if (l.ok !== undefined) li.dataset.ok = l.ok; if (l.small) li.className = 'small'; return li; }));
   // tap a case that doesn't fit: its outlines again
   (s.tries || []).forEach((t, i) => { const li = $('lines').children[i]; if (li && t.line) { const b = document.createElement('button'); b.className = 'case'; b.textContent = li.textContent; b.onclick = () => { halt(); outlines(s, i); }; li.replaceChildren(b); } });
   const m = $('more'); m.replaceChildren();
-  if (p && p.number) { const a = document.createElement('a'); a.href = `../../guides/bandaged-5x5/#step2-p${p.number}`; a.target = '_blank'; a.textContent = `Case ${p.number} in the guide`; m.append(a); }
+  if (p && p.number && told) { const a = document.createElement('a'); a.href = `../../guides/bandaged-5x5/#step2-p${p.number}`; a.target = '_blank'; a.textContent = `Case ${p.number} in the guide`; m.append(a); }
   if (s.done) { const a = document.createElement('a'); a.href = '../../guides/bandaged-5x5/#step3'; a.textContent = 'Go on with step 3'; m.append(a); }
   $('back').disabled = !at; $('next').disabled = !!s.end;
   $('sound').textContent = voice.on ? 'Turn the voice off' : 'Turn the voice on';
@@ -143,39 +148,57 @@ function title(s, now = s.at) {
   if (!s.sequence) { h.textContent = s.title; return; }
   s.sequence.forEach((m, i) => { const e = document.createElement('span'); e.textContent = m; e.className = i === now ? 'now' : 'seq'; h.append(e, ' '); });
 }
-/** Shows step i. One thing after the other: a sentence, then the turn it speaks of, then the next sentence. The outlines come after the
- *  last turn. A step with nothing to do goes on by itself. */
+// a case: its outlines start to fade in at the words "case 2" of "Look at case 2"; time to find them on the cube; time to take in the answer
+const WORD = 450, FADE = 2000, LOOK = 2000, AFTER = 1200;
+// Pause holds the step where it is: the sentence is said again when the reader goes on
+let paused = false, holds = 0, release = () => {}, gate = Promise.resolve();
+function hold() { paused = true; holds++; gate = new Promise(r => { release = r; }); voice.stop(); $('pause').textContent = 'Go on'; }
+function free() { paused = false; release(); }
+
+/** Shows step i. One thing after the other: a sentence, then the turn it speaks of, then the next sentence. Then the cases, one by one:
+ *  "Look at case 2" while its outlines fade in, time to look, the answer. A step with nothing to do goes on by itself. */
 async function go(i, done = 0) {               // done: turns of this step that the reader has made already
-  at = i; busy = true; keep();
-  const s = steps[i], mine = ++go.run, on = () => mine === go.run, moves = s.turn.length;
+  free(); at = i; busy = true; keep();
+  const s = steps[i], mine = ++go.run, on = () => mine === go.run, moves = s.turn.length, open = s.open || s.marks, tries = s.tries || [];
+  const speak = async list => { for (const t of list) while (true) { await gate; if (!on()) return false; const h = holds, ok = await voice.say([t]); if (!on()) return false; if (ok) break; if (h === holds) return false; } return true; };
+  const wait = async ms => { for (let t = 0; t < ms; t += 100) { await gate; if (!on()) return false; await new Promise(r => setTimeout(r, 100)); } await gate; return on(); };
   let cube = s.cube.copy().turn(s.turn.slice(0, done).join(' ')), acts = s.acts;
   if (done) { let n = 0; acts = acts.slice(acts.findIndex(a => a.move && ++n === done) + 1); }
-  drawing.stop(); paint(s); $('pause').textContent = 'Pause';
-  drawing.show(cube, done < moves ? [] : s.marks);
+  drawing.stop(); paint(s, !tries.length); $('pause').textContent = 'Pause';
+  const lines = [...$('lines').children];
+  if (tries.length) lines.forEach(li => { li.hidden = true; });     // the answers come when they are said
+  drawing.show(cube, done < moves ? [] : open);
   for (const a of acts) {
     if (a.move && s.together) title(s, done);
-    if (!(await voice.say([a.say || a])) || !on()) return;
+    if (!(await speak([a.say || a]))) return;
     if (!a.move) continue;
     if (!(await drawing.play(cube, [a.move])) || !on()) return;
     cube = cube.copy().turn(a.move);
-    if (++done === moves) { drawing.show(s.after, s.marks); if (s.together) title(s); }
+    if (++done === moves) { if (s.together) title(s); if (!(await drawing.fade(s.after, [], open, 600)) || !on()) return; }
   }
-  for (const [k, t] of (s.tries || []).entries()) { outlines(s, k); if (!(await voice.say(t.say)) || !on()) return; }
+  for (const [k, t] of tries.entries()) {
+    if (k) drawing.show(s.after, open);
+    const [said, there] = await Promise.all([speak([SAY.look(t.number)]), wait(WORD).then(ok => ok && drawing.fade(s.after, open, t.all, FADE))]);
+    if (!said || !there || !(await wait(LOOK))) return;
+    if (t.line) lines[k].hidden = false; else { lines.forEach(li => { li.hidden = false; }); where(s, true); }
+    outlines(s, k);
+    if (!(await speak(t.say)) || (k < tries.length - 1 && !(await wait(AFTER)))) return;
+  }
   busy = false; $('pause').textContent = 'Repeat';
   if (!s.wait && !s.end) { await new Promise(r => setTimeout(r, 700)); if (on() && !busy) go(i + 1); }
 }
 go.run = 0;
 /** The outlines of one of the cases that were tried in this step, and its line. */
 function outlines(s, k) { drawing.show(s.after, s.tries[k].marks); [...$('lines').children].forEach((li, i) => li.classList.toggle('now', i === k && !!s.tries[k].line)); }
-function halt() { go.run++; busy = false; voice.stop(); drawing.stop(); drawing.show(steps[at].after, steps[at].marks); title(steps[at]); $('pause').textContent = 'Repeat'; }
+function halt() { go.run++; busy = false; free(); voice.stop(); drawing.stop(); paint(steps[at]); drawing.show(steps[at].after, steps[at].marks); title(steps[at]); $('pause').textContent = 'Repeat'; }
 $('next').onclick = () => { if (at < steps.length - 1) go(at + 1); };
 $('back').onclick = () => { if (at) go(at - 1); };
-$('pause').onclick = () => (busy ? halt() : go(at));
+$('pause').onclick = () => { if (!busy) go(at); else if (paused) { $('pause').textContent = 'Pause'; free(); } else hold(); };
 $('sound').onclick = () => { voice.on = !voice.on; go(at); };
 // lost: compare with how the cube should look, turn by turn backwards, and go on from there
-let past = [], where = 0;
+let past = [], back = 0;
 function compare(k) {
-  where = k;
+  back = k;
   const { step, done, cube } = past[k], last = done ? steps[step].turn[done - 1] : null;
   screen('lost');
   $('lostHold').textContent = `The yellow face on top, the ${NAMES[cube.colours.F33]} face in front.`;
@@ -184,9 +207,9 @@ function compare(k) {
   new Drawing($('lostCube')).show(cube);
 }
 $('lostBtn').onclick = () => { halt(); past = history(steps, at); compare(0); };
-$('lostNo').onclick = () => compare(where + 1);
+$('lostNo').onclick = () => compare(back + 1);
 $('lostYes').onclick = () => {
-  const { step, done } = past[where];
+  const { step, done } = past[back];
   screen('guide');
   if (done < steps[step].turn.length) go(step, done);                 // the rest of its turns
   else { at = step; keep(); paint(steps[at]); halt(); $('subtitle').textContent = 'Press Next to go on.'; }

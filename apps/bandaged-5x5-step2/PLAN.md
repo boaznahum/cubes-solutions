@@ -34,11 +34,16 @@ The photos are read once; after that the app counts on every turn being made. So
 - A face is called a "face", not a "side": "The blue face is in front now."
 - The voice comes first, then the turn it speaks of. Never both at once.
 - "Start again": the first step again, with the same cube.
-- Ready cubes to choose from, difficult ones too, so that one can watch a solution without photos. In the 34,000 cubes of the watcher's run no cube needed a blue and a grey case in one solve, and the mirror of case 11 never came up.
+- Ready cubes to choose from, difficult ones too, so that one can watch a solution without photos. In the 34,000 cubes of the watcher's run no cube needed a blue and a grey case in one solve, and the mirror of case 11 never came up. `build/all_colours.mjs` went backwards from the grey ones and found cubes with all three colours; one is in the list.
+
+Second review, the same day:
+
+- Each case is introduced: "Look at case 2" while its outlines slowly fade in, about 2 seconds to find them on the cube, and only then the answer. The answer isn't on the screen before it is said.
+- Pause holds everything where it is; "Go on" says the last sentence again and continues.
 
 ## Still to do
 
-- Recorded voice (Umbriel): the clips are in Google Drive, "Needed by the tools, keep" (89, and 8 newer ones that say "face"). They go in `voice/` when Boaz agrees; until then the phone's own voice speaks.
+- Recorded voice (Umbriel): the clips are in Google Drive, "Needed by the tools, keep" (three zips: 89, 8 that say "face", 11 "Look at case"; `node build/voice_list.mjs index` picks the ones in use). They go in `voice/` when Boaz agrees; until then the phone's own voice speaks.
 - Try it on Boaz's iPhone, with new photos in other light.
 - More photo tests with the realistic drawn pictures (`tools/bandaged-5x5/video/real3d.py`).
 - Hebrew. A link from the guide's step 2.

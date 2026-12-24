@@ -1,7 +1,7 @@
 // The whole page in a phone-size browser.  NODE_PATH=$(npm root -g) node test/browser.cjs [OUTDIR for pictures] [six photos, JPG]
 // A ready cube goes to the end in both ways, and voice and turns come one after the other; with photos: they are read, checked by the reader, and guided to the end.
 const { chromium, devices } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path');
-// APP=DIR: another copy of the page (build/preview.py).
+// PART=1..4: only that part, so that they can run at the same time (4: the photos). APP=DIR: another copy of the page (build/preview.py).
 const own = path.join(__dirname, '..'), APP = process.env.APP || own, root = APP === own ? path.join(own, '../..') : APP, [out, ...photos] = process.argv.slice(2), TYPE = { html: 'text/html', js: 'text/javascript', css: 'text/css', svg: 'image/svg+xml', json: 'application/json' };
 const server = http.createServer((q, r) => {
   let f = path.join(root, decodeURIComponent(q.url.split('?')[0])); if (f.endsWith('/')) f += 'index.html';
@@ -24,37 +24,55 @@ const server = http.createServer((q, r) => {
   let clips; await p.route('**/voice/*.m4a', r => r.fulfill({ contentType: 'audio/wav', body: wav }));
   await p.addInitScript(() => { window.byPhone = []; const s = speechSynthesis.speak.bind(speechSynthesis); window.played = 0; const pl = HTMLMediaElement.prototype.play; HTMLMediaElement.prototype.play = function () { if (!this.src.startsWith('data:')) window.played++; return pl.call(this); }; speechSynthesis.speak = u => { if (u.text) window.byPhone.push(u.text); s(u); }; });
   const choose = async n => { await p.click('#choose'); await p.waitForSelector('#list button'); if (n === undefined) await shot('B-bank'); await p.locator('#list button').nth(n || 0).click(); await p.waitForSelector('#guide:not([hidden])'); };
-  await p.goto(url); await shot('1-start');
-  await choose();
-  await p.waitForTimeout(400); await shot('2-first');
-  await p.waitForTimeout(2500); clips = await p.evaluate(() => window.played); console.log(`first step: ${clips} clips played, by the phone's voice: ${JSON.stringify(await p.evaluate(() => window.byPhone))}`);
-  if (fs.readFileSync(path.join(APP, 'voice/index.json'), 'utf8').length > 5 && (clips < 1 || (await p.evaluate(() => window.byPhone.length)))) errors.push('the clips are not used');
-  const seen = new Set();
-  for (let i = 0; i < 40 && seen.size < 3; i++) {
-    await p.click('#next'); const has = await p.locator('#lines li.small').count() ? 'fits' : await p.locator('#title.big').count() ? 'move' : 'look';
-    if (!seen.has(has)) { seen.add(has); if (has === 'move') await p.waitForTimeout(450); else await p.waitForTimeout(4200); await shot('3-' + has); }
+  const part = async n => { if (process.env.PART && process.env.PART !== n) return false; await p.goto(url); await p.evaluate(() => localStorage.clear()); await p.goto(url); return true; };
+  if (await part('1')) {
+    await shot('1-start');
+    await choose();
+    await p.waitForTimeout(400); await shot('2-first');
+    await p.waitForTimeout(2500); clips = await p.evaluate(() => window.played); console.log(`first step: ${clips} clips played, by the phone's voice: ${JSON.stringify(await p.evaluate(() => window.byPhone))}`);
+    if (fs.readFileSync(path.join(APP, 'voice/index.json'), 'utf8').length > 5 && (clips < 1 || (await p.evaluate(() => window.byPhone.length)))) errors.push('the clips are not used');
+    const seen = new Set();
+    for (let i = 0; i < 40 && seen.size < 3; i++) {
+      await p.click('#next'); const has = await p.locator('#lines li.small').count() ? 'fits' : await p.locator('#title.big').count() ? 'move' : 'look';
+      if (!seen.has(has)) { seen.add(has); if (has === 'move') await p.waitForTimeout(450); else await p.waitForTimeout(has === 'fits' ? 7500 : 4200); await shot('3-' + has); }
+    }
+    // lost: back to every earlier look, the right one is offered, and from there it still goes to the end
+    await p.click('#lostBtn'); await p.waitForTimeout(200); await shot('8-lost');
+    let back = 0; while (!(await p.locator('#lostNo').isDisabled())) { await p.click('#lostNo'); back++; }
+    await shot('8-lost-start'); console.log(`lost: ${back} turns back to the start`); if (!back) errors.push('lost: nothing to go back to');
+    await p.click('#lostYes'); await end('from the start again after being lost, step by step');
   }
-  // lost: back to every earlier look, the right one is offered, and from there it still goes to the end
-  await p.click('#lostBtn'); await p.waitForTimeout(200); await shot('8-lost');
-  let back = 0; while (!(await p.locator('#lostNo').isDisabled())) { await p.click('#lostNo'); back++; }
-  await shot('8-lost-start'); console.log(`lost: ${back} turns back to the start`); if (!back) errors.push('lost: nothing to go back to');
-  await p.click('#lostYes'); await end('from the start again after being lost, step by step');
-  // start again: the first step, the same cube
-  const first = await p.evaluate(() => JSON.parse(localStorage.getItem('bandaged-step2')).colours);
-  await p.click('#again'); await p.waitForTimeout(300); await shot('C-start-again');
-  const kept = await p.evaluate(() => JSON.parse(localStorage.getItem('bandaged-step2'))); if (kept.at !== 0 || JSON.stringify(kept.colours) !== JSON.stringify(first)) errors.push('start again');
-  await p.click('#restart'); const count = await p.evaluate(async () => (await (await fetch('cubes.json')).json()).length); await choose(count - 1); await end('the last ready cube, step by step');
-  await p.click('#restart'); await choose(3); await p.click('[data-way=quick]');
-  // one after the other: no turn while a sentence is said, no sentence while the cube turns
-  await p.evaluate(() => { window.both = 0; window.turns = 0; let saying = 0; const V = HTMLMediaElement.prototype, play = V.play; V.play = function () { saying++; const over = () => { saying--; this.removeEventListener('ended', over); this.removeEventListener('pause', over); }; this.addEventListener('ended', over); this.addEventListener('pause', over); return play.call(this); };
-    const c = document.querySelector('#cube').getContext('2d'), clear = c.clearRect.bind(c); let last = 0; c.clearRect = (...a) => { const now = performance.now(); if (now - last < 60) { window.turns++; if (saying > 0) window.both++; } last = now; clear(...a); }; });
-  await p.click('#next'); await p.waitForTimeout(9000); console.log('drawn while turning:', await p.evaluate(() => window.turns), 'of them while a clip played:', await p.evaluate(() => window.both)); if (clips && (await p.evaluate(() => window.both > 2 || !window.turns))) errors.push('voice and turn at the same time');
-  if (await p.locator('#next').isDisabled()) errors.push('too far');
-  await p.click('#next'); await p.waitForTimeout(6000); await shot('4-advanced');
-  await p.click('#next'); await p.waitForTimeout(300); await p.click('#lostBtn'); await p.click('#lostNo'); await p.click('#lostYes'); await p.waitForTimeout(300); await shot('9-rest-of-moves');
-  await p.reload(); await p.waitForSelector('#guide:not([hidden])'); await end('advanced, page opened again');
-  if (photos.length) {
-    await p.click('#restart'); const t = Date.now(); await p.setInputFiles('#files', photos);
+  if (await part('2')) {
+    // a case: its name while its outlines fade in, time to look, then the answer; and Pause holds it, Go on says the sentence again
+    await choose(1);
+    for (let i = 0; i < 60 && !(await p.locator('#lines li[hidden]').count()); i++) await p.click('#next');
+    await p.evaluate(() => { window.told = []; window.fades = []; const g = document.querySelector('#cube').getContext('2d'), alpha = Object.getOwnPropertyDescriptor(CanvasRenderingContext2D.prototype, 'globalAlpha'); Object.defineProperty(g, 'globalAlpha', { get() { return alpha.get.call(g); }, set(v) { if (v > 0 && v < 1 && v !== .3) window.fades.push([performance.now(), v]); alpha.set.call(g, v); } }); const s = document.querySelector('#subtitle'), note = () => window.told.push([Math.round(performance.now()), s.textContent, document.querySelectorAll('#lines li:not([hidden])').length]); new MutationObserver(note).observe(s, { childList: true }); });
+    await p.click('#pause'); const label = await p.textContent('#pause'); await p.waitForTimeout(1500); const quiet = await p.evaluate(() => window.told.length); await p.click('#pause');
+    if (label !== 'Go on' || quiet) errors.push(`pause: ${label}, ${quiet} sentences while paused`);
+    await p.waitForFunction(() => window.told.filter(t => t[1].startsWith('Look at case')).length && document.querySelector('#pause').textContent === 'Repeat', null, { timeout: 60000 });
+    const told = await p.evaluate(() => window.told), fades = await p.evaluate(() => window.fades), looks = told.map((t, i) => [t, told[i + 1]]).filter(([t]) => t[1].startsWith('Look at case'));
+    const fading = (t, n) => { const f = fades.filter(x => x[0] > t[0] && x[0] < n[0]); return f.length > 5 ? [f[0][0], f[f.length - 1][0]].map(x => +((x - t[0]) / 1000).toFixed(1)) : [99, 99]; };
+    console.log(looks.map(([t, n]) => `${t[1]} ${((n[0] - t[0]) / 1000).toFixed(1)} s later: ${n[1]} (outlines fade in from ${fading(t, n)[0]} to ${fading(t, n)[1]} s)`).join(' | '));
+    if (!looks.length || looks.some(([t, n]) => n[0] - t[0] < 4300 || fading(t, n)[0] > 1 || fading(t, n)[1] < 1.8 || fading(t, n)[1] > 3.5 || !n[1].startsWith(t[1].slice(8).replace('case', 'Case').replace('.', ' ')))) errors.push('no time to look at a case');
+    // start again: the first step, the same cube
+    const first = await p.evaluate(() => JSON.parse(localStorage.getItem('bandaged-step2')).colours);
+    await p.click('#again'); await p.waitForTimeout(300); await shot('C-start-again');
+    const kept = await p.evaluate(() => JSON.parse(localStorage.getItem('bandaged-step2'))); if (kept.at !== 0 || JSON.stringify(kept.colours) !== JSON.stringify(first)) errors.push('start again');
+    await p.click('#restart'); const count = await p.evaluate(async () => (await (await fetch('cubes.json')).json()).length); await choose(count - 1); await end('the last ready cube, step by step');
+  }
+  if (await part('3')) {
+    await choose(3); await p.click('[data-way=quick]');
+    // one after the other: no turn while a sentence is said, no sentence while the cube turns
+    await p.evaluate(() => { window.both = 0; window.turns = 0; let saying = 0; const V = HTMLMediaElement.prototype, play = V.play; V.play = function () { saying++; const over = () => { saying--; this.removeEventListener('ended', over); this.removeEventListener('pause', over); }; this.addEventListener('ended', over); this.addEventListener('pause', over); return play.call(this); };
+      const c = document.querySelector('#cube').getContext('2d'), alpha = Object.getOwnPropertyDescriptor(CanvasRenderingContext2D.prototype, 'globalAlpha'); Object.defineProperty(c, 'globalAlpha', { get() { return alpha.get.call(c); }, set(v) { if (v === .3) { window.turns++; if (saying > 0) window.both++; } alpha.set.call(c, v); } }); });
+    await p.click('#next'); await p.waitForTimeout(9000); console.log('drawn while turning:', await p.evaluate(() => window.turns), 'of them while a clip played:', await p.evaluate(() => window.both)); if (clips && (await p.evaluate(() => window.both > 2 || !window.turns))) errors.push('voice and turn at the same time');
+    if (await p.locator('#next').isDisabled()) errors.push('too far');
+    await p.click('#next'); await p.waitForTimeout(6000); await shot('4-advanced');
+    await p.click('#next'); await p.waitForTimeout(300); await p.click('#lostBtn'); await p.click('#lostNo'); await p.click('#lostYes'); await p.waitForTimeout(300); await shot('9-rest-of-moves');
+    await p.reload(); await p.waitForSelector('#guide:not([hidden])'); await end('advanced, page opened again');
+  }
+  if (photos.length && await part('4')) {
+    const t = Date.now(); await p.setInputFiles('#files', photos);
     await p.waitForSelector('#check:not([hidden])', { timeout: 60000 }); console.log(`photos read in ${Date.now() - t} ms`, await p.textContent('#warn'));
     await p.waitForTimeout(200); await shot('5-check'); await p.click('#no'); await shot('6-photos'); await p.locator('#thumbs button').first().click(); await shot('7-corners'); await p.click('#cornersOk'); await p.click('#yes'); await end('photos');
     // hard to read: the reader may go on; read well and not done: not
