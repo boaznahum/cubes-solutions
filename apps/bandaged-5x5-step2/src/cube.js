@@ -58,6 +58,9 @@ export function carry(move) {
   return TO[move];
 }
 
+/** Where a tile ("F14 F24") is after this move. */
+export const moved = (place, move) => place.split(' ').map(id => carry(move)[id]).join(' ');
+
 export class Cube {
   /** colours: {name: 'Y' ...}; tiles: the long tiles, each as two names on the same face, for example ['F12', 'F22'] */
   constructor(colours, tiles) { this.colours = { ...colours }; this.tiles = tiles.map(t => [...t]); }

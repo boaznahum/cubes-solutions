@@ -4,7 +4,7 @@ import { assemble, NAMES, yellowDone } from './assemble.js';
 import { readPage } from './page.js';
 import { KNOWN, mark } from './recipe.js';
 import { history, SAY, script } from './guide.js';
-import { Cube } from './cube.js';
+import { Cube, moved } from './cube.js';
 import { Drawing } from './draw.js';
 import { Voice } from './voice.js';
 import { about, ready } from './bank.js';
@@ -178,7 +178,9 @@ async function go(i, done = 0) {               // done: turns of this step that 
   const rows = t => [...box.children].slice(t.row, t.row + t.rows);
   tries.forEach(t => rows(t).forEach(li => { li.hidden = true; }));     // the answers come when they are said
   box.scrollTop = 0; edges();
-  let drawn = done < moves || s.acts.some(a => a.marks) ? [] : open;   // the outlines that are on the cube now
+  let tile = s.tile && s.turn.slice(0, done).reduce(moved, s.tile);      // the moves of a case: the orange outline stays on the tile
+  const orange = () => (tile ? [{ place: tile, colour: 'orange' }] : []);
+  let drawn = tile ? orange() : done < moves || s.acts.some(a => a.marks) ? [] : open;   // the outlines that are on the cube now
   drawing.show(cube, drawn);
   // a sentence, and while it is said the outlines fade in
   const point = async (text, marks) => { const [said, there] = await Promise.all([speak([text]), wait(WORD).then(ok => ok && drawing.fade(cube, drawn, marks, FADE))]); drawn = marks; return said && there; };
@@ -189,8 +191,8 @@ async function go(i, done = 0) {               // done: turns of this step that 
     else if (!a.rest && !(await speak([a.say || a]))) return;
     if (a.rest && !(await wait(LOOK))) return;
     if (!a.move) continue;
-    if (!(await drawing.play(cube, [a.move])) || !on()) return;
-    cube = cube.copy().turn(a.move);
+    if (!(await drawing.play(cube, [a.move], orange())) || !on()) return;
+    cube = cube.copy().turn(a.move); if (tile) tile = moved(tile, a.move); drawn = orange();
     if (++done === moves && s.together) title(s);
   }
   for (const [k, t] of tries.entries()) {
