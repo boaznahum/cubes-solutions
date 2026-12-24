@@ -117,4 +117,5 @@ Checked 2026-12-23 against the rules (now in `HOW-TO-MAKE-A-GUIDE.md`) and Boaz'
 
 - [ ] The general document, `HOW-TO-MAKE-A-GUIDE.md`: first version, waits for Boaz's review. (`CLAUDE.md` is short since 2026-12-23 and points to it.)
 - [ ] `tools/bandaged-5x5/video/sample-step2.txt` fails its check (it uses step 2 from before 2026-12-23): fix it or remove it.
-- [x] The eight realistic 5x5 videos that were missing (the story, step 1, steps 3 to 6c) are in Boaz's Drive, folder `Bandaged Cube/Realistic` (2026-12-23).
+- [x] The eight realistic 5x5 videos that were missing (the story, step 1, steps 3 to 6c) are in Boaz's Drive, folder `Bandaged Cube/For YouTube` (2026-12-23).
+- [ ] For YouTube, still missing in Drive: the Hebrew voice of the full 5x5 video; the English `TAGS` in the 3x3's texts.

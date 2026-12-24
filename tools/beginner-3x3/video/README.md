@@ -68,9 +68,11 @@ The 3x3 needs about 3 to 5 minutes a part there.
   turn the yellow corners). Real colours all the time, the moves written and then done, every case of the guide. For each
   case first the guide's picture and how to recognise it, then the turn (Boaz, 2026-12-22, about the 5x5 videos).
 - **The full video** (`full-real.mp4`, 24:19, made by `full.py`): done 2026-12-22, for Boaz's review. All of it, with titles, descriptions and
-  subtitles, is also in Boaz's Google Drive folder `My-Videos-ai/3x3`. Thumbnails: `thumbnails/`.
+  subtitles, is also in Boaz's Google Drive, `My-Videos-ai/3x3/For YouTube`, one folder per video (`HOW-TO-MAKE-A-GUIDE.md`, section 8).
+  Thumbnails: `thumbnails/`.
 
 Rules: follow the guide, only its sequences; nothing on the website and no upload before Boaz says so; the drawing runs here,
 not on GitHub Actions (Boaz, 2026-12-22); no video says how things were checked. The tools, scripts and texts are on `main`; the
 videos are not in git, they are kept in Google Drive (Boaz, 2026-12-23). Those made until 2026-12-22 are also on the old branch
-`claude/3x3-realistic-guide`. A tool that needs a finished video (`full.py`, `check.py`) looks for it beside its script.
+`claude/3x3-realistic-guide`. A tool that needs a finished video (`full.py`, `check.py`) looks for it beside its script:
+`python tools/drive_videos.py restore` brings them from Drive.

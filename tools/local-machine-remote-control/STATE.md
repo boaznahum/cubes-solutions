@@ -31,7 +31,7 @@ one takes over from the other; they never draw side by side.
 | `D:\dev\code\python\cubes-video-out` | output of the 5x5 videos, about 8 GB: `cubes\` (every drawn picture, reused), `wsl-lib\` (pillow and ffmpeg for Ubuntu), `PART-real.mp4`, `full\`, logs. Not in git |
 | `D:\cube-video-3x3` | the same for the 3x3 videos |
 | `D:\dev\code\python\guide-video-render-remote-controlled` | the folder of the session before 2026-12-24; nothing in it that isn't on `main` |
-| `G:\My Drive\Puzzles\Cubic-Solvig\My-Videos-ai` | Boaz's Drive: `Bandaged Cube\Realistic` (the realistic 5x5 videos), `3x3` |
+| `G:\My Drive\Puzzles\Cubic-Solvig\My-Videos-ai` | Boaz's Drive, sorted by cube on 2026-12-24: `For YouTube\<video>\` and `Temp, not for YouTube\` (`HOW-TO-MAKE-A-GUIDE.md`, section 8). `python tools/drive_videos.py` checks it |
 
 **Git:**
 
@@ -44,8 +44,9 @@ one takes over from the other; they never draw side by side.
   branch; last in commit `aea1ca9`).
 
 **The videos in `tools/bandaged-5x5/video/`:** 23 mp4 files lie there and git ignores them, so `git status` doesn't show them.
-Keep them: `make_real_pc.py` and `--old-sound` take the sound of the drawn `PART.mp4`. Never run `git clean -x` here. If one is
-lost, `git show origin/claude/affectionate-shannon-ic7x4a:tools/bandaged-5x5/video/PART.mp4 > PART.mp4` (in Git Bash, not PowerShell).
+Keep them: `make_real_pc.py` and `--old-sound` take the sound of the drawn `PART.mp4`. Never run `git clean -x` here. Backups are in
+Drive: `python tools/drive_videos.py restore` brings back what is missing (all but three small samples). Also:
+`git show origin/claude/affectionate-shannon-ic7x4a:tools/bandaged-5x5/video/PART.mp4 > PART.mp4` (in Git Bash, not PowerShell).
 The 3x3 has none here: `make_real_pc.py` there takes the sound from `sound/`, `full.py` needs the finished parts (from `D:\cube-video-3x3`).
 
 ## The computer
@@ -94,19 +95,20 @@ Checking a script in WSL needs it too: `python3 make.py PART.txt --check --old-s
 - `G:\` is Drive itself: copying a file there uploads it. Compare SHA-256 with the original after the copy, then check the size in the
   cloud with the Drive connector (`search_files`): right there = uploaded.
 - The connector may read but not change these files (`canTrash`, `canEdit` are false), and takes files up to about 7 MB.
-- One version of each file. Names as there: `3 Step 2, the long tiles up.mp4`.
+- Whatever must not be lost and isn't in git goes to Drive (Boaz, 2026-12-24): after a new video, its drawn version too, in `Needed by the tools, keep`.
+- One version of each file. Folder and file names: `HOW-TO-MAKE-A-GUIDE.md`, section 8.
 - Replacing a file: deleting the old one and at once giving the new one its name makes Drive swap the two; the old video then lies in the trash under
   the *new* file's name. Keep a local copy of the old one until you see it in the trash (`trashed = true`).
 
 ## The videos
 
-- **5x5:** nothing is running. The full video (63:09) and parts 1 to 9, all realistic, are in Drive `Bandaged Cube\Realistic` since 2026-12-23,
+- **5x5:** nothing is running. The full video (63:09) and parts 1 to 9, all realistic, are in Drive `Bandaged Cube\For YouTube` since 2026-12-23,
   fully uploaded; the finished parts are also beside the scripts. `part3-step2-short` (18:54, the step 2 inside the full video) is
-  only on this computer and on the old branch. The full video of 2026-12-22 is in the Drive trash (187 MB, "0 The full video (new).mp4") until about 2027-01-22.
+  in Drive too, in `Needed by the tools, keep`, with the ten drawn videos. The full video of 2026-12-22 is in the Drive trash (187 MB, "0 The full video (new).mp4") until about 2027-01-22.
 - **The guide's step 2 changed after its video was made** (`cfc10af`, `24d605d`, 2026-12-23 late: purple marks, other words for the cases). The
   script `part3-step2.txt` didn't change. Ask Boaz whether step 2 and the full video should be made again; don't start by yourself.
 - **3x3:** its README says parts 1 to 7 and the full video (24:19) are done, the full one waiting for Boaz's review. Parts 1 to 7
-  are in `D:\cube-video-3x3`; the full one is on the old branch `claude/3x3-realistic-guide`. All eight are in Drive `3x3`.
+  are in `D:\cube-video-3x3`; the full one is on the old branch `claude/3x3-realistic-guide`. All eight are in Drive `3x3\For YouTube`.
 - Checked: lengths, and that all realistic 5x5 videos play through without errors. **Nobody watched them through.**
 
 ## Take care
