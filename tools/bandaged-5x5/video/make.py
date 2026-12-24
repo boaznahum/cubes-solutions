@@ -916,6 +916,7 @@ def play(emit):
             sc["place"], sc["shadow"] = pb, b
             last = frame(sc) if emit else None
         elif cmd == "show":
+            secs = finish()                # the last words end before the new cube, so it can fade in
             sc["state"], sc["moves"], sc["extra"], sc["marks"], sc["arrows"] = start(arg), [], (), (), ()
             if sc["board"]:                # the next cube of step 2: the words of the last one go away with it
                 sc["text"], new_cube = "", True

@@ -70,9 +70,9 @@ text It lies across the front, at one edge.|Or it lies flat on yellow, with its 
 wait 1
 
 title The recipe
+board on
 show step2 48
 alone
-board on
 text This is the recipe. It is the same for every case:|four loops, one inside the other.
 wait 0.5
 text One, the colour. First we look only at the green cases,|then the blue one, then the grey ones.
