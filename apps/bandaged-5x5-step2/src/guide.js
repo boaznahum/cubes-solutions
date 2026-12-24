@@ -124,6 +124,6 @@ export function script(start, cases, way, from = 'photos') {
   function show(s, acts, tries, place, title) {
     const c = named(s.fit), all = marks(c.picture, c.picture.red);
     const yes = { number: c.number, all, say: [SAY.yes(c.number), SAY.title(c.title)], marks: all };
-    step({ title, acts, tries: [...tries, yes], place: { ...place, number: c.number, name: c.title }, lines: [...tries.map(t => t.line), { ok: true, text: `Case ${c.number} fits: ${c.title}` }, ...checks(s.fit).map(x => ({ ...x, small: true }))], open: marks(c.picture), marks: all });
+    step({ title, acts, tries: [...tries, yes], place: { ...place, number: c.number, name: c.title }, lines: [...tries.map(t => t.line), { ok: true, text: `Case ${c.number} fits` }, ...checks(s.fit).map(x => ({ ...x, small: true }))], open: marks(c.picture), marks: all });
   }
 }

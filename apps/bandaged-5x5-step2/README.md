@@ -25,6 +25,7 @@ python3 test/stress.py SEED N OUT.txt     # the solution on N random cubes; a re
 python3 test/stress.py broken             # is that test strict? Spoiled pages must be caught
 python3 test/photos.py DIR or six photos  # the photo reader (DIR: from tools/bandaged-5x5/video/tap_page_photos.py)
 NODE_PATH=$(npm root -g) node test/browser.cjs [OUTDIR] [six photos]     # the whole page, phone size (PART=1..4: a part)
+- `NODE_PATH=$(npm root -g) node test/list.cjs`: the list of cases on seven screen sizes: the newest case is always seen above the buttons, older ones can be scrolled back.
 node test/light.mjs [six photos, raw]      # the same photos in other light: warm, cold, dark, bright
 ```
 

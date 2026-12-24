@@ -151,6 +151,16 @@ function title(s, now = s.at) {
   if (!s.sequence) { h.textContent = s.title; return; }
   s.sequence.forEach((m, i) => { const e = document.createElement('span'); e.textContent = m; e.className = i === now ? 'now' : 'seq'; h.append(e, ' '); });
 }
+/** The list has only the place between the cube and the buttons: the lines from..to come into view and push the older ones up, with a bit of the last one left to see. */
+const box = $('lines'), PEEK = 26;
+function edges() { box.classList.toggle('above', box.scrollTop > 3); box.classList.toggle('below', box.scrollHeight - box.clientHeight - box.scrollTop > 3); }
+function reveal(from, to = from) {
+  const top = from.offsetTop - PEEK, bottom = to.offsetTop + to.offsetHeight - box.clientHeight, y = box.scrollTop;
+  if (y >= bottom && y <= from.offsetTop) { edges(); return; }          // seen already
+  box.scrollTo({ top: Math.min(top, Math.max(bottom, y > top ? 0 : y)), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  edges();
+}
+box.onscroll = edges;
 // a case: its outlines start to fade in at the words "case 2" of "Look at case 2"; time to find them on the cube; time to take in the answer
 const WORD = 450, FADE = 2000, LOOK = 2000, AFTER = 1200;
 // Pause holds the step where it is: the sentence is said again when the reader goes on
@@ -172,6 +182,7 @@ async function go(i, done = 0) {               // done: turns of this step that 
   drawing.stop(); paint(s, !tries.length); $('pause').textContent = 'Pause'; turnOf(false);
   const lines = [...$('lines').children];
   if (tries.length) lines.forEach(li => { li.hidden = true; });     // the answers come when they are said
+  box.scrollTop = 0; edges();
   let drawn = done < moves || s.acts.some(a => a.marks) ? [] : open;   // the outlines that are on the cube now
   drawing.show(cube, drawn);
   // a sentence, and while it is said the outlines fade in
@@ -200,8 +211,8 @@ async function go(i, done = 0) {               // done: turns of this step that 
 }
 go.run = 0;
 /** The outlines of one of the cases that were tried in this step, and its line. */
-function outlines(s, k) { drawing.show(s.after, s.tries[k].marks); [...$('lines').children].forEach((li, i) => li.classList.toggle('now', i === k && !!s.tries[k].line)); }
-function halt() { go.run++; busy = false; free(); voice.stop(); drawing.stop(); paint(steps[at]); drawing.show(steps[at].after, steps[at].marks); title(steps[at]); $('pause').textContent = 'Repeat'; turnOf(true); }
+function outlines(s, k) { drawing.show(s.after, s.tries[k].marks); [...$('lines').children].forEach((li, i) => li.classList.toggle('now', i === k && !!s.tries[k].line)); const li = box.children[k]; if (li) reveal(li, s.tries[k].line ? li : box.lastElementChild); }
+function halt() { go.run++; busy = false; free(); voice.stop(); drawing.stop(); const y = box.scrollTop; paint(steps[at]); box.scrollTop = y; edges(); drawing.show(steps[at].after, steps[at].marks); title(steps[at]); $('pause').textContent = 'Repeat'; turnOf(true); }
 $('next').onclick = () => { if (at < steps.length - 1) go(at + 1); };
 $('back').onclick = () => { if (at) go(at - 1); };
 $('pause').onclick = () => { if (!busy) go(at); else if (paused) { $('pause').textContent = 'Pause'; free(); turnOf(false); } else hold(); };
