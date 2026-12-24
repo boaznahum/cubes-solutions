@@ -1432,7 +1432,7 @@ def list_fig(num, cid, moves, make):
     land = tuple(moved[p] for p in lost)
     lost, land = ([], []) if land == lost else ([lost], [land])
     assert not lost or set(land[0]) not in map(set, slot.values()), cid     # a tile there would come down
-    assert bool(lost) == (bool(back) and (over or not there)), cid          # 1 and 3: the opposite tile stays up
+    assert bool(lost) == (bool(back) and (over or not there)), cid        
     ends = {n for n, k in (("left", (0, -2)), ("back", (2, -2)), ("bottom", (1, -2))) if land and all(p[k[0]] == k[1] for p in land[0])}
     show = lambda hp: hp in YELLOW_LAYER or hp in tile or any(hp in t for t in there)  # noqa: E731
     faces = {r[0][0] for r in red} | {w[0] for w in front} | {src[0][0]} | {w[0] for w in back}
@@ -1444,12 +1444,13 @@ def list_fig(num, cid, moves, make):
     at = lambda st: [tuple(M.where(st)[x] for x in tile)]  # noqa: E731  one outline round the long tile (Boaz, 2026-12-23: "B is beautiful")
     cube(f, before, 0, 0, S, track=at(before), show=show, shadows=True, only=only,
          target=[slot[tuple(w)] for w in front], blk=[spot(r) for r in red], away=lost)
-    if back or over:
+    either = not back and not over and front and front[0][0] == "F"         # 2 and 4: the opposite slot may be free or occupied
+    if back or over or either:
         x = proj((2.5, 0, -2.5), 0, 0, S)[0] + 10
         y = proj((2.5, -2.5, -2.5 - SHADOW_D), 0, 0, S)[1]
-        opposite = over or front[0][0] == "F" and front[0][1] != back[0][1]     # straight across; L and R as seen from outside each face
+        opposite = over or either or front[0][0] == "F" and front[0][1] != back[0][1]     # straight across; L and R as seen from outside each face
         f.text(x, y + 24, "opposite slot:" if opposite else "back slot:", 13, cls="muted", anchor="start")
-        f.text(x, y + 42, "occupied" if there else "free", 16, True, anchor="start")
+        f.text(x, y + 42, "free or occupied" if either else "occupied" if there else "free", 16, True, anchor="start")
     if "left" in only:
         x, y = proj((-2.5 - SHADOW_D, -2.5, 2.5), 0, 0, S)
         f.text(x - 4, y + 16, "front edge", 12, cls="muted", anchor="start")

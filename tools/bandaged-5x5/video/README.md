@@ -29,7 +29,7 @@ Needs Python with Pillow (`pip install pillow`) and `ffmpeg`. Every turn is chec
 | `pic 1-R` / `pair 1-R 2-R` | the guide's own picture instead of the cube / two side by side (`guide-pictures/`, written by `python3 step2_cases.py pictures`) |
 | `board on`, `board 1 blue`, `board off` | the recipe at the side; the line at work lit, the colour of the cases. In a `do` it lights Side or Dw itself |
 | `row 1-R:2 It stands/cases 1 and 2 \| ...` | small cubes in a row, words under each |
-| `mark free F14 F24`, `mark full B12 B22`, `mark dashed ...` | one slot outlined: cyan, full or dashed line |
+| `mark free F14 F24`, `mark full B12 B22`, `mark purple B12 B22` | one slot outlined: cyan, a full dark line (occupied), or purple (a tile there comes down) |
 | `show step2 48 Dw` | the scramble `full:1:48` with step 1 done, then these turns |
 | `goal 2 step2 5 keep`, `goal off` | the goal, but the cube on the left stays in its real colours / the goal away |
 | `cube L-back` / `match L-back` | the same for a swap of step 3, with arrows: `L-back`, `L-left` (left of centre: front and back / left face), `R-back`, `R-right`, `double` |
@@ -43,7 +43,7 @@ Needs Python with Pillow (`pip install pillow`) and `ffmpeg`. Every turn is chec
 | `show cube L-left y'`, `show tiles F12 F22 blue; ...` | a real cube after these turns; a cube ready for step 2, from its 8 long tiles |
 | `card TEXT\|TEXT` | an opening: big words beside the cube, in place of the title; `card off` takes it away |
 | `note TEXT` | a small blue line above the subtitle, e.g. a link; `note` alone takes it away |
-| `voice af_heart` | who speaks (first line of the script); leave it out for no voice |
+| `voice Umbriel` | who speaks (first line of the script; `af_heart` in the videos until 2026-12-24); leave it out for no voice |
 
 `solve.txt` is one whole solve, a line per step, following the guide with only its sequences. `python3 solve.py 21` writes it for another scramble.
 
@@ -57,16 +57,18 @@ The ideas behind the video, and how to use this for another cube: [`PRINCIPLES.m
 
 The tools, scripts and texts are here, on `main` (since 2026-12-23). **The videos are not in git: they are kept in Google Drive**
 (Boaz, 2026-12-23), and git ignores `*.mp4`. A tool that needs a finished video looks for it beside its script (`--old-sound` and
-`make_real_pc.py` take the sound of the drawn `PART.mp4`): put it there from Drive, or make it again with `make.py`. The videos made
+`make_real_pc.py` take the sound of the drawn `PART.mp4`): `python tools/drive_videos.py restore` brings them all from Drive, or make it again with `make.py`. The videos made
 until 2026-12-23 are also on the old branch: `git show origin/claude/affectionate-shannon-ic7x4a:tools/bandaged-5x5/video/PART.mp4 > PART.mp4`.
 
 ## The plan (Boaz, 2026-12-21)
 
 - **Part 1, the story** (`part1-story.txt`): from a scramble, each main step's goal, then a quick animation to it. Made, waiting for Boaz's review.
 - **Then each step slowly**, one script and one video per step. `part2-step1.txt` is step 1: made, approved by Boaz 2026-12-21 ("It is perfect"): keep its pace and style for the next steps. `python3 pieces.py` lists step 1's moves piece by piece, for writing it.
-- `part3-step2.txt` is step 2, made new on 2026-12-23 for the guide's new recipe (four loops, 11 cases); it stands alone, with its own opening and "More cubes". `part3-step2-short.txt` (written by `python3 step2_short.py`, don't edit it) is the same without those two, for the full video. Every picture of the short one is in the long one, so nothing is drawn twice. `part3-step2-links.txt`: the links for the description. After a change: `python3 step2_script_check.py` (the recipe finds the same cases, the guide's titles, forbidden words), `stills.py`, `voice_lengths.py`. If the guide's pictures change: `python3 step2_cases.py pictures`.
+- `full-part1-story.txt`, `full-part2-step1.txt`, `full-part4-step3.txt` ... `full-part9-step6c.txt` (written by `python3 full_parts.py`, don't edit them): the parts for the full video with the voice Umbriel; the separate videos keep their old voice. The full video is these eight and `part3-step2-short.txt`. The pictures are the same, only the timing is new. After a change of a part: `full_parts.py`, `voice_lengths.py`. For the computer that draws them: `make.py PART.txt --sound-only PART.mp4`, and there `--old-sound`.
+- `part3-step2.txt` is step 2, written again on 2026-12-24 for the page of that day (new order of the cases, purple marks, voice Umbriel); it stands alone, with its own opening and "More cubes". `part3-step2-short.txt` (written by `python3 step2_short.py`, don't edit it) is the same without those two, for the full video. Every picture of the short one is in the long one, so nothing is drawn twice. `part3-step2-links.txt`: the links for the description. After a change: `python3 step2_script_check.py` (the recipe finds the same cases, the guide's titles, forbidden words), `stills.py`, `voice_lengths.py`. If the guide's pictures change: `python3 step2_cases.py pictures`.
 - `part4-step3.txt` is step 3 (4:53), approved by Boaz 2026-12-22 ("Step 3 video is good, start step 4"). Its real cubes: `python3 step3_cubes.py 400` (a few seconds) writes `step3_cubes.txt`.
 - `part5-step4.txt` is step 4 (6:38): made, waiting for Boaz's review. Its real cubes: `python3 step4_cubes.py 300` (a few seconds) writes `step4_cubes.txt`.
+- `step2-advanced-1.txt` (2026-12-24, Boaz: "a special video only for step 2 cases"): "Bandaged 5x5, step 2 cases: advanced 1", six real cubes that need blue and grey cases, from `../step2_advanced_cubes.txt`; the first script with purple marks and the voice Umbriel. `python3 step2_script_check.py step2-advanced-1.txt` also checks that every "No: the purple slot is occupied" is the real reason on that cube. Boaz approved the drawn video 2026-12-24; `sample-advanced-1.txt` (the start of cube 5) is the short realistic sample before the whole realistic one. Its texts: `youtube.py OUTDIR step2-advanced-1` (it is in `EXTRA`, beside the nine), then `youtube_he.py`; its thumbnail: `thumb.py CUBES_DIR OUTDIR 10`.
 - `part6-step5.txt` (step 5), `part7-step6a.txt`, `part8-step6b.txt`, `part9-step6c.txt` (step 6, three videos): the rest, asked for by Boaz 2026-12-22 ("I want to finish the video. The whole video"). Real cubes of step 6: `python3 step6_cubes.py 120` (20 seconds) writes `step6_cubes.txt`; `python3 stages.py` lists step 5 turn by turn; `python3 last_centres.py` finds the last centres face by face. `python3 stills.py part8-step6b.txt OUTDIR` shows every scene of a script in seconds, without voice: look at it before making the video. `sh make_part.sh part8-step6b OUTDIR` makes one part, checks it and puts pictures of it on sheets.
 - **`my_cube.py`: step 2 on your own cube, without Claude** (Boaz, 2026-12-22). Write the 8 long tiles in `my-cube.txt` (how: see there), run `python3 my_cube.py`: it follows the guide's recipe and writes the script and the video (`my-cube-step2.mp4`). `--check` only prints the solution, `--test 1000` checks the tool on test scrambles (300 of 300 solved, at most 9 cases). When the guide's recipe changes it follows by itself; run `--test` again.
 - **Realistic pictures (preview, 2026-12-22)**: `real3d.py` draws the cube with Blender to look like Boaz's real one (raised tiles, shiny black body, colours by eye from six photos); `real3d_compare.py` puts it beside the video's drawing to check it. `real3d_clip.py` makes a clip of a few seconds (turns that end solved, about 16 s a frame at 24 samples). About 30 s a picture (1280 wide, 48 samples) on 4 processors, so stills and thumbnails, not whole videos, unless on a graphics card. Not used in any video yet: waiting for what Boaz thinks of the preview.
@@ -79,7 +81,7 @@ until 2026-12-23 are also on the old branch: `git show origin/claude/affectionat
 - **To do, maybe, not now (Boaz, 2026-12-22)**: the same realistic pictures for the guide page, from the guide's model.
 - **Done in step 2, still open for `my_cube.py` (Boaz, 2026-12-22, after the video of a real scan)**: the video names "Picture 1" before showing it, and shows the picture only once the cube already matches. The hard part is seeing *which* picture fits. So: show the guide's picture first, then how to recognise it on your cube (which tile, which empty place, what turns bring them there), then turn. The first real scan worked (one tile left down). His work phone blocks github.com in the browser and the app doesn't show the file; this container can't download it either (blob host), but the run's log has the tiles: make the video here with `my_cube.py --tiles` and send it in the chat.
 - **From a phone**: the tap page (`tap-page.html`, written by `python3 tap_page.py` from `tap-page.template.html`; private copy: https://claude.ai/artifact/RGXmXBnnRnc4WgvWjpCWxu) gives the 8 tiles as one line, from six photos, one per face, in any order and any way round (read in the browser, nothing is sent), or by tapping. Boaz has a Fly.io account and asked about one link for everything (photos in, video out): not now (2026-12-22). Paste that line into a session, which runs `my_cube.py --tiles`. The "Cube video" button on GitHub Actions was removed (Boaz, 2026-12-23: no videos drawn there). Check the page: `python3 tap_page_photos.py DIR 100` draws test photos, `tap_page_check.js OUT DIR` reads them (2026-12-22: 54 of 54 right, 6 of 6 with a face twice told); `tap_page_real.js` reads one face of a real photo (25 of 25 squares; a whole real cube not tried yet).
-- **Voice**: `af_heart` (a woman), chosen by Boaz 2026-12-21.
+- **Voice**: Umbriel (a man, Google), in English and Hebrew, for new videos, chosen by Boaz 2026-12-24. The finished videos have `af_heart` and, in Hebrew, Kore; they stay so for now.
 - **Transcript**, later (Boaz asked 2026-12-21, not now): made by `make.py` from the script's `text` and `do` lines, with their times.
 
 Not on the website yet.
@@ -88,8 +90,8 @@ Not on the website yet.
 
 `python3 youtube.py OUTDIR` writes, for each part, one text file (title, description with links and chapters, tags, script)
 and the subtitles (`.srt`, upload "With timing"). `python3 youtube.py OUTDIR full` joins the nine videos into one, with
-its own text and subtitles. The text and subtitle files are kept in Google Drive, in Puzzles / Cubic-Solvig /
-Bandaged Cube. The videos are saved there by hand: the Drive connection takes files up to about 7 MB.
+its own text and subtitles. All the files are kept in Google Drive, `My-Videos-ai/Bandaged Cube/For YouTube`,
+one folder per video (names: `HOW-TO-MAKE-A-GUIDE.md`, section 8). The Drive connection takes files up to about 7 MB: the videos are copied on Boaz's computer.
 
 Every title-and-description file that goes to Drive also has a `TAGS` part (the words for YouTube's Tags box, with commas
 between them), and its name ends in `.txt` (Boaz, 2026-12-23). The scripts write it; the words are `VIDEO_TAGS` in `youtube.py`.
@@ -102,8 +104,10 @@ by Boaz, 2026-12-22. It stops when an English line has no Hebrew.
 The 3x3: `python3 tools/youtube_description_he.py ENGLISH.txt tools/beginner-3x3/video/description-he.txt HEBREW.txt`.
 Any other `.srt`: `python3 tools/srt_to_ytt.py IN.srt OUT.ytt`.
 
-Hebrew voice (being tried, 2026-12-23; Boaz hasn't chosen one yet): `voice_he.py` reads the Hebrew subtitles with Google Cloud
+Hebrew voice (every video needs it; Boaz, 2026-12-24): Umbriel for new videos; sound files with Kore made for all the 3x3 and 5x5 videos, 2026-12-23
+(`OUT.m4a`; a sentence too long for its time is said shorter, in `SHORTER`). `voice_he.py` reads the Hebrew subtitles with Google Cloud
 Text-to-Speech, each at its own time, so the pictures stay as they are. Its docstring says how, and where the key is kept.
+To compare all 38 Hebrew voices: `voice_he_samples.py OUTDIR`; its samples are in Drive, `Bandaged Cube/Temp, not for YouTube/Hebrew voice samples` (2026-12-24).
 
 To upload Hebrew subtitles: YouTube Studio, the video, Languages, Hebrew; delete the old subtitles; Upload file, With timing,
 the `.ytt`; Publish. Check on the normal YouTube page: the Studio preview doesn't show the alignment.
@@ -121,6 +125,6 @@ Both scripts take `--real` for the realistic videos: the text and subtitles are 
 2. The whole step is shown on other cubes than the one of `solve.txt`, so the other parts keep their pictures. Don't say "the cube we started with".
 3. The full video: `python3 youtube.py OUTDIR full --real` joins the parts and writes its text; `join_check.py --real` compares every frame.
 4. **All** its subtitles again, in both languages, and the chapter times: everything after the changed part moves. `python3 full_shift_check.py OLD.srt NEW.srt NEW-Hebrew.srt` checks it. The other separate videos keep theirs.
-5. One version of each file in Drive. YouTube can't replace a video: upload again, set the old one private.
-6. Step 2 rules (Boaz): the recipe is the star; the guide's picture first, then the cube, then the turns; three checks, always "Cyan: free? Thin line: as drawn? Red: all empty?"; "opposite" is only the slot on the opposite face; they are cases, not pictures; say what `y` does where it first comes. In Hebrew: slot = משבצת, case = מקרה, source = מקור, recipe = מתכון.
+5. One version of each file in Drive, and the new drawn video in `Temp, not for YouTube/Needed by the tools, keep`; then `python tools/drive_videos.py`. YouTube can't replace a video: upload again, set the old one private.
+6. Step 2 rules (Boaz): the recipe is the star; the guide's picture first, then the cube, then the turns; three checks, always "Cyan: free? Purple: free? Red: all empty?" (since 2026-12-24; there is no thin line any more, in case 10 a tile stands in the purple slot); go through a tile's cases from the top; "opposite" is only the slot on the opposite face; they are cases, not pictures; say what `y` does where it first comes. In Hebrew: slot = משבצת, case = מקרה, source = מקור, recipe = מתכון.
 

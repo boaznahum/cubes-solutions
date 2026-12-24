@@ -40,9 +40,9 @@ def _read():
             name = re.search(r"img/(s2l-\d+-(.*?)\.svg)", at["src"])
             cid = f"{num}-{name[2][-1]}"
             assert moves[cid] == (at["data-moves"], colour, html.unescape(title)), cid
-            thin = next(((k, cells(at["data-" + k])) for k in ("alsofree", "occupied") if at.get("data-" + k)), None)
+            purple = next((cells(at["data-" + k]) for k in ("alsofree", "occupied") if at.get("data-" + k)), None)
             out[cid] = dict(num=num, colour=colour, title=html.unescape(title), rank=rank, moves=at["data-moves"], file=name[1],
-                            tile=cells(at["data-tile"]), free=cells(at["data-free"]) if at.get("data-free") else None, thin=thin,
+                            tile=cells(at["data-tile"]), free=cells(at["data-free"]) if at.get("data-free") else None, purple=purple,
                             red=tuple(cells(r.strip()) for r in at.get("data-red", "").split(",") if r.strip()))
     assert len(out) == len(moves) == 22, len(out)
     return out
@@ -67,6 +67,12 @@ def _lines():
     return out
 
 
+def landed(cid):
+    """Where the tile of the purple slot lies after the moves of this case."""
+    moved = M.where(M.run(CASES[cid]["moves"]))
+    return tuple(moved[p] for p in CASES[cid]["purple"][1])
+
+
 def cube(name):
     """The start words (scramble and moves) of cube "1-R:2", or None."""
     key, _, n = name.partition(":")
@@ -77,7 +83,11 @@ def cube(name):
 
 
 def after_step1(i):
-    """The scramble full:1:i with step 1 done, held as the whole step 2 starts."""
+    """The scramble full:1:i with step 1 done, held as the whole step 2 starts; or the cube adv1-1 of ../step2_advanced_cubes.txt."""
+    if i.startswith("adv"):
+        ln = next(ln for ln in open(os.path.join(HERE, "..", "step2_advanced_cubes.txt"), encoding="utf-8") if ln.startswith(i + " "))
+        _, seed, n = ln.split()[2].split(":")
+        return V.start(int(n), int(seed) if seed.isdigit() else seed)[0]
     return V.start(int(i))[0]
 
 

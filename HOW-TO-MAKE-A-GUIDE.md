@@ -30,6 +30,7 @@ How to split it:
 - The first layer is built on top, as in the 3x3 beginner method, with the other layer as the store. Then the puzzle is turned over for the last layer. If a source builds it at the bottom, turn its sequences over (and mirror them), and check them on the model.
 - If the reader works with the puzzle turned, give the sequences named for that hold.
 - Related cases are one pattern, not a list: say what links them (the same sequence backwards, a mirror).
+- **The order on the page is the order to try** (Boaz, 2026-12-24): put the easiest case first, so that the reader only goes from top to bottom and has no order to remember.
 - **Test:** could a script that has only this page, and no model, solve the puzzle? Every condition must be something the reader can see on the puzzle. "Only when nothing else goes" is not.
 
 ## 3. The guide page
@@ -131,38 +132,62 @@ Tools, scripts and texts: `tools/<guide>/video/`, on `main`. All the principles:
 1. The script: a small text file Boaz can edit himself.
 2. `make.py SCRIPT --check` checks every move; `stills.py` shows every scene in seconds.
 3. The drawn video. Boaz approves the story here.
-4. The realistic video: same script, voice and timing. Drawn here or on Boaz's Windows computer (`make_real_pc.py`), never on GitHub Actions. A short sample first.
-5. The files of section 8.
+4. The realistic video: same script, voice and timing. Drawn here or on Boaz's Windows computer (`make_real_pc.py`; the session there starts with the skill `video-server`), never on GitHub Actions. A short sample first.
+5. The Hebrew voice, one sound file per video (section 7). A video isn't finished without it (Boaz, 2026-12-24).
+6. The files of section 8.
 
 ## 7. English and Hebrew
 
 | | English | Hebrew |
 |---|---|---|
 | Title, description, tags | yes | yes |
+| Thumbnail | `thumb.py` | `tools/thumb_he.py`, from the English one: Hebrew words, the cube before the step on the right, the arrow to the left |
 | Subtitles | `.srt` | `.ytt`, because YouTube puts a Hebrew `.srt` on the left |
-| Voice | `af_heart`, a woman | being tried (`tools/bandaged-5x5/video/voice_he.py`); Boaz hasn't chosen a voice yet |
+| Voice, new videos (Boaz, 2026-12-24) | Umbriel, a man (Google): `voice Umbriel` in the script | Umbriel too: a sound file of its own, `.m4a`, for YouTube's Hebrew audio track |
+| Voice, videos finished before that; they stay as they are for now | `af_heart`, a woman | Kore, a woman |
 
 - One text for voice and subtitles: the voice reads the subtitles.
+- **Every video needs both voices, and the voices are made on Boaz's computer** (Boaz, 2026-12-24), by the session `video-creation-hw-server`:
+  - English: `voice.py`, through `make.py`. Works there; how: `tools/local-machine-remote-control/STATE.md`.
+  - Hebrew: `tools/bandaged-5x5/video/voice_he.py VIDEO.mp4 HEBREW.srt OUT.m4a --voice Umbriel`, for every cube. The Google key it needs is on Boaz's computer since 2026-12-24 (how to run it there: `tools/local-machine-remote-control/STATE.md`), and in the cloud. The key is never in git, in Drive or in a chat.
+- New words or new timing in a video: make its Hebrew voice again too, also the full video's.
 - The Hebrew description is the whole one: links, chapters, moves.
+- The Hebrew thumbnail goes in YouTube Studio, on the video's Languages page, beside the Hebrew audio: add the audio first. (From guides on the web, not tried yet; not every channel has it.)
 - Hebrew words: slot = משבצת, case = מקרה, source = מקור, recipe = מתכון.
 - `tools/srt_to_ytt.py` makes the `.ytt`; `tools/youtube_description_he.py` makes the Hebrew description. Check the subtitles on the normal YouTube page, not in the Studio preview.
 
 ## 8. The files that come with each video
 
-All in Google Drive, in one main folder, a folder per puzzle. One version of each file.
+**Whatever must not be lost is in git or in Google Drive, never only on a computer** (Boaz, 2026-12-24). Text, scripts and tools: git. Videos and other big files: Drive.
+
+On Boaz's computer everything for the cubes is in one folder, `D:\dev\code\python\cube-solutions` (Boaz, 2026-12-24): the repository, its worktrees, and `not-worktrees/` for all that isn't git, sorted by cube too (`video-output/<guide>/`). Nothing is put elsewhere on the disk. What takes long to make again also gets a backup in Drive, in `Needed by the tools, keep`; many small files as one zip.
+
+Drive is sorted by cube, and Boaz must see at once what to upload (Boaz, 2026-12-24). The main folder is `Puzzles/Cubic-Solvig/My-Videos-ai`:
+
+```
+<cube>/For YouTube/<video>/          one folder per video, e.g. "1 The story": only the final files of the table below
+<cube>/Temp, not for YouTube/        everything else: old versions, photos, trials
+    Needed by the tools, keep/       what a new video is made from (the 5x5's drawn videos with the voice); don't delete
+```
+
+- A file's name starts with its video's: `1 The story.mp4`, `1 The story, English title, description, tags.txt`, `..., English subtitles.srt`, `..., Hebrew title, description, tags.txt`, `..., Hebrew subtitles.ytt`, `..., Hebrew voice.m4a`, `..., thumbnail.png`, `..., Hebrew thumbnail.png`.
+- One version of each file. A new one replaces the old one; no "(new)" or "(1)" in a name. Not final yet: it goes in Temp.
+- `python tools/drive_videos.py` (on Boaz's computer) says what is missing; with `restore` it brings the videos back to a new folder. Run it after every change in Drive. A new cube is added to its list.
 
 | File | How many |
 |---|---|
 | The video, `.mp4` | one |
-| English text, `.txt`: title, description with links and chapters, tags | one per video |
-| Hebrew text, `.txt`: the same | one per video |
+| `..., English title, description, tags.txt`: title, description with links and chapters, tags. The name says what is in it, so that Boaz finds it (Boaz, 2026-12-24) | one per video |
+| `..., Hebrew title, description, tags.txt`: the same in Hebrew | one per video |
 | English subtitles, `.srt` | one per video |
 | Hebrew subtitles, `.ytt` | one per video |
-| Thumbnail | one per video |
+| Thumbnail, English | one per video |
+| Thumbnail, Hebrew (Boaz, 2026-12-24; the 3x3 has none yet) | one per video |
+| Hebrew voice, `.m4a` | one per video |
 
 - Five parts = five text files. When they are joined into one video, their texts are joined into one file too.
 - Tags: commas between them, no `#`, at most 500 characters for both languages together.
-- The Drive connection takes files up to about 7 MB, so Boaz saves the videos there by hand.
+- The Drive connection takes files up to about 7 MB, so the videos are copied there on Boaz's Windows computer (by Boaz, or by the session that works there: `tools/local-machine-remote-control/STATE.md`).
 - When a step changes, the full video changes too: join it again, and make its subtitles and chapter times again, in both languages.
 - Nothing is uploaded, and no video goes on the website, before Boaz says so.
 
@@ -176,7 +201,7 @@ All in Google Drive, in one main folder, a folder per puzzle. One version of eac
 - [ ] Shadow faces suggested where something is hidden
 - [ ] Colour and black-and-white cheat sheets
 - [ ] Realistic pictures
-- [ ] Videos: story, steps, full, each with the files of section 8
+- [ ] Videos: story, steps, full, each with the files of section 8, the Hebrew voice too
 
 Checks before every push:
 

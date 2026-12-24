@@ -1,10 +1,10 @@
 # A short sample of step 2, for Boaz: the realistic cube with its hidden faces, the guide's picture and three moves.
 #   python3 realistic.py sample-step2.txt CUBES_DIR --half && python3 make.py sample-step2.txt --real CUBES_DIR --half
-voice af_heart
+voice Umbriel
 speed 1.5
-title Picture 1: flat on white, under the place
-cube 1-R
-text Nothing lies in a red spot. So do the moves.|Small d turns only the second layer from the bottom.
+title Case 4: Flat on white, the opposite is free or occupied
+cube 4-R
+text Cyan is free, and red is all empty. So do the moves.|Small d turns only the second layer from the bottom.
 do Fw d Fw'
 text One more tile is up.
 wait 0.5

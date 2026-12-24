@@ -41,9 +41,9 @@ def tidy(seq):
     return " ".join(b + ["", "", "2", "'"][n] for b, n in out)
 
 
-def start(i):
-    """(cube after step 1, the moves to it from the scramble full:1:i)."""
-    r = T.Run(T.make("full", 1, i))
+def start(i, seed=1):
+    """(cube after step 1, the moves to it from the scramble full:SEED:i)."""
+    r = T.Run(T.make("full", seed, i))
     log = []
     turn = lambda s: (log.append(s), T.Run.turn(r, s)) if s else None  # noqa: E731
     for w in M.WHOLE_TURNS:

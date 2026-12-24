@@ -1,0 +1,159 @@
+# Written by full_parts.py from part8-step6b.txt, for the full video. Don't edit it here.
+# Part 8: step 6b, slowly. Edit, then run:  python3 make.py part8-step6b.txt
+# cube ID = a real scrambled cube (step6_cubes.txt) where this case works, the guide's picture beside it.
+# IDs: 6b-A, 6b-A2, 6b-B, 6b-B2, their mirrors 6b-Am ..., part 2: 6b-S, 6b-S2, 6b-Sm, 6b-Sm2.  All commands: README.md
+
+voice Umbriel
+
+title Step 6b: the white edges
+show solve_step6a
+text Step 6b. The side edges are done.|White is still on top.
+wait 0.5
+text Goal: the four white edges whole.
+goal 6b step6b 5 keep
+text On the right, grey doesn't matter yet. On the left,|the halves that must still move have an orange outline.
+wait 0.5
+goal off
+note boaznahum.github.io/cubes-solutions/guides/bandaged-5x5
+text The moves are also in the written guide.|The link is under this video.
+wait 0.3
+note
+
+title How it works
+text Each white edge has two small halves,|left and right of its middle piece.
+outline halves swapped
+wait 0.5
+text Every case moves three halves in a circle:|one goes home, and pushes the wrong one out.
+wait 0.5
+text Part 1: we fill the front edge and the back edge.|The left and right edges are the store.
+wait 0.5
+text Part 2: the last two edges.
+wait 0.5
+
+title Part 1: white on top
+cube 6b-A
+text A half of the front edge is in the store:|in the left edge, its front half. White is on top.
+wait 0.5
+text It goes to the front edge, right of the middle.
+speed 1.2
+do R' F R f R' F' R f'
+wait 0.7
+
+title Part 1: white on the side
+cube 6b-A2
+text Now the half is in the right edge, front half.|White is not on top: it is on the side.
+wait 0.5
+text It goes to the same place.|The same moves, backwards.
+do f R' F R f' R' F' R
+text That is the pattern. White on top: forwards.|White on the side: backwards.
+wait 0.7
+
+title Part 1: from the back halves
+cube 6b-B
+text The half is in the right edge, but in its back half.|White on top: forwards.
+do L F' L' b L F L' b'
+wait 0.7
+cube 6b-B2
+text In the left edge, back half.|White on the side: the same moves, backwards.
+do b L F' L' b' L F L'
+wait 0.7
+
+title Part 1: left of the middle
+cube 6b-Am
+text For the place left of the middle, everything is mirrored.|Right edge, front half, white on top.
+do L F' L' f' L F L' f
+wait 0.5
+cube 6b-Am2
+text Left edge, front half, white on the side:|backwards.
+do f' L F' L' f L F L'
+wait 0.5
+cube 6b-Bm
+text Left edge, back half, white on top.
+do R' F R b' R' F' R b
+wait 0.5
+cube 6b-Bm2
+text Right edge, back half, white on the side:|backwards.
+do b' R' F R b R' F' R
+wait 0.7
+
+title The back edge, and an empty store
+alone
+text These moves never touch the back edge.|So for the back edge, turn the whole cube round, y2.
+wait 0.5
+text No piece in the store, but the front is still wrong?|Do any case for that place: it brings the wrong half out.
+wait 0.7
+
+title Part 2: the last two edges
+cube 6b-S
+text The front and back edges are done. Turn the cube,|so that the last two edges are in front and at the back.
+wait 0.5
+text Look for a half that is home already.|Hold the cube so that it is at the back.
+wait 0.5
+text Here it is at the back right, with the green frame.|So we fill the front edge, right of the middle.
+wait 0.5
+text Three moves first, r' U' r. Then the case you know,|and at the end the three moves back, r' U r.
+do r' U' r R' F R f R' F' R f' r' U r
+wait 0.7
+cube 6b-S2
+text The same, but the half is in the front edge,|with white on the side: backwards.
+do r' U' r f R' F R f' R' F' R r' U r
+wait 0.7
+
+title Part 2: good half at the back left
+cube 6b-Sm
+text The home half is at the back left: the mirror.|First l U l', and at the end l U' l'.
+do l U l' L F' L' f' L F L' f l U' l'
+wait 0.7
+cube 6b-Sm2
+text And with white on the side: backwards.
+do l U l' f' L F' L' f L F L' l U' l'
+wait 0.5
+text All four wrong? Do any of these once, and look again.
+wait 0.7
+
+title Two halves swapped: parity
+alone
+show cube 6b-parity
+text Sometimes two halves are left, and they must change places.|No case can do that.
+outline halves swapped
+wait 1
+text One move helps: small u.|It turns only the second layer.
+outline halves swapped
+do u
+text Now the side edges are broken again.|Do step 6a again, and then step 6b again.
+wait 0.5
+text Here it is, quickly. This time it always comes out right.
+wait 0.3
+play fix 26
+wait 1
+
+title The whole step 6b
+show solve_step6a
+text Now all of 6b, on our cube.
+outline halves swapped
+wait 1
+text Part 1. A green half is in the store.|Turn the cube round, y2, so green is in front.
+do y2
+match 6b-Am2
+text Left edge, front half, white on the side.
+do f' L F' L' f L F L'
+alone
+text Now a blue half. Turn round again.
+do y2
+match 6b-A
+text Left edge, front half, white on top.
+do R' F R f R' F' R f'
+alone
+text The front and back edges are done.|Turn the cube, y': the left face comes to the front.
+do y'
+match 6b-Sm2
+text Part 2. The home half is at the back left,|and this one has white on the side.
+do l U l' f' L F' L' f L F L' l U' l'
+alone
+text All the white edges are whole.
+do y
+wait 1
+
+title Step 6b is done
+text Next, the last part, step 6c: the last centres.
+wait 3

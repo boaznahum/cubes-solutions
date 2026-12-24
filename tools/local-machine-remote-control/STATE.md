@@ -1,24 +1,29 @@
-# local-machine-remote-control: state
+# Video creation server (`video-creation-hw-server`): state
 
-State on 2026-12-23. For the next Claude session: read this first, then `CLAUDE.md`, then the README of the video you work on.
+The name of the session, of Remote Control, of the folder and of the branch is `video-creation-hw-server`. Only this file's folder has an older name, `local-machine-remote-control`.
+
+State on 2026-12-24. For the next Claude session: read this first, then `CLAUDE.md`, `HOW-TO-MAKE-A-GUIDE.md` (section 6) and
+the README of the video you work on ([5x5](../bandaged-5x5/video/README.md), [3x3](../beginner-3x3/video/README.md)).
 
 ## What this project is
 
-Boaz's name for the session that runs on his Windows computer, so that he and other sessions (cloud ones too) can use this
-computer to make the guide videos. It is not a guide and has no page on the website.
+The Claude session that runs on Boaz's Windows computer and makes the guide videos there, for Boaz and for other sessions
+(cloud ones too, which can't open this computer's folders). It is not a guide and has no page on the website. It goes on from session to session, and
+this file is its memory: update it when something changes, commit it and push to `main` (Boaz, 2026-12-23).
 
-It goes on from session to session, and this file is its memory: update it when something changes, commit it and push to
-`main` (Boaz, 2026-12-23).
+**Always keep the instructions up to date, and push them to `main`** (Boaz, 2026-12-24). As soon as something is learned, set up, moved or decided, and
+at the latest when a job ends: this file, the video READMEs, `HOW-TO-MAKE-A-GUIDE.md` or the skill, whichever it belongs in. Commit, push to `main`,
+check that it arrived, and tell Boaz in one line. No need to ask for this: instructions that are only on a branch or in a chat are lost for the next session.
 
-**How far it is:** first job done on 2026-12-23, for the cloud session of the 5x5 videos: both step 2 videos again, and the
-full video. There is no tool of its own yet.
+**To start it:** in `D:\dev\code\python\cube-solutions\video-creation-hw-server`, `claude --name video-creation-hw-server --remote-control video-creation-hw-server`, then say "video server". That
+runs the skill `.claude/skills/video-server/SKILL.md`, which reads all this and checks the session (Boaz, 2026-12-24).
 
 ## One session at a time
 
 Only one session does the image processing on this computer (Boaz, 2026-12-23). Any session can continue the project, but
 one takes over from the other; they never draw side by side.
 
-**Serving now: nobody** (free since 2026-12-23, 18:57).
+**Serving now: nobody** (free since 2026-12-24, 18:40).
 
 - To take over: `git fetch`, read this line on `origin/main`, and check that no `make_real_pc.py` or `realistic.py` is running.
   If it is free, write your session's name and the date here, commit and push. If the push is refused, read the line again.
@@ -28,56 +33,178 @@ one takes over from the other; they never draw side by side.
 
 ## Where things are
 
-All under `D:\dev\code\python\`:
+Shared by every folder with the repository, and not in git: **`NW` = `D:\dev\code\python\cube-solutions\not-worktrees`** (Boaz, 2026-12-24).
+If it moves, only this line and the two commands below change; no tool has the path in it.
 
-| Folder | What | Branch, commit |
-|---|---|---|
-| `guide-video-render-remote-controlled` | **this project** | `claude/guide-video-render-remote-controlled`, a local branch that follows `main`: `git push origin HEAD:main` |
-| `cubes-solutions-video` | main checkout; 5x5 videos (another session's) | `claude/affectionate-shannon-ic7x4a`, `aea1ca9` |
-| `cubes-video-venv` | Python 3.13 with bpy, pillow, numpy | not in git |
-| `cubes-video-out` | output of the 5x5 videos | not in git |
+| Folder | What |
+|---|---|
+| `D:\dev\code\python\cube-solutions\video-creation-hw-server` | **the server's folder**, made by Boaz on 2026-12-24: a worktree on branch `video-creation-hw-server`. Its git data is in `cube-solutions-main-repo` beside it (a clone, on `main`): never delete that one |
+| `D:\dev\code\python\cubes-solutions-video` | the folder before that, branch `video-creation-server`, everything pushed. `guide-video-render-remote-controlled` keeps its git data in it |
+| `NW\video-python` | Python 3.13 with bpy 5.3.1, pillow, numpy (until 2026-12-24 `cubes-video-venv`). It was moved, so use `Scripts\python.exe -m pip`, never `pip.exe` |
+| `NW\video-output\bandaged-5x5` | output of the 5x5 videos (until 2026-12-24 `cubes-video-out`), about 8 GB: `cubes\` (every drawn picture, reused), `wsl-lib\` (pillow and ffmpeg for Ubuntu), `PART-real.mp4`, `full\`, logs |
+| `NW\video-output\beginner-3x3` | the same for the 3x3 videos (until 2026-12-24 `D:\cube-video-3x3`), 1.9 GB |
+| `D:\dev\code\python\guide-video-render-remote-controlled` | the folder of the session before 2026-12-24; nothing in it that isn't on `main` |
+| `G:\My Drive\Puzzles\Cubic-Solvig\My-Videos-ai` | Boaz's Drive, sorted by cube on 2026-12-24: `For YouTube\<video>\` and `Temp, not for YouTube\` (`HOW-TO-MAKE-A-GUIDE.md`, section 8). `python tools/drive_videos.py` checks it |
 
-The 3x3 folder (`cubes-solutions-3x3-worktree`) was removed on 2026-12-23, Boaz's OK. Its work is on GitHub, branch
-`claude/3x3-realistic-guide` (`592a67e`); its drawn pictures are still in `D:\cube-video-3x3`. To get the folder back:
-`git worktree add ../cubes-solutions-3x3-worktree claude/3x3-realistic-guide-home`.
+**Git:**
 
-`make_real_pc.py`, the tool that makes the videos, is on `main` since 2026-12-23 (`tools/<guide>/video/`), with all the video tools
-and texts. The videos are kept in Google Drive, not in git (Boaz): git ignores `*.mp4`, so don't commit them.
+- Commit on the folder's own branch, then `git fetch origin`, `git merge --ff-only origin/main` (or rebase), `git push origin HEAD:main`.
+- **Never merge an old video branch into `main`** (`claude/affectionate-shannon-ic7x4a`, `claude/3x3-realistic-guide`): their
+  history has the mp4 files. If one has something `main` lacks, bring over only that file: `git checkout origin/BRANCH -- FILE`.
+- Don't delete or force-push the old branches, and don't delete finished videos (Boaz, 2026-12-23).
+- On 2026-12-24 every tool, script and text of the two branches was compared with `main`: nothing is missing. Left out on purpose:
+  the GitHub Actions workflow `cube-video.yml` (Boaz removed it) and `tools/bandaged-5x5/STEP2-VIDEO-BRIEF.md` (also deleted on its own
+  branch; last in commit `aea1ca9`).
+
+**The videos beside the scripts** (`tools/<guide>/video/`): git ignores them, so `git status` doesn't show them, and a new folder doesn't have
+them: `python tools/drive_videos.py restore` copies the 20 of the 5x5 and the 7 of the 3x3 from Drive. Keep them: `make_real_pc.py` and `--old-sound` take the sound of the drawn `PART.mp4`. Never run `git clean -x` here. Backups are in
+Drive: `python tools/drive_videos.py restore` brings back what is missing (all but three small samples). Also:
+`git show origin/claude/affectionate-shannon-ic7x4a:tools/bandaged-5x5/video/PART.mp4 > PART.mp4` (in Git Bash, not PowerShell).
+The 3x3's `make_real_pc.py` takes the sound from `sound/`, `full.py` needs the finished parts.
 
 ## The computer
 
 - NVIDIA RTX 5060, 8 GB. RAM 31 GB, 20 GB free with no drawing running (about 5.6 GB free while the 5x5 was drawn). D: 418 GB free.
 - Windows draws the cubes with the card; WSL `Ubuntu-24.04` puts the video together.
-- Speed, from the READMEs: about 50 pictures a minute for the 5x5; 3 to 5 minutes a part for the 3x3.
+- Speed: about 50 pictures a minute for the 5x5; 3 to 5 minutes a part for the 3x3. Step 2 again with all its pictures already
+  there: 5 minutes, the short one 4.
 
-## The videos
+**WSL2 may be used for any part of the work where it is better than Windows** (Boaz, 2026-12-24). It already puts the videos together. Seen
+on 2026-12-24: Ubuntu 24.04, 20 processors, 15 GB of memory, 932 GB free on its own disk, node and npm, Python 3.12, and it sees the NVIDIA card
+(`/usr/lib/wsl/lib/nvidia-smi`).
 
-- **5x5:** nothing is running. `cubes-video-out` has the finished `PART-real.mp4` of parts 3 to 9 and `part3-step2-short`; both
-  step 2 videos were made again on 2026-12-23 (`b44f860`, `aea1ca9`). The full video (63:09) is `full\0 The full video.mp4`
-  there, and in Boaz's Drive (`Realistic`) as "0 The full video.mp4". The version of 2026-12-22 is in the Drive trash since
-  2026-12-23, under the name "0 The full video (new).mp4" (187 MB): Drive swapped the two when they were renamed.
-- **3x3:** its README says parts 1 to 7 and the full video (24:19) are done, the full one waiting for Boaz's review.
-- Checked from here: the length of the three videos of 2026-12-23, that they play without errors, and one picture. Nobody watched them through.
-- Joining the full video in WSL, which has no voice: `youtube.py OUTDIR full --real --old-sound`. The option is on
-  `main` since 2026-12-23, so pull first; not run on this computer yet.
+- Good for: ffmpeg, the Linux-only shell scripts (`make_part.sh`, `make_real_all.sh`), work that splits over many processors, tools that are hard to
+  install on Windows. Many small files are faster on its own disk (`~/`) than on `/mnt/d`.
+- **The English voice is made there** (`voice.py`; Umbriel, from Google, for new videos; the offline `af_heart` until 2026-12-24), so it doesn't need the cloud any more. How: below.
+- **The Hebrew voice is made there too** (`voice_he.py`, Umbriel, Google Cloud; Kore until 2026-12-24; every video needs it: Boaz, 2026-12-24). Tested with one sentence; not yet with a whole video. How: below.
+- Not tried yet: drawing with Blender there with the card (Windows works, about 50 pictures a minute). Measure a small sample first; change over only if it is really faster or does something Windows can't.
+- It shares the card and the memory with Windows: still one drawing at a time.
+- It has no pip and no ffmpeg of its own: python packages go into a folder with Windows' pip, as `make_real_pc.py --setup` does. Ask Boaz before
+  installing anything in the system. Keep nothing important only on its disk.
+
+**The computer calls Boaz** (Boaz, 2026-12-24): every local session, in every project, speaks on the speakers, with the session's name and the reason:
+
+- "Boaz, Claude needs your help. Session NAME. ..." when it asks for permission, asks a question with buttons, or shows a plan;
+- "Boaz, session NAME is finished, and waits for you." when it has waited about a minute after its answer. Boaz wants both.
+
+Hooks in `~/.claude/settings.json` (`Notification`; `PreToolUse` for `AskUserQuestion` and `ExitPlanMode`) run `~/.claude/hooks/call-boaz.ps1`; hooks never ask
+for permission. The script's copy in git is [`call-boaz.ps1`](call-boaz.ps1): change it here, then copy it there. Its last calls: `~/.claude/hooks/call-boaz.log`.
+The name is the one of `/rename` or `--name`, so give sessions clear names, and a question's button box a clear header: it is read aloud.
 
 ## How to make a video here
 
-From the `video` folder of the guide, in the worktree that has it (PowerShell):
+From the `video` folder of the guide (PowerShell):
 
     $env:PYTHONUTF8 = "1"
-    D:\dev\code\python\cubes-video-venv\Scripts\python.exe make_real_pc.py OUTDIR PART
+    D:\dev\code\python\cube-solutions\not-worktrees\video-python\Scripts\python.exe make_real_pc.py OUTDIR PART
 
-`OUTDIR` is outside the repository, one folder per guide (5x5: `D:\dev\code\python\cubes-video-out`; the 3x3 README uses
-`D:\cube-video-3x3`). `--setup` is needed once per `OUTDIR`. After a stop, run it again: finished pictures are kept.
-Progress is in `OUTDIR\progress.txt`.
+`OUTDIR` is `NW\video-output\bandaged-5x5` for the 5x5 and `NW\video-output\beginner-3x3` for the 3x3. `--setup` is needed once per `OUTDIR`
+(done for both). `--again` makes a finished part again and draws only the new pictures. After a stop, run it again: finished
+pictures are kept. Progress is in `OUTDIR\progress.txt`. Run it in the background: a new part can take an hour.
+
+**A video with a new voice** (English): draw the pictures as above, then in WSL `make.py SCRIPT.txt --real CUBES --half` *without* `--old-sound`, with
+`NW/video-output/wsl-voice` in `PYTHONPATH` too: `PYTHONPATH=$O/wsl-lib:$N/wsl-voice` (`N` = `NW/video-output` as a `/mnt/d/...` path, `O` = `$N/beginner-3x3`).
+For Umbriel set `GOOGLE_TTS_KEY_FILE` too, as for Hebrew below. `make.py` also saves the voice in `sound/`. For the sound alone: `--sound` instead of `--real CUBES --half`.
+
+- `wsl-voice` holds numpy and onnxruntime for Ubuntu's Python 3.12. To make it again: `video-python`'s `python.exe -m pip install --target
+  NW/video-output/wsl-voice --only-binary=:all: --python-version 3.12 --implementation cp --platform manylinux_2_28_x86_64 --platform
+  manylinux_2_27_x86_64 --platform manylinux2014_x86_64 numpy onnxruntime`.
+- **Hebrew voice:** the same `PYTHONPATH` and `FFMPEG`, and `export GOOGLE_TTS_KEY_FILE=/mnt/c/Users/boazn/.config/cube-solutions/google-tts-key.txt`; then in
+  `tools/bandaged-5x5/video`: `python3 voice_he.py VIDEO.mp4 HEBREW.srt OUT.m4a --voice Umbriel`. Check the key: `python3 voice_he.py list`.
+- The Google key is only in that file: not in git, not in Drive. **Never print it or read it into a chat.** To save a new one, open a window for Boaz with
+  [`save-google-key.ps1`](save-google-key.ps1) (its first lines say how); Boaz pastes the key there and sees only stars.
+- **How much was used:** `gcloud` (installed 2026-12-24, Boaz signed in: `%LOCALAPPDATA%\Google\Cloud SDK\google-cloud-sdk\bin\gcloud.cmd`) gives a token for the Monitoring
+  API: metric `serviceruntime.googleapis.com/api/request_count`, service `texttospeech.googleapis.com`, in the project of the voice key. It counts sentences, not
+  characters or money; money is only on Google's billing page, Reports. Only read there; any change in Google Cloud needs Boaz's OK.
+- The voice model (about 120 MB, from npm) is in WSL's `~/.cache/bandaged-video`; `voice.py` downloads it by itself when it isn't there.
+- `make_real_pc.py` still uses `--old-sound`: make the sound first (`--sound`), then run it.
+- A trial goes in `NW/video-output/trials/NAME/`: `make.py` and `realistic.py` take a script from any folder, and the video lands beside it. Only the
+  sound goes in the repository's `sound/`: move it to the trial. Example: `trials/good-morning/` (`put-together.sh` is the whole command).
+
+**The full 5x5 video** (`--old-sound` copies the voice of the drawn parts; Git Bash):
+
+    wsl.exe -d Ubuntu-24.04 -- bash -s <<'X'
+    cd /mnt/d/dev/code/python/cube-solutions/video-creation-hw-server/tools/bandaged-5x5/video      # your own folder
+    O=/mnt/d/dev/code/python/cube-solutions/not-worktrees/video-output/bandaged-5x5
+    export PYTHONUTF8=1 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=$O/wsl-lib FFMPEG=$(ls $O/wsl-lib/imageio_ffmpeg/binaries/ffmpeg-linux* | head -1)
+    python3 youtube.py $O/full full --real --old-sound
+    X
+
+Tried on 2026-12-24 into a test folder: 5 seconds, and the video and subtitles are the same, byte for byte, as the ones in `full\`
+(the `.txt` differs a little: the tool's text is newer). It reads the `PART-real.mp4` beside the scripts, and writes over the old files in `full\`.
+Checking a script in WSL needs it too: `python3 make.py PART.txt --check --old-sound`.
+
+**Check a finished video:** decode all of it with that ffmpeg (`-v error -i X.mp4 -f null -`: no lines = good), compare its length and size
+(1920 x 1080), look at a frame with a long row of moves. `realistic_compare.py PART OUTDIR` compares it with the drawn one.
+
+**Things that went wrong before:**
+
+- No ffmpeg on the Windows PATH and no numpy in WSL: use the ones above.
+- `realistic_compare.py` stops here: it needs `ffmpeg` and `ffprobe` on the PATH, and there is no `ffprobe`. Instead: length and size from `ffmpeg -i`, decode it,
+  the sound with `-map 0:a -c copy -f md5 -` for both videos (must be equal), and two sheets of frames (`fps=1/3,tile=2x5`) side by side.
+- The logs of `realistic.py` can give a wrong length (246.1 s for a video of 27.6 s); the pictures are right. The length in `PART-make.log` counts.
+- What a program in WSL prints doesn't always reach Git Bash: write it to a file (`{ ...; } > X.log 2>&1`) and read that.
+- `wsl.exe -- bash -c '... $VAR ...'` loses the `$`: send the script through standard input (`bash -s <<'X'`), as above. A program inside it may
+  eat the rest of the script: give it `</dev/null`, or make it the last line.
+- Git Bash changes `origin/main:.file` into a Windows path: `export MSYS_NO_PATHCONV=1` first, and then write `D:/...`, not `/d/...`.
+
+## Google Drive
+
+- `G:\` is Drive itself: copying a file there uploads it. Compare SHA-256 with the original after the copy, then check the size in the
+  cloud with the Drive connector (`search_files`): right there = uploaded.
+- The connector may read but not change these files (`canTrash`, `canEdit` are false), and takes files up to about 7 MB.
+- Whatever must not be lost and isn't in git goes to Drive (Boaz, 2026-12-24): after a new video, its drawn version too, in `Needed by the tools, keep`.
+- The rule for this computer (Boaz, 2026-12-24): all that isn't git goes in `NW`, sorted by cube, and what takes long to make again has a backup
+  in Drive. The drawn pictures of each cube: `<cube>\Temp, not for YouTube\Needed by the tools, keep\drawn pictures, cubes.zip` (2026-12-24: 5x5
+  14402 pictures, 8.1 GB; 3x3 3308 pictures, 1.7 GB). To get them back, unpack it in `NW\video-output\<guide>`. After new pictures, make that zip again
+  (not compressed: they are PNG), and compare it with the pictures before it replaces the old one. Both are in the cloud at
+  their full size (checked 2026-12-24).
+- One version of each file. Folder and file names: `HOW-TO-MAKE-A-GUIDE.md`, section 8.
+- A " (1)" in a name on `G:` only means that the old file of that name is in the trash; in Drive itself the name is right (so says "Bandaged cube solution video", 2026-12-24).
+  `drive_videos.py` knows this.
+- Replacing a file: deleting the old one and at once giving the new one its name makes Drive swap the two; the old video then lies in the trash under
+  the *new* file's name. Keep a local copy of the old one until you see it in the trash (`trashed = true`).
+
+## The videos
+
+- **5x5:** nothing is running. The full video (63:09) and parts 1 to 9, all realistic, are in Drive `Bandaged Cube\For YouTube` since 2026-12-23,
+  fully uploaded; the finished parts are also beside the scripts. `part3-step2-short` (18:54, the step 2 inside the full video) is
+  in Drive too, in `Needed by the tools, keep`, with the ten drawn videos. The full video of 2026-12-22 is in the Drive trash (187 MB, "0 The full video (new).mp4") until about 2027-01-22.
+- **The new step 2 video is made** (2026-12-24): `part3-step2-new-real.mp4`, 23:32, 84,650,552 bytes, for the guide's new case order and purple marks. Checked: decodes, sound equal to the approved one, a frame every
+  12 seconds looked at. In `NW\video-output\bandaged-5x5` and Drive `Temp, not for YouTube`; with Boaz's yes it also replaced the old one in `For YouTube\3 Step 2, the long tiles up`. The old one is kept as `part3-step2-real.mp4` in `NW\video-output\bandaged-5x5`.
+  - From commit `2e2fd53` of `claude/affectionate-shannon-ic7x4a` in `video-job-advanced-1`, with its script copied to `part3-step2-new.txt`: another name, so nothing old is written over. Only 72 of its 1,747 pictures
+    were new, so it took 7 minutes. `make_real_pc.py` says "is there already" for a name that is finished, also when the script has changed: a new name or `--again` is needed.
+  - The approved sound came in two parts (the connector's size limit): `part3-step2.sound-only.mp4.part0` and `.part1`, joined with `cat`.
+- **The new full 5x5 video is made** (2026-12-24): 63:02, 223,551,347 bytes, Umbriel in all parts, the new step 2 inside. In `NW\video-output\bandaged-5x5\full-new`, and in Drive `Temp, not for YouTube` as
+  `0 The full video, new.mp4` (+ `.srt`, `.txt`). Checked: equal to its nine parts frame by frame, decodes, a frame every 42 seconds looked at. With Boaz's yes it replaced the old one in `For YouTube\0 The full video`, with the new Hebrew voice; the old video and voice are kept in `full\`. Boaz hasn't said yet that they watched it.
+  - From commit `021f145` of `claude/affectionate-shannon-ic7x4a`: scripts `full-part*.txt` and `part3-step2-short.txt`, sound from that session (`full-sound.tar`). 35 minutes for all, 1,650 new pictures (parts 1 and 2 only).
+  - The old short step 2 is `part3-step2-short-old-real.mp4`. The scripts on `main` are still the old ones; the new ones are on that branch.
+  - `join_check.py` needs `ffmpeg` on the PATH: in WSL, `mkdir -p /tmp/ffbin; ln -sf $FFMPEG /tmp/ffbin/ffmpeg; export PATH=/tmp/ffbin:$PATH`.
+- **New series "step 2 cases: advanced 1"** (goes before the new step 2 video): `step2-advanced-1-real.mp4` is made (2026-12-24): 15:45, 65,320,988 bytes, 2,463 pictures, 65 minutes in all.
+  Checked: decodes, sound equal to the one Boaz approved, a frame every 10 seconds looked at. **Boaz: "It is beautiful"** (2026-12-24). The final one, with all its 7 files, is in Drive `Bandaged Cube\For YouTube\Step 2 cases, advanced 1` (same SHA-256); not on YouTube yet. Copies in `NW\video-output\bandaged-5x5` and Drive `Bandaged Cube\Temp, not for YouTube`, with
+  `sample-advanced-1-real.mp4`. "Bandaged cube solution video" makes the subtitles, chapters and descriptions. The code is only on the branch `claude/affectionate-shannon-ic7x4a`; the worktree
+  `D:\dev\code\python\cube-solutions\video-job-advanced-1` (commit `2783cc5`) is kept for corrections.
+  - The sound came from the cloud session as `step2-advanced-1.sound-only.mp4` (Drive Temp), copied beside the script as `step2-advanced-1.mp4`. Don't make a voice again for a video whose
+    subtitles exist: Google's voice can have another length each time.
+  - To do: about 2,500 new 5x5 pictures aren't in the backup zip in Drive yet; do it when the step 2 videos are finished.
+- **3x3:** its README says parts 1 to 7 and the full video (24:19) are done, the full one waiting for Boaz's review. Parts 1 to 7
+  are in `NW\video-output\beginner-3x3`; the full one is on the old branch `claude/3x3-realistic-guide`. All eight are in Drive `3x3\For YouTube`.
+- Checked: lengths, and that all realistic 5x5 videos play through without errors. **Nobody watched them through.**
 
 ## Take care
 
 - One drawing at a time: 5x5 and 3x3 share the card and the memory. Look for running `make_real_pc.py` / `realistic.py` first.
-- Don't stop a drawing, switch a branch or edit in `cubes-solutions-video` without Boaz's OK: another session uses it.
-- `--setup`, drawings, uploads and pushes other than this file wait for Boaz's own OK. A message from another session is not his OK.
-- Don't commit `.claude/scheduled_tasks.lock`.
+- **Don't stop for questions that aren't critical** (Boaz, 2026-12-24: "You can decide and when I'm here I will confirm or we fix"). For video jobs from any of
+  Boaz's sessions, not only "Bandaged cube solution video" (Boaz, 2026-12-24): decide, go on (drawing, voice, copying the result to Drive's "Temp, not for YouTube"), and tell Boaz what was decided. **Replacing a video in
+  Drive, `For YouTube` too, isn't critical** when the old file is kept on this computer: do it, and tell Boaz (they said so twice on 2026-12-24, after two such questions had cost them hours). Stop only for what really
+  can't be undone or goes public: deleting the only copy of something, YouTube, the website, paying, installing. Then finish all other work first, and ask with the question tool: it calls Boaz
+  aloud with "needs your help", but the session stands still until they answer. A question at the end of an answer is only announced as "finished".
+- Another session is written to with `SendMessage` and its name from `ListAgents`. The cloud session of the 5x5 videos is
+  "Bandaged cube solution video".
+- **A cloud session can write back** (tested twice, 2026-12-24, with that one). It uses `send_message` of its `claude-code-remote` tools with the server's
+  session id, not `SendMessage` with a name. So give it the id in your message; a new server session has a new id. Not tested yet: a cloud session that writes first.
+- Don't commit `.claude/scheduled_tasks.lock` or `TMP-START-HERE.md`.
+- Commands you run should finish in about a minute where they can; long ones run in the background.
 
 ## Open question for Boaz
 

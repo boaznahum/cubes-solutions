@@ -1,0 +1,168 @@
+# Written by full_parts.py from part6-step5.txt, for the full video. Don't edit it here.
+# Part 6: step 5, slowly. Edit, then run:  python3 make.py part6-step5.txt
+# go orange green = an orange outline on that piece, an arrow to its place, the place in light blue.
+# The same solve as the story's (solve.txt, line 5).  All commands: README.md
+
+voice Umbriel
+
+title Step 5: finish the 3x3
+show solve_step4
+text Step 5, slowly. The whole yellow side is done.
+wait 0.5
+text Turn the cube over, like a steering wheel:|yellow at the bottom. It stays that way to the end.
+wait 0.3
+play over 1
+wait 0.5
+text Goal: the rest of the big 3x3,|like the last two layers of a 3x3.
+goal 5 step5 5 keep
+text Grey doesn't matter yet.|The long tiles and the yellow side stay home by themselves.
+wait 0.5
+goal off
+
+title A 3x3, with a w on every letter
+note boaznahum.github.io/cubes-solutions/guides/bandaged-5x5
+text These are the moves of the 3x3 beginner guide.|The links are under this video.
+wait 0.3
+note
+lines on
+text Every letter gets a w: two layers turn together.|So look only at the big 3x3: these nine tiles on each face.
+wait 1
+lines off
+text Three parts: the four edges of the middle layer,|then the white cross, then the white corners.
+wait 0.5
+
+title The middle layer: edge to the right
+text Find an edge on top with no white.|Here: orange and green.
+outline orange green
+wait 0.5
+text Turn the whole cube, y, so orange is in front.|y turns the whole cube like U: the right face comes to the front.
+outline orange green
+do y
+text Turn Uw until its side colour|matches the centre below it.
+outline orange green
+do Uw'
+text Its top colour is green, and green is on the right.|So it goes to the right.
+go orange green
+wait 0.5
+speed 1.2
+text The moves to the right.
+go orange green
+do Uw Rw Uw' Rw' Uw' Fw' Uw Fw
+wait 0.7
+
+title The middle layer: edge to the left
+text The next one: red and green.|Turn the cube, so red is in front.
+outline red green
+do y2
+text Bring it above the red centre.
+outline red green
+do Uw'
+text Now green is on the left.|So it goes to the left: the mirror moves.
+go red green
+do Uw' Lw' Uw Lw Uw Fw Uw' Fw'
+wait 0.7
+
+title The middle layer: the last two
+text Blue and orange. Blue in front.
+outline blue orange
+do y
+text Bring it above the blue centre.
+outline blue orange
+do Uw
+text Orange is on the right: to the right.
+go blue orange
+do Uw Rw Uw' Rw' Uw' Fw' Uw Fw
+text Blue and red.
+outline blue red
+do Uw2
+text Red is on the left: to the left.
+go blue red
+do Uw' Lw' Uw Lw Uw Fw Uw' Fw'
+text The middle layer is done.|The inner tiles don't matter now.
+wait 0.7
+
+title No edge on top fits?
+text Then an edge sits in the middle layer in a wrong place.|Hold it at the front right, and do the moves to the right once.
+wait 0.3
+text It comes out to the top. Then put it in its place.
+wait 0.5
+
+title The white cross
+text Now the white cross on top.|Look at the four white edges: which have white on top?
+outline white up
+wait 1
+text Two, next to each other: an L.|Hold it so that they are at the back and on the left.
+outline white up
+wait 0.5
+text The moves for an L.
+outline white up
+do Fw Uw Rw Uw' Rw' Fw'
+text The white cross is there.
+outline white up
+wait 1
+
+title The cross: the side colours
+text Now the sides. Turn Uw,|until you see which edges match their centres.
+do Uw
+text These moves swap the front and the left edge.
+do Rw Uw Rw' Uw Rw Uw2 Rw' Uw
+text One more Uw, and all four edges match.
+do Uw
+wait 0.7
+
+title The white corners: to their places
+text Now the corners. Find one that is in its right place:|its three colours match. It may be twisted.
+outline white orange green
+wait 0.7
+text Turn the whole cube, y,|so that this corner is at the front right.
+outline white orange green
+do y
+text The other three must go round.|Look where the back right corner belongs.
+go white green red
+wait 1
+text These three go round clockwise.
+do Lw' Uw Rw Uw' Lw Uw Rw' Uw'
+text Now every corner is in its place.|Two of them are still twisted.
+wait 0.7
+
+title The white corners: twist them
+text The first twisted corner is at the front right.|White is in front: these four moves, four times.
+outline white orange green
+do Rw' Dw' Rw Dw Rw' Dw' Rw Dw Rw' Dw' Rw Dw Rw' Dw' Rw Dw
+text White is on top. The rest looks broken: that is fine.|Don't turn the whole cube now.
+wait 0.5
+text Turn only the top, Uw',|until the next twisted corner is at the front right.
+outline white orange blue
+do Uw'
+text White is on the right:|the four moves, only two times.
+outline white orange blue
+do Rw' Dw' Rw Dw Rw' Dw' Rw Dw
+text After the last corner, everything comes back.
+do Uw
+text Blue in front again.
+do y'
+wait 0.7
+
+title Two more cases
+show solve_step5 Fw Uw Rw Uw' Rw' Fw'
+text The white cross again. Two white edges in a line:|hold the line from left to right.
+outline white up
+do Fw Rw Uw Rw' Uw' Fw'
+text No white edge on top? Do the moves for an L once,|and then you have a line or an L.
+wait 0.7
+show solve_step5 Lw' Uw Rw Uw' Lw Uw Rw' Uw'
+text The corners again. The right corner is at the front right,|and the others go round the other way.
+outline white blue orange
+wait 0.7
+text Then these are the moves.
+do Uw Rw Uw' Lw' Uw Rw' Uw' Lw
+wait 0.5
+text No corner in its place?|Do one of the two once, from any side, and look again.
+wait 0.7
+
+title Step 5 is done
+text The big 3x3 is done.|Look at the nine tiles on each face.
+lines on
+wait 1
+text Next, step 6: only the small pieces are left.|The cube stays turned over.
+wait 3

@@ -2,12 +2,13 @@
 half a second), on sheets.
 
     python3 stills.py part8-step6b.txt OUTDIR     # OUTDIR/part8-step6b-stills-1.png ...; no voice, a few seconds
+    python3 stills.py part8-step6b.txt OUTDIR 12 40     # only these scenes, each one big (counted from 1, row by row, 24 on a sheet)
 """
 import multiprocessing
 import os
 import sys
 
-SCRIPT, OUT = sys.argv[1], sys.argv[2]
+SCRIPT, OUT, BIG = sys.argv[1], sys.argv[2], [int(n) for n in sys.argv[3:]]
 sys.argv = ["make.py", SCRIPT, "--check"]
 import make as K  # noqa: E402
 from PIL import Image  # noqa: E402
@@ -30,6 +31,11 @@ if __name__ == "__main__":
     was, K.film = K.film, lambda emit, secs, picture: was(None, secs, picture)      # no fades
     K.play(lambda pic, n: PICS.append(pic) if n > 7 else None)
     name = os.path.splitext(os.path.basename(SCRIPT))[0]
+    for n in BIG:
+        Image.frombytes("RGB", (K.W, K.H), PICS[n - 1]()).save(os.path.join(OUT, f"{name}-scene-{n}.png"))
+    if BIG:
+        os.remove(quiet)
+        sys.exit()
     with multiprocessing.get_context("fork").Pool() as pool:
         ims = pool.map(small, range(len(PICS)))
     for k in range(0, len(ims), 24):

@@ -1,0 +1,99 @@
+# Written by full_parts.py from part7-step6a.txt, for the full video. Don't edit it here.
+# Part 7: step 6a, slowly. Edit, then run:  python3 make.py part7-step6a.txt
+# cube ID = a real scrambled cube (step6_cubes.txt) where this case works, the guide's picture beside it.
+# IDs: 6a-right, 6a-left.  All commands: README.md
+
+voice Umbriel
+
+title Step 6: the small pieces
+show solve_step5
+text Step 6. The big 3x3, the long tiles|and the yellow side are done.
+wait 0.5
+text Only small pieces are left, in three parts:|the side edges, the white edges, and the last centres.
+wait 0.7
+
+title Step 6a: the side edges
+text Goal: the four upright edges whole.
+goal 6a step6a 5 keep
+text On the right, grey doesn't matter yet. On the left,|the small edge pieces that must still move have an orange outline.
+wait 0.5
+goal off
+note boaznahum.github.io/cubes-solutions/guides/bandaged-5x5
+text The moves are also in the written guide.|The link is under this video.
+wait 0.3
+note
+
+title What is missing
+text The lower half of each side edge is home already.|The upper half is a small piece: an edge half.
+wait 0.7
+text Look for the halves on top. If a half has no white,|it belongs in a side edge.
+wait 0.7
+
+title To the right
+cube 6a-right
+text This half has no white.|Its front colour is the colour of the front centre.
+wait 0.5
+text Its top colour is the colour of the right face.|So it goes to the right.
+wait 0.5
+speed 1.2
+text Capital letters turn one layer.|Small f turns only the second layer.
+do U' f U F' U' f' U F
+wait 0.7
+
+title To the left
+cube 6a-left
+text Here the top colour is the colour of the left face.|So it goes to the left: the mirror moves.
+do U f' U' F U f U' F'
+wait 0.7
+
+title Before the case: line it up
+alone
+show cube 6a-right U
+text If the side colour is not above its own centre,|turn U, until it is.
+wait 0.3
+do U'
+match 6a-right
+text Now it looks like the picture.
+wait 1
+
+title No half on top fits?
+alone
+show cube 6a-out
+text Here every half on top has white.|But a side edge still has a wrong upper half.
+outline spot 6a-right
+wait 1
+text Hold it at the front right, and do the moves to the right once.|The wrong half comes out to the top.
+outline spot 6a-right
+do U' f U F' U' f' U F
+text Then line it up, and put it in its place.
+wait 0.7
+
+title The whole step 6a
+show solve_step5
+text Now all of 6a, on our cube.|Three halves are missing.
+wait 0.5
+text The first one: turn the top, U2,|and it is above its own centre.
+do U2
+match 6a-right
+text To the right.
+do U' f U F' U' f' U F
+alone
+text Turn the whole cube, y': the left face comes to the front.
+do y'
+match 6a-left
+text The next half goes to the left.
+do U f' U' F U f U' F'
+alone
+text And the last one is at the back.|Turn the whole cube twice, y2.
+do y2
+match 6a-right
+text To the right.
+do U' f U F' U' f' U F
+alone
+text All four side edges are whole.|Turn the top, until the white layer lines up.
+do y' U2
+wait 1
+
+title Step 6a is done
+text Next, step 6b: the white edges.
+wait 3
