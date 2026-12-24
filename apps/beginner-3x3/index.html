@@ -11,16 +11,36 @@
 </head>
 <body>
 <main>
-  <div class="crumb"><a href="../../guides/beginner-3x3/">← The guide</a></div>
+  <div class="crumb"><a href="../../guides/beginner-3x3/">← The guide</a><span id="tools" hidden><button class="link" id="lostBtn">I'm lost</button><button class="link" id="again">Start again</button><button class="link" id="restart">New cube</button></span></div>
   <h1 id="name">Beginner 3x3: guided</h1>
   <p class="notice" id="notice" hidden></p>
 
   <section id="photos">
-    <p class="lead">Take six photos, one of each face, in any order and any way round.</p>
+    <p class="lead">Take six photos, one of each face, in any order and any way round. Then follow the voice.</p>
     <p>Hold the phone straight above each face, and don't turn any layer between the photos. They stay on your phone.</p>
     <label class="main-btn">Add photos<input type="file" id="files" accept="image/*" multiple></label>
+    <button id="resume" hidden>Go on with your last cube</button>
     <div id="thumbs"></div>
     <p id="problem" role="alert"></p>
+    <div id="noPhotos"><h2>Without photos</h2>
+    <button id="scramble">Scramble a cube</button>
+    <button id="choose">Choose a ready cube</button></div>
+  </section>
+
+  <section id="bank" hidden>
+    <h2>Choose a cube</h2>
+    <p>From the last step alone to a whole cube.</p>
+    <div id="list"></div>
+    <div class="row"><button id="bankBack">Back</button></div>
+  </section>
+
+  <section id="mix" hidden>
+    <h2>Scramble a cube</h2>
+    <p>With a solved cube in your hand: white face on top, blue face in front. Do these moves:</p>
+    <p id="mixMoves"></p>
+    <canvas id="mixCube" class="cube" role="img" aria-label="The scrambled cube, the hidden faces next to it"></canvas>
+    <p class="quiet">Now it looks like this. No cube in your hand? Just start and watch.</p>
+    <div class="row"><button id="mixBack">Back</button><button id="mixNew">Another</button><button id="mixGo" class="go">Start</button></div>
   </section>
 
   <section id="corners" hidden>
@@ -31,18 +51,42 @@
 
   <section id="which" hidden>
     <h2>Which one is your cube?</h2>
-    <p>The photos fit more than one cube. Hold yours with the yellow face on top and the blue face in front, and tap the one that is the same.</p>
+    <p>The photos fit more than one cube. Hold yours with <span class="hold"></span>, and tap the one that is the same.</p>
     <div id="cubes"></div>
     <div class="row"><button id="whichBack">Back to the photos</button></div>
   </section>
 
   <section id="check" hidden>
     <h2>Is this your cube?</h2>
-    <p>Hold it with the yellow face on top and the blue face in front, and compare. Is a square wrong? Tap it.</p>
+    <p>Hold it with <span class="hold"></span>, and compare. Is a square wrong? Tap it.</p>
     <canvas id="checkCube" class="cube" role="img" aria-label="Your cube from the front and right, the hidden faces next to it"></canvas>
     <div id="palette" role="group" aria-label="The right colour" hidden></div>
     <p id="warn" role="alert"></p>
-    <div class="row"><button id="no">Back to the photos</button><button id="yes" class="go">Yes</button></div>
+    <div class="row"><button id="no">Back to the photos</button><button id="yes" class="go">Yes, start</button></div>
+  </section>
+
+  <section id="lost" hidden>
+    <h2>Does your cube look like this?</h2>
+    <p id="lostHold"></p>
+    <canvas id="lostCube" class="cube" role="img" aria-label="How your cube should look, from the front and right, the hidden faces next to it"></canvas>
+    <p id="lostWhen" aria-live="polite"></p>
+    <div class="row"><button id="lostNo">No, go one turn back</button><button id="lostYes" class="go">Yes, go on from here</button></div>
+    <p>You know which turn went wrong? Undo it on your cube, then compare again.</p>
+    <p class="quiet"><button class="link" id="lostPhotos">Nothing fits: take new photos</button></p>
+  </section>
+
+  <section id="guide" hidden>
+    <div id="stage">
+    <div class="ways" role="group" aria-label="How to go"><button data-way="beginner">Beginner</button><button data-way="advanced">Advanced</button></div>
+    <p id="where"></p>
+    <h2 id="title" aria-live="polite"></h2>
+    <p id="part"></p>
+    <p id="subtitle"></p>
+    <div id="cubebox"><canvas id="cube" class="cube" role="img" aria-label="Your cube now, from the front and right, the hidden faces next to it"></canvas></div>
+    <nav class="row" id="bar"><button id="back">Back</button><button id="pause">Pause</button><button id="next" class="go">Next</button></nav>
+    </div>
+    <p class="quiet" id="more"></p>
+    <p class="quiet"><button class="link" id="sound"></button></p>
   </section>
 </main>
 <script type="module" src="src/app.js"></script>

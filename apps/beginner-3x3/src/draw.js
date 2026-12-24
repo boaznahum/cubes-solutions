@@ -10,6 +10,9 @@ export const placeOf = id => PLACE_OF[id];
 /** Where a piece is after this move. */
 export const movedTo = (at, move) => PLACE_OF[carry(move)[square(at, at[0])]];
 
+/** The outlines after a move: orange goes with its piece; cyan is a place, and goes only with the whole cube. */
+export const carried = (marks, move) => marks.map(m => (m.colour === 'orange' || 'xyz'.includes(move[0]) ? { ...m, at: movedTo(m.at, move) } : m));
+
 export class Drawing {
   /** small: only the cube, without the hidden faces (the pictures in the list) */
   constructor(canvas, small = false) { this.el = canvas; this.g = canvas.getContext('2d'); this.run = 0; this.small = small; this.matters = null; }
@@ -41,7 +44,7 @@ export class Drawing {
     const grey = {};
     if (this.matters) for (const p of PLACES) { const name = cube.piece(p); for (const id of squares(p)) grey[id] = !this.matters(name, cube.colours[id]); }
     const shown = id => (grey[id] ? 'grey' : cube.colours[id]);
-    const M = [...marks].sort((a, b) => (a.colour === 'orange') - (b.colour === 'orange')).map(m => ({ ...m, ids: m.ids || squares(m.at) }));      // the orange one on top
+    const M = marks.filter(m => m.colour !== 'cyan' || !marks.some(o => o.colour === 'orange' && o.at && o.at === m.at)).sort((a, b) => (a.colour === 'orange') - (b.colour === 'orange')).map(m => ({ ...m, ids: m.ids || squares(m.at) }));      // the orange one on top
     const layer = (draw, alpha) => { S.start(w, h, this.s, this.ox, this.oy); draw(); g.globalAlpha = alpha; g.drawImage(S.el, 0, 0, w, h, 0, 0, w, h); g.globalAlpha = 1; };
     g.clearRect(0, 0, w, h);
     if (!this.small) layer(() => floating(S, shown, turning ? [] : M), turning ? .3 : 1);          // the floating faces wait until the turn is over
@@ -66,7 +69,7 @@ export class Drawing {
     return true;
   }
 
-  /** Plays moves one after the other from `cube`; the outlines `marks` go with their pieces, `stay` keeps its place. Resolves true when it reached the end. */
+  /** Plays moves one after the other from `cube`; the outlines go as in carried(); one that stays is not drawn while its layer turns. Resolves true when it reached the end. */
   async play(cube, moves, marks = [], speed = 1) {
     const run = ++this.run;
     let c = cube.copy();
@@ -75,11 +78,11 @@ export class Drawing {
       while (true) {
         const f = Math.min(1, (performance.now() - t0) / ms);
         if (run !== this.run) return false;
-        this.show(c, marks, { axis, layers, angle: angle * (f * f * (3 - 2 * f)) });
+        this.show(c, marks.filter(x => x.colour !== 'cyan' || layers.length === 3 || !squares(x.at).some(id => layers.includes(PLACE[id][axis]))), { axis, layers, angle: angle * (f * f * (3 - 2 * f)) });
         if (f === 1) break;
         await frameTime();
       }
-      c = c.copy().turn(m); marks = marks.map(x => ({ ...x, at: movedTo(x.at, m) }));
+      c = c.copy().turn(m); marks = carried(marks, m);
       this.show(c, marks);
       await new Promise(r => setTimeout(r, 260));
       if (run !== this.run) return false;

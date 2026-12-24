@@ -1,18 +1,16 @@
 // Turns the solution (engine.js) into steps for the reader. Every step: what is said, what to turn, what to see. It is data: tests read it too.
-// acts: in order, a sentence, or {move, say}: the sentence first, and when it is over the turn; {say, marks}: these outlines fade in while it
-// is said; {marks} alone: they fade to these; rest: then time to look. An outline goes with its piece when the cube turns.
-// Two ways. "beginner": step by step, with the reasons, the first time a row of moves comes one move for each Next, after that flowing.
-// "advanced": straight to what to do.
+// acts, in order: a sentence; {say, marks, rest}: these outlines fade in while it is said, rest: then time to look; {move, say}: first the
+// sentence, then the turn. An orange outline goes with its piece when the cube turns, a cyan one is a place and stays.
+// Two ways. "beginner": with the reasons; the first time a row of moves comes, one move for each Next, after that flowing. "advanced": what to do.
 import { STEPS, next } from './engine.js';
-import { Cube } from './cube.js';
-import { movedTo } from './draw.js';
+import { carried } from './draw.js';
 import { NAMES } from './legal.js';
 
 const NUMBER = ['no', 'one', 'two', 'three', 'four'], Big = t => t[0].toUpperCase() + t.slice(1), ORDER = 'WYBRGO';
 const names = piece => [...piece].sort((a, b) => ORDER.indexOf(a) - ORDER.indexOf(b)).map(c => NAMES[c]), list = l => (l.length > 2 ? `${l.slice(0, -1).join(', ')} and ${l[l.length - 1]}` : l.join(' and '));
 const kind = piece => (piece.length === 3 ? 'corner' : 'edge');
-/** The guide's steps as the reader counts them: 4a and 4b are both step 4. */
-export const STAGES = { cross: [1, 'White cross', 'cross'], corners: [2, 'White corners', 'corners'], middle: [3, 'Middle layer', 'middle'], up: [4, 'Yellow cross', 'yellow-cross'], sides: [4, 'Yellow cross', 'yellow-cross-4b-the-cross-s'], places: [5, 'Corners to their places', 'corner-places'], twist: [6, 'Turn the corners', 'twist'] };
+/** The guide's steps as the reader counts them (4a and 4b are both step 4), and their place in the guide's page. */
+export const STAGES = { cross: [1, 'White cross', 'cross'], corners: [2, 'White corners', 'corners'], middle: [3, 'Middle layer', 'middle'], up: [4, 'Yellow cross', 'yellow-cross'], sides: [4, 'Yellow cross', 'yellow-cross'], places: [5, 'Corners to their places', 'corner-places'], twist: [6, 'Turn the corners', 'twist'] };
 
 // Every sentence is one of a limited number, so that each can be a sound file (build/voice_list.mjs lists them all).
 export const SAY = {
@@ -20,12 +18,13 @@ export const SAY = {
   facing: (up, front) => `The ${up} face is on top, the ${front} face is in front.`,
   plan: 'We solve it in six steps, layer by layer.',
   start: 'Press Next to start.',
+  ready: 'This cube is solved already.',
   // a step begins
   step: { cross: 'Step 1: the white cross.', corners: 'Step 2: the white corners.', middle: 'Step 3: the middle layer.', up: 'Step 4: the yellow cross.', sides: 'Now the side colours of the yellow cross.', places: 'Step 5: the yellow corners go to their places.', twist: 'Step 6: turn the yellow corners.' },
   goal: { cross: 'The goal: a white cross on top, and each white edge also fits the centre below it.', corners: 'The goal: the whole white layer, with one colour in the top row of each side.', middle: 'The goal: the two bottom layers. Four edges are missing, the ones with no yellow.', up: 'The goal: a yellow cross on top.', sides: 'The goal: each edge of the cross also fits the centre below it.', places: 'The goal: each corner is between the centres of its three colours. It may still be turned.', twist: 'The goal: the cube is solved.' },
   grey: "Grey pieces don't matter yet.",
   over: { cross: 'The white cross is done.', corners: 'The white layer is done.', middle: 'The two bottom layers are done.', up: 'The yellow cross is there.', sides: 'The yellow cross is done.', places: 'All four corners are in their places.' },
-  already: { cross: 'The white cross is done already.', corners: 'The white corners are done already.', middle: 'The middle layer is done already.', up: 'The yellow cross is there already.', sides: 'The side colours fit already.', places: 'The corners are in their places already.' },
+  already: { cross: 'The white cross is done already.', corners: 'The white corners are done already.', middle: 'The middle layer is done already.', up: 'The yellow cross is there already.', sides: 'The side colours fit already.', places: 'The corners are in their places already.', twist: 'The corners are right already.' },
   some: (n, what) => (n === 1 ? `One ${what} is in its place already.` : `${Big(NUMBER[n])} ${what}s are in their places already.`),
   // turning the whole cube: said each time what it does
   turnTo: { y: 'Turn the whole cube, y: like U, so the right face comes to the front.', y2: 'Turn the whole cube twice, y2: the back face comes to the front.', "y'": "Turn the whole cube back, y': the left face comes to the front.", x2: 'Turn the whole cube over, x2: yellow comes to the top.' },
@@ -63,8 +62,7 @@ export const SAY = {
   shape: { dot: 'None: only a dot.', L: 'Two, next to each other: an L.', line: 'Two, opposite each other: a line.' },
   holdL: 'Turn U until the L is at the left and at the back.',
   holdLine: 'Turn U, so that the line goes from left to right.',
-  held: 'It lies right already.',
-  makes: { dot: 'These moves make an L of the dot.', L: 'The same moves make a line of the L.', line: 'The same moves make the cross of the line.' },
+  makes: { dot: 'The same moves make an L of the dot.', L: 'The same moves make a line of the L.', line: 'The same moves make the cross of the line.' },
   makesFirst: { dot: 'These moves make an L of the dot.', L: 'These moves make a line of the L.', line: 'These moves make the cross of the line.' },
   cross: 'These moves make the cross.',
   right4: 'Turn U until the right edge fits the right centre.',
@@ -73,11 +71,11 @@ export const SAY = {
   lastTwo: 'The right and the back fit. The left and the front must be swapped.',
   swap: 'This is the swap: the left and the front edge change places.',
   swapAgain: 'Now the swap again.',
-  swapFirst: 'First turn U the other way, so that the edge is in front.',
+  swapFirst: 'First one turn, so that this edge is in front.',
   swapBack: 'Turn U back.',
-  swapNext: 'Turn U the other way.',
+  swapNext: 'One turn the other way.',
   // step 5
-  one: 'One corner is in its place, with its three colours next to their centres: orange.',
+  one: 'One corner is in its place, between the centres of its three colours: orange.',
   none: 'No corner is in its place. We do the moves once, then one is.',
   stays: 'It must be at the front, on the right. There it stays.',
   round: 'The moves take the other three corners one place further.',
@@ -97,100 +95,171 @@ export const SAY = {
 /** Which squares have their colour in this step; the others are grey. A piece is named by its colours. */
 export const MATTERS = {
   cross: piece => piece.length === 2 && piece.includes('W'), corners: piece => piece.includes('W'), middle: piece => !piece.includes('Y'),
-  up: (piece, colour) => !piece.includes('Y') || piece.length === 2 && colour === 'Y', sides: piece => !piece.includes('Y') || piece.length === 2,
+  up: (piece, colour) => !piece.includes('Y') || (piece.length === 2 && colour === 'Y'), sides: piece => !piece.includes('Y') || piece.length === 2,
 };
-
-/** Is the white layer done? Then the cube is held with yellow on top from the start. */
-const white = cube => { const see = (a, f) => cube.see(a, f); return ['cross', 'corners'].every(s => next(s, [], see).do === 'done'); };
-/** How the cube is held at the start. cube: held in any way. */
-export function held(cube) {
-  const c = cube.copy(), bring = (face, colour) => ['', 'x2', 'x', "x'", 'z', "z'", 'y', 'y2', "y'"].find(m => c.copy().turn(m).see(face, face) === colour);
-  c.turn(bring('U', 'W')); c.turn(['', 'y', 'y2', "y'"].find(m => c.copy().turn(m).see('F', 'F') === 'B'));
-  if (white(c)) { c.turn('x2'); c.turn(['', 'y', 'y2', "y'"].find(m => c.copy().turn(m).see('F', 'F') === 'B')); }
-  return c;
+/** The places that a step fills, one after the other. */
+const GOAL = { cross: ['UF', 'UR', 'UB', 'UL'], corners: ['UFR', 'UBR', 'UBL', 'UFL'], middle: ['FR', 'BR', 'BL', 'FL'] };
+const fits = (cube, at) => [...at].every(f => cube.see(at, f) === cube.see(f, f));
+/** How many pieces of this step are right, or null if the step isn't one piece after the other. */
+function count(cube, stage) {
+  if (!GOAL[stage]) return null;
+  const c = cube.copy(); if (c.see('U', 'U') !== (stage === 'middle' ? 'Y' : 'W')) c.turn('x2');
+  return GOAL[stage].filter(at => fits(c, at)).length;
 }
+/** The turns of the whole cube that bring it to the hold of the start: white on top and blue in front; if the white layer is done already, yellow on top. */
+export function holding(cube) {
+  const moves = [], c = cube.copy(), bring = (list, face, colour) => { const m = list.find(m => c.copy().turn(m).see(face, face) === colour); if (m) { moves.push(m); c.turn(m); } }, Y = ['', 'y', 'y2', "y'"];
+  bring(['', 'x2', 'x', "x'", 'z', "z'"], 'U', 'W'); bring(Y, 'F', 'B');
+  if (count(c, 'cross') === 4 && count(c, 'corners') === 4) { moves.push('x2'); c.turn('x2'); bring(Y, 'F', 'B'); }
+  return moves.join(' ');
+}
+export const held = cube => cube.copy().turn(holding(cube));
 
-/** All steps from this cube to the end. Each: {stage, round, cube (before the turn), after, turn: [moves], title, acts, marks, wait, ...}
- *  open: {stage} = begin inside this stage, without the first words (the reader changed the way). */
+/** All steps from this cube to the end. Each: {stage, round, count, cube (before the turn), after, turn: [moves], title, acts, before, marks (the outlines at its start and its end), wait, ...}
+ *  open: {stage, intro}: begin in this stage, with or without its first words (the reader changed the way). */
 export function script(start, rules, way, { from = 'photos', open = null } = {}) {
-  const steps = [], cube = start.copy(), slow = way === 'beginner', known = new Set(), see = (a, f) => cube.see(a, f);
-  let round = 0, stage = open ? open.stage : 'start', pending = [];
-  /** full the first time, short after that */
-  const once = (key, full, short = null) => { if (known.has(key)) return short === null ? [] : [short].flat(); known.add(key); return [full].flat(); };
+  const steps = [], cube = start.copy(), slow = way === 'beginner', known = new Set(), told = new Set(), see = (a, f) => cube.see(a, f);
+  let stage = open ? open.stage : 'start', round = 0, played = null, counted = [null, null];       // how many pieces are right, counted when a round begins
   const step = s => {
     const before = cube.copy(), turn = s.acts.filter(a => a.move).map(a => a.move);
     turn.forEach(m => cube.turn(m));
-    steps.push({ stage, round, marks: [], wait: true, ...s, turn, cube: before, after: cube.copy() });
+    if (s.over || counted[0] !== round) counted = [round, count(before, stage)];
+    steps.push({ stage, round, count: counted[1], before: [], marks: [], wait: true, ...s, turn, cube: before, after: cube.copy() });
   };
-  const orange = (at, to) => [...(to && to !== at ? [{ at: to, colour: 'cyan' }] : []), ...(at ? [{ at, colour: 'orange' }] : [])];
-  const turns = (moves, first) => moves.map((m, i) => ({ move: m, say: i || !first ? SAY.move(m) : first }));
-  /** Where an outline is after these moves: orange goes with its piece, cyan is a place and goes only with the whole cube. */
-  const after = (marks, moves) => moves.reduce((l, m) => l.map(x => (x.colour === 'orange' || 'xyz'.includes(m[0]) ? { ...x, at: movedTo(x.at, m) } : x)), marks);
+  const after = (marks, moves) => moves.reduce(carried, marks), orange = ats => ats.map(at => ({ at, colour: 'orange' }));
+  const road = (at, to) => [...(to && to !== at ? [{ at: to, colour: 'cyan' }] : []), { at, colour: 'orange' }];
+  const turns = moves => moves.map(m => ({ move: m, say: SAY.move(m) })), whole = moves => moves.map(m => ({ move: m, say: SAY.turnTo[m] }));
+  /** Only the beginner hears these; only the first time. */
+  const why = (...l) => (slow ? l.flat().filter(Boolean) : []), once = t => { if (known.has(t)) return []; known.add(t); return why(t); };
 
-  /** One case: words, then its moves. The first time slowly, one move for each Next; later, or in the advanced way, flowing. */
-  function play(title, words, parts, marks, { say = null, key = parts.flat().join(' ') } = {}) {
+  /** A case: words[k] before its part number k. A row of moves is slow the first time (one move for each Next) and flowing after that. */
+  function play(name, parts, words, marks, tail = null) {
     parts.forEach((moves, k) => {
-      const extra = say ? [say[k]].flat().filter(Boolean) : [], lead = [...(k ? [] : words), ...extra], name = moves.join(' '), sum = parts.length > 1 ? `${k + 1} of ${parts.length}` : '';
-      if (moves.length === 1) { step({ title: name, big: true, name: title, sum, acts: [...lead, ...turns(moves)], sequence: moves, marks: after(marks, moves), before: marks, wait: slow }); marks = after(marks, moves); return; }
-      const fresh = slow && !known.has('row ' + name); known.add('row ' + name);
-      if (fresh) moves.forEach((m, i) => { step({ title: name, big: true, name: title, sum, acts: [...(i ? [] : [...lead, SAY.moves]), ...turns([m])], sequence: moves, at: i, before: marks, marks: after(marks, [m]) }); marks = after(marks, [m]); });
-      else { step({ title: name, big: true, name: title, sum, acts: [...lead, ...(slow && !k ? [SAY.same] : []), ...turns(moves)], sequence: moves, together: true, before: marks, marks: after(marks, moves) }); marks = after(marks, moves); }
+      const row = moves.join(' '), last = k === parts.length - 1, sum = parts.length > 1 ? `${k + 1} of ${parts.length}` : '', say = (words[k] || []).filter(Boolean);
+      const lead = say.map((t, i) => (i || k ? t : { say: t, marks })), done = why(last && tail), base = { big: true, name, sum, sequence: moves, rule: played };
+      const fresh = slow && moves.length > 1 && !known.has('row ' + row), again = slow && moves.length > 1 && !fresh && !k && !told.has(row);
+      known.add('row ' + row); if (again) told.add(row);
+      if (!fresh) { step({ ...base, title: row, acts: [...lead, ...(again ? [SAY.same] : []), ...turns(moves), ...done], together: true, before: marks, marks: after(marks, moves), wait: slow || last }); marks = after(marks, moves); return; }
+      moves.forEach((m, i) => { step({ ...base, title: row, at: i, acts: [...(i ? [] : [...lead, SAY.moves]), ...turns([m]), ...(i === moves.length - 1 ? done : [])], before: marks, marks: after(marks, [m]) }); marks = after(marks, [m]); });
     });
   }
-  /** A turn that brings something to its place. */
-  const set = (title, words, moves, marks) => step({ title, acts: [...words, ...turns(moves)], before: marks, marks: after(marks, moves), sequence: moves, big: true, together: true, wait: slow });
+  /** A turn that brings something to where it must be. */
+  const set = (name, words, moves, marks) => step({ title: moves.join(' '), name, big: true, sequence: moves, together: true, acts: [...words, ...turns(moves)], before: marks, marks: after(marks, moves), wait: slow });
 
-  const first = open ? STEPS.indexOf(open.stage) : 0;
   if (!open) {
-    const up = NAMES[cube.see('U', 'U')], front = NAMES[cube.see('F', 'F')];
-    step({ title: from === 'bank' ? 'The cube you chose' : from === 'scramble' ? 'The scrambled cube' : 'Your cube', acts: [SAY.cube[from], { rest: true }, SAY.facing(up, front), ...(slow ? [SAY.plan] : []), SAY.start] });
+    const front = NAMES[see('F', 'F')], up = NAMES[see('U', 'U')], over = cube.solved();
+    step({ title: { bank: 'The cube you chose', scramble: 'The scrambled cube' }[from] || 'Your cube', acts: over ? [SAY.cube[from], SAY.ready] : [SAY.cube[from], { rest: true }, SAY.facing(up, front), ...why(SAY.plan), SAY.start], end: over });
+    if (over) return steps;
   }
-  for (const name of STEPS.slice(first)) {
+  for (const name of STEPS.slice(open ? STEPS.indexOf(open.stage) : 0)) {
+    if (cube.solved()) break;
     stage = name; round++;
-    const ask = mine => next(name, rules, see, mine), title = STAGES[name][1];
-    let hit = ask(null), mine = null, played = 0, spoken = null;
-    const done = cube.solved() && !open;
-    if (done) break;
-    // --- the step begins
-    if (!open || name !== open.stage) {
-      const lay = name === 'middle' && hit.do === 'hold' && hit.over;
-      const over = lay ? [{ move: 'x2', say: SAY.turnTo.x2 }] : [];
-      if (hit.do === 'done') { step({ title, acts: [SAY.step[name], SAY.already[name]], wait: false }); continue; }
-      const ready = already(name);
-      step({ title, acts: [SAY.step[name], ...over, ...(slow ? [SAY.goal[name], ...once('grey', SAY.grey)] : []), ...(ready ? [SAY.some(...ready)] : []), ...(name === 'twist' ? [SAY.noTurn(NAMES[cube.see('F', 'F')]), SAY.broken] : [])], intro: true, wait: slow });
+    const title = STAGES[name][1], ask = piece => next(name, rules, see, piece), now = { piece: null, last: null, side: null };
+    let hit = ask(null);
+    if (!(open && open.stage === name && !open.intro)) {
+      // the white layer was done from the start: the cube is held with yellow on top
+      const under = 'cross corners'.includes(name) && see('U', 'U') === 'Y', over = hit.over ? whole(hit.moves) : [], c = cube.copy(); over.forEach(a => c.turn(a.move));
+      const n = count(c, name), done = under || next(name, rules, (a, f) => c.see(a, f)).do === 'done', facing = over.length ? [SAY.facing('yellow', NAMES[c.see('F', 'F')])] : [];
+      if (done) { step({ title, acts: [SAY.step[name], ...over, SAY.already[name]], intro: true, wait: false }); continue; }
+      step({ title, acts: [SAY.step[name], ...over, ...facing, ...why(SAY.goal[name]), ...(MATTERS[name] ? once(SAY.grey) : []), ...why(n && SAY.some(n, { cross: 'white edge', corners: 'white corner', middle: 'middle edge' }[name])), ...(name === 'twist' ? [SAY.noTurn(NAMES[see('F', 'F')]), SAY.broken] : [])], intro: true });
       hit = ask(null);
     }
-    // --- its pieces
-    while (hit.do !== 'done') {
-      if (hit.do === 'none') { step({ title: 'No answer', acts: [SAY.none6], end: true }); return steps; }
-      if (steps.length > 900) throw new Error('no end');
-      TELL[name](hit);
-      mine = hit.piece || null; hit = ask(mine);
+    for (let n = 0; hit.do !== 'done'; n++) {
+      if (hit.do === 'none') { step({ title: 'No answer', acts: [SAY.none6], end: true, none: true }); return steps; }
+      if (n > 80) throw new Error('no end');
+      played = hit.rule || null;
+      (GOAL[name] ? pieces : { up, sides, places, twist }[name])(hit, now, name);
+      now.last = hit.do === 'case' ? hit.rule.case : hit.do;
+      hit = ask(now.piece);
     }
-    if (SAY.over[name]) step({ title, acts: [SAY.over[name]], wait: false, over: true });
-
-    /** How many pieces are right already, in words. */
-    function already(s) {
-      if (!['cross', 'corners', 'middle'].includes(s)) return null;
-      const c = cube.copy(); if (c.see('U', 'U') !== (s === 'middle' ? 'Y' : 'W')) c.turn('x2');
-      const at = { cross: ['UF', 'UR', 'UB', 'UL'], corners: ['UFR', 'UBR', 'UBL', 'UFL'], middle: ['FR', 'BR', 'BL', 'FL'] }[s], n = at.filter(p => [...p].every(f => c.see(p, f) === c.see(f, f))).length;
-      return n ? [n, { cross: 'white edge', corners: 'white corner', middle: 'middle edge' }[s]] : null;
-    }
+    if (slow && SAY.over[name]) step({ title, acts: [SAY.over[name]], over: true, wait: false });
   }
-  steps.length && (stage = 'twist');
+  stage = 'twist';
   step({ title: 'Solved!', acts: [SAY.solved], end: true, done: true, wait: false });
   return steps;
 
-  // Each step of the guide: one answer of the engine -> steps for the reader. (Function declarations: they are used above.)
-  function piece(hit, stageName) {
-    // the first words about this piece: which one, where it is, where it goes; and the cube is turned so that its place is in front
-    round++; spokenOf = hit.piece;
-    const marks = orange(hit.at, hit.to), acts = [{ say: SAY.now(hit.piece), marks, rest: slow }];
-    const hold = hit.do === 'hold' ? hit.moves : [];
-    acts.push(...hold.map(m => ({ move: m, say: SAY.turnTo[m] })));
-    if (slow && SAY.place[stageName]) acts.push(...once('place ' + stageName, SAY.place[stageName]));
-    step({ title: Big(names(hit.piece).join('-')) + ' ' + kind(hit.piece), acts, before: [], marks: after(marks, hold), wait: slow });
-    return hit.do === 'hold';
+  // ---- One answer of the engine -> steps for the reader
+
+  /** Steps 1 to 3: one piece after the other. */
+  function pieces(hit, now, name) {
+    const what = Big(names(hit.piece).join('-')) + ' ' + kind(hit.piece), marks = road(hit.at, hit.to), rule = hit.rule && hit.rule.case, first = hit.piece !== now.piece;
+    if (first) round++;
+    // which piece, and the cube is turned so that its place is in front
+    const side = name === 'middle' && !hit.stuck && now.side !== hit.piece;
+    if (first || hit.do === 'hold' || side) {
+      const hold = hit.do === 'hold' ? hit.moves : [], acts = [];
+      if (first && hit.stuck) acts.push(SAY.stuck); else if (first && name === 'middle') acts.push(...once(SAY.look3));
+      if (first) acts.push({ say: SAY.now(hit.piece), marks, rest: true });
+      if (hit.stuck) acts.push(...why(SAY.stuckFront));
+      if (side) { acts.push(...why(SAY.side(NAMES[hit.side]))); now.side = hit.piece; }
+      acts.push(...whole(hold));
+      if (first && hit.at !== hit.to && SAY.place[name]) acts.push(...why(SAY.place[name]));
+      now.piece = hit.piece; if (first) now.last = null;
+      if (acts.length) step({ title: what, acts, before: first ? [] : marks, marks: after(marks, hold), wait: slow });
+      if (hold.length) return;
+    }
+    if (hit.do === 'set') return set(what, why(!now.last && name !== 'middle' && SAY.atBottom, name === 'middle' ? SAY.above : SAY.under), hit.moves, marks);
+    const white = hit.rule.shows && hit.rule.shows.split(' ')[1];
+    if (rule === 'cross-drop') return play(what, hit.rule.parts, [why(hit.at === hit.to ? SAY.topTurned : SAY.topWrong, SAY.drop)], marks);
+    if (rule === 'cross-down') {
+      const there = why(now.last !== 'cross-drop' && SAY.inMiddle), slide = hit.before.length;
+      return play(what, slide ? [hit.before, ...hit.rule.parts, hit.after] : hit.rule.parts, slide ? [[...there, ...why(SAY.slide)], why(SAY.lower), why(SAY.slideBack)] : [[...there, ...why(SAY.lower)]], marks);
+    }
+    if (rule === 'corner-out') return play(what, hit.rule.parts, [why(hit.at === hit.to ? SAY.topTurned : SAY.topWrong, SAY.takeOut)], marks);
+    if (rule === 'cross-in' || rule === 'corner-in') return play(what, hit.rule.parts, [why(!now.last && SAY.atBottom, SAY.white[white], rule === 'corner-in' && white === 'D' && SAY.roll)], marks, rule === 'corner-in' && white === 'D' ? null : SAY.good);
+    if (rule === 'middle-out') return play(what, hit.rule.parts, [why(SAY.lift)], marks);
+    return play(what, hit.rule.parts, [why(SAY.goes[hit.to])], marks, SAY.good);
+  }
+
+  /** Step 4a: a dot, an L or a line. */
+  function up(hit, now) {
+    const name = { dot: 'A dot', L: 'An L', line: 'A line' }[hit.shape], marks = orange(hit.up);
+    if (now.last !== 'set') { round++; step({ title: name, acts: [...once(SAY.only4).flatMap(t => [t, { rest: true }]), marks.length ? { say: SAY.shape[hit.shape], marks, rest: true } : SAY.shape[hit.shape]], marks, wait: slow }); }
+    if (hit.do === 'set') return set(name, why(hit.shape === 'L' ? SAY.holdL : SAY.holdLine), hit.moves, marks);
+    const row = hit.rule.parts[0].join(' '), one = rules.filter(c => c.case === 'cross-up' && c.moves.length > 1).every(c => c.moves.join(' ') === row);       // one row for all three
+    play(name, hit.rule.parts, [why(!one || hit.shape === 'line' && !known.has('row ' + row) ? SAY.cross : (known.has('row ' + row) ? SAY.makes : SAY.makesFirst)[hit.shape])], []);
+  }
+
+  /** Step 4b: the right edge, then the back, then the last two. */
+  function sides(hit) {
+    round++;
+    const name = 'The side colours';
+    if (hit.do === 'set') return set(name, why(SAY.right4), hit.moves, road(hit.at, hit.to));
+    if (hit.last) return play(name, hit.rule.parts, [[SAY.lastTwo, ...why(SAY.swap)]], orange(['UF', 'UL']));
+    const left = hit.at === 'UL';
+    play(name, hit.rule.parts, left ? [[SAY.backLeft, ...why(SAY.swapFirst)], why(SAY.swap), why(SAY.swapBack)] : [[SAY.backFront, ...why(SAY.swap)], why(SAY.swapNext), why(SAY.swapAgain), why(SAY.swapBack)], road(hit.at, hit.to));
+  }
+
+  /** Step 5: one corner stays, three go round. */
+  function places(hit, now) {
+    const name = 'Corners to their places';
+    if (!hit.right.length) { round++; return play(name, hit.rule.parts, [[SAY.none]], []); }
+    if (now.last !== 'places' && now.last !== 'hold') {
+      round++;
+      const hold = hit.do === 'hold' ? hit.moves : [], marks = orange(hit.right);
+      step({ title: name, acts: [{ say: SAY.one, marks, rest: true }, ...why(SAY.stays), ...whole(hold)], marks: after(marks, hold), wait: slow });
+      if (hold.length) return;
+    }
+    const way = hit.rule.to && SAY.roundWay[hit.to];
+    play(name, hit.rule.parts, [now.last === 'places' ? [SAY.roundAgain] : way ? [way] : why(SAY.round)], orange(['UFR']));
+  }
+
+  /** Step 6: the corners one after the other at the front right; only U between them. */
+  function twist(hit, now) {
+    round++;
+    if (hit.last) return set('The last turn', why(SAY.sides), hit.moves, []);
+    const marks = orange([hit.at]);
+    if (hit.do === 'set') return set('The next corner', why(now.last === 'twist' ? SAY.next6 : SAY.find6), hit.moves, marks);
+    play('Turn the corner', hit.rule.parts, [[SAY.times[hit.rule.parts.length]]], marks);
   }
 }
-let spokenOf = null;
+
+/** The way back for "I'm lost": every look that the cube had, the newest first: {step, done (turns of that step), cube}. */
+export function history(steps, at) {
+  const out = [], look = c => JSON.stringify(c.colours);
+  for (let i = at; i >= 0; i--) for (let done = steps[i].turn.length; done >= 0; done--) {
+    const cube = steps[i].cube.copy().turn(steps[i].turn.slice(0, done).join(' '));
+    if (!out.length || look(out[out.length - 1].cube) !== look(cube)) out.push({ step: i, done, cube });
+  }
+  return out;
+}

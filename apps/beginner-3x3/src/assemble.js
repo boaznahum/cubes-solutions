@@ -19,6 +19,15 @@ const light = (C, p) => [0, 1, 2].map(k => Math.max(.02, C.reduce((s, c, i) => s
 const under = (c, g) => c.map((v, k) => v / g[k]), sum = a => a[0] + a[1] + a[2];
 
 const spin = i => (i % 3) * 3 + 2 - Math.floor(i / 3);             // square i after a quarter turn of the photo, clockwise
+/** How far two read faces are from each other, on average for a square, at the nearest of the four ways round. */
+export function nearness(a, b) {
+  const [A, B] = [a, b].map(f => f.squares.map(q => labOf(linear(q))));
+  let at = [...Array(9).keys()], best = 1e9;
+  for (let n = 0; n < 4; n++) { best = Math.min(best, at.reduce((t, to, k) => t + far(A[k], B[to]), 0) / 9); at = at.map(spin); }
+  return best;
+}
+/** Two photos of one face are nearer than this; the nearest two faces of made-up cubes are not (test/near.mjs). */
+const SAME = 9;
 /** The six centres first: six different colours in one light. Then for each photo, each square: how far it is from each colour. */
 function colours(faces) {
   const C = faces.map(f => linear(f.squares[4]));
@@ -42,13 +51,8 @@ function colours(faces) {
     }
     return all.map((g, i) => g.map((v, k) => Object.fromEntries(CS.map(c => [c, k === 4 ? (c === centre[i] ? 0 : 45) : far(v, now[c])]))));
   });
-  // the same face photographed twice? Its other squares are the same too, in one of the four ways round. (A glare on one centre looks like it, and is not.)
-  const seen = looks[0].map(g => g.map((d, k) => (k === 4 ? '' : CS.reduce((a, b) => (d[b] < d[a] ? b : a))))), clear = looks[0].map(g => g.reduce((t, d, k) => t + (k === 4 ? 0 : Math.min(...Object.values(d))), 0) / 8 < 12), again = twice.filter(i => seen.some((o, j) => {
-    if (j === i || own[j] !== own[i] || !clear[i] || !clear[j]) return false;
-    let at = [...Array(9).keys()];
-    for (let n = 0; n < 4; n++) { if (at.filter((to, k) => k !== 4 && seen[i][k] === o[to]).length > 6) return true; at = at.map(spin); }
-    return false;
-  }));
+  // the same face photographed twice? Then its other squares look the same too. (A glare on one centre looks like it, and is not.)
+  const again = twice.filter(i => faces.some((o, j) => j !== i && nearness(faces[i], o) < SAME));
   if (again.length) return { error: 'twice', twice: again.map(i => own[i]), missing: again.map(i => centre[i]) };
   return { centre, looks };
 }

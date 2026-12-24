@@ -93,3 +93,5 @@ Each is one sound file, about 130 in all; some 15 exist already in the first app
 5. **Photos,** with his real cube. He sends six photos of it, scrambled; they stay out of git.
 6. **The voice,** when the words are final: `video-creation-hw-server`, in its own folder `beginner-3x3-app-voice`.
 7. **The site,** when he says yes. The marks change the guide's page, so they go live only then too. 8. **Hebrew,** later.
+
+**Where it stands, 2026-12-24:** 1, 2, 3 and 5 are done. The photos work on his real cube (his words: "photos work, go on with the guiding"). The guiding, the ready cubes and Scramble are built and tested, with subtitles only; he tries them on the private page. Next: his comments, then the voice.
