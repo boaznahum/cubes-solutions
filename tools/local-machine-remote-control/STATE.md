@@ -165,8 +165,8 @@ Checking a script in WSL needs it too: `python3 make.py PART.txt --check --old-s
 - **5x5:** nothing is running. The full video (63:09) and parts 1 to 9, all realistic, are in Drive `Bandaged Cube\For YouTube` since 2026-12-23,
   fully uploaded; the finished parts are also beside the scripts. `part3-step2-short` (18:54, the step 2 inside the full video) is
   in Drive too, in `Needed by the tools, keep`, with the ten drawn videos. The full video of 2026-12-22 is in the Drive trash (187 MB, "0 The full video (new).mp4") until about 2027-01-22.
-- **To do: the 5x5's step 2 video is made again** (Boaz, 2026-12-24: "today we will regenerate step 2"). **Wait for the instructions of the step 2 session**
-  (cloud, "step 2 bandaged"); don't start before they come. The plan is on `main`: `tools/bandaged-5x5/video/NEXT-STEP2-VIDEOS.md` (two jobs: step 2 and the
+- **To do: the 5x5's step 2 video is made again** (Boaz, 2026-12-24: "today we will regenerate step 2"). **Wait for the instructions of
+  "Bandaged cube solution video"** (cloud), not of "step 2 bandaged" (Boaz, 2026-12-24); don't start before they come. The plan is on `main`: `tools/bandaged-5x5/video/NEXT-STEP2-VIDEOS.md` (two jobs: step 2 and the
   full video again; then a new series "step 2 cases: advanced 1"). By it, "Bandaged cube solution video" writes the scripts and this server draws; Boaz looks at
   the script and stills first, then the drawn video, and says yes before the realistic one. Why: the guide's step 2 changed after the video was made (2026-12-23, and its cases again on
   2026-12-24), so `part3-step2.txt` doesn't fit it any more: `make.py part3-step2.txt --check` stops with "case 2-R: the cube breaks", `sample-step2.txt` with
