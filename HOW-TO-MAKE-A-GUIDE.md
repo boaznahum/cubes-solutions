@@ -142,12 +142,13 @@ Tools, scripts and texts: `tools/<guide>/video/`, on `main`. All the principles:
 |---|---|---|
 | Title, description, tags | yes | yes |
 | Subtitles | `.srt` | `.ytt`, because YouTube puts a Hebrew `.srt` on the left |
-| Voice | `af_heart`, a woman | Kore, a woman: a sound file of its own, `.m4a`, for YouTube's Hebrew audio track |
+| Voice, new videos (Boaz, 2026-12-24) | Umbriel, a man (Google): `voice Umbriel` in the script | Umbriel too: a sound file of its own, `.m4a`, for YouTube's Hebrew audio track |
+| Voice, videos finished before that; they stay as they are for now | `af_heart`, a woman | Kore, a woman |
 
 - One text for voice and subtitles: the voice reads the subtitles.
 - **Every video needs both voices, and the voices are made on Boaz's computer** (Boaz, 2026-12-24), by the session `video-creation-hw-server`:
   - English: `voice.py`, through `make.py`. Works there; how: `tools/local-machine-remote-control/STATE.md`.
-  - Hebrew: `tools/bandaged-5x5/video/voice_he.py VIDEO.mp4 HEBREW.srt OUT.m4a --voice Kore`, for every cube. It needs the Google key, which is only in the cloud now: until the key is on the computer too, a cloud session makes this file.
+  - Hebrew: `tools/bandaged-5x5/video/voice_he.py VIDEO.mp4 HEBREW.srt OUT.m4a --voice Umbriel`, for every cube. The Google key it needs is on Boaz's computer since 2026-12-24 (how to run it there: `tools/local-machine-remote-control/STATE.md`), and in the cloud. The key is never in git, in Drive or in a chat.
 - New words or new timing in a video: make its Hebrew voice again too, also the full video's.
 - The Hebrew description is the whole one: links, chapters, moves.
 - Hebrew words: slot = משבצת, case = מקרה, source = מקור, recipe = מתכון.

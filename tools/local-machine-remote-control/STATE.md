@@ -75,8 +75,8 @@ on 2026-12-24: Ubuntu 24.04, 20 processors, 15 GB of memory, 932 GB free on its 
 
 - Good for: ffmpeg, the Linux-only shell scripts (`make_part.sh`, `make_real_all.sh`), work that splits over many processors, tools that are hard to
   install on Windows. Many small files are faster on its own disk (`~/`) than on `/mnt/d`.
-- **The English voice is made there** (`voice.py`, `af_heart`; first used 2026-12-24, on a 10-second clip), so it doesn't need the cloud any more. How: below.
-  The Hebrew voice, which every video needs, is to be made here too (Boaz, 2026-12-24). Not yet: its Google key is only in the cloud, so a cloud session makes it until then.
+- **The English voice is made there** (`voice.py`; Umbriel, from Google, for new videos; the offline `af_heart` until 2026-12-24), so it doesn't need the cloud any more. How: below.
+- **The Hebrew voice is made there too** (`voice_he.py`, Umbriel, Google Cloud; Kore until 2026-12-24; every video needs it: Boaz, 2026-12-24). Tested with one sentence; not yet with a whole video. How: below.
 - Not tried yet: drawing with Blender there with the card (Windows works, about 50 pictures a minute). Measure a small sample first; change over only if it is really faster or does something Windows can't.
 - It shares the card and the memory with Windows: still one drawing at a time.
 - It has no pip and no ffmpeg of its own: python packages go into a folder with Windows' pip, as `make_real_pc.py --setup` does. Ask Boaz before
@@ -104,11 +104,18 @@ pictures are kept. Progress is in `OUTDIR\progress.txt`. Run it in the backgroun
 
 **A video with a new voice** (English): draw the pictures as above, then in WSL `make.py SCRIPT.txt --real CUBES --half` *without* `--old-sound`, with
 `NW/video-output/wsl-voice` in `PYTHONPATH` too: `PYTHONPATH=$O/wsl-lib:$N/wsl-voice` (`N` = `NW/video-output` as a `/mnt/d/...` path, `O` = `$N/beginner-3x3`).
-`make.py` also saves the voice in `sound/`. For the sound alone: `--sound` instead of `--real CUBES --half`.
+For Umbriel set `GOOGLE_TTS_KEY_FILE` too, as for Hebrew below. `make.py` also saves the voice in `sound/`. For the sound alone: `--sound` instead of `--real CUBES --half`.
 
 - `wsl-voice` holds numpy and onnxruntime for Ubuntu's Python 3.12. To make it again: `video-python`'s `python.exe -m pip install --target
   NW/video-output/wsl-voice --only-binary=:all: --python-version 3.12 --implementation cp --platform manylinux_2_28_x86_64 --platform
   manylinux_2_27_x86_64 --platform manylinux2014_x86_64 numpy onnxruntime`.
+- **Hebrew voice:** the same `PYTHONPATH` and `FFMPEG`, and `export GOOGLE_TTS_KEY_FILE=/mnt/c/Users/boazn/.config/cube-solutions/google-tts-key.txt`; then in
+  `tools/bandaged-5x5/video`: `python3 voice_he.py VIDEO.mp4 HEBREW.srt OUT.m4a --voice Umbriel`. Check the key: `python3 voice_he.py list`.
+- The Google key is only in that file: not in git, not in Drive. **Never print it or read it into a chat.** To save a new one, open a window for Boaz with
+  [`save-google-key.ps1`](save-google-key.ps1) (its first lines say how); Boaz pastes the key there and sees only stars.
+- **How much was used:** `gcloud` (installed 2026-12-24, Boaz signed in: `%LOCALAPPDATA%\Google\Cloud SDK\google-cloud-sdk\bin\gcloud.cmd`) gives a token for the Monitoring
+  API: metric `serviceruntime.googleapis.com/api/request_count`, service `texttospeech.googleapis.com`, in the project of the voice key. It counts sentences, not
+  characters or money; money is only on Google's billing page, Reports. Only read there; any change in Google Cloud needs Boaz's OK.
 - The voice model (about 120 MB, from npm) is in WSL's `~/.cache/bandaged-video`; `voice.py` downloads it by itself when it isn't there.
 - `make_real_pc.py` still uses `--old-sound`: make the sound first (`--sound`), then run it.
 - A trial goes in `NW/video-output/trials/NAME/`: `make.py` and `realistic.py` take a script from any folder, and the video lands beside it. Only the
