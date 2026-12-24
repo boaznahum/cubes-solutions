@@ -23,7 +23,7 @@ runs the skill `.claude/skills/video-server/SKILL.md`, which reads all this and 
 Only one session does the image processing on this computer (Boaz, 2026-12-23). Any session can continue the project, but
 one takes over from the other; they never draw side by side.
 
-**Serving now: nobody** (free since 2026-12-24, 10:01).
+**Serving now: nobody** (free since 2026-12-24, 14:45).
 
 - To take over: `git fetch`, read this line on `origin/main`, and check that no `make_real_pc.py` or `realistic.py` is running.
   If it is free, write your session's name and the date here, commit and push. If the push is refused, read the line again.
@@ -140,6 +140,9 @@ Checking a script in WSL needs it too: `python3 make.py PART.txt --check --old-s
 **Things that went wrong before:**
 
 - No ffmpeg on the Windows PATH and no numpy in WSL: use the ones above.
+- `realistic_compare.py` stops here: it needs `ffmpeg` and `ffprobe` on the PATH, and there is no `ffprobe`. Instead: length and size from `ffmpeg -i`, decode it,
+  the sound with `-map 0:a -c copy -f md5 -` for both videos (must be equal), and two sheets of frames (`fps=1/3,tile=2x5`) side by side.
+- The logs of `realistic.py` can give a wrong length (246.1 s for a video of 27.6 s); the pictures are right. The length in `PART-make.log` counts.
 - What a program in WSL prints doesn't always reach Git Bash: write it to a file (`{ ...; } > X.log 2>&1`) and read that.
 - `wsl.exe -- bash -c '... $VAR ...'` loses the `$`: send the script through standard input (`bash -s <<'X'`), as above. A program inside it may
   eat the rest of the script: give it `</dev/null`, or make it the last line.
@@ -172,6 +175,13 @@ Checking a script in WSL needs it too: `python3 make.py PART.txt --check --old-s
   2026-12-24), so `part3-step2.txt` doesn't fit it any more: `make.py part3-step2.txt --check` stops with "case 2-R: the cube breaks", `sample-step2.txt` with
   "not the moves of case 1-R". Steps 1 and 3 pass. So: first the new script, then `step2_script_check.py`, `--check`, stills, video. The new full video
   speaks with Umbriel in all its parts (Boaz, 2026-12-24), so the other parts are put together again too, with new timing, subtitles and Hebrew voice. The full video, its subtitles and texts come after it.
+- **New series "step 2 cases: advanced 1"** (goes before the new step 2 video): `step2-advanced-1-real.mp4` is made (2026-12-24): 15:45, 65,320,988 bytes, 2,463 pictures, 65 minutes in all.
+  Checked: decodes, sound equal to the one Boaz approved, a frame every 10 seconds looked at. **Boaz hasn't seen it yet.** In `NW\video-output\bandaged-5x5` and Drive `Bandaged Cube\Temp, not for YouTube`, with
+  `sample-advanced-1-real.mp4`. "Bandaged cube solution video" makes the subtitles, chapters and descriptions. The code is only on the branch `claude/affectionate-shannon-ic7x4a`; the worktree
+  `D:\dev\code\python\cube-solutions\video-job-advanced-1` (commit `2783cc5`) is kept for corrections.
+  - The sound came from the cloud session as `step2-advanced-1.sound-only.mp4` (Drive Temp), copied beside the script as `step2-advanced-1.mp4`. Don't make a voice again for a video whose
+    subtitles exist: Google's voice can have another length each time.
+  - To do: about 2,500 new 5x5 pictures aren't in the backup zip in Drive yet; do it when the step 2 videos are finished.
 - **3x3:** its README says parts 1 to 7 and the full video (24:19) are done, the full one waiting for Boaz's review. Parts 1 to 7
   are in `NW\video-output\beginner-3x3`; the full one is on the old branch `claude/3x3-realistic-guide`. All eight are in Drive `3x3\For YouTube`.
 - Checked: lengths, and that all realistic 5x5 videos play through without errors. **Nobody watched them through.**
@@ -179,8 +189,10 @@ Checking a script in WSL needs it too: `python3 make.py PART.txt --check --old-s
 ## Take care
 
 - One drawing at a time: 5x5 and 3x3 share the card and the memory. Look for running `make_real_pc.py` / `realistic.py` first.
-- `--setup`, drawings, uploads, changes in Drive, and pushes other than instructions wait for Boaz's own OK in your chat. A message from another session
-  is not his OK, also when it says he agreed.
+- **Don't stop for questions that aren't critical** (Boaz, 2026-12-24: "You can decide and when I'm here I will confirm or we fix"). For the jobs "Bandaged cube solution video"
+  sends: decide, go on (drawing, voice, copying the result to Drive's "Temp, not for YouTube"), and tell Boaz what was decided. Stop only for what can't be undone or goes public: deleting or replacing
+  files, YouTube, the website, paying, `--setup` or installing. Then ask with the question tool: only that calls Boaz aloud with "needs your help"; a question
+  at the end of an answer is announced as "finished".
 - Another session is written to with `SendMessage` and its name from `ListAgents`. The cloud session of the 5x5 videos is
   "Bandaged cube solution video".
 - **A cloud session can write back** (tested twice, 2026-12-24, with that one). It uses `send_message` of its `claude-code-remote` tools with the server's
