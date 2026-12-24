@@ -99,7 +99,7 @@ $('choose').onclick = async () => {
   screen('bank');
   $('list').replaceChildren(...bank.map(c => {
     const cube = ready(c), a = about(cube, cases), b = document.createElement('button'), pic = document.createElement('canvas'), text = document.createElement('span'), name = document.createElement('b'), info = document.createElement('span'), chips = document.createElement('span');
-    name.textContent = c.name; info.textContent = `${a.down} tiles down · ${a.used.length} cases to play`; chips.className = 'chips';
+    name.textContent = c.name; info.textContent = `${a.down} tiles not in place · ${a.used.length} cases to play`; chips.className = 'chips';
     for (const { colour, cases: n } of a.colours) { const e = document.createElement('i'); e.className = colour; e.textContent = `${colour} ${n.join(', ')}`; chips.append(e); }
     pic.setAttribute('aria-hidden', 'true'); text.append(name, info, chips); b.append(pic, text); b.onclick = () => begin(cube, 'bank');
     return b;
@@ -235,7 +235,7 @@ $('lostYes').onclick = () => {
 $('lostPhotos').onclick = () => $('restart').click();
 $('again').onclick = () => {
   halt(); go(0);
-  $('where').textContent = 'Your own cube must look like this to start again. If not, press New cube.';
+  $('where').textContent = 'Your cube must look like this, or press New cube.';
 };
 $('restart').onclick = () => { halt(); photos = []; look(); screen('photos'); };
 // the other way: from the start of the case that the reader is in

@@ -14,7 +14,7 @@ const NUMBER = [, 'one', 'two', 'three', 'four', 'five', 'six'], NTH = [, 'first
 export const SAY = {
   cube: { photos: 'This is your cube.', bank: 'This is the cube you chose.' },
   facing: name => `The yellow face is on top, the ${name} face is in front.`,
-  down: n => (n === 1 ? 'One long tile is down.' : `${n} long tiles are down.`),
+  down: n => (n === 1 ? 'One long tile is not in place yet.' : `${n} long tiles are not in place yet.`),
   plan: { learn: 'We go over the cases one by one, until one fits. Green cases first.', quick: 'We go straight to the case that fits.' },
   skip: 'We look only at the cases for the tiles in front, and skip the others.',
   start: 'Press Next to start.',
@@ -23,8 +23,8 @@ export const SAY = {
   dwBack: 'Turn Dw once more: the bottom is back where it was.',
   y: 'Then turn the whole cube, y: like U, so the right face comes to the front.',
   hold: name => `The ${name} face is in front now.`,
-  empty: 'No long tile that is down shows in front.',
-  source: 'A tile that is down shows in front: orange.',
+  empty: 'No tile to check in front.',
+  source: 'There is one tile to check in front: orange.',
   emptyFor: colour => `No tile in front is one for the ${colour} cases.`,
   several: n => `There are ${NUMBER[n]} tiles to check in front. We take them one by one.`,
   nth: n => (n === 1 ? 'The first tile: orange.' : `Now the ${NTH[n]} tile: orange.`),
@@ -90,9 +90,9 @@ export function script(start, cases, way, from = 'photos') {
     const n = downOf(cube).length, here = cube.copy();
     const { stops, fit } = search(cases, (side, dw) => { const c = here.copy(); for (let i = 0; i < side; i++) c.turn('y'); for (let i = 0; i < dw; i++) c.turn('Dw'); return c.look(); });
     const orange = downOf(cube).map(place => ({ place, colour: 'orange' }));
-    // the start is slow: only the cube, how it is held, then the tiles that are down, and the cube is clean again before the search
+    // the start is slow: only the cube, how it is held, then the tiles that are not in place, and the cube is clean again before the search
     if (!round) step({ title: from === 'bank' ? 'The cube you chose' : 'Your cube', acts: [SAY.cube[from], { rest: true }, SAY.facing(NAMES[cube.colours.F33]), { say: SAY.down(n), marks: orange, rest: true }, { marks: [] }, SAY.plan[way], ...(way === 'learn' ? [SAY.skip] : []), SAY.start] });
-    else step({ title: n === 1 ? '1 tile is down' : `${n} tiles are down`, acts: [SAY.again, SAY.down(n)], marks: orange, wait: false, lines: [{ text: 'Orange: every long tile that is still down.' }] });
+    else step({ title: n === 1 ? '1 tile not in place yet' : `${n} tiles not in place yet`, acts: [SAY.again, SAY.down(n)], marks: orange, wait: false, lines: [{ text: 'Orange: every long tile that is not in place yet.' }] });
     if (!fit) { step({ title: 'No case fits', acts: [SAY.none], lines: [{ text: 'Check the photos: is every long tile where it is on your cube?' }], end: true }); return steps; }
     if (way === 'learn') stops.forEach((s, i) => {
       const acts = [], place = { colour: s.colour, side: s.side, dw: s.dw };

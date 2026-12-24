@@ -48,7 +48,7 @@ const server = http.createServer((q, r) => {
     await p.click('#lostYes'); await end('from the start again after being lost, step by step');
   }
   if (await part('2')) {
-    // the start: only the cube, then the tiles that are down, then clean again; it waits
+    // the start: only the cube, then the tiles that are not in place, then clean again; it waits
     await choose(4);
     const steps = await p.evaluate(async () => {
       const g = document.querySelector('#cube').getContext('2d'), out = [], t0 = performance.now(), px = () => { const d = g.getImageData(0, 0, g.canvas.width, g.canvas.height).data; let n = 0; for (let i = 0; i < d.length; i += 4) if (d[i] === 245 && d[i + 1] === 135 && d[i + 2] === 31) n++; return n > 200; };
@@ -56,7 +56,7 @@ const server = http.createServer((q, r) => {
       return out;
     });
     console.log('the start: ' + steps.map(([t, s, o, on]) => `${t} s "${s}"${o ? ' + orange' : ''}${on ? ' + Next is on' : ''}`).join(' | '));
-    if (steps[0][2] || !steps[0][1].startsWith('This is the cube') || !steps.some(s => s[2] && /down/.test(s[1])) || !steps.some(s => /skip the others/.test(s[1])) || steps[steps.length - 1][2] || steps[steps.length - 1][1] !== 'Press Next to start.' || steps.some((s, i) => s[3] !== (i === steps.length - 1))) errors.push('the start');
+    if (steps[0][2] || !steps[0][1].startsWith('This is the cube') || !steps.some(s => s[2] && /not in place/.test(s[1])) || !steps.some(s => /skip the others/.test(s[1])) || steps[steps.length - 1][2] || steps[steps.length - 1][1] !== 'Press Next to start.' || steps.some((s, i) => s[3] !== (i === steps.length - 1))) errors.push('the start');
     await p.waitForTimeout(1500); if (await p.textContent('#pause') !== 'Repeat') errors.push('the start does not wait');
     await p.click('#restart');
     // a case: its name while its outlines fade in, time to look, then the answer; and Pause holds it, Go on says the sentence again
@@ -72,7 +72,7 @@ const server = http.createServer((q, r) => {
     if (!looks.length || looks.some(([t, n]) => n[0] - t[0] < 4300 || fading(t, n)[0] > 1 || fading(t, n)[1] < 1.8 || fading(t, n)[1] > 3.5 || !n[1].startsWith(t[1].slice(8).replace('case', 'Case').replace('.', ' ')))) errors.push('no time to look at a case');
     // start again: the first step, the same cube
     const first = await p.evaluate(() => JSON.parse(localStorage.getItem('bandaged-step2')).colours);
-    await p.click('#again'); await p.waitForTimeout(300); await shot('C-start-again');
+    await p.click('#again'); await p.waitForTimeout(300); if (await p.evaluate(() => { const w = document.querySelector('#where'); return !/New cube\.$/.test(w.textContent) || w.scrollWidth > w.clientWidth; })) errors.push('start again: its line is cut off'); await shot('C-start-again');
     const kept = await p.evaluate(() => JSON.parse(localStorage.getItem('bandaged-step2'))); if (kept.at !== 0 || JSON.stringify(kept.colours) !== JSON.stringify(first)) errors.push('start again');
     await p.click('#restart'); const count = await p.evaluate(async () => (await (await fetch('cubes.json')).json()).length); await choose(count - 1); await end('the last ready cube, step by step');
   }

@@ -17,11 +17,11 @@ PICKS = [
     ("Grey: one up, one down", "w5000", 5117, "4 10m 4 6m"),
     ("Two up at once, then grey", "w2000", 2418, "3m 10 4m 6"),
     ("All three colours: green, blue and grey", "all_colours.json", 1, "8m 9 6m 4 10m 4 6m"),
-    ("Six down, seven different cases", "w5000", 2575, "8m 5m 7 9m 6m 1 4m"),
-    ("All eight down", "w5000", 4132, "6 7m 5 3 9m 5m 3m 2m 2"),
-    ("All eight down, the long way", "x2000", 3971, "3 1m 6m 4 8 9 9m 6 2 4m"),
+    ("Six tiles to place, seven different cases", "w5000", 2575, "8m 5m 7 9m 6m 1 4m"),
+    ("All eight tiles to place", "w5000", 4132, "6 7m 5 3 9m 5m 3m 2m 2"),
+    ("All eight tiles, the long way", "x2000", 3971, "3 1m 6m 4 8 9 9m 6 2 4m"),
     ("The rarest: case 11", "w5000", 8340, "8 11 4 4m 1m"),
-    ("All eight down, and case 11", "x5000", 2506, "7m 3 6m 7 11 3 4m 2 4m"),
+    ("All eight tiles, and case 11", "x5000", 2506, "7m 3 6m 7 11 3 4m 2 4m"),
     # of the 34,000: the most cases (10, only 5 cubes need so many) and the most blue ones (3)
     ("The hardest: ten cases, three of them blue", "w2000", 403, "8m 8 9 9 4m 6 9m 6 4m 6"),
 ]
