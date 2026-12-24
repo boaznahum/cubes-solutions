@@ -10,8 +10,9 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 END = "-real.mp4" if "--real" in sys.argv else ".mp4"
-PARTS = [os.path.join(HERE, f) for f in sorted(os.listdir(HERE)) if f[:4] == "part" and f.endswith(END) and
-         (END != ".mp4" or not f.endswith("-real.mp4"))]
+# the same scripts as youtube.py's FULL: full-partN-... (full_parts.py), and part3-step2-short
+PARTS = sorted((os.path.join(HERE, f[:-4] + END) for f in os.listdir(HERE) if f.endswith(".txt") and (f[:9] == "full-part" or f == "part3-step2-short.txt")),
+               key=lambda p: os.path.basename(p).replace("full-", ""))
 
 
 def frames(files):
@@ -24,7 +25,6 @@ def frames(files):
             sys.exit(f"{f}: damaged")
 
 
-PARTS.remove(os.path.join(HERE, "part3-step2" + END))     # the full video has part3-step2-short
 assert len(PARTS) == 9, PARTS
 total = wrong = 0
 one, two = frames([sys.argv[1]]), frames(PARTS)

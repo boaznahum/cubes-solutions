@@ -1,6 +1,6 @@
 """YouTube thumbnails (1280 x 720): the realistic cube before and after each step, with a few big words.
 
-    python3 thumb.py CUBES_DIR OUTDIR            # all ten: 0 full video, 1 story, 2 to 9 the steps
+    python3 thumb.py CUBES_DIR OUTDIR            # all: 0 full video, 1 story, 2 to 9 the steps, 10 step 2 advanced 1
     python3 thumb.py CUBES_DIR OUTDIR 2 3        # only these
 
 The cubes are drawn once by real3d.py, on a clear background, and kept in CUBES_DIR. The orange label is the step, not
@@ -26,9 +26,19 @@ LIST = {"0": ("full-video", "FULL VIDEO", "Every step, slowly", "solve", "solved
         "6": ("step5", "STEP 5", "Finish the 3x3", "solve_stepover@step5", "solve_step5@step5"),
         "7": ("step6a", "STEP 6a", "The side edges", "solve_step5@step6a", "solve_step6a@step6a"),
         "8": ("step6b", "STEP 6b", "The white edges", "solve_step6a@step6b", "solve_step6b@step6b"),
-        "9": ("step6c", "STEP 6c", "The last centres", "solve_step6b@step6c", "solve_step6c@step6c")}
+        "9": ("step6c", "STEP 6c", "The last centres", "solve_step6b@step6c", "solve_step6c@step6c"),
+        "10": ("step2-advanced-1", "STEP 2 CASES", "Advanced 1: six real cubes", "step2 adv1-3@step2", "end adv1-3@step2")}
 W, H, WHITE, ORANGE = 1280, 720, "#ffffff", "#ff8a00"
 font = R.K.font
+
+
+def ready(state):
+    """make.py's cubes; "end adv1-3": that cube after all its moves in step2-advanced-1.txt."""
+    if not state.startswith("end "):
+        return (R.K if state[:6] == "step2 " else R).start(state)
+    text = open(os.path.join(R.K.HERE, "step2-advanced-1.txt"), encoding="utf-8").read()
+    part = text.split(f"show step2 {state[4:]}\n")[1].split("\ntitle ")[0]
+    return R.K.start(f"step2 {state[4:]} " + " ".join(ln[3:] for ln in part.split("\n") if ln[:3] == "do "))
 
 
 def cutout(what):
@@ -36,7 +46,7 @@ def cutout(what):
     if not os.path.exists(path):
         os.makedirs(DIR, exist_ok=True)
         state, _, colour = what.partition("@")
-        R.scene(Q.cube_key(R.K, R.start(state), colour or "all")[0], "-", 0, False)
+        R.scene(Q.cube_key(R.K, ready(state), colour or "all")[0], "-", 0, False)
         R.close_up(Q.VIEW, 800)
         R.draw(path)
     im = Image.open(path).convert("RGBA")
