@@ -174,17 +174,17 @@ When it doesn't fit
 Green cases
 המקרים הירוקים
 
-Case 1: Standing, the opposite is occupied
-מקרה 1: עומד, המשבצת ממול תפוסה
+Case 1: Standing, both are free
+מקרה 1: עומד, שתי המשבצות פנויות
 
-Case 2: Standing, both are free
-מקרה 2: עומד, שתי המשבצות פנויות
+Case 2: Standing, the opposite is free or occupied
+מקרה 2: עומד, המשבצת ממול פנויה או תפוסה
 
-Case 3: Flat on white, the opposite is occupied
-מקרה 3: שוכב על הלבן, המשבצת ממול תפוסה
+Case 3: Flat on white, both are free
+מקרה 3: שוכב על הלבן, שתי המשבצות פנויות
 
-Case 4: Flat on white, both are free
-מקרה 4: שוכב על הלבן, שתי המשבצות פנויות
+Case 4: Flat on white, the opposite is free or occupied
+מקרה 4: שוכב על הלבן, המשבצת ממול פנויה או תפוסה
 
 Looking back: the tile stands, or lies flat on white
 מבט לאחור: האריח עומד, או שוכב על הלבן
@@ -198,14 +198,20 @@ Case 6: Lying across, the opposite is free or occupied
 Case 7: Lying across, the back slot is free
 מקרה 7: שוכב לרוחב, המשבצת מאחור פנויה
 
-Case 8: Flat on yellow, both are free
-מקרה 8: שוכב על הצהוב, שתי המשבצות פנויות
+Case 8: Flat on yellow, the opposite is free
+מקרה 8: שוכב על הצהוב, המשבצת ממול פנויה
 
 Looking back: the four ways
 מבט לאחור: ארבעת המצבים
 
 Case 9: Standing
 מקרה 9: עומד
+
+Case 10: Flat on yellow, the opposite is occupied
+מקרה 10: שוכב על הצהוב, המשבצת ממול תפוסה
+
+Case 11: Lying across
+מקרה 11: שוכב לרוחב
 
 Cases 10 and 11: very rare
 מקרים 10 ו-11: נדירים מאוד
