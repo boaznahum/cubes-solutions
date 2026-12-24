@@ -2,7 +2,7 @@
 # More voice clips for the step 2 app, all in one go, on Boaz's computer in Git Bash:
 #     bash voice_clips_job.sh NEW.txt "ZIP NAME.zip"
 # NEW.txt has a line for each new clip: FILE.m4a|what is spoken. Makes the clips (voice_clips.py, in WSL), lets Windows listen to all clips so far
-# (voice_clips_hear.ps1), and only if every one is heard right: zips the new ones and copies the zip to Drive. It never writes over a zip.
+# (voice_clips_hear.ps1), and only if every new one is heard right: zips the new ones and copies the zip to Drive. It never writes over a zip.
 # A clip that isn't heard right: delete it in all/clips and its sound in WSL's ~/.cache/bandaged-video, then run this again.
 set -euo pipefail
 NEW=$(realpath "$1"); ZIP=$2
@@ -31,8 +31,10 @@ X
 sed -E 's/AIza[A-Za-z0-9_-]+/KEY/g' "$A/log.txt"
 grep -q '^exit 0$' "$A/log.txt" && ! grep -q '^BAD' "$A/log.txt"
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$(cygpath -w "$HERE/voice_clips_hear.ps1")" "$(cygpath -w "$A")" | tr -d '\r' | tee "$A/heard.txt"
-n=$(grep -c . "$A/sentences.txt")
-grep -q "^$n of $n as wanted" "$A/heard.txt" || { echo "not all are heard right: no zip made"; exit 1; }
+grep -q " of $(grep -c . "$A/sentences.txt") as wanted" "$A/heard.txt" || { echo "the listening didn't finish"; exit 1; }
+while IFS=$'\t' read -r _ words _; do        # an old clip that is suddenly heard wrong is only shown: look at it, but it doesn't stop the new ones
+  if grep '^OTHER' "$A/heard.txt" | grep -qF "  $words  heard:"; then echo "not heard right: $words. No zip made"; exit 1; fi
+done < "$A/new.txt"
 rm -r "$A/wav"
 PYTHONUTF8=1 python - "$(cygpath -w "$A")" "$(cygpath -w "$OUT")\\$ZIP" <<'P'
 import os, sys, zipfile
