@@ -47,9 +47,11 @@ Third, the same day:
 - Next is off while the page speaks or the cube turns, and lights up when the page waits for the reader. Who wants to skip presses Pause: then Next is on.
 - The page always opens on the first screen; "Go on with your last cube" continues where the reader was.
 
+On `main` with the recorded voice since 2026-12-24, on Boaz's word.
+
 ## Still to do
 
-- Recorded voice (Umbriel): the clips are in Google Drive, "Needed by the tools, keep" (five zips: 89, 8 that say "face", 11 "Look at case", 6 for the start, 3 for the opening; `node build/voice_list.mjs index` picks the ones in use). They go in `voice/` when Boaz agrees; until then the phone's own voice speaks.
+- A new sentence needs a new clip: `video-creation-hw-server` makes them from the lines of `voice/sentences.txt`. All clips are also in Google Drive, "Needed by the tools, keep".
 - Try it on Boaz's iPhone, with new photos in other light.
 - More photo tests with the realistic drawn pictures (`tools/bandaged-5x5/video/real3d.py`).
 - Hebrew. A link from the guide's step 2.
