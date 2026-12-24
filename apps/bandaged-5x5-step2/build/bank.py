@@ -1,5 +1,6 @@
 """Makes ../cubes.json, the ready cubes that a reader can choose instead of taking photos.   python3 build/bank.py
-Every cube is a real one: scrambled, step 1 done by the guide. PICKS: name, seed, number, the cases it needs (m = the mirror). Six are
+Every cube is a real one: scrambled, step 1 done by the guide. Only "All three colours" was not scrambled: it was reached by
+legal turns backwards from a scrambled one (all_colours.mjs), and test/bank.mjs plays it forward without a blocked turn. PICKS: name, seed, number, the cases it needs (m = the mirror). Six are
 those of the videos "step 2 cases, advanced" (tools/bandaged-5x5/step2_advanced_cubes.txt), the others come from the 34,000 cubes of the
 watcher's run on c443c72. Together they use every case. The app solves them itself, live; test/bank.mjs says when the cases aren't these any more."""
 import json, os, sys  # noqa: E401
