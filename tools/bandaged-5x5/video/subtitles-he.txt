@@ -941,22 +941,22 @@ The thin line is a slot on the back. A full line: it must be occupied.|A dashed 
 הקו הדק הוא משבצת מאחור. קו מלא: היא חייבת להיות תפוסה.|קו מקווקו: היא חייבת להיות פנויה.
 
 Red: a long tile that lies exactly here blocks the moves.|A tile that covers only one end doesn't count.
-אדום: אריח ארוך ששוכב בדיוק כאן חוסם את המהלכים.|אריח שמכסה רק קצה אחד לא נחשב.
+אדום: אריח ארוך בדיוק כאן חוסם.|אריח שמכסה רק קצה אחד לא נחשב.
 
 Now we find it on a real cube.
-עכשיו מוצאים את זה על קובייה אמיתית.
+עכשיו על קובייה אמיתית.
 
 This tile is the source. Then come three checks,|always in this order.
-האריח הזה הוא המקור. אחריו שלוש בדיקות,|תמיד בסדר הזה.
+האריח הזה הוא המקור.|שלוש בדיקות, תמיד בסדר הזה.
 
 Cyan: free? Yes, no long tile stands there.
-תכלת: פנויה? כן, לא עומד שם אריח ארוך.
+תכלת פנויה? כן, אין שם אריח ארוך.
 
 Thin line: as drawn? Yes, the opposite slot is occupied.
 קו דק: כמו בציור? כן, המשבצת ממול תפוסה.
 
 Red: all empty? Yes, no long tile lies in a red outline.
-אדום: הכול ריק? כן, אין אריח ארוך במסגרת אדומה.
+אדום ריק? כן, אין אריח ארוך באדום.
 
 All three are yes. So case 1 fits.
 שלוש פעמים כן. אז מקרה 1 מתאים.
@@ -968,7 +968,7 @@ But here a long tile lies exactly in a red outline.|So it doesn't fit. Take the 
 אבל כאן אריח ארוך שוכב בדיוק במסגרת אדומה.|אז זה לא מתאים. עוברים למקור הבא.
 
 Now the green cases.|Green: a tile goes up, nothing comes down.
-עכשיו המקרים הירוקים.|ירוק: אריח עולה, ושום אריח לא יורד.
+עכשיו המקרים הירוקים.|אריח עולה, ושום אריח לא יורד.
 
 Case 1. The tile stands in front,|on the other side of the centre from the free slot.
 מקרה 1. האריח עומד בחזית,|בצד השני של המרכז מהמשבצת הפנויה.
@@ -1076,7 +1076,7 @@ Let's look back. First see how the tile lies.|Then only one, two or three cases 
 נסכם. קודם רואים איך האריח שוכב.|אז נשארים רק מקרה אחד, שניים או שלושה.
 
 It stands: cases 1 and 2.|Flat on white: cases 3, 4 and 5.
-הוא עומד: מקרים 1 ו-2.|שוכב על הלבן: מקרים 3, 4 ו-5.
+עומד: מקרים 1 ו-2.|על הלבן: מקרים 3, 4 ו-5.
 
 It lies across: cases 6 and 7.|Flat on yellow: case 8.
 הוא שוכב לרוחב: מקרים 6 ו-7.|שוכב על הצהוב: מקרה 8.
@@ -1691,70 +1691,70 @@ Purple: a tile here would come down.|So this slot must be free.
 סגול: אריח שעומד כאן היה יורד.|לכן המשבצת הזאת חייבת להיות פנויה.
 
 After the moves, purple is where it would lie.
-אחרי המהלכים, הסגול מראה איפה הוא היה שוכב.
+אחרי המהלכים, הסגול מראה לאן.
 
 Purple: free? Yes, no long tile stands there either.
-סגול: פנויה? כן, גם שם לא עומד אריח ארוך.
+סגול פנויה? כן, גם שם אין.
 
 Another cube. A tile stands in front again.|Cyan is free, and purple is free.
-קובייה אחרת. שוב אריח עומד בחזית.|התכלת פנויה, וגם הסגולה פנויה.
+קובייה אחרת. שוב אריח עומד.|התכלת פנויה, וגם הסגולה.
 
 But here a long tile lies exactly in a red outline.|So case 1 doesn't fit.
-אבל כאן אריח ארוך שוכב בדיוק במסגרת אדומה.|אז מקרה 1 לא מתאים.
+אבל יש אריח ארוך באדום.|מקרה 1 לא מתאים.
 
 Then the next case for this tile, case 2.|No: a long tile lies in a red outline here too.
-אז המקרה הבא לאריח הזה, מקרה 2.|לא: גם כאן אריח ארוך שוכב במסגרת אדומה.
+אז מקרה 2.|לא: גם כאן יש אריח ארוך באדום.
 
 No other green case takes this tile.|So take the next source.
-אין עוד מקרה ירוק שלוקח את האריח הזה.|אז עוברים למקור הבא.
+אין לו עוד מקרה ירוק.|עוברים למקור הבא.
 
 Go through them from the top,|and take the first that fits.
-עוברים עליהם מלמעלה,|ולוקחים את הראשון שמתאים.
+עוברים מלמעלה,|ולוקחים את הראשון שמתאים.
 
 Case 1. The tile stands in front,|on the other side of the centre from the cyan slot.
-מקרה 1. האריח עומד בחזית,|בצד השני של המרכז ממשבצת התכלת.
+מקרה 1. האריח עומד בחזית,|מעבר למרכז, מול התכלת.
 
 Purple is the opposite slot, on the back.|Both must be free, cyan and purple.
-הסגולה היא המשבצת ממול, מאחור.|שתיהן חייבות להיות פנויות, התכלת והסגולה.
+הסגולה ממול, מאחור.|התכלת והסגולה חייבות להיות פנויות.
 
 Cyan: free? Purple: free? Red: all empty?
-תכלת: פנויה? סגול: פנויה? אדום: הכול ריק?
+תכלת פנויה? סגול פנויה? אדום ריק?
 
 All yes. Dw2 is the bottom two layers, twice.|Small r turns only the second layer from the right.
-הכול כן. המהלך Dw2 הוא שתי השכבות התחתונות, פעמיים.|האות הקטנה r מסובבת רק את השכבה השנייה מימין.
+הכול כן. Dw2 הוא שתי השכבות התחתונות, פעמיים.|האות הקטנה r: רק השכבה השנייה מימין.
 
 The mirror.|Cyan: free? Purple: free? Red: all empty?
-תמונת הראי.|תכלת: פנויה? סגול: פנויה? אדום: הכול ריק?
+תמונת הראי.|תכלת פנויה? סגול פנויה? אדום ריק?
 
 Is the purple slot occupied? Then try case 2:|the same tile goes to the same slot.
-המשבצת הסגולה תפוסה? אז מנסים את מקרה 2:|אותו אריח הולך לאותה משבצת.
+הסגולה תפוסה? מנסים את מקרה 2:|אותו אריח, אותה משבצת.
 
 Case 2. The tile stands in front,|on the other side of the centre from the cyan slot.
-מקרה 2. האריח עומד בחזית,|בצד השני של המרכז ממשבצת התכלת.
+מקרה 2. האריח עומד בחזית,|מעבר למרכז, מול התכלת.
 
 There is no purple: every tile that is up stays up.|So the opposite slot may be free or occupied.
-אין סגול: כל אריח שלמעלה נשאר למעלה.|לכן המשבצת ממול יכולה להיות פנויה או תפוסה.
+אין סגול: כל מה שלמעלה נשאר למעלה.|המשבצת ממול פנויה או תפוסה.
 
 Here is the tile, on a real cube.|A tile stands in the opposite slot.
-הנה האריח, על קובייה אמיתית.|במשבצת ממול עומד אריח.
+הנה האריח, על קובייה אמיתית.|במשבצת ממול יש אריח.
 
 Cyan: free? Red: all empty?
-תכלת: פנויה? אדום: הכול ריק?
+תכלת פנויה? אדום ריק?
 
 Both yes. Do the moves.
 שניהם כן. עושים את המהלכים.
 
 One more tile is up. The opposite tile stayed up.
-עוד אריח למעלה. האריח שממול נשאר למעלה.
+עוד אריח למעלה. זה שממול נשאר.
 
 The mirror.|Cyan: free? Red: all empty?
-תמונת הראי.|תכלת: פנויה? אדום: הכול ריק?
+תמונת הראי.|תכלת פנויה? אדום ריק?
 
 Case 3. The tile lies flat on white. Only its end shows,|in the bottom row, right under the cyan slot.
 מקרה 3. האריח שוכב על הלבן. רואים רק את הקצה שלו,|בשורה התחתונה, בדיוק מתחת למשבצת התכלת.
 
 Is the purple slot occupied? Then try case 4:|the same tile goes to the same slot.
-המשבצת הסגולה תפוסה? אז מנסים את מקרה 4:|אותו אריח הולך לאותה משבצת.
+הסגולה תפוסה? מנסים את מקרה 4:|אותו אריח, אותה משבצת.
 
 Case 4. The tile lies flat on white. Only its end shows,|in the bottom row, right under the cyan slot.
 מקרה 4. האריח שוכב על הלבן. רואים רק את הקצה שלו,|בשורה התחתונה, בדיוק מתחת למשבצת התכלת.
@@ -1772,7 +1772,7 @@ Look where purple is. It isn't the opposite slot.|It is the other slot on the ba
 שימו לב איפה הסגולה. היא לא המשבצת ממול.|היא המשבצת השנייה מאחור.
 
 Is the purple slot occupied? Then try case 3 or 4:|the same tile goes to the same slot.
-המשבצת הסגולה תפוסה? אז מנסים את מקרה 3 או 4:|אותו אריח הולך לאותה משבצת.
+הסגולה תפוסה? מנסים את מקרה 3 או 4:|אותו אריח, אותה משבצת.
 
 Case 6. The tile lies across the front, at one edge.|The cyan slot is round the corner of the other edge.
 מקרה 6. האריח שוכב לרוחב החזית, בצד אחד.|משבצת התכלת נמצאת מעבר לפינה של הצד השני.
@@ -1787,7 +1787,7 @@ The purple slot is on the back. It must be free.
 המשבצת הסגולה נמצאת מאחור. היא חייבת להיות פנויה.
 
 Is the purple slot occupied? Then try case 6:|the same tile goes to the same slot.
-המשבצת הסגולה תפוסה? אז מנסים את מקרה 6:|אותו אריח הולך לאותה משבצת.
+הסגולה תפוסה? מנסים את מקרה 6:|אותו אריח, אותה משבצת.
 
 Case 8. The tile lies flat on yellow,|its end at the front.
 מקרה 8. האריח שוכב על הצהוב,|והקצה שלו בחזית.
@@ -1802,16 +1802,16 @@ One more tile is up, in the slot on the back.
 עוד אריח למעלה, במשבצת שמאחור.
 
 In a green case, now and then|two tiles go up at once.
-במקרה ירוק, מדי פעם|שני אריחים עולים בבת אחת.
+לפעמים, במקרה ירוק,|שני אריחים עולים יחד.
 
 No green case fits, on any side? Then blue, case 9.|The tile stands in front.
-שום מקרה ירוק לא מתאים, בשום צד? אז כחול, מקרה 9.|האריח עומד בחזית.
+שום מקרה ירוק לא מתאים? אז כחול, מקרה 9.|האריח עומד בחזית.
 
 What changes: the tile turns, and lies flat on white.|Some other tiles that are down move too.
-מה משתנה: האריח מסתובב, ושוכב על הלבן.|גם כמה אריחים אחרים שלמטה זזים.
+האריח מסתובב, ושוכב על הלבן.|גם אריחים אחרים שלמטה זזים.
 
 What stays: every tile that is up.|There is nothing to check.
-מה נשאר: כל אריח שלמעלה.|אין מה לבדוק.
+מה שלמעלה נשאר למעלה.|אין מה לבדוק.
 
 Now it lies flat on white. Start again with green.|Most often this tile goes up. If it can't, look at the others.
 עכשיו הוא שוכב על הלבן. מתחילים שוב בירוק.|בדרך כלל האריח הזה עולה. אם לא, מסתכלים על האחרים.
@@ -1826,7 +1826,7 @@ Case 10. The tile lies flat on yellow.|Here a tile stands in purple. It comes do
 מקרה 10. האריח שוכב על הצהוב.|כאן עומד אריח בסגול. הוא יורד.
 
 What stays: every other tile that is up.|One check. Red: all empty?
-מה נשאר: כל אריח אחר שלמעלה.|בדיקה אחת. אדום: הכול ריק?
+כל אריח אחר שלמעלה נשאר.|בדיקה אחת: אדום ריק?
 
 On a real cube. Red is all empty.|Orange goes up, purple comes down.
 על קובייה אמיתית. האדום כולו ריק.|הכתום עולה, הסגול יורד.
@@ -1913,7 +1913,7 @@ A tile lies flat on yellow, its end at the front.|Case 8.
 אריח שוכב על הצהוב, והקצה שלו בחזית.|מקרה 8.
 
 Cyan: free? Red: all empty?|Both yes.
-תכלת: פנויה? אדום: הכול ריק?|שניהם כן.
+תכלת פנויה? אדום ריק?|שניהם כן.
 
 It lies flat on white, right under a free slot. Case 3?|No: the purple slot is occupied.
 הוא שוכב על הלבן, בדיוק מתחת למשבצת פנויה. מקרה 3?|לא: המשבצת הסגולה תפוסה.
@@ -1931,7 +1931,7 @@ Another tile stands: case 1.
 אריח אחר עומד: מקרה 1.
 
 Cyan: free? Purple: free? Red: all empty?|All yes.
-תכלת: פנויה? סגול: פנויה? אדום: הכול ריק?|הכול כן.
+תכלת פנויה? סגול פנויה? אדום ריק?|הכול כן.
 
 One is up. Start again with green.
 אחד למעלה. מתחילים שוב בירוק.
