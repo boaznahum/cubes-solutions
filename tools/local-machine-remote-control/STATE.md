@@ -195,10 +195,10 @@ Checking a script in WSL needs it too: `python3 make.py PART.txt --check --old-s
 
 - One drawing at a time: 5x5 and 3x3 share the card and the memory. Look for running `make_real_pc.py` / `realistic.py` first.
 - **Don't stop for questions that aren't critical** (Boaz, 2026-12-24: "You can decide and when I'm here I will confirm or we fix"). For the jobs "Bandaged cube solution video"
-  sends: decide, go on (drawing, voice, copying the result to Drive's "Temp, not for YouTube"), and tell Boaz what was decided. Stop only for what can't be undone or goes public: deleting or replacing
-  files, YouTube, the website, paying, `--setup` or installing. Then ask with the question tool: only that calls Boaz aloud with "needs your help"; a question
-  at the end of an answer is announced as "finished".
-  The question tool stops this session until Boaz answers (more than an hour on 2026-12-24, with finished drawings waiting): first finish all other work, then ask.
+  sends: decide, go on (drawing, voice, copying the result to Drive's "Temp, not for YouTube"), and tell Boaz what was decided. **Replacing a video in
+  Drive, `For YouTube` too, isn't critical** when the old file is kept on this computer: do it, and tell Boaz (they said so twice on 2026-12-24, after two such questions had cost them hours). Stop only for what really
+  can't be undone or goes public: deleting the only copy of something, YouTube, the website, paying, installing. Then finish all other work first, and ask with the question tool: it calls Boaz
+  aloud with "needs your help", but the session stands still until they answer. A question at the end of an answer is only announced as "finished".
 - Another session is written to with `SendMessage` and its name from `ListAgents`. The cloud session of the 5x5 videos is
   "Bandaged cube solution video".
 - **A cloud session can write back** (tested twice, 2026-12-24, with that one). It uses `send_message` of its `claude-code-remote` tools with the server's
