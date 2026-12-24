@@ -12,7 +12,9 @@ b7f5e365aa.m4a	5 long tiles are down.	5 long tiles are down.
 5d18f76b7f.m4a	6 long tiles are down.	6 long tiles are down.
 e3c0cc0f4b.m4a	7 long tiles are down.	7 long tiles are down.
 4401f97407.m4a	8 long tiles are down.	8 long tiles are down.
-065673b614.m4a	Look for a green case first.	Look for a green case first.
+2bab24e316.m4a	We go over the cases one by one, until one fits. Green cases first.	We go over the cases one by one, until one fits. Green cases first.
+e7a1fcd14b.m4a	We go straight to the case that fits.	We go straight to the case that fits.
+8d06b9be74.m4a	Press Next to start.	Press Next to start.
 ed4d02b0cf.m4a	Now only the green cases.	Now only the green cases.
 369d2a2906.m4a	Now only the blue cases.	Now only the blue cases.
 1486552da4.m4a	Now only the grey cases.	Now only the grey cases.

@@ -13,9 +13,14 @@ const server = http.createServer((q, r) => {
   const url = `http://localhost:${server.address().port}${APP === own ? '/apps/bandaged-5x5-step2/' : '/'}`, b = await chromium.launch(), c = await b.newContext(devices['iPhone 13']), p = await c.newPage(), errors = [];
   p.on('pageerror', e => errors.push(e.message)); p.on('console', m => { if (m.type() === 'error' && !/404/.test(m.text())) errors.push(m.text()); });
   const shot = n => out && p.screenshot({ path: path.join(out, n + '.png'), fullPage: n[0] === '6' });
+  // to the next step. While the page speaks Next is off: Pause first, then Next
+  const next = () => p.evaluate(async () => {
+    const $ = id => document.getElementById(id), at = () => JSON.parse(localStorage.getItem('bandaged-step2')).at, was = at();
+    for (let k = 0; at() === was; k++) { if (k > 200) throw new Error('Next does not work'); if (!$('next').disabled) $('next').click(); else if ($('pause').textContent === 'Pause') $('pause').click(); await new Promise(r => setTimeout(r, 5)); }
+  });
   const end = async name => {
     let n = 0;
-    while (!(await p.locator('#next').isDisabled())) { await p.click('#next'); if (++n > 900) throw new Error('no end'); }
+    while (await p.textContent('#title') !== 'Step 2 is done') { await next(); if (++n > 900) throw new Error('no end'); }
     await p.waitForTimeout(100);
     const t = await p.textContent('#title'); console.log(`${name}: ${n} times Next, then "${t}"`); if (t !== 'Step 2 is done') errors.push(`${name}: ${t}`);
   };
@@ -33,7 +38,7 @@ const server = http.createServer((q, r) => {
     if (fs.readFileSync(path.join(APP, 'voice/index.json'), 'utf8').length > 5 && (clips < 1 || (await p.evaluate(() => window.byPhone.length)))) errors.push('the clips are not used');
     const seen = new Set();
     for (let i = 0; i < 40 && seen.size < 3; i++) {
-      await p.click('#next'); const has = await p.locator('#lines li.small').count() ? 'fits' : await p.locator('#title.big').count() ? 'move' : 'look';
+      await next(); const has = await p.locator('#lines li.small').count() ? 'fits' : await p.locator('#title.big').count() ? 'move' : 'look';
       if (!seen.has(has)) { seen.add(has); if (has === 'move') await p.waitForTimeout(450); else await p.waitForTimeout(has === 'fits' ? 7500 : 4200); await shot('3-' + has); }
     }
     // lost: back to every earlier look, the right one is offered, and from there it still goes to the end
@@ -47,19 +52,19 @@ const server = http.createServer((q, r) => {
     await choose(4);
     const steps = await p.evaluate(async () => {
       const g = document.querySelector('#cube').getContext('2d'), out = [], t0 = performance.now(), px = () => { const d = g.getImageData(0, 0, g.canvas.width, g.canvas.height).data; let n = 0; for (let i = 0; i < d.length; i += 4) if (d[i] === 245 && d[i + 1] === 135 && d[i + 2] === 31) n++; return n > 200; };
-      let last = ''; while (performance.now() - t0 < 25000) { const s = document.querySelector('#subtitle').textContent, o = px(), k = s + o; if (k !== last) out.push([+((performance.now() - t0) / 1000).toFixed(1), s, o]); last = k; if (document.querySelector('#pause').textContent === 'Repeat') break; await new Promise(r => setTimeout(r, 100)); }
+      let last = ''; while (performance.now() - t0 < 25000) { const s = document.querySelector('#subtitle').textContent, o = px(), on = !document.querySelector('#next').disabled, k = s + o + on; if (k !== last) out.push([+((performance.now() - t0) / 1000).toFixed(1), s, o, on]); last = k; if (document.querySelector('#pause').textContent === 'Repeat') break; await new Promise(r => setTimeout(r, 100)); }
       return out;
     });
-    console.log('the start: ' + steps.map(([t, s, o]) => `${t} s "${s}"${o ? ' + orange' : ''}`).join(' | '));
-    if (steps[0][2] || !steps[0][1].startsWith('This is the cube') || !steps.some(s => s[2] && /down/.test(s[1])) || steps[steps.length - 1][2] || !/green/.test(steps[steps.length - 1][1])) errors.push('the start');
+    console.log('the start: ' + steps.map(([t, s, o, on]) => `${t} s "${s}"${o ? ' + orange' : ''}${on ? ' + Next is on' : ''}`).join(' | '));
+    if (steps[0][2] || !steps[0][1].startsWith('This is the cube') || !steps.some(s => s[2] && /down/.test(s[1])) || steps[steps.length - 1][2] || steps[steps.length - 1][1] !== 'Press Next to start.' || steps.some((s, i) => s[3] !== (i === steps.length - 1))) errors.push('the start');
     await p.waitForTimeout(1500); if (await p.textContent('#pause') !== 'Repeat') errors.push('the start does not wait');
     await p.click('#restart');
     // a case: its name while its outlines fade in, time to look, then the answer; and Pause holds it, Go on says the sentence again
     await choose(1);
-    for (let i = 0; i < 60 && !(await p.locator('#lines li[hidden]').count()); i++) await p.click('#next');
+    for (let i = 0; i < 60 && !(await p.locator('#lines li[hidden]').count()); i++) await next();
     await p.evaluate(() => { window.told = []; window.fades = []; const g = document.querySelector('#cube').getContext('2d'), alpha = Object.getOwnPropertyDescriptor(CanvasRenderingContext2D.prototype, 'globalAlpha'); Object.defineProperty(g, 'globalAlpha', { get() { return alpha.get.call(g); }, set(v) { if (v > 0 && v < 1 && v !== .3) window.fades.push([performance.now(), v]); alpha.set.call(g, v); } }); const s = document.querySelector('#subtitle'), note = () => window.told.push([Math.round(performance.now()), s.textContent, document.querySelectorAll('#lines li:not([hidden])').length]); new MutationObserver(note).observe(s, { childList: true }); });
-    await p.click('#pause'); const label = await p.textContent('#pause'); await p.waitForTimeout(1500); const quiet = await p.evaluate(() => window.told.length); await p.click('#pause');
-    if (label !== 'Go on' || quiet) errors.push(`pause: ${label}, ${quiet} sentences while paused`);
+    await p.click('#pause'); const label = await p.textContent('#pause'), open = await p.locator('#next').isEnabled(); await p.waitForTimeout(1500); const quiet = await p.evaluate(() => window.told.length); await p.click('#pause');
+    if (label !== 'Go on' || quiet || !open || await p.locator('#next').isEnabled()) errors.push(`pause: ${label}, ${quiet} sentences while paused`);
     await p.waitForFunction(() => window.told.filter(t => t[1].startsWith('Look at case')).length && document.querySelector('#pause').textContent === 'Repeat', null, { timeout: 60000 });
     const told = await p.evaluate(() => window.told), fades = await p.evaluate(() => window.fades), looks = told.map((t, i) => [t, told[i + 1]]).filter(([t]) => t[1].startsWith('Look at case'));
     const fading = (t, n) => { const f = fades.filter(x => x[0] > t[0] && x[0] < n[0]); return f.length > 5 ? [f[0][0], f[f.length - 1][0]].map(x => +((x - t[0]) / 1000).toFixed(1)) : [99, 99]; };
@@ -76,10 +81,10 @@ const server = http.createServer((q, r) => {
     // one after the other: no turn while a sentence is said, no sentence while the cube turns
     await p.evaluate(() => { window.both = 0; window.turns = 0; let saying = 0; const V = HTMLMediaElement.prototype, play = V.play; V.play = function () { saying++; const over = () => { saying--; this.removeEventListener('ended', over); this.removeEventListener('pause', over); }; this.addEventListener('ended', over); this.addEventListener('pause', over); return play.call(this); };
       const c = document.querySelector('#cube').getContext('2d'), alpha = Object.getOwnPropertyDescriptor(CanvasRenderingContext2D.prototype, 'globalAlpha'); Object.defineProperty(c, 'globalAlpha', { get() { return alpha.get.call(c); }, set(v) { if (v === .3) { window.turns++; if (saying > 0) window.both++; } alpha.set.call(c, v); } }); });
-    await p.click('#next'); await p.waitForTimeout(9000); console.log('drawn while turning:', await p.evaluate(() => window.turns), 'of them while a clip played:', await p.evaluate(() => window.both)); if (clips && (await p.evaluate(() => window.both > 2 || !window.turns))) errors.push('voice and turn at the same time');
-    if (await p.locator('#next').isDisabled()) errors.push('too far');
-    await p.click('#next'); await p.waitForTimeout(6000); await shot('4-advanced');
-    await p.click('#next'); await p.waitForTimeout(300); await p.click('#lostBtn'); await p.click('#lostNo'); await p.click('#lostYes'); await p.waitForTimeout(300); await shot('9-rest-of-moves');
+    await next(); await p.waitForTimeout(9000); console.log('drawn while turning:', await p.evaluate(() => window.turns), 'of them while a clip played:', await p.evaluate(() => window.both)); if (clips && (await p.evaluate(() => window.both > 2 || !window.turns))) errors.push('voice and turn at the same time');
+    if (await p.textContent('#title') === 'Step 2 is done') errors.push('too far');
+    await next(); await p.waitForTimeout(6000); await shot('4-advanced');
+    await next(); await p.waitForTimeout(300); await p.click('#lostBtn'); await p.click('#lostNo'); await p.click('#lostYes'); await p.waitForTimeout(300); await shot('9-rest-of-moves');
     const before = await p.textContent('#title'); await p.reload(); await p.waitForTimeout(500); await shot('D-opened-again');
     if (await p.locator('#guide').isVisible() || !(await p.locator('#resume').isVisible())) errors.push('opened again: not the first screen');
     await p.click('#resume'); await p.waitForSelector('#guide:not([hidden])'); const now = await p.textContent('#title'); if (now !== before) errors.push(`opened again: ${now}, not ${before}`);

@@ -43,12 +43,13 @@ Second review, the same day:
 
 Third, the same day:
 
-- A slow start: only the cube ("This is your cube", or "the cube you chose"), how it is held, then the orange outlines of the tiles that are down fade in and out again, "Look for a green case first", and it waits for Next. No case before that.
+- A slow start: only the cube ("This is your cube", or "the cube you chose"), how it is held, then the orange outlines of the tiles that are down fade in and out again, one sentence on what comes, "Press Next to start". No case before that.
+- Next is off while the page speaks or the cube turns, and lights up when the page waits for the reader. Who wants to skip presses Pause: then Next is on.
 - The page always opens on the first screen; "Go on with your last cube" continues where the reader was.
 
 ## Still to do
 
-- Recorded voice (Umbriel): the clips are in Google Drive, "Needed by the tools, keep" (four zips: 89, 8 that say "face", 11 "Look at case", 6 for the start; `node build/voice_list.mjs index` picks the ones in use). They go in `voice/` when Boaz agrees; until then the phone's own voice speaks.
+- Recorded voice (Umbriel): the clips are in Google Drive, "Needed by the tools, keep" (five zips: 89, 8 that say "face", 11 "Look at case", 6 for the start, 3 for the opening; `node build/voice_list.mjs index` picks the ones in use). They go in `voice/` when Boaz agrees; until then the phone's own voice speaks.
 - Try it on Boaz's iPhone, with new photos in other light.
 - More photo tests with the realistic drawn pictures (`tools/bandaged-5x5/video/real3d.py`).
 - Hebrew. A link from the guide's step 2.
