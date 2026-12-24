@@ -1,0 +1,156 @@
+// The page: photos -> check -> guiding. Everything runs in the browser.
+import { onto, findFace, readFace } from './photos.js';
+import { assemble, NAMES } from './assemble.js';
+import { readPage } from './page.js';
+import { KNOWN, mark } from './recipe.js';
+import { script } from './guide.js';
+import { Cube } from './cube.js';
+import { Drawing } from './draw.js';
+import { Voice } from './voice.js';
+
+const $ = id => document.getElementById(id), KEEP = 'bandaged-step2';
+const SCREENS = ['photos', 'corners', 'check', 'guide'];
+const screen = name => { SCREENS.forEach(s => { $(s).hidden = s !== name; }); $('restart').hidden = name !== 'guide'; $('name').hidden = name === 'guide'; document.querySelector('main').classList.toggle('guiding', name === 'guide'); scrollTo(0, 0); };
+const say = t => { $('notice').textContent = t; $('notice').hidden = !t; };
+
+// ---- the guide's page: the only place the cases come from
+let cases = null;
+const page = fetch('../../guides/bandaged-5x5/index.html', { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(r.status); return r.text(); }).then(html => {
+  const p = readPage(html);
+  cases = p.cases;
+  if (mark(p.recipe) !== KNOWN) say('The recipe in the guide has changed. This page may not follow it yet.');
+}).catch(() => say('The guide could not be read. Check your connection and open the page again.'));
+
+// ---- 1. photos
+let photos = [], open = null, read = null;                          // photo: {img, small, q, sure}
+async function add(file) {
+  const im = new Image(), url = URL.createObjectURL(file);
+  im.src = url;
+  try { await im.decode(); } catch { throw new Error(`${file.name}: this browser can't open the photo. Use a JPG or PNG.`); } finally { URL.revokeObjectURL(url); }
+  const c = document.createElement('canvas'), k = Math.min(1, 900 / Math.min(im.width, im.height));
+  c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
+  const g = c.getContext('2d', { willReadFrequently: true });
+  g.drawImage(im, 0, 0, c.width, c.height);
+  const p = { small: c, img: { data: g.getImageData(0, 0, c.width, c.height).data, w: c.width, h: c.height } };
+  await new Promise(r => setTimeout(r, 20));
+  Object.assign(p, findFace(p.img));
+  photos.push(p);
+}
+function thumbs() {
+  $('thumbs').replaceChildren(...photos.map((p, i) => {
+    const b = document.createElement('button'), c = document.createElement('canvas'), s = document.createElement('span');
+    c.width = 240; c.height = Math.round(240 * p.img.h / p.img.w);
+    net(c, p); s.textContent = p.sure ? 'Found' : 'Tap: show the corners';
+    b.className = p.sure ? '' : 'bad'; b.setAttribute('aria-label', `Photo ${i + 1}: ${s.textContent}`); b.append(c, s); b.onclick = () => corners(p);
+    return b;
+  }));
+}
+function net(c, p, dots) {
+  const g = c.getContext('2d'), k = c.width / p.img.w;
+  g.drawImage(p.small, 0, 0, c.width, c.height);
+  g.strokeStyle = p.sure || dots ? '#00e08a' : '#ff4d4d'; g.lineWidth = Math.max(2, c.width / 160);
+  for (let i = 0; i < 6; i++) for (const [a, b] of [[[i / 5, 0], [i / 5, 1]], [[0, i / 5], [1, i / 5]]]) { g.beginPath(); g.moveTo(...onto(p.q, ...a).map(v => v * k)); g.lineTo(...onto(p.q, ...b).map(v => v * k)); g.stroke(); }
+  if (dots) for (const [x, y] of p.q) { g.beginPath(); g.arc(x * k, y * k, c.width / 28, 0, 7); g.fillStyle = 'rgba(0,224,138,.45)'; g.fill(); g.stroke(); }
+}
+function look() {
+  thumbs();
+  $('problem').textContent = '';
+  if (photos.length < 6) { if (photos.length) $('problem').textContent = photos.some(p => !p.sure) ? 'Tap the red photos and show me the corners.' : `${6 - photos.length} more to go.`; return; }
+  if (photos.length > 6) { $('problem').textContent = 'There are more than six photos. Tap the extra ones and remove them.'; return; }
+  if (photos.some(p => !p.sure)) { $('problem').textContent = 'Tap the red photos and show me the corners.'; return; }
+  read = assemble(photos.map(p => readFace(p.img, p.q)));
+  if (read.error) { const l = a => a.map(c => NAMES[c]).join(' and '); $('problem').textContent = `Two photos show the ${l(read.twice)} side, and the ${l(read.missing)} side is missing. Its middle square tells the side. Remove one and add the other.`; return; }
+  if (read.badTiles) { $('problem').textContent = "The six photos don't fit together. Take them again: straight above, sharp, without a strong shadow or reflection. Don't turn any layer between photos."; return; }
+  $('warn').textContent = !read.yellow ? "The yellow layer isn't done yet. Finish step 1 first, then take new photos." : read.bad ? 'Some small squares were hard to read. Only the long tiles matter here: compare those well.' : '';
+  $('yes').hidden = !read.yellow;
+  screen('check');
+  new Drawing($('checkCube')).show(read.cube);
+}
+$('files').onchange = async e => {
+  const files = [...e.target.files], bad = [];
+  e.target.value = '';
+  for (const [i, f] of files.entries()) { $('problem').textContent = `Reading photo ${i + 1} of ${files.length}…`; await new Promise(r => setTimeout(r, 20)); try { await add(f); } catch (x) { bad.push(x.message); } thumbs(); }
+  look();
+  if (bad.length) $('problem').textContent = bad.join(' ');
+};
+function corners(p) {
+  open = p; screen('corners');
+  const c = $('big'); c.width = p.img.w; c.height = p.img.h; net(c, p, true);
+  let held = -1;
+  const at = e => { const r = c.getBoundingClientRect(); return [(e.clientX - r.left) * c.width / r.width, (e.clientY - r.top) * c.height / r.height]; };
+  c.onpointerdown = e => { const [x, y] = at(e), d = p.q.map(q => Math.hypot(q[0] - x, q[1] - y)); held = d.indexOf(Math.min(...d)); c.setPointerCapture(e.pointerId); };
+  c.onpointermove = e => { if (held < 0) return; p.q[held] = at(e); p.moved = true; net(c, p, true); };
+  c.onpointerup = c.onpointercancel = () => { held = -1; };
+}
+$('cornersOk').onclick = () => { if (open.moved) { const f = findFace(open.img, open.q); if (f.sure) open.q = f.q; } open.sure = true; screen('photos'); look(); };
+$('remove').onclick = () => { photos = photos.filter(p => p !== open); screen('photos'); look(); };
+$('no').onclick = () => { screen('photos'); };
+$('example').onclick = async () => { read = await (await fetch('example.json')).json(); begin(new Cube(read.colours, read.tiles)); };
+$('yes').onclick = () => begin(read.cube);
+
+// ---- 2. guiding
+const drawing = new Drawing($('cube')), voice = new Voice(t => { $('subtitle').textContent = t; });
+voice.load('voice/index.json');
+let start = null, steps = [], at = 0, way = 'learn', busy = false;
+const keep = () => { try { localStorage.setItem(KEEP, JSON.stringify({ colours: start.colours, tiles: start.tiles, way, at, sound: voice.on })); } catch { /* private window */ } };
+
+async function begin(cube, from = 0) {
+  voice.unlock();
+  await page;
+  if (!cases) return;
+  start = cube; steps = script(start, cases, way); at = Math.min(from, steps.length - 1);
+  screen('guide'); go(at);
+}
+function paint(s) {
+  document.querySelectorAll('[data-way]').forEach(b => b.setAttribute('aria-pressed', b.dataset.way === way));
+  const w = $('where'), p = s.place;
+  w.replaceChildren();
+  if (p) { const b = document.createElement('b'); b.className = p.colour; b.textContent = p.colour; w.append(b, p.number ? ` Case ${p.number}: ${p.name}` : ` Side ${p.side + 1} of 4 · Dw position ${p.dw + 1} of 4`); }
+  title(s);
+  $('lines').replaceChildren(...s.lines.map(l => { const li = document.createElement('li'); li.textContent = l.text; if (l.ok !== undefined) li.dataset.ok = l.ok; if (l.small) li.className = 'small'; return li; }));
+  // tap a case that doesn't fit: its outlines again
+  (s.tries || []).forEach((t, i) => { const li = $('lines').children[i]; if (li && t.line) { const b = document.createElement('button'); b.className = 'case'; b.textContent = li.textContent; b.onclick = () => { halt(); outlines(s, i); }; li.replaceChildren(b); } });
+  const m = $('more'); m.replaceChildren();
+  if (p && p.number) { const a = document.createElement('a'); a.href = `../../guides/bandaged-5x5/#step2-p${p.number}`; a.target = '_blank'; a.textContent = `Case ${p.number} in the guide`; m.append(a); }
+  if (s.done) { const a = document.createElement('a'); a.href = '../../guides/bandaged-5x5/#step3'; a.textContent = 'Go on with step 3'; m.append(a); }
+  $('back').disabled = !at; $('next').disabled = !!s.end;
+  $('sound').textContent = voice.on ? 'Turn the voice off' : 'Turn the voice on';
+}
+/** The heading; for moves the whole row, with the one that is played now in colour. */
+function title(s, now = s.at) {
+  const h = $('title'); h.className = s.big ? 'big' : ''; h.replaceChildren();
+  if (!s.sequence) { h.textContent = s.title; return; }
+  s.sequence.forEach((m, i) => { const e = document.createElement('span'); e.textContent = m; e.className = i === now ? 'now' : 'seq'; h.append(e, ' '); });
+}
+/** Shows step i: the turn is played while the voice speaks, then the outlines come. A step with nothing to do goes on by itself. */
+async function go(i) {
+  at = i; busy = true; keep();
+  const s = steps[i], mine = ++go.run;
+  drawing.stop(); paint(s); $('pause').textContent = 'Pause';
+  drawing.show(s.cube, s.turn.length ? [] : s.marks);
+  const spoken = voice.say(s.say), played = (s.turn.length ? drawing.play(s.cube, s.turn, (m, k) => { if (s.together) title(s, k); }, s.together ? 1.4 : 1) : Promise.resolve(true)).then(ok => { if (ok && mine === go.run) { drawing.show(s.after, s.marks); if (s.together) title(s); } });
+  let ok = await spoken; await played;
+  for (const [k, t] of (s.tries || []).entries()) { if (mine !== go.run || !ok) return; outlines(s, k); ok = await voice.say(t.say); }
+  if (mine !== go.run || !ok) return;
+  busy = false; $('pause').textContent = 'Again';
+  if (!s.wait && !s.end) { await new Promise(r => setTimeout(r, 700)); if (mine === go.run && !busy) go(i + 1); }
+}
+go.run = 0;
+/** The outlines of one of the cases that were tried in this step, and its line. */
+function outlines(s, k) { drawing.show(s.after, s.tries[k].marks); [...$('lines').children].forEach((li, i) => li.classList.toggle('now', i === k && !!s.tries[k].line)); }
+function halt() { go.run++; busy = false; voice.stop(); drawing.stop(); drawing.show(steps[at].after, steps[at].marks); title(steps[at]); $('pause').textContent = 'Again'; }
+$('next').onclick = () => { if (at < steps.length - 1) go(at + 1); };
+$('back').onclick = () => { if (at) go(at - 1); };
+$('pause').onclick = () => (busy ? halt() : go(at));
+$('sound').onclick = () => { voice.on = !voice.on; go(at); };
+$('restart').onclick = () => { halt(); try { localStorage.removeItem(KEEP); } catch { /* */ } photos = []; look(); screen('photos'); };
+// the other way: from the start of the case that the reader is in
+document.querySelectorAll('[data-way]').forEach(b => { b.onclick = () => { if (b.dataset.way === way) return; const r = steps[at].round; way = b.dataset.way; steps = script(start, cases, way); go(steps.findIndex(s => s.round === r)); }; });
+document.onkeydown = e => { if ($('guide').hidden || e.target.closest('button,a')) return; if (e.key === 'ArrowRight') $('next').click(); if (e.key === 'ArrowLeft') $('back').click(); if (e.key === ' ') { e.preventDefault(); $('pause').click(); } };
+addEventListener('resize', () => { if (!$('guide').hidden && !busy) drawing.show(steps[at].after, steps[at].marks); });
+
+// opened again: where the reader was
+try {
+  const k = JSON.parse(localStorage.getItem(KEEP));
+  if (k) { way = k.way; voice.on = k.sound; const c = new Cube(k.colours, k.tiles); page.then(() => { if (!cases) return; start = c; steps = script(c, cases, way); at = Math.min(k.at, steps.length - 1); screen('guide'); paint(steps[at]); drawing.show(steps[at].after, steps[at].marks); $('subtitle').textContent = 'Press Again to hear this step.'; $('pause').textContent = 'Again'; }); }
+} catch { /* nothing kept */ }

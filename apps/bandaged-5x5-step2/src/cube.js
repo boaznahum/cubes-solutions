@@ -13,7 +13,8 @@ function place(face, r, c) {                                       // row, colum
 }
 
 export const CELLS = [];                                           // all 150 names
-const PLACE = {}, SPIN = {}, CELL_AT = {};                         // name -> place; name -> normal; place|normal -> name
+export const PLACE = {}, SPIN = {};
+const CELL_AT = {};                         // name -> place; name -> normal; place|normal -> name
 for (const f of FACES) for (let r = 1; r < 6; r++) for (let c = 1; c < 6; c++) {
   const id = f + r + c, n = [0, 0, 0];
   n[FIX[f][0]] = FIX[f][1];

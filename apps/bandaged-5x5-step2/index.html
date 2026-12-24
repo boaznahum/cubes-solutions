@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bandaged 5x5, step 2: guided</title>
+<meta name="description" content="Photograph your bandaged 5x5 and be guided through step 2, move by move, with voice and pictures.">
+<link rel="icon" href="../../guides/bandaged-5x5/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../guides/assets/style.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<main>
+  <div class="crumb"><a href="../../guides/bandaged-5x5/#step2">← The guide, step 2</a><button class="link" id="restart" hidden>New cube</button></div>
+  <h1 id="name">Bandaged 5x5, step 2: guided</h1>
+  <p class="notice" id="notice" hidden></p>
+
+  <section id="photos">
+    <p class="lead">Take six photos, one of each side, in any order and any way round. Then follow the voice.</p>
+    <p>The yellow layer must be done (<a href="../../guides/bandaged-5x5/#step1">step 1</a>). Hold the phone straight above each side. The photos stay on your phone.</p>
+    <label class="main-btn">Add photos<input type="file" id="files" accept="image/*" multiple></label>
+    <div id="thumbs"></div>
+    <p id="problem" role="alert"></p>
+    <p class="quiet"><button class="link" id="example">No cube here? Try an example</button></p>
+  </section>
+
+  <section id="corners" hidden>
+    <h2>Put the four dots on the corners of the side</h2>
+    <canvas id="big"></canvas>
+    <div class="row"><button id="remove">Remove photo</button><button id="cornersOk" class="go">Done</button></div>
+  </section>
+
+  <section id="check" hidden>
+    <h2>Is this your cube?</h2>
+    <p>Hold it with yellow on top and blue in front, and compare the long tiles.</p>
+    <canvas id="checkCube" class="cube" role="img" aria-label="Your cube from the front and right, the hidden sides next to it"></canvas>
+    <p id="warn" role="alert"></p>
+    <div class="row"><button id="no">No, back to the photos</button><button id="yes" class="go">Yes, start</button></div>
+  </section>
+
+  <section id="guide" hidden>
+    <div class="ways" role="group" aria-label="How to go"><button data-way="learn">Step by step</button><button data-way="quick">Advanced</button></div>
+    <p id="where"></p>
+    <h2 id="title" aria-live="polite"></h2>
+    <p id="subtitle"></p>
+    <canvas id="cube" class="cube" role="img" aria-label="Your cube now, from the front and right"></canvas>
+    <ul id="lines"></ul>
+    <p class="quiet" id="more"></p>
+    <nav class="row" id="bar"><button id="back">Back</button><button id="pause">Pause</button><button id="next" class="go">Next</button></nav>
+    <p class="quiet"><button class="link" id="sound"></button></p>
+  </section>
+</main>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>

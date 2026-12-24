@@ -1,0 +1,19 @@
+// Every sentence that the page can say, for the recorded voice: file name, tab, sentence.   node build/voice_list.mjs > voice/sentences.txt
+// The files go in voice/, and `node build/voice_list.mjs index` writes voice/index.json for the files that are there.
+// Moves are written as in the guide; how they are spoken is the third column.
+import fs from 'node:fs';
+import { createHash } from 'node:crypto';
+import { SAY } from '../src/guide.js';
+import { readPage } from '../src/page.js';
+import { spoken } from '../src/voice.js';
+import { NAMES } from '../src/assemble.js';
+import { COLOURS } from '../src/engine.js';
+const here = new URL('..', import.meta.url), { cases } = readPage(fs.readFileSync(new URL('../../guides/bandaged-5x5/index.html', here), 'utf8'));
+const FOR = { down: [1, 2, 3, 4, 5, 6, 7, 8], only: COLOURS, hold: ['blue', 'red', 'green', 'orange'], no: cases.map(c => c.number), yes: cases.map(c => c.number), title: cases.map(c => c.title), move: [...new Set(cases.flatMap(c => c.pictures.flatMap(p => p.moves.split(' '))))] };
+const all = [...new Set(Object.entries(SAY).flatMap(([k, v]) => (typeof v === 'string' ? [v] : typeof v === 'object' ? Object.values(v) : FOR[k].map(v))))];
+const file = t => createHash('sha256').update(t).digest('hex').slice(0, 10) + '.m4a';
+if (process.argv[2] === 'index') {
+  const got = all.filter(t => fs.existsSync(new URL('voice/' + file(t), here)));
+  fs.writeFileSync(new URL('voice/index.json', here), JSON.stringify(Object.fromEntries(got.map(t => [t, file(t)])), null, 1));
+  console.log(`${got.length} of ${all.length} sentences have a clip`);
+} else console.log(all.map(t => [file(t), t, spoken(t)].join('\t')).join('\n'));

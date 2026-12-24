@@ -1,0 +1,40 @@
+// The whole page in a phone-size browser.  NODE_PATH=$(npm root -g) node test/browser.cjs [OUTDIR for pictures] [six photos, JPG]
+// The example goes to the end in both ways; with photos: they are read, checked by the reader, and guided to the end.
+const { chromium, devices } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path');
+const root = path.join(__dirname, '../../..'), [out, ...photos] = process.argv.slice(2), TYPE = { html: 'text/html', js: 'text/javascript', css: 'text/css', svg: 'image/svg+xml', json: 'application/json' };
+const server = http.createServer((q, r) => {
+  let f = path.join(root, decodeURIComponent(q.url.split('?')[0])); if (f.endsWith('/')) f += 'index.html';
+  if (!f.startsWith(root) || !fs.existsSync(f)) { r.writeHead(404); return r.end(); }
+  r.writeHead(200, { 'content-type': TYPE[f.split('.').pop()] || 'application/octet-stream' }); r.end(fs.readFileSync(f));
+});
+(async () => {
+  await new Promise(r => server.listen(0, r));
+  const url = `http://localhost:${server.address().port}/apps/bandaged-5x5-step2/`, b = await chromium.launch(), c = await b.newContext(devices['iPhone 13']), p = await c.newPage(), errors = [];
+  p.on('pageerror', e => errors.push(e.message)); p.on('console', m => { if (m.type() === 'error' && !/404/.test(m.text())) errors.push(m.text()); });
+  const shot = n => out && p.screenshot({ path: path.join(out, n + '.png'), fullPage: n[0] === '6' });
+  const end = async name => {
+    let n = 0;
+    while (!(await p.locator('#next').isDisabled())) { await p.click('#next'); if (++n > 900) throw new Error('no end'); }
+    await p.waitForTimeout(100);
+    const t = await p.textContent('#title'); console.log(`${name}: ${n} times Next, then "${t}"`); if (t !== 'Step 2 is done') errors.push(`${name}: ${t}`);
+  };
+  await p.goto(url); await shot('1-start');
+  await p.click('#example'); await p.waitForSelector('#guide:not([hidden])');
+  await p.waitForTimeout(400); await shot('2-first');
+  const seen = new Set();
+  for (let i = 0; i < 40 && seen.size < 3; i++) {
+    await p.click('#next'); const has = await p.locator('#lines li.small').count() ? 'fits' : await p.locator('#title.big').count() ? 'move' : 'look';
+    if (!seen.has(has)) { seen.add(has); if (has === 'move') await p.waitForTimeout(450); else await p.waitForTimeout(4200); await shot('3-' + has); }
+  }
+  await end('example, step by step');
+  await p.click('#restart'); await p.click('#example'); await p.waitForSelector('#guide:not([hidden])'); await p.click('[data-way=quick]');
+  await p.click('#next'); await p.waitForTimeout(6000); await shot('4-advanced');
+  await p.reload(); await p.waitForSelector('#guide:not([hidden])'); await end('example, advanced, page opened again');
+  if (photos.length) {
+    await p.click('#restart'); const t = Date.now(); await p.setInputFiles('#files', photos);
+    await p.waitForSelector('#check:not([hidden])', { timeout: 60000 }); console.log(`photos read in ${Date.now() - t} ms`, await p.textContent('#warn'));
+    await p.waitForTimeout(200); await shot('5-check'); await p.click('#no'); await shot('6-photos'); await p.locator('#thumbs button').first().click(); await shot('7-corners'); await p.click('#cornersOk'); await p.click('#yes'); await end('photos');
+  }
+  await b.close(); server.close();
+  console.log(errors.length ? 'ERRORS\n' + errors.join('\n') : 'no errors'); process.exit(errors.length ? 1 : 0);
+})().catch(e => { console.error(e); process.exit(1); });

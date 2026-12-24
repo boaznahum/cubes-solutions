@@ -86,7 +86,8 @@ function tilesOf(pairs) {
   return { tiles, bad };
 }
 
-/** faces: six of readFace(). Returns {cube, bad, yellow, counts} or {error, ...}. bad = 0: every piece and every long tile is real. */
+/** faces: six of readFace(). Returns {cube, bad, yellow, counts} or {error, ...}. bad = 0: every piece and every long tile is real;
+ *  badTiles = 0: the long tiles are (all that step 2 needs). */
 export function assemble(faces) {
   const c = colours(faces);
   if (c.error) return c;
@@ -120,14 +121,15 @@ export function assemble(faces) {
     const col = Object.assign({}, ...[...FACES].map(f => sides[f][w[f]][0])), prs = [...FACES].flatMap(f => sides[f][w[f]][1]), bad = wrong(col, prs);
     if (!best || bad < best.bad) best = { bad, col, prs };
   }
-  return judge(new Cube(best.col, tilesOf(best.prs).tiles), best.bad);
+  const t = tilesOf(best.prs);
+  return judge(new Cube(best.col, t.tiles), best.bad, t.bad);
 }
 
 /** Everything the app wants to know about a cube that was read, or changed by hand. */
-export function judge(cube, bad) {
+export function judge(cube, bad, badTiles) {
   const counts = {}, col = cube.colours;
   for (const id of CELLS) counts[col[id]] = (counts[col[id]] || 0) + 1;
   const row = f => ['11', '13', '15'].map(k => col[f + k]);
   const yellow = ['U11', 'U13', 'U15', 'U31', 'U35', 'U51', 'U53', 'U55'].every(id => col[id] === 'Y') && [...'FRBL'].every(f => new Set(row(f)).size === 1);
-  return { cube, bad, yellow, counts, tiles: cube.look() };
+  return { cube, bad, badTiles, yellow, counts, tiles: cube.look() };
 }

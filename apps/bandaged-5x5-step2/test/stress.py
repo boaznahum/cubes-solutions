@@ -12,6 +12,7 @@ import re
 import subprocess
 import sys
 import tempfile
+import time
 from collections import Counter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -107,7 +108,13 @@ def job(a):
 
 
 def run(pool, page, seed, n):
-    return pool.map(job, [(page, seed, i) for i in [0, -1, -2, -3, -4, *range(1, n + 1)]], chunksize=2)
+    todo, got, t0 = [(page, seed, i) for i in [0, -1, -2, -3, -4, *range(1, n + 1)]], [], time.time()
+    for k, x in enumerate(pool.imap(job, todo, chunksize=2), 1):
+        got.append(x)
+        if n >= 500 and (k % (len(todo) // 20) == 0 or k == len(todo)):
+            print(f"[{'#' * (20 * k // len(todo)):20}] {100 * k // len(todo)}%, {(time.time() - t0) / k * (len(todo) - k):.0f} s left, "
+                  f"failed so far {sum(y[1] != 'finished' for y in got)}", flush=True)
+    return got
 
 
 SPOILS = [                                              # (what, old, new): each must make the test fail

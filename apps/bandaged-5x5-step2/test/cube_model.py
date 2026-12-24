@@ -24,28 +24,29 @@ def pairs(st):
     return sorted(out)
 
 
-rng, tests = random.Random(5), []
-start = tuple(range(len(M.STICKERS)))
-for _ in range(N):
-    st, line = start, []
-    for _ in range(60):
-        m = rng.choice(MOVES)
-        ok = M.legal(m, st, M.BARS)
-        st = M.run(m, st) if ok else st
-        line.append([m, ok])
-    tests.append({"moves": line, "squares": {AT[i]: AT[st[i]] for i in AT}, "tiles": pairs(st)})
-JS = """
+if __name__ == "__main__":
+    rng, tests = random.Random(5), []
+    start = tuple(range(len(M.STICKERS)))
+    for _ in range(N):
+        st, line = start, []
+        for _ in range(60):
+            m = rng.choice(MOVES)
+            ok = M.legal(m, st, M.BARS)
+            st = M.run(m, st) if ok else st
+            line.append([m, ok])
+        tests.append({"moves": line, "squares": {AT[i]: AT[st[i]] for i in AT}, "tiles": pairs(st)})
+    JS = """
 import { Cube, CELLS, pieceOf } from '%s/../src/cube.js';
 import fs from 'node:fs';
-const { solved, tests } = JSON.parse(fs.readFileSync(0, 'utf8'));
-let bad = 0;
-for (const t of tests) {
-  const c = new Cube(Object.fromEntries(CELLS.map(id => [id, id])), solved.map(p => p.split(' ')));
-  for (const [m, ok] of t.moves) { if (c.blocked(m) === ok) { bad++; break; } if (ok) c.turn(m); }
-  if (CELLS.some(id => c.colours[id] !== t.squares[id]) || c.tiles.map(p => p.slice().sort().join(' ')).sort().join() !== t.tiles.slice().sort().join()) bad++;
-}
-console.log(tests.length + ' scrambles, ' + bad + ' different from the guide');
-process.exit(bad ? 1 : 0);
-""" % HERE
-r = subprocess.run(["node", "--input-type=module", "-e", JS], input=json.dumps({"solved": pairs(start), "tests": tests}), text=True)
-sys.exit(r.returncode)
+    const { solved, tests } = JSON.parse(fs.readFileSync(0, 'utf8'));
+    let bad = 0;
+    for (const t of tests) {
+      const c = new Cube(Object.fromEntries(CELLS.map(id => [id, id])), solved.map(p => p.split(' ')));
+      for (const [m, ok] of t.moves) { if (c.blocked(m) === ok) { bad++; break; } if (ok) c.turn(m); }
+      if (CELLS.some(id => c.colours[id] !== t.squares[id]) || c.tiles.map(p => p.slice().sort().join(' ')).sort().join() !== t.tiles.slice().sort().join()) bad++;
+    }
+    console.log(tests.length + ' scrambles, ' + bad + ' different from the guide');
+    process.exit(bad ? 1 : 0);
+    """ % HERE
+    r = subprocess.run(["node", "--input-type=module", "-e", JS], input=json.dumps({"solved": pairs(start), "tests": tests}), text=True)
+    sys.exit(r.returncode)
