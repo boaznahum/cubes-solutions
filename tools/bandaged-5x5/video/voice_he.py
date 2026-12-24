@@ -22,6 +22,8 @@ import re
 import subprocess
 import sys
 import tempfile
+import time
+import urllib.error
 import urllib.request
 import wave
 from concurrent.futures import ThreadPoolExecutor
@@ -42,7 +44,14 @@ LONG = []
 SENT = []                     # characters sent to Google: what is billed
 LETTER = {"U": "יוּ", "D": "דִי", "F": "אֶף", "B": "בִּי", "L": "אֶל", "R": "אָר", "M": "אֶם", "E": "אִי", "S": "אֶס", "T": "טִי", "X": "אֶקס", "y": "וואי"}
 SHORTER = [(r"הבא: שלב \d, ", "הבא: "), (r" במדריך הכתוב יש את כל התמונות\.", ""),       # subtitles with too little time to say
-           (r"^שלב 2, לאט\. הצלב הלבן גמור\.$", "שלב 2, לאט.")]
+           (r"^שלב 2, לאט\. הצלב הלבן גמור\.$", "שלב 2, לאט."),
+           (r"^תמונת הראי\. תכלת: פנויה\? קו דק: כמו בציור\? אדום: הכול ריק\?$", "תמונת הראי. תכלת, קו דק, אדום: מתאים?"),
+           (r"^ארבע, המקור\. מסתכלים על כל", "ארבע, המקור: כל"), (r"^נעשה חיפוש אחד\.", "חיפוש אחד."), (r"^הבא, שלב 3: ", "הבא: "),
+           (r"^הבא בתור, שלב 6: (.*) הקובייה נשארת הפוכה\.", r"הבא בתור: \1"),
+           (r"^איזה מהשניים\? הסתכלו", "הסתכלו"),
+           (r"^הוא שוכב לרוחב: מקרים 6 ו-7\. שוכב על הצהוב: מקרה 8\.$", "לרוחב: מקרים 6 ו-7. על הצהוב: מקרה 8."),
+           (r"^שום מקרה ירוק לא מתאים, בשום צד\? אז כחול, מקרה 9\. אריח עומד רק מסתובב\..*", "שום מקרה ירוק לא מתאים? אז כחול, מקרה 9. אריח עומד רק מסתובב."),
+           (r"^אין תכלת, אין קו דק ואין אדום\. אז אין עוד מה לבדוק\.$", "אין עוד מה לבדוק.")]
 AFTER = {"'": " גֵרֵש", "2": " שתיים", "": ""}
 
 
@@ -54,19 +63,27 @@ def spoken(text):
     text = re.sub(r" \([a-z]+\)", "", text)                   # an English word shown only for the eye
     text = re.sub(r"\b3x3\b", "שלוש על שלוש", text)
     text = re.sub(r"\b5x5\b", "חמש על חמש", text)
+    text = re.sub(r"\b6([abc])\b", lambda m: "שש " + {"a": "אֵיי", "b": "בִּי", "c": "סִי"}[m[1]], text)
+    text = re.sub(r"(הקטנות) ([a-z]) ו-([a-z])\b", lambda m: f"{m[1]} {LETTER[m[2].upper()]} ו{LETTER[m[3].upper()]}", text)
+    text = re.sub(r"(?<=הקטנה )([udfblr])\b(?!['2])|\b([udfblr])(?= ה?קט[נן])", lambda m: LETTER[(m[1] or m[2]).upper()], text)   # "small" is said once
     text = re.sub(r"(?<![A-Za-z])([UDFBLRMESTXy])(w?)(['2]?)(?![A-Za-z0-9])",
                   lambda m: LETTER[m[1]] + (" דאבל יוּ" if m[2] else "") + AFTER[m[3]], text)
     text = re.sub(r"(?<![A-Za-z])([udfblr])(['2]?)(?![A-Za-z0-9])", lambda m: LETTER[m[1].upper()] + " קטנה" + AFTER[m[2]], text)
-    text = re.sub(r"\b6([abc])\b", lambda m: "שש " + {"a": "אֵיי", "b": "בִּי", "c": "סִי"}[m[1]], text)
     text = re.sub(r"\bw\b", "דאבל יוּ", text)
-    text = re.sub(r"(?<![א-ת])([והבלכמש])-(?=[א-ת])", r"\1", text)          # ה-3x3 is said as one word
+    text = re.sub(r"(?<![א-ת])(וה|[והבלכמש])-(?=[א-ת])", r"\1", text)          # ה-3x3 is said as one word
     assert not re.search("[A-Za-z]", text), text
     return text
 
 
 def ask(path, body=None):
     r = urllib.request.Request(URL + path, json.dumps(body).encode() if body else None, {"Content-Type": "application/json"})
-    return json.load(urllib.request.urlopen(r, timeout=60))
+    for wait in (15, 30, 60, 60, None):
+        try:
+            return json.load(urllib.request.urlopen(r, timeout=60))
+        except urllib.error.HTTPError as e:
+            if e.code != 429 or not wait:                    # 429: too many sentences in a minute, so wait
+                raise SystemExit(f"Google says {e.code}: {e.read().decode()[:600]}")
+            time.sleep(wait)
 
 
 def speak(text, voice, speed=1.0):
@@ -76,8 +93,9 @@ def speak(text, voice, speed=1.0):
         SENT.append(len(text))
         a = ask("text:synthesize", {"input": {"text": text}, "voice": {"languageCode": "he-IL", "name": f"he-IL-Chirp3-HD-{voice}"},
                                     "audioConfig": {"audioEncoding": "LINEAR16", "sampleRateHertz": RATE, "speakingRate": round(speed, 2)}})
-        with open(path, "wb") as f:
+        with open(path + f".{os.getpid()}", "wb") as f:       # whole or not at all
             f.write(base64.b64decode(a["audioContent"]))
+        os.replace(f.name, path)
     with wave.open(path) as f:
         assert (f.getnchannels(), f.getsampwidth(), f.getframerate()) == (1, 2, RATE)
         return path, f.getnframes() / RATE

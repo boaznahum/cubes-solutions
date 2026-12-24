@@ -49,11 +49,11 @@ drawn video are made first in the cloud, which also saves the voice in `sound/`;
 
     set PYTHONUTF8=1
     python -m pip install bpy pillow numpy                # Python 3.13
-    python make_real_pc.py D:\cube-video-3x3 --setup      # once: what WSL's Ubuntu-24.04 needs, into that folder
-    python make_real_pc.py D:\cube-video-3x3 sample-step2 # the test: 84 pictures, 18 seconds of video
-    python make_real_pc.py D:\cube-video-3x3 part2-step1  # then the real ones
+    python make_real_pc.py OUTDIR --setup      # once: what WSL's Ubuntu-24.04 needs, into that folder
+    python make_real_pc.py OUTDIR sample-step2 # the test: 84 pictures, 18 seconds of video
+    python make_real_pc.py OUTDIR part2-step1  # then the real ones
 
-Windows draws the cubes, Ubuntu puts the video together. OUTDIR outside the repository, and not the 5x5 videos' folder. Don't run
+Windows draws the cubes, Ubuntu puts the video together. OUTDIR is `D:\dev\code\python\cube-solutions\not-worktrees\video-output\beginner-3x3` (not the 5x5 videos' folder); which Python: `tools/local-machine-remote-control/STATE.md`. Don't run
 it while the 5x5 videos are being drawn: they share the card and the memory.
 The 3x3 needs about 3 to 5 minutes a part there.
 
@@ -68,9 +68,11 @@ The 3x3 needs about 3 to 5 minutes a part there.
   turn the yellow corners). Real colours all the time, the moves written and then done, every case of the guide. For each
   case first the guide's picture and how to recognise it, then the turn (Boaz, 2026-12-22, about the 5x5 videos).
 - **The full video** (`full-real.mp4`, 24:19, made by `full.py`): done 2026-12-22, for Boaz's review. All of it, with titles, descriptions and
-  subtitles, is also in Boaz's Google Drive folder `My-Videos-ai/3x3`. Thumbnails: `thumbnails/`.
+  subtitles, is also in Boaz's Google Drive, `My-Videos-ai/3x3/For YouTube`, one folder per video (`HOW-TO-MAKE-A-GUIDE.md`, section 8).
+  Thumbnails: `thumbnails/`.
 
 Rules: follow the guide, only its sequences; nothing on the website and no upload before Boaz says so; the drawing runs here,
 not on GitHub Actions (Boaz, 2026-12-22); no video says how things were checked. The tools, scripts and texts are on `main`; the
 videos are not in git, they are kept in Google Drive (Boaz, 2026-12-23). Those made until 2026-12-22 are also on the old branch
-`claude/3x3-realistic-guide`. A tool that needs a finished video (`full.py`, `check.py`) looks for it beside its script.
+`claude/3x3-realistic-guide`. A tool that needs a finished video (`full.py`, `check.py`) looks for it beside its script:
+`python tools/drive_videos.py restore` brings them from Drive.

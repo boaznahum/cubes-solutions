@@ -131,7 +131,7 @@ Tools, scripts and texts: `tools/<guide>/video/`, on `main`. All the principles:
 1. The script: a small text file Boaz can edit himself.
 2. `make.py SCRIPT --check` checks every move; `stills.py` shows every scene in seconds.
 3. The drawn video. Boaz approves the story here.
-4. The realistic video: same script, voice and timing. Drawn here or on Boaz's Windows computer (`make_real_pc.py`), never on GitHub Actions. A short sample first.
+4. The realistic video: same script, voice and timing. Drawn here or on Boaz's Windows computer (`make_real_pc.py`; the session there starts with the skill `video-server`), never on GitHub Actions. A short sample first.
 5. The files of section 8.
 
 ## 7. English and Hebrew
@@ -149,7 +149,21 @@ Tools, scripts and texts: `tools/<guide>/video/`, on `main`. All the principles:
 
 ## 8. The files that come with each video
 
-All in Google Drive, in one main folder, a folder per puzzle. One version of each file.
+**Whatever must not be lost is in git or in Google Drive, never only on a computer** (Boaz, 2026-12-24). Text, scripts and tools: git. Videos and other big files: Drive.
+
+On Boaz's computer everything for the cubes is in one folder, `D:\dev\code\python\cube-solutions` (Boaz, 2026-12-24): the repository, its worktrees, and `not-worktrees/` for all that isn't git, sorted by cube too (`video-output/<guide>/`). Nothing is put elsewhere on the disk. What takes long to make again also gets a backup in Drive, in `Needed by the tools, keep`; many small files as one zip.
+
+Drive is sorted by cube, and Boaz must see at once what to upload (Boaz, 2026-12-24). The main folder is `Puzzles/Cubic-Solvig/My-Videos-ai`:
+
+```
+<cube>/For YouTube/<video>/          one folder per video, e.g. "1 The story": only the final files of the table below
+<cube>/Temp, not for YouTube/        everything else: old versions, photos, trials
+    Needed by the tools, keep/       what a new video is made from (the 5x5's drawn videos with the voice); don't delete
+```
+
+- A file's name starts with its video's: `1 The story.mp4`, `1 The story, English text.txt`, `..., English subtitles.srt`, `..., Hebrew text.txt`, `..., Hebrew subtitles.ytt`, `..., Hebrew voice.m4a`, `..., thumbnail.png`.
+- One version of each file. A new one replaces the old one; no "(new)" or "(1)" in a name. Not final yet: it goes in Temp.
+- `python tools/drive_videos.py` (on Boaz's computer) says what is missing; with `restore` it brings the videos back to a new folder. Run it after every change in Drive. A new cube is added to its list.
 
 | File | How many |
 |---|---|
@@ -159,10 +173,11 @@ All in Google Drive, in one main folder, a folder per puzzle. One version of eac
 | English subtitles, `.srt` | one per video |
 | Hebrew subtitles, `.ytt` | one per video |
 | Thumbnail | one per video |
+| Hebrew voice, `.m4a` (being tried) | one per video |
 
 - Five parts = five text files. When they are joined into one video, their texts are joined into one file too.
 - Tags: commas between them, no `#`, at most 500 characters for both languages together.
-- The Drive connection takes files up to about 7 MB, so Boaz saves the videos there by hand.
+- The Drive connection takes files up to about 7 MB, so the videos are copied there on Boaz's Windows computer (by Boaz, or by the session that works there: `tools/local-machine-remote-control/STATE.md`).
 - When a step changes, the full video changes too: join it again, and make its subtitles and chapter times again, in both languages.
 - Nothing is uploaded, and no video goes on the website, before Boaz says so.
 

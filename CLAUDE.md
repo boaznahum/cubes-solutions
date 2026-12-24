@@ -17,7 +17,7 @@ A new rule from Boaz goes in `HOW-TO-MAKE-A-GUIDE.md`, with its date, not here.
 - **Shadow faces:** suggest them where something is hidden, but change a picture only after Boaz approves it.
 - **Pictures are generated:** change `figures.py`, never an SVG by hand. Guides with realistic pictures run `tools/<guide>/real3d_guide.py` instead of `figures.py`.
 - **Every script goes in `tools/<guide>/`** from the start and is committed with the work. The scratch folder is only for output; a Stop hook checks it.
-- **Videos never go in git:** they are in Google Drive. Their tools, scripts and texts are in `tools/<guide>/video/`.
+- **Videos never go in git:** they are in Google Drive, and so is every other file that must not be lost and isn't in git (`HOW-TO-MAKE-A-GUIDE.md`, section 8). Their tools, scripts and texts are in `tools/<guide>/video/`.
 - **No text on a page** about the computer model, how something was checked, or Boaz.
 - **Before every push,** run the checks at the end of `HOW-TO-MAKE-A-GUIDE.md`.
 - Commit with clear messages and push to `main`. The site updates in about a minute: look at the live page.

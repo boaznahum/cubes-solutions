@@ -57,7 +57,7 @@ The ideas behind the video, and how to use this for another cube: [`PRINCIPLES.m
 
 The tools, scripts and texts are here, on `main` (since 2026-12-23). **The videos are not in git: they are kept in Google Drive**
 (Boaz, 2026-12-23), and git ignores `*.mp4`. A tool that needs a finished video looks for it beside its script (`--old-sound` and
-`make_real_pc.py` take the sound of the drawn `PART.mp4`): put it there from Drive, or make it again with `make.py`. The videos made
+`make_real_pc.py` take the sound of the drawn `PART.mp4`): `python tools/drive_videos.py restore` brings them all from Drive, or make it again with `make.py`. The videos made
 until 2026-12-23 are also on the old branch: `git show origin/claude/affectionate-shannon-ic7x4a:tools/bandaged-5x5/video/PART.mp4 > PART.mp4`.
 
 ## The plan (Boaz, 2026-12-21)
@@ -88,8 +88,8 @@ Not on the website yet.
 
 `python3 youtube.py OUTDIR` writes, for each part, one text file (title, description with links and chapters, tags, script)
 and the subtitles (`.srt`, upload "With timing"). `python3 youtube.py OUTDIR full` joins the nine videos into one, with
-its own text and subtitles. The text and subtitle files are kept in Google Drive, in Puzzles / Cubic-Solvig /
-Bandaged Cube. The videos are saved there by hand: the Drive connection takes files up to about 7 MB.
+its own text and subtitles. All the files are kept in Google Drive, `My-Videos-ai/Bandaged Cube/For YouTube`,
+one folder per video (names: `HOW-TO-MAKE-A-GUIDE.md`, section 8). The Drive connection takes files up to about 7 MB: the videos are copied on Boaz's computer.
 
 Every title-and-description file that goes to Drive also has a `TAGS` part (the words for YouTube's Tags box, with commas
 between them), and its name ends in `.txt` (Boaz, 2026-12-23). The scripts write it; the words are `VIDEO_TAGS` in `youtube.py`.
@@ -102,7 +102,8 @@ by Boaz, 2026-12-22. It stops when an English line has no Hebrew.
 The 3x3: `python3 tools/youtube_description_he.py ENGLISH.txt tools/beginner-3x3/video/description-he.txt HEBREW.txt`.
 Any other `.srt`: `python3 tools/srt_to_ytt.py IN.srt OUT.ytt`.
 
-Hebrew voice (being tried, 2026-12-23; Boaz hasn't chosen one yet): `voice_he.py` reads the Hebrew subtitles with Google Cloud
+Hebrew voice (being tried; Boaz's choice isn't written down yet): Kore, a woman; sound files made for all the 3x3 and 5x5 videos, 2026-12-23
+(`OUT.m4a`; a sentence too long for its time is said shorter, in `SHORTER`). `voice_he.py` reads the Hebrew subtitles with Google Cloud
 Text-to-Speech, each at its own time, so the pictures stay as they are. Its docstring says how, and where the key is kept.
 
 To upload Hebrew subtitles: YouTube Studio, the video, Languages, Hebrew; delete the old subtitles; Upload file, With timing,
@@ -121,6 +122,6 @@ Both scripts take `--real` for the realistic videos: the text and subtitles are 
 2. The whole step is shown on other cubes than the one of `solve.txt`, so the other parts keep their pictures. Don't say "the cube we started with".
 3. The full video: `python3 youtube.py OUTDIR full --real` joins the parts and writes its text; `join_check.py --real` compares every frame.
 4. **All** its subtitles again, in both languages, and the chapter times: everything after the changed part moves. `python3 full_shift_check.py OLD.srt NEW.srt NEW-Hebrew.srt` checks it. The other separate videos keep theirs.
-5. One version of each file in Drive. YouTube can't replace a video: upload again, set the old one private.
+5. One version of each file in Drive, and the new drawn video in `Temp, not for YouTube/Needed by the tools, keep`; then `python tools/drive_videos.py`. YouTube can't replace a video: upload again, set the old one private.
 6. Step 2 rules (Boaz): the recipe is the star; the guide's picture first, then the cube, then the turns; three checks, always "Cyan: free? Thin line: as drawn? Red: all empty?"; "opposite" is only the slot on the opposite face; they are cases, not pictures; say what `y` does where it first comes. In Hebrew: slot = משבצת, case = מקרה, source = מקור, recipe = מתכון.
 
