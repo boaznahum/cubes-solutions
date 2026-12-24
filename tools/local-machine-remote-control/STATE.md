@@ -17,7 +17,7 @@ runs the skill `.claude/skills/video-server/SKILL.md`, which reads all this and 
 Only one session does the image processing on this computer (Boaz, 2026-12-23). Any session can continue the project, but
 one takes over from the other; they never draw side by side.
 
-**Serving now: nobody** (free since 2026-12-23, 18:57).
+**Serving now: video-creation-hw-server** (since 2026-12-24, a short trial clip).
 
 - To take over: `git fetch`, read this line on `origin/main`, and check that no `make_real_pc.py` or `realistic.py` is running.
   If it is free, write your session's name and the date here, commit and push. If the push is refused, read the line again.
