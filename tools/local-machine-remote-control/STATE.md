@@ -115,7 +115,7 @@ For Umbriel set `GOOGLE_TTS_KEY_FILE` too, as for Hebrew below. `make.py` also s
   `bash tools/bandaged-5x5/video/voice_clips_job.sh NEW.txt "step 2 app voice clips, WHAT.zip"`. It makes them, lets Windows check that every clip is understood, zips them and copies the zip to Drive
   (`Needed by the tools, keep`). Then send that session the file id (Drive search, about 15 seconds later) and the sha256. All clips so far: `NW\video-output\step2-app-voice\all` (its `sentences.txt` is the list; one zip a batch
   in Drive). Windows is bad at hearing "four": such a clip gets a second hearing among the few
-  sentences with the same end. If it still fails, make a few takes ("Four" as a word is clearer than "4"), keep one that passes in `all/clips`, and run the script again. Not on the site: that waits for Boaz's yes.
+  sentences with the same end. If it still fails, make a few takes ("Four" as a word is clearer than "4"), keep one that passes in `all/clips`, and run the script again. The app's session puts them in git and on the site when Boaz says so; the server doesn't.
 - The Google key is only in that file: not in git, not in Drive. **Never print it or read it into a chat.** To save a new one, open a window for Boaz with
   [`save-google-key.ps1`](save-google-key.ps1) (its first lines say how); Boaz pastes the key there and sees only stars.
 - **How much was used:** `gcloud` (installed 2026-12-24, Boaz signed in: `%LOCALAPPDATA%\Google\Cloud SDK\google-cloud-sdk\bin\gcloud.cmd`) gives a token for the Monitoring
