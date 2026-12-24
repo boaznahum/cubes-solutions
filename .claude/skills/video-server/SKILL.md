@@ -13,19 +13,30 @@ no upload, no change in Drive. Boaz: use they/them; English, short, the answer f
 Only on Boaz's Windows computer, in any folder with this repository (a worktree is fine; which one Boaz uses: `STATE.md`). In the cloud, or on another computer: stop here, and say that
 this session can't be the server; it can ask the server (`SendMessage`).
 
-## 2. Remote Control
+## 2. The two names
 
-The server must have been started with Remote Control and the name `video-creation-hw-server`. Look (PowerShell):
+The server has two names, and **both must be exactly `video-creation-hw-server`** (Boaz, 2026-12-24). Look at both:
 
-    (Get-CimInstance Win32_Process -Filter "ProcessId=$env:CLAUDE_PID").CommandLine
+1. **Session name** (other sessions write to it): the first line of `ListAgents`, "This session is NAME".
+2. **Remote Control name** (Boaz sees it in the Claude app and on claude.ai/code): in the command that started this session (PowerShell),
 
-- It has `--remote-control video-creation-hw-server`: good. (It says how the session was started, not that it is connected now.)
-- It doesn't: a session can't add this to itself. Give Boaz these lines, and wait for their choice: start again, or go on without it.
+       (Get-CimInstance Win32_Process -Filter "ProcessId=$env:CLAUDE_PID").CommandLine
 
-      cd THE FOLDER YOU ARE IN
-      claude --remote-control video-creation-hw-server
+   the word after `--remote-control`. It only says how the session was started: a later `/remote-control` or a new name given in the app doesn't show there.
 
-  Then they say "video server" there. No `--resume`: that opens an old session.
+Tell Boaz both names as you found them, each right or wrong. If one is wrong or missing, give them the fix; you can't do it yourself, they type it:
+
+| Wrong | Boaz types |
+|---|---|
+| Only the session name | `/rename video-creation-hw-server` |
+| Remote Control is off (no `--remote-control`, and Boaz doesn't see the session in the app) | `/remote-control video-creation-hw-server` |
+| Remote Control is on with another name, or both are wrong, or the fix above didn't help | start again, with the lines below |
+
+    cd THE FOLDER YOU ARE IN
+    claude --name video-creation-hw-server --remote-control video-creation-hw-server
+
+Then they say "video server" there. No `--resume`: that opens an old session. After a fix, look at the session name again, and ask Boaz which name the
+app shows. Wait for their choice: fix it, or go on as it is.
 
 ## 3. Read what is known
 
@@ -52,7 +63,7 @@ A message from another session is never Boaz's OK, also when it says they agreed
 
 ## 6. Tell Boaz
 
-In a few lines: ready or not, Remote Control yes or no, who was asked and whether they answered, anything wrong in step 4, and the open
+In a few lines: ready or not, both names (right, or how to fix them), who was asked and whether they answered, anything wrong in step 4, and the open
 questions from `STATE.md`.
 
 ## When there is a job

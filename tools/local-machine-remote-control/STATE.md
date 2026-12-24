@@ -1,4 +1,6 @@
-# Video creation server (`local-machine-remote-control`): state
+# Video creation server (`video-creation-hw-server`): state
+
+The name of the session, of Remote Control, of the folder and of the branch is `video-creation-hw-server`. Only this file's folder has an older name, `local-machine-remote-control`.
 
 State on 2026-12-24. For the next Claude session: read this first, then `CLAUDE.md`, `HOW-TO-MAKE-A-GUIDE.md` (section 6) and
 the README of the video you work on ([5x5](../bandaged-5x5/video/README.md), [3x3](../beginner-3x3/video/README.md)).
@@ -13,7 +15,7 @@ this file is its memory: update it when something changes, commit it and push to
 at the latest when a job ends: this file, the video READMEs, `HOW-TO-MAKE-A-GUIDE.md` or the skill, whichever it belongs in. Commit, push to `main`,
 check that it arrived, and tell Boaz in one line. No need to ask for this: instructions that are only on a branch or in a chat are lost for the next session.
 
-**To start it:** in `D:\dev\code\python\cube-solutions\video-creation-hw-server`, `claude --remote-control video-creation-hw-server`, then say "video server". That
+**To start it:** in `D:\dev\code\python\cube-solutions\video-creation-hw-server`, `claude --name video-creation-hw-server --remote-control video-creation-hw-server`, then say "video server". That
 runs the skill `.claude/skills/video-server/SKILL.md`, which reads all this and checks the session (Boaz, 2026-12-24).
 
 ## One session at a time
