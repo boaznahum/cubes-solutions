@@ -12,6 +12,24 @@ dcfcd4c5ed.m4a	4 long tiles are not in place yet.	4 long tiles are not in place 
 a2fbee0046.m4a	6 long tiles are not in place yet.	6 long tiles are not in place yet.
 4670743f70.m4a	7 long tiles are not in place yet.	7 long tiles are not in place yet.
 7e2ceee5b5.m4a	8 long tiles are not in place yet.	8 long tiles are not in place yet.
+3cc0d2e963.m4a	It is at the top.	It is at the top.
+462b262a84.m4a	All of them are at the top.	All of them are at the top.
+46b5ad6f91.m4a	One at the top.	One at the top.
+802f167806.m4a	Two at the top.	Two at the top.
+fe23a3552f.m4a	Three at the top.	Three at the top.
+9f99d12c35.m4a	Four at the top.	Four at the top.
+9d5225094e.m4a	Five at the top.	Five at the top.
+dd5770b5b0.m4a	Six at the top.	Six at the top.
+8602d2d013.m4a	Seven at the top.	Seven at the top.
+b5dcac5184.m4a	It is at the bottom.	It is at the bottom.
+90b364be05.m4a	All of them are at the bottom.	All of them are at the bottom.
+4edd3b5d22.m4a	One at the bottom.	One at the bottom.
+c63a075ff1.m4a	Two at the bottom.	Two at the bottom.
+1251ab501b.m4a	Three at the bottom.	Three at the bottom.
+7e880f865f.m4a	Four at the bottom.	Four at the bottom.
+b8c9442a56.m4a	Five at the bottom.	Five at the bottom.
+ca31e85677.m4a	Six at the bottom.	Six at the bottom.
+dfd0d83ea9.m4a	Seven at the bottom.	Seven at the bottom.
 2bab24e316.m4a	We go over the cases one by one, until one fits. Green cases first.	We go over the cases one by one, until one fits. Green cases first.
 e7a1fcd14b.m4a	We go straight to the case that fits.	We go straight to the case that fits.
 de172a002d.m4a	We look only at the cases for the tiles in front, and skip the others.	We look only at the cases for the tiles in front, and skip the others.

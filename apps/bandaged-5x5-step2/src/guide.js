@@ -8,13 +8,15 @@ import { search } from './engine.js';
 import { UP } from './cube.js';
 import { NAMES } from './assemble.js';
 
-const NUMBER = [, 'one', 'two', 'three', 'four', 'five', 'six'], NTH = [, 'first', 'second', 'third', 'fourth', 'fifth', 'sixth'];
+const NUMBER = [, 'one', 'two', 'three', 'four', 'five', 'six', 'seven'], NTH = [, 'first', 'second', 'third', 'fourth', 'fifth', 'sixth'];
 
 // Every sentence is one of a limited number, so that each can be a sound file (build/voice_list.mjs lists them all).
 export const SAY = {
   cube: { photos: 'This is your cube.', bank: 'This is the cube you chose.' },
   facing: name => `The yellow face is on top, the ${name} face is in front.`,
   down: n => (n === 1 ? 'One long tile is not in place yet.' : `${n} long tiles are not in place yet.`),
+  // of the tiles that are not in place: how many lie at the top, on yellow, and how many are at the bottom
+  at: (where, k, n) => (n === 1 ? `It is at the ${where}.` : k === n ? `All of them are at the ${where}.` : `${NUMBER[k][0].toUpperCase()}${NUMBER[k].slice(1)} at the ${where}.`),
   plan: { learn: 'We go over the cases one by one, until one fits. Green cases first.', quick: 'We go straight to the case that fits.' },
   skip: 'We look only at the cases for the tiles in front, and skip the others.',
   start: 'Press Next to start.',
@@ -61,6 +63,8 @@ function reason({ picture, found }) {
   if (found.purple === false) return picture.occupied ? SAY.purpleEmpty : SAY.purpleFull;
   return SAY.redFull;
 }
+/** The colour of the outline that this reason speaks of. */
+const whyOf = ({ found }) => (found.cyan === false ? 'cyan' : found.purple === false ? 'purple' : 'red');
 function checks({ picture, found }) {
   const out = [];
   if (picture.free) out.push({ ok: found.cyan, text: 'The cyan slot is free' });
@@ -89,10 +93,11 @@ export function script(start, cases, way, from = 'photos') {
   while (downOf(cube).length) {
     const n = downOf(cube).length, here = cube.copy();
     const { stops, fit } = search(cases, (side, dw) => { const c = here.copy(); for (let i = 0; i < side; i++) c.turn('y'); for (let i = 0; i < dw; i++) c.turn('Dw'); return c.look(); });
-    const orange = downOf(cube).map(place => ({ place, colour: 'orange' }));
+    const orange = downOf(cube).map(place => ({ place, colour: 'orange' })), high = m => m.place.split(' ').every(s => s[0] === 'U');
+    const groups = [['top', orange.filter(high)], ['bottom', orange.filter(m => !high(m))]].filter(([, g]) => g.length);
     // the start is slow: only the cube, how it is held, then the tiles that are not in place, and the cube is clean again before the search
-    if (!round) step({ title: from === 'bank' ? 'The cube you chose' : 'Your cube', acts: [SAY.cube[from], { rest: true }, SAY.facing(NAMES[cube.colours.F33]), { say: SAY.down(n), marks: orange, rest: true }, { marks: [] }, SAY.plan[way], ...(way === 'learn' ? [SAY.skip] : []), SAY.start] });
-    else step({ title: n === 1 ? '1 tile not in place yet' : `${n} tiles not in place yet`, acts: [SAY.again, SAY.down(n)], marks: orange, wait: false, lines: [{ text: 'Orange: every long tile that is not in place yet.' }] });
+    if (!round) step({ title: from === 'bank' ? 'The cube you chose' : 'Your cube', acts: [SAY.cube[from], { rest: true }, SAY.facing(NAMES[cube.colours.F33]), { say: SAY.down(n), marks: orange, rest: true }, ...groups.map(([w, g]) => ({ say: SAY.at(w, g.length, n), marks: g, rest: true })), { marks: [] }, SAY.plan[way], ...(way === 'learn' ? [SAY.skip] : []), SAY.start] });
+    else step({ title: n === 1 ? '1 tile not in place yet' : `${n} tiles not in place yet`, acts: [SAY.again, SAY.down(n)], marks: orange, wait: false, lines: [{ text: 'Orange: ' + groups.map(([w, g]) => `${g.length} at the ${w}`).join(', ') + '.' }] });
     if (!fit) { step({ title: 'No case fits', acts: [SAY.none], lines: [{ text: 'Check the photos: is every long tile where it is on your cube?' }], end: true }); return steps; }
     if (way === 'learn') stops.forEach((s, i) => {
       const acts = [], place = { colour: s.colour, side: s.side, dw: s.dw };
@@ -109,7 +114,7 @@ export function script(start, cases, way, from = 'photos') {
       const seen = [...new Set(s.tried.map(t => t.source))], told = [];      // told: the lines of the tiles before, the newest on top
       seen.forEach((source, k) => {
         const mine = s.tried.filter(t => t.source === source), last = mine[mine.length - 1];
-        const tries = mine.filter(t => !t.found.fits).map(t => ({ number: t.number, say: [SAY.no(t.number), reason(t)], all: marks(t.picture, t.picture.red), line: { ok: false, text: `Case ${t.number}: ${reason(t)}`, marks: marks(t.picture, t.found.red) } }));
+        const tries = mine.filter(t => !t.found.fits).map(t => ({ number: t.number, say: [SAY.no(t.number), reason(t)], all: marks(t.picture, t.picture.red), line: { ok: false, text: `Case ${t.number}: ${reason(t)}`, marks: marks(t.picture, t.found.red), why: whyOf(t) } }));
         // more than one tile: said at the start, with all of them in orange, and then one by one
         const all = s.sources.map(tile => ({ place: tile, colour: 'orange' })), one = marks(mine[0].picture);
         const words = [...(k ? [] : acts), ...(!k && many > 1 ? [{ say: SAY.several(many), marks: all, rest: true }] : []), { say: many > 1 ? SAY.nth(k + 1) : SAY.source, marks: one }], name = k ? `Tile ${k + 1} of ${many} in front` : title;

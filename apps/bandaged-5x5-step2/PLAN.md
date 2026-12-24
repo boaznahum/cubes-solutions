@@ -63,3 +63,6 @@ On `main` with the recorded voice since 2026-12-24, on Boaz's word.
 - The guide's step 2 links to the app.
 - Several tiles in front: say at the start how many, show them all, then take them one by one.
 - Step by step says at the start that cases for tiles that aren't in front are skipped.
+- Never two voices: a sentence without its clip is only a subtitle.
+- "Not in place yet", not "down": some of these tiles lie on yellow. At the start: how many at the top, how many at the bottom.
+- While it is said why a case doesn't fit, the outline that is meant flashes. In the list "Case N" has the colour of the case.

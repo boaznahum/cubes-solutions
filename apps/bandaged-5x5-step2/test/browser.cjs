@@ -83,6 +83,11 @@ const server = http.createServer((q, r) => {
     const fading = (t, n) => { const f = fades.filter(x => x[0] > t[0] && x[0] < n[0]); return f.length > 5 ? [f[0][0], f[f.length - 1][0]].map(x => +((x - t[0]) / 1000).toFixed(1)) : [99, 99]; };
     console.log(looks.map(([t, n]) => `${t[1]} ${((n[0] - t[0]) / 1000).toFixed(1)} s later: ${n[1]} (outlines fade in from ${fading(t, n)[0]} to ${fading(t, n)[1]} s)`).join(' | '));
     if (!looks.length || looks.some(([t, n]) => n[0] - t[0] < 4300 || fading(t, n)[0] > 1 || fading(t, n)[1] < 1.8 || fading(t, n)[1] > 3.5 || !n[1].startsWith(t[1].slice(8).replace('case', 'Case').replace('.', ' ')))) errors.push('no time to look at a case');
+    // the reason: its outline flashes while it is said; the case has its colour in the list
+    const flashes = told.map((t, i) => [t[1], fades.filter((x, k) => x[0] > t[0] && (!told[i + 1] || x[0] < told[i + 1][0]) && x[1] < .15 && !(fades[k - 1] && fades[k - 1][1] < .15)).length]).filter(([t]) => /outline\.$|slot\.$|slot is empty\.$/.test(t));
+    const colour = await p.evaluate(() => [document.querySelector('#where b').className, document.querySelector('#lines [class^=c-]').className, document.querySelector('#lines [class^=c-]').textContent]);
+    console.log('flashes: ' + flashes.map(([t, n]) => `${t} ${n}`).join(' | '), '| in the list:', colour.join(' '));
+    if (!flashes.length || flashes.some(([, n]) => n < 3) || colour[1] !== 'c-' + colour[0] || !/^Case \d+$/.test(colour[2])) errors.push('the reason does not flash, or the case has not its colour');
     // start again: the first step, the same cube
     const first = await p.evaluate(() => JSON.parse(localStorage.getItem('bandaged-step2')).colours);
     await p.click('#again'); await p.waitForTimeout(300); if (await p.evaluate(() => { const w = document.querySelector('#where'); return !/New cube\.$/.test(w.textContent) || w.scrollWidth > w.clientWidth; })) errors.push('start again: its line is cut off'); await shot('C-start-again');

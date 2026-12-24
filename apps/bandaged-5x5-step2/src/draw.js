@@ -98,6 +98,22 @@ export class Drawing {
     return true;
   }
 
+  /** The outlines of one colour flash, the others stay: three times at least, and until `until` is over. While still() they don't flash. */
+  async flash(cube, marks, colour, until, still = () => false) {
+    const run = ++this.run, TIME = 650; let over = false;
+    until.then(() => { over = true; });
+    this.show(cube, marks);
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { await until; return run === this.run; }
+    for (let k = 0; k < 3 || !over; k++) for (let f = 0, t0 = performance.now(); f < 1;) {
+      f = Math.min(1, (performance.now() - t0) / TIME);
+      const alpha = still() ? 1 : .5 + .5 * Math.cos(f * 2 * Math.PI);
+      this.show(cube, marks.map(m => (m.colour === colour ? { ...m, alpha } : m)));
+      await new Promise(r => setTimeout(r, 30));
+      if (run !== this.run) return false;
+    }
+    return true;
+  }
+
   /** Plays moves one after the other from `cube`; before(move, i) is called as each starts. Resolves true when it reached the end. */
   async play(cube, moves, before = () => {}, slow = 1) {
     const run = ++this.run;
