@@ -4,17 +4,20 @@
 
 AAC, mono, 48 kbit/s; the silence at the ends is cut to 0.1 s. Prints each clip's length and loudness, the unusual ones marked: listen to those.
 A file that is there already is kept, because the voice says a sentence a little differently each time; delete it to make it again.
+CLIP_SPEED=0.9 speaks slower. A clip is never taken from the sounds kept for the videos, and those stay as they are.
 """
 import os
 import re
 import struct
 import subprocess
 import sys
+import tempfile
 import wave
 
 import voice
 
 LIST, OUT, WHO = (sys.argv[1:] + ["Umbriel"])[:3]
+SPEED = float(os.environ.get("CLIP_SPEED", "1"))      # 0.9: calmer
 EDGE, QUIET = 0.1, 330              # seconds left at each end; below this (1 % of full loudness) it is silence
 
 
@@ -31,6 +34,19 @@ def trimmed(path):
     return rate, part
 
 
+def new_take(words):
+    """Always a new take, never from or into voice.py's cache: the videos need their sounds there unchanged."""
+    for a, b in voice.SAY:
+        words = re.sub(a, b, words)
+    path = os.path.join(tempfile.gettempdir(), f"take-{os.getpid()}.wav")
+    with wave.open(path, "wb") as f:
+        f.setnchannels(1)
+        f.setsampwidth(2)
+        f.setframerate(voice.RATE)
+        f.writeframes(voice.google(words, WHO, SPEED))
+    return path
+
+
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     lines = [ln.rstrip("\r\n").split("\t") for ln in open(LIST, encoding="utf-8") if ln.strip()]
@@ -40,7 +56,7 @@ if __name__ == "__main__":
         if os.path.exists(out):
             print("kept", name, words)
             continue
-        rate, s = trimmed(voice.speak(words, WHO)[0])
+        rate, s = trimmed(new_take(words))
         subprocess.run([os.environ.get("FFMPEG", "ffmpeg"), "-y", "-v", "error", "-f", "s16le", "-ar", str(rate), "-ac", "1", "-i", "-", "-c:a", "aac",
                         "-b:a", "48k", "-movflags", "+faststart", "-f", "ipod", out + ".part"], input=struct.pack(f"<{len(s)}h", *s), check=True)
         os.replace(out + ".part", out)

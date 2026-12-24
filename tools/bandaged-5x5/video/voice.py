@@ -75,7 +75,7 @@ def phonemes(text):
     return "".join(out).strip().replace("r", "ɹ").replace("ʲ", "j").replace("x", "k").replace("ɬ", "l")
 
 
-def google(text, voice):
+def google(text, voice, speed=1.0):
     """The sentence as 16-bit sound, from Google Cloud Text-to-Speech."""
     headers = {"Content-Type": "application/json"}
     key = os.environ.get("GOOGLE_TTS_KEY_FILE") or os.path.expanduser("~/.config/cube-solutions/google-tts-key.txt")
@@ -83,6 +83,8 @@ def google(text, voice):
         headers["X-Goog-Api-Key"] = open(key, encoding="utf-8").read().strip()
     body = {"input": {"text": text}, "voice": {"languageCode": "en-US", "name": f"en-US-Chirp3-HD-{voice}"},
             "audioConfig": {"audioEncoding": "LINEAR16", "sampleRateHertz": RATE}}
+    if speed != 1:
+        body["audioConfig"]["speakingRate"] = speed
     r = urllib.request.Request("https://texttospeech.googleapis.com/v1/text:synthesize", json.dumps(body).encode(), headers)
     for wait in (15, 30, 60, 60, None):
         try:
