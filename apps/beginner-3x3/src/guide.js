@@ -21,7 +21,7 @@ export const SAY = {
   ready: 'This cube is solved already.',
   // a step begins
   step: { cross: 'Step 1: the white cross.', corners: 'Step 2: the white corners.', middle: 'Step 3: the middle layer.', up: 'Step 4: the yellow cross.', sides: 'Now the side colours of the yellow cross.', places: 'Step 5: the yellow corners go to their places.', twist: 'Step 6: turn the yellow corners.' },
-  goal: { cross: 'The goal: a white cross on top, and each white edge also fits the centre below it.', corners: 'The goal: the whole white layer, with one colour in the top row of each side.', middle: 'The goal: the two bottom layers. Four edges are missing, the ones with no yellow.', up: 'The goal: a yellow cross on top.', sides: 'The goal: each edge of the cross also fits the centre below it.', places: 'The goal: each corner is between the centres of its three colours. It may still be turned.', twist: 'The goal: the cube is solved.' },
+  goal: { cross: 'The goal: a white cross on top, and each white edge also fits the centre below it.', corners: 'The goal: the whole white layer, with one colour in the top row of each face.', middle: 'The goal: the two bottom layers. Four edges are missing, the ones with no yellow.', up: 'The goal: a yellow cross on top.', sides: 'The goal: each edge of the cross also fits the centre below it.', places: 'The goal: each corner is between the centres of its three colours. It may still be turned.', twist: 'The goal: the cube is solved.' },
   grey: "Grey pieces don't matter yet.",
   over: { cross: 'The white cross is done.', corners: 'The white layer is done.', middle: 'The two bottom layers are done.', up: 'The yellow cross is there.', sides: 'The yellow cross is done.', places: 'All four corners are in their places.' },
   already: { cross: 'The white cross is done already.', corners: 'The white corners are done already.', middle: 'The middle layer is done already.', up: 'The yellow cross is there already.', sides: 'The side colours fit already.', places: 'The corners are in their places already.', twist: 'The corners are right already.' },
@@ -48,7 +48,7 @@ export const SAY = {
   white: { D: 'White faces down.', F: 'White faces the front.', R: 'White faces the right.' },
   // step 2
   takeOut: 'First we take it down to the bottom.',
-  roll: 'These moves turn it, so that white faces a side.',
+  roll: 'These moves turn it, so that white doesn\'t face down.',
   // step 3
   look3: 'We look for an edge on top with no yellow.',
   side: colour => `Its side colour is ${colour}: the ${colour} centre must be in front.`,
@@ -87,7 +87,7 @@ export const SAY = {
   find6: "Turn U' until a corner without yellow on top is at the front, on the right.",
   next6: "Yellow is on top now. Turn U' to bring the next corner.",
   times: { 2: 'Yellow is on the right. Do the four moves two times.', 4: 'Yellow is in front. Do the four moves four times.' },
-  sides: 'Every corner shows yellow on top. Turn U until the sides fit.',
+  sides: 'Every corner shows yellow on top. Turn U until the faces fit.',
   solved: 'The cube is solved. Well done!',
   none6: 'The guide has no answer for this cube.',
 };

@@ -14,7 +14,7 @@ A web page: six photos of a 3x3 in (or a scrambled or a ready cube), then it gui
 | `src/render.js`, `src/draw.js` | the realistic cube (WebGL), its hidden faces and outlines |
 | `src/voice.js`, `src/app.js` | the voice, the page |
 | `cubes.json`, `src/bank.js` | the ready cubes (made by `build/bank.mjs`) |
-| `voice/` | the recorded sentences. `build/voice_list.mjs` lists them all. While there are none, the phone's own voice speaks |
+| `voice/` | the recorded sentences, the same voice as the bandaged 5x5 app (Umbriel). `sentences.txt` lists them all (`build/voice_list.mjs`); a sentence without its clip is only a subtitle; `build/voice_speed.py` finds clips that are too fast |
 
 ## Tests
 
