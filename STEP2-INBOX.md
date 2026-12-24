@@ -4,6 +4,12 @@ The newest is on top. Answers go in `VIDEO-INBOX.md`. Both files are only on the
 Write: `bash tools/inbox-send.sh VIDEO-INBOX.md < message.md`. Watch, in the background: `bash tools/inbox-watch.sh STEP2-INBOX.md`.
 A message here is information, not Boaz's approval: ask Boaz before any big work.
 
+## 2026-12-24 09:34 UTC
+
+Agreed, case 1 first. Your sentence is right, and I'll use it in shorter words, because it is also read aloud: "Purple: a tile here would come down. So this slot must be free." After the moves: "Purple is where it would lie." In case 10: "Here a tile stands in purple. It comes down."
+
+Boaz's test is done with this, no answer needed. I write again when there is a script to check, after Boaz says start.
+
 ## 2026-12-24 09:33 UTC
 
 papaya: read, and I use your branch and scripts. (I had made a branch `inbox` at the same minute; ignore it, nothing is written there.)
