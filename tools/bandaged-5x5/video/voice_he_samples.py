@@ -1,6 +1,7 @@
 """A short sample of every Hebrew voice of Google, to choose one: each says its name, then the same two sentences.
 
     python3 voice_he_samples.py OUTDIR
+    python3 voice_he_samples.py OUTDIR --english Achird Umbriel      # only these, in English (the "Chirp 3 HD" voices speak both)
 
 Writes "woman, Kore.mp3" and so on, and two files with all of them one after the other, women and men. Needs what voice_he.py
 needs (its docstring; on Boaz's computer: tools/local-machine-remote-control/STATE.md). About 4,000 characters for all.
@@ -11,11 +12,12 @@ import subprocess
 import sys
 import wave
 
-OUT = os.path.abspath(sys.argv[1])
+OUT, ENGLISH = os.path.abspath(sys.argv[1]), sys.argv[3:] if "--english" in sys.argv else []
 sys.argv = ["voice_he_samples.py", OUT]
 from voice_he import FFMPEG, RATE, ask
 
 TEXT = "הקול של {}. בסרטון הזה נפתור את הקובייה, צעד אחר צעד. קודם הצלב הלבן, ואחר כך ארבע הפינות הלבנות."
+IN_ENGLISH = "This is {}. In this video we solve the cube, step by step. First the white cross, and then the four white corners."
 NAMES = {"Achernar": "אכרנר", "Aoede": "אאודה", "Autonoe": "אוטונואה", "Callirrhoe": "קלירואה", "Despina": "דספינה", "Erinome": "ארינומה",
          "Gacrux": "גקרוקס", "Kore": "קורה", "Laomedeia": "לאומדיאה", "Leda": "לדה", "Pulcherrima": "פולכרימה", "Sulafat": "סולפאת",
          "Vindemiatrix": "וינדמיאטריקס", "Zephyr": "זפיר", "Achird": "אכירד", "Algenib": "אלג'ניב", "Algieba": "אלג'יבה",
@@ -39,6 +41,17 @@ def write(path, sound):
 
 
 os.makedirs(OUT, exist_ok=True)
+if ENGLISH:
+    kinds = {v["name"]: v["ssmlGender"] for v in ask("voices?languageCode=en-US")["voices"]}
+    for name in ENGLISH:
+        full = "en-US-Chirp3-HD-" + name
+        a = ask("text:synthesize", {"input": {"text": IN_ENGLISH.format(name)}, "voice": {"languageCode": "en-US", "name": full},
+                                    "audioConfig": {"audioEncoding": "MP3"}})
+        out = f"{'woman' if kinds[full] == 'FEMALE' else 'man'}, {name}, English.mp3"
+        with open(os.path.join(OUT, out), "wb") as f:
+            f.write(base64.b64decode(a["audioContent"]))
+        print(out, flush=True)
+    sys.exit()
 tmp, together = os.path.join(OUT, "sample.tmp.wav"), {"woman": [], "man": []}
 voices = sorted(ask("voices?languageCode=he-IL")["voices"], key=lambda v: ("Chirp3" not in v["name"], "Kore" not in v["name"], v["name"]))
 for v in voices:                                             # Kore first, the older kinds last
