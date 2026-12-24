@@ -113,7 +113,7 @@ For Umbriel set `GOOGLE_TTS_KEY_FILE` too, as for Hebrew below. `make.py` also s
 - **Hebrew voice:** the same `PYTHONPATH` and `FFMPEG`, and `export GOOGLE_TTS_KEY_FILE=/mnt/c/Users/boazn/.config/cube-solutions/google-tts-key.txt`; then in
   `tools/bandaged-5x5/video`: `python3 voice_he.py VIDEO.mp4 HEBREW.srt OUT.m4a --voice Umbriel`. Check the key: `python3 voice_he.py list`.
 - **A Hebrew word said wrong** (שלך came out feminine): full vowel marks (שֶׁלְּךָ) made it worse, "not even a Hebrew word" (Boaz, 2026-12-24). Better: words around it that show the gender ("אתה"),
-  or one mark only, on the last letter (שלךָ); Boaz hasn't judged these two yet. Google's `customPronunciations` refuses he-IL. A sound measurement doesn't show if a word sounds natural: let Boaz listen.
+  or one mark only, on the last letter (שלךָ); Boaz heard both: "excellent". Google's `customPronunciations` refuses he-IL. A sound measurement doesn't show if a word sounds natural: let Boaz listen.
 - **Single clips for the step 2 app** (session "Bandaged step 2 solver app"): write the new ones as `FILE.m4a|words` in a text file, then in Git Bash
   `bash tools/bandaged-5x5/video/voice_clips_job.sh NEW.txt "step 2 app voice clips, WHAT.zip"`. It makes them, lets Windows check that every clip is understood, zips them and copies the zip to Drive
   (`Needed by the tools, keep`). Then send that session the file id (Drive search, about 15 seconds later) and the sha256. All clips so far: `NW\video-output\step2-app-voice\all` (its `sentences.txt` is the list; one zip a batch
