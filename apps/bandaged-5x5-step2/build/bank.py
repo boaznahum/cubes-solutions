@@ -3,7 +3,7 @@ Every cube is a real one: scrambled, step 1 done by the guide. PICKS: name, seed
 those of the videos "step 2 cases, advanced" (tools/bandaged-5x5/step2_advanced_cubes.txt), the others come from the 34,000 cubes of the
 watcher's run on c443c72. Together they use every case. The app solves them itself, live; test/bank.mjs says when the cases aren't these any more."""
 import json, os, sys  # noqa: E401
-HERE, sys.argv = os.path.dirname(os.path.abspath(__file__)), [sys.argv[0], "1"]
+HERE, ARGS, sys.argv = os.path.dirname(os.path.abspath(__file__)), sys.argv[1:], [sys.argv[0], "1"]
 sys.path[:0] = [os.path.join(HERE, "../test"), os.path.join(HERE, "../../../tools/bandaged-5x5")]
 import cube_model as C  # noqa: E402  (its names of the squares)
 import step2_robot as B  # noqa: E402
@@ -31,7 +31,11 @@ def cube(seed, i):
     return {"colours": "".join("BRGOYW"["FRBLUD".index(face[k])] for k in sorted(C.AT, key=C.AT.get)), "tiles": " ".join("-".join(p.split(" ")) for p in C.pairs(run.st))}
 
 
-if __name__ == "__main__":
+if __name__ == "__main__" and ARGS[:1] == ["grey"]:                  # for build/all_colours.mjs
+    import re
+    lines = [ln for f in ARGS[1:] for ln in open(f, encoding="utf-8") if ln.startswith("cube ") and "grey" in ln]
+    print(json.dumps([cube(*(lambda a: (a[0], int(a[1])))(re.match(r"cube (\w+):(\d+)", ln).groups())) for ln in lines]))
+elif __name__ == "__main__":
     out = [{"name": name, "from": f"{seed}:{i}", "needs": needs, **cube(seed, i)} for name, seed, i, needs in PICKS]
     with open(os.path.join(HERE, "../cubes.json"), "w", encoding="utf-8") as f:
         f.write("[\n" + ",\n".join(json.dumps(c) for c in out) + "\n]\n")
