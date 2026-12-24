@@ -24,7 +24,7 @@ import figures as F  # noqa: E402
 import model as M  # noqa: E402
 
 OUT = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else GUIDE
-VERSION = "1224bw1"                 # in the page's picture links: a new one when the pictures change
+VERSION = "1224bw3"                 # in the page's picture links: a new one when the pictures change
 S = 20                              # one sticker, in the pictures' own units
 D = 4.75                            # how far out a hidden face floats
 SHADE = {(0, 1, 0): "#f3f3f3", (0, 0, 1): "#e6e6e6", (1, 0, 0): "#d9d9d9"}
@@ -86,6 +86,11 @@ class Pic:
     def goal(self, cells):
         for _, c, u, v, a, b in self.on(cells):
             self.poly(F.quad(c, u, v, a - 0.02, b - 0.02), "#fff", "#000", 5)
+
+    def lands(self, cells):                                  # the tile only turns: it lies here after the moves
+        for _, c, u, v, a, b in self.on(cells):
+            self.poly(F.quad(c, u, v, a - 0.04, b - 0.04), "#fff", "#000", 3)
+            self.p[-1] = self.p[-1].replace("/>", ' stroke-dasharray="6 4"/>')
 
     def ring(self, cells, full=False):                       # a round spot lying on the face
         for _, c, u, v, a, b in self.on(cells):
@@ -177,6 +182,10 @@ def spot(words):
     return tuple(M.grid_sticker(c[0], int(c[1]), int(c[2]))[0] for c in words.split()[-2:])
 
 
+def short_way(cells):                       # a standing tile is one sticker wide
+    return cells[0][0] == cells[1][0]
+
+
 def step2():
     algs, slot = cases(), {M.tile_place(t[0]): tuple(t) for t in M.EDGE_TILES}
     out = {}
@@ -190,7 +199,15 @@ def step2():
         goal = [w for w in free if over or w[0] != "B"]      # the other free one is emptied by the moves
         red = [w for w in chk if w.startswith("not tile")]
         used = {w[0] for w in free + full} | {w.split()[-1][0] for w in red + [src]}
+        turns = not free and not full                        # 9 and 11: nothing to check, the tile only turns
+        if turns:                                            # (Boaz, 2026-12-24: "nothing in them, only cubes with a front tile")
+            to = M.where(M.run(moves))
+            land = tuple(to[x] for x in spot(src))
+            assert not red and all(x[1] == -2 for x in land), cid      # it ends flat on white
+            used.add("D")
         p = Pic([n for n, c in (("left", "L"), ("back", "B"), ("bottom", "D")) if c in used])
+        if turns:
+            p.lands(land)
         for w in red:
             p.cross(spot(w))
         for w in free:
@@ -198,7 +215,10 @@ def step2():
         for w in full:
             p.ring(slot[w], full=True)
         p.tile(spot(src))
-        short = title.split(",")[0]
+        if turns:
+            a, b = ([sum(x[i] for x in cells) / 2 for i in range(3)] for cells in (spot(src), land))
+            p.arrow(pt(a, (0, 0, 1)), pt(b, (0, -1, 0)), 1.3, cut=(0.75 if short_way(spot(src)) else 1.2, 0.35))
+        short = title.split(",")[0] + (", nothing to check" if turns else "")
         alt = f"Case {num}: {title.lower()}. {moves}."
         out.setdefault(colour, []).append(figure(num, short, moves, p.save(f"s2-{num}.svg", alt), mirror))
     return out
