@@ -113,6 +113,9 @@ pictures are kept. Progress is in `OUTDIR\progress.txt`. Run it in the backgroun
   `tools/bandaged-5x5/video`: `python3 voice_he.py VIDEO.mp4 HEBREW.srt OUT.m4a --voice Kore`. Check the key: `python3 voice_he.py list`.
 - The Google key is only in that file: not in git, not in Drive. **Never print it or read it into a chat.** To save a new one, open a window for Boaz with
   [`save-google-key.ps1`](save-google-key.ps1) (its first lines say how); Boaz pastes the key there and sees only stars.
+- **How much was used:** `gcloud` (installed 2026-12-24, Boaz signed in: `%LOCALAPPDATA%\Google\Cloud SDK\google-cloud-sdk\bin\gcloud.cmd`) gives a token for the Monitoring
+  API: metric `serviceruntime.googleapis.com/api/request_count`, service `texttospeech.googleapis.com`, in the project of the voice key. It counts sentences, not
+  characters or money; money is only on Google's billing page, Reports. Only read there; any change in Google Cloud needs Boaz's OK.
 - The voice model (about 120 MB, from npm) is in WSL's `~/.cache/bandaged-video`; `voice.py` downloads it by itself when it isn't there.
 - `make_real_pc.py` still uses `--old-sound`: make the sound first (`--sound`), then run it.
 - A trial goes in `NW/video-output/trials/NAME/`: `make.py` and `realistic.py` take a script from any folder, and the video lands beside it. Only the
