@@ -89,6 +89,7 @@ on 2026-12-24: Ubuntu 24.04, 20 processors, 15 GB of memory, 932 GB free on its 
 
 Hooks in `~/.claude/settings.json` (`Notification`; `PreToolUse` for `AskUserQuestion` and `ExitPlanMode`) run `~/.claude/hooks/call-boaz.ps1`; hooks never ask
 for permission. The script's copy in git is [`call-boaz.ps1`](call-boaz.ps1): change it here, then copy it there. Its last calls: `~/.claude/hooks/call-boaz.log`.
+"Don't call me" for one task: make the empty file `~/.claude/hooks/quiet-SESSION_ID`; it skips one "is finished" call.
 The name is the one of `/rename` or `--name`, so give sessions clear names, and a question's button box a clear header: it is read aloud.
 
 ## How to make a video here
@@ -111,11 +112,13 @@ For Umbriel set `GOOGLE_TTS_KEY_FILE` too, as for Hebrew below. `make.py` also s
   manylinux_2_27_x86_64 --platform manylinux2014_x86_64 numpy onnxruntime`.
 - **Hebrew voice:** the same `PYTHONPATH` and `FFMPEG`, and `export GOOGLE_TTS_KEY_FILE=/mnt/c/Users/boazn/.config/cube-solutions/google-tts-key.txt`; then in
   `tools/bandaged-5x5/video`: `python3 voice_he.py VIDEO.mp4 HEBREW.srt OUT.m4a --voice Umbriel`. Check the key: `python3 voice_he.py list`.
+- **A Hebrew word said wrong** (שלך came out feminine): full vowel marks (שֶׁלְּךָ) made it worse, "not even a Hebrew word" (Boaz, 2026-12-24). Better: words around it that show the gender ("אתה"),
+  or one mark only, on the last letter (שלךָ); Boaz chose the one mark (שלךָ), so try that first. Google's `customPronunciations` refuses he-IL. A sound measurement doesn't show if a word sounds natural: let Boaz listen.
 - **Single clips for the step 2 app** (session "Bandaged step 2 solver app"): write the new ones as `FILE.m4a|words` in a text file, then in Git Bash
   `bash tools/bandaged-5x5/video/voice_clips_job.sh NEW.txt "step 2 app voice clips, WHAT.zip"`. It makes them, lets Windows check that every clip is understood, zips them and copies the zip to Drive
   (`Needed by the tools, keep`). Then send that session the file id (Drive search, about 15 seconds later) and the sha256. All clips so far: `NW\video-output\step2-app-voice\all` (its `sentences.txt` is the list; one zip a batch
   in Drive). Windows is bad at hearing "four": such a clip gets a second hearing among the few
-  sentences with the same end. If it still fails, make a few takes ("Four" as a word is clearer than "4"), keep one that passes in `all/clips`, and run the script again. The app's session puts them in git and on the site when Boaz says so; the server doesn't.
+  sentences with the same end. If it still fails, the script makes new, slightly slower takes by itself. `CLIP_SPEED=0.9` before `bash` makes the whole batch calmer. The app's session puts them in git and on the site when Boaz says so; the server doesn't.
 - The Google key is only in that file: not in git, not in Drive. **Never print it or read it into a chat.** To save a new one, open a window for Boaz with
   [`save-google-key.ps1`](save-google-key.ps1) (its first lines say how); Boaz pastes the key there and sees only stars.
 - **How much was used:** `gcloud` (installed 2026-12-24, Boaz signed in: `%LOCALAPPDATA%\Google\Cloud SDK\google-cloud-sdk\bin\gcloud.cmd`) gives a token for the Monitoring
