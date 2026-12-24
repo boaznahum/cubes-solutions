@@ -1,7 +1,7 @@
 """The Hebrew voice: reads the Hebrew subtitles aloud with Google Cloud Text-to-Speech, each one at its own time.
 
     python3 voice_he.py list                                                   # the Hebrew voices
-    python3 voice_he.py VIDEO.mp4 HEBREW.srt OUT.mp4 --voice Kore [--part 5-5,9-10] [--small]
+    python3 voice_he.py VIDEO.mp4 HEBREW.srt OUT.mp4 --voice Umbriel [--part 5-5,9-10] [--small]
 
 OUT.m4a makes only the sound, as long as the video: for YouTube's Hebrew audio track.
 --small: a full video's sound in under 7 MB, which the Drive connection takes.

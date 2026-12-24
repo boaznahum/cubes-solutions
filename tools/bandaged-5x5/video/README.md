@@ -43,7 +43,7 @@ Needs Python with Pillow (`pip install pillow`) and `ffmpeg`. Every turn is chec
 | `show cube L-left y'`, `show tiles F12 F22 blue; ...` | a real cube after these turns; a cube ready for step 2, from its 8 long tiles |
 | `card TEXT\|TEXT` | an opening: big words beside the cube, in place of the title; `card off` takes it away |
 | `note TEXT` | a small blue line above the subtitle, e.g. a link; `note` alone takes it away |
-| `voice af_heart` | who speaks (first line of the script); leave it out for no voice |
+| `voice Umbriel` | who speaks (first line of the script; `af_heart` in the videos until 2026-12-24); leave it out for no voice |
 
 `solve.txt` is one whole solve, a line per step, following the guide with only its sequences. `python3 solve.py 21` writes it for another scramble.
 
@@ -79,7 +79,7 @@ until 2026-12-23 are also on the old branch: `git show origin/claude/affectionat
 - **To do, maybe, not now (Boaz, 2026-12-22)**: the same realistic pictures for the guide page, from the guide's model.
 - **Done in step 2, still open for `my_cube.py` (Boaz, 2026-12-22, after the video of a real scan)**: the video names "Picture 1" before showing it, and shows the picture only once the cube already matches. The hard part is seeing *which* picture fits. So: show the guide's picture first, then how to recognise it on your cube (which tile, which empty place, what turns bring them there), then turn. The first real scan worked (one tile left down). His work phone blocks github.com in the browser and the app doesn't show the file; this container can't download it either (blob host), but the run's log has the tiles: make the video here with `my_cube.py --tiles` and send it in the chat.
 - **From a phone**: the tap page (`tap-page.html`, written by `python3 tap_page.py` from `tap-page.template.html`; private copy: https://claude.ai/artifact/RGXmXBnnRnc4WgvWjpCWxu) gives the 8 tiles as one line, from six photos, one per face, in any order and any way round (read in the browser, nothing is sent), or by tapping. Boaz has a Fly.io account and asked about one link for everything (photos in, video out): not now (2026-12-22). Paste that line into a session, which runs `my_cube.py --tiles`. The "Cube video" button on GitHub Actions was removed (Boaz, 2026-12-23: no videos drawn there). Check the page: `python3 tap_page_photos.py DIR 100` draws test photos, `tap_page_check.js OUT DIR` reads them (2026-12-22: 54 of 54 right, 6 of 6 with a face twice told); `tap_page_real.js` reads one face of a real photo (25 of 25 squares; a whole real cube not tried yet).
-- **Voice**: `af_heart` (a woman), chosen by Boaz 2026-12-21.
+- **Voice**: Umbriel (a man, Google), in English and Hebrew, for new videos, chosen by Boaz 2026-12-24. The finished videos have `af_heart` and, in Hebrew, Kore; they stay so for now.
 - **Transcript**, later (Boaz asked 2026-12-21, not now): made by `make.py` from the script's `text` and `do` lines, with their times.
 
 Not on the website yet.
@@ -102,7 +102,7 @@ by Boaz, 2026-12-22. It stops when an English line has no Hebrew.
 The 3x3: `python3 tools/youtube_description_he.py ENGLISH.txt tools/beginner-3x3/video/description-he.txt HEBREW.txt`.
 Any other `.srt`: `python3 tools/srt_to_ytt.py IN.srt OUT.ytt`.
 
-Hebrew voice (every video needs it; Boaz, 2026-12-24): Kore, a woman; sound files made for all the 3x3 and 5x5 videos, 2026-12-23
+Hebrew voice (every video needs it; Boaz, 2026-12-24): Umbriel for new videos; sound files with Kore made for all the 3x3 and 5x5 videos, 2026-12-23
 (`OUT.m4a`; a sentence too long for its time is said shorter, in `SHORTER`). `voice_he.py` reads the Hebrew subtitles with Google Cloud
 Text-to-Speech, each at its own time, so the pictures stay as they are. Its docstring says how, and where the key is kept.
 To compare all 38 Hebrew voices: `voice_he_samples.py OUTDIR`; its samples are in Drive, `Bandaged Cube/Temp, not for YouTube/Hebrew voice samples` (2026-12-24).

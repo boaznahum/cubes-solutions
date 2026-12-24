@@ -12,7 +12,7 @@ Needs `pip install pillow numpy onnxruntime bpy`, `ffmpeg`, node and npm (the vo
 
 | Command | What it does |
 |---|---|
-| `voice af_heart` | who speaks (first line); leave it out for no voice |
+| `voice Umbriel` | who speaks (first line; `af_heart` in the videos until 2026-12-24); leave it out for no voice |
 | `title TEXT` / `text TEXT` | the line on top / what we say: subtitle and voice (`\|` = new line) |
 | `card TEXT\|TEXT`, `card off` | big words beside the cube, in place of the title |
 | `show solved` / `show solve` / `show solve_step2` | the solved cube / the scramble of `solve.txt` / its cube after step 2; turns can follow |
