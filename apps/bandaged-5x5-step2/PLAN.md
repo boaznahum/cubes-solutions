@@ -55,3 +55,9 @@ On `main` with the recorded voice since 2026-12-24, on Boaz's word.
 - Try it on Boaz's iPhone, with new photos in other light.
 - More photo tests with the realistic drawn pictures (`tools/bandaged-5x5/video/real3d.py`).
 - Hebrew. A link from the guide's step 2.
+
+## After it went on the site (Boaz, 2026-12-24)
+
+- The newest case must always be seen: the list has its own place above the buttons, and a new case pushes the older ones up.
+- Several tiles in front: say at the start how many, show them all, then take them one by one.
+- Step by step says at the start that cases for tiles that aren't in front are skipped.

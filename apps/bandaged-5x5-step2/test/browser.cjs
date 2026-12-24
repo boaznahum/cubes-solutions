@@ -52,11 +52,11 @@ const server = http.createServer((q, r) => {
     await choose(4);
     const steps = await p.evaluate(async () => {
       const g = document.querySelector('#cube').getContext('2d'), out = [], t0 = performance.now(), px = () => { const d = g.getImageData(0, 0, g.canvas.width, g.canvas.height).data; let n = 0; for (let i = 0; i < d.length; i += 4) if (d[i] === 245 && d[i + 1] === 135 && d[i + 2] === 31) n++; return n > 200; };
-      let last = ''; while (performance.now() - t0 < 25000) { const s = document.querySelector('#subtitle').textContent, o = px(), on = !document.querySelector('#next').disabled, k = s + o + on; if (k !== last) out.push([+((performance.now() - t0) / 1000).toFixed(1), s, o, on]); last = k; if (document.querySelector('#pause').textContent === 'Repeat') break; await new Promise(r => setTimeout(r, 100)); }
+      let last = ''; while (performance.now() - t0 < 40000) { const s = document.querySelector('#subtitle').textContent, o = px(), on = !document.querySelector('#next').disabled, k = s + o + on; if (k !== last) out.push([+((performance.now() - t0) / 1000).toFixed(1), s, o, on]); last = k; if (document.querySelector('#pause').textContent === 'Repeat') break; await new Promise(r => setTimeout(r, 100)); }
       return out;
     });
     console.log('the start: ' + steps.map(([t, s, o, on]) => `${t} s "${s}"${o ? ' + orange' : ''}${on ? ' + Next is on' : ''}`).join(' | '));
-    if (steps[0][2] || !steps[0][1].startsWith('This is the cube') || !steps.some(s => s[2] && /down/.test(s[1])) || steps[steps.length - 1][2] || steps[steps.length - 1][1] !== 'Press Next to start.' || steps.some((s, i) => s[3] !== (i === steps.length - 1))) errors.push('the start');
+    if (steps[0][2] || !steps[0][1].startsWith('This is the cube') || !steps.some(s => s[2] && /down/.test(s[1])) || !steps.some(s => /skip the others/.test(s[1])) || steps[steps.length - 1][2] || steps[steps.length - 1][1] !== 'Press Next to start.' || steps.some((s, i) => s[3] !== (i === steps.length - 1))) errors.push('the start');
     await p.waitForTimeout(1500); if (await p.textContent('#pause') !== 'Repeat') errors.push('the start does not wait');
     await p.click('#restart');
     // a case: its name while its outlines fade in, time to look, then the answer; and Pause holds it, Go on says the sentence again

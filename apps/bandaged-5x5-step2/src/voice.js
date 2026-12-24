@@ -29,7 +29,7 @@ export class Voice {
     return new Promise(r => {
       const u = new SpeechSynthesisUtterance(spoken(text)), v = speechSynthesis.getVoices().filter(x => /^en/i.test(x.lang));
       u.lang = 'en-US'; u.voice = v.find(x => /premium|enhanced|natural|google/i.test(x.name)) || v.find(x => x.default) || v[0] || null; u.rate = .95;
-      u.onend = u.onerror = r; setTimeout(r, wait * 2);
+      u.onend = r; u.onerror = () => setTimeout(r, wait * .6); setTimeout(r, wait * 2);      // no voice after all: time to read
       speechSynthesis.speak(u);
     });
   }
