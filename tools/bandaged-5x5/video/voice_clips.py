@@ -4,7 +4,7 @@
 
 AAC, mono, 48 kbit/s; the silence at the ends is cut to 0.1 s. Prints each clip's length and loudness, the unusual ones marked: listen to those.
 A file that is there already is kept, because the voice says a sentence a little differently each time; delete it to make it again.
-CLIP_SPEED=0.9 speaks slower. A clip is never taken from the sounds kept for the videos, and those stay as they are.
+A 4th column is the length to aim for, in seconds of speech. CLIP_SPEED=0.9 speaks slower. A clip is never taken from the sounds kept for the videos, and those stay as they are.
 """
 import os
 import re
@@ -34,7 +34,7 @@ def trimmed(path):
     return rate, part
 
 
-def new_take(words):
+def new_take(words, speed):
     """Always a new take, never from or into voice.py's cache: the videos need their sounds there unchanged."""
     for a, b in voice.SAY:
         words = re.sub(a, b, words)
@@ -43,20 +43,36 @@ def new_take(words):
         f.setnchannels(1)
         f.setsampwidth(2)
         f.setframerate(voice.RATE)
-        f.writeframes(voice.google(words, WHO, SPEED))
+        f.writeframes(voice.google(words, WHO, speed))
     return path
+
+
+def near(words, aim):
+    """The take whose speech is nearest to aim seconds. Slower step by step, so that it is as little slowed down as possible."""
+    best = None
+    for i in range(12):
+        rate, s = trimmed(new_take(words, round(SPEED - 0.03 * i, 2)))
+        off = abs((len(s) / rate - 2 * EDGE) / aim - 1)
+        if best is None or off < best[0]:
+            best = off, rate, s, round(SPEED - 0.03 * i, 2)
+        if off < 0.05:
+            break
+    if best[0] > 0.1:
+        print(f"no take within 10 % of {aim} s: {words}")
+    print(f"speed {best[3]}, {i + 1} takes, aim {aim} s:", end=" ")
+    return best[1:3]
 
 
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     lines = [ln.rstrip("\r\n").split("\t") for ln in open(LIST, encoding="utf-8") if ln.strip()]
-    assert all(len(x) == 3 and re.fullmatch(r"[\w-]+\.m4a", x[0]) for x in lines) and len({x[0] for x in lines}) == len(lines)
-    for name, _, words in lines:
+    assert all(len(x) in (3, 4) and re.fullmatch(r"[\w-]+\.m4a", x[0]) for x in lines) and len({x[0] for x in lines}) == len(lines)
+    for name, _, words, *aim in lines:
         out = os.path.join(OUT, name)
         if os.path.exists(out):
             print("kept", name, words)
             continue
-        rate, s = trimmed(new_take(words))
+        rate, s = near(words, float(aim[0])) if aim else trimmed(new_take(words, SPEED))
         subprocess.run([os.environ.get("FFMPEG", "ffmpeg"), "-y", "-v", "error", "-f", "s16le", "-ar", str(rate), "-ac", "1", "-i", "-", "-c:a", "aac",
                         "-b:a", "48k", "-movflags", "+faststart", "-f", "ipod", out + ".part"], input=struct.pack(f"<{len(s)}h", *s), check=True)
         os.replace(out + ".part", out)

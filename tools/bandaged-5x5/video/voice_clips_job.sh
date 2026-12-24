@@ -4,6 +4,7 @@
 # NEW.txt has a line for each new clip: FILE.m4a|what is spoken. Makes the clips (voice_clips.py, in WSL), lets Windows listen to all clips so far
 # (voice_clips_hear.ps1), and only if every new one is heard right: zips the new ones and copies the zip to Drive. It never writes over a zip.
 # A new clip that isn't heard right gets a new, slightly slower take, up to five times. Calmer and slower: CLIP_SPEED=0.9 bash voice_clips_job.sh ...
+# New takes of clips that exist: REPLACE=1 before bash. FILE.m4a|words|4.1 asks for about 4.1 seconds of speech.
 set -euo pipefail
 NEW=$(realpath "$1"); ZIP=$2
 HERE=$(cd "$(dirname "$0")" && pwd)
@@ -12,10 +13,14 @@ KEEP="/g/My Drive/Puzzles/Cubic-Solvig/My-Videos-ai/Bandaged Cube/Temp, not for 
 [ -d "$KEEP" ] || { echo "Drive isn't there: $KEEP"; exit 1; }
 [ ! -e "$OUT/$ZIP" ] && [ ! -e "$KEEP/$ZIP" ] || { echo "is there already: $ZIP"; exit 1; }
 A=$OUT/all; mkdir -p "$A/clips" "$A/wav"
-tr -d '\r' < "$NEW" | awk -F'|' 'NF == 2 {gsub(/^ +| +$/, "", $1); gsub(/^ +| +$/, "", $2); print $1 "\t" $2 "\t" $2}' > "$A/new.txt"
-[ "$(wc -l < "$A/new.txt")" = "$(grep -c . "$NEW")" ] || { echo "a line of $1 isn't FILE.m4a|words"; exit 1; }
+tr -d '\r' < "$NEW" | awk -F'|' 'NF == 2 || NF == 3 {for (i = 1; i <= NF; i++) gsub(/^ +| +$/, "", $i); print $1 "\t" $2 "\t" $2 (NF == 3 ? "\t" $3 : "")}' > "$A/new.txt"
+[ "$(wc -l < "$A/new.txt")" = "$(grep -c . "$NEW")" ] || { echo "a line of $1 isn't FILE.m4a|words or FILE.m4a|words|seconds"; exit 1; }
 touch "$A/sentences.txt"
-awk -F'\t' 'NR == FNR {seen[$1] = 1; next} !($1 in seen)' "$A/sentences.txt" "$A/new.txt" > "$A/add.txt"
+if [ "${REPLACE:-}" = 1 ]; then          # the old takes are kept, in all/old
+  mkdir -p "$A/old"
+  while IFS=$'\t' read -r name _; do if [ -e "$A/clips/$name" ]; then mv "$A/clips/$name" "$A/old/$(date +%Y%m%d-%H%M%S)-$name"; fi; done < "$A/new.txt"
+fi
+awk -F'\t' 'NR == FNR {seen[$1] = 1; next} !($1 in seen) {print $1 "\t" $2 "\t" $3}' "$A/sentences.txt" "$A/new.txt" > "$A/add.txt"
 cat "$A/add.txt" >> "$A/sentences.txt"; rm "$A/add.txt"
 for round in 1 2 3 4 5 6; do
 speed=$(awk -v s="${CLIP_SPEED:-1}" -v r=$round 'BEGIN {print s - 0.03 * (r - 1)}')    # the same speed often gives the same take
