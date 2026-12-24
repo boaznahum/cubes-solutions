@@ -57,6 +57,17 @@ function checks({ picture, found }) {
   return out;
 }
 
+/** Every way the cube looked up to step `at`, the newest first: {step, done, cube}. done = how many turns of that step were made.
+ *  For a reader who is lost: they compare, and go on from the one that is theirs. */
+export function history(steps, at) {
+  const out = [], look = c => JSON.stringify([c.colours, c.tiles]);
+  for (let i = at; i >= 0; i--) for (let done = steps[i].turn.length; done >= 0; done--) {
+    const cube = steps[i].cube.copy().turn(steps[i].turn.slice(0, done).join(' '));
+    if (!out.length || look(out[out.length - 1].cube) !== look(cube)) out.push({ step: i, done, cube });
+  }
+  return out;
+}
+
 /** All steps from this cube to the end of step 2. Each: {round, cube (before the turn), turn: [moves], title, lines, say, marks, wait, ...} */
 export function script(start, cases, way) {
   const steps = [], cube = start.copy(), downOf = c => c.look().filter(t => !UP.includes(t));

@@ -17,6 +17,7 @@ A web page: six photos of the cube in, then it guides through step 2 of the guid
 
 ```
 node test/page.mjs                        # does the app still follow the guide?
+node test/lost.mjs                        # "I'm lost": from every look it offers, the rest leads to the end
 python3 test/cube_model.py                # the app's cube = the guide's model.py
 python3 test/stress.py SEED N OUT.txt     # the solution on N random cubes; a referee checks after every case (big runs: the watcher)
 python3 test/stress.py broken             # is that test strict? Spoiled pages must be caught
@@ -24,7 +25,7 @@ python3 test/photos.py DIR or six photos  # the photo reader (DIR: from tools/ba
 NODE_PATH=$(npm root -g) node test/browser.cjs [OUTDIR] [six photos]     # the whole page, phone size
 ```
 
-GitHub runs the first four after every change of the guide or the app (`.github/workflows/bandaged-5x5-step2-app.yml`).
+GitHub runs all but the last two after every change of the guide or the app (`.github/workflows/bandaged-5x5-step2-app.yml`).
 
 ## When step 2 changes
 

@@ -29,6 +29,7 @@ h2 .now { color: var(--accent); } h2 .seq { opacity: .35; }
 #lines li[data-ok]::before { position: absolute; left: .1rem; font-weight: 700; } #lines li[data-ok=true]::before { content: "✓"; color: #1f8a4c; } #lines li[data-ok=false]::before { content: "✗"; color: #d8312c; }
 #bar { position: sticky; bottom: 0; background: var(--bg); padding: .6rem 0 calc(.6rem + env(safe-area-inset-bottom)); margin: .4rem 0 0; }
 .quiet { color: var(--muted); font-size: .95rem; text-align: center; }
+#lost h2 { border: 0; margin: .3rem 0; padding: 0; } #lost p { margin: .3rem 0; }
 main.guiding { padding-top: .3rem; } .guiding .crumb { margin: 0; } .guiding .ways button { padding: .35rem; min-height: 44px; }
 .guiding .cube { max-width: min(100%, 52vh); max-width: min(100%, 52svh); }
 #lines .case { all: unset; cursor: pointer; display: block; min-height: 1.9rem; } #lines .now { font-weight: 600; } #lines .case:focus-visible { outline: 3px solid var(--accent); }

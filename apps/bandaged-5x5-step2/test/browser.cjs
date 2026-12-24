@@ -26,9 +26,14 @@ const server = http.createServer((q, r) => {
     await p.click('#next'); const has = await p.locator('#lines li.small').count() ? 'fits' : await p.locator('#title.big').count() ? 'move' : 'look';
     if (!seen.has(has)) { seen.add(has); if (has === 'move') await p.waitForTimeout(450); else await p.waitForTimeout(4200); await shot('3-' + has); }
   }
-  await end('example, step by step');
+  // lost: back to every earlier look, the right one is offered, and from there it still goes to the end
+  await p.click('#lostBtn'); await p.waitForTimeout(200); await shot('8-lost');
+  let back = 0; while (!(await p.locator('#lostNo').isDisabled())) { await p.click('#lostNo'); back++; }
+  await shot('8-lost-start'); console.log(`lost: ${back} turns back to the start`); if (!back) errors.push('lost: nothing to go back to');
+  await p.click('#lostYes'); await end('from the start again after being lost, step by step');
   await p.click('#restart'); await p.click('#example'); await p.waitForSelector('#guide:not([hidden])'); await p.click('[data-way=quick]');
   await p.click('#next'); await p.waitForTimeout(6000); await shot('4-advanced');
+  await p.click('#next'); await p.waitForTimeout(300); await p.click('#lostBtn'); await p.click('#lostNo'); await p.click('#lostYes'); await p.waitForTimeout(300); await shot('9-rest-of-moves');
   await p.reload(); await p.waitForSelector('#guide:not([hidden])'); await end('example, advanced, page opened again');
   if (photos.length) {
     await p.click('#restart'); const t = Date.now(); await p.setInputFiles('#files', photos);

@@ -25,6 +25,10 @@ The black body of the cube is found first (a net of black lines), then the 25 sq
 
 On 2026-12-24 Boaz's six real photos were read without a mistake: every piece exists.
 
+## "I'm lost"
+
+The photos are read once; after that the app counts on every turn being made. So one tap shows how the cube should look now (Boaz, 2026-12-24). The reader compares and goes back turn by turn until it is the same, then goes on from there. If nothing fits: new photos.
+
 ## Still to do
 
 - Recorded voice (Umbriel): `voice/sentences.txt` is ready; made on Boaz's computer by `video-creation-hw-server`. Until then the phone's own voice speaks.

@@ -3,14 +3,14 @@ import { onto, findFace, readFace } from './photos.js';
 import { assemble, NAMES } from './assemble.js';
 import { readPage } from './page.js';
 import { KNOWN, mark } from './recipe.js';
-import { script } from './guide.js';
+import { history, SAY, script } from './guide.js';
 import { Cube } from './cube.js';
 import { Drawing } from './draw.js';
 import { Voice } from './voice.js';
 
 const $ = id => document.getElementById(id), KEEP = 'bandaged-step2';
-const SCREENS = ['photos', 'corners', 'check', 'guide'];
-const screen = name => { SCREENS.forEach(s => { $(s).hidden = s !== name; }); $('restart').hidden = name !== 'guide'; $('name').hidden = name === 'guide'; document.querySelector('main').classList.toggle('guiding', name === 'guide'); scrollTo(0, 0); };
+const SCREENS = ['photos', 'corners', 'check', 'lost', 'guide'];
+const screen = name => { SCREENS.forEach(s => { $(s).hidden = s !== name; }); $('restart').hidden = $('lostBtn').hidden = name !== 'guide'; const full = name === 'guide' || name === 'lost'; $('name').hidden = full; document.querySelector('main').classList.toggle('guiding', full); scrollTo(0, 0); };
 const say = t => { $('notice').textContent = t; $('notice').hidden = !t; };
 
 // ---- the guide's page: the only place the cases come from
@@ -123,12 +123,12 @@ function title(s, now = s.at) {
   s.sequence.forEach((m, i) => { const e = document.createElement('span'); e.textContent = m; e.className = i === now ? 'now' : 'seq'; h.append(e, ' '); });
 }
 /** Shows step i: the turn is played while the voice speaks, then the outlines come. A step with nothing to do goes on by itself. */
-async function go(i) {
+async function go(i, done = 0) {               // done: turns of this step that the reader has made already
   at = i; busy = true; keep();
-  const s = steps[i], mine = ++go.run;
+  const s = steps[i], mine = ++go.run, from = s.cube.copy().turn(s.turn.slice(0, done).join(' ')), turn = s.turn.slice(done);
   drawing.stop(); paint(s); $('pause').textContent = 'Pause';
-  drawing.show(s.cube, s.turn.length ? [] : s.marks);
-  const spoken = voice.say(s.say), played = (s.turn.length ? drawing.play(s.cube, s.turn, (m, k) => { if (s.together) title(s, k); }, s.together ? 1.4 : 1) : Promise.resolve(true)).then(ok => { if (ok && mine === go.run) { drawing.show(s.after, s.marks); if (s.together) title(s); } });
+  drawing.show(from, turn.length ? [] : s.marks);
+  const spoken = voice.say(done && s.sequence ? turn.map(SAY.move) : s.say), played = (turn.length ? drawing.play(from, turn, (m, k) => { if (s.together) title(s, k + done); }, s.together ? 1.4 : 1) : Promise.resolve(true)).then(ok => { if (ok && mine === go.run) { drawing.show(s.after, s.marks); if (s.together) title(s); } });
   let ok = await spoken; await played;
   for (const [k, t] of (s.tries || []).entries()) { if (mine !== go.run || !ok) return; outlines(s, k); ok = await voice.say(t.say); }
   if (mine !== go.run || !ok) return;
@@ -143,6 +143,26 @@ $('next').onclick = () => { if (at < steps.length - 1) go(at + 1); };
 $('back').onclick = () => { if (at) go(at - 1); };
 $('pause').onclick = () => (busy ? halt() : go(at));
 $('sound').onclick = () => { voice.on = !voice.on; go(at); };
+// lost: compare with how the cube should look, turn by turn backwards, and go on from there
+let past = [], where = 0;
+function compare(k) {
+  where = k;
+  const { step, done, cube } = past[k], last = done ? steps[step].turn[done - 1] : null;
+  screen('lost');
+  $('lostHold').textContent = `Yellow on top, the ${NAMES[cube.colours.F33]} side in front.`;
+  $('lostWhen').textContent = `${k ? `${k} turn${k > 1 ? 's' : ''} back` : 'Now'}${last ? `, just after ${last}` : k === past.length - 1 ? ', the cube you started with' : ''}.`;
+  $('lostNo').disabled = k === past.length - 1;
+  new Drawing($('lostCube')).show(cube);
+}
+$('lostBtn').onclick = () => { halt(); past = history(steps, at); compare(0); };
+$('lostNo').onclick = () => compare(where + 1);
+$('lostYes').onclick = () => {
+  const { step, done } = past[where];
+  screen('guide');
+  if (done < steps[step].turn.length) go(step, done);                 // the rest of its turns
+  else { at = step; keep(); paint(steps[at]); halt(); $('subtitle').textContent = 'Press Next to go on.'; }
+};
+$('lostPhotos').onclick = () => $('restart').click();
 $('restart').onclick = () => { halt(); try { localStorage.removeItem(KEEP); } catch { /* */ } photos = []; look(); screen('photos'); };
 // the other way: from the start of the case that the reader is in
 document.querySelectorAll('[data-way]').forEach(b => { b.onclick = () => { if (b.dataset.way === way) return; const r = steps[at].round; way = b.dataset.way; steps = script(start, cases, way); go(steps.findIndex(s => s.round === r)); }; });

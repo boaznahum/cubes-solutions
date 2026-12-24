@@ -11,7 +11,7 @@
 </head>
 <body>
 <main>
-  <div class="crumb"><a href="../../guides/bandaged-5x5/#step2">← The guide, step 2</a><button class="link" id="restart" hidden>New cube</button></div>
+  <div class="crumb"><a href="../../guides/bandaged-5x5/#step2">← The guide, step 2</a><button class="link" id="lostBtn" hidden>I'm lost</button><button class="link" id="restart" hidden>New cube</button></div>
   <h1 id="name">Bandaged 5x5, step 2: guided</h1>
   <p class="notice" id="notice" hidden></p>
 
@@ -36,6 +36,16 @@
     <canvas id="checkCube" class="cube" role="img" aria-label="Your cube from the front and right, the hidden sides next to it"></canvas>
     <p id="warn" role="alert"></p>
     <div class="row"><button id="no">No, back to the photos</button><button id="yes" class="go">Yes, start</button></div>
+  </section>
+
+  <section id="lost" hidden>
+    <h2>Does your cube look like this?</h2>
+    <p id="lostHold"></p>
+    <canvas id="lostCube" class="cube" role="img" aria-label="How your cube should look, from the front and right, the hidden sides next to it"></canvas>
+    <p id="lostWhen" aria-live="polite"></p>
+    <div class="row"><button id="lostNo">No, go one turn back</button><button id="lostYes" class="go">Yes, go on from here</button></div>
+    <p>You know which turn went wrong? Undo it on your cube, then compare again.</p>
+    <p class="quiet"><button class="link" id="lostPhotos">Nothing fits: take new photos</button></p>
   </section>
 
   <section id="guide" hidden>
