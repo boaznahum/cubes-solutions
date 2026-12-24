@@ -9,6 +9,7 @@ Learned from the first one, [`bandaged-5x5-step2`](bandaged-5x5-step2/) (2026-12
 - **It follows the guide.** A changed case must reach the app by itself, or a check must fail until someone has looked.
 - **The app and the stress test use the same solution code.** No second copy of the method.
 - **Two ways:** "Step by step" explains the search and why a case doesn't fit; "Advanced" goes straight to what to do.
+- **The cube looks realistic,** like the guide's realistic pictures, not drawn flat as in the first app (Boaz, 2026-12-24).
 - **The reader sets the pace:** Next, Back, Pause, Start again, New cube, "I'm lost".
 - **He reviews on his iPhone.** English first, then Hebrew.
 

@@ -1,8 +1,12 @@
 # The beginner 3x3 app: the plan
 
-Stage 1, 2026-12-24. The request: [`../PROMPT-beginner-3x3-app.md`](../PROMPT-beginner-3x3-app.md). What the first app taught: [`../HOW-TO-MAKE-AN-APP.md`](../HOW-TO-MAKE-AN-APP.md). Nothing of the app is written yet.
+Stage 1, 2026-12-24. The request: [`../PROMPT-beginner-3x3-app.md`](../PROMPT-beginner-3x3-app.md). What the first app taught: [`../HOW-TO-MAKE-AN-APP.md`](../HOW-TO-MAKE-AN-APP.md). 
+**Boaz's answers, 2026-12-24:** yes to every suggestion below; "Step by step" plays a sequence slowly the first time and flowing after that; yes to the marks in the guide's page.
 
-**Boaz's answers:** none yet. They go here, with their date.
+**Two comments of his, the same day, after the plan:**
+
+- **The cube must look realistic,** as in the guide's pictures. The first app drew it flat; this one should not.
+- **Simple algorithms for the beginner mode,** not the ones of the guide and the video, above all in the last layer. (He wrote "bigger mode"; read as "beginner mode".) **Ask him when the last layer is reached.** Until he has answered, nothing of steps 4 to 6 is built, and it is open where the simple sequences are written down. Wherever that is: they go into `CHECKS` of `model.py` first.
 
 ## 1. The rules come from the guide's page
 
@@ -20,11 +24,11 @@ Stage 1, 2026-12-24. The request: [`../PROMPT-beginner-3x3-app.md`](../PROMPT-be
 
 It must be told the step: in step 6 the bottom looks broken, and from the colours alone it would think that it is in step 1.
 
-## 2. Open choices
+## 2. The choices (all agreed)
 
-Where the guide leaves a choice, the app needs one fixed answer. For choices 2 and 3 the order hardly matters: on 200 random cubes every way took 158 to 160 turns on average (`build/choices.py`). So the suggestion is always the one that is easiest to say.
+Where the guide leaves a choice, the app needs one fixed answer. For choices 2 and 3 the order hardly matters: on 200 random cubes every way took 158 to 160 turns on average (`build/choices.py`). So it is always the one that is easiest to say.
 
-| | The guide says | Suggestion |
+| | The guide says | The app does |
 | --- | --- | --- |
 | 1 | step 1: four edges "one at a time (white-blue, white-red, white-green, white-orange)" | this order; an edge that is right is skipped, and the app says so |
 | 2 | step 2: four corners "one at a time" | **first the place that is at the top front right now, then `y` to the next one** |
@@ -38,7 +42,7 @@ Where the guide leaves a choice, the app needs one fixed answer. For choices 2 a
 
 **Two choices about the guiding:**
 
-| | Suggestion |
+| | |
 | --- | --- |
 | 10 | A solve is about 150 turns. One press of Next for each is a lot. **"Step by step": the first time a sequence comes, one turn for each Next. When it comes again, its turns are said and shown one after the other, and the app waits at the end.** Pause stops it anywhere |
 | 11 | Step 6: before the first corner the app says that the bottom will look broken, and shows it, so that nobody stops there |
