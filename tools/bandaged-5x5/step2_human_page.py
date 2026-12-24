@@ -82,8 +82,8 @@ PICS = {
           "The tile lies across the front, in the second row from the bottom, at one "
           "edge.<br><strong>Changes:</strong> the orange tile turns and lies flat on white. Some other tiles that "
           "are down move too.<br><strong>Stays:</strong> every tile that is up.<br><strong>Check:</strong> "
-          "nothing.<br><strong>Next:</strong> the orange tile goes up with <a href='#step2-p5'>case 5</a>, "
-          "sometimes with <a href='#step2-p3'>case 3</a> or <a href='#step2-p4'>4</a>. Look for it, flat on white: "
+          "nothing.<br><strong>Next:</strong> the orange tile goes up with <a href='#step2-p3'>case 3</a>, "
+          "<a href='#step2-p4'>4</a> or <a href='#step2-p5'>5</a>. Look for it, flat on white: "
           "turn <code>Dw</code>, then try the next side.", RARE),
 }
 KINDS = {GREEN: "A tile goes up, nothing comes down.", BLUE: "The tile only turns. Nothing goes up or down.",
