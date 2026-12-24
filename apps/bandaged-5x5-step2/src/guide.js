@@ -63,6 +63,8 @@ function reason({ picture, found }) {
   if (found.purple === false) return picture.occupied ? SAY.purpleEmpty : SAY.purpleFull;
   return SAY.redFull;
 }
+/** The colour of the outline that this reason speaks of. */
+const whyOf = ({ found }) => (found.cyan === false ? 'cyan' : found.purple === false ? 'purple' : 'red');
 function checks({ picture, found }) {
   const out = [];
   if (picture.free) out.push({ ok: found.cyan, text: 'The cyan slot is free' });
@@ -112,7 +114,7 @@ export function script(start, cases, way, from = 'photos') {
       const seen = [...new Set(s.tried.map(t => t.source))], told = [];      // told: the lines of the tiles before, the newest on top
       seen.forEach((source, k) => {
         const mine = s.tried.filter(t => t.source === source), last = mine[mine.length - 1];
-        const tries = mine.filter(t => !t.found.fits).map(t => ({ number: t.number, say: [SAY.no(t.number), reason(t)], all: marks(t.picture, t.picture.red), line: { ok: false, text: `Case ${t.number}: ${reason(t)}`, marks: marks(t.picture, t.found.red) } }));
+        const tries = mine.filter(t => !t.found.fits).map(t => ({ number: t.number, say: [SAY.no(t.number), reason(t)], all: marks(t.picture, t.picture.red), line: { ok: false, text: `Case ${t.number}: ${reason(t)}`, marks: marks(t.picture, t.found.red), why: whyOf(t) } }));
         // more than one tile: said at the start, with all of them in orange, and then one by one
         const all = s.sources.map(tile => ({ place: tile, colour: 'orange' })), one = marks(mine[0].picture);
         const words = [...(k ? [] : acts), ...(!k && many > 1 ? [{ say: SAY.several(many), marks: all, rest: true }] : []), { say: many > 1 ? SAY.nth(k + 1) : SAY.source, marks: one }], name = k ? `Tile ${k + 1} of ${many} in front` : title;

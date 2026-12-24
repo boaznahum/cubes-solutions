@@ -136,9 +136,9 @@ function paint(s, told = true) {
   const p = s.place;
   where(s, told);
   title(s);
-  $('lines').replaceChildren(...s.lines.map(l => { const li = document.createElement('li'); li.textContent = l.text; if (l.ok !== undefined) li.dataset.ok = l.ok; if (l.small) li.className = 'small'; if (l.head) li.className = 'head'; return li; }));
+  $('lines').replaceChildren(...s.lines.map(l => { const li = document.createElement('li'), name = p && /^Case \d+/.exec(l.text); if (name) { const e = document.createElement('span'); e.className = 'c-' + p.colour; e.textContent = name[0]; li.append(e, l.text.slice(name[0].length)); } else li.textContent = l.text; if (l.ok !== undefined) li.dataset.ok = l.ok; if (l.small) li.className = 'small'; if (l.head) li.className = 'head'; return li; }));
   // tap a case that doesn't fit: its outlines again
-  s.lines.forEach((l, i) => { const li = $('lines').children[i]; if (l.marks) { const b = document.createElement('button'); b.className = 'case'; b.textContent = li.textContent; b.onclick = () => { halt(); outlines(s, i); }; li.replaceChildren(b); } });
+  s.lines.forEach((l, i) => { const li = $('lines').children[i]; if (l.marks) { const b = document.createElement('button'); b.className = 'case'; b.append(...li.childNodes); b.onclick = () => { halt(); outlines(s, i); drawing.flash(s.after, l.marks, l.why, Promise.resolve()); }; li.replaceChildren(b); } });
   const m = $('more'); m.replaceChildren();
   if (p && p.number && told) { const a = document.createElement('a'); a.href = `../../guides/bandaged-5x5/#step2-p${p.number}`; a.target = '_blank'; a.textContent = `Case ${p.number} in the guide`; m.append(a); }
   if (s.done) { const a = document.createElement('a'); a.href = '../../guides/bandaged-5x5/#step3'; a.textContent = 'Go on with step 3'; m.append(a); }
@@ -199,7 +199,13 @@ async function go(i, done = 0) {               // done: turns of this step that 
     rows(t).forEach(li => { li.hidden = false; li.classList.add('new'); });
     if (!t.line) where(s, true);
     box.scrollTop = 0; outlines(s, t.row);
-    if (!(await speak(t.say)) || (k < tries.length - 1 && !(await wait(AFTER)))) return;
+    // why it doesn't fit: the outline that the sentence speaks of flashes while it is said
+    if (t.line) {
+      if (!(await speak(t.say.slice(0, 1)))) return;
+      const why = speak(t.say.slice(1)), [said, there] = await Promise.all([why, drawing.flash(s.after, t.line.marks, t.line.why, why, () => paused)]);
+      if (!said || !there) return;
+    } else if (!(await speak(t.say))) return;
+    if (k < tries.length - 1 && !(await wait(AFTER))) return;
   }
   if (!tries.length) drawing.show(cube, s.marks);
   busy = false; $('pause').textContent = 'Repeat'; turnOf(s.wait);

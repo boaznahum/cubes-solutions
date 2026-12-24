@@ -39,6 +39,8 @@ h2 .now { color: var(--accent); } h2 .seq { opacity: .35; }
 #listbox::before { top: 0; background: linear-gradient(var(--bg), transparent); } #listbox::after { bottom: 0; background: linear-gradient(transparent, var(--bg)); }
 #listbox.above::before, #listbox.below::after { opacity: 1; }
 #lines li.new { animation: push .35s ease-out; } @keyframes push { from { max-height: 0; opacity: 0; } to { max-height: 3.6rem; opacity: 1; } }
+#lines [class^=c-] { font-weight: 700; } .c-green { color: #1f7a43; } .c-blue { color: #2362a8; } .c-grey { color: #75736c; }
+@media (prefers-color-scheme: dark) { .c-green { color: #6cc48f; } .c-blue { color: #7fb2ee; } .c-grey { color: #a9a79e; } }
 #lines li.head { padding-left: .1rem; font-weight: 600; color: var(--muted); font-size: .95rem; }
 #where { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 #bar { position: sticky; bottom: 0; background: var(--bg); padding: .6rem 0 calc(.6rem + env(safe-area-inset-bottom)); margin: .4rem 0 0; }
