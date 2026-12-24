@@ -1,0 +1,49 @@
+#!/bin/bash
+# More voice clips for the step 2 app, all in one go, on Boaz's computer in Git Bash:
+#     bash voice_clips_job.sh NEW.txt "ZIP NAME.zip"
+# NEW.txt has a line for each new clip: FILE.m4a|what is spoken. Makes the clips (voice_clips.py, in WSL), lets Windows listen to all clips so far
+# (voice_clips_hear.ps1), and only if every one is heard right: zips the new ones and copies the zip to Drive. It never writes over a zip.
+# A clip that isn't heard right: delete it in all/clips and its sound in WSL's ~/.cache/bandaged-video, then run this again.
+set -euo pipefail
+NEW=$(realpath "$1"); ZIP=$2
+HERE=$(cd "$(dirname "$0")" && pwd)
+OUT=$(cd "$HERE/../../../../not-worktrees/video-output/step2-app-voice" && pwd)
+KEEP="/g/My Drive/Puzzles/Cubic-Solvig/My-Videos-ai/Bandaged Cube/Temp, not for YouTube/Needed by the tools, keep"
+[ -d "$KEEP" ] || { echo "Drive isn't there: $KEEP"; exit 1; }
+[ ! -e "$OUT/$ZIP" ] && [ ! -e "$KEEP/$ZIP" ] || { echo "is there already: $ZIP"; exit 1; }
+A=$OUT/all; mkdir -p "$A/clips" "$A/wav"
+tr -d '\r' < "$NEW" | awk -F'|' 'NF == 2 {gsub(/^ +| +$/, "", $1); gsub(/^ +| +$/, "", $2); print $1 "\t" $2 "\t" $2}' > "$A/new.txt"
+[ "$(wc -l < "$A/new.txt")" = "$(grep -c . "$NEW")" ] || { echo "a line of $1 isn't FILE.m4a|words"; exit 1; }
+touch "$A/sentences.txt"
+awk -F'\t' 'NR == FNR {seen[$1] = 1; next} !($1 in seen)' "$A/sentences.txt" "$A/new.txt" > "$A/add.txt"
+cat "$A/add.txt" >> "$A/sentences.txt"; rm "$A/add.txt"
+wsl.exe -d Ubuntu-24.04 -- bash -s <<X
+wslof() { echo "\$1" | sed -E 's#^/([a-z])/#/mnt/\1/#'; }
+A=\$(wslof '$A'); V=\$(dirname "\$(dirname "\$A")"); L=\$V/bandaged-5x5/wsl-lib
+cd "\$(wslof '$HERE')"
+export PYTHONUTF8=1 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=\$L:\$V/wsl-voice FFMPEG=\$(ls \$L/imageio_ffmpeg/binaries/ffmpeg-linux* | head -1)
+export GOOGLE_TTS_KEY_FILE=/mnt/c/Users/boazn/.config/cube-solutions/google-tts-key.txt
+python3 voice_clips.py "\$A/new.txt" "\$A/clips" </dev/null > "\$A/log.txt" 2>&1; echo "exit \$?" >> "\$A/log.txt"
+for f in "\$A"/clips/*.m4a; do
+  \$FFMPEG -y -v error -i "\$f" -af "adelay=400,apad=pad_dur=0.6" -ar 16000 -ac 1 -c:a pcm_s16le "\$A/wav/\$(basename "\$f" .m4a).wav" </dev/null || echo "BAD \$f" >> "\$A/log.txt"
+done
+X
+sed -E 's/AIza[A-Za-z0-9_-]+/KEY/g' "$A/log.txt"
+grep -q '^exit 0$' "$A/log.txt" && ! grep -q '^BAD' "$A/log.txt"
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$(cygpath -w "$HERE/voice_clips_hear.ps1")" "$(cygpath -w "$A")" | tr -d '\r' | tee "$A/heard.txt"
+n=$(grep -c . "$A/sentences.txt")
+grep -q "^$n of $n as wanted" "$A/heard.txt" || { echo "not all are heard right: no zip made"; exit 1; }
+rm -r "$A/wav"
+PYTHONUTF8=1 python - "$(cygpath -w "$A")" "$(cygpath -w "$OUT")\\$ZIP" <<'P'
+import os, sys, zipfile
+folder, out = sys.argv[1:]
+names = [ln.split("\t")[0] for ln in open(os.path.join(folder, "new.txt"), encoding="utf-8")]
+with zipfile.ZipFile(out, "x", zipfile.ZIP_STORED) as z:
+    for n in names:
+        z.write(os.path.join(folder, "clips", n), n)
+with zipfile.ZipFile(out) as z:
+    assert z.testzip() is None and z.namelist() == names
+print(len(names), "clips in the zip")
+P
+cp "$OUT/$ZIP" "$KEEP/"
+cmp "$OUT/$ZIP" "$KEEP/$ZIP" && sha256sum "$OUT/$ZIP" && stat -c '%s bytes, also in Drive' "$KEEP/$ZIP"
