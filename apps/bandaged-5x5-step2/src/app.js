@@ -11,7 +11,7 @@ import { about, ready } from './bank.js';
 
 const $ = id => document.getElementById(id), KEEP = 'bandaged-step2';
 const SCREENS = ['photos', 'bank', 'corners', 'check', 'lost', 'guide'];
-const screen = name => { SCREENS.forEach(s => { $(s).hidden = s !== name; }); $('tools').hidden = name !== 'guide'; $('guideStep').hidden = name === 'guide'; const full = name === 'guide' || name === 'lost'; $('name').hidden = full; document.querySelector('main').classList.toggle('guiding', full); scrollTo(0, 0); };
+const screen = name => { SCREENS.forEach(s => { $(s).hidden = s !== name; }); $('tools').hidden = name !== 'guide'; $('guideStep').hidden = name === 'guide'; $('resume').hidden = !kept(); const full = name === 'guide' || name === 'lost'; $('name').hidden = full; document.querySelector('main').classList.toggle('guiding', full); scrollTo(0, 0); };
 const say = t => { $('notice').textContent = t; $('notice').hidden = !t; };
 
 // ---- the guide's page: the only place the cases come from
@@ -101,7 +101,7 @@ $('choose').onclick = async () => {
     const cube = ready(c), a = about(cube, cases), b = document.createElement('button'), pic = document.createElement('canvas'), text = document.createElement('span'), name = document.createElement('b'), info = document.createElement('span'), chips = document.createElement('span');
     name.textContent = c.name; info.textContent = `${a.down} tiles down · ${a.used.length} cases to play`; chips.className = 'chips';
     for (const { colour, cases: n } of a.colours) { const e = document.createElement('i'); e.className = colour; e.textContent = `${colour} ${n.join(', ')}`; chips.append(e); }
-    pic.setAttribute('aria-hidden', 'true'); text.append(name, info, chips); b.append(pic, text); b.onclick = () => begin(cube);
+    pic.setAttribute('aria-hidden', 'true'); text.append(name, info, chips); b.append(pic, text); b.onclick = () => begin(cube, 'bank');
     return b;
   }));
   [...$('list').querySelectorAll('canvas')].forEach((e, i) => new Drawing(e).show(ready(bank[i])));
@@ -112,14 +112,17 @@ $('yes').onclick = () => begin(read.yellow ? read.cube : yellowDone(read.cube));
 // ---- 2. guiding
 const drawing = new Drawing($('cube')), voice = new Voice(t => { $('subtitle').textContent = t; });
 voice.load('voice/index.json');
-let start = null, steps = [], at = 0, way = 'learn', busy = false;
-const keep = () => { try { localStorage.setItem(KEEP, JSON.stringify({ colours: start.colours, tiles: start.tiles, way, at, sound: voice.on })); } catch { /* private window */ } };
+let start = null, from = 'photos', steps = [], at = 0, way = 'learn', busy = false;
+const lookOf = s => JSON.stringify([s.title, s.after.colours]);
+const kept = () => { try { return JSON.parse(localStorage.getItem(KEEP)); } catch { return null; } };
+const keep = () => { try { localStorage.setItem(KEEP, JSON.stringify({ colours: start.colours, tiles: start.tiles, from, way, at, look: lookOf(steps[at]), sound: voice.on })); } catch { /* private window */ } };
 
-async function begin(cube, from = 0) {
+async function begin(cube, source = 'photos', last = null) {
   voice.unlock();
   await page;
   if (!cases) return;
-  start = cube; steps = script(start, cases, way); at = Math.min(from, steps.length - 1);
+  start = cube; from = source; steps = script(start, cases, way, from); at = 0;
+  if (last) { const same = steps.map(lookOf); at = same[last.at] === last.look ? last.at : Math.max(0, same.indexOf(last.look)); }      // the app may have changed since
   screen('guide'); go(at);
 }
 /** The line at the top: the colour, and the case that fits (told: it has been said) or the hold. */
@@ -167,23 +170,29 @@ async function go(i, done = 0) {               // done: turns of this step that 
   drawing.stop(); paint(s, !tries.length); $('pause').textContent = 'Pause';
   const lines = [...$('lines').children];
   if (tries.length) lines.forEach(li => { li.hidden = true; });     // the answers come when they are said
-  drawing.show(cube, done < moves ? [] : open);
+  let drawn = done < moves || s.acts.some(a => a.marks) ? [] : open;   // the outlines that are on the cube now
+  drawing.show(cube, drawn);
+  // a sentence, and while it is said the outlines fade in
+  const point = async (text, marks) => { const [said, there] = await Promise.all([speak([text]), wait(WORD).then(ok => ok && drawing.fade(cube, drawn, marks, FADE))]); drawn = marks; return said && there; };
   for (const a of acts) {
     if (a.move && s.together) title(s, done);
-    if (!(await speak([a.say || a]))) return;
+    if (a.marks && a.say) { if (!(await point(a.say, a.marks))) return; }
+    else if (a.marks) { if (!(await drawing.fade(cube, drawn, a.marks, 700)) || !on()) return; drawn = a.marks; }
+    else if (!a.rest && !(await speak([a.say || a]))) return;
+    if (a.rest && !(await wait(LOOK))) return;
     if (!a.move) continue;
     if (!(await drawing.play(cube, [a.move])) || !on()) return;
     cube = cube.copy().turn(a.move);
-    if (++done === moves) { if (s.together) title(s); if (!(await drawing.fade(s.after, [], open, 600)) || !on()) return; }
+    if (++done === moves && s.together) title(s);
   }
   for (const [k, t] of tries.entries()) {
-    if (k) drawing.show(s.after, open);
-    const [said, there] = await Promise.all([speak([SAY.look(t.number)]), wait(WORD).then(ok => ok && drawing.fade(s.after, open, t.all, FADE))]);
-    if (!said || !there || !(await wait(LOOK))) return;
+    if (k) { drawn = open; drawing.show(cube, drawn); }
+    if (!(await point(SAY.look(t.number), t.all)) || !(await wait(LOOK))) return;
     if (t.line) lines[k].hidden = false; else { lines.forEach(li => { li.hidden = false; }); where(s, true); }
     outlines(s, k);
     if (!(await speak(t.say)) || (k < tries.length - 1 && !(await wait(AFTER)))) return;
   }
+  if (!tries.length) drawing.show(cube, s.marks);
   busy = false; $('pause').textContent = 'Repeat';
   if (!s.wait && !s.end) { await new Promise(r => setTimeout(r, 700)); if (on() && !busy) go(i + 1); }
 }
@@ -219,14 +228,12 @@ $('again').onclick = () => {
   halt(); go(0);
   $('where').textContent = 'Your own cube must look like this to start again. If not, press New cube.';
 };
-$('restart').onclick = () => { halt(); try { localStorage.removeItem(KEEP); } catch { /* */ } photos = []; look(); screen('photos'); };
+$('restart').onclick = () => { halt(); photos = []; look(); screen('photos'); };
 // the other way: from the start of the case that the reader is in
-document.querySelectorAll('[data-way]').forEach(b => { b.onclick = () => { if (b.dataset.way === way) return; const r = steps[at].round; way = b.dataset.way; steps = script(start, cases, way); go(steps.findIndex(s => s.round === r)); }; });
+document.querySelectorAll('[data-way]').forEach(b => { b.onclick = () => { if (b.dataset.way === way) return; const r = steps[at].round; way = b.dataset.way; steps = script(start, cases, way, from); go(steps.findIndex(s => s.round === r)); }; });
 document.onkeydown = e => { if ($('guide').hidden || e.target.closest('button,a')) return; if (e.key === 'ArrowRight') $('next').click(); if (e.key === 'ArrowLeft') $('back').click(); if (e.key === ' ') { e.preventDefault(); $('pause').click(); } };
 addEventListener('resize', () => { if (!$('guide').hidden && !busy) drawing.show(steps[at].after, steps[at].marks); });
 
-// opened again: where the reader was
-try {
-  const k = JSON.parse(localStorage.getItem(KEEP));
-  if (k) { way = k.way; voice.on = k.sound; const c = new Cube(k.colours, k.tiles); page.then(() => { if (!cases) return; start = c; steps = script(c, cases, way); at = Math.min(k.at, steps.length - 1); screen('guide'); paint(steps[at]); drawing.show(steps[at].after, steps[at].marks); $('subtitle').textContent = 'Press Repeat to hear this step.'; $('pause').textContent = 'Repeat'; }); }
-} catch { /* nothing kept */ }
+// opened again: always the first screen, with a button for the cube that was being solved
+$('resume').onclick = () => { const k = kept(); if (!k) return; way = k.way; voice.on = k.sound; begin(new Cube(k.colours, k.tiles), k.from, k); };
+screen('photos');

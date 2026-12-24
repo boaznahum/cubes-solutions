@@ -29,6 +29,7 @@ h2 .now { color: var(--accent); } h2 .seq { opacity: .35; }
 #lines li[data-ok]::before { position: absolute; left: .1rem; font-weight: 700; } #lines li[data-ok=true]::before { content: "✓"; color: #1f8a4c; } #lines li[data-ok=false]::before { content: "✗"; color: #d8312c; }
 #lines li[hidden] { display: list-item !important; visibility: hidden; }     /* an answer that comes later keeps its place */
 #bar { position: sticky; bottom: 0; background: var(--bg); padding: .6rem 0 calc(.6rem + env(safe-area-inset-bottom)); margin: .4rem 0 0; }
+#resume { width: 100%; margin-top: .6rem; }
 #noPhotos { margin-top: 1.6rem; } #noPhotos h2 { font-size: 1.15rem; margin: 0; } #noPhotos p { margin: .3rem 0 .6rem; } #choose { width: 100%; }
 #list { display: grid; gap: .6rem; margin: 1rem 0; } #list button { display: flex; gap: .8rem; align-items: center; text-align: left; padding: .5rem .7rem; }
 #list canvas { width: 104px; flex: none; } #list span { display: block; } #list button > span { flex: 1; min-width: 0; } #list button > span > span { color: var(--muted); font-size: .9rem; }

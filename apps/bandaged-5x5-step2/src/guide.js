@@ -1,6 +1,7 @@
 // Turns the solution (engine.js) into steps for the reader. Every step: what is said, what to turn, what to see.
 // acts: in order, a sentence, or {move, say}: the sentence first, and when it is over the turn.
 // tries: the cases to look at, one by one: its name while its outlines (all) fade in, time to look, then the answer (say, with marks: what decides it).
+//       or {say, marks}: these outlines fade in while it is said (rest: then time to look); {marks} alone: they fade to these; {rest}: time to look.
 // open: the outlines before the first case, only the orange tile.
 // Two ways. "learn" walks the recipe stop by stop, also where nothing fits. "quick" goes straight to the case that fits.
 import { search } from './engine.js';
@@ -9,6 +10,8 @@ import { NAMES } from './assemble.js';
 
 // Every sentence is one of a limited number, so that each can be a sound file (build/voice_list.mjs lists them all).
 export const SAY = {
+  cube: { photos: 'This is your cube.', bank: 'This is the cube you chose.' },
+  facing: name => `The yellow face is on top, the ${name} face is in front.`,
   down: n => (n === 1 ? 'One long tile is down.' : `${n} long tiles are down.`),
   start: 'Look for a green case first.',
   only: colour => `Now only the ${colour} cases.`,
@@ -73,14 +76,17 @@ export function history(steps, at) {
 }
 
 /** All steps from this cube to the end of step 2. Each: {round, cube (before the turn), turn: [moves], title, lines, say, marks, wait, ...} */
-export function script(start, cases, way) {
+export function script(start, cases, way, from = 'photos') {
   const steps = [], cube = start.copy(), downOf = c => c.look().filter(t => !UP.includes(t));
   let round = 0;
   const step = s => { const before = cube.copy(), turn = s.acts.filter(a => a.move).map(a => a.move); turn.forEach(m => cube.turn(m)); steps.push({ round, lines: [], marks: [], wait: true, ...s, turn, cube: before, after: cube.copy() }); };
   while (downOf(cube).length) {
     const n = downOf(cube).length, here = cube.copy();
     const { stops, fit } = search(cases, (side, dw) => { const c = here.copy(); for (let i = 0; i < side; i++) c.turn('y'); for (let i = 0; i < dw; i++) c.turn('Dw'); return c.look(); });
-    step({ title: n === 1 ? '1 tile is down' : `${n} tiles are down`, acts: [...(round ? [SAY.again] : []), SAY.down(n), ...(round ? [] : [SAY.start])], marks: downOf(cube).map(place => ({ place, colour: 'orange' })), wait: !round, lines: [{ text: 'Orange: every long tile that is still down.' }] });
+    const orange = downOf(cube).map(place => ({ place, colour: 'orange' }));
+    // the start is slow: only the cube, how it is held, then the tiles that are down, and the cube is clean again before the search
+    if (!round) step({ title: from === 'bank' ? 'The cube you chose' : 'Your cube', acts: [SAY.cube[from], { rest: true }, SAY.facing(NAMES[cube.colours.F33]), { say: SAY.down(n), marks: orange, rest: true }, { marks: [] }, SAY.start] });
+    else step({ title: n === 1 ? '1 tile is down' : `${n} tiles are down`, acts: [SAY.again, SAY.down(n)], marks: orange, wait: false, lines: [{ text: 'Orange: every long tile that is still down.' }] });
     if (!fit) { step({ title: 'No case fits', acts: [SAY.none], lines: [{ text: 'Check the photos: is every long tile where it is on your cube?' }], end: true }); return steps; }
     if (way === 'learn') stops.forEach((s, i) => {
       const acts = [], place = { colour: s.colour, side: s.side, dw: s.dw };
@@ -96,14 +102,14 @@ export function script(start, cases, way) {
       seen.forEach((source, k) => {
         const mine = s.tried.filter(t => t.source === source), last = mine[mine.length - 1];
         const tries = mine.filter(t => !t.found.fits).map(t => ({ number: t.number, say: [SAY.no(t.number), reason(t)], all: marks(t.picture, t.picture.red), marks: marks(t.picture, t.found.red), line: { ok: false, text: `Case ${t.number}: ${reason(t)}` } }));
-        const words = [...(k ? [] : acts), k ? SAY.another : SAY.source], name = k ? 'Another tile in front' : title;
+        const words = [...(k ? [] : acts), { say: k ? SAY.another : SAY.source, marks: marks(mine[0].picture) }], name = k ? 'Another tile in front' : title;
         if (last.found.fits) show({ fit: last }, words, tries, place, name);
         else step({ title: name, acts: words, tries, place, lines: tries.map(t => t.line), open: marks(mine[0].picture), marks: marks(mine[0].picture) });
       });
     });
     else {
       const turn = [...short('y', fit.side), ...short('Dw', fit.dw)];
-      show(fit, [...(turn.length ? turn.map(m => ({ move: m, say: SAY.turnTo[m] })) : [SAY.stay]), SAY.source], [], { colour: fit.colour, side: fit.side, dw: fit.dw }, turn.length ? 'Turn ' + turn.join(' ') : 'Hold it as it is');
+      show(fit, [...(turn.length ? turn.map(m => ({ move: m, say: SAY.turnTo[m] })) : [SAY.stay]), { say: SAY.source, marks: marks(fit.fit.picture) }], [], { colour: fit.colour, side: fit.side, dw: fit.dw }, turn.length ? 'Turn ' + turn.join(' ') : 'Hold it as it is');
     }
     const { number, title, colour, picture } = named(fit.fit), moves = picture.moves.split(' '), all = { number, name: title, colour };
     if (way === 'learn') moves.forEach((m, i) => step({ title: m, big: true, acts: [...(i ? [] : [SAY.moves]), { move: m, say: SAY.move(m) }], place: { ...all }, sequence: moves, at: i }));

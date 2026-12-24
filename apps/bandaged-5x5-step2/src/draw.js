@@ -85,12 +85,13 @@ export class Drawing {
   }
   stop() { this.run++; }
 
-  /** The outlines `more` fade in slowly; `marks` are there already. Resolves true when they are all there. */
-  async fade(cube, marks, more, ms) {
-    const run = ++this.run, t0 = performance.now(), there = new Set(marks.map(m => m.place + m.colour)), come = more.filter(m => !there.has(m.place + m.colour));
+  /** From the outlines `old` to the outlines `now`: slowly, what is in both stays. Resolves true at the end. */
+  async fade(cube, old, now, ms) {
+    const run = ++this.run, t0 = performance.now(), not = l => { const has = new Set(l.map(m => m.place + m.colour)); return m => !has.has(m.place + m.colour); };
+    const go = old.filter(not(now)), stay = old.filter(m => !go.includes(m)), come = now.filter(not(old));
     for (let f = 0; f < 1;) {
       f = Math.min(1, (performance.now() - t0) / ms);
-      this.show(cube, [...marks, ...come.map(m => ({ ...m, alpha: f }))]);
+      this.show(cube, [...stay, ...go.map(m => ({ ...m, alpha: 1 - f })), ...come.map(m => ({ ...m, alpha: f }))]);
       await new Promise(r => setTimeout(r, 30));
       if (run !== this.run) return false;
     }

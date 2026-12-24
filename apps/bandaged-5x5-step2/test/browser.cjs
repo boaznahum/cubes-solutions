@@ -43,6 +43,17 @@ const server = http.createServer((q, r) => {
     await p.click('#lostYes'); await end('from the start again after being lost, step by step');
   }
   if (await part('2')) {
+    // the start: only the cube, then the tiles that are down, then clean again; it waits
+    await choose(4);
+    const steps = await p.evaluate(async () => {
+      const g = document.querySelector('#cube').getContext('2d'), out = [], t0 = performance.now(), px = () => { const d = g.getImageData(0, 0, g.canvas.width, g.canvas.height).data; let n = 0; for (let i = 0; i < d.length; i += 4) if (d[i] === 245 && d[i + 1] === 135 && d[i + 2] === 31) n++; return n > 200; };
+      let last = ''; while (performance.now() - t0 < 25000) { const s = document.querySelector('#subtitle').textContent, o = px(), k = s + o; if (k !== last) out.push([+((performance.now() - t0) / 1000).toFixed(1), s, o]); last = k; if (document.querySelector('#pause').textContent === 'Repeat') break; await new Promise(r => setTimeout(r, 100)); }
+      return out;
+    });
+    console.log('the start: ' + steps.map(([t, s, o]) => `${t} s "${s}"${o ? ' + orange' : ''}`).join(' | '));
+    if (steps[0][2] || !steps[0][1].startsWith('This is the cube') || !steps.some(s => s[2] && /down/.test(s[1])) || steps[steps.length - 1][2] || !/green/.test(steps[steps.length - 1][1])) errors.push('the start');
+    await p.waitForTimeout(1500); if (await p.textContent('#pause') !== 'Repeat') errors.push('the start does not wait');
+    await p.click('#restart');
     // a case: its name while its outlines fade in, time to look, then the answer; and Pause holds it, Go on says the sentence again
     await choose(1);
     for (let i = 0; i < 60 && !(await p.locator('#lines li[hidden]').count()); i++) await p.click('#next');
@@ -69,7 +80,10 @@ const server = http.createServer((q, r) => {
     if (await p.locator('#next').isDisabled()) errors.push('too far');
     await p.click('#next'); await p.waitForTimeout(6000); await shot('4-advanced');
     await p.click('#next'); await p.waitForTimeout(300); await p.click('#lostBtn'); await p.click('#lostNo'); await p.click('#lostYes'); await p.waitForTimeout(300); await shot('9-rest-of-moves');
-    await p.reload(); await p.waitForSelector('#guide:not([hidden])'); await end('advanced, page opened again');
+    const before = await p.textContent('#title'); await p.reload(); await p.waitForTimeout(500); await shot('D-opened-again');
+    if (await p.locator('#guide').isVisible() || !(await p.locator('#resume').isVisible())) errors.push('opened again: not the first screen');
+    await p.click('#resume'); await p.waitForSelector('#guide:not([hidden])'); const now = await p.textContent('#title'); if (now !== before) errors.push(`opened again: ${now}, not ${before}`);
+    await end('advanced, page opened again');
   }
   if (photos.length && await part('4')) {
     const t = Date.now(); await p.setInputFiles('#files', photos);

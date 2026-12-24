@@ -1,3 +1,9 @@
+57e9d2ac51.m4a	This is your cube.	This is your cube.
+021df52012.m4a	This is the cube you chose.	This is the cube you chose.
+3249251db8.m4a	The yellow face is on top, the blue face is in front.	The yellow face is on top, the blue face is in front.
+a670c9ae51.m4a	The yellow face is on top, the red face is in front.	The yellow face is on top, the red face is in front.
+3496c23196.m4a	The yellow face is on top, the green face is in front.	The yellow face is on top, the green face is in front.
+7ac2f86d98.m4a	The yellow face is on top, the orange face is in front.	The yellow face is on top, the orange face is in front.
 817faffe33.m4a	One long tile is down.	One long tile is down.
 c9e61b8406.m4a	2 long tiles are down.	2 long tiles are down.
 7956b0247e.m4a	3 long tiles are down.	3 long tiles are down.
