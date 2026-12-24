@@ -176,7 +176,7 @@ Checking a script in WSL needs it too: `python3 make.py PART.txt --check --old-s
   "not the moves of case 1-R". Steps 1 and 3 pass. So: first the new script, then `step2_script_check.py`, `--check`, stills, video. The new full video
   speaks with Umbriel in all its parts (Boaz, 2026-12-24), so the other parts are put together again too, with new timing, subtitles and Hebrew voice. The full video, its subtitles and texts come after it.
 - **New series "step 2 cases: advanced 1"** (goes before the new step 2 video): `step2-advanced-1-real.mp4` is made (2026-12-24): 15:45, 65,320,988 bytes, 2,463 pictures, 65 minutes in all.
-  Checked: decodes, sound equal to the one Boaz approved, a frame every 10 seconds looked at. **Boaz hasn't seen it yet.** In `NW\video-output\bandaged-5x5` and Drive `Bandaged Cube\Temp, not for YouTube`, with
+  Checked: decodes, sound equal to the one Boaz approved, a frame every 10 seconds looked at. **Boaz: "It is beautiful"** (2026-12-24). The final one, with all its 7 files, is in Drive `Bandaged Cube\For YouTube\Step 2 cases, advanced 1` (same SHA-256); not on YouTube yet. Copies in `NW\video-output\bandaged-5x5` and Drive `Bandaged Cube\Temp, not for YouTube`, with
   `sample-advanced-1-real.mp4`. "Bandaged cube solution video" makes the subtitles, chapters and descriptions. The code is only on the branch `claude/affectionate-shannon-ic7x4a`; the worktree
   `D:\dev\code\python\cube-solutions\video-job-advanced-1` (commit `2783cc5`) is kept for corrections.
   - The sound came from the cloud session as `step2-advanced-1.sound-only.mp4` (Drive Temp), copied beside the script as `step2-advanced-1.mp4`. Don't make a voice again for a video whose
