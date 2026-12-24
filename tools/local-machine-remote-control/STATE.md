@@ -170,8 +170,8 @@ Checking a script in WSL needs it too: `python3 make.py PART.txt --check --old-s
   full video again; then a new series "step 2 cases: advanced 1"). By it, "Bandaged cube solution video" writes the scripts and this server draws; Boaz looks at
   the script and stills first, then the drawn video, and says yes before the realistic one. Why: the guide's step 2 changed after the video was made (2026-12-23, and its cases again on
   2026-12-24), so `part3-step2.txt` doesn't fit it any more: `make.py part3-step2.txt --check` stops with "case 2-R: the cube breaks", `sample-step2.txt` with
-  "not the moves of case 1-R". Steps 1 and 3 pass. So: first the new script, then `step2_script_check.py`, `--check`, stills, video. The voice of new videos is
-  Umbriel; the other parts have `af_heart`, so ask Boaz which voice step 2 gets in the full video. The full video, its subtitles and texts come after it.
+  "not the moves of case 1-R". Steps 1 and 3 pass. So: first the new script, then `step2_script_check.py`, `--check`, stills, video. The new full video
+  speaks with Umbriel in all its parts (Boaz, 2026-12-24), so the other parts are put together again too, with new timing, subtitles and Hebrew voice. The full video, its subtitles and texts come after it.
 - **3x3:** its README says parts 1 to 7 and the full video (24:19) are done, the full one waiting for Boaz's review. Parts 1 to 7
   are in `NW\video-output\beginner-3x3`; the full one is on the old branch `claude/3x3-realistic-guide`. All eight are in Drive `3x3\For YouTube`.
 - Checked: lengths, and that all realistic 5x5 videos play through without errors. **Nobody watched them through.**
