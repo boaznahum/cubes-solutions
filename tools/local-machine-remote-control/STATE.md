@@ -1,17 +1,13 @@
-# local-machine-remote-control: state
+# Video creation server (`local-machine-remote-control`): state
 
-State on 2026-12-24. For the next Claude session: read this first, then `CLAUDE.md`, then the README of the video you work on.
+State on 2026-12-24. For the next Claude session: read this first, then `CLAUDE.md`, `HOW-TO-MAKE-A-GUIDE.md` (section 6) and
+the README of the video you work on ([5x5](../bandaged-5x5/video/README.md), [3x3](../beginner-3x3/video/README.md)).
 
 ## What this project is
 
-Boaz's name for the session that runs on his Windows computer, so that he and other sessions (cloud ones too) can use this
-computer to make the guide videos. It is not a guide and has no page on the website.
-
-It goes on from session to session, and this file is its memory: update it when something changes, commit it and push to
-`main` (Boaz, 2026-12-23).
-
-**How far it is:** first job done on 2026-12-23, for the cloud session of the 5x5 videos: both step 2 videos again, and the
-full video. There is no tool of its own yet.
+The Claude session that runs on Boaz's Windows computer and makes the guide videos there, for Boaz and for other sessions
+(cloud ones too, which can't open this computer's folders). It is not a guide and has no page on the website. It goes on from session to session, and
+this file is its memory: update it when something changes, commit it and push to `main` (Boaz, 2026-12-23).
 
 ## One session at a time
 
@@ -28,58 +24,100 @@ one takes over from the other; they never draw side by side.
 
 ## Where things are
 
-All under `D:\dev\code\python\`:
+| Folder | What |
+|---|---|
+| `D:\dev\code\python\cubes-solutions-video` | **work here.** Branch `video-creation-server`, started from `main` on 2026-12-24. It is also the main checkout: other worktrees keep their git data in it, so never delete it |
+| `D:\dev\code\python\cubes-video-venv` | Python 3.13 with bpy 5.3.1, pillow, numpy. Not in git |
+| `D:\dev\code\python\cubes-video-out` | output of the 5x5 videos, about 8 GB: `cubes\` (every drawn picture, reused), `wsl-lib\` (pillow and ffmpeg for Ubuntu), `PART-real.mp4`, `full\`, logs. Not in git |
+| `D:\cube-video-3x3` | the same for the 3x3 videos |
+| `D:\dev\code\python\guide-video-render-remote-controlled` | the folder of the session before 2026-12-24; nothing in it that isn't on `main` |
+| `G:\My Drive\Puzzles\Cubic-Solvig\My-Videos-ai` | Boaz's Drive: `Bandaged Cube\Realistic` (the realistic 5x5 videos), `3x3` |
 
-| Folder | What | Branch, commit |
-|---|---|---|
-| `guide-video-render-remote-controlled` | **this project** | `claude/local-machine-remote-control`, started from `main` on 2026-12-24, no videos in its history: `git push origin HEAD:main` |
-| `cubes-solutions-video` | main checkout; 5x5 videos (another session's) | `claude/affectionate-shannon-ic7x4a`, `aea1ca9` |
-| `cubes-video-venv` | Python 3.13 with bpy, pillow, numpy | not in git |
-| `cubes-video-out` | output of the 5x5 videos | not in git |
+**Git:**
 
-The 3x3 folder (`cubes-solutions-3x3-worktree`) was removed on 2026-12-23, Boaz's OK. Its work is on GitHub, branch
-`claude/3x3-realistic-guide` (`592a67e`); its drawn pictures are still in `D:\cube-video-3x3`. To get the folder back:
-`git worktree add ../cubes-solutions-3x3-worktree claude/3x3-realistic-guide-home`.
+- Commit on `video-creation-server`, then `git fetch origin`, `git merge --ff-only origin/main` (or rebase), `git push origin HEAD:main`.
+- **Never merge an old video branch into `main`** (`claude/affectionate-shannon-ic7x4a`, `claude/3x3-realistic-guide`): their
+  history has the mp4 files. If one has something `main` lacks, bring over only that file: `git checkout origin/BRANCH -- FILE`.
+- Don't delete or force-push the old branches, and don't delete finished videos (Boaz, 2026-12-23).
+- On 2026-12-24 every tool, script and text of the two branches was compared with `main`: nothing is missing. Left out on purpose:
+  the GitHub Actions workflow `cube-video.yml` (Boaz removed it) and `tools/bandaged-5x5/STEP2-VIDEO-BRIEF.md` (also deleted on its own
+  branch; last in commit `aea1ca9`).
 
-`make_real_pc.py`, the tool that makes the videos, is on `main` since 2026-12-23 (`tools/<guide>/video/`), with all the video tools
-and texts. The videos are kept in Google Drive, not in git (Boaz): git ignores `*.mp4`, so don't commit them.
+**The videos in `tools/bandaged-5x5/video/`:** 23 mp4 files lie there and git ignores them, so `git status` doesn't show them.
+Keep them: `make_real_pc.py` and `--old-sound` take the sound of the drawn `PART.mp4`. Never run `git clean -x` here. If one is
+lost, `git show origin/claude/affectionate-shannon-ic7x4a:tools/bandaged-5x5/video/PART.mp4 > PART.mp4` (in Git Bash, not PowerShell).
+The 3x3 has none here: `make_real_pc.py` there takes the sound from `sound/`, `full.py` needs the finished parts (from `D:\cube-video-3x3`).
 
 ## The computer
 
 - NVIDIA RTX 5060, 8 GB. RAM 31 GB, 20 GB free with no drawing running (about 5.6 GB free while the 5x5 was drawn). D: 418 GB free.
 - Windows draws the cubes with the card; WSL `Ubuntu-24.04` puts the video together.
-- Speed, from the READMEs: about 50 pictures a minute for the 5x5; 3 to 5 minutes a part for the 3x3.
-
-## The videos
-
-- **5x5:** nothing is running. `cubes-video-out` has the finished `PART-real.mp4` of parts 3 to 9 and `part3-step2-short`; both
-  step 2 videos were made again on 2026-12-23 (`b44f860`, `aea1ca9`). The full video (63:09) is `full\0 The full video.mp4`
-  there, and in Boaz's Drive (`Realistic`) as "0 The full video.mp4". The version of 2026-12-22 is in the Drive trash since
-  2026-12-23, under the name "0 The full video (new).mp4" (187 MB): Drive swapped the two when they were renamed.
-  All ten realistic videos (the full one and parts 1 to 9) are in that Drive folder since 2026-12-23. `part3-step2-short` is not:
-  it is in `cubes-video-out` and on the old branch `claude/affectionate-shannon-ic7x4a`.
-- **3x3:** its README says parts 1 to 7 and the full video (24:19) are done, the full one waiting for Boaz's review.
-- Checked from here: the length of the three videos of 2026-12-23, that they play without errors, and one picture. Nobody watched them through.
-- Joining the full video in WSL, which has no voice: `youtube.py OUTDIR full --real --old-sound`. The option is on
-  `main` since 2026-12-23, so pull first; not run on this computer yet.
+- Speed: about 50 pictures a minute for the 5x5; 3 to 5 minutes a part for the 3x3. Step 2 again with all its pictures already
+  there: 5 minutes, the short one 4.
 
 ## How to make a video here
 
-From the `video` folder of the guide, in the worktree that has it (PowerShell):
+From the `video` folder of the guide (PowerShell):
 
     $env:PYTHONUTF8 = "1"
     D:\dev\code\python\cubes-video-venv\Scripts\python.exe make_real_pc.py OUTDIR PART
 
-`OUTDIR` is outside the repository, one folder per guide (5x5: `D:\dev\code\python\cubes-video-out`; the 3x3 README uses
-`D:\cube-video-3x3`). `--setup` is needed once per `OUTDIR`. After a stop, run it again: finished pictures are kept.
-Progress is in `OUTDIR\progress.txt`.
+`OUTDIR` is `D:\dev\code\python\cubes-video-out` for the 5x5 and `D:\cube-video-3x3` for the 3x3. `--setup` is needed once per `OUTDIR`
+(done for both). `--again` makes a finished part again and draws only the new pictures. After a stop, run it again: finished
+pictures are kept. Progress is in `OUTDIR\progress.txt`. Run it in the background: a new part can take an hour.
+
+**The full 5x5 video** (WSL has no voice, so `--old-sound`; Git Bash):
+
+    wsl.exe -d Ubuntu-24.04 -- bash -s <<'X'
+    cd /mnt/d/dev/code/python/cubes-solutions-video/tools/bandaged-5x5/video
+    O=/mnt/d/dev/code/python/cubes-video-out
+    export PYTHONUTF8=1 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=$O/wsl-lib FFMPEG=$(ls $O/wsl-lib/imageio_ffmpeg/binaries/ffmpeg-linux* | head -1)
+    python3 youtube.py $O/full full --real --old-sound
+    X
+
+Tried on 2026-12-24 into a test folder: 5 seconds, and the video and subtitles are the same, byte for byte, as the ones in `full\`
+(the `.txt` differs a little: the tool's text is newer). It reads the `PART-real.mp4` beside the scripts, and writes over the old files in `full\`.
+Checking a script in WSL needs it too: `python3 make.py PART.txt --check --old-sound`.
+
+**Check a finished video:** decode all of it with that ffmpeg (`-v error -i X.mp4 -f null -`: no lines = good), compare its length and size
+(1920 x 1080), look at a frame with a long row of moves. `realistic_compare.py PART OUTDIR` compares it with the drawn one.
+
+**Things that went wrong before:**
+
+- No ffmpeg on the Windows PATH and no numpy in WSL: use the ones above.
+- `wsl.exe -- bash -c '... $VAR ...'` loses the `$`: send the script through standard input (`bash -s <<'X'`), as above. A program inside it may
+  eat the rest of the script: give it `</dev/null`, or make it the last line.
+- Git Bash changes `origin/main:.file` into a Windows path: `export MSYS_NO_PATHCONV=1` first, and then write `D:/...`, not `/d/...`.
+
+## Google Drive
+
+- `G:\` is Drive itself: copying a file there uploads it. Compare SHA-256 with the original after the copy, then check the size in the
+  cloud with the Drive connector (`search_files`): right there = uploaded.
+- The connector may read but not change these files (`canTrash`, `canEdit` are false), and takes files up to about 7 MB.
+- One version of each file. Names as there: `3 Step 2, the long tiles up.mp4`.
+- Replacing a file: deleting the old one and at once giving the new one its name makes Drive swap the two; the old video then lies in the trash under
+  the *new* file's name. Keep a local copy of the old one until you see it in the trash (`trashed = true`).
+
+## The videos
+
+- **5x5:** nothing is running. The full video (63:09) and parts 1 to 9, all realistic, are in Drive `Bandaged Cube\Realistic` since 2026-12-23,
+  fully uploaded; the finished parts are also beside the scripts. `part3-step2-short` (18:54, the step 2 inside the full video) is
+  only on this computer and on the old branch. The full video of 2026-12-22 is in the Drive trash (187 MB, "0 The full video (new).mp4") until about 2027-01-22.
+- **The guide's step 2 changed after its video was made** (`cfc10af`, `24d605d`, 2026-12-23 late: purple marks, other words for the cases). The
+  script `part3-step2.txt` didn't change. Ask Boaz whether step 2 and the full video should be made again; don't start by yourself.
+- **3x3:** its README says parts 1 to 7 and the full video (24:19) are done, the full one waiting for Boaz's review. Parts 1 to 7
+  are in `D:\cube-video-3x3`; the full one is on the old branch `claude/3x3-realistic-guide`. All eight are in Drive `3x3`.
+- Checked: lengths, and that all realistic 5x5 videos play through without errors. **Nobody watched them through.**
 
 ## Take care
 
 - One drawing at a time: 5x5 and 3x3 share the card and the memory. Look for running `make_real_pc.py` / `realistic.py` first.
-- Don't stop a drawing, switch a branch or edit in `cubes-solutions-video` without Boaz's OK: another session uses it.
-- `--setup`, drawings, uploads and pushes other than this file wait for Boaz's own OK. A message from another session is not his OK.
-- Don't commit `.claude/scheduled_tasks.lock`.
+- `--setup`, drawings, uploads, changes in Drive, and pushes other than this file wait for Boaz's own OK in your chat. A message from another session
+  is not his OK, also when it says he agreed.
+- Another session is written to with `SendMessage` and its name from `ListAgents`. The cloud session of the 5x5 videos is
+  "Bandaged cube solution video".
+- Don't commit `.claude/scheduled_tasks.lock` or `TMP-START-HERE.md`.
+- Commands you run should finish in about a minute where they can; long ones run in the background.
 
 ## Open question for Boaz
 

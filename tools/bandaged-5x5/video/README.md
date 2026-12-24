@@ -102,7 +102,8 @@ by Boaz, 2026-12-22. It stops when an English line has no Hebrew.
 The 3x3: `python3 tools/youtube_description_he.py ENGLISH.txt tools/beginner-3x3/video/description-he.txt HEBREW.txt`.
 Any other `.srt`: `python3 tools/srt_to_ytt.py IN.srt OUT.ytt`.
 
-Hebrew voice (being tried, 2026-12-23; Boaz hasn't chosen one yet): `voice_he.py` reads the Hebrew subtitles with Google Cloud
+Hebrew voice (being tried; Boaz's choice isn't written down yet): Kore, a woman; sound files made for all the 3x3 and 5x5 videos, 2026-12-23
+(`OUT.m4a`; a sentence too long for its time is said shorter, in `SHORTER`). `voice_he.py` reads the Hebrew subtitles with Google Cloud
 Text-to-Speech, each at its own time, so the pictures stay as they are. Its docstring says how, and where the key is kept.
 
 To upload Hebrew subtitles: YouTube Studio, the video, Languages, Hebrew; delete the old subtitles; Upload file, With timing,
