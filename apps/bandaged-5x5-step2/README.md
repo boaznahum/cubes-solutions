@@ -33,7 +33,7 @@ GitHub runs all but the last four after every change of the guide or the app (`.
 
 ## When step 2 changes
 
-- **A case, its outlines or moves:** nothing to do. New titles or moves: `node build/voice_list.mjs > voice/sentences.txt`, make the missing clips, `node build/voice_list.mjs index`.
+- **A case, its outlines or moves:** nothing to do. New titles or moves: `node build/voice_list.mjs > voice/sentences.txt`, make the missing clips, `node build/voice_list.mjs index`. Then `python3 build/voice_speed.py` shows the clips that are spoken too fast.
 - **`test/bank.mjs` fails:** a ready cube is solved with other cases now. Look if its name still fits, and put the new cases in `build/bank.py`.
 - **The recipe's words:** `test/page.mjs` fails and prints them. Change `src/engine.js` if needed, then `src/recipe.js`.
 
