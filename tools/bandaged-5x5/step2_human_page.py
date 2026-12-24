@@ -11,7 +11,8 @@ and the finished page is played by step2_robot.py, which reads only the page.
     python3 tools/bandaged-5x5/step2_human_page.py OUTDIR 1R 1L      # only these pictures, no page
     python3 tools/bandaged-5x5/step2_human_page.py OUTDIR page DIR   # only the page, with the guide's pictures DIR/s2l-1-....svg
                                                                      # (e.g. realistic ones: real3d_guide.py --out)
-Numbered by colour, then by how the tile lies (Boaz, 2026-12-22: renumbering is fine, he makes the video again), each with a rank, so
+The order on the page is the order to try, so the reader has none to remember (Boaz, 2026-12-24: "rearrange the cases !!!! I dint want
+reader to remember order"): for each way a tile lies, the easiest case first. Numbered by colour, then by how the tile lies (Boaz, 2026-12-22: renumbering is fine, he makes the video again), each with a rank, so
 that the video can skip the very rare ones. Case 9 closes the watcher's circle w500:227, case 5 its circle w5000:1758.
 Case 11 (Boaz's yes, 2026-12-23) replaced "lying across, the back tile comes down": with it no real position is without a case. It only turns the tile, but must stay
 grey, tried last: as a blue case it can go in a circle. Since 2026-12-23 the guide draws cases 8 and 10 another way (figures.list_fig: cyan on
@@ -41,18 +42,18 @@ COMMON, SOMETIMES, RARE, BACKUP = "common", "sometimes", "very rare", "backup"
 # common = used on 31% of the cubes or more, sometimes = 17%, very rare = under 0.5%; backup = used on 28%, but without it only
 # 1 cube in 8500 didn't finish (Boaz, 2026-12-23: yes to "backup" and to these texts)
 PICS = {
-    "1": ("S", "-", "Standing, the opposite is occupied", GREEN,
-          "The tile stands in the bottom two rows of the front, on the <strong>other side of the centre</strong> "
-          "from the cyan slot. The opposite tile stays up.", COMMON),
-    "2": ("S2", "+", "Standing, both are free", GREEN,
+    "1": ("S2", "+", "Standing, both are free", GREEN,
           "The tile stands in the bottom two rows of the front, on the <strong>other side of the centre</strong> "
           "from the cyan slot.", COMMON),
-    "3": ("W", "-", "Flat on white, the opposite is occupied", GREEN,
-          "The tile lies flat on white. Its end shows in the bottom row of the front, <strong>right under</strong> "
-          "the cyan slot. The opposite tile stays up.", COMMON),
-    "4": ("W2", "+", "Flat on white, both are free", GREEN,
+    "2": ("S", "", "Standing, the opposite is free or occupied", GREEN,
+          "The tile stands in the bottom two rows of the front, on the <strong>other side of the centre</strong> "
+          "from the cyan slot. A tile in the opposite slot stays up.", COMMON),
+    "3": ("W2", "+", "Flat on white, both are free", GREEN,
           "The tile lies flat on white. Its end shows in the bottom row of the front, <strong>right under</strong> "
           "the cyan slot.", COMMON),
+    "4": ("W", "", "Flat on white, the opposite is free or occupied", GREEN,
+          "The tile lies flat on white. Its end shows in the bottom row of the front, <strong>right under</strong> "
+          "the cyan slot. A tile in the opposite slot stays up.", COMMON),
     "5": ("W3", "+", "Flat on white, another back slot is free", GREEN,
           "The tile lies flat on white. Its end shows in the bottom row of the front, <strong>right under</strong> "
           "the cyan slot. The purple slot is <strong>not</strong> the opposite one: it is the other slot on the "
@@ -75,7 +76,7 @@ PICS = {
           "The tile lies flat on yellow, its end at the front.<br><strong>Changes:</strong> the orange tile goes "
           "up, to the opposite slot on the back. The purple tile there comes down and lies flat on "
           "white.<br><strong>Stays:</strong> every other tile that is up.<br><strong>Check:</strong> every red "
-          "outline is empty.<br><strong>Next:</strong> the purple tile goes up with <a href='#step2-p3'>case 3</a>. "
+          "outline is empty.<br><strong>Next:</strong> the purple tile goes up with <a href='#step2-p4'>case 4</a>. "
           "Look for it, flat on white: turn <code>Dw</code>, then try the next side.", RARE),
     "11": ("A", "", "Lying across", GREY,
           "The tile lies across the front, in the second row from the bottom, at one "
@@ -92,7 +93,7 @@ KINDS = {GREEN: "A tile goes up, nothing comes down.", BLUE: "The tile only turn
 # and a case whose purple slot must be free names the case that takes the same tile to the same slot when that slot is occupied
 # (Boaz, 2026-12-23: "where something need to be free and there is case that can do the same even if opposite is occupied add its
 # reference"). Not in 8: with the opposite slot occupied only case 10 is left, and there a tile comes down.
-PARTNER = {"2": "{1}", "4": "{3}", "5": "{3}, or {4} if the opposite is free", "7": "{6}"}
+PARTNER = {"1": "{2}", "3": "{4}", "5": "{3} or {4}", "7": "{6}"}
 
 
 def partner(num, anchor):

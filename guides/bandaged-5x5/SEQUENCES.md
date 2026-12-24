@@ -19,10 +19,10 @@ Two sessions edit this file (step 2, and the rest of the guide): each changes on
 | Step | Case | Moves | Boaz's cube |
 |---|---|---|---|
 | 1 | Yellow layer: the 3x3 beginner guide's steps 1-2, every letter two-layer | (beginner guide, `w` form) | Step done |
-| 2 | Case 1 (green): standing, the opposite is occupied; moves / mirror | `r Dw2 r' Dw2 r'` / `l' Dw2 l Dw2 l` | The new step 2 solved Boaz's stuck cube (2026-12-23: "easily solved my case with the new guide"); which cases he used isn't recorded. The same moves worked on 2026-12-20 ("Done it works", "Case 2 works": 2 of the 6 one-tile cases, which two isn't recorded; cases 1 and 3 here were four of those six) |
-| 2 | Case 2 (green): standing, both are free; moves / mirror | `Dw2 r2` / `Dw2 l2` | (see case 1) |
-| 2 | Case 3 (green): flat on white, the opposite is occupied; moves / mirror | `Fw d Fw'` / `Fw' d' Fw` | (see case 1) |
-| 2 | Case 4 (green): flat on white, both are free; moves / mirror | `r` / `l'` | (see case 1) |
+| 2 | Case 1 (green): standing, both are free; moves / mirror | `Dw2 r2` / `Dw2 l2` | The new step 2 solved Boaz's stuck cube (2026-12-23: "easily solved my case with the new guide"); which cases he used isn't recorded. The same moves worked on 2026-12-20 ("Done it works", "Case 2 works": 2 of the 6 one-tile cases, which two isn't recorded; cases 1 and 3 here were four of those six) |
+| 2 | Case 2 (green): standing, the opposite is free or occupied; moves / mirror | `r Dw2 r' Dw2 r'` / `l' Dw2 l Dw2 l` | (see case 1) |
+| 2 | Case 3 (green): flat on white, both are free; moves / mirror | `r` / `l'` | (see case 1) |
+| 2 | Case 4 (green): flat on white, the opposite is free or occupied; moves / mirror | `Fw d Fw'` / `Fw' d' Fw` | (see case 1) |
 | 2 | Case 5 (green): flat on white, another back slot is free; moves / mirror | `Fw2 l Fw2` / `Fw2 r' Fw2` | (see case 1) |
 | 2 | Case 6 (green): lying across, the opposite is free or occupied; moves / mirror | `Rw f' Rw'` / `Lw' f Lw` | (see case 1) |
 | 2 | Case 7 (green): lying across, the back slot is free; moves / mirror | `Lw Fw' r' Fw Lw'` / `Rw' Fw l Fw' Rw` | (see case 1) |

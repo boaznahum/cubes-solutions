@@ -15,7 +15,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import step2_human_page as P  # noqa: E402
 F, M, R = P.F, P.M, P.R
 # older ids stay where the moves and the tile are the same (algs.py gives them a new hash); R = the free slot right of centre
-IDS = {"1": "s2-standing", "2": "s2-p1-standing", "3": "s2-flat", "4": "s2-p1-flat", "5": "s2-flat-other", "6": "s2-unblock-lying",
+IDS = {"1": "s2-p1-standing", "2": "s2-standing", "3": "s2-p1-flat", "4": "s2-flat", "5": "s2-flat-other", "6": "s2-unblock-lying",
        "7": "s2-unblock-wide", "8": "s2-yellow-over", "9": "s2-turn-standing", "10": "s2-yellow-swap", "11": "s2-turn-lying"}
 
 
