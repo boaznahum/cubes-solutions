@@ -160,6 +160,8 @@ Checking a script in WSL needs it too: `python3 make.py PART.txt --check --old-s
   (not compressed: they are PNG), and compare it with the pictures before it replaces the old one. Both are in the cloud at
   their full size (checked 2026-12-24).
 - One version of each file. Folder and file names: `HOW-TO-MAKE-A-GUIDE.md`, section 8.
+- A " (1)" in a name on `G:` only means that the old file of that name is in the trash; in Drive itself the name is right (so says "Bandaged cube solution video", 2026-12-24).
+  `drive_videos.py` then says "missing" for it.
 - Replacing a file: deleting the old one and at once giving the new one its name makes Drive swap the two; the old video then lies in the trash under
   the *new* file's name. Keep a local copy of the old one until you see it in the trash (`trashed = true`).
 
@@ -174,7 +176,7 @@ Checking a script in WSL needs it too: `python3 make.py PART.txt --check --old-s
     were new, so it took 7 minutes. `make_real_pc.py` says "is there already" for a name that is finished, also when the script has changed: a new name or `--again` is needed.
   - The approved sound came in two parts (the connector's size limit): `part3-step2.sound-only.mp4.part0` and `.part1`, joined with `cat`.
 - **The new full 5x5 video is made** (2026-12-24): 63:02, 223,551,347 bytes, Umbriel in all parts, the new step 2 inside. In `NW\video-output\bandaged-5x5\full-new`, and in Drive `Temp, not for YouTube` as
-  `0 The full video, new.mp4` (+ `.srt`, `.txt`). Checked: equal to its nine parts frame by frame, decodes, a frame every 42 seconds looked at. **Boaz hasn't seen it yet**; the old one is still in `For YouTube` and in `full\`.
+  `0 The full video, new.mp4` (+ `.srt`, `.txt`). Checked: equal to its nine parts frame by frame, decodes, a frame every 42 seconds looked at. With Boaz's yes it replaced the old one in `For YouTube\0 The full video`, with the new Hebrew voice; the old video and voice are kept in `full\`. Boaz hasn't said yet that they watched it.
   - From commit `021f145` of `claude/affectionate-shannon-ic7x4a`: scripts `full-part*.txt` and `part3-step2-short.txt`, sound from that session (`full-sound.tar`). 35 minutes for all, 1,650 new pictures (parts 1 and 2 only).
   - The old short step 2 is `part3-step2-short-old-real.mp4`. The scripts on `main` are still the old ones; the new ones are on that branch.
   - `join_check.py` needs `ffmpeg` on the PATH: in WSL, `mkdir -p /tmp/ffbin; ln -sf $FFMPEG /tmp/ffbin/ffmpeg; export PATH=/tmp/ffbin:$PATH`.
