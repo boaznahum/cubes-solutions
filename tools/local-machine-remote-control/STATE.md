@@ -27,13 +27,16 @@ one takes over from the other; they never draw side by side.
 
 ## Where things are
 
+Shared by every folder with the repository, and not in git: **`NW` = `D:\dev\code\python\cube-solutions\not-worktrees`** (Boaz, 2026-12-24).
+If it moves, only this line and the two commands below change; no tool has the path in it.
+
 | Folder | What |
 |---|---|
 | `D:\dev\code\python\cube-solutions\video-creation-hw-server` | **the server's folder**, made by Boaz on 2026-12-24: a worktree on branch `video-creation-hw-server`. Its git data is in `cube-solutions-main-repo` beside it (a clone, on `main`): never delete that one |
 | `D:\dev\code\python\cubes-solutions-video` | the folder before that, branch `video-creation-server`, everything pushed. `guide-video-render-remote-controlled` keeps its git data in it |
-| `D:\dev\code\python\cubes-video-venv` | Python 3.13 with bpy 5.3.1, pillow, numpy. Not in git |
-| `D:\dev\code\python\cubes-video-out` | output of the 5x5 videos, about 8 GB: `cubes\` (every drawn picture, reused), `wsl-lib\` (pillow and ffmpeg for Ubuntu), `PART-real.mp4`, `full\`, logs. Not in git |
-| `D:\cube-video-3x3` | the same for the 3x3 videos |
+| `NW\video-python` | Python 3.13 with bpy 5.3.1, pillow, numpy (until 2026-12-24 `cubes-video-venv`). It was moved, so use `Scripts\python.exe -m pip`, never `pip.exe` |
+| `NW\video-output\bandaged-5x5` | output of the 5x5 videos (until 2026-12-24 `cubes-video-out`), about 8 GB: `cubes\` (every drawn picture, reused), `wsl-lib\` (pillow and ffmpeg for Ubuntu), `PART-real.mp4`, `full\`, logs |
+| `D:\cube-video-3x3` | the same for the 3x3 videos; Boaz left it there (2026-12-24) |
 | `D:\dev\code\python\guide-video-render-remote-controlled` | the folder of the session before 2026-12-24; nothing in it that isn't on `main` |
 | `G:\My Drive\Puzzles\Cubic-Solvig\My-Videos-ai` | Boaz's Drive, sorted by cube on 2026-12-24: `For YouTube\<video>\` and `Temp, not for YouTube\` (`HOW-TO-MAKE-A-GUIDE.md`, section 8). `python tools/drive_videos.py` checks it |
 
@@ -77,9 +80,9 @@ on 2026-12-24: Ubuntu 24.04, 20 processors, 15 GB of memory, 932 GB free on its 
 From the `video` folder of the guide (PowerShell):
 
     $env:PYTHONUTF8 = "1"
-    D:\dev\code\python\cubes-video-venv\Scripts\python.exe make_real_pc.py OUTDIR PART
+    D:\dev\code\python\cube-solutions\not-worktrees\video-python\Scripts\python.exe make_real_pc.py OUTDIR PART
 
-`OUTDIR` is `D:\dev\code\python\cubes-video-out` for the 5x5 and `D:\cube-video-3x3` for the 3x3. `--setup` is needed once per `OUTDIR`
+`OUTDIR` is `NW\video-output\bandaged-5x5` for the 5x5 and `D:\cube-video-3x3` for the 3x3. `--setup` is needed once per `OUTDIR`
 (done for both). `--again` makes a finished part again and draws only the new pictures. After a stop, run it again: finished
 pictures are kept. Progress is in `OUTDIR\progress.txt`. Run it in the background: a new part can take an hour.
 
@@ -87,7 +90,7 @@ pictures are kept. Progress is in `OUTDIR\progress.txt`. Run it in the backgroun
 
     wsl.exe -d Ubuntu-24.04 -- bash -s <<'X'
     cd /mnt/d/dev/code/python/cube-solutions/video-creation-hw-server/tools/bandaged-5x5/video      # your own folder
-    O=/mnt/d/dev/code/python/cubes-video-out
+    O=/mnt/d/dev/code/python/cube-solutions/not-worktrees/video-output/bandaged-5x5
     export PYTHONUTF8=1 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=$O/wsl-lib FFMPEG=$(ls $O/wsl-lib/imageio_ffmpeg/binaries/ffmpeg-linux* | head -1)
     python3 youtube.py $O/full full --real --old-sound
     X
