@@ -11,6 +11,7 @@ A web page: six photos of the cube in, then it guides through step 2 of the guid
 | `src/photos.js`, `src/assemble.js` | one photo -> one face; six faces, any order and any way round -> one cube |
 | `src/guide.js` | the steps and every sentence, for "Step by step" and "Advanced" |
 | `src/draw.js`, `src/voice.js`, `src/app.js` | the drawing, the voice, the page |
+| `cubes.json`, `src/bank.js` | the ready cubes to choose from (made by `build/bank.py`: add a cube there); the app solves them live |
 | `voice/sentences.txt` | every sentence, for the recorded voice (made by `build/voice_list.mjs`). A sentence without a clip is said by the phone's own voice |
 
 ## Tests
@@ -18,6 +19,7 @@ A web page: six photos of the cube in, then it guides through step 2 of the guid
 ```
 node test/page.mjs                        # does the app still follow the guide?
 node test/lost.mjs                        # "I'm lost": from every look it offers, the rest leads to the end
+node test/bank.mjs                        # the ready cubes: solved, and together they use every case
 python3 test/cube_model.py                # the app's cube = the guide's model.py
 python3 test/stress.py SEED N OUT.txt     # the solution on N random cubes; a referee checks after every case (big runs: the watcher)
 python3 test/stress.py broken             # is that test strict? Spoiled pages must be caught
@@ -31,8 +33,9 @@ GitHub runs all but the last three after every change of the guide or the app (`
 ## When step 2 changes
 
 - **A case, its outlines or moves:** nothing to do. New titles or moves: `node build/voice_list.mjs > voice/sentences.txt`, make the missing clips, `node build/voice_list.mjs index`.
+- **`test/bank.mjs` fails:** a ready cube is solved with other cases now. Look if its name still fits, and put the new cases in `build/bank.py`.
 - **The recipe's words:** `test/page.mjs` fails and prints them. Change `src/engine.js` if needed, then `src/recipe.js`.
 
 `python3 build/preview.py OUTDIR` makes a copy that stands alone, for a private artifact.
 
-To try it here: `python3 -m http.server` in the repository, then open `/apps/bandaged-5x5-step2/`. `example.json` is a cube to try without photos (`test/example.py`).
+To try it here: `python3 -m http.server` in the repository, then open `/apps/bandaged-5x5-step2/`.

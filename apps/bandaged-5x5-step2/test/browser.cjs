@@ -1,5 +1,5 @@
 // The whole page in a phone-size browser.  NODE_PATH=$(npm root -g) node test/browser.cjs [OUTDIR for pictures] [six photos, JPG]
-// The example goes to the end in both ways; with photos: they are read, checked by the reader, and guided to the end.
+// A ready cube goes to the end in both ways, and voice and turns come one after the other; with photos: they are read, checked by the reader, and guided to the end.
 const { chromium, devices } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path');
 // APP=DIR: another copy of the page (build/preview.py).
 const own = path.join(__dirname, '..'), APP = process.env.APP || own, root = APP === own ? path.join(own, '../..') : APP, [out, ...photos] = process.argv.slice(2), TYPE = { html: 'text/html', js: 'text/javascript', css: 'text/css', svg: 'image/svg+xml', json: 'application/json' };
@@ -23,8 +23,9 @@ const server = http.createServer((q, r) => {
   const n = 2400, wav = Buffer.alloc(44 + n * 2); wav.write('RIFF', 0); wav.writeUInt32LE(36 + n * 2, 4); wav.write('WAVEfmt ', 8); wav.writeUInt32LE(16, 16); wav.writeUInt16LE(1, 20); wav.writeUInt16LE(1, 22); wav.writeUInt32LE(8000, 24); wav.writeUInt32LE(16000, 28); wav.writeUInt16LE(2, 32); wav.writeUInt16LE(16, 34); wav.write('data', 36); wav.writeUInt32LE(n * 2, 40);
   let clips; await p.route('**/voice/*.m4a', r => r.fulfill({ contentType: 'audio/wav', body: wav }));
   await p.addInitScript(() => { window.byPhone = []; const s = speechSynthesis.speak.bind(speechSynthesis); window.played = 0; const pl = HTMLMediaElement.prototype.play; HTMLMediaElement.prototype.play = function () { if (!this.src.startsWith('data:')) window.played++; return pl.call(this); }; speechSynthesis.speak = u => { if (u.text) window.byPhone.push(u.text); s(u); }; });
+  const choose = async n => { await p.click('#choose'); await p.waitForSelector('#list button'); if (n === undefined) await shot('B-bank'); await p.locator('#list button').nth(n || 0).click(); await p.waitForSelector('#guide:not([hidden])'); };
   await p.goto(url); await shot('1-start');
-  await p.click('#example'); await p.waitForSelector('#guide:not([hidden])');
+  await choose();
   await p.waitForTimeout(400); await shot('2-first');
   await p.waitForTimeout(2500); clips = await p.evaluate(() => window.played); console.log(`first step: ${clips} clips played, by the phone's voice: ${JSON.stringify(await p.evaluate(() => window.byPhone))}`);
   if (fs.readFileSync(path.join(APP, 'voice/index.json'), 'utf8').length > 5 && (clips < 1 || (await p.evaluate(() => window.byPhone.length)))) errors.push('the clips are not used');
@@ -38,10 +39,20 @@ const server = http.createServer((q, r) => {
   let back = 0; while (!(await p.locator('#lostNo').isDisabled())) { await p.click('#lostNo'); back++; }
   await shot('8-lost-start'); console.log(`lost: ${back} turns back to the start`); if (!back) errors.push('lost: nothing to go back to');
   await p.click('#lostYes'); await end('from the start again after being lost, step by step');
-  await p.click('#restart'); await p.click('#example'); await p.waitForSelector('#guide:not([hidden])'); await p.click('[data-way=quick]');
+  // start again: the first step, the same cube
+  const first = await p.evaluate(() => JSON.parse(localStorage.getItem('bandaged-step2')).colours);
+  await p.click('#again'); await p.waitForTimeout(300); await shot('C-start-again');
+  const kept = await p.evaluate(() => JSON.parse(localStorage.getItem('bandaged-step2'))); if (kept.at !== 0 || JSON.stringify(kept.colours) !== JSON.stringify(first)) errors.push('start again');
+  await p.click('#restart'); const count = await p.evaluate(async () => (await (await fetch('cubes.json')).json()).length); await choose(count - 1); await end('the last ready cube, step by step');
+  await p.click('#restart'); await choose(3); await p.click('[data-way=quick]');
+  // one after the other: no turn while a sentence is said, no sentence while the cube turns
+  await p.evaluate(() => { window.both = 0; window.turns = 0; let saying = 0; const V = HTMLMediaElement.prototype, play = V.play; V.play = function () { saying++; const over = () => { saying--; this.removeEventListener('ended', over); this.removeEventListener('pause', over); }; this.addEventListener('ended', over); this.addEventListener('pause', over); return play.call(this); };
+    const c = document.querySelector('#cube').getContext('2d'), clear = c.clearRect.bind(c); let last = 0; c.clearRect = (...a) => { const now = performance.now(); if (now - last < 60) { window.turns++; if (saying > 0) window.both++; } last = now; clear(...a); }; });
+  await p.click('#next'); await p.waitForTimeout(9000); console.log('drawn while turning:', await p.evaluate(() => window.turns), 'of them while a clip played:', await p.evaluate(() => window.both)); if (clips && (await p.evaluate(() => window.both > 2 || !window.turns))) errors.push('voice and turn at the same time');
+  if (await p.locator('#next').isDisabled()) errors.push('too far');
   await p.click('#next'); await p.waitForTimeout(6000); await shot('4-advanced');
   await p.click('#next'); await p.waitForTimeout(300); await p.click('#lostBtn'); await p.click('#lostNo'); await p.click('#lostYes'); await p.waitForTimeout(300); await shot('9-rest-of-moves');
-  await p.reload(); await p.waitForSelector('#guide:not([hidden])'); await end('example, advanced, page opened again');
+  await p.reload(); await p.waitForSelector('#guide:not([hidden])'); await end('advanced, page opened again');
   if (photos.length) {
     await p.click('#restart'); const t = Date.now(); await p.setInputFiles('#files', photos);
     await p.waitForSelector('#check:not([hidden])', { timeout: 60000 }); console.log(`photos read in ${Date.now() - t} ms`, await p.textContent('#warn'));

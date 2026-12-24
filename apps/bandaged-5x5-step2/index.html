@@ -11,29 +11,38 @@
 </head>
 <body>
 <main>
-  <div class="crumb"><a href="../../guides/bandaged-5x5/#step2">← The guide, step 2</a><button class="link" id="lostBtn" hidden>I'm lost</button><button class="link" id="restart" hidden>New cube</button></div>
+  <div class="crumb"><a href="../../guides/bandaged-5x5/#step2">← The guide<span id="guideStep">, step 2</span></a><span id="tools" hidden><button class="link" id="lostBtn">I'm lost</button><button class="link" id="again">Start again</button><button class="link" id="restart">New cube</button></span></div>
   <h1 id="name">Bandaged 5x5, step 2: guided</h1>
   <p class="notice" id="notice" hidden></p>
 
   <section id="photos">
-    <p class="lead">Take six photos, one of each side, in any order and any way round. Then follow the voice.</p>
-    <p>The yellow layer must be done (<a href="../../guides/bandaged-5x5/#step1">step 1</a>). Hold the phone straight above each side. The photos stay on your phone.</p>
+    <p class="lead">Take six photos, one of each face, in any order and any way round. Then follow the voice.</p>
+    <p>The yellow layer must be done (<a href="../../guides/bandaged-5x5/#step1">step 1</a>). Hold the phone straight above each face. The photos stay on your phone.</p>
     <label class="main-btn">Add photos<input type="file" id="files" accept="image/*" multiple></label>
     <div id="thumbs"></div>
     <p id="problem" role="alert"></p>
-    <p class="quiet"><button class="link" id="example">No cube here? Try an example</button></p>
+    <div id="noPhotos"><h2>No cube in your hand?</h2>
+    <p>Choose a ready cube and watch how it is solved.</p>
+    <button id="choose">Choose a cube</button></div>
+  </section>
+
+  <section id="bank" hidden>
+    <h2>Choose a cube</h2>
+    <p>Real scrambled cubes, the yellow layer done. The numbers are the cases of the guide that each one needs. Blue and grey cases are the harder ones.</p>
+    <div id="list"></div>
+    <div class="row"><button id="bankBack">Back to the photos</button></div>
   </section>
 
   <section id="corners" hidden>
-    <h2>Put the four dots on the corners of the side</h2>
+    <h2>Put the four dots on the corners of the face</h2>
     <canvas id="big"></canvas>
     <div class="row"><button id="remove">Remove photo</button><button id="cornersOk" class="go">Done</button></div>
   </section>
 
   <section id="check" hidden>
     <h2>Is this your cube?</h2>
-    <p>Hold it with yellow on top and blue in front, and compare the long tiles.</p>
-    <canvas id="checkCube" class="cube" role="img" aria-label="Your cube from the front and right, the hidden sides next to it"></canvas>
+    <p>Hold it with the yellow face on top and the blue face in front, and compare the long tiles.</p>
+    <canvas id="checkCube" class="cube" role="img" aria-label="Your cube from the front and right, the hidden faces next to it"></canvas>
     <p id="warn" role="alert"></p>
     <div class="row"><button id="no">No, back to the photos</button><button id="yes" class="go">Yes, start</button></div>
   </section>
@@ -41,7 +50,7 @@
   <section id="lost" hidden>
     <h2>Does your cube look like this?</h2>
     <p id="lostHold"></p>
-    <canvas id="lostCube" class="cube" role="img" aria-label="How your cube should look, from the front and right, the hidden sides next to it"></canvas>
+    <canvas id="lostCube" class="cube" role="img" aria-label="How your cube should look, from the front and right, the hidden faces next to it"></canvas>
     <p id="lostWhen" aria-live="polite"></p>
     <div class="row"><button id="lostNo">No, go one turn back</button><button id="lostYes" class="go">Yes, go on from here</button></div>
     <p>You know which turn went wrong? Undo it on your cube, then compare again.</p>

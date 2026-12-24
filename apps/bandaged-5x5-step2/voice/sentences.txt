@@ -12,11 +12,11 @@ ed4d02b0cf.m4a	Now only the green cases.	Now only the green cases.
 1486552da4.m4a	Now only the grey cases.	Now only the grey cases.
 86613f3976.m4a	Turn Dw: the bottom two layers.	Turn D W: the bottom two layers.
 c2bf304a5b.m4a	Turn Dw once more: the bottom is back where it was.	Turn D W once more: the bottom is back where it was.
-849b34aad1.m4a	Then turn the whole cube, y: like U, so the right side comes to the front.	Then turn the whole cube, Y: like U, so the right side comes to the front.
-e6193b44ab.m4a	The blue side is in front now.	The blue side is in front now.
-1beb534a61.m4a	The red side is in front now.	The red side is in front now.
-2770b10741.m4a	The green side is in front now.	The green side is in front now.
-3214c974a0.m4a	The orange side is in front now.	The orange side is in front now.
+824c44a7a5.m4a	Then turn the whole cube, y: like U, so the right face comes to the front.	Then turn the whole cube, Y: like U, so the right face comes to the front.
+b3ea8f9b75.m4a	The blue face is in front now.	The blue face is in front now.
+44939da54c.m4a	The red face is in front now.	The red face is in front now.
+ef8b668807.m4a	The green face is in front now.	The green face is in front now.
+6b908f25d2.m4a	The orange face is in front now.	The orange face is in front now.
 931a08d2b1.m4a	No long tile that is down shows in front.	No long tile that is down shows in front.
 fb72f6ca9f.m4a	A tile that is down shows in front: orange.	A tile that is down shows in front: orange.
 21822ed912.m4a	Another tile that is down shows in front.	Another tile that is down shows in front.
@@ -57,9 +57,9 @@ a2ba5b60be.m4a	Flat on yellow, the opposite is free.	Flat on yellow, the opposit
 3d3f59b922.m4a	Standing.	Standing.
 ecfbde069a.m4a	Flat on yellow, the opposite is occupied.	Flat on yellow, the opposite is occupied.
 79f60b9ee4.m4a	Lying across.	Lying across.
-22deed5867.m4a	Turn the whole cube, y: like U, so the right side comes to the front.	Turn the whole cube, Y: like U, so the right side comes to the front.
-f43f949710.m4a	Turn the whole cube twice, y2: the back comes to the front.	Turn the whole cube twice, Y 2: the back comes to the front.
-a40ac2a621.m4a	Turn the whole cube back, y': the left side comes to the front.	Turn the whole cube back, Y prime: the left side comes to the front.
+7b2b5b13dc.m4a	Turn the whole cube, y: like U, so the right face comes to the front.	Turn the whole cube, Y: like U, so the right face comes to the front.
+ec6c46d31d.m4a	Turn the whole cube twice, y2: the back face comes to the front.	Turn the whole cube twice, Y 2: the back face comes to the front.
+43237bb131.m4a	Turn the whole cube back, y': the left face comes to the front.	Turn the whole cube back, Y prime: the left face comes to the front.
 935baa918e.m4a	Turn Dw2: the bottom two layers, twice.	Turn D W 2: the bottom two layers, twice.
 34e25fb56d.m4a	Turn Dw': the bottom two layers, the other way.	Turn D W prime: the bottom two layers, the other way.
 10c302e469.m4a	The cube is held right already.	The cube is held right already.

@@ -29,9 +29,16 @@ On 2026-12-24 Boaz's six real photos were read without a mistake: every piece ex
 
 The photos are read once; after that the app counts on every turn being made. So one tap shows how the cube should look now (Boaz, 2026-12-24). The reader compares and goes back turn by turn until it is the same, then goes on from there. If nothing fits: new photos.
 
+## His review of 2026-12-24
+
+- A face is called a "face", not a "side": "The blue face is in front now."
+- The voice comes first, then the turn it speaks of. Never both at once.
+- "Start again": the first step again, with the same cube.
+- Ready cubes to choose from, difficult ones too, so that one can watch a solution without photos. In the 34,000 cubes of the watcher's run no cube needed a blue and a grey case in one solve, and the mirror of case 11 never came up.
+
 ## Still to do
 
-- Recorded voice (Umbriel): `voice/sentences.txt` is ready; made on Boaz's computer by `video-creation-hw-server`. Until then the phone's own voice speaks.
+- Recorded voice (Umbriel): the clips are in Google Drive, "Needed by the tools, keep" (89, and 8 newer ones that say "face"). They go in `voice/` when Boaz agrees; until then the phone's own voice speaks.
 - Try it on Boaz's iPhone, with new photos in other light.
 - More photo tests with the realistic drawn pictures (`tools/bandaged-5x5/video/real3d.py`).
 - Hebrew. A link from the guide's step 2.

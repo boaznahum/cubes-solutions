@@ -7,10 +7,11 @@ import { history, SAY, script } from './guide.js';
 import { Cube } from './cube.js';
 import { Drawing } from './draw.js';
 import { Voice } from './voice.js';
+import { about, ready } from './bank.js';
 
 const $ = id => document.getElementById(id), KEEP = 'bandaged-step2';
-const SCREENS = ['photos', 'corners', 'check', 'lost', 'guide'];
-const screen = name => { SCREENS.forEach(s => { $(s).hidden = s !== name; }); $('restart').hidden = $('lostBtn').hidden = name !== 'guide'; const full = name === 'guide' || name === 'lost'; $('name').hidden = full; document.querySelector('main').classList.toggle('guiding', full); scrollTo(0, 0); };
+const SCREENS = ['photos', 'bank', 'corners', 'check', 'lost', 'guide'];
+const screen = name => { SCREENS.forEach(s => { $(s).hidden = s !== name; }); $('tools').hidden = name !== 'guide'; $('guideStep').hidden = name === 'guide'; const full = name === 'guide' || name === 'lost'; $('name').hidden = full; document.querySelector('main').classList.toggle('guiding', full); scrollTo(0, 0); };
 const say = t => { $('notice').textContent = t; $('notice').hidden = !t; };
 
 // ---- the guide's page: the only place the cases come from
@@ -59,7 +60,7 @@ function look() {
   if (photos.length > 6) { $('problem').textContent = 'There are more than six photos. Tap the extra ones and remove them.'; return; }
   if (photos.some(p => !p.sure)) { $('problem').textContent = 'Tap the red photos and show me the corners.'; return; }
   read = assemble(photos.map(p => readFace(p.img, p.q)));
-  if (read.error) { const l = a => a.map(c => NAMES[c]).join(' and '); $('problem').textContent = `Two photos show the ${l(read.twice)} side, and the ${l(read.missing)} side is missing. Its middle square tells the side. Remove one and add the other.`; return; }
+  if (read.error) { const l = a => a.map(c => NAMES[c]).join(' and '); $('problem').textContent = `Two photos show the ${l(read.twice)} face, and the ${l(read.missing)} face is missing. The middle square tells which face it is. Remove one and add the other.`; return; }
   if (read.badTiles) { $('problem').textContent = "The six photos don't fit together. Take them again: straight above, sharp, without a strong shadow or reflection. Don't turn any layer between photos."; return; }
   // "not done" only when every piece was read as a real one; otherwise the reader knows better than the photos
   const open1 = !read.yellow && !read.bad;
@@ -89,7 +90,23 @@ function corners(p) {
 $('cornersOk').onclick = () => { if (open.moved) { const f = findFace(open.img, open.q); if (f.sure) open.q = f.q; } open.sure = true; screen('photos'); look(); };
 $('remove').onclick = () => { photos = photos.filter(p => p !== open); screen('photos'); look(); };
 $('no').onclick = () => { screen('photos'); };
-$('example').onclick = async () => { read = await (await fetch('example.json')).json(); begin(new Cube(read.colours, read.tiles)); };
+// a ready cube instead of photos: the list tells what each needs, solved now by the guide's cases
+let bank = null;
+$('choose').onclick = async () => {
+  await page;
+  if (!cases) return;
+  try { bank = bank || await (await fetch('cubes.json')).json(); } catch { say('The cubes could not be loaded. Check your connection and try again.'); return; }
+  screen('bank');
+  $('list').replaceChildren(...bank.map(c => {
+    const cube = ready(c), a = about(cube, cases), b = document.createElement('button'), pic = document.createElement('canvas'), text = document.createElement('span'), name = document.createElement('b'), info = document.createElement('span'), chips = document.createElement('span');
+    name.textContent = c.name; info.textContent = `${a.down} tiles down · ${a.used.length} cases to play`; chips.className = 'chips';
+    for (const { colour, cases: n } of a.colours) { const e = document.createElement('i'); e.className = colour; e.textContent = `${colour} ${n.join(', ')}`; chips.append(e); }
+    pic.setAttribute('aria-hidden', 'true'); text.append(name, info, chips); b.append(pic, text); b.onclick = () => begin(cube);
+    return b;
+  }));
+  [...$('list').querySelectorAll('canvas')].forEach((e, i) => new Drawing(e).show(ready(bank[i])));
+};
+$('bankBack').onclick = () => screen('photos');
 $('yes').onclick = () => begin(read.yellow ? read.cube : yellowDone(read.cube));
 
 // ---- 2. guiding
@@ -109,7 +126,7 @@ function paint(s) {
   document.querySelectorAll('[data-way]').forEach(b => b.setAttribute('aria-pressed', b.dataset.way === way));
   const w = $('where'), p = s.place;
   w.replaceChildren();
-  if (p) { const b = document.createElement('b'); b.className = p.colour; b.textContent = p.colour; w.append(b, p.number ? ` Case ${p.number}: ${p.name}` : ` Side ${p.side + 1} of 4 · Dw position ${p.dw + 1} of 4`); }
+  if (p) { const b = document.createElement('b'); b.className = p.colour; b.textContent = p.colour; w.append(b, p.number ? ` Case ${p.number}: ${p.name}` : ` Front face ${p.side + 1} of 4 · Dw position ${p.dw + 1} of 4`); }
   title(s);
   $('lines').replaceChildren(...s.lines.map(l => { const li = document.createElement('li'); li.textContent = l.text; if (l.ok !== undefined) li.dataset.ok = l.ok; if (l.small) li.className = 'small'; return li; }));
   // tap a case that doesn't fit: its outlines again
@@ -126,23 +143,31 @@ function title(s, now = s.at) {
   if (!s.sequence) { h.textContent = s.title; return; }
   s.sequence.forEach((m, i) => { const e = document.createElement('span'); e.textContent = m; e.className = i === now ? 'now' : 'seq'; h.append(e, ' '); });
 }
-/** Shows step i: the turn is played while the voice speaks, then the outlines come. A step with nothing to do goes on by itself. */
+/** Shows step i. One thing after the other: a sentence, then the turn it speaks of, then the next sentence. The outlines come after the
+ *  last turn. A step with nothing to do goes on by itself. */
 async function go(i, done = 0) {               // done: turns of this step that the reader has made already
   at = i; busy = true; keep();
-  const s = steps[i], mine = ++go.run, from = s.cube.copy().turn(s.turn.slice(0, done).join(' ')), turn = s.turn.slice(done);
+  const s = steps[i], mine = ++go.run, on = () => mine === go.run, moves = s.turn.length;
+  let cube = s.cube.copy().turn(s.turn.slice(0, done).join(' ')), acts = s.acts;
+  if (done) { let n = 0; acts = acts.slice(acts.findIndex(a => a.move && ++n === done) + 1); }
   drawing.stop(); paint(s); $('pause').textContent = 'Pause';
-  drawing.show(from, turn.length ? [] : s.marks);
-  const spoken = voice.say(done && s.sequence ? turn.map(SAY.move) : s.say), played = (turn.length ? drawing.play(from, turn, (m, k) => { if (s.together) title(s, k + done); }, s.together ? 1.4 : 1) : Promise.resolve(true)).then(ok => { if (ok && mine === go.run) { drawing.show(s.after, s.marks); if (s.together) title(s); } });
-  let ok = await spoken; await played;
-  for (const [k, t] of (s.tries || []).entries()) { if (mine !== go.run || !ok) return; outlines(s, k); ok = await voice.say(t.say); }
-  if (mine !== go.run || !ok) return;
-  busy = false; $('pause').textContent = 'Again';
-  if (!s.wait && !s.end) { await new Promise(r => setTimeout(r, 700)); if (mine === go.run && !busy) go(i + 1); }
+  drawing.show(cube, done < moves ? [] : s.marks);
+  for (const a of acts) {
+    if (a.move && s.together) title(s, done);
+    if (!(await voice.say([a.say || a])) || !on()) return;
+    if (!a.move) continue;
+    if (!(await drawing.play(cube, [a.move])) || !on()) return;
+    cube = cube.copy().turn(a.move);
+    if (++done === moves) { drawing.show(s.after, s.marks); if (s.together) title(s); }
+  }
+  for (const [k, t] of (s.tries || []).entries()) { outlines(s, k); if (!(await voice.say(t.say)) || !on()) return; }
+  busy = false; $('pause').textContent = 'Repeat';
+  if (!s.wait && !s.end) { await new Promise(r => setTimeout(r, 700)); if (on() && !busy) go(i + 1); }
 }
 go.run = 0;
 /** The outlines of one of the cases that were tried in this step, and its line. */
 function outlines(s, k) { drawing.show(s.after, s.tries[k].marks); [...$('lines').children].forEach((li, i) => li.classList.toggle('now', i === k && !!s.tries[k].line)); }
-function halt() { go.run++; busy = false; voice.stop(); drawing.stop(); drawing.show(steps[at].after, steps[at].marks); title(steps[at]); $('pause').textContent = 'Again'; }
+function halt() { go.run++; busy = false; voice.stop(); drawing.stop(); drawing.show(steps[at].after, steps[at].marks); title(steps[at]); $('pause').textContent = 'Repeat'; }
 $('next').onclick = () => { if (at < steps.length - 1) go(at + 1); };
 $('back').onclick = () => { if (at) go(at - 1); };
 $('pause').onclick = () => (busy ? halt() : go(at));
@@ -153,7 +178,7 @@ function compare(k) {
   where = k;
   const { step, done, cube } = past[k], last = done ? steps[step].turn[done - 1] : null;
   screen('lost');
-  $('lostHold').textContent = `Yellow on top, the ${NAMES[cube.colours.F33]} side in front.`;
+  $('lostHold').textContent = `The yellow face on top, the ${NAMES[cube.colours.F33]} face in front.`;
   $('lostWhen').textContent = `${k ? `${k} turn${k > 1 ? 's' : ''} back` : 'Now'}${last ? `, just after ${last}` : k === past.length - 1 ? ', the cube you started with' : ''}.`;
   $('lostNo').disabled = k === past.length - 1;
   new Drawing($('lostCube')).show(cube);
@@ -167,6 +192,10 @@ $('lostYes').onclick = () => {
   else { at = step; keep(); paint(steps[at]); halt(); $('subtitle').textContent = 'Press Next to go on.'; }
 };
 $('lostPhotos').onclick = () => $('restart').click();
+$('again').onclick = () => {
+  halt(); go(0);
+  $('where').textContent = 'Your own cube must look like this to start again. If not, press New cube.';
+};
 $('restart').onclick = () => { halt(); try { localStorage.removeItem(KEEP); } catch { /* */ } photos = []; look(); screen('photos'); };
 // the other way: from the start of the case that the reader is in
 document.querySelectorAll('[data-way]').forEach(b => { b.onclick = () => { if (b.dataset.way === way) return; const r = steps[at].round; way = b.dataset.way; steps = script(start, cases, way); go(steps.findIndex(s => s.round === r)); }; });
@@ -176,5 +205,5 @@ addEventListener('resize', () => { if (!$('guide').hidden && !busy) drawing.show
 // opened again: where the reader was
 try {
   const k = JSON.parse(localStorage.getItem(KEEP));
-  if (k) { way = k.way; voice.on = k.sound; const c = new Cube(k.colours, k.tiles); page.then(() => { if (!cases) return; start = c; steps = script(c, cases, way); at = Math.min(k.at, steps.length - 1); screen('guide'); paint(steps[at]); drawing.show(steps[at].after, steps[at].marks); $('subtitle').textContent = 'Press Again to hear this step.'; $('pause').textContent = 'Again'; }); }
+  if (k) { way = k.way; voice.on = k.sound; const c = new Cube(k.colours, k.tiles); page.then(() => { if (!cases) return; start = c; steps = script(c, cases, way); at = Math.min(k.at, steps.length - 1); screen('guide'); paint(steps[at]); drawing.show(steps[at].after, steps[at].marks); $('subtitle').textContent = 'Press Repeat to hear this step.'; $('pause').textContent = 'Repeat'; }); }
 } catch { /* nothing kept */ }

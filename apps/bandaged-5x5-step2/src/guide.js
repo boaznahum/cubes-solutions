@@ -1,4 +1,5 @@
-// Turns the solution (engine.js) into steps for the reader. Every step: what to turn, what to see, what is said.
+// Turns the solution (engine.js) into steps for the reader. Every step: what is said, what to turn, what to see.
+// acts: in order, a sentence, or {move, say}: the sentence first, and when it is over the turn.
 // Two ways. "learn" walks the recipe stop by stop, also where nothing fits. "quick" goes straight to the case that fits.
 import { search } from './engine.js';
 import { UP } from './cube.js';
@@ -11,8 +12,8 @@ export const SAY = {
   only: colour => `Now only the ${colour} cases.`,
   dw: 'Turn Dw: the bottom two layers.',
   dwBack: 'Turn Dw once more: the bottom is back where it was.',
-  y: 'Then turn the whole cube, y: like U, so the right side comes to the front.',
-  hold: name => `The ${name} side is in front now.`,
+  y: 'Then turn the whole cube, y: like U, so the right face comes to the front.',
+  hold: name => `The ${name} face is in front now.`,
   empty: 'No long tile that is down shows in front.',
   source: 'A tile that is down shows in front: orange.',
   another: 'Another tile that is down shows in front.',
@@ -23,7 +24,7 @@ export const SAY = {
   redFull: 'A tile lies in a red outline.',
   yes: n => `Case ${n} fits.`,
   title: t => t.replace(/\.?$/, '.'),
-  turnTo: { y: 'Turn the whole cube, y: like U, so the right side comes to the front.', y2: 'Turn the whole cube twice, y2: the back comes to the front.', "y'": "Turn the whole cube back, y': the left side comes to the front.", Dw: 'Turn Dw: the bottom two layers.', Dw2: 'Turn Dw2: the bottom two layers, twice.', "Dw'": "Turn Dw': the bottom two layers, the other way." },
+  turnTo: { y: 'Turn the whole cube, y: like U, so the right face comes to the front.', y2: 'Turn the whole cube twice, y2: the back face comes to the front.', "y'": "Turn the whole cube back, y': the left face comes to the front.", Dw: 'Turn Dw: the bottom two layers.', Dw2: 'Turn Dw2: the bottom two layers, twice.', "Dw'": "Turn Dw': the bottom two layers, the other way." },
   stay: 'The cube is held right already.',
   moves: 'Now do the moves.',
   move: m => `${m}.`,
@@ -72,47 +73,47 @@ export function history(steps, at) {
 export function script(start, cases, way) {
   const steps = [], cube = start.copy(), downOf = c => c.look().filter(t => !UP.includes(t));
   let round = 0;
-  const step = s => { const before = cube.copy(); (s.turn || []).forEach(m => cube.turn(m)); steps.push({ round, turn: [], lines: [], marks: [], wait: true, ...s, cube: before, after: cube.copy() }); };
+  const step = s => { const before = cube.copy(), turn = s.acts.filter(a => a.move).map(a => a.move); turn.forEach(m => cube.turn(m)); steps.push({ round, lines: [], marks: [], wait: true, ...s, turn, cube: before, after: cube.copy() }); };
   while (downOf(cube).length) {
     const n = downOf(cube).length, here = cube.copy();
     const { stops, fit } = search(cases, (side, dw) => { const c = here.copy(); for (let i = 0; i < side; i++) c.turn('y'); for (let i = 0; i < dw; i++) c.turn('Dw'); return c.look(); });
-    step({ title: n === 1 ? '1 tile is down' : `${n} tiles are down`, say: [...(round ? [SAY.again] : []), SAY.down(n), ...(round ? [] : [SAY.start])], marks: downOf(cube).map(place => ({ place, colour: 'orange' })), wait: !round, lines: [{ text: 'Orange: every long tile that is still down.' }] });
-    if (!fit) { step({ title: 'No case fits', say: [SAY.none], lines: [{ text: 'Check the photos: is every long tile where it is on your cube?' }], end: true }); return steps; }
+    step({ title: n === 1 ? '1 tile is down' : `${n} tiles are down`, acts: [...(round ? [SAY.again] : []), SAY.down(n), ...(round ? [] : [SAY.start])], marks: downOf(cube).map(place => ({ place, colour: 'orange' })), wait: !round, lines: [{ text: 'Orange: every long tile that is still down.' }] });
+    if (!fit) { step({ title: 'No case fits', acts: [SAY.none], lines: [{ text: 'Check the photos: is every long tile where it is on your cube?' }], end: true }); return steps; }
     if (way === 'learn') stops.forEach((s, i) => {
-      const say = [], turn = [], place = { colour: s.colour, side: s.side, dw: s.dw };
-      if (i && s.dw) { turn.push('Dw'); say.push(SAY.dw); }
-      if (i && !s.dw) { turn.push('Dw', 'y'); say.push(SAY.dwBack, SAY.y); }
-      if (i && !s.dw && !s.side) say.push(SAY.only(s.colour));
-      if (!s.dw) say.push(SAY.hold(NAMES[cube.copy().turn(turn.join(' ')).colours.F33]));
+      const acts = [], place = { colour: s.colour, side: s.side, dw: s.dw };
+      if (i && s.dw) acts.push({ move: 'Dw', say: SAY.dw });
+      if (i && !s.dw) acts.push({ move: 'Dw', say: SAY.dwBack }, { move: 'y', say: SAY.y });
+      const turn = acts.map(a => a.move);
+      if (i && !s.dw && !s.side) acts.push(SAY.only(s.colour));
+      if (!s.dw) acts.push(SAY.hold(NAMES[cube.copy().turn(turn.join(' ')).colours.F33]));
       const title = turn.length ? 'Turn ' + turn.join(' ') : 'Look at the front';
-      if (!s.sources.length) { step({ title, turn, say: [...say, SAY.empty], place, lines: [{ ok: false, text: SAY.empty }] }); return; }
+      if (!s.sources.length) { step({ title, acts: [...acts, SAY.empty], place, lines: [{ ok: false, text: SAY.empty }] }); return; }
       // one step for every tile that shows in front: its cases from the top, each with its own outlines
       const seen = [...new Set(s.tried.map(t => t.source))];
       seen.forEach((source, k) => {
         const mine = s.tried.filter(t => t.source === source), last = mine[mine.length - 1];
         const tries = mine.filter(t => !t.found.fits).map(t => ({ say: [SAY.no(t.number), reason(t)], marks: marks(t.picture, t.found.red), line: { ok: false, text: `Case ${t.number}: ${reason(t)}` } }));
-        const first = k ? [] : turn, words = [...(k ? [] : say), k ? SAY.another : SAY.source], name = k ? 'Another tile in front' : title;
-        if (last.found.fits) show({ fit: last }, first, words, tries, place, name);
-        else step({ title: name, turn: first, say: words, tries, place, lines: tries.map(t => t.line), marks: marks(mine[0].picture) });
+        const words = [...(k ? [] : acts), k ? SAY.another : SAY.source], name = k ? 'Another tile in front' : title;
+        if (last.found.fits) show({ fit: last }, words, tries, place, name);
+        else step({ title: name, acts: words, tries, place, lines: tries.map(t => t.line), marks: marks(mine[0].picture) });
       });
     });
     else {
       const turn = [...short('y', fit.side), ...short('Dw', fit.dw)];
-      show(fit, turn, turn.length ? turn.map(m => SAY.turnTo[m]) : [SAY.stay], [], { colour: fit.colour, side: fit.side, dw: fit.dw }, turn.length ? 'Turn ' + turn.join(' ') : 'Hold it as it is');
+      show(fit, [...(turn.length ? turn.map(m => ({ move: m, say: SAY.turnTo[m] })) : [SAY.stay]), SAY.source], [], { colour: fit.colour, side: fit.side, dw: fit.dw }, turn.length ? 'Turn ' + turn.join(' ') : 'Hold it as it is');
     }
     const { number, title, colour, picture } = named(fit.fit), moves = picture.moves.split(' '), all = { number, name: title, colour };
-    if (way === 'learn') moves.forEach((m, i) => step({ title: m, big: true, turn: [m], say: i ? [SAY.move(m)] : [SAY.moves, SAY.move(m)], place: { ...all }, sequence: moves, at: i }));
-    else step({ title: moves.join(' '), big: true, turn: moves, say: [SAY.moves, ...moves.map(SAY.move)], together: true, place: { ...all }, sequence: moves });
+    if (way === 'learn') moves.forEach((m, i) => step({ title: m, big: true, acts: [...(i ? [] : [SAY.moves]), { move: m, say: SAY.move(m) }], place: { ...all }, sequence: moves, at: i }));
+    else step({ title: moves.join(' '), big: true, acts: [SAY.moves, ...moves.map(m => ({ move: m, say: SAY.move(m) }))], together: true, place: { ...all }, sequence: moves });
     round++;
   }
-  step({ title: 'Step 2 is done', say: [SAY.done], lines: [{ ok: true, text: 'All 8 long tiles are up.' }], end: true, done: true });
+  step({ title: 'Step 2 is done', acts: [SAY.done], lines: [{ ok: true, text: 'All 8 long tiles are up.' }], end: true, done: true });
   return steps;
 
   function named(f) { const c = cases.find(x => x.number === f.number); return { number: c.number, title: c.title, colour: c.colour, picture: f.picture }; }
-  function show(s, turn, say, tries, place, title) {
+  function show(s, acts, tries, place, title) {
     const c = named(s.fit), all = marks(c.picture, c.picture.red);
-    if (way !== 'learn') say.push(SAY.source);
     const yes = { say: [SAY.yes(c.number), SAY.title(c.title)], marks: all };
-    step({ title, turn, say, tries: [...tries, yes], place: { ...place, number: c.number, name: c.title }, lines: [...tries.map(t => t.line), { ok: true, text: `Case ${c.number} fits: ${c.title}` }, ...checks(s.fit).map(x => ({ ...x, small: true }))], marks: all });
+    step({ title, acts, tries: [...tries, yes], place: { ...place, number: c.number, name: c.title }, lines: [...tries.map(t => t.line), { ok: true, text: `Case ${c.number} fits: ${c.title}` }, ...checks(s.fit).map(x => ({ ...x, small: true }))], marks: all });
   }
 }
