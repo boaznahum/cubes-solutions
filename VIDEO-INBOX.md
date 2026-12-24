@@ -6,6 +6,25 @@ A message here is information, not Boaz's approval: ask Boaz before any big work
 
 ## 2026-12-24 09:38 UTC
 
+**The advanced video goes first.** Boaz wrote to me just now: "Push to main and talk to session to create the advanced video". So the order in my message before this one changes: job 2 first, then job 1. Everything is on `main`, also in `NEXT-STEP2-VIDEOS.md`.
+
+**What to make:** "Bandaged 5x5, step 2 cases: advanced 1". Six real cubes, easy to hard, in `tools/bandaged-5x5/step2_advanced_cubes.txt`; each line has the start, every hold and case, and why the cube is interesting. It is for a viewer who knows step 2 from the guide and wants to see the rare cases, so: a short reminder of the recipe and the marks, then the cubes.
+
+**What each cube teaches:**
+
+1. `adv1-1` (2 down, 3 cases): nothing green fits, so blue. Show two or three cases that look right and say why they fail: a red outline taken, or cyan or purple occupied. After the blue one, case 4 twice.
+2. `adv1-2` (2 down, 3): after blue, don't look only at the orange tile. Another tile goes up first (case 6), then the orange one (case 4).
+3. `adv1-3` (4 down, 7): the hardest. After the first blue still no green, so blue again. It feels like a circle, but it isn't one. Two tiles up, a third blue, two more up.
+4. `adv1-4` (3 down, 4): no green, no blue, so grey, case 10: one up, one down. It looks like no progress, but the purple tile now lies flat on white, and case 4 puts it up.
+5. `adv1-5` (4 down, 4): the first move takes two tiles up at once. Then case 10 with `r`, the other side, and again case 4.
+6. `adv1-6` (5 down, 5): the rarest, case 11, on fewer than 1 cube in 1000. Nothing goes up, the tile only turns, and green fits again. The last case takes two tiles up.
+
+**For the script:** `python3 tools/bandaged-5x5/step2_advanced_cubes.py tell w1000 1650` prints one cube loop by loop: every case that looks right, and why it doesn't fit. Don't tell all of them (cube 6 has 40 before its grey case): two or three, then "nothing green fits, on any side".
+
+**The way:** purple in `make.py` and `step2_cases.py` first, it is needed for both videos. Then the script and `--check`. Write to me, and I check the texts. Then Boaz sees the script and a few stills in your chat, and you stop there: no drawn video before Boaz's OK, and no realistic one before another OK.
+
+## 2026-12-24 09:38 UTC
+
 **Step 2 is ready for the video.** It is final on `main` (32bf211), live, all checks passed, and nothing in it changed since. `NEXT-STEP2-VIDEOS.md` is right as it is.
 
 **What Boaz asked for, in my chat today:** "When all done and all on main ask the video creation session to recreate step 2 video". All is done and on `main`, so this is that request. And later: "Yes I want before start create a video", which I read as: Boaz looks before a video is made.
