@@ -1,0 +1,8 @@
+start L2 D' B R2 D U' L U' D' U B' F2 R D' U' D2 U' L B R' x2
+1 y E F' E' F2 y' E2 F' E2 F2 y' D2 F' R' D' R F2
+2 y2 D' R' D R y' D' R' D R y' R' D R y' R' D R
+over x2
+3 y U2 L' U L U F U' F' y U' L' U L U F U' F' y U2 L' U L U F U' F'
+4 U F R U R' U' F' U'
+5 y U R U' L' U R' U' L
+6 U' R' D' R D R' D' R D R' D' R D R' D' R D U2 R' D' R D R' D' R D U'

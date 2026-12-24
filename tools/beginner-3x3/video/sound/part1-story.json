@@ -1,0 +1,19 @@
+{
+"Hello, and welcome!|This is the 3x3 cube, and here we learn to solve it.": 5.6,
+"Mixed up, it looks like this.|We bring it back one layer at a time.": 4.525,
+"Each face has a centre. It tells you|the colour of that face.": 4.1,
+"Edges have two colours.": 2.15,
+"Corners have three.": 1.85,
+"First the white layer, then the middle layer,|and last the yellow layer.": 4.45,
+"First we go quickly over the main steps.|Then we go slowly through each one.": 5.2,
+"We start from a scramble,|with the white centre on top.": 3.65,
+"Goal: a white cross on top. The side of each edge|matches its centre. Grey pieces don't matter yet.": 7.0,
+"Goal: the four white corners in place.|Then the whole white layer is done.": 4.975,
+"We turn the cube over: yellow on top.|It stays that way to the end.": 4.725,
+"Goal: the four edges of the middle layer.|The white layer stays solved.": 4.675,
+"Goal: a yellow cross on top.|The side of each edge matches its centre.": 5.15,
+"Goal: each yellow corner in its own place.|It may still be turned the wrong way.": 5.1,
+"Goal: the whole cube solved.|We turn each corner until yellow is on top.": 5.25,
+"On the way the lower layers look broken.|That's fine: they come back at the end.": 5.2,
+"That is the whole story.|Now we go slowly, step by step.": 4.225
+}

@@ -2,4 +2,7 @@ __pycache__/
 tools/*/out/
 .solve-cache.json
 guides/bandaged-5x5/progress.txt
+.claude/scheduled_tasks.lock
 *.tmp.*
+# videos are kept in Google Drive, never in git (Boaz, 2026-12-23)
+*.mp4

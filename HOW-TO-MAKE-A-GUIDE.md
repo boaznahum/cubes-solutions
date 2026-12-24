@@ -1,0 +1,214 @@
+# How to make a cube guide
+
+Everything needed for one puzzle, from the first look to the videos: the story, the page, the pictures, the cheat sheets, the videos, the two languages, the files. It holds for every puzzle. What is true for one puzzle only is in that puzzle's `README.md`.
+
+- **The rules are here, and only here.** [`CLAUDE.md`](CLAUDE.md), which every session loads by itself, holds only what must never be missed and points here. A new rule from Boaz goes in this file, with its date. If the two ever disagree, tell Boaz; don't pick one.
+- What each guide still lacks: [`TODO.md`](TODO.md). Folders and the site: [`README.md`](README.md).
+- Good examples: step pages, Five Axis 5x5 and bandaged 5x5; realistic pictures, bandaged 5x5 and beginner 3x3; videos, beginner 3x3.
+
+## 1. How we work
+
+1. **Ask where the method comes from.** Every source is credited by name with a link.
+2. **Story first** (section 2). Boaz agrees to it before any step is written.
+3. **One step at a time:** model, text, pictures, checks, then show it.
+4. **Preview or push?** When a visible change is ready and checked, ask Boaz with buttons. He decides each time.
+5. **A question is not an order.** When Boaz asks or discusses, answer in short; change things when he says so.
+6. **Order:** guide, cheat sheets, realistic pictures, videos. The cheat sheet waits until the guide is finished; the videos wait until the guide is final and on `main`.
+7. **No session leaves a script behind** (Boaz, 2026-12-21). Every script written for the work (searches, tests, figure or screenshot helpers) goes in `tools/<guide>/`, shared ones in `tools/`, from the start. It imports the guide's `model.py`, never a copy, opens with a docstring (what it is for, how to run it), and is committed with the work that used it. The scratch folder is only for output. A Stop hook runs `tools/scratch-scripts-check.py` and stops the session until this is right. Videos never go in git.
+8. Keep it simple: the fewest buttons, options and patterns to remember.
+
+## 2. The story
+
+Before any step in detail, write the story of the whole solution, and put it on the page:
+
+- the steps in order; for each: what it **starts from**, its **goal**, and whether a **parity case** can come up;
+- why it is done this way ("the left and right edges are the store").
+
+How to split it:
+
+- One step = one goal the reader can see on the puzzle. A big step gets sub-steps (1a, 1b), each with its own goal.
+- The first layer is built on top, as in the 3x3 beginner method, with the other layer as the store. Then the puzzle is turned over for the last layer. If a source builds it at the bottom, turn its sequences over (and mirror them), and check them on the model.
+- If the reader works with the puzzle turned, give the sequences named for that hold.
+- Related cases are one pattern, not a list: say what links them (the same sequence backwards, a mirror).
+- **The order on the page is the order to try** (Boaz, 2026-12-24): put the easiest case first, so that the reader only goes from top to bottom and has no order to remember.
+- **Test:** could a script that has only this page, and no model, solve the puzzle? Every condition must be something the reader can see on the puzzle. "Only when nothing else goes" is not.
+
+## 3. The guide page
+
+One folder per puzzle in `guides/`: `index.html`, `README.md`, `model.py`, `figures.py`, `img/`, `cheat-sheet.html`, `cheat-sheet-bw.html`. Copy the frame from `guides/star-square-1/index.html`.
+
+From top to bottom:
+
+1. Crumb line, with the "Cheat sheet" and "B&W cheat" buttons.
+2. Title, and right under it the credit: every video, web page, book or person the guide is built on, by name (never "the PDF"), with a link. A Sources section at the end can add detail but doesn't replace it.
+3. A few lines: what this puzzle is. A photo with its background removed.
+4. The contents box, with every section and sub-section.
+5. The cheat sheet section.
+6. The notation, then the story, then the steps.
+7. Sources. One plain line for a real assumption ("This page assumes ...").
+8. Boaz's contact line.
+
+Each step and sub-step, in this order:
+
+1. **Goal:** what the puzzle looks like when it is done.
+2. **Matters / Doesn't matter:** two short lines.
+3. **The goal picture.**
+4. **The cases:** each one before → after, with its moves in the picture.
+5. **The recipe,** with the moves written out in full on every line that uses them.
+6. `↑ Contents`. On a phone never more than 2 screens between two of these links.
+
+The words:
+
+- Short sentences, plain words, the answer first.
+- Introduce a sequence where it is used. No "tools" section, no "do Algorithm 1".
+- Wherever `y` is used, say there what it does: turn the whole cube like `U`, so the right face comes to the front.
+- No text about the computer model, how something was checked, or Boaz. Status such as "not tried on the real puzzle" goes in the folder's `README.md`, and so does every assumption (piece shapes, turn angles). The credit links and the contact line stay.
+- No over-claiming. Use the notation the page defines.
+
+**Nothing goes on a page before the model has checked it:** every sequence is in the `CHECKS` table of `model.py`, and `python3 model.py` passes.
+
+**The frame, exactly:**
+
+- Contents: `<nav class="toc-box" id="contents">` with `<h2 id="contents-title">Contents</h2>` and `<ol class="toc">`; sub-sections in a nested `<ol>`. Every `<h2>` and `<h3>` has an `id`. Update it with every section added, renamed or removed.
+- Back link: `<p class="back"><a href="#contents">↑ Contents</a></p>` at the end of every section and sub-section, and more inside long ones. `tools/contents-links.js` measures the 2 screens. Put an extra one at a natural break: before a heading, before "How:" or a sequence, or between rows of a picture grid (close the `<div class="grid2">`, open a new one, two pictures per row). Never between a picture and its player, nor within a third of a screen of another link. Only one item that is itself taller than 2 screens may leave a bigger gap.
+- Contact line, last in `<main>`, on the menu too: `<footer class="contact">Questions or corrections: <a href="mailto:boaznahum2@gmail.com">boaznahum2@gmail.com</a></footer>`
+- Plain HTML with `guides/assets/style.css`: no build step, no scripts from other sites. Our own are fine (`assets/player.js`, `assets/zoom.js`, and `anim.js`, which `figures.py` writes; never edit it by hand). The page must make sense without them: every animation has a still picture beside it, and players don't print. Print styles and "Page N of M" come from `style.css`.
+- In `<head>`: `<meta name="description">` and an absolute `<link rel="canonical">`. Every page, sub-pages and sheets too, is in `sitemap.xml`; change it when a page is renamed or removed. Never delete `googlec6abcc18119706a3.html` (Google's ownership check).
+
+## 4. The pictures
+
+**Drawn from the model** by `figures.py`, never by hand. When a picture changes, raise the `?v=` on its links.
+
+- **View:** always from the front and right, a little above. "front" is written under the front face. Never a mirrored view.
+- **Grey = the piece doesn't matter. Colour = it matters:** it is already solved, or it is being worked on now. Example: for the cross on top, the corners are grey. Only the last goal looks solved.
+- **Show it, don't describe it:** a picture of what a sequence does, never a table or arrows in words.
+- **Every step and sub-step with a goal has its own goal picture,** and it shows what matters and what doesn't.
+- **Before → after:** starts from the problem, ends in order, the moves in the picture next to the arrow. The text may repeat them, but never only the text.
+- **Make it stand out:** a thick outline on the pieces that moved (not on those that only rode along with a layer), orange for the one piece or pair to follow.
+- **Arrows are a must where the movement is hard to see** (a piece crossing the puzzle, a cycle of look-alike pieces): from each piece to where it goes, on the before picture. Draw a cycle where it shows best, e.g. the top from above with its side rows folded out.
+- **Bring the moving piece to the front** first (`Dw`, `D2`), and use moves on faces the reader sees.
+- **Draw the puzzle as the reader holds it.** To look at the bottom, the reader tips the top away: left stays left, and on a prism the bottom's front corner points up. Say how to turn it. A hidden face drawn beside the puzzle has its front edge marked "front edge".
+- **Hidden faces:** suggest shadow faces (the hidden face floats beside the puzzle, seen through it), as in the bandaged 5x5. Not all cases fit: show Boaz before and after, and change it only when he approves.
+- The text and its picture show the same hold and the same pieces.
+- Light and dark mode, and phone width. Dark colours go in `@media screen and (prefers-color-scheme: dark)` in `figures.py`, never without `screen`, so that printed pictures stay dark on white.
+- **`?v=`:** e.g. `img/goal4.svg?v=1218c`. Phones keep the old picture for 10 minutes otherwise.
+
+**Photos** have their background removed: `rembg` (`pip install rembg onnxruntime`, model `isnet-general-use`), PNG in `img/`, at most 800 px on the long side, "background removed" in the caption. Look at the result. If a box stays or a part of the puzzle is gone, don't patch it by hand: ask Boaz for a photo on a plain background with nothing else in the frame.
+
+**Realistic pictures: every guide gets them,** after its drawn pictures are final. `real3d_guide.py` uses the same `figures.py`, but Blender draws the cube; arrows, outlines and moves stay where they were.
+
+- Copy `tools/beginner-3x3/real3d_guide.py` (or the 5x5's) to `tools/<guide>/`, and fit the look to photos of Boaz's own puzzle. Another shape needs its own Blender drawing.
+- Start with one step as a sample.
+- From then on run `real3d_guide.py` **instead of** `figures.py`: `figures.py` alone would put the flat pictures back.
+
+## 5. The cheat sheets
+
+For someone who only wants to remember the sequences: pictures in a grid, the moves, one short line per step.
+
+- **Two for every guide:** colour (`cheat-sheet.html`) and black-and-white (`cheat-sheet-bw.html`), linked to each other. Boaz prints in black and white.
+- **One page,** on A4 and Letter with 15 mm margins (`tools/cheat-sheet-fit.js` measures it). Doesn't fit: cut the sources, then text, and only then make pictures smaller. A sheet that fits may keep its sources.
+- **More pages only where Boaz said so,** with `<meta name="print-pages" content="2">`: both sheets of the Five Axis 5x5 and of the Five Axis 3x3 (2), the bandaged 5x5 (4, first version).
+- One picture with arrows and the moves may replace before → after to save space. The guide keeps before → after.
+- `body class="cheat"`, `../assets/zoom.js` (a tap shows a picture full screen), and the Print button in its crumb line: `<button type="button" class="print-btn" onclick="window.print()">Print</button>`. The guide itself has no Print button.
+- **The guide links it in three places:** the crumb line (`<a class="print-btn" href="cheat-sheet.html">Cheat sheet</a>`, with "B&W cheat" before it in the HTML, so it shows to its right), `<h2 id="cheat-sheet">` right after the contents box, and the first line of the contents.
+- **Black-and-white:** no colours at all. A piece that matters has its colour's letter; one that doesn't is light grey with no letter. One big "before" picture for each sequence, with arrows on it and the moves above. Swaps go round the outside; the arrows of a 3-cycle all bow outward.
+- It is made from the colour sheet: `bw_sheet.py`, as in `guides/shengshou-five-axis-5x5/`.
+
+## 6. The videos
+
+Tools, scripts and texts: `tools/<guide>/video/`, on `main`. All the principles: [`PRINCIPLES.md`](tools/bandaged-5x5/video/PRINCIPLES.md). The commands: the READMEs of the [3x3](tools/beginner-3x3/video/README.md) and the [5x5](tools/bandaged-5x5/video/README.md). For a new cube, copy the 3x3 folder.
+
+**The split:** part 1 is the story: every step's goal, then a quick solve. Then one slow video per step. Then all parts joined into one full video. Same steps, names and sequences as the guide, and one real solve through all of it.
+
+**In the picture:**
+
+- Grey and colour as in the guide, in the story and in the step videos.
+- **Pink outline** = the pieces to look at now. (Finished videos change only when they are made again.)
+- For each case: first the guide's picture and how to recognise it, then the turns.
+- The cube never jumps. Whole-cube turns are slow, and said in words.
+
+**The order of work:**
+
+1. The script: a small text file Boaz can edit himself.
+2. `make.py SCRIPT --check` checks every move; `stills.py` shows every scene in seconds.
+3. The drawn video. Boaz approves the story here.
+4. The realistic video: same script, voice and timing. Drawn here or on Boaz's Windows computer (`make_real_pc.py`; the session there starts with the skill `video-server`), never on GitHub Actions. A short sample first.
+5. The Hebrew voice, one sound file per video (section 7). A video isn't finished without it (Boaz, 2026-12-24).
+6. The files of section 8.
+
+## 7. English and Hebrew
+
+| | English | Hebrew |
+|---|---|---|
+| Title, description, tags | yes | yes |
+| Subtitles | `.srt` | `.ytt`, because YouTube puts a Hebrew `.srt` on the left |
+| Voice, new videos (Boaz, 2026-12-24) | Umbriel, a man (Google): `voice Umbriel` in the script | Umbriel too: a sound file of its own, `.m4a`, for YouTube's Hebrew audio track |
+| Voice, videos finished before that; they stay as they are for now | `af_heart`, a woman | Kore, a woman |
+
+- One text for voice and subtitles: the voice reads the subtitles.
+- **Every video needs both voices, and the voices are made on Boaz's computer** (Boaz, 2026-12-24), by the session `video-creation-hw-server`:
+  - English: `voice.py`, through `make.py`. Works there; how: `tools/local-machine-remote-control/STATE.md`.
+  - Hebrew: `tools/bandaged-5x5/video/voice_he.py VIDEO.mp4 HEBREW.srt OUT.m4a --voice Umbriel`, for every cube. The Google key it needs is on Boaz's computer since 2026-12-24 (how to run it there: `tools/local-machine-remote-control/STATE.md`), and in the cloud. The key is never in git, in Drive or in a chat.
+- New words or new timing in a video: make its Hebrew voice again too, also the full video's.
+- The Hebrew description is the whole one: links, chapters, moves.
+- Hebrew words: slot = משבצת, case = מקרה, source = מקור, recipe = מתכון.
+- `tools/srt_to_ytt.py` makes the `.ytt`; `tools/youtube_description_he.py` makes the Hebrew description. Check the subtitles on the normal YouTube page, not in the Studio preview.
+
+## 8. The files that come with each video
+
+**Whatever must not be lost is in git or in Google Drive, never only on a computer** (Boaz, 2026-12-24). Text, scripts and tools: git. Videos and other big files: Drive.
+
+On Boaz's computer everything for the cubes is in one folder, `D:\dev\code\python\cube-solutions` (Boaz, 2026-12-24): the repository, its worktrees, and `not-worktrees/` for all that isn't git, sorted by cube too (`video-output/<guide>/`). Nothing is put elsewhere on the disk. What takes long to make again also gets a backup in Drive, in `Needed by the tools, keep`; many small files as one zip.
+
+Drive is sorted by cube, and Boaz must see at once what to upload (Boaz, 2026-12-24). The main folder is `Puzzles/Cubic-Solvig/My-Videos-ai`:
+
+```
+<cube>/For YouTube/<video>/          one folder per video, e.g. "1 The story": only the final files of the table below
+<cube>/Temp, not for YouTube/        everything else: old versions, photos, trials
+    Needed by the tools, keep/       what a new video is made from (the 5x5's drawn videos with the voice); don't delete
+```
+
+- A file's name starts with its video's: `1 The story.mp4`, `1 The story, English text.txt`, `..., English subtitles.srt`, `..., Hebrew text.txt`, `..., Hebrew subtitles.ytt`, `..., Hebrew voice.m4a`, `..., thumbnail.png`.
+- One version of each file. A new one replaces the old one; no "(new)" or "(1)" in a name. Not final yet: it goes in Temp.
+- `python tools/drive_videos.py` (on Boaz's computer) says what is missing; with `restore` it brings the videos back to a new folder. Run it after every change in Drive. A new cube is added to its list.
+
+| File | How many |
+|---|---|
+| The video, `.mp4` | one |
+| English text, `.txt`: title, description with links and chapters, tags | one per video |
+| Hebrew text, `.txt`: the same | one per video |
+| English subtitles, `.srt` | one per video |
+| Hebrew subtitles, `.ytt` | one per video |
+| Thumbnail | one per video |
+| Hebrew voice, `.m4a` | one per video |
+
+- Five parts = five text files. When they are joined into one video, their texts are joined into one file too.
+- Tags: commas between them, no `#`, at most 500 characters for both languages together.
+- The Drive connection takes files up to about 7 MB, so the videos are copied there on Boaz's Windows computer (by Boaz, or by the session that works there: `tools/local-machine-remote-control/STATE.md`).
+- When a step changes, the full video changes too: join it again, and make its subtitles and chapter times again, in both languages.
+- Nothing is uploaded, and no video goes on the website, before Boaz says so.
+
+## 9. Checklist for a new cube
+
+- [ ] Photos and the source of the method, from Boaz
+- [ ] The story, agreed
+- [ ] `model.py`, with every sequence in `CHECKS`
+- [ ] Every step: goal, matters / doesn't matter, goal picture, cases, recipe
+- [ ] Menu line and `img/icon.svg`, row in `README.md`, `sitemap.xml`, description and canonical link
+- [ ] Shadow faces suggested where something is hidden
+- [ ] Colour and black-and-white cheat sheets
+- [ ] Realistic pictures
+- [ ] Videos: story, steps, full, each with the files of section 8, the Hebrew voice too
+
+Checks before every push:
+
+```
+cd guides/<puzzle> && python3 model.py
+python3 tools/guide-check.py
+python3 tools/guide-rules-check.py <puzzle>
+export NODE_PATH=$(npm root -g)
+node tools/contents-links.js
+node tools/cheat-sheet-fit.js
+```
+
+Then ask: preview or push? After a push, look at the live page.

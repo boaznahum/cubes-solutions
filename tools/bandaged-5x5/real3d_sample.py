@@ -2,7 +2,7 @@
 create a version of image realistic cube, can you create a sample of the guide with it").
 
 Each step 2 list picture (model.STEP2_LIST) is drawn again with the video session's Blender cube
-(tools/bandaged-5x5/video/real3d.py, on branch claude/affectionate-shannon-ic7x4a): the cube before, big, the
+(tools/bandaged-5x5/video/real3d.py): the cube before, big, the
 moves and an arrow, the cube after, small. As in the guide's own pictures, pieces that don't matter yet are grey
 and the tiles the moves take somewhere have an orange rim. As there too (Boaz, 2026-12-22: "a lot of stuff is
 missing ... the red blockers, the cyan targets and the shadow"): the left, back and bottom faces float out from the
@@ -11,8 +11,7 @@ moves and cyan outlines on the empty places, put on the picture through Blender'
 this guide's model.py (on main).
 
     pip install bpy                    # Blender as a Python package (Python 3.13)
-    git worktree add /tmp/vid origin/claude/affectionate-shannon-ic7x4a
-    python3 tools/bandaged-5x5/real3d_sample.py /tmp/vid/tools/bandaged-5x5/video OUTDIR [samples] [only]
+    python3 tools/bandaged-5x5/real3d_sample.py tools/bandaged-5x5/video OUTDIR [samples] [only]
 
 Writes OUTDIR/s2l-<num>-<id>.jpg (about 40 s each on 4 processors at 36 samples) and OUTDIR/index.html: the
 guide's page with step 2's pictures swapped for these (the rest of the page left out). only: one id, to try;

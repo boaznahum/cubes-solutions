@@ -43,7 +43,7 @@ Needs Python with Pillow (`pip install pillow`) and `ffmpeg`. Every turn is chec
 | `show cube L-left y'`, `show tiles F12 F22 blue; ...` | a real cube after these turns; a cube ready for step 2, from its 8 long tiles |
 | `card TEXT\|TEXT` | an opening: big words beside the cube, in place of the title; `card off` takes it away |
 | `note TEXT` | a small blue line above the subtitle, e.g. a link; `note` alone takes it away |
-| `voice af_heart` | who speaks (first line of the script); leave it out for no voice |
+| `voice Umbriel` | who speaks (first line of the script; `af_heart` in the videos until 2026-12-24); leave it out for no voice |
 
 `solve.txt` is one whole solve, a line per step, following the guide with only its sequences. `python3 solve.py 21` writes it for another scramble.
 
@@ -52,6 +52,13 @@ Voice: the script's `voice` line, or `--voice am_michael` to try another (see `v
 Two helpers: `python3 check_video.py X.mp4 sheet.png` checks the drawing and puts the whole video on one picture; `python3 pick_scramble.py 300` lists the scrambles with the shortest solves.
 
 The ideas behind the video, and how to use this for another cube: [`PRINCIPLES.md`](PRINCIPLES.md).
+
+## Where the videos are
+
+The tools, scripts and texts are here, on `main` (since 2026-12-23). **The videos are not in git: they are kept in Google Drive**
+(Boaz, 2026-12-23), and git ignores `*.mp4`. A tool that needs a finished video looks for it beside its script (`--old-sound` and
+`make_real_pc.py` take the sound of the drawn `PART.mp4`): `python tools/drive_videos.py restore` brings them all from Drive, or make it again with `make.py`. The videos made
+until 2026-12-23 are also on the old branch: `git show origin/claude/affectionate-shannon-ic7x4a:tools/bandaged-5x5/video/PART.mp4 > PART.mp4`.
 
 ## The plan (Boaz, 2026-12-21)
 
@@ -71,8 +78,8 @@ The ideas behind the video, and how to use this for another cube: [`PRINCIPLES.m
 - **YouTube thumbnails**: `python3 thumb.py CUBES_DIR thumbnails` makes all ten in `thumbnails/` (0 full video, 1 story, 2 to 9 the steps): the realistic cube before and after the step, the step's name in orange.
 - **To do, maybe, not now (Boaz, 2026-12-22)**: the same realistic pictures for the guide page, from the guide's model.
 - **Done in step 2, still open for `my_cube.py` (Boaz, 2026-12-22, after the video of a real scan)**: the video names "Picture 1" before showing it, and shows the picture only once the cube already matches. The hard part is seeing *which* picture fits. So: show the guide's picture first, then how to recognise it on your cube (which tile, which empty place, what turns bring them there), then turn. The first real scan worked (one tile left down). His work phone blocks github.com in the browser and the app doesn't show the file; this container can't download it either (blob host), but the run's log has the tiles: make the video here with `my_cube.py --tiles` and send it in the chat.
-- **From a phone**: the tap page (`tap-page.html`, written by `python3 tap_page.py` from `tap-page.template.html`; private copy: https://claude.ai/artifact/RGXmXBnnRnc4WgvWjpCWxu) gives the 8 tiles as one line, from six photos, one per face, in any order and any way round (read in the browser, nothing is sent), or by tapping. Boaz has a Fly.io account and asked about one link for everything (photos in, video out): not now (2026-12-22). The workflow `.github/workflows/cube-video.yml` (Actions, "Cube video", Run workflow) takes that line, runs `my_cube.py --tiles` on GitHub's runner and keeps the mp4 14 days as an artifact. The workflow file is on `main` (GitHub needs that for the button); it checks out this branch for the tools: change its `ref` when they move to `main`. Check the page: `python3 tap_page_photos.py DIR 100` draws test photos, `tap_page_check.js OUT DIR` reads them (2026-12-22: 54 of 54 right, 6 of 6 with a face twice told); `tap_page_real.js` reads one face of a real photo (25 of 25 squares; a whole real cube not tried yet).
-- **Voice**: `af_heart` (a woman), chosen by Boaz 2026-12-21.
+- **From a phone**: the tap page (`tap-page.html`, written by `python3 tap_page.py` from `tap-page.template.html`; private copy: https://claude.ai/artifact/RGXmXBnnRnc4WgvWjpCWxu) gives the 8 tiles as one line, from six photos, one per face, in any order and any way round (read in the browser, nothing is sent), or by tapping. Boaz has a Fly.io account and asked about one link for everything (photos in, video out): not now (2026-12-22). Paste that line into a session, which runs `my_cube.py --tiles`. The "Cube video" button on GitHub Actions was removed (Boaz, 2026-12-23: no videos drawn there). Check the page: `python3 tap_page_photos.py DIR 100` draws test photos, `tap_page_check.js OUT DIR` reads them (2026-12-22: 54 of 54 right, 6 of 6 with a face twice told); `tap_page_real.js` reads one face of a real photo (25 of 25 squares; a whole real cube not tried yet).
+- **Voice**: Umbriel (a man, Google), in English and Hebrew, for new videos, chosen by Boaz 2026-12-24. The finished videos have `af_heart` and, in Hebrew, Kore; they stay so for now.
 - **Transcript**, later (Boaz asked 2026-12-21, not now): made by `make.py` from the script's `text` and `do` lines, with their times.
 
 Not on the website yet.
@@ -81,8 +88,8 @@ Not on the website yet.
 
 `python3 youtube.py OUTDIR` writes, for each part, one text file (title, description with links and chapters, tags, script)
 and the subtitles (`.srt`, upload "With timing"). `python3 youtube.py OUTDIR full` joins the nine videos into one, with
-its own text and subtitles. The text and subtitle files are kept in Google Drive, in Puzzles / Cubic-Solvig /
-Bandaged Cube. The videos are saved there by hand: the Drive connection takes files up to about 7 MB.
+its own text and subtitles. All the files are kept in Google Drive, `My-Videos-ai/Bandaged Cube/For YouTube`,
+one folder per video (names: `HOW-TO-MAKE-A-GUIDE.md`, section 8). The Drive connection takes files up to about 7 MB: the videos are copied on Boaz's computer.
 
 Every title-and-description file that goes to Drive also has a `TAGS` part (the words for YouTube's Tags box, with commas
 between them), and its name ends in `.txt` (Boaz, 2026-12-23). The scripts write it; the words are `VIDEO_TAGS` in `youtube.py`.
@@ -95,8 +102,10 @@ by Boaz, 2026-12-22. It stops when an English line has no Hebrew.
 The 3x3: `python3 tools/youtube_description_he.py ENGLISH.txt tools/beginner-3x3/video/description-he.txt HEBREW.txt`.
 Any other `.srt`: `python3 tools/srt_to_ytt.py IN.srt OUT.ytt`.
 
-Hebrew voice (Kore, a woman; sound files made for all the 3x3 and 5x5 videos, 2026-12-23, `OUT.m4a`; a sentence too long for its time is said shorter, in `SHORTER`): `voice_he.py` reads the Hebrew subtitles with Google Cloud
+Hebrew voice (every video needs it; Boaz, 2026-12-24): Umbriel for new videos; sound files with Kore made for all the 3x3 and 5x5 videos, 2026-12-23
+(`OUT.m4a`; a sentence too long for its time is said shorter, in `SHORTER`). `voice_he.py` reads the Hebrew subtitles with Google Cloud
 Text-to-Speech, each at its own time, so the pictures stay as they are. Its docstring says how, and where the key is kept.
+To compare all 38 Hebrew voices: `voice_he_samples.py OUTDIR`; its samples are in Drive, `Bandaged Cube/Temp, not for YouTube/Hebrew voice samples` (2026-12-24).
 
 To upload Hebrew subtitles: YouTube Studio, the video, Languages, Hebrew; delete the old subtitles; Upload file, With timing,
 the `.ytt`; Publish. Check on the normal YouTube page: the Studio preview doesn't show the alignment.
@@ -114,6 +123,6 @@ Both scripts take `--real` for the realistic videos: the text and subtitles are 
 2. The whole step is shown on other cubes than the one of `solve.txt`, so the other parts keep their pictures. Don't say "the cube we started with".
 3. The full video: `python3 youtube.py OUTDIR full --real` joins the parts and writes its text; `join_check.py --real` compares every frame.
 4. **All** its subtitles again, in both languages, and the chapter times: everything after the changed part moves. `python3 full_shift_check.py OLD.srt NEW.srt NEW-Hebrew.srt` checks it. The other separate videos keep theirs.
-5. One version of each file in Drive. YouTube can't replace a video: upload again, set the old one private.
-6. Step 2 rules (Boaz): the recipe is the star; the guide's picture first, then the cube, then the turns; three checks, always "Cyan: free? Thin line: as drawn? Red: all empty?"; "opposite" is only the slot on the opposite face; they are cases, not pictures; say what `y` does where it first comes. In Hebrew: slot = משבצת, case = מקרה, source = מקור, recipe = מתכון.
+5. One version of each file in Drive, and the new drawn video in `Temp, not for YouTube/Needed by the tools, keep`; then `python tools/drive_videos.py`. YouTube can't replace a video: upload again, set the old one private.
+6. Step 2 rules (Boaz): the recipe is the star; the guide's picture first, then the cube, then the turns; three checks, always "Cyan: free? Purple: free? Red: all empty?" (since 2026-12-24; there is no thin line any more, in case 10 a tile stands in the purple slot); go through a tile's cases from the top; "opposite" is only the slot on the opposite face; they are cases, not pictures; say what `y` does where it first comes. In Hebrew: slot = משבצת, case = מקרה, source = מקור, recipe = מתכון.
 

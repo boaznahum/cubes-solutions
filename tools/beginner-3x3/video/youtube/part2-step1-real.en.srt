@@ -1,0 +1,206 @@
+1
+00:00:00,000 --> 00:00:04,383
+Step 1, slowly. We start from the same scramble.
+
+2
+00:00:04,433 --> 00:00:13,217
+F is the front face. F turns it clockwise.
+With a mark, it turns the other way.
+
+3
+00:00:13,267 --> 00:00:18,883
+With a 2, it makes half a turn.
+
+4
+00:00:18,933 --> 00:00:30,350
+R is the right face, U is up, and D is down.
+
+5
+00:00:30,400 --> 00:00:37,083
+E is the middle layer. Its front goes to the right.
+
+6
+00:00:37,133 --> 00:00:44,250
+y turns the whole cube.
+The right face comes to the front.
+
+7
+00:00:44,300 --> 00:00:46,883
+White centre on top.
+
+8
+00:00:46,933 --> 00:00:55,883
+Goal: a white cross on top.
+The side of each white edge matches its centre.
+
+9
+00:00:55,933 --> 00:01:05,117
+On the right, grey doesn't matter yet.
+On the left is the real cube. The four white edges have a pink outline.
+
+10
+00:01:05,167 --> 00:01:09,817
+We bring the four white edges to the top, one at a time.
+
+11
+00:01:09,867 --> 00:01:17,283
+First the white and blue edge.
+Turn the whole cube, until the blue centre is in front.
+
+12
+00:01:17,333 --> 00:01:23,017
+Here it is, already in place:
+white on top, and blue next to the blue centre.
+
+13
+00:01:23,067 --> 00:01:30,183
+Next, white and red. Red in front.
+Its place is at the top, in front.
+
+14
+00:01:30,233 --> 00:01:35,483
+Where is the edge? Not here, so look at the back.
+
+15
+00:01:35,533 --> 00:01:38,483
+Here it is, in the middle layer.
+
+16
+00:01:38,533 --> 00:01:43,950
+Red in front again. The edge is at the back now.
+
+17
+00:01:44,000 --> 00:01:50,883
+Turn the middle layer, until the edge is on the front face.
+
+18
+00:01:50,933 --> 00:01:57,050
+This is the picture: the edge is in the middle layer,
+on the left of the front face.
+
+19
+00:01:57,100 --> 00:02:01,683
+Its white side is on the left face, so we don't see it here.
+
+20
+00:02:01,733 --> 00:02:09,383
+Turn the front face, so that the edge goes down.
+From the left, that is the turn with the mark.
+
+21
+00:02:09,433 --> 00:02:17,183
+Now turn the middle layer back.
+Always do this, so that the centres are home again.
+
+22
+00:02:17,233 --> 00:02:23,917
+Now the edge is right under its place,
+and its white side faces down, where we don't see it.
+
+23
+00:02:23,967 --> 00:02:28,083
+Then half a turn brings it up.
+
+24
+00:02:28,133 --> 00:02:32,017
+White and red is in place.
+
+25
+00:02:32,067 --> 00:02:37,117
+Next, white and green. Green in front.
+
+26
+00:02:37,167 --> 00:02:41,850
+The edge is in the middle layer, on the right face, at the back.
+
+27
+00:02:41,900 --> 00:02:46,950
+Bring it to the front face.
+
+28
+00:02:47,000 --> 00:02:51,450
+The same picture again: in the middle layer, on the left.
+
+29
+00:02:51,500 --> 00:02:57,550
+Down, and the middle layer back.
+
+30
+00:02:57,600 --> 00:03:03,550
+Under its place, white facing down. So, half a turn.
+
+31
+00:03:03,600 --> 00:03:07,417
+Three edges are in place.
+
+32
+00:03:07,467 --> 00:03:13,150
+The last one: white and orange. Orange in front.
+
+33
+00:03:13,200 --> 00:03:21,550
+It is at the bottom, at the back. Turn the bottom,
+until the edge is under its place.
+
+34
+00:03:21,600 --> 00:03:25,217
+Now white faces the front, not down.
+
+35
+00:03:25,267 --> 00:03:37,217
+Half a turn would bring it up the wrong way round.
+So here we need these five moves.
+
+36
+00:03:37,367 --> 00:03:45,583
+The edge goes to the side, down, back under its place,
+and up. The other white edges stay in place.
+
+37
+00:03:45,633 --> 00:03:55,317
+The white cross is done.
+Check each side: turn the whole cube.
+
+38
+00:03:55,367 --> 00:03:58,383
+Each edge matches its centre.
+
+39
+00:03:58,433 --> 00:04:03,417
+Two more cases, that we didn't meet on the way.
+
+40
+00:04:03,467 --> 00:04:08,417
+Here the edge is in the middle layer,
+on the right of the front face.
+
+41
+00:04:08,467 --> 00:04:18,917
+From the right, turn the front face clockwise.
+Then it is under its place, and half a turn brings it up.
+
+42
+00:04:18,967 --> 00:04:24,617
+This edge is on top, but turned the wrong way round:
+white is on the side.
+
+43
+00:04:24,667 --> 00:04:34,583
+Or it may be on top in the wrong place. Do the same for both:
+turn its face once. That takes it down to the middle layer.
+
+44
+00:04:34,633 --> 00:04:44,650
+Now it is in the middle layer, on the right.
+White faces the front this time, but the turn is the same.
+
+45
+00:04:44,700 --> 00:04:56,650
+Under its place, white facing the front.
+We know this picture: five moves.
+
+46
+00:04:57,600 --> 00:05:02,750
+The white cross is done.
+Next, step 2: the white corners.
+

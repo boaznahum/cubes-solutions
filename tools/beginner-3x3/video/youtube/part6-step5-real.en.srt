@@ -1,0 +1,103 @@
+1
+00:00:00,000 --> 00:00:04,217
+Step 5, slowly. The yellow cross is done.
+
+2
+00:00:04,267 --> 00:00:06,983
+Four corners are left.
+
+3
+00:00:07,033 --> 00:00:15,983
+Goal: each yellow corner in its own place.
+It may still be turned the wrong way.
+
+4
+00:00:16,033 --> 00:00:20,717
+Turning them comes later, in step 6.
+
+5
+00:00:20,767 --> 00:00:27,817
+A corner is in its place, when its colours
+are the colours of the centres around it.
+
+6
+00:00:27,867 --> 00:00:32,883
+Look at this corner, at the back right:
+yellow, green and orange.
+
+7
+00:00:32,933 --> 00:00:40,050
+The centres next to it are green and orange.
+So it is in its place. The other three are not.
+
+8
+00:00:40,100 --> 00:00:45,817
+Turn the whole cube,
+until this corner is at the front right.
+
+9
+00:00:45,867 --> 00:00:51,883
+The front right corner stays.
+The other three must go round, as the arrows show.
+
+10
+00:00:51,933 --> 00:01:01,550
+This way, anticlockwise, these eight moves do it.
+
+11
+00:01:01,600 --> 00:01:09,783
+Now every corner is in its place.
+Some are turned the wrong way. That is fine.
+
+12
+00:01:09,833 --> 00:01:15,617
+On another cube, the three corners
+must go the other way: clockwise.
+
+13
+00:01:15,667 --> 00:01:20,750
+Again, the corner at the front right is in its place, and it stays.
+
+14
+00:01:20,800 --> 00:01:30,717
+Then these eight moves. They are the same moves, backwards.
+
+15
+00:01:30,767 --> 00:01:33,783
+Every corner is in its place.
+
+16
+00:01:33,833 --> 00:01:42,783
+Not sure which way? Do the first moves.
+If the corners are not in place yet, do them once more.
+
+17
+00:01:42,833 --> 00:01:46,217
+Sometimes no corner is in its place.
+
+18
+00:01:46,267 --> 00:01:54,783
+Then do the first moves once, from any side.
+
+19
+00:01:54,833 --> 00:01:59,583
+Now one corner is in its place: here, at the back right.
+
+20
+00:01:59,633 --> 00:02:06,383
+Turn the whole cube, to bring it to the front right.
+And go on as before.
+
+21
+00:02:06,433 --> 00:02:14,283
+Anticlockwise.
+
+22
+00:02:14,333 --> 00:02:18,350
+Every corner is in its place.
+
+23
+00:02:18,400 --> 00:02:23,383
+The corners are in their places.
+Next, the last step: turn them.
+

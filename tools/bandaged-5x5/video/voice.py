@@ -1,17 +1,26 @@
-"""The video's voice: reads a sentence aloud, offline (Kokoro-82M, Apache-2.0). Used by make.py --voice.
+"""The video's voice: reads a sentence aloud. Used by make.py --voice.
 
-    python3 voice.py af_heart "Some words" out.wav      # try a voice
+    python3 voice.py Umbriel "Some words" out.wav       # try a voice
+
+Two kinds: a Google voice, by its name ("Chirp 3 HD": Umbriel, for all new videos; Boaz, 2026-12-24), and an offline one (Kokoro-82M,
+Apache-2.0), with a _ in its name (af_heart, in the videos until then). This file is the same in the 5x5's and the 3x3's folder.
+Google needs its key, as voice_he.py of the 5x5 says; every sentence is kept, so it is paid for once. For the offline voice:
 
 Needs onnxruntime and numpy (pip), and node + npm. The first run downloads about 120 MB from npm (the
 model, the voices, the pronunciation tool) into ~/.cache/bandaged-video; spoken sentences are kept there too.
 """
 import hashlib
+import io
 import json
 import os
 import re
 import subprocess
 import sys
+import base64
 import tarfile
+import time
+import urllib.error
+import urllib.request
 import wave
 
 CACHE = os.path.expanduser("~/.cache/bandaged-video")
@@ -66,14 +75,44 @@ def phonemes(text):
     return "".join(out).strip().replace("r", "ɹ").replace("ʲ", "j").replace("x", "k").replace("ɬ", "l")
 
 
+def google(text, voice):
+    """The sentence as 16-bit sound, from Google Cloud Text-to-Speech."""
+    headers = {"Content-Type": "application/json"}
+    key = os.environ.get("GOOGLE_TTS_KEY_FILE") or os.path.expanduser("~/.config/cube-solutions/google-tts-key.txt")
+    if os.path.exists(key):                # not in the cloud: there the key is added on the way out
+        headers["X-Goog-Api-Key"] = open(key, encoding="utf-8").read().strip()
+    body = {"input": {"text": text}, "voice": {"languageCode": "en-US", "name": f"en-US-Chirp3-HD-{voice}"},
+            "audioConfig": {"audioEncoding": "LINEAR16", "sampleRateHertz": RATE}}
+    r = urllib.request.Request("https://texttospeech.googleapis.com/v1/text:synthesize", json.dumps(body).encode(), headers)
+    for wait in (15, 30, 60, 60, None):
+        try:
+            sound = base64.b64decode(json.load(urllib.request.urlopen(r, timeout=60))["audioContent"])
+            break
+        except urllib.error.HTTPError as e:
+            if e.code != 429 or not wait:  # 429: too many sentences in a minute, so wait
+                sys.exit(f"Google says {e.code}: {e.read().decode()[:600]}")
+            time.sleep(wait)
+    with wave.open(io.BytesIO(sound)) as f:
+        assert (f.getnchannels(), f.getsampwidth(), f.getframerate()) == (1, 2, RATE)
+        return f.readframes(f.getnframes())
+
+
 def speak(text, voice):
     """The wav file of the text, and its length in seconds."""
-    import numpy as np
     os.makedirs(CACHE, exist_ok=True)
     for a, b in SAY:
         text = re.sub(a, b, text)
     path = os.path.join(CACHE, hashlib.sha256(f"{voice}|{text}".encode()).hexdigest()[:16] + ".wav")
+    if not os.path.exists(path) and "_" not in voice:
+        sound = google(text, voice)
+        with wave.open(path + ".part", "wb") as f:           # whole or not at all
+            f.setnchannels(1)
+            f.setsampwidth(2)
+            f.setframerate(RATE)
+            f.writeframes(sound)
+        os.replace(path + ".part", path)
     if not os.path.exists(path):
+        import numpy as np
         ids = [IDS[c] for c in phonemes(text) if c in IDS]
         styles = np.fromfile(os.path.join(package("kokoro-js", "1.2.1"), "voices", voice + ".bin"), np.float32)
         wav = session().run(None, {"input_ids": np.array([[0] + ids + [0]], np.int64),

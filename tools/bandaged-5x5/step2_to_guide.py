@@ -15,7 +15,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import step2_human_page as P  # noqa: E402
 F, M, R = P.F, P.M, P.R
 # older ids stay where the moves and the tile are the same (algs.py gives them a new hash); R = the free slot right of centre
-IDS = {"1": "s2-standing", "2": "s2-p1-standing", "3": "s2-flat", "4": "s2-p1-flat", "5": "s2-flat-other", "6": "s2-unblock-lying",
+IDS = {"1": "s2-p1-standing", "2": "s2-standing", "3": "s2-p1-flat", "4": "s2-flat", "5": "s2-flat-other", "6": "s2-unblock-lying",
        "7": "s2-unblock-wide", "8": "s2-yellow-over", "9": "s2-turn-standing", "10": "s2-yellow-swap", "11": "s2-turn-lying"}
 
 
@@ -23,13 +23,14 @@ def rows():
     for num, (place, sign, title, colour, see, rank) in P.PICS.items():
         for k in (0, 1):
             spots, mv = F.PLACES[place][k]
-            chk = [s for s in spots if s.startswith("empty")]
+            # flat on yellow (Y): the tile itself lies at the front slot, so that slot is always free (Boaz, 2026-12-23)
+            chk = [s for s in spots if s.startswith("empty") and place != "Y"]
             chk += ["tile " + P.R.grid(next(s for s in R.SPOTS if set(s) == {M.grid_sticker(c[0], int(c[1]), int(c[2]))[0]
                                                                              for c in spots[-1].split()[1:]}))]
             if sign:
                 chk.append(("empty " if sign == "+" else "full ") + " ".join(P.second(num, k)))
             chk += ["not tile " + R.grid(s) for s in P.reds(num, k)]
-            words = f"{title[0].lower() + title[1:]}. " + re.sub(r"<[^>]+>", "", see)
+            words = f"{title[0].lower() + title[1:]}. " + re.sub(r"<[^>]+>", "", see.replace("<br>", " "))
             yield num, k, f"{IDS[num]}-{'RL'[k]}", title, colour, mv, chk, words
 
 

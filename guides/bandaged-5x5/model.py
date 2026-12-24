@@ -1157,18 +1157,18 @@ STEP2_GAPS = {"full-standing-R": "Dw2 r2", "full-standing-L": "Dw2 l2",
               "full-flat-R": "r", "full-flat-L": "l'",
               "two-yellow-L": "l'", "two-yellow-R": "r"}
 STEP2_LIST = [
-    ("1", "green", "Standing, the opposite is occupied",
-     [("s2-standing-R", "r Dw2 r' Dw2 r'", "r Dw2 r Dw2 r'"),
-      ("s2-standing-L", "l' Dw2 l Dw2 l", "l' Dw2 l' Dw2 l")]),
-    ("2", "green", "Standing, both are free",
+    ("1", "green", "Standing, both are free",
      [("s2-p1-standing-R", "Dw2 r2", "r Dw2 r Dw2 r' r"),
       ("s2-p1-standing-L", "Dw2 l2", "l' Dw2 l' Dw2 l l'")]),
-    ("3", "green", "Flat on white, the opposite is occupied",
-     [("s2-flat-R", "Fw d Fw'", "r Dw2 r' Dw2 r'"),
-      ("s2-flat-L", "Fw' d' Fw", "l' Dw2 l Dw2 l")]),
-    ("4", "green", "Flat on white, both are free",
+    ("2", "green", "Standing, the opposite is free or occupied",
+     [("s2-standing-R", "r Dw2 r' Dw2 r'", "r Dw2 r Dw2 r'"),
+      ("s2-standing-L", "l' Dw2 l Dw2 l", "l' Dw2 l' Dw2 l")]),
+    ("3", "green", "Flat on white, both are free",
      [("s2-p1-flat-R", "r", "r Dw2 r' Dw2 r' y2 l' Dw2 l Dw2 l y2"),
       ("s2-p1-flat-L", "l'", "l' Dw2 l Dw2 l Dw2 l2 Dw2")]),
+    ("4", "green", "Flat on white, the opposite is free or occupied",
+     [("s2-flat-R", "Fw d Fw'", "r Dw2 r' Dw2 r'"),
+      ("s2-flat-L", "Fw' d' Fw", "l' Dw2 l Dw2 l")]),
     ("5", "green", "Flat on white, another back slot is free",
      [("s2-flat-other-R", "Fw2 l Fw2", "r Dw2 r Dw2 r' Dw Fw2 l' Fw2 Dw2"),
       ("s2-flat-other-L", "Fw2 r' Fw2", "l' Dw2 l' Dw2 l Dw y2 Fw' d Fw y2 Dw2")]),
@@ -1178,13 +1178,13 @@ STEP2_LIST = [
     ("7", "green", "Lying across, the back slot is free",
      [("s2-unblock-wide-R", "Lw Fw' r' Fw Lw'", "y Rw' Fw l Fw' Rw y'"),
       ("s2-unblock-wide-L", "Rw' Fw l Fw' Rw", "y' Lw Fw' r' Fw Lw' y")]),
-    ("8", "green", "Flat on yellow, both are free",
+    ("8", "green", "Flat on yellow, the opposite is free",
      [("s2-yellow-over-R", "r", "Dw2 r' Dw2"),
       ("s2-yellow-over-L", "l'", "Dw2 l Dw2")]),
     ("9", "blue", "Standing",
      [("s2-turn-standing-R", "Lw2 Dw2 Lw Dw2 Lw2", "Dw2 y2 r Dw2 r Dw2 r' y2 Dw2"),
       ("s2-turn-standing-L", "Rw2 Dw2 Rw' Dw2 Rw2", "l' Dw2 l' Dw2 l")]),
-    ("10", "grey", "Flat on yellow, the opposite tile comes down",
+    ("10", "grey", "Flat on yellow, the opposite is occupied",
      [("s2-yellow-swap-R", "r", "l' Dw2 l' Dw2 l r Dw2 r Dw2 r' Dw'"),
       ("s2-yellow-swap-L", "l'", "r Dw2 r Dw2 r' y' Lw' f' Lw y")]),
     ("11", "grey", "Lying across",
@@ -1566,7 +1566,7 @@ def check_step2_list():
             was, now = ups(before), ups(after)
             if colour == "green":           # one more up, and every tile that was up still is
                 assert len(now) == len(was) + 1 and was < now, (num, cid)
-            elif any(w.startswith("empty") for w in chk):       # grey: one up, one down
+            elif any(w.startswith("full") for w in chk):        # grey: one up, one down
                 assert colour == "grey" and len(now) == len(was) and len(now - was) == 1, (num, cid)
             else:                           # the tile only turns
                 assert was == now, (num, cid)

@@ -1,0 +1,72 @@
+# Part 7: step 6, slowly. Edit, then run:  python3 make.py part7-step6.txt
+# picture twist-2 yellow green red = the guide's picture beside the cube; it stops if our corner doesn't lie as in the
+# picture.  The same solve as the story's (solve.txt, line 6).  All commands: README.md
+
+voice af_heart
+
+title Step 6: turn the yellow corners
+show solve_step5
+text Step 6, the last one. Every piece is in its place.|Two corners are still turned the wrong way.
+wait 1.5
+text Goal: the whole cube solved.
+goal 6 step6 5 keep
+text The two corners with a pink outline must turn,|until yellow is on top.
+wait 1
+goal off
+
+title One rule
+text From now on, don't turn the whole cube.|Keep the same face in front until the end. Here, green.
+wait 2
+text Only the top turns, to bring the next corner|to the front right.
+wait 1
+text Look at the front right corner. Yellow is on top already.|So it is good, and we go on to the next one.
+outline yellow green orange
+wait 1.5
+
+title Yellow in front
+text Turn the top, until a corner without yellow on top|is at the front right.
+do U'
+picture twist-2 yellow green red
+text Here it is. Its yellow side is in front.
+wait 1.5
+text These are the moves: four moves, two times.|They turn the corner by one third.
+do R' D' R D R' D' R D
+text Now yellow is on the right. Not on top yet.
+wait 0.5
+picture twist-1 yellow green red
+text So the same moves once more.
+do R' D' R D R' D' R D
+text Yellow is on top.
+wait 1
+text The lower layers look broken now. That is fine.|They come back after the last corner. Don't turn the whole cube.
+wait 2
+picture off
+
+title The next corner
+text Turn only the top. This corner is good already.
+do U'
+text Again the top.
+do U'
+
+title Yellow on the right
+picture twist-1 yellow orange blue
+text This one is not good: its yellow side is on the right.
+wait 1.5
+text Yellow on the right: do the moves once.
+do R' D' R D R' D' R D
+text Yellow is on top, and the lower layers are back.
+wait 1
+picture off
+
+title The last turn
+text Now turn the top, until the sides match.
+do U'
+
+title Solved
+text The cube is solved!
+wait 1
+do y y y y
+text Remember: yellow on the right, once. Yellow in front, twice.|And only the top turns in between.
+wait 1.5
+text Now mix your cube, and try it yourself.|The written guide has every picture. Have fun!
+wait 4

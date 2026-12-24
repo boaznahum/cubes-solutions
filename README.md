@@ -47,14 +47,16 @@ guides/                     the puzzle guides website
 tools/                      working scripts that are not part of the website
   polaris-cube/             searches and drawings for the Polaris Cube (see its README)
   bandaged-5x5/photos/      Boaz's photos of his bandaged 5x5 (resized, no EXIF)
-  bandaged-5x5/video/       short videos: a text script + make.py; PRINCIPLES.md: how to make one for any cube
+  bandaged-5x5/video/       makes the bandaged 5x5 videos; PRINCIPLES.md: how to make a video for any cube
+  beginner-3x3/video/       makes the 3x3 videos (see its README)
+                            the videos themselves are in Google Drive, not in git
 ```
 Plain HTML and CSS, no build step. GitHub Pages serves the `main` branch root (the `.nojekyll` file turns off Jekyll).
 
 ## Adding a new puzzle
 
 1. Make a folder in `guides/` named after the puzzle in lower case with dashes, e.g. `skewb/` or `mirror-cube/`.
-2. Add `<puzzle>/img/icon.svg`: a small, simple 64×64 drawing of the puzzle for the menu. Optional: `img/photo.png`, a photo of the puzzle with the background removed (see `CLAUDE.md`), at most 800 px on the long side.
+2. Add `<puzzle>/img/icon.svg`: a small, simple 64×64 drawing of the puzzle for the menu. Optional: `img/photo.png`, a photo of the puzzle with the background removed (see `HOW-TO-MAKE-A-GUIDE.md`), at most 800 px on the long side.
 3. Write `<puzzle>/model.py`: a model of the puzzle's pieces and moves, plus a `CHECKS` table of each sequence the page uses and what it must do. Running `python3 model.py` must pass.
 4. Write `<puzzle>/figures.py` to draw the pictures as SVG into `img/`, then run it. Copy `guides/star-square-1/figures.py` as a starting point.
 5. Write `<puzzle>/index.html`, starting from `guides/star-square-1/index.html`. Link back to `../`. Keep the `<link rel="icon" href="img/icon.svg">` line so the browser tab shows the puzzle's icon. Right under the title, credit every reference the guide is built on (video, web page, book, person) with a link, in a `<p class="credit">`. A Sources or Credits section at the end can add detail. Copy the Cheat sheet button, the Contents box (`id="contents"`) and the `↑ Contents` link at the end of each section from the Star Square-1 page; every guide page has them.
@@ -64,7 +66,7 @@ Plain HTML and CSS, no build step. GitHub Pages serves the `main` branch root (t
 
 ## Starting a new Claude session here
 
-Open a session on this repository and say which puzzle you're working on. `CLAUDE.md` gives the session the rules. Useful openers:
+Open a session on this repository and say which puzzle you're working on. `CLAUDE.md` sends the session to the rules in `HOW-TO-MAKE-A-GUIDE.md`. Useful openers:
 
 - "New puzzle: here's a photo of my X. Add it to the site."
 - "Star Square-1: my puzzle does Y, update the page."
@@ -87,10 +89,11 @@ cd guides/mefferts-pocket-cube && python3 model.py && python3 figures.py   # mod
 
 ## Work in progress
 
-- **Cheat sheets:** done for every guide (rule in `CLAUDE.md`, Boaz 2026-12-18: every guide has a one-page printable `cheat-sheet.html`, linked from its crumb line, a section after the contents box and the first contents line). When a guide gets a new step or sequence, add it to the sheet too. The Polaris Cube sheet covers only the steps written so far. The Five Axis 5x5 sheet covers steps 1 to 4, and has a black-and-white twin, `cheat-sheet-bw.html` (letters for colours, for black-and-white printers; Boaz 2026-12-19); so does the Five Axis 3x3 sheet. Check that every sheet (every `cheat-sheet*.html`) prints on one page with `NODE_PATH=$(npm root -g) node tools/cheat-sheet-fit.js` (A4 and Letter, 15 mm margins). On 2026-12-19 eight sheets lost their sources box to pass it (Boaz: only where a sheet doesn't fit).
-- **Arrows on six more cheat sheets: waiting for Boaz's review (2026-12-20).** Done on branch `claude/wizardly-heisenberg-rv6qki` only, not on `main`, as on the Five Axis sheets: arrows from each piece to where it goes, where the movement is hard to see. Models, `tools/guide-check.py` and the fit check pass. Per guide:
+- **How to make a guide, from the story to the videos:** [`HOW-TO-MAKE-A-GUIDE.md`](HOW-TO-MAKE-A-GUIDE.md).
+- **To-do list per guide:** [`TODO.md`](TODO.md): where each guide doesn't follow the general rules yet (checked 2026-12-23 with `tools/guide-rules-check.py` and by eye).
+- **Cheat sheets:** done for every guide (rule in `HOW-TO-MAKE-A-GUIDE.md`, Boaz 2026-12-18: every guide has a one-page printable `cheat-sheet.html`, linked from its crumb line, a section after the contents box and the first contents line). When a guide gets a new step or sequence, add it to the sheet too. The Polaris Cube sheet covers only the steps written so far. The Five Axis 5x5 sheet covers steps 1 to 4, and has a black-and-white twin, `cheat-sheet-bw.html` (letters for colours, for black-and-white printers; Boaz 2026-12-19); so does the Five Axis 3x3 sheet. Check that every sheet (every `cheat-sheet*.html`) prints on one page with `NODE_PATH=$(npm root -g) node tools/cheat-sheet-fit.js` (A4 and Letter, 15 mm margins). On 2026-12-19 eight sheets lost their sources box to pass it (Boaz: only where a sheet doesn't fit).
+- **Arrows on five more cheat sheets: waiting for Boaz's review (2026-12-20; the 3x3 Octahedron one is on `main` since 2026-12-23).** Done on branch `claude/wizardly-heisenberg-rv6qki` only, not on `main`, as on the Five Axis sheets: arrows from each piece to where it goes, where the movement is hard to see. Models, `tools/guide-check.py` and the fit check pass. Per guide:
   - Beginner 3x3: arrows on the step 1, 2 and 3 cases, the 4b swap and the step 5 corner cycles, on the sheet and on the guide's before pictures. Also a fix: step 2 "stuck in the top" showed a bottom corner going up into place while the text says to take the top corner down; it now starts with the corner turned at the top, arrow down (`R' D' R`).
-  - 3x3 Octahedron: the step 3 triangle going up into its place.
   - Skewb: the step 1 corners and the centre swaps of steps 3 and 4.
   - Star Square-1: step 2 (green and blue changing layers) and the swaps and 3-cycles of steps 3 and 4. Open: the guide's own step 3 pictures still have no arrows; the sheet fits Letter with little room to spare.
   - Void Cube: the parity case (two corners swapped) and the middle-layer re-solve.
