@@ -111,6 +111,8 @@ For Umbriel set `GOOGLE_TTS_KEY_FILE` too, as for Hebrew below. `make.py` also s
   manylinux_2_27_x86_64 --platform manylinux2014_x86_64 numpy onnxruntime`.
 - **Hebrew voice:** the same `PYTHONPATH` and `FFMPEG`, and `export GOOGLE_TTS_KEY_FILE=/mnt/c/Users/boazn/.config/cube-solutions/google-tts-key.txt`; then in
   `tools/bandaged-5x5/video`: `python3 voice_he.py VIDEO.mp4 HEBREW.srt OUT.m4a --voice Umbriel`. Check the key: `python3 voice_he.py list`.
+- **Single clips for an app:** `tools/bandaged-5x5/video/voice_clips.py LIST OUTDIR` (same settings as above), then `voice_clips_hear.ps1` lets Windows check which sentence it hears. Done on 2026-12-24 for the
+  step 2 app ("Bandaged step 2 solver app"): 89 clips in `NW\video-output\step2-app-voice`, and in Drive `Needed by the tools, keep\step 2 app, voice clips.zip`. Not on the site: that waits for Boaz's yes.
 - The Google key is only in that file: not in git, not in Drive. **Never print it or read it into a chat.** To save a new one, open a window for Boaz with
   [`save-google-key.ps1`](save-google-key.ps1) (its first lines say how); Boaz pastes the key there and sees only stars.
 - **How much was used:** `gcloud` (installed 2026-12-24, Boaz signed in: `%LOCALAPPDATA%\Google\Cloud SDK\google-cloud-sdk\bin\gcloud.cmd`) gives a token for the Monitoring
