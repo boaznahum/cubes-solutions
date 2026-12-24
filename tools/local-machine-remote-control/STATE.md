@@ -21,7 +21,7 @@ runs the skill `.claude/skills/video-server/SKILL.md`, which reads all this and 
 Only one session does the image processing on this computer (Boaz, 2026-12-23). Any session can continue the project, but
 one takes over from the other; they never draw side by side.
 
-**Serving now: video-creation-hw-server** (since 2026-12-24, a short trial clip).
+**Serving now: nobody** (free since 2026-12-24, 10:01).
 
 - To take over: `git fetch`, read this line on `origin/main`, and check that no `make_real_pc.py` or `realistic.py` is running.
   If it is free, write your session's name and the date here, commit and push. If the push is refused, read the line again.
@@ -73,8 +73,9 @@ on 2026-12-24: Ubuntu 24.04, 20 processors, 15 GB of memory, 932 GB free on its 
 
 - Good for: ffmpeg, the Linux-only shell scripts (`make_part.sh`, `make_real_all.sh`), work that splits over many processors, tools that are hard to
   install on Windows. Many small files are faster on its own disk (`~/`) than on `/mnt/d`.
-- Not tried yet: drawing with Blender there with the card (Windows works, about 50 pictures a minute), and making the voice there (`voice.py`
-  needs onnxruntime, numpy and npm). Measure a small sample first; change over only if it is really faster or does something Windows can't.
+- **The English voice is made there** (`voice.py`, `af_heart`; first used 2026-12-24, on a 10-second clip), so it doesn't need the cloud any more. How: below.
+  The Hebrew voice stays in the cloud (its Google key is there).
+- Not tried yet: drawing with Blender there with the card (Windows works, about 50 pictures a minute). Measure a small sample first; change over only if it is really faster or does something Windows can't.
 - It shares the card and the memory with Windows: still one drawing at a time.
 - It has no pip and no ffmpeg of its own: python packages go into a folder with Windows' pip, as `make_real_pc.py --setup` does. Ask Boaz before
   installing anything in the system. Keep nothing important only on its disk.
@@ -90,7 +91,19 @@ From the `video` folder of the guide (PowerShell):
 (done for both). `--again` makes a finished part again and draws only the new pictures. After a stop, run it again: finished
 pictures are kept. Progress is in `OUTDIR\progress.txt`. Run it in the background: a new part can take an hour.
 
-**The full 5x5 video** (WSL has no voice, so `--old-sound`; Git Bash):
+**A video with a new voice** (English): draw the pictures as above, then in WSL `make.py SCRIPT.txt --real CUBES --half` *without* `--old-sound`, with
+`NW/video-output/wsl-voice` in `PYTHONPATH` too: `PYTHONPATH=$O/wsl-lib:$N/wsl-voice` (`N` = `NW/video-output` as a `/mnt/d/...` path, `O` = `$N/beginner-3x3`).
+`make.py` also saves the voice in `sound/`. For the sound alone: `--sound` instead of `--real CUBES --half`.
+
+- `wsl-voice` holds numpy and onnxruntime for Ubuntu's Python 3.12. To make it again: `video-python`'s `python.exe -m pip install --target
+  NW/video-output/wsl-voice --only-binary=:all: --python-version 3.12 --implementation cp --platform manylinux_2_28_x86_64 --platform
+  manylinux_2_27_x86_64 --platform manylinux2014_x86_64 numpy onnxruntime`.
+- The voice model (about 120 MB, from npm) is in WSL's `~/.cache/bandaged-video`; `voice.py` downloads it by itself when it isn't there.
+- `make_real_pc.py` still uses `--old-sound`: make the sound first (`--sound`), then run it.
+- A trial goes in `NW/video-output/trials/NAME/`: `make.py` and `realistic.py` take a script from any folder, and the video lands beside it. Only the
+  sound goes in the repository's `sound/`: move it to the trial. Example: `trials/good-morning/` (`put-together.sh` is the whole command).
+
+**The full 5x5 video** (`--old-sound` copies the voice of the drawn parts; Git Bash):
 
     wsl.exe -d Ubuntu-24.04 -- bash -s <<'X'
     cd /mnt/d/dev/code/python/cube-solutions/video-creation-hw-server/tools/bandaged-5x5/video      # your own folder
@@ -109,6 +122,7 @@ Checking a script in WSL needs it too: `python3 make.py PART.txt --check --old-s
 **Things that went wrong before:**
 
 - No ffmpeg on the Windows PATH and no numpy in WSL: use the ones above.
+- What a program in WSL prints doesn't always reach Git Bash: write it to a file (`{ ...; } > X.log 2>&1`) and read that.
 - `wsl.exe -- bash -c '... $VAR ...'` loses the `$`: send the script through standard input (`bash -s <<'X'`), as above. A program inside it may
   eat the rest of the script: give it `</dev/null`, or make it the last line.
 - Git Bash changes `origin/main:.file` into a Windows path: `export MSYS_NO_PATHCONV=1` first, and then write `D:/...`, not `/d/...`.
