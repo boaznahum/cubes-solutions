@@ -4,6 +4,7 @@
     python3 make.py step1.txt --check    # only checks the moves, no video
     python3 make.py step1.txt --real DIR           # with the realistic cube (see realistic.py): step1-real.mp4
     python3 make.py step1.txt --voice af_heart     # the texts read aloud (voice.py)
+    python3 make.py step1.txt --sound-only OUT.mp4 # only the voice, with a small black picture: for --old-sound on another computer
 
 Needs Pillow and ffmpeg. Every turn is checked on ../../../guides/bandaged-5x5/model.py.
 """
@@ -28,6 +29,7 @@ REAL = sys.argv[sys.argv.index("--real") + 1] if "--real" in sys.argv else None 
 RAISED = 0.085 if REAL else 0             # the realistic tiles stand out: marks and arrows lie on top of them
 HALF = "--half" in sys.argv               # turns drawn with 15 pictures a second, not 30: half the work for realistic.py
 OLD_SOUND = "--old-sound" in sys.argv     # the sound of the finished PART.mp4 (for a computer without the voice)
+SOUND_ONLY = sys.argv[sys.argv.index("--sound-only") + 1] if "--sound-only" in sys.argv else None
 SAID = []                                 # (when, wav file) of every text read aloud
 sys.argv = sys.argv[:1]
 import figures as G  # noqa: E402  (the guide's own lists of what is grey in each step)
@@ -994,6 +996,13 @@ if __name__ == "__main__":
             wav = os.path.splitext(SCRIPT)[0] + ".tmp.wav"
             voice.track(SAID, length, wav)
             sound = ["-i", wav, "-c:a", "aac", "-b:a", "96k"]
+        if SOUND_ONLY:
+            out = SOUND_ONLY
+            subprocess.check_call([os.environ.get("FFMPEG", "ffmpeg"), "-y", "-loglevel", "error", "-f", "lavfi", "-i", "color=black:s=64x36:r=1",
+                                   *sound, "-c:v", "libx264", "-t", f"{length:.3f}", "-movflags", "+faststart", out])
+            os.remove(wav)
+            print(f"wrote {out}, {length:.2f} s")
+            sys.exit()
         ff = subprocess.Popen([os.environ.get("FFMPEG", "ffmpeg"), "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s",
                                f"{OW}x{OH}", "-r", str(FPS), "-i", "-", *sound, "-c:v", "libx264", "-crf", "24", "-pix_fmt",
                                "yuv420p", "-movflags", "+faststart", part], stdin=subprocess.PIPE)

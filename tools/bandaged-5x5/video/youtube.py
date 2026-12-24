@@ -102,7 +102,8 @@ def script(log, start=0):
                     "do": f"    Moves: {w}\n"}[cmd] for t, cmd, w in log)
 
 
-FULL = [(p[0] + "-short",) + p[1:] if p[0] == "part3-step2" else p for p in PARTS]      # step2_short.py: without its opening and "More cubes"
+FULL = [((p[0] + "-short") if p[0] == "part3-step2" else "full-" + p[0],) + p[1:] for p in PARTS]
+# step2_short.py: step 2 without its opening and "More cubes"; full_parts.py: the others with the voice Umbriel
 GUIDE = [f"The written guide, with every picture: {URL}", f"Cheat sheet to print: {URL}cheat-sheet.html"]
 TAGS = "#cube #bandagedcube #5x5cube"
 VIDEO_TAGS = "bandaged cube, bandaged 5x5, 5x5 cube, cube solving, puzzle tutorial, how to solve, twisty puzzle"     # YouTube's Tags box
