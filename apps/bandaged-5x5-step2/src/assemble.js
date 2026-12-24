@@ -6,33 +6,51 @@ export const NAMES = { B: 'blue', R: 'red', G: 'green', O: 'orange', Y: 'yellow'
 const FACE_OF = Object.fromEntries(Object.entries(COLOUR_OF).map(([f, c]) => [c, f])), CS = Object.keys(NAMES);
 const LONG = .75;                     // a line this bright (against its squares) is no black line: one long tile. Real photos: 0.97+ or under 0.52
 
-function lab(rgb) {
-  const [r, g, b] = rgb.map(v => { v /= 255; return v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }), f = t => (t > .008856 ? Math.cbrt(t) : 7.787 * t + 16 / 116);
+const linear = rgb => rgb.map(v => { v /= 255; return v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; });
+const lab = rgb => labOf(linear(rgb));
+function labOf([r, g, b]) {
+  const f = t => (t > .008856 ? Math.cbrt(t) : 7.787 * t + 16 / 116);
   const x = f((.4124 * r + .3576 * g + .1805 * b) / .9505), y = f(.2126 * r + .7152 * g + .0722 * b), z = f((.0193 * r + .1192 * g + .9505 * b) / 1.089);
   return [(116 * y - 16) * .5, 500 * (x - y), 200 * (y - z)];      // brightness counts half: shadows
 }
 const far = (a, b) => Math.min(45, Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2])), mid = a => a.slice().sort((x, y) => x - y)[a.length >> 1];
-const NOMINAL = Object.fromEntries(Object.entries({ Y: [236, 226, 50], W: [226, 224, 222], B: [90, 164, 220], G: [47, 160, 80], R: [189, 47, 69], O: [240, 122, 44] }).map(([k, v]) => [k, lab(v)]));
+const PLAIN = { Y: [236, 226, 50], W: [226, 224, 222], B: [90, 164, 220], G: [47, 160, 80], R: [189, 47, 69], O: [240, 122, 44] };
+const LIN = Object.fromEntries(CS.map(c => [c, linear(PLAIN[c])])), NOMINAL = Object.fromEntries(CS.map(c => [c, labOf(LIN[c])]));
 const perms = l => (l.length < 2 ? [l] : l.flatMap((x, i) => perms([...l.slice(0, i), ...l.slice(i + 1)]).map(p => [x, ...p])));
 
-/** The colour of every square, from the six photos: the centres first (six different colours), then each photo by its own light. */
+/** The light in the photos, if the centres have these colours: how strong its red, green and blue are. A warm lamp has little blue. */
+function light(C, p) { return [0, 1, 2].map(k => Math.max(.02, C.reduce((s, c, i) => s + c[k] * LIN[p[i]][k], 0) / C.reduce((s, c, i) => s + LIN[p[i]][k] ** 2, 0))); }
+const under = (c, g) => c.map((v, k) => v / g[k]);                 // the same square in plain light
+
+const sum = a => a[0] + a[1] + a[2];
+/** One photo's 25 colours in this light. Its centre's colour is known: that tells how bright the photo is. */
+function squaresIn(face, middle, lamp) {
+  const bright = Math.min(3, Math.max(1 / 3, sum(under(linear(face.squares[12]), lamp)) / sum(LIN[middle])));
+  const g = face.squares.map(q => labOf(under(linear(q), lamp.map(v => v * bright))));
+  let now = NOMINAL;
+  const pick = (v, k) => (k === 12 ? middle : CS.reduce((a, b) => (far(v, now[b]) < far(v, now[a]) ? b : a)));
+  for (let n = 0; n < 4; n++) {
+    const to = {};
+    g.forEach((v, k) => { const c = pick(v, k); (to[c] = to[c] || []).push(v); });
+    now = Object.fromEntries(CS.map(c => [c, to[c] ? [0, 1, 2].map(j => { const k = Math.min(1, to[c].length / 3); return NOMINAL[c][j] * (1 - k) + mid(to[c].map(v => v[j])) * k; }) : NOMINAL[c]]));
+  }
+  return g.map(pick);
+}
+
+/** The colour of every square, from the six photos: the centres first (six different colours, one light), then each photo. */
 function colours(faces) {
-  const L = faces.map(f => f.squares.map(lab));
+  const C = faces.map(f => linear(f.squares[12]));
   let best = [1e9];
-  for (const p of perms(CS)) { const d = p.reduce((s, c, i) => s + far(L[i][12], NOMINAL[c]), 0); if (d < best[0]) best = [d, p]; }
-  const centre = best[1], own = L.map(g => CS.slice().sort((a, b) => far(g[12], NOMINAL[a]) - far(g[12], NOMINAL[b]))[0]);
-  const twice = own.map((c, i) => (c !== centre[i] && far(L[i][12], NOMINAL[centre[i]]) - far(L[i][12], NOMINAL[c]) > 14 ? i : -1)).filter(i => i >= 0);
+  for (const p of perms(CS)) {
+    const g = light(C, p), tint = Math.abs(Math.log(g[0] / g[1])) + Math.abs(Math.log(g[2] / g[1]));
+    const d = p.reduce((s, c, i) => s + far(labOf(under(C[i], g)), NOMINAL[c]), 0) + 10 * tint;
+    if (d < best[0]) best = [d, p, g];
+  }
+  const [, centre, lamp] = best, mids = C.map(c => labOf(under(c, lamp))), own = mids.map(m => CS.slice().sort((a, b) => far(m, NOMINAL[a]) - far(m, NOMINAL[b]))[0]);
+  const twice = own.map((c, i) => (c !== centre[i] && far(mids[i], NOMINAL[centre[i]]) - far(mids[i], NOMINAL[c]) > 14 ? i : -1)).filter(i => i >= 0);
   if (twice.length) return { error: 'twice', twice: twice.map(i => own[i]), missing: twice.map(i => centre[i]) };
-  const read = L.map((g, i) => {
-    let now = NOMINAL;
-    const pick = (v, k) => (k === 12 ? centre[i] : CS.reduce((a, b) => (far(v, now[b]) < far(v, now[a]) ? b : a)));
-    for (let n = 0; n < 4; n++) {
-      const to = {};
-      g.forEach((v, k) => { const c = pick(v, k); (to[c] = to[c] || []).push(v); });
-      now = Object.fromEntries(CS.map(c => [c, to[c] ? [0, 1, 2].map(j => { const k = Math.min(1, to[c].length / 3); return NOMINAL[c][j] * (1 - k) + mid(to[c].map(v => v[j])) * k; }) : NOMINAL[c]]));
-    }
-    return g.map(pick);
-  });
+  // read[t][i]: photo i in the light of the six centres (t = 0), in plain light (2), in between (1). A phone may colour each photo its own way.
+  const read = [1, 0, .5].map(t => faces.map((f, i) => squaresIn(f, centre[i], lamp.map(v => v ** t))));
   return { centre, read };
 }
 
@@ -91,13 +109,30 @@ function tilesOf(pairs) {
 export function assemble(faces) {
   const c = colours(faces);
   if (c.error) return c;
+  // the light that gives the most real cube, first one for all photos, then photo by photo
+  const make = use => ({ use, ...together(faces, c.centre, use.map((t, i) => c.read[t][i])) });
+  let best = make([0, 0, 0, 0, 0, 0]);
+  for (const t of [1, 2]) if (best.bad) { const r = make(Array(6).fill(t)); if (r.bad < best.bad) best = r; }
+  for (let go = true; best.bad && go;) {
+    go = false;
+    for (let i = 0; i < 6; i++) for (const t of [0, 1, 2]) if (best.bad && t !== best.use[i]) {
+      const r = make(best.use.map((u, j) => (j === i ? t : u)));
+      if (r.bad < best.bad) { best = r; go = true; }
+    }
+  }
+  const t = tilesOf(best.prs);
+  return judge(new Cube(best.col, t.tiles), best.bad, t.bad);
+}
+
+/** The six faces with these colours, turned so that they make the most real cube. */
+function together(faces, centre, read) {
   const sides = {};                                                // face -> its 4 ways round: [{name: colour}, pairs of joined names]
   faces.forEach((f, i) => {
-    const face = FACE_OF[c.centre[i]], joined = f.joins.filter(j => j[2] > LONG);
+    const face = FACE_OF[centre[i]], joined = f.joins.filter(j => j[2] > LONG);
     let at = [...Array(25).keys()];                                // photo square -> square on the face
     sides[face] = [0, 1, 2, 3].map(() => {
       const id = k => face + (Math.floor(at[k] / 5) + 1) + (at[k] % 5 + 1), col = {};
-      c.read[i].forEach((v, k) => { col[id(k)] = v; });
+      read[i].forEach((v, k) => { col[id(k)] = v; });
       const out = [col, joined.map(([a, b]) => [id(a), id(b)])];
       at = at.map(spin);
       return out;
@@ -121,8 +156,7 @@ export function assemble(faces) {
     const col = Object.assign({}, ...[...FACES].map(f => sides[f][w[f]][0])), prs = [...FACES].flatMap(f => sides[f][w[f]][1]), bad = wrong(col, prs);
     if (!best || bad < best.bad) best = { bad, col, prs };
   }
-  const t = tilesOf(best.prs);
-  return judge(new Cube(best.col, t.tiles), best.bad, t.bad);
+  return best;
 }
 
 /** Everything the app wants to know about a cube that was read, or changed by hand. */
@@ -132,4 +166,15 @@ export function judge(cube, bad, badTiles) {
   const row = f => ['11', '13', '15'].map(k => col[f + k]);
   const yellow = ['U11', 'U13', 'U15', 'U31', 'U35', 'U51', 'U53', 'U55'].every(id => col[id] === 'Y') && [...'FRBL'].every(f => new Set(row(f)).size === 1);
   return { cube, bad, badTiles, yellow, counts, tiles: cube.look() };
+}
+
+/** The reader says the yellow layer is done, the photos were hard to read: the same cube with that layer's colours put right. */
+export function yellowDone(cube) {
+  const c = cube.copy();
+  for (const id of CELLS) if (id[0] === 'U') c.colours[id] = 'Y';
+  for (const f of 'FRBL') {
+    const row = [1, 2, 3, 4, 5].map(k => cube.colours[f + '1' + k]), most = row.find(v => row.filter(x => x === v).length > 2) || cube.colours[f + '33'];
+    for (let k = 1; k < 6; k++) c.colours[f + '1' + k] = most;
+  }
+  return c;
 }

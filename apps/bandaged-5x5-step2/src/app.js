@@ -1,6 +1,6 @@
 // The page: photos -> check -> guiding. Everything runs in the browser.
 import { onto, findFace, readFace } from './photos.js';
-import { assemble, NAMES } from './assemble.js';
+import { assemble, NAMES, yellowDone } from './assemble.js';
 import { readPage } from './page.js';
 import { KNOWN, mark } from './recipe.js';
 import { history, SAY, script } from './guide.js';
@@ -61,8 +61,12 @@ function look() {
   read = assemble(photos.map(p => readFace(p.img, p.q)));
   if (read.error) { const l = a => a.map(c => NAMES[c]).join(' and '); $('problem').textContent = `Two photos show the ${l(read.twice)} side, and the ${l(read.missing)} side is missing. Its middle square tells the side. Remove one and add the other.`; return; }
   if (read.badTiles) { $('problem').textContent = "The six photos don't fit together. Take them again: straight above, sharp, without a strong shadow or reflection. Don't turn any layer between photos."; return; }
-  $('warn').textContent = !read.yellow ? "The yellow layer isn't done yet. Finish step 1 first, then take new photos." : read.bad ? 'Some small squares were hard to read. Only the long tiles matter here: compare those well.' : '';
-  $('yes').hidden = !read.yellow;
+  // "not done" only when every piece was read as a real one; otherwise the reader knows better than the photos
+  const open1 = !read.yellow && !read.bad;
+  $('warn').textContent = open1 ? "In these photos the yellow layer isn't done yet: the picture shows what I read. Finish step 1 first, then take new photos. If the picture is wrong, take the photos again in better light."
+    : !read.yellow ? 'Some small squares were hard to read, also in the yellow layer. If yours is done and the long tiles match, go on.'
+      : read.bad ? 'Some small squares were hard to read. Only the long tiles matter here: compare those well.' : '';
+  $('yes').hidden = open1;
   screen('check');
   new Drawing($('checkCube')).show(read.cube);
 }
@@ -86,7 +90,7 @@ $('cornersOk').onclick = () => { if (open.moved) { const f = findFace(open.img, 
 $('remove').onclick = () => { photos = photos.filter(p => p !== open); screen('photos'); look(); };
 $('no').onclick = () => { screen('photos'); };
 $('example').onclick = async () => { read = await (await fetch('example.json')).json(); begin(new Cube(read.colours, read.tiles)); };
-$('yes').onclick = () => begin(read.cube);
+$('yes').onclick = () => begin(read.yellow ? read.cube : yellowDone(read.cube));
 
 // ---- 2. guiding
 const drawing = new Drawing($('cube')), voice = new Voice(t => { $('subtitle').textContent = t; });

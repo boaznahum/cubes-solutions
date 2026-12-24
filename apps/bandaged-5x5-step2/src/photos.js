@@ -148,24 +148,26 @@ function settle(b, q) {
 }
 
 const SURE = .42;
+/** A side is a square: seen from above it is about as wide as it is high. A net of the wrong rows is flatter, and loses. */
+const flat = q => { const d = (a, b) => Math.hypot(q[a][0] - q[b][0], q[a][1] - q[b][1]), w = d(0, 1) + d(3, 2), h = d(0, 3) + d(1, 2); return Math.max(0, .8 - Math.min(w, h) / Math.max(w, h)); };
 
 /** {q, sure}: the 4 corners of the face in the photo's pixels. sure = false: ask the reader to put the corners right.
  *  near: corners the reader has placed roughly. */
 export function findFace(img, near) {
   const b = bright(img), s = b.step;
   const [first, more] = near ? [[near.map(p => [p[0] / s, p[1] / s])], []] : guesses(b);
-  const tries = first.map(q => settle(b, q));
+  const done = q => { const [t, f] = settle(b, q); return [t, f - (near ? 0 : flat(t))]; }, tries = first.map(done);
   // the best few of the rougher guesses, only when the first ones fail
-  if (!near && !tries.some(t => t[1] > SURE)) tries.push(...more.map(q => [q, fit(b, q)]).sort((x, y) => y[1] - x[1]).slice(0, 8).map(([q]) => settle(b, q)));
+  if (!near && !tries.some(t => t[1] > SURE)) tries.push(...more.map(q => [q, fit(b, q)]).sort((x, y) => y[1] - x[1]).slice(0, 8).map(([q]) => done(q)));
   if (!near && !tries.some(t => t[1] > SURE)) for (const k of [.9, .7, .55, .42]) for (const [dx, dy] of [[0, 0], [.1, 0], [-.1, 0], [0, .12], [0, -.12]]) for (const a of [0, .3, -.3]) {
     const r = Math.min(b.W, b.H) * k / Math.SQRT2, x = b.W * (.5 + dx), y = b.H * (.5 + dy);
-    tries.push(settle(b, [5, 7, 1, 3].map(i => [x + r * Math.cos(i * Math.PI / 4 + a), y + r * Math.sin(i * Math.PI / 4 + a)])));
+    tries.push(done([5, 7, 1, 3].map(i => [x + r * Math.cos(i * Math.PI / 4 + a), y + r * Math.sin(i * Math.PI / 4 + a)])));
   }
   // one row or column beside the best one?
   tries.sort((x, y) => y[1] - x[1]);
   if (!near) for (const [q] of tries.slice(0, 2)) for (const [i, j] of [[-1, 0], [1, 0], [0, -1], [0, 1]]) {
     const t = [[0, 0], [1, 0], [1, 1], [0, 1]].map(([u, v]) => onto(q, u + i / 5, v + j / 5));
-    if (fit(b, t) > .1) tries.push(settle(b, t));
+    if (fit(b, t) > .1) tries.push(done(t));
   }
   tries.sort((x, y) => y[1] - x[1]);
   if (!tries.length) { const m = Math.min(img.w, img.h) * .35; return { q: [[-m, -m], [m, -m], [m, m], [-m, m]].map(([x, y]) => [img.w / 2 + x, img.h / 2 + y]), sure: false, fit: 0 }; }

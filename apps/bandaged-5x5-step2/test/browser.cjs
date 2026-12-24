@@ -46,6 +46,15 @@ const server = http.createServer((q, r) => {
     await p.click('#restart'); const t = Date.now(); await p.setInputFiles('#files', photos);
     await p.waitForSelector('#check:not([hidden])', { timeout: 60000 }); console.log(`photos read in ${Date.now() - t} ms`, await p.textContent('#warn'));
     await p.waitForTimeout(200); await shot('5-check'); await p.click('#no'); await shot('6-photos'); await p.locator('#thumbs button').first().click(); await shot('7-corners'); await p.click('#cornersOk'); await p.click('#yes'); await end('photos');
+    // hard to read: the reader may go on; read well and not done: not
+    for (const [bad, hidden] of [[6, false], [0, true]]) {
+      await p.route('**/src/assemble.js', async r => { const t = await (await r.fetch()).text(); await r.fulfill({ contentType: 'text/javascript', body: t.replace('return { cube, bad, badTiles, yellow,', `cube.colours.U11 = 'G'; return { cube, bad: ${bad}, badTiles, yellow: false,`) }); });
+      await p.evaluate(() => localStorage.clear()); await p.reload(); await p.setInputFiles('#files', photos); await p.waitForSelector('#check:not([hidden])', { timeout: 60000 });
+      console.log(`yellow layer not seen, ${bad} pieces misread: "${await p.textContent('#warn')}"`);
+      if (await p.locator('#yes').isHidden() !== hidden) errors.push('the button Yes, with ' + bad);
+      if (!hidden) { await p.waitForTimeout(200); await shot('A-hard-to-read'); await p.click('#yes'); await end('hard to read, the reader went on'); }
+      await p.unroute('**/src/assemble.js');
+    }
   }
   await b.close(); server.close();
   console.log(errors.length ? 'ERRORS\n' + errors.join('\n') : 'no errors'); process.exit(errors.length ? 1 : 0);
