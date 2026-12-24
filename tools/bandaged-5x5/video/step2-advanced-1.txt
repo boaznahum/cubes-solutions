@@ -8,7 +8,7 @@ voice Umbriel
 title Step 2 cases: advanced 1
 show step2 adv1-1
 card Bandaged 5x5|Step 2 cases:|advanced 1
-text This video is about the rare cases of step 2:|blue, case 9, and grey, cases 10 and 11.
+text This video is about the cases that come up less often:|blue, case 9, and grey, cases 10 and 11.
 wait 0.7
 text It is for you if you know step 2 from the guide.|Here are six real cubes, from easy to hard.
 wait 0.7
@@ -38,7 +38,7 @@ text Red: a long tile that lies exactly there blocks the moves.
 wait 0.7
 text Purple: a tile here would come down. So this slot must be free.|After the moves, purple is where it would lie.
 wait 0.7
-text Three checks, always in this order.|Cyan: free? Purple: free? Red: all empty?
+text Three checks:|Cyan: free? Purple: free? Red: all empty?
 wait 1
 pic 10-R
 text Case 10 is different. Here a tile stands in purple.|It comes down.
@@ -66,6 +66,7 @@ nofit 6-L
 text Here the other tile lies across. Case 6, the mirror?|No: the cyan slot is occupied.
 wait 1
 alone
+text y turns the whole cube:|the right face comes to the front.
 text We look on all four sides, in every Dw position.|No green case fits.
 speed 0.35
 do Dw Dw y Dw Dw Dw Dw y Dw Dw Dw Dw y Dw Dw Dw Dw y
@@ -79,7 +80,7 @@ do Rw2 Dw2 Rw' Dw2 Rw2
 wait 0.5
 alone
 board 1 green
-text Start again with green. One Dw, and the tile shows in front.|Now it lies flat on white.
+text Start again with green. One Dw, and the other tile shows in front.|The blue moves turned it too: now it lies flat on white.
 do Dw
 nofit 3-L
 text Case 3, the mirror? No: the purple slot is occupied.
@@ -158,7 +159,7 @@ speed 0.8
 do Lw' f Lw
 alone
 board 1 green
-text One is up. Green again.|Two Dw, and our first tile is in front.
+text One is up. Green again.|Two Dw, and the tile that blue turned is in front.
 do Dw Dw
 nofit 3-R
 text Now its cyan slot is free. Case 3?|No: the purple slot is occupied.
@@ -185,7 +186,7 @@ nofit 7-R
 text Case 7, for the same tile?|No: the purple slot is occupied, and red isn't empty.
 wait 1
 alone
-text It is the same with the other tiles.|No green case fits, on any side.
+text The other tiles don't fit either.|No green case fits, on any side.
 speed 0.35
 do Dw Dw Dw Dw y Dw Dw Dw Dw y Dw Dw Dw Dw y Dw Dw Dw Dw y
 board 1 blue
@@ -323,7 +324,7 @@ do l'
 wait 1
 text Purple now lies flat on white, at the back.|One up, one down. It looks like no progress.
 wait 1
-text But a tile flat on white is easier to bring up.|Watch.
+text But now the purple tile can go up again, with case 4.|Watch.
 wait 0.5
 alone
 board 1 green
@@ -452,14 +453,14 @@ nofit 7-R
 text Case 7? No: the purple slot is occupied.
 wait 1
 alone
-text It is the same on every side. No green case fits.|And no tile stands, so blue doesn't fit either.
+text On the other sides nothing green fits either.|And no tile stands, so blue doesn't fit.
 speed 0.35
 do Dw Dw Dw y Dw Dw Dw Dw y Dw Dw Dw Dw y Dw Dw Dw Dw y
 board 1 grey
 text Grey. No tile lies flat on yellow, so not case 10.
 speed 0.6
 do Dw
-text A tile lies across: case 11, the rarest one.|There is nothing to check.
+text Two tiles lie across. The left one: case 11, the rarest one.|There is nothing to check.
 match 11-R
 wait 0.5
 text Nothing goes up. The tile only turns.
@@ -467,7 +468,7 @@ speed 0.8
 do Lw2 Dw2 Lw Dw2 Lw2
 alone
 board 1 green
-text Green again. One Dw, and look:|now a tile lies flat on white, with nothing in its way.
+text Green again. One Dw, and look:|the two tiles that lay across now lie flat on white.
 speed 0.6
 do Dw
 text Case 4.|Cyan: free? Red: all empty? Both yes.
@@ -477,7 +478,7 @@ speed 0.8
 do Fw d Fw'
 alone
 board 1 green
-text Green again. The next tile, at once:|case 4, the mirror.
+text Green again. Now the tile that case 11 turned:|case 4, the mirror.
 match 4-L
 wait 0.5
 do Fw' d' Fw
@@ -499,7 +500,7 @@ wait 1
 title What to remember
 board off
 note boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/#step2
-text Blue and grey don't bring you nearer at once.|They change the cube, so that a green case fits again.
+text Blue and grey don't bring you nearer at once.|They change the cube, until a green case fits again.
 wait 1
 text After case 9 or 11, look at all the tiles,|not only at the one that turned.
 wait 1
