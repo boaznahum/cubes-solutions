@@ -2,6 +2,8 @@
 
 Asked by Boaz on 2026-12-24, after step 2 of the guide changed on `main`. For the session "Bandaged cube solution video"; the drawing is done by `video-creation-hw-server`. Delete this file when both jobs are done.
 
+**Job 2, "advanced 1", goes first** (Boaz, 2026-12-24: "talk to session to create the advanced video"). The tools need purple for both jobs.
+
 ## Job 1: the step 2 video again, then the full video
 
 What changed on the page since the step 2 video of 2026-12-23. The page is `guides/bandaged-5x5/index.html`; why it changed: the top of `guides/bandaged-5x5/HANDOFF-step2.md`.
@@ -18,7 +20,7 @@ The tools:
 
 - `../step2_video_cubes.txt` already has the new numbers (the same cubes; `python3 ../step2_video_cases.py check` passes).
 - `part3-step2.txt` still has the old numbers, titles and "thin line" texts. `cube 1-R:2` in it now shows another case, so write it again.
-- `make.py` and `step2_cases.py` still read and draw the thin line; purple is new for them.
+- `make.py` and `step2_cases.py` still read and draw the thin line; purple is new for them. In short words for the voice: "Purple: a tile here would come down. So this slot must be free." After the moves: "Purple is where it would lie." In case 10: "Here a tile stands in purple. It comes down."
 - In a green case more than one tile can go up at once on a real cube.
 
 Then: the full video, the subtitles in both languages, the Hebrew voice, the chapter times, the descriptions. When the new videos are on YouTube, take the note `id="step2-video-note"` off the page.
