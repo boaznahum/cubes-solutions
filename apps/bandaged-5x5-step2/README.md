@@ -32,4 +32,6 @@ GitHub runs all but the last two after every change of the guide or the app (`.g
 - **A case, its outlines or moves:** nothing to do. New titles or moves: `node build/voice_list.mjs > voice/sentences.txt`, make the missing clips, `node build/voice_list.mjs index`.
 - **The recipe's words:** `test/page.mjs` fails and prints them. Change `src/engine.js` if needed, then `src/recipe.js`.
 
+`python3 build/preview.py OUTDIR` makes a copy that stands alone, for a private artifact.
+
 To try it here: `python3 -m http.server` in the repository, then open `/apps/bandaged-5x5-step2/`. `example.json` is a cube to try without photos (`test/example.py`).

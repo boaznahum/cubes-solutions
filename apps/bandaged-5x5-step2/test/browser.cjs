@@ -1,7 +1,8 @@
 // The whole page in a phone-size browser.  NODE_PATH=$(npm root -g) node test/browser.cjs [OUTDIR for pictures] [six photos, JPG]
 // The example goes to the end in both ways; with photos: they are read, checked by the reader, and guided to the end.
 const { chromium, devices } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path');
-const root = path.join(__dirname, '../../..'), [out, ...photos] = process.argv.slice(2), TYPE = { html: 'text/html', js: 'text/javascript', css: 'text/css', svg: 'image/svg+xml', json: 'application/json' };
+// APP=DIR: another copy of the page (build/preview.py).
+const own = path.join(__dirname, '..'), APP = process.env.APP || own, root = APP === own ? path.join(own, '../..') : APP, [out, ...photos] = process.argv.slice(2), TYPE = { html: 'text/html', js: 'text/javascript', css: 'text/css', svg: 'image/svg+xml', json: 'application/json' };
 const server = http.createServer((q, r) => {
   let f = path.join(root, decodeURIComponent(q.url.split('?')[0])); if (f.endsWith('/')) f += 'index.html';
   if (!f.startsWith(root) || !fs.existsSync(f)) { r.writeHead(404); return r.end(); }
@@ -9,7 +10,7 @@ const server = http.createServer((q, r) => {
 });
 (async () => {
   await new Promise(r => server.listen(0, r));
-  const url = `http://localhost:${server.address().port}/apps/bandaged-5x5-step2/`, b = await chromium.launch(), c = await b.newContext(devices['iPhone 13']), p = await c.newPage(), errors = [];
+  const url = `http://localhost:${server.address().port}${APP === own ? '/apps/bandaged-5x5-step2/' : '/'}`, b = await chromium.launch(), c = await b.newContext(devices['iPhone 13']), p = await c.newPage(), errors = [];
   p.on('pageerror', e => errors.push(e.message)); p.on('console', m => { if (m.type() === 'error' && !/404/.test(m.text())) errors.push(m.text()); });
   const shot = n => out && p.screenshot({ path: path.join(out, n + '.png'), fullPage: n[0] === '6' });
   const end = async name => {
@@ -18,9 +19,15 @@ const server = http.createServer((q, r) => {
     await p.waitForTimeout(100);
     const t = await p.textContent('#title'); console.log(`${name}: ${n} times Next, then "${t}"`); if (t !== 'Step 2 is done') errors.push(`${name}: ${t}`);
   };
+  // the test browser can't play .m4a: a short sound stands in for every clip
+  const n = 2400, wav = Buffer.alloc(44 + n * 2); wav.write('RIFF', 0); wav.writeUInt32LE(36 + n * 2, 4); wav.write('WAVEfmt ', 8); wav.writeUInt32LE(16, 16); wav.writeUInt16LE(1, 20); wav.writeUInt16LE(1, 22); wav.writeUInt32LE(8000, 24); wav.writeUInt32LE(16000, 28); wav.writeUInt16LE(2, 32); wav.writeUInt16LE(16, 34); wav.write('data', 36); wav.writeUInt32LE(n * 2, 40);
+  let clips; await p.route('**/voice/*.m4a', r => r.fulfill({ contentType: 'audio/wav', body: wav }));
+  await p.addInitScript(() => { window.byPhone = []; const s = speechSynthesis.speak.bind(speechSynthesis); window.played = 0; const pl = HTMLMediaElement.prototype.play; HTMLMediaElement.prototype.play = function () { if (!this.src.startsWith('data:')) window.played++; return pl.call(this); }; speechSynthesis.speak = u => { if (u.text) window.byPhone.push(u.text); s(u); }; });
   await p.goto(url); await shot('1-start');
   await p.click('#example'); await p.waitForSelector('#guide:not([hidden])');
   await p.waitForTimeout(400); await shot('2-first');
+  await p.waitForTimeout(2500); clips = await p.evaluate(() => window.played); console.log(`first step: ${clips} clips played, by the phone's voice: ${JSON.stringify(await p.evaluate(() => window.byPhone))}`);
+  if (fs.readFileSync(path.join(APP, 'voice/index.json'), 'utf8').length > 5 && (clips < 1 || (await p.evaluate(() => window.byPhone.length)))) errors.push('the clips are not used');
   const seen = new Set();
   for (let i = 0; i < 40 && seen.size < 3; i++) {
     await p.click('#next'); const has = await p.locator('#lines li.small').count() ? 'fits' : await p.locator('#title.big').count() ? 'move' : 'look';
