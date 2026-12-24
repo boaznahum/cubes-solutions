@@ -21,6 +21,8 @@ PICKS = [
     ("All eight down, the long way", "x2000", 3971, "3 1m 6m 4 8 9 9m 6 2 4m"),
     ("The rarest: case 11", "w5000", 8340, "8 11 4 4m 1m"),
     ("All eight down, and case 11", "x5000", 2506, "7m 3 6m 7 11 3 4m 2 4m"),
+    # of the 34,000: the most cases (10, only 5 cubes need so many) and the most blue ones (3)
+    ("The hardest: ten cases, three of them blue", "w2000", 403, "8m 8 9 9 4m 6 9m 6 4m 6"),
 ]
 
 
