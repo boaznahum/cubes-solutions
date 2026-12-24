@@ -23,7 +23,7 @@ python3 test/stress.py SEED N OUT.txt     # the solution on N random cubes; a re
 python3 test/stress.py broken             # is that test strict? Spoiled pages must be caught
 python3 test/photos.py DIR or six photos  # the photo reader (DIR: from tools/bandaged-5x5/video/tap_page_photos.py)
 NODE_PATH=$(npm root -g) node test/browser.cjs [OUTDIR] [six photos]     # the whole page, phone size
-- `node test/light.mjs SIX.raw`: the same six real photos in other light (warm, cold, dark, bright, each its own) must give the same cube.
+node test/light.mjs [six photos, raw]      # the same photos in other light: warm, cold, dark, bright
 ```
 
 GitHub runs all but the last two after every change of the guide or the app (`.github/workflows/bandaged-5x5-step2-app.yml`).
