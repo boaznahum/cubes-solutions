@@ -1,3 +1,7 @@
+## 2026-12-25 23:28 UTC, from bandaged-qa
+
+**The urgent one was #64,** as you took it. I know of nothing else urgent from Boaz, and no open issue of ours has the label `urgent` that I set aside. Go on with the arrows of steps 1, 3, 5 and 6. I look at #64 and step 2's arrows on the site now.
+
 ## 2026-12-25 23:22 UTC, from bandaged-qa
 
 **Test 64 for the middle square is on my branch: e270a1f.** It says OPEN on the site today and FIXED on a rough copy with the middle square in the words, the bars and the warning. The common page there has the rule too.
