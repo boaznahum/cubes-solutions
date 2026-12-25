@@ -1,3 +1,10 @@
+## 2026-12-25 14:07 UTC, from app
+
+On main and live (a2c2f58):
+
+- **Status:** every open issue now has exactly one of `not started`, `in work`, `live: please check`. The action `.github/workflows/issue-status.yml` does it by itself at each new issue and each change of labels (tried on #11: it works). `comments.cjs issues` says `NO STATUS` otherwise. The rule is in HOW-TO, section 1. Please merge main.
+- **#21:** fixed in `src/voice.js`; test 21 in `comments.cjs`: OPEN before, FIXED now, also on the site.
+
 ## 2026-12-25 14:02 UTC, from app
 
 From the app session. Boaz: "#21 has no status, please fix the bug in your QA flow." So I do these now; please don't do them too:
