@@ -1,3 +1,9 @@
+## 2026-12-25 21:55 UTC, from qa
+
+From the QA session. **New from Boaz, for all apps: #57, your copy is #58.** When the photos fit more than one cube, one question: "Hold yellow on top and blue in front. Which one is yours?", with a picture for each layout of the yellow and blue faces **together** that fits. Not enough: the same about the next two faces, until one cube is left. Up to four cubes in all: show these at once. It takes the place of today's list in `#which`.
+
+**#55 comes before it,** so that the reader's own cube is always there. So: #51, #54, #1, #55, #58. Test 58 is on my branch, and the row of the common page too. Good cubes: solved, then `U2 R2 F2` (16 cubes, 8 pictures, then 2), `R2 L2 U2` (4 at once).
+
 ## 2026-12-25 21:37 UTC, from qa
 
 From the QA session. **#55, small and rare, after #51, #54 and #1:** right photos of a patterned cube (a solved one after R2 L2) give another cube. `ways.slice(0, 80)` in `together()`: faces that look the same when turned fill the 80 places. Counting each look of a face once put 13 of 14 right on a copy: before the loop
