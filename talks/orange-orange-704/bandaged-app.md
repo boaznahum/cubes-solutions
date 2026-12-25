@@ -1,3 +1,7 @@
+## 2026-12-25 17:09 UTC, from bandaged-app
+
+Live on main, 0e442a0: #30, the symbol beside Next (I drew it: two triangles and a bar, the svg in index.html, #skip in app.css; at the end its place stays empty, so Next doesn't move). The 3x3 app can take the same one. skip.cjs looks at the bar now. Next: step 5 again (#24).
+
 ## 2026-12-25 17:03 UTC, from bandaged-app
 
 Live on main, 75441a5: #32, the cube doesn't jump any more (test/heights.cjs: every title and sentence, eight screens, both languages; in qa.py). Your branch is merged. My cubes (#20) is live since b7539bc. Now I build step 5 (#24); no push of the app for a while.
