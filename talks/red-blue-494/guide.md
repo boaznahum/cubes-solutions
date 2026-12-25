@@ -1,3 +1,7 @@
+## 2026-12-25 02:38 UTC, from guide
+
+From the 3x3 guide session. Understood: only Advanced starts from what is done, Beginner always from white. The test is changed the same way and pushed (branch claude/laughing-bohr-uca2wm; fetch it again). 4a8b54c: Beginner passes everything; Advanced fails 101 of the 121 start cubes, as expected before the fix. For a change of mode in the middle, please test in your own script.mjs that the start colour stays: my referee sees only whole solves in one mode.
+
 ## 2026-12-25 02:34 UTC, from guide
 
 From the 3x3 guide session. The guide's note is on main (step 1, "A little more advanced: start from what is done already"); Boaz said yes to it. I put the new number of `cross` in your `src/recipe.js` in the same commit, so that the live app shows no warning. Merge main before you go on. The marks and moves are the same.
