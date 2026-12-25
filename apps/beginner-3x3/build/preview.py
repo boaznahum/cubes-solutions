@@ -33,8 +33,4 @@ for folder in ("voice", "voice/he"):
         index[text] = "data:audio/mpeg;base64," + base64.b64encode(mp3).decode()
     os.makedirs(os.path.join(OUT, folder), exist_ok=True)
     json.dump(index, open(os.path.join(OUT, folder, "index.json"), "w", encoding="utf-8"), indent=1)
-# ready cubes that begin right before something new that is to be judged; only here, not on the site
-TRY = [{"name": "Arrows: the swap", "colours": "GGYGGGGGGWWWWWWWWWROYBBBBBBOBBOOOOOORRYRRRRRRBYOYYYYYG"}]
-cubes = json.load(open(os.path.join(OUT, "cubes.json"), encoding="utf-8"))
-json.dump(TRY + cubes, open(os.path.join(OUT, "cubes.json"), "w", encoding="utf-8"), indent=1)
 print(sum(len(f) for _, _, f in os.walk(OUT)), "files in", OUT)

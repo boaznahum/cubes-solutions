@@ -148,14 +148,16 @@ export function script(start, rules, way, { from = 'photos', open = null, base =
   /** Only the beginner hears these; only the first time. */
   const why = (...l) => (slow ? l.flat().filter(Boolean) : []), once = t => { if (known.has(t)) return []; known.add(t); return why(t); };
 
-  /** A case: words[k] before its part number k. A row of moves is slow the first time (one move for each Next) and flowing after that. */
-  function play(name, parts, words, marks, tail = null) {
+  /** A case: words[k] before its part number k. arrows[k]: what this part does (the kinds in arrows.js), shown with the last of its words, or with the name of its first turn if there
+   *  are none; gone when that turn starts. A row of moves is slow the first time (one move for each Next) and flowing after that. */
+  function play(name, parts, words, marks, tail = null, arrows = []) {
     parts.forEach((moves, k) => {
       const row = moves.join(' '), last = k === parts.length - 1, sum = parts.length > 1 ? `${k + 1} of ${parts.length}` : '', say = (words[k] || []).filter(Boolean);
-      const lead = say.map((t, i) => (i || k ? t : { ...(t.say ? t : { say: t }), marks })), done = why(last && tail), base = { big: true, name, sum, sequence: moves, rule: played };
+      const lead = say.map((t, i) => (i || k ? t : { say: t, marks })), show = arrows[k] && { arrows: arrows[k] }, done = why(last && tail), base = { big: true, name, sum, sequence: moves, rule: played }, row1 = turns(moves);
+      if (show && lead.length) lead.push({ ...(t => (t.say ? t : { say: t }))(lead.pop()), ...show }); else if (show) Object.assign(row1[0], show);
       const fresh = slow && moves.length > 1 && !known.has('row ' + row), again = slow && moves.length > 1 && !fresh && !k && !told.has(row);
       known.add('row ' + row); if (again) told.add(row);
-      if (!fresh) { step({ ...base, title: row, acts: [...lead, ...(again ? [SAY.same] : []), ...turns(moves), ...done], together: true, before: marks, marks: after(marks, moves), wait: slow || last }); marks = after(marks, moves); return; }
+      if (!fresh) { step({ ...base, title: row, acts: [...lead, ...(again ? [SAY.same] : []), ...row1, ...done], together: true, before: marks, marks: after(marks, moves), wait: slow || last }); marks = after(marks, moves); return; }
       moves.forEach((m, i) => { step({ ...base, title: row, at: i, acts: [...(i ? [] : [...lead, SAY.moves]), ...turns([m]), ...(i === moves.length - 1 ? done : [])], before: marks, marks: after(marks, [m]) }); marks = after(marks, [m]); });
     });
   }
@@ -231,8 +233,8 @@ export function script(start, rules, way, { from = 'photos', open = null, base =
     const white = hit.rule.shows && hit.rule.shows.split(' ')[1];
     if (rule === 'corner-out') return play(what, hit.rule.parts, [why(hit.at === hit.to ? SAY.topTurned : SAY.topWrong, SAY.takeOut)], marks);
     if (rule === 'corner-in') return play(what, hit.rule.parts, [why(!now.last && SAY.atBottom, SAY.white[white], white === 'D' && SAY.roll)], marks, white === 'D' ? null : SAY.good);
-    if (rule === 'middle-out') return play(what, hit.rule.parts, [why(SAY.lift)], marks);
-    return play(what, hit.rule.parts, [why(SAY.goes[hit.to])], marks, SAY.good);
+    if (rule === 'middle-out') return play(what, hit.rule.parts, [why(SAY.lift)], marks, null, [[['pop']]]);
+    return play(what, hit.rule.parts, [why(SAY.goes[hit.to])], marks, SAY.good, [[['in', hit.to === 'FR' ? 1 : -1]]]);
   }
 
   /** Step 1: turn the top so that the place comes to the edge, put the edge in, turn the top back. */
@@ -259,7 +261,13 @@ export function script(start, rules, way, { from = 'photos', open = null, base =
     if (now.last !== 'set') { round++; step({ title: name, acts: [...once(SAY.only4).flatMap(t => [t, { rest: true }]), marks.length ? { say: SAY.shape[hit.shape], marks, rest: true } : SAY.shape[hit.shape]], marks, wait: slow }); }
     if (hit.do === 'set') return set(name, why(hit.shape === 'L' ? SAY.holdL : SAY.holdLine), hit.moves, marks);
     const row = hit.rule.parts[0].join(' '), one = rules.filter(c => c.case === 'cross-up' && c.moves.length > 1).every(c => c.moves.join(' ') === row);       // one row for all three
-    play(name, hit.rule.parts, [why(!one || hit.shape === 'line' && !known.has('row ' + row) ? SAY.cross : (known.has('row ' + row) ? SAY.makes : SAY.makesFirst)[hit.shape])], []);
+    play(name, hit.rule.parts, [why(!one || hit.shape === 'line' && !known.has('row ' + row) ? SAY.cross : (known.has('row ' + row) ? SAY.makes : SAY.makesFirst)[hit.shape])], [], null, rolls(hit.rule.parts));
+  }
+
+  /** For each part of a row that makes the cross: which edges get yellow on top, and which lose it. Always two. */
+  function rolls(parts) {
+    const c = cube.copy(), up = () => ['UF', 'UR', 'UB', 'UL'].filter(at => c.see(at, 'U') === 'Y');
+    return parts.map(moves => { const was = up(); c.turn(moves.join(' ')); const now = up(); return moves.length > 1 ? [...now.filter(at => !was.includes(at)).map(at => ['roll', at, at[1]]), ...was.filter(at => !now.includes(at)).map(at => ['drop', at, at[1]])] : null; });
   }
 
   /** Step 4b: the right edge, then the back, then the last two. */
@@ -267,23 +275,23 @@ export function script(start, rules, way, { from = 'photos', open = null, base =
     round++;
     const name = 'The side colours';
     if (hit.do === 'set') return set(name, why(SAY.right4), hit.moves, road(hit.at, hit.to));
-    const swap = () => { const t = known.has('swap') ? SAY.sameSwap : SAY.swap; known.add('swap'); return { say: t, arrows: [['swap', 'UF', 'UL']] }; };       // the arrows show it while it is said. One sequence, and each time the reader hears that it is the same
-    if (hit.last) return play(name, hit.rule.parts, [[SAY.lastTwo, swap()]], orange(['UF', 'UL']));
+    const swap = () => { const t = known.has('swap') ? SAY.sameSwap : SAY.swap; known.add('swap'); return t; }, both = [['swap', 'UF', 'UL']];       // one sequence, and each time the reader hears that it is the same
+    if (hit.last) return play(name, hit.rule.parts, [[SAY.lastTwo, swap()]], orange(['UF', 'UL']), null, [both]);
     const words = hit.at === 'UL' ? [[SAY.backLeft, SAY.swapReady], [swap()], [SAY.swapBack]] : [[SAY.backFront, swap()], [SAY.swapReady], [swap()], [SAY.swapBack]];
-    play(name, hit.rule.parts, words, road(hit.at, hit.to));
+    play(name, hit.rule.parts, words, road(hit.at, hit.to), null, hit.rule.parts.map(p => (p.length > 1 ? both : null)));
   }
 
   /** Step 5: one corner stays, three go round. */
   function places(hit, now) {
-    const name = 'Corners to their places';
-    if (!hit.right.length) { round++; return play(name, hit.rule.parts, [[SAY.none]], []); }
+    const name = 'Corners to their places', arrows = [[['round', 'UFL', 'UBR', 'UBL']]];
+    if (!hit.right.length) { round++; return play(name, hit.rule.parts, [[SAY.none]], [], null, arrows); }
     if (now.last !== 'places' && now.last !== 'hold') {
       round++;
       const hold = hit.do === 'hold' ? hit.moves : [], marks = orange(hit.right);
       step({ title: name, acts: [{ say: SAY.one, marks, rest: true }, ...why(SAY.stays), ...whole(hold)], marks: after(marks, hold), wait: slow });
       if (hold.length) return;
     }
-    play(name, hit.rule.parts, [now.last === 'places' ? [SAY.roundAgain] : why(SAY.round)], orange(['UFR']));
+    play(name, hit.rule.parts, [now.last === 'places' ? [SAY.roundAgain] : why(SAY.round)], orange(['UFR']), null, arrows);
   }
 
   /** Step 6: the corners one after the other at the front right; only U between them. */
@@ -292,7 +300,7 @@ export function script(start, rules, way, { from = 'photos', open = null, base =
     if (hit.last) return set('The last turn', why(SAY.sides), hit.moves, []);
     const marks = orange([hit.at]);
     if (hit.do === 'set') return set('The next corner', why(now.last === 'twist' ? SAY.next6 : SAY.find6), hit.moves, marks);
-    play('Turn the corner', hit.rule.parts, [[SAY.times[hit.rule.parts.length]]], marks);
+    play('Turn the corner', hit.rule.parts, [[SAY.times[hit.rule.parts.length]]], marks, null, [[['roll', hit.at, hit.rule.shows.split(' ')[1]]]]);
   }
 }
 

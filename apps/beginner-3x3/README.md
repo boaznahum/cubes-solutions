@@ -11,6 +11,7 @@ A web page: six photos of a 3x3 in (or a scrambled or a ready cube), then it gui
 | `src/cube.js`, `src/legal.js` | the cube on the screen; can this cube be, and if not, why |
 | `src/photos.js`, `src/assemble.js` | one photo -> one face; six faces, any order and any way round -> the nearest real cube, or which photo to take again |
 | `src/guide.js` | the steps for the reader and every sentence, for "Beginner" and "Advanced" |
+| `src/arrows.js` | the arrows before the first turn of an algorithm: what it will do. `play()` in `guide.js` gives them to a step |
 | `src/render.js`, `src/draw.js` | the realistic cube (WebGL), its hidden faces and outlines |
 | `src/voice.js`, `src/app.js` | the voice, the page |
 | `src/colours.js` | the start colour of Advanced, and the guide's words and pictures in other colours |
@@ -70,7 +71,8 @@ NODE_PATH=$(npm root -g) node test/last.cjs                       # the last cub
 NODE_PATH=$(npm root -g) node test/one_voice.cjs                  # only the recorded voice, never the phone's own, also when the clips come late or never
 NODE_PATH=$(npm root -g) node test/start.cjs [OUTDIR]             # Advanced starts from what is done already, Beginner from white
 NODE_PATH=$(npm root -g) node test/hebrew_page.cjs [OUTDIR]       # the page in Hebrew: right to left, nothing left in English, every sentence has room
-NODE_PATH=$(npm root -g) node test/arrows.cjs DIR [OUTDIR]        # the arrow that shows what the swap does: with its sentence, gone at the first turn (DIR: from build/preview.py)
+NODE_PATH=$(npm root -g) node test/arrows.cjs [OUTDIR]            # the arrows come before the first turn and are gone when it begins, in both modes (script.mjs: they are true)
+NODE_PATH=$(npm root -g) node build/arrows.cjs OUTDIR [NAME]      # pictures of all the arrows, as the app draws them
 ```
 
 GitHub runs the first nine after every change of the guide or the app (`.github/workflows/beginner-3x3-app.yml`). To try the app before it is on the site: `python3 build/preview.py OUTDIR`.

@@ -191,7 +191,7 @@ function title(s, now = s.at) {
   if (!s.sequence) { h.textContent = T(s.title); return; }
   s.sequence.forEach((m, i) => { const e = document.createElement('span'); e.textContent = m; e.className = i === now ? 'now' : 'seq'; h.append(e, ' '); });
 }
-const WORD = 450, FADE = 1200, LOOK = 1500;                        // outlines start to fade in after the first words; time to find them on the cube
+const WORD = 450, FADE = 1200, LOOK = 1500, GROW = 600, same = (a, b) => JSON.stringify(a) === JSON.stringify(b);                        // outlines start to fade in after the first words; time to find them on the cube
 // Pause holds the step where it is: the sentence is said again when the reader goes on
 let paused = false, holds = 0, release = () => {}, gate = Promise.resolve();
 /** Next is on only when the page waits for the reader: the step is over, or they pressed Pause. */
@@ -214,11 +214,13 @@ async function go(i, done = 0) {               // done: turns of this step that 
   for (const a of acts) {
     if (a.move && s.together) title(s, done);
     if (a.marks) {
-      const [said, there] = await Promise.all([speak(a.say), wait(WORD).then(ok => ok && drawing.fade(cube, drawn, a.marks, FADE))]);
+      const [said, there] = await Promise.all([speak(a.say), wait(WORD).then(async ok => ok && (a.arrows && same(drawn, a.marks) || await drawing.fade(cube, drawn, a.marks, FADE)) && (!a.arrows || drawing.grow(cube, a.marks, a.arrows, GROW)))]);
       if (!said || !there || !on()) return;
       drawn = a.marks;
-    } else if (a.arrows) { if (!(await Promise.all([speak(a.say), drawing.grow(cube, drawn, a.arrows, 600)]))[0] || !on()) return; }      // they stay until the first turn: no time is added
-    else if (typeof a === 'string' || a.say) { if (!(await speak(a.say || a))) return; }
+    } else if (typeof a === 'string' || a.say) {
+      if (a.arrows) drawing.grow(cube, drawn, a.arrows, a.move ? GROW / 2 : GROW);      // nobody waits for them; they stay until the first turn
+      if (!(await speak(a.say || a))) return;
+    }
     if (a.rest && !(await wait(LOOK))) return;
     if (!a.move) continue;
     drawing.arrow = null; drawing.arrows = [];

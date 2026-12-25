@@ -21,7 +21,7 @@ function roll(at, face) {
 /** From p to q, pulled to c on the way. */
 const curve = (p, c, q) => row(t => p.map((v, i) => v * (1 - t) ** 2 + 2 * c[i] * t * (1 - t) + q[i] * t * t));
 /** What an algorithm does -> what is drawn: ['swap', a, b]: they change places; ['round', a, b, c]: each to the next, on the top; ['in', side]: the top front edge goes down to the right (1) or the left (-1);
- *  ['pop']: out of the front right to the top, dashed: it only gets out; ['roll', at, face]: this side comes up; ['drop', at, face]: the top goes down to this side; ['glow', ...squares]: the next shape; ['dim', ...squares]: not in it any more. */
+ *  ['pop']: out of the front right to the top, dashed: it only gets out; ['roll', at, face]: this side comes up; ['drop', at, face]: the top goes down to this side. */
 const KIND = {
   swap: (a, b) => [{ pts: half(a, b), both: true }],
   round: (...l) => l.map((a, i) => ({ pts: bow(a, l[(i + 1) % l.length], 'U', -.12, .1) })),
@@ -29,11 +29,7 @@ const KIND = {
   pop: () => [{ pts: curve([1.62, .1, 1], [1.75, 2.1, .55], [.12, 1.6, -.9]), dash: true }],
   roll: (at, face) => [{ pts: roll(at, face) }],
   drop: (at, face) => [{ pts: roll(at, face).reverse() }],
-  glow: (...ids) => ids.map(id => ({ glow: flat(id) })),
-  dim: (...ids) => ids.map(id => ({ glow: flat(id), dim: true })),
 };
-/** The corners of a square. */
-function flat(id) { const m = PLACE[id].map((v, i) => v + SPIN[id][i] * .5), [i, j] = [0, 1, 2].filter(k => !SPIN[id][k]); return [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([a, b]) => { const c = [...m]; c[i] += .4 * a; c[j] += .4 * b; return c; }); }
 export const drawn = list => list.flatMap(([kind, ...a]) => KIND[kind](...a));
 
 const PURPLE = ['#b05cff', '#7a1fd1'];
@@ -55,11 +51,4 @@ export function arrow(g, pts, s, { both = false, dash = false } = {}) {
   g.save(); g.lineJoin = g.lineCap = 'round';
   g.shadowColor = 'rgba(0,0,0,.45)'; g.shadowBlur = .14 * s; g.shadowOffsetY = .05 * s; g.strokeStyle = '#fff'; g.lineWidth = .15 * s; path(); g.stroke(); g.shadowColor = 'transparent';
   g.fillStyle = paint; g.fill(); g.strokeStyle = 'rgba(0,0,0,.25)'; g.lineWidth = .015 * s; g.stroke(); g.restore();
-}
-/** A square of the top that will be in the next shape: yellow light with a purple rim. */
-export function glow(g, pts, s, { strength = 1, dim = false } = {}) {
-  g.save(); g.globalAlpha = strength; g.lineJoin = 'round'; g.beginPath(); pts.forEach((p, i) => (i ? g.lineTo(...p) : g.moveTo(...p))); g.closePath();
-  if (dim) { g.fillStyle = 'rgba(120,118,110,.75)'; g.fill(); g.restore(); return; }
-  g.shadowColor = '#fff27a'; g.shadowBlur = .5 * s; g.fillStyle = 'rgba(255,236,60,.8)'; g.fill(); g.shadowColor = 'transparent';
-  g.strokeStyle = '#fff'; g.lineWidth = .15 * s; g.stroke(); g.strokeStyle = PURPLE[1]; g.lineWidth = .08 * s; g.stroke(); g.restore();
 }

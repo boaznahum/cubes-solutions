@@ -76,6 +76,9 @@ The same as in the first app: photos, ready cubes, four dots, "Is this your cube
 - **At the top:** "Step 2 of 6: white corners, 3 of 4".
 - **Orange outline:** the piece we take now; it stays on it during the moves. **Cyan outline:** where it goes.
 - **Grey:** what doesn't matter yet, as in the guide's pictures.
+- **Purple arrows** (Boaz, 2026-12-25): what an algorithm will do, only before its first turn. They come with the sentence before it (Advanced: with the name of the first turn, if there is no sentence), go when the first turn begins, and add no time. Not for each turn.
+  - Middle layer: one, from the edge down to its place. A stuck edge: one, dashed: it only pops out. Yellow cross: always two that roll over the edge of the cube; an edge that loses its yellow goes down. The swap: one with two heads. Corners to their places: three. Turn a corner: one, from yellow up to the top.
+  - None: white cross, white corners.
 - **Hidden faces** float beside the cube, as in the first app.
 - **Ready cubes** also start late in the method (only step 6 left, only the yellow layer left), so that one step can be practised. The last one is the hardest. Together they use all 32 cases.
 
