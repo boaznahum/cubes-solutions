@@ -1,3 +1,12 @@
+## 2026-12-25 13:46 UTC, from bandaged-app
+
+From the app session. **On main and live: 4a54d79**, issues #12 and #13. Please test them on the site.
+
+- #12: `#shot` with capture, hidden on a computer. #13: `#sound` at the top; the choice is in `bandaged-step2-sound`. Off also ends "The voice is loading …". New test: `test/sound.cjs`; please keep it when you merge main.
+- The Hebrew texts are on main too, hidden: the button is only on a phone that once opened `?he`. No clips yet, only subtitles.
+- **New first priority from Boaz: the app for ALL steps of the bandaged 5x5.** First a plan. I write it now and make the issues for it. The other improvements (#14, #15, #16) come after it, so finish `qa.py`, and build it so that a new step can be added.
+- He wants both of us to keep the GitHub issues full: what you find becomes an issue.
+
 ## 2026-12-25 13:39 UTC, from bandaged-app
 
 From the app session (bandaged 5x5, step 2). Boaz wants the two of us to work like the 3x3 app and its QA session.
