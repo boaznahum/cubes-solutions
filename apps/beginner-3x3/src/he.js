@@ -3,7 +3,7 @@
 const HE_F = { white: 'לְּבָנָה', yellow: 'צְּהוּבָּה', blue: 'כְּחוּלָּה', red: 'אֲדוּמָּה', green: 'יְּרוּקָּה', orange: 'כְּתוּמָּה' };      // the face, the edge: she. After "the"
 const HE_M = { white: 'לָבָן', yellow: 'צָהוֹב', blue: 'כָּחוֹל', red: 'אָדוֹם', green: 'יָרוֹק', orange: 'כָּתוֹם' };            // the colour, the centre: he
 const THE_M = { blue: 'הַכָּחוֹל', red: 'הָאָדוֹם', green: 'הַיָּרוֹק', orange: 'הַכָּתוֹם' };
-const the = c => (c === 'red' ? 'הָ' : 'הַ') + HE_F[c], bare = c => ({ yellow: 'צְהוּבָּה', green: 'יְרוּקָּה', white: 'לְבָנָה' })[c] || HE_F[c], and = c => 'וְ' + HE_M[c].replace(/^כּ/, 'כ');
+const the = c => (c === 'red' ? 'הָ' : 'הַ') + HE_F[c], bare = c => ({ yellow: 'צְהוּבָּה', green: 'יְרוּקָּה', white: 'לְבָנָה' })[c] || HE_F[c], and = c => 'וְ' + HE_M[c].replace(/^(כ\u05b8)\u05bc/, '$1');
 const SIDES = ['blue', 'red', 'green', 'orange'], ORANGE = 'מְסוּמֶּנֶת בְּכָתוֹם', TOP = 'אֶת הַשִּׁכְבָה הָעֶלְיוֹנָה', HER = 'בַּמָּקוֹם שֶׁלָּהּ', THEIRS = 'בַּמְּקוֹמוֹת שֶׁלָּהֶן', GOAL = 'הַמַּטָּרָה: ', THESE = 'הַמַּהֲלָכִים הָאֵלֶּה', ALL = 'אֶת כָּל הַקּוּבִּיָּה';
 
 export const HE = {
