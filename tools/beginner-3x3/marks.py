@@ -33,7 +33,7 @@ MARKS = [
     ('cross', 'White facing down: ', '<code>F2</code>', 'case="cross-in" at="DF" shows="white D"'),
     ('cross', 'White in front: ', "<span><code>F'</code> takes it to the front right, then <code>U' R U</code></span>", 'case="cross-in" at="DF" shows="white F"'),
     ('cross', 'until the edge is on the right, do ', "<code>R'</code>", 'case="cross-out" at="UR" to="FR"'),
-    ('corners', 'At the top front right: ', "<code>R' D' R</code>", 'case="corner-out" at="UFR"'),
+    ('corners', 'Take it down: ', "<code>R' D' R</code>", 'case="corner-out" at="UFR"'),
     ('corners', 'At the top back right: ', "<code>B' D' B</code>", 'case="corner-out" at="UBR"'),
     ('corners', 'Top back left: ', "<code>B D' B'</code>", 'case="corner-out" at="UBL"'),
     ('corners', 'Top front left: ', "<code>F' D' F</code>", 'case="corner-out" at="UFL"'),

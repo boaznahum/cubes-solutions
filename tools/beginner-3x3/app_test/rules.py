@@ -4,7 +4,7 @@
     python3 rules.py ROOT "R U F2 ..."  # another cube: these moves on the solved cube, yellow on top, blue in front
     python3 rules.py ROOT cases         # every case of the white cross, with every colour
     python3 rules.py ROOT start         # cubes with a layer or a cross done already, in every colour
-    python3 rules.py ROOT random 200 7  # 200 random cubes, seed 7
+    python3 rules.py ROOT random 200 7  # 200 random cubes, seed 7 (both numbers are needed)
     python3 rules.py guide [...]        # the same cubes, solved by the guide's model.py: the referee must pass them
     python3 rules.py broken             # is the referee strict? The guide's solutions, spoiled in many ways: each must be caught
 
