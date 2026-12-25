@@ -1,9 +1,10 @@
 """Make the bandaged 5x5's black-and-white cheat sheet: its pictures (img/bw/) and the page (cheat-sheet-bw.html).
 
 Boaz, 2026-12-24: "work on bw too, give me the smallest that still looks good"; "No need for 3x3 steps": so steps 2, 3,
-4 and 6 only, on one page. He prints in black and white: no colours, a colour is a letter, light grey is what doesn't
-matter (HOW-TO-MAKE-A-GUIDE.md, section 5). One picture for each case, before the moves; a case's mirror is only its
-moves, under them. Step 2's marks: black = the tile, thick frame = where it goes, ring = must be free too, black ring
+4 and 6 only. He prints in black and white: no colours, a colour is a letter, light grey is what doesn't matter
+(HOW-TO-MAKE-A-GUIDE.md, section 5). Step 2 has a picture for each case and one for its mirror ("I think there missing
+cases in step 2 b&w"; "add the mirror pictures, two pages is ok", 2026-12-25): it is page 1, the other steps are page 2.
+There a case has one picture, before the moves; its mirror is only its moves, under them. Step 2's marks: black = the tile, thick frame = where it goes, ring = must be free too, black ring
 filled = a tile stands there, cross = no tile exactly there.
 
 Moves and checks come from model.py's tables and algs.json, so the sheet can't drift from the guide.
@@ -24,7 +25,7 @@ import figures as F  # noqa: E402
 import model as M  # noqa: E402
 
 OUT = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else GUIDE
-VERSION = "1224bw3"                 # in the page's picture links: a new one when the pictures change
+VERSION = "1225bw4"                 # in the page's picture links: a new one when the pictures change
 S = 20                              # one sticker, in the pictures' own units
 D = 4.75                            # how far out a hidden face floats
 SHADE = {(0, 1, 0): "#f3f3f3", (0, 0, 1): "#e6e6e6", (1, 0, 0): "#d9d9d9"}
@@ -158,10 +159,10 @@ class Pic:
         return f'<img src="img/bw/{name}?v={VERSION}" style="--w:{w / S:.2f}" alt="{alt}">'
 
 
-def lines(moves):
+def lines(moves, longest=19):
     """Up to 7 moves on one line; more on two, as equal as they go."""
     mv = moves.split()
-    k = len(mv) if len(mv) < 8 and len(moves) < 20 else (len(mv) + 1) // 2
+    k = len(mv) if len(mv) < 8 and len(moves) <= longest else (len(mv) + 1) // 2
     return "<br>".join(f"<code>{' '.join(part)}</code>" for part in (mv[:k], mv[k:]) if part)
 
 
@@ -186,41 +187,60 @@ def short_way(cells):                       # a standing tile is one sticker wid
     return cells[0][0] == cells[1][0]
 
 
+def marks(check, slot, flip=1):
+    """What a picture shows, as (kind, places); flip=-1: seen in a mirror, left for right."""
+    out = set()
+    for w in check:
+        kind = w.split()[:-2]
+        cells = spot(w) if "tile" in kind else slot[tuple(w.split()[1:])]
+        out.add((" ".join(kind) or w.split()[0], frozenset((flip * x, y, z) for x, y, z in cells)))
+    return out
+
+
+def step2_picture(name, cid, moves, title, case, slot, bow):
+    chk = case["conditions"]["check"]
+    assert case["moves"] == moves, cid
+    src = next(w for w in chk if w.startswith("tile"))
+    over = src.split()[-1][0] == "U"                         # flat on yellow: the tile goes to the opposite slot
+    free = [tuple(w.split()[1:]) for w in chk if w.startswith("empty")]
+    full = [tuple(w.split()[1:]) for w in chk if w.startswith("full")]
+    goal = [w for w in free if over or w[0] != "B"]          # the other free one is emptied by the moves
+    red = [w for w in chk if w.startswith("not tile")]
+    used = {w[0] for w in free + full} | {w.split()[-1][0] for w in red + [src]}
+    turns = not free and not full                            # 9 and 11: nothing to check, the tile only turns
+    if turns:                                                # (Boaz, 2026-12-24: "nothing in them, only cubes with a front tile")
+        to = M.where(M.run(moves))
+        land = tuple(to[x] for x in spot(src))
+        assert not red and all(x[1] == -2 for x in land), cid          # it ends flat on white
+        used.add("D")
+    p = Pic([n for n, c in (("left", "L"), ("back", "B"), ("bottom", "D")) if c in used])
+    if turns:
+        p.lands(land)
+    for w in red:
+        p.cross(spot(w))
+    for w in free:
+        (p.goal if w in goal else p.ring)(slot[w])
+    for w in full:
+        p.ring(slot[w], full=True)
+    p.tile(spot(src))
+    if turns:
+        a, b = ([sum(x[i] for x in cells) / 2 for i in range(3)] for cells in (spot(src), land))
+        p.arrow(pt(a, (0, 0, 1)), pt(b, (0, -1, 0)), bow, cut=(0.75 if short_way(spot(src)) else 1.2, 0.35))
+    return p.save(name, f"{title}. {moves}.")
+
+
 def step2():
+    """A case and its mirror, side by side, each with its own moves."""
     algs, slot = cases(), {M.tile_place(t[0]): tuple(t) for t in M.EDGE_TILES}
-    out = {}
-    for num, colour, title, ((cid, moves, _), (mid, mirror, _)) in M.STEP2_LIST:
-        chk = algs[cid]["conditions"]["check"]
-        assert algs[cid]["moves"] == moves and algs[mid]["moves"] == mirror, cid
-        src = next(w for w in chk if w.startswith("tile"))
-        over = src.split()[-1][0] == "U"                     # flat on yellow: the tile goes to the opposite slot
-        free = [tuple(w.split()[1:]) for w in chk if w.startswith("empty")]
-        full = [tuple(w.split()[1:]) for w in chk if w.startswith("full")]
-        goal = [w for w in free if over or w[0] != "B"]      # the other free one is emptied by the moves
-        red = [w for w in chk if w.startswith("not tile")]
-        used = {w[0] for w in free + full} | {w.split()[-1][0] for w in red + [src]}
-        turns = not free and not full                        # 9 and 11: nothing to check, the tile only turns
-        if turns:                                            # (Boaz, 2026-12-24: "nothing in them, only cubes with a front tile")
-            to = M.where(M.run(moves))
-            land = tuple(to[x] for x in spot(src))
-            assert not red and all(x[1] == -2 for x in land), cid      # it ends flat on white
-            used.add("D")
-        p = Pic([n for n, c in (("left", "L"), ("back", "B"), ("bottom", "D")) if c in used])
-        if turns:
-            p.lands(land)
-        for w in red:
-            p.cross(spot(w))
-        for w in free:
-            (p.goal if w in goal else p.ring)(slot[w])
-        for w in full:
-            p.ring(slot[w], full=True)
-        p.tile(spot(src))
-        if turns:
-            a, b = ([sum(x[i] for x in cells) / 2 for i in range(3)] for cells in (spot(src), land))
-            p.arrow(pt(a, (0, 0, 1)), pt(b, (0, -1, 0)), 1.3, cut=(0.75 if short_way(spot(src)) else 1.2, 0.35))
-        short = title.split(",")[0] + (", nothing to check" if turns else "")
-        alt = f"Case {num}: {title.lower()}. {moves}."
-        out.setdefault(colour, []).append(figure(num, short, moves, p.save(f"s2-{num}.svg", alt), mirror))
+    out = []
+    for num, _, title, ((cid, moves, _), (mid, mirror, _)) in M.STEP2_LIST:
+        both = [(moves, step2_picture(f"s2-{num}.svg", cid, moves, f"Case {num}: {title.lower()}", algs[cid], slot, 1.3)),
+                (mirror, step2_picture(f"s2-{num}-m.svg", mid, mirror, f"Case {num}, the mirror", algs[mid], slot, -1.3))]
+        checks = algs[cid]["conditions"]["check"]
+        assert marks(checks, slot, -1) == marks(algs[mid]["conditions"]["check"], slot), f"{mid} is not the mirror of {cid}"
+        short = title.split(",")[0] + (", nothing to check" if len(checks) == 1 else "")
+        out.append(f'<figure class="pair"><p class="t"><b>{num}</b> {short}</p>'
+                   + "".join(f'<div><p class="mv">{lines(mv, 17)}</p>{img}</div>' for mv, img in both) + "</figure>")
     return out
 
 
@@ -347,7 +367,8 @@ PAGE = """<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bandaged 5x5 Cheat Sheet (black and white)</title>
-<meta name="description" content="The bandaged 5x5's own steps on one page, for a black-and-white printer (letters for colours): the long tiles up and home, the yellow centres and the small pieces.">
+<meta name="description" content="The bandaged 5x5's own steps on two pages, for a black-and-white printer (letters for colours): the long tiles up and home, the yellow centres and the small pieces.">
+<meta name="print-pages" content="2">
 <link rel="canonical" href="https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/cheat-sheet-bw.html">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/style.css">
@@ -368,6 +389,9 @@ PAGE = """<!doctype html>
   .bw figure .mi code { font-size: .8rem; }
   .bw code { background: none; padding: 0; white-space: nowrap; color: inherit; }
   .bw img { display: block; width: calc(var(--w) * var(--u)); height: auto; margin: 3px auto 0; background: #fff; }
+  .bw .pair { display: grid; grid-template-columns: auto auto; justify-content: center; gap: 0 14px; }
+  .bw .pair .t { grid-column: 1 / -1; }
+  .bw .s2 { --u: min(11px, 2.5vw); }
   .bw .key { display: inline-block; box-sizing: border-box; width: .5em; height: .95em; border: 2px solid currentColor; vertical-align: -.12em; }
   .bw .key.t { background: currentColor; }
   @media print {
@@ -378,10 +402,11 @@ PAGE = """<!doctype html>
     .bw h2 { font-size: 9.5pt; }
     .bw .say { font-size: 7.6pt; }
     .bw .row { gap: 1mm 1.5mm; margin-top: .8mm; flex-wrap: nowrap; }
-    .bw .two { display: grid; gap: 0 4mm; }
-    .bw .s2 { --u: 1.88mm; } .bw .s2 .row { justify-content: space-between; }
-    .bw .s34 { --u: 1.9mm; grid-template-columns: 1.12fr 1fr; }
-    .bw .s6 { --u: 2.25mm; }
+    .bw .two { break-before: page; }
+    .bw .s2 { --u: 2.05mm; } .bw .s2 .row { margin-top: 1.8mm; }
+    .bw .pair { gap: 0 3mm; }
+    .bw .s34 { --u: 2.8mm; }
+    .bw .s6 { --u: 2.8mm; }
     .bw .key { border-width: 1px; width: .55em; }
     .bw figure { break-inside: avoid; }
     .bw figure p { font-size: 7pt; line-height: 1.2; }
@@ -398,8 +423,7 @@ PAGE = """<!doctype html>
   <section class="s2">
     <h2>2. Long tiles up</h2><p class="say">Yellow on top. Loops, outside to inside: green (1 to 8), blue (9), grey (10, 11); side in front (<code>y</code>: like <code>U</code>); <code>Dw</code>; a tile in front, not in place yet. All marks fit: do the moves, start again with green.
     <span class="key t"></span> the tile. <span class="key"></span> it goes here: free. <b>○</b> free too. <b>●</b> a tile stands here. <b>✕</b> no tile exactly here.</p>
-    <div class="row over">@A@</div>
-    <div class="row">@B@</div>
+    @S2@
   </section>
   <div class="two s34">
   <section>
@@ -427,9 +451,10 @@ PAGE = """<!doctype html>
 def main():
     os.makedirs(os.path.join(OUT, "img", "bw"), exist_ok=True)
     s2, s3, s4, s6a, (b1, b2), s6c = step2(), step3(), step4(), step6a(), step6b(), step6c()
-    s2 = sum(s2.values(), [])
     page = PAGE
-    for key, figs in (("A", s2[:6]), ("B", s2[6:]), ("S3", s3), ("S4", s4), ("S6", s6a + b1), ("S6L", b2 + s6c)):
+    rows = (s2[:2], s2[2:4], s2[4:6], s2[6:8], s2[8:])
+    s2 = ['<div class="row">' + "\n".join(x) + "</div>" for x in rows]
+    for key, figs in (("S2", s2), ("S3", s3), ("S4", s4), ("S6", s6a + b1), ("S6L", b2 + s6c)):
         page = page.replace(f"@{key}@", "\n".join(figs))
     with open(os.path.join(OUT, "cheat-sheet-bw.html"), "w") as f:
         f.write(page)
