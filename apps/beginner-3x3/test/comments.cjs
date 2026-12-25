@@ -3,7 +3,7 @@
 // issues: also compares with GitHub (gh api): an issue that has no test yet, or no status label, or whose title was changed; one that is closed or "live: please check" and isn't fixed (exit 1
 // for each of these); one that is fixed and has no label yet, or no topic; and what Boaz wrote last, to be read. Only his issues count: the repository is public.
 const { execFileSync } = require('child_process'), { open, ready, next } = require('./site.cjs'), args = process.argv.slice(2), github = args.includes('issues'), address = args.find(a => a !== 'issues');
-const REPO = 'repos/boaznahum/cubes-solutions', BOAZ = 'boaznahum', TOPIC = '3x3 app', LIVE = 'live: please check', STATUS = ['not started', 'in work', LIVE], api = q => JSON.parse(execFileSync('gh', ['api', `${REPO}/${q}`], { encoding: 'utf8', maxBuffer: 1e8 }));
+const REPO = 'repos/boaznahum/cubes-solutions', BOAZ = 'boaznahum', TOPIC = '3x3 app', LIVE = 'live: please check', STATUS = ['not started', 'in work', 'blocked', LIVE], api = q => JSON.parse(execFileSync('gh', ['api', `${REPO}/${q}`], { encoding: 'utf8', maxBuffer: 1e8 }));
 
 /** Every step of many cubes, in both ways: made by the page's own files. Runs in the page. {way, stage, title, turn, say: [...], top: the colour on top, moves: [{move, arrows}], before, after: outlines} */
 const allSteps = async () => {
@@ -76,9 +76,10 @@ const TESTS = {
     return [count.places[1] > 0 && count.swap[1] > 0 && Object.keys(turns).length > 1 && [...Object.values(count), ...Object.values(turns)].every(([a, b]) => a === b), `all moving pieces have their outline: step 5 in ${count.places.join(' of ')} screens, the swap in ${count.swap.join(' of ')}; the arrow of a whole-cube turn goes to the front (x2: to the top) from the side that comes there: ${Object.entries(turns).map(([m, v]) => `${m} ${v.join(' of ')}`).join(', ')}`];
   } },
   4: { says: 'switch the language while solving', test: async ({ page }) => {      // in the middle of a step: Hebrew and back, the same cube at the same step
-    const p = await page('?he'); await ready(p, 5); for (let k = 0; k < 4; k++) await next(p);
+    const p = await page(); await ready(p, 5); for (let k = 0; k < 4; k++) await next(p);      // a new phone at the normal address: a hidden button is not live
     const button = p.getByRole('button', { name: /^(עברית|English)$/ }), where = () => p.evaluate(() => { const k = JSON.parse(localStorage.getItem('beginner-3x3')); return k.at + ' ' + location.hash; }), hebrew = () => p.evaluate(() => /[א-ת]/.test(document.getElementById('subtitle').textContent + document.getElementById('where').textContent));
     if (!(await button.first().isVisible().catch(() => false))) return [false, 'no language button while guiding'];
+    const spot = await button.first().boundingBox(), high = p.viewportSize().height; if (spot.y < 0 || spot.y + spot.height > high) return [false, `the language button is off the screen: ${Math.round(spot.y)} px down, the screen has ${high}`];
     const was = await where(), lang = await hebrew(); await button.first().click(); await p.waitForTimeout(600); const there = await hebrew(), same = await where() === was && await p.locator('#guide').isVisible();
     await button.first().click(); await p.waitForTimeout(600); const back = await hebrew() === lang && await where() === was;
     return [there !== lang && same && back && !p.errors.length, `the language changes: ${there !== lang}, the same cube and step: ${same}, and back: ${back} ${p.errors.join(' ')}`];
