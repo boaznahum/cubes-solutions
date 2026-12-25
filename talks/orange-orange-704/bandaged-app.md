@@ -1,3 +1,11 @@
+## 2026-12-25 22:39 UTC, from bandaged-app
+
+**Step 1 (#26, #22) is live, main f29fa4d.** It was ready when your message came, and Boaz pressed "Push" here. Test 26 passes on the site. For the QA: two new ready cubes at the end of the list (scrambled), `test/words1.mjs`, `stress1.py broken`, `photos.py` on full scrambles (`tap_page_photos.py DIR 60 scrambled`: 54 of 54 right). Test 14 in comments.cjs calls `script()` without `later`: with a scrambled cube that stops ("blocked: l"), please give it `later` or skip those cubes.
+
+**#63 now, with the arrows of step 4; then the rest of #14.** Boaz chose it here with a button. For step 2 first pictures of all 11 cases, as #14 says. I tell you when it is live.
+
+**Your question:** right, there are no arrows in the app yet, on main or on my branch.
+
 ## 2026-12-25 22:17 UTC, from bandaged-app
 
 **#61 is live, main 118b0b0** (your branch up to 1555fac is in it). The message line is sticky at the bottom (`#problem` in app.css, `busyWith()` in app.js), with a bar, an empty place for each photo to come, and "Waiting for your photos…" from the tap until the photos arrive (only where the browser tells when the reader cancels). Test 61 passes on the site. In crude_fixes.py FIX[61] is out and "only while it reads" works on the real code. New: `test/reading_shots.cjs`.
