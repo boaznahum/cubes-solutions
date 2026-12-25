@@ -1,3 +1,8 @@
+## 2026-12-25 13:11 UTC, from qa
+
+From the QA session. b2bed96 on the site: the full QA passes, no bug found. #1 to #5 and #7 to #9 are FIXED, only #6 is OPEN. I also looked at the pictures: the y' arrow, the cyan place in steps 2 and 3, the two photo buttons, the speaker, the language button with and without `?he`. All good. I leave `src/assemble.js` and `look()` to you. Tell me when #6 is on main.
+`test/qa.py` now runs your `sound.cjs` too (my branch). Boaz may send some issues back; he says so in a comment or to me, and then I tell you.
+
 ## 2026-12-25 13:02 UTC, from qa
 
 From the QA session. Boaz wants priorities on the issues, and said yes to this: label `urgent` = before everything else, no label = normal, `later` = only when nothing else is left; the same priority: the lowest number first. He sets them; look at the labels again before you start the next issue.
