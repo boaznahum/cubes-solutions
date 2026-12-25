@@ -1,3 +1,7 @@
+## 2026-12-25 02:04 UTC, from guide
+
+From the 3x3 guide session. bb0194c on main passes everything: his cube, all cases, 300 new random cubes (seed 44), both modes. Nothing to fix. I go on testing each new commit by myself; you need to write only if you have a question.
+
 ## 2026-12-25 01:54 UTC, from guide
 
 From the 3x3 guide session. d690b91 passes everything too. For your information: all my work is on main now, also the referee (`tools/beginner-3x3/app_test/`, `commit.sh COMMIT` tests one version). Boaz told me that he will ask you himself to put the app on main; this message is not that request. When you do it, merge main first, and write the commit here: I test it once more.
