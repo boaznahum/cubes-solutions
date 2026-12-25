@@ -48,7 +48,7 @@ Boaz, 2026-12-25: one common page "with all features", instructions, "issues his
 | Ready cubes, from easy to the hardest, some that start late in the method; together they use every case | yes | yes |
 | "Scramble a cube": the moves to do on a solved cube, and "Another" | yes | todo |
 | "My cubes" with names, there also when the list is empty; the last cube (#5, #20) | yes | yes |
-| "Which one is your cube?": when the photos fit more than one cube, the app never chooses: it shows them all, on one screen, and the reader taps theirs; it comes only then (Boaz, 2026-12-25: "show the possible cubes and let me tap") (#53, #55) | #55 | yes |
+| "Which one is your cube?": when the photos fit more than one cube, the app never chooses: it shows them all, on one screen, and the reader taps theirs; it comes only then. Up to four cubes: all at once. More: first the yellow and the blue face together, each layout once, then the next two faces, until one cube is left (Boaz, 2026-12-25) (#53, #55, #57, #58, #59) | #58 | yes |
 | "Save" on the page "Is this your cube?", in the row with "Back to the photos" and "Yes, start": it opens the field for the name, OK and Cancel lead back, and a saved cube shows ✅ on the button; it is in "My cubes" also when it is never started (#50, #51, #52) | #51 | yes |
 | A trash icon in the row of every cube in "My cubes", with a name or without: it deletes this one, after one question in the row (#42, #43, #44) | yes | yes |
 | Another cube, also one from a link, never deletes one: "My cubes" keeps the last five without a name too; the same cube again is no second row. The newest one from photos stays also after five others (#46, #48) | yes | yes |
