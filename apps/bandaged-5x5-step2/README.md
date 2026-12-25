@@ -15,7 +15,7 @@ A web page: six photos of the cube in, then it guides through steps 2 to 5 of th
 | `src/guide34.js` | the same for steps 3 and 4. A case is explained move by move the first time, then its moves flow |
 | `src/guide5.js`, `src/he5.js` | step 5, and its Hebrew. `pale`: the squares that don't matter now are drawn pale (`isPale`, used by `draw.js`) |
 | `src/mine.js` | "My cubes": what is kept in the browser. Every cube from photos is in the list; a ready one when it gets a name |
-| `src/words.js`, `src/he.js` | the language: the code has its texts in English, and `he.js` has the Hebrew of each. The button עברית / English changes it, also while solving, and the choice is kept. Until Boaz says that Hebrew may go live, the button is only on a phone that once opened `.../bandaged-5x5-step2/?he` (it remembers that); `?lang=he` opens the page in Hebrew at once |
+| `src/words.js`, `src/he.js` | the language: the code has its texts in English, and `he.js` has the Hebrew of each. The button עברית / English changes it, also while solving, and the choice is kept. On the first screen it is a word, while solving עב / EN beside the speaker. `?lang=he` opens the page in Hebrew at once |
 | `src/draw.js`, `src/voice.js`, `src/app.js` | the drawing, the voice, the page |
 | `cubes.json`, `src/bank.js` | the ready cubes to choose from (made by `build/bank.py`: add a cube there); the app solves them live |
 | `voice/sentences.txt` | every sentence, for the recorded voice (made by `build/voice_list.mjs`). A sentence without a clip is only a subtitle, never the phone's own voice, so make the clips before an update. Clips that aren't used any more stay for one update. Hebrew: `voice/he/`, the same way (`node build/voice_list.mjs he`) |

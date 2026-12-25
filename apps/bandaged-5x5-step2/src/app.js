@@ -11,11 +11,11 @@ import { about, packed, ready } from './bank.js';
 import * as mine from './mine.js';
 import { lang, setLang, show } from './words.js';
 
-const $ = id => document.getElementById(id), KEEP = 'bandaged-step2', HEBREW = window.HEBREW;
+const $ = id => document.getElementById(id), KEEP = 'bandaged-step2';
 /** A text on the page: written here in English, shown in the reader's language, and again when the language changes. */
 const put = (el, text) => { el.dataset.en = text; el.textContent = show(text); };
 const SCREENS = ['photos', 'library', 'bank', 'corners', 'check', 'lost', 'guide'];
-const screen = name => { if (['photos', 'library'].includes(name)) address(''); SCREENS.forEach(s => { $(s).hidden = s !== name; }); $('tools').hidden = name !== 'guide'; $('lang').hidden = name !== 'photos' || !HEBREW; document.querySelector('#guide .lang').hidden = !HEBREW; $('guideStep').hidden = name === 'guide';  const full = name === 'guide' || name === 'lost'; $('name').hidden = full; document.querySelector('main').classList.toggle('guiding', full); scrollTo(0, 0); };
+const screen = name => { if (['photos', 'library'].includes(name)) address(''); SCREENS.forEach(s => { $(s).hidden = s !== name; }); $('tools').hidden = name !== 'guide'; $('lang').hidden = name !== 'photos'; $('guideStep').hidden = name === 'guide';  const full = name === 'guide' || name === 'lost'; $('name').hidden = full; document.querySelector('main').classList.toggle('guiding', full); scrollTo(0, 0); };
 const say = t => { put($('notice'), t); $('notice').hidden = !t; };
 
 // ---- the guide's page: the only place the cases come from
@@ -335,7 +335,7 @@ document.querySelectorAll('[data-way]').forEach(b => { b.onclick = () => { if (b
 document.onkeydown = e => { if ($('guide').hidden || e.target.closest('button,a')) return; const on = lang === 'he' ? 'ArrowLeft' : 'ArrowRight'; if (e.key === on) $('next').click(); else if (/^Arrow(Left|Right)$/.test(e.key)) $('back').click(); if (e.key === ' ') { e.preventDefault(); $('pause').click(); } };
 addEventListener('resize', () => { if (!$('check').hidden) checked(); if (!$('guide').hidden && !busy) drawing.show(steps[at].after, steps[at].marks); });
 
-// ---- the language: English, or Hebrew by the button (?lang=he opens it in Hebrew); the reader's choice is kept. The button is there only on a phone that once opened ?he, until Hebrew may go live
+// ---- the language: English, or Hebrew by the button (?lang=he opens it in Hebrew); the reader's choice is kept.
 const fixed = [];                                                    // the texts that stand in index.html
 for (const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); w.nextNode();) { const n = w.currentNode, en = n.data.trim(); if (en && !n.parentNode.closest('script,.lang')) fixed.push([t => { n.data = n.data.replace(n.data.trim(), () => t); }, en]); }
 for (const e of document.querySelectorAll('[aria-label]')) fixed.push([t => e.setAttribute('aria-label', t), e.getAttribute('aria-label')]);
@@ -345,14 +345,14 @@ function language(l) {
   document.documentElement.lang = lang; document.documentElement.dir = lang === 'he' ? 'rtl' : 'ltr';
   fixed.forEach(([set, en]) => set(show(en)));
   document.querySelectorAll('[data-en]').forEach(e => put(e, e.dataset.en));
-  document.querySelectorAll('.lang').forEach(b => { b.textContent = lang === 'he' ? 'English' : 'עברית'; b.lang = lang === 'he' ? 'en' : 'he'; });
+  document.querySelectorAll('.lang').forEach(b => { const other = lang === 'he' ? ['English', 'EN', 'en'] : ['עברית', 'עב', 'he']; b.textContent = other[b.id === 'lang2' ? 1 : 0]; b.title = other[0]; b.setAttribute('aria-label', other[0]); b.lang = other[2]; });
   document.documentElement.classList.add('ready'); speaker();
   return voice.load(lang === 'he' ? 'voice/he/index.json' : 'voice/index.json');
 }
 document.querySelectorAll('.lang').forEach(b => { b.onclick = () => {
   const l = lang === 'he' ? 'en' : 'he', on = !$('guide').hidden;
   try { localStorage.setItem(KEEP + '-lang', l); } catch { /* private window */ }
-  window.history.replaceState(null, '', location.pathname + '?he' + location.hash);
+  window.history.replaceState(null, '', location.pathname + location.hash);
   if (on) halt(); voice.unlock();
   language(l);
   if (on) go(at); else if (photos.length) thumbs();
