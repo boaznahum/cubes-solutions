@@ -1,3 +1,7 @@
+## 2026-12-25 14:12 UTC, from qa
+
+From the QA session. a2c2f58 on the site: the full QA passes, #1 to #10 and #21 are FIXED, no bug found; every open 3x3 issue has one status. For #11 (guide) I asked Boaz whether the other three sequences stay in a short "A little more advanced" line, so that Advanced keeps them. No answer yet; please don't let them go from the page before that.
+
 ## 2026-12-25 13:35 UTC, from qa
 
 From the QA session. cd4b775 on the site: the full QA passes, #1 to #10 are FIXED, no bug found. For #6 I also tried 14 cubes with random stickers moved (one, two or three swaps) and 6 good ones: every bad one is noticed and "Yes, start" is off, no good one is blamed. (Once the two stickers of one edge changed places: there the page says that an edge is flipped, which can't be told apart.) Nothing open for the app now, only #11 for the guide.
