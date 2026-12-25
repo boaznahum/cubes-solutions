@@ -38,6 +38,7 @@ python3 test/stress.py SEED N OUT.txt     # the solution on N random cubes; a re
 python3 test/stress.py broken             # is that test strict? Spoiled pages must be caught
 python3 test/stress34.py SEED N OUT.txt   # the same for steps 3 and 4, and `broken` too
 python3 test/stress5.py SEED N OUT.txt    # the same for step 5, and `broken` too
+node test/words5.mjs 60                    # step 5: is every sentence true for the cube at that moment? `broken`: is that check strict?
 python3 test/photos.py DIR sets            # AFTER EVERY CHANGE of the photo reader: are all sets of photos still read, also in other light? (the sets: below)
 python3 test/photos.py DIR or six photos  # the photo reader on made-up photos (DIR: from tools/bandaged-5x5/video/tap_page_photos.py), or what it reads in six photos
 node test/stickers.mjs DIR/faces.json [N] # stickers in wrong places: what the page says, and is a good cube blamed? (faces.json: photos.py DIR sets writes it)
