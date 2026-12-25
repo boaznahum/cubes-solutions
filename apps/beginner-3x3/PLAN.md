@@ -94,4 +94,6 @@ Each is one sound file, about 130 in all; some 15 exist already in the first app
 6. **The voice,** when the words are final: `video-creation-hw-server`, in its own folder `beginner-3x3-app-voice`.
 7. **The site,** when he says yes. The marks change the guide's page, so they go live only then too. 8. **Hebrew,** later.
 
+**From his review, 2026-12-25:** the cube must not change its size or place from step to step (every text line keeps its height; `test/browser.cjs` checks it). The recorded voice, not the phone's: 143 clips ordered (`voice/order.txt`).
+
 **Where it stands, 2026-12-24:** 1, 2, 3 and 5 are done. The photos work on his real cube (his words: "photos work, go on with the guiding"). The guiding, the ready cubes and Scramble are built and tested, with subtitles only; he tries them on the private page. Next: his comments, then the voice.

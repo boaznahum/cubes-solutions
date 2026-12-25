@@ -38,16 +38,17 @@ main.guiding { padding-top: .3rem; } .guiding .crumb { margin: 0; } .guiding .cu
 #stage { display: flex; flex-direction: column; height: calc(100vh - 3.2rem); height: calc(100svh - 3.2rem); min-height: 25rem; }
 #stage > * { flex: none; } #stage > #cubebox { flex: 1 1 0; min-height: 0; container-type: size; display: flex; align-items: center; justify-content: center; }
 #guide #cube { width: min(100cqw, 98cqh, 520px); max-width: none; }
-#where, #part { margin: 0; color: var(--muted); font-size: .95rem; min-height: 1.5em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } #where { margin-top: .4rem; }
-#guide h2 { margin: 0; min-height: 1.3em; border: 0; padding: 0; } #guide h2.big { text-align: center; white-space: nowrap; } #part { text-align: center; } #part:empty { display: none; }
+#where, #part { margin: 0; color: var(--muted); font-size: .95rem; height: 1.5em; line-height: 1.5; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } #where { margin-top: .4rem; }
+/* every line keeps its height, also when it is empty: the cube must not change its size or place from step to step */
+#guide h2 { margin: 0; height: 2.8rem; line-height: 2.8rem; border: 0; padding: 0; white-space: nowrap; } #guide h2.big { text-align: center; } #part { text-align: center; }
 h2 .now { color: var(--accent); } h2 .seq { opacity: .4; }
-#subtitle { min-height: 4.05em; margin: .1rem 0; font-size: 1.1rem; line-height: 1.35; }
+#subtitle { height: 4.05em; margin: .1rem 0; font-size: 1.1rem; line-height: 1.35; }
 #back:disabled { opacity: .4; cursor: default; }
 .go:disabled { background: var(--line); border-color: var(--line); color: var(--muted); cursor: default; }
 #next.calls { animation: calls 1.4s ease-in-out 3; } @keyframes calls { 50% { box-shadow: 0 0 0 7px color-mix(in srgb, var(--accent) 35%, transparent); } }
 @media (prefers-reduced-motion: reduce) { #next.calls { animation: none; } }
 #bar { position: sticky; bottom: 0; background: var(--bg); padding: .6rem 0 calc(.6rem + env(safe-area-inset-bottom)); margin: .2rem 0 0; }
-@media (max-height: 560px) { #subtitle { font-size: 1rem; min-height: 2.7em; } #where { margin-top: .1rem; } #stage #bar { padding: .3rem 0; } }
+@media (max-height: 560px) { #subtitle { font-size: 1rem; height: 4.05em; } #guide h2 { height: 2.3rem; line-height: 2.3rem; } #where { margin-top: .1rem; } #stage #bar { padding: .3rem 0; } }
 /* a phone on its side: the cube on the left, the rest on the right */
 @media (max-height: 480px) and (min-width: 560px) {
   main.guiding { max-width: 900px; }
