@@ -46,7 +46,7 @@ Boaz, 2026-12-25: one common page "with all features", instructions, "issues his
 | "Take a photo" opens the camera (`capture="environment"`), only on phones; "Add photos" opens the gallery; the page counts how many are missing (#7, #12) | yes | yes |
 | Ready cubes, from easy to the hardest, some that start late in the method; together they use every case | yes | yes |
 | "Scramble a cube": the moves to do on a solved cube, and "Another" | yes | todo |
-| "My cubes" with names, there also when the list is empty; the last cube (#5, #20) | yes | #20 |
+| "My cubes" with names, there also when the list is empty; the last cube (#5, #20) | yes | yes |
 | A link back to the guide, and a link to the app at the top of the guide, before the contents (#31) | yes | yes |
 | Hebrew, from right to left; the button עברית / English, also while solving; until Boaz says that it may go live, only on a phone that once opened `?he` (#4, #17) | yes | #17 |
 | **The photos** | | |
