@@ -14,8 +14,8 @@ import { about, packed, ready } from './bank.js';
 import { keepLasting, openLasting } from './lasting.js';
 import { T, page as words, turnPage } from './words.js';
 
-const $ = id => document.getElementById(id), KEEP = 'beginner-3x3', HEBREW = (() => { const asked = location.search === '?he', key = 'beginner-3x3-he'; try { if (asked) localStorage.setItem(key, '1'); return asked || !!localStorage.getItem(key); } catch { return asked; } })(), SCREENS = ['photos', 'library', 'bank', 'mix', 'corners', 'which', 'check', 'lost', 'guide'];
-const screen = name => { if (['photos', 'library'].includes(name)) address(''); SCREENS.forEach(s => { $(s).hidden = s !== name; }); $('tools').hidden = name !== 'guide'; $('lang').hidden = name !== 'photos' || !HEBREW; $('name').hidden = !['photos', 'corners'].includes(name); document.querySelector('main').classList.toggle('guiding', ['guide', 'lost'].includes(name)); scrollTo(0, 0); };
+const $ = id => document.getElementById(id), KEEP = 'beginner-3x3', SCREENS = ['photos', 'library', 'bank', 'mix', 'corners', 'which', 'check', 'lost', 'guide'];
+const screen = name => { if (['photos', 'library'].includes(name)) address(''); SCREENS.forEach(s => { $(s).hidden = s !== name; }); $('tools').hidden = name !== 'guide'; $('lang').hidden = name !== 'photos'; $('name').hidden = !['photos', 'corners'].includes(name); document.querySelector('main').classList.toggle('guiding', ['guide', 'lost'].includes(name)); scrollTo(0, 0); };
 let noticed = '', told = '';
 const say = t => { noticed = t; $('notice').textContent = T(t); $('notice').hidden = !t; }, hands = c => T(`the ${NAMES[c.see('U', 'U')]} face on top and the ${NAMES[c.see('F', 'F')]} face in front`);
 const pause = ms => new Promise(r => setTimeout(r, ms));
@@ -347,12 +347,11 @@ $('restart').onclick = () => { halt(); photos = []; look(); screen('photos'); };
 document.onkeydown = e => { if ($('guide').hidden || e.target.closest('button,a')) return; const [on, off] = words.lang === 'he' ? ['ArrowLeft', 'ArrowRight'] : ['ArrowRight', 'ArrowLeft']; if (e.key === on) $('next').click(); if (e.key === off) $('back').click(); if (e.key === ' ') { e.preventDefault(); $('pause').click(); } };
 addEventListener('resize', () => { if (!$('check').hidden) checked(); if (!$('guide').hidden && !busy) drawing.show(steps[at].after, steps[at].marks); });
 
-// the language: a button on the first screen, and one below the guiding (the step is said again), for the page and its voice. On the site only for a phone that once opened ...beginner-3x3/?he, until Hebrew is ready (HEBREW, above)
+// the language: a button on the first screen, and one beside the speaker while guiding (the step is said again), for the page and its voice. For everyone since 2026-12-25 (Boaz)
 const LANG = KEEP + '-lang';
-function language(lang) { turnPage(lang); voice.load(lang === 'he' ? 'voice/he/index.json' : 'voice/index.json'); for (const b of [$('lang'), $('lang2')]) { b.textContent = lang === 'he' ? 'English' : 'עברית'; b.lang = lang === 'he' ? 'en' : 'he'; } say(noticed); thumbs(); $('problem').textContent = T(told); }
-$('lang2').hidden = !HEBREW;
+function language(lang) { turnPage(lang); voice.load(lang === 'he' ? 'voice/he/index.json' : 'voice/index.json'); const other = lang === 'he' ? ['en', 'English', 'EN'] : ['he', 'עברית', 'עב']; for (const b of [$('lang'), $('lang2')]) [b.lang, b.title, b.textContent] = [other[0], other[1], b === $('lang') ? other[1] : other[2]]; $('lang2').setAttribute('aria-label', other[1]); say(noticed); thumbs(); $('problem').textContent = T(told); }
 $('lang').onclick = $('lang2').onclick = () => { const lang = words.lang === 'he' ? 'en' : 'he'; try { localStorage.setItem(LANG, lang); } catch { /* not allowed here */ } language(lang); if (!$('guide').hidden) go(at); };
-let spoken = 'en'; if (HEBREW) try { spoken = localStorage.getItem(LANG) || spoken; } catch { /* not allowed here */ }
+let spoken = 'en'; try { spoken = localStorage.getItem(LANG) || spoken; } catch { /* not allowed here */ }
 language(spoken);
 
 // Opened again: the first screen, with "My cubes". A reload, or an address with a cube: that cube, where it was.

@@ -131,7 +131,13 @@ const TESTS = {
       }
       if (been.length < 2) return [false, 'no button to the next step']; if (!end || p.errors.length) return [false, `${way}: steps ${been.join(', ')}, then not the end ${p.errors.join(' ')}`]; told.push(`${way}: steps ${been.join(', ')}, the end`);
     }
-    return [true, told.join('; ')];
+    // Boaz, 2026-12-25: at the top it is hidden; in the bar, close to Next
+    for (const width of [390, 360, 320]) {
+      const p = await page('', { ...devices['iPhone 13'], viewport: { width, height: 664 } }); await ready(p, 5); await next(p);
+      const l = await p.evaluate(() => { const n = document.getElementById('next').getBoundingClientRect(); return [...document.querySelectorAll('#guide button')].filter(e => e.id !== 'next' && !e.dataset.way && !e.closest('#lines') && e.getBoundingClientRect().width > 0 && /next step|skip|\bstep \d/i.test(`${e.getAttribute('aria-label') || ''} ${e.title || ''} ${e.textContent}`)).map(e => { const r = e.getBoundingClientRect(); return { away: Math.round(Math.hypot(Math.max(0, r.left - n.right, n.left - r.right), Math.max(0, r.top - n.bottom, n.top - r.bottom))), size: Math.round(Math.min(r.width, r.height)), seen: r.left >= 0 && r.right <= innerWidth && r.bottom <= innerHeight }; }); });
+      if (l.length !== 1 || l[0].away > 24 || l[0].size < 40 || !l[0].seen) return [false, `it works, but on a screen ${width} wide: ${l.map(b => `${b.away} px from Next, ${b.size} px big${b.seen ? '' : ', not whole on the screen'}`).join(' and ') || 'no button'}`];
+    }
+    return [true, told.join('; ') + '; close to Next'];
   } },
   31: { says: 'a link to the app at the top of the guide', test: async ({ page }) => {      // on a phone, before the contents, as in the 3x3 guide; and it opens the app
     const p = await page(), app = p.start.split(/[?#]/)[0]; await p.goto(new URL('../../guides/bandaged-5x5/', app).href);

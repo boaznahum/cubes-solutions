@@ -26,7 +26,7 @@ change("index.html", [('<link rel="icon" href="../../guides/beginner-3x3/img/ico
 # the private page is served whole, one version at a time: no loader that asks for the newest files
 page = os.path.join(OUT, "index.html"); text = open(page, encoding="utf-8").read(); i = text.index('<script type="module">'); j = text.index("</script>", i)
 open(page, "w", encoding="utf-8").write(text[:i] + '<script type="module" src="src/app.js">' + text[j:])
-change("src/app.js", [("location.search === '?he'", 'true'), ("fetch('../../guides/beginner-3x3/index.html'", "fetch('guide.txt'"), ("../../guides/", SITE)])
+change("src/app.js", [("fetch('../../guides/beginner-3x3/index.html'", "fetch('guide.txt'"), ("../../guides/", SITE)])
 for folder in ("voice", "voice/he"):
     if not os.path.exists(os.path.join(APP, folder, "index.json")):
         continue

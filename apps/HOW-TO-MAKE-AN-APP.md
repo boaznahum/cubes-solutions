@@ -48,7 +48,7 @@ Boaz, 2026-12-25: one common page "with all features", instructions, "issues his
 | "Scramble a cube": the moves to do on a solved cube, and "Another" | yes | todo |
 | "My cubes" with names, there also when the list is empty; the last cube (#5, #20) | yes | yes |
 | A link back to the guide, and a link to the app at the top of the guide, before the contents (#31) | yes | yes |
-| Hebrew, from right to left; the button עברית / English, also while solving; until Boaz says that it may go live, only on a phone that once opened `?he` (#4, #17) | yes | #17 |
+| Hebrew, from right to left; the button עברית / English on the first screen, and עב / EN beside the speaker while solving, on the screen without scrolling. Not behind a secret address: hidden is `blocked`, not live (#4, #17) | yes | #17 |
 | **The photos** | | |
 | Six photos, any order, any way round; a face that isn't found: four dots on its corners | yes | yes |
 | "Is this your cube?" always; tap a wrong square and choose its colour (#16) | yes | yes |
@@ -74,7 +74,7 @@ Boaz, 2026-12-25: one common page "with all features", instructions, "issues his
 | A place is named first, then its colour: "the top layer, the white one" (#1) | yes | no: yellow is always on top |
 | One way to do one job; the beginner turns the whole cube rather than use moves on the back (#10, #11) | yes | no: the cases of its guide are different |
 | Every step of the guide, from a full scramble to the solved cube (#22 to #26) | yes | #22 |
-| The cube never changes its size or place from step to step; each line of text keeps its height (#32) | yes | #32 |
+| The cube never changes its size or place from step to step; each line of text keeps its height (#32) | yes | yes |
 | A cube drawn as in the realistic pictures, with floating hidden faces | yes | todo |
 | **The voice** | | |
 | A recorded voice for every sentence, never the phone's own; a sentence without a clip is only a subtitle | yes | todo: clips for steps 3 and 4 |
@@ -223,7 +223,7 @@ Every issue of every app is named on this page; the check says which one is miss
 | #22 to #26 | A big wish | One issue for the whole, one for each stage; each stage goes live alone |
 | #27 | Edges and corners were checked, centre squares not | Check everything that the next step needs. Look again when a step is added: what didn't matter in step 2 leads to a wrong move in step 4 |
 | #28 | Long names cut on a phone, just at the word that matters | The short name at the top, the whole one in the list |
-| #29, #30 | From anywhere to the next step | The turns that were skipped are not done on the reader's cube: say it. A step with two parts: the button passes both |
+| #29, #30 | From anywhere to the next step | The turns that were skipped are not done on the reader's cube: say it. A step with two parts: the button passes both. We put it at the top, small; Boaz: "this is hidden". What the reader taps while solving is in the bar |
 | #31 | The link to the app was far down in the guide | At the top of the guide, with which steps the app does. New steps live: change those words |
 
 **What the QA learned:**
