@@ -4,7 +4,7 @@
 
 Boaz, 2026-12-25: one common page "with all features", instructions, "issues history", so that "when I start a new app" there is nothing to say. "Every app should have app application and qa app, app talk to hw server."
 
-**A new app:** Boaz writes only "new app" and the puzzle, for example "new app: skewb". The skill `new-app` does the rest from this page.
+**A new app:** Boaz writes only "new app" and the puzzle, for example "new app: skewb". The skill `new-app` does the rest from this page. It also reads **all issues with the label `all apps`,** the closed ones too (Boaz: "when I say new app, you look on the list, and also you look on the Git issues"): what they say goes into the new app.
 
 - **A new rule or feature from Boaz, for any app, goes on this page at once,** with the issue's number: it holds for all apps. What is true for one app only is in its `README.md` (how it works now) and `PLAN.md` (why).
 - How issues, labels and pushes work: [`HOW-TO-MAKE-A-GUIDE.md`](../HOW-TO-MAKE-A-GUIDE.md), section 1. The status of an issue is only on GitHub.
@@ -48,6 +48,7 @@ Boaz, 2026-12-25: one common page "with all features", instructions, "issues his
 | Ready cubes, from easy to the hardest, some that start late in the method; together they use every case | yes | yes |
 | "Scramble a cube": the moves to do on a solved cube, and "Another" | yes | todo |
 | "My cubes" with names, there also when the list is empty; the last cube (#5, #20) | yes | yes |
+| A trash icon in the row of every cube in "My cubes", with a name or without: it deletes this one, after one question in the row (#42, #43, #44) | #43 | #44 |
 | A link back to the guide, and a link to the app at the top of the guide, before the contents (#31) | yes | yes |
 | Hebrew, from right to left; the button עברית / English on the first screen, and עב / EN beside the speaker while solving, on the screen without scrolling. Not behind a secret address: hidden is `blocked`, not live (#4, #17) | yes | #17 |
 | **The photos** | | |
