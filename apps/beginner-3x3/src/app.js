@@ -8,7 +8,7 @@ import { readPage } from './page.js';
 import { simple } from './simple.js';
 import { changed } from './recipe.js';
 import { SAY, STAGES, held, history, holding, matters, script } from './guide.js';
-import { back as inColour, startOf } from './colours.js';
+import { back as inColour, betterStart, startOf } from './colours.js';
 import { Voice } from './voice.js';
 import { about, ready } from './bank.js';
 import { T, page as words, turnPage } from './words.js';
@@ -156,7 +156,9 @@ const lookOf = s => JSON.stringify([s.title, s.after.colours]);
 const OWN = KEEP + '-photos', memory = {};
 const kept = (key = KEEP) => { let t = memory[key]; try { t = localStorage.getItem(key) || t; } catch { /* not allowed here */ } try { const k = JSON.parse(t); return k && k.parts ? k : null; } catch { return null; } };
 const keep = () => { const t = JSON.stringify({ parts, from, at, look: lookOf(steps[at]), sound: voice.on }); for (const key of from === 'photos' ? [KEEP, OWN] : [KEEP]) { memory[key] = t; try { localStorage.setItem(key, t); } catch { /* not allowed here */ } } };
-const first = (colours, way) => ({ colours, way, base: startOf(new Cube(colours), way), open: null, cut: 0 });
+const first = (colours, way, cut = 0) => ({ colours, way, base: startOf(new Cube(colours), way), open: null, cut });
+/** Advanced, and at step i more is done of another colour: a new start there. */
+const anew = i => { const s = steps[i]; if (betterStart(s.cube, s.base, s.stage)) { const p = first(s.cube.colours, 'advanced', i); parts = [...parts.filter(x => x.cut < i), p]; build(); return true; } return false; };
 const lastWay = () => { const k = kept(); return k ? k.parts[k.parts.length - 1].way : 'beginner'; };
 /** The buttons of the first screen that go on with a cube. */
 function offer() { const last = kept(); $('resume').hidden = !last; $('own').hidden = !kept(OWN) || last.from === 'photos'; }
@@ -166,7 +168,7 @@ async function begin(cube, source, last = null) {
   await page;
   if (!rules) return;
   from = source; parts = last ? last.parts : [first(cube.colours, lastWay())]; build(); at = 0;
-  if (last) { const same = steps.map(lookOf); at = same[last.at] === last.look ? last.at : Math.max(0, same.indexOf(last.look)); }      // the app may have changed since
+  if (last) { const same = steps.map(lookOf); at = same[last.at] === last.look ? last.at : Math.max(0, same.indexOf(last.look)); if (wayNow() === 'advanced') anew(at); }      // the app may have changed since
   screen('guide'); go(at);
 }
 function paint(s) {
@@ -239,7 +241,8 @@ document.querySelectorAll('[data-way]').forEach(b => { b.onclick = () => {
   const cut = [...parts].reverse().find(p => p.cut <= at).cut;
   let i = at; while (i > cut && steps[i - 1].round === steps[at].round) i--;
   const s = steps[i];
-  parts = s.stage === 'start' ? [first(parts[0].colours, way)] : [parts[0], ...parts.slice(1).filter(p => p.cut < i), { colours: s.cube.colours, way, open: { stage: s.stage, intro: !!s.intro }, base: s.base, cut: i }];
+  if (way === 'advanced' && anew(i)) { go(i); return; }
+  parts = s.stage === 'start' ? [...parts.filter(p => p.cut < cut), first(s.cube.colours, way, cut)] : [...parts.filter((p, k) => !k || p.cut < i), { colours: s.cube.colours, way, open: { stage: s.stage, intro: !!s.intro }, base: s.base, cut: i }];
   build(); go(i);
 }; });
 // lost: compare with how the cube should look, turn by turn backwards, and go on from there
@@ -262,7 +265,7 @@ $('lostYes').onclick = () => {
   else { at = step; keep(); halt(); $('subtitle').textContent = T('Press Next to go on.'); }
 };
 $('lostPhotos').onclick = () => $('restart').click();
-$('again').onclick = () => { halt(); go(0); $('where').textContent = T('Your cube must look like this, or press New cube.'); };
+$('again').onclick = () => { halt(); parts = [first(parts[0].colours, wayNow())]; build(); go(0); $('where').textContent = T('Your cube must look like this, or press New cube.'); };
 $('restart').onclick = () => { halt(); photos = []; look(); screen('photos'); };
 document.onkeydown = e => { if ($('guide').hidden || e.target.closest('button,a')) return; const [on, off] = words.lang === 'he' ? ['ArrowLeft', 'ArrowRight'] : ['ArrowRight', 'ArrowLeft']; if (e.key === on) $('next').click(); if (e.key === off) $('back').click(); if (e.key === ' ') { e.preventDefault(); $('pause').click(); } };
 addEventListener('resize', () => { if (!$('check').hidden) checked(); if (!$('guide').hidden && !busy) drawing.show(steps[at].after, steps[at].marks); });

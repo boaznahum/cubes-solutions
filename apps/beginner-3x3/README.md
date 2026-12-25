@@ -37,7 +37,7 @@ Boaz, 2026-12-25 (`../PROMPT-beginner-3x3-simple-rules.md`), in both modes: one 
 
 **The two modes differ in three things.** Beginner gives the reasons in every step and waits after each turn the first time that a case comes; Advanced says less and flows to the end of a case. And for the yellow cross (4a) Beginner uses one sequence, Advanced the guide's two. The third is where to start:
 
-**Where to start** (Boaz, 2026-12-25: "only in advanced mode"). Beginner always starts from white. Advanced starts from what is done already, in any colour: a whole layer (then it goes on with step 3); if there is none, a cross (step 2); if there is none, white. White wins between two that are equal. Done means that the sides fit too. The first words say it: "The yellow layer is done already. We start from it." A change of the mode in the middle keeps the start colour.
+**Where to start** (Boaz, 2026-12-25: "only in advanced mode"). Beginner always starts from white. Advanced starts from what is done already, in any colour: a whole layer (then it goes on with step 3); if there is none, a cross (step 2); if there is none, white. White wins between two that are equal. Done means that the sides fit too. The first words say it: "The yellow layer is done already. We start from it." A change to Beginner in the middle keeps the start colour. The start is looked at again whenever Advanced is entered: a new cube, the last cube opened again, "Start again", and the button Advanced in steps 1 and 2.
 
 `src/colours.js` does it. The solution (`engine.js`) knows only white and yellow, as the guide: the cube is given to it in other colours, and the real ones are put back in what is said and drawn.
 
