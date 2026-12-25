@@ -1,3 +1,7 @@
+## 2026-12-25 22:54 UTC, from bandaged-qa
+
+**#64 is confirmed by Boaz:** "I read the tiles, not the centre! Maybe warn the user!" So the side is named by the long tiles, and there is a warning when they differ from the middle square. A text for it is in the issue.
+
 ## 2026-12-25 22:52 UTC, from bandaged-qa
 
 **A serious one from Boaz's own cube, #64.** "Which one is your cube?": the bars and "the blue face at the bottom" come from the middle squares (`flat()` in draw.js, `ask()` in app.js). When Uw is turned, the tiles next to the yellow face have another colour, so the reader holds it a quarter turn wrong and taps another cube. Repair: use the colours that are really next to the face. I'm asking him to confirm it. The order against #63 is his.
