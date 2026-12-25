@@ -22,5 +22,5 @@ exports.ready = async (p, n) => { await p.click('#choose'); await p.waitForSelec
 /** To the next step: while the page speaks Next is off, so Pause first. */
 exports.next = p => p.evaluate(async () => {
   const $ = id => document.getElementById(id), at = () => JSON.parse(localStorage.getItem('beginner-3x3')).at, was = at();
-  for (let k = 0; at() === was; k++) { if (k > 400) throw new Error('Next does not work'); if (!$('next').disabled) $('next').click(); else if (!$('pause').disabled && /^(Pause|השהיה|עצירה)/.test($('pause').textContent)) $('pause').click(); await new Promise(r => setTimeout(r, 10)); }
+  for (let k = 0; at() === was; k++) { if (k > 400) throw new Error('Next does not work'); if (!$('next').disabled) $('next').click(); else if (!$('pause').disabled && /^(Pause|השהיה|עצירה)/.test($('pause').getAttribute('aria-label') || $('pause').textContent)) $('pause').click(); await new Promise(r => setTimeout(r, 10)); }
 });
