@@ -2,7 +2,7 @@
 import { CELLS, PLACE, SPIN, moved, pieceOf, spec } from './cube.js';
 import { show } from './words.js';
 
-const HEX = { Y: '#f2d21b', W: '#f4f4f0', B: '#2f7fd0', G: '#2fa35f', R: '#d8312c', O: '#f08236' };
+export const HEX = { Y: '#f2d21b', W: '#f4f4f0', B: '#2f7fd0', G: '#2fa35f', R: '#d8312c', O: '#f08236' };
 const MARK = { red: '#e8112d', purple: '#a020f0', cyan: '#00b8e6', orange: '#f5871f' };
 const FLOAT = { L: [-4.6, 0, 0], B: [0, 0, -4.6], D: [0, -4.6, 0] };     // the hidden faces float this far out
 const C30 = Math.cos(Math.PI / 6), OUT = 4.6, VIEW = [1, 1, 1];
@@ -32,19 +32,29 @@ export class Drawing {
     const du = half(u), dv = half(v);
     return [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([i, j]) => add(add(c, u, i * du), v, j * dv));
   }
+  /** The square at this point of the canvas (in the page's pixels), or null. */
+  squareAt(x, y) {
+    const k = this.el.width / this.el.clientWidth, P = [x * k, y * k];
+    for (const f of 'FRULBD') for (const id of CELLS) {
+      if (id[0] !== f) continue;
+      const q = this.quad(id, id, .08, FLOAT[f]).map(p => this.at(p));
+      const side = q.map((a, m) => { const b = q[(m + 1) % 4]; return (b[0] - a[0]) * (P[1] - a[1]) - (b[1] - a[1]) * (P[0] - a[0]) > 0; });
+      if (side.every(v => v === side[0])) return id;
+    }
+    return null;
+  }
   face(cube, f, off, turn) {                          // stickers of one face (only those that pass `turn`)
-    const long = {};
-    for (const [a, b] of cube.tiles) for (const x of pieceOf(a)) for (const y of pieceOf(b)) if (x[0] === y[0]) { long[x] = y; long[y] = x; }
+    const long = cube.long();
     for (const id of CELLS) {
       if (id[0] !== f || (long[id] && long[id] < id)) continue;
       const q = turn ? turn(id) : p => p;
       if (q) this.poly(this.quad(id, long[id] || id, 0, off).map(q), HEX[cube.colours[id]], '#1f1f1c', .05);
     }
   }
-  /** The outlines of a mark: the tile (or one square: a centre piece), and the other square of its edge piece. rot: while a layer turns, for each square where its corners are (null: not seen here). */
-  outline({ place, colour }, rot = () => p => p) {
+  /** The outlines of a mark: the tile (or one square: a centre piece), and the other square of its edge piece. rot: while a layer turns, for each square where its corners are (null: not seen here). only: not the other squares of the piece. */
+  outline({ place, colour, only }, rot = () => p => p) {
     const ids = place.split(' '), pairs = [[ids[0], ids[1] || ids[0]]];
-    if (colour !== 'red') for (const x of pieceOf(ids[0])) if (x !== ids[0]) pairs.push([x, x]);
+    if (colour !== 'red' && !only) for (const x of pieceOf(ids[0])) if (x !== ids[0]) pairs.push([x, x]);
     for (const [a, b] of pairs) {
       const q = rot(a), P = q && this.quad(a, b, .03, FLOAT[a[0]]).map(q);
       if (P) { this.poly(P, null, '#fff', .34); this.poly(P, null, MARK[colour], .2); }
