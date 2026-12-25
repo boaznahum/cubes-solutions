@@ -98,3 +98,5 @@ for (const id of CELLS) if (['corner', 'midge', 'centre'].includes(kind(id))) SP
 export const spot = (at, face) => SPOT[ofFaces(at, face)];
 /** Is this square one of the big 3x3's? */
 export const big = id => ['corner', 'midge', 'centre'].includes(kind(id));
+/** Is step 1 done: the yellow layer of the big 3x3, held with yellow on top? Its side colours fit each other; the whole layer may be turned against the centres (step 3 puts that right). */
+export const yellowLayer = cube => ['11', '13', '15', '31', '35', '51', '53', '55'].every(k => cube.colours['U' + k] === 'Y') && [...'FRBL'].every(f => ['13', '15'].every(k => cube.colours[f + k] === cube.colours[f + '11']));

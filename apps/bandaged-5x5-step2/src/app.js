@@ -3,7 +3,7 @@ import { onto, findFace, readFace } from './photos.js';
 import { assemble, judge, NAMES, yellowDone } from './assemble.js';
 import { readLater, readPage } from './page.js';
 import { KNOWN, KNOWN34, mark } from './recipe.js';
-import { history, SAY, script } from './guide.js';
+import { changed, history, isWay, SAY, script, wayAt } from './guide.js';
 import { Cube, moved, UP } from './cube.js';
 import { Drawing, HEX } from './draw.js';
 import { Voice } from './voice.js';
@@ -149,10 +149,11 @@ const sum = t => { let h = 0; for (const c of t) h = h * 31 + c.charCodeAt(0) | 
 const short = () => [from, way, at, sum(lookOf(steps[at])), voice.on ? 1 : 0, packed(start), start.tiles.map(t => t.join('-')).join('.')].join(';');
 function long(t) {
   const [source, way, at, look, sound, colours, tiles] = t.split(';'), l = (tiles || '').split('.');
-  if (!['photos', 'bank'].includes(source) || !['learn', 'quick'].includes(way) || !/^[WYBRGO]{150}$/.test(colours) || !l.every(t => /^([FRBLUD])[1-5]{2}-\1[1-5]{2}$/.test(t))) return null;
+  if (!['photos', 'bank'].includes(source) || !isWay(way) || !/^[WYBRGO]{150}$/.test(colours) || !l.every(t => /^([FRBLUD])[1-5]{2}-\1[1-5]{2}$/.test(t))) return null;
   const c = ready({ colours, tiles: l.join(' ') });
   return { colours: c.colours, tiles: c.tiles, from: source, way, at: +at, sum: look, sound: sound === '1' };
 }
+const wayNow = () => wayAt(way, steps[at]?.round || 0);           // step by step or advanced, on this screen
 /** The step where a kept cube goes on. The app may have changed since: then the step that looks the same. */
 const stepOf = (k, l = steps) => { const all = l.map(lookOf), look = k.look && lookNow(k.look), same = t => (look ? t === look : !k.sum || sum(t) === k.sum); return all[k.at] && same(all[k.at]) ? k.at : Math.max(0, all.findIndex(same)); };
 
@@ -161,6 +162,7 @@ async function begin(cube, source = 'photos', last = null, still = false) {
   if (still) addEventListener('click', () => voice.unlock(), { once: true, capture: true }); else voice.unlock();
   await page;
   if (!cases) return;
+  if (!last) way = wayNow();
   start = cube; from = source; steps = script(start, cases, way, from, later); jumped = -1; at = last ? stepOf(last) : 0;
   screen('guide');
   if (still) { keep(); halt(); put($('subtitle'), 'Press Next to go on.'); } else go(at);
@@ -210,7 +212,7 @@ function where(s, told) {
   else if (p) { const b = document.createElement('b'); b.className = p.colour; b.textContent = show(p.colour); w.append(b, ' ', show(p.number && told ? `Case ${p.number}` : `Face ${p.side + 1} of 4 · Dw ${p.dw + 1} of 4`)); }
 }
 function paint(s, told = true) {
-  document.querySelectorAll('[data-way]').forEach(b => b.setAttribute('aria-pressed', b.dataset.way === way));
+  document.querySelectorAll('[data-way]').forEach(b => b.setAttribute('aria-pressed', b.dataset.way === wayNow()));
   const p = s.place;
   where(s, told);
   title(s); drawing.pale = s.pale || null;
@@ -364,7 +366,7 @@ $('again').onclick = () => {
 };
 $('restart').onclick = () => { halt(); photos = []; look(); screen('photos'); };
 // the other way: from the start of the case that the reader is in
-document.querySelectorAll('[data-way]').forEach(b => { b.onclick = () => { if (b.dataset.way === way) return; const r = steps[at].round; way = b.dataset.way; steps = script(start, cases, way, from, later); jumped = -1; go(steps.findIndex(s => s.round === r)); }; });
+document.querySelectorAll('[data-way]').forEach(b => { b.onclick = () => { if (b.dataset.way === wayNow()) return; const r = steps[at].round; way = changed(way, r, b.dataset.way); steps = script(start, cases, way, from, later); jumped = -1; go(steps.findIndex(s => s.round === r)); }; });
 document.onkeydown = e => { if ($('guide').hidden || e.target.closest('button,a')) return; const on = lang === 'he' ? 'ArrowLeft' : 'ArrowRight'; if (e.key === on) $($('next').hidden ? 'fast' : 'next').click(); else if (/^Arrow(Left|Right)$/.test(e.key)) $('back').click(); if (e.key === ' ') { e.preventDefault(); $('pause').click(); } };
 addEventListener('resize', () => { if (!$('check').hidden) checked(); if (!$('guide').hidden && !busy) drawing.show(steps[at].after, steps[at].marks); });
 

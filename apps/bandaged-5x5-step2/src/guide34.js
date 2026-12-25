@@ -45,8 +45,8 @@ export function partOf(cube, later) {
   return !lined?.done ? 3 : !step4(later[4], see)?.done ? 4 : only6(cube) ? (solved(cube) ? 7 : 6) : 5;
 }
 
-/** The steps of part 3 or 4. ctx: {cube, step(s): adds a step and turns the cube, next(): the next round, way, later, from: is it the first part} */
-export function part(n, { cube, step, next, way, later, known }) {
+/** The steps of part 3 or 4. ctx: {cube, step(s): adds a step and turns the cube, next(): the next round, slow(): is the reader in step by step now, later, known} */
+export function part(n, { cube, step, next, slow, later, known }) {
   const S = SAY34, solve = n === 3 ? step3 : step4, name = S.part[n].slice(0, -1), out = (colour, places) => places.map(place => ({ place, colour }));
   const place = more => ({ part: n, ...more });
   next();
@@ -73,7 +73,7 @@ export function part(n, { cube, step, next, way, later, known }) {
     step({ title: [...turns, ...uw].length ? `Turn ${[...turns, ...uw].join(' ')}` : 'Hold it as it is', place: place({ name: c.title }), acts: [...acts, title], marks: marks(hit.pairs), lines, part: n });
     const at = moves.reduce((l, m) => [...l, l[l.length - 1].map(p => moved(p, m))], [hit.pairs.map(p => p[0])]);
     const one = { big: true, place: place({ name: c.title, id: c.id }), sequence: moves, lines: lines.slice(0, 1), part: n };
-    if (way === 'learn' && !known.has(c.id)) moves.forEach((m, i) => step({ ...one, title: m, acts: [...(i ? [] : ['Now do the moves.']), { move: m, say: `${m}.` }], at: i, tiles: at[i], marks: out('orange', at[i + 1]) }));
+    if (slow() && !known.has(c.id)) moves.forEach((m, i) => step({ ...one, title: m, acts: [...(i ? [] : ['Now do the moves.']), { move: m, say: `${m}.` }], at: i, tiles: at[i], marks: out('orange', at[i + 1]) }));
     else step({ ...one, title: moves.join(' '), acts: ['Now do the moves.', ...moves.map(m => ({ move: m, say: `${m}.` }))], together: true, tiles: at[0], marks: out('orange', at[moves.length]) });
     known.add(c.id);
   }

@@ -93,11 +93,18 @@ export function history(steps, at) {
   return out;
 }
 
+/** The way can change during a solve: "learn", or "learn.12.quick" = step by step, and from round 12 on advanced. What came before stays as it was played:
+ *  the two ways don't always make the same turns (the white cross), so the rest must start from the reader's own cube. */
+export const wayAt = (way, round) => { const l = way.split('.'); let now = l[0]; for (let i = 1; i < l.length; i += 2) if (+l[i] <= round) now = l[i + 1]; return now; };
+export const changed = (way, round, to) => { const l = way.split('.'), out = round ? [l[0]] : [to]; for (let i = 1; round && i < l.length; i += 2) if (+l[i] < round) out.push(l[i], l[i + 1]); return out[out.length - 1] === to ? out.join('.') : [...out, round, to].join('.'); };
+export const isWay = t => /^(learn|quick)(\.\d+\.(learn|quick))*$/.test(t);
+
 /** All steps from this cube to the end: step 2 (unless it is done), then 3 and 4 (guide34.js), 5 (guide5.js) and 6 (guide6.js). later: the cases of steps 3 to 6 (page.js);
  *  without them only step 2; without those of step 6 up to step 5, without those of step 5 up to step 4. Each: {round, cube (before the turn), turn: [moves], title, lines, say, marks, wait, ...} */
 export function script(start, cases, way, from = 'photos', later = null) {
   const steps = [], cube = start.copy(), downOf = c => c.look().filter(t => !UP.includes(t));
   let round = 0;
+  const slow = () => wayAt(way, round) === 'learn';
   const step = s => { const before = cube.copy(), turn = s.acts.filter(a => a.move).map(a => a.move); turn.forEach(m => cube.turn(m)); steps.push({ round, lines: [], marks: [], wait: true, ...s, turn, cube: before, after: cube.copy() }); };
   while (downOf(cube).length) {
     const n = downOf(cube).length, here = cube.copy();
@@ -105,10 +112,10 @@ export function script(start, cases, way, from = 'photos', later = null) {
     const orange = downOf(cube).map(place => ({ place, colour: 'orange' })), high = m => m.place.split(' ').every(s => s[0] === 'U');
     const groups = [['top', orange.filter(high)], ['bottom', orange.filter(m => !high(m))]].filter(([, g]) => g.length);
     // the start is slow: only the cube, how it is held, then the tiles that are not in place, and the cube is clean again before the search
-    if (!round) step({ title: from === 'bank' ? 'The cube you chose' : 'Your cube', acts: [SAY.cube[from], { rest: true }, SAY.facing(NAMES[cube.colours.F33]), { say: SAY.down(n), marks: orange, rest: true }, ...groups.map(([w, g]) => ({ say: SAY.at(w, g.length, n), marks: g, rest: true })), { marks: [] }, SAY.plan[way], ...(way === 'learn' ? [SAY.skip] : []), SAY.start] });
+    if (!round) step({ title: from === 'bank' ? 'The cube you chose' : 'Your cube', acts: [SAY.cube[from], { rest: true }, SAY.facing(NAMES[cube.colours.F33]), { say: SAY.down(n), marks: orange, rest: true }, ...groups.map(([w, g]) => ({ say: SAY.at(w, g.length, n), marks: g, rest: true })), { marks: [] }, SAY.plan[slow() ? 'learn' : 'quick'], ...(slow() ? [SAY.skip] : []), SAY.start] });
     else step({ title: n === 1 ? '1 tile not in place yet' : `${n} tiles not in place yet`, acts: [SAY.again, SAY.down(n)], marks: orange, wait: false, lines: [{ text: 'Orange: ' + groups.map(([w, g]) => `${g.length} at the ${w}`).join(', ') + '.' }] });
     if (!fit) { step({ title: 'No case fits', acts: [SAY.none], lines: [{ text: 'Check the photos: is every long tile where it is on your cube?' }], end: true }); return steps; }
-    if (way === 'learn') stops.forEach((s, i) => {
+    if (slow()) stops.forEach((s, i) => {
       const acts = [], place = { colour: s.colour, side: s.side, dw: s.dw };
       if (i && s.dw) acts.push({ move: 'Dw', say: SAY.dw });
       if (i && !s.dw) acts.push({ move: 'Dw', say: SAY.dwBack }, { move: 'y', say: SAY.y });
@@ -138,7 +145,7 @@ export function script(start, cases, way, from = 'photos', later = null) {
     }
     const { number, title, colour, picture } = named(fit.fit), moves = picture.moves.split(' '), all = { number, name: title, colour }, lines = [{ ok: true, text: `Case ${number} fits` }];
     const at = moves.reduce((l, m) => [...l, moved(l[l.length - 1], m)], [picture.tile]), orangeAt = k => [{ place: at[k], colour: 'orange' }];      // where the tile lies after each move
-    if (way === 'learn') moves.forEach((m, i) => step({ title: m, big: true, acts: [...(i ? [] : [SAY.moves]), { move: m, say: SAY.move(m) }], place: { ...all }, lines, sequence: moves, at: i, tile: at[i], marks: orangeAt(i + 1) }));
+    if (slow()) moves.forEach((m, i) => step({ title: m, big: true, acts: [...(i ? [] : [SAY.moves]), { move: m, say: SAY.move(m) }], place: { ...all }, lines, sequence: moves, at: i, tile: at[i], marks: orangeAt(i + 1) }));
     else step({ title: moves.join(' '), big: true, acts: [SAY.moves, ...moves.map(m => ({ move: m, say: SAY.move(m) }))], together: true, place: { ...all }, lines, sequence: moves, tile: at[0], marks: orangeAt(moves.length) });
     round++;
   }
@@ -148,7 +155,7 @@ export function script(start, cases, way, from = 'photos', later = null) {
   else step({ title: from === 'bank' ? 'The cube you chose' : 'Your cube', acts: [SAY.cube[from], { rest: true }, SAY.facing(NAMES[cube.colours.F33]), SAY.start] });
   const known = new Set(), to = later[6] ? 6 : later[5] ? 5 : 4;
   for (let n = partOf(cube, later); n <= to; n++) {
-    if (!({ 5: part5, 6: part6 }[n] || ((...a) => part(n, ...a)))({ cube, step, next: () => { round++; }, way, later, known })) return steps;
+    if (!({ 5: part5, 6: part6 }[n] || ((...a) => part(n, ...a)))({ cube, step, next: () => { round++; }, slow, later, known })) return steps;
     step({ title: `Step ${n} is done`, place: { part: n }, acts: [SAY.over[n]], lines: [{ ok: true, text: ['All 8 long tiles are home.', 'The yellow side is done.', 'Nine squares of each face are right.', 'Every face has one colour.'][n - 3] }], part: n, ...(n === 5 ? { pale: 'all' } : {}), ...(n === to ? { end: true, done: true } : {}) });
   }
   if (!steps[steps.length - 1].done) step({ title: `Step ${to} is done`, place: { part: to }, acts: [SAY.over[to]], part: to, end: true, done: true });
