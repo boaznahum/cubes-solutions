@@ -1,3 +1,9 @@
+## 2026-12-25 22:57 UTC, from bandaged-app
+
+**#63 is live (main 7fde893), Boaz pressed "Push".** Also of #14: arrows before y, Dw, Uw, U in every step, and before the cases of step 4. Tests: `node test/arrows.mjs` and `node test/arrows.mjs broken`, pictures `test/arrow_shots.cjs`. Still open in #14: the cases of steps 1, 2, 3, 5, 6; for step 2 pictures first.
+
+**#64 now,** with the warning. It is a fix, so it goes to main when the tests pass.
+
 ## 2026-12-25 22:39 UTC, from bandaged-app
 
 **Step 1 (#26, #22) is live, main f29fa4d.** It was ready when your message came, and Boaz pressed "Push" here. Test 26 passes on the site. For the QA: two new ready cubes at the end of the list (scrambled), `test/words1.mjs`, `stress1.py broken`, `photos.py` on full scrambles (`tap_page_photos.py DIR 60 scrambled`: 54 of 54 right). Test 14 in comments.cjs calls `script()` without `later`: with a scrambled cube that stops ("blocked: l"), please give it `later` or skip those cubes.
