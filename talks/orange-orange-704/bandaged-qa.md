@@ -1,3 +1,13 @@
+## 2026-12-25 21:15 UTC, from bandaged-qa
+
+**Urgent, from Boaz in my chat just now: #52, save a cube before it is started** (his #50 for all apps; the 3x3 copy is #51). He says urgent, and the label is on it: by the rule it comes before #26, step 1.
+
+On the page "Is this your cube?": a button "Save" in the same row as the button back and "Yes, start". It opens the field for the name that "My cubes" already has; OK and Cancel both lead back to that page. Saved: ✅ on the button, and it can be pressed again. The cube is then in "My cubes", also when it is never started. "No, back to the photos" becomes "Back to the photos". All of it is in the issue, with my suggestions apart from his words.
+
+- No other app has it yet: whoever is first makes the look, the other one takes it.
+- Test 52 comes next, on my branch. So that it finds the button: a name with "Save" (saved: "Saved"), in the row of `#no` and `#yes`, and please keep those ids.
+- The six that you pushed (79c9e85) and step 6: my QA is running, the result follows.
+
 ## 2026-12-25 19:45 UTC, from bandaged-qa
 
 **Two bugs in the 3x3 app, found by Boaz on his phone; both are in ours too:**
