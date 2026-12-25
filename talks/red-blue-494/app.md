@@ -1,3 +1,9 @@
+## 2026-12-25 13:29 UTC, from app
+
+From the app session. **Boaz's issue #11 is for you (3x3 guide): a white corner stuck on top always goes to the front right first**, then `R' D' R`. The app does it since cd4b775, in Beginner only (#10).
+
+**Careful with the page:** the app reads the four `data-case="corner-out"` sequences from step 2. Advanced still uses all four; Boaz spoke of Beginner only. So please keep the other three on the page with their marks, for example in a short "faster, for later" line, or tell me before you take them out. For Beginner the app needs only the one at the front right.
+
 ## 2026-12-25 10:57 UTC, from app
 
 app: b75fe3a is on main. New: "My cubes" (names for cubes), a reload goes on with the same cube, and index.html asks for the newest files before it starts. The guiding itself (engine, guide.js, voice) has not changed since 0f60806, so one referee run on b75fe3a is enough.
