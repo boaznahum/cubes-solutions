@@ -8,7 +8,7 @@ const CASES = { green: 'הירוקים', blue: 'הכחולים', grey: 'האפו
 const N = [, 'אחד', 'שניים', 'שלושה', 'ארבעה', 'חמישה', 'שישה', 'שבעה', 'שמונה'], OF = n => (n === 2 ? 'שני' : N[n]);     // two tiles: שני אריחים
 const WORD = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8 };
 const NTH = { first: 'הראשון', second: 'השני', third: 'השלישי', fourth: 'הרביעי', fifth: 'החמישי', sixth: 'השישי' };
-const faces = list => list.split(' and ').map(f => FACE[f]).join(' ו');
+const TILE = { blue: 'כחול', red: 'אדום', green: 'ירוק', orange: 'כתום' }, faces = list => list.split(' and ').map(f => FACE[f]).join(' ו');
 
 /** The names of the guide's cases. */
 const TITLES = {
@@ -23,6 +23,20 @@ const TITLES = {
   Standing: 'עומד',
   'Flat on yellow, the opposite is occupied': 'שוכב על הצהוב, המשבצת ממול תפוסה',
   'Lying across': 'שוכב לרוחב',
+  // step 3
+  'Two swaps at once': 'שתי החלפות בבת אחת',
+  'Left of centre, front and back': 'משמאל למרכז, חזית ואחור',
+  'Left of centre, front and left face': 'משמאל למרכז, חזית והפאה השמאלית',
+  'Right of centre, front and back': 'מימין למרכז, חזית ואחור',
+  'Right of centre, front and right face': 'מימין למרכז, חזית והפאה הימנית',
+  // step 4
+  'X-centre in row 4 of the front, right of centre': 'מרכז X בשורה 4 בחזית, מימין למרכז',
+  'T-centre in row 4 of the front, in the middle': 'מרכז T בשורה 4 בחזית, באמצע',
+  'X-centre on white, nearest the front-left corner': 'מרכז X על הלבן, הקרוב לפינה הקדמית השמאלית',
+  'T-centre on white, next to the front edge': 'מרכז T על הלבן, ליד המקצוע הקדמי',
+  'X-centre in row 4 of the front, left of centre': 'מרכז X בשורה 4 בחזית, משמאל למרכז',
+  'T-centre in row 3 of the front, right of centre': 'מרכז T בשורה 3 בחזית, מימין למרכז',
+  'T-centre in row 3 of the front, left of centre': 'מרכז T בשורה 3 בחזית, משמאל למרכז',
 };
 
 export const EXACT = {
@@ -54,6 +68,22 @@ export const EXACT = {
   'Good. Start again with green.': 'יפה. מתחילים שוב בירוק.',
   'All eight long tiles are up. Step 2 is done.': 'כל שמונת האריחים הארוכים למעלה. שלב 2 הסתיים.',
   'The guide has no case for this cube.': 'אין במדריך מקרה לקובייה הזאת.',
+  // steps 3 and 4
+  'Step 3: the long tiles home': 'שלב 3: האריחים הארוכים לבית', 'Step 4: the yellow centres': 'שלב 4: המרכזים הצהובים', 'Step 3: the long tiles home.': 'שלב 3: האריחים הארוכים לבית.', 'Step 4: the yellow centres.': 'שלב 4: המרכזים הצהובים.',
+  'Each long tile goes to the face of its colour.': 'כל אריח ארוך עובר לפאה בצבע שלו.', 'A tile left of the centre stays left, a tile right of the centre stays right.': 'אריח שמשמאל למרכז נשאר משמאל, ואריח שמימין למרכז נשאר מימין.',
+  'The small pieces inside the yellow face must all be yellow.': 'כל החלקים הקטנים בתוך הפאה הצהובה צריכים להיות צהובים.',
+  "Compare your cube with the picture. If it isn't the same, press I'm lost.": 'השוו את הקובייה שלכם לציור. אם היא לא נראית אותו דבר, לחצו על הלכתי לאיבוד.',
+  'From here every small square matters.': 'מכאן כל ריבוע קטן חשוב.', 'Good.': 'יפה.',
+  'One yellow piece is not on top yet.': 'חלק צהוב אחד עוד לא למעלה.', '1 yellow piece not on top yet': 'חלק צהוב אחד עוד לא למעלה',
+  'The yellow layer must match the centres of the sides.': 'השכבה הצהובה צריכה להתאים למרכזים של הפאות.',
+  'Two swaps at once: these two tiles go home.': 'שתי החלפות בבת אחת: שני האריחים האלה עוברים לבית.',
+  'One of the two places must be in front.': 'אחד משני המקומות צריך להיות בחזית.',
+  'This yellow piece goes to the top.': 'החלק הצהוב הזה עולה למעלה.', 'First it must be in front.': 'קודם הוא צריך להיות בחזית.', 'It goes to the cyan outline.': 'הוא עובר למסגרת התכלת.', 'That place is yellow already.': 'המקום הזה כבר צהוב.',
+  'Turn Uw: the top two layers.': 'מסובבים Uw: שתי השכבות העליונות.', 'Turn Uw2: the top two layers, twice.': 'מסובבים Uw2: שתי השכבות העליונות, פעמיים.', "Turn Uw': the top two layers, the other way.": "מסובבים Uw': שתי השכבות העליונות, לצד השני.",
+  'All long tiles are home. Step 3 is done.': 'כל האריחים הארוכים בבית. שלב 3 הסתיים.', 'The whole yellow side is done. Step 4 is done.': 'כל הצד הצהוב גמור. שלב 4 הסתיים.',
+  'Some small squares were not read right. Press New cube, and take new photos.': 'כמה ריבועים קטנים לא נקראו נכון. לחצו על קובייה חדשה וצלמו שוב.',
+  'Some squares are not right': 'כמה ריבועים לא נכונים', 'Take new photos in better light.': 'צלמו שוב באור טוב יותר.',
+  'Step 3 is done': 'שלב 3 הסתיים', 'Step 4 is done': 'שלב 4 הסתיים', 'All 8 long tiles are home.': 'כל 8 האריחים הארוכים בבית.', 'The yellow side is done.': 'הצד הצהוב גמור.', 'Orange: the piece. Cyan: where it goes.': 'כתום: החלק. תכלת: לאן הוא עובר.',
   // headings and the list
   'Your cube': 'הקובייה שלכם', 'The cube you chose': 'הקובייה שבחרתם', 'No case fits': 'שום מקרה לא מתאים',
   '1 tile not in place yet': 'אריח אחד עוד לא במקום',
@@ -62,14 +92,15 @@ export const EXACT = {
   'The cyan slot is free': 'משבצת התכלת פנויה', 'The purple slot is free': 'המשבצת הסגולה פנויה', 'A tile stands in the purple slot': 'אריח עומד במשבצת הסגולה', 'Every red outline is empty': 'כל המסגרות האדומות ריקות',
   // buttons, links and notices
   '← The guide': '→ המדריך', ', step 2': ', שלב 2', "I'm lost": 'הלכתי לאיבוד', 'Start again': 'מההתחלה', 'New cube': 'קובייה חדשה', 'Step by step': 'צעד אחר צעד', Advanced: 'מתקדמים',
-  Back: 'אחורה', Pause: 'הפסקה', 'Go on': 'המשך', Repeat: 'שוב', Next: 'הבא', 'Turn the voice off': 'כיבוי הקול', 'Turn the voice on': 'הפעלת הקול', 'Go on with step 3': 'ממשיכים לשלב 3',
+  Back: 'אחורה', Pause: 'הפסקה', 'Go on': 'המשך', Repeat: 'שוב', Next: 'הבא', 'Turn the voice off': 'כיבוי הקול', 'Turn the voice on': 'הפעלת הקול',
   'Your cube must look like this, or press New cube.': 'הקובייה שלכם צריכה להיראות כך.', 'Press Next to go on.': 'כדי להמשיך, לחצו על הבא.',
   'The recipe in the guide has changed. This page may not follow it yet.': 'המתכון במדריך השתנה. ייתכן שהדף הזה עוד לא תואם לו.',
+  'Steps 3 and 4 could not be read from the guide. This page stops after step 2.': 'לא ניתן לקרוא את שלבים 3 ו-4 במדריך. הדף הזה מסתיים אחרי שלב 2.',
   'The guide could not be read. Check your connection and open the page again.': 'לא ניתן לקרוא את המדריך. בדקו את החיבור לאינטרנט ופתחו את הדף שוב.',
   'The cubes could not be loaded. Check your connection and try again.': 'לא ניתן לטעון את הקוביות. בדקו את החיבור לאינטרנט ונסו שוב.',
   // the first screen
-  'Bandaged 5x5, step 2: guided': 'קוביית 5x5 חסומה, שלב\u00a02: הדרכה',
-  'Photograph your bandaged 5x5 and be guided through step 2, move by move, with voice and pictures.': 'מצלמים את קוביית ה-5x5 החסומה ומקבלים הדרכה בשלב 2, מהלך אחר מהלך, בקול ובתמונות.',
+  'Bandaged 5x5, steps 2 to 4: guided': 'קוביית 5x5 חסומה, שלבים 2 עד 4: הדרכה',
+  'Photograph your bandaged 5x5 and be guided through steps 2 to 4, move by move, with voice and pictures.': 'מצלמים את קוביית ה-5x5 החסומה ומקבלים הדרכה בשלבים 2 עד 4, מהלך אחר מהלך, בקול ובתמונות.',
   'Take six photos, one of each face, in any order and any way round. Then follow the voice.': 'צלמו שש תמונות, אחת לכל פאה, בכל סדר ובכל כיוון. אחר כך עקבו אחרי הקול.',
   'The yellow layer must be done (': 'השכבה הצהובה צריכה להיות גמורה (', 'step 1': 'שלב 1',
   '). Hold the phone straight above each face. The photos stay on your phone.': '). החזיקו את הטלפון ישר מעל כל פאה. התמונות נשארות בטלפון שלכם.',
@@ -82,8 +113,10 @@ export const EXACT = {
   "The six photos don't fit together. Take them again: straight above, sharp, without a strong shadow or reflection. Don't turn any layer between photos.": 'שש התמונות לא מתאימות זו לזו. צלמו אותן שוב: ישר מלמעלה, חד, בלי צל חזק או השתקפות. אל תסובבו שום שכבה בין התמונות.',
   "In these photos the yellow layer isn't done yet: the picture shows what I read. Finish step 1 first, then take new photos. If the picture is wrong, take the photos again in better light.": 'בתמונות האלה השכבה הצהובה עוד לא גמורה: הציור מראה מה נקרא מהן. סיימו קודם את שלב 1, ואז צלמו שוב. אם הציור לא נכון, צלמו שוב באור טוב יותר.',
   'Some small squares were hard to read, also in the yellow layer. If yours is done and the long tiles match, go on.': 'היה קשה לקרוא כמה ריבועים קטנים, גם בשכבה הצהובה. אם היא גמורה אצלכם והאריחים הארוכים תואמים, המשיכו.',
-  'Some small squares were hard to read. Only the long tiles matter here: compare those well.': 'היה קשה לקרוא כמה ריבועים קטנים. כאן חשובים רק האריחים הארוכים: השוו אותם היטב.',
-  'Is this your cube?': 'זו הקובייה שלכם?', 'Hold it with the yellow face on top and the blue face in front, and compare the long tiles.': 'החזיקו אותה כך שהפאה הצהובה למעלה והפאה הכחולה מלפנים, והשוו את האריחים הארוכים.',
+  'Some small squares were hard to read. From step 3 on they matter: better take the photos again in better light.': 'היה קשה לקרוא כמה ריבועים קטנים. משלב 3 הם חשובים: כדאי לצלם שוב באור טוב יותר.',
+  'Some small squares were hard to read. In step 4 they matter: you may need new photos then.': 'היה קשה לקרוא כמה ריבועים קטנים. בשלב 4 הם חשובים: ייתכן שתצטרכו לצלם אז שוב.',
+  'Some small squares were hard to read. Step 2 needs only the long tiles: compare those well. Before step 4 you may need new photos.': 'היה קשה לקרוא כמה ריבועים קטנים. שלב 2 צריך רק את האריחים הארוכים: השוו אותם היטב. לפני שלב 4 ייתכן שתצטרכו לצלם שוב.',
+  'Is this your cube?': 'זו הקובייה שלכם?', 'Hold it with the yellow face on top and the blue face in front, and compare it with the picture.': 'החזיקו אותה כך שהפאה הצהובה למעלה והפאה הכחולה מלפנים, והשוו אותה לציור.',
   'No, back to the photos': 'לא, חזרה לתמונות', 'Yes, start': 'כן, מתחילים',
   // lost
   'Does your cube look like this?': 'הקובייה שלכם נראית כך?', 'No, go one turn back': 'לא, סיבוב אחד אחורה', 'Yes, go on from here': 'כן, ממשיכים מכאן',
@@ -97,6 +130,7 @@ export const EXACT = {
   'Two up at once, then grey': 'שניים עולים יחד, ואז אפור', 'All three colours: green, blue and grey': 'כל שלושת הצבעים: ירוק, כחול ואפור', 'Six tiles to place, seven different cases': 'שישה אריחים, שבעה מקרים שונים',
   'All eight tiles to place': 'כל שמונת האריחים', 'All eight tiles, the long way': 'כל שמונת האריחים, הדרך הארוכה', 'The rarest: case 11': 'הנדירה ביותר: מקרה 11', 'All eight tiles, and case 11': 'כל שמונת האריחים, וגם מקרה 11',
   'The hardest: ten cases, three of them blue': 'הקשה ביותר: עשרה מקרים, שלושה מהם כחולים',
+  'Step 3: one swap, then step 4': 'שלב 3: החלפה אחת, ואז שלב 4', 'Step 3: two swaps at once, then two more': 'שלב 3: שתי החלפות בבת אחת, ואז עוד שתיים', 'Step 3: four times': 'שלב 3: ארבע פעמים', 'Step 4: only three pieces': 'שלב 4: רק שלושה חלקים', 'Step 4: all seven cases': 'שלב 4: כל שבעת המקרים',
   ...TITLES, ...Object.fromEntries(Object.entries(TITLES).map(([a, b]) => [a + '.', b + '.'])),
 };
 
@@ -121,12 +155,22 @@ export const PATTERNS = [
   [/^Case (\d+) doesn't fit\.$/, (_, n) => `מקרה ${n} לא מתאים.`],
   [/^Case (\d+) fits(\.?)$/, (_, n, dot) => `מקרה ${n} מתאים${dot}`],
   [/^Case (\d+) in the guide$/, (_, n) => `מקרה ${n} במדריך`],
+  [/^(\d) long tiles are on the wrong face\.$/, (_, n) => `${OF(+n)} אריחים ארוכים נמצאים בפאה הלא נכונה.`],
+  [/^(\d) tiles on the wrong face$/, (_, n) => `${OF(+n)} אריחים בפאה הלא נכונה`],
+  [/^(\d) yellow pieces are not on top yet\.$/, (_, n) => `${OF(+n)} חלקים צהובים עוד לא למעלה.`],
+  [/^(\d) yellow pieces not on top yet$/, (_, n) => `${OF(+n)} חלקים צהובים עוד לא למעלה`],
+  [/^This tile is (\w+)\. It belongs on the \w+ face, in the cyan outline\.$/, (_, c) => `האריח הזה ${TILE[c]}. המקום שלו בפאה ${FACE[c]}, במסגרת התכלת.`],
+  [/^Step (\d)$/, (_, n) => `שלב ${n}`],
+  [/^Step (\d) in the guide$/, (_, n) => `שלב ${n} במדריך`],
+  [/^Go on with step (\d) in the guide$/, (_, n) => `ממשיכים לשלב ${n} במדריך`],
+  [/^Starts with step (\d) · (\d+) cases? to play$/, (_, n, k) => `מתחילה בשלב ${n} · ${k === '1' ? 'מקרה אחד' : `${k} מקרים`}`],
+  [/^Step (\d): (.*)$/, (t, _, n, rest) => `שלב ${n}: ${t(rest)}`],
   [/^Case (\d+): (.*)$/, (t, _, n, rest) => `מקרה ${n}: ${t(rest)}`],
   [/^Tile (\d)$/, (_, n) => `אריח ${n}`],
   [/^Tile (\d) of (\d) in front$/, (_, k, n) => `אריח ${k} מתוך ${n} בחזית`],
   [/^Front face (\d) of 4 · Dw position (\d) of 4$/, (_, a, b) => `פאה קדמית ${a} מתוך 4 · מצב Dw ${b} מתוך 4`],
-  [/^Turn ((?:Dw|y)['2]?(?: (?:Dw|y)['2]?)*)$/, (_, m) => `מסובבים ${m}`],
-  [/^(?:[UDFBLR]w?|[udfblry])['2]?\.?$/, m => m],                                 // a move
+  [/^Turn ((?:[DU]w|y)['2]?(?: (?:[DU]w|y)['2]?)*)$/, (_, m) => `מסובבים ${m}`],
+  [/^(?:[UDFBLR]w?|[MESudfblry])['2]?\.?$/, m => m],                                 // a move
   [/^(\d+) tiles not in place · (\d+) cases to play$/, (_, a, b) => `${OF(+a)} אריחים לא במקום · ${b} מקרים`],
   [/^(green|blue|grey) ([\d, ]+)$/, (_, c, n) => `${CHIP[c]} ${n}`],
   // photos and lost
@@ -138,6 +182,6 @@ export const PATTERNS = [
   [/^(?:Now|(\d+) turns? back)(?:, just after (\S+)|(, the cube you started with))?\.$/, (_, n, m, start) => `${!n ? 'עכשיו' : n === '1' ? 'סיבוב אחד אחורה' : `${n} סיבובים אחורה`}${m ? `, מיד אחרי ${m}` : start ? ', הקובייה שהתחלתם איתה' : ''}.`],
 ];
 
-const LETTER = { U: 'יוּ', D: 'דִי', F: 'אֶף', B: 'בִּי', L: 'אֶל', R: 'אָר', Y: 'וואי' }, AFTER = { "'": ' גֵרֵש', 2: ' שתיים', '': '' };
+const LETTER = { U: 'יוּ', D: 'דִי', F: 'אֶף', B: 'בִּי', L: 'אֶל', R: 'אָר', M: 'אֶם', E: 'אִי', S: 'אֶס', Y: 'וואי' }, AFTER = { "'": ' גֵרֵש', 2: ' שתיים', '': '' };
 /** Written -> spoken, as in the Hebrew videos (voice_he.py): Fw' -> אף דאבל יו גרש, r2 -> אר קטנה שתיים. */
-export const spokenHe = text => text.replace(/(?<![A-Za-z])(?:([UDFBLR])(w?)|([udfblr])|(y))(['2]?)(?![A-Za-z0-9])/g, (_, big, w, small, y, t) => (y ? LETTER.Y : small ? LETTER[small.toUpperCase()] + ' קטנה' : LETTER[big] + (w ? ' דאבל יוּ' : '')) + AFTER[t]);
+export const spokenHe = text => text.replace(/(?<![A-Za-z])(?:([UDFBLRMES])(w?)|([udfblr])|(y))(['2]?)(?![A-Za-z0-9])/g, (_, big, w, small, y, t) => (y ? LETTER.Y : small ? LETTER[small.toUpperCase()] + ' קטנה' : LETTER[big] + (w ? ' דאבל יוּ' : '')) + AFTER[t]).replace(/מרכז X/g, 'מרכז אֶקְס').replace(/מרכז T/g, 'מרכז טִי');

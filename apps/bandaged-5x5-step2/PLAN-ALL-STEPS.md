@@ -32,10 +32,10 @@ It stays as it is today: everything in the browser, no server, no AI, the photos
 
 ## How it is built
 
-- **One solution, one place.** One file for each step, like `src/engine.js`: it gets the cases from the guide's page and what a reader sees, never a cube, so it can't search or cheat. The app and the stress test use the same file.
+- **One solution, one place.** Files like `src/engine.js` (step 2) and `src/engine34.js` (steps 3 and 4): they get the cases from the guide's page and what a reader sees, never a cube, so they can't search or cheat. The app and the stress test use the same file.
 - **Cases** come from the guide's page itself (its `data-alg` marks, `algs.json` for where the piece is), so a change in the guide is followed. Steps 1 and 5 read the 3x3 guide's page, with Boaz's simple rules for step by step: one swap, one corner cycle.
 - **The app finds the step to start with:** the first one whose goal isn't reached. A scrambled cube starts at 1, a cube with the yellow layer done at 2, as today.
-- **The same look:** step by step and advanced, orange for the piece, cyan for its place, grey for what doesn't matter yet, "I'm lost", ready cubes for each step.
+- **The same look:** step by step and advanced, orange for the piece, cyan for its place, all squares in their real colours, so that the reader can compare, "I'm lost", ready cubes for each step.
 - **The same address** until all is there. Then `apps/bandaged-5x5/`, and the old address leads to it.
 
 ## The order: each stage goes on the site when it is ready
