@@ -6,7 +6,7 @@ import { readPage } from '../src/page.js';
 import { packed } from '../src/bank.js';
 const { cases } = readPage(fs.readFileSync(new URL('../../../guides/beginner-3x3/index.html', import.meta.url), 'utf8'));
 let seed = 3; const rnd = n => { seed = (seed * 1103515245 + 12345) % 2147483648; return Math.floor(seed / 65536) % n; };
-const NAMES = [['twist', 'Turn the last corners'], ['places', 'The last corners'], ['up', 'The yellow layer'], ['middle', 'Middle and yellow layer'], ['corners', 'White cross is done'], ['cross', 'A whole cube'], ['cross', 'A hard cube'], ['cross', 'The hardest cube']];
+const NAMES = [['twist', 'Turn the last corners'], ['places', 'The last corners'], ['up', 'The last layer'], ['middle', 'Second and last layer'], ['corners', 'White cross is done'], ['cross', 'A whole cube'], ['cross', 'A hard cube'], ['cross', 'The hardest cube']];
 const id = c => [c.case, c.at, c.shows, c.to, c.top].join(), used = s => { const rows = s.filter(x => x.sequence), out = new Set(); for (const x of rows) if (x.rule) out.add(id(x.rule)); return out; };
 const many = Array.from({ length: 900 }, () => script(held(new Cube(SOLVED).turn(Array.from({ length: 30 }, () => 'UDFBRL'[rnd(6)] + ['', "'", '2'][rnd(3)]).join(' '))), cases, 'advanced', { base: 'W' }));
 const turns = s => s.flatMap(x => x.turn).length, seen = new Set(), list = [];
