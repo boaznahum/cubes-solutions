@@ -3,7 +3,7 @@
 // ROOT=DIR: another copy of the repository, to see that a test says FIXED when the change is made.   (from the beginner 3x3 app)
 // issues: also compares with GitHub (gh api): an issue that has no test yet, or whose title was changed; one that is closed or "live: please check" and isn't fixed (exit 1
 // for each of these); one that is fixed and has no label yet; and what Boaz wrote last, to be read. Only his issues count: the repository is public.
-const { execFileSync } = require('child_process'), { devices } = require('playwright'), { open, ready, next, kept, facesOf, photosOf, shown, readAll, taken, root } = require('./site.cjs');
+const { execFileSync } = require('child_process'), { devices } = require('playwright'), { open, ready, next, kept, facesOf, photosOf, scrambled, toTheEnd, shown, readAll, taken, root } = require('./site.cjs');
 const args = process.argv.slice(2), github = args.includes('issues'), only = args.filter(a => /^\d+$/.test(a)), address = args.find(a => a !== 'issues' && !only.includes(a));
 const REPO = 'repos/boaznahum/cubes-solutions', BOAZ = 'boaznahum', TOPIC = 'bandaged app', LIVE = 'live: please check', api = q => JSON.parse(execFileSync('gh', ['api', `${REPO}/${q}`], { encoding: 'utf8', maxBuffer: 1e8 }));
 const count = (a, b) => Object.keys(a).filter(k => a[k] !== b[k]).length, sorted = l => [...l].sort().join();
@@ -12,6 +12,16 @@ const swapped = (c, pairs) => Object.fromEntries(pairs.flatMap(([a, b]) => [[a, 
 /** The button for the voice, the highest one: {top, size, name}; click: tap it. */
 const speaker = (p, click) => p.evaluate(click => { const l = [...document.querySelectorAll('#guide button, #guide a, header button, .crumb button')].map(e => ({ e, r: e.getBoundingClientRect(), name: `${e.getAttribute('aria-label') || ''} ${e.title || ''} ${e.textContent}`.trim() })).filter(x => /voice|sound|mute/i.test(x.name) && x.r.width > 0).sort((a, b) => a.r.top - b.r.top)[0]; if (!l) return null; if (click) l.e.click(); return { top: Math.round(l.r.top + scrollY), size: Math.round(Math.min(l.r.width, l.r.height)), name: l.name }; }, click);
 
+/** How far the guide's steps are done, by the cube alone, held in any way: the face opposite white, then the four round it. */
+function done(c) {
+  const row = (f, r) => [1, 2, 3, 4, 5].map(k => c[`${f}${r}${k}`]), one = (l, x) => l.every(v => v === x), top = Object.keys(c).filter(id => id[0] === 'U').every(id => c[id] === 'Y'), under = Object.keys(c).filter(id => id[0] === 'D').every(id => c[id] === 'Y');
+  const tiles = f => (under ? [5, 4] : [1, 2]).every(r => one(row(f, r), c[f + '33'])), nine = f => ['11', '13', '15', '31', '33', '35', '51', '53', '55'].every(k => c[f + k] === c[f + '33']);
+  return { 'steps 3 and 4': (top || under) && [...'FRBL'].every(tiles), 'step 5': (top || under) && [...'FRBLUD'].every(nine), 'step 6': [...'FRBLUD'].every(f => Object.keys(c).every(id => id[0] !== f || c[id] === c[f + '33'])) };
+}
+/** From a ready cube to the page's end: is this step's goal reached? */
+const stage = (goal, says) => ({ says, test: async ({ page }) => {
+  const p = await page(); await ready(p, 0); const e = await toTheEnd(p), is = done(e.colours)[goal]; return [is && !p.errors.length, `a ready cube ends ${is ? 'with' : 'WITHOUT'} ${goal} done, after ${e.steps} steps, at "${e.title}" ${p.errors.join(' ')}`];
+} });
 const TESTS = {
   12: { says: 'a button that opens the camera', test: async ({ page }) => {      // Android opens the camera only for a button of its own (capture); the gallery must stay, and a computer has only "Add photos"
     const buttons = q => q.evaluate(() => [...document.querySelectorAll('#photos input[type=file]')].map(e => { const l = e.closest('label') || document.querySelector(`label[for="${e.id}"]`) || document.body, r = l.getBoundingClientRect(); return { camera: e.hasAttribute('capture'), seen: r.width > 40 && r.height > 30 && l !== document.body, text: l.innerText.trim() }; }));
@@ -85,18 +95,30 @@ const TESTS = {
   } },
   19: { says: 'photos in very uneven light', test: async ({ page }) => {      // each photo in another strong light, three mixes, two cubes: every square is read right. (His real photos: test/light.mjs, by qa.py --photos)
     const L = [[1, 1, 1], [1.05, .95, .75], [1.1, .85, .5], [1.15, .75, .33], [.8, .95, 1.2], [.85, 1.1, .85], [.4, .4, .4], [.45, .34, .2], [1.5, 1.5, 1.5]], told = [];
-    await Promise.all([3, 6].map(async n => { for (const mix of [1, 2, 3]) { const p = await page(), { colours, faces } = await facesOf(p, n), s = await shown(p, await photosOf(p, faces, faces.map((_, i) => L[(i * mix + mix + (i > 2)) % L.length]))); told.push(s.start ? count(colours, (await taken(p)).colours) : 99); await p.context().close(); } }));
-    return [told.every(x => !x), `squares read wrong in ${told.length} sets of made-up photos: ${told.map(x => (x === 99 ? 'asks for new photos' : x)).join(', ')}`];
+    await Promise.all([3, 6].map(async n => { for (const mix of [1, 2, 3]) { const p = await page(), { colours, faces } = await facesOf(p, n), s = await shown(p, await photosOf(p, faces, faces.map((_, i) => L[(i * mix + mix + (i > 2)) % L.length]))); const off = s.start ? count(colours, (await taken(p)).colours) : 0; told.push([off || !s.start, s.start ? `${off} wrong${off && !s.says ? ' AND NOTHING SAID' : ''}` : 'asks for new photos']); await p.context().close(); } }));
+    return [told.every(([no]) => !no), `squares in ${told.length} sets of made-up photos: ${told.map(t => t[1]).join(', ')}`];
   } },
-  20: { says: 'My cubes, with names', test: async ({ page }) => {      // Boaz hasn't said yes to it yet
-    const p = await page(), b = p.getByRole('button', { name: /my cubes/i }).first(); if (!(await b.isVisible().catch(() => false))) return [false, 'no button "My cubes" (nobody builds it until Boaz says yes)'];
-    await b.click(); await p.waitForTimeout(400); const empty = /no cubes?|empty|nothing|yet/i.test(await p.locator('main').innerText()); return [empty && !p.errors.length, empty ? 'opens, and says that there are no cubes yet' : 'opens, and nothing tells that there are no cubes yet'];
+  20: { says: 'My cubes, with names', test: async ({ page, started }) => {      // the first time ever it says that it is empty; then every cube from photos is in it, with a name, also on the next visit, and opens again
+    const p = await page(), button = () => p.getByRole('button', { name: /my cubes/i }).locator('visible=true').first(), text = async () => (await p.locator('main').innerText()).replace(/\s+/g, ' '); if (!(await button().isVisible().catch(() => false))) return [false, 'no button "My cubes"'];
+    await button().click(); await p.waitForTimeout(400); const empty = /no cubes?|empty|nothing|yet/i.test(await text()), cubes = [];
+    for (const n of [3, 5]) { await p.goto('about:blank'); await p.goto(p.start); await started(p); const { colours, faces } = await facesOf(p, n); await shown(p, await photosOf(p, faces)); await taken(p); cubes.push(colours); }
+    await p.goto('about:blank'); await p.goto(p.start); await started(p); await button().click(); await p.waitForTimeout(400); const rows = p.locator('section:visible button:has(canvas):visible, section:visible li:visible:has(canvas)'), n = await rows.count(), names = await rows.allInnerTexts();
+    let opens = false; if (n) { await rows.first().click(); await p.waitForTimeout(700); if (await p.locator('#guide').isVisible()) { const k = (await kept(p)).colours; opens = cubes.some(c => !count(c, k)); } }
+    const all = { 'says that it is empty': empty, 'both cubes are there on the next visit': n === 2, 'each has a name': n > 0 && names.every(t => /[a-z]{2}/i.test(t)) && new Set(names).size === n, 'opens the right cube': opens, 'no error': !p.errors.length }; return [Object.values(all).every(Boolean), Object.entries(all).map(([k, v]) => `${k}: ${v ? 'yes' : 'NO'}`).join(', ')];
+  } },
+  22: { says: 'all steps of the guide', test: async (a) => TESTS[26].test(a) },      // from a full scramble to a solved cube: the same as its last stage
+  23: stage('steps 3 and 4', 'stage A, steps 3 and 4 (long tiles home, yellow centres)'),      // all of these look only at the cube at the end; the solution of each step has its own stress test (STEPS in qa.py)
+  24: stage('step 5', 'stage B, step 5 (finish the 3x3)'),
+  25: stage('step 6', 'stage C, step 6 (the small pieces)'),
+  26: { says: 'stage D, step 1 and a full scramble', test: async ({ page }) => {      // six photos of a scrambled cube: it is read right, and solved to the end
+    const p = await page(), { colours, faces } = await scrambled(p), s = await shown(p, await photosOf(p, faces)); if (!s.start) return [false, `a scrambled cube: ${s.says}`];
+    const off = count(colours, (await taken(p)).colours) && 1, e = await toTheEnd(p), is = done(e.colours)['step 6']; return [is && !p.errors.length, `a scrambled cube is ${is ? 'solved' : 'NOT solved'}, the end: "${e.title}"${off ? ' (held another way than it was scrambled)' : ''}`];
   } },
 };
 
 (async () => {
   const site = await open(address), result = {}, mine = Object.entries(TESTS).filter(([n]) => !only.length || only.includes(n)); let bad = 0; const page = async (...a) => { const p = await site.page(...a); p.start = site.url; return p; };
-  await Promise.all([0, 1, 2].map(async lane => { for (const [n, t] of mine.filter((_, i) => i % 3 === lane)) try { result[n] = await t.test({ page, started: site.started }); } catch (e) { bad++; result[n] = [false, 'THE TEST ITSELF FAILED: ' + e.message.split('\n')[0]]; } }));
+  const todo = [...mine]; await Promise.all([0, 1, 2, 3].map(async () => { for (let x; (x = todo.shift());) { const [n, t] = x; try { result[n] = await t.test({ page, started: site.started }); } catch (e) { bad++; result[n] = [false, 'THE TEST ITSELF FAILED: ' + e.message.split('\n')[0]]; } } }));
   await site.close(); console.log(site.url);
   for (const [n, [is, what]] of Object.entries(result)) console.log(`${is ? 'FIXED' : 'OPEN '}  ${n}. ${TESTS[n].says}: ${what}`);
   if (github) {

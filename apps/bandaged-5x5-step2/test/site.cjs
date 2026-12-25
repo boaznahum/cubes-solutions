@@ -37,7 +37,9 @@ exports.next = p => p.evaluate(async key => {
 // ---- made-up photos of a cube: flat faces with black lines on a table
 /** The six faces of ready cube n: {letters: 25 colours, joins: pairs of squares that are one long tile}, and the cube itself. change: {square: colour}. */
 exports.facesOf = (p, n, change = {}) => p.evaluate(async ([n, change]) => {
-  const load = f => import(new URL('src/' + f, location.href.split(/[?#]/)[0]).href), { ready } = await load('bank.js'), { pieceOf } = await load('cube.js'), cube = ready((await (await fetch('cubes.json')).json())[n]), c = { ...cube.colours, ...change }, k = id => (id[1] - 1) * 5 + +id[2] - 1, joins = {};
+  const load = f => import(new URL('src/' + f, location.href.split(/[?#]/)[0]).href), { ready } = await load('bank.js'), { pieceOf } = await load('cube.js'), cube = ready((await (await fetch('cubes.json')).json())[n]);
+  while (cube.colours.F33 !== 'B') cube.turn('y');      // as a cube from photos is held
+  const c = { ...cube.colours, ...change }, k = id => (id[1] - 1) * 5 + +id[2] - 1, joins = {};
   for (const [a, b] of cube.tiles) for (const x of pieceOf(a)) for (const y of pieceOf(b)) if (x[0] === y[0]) (joins[x[0]] = joins[x[0]] || new Set()).add([k(x), k(y)].sort((a, b) => a - b).join());
   return { colours: c, tiles: cube.look(), faces: [...'UDFBRL'].map(f => ({ letters: [1, 2, 3, 4, 5].flatMap(r => [1, 2, 3, 4, 5].map(k => c[f + r + k])).join(''), joins: [...(joins[f] || [])].map(t => t.split(',').map(Number)) })) };
 }, [n, change]);
@@ -50,6 +52,27 @@ exports.photosOf = (p, faces, light = []) => p.evaluate(([faces, light]) => face
   [...letters].forEach((x, i) => { g.fillStyle = ink(C[x]); box(i, i); }); for (const [a, b] of joins) { g.fillStyle = ink(C[letters[a]]); box(a, b); }
   return c.toDataURL('image/png').split(',')[1];
 }), [faces, light]).then(l => l.map((b, i) => ({ name: `${i + 1}.png`, mimeType: 'image/png', buffer: Buffer.from(b, 'base64') })));
+/** A cube turned at random from the solved one, as no bandaged turn forbids it: its six faces, as facesOf gives them. */
+exports.scrambled = p => p.evaluate(async () => {
+  const load = f => import(new URL('src/' + f, location.href.split(/[?#]/)[0]).href), { ready } = await load('bank.js'), { Cube, CELLS, pieceOf } = await load('cube.js'), C = { F: 'B', R: 'R', B: 'G', L: 'O', U: 'Y', D: 'W' }, tiles = [...'FRBL'].flatMap(f => [1, 2, 3, 4, 5].map(k => [`${f}1${k}`, `${f}2${k}`]));
+  const cube = new Cube(Object.fromEntries(CELLS.map(id => [id, C[id[0]]])), tiles); let s = 5, n = 0; const rnd = k => { s = (s * 48271) % 2147483647; return s % k; };
+  for (let t = 0; t < 4000 && n < 80; t++) { const m = ['U', 'D', 'F', 'B', 'R', 'L', 'Uw', 'Dw', 'Fw', 'Bw', 'Rw', 'Lw'][rnd(12)] + ['', "'", '2'][rnd(3)]; if (!cube.blocked(m)) { cube.turn(m); n++; } }
+  const c = cube.colours, k = id => (id[1] - 1) * 5 + +id[2] - 1, joins = {}; for (const [a, b] of cube.tiles) for (const x of pieceOf(a)) for (const y of pieceOf(b)) if (x[0] === y[0]) (joins[x[0]] = joins[x[0]] || new Set()).add([k(x), k(y)].sort((a, b) => a - b).join());
+  return { colours: c, faces: [...'UDFBRL'].map(f => ({ letters: [1, 2, 3, 4, 5].flatMap(r => [1, 2, 3, 4, 5].map(k => c[f + r + k])).join(''), joins: [...(joins[f] || [])].map(t => t.split(',').map(Number)) })) };
+});
+/** Next, until the page has nothing more to say (Advanced): {title, colours: the cube at the end, steps}. */
+exports.toTheEnd = async p => {
+  await p.click('[data-way=quick]');
+  return p.evaluate(async key => {
+    const $ = id => document.getElementById(id), keep = () => JSON.parse(localStorage.getItem(key)), t0 = performance.now(); let still = 0;
+    while (performance.now() - t0 < 60000) {
+      const was = keep().at; if (!$('next').disabled) $('next').click(); else if (/^(Pause|השהיה|עצירה)/.test($('pause').textContent) && !$('pause').disabled) $('pause').click();
+      await new Promise(r => setTimeout(r, 5)); still = keep().at === was ? still + 1 : 0; if (still > 60) break;
+    }
+    const k = keep(), sorted = [...'BDFLRU'].flatMap(f => [1, 2, 3, 4, 5].flatMap(r => [1, 2, 3, 4, 5].map(c => f + r + c))), all = k.look.slice(-150);      // look: the title and the colours of B11, B12, ... U55
+    return { title: $('title').textContent.trim(), steps: k.at, colours: Object.fromEntries(sorted.map((id, i) => [id, all[i]])) };
+  }, KEEP);
+};
 /** Adds the photos; what the page says then, and whether it lets the reader start. */
 exports.shown = async (p, photos) => {
   await p.setInputFiles('#files', photos); await exports.readAll(p, 6);

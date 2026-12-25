@@ -31,11 +31,17 @@ node test/bank.mjs                        # the ready cubes: solved, and togethe
 python3 test/cube_model.py                # the app's cube = the guide's model.py
 python3 test/stress.py SEED N OUT.txt     # the solution on N random cubes; a referee checks after every case (big runs: the watcher)
 python3 test/stress.py broken             # is that test strict? Spoiled pages must be caught
-python3 test/photos.py DIR or six photos  # the photo reader (DIR: from tools/bandaged-5x5/video/tap_page_photos.py)
+python3 test/photos.py DIR sets            # AFTER EVERY CHANGE of the photo reader: are all sets of photos still read, also in other light? (the sets: below)
+python3 test/photos.py DIR or six photos  # the photo reader on made-up photos (DIR: from tools/bandaged-5x5/video/tap_page_photos.py), or what it reads in six photos
+node test/stickers.mjs DIR/faces.json [N] # stickers in wrong places: what the page says, and is a good cube blamed? (faces.json: photos.py DIR sets writes it)
+node test/squares.mjs DIR/faces.json [N]  # how often is one of the 150 squares wrong, in which light, and does the page notice?
 NODE_PATH=$(npm root -g) node test/browser.cjs [OUTDIR] [six photos]     # the whole page, phone size (PART=1..5: a part)
 NODE_PATH=$(npm root -g) node test/hebrew.cjs [OUTDIR]                   # the page in Hebrew: right to left, no English left, the moves not turned round
 NODE_PATH=$(npm root -g) node test/update.cjs [COMMIT]                   # after a push: a browser with the old files still starts, with the cube at the same step
-NODE_PATH=$(npm root -g) node test/live.cjs [URL]                        # the page on the site, after a push: a cube, three reloads, the same step
+NODE_PATH=$(npm root -g) node test/live.cjs [here] [OUTDIR]              # the page on the site, on four screens: opens, fits, survives quick taps and three reloads
+NODE_PATH=$(npm root -g) node test/photo_sets.cjs DIR [live]             # the sets of photos through the whole page
+NODE_PATH=$(npm root -g) node test/comments.cjs [live] [issues] [N ...]  # Boaz's comments (the GitHub issues): FIXED or OPEN, one test for each issue
+NODE_PATH=$(npm root -g) python3 test/crude_fixes.py [N ...]             # can those tests say FIXED? On copies of the app with a crude fix
 NODE_PATH=$(npm root -g) node test/sound.cjs [OUTDIR]                    # the speaker: off at once, the step goes on, the choice holds; the camera button on phones; who sees the language button
 NODE_PATH=$(npm root -g) node test/one_voice.cjs [OUTDIR]                # only the recorded voice: the list of clips late, slow, never there, or with holes
 NODE_PATH=$(npm root -g) node test/list.cjs [OUTDIR]                     # seven screen sizes: the newest case is always seen above the buttons
@@ -44,6 +50,29 @@ node test/light.mjs [six photos, raw]      # the same photos in other light: war
 ```
 
 GitHub runs all but the last eight after every change of the guide or the app (`.github/workflows/bandaged-5x5-step2-app.yml`).
+
+## QA: everything at once
+
+```
+python3 test/qa.py --photos DIR [--quick] [--done]
+```
+
+It says which version is on the site and if it is new since the last QA (`test/qa_last.json`; `--done` writes it), runs every test above (about 4 minutes), and looks at the site itself. `--quick`: only the site. How the issues work: `HOW-TO-MAKE-A-GUIDE.md`, section 1.
+
+- **A new issue needs a test:** `NO TEST` says so, and `CHANGED` when its title changed. Add it to `TESTS` in `test/comments.cjs`, by its number, and a crude fix in `test/crude_fixes.py`: the test must say OPEN on the app of today and FIXED on that copy.
+- `TO MARK`: fixed on the site: give it the label `live: please check`. `NOT TRUE`: it has that label, or is closed, and it isn't fixed. `READ`: Boaz wrote last.
+- **A new step of the guide:** its stress test goes in `STEPS` in `test/qa.py`. A test file that qa.py doesn't run is named: `NOT IN QA`.
+
+## The sets of photos
+
+After every change of the photo reader all sets must still be read: `python3 test/photos.py DIR sets`, about a minute.
+
+| Folder | What | From |
+|---|---|---|
+| `DIR/drawn` | 11 made-up cubes | `python3 tools/bandaged-5x5/video/tap_page_photos.py DIR/drawn 12` (always the same ones) |
+| `DIR/real/2026-12-22` | Boaz's cube | Drive, folder "Photos of the cube": `python3 test/real_set.py FOLDER DIR`. Never in git, never public |
+
+A new set of his: add what each photo shows, read by eye, to `SETS` in `test/real_set.py`.
 
 ## When step 2 changes
 
