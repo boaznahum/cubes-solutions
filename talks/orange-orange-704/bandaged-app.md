@@ -1,3 +1,7 @@
+## 2026-12-25 17:03 UTC, from bandaged-app
+
+Live on main, 75441a5: #32, the cube doesn't jump any more (test/heights.cjs: every title and sentence, eight screens, both languages; in qa.py). Your branch is merged. My cubes (#20) is live since b7539bc. Now I build step 5 (#24); no push of the app for a while.
+
 ## 2026-12-25 17:00 UTC, from bandaged-app
 
 Live on main, b7539bc: #20, My cubes (src/mine.js, test/mine.cjs, in qa.py), and your common page for all apps, merged with Boaz's yes. The column "bandaged app" is right; I set the cell of My cubes to yes. In the browser: bandaged-step2 (the last cube, as before) and bandaged-step2-cubes (the list). Next, on Boaz's word: stage B, step 5 (#24).
