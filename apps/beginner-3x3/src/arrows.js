@@ -14,12 +14,12 @@ export function bow(a, b, face, by = .35, trim = .14) {
   const p = out(square(a, face)), q = out(square(b, face)), n = SPIN[square(a, face)], d = q.map((v, i) => v - p[i]), side = [n[1] * d[2] - n[2] * d[1], n[2] * d[0] - n[0] * d[2], n[0] * d[1] - n[1] * d[0]];
   return Array.from({ length: 33 }, (_, i) => { const t = trim + (1 - 2 * trim) * i / 32; return p.map((v, j) => v + d[j] * t + side[j] * by * 4 * t * (1 - t)); });
 }
-/** What a whole algorithm does, before its first turn: list of [from, to] on the top. Two that change places are two arrows, round each other. */
-export const onTop = list => list.map(([a, b]) => ({ pts: list.some(([c, d]) => c === b && d === a) ? half(a, b) : bow(a, b, 'U', .34, .1), colour: 'purple' }));
-/** Half of the round through two squares of the top, a little wider than they are apart: clockwise, from a to b. */
-function half(a, b, r = .92, gap = .3) {
+/** What a whole algorithm does, before its first turn: list of [from, to] on the top. Two that change places are one arrow with a head at each end. */
+export const onTop = list => list.filter(([a, b], i) => !list.slice(0, i).some(([c, d]) => c === b && d === a)).map(([a, b]) => { const both = list.some(([c, d]) => c === b && d === a); return { pts: both ? half(a, b) : bow(a, b, 'U', .34, .1), colour: 'purple', both }; });
+/** Half of a round from one square of the top to another, by the outside: clockwise from a to b. */
+function half(a, b, r = .98, gap = .12) {
   const p = out(square(a, 'U')), q = out(square(b, 'U')), mid = p.map((v, i) => (v + q[i]) / 2), from = Math.atan2(p[2] - mid[2], p[0] - mid[0]);
-  return Array.from({ length: 33 }, (_, i) => { const t = from + gap + (Math.PI - 1.6 * gap) * i / 32; return [mid[0] + r * Math.cos(t), mid[1], mid[2] + r * Math.sin(t)]; });
+  return Array.from({ length: 33 }, (_, i) => { const t = from + gap + (Math.PI - 2 * gap) * i / 32; return [mid[0] + r * Math.cos(t), mid[1], mid[2] + r * Math.sin(t)]; });
 }
 export const COLOUR = { orange: ['#ff8a1f', '#e25f00'], cyan: ['#29d3f2', '#0091b8'], purple: ['#b05cff', '#7a1fd1'] };
 /** Draws one: pts on the picture, s = the length of a cubie there. both: a head at each end, for two that change places. */

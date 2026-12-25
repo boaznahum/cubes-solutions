@@ -11,9 +11,9 @@ server.listen(0, async () => {
     await p.click('#choose'); await p.waitForSelector('#list button'); await p.locator('#list button').first().click(); await p.waitForSelector('#guide:not([hidden])'); await p.click(`[data-way=${way}]`);
     for (let k = 0; k < 900; k++) { const t = await p.textContent('#subtitle'); if (/^This is the swap/.test(t)) break; if (!(await p.locator('#next').isDisabled())) await p.click('#next'); await p.waitForTimeout(60); }
     await p.waitForTimeout(1300); if (out) await p.screenshot({ path: path.join(out, `swap-${way}.png`) });
-    await p.waitForFunction(() => window.log.some((x, i) => x[2] && window.log.slice(0, i).some(y => y[1] === 2)), null, { timeout: 40000 });
+    await p.waitForFunction(() => window.log.some((x, i) => x[2] && window.log.slice(0, i).some(y => y[1] === 1)), null, { timeout: 40000 });
     const log = await p.evaluate(() => window.log), come = log.find(x => x[1]), words = log.filter(x => x[1]).pop()[3], turn = log.find(x => x[2] && x[0] > come[0]);
-    ok(come && come[1] === 2 && /^(This is the swap|Here are its moves|The moves)/.test(words), `two arrows, with: ${words}`); ok(!turn[1] && log.every(x => !x[2] || !x[1]), `gone when the first turn begins, after ${((turn[0] - come[0]) / 1000).toFixed(1)} s`);
+    ok(come && come[1] === 1 && /^(This is the swap|Here are its moves|The moves)/.test(words), `one arrow, with: ${words}`); ok(!turn[1] && log.every(x => !x[2] || !x[1]), `gone when the first turn begins, after ${((turn[0] - come[0]) / 1000).toFixed(1)} s`);
   }));
   await b.close(); server.close(); process.exit(bad ? 1 : 0);
 });

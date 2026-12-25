@@ -70,6 +70,7 @@ NODE_PATH=$(npm root -g) node test/last.cjs                       # the last cub
 NODE_PATH=$(npm root -g) node test/one_voice.cjs                  # only the recorded voice, never the phone's own, also when the clips come late or never
 NODE_PATH=$(npm root -g) node test/start.cjs [OUTDIR]             # Advanced starts from what is done already, Beginner from white
 NODE_PATH=$(npm root -g) node test/hebrew_page.cjs [OUTDIR]       # the page in Hebrew: right to left, nothing left in English, every sentence has room
+NODE_PATH=$(npm root -g) node test/arrows.cjs DIR [OUTDIR]        # the arrow that shows what the swap does: with its sentence, gone at the first turn (DIR: from build/preview.py)
 ```
 
 GitHub runs the first nine after every change of the guide or the app (`.github/workflows/beginner-3x3-app.yml`). To try the app before it is on the site: `python3 build/preview.py OUTDIR`.

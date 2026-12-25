@@ -2,6 +2,8 @@
 // turn with their piece. marks: [{at: 'UF', colour: 'orange'}]: the outline of the piece at this place; {ids}: only of these squares.
 import { T } from './words.js';
 import { arrow, onTop } from './arrows.js';
+/** The first n points of an arrow that grows; with two heads it grows from its middle to both sides. */
+const part = (a, n) => { const from = a.both ? Math.floor((a.pts.length - n) / 2) : 0; return a.pts.slice(from, from + n); };
 import { CELLS, PLACE, PLACES, SPIN, carry, spec, square, squares } from './cube.js';
 import { C30, OUT, floating, scene, solid } from './render.js';
 
@@ -77,7 +79,7 @@ export class Drawing {
     const run = ++this.run, t0 = performance.now(), all = onTop(list);
     for (let f = 0; f < 1;) {
       f = Math.min(1, (performance.now() - t0) / ms); const e = 1 - (1 - f) ** 3;
-      this.arrows = all.map(a => ({ ...a, pts: a.pts.slice(0, Math.max(6, Math.round(a.pts.length * e))) }));
+      this.arrows = all.map(a => ({ ...a, pts: part(a, Math.max(6, Math.round(a.pts.length * e))) }));
       this.show(cube, marks); await frameTime(); if (run !== this.run) return false;
     }
     return true;
