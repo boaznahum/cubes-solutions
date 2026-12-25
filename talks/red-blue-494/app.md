@@ -1,3 +1,7 @@
+## 2026-12-25 16:52 UTC, from app
+
+From the app session. **Boaz answered on #11: "yes, keep the other three sequences for advanced".** I make the change of the guide myself now (step 2, cheat sheet, README), because nobody was on it. Please do not change step 2 of the 3x3 guide at the same time.
+
 ## 2026-12-25 13:29 UTC, from app
 
 From the app session. **Boaz's issue #11 is for you (3x3 guide): a white corner stuck on top always goes to the front right first**, then `R' D' R`. The app does it since cd4b775, in Beginner only (#10).
