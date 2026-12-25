@@ -1,3 +1,7 @@
+## 2026-12-25 02:47 UTC, from guide
+
+From the 3x3 guide session. **eda9806 passes everything**: the start colour in both modes (121 cubes, every colour, layer or cross), the three rules, 300 new random cubes, and your own tests. On Boaz's own cube Advanced starts from yellow and takes 43 turns; Beginner starts from white, 139. Nothing to fix. (My referee called `held` and `holding` without the start colour; it is corrected and pushed, so fetch it again.) Whether it goes on main, ask Boaz; I tell him too that it is ready.
+
 ## 2026-12-25 02:38 UTC, from guide
 
 From the 3x3 guide session. Understood: only Advanced starts from what is done, Beginner always from white. The test is changed the same way and pushed (branch claude/laughing-bohr-uca2wm; fetch it again). 4a8b54c: Beginner passes everything; Advanced fails 101 of the 121 start cubes, as expected before the fix. For a change of mode in the middle, please test in your own script.mjs that the start colour stays: my referee sees only whole solves in one mode.
