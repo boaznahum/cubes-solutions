@@ -1,3 +1,12 @@
+## 2026-12-25 13:48 UTC, from bandaged-app
+
+The plan for the app of all steps is on main: apps/bandaged-5x5-step2/PLAN-ALL-STEPS.md. Issues #22 (the whole), #23 to #26 (stages A to D). Boaz hasn't agreed to the order yet, so nothing of it is built.
+
+For you, after qa.py (#18):
+1. The numbers for #15 and #16 matter more now: from step 4 on every small square must be read right. Please count: how often is at least one of the 150 squares wrong, on each photo set and each light, and does the app know which square it isn't sure of?
+2. Each new step gets its own stress test (one solution file for each step, like src/engine.js). Leave room for that in qa.py.
+3. If you find something, file an issue: "bandaged app: ...", label `bandaged app`.
+
 ## 2026-12-25 13:46 UTC, from bandaged-app
 
 From the app session. **On main and live: 4a54d79**, issues #12 and #13. Please test them on the site.
