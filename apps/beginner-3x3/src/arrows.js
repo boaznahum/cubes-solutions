@@ -21,13 +21,14 @@ function roll(at, face) {
 /** From p to q, pulled to c on the way. */
 const curve = (p, c, q) => row(t => p.map((v, i) => v * (1 - t) ** 2 + 2 * c[i] * t * (1 - t) + q[i] * t * t));
 /** What an algorithm does -> what is drawn: ['swap', a, b]: they change places; ['round', a, b, c]: each to the next, on the top; ['in', side]: the top front edge goes down to the right (1) or the left (-1);
- *  ['pop']: out of the front right to the top, dashed: it only gets out; ['roll', at, face]: this side comes up; ['glow', ...squares]: the next shape; ['dim', ...squares]: not in it any more. */
+ *  ['pop']: out of the front right to the top, dashed: it only gets out; ['roll', at, face]: this side comes up; ['drop', at, face]: the top goes down to this side; ['glow', ...squares]: the next shape; ['dim', ...squares]: not in it any more. */
 const KIND = {
   swap: (a, b) => [{ pts: half(a, b), both: true }],
   round: (...l) => l.map((a, i) => ({ pts: bow(a, l[(i + 1) % l.length], 'U', -.12, .1) })),
   in: side => [{ pts: curve([0, 1.6, 1.1], side > 0 ? [.25, 1.1, 1.9] : [-.55, 1.2, 1.9], [side, -.05, 1.6]) }],
   pop: () => [{ pts: curve([1.62, .1, 1], [1.75, 2.1, .55], [.12, 1.6, -.9]), dash: true }],
   roll: (at, face) => [{ pts: roll(at, face) }],
+  drop: (at, face) => [{ pts: roll(at, face).reverse() }],
   glow: (...ids) => ids.map(id => ({ glow: flat(id) })),
   dim: (...ids) => ids.map(id => ({ glow: flat(id), dim: true })),
 };

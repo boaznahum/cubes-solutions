@@ -8,6 +8,7 @@ const PICTURES = {
   middle: [['Down to the right', { case: 'middle-in', to: 'FR' }, [['in', 1]]], ['Down to the left', { case: 'middle-in', to: 'FL' }, [['in', -1]]]],
   stuck: [['A stuck edge pops out', { case: 'middle-out' }, [['pop']]]],
   cross: [['1. Next shape: dot', DOT, 'shape'], ['2. Roll over: dot', DOT, 'rolls'], ['1. Next shape: L', ELL, 'shape'], ['2. Roll over: L', ELL, 'rolls'], ['1. Next shape: line', LINE, 'shape'], ['2. Roll over: line', LINE, 'rolls']],
+  rolls: [['Dot: next an L', DOT, 'rolls'], ['L: next a line', ELL, 'rolls'], ['Line: next the cross', LINE, 'rolls']],
   twist: [['Yellow is on the right', { case: 'twist', shows: 'R' }, [['roll', 'UFR', 'R']]], ['Yellow is in front', { case: 'twist', shows: 'F' }, [['roll', 'UFR', 'F']]]],
 };
 const server = http.createServer((q, r) => { const f = path.join(root, q.url.split('?')[0]); if (!fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(200, { 'content-type': 'text/html' }); return r.end('<!doctype html>'); } r.writeHead(200, { 'content-type': f.endsWith('.js') ? 'text/javascript' : 'text/html' }); r.end(fs.readFileSync(f)); });
@@ -25,7 +26,7 @@ server.listen(0, async () => {
         for (let k = 0; k < 400 && !s; k++) { const c = new Cube(SOLVED).turn(Array.from({ length: 30 }, () => 'UDFBRL'[rnd(6)] + ['', "'", '2'][rnd(3)]).join(' ')); s = script(held(c), rules, 'beginner').find(fits); }
         if (!s) { texts.push(`${text}: NOT FOUND`); continue; }
         const then = up(s.cube.copy().turn(s.sequence.join(' '))), now = up(s.cube), side = { UF: 'F', UR: 'R', UB: 'B', UL: 'L' }, sq = { UF: 'U32', UR: 'U23', UB: 'U12', UL: 'U21' };
-        const list = arrows === 'shape' ? [['glow', 'U22', ...then.map(at => sq[at])], ['dim', ...now.filter(at => !then.includes(at)).map(at => sq[at])]] : arrows === 'rolls' ? then.filter(at => !now.includes(at)).map(at => ['roll', at, side[at]]) : arrows;
+        const list = arrows === 'shape' ? [['glow', 'U22', ...then.map(at => sq[at])], ['dim', ...now.filter(at => !then.includes(at)).map(at => sq[at])]] : arrows === 'rolls' ? [...then.filter(at => !now.includes(at)).map(at => ['roll', at, side[at]]), ...now.filter(at => !then.includes(at)).map(at => ['drop', at, side[at]])] : arrows;
         const box = document.createElement('div'), c = document.createElement('canvas'), t = document.createElement('div'), m = document.createElement('div'); box.style.cssText = 'width:400px;height:460px;text-align:center'; c.style.width = '390px'; t.textContent = text; m.textContent = s.sequence.join(' '); m.style.color = '#777'; box.append(t, m, c); document.body.append(box);
         const d = new Drawing(c); d.matters = matters(s) || null; d.arrows = drawn(list); d.show(s.cube, s.acts.find(a => a.marks)?.marks || s.before); texts.push(`${text}: ${s.sequence.join(' ')} | ${JSON.stringify(list)}`);
       }
