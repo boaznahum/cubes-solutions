@@ -7,8 +7,9 @@ import { CELLS, Cube, SOLVED } from './cube.js';
 import { readPage } from './page.js';
 import { simple } from './simple.js';
 import { changed } from './recipe.js';
-import { SAY, STAGES, held, history, holding, matters, script } from './guide.js';
-import { back as inColour, betterStart, startOf } from './colours.js';
+import { SAY, STAGES, held, history, holding, matters } from './guide.js';
+import { anew, change, first, made, pending } from './way.js';
+import { back as inColour, startOf } from './colours.js';
 import { Voice } from './voice.js';
 import { about, packed, ready } from './bank.js';
 import { keepLasting, openLasting } from './lasting.js';
@@ -191,10 +192,10 @@ $('choose').onclick = async () => {
 
 // ---- 3. guiding
 const drawing = new Drawing($('cube')), voice = new Voice(t => { $('subtitle').textContent = T(t); });
-// The steps are made from parts: {colours, way, base, open, cut}: a new part begins where the reader changed the way; `cut` steps before it stay. base: the start colour (colours.js).
-let parts = [], from = 'photos', steps = [], at = 0, busy = false, jumped = -1, turned = 0;      // jumped: where a button to the start of a step went last; turned: turns of this screen that the drawing has made
+// The steps are made from parts (way.js).
+let parts = [], from = 'photos', steps = [], at = 0, busy = false, moving = false, jumped = -1, turned = 0;      // jumped: where a button to the start of a step went last; turned: turns of this screen that the drawing has made; moving: it makes one now
 const wayNow = () => parts[parts.length - 1].way;
-const made = (parts, from) => parts.reduce((l, p) => [...l.slice(0, p.cut), ...script(new Cube(p.colours), rules[p.way], p.way, { from, open: p.open, base: p.base || 'W' })], []), build = () => { steps = made(parts, from); jumped = -1; };
+const build = () => { steps = made(parts, rules, from); jumped = -1; };
 const lookOf = s => `${s.title} ${packed(s.after)}`;
 /** A cube that was kept before 2026-12-25 has all squares by name. */
 const lookNow = t => { try { const [title, c] = JSON.parse(t); return `${title} ${packed(new Cube(c))}`; } catch { return t; } };
@@ -231,9 +232,6 @@ function long(t) {
 }
 /** The step where a kept cube goes on. The app may have changed since: then the step that looks the same. A solved one begins again. */
 const stepOf = (steps, k) => { const all = steps.map(lookOf), look = k.look && lookNow(k.look), same = t => (look ? t === look : sum(t) === k.sum), i = all[k.at] && same(all[k.at]) ? k.at : Math.max(0, all.findIndex(same)); return steps[i].end ? 0 : i; };
-const first = (colours, way, cut = 0) => ({ colours, way, base: startOf(new Cube(colours), way), open: null, cut });
-/** Advanced, and at step i more is done of another colour: a new start there. */
-const anew = i => { const s = steps[i]; if (betterStart(s.cube, s.base, s.stage)) { const p = first(s.cube.colours, 'advanced', i); parts = [...parts.filter(x => x.cut < i), p]; build(); return true; } return false; };
 const lastWay = () => { const k = read(KEEP); return k?.parts ? k.parts[k.parts.length - 1].way : k?.way || 'beginner'; };      // a deleted cube leaves only its way
 
 // ---- my cubes: the last five without a name, and those with a name, each where the reader left it
@@ -244,7 +242,7 @@ function cubes() {
 async function library() {
   await page;
   if (!rules) return;
-  const all = cubes().map(c => { const steps = made(c.k.parts, c.k.from), i = stepOf(steps, c.k), n = STAGES[steps[i].stage]; return { ...c, cube: steps[i].cube, line: n ? `Step ${n[0]} of 6: ${inColour(n[1], steps[i].base)}` : steps[c.k.at]?.end ? 'Solved. Tap to start again.' : 'From the start' }; });
+  const all = cubes().map(c => { const steps = made(c.k.parts, rules, c.k.from), i = stepOf(steps, c.k), n = STAGES[steps[i].stage]; return { ...c, cube: steps[i].cube, line: n ? `Step ${n[0]} of 6: ${inColour(n[1], steps[i].base)}` : steps[c.k.at]?.end ? 'Solved. Tap to start again.' : 'From the start' }; });
   screen('library'); $('mineNone').hidden = !!all.length; $('mineHow').hidden = !all.length; $('mineLost').hidden = lasts || !!window.claude;
   $('mineList').replaceChildren(...all.map(c => {
     const box = document.createElement('div'); box.className = 'own';
@@ -293,15 +291,19 @@ async function begin(cube, source, last = null, still = false, id = null) {
   if (!rules) return;
   from = source; parts = last ? last.parts : [first(cube.colours, lastWay())]; mine = last?.id || id || recent().find(k => start(k) === start({ parts }))?.id || Date.now().toString(36); build();      // the same cube again is not a second row
   at = last ? stepOf(steps, last) : 0;
-  if (last && wayNow() === 'advanced') anew(at);
+  const p = last && wayNow() === 'advanced' && !steps[at].turn.length && steps[at].round !== steps[at - 1]?.round && anew(parts, steps, at); if (p) { parts = p; build(); }      // never in the middle of a case
   screen('guide');
   if (still) { keep(); halt(); $('subtitle').textContent = T('Press Next to go on.'); } else go(at);
 }
+/** The two ways, and the small line under the heading. */
+function ways() {
+  const s = steps[at], then = pending(parts, steps, at); document.querySelectorAll('[data-way]').forEach(b => b.setAttribute('aria-pressed', b.dataset.way === wayNow()));
+  $('part').textContent = then ? T(`${then === 'advanced' ? 'Advanced' : 'Beginner'} starts after ${['cross', 'corners', 'middle'].includes(s.stage) ? 'this piece' : 'these moves'}.`) : at === jumped ? T('Your cube must look like this now.') : [s.name, s.sum].filter(Boolean).map(T).join(' · ');
+}
 function paint(s) {
   const [n, title1, anchor] = STAGES[s.stage] || [], name = inColour(title1, s.base);
-  document.querySelectorAll('[data-way]').forEach(b => b.setAttribute('aria-pressed', b.dataset.way === wayNow()));
   $('where').textContent = n && !s.done ? T(`Step ${n} of 6: ${name}${s.count === null ? '' : ` · ${s.count} of 4 done`}`) : '';
-  $('part').textContent = at === jumped ? T('Your cube must look like this now.') : [s.name, s.sum].filter(Boolean).map(T).join(' · ');
+  ways();
   const to = ahead(), k = to && !to.s.done && STAGES[to.s.stage][0]; $('skip').disabled = !to;
   $('skip').title = T(k ? `Skip to step ${k}` : 'Skip to the solved cube'); $('skip').setAttribute('aria-label', $('skip').title);
   title(s);
@@ -340,7 +342,7 @@ function free() { paused = false; release(); }
 
 /** Shows step i. One thing after the other: a sentence, then the turn it speaks of, then the next sentence. */
 async function go(i, done = 0, fast = false) {               // done: turns of this step that the reader has made already; fast: the row goes on fast
-  free(); at = i; busy = true; turned = done; hurry(fast); keep();
+  free(); at = i; busy = true; moving = false; turned = done; hurry(fast); keep();
   const s = steps[i], mine = ++go.run, on = () => mine === go.run;
   left = s.sequence && s.sequence.length > 1 ? s.sequence.length - (s.at || 0) - done : 0;
   const speak = async t => { while (true) { await gate; if (!on()) return false; if (rush) { $('subtitle').textContent = ''; return true; } const h = holds, ok = await voice.say([t]); if (!on()) return false; if (ok) return true; if (h === holds && !rush) return false; } };
@@ -364,7 +366,7 @@ async function go(i, done = 0, fast = false) {               // done: turns of t
     if (a.rest && !(await wait(LOOK))) return;
     if (!a.move) continue;
     drawing.arrows = [];
-    if (!(await drawing.play(cube, [a.move], drawn)) || !on()) return;
+    moving = true; const played = await drawing.play(cube, [a.move], drawn); if (!on()) return; moving = false; if (!played) return;
     cube = cube.copy().turn(a.move); drawn = carried(drawn, a.move); turned = ++done;
     if (left && !--left) { hurry(false); if (!paused) turnOf(false); }                 // the end of the row: as always again
   }
@@ -377,7 +379,7 @@ async function go(i, done = 0, fast = false) {               // done: turns of t
   if (!s.wait && !s.end) { await pause(500); if (on() && !busy) go(i + 1); }
 }
 go.run = 0;
-function halt() { go.run++; busy = false; left = 0; hurry(false); free(); voice.stop(); drawing.stop(); const s = steps[at]; turned = s.turn.length; paint(s); drawing.matters = matters(s) || null; drawing.arrows = []; drawing.show(s.after, s.marks); pauseIs('Repeat'); turnOf(true); }
+function halt() { go.run++; busy = moving = false; left = 0; hurry(false); free(); voice.stop(); drawing.stop(); const s = steps[at]; turned = s.turn.length; paint(s); drawing.matters = matters(s) || null; drawing.arrows = []; drawing.show(s.after, s.marks); pauseIs('Repeat'); turnOf(true); }
 $('next').onclick = () => { tapped = 0; if (at < steps.length - 1) go(at + 1); };
 $('back').onclick = () => { tapped = 0; if (at) go(at - 1); };
 /** The start of the next of the six steps, or the solved cube (Boaz, issue 29): {i, s}. Step 4 has two parts; it goes past both. */
@@ -395,15 +397,11 @@ $('pause').onclick = () => { if (!busy) go(at); else if (paused) { pauseIs('Paus
 /** The speaker at the top. Off: silent at once, and the step goes on. On: the step is said again. The choice holds for every cube, also the next time. */
 function speaker() { const b = $('sound'); b.className = voice.on ? '' : 'muted'; b.setAttribute('aria-label', T(voice.on ? 'Turn the voice off' : 'Turn the voice on')); b.title = b.getAttribute('aria-label'); }
 $('sound').onclick = () => { voice.turn(!voice.on); write(SOUND, { time: Date.now(), on: voice.on }); speaker(); keep(); if (voice.on) go(at); };
-// the other way: from the start of the piece or the case that the reader is in. The two ways have different moves, so the rest is made anew
+// the other way: at once, or after the moves that are played now (way.js)
 document.querySelectorAll('[data-way]').forEach(b => { b.onclick = () => {
-  const way = b.dataset.way; if (way === wayNow()) return;
-  const cut = [...parts].reverse().find(p => p.cut <= at).cut;
-  let i = at; while (i > cut && steps[i - 1].round === steps[at].round) i--;
-  const s = steps[i];
-  if (way === 'advanced' && anew(i)) { go(i); return; }
-  parts = s.stage === 'start' ? [...parts.filter(p => p.cut < cut), first(s.cube.colours, way, cut)] : [...parts.filter((p, k) => !k || p.cut < i), { colours: s.cube.colours, way, open: { stage: s.stage, intro: !!s.intro }, base: s.base, cut: i }];
-  build(); go(i);
+  if (b.dataset.way === wayNow()) return;
+  const s = steps[at], to = change(parts, rules, from, at, s.cube.copy().turn(s.turn.slice(0, moving ? turned + 1 : turned).join(' ')), b.dataset.way);
+  parts = to.parts; build(); if (to.go === null) { keep(); ways(); } else go(to.go);
 }; });
 // lost: compare with how the cube should look, turn by turn backwards, and go on from there
 let past = [], back = 0;
