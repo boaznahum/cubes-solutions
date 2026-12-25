@@ -159,18 +159,24 @@ const made = (parts, from) => parts.reduce((l, p) => [...l.slice(0, p.cut), ...s
 const lookOf = s => `${s.title} ${packed(s.after)}`;
 /** A cube that was kept before 2026-12-25 has all squares by name. */
 const lookNow = t => { try { const [title, c] = JSON.parse(t); return `${title} ${packed(new Cube(c))}`; } catch { return t; } };
-// What is kept: the last cube, the last one from photos (another cube must not wipe it out), and the ones with a name: {time, list: [{id, name, parts, at, ...}]}.
+// What is kept: the last cube, the last five without a name (another cube must not wipe one out: Boaz, issue 46), and the ones with a name: {time, list: [{id, name, parts, at, ...}]}.
 // Some browsers keep nothing for a page: then at least until it is closed.
-const OWN = KEEP + '-photos', MINE = KEEP + '-mine', SOUND = KEEP + '-sound', memory = {};
-let mine = null, lasts = true;                                      // the id of the named cube that is being solved; does this browser keep anything?
+const OWN = KEEP + '-photos', RECENT = KEEP + '-recent', MINE = KEEP + '-mine',      // OWN: before issue 46, the last cube from photos; still read
+  SOUND = KEEP + '-sound', memory = {};
+let mine = null, lasts = true;                                      // the id of the cube that is being solved; does this browser keep anything?
 const read = key => { let t = memory[key]; try { t = localStorage.getItem(key) || t; } catch { lasts = false; } try { return JSON.parse(t) || null; } catch { return null; } };
 const write = (key, k) => { const t = JSON.stringify(k); keepLasting(key, t); memory[key] = t; try { localStorage.setItem(key, t); } catch { lasts = false; } };
 const kept = (key = KEEP) => { const k = read(key); return k && k.parts ? k : null; }, named = () => read(MINE)?.list || [], setNamed = list => write(MINE, { time: Date.now(), list });
 voice.on = (read(SOUND) || { on: kept()?.sound !== false }).on;      // (before 2026-12-25 it was kept with each cube)
+const start = k => packed(new Cube(k.parts[0].colours)), idOf = k => k.id || 'k' + sum(start(k));
+/** The cubes without a name, the newest first, each once. */
+const recent = () => { const names = new Set(named().map(x => x.id)), seen = new Set(); return [...(read(RECENT)?.list || []), kept(), kept(OWN)].filter(Boolean).map(k => ({ ...k, id: idOf(k) })).sort((a, b) => (b.time || 0) - (a.time || 0)).filter(k => !names.has(k.id) && !seen.has(start(k)) && seen.add(start(k))); };
+/** Five, and the newest one from photos also when five others came after it. */
+const setRecent = list => { const own = list.find(k => k.from === 'photos'); write(RECENT, { time: Date.now(), list: list.filter((k, i) => i < 5 || k === own) }); if (kept(OWN)) write(OWN, { time: Date.now() }); };
 const keep = () => {
   const k = { parts, from, at, look: lookOf(steps[at]), sound: voice.on, time: Date.now(), id: mine }, list = named();
-  for (const key of from === 'photos' ? [KEEP, OWN] : [KEEP]) write(key, k);
-  if (mine && list.some(x => x.id === mine)) setNamed(list.map(x => (x.id === mine ? { ...k, name: x.name } : x)));
+  if (list.some(x => x.id === mine)) { setRecent(recent()); setNamed(list.map(x => (x.id === mine ? { ...k, name: x.name } : x))); } else setRecent([k, ...recent().filter(x => x.id !== mine && start(x) !== start(k))]);
+  write(KEEP, k);
   address('cube=' + short(k));
 };
 // The page's address carries the cube too (after #: it is never sent anywhere), so that a reload goes on with it, also where the browser keeps nothing.
@@ -191,10 +197,10 @@ const first = (colours, way, cut = 0) => ({ colours, way, base: startOf(new Cube
 const anew = i => { const s = steps[i]; if (betterStart(s.cube, s.base, s.stage)) { const p = first(s.cube.colours, 'advanced', i); parts = [...parts.filter(x => x.cut < i), p]; build(); return true; } return false; };
 const lastWay = () => { const k = read(KEEP); return k?.parts ? k.parts[k.parts.length - 1].way : k?.way || 'beginner'; };      // a deleted cube leaves only its way
 
-// ---- my cubes: the last one, the last one from photos, and those with a name, each where the reader left it
+// ---- my cubes: the last five without a name, and those with a name, each where the reader left it
 function cubes() {
-  const last = kept(), own = kept(OWN), list = named(), other = k => k && !list.some(x => x.id === k.id);
-  return [...(other(last) ? [{ k: last, name: T('Last cube') }] : []), ...(other(own) && last?.from !== 'photos' ? [{ k: own, name: T('The cube from your photos') }] : []), ...list.sort((a, b) => b.time - a.time).map(k => ({ k, name: k.name, saved: true }))];
+  const last = kept() && idOf(kept()), name = k => T(k.id === last ? 'Last cube' : { photos: 'The cube from your photos', scramble: 'The scrambled cube' }[k.from] || 'The cube you chose');
+  return [...recent().map(k => ({ k, name: name(k) })), ...named().sort((a, b) => b.time - a.time).map(k => ({ k, name: k.name, saved: true }))];
 }
 async function library() {
   await page;
@@ -214,9 +220,10 @@ function deleting(box, { k, name, saved }) {
   const ask = document.createElement('p'), title = document.createElement('b'), yes = document.createElement('button'), no = document.createElement('button');
   box.style.minHeight = `${box.offsetHeight}px`; box.setAttribute('role', 'group'); title.textContent = name; title.dir = 'auto'; ask.append(T('Delete this cube?'), ' ', title); yes.textContent = T('Yes, delete'); no.textContent = T('No'); no.onclick = library;
   yes.onclick = () => {
+    const rest = recent().filter(x => x.id !== k.id), last = kept();
+    if (last && idOf(last) === k.id) write(KEEP, { time: Date.now(), way: lastWay() });
     if (saved) setNamed(named().filter(x => x.id !== k.id));
-    for (const key of [KEEP, OWN]) { const o = kept(key); if (o && (saved ? o.id === k.id : JSON.stringify(o.parts) === JSON.stringify(k.parts))) write(key, { time: Date.now(), way: o.parts[o.parts.length - 1].way }); }      // the last cube may be the one from the photos too
-    if (saved && mine === k.id) mine = null;
+    setRecent(rest);
     library();
   };
   box.replaceChildren(ask, yes, no); no.focus();
@@ -229,10 +236,7 @@ function naming(box, { k, name, saved }) {
   form.onsubmit = e => {
     e.preventDefault(); const now = field.value.trim(); if (!now) return field.focus();
     if (saved) setNamed(named().map(x => (x.id === k.id ? { ...x, name: now } : x)));
-    else {
-      const id = Date.now().toString(36), t = JSON.stringify(k.parts); setNamed([...named(), { ...k, id, name: now }]);
-      for (const key of [KEEP, OWN]) { const o = kept(key); if (o && JSON.stringify(o.parts) === t) write(key, { ...o, id }); }      // it is the same cube
-    }
+    else { setNamed([...named(), { ...k, name: now }]); setRecent(recent()); }      // the same id: from now on it is a named one
     library();
   };
   form.append(field, ok, no); box.replaceChildren(form); field.focus();
@@ -244,7 +248,8 @@ async function begin(cube, source, last = null, still = false) {
   if (still) addEventListener('click', () => voice.unlock(), { once: true, capture: true }); else voice.unlock();
   await page;
   if (!rules) return;
-  from = source; mine = last ? last.id || null : null; parts = last ? last.parts : [first(cube.colours, lastWay())]; build(); at = last ? stepOf(steps, last) : 0;
+  from = source; parts = last ? last.parts : [first(cube.colours, lastWay())]; mine = last?.id || recent().find(k => start(k) === start({ parts }))?.id || Date.now().toString(36); build();      // the same cube again is not a second row
+  at = last ? stepOf(steps, last) : 0;
   if (last && wayNow() === 'advanced') anew(at);
   screen('guide');
   if (still) { keep(); halt(); $('subtitle').textContent = T('Press Next to go on.'); } else go(at);
@@ -390,9 +395,8 @@ let spoken = 'en'; try { spoken = localStorage.getItem(LANG) || spoken; } catch 
 language(spoken);
 
 // Opened again: the first screen, with "My cubes". A reload, or an address with a cube: that cube, where it was.
-if (kept()?.from === 'photos' && !kept(OWN)) write(OWN, kept());      // kept before there was a second place
 const [what, given] = [location.hash.slice(1).split('=')[0], decodeURIComponent(location.hash).split('=')[1]];
 screen('photos');
-openLasting([KEEP, OWN, MINE, SOUND], (key, t) => { const old = read(key); let k = null; try { k = JSON.parse(t); } catch { return; } if (!k || old && (old.time || 0) >= (k.time || 0)) return; memory[key] = t; try { localStorage.setItem(key, t); } catch { /* not allowed here */ } if (key === SOUND) { voice.turn(k.on); speaker(); } if (!$('library').hidden && !document.querySelector('.naming')) library(); });
+openLasting([KEEP, OWN, RECENT, MINE, SOUND], (key, t) => { const old = read(key); let k = null; try { k = JSON.parse(t); } catch { return; } if (!k || old && (old.time || 0) >= (k.time || 0)) return; memory[key] = t; try { localStorage.setItem(key, t); } catch { /* not allowed here */ } if (key === SOUND) { voice.turn(k.on); speaker(); } if (!$('library').hidden && !document.querySelector('.naming')) library(); });
 if (what === 'cube') page.then(() => { const k = rules && long(given); if (k) begin(null, k.from, k, true); });
 if (what === 'check') try { check(new Cube(colours(given))); } catch { /* not a cube */ }
