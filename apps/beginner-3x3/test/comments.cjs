@@ -91,7 +91,7 @@ const TESTS = {
   } },
   5: { says: 'show My cubes even if the list is empty', test: async ({ page }) => {      // the first time ever: the button is there, and it leads to a screen that says something
     const p = await page(); if (!(await p.locator('#mine').isVisible())) return [false, 'the first time there is no button "My cubes"'];
-    await p.click('#mine'); await p.waitForTimeout(500); const there = await p.locator('#library').isVisible(), rows = await p.locator('#mineList .pick').count(), text = there ? (await p.locator('#library').innerText()).replace(/\s+/g, ' ') : '', empty = /no cubes?|empty|nothing|yet/i.test(text);
+    await p.click('#mine'); await p.waitForSelector('#library:not([hidden])', { timeout: 8000 }).catch(() => 0); await p.waitForTimeout(200); const there = await p.locator('#library').isVisible(), rows = await p.locator('#mineList .pick').count(), text = there ? (await p.locator('#library').innerText()).replace(/\s+/g, ' ') : '', empty = /no cubes?|empty|nothing|yet/i.test(text);
     if (there) await p.click('#mineBack'); const back = await p.locator('#photos').isVisible();
     return [there && !rows && empty && back && !p.errors.length, there ? `opens, and says: "${text.slice(0, 160)}"${empty ? '' : ' (nothing tells that there are no cubes yet)'}` : 'the button does nothing'];
   } },
@@ -174,12 +174,17 @@ const TESTS = {
     const hold = () => p.evaluate(() => { const b = document.getElementById('pause'); if (/^Pause/.test(b.getAttribute('aria-label') || b.textContent)) b.click(); });
     await inside(); let bad = await to(4, 'in the middle of step 4') || await to(3, 'pressed again at once'); if (!bad) { await inside(); bad = await to(3, 'in the middle of step 3'); } if (!bad) { await hold(); await wait(2300); bad = await to(2, 'later, at the start of step 3'); } if (!bad) bad = await to(1, 'pressed again at once'); if (!bad) { await inside(); bad = await to(1, 'in the middle of step 1'); }
     if (bad) return [false, bad]; const wrong = [];
-    await Promise.all([0, 1, 3, 5, 7].map(async n => {      /* Boaz: "it jump to other cube": after a change between the two ways the steps begin anew; the button goes to the start of this step, not of the same number long before */
-      const q = await page(); await ready(q, n); for (const [k, way] of [[5, 'advanced'], [4, 'beginner'], [6, 'advanced'], [5]]) { for (let i = 0; i < k; i++) await next(q); if (way) { await q.click(`[data-way=${way}]`); await q.waitForTimeout(100); } }
+    await Promise.all([[0], [3], [2, 'Y', 4, 8, 6, 3], [3, 'Y', 4, 6, 6, 1], [1, 'Y', 4, 3, 3, 9]].map(async ([n, other, a = 5, b = 4, c = 6, d = 5]) => {      /* Boaz: "it jump to other cube": after a change between the two ways the steps begin anew; the button goes to the start of this step, not of the same number long before */
+      const q = await page(); await ready(q, n);
+      if (other) { const t = (await q.evaluate(() => location.hash)).replace(/[WYBRGO]{54}/, l => l.replace(/[WYBG]/g, c => ({ W: 'Y', Y: 'W', B: 'G', G: 'B' })[c])), u = q.url().split(/[?#]/)[0]; await q.goto('about:blank'); await q.goto(u + t); await q.waitForSelector('#guide:not([hidden])'); }      // the yellow layer is done, not the white one
+      for (const [k, way] of [[a, 'advanced'], [b, 'beginner'], [c, 'advanced'], [d]]) { for (let i = 0; i < k && await q.locator('#skip').isEnabled(); i++) await next(q); if (way) { await q.click(`[data-way=${way}]`); await q.waitForTimeout(100); } }
       const all = await q.evaluate(() => { const at = () => JSON.parse(localStorage.getItem('beginner-3x3')).at, l = [], b = document.getElementById('back'); for (let k = at(); ; k--) { l[k] = +(/(\d) of 6/.exec(document.getElementById('where').textContent) || [])[1] || 0; if (!k) return l; b.click(); } }), last = all.length - 1;
-      const start = k => { while (k && all[k - 1] === all[k]) k--; return k; }, one = start(last); let two = one ? start(one - 1) : 0; if (two && !all[two]) two = start(two - 1); for (let k = 0; k < last; k++) await next(q); await q.waitForTimeout(2200);
-      const tap = () => q.evaluate(() => { const b = [...document.querySelectorAll('#bar button')].find(e => !/^(back|next|pause|fast|skip)$/.test(e.id) && !e.disabled); if (b) b.click(); return JSON.parse(localStorage.getItem('beginner-3x3')).at; }), x = await tap(), y = await tap();
-      if (x < one || x > last || all[x] !== all[last] || x > one + 1) wrong.push(`cube ${n}, after changes between the two ways, screen ${last} in step ${all[last]}: it goes to screen ${x} in step ${all[x]}, this step starts at ${one}`); else if (one && (y >= one || y < two)) wrong.push(`cube ${n}: the second press goes to screen ${y}, the step before starts at ${two}`);
+      const start = k => { while (k && all[k - 1] === all[k]) k--; return k; }; for (let k = 0; k < last; k++) await next(q);
+      for (let i = 0, now = last; now && i < 14; i++) {      /* all the way back; first words in the middle of the way (step 0 here) are a start too */
+        const want = i || start(now) === now ? start(now - 1) : start(now); await q.waitForTimeout(i ? 120 : 2200);
+        const x = await q.evaluate(() => { const b = [...document.querySelectorAll('#bar button')].find(e => !/^(back|next|pause|fast|skip)$/.test(e.id) && !e.disabled); if (b) b.click(); return JSON.parse(localStorage.getItem('beginner-3x3')).at; });
+        if (x !== want) { wrong.push(`cube ${n}${other ? ', yellow first' : ''}, after changes between the two ways: from screen ${now} (step ${all[now]}) to screen ${x} (step ${all[x]}), and it should be ${want} (step ${all[want]})`); break; } now = x;
+      }
     })); if (wrong.length) return [false, wrong.slice(0, 3).join('; ')];
     for (const [w, h] of [[390, 664], [360, 640], [320, 568]]) for (const he of [false, true]) {
       const q = await page(); await q.setViewportSize({ width: w, height: h }); if (he) { await q.click('#lang'); await q.waitForTimeout(300); } await ready(q, 5); await next(q);

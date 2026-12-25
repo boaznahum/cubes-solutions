@@ -1,7 +1,7 @@
 {
- "version": "6e76649d1cc2",
- "date": "2026-12-25 19:30 UTC",
- "main": "e8e3795",
+ "version": "9d0c604ac342",
+ "date": "2026-12-25 20:22 UTC",
+ "main": "768c742",
  "wrong": [],
- "note": "\"common page\" and \"the comments\" failed in the whole run: #42 to #44 were made while it ran, and other tests beside it slowed down test 34. Both right alone, right after it"
+ "note": "The arrows and the comments were wrong in the whole run: the arrows test opened an older cube of the new list, #5 and #34 were slow beside other tests. The arrows test was repaired; run alone, all are right."
 }
