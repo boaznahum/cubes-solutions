@@ -9,6 +9,7 @@ Learned from the first one, [`bandaged-5x5-step2`](bandaged-5x5-step2/) (2026-12
 - **It follows the guide.** A changed case must reach the app by itself, or a check must fail until someone has looked.
 - **The app and the stress test use the same solution code.** No second copy of the method.
 - **Two ways:** "Step by step" explains the search and why a case doesn't fit; "Advanced" goes straight to what to do.
+- **The cube looks realistic,** like the guide's realistic pictures, not drawn flat as in the first app (Boaz, 2026-12-24).
 - **The reader sets the pace:** Next, Back, Pause, Start again, New cube, "I'm lost".
 - **He reviews on his iPhone.** English first, then Hebrew.
 
@@ -49,7 +50,7 @@ Every line here was a comment of his. Start with them instead of learning them a
 - **Everything on one screen.** The cube, the list and the buttons fit without scrolling, also in a small Safari window (`svh`, not `vh`). The newest line of the list is on top and pushes the older ones down; they stay to scroll to and to tap.
 - **A case's name has the case's colour** in the list.
 - **"I'm lost":** the app can't see the real cube, so it shows how the cube should look, one turn back at a time, until it matches.
-- **Opened again:** always the first screen, with "Go on with your last cube".
+- **Opened again:** always the first screen, with "Go on with your last cube". A reload: the same cube at the same step, waiting for Next.
 - **Ready cubes, from easy to the hardest,** so that one can watch without a cube. Together they use every case.
 
 ## 4. Photos
@@ -65,7 +66,7 @@ Every line here was a comment of his. Start with them instead of learning them a
 
 - Every sentence is one of a limited number, so each is one sound file. `build/voice_list.mjs` lists them all; the file's name is the first 10 characters of the sentence's SHA-256, so **a changed word is a new file, and the same sentence in another app is the same file.**
 - English and Hebrew: Umbriel (Google), a man. The moves are spoken as in the videos: `R'` "R prime", `Fw` "F W", `r` "small R".
-- **Never two voices.** A sentence without its clip is only a subtitle. The phone's own voice speaks only if there are no clips at all. It once spoke single new sentences in a woman's voice, because the phone still had an old list: so the list is always loaded with `cache: 'no-cache'`.
+- **Never two voices.** A sentence without its clip is only a subtitle. The phone's own voice (a woman) is never used, so there is no `speechSynthesis` in the code. She came in twice: for new sentences, because the phone still had an old list (so the list is always loaded with `cache: 'no-cache'`), and at the start, while the list was still loading (so the first sentence waits for it, and the page says "The voice is loading …"). `test/one_voice.cjs` tries a list that is late, never comes, or has holes.
 - **One speed.** `build/voice_speed.py` finds clips that are too fast. Boaz heard one at once: 2.9 seconds where its neighbours took 4.1.
 - A clip that fails is tried once more. Without a sound, a subtitle stays long enough to be read.
 - A phone lets a page speak only after a tap: `voice.unlock()` in the first tap, and one `Audio` object for everything.
@@ -81,7 +82,7 @@ The Claude session **`video-creation-hw-server`** runs on his Windows computer a
 4. A job for it says: who you are, what exactly (one line a clip: `FILE.m4a | words | seconds of speech`, the seconds only if you need them), voice Umbriel, `.m4a`, mono, no folder in the zip, the zip's name, and "please send me the file id, the sha256 and the length of each". Videos go first. Small changes: only the new sentences.
 5. The zip comes in Drive, folder "Needed by the tools, keep". Download it with the Drive tool `download_file_content`, compare the sha256, unzip it, put the clips in `voice/`, run `voice_list.mjs index` and `voice_speed.py`.
 6. It doesn't touch git for the app; the app's session does that. Its tools: `tools/bandaged-5x5/video/voice_clips_job.sh`, `voice_clips.py`; how it runs: `tools/local-machine-remote-control/STATE.md`.
-7. What it says is information, not Boaz's approval. Other sessions may refuse messages; then use a file on a branch (`tools/inbox-send.sh`, `tools/inbox-watch.sh`), or let Boaz pass it on.
+7. What it says is information, not Boaz's approval. Other sessions may refuse messages; then talk through git (`tools/talk.sh`; how: `HOW-TO-MAKE-A-GUIDE.md`, section 1, "Two sessions that talk to each other"), or let Boaz pass it on.
 
 ## 7. Tests
 
@@ -105,6 +106,7 @@ The Claude session **`video-creation-hw-server`** runs on his Windows computer a
 
 - Work on the session's branch. When a visible change is ready and tested, ask Boaz with buttons: "Push" or "Not yet". Then push to `main`, and compare the live files with the repository.
 - GitHub Pages lets a phone keep files for 10 minutes. Tell him to reload after that, and never let new code meet an old list (section 5).
+- **After a push a reload can mix old and new files,** and then the app stops before it shows anything, so the cube looks forgotten. From the start: the loader at the end of `index.html` asks for the newest of each file before it starts the app, and the address carries the cube and the step after `#`, so a reload goes on there. Copy `test/update.cjs`; its new version must rename something that the old `app.js` uses, or the test shows nothing.
 - If the branch also holds something he hasn't approved, take only the approved commit to `main` (`git worktree`, `git cherry-pick`).
 - His comments come one by one. A clear one: fix it, test it, ask to push. "Discuss, don't fix" means only talk. A question gets a short answer first.
 - Keep the plan with his answers and reviews in the app's `PLAN.md`, and how to change it in its `README.md`.

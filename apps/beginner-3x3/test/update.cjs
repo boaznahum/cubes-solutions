@@ -1,0 +1,24 @@
+// After a new version is pushed: GitHub Pages lets a browser keep each file for 10 minutes, so a reload can mix old and new files. Does the page still start, with the cube?
+//   NODE_PATH=$(npm root -g) node test/update.cjs [COMMIT]       COMMIT: the version of before (if left out: HEAD~1)
+const { chromium, devices } = require('playwright'), { execFileSync } = require('child_process'), http = require('http'), fs = require('fs'), os = require('os'), path = require('path'), root = path.join(__dirname, '../../..'), before = process.argv[2] || 'HEAD~1';
+const old = fs.mkdtempSync(path.join(os.tmpdir(), 'before-')); execFileSync('sh', ['-c', `git -C "$1" archive "$2" apps/beginner-3x3 guides/beginner-3x3 guides/assets | tar x -C "$3" --exclude='*/voice/*.mp3' --exclude='*/voice/he/*.mp3'`, 'sh', root, before, old]);
+const TYPE = { html: 'text/html', js: 'text/javascript', css: 'text/css', json: 'application/json' }; let from = old, bad = 0;
+const server = http.createServer((q, r) => {
+  let f = path.join(from, decodeURIComponent(q.url.split('?')[0])); if (f.endsWith('/')) f += 'index.html'; if (!fs.existsSync(f)) { r.writeHead(404); return r.end(); }
+  const data = fs.readFileSync(f), tag = `"${require('crypto').createHash('sha1').update(data).digest('hex')}"`, head = { 'content-type': TYPE[f.split('.').pop()] || 'application/octet-stream', 'cache-control': 'max-age=600', etag: tag };
+  if (q.headers['if-none-match'] === tag) { r.writeHead(304, head); return r.end(); } r.writeHead(200, head); r.end(data);
+});
+server.listen(0, async () => {
+  const b = await chromium.launch(), url = `http://localhost:${server.address().port}/apps/beginner-3x3/`;
+  for (const how of ['reload', 'opened again']) {
+    from = old; const p = await (await b.newContext(devices['iPhone 13'])).newPage(), ok = (is, what) => { console.log(`${is ? 'ok' : 'WRONG'}: ${how}: ${what}`); if (!is) bad++; }, errors = []; p.on('pageerror', e => errors.push(e.message));
+    await p.goto(url); await p.click('#choose'); await p.waitForSelector('#list button'); await p.locator('#list button').nth(3).click(); await p.waitForSelector('#guide:not([hidden])'); await p.waitForTimeout(400);
+    from = root; if (how === 'reload') await p.reload(); else { await p.goto('about:blank'); await p.goto(url); } await p.waitForTimeout(2500);
+    ok(!errors.length, `no error ${errors}`); const there = await p.locator('#guide').isVisible() || await p.locator('#mine').isVisible().catch(() => false) || await p.locator('#resume').isVisible().catch(() => false); ok(there, 'the cube is there');
+    if (how !== 'reload' && !/no-cache/.test(fs.readFileSync(path.join(old, 'apps/beginner-3x3/index.html'), 'utf8'))) { console.log('that version could not ask for the newest files yet: it may stay old for 10 minutes'); continue; }
+    const now = await p.evaluate(async () => (await (await fetch('src/app.js', { cache: 'force-cache' })).text()).length); ok(now === fs.readFileSync(path.join(root, 'apps/beginner-3x3/src/app.js'), 'utf8').length, 'and it is the new version');
+  }
+  // a slow connection: a tap before the app has started is not lost
+  { const p = await (await b.newContext(devices['iPhone 13'])).newPage(); await p.route('**/src/*.js', async r => { await new Promise(f => setTimeout(f, 400)); r.continue(); }); await p.goto(url, { waitUntil: 'commit' }); await p.click('#scramble'); const early = await p.locator('#mix').isVisible(); await p.waitForTimeout(6000); const is = !early && await p.locator('#mix').isVisible(); console.log(`${is ? 'ok' : 'WRONG'}: a tap before the app has started`); if (!is) bad++; }
+  await b.close(); server.close(); fs.rmSync(old, { recursive: true }); process.exit(bad ? 1 : 0);
+});

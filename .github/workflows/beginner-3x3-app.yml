@@ -1,0 +1,25 @@
+# The beginner 3x3 app (apps/beginner-3x3) must follow the guide. After every change of the guide or the app: are the words the ones the app
+# follows, does its cube turn like model.py, and does its solution finish random cubes with every case doing what the page says?
+name: Beginner 3x3 app
+on:
+  push:
+    paths: ["guides/beginner-3x3/**", "apps/beginner-3x3/**", "tools/beginner-3x3/marks.py", ".github/workflows/beginner-3x3-app.yml"]
+  workflow_dispatch:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults: { run: { working-directory: apps/beginner-3x3 } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: python3 ../../tools/beginner-3x3/marks.py --check
+      - run: node test/page.mjs
+      - run: node test/script.mjs 100
+      - run: node test/legal.mjs
+      - run: node test/hebrew.mjs
+      - run: node build/bank.mjs check
+      - run: python3 test/cube_model.py
+      - run: python3 test/stress.py push 200
+      - run: python3 test/stress.py broken

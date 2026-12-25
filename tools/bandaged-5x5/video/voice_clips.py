@@ -2,7 +2,8 @@
 
     python3 voice_clips.py LIST.txt OUTDIR [VOICE]      # Umbriel; in WSL, with FFMPEG and GOOGLE_TTS_KEY_FILE (voice.py)
 
-AAC, mono, 48 kbit/s; the silence at the ends is cut to 0.1 s. Prints each clip's length and loudness, the unusual ones marked: listen to those.
+AAC, mono, 48 kbit/s; the silence at the ends is cut to 0.1 s. Prints each clip's length and loudness, the unusual ones marked: listen to those
+(a peak above 32000 is clipped by Google: make that clip again).
 A file that is there already is kept, because the voice says a sentence a little differently each time; delete it to make it again.
 A 4th column is the length to aim for, in seconds of speech. CLIP_SPEED=0.9 speaks slower. A clip is never taken from the sounds kept for the videos, and those stay as they are.
 """
@@ -78,5 +79,5 @@ if __name__ == "__main__":
         os.replace(out + ".part", out)
         secs = len(s) / rate - 2 * EDGE
         syll = sum(max(1, len(re.findall(r"[aeiouy]+", w.lower()))) if len(w) > 1 else (3 if w == "W" else 1) for w in re.findall(r"\w+", words))
-        odd = "  <-- unusual" if not 0.09 < secs / syll < 0.45 or max(map(abs, s)) < 5000 else ""
+        odd = "  <-- unusual" if not 0.09 < secs / syll < 0.45 or not 5000 < max(map(abs, s)) < 32000 else ""
         print(f"{name} {secs:5.2f} s, {secs / syll:.2f} a syllable, peak {max(map(abs, s)):5d}  {words}{odd}", flush=True)

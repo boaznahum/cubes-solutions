@@ -1,42 +1,95 @@
-# Bandaged 5x5, step 2: guided
+# Bandaged 5x5, steps 2 to 4: guided
 
-A web page: six photos of the cube in, then it guides through step 2 of the guide with pictures, voice and subtitles. All of it runs in the browser: no server, no AI, the photos never leave the phone. How and why: `PLAN.md`.
+A web page: six photos of the cube in, then it guides through steps 2, 3 and 4 of the guide with pictures, voice and subtitles. All of it runs in the browser: no server, no AI, the photos never leave the phone. How and why: `PLAN.md`. The plan for all steps of the guide: `PLAN-ALL-STEPS.md`.
 
 | File | What it does |
 | --- | --- |
 | `src/engine.js` | **the solution**: the guide's recipe and nothing else. The app and the stress test both use it |
+| `src/engine34.js` | **the solution of steps 3 and 4**, in the same way: it sees only colours, never a cube |
 | `src/page.js` | reads the cases from the guide's page itself, so a changed case is followed at once |
 | `src/recipe.js` | the mark of the recipe's words; if they change, the check fails until someone has looked at `engine.js` |
 | `src/cube.js` | the cube on the screen: turns, blocked turns, where the long tiles lie |
 | `src/photos.js`, `src/assemble.js` | one photo -> one face; six faces, any order and any way round -> one cube |
 | `src/guide.js` | the steps and every sentence, for "Step by step" and "Advanced" |
+| `src/guide34.js` | the same for steps 3 and 4. A case is explained move by move the first time, then its moves flow |
+| `src/words.js`, `src/he.js` | the language: the code has its texts in English, and `he.js` has the Hebrew of each. The button עברית / English changes it, also while solving, and the choice is kept. Until Boaz says that Hebrew may go live, the button is only on a phone that once opened `.../bandaged-5x5-step2/?he` (it remembers that); `?lang=he` opens the page in Hebrew at once |
 | `src/draw.js`, `src/voice.js`, `src/app.js` | the drawing, the voice, the page |
 | `cubes.json`, `src/bank.js` | the ready cubes to choose from (made by `build/bank.py`: add a cube there); the app solves them live |
-| `voice/sentences.txt` | every sentence, for the recorded voice (made by `build/voice_list.mjs`). A sentence without a clip is only a subtitle: never two voices, so make the clips before an update. Clips that aren't used any more stay for one update |
+| `voice/sentences.txt` | every sentence, for the recorded voice (made by `build/voice_list.mjs`). A sentence without a clip is only a subtitle, never the phone's own voice, so make the clips before an update. Clips that aren't used any more stay for one update. Hebrew: `voice/he/`, the same way (`node build/voice_list.mjs he`) |
+
+## A reload
+
+- **A reload goes on with the cube,** at the same step, and waits for Next. The address carries it after `#` (`cube=`), so it works also where the browser keeps nothing. That part of an address is not sent to the server. Opened again without it: the first screen, with "Go on with your last cube".
+- **After a push** a browser may still hold old files (GitHub Pages: 10 minutes), and old and new ones together don't start: no button, so the cube looked forgotten. `index.html` first asks for the newest of each file, then starts the app. A new file in `src/` must be imported as `from './name.js'`, or the loader doesn't see it (`test/update.cjs` tells).
+- Kept in the browser: `bandaged-step2`. A change of what is stored must still open a cube of the version before.
 
 ## Tests
 
 ```
 node test/page.mjs                        # does the app still follow the guide?
 node test/lost.mjs                        # "I'm lost": from every look it offers, the rest leads to the end
+node test/hebrew.mjs                      # is there Hebrew for every text, and can every sentence be spoken?
 node test/bank.mjs                        # the ready cubes: solved, and together they use every case
 python3 test/cube_model.py                # the app's cube = the guide's model.py
 python3 test/stress.py SEED N OUT.txt     # the solution on N random cubes; a referee checks after every case (big runs: the watcher)
 python3 test/stress.py broken             # is that test strict? Spoiled pages must be caught
-python3 test/photos.py DIR or six photos  # the photo reader (DIR: from tools/bandaged-5x5/video/tap_page_photos.py)
-NODE_PATH=$(npm root -g) node test/browser.cjs [OUTDIR] [six photos]     # the whole page, phone size (PART=1..5: a part)
+python3 test/stress34.py SEED N OUT.txt   # the same for steps 3 and 4, and `broken` too
+python3 test/photos.py DIR sets            # AFTER EVERY CHANGE of the photo reader: are all sets of photos still read, also in other light? (the sets: below)
+python3 test/photos.py DIR or six photos  # the photo reader on made-up photos (DIR: from tools/bandaged-5x5/video/tap_page_photos.py), or what it reads in six photos
+node test/stickers.mjs DIR/faces.json [N] # stickers in wrong places: what the page says, and is a good cube blamed? (faces.json: photos.py DIR sets writes it)
+node test/squares.mjs DIR/faces.json [N]  # how often is one of the 150 squares wrong, in which light, and does the page notice?
+NODE_PATH=$(npm root -g) node test/browser.cjs [OUTDIR] [six photos]     # the whole page, phone size (PART=1..6: a part)
+NODE_PATH=$(npm root -g) node test/hebrew.cjs [OUTDIR]                   # the page in Hebrew: right to left, no English left, the moves not turned round
+NODE_PATH=$(npm root -g) node test/update.cjs [COMMIT]                   # after a push: a browser with the old files still starts, with the cube at the same step
+NODE_PATH=$(npm root -g) node test/live.cjs [here] [OUTDIR]              # the page on the site, on four screens: opens, fits, survives quick taps and three reloads
+NODE_PATH=$(npm root -g) node test/steps.cjs [live] [OUTDIR]             # every ready cube to its end, both ways; a reload and "I'm lost" in steps 3 and 4; small screens
+NODE_PATH=$(npm root -g) node test/photo_sets.cjs DIR [live]             # the sets of photos through the whole page
+NODE_PATH=$(npm root -g) node test/comments.cjs [live] [issues] [N ...]  # Boaz's comments (the GitHub issues): FIXED or OPEN, one test for each issue
+NODE_PATH=$(npm root -g) python3 test/crude_fixes.py [N ...]             # can those tests say FIXED? On copies of the app with a crude fix
+NODE_PATH=$(npm root -g) node test/sound.cjs [OUTDIR]                    # the speaker: off at once, the step goes on, the choice holds; the camera button on phones; who sees the language button
+NODE_PATH=$(npm root -g) node test/skip.cjs [OUTDIR]                     # the button straight to the next step, five screens; the line it stands on is never cut
+NODE_PATH=$(npm root -g) node test/one_voice.cjs [OUTDIR]                # only the recorded voice: the list of clips late, slow, never there, or with holes
 NODE_PATH=$(npm root -g) node test/list.cjs [OUTDIR]                     # seven screen sizes: the newest case is always seen above the buttons
 NODE_PATH=$(npm root -g) node test/turning.cjs SHEET.png [CUBE] [CASE]    # a sheet of pictures: the orange outline while a case is turned (both counted from 0)
 node test/light.mjs [six photos, raw]      # the same photos in other light: warm, cold, dark, bright
 ```
 
-GitHub runs all but the last four after every change of the guide or the app (`.github/workflows/bandaged-5x5-step2-app.yml`).
+GitHub runs those that need no browser and no photos after every change of the guide or the app (`.github/workflows/bandaged-5x5-step2-app.yml`).
+
+## QA: everything at once
+
+```
+python3 test/qa.py --photos DIR [--quick] [--done]
+```
+
+It says which version is on the site and if it is new since the last QA (`test/qa_last.json`; `--done` writes it), runs every test above (about 4 minutes), and looks at the site itself. `--quick`: only the site. How the issues work: `HOW-TO-MAKE-A-GUIDE.md`, section 1.
+
+- **A new issue needs a test:** `NO TEST` says so, and `CHANGED` when its title changed. Add it to `TESTS` in `test/comments.cjs`, by its number, and a crude fix in `test/crude_fixes.py`: the test must say OPEN on the app of today and FIXED on that copy.
+- `TO MARK`: fixed on the site: give it the label `live: please check`. `NOT TRUE`: it has that label, or is closed, and it isn't fixed. `READ`: Boaz wrote last.
+- **A new step of the guide:** its stress test goes in `STEPS` in `test/qa.py`. A test file that qa.py doesn't run is named: `NOT IN QA`.
+
+## The sets of photos
+
+After every change of the photo reader all sets must still be read: `python3 test/photos.py DIR sets`, about a minute.
+
+| Folder | What | From |
+|---|---|---|
+| `DIR/drawn` | 11 made-up cubes | `python3 tools/bandaged-5x5/video/tap_page_photos.py DIR/drawn 12` (always the same ones) |
+| `DIR/real/2026-12-22` | Boaz's cube | Drive, folder "Photos of the cube": `python3 test/real_set.py FOLDER DIR`. Never in git, never public |
+
+A new set of his: add what each photo shows, read by eye, to `SETS` in `test/real_set.py`.
 
 ## When step 2 changes
 
 - **A case, its outlines or moves:** nothing to do. New titles or moves: `node build/voice_list.mjs > voice/sentences.txt`, make the missing clips, `node build/voice_list.mjs index`. Then `python3 build/voice_speed.py` shows the clips that are spoken too fast.
+- **A new or changed text:** its Hebrew in `src/he.js` (`test/hebrew.mjs` says what is missing), and its clip in both languages.
 - **`test/bank.mjs` fails:** a ready cube is solved with other cases now. Look if its name still fits, and put the new cases in `build/bank.py`.
 - **The recipe's words:** `test/page.mjs` fails and prints them. Change `src/engine.js` if needed, then `src/recipe.js`.
+
+## When step 3 or 4 changes
+
+- **A case's moves or condition:** nothing to do: the page gives the moves, `algs.json` where the piece is. If the two don't agree, the app stops after step 2 and says so, and `test/page.mjs` fails.
+- **The recipe's words:** as for step 2, with `src/engine34.js`.
 
 `python3 build/preview.py OUTDIR` makes a copy that stands alone, for a private artifact.
 

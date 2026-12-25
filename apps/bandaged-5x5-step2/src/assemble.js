@@ -165,16 +165,17 @@ export function judge(cube, bad, badTiles) {
   for (const id of CELLS) counts[col[id]] = (counts[col[id]] || 0) + 1;
   const row = f => ['11', '13', '15'].map(k => col[f + k]);
   const yellow = ['U11', 'U13', 'U15', 'U31', 'U35', 'U51', 'U53', 'U55'].every(id => col[id] === 'Y') && [...'FRBL'].every(f => new Set(row(f)).size === 1);
-  return { cube, bad, badTiles, yellow, counts, tiles: cube.look() };
+  const unsure = !!bad || Object.keys(NAMES).some(c => counts[c] !== 25);      // a wrong square in the middle of a face makes no piece that can't be: only the count shows it
+  return { cube, bad, unsure, badTiles, yellow, counts, tiles: cube.look() };
 }
 
 /** The reader says the yellow layer is done, the photos were hard to read: the same cube with that layer's colours put right. */
 export function yellowDone(cube) {
   const c = cube.copy();
-  for (const id of CELLS) if (id[0] === 'U') c.colours[id] = 'Y';
+  for (const k of ['11', '13', '15', '31', '35', '51', '53', '55']) c.colours['U' + k] = 'Y';      // only that layer's own pieces: steps 3 and 4 need the others as they are
   for (const f of 'FRBL') {
-    const row = [1, 2, 3, 4, 5].map(k => cube.colours[f + '1' + k]), most = row.find(v => row.filter(x => x === v).length > 2) || cube.colours[f + '33'];
-    for (let k = 1; k < 6; k++) c.colours[f + '1' + k] = most;
+    const row = [1, 3, 5].map(k => cube.colours[f + '1' + k]), most = row.find(v => row.filter(x => x === v).length > 1) || cube.colours[f + '33'];
+    for (const k of [1, 3, 5]) c.colours[f + '1' + k] = most;
   }
   return c;
 }

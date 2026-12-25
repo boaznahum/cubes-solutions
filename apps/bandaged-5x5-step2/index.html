@@ -3,22 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bandaged 5x5, step 2: guided</title>
-<meta name="description" content="Photograph your bandaged 5x5 and be guided through step 2, move by move, with voice and pictures.">
+<title>Bandaged 5x5, steps 2 to 4: guided</title>
+<meta name="description" content="Photograph your bandaged 5x5 and be guided through steps 2 to 4, move by move, with voice and pictures.">
 <link rel="icon" href="../../guides/bandaged-5x5/img/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../guides/assets/style.css">
 <link rel="stylesheet" href="app.css">
+<script>
+// Hebrew is known before anything is drawn. Until it is ready it is only for a phone that once opened ?he: the button עברית; the choice is kept
+{ const q = new URLSearchParams(location.search); let l = q.get('lang'), may = q.has('he') || !!l; try { if (may) localStorage.setItem('bandaged-step2-he', '1'); may = may || !!localStorage.getItem('bandaged-step2-he'); l = l || localStorage.getItem('bandaged-step2-lang'); } catch { /* private window */ } window.HEBREW = may; if (may && l === 'he') { document.documentElement.lang = 'he'; document.documentElement.dir = 'rtl'; } }
+</script>
 </head>
 <body>
 <main>
-  <div class="crumb"><a href="../../guides/bandaged-5x5/#step2">← The guide<span id="guideStep">, step 2</span></a><span id="tools" hidden><button class="link" id="lostBtn">I'm lost</button><button class="link" id="again">Start again</button><button class="link" id="restart">New cube</button></span></div>
-  <h1 id="name">Bandaged 5x5, step 2: guided</h1>
+  <div class="crumb"><a href="../../guides/bandaged-5x5/#step2">← The guide<span id="guideStep">, step 2</span></a><span id="tools" hidden><button class="link" id="lostBtn">I'm lost</button><button class="link" id="again">Start again</button><button class="link" id="restart">New cube</button></span><button class="link lang" id="lang" hidden></button></div>
+  <h1 id="name">Bandaged 5x5, steps 2 to 4: guided</h1>
   <p class="notice" id="notice" hidden></p>
 
   <section id="photos">
     <p class="lead">Take six photos, one of each face, in any order and any way round. Then follow the voice.</p>
     <p>The yellow layer must be done (<a href="../../guides/bandaged-5x5/#step1">step 1</a>). Hold the phone straight above each face. The photos stay on your phone.</p>
-    <label class="main-btn">Add photos<input type="file" id="files" accept="image/*" multiple></label>
+    <div class="row"><label class="main-btn" id="camera">Take a photo<input type="file" id="shot" accept="image/*" capture="environment"></label><label class="main-btn">Add photos<input type="file" id="files" accept="image/*" multiple></label></div>
     <button id="resume" hidden>Go on with your last cube</button>
     <div id="thumbs"></div>
     <p id="problem" role="alert"></p>
@@ -42,7 +46,7 @@
 
   <section id="check" hidden>
     <h2>Is this your cube?</h2>
-    <p>Hold it with the yellow face on top and the blue face in front, and compare the long tiles.</p>
+    <p>Hold it with the yellow face on top and the blue face in front, and compare it with the picture.</p>
     <canvas id="checkCube" class="cube" role="img" aria-label="Your cube from the front and right, the hidden faces next to it"></canvas>
     <p id="warn" role="alert"></p>
     <div class="row"><button id="no">No, back to the photos</button><button id="yes" class="go">Yes, start</button></div>
@@ -60,8 +64,9 @@
 
   <section id="guide" hidden>
     <div id="stage">
-    <div class="ways" role="group" aria-label="How to go"><button data-way="learn">Step by step</button><button data-way="quick">Advanced</button></div>
-    <p id="where"></p>
+    <div id="head"><div class="ways" role="group" aria-label="How to go"><button data-way="learn">Step by step</button><button data-way="quick">Advanced</button></div>
+    <button id="sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="full" d="M3 9.5v5h3.6L12 19V5L6.6 9.5z"/><path class="on" d="M15.2 9a4.2 4.2 0 0 1 0 6M17.8 6.4a8 8 0 0 1 0 11.2"/><path class="off" d="M15.8 9.4l5.2 5.2M21 9.4l-5.2 5.2"/></svg></button></div>
+    <div id="line"><p id="where"></p><button class="link" id="skip" hidden></button></div>
     <h2 id="title" aria-live="polite"></h2>
     <p id="subtitle"></p>
     <canvas id="cube" class="cube" role="img" aria-label="Your cube now, from the front and right"></canvas>
@@ -69,9 +74,21 @@
     <nav class="row" id="bar"><button id="back">Back</button><button id="pause">Pause</button><button id="next" class="go">Next</button></nav>
     </div>
     <p class="quiet" id="more"></p>
-    <p class="quiet"><button class="link" id="sound"></button></p>
+    <p class="quiet"><button class="link lang" hidden></button></p>
   </section>
 </main>
-<script type="module" src="src/app.js"></script>
+<script type="module">
+// A browser may keep each file for 10 minutes: after an update a page of new and old files doesn't work. So first ask for the newest of each (one that hasn't changed isn't sent again).
+const text = (f, cache) => fetch(f, { cache }).then(r => { if (!r.ok) throw new Error(f); return r.text(); }), seen = new Set();
+const newest = async f => { if (seen.has(f)) return; seen.add(f); const t = await text(f, 'no-cache'); await Promise.all([...t.matchAll(/ from '\.\/(\w+\.js)'/g)].map(m => newest('src/' + m[1]))); };
+const changed = async f => { const was = await text(f, 'force-cache'); return was !== await text(f, 'no-cache'); };      // this page itself and its looks: they are here already, so open it again
+let tapped = null; const early = e => { tapped = e.target.closest('button') || tapped; }, inputs = [...document.querySelectorAll('#photos input')]; document.addEventListener('click', early);      // a tap before the app has started counts too
+try {
+  const [again] = await Promise.race([Promise.all([Promise.all([changed(location.href.split('#')[0]), changed('app.css')]).then(l => l.some(Boolean)), newest('src/app.js')]), new Promise((_, no) => setTimeout(no, 6000))]);
+  if (again && !history.state?.again) { history.replaceState({ again: true }, ''); location.reload(); await new Promise(() => {}); }      // once; the app clears this mark
+} catch { /* no connection: go on with what there is */ }
+await import('./src/app.js');
+document.removeEventListener('click', early); const chosen = inputs.find(f => f.files.length); if (chosen) chosen.dispatchEvent(new Event('change')); else tapped?.click();
+</script>
 </body>
 </html>

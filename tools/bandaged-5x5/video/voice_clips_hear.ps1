@@ -5,7 +5,7 @@
 param([string]$d)
 Add-Type -AssemblyName System.Speech
 $rows = Get-Content "$d\sentences.txt" -Encoding UTF8 | Where-Object { $_ } | ForEach-Object { ,($_ -split "`t") }
-$say = @{}; $rows | ForEach-Object { $say[($_[2] -replace '[.,:]', '' -replace '\s+', ' ' -replace '^2 ','two ' -replace '^3 ','three ' -replace '^4 ','four ' -replace '^5 ','five ' -replace '^6 ','six ' -replace '^7 ','seven ' -replace '^8 ','eight ').Trim()] = $_[0] }
+$say = @{}; $rows | ForEach-Object { $say[($_[2] -replace '[.,:?!]', '' -replace '\s+', ' ' -replace '^2 ','two ' -replace '^3 ','three ' -replace '^4 ','four ' -replace '^5 ','five ' -replace '^6 ','six ' -replace '^7 ','seven ' -replace '^8 ','eight ').Trim()] = $_[0] }
 function New-Listener($sentences) {
   $r = New-Object System.Speech.Recognition.SpeechRecognitionEngine ([Globalization.CultureInfo]'en-US')
   $c = New-Object System.Speech.Recognition.Choices; $sentences | ForEach-Object { $c.Add([string]$_) }

@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beginner 3x3: guided</title>
+<meta name="description" content="Photograph your 3x3 and be guided to a solved cube, move by move, with voice and pictures.">
+<link rel="icon" href="../../guides/beginner-3x3/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../guides/assets/style.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<main>
+  <div class="crumb"><a href="../../guides/beginner-3x3/">← The guide</a><button class="link" id="lang" data-own hidden>עברית</button><span id="tools" hidden><button class="link" id="lostBtn">I'm lost</button><button class="link" id="again">Start again</button><button class="link" id="restart">New cube</button></span></div>
+  <h1 id="name">Beginner 3x3: guided</h1>
+  <p class="notice" id="notice" hidden></p>
+
+  <section id="photos">
+    <p class="lead">Take six photos, one of each face, in any order and any way round. Then follow the voice.</p>
+    <p>Hold the phone straight above each face, and don't turn any layer between the photos. They stay on your phone.</p>
+    <div class="row"><label class="main-btn" id="camera">Take a photo<input type="file" id="shot" accept="image/*" capture="environment"></label><label class="main-btn">Add photos<input type="file" id="files" accept="image/*" multiple></label></div>
+    <button id="mine">My cubes</button>
+    <div id="thumbs"></div>
+    <p id="problem" role="alert"></p>
+    <div id="noPhotos"><h2>Without photos</h2>
+    <button id="scramble">Scramble a cube</button>
+    <button id="choose">Choose a ready cube</button></div>
+  </section>
+
+  <section id="library" hidden>
+    <h2>My cubes</h2>
+    <p id="mineHow">Tap a cube to go on with it. Give it a name to keep it.</p>
+    <p class="notice" id="mineLost" hidden>This browser forgets your cubes when you close the page. Allow site data (cookies) for this site to keep them.</p>
+    <p id="mineNone" hidden>No cubes yet. A cube that you start is kept here, and you can give it a name.</p>
+    <div id="mineList" class="list"></div>
+    <div class="row"><button id="mineBack">Back</button></div>
+  </section>
+
+  <section id="bank" hidden>
+    <h2>Choose a cube</h2>
+    <p>From the last step alone to a whole cube.</p>
+    <div id="list" class="list"></div>
+    <div class="row"><button id="bankBack">Back</button></div>
+  </section>
+
+  <section id="mix" hidden>
+    <h2>Scramble a cube</h2>
+    <p>With a solved cube in your hand: white face on top, blue face in front. Do these moves:</p>
+    <p id="mixMoves"></p>
+    <canvas id="mixCube" class="cube" role="img" aria-label="The scrambled cube, the hidden faces next to it"></canvas>
+    <p class="quiet">Now it looks like this. No cube in your hand? Just start and watch.</p>
+    <div class="row"><button id="mixBack">Back</button><button id="mixNew">Another</button><button id="mixGo" class="go">Start</button></div>
+  </section>
+
+  <section id="corners" hidden>
+    <h2>Put the four dots on the corners of the face</h2>
+    <canvas id="big"></canvas>
+    <div class="row"><button id="remove">Remove photo</button><button id="cornersOk" class="go">Done</button></div>
+  </section>
+
+  <section id="which" hidden>
+    <h2>Which one is your cube?</h2>
+    <p>The photos fit more than one cube. Hold yours with <span class="hold"></span>, and tap the one that is the same.</p>
+    <div id="cubes"></div>
+    <div class="row"><button id="whichBack">Back to the photos</button></div>
+  </section>
+
+  <section id="check" hidden>
+    <h2>Is this your cube?</h2>
+    <p>Hold it with <span class="hold"></span>, and compare. Is a square wrong? Tap it.</p>
+    <canvas id="checkCube" class="cube" role="img" aria-label="Your cube from the front and right, the hidden faces next to it"></canvas>
+    <div id="palette" role="group" aria-label="The right colour" hidden></div>
+    <p id="warn" role="alert"></p>
+    <div class="row"><button id="no">Back to the photos</button><button id="yes" class="go">Yes, start</button></div>
+  </section>
+
+  <section id="lost" hidden>
+    <h2>Does your cube look like this?</h2>
+    <p id="lostHold"></p>
+    <canvas id="lostCube" class="cube" role="img" aria-label="How your cube should look, from the front and right, the hidden faces next to it"></canvas>
+    <p id="lostWhen" aria-live="polite"></p>
+    <div class="row"><button id="lostNo">No, go one turn back</button><button id="lostYes" class="go">Yes, go on from here</button></div>
+    <p>You know which turn went wrong? Undo it on your cube, then compare again.</p>
+    <p class="quiet"><button class="link" id="lostPhotos">Nothing fits: take new photos</button></p>
+  </section>
+
+  <section id="guide" hidden>
+    <div id="stage">
+    <div id="head"><div class="ways" role="group" aria-label="How to go"><button data-way="beginner">Beginner</button><button data-way="advanced">Advanced</button></div>
+    <button id="sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="full" d="M3 9.5v5h3.6L12 19V5L6.6 9.5z"/><path class="on" d="M15.2 9a4.2 4.2 0 0 1 0 6M17.8 6.4a8 8 0 0 1 0 11.2"/><path class="off" d="M15.8 9.4l5.2 5.2M21 9.4l-5.2 5.2"/></svg></button></div>
+    <div id="line"><p id="where"></p><button class="link" id="skip"></button></div>
+    <h2 id="title" aria-live="polite"></h2>
+    <p id="part"></p>
+    <p id="subtitle"></p>
+    <div id="cubebox"><canvas id="cube" class="cube" role="img" aria-label="Your cube now, from the front and right, the hidden faces next to it"></canvas></div>
+    <nav class="row" id="bar"><button id="back">Back</button><button id="pause">Pause</button><button id="next" class="go">Next</button></nav>
+    </div>
+    <p class="quiet" id="more"></p>
+    <p class="quiet"><button class="link" id="lang2" data-own hidden></button></p>
+  </section>
+</main>
+<script type="module">
+// A browser may keep each file for 10 minutes: after an update a page of new and old files doesn't work. So first ask for the newest of each (one that hasn't changed isn't sent again).
+const text = (f, cache) => fetch(f, { cache }).then(r => { if (!r.ok) throw new Error(f); return r.text(); }), seen = new Set();
+const newest = async f => { if (seen.has(f)) return; seen.add(f); const t = await text(f, 'no-cache'); await Promise.all([...t.matchAll(/ from '\.\/(\w+\.js)'/g)].map(m => newest('src/' + m[1]))); };
+const changed = async f => { const was = await text(f, 'force-cache'); return was !== await text(f, 'no-cache'); };      // this page itself and its looks: they are here already, so open it again
+let tapped = null; const early = e => { tapped = e.target.closest('button') || tapped; }, inputs = [...document.querySelectorAll('#photos input')]; document.addEventListener('click', early);      // a tap before the app has started counts too
+try {
+  const [again] = await Promise.race([Promise.all([Promise.all([changed(location.href.split('#')[0]), changed('app.css')]).then(l => l.some(Boolean)), newest('src/app.js')]), new Promise((_, no) => setTimeout(no, 6000))]);
+  if (again && !history.state?.again) { history.replaceState({ again: true }, ''); location.reload(); await new Promise(() => {}); }      // once; the app clears this mark
+} catch { /* no connection: go on with what there is */ }
+await import('./src/app.js');
+document.removeEventListener('click', early); const chosen = inputs.find(f => f.files.length); if (chosen) chosen.dispatchEvent(new Event('change')); else tapped?.click();
+</script>
+</body>
+</html>

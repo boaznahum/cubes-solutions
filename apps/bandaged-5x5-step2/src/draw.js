@@ -1,5 +1,6 @@
 // Draws the cube as the guide does: from the front and right, the hidden faces floating next to it, and the guide's outlines.
 import { CELLS, PLACE, SPIN, moved, pieceOf, spec } from './cube.js';
+import { show } from './words.js';
 
 const HEX = { Y: '#f2d21b', W: '#f4f4f0', B: '#2f7fd0', G: '#2fa35f', R: '#d8312c', O: '#f08236' };
 const MARK = { red: '#e8112d', purple: '#a020f0', cyan: '#00b8e6', orange: '#f5871f' };
@@ -40,9 +41,9 @@ export class Drawing {
       if (q) this.poly(this.quad(id, long[id] || id, 0, off).map(q), HEX[cube.colours[id]], '#1f1f1c', .05);
     }
   }
-  /** The outlines of a mark: the tile, and the other square of its edge piece. rot: while a layer turns, for each square where its corners are (null: not seen here). */
+  /** The outlines of a mark: the tile (or one square: a centre piece), and the other square of its edge piece. rot: while a layer turns, for each square where its corners are (null: not seen here). */
   outline({ place, colour }, rot = () => p => p) {
-    const ids = place.split(' '), pairs = ids[1] ? [ids] : [];
+    const ids = place.split(' '), pairs = [[ids[0], ids[1] || ids[0]]];
     if (colour !== 'red') for (const x of pieceOf(ids[0])) if (x !== ids[0]) pairs.push([x, x]);
     for (const [a, b] of pairs) {
       const q = rot(a), P = q && this.quad(a, b, .03, FLOAT[a[0]]).map(q);
@@ -67,7 +68,7 @@ export class Drawing {
     if (!turning) for (const c of ['red', 'purple', 'cyan', 'orange']) for (const m of marks) if (m.colour === c) { g.globalAlpha = m.alpha ?? 1; this.outline(m); g.globalAlpha = 1; }
     const dark = matchMedia('(prefers-color-scheme: dark)').matches;
     g.fillStyle = dark ? '#b9b7ae' : '#6b6a64'; g.font = `${.62 * this.s}px system-ui, sans-serif`; g.textAlign = 'center';
-    for (const [t, p] of [['left', [-7.1, 3.1, -.6]], ['back', [-.6, 3.1, -7.1]], ['front', [-3.7, -4.2, 2.5]], ['right', [2.5, -4.2, -3.7]], ['bottom', [3.2, -7.1, 3.2]]]) g.fillText(t, ...this.at(p));
+    for (const [t, p] of [['left', [-7.1, 3.1, -.6]], ['back', [-.6, 3.1, -7.1]], ['front', [-3.7, -4.2, 2.5]], ['right', [2.5, -4.2, -3.7]], ['bottom', [3.2, -7.1, 3.2]]]) g.fillText(show(t), ...this.at(p));
   }
   /** The cube itself: slabs from the far end to the near end, each a closed box. */
   solid(cube, t, marks = []) {

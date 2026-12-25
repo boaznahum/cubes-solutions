@@ -10,6 +10,8 @@ Boaz's website of twisty-puzzle solutions (GitHub Pages from `main`): https://bo
 
 A new rule from Boaz goes in `HOW-TO-MAKE-A-GUIDE.md`, with its date, not here.
 
+**His comments are GitHub issues,** "topic: ..." with a label for the topic. When he says **"sync issues"**, read and analyze all issues of your cube: `HOW-TO-MAKE-A-GUIDE.md`, section 1. Write `#7` in the commit, never "Fixes #7": only he closes an issue.
+
 ## Never miss these
 
 - **Never publish a move sequence the model hasn't checked.** It goes in the `CHECKS` table of that folder's `model.py`, and `python3 model.py` passes before you push.

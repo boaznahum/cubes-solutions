@@ -3,11 +3,13 @@
 // tries: the cases to look at, one by one: its name while its outlines (all) fade in, time to look, then the answer (say, with marks: what decides it).
 //       or {say, marks}: these outlines fade in while it is said (rest: then time to look); {marks} alone: they fade to these; {rest}: time to look.
 // tile: in the steps with a case's moves, where the orange tile lies before them; its outline stays on it while it moves.
+// tiles: the same for more than one tile (steps 3 and 4). along: outlines that go with one turn. part: 3 or 4; step 2 has none.
 // open: the outlines before the first case, only the orange tile.
 // Two ways. "learn" walks the recipe stop by stop, also where nothing fits. "quick" goes straight to the case that fits.
 import { search } from './engine.js';
 import { UP, moved } from './cube.js';
 import { NAMES } from './assemble.js';
+import { part, partOf, SAY34, SAY_Y } from './guide34.js';
 
 const NUMBER = [, 'one', 'two', 'three', 'four', 'five', 'six', 'seven'], NTH = [, 'first', 'second', 'third', 'fourth', 'fifth', 'sixth'];
 
@@ -39,13 +41,14 @@ export const SAY = {
   redFull: 'A tile lies in a red outline.',
   yes: n => `Case ${n} fits.`,
   title: t => t.replace(/\.?$/, '.'),
-  turnTo: { y: 'Turn the whole cube, y: like U, so the right face comes to the front.', y2: 'Turn the whole cube twice, y2: the back face comes to the front.', "y'": "Turn the whole cube back, y': the left face comes to the front.", Dw: 'Turn Dw: the bottom two layers.', Dw2: 'Turn Dw2: the bottom two layers, twice.', "Dw'": "Turn Dw': the bottom two layers, the other way." },
+  turnTo: { ...SAY_Y, Dw: 'Turn Dw: the bottom two layers.', Dw2: 'Turn Dw2: the bottom two layers, twice.', "Dw'": "Turn Dw': the bottom two layers, the other way." },
   stay: 'The cube is held right already.',
   moves: 'Now do the moves.',
   move: m => `${m}.`,
   again: 'Good. Start again with green.',
   done: 'All eight long tiles are up. Step 2 is done.',
-  none: 'The guide has no case for this cube.',
+  none: SAY34.noCase,
+  ...SAY34,
 };
 const TIMES = [[], [''], ['2'], ["'"]];
 const short = (m, n) => TIMES[n].map(t => m + t);
@@ -86,8 +89,9 @@ export function history(steps, at) {
   return out;
 }
 
-/** All steps from this cube to the end of step 2. Each: {round, cube (before the turn), turn: [moves], title, lines, say, marks, wait, ...} */
-export function script(start, cases, way, from = 'photos') {
+/** All steps from this cube to the end of step 4: step 2 (unless it is done), then 3 and 4 (guide34.js). later: the cases of steps 3 and 4 (page.js);
+ *  without them only step 2. Each: {round, cube (before the turn), turn: [moves], title, lines, say, marks, wait, ...} */
+export function script(start, cases, way, from = 'photos', later = null) {
   const steps = [], cube = start.copy(), downOf = c => c.look().filter(t => !UP.includes(t));
   let round = 0;
   const step = s => { const before = cube.copy(), turn = s.acts.filter(a => a.move).map(a => a.move); turn.forEach(m => cube.turn(m)); steps.push({ round, lines: [], marks: [], wait: true, ...s, turn, cube: before, after: cube.copy() }); };
@@ -134,7 +138,16 @@ export function script(start, cases, way, from = 'photos') {
     else step({ title: moves.join(' '), big: true, acts: [SAY.moves, ...moves.map(m => ({ move: m, say: SAY.move(m) }))], together: true, place: { ...all }, lines, sequence: moves, tile: at[0], marks: orangeAt(moves.length) });
     round++;
   }
-  step({ title: 'Step 2 is done', acts: [SAY.done], lines: [{ ok: true, text: 'All 8 long tiles are up.' }], end: true, done: true });
+  const over = { lines: [{ ok: true, text: 'All 8 long tiles are up.' }] };
+  if (!later) { step({ title: 'Step 2 is done', acts: [SAY.done], ...over, end: true, done: true }); return steps; }
+  if (round) step({ title: 'Step 2 is done', acts: [SAY.done], ...over });
+  else step({ title: from === 'bank' ? 'The cube you chose' : 'Your cube', acts: [SAY.cube[from], { rest: true }, SAY.facing(NAMES[cube.colours.F33]), SAY.start] });
+  const known = new Set();
+  for (let n = partOf(cube, later); n < 5; n++) {
+    if (!part(n, { cube, step, next: () => { round++; }, way, later, known })) return steps;
+    step({ title: `Step ${n} is done`, place: { part: n }, acts: [SAY.over[n]], lines: [{ ok: true, text: n === 3 ? 'All 8 long tiles are home.' : 'The yellow side is done.' }], part: n, ...(n === 4 ? { end: true, done: true } : {}) });
+  }
+  if (!steps[steps.length - 1].done) step({ title: 'Step 4 is done', acts: [SAY.over[4]], end: true, done: true });
   return steps;
 
   function named(f) { const c = cases.find(x => x.number === f.number); return { number: c.number, title: c.title, colour: c.colour, picture: f.picture }; }

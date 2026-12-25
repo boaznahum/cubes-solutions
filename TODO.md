@@ -33,10 +33,12 @@ Checked 2026-12-23 against the rules (now in `HOW-TO-MAKE-A-GUIDE.md`) and Boaz'
 ## Some work
 
 ### Beginner 3x3
-- [ ] "Matters / Doesn't matter" in every step (none has it).
-- [ ] A goal picture inside each step and in 4a and 4b. Now one picture at the top shows all steps, and step 5 has no goal of its own there.
+- [ ] **The app:** Boaz's comments are the GitHub issues with the label [`3x3 app`](https://github.com/boaznahum/cubes-solutions/issues?q=label%3A%223x3+app%22). How they work: `HOW-TO-MAKE-A-GUIDE.md`, section 1.
+- [ ] **Step 1 is new (2026-12-25, Boaz's own way for the white cross, no `E`).** Step 5 has one sequence only, twice for the other way round. Still the old way: the videos (story and quick solve, step 1, step 5, full). The app follows the rules since 2026-12-25, on its branch.
+- [ ] "Matters / Doesn't matter" in every step (only step 1 has it).
+- [ ] A goal picture inside each step and in 4a and 4b (step 1 has one). Now one picture at the top shows all steps, and step 5 has no goal of its own there.
 - [ ] 4a and 4b: say the goal of each.
-- [ ] Write "front" on the 12 cube pictures that don't have it.
+- [ ] Write "front" on the cube pictures that don't have it (step 1's have it; `front=True` in `case_fig`).
 - [ ] Moves next to the arrow, not under the picture.
 - [ ] Write the moves out where it says only "swap" (4b) or "L shape, U, line" (the dot in 4a).
 - [ ] Arrows on the pictures: made on branch `claude/wizardly-heisenberg-rv6qki`, waiting for Boaz's review; to be made again on today's realistic pictures.
