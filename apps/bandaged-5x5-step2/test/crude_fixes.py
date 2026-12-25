@@ -26,11 +26,22 @@ FIX = {
   return { squares, joins };""")],
     22: [("src/app.js", "$('yes').hidden = $('save').hidden = open1", "$('yes').hidden = false"), ("src/guide.js", "  while (downOf(cube).length) {", SOLVED + "  steps.push({ round: 0, lines: [], marks: [], acts: ['Solved.'], turn: [], cube: cube.copy(), after: cube.copy(), title: 'Solved', end: true }); return steps;\n  while (!start.blocked && downOf(cube).length) {")],
 }
+WHICH = """  const l = [read.cube]; for (let c = read.cube; l.length < 4;) { c = turnable(c).U; if (!c || l.some(x => JSON.stringify(x.colours) === JSON.stringify(c.colours))) break; l.push(c); }
+  if (l.length > 1) { screen('which'); $('cubes').replaceChildren(...l.map(c => { const b = document.createElement('button'), e = document.createElement('canvas'); e.className = 'cube'; b.append(e); b.onclick = () => check(c); return b; })); [...$('cubes').querySelectorAll('canvas')].forEach((e, i) => new Drawing(e).show(l[i])); return; }
+  check(read.cube);
+}"""
+ASK = [("src/app.js", "import { assemble, judge, NAMES, yellowDone } from './assemble.js';", "import { turnable, assemble, judge, NAMES, yellowDone } from './assemble.js';"), ("index.html", '  <section id="check" hidden>', '  <section id="which" hidden><h2>Which one is your cube?</h2><div id="cubes"></div></section>\n  <section id="check" hidden>'), ("src/app.js", "'corners', 'check'", "'corners', 'which', 'check'"), ("src/app.js", "  check(read.cube);\n}", WHICH)]
+FIX[53] = ASK
+WAY = "const r = steps[at].round; way = changed(way, r, b.dataset.way); steps = script(start, cases, way, from, later); jumped = -1; go(steps.findIndex(s => s.round === r));"
+FIX[56] = [("src/app.js", WAY, "const r = steps[at].round, first = steps.findIndex(s => s.round === r), mid = steps.slice(first, at + 1).some(s => s.turn.length); way = changed(way, mid ? r + 1 : r, b.dataset.way); steps = script(start, cases, way, from, later); jumped = -1; go(mid ? at : first);")]
 FIX[26] = FIX[22]
 
 # Changed in a wrong way: the test must still say OPEN
 GO = "if (to) { jumped = to.i; go(to.i); }"
 ROUGH = {
+    "49, all of it again in the other way": [("src/app.js", WAY, WAY.replace("changed(way, r, b.dataset.way)", "b.dataset.way"))],
+    "53, the right cube is not always there": [*ASK[:3], ("src/app.js", ASK[3][1], WHICH.replace("  if (l.length > 1)", "  if (l.length > 1) l.length = 2; if (l.length > 1)"))],
+    "53, the same cube twice": [*ASK[:3], ("src/app.js", ASK[3][1], WHICH.replace("  if (l.length > 1)", "  if (l.length > 1) l.push(l[0]); if (l.length > 1)"))],
     "52, Cancel saves too": [("src/app.js", "name === plain ? undefined : name); back();\n  }, back));", "name === plain ? undefined : name); back();\n  }, () => { mine.call({ colours: chosen().colours, tiles: chosen().tiles, from: 'photos', way: 'learn', at: 0, look: null, sound: true }, 'Other'); back(); }));")],
     "52, only until the page is closed": [("src/app.js", "name === plain ? undefined : name); back();", "name === plain ? undefined : name); addEventListener('pagehide', () => localStorage.removeItem('bandaged-step2-cubes')); back();")],
     "53, the long tiles don't count": [("src/assemble.js", "return pieces(col) + t.bad + strangers(col, t.tiles).length; }", "return pieces(col) + t.bad; }")],
@@ -70,7 +81,7 @@ def test(key):
         return key, next((x for x in r.stdout.split("\n") if x.startswith(("FIXED", "OPEN"))), r.stdout + r.stderr)
 
 
-asked = [int(a) for a in sys.argv[1:]] or [*FIX, 30, 35, 37, 41, 44, 47, 48, 52]
+asked = [int(a) for a in sys.argv[1:]] or [*FIX, 30, 35, 37, 41, 44, 47, 48, 49, 52]
 with ThreadPoolExecutor(3) as pool:
     got = list(pool.map(test, [n for n in asked if n in FIX] + [k for k in ROUGH if int(k.split(",")[0]) in asked]))
 bad = 0
