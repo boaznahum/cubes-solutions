@@ -59,7 +59,7 @@ function thumbs() {
 let coming = 0;
 function busyWith(text, part = 0) { const e = $('problem'); put(e, text); e.classList.toggle('busy', !!text); e.style.setProperty('--part', `${Math.round(part * 100)}%`); }
 for (const id of ['files', 'shot']) if ('oncancel' in $(id)) {      // the phone may need some seconds before it gives the photos to the page
-  $(id).addEventListener('click', () => busyWith('Waiting for your photos…')); $(id).addEventListener('cancel', () => { busyWith(''); look(); });
+  $(id).addEventListener('click', () => busyWith('Waiting for your photos…')); $(id).addEventListener('cancel', () => { busyWith(''); if (!first) look(); });
 }
 function net(c, p, dots) {
   const g = c.getContext('2d'), k = c.width / p.img.w;
@@ -68,6 +68,13 @@ function net(c, p, dots) {
   for (let i = 0; i < 6; i++) for (const [a, b] of [[[i / 5, 0], [i / 5, 1]], [[0, i / 5], [1, i / 5]]]) { g.beginPath(); g.moveTo(...onto(p.q, ...a).map(v => v * k)); g.lineTo(...onto(p.q, ...b).map(v => v * k)); g.stroke(); }
   if (dots) for (const [x, y] of p.q) { g.beginPath(); g.arc(x * k, y * k, c.width / 28, 0, 7); g.fillStyle = 'rgba(0,224,138,.45)'; g.fill(); g.stroke(); }
 }
+// #71: the pages after the photos: the questions "Which one is your cube?", and "Is this your cube?". Back: one page back. A page that was left is as it was when the reader comes again
+let first = null, now = null;                                                  // {show, from: the page before it, next: {what was tapped: the page after it}}; first: "Go on" at the photos leads there; null: the photos have changed, or don't fit
+const turnTo = p => { now = p; p.show(); };
+function onward(key, show) { const from = now, p = from?.next[key] || { from, next: {}, show }; if (from) from.next[key] = p; else if (settled) first = p; $('goOn').hidden = !first; turnTo(p); }
+const goBack = () => { const p = now?.from; now = p || null; if (p) p.show(); else screen('photos'); };
+$('goOn').onclick = () => turnTo(first);
+
 // #67: the cube is solved once before "Yes, start". A sand clock, long enough to be read; the photos that change meanwhile start it anew (looking)
 let looking = 0;
 const ANALYSING = 'Analyzing your cube…', pause = ms => new Promise(r => setTimeout(r, ms));
@@ -77,7 +84,7 @@ async function analyse(cubes) {
   await pause(700 - (performance.now() - t0));
 }
 async function look() {
-  const mine = ++looking; $('problem').classList.remove('clock');
+  const mine = ++looking; $('problem').classList.remove('clock'); first = now = null; $('goOn').hidden = true;
   thumbs();
   put($('problem'), '');
   if (photos.length < 6) { if (photos.length) put($('problem'), photos.some(p => !p.sure) ? 'Tap the red photos and show me the corners.' : `${6 - photos.length} more to go.`); return; }
@@ -90,36 +97,44 @@ async function look() {
   await analyse(judge(read.cube).unsure ? [] : fits(read.cube));
   if (mine !== looking) return;
   busyWith(''); $('problem').classList.remove('clock');
-  const { moved } = read; settled = new Set(); ask(read.cube, cube => check(cube, null, moved));
+  const { moved } = read; settled = new Set(); ask(read.cube, (cube, key) => check(cube, null, moved, key), '');
 }
 
 // ---- "Which one is your cube?": the photos can fit more than one, as after step 2, when the whole edge of the yellow face is yellow. Never choose for the reader (#53)
 let settled = null;                                                            // the faces that the reader has compared; null: this cube isn't from photos
-function ask(cube, done) {
+function ask(cube, done, key) {
   const on = (c, f) => { const long = c.long(); return CELLS.filter(id => id[0] === f).map(id => c.colours[id] + (long[id] || '')).join(); };
   const fit = fits(cube).filter(c => [...settled].every(f => on(c, f) === on(cube, f))), can = judge(cube).unsure ? [] : fit.filter(c => answer(c) !== false);      // what can't be solved isn't offered (#67)
   const all = can.length ? can : fit, f = [...'UDFBRL'].find(f => new Set(all.map(c => on(c, f))).size > 1);
-  if (!f) { done(all[0] || cube); return; }
+  if (!f) { done(all[0] || cube, key); return; }
+  const seen = new Set(settled); onward(key, () => { settled = new Set(seen); question(cube, done, all, f, on); });
+}
+function question(cube, done, all, f, on) {
   // how to hold it: by the middle square, the colour of a face; the tiles next to it can have any colours. Where they are all of another colour, a layer is turned, and a warning says so (#64)
   const near = beside(f, 'bottom'), name = NAMES[cube.colours[f + '33']], middle = cube.colours[near[0][0] + '33'], tiles = new Set([0, 2, 4].map(k => cube.colours[near[k]]));
   put($('whichHow'), `Look straight at the ${name} face, and keep the face with the ${NAMES[middle]} middle square at the bottom. Tap the picture that looks the same.`);
   $('whichTurned').hidden = tiles.size > 1 || tiles.has(middle); put($('whichTurned'), `Careful: the layers at the ${name} face are turned. Go by the middle squares, not by the tiles.`);
   $('whichWrong').hidden = !judge(cube).unsure || !!read?.moved; screen('which');
   $('faces').replaceChildren(...all.filter((c, i) => all.findIndex(d => on(d, f) === on(c, f)) === i).map((c, i) => {
-    const b = document.createElement('button'), e = document.createElement('canvas'); b.setAttribute('aria-label', show(`Picture ${i + 1}`)); b.append(e); b.onclick = () => { settled.add(f); ask(c, done); };
+    const b = document.createElement('button'), e = document.createElement('canvas'); b.setAttribute('aria-label', show(`Picture ${i + 1}`)); b.append(e); b.onclick = () => { settled.add(f); ask(c, done, String(i)); };
     requestAnimationFrame(() => flat(e, c, f)); return b;
   }));
 }
-$('whichBack').onclick = () => screen('photos');
+$('whichBack').onclick = goBack;
 
 // ---- "Is this your cube?": a square that was read wrong gets its right colour with a tap
 const view = new Drawing($('checkCube'));
 let picked = null, mended = false, was = null, own = false;                    // picked: the square that was tapped; mended: a colour was changed here; was: the kept cube that it is about, if it comes from the guiding or was saved here (own)
-function check(cube, about = null, moved = false) { was = about; own = false; naming1(false); read = { ...judge(cube), cube: cube.copy(), moved }; picked = null; mended = false; screen('check'); checked(); }
+function check(cube, about = null, moved = false, key) { opened({ read: { ...judge(cube), cube: cube.copy(), moved }, mended: false, was: about, own: false }, key); }
+/** This page, on the way from the photos. It keeps what the reader changes on it. */
+function opened(state, key = '') {
+  const seen = settled && new Set(settled);
+  onward(key, () => { ({ read, mended, was, own } = state); settled = seen && new Set(seen); picked = null; naming1(false); screen('check'); checked(); }); now.keep = () => { state = { read, mended, was, own }; };
+}
 /** The cube on this page is another one now: a colour put right, a face turned. */
 function change(cube) {
-  const go = cube => { read = judge(cube); picked = null; if (own) { mine.becomes(was, chosen()); was = chosen(); } screen('check'); checked(); };
-  if (settled && !judge(cube).unsure) ask(cube, go); else go(cube);
+  const here = now, go = (cube, key) => { read = judge(cube); picked = null; if (own) { mine.becomes(was, chosen()); was = chosen(); } if (now === here) checked(); else opened({ read, mended, was, own }, key); };
+  if (settled && !judge(cube).unsure) ask(cube, go, packed(cube)); else go(cube);
 }
 function checked() {
   const long = read.cube.long(), of = id => (long[id] ? [id, long[id]].sort().join(' ') : id), up = read.cube.look().every(t => UP.includes(t)), many = Object.keys(NAMES).filter(c => read.counts[c] !== 25);
@@ -143,6 +158,7 @@ function checked() {
   put($('hold'), above.size === 1 && over !== front ? `The yellow face on top. In front the ${NAMES[front]} middle square, with ${NAMES[over]} tiles above it.` : `The yellow face on top, the ${NAMES[front]} face in front.`);
   $('yes').hidden = $('save').hidden = can === undefined ? $('yes').hidden : stop; $('yes').disabled = $('save').disabled = stop;      // (while it is analysed the buttons stay in their places)
   const there = !stop && !!inList(); $('save').querySelector('svg').toggleAttribute('hidden', !there); $('save').setAttribute('aria-label', show(there ? 'Saved' : 'Save')); $('save').title = there ? show('Change the name') : '';
+  now?.keep?.();
   view.show(read.cube, picked ? [{ place: of(picked), colour: 'cyan', only: true }] : [...new Set(read.odd.map(of))].map(place => ({ place, colour: 'orange', only: true })));
   $('palette').hidden = !picked;
   $('palette').replaceChildren(...Object.keys(NAMES).map(c => {
@@ -168,9 +184,9 @@ function corners(p) {
   c.onpointermove = e => { if (held < 0) return; p.q[held] = at(e); p.moved = true; net(c, p, true); };
   c.onpointerup = c.onpointercancel = () => { held = -1; };
 }
-$('cornersOk').onclick = () => { if (open.moved) { const f = findFace(open.img, open.q); if (f.sure) open.q = f.q; } open.sure = true; screen('photos'); look(); };
+$('cornersOk').onclick = () => { if (first && !open.moved) { turnTo(first); return; } if (open.moved) { const f = findFace(open.img, open.q); if (f.sure) open.q = f.q; } open.sure = true; open.moved = false; screen('photos'); look(); };
 $('remove').onclick = () => { photos = photos.filter(p => p !== open); screen('photos'); look(); };
-$('no').onclick = () => { screen('photos'); };
+$('no').onclick = () => { if (steps.length && !settled) screen('guide'); else goBack(); };      // ("Put the colours right" in the guiding: back there)
 /** The cube that "Yes, start" starts and "Save" keeps. */
 const chosen = () => (!read.nearly ? read.cube : yellowDone(read.cube));
 /** It in "My cubes", also before it is started (#52). */
@@ -300,7 +316,7 @@ function paint(s, told = true) {
   if (p && p.number && told) { const a = document.createElement('a'); a.href = `../../guides/bandaged-5x5/#step2-p${p.number}`; a.target = '_blank'; a.textContent = show(`Case ${p.number} in the guide`); m.append(a); }
   const next = s.done && s.part !== 6 ? (s.part || 2) + 1 : 0;
   if (next || p && p.part) { const a = document.createElement('a'); a.href = `../../guides/bandaged-5x5/#step${next || numberOf(p)}`; a.textContent = show(next ? `Go on with step ${next} in the guide` : `Step ${numberOf(p)} in the guide`); if (!next) a.target = '_blank'; m.append(a); }
-  if (s.mend) { const li = document.createElement('li'), b = document.createElement('button'); b.id = 'mend'; b.textContent = show('Put the colours right'); b.onclick = () => { halt(); settled = null; check(s.after, start); }; li.append(b); $('lines').append(li); }
+  if (s.mend) { const li = document.createElement('li'), b = document.createElement('button'); b.id = 'mend'; b.textContent = show('Put the colours right'); b.onclick = () => { halt(); settled = null; now = null; check(s.after, start); }; li.append(b); $('lines').append(li); }
   $('back').disabled = $('first').disabled = !at; $('back').title = show('Back'); $('first').title = show('Back to the start of the step. Twice: the previous step'); $('first').setAttribute('aria-label', $('first').title);
   speaker();
 }
