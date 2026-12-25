@@ -24,6 +24,7 @@ A web page: six photos of a 3x3 in (or a scrambled or a ready cube), then it gui
 
 - **My cubes** (Boaz, 2026-12-25) is one button on the first screen: the last cube, the last one from photos, and those with a name. Each goes on where it was; a solved one begins again. A name keeps a cube; Edit changes the name or removes it.
 - **A reload goes on with the cube.** The address carries it after `#` (`cube=` while guiding, `check=` at "Is this your cube?"), so it works also where the browser keeps nothing. That part of an address is not sent to the server.
+- **After a push** a browser may still hold old files (GitHub Pages: 10 minutes), and old and new ones together don't start: no button, so the cube looked forgotten. `index.html` first asks for the newest of each file, then starts the app. A new file in `src/` must be imported as `from './name.js'`, or the loader doesn't see it.
 - Kept in the browser: `beginner-3x3`, `beginner-3x3-photos`, `beginner-3x3-mine`. A change of what is stored must still open the cubes of the version before: `test/last.cjs` has one.
 
 ## Hebrew
@@ -74,6 +75,7 @@ python3 test/photos.py DIR [mixed]        # the photo reader on them, in six kin
 NODE_PATH=$(npm root -g) node test/browser.cjs DIR/0 [OUTDIR]     # the whole page, phone size (PART=1..4: a part; "-" for DIR: no photos)
 NODE_PATH=$(npm root -g) node test/voice_play.cjs OUTDIR          # the recorded clips really play (OUTDIR: from build/preview.py)
 NODE_PATH=$(npm root -g) node test/last.cjs [OUTDIR]              # My cubes, names, a reload: no cube is lost, also where the browser keeps nothing
+NODE_PATH=$(npm root -g) node test/update.cjs [COMMIT]            # after a new version is pushed: a browser with the old files still starts, with the cube
 NODE_PATH=$(npm root -g) node test/one_voice.cjs                  # only the recorded voice, never the phone's own, also when the clips come late or never
 NODE_PATH=$(npm root -g) node test/start.cjs [OUTDIR]             # Advanced starts from what is done already, Beginner from white
 NODE_PATH=$(npm root -g) node test/hebrew_page.cjs [OUTDIR]       # the page in Hebrew: right to left, nothing left in English, every sentence has room
