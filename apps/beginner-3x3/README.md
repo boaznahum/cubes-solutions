@@ -86,6 +86,7 @@ NODE_PATH=$(npm root -g) node build/arrows.cjs OUTDIR [NAME]      # pictures of 
 NODE_PATH=$(npm root -g) node test/comments.cjs [live] [issues] [NUMBER ...]      # Boaz's comments (the GitHub issues): FIXED or OPEN, one test for each issue
 python3 test/photos.py DIR faces > FACES.json && node test/stickers.mjs FACES.json      # stickers in wrong places are announced, and no good cube is blamed; half a minute (FACES.json: about ten)
 NODE_PATH=$(npm root -g) node test/light.cjs DIR/black [OUTDIR]   # photos in very different light: a good cube that is blamed hears that the light may be the reason
+node test/ways.mjs [TRIES]                                         # changes between Beginner and Advanced: where the steps begin anew (cubes for first.cjs)
 NODE_PATH=$(npm root -g) node test/ways.cjs OUTDIR [six photos]    # pictures of the first screen, with the four ways to a cube
 NODE_PATH=$(npm root -g) node test/first.cjs [OUTDIR]             # the button back: to the start of the step, then to the step before
 NODE_PATH=$(npm root -g) node test/fast.cjs [OUTDIR]              # fast forward: the rest of a row of moves, silent, three times as fast

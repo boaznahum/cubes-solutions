@@ -5,8 +5,7 @@ APP = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GUIDES, OUT, SITE = os.path.join(APP, "../../guides"), os.path.abspath(sys.argv[1]), "https://boaznahum.github.io/cubes-solutions/guides/"
 os.makedirs(os.path.join(OUT, "voice"), exist_ok=True)
 shutil.copytree(os.path.join(APP, "src"), os.path.join(OUT, "src"), dirs_exist_ok=True)
-for f in ("app.css", "cubes.json"):
-    shutil.copy(os.path.join(APP, f), OUT)
+shutil.copy(os.path.join(APP, "cubes.json"), OUT)
 shutil.copy(os.path.join(GUIDES, "assets/style.css"), os.path.join(OUT, "style.css"))
 
 

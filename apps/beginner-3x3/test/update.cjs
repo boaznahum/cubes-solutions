@@ -9,11 +9,14 @@ const server = http.createServer((q, r) => {
   if (q.headers['if-none-match'] === tag) { r.writeHead(304, head); return r.end(); } r.writeHead(200, head); r.end(data);
 });
 server.listen(0, async () => {
+  { const own = [...fs.readFileSync(path.join(root, 'apps/beginner-3x3/index.html'), 'utf8').matchAll(/<link rel="stylesheet" href="([^"]+)"/g)].map(m => m[1]).filter(f => !f.startsWith('../')); console.log(`${own.length ? 'WRONG' : 'ok'}: the looks are in the page itself ${own}`); if (own.length) bad++; }      // Boaz, issue 45
   const b = await chromium.launch(), url = `http://localhost:${server.address().port}/apps/beginner-3x3/`;
   for (const how of ['reload', 'opened again']) {
     from = old; const p = await (await b.newContext(devices['iPhone 13'])).newPage(), ok = (is, what) => { console.log(`${is ? 'ok' : 'WRONG'}: ${how}: ${what}`); if (!is) bad++; }, errors = []; p.on('pageerror', e => errors.push(e.message));
     await p.goto(url); await p.click('#choose'); await p.waitForSelector('#list button'); await p.locator('#list button').nth(3).click(); await p.waitForSelector('#guide:not([hidden])'); await p.waitForTimeout(400);
+    await p.addInitScript(() => { if (!location.protocol.startsWith('http')) return; const look = () => { const l = [...document.querySelectorAll('#ways svg')].map(e => e.getBoundingClientRect().height), was = +sessionStorage.high || 0; if (l.length) sessionStorage.high = Math.max(was, ...l); requestAnimationFrame(look); }; look(); });
     from = root; if (how === 'reload') await p.reload(); else { await p.goto('about:blank'); await p.goto(url); } await p.waitForTimeout(2500);
+    const high = await p.evaluate(() => +sessionStorage.high || 0); ok(high < 60, `the buttons of the first screen are never without their looks (a symbol was at most ${Math.round(high)} px)`);
     ok(!errors.length, `no error ${errors}`); const there = await p.locator('#guide').isVisible() || await p.locator('#mine').isVisible().catch(() => false) || await p.locator('#resume').isVisible().catch(() => false); ok(there, 'the cube is there');
     if (how !== 'reload' && !/no-cache/.test(fs.readFileSync(path.join(old, 'apps/beginner-3x3/index.html'), 'utf8'))) { console.log('that version could not ask for the newest files yet: it may stay old for 10 minutes'); continue; }
     const now = await p.evaluate(async () => (await (await fetch('src/app.js', { cache: 'force-cache' })).text()).length); ok(now === fs.readFileSync(path.join(root, 'apps/beginner-3x3/src/app.js'), 'utf8').length, 'and it is the new version');

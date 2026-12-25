@@ -333,13 +333,14 @@ function halt() { go.run++; busy = false; left = 0; hurry(false); free(); voice.
 $('next').onclick = () => { tapped = 0; if (at < steps.length - 1) go(at + 1); };
 $('back').onclick = () => { tapped = 0; if (at) go(at - 1); };
 /** The start of the next of the six steps, or the solved cube (Boaz, issue 29): {i, s}. Step 4 has two parts; it goes past both. */
-function ahead(from = at) { const number = s => (s.done ? 7 : (STAGES[s.stage] || [0])[0]), n = number(steps[from]), i = steps.findIndex((s, k) => k > from && number(s) > n && !s.none); return i < 0 ? null : { i, s: steps[i] }; }
+const number = i => (steps[i].done ? 7 : (STAGES[steps[i].stage] || [0])[0]);
+function ahead() { const n = number(at), i = steps.findIndex((s, k) => k > at && number(k) > n && !s.none); return i < 0 ? null : { i, s: steps[i] }; }
 $('skip').onclick = () => { const to = ahead(); tapped = 0; if (to) { jumped = to.i; go(to.i); } };
 let tapped = 0;                                                       // when the button back was tapped last
-/** Back as in a music player (Boaz, issue 36): to the start of this step; again within 2 seconds, or at the start already, to the start of the one before. The same starts as ahead() goes to. */
+/** Back as in a music player (Boaz, issue 36): to the start of this step; again within 2 seconds, or at the start already, to the start of the one before. Found by going back from here: after a change between Beginner and Advanced the steps begin anew. */
+const startAt = i => { while (i && number(i - 1) === number(i)) i--; return i; };
 $('first').onclick = () => {
-  const starts = [0]; for (let to; (to = ahead(starts[starts.length - 1])) && to.i <= at;) starts.push(to.i);
-  const again = tapped && performance.now() - tapped < 2000, start = starts.pop(), i = starts.length && (again || (at === start && !turned)) ? starts.pop() : start;
+  const again = tapped && performance.now() - tapped < 2000, start = startAt(at), i = start && (again || (at === start && !turned)) ? startAt(start - 1) : start;
   tapped = performance.now(); jumped = i; go(i);
 };
 $('pause').onclick = () => { if (!busy) go(at); else if (paused) { pauseIs('Pause'); free(); turnOf(false); } else hold(); };
