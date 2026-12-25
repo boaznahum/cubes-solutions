@@ -26,6 +26,7 @@ const TITLES = {
 };
 
 export const EXACT = {
+  'The voice is loading …': 'הקול נטען …',
   // said, and shown as the subtitle
   'This is your cube.': 'זו הקובייה שלכם.',
   'This is the cube you chose.': 'זו הקובייה שבחרתם.',

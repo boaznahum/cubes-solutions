@@ -1,6 +1,7 @@
 """Computer model for the 3x3 beginner guide: the layer-by-layer method of
 Boaz's cubesolve beginner solver (src/cube/domain/solver/_3x3/beginner/ and
-_3x3/shared/L1Cross.py in https://github.com/boaznahum/cubesolve).
+_3x3/shared/L1Cross.py in https://github.com/boaznahum/cubesolve), with Boaz's
+own way for step 1, the white cross (2026-12-25).
 
 Pieces: 6 centres, 12 edges, 8 corners, each with a position and an
 orientation (3x3 rotation matrix). Axes: x = right, y = up, z = towards you.
@@ -146,9 +147,30 @@ def pos(name):
     return tuple(v)
 
 
-# ---- the method (as in cubesolve's BeginnerSolver3x3) -----------------------
+# ---- the method (as in cubesolve's BeginnerSolver3x3, but for step 1) -----------------------
 # Step 1 cross and step 2 corners are built with the white face UP.
-CROSS_DOWN_FRONT = "F' R' D' R F2"     # edge at DF, white facing front -> UF
+# Step 1 is Boaz's own way (2026-12-25), not cubesolve's: no middle-layer turns. One idea: turn the top so that the
+# edge's place is where the edge can reach it, put the edge in, turn the top back. The place is empty, so the turn that
+# puts the edge in moves no edge that is done.
+CROSS_OUT = "R'"                       # an edge on top, turned to UR -> FR (then the top back)
+CROSS_FLIPPED = "U' R' U F'"           # an edge in its place but flipped: the same, and in again
+CROSS_RIGHT_SIDE = "F'"                # edge at FR, white facing right
+CROSS_LEFT_SIDE = "F"                  # edge at FL, white facing left
+CROSS_RIGHT_FRONT = "U' R U"           # edge at FR, white facing front
+CROSS_LEFT_FRONT = "U L' U'"           # edge at FL, white facing front
+CROSS_BACK_RIGHT_BACK = "U' R' U"      # edge at BR, white facing back
+CROSS_BACK_LEFT_BACK = "U L U'"        # edge at BL, white facing back
+CROSS_BACK_RIGHT_SIDE = "U2 B U2"      # edge at BR, white facing right
+CROSS_BACK_LEFT_SIDE = "U2 B' U2"      # edge at BL, white facing left
+CROSS_BOTTOM_DOWN = "F2"               # edge at DF, white facing down
+CROSS_BOTTOM_FRONT = "F' U' R U"       # edge at DF, white facing front: to FR, then as there
+CROSS_DOWN_FRONT = "F' R' D' R F2"     # not on the page any more; the videos made before 2026-12-25 use it
+# where the edge is, which face its white is on -> the moves
+CROSS_CASES = {("FR", "R"): CROSS_RIGHT_SIDE, ("FL", "L"): CROSS_LEFT_SIDE,
+               ("FR", "F"): CROSS_RIGHT_FRONT, ("FL", "F"): CROSS_LEFT_FRONT,
+               ("BR", "B"): CROSS_BACK_RIGHT_BACK, ("BL", "B"): CROSS_BACK_LEFT_BACK,
+               ("BR", "R"): CROSS_BACK_RIGHT_SIDE, ("BL", "L"): CROSS_BACK_LEFT_SIDE,
+               ("DF", "D"): CROSS_BOTTOM_DOWN, ("DF", "F"): CROSS_BOTTOM_FRONT}
 CORNER_WHITE_DOWN = "R' D2 R D"       # corner at DFR with white facing down: turn it
 CORNER_WHITE_FRONT = "D' R' D R"      # corner at DFR, white facing front -> UFR
 CORNER_WHITE_RIGHT = "D F D' F'"      # corner at DFR, white facing right -> UFR
@@ -160,7 +182,8 @@ FUR = "F U R U' R' F'"                # yellow cross: dot (then U and FRU), L sh
 FRU = "F R U R' U' F'"                # yellow cross: line
 SWAP = "R U R' U R U2 R' U"           # swaps the UF and UL edges (yellow cross kept)
 CYCLE = "U R U' L' U R' U' L"         # 3 top corners anticlockwise (from above), UFR stays
-CYCLE_BACK = "L' U R U' L U R' U'"    # the reverse: the same 3 corners clockwise
+CYCLE_BACK = "L' U R U' L U R' U'"    # the reverse; not on the page any more (Boaz, 2026-12-25: one sequence, twice if needed).
+                                      # The bandaged 5x5 and the videos made before that use it
 TWIST = "R' D' R D R' D' R D"         # (R' D' R D) x2: turns UFR's corner a third
 
 
@@ -192,37 +215,25 @@ class Solver:
     def cross(self):
         self.bring_up("white")
         targets = [frozenset({"white", c}) for c in ("blue", "red", "green", "orange")]
-        for t in targets:
+        for i, t in enumerate(targets):
+            before = [u for u in targets if fits(self.st, where(self.st, u))]
             self.cross_edge(t)
+            assert all(fits(self.st, where(self.st, u)) for u in before + targets[:i + 1])     # nothing that was done is lost
 
     def cross_edge(self, t):
-        st = self.st
-        p = where(st, t)
-        if p[1] == 1 and fits(st, p):
+        if fits(self.st, where(self.st, t)):
             return
-        if p[1] == 1:                              # on top, wrong: push it into the middle layer
-            self.play({pos("UR"): "R", pos("UF"): "F", pos("UL"): "L", pos("UB"): "B"}[p])
-        p = where(self.st, t)
         other = [c for c in t if c != "white"][0]
-        # target face to the front
         self.turn_until(lambda: centre(self.st, NORMAL["F"]) == other)
-        p = where(self.st, t)
-        if p[1] == 0:                              # middle layer: E-turn it to the front, F or F', E back
-            e = ""
-            for cand in ("", "E", "E2", "E'"):
-                q = run(cand, self.st)
-                if where(q, t) in (pos("FR"), pos("FL")):
-                    e = cand
-                    break
-            self.play(e)
-            self.play("F" if where(self.st, t) == pos("FR") else "F'")
-            self.play(inverse(e) if e else "")
-        # now on the bottom: D-turn it under the front
-        self.turn_until(lambda: where(self.st, t) == pos("DF"), "D")
-        if col(self.st, pos("DF"), NORMAL["D"]) == "white":
-            self.play("F2")
-        else:
-            self.play(CROSS_DOWN_FRONT)
+        at = lambda k: where(self.st, t) == pos(k)
+        if where(self.st, t)[1] == 1:              # on top, wrong: down, beside its place
+            turn = {pos("UR"): "", pos("UB"): "U", pos("UL"): "U2", pos("UF"): "U'"}[where(self.st, t)]
+            self.play(" ".join(m for m in (turn, CROSS_OUT, inverse(turn)) if m))
+        elif where(self.st, t)[1] == -1:
+            self.turn_until(lambda: at("DF"), "D")
+        place = next(k for k in ("FR", "FL", "BR", "BL", "DF") if at(k))
+        white = next(f for f in place if col(self.st, pos(place), NORMAL[f]) == "white")
+        self.play(CROSS_CASES[place, white])
         assert fits(self.st, pos("UF"))
 
     # -- step 2: white corners, white up --
@@ -322,10 +333,10 @@ class Solver:
         assert any(self.in_place(p) for p in top)
         self.turn_until(lambda: self.in_place(pos("UFR")))
         if not all(self.in_place(p) for p in top):
-            # one go, in the direction the corners need (cubesolve does CYCLE up to twice;
-            # CYCLE twice = CYCLE_BACK once for these three corners)
-            t = run(CYCLE, self.st)
-            self.play(CYCLE if all(colours(t, p) == wanted(t, p) for p in top) else CYCLE_BACK)
+            # one sequence only, once or twice (Boaz, 2026-12-25; cubesolve does the same)
+            self.play(CYCLE)
+            if not all(self.in_place(p) for p in top):
+                self.play(CYCLE)
         assert all(self.in_place(p) for p in top)
 
     # -- step 6: twist yellow corners, turning only U between --
@@ -355,8 +366,18 @@ class Solver:
 
 # ---- checks -------------------------------------------------------------------
 CHECKS = [
-    ("Step 1: edge under its place, white facing down", "F2"),
-    ("Step 1: edge under its place, white facing front", CROSS_DOWN_FRONT),
+    ("Step 1: edge on top, turned to the right (U, U2 or U'): down to the front right, then the top back", CROSS_OUT),
+    ("Step 1: edge in its place but flipped", CROSS_FLIPPED),
+    ("Step 1: edge at the front right, white facing right", CROSS_RIGHT_SIDE),
+    ("Step 1: edge at the front left, white facing left", CROSS_LEFT_SIDE),
+    ("Step 1: edge at the front right, white facing front", CROSS_RIGHT_FRONT),
+    ("Step 1: edge at the front left, white facing front", CROSS_LEFT_FRONT),
+    ("Step 1: edge at the back right, white facing back", CROSS_BACK_RIGHT_BACK),
+    ("Step 1: edge at the back left, white facing back", CROSS_BACK_LEFT_BACK),
+    ("Step 1: edge at the back right, white facing right", CROSS_BACK_RIGHT_SIDE),
+    ("Step 1: edge at the back left, white facing left", CROSS_BACK_LEFT_SIDE),
+    ("Step 1: edge under its place, white facing down", CROSS_BOTTOM_DOWN),
+    ("Step 1: edge under its place, white facing front", CROSS_BOTTOM_FRONT),
     ("Step 2: corner below its place, white facing front", CORNER_WHITE_FRONT),
     ("Step 2: corner below its place, white facing right", CORNER_WHITE_RIGHT),
     ("Step 2: corner below its place, white facing down", CORNER_WHITE_DOWN),
@@ -366,8 +387,7 @@ CHECKS = [
     ("Step 4: yellow cross, L shape (and dot)", FUR),
     ("Step 4: yellow cross, line (and dot)", FRU),
     ("Step 4: swap the front and left edges", SWAP),
-    ("Step 5: cycle three corners anticlockwise", CYCLE),
-    ("Step 5: cycle three corners clockwise", CYCLE_BACK),
+    ("Step 5: cycle three corners anticlockwise; twice: clockwise", CYCLE),
     ("Step 6: twist the front-right corner", TWIST),
 ]
 
@@ -384,19 +404,34 @@ def check_sequences():
     def keep(st, ps):
         return all(st[p] == (p, I) for p in ps)
 
-    # Step 1 (white up): white is on U in this frame = the D colour of the model's scheme,
-    # so check them by the effect on the bottom-to-top piece they bring, with the cross kept.
-    z2 = "z2"
-    st = run(z2 + " " + inverse("F2"))           # the piece is at DF, white down
-    assert col(st, pos("DF"), NORMAL["D"]) == "white"
-    st = run("F2", st)
-    assert fits(st, pos("UF"))
-    st = run(z2 + " " + inverse(CROSS_DOWN_FRONT))
-    assert col(st, pos("DF"), NORMAL["F"]) == "white"
-    assert all(fits(st, pos(k)) for k in ("UR", "UB", "UL"))   # rest of the cross is in place
-    st = run(CROSS_DOWN_FRONT, st)
-    assert fits(st, pos("UF")) and all(fits(st, pos(k)) for k in ("UR", "UB", "UL"))
-    print("ok  Step 1: F2 / F' R' D' R F2 bring the DF edge up to UF; the other cross edges stay")
+    # Step 1 (white up): the white-blue edge anywhere, either way round; the other three edges of the cross are done and
+    # must be done after every case. The page's words as a table: (where, which face white is on) -> moves, where it goes.
+    done = lambda st: all(fits(st, pos(k)) for k in ("UR", "UB", "UL"))
+    edge = frozenset({"white", "blue"})
+    white = lambda st: next(n for n in normals(where(st, edge)) if col(st, where(st, edge), n) == "white")
+    seen = {}
+    todo = [run("z2")]                              # every place and way round, with the other three done
+    while todo:
+        st = todo.pop()
+        key = where(st, edge), white(st)
+        if done(st) and key not in seen:
+            seen[key] = st
+            todo += [run(seq, st) for seq in ("D", "F", "F'", "F2", *CROSS_CASES.values())]
+    assert len(seen) == 18                          # 4 in the middle and 4 at the bottom, both ways, and 2 at its place
+    for (at, face), seq in {**CROSS_CASES, ("UF", "F"): CROSS_FLIPPED}.items():
+        st = run(seq, seen[pos(at), NORMAL[face]])
+        assert done(st) and fits(st, pos("UF")), (at, face, seq)
+    # on top, wrong: it sits in the place of another edge, so that one isn't done; those that were stay done
+    for k, turn in (("UR", ""), ("UB", "U"), ("UL", "U2"), ("UF", "U'")):
+        for bad in ("", "flip"):
+            st = run("z2" + {"": " U" if k != "UF" else " F R U' R' U", "flip": " F R U' R'"}[bad])
+            t = colours(st, pos(k))
+            if "white" not in t or fits(st, pos(k)):
+                continue
+            ok = [j for j in ("UF", "UR", "UB", "UL") if fits(st, pos(j))]
+            after = run(" ".join(m for m in (turn, CROSS_OUT, inverse(turn)) if m), st)
+            assert where(after, t) == pos("FR") and all(fits(after, pos(j)) for j in ok)
+    print("ok  Step 1: every case brings the edge to its place, or beside it; the cross edges that are done stay")
 
     # Step 2 (white up): each insert takes DFR to UFR and keeps the whole top layer otherwise
     for seq, face in ((CORNER_WHITE_FRONT, "F"), (CORNER_WHITE_RIGHT, "R")):
@@ -459,8 +494,7 @@ def check_sequences():
     assert goes(CYCLE + " " + CYCLE) == goes(CYCLE_BACK)
     st = run(CYCLE_BACK)
     assert keep(st, layer(-1) | layer(0)) and all(fits(st, pos(k)) for k in ("UF", "UR", "UB", "UL"))
-    print("ok  Step 5: L' U R U' L U R' U' is the reverse: the same three corners clockwise from above; "
-          "the first one goes anticlockwise")
+    print("ok  Step 5: the sequence goes anticlockwise, seen from above; twice moves the three corners clockwise, as its reverse")
     # Step 6
     st = run(TWIST)
     assert moved(st) & layer(1) == {pos("UFR")} and st[pos("UFR")][0] == pos("UFR")
@@ -494,8 +528,35 @@ def check_step6_bottom():
     print("ok  Step 6: twisting corner after corner, turning only U between, the bottom comes back every time")
 
 
+def check_fewer_sequences():
+    # The beginner mode of apps/beginner-3x3 uses fewer of the page's sequences: one for the yellow cross, and the corners go round one way only.
+    rnd = random.Random(5)
+    seen = set()
+    for _ in range(100):
+        s = Solver(run(" ".join(rnd.choice([f + x for f in FACES for x in SUFFIX]) for _ in range(25))))
+        s.cross(); s.corners(); s.middle()
+        names = []
+        while True:
+            up = {k for k in ("UF", "UR", "UB", "UL") if s.yellow_up(pos(k))}
+            names.append({0: "dot", 4: "cross"}.get(len(up)) or ("line" if up in ({"UF", "UB"}, {"UL", "UR"}) else "L"))
+            if len(up) == 4:
+                break
+            # held as on the page: the L at the left and the back, the line from left to right
+            while up and not {"L": {"UB", "UL"}, "line": {"UL", "UR"}}[names[-1]] == {k for k in ("UF", "UR", "UB", "UL") if s.yellow_up(pos(k))}:
+                s.play("U")
+            s.play(FRU)
+        assert names == ["dot", "L", "line", "cross"][4 - len(names):], names
+        seen.add(names[0])
+    assert {"dot", "L", "line"} <= seen
+    print("ok  F R U R' U' F' alone: a dot becomes an L, an L a line, a line the cross")
+    twice, back = run(CYCLE + " " + CYCLE), run(CYCLE_BACK)
+    assert all(twice[pos(k)][0] == back[pos(k)][0] for k in ("UFR", "UBR", "UBL", "UFL"))
+    print("ok  the corner sequence twice puts the corners where its reverse does")
+
+
 if __name__ == "__main__":
     check_sequences()
+    check_fewer_sequences()
     check_method()
     check_step6_bottom()
     print("all checks passed")
