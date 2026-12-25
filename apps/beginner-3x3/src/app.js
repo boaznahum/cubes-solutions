@@ -153,9 +153,9 @@ $('choose').onclick = async () => {
 // ---- 3. guiding
 const drawing = new Drawing($('cube')), voice = new Voice(t => { $('subtitle').textContent = T(t); });
 // The steps are made from parts: {colours, way, base, open, cut}: a new part begins where the reader changed the way; `cut` steps before it stay. base: the start colour (colours.js).
-let parts = [], from = 'photos', steps = [], at = 0, busy = false;
+let parts = [], from = 'photos', steps = [], at = 0, busy = false, jumped = -1;      // jumped: where the button to the next step went last
 const wayNow = () => parts[parts.length - 1].way;
-const made = (parts, from) => parts.reduce((l, p) => [...l.slice(0, p.cut), ...script(new Cube(p.colours), rules[p.way], p.way, { from, open: p.open, base: p.base || 'W' })], []), build = () => { steps = made(parts, from); };
+const made = (parts, from) => parts.reduce((l, p) => [...l.slice(0, p.cut), ...script(new Cube(p.colours), rules[p.way], p.way, { from, open: p.open, base: p.base || 'W' })], []), build = () => { steps = made(parts, from); jumped = -1; };
 const lookOf = s => `${s.title} ${packed(s.after)}`;
 /** A cube that was kept before 2026-12-25 has all squares by name. */
 const lookNow = t => { try { const [title, c] = JSON.parse(t); return `${title} ${packed(new Cube(c))}`; } catch { return t; } };
@@ -241,7 +241,9 @@ function paint(s) {
   const [n, title1, anchor] = STAGES[s.stage] || [], name = inColour(title1, s.base);
   document.querySelectorAll('[data-way]').forEach(b => b.setAttribute('aria-pressed', b.dataset.way === wayNow()));
   $('where').textContent = n && !s.done ? T(`Step ${n} of 6: ${name}${s.count === null ? '' : ` · ${s.count} of 4 done`}`) : '';
-  $('part').textContent = [s.name, s.sum].filter(Boolean).map(T).join(' · ');
+  $('part').textContent = at === jumped ? T('Your cube must look like this now.') : [s.name, s.sum].filter(Boolean).map(T).join(' · ');
+  const to = ahead(), k = to && !to.s.done && STAGES[to.s.stage][0]; $('skip').hidden = !to;
+  if (to) { $('skip').textContent = `${T(k ? `Step ${k}` : 'The end')} ›`; $('skip').setAttribute('aria-label', T(k ? `Skip to step ${k}` : 'Skip to the solved cube')); }
   title(s);
   const m = $('more'); m.replaceChildren();
   if (n && !s.done) { const a = document.createElement('a'); a.href = `../../guides/beginner-3x3/#${anchor}`; a.target = '_blank'; a.textContent = T(`Step ${n} in the guide`); m.append(a); }
@@ -303,6 +305,9 @@ go.run = 0;
 function halt() { go.run++; busy = false; free(); voice.stop(); drawing.stop(); const s = steps[at]; paint(s); drawing.matters = matters(s) || null; drawing.arrows = []; drawing.show(s.after, s.marks); $('pause').textContent = T('Repeat'); turnOf(true); }
 $('next').onclick = () => { if (at < steps.length - 1) go(at + 1); };
 $('back').onclick = () => { if (at) go(at - 1); };
+/** The start of the next of the six steps, or the solved cube (Boaz, issue 29): {i, s}. Step 4 has two parts; it goes past both. */
+function ahead() { const number = s => (s.done ? 7 : (STAGES[s.stage] || [0])[0]), n = number(steps[at]), i = steps.findIndex((s, k) => k > at && number(s) > n && !s.none); return i < 0 ? null : { i, s: steps[i] }; }
+$('skip').onclick = () => { const to = ahead(); if (to) { jumped = to.i; go(to.i); } };
 $('pause').onclick = () => { if (!busy) go(at); else if (paused) { $('pause').textContent = T('Pause'); free(); turnOf(false); } else hold(); };
 /** The speaker at the top. Off: silent at once, and the step goes on. On: the step is said again. The choice holds for every cube, also the next time. */
 function speaker() { const b = $('sound'); b.className = voice.on ? '' : 'muted'; b.setAttribute('aria-label', T(voice.on ? 'Turn the voice off' : 'Turn the voice on')); b.title = b.getAttribute('aria-label'); }
