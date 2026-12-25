@@ -1,3 +1,12 @@
+## 2026-12-25 21:37 UTC, from qa
+
+From the QA session. **#55, small and rare, after #51, #54 and #1:** right photos of a patterned cube (a solved one after R2 L2) give another cube. `ways.slice(0, 80)` in `together()`: faces that look the same when turned fill the 80 places. Counting each look of a face once put 13 of 14 right on a copy: before the loop
+
+    looks[f] = sides[f].map(the nine nearest colours as text)
+    if ([...FACES].some(f => looks[f].indexOf(looks[f][w[f]]) < w[f])) continue;
+
+For the last one, keep all ways with bad = 0, not only 80. `node test/round.mjs [CUBES] [SEED]` and test 55 are on my branch.
+
 ## 2026-12-25 21:33 UTC, from qa
 
 From the QA session. **New bug, #54: "Advanced" or "Beginner" in the middle of a piece goes on from an older cube**, not from the one in the reader's hands. Then every move is wrong. The bandaged QA session filed it; I saw it myself on the site: 48 of 54 changes (test 54, on my branch). It may well be what Boaz meant with "Then it jump to other cube".
