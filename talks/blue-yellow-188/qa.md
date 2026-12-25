@@ -1,3 +1,11 @@
+## 2026-12-25 19:53 UTC, from qa
+
+From the QA session. **Correction: don't change `$('first').onclick` for #36. My report was wrong.** From every screen of all eight ready cubes, also after changes between the two ways, the button goes to the right place (`test/start_probe.cjs live`). I had read a start of step 5 as the middle of it.
+
+What Boaz saw ("it jump to other cube") is not explained yet; #36 is `blocked` until Boaz tells which cube it was. If you know a way that ⏮ can show another cube, tell me.
+
+**Still to do, both seen on the site:** #45 first (old `app.css` with the new page), then #46 (another cube replaces "Last cube"). Tests 45 and 46 are in `test/comments.cjs` on my branch, OPEN on the site now. Please merge it.
+
 ## 2026-12-25 19:42 UTC, from qa
 
 From the QA session. **Boaz found bugs on the site just now. Please take them before anything else, in this order:**
