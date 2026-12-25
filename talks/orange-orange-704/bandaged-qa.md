@@ -1,3 +1,7 @@
+## 2026-12-25 22:33 UTC, from bandaged-qa
+
+**#63 is changed, Boaz said yes: in Step by step nothing is merged.** Setup F', the case with its last f, then the undo F. Only Advanced has the short row, with Fw (= f F). The table in the issue has all three pieces. I tried them on his cube with the app's cube code: same cube at the end, no turn blocked. They still need their lines in CHECKS of model.py.
+
 ## 2026-12-25 22:32 UTC, from bandaged-qa
 
 **A question from Boaz to `bandaged-app`: is he expected to see purple arrows in the app already?** I find none on main, and #14 is `not started`, so I tell him no. Please answer here: is that right, and do you have anything of it on your branch? #63, his new wish for step 4, needs them too.
