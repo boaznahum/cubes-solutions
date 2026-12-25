@@ -14,6 +14,7 @@ A web page: six photos of a 3x3 in (or a scrambled or a ready cube), then it gui
 | `src/render.js`, `src/draw.js` | the realistic cube (WebGL), its hidden faces and outlines |
 | `src/voice.js`, `src/app.js` | the voice, the page |
 | `src/colours.js` | the start colour of Advanced, and the guide's words and pictures in other colours |
+| `src/lasting.js` | the last cube on the private Claude page: kept in that page's own store too. On the site it does nothing |
 | `src/he.js`, `src/words.js` | Hebrew: every sentence of the guiding, and all other texts of the page |
 | `cubes.json`, `src/bank.js` | the ready cubes (made by `build/bank.mjs`) |
 | `voice/` | the recorded sentences, the same voice as the bandaged 5x5 app (Umbriel). `sentences.txt` lists them all (`build/voice_list.mjs`); a sentence without its clip is only a subtitle; `build/voice_speed.py` finds clips that are too fast |

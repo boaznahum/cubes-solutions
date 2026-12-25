@@ -11,6 +11,7 @@ import { SAY, STAGES, held, history, holding, matters, script } from './guide.js
 import { back as inColour, betterStart, startOf } from './colours.js';
 import { Voice } from './voice.js';
 import { about, ready } from './bank.js';
+import { keepLasting, openLasting } from './lasting.js';
 import { T, page as words, turnPage } from './words.js';
 
 const $ = id => document.getElementById(id), KEEP = 'beginner-3x3', HEBREW = location.search === '?he', SCREENS = ['photos', 'bank', 'mix', 'corners', 'which', 'check', 'lost', 'guide'];
@@ -155,7 +156,7 @@ const lookOf = s => JSON.stringify([s.title, s.after.colours]);
 // The last cube, and the last one from photos, which another cube must not wipe out. Some browsers keep nothing for a page: then at least until it is closed.
 const OWN = KEEP + '-photos', memory = {};
 const kept = (key = KEEP) => { let t = memory[key]; try { t = localStorage.getItem(key) || t; } catch { /* not allowed here */ } try { const k = JSON.parse(t); return k && k.parts ? k : null; } catch { return null; } };
-const keep = () => { const t = JSON.stringify({ parts, from, at, look: lookOf(steps[at]), sound: voice.on }); for (const key of from === 'photos' ? [KEEP, OWN] : [KEEP]) { memory[key] = t; try { localStorage.setItem(key, t); } catch { /* not allowed here */ } } };
+const keep = () => { const t = JSON.stringify({ parts, from, at, look: lookOf(steps[at]), sound: voice.on, time: Date.now() }); for (const key of from === 'photos' ? [KEEP, OWN] : [KEEP]) { keepLasting(key, t); memory[key] = t; try { localStorage.setItem(key, t); } catch { /* not allowed here */ } } };
 const first = (colours, way, cut = 0) => ({ colours, way, base: startOf(new Cube(colours), way), open: null, cut });
 /** Advanced, and at step i more is done of another colour: a new start there. */
 const anew = i => { const s = steps[i]; if (betterStart(s.cube, s.base, s.stage)) { const p = first(s.cube.colours, 'advanced', i); parts = [...parts.filter(x => x.cut < i), p]; build(); return true; } return false; };
@@ -281,3 +282,4 @@ language(spoken);
 for (const [id, key] of [['resume', KEEP], ['own', OWN]]) $(id).onclick = () => { const k = kept(key); if (!k) return; voice.on = k.sound; begin(null, k.from, k); };
 if (kept()?.from === 'photos' && !kept(OWN)) try { localStorage.setItem(OWN, localStorage.getItem(KEEP)); } catch { /* not allowed here */ }      // kept before there was a second place
 screen('photos');
+openLasting([KEEP, OWN], (key, t) => { const old = kept(key); let k = null; try { k = JSON.parse(t); } catch { return; } if (!k || old && (old.time || 0) >= (k.time || 0)) return; memory[key] = t; try { localStorage.setItem(key, t); } catch { /* not allowed here */ } offer(); });

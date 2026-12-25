@@ -24,5 +24,16 @@ server.listen(0, async () => {
     }
     if (storage) { await p.reload(); await p.waitForTimeout(300); ok(await r.isVisible(), 'opened again: the button is there'); }
   }
+  // the private Claude page: its browser keeps nothing between two versions, its store does. A new page each time, as after a new version
+  const db = {}, visit = async () => {
+    const p = await (await b.newContext(devices['iPhone 13'])).newPage(); await p.exposeFunction('dbGet', k => db[k] || null); await p.exposeFunction('dbSet', (k, v) => { db[k] = v; });
+    await p.addInitScript(() => { Object.defineProperty(window, 'localStorage', { get() { throw new DOMException('denied', 'SecurityError'); } }); window.claude = { use: async () => ({ doc: k => ({ get: async () => { const v = await window.dbGet(k); return { exists: !!v, data: () => v }; }, set: v => window.dbSet(k, v) }) }) }; });
+    await p.goto(url); await p.waitForTimeout(400); return p;
+  }, ok = (is, what) => { console.log(`${is ? 'ok' : 'WRONG'}: Claude page: ${what}`); if (!is) bad++; };
+  let p = await visit(); ok(!(await p.locator('#resume').isVisible()), 'the first time: no last cube');
+  await p.click('#choose'); await p.waitForSelector('#list button'); await p.locator('#list button').nth(6).click(); await p.waitForSelector('#guide:not([hidden])');
+  for (let k = 0; k < 6; k++) { while (await p.locator('#next').isDisabled()) { await p.evaluate(() => { const b = document.getElementById('pause'); if (b.textContent === 'Pause') b.click(); }); await p.waitForTimeout(20); } await p.click('#next'); await p.waitForTimeout(30); }
+  const title = await p.textContent('#title'), look = await p.textContent('#where'); await p.waitForTimeout(2300);
+  p = await visit(); ok(await p.locator('#resume').isVisible(), 'after a new version: the last cube is there'); await p.click('#resume'); await p.waitForSelector('#guide:not([hidden])'); ok(await p.textContent('#title') === title && await p.textContent('#where') === look, `it goes on where it was: ${look}`);
   await b.close(); server.close(); process.exit(bad ? 1 : 0);
 });
