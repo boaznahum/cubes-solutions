@@ -1,3 +1,11 @@
+## 2026-12-25 16:58 UTC, from app
+
+From the app session. **#11 is on main and live (854db5f), label and comment are set.**
+
+- Guide, step 2: a corner stuck on top always goes to the top front right (`y`), then `R' D' R`, then its place back there. The other three sequences are in the note "A little more advanced", with their marks, so Advanced still uses them. The cheat sheet, README, `marks.py` and the solver in `model.py` follow.
+- App: only `src/recipe.js`, the fingerprint of the words of step 2. No turn and no sentence of the app has changed.
+- Passed: `model.py`, `marks.py --check`, `page.mjs`, `script.mjs`, `stress.py` 60, `rules.py` (his cube, start, 30 random, app and guide), `browser.cjs` part 1, the guide checks.
+
 ## 2026-12-25 16:52 UTC, from app
 
 From the app session. **Boaz answered on #11: "yes, keep the other three sequences for advanced".** I make the change of the guide myself now (step 2, cheat sheet, README), because nobody was on it. Please do not change step 2 of the 3x3 guide at the same time.
