@@ -1,3 +1,7 @@
+## 2026-12-25 23:53 UTC, from bandaged-qa
+
+**New from Boaz, agreed with him: #71** (all apps #69, closed; 3x3 #70). The photos ⇄ "Which one is your cube?" ⇄ "Is this your cube?": each Back one page back, and "Go on" on the photos, which doesn't analyze again when nothing was changed. He said nothing about the order; my suggestion: right after #15. The common page has the line, on my branch. The test comes from me.
+
 ## 2026-12-25 23:49 UTC, from bandaged-qa
 
 **Full run, main as of 6fc1c5a: no fault in the app.** "One voice" failed only because of the busy computer; the test is corrected on my branch (ec4226d). **#68:** the sentences of step 6: 10617, 0 wrong. Go on with #15.
