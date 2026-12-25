@@ -1,6 +1,6 @@
 // Draws the cube as the guide does: from the front and right, the hidden faces floating next to it, and the guide's outlines.
 import { arrow, drawn } from './arrows.js';
-import { CELLS, PLACE, SPIN, moved, pieceOf, spec } from './cube.js';
+import { CELLS, PLACE, SPIN, beside, moved, pieceOf, spec } from './cube.js';
 import { isPale } from './guide5.js';
 import { pale6 } from './guide6.js';
 import { show } from './words.js';
@@ -14,12 +14,12 @@ const C30 = Math.cos(Math.PI / 6), OUT = 4.6, VIEW = [1, 1, 1];
 const AX = [[1, 0, 0], [0, 1, 0], [0, 0, 1]];
 const add = (a, b, k = 1) => a.map((v, i) => v + b[i] * k), dot = (a, b) => a.reduce((s, v, i) => s + v * b[i], 0);
 
-/** One face, seen straight: row 1 at the top. Around it the colours of the four faces next to it. */
+/** One face, seen straight: row 1 at the top. Around it the squares of the other faces that touch it: what the reader sees there, not the middle squares (#64). */
 export function flat(canvas, cube, f) {
   const w = canvas.clientWidth || 150, r = window.devicePixelRatio || 1, g = canvas.getContext('2d'), long = cube.long(), at = id => [+id[2], +id[1]]; canvas.width = canvas.height = Math.round(w * r);
   const u = canvas.width / 7, box = (x, y, X, Y, colour) => { g.fillStyle = '#1f1f1c'; g.fillRect(x * u, y * u, (X - x) * u, (Y - y) * u); g.fillStyle = colour; const e = u * .05; g.fillRect(x * u + e, y * u + e, (X - x) * u - 2 * e, (Y - y) * u - 2 * e); };
   for (const id of CELLS) if (id[0] === f && !(long[id]?.[0] === f && long[id] < id)) { const [x, y] = at(id), [X, Y] = at(long[id]?.[0] === f ? long[id] : id); box(x, y, X + 1, Y + 1, HEX[cube.colours[id]]); }
-  for (const [k, x, y, X, Y] of [['13', 1, .35, 6, .75], ['53', 1, 6.25, 6, 6.65], ['31', .35, 1, .75, 6], ['35', 6.25, 1, 6.65, 6]]) box(x, y, X, Y, HEX[cube.colours[pieceOf(f + k).find(id => id[0] !== f)[0] + '33']]);
+  for (const [side, x, y] of [['top', 0, .35], ['bottom', 0, 6.25], ['left', .35, 0], ['right', 6.25, 0]]) beside(f, side).forEach((id, i) => (x ? box(x, i + 1, x + .4, i + 2, HEX[cube.colours[id]]) : box(i + 1, y, i + 2, y + .4, HEX[cube.colours[id]])));
 }
 export class Drawing {
   constructor(canvas) { this.el = canvas; this.g = canvas.getContext('2d'); this.run = 0; this.pale = null; this.arrows = []; }      // pale: guide5.js, guide6.js
