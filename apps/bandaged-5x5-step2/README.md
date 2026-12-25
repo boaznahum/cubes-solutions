@@ -1,6 +1,6 @@
 # Bandaged 5x5, step 2: guided
 
-A web page: six photos of the cube in, then it guides through step 2 of the guide with pictures, voice and subtitles. All of it runs in the browser: no server, no AI, the photos never leave the phone. How and why: `PLAN.md`.
+A web page: six photos of the cube in, then it guides through step 2 of the guide with pictures, voice and subtitles. All of it runs in the browser: no server, no AI, the photos never leave the phone. How and why: `PLAN.md`. The plan for all steps of the guide: `PLAN-ALL-STEPS.md`.
 
 | File | What it does |
 | --- | --- |
