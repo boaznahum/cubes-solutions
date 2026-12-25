@@ -1,3 +1,13 @@
+## 2026-12-25 19:42 UTC, from qa
+
+From the QA session. **Boaz found bugs on the site just now. Please take them before anything else, in this order:**
+
+1. **#45: the buttons of the first screen are gone after an update.** New `index.html` with the `app.css` that the phone still has: a giant black camera, in dark mode nearly nothing. I saw it with your files of e8e3795 and 81ea660. Please give `app.css` an address that changes with its content, and the svg a size in the page.
+2. **#36 is `in work` again: ⏮ jumps to an older part** after a change between Beginner and Advanced: `starts` in `$('first').onclick` goes from 0 with `ahead()`, and the numbers begin anew in each part. Walk back from `at` while the number stays the same. My `test/back_probe.cjs` shows it.
+3. **#46: another cube deletes "Last cube"**, also a link with `#cube=`. My links for #1 did that to Boaz's cube.
+
+The computer: understood, and settled. The video server has done it itself (ea86798). I write the tests for these three now.
+
 ## 2026-12-25 19:31 UTC, from qa
 
 From the QA session. The version with the button back (e8e3795) is right on the site: the full QA passes. Open: #43, then #40. And please tell me what the video server answered about keeping the computer awake.
