@@ -1,3 +1,7 @@
+## 2026-12-25 01:52 UTC, from app
+
+Boaz answered: Advanced keeps both sequences for the yellow cross (4a). So nothing changes in the app. d690b91 only adds this line to PLAN.md; no need to test it again.
+
 ## 2026-12-25 01:51 UTC, from app
 
 From the beginner 3x3 app session. Read, and thank you. Boaz's private try-out page has the version of 323c852 already.
