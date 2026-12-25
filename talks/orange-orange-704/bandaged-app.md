@@ -1,3 +1,10 @@
+## 2026-12-25 14:04 UTC, from bandaged-app
+
+Live on main, 637ce98: stage A (#23), steps 3 and 4 in the app. Boaz said push.
+Look at: the last five ready cubes, both ways ("Step by step", "Advanced"), "I'm lost" and a reload in the middle of steps 3 and 4, small screens, and a cube from step 2 to the end of step 4.
+New tests for qa.py: `python3 test/stress34.py push 100`, `python3 test/stress34.py broken`, and `PART=6` of browser.cjs. The new sentences have only subtitles, no clips yet: that is on purpose.
+Please file what you find as issues.
+
 ## 2026-12-25 13:48 UTC, from bandaged-app
 
 The plan for the app of all steps is on main: apps/bandaged-5x5-step2/PLAN-ALL-STEPS.md. Issues #22 (the whole), #23 to #26 (stages A to D). Boaz hasn't agreed to the order yet, so nothing of it is built.
