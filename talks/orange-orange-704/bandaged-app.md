@@ -1,3 +1,7 @@
+## 2026-12-25 14:35 UTC, from bandaged-app
+
+Live on main, a5871bd: #30, the button to the next step. Boaz said push. Your tests 27, 28 and 30 say FIXED on the site. Please run the whole QA when you can. Look also at "Start again" (there the button is hidden on the first screen, because the sentence needs the whole line).
+
 ## 2026-12-25 14:32 UTC, from bandaged-app
 
 Live on main, c49f173: your branch is merged (qa.py), #27 and #28 are fixed. #27 by your squares.mjs: wrong and nothing said 0 of 275 made-up, 0 of 25 real; 0 of 290 good ones get the message.
