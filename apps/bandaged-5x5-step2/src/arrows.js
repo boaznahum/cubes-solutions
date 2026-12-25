@@ -1,7 +1,8 @@
 // The purple arrows before a turn: what it will do, or where the moves of a case take the piece. As in the 3x3 app: thick, tapered, with a white rim.
 // An arrow is a row of points in space; draw.js puts them on the picture. ['turn', move]: the layers go this way, the whole cube too;
 // ['turn', move, at]: the piece on this square goes with its face; ['to', from, to]: from one square to another, over the edge of the cube;
-// ['tile', from, to]: a long tile, from the place where it lies ('F52 F42') to the one where the moves leave it, also on a face that floats next to the cube.
+// ['tile', from, to]: a long tile ('F52 F42') or one square ('F52'), from the place where it lies to the one where the moves leave it, also on a face that floats next to the cube.
+// A fourth word, 'swap': two change places, so each arrow has a wide bow on its own side.
 import { PLACE, SPIN, spec } from './cube.js';
 
 const LIFT = .12, row = f => Array.from({ length: 41 }, (_, i) => f(i / 40)), FLOOR = -4.6;      // FLOOR: so far down the bottom face floats (draw.js)
@@ -25,12 +26,14 @@ function to(a, b) {
   const p = out(a), q = out(b), c = a[0] === 'D' ? [-.9, -1.2, 2.6] : p.map((v, i) => Math.max(v, q[i]) + (i ? .35 : -.35));
   return row(t => p.map((v, i) => v * (1 - t) ** 2 + 2 * c[i] * t * (1 - t) + q[i] * t * t));
 }
-/** The middle of a long tile, where it is drawn; and an even bow between two of them on the picture (right and up as the reader sees them). */
+/** The middle of a long tile or of a square, where it is drawn; and an even bow between two of them on the picture (right and up as the reader sees them). */
 const FLOATS = { L: [FLOOR, 0, 0], B: [0, 0, FLOOR], D: [0, FLOOR, 0] }, dot = (a, b) => a.reduce((s, v, i) => s + v * b[i], 0);
-const middle = tile => { const [a, b] = tile.split(' '); return PLACE[a].map((v, i) => (v + PLACE[b][i]) / 2 + SPIN[a][i] * (.5 + LIFT) + (FLOATS[a[0]] || [0, 0, 0])[i]); };
+const middle = tile => { const [a, b = a] = tile.split(' '); return PLACE[a].map((v, i) => (v + PLACE[b][i]) / 2 + SPIN[a][i] * (.5 + LIFT) + (FLOATS[a[0]] || [0, 0, 0])[i]); };
 const RIGHT = [1, 0, -1].map(v => v / Math.SQRT2), UPWARD = [-1, 2, -1].map(v => v / Math.sqrt(6));
-function tile(a, b) {
-  const [p, q] = [a, b].map(t => { const m = middle(t); return [dot(m, RIGHT), dot(m, UPWARD)]; }), d = [q[0] - p[0], q[1] - p[1]], way = d[0] < 0 ? -1 : 1, c = [(p[0] + q[0]) / 2 - way * d[1] * .22, (p[1] + q[1]) / 2 + way * d[0] * .22];
+/** How far apart they are on the picture. */
+export const far = (a, b) => { const [p, q] = [a, b].map(middle), d = p.map((v, i) => v - q[i]); return Math.hypot(dot(d, RIGHT), dot(d, UPWARD)); };
+function tile(a, b, swap) {
+  const [p, q] = [a, b].map(t => { const m = middle(t); return [dot(m, RIGHT), dot(m, UPWARD)]; }), d = [q[0] - p[0], q[1] - p[1]], way = swap ? .75 : d[0] < 0 ? -.22 : .22, c = [(p[0] + q[0]) / 2 - way * d[1], (p[1] + q[1]) / 2 + way * d[0]];
   return row(t => { const [x, y] = p.map((v, i) => v * (1 - t) ** 2 + 2 * c[i] * t * (1 - t) + q[i] * t * t); return RIGHT.map((r, i) => r * x + UPWARD[i] * y); });
 }
 const KIND = { turn: (move, at) => (spec(move)[0] === 1 ? around(move) : wheel(move, at)), to, tile };
