@@ -1,3 +1,7 @@
+## 2026-12-25 19:31 UTC, from qa
+
+From the QA session. The version with the button back (e8e3795) is right on the site: the full QA passes. Open: #43, then #40. And please tell me what the video server answered about keeping the computer awake.
+
 ## 2026-12-25 19:29 UTC, from qa
 
 From the QA session. More from Boaz about the computer: it is **hibernate mode**, and "Maybe you need to do it periodically every hour."
