@@ -2,15 +2,21 @@
 
     python3 rules.py ROOT               # Boaz's own cube, in both modes. ROOT: a checkout that has apps/beginner-3x3
     python3 rules.py ROOT "R U F2 ..."  # another cube: these moves on the solved cube, yellow on top, blue in front
-    python3 rules.py guide              # the same cube, solved by the guide's model.py: the referee must pass it
+    python3 rules.py ROOT cases         # every case of the white cross, with every colour
+    python3 rules.py ROOT random 200 7  # 200 random cubes, seed 7
+    python3 rules.py guide [...]        # the same cubes, solved by the guide's model.py: the referee must pass them
+    python3 rules.py broken             # is the referee strict? The guide's solutions, spoiled in many ways: each must be caught
 
 The rules are written here once more, by hand, on purpose: nothing is taken from the app, its marks or the guide's page.
 Only the turning of the cube is the guide's model.py.
 """
 import json
+import multiprocessing
 import os
+import random
 import subprocess
 import sys
+from collections import Counter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "..", "..", "guides", "beginner-3x3"))
@@ -37,9 +43,15 @@ TOP, SIDE = ["UF", "UR", "UB", "UL"], ["", "'", "2"]
 is_whole = lambda m: m[0] in "xyz"  # noqa: E731
 
 
+def same(m):
+    """"Turn the layer until ...": the ways to do one such turn, the short one first."""
+    f, k = m[0], {"": 1, "2": 2, "'": 3}[m[1:]]
+    return [[m]] + ([[f] * k] if k > 1 else []) + ([[f + "'"] * (4 - k)] if k < 3 else [])
+
+
 class Referee:
     def __init__(self, st):
-        self.st, self.bad, self.turns = st, [], {}
+        self.st, self.bad, self.turns, self.seen = st, [], {}, set()
 
     def fits(self, at):
         return M.fits(self.st, M.pos(at))
@@ -56,7 +68,12 @@ class Referee:
 
     def judge(self, stage, moves):
         self.turns[stage] = sum(not is_whole(m) for m in moves)
-        getattr(self, stage if stage in ("cross", "sides", "places") else "other")(moves, stage)
+        before = self.st
+        try:
+            getattr(self, stage if stage in ("cross", "sides", "places") else "other")(moves, stage)
+        except StopIteration:                   # no turn makes the first piece fit: an earlier step is not done
+            self.fail(stage, "a step before this one isn't done", moves, "each step starts where the one before is done")
+            self.st = M.run(" ".join(moves), before)
 
     # one edge after the other: what must the reader be told now?
     def cross(self, moves, stage):
@@ -73,6 +90,7 @@ class Referee:
             if front in home:
                 return self.fail(stage, f"{edge} is home already", moves, "turn the whole cube to the next edge")
             say, rules = self.cross_rule(front)
+            self.seen.add(say)
             n = next((len(r) for r in rules if moves[:len(r)] == r), 0)
             if n:
                 self.play(moves[:n])
@@ -101,8 +119,8 @@ class Referee:
             out = [next(m for m in ("", "D", "D'", "D2") if self.look(M.run(m, st), t)[0] == "DF")]
         out = [m for m in out if m]
         at, white = self.look(M.run(" ".join(out), st), t)
-        full = out + CROSS[f"{at} {white}"].split()
-        return say, [full]
+        row = CROSS[f"{at} {white}"].split()
+        return say, [turn + row for turn in (same(out[0]) if at[0] == "D" and out else [out])]
 
     @staticmethod
     def look(st, colours):
@@ -111,13 +129,14 @@ class Referee:
         return at, next(f for f in at if M.col(st, p, M.NORMAL[f]) == "white")
 
     def follow(self, stage, moves, want):
-        """want() -> (where, the row that must come now) or None at the end."""
+        """want() -> (where, the rows of which one must come now) or None at the end."""
         moves = list(moves)
         for _ in range(12):
             now = want(moves)
             if not now:
                 break
-            where, row = now
+            where, rows = now
+            row = next((x for x in rows if moves[:len(x)] == x), rows[0])
             if moves[:len(row)] != row:
                 self.fail(stage, where, moves, " ".join(row))
                 return self.play(moves)
@@ -130,11 +149,11 @@ class Referee:
     def sides(self, moves, stage):
         def want(_):
             if not self.fits("UR"):
-                return "the right edge doesn't fit", [next(m for m in ("U", "U'", "U2") if M.fits(M.run(m, self.st), M.pos("UR")))]
+                return "the right edge doesn't fit", same(next(m for m in ("U", "U'", "U2") if M.fits(M.run(m, self.st), M.pos("UR"))))
             if not self.fits("UB"):
                 left = self.at(M.wanted(self.st, M.pos("UB"))) == "UL"
-                return ("the back's edge is on the left", f"U' {SWAP} U".split()) if left else ("the back's edge is in front", f"{SWAP} U' {SWAP} U".split())
-            return None if self.fits("UL") else ("left and front are swapped", SWAP.split())
+                return ("the back's edge is on the left", [f"U' {SWAP} U".split()]) if left else ("the back's edge is in front", [f"{SWAP} U' {SWAP} U".split()])
+            return None if self.fits("UL") else ("left and front are swapped", [SWAP.split()])
         self.follow(stage, moves, want)
 
     def places(self, moves, stage):
@@ -144,8 +163,8 @@ class Referee:
                 return None
             if home and "UFR" not in home:
                 turn = left[:1] if left and left[0][0] == "y" else ["y"]
-                return "the corner that is in its place isn't at the front right", turn
-            return (f"{len(home)} corner in its place" if home else "no corner in its place"), CYCLE.split()
+                return "the corner that is in its place isn't at the front right", [turn]
+            return (f"{len(home)} corner in its place" if home else "no corner in its place"), [CYCLE.split()]
         self.follow(stage, moves, want)
 
     def other(self, moves, stage):
@@ -190,12 +209,18 @@ def guide(cube):
     return [("the guide", "", out)]
 
 
-def report(cube, way, holding, told):
+def judge(job):
+    cube, way, holding, told = job
     ref = Referee(M.run(f"{cube} {holding}"))
     for stage, moves in told:
         ref.judge(stage, moves)
     if not M.solved(ref.st):
         ref.fail("end", "after the last turn", [], "solved")
+    return ref
+
+
+def report(cube, way, holding, told):
+    ref = judge((cube, way, holding, told))
     print(f"\n{way}: {sum(ref.turns.values())} turns")
     for stage, name in NAMES.items():
         bad = [b for b in ref.bad if b[0] == stage]
@@ -206,9 +231,79 @@ def report(cube, way, holding, told):
     return not ref.bad
 
 
+def many(root, cubes):
+    """Many cubes: how many fail each rule, and the first cube for each kind of failure."""
+    with multiprocessing.Pool() as pool:
+        solved = pool.map(guide, cubes, 4) if root == "guide" else app(root, cubes)
+        jobs = [(c, *w) for c, ways in zip(cubes, solved) for w in ways]
+        refs, good = pool.map(judge, jobs, 4), True
+    for way in dict.fromkeys(j[1] for j in jobs):
+        mine = [(j[0], x) for j, x in zip(jobs, refs) if j[1] == way]
+        print(f"\n{way}: {len(mine)} cubes, {sum(sum(x.turns.values()) for _, x in mine) // len(mine)} turns for one, "
+              f"{len(set().union(*(x.seen for _, x in mine)))} of {len(PLACED)} places of a white edge seen")
+        for stage, name in NAMES.items():
+            bad = [(c, b) for c, x in mine for b in x.bad if b[0] == stage]
+            good = good and not bad
+            print(f"  {'FAILED' if bad else 'passed'}  {name}" + (f": {len({c for c, _ in bad})} cubes" if bad else ""))
+            kinds = Counter(b[1].split(" is at ")[-1] for _, b in bad)
+            for kind, n in kinds.most_common(6):
+                c, (_, where, did, rule) = next(x for x in bad if x[1][1].split(" is at ")[-1] == kind)
+                print(f"          {n} times: {where}\n            told: {did}\n            rule: {rule}\n            cube: {c}")
+    return good
+
+
+# every place and look of a white edge that isn't home: (moves that bring it home)
+PLACED = [d + r for d in ("",) for k, r in CROSS.items() if k[0] != "D"]
+PLACED += [" ".join(m for m in (d, CROSS[k]) if m) for d in ("", "D", "D'", "D2") for k in ("DF D", "DF F")]
+PLACED += [f"{CROSS_TOP[k]} {CROSS[e]}" for k in ("UR", "UB", "UL") for e in ("FR F", "FR R")] + [f"{CROSS_TOP['UF']} {CROSS['FR R']}"]
+
+
+def every_case():
+    """White on top, each colour in front in its turn, the edge taken out to each place."""
+    return [" ".join(["x2", *["y"] * n, M.inverse(row)]) for n in range(4) for row in PLACED]
+
+
+def scrambles(n, seed):
+    rng = random.Random(seed)
+    return [" ".join(rng.choice("UDFBRL") + rng.choice(["", "'", "2"]) for _ in range(30)) for _ in range(n)]
+
+
+# the guide's own solution, with one thing changed. A few change no cube, only the way: these must be caught too
+SWAP_RIGHT = "U " + SWAP + " U'"                                    # a second swap, for front and right
+BACK = "L' U R U' L U R' U'"                                         # the reverse corner sequence
+SPOILS = [("cross", "U' R U", "R' D' R F2 R"), ("cross", "U' R U", "E R E'"), ("cross", "U' R U", "U' R"), ("cross", "U' U'", "U2"), ("cross", "F'", "F"), ("cross", "U2 B U2", "U2 B' U2"),
+          ("cross", "U2 B U2", "R2 U' F' U R2"), ("cross", "U2 B U2", "U' R2 U F'"), ("cross", "U' R' U F'", "F U' R U"), ("cross", "F' U' R U", "F' R' D' R F2"), ("cross", "y", ""),
+          ("corners", "D' R' D R", "R' D' R D R' D' R"), ("middle", "U R U' R' U' F' U F", "R U' R' U' F' U F"), ("up", "F R U R' U' F'", "F R U R' U' R U R' U' F'"),
+          ("sides", f"U' {SWAP} U", SWAP), ("sides", f"U' {SWAP} U", "R' U' R U' R' U2 R"), ("sides", f"{SWAP} U' {SWAP} U", SWAP_RIGHT), ("sides", SWAP, "R U R' U R U2 R'"),
+          ("places", f"{CYCLE} {CYCLE}", BACK), ("places", f"{CYCLE} {CYCLE}", f"{CYCLE} y {CYCLE}"), ("places", CYCLE, BACK), ("places", CYCLE, ""), ("places", CYCLE, " ".join([CYCLE] * 4)),
+          ("twist", "R' D' R D R' D' R D", "R' D' R D"), ("twist", "U'", "")]
+
+
+def broken():
+    cubes, missed = scrambles(60, 3) + every_case()[:len(PLACED)], 0
+    with multiprocessing.Pool() as pool:
+        told = [ways[0][2] for ways in pool.map(guide, cubes, 4)]
+        for stage, was, now in SPOILS:
+            jobs = []
+            for cube, steps in zip(cubes, told):
+                row = f" {' '.join(dict(steps)[stage])} "
+                if f" {was} " in row and len(jobs) < 8:
+                    new = row.replace(f" {was} ", f" {now} ", 1).split()
+                    jobs.append((cube, "", "", [(s, new if s == stage else m) for s, m in steps]))
+            caught = sum(any(b[0] == stage or b[0] == "end" for b in x.bad) for x in pool.map(judge, jobs))
+            ok = jobs and caught == len(jobs)
+            missed += not ok
+            print(f"  {'caught' if ok else 'MISSED'}  {stage}: {was} -> {now or 'left out'}  ({caught} of {len(jobs)})")
+    print("each one is caught" if not missed else f"{missed} not caught")
+    return not missed
+
+
 if __name__ == "__main__":
     if not sys.argv[1:]:
         sys.exit(__doc__)
-    cube = (sys.argv[2:] or [BOAZ])[0]
-    ways = guide(cube) if sys.argv[1] == "guide" else app(sys.argv[1], [cube])[0]
-    sys.exit(0 if all([report(cube, *w) for w in ways]) else 1)
+    root, what = sys.argv[1], sys.argv[2:] or [BOAZ]
+    if root == "broken":
+        sys.exit(0 if broken() else 1)
+    if what[0] in ("cases", "random"):
+        sys.exit(0 if many(root, every_case() if what[0] == "cases" else scrambles(int(what[1]), int(what[2]))) else 1)
+    sys.exit(0 if all([report(what[0], *w) for w in (guide(what[0]) if root == "guide" else app(root, what)[0])]) else 1)
