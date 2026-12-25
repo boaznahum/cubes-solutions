@@ -2,9 +2,9 @@
 
 Boaz, 2026-12-24: "work on bw too, give me the smallest that still looks good"; "No need for 3x3 steps": so steps 2, 3,
 4 and 6 only. He prints in black and white: no colours, a colour is a letter, light grey is what doesn't matter
-(HOW-TO-MAKE-A-GUIDE.md, section 5). Step 2 has a picture for each case and one for its mirror ("I think there missing
-cases in step 2 b&w"; "add the mirror pictures, two pages is ok", 2026-12-25): it is page 1, the other steps are page 2.
-There a case has one picture, before the moves; its mirror is only its moves, under them. Step 2's marks: black = the tile, thick frame = where it goes, ring = must be free too, black ring
+(HOW-TO-MAKE-A-GUIDE.md, section 5). A picture for each case, before the moves, and one for its mirror ("I think there
+missing cases in step 2 b&w"; "add the mirror pictures, two pages is ok"; "add the mirrors for steps 3 and 6 too",
+2026-12-25). Step 2 is page 1, the other steps are page 2. Step 2's marks: black = the tile, thick frame = where it goes, ring = must be free too, black ring
 filled = a tile stands there, cross = no tile exactly there.
 
 Moves and checks come from model.py's tables and algs.json, so the sheet can't drift from the guide.
@@ -25,7 +25,7 @@ import figures as F  # noqa: E402
 import model as M  # noqa: E402
 
 OUT = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else GUIDE
-VERSION = "1225bw4"                 # in the page's picture links: a new one when the pictures change
+VERSION = "1225bw5"                 # in the page's picture links: a new one when the pictures change
 S = 20                              # one sticker, in the pictures' own units
 D = 4.75                            # how far out a hidden face floats
 SHADE = {(0, 1, 0): "#f3f3f3", (0, 0, 1): "#e6e6e6", (1, 0, 0): "#d9d9d9"}
@@ -166,11 +166,14 @@ def lines(moves, longest=19):
     return "<br>".join(f"<code>{' '.join(part)}</code>" for part in (mv[:k], mv[k:]) if part)
 
 
-def figure(num, title, moves, img, mirror=None, room=False):
-    """Number and name, the moves, their mirror, the picture."""
-    code = lines(moves)
-    m = f'<p class="mi">mirror {lines(mirror)}</p>' if mirror else '<p class="mi">&nbsp;<br>&nbsp;</p>' if room else ""     # room: its neighbours have a mirror
-    return (f'<figure><p class="t">{f"<b>{num}</b> " if num else ""}{title}</p><p class="mv">{code}</p>{m}{img}</figure>')
+def figure(num, title, *shown):
+    """Number and name, then the moves over their picture; for a case with its mirror: both, side by side."""
+    return (f'<figure class="both"><p class="t">{f"<b>{num}</b> " if num else ""}{title}</p>'
+            + "".join(f'<div><p class="mv">{lines(mv, 17)}</p>{img}</div>' for mv, img in shown) + "</figure>")
+
+
+def flip(p):
+    return -p[0], p[1], p[2]
 
 
 # ---- step 2
@@ -239,8 +242,7 @@ def step2():
         checks = algs[cid]["conditions"]["check"]
         assert marks(checks, slot, -1) == marks(algs[mid]["conditions"]["check"], slot), f"{mid} is not the mirror of {cid}"
         short = title.split(",")[0] + (", nothing to check" if len(checks) == 1 else "")
-        out.append(f'<figure class="pair"><p class="t"><b>{num}</b> {short}</p>'
-                   + "".join(f'<div><p class="mv">{lines(mv, 17)}</p>{img}</div>' for mv, img in both) + "</figure>")
+        out.append(figure(num, short, *both))
     return out
 
 
@@ -254,7 +256,7 @@ def tile_end(w, low=False):
 CENTRES = [(0, 2, 0), (0, 0, 2), (2, 0, 0), (-2, 0, 0), (0, 0, -2)]
 
 
-def swap(name, title, seq, pairs, bends, mirror=None, low=()):
+def swap(name, title, seq, pairs, bends, low=()):
     before, _ = F.swap_states(seq)
     wings = [F.place_wing(*pl) for pr in pairs for pl in pr]
     p = Pic([n for n, c in (("left", "L"), ("back", "B")) if any(pl[0] == c for pr in pairs for pl in pr)])
@@ -262,16 +264,21 @@ def swap(name, title, seq, pairs, bends, mirror=None, low=()):
     p.letters(before, CENTRES + tiles, bold=tiles, high=[(w, q) for w, q in tiles if M.tile_place(w) in low])
     for (a, b), bend in zip(pairs, bends):
         p.arrow(tile_end(F.place_wing(*a), a in low), tile_end(F.place_wing(*b), b in low), bend, both=True, cut=(0.3, 0.3))
-    return figure("", title, seq, p.save(name, f"{title}. {seq}. The two long tiles swap."), mirror)
+    return seq, p.save(name, f"{title}. {seq}. The two long tiles swap.")
 
 
 def step3():
     k2, double = next(iter(M.STEP4_DOUBLE.items()))
-    s4, sw = M.STEP4, M.STEP4_SWAP
-    return [swap("s3-double.svg", "Two swaps at once", double, list(M.STEP4_DOUBLE_SWAP[k2]), (3.2, 3.2)),
-            swap("s3-fb.svg", "Front ↔ back", s4["left: front and back"], [sw["left: front and back"]], (4.5,), s4["right: front and back"]),
-            swap("s3-fl.svg", "Front ↔ side", s4["left: front and left face"], [sw["left: front and left face"]], (1.5,),
-                 s4["right: front and right face"], low=[("L", "L")])]
+
+    def one(name, key, title, bend, low=()):
+        return swap(name, title, M.STEP4[key], [M.STEP4_SWAP[key]], (bend,), low)
+    for a, b in (("left: front and back", "right: front and back"), ("left: front and left face", "right: front and right face")):
+        assert {flip(F.place_wing(*pl)) for pl in M.STEP4_SWAP[a]} == {F.place_wing(*pl) for pl in M.STEP4_SWAP[b]}, b
+    fb, fs = "Front ↔ back", "Front ↔ side"
+    return [figure("", "Two swaps at once", swap("s3-double.svg", "Two swaps at once", double, list(M.STEP4_DOUBLE_SWAP[k2]), (3.2, 3.2))),
+            figure("", fb, one("s3-fb.svg", "left: front and back", fb, 4.5), one("s3-fb-m.svg", "right: front and back", fb, 4.5)),
+            figure("", fs, one("s3-fl.svg", "left: front and left face", fs, 1.5, [("L", "L")]),
+                   one("s3-fl-m.svg", "right: front and right face", fs, 1.5))]
 
 
 # ---- steps 4 and 6
@@ -293,21 +300,26 @@ def step4():
         p.goal((tgt,))
         a = pt(src, (0, -1, 0) if white else (0, 0, 1))
         p.arrow(a, pt(tgt, (0, 1, 0)), {"x-row4-R": 0.8, "t-row4": 1.0}.get(name, -0.9))
-        out.append(figure("", say[name], seq, p.save(f"s4-{name}.svg", f"{say[name]}: the yellow centre goes to the framed top spot. {seq}.")))
+        out.append(figure("", say[name], (seq, p.save(f"s4-{name}.svg", f"{say[name]}: the yellow centre goes to the framed top spot. {seq}."))))
     return out
 
 
 def step6a():
-    (_, src, tgt, seq), (_, _, _, mirror) = M.STEP5B
-    p = Pic()
-    p.letters(M.run(M.invert(seq), F.S5B), CENTRES[1:3] + [src], bold=[(src,)])
-    p.goal((tgt,))
-    p.arrow(pt(src, (0, 0, 1)), pt(tgt, (0, 0, 1)), -1.1)
-    return [figure("6a", "To the right", seq, p.save("s6a.svg", f"An edge half on top goes to the right. {seq}."), mirror)]
+    (_, src, tgt, _), (_, msrc, mtgt, _) = M.STEP5B
+    assert (flip(src), flip(tgt)) == (msrc, mtgt)
+    shown = []
+    for name, (way, a, b, seq), bend in zip(("s6a.svg", "s6a-m.svg"), M.STEP5B, (-1.1, 1.1)):
+        p = Pic()
+        p.letters(M.run(M.invert(seq), F.S5B), CENTRES[1:3] + [a], bold=[(a,)])
+        p.goal((b,))
+        p.arrow(pt(a, (0, 0, 1)), pt(b, (0, 0, 1)), bend)
+        shown.append((seq, p.save(name, f"An edge half on top goes to the {way}. {seq}.")))
+    return [figure("6a", "To the right, to the left", *shown)]
 
 
-def circle(p, cyc, norm, src):
-    """A 3-cycle: the piece you want dashed, the other two dotted, all bowed outward."""
+def circle(p, cyc, norm, src, bows=None):
+    """A 3-cycle: the piece you want dashed, the other two dotted, all bowed outward. bows: how far each arrow bows, from
+    src on, for three spots that are nearly on one line in the drawing."""
     at = {k: pt(q, norm(q)) for k, q in ((k, k) for k in cyc)}
     cx, cy = (sum(v[i] for v in at.values()) / 3 for i in (0, 1))
     for a, b in sorted(cyc.items(), key=lambda kv: kv[0] == src):
@@ -315,10 +327,13 @@ def circle(p, cyc, norm, src):
         ln = math.hypot(x1 - x0, y1 - y0)
         side = ((x0 + x1) / 2 - cx) * (y1 - y0) - ((y0 + y1) / 2 - cy) * (x1 - x0)
         k = 1.7 if ln < 2.6 * S else 0.9
-        p.arrow(at[a], at[b], math.copysign(k, side), dotted=a != src, cut=(0.5 if a != src else 0.85, 0.5))
+        corner = a == src and ln < 1.9 * S                       # to the next edge, round the corner: a wider bow
+        bend = bows[0 if a == src else 1 if a == cyc[src] else 2] if bows else math.copysign(3.0 if corner else k, side)
+        p.arrow(at[a], at[b], bend, dotted=a != src, cut=(0.7 if corner else 0.5 if a != src else 0.85, 0.5))
 
 
-def white_half(fname, title, setup, seq, times, src, tgt, base, mirror):
+def white_half(fname, title, setup, seq, times, src, tgt, base):
+    """(moves, picture) and where each half goes."""
     moves = M.step5c_moves(seq, times, setup)
     before = M.run(M.invert(moves), base)
     ps, pt_ = M.SLOT5C[src], M.SLOT5C[tgt]
@@ -327,37 +342,50 @@ def white_half(fname, title, setup, seq, times, src, tgt, base, mirror):
     p.letters(before, CENTRES[1:3] + [ps], bold=[(ps,)])
     p.goal((pt_,))
     circle(p, cyc, lambda q: (0, 1, 0), ps)
-    return figure("6b", title, moves, p.save(fname, f"{title}. {moves}."), mirror)
+    return (moves, p.save(fname, f"{title}. {moves}.")), (ps, pt_, cyc)
+
+
+def reflected(way):
+    ps, pg, cyc = way
+    return flip(ps), flip(pg), {flip(a): flip(b) for a, b in cyc.items()}
 
 
 def step6b():
-    by = {r[0]: r for r in M.STEP5C}
+    first = {r[0]: ("",) + r[1:] for r in M.STEP5C}
+    last = {r[0]: r[1:] for r in M.STEP5C_LAST}
     out = []
-    for k, title in (("A", "White on top"), ("B", "White on top"), ("A2", "White on the side"), ("B2", "White on the side")):
-        (_, seq, n, src, tgt), (_, mseq, mn, _, _) = by[k], by[k[0] + "'" + k[1:]]
-        out.append(white_half(f"s6b-{k}.svg", title, "", seq, n, src, tgt, F.S5B, M.step5c_moves(mseq, mn)))
-    last, by = [], {r[0]: r for r in M.STEP5C_LAST}
-    for k, title in (("S", "White on top"), ("S2", "White on the side")):
-        (_, setup, seq, n, src, tgt), (_, mset, mseq, mn, _, _) = by[k], by[k[0] + "'" + k[1:]]
-        last.append(white_half(f"s6b-{k}.svg", title, setup, seq, n, src, tgt, M.run("y", F.S5B), M.step5c_moves(mseq, mn, mset)))
-    return out, last
+    for table, base, keys in ((first, F.S5B, ("A", "B", "A2", "B2")), (last, M.run("y", F.S5B), ("S", "S2"))):
+        out.append([])
+        for k in keys:
+            title = ("Last two edges, w" if table is last else "W") + ("hite on the side" if k.endswith("2") else "hite on top")
+            a, way = white_half(f"s6b-{k}.svg", title, *table[k], base)
+            b, back = white_half(f"s6b-{k}-m.svg", title, *table[k[0] + "'" + k[1:]], base)
+            assert reflected(way) == back, k
+            out[-1].append(figure("6b", title, a, b))
+    return out
 
 
 def step6c():
-    by, out = {r[0]: r for r in M.STEP5D}, []
+    by, done, out = {r[0]: r for r in M.STEP5D}, M.where(F.S5B), []
     for k, title in (("x", "X, row 2"), ("t row 3", "T, row 3"), ("t row 2", "T, row 2")):
-        _, tgt, src, seq = by[k]
-        before = M.run(M.invert(seq), F.S5B)
-        ps, pg = M.SPOT5D[src], M.SPOT5D[tgt]
-        diff = {q for q in M.POSITIONS if any(before[i] != F.S5B[i] for i in M.PIECE_ST[q])}
-        home = {v: h for h, v in M.where(before).items()}
-        done = M.where(F.S5B)
-        p = Pic()
-        p.letters(before, CENTRES[1:3] + [ps], bold=[(ps,)])
-        p.goal((pg,))
-        circle(p, {q: done[home[q]] for q in diff}, lambda q: (0, 0, 1) if q[2] == 2 else (0, 1, 0), ps)
-        mirror = by.get(k + " mirror")
-        out.append(figure("6c", title, seq, p.save(f"s6c-{k.replace(' ', '-')}.svg", f"{title}. {seq}."), mirror and mirror[3], room=True))
+        shown, ways = [], []
+        for key, end in ((k, ""), (k + " mirror", "-m")):
+            if key not in by:
+                continue
+            _, tgt, src, seq = by[key]
+            before = M.run(M.invert(seq), F.S5B)
+            ps, pg = M.SPOT5D[src], M.SPOT5D[tgt]
+            diff = {q for q in M.POSITIONS if any(before[i] != F.S5B[i] for i in M.PIECE_ST[q])}
+            home = {v: h for h, v in M.where(before).items()}
+            cyc = {q: done[home[q]] for q in diff}
+            p = Pic()
+            p.letters(before, CENTRES[1:3] + [ps], bold=[(ps,)])
+            p.goal((pg,))
+            circle(p, cyc, lambda q: (0, 0, 1) if q[2] == 2 else (0, 1, 0), ps, (-0.5, -3.6, -2.2) if key == "t row 3 mirror" else None)
+            shown.append((seq, p.save(f"s6c-{k.replace(' ', '-')}{end}.svg", f"{title}. {seq}.")))
+            ways.append((ps, pg, cyc))
+        assert len(ways) == 1 or reflected(ways[0]) == ways[1], k
+        out.append(figure("6c", title, *shown))
     return out
 
 
@@ -380,38 +408,37 @@ PAGE = """<!doctype html>
   .bw h2 { display: inline; margin: 0 5px 0 0; padding: 0; border: 0; font-size: 1.05rem; }
   .bw section { line-height: 1.4; }
   .bw .say { display: inline; font-size: .9rem; }
-  .bw .row { display: flex; flex-wrap: wrap; justify-content: space-around; gap: 10px 14px; margin-top: 6px; }
-  .bw .part { margin-top: 6px; }
+  .bw .row { display: flex; flex-wrap: wrap; justify-content: space-around; align-items: flex-start; gap: 10px 14px; margin-top: 6px; }
+  .bw .part { flex: 1 1 16rem; }
+  .bw .part p { margin: 0 0 6px; font-size: .9rem; }
   .bw figure { margin: 0; text-align: center; }
   .bw figure p { margin: 0; font-size: .85rem; line-height: 1.3; }
   .bw figure .t b { font-size: 1.15em; }
   .bw figure .mv code { font-weight: 700; font-size: .95rem; }
-  .bw figure .mi code { font-size: .8rem; }
   .bw code { background: none; padding: 0; white-space: nowrap; color: inherit; }
   .bw img { display: block; width: calc(var(--w) * var(--u)); height: auto; margin: 3px auto 0; background: #fff; }
-  .bw .pair { display: grid; grid-template-columns: auto auto; justify-content: center; gap: 0 14px; }
-  .bw .pair .t { grid-column: 1 / -1; }
+  .bw .both { display: grid; grid-template-columns: auto auto; justify-content: center; align-content: start; gap: 0 14px; }
+  .bw .both .t { grid-column: 1 / -1; }
   .bw .s2 { --u: min(11px, 2.5vw); }
   .bw .key { display: inline-block; box-sizing: border-box; width: .5em; height: .95em; border: 2px solid currentColor; vertical-align: -.12em; }
-  .bw .key.t { background: currentColor; }
+  .bw .key.t { border-width: .5em .3em; }   /* no background: phones don't print it */
   @media print {
     .bw { color: #000; }
     body.cheat .bw h1 { font-size: 11pt; margin: 0 0 .8mm; }
     .bw section { margin-top: 1.2mm; padding-top: .4mm; border-top-width: 1pt; font-size: 7.6pt; line-height: 1.22; }
-    .bw .part { margin-top: .6mm; }
+    .bw .part { flex: 1 1 0; margin-top: 3mm; } .bw .part p { margin: 0 0 1.5mm; font-size: 7.6pt; }
     .bw h2 { font-size: 9.5pt; }
     .bw .say { font-size: 7.6pt; }
     .bw .row { gap: 1mm 1.5mm; margin-top: .8mm; flex-wrap: nowrap; }
-    .bw .two { break-before: page; }
-    .bw .s2 { --u: 2.05mm; } .bw .s2 .row { margin-top: 1.8mm; }
-    .bw .pair { gap: 0 3mm; }
-    .bw .s34 { --u: 2.8mm; }
-    .bw .s6 { --u: 2.8mm; }
-    .bw .key { border-width: 1px; width: .55em; }
+    .bw .two section, .bw .row { break-inside: avoid; }   /* no forced page break: an iPhone then loses the last page */
+    .bw .s2 { --u: 1.85mm; } .bw .s2 .row { margin-top: 1.4mm; }
+    .bw .both { gap: 0 3mm; }
+    .bw .s34 { --u: 1.8mm; }
+    .bw .s6 { --u: 1.8mm; }
+    .bw .key { width: .55em; } .bw .key:not(.t) { border-width: 1px; }
     .bw figure { break-inside: avoid; }
     .bw figure p { font-size: 7pt; line-height: 1.2; }
     .bw figure .mv code { font-size: 8pt; }
-    .bw .over .mi { margin: 0 -6mm; } .bw figure .mi code { font-size: 7pt; }
     .bw img { margin-top: .4mm; }
   }
 </style>
@@ -428,7 +455,7 @@ PAGE = """<!doctype html>
   <div class="two s34">
   <section>
     <h2>3. Long tiles home</h2><p class="say">Yellow on top. A tile on the wrong face: <code>y</code> until it or its place is in front (same side of the centre). First look for two at once.</p>
-    <div class="row over">@S3@</div>
+    <div class="row">@S3@</div>
   </section>
   <section>
     <h2>4. Yellow centres</h2><p class="say"><code>Uw</code> until the framed spot isn't yellow. X row 4 left: <code>F'</code> … <code>F</code>. T row 3 left: <code>F'</code> … <code>F</code>, right: <code>F</code> … <code>F'</code>. End: line up.</p>
@@ -438,8 +465,11 @@ PAGE = """<!doctype html>
   <section class="s6">
     <h2>6. Small pieces</h2><p class="say">Yellow at the bottom, white on top. <b>6a. Side edges:</b> a half without white on top: <code>U</code> until its side matches the centre, that face in front. Its top colour says right or left. None on top: a wrong side half front right, the moves once. <b>6b. White edges,</b> front, then back (<code>y2</code>): a half of the front edge in a side edge, as in a picture.</p>
     <div class="row">@S6@</div>
-    <div class="part"><p class="say"><b>6b, the last two edges:</b> <code>y</code>: in front and behind, a good half at the back (if not, <code>y2</code>). All 4 wrong: do one, look again. Two halves swapped: <code>u</code>, then 6a and 6b again. <b>6c. Last centres:</b> a top piece of the front's colour, <code>U</code> to the spot shown, the moves. Next face: <code>y</code>. End: <code>U</code> to line up.</p></div>
+    <div class="row">@S6S@
+    <div class="part"><p><b>6b, the last two edges:</b> <code>y</code>: in front and behind, a good half at the back (if not, <code>y2</code>). All 4 wrong: do one, look again. Two halves swapped: <code>u</code>, then 6a and 6b again.</p>
+    <p><b>6c. Last centres:</b> a top piece of the front's colour, <code>U</code> to the spot shown, the moves. Next face: <code>y</code>. End: <code>U</code> to line up.</p></div></div>
     <div class="row">@S6L@</div>
+    <div class="row">@S6C@</div>
   </section>
 </main>
 <script src="../assets/zoom.js"></script>
@@ -454,7 +484,7 @@ def main():
     page = PAGE
     rows = (s2[:2], s2[2:4], s2[4:6], s2[6:8], s2[8:])
     s2 = ['<div class="row">' + "\n".join(x) + "</div>" for x in rows]
-    for key, figs in (("S2", s2), ("S3", s3), ("S4", s4), ("S6", s6a + b1), ("S6L", b2 + s6c)):
+    for key, figs in (("S2", s2), ("S3", s3), ("S4", s4), ("S6", s6a + b1[:2]), ("S6S", b1[2:]), ("S6L", b2), ("S6C", s6c)):
         page = page.replace(f"@{key}@", "\n".join(figs))
     with open(os.path.join(OUT, "cheat-sheet-bw.html"), "w") as f:
         f.write(page)

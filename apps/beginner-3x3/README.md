@@ -81,10 +81,12 @@ NODE_PATH=$(npm root -g) node test/update.cjs [COMMIT]            # after a new 
 NODE_PATH=$(npm root -g) node test/one_voice.cjs                  # only the recorded voice, never the phone's own, also when the clips come late or never
 NODE_PATH=$(npm root -g) node test/start.cjs [OUTDIR]             # Advanced starts from what is done already, Beginner from white
 NODE_PATH=$(npm root -g) node test/hebrew_page.cjs [OUTDIR]       # the page in Hebrew: right to left, nothing left in English, every sentence has room
-NODE_PATH=$(npm root -g) node test/arrows.cjs [OUTDIR]            # the arrows come before the first turn and are gone when it begins, in both modes (script.mjs: they are true)
+NODE_PATH=$(npm root -g) node test/arrows.cjs [OUTDIR]            # the arrows come before the first turn and are gone when it begins, in both modes (script.mjs: they are true) (about 100 s: run it alone)
 NODE_PATH=$(npm root -g) node build/arrows.cjs OUTDIR [NAME]      # pictures of all the arrows, as the app draws them
-NODE_PATH=$(npm root -g) node test/comments.cjs [live] [issues]      # Boaz's comments (the GitHub issues): FIXED or OPEN, one test for each issue
+NODE_PATH=$(npm root -g) node test/comments.cjs [live] [issues] [NUMBER ...]      # Boaz's comments (the GitHub issues): FIXED or OPEN, one test for each issue
 python3 test/photos.py DIR faces > FACES.json && node test/stickers.mjs FACES.json      # stickers in wrong places are announced, and no good cube is blamed; half a minute (FACES.json: about ten)
+NODE_PATH=$(npm root -g) node test/light.cjs DIR/black [OUTDIR]   # photos in very different light: a good cube that is blamed hears that the light may be the reason
+NODE_PATH=$(npm root -g) node test/fast.cjs [OUTDIR]              # fast forward: the rest of a row of moves, silent, three times as fast
 NODE_PATH=$(npm root -g) node test/skip.cjs [OUTDIR]              # the button to the next of the six steps, in both ways, on five screens
 NODE_PATH=$(npm root -g) node test/sound.cjs [OUTDIR]             # the speaker at the top: off at once, the step goes on, the choice holds; the language in the middle; the camera button on phones
 NODE_PATH=$(npm root -g) node test/photo_sets.cjs DIR [live]      # the sets of photos through the whole page: the right cube, or no false one
