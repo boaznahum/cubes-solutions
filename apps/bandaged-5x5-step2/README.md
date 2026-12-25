@@ -33,6 +33,7 @@ A web page: six photos of the cube in, then it guides through steps 2 to 6 of th
 - **A reload goes on with the cube,** at the same step, and waits for Next. The address carries it after `#` (`cube=`), so it works also where the browser keeps nothing. That part of an address is not sent to the server. Opened again without it: the first screen, with "Go on with your last cube".
 - **After a push** a browser may still hold old files (GitHub Pages: 10 minutes), and old and new ones together don't start: no button, so the cube looked forgotten. `index.html` first asks for the newest of each file, then starts the app. A new file in `src/` must be imported as `from './name.js'`, or the loader doesn't see it (`test/update.cjs` tells).
 - "Which one is your cube?" comes before it when the photos fit more than one cube (`fits` in `src/assemble.js`): one face at a time, at most four pictures. The app never chooses.
+- "Advanced" and "Step by step" in the middle of a case: if it has been turned already, the case is finished as it began, and the other way begins with the next one. The cube on the page is always the one in the hand.
 - "Save" on "Is this your cube?" puts the cube in "My cubes" before it is started. A colour put right afterwards changes that cube, it doesn't make a second one.
 - Kept in the browser (`src/mine.js`): `bandaged-step2`, the last cube, and `bandaged-step2-cubes`, the list of "My cubes". A change of what is stored must still open a cube of the version before.
 

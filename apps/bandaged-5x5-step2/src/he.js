@@ -117,6 +117,7 @@ export const EXACT = {
   'Back to the photos': 'חזרה לתמונות',
   // photos
   'Put the four dots on the corners of the face': 'שימו את ארבע הנקודות על פינות הפאה', 'Remove photo': 'הסרת התמונה', Done: 'סיום', Found: 'נמצאה', 'Tap: show the corners': 'לחצו וסמנו את הפינות',
+  'Waiting for your photos…': 'ממתינים לתמונות שלכם…',
   'Tap the red photos and show me the corners.': 'לחצו על התמונות האדומות וסמנו את הפינות.', 'There are more than six photos. Tap the extra ones and remove them.': 'יש יותר משש תמונות. לחצו על המיותרות והסירו אותן.',
   "The six photos don't fit together. Take them again: straight above, sharp, without a strong shadow or reflection. Don't turn any layer between photos.": 'שש התמונות לא מתאימות זו לזו. צלמו אותן שוב: ישר מלמעלה, חד, בלי צל חזק או השתקפות. אל תסובבו שום שכבה בין התמונות.',
   "In these photos the yellow layer isn't done yet: the picture shows what I read. Finish step 1 first, then take new photos. If the picture is wrong, tap the wrong squares.": 'בתמונות האלה השכבה הצהובה עוד לא גמורה: הציור מראה מה נקרא מהן. סיימו קודם את שלב 1, ואז צלמו שוב. אם הציור לא נכון, געו בריבועים הלא נכונים.',
@@ -192,6 +193,7 @@ export const PATTERNS = [
   [/^Reading photo (\d+) of (\d+)…$/, (_, a, b) => `קוראים תמונה ${a} מתוך ${b}…`],
   [/^Photo (\d+): (.*)$/, (t, _, n, rest) => `תמונה ${n}: ${t(rest)}`],
   [/^Look straight at the (\w+) face, with the (\w+) face at the bottom\. Tap the picture that looks the same\.$/, (_, a, b) => `הסתכלו ישר על הפאה ${FACE[a]}, כשהפאה ${FACE[b]} למטה. לחצו על התמונה שנראית אותו דבר.`], [/^Picture (\d)$/, (_, n) => `תמונה ${n}`],
+  [/^(Advanced|Step by step): after this case$/, (_, w) => `${w === 'Advanced' ? 'מתקדמים' : 'צעד אחר צעד'}: אחרי המקרה הזה`],
   [/^Two photos show the (.*?) face, and the (.*?) face is missing\. The middle square tells which face it is\. Remove one and add the other\.$/, (_, a, b) => `יש שתי תמונות של הפאה ${faces(a)}, וחסרה הפאה ${faces(b)}. הריבוע האמצעי מראה איזו פאה זו. הסירו תמונה אחת והוסיפו את החסרה.`],
   [/^(?:Now|(\d+) turns? back)(?:, just after (\S+)|(, the cube you started with))?\.$/, (_, n, m, start) => `${!n ? 'עכשיו' : n === '1' ? 'סיבוב אחד אחורה' : `${n} סיבובים אחורה`}${m ? `, מיד אחרי ${m}` : start ? ', הקובייה שהתחלתם איתה' : ''}.`],
 ];

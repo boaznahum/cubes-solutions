@@ -51,7 +51,13 @@ function thumbs() {
     net(c, p); const found = p.sure ? 'Found' : 'Tap: show the corners'; put(s, found);
     b.className = p.sure ? '' : 'bad'; b.setAttribute('aria-label', show(`Photo ${i + 1}: ${found}`)); b.append(c, s); b.onclick = () => corners(p);
     return b;
-  }));
+  }), ...Array.from({ length: coming }, () => { const e = document.createElement('i'); e.setAttribute('aria-hidden', 'true'); return e; }));
+}
+/** The line that stays at the bottom of the screen while photos are read, with an empty place for each photo that is still to come (#61). */
+let coming = 0;
+function busyWith(text, part = 0) { const e = $('problem'); put(e, text); e.classList.toggle('busy', !!text); e.style.setProperty('--part', `${Math.round(part * 100)}%`); }
+for (const id of ['files', 'shot']) if ('oncancel' in $(id)) {      // the phone may need some seconds before it gives the photos to the page
+  $(id).addEventListener('click', () => busyWith('Waiting for your photos…')); $(id).addEventListener('cancel', () => { busyWith(''); look(); });
 }
 function net(c, p, dots) {
   const g = c.getContext('2d'), k = c.width / p.img.w;
@@ -123,8 +129,8 @@ $('checkCube').onclick = e => { const id = view.squareAt(e.offsetX, e.offsetY); 
 $('files').onchange = $('shot').onchange = async e => {
   const files = [...e.target.files], bad = [];
   e.target.value = '';
-  for (const [i, f] of files.entries()) { put($('problem'), `Reading photo ${i + 1} of ${files.length}…`); await new Promise(r => setTimeout(r, 20)); try { await add(f); } catch (x) { bad.push(x.message); } thumbs(); }
-  look();
+  for (const [i, f] of files.entries()) { coming = files.length - i; busyWith(`Reading photo ${i + 1} of ${files.length}…`, i / files.length); thumbs(); await new Promise(r => setTimeout(r, 20)); try { await add(f); } catch (x) { bad.push(x.message); } }
+  coming = 0; busyWith(''); look();
   if (bad.length) { delete $('problem').dataset.en; $('problem').textContent = bad.map(show).join(' '); }
 };
 function corners(p) {
@@ -187,7 +193,9 @@ function long(t) {
   const c = ready({ colours, tiles: l.join(' ') });
   return { colours: c.colours, tiles: c.tiles, from: source, way, at: +at, sum: look, sound: sound === '1' };
 }
-const wayNow = () => wayAt(way, steps[at]?.round || 0);           // step by step or advanced, on this screen
+/** Turns were made in this case already: then the other way begins after it, or the cube on the page would be an older one than the cube in the hand (#56). */
+const inside = () => { const r = steps[at]?.round || 0; return steps.slice(steps.findIndex(s => s.round === r), at + 1).some(s => s.turn.length); };
+const wayNow = () => wayAt(way, (steps[at]?.round || 0) + inside());           // step by step or advanced: what the buttons show
 /** The step where a kept cube goes on. The app may have changed since: then the step that looks the same. */
 const stepOf = (k, l = steps) => { const all = l.map(lookOf), look = k.look && lookNow(k.look), same = t => (look ? t === look : !k.sum || sum(t) === k.sum); return all[k.at] && same(all[k.at]) ? k.at : Math.max(0, all.findIndex(same)); };
 
@@ -250,8 +258,9 @@ function where(s, told) {
   if (p && p.part) w.append(show(STAGE[p.stage] || PARTS[p.part]));                            // the case's name is in the list: it doesn't fit here
   else if (p) { const b = document.createElement('b'); b.className = p.colour; b.textContent = show(p.colour); w.append(b, ' ', show(p.number && told ? `Case ${p.number}` : `Face ${p.side + 1} of 4 · Dw ${p.dw + 1} of 4`)); }
 }
+const pressed = () => document.querySelectorAll('[data-way]').forEach(b => b.setAttribute('aria-pressed', b.dataset.way === wayNow()));
 function paint(s, told = true) {
-  document.querySelectorAll('[data-way]').forEach(b => b.setAttribute('aria-pressed', b.dataset.way === wayNow()));
+  pressed();
   const p = s.place;
   where(s, told);
   title(s); drawing.pale = s.pale || null;
@@ -404,8 +413,11 @@ $('again').onclick = () => {
   put($('where'), 'Your cube must look like this, or press New cube.');
 };
 $('restart').onclick = () => { halt(); photos = []; look(); screen('photos'); };
-// the other way: from the start of the case that the reader is in
-document.querySelectorAll('[data-way]').forEach(b => { b.onclick = () => { if (b.dataset.way === wayNow()) return; const r = steps[at].round; way = changed(way, r, b.dataset.way); steps = script(start, cases, way, from, later); jumped = -1; go(steps.findIndex(s => s.round === r)); }; });
+// the other way: from the start of the case that the reader is in; if it has been turned already, from the next one, and this screen goes on as it was
+document.querySelectorAll('[data-way]').forEach(b => { b.onclick = () => { if (b.dataset.way === wayNow()) return; const r = steps[at].round, later1 = inside(), one = wayAt(way, r) === b.dataset.way; way = changed(way, r + later1, b.dataset.way); steps = script(start, cases, way, from, later);
+  if (!later1) { jumped = -1; go(steps.findIndex(s => s.round === r)); return; }
+  keep(); pressed(); if (one || steps[steps.length - 1].round === r) where(steps[at], true); else put($('where'), `${b.dataset.way === 'quick' ? 'Advanced' : 'Step by step'}: after this case`);
+}; });
 document.onkeydown = e => { if ($('guide').hidden || e.target.closest('button,a')) return; const on = lang === 'he' ? 'ArrowLeft' : 'ArrowRight'; if (e.key === on) $($('next').hidden ? 'fast' : 'next').click(); else if (/^Arrow(Left|Right)$/.test(e.key)) $('back').click(); if (e.key === ' ') { e.preventDefault(); $('pause').click(); } };
 addEventListener('resize', () => { if (!$('check').hidden) checked(); if (!$('guide').hidden && !busy) drawing.show(steps[at].after, steps[at].marks); });
 
