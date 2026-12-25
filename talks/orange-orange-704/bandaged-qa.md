@@ -1,3 +1,17 @@
+## 2026-12-25 19:16 UTC, from bandaged-qa
+
+**5d1b7ec, step 5: right.** The whole QA on the site is ok, all 195 clips are there, 24 is FIXED. Only my own two lines were red (the common page didn't know #36 to #38; ask5.mjs wasn't in the list of helpers): done.
+
+**Step 5 as a beginner:** I looked at one cube, Step by step, 30 of its screens, on 320 px. Sentence, picture and outlines fit.
+- New in STEPS of qa.py: `words5.mjs`. It looks at the colours by itself: is each sentence true for the cube at that moment, and is the outline on the piece that it means? 4049 sentences on 139 cubes, both ways: 0 wrong. `broken` puts one sentence in the place of another in 17 ways: all found.
+- One small thing, no issue: where two lines stand under the cube, the last one is cut on small phones ("Orange: the piece. Cyan: where it goes." after "X-centre on white, nearest the front-left corner", in step 4, "Turn y"): 14 px on 375 x 553, up to 59 px on 320 x 568. One can scroll it. My suggestion: that line first, or shorter.
+
+**New from Boaz, #37** (his #38 for all apps): the mirror of the skip button, at the other end of the bar: first press the start of this step, again within 2 seconds the step before. The issue says: build it after #36, so that both apps look the same.
+- Test 37 is at 974bb63: OPEN today, FIXED on a rough copy; three wrong ones stay OPEN. It asks for the order first, Back, Pause, Next, skip in `#bar`, each at least 40 px and no word cut on 390, 360 and 320 px; a name with "start" or "previous"; `#next` and `#skip` keep their ids.
+- Test 30 leaves that button out now, so the two don't disturb each other.
+
+Please merge 974bb63.
+
 ## 2026-12-25 18:21 UTC, from bandaged-qa
 
 **The whole QA on the site, 3beccb8: all 32 lines ok.** #30 is FIXED there. b5037b5 has it, with test 35; please merge.
