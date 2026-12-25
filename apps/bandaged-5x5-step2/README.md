@@ -14,6 +14,12 @@ A web page: six photos of the cube in, then it guides through step 2 of the guid
 | `cubes.json`, `src/bank.js` | the ready cubes to choose from (made by `build/bank.py`: add a cube there); the app solves them live |
 | `voice/sentences.txt` | every sentence, for the recorded voice (made by `build/voice_list.mjs`). A sentence without a clip is only a subtitle, never the phone's own voice, so make the clips before an update. Clips that aren't used any more stay for one update |
 
+## A reload
+
+- **A reload goes on with the cube,** at the same step, and waits for Next. The address carries it after `#` (`cube=`), so it works also where the browser keeps nothing. That part of an address is not sent to the server. Opened again without it: the first screen, with "Go on with your last cube".
+- **After a push** a browser may still hold old files (GitHub Pages: 10 minutes), and old and new ones together don't start: no button, so the cube looked forgotten. `index.html` first asks for the newest of each file, then starts the app. A new file in `src/` must be imported as `from './name.js'`, or the loader doesn't see it (`test/update.cjs` tells).
+- Kept in the browser: `bandaged-step2`. A change of what is stored must still open a cube of the version before.
+
 ## Tests
 
 ```
@@ -25,13 +31,14 @@ python3 test/stress.py SEED N OUT.txt     # the solution on N random cubes; a re
 python3 test/stress.py broken             # is that test strict? Spoiled pages must be caught
 python3 test/photos.py DIR or six photos  # the photo reader (DIR: from tools/bandaged-5x5/video/tap_page_photos.py)
 NODE_PATH=$(npm root -g) node test/browser.cjs [OUTDIR] [six photos]     # the whole page, phone size (PART=1..5: a part)
+NODE_PATH=$(npm root -g) node test/update.cjs [COMMIT]                   # after a push: a browser with the old files still starts, with the cube at the same step
 NODE_PATH=$(npm root -g) node test/one_voice.cjs [OUTDIR]                # only the recorded voice: the list of clips late, slow, never there, or with holes
 NODE_PATH=$(npm root -g) node test/list.cjs [OUTDIR]                     # seven screen sizes: the newest case is always seen above the buttons
 NODE_PATH=$(npm root -g) node test/turning.cjs SHEET.png [CUBE] [CASE]    # a sheet of pictures: the orange outline while a case is turned (both counted from 0)
 node test/light.mjs [six photos, raw]      # the same photos in other light: warm, cold, dark, bright
 ```
 
-GitHub runs all but the last five after every change of the guide or the app (`.github/workflows/bandaged-5x5-step2-app.yml`).
+GitHub runs all but the last six after every change of the guide or the app (`.github/workflows/bandaged-5x5-step2-app.yml`).
 
 ## When step 2 changes
 

@@ -72,6 +72,18 @@
     <p class="quiet"><button class="link" id="sound"></button></p>
   </section>
 </main>
-<script type="module" src="src/app.js"></script>
+<script type="module">
+// A browser may keep each file for 10 minutes: after an update a page of new and old files doesn't work. So first ask for the newest of each (one that hasn't changed isn't sent again).
+const text = (f, cache) => fetch(f, { cache }).then(r => { if (!r.ok) throw new Error(f); return r.text(); }), seen = new Set();
+const newest = async f => { if (seen.has(f)) return; seen.add(f); const t = await text(f, 'no-cache'); await Promise.all([...t.matchAll(/ from '\.\/(\w+\.js)'/g)].map(m => newest('src/' + m[1]))); };
+const changed = async f => { const was = await text(f, 'force-cache'); return was !== await text(f, 'no-cache'); };      // this page itself and its looks: they are here already, so open it again
+let tapped = null; const early = e => { tapped = e.target.closest('button') || tapped; }, files = document.getElementById('files'); document.addEventListener('click', early);      // a tap before the app has started counts too
+try {
+  const [again] = await Promise.race([Promise.all([Promise.all([changed(location.href.split('#')[0]), changed('app.css')]).then(l => l.some(Boolean)), newest('src/app.js')]), new Promise((_, no) => setTimeout(no, 6000))]);
+  if (again && !history.state?.again) { history.replaceState({ again: true }, ''); location.reload(); await new Promise(() => {}); }      // once; the app clears this mark
+} catch { /* no connection: go on with what there is */ }
+await import('./src/app.js');
+document.removeEventListener('click', early); if (files.files.length) files.dispatchEvent(new Event('change')); else tapped?.click();
+</script>
 </body>
 </html>

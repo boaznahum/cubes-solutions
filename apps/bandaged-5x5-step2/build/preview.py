@@ -25,6 +25,11 @@ def change(name, pairs):
 change("src/app.js", [("fetch('../../guides/bandaged-5x5/index.html'", "fetch('step2.txt'"), ("../../guides/", SITE)])
 change("index.html", [('<link rel="icon" href="../../guides/bandaged-5x5/img/icon.svg" type="image/svg+xml">\n', '<meta name="claude:search" content="A phone page that reads a bandaged 5x5 cube from six photos and guides the reader through step 2 of its guide, move by move, with a drawn cube, a voice and subtitles.">\n'),
                       ("../../guides/assets/style.css", "style.css"), ("../../guides/", SITE)])
+# the private page is served whole, one version at a time: no loader that asks for the newest files
+page = os.path.join(OUT, "index.html")
+text = open(page, encoding="utf-8").read()
+i = text.index('<script type="module">')
+open(page, "w", encoding="utf-8").write(text[:i] + '<script type="module" src="src/app.js">' + text[text.index("</script>", i):])
 index = json.load(open(os.path.join(APP, "voice/index.json"), encoding="utf-8"))
 for text, f in index.items():
     mp3 = subprocess.run(["ffmpeg", "-v", "error", "-i", os.path.join(APP, "voice", f), "-b:a", "48k", "-f", "mp3", "-"], check=True, capture_output=True).stdout

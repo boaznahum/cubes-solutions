@@ -7,11 +7,11 @@ import { history, SAY, script } from './guide.js';
 import { Cube, moved } from './cube.js';
 import { Drawing } from './draw.js';
 import { Voice } from './voice.js';
-import { about, ready } from './bank.js';
+import { about, packed, ready } from './bank.js';
 
 const $ = id => document.getElementById(id), KEEP = 'bandaged-step2';
 const SCREENS = ['photos', 'bank', 'corners', 'check', 'lost', 'guide'];
-const screen = name => { SCREENS.forEach(s => { $(s).hidden = s !== name; }); $('tools').hidden = name !== 'guide'; $('guideStep').hidden = name === 'guide'; $('resume').hidden = !kept(); const full = name === 'guide' || name === 'lost'; $('name').hidden = full; document.querySelector('main').classList.toggle('guiding', full); scrollTo(0, 0); };
+const screen = name => { if (name === 'photos') address(''); SCREENS.forEach(s => { $(s).hidden = s !== name; }); $('tools').hidden = name !== 'guide'; $('guideStep').hidden = name === 'guide'; $('resume').hidden = !kept(); const full = name === 'guide' || name === 'lost'; $('name').hidden = full; document.querySelector('main').classList.toggle('guiding', full); scrollTo(0, 0); };
 const say = t => { $('notice').textContent = t; $('notice').hidden = !t; };
 
 // ---- the guide's page: the only place the cases come from
@@ -113,17 +113,32 @@ $('yes').onclick = () => begin(read.yellow ? read.cube : yellowDone(read.cube));
 const drawing = new Drawing($('cube')), voice = new Voice(t => { $('subtitle').textContent = t; });
 voice.load('voice/index.json');
 let start = null, from = 'photos', steps = [], at = 0, way = 'learn', busy = false;
-const lookOf = s => JSON.stringify([s.title, s.after.colours]);
+const lookOf = s => `${s.title} ${packed(s.after)}`;
+/** A cube that was kept before 2026-12-25 has all squares by name. */
+const lookNow = t => { try { const [title, c] = JSON.parse(t); return `${title} ${packed({ colours: c })}`; } catch { return t; } };
 const kept = () => { try { return JSON.parse(localStorage.getItem(KEEP)); } catch { return null; } };
-const keep = () => { try { localStorage.setItem(KEEP, JSON.stringify({ colours: start.colours, tiles: start.tiles, from, way, at, look: lookOf(steps[at]), sound: voice.on })); } catch { /* private window */ } };
+const keep = () => { try { localStorage.setItem(KEEP, JSON.stringify({ colours: start.colours, tiles: start.tiles, from, way, at, look: lookOf(steps[at]), sound: voice.on })); } catch { /* private window */ } address('cube=' + short()); };
+// The page's address carries the cube too (after #: it is never sent anywhere), so that a reload goes on with it, also where the browser keeps nothing.
+const address = t => { try { window.history.replaceState(null, '', location.pathname + location.search + (t && '#' + t)); } catch { /* not allowed here */ } };
+const sum = t => { let h = 0; for (const c of t) h = h * 31 + c.charCodeAt(0) | 0; return (h >>> 0).toString(36); };
+const short = () => [from, way, at, sum(lookOf(steps[at])), voice.on ? 1 : 0, packed(start), start.tiles.map(t => t.join('-')).join('.')].join(';');
+function long(t) {
+  const [source, way, at, look, sound, colours, tiles] = t.split(';'), l = (tiles || '').split('.');
+  if (!['photos', 'bank'].includes(source) || !['learn', 'quick'].includes(way) || !/^[WYBRGO]{150}$/.test(colours) || !l.every(t => /^([FRBLUD])[1-5]{2}-\1[1-5]{2}$/.test(t))) return null;
+  const c = ready({ colours, tiles: l.join(' ') });
+  return { colours: c.colours, tiles: c.tiles, from: source, way, at: +at, sum: look, sound: sound === '1' };
+}
+/** The step where a kept cube goes on. The app may have changed since: then the step that looks the same. */
+const stepOf = k => { const all = steps.map(lookOf), look = k.look && lookNow(k.look), same = t => (look ? t === look : sum(t) === k.sum); return all[k.at] && same(all[k.at]) ? k.at : Math.max(0, all.findIndex(same)); };
 
-async function begin(cube, source = 'photos', last = null) {
-  voice.unlock();
+/** last: a kept cube, to go on with. still: after a reload; the page may not play a sound before a tap. */
+async function begin(cube, source = 'photos', last = null, still = false) {
+  if (still) addEventListener('click', () => voice.unlock(), { once: true, capture: true }); else voice.unlock();
   await page;
   if (!cases) return;
-  start = cube; from = source; steps = script(start, cases, way, from); at = 0;
-  if (last) { const same = steps.map(lookOf); at = same[last.at] === last.look ? last.at : Math.max(0, same.indexOf(last.look)); }      // the app may have changed since
-  screen('guide'); go(at);
+  start = cube; from = source; steps = script(start, cases, way, from); at = last ? stepOf(last) : 0;
+  screen('guide');
+  if (still) { keep(); halt(); $('subtitle').textContent = 'Press Next to go on.'; } else go(at);
 }
 /** The line at the top: the colour, and the case that fits (told: it has been said) or the hold. */
 function where(s, told) {
@@ -251,6 +266,9 @@ document.querySelectorAll('[data-way]').forEach(b => { b.onclick = () => { if (b
 document.onkeydown = e => { if ($('guide').hidden || e.target.closest('button,a')) return; if (e.key === 'ArrowRight') $('next').click(); if (e.key === 'ArrowLeft') $('back').click(); if (e.key === ' ') { e.preventDefault(); $('pause').click(); } };
 addEventListener('resize', () => { if (!$('guide').hidden && !busy) drawing.show(steps[at].after, steps[at].marks); });
 
-// opened again: always the first screen, with a button for the cube that was being solved
-$('resume').onclick = () => { const k = kept(); if (!k) return; way = k.way; voice.on = k.sound; begin(new Cube(k.colours, k.tiles), k.from, k); };
+// Opened again: the first screen, with a button for the cube that was being solved. A reload, or an address with a cube: that cube, where it was.
+const given = location.hash;
+const goOn = (k, still) => { way = k.way; voice.on = k.sound; return begin(new Cube(k.colours, k.tiles), k.from, k, still); };
+$('resume').onclick = () => { const k = kept(); if (k) goOn(k); };
 screen('photos');
+if (given.startsWith('#cube=')) try { const t = decodeURIComponent(given.slice(6)), k = long(t); if (k) { address('cube=' + t); goOn(k, true).catch(() => screen('photos')); } } catch { /* not a cube */ }

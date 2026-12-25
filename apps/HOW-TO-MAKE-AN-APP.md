@@ -50,7 +50,7 @@ Every line here was a comment of his. Start with them instead of learning them a
 - **Everything on one screen.** The cube, the list and the buttons fit without scrolling, also in a small Safari window (`svh`, not `vh`). The newest line of the list is on top and pushes the older ones down; they stay to scroll to and to tap.
 - **A case's name has the case's colour** in the list.
 - **"I'm lost":** the app can't see the real cube, so it shows how the cube should look, one turn back at a time, until it matches.
-- **Opened again:** always the first screen, with "Go on with your last cube".
+- **Opened again:** always the first screen, with "Go on with your last cube". A reload: the same cube at the same step, waiting for Next.
 - **Ready cubes, from easy to the hardest,** so that one can watch without a cube. Together they use every case.
 
 ## 4. Photos
@@ -106,6 +106,7 @@ The Claude session **`video-creation-hw-server`** runs on his Windows computer a
 
 - Work on the session's branch. When a visible change is ready and tested, ask Boaz with buttons: "Push" or "Not yet". Then push to `main`, and compare the live files with the repository.
 - GitHub Pages lets a phone keep files for 10 minutes. Tell him to reload after that, and never let new code meet an old list (section 5).
+- **After a push a reload can mix old and new files,** and then the app stops before it shows anything, so the cube looks forgotten. From the start: the loader at the end of `index.html` asks for the newest of each file before it starts the app, and the address carries the cube and the step after `#`, so a reload goes on there. Copy `test/update.cjs`; its new version must rename something that the old `app.js` uses, or the test shows nothing.
 - If the branch also holds something he hasn't approved, take only the approved commit to `main` (`git worktree`, `git cherry-pick`).
 - His comments come one by one. A clear one: fix it, test it, ask to push. "Discuss, don't fix" means only talk. A question gets a short answer first.
 - Keep the plan with his answers and reviews in the app's `PLAN.md`, and how to change it in its `README.md`.
