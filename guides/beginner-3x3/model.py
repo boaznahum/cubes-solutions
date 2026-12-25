@@ -209,7 +209,7 @@ class Solver:
     def bring_up(self, colour):
         n = face_normal_with(self.st, colour)
         self.play({(0, 1, 0): "", (0, -1, 0): "x2", (0, 0, 1): "x", (0, 0, -1): "x'",
-                   (1, 0, 0): "z", (-1, 0, 0): "z'"}[n])
+                   (1, 0, 0): "z'", (-1, 0, 0): "z"}[n])
 
     # -- step 1: white cross, white up --
     def cross(self):
