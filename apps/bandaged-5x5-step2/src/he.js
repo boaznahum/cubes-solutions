@@ -117,6 +117,7 @@ export const EXACT = {
   'Back to the photos': 'חזרה לתמונות',
   // photos
   'Put the four dots on the corners of the face': 'שימו את ארבע הנקודות על פינות הפאה', 'Remove photo': 'הסרת התמונה', Done: 'סיום', Found: 'נמצאה', 'Tap: show the corners': 'לחצו וסמנו את הפינות',
+  'Waiting for your photos…': 'ממתינים לתמונות שלכם…',
   'Tap the red photos and show me the corners.': 'לחצו על התמונות האדומות וסמנו את הפינות.', 'There are more than six photos. Tap the extra ones and remove them.': 'יש יותר משש תמונות. לחצו על המיותרות והסירו אותן.',
   "The six photos don't fit together. Take them again: straight above, sharp, without a strong shadow or reflection. Don't turn any layer between photos.": 'שש התמונות לא מתאימות זו לזו. צלמו אותן שוב: ישר מלמעלה, חד, בלי צל חזק או השתקפות. אל תסובבו שום שכבה בין התמונות.',
   "In these photos the yellow layer isn't done yet: the picture shows what I read. Finish step 1 first, then take new photos. If the picture is wrong, tap the wrong squares.": 'בתמונות האלה השכבה הצהובה עוד לא גמורה: הציור מראה מה נקרא מהן. סיימו קודם את שלב 1, ואז צלמו שוב. אם הציור לא נכון, געו בריבועים הלא נכונים.',

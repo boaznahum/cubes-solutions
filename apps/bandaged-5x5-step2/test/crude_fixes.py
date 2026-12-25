@@ -26,13 +26,12 @@ FIX = {
   return { squares, joins };""")],
     22: [("src/app.js", "$('yes').hidden = $('save').hidden = open1", "$('yes').hidden = false"), ("src/guide.js", "  while (downOf(cube).length) {", SOLVED + "  steps.push({ round: 0, lines: [], marks: [], acts: ['Solved.'], turn: [], cube: cube.copy(), after: cube.copy(), title: 'Solved', end: true }); return steps;\n  while (!start.blocked && downOf(cube).length) {")],
 }
-FIX[61] = [("app.css", "#bar button { padding-inline: .3rem; }", "#bar button { padding-inline: .3rem; } #problem:not(:empty) { position: fixed; bottom: 0; left: 0; right: 0; margin: 0; padding: 1rem; background: #fff; }")]
 FIX[26] = FIX[22]
 
 # Changed in a wrong way: the test must still say OPEN
 GO = "if (to) { jumped = to.i; go(to.i); }"
 ROUGH = {
-    "61, only while it reads": [("src/app.js", "put($('problem'), `Reading photo ${i + 1} of ${files.length}…`);", "put($('problem'), `Reading photo ${i + 1} of ${files.length}…`); $('problem').style.cssText = 'position: fixed; bottom: 0; background: #fff'; if (i === files.length - 1) setTimeout(() => { $('problem').style.cssText = ''; }, 0);")],
+    "61, only while it reads": [("app.css", "#problem:not(:empty) { position: sticky;", "#problem.busy { position: sticky;")],
     "53, the long tiles don't count": [("src/assemble.js", "return pieces(col) + t.bad + strangers(col, t.tiles).length; }", "return pieces(col) + t.bad; }")],
     "53, never asks": [("src/app.js", "if (!f) { done(cube); return; }", "if (f || !f) { done(cube); return; }")],
     "49, all of it again in the other way": [("src/app.js", "way = changed(way, r + later1, b.dataset.way);", "way = b.dataset.way;")],
