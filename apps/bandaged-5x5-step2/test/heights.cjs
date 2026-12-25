@@ -1,0 +1,22 @@
+// The cube never moves (issue 32): how high is every title and every sentence on each screen? The line above the cube must keep one height.
+//   NODE_PATH=$(npm root -g) node test/heights.cjs
+const { devices } = require('playwright'), { open, ready } = require('./site.cjs');
+const SIZES = [[320, 568], [360, 700], [375, 547], [390, 664], [393, 480], [440, 796], [844, 390], [1200, 800]];
+(async () => {
+  const site = await open(); let bad = 0;
+  await Promise.all(SIZES.flatMap(([width, height]) => ['', '?he'].map(async query => {
+    const p = await site.page(query, { ...devices['iPhone 13'], viewport: { width, height } }); if (query) { await p.click('.crumb .lang'); await p.waitForTimeout(200); } await ready(p, 0); await p.click('#pause');
+    const got = await p.evaluate(async () => {
+      const load = f => import(new URL('src/' + f, location.href.split(/[?#]/)[0]).href), { script } = await load('guide.js'), { ready } = await load('bank.js'), { readPage, readLater } = await load('page.js'), { show } = await load('words.js'), $ = id => document.getElementById(id);
+      const html = await (await fetch('../../guides/bandaged-5x5/index.html')).text(), { cases } = readPage(html), later = readLater(html, await (await fetch('../../guides/bandaged-5x5/algs.json')).json()), titles = new Map(), says = new Set();
+      for (const c of await (await fetch('cubes.json')).json()) for (const way of ['learn', 'quick']) for (const s of script(ready(c), cases, way, 'photos', later)) { titles.set(s.sequence ? s.sequence.join(' ') : s.title, !!s.big); for (const a of s.acts) if (a.say || typeof a === 'string') says.add(a.say || a); for (const t of s.tries || []) t.say.forEach(x => says.add(x)); }
+      const h = $('title'), t = $('subtitle'), top = () => Math.round($('cube').getBoundingClientRect().top + scrollY), at = {}; let small = 99; const note = (k, what) => { (at[k] = at[k] || []).push(what); };
+      t.textContent = 'x'; for (const [x, big] of titles) { h.className = big ? 'big' : ''; h.textContent = big ? x : show(x); h.style.width = '99%'; await new Promise(r => requestAnimationFrame(() => setTimeout(r, 0))); h.style.width = ''; await new Promise(r => requestAnimationFrame(() => setTimeout(r, 0))); note(top(), x); if (h.scrollWidth > h.clientWidth) note('too wide', x); small = Math.min(small, parseFloat(getComputedStyle(h).fontSize)); }
+      h.className = ''; h.textContent = 'x'; note(`smallest letters ${small}px`, ''); for (const x of says) { t.textContent = show(x); note(top(), x); if (t.scrollHeight > t.clientHeight + 2) note('too high', x); }
+      return at;
+    });
+    const k = Object.keys(got).sort((a, b) => got[b].length - got[a].length), ok = k.filter(x => !/small/.test(x)).length === 1; if (!ok) bad++;
+    console.log(`${ok ? 'ok' : 'WRONG'}: ${width}x${height} ${query}: ${k.map(x => `${x}: ${got[x].length}${got[x].length < 40 && k.indexOf(x) ? ` ("${got[x].slice(0, 2).join('", "')}")` : ''}`).join(' | ')}`.slice(0, 420));
+  })));
+  await site.close(); process.exit(bad ? 1 : 0);
+})().catch(e => { console.error(e); process.exit(2); });
