@@ -26,11 +26,20 @@ FIX = {
   return { squares, joins };""")],
     22: [("src/app.js", "$('yes').hidden = open1", "$('yes').hidden = false"), ("src/guide.js", "  while (downOf(cube).length) {", SOLVED + "  steps.push({ round: 0, lines: [], marks: [], acts: ['Solved.'], turn: [], cube: cube.copy(), after: cube.copy(), title: 'Solved', end: true }); return steps;\n  while (!start.blocked && downOf(cube).length) {")],
 }
+SAVE = """  $('yes').hidden = open1; $('save').hidden = open1;
+  const own = mine.list().find(x => JSON.stringify(x.colours) === JSON.stringify(read.cube.colours) || ['F', 'R', 'B', 'L', 'U', 'D'].every(f => [1, 2, 3, 4, 5].every(r => [1, 2, 3, 4, 5].every(c => x.colours[f + r + c] === read.cube.colours[f + r + c]))));
+  $('save').textContent = own ? '\u2705' : lang === 'he' ? '\u05e9\u05de\u05d9\u05e8\u05d4' : 'Save'; $('save').setAttribute('aria-label', own ? (lang === 'he' ? '\u05e0\u05e9\u05de\u05e8' : 'Saved') : $('save').textContent);
+  $('save').onclick = () => { const form = document.createElement('form'), f = document.createElement('input'), [ok, no] = ['OK', 'Cancel'].map(t => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; return b; }), row = $('yes').parentNode;
+    f.type = 'text'; f.value = own?.name || 'Cube'; form.append(f, ok, no); row.hidden = true; row.style.display = 'none'; row.after(form); const back = () => { form.remove(); row.hidden = false; row.style.display = ''; checked(); };
+    no.onclick = back; ok.onclick = () => { mine.call({ colours: read.cube.colours, tiles: read.cube.tiles, from: 'photos', way, at: 0, look: null, sound: voice.on }, f.value); back(); }; };"""
+FIX[52] = [("index.html", '<button id="no">No, back to the photos</button>', '<button id="no">Back to the photos</button><button id="save">Save</button>'), ("src/app.js", "  $('yes').hidden = open1;", SAVE), ("app.css", "#bar button { ", "#check .row button { flex: 1 1 0; min-width: 0; padding: .2rem; font-size: 15px; } #bar button { ")]
 FIX[26] = FIX[22]
 
 # Changed in a wrong way: the test must still say OPEN
 GO = "if (to) { jumped = to.i; go(to.i); }"
 ROUGH = {
+    "52, Cancel saves too": [FIX[52][0], ("src/app.js", "  $('yes').hidden = open1;", SAVE.replace("no.onclick = back; ok.onclick = ", "no.onclick = ok.onclick = ")), FIX[52][2]],
+    "52, only until the page is closed": [FIX[52][0], ("src/app.js", "  $('yes').hidden = open1;", SAVE.replace("f.value); back(); }", "f.value); addEventListener('pagehide', () => localStorage.removeItem('bandaged-step2-cubes')); back(); }")), FIX[52][2]],
     "35, only to the end of the step": [("src/app.js", "if (on()) go(i + 1, 0, true); return; }", "hurry(false); }")],
     "35, not faster": [("src/app.js", "drawing.rate = on ? 3 : 1;", "drawing.rate = 1;")],
     "37, never the step before": [("src/app.js", "i = start && (again", "i = false && (again")],
