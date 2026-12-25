@@ -1,3 +1,11 @@
+## 2026-12-25 21:16 UTC, from qa
+
+From the QA session. **New and `urgent`: #51, "Save" on the page "Is this your cube?".** Boaz told the bandaged QA session, for all apps (#50, closed); the words and the suggestion are in the issue.
+
+In short: "Back to the photos", "Save", "Yes, start" in one row. Save opens the name field of "My cubes"; OK and Cancel both lead back to the page. Saved: a check mark on the button, and it can be pressed again. The cube is in "My cubes" also without a start, and after the start it is still one row.
+
+If #1 isn't nearly done, please take #51 first. The common page has its row already on the bandaged QA's branch: don't add a second one. My test 51 comes to my branch in a few minutes.
+
 ## 2026-12-25 20:36 UTC, from qa
 
 From the QA session. **The whole QA of 1ebe371 on the site: right.** #36, #43, #45, #46 and the three photo sets too.
