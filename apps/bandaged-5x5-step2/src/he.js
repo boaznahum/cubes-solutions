@@ -102,8 +102,8 @@ export const EXACT = {
   'The guide could not be read. Check your connection and open the page again.': 'לא ניתן לקרוא את המדריך. בדקו את החיבור לאינטרנט ופתחו את הדף שוב.',
   'The cubes could not be loaded. Check your connection and try again.': 'לא ניתן לטעון את הקוביות. בדקו את החיבור לאינטרנט ונסו שוב.',
   // the first screen
-  'Bandaged 5x5, steps 2 to 4: guided': 'קוביית 5x5 חסומה, שלבים 2 עד 4: הדרכה',
-  'Photograph your bandaged 5x5 and be guided through steps 2 to 4, move by move, with voice and pictures.': 'מצלמים את קוביית ה-5x5 החסומה ומקבלים הדרכה בשלבים 2 עד 4, מהלך אחר מהלך, בקול ובתמונות.',
+  'Bandaged 5x5, steps 2 to 5: guided': 'קוביית 5x5 חסומה, שלבים 2 עד 5: הדרכה',
+  'Photograph your bandaged 5x5 and be guided through steps 2 to 5, move by move, with voice and pictures.': 'מצלמים את קוביית ה-5x5 החסומה ומקבלים הדרכה בשלבים 2 עד 5, מהלך אחר מהלך, בקול ובתמונות.',
   'Take six photos, one of each face, in any order and any way round. Then follow the voice.': 'צלמו שש תמונות, אחת לכל פאה, בכל סדר ובכל כיוון. אחר כך עקבו אחרי הקול.',
   'The yellow layer must be done (': 'השכבה הצהובה צריכה להיות גמורה (', 'step 1': 'שלב 1',
   '). Hold the phone straight above each face. The photos stay on your phone.': '). החזיקו את הטלפון ישר מעל כל פאה. התמונות נשארות בטלפון שלכם.',

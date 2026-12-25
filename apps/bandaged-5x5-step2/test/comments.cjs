@@ -114,7 +114,7 @@ const TESTS = {
   } },
   28: { says: 'the line at the top is cut in step 4', test: async ({ page }) => {      // the ready cube with all seven cases, on a phone, from its first to its last screen
     const p = await page(), n = await p.evaluate(async () => (await (await fetch('cubes.json')).json()).findIndex(c => /all seven/.test(c.name))), cut = new Set(); await ready(p, n); await p.click('[data-way=quick]'); let k = 0;
-    while (++k < 90) { const [t, is] = await p.evaluate(() => { const w = document.getElementById('where'); return [w.textContent, w.scrollWidth > w.clientWidth + 1]; }); if (is) cut.add(t); if (await p.textContent('#title') === 'Step 4 is done') break; await next(p); }
+    while (++k < 160) { const [t, is] = await p.evaluate(() => { const w = document.getElementById('where'); return [w.textContent, w.scrollWidth > w.clientWidth + 1]; }); if (is) cut.add(t); if (await p.textContent('#title') === 'Step 5 is done') break; await next(p); }
     return [!cut.size && k < 90 && !p.errors.length, cut.size ? `cut on an iPhone 13: ${[...cut].join(' | ')}` : `whole on all ${k} screens`];
   } },
   30: { says: 'a button straight to the next step', test: async ({ page }) => {      // both ways, while the page speaks: the start of the next step of the guide (not the next case), and in the last one the end
@@ -126,7 +126,7 @@ const TESTS = {
       const been = [await step()]; let end = false;
       for (let k = 0; k < 8 && !end && await tap(); k++) {
         await p.waitForTimeout(250); const now = await step(), was = await at(), from = been[been.length - 1];
-        if (now <= from) { const e = await toTheEnd(p, null); if (await at() !== was || !done(e.colours)['steps 3 and 4']) return [false, `${way}: from step ${from} it goes to step ${now}, and that is not the end`]; end = true; break; }
+        if (now <= from) { const e = await toTheEnd(p, null); if (await at() !== was || !done(e.colours)['step 5']) return [false, `${way}: from step ${from} it goes to step ${now}, and that is not the end`]; end = true; break; }
         been.push(now); await p.click('#back'); await p.waitForTimeout(250); const before = await step(); await next(p); if (before >= now || await at() !== was) return [false, `${way}: it goes to the middle of step ${now}, not to its start`];
       }
       if (been.length < 2) return [false, 'no button to the next step']; if (!end || p.errors.length) return [false, `${way}: steps ${been.join(', ')}, then not the end ${p.errors.join(' ')}`]; told.push(`${way}: steps ${been.join(', ')}, the end`);
@@ -146,10 +146,10 @@ const TESTS = {
     await p.evaluate(([app, k]) => [...document.querySelectorAll('a')].filter(a => a.href.split(/[?#]/)[0] === app && a.getBoundingClientRect().width > 0)[k].removeAttribute('target'), [app, l.first]);
     await p.getByText(l.all[l.first], { exact: true }).first().click(); await p.waitForSelector('#choose', { timeout: 15000 }); return [true, `"${l.all[l.first]}" opens the app`];
   } },
-  32: { says: 'the cube jumps when the moves come', test: async ({ page }) => {      // through a solve with steps 2 to 4, step by step: the cube keeps its size and place (2 pixels don't count)
+  32: { says: 'the cube jumps when the moves come', test: async ({ page }) => {      // through a solve with steps 2 to 5, step by step: the cube keeps its size and place (2 pixels don't count)
     const p = await page(), at = {}; await ready(p, 6); let k = 0;
-    while (++k < 200) { const [t, h, title] = await p.evaluate(() => { const r = document.getElementById('cube').getBoundingClientRect(); return [Math.round(r.top + scrollY), Math.round(r.height), document.getElementById('title').textContent]; }); at[`${t} high ${h}`] = at[`${t} high ${h}`] || [t, h, title]; if (title === 'Step 4 is done') break; await next(p); }
-    const l = Object.values(at), wide = i => Math.max(...l.map(x => x[i])) - Math.min(...l.map(x => x[i])); return [k > 9 && k < 200 && wide(0) < 3 && wide(1) < 3 && !p.errors.length, `on ${k} screens the cube moves by ${wide(0)} pixels and changes its size by ${wide(1)}; lowest at "${l.sort((a, b) => b[0] - a[0])[0][2]}"`];
+    while (++k < 330) { const [t, h, title] = await p.evaluate(() => { const r = document.getElementById('cube').getBoundingClientRect(); return [Math.round(r.top + scrollY), Math.round(r.height), document.getElementById('title').textContent]; }); at[`${t} high ${h}`] = at[`${t} high ${h}`] || [t, h, title]; if (title === 'Step 5 is done') break; await next(p); }
+    const l = Object.values(at), wide = i => Math.max(...l.map(x => x[i])) - Math.min(...l.map(x => x[i])); return [k > 9 && k < 330 && wide(0) < 3 && wide(1) < 3 && !p.errors.length, `on ${k} screens the cube moves by ${wide(0)} pixels and changes its size by ${wide(1)}; lowest at "${l.sort((a, b) => b[0] - a[0])[0][2]}"`];
   } },
   35: { says: 'fast play sequences', test: async ({ page }) => {      // while a sequence is played, ">>" stands where Next is: a tap plays the rest of it three times as fast, without a word, to its end, also over the steps of one turn each
     const told = [], fast = /fast|forward|>>|»|⏩/i;

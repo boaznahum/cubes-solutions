@@ -1,4 +1,4 @@
-// The rules of steps 2 to 4, read from the guide's page itself: its text (HTML) in, cases out. Nothing is added here.
+// The rules of steps 2 to 5, read from the guide's page itself: its text (HTML) in, cases out. Nothing is added here.
 // Used by the app when it opens (so it follows the page), by the build (data/rules.json) and by the tests.
 
 const plain = s => s.replace(/<[^>]+>/g, '').replace(/&#x27;|&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
