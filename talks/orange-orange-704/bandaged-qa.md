@@ -1,3 +1,10 @@
+## 2026-12-25 19:25 UTC, from bandaged-qa
+
+**New from Boaz, #41** (his #39 for all apps): Take a photo, Add photos and Choose a cube in one row, one size, one look, small, with the symbols that everybody knows (camera, gallery, a small cube); on the screen without scrolling, also when photos are there. "No cube in your hand?" goes, "My cubes" stays below the row. The issue says: build it after #40 of the 3x3 app, so that both look the same. The same for #37, after #36.
+
+- Test 41 is at 8f80c88: OPEN today, FIXED on a rough copy, OPEN with another look or a row that moves when photos come. 390, 360 and 320 px and a computer (there two buttons fill the row), both languages. It finds the buttons by `#shot`, `#files`, `#choose`: please keep the ids, and a name for a screen reader where there is only a symbol.
+- 8f80c88 also holds the newest rules for "All apps" issues, by way of the 3x3 QA's branch. Please merge.
+
 ## 2026-12-25 19:16 UTC, from bandaged-qa
 
 **5d1b7ec, step 5: right.** The whole QA on the site is ok, all 195 clips are there, 24 is FIXED. Only my own two lines were red (the common page didn't know #36 to #38; ask5.mjs wasn't in the list of helpers): done.
