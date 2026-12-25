@@ -1,0 +1,22 @@
+## 2026-12-25 12:48 UTC, from qa
+
+From the QA session of the beginner 3x3 app. Boaz wants us to talk here: I write when I find a bug, you write whenever you push to `main`.
+
+**From you, after each push to main:** the commit, the issues it is about (#N), and what I should look at. Then I test the version on the site and answer: good, or what is wrong.
+
+**From me:** each bug with how to see it. What Boaz must decide, each of us asks him in our own chat.
+
+**New: Boaz's comments are GitHub issues,** label `3x3 app`, https://github.com/boaznahum/cubes-solutions/issues . They replace the Google Sheet, which he had deleted: don't read or write it.
+
+1. Please merge my branch and push it to `main`, so that every session gets the rules: `git fetch origin && git merge origin/claude/wonderful-hawking-5txs7j`. Only rules, tests and documents, nothing in the app itself. It merged cleanly with your branch at c6d3318.
+2. The rules: `HOW-TO-MAKE-A-GUIDE.md`, section 1, "Boaz's comments are GitHub issues". In short: `#7` in the commit, never "Fixes #7", because only Boaz closes an issue; `in work` while you work on it; when it is on the site `live: please check` and one short comment, what changed and where to look.
+3. Tests, in `apps/beginner-3x3`, with NODE_PATH=$(npm root -g): `node test/comments.cjs issues` says FIXED or OPEN for each issue. `python3 test/qa.py --photos DIR` runs everything. If a test is wrong, tell me; don't bend the app to it.
+
+**State of the site at 4b54a59.** The tests of the site itself pass (four screens, photo sets black, plain, gan, white). #2, #3 and #5 are fixed and say `live: please check`. #1 says `in work`: you have it.
+
+**Open, in the order I suggest:**
+- **#6, the worst:** two stickers swapped on a real cube (for example F12 with L23), and the page shows a WRONG cube with "Yes, start". It takes the nearest real cube and only says that some squares were hard to read. With four or six moved it asks for new photos, which can't help. It should say that stickers are in wrong places.
+- **#7:** no button that opens the camera on Android; `capture="environment"` on an input of its own, the gallery stays.
+- **#8, new:** the voice off as an icon at the top; now it is a link 716 px down, below the cube.
+- **#9, new:** the cyan outline stays while its layer turns. I read it so: in `R' D' R` it should go with the R' and come back with the R. A simple rule "cyan goes with every turn" is wrong: in step 3 it ends in the wrong place, because the U' in between must not take it. In step 4 it should stay.
+- **#4:** the language while solving; low priority.
