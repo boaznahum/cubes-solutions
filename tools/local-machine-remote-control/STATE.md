@@ -68,6 +68,9 @@ The 3x3's `make_real_pc.py` takes the sound from `sound/`, `full.py` needs the f
 
 - NVIDIA RTX 5060, 8 GB. RAM 31 GB, 20 GB free with no drawing running (about 5.6 GB free while the 5x5 was drawn). D: 418 GB free.
 - Windows draws the cubes with the card; WSL `Ubuntu-24.04` puts the video together.
+- Never sleeps or hibernates by itself on mains power (Boaz, 2026-12-25; before: sleep after 2 idle hours, hibernate after 3, and then no
+  session could reach the server). The screen still goes off after an hour. Undo: `powercfg /change standby-timeout-ac 120` and
+  `powercfg /change hibernate-timeout-ac 180`.
 - Speed: about 50 pictures a minute for the 5x5; 3 to 5 minutes a part for the 3x3. Step 2 again with all its pictures already
   there: 5 minutes, the short one 4.
 
