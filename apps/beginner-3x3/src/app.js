@@ -14,7 +14,7 @@ import { about, packed, ready } from './bank.js';
 import { keepLasting, openLasting } from './lasting.js';
 import { T, page as words, turnPage } from './words.js';
 
-const $ = id => document.getElementById(id), KEEP = 'beginner-3x3', HEBREW = location.search === '?he', SCREENS = ['photos', 'library', 'bank', 'mix', 'corners', 'which', 'check', 'lost', 'guide'];
+const $ = id => document.getElementById(id), KEEP = 'beginner-3x3', HEBREW = (() => { const asked = location.search === '?he', key = 'beginner-3x3-he'; try { if (asked) localStorage.setItem(key, '1'); return asked || !!localStorage.getItem(key); } catch { return asked; } })(), SCREENS = ['photos', 'library', 'bank', 'mix', 'corners', 'which', 'check', 'lost', 'guide'];
 const screen = name => { if (['photos', 'library'].includes(name)) address(''); SCREENS.forEach(s => { $(s).hidden = s !== name; }); $('tools').hidden = name !== 'guide'; $('lang').hidden = name !== 'photos' || !HEBREW; $('name').hidden = !['photos', 'corners'].includes(name); document.querySelector('main').classList.toggle('guiding', ['guide', 'lost'].includes(name)); scrollTo(0, 0); };
 let noticed = '', told = '';
 const say = t => { noticed = t; $('notice').textContent = T(t); $('notice').hidden = !t; }, hands = c => T(`the ${NAMES[c.see('U', 'U')]} face on top and the ${NAMES[c.see('F', 'F')]} face in front`);
@@ -78,7 +78,7 @@ function look() {
   $('cubes').replaceChildren(...r.cubes.map((cube, i) => { const b = document.createElement('button'), c = document.createElement('canvas'); c.className = 'cube'; b.setAttribute('aria-label', T(`Cube ${i + 1}`)); b.append(c); b.onclick = () => check(cube, []); return b; }));
   [...$('cubes').querySelectorAll('canvas')].forEach((c, i) => new Drawing(c).show(r.cubes[i]));
 }
-$('files').onchange = async e => {
+$('files').onchange = $('shot').onchange = async e => {
   const files = [...e.target.files], bad = [];
   e.target.value = '';
   for (const [i, f] of files.entries()) { $('problem').textContent = T(`Reading photo ${i + 1} of ${files.length}…`); await pause(20); try { await add(f); } catch (x) { bad.push(T(x.message)); } thumbs(); }
@@ -160,11 +160,12 @@ const lookOf = s => `${s.title} ${packed(s.after)}`;
 const lookNow = t => { try { const [title, c] = JSON.parse(t); return `${title} ${packed(new Cube(c))}`; } catch { return t; } };
 // What is kept: the last cube, the last one from photos (another cube must not wipe it out), and the ones with a name: {time, list: [{id, name, parts, at, ...}]}.
 // Some browsers keep nothing for a page: then at least until it is closed.
-const OWN = KEEP + '-photos', MINE = KEEP + '-mine', memory = {};
+const OWN = KEEP + '-photos', MINE = KEEP + '-mine', SOUND = KEEP + '-sound', memory = {};
 let mine = null, lasts = true;                                      // the id of the named cube that is being solved; does this browser keep anything?
 const read = key => { let t = memory[key]; try { t = localStorage.getItem(key) || t; } catch { lasts = false; } try { return JSON.parse(t) || null; } catch { return null; } };
 const write = (key, k) => { const t = JSON.stringify(k); keepLasting(key, t); memory[key] = t; try { localStorage.setItem(key, t); } catch { lasts = false; } };
 const kept = (key = KEEP) => { const k = read(key); return k && k.parts ? k : null; }, named = () => read(MINE)?.list || [], setNamed = list => write(MINE, { time: Date.now(), list });
+voice.on = (read(SOUND) || { on: kept()?.sound !== false }).on;      // (before 2026-12-25 it was kept with each cube)
 const keep = () => {
   const k = { parts, from, at, look: lookOf(steps[at]), sound: voice.on, time: Date.now(), id: mine }, list = named();
   for (const key of from === 'photos' ? [KEEP, OWN] : [KEEP]) write(key, k);
@@ -202,7 +203,7 @@ async function library() {
   $('mineList').replaceChildren(...all.map(c => {
     const box = document.createElement('div'), edit = document.createElement('button');
     box.className = 'own'; edit.className = 'link'; edit.textContent = T(c.saved ? 'Edit' : 'Name it'); edit.onclick = () => naming(box, c);
-    box.append(row(c.name, T(c.line), () => { voice.on = c.k.sound; begin(null, c.k.from, c.k); }), edit); return box;
+    box.append(row(c.name, T(c.line), () => begin(null, c.k.from, c.k)), edit); return box;
   }));
   pictures($('mineList'), all.map(c => c.cube));
 }
@@ -244,7 +245,7 @@ function paint(s) {
   const m = $('more'); m.replaceChildren();
   if (n && !s.done) { const a = document.createElement('a'); a.href = `../../guides/beginner-3x3/#${anchor}`; a.target = '_blank'; a.textContent = T(`Step ${n} in the guide`); m.append(a); }
   $('back').disabled = !at;
-  $('sound').textContent = T(voice.on ? 'Turn the voice off' : 'Turn the voice on');
+  speaker();
 }
 /** The heading; for moves the whole row, with the one that is played now in colour. */
 function title(s, now = s.at) {
@@ -302,7 +303,9 @@ function halt() { go.run++; busy = false; free(); voice.stop(); drawing.stop(); 
 $('next').onclick = () => { if (at < steps.length - 1) go(at + 1); };
 $('back').onclick = () => { if (at) go(at - 1); };
 $('pause').onclick = () => { if (!busy) go(at); else if (paused) { $('pause').textContent = T('Pause'); free(); turnOf(false); } else hold(); };
-$('sound').onclick = () => { voice.on = !voice.on; go(at); };
+/** The speaker at the top. Off: silent at once, and the step goes on. On: the step is said again. The choice holds for every cube, also the next time. */
+function speaker() { const b = $('sound'); b.className = voice.on ? '' : 'muted'; b.setAttribute('aria-label', T(voice.on ? 'Turn the voice off' : 'Turn the voice on')); b.title = b.getAttribute('aria-label'); }
+$('sound').onclick = () => { voice.turn(!voice.on); write(SOUND, { time: Date.now(), on: voice.on }); speaker(); keep(); if (voice.on) go(at); };
 // the other way: from the start of the piece or the case that the reader is in. The two ways have different moves, so the rest is made anew
 document.querySelectorAll('[data-way]').forEach(b => { b.onclick = () => {
   const way = b.dataset.way; if (way === wayNow()) return;
@@ -338,10 +341,11 @@ $('restart').onclick = () => { halt(); photos = []; look(); screen('photos'); };
 document.onkeydown = e => { if ($('guide').hidden || e.target.closest('button,a')) return; const [on, off] = words.lang === 'he' ? ['ArrowLeft', 'ArrowRight'] : ['ArrowRight', 'ArrowLeft']; if (e.key === on) $('next').click(); if (e.key === off) $('back').click(); if (e.key === ' ') { e.preventDefault(); $('pause').click(); } };
 addEventListener('resize', () => { if (!$('check').hidden) checked(); if (!$('guide').hidden && !busy) drawing.show(steps[at].after, steps[at].marks); });
 
-// the language: a button on the first screen, for the page and its voice. On the site only at ...beginner-3x3/?he until Hebrew is ready (HEBREW, above)
+// the language: a button on the first screen, and one below the guiding (the step is said again), for the page and its voice. On the site only for a phone that once opened ...beginner-3x3/?he, until Hebrew is ready (HEBREW, above)
 const LANG = KEEP + '-lang';
-function language(lang) { turnPage(lang); voice.load(lang === 'he' ? 'voice/he/index.json' : 'voice/index.json'); $('lang').textContent = lang === 'he' ? 'English' : 'עברית'; $('lang').lang = lang === 'he' ? 'en' : 'he'; say(noticed); thumbs(); $('problem').textContent = T(told); }
-$('lang').onclick = () => { const lang = words.lang === 'he' ? 'en' : 'he'; try { localStorage.setItem(LANG, lang); } catch { /* not allowed here */ } language(lang); };
+function language(lang) { turnPage(lang); voice.load(lang === 'he' ? 'voice/he/index.json' : 'voice/index.json'); for (const b of [$('lang'), $('lang2')]) { b.textContent = lang === 'he' ? 'English' : 'עברית'; b.lang = lang === 'he' ? 'en' : 'he'; } say(noticed); thumbs(); $('problem').textContent = T(told); }
+$('lang2').hidden = !HEBREW;
+$('lang').onclick = $('lang2').onclick = () => { const lang = words.lang === 'he' ? 'en' : 'he'; try { localStorage.setItem(LANG, lang); } catch { /* not allowed here */ } language(lang); if (!$('guide').hidden) go(at); };
 let spoken = 'en'; if (HEBREW) try { spoken = localStorage.getItem(LANG) || spoken; } catch { /* not allowed here */ }
 language(spoken);
 
@@ -349,6 +353,6 @@ language(spoken);
 if (kept()?.from === 'photos' && !kept(OWN)) write(OWN, kept());      // kept before there was a second place
 const [what, given] = [location.hash.slice(1).split('=')[0], decodeURIComponent(location.hash).split('=')[1]];
 screen('photos');
-openLasting([KEEP, OWN, MINE], (key, t) => { const old = read(key); let k = null; try { k = JSON.parse(t); } catch { return; } if (!k || old && (old.time || 0) >= (k.time || 0)) return; memory[key] = t; try { localStorage.setItem(key, t); } catch { /* not allowed here */ } if (!$('library').hidden && !document.querySelector('.naming')) library(); });
-if (what === 'cube') page.then(() => { const k = rules && long(given); if (k) { voice.on = k.sound; begin(null, k.from, k, true); } });
+openLasting([KEEP, OWN, MINE, SOUND], (key, t) => { const old = read(key); let k = null; try { k = JSON.parse(t); } catch { return; } if (!k || old && (old.time || 0) >= (k.time || 0)) return; memory[key] = t; try { localStorage.setItem(key, t); } catch { /* not allowed here */ } if (key === SOUND) { voice.turn(k.on); speaker(); } if (!$('library').hidden && !document.querySelector('.naming')) library(); });
+if (what === 'cube') page.then(() => { const k = rules && long(given); if (k) begin(null, k.from, k, true); });
 if (what === 'check') try { check(new Cube(colours(given))); } catch { /* not a cube */ }

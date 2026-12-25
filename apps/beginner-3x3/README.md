@@ -25,11 +25,11 @@ A web page: six photos of a 3x3 in (or a scrambled or a ready cube), then it gui
 - **My cubes** (Boaz, 2026-12-25) is one button on the first screen, also when there is no cube yet: the last cube, the last one from photos, and those with a name. Each goes on where it was; a solved one begins again. A name keeps a cube; Edit changes the name or removes it.
 - **A reload goes on with the cube.** The address carries it after `#` (`cube=` while guiding, `check=` at "Is this your cube?"), so it works also where the browser keeps nothing. That part of an address is not sent to the server.
 - **After a push** a browser may still hold old files (GitHub Pages: 10 minutes), and old and new ones together don't start: no button, so the cube looked forgotten. `index.html` first asks for the newest of each file, then starts the app. A new file in `src/` must be imported as `from './name.js'`, or the loader doesn't see it.
-- Kept in the browser: `beginner-3x3`, `beginner-3x3-photos`, `beginner-3x3-mine`. A change of what is stored must still open the cubes of the version before: `test/last.cjs` has one.
+- Kept in the browser: `beginner-3x3`, `beginner-3x3-photos`, `beginner-3x3-mine`, `beginner-3x3-sound` (the voice on or off, for every cube), `beginner-3x3-he`. A change of what is stored must still open the cubes of the version before: `test/last.cjs` has one.
 
 ## Hebrew
 
-The code keeps its English texts; `T()` in `words.js` turns one into Hebrew when it is shown. The page goes from right to left, the moves stay left to right. A button on the first screen changes the language. On the site it is there only at `.../beginner-3x3/?he`, until Boaz says that Hebrew may go live (`HEBREW` in `src/app.js`); the private page always has it.
+The code keeps its English texts; `T()` in `words.js` turns one into Hebrew when it is shown. The page goes from right to left, the moves stay left to right. A button on the first screen and one below the guiding change the language; the step stays and is said again. On the site they are there only on a phone that once opened `.../beginner-3x3/?he` (it remembers that), until Boaz says that Hebrew may go live (`HEBREW` in `src/app.js`); the private page always has it.
 
 - **A new or changed English text needs its Hebrew:** a sentence in `src/he.js`, anything else in `src/words.js`. `node test/hebrew.mjs` finds what is missing.
 - Write a sentence with all its vowel points, so that masculine and feminine are plain (edge צלע, corner פינה, face פאה and layer שכבה are she; centre מרכז, cross צלב and place מקום are he). The reader is addressed in the plural.
@@ -40,7 +40,7 @@ The code keeps its English texts; `T()` in `words.js` turns one into Hebrew when
 
 Boaz, 2026-12-25 (`../PROMPT-beginner-3x3-simple-rules.md`), in both modes: one way to do one job.
 
-1. **White cross:** turn the top so that the place comes to the edge, put the edge in, turn the top back. No `E`, `M` or `S`. One turn on each screen, its reason first. The cyan place travels with the top.
+1. **White cross:** turn the top so that the place comes to the edge, put the edge in, turn the top back. No `E`, `M` or `S`. One turn on each screen, its reason first. The cyan place travels with the top, and in steps 2 and 3 with the turns that carry it; while another layer turns it stands still.
 2. **Side colours of the yellow cross:** only the swap of front and left, `R U R' U R U2 R' U`.
 3. **Yellow corners to their places:** only `U R U' L' U R' U' L`. Look again; if needed, the same once more. Never the reverse.
 
@@ -83,6 +83,7 @@ NODE_PATH=$(npm root -g) node test/hebrew_page.cjs [OUTDIR]       # the page in 
 NODE_PATH=$(npm root -g) node test/arrows.cjs [OUTDIR]            # the arrows come before the first turn and are gone when it begins, in both modes (script.mjs: they are true)
 NODE_PATH=$(npm root -g) node build/arrows.cjs OUTDIR [NAME]      # pictures of all the arrows, as the app draws them
 NODE_PATH=$(npm root -g) node test/comments.cjs [live] [issues]      # Boaz's comments (the GitHub issues): FIXED or OPEN, one test for each issue
+NODE_PATH=$(npm root -g) node test/sound.cjs [OUTDIR]             # the speaker at the top: off at once, the step goes on, the choice holds; the language in the middle; the camera button on phones
 NODE_PATH=$(npm root -g) node test/photo_sets.cjs DIR [live]      # the sets of photos through the whole page: the right cube, or no false one
 NODE_PATH=$(npm root -g) node test/live.cjs [here] [OUTDIR]       # the page on the site, on four screens: opens, fits, survives quick taps and a reload
 node test/photo_fit.mjs truth.json ...    # can the photos of a set be one real cube? If not: was a layer turned between two photos?

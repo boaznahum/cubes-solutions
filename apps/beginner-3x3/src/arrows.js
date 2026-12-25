@@ -22,10 +22,10 @@ function roll(at, face) {
 const PLANE = Object.fromEntries([['UDy', 0, 2, -1], ['RLx', 2, 1, -1], ['FBz', 0, 1, 1]].flatMap(([l, a, b, sign]) => [...l].map((f, i) => [f, { a, b, sign, axis: 3 - a - b, layer: [1.5 + LIFT, -1, 0][i], seen: !i }])));
 /** How far a turn goes in its plane. */
 export const sweep = move => PLANE[move[0]].sign * quarters(move) * Math.PI / 2;
-/** Along the layer that turns, from a piece to where it goes: a round on a face that is seen, or along its row, as far as that is seen. y, x: the whole cube, a face to the next. */
+/** Along the layer that turns, from a piece to where it goes: a round on a face that is seen, or along its row, as far as that is seen. y, x: the whole cube: the face that is wanted comes to the front (y) or to the top (x). */
 function layer(move, from) {
   const { a, b, axis, layer: at, seen } = PLANE[move[0]], by = sweep(move), way = Math.sign(by), put = (t, r) => { const p = []; p[a] = r * Math.cos(t); p[b] = r * Math.sin(t); p[axis] = at; return p; };
-  const c = from ? [0, 1, 2].map(i => [...from].reduce((s, f) => s + (N[f]?.[i] ?? 0), 0)) : null, goal = c ? Math.atan2(c[b], c[a]) + by : way > 0 ? Math.PI / 2 : 0, end = Math.atan2(Math.sin(goal), Math.cos(goal)), start = end - by;
+  const c = from ? [0, 1, 2].map(i => [...from].reduce((s, f) => s + (N[f]?.[i] ?? 0), 0)) : null, goal = c ? Math.atan2(c[b], c[a]) + by : move[0] === 'y' || way > 0 ? Math.PI / 2 : 0, end = Math.atan2(Math.sin(goal), Math.cos(goal)), start = end - by;
   if (seen) return row(f => put(start + way * .06 + (by - way * .12) * f, 1.08));
   const trim = !c ? 0 : from.length === 3 ? .23 : .1, first = way < 0 ? Math.min(start - trim, Math.PI * .76) : Math.max(start + trim, -Math.PI * .26), last = end - way * trim;      // (behind the edge of the cube nothing is seen)
   return row(f => { const t = first + (last - first) * f; return put(t, (1.5 + LIFT) / (Math.abs(Math.cos(t)) ** 8 + Math.abs(Math.sin(t)) ** 8) ** (1 / 8)); });

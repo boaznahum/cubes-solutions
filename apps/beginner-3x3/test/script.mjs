@@ -2,7 +2,8 @@
 // Do they lead to the solved cube? Are the outlines where the words say, does nothing follow twice, and is every sentence one that has a sound file?
 import fs from 'node:fs';
 import { Cube, PLACE, PLACES, SOLVED, SPIN, quarters, spec, square } from '../src/cube.js';
-import { movedTo } from '../src/draw.js';
+import { carried, movedTo } from '../src/draw.js';
+import { NAMES } from '../src/legal.js';
 import { drawn } from '../src/arrows.js';
 import { SAY, held, history, script } from '../src/guide.js';
 import { readPage } from '../src/page.js';
@@ -31,7 +32,8 @@ function arrows(steps, way) {
           layer: () => { const l = drawn([['layer', a, b[0]]])[0].pts, first = l[0], end = l[l.length - 1], double = a.endsWith('2');      // its two ends: is the end where the piece (or the face) goes, and the start where it was? (A row of D, L or B begins where it is first seen.)
             const turn = l.slice(1).reduce((t, p, k) => { const [x, y] = [0, 1, 2].filter(i => i !== spec(a)[0]), d = Math.atan2(p[y], p[x]) - Math.atan2(l[k][y], l[k][x]); return t + Math.atan2(Math.sin(d), Math.cos(d)); }, 0) * (spec(a)[0] === 1 ? -1 : 1);      // the way round is the way of the turn on the screen
             if (a !== next.move || Math.sign(turn) !== Math.sign(quarters(a))) return false;
-            if (!b[0]) return double || was.see(centre(first), centre(first)) === now.see(centre(end), centre(end));
+            if (!b[0]) { const [, face, to] = /(?:the (right|back|left) face|yellow) comes to the (front|top)/.exec(act.say) || [], t = { front: 'F', top: 'U' }[to];      // it ends where the sentence says that the face comes to, and that face really comes there
+              return !!t && centre(end) === t && now.see(t, t) === (face ? was.see(face[0].toUpperCase(), face[0].toUpperCase()) : was.see('D', 'D')); }
             const to = movedTo(b[0], a); return goes(b[0], to) && near(end, to) && (near(first, b[0]) || 'DLB'.includes(a[0])) && (outlines.some(m => m.at === b[0]) || s.stage === 'up' && !outlines.length || s.stage === 'cross' && a[0] === 'U'); },
           roll: () => was.see(a, b[0]) === top && now.see(a, 'U') === top, drop: () => was.see(a, 'U') === top && now.see(a, 'U') !== top }[kind]();
         if (!true_) wrong(`${way}: the arrow ${kind} ${a} ${b} is not what ${layer ? next.move : s.sequence.join(' ')} does`);
@@ -74,6 +76,8 @@ for (let n = 0; n < N; n++) {
       if (says.includes(SAY.place.cross) && !s.marks.some(m => m.colour === 'cyan' && m.at === 'UF')) wrong('the place is not at the top in front');
       if (says.includes(SAY.place.corners) && !s.marks.some(m => m.colour === 'cyan' && m.at === 'UFR')) wrong('the place is not at the front right');
     });
+    // a cyan place that goes away with a turn comes back with the turn that really brings it back, and at the end of the row it is where it was
+    steps.forEach(s => { let l = s.before; for (const a of s.acts) { if (a.marks) l = a.marks; if (!a.move) continue; for (const m of l) if (m.away === a.move[0] && movedTo(m.at, a.move) !== m.home) wrong(`${way}: ${s.title}: ${a.move} does not bring the place back to ${m.home}`); l = carried(l, a.move); } if (s.sequence?.length > 1 && (s.at === undefined || s.at === s.sequence.length - 1) && l.some(m => m.away)) wrong(`${way}: ${s.title}: the place is still away at the end`); });
     // the outlines: the pieces that change places are orange from the first turn to the last, and each outline stays on its own piece
     steps.forEach(s => {
       const want = { swap: 2, places: 3, 'places-none': 3 }[s.rule && s.rule.case]; if (!want || !s.sequence || s.sequence.length < 2) return;
@@ -99,7 +103,7 @@ for (const base of 'WYBRGO') for (const [stage, what] of [['corners', 'cross'], 
   const steps = script(cube, cases, 'advanced'), first = steps.find(s => s.turn.some(m => !/[xyz]/.test(m))), says = steps[0].acts.map(a => a.say || a).join(' '); begun++;
   if (!steps[steps.length - 1].after.solved() || steps.some(s => s.base !== base)) wrong(`${name}: not solved, or another start colour in the middle`);
   if (steps.some(s => s.stage === 'cross')) wrong(`${name}: step 1 is there`);
-  if (!says.includes(`${what} is done already. We start from it.`)) wrong(`${name}: it does not say why: ${says}`);
+  if (!says.includes(`The ${what === 'cross' ? 'cross on top' : 'bottom layer'}, the ${NAMES[base]} one, is done already. We start from it.`)) wrong(`${name}: it does not say why: ${says}`);
   if (first && steps[0].after.see('U', 'U') !== (what === 'cross' ? base : { W: 'Y', Y: 'W', B: 'G', G: 'B', R: 'O', O: 'R' }[base])) wrong(`${name}: held wrong`);
   for (const t of steps.flatMap(s => s.acts.map(a => a.say || a)).filter(t => typeof t === 'string')) { used.add(t); if (!sounds.has(t)) wrong('no sound file for: ' + t); }
   const at = steps.findIndex((s, i) => i > steps.length / 3 && s.round !== steps[i - 1].round), s = steps[at], rest = script(s.cube, WAYS.beginner, 'beginner', { base: s.base, open: { stage: s.stage, intro: !!s.intro } });
