@@ -44,11 +44,11 @@ Boaz, 2026-12-25: one common page "with all features", instructions, "issues his
 | --- | --- | --- |
 | **The first screen** | | |
 | "Take a photo" opens the camera (`capture="environment"`), only on phones; "Add photos" opens the gallery; the page counts how many are missing (#7, #12) | yes | yes |
-| All ways to start a cube, with photos and without, are in one row and one look: small buttons with the symbols that everybody knows (camera, gallery), a word below where it fits, on the screen without scrolling, also with photos there (Boaz: below them "the user don't see it"); "My cubes" is below the row (#39, #40, #41) | yes | #41 |
+| All ways to start a cube, with photos and without, are in one row and one look: small buttons with the symbols that everybody knows (camera, gallery), a word below where it fits, on the screen without scrolling, also with photos there (Boaz: below them "the user don't see it"); "My cubes" is below the row (#39, #40, #41) | yes | yes |
 | Ready cubes, from easy to the hardest, some that start late in the method; together they use every case | yes | yes |
 | "Scramble a cube": the moves to do on a solved cube, and "Another" | yes | todo |
 | "My cubes" with names, there also when the list is empty; the last cube (#5, #20) | yes | yes |
-| A trash icon in the row of every cube in "My cubes", with a name or without: it deletes this one, after one question in the row (#42, #43, #44) | yes | #44 |
+| A trash icon in the row of every cube in "My cubes", with a name or without: it deletes this one, after one question in the row (#42, #43, #44) | yes | yes |
 | Another cube, also one from a link, never deletes one: "My cubes" keeps the last five without a name too; the same cube again is no second row. The newest one from photos stays also after five others (#46, #48) | yes | yes |
 | Right in the first minutes after an update too: new looks (CSS) with a new page, always. In the 3x3 app they are inside the page; or the address of `app.css` changes with its content, and each drawn symbol has its size and `currentColor` in the page itself (#45, #47) | yes | yes |
 | A link back to the guide, and a link to the app at the top of the guide, before the contents (#31) | yes | yes |
@@ -65,9 +65,9 @@ Boaz, 2026-12-25: one common page "with all features", instructions, "issues his
 | **The guiding** | | |
 | Two ways: every step explained, or straight to what to do ("Advanced"); changed at any time | yes | yes |
 | Back, Pause, Next; Next is off while the app speaks or turns | yes | yes |
-| Fast forward: while a sequence plays, ">>" in the place of Next plays the rest of it at three times the speed, without the voice, to the end of the sequence, not of the step (#33, #34, #35) | yes | #35 |
+| Fast forward: while a sequence plays, ">>" in the place of Next plays the rest of it at three times the speed, without the voice, to the end of the sequence, not of the step (#33, #34, #35) | yes | yes |
 | A button straight to the next step, in the bar at the bottom right beside Next: only a symbol, drawn, at least 40 px (Boaz: at the top "this is hidden"); then "Your cube must look like this now." (#29, #30) | yes | yes |
-| A button back, the mirror of it at the other end of the same row, as in a music player: the first press goes to the start of the step, a second one within 2 seconds, or at the start already, to the previous step; no turns are played on the way. Five buttons in one row, each at least 40 px; Back and Pause become symbols where there is no space (#38, #36, #37) | yes | #37 |
+| A button back, the mirror of it at the other end of the same row, as in a music player: the first press goes to the start of the step, a second one within 2 seconds, or at the start already, to the previous step; no turns are played on the way. Five buttons in one row, each at least 40 px; Back and Pause become symbols where there is no space (#38, #36, #37) | yes | yes |
 | Advanced starts from what is done already; the beginner always at the same place | yes | yes |
 | How much of the step is done, "0 of 4 done" | yes | no: it says how many tiles are not in place yet |
 | Grey: what doesn't matter yet | yes | yes |
