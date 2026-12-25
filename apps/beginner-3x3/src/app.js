@@ -83,10 +83,24 @@ async function look() {
   }
   tell('');
   if (r.cubes.length === 1) return check(r.cubes[0], r.unsure, r.moved);
-  screen('which'); r.cubes = r.cubes.map(c => held(c));
-  document.querySelector('#which .hold').textContent = hands(r.cubes[0]);
-  $('cubes').replaceChildren(...r.cubes.map((cube, i) => { const b = document.createElement('button'), c = document.createElement('canvas'); c.className = 'cube'; b.setAttribute('aria-label', T(`Cube ${i + 1}`)); b.append(c); b.onclick = () => check(cube, []); return b; }));
-  [...$('cubes').querySelectorAll('canvas')].forEach((c, i) => new Drawing(c).show(r.cubes[i]));
+  which(r.cubes, r.unsures);
+}
+/** The photos fit more than one cube: the reader chooses, the app never does (Boaz, issue 58). Up to four cubes: all of them, whole. More: one picture for each look of the yellow and the blue face
+ *  together, then of the next two faces, until one cube is left. A face is named by its middle square. */
+const ASK = [['Y', 'B', ''], ['W', 'R', 'x2 y'], ['O', 'G', 'x2 z']];      // the middle squares on top and in front, and the turn from yellow on top, blue in front
+function which(cubes, hard) {
+  const few = cubes.length < 5, all = cubes.map((c, i) => ({ c, hard: hard[i] }));
+  const ask = (left, n) => {
+    if (left.length === 1) return check(left[0].c, left[0].hard, [], () => ask(all, 0));
+    const [top, front, turn] = ASK[n], looks = new Map();
+    for (const o of left) { const c = turn ? o.c.copy().turn(turn) : o.c, k = CELLS.filter(id => few || 'UF'.includes(id[0])).map(id => c.colours[id]).join(''); looks.has(k) ? looks.get(k).of.push(o) : looks.set(k, { c, of: [o] }); }
+    if (looks.size === 1) return ask(left, n + 1);
+    screen('which'); $('whichHold').textContent = T(`${n ? 'Now hold' : 'Hold'} the cube with the ${NAMES[top]} middle square on top and the ${NAMES[front]} middle square in front. Which one is yours?`);
+    const box = $('cubes'), across = looks.size < 5 ? 2 : looks.size > 9 ? 4 : 3; box.style.setProperty('--n', across); box.style.setProperty('--rows', Math.ceil(looks.size / across)); box.style.setProperty('--high', few ? 1.02 : 1.12);
+    box.replaceChildren(...[...looks.values()].map(({ of }, i) => { const b = document.createElement('button'), e = document.createElement('canvas'); e.className = few ? 'cube' : ''; b.setAttribute('aria-label', T(`Cube ${i + 1}`)); b.append(e); b.onclick = () => ask(of, n + 1); return b; }));
+    [...looks.values()].forEach(({ c }, i) => { const d = new Drawing(box.children[i].firstChild, !few); if (!few) d.matters = (_, __, id) => 'UF'.includes(id[0]); d.show(c); });
+  };
+  ask(all, 0);
 }
 $('files').onchange = $('shot').onchange = async e => {
   const files = [...e.target.files], bad = [];
@@ -106,15 +120,17 @@ function corners(p) {
 }
 $('cornersOk').onclick = () => { if (open.moved) { const f = findFace(open.img, open.q); if (f.sure) open.q = f.q; } open.sure = true; open.moved = false; screen('photos'); look(); };
 $('remove').onclick = () => { photos = photos.filter(p => p !== open); screen('photos'); look(); };
-$('whichBack').onclick = $('no').onclick = () => { screen('photos'); };
+$('whichBack').onclick = () => { screen('photos'); }; $('no').onclick = () => (again ? again() : screen('photos'));
 
 // ---- 2. Is this your cube? The reader can put a square right
 const view = new Drawing($('checkCube'));
 let cube = null, picked = null, unsure = [], moved = [], fresh = false, saved = null;      // fresh: as the photos were read, no square changed yet; saved: the id of this cube in "My cubes", if it has a name there
-function check(c, hard = [], wrong = []) {                                       // held as at the start of the guiding; the squares that were hard to read go with it
+let again = null;                                                                // the question before "Is this your cube?", when the photos fit more than one
+function check(c, hard = [], wrong = [], back = null) {                                       // held as at the start of the guiding; the squares that were hard to read go with it
   const moves = holding(c, startOf(c, lastWay())), now = new Cube(Object.fromEntries(CELLS.map(id => [id, id]))).turn(moves).colours;
   cube = c.copy().turn(moves); unsure = CELLS.filter(id => hard.includes(now[id])); moved = CELLS.filter(id => wrong.includes(now[id])); picked = null; fresh = true; nameHere(null); saved = named().find(k => start(k) === packed(held(cube)))?.id || null;
   document.querySelector('#check .hold').textContent = hands(cube);
+  again = back; $('no').textContent = T(back ? 'Choose again' : 'Back to the photos');
   screen('check'); address('check=' + packed(cube)); checked();
 }
 function checked() {

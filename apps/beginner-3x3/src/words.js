@@ -23,7 +23,7 @@ const UI = {
   'Put the four dots on the corners of the face': 'שימו את ארבע הנקודות על פינות הפאה', 'Remove photo': 'להסיר את התמונה', 'Done': 'סיימתי',
   'Tap: show the corners': 'לחצו: סמנו את הפינות', 'Take it again': 'צלמו שוב', 'Found': 'נמצאה',
   'Tap the red photos and show me the corners.': 'לחצו על התמונות האדומות וסמנו את הפינות.', 'There are more than six photos. Tap the extra ones and remove them.': 'יש יותר משש תמונות. לחצו על המיותרות והסירו אותן.',
-  'Which one is your cube?': 'איזו מהן הקובייה שלכם?', 'The photos fit more than one cube. Hold yours with': 'התמונות מתאימות ליותר מקובייה אחת. החזיקו את שלכם כש', ', and tap the one that is the same.': ', ולחצו על זו שנראית אותו דבר.', 'Back to the photos': 'חזרה לתמונות',
+  'Which one is your cube?': 'איזו מהן הקובייה שלכם?', 'None of these': 'אף אחת מאלה', 'Choose again': 'לבחור שוב', 'Back to the photos': 'חזרה לתמונות',
   'Is this your cube?': 'זאת הקובייה שלכם?', 'Hold it with': 'החזיקו אותה כש', ', and compare. Is a square wrong? Tap it.': ', והשוו. יש משבצת לא נכונה? לחצו עליה.', 'Yes, start': 'כן, להתחיל',
   'The squares with an orange frame were hard to read. Compare them well.': 'היה קשה לקרוא את המשבצות עם המסגרת הכתומה. השוו אותן היטב.',
   "Some stickers seem to be in wrong places. Then this cube can't be solved until they are put right. Or was a layer turned between the photos, or was the light very different? Then take all six again, in the same light.": 'כנראה יש מדבקות שלא במקום שלהן. ככה אי אפשר לפתור את הקובייה עד שמחזירים אותן למקום. או שאולי סובבתם שכבה בין התמונות, או שהאור היה שונה מאוד? אז צלמו שוב את כל השש, באותו אור.',
@@ -51,6 +51,7 @@ const and = l => l.split(' and ').map(c => 'ה' + F[c]).join(' וה').replace(/�
 const PIECE = '([A-Za-z]+(?:-[a-z]+){1,2}) (corner|edge)';
 const LIKE = [
   [/^(\w+) cross$/, (_, c) => `הצלב ה${M[c.toLowerCase()]}`], [/^(\w+) corners$/, (_, c) => `הפינות ה${MANY[c.toLowerCase()]}`],
+  [/^(Hold|Now hold) the cube with the (\w+) middle square on top and the (\w+) middle square in front\. Which one is yours\?$/, (_, w, a, b) => `${w === 'Hold' ? '' : 'עכשיו '}החזיקו את הקובייה כשהמשבצת האמצעית ה${F[a]} למעלה והמשבצת האמצעית ה${F[b]} מקדימה. איזו מהן שלכם?`],
   [/^the (\w+) face on top and the (\w+) face in front$/, (_, a, b) => `הפאה ה${F[a]} למעלה והפאה ה${F[b]} מקדימה`],
   [/^Hold it with (.*)\.$/, (_, hold) => `החזיקו אותה כש${T(hold)}.`],
   [/^Step (\d) of 6: ([^·]+)(?: · (\d) of 4 done)?$/, (_, n, name, done) => `שלב ${n} מתוך 6: ${T(name)}${done ? ` · ${done} מתוך 4` : ''}`],

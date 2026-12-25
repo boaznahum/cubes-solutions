@@ -124,13 +124,15 @@ function together(look, centre) {
   const meet = {}, edges = SPOTS.filter(p => p.length === 2);
   for (const p of edges) for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) if (!pieceIn([first(sides[p[0][0]][i][p[0]]), first(sides[p[1][0]][j][p[1]])])) meet[p[0][0] + i + p[1][0] + j] = 1;
   const corners = SPOTS.filter(p => p.length === 3), ways = [];
+  // a face that looks the same when it is turned is tried only once: on a cube with a pattern the doubles pushed the reader's own cube out (issue 55)
+  const looks = Object.fromEntries([...FACES].map(f => [f, sides[f].map(s => Object.keys(s).sort().map(id => first(s[id])).join(''))])), again = f => looks[f].map((l, i) => looks[f].indexOf(l) < i), double = Object.fromEntries([...FACES].map(f => [f, again(f)]));
   for (let n = 0; n < 4096; n++) {
-    const w = Object.fromEntries([...FACES].map((f, i) => [f, (n >> (2 * i)) & 3]));
+    const w = Object.fromEntries([...FACES].map((f, i) => [f, (n >> (2 * i)) & 3])); if ([...FACES].some(f => double[f][w[f]])) continue;
     let bad = edges.reduce((s, [a, b]) => s + (meet[a[0] + w[a[0]] + b[0] + w[b[0]]] || 0), 0);
     if (bad < 7) { bad += corners.reduce((s, p) => s + !pieceIn(p.map(id => first(sides[id[0]][w[id[0]]][id]))), 0); ways.push([bad, w]); }
   }
   ways.sort((a, b) => a[0] - b[0]);
-  let found = ways.slice(0, 80).map(([, w]) => { const d = Object.assign({}, ...[...FACES].map(f => sides[f][w[f]])), { col, cost } = nearest(d); return { col, cost, d, ok: legal(col).ok }; });
+  let found = ways.filter(([bad], i) => i < 80 || !bad).map(([, w]) => { const d = Object.assign({}, ...[...FACES].map(f => sides[f][w[f]])), { col, cost } = nearest(d); return { col, cost, d, ok: legal(col).ok }; });
   if (!found.length) return { cubes: [], cost: 1e9, unsure: [] };
   // a cube that can be solved wins, unless another one fits the photos much better
   const least = Math.min(...found.map(f => f.cost)), good = found.filter(f => f.ok && f.cost < least + 25), top = good.length ? good : found, low = Math.min(...top.map(f => f.cost));
@@ -138,5 +140,5 @@ function together(look, centre) {
   const seen = new Set(), cubes = found.filter(f => { const k = CELLS.map(id => f.col[id]).join(''); return !seen.has(k) && seen.add(k); });
   const { d, col } = cubes[0], bend = id => d[id][col[id]] - d[id][first(d[id])], total = ids => Math.round(ids.reduce((t, id) => t + bend(id), 0));
   const shown = counted(d), off = CELLS.filter(id => shown[id] !== col[id]), more = (a, b) => Math.round(CELLS.reduce((t, id) => t + d[id][a[id]] - d[id][b[id]], 0));
-  return { shown, over: more(col, shown), doubt: more(shown, Object.fromEntries(CELLS.map(id => [id, first(d[id])]))), off, cubes: cubes.map(f => new Cube(f.col)), solvable: good.length > 0, cost: low, strain: total(CELLS), bent: centre.map(c => total(CELLS.filter(id => id[0] === FACE_OF[c]))), unsure: CELLS.filter(id => bend(id) > 0) };
+  return { shown, over: more(col, shown), doubt: more(shown, Object.fromEntries(CELLS.map(id => [id, first(d[id])]))), off, cubes: cubes.map(f => new Cube(f.col)), solvable: good.length > 0, cost: low, strain: total(CELLS), bent: centre.map(c => total(CELLS.filter(id => id[0] === FACE_OF[c]))), unsure: CELLS.filter(id => bend(id) > 0), unsures: cubes.map(f => CELLS.filter(id => f.d[id][f.col[id]] > f.d[id][first(f.d[id])])) };
 }
