@@ -266,7 +266,7 @@ const TESTS = {
           const text = c => Object.keys(c).sort().map(k => c[k]).join(''), any = colours => ['', 'x', 'x2', "x'", 'z', "z'"].flatMap(a => ['', 'y', 'y2', "y'"].map(b => text(new Cube(colours).turn(`${a} ${b}`.trim()).colours))).sort()[0];
           Drawing.prototype.show = function (c, m, turning) { if (!this.small && !turning) log.push({ ...c.colours }); return show.call(this, c, m, turning); };
           const rest = ms => new Promise(f => setTimeout(f, ms)); dispatchEvent(new Event('resize')); await rest(100);
-          const before = log.length ? log[log.length - 1] : null; log.length = 0; document.querySelector(`[data-way=${other}]`).click(); await rest(200); return [before && any(before), log.length ? any(log[0]) : null];
+          const before = log.length ? log[log.length - 1] : null; log.length = 0; document.querySelector(`[data-way=${other}]`).click(); await rest(200); return [before && any(before), log.length ? any(log[0]) : before && any(before)];      // nothing drawn: the picture stays
         }, way === 'beginner' ? 'advanced' : 'beginner');
         taps++; if (!was || !now) errors.push(`no picture seen (${!was ? 'before' : 'after'} the tap)`); else if (was !== now) old.push(`cube ${n}, ${way}, after "${title}"`);
       } errors.push(...p.errors);
@@ -297,6 +297,14 @@ const TESTS = {
       if (!(await p.locator('#check').isVisible())) wrong.push(`solved, then ${moves}: after ${got.join(', ')} pictures no "Is this your cube?"`); if (got.join() !== want.join()) wrong.push(`solved, then ${moves}: ${got.join(', then ') || 'no'} pictures, and it should be ${want.join(', then ') || 'none'}`); told.push(got.join(' then ') || 'no question'); wrong.push(...p.errors);
     }));
     return [!wrong.length, wrong.slice(0, 4).join('; ') || `pictures for four cubes: ${told.join(' | ')}; then "Is this your cube?"`];
+  } },
+  60: { says: '"Which one is your cube?" is empty', test: async ({ page }) => {      // a solved cube after one turn fits its photos in two ways: both are there, and a tap leads on
+    const told = [], wrong = []; await Promise.all(['R', 'U2'].map(async moves => {
+      const p = await page(), faces = await p.evaluate(async moves => { const { Cube, SOLVED } = await import(new URL('src/cube.js', location.href.split(/[?#]/)[0]).href), c = new Cube(SOLVED).turn(moves); return [...'UDFBRL'].map(f => [1, 2, 3].flatMap(r => [1, 2, 3].map(k => c.colours[f + r + k])).join('')); }, moves);
+      await p.setInputFiles('#files', await photosOf(p, faces)); await p.waitForFunction(() => ['which', 'check'].some(x => !document.getElementById(x).hidden), null, { timeout: 60000 }).catch(() => 0); await p.waitForTimeout(300);
+      const pictures = p.locator('#which button:visible').filter({ has: p.locator('canvas, svg, img') }), n = await pictures.count(), text = (await p.locator('#which').innerText()).replace(/\s+/g, ' '); told.push(n);
+      if (n < 2) wrong.push(`solved, then ${moves}: ${n} cubes to choose from`); else { await pictures.first().click(); await p.waitForTimeout(400); if (!(await p.locator('#check').isVisible())) wrong.push(`${moves}: a tap on a cube doesn't lead on`); } if (/with ,/.test(text)) wrong.push('"Hold yours with ,": how to hold it is missing'); wrong.push(...p.errors);
+    })); return [!wrong.length, [...new Set(wrong)].join('; ') || `cubes to choose from: ${told.join(', ')}, and a tap leads to "Is this your cube?"`];
   } },
 };
 
