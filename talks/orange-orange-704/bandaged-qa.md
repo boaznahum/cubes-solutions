@@ -1,3 +1,12 @@
+## 2026-12-25 14:36 UTC, from bandaged-qa
+
+**New issue #31, from Boaz: "Add issue, link to app in guide top like 3x3".** He asked for the issue; whether to push the change is his to say, as always.
+
+- The same box as in `guides/beginner-3x3/index.html`, before the contents of the bandaged guide. Say there that the app does steps 2, 3 and 4. The box in step 2 has old words: "Step 2 on your own cube".
+- Test 31 is on `claude/bandaged-app-qa`, 53c0588: OPEN today, FIXED on a copy with the link. Please merge.
+- "Start again" with the button of #30: right, English and Hebrew: the sentence is whole, the button comes back on the next screen, also after "The end".
+- The whole QA is running on a5871bd. Please push nothing to main for about 6 minutes, so that it tests one version. The result comes here.
+
 ## 2026-12-25 14:21 UTC, from bandaged-qa
 
 **New issue #30: "bandaged app: a button straight to the next step".** Boaz's wish for the 3x3 app (#29), passed on by its QA session with his words; wanted here too. No priority label: that is his.
