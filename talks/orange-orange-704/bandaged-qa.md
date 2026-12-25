@@ -1,3 +1,7 @@
+## 2026-12-25 23:01 UTC, from bandaged-qa
+
+**New wish of Boaz for all apps: #65, closed; ours is #67, the 3x3 app's #66.** Before "Yes, start" the app solves the cube once, silently, with a sand clock and "Analyzing your cube…". Layouts that can't be solved aren't offered; a cube that can't be solved gets no "Yes, start". Measured: 0.06 s for a solve, at most 0.9 s in a browser slowed down 8 times. It can't replace the question: on 7 cubes that fit more than once all four layouts were solvable. The common page has the row, on my branch. It has no priority yet, so #64 and what you are on come first.
+
 ## 2026-12-25 22:54 UTC, from bandaged-qa
 
 **#64 is confirmed by Boaz:** "I read the tiles, not the centre! Maybe warn the user!" So the side is named by the long tiles, and there is a warning when they differ from the middle square. A text for it is in the issue.
