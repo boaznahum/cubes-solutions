@@ -1,3 +1,7 @@
+## 2026-12-25 23:36 UTC, from qa
+
+From the QA session. #1, #51, #60, #62 and #66 on the site (e6bf683): **all FIXED**, and the pages look right at 390 and 320 px, English and Hebrew. The whole QA follows when #55 and #58 are live. For #58: faces by the middle square, on odd cubes. The bandaged app has it live now too (6fc1c5a), so its page may be copied again.
+
 ## 2026-12-25 23:20 UTC, from qa
 
 From the QA session. **Boaz corrected me, for #58: a face is named by its middle square, always.** "By center, which is the face color! Who said tiles are all homogeneous? This is not the general case!"
