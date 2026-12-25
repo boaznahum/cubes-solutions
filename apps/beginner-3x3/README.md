@@ -25,11 +25,11 @@ A web page: six photos of a 3x3 in (or a scrambled or a ready cube), then it gui
 - **My cubes** (Boaz, 2026-12-25) is one button on the first screen, also when there is no cube yet: the last cube, the last one from photos, and those with a name. Each goes on where it was; a solved one begins again. A name keeps a cube; Edit changes the name or removes it.
 - **A reload goes on with the cube.** The address carries it after `#` (`cube=` while guiding, `check=` at "Is this your cube?"), so it works also where the browser keeps nothing. That part of an address is not sent to the server.
 - **After a push** a browser may still hold old files (GitHub Pages: 10 minutes), and old and new ones together don't start: no button, so the cube looked forgotten. `index.html` first asks for the newest of each file, then starts the app. A new file in `src/` must be imported as `from './name.js'`, or the loader doesn't see it.
-- Kept in the browser: `beginner-3x3`, `beginner-3x3-photos`, `beginner-3x3-mine`, `beginner-3x3-sound` (the voice on or off, for every cube), `beginner-3x3-he`. A change of what is stored must still open the cubes of the version before: `test/last.cjs` has one.
+- Kept in the browser: `beginner-3x3`, `beginner-3x3-photos`, `beginner-3x3-mine`, `beginner-3x3-sound` (the voice on or off, for every cube), `beginner-3x3-lang`. A change of what is stored must still open the cubes of the version before: `test/last.cjs` has one.
 
 ## Hebrew
 
-The code keeps its English texts; `T()` in `words.js` turns one into Hebrew when it is shown. The page goes from right to left, the moves stay left to right. A button on the first screen and one below the guiding change the language; the step stays and is said again. On the site they are there only on a phone that once opened `.../beginner-3x3/?he` (it remembers that), until Boaz says that Hebrew may go live (`HEBREW` in `src/app.js`); the private page always has it.
+The code keeps its English texts; `T()` in `words.js` turns one into Hebrew when it is shown. The page goes from right to left, the moves stay left to right. A button on the first screen and one beside the speaker while guiding (עב / EN) change the language; the step stays and is said again. For everyone since 2026-12-25 (Boaz); the app starts in English and remembers the choice.
 
 - **A new or changed English text needs its Hebrew:** a sentence in `src/he.js`, anything else in `src/words.js`. `node test/hebrew.mjs` finds what is missing.
 - Write a sentence with all its vowel points, so that masculine and feminine are plain (edge צלע, corner פינה, face פאה and layer שכבה are she; centre מרכז, cross צלב and place מקום are he). The reader is addressed in the plural.
@@ -106,7 +106,7 @@ It says which version is on the site and if it is new since the last QA (`test/q
 
 - **DIR:** the sets of photos, below. The issues it reads by itself (`gh api`), those with the label `3x3 app`; how they work: `HOW-TO-MAKE-A-GUIDE.md`, section 1.
 - **A new issue needs a test:** `NO TEST` says so, and `CHANGED` when its title changed. Add it to `TESTS` in `test/comments.cjs`, by its number. Before you trust it, see it say OPEN on the app of today and FIXED on a copy where you made the change in a crude way.
-- `NO STATUS`: an open issue must have exactly one of `not started`, `in work`, `live: please check`.
+- `NO STATUS`: an open issue must have exactly one of `not started`, `in work`, `blocked`, `live: please check`. The tests look at the app as a new phone at the normal address: what is hidden is not live.
 - `TO MARK`: fixed on the site: give it the label `live: please check`. `NOT TRUE`: it has that label, or is closed, and it isn't fixed. `READ`: Boaz wrote last.
 
 ## When the guide changes
