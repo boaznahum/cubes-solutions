@@ -61,6 +61,7 @@ if PHOTOS:
     SITE_TESTS["the photo sets, on the site"] = f"{NODE}photo_sets.cjs {PHOTOS} live"
 # the longest first. STEPS: the solution of each step of the guide, on random cubes, and is that test strict?
 STEPS = {"step 2: stress": "python3 test/stress.py qa 300", "step 2: stress is strict": "python3 test/stress.py broken",
+         "can the cube be solved, half of the cubes": "node test/analyse.mjs 0", "can the cube be solved, the other half": "node test/analyse.mjs 1",
          "purple arrows, and step 4 with a setup": "node test/arrows.mjs", "that test finds mistakes": "node test/arrows.mjs broken",
          "steps 3 and 4: stress": "python3 test/stress34.py qa 200", "steps 3 and 4: stress is strict": "python3 test/stress34.py broken",
          "step 5: stress": "python3 test/stress5.py qa 100", "step 5: stress is strict": "python3 test/stress5.py broken",

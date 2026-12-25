@@ -85,6 +85,6 @@ exports.shown = async (p, photos) => {
   return p.evaluate(() => { const at = ['photos', 'which', 'check'].map(x => document.getElementById(x)).find(x => x && !x.hidden) || document.querySelector('main'), yes = document.getElementById('yes'); return { screen: at.id, text: at.innerText.replace(/\s+/g, ' '), says: [...document.querySelectorAll('[role=alert]')].map(x => (x.offsetParent ? x.textContent : '')).join(' ').trim(), start: at.id === 'check' && !yes.hidden && !yes.disabled }; });
 };
 /** Waits until n photos are read. */
-exports.readAll = async (p, n) => { await p.waitForFunction(n => document.querySelectorAll('#thumbs button').length === n && !/^Reading/.test(document.getElementById('problem').textContent), n, { timeout: 90000 }); await p.waitForTimeout(400); };
+exports.readAll = async (p, n) => { await p.waitForFunction(n => document.querySelectorAll('#thumbs button').length === n && !document.getElementById('problem').classList.contains('busy') && !/^Reading/.test(document.getElementById('problem').textContent) && !document.getElementById('warn').classList.contains('clock'), n, { timeout: 90000 }); await p.waitForTimeout(400); };
 /** "Yes, start": the cube that the page goes on with. {colours, tiles: the 8 long tiles of step 2} */
 exports.taken = async p => { await p.click('#yes'); await p.waitForSelector('#guide:not([hidden])'); return exports.kept(p); };

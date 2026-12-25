@@ -1,4 +1,5 @@
 // The page: photos -> check -> guiding. Everything runs in the browser.
+import { answer, solvable } from './analyse.js';
 import { onto, findFace, readFace } from './photos.js';
 import { assemble, fits, judge, NAMES, yellowDone } from './assemble.js';
 import { readLater, readPage } from './page.js';
@@ -67,7 +68,16 @@ function net(c, p, dots) {
   for (let i = 0; i < 6; i++) for (const [a, b] of [[[i / 5, 0], [i / 5, 1]], [[0, i / 5], [1, i / 5]]]) { g.beginPath(); g.moveTo(...onto(p.q, ...a).map(v => v * k)); g.lineTo(...onto(p.q, ...b).map(v => v * k)); g.stroke(); }
   if (dots) for (const [x, y] of p.q) { g.beginPath(); g.arc(x * k, y * k, c.width / 28, 0, 7); g.fillStyle = 'rgba(0,224,138,.45)'; g.fill(); g.stroke(); }
 }
-function look() {
+// #67: the cube is solved once before "Yes, start". A sand clock, long enough to be read; the photos that change meanwhile start it anew (looking)
+let looking = 0;
+const ANALYSING = 'Analyzing your cube…', pause = ms => new Promise(r => setTimeout(r, ms));
+async function analyse(cubes) {
+  const t0 = performance.now(); await page; await pause(60);
+  if (cases && later) for (const c of cubes) { solvable(c, cases, later); if (performance.now() - t0 > 4000) break; await pause(0); }      // (more than one: what isn't solved in time stays in the choice)
+  await pause(700 - (performance.now() - t0));
+}
+async function look() {
+  const mine = ++looking; $('problem').classList.remove('clock');
   thumbs();
   put($('problem'), '');
   if (photos.length < 6) { if (photos.length) put($('problem'), photos.some(p => !p.sure) ? 'Tap the red photos and show me the corners.' : `${6 - photos.length} more to go.`); return; }
@@ -76,6 +86,10 @@ function look() {
   read = assemble(photos.map(p => readFace(p.img, p.q)));
   if (read.error) { const l = a => a.map(c => NAMES[c]).join(' and '); put($('problem'), `Two photos show the ${l(read.twice)} face, and the ${l(read.missing)} face is missing. The middle square tells which face it is. Remove one and add the other.`); return; }
   if (read.badTiles) { put($('problem'), "The six photos don't fit together. Take them again: straight above, sharp, without a strong shadow or reflection. Don't turn any layer between photos."); return; }
+  busyWith(ANALYSING); $('problem').classList.add('clock');
+  await analyse(judge(read.cube).unsure ? [] : fits(read.cube));
+  if (mine !== looking) return;
+  busyWith(''); $('problem').classList.remove('clock');
   settled = new Set(); ask(read.cube, cube => check(cube));
 }
 
@@ -83,8 +97,9 @@ function look() {
 let settled = null;                                                            // the faces that the reader has compared; null: this cube isn't from photos
 function ask(cube, done) {
   const on = (c, f) => { const long = c.long(); return CELLS.filter(id => id[0] === f).map(id => c.colours[id] + (long[id] || '')).join(); };
-  const all = fits(cube).filter(c => [...settled].every(f => on(c, f) === on(cube, f))), f = [...'UDFBRL'].find(f => new Set(all.map(c => on(c, f))).size > 1);
-  if (!f) { done(cube); return; }
+  const fit = fits(cube).filter(c => [...settled].every(f => on(c, f) === on(cube, f))), can = judge(cube).unsure ? [] : fit.filter(c => answer(c) !== false);      // what can't be solved isn't offered (#67)
+  const all = can.length ? can : fit, f = [...'UDFBRL'].find(f => new Set(all.map(c => on(c, f))).size > 1);
+  if (!f) { done(all[0] || cube); return; }
   // how to hold it: by the squares that touch this face, as the reader sees them there. When a layer is turned they have another colour than the middle square below them (#64)
   const near = beside(f, 'bottom'), name = NAMES[cube.colours[f + '33']], rows = new Set(all.flatMap(c => near.map(id => c.colours[id]))), middle = cube.colours[near[0][0] + '33'], [one] = rows, layer = new Set([0, 2, 4].map(k => cube.colours[near[k]]));
   put($('whichHow'), rows.size > 1 ? `Look straight at the ${name} face, and turn it until the colours around it are the same too. Tap the picture that looks the same.` : `Look straight at the ${name} face, with the ${NAMES[one]} ${one === middle ? 'face' : 'tiles'} at the bottom. Tap the picture that looks the same.`);
@@ -110,18 +125,22 @@ function checked() {
   const long = read.cube.long(), of = id => (long[id] ? [id, long[id]].sort().join(' ') : id), up = read.cube.look().every(t => UP.includes(t)), many = Object.keys(NAMES).filter(c => read.counts[c] !== 25);
   // the yellow layer: done; or hard to read, and the reader knows better than the photos (nearly); or not done: step 1 begins, when its pieces are read right
   const from1 = !read.yellow && !read.nearly, open1 = from1 && !(read.first && later?.[1]);
+  // can it be solved? Not known yet: the sand clock, and this page again with the answer (#67). Without the guide's later steps nobody knows
+  const mine = ++looking, can = open1 || !cases || !later ? true : answer(chosen()), stop = open1 || !can;
+  if (can === undefined) analyse([chosen()]).then(() => { if (mine === looking && !$('check').hidden) checked(); });
   const told = from1 && read.first && !later?.[1] ? ["In these photos the yellow layer isn't done yet: the picture shows what I read. Finish step 1 first, then take new photos. If the picture is wrong, tap the wrong squares."]
-    : [open1 ? 'Some squares were hard to read. Tap the wrong ones, then we can start.' : from1 ? (read.unsure ? "The yellow layer isn't done yet, so we begin with step 1. Some small squares were hard to read, and later they matter. Compare, and tap the wrong ones." : "The yellow layer isn't done yet, so we begin with step 1.")
+    : can === false && !read.unsure ? ["This cube can't be solved: at least one square is wrong. Compare, and tap the wrong ones.", 'Is every square right? Then a piece of your cube was twisted or put in wrongly.']
+    : [open1 || can === false ? 'Some squares were hard to read. Tap the wrong ones, then we can start.' : from1 ? (read.unsure ? "The yellow layer isn't done yet, so we begin with step 1. Some small squares were hard to read, and later they matter. Compare, and tap the wrong ones." : "The yellow layer isn't done yet, so we begin with step 1.")
       : !read.yellow ? 'Some small squares were hard to read, also in the yellow layer. If yours is done and the long tiles match, go on.'
       : !read.unsure ? (mended ? 'Now all squares fit together.' : '') : up ? 'Some small squares were hard to read, and from step 3 on they matter. Compare, and tap the wrong ones.'
         : 'Some small squares were hard to read. Step 2 needs only the long tiles, but step 4 needs every square: compare, and tap the wrong ones.',
     read.odd.length ? 'Orange frames: at least one of these squares is wrong.' : read.unsure && many.length ? `There must be 25 squares of each colour. Now: ${many.map(c => `${read.counts[c]} ${NAMES[c]}`).join(', ')}.` : ''];
-  $('warn').replaceChildren(...told.filter(Boolean).map(t => { const p = document.createElement('span'); put(p, t); return p; }));
-  $('warn').className = read.unsure || open1 || read.nearly ? '' : 'good';
+  $('warn').replaceChildren(...(can === undefined ? [ANALYSING] : told).filter(Boolean).map(t => { const p = document.createElement('span'); put(p, t); return p; }));
+  $('warn').className = can === undefined ? 'clock' : read.unsure || stop || read.nearly ? '' : 'good';
   const front = read.cube.colours.F33, above = new Set(beside('U', 'bottom').map(id => read.cube.colours[id])), [over] = above;      // the whole yellow layer turned: what is in front is not clear
   put($('hold'), above.size === 1 && over !== front ? `The yellow face on top. In front the ${NAMES[front]} middle square, with ${NAMES[over]} tiles above it.` : `The yellow face on top, the ${NAMES[front]} face in front.`);
-  $('yes').hidden = $('save').hidden = open1;
-  const there = !open1 && !!inList(); $('save').querySelector('svg').toggleAttribute('hidden', !there); $('save').setAttribute('aria-label', show(there ? 'Saved' : 'Save')); $('save').title = there ? show('Change the name') : '';
+  $('yes').hidden = $('save').hidden = can === undefined ? $('yes').hidden : stop; $('yes').disabled = $('save').disabled = stop;      // (while it is analysed the buttons stay in their places)
+  const there = !stop && !!inList(); $('save').querySelector('svg').toggleAttribute('hidden', !there); $('save').setAttribute('aria-label', show(there ? 'Saved' : 'Save')); $('save').title = there ? show('Change the name') : '';
   view.show(read.cube, picked ? [{ place: of(picked), colour: 'cyan', only: true }] : [...new Set(read.odd.map(of))].map(place => ({ place, colour: 'orange', only: true })));
   $('palette').hidden = !picked;
   $('palette').replaceChildren(...Object.keys(NAMES).map(c => {
