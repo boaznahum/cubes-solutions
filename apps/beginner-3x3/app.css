@@ -53,7 +53,8 @@ h2 .now { color: var(--accent); } h2 .seq { opacity: .4; }
 #next.calls { animation: calls 1.4s ease-in-out 3; } @keyframes calls { 50% { box-shadow: 0 0 0 7px color-mix(in srgb, var(--accent) 35%, transparent); } }
 @media (prefers-reduced-motion: reduce) { #next.calls { animation: none; } }
 #bar { position: sticky; bottom: 0; background: var(--bg); padding: .6rem 0 calc(.6rem + env(safe-area-inset-bottom)); margin: .2rem 0 0; gap: .5rem; }
-#bar button { padding-inline: .3rem; } #bar #skip { flex: none; width: 3rem; padding: 0; display: grid; place-items: center; } #skip svg { width: 1.6rem; fill: currentColor; } #skip:disabled svg { opacity: .3; } [dir=rtl] #skip svg { transform: scaleX(-1); }      /* straight to the next step: a symbol, beside Next */
+#bar button { padding-inline: .3rem; } #bar #skip { flex: none; width: 3rem; padding: 0; display: grid; place-items: center; } #skip svg { width: 1.6rem; fill: currentColor; } #skip:disabled svg { opacity: .3; } [dir=rtl] #skip svg, [dir=rtl] #fast svg { transform: scaleX(-1); }      /* straight to the next step: a symbol, beside Next */
+#fast { display: grid; place-items: center; border-color: var(--accent); color: var(--accent); } #fast[hidden] { display: none; } #fast svg { width: 1.6rem; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; } #fast.on { background: var(--accent); color: var(--bg); }      /* in the place of Next while a row of moves is played */
 @media (max-height: 560px) { #subtitle { font-size: 1rem; height: 4.05em; } #guide h2 { height: 2.3rem; line-height: 2.3rem; } #where { margin-top: .1rem; } #stage #bar { padding: .3rem 0; } }
 /* a phone on its side: the cube on the left, the rest on the right */
 @media (max-height: 480px) and (min-width: 560px) {
