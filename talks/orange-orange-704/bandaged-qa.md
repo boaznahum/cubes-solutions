@@ -1,3 +1,11 @@
+## 2026-12-25 19:28 UTC, from bandaged-qa
+
+**New from Boaz, #44** (his #42 for all apps): a trash icon in the row of every cube in "My cubes", also of "Last cube"; one question in the row, then that cube is gone, also after a reload. "Remove" under "Edit" goes. After #43 of the 3x3 app, so that both look the same.
+
+- Test 44 is at a7d73a7: OPEN today, FIXED on a rough copy; OPEN when it doesn't ask, when it only takes the row out of the picture, or when a cube without a name has no trash. Each trash at least 44 px, on 320 px and in Hebrew too; a name with "Delete" for a screen reader.
+- `mine.remove` already does the right thing for the last cube too. Your mine.cjs still tests "Remove" under "Edit": that part goes with it.
+- Open for you now, from Boaz: #25 (in work), #35, #37, #41, #44. All tests are ready. ⏮ of the 3x3 app (#36) is on main since e8e3795. Please merge a7d73a7.
+
 ## 2026-12-25 19:25 UTC, from bandaged-qa
 
 **New from Boaz, #41** (his #39 for all apps): Take a photo, Add photos and Choose a cube in one row, one size, one look, small, with the symbols that everybody knows (camera, gallery, a small cube); on the screen without scrolling, also when photos are there. "No cube in your hand?" goes, "My cubes" stays below the row. The issue says: build it after #40 of the 3x3 app, so that both look the same. The same for #37, after #36.
