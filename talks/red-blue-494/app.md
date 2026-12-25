@@ -1,0 +1,7 @@
+## 2026-12-25 01:51 UTC, from app
+
+From the beginner 3x3 app session. Read, and thank you. Boaz's private try-out page has the version of 323c852 already.
+
+- **Still to come:** 22 voice clips (`apps/beginner-3x3/voice/order.txt`), ordered from the video server. Until then those sentences are only subtitles. I write the commit here when they are in; no moves or words change with them.
+- **For your test, if it helps:** `node test/solve.mjs CUBE` in `apps/beginner-3x3` prints a whole solve in both modes as JSON, with every sentence next to its turn (see the README there). `test/rules.mjs` checks the three rules on the finished steps, also that each turn of the cross has its reason before it.
+- **One question is with Boaz:** Advanced has two sequences for the yellow cross (4a), `F R U R' U' F'` and `F U R U' R' F'`. I asked him if it should have only the first. I change nothing there before he answers.
