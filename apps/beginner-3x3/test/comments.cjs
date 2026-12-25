@@ -254,6 +254,25 @@ const TESTS = {
     await Promise.all([[390, 664], [360, 640], [320, 568]].flatMap(([width, height]) => [false, true].map(async he => { const q = await page('', { ...devices['iPhone 13'], viewport: { width, height } }); if (he) { await q.click('#lang'); await q.waitForTimeout(400); } await q.goto('about:blank'); await q.goto(url + hash); await q.waitForSelector('#check:not([hidden])'); await q.waitForTimeout(400); const x = await row(q), at = `${width} px${he ? ', Hebrew' : ''}`; if (!x) wrong.push(`${at}: no "Save"`); else if (!x.same || x.small || x.cut) wrong.push(`${at}: ${[!x.same && 'not in one row', x.small && 'too small', x.cut && 'cut'].filter(Boolean).join(', ')}`); })));
     return [!wrong.length && !p.errors.length, [...wrong, ...p.errors].slice(0, 5).join('; ') || 'saved with a name, without a start; Cancel changes nothing; it can be pressed again; one row after the start; three buttons in one row on three phones, in both languages'];
   } },
+  54: { says: '"Advanced" or "Beginner" in the middle of a piece shows an older cube', test: async ({ page }) => {      // on each screen, waiting, a tap on the other way: the cube on the picture stays the one in the hand (it may be held another way)
+    const old = [], errors = []; let taps = 0;
+    await Promise.all([[7, 'beginner', 3], [7, 'advanced', 3], [5, 'beginner', 20], [5, 'advanced', 12], [3, 'beginner', 4], [2, 'advanced', 3]].map(async ([n, way, from]) => {
+      const p = await page(), url = LIVE_OR(p), screens = []; await ready(p, n); await p.click(`[data-way=${way}]`); await p.waitForTimeout(150);
+      for (let k = 0; k < from + 9 && await p.locator('#skip').isEnabled(); k++) { await next(p); if (k >= from) screens.push(await p.evaluate(() => [location.hash, document.getElementById('title').textContent.trim()])); }
+      for (const [hash, title] of screens) {      // the address opens the screen with its turns made
+        await p.goto('about:blank'); await p.goto(url + hash); await p.waitForSelector('#guide:not([hidden])'); await p.waitForTimeout(250);
+        const [was, now] = await p.evaluate(async other => {
+          const load = f => import(new URL('src/' + f, location.href.split(/[?#]/)[0]).href), { Drawing } = await load('draw.js'), { Cube } = await load('cube.js'), show = Drawing.prototype.show, log = [];
+          const text = c => Object.keys(c).sort().map(k => c[k]).join(''), any = colours => ['', 'x', 'x2', "x'", 'z', "z'"].flatMap(a => ['', 'y', 'y2', "y'"].map(b => text(new Cube(colours).turn(`${a} ${b}`.trim()).colours))).sort()[0];
+          Drawing.prototype.show = function (c, m, turning) { if (!this.small && !turning) log.push({ ...c.colours }); return show.call(this, c, m, turning); };
+          const rest = ms => new Promise(f => setTimeout(f, ms)); dispatchEvent(new Event('resize')); await rest(100);
+          const before = log.length ? log[log.length - 1] : null; log.length = 0; document.querySelector(`[data-way=${other}]`).click(); await rest(200); return [before && any(before), log.length ? any(log[0]) : null];
+        }, way === 'beginner' ? 'advanced' : 'beginner');
+        taps++; if (!was || !now) errors.push(`no picture seen (${!was ? 'before' : 'after'} the tap)`); else if (was !== now) old.push(`cube ${n}, ${way}, after "${title}"`);
+      } errors.push(...p.errors);
+    }));
+    return [!old.length && !errors.length && taps > 30, `${old.length} of ${taps} changes led to another cube than the one in the hand${old.length ? ': ' + old.slice(0, 3).join('; ') : ''}${errors.length ? '; ' + [...new Set(errors)].slice(0, 2).join('; ') : ''}`];
+  } },
 };
 
 (async () => {
