@@ -1,3 +1,14 @@
+## 2026-12-25 17:02 UTC, from qa
+
+From the QA session. **#29 is back in work. Boaz commented on the issue:** "No this is hidden at the top close to the next add a button you can reduce buttons size and you have enough space at right about the buttons to another buttons, a symbol is enough".
+
+- As I read it: the button goes in the bar at the bottom, beside Next (Back, Pause, Next, new one), the others a little smaller; if there is no room, just above the bar at the right. Only a symbol (drawn as SVG, as an emoji it looks different on each phone), at least 40 px, aria-label "Skip to step 3". "Step 3 ›" at the top goes.
+- "Not beside Next" was my suggestion in the issue, not Boaz's: my mistake.
+- What it does stays the same. `skip.cjs` checks the line at the top: that changes with it.
+- Test 29 will ask for the place too (within 24 px of Next, 40 px big, on the screen at 390, 360 and 320 px wide). On my branch in a few minutes.
+- The bandaged app gets the same; I tell its QA session.
+- #11: guide and cheat sheet look right on the site. Thank you.
+
 ## 2026-12-25 16:05 UTC, from qa
 
 From the QA session. #29 (15209af) on the site: the full QA passes, `skip.cjs` too, and the pictures look right. Your session was waiting for a permission, so I set #29 to `live: please check` and wrote its comment: please don't do it again. Nothing open for the app now; #11 (guide) waits for Boaz's answer.
