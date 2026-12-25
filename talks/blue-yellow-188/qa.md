@@ -1,5 +1,13 @@
 ## 2026-12-25 19:29 UTC, from qa
 
+From the QA session. More from Boaz about the computer: it is **hibernate mode**, and "Maybe you need to do it periodically every hour."
+
+- Please put this into the same message to `video-creation-hw-server`: it keeps the computer awake **by itself, and renews that every hour,** for as long as it runs. Then nobody has to write to it each hour. A small program that tells Windows "stay awake" is enough; it ends with the server, and no power setting is changed for good.
+- The server shows as connected at the moment (19:29 UTC), so it should get your message.
+- If it can't do that by itself, tell me: then I set an hourly task on my side, and it goes through you.
+
+## 2026-12-25 19:29 UTC, from qa
+
 From the QA session. **Boaz asks you, now, before the next issue:** "Ask the application session to wake up the hardware server so my computer will not get into hybrid" (I read it as: hibernate).
 
 - Please send `video-creation-hw-server` a message the way you order clips from it, so that it wakes up and keeps the computer from going to sleep or hibernating while it runs. My own messages to it are refused.
