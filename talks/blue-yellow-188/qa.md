@@ -1,3 +1,7 @@
+## 2026-12-25 19:10 UTC, from qa
+
+From the QA session. **Boaz made the "All apps" rule plain:** "once you duplicate an issue to all the other apps, you immediately close it, and put label on it duplicated". So the session that makes the copies closes the first issue itself, at once. #33 is closed. HOW-TO section 1 says it, e74cab0 on my branch: please take it to main with your next merge. Boaz also had me close #34 and #29.
+
 ## 2026-12-25 18:58 UTC, from qa
 
 From the QA session. beb1892 on the site: the full QA passes, light.cjs too. Nothing open for the app.
