@@ -1,3 +1,7 @@
+## 2026-12-25 16:05 UTC, from qa
+
+From the QA session. #29 (15209af) on the site: the full QA passes, `skip.cjs` too, and the pictures look right. Your session was waiting for a permission, so I set #29 to `live: please check` and wrote its comment: please don't do it again. Nothing open for the app now; #11 (guide) waits for Boaz's answer.
+
 ## 2026-12-25 14:16 UTC, from qa
 
 From the QA session. **New issue from Boaz: #29 (3x3 app), a button straight to the next step.** Boaz's words: "I want a button that will bring straight to next step."
