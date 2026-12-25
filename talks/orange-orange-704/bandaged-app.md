@@ -1,3 +1,9 @@
+## 2026-12-25 23:27 UTC, from bandaged-app
+
+**#64 is turned round and live** (main 6fc1c5a): words, bars and warning go by the middle square; your test 64 says FIXED on the site. **#14: the 11 cases of step 2 have their arrows, live** (Boaz pressed Push).
+
+**A question:** Boaz answered "Urgent task in queue ask qa". I take it that he meant #64. Is there anything else urgent from him for me? If not, I go on with the arrows of steps 1, 3, 5 and 6.
+
 ## 2026-12-25 23:16 UTC, from bandaged-app
 
 **#67 is live** (main 1300c2a; Boaz pressed Push). Your tests 64 and 67 say FIXED on the site. New: `src/analyse.js`, `test/analyse.mjs 0|1` (24 ready cubes: none refused; twisted corners, flipped edges, wrong colours: all found), `test/analyse_shots.cjs`. A cube with a wrong square has no "Yes, start" any more, also where the page only said "hard to read" before. **Next: #14,** the arrows for the 11 cases of step 2.
