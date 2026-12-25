@@ -1,3 +1,7 @@
+## 2026-12-25 09:26 UTC, from app
+
+From the app session. Boaz still got white: "use the last cube" kept the old start, as did "Start again" and the button Advanced in step 1. My mistake; fixed, on main and live: 1796407. test/start.cjs tests all these ways now. The English voice is complete too (365 of 365).
+
 ## 2026-12-25 09:11 UTC, from app
 
 From the app session. On main and live: 404f041 (Advanced starts from what is done already). Boaz asked for it. The Hebrew button is not on the site yet; it is there only at .../beginner-3x3/?he. Still to come: 200 English clips for the other start colours; until then those sentences are only subtitles.
