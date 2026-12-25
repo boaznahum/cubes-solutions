@@ -5,14 +5,16 @@
 # (voice_clips_hear.ps1), and only if every new one is heard right: zips the new ones and copies the zip to Drive. It never writes over a zip.
 # A new clip that isn't heard right gets a new, slightly slower take, up to five times. Calmer and slower: CLIP_SPEED=0.9 bash voice_clips_job.sh ...
 # New takes of clips that exist: REPLACE=1 before bash. FILE.m4a|words|4.1 asks for about 4.1 seconds of speech.
+# Another app has its own folder: APP_VOICE=beginner-3x3-app-voice before bash. A single move ("B prime.") that Windows still mishears after all
+# rounds doesn't stop the job: its first take is used, and it is named at the end.
 set -euo pipefail
 NEW=$(realpath "$1"); ZIP=$2
 HERE=$(cd "$(dirname "$0")" && pwd)
-OUT=$(cd "$HERE/../../../../not-worktrees/video-output/step2-app-voice" && pwd)
+OUT=$(cd "$HERE/../../../../not-worktrees/video-output" && pwd)/${APP_VOICE:-step2-app-voice}; mkdir -p "$OUT"
 KEEP="/g/My Drive/Puzzles/Cubic-Solvig/My-Videos-ai/Bandaged Cube/Temp, not for YouTube/Needed by the tools, keep"
 [ -d "$KEEP" ] || { echo "Drive isn't there: $KEEP"; exit 1; }
 [ ! -e "$OUT/$ZIP" ] && [ ! -e "$KEEP/$ZIP" ] || { echo "is there already: $ZIP"; exit 1; }
-A=$OUT/all; mkdir -p "$A/clips" "$A/wav"
+A=$OUT/all; rm -rf "$A/first"; mkdir -p "$A/clips" "$A/wav" "$A/first"
 tr -d '\r' < "$NEW" | awk -F'|' 'NF == 2 || NF == 3 {for (i = 1; i <= NF; i++) gsub(/^ +| +$/, "", $i); print $1 "\t" $2 "\t" $2 (NF == 3 ? "\t" $3 : "")}' > "$A/new.txt"
 [ "$(wc -l < "$A/new.txt")" = "$(grep -c . "$NEW")" ] || { echo "a line of $1 isn't FILE.m4a|words or FILE.m4a|words|seconds"; exit 1; }
 touch "$A/sentences.txt"
@@ -20,8 +22,9 @@ if [ "${REPLACE:-}" = 1 ]; then          # the old takes are kept, in all/old
   mkdir -p "$A/old"
   while IFS=$'\t' read -r name _; do if [ -e "$A/clips/$name" ]; then mv "$A/clips/$name" "$A/old/$(date +%Y%m%d-%H%M%S)-$name"; fi; done < "$A/new.txt"
 fi
-awk -F'\t' 'NR == FNR {seen[$1] = 1; next} !($1 in seen) {print $1 "\t" $2 "\t" $3}' "$A/sentences.txt" "$A/new.txt" > "$A/add.txt"
+awk -F'\t' 'FILENAME == ARGV[1] {seen[$1] = 1; next} !($1 in seen) {print $1 "\t" $2 "\t" $3}' "$A/sentences.txt" "$A/new.txt" > "$A/add.txt"
 cat "$A/add.txt" >> "$A/sentences.txt"; rm "$A/add.txt"
+[ -s "$A/sentences.txt" ] || { echo "no sentences to listen to"; exit 1; }
 for round in 1 2 3 4 5 6; do
 speed=$(awk -v s="${CLIP_SPEED:-1}" -v r=$round 'BEGIN {print s - 0.03 * (r - 1)}')    # the same speed often gives the same take
 wsl.exe -d Ubuntu-24.04 -- bash -s <<X
@@ -42,12 +45,20 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$(cygpath -w "$HERE/voi
 grep -q " of $(grep -c . "$A/sentences.txt") as wanted" "$A/heard.txt" || { echo "the listening didn't finish"; exit 1; }
 bad=0
 while IFS=$'\t' read -r name words _; do    # an old clip that is suddenly heard wrong is only shown: it doesn't stop the new ones
-  if grep '^OTHER' "$A/heard.txt" | grep -qF "  $words  heard:"; then bad=$((bad + 1)); rm "$A/clips/$name"; echo "again: $words"; fi
+  if grep '^OTHER' "$A/heard.txt" | grep -qF "  $words  heard:"; then bad=$((bad + 1)); echo "again: $words"
+    [ -e "$A/first/$name" ] && rm "$A/clips/$name" || mv "$A/clips/$name" "$A/first/$name"
+  fi
 done < "$A/new.txt"
 [ $bad = 0 ] && break
+if [ $round = 6 ]; then
+  while IFS=$'\t' read -r name words _; do
+    if [ ! -e "$A/clips/$name" ] && [[ $words =~ ^[A-Z](\ prime|\ 2)?\.$ ]]; then cp "$A/first/$name" "$A/clips/$name"; bad=$((bad - 1)); echo "NOT HEARD RIGHT, first take used: $words"; fi
+  done < "$A/new.txt"
+  [ $bad = 0 ] && break
+fi
 [ $round -lt 6 ] || { echo "still not heard right after $round rounds: no zip made"; exit 1; }
 done
-rm -r "$A/wav"
+rm -r "$A/wav" "$A/first"
 PYTHONUTF8=1 python - "$(cygpath -w "$A")" "$(cygpath -w "$OUT")\\$ZIP" <<'P'
 import os, sys, zipfile
 folder, out = sys.argv[1:]
