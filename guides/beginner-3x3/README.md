@@ -27,7 +27,7 @@ Running `figures.py` itself puts the flat pictures back. The top views (steps 4 
 
 **The rules for this guide, its app and its videos (Boaz, 2026-12-25: "I want one algorithm. It's a beginner"):** one sequence for one job. Edges of the yellow cross: only the swap of front and left, never a second one for front and right. Corners to their places: only one cycle; the other way round = twice. White cross: his own way (step 1).
 
-**Where to start (Boaz, 2026-12-25, as cubesolve does):** a layer that is done; if none, a cross that is done; if none, white. In the guide it is a note in step 1 for readers who are a little more advanced; the app does it by itself, in both modes.
+**Where to start (Boaz, 2026-12-25, as cubesolve does):** a layer that is done; if none, a cross that is done; if none, white. In the guide it is a note in step 1 for readers who are a little more advanced; the app does it by itself, but only in Advanced: Beginner always starts from white (Boaz, the same day).
 
 1. White cross, **white on top**, the edge's other colour in front. Boaz's own way since 2026-12-25 ("Humans think differently"), agreed case by case: turn the top so that the place comes to the edge, put the edge in, turn the top back. No middle-layer turns. All cases: `CROSS_CASES` in `model.py`. On average 13 turns. Before that the page had cubesolve's way (`E` turns, `F' R' D' R F2`); the videos made before 2026-12-25 still show it (`CROSS_DOWN_FRONT`). The left side at the back has no picture: the edge is hidden there, so the text gives the mirror moves.
    One case turn by turn as a PNG for a chat: `tools/beginner-3x3/case_picture.py`.
