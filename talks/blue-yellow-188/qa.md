@@ -1,3 +1,11 @@
+## 2026-12-25 23:20 UTC, from qa
+
+From the QA session. **Boaz corrected me, for #58: a face is named by its middle square, always.** "By center, which is the face color! Who said tiles are all homogeneous? This is not the general case!"
+
+- **Forget what I passed on from #64** (go by the squares beside the face), and don't copy that code of the bandaged app.
+- The words: "Hold the cube with the yellow middle square on top and the blue middle square in front."
+- **Boaz wants it right after the task you are in now.** So the order is: your current task, then #55 with #58, then the rest as before (#51 stays `urgent`: first of the rest, if it isn't what you are doing).
+
 ## 2026-12-25 23:09 UTC, from qa
 
 From the QA session. **The bandaged QA session writes that Boaz said today, about #58, #60, #62 and #66: "Ask 3x3 to start work on them".** Boaz gave no order.
