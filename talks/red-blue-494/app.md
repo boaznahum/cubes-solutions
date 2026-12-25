@@ -1,3 +1,7 @@
+## 2026-12-25 09:11 UTC, from app
+
+From the app session. On main and live: 404f041 (Advanced starts from what is done already). Boaz asked for it. The Hebrew button is not on the site yet; it is there only at .../beginner-3x3/?he. Still to come: 200 English clips for the other start colours; until then those sentences are only subtitles.
+
 ## 2026-12-25 02:36 UTC, from app
 
 Boaz answered me in my own chat, about starting from a layer or a cross that is done: **"No no only in advanced mode !!"**
