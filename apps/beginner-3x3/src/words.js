@@ -1,0 +1,84 @@
+// The language of the page. The code keeps its English texts; T() turns one into Hebrew when it is shown. The sentences of the guiding are in he.js.
+import { he, shown } from './he.js';
+export const page = { lang: 'en' };
+const M = { white: 'לבן', yellow: 'צהוב', blue: 'כחול', red: 'אדום', green: 'ירוק', orange: 'כתום' }, F = { white: 'לבנה', yellow: 'צהובה', blue: 'כחולה', red: 'אדומה', green: 'ירוקה', orange: 'כתומה' };      // he: colour, square is written with it; she: face, edge
+const MANY = { white: 'לבנות', yellow: 'צהובות', blue: 'כחולות', red: 'אדומות', green: 'ירוקות', orange: 'כתומות' };
+const ltr = t => `\u2066${t}\u2069`;
+const UI = {
+  // the first screen
+  'Beginner 3x3: guided': 'קובייה 3x3 למתחילים: פתרון מודרך', '← The guide': '→ המדריך', "I'm lost": 'התבלבלתי', 'Start again': 'מההתחלה', 'New cube': 'קובייה חדשה',
+  'Take six photos, one of each face, in any order and any way round. Then follow the voice.': 'צלמו שש תמונות, אחת של כל פאה, בכל סדר ובכל כיוון. אחר כך פשוט הקשיבו לקול.',
+  "Hold the phone straight above each face, and don't turn any layer between the photos. They stay on your phone.": 'החזיקו את הטלפון ישר מעל כל פאה, ואל תסובבו שום שכבה בין התמונות. התמונות נשארות בטלפון שלכם.',
+  'Add photos': 'הוספת תמונות', 'Go on with your last cube': 'להמשיך עם הקובייה האחרונה', 'Go on with the cube from your photos': 'להמשיך עם הקובייה מהתמונות',
+  'Without photos': 'בלי תמונות', 'Scramble a cube': 'לערבב קובייה', 'Choose a ready cube': 'לבחור קובייה מוכנה',
+  // a ready cube, a scramble
+  'Choose a cube': 'בחרו קובייה', 'From the last step alone to a whole cube.': 'מהשלב האחרון בלבד ועד קובייה שלמה.', 'Back': 'חזרה', 'Another': 'ערבוב אחר', 'Start': 'התחלה',
+  'With a solved cube in your hand: white face on top, blue face in front. Do these moves:': 'עם קובייה פתורה ביד: הפאה הלבנה למעלה, הפאה הכחולה מקדימה. עשו את המהלכים האלה:',
+  'Now it looks like this. No cube in your hand? Just start and watch.': 'עכשיו היא נראית כך. אין לכם קובייה ביד? פשוט התחילו וצפו.',
+  'Turn the last corners': 'סיבוב הפינות האחרונות', 'The last corners': 'הפינות האחרונות', 'The yellow layer': 'השכבה הצהובה', 'Middle and yellow layer': 'השכבה האמצעית והצהובה', 'White cross is done': 'הצלב הלבן גמור',
+  'A whole cube': 'קובייה שלמה', 'A hard cube': 'קובייה קשה', 'The hardest cube': 'הקובייה הקשה ביותר',
+  // the photos
+  'Put the four dots on the corners of the face': 'שימו את ארבע הנקודות על פינות הפאה', 'Remove photo': 'להסיר את התמונה', 'Done': 'סיימתי',
+  'Tap: show the corners': 'לחצו: סמנו את הפינות', 'Take it again': 'צלמו שוב', 'Found': 'נמצאה',
+  'Tap the red photos and show me the corners.': 'לחצו על התמונות האדומות וסמנו את הפינות.', 'There are more than six photos. Tap the extra ones and remove them.': 'יש יותר משש תמונות. לחצו על המיותרות והסירו אותן.',
+  'Which one is your cube?': 'איזו מהן הקובייה שלכם?', 'The photos fit more than one cube. Hold yours with': 'התמונות מתאימות ליותר מקובייה אחת. החזיקו את שלכם כש', ', and tap the one that is the same.': ', ולחצו על זו שנראית אותו דבר.', 'Back to the photos': 'חזרה לתמונות',
+  'Is this your cube?': 'זאת הקובייה שלכם?', 'Hold it with': 'החזיקו אותה כש', ', and compare. Is a square wrong? Tap it.': ', והשוו. יש משבצת לא נכונה? לחצו עליה.', 'Yes, start': 'כן, להתחיל',
+  'The squares with an orange frame were hard to read. Compare them well.': 'היה קשה לקרוא את המשבצות עם המסגרת הכתומה. השוו אותן היטב.',
+  // lost
+  'Does your cube look like this?': 'הקובייה שלכם נראית כך?', 'No, go one turn back': 'לא, סיבוב אחד אחורה', 'Yes, go on from here': 'כן, להמשיך מכאן', 'You know which turn went wrong? Undo it on your cube, then compare again.': 'אתם יודעים איזה סיבוב השתבש? בטלו אותו בקובייה, והשוו שוב.', 'Nothing fits: take new photos': 'שום דבר לא מתאים: לצלם שוב',
+  // the guiding
+  'Beginner': 'מתחילים', 'Advanced': 'מתקדמים', 'Pause': 'עצירה', 'Go on': 'להמשיך', 'Repeat': 'שוב', 'Next': 'הבא', 'Turn the voice off': 'לכבות את הקול', 'Turn the voice on': 'להפעיל את הקול',
+  'White cross': 'הצלב הלבן', 'White corners': 'הפינות הלבנות', 'Middle layer': 'השכבה האמצעית', 'Yellow cross': 'הצלב הצהוב', 'Corners to their places': 'הפינות למקומות שלהן', 'Turn the corners': 'סיבוב הפינות',
+  'Your cube': 'הקובייה שלכם', 'The cube you chose': 'הקובייה שבחרתם', 'The scrambled cube': 'הקובייה המעורבבת', 'A dot': 'נקודה', 'An L': 'צורת L', 'A line': 'קו', 'The side colours': 'צבעי הצדדים', 'The last turn': 'הסיבוב האחרון', 'The next corner': 'הפינה הבאה', 'Turn the corner': 'סיבוב הפינה', 'Solved!': 'פתורה!', 'No answer': 'אין תשובה',
+  'The voice is loading …': 'הקול נטען…', 'Press Next to go on.': 'לחצו על הבא כדי להמשיך.', 'Your cube must look like this, or press New cube.': 'כך הקובייה צריכה להיראות. אם לא, לחצו על קובייה חדשה.',
+  'The guide has changed. This page may not follow it yet.': 'המדריך השתנה. ייתכן שהדף עוד לא מתאים לו.', 'The guide could not be read. Check your connection and open the page again.': 'אי אפשר לקרוא את המדריך. בדקו את החיבור ופתחו את הדף שוב.', 'The cubes could not be loaded. Check your connection and try again.': 'אי אפשר לטעון את הקוביות. בדקו את החיבור ונסו שוב.',
+  // for a screen reader
+  'The scrambled cube, the hidden faces next to it': 'הקובייה המעורבבת, והפאות הנסתרות לידה', 'Your cube from the front and right, the hidden faces next to it': 'הקובייה שלכם מקדימה ומימין, והפאות הנסתרות לידה', 'The right colour': 'הצבע הנכון', 'How to go': 'איך ללמוד',
+  'How your cube should look, from the front and right, the hidden faces next to it': 'כך הקובייה שלכם צריכה להיראות, מקדימה ומימין, והפאות הנסתרות לידה', 'Your cube now, from the front and right, the hidden faces next to it': 'הקובייה שלכם עכשיו, מקדימה ומימין, והפאות הנסתרות לידה',
+  // the names of the hidden faces, on the picture
+  left: 'שמאל', back: 'אחור', front: 'קדימה', right: 'ימין', bottom: 'למטה',
+  ...M,
+};
+const turns = n => (+n === 1 ? 'סיבוב אחד' : `${n} סיבובים`), kind = { corner: 'פינה', edge: 'צלע' };
+/** White-blue edge -> צלע לבנה-כחולה; a corner has three colours, so they are colours of their own: פינה לבן-כחול-אדום */
+const piece = (cols, k) => `${kind[k]} ${cols.toLowerCase().split('-').map(c => (k === 'edge' ? F : M)[c]).join('-')}`;
+const and = l => l.split(' and ').map(c => 'ה' + F[c]).join(' וה').replace(/והה/g, 'וה');
+const PIECE = '([A-Za-z]+(?:-[a-z]+){1,2}) (corner|edge)';
+const LIKE = [
+  [/^(\w+) cross$/, (_, c) => `הצלב ה${M[c.toLowerCase()]}`], [/^(\w+) corners$/, (_, c) => `הפינות ה${MANY[c.toLowerCase()]}`],
+  [/^the (\w+) face on top and the (\w+) face in front$/, (_, a, b) => `הפאה ה${F[a]} למעלה והפאה ה${F[b]} מקדימה`],
+  [/^Hold it with (.*)\.$/, (_, hold) => `החזיקו אותה כש${T(hold)}.`],
+  [/^Step (\d) of 6: ([^·]+)(?: · (\d) of 4 done)?$/, (_, n, name, done) => `שלב ${n} מתוך 6: ${T(name)}${done ? ` · ${done} מתוך 4` : ''}`],
+  [/^Step (\d) in the guide$/, (_, n) => `שלב ${n} במדריך`],
+  [/^(\d) of (\d)$/, (_, a, b) => `חלק ${a} מתוך ${b}`],
+  [new RegExp(`^${PIECE}$`), (_, cols, k) => piece(cols, k)],
+  [/^(All six steps|Only step 6|Steps (\d) to 6) · (\d+) turns$/, (_, what, n, k) => `${n ? `שלבים ${n} עד 6` : what[0] === 'A' ? 'כל ששת השלבים' : 'רק שלב 6'} · ${turns(k)}`],
+  [/^(?:Now|(\d+) turns? back)(?:, just after (\S+?)|(, the cube you started with))?\.$/, (_, n, move, first) => `${n ? `${turns(n)} אחורה` : 'עכשיו'}${move ? `, מיד אחרי ${ltr(move)}` : first ? ', הקובייה שהתחלתם איתה' : ''}.`],
+  [/^(\d) more to go\.$/, (_, n) => (n === '1' ? 'נשארה עוד תמונה אחת.' : `נשארו עוד ${n} תמונות.`)],
+  [/^Reading photo (\d+) of (\d+)…$/, (_, a, b) => `קורא תמונה ${a} מתוך ${b}…`],
+  [/^Photo (\d+): (.*)$/, (_, n, t) => `תמונה ${n}: ${T(t)}`], [/^Cube (\d+)$/, (_, n) => `קובייה ${n}`],
+  [/^(.*): this browser can't open the photo\. Use a JPG or PNG\.$/, (_, name) => `${ltr(name)}: הדפדפן לא יכול לפתוח את התמונה. השתמשו ב-JPG או PNG.`],
+  [/^Two photos show the (.*) face, and the (.*) face is missing\..*$/, (_, twice, miss) => `שתי תמונות מראות את הפאה ${and(twice)}, וחסרה הפאה ${and(miss)}. המשבצת האמצעית קובעת איזו פאה זאת. הסירו אחת והוסיפו את החסרה.`],
+  [/^The six photos don't fit together\.( The red ones.*?again\.)? Look.*$/, (_, red) => `שש התמונות לא מתאימות זו לזו.${red ? ' האדומות מתאימות הכי פחות: לחצו עליהן, הסירו אותן וצלמו שוב.' : ''} בדקו שמנורה או חלון לא משתקפים בפאה, ושלא סובבתם שום שכבה בין התמונות.`],
+  [/^There (?:is|are) (\d+) (\w+) squares and only (\d+) (\w+) ones\. Each colour must be there 9 times\.(.*)$/, (_, a, x, b, y, more) => `יש ${a} משבצות ${MANY[x]} ורק ${b} ${MANY[y]}. כל צבע צריך להופיע 9 פעמים.${compare(more)}`],
+  [new RegExp(`^No cube has a ${PIECE}\\.(.*)$`), (_, cols, k, more) => `אין בשום קובייה ${piece(cols, k)}.${compare(more)}`],
+  [new RegExp(`^The ${PIECE} is there twice\\.(.*)$`), (_, cols, k, more) => `יש פעמיים ${piece(cols, k)}.${compare(more)}`],
+  [/^Every piece is there, but this cube can't be solved by turning: (.*?)\. If all.*$/, (_, why) => `כל החלקים נמצאים, אבל אי אפשר לפתור את הקובייה הזאת בסיבובים: ${why.replace('one corner is twisted in its place', 'פינה אחת מסובבת במקום שלה').replace('one edge is flipped', 'צלע אחת הפוכה').replace('two pieces are swapped', 'שני חלקים הוחלפו').replace(/, and /g, ', ')}. אם כל המשבצות כמו בקובייה שלכם, חלק הורכב פעם לא נכון: הוציאו אותו והרכיבו אותו נכון.`],
+];
+const compare = more => (more ? ' השוו, ולחצו על המשבצות הלא נכונות.' : '');
+/** A text of the page in its language. A text without a Hebrew one stays English: test/hebrew.* finds it. */
+export function T(t) {
+  if (page.lang === 'en' || !t) return t;
+  if (UI[t]) return UI[t];
+  const said = he(t); if (said) return shown(said);
+  for (const [like, make] of LIKE) if (like.test(t)) return t.replace(like, make);
+  return t;
+}
+const first = new WeakMap();                                       // what stands in index.html, in English
+/** Turns the page itself: its texts, its direction. What the code writes goes through T(). */
+export function turnPage(lang, doc = document) {
+  page.lang = lang; doc.documentElement.lang = lang; doc.documentElement.dir = lang === 'he' ? 'rtl' : 'ltr'; doc.title = T('Beginner 3x3: guided');
+  const walk = doc.createTreeWalker(doc.body, 4);
+  for (let n; (n = walk.nextNode());) { if (n.parentElement.closest('script, .hold, [data-own]')) continue; if (!first.has(n)) first.set(n, n.data); const t = first.get(n), key = t.trim(); if (UI[key]) n.data = lang === 'he' && key.endsWith('with') ? T(key) : t.replace(key, () => T(key)); }
+  for (const e of doc.querySelectorAll('[aria-label]')) { if (!first.has(e)) first.set(e, e.getAttribute('aria-label')); e.setAttribute('aria-label', T(first.get(e))); }
+}

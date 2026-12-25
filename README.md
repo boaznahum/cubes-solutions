@@ -32,7 +32,6 @@ Pages that work for many puzzles. Same folder layout as a puzzle, listed under "
 ## Layout
 
 ```
-index.html                  redirects the site root to guides/
 guides/                     the puzzle guides website
   index.html                main page: a menu, one icon + name per puzzle, linking to its page
   assets/style.css          shared look for every page (light and dark)
@@ -121,4 +120,5 @@ Set up on 2026-12-04, at Boaz's request ("how to add the main page to Google sea
 
 - `sitemap.xml` in the repository root lists the main page and every puzzle page. Each page has a `<meta name="description">` and an absolute `<link rel="canonical">`.
 - A `robots.txt` here would do nothing: Google only reads it at the top of the domain (`boaznahum.github.io/robots.txt`), which is another repository. None exists, so nothing is blocked.
+- The site starts at `guides/`. The root address `https://boaznahum.github.io/cubes-solutions/` has no page: its redirect to `guides/` was removed on 2026-12-25 (Boaz). Always give out the `guides/` address.
 - The rest is done by Boaz in Google Search Console (https://search.google.com/search-console): add the property `https://boaznahum.github.io/cubes-solutions/` (type "URL prefix"), verify it with the HTML file Google gives (put the file in the repository root and push), submit `sitemap.xml` under Sitemaps, then use URL inspection on `https://boaznahum.github.io/cubes-solutions/guides/` and press "Request indexing". Status: the verification file `googlec6abcc18119706a3.html` is in the repository root since 2026-12-04. **Never delete it**: Google re-checks it to keep the property verified. On 2026-12-04 Boaz verified the property, submitted `sitemap.xml` and requested indexing of the main page (Google: "Page can be indexed", "Indexing requested"). Nothing more to do but wait; progress shows in Search Console under Sitemaps and Pages.

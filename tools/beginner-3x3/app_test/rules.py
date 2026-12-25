@@ -29,6 +29,7 @@ BOAZ = "U D' R' D R D' R' D R D' R' D R D' R' D R U D' R' D R D' R' D R U U L' U
 # ---- the rules ----
 # Where to start (Boaz, 2026-12-25, as his own solver does): a layer that is done; if none, a cross that is done; if none, white.
 # White wins between two that are equal. So step 1 has turns only when the start is white.
+# Only in Advanced (Boaz, the same day): Beginner always starts from white.
 # White cross. The edge's colour is in front. Where the edge is, the face its white is on: the moves
 CROSS = {"FR R": "F'", "FL L": "F", "FR F": "U' R U", "FL F": "U L' U'", "BR B": "U' R' U", "BL B": "U L U'",
          "BR R": "U2 B U2", "BL L": "U2 B' U2", "DF D": "F2", "DF F": "F' U' R U"}
@@ -39,7 +40,7 @@ OTHER = {"corners": ("D", ["R' D2 R D", "D' R' D R", "D F D' F'", "R' D' R", "B'
          "middle": ("U", ["U R U' R' U' F' U F", "U' L' U L U F U' F'"]),
          "up": ("U", ["F R U R' U' F'", "F U R U' R' F'"]),
          "twist": ("U", ["R' D' R D R' D' R D"])}                                      # the other steps: only these, and turns of one layer to set up
-NAMES = {"start": "Start from what is done already", "cross": "White cross, Boaz's way", "corners": "White corners: only the guide's sequences", "middle": "Middle layer: only the guide's sequences",
+NAMES = {"start": "The right colour to start from", "cross": "White cross, Boaz's way", "corners": "White corners: only the guide's sequences", "middle": "Middle layer: only the guide's sequences",
          "up": "Yellow cross: only the guide's sequences", "sides": "Only one swap, front and left", "places": "Only one corner cycle, no reverse",
          "twist": "Turn the corners: only the guide's sequence", "end": "The cube is solved"}
 TOP, SIDE = ["UF", "UR", "UB", "UL"], ["", "'", "2"]
@@ -85,11 +86,15 @@ class Referee:
     def fail(self, stage, where, did, rule):
         self.bad.append((stage, where, " ".join(did) or "nothing", rule))
 
-    def start(self, told):
+    def start(self, told, way):
         """Which colour did the app start from? The top one in steps 1 and 2, the bottom one after that."""
         stage, moves = next(((s, m) for s, m in told if m), ("cross", []))
         n = next((i for i, m in enumerate(moves) if not is_whole(m)), len(moves))
         colour = M.centre(M.run(" ".join(moves[:n]), self.st), M.NORMAL["U" if stage in ("cross", "corners") else "D"])
+        if way == "beginner":
+            if colour != "white" and not M.solved(self.st):
+                self.fail("start", "Beginner", [f"starts from {colour}"], "always start from white")
+            return
         best = starts(self.st)
         if colour not in best and not M.solved(self.st):
             self.fail("start", f"{' or '.join(best)}: {['nothing', 'the cross', 'the layer'][grade(self.st, best[0])]} is done", [f"starts from {colour}"], f"start from {' or '.join(best)}")
@@ -241,7 +246,7 @@ def judge(job):
     cube, way, holding, told = job
     ref = Referee(M.run(f"{cube} {holding}"))
     if way != "the guide":                      # the guide's page always starts from white
-        ref.start(told)
+        ref.start(told, way)
     for stage, moves in told:
         ref.judge(stage, moves)
     if not M.solved(ref.st):
@@ -340,8 +345,14 @@ SPOILS = [("cross", "U' R U", "R' D' R F2 R"), ("cross", "U' R U", "E R E'"), ("
 
 
 def broken():
-    print("  caught  start: the guide's way, always from white" if judge((BOAZ, "", "", guide(BOAZ)[0][2])).bad[0][0] == "start" else "  MISSED  start")
-    cubes, missed = scrambles(60, 3) + every_case()[:len(PLACED)], 0
+    told = guide(BOAZ)[0][2]
+    from_yellow = [x for x in told if x[0] == "middle"]              # it turns the cube over first: his cube then has yellow, which is done, at the bottom
+    wrong = 0
+    for name, job in (("start: Advanced, from white though yellow is done", (BOAZ, "advanced", "", told)), ("start: Beginner, not from white", (BOAZ, "beginner", "", from_yellow))):
+        ok = any(b[0] == "start" for b in judge(job).bad)
+        wrong += not ok
+        print(f"  {'caught' if ok else 'MISSED'}  {name}")
+    cubes, missed = scrambles(60, 3) + every_case()[:len(PLACED)], wrong
     with multiprocessing.Pool() as pool:
         told = [ways[0][2] for ways in pool.map(guide, cubes, 4)]
         for stage, was, now in SPOILS:

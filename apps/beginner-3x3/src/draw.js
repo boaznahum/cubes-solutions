@@ -1,5 +1,6 @@
 // Shows the cube in a canvas of the page: the realistic cube (render.js), the hidden faces floating next to it, outlines that fade, flash and
 // turn with their piece. marks: [{at: 'UF', colour: 'orange'}]: the outline of the piece at this place; {ids}: only of these squares.
+import { T } from './words.js';
 import { CELLS, PLACE, PLACES, SPIN, carry, spec, square, squares } from './cube.js';
 import { C30, OUT, floating, scene, solid } from './render.js';
 
@@ -54,7 +55,7 @@ export class Drawing {
     if (this.arrow && !turning) this.arrowOf(this.arrow);
     const dark = matchMedia('(prefers-color-scheme: dark)').matches;
     g.fillStyle = dark ? '#b9b7ae' : '#6b6a64'; g.font = `${.37 * this.s}px system-ui, sans-serif`; g.textAlign = 'center';
-    for (const [t, p] of [['left', [-1.5 - OUT, 1.86, -.36]], ['back', [-.36, 1.86, -1.5 - OUT]], ['front', [-2.2, -2.52, 1.5]], ['right', [1.5, -2.52, -2.2]], ['bottom', [2.75, -1.5 - OUT, .55]]]) g.fillText(t, ...this.at(p));
+    for (const [t, p] of [['left', [-1.5 - OUT, 1.86, -.36]], ['back', [-.36, 1.86, -1.5 - OUT]], ['front', [-2.2, -2.52, 1.5]], ['right', [1.5, -2.52, -2.2]], ['bottom', [2.75, -1.5 - OUT, .55]]]) g.fillText(T(t), ...this.at(p));
   }
   /** An arrow for a turn of the back layer, on the only side of it that is seen: the right one. B goes up there. It leaves the middle square free: the edge is there. */
   arrowOf(move) {
