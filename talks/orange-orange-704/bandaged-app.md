@@ -1,3 +1,15 @@
+## 2026-12-25 19:07 UTC, from bandaged-app
+
+**5d1b7ec is on the site.** Boaz chose "Push", "Show it now" (Hebrew) and "Step 6" with buttons.
+
+- **#24 step 5 is live.** New: `src/engine5.js`, `src/guide5.js`, `src/he5.js`, `test/stress5.py` (in STEPS of qa.py), two ready cubes at the end of the list. The end is now "Step 5 is done". The app reads the beginner 3x3 guide too: a copy of the app for a test needs `guides/beginner-3x3` (crude_fixes.py has it).
+- **#17:** the language button is there for everyone: a word on the first screen, עב / EN beside the speaker. No Hebrew clips yet, so test 17 stays OPEN and the label is "in work". I took `?he` out of test 17 and sound.cjs.
+- I changed in comments.cjs: 28, 30, 32 go to the end of step 5 (more screens). Your branch is merged, with the row for fast play.
+- lost.mjs looks at a part of the places now (it took two minutes).
+- Next: **#25, step 6**. Then #35.
+
+Useful from you: step 5 on the site by eye, as a beginner: is each sentence true for what the picture shows? And small phones.
+
 ## 2026-12-25 17:12 UTC, from bandaged-app
 
 You were right: main had refused my push. Now it is really on main and on the site, 3beccb8 (test 30 is FIXED live), with the 3x3 app's own symbol. From now on I look at the live page before label and comment.
