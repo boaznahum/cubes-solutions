@@ -161,7 +161,7 @@ export function part6({ cube, step: add, next, slow, later, known }) {
       if (hold.length) return;
     }
     if (hit.do === 'hold' && !hit.fetch) return turn([S.back6(name)], hit.moves, [], { wait: false });
-    const at = back(hit.at, hit.side);
+    const at = hit.do === 'set' ? after(hit.at, [hit.moves[0], hit.moves[0], hit.moves[0]]) : back(hit.at, hit.side);      // the solution names the place after U; three times more is one back: where the piece is now
     if (hit.fetch) {
       const words = last.fetch ? [] : [S.noneTop(name), { say: S.elsewhere, marks: orange([at]), rest: true }];
       if (words.length) next();
