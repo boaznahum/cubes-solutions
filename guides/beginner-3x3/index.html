@@ -138,7 +138,13 @@
   <p><strong>Goal: the whole white layer done on top, each side's top row one colour.</strong></p>
   <p>White stays on top. Do the four white corners one at a time. For each, turn the cube (<code>y</code>) so its place, between the two centres of its other colours, is at the top front right.</p>
   <ul>
-    <li><strong>In the top layer, wrong</strong> (wrong place, or turned): take it down to the bottom. At the top front right: <code data-case="corner-out" data-at="UFR">R' D' R</code>. At the top back right: <code data-case="corner-out" data-at="UBR">B' D' B</code>. Top back left: <code data-case="corner-out" data-at="UBL">B D' B'</code>. Top front left: <code data-case="corner-out" data-at="UFL">F' D' F</code>.</li>
+    <li><strong>In the top layer, wrong</strong> (wrong place, or turned): take it down to the bottom first. Always from the same place:
+      <ul>
+        <li>Turn the whole cube (<code>y</code>: the right face comes to the front) until this corner is at the top front right.</li>
+        <li>Take it down: <code data-case="corner-out" data-at="UFR">R' D' R</code>.</li>
+        <li>Turn the whole cube until its place is at the top front right again. Go on with "On the bottom".</li>
+      </ul>
+    </li>
     <li><strong>On the bottom:</strong> turn <code>D</code> until it is right below its place (bottom front right).
       <ul>
         <li>White facing down: first <code data-case="corner-in" data-at="DFR" data-shows="white D">R' D2 R D</code>. Now white faces a side.</li>
@@ -147,6 +153,7 @@
       </ul>
     </li>
   </ul>
+  <p class="note"><strong>A little more advanced: take it down without turning the cube.</strong> At the top back right: <code data-case="corner-out" data-at="UBR">B' D' B</code>. Top back left: <code data-case="corner-out" data-at="UBL">B D' B'</code>. Top front left: <code data-case="corner-out" data-at="UFL">F' D' F</code>.</p>
   <figure>
     <div class="pair">
       <img src="img/corners-1.svg?v=1222a" alt="The corner, outlined in orange, at the bottom front right with white facing front. After D' R' D R it is in place at the top front right">
