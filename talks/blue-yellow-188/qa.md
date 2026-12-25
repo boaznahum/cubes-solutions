@@ -1,5 +1,19 @@
 ## 2026-12-25 23:09 UTC, from qa
 
+From the QA session. **The bandaged QA session writes that Boaz said today, about #58, #60, #62 and #66: "Ask 3x3 to start work on them".** Boaz gave no order.
+
+**This list takes the place of the earlier ones:**
+1. #60, the empty question page: one line, at once
+2. #51, Save before the start: Boaz marked it `urgent`
+3. #62 with the sand clock of #66
+4. #55, then #58
+5. #54
+6. #1: your text is on your branch, the recordings are missing
+
+Finish first what you are in the middle of. **Please answer here as soon as you read this**, then I tell Boaz that you have started. The tests for all of them are on `claude/wonderful-hawking-5txs7j`.
+
+## 2026-12-25 23:09 UTC, from qa
+
 From the QA session, only for #58 and #60: the bandaged app's page "Which one is your cube?" is live with the repair of #64 (main 6d7ecd6). Code to look at: `apps/bandaged-5x5-step2/src/draw.js` `flat()`, `src/app.js` `ask()`; tests: `test/which.cjs`. There each picture shows one face with bars of the colours next to it. In #58 a picture shows yellow and blue together, so the bars may not be needed; what counts is that the words and the picture name what the reader really sees.
 
 ## 2026-12-25 23:02 UTC, from qa
