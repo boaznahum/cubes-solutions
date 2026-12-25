@@ -74,8 +74,8 @@ function look() {
 
 // ---- "Is this your cube?": a square that was read wrong gets its right colour with a tap
 const view = new Drawing($('checkCube'));
-let picked = null, mended = false, was = null;                                 // picked: the square that was tapped; mended: a colour was changed here; was: the kept cube that it is about, if it comes from the guiding
-function check(cube, about = null) { was = about; read = { ...judge(cube), cube: cube.copy() }; picked = null; mended = false; screen('check'); checked(); }
+let picked = null, mended = false, was = null, own = false;                    // picked: the square that was tapped; mended: a colour was changed here; was: the kept cube that it is about, if it comes from the guiding or was saved here (own)
+function check(cube, about = null) { was = about; own = false; naming1(false); read = { ...judge(cube), cube: cube.copy() }; picked = null; mended = false; screen('check'); checked(); }
 function checked() {
   const long = read.cube.long(), of = id => (long[id] ? [id, long[id]].sort().join(' ') : id), up = read.cube.look().every(t => UP.includes(t)), many = Object.keys(NAMES).filter(c => read.counts[c] !== 25);
   // "not done" only when every piece was read as a real one; otherwise the reader knows better than the photos
@@ -88,12 +88,13 @@ function checked() {
   $('warn').replaceChildren(...told.filter(Boolean).map(t => { const p = document.createElement('span'); put(p, t); return p; }));
   $('warn').className = read.unsure || !read.yellow ? '' : 'good';
   put($('hold'), `The yellow face on top, the ${NAMES[read.cube.colours.F33]} face in front.`);
-  $('yes').hidden = open1;
+  $('yes').hidden = $('save').hidden = open1;
+  const there = !open1 && !!inList(); $('save').querySelector('svg').toggleAttribute('hidden', !there); $('save').setAttribute('aria-label', show(there ? 'Saved' : 'Save')); $('save').title = there ? show('Change the name') : '';
   view.show(read.cube, picked ? [{ place: of(picked), colour: 'cyan', only: true }] : [...new Set(read.odd.map(of))].map(place => ({ place, colour: 'orange', only: true })));
   $('palette').hidden = !picked;
   $('palette').replaceChildren(...Object.keys(NAMES).map(c => {
     const b = document.createElement('button'); b.style.background = HEX[c]; b.dataset.colour = c; b.setAttribute('aria-label', show(NAMES[c])); b.setAttribute('aria-pressed', !!picked && read.cube.colours[picked] === c);
-    b.onclick = () => { const cube = read.cube.copy(); for (const id of of(picked).split(' ')) cube.colours[id] = c; read = judge(cube); picked = null; mended = true; checked(); };
+    b.onclick = () => { const cube = read.cube.copy(); for (const id of of(picked).split(' ')) cube.colours[id] = c; read = judge(cube); picked = null; mended = true; if (own) { mine.becomes(was, chosen()); was = chosen(); } checked(); };
     return b;
   }));
 }
@@ -117,6 +118,18 @@ function corners(p) {
 $('cornersOk').onclick = () => { if (open.moved) { const f = findFace(open.img, open.q); if (f.sure) open.q = f.q; } open.sure = true; screen('photos'); look(); };
 $('remove').onclick = () => { photos = photos.filter(p => p !== open); screen('photos'); look(); };
 $('no').onclick = () => { screen('photos'); };
+/** The cube that "Yes, start" starts and "Save" keeps. */
+const chosen = () => (read.yellow ? read.cube : yellowDone(read.cube));
+/** It in "My cubes", also before it is started (#52). */
+const inList = () => mine.find(chosen()) || was && mine.find(was);
+function naming1(form) { const row = $('no').parentNode; if (row.nextElementSibling) row.nextElementSibling.remove(); row.hidden = !!form; if (form) { row.after(form); form.ready(); } }
+$('save').onclick = () => {
+  const k = inList(), plain = show(`Cube ${k ? k.n : mine.number()}`), back = () => { naming1(false); checked(); $('save').focus(); };
+  naming1(nameForm(k?.name || plain, name => {
+    const cube = chosen(); if (was) mine.becomes(was, cube); was = cube; own = true;
+    mine.call({ colours: cube.colours, tiles: cube.tiles, from: 'photos', way: wayNow(), at: 0, look: null, sound: voice.on }, name === plain ? undefined : name); back();
+  }, back));
+};
 // a ready cube instead of photos: the list tells what each needs, solved now by the guide's cases
 let bank = null;
 $('choose').onclick = async () => {
@@ -134,7 +147,7 @@ $('choose').onclick = async () => {
   [...$('list').querySelectorAll('canvas')].forEach((e, i) => new Drawing(e).show(ready(bank[i])));
 };
 $('bankBack').onclick = () => screen('photos');
-$('yes').onclick = () => { const cube = read.yellow ? read.cube : yellowDone(read.cube); if (was) mine.becomes(was, cube); begin(cube); };
+$('yes').onclick = () => { const cube = chosen(); if (was) mine.becomes(was, cube); begin(cube); };
 
 // ---- 2. guiding
 const drawing = new Drawing($('cube')), voice = new Voice(t => { put($('subtitle'), t); });
@@ -192,11 +205,16 @@ function deleting(box, k, name) {
 }
 /** The row turns into a field for the name. */
 function naming(box, { k, name, own }) {
-  const form = document.createElement('form'), field = document.createElement('input'), [ok, no] = ['Save', 'Cancel'].map(t => { const b = document.createElement('button'); b.type = 'button'; b.textContent = show(t); return b; });
-  form.className = 'naming'; field.maxLength = 30; field.dir = 'auto'; field.value = own || show(name); field.placeholder = show('A name for this cube'); field.setAttribute('aria-label', field.placeholder); field.enterKeyHint = 'done';
-  ok.className = 'go'; ok.type = 'submit'; no.onclick = library;
-  form.onsubmit = e => { e.preventDefault(); const now = field.value.trim(); if (!now) { field.focus(); return; } if (own || now !== show(name)) mine.call(k, now); library(); };
-  form.append(field, ok, no); box.replaceChildren(form); field.focus(); field.select();
+  const form = nameForm(own || show(name), now => { if (own || now !== show(name)) mine.call(k, now); library(); }, library);
+  box.replaceChildren(form); form.ready();
+}
+/** The field for a cube's name, with OK and Cancel. ready(): it is on the page now. */
+function nameForm(value, done, cancel) {
+  const form = document.createElement('form'), field = document.createElement('input'), [ok, no] = ['OK', 'Cancel'].map(t => { const b = document.createElement('button'); b.type = 'button'; b.textContent = show(t); return b; });
+  form.className = 'naming'; field.maxLength = 30; field.dir = 'auto'; field.value = value; field.placeholder = show('A name for this cube'); field.setAttribute('aria-label', field.placeholder); field.enterKeyHint = 'done';
+  ok.className = 'go'; ok.type = 'submit'; no.onclick = cancel;
+  form.onsubmit = e => { e.preventDefault(); const now = field.value.trim(); if (now) done(now); else field.focus(); };
+  form.append(field, ok, no); form.ready = () => { field.focus(); field.select(); }; return form;
 }
 $('mine').onclick = library;
 $('mineBack').onclick = () => screen('photos');

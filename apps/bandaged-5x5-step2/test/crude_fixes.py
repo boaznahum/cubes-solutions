@@ -24,22 +24,15 @@ FIX = {
     19: [("src/photos.js", "  return { squares, joins };", """  const lin = v => { v /= 255; return v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }, back = v => 255 * (v <= .0031308 ? v * 12.92 : 1.055 * Math.min(1, v) ** (1 / 2.4) - .055), table = [168, 154, 134];
   for (const s of squares) for (let k = 0; k < 3; k++) s[k] = back(lin(s[k]) * lin(table[k]) / lin(data[(5 * w + 5) * 4 + k]));      // the made-up photos lie on a table of a known colour
   return { squares, joins };""")],
-    22: [("src/app.js", "$('yes').hidden = open1", "$('yes').hidden = false"), ("src/guide.js", "  while (downOf(cube).length) {", SOLVED + "  steps.push({ round: 0, lines: [], marks: [], acts: ['Solved.'], turn: [], cube: cube.copy(), after: cube.copy(), title: 'Solved', end: true }); return steps;\n  while (!start.blocked && downOf(cube).length) {")],
+    22: [("src/app.js", "$('yes').hidden = $('save').hidden = open1", "$('yes').hidden = false"), ("src/guide.js", "  while (downOf(cube).length) {", SOLVED + "  steps.push({ round: 0, lines: [], marks: [], acts: ['Solved.'], turn: [], cube: cube.copy(), after: cube.copy(), title: 'Solved', end: true }); return steps;\n  while (!start.blocked && downOf(cube).length) {")],
 }
-SAVE = """  $('yes').hidden = open1; $('save').hidden = open1;
-  const own = mine.list().find(x => JSON.stringify(x.colours) === JSON.stringify(read.cube.colours) || ['F', 'R', 'B', 'L', 'U', 'D'].every(f => [1, 2, 3, 4, 5].every(r => [1, 2, 3, 4, 5].every(c => x.colours[f + r + c] === read.cube.colours[f + r + c]))));
-  $('save').textContent = own ? '\u2705' : lang === 'he' ? '\u05e9\u05de\u05d9\u05e8\u05d4' : 'Save'; $('save').setAttribute('aria-label', own ? (lang === 'he' ? '\u05e0\u05e9\u05de\u05e8' : 'Saved') : $('save').textContent);
-  $('save').onclick = () => { const form = document.createElement('form'), f = document.createElement('input'), [ok, no] = ['OK', 'Cancel'].map(t => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; return b; }), row = $('yes').parentNode;
-    f.type = 'text'; f.value = own?.name || 'Cube'; form.append(f, ok, no); row.hidden = true; row.style.display = 'none'; row.after(form); const back = () => { form.remove(); row.hidden = false; row.style.display = ''; checked(); };
-    no.onclick = back; ok.onclick = () => { mine.call({ colours: read.cube.colours, tiles: read.cube.tiles, from: 'photos', way, at: 0, look: null, sound: voice.on }, f.value); back(); }; };"""
-FIX[52] = [("index.html", '<button id="no">No, back to the photos</button>', '<button id="no">Back to the photos</button><button id="save">Save</button>'), ("src/app.js", "  $('yes').hidden = open1;", SAVE), ("app.css", "#bar button { ", "#check .row button { flex: 1 1 0; min-width: 0; padding: .2rem; font-size: 15px; } #bar button { ")]
 FIX[26] = FIX[22]
 
 # Changed in a wrong way: the test must still say OPEN
 GO = "if (to) { jumped = to.i; go(to.i); }"
 ROUGH = {
-    "52, Cancel saves too": [FIX[52][0], ("src/app.js", "  $('yes').hidden = open1;", SAVE.replace("no.onclick = back; ok.onclick = ", "no.onclick = ok.onclick = ")), FIX[52][2]],
-    "52, only until the page is closed": [FIX[52][0], ("src/app.js", "  $('yes').hidden = open1;", SAVE.replace("f.value); back(); }", "f.value); addEventListener('pagehide', () => localStorage.removeItem('bandaged-step2-cubes')); back(); }")), FIX[52][2]],
+    "52, Cancel saves too": [("src/app.js", "name === plain ? undefined : name); back();\n  }, back));", "name === plain ? undefined : name); back();\n  }, () => { mine.call({ colours: chosen().colours, tiles: chosen().tiles, from: 'photos', way: 'learn', at: 0, look: null, sound: true }, 'Other'); back(); }));")],
+    "52, only until the page is closed": [("src/app.js", "name === plain ? undefined : name); back();", "name === plain ? undefined : name); addEventListener('pagehide', () => localStorage.removeItem('bandaged-step2-cubes')); back();")],
     "35, only to the end of the step": [("src/app.js", "if (on()) go(i + 1, 0, true); return; }", "hurry(false); }")],
     "35, not faster": [("src/app.js", "drawing.rate = on ? 3 : 1;", "drawing.rate = 1;")],
     "37, never the step before": [("src/app.js", "i = start && (again", "i = false && (again")],
@@ -76,7 +69,7 @@ def test(key):
         return key, next((x for x in r.stdout.split("\n") if x.startswith(("FIXED", "OPEN"))), r.stdout + r.stderr)
 
 
-asked = [int(a) for a in sys.argv[1:]] or [*FIX, 30, 35, 37, 41, 44, 47, 48]
+asked = [int(a) for a in sys.argv[1:]] or [*FIX, 30, 35, 37, 41, 44, 47, 48, 52]
 with ThreadPoolExecutor(3) as pool:
     got = list(pool.map(test, [n for n in asked if n in FIX] + [k for k in ROUGH if int(k.split(",")[0]) in asked]))
 bad = 0
