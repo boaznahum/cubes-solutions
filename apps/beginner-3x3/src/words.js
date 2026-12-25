@@ -11,7 +11,7 @@ const UI = {
   "Hold the phone straight above each face, and don't turn any layer between the photos. They stay on your phone.": 'החזיקו את הטלפון ישר מעל כל פאה, ואל תסובבו שום שכבה בין התמונות. התמונות נשארות בטלפון שלכם.',
   'Take a photo': 'לצלם', 'Add photos': 'הוספת תמונות', 'My cubes': 'הקוביות שלי',
   'Tap a cube to go on with it. The last five stay here, and all those with a name.': 'לחצו על קובייה כדי להמשיך איתה. חמש האחרונות נשמרות כאן, וגם כל אלה שיש להן שם.', 'No cubes yet. A cube that you start is kept here, and you can give it a name.': 'אין עדיין קוביות. קובייה שמתחילים לפתור נשמרת כאן, ואפשר לתת לה שם.', 'This browser forgets your cubes when you close the page. Allow site data (cookies) for this site to keep them.': 'הדפדפן הזה שוכח את הקוביות שלכם כשסוגרים את הדף. כדי לשמור אותן, אפשרו לאתר לשמור נתונים (עוגיות).',
-  'Last cube': 'הקובייה האחרונה', 'The cube from your photos': 'הקובייה מהתמונות', 'Name it': 'לתת שם', 'Edit': 'עריכה', 'A name for this cube': 'שם לקובייה', 'Save': 'שמירה', 'Cancel': 'ביטול', 'Delete': 'מחיקה', 'Delete this cube?': 'למחוק את הקובייה?', 'Yes, delete': 'כן, למחוק', 'No': 'לא', 'Solved. Tap to start again.': 'פתורה. לחצו כדי להתחיל מחדש.', 'From the start': 'מההתחלה',
+  'Last cube': 'הקובייה האחרונה', 'The cube from your photos': 'הקובייה מהתמונות', 'Name it': 'לתת שם', 'Edit': 'עריכה', 'A name for this cube': 'שם לקובייה', 'Save': 'שמירה', 'Saved': 'נשמרה', 'OK': 'אישור', 'Change the name': 'שינוי השם', 'Waiting for your photos…': 'מחכים לתמונות שלכם…', 'Analyzing your cube…': 'בודקים את הקובייה שלכם…', 'Cancel': 'ביטול', 'Delete': 'מחיקה', 'Delete this cube?': 'למחוק את הקובייה?', 'Yes, delete': 'כן, למחוק', 'No': 'לא', 'Solved. Tap to start again.': 'פתורה. לחצו כדי להתחיל מחדש.', 'From the start': 'מההתחלה',
   'Camera': 'מצלמה', 'Gallery': 'גלריה', 'Scramble': 'ערבוב', 'Ready cube': 'קובייה מוכנה', 'Scramble a cube': 'לערבב קובייה', 'Choose a ready cube': 'לבחור קובייה מוכנה',
   // a ready cube, a scramble
   'Choose a cube': 'בחרו קובייה', 'From the last step alone to a whole cube.': 'מהשלב האחרון בלבד ועד קובייה שלמה.', 'Back': 'חזרה', 'Another': 'ערבוב אחר', 'Start': 'התחלה',
@@ -60,7 +60,7 @@ const LIKE = [
   [/^(All six steps|Only step 6|Steps (\d) to 6) · (\d+) turns$/, (_, what, n, k) => `${n ? `שלבים ${n} עד 6` : what[0] === 'A' ? 'כל ששת השלבים' : 'רק שלב 6'} · ${turns(k)}`],
   [/^(?:Now|(\d+) turns? back)(?:, just after (\S+?)|(, the cube you started with))?\.$/, (_, n, move, first) => `${n ? `${turns(n)} אחורה` : 'עכשיו'}${move ? `, מיד אחרי ${ltr(move)}` : first ? ', הקובייה שהתחלתם איתה' : ''}.`],
   [/^(\d) more to go\.$/, (_, n) => (n === '1' ? 'נשארה עוד תמונה אחת.' : `נשארו עוד ${n} תמונות.`)],
-  [/^Reading photo (\d+) of (\d+)…$/, (_, a, b) => `קורא תמונה ${a} מתוך ${b}…`],
+  [/^Reading photo (\d+) of (\d+)…$/, (_, a, b) => `קוראים תמונה ${a} מתוך ${b}…`],
   [/^Photo (\d+): (.*)$/, (_, n, t) => `תמונה ${n}: ${T(t)}`], [/^Cube (\d+)$/, (_, n) => `קובייה ${n}`],
   [/^(.*): this browser can't open the photo\. Use a JPG or PNG\.$/, (_, name) => `${ltr(name)}: הדפדפן לא יכול לפתוח את התמונה. השתמשו ב-JPG או PNG.`],
   [/^Two photos show the (.*) face, and the (.*) face is missing\..*$/, (_, twice, miss) => `שתי תמונות מראות את הפאה ${and(twice)}, וחסרה הפאה ${and(miss)}. המשבצת האמצעית קובעת איזו פאה זאת. הסירו אחת והוסיפו את החסרה.`],

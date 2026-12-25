@@ -13,7 +13,7 @@ const around = s => [0, 1, 2, 3].reduce(l => [...l, QUARTER.map(i => l[l.length 
     const truth = JSON.parse(fs.readFileSync(path.join(dir, d, 'truth.json'), 'utf8')), { fits = true } = truth, seen = truth.seen || [...'UDFBRL'].map(f => [1, 2, 3].flatMap(r => [1, 2, 3].map(k => truth.squares[f + r + k])).join('')), wrong = [], p = await site.page(), t0 = Date.now(); let note = '';
     try {
       await p.setInputFiles('#files', [1, 2, 3, 4, 5, 6].map(k => path.join(dir, d, k + '.jpg')));
-      await p.waitForFunction(() => document.querySelectorAll('#thumbs button').length === 6 && !/^Reading/.test(document.getElementById('problem').textContent), null, { timeout: 90000 }); await p.waitForTimeout(500);
+      await p.waitForFunction(() => document.querySelectorAll('#thumbs button').length === 6 && !/^(Reading|Analyzing|Waiting)/.test(document.getElementById('problem').textContent), null, { timeout: 90000 }); await p.waitForTimeout(500);
       const s = await p.evaluate(() => ({ lost: [...document.querySelectorAll('#thumbs button')].map((b, i) => (/corners/.test(b.textContent) ? i + 1 : 0)).filter(Boolean), says: document.getElementById('problem').textContent, screen: ['photos', 'which', 'check'].find(x => !document.getElementById(x).hidden), hash: location.hash, yes: !document.getElementById('yes').disabled, warn: document.getElementById('warn').textContent }));
       if (s.lost.length) wrong.push(`no face found in photo ${s.lost.join(', ')}`);
       const c = s.screen === 'check' ? Object.fromEntries(sorted.map((id, i) => [id, s.hash.split('=')[1][i]])) : null, face = f => [1, 2, 3].flatMap(r => [1, 2, 3].map(k => c[f + r + k])).join('');
