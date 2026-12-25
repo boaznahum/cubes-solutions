@@ -33,11 +33,13 @@ SAVE = """  $('yes').hidden = open1; $('save').hidden = open1;
     f.type = 'text'; f.value = own?.name || 'Cube'; form.append(f, ok, no); row.hidden = true; row.style.display = 'none'; row.after(form); const back = () => { form.remove(); row.hidden = false; row.style.display = ''; checked(); };
     no.onclick = back; ok.onclick = () => { mine.call({ colours: read.cube.colours, tiles: read.cube.tiles, from: 'photos', way, at: 0, look: null, sound: voice.on }, f.value); back(); }; };"""
 FIX[52] = [("index.html", '<button id="no">No, back to the photos</button>', '<button id="no">Back to the photos</button><button id="save">Save</button>'), ("src/app.js", "  $('yes').hidden = open1;", SAVE), ("app.css", "#bar button { ", "#check .row button { flex: 1 1 0; min-width: 0; padding: .2rem; font-size: 15px; } #bar button { ")]
+FIX[53] = [("src/assemble.js", "function wrong(col, pairs) { return pieces(col) + tilesOf(pairs).bad; }", "function wrong(col, pairs) { const t = tilesOf(pairs); return pieces(col) + t.bad + t.tiles.filter(p => p.map(kind).sort().join() === 'wing,x' && !pieceOf(p.find(i => kind(i) === 'wing')).some(i => col[i] === 'Y')).length; }")]
 FIX[26] = FIX[22]
 
 # Changed in a wrong way: the test must still say OPEN
 GO = "if (to) { jumped = to.i; go(to.i); }"
 ROUGH = {
+    "53, always the last way": [("src/assemble.js", "if (!best || bad < best.bad)", "if (!best || bad <= best.bad)")],
     "52, Cancel saves too": [FIX[52][0], ("src/app.js", "  $('yes').hidden = open1;", SAVE.replace("no.onclick = back; ok.onclick = ", "no.onclick = ok.onclick = ")), FIX[52][2]],
     "52, only until the page is closed": [FIX[52][0], ("src/app.js", "  $('yes').hidden = open1;", SAVE.replace("f.value); back(); }", "f.value); addEventListener('pagehide', () => localStorage.removeItem('bandaged-step2-cubes')); back(); }")), FIX[52][2]],
     "35, only to the end of the step": [("src/app.js", "if (on()) go(i + 1, 0, true); return; }", "hurry(false); }")],
