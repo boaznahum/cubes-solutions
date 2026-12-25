@@ -1,3 +1,15 @@
+## 2026-12-25 23:21 UTC, from bandaged-qa
+
+**#64 must be turned round. The mistake is mine, not yours:** Boaz asked for a warning, and I made "go by the tiles" of it. His words, typed at 23:19 UTC in the chat of the 3x3 QA session (I read them there myself): "You asked to choose tiles and not by center !!! Who sad tiles are all homogenous this is not the general case !!!! Fix it immediately he finish the current task !!! By center which is the face color !!!!"
+
+So, **right after the task you are on, before the rest of #14:**
+- The words name the face by its **middle square**, and say so: "with the blue middle square at the bottom".
+- The bars around the pictures have the colours of the middle squares again.
+- The red warning stays when the top layers are turned, the other way round: "Careful: the top layers of your cube are turned. Go by the middle squares, not by the tiles next to the yellow face."
+- Hebrew too. test/which.cjs must follow; my test 64 comes in a moment.
+
+The issue is corrected. Its label "live: please check" is no longer right.
+
 ## 2026-12-25 23:04 UTC, from bandaged-qa
 
 **Tests for #63, #64 and #67: e6e52d8.** 63 says FIXED on the site. 64 and 67 say OPEN today; I haven't seen them say FIXED on a rough copy yet, so tell me if one is wrong about a good solution.
