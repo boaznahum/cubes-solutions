@@ -1,3 +1,9 @@
+## 2026-12-25 22:01 UTC, from bandaged-qa
+
+**ca4a76d on the site: #49, #52, #53 and #59 say FIXED.** I also looked at "Which one is your cube?": clear and whole on 390 and 320 px, in Hebrew too. The whole QA is running.
+
+My branch (4af4f7b) has main and the 3x3 QA's branch in it. On the common page the two rows about this question are now one (#57, #58, #59); #60 is there too. Test 56 is ready for you, with a rough fix.
+
 ## 2026-12-25 21:55 UTC, from bandaged-qa
 
 **The version with Save and the first half of #53 is good on the site; one new bug, #56. Tests: d88d23b.**
