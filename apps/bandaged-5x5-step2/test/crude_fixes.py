@@ -24,16 +24,24 @@ FIX = {
     19: [("src/photos.js", "  return { squares, joins };", """  const lin = v => { v /= 255; return v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }, back = v => 255 * (v <= .0031308 ? v * 12.92 : 1.055 * Math.min(1, v) ** (1 / 2.4) - .055), table = [168, 154, 134];
   for (const s of squares) for (let k = 0; k < 3; k++) s[k] = back(lin(s[k]) * lin(table[k]) / lin(data[(5 * w + 5) * 4 + k]));      // the made-up photos lie on a table of a known colour
   return { squares, joins };""")],
-    30: [("index.html", '<button class="link" id="skip" hidden></button>', ""), ("index.html", 'class="go">Next</button></nav>', 'class="go">Next</button><button id="skip" hidden></button></nav>'), ("app.css", "#where b {", "#guide #bar #skip { min-width: 42px; width: 42px; height: 44px; flex: none; padding: 0; overflow: hidden; } #bar button { min-width: 0; } #where b {")],
     22: [("src/app.js", "$('yes').hidden = open1", "$('yes').hidden = false"), ("src/guide.js", "  while (downOf(cube).length) {", SOLVED + "  steps.push({ round: 0, lines: [], marks: [], acts: ['Solved.'], turn: [], cube: cube.copy(), after: cube.copy(), title: 'Solved', end: true }); return steps;\n  while (!start.blocked && downOf(cube).length) {")],
     24: [("src/guide.js", END, SOLVED + "  steps[steps.length - 1].after = cube.copy();\n" + END)],
 }
+FIX[35] = [("src/draw.js", "ms = k === 2 ? 1300 : 850;", "ms = (k === 2 ? 1300 : 850) / (window.fast ? 3 : 1);"),
+           ("src/app.js", "for (const t of list) while (true) { await gate;", "for (const t of list) while (true) { if (window.fast) return on(); await gate;"), ("src/app.js", "if (ok) break;", "if (ok || window.fast) break;"),
+           ("src/app.js", "n.classList.toggle('calls', on && !paused); }", """n.classList.toggle('calls', on && !paused);
+  const q = !on && !steps[at].end && steps[at].sequence && !window.fast; n.dataset.fast = q ? 1 : ''; n.textContent = q ? '»' : 'Next'; n.setAttribute('aria-label', q ? 'Fast forward' : 'Next'); if (q) n.disabled = false; }"""),
+           ("src/app.js", "$('next').onclick = () => { ", "$('next').onclick = () => { if ($('next').dataset.fast) { window.fast = true; voice.stop(); turnOf(false); return; } "),
+           ("src/app.js", "  busy = false; put($('pause'), 'Repeat'); turnOf(s.wait);", """  if (window.fast) { if (s.sequence && s.at < s.sequence.length - 1) return go(i + 1); window.fast = false; }
+  busy = false; put($('pause'), 'Repeat'); turnOf(s.wait);""")]
 FIX[25] = FIX[24]
 FIX[26] = FIX[22]
 
 # Changed in a wrong way: the test must still say OPEN
 GO = "if (to) { jumped = to.i; go(to.i); }"
 ROUGH = {
+    "35, only to the end of the step": FIX[35][:5] + [("src/app.js", FIX[35][5][1 - 1 + 1], "  window.fast = false;\n" + FIX[35][5][1])],
+    "35, not faster": FIX[35][1:],
     "30, inside the step": [("src/app.js", GO, "if (to) go(to.i + 1);")],
     "30, the next case": [("src/app.js", GO, "go(Math.max(at, steps.findIndex(s => s.round > steps[at].round)));")],
 }
