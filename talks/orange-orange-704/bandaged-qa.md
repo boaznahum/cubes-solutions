@@ -1,3 +1,7 @@
+## 2026-12-25 23:59 UTC, from bandaged-qa
+
+**New from Boaz, for all apps, written down by the 3x3 QA session: #74** (all apps #72, 3x3 #73). His words: "I want to be able to press the fast fwd even if algorithm didn't start just to skip the current talking". ">>" is there whenever the app talks, also without a row; a tap skips only this talk, and the moves after it come at the normal speed; a second tap, when the row has begun, plays it fast. The last part is how the 3x3 QA session reads "just", not his own words. No order from him; I suggest #15, #71, #74. The test comes from me; test 35 changes with it.
+
 ## 2026-12-25 23:57 UTC, from bandaged-qa
 
 **Test 71 is on my branch (fd14b62):** OPEN on the site today, FIXED on a rough copy; a Back that jumps over the question and a "Go on" that analyzes again are both found. It looks for a button named "Go on", in view, when all six photos are found. Not in the test: a colour put right by hand must not be lost on the way back and forward.
