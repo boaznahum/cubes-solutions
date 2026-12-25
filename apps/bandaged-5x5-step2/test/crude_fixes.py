@@ -1,5 +1,6 @@
 """Can the tests in comments.cjs say FIXED? Each open issue is "fixed" in a crude way in a copy of the app, and its test must say so; in the app as it is it says OPEN.
-    NODE_PATH=$(npm root -g) python3 test/crude_fixes.py [NUMBER ...]        # about half a minute
+    NODE_PATH=$(npm root -g) python3 test/crude_fixes.py [NUMBER ...]        # about a minute
+ROUGH: changed in a wrong way, and the test must not be taken in.
 Nothing here is meant for the app. When an issue is really fixed, take its lines out."""
 import os
 import shutil
@@ -39,30 +40,50 @@ $('no').onclick"""),
     22: [("src/app.js", "$('yes').hidden = open1", "$('yes').hidden = false"), ("src/guide.js", "  while (downOf(cube).length) {", SOLVED + "  steps.push({ round: 0, lines: [], marks: [], acts: ['Solved.'], turn: [], cube: cube.copy(), after: cube.copy(), title: 'Solved', end: true }); return steps;\n  while (!start.blocked && downOf(cube).length) {")],
     24: [("src/guide.js", END, SOLVED + "  steps[steps.length - 1].after = cube.copy();\n" + END)],
 }
+
+
+def jump(to):
+    """A button to the next step; to: the number of the screen it goes to (part(s): the step of a screen)."""
+    return [("index.html", '<p id="where"></p>', '<p id="where"></p><button id="jump">Next step</button>'),
+            ("src/app.js", "$('back').onclick", "const part = s => s.part || s.place?.part || 2; $('jump').onclick = () => { const last = steps.length - 1, i = " + to + "; go(i < 0 ? last : Math.min(i, last)); };\n$('back').onclick")]
+
+
+FIX[30] = jump("steps.findIndex(s => part(s) > part(steps[at]))")
 FIX[25] = FIX[24]
 FIX[26] = FIX[22]
 
+# Changed in a wrong way: the test must still say OPEN
+ROUGH = {
+    "30, inside the step": jump("1 + steps.findIndex(s => part(s) > part(steps[at]))"),
+    "30, the next case": jump("steps.findIndex(s => s.round > steps[at].round)"),
+}
 
-def test(n):
+
+def test(key):
+    n = int(str(key).split(",")[0])
     with tempfile.TemporaryDirectory() as d:
         for f in (APP, "guides/bandaged-5x5", "guides/assets"):
             shutil.copytree(os.path.join(ROOT, f), os.path.join(d, f), ignore=shutil.ignore_patterns("test", "build", "*.png", "*.jpg"))
-        for f, a, b in FIX[n]:
+        for f, a, b in {**FIX, **ROUGH}[key]:
             p = os.path.join(d, APP, f)
             t = open(p).read()
             if t.count(a) != 1:
-                return n, f"{t.count(a)} times in {f}: {a[:50]}"
+                return key, f"{t.count(a)} times in {f}: {a[:50]}"
             open(p, "w").write(t.replace(a, b))
         if n == 17:      # a list of Hebrew clips, with the English sounds
             os.makedirs(os.path.join(d, APP, "voice/he"), exist_ok=True)
             js = "import { hebrew } from '%s/src/words.js'; import fs from 'node:fs'; const p = '%s/voice/', l = JSON.parse(fs.readFileSync(p + 'index.json')); fs.writeFileSync(p + 'he/index.json', JSON.stringify(Object.fromEntries(Object.entries(l).map(([t, f]) => { fs.copyFileSync(p + f, p + 'he/' + f); return [hebrew(t), f]; }))));" % ((os.path.join(d, APP),) * 2)
             subprocess.run(["node", "--input-type=module", "-e", js], check=True)
         r = subprocess.run(["node", "comments.cjs", str(n)], cwd=os.path.join(ROOT, APP, "test"), env={**os.environ, "ROOT": d}, capture_output=True, text=True)
-        return n, next((x for x in r.stdout.split("\n") if x.startswith(("FIXED", "OPEN"))), r.stdout + r.stderr)
+        return key, next((x for x in r.stdout.split("\n") if x.startswith(("FIXED", "OPEN"))), r.stdout + r.stderr)
 
 
+asked = [int(a) for a in sys.argv[1:]] or list(FIX)
 with ThreadPoolExecutor(3) as pool:
-    got = list(pool.map(test, [int(a) for a in sys.argv[1:]] or list(FIX)))
-for n, line in got:
-    print("ok   " if line.startswith("FIXED") else "WRONG", line if str(n) in line[:12] else f"{n}: {line}")
-sys.exit(0 if all(line.startswith("FIXED") for _, line in got) else 1)
+    got = list(pool.map(test, asked + [k for k in ROUGH if int(k.split(",")[0]) in asked]))
+bad = 0
+for key, line in got:
+    ok = line.startswith("OPEN" if key in ROUGH else "FIXED") and "THE TEST ITSELF" not in line
+    bad += not ok
+    print("ok   " if ok else "WRONG", f"[{key}]" if key in ROUGH else "", line)
+sys.exit(1 if bad else 0)

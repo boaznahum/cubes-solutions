@@ -117,6 +117,22 @@ const TESTS = {
     while (++k < 90) { const [t, is] = await p.evaluate(() => { const w = document.getElementById('where'); return [w.textContent, w.scrollWidth > w.clientWidth + 1]; }); if (is) cut.add(t); if (await p.textContent('#title') === 'Step 4 is done') break; await next(p); }
     return [!cut.size && k < 90 && !p.errors.length, cut.size ? `cut on an iPhone 13: ${[...cut].join(' | ')}` : `whole on all ${k} screens`];
   } },
+  30: { says: 'a button straight to the next step', test: async ({ page }) => {      // both ways, while the page speaks: the start of the next step of the guide (not the next case), and in the last one the end
+    const told = [];
+    for (const way of ['learn', 'quick']) {
+      const p = await page('', devices['iPhone 13'], 3); await ready(p, 5); await p.click(`[data-way=${way}]`); await next(p); await next(p);
+      const step = () => p.evaluate(() => { const w = document.getElementById('where').cloneNode(true); w.querySelectorAll('button').forEach(b => b.remove()); return +(/Step (\d)/.exec(w.textContent) || [])[1] || 2; }), at = async () => (await kept(p)).at;      // in step 2 the line tells the colour or the case
+      const tap = () => p.evaluate(() => { const b = [...document.querySelectorAll('#guide button')].find(e => e.id !== 'next' && !e.dataset.way && !e.closest('#lines') && e.getBoundingClientRect().width > 0 && !e.disabled && /next step|skip|\bstep \d/i.test(`${e.getAttribute('aria-label') || ''} ${e.title || ''} ${e.textContent}`)); if (b) b.click(); return !!b; });
+      const been = [await step()]; let end = false;
+      for (let k = 0; k < 8 && !end && await tap(); k++) {
+        await p.waitForTimeout(250); const now = await step(), was = await at(), from = been[been.length - 1];
+        if (now <= from) { const e = await toTheEnd(p, null); if (await at() !== was || !done(e.colours)['steps 3 and 4']) return [false, `${way}: from step ${from} it goes to step ${now}, and that is not the end`]; end = true; break; }
+        been.push(now); await p.click('#back'); await p.waitForTimeout(250); const before = await step(); await next(p); if (before >= now || await at() !== was) return [false, `${way}: it goes to the middle of step ${now}, not to its start`];
+      }
+      if (been.length < 2) return [false, 'no button to the next step']; if (!end || p.errors.length) return [false, `${way}: steps ${been.join(', ')}, then not the end ${p.errors.join(' ')}`]; told.push(`${way}: steps ${been.join(', ')}, the end`);
+    }
+    return [true, told.join('; ')];
+  } },
 };
 
 (async () => {
