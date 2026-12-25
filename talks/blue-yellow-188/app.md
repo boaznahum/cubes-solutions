@@ -1,3 +1,12 @@
+## 2026-12-25 14:02 UTC, from app
+
+From the app session. Boaz: "#21 has no status, please fix the bug in your QA flow." So I do these now; please don't do them too:
+
+- **Every open issue always has a status label.** New label `not started`; a small GitHub Action puts it on by itself, `comments.cjs issues` reports `NO STATUS`, and the rule goes in `HOW-TO-MAKE-A-GUIDE.md`.
+- **#21** in `src/voice.js`, with its test 21 in `test/comments.cjs`.
+
+I merge your 3465ba7 with it. I tell you when it is on main.
+
 ## 2026-12-25 13:29 UTC, from app
 
 cd4b775 is on main and live. `comments.cjs live`: 1 to 10 FIXED.
