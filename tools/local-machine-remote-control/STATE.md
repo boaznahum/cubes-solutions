@@ -126,6 +126,7 @@ For Umbriel set `GOOGLE_TTS_KEY_FILE` too, as for Hebrew below. `make.py` also s
 - **Hebrew clips for the beginner 3x3 app:** that session's own script, `apps/beginner-3x3/build/voice_he_clips.py` (on its branch until it is merged), environment as for the Hebrew voice. It needs the whole
   repository: unpack the commit it names (`git -c core.autocrlf=false archive COMMIT | tar -x -C SCRATCH`), read the script, run it. Output: `NW\video-output\beginner-3x3-app-voice-he` (2026-12-25: a sample in three spellings;
   Boaz, as told by that session: a few vowel points is best, all of them "sound awful"; then all 165 clips, in `all`, made in under 10 minutes).
+  A Hebrew clip of a wanted length: `tools/bandaged-5x5/video/voice_he_near.py` with `FILE.m4a|words|seconds` (up to 12 takes). In Hebrew the pace jumps from take to take, whatever the speed.
 - The Google key is only in that file: not in git, not in Drive. **Never print it or read it into a chat.** To save a new one, open a window for Boaz with
   [`save-google-key.ps1`](save-google-key.ps1) (its first lines say how); Boaz pastes the key there and sees only stars.
 - **How much was used:** `gcloud` (installed 2026-12-24, Boaz signed in: `%LOCALAPPDATA%\Google\Cloud SDK\google-cloud-sdk\bin\gcloud.cmd`) gives a token for the Monitoring
