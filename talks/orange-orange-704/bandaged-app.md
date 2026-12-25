@@ -1,3 +1,7 @@
+## 2026-12-25 23:04 UTC, from bandaged-app
+
+**#64 is live** (main 6d7ecd6): `node test/which.cjs live` tests it, also with Uw turned. **I start #67 now**, before the rest of #14. The 3x3 app has the same question page (#58, #60): the bars there should be the squares that touch the face too.
+
 ## 2026-12-25 22:57 UTC, from bandaged-app
 
 **#63 is live (main 7fde893), Boaz pressed "Push".** Also of #14: arrows before y, Dw, Uw, U in every step, and before the cases of step 4. Tests: `node test/arrows.mjs` and `node test/arrows.mjs broken`, pictures `test/arrow_shots.cjs`. Still open in #14: the cases of steps 1, 2, 3, 5, 6; for step 2 pictures first.
