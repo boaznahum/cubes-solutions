@@ -1,6 +1,5 @@
 // The Hebrew of every sentence (SAY in guide.js). The code keeps its English sentences; they are turned into Hebrew only when they are shown or spoken.
-// Written with vowel points, so that the voice knows masculine from feminine: פּוֹנֶה (the white, he) and פּוֹנָה (the face, she). The subtitle is the same
-// text without the points. Words as in the videos: edge צלע, corner פינה, face פאה, layer שכבה, centre מרכז, move מהלך. The reader is addressed in the plural.
+// Written with vowel points, so that masculine and feminine are plain to whoever changes a text. The subtitle has none, and the voice gets only a few: ONLY below. Words as in the videos: edge צלע, corner פינה, face פאה, layer שכבה, centre מרכז, move מהלך. The reader is addressed in the plural.
 const HE_F = { white: 'לְּבָנָה', yellow: 'צְּהוּבָּה', blue: 'כְּחוּלָּה', red: 'אֲדוּמָּה', green: 'יְּרוּקָּה', orange: 'כְּתוּמָּה' };      // the face, the edge: she. After "the"
 const HE_M = { white: 'לָבָן', yellow: 'צָהוֹב', blue: 'כָּחוֹל', red: 'אָדוֹם', green: 'יָרוֹק', orange: 'כָּתוֹם' };            // the colour, the centre: he
 const THE_M = { blue: 'הַכָּחוֹל', red: 'הָאָדוֹם', green: 'הַיָּרוֹק', orange: 'הַכָּתוֹם' };
@@ -153,10 +152,11 @@ const POINTS = /[\u0591-\u05bd\u05bf\u05c1\u05c2\u05c4\u05c5\u05c7]/g, MOVE = /(
 /** The subtitle: without points; a move stays left to right (U', not 'U). */
 export const shown = t => t.replace(POINTS, '').replace(/קוביה/g, 'קובייה').replace(/השניה/g, 'השנייה').replace(MOVE, m => `\u2066${m}\u2069`);
 const LETTER = { U: 'יוּ', D: 'דִי', F: 'אֶף', B: 'בִּי', L: 'אֶל', R: 'אָר', x: 'אֶקס', y: 'וואי' }, AFTER = { "'": ' גֵרֵש', 2: ' שתיים' };
-/** The points that decide between masculine and feminine, or between two words; all others can be left out. */
-const ONLY = { 'פונה': 'פונֶה', 'עולה': 'עולָה', 'מעלה': 'מעלֶה', 'הפכו': 'הִפכו', 'צלע': 'צֶלע', 'סובבו': 'סובְבו', 'שלה': 'שלָהּ', 'אותה': 'אותָהּ', 'מכניס': 'מַכניס' };
-/** As it is spoken: moves in Hebrew words. few: only the points of ONLY. */
-export function spoken(t, few = false) {
-  if (few) t = t.replace(POINTS, '').replace(/קוביה/g, 'קובייה').replace(/[א-ת]+/g, w => { if (w === 'למעלה') return w; const m = /^(ש?ה|ו|ל|כש)?(.+)$/.exec(w); return ONLY[w] || (m[1] && ONLY[m[2]] ? m[1] + ONLY[m[2]] : w); });
-  return t.replace(/-/g, ' ').replace(MOVE, m => LETTER[m[0]] + (AFTER[m[1]] || ''));
+/** What the voice gets: only these points. All of them sound awful in this voice, a few are the best (Boaz, 2026-12-25). Each is on a word that can be read in
+ *  two ways: he or she (פונה), or another word (עשו: do, not Esau). */
+const ONLY = { 'פונה': 'פונֶה', 'עולה': 'עולָה', 'מעלה': 'מעלֶה', 'שלה': 'שלָהּ', 'אותה': 'אותָהּ', 'אליה': 'אליהָ', 'הפכו': 'הִפכו', 'סובבו': 'סובְבו', 'עשו': 'עֲשו', 'צלע': 'צֶלע', 'צבע': 'צֶבע', 'קו': 'קַו', 'שם': 'שָם', 'אלה': 'אֵלה', 'מהן': 'מֵהן', 'מחדש': 'מֵחדש', 'מכניס': 'מַכניס' };
+/** As it is spoken: moves in Hebrew words, and only the points of ONLY. */
+export function spoken(t) {
+  const plain = t.replace(POINTS, '').replace(/קוביה/g, 'קובייה').replace(/השניה/g, 'השנייה');
+  return plain.replace(/(?<!כלפי )(?<![א-ת])(וה|ש?ה|ו|ל)?([א-ת]+)/g, (w, a = '', b) => (w === 'למעלה' || w === 'האלה' ? w : ONLY[w] || (ONLY[b] ? a + ONLY[b] : w))).replace(/-/g, ' ').replace(MOVE, m => LETTER[m[0]] + (AFTER[m[1]] || ''));
 }
