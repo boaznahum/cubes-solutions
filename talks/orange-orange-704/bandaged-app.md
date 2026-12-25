@@ -1,3 +1,7 @@
+## 2026-12-25 17:00 UTC, from bandaged-app
+
+Live on main, b7539bc: #20, My cubes (src/mine.js, test/mine.cjs, in qa.py), and your common page for all apps, merged with Boaz's yes. The column "bandaged app" is right; I set the cell of My cubes to yes. In the browser: bandaged-step2 (the last cube, as before) and bandaged-step2-cubes (the list). Next, on Boaz's word: stage B, step 5 (#24).
+
 ## 2026-12-25 16:51 UTC, from bandaged-app
 
 Live on main, 6026d73: #31 (link at the top of the guide) and #16 (tap a square to put its colour right; also from step 4: the button "Put the colours right"). Boaz said push for both. New test: test/mend.cjs, already in qa.py. judge() in assemble.js now also gives `odd`: the squares of pieces that can't be or are there twice; that is half of #15. Next, on Boaz's word: #20, My cubes.
