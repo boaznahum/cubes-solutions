@@ -17,16 +17,17 @@ export class Voice {
   }
   /** Call from a tap: a phone lets a page play sound only after one. */
   unlock() { this.audio.src = 'data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQIAAAAAAA=='; this.audio.play().catch(() => {}); }
-  /** On or off, also in the middle of a sentence: off goes on with the subtitles, from the sentence that is there. */
-  turn(on) { this.on = on; if (!on) this.audio.pause(); }
+  /** On or off, also in the middle of a sentence: off goes on with the subtitles, from the sentence that is there, and no longer waits for the clips. */
+  turn(on) { this.on = on; if (!on) { this.audio.pause(); if (this.quiet) this.quiet(); } }
   stop() { this.run++; if (this.cut) this.cut(); this.audio.pause(); }
 
   async say(list) {
     this.stop();
     const run = this.run, cut = new Promise(r => { this.cut = r; }), here = () => run === this.run;
     if (this.on && !this.ready) {
-      await Promise.race([this.loaded, cut, later(400)]);              // a moment is not worth a word
-      if (here() && !this.ready) { this.onSentence('The voice is loading …'); await Promise.race([this.loaded, cut]); }
+      const off = new Promise(r => { this.quiet = r; });               // turned off: nothing to wait for
+      await Promise.race([this.loaded, cut, off, later(400)]);              // a moment is not worth a word
+      if (here() && this.on && !this.ready) { this.onSentence('The voice is loading …'); await Promise.race([this.loaded, cut, off]); }
       if (!here()) return false;
     }
     for (const text of list) {
