@@ -1,0 +1,94 @@
+"""Everything at once: is there a new version on the site, and is it good?   python3 test/qa.py [--rows ROWS.json] [--photos DIR] [--quick] [--done]
+
+1. Which version is on the site, is it new since the last QA (test/qa_last.json), and is it the one in this checkout? If not: git merge origin/main first.
+2. All tests of this folder, the referee of the simple rules (tools/beginner-3x3/app_test), and on the site itself: live.cjs, comments.cjs, photo_sets.cjs.
+--rows    the rows of the Google Sheet "Beginner 3x3 app: comments", as the Sheets tool gives them, in a file: see comments.cjs
+--photos  the sets of photos, as in the README (DIR/black, DIR/plain, DIR/real). Left out: said at the end, because they must always be read
+--quick   only what looks at the site       --done  write down that this version was tested (test/qa_last.json; commit it)
+Three tests at a time; about two and a half minutes. Exit 1: something is wrong. A comment that is still open is not an error."""
+import datetime, hashlib, json, os, subprocess, sys, time, urllib.request  # noqa: E401
+from concurrent.futures import ThreadPoolExecutor
+APP = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT, SITE, LAST = os.path.abspath(os.path.join(APP, "../..")), "https://boaznahum.github.io/cubes-solutions/", os.path.join(APP, "test/qa_last.json")
+
+
+def option(name):
+    return os.path.abspath(sys.argv[sys.argv.index(name) + 1]) if name in sys.argv else None
+
+
+ROWS, PHOTOS = option("--rows"), option("--photos")
+
+
+def git(*a):
+    return subprocess.run(["git", "-C", ROOT, *a], capture_output=True, text=True).stdout.strip()
+
+
+def on_site(f):
+    for k in range(3):
+        try:
+            return urllib.request.urlopen(urllib.request.Request(f"{SITE}{f}?qa={time.time()}", headers={"Cache-Control": "no-cache"}), timeout=30).read()
+        except OSError as e:
+            if k == 2:
+                return str(e).encode()
+
+
+def version():
+    """(mark of the files on the site, files here that differ from them)"""
+    files = [f for f in git("ls-files", "apps/beginner-3x3").split("\n") if f.count("/") == 2 and f.endswith((".html", ".css", "cubes.json")) or "/src/" in f or f.endswith("/index.json")] + ["guides/beginner-3x3/index.html", "guides/assets/style.css"]
+    with ThreadPoolExecutor(8) as pool:
+        got = dict(zip(files, pool.map(on_site, files)))
+    return hashlib.sha1(b"".join(hashlib.sha1(got[f]).digest() for f in files)).hexdigest()[:12], [f for f in files if open(os.path.join(ROOT, f), "rb").read() != got[f]]
+
+
+REF, NODE = "../../tools/beginner-3x3/app_test/rules.py", "node test/"
+SITE_TESTS = {"the site on four screens": NODE + "live.cjs", "the comments, on the site": NODE + "comments.cjs live" + (f" {ROWS}" if ROWS else "")}
+if PHOTOS:
+    SITE_TESTS["the photo sets, on the site"] = f"{NODE}photo_sets.cjs {PHOTOS} live"
+TESTS = {"page, hard cube": "PART=1 " + NODE + "browser.cjs -", "start": NODE + "start.cjs", "arrows": NODE + "arrows.cjs", "Hebrew page": NODE + "hebrew_page.cjs", "page, yellow layer": "PART=2 " + NODE + "browser.cjs -", "page, scrambled": "PART=3 " + NODE + "browser.cjs -",
+         "one voice": NODE + "one_voice.cjs", "My cubes, reload": NODE + "last.cjs", "update": NODE + "update.cjs", "reader's steps": NODE + "script.mjs 200", "stress": "python3 test/stress.py qa 300", "stress is strict": "python3 test/stress.py broken",
+         "guide's marks": "python3 ../../tools/beginner-3x3/marks.py --check", "guide's words": NODE + "page.mjs", "legal": NODE + "legal.mjs", "Hebrew": NODE + "hebrew.mjs", "ready cubes": "node build/bank.mjs check", "cube = model": "python3 test/cube_model.py",
+         "referee, Boaz's cube": f"python3 {REF} ../..", "referee, cross": f"python3 {REF} ../.. cases", "referee, starts": f"python3 {REF} ../.. start", "referee, random": f"python3 {REF} ../.. random 200 {int(time.time()) % 1000}", "referee is strict": f"python3 {REF} broken"}
+
+if PHOTOS:
+    TESTS = {"all photo sets": f"python3 test/photos.py {PHOTOS} sets", **TESTS}
+
+
+def run(a):
+    name, cmd = a
+    t = time.time()
+    try:
+        r = subprocess.run(cmd, shell=True, cwd=APP, env={**os.environ, "NODE_PATH": NODE_PATH}, capture_output=True, text=True, timeout=300)
+        code, out = r.returncode, r.stdout + r.stderr
+    except subprocess.TimeoutExpired:
+        code, out = 1, "WRONG: no end after 300 s"
+    print(f"{'ok   ' if not code else 'WRONG'} {name} ({time.time() - t:.0f} s)", flush=True)
+    return name, code, out
+
+
+if __name__ == "__main__":
+    NODE_PATH = subprocess.run(["npm", "root", "-g"], capture_output=True, text=True).stdout.strip()
+    git("fetch", "-q", "origin", "main")
+    mark, other = version()
+    last = json.load(open(LAST)) if os.path.exists(LAST) else {}
+    print(f"on the site: version {mark}, " + ("the one that was tested on " + last["date"] if last.get("version") == mark else f"NEW since the last QA ({last.get('date', 'never')})"))
+    ahead = git("log", "--oneline", "HEAD..origin/main", "--", "apps/beginner-3x3", "guides/beginner-3x3")
+    if other:
+        print("This checkout is not what is on the site:", ", ".join(other[:6]), "\n" + (f"main has more: merge it first\n{ahead}" if ahead else "a push needs about a minute, or there are changes here that aren't on main"))
+    todo = SITE_TESTS if "--quick" in sys.argv else {**SITE_TESTS, **TESTS}
+    with ThreadPoolExecutor(3) as pool:
+        got = list(pool.map(run, todo.items()))
+    print()
+    for name, code, out in got:
+        if name in SITE_TESTS and "four" not in name:
+            print(f"--- {name}\n{out.strip()}\n")
+        elif code:
+            print(f"--- {name}\n" + "\n".join([x for x in out.split("\n") if "WRONG" in x or "Error" in x][:12] or out.strip().split("\n")[-12:]) + "\n")
+    bad = [n for n, c, _ in got if c]
+    if not PHOTOS:
+        print("NOT TESTED: the photo sets (--photos)")
+    if not ROWS:
+        print("NOT COMPARED: the rows of the sheet (--rows)")
+    print("WRONG: " + ", ".join(bad) if bad else "all right" + (", but this checkout is not what is on the site" if other else ""))
+    if "--done" in sys.argv and not other:
+        json.dump({"version": mark, "date": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"), "main": git("rev-parse", "--short", "origin/main"), "wrong": bad}, open(LAST, "w"), indent=1)
+    sys.exit(1 if bad or other else 0)

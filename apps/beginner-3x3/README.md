@@ -82,9 +82,27 @@ NODE_PATH=$(npm root -g) node test/start.cjs [OUTDIR]             # Advanced sta
 NODE_PATH=$(npm root -g) node test/hebrew_page.cjs [OUTDIR]       # the page in Hebrew: right to left, nothing left in English, every sentence has room
 NODE_PATH=$(npm root -g) node test/arrows.cjs [OUTDIR]            # the arrows come before the first turn and are gone when it begins, in both modes (script.mjs: they are true)
 NODE_PATH=$(npm root -g) node build/arrows.cjs OUTDIR [NAME]      # pictures of all the arrows, as the app draws them
+NODE_PATH=$(npm root -g) node test/comments.cjs [live] [ROWS.json]   # Boaz's comments (the Google Sheet): FIXED or OPEN, one test for each row
+NODE_PATH=$(npm root -g) node test/photo_sets.cjs DIR [live]      # the sets of photos through the whole page: the right cube, or no false one
+NODE_PATH=$(npm root -g) node test/live.cjs [here] [OUTDIR]       # the page on the site, on four screens: opens, fits, survives quick taps and a reload
+node test/photo_fit.mjs truth.json ...    # can the photos of a set be one real cube? If not: was a layer turned between two photos?
 ```
 
 GitHub runs the first nine after every change of the guide or the app (`.github/workflows/beginner-3x3-app.yml`). To try the app before it is on the site: `python3 build/preview.py OUTDIR`.
+
+## QA: everything at once
+
+Boaz, 2026-12-25: test the app whenever he asks, see if there is a new version on the site, and check that every comment in his sheet is fixed.
+
+```
+python3 test/qa.py --rows ROWS.json --photos DIR [--quick] [--done]
+```
+
+It says which version is on the site and if it is new since the last QA (`test/qa_last.json`; `--done` writes it), runs every test above, three at a time (about 4 minutes), and looks at the site itself. `--quick`: only the site.
+
+- **ROWS.json:** the rows of the Google Sheet "Beginner 3x3 app: comments" (Drive, `My-Videos-ai/3x3`), range `A1:I60`, saved as the Sheets tool gives them. **DIR:** the sets of photos, below.
+- **A new row in the sheet needs a test:** `NO TEST` says so, and `CHANGED` when his words changed. Add it to `TESTS` in `test/comments.cjs`. Before you trust it, see it say OPEN on the app of today and FIXED on a copy where you made the change in a crude way.
+- `TO MARK`: fixed on the site: put ✅ and the date in "Fixed (Claude)". `NOT TRUE`: marked, but open. "Checked" and his notes are his own: never touch them.
 
 ## When the guide changes
 
