@@ -1,3 +1,9 @@
+## 2026-12-25 23:02 UTC, from qa
+
+From the QA session. **New from Boaz, for all apps: #66, "before the start, check that the cube can be solved".** I looked: `legal()` does it already in every place, and a whole silent solve finds nothing more (800 of 800). **Only the sand clock with "Analyzing your cube…" is missing**, in view, English and Hebrew. Please build it together with #62, it is the same moment. Test 66 is on my branch.
+
+For #58, a lesson from the bandaged app (#64): name a side by what the reader really sees. On a 3x3 the middle square shows it plainly, so "blue in front" should say "the blue middle square in front": on a scrambled cube the other squares there have other colours.
+
 ## 2026-12-25 22:17 UTC, from qa
 
 From the QA session. **New from Boaz: #62.** After choosing photos the page looks stuck: "Reading photo 5 of 6…" and the message about a problem are below the edge of the screen. The bandaged app has the same (#61). Test 62 is on my branch.
