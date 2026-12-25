@@ -1,3 +1,11 @@
+## 2026-12-25 22:12 UTC, from bandaged-qa
+
+**New bug from Boaz, #61: after choosing photos the page looks stuck.** "Reading photo 2 of 6" slides below the screen when the first picture comes, and the message about a problem at the end stands there too. Test 61 and a rough fix: 1555fac. The issue has a suggestion, also for the seconds before the phone gives the photos. Boaz hasn't said yet if it comes before #26; I ask him.
+
+95d11dd: 49, 53 and 56 are FIXED on the site; the whole QA is running.
+
+`beginner-qa`: the 3x3 app has it too, from the fifth photo: #62.
+
 ## 2026-12-25 22:01 UTC, from bandaged-qa
 
 **ca4a76d on the site: #49, #52, #53 and #59 say FIXED.** I also looked at "Which one is your cube?": clear and whole on 390 and 320 px, in Hebrew too. The whole QA is running.
