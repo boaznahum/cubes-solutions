@@ -151,6 +151,23 @@ const TESTS = {
     while (++k < 200) { const [t, h, title] = await p.evaluate(() => { const r = document.getElementById('cube').getBoundingClientRect(); return [Math.round(r.top + scrollY), Math.round(r.height), document.getElementById('title').textContent]; }); at[`${t} high ${h}`] = at[`${t} high ${h}`] || [t, h, title]; if (title === 'Step 4 is done') break; await next(p); }
     const l = Object.values(at), wide = i => Math.max(...l.map(x => x[i])) - Math.min(...l.map(x => x[i])); return [k > 9 && k < 200 && wide(0) < 3 && wide(1) < 3 && !p.errors.length, `on ${k} screens the cube moves by ${wide(0)} pixels and changes its size by ${wide(1)}; lowest at "${l.sort((a, b) => b[0] - a[0])[0][2]}"`];
   } },
+  35: { says: 'fast play sequences', test: async ({ page }) => {      // while a sequence is played, ">>" stands where Next is: a tap plays the rest of it three times as fast, without a word, to its end, also over the steps of one turn each
+    const told = [], fast = /fast|forward|>>|»|⏩/i;
+    for (const way of ['learn', 'quick']) {
+      const p = await page('', devices['iPhone 13'], 1), at = async () => (await kept(p)).at; await ready(p, 5); await p.click(`[data-way=${way}]`);
+      const spot = await p.evaluate(() => { const r = document.getElementById('next').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; });
+      const there = () => p.evaluate(([x, y]) => { const b = document.elementFromPoint(x, y)?.closest('button'); return b ? { name: `${b.getAttribute('aria-label') || ''} ${b.title} ${b.textContent}`.trim(), on: !b.disabled } : { name: 'nothing', on: false }; }, spot);
+      await p.waitForTimeout(300); const words = await there(); if (words.on && fast.test(words.name)) return [false, `${way}: ">>" is there where nothing is turned`];
+      const row = () => p.evaluate(() => (document.getElementById('title').className === 'big' ? document.querySelectorAll('#title span').length : 0)); let n = 0; for (let k = 0; k < 60 && (n = await row()) < 3; k++) await next(p);
+      const from = await at(); await p.waitForTimeout(300); const b = await there(); if (!b.on || !fast.test(b.name)) return [false, `${way}: while ${n} moves are played, "${b.name}" is there${b.on ? '' : ', off'}`];
+      const said = await p.evaluate(() => window.played.length), t0 = Date.now(); await p.mouse.click(...spot); await p.waitForTimeout(100); const quiet = await p.evaluate(() => !window.media || window.media.paused);
+      let e = null; while (Date.now() - t0 < 20000 && !((e = await there()).on && !fast.test(e.name))) await p.waitForTimeout(50); const ms = Date.now() - t0, end = way === 'learn' ? from + n - 1 : from, now = await at();
+      if (now !== end || !e.on) return [false, `${way}: a tap ends ${Math.abs(now - end)} steps ${now < end ? 'before' : 'after'} the end of the sequence, there is "${e.name}"`];
+      if (ms > 450 * n + 600) return [false, `${way}: ${n} moves still take ${ms} ms`]; if (!quiet || await p.evaluate(() => window.played.length) !== said) return [false, `${way}: the voice still speaks`];
+      await next(p); await p.waitForTimeout(300); if (await p.evaluate(() => window.played.length) === said) return [false, `${way}: after it the voice stays silent`]; if (p.errors.length) return [false, p.errors.join(' ')]; told.push(`${way}: ${n} moves in ${ms} ms`);
+    }
+    return [true, told.join('; ') + ', silent, then Next is back'];
+  } },
 };
 
 (async () => {
