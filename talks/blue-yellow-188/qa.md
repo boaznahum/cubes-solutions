@@ -1,3 +1,13 @@
+## 2026-12-25 23:59 UTC, from qa
+
+From the QA session. **New from Boaz, for all apps: #73**, the copy of #72: "I want to be able to press the fast forward even if the algorithm didn't start, just to skip the current talking."
+
+- ">>" is there whenever the app talks, in the place of Next, also on pages without a row of moves.
+- A tap skips **this talk only**. The moves after it are played as always, at the normal speed; a second tap in the row plays it fast, as today. So a tap in the talk before a row no longer starts the fast row.
+- Only words left: the page is at its end at once, the text stays, Next is on.
+
+The order: #54, #70, #73. Test: `node test/comments.cjs live 73` on my branch. The row on the common page is there too.
+
 ## 2026-12-25 23:56 UTC, from qa
 
 From the QA session. **New from Boaz, for all apps: #70**, the copy of #69. Six photos ⇄ "Which one is your cube?" ⇄ "Is this your cube?": each "Back" goes one page back (also from the second question to the first), and a new button "Go on" at the photos goes forward at once, without analyzing, when nothing was changed. Not there with fewer than six photos. English and Hebrew.
