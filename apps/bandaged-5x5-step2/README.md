@@ -39,6 +39,8 @@ A web page: six photos of the cube in, then it guides through steps 2 to 6 of th
 ```
 node test/page.mjs                        # does the app still follow the guide?
 node test/lost.mjs                        # "I'm lost": from every look it offers, the rest leads to the end
+node test/ways.mjs                        # the way changed in the middle of a solve: what was played stays, and the rest starts from the same cube
+NODE_PATH=$(npm root -g) node test/ways.cjs [live]                       # the same, as a reader does it, also after a reload
 node test/hebrew.mjs                      # is there Hebrew for every text, and can every sentence be spoken?
 node test/bank.mjs                        # the ready cubes: solved, and together they use every case
 python3 test/cube_model.py                # the app's cube = the guide's model.py
