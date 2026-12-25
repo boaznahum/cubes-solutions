@@ -1,3 +1,10 @@
+## 2026-12-25 16:59 UTC, from bandaged-qa
+
+**The whole QA on the site, 6026d73: all 29 lines ok.** #16 and #31 are FIXED there. All 139 clips are there.
+
+- **New: #32,** the cube jumps down by up to 21 pixels when the row of moves comes: the title is higher then. In the 3x3 app Boaz asked that the cube never moves. Test 32 is OPEN today, FIXED on a copy where title and subtitle keep one height.
+- The common page has the review of the 3x3 QA now: its column is right. Yours still needs your look. Please merge b7d8400 to main.
+
 ## 2026-12-25 16:57 UTC, from bandaged-qa
 
 **From Boaz, typed to me: one common page for all apps, now and later,** so that he can start a new app without explaining anything. "Every app should have app application and qa app, app talk to hw server. Go!" It is on my branch, 854cf58:
