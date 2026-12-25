@@ -19,7 +19,7 @@ const on6 = all => { let to = null; return all.filter(s => s.part === 6).every(s
   const end = s.marks[0].place, good = pieceOf(end).includes(to) && pieceOf(end).every(q => s.after.colours[q] === s.after.colours[q[0] + '33']); to = null; return good;
 }); };
 // steps 3 and 4: during a case's moves the orange outline ends where the cyan one was, and is on the face of its colour (4: on yellow)
-const on34 = all => { let cyan; return all.filter(s => s.part && s.part < 5).every(s => {
+const on34 = all => { let cyan; return all.filter(s => s.part > 2 && s.part < 5).every(s => {
   if (s.place.name && !s.tiles) cyan = s.marks.filter(m => m.colour === 'cyan').map(m => m.place).join();
   if (!s.tiles || (s.at !== undefined && s.at + 1 < s.sequence.length)) return true;
   const end = s.marks.map(m => m.place), c = s.after.colours;
@@ -32,11 +32,11 @@ const follows = all => speaks(all) && on34(all) && on5(all) && on6(all) && all.f
 for (const c of JSON.parse(read('../cubes.json'))) {
   const cube = ready(c), steps = script(cube, cases, 'quick', 'bank', later), a = about(cube, cases, later), done = !!steps[steps.length - 1].done && solved(steps[steps.length - 1].after);
   const later1 = steps.filter(s => s.sequence && s.part && !s.more).map(s => s.place.id + (s.part === 5 && ['middle-in', 'cross-up', 'sides', 'twist'].includes(s.place.id) ? ' ' + s.sequence.join(' ') : '')); later1.forEach(id => seen.add(id));
-  const used = a.part > 2 ? a.used.map(u => u.id) : steps.filter(s => s.sequence && !s.part).map(s => { const k = cases.find(x => x.number === s.place.number); return s.place.number + (k.pictures[1].moves === s.sequence.join(' ') ? 'm' : ''); });
+  const used = a.part !== 2 ? a.used.map(u => u.id) : steps.filter(s => s.sequence && !s.part).map(s => { const k = cases.find(x => x.number === s.place.number); return s.place.number + (k.pictures[1].moves === s.sequence.join(' ') ? 'm' : ''); });
   used.forEach(u => seen.add(u));
   const orange = follows(steps) && follows(script(cube, cases, 'learn', 'bank', later)), ok = done && orange && used.join(' ') === c.needs;
   bad += !ok;
-  console.log(ok ? 'ok ' : 'NOT', c.name, '|', a.part > 2 ? `from step ${a.part}` : `${a.down} down | ${a.colours.map(x => x.colour + ' ' + x.cases.join(' ')).join(', ')}`, `| then ${later1.length} cases of steps 3 to 6`, ok ? '' : `| ${orange ? '' : 'the outline LEAVES the tile, '}${done ? 'solved' : 'NOT SOLVED'}, now ${used.join(' ')}, build/bank.py says ${c.needs}`);
+  console.log(ok ? 'ok ' : 'NOT', c.name, '|', a.part !== 2 ? `from step ${a.part}` : `${a.down} down | ${a.colours.map(x => x.colour + ' ' + x.cases.join(' ')).join(', ')}`, `| then ${later1.length} cases of the other steps`, ok ? '' : `| ${orange ? '' : 'the outline LEAVES the tile, '}${done ? 'solved' : 'NOT SOLVED'}, now ${used.join(' ')}, build/bank.py says ${c.needs}`);
 }
 const all = cases.flatMap(c => [c.number + '', c.number + 'm']), missing = all.filter(x => !seen.has(x));
 for (const n of [3, 4]) for (const x of later[n]) if (!seen.has(x.id)) { bad++; console.log('no cube uses', x.id); }

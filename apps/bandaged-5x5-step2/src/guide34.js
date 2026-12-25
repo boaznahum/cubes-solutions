@@ -8,8 +8,8 @@ import { solved5 } from './guide5.js';
 import { only6, solved } from './guide6.js';
 
 export const SAY34 = {
-  part: { 3: 'Step 3: the long tiles home.', 4: 'Step 4: the yellow centres.', 5: 'Step 5: finish the 3x3.', 6: 'Step 6: the small pieces.' },
-  goal: { 3: 'Each long tile goes to the face of its colour.', 4: 'The small pieces inside the yellow face must all be yellow.' },
+  part: { 1: 'Step 1: the yellow layer.', 2: 'Step 2: the long tiles up.', 3: 'Step 3: the long tiles home.', 4: 'Step 4: the yellow centres.', 5: 'Step 5: finish the 3x3.', 6: 'Step 6: the small pieces.' },
+  goal: { 2: 'Eight long tiles must stand at the top, next to the yellow face. On which side face is not important yet.', 3: 'Each long tile goes to the face of its colour.', 4: 'The small pieces inside the yellow face must all be yellow.' },
   stays: 'A tile left of the centre stays left, a tile right of the centre stays right.',
   compare: "Compare your cube with the picture. If it isn't the same, press I'm lost.",
   small: 'From here every small square matters.',
@@ -25,7 +25,7 @@ export const SAY34 = {
   spot: 'It goes to the cyan outline.',
   yellow: 'That place is yellow already.',
   turnUw: { Uw: 'Turn Uw: the top two layers.', Uw2: 'Turn Uw2: the top two layers, twice.', "Uw'": "Turn Uw': the top two layers, the other way." },
-  over: { 3: 'All long tiles are home. Step 3 is done.', 4: 'The whole yellow side is done. Step 4 is done.', 5: 'The big 3x3 is solved. Step 5 is done.', 6: 'The whole cube is solved. Well done!' },
+  over: { 1: 'The yellow layer is done. Step 1 is done.', 3: 'All long tiles are home. Step 3 is done.', 4: 'The whole yellow side is done. Step 4 is done.', 5: 'The big 3x3 is solved. Step 5 is done.', 6: 'The whole cube is solved. Well done!' },
   misread: 'Some small squares were not read right. Press Put the colours right.',
   noCase: 'The guide has no case for this cube.',
 };

@@ -75,6 +75,7 @@ function fitsTogether(start, rules) {
 export function isPale(cube, id, pale) {
   if (!pale) return false;
   if (!big(id)) return true;
+  if (/1$/.test(pale)) { const p = pieceOf(id); return p.length > 1 && !(p.length === (pale === 'cross1' ? 2 : 3) && p.some(x => cube.colours[x] === 'Y') || pale === 'corners1' && p.some(x => cube.colours[x] === 'Y')); }      // step 1: guide1.js
   const piece = pieceOf(id), white = piece.some(x => cube.colours[x] === 'W');
   if (piece.length === 1 || pale === 'all' || !white) return false;
   return !(piece.length === 2 && (pale === 'sides' || pale === 'up' && cube.colours[id] === 'W'));
