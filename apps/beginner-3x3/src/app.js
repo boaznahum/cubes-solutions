@@ -271,7 +271,7 @@ async function go(i, done = 0) {               // done: turns of this step that 
   let cube = s.cube.copy().turn(s.turn.slice(0, done).join(' ')), acts = s.acts;
   if (done) { let n = 0; acts = acts.slice(acts.findIndex(a => a.move && ++n === done) + 1); }
   drawing.stop(); paint(s); $('pause').textContent = T('Pause'); turnOf(false);
-  drawing.matters = matters(s) || null; drawing.arrow = !done && s.arrow || null; drawing.arrows = [];
+  drawing.matters = matters(s) || null; drawing.arrows = [];
   let drawn = !done && i && s.acts.some(a => a.marks) ? steps[i - 1].marks : s.turn.slice(0, done).reduce(carried, s.before);       // the outlines that are on the cube now
   drawing.show(cube, drawn);
   for (const a of acts) {
@@ -286,7 +286,7 @@ async function go(i, done = 0) {               // done: turns of this step that 
     }
     if (a.rest && !(await wait(LOOK))) return;
     if (!a.move) continue;
-    drawing.arrow = null; drawing.arrows = [];
+    drawing.arrows = [];
     if (!(await drawing.play(cube, [a.move], drawn)) || !on()) return;
     cube = cube.copy().turn(a.move); drawn = carried(drawn, a.move); done++;
   }
@@ -298,7 +298,7 @@ async function go(i, done = 0) {               // done: turns of this step that 
   if (!s.wait && !s.end) { await pause(500); if (on() && !busy) go(i + 1); }
 }
 go.run = 0;
-function halt() { go.run++; busy = false; free(); voice.stop(); drawing.stop(); const s = steps[at]; paint(s); drawing.matters = matters(s) || null; drawing.arrow = null; drawing.arrows = []; drawing.show(s.after, s.marks); $('pause').textContent = T('Repeat'); turnOf(true); }
+function halt() { go.run++; busy = false; free(); voice.stop(); drawing.stop(); const s = steps[at]; paint(s); drawing.matters = matters(s) || null; drawing.arrows = []; drawing.show(s.after, s.marks); $('pause').textContent = T('Repeat'); turnOf(true); }
 $('next').onclick = () => { if (at < steps.length - 1) go(at + 1); };
 $('back').onclick = () => { if (at) go(at - 1); };
 $('pause').onclick = () => { if (!busy) go(at); else if (paused) { $('pause').textContent = T('Pause'); free(); turnOf(false); } else hold(); };

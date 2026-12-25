@@ -76,7 +76,8 @@ The same as in the first app: photos, ready cubes, four dots, "Is this your cube
 - **At the top:** "Step 2 of 6: white corners, 3 of 4".
 - **Orange outline:** the piece we take now; it stays on it during the moves. **Cyan outline:** where it goes.
 - **Grey:** what doesn't matter yet, as in the guide's pictures.
-- **Purple arrows** (Boaz, 2026-12-25): what an algorithm will do, only before its first turn. They come with the sentence before it (Advanced: with the name of the first turn, if there is no sentence), go when the first turn begins, and add no time. Not for each turn.
+- **Purple arrows** (Boaz, 2026-12-25): what an algorithm will do, only before its first turn. They come with the sentence before it (Advanced: with the name of the first turn, if there is no sentence), go when the first turn begins, and add no time. Not for each turn. Also (Boaz, 2026-12-25) for each turn that only brings something to where it must be: one round arrow on the layer that turns, from the orange piece (or, for a U in step 1, the cyan place) to where it goes, in steps 1 to 4. And for a turn of the whole cube (y, x2): from one face to the next. None for the turns between the corners of step 6.
+- **The pieces that change places are orange from the first turn to the last** (Boaz, 2026-12-25): the three corners of step 5, both edges of the swap in step 4.
   - Middle layer: one, from the edge down to its place. A stuck edge: one, dashed: it only pops out. Yellow cross: always two that roll over the edge of the cube; an edge that loses its yellow goes down. The swap: one with two heads. Corners to their places: three. Turn a corner: one, from yellow up to the top.
   - None: white cross, white corners.
 - **Hidden faces** float beside the cube, as in the first app.
