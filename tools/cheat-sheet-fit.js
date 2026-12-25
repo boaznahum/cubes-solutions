@@ -29,7 +29,7 @@ const {execSync} = require('child_process');
       const out = path.join(os.tmpdir(), `cheat-${tag.replace('/', '-')}-${fmt}.pdf`);
       await p.pdf({path: out, printBackground: true, ...(fmt === 'iPhone' ? {width: '161mm', height: '230mm'} : {format: fmt})});
       const n = +execSync(`pdfinfo "${out}"`).toString().match(/Pages:\s+(\d+)/)[1];
-      if (n > allowed) fmt === 'iPhone' ? phone++ : bad++;      // iPhone: only told, Boaz decides sheet by sheet
+      if (n > allowed) { bad++; if (fmt === 'iPhone') phone++; }
       res.push(`${fmt}: ${n} page${n > 1 ? 's' : ''}`);
       await p.close();
     }
@@ -38,6 +38,6 @@ const {execSync} = require('child_process');
   }
   await b.close();
   console.log(bad ? `${bad} print(s) longer than allowed: cut text first (sources box, then explanations)` : 'all fit on one page (or the pages they allow)');
-  if (phone) console.log(`${phone} sheet(s) too long when printed from an iPhone (no failure)`);
+  if (phone) console.log(`${phone} of them only from an iPhone? Then put <body class="cheat phone-fit"> (guides/assets/style.css)`);
   process.exit(bad ? 1 : 0);
 })();

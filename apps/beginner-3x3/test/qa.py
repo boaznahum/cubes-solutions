@@ -50,7 +50,7 @@ TESTS = {"common page": "python3 ../../tools/app-page-check.py", "page, hard cub
          "referee, Boaz's cube": f"python3 {REF} ../..", "referee, cross": f"python3 {REF} ../.. cases", "referee, starts": f"python3 {REF} ../.. start", "referee, random": f"python3 {REF} ../.. random 200 {int(time.time()) % 1000}", "referee is strict": f"python3 {REF} broken"}
 
 if PHOTOS:
-    TESTS = {"all photo sets": f"python3 test/photos.py {PHOTOS} sets", **TESTS}
+    TESTS = {"all photo sets": f"python3 test/photos.py {PHOTOS} sets", "very different light": f"{NODE}light.cjs {PHOTOS}/black", **TESTS}
 
 
 def run(a):
