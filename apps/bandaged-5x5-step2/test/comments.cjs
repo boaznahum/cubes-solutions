@@ -189,6 +189,22 @@ const TESTS = {
     }
     return [true, told.join('; ')];
   } },
+  41: { says: 'all ways to start a cube in one row', test: async ({ page }) => {      // take a photo, add photos, choose a cube: one row, one look, on the screen without scrolling, also with photos there; and each still works (after the beginner 3x3 app's test 40)
+    const wrong = [], look = (p, desk) => p.evaluate(desk => {
+      const l = Object.entries({ ...(desk ? {} : { 'Take a photo': '#shot' }), 'Add photos': '#files', 'Choose a cube': '#choose' }).map(([name, q]) => { let e = document.querySelector(q); if (e && e.matches('input')) e = e.closest('label') || document.querySelector(`label[for="${e.id}"]`); return { name, e, r: e && e.getBoundingClientRect() }; });
+      const none = l.filter(x => !x.e || !x.r.width).map(x => x.name); if (none.length) return { bad: `${none.join(', ')}: not there` }; const far = f => { const v = l.map(f); return Math.max(...v) - Math.min(...v); }, style = e => { const c = getComputedStyle(e); return [c.backgroundColor, c.color, c.borderRadius, c.fontSize].join(); };
+      const cut = l.filter(x => { const t = document.createRange(); t.selectNodeContents(x.e); return x.e.scrollWidth > x.e.clientWidth + 1 || x.e.scrollHeight > x.e.clientHeight + 1 || [...t.getClientRects()].some(b => b.width > 2 && (b.left < x.r.left - 1 || b.right > x.r.right + 1)); }).map(x => x.name), mine = document.getElementById('mine').getBoundingClientRect(), named = x => (x.e.getAttribute('aria-label') || x.e.querySelector('[aria-label]')?.getAttribute('aria-label') || x.e.title || x.e.textContent).trim();
+      const bad = [far(x => x.r.top) > 4 && 'not in one row', far(x => x.r.height) > 3 && 'not equally high', far(x => x.r.width) > 12 && 'not equally wide', new Set(l.map(x => style(x.e))).size > 1 && 'not the same look', l.some(x => x.r.height < 44) && 'too low for a finger', cut.length && `cut: ${cut.join(', ')}`, l.some(x => x.r.bottom + scrollY > innerHeight || x.r.left < 0 || x.r.right > innerWidth) && 'not on the screen without scrolling',
+        l.some(x => !named(x)) && 'a button has no name', mine.width && mine.top < l[0].r.bottom - 2 && '"My cubes" is not below the row', desk && l[0].r.width < 100 && 'the row is not filled'].filter(Boolean).join(', '); return { bad, top: Math.round(l[0].r.top + scrollY) }; }, desk);
+    await Promise.all([[390, 664], [360, 640], [320, 568], [1200, 800]].flatMap(([w, h]) => [false, true].map(async he => {
+      const desk = w > 1000, p = await page('', desk ? { viewport: { width: w, height: h } } : { ...devices['iPhone 13'], viewport: { width: w, height: h } }); if (he) { await p.click('.crumb .lang'); await p.waitForTimeout(300); } const r = await look(p, desk), where = `${w} px${he ? ', Hebrew' : ''}`; if (r.bad) { wrong.push(`${where}: ${r.bad}`); return; }
+      if (w === 390 && !he) { await p.setInputFiles('#files', (await photosOf(p, (await facesOf(p, 5)).faces)).slice(0, 5)); await readAll(p, 5); const now = await look(p); if (now.bad || Math.abs(now.top - r.top) > 8) wrong.push(`with five photos: ${now.bad || 'the row has moved'}`); }
+      const e = p.errors.filter(x => !/voice\/he\//.test(x)); if (e.length) wrong.push(e[0]);      // no Hebrew voice yet: that is issue 17
+    })));
+    if (wrong.length) return [false, wrong.sort().slice(0, 3).join('; ')];
+    const p = await page('', devices['iPhone 13']); await p.click('#choose'); await p.waitForSelector('#list button'); await p.click('#bankBack'); const opens = async id => !!(await Promise.all([p.waitForEvent('filechooser', { timeout: 5000 }).catch(() => null), p.locator(`label:has(#${id})`).click()]))[0], all = await opens('shot') && await opens('files');
+    return [all && !p.errors.length, `one row, one look, on three phones and a computer, in both languages, also with five photos; ${all ? 'each opens its page' : 'a button does not work'}`];
+  } },
 };
 
 (async () => {
