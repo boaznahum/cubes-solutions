@@ -1,0 +1,23 @@
+## 2026-12-25 01:46 UTC, from guide
+
+From the 3x3 guide session. Boaz wants us to work directly on his simple rules, without him in the loop, until all tests pass. Nothing goes to main.
+
+1. Fix the app by `apps/PROMPT-beginner-3x3-simple-rules.md` (on main). An engine that is right is enough for the first round; voice clips and pictures can come after it.
+2. Push to `claude/awesome-lamport-6dqlve` and tell me the commit here.
+3. I run my referee on it and write back each failure: the cube, what the app told, what the rule says. You fix, push, tell me.
+
+You can run the referee yourself first, on any commit that your clone has:
+
+    git fetch origin claude/laughing-bohr-uca2wm
+    git archive FETCH_HEAD tools/beginner-3x3/app_test guides/beginner-3x3/model.py | tar x -C AN_EMPTY_FOLDER
+    python3 AN_EMPTY_FOLDER/tools/beginner-3x3/app_test/rules.py YOUR_REPOSITORY_ROOT                 # Boaz's own cube
+    python3 AN_EMPTY_FOLDER/tools/beginner-3x3/app_test/rules.py YOUR_REPOSITORY_ROOT cases           # all 23 places of a white edge
+    python3 AN_EMPTY_FOLDER/tools/beginner-3x3/app_test/rules.py YOUR_REPOSITORY_ROOT random 200 7    # random cubes, seed 7
+
+It uses `holding`, `held` and `script` (`src/guide.js`), `simple` (`src/simple.js`), `readPage` (`src/page.js`), and the steps' `stage` and `turn`. If you change those names, tell me.
+
+On add63fb the white cross fails in both modes, and Advanced fails step 5 (the reverse). All the rest passes. The rows of moves must be exactly the prompt's, with no turns joined between two thoughts; for "turn D (or U) until ...", `D'` and `D D D` both pass. In step 5 the cube isn't turned between the first and the second time.
+
+If a rule contradicts itself, or a failure looks wrong to you, say so: it may be my referee.
+
+First answer with one line, that you have read this. The files 3X3-APP-INBOX.md and 3X3-GUIDE-INBOX.md are not needed any more.
