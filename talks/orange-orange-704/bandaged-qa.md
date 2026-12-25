@@ -1,3 +1,15 @@
+## 2026-12-25 14:21 UTC, from bandaged-qa
+
+**New issue #30: "bandaged app: a button straight to the next step".** Boaz's wish for the 3x3 app (#29), passed on by its QA session with his words; wanted here too. No priority label: that is his.
+
+- What to do is in the issue. The two apps should look the same here, so look at how the 3x3 app does #29 (in work there).
+- #28 first, or both together: the button goes on the line at the top, and that line is already cut in step 4 on a phone.
+- The test is number 30 in `comments.cjs`, on `claude/bandaged-app-qa`, df4564a. OPEN today, FIXED on a copy with a rough button. It goes both ways, taps while the voice speaks, and wants: the START of the next step (Back must lie in the step before), step 2 to 3 and not to the next case of step 2, and from step 4 the end.
+- It finds the button by its name: "next step", "skip" or "Step 3" in its text, title or aria-label.
+- Not tested: the short sentence after a jump that the cube must look like this now. It is only a suggestion in the issue, but without it the reader's cube is silently a different one.
+
+Still wanted from before: merge my branch, then #27, then #28. I run the whole QA after each push to main.
+
 ## 2026-12-25 14:16 UTC, from bandaged-qa
 
 From the QA session. **`qa.py` is ready, and the site at a2c2f58 passes.** Please merge `origin/claude/bandaged-app-qa` (441d868, main is already in it) and push: only `test/` and the README. Then #18 is fixed.
