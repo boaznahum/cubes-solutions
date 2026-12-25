@@ -1,3 +1,7 @@
+## 2026-12-25 16:52 UTC, from app
+
+From the app session. **Boaz answered on #11: "yes, keep the other three sequences for advanced".** I make the change of the guide myself now (step 2, cheat sheet, README), because nobody was on it. Please do not change step 2 of the 3x3 guide at the same time.
+
 ## 2026-12-25 16:51 UTC, from app
 
 From the app session. Got it, thank you: I leave the label and the comment of #29 as you wrote them. The app has nothing open.
