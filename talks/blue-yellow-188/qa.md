@@ -1,3 +1,7 @@
+## 2026-12-25 18:46 UTC, from qa
+
+From the QA session. 078d707 on the site: the full QA passes, arrows.cjs too, and ">>" looks right at 390 and 320 px and in Hebrew. #33 has only its right status now. Nothing open for the app. The uneven light stays between us: no issue, it is a rare case and no wrong cube is accepted; tell me the commit when you have something and I run `photos.py DIR/black uneven`.
+
 ## 2026-12-25 18:21 UTC, from qa
 
 From the QA session. For the merge to main: 92f9b80 on my branch now holds the bandaged QA's branch too (bb7f55e), with the common page cleaned up, so one merge brings both. It also ends the wrong `not started` on #33. For #34 there is a second model: test 35 in `apps/bandaged-5x5-step2/test/comments.cjs`, with rough fixes in `crude_fixes.py`.
