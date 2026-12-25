@@ -177,6 +177,22 @@ const TESTS = {
     if (wrong.length) return [false, wrong.join('; ')];
     return [!p.errors.length, `the steps it goes to: ${way.join(', ')}; five buttons in one row on three phones, in both languages`];
   } },
+  40: { says: 'all ways to start a cube in one row', test: async ({ page }) => {      // take a photo, add photos, scramble, a ready cube: one row, one look, on the screen without scrolling, also with photos there; and each still works
+    const wrong = [], look = p => p.evaluate(() => {
+      const find = { 'Take a photo': '#shot', 'Add photos': '#files', Scramble: '#scramble', 'Ready cube': '#choose' }, l = Object.entries(find).map(([name, q]) => { let e = document.querySelector(q); if (e && e.matches('input')) e = e.closest('label') || document.querySelector(`label[for="${e.id}"]`); return { name, e, r: e && e.getBoundingClientRect() }; });
+      const none = l.filter(x => !x.e || !x.r.width).map(x => x.name); if (none.length) return { bad: `${none.join(', ')}: not there` }; const all = f => l.map(f), far = v => Math.max(...v) - Math.min(...v), style = e => { const c = getComputedStyle(e); return [c.backgroundColor, c.color, c.borderRadius, c.fontSize].join(); };
+      const cut = l.filter(x => { const t = document.createRange(); t.selectNodeContents(x.e); return x.e.scrollWidth > x.e.clientWidth + 1 || x.e.scrollHeight > x.e.clientHeight + 1 || [...t.getClientRects()].some(b => b.width > 2 && (b.left < x.r.left - 1 || b.right > x.r.right + 1)); }).map(x => x.name);
+      const bad = [far(all(x => x.r.top)) > 4 && 'not in one row', far(all(x => x.r.height)) > 3 && 'not equally high', far(all(x => x.r.width)) > 12 && 'not equally wide', new Set(all(x => style(x.e))).size > 1 && 'not the same look', Math.min(...all(x => x.r.height)) < 44 && 'too low for a finger', cut.length && `cut: ${cut.join(', ')}`, l.some(x => x.r.bottom + scrollY > innerHeight || x.r.left < 0 || x.r.right > innerWidth) && 'not on the screen without scrolling'].filter(Boolean).join(', ');
+      return { bad, top: Math.round(l[0].r.top + scrollY) }; });
+    await Promise.all([[390, 664], [360, 640], [320, 568]].flatMap(([w, h]) => [false, true].map(async he => {
+      const p = await page(); await p.setViewportSize({ width: w, height: h }); if (he) { await p.click('#lang'); await p.waitForTimeout(300); } const r = await look(p), at = `${w} px${he ? ', Hebrew' : ''}`; if (r.bad) { wrong.push(`${at}: ${r.bad}`); return; }
+      if (w === 390 && !he) { await p.setInputFiles('#files', (await photosOf(p, await facesOf(p, 5))).slice(0, 5)); await p.waitForFunction(() => document.querySelectorAll('#thumbs button').length === 5 && !/^Reading/.test(document.getElementById('problem').textContent), null, { timeout: 60000 }); const now = await look(p); if (now.bad || Math.abs(now.top - r.top) > 8) wrong.push(`with five photos: ${now.bad || 'the row has moved'}`); }
+      if (p.errors.length) wrong.push(p.errors[0]);
+    })));
+    if (wrong.length) return [false, wrong.sort().slice(0, 3).join('; ')];
+    const p = await page(), seen = q => p.locator(q).isVisible(); await p.click('#scramble'); const mix = await seen('#mix'); await p.click('#mixBack'); await p.click('#choose'); await p.waitForSelector('#list button'); await p.click('#bankBack'); const [open] = await Promise.all([p.waitForEvent('filechooser', { timeout: 5000 }).catch(() => null), p.locator('label:has(#files)').click()]);
+    return [mix && !!open && !p.errors.length, `one row, one look, on three phones, in both languages, also with five photos; ${mix && open ? 'each opens its page' : 'a button does not work'}`];
+  } },
 };
 
 (async () => {
