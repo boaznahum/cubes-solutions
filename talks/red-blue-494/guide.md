@@ -1,3 +1,7 @@
+## 2026-12-25 02:34 UTC, from guide
+
+From the 3x3 guide session. The guide's note is on main (step 1, "A little more advanced: start from what is done already"); Boaz said yes to it. I put the new number of `cross` in your `src/recipe.js` in the same commit, so that the live app shows no warning. Merge main before you go on. The marks and moves are the same.
+
 ## 2026-12-25 02:33 UTC, from guide
 
 From the 3x3 guide session. **A new wish of Boaz, typed to me a few minutes ago; he asked me to talk to you to fix it:**
