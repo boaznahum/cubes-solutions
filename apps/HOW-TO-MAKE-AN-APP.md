@@ -77,10 +77,10 @@ Boaz, 2026-12-25: one common page "with all features", instructions, "issues his
 | The line at the top says which step it is, and is never cut on a phone (#28) | yes | yes |
 | Orange outline on the piece that moves, from the first turn to the last; every piece that changes places has one (#3) | yes | yes |
 | Cyan outline on the place; it goes with the turns that carry it (#9) | yes | no: the slot's outline goes out before the moves |
-| Purple arrows before the first turn of a sequence, of a set-up move and of a turn of the whole cube; gone when it begins (#2, #3, #14) | yes | #14 |
+| Purple arrows before the first turn of a sequence, of a set-up move and of a turn of the whole cube; gone when it begins (#2, #3, #14, #63) | yes | #14 |
 | A place is named first, then its colour: "the top layer, the white one" (#1) | yes | no: yellow is always on top |
 | One way to do one job; the beginner turns the whole cube rather than use moves on the back (#10, #11) | yes | no: the cases of its guide are different |
-| Every step of the guide, from a full scramble to the solved cube (#22 to #26) | yes | #22 |
+| Every step of the guide, from a full scramble to the solved cube (#22 to #26) | yes | yes |
 | The cube never changes its size or place from step to step; each line of text keeps its height (#32) | yes | yes |
 | A cube drawn as in the realistic pictures, with floating hidden faces | yes | todo |
 | **The voice** | | |
