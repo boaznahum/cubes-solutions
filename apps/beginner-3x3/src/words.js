@@ -17,7 +17,7 @@ const UI = {
   'Choose a cube': 'בחרו קובייה', 'From the last step alone to a whole cube.': 'מהשלב האחרון בלבד ועד קובייה שלמה.', 'Back': 'חזרה', 'Another': 'ערבוב אחר', 'Start': 'התחלה',
   'With a solved cube in your hand: white face on top, blue face in front. Do these moves:': 'עם קובייה פתורה ביד: הפאה הלבנה למעלה, הפאה הכחולה מקדימה. עשו את המהלכים האלה:',
   'Now it looks like this. No cube in your hand? Just start and watch.': 'עכשיו היא נראית כך. אין לכם קובייה ביד? פשוט התחילו וצפו.',
-  'Turn the last corners': 'סיבוב הפינות האחרונות', 'The last corners': 'הפינות האחרונות', 'The last layer': 'השכבה האחרונה', 'Second and last layer': 'השכבה השנייה והאחרונה', 'White cross is done': 'הצלב הלבן גמור',
+  'Turn the last corners': 'סיבוב הפינות האחרונות', 'The last corners': 'הפינות האחרונות', 'The yellow layer': 'השכבה הצהובה', 'Middle and yellow layer': 'השכבה האמצעית והצהובה', 'White cross is done': 'הצלב הלבן גמור',
   'A whole cube': 'קובייה שלמה', 'A hard cube': 'קובייה קשה', 'The hardest cube': 'הקובייה הקשה ביותר',
   // the photos
   'Put the four dots on the corners of the face': 'שימו את ארבע הנקודות על פינות הפאה', 'Remove photo': 'להסיר את התמונה', 'Done': 'סיימתי',
@@ -33,7 +33,7 @@ const UI = {
   'Does your cube look like this?': 'הקובייה שלכם נראית כך?', 'No, go one turn back': 'לא, סיבוב אחד אחורה', 'Yes, go on from here': 'כן, להמשיך מכאן', 'You know which turn went wrong? Undo it on your cube, then compare again.': 'אתם יודעים איזה סיבוב השתבש? בטלו אותו בקובייה, והשוו שוב.', 'Nothing fits: take new photos': 'שום דבר לא מתאים: לצלם שוב',
   // the guiding
   'Beginner': 'מתחילים', 'Advanced': 'מתקדמים', 'Pause': 'עצירה', 'Go on': 'להמשיך', 'Repeat': 'שוב', 'Next': 'הבא', 'Turn the voice off': 'לכבות את הקול', 'Turn the voice on': 'להפעיל את הקול',
-  'White cross': 'הצלב הלבן', 'White corners': 'הפינות הלבנות', 'Second layer': 'השכבה השנייה', 'Yellow cross': 'הצלב הצהוב', 'Corners to their places': 'הפינות למקומות שלהן', 'Turn the corners': 'סיבוב הפינות',
+  'White cross': 'הצלב הלבן', 'White corners': 'הפינות הלבנות', 'Middle layer': 'השכבה האמצעית', 'Yellow cross': 'הצלב הצהוב', 'Corners to their places': 'הפינות למקומות שלהן', 'Turn the corners': 'סיבוב הפינות',
   'Your cube': 'הקובייה שלכם', 'The cube you chose': 'הקובייה שבחרתם', 'The scrambled cube': 'הקובייה המעורבבת', 'A dot': 'נקודה', 'An L': 'צורת L', 'A line': 'קו', 'The side colours': 'צבעי הצדדים', 'The last turn': 'הסיבוב האחרון', 'The next corner': 'הפינה הבאה', 'Turn the corner': 'סיבוב הפינה', 'Solved!': 'פתורה!', 'No answer': 'אין תשובה',
   'The voice is loading …': 'הקול נטען…', 'Press Next to go on.': 'לחצו על הבא כדי להמשיך.', 'Your cube must look like this now.': 'כך הקובייה צריכה להיראות עכשיו.', 'Fast forward': 'קדימה מהר', 'Back to the start of the step. Twice: the previous step': 'חזרה לתחילת השלב. פעמיים: לשלב הקודם', 'Skip to the solved cube': 'לדלג לקובייה הפתורה', 'Your cube must look like this, or press New cube.': 'כך הקובייה צריכה להיראות. אם לא, לחצו על קובייה חדשה.',
   'The guide has changed. This page may not follow it yet.': 'המדריך השתנה. ייתכן שהדף עוד לא מתאים לו.', 'The guide could not be read. Check your connection and open the page again.': 'אי אפשר לקרוא את המדריך. בדקו את החיבור ופתחו את הדף שוב.', 'The cubes could not be loaded. Check your connection and try again.': 'אי אפשר לטעון את הקוביות. בדקו את החיבור ונסו שוב.',

@@ -103,7 +103,7 @@ for (const base of 'WYBRGO') for (const [stage, what] of [['corners', 'cross'], 
   const steps = script(cube, cases, 'advanced'), first = steps.find(s => s.turn.some(m => !/[xyz]/.test(m))), says = steps[0].acts.map(a => a.say || a).join(' '); begun++;
   if (!steps[steps.length - 1].after.solved() || steps.some(s => s.base !== base)) wrong(`${name}: not solved, or another start colour in the middle`);
   if (steps.some(s => s.stage === 'cross')) wrong(`${name}: step 1 is there`);
-  if (!says.includes(`The ${what === 'cross' ? 'cross of the first layer' : 'first layer'}, the ${NAMES[base]} one, is done already. We start from it.`)) wrong(`${name}: it does not say why: ${says}`);
+  if (!says.includes(`The ${what === 'cross' ? 'cross on top' : 'bottom layer'}, the ${NAMES[base]} one, is done already. We start from it.`)) wrong(`${name}: it does not say why: ${says}`);
   if (first && steps[0].after.see('U', 'U') !== (what === 'cross' ? base : { W: 'Y', Y: 'W', B: 'G', G: 'B', R: 'O', O: 'R' }[base])) wrong(`${name}: held wrong`);
   for (const t of steps.flatMap(s => s.acts.map(a => a.say || a)).filter(t => typeof t === 'string')) { used.add(t); if (!sounds.has(t)) wrong('no sound file for: ' + t); }
   const at = steps.findIndex((s, i) => i > steps.length / 3 && s.round !== steps[i - 1].round), s = steps[at], rest = script(s.cube, WAYS.beginner, 'beginner', { base: s.base, open: { stage: s.stage, intro: !!s.intro } });
