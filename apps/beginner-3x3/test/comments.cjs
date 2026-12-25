@@ -273,6 +273,17 @@ const TESTS = {
     }));
     return [!old.length && !errors.length && taps > 30, `${old.length} of ${taps} changes led to another cube than the one in the hand${old.length ? ': ' + old.slice(0, 3).join('; ') : ''}${errors.length ? '; ' + [...new Set(errors)].slice(0, 2).join('; ') : ''}`];
   } },
+  55: { says: 'right photos of a patterned cube give another cube', test: async ({ page }) => {      // six faces with the right colours, each turned any way round: the reader's own cube is there. test/round.mjs has many more cubes
+    const p = await page(), out = await p.evaluate(async () => {
+      const load = f => import(new URL('src/' + f, location.href.split(/[?#]/)[0]).href), { Cube, SOLVED, CELLS } = await load('cube.js'), { assemble } = await load('assemble.js'); let seed = 9, all = 0; const wrong = [], rnd = n => { seed = (seed * 1103515245 + 12345) % 2147483648; return Math.floor(seed / 65536) % n; };
+      const RGB = { Y: [236, 222, 50], W: [226, 224, 222], B: [40, 90, 200], G: [55, 165, 80], R: [190, 40, 55], O: [242, 125, 40] }, text = c => CELLS.map(id => c[id]).join(''), any = c => ['', 'x', 'x2', "x'", 'z', "z'"].flatMap(a => ['', 'y', 'y2', "y'"].map(b => text(c.copy().turn(`${a} ${b}`.trim()).colours))).sort()[0];
+      for (const moves of ['R2 L2 U2 D2', 'R2 L2', "U D' R L' F B' U D'", 'F2 B2 R2 L2', 'R2 F2 R2 F2 R2 F2', "R U R' U R U2 R'", "R U2 F' D L B2 U' R2 D F U2 L'"]) for (let n = 0; n < 5; n++) {
+        const cube = new Cube(SOLVED).turn(moves), faces = [...'UDFBRL'].map(f => { let l = [1, 2, 3].flatMap(r => [1, 2, 3].map(k => RGB[cube.colours[f + r + k]])); for (let t = n ? rnd(4) : 0; t--;) { const o = []; l.forEach((x, i) => { o[(i % 3) * 3 + 2 - Math.floor(i / 3)] = x; }); l = o; } return { squares: l }; });
+        all++; if (!(assemble(faces).cubes || []).some(c => any(c) === any(cube))) wrong.push(moves);
+      } return { all, wrong };
+    }), kinds = [...new Set(out.wrong)];
+    return [!kinds.length, kinds.length ? `the reader's cube is missing in ${out.wrong.length} of ${out.all}: solved, then ${kinds.slice(0, 3).join(' | ')}` : `the reader's cube is there in ${out.all} of ${out.all}`];
+  } },
 };
 
 (async () => {
