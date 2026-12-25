@@ -9,7 +9,7 @@ A web page: six photos of a 3x3 in (or a scrambled or a ready cube), then it gui
 | `src/simple.js` | the beginner mode's yellow cross: one sequence for the dot, the L and the line |
 | `src/recipe.js` | a mark of each step's words; if they change, a check fails until someone has looked at `engine.js` |
 | `src/cube.js`, `src/legal.js` | the cube on the screen; can this cube be, and if not, why |
-| `src/photos.js`, `src/assemble.js` | one photo -> one face; six faces, any order and any way round -> the nearest real cube, or which photo to take again |
+| `src/photos.js`, `src/tiles.js`, `src/shape.js`, `src/assemble.js` | one photo -> one face (`photos.js`: a cube with black lines; `tiles.js`: without stickers, or with a white body); six faces, any order and any way round -> the nearest real cube, or which photo to take again |
 | `src/guide.js` | the steps for the reader and every sentence, for "Beginner" and "Advanced" |
 | `src/arrows.js` | the arrows before the first turn of an algorithm: what it will do. `play()` in `guide.js` gives them to a step |
 | `src/render.js`, `src/draw.js` | the realistic cube (WebGL), its hidden faces and outlines |
@@ -70,8 +70,9 @@ node build/bank.mjs check                 # the ready cubes need every case
 python3 test/cube_model.py                # the app's cube = the guide's model.py
 python3 test/stress.py SEED N             # the solution on N random cubes, both ways; a referee checks after every case (1000 and more: the watcher)
 python3 test/stress.py broken             # is that test strict? Spoiled pages must be caught
-python3 test/make_photos.py DIR [A B]     # realistic made-up photos (Blender: pip install bpy pillow), about a minute a cube
-python3 test/photos.py DIR [mixed]        # the photo reader on them, in six kinds of light; or six real photos
+python3 test/photos.py DIR sets           # AFTER EVERY CHANGE of the photo reader: are all sets of photos still read? (the sets: below)
+python3 test/make_photos.py DIR [A B] [stickerless]     # realistic made-up photos (Blender: pip install bpy pillow), about a minute a cube
+python3 test/photos.py DIR [mixed|shapes] # the photo reader on one set, in six kinds of light; mixed cubes; turned, small, far, blurred
 NODE_PATH=$(npm root -g) node test/browser.cjs DIR/0 [OUTDIR]     # the whole page, phone size (PART=1..4: a part; "-" for DIR: no photos)
 NODE_PATH=$(npm root -g) node test/voice_play.cjs OUTDIR          # the recorded clips really play (OUTDIR: from build/preview.py)
 NODE_PATH=$(npm root -g) node test/last.cjs [OUTDIR]              # My cubes, names, a reload: no cube is lost, also where the browser keeps nothing
@@ -90,3 +91,16 @@ GitHub runs the first nine after every change of the guide or the app (`.github/
 - **Moves of a case:** nothing to do, but `python3 tools/beginner-3x3/marks.py --check` must pass.
 - **Words of a step:** `test/page.mjs` fails and prints them. Change `src/engine.js` if needed, then `src/recipe.js`.
 - **A sentence of the app:** it is in `SAY` in `src/guide.js`, and needs a new clip.
+
+## The sets of photos
+
+**After every change of the photo reader all sets must still be read** (Boaz, 2026-12-25): `python3 test/photos.py DIR sets`, about a minute. It looks at:
+
+| Folder | What | From |
+|---|---|---|
+| `DIR/black/N` | made-up cubes with black lines | `python3 test/make_photos.py DIR/black 0 9` (always the same ones) |
+| `DIR/plain/N` | made-up cubes without stickers | `python3 test/make_photos.py DIR/plain 0 3 stickerless` |
+| `DIR/real/NAME` | Boaz's own cubes: `gan` (no stickers), `white` (white body, marks, a hand in the photo) | Drive, `My-Videos-ai/3x3/Photos of the cubes`: never in git, never public |
+
+- A new cube of his: its six photos go in a new folder there, `1.jpg` to `6.jpg`, with a `truth.json`: `seen` = the nine letters of each photo, row by row, read by eye; `fits` = are they one real cube. The photos of `white` are not one real cube: there every square must be read right, and the page must say that the photos don't fit.
+- The made-up "bright" cubes (4 and 9) have burnt-out colours: there the page may ask for new photos.

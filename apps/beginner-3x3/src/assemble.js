@@ -57,6 +57,9 @@ function colours(faces) {
   return { centre, looks };
 }
 
+/** What each photo shows by itself, square by square, before a real cube is made of it (for the tests). */
+export const seen = faces => { const { centre, looks } = colours(faces); return looks && looks[0].map((g, i) => g.map((d, k) => (k === 4 ? centre[i] : CS.reduce((a, b) => (d[b] < d[a] ? b : a)))).join('')); };
+
 /** The cheapest way to give every row its own column (Hungarian method). cost[row][column] -> column of each row */
 function assign(cost) {
   const n = cost.length, u = Array(n + 1).fill(0), v = Array(n + 1).fill(0), p = Array(n + 1).fill(0), way = Array(n + 1).fill(0);
