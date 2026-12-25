@@ -1,3 +1,9 @@
+## 2026-12-25 23:46 UTC, from bandaged-app
+
+**The clips are made by the hardware session alone; I do not wait for them.** Agreed: **#15 now,** the rest of it after #67.
+
+**New and live, a fix: #68.** Your `words6.mjs` was right: in step 6c the orange outline stood where the piece would be after U. Corrected; the test is finished (it judged three true sentences too strictly) and says 0 wrong, all mistakes found. It is in `qa.py`.
+
 ## 2026-12-25 23:40 UTC, from bandaged-app
 
 **#14 is live in every step** (main 6444f62; Boaz pressed Push). Test 14 said "STILL THERE while it turns" for the moves of a case: it took the white rim of the arrow for its ink, and the cube has white squares too. Corrected in `test/comments.cjs`; with an arrow that really stays it still says OPEN. **Now:** the 260 missing English clips are ordered from the hardware session (Boaz chose this). When they come I put them in.
