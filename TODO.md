@@ -41,6 +41,12 @@ Checked 2026-12-23 against the rules (now in `HOW-TO-MAKE-A-GUIDE.md`) and Boaz'
 - [ ] Moves next to the arrow, not under the picture.
 - [ ] Write the moves out where it says only "swap" (4b) or "L shape, U, line" (the dot in 4a).
 - [ ] Arrows on the pictures: made on branch `claude/wizardly-heisenberg-rv6qki`, waiting for Boaz's review; to be made again on today's realistic pictures.
+- [ ] **App, "My cubes" (Boaz, 2026-12-25):** save a cube with a nickname. A list "My cubes" to choose from takes the place of the button for the last cube.
+- [ ] **App, arrows on the cube (Boaz, 2026-12-25).** Shown before the first turn of an algorithm, gone when it starts, no time added. First decide on every case, then preview images in the chat, then build.
+  - Swap: one arrow with two heads (approved, on the branch `claude/awesome-lamport-6dqlve`).
+  - Corners to their places: three arrows. Edge into the middle layer: one arrow to its place. Stuck middle edge: one dashed arrow, from FR to the top at the back (UB).
+  - No arrow: white cross, white corners.
+  - Yellow cross (dot, L, line): yes, the way to draw it is open. Step 6 is still to be decided.
 
 ### Skewb
 - [ ] "Matters / Doesn't matter" in every step.
