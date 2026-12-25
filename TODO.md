@@ -46,7 +46,8 @@ Checked 2026-12-23 against the rules (now in `HOW-TO-MAKE-A-GUIDE.md`) and Boaz'
   - Swap: one arrow with two heads (approved, on the branch `claude/awesome-lamport-6dqlve`).
   - Corners to their places: three arrows. Edge into the middle layer: one arrow to its place. Stuck middle edge: one dashed arrow, from FR to the top at the back (UB).
   - No arrow: white cross, white corners.
-  - Yellow cross (dot, L, line): yes, the way to draw it is open. Step 6 is still to be decided.
+  - Yellow cross (dot, L, line): the next shape glows, or roll-over arrows; Boaz chooses from the pictures. Step 6: one arrow, from the yellow square up to the top.
+  - Pictures of all: `apps/beginner-3x3/build/arrows.cjs`. Only the swap is in the app yet.
 
 ### Skewb
 - [ ] "Matters / Doesn't matter" in every step.

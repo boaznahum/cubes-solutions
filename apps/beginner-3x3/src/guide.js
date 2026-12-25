@@ -267,7 +267,7 @@ export function script(start, rules, way, { from = 'photos', open = null, base =
     round++;
     const name = 'The side colours';
     if (hit.do === 'set') return set(name, why(SAY.right4), hit.moves, road(hit.at, hit.to));
-    const swap = () => { const t = known.has('swap') ? SAY.sameSwap : SAY.swap; known.add('swap'); return { say: t, arrows: [['UF', 'UL'], ['UL', 'UF']] }; };       // the arrows show it while it is said. One sequence, and each time the reader hears that it is the same
+    const swap = () => { const t = known.has('swap') ? SAY.sameSwap : SAY.swap; known.add('swap'); return { say: t, arrows: [['swap', 'UF', 'UL']] }; };       // the arrows show it while it is said. One sequence, and each time the reader hears that it is the same
     if (hit.last) return play(name, hit.rule.parts, [[SAY.lastTwo, swap()]], orange(['UF', 'UL']));
     const words = hit.at === 'UL' ? [[SAY.backLeft, SAY.swapReady], [swap()], [SAY.swapBack]] : [[SAY.backFront, swap()], [SAY.swapReady], [swap()], [SAY.swapBack]];
     play(name, hit.rule.parts, words, road(hit.at, hit.to));
