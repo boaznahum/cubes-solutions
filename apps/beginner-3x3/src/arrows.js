@@ -18,14 +18,23 @@ function roll(at, face) {
   const c = PLACE[square(at, face)];
   return row(f => { const t = (.02 + .96 * f) * Math.PI / 2, r = .6 + .32 * Math.sin(2 * t); return c.map((v, i) => v + r * (N[face][i] * Math.cos(t) + N.U[i] * Math.sin(t))); });
 }
+/** Along the layer that turns, from a piece to where it goes. U: a round on the top; D: along the bottom row, only where it is seen (in front and on the right). */
+export const sweep = moves => moves.reduce((t, m) => t + (m[0] === 'U' ? 1 : -1) * (m[1] === '2' ? 2 : m[1] === "'" ? -1 : 1), 0) * Math.PI / 2;      // seen from above, clockwise is more
+function layer(moves, from) {
+  const by = sweep(moves), way = Math.sign(by), c = PLACE[square(from, moves[0][0])], first = Math.atan2(c[2], c[0]) + by, end = Math.atan2(Math.sin(first), Math.cos(first)), start = end - by;
+  if (moves[0][0] === 'U') return row(f => { const t = start + way * .06 + (by - way * .12) * f; return [1.08 * Math.cos(t), 1.5 + LIFT, 1.08 * Math.sin(t)]; });
+  const a = way < 0 ? Math.min(start - .23, Math.PI * .76) : Math.max(start + .23, -Math.PI * .26), b = end - way * .23, r = t => (1.5 + LIFT) / (Math.abs(Math.cos(t)) ** 8 + Math.abs(Math.sin(t)) ** 8) ** (1 / 8);
+  return row(f => { const t = a + (b - a) * f; return [r(t) * Math.cos(t), -1, r(t) * Math.sin(t)]; });
+}
 /** From p to q, pulled to c on the way. */
 const curve = (p, c, q) => row(t => p.map((v, i) => v * (1 - t) ** 2 + 2 * c[i] * t * (1 - t) + q[i] * t * t));
 /** What an algorithm does -> what is drawn: ['swap', a, b]: they change places; ['round', a, b, c]: each to the next, on the top; ['in', side]: the top front edge goes down to the right (1) or the left (-1);
- *  ['pop']: out of the front right to the top, dashed: it only gets out; ['roll', at, face]: this side comes up; ['drop', at, face]: the top goes down to this side. */
+ *  ['layer', moves, from]: only turns of U or D: the piece at `from` goes round with its layer; ['pop']: out of the front right to the top, dashed: it only gets out; ['roll', at, face]: this side comes up; ['drop', at, face]: the top goes down to this side. */
 const KIND = {
   swap: (a, b) => [{ pts: half(a, b), both: true }],
   round: (...l) => l.map((a, i) => ({ pts: bow(a, l[(i + 1) % l.length], 'U', -.12, .1) })),
   in: side => [{ pts: curve([0, 1.6, 1.1], side > 0 ? [.25, 1.1, 1.9] : [-.55, 1.2, 1.9], [side, -.05, 1.6]) }],
+  layer: (moves, from) => [{ pts: layer(moves, from) }],
   pop: () => [{ pts: curve([1.62, .1, 1], [1.75, 2.1, .55], [.12, 1.6, -.9]), dash: true }],
   roll: (at, face) => [{ pts: roll(at, face) }],
   drop: (at, face) => [{ pts: roll(at, face).reverse() }],

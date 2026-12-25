@@ -9,7 +9,7 @@ server.listen(0, async () => {
   // one step of each kind, in each mode: said with a sentence, or only with the name of the first turn
   for (let n = 0; n < 150; n++) {
     const cube = held(new Cube(SOLVED).turn(Array.from({ length: 30 }, () => 'UDFBRL'[rnd(6)] + ['', "'", '2'][rnd(3)]).join(' ')));
-    for (const [way, rules] of [['beginner', simple(cases)], ['advanced', cases]]) script(cube, rules, way, { base: 'W' }).forEach((s, at) => { const a = s.acts.find(a => a.arrows); if (a) found[`${way} ${s.rule.case} ${a.arrows.map(x => x.slice(0, 2).join('-')).join(' ')}${a.move ? ' (no sentence)' : ''}`] ??= { way, cube, at, s, a, n: a.arrows[0][0] === 'round' ? 3 : a.arrows.length }; });
+    for (const [way, rules] of [['beginner', simple(cases)], ['advanced', cases]]) script(cube, rules, way, { base: 'W' }).forEach((s, at) => { const a = s.acts.find(a => a.arrows); if (a) found[`${way} ${a.arrows[0][0] === 'layer' ? s.stage : s.rule.case} ${a.arrows.map(x => x.slice(0, 2).join('-')).join(' ')}${a.move ? ' (no sentence)' : ''}`] ??= { way, cube, at, s, a, n: a.arrows[0][0] === 'round' ? 3 : a.arrows.length }; });
   }
   const list = Object.entries(found), b = await chromium.launch(process.env.SITE && process.env.HTTPS_PROXY ? { proxy: { server: process.env.HTTPS_PROXY } } : {}), url = process.env.SITE || `http://localhost:${server.address().port}/apps/beginner-3x3/`;
   await Promise.all([0, 1, 2, 3, 4, 5].map(async lane => {
@@ -27,6 +27,6 @@ server.listen(0, async () => {
       ok(come[0] < turn[0] && log.filter(x => x[1]).every(x => x[1] === n), `${n} there, with: ${words}`); ok(words.includes(a.say), 'with their sentence'); ok(log.every(x => !x[2] || !x[1]), `gone when the first turn begins, after ${((turn[0] - come[0]) / 1000).toFixed(1)} s`);
     }
   }));
-  console.log(`${list.length} kinds`); if (list.length < 20) bad++;
+  console.log(`${list.length} kinds`); if (list.length < 40) bad++;
   await b.close(); server.close(); process.exit(bad ? 1 : 0);
 });

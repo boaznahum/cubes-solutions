@@ -1,7 +1,9 @@
 // The steps for the reader, for random cubes in both ways:   node test/script.mjs [N, 60 if left out] [show]      show: prints one cube's steps
 // Do they lead to the solved cube? Are the outlines where the words say, does nothing follow twice, and is every sentence one that has a sound file?
 import fs from 'node:fs';
-import { Cube, PLACES, SOLVED } from '../src/cube.js';
+import { Cube, PLACE, PLACES, SOLVED, square } from '../src/cube.js';
+import { movedTo } from '../src/draw.js';
+import { drawn, sweep } from '../src/arrows.js';
 import { SAY, held, history, script } from '../src/guide.js';
 import { readPage } from '../src/page.js';
 import { simple } from '../src/simple.js';
@@ -16,18 +18,22 @@ const ARROWS = 'middle-in middle-out cross-up swap sides places places-none twis
 function arrows(steps, way) {
   steps.forEach((s, i) => {
     const has = s.acts.filter(a => a.arrows), row = s.rule && ARROWS.includes(s.rule.case) && s.sequence && s.sequence.length > 1 && s.turn.length && !(s.at > 0), again = s.rule && s.rule.case === 'twist' && !/^1 of/.test(s.sum);
-    if (has.length !== (row && !again ? 1 : 0)) return wrong(`${way}: ${has.length} acts with arrows in ${s.rule && s.rule.case}: ${s.title}`);
+    const brings = 'corners middle up sides'.split(' ').includes(s.stage) && s.turn.length && s.turn.every(m => /^[UD]/.test(m)) && !(s.at >= 0);      // a turn that only brings something to where it must be
+    if (has.length !== (row && !again || brings ? 1 : 0)) return wrong(`${way}: ${has.length} acts with arrows in ${s.stage} ${s.rule && s.rule.case}: ${s.title}`);
     if (!has.length) return;
     if (s.acts.findIndex(a => a.arrows) > s.acts.findIndex(a => a.move)) wrong('the arrows come after the first turn');
-    const was = s.cube, now = was.copy(), times = s.rule.case === 'twist' ? s.rule.parts.length : 1; for (let k = 0; k < times; k++) now.turn(s.sequence.join(' '));
+    const was = s.cube, now = was.copy(), times = s.rule && s.rule.case === 'twist' ? s.rule.parts.length : 1; for (let k = 0; k < times; k++) now.turn(s.sequence.join(' '));
     const top = was.see('U', 'U'), goes = (a, b) => was.piece(a) === now.piece(b);
     for (const [kind, a, ...b] of has[0].arrows) {
       const true_ = { swap: () => goes(a, b[0]) && goes(b[0], a), round: () => [a, ...b].every((x, k, l) => goes(x, l[(k + 1) % l.length])), in: () => goes('UF', a > 0 ? 'FR' : 'FL') && now.see(a > 0 ? 'FR' : 'FL', 'F') === was.see('UF', 'F'), pop: () => goes('FR', 'UB'),
+        layer: () => { const to = a.reduce(movedTo, b[0]), l = drawn([['layer', a, b[0]]])[0].pts, near = (p, at) => at.split('').some(f => { const [x, , z] = PLACE[square(at, f)]; return Math.hypot(p[0] - x, p[2] - z) < 1; });      // it ends at the piece's new place; it begins at the piece, but for one that is hidden at the back; and it goes round the way of the turn
+          const turned = l.slice(1).reduce((t, p, k) => { const d = Math.atan2(p[2], p[0]) - Math.atan2(l[k][2], l[k][0]); return t + Math.atan2(Math.sin(d), Math.cos(d)); }, 0);
+          return s.turn.join() === a.join() && goes(b[0], to) && near(l[l.length - 1], to) && (near(l[0], b[0]) || b[0] === 'DBL') && Math.sign(turned) === Math.sign(sweep(a)) && (!s.before.length && s.stage === 'up' || s.before.some(m => m.at === b[0] && m.colour === 'orange')); },
         roll: () => was.see(a, b[0]) === top && now.see(a, 'U') === top, drop: () => was.see(a, 'U') === top && now.see(a, 'U') !== top }[kind]();
       if (!true_) wrong(`${way}: the arrow ${kind} ${a} ${b} is not what ${s.sequence.join(' ')} does`);
     }
-    if (s.rule.case === 'cross-up' && has[0].arrows.length !== 2) wrong('the yellow cross: not two arrows');
-    const key = `${way} ${s.rule.case} ${has[0].arrows.map(a => a.join('-')).join(' ')}`; arrowed[key] = (arrowed[key] || 0) + 1;
+    if (s.rule && s.rule.case === 'cross-up' && !brings && has[0].arrows.length !== 2) wrong('the yellow cross: not two arrows');
+    const key = `${way} ${brings ? s.stage : s.rule.case} ${has[0].arrows.map(a => a.join('-')).join(' ')}`; arrowed[key] = (arrowed[key] || 0) + 1;
   });
 }
 // Boaz's own cube (2026-12-25): two opposite white edges swapped, the rest of the cross done. It must be his nine turns, with U' twice, not joined
@@ -62,6 +68,13 @@ for (let n = 0; n < N; n++) {
       if (says.includes(SAY.good) && s.marks.some(m => m.colour === 'cyan' && !s.marks.some(o => o.colour === 'orange' && o.at === m.at))) wrong('"in its place" is said, but it is not');
       if (says.includes(SAY.place.cross) && !s.marks.some(m => m.colour === 'cyan' && m.at === 'UF')) wrong('the place is not at the top in front');
       if (says.includes(SAY.place.corners) && !s.marks.some(m => m.colour === 'cyan' && m.at === 'UFR')) wrong('the place is not at the front right');
+    });
+    // the outlines: the pieces that change places are orange from the first turn to the last, and each outline stays on its own piece
+    steps.forEach(s => {
+      const want = { swap: 2, places: 3, 'places-none': 3 }[s.rule && s.rule.case]; if (!want || !s.sequence || s.sequence.length < 2) return;
+      const first = s.acts.filter(a => a.marks).pop()?.marks || s.before, l = first.filter(m => m.colour === 'orange').map(m => s.cube.piece(m.at)).sort().join(), end = s.marks.filter(m => m.colour === 'orange').map(m => s.after.piece(m.at)).sort().join();
+      if (l !== end || l.split(',').length !== want) wrong(`${way}: ${s.rule.case}: ${want} orange pieces, not ${l} and then ${end}`);
+      if (s.rule.case !== 'swap') { const c = s.cube.copy().turn(s.sequence.join(' ')); if (!(s.at > 0) && first.filter(m => m.colour === 'orange').some(m => s.cube.piece(m.at) === c.piece(m.at))) wrong(`${way}: a corner that stays is orange`); }
     });
     // "I'm lost": from every look that is offered the rest leads to the end
     if (n < 6) for (const { step, done, cube: c } of history(steps, steps.length - 1)) if (!c.copy().turn([...steps[step].turn.slice(done), ...steps.slice(step + 1).flatMap(s => s.turn)].join(' ')).solved()) wrong('lost: the rest does not lead to the end');

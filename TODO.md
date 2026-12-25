@@ -35,8 +35,8 @@ Checked 2026-12-23 against the rules (now in `HOW-TO-MAKE-A-GUIDE.md`) and Boaz'
 ### Beginner 3x3
 - [ ] **The app, Boaz's comments of 2026-12-25.** They are in the Google Sheet "Beginner 3x3 app: comments" (Drive, `My-Videos-ai/3x3`), with a suggestion and where to check each. Claude marks "Fixed", Boaz marks "Checked"; he may add more.
   - [ ] 1. "The white layer" -> its place first: top layer, the white one; at the bottom when Advanced starts from a finished layer. New clips in both languages. Batch 2.
-  - [ ] 2. Arrows also for the turns that only set up: 4b (the first `U`, between the swaps, "Turn U back"), then steps 3, 4a and 2. Batch 1.
-  - [ ] 3. Step 5: the three corners that go round keep their outline during the moves; the same for the two edges of the swap. Batch 1.
+  - [x] 2. Arrows also for the turns that only set up: 4b (the first `U`, between the swaps, "Turn U back"), then steps 3, 4a and 2. Batch 1.
+  - [x] 3. Step 5: the three corners that go round keep their outline during the moves; the same for the two edges of the swap. Batch 1.
   - [ ] 4. The language can be changed while solving (low priority). Batch 2.
   - [x] 5. My cubes is there also when the list is empty (2026-12-25).
 - [ ] **Step 1 is new (2026-12-25, Boaz's own way for the white cross, no `E`).** Step 5 has one sequence only, twice for the other way round. Still the old way: the videos (story and quick solve, step 1, step 5, full). The app follows the rules since 2026-12-25, on its branch.
