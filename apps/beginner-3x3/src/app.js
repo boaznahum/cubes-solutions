@@ -14,8 +14,8 @@ import { about, packed, ready } from './bank.js';
 import { keepLasting, openLasting } from './lasting.js';
 import { T, page as words, turnPage } from './words.js';
 
-const $ = id => document.getElementById(id), KEEP = 'beginner-3x3', HEBREW = location.search === '?he', SCREENS = ['photos', 'library', 'bank', 'mix', 'corners', 'which', 'check', 'lost', 'guide'];
-const screen = name => { if (['photos', 'library'].includes(name)) address(''); SCREENS.forEach(s => { $(s).hidden = s !== name; }); $('tools').hidden = name !== 'guide'; $('lang').hidden = name !== 'photos' || !HEBREW; offer(); $('name').hidden = !['photos', 'corners'].includes(name); document.querySelector('main').classList.toggle('guiding', ['guide', 'lost'].includes(name)); scrollTo(0, 0); };
+const $ = id => document.getElementById(id), KEEP = 'beginner-3x3', HEBREW = (() => { const asked = location.search === '?he', key = 'beginner-3x3-he'; try { if (asked) localStorage.setItem(key, '1'); return asked || !!localStorage.getItem(key); } catch { return asked; } })(), SCREENS = ['photos', 'library', 'bank', 'mix', 'corners', 'which', 'check', 'lost', 'guide'];
+const screen = name => { if (['photos', 'library'].includes(name)) address(''); SCREENS.forEach(s => { $(s).hidden = s !== name; }); $('tools').hidden = name !== 'guide'; $('lang').hidden = name !== 'photos' || !HEBREW; $('name').hidden = !['photos', 'corners'].includes(name); document.querySelector('main').classList.toggle('guiding', ['guide', 'lost'].includes(name)); scrollTo(0, 0); };
 let noticed = '', told = '';
 const say = t => { noticed = t; $('notice').textContent = T(t); $('notice').hidden = !t; }, hands = c => T(`the ${NAMES[c.see('U', 'U')]} face on top and the ${NAMES[c.see('F', 'F')]} face in front`);
 const pause = ms => new Promise(r => setTimeout(r, ms));
@@ -67,18 +67,19 @@ function look() {
   if (photos.length > 6) return tell('There are more than six photos. Tap the extra ones and remove them.');
   const r = assemble(photos.map(p => readFace(p.img, p.q)));
   if (r.error === 'twice') return tell(`Two photos show the ${list(r.twice)} face, and the ${list(r.missing)} face is missing. The middle square tells which face it is. Remove one and add the other.`);
+  if (r.error === 'moved') return tell("Some stickers are in wrong places. This cube can't be solved until they are put right. Or was a layer turned between the photos? Then take all six again.");
   if (r.error) {
     photos.forEach((p, i) => { p.again = r.photos.includes(i); }); thumbs();
     return tell(`The six photos don't fit together.${r.photos.length ? ' The red ones fit least: tap them, remove them, and take them again.' : ''} Look that no lamp or window shines on the face, and that no layer was turned between the photos.`);
   }
   tell('');
-  if (r.cubes.length === 1) return check(r.cubes[0], r.unsure);
+  if (r.cubes.length === 1) return check(r.cubes[0], r.unsure, r.moved);
   screen('which'); r.cubes = r.cubes.map(held);
   document.querySelector('#which .hold').textContent = hands(r.cubes[0]);
   $('cubes').replaceChildren(...r.cubes.map((cube, i) => { const b = document.createElement('button'), c = document.createElement('canvas'); c.className = 'cube'; b.setAttribute('aria-label', T(`Cube ${i + 1}`)); b.append(c); b.onclick = () => check(cube, []); return b; }));
   [...$('cubes').querySelectorAll('canvas')].forEach((c, i) => new Drawing(c).show(r.cubes[i]));
 }
-$('files').onchange = async e => {
+$('files').onchange = $('shot').onchange = async e => {
   const files = [...e.target.files], bad = [];
   e.target.value = '';
   for (const [i, f] of files.entries()) { $('problem').textContent = T(`Reading photo ${i + 1} of ${files.length}…`); await pause(20); try { await add(f); } catch (x) { bad.push(T(x.message)); } thumbs(); }
@@ -100,20 +101,20 @@ $('whichBack').onclick = $('no').onclick = () => { screen('photos'); };
 
 // ---- 2. Is this your cube? The reader can put a square right
 const view = new Drawing($('checkCube'));
-let cube = null, picked = null, unsure = [];
-function check(c, hard = []) {                                       // held as at the start of the guiding; the squares that were hard to read go with it
+let cube = null, picked = null, unsure = [], moved = [];
+function check(c, hard = [], wrong = []) {                                       // held as at the start of the guiding; the squares that were hard to read go with it
   const moves = holding(c, startOf(c, lastWay())), now = new Cube(Object.fromEntries(CELLS.map(id => [id, id]))).turn(moves).colours;
-  cube = c.copy().turn(moves); unsure = CELLS.filter(id => hard.includes(now[id])); picked = null;
+  cube = c.copy().turn(moves); unsure = CELLS.filter(id => hard.includes(now[id])); moved = CELLS.filter(id => wrong.includes(now[id])); picked = null;
   document.querySelector('#check .hold').textContent = hands(cube);
   screen('check'); address('check=' + packed(cube)); checked();
 }
 function checked() {
-  const r = legal(cube.colours), marks = r.ok ? unsure : r.squares;
+  const r = legal(cube.colours), marks = r.ok ? unsure : moved.length ? moved : r.squares, stickers = !r.ok && !r.unsolvable && !r.count;
   view.show(cube, picked ? [{ ids: [picked], colour: 'cyan' }] : marks.length ? [{ ids: marks, colour: 'orange' }] : []);
-  $('warn').textContent = T(r.ok ? (unsure.length ? 'The squares with an orange frame were hard to read. Compare them well.' : '') : `${r.why}${r.unsolvable ? '' : ' Compare, and tap the wrong squares.'}`);
+  $('warn').textContent = T(stickers ? "The stickers with an orange frame seem to be in wrong places. Like this, the cube can't be solved. Is one of them different on your cube? Tap it." : r.ok ? (unsure.length ? 'The squares with an orange frame were hard to read. Compare them well.' : '') : `${r.why}${r.unsolvable ? '' : ' Compare, and tap the wrong squares.'}`);
   $('yes').disabled = !r.ok;
   $('palette').hidden = !picked;
-  $('palette').replaceChildren(...Object.keys(NAMES).map(k => { const b = document.createElement('button'); b.style.background = { Y: '#ffd800', W: '#fff', B: '#1f55d0', G: '#1d9b4e', R: '#c8202e', O: '#ff7f1f' }[k]; b.setAttribute('aria-label', T(NAMES[k])); b.setAttribute('aria-pressed', !!picked && cube.colours[picked] === k); b.onclick = () => { cube.colours[picked] = k; unsure = unsure.filter(id => id !== picked); picked = null; address('check=' + packed(cube)); checked(); }; return b; }));
+  $('palette').replaceChildren(...Object.keys(NAMES).map(k => { const b = document.createElement('button'); b.style.background = { Y: '#ffd800', W: '#fff', B: '#1f55d0', G: '#1d9b4e', R: '#c8202e', O: '#ff7f1f' }[k]; b.setAttribute('aria-label', T(NAMES[k])); b.setAttribute('aria-pressed', !!picked && cube.colours[picked] === k); b.onclick = () => { cube.colours[picked] = k; unsure = unsure.filter(id => id !== picked); moved = []; picked = null; address('check=' + packed(cube)); checked(); }; return b; }));
 }
 $('checkCube').onclick = e => { const id = view.squareAt(e.offsetX, e.offsetY); picked = id && placeOf(id) ? id : null; checked(); };      // (a centre is never wrong: it names the face)
 $('yes').onclick = () => begin(held(cube), 'photos');
@@ -160,11 +161,12 @@ const lookOf = s => `${s.title} ${packed(s.after)}`;
 const lookNow = t => { try { const [title, c] = JSON.parse(t); return `${title} ${packed(new Cube(c))}`; } catch { return t; } };
 // What is kept: the last cube, the last one from photos (another cube must not wipe it out), and the ones with a name: {time, list: [{id, name, parts, at, ...}]}.
 // Some browsers keep nothing for a page: then at least until it is closed.
-const OWN = KEEP + '-photos', MINE = KEEP + '-mine', memory = {};
+const OWN = KEEP + '-photos', MINE = KEEP + '-mine', SOUND = KEEP + '-sound', memory = {};
 let mine = null, lasts = true;                                      // the id of the named cube that is being solved; does this browser keep anything?
 const read = key => { let t = memory[key]; try { t = localStorage.getItem(key) || t; } catch { lasts = false; } try { return JSON.parse(t) || null; } catch { return null; } };
 const write = (key, k) => { const t = JSON.stringify(k); keepLasting(key, t); memory[key] = t; try { localStorage.setItem(key, t); } catch { lasts = false; } };
 const kept = (key = KEEP) => { const k = read(key); return k && k.parts ? k : null; }, named = () => read(MINE)?.list || [], setNamed = list => write(MINE, { time: Date.now(), list });
+voice.on = (read(SOUND) || { on: kept()?.sound !== false }).on;      // (before 2026-12-25 it was kept with each cube)
 const keep = () => {
   const k = { parts, from, at, look: lookOf(steps[at]), sound: voice.on, time: Date.now(), id: mine }, list = named();
   for (const key of from === 'photos' ? [KEEP, OWN] : [KEEP]) write(key, k);
@@ -194,17 +196,15 @@ function cubes() {
   const last = kept(), own = kept(OWN), list = named(), other = k => k && !list.some(x => x.id === k.id);
   return [...(other(last) ? [{ k: last, name: T('Last cube') }] : []), ...(other(own) && last?.from !== 'photos' ? [{ k: own, name: T('The cube from your photos') }] : []), ...list.sort((a, b) => b.time - a.time).map(k => ({ k, name: k.name, saved: true }))];
 }
-function offer() { $('mine').hidden = !cubes().length; }
 async function library() {
   await page;
   if (!rules) return;
   const all = cubes().map(c => { const steps = made(c.k.parts, c.k.from), i = stepOf(steps, c.k), n = STAGES[steps[i].stage]; return { ...c, cube: steps[i].cube, line: n ? `Step ${n[0]} of 6: ${inColour(n[1], steps[i].base)}` : steps[c.k.at]?.end ? 'Solved. Tap to start again.' : 'From the start' }; });
-  if (!all.length) return screen('photos');
-  screen('library'); $('mineLost').hidden = lasts || !!window.claude;
+  screen('library'); $('mineNone').hidden = !!all.length; $('mineHow').hidden = !all.length; $('mineLost').hidden = lasts || !!window.claude;
   $('mineList').replaceChildren(...all.map(c => {
     const box = document.createElement('div'), edit = document.createElement('button');
     box.className = 'own'; edit.className = 'link'; edit.textContent = T(c.saved ? 'Edit' : 'Name it'); edit.onclick = () => naming(box, c);
-    box.append(row(c.name, T(c.line), () => { voice.on = c.k.sound; begin(null, c.k.from, c.k); }), edit); return box;
+    box.append(row(c.name, T(c.line), () => begin(null, c.k.from, c.k)), edit); return box;
   }));
   pictures($('mineList'), all.map(c => c.cube));
 }
@@ -246,7 +246,7 @@ function paint(s) {
   const m = $('more'); m.replaceChildren();
   if (n && !s.done) { const a = document.createElement('a'); a.href = `../../guides/beginner-3x3/#${anchor}`; a.target = '_blank'; a.textContent = T(`Step ${n} in the guide`); m.append(a); }
   $('back').disabled = !at;
-  $('sound').textContent = T(voice.on ? 'Turn the voice off' : 'Turn the voice on');
+  speaker();
 }
 /** The heading; for moves the whole row, with the one that is played now in colour. */
 function title(s, now = s.at) {
@@ -273,7 +273,7 @@ async function go(i, done = 0) {               // done: turns of this step that 
   let cube = s.cube.copy().turn(s.turn.slice(0, done).join(' ')), acts = s.acts;
   if (done) { let n = 0; acts = acts.slice(acts.findIndex(a => a.move && ++n === done) + 1); }
   drawing.stop(); paint(s); $('pause').textContent = T('Pause'); turnOf(false);
-  drawing.matters = matters(s) || null; drawing.arrow = !done && s.arrow || null; drawing.arrows = [];
+  drawing.matters = matters(s) || null; drawing.arrows = [];
   let drawn = !done && i && s.acts.some(a => a.marks) ? steps[i - 1].marks : s.turn.slice(0, done).reduce(carried, s.before);       // the outlines that are on the cube now
   drawing.show(cube, drawn);
   for (const a of acts) {
@@ -288,7 +288,7 @@ async function go(i, done = 0) {               // done: turns of this step that 
     }
     if (a.rest && !(await wait(LOOK))) return;
     if (!a.move) continue;
-    drawing.arrow = null; drawing.arrows = [];
+    drawing.arrows = [];
     if (!(await drawing.play(cube, [a.move], drawn)) || !on()) return;
     cube = cube.copy().turn(a.move); drawn = carried(drawn, a.move); done++;
   }
@@ -300,11 +300,13 @@ async function go(i, done = 0) {               // done: turns of this step that 
   if (!s.wait && !s.end) { await pause(500); if (on() && !busy) go(i + 1); }
 }
 go.run = 0;
-function halt() { go.run++; busy = false; free(); voice.stop(); drawing.stop(); const s = steps[at]; paint(s); drawing.matters = matters(s) || null; drawing.arrow = null; drawing.arrows = []; drawing.show(s.after, s.marks); $('pause').textContent = T('Repeat'); turnOf(true); }
+function halt() { go.run++; busy = false; free(); voice.stop(); drawing.stop(); const s = steps[at]; paint(s); drawing.matters = matters(s) || null; drawing.arrows = []; drawing.show(s.after, s.marks); $('pause').textContent = T('Repeat'); turnOf(true); }
 $('next').onclick = () => { if (at < steps.length - 1) go(at + 1); };
 $('back').onclick = () => { if (at) go(at - 1); };
 $('pause').onclick = () => { if (!busy) go(at); else if (paused) { $('pause').textContent = T('Pause'); free(); turnOf(false); } else hold(); };
-$('sound').onclick = () => { voice.on = !voice.on; go(at); };
+/** The speaker at the top. Off: silent at once, and the step goes on. On: the step is said again. The choice holds for every cube, also the next time. */
+function speaker() { const b = $('sound'); b.className = voice.on ? '' : 'muted'; b.setAttribute('aria-label', T(voice.on ? 'Turn the voice off' : 'Turn the voice on')); b.title = b.getAttribute('aria-label'); }
+$('sound').onclick = () => { voice.turn(!voice.on); write(SOUND, { time: Date.now(), on: voice.on }); speaker(); keep(); if (voice.on) go(at); };
 // the other way: from the start of the piece or the case that the reader is in. The two ways have different moves, so the rest is made anew
 document.querySelectorAll('[data-way]').forEach(b => { b.onclick = () => {
   const way = b.dataset.way; if (way === wayNow()) return;
@@ -340,10 +342,11 @@ $('restart').onclick = () => { halt(); photos = []; look(); screen('photos'); };
 document.onkeydown = e => { if ($('guide').hidden || e.target.closest('button,a')) return; const [on, off] = words.lang === 'he' ? ['ArrowLeft', 'ArrowRight'] : ['ArrowRight', 'ArrowLeft']; if (e.key === on) $('next').click(); if (e.key === off) $('back').click(); if (e.key === ' ') { e.preventDefault(); $('pause').click(); } };
 addEventListener('resize', () => { if (!$('check').hidden) checked(); if (!$('guide').hidden && !busy) drawing.show(steps[at].after, steps[at].marks); });
 
-// the language: a button on the first screen, for the page and its voice. On the site only at ...beginner-3x3/?he until Hebrew is ready (HEBREW, above)
+// the language: a button on the first screen, and one below the guiding (the step is said again), for the page and its voice. On the site only for a phone that once opened ...beginner-3x3/?he, until Hebrew is ready (HEBREW, above)
 const LANG = KEEP + '-lang';
-function language(lang) { turnPage(lang); voice.load(lang === 'he' ? 'voice/he/index.json' : 'voice/index.json'); $('lang').textContent = lang === 'he' ? 'English' : 'עברית'; $('lang').lang = lang === 'he' ? 'en' : 'he'; say(noticed); thumbs(); $('problem').textContent = T(told); }
-$('lang').onclick = () => { const lang = words.lang === 'he' ? 'en' : 'he'; try { localStorage.setItem(LANG, lang); } catch { /* not allowed here */ } language(lang); };
+function language(lang) { turnPage(lang); voice.load(lang === 'he' ? 'voice/he/index.json' : 'voice/index.json'); for (const b of [$('lang'), $('lang2')]) { b.textContent = lang === 'he' ? 'English' : 'עברית'; b.lang = lang === 'he' ? 'en' : 'he'; } say(noticed); thumbs(); $('problem').textContent = T(told); }
+$('lang2').hidden = !HEBREW;
+$('lang').onclick = $('lang2').onclick = () => { const lang = words.lang === 'he' ? 'en' : 'he'; try { localStorage.setItem(LANG, lang); } catch { /* not allowed here */ } language(lang); if (!$('guide').hidden) go(at); };
 let spoken = 'en'; if (HEBREW) try { spoken = localStorage.getItem(LANG) || spoken; } catch { /* not allowed here */ }
 language(spoken);
 
@@ -351,6 +354,6 @@ language(spoken);
 if (kept()?.from === 'photos' && !kept(OWN)) write(OWN, kept());      // kept before there was a second place
 const [what, given] = [location.hash.slice(1).split('=')[0], decodeURIComponent(location.hash).split('=')[1]];
 screen('photos');
-openLasting([KEEP, OWN, MINE], (key, t) => { const old = read(key); let k = null; try { k = JSON.parse(t); } catch { return; } if (!k || old && (old.time || 0) >= (k.time || 0)) return; memory[key] = t; try { localStorage.setItem(key, t); } catch { /* not allowed here */ } offer(); });
-if (what === 'cube') page.then(() => { const k = rules && long(given); if (k) { voice.on = k.sound; begin(null, k.from, k, true); } });
+openLasting([KEEP, OWN, MINE, SOUND], (key, t) => { const old = read(key); let k = null; try { k = JSON.parse(t); } catch { return; } if (!k || old && (old.time || 0) >= (k.time || 0)) return; memory[key] = t; try { localStorage.setItem(key, t); } catch { /* not allowed here */ } if (key === SOUND) { voice.turn(k.on); speaker(); } if (!$('library').hidden && !document.querySelector('.naming')) library(); });
+if (what === 'cube') page.then(() => { const k = rules && long(given); if (k) begin(null, k.from, k, true); });
 if (what === 'check') try { check(new Cube(colours(given))); } catch { /* not a cube */ }

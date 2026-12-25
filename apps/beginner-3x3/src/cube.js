@@ -40,6 +40,8 @@ export function spec(move) {
   const [ax, side] = FIX[n];
   return [ax, [side], ((side > 0 ? 3 : 1) * times) % 4];
 }
+/** The way a move goes when it is shown: quarter turns about its axis, with a sign. A double turn goes the way of the single one. */
+export const quarters = move => { const k = spec(move)[2]; return k === 2 ? (spec(move[0])[2] === 3 ? -2 : 2) : k === 3 ? -1 : k; };
 const TO = {};
 /** Where each square goes: {name: new name} */
 export function carry(move) {

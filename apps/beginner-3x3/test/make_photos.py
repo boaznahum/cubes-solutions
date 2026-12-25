@@ -1,9 +1,11 @@
 """Realistic made-up photos of scrambled 3x3 cubes, to test the photo reader: six for each cube, in any order, turned any way, tilted a little,
 on a table, in different light. Blender draws the cube of the guide's pictures (tools/beginner-3x3/real3d_guide.py). They are not kept in git.
     pip install bpy pillow
-    python3 test/make_photos.py OUTDIR [FIRST LAST]      # cubes FIRST to LAST, 0 to 3 if left out. OUTDIR/N/1.jpg ... 6.jpg and truth.json"""
+    python3 test/make_photos.py OUTDIR [FIRST LAST] [stickerless]     # cubes FIRST to LAST, 0 to 3 if left out. OUTDIR/N/1.jpg ... 6.jpg and truth.json
+stickerless: a cube of coloured plastic, without black lines: only a narrow gap between the pieces."""
 import json, math, os, random, sys, tempfile  # noqa: E401
 HERE = os.path.dirname(os.path.abspath(__file__))
+PLAIN = "stickerless" in sys.argv and not sys.argv.remove("stickerless")
 OUT, SPAN = os.path.abspath(sys.argv[1]), [int(a) for a in sys.argv[2:4]] or [0, 3]
 sys.path[:0] = [HERE, os.path.join(HERE, "..", "..", "..", "tools", "beginner-3x3")]
 sys.argv = [sys.argv[0], "--out", tempfile.mkdtemp()]
@@ -34,11 +36,20 @@ def table(rng):
     return o
 
 
+def stickerless(fills):
+    """The pieces in their own colours up to the edge, the inside dark: as K.build(), for a cube without stickers."""
+    K.rounded([-1.3] * 3, [1.3] * 3, K.material("core", K.BODY, .4), .1)
+    mm = {c: K.material(c, h, .3, .3) for c, h in K.PLASTIC.items()}
+    for p, n, c in fills:
+        lo, hi = ([x + (y * .28 if y else 0) - (0 if y else .488) for x, y in zip(p, n)], [x + (y * .49 if y else 0) + (0 if y else .488) for x, y in zip(p, n)])
+        K.rounded([min(a, b) for a, b in zip(lo, hi)], [max(a, b) for a, b in zip(lo, hi)], mm[c], .07)
+
+
 def photo(cube, face, rng, look, path):
     _, tint, power = look
     bpy.ops.wm.read_factory_settings(use_empty=True)
     sc = bpy.context.scene
-    K.build(tuple((p, n, M.col(cube, p, n)) for p in M.PIECES for n in M.normals(p)))
+    (stickerless if PLAIN else K.build)(tuple((p, n, M.col(cube, p, n)) for p in M.PIECES for n in M.normals(p)))
     normal = Vector(K.turned(M.NORMAL[face]))
     lift = normal.rotation_difference(Vector((0, 0, 1))).to_matrix().to_4x4()                 # this face up, the cube on the table
     for o in list(sc.objects):

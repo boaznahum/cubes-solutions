@@ -9,8 +9,8 @@ const UI = {
   'Beginner 3x3: guided': 'קובייה 3x3 למתחילים: פתרון מודרך', '← The guide': '→ המדריך', "I'm lost": 'התבלבלתי', 'Start again': 'מההתחלה', 'New cube': 'קובייה חדשה',
   'Take six photos, one of each face, in any order and any way round. Then follow the voice.': 'צלמו שש תמונות, אחת של כל פאה, בכל סדר ובכל כיוון. אחר כך פשוט הקשיבו לקול.',
   "Hold the phone straight above each face, and don't turn any layer between the photos. They stay on your phone.": 'החזיקו את הטלפון ישר מעל כל פאה, ואל תסובבו שום שכבה בין התמונות. התמונות נשארות בטלפון שלכם.',
-  'Add photos': 'הוספת תמונות', 'My cubes': 'הקוביות שלי',
-  'Tap a cube to go on with it. Give it a name to keep it.': 'לחצו על קובייה כדי להמשיך איתה. תנו לה שם כדי לשמור אותה.', 'This browser forgets your cubes when you close the page. Allow site data (cookies) for this site to keep them.': 'הדפדפן הזה שוכח את הקוביות שלכם כשסוגרים את הדף. כדי לשמור אותן, אפשרו לאתר לשמור נתונים (עוגיות).',
+  'Take a photo': 'לצלם', 'Add photos': 'הוספת תמונות', 'My cubes': 'הקוביות שלי',
+  'Tap a cube to go on with it. Give it a name to keep it.': 'לחצו על קובייה כדי להמשיך איתה. תנו לה שם כדי לשמור אותה.', 'No cubes yet. A cube that you start is kept here, and you can give it a name.': 'אין עדיין קוביות. קובייה שמתחילים לפתור נשמרת כאן, ואפשר לתת לה שם.', 'This browser forgets your cubes when you close the page. Allow site data (cookies) for this site to keep them.': 'הדפדפן הזה שוכח את הקוביות שלכם כשסוגרים את הדף. כדי לשמור אותן, אפשרו לאתר לשמור נתונים (עוגיות).',
   'Last cube': 'הקובייה האחרונה', 'The cube from your photos': 'הקובייה מהתמונות', 'Name it': 'לתת שם', 'Edit': 'עריכה', 'A name for this cube': 'שם לקובייה', 'Save': 'שמירה', 'Cancel': 'ביטול', 'Remove': 'הסרה', 'Yes, remove it': 'כן, להסיר', 'Solved. Tap to start again.': 'פתורה. לחצו כדי להתחיל מחדש.', 'From the start': 'מההתחלה',
   'Without photos': 'בלי תמונות', 'Scramble a cube': 'לערבב קובייה', 'Choose a ready cube': 'לבחור קובייה מוכנה',
   // a ready cube, a scramble
@@ -26,6 +26,8 @@ const UI = {
   'Which one is your cube?': 'איזו מהן הקובייה שלכם?', 'The photos fit more than one cube. Hold yours with': 'התמונות מתאימות ליותר מקובייה אחת. החזיקו את שלכם כש', ', and tap the one that is the same.': ', ולחצו על זו שנראית אותו דבר.', 'Back to the photos': 'חזרה לתמונות',
   'Is this your cube?': 'זאת הקובייה שלכם?', 'Hold it with': 'החזיקו אותה כש', ', and compare. Is a square wrong? Tap it.': ', והשוו. יש משבצת לא נכונה? לחצו עליה.', 'Yes, start': 'כן, להתחיל',
   'The squares with an orange frame were hard to read. Compare them well.': 'היה קשה לקרוא את המשבצות עם המסגרת הכתומה. השוו אותן היטב.',
+  "Some stickers are in wrong places. This cube can't be solved until they are put right. Or was a layer turned between the photos? Then take all six again.": 'יש מדבקות שלא במקום שלהן. אי אפשר לפתור את הקובייה הזאת עד שמחזירים אותן למקום. או שאולי סובבתם שכבה בין התמונות? אז צלמו שוב את כל השש.',
+  "The stickers with an orange frame seem to be in wrong places. Like this, the cube can't be solved. Is one of them different on your cube? Tap it.": 'המדבקות עם המסגרת הכתומה כנראה לא במקום שלהן. ככה אי אפשר לפתור את הקובייה. אחת מהן נראית אחרת בקובייה שלכם? לחצו עליה.',
   // lost
   'Does your cube look like this?': 'הקובייה שלכם נראית כך?', 'No, go one turn back': 'לא, סיבוב אחד אחורה', 'Yes, go on from here': 'כן, להמשיך מכאן', 'You know which turn went wrong? Undo it on your cube, then compare again.': 'אתם יודעים איזה סיבוב השתבש? בטלו אותו בקובייה, והשוו שוב.', 'Nothing fits: take new photos': 'שום דבר לא מתאים: לצלם שוב',
   // the guiding

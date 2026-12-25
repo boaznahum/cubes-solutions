@@ -18,8 +18,8 @@
   <section id="photos">
     <p class="lead">Take six photos, one of each face, in any order and any way round. Then follow the voice.</p>
     <p>Hold the phone straight above each face, and don't turn any layer between the photos. They stay on your phone.</p>
-    <label class="main-btn">Add photos<input type="file" id="files" accept="image/*" multiple></label>
-    <button id="mine" hidden>My cubes</button>
+    <div class="row"><label class="main-btn" id="camera">Take a photo<input type="file" id="shot" accept="image/*" capture="environment"></label><label class="main-btn">Add photos<input type="file" id="files" accept="image/*" multiple></label></div>
+    <button id="mine">My cubes</button>
     <div id="thumbs"></div>
     <p id="problem" role="alert"></p>
     <div id="noPhotos"><h2>Without photos</h2>
@@ -29,8 +29,9 @@
 
   <section id="library" hidden>
     <h2>My cubes</h2>
-    <p>Tap a cube to go on with it. Give it a name to keep it.</p>
+    <p id="mineHow">Tap a cube to go on with it. Give it a name to keep it.</p>
     <p class="notice" id="mineLost" hidden>This browser forgets your cubes when you close the page. Allow site data (cookies) for this site to keep them.</p>
+    <p id="mineNone" hidden>No cubes yet. A cube that you start is kept here, and you can give it a name.</p>
     <div id="mineList" class="list"></div>
     <div class="row"><button id="mineBack">Back</button></div>
   </section>
@@ -85,7 +86,8 @@
 
   <section id="guide" hidden>
     <div id="stage">
-    <div class="ways" role="group" aria-label="How to go"><button data-way="beginner">Beginner</button><button data-way="advanced">Advanced</button></div>
+    <div id="head"><div class="ways" role="group" aria-label="How to go"><button data-way="beginner">Beginner</button><button data-way="advanced">Advanced</button></div>
+    <button id="sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="full" d="M3 9.5v5h3.6L12 19V5L6.6 9.5z"/><path class="on" d="M15.2 9a4.2 4.2 0 0 1 0 6M17.8 6.4a8 8 0 0 1 0 11.2"/><path class="off" d="M15.8 9.4l5.2 5.2M21 9.4l-5.2 5.2"/></svg></button></div>
     <p id="where"></p>
     <h2 id="title" aria-live="polite"></h2>
     <p id="part"></p>
@@ -94,7 +96,7 @@
     <nav class="row" id="bar"><button id="back">Back</button><button id="pause">Pause</button><button id="next" class="go">Next</button></nav>
     </div>
     <p class="quiet" id="more"></p>
-    <p class="quiet"><button class="link" id="sound"></button></p>
+    <p class="quiet"><button class="link" id="lang2" data-own hidden></button></p>
   </section>
 </main>
 <script type="module">
@@ -102,13 +104,13 @@
 const text = (f, cache) => fetch(f, { cache }).then(r => { if (!r.ok) throw new Error(f); return r.text(); }), seen = new Set();
 const newest = async f => { if (seen.has(f)) return; seen.add(f); const t = await text(f, 'no-cache'); await Promise.all([...t.matchAll(/ from '\.\/(\w+\.js)'/g)].map(m => newest('src/' + m[1]))); };
 const changed = async f => { const was = await text(f, 'force-cache'); return was !== await text(f, 'no-cache'); };      // this page itself and its looks: they are here already, so open it again
-let tapped = null; const early = e => { tapped = e.target.closest('button') || tapped; }, files = document.getElementById('files'); document.addEventListener('click', early);      // a tap before the app has started counts too
+let tapped = null; const early = e => { tapped = e.target.closest('button') || tapped; }, inputs = [...document.querySelectorAll('#photos input')]; document.addEventListener('click', early);      // a tap before the app has started counts too
 try {
   const [again] = await Promise.race([Promise.all([Promise.all([changed(location.href.split('#')[0]), changed('app.css')]).then(l => l.some(Boolean)), newest('src/app.js')]), new Promise((_, no) => setTimeout(no, 6000))]);
   if (again && !history.state?.again) { history.replaceState({ again: true }, ''); location.reload(); await new Promise(() => {}); }      // once; the app clears this mark
 } catch { /* no connection: go on with what there is */ }
 await import('./src/app.js');
-document.removeEventListener('click', early); if (files.files.length) files.dispatchEvent(new Event('change')); else tapped?.click();
+document.removeEventListener('click', early); const chosen = inputs.find(f => f.files.length); if (chosen) chosen.dispatchEvent(new Event('change')); else tapped?.click();
 </script>
 </body>
 </html>

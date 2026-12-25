@@ -6,10 +6,10 @@ A web page: six photos of a 3x3 in (or a scrambled or a ready cube), then it gui
 | --- | --- |
 | `src/engine.js` | **the solution**: the guide's six steps and nothing else. The app and the stress test both use it. It gets no cube that it can turn |
 | `src/page.js` | reads the 32 cases from the guide's page itself (its `data-case` marks, put there by `tools/beginner-3x3/marks.py`), so changed moves are followed at once |
-| `src/simple.js` | the beginner mode's yellow cross: one sequence for the dot, the L and the line |
+| `src/simple.js` | the beginner mode, one sequence for one job: white corners are taken down only at the front right; the yellow cross has the sequence of the line for the dot, the L and the line |
 | `src/recipe.js` | a mark of each step's words; if they change, a check fails until someone has looked at `engine.js` |
 | `src/cube.js`, `src/legal.js` | the cube on the screen; can this cube be, and if not, why |
-| `src/photos.js`, `src/assemble.js` | one photo -> one face; six faces, any order and any way round -> the nearest real cube, or which photo to take again |
+| `src/photos.js`, `src/tiles.js`, `src/shape.js`, `src/assemble.js` | one photo -> one face (`photos.js`: a cube with black lines; `tiles.js`: without stickers, or with a white body); six faces, any order and any way round -> the nearest real cube, or which photo to take again |
 | `src/guide.js` | the steps for the reader and every sentence, for "Beginner" and "Advanced" |
 | `src/arrows.js` | the arrows before the first turn of an algorithm: what it will do. `play()` in `guide.js` gives them to a step |
 | `src/render.js`, `src/draw.js` | the realistic cube (WebGL), its hidden faces and outlines |
@@ -22,14 +22,14 @@ A web page: six photos of a 3x3 in (or a scrambled or a ready cube), then it gui
 
 ## My cubes
 
-- **My cubes** (Boaz, 2026-12-25) is one button on the first screen: the last cube, the last one from photos, and those with a name. Each goes on where it was; a solved one begins again. A name keeps a cube; Edit changes the name or removes it.
+- **My cubes** (Boaz, 2026-12-25) is one button on the first screen, also when there is no cube yet: the last cube, the last one from photos, and those with a name. Each goes on where it was; a solved one begins again. A name keeps a cube; Edit changes the name or removes it.
 - **A reload goes on with the cube.** The address carries it after `#` (`cube=` while guiding, `check=` at "Is this your cube?"), so it works also where the browser keeps nothing. That part of an address is not sent to the server.
 - **After a push** a browser may still hold old files (GitHub Pages: 10 minutes), and old and new ones together don't start: no button, so the cube looked forgotten. `index.html` first asks for the newest of each file, then starts the app. A new file in `src/` must be imported as `from './name.js'`, or the loader doesn't see it.
-- Kept in the browser: `beginner-3x3`, `beginner-3x3-photos`, `beginner-3x3-mine`. A change of what is stored must still open the cubes of the version before: `test/last.cjs` has one.
+- Kept in the browser: `beginner-3x3`, `beginner-3x3-photos`, `beginner-3x3-mine`, `beginner-3x3-sound` (the voice on or off, for every cube), `beginner-3x3-he`. A change of what is stored must still open the cubes of the version before: `test/last.cjs` has one.
 
 ## Hebrew
 
-The code keeps its English texts; `T()` in `words.js` turns one into Hebrew when it is shown. The page goes from right to left, the moves stay left to right. A button on the first screen changes the language. On the site it is there only at `.../beginner-3x3/?he`, until Boaz says that Hebrew may go live (`HEBREW` in `src/app.js`); the private page always has it.
+The code keeps its English texts; `T()` in `words.js` turns one into Hebrew when it is shown. The page goes from right to left, the moves stay left to right. A button on the first screen and one below the guiding change the language; the step stays and is said again. On the site they are there only on a phone that once opened `.../beginner-3x3/?he` (it remembers that), until Boaz says that Hebrew may go live (`HEBREW` in `src/app.js`); the private page always has it.
 
 - **A new or changed English text needs its Hebrew:** a sentence in `src/he.js`, anything else in `src/words.js`. `node test/hebrew.mjs` finds what is missing.
 - Write a sentence with all its vowel points, so that masculine and feminine are plain (edge צלע, corner פינה, face פאה and layer שכבה are she; centre מרכז, cross צלב and place מקום are he). The reader is addressed in the plural.
@@ -40,11 +40,11 @@ The code keeps its English texts; `T()` in `words.js` turns one into Hebrew when
 
 Boaz, 2026-12-25 (`../PROMPT-beginner-3x3-simple-rules.md`), in both modes: one way to do one job.
 
-1. **White cross:** turn the top so that the place comes to the edge, put the edge in, turn the top back. No `E`, `M` or `S`. One turn on each screen, its reason first. The cyan place travels with the top.
+1. **White cross:** turn the top so that the place comes to the edge, put the edge in, turn the top back. No `E`, `M` or `S`. One turn on each screen, its reason first. The cyan place travels with the top, and in steps 2 and 3 with the turns that carry it; while another layer turns it stands still.
 2. **Side colours of the yellow cross:** only the swap of front and left, `R U R' U R U2 R' U`.
 3. **Yellow corners to their places:** only `U R U' L' U R' U' L`. Look again; if needed, the same once more. Never the reverse.
 
-**The two modes differ in three things.** Beginner gives the reasons in every step and waits after each turn the first time that a case comes; Advanced says less and flows to the end of a case. And for the yellow cross (4a) Beginner uses one sequence, Advanced the guide's two. The third is where to start:
+**The two modes differ in four things.** Beginner gives the reasons in every step and waits after each turn the first time that a case comes; Advanced says less and flows to the end of a case. And for the yellow cross (4a) Beginner uses one sequence, Advanced the guide's two. A white corner that is wrong on top: Beginner always brings it to the front right first, then `R' D' R`; Advanced takes it down where it is. The fourth is where to start:
 
 **Where to start** (Boaz, 2026-12-25: "only in advanced mode"). Beginner always starts from white. Advanced starts from what is done already, in any colour: a whole layer (then it goes on with step 3); if there is none, a cross (step 2); if there is none, white. White wins between two that are equal. Done means that the sides fit too. The first words say it: "The yellow layer is done already. We start from it." A change to Beginner in the middle keeps the start colour. The start is looked at again whenever Advanced is entered: a new cube, the last cube opened again, "Start again", and the button Advanced in steps 1 and 2.
 
@@ -70,8 +70,9 @@ node build/bank.mjs check                 # the ready cubes need every case
 python3 test/cube_model.py                # the app's cube = the guide's model.py
 python3 test/stress.py SEED N             # the solution on N random cubes, both ways; a referee checks after every case (1000 and more: the watcher)
 python3 test/stress.py broken             # is that test strict? Spoiled pages must be caught
-python3 test/make_photos.py DIR [A B]     # realistic made-up photos (Blender: pip install bpy pillow), about a minute a cube
-python3 test/photos.py DIR [mixed]        # the photo reader on them, in six kinds of light; or six real photos
+python3 test/photos.py DIR sets           # AFTER EVERY CHANGE of the photo reader: are all sets of photos still read? (the sets: below)
+python3 test/make_photos.py DIR [A B] [stickerless]     # realistic made-up photos (Blender: pip install bpy pillow), about a minute a cube
+python3 test/photos.py DIR [mixed|shapes] # the photo reader on one set, in six kinds of light; mixed cubes; turned, small, far, blurred
 NODE_PATH=$(npm root -g) node test/browser.cjs DIR/0 [OUTDIR]     # the whole page, phone size (PART=1..4: a part; "-" for DIR: no photos)
 NODE_PATH=$(npm root -g) node test/voice_play.cjs OUTDIR          # the recorded clips really play (OUTDIR: from build/preview.py)
 NODE_PATH=$(npm root -g) node test/last.cjs [OUTDIR]              # My cubes, names, a reload: no cube is lost, also where the browser keeps nothing
@@ -81,12 +82,45 @@ NODE_PATH=$(npm root -g) node test/start.cjs [OUTDIR]             # Advanced sta
 NODE_PATH=$(npm root -g) node test/hebrew_page.cjs [OUTDIR]       # the page in Hebrew: right to left, nothing left in English, every sentence has room
 NODE_PATH=$(npm root -g) node test/arrows.cjs [OUTDIR]            # the arrows come before the first turn and are gone when it begins, in both modes (script.mjs: they are true)
 NODE_PATH=$(npm root -g) node build/arrows.cjs OUTDIR [NAME]      # pictures of all the arrows, as the app draws them
+NODE_PATH=$(npm root -g) node test/comments.cjs [live] [issues]      # Boaz's comments (the GitHub issues): FIXED or OPEN, one test for each issue
+python3 test/photos.py DIR faces > FACES.json && node test/stickers.mjs FACES.json      # stickers in wrong places are announced, and no good cube is blamed; half a minute (FACES.json: about ten)
+NODE_PATH=$(npm root -g) node test/sound.cjs [OUTDIR]             # the speaker at the top: off at once, the step goes on, the choice holds; the language in the middle; the camera button on phones
+NODE_PATH=$(npm root -g) node test/photo_sets.cjs DIR [live]      # the sets of photos through the whole page: the right cube, or no false one
+NODE_PATH=$(npm root -g) node test/live.cjs [here] [OUTDIR]       # the page on the site, on four screens: opens, fits, survives quick taps and a reload
+node test/photo_fit.mjs truth.json ...    # can the photos of a set be one real cube? If not: was a layer turned between two photos?
 ```
 
 GitHub runs the first nine after every change of the guide or the app (`.github/workflows/beginner-3x3-app.yml`). To try the app before it is on the site: `python3 build/preview.py OUTDIR`.
+
+## QA: everything at once
+
+Boaz, 2026-12-25: test the app whenever he asks, see if there is a new version on the site, and check that every issue of his is fixed.
+
+```
+python3 test/qa.py --photos DIR [--quick] [--done]
+```
+
+It says which version is on the site and if it is new since the last QA (`test/qa_last.json`; `--done` writes it), runs every test above, three at a time (about 4 minutes), and looks at the site itself. `--quick`: only the site.
+
+- **DIR:** the sets of photos, below. The issues it reads by itself (`gh api`), those with the label `3x3 app`; how they work: `HOW-TO-MAKE-A-GUIDE.md`, section 1.
+- **A new issue needs a test:** `NO TEST` says so, and `CHANGED` when its title changed. Add it to `TESTS` in `test/comments.cjs`, by its number. Before you trust it, see it say OPEN on the app of today and FIXED on a copy where you made the change in a crude way.
+- `TO MARK`: fixed on the site: give it the label `live: please check`. `NOT TRUE`: it has that label, or is closed, and it isn't fixed. `READ`: Boaz wrote last.
 
 ## When the guide changes
 
 - **Moves of a case:** nothing to do, but `python3 tools/beginner-3x3/marks.py --check` must pass.
 - **Words of a step:** `test/page.mjs` fails and prints them. Change `src/engine.js` if needed, then `src/recipe.js`.
 - **A sentence of the app:** it is in `SAY` in `src/guide.js`, and needs a new clip.
+
+## The sets of photos
+
+**After every change of the photo reader all sets must still be read** (Boaz, 2026-12-25): `python3 test/photos.py DIR sets`, about a minute. It looks at:
+
+| Folder | What | From |
+|---|---|---|
+| `DIR/black/N` | made-up cubes with black lines | `python3 test/make_photos.py DIR/black 0 9` (always the same ones) |
+| `DIR/plain/N` | made-up cubes without stickers | `python3 test/make_photos.py DIR/plain 0 3 stickerless` |
+| `DIR/real/NAME` | Boaz's own cubes: `gan` (no stickers), `white` (white body, marks, a hand in the photo) | Drive, `My-Videos-ai/3x3/Photos of the cubes`: never in git, never public |
+
+- A new cube of his: its six photos go in a new folder there, `1.jpg` to `6.jpg`, with a `truth.json`: `seen` = the nine letters of each photo, row by row, read by eye; `fits` = are they one real cube. The photos of `white` are not one real cube: there every square must be read right, and the page must say that the photos don't fit.
+- The made-up "bright" cubes (4 and 9) have burnt-out colours: there the page may ask for new photos.

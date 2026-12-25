@@ -95,13 +95,13 @@ class Scene {
 }
 export const scene = () => (shared = shared || new Scene());
 
-/** The cube itself. shown(id) = the letter of its colour or 'grey'; marks: [{ids, colour, alpha}]; t: {axis, layers, angle} while a layer turns. */
+/** The cube itself. shown(id) = the letter of its colour or 'grey'; marks: [{ids, colour, alpha, still}], still: it doesn't go with the layer; t: {axis, layers, angle} while a layer turns. */
 export function solid(S, shown, marks, t) {
   const turnOf = p => (t && t.layers.includes(p[t.axis]) ? rotation(t.axis, t.angle) : ONE), axis = t ? t.axis : 1;
   for (const l of [-1, 0, 1]) { const p = [0, 0, 0]; p[axis] = l * .95; const q = [0, 0, 0]; q[axis] = l; S.put('slab' + axis, LIN.body, p, { turn: turnOf(q) }); }
   for (const p of new Set(CELLS.map(id => PLACE[id].join()))) { const at = p.split(',').map(Number); S.put('cubie', LIN.body, at, { turn: turnOf(at) }); }
   for (const id of CELLS) S.put('sticker', LIN[shown(id)], PLACE[id].map((v, i) => v + SPIN[id][i] * CUBIE), { spin: facing(SPIN[id]), turn: turnOf(PLACE[id]) });
-  for (const m of marks) for (const id of m.ids) S.put('frame', LIN[m.colour], PLACE[id].map((v, i) => v + SPIN[id][i] * CUBIE), { spin: facing(SPIN[id]), turn: turnOf(PLACE[id]), alpha: m.alpha ?? 1, plain: 1 });
+  for (const m of marks) for (const id of m.ids) S.put('frame', LIN[m.colour], PLACE[id].map((v, i) => v + SPIN[id][i] * CUBIE), { spin: facing(SPIN[id]), turn: m.still ? ONE : turnOf(PLACE[id]), alpha: m.alpha ?? 1, plain: 1 });
 }
 /** The three hidden faces: plates that float beside the cube, seen from inside, as if through the cube. */
 export function floating(S, shown, marks) {

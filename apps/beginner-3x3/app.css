@@ -25,6 +25,7 @@ button, .main-btn { font: inherit; border: 1px solid var(--line); background: va
 .link { background: none; border: 0; padding: .3rem .4rem; min-height: 44px; color: var(--accent); text-decoration: underline; white-space: nowrap; }
 .crumb a { white-space: nowrap; }
 .quiet { color: var(--muted); font-size: .95rem; text-align: center; }
+#photos .row { margin: 0; } #photos .row label { flex: 1; } @media not (pointer: coarse) { #camera { display: none; } }      /* a computer has no camera to open: there the button would be the same as the other one */
 #mine { width: 100%; margin-top: .6rem; }
 #noPhotos { margin-top: 1.6rem; } #noPhotos h2 { font-size: 1.15rem; margin: 0 0 .5rem; border: 0; padding: 0; } #noPhotos button { width: 100%; margin-bottom: .6rem; }
 .list { display: grid; gap: .6rem; margin: 1rem 0; } .pick { display: flex; gap: .8rem; align-items: center; text-align: start; padding: .5rem .7rem; }
@@ -35,6 +36,8 @@ button, .main-btn { font: inherit; border: 1px solid var(--line); background: va
 #mixMoves { direction: ltr; font-size: 1.5rem; font-weight: 700; display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: 0 1rem; } #mix .cube { max-width: min(100%, 40svh); }
 /* guiding: everything on one screen, the cube takes the room that is left */
 main.guiding { padding-top: .3rem; } .guiding .crumb { margin: 0; } .guiding .cube { max-width: min(100%, 52svh); }
+#head { display: flex; gap: .5rem; } #head .ways { flex: 1; } #sound { flex: none; width: 48px; min-height: 44px; padding: 0; display: grid; place-items: center; }
+#sound svg { width: 26px; height: 26px; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; fill: none; } #sound .full { fill: currentColor; } #sound.muted .on, #sound:not(.muted) .off { display: none; } #sound.muted { color: var(--muted); }
 .ways { display: flex; } .ways button { flex: 1; border-radius: 0; padding: .35rem; min-height: 44px; } .ways button:first-child { border-start-start-radius: 10px; border-end-start-radius: 10px; } .ways button:last-child { border-start-end-radius: 10px; border-end-end-radius: 10px; }
 .ways [aria-pressed=true] { background: var(--fg); color: var(--bg); }
 #stage { display: flex; flex-direction: column; height: calc(100vh - 3.2rem); height: calc(100svh - 3.2rem); min-height: 25rem; }

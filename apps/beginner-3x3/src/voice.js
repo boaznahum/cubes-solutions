@@ -17,6 +17,8 @@ export class Voice {
   }
   /** Call from a tap: a phone lets a page play sound only after one. */
   unlock() { this.audio.src = 'data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQIAAAAAAA=='; this.audio.play().catch(() => {}); }
+  /** On or off, also in the middle of a sentence: off goes on with the subtitles, from the sentence that is there. */
+  turn(on) { this.on = on; if (!on) this.audio.pause(); }
   stop() { this.run++; if (this.cut) this.cut(); this.audio.pause(); }
 
   async say(list) {
@@ -31,6 +33,7 @@ export class Voice {
       this.onSentence(text);
       const src = this.on && this.clips[text];
       if (!src || !(await this.clip(src)) && here() && !(await this.clip(src)) && here()) await Promise.race([read(text), cut]);      // a second try, then only the subtitle
+      if (here() && src && !this.on) await Promise.race([read(text), cut]);      // turned off in the middle: time to read it
       if (!here()) return false;
     }
     return true;
