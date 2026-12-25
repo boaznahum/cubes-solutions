@@ -111,7 +111,7 @@ export const EXACT = {
   'Take a photo': 'לצלם', 'Add photos': 'הוספת תמונות', 'My cubes': 'הקוביות שלי', 'Tap a cube to go on with it. Of the ready cubes without a name, the last five stay here.': 'לחצו על קובייה כדי להמשיך איתה. מהקוביות המוכנות בלי שם נשארות כאן חמש האחרונות.', 'No cubes yet. A cube that you start is kept here, on this phone, and you can give it a name.': 'אין עדיין קוביות. קובייה שתתחילו נשמרת כאן, בטלפון הזה, ואפשר לתת לה שם.',
   Camera: 'מצלמה', Gallery: 'גלריה', 'Ready cube': 'קובייה מוכנה', 'Choose a ready cube': 'לבחור קובייה מוכנה',
   'This browser forgets your cubes when you close the page. Allow site data (cookies) for this site to keep them.': 'הדפדפן הזה שוכח את הקוביות שלכם כשסוגרים את הדף. כדי לשמור אותן, אפשרו לאתר לשמור נתונים (עוגיות).',
-  Edit: 'עריכה', 'A name for this cube': 'שם לקובייה', Save: 'שמירה', Cancel: 'ביטול', Delete: 'מחיקה', 'Delete this cube?': 'למחוק את הקובייה?', 'Yes, delete': 'כן, למחוק', No: 'לא', 'Done. Tap to start again.': 'גמורה. לחצו כדי להתחיל מחדש.', 'From the start': 'מההתחלה', 'Step 2: the long tiles up': 'שלב 2: האריחים הארוכים למעלה',
+  Edit: 'עריכה', 'A name for this cube': 'שם לקובייה', Save: 'שמירה', Saved: 'נשמרה', OK: 'אישור', 'Change the name': 'שינוי השם', Cancel: 'ביטול', Delete: 'מחיקה', 'Delete this cube?': 'למחוק את הקובייה?', 'Yes, delete': 'כן, למחוק', No: 'לא', 'Done. Tap to start again.': 'גמורה. לחצו כדי להתחיל מחדש.', 'From the start': 'מההתחלה', 'Step 2: the long tiles up': 'שלב 2: האריחים הארוכים למעלה',
   'Choose a cube': 'בחירת קובייה',
   'Real cubes with the yellow layer done. The numbers are the cases of the guide that each one needs. Blue and grey cases are the harder ones.': 'קוביות אמיתיות שהשכבה הצהובה שלהן גמורה. המספרים הם המקרים במדריך שכל קובייה צריכה. המקרים הכחולים והאפורים קשים יותר.',
   'Back to the photos': 'חזרה לתמונות',
@@ -126,7 +126,7 @@ export const EXACT = {
   'Orange frames: at least one of these squares is wrong.': 'מסגרות כתומות: לפחות אחד מהריבועים האלה לא נכון.', 'Now all squares fit together.': 'עכשיו כל הריבועים מתאימים.',
   'Compare it with the picture. Is a square wrong? Tap it.': 'השוו אותה לציור. ריבוע לא נכון? געו בו.', 'The right colour': 'הצבע הנכון', 'Put the colours right': 'לתקן את הצבעים', 'Put the colours right, or take new photos.': 'תקנו את הצבעים, או צלמו שוב.',
   'Is this your cube?': 'זו הקובייה שלכם?',
-  'No, back to the photos': 'לא, חזרה לתמונות', 'Yes, start': 'כן, מתחילים',
+  'Yes, start': 'כן, מתחילים',
   // lost
   'Does your cube look like this?': 'הקובייה שלכם נראית כך?', 'No, go one turn back': 'לא, סיבוב אחד אחורה', 'Yes, go on from here': 'כן, ממשיכים מכאן',
   'You know which turn went wrong? Undo it on your cube, then compare again.': 'אתם יודעים איזה סיבוב היה שגוי? בטלו אותו בקובייה והשוו שוב.', 'Nothing fits: take new photos': 'שום דבר לא מתאים: מצלמים מחדש',
