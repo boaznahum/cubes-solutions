@@ -5,14 +5,15 @@ export class Voice {
   constructor(onSentence) { this.on = true; this.run = 0; this.clips = {}; this.audio = new Audio(); this.onSentence = onSentence; this.loaded = Promise.resolve(); }
   /** Three tries; after that there are only subtitles. */
   load(url) {
+    const mine = this.list = {}; this.ready = false; this.clips = {};             // another language: its own list
     const base = url.replace(/[^/]*$/, ''), get = async () => {
       for (const wait of [0, 1000, 3000]) {
         await later(wait);
         try { const r = await fetch(url, { cache: 'no-cache' });      // always the newest list: an old one doesn't know the new sentences
-          if (r.ok) { this.clips = Object.fromEntries(Object.entries(await r.json()).map(([t, f]) => [t, f.startsWith('data:') ? packed(f) : base + f])); return; } } catch { /* once more */ }
+          if (r.ok) { const l = await r.json(); if (mine === this.list) this.clips = Object.fromEntries(Object.entries(l).map(([t, f]) => [t, f.startsWith('data:') ? packed(f) : base + f])); return; } } catch { /* once more */ }
       }
     };
-    this.loaded = get().then(() => { this.ready = true; });
+    this.loaded = get().then(() => { if (mine === this.list) this.ready = true; });
   }
   /** Call from a tap: a phone lets a page play sound only after one. */
   unlock() { this.audio.src = 'data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQIAAAAAAA=='; this.audio.play().catch(() => {}); }
