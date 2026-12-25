@@ -17,7 +17,7 @@ for (const c of JSON.parse(read('cubes.json'))) {
   for (const way of ['learn', 'quick']) for (const s of script(cube, cases, way, 'bank', later)) {
     for (const t of [s.title, ...s.lines.map(l => l.text), ...s.acts.map(x => x.say || (typeof x === 'string' ? x : '')), ...(s.tries || []).flatMap(t => t.say)]) if (t && !s.sequence?.join(' ').includes(t)) texts.add(t);
     if (s.place?.part) { if (s.place.name) texts.add(`Step ${s.place.part}: ${s.place.name}`); texts.add(`Step ${s.place.part} in the guide`); }
-    else if (s.place) texts.add(s.place.colour).add(s.place.number ? `Case ${s.place.number}: ${s.place.name}` : `Front face ${s.place.side + 1} of 4 · Dw position ${s.place.dw + 1} of 4`);
+    else if (s.place) texts.add(s.place.colour).add(s.place.number ? `Case ${s.place.number}` : `Face ${s.place.side + 1} of 4 · Dw ${s.place.dw + 1} of 4`);
   }
 }
 const html = read('index.html').replace(/<script[\s\S]*?<\/script>/g, '').replace(/<style[\s\S]*?<\/style>/g, '');
@@ -25,7 +25,7 @@ for (const [, t] of html.matchAll(/>([^<>]+)</g)) if (t.trim()) texts.add(t.trim
 for (const [, t] of html.matchAll(/aria-label="([^"]+)"/g)) texts.add(t);
 // the texts in app.js: whole sentences and button words in quotes
 for (const m of read('src/app.js').matchAll(/'((?:[^'\\\n]|\\.)*)'|"((?:[^"\\\n]|\\.)*)"/g)) { const t = m[1] ?? m[2]; if (/^[A-Z][a-z']+( .*)?$/.test(t) && !/^(Arrow.*|Now|English|Look at case 2)$/.test(t)) texts.add(t); }
-for (const t of ['The voice is loading …', 'Repeat', '1 more to go.', '3 more to go.', 'Reading photo 2 of 6…', 'Photo 2: Found', 'Now.', '1 turn back.', '2 turns back, just after Dw.', '9 turns back, the cube you started with.', "a.heic: this browser can't open the photo. Use a JPG or PNG.",
+for (const t of ['Step 3 ›', 'Step 4 ›', 'The end ›', 'Skip to step 3', 'Skip to step 4', 'The voice is loading …', 'Repeat', '1 more to go.', '3 more to go.', 'Reading photo 2 of 6…', 'Photo 2: Found', 'Now.', '1 turn back.', '2 turns back, just after Dw.', '9 turns back, the cube you started with.', "a.heic: this browser can't open the photo. Use a JPG or PNG.",
   'Two photos show the blue and red face, and the white and green face is missing. The middle square tells which face it is. Remove one and add the other.', 'The yellow face on top, the red face in front.', 'Case 6 in the guide', 'Go on with step 3 in the guide', 'Go on with step 5 in the guide', 'left', 'back', 'front', 'right', 'bottom']) texts.add(t);
 let bad = 0;
 const wrong = (what, t) => { bad++; console.log(what + ':', JSON.stringify(t)); };

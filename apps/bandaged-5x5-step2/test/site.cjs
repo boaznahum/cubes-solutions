@@ -31,7 +31,7 @@ exports.ready = async (p, n) => { await p.click('#choose'); await p.waitForSelec
 /** To the next step: while the page speaks Next is off, so Pause first. */
 exports.next = p => p.evaluate(async key => {
   const $ = id => document.getElementById(id), at = () => JSON.parse(localStorage.getItem(key)).at, was = at();
-  for (let k = 0; at() === was; k++) { if (k > 400) throw new Error('Next does not work'); if (!$('next').disabled) $('next').click(); else if (!$('pause').disabled && /^(Pause|השהיה|עצירה)/.test($('pause').textContent)) $('pause').click(); await new Promise(r => setTimeout(r, 10)); }
+  for (let k = 0; at() === was; k++) { if (k > 400) throw new Error('Next does not work'); if (!$('next').disabled) $('next').click(); else if (!$('pause').disabled && /^(Pause|השהיה|עצירה|הפסקה)/.test($('pause').textContent)) $('pause').click(); await new Promise(r => setTimeout(r, 10)); }
 }, KEEP);
 
 // ---- made-up photos of a cube: flat faces with black lines on a table
@@ -66,7 +66,7 @@ exports.toTheEnd = async (p, way = 'quick') => {
   return p.evaluate(async key => {
     const $ = id => document.getElementById(id), keep = () => JSON.parse(localStorage.getItem(key)), t0 = performance.now(); let still = 0;
     while (performance.now() - t0 < 60000) {
-      const was = keep().at; if (!$('next').disabled) $('next').click(); else if (/^(Pause|השהיה|עצירה)/.test($('pause').textContent) && !$('pause').disabled) $('pause').click();
+      const was = keep().at; if (!$('next').disabled) $('next').click(); else if (/^(Pause|השהיה|עצירה|הפסקה)/.test($('pause').textContent) && !$('pause').disabled) $('pause').click();
       await new Promise(r => setTimeout(r, 5)); still = keep().at === was ? still + 1 : 0; if (still > 60) break;
     }
     const k = keep(), sorted = [...'BDFLRU'].flatMap(f => [1, 2, 3, 4, 5].flatMap(r => [1, 2, 3, 4, 5].map(c => f + r + c))), all = k.look.slice(-150);      // look: the title and the colours of B11, B12, ... U55

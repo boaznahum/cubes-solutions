@@ -45,7 +45,9 @@ h2 .now { color: var(--accent); } h2 .seq { opacity: .35; }
 #lines [class^=c-] { font-weight: 700; } .c-green { color: #1f7a43; } .c-blue { color: #2362a8; } .c-grey { color: #75736c; }
 @media (prefers-color-scheme: dark) { .c-green { color: #6cc48f; } .c-blue { color: #7fb2ee; } .c-grey { color: #a9a79e; } }
 #lines li.head { padding-inline-start: .1rem; font-weight: 600; color: var(--muted); font-size: .95rem; }
-#where { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#line { display: flex; gap: .8rem; margin-top: .4rem; } #where { flex: 1; min-width: 0; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#skip { flex: none; position: relative; font-size: .95rem; line-height: 1.5; padding: 0; min-height: 0; white-space: nowrap; } #skip::after { content: ''; position: absolute; inset: -.3rem -.6rem -.7rem; }      /* small to see, big enough to tap */
+@media (max-width: 400px) { #line { gap: .5rem; } #where, #skip { font-size: .83rem; line-height: 1.8; } }
 #bar { position: sticky; bottom: 0; background: var(--bg); padding: .6rem 0 calc(.6rem + env(safe-area-inset-bottom)); margin: .4rem 0 0; }
 #photos .row { margin: 0; } #photos .row label { flex: 1; } @media not (pointer: coarse) { #camera { display: none; } }      /* a computer has no camera to open: there the button would be the same as the other one */
 #resume { width: 100%; margin-top: .6rem; }
