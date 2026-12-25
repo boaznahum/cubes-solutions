@@ -1,7 +1,7 @@
 {
- "version": "9d0c604ac342",
- "date": "2026-12-25 20:22 UTC",
- "main": "768c742",
+ "version": "94cd7e990734",
+ "date": "2026-12-25 23:50 UTC",
+ "main": "0276dab",
  "wrong": [],
- "note": "The arrows and the comments were wrong in the whole run: the arrows test opened an older cube of the new list, #5 and #34 were slow beside other tests. The arrows test was repaired; run alone, all are right."
+ "note": "The comments stopped at #34 beside the other checks (a slow page); alone every one is right, only #54 is open and in work. The common page had no line for #68: it was on main already."
 }

@@ -326,7 +326,41 @@ const TESTS = {
     const seen = await shown(p, await photosOf(p, await facesOf(p, 5))); if (!seen.start) wrong.push('six good photos: no "Yes, start"'); if (!(await p.evaluate(() => told.length))) wrong.push('after the photos nothing in view says "Analyzing your cube…"');
     return [!wrong.length, [...new Set(wrong)].slice(0, 5).join('; ') || `${Object.keys(cubes).length - 1} kinds of cubes that can't be solved: no start, and it says why; "Analyzing your cube…" comes after the photos`];
   } },
+  70: { says: 'back from "Is this your cube?", and on again', test: async ({ page }) => {      // photos <-> question <-> "Is this your cube?": each Back one page back, and "Go on" at the photos goes forward again at once, without analyzing; after a photo is removed there is no "Go on"
+    const wrong = [], turned = (p, m) => p.evaluate(async m => { const { Cube, SOLVED } = await import(new URL('src/cube.js', location.href.split(/[?#]/)[0]).href), c = new Cube(SOLVED).turn(m); return [...'UDFBRL'].map(f => [1, 2, 3].flatMap(r => [1, 2, 3].map(k => c.colours[f + r + k])).join('')); }, m);
+    const where = p => p.evaluate(() => { const s = ['photos', 'which', 'check'].find(x => !document.getElementById(x).hidden); return s === 'which' ? s + ' ' + document.querySelectorAll('#cubes button').length : s; }), cube = p => p.evaluate(() => /check=([A-Z]+)/.exec(location.hash)?.[1]);
+    const back = async p => { await p.evaluate(() => [...document.querySelectorAll('#which button, #check button')].filter(b => b.offsetParent && (b.id === 'whichBack' || b.id === 'no' || /^back$/i.test(b.textContent.trim()))).sort((a, b) => /^back$/i.test(b.textContent.trim()) - /^back$/i.test(a.textContent.trim()))[0]?.click()); await p.waitForTimeout(250); return where(p); };
+    const on = async p => { const b = p.locator('#photos button:visible', { hasText: /^\s*go on\s*$/i }); if (!(await b.count())) return 'no "Go on"'; await p.evaluate(() => { window.busy = 0; new MutationObserver(() => { if (/reading|analy[sz]ing/i.test(document.getElementById('problem').textContent)) busy++; }).observe(document.getElementById('problem'), { childList: true, characterData: true, subtree: true }); }); await b.first().click(); await p.waitForTimeout(400); return (await p.evaluate(() => busy)) ? 'it analyzes again' : where(p); };
+    const start = async m => { const p = await page(); await p.setInputFiles('#files', await photosOf(p, await turned(p, m))); await p.waitForFunction(() => ['which', 'check'].some(x => !document.getElementById(x).hidden), null, { timeout: 60000 }); return p; };
+    const must = (what, is, should) => { if (is !== should) wrong.push(`${what}: ${is}, not ${should}`); };
+    await Promise.all([(async () => { const p = await start("R U2 F' D L B2 U' R2 F D2"), was = await cube(p); must('the button at "Is this your cube?"', (await p.textContent('#no')).trim(), 'Back'); must('a scramble, Back', await back(p), 'photos'); must('then "Go on"', await on(p), 'check'); if (await where(p) === 'check' && await cube(p) !== was) wrong.push('"Go on" shows another cube');
+      if (await where(p) === 'check') await back(p); await p.locator('#thumbs button').first().click(); await p.click('#remove'); await p.waitForTimeout(400); if ((await on(p)) !== 'no "Go on"') wrong.push('"Go on" with five photos'); wrong.push(...p.errors); })(),
+    (async () => { const p = await start('U2 R2 F2'); must('the question', await where(p), 'which 8'); await p.locator('#cubes button').first().click(); await p.waitForTimeout(250); const two = await where(p); await p.locator('#cubes button').first().click(); await p.waitForTimeout(250); must('two taps', await where(p), 'check'); must('Back from the cube', await back(p), two); must('Back again', await back(p), 'which 8'); must('and again', await back(p), 'photos'); must('then "Go on"', await on(p), 'which 8'); wrong.push(...p.errors); })()]);
+    return [!wrong.length, wrong.slice(0, 6).join('; ') || 'photos, 8 pictures, 2 pictures, the cube, and back one page each time; "Go on" goes forward at once; not with five photos'];
+  } },
+  73: { says: '">>" also skips the talking, before the moves start', test: async ({ page }) => {      // on each page that talks ">>" is there; a tap skips this talk only: a page of words is at its end at once, with its text; a row of moves after the talk is not played fast
+    const wrong = [], counts = await Promise.all(['beginner', 'advanced'].map(async way => {
+      const p = await page('', { ...devices['iPhone 13'], deviceScaleFactor: 1 }); await ready(p, 5); if (way === 'advanced') await p.click('[data-way=advanced]'); let words = 0, rows = 0;
+      const now = () => p.evaluate(() => { const v = id => { const e = document.getElementById(id); return e.offsetParent !== null && !e.disabled; }; return { next: v('next'), fast: v('fast'), row: document.querySelectorAll('#title span').length > 1, title: document.getElementById('title').textContent.trim(), rush: document.getElementById('fast').getAttribute('aria-pressed') === 'true', text: document.querySelector('#guide').innerText.length }; });
+      const till = async (ok, ms) => { const t0 = Date.now(); let s = await now(); while (!ok(s) && Date.now() - t0 < ms) { await p.waitForTimeout(80); s = await now(); } return ok(s) ? s : null; };
+      for (let k = 0; k < 9 && wrong.length < 4; k++) {
+        const s = await till(s => s.fast || s.next, 1500), name = `${way}, page ${k + 1} ("${(await now()).title.slice(0, 24)}")`;
+        if (!s) { wrong.push(`${name}: it talks, and there is no ">>"`); await till(s => s.next, 45000); }
+        else if (s.fast) {
+          await p.click('#fast'); await p.waitForTimeout(150); const a = await now();
+          if (s.row) { rows++; if (a.rush) wrong.push(`${name}: the row of moves is played fast too, not only the talk skipped`); }
+          else { words++; for (let j = 0; j < 5; j++) { const b = await till(s => s.fast || s.next, 3000); if (!b || b.next) break; await p.click('#fast').catch(() => 0); } if (!(await till(s => s.next, 3000))) wrong.push(`${name}: after the taps Next is not there within 3 seconds`); }
+          await till(s => s.next, 40000);
+        }
+        if ((await now()).next) await p.click('#next'); else break;
+      }
+      wrong.push(...p.errors); return `${way}: ${words} pages of words, ${rows} rows`;
+    }));
+    return [!wrong.length, wrong.slice(0, 4).join('; ') || `each talk is skipped by one tap; ${counts.join('; ')}`];
+  } },
 };
+
+process.on('unhandledRejection', e => console.log(`(a part of a test failed: ${String(e.message).split('\n')[0]})`));      // one test that fails must not stop all the others: the test itself says it too
 
 (async () => {
   const site = await open(address); let made = null, bad = 0; const result = {}, steps = () => (made = made || site.page().then(p => p.evaluate(allSteps)));

@@ -15,6 +15,9 @@ END = "  if (!steps[steps.length - 1].done) step({ title: `Step ${to} is done`"
 # the end of the solution is a solved cube, by magic
 SOLVED = """  { const C = { F: 'B', R: 'R', B: 'G', L: 'O', U: 'Y', D: 'W' }; for (const id of Object.keys(cube.colours)) cube.colours[id] = C[id[0]]; }
 """
+BACK71 = [("src/app.js", "settled = new Set(); ask(read.cube, cube => check(cube));", """const start = read.cube.copy(); window.asked = false;
+  window.again = () => { settled = new Set(); ask(start.copy(), cube => check(cube)); if (!$('which').hidden) window.asked = true; }; window.again();
+  if (!$('forward')) { const b = document.createElement('button'); b.id = 'forward'; b.textContent = 'Go on'; b.style.cssText = 'position:sticky;bottom:0'; b.onclick = () => window.again(); $('problem').after(b); }""")]
 FIX = {
     14: [("src/app.js", "  drawing.show(cube, drawn);\n  // a sentence", """  drawing.show(cube, drawn);
   if (s.turn.length) { const g = drawing.g; g.strokeStyle = '#7a00ff'; g.lineWidth = 14; g.beginPath(); g.moveTo(200, 300); g.lineTo(500, 300); g.stroke(); }
@@ -25,12 +28,15 @@ FIX = {
   for (const s of squares) for (let k = 0; k < 3; k++) s[k] = back(lin(s[k]) * lin(table[k]) / lin(data[(5 * w + 5) * 4 + k]));      // the made-up photos lie on a table of a known colour
   return { squares, joins };""")],
     22: [("src/app.js", "$('yes').hidden = $('save').hidden = open1", "$('yes').hidden = false"), ("src/guide.js", "  while (downOf(cube).length) {", SOLVED + "  steps.push({ round: 0, lines: [], marks: [], acts: ['Solved.'], turn: [], cube: cube.copy(), after: cube.copy(), title: 'Solved', end: true }); return steps;\n  while (!start.blocked && downOf(cube).length) {")],
+    71: BACK71 + [("src/app.js", "$('no').onclick = () => { screen('photos'); };", "$('no').onclick = () => { if (window.asked) window.again(); else screen('photos'); };")],
 }
 FIX[26] = FIX[22]
 
 # Changed in a wrong way: the test must still say OPEN
 GO = "if (to) { jumped = to.i; go(to.i); }"
 ROUGH = {
+    "71, Back jumps over the question": BACK71,
+    "71, analyzes again": [(f, a, b.replace("b.onclick = () => window.again()", "b.onclick = () => look()")) for f, a, b in FIX[71]],
     "61, only while it reads": [("app.css", "#problem:not(:empty) { position: sticky;", "#problem.busy { position: sticky;")],
     "53, the long tiles don't count": [("src/assemble.js", "return pieces(col) + t.bad + strangers(col, t.tiles).length; }", "return pieces(col) + t.bad; }")],
     "53, never asks": [("src/app.js", "if (!f) { done(cube); return; }", "if (f || !f) { done(cube); return; }")],
