@@ -33,6 +33,7 @@ for (const c of JSON.parse(read('../cubes.json'))) {
 }
 const all = cases.flatMap(c => [c.number + '', c.number + 'm']), missing = all.filter(x => !seen.has(x));
 for (const n of [3, 4]) for (const x of later[n]) if (!seen.has(x.id)) { bad++; console.log('no cube uses', x.id); }
+for (const k of ['middle-in', 'middle-out', 'cross-up', 'sides', 'swap', 'places', 'places-none', 'twist']) if (![...seen].some(x => x.split(' ')[0] === k)) { bad++; console.log('no cube uses', k); }
 if (cases.some(c => !seen.has(c.number + '') && !seen.has(c.number + 'm'))) bad++;
 console.log('not used by any:', missing.join(' ') || 'none', '(m = the mirror)');
 process.exit(bad ? 1 : 0);
