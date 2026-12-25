@@ -5,6 +5,8 @@ import fs from 'node:fs';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { assemble, COLOUR_OF } from '../src/assemble.js';
+import { UP } from '../src/cube.js';
+import { unsure } from '../src/guide34.js';
 const [file, times = '20', part] = process.argv.slice(2), all = JSON.parse(fs.readFileSync(file)), PARTS = 4, CS = [...'YWBGRO'], FACE_OF = Object.fromEntries(Object.entries(COLOUR_OF).map(([f, c]) => [c, f]));
 if (part === undefined) {      // four at once
   const run = promisify(execFile), l = await Promise.all([...Array(PARTS).keys()].map(i => run(process.execPath, [process.argv[1], file, times, String(i)], { maxBuffer: 1e8 }))), sum = {}; let bad = 0;
@@ -41,7 +43,8 @@ function says(r, want, tiles) {
   const off = Object.keys(want).filter(id => want[id] !== r.cube.colours[id]).length, same = r.cube.look().sort().join() === tiles;
   const cube = same && !off ? 'the cube as it is' : same ? 'a cube with other colours' : 'A WRONG CUBE, long tiles in wrong places';
   if (!r.yellow && !r.bad) return `"the yellow layer isn't done yet", ${cube}, no "Yes, start"`;
-  return r.bad ? `"Some small squares were hard to read", "Yes, start", ${cube}` : same && !off ? 'no word: it is a real cube too, nobody can see it' : `no word, "Yes, start", ${cube}`;
+  const word = !r.yellow || unsure(r.cube, r.cube.look().every(t => UP.includes(t)));      // only the squares that steps 2 to 4 need
+  return word ? `"Some small squares were hard to read", "Yes, start", ${cube}` : !r.bad && same && !off ? 'no word: it is a real cube too, nobody can see it' : `no word, "Yes, start", ${cube}`;
 }
 const out = [];
 for (const [n, { set, faces }] of all.entries()) {

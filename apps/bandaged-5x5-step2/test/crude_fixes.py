@@ -10,7 +10,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 APP = "apps/bandaged-5x5-step2"
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../.."))
-END = "  step({ title: 'Step 2 is done'"
+END = "  if (!steps[steps.length - 1].done) step({ title: 'Step 4 is done'"
 # the end of the solution is a solved cube, by magic
 SOLVED = """  { const C = { F: 'B', R: 'R', B: 'G', L: 'O', U: 'Y', D: 'W' }; for (const id of Object.keys(cube.colours)) cube.colours[id] = C[id[0]]; }
 """
@@ -35,10 +35,11 @@ $('mine').onclick = () => { const l = mine(); $('mineList').textContent = l.leng
 $('no').onclick"""),
          ("src/app.js", "$('yes').onclick = () => ", "$('yes').onclick = () => { localStorage.setItem('mine', JSON.stringify([...mine(), [read.cube.colours, read.cube.tiles]])); return yes(); }; const yes = () => ")],
     27: [("src/app.js", "function look() {", "function look() { setTimeout(() => { if (read && read.counts && Object.values(read.counts).some(v => v !== 25)) $('warn').textContent = 'Some small squares were hard to read.'; }, 100);")],
-    22: [("src/guide.js", END, SOLVED + END), ("src/app.js", "$('yes').hidden = open1", "$('yes').hidden = false"), ("src/guide.js", "  while (downOf(cube).length) {", "  while (!start.blocked && downOf(cube).length) {")],
-    23: [("src/guide.js", END, SOLVED + END)],
+    28: [("src/app.js", "`Step ${p.part}: ${p.name}`", "`Step ${p.part}`")],
+    22: [("src/app.js", "$('yes').hidden = open1", "$('yes').hidden = false"), ("src/guide.js", "  while (downOf(cube).length) {", SOLVED + "  steps.push({ round: 0, lines: [], marks: [], acts: ['Solved.'], turn: [], cube: cube.copy(), after: cube.copy(), title: 'Solved', end: true }); return steps;\n  while (!start.blocked && downOf(cube).length) {")],
+    24: [("src/guide.js", END, SOLVED + "  steps[steps.length - 1].after = cube.copy();\n" + END)],
 }
-FIX[24] = FIX[25] = FIX[23]
+FIX[25] = FIX[24]
 FIX[26] = FIX[22]
 
 

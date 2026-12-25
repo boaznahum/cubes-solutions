@@ -3,7 +3,7 @@
 // ROOT=DIR: another copy of the repository, to see that a test says FIXED when the change is made.   (from the beginner 3x3 app)
 // issues: also compares with GitHub (gh api): an issue that has no test yet, or whose title was changed; one that is closed or "live: please check" and isn't fixed (exit 1
 // for each of these); one that is fixed and has no label yet; and what Boaz wrote last, to be read. Only his issues count: the repository is public.
-const { execFileSync } = require('child_process'), { devices } = require('playwright'), { open, ready, next, kept, facesOf, photosOf, scrambled, toTheEnd, shown, readAll, taken, root } = require('./site.cjs');
+const { execFileSync } = require('child_process'), { devices } = require('playwright'), { open, ready, next, kept, facesOf, photosOf, scrambled, toTheEnd, done, shown, readAll, taken, root } = require('./site.cjs');
 const args = process.argv.slice(2), github = args.includes('issues'), only = args.filter(a => /^\d+$/.test(a)), address = args.find(a => a !== 'issues' && !only.includes(a));
 const REPO = 'repos/boaznahum/cubes-solutions', BOAZ = 'boaznahum', TOPIC = 'bandaged app', LIVE = 'live: please check', api = q => JSON.parse(execFileSync('gh', ['api', `${REPO}/${q}`], { encoding: 'utf8', maxBuffer: 1e8 }));
 const count = (a, b) => Object.keys(a).filter(k => a[k] !== b[k]).length, sorted = l => [...l].sort().join();
@@ -12,12 +12,6 @@ const swapped = (c, pairs) => Object.fromEntries(pairs.flatMap(([a, b]) => [[a, 
 /** The button for the voice, the highest one: {top, size, name}; click: tap it. */
 const speaker = (p, click) => p.evaluate(click => { const l = [...document.querySelectorAll('#guide button, #guide a, header button, .crumb button')].map(e => ({ e, r: e.getBoundingClientRect(), name: `${e.getAttribute('aria-label') || ''} ${e.title || ''} ${e.textContent}`.trim() })).filter(x => /voice|sound|mute/i.test(x.name) && x.r.width > 0).sort((a, b) => a.r.top - b.r.top)[0]; if (!l) return null; if (click) l.e.click(); return { top: Math.round(l.r.top + scrollY), size: Math.round(Math.min(l.r.width, l.r.height)), name: l.name }; }, click);
 
-/** How far the guide's steps are done, by the cube alone, held in any way: the face opposite white, then the four round it. */
-function done(c) {
-  const row = (f, r) => [1, 2, 3, 4, 5].map(k => c[`${f}${r}${k}`]), one = (l, x) => l.every(v => v === x), top = Object.keys(c).filter(id => id[0] === 'U').every(id => c[id] === 'Y'), under = Object.keys(c).filter(id => id[0] === 'D').every(id => c[id] === 'Y');
-  const tiles = f => (under ? [5, 4] : [1, 2]).every(r => one(row(f, r), c[f + '33'])), nine = f => ['11', '13', '15', '31', '33', '35', '51', '53', '55'].every(k => c[f + k] === c[f + '33']);
-  return { 'steps 3 and 4': (top || under) && [...'FRBL'].every(tiles), 'step 5': (top || under) && [...'FRBLUD'].every(nine), 'step 6': [...'FRBLUD'].every(f => Object.keys(c).every(id => id[0] !== f || c[id] === c[f + '33'])) };
-}
 /** From a ready cube to the page's end: is this step's goal reached? */
 const stage = (goal, says) => ({ says, test: async ({ page }) => {
   const p = await page(); await ready(p, 0); const e = await toTheEnd(p), is = done(e.colours)[goal]; return [is && !p.errors.length, `a ready cube ends ${is ? 'with' : 'WITHOUT'} ${goal} done, after ${e.steps} steps, at "${e.title}" ${p.errors.join(' ')}`];
@@ -117,6 +111,11 @@ const TESTS = {
   27: { says: 'a wrong centre square is not noticed', test: async ({ page }) => {      // one square in the middle of a face has another colour: the page must say something, and a good cube opens without a word
     const good = await page(), { colours, tiles, faces } = await facesOf(good, 3), g = await shown(good, await photosOf(good, faces)); if (!g.start || g.says) return [false, `a good cube doesn't open as always: ${g.says}`];
     const id = Object.keys(colours).find(k => /^[FRBL]4[234]/.test(k) && !tiles.join().includes(k)), p = await page(), s = await shown(p, await photosOf(p, (await facesOf(p, 3, { [id]: colours[id] === 'G' ? 'R' : 'G' })).faces)); return [!!s.says && !p.errors.length, s.says ? `the page says: "${s.says.slice(0, 120)}"` : 'no word, and "Yes, start"'];
+  } },
+  28: { says: 'the line at the top is cut in step 4', test: async ({ page }) => {      // the ready cube with all seven cases, on a phone, from its first to its last screen
+    const p = await page(), n = await p.evaluate(async () => (await (await fetch('cubes.json')).json()).findIndex(c => /all seven/.test(c.name))), cut = new Set(); await ready(p, n); await p.click('[data-way=quick]'); let k = 0;
+    while (++k < 90) { const [t, is] = await p.evaluate(() => { const w = document.getElementById('where'); return [w.textContent, w.scrollWidth > w.clientWidth + 1]; }); if (is) cut.add(t); if (await p.textContent('#title') === 'Step 4 is done') break; await next(p); }
+    return [!cut.size && k < 90 && !p.errors.length, cut.size ? `cut on an iPhone 13: ${[...cut].join(' | ')}` : `whole on all ${k} screens`];
   } },
 };
 

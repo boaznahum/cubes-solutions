@@ -171,10 +171,10 @@ export function judge(cube, bad, badTiles) {
 /** The reader says the yellow layer is done, the photos were hard to read: the same cube with that layer's colours put right. */
 export function yellowDone(cube) {
   const c = cube.copy();
-  for (const id of CELLS) if (id[0] === 'U') c.colours[id] = 'Y';
+  for (const k of ['11', '13', '15', '31', '35', '51', '53', '55']) c.colours['U' + k] = 'Y';      // only that layer's own pieces: steps 3 and 4 need the others as they are
   for (const f of 'FRBL') {
-    const row = [1, 2, 3, 4, 5].map(k => cube.colours[f + '1' + k]), most = row.find(v => row.filter(x => x === v).length > 2) || cube.colours[f + '33'];
-    for (let k = 1; k < 6; k++) c.colours[f + '1' + k] = most;
+    const row = [1, 3, 5].map(k => cube.colours[f + '1' + k]), most = row.find(v => row.filter(x => x === v).length > 1) || cube.colours[f + '33'];
+    for (const k of [1, 3, 5]) c.colours[f + '1' + k] = most;
   }
   return c;
 }

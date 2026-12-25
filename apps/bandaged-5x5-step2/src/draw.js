@@ -41,9 +41,9 @@ export class Drawing {
       if (q) this.poly(this.quad(id, long[id] || id, 0, off).map(q), HEX[cube.colours[id]], '#1f1f1c', .05);
     }
   }
-  /** The outlines of a mark: the tile, and the other square of its edge piece. rot: while a layer turns, for each square where its corners are (null: not seen here). */
+  /** The outlines of a mark: the tile (or one square: a centre piece), and the other square of its edge piece. rot: while a layer turns, for each square where its corners are (null: not seen here). */
   outline({ place, colour }, rot = () => p => p) {
-    const ids = place.split(' '), pairs = ids[1] ? [ids] : [];
+    const ids = place.split(' '), pairs = [[ids[0], ids[1] || ids[0]]];
     if (colour !== 'red') for (const x of pieceOf(ids[0])) if (x !== ids[0]) pairs.push([x, x]);
     for (const [a, b] of pairs) {
       const q = rot(a), P = q && this.quad(a, b, .03, FLOAT[a[0]]).map(q);

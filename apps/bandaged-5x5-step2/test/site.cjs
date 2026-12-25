@@ -60,9 +60,9 @@ exports.scrambled = p => p.evaluate(async () => {
   const c = cube.colours, k = id => (id[1] - 1) * 5 + +id[2] - 1, joins = {}; for (const [a, b] of cube.tiles) for (const x of pieceOf(a)) for (const y of pieceOf(b)) if (x[0] === y[0]) (joins[x[0]] = joins[x[0]] || new Set()).add([k(x), k(y)].sort((a, b) => a - b).join());
   return { colours: c, faces: [...'UDFBRL'].map(f => ({ letters: [1, 2, 3, 4, 5].flatMap(r => [1, 2, 3, 4, 5].map(k => c[f + r + k])).join(''), joins: [...(joins[f] || [])].map(t => t.split(',').map(Number)) })) };
 });
-/** Next, until the page has nothing more to say (Advanced): {title, colours: the cube at the end, steps}. */
-exports.toTheEnd = async p => {
-  await p.click('[data-way=quick]');
+/** Next, until the page has nothing more to say: {title, colours: the cube at the end, steps}. way: quick = Advanced, learn = Step by step, null = as it is */
+exports.toTheEnd = async (p, way = 'quick') => {
+  if (way) await p.click(`[data-way=${way}]`);
   return p.evaluate(async key => {
     const $ = id => document.getElementById(id), keep = () => JSON.parse(localStorage.getItem(key)), t0 = performance.now(); let still = 0;
     while (performance.now() - t0 < 60000) {
@@ -72,6 +72,12 @@ exports.toTheEnd = async p => {
     const k = keep(), sorted = [...'BDFLRU'].flatMap(f => [1, 2, 3, 4, 5].flatMap(r => [1, 2, 3, 4, 5].map(c => f + r + c))), all = k.look.slice(-150);      // look: the title and the colours of B11, B12, ... U55
     return { title: $('title').textContent.trim(), steps: k.at, colours: Object.fromEntries(sorted.map((id, i) => [id, all[i]])) };
   }, KEEP);
+};
+/** How far the guide's steps are done, by the cube alone, with yellow on top or at the bottom. */
+exports.done = c => {
+  const row = (f, r) => [1, 2, 3, 4, 5].map(k => c[`${f}${r}${k}`]), one = (l, x) => l.every(v => v === x), all = f => Object.keys(c).filter(id => id[0] === f).every(id => c[id] === 'Y'), under = all('D'), yellow = under || all('U');
+  const tiles = f => (under ? [5, 4] : [1, 2]).every(r => one(row(f, r), c[f + '33'])), nine = f => ['11', '13', '15', '31', '33', '35', '51', '53', '55'].every(k => c[f + k] === c[f + '33']);
+  return { 'steps 3 and 4': yellow && [...'FRBL'].every(tiles), 'step 5': yellow && [...'FRBLUD'].every(nine), 'step 6': [...'FRBLUD'].every(f => Object.keys(c).every(id => id[0] !== f || c[id] === c[f + '33'])) };
 };
 /** Adds the photos; what the page says then, and whether it lets the reader start. */
 exports.shown = async (p, photos) => {

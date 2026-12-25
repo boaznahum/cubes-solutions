@@ -56,19 +56,20 @@ def clips():
 
 
 NODE = "node test/"
-SITE_TESTS = {"the comments, on the site": NODE + "comments.cjs live issues", "the site on four screens": NODE + "live.cjs", "the voice clips on the site": clips}
+SITE_TESTS = {"the comments, on the site": NODE + "comments.cjs live issues", "the site on four screens": NODE + "live.cjs", "every ready cube, on the site": NODE + "steps.cjs live", "the voice clips on the site": clips}
 if PHOTOS:
     SITE_TESTS["the photo sets, on the site"] = f"{NODE}photo_sets.cjs {PHOTOS} live"
 # the longest first. STEPS: the solution of each step of the guide, on random cubes, and is that test strict?
-STEPS = {"step 2: stress": "python3 test/stress.py qa 300", "step 2: stress is strict": "python3 test/stress.py broken"}
+STEPS = {"step 2: stress": "python3 test/stress.py qa 300", "step 2: stress is strict": "python3 test/stress.py broken",
+         "steps 3 and 4: stress": "python3 test/stress34.py qa 200", "steps 3 and 4: stress is strict": "python3 test/stress34.py broken"}
 TESTS = {"one voice": NODE + "one_voice.cjs", "page, a case, the last cube": "PART=2 " + NODE + "browser.cjs", "lost": NODE + "lost.mjs", "seven screen sizes": NODE + "list.cjs", "speaker, camera": NODE + "sound.cjs", "Hebrew page": NODE + "hebrew.cjs",
-         "page, lost": "PART=1 " + NODE + "browser.cjs", "page, advanced, reload": "PART=3 " + NODE + "browser.cjs", "page, clips that fail": "PART=5 " + NODE + "browser.cjs", **STEPS, "update": NODE + "update.cjs",
+         "page, lost": "PART=1 " + NODE + "browser.cjs", "page, advanced, reload": "PART=3 " + NODE + "browser.cjs", "page, steps 3 and 4": "PART=6 " + NODE + "browser.cjs", "page, clips that fail": "PART=5 " + NODE + "browser.cjs", **STEPS, "update": NODE + "update.cjs",
          "guide's words": NODE + "page.mjs", "ready cubes": NODE + "bank.mjs", "cube = model": "python3 test/cube_model.py", "Hebrew words": NODE + "hebrew.mjs"}
 if PHOTOS:
     real = sorted(glob.glob(os.path.join(PHOTOS, "real", "*")))
     TESTS = {"stickers moved": f"node test/stickers.mjs {PHOTOS}/faces.json 6", **({"page, real photos": "PART=4 " + NODE + "browser.cjs '' " + " ".join(f"{real[-1]}/{k}.jpg" for k in range(1, 7))} if real else {}), **TESTS}
 ALONE = {"all photo sets": f"python3 test/photos.py {PHOTOS} sets"} if PHOTOS else {}      # it uses the whole computer
-NO_TEST = {"site.cjs", "ask.mjs", "real_set.py", "qa.py", "turning.cjs", "hebrew_shots.cjs", "light.mjs", "squares.mjs", "crude_fixes.py"}      # helpers, pictures for the eye, measurements; light.mjs runs in photos.py
+NO_TEST = {"site.cjs", "ask.mjs", "ask34.mjs", "real_set.py", "qa.py", "turning.cjs", "hebrew_shots.cjs", "light.mjs", "squares.mjs", "crude_fixes.py"}      # helpers, pictures for the eye, measurements; light.mjs runs in photos.py
 
 
 def run(a):
@@ -102,7 +103,7 @@ if __name__ == "__main__":
         got += list(pool.map(run, (SITE_TESTS if quick else {**SITE_TESTS, **TESTS}).items()))
     print()
     for name, code, out in got:
-        if name in SITE_TESTS and "four" not in name:
+        if name in SITE_TESTS and "four" not in name and "ready" not in name:
             print(f"--- {name}\n{out.strip()}\n")
         elif name == "stickers moved":
             print(f"--- {name}\n{out.strip()}\n")

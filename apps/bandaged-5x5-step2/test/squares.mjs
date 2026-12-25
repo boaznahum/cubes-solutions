@@ -5,7 +5,8 @@ import fs from 'node:fs';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { assemble } from '../src/assemble.js';
-import { kind } from '../src/cube.js';
+import { kind, UP } from '../src/cube.js';
+import { unsure } from '../src/guide34.js';
 const [file, times = '20', part] = process.argv.slice(2), all = JSON.parse(fs.readFileSync(file)), PARTS = 4;
 const LIGHT = { 'as they are': [1, 1, 1], 'a little warm': [1.05, .95, .75], 'warm lamp': [1.1, .85, .5], 'very warm lamp': [1.15, .75, .33], cold: [.8, .95, 1.2], greenish: [.85, 1.1, .85], dark: [.4, .4, .4], 'dark and warm': [.45, .34, .2], 'too bright': [1.7, 1.7, 1.7] }, NAMES = Object.keys(LIGHT);
 if (part === undefined) {
@@ -23,7 +24,7 @@ let seed = 3 + +part * 1000; const rnd = n => { seed |= 0; seed = seed + 0x6D2B7
 const under = (f, g) => ({ squares: f.squares.map(q => q.map((v, k) => back(lin(v) * g[k]))), joins: f.joins });
 for (const [n, { set, faces }] of all.entries()) {
   if (n % PARTS !== +part) continue; const right = assemble(faces).cube.colours;
-  const see = (light, g) => { const r = assemble(faces.map((f, i) => under(f, g[i]))), asks = !!r.error || !!r.badTiles; const wrong = asks ? [] : Object.keys(right).filter(k => right[k] !== r.cube.colours[k]); out.push({ set, light, asks, off: wrong.length, said: !asks && !!r.bad, kinds: [...new Set(wrong.map(kind))].sort().join('+'), uneven: !asks && Object.values(r.counts).some(v => v !== 25), tiles: !asks && r.cube.look().sort().join() === assemble(faces).cube.look().sort().join() }); };
+  const see = (light, g) => { const r = assemble(faces.map((f, i) => under(f, g[i]))), asks = !!r.error || !!r.badTiles; const wrong = asks ? [] : Object.keys(right).filter(k => right[k] !== r.cube.colours[k]); out.push({ set, light, asks, off: wrong.length, said: !asks && (!r.yellow || !!unsure(r.cube, r.cube.look().every(t => UP.includes(t)))), kinds: [...new Set(wrong.map(kind))].sort().join('+'), uneven: !asks && Object.values(r.counts).some(v => v !== 25), tiles: !asks && r.cube.look().sort().join() === assemble(faces).cube.look().sort().join() }); };
   for (const [light, g] of Object.entries(LIGHT)) see(light, Array(6).fill(g));
   for (let t = 0; t < +times; t++) see('each photo its own', faces.map(() => LIGHT[NAMES[rnd(NAMES.length)]]));
 }

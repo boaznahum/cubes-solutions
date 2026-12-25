@@ -9,7 +9,7 @@ CELLS = [f + str(r) + str(c) for f in "FRBLUD" for r in range(1, 6) for c in ran
 AT = {}
 for name in CELLS:                                       # the guide's names: on U row 5, on D row 1 is at the front
     AT[M.STICKERS.index(M.grid_sticker(name[0], int(name[1]), int(name[2])))] = name
-MOVES = [m + s for m in "U D F B R L u d f b r l Uw Dw Fw Bw Rw Lw y".split() for s in ("", "'", "2")]
+MOVES = [m + s for m in "U D F B R L u d f b r l Uw Dw Fw Bw Rw Lw M E S y".split() for s in ("", "'", "2")]
 PLACE = {}
 for i, name in AT.items():
     PLACE.setdefault(M.STICKERS[i][0], []).append(name)

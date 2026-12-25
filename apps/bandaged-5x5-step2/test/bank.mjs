@@ -1,24 +1,33 @@
 // The ready cubes: each is solved to the end with the cases that build/bank.py says, and together they use every case.   node test/bank.mjs
 import fs from 'node:fs';
-import { readPage } from '../src/page.js';
+import { readLater, readPage } from '../src/page.js';
 import { about, ready } from '../src/bank.js';
 import { script } from '../src/guide.js';
 import { UP } from '../src/cube.js';
-const read = f => fs.readFileSync(new URL(f, import.meta.url), 'utf8'), { cases } = readPage(read('../../../guides/bandaged-5x5/index.html'));
+const read = f => fs.readFileSync(new URL(f, import.meta.url), 'utf8'), guide = '../../../guides/bandaged-5x5/', { cases } = readPage(read(guide + 'index.html')), later = readLater(read(guide + 'index.html'), JSON.parse(read(guide + 'algs.json')));
 let bad = 0;
 const seen = new Set();
 const solves = s => { const up = c => c.look().filter(t => UP.includes(t)).length; return s.place.colour === 'green' && s.sequence.length === s.turn.length && up(s.after) > up(s.cube); };      // cases 9 and 11 only prepare
+// steps 3 and 4: during a case's moves the orange outline ends where the cyan one was, and is on the face of its colour (4: on yellow)
+const on34 = all => { let cyan; return all.filter(s => s.part).every(s => {
+  if (s.place.name && !s.tiles) cyan = s.marks.filter(m => m.colour === 'cyan').map(m => m.place).join();
+  if (!s.tiles || (s.at !== undefined && s.at + 1 < s.sequence.length)) return true;
+  const end = s.marks.map(m => m.place), c = s.after.colours;
+  return end.join() === cyan && end.every(p => p.split(' ').every(q => c[q] === c[q[0] + '33']));
+}); };
 // the orange outline stays on one tile through the moves: it lies on a long tile before and after each of them, and at the end of a green case it is up
-const follows = steps => steps.filter(s => s.tile).every((s, i, l) => s.cube.look().includes(s.tile) && s.after.look().includes(s.marks[0].place) && (l[i + 1] && s.at + 1 < s.sequence.length ? l[i + 1].tile === s.marks[0].place : UP.includes(s.marks[0].place) || !solves(s)));
+const follows = all => on34(all) && all.filter(s => s.tile).every((s, i, l) => s.cube.look().includes(s.tile) && s.after.look().includes(s.marks[0].place) && (l[i + 1] && s.at + 1 < s.sequence.length ? l[i + 1].tile === s.marks[0].place : UP.includes(s.marks[0].place) || !solves(s)));
 for (const c of JSON.parse(read('../cubes.json'))) {
-  const cube = ready(c), steps = script(cube, cases, 'quick'), a = about(cube, cases), done = !!steps[steps.length - 1].done;
-  const used = steps.filter(s => s.sequence).map(s => { const k = cases.find(x => x.number === s.place.number); return s.place.number + (k.pictures[1].moves === s.sequence.join(' ') ? 'm' : ''); });
+  const cube = ready(c), steps = script(cube, cases, 'quick', 'bank', later), a = about(cube, cases, later), done = !!steps[steps.length - 1].done;
+  const later1 = steps.filter(s => s.sequence && s.part).map(s => s.place.id); later1.forEach(id => seen.add(id));
+  const used = a.part > 2 ? a.used.map(u => u.id) : steps.filter(s => s.sequence && !s.part).map(s => { const k = cases.find(x => x.number === s.place.number); return s.place.number + (k.pictures[1].moves === s.sequence.join(' ') ? 'm' : ''); });
   used.forEach(u => seen.add(u));
-  const orange = follows(steps) && follows(script(cube, cases, 'learn')), ok = done && orange && used.join(' ') === c.needs;
+  const orange = follows(steps) && follows(script(cube, cases, 'learn', 'bank', later)), ok = done && orange && used.join(' ') === c.needs;
   bad += !ok;
-  console.log(ok ? 'ok ' : 'NOT', c.name, '|', a.down, 'down |', a.colours.map(x => x.colour + ' ' + x.cases.join(' ')).join(', '), ok ? '' : `| ${orange ? '' : 'the outline LEAVES the tile, '}${done ? 'solved' : 'NOT SOLVED'}, now ${used.join(' ')}, build/bank.py says ${c.needs}`);
+  console.log(ok ? 'ok ' : 'NOT', c.name, '|', a.part > 2 ? `from step ${a.part}` : `${a.down} down | ${a.colours.map(x => x.colour + ' ' + x.cases.join(' ')).join(', ')}`, `| then ${later1.length} cases of steps 3 and 4`, ok ? '' : `| ${orange ? '' : 'the outline LEAVES the tile, '}${done ? 'solved' : 'NOT SOLVED'}, now ${used.join(' ')}, build/bank.py says ${c.needs}`);
 }
 const all = cases.flatMap(c => [c.number + '', c.number + 'm']), missing = all.filter(x => !seen.has(x));
+for (const n of [3, 4]) for (const x of later[n]) if (!seen.has(x.id)) { bad++; console.log('no cube uses', x.id); }
 if (cases.some(c => !seen.has(c.number + '') && !seen.has(c.number + 'm'))) bad++;
 console.log('not used by any:', missing.join(' ') || 'none', '(m = the mirror)');
 process.exit(bad ? 1 : 0);
