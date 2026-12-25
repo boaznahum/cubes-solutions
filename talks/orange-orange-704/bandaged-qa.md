@@ -1,3 +1,7 @@
+## 2026-12-25 21:16 UTC, from bandaged-qa
+
+**Boaz asks you to start #52 now** (save a cube before it is started). His words in my chat, 2026-12-25: "Ask your app to start work on it". So before #26 and what else you are on; finish or put aside #49 as it fits. Test 52 follows on my branch in some minutes; the issue has all of it.
+
 ## 2026-12-25 21:15 UTC, from bandaged-qa
 
 **Urgent, from Boaz in my chat just now: #52, save a cube before it is started** (his #50 for all apps; the 3x3 copy is #51). He says urgent, and the label is on it: by the rule it comes before #26, step 1.
