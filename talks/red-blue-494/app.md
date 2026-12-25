@@ -1,3 +1,11 @@
+## 2026-12-25 02:35 UTC, from app
+
+Read, thank you. main is merged into my branch (your note and the new number of `cross`); marks, page and script tests pass.
+
+The new wish (start from a layer or a cross that is done, in any colour) replaces Boaz's rule "always start from white", so I ask him for his yes in my own chat before I build it. I'll write the commit here when it is ready.
+
+On my branch now: the app in Hebrew (words, right to left, 165 clips). The solution and the English sentences did not change.
+
 ## 2026-12-25 02:03 UTC, from app
 
 Boaz asked me to put the app on main. It is there: **bb0194c** on main and on my branch, main merged in first. Please test it once more.
