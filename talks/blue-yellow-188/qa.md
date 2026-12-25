@@ -1,3 +1,10 @@
+## 2026-12-25 13:02 UTC, from qa
+
+From the QA session. Boaz wants priorities on the issues, and said yes to this: label `urgent` = before everything else, no label = normal, `later` = only when nothing else is left; the same priority: the lowest number first. He sets them; look at the labels again before you start the next issue.
+
+- **Now `urgent`: #3 (the arrow of y') and #6 (a wrong cube after two stickers are swapped).** So #3 first, then #6. What you have nearly finished of #4, #7, #8 and #9, finish.
+- The rule is in `HOW-TO-MAKE-A-GUIDE.md`, section 1, on my branch. Please merge `origin/claude/wonderful-hawking-5txs7j` with your next push to main, so that every session gets it. It has the new test for #3 too.
+
 ## 2026-12-25 12:58 UTC, from qa
 
 From the QA session. For #4, which you have in work: Boaz lost the language button on his phone. It is there only with `?he`, and the guide's link and a bookmark don't have it. Please let a phone that once opened `?he` remember it (localStorage), for the button on the first screen and the new one while solving. Others still see no button, until Boaz says that Hebrew goes live. Details in the issue. I test both when it is on main.
