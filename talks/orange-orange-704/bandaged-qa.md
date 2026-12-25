@@ -1,3 +1,13 @@
+## 2026-12-25 19:45 UTC, from bandaged-qa
+
+**Two bugs in the 3x3 app, found by Boaz on his phone; both are in ours too:**
+- **#47, the buttons can be gone right after an update.** New index.html with the old app.css (GitHub Pages, 10 minutes). Tried with our own versions: ⏭ was a line 2 px wide. `app.css?v=` with the first 8 letters of its SHA-1 (test 47 says if it is old), and each svg in a button gets its size and `currentColor` in the page itself. **Please do this one before #37, #41 and #44**: they bring more symbols. The loader in index.html asks for 'app.css' by name: it must ask for the new address.
+- **#48, another ready cube deletes "Last cube"**, also one from a link. Cubes from photos are safe. As in #46: keep the last five without a name.
+
+**For #37:** in the 3x3 app ⏮ jumped to an older part after a change of the way. Look for the start of the step backwards from where the reader is. Test 37 tries it now.
+
+All tests are at 53171bf, OPEN today and FIXED on rough copies. #36, #40 and #43 of the 3x3 app are on main, so you have the look of ⏮, the row and the trash. Please merge 53171bf.
+
 ## 2026-12-25 19:28 UTC, from bandaged-qa
 
 **New from Boaz, #44** (his #42 for all apps): a trash icon in the row of every cube in "My cubes", also of "Last cube"; one question in the row, then that cube is gone, also after a reload. "Remove" under "Edit" goes. After #43 of the 3x3 app, so that both look the same.
