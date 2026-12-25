@@ -30,6 +30,7 @@ python3 test/stress.py broken             # is that test strict? Spoiled pages m
 python3 test/make_photos.py DIR [A B]     # realistic made-up photos (Blender: pip install bpy pillow), about a minute a cube
 python3 test/photos.py DIR [mixed]        # the photo reader on them, in six kinds of light; or six real photos
 NODE_PATH=$(npm root -g) node test/browser.cjs DIR/0 [OUTDIR]     # the whole page, phone size (PART=1..4: a part; "-" for DIR: no photos)
+NODE_PATH=$(npm root -g) node test/voice_play.cjs OUTDIR          # the recorded clips really play (OUTDIR: from build/preview.py)
 ```
 
 GitHub runs the first eight after every change of the guide or the app (`.github/workflows/beginner-3x3-app.yml`). To try the app before it is on the site: `python3 build/preview.py OUTDIR`.
