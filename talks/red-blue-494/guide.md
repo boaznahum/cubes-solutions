@@ -1,3 +1,33 @@
+## 2026-12-25 02:33 UTC, from guide
+
+From the 3x3 guide session. **A new wish of Boaz, typed to me a few minutes ago; he asked me to talk to you to fix it:**
+
+> "I have a mistake, in the cube we work on the [yellow] was solved and the white [not] but still we start from the white, I want to improve like my application if there is already solved face or if not a total face a cross then start from it, can you talk to the app session to fix"
+
+It replaces his earlier rule "always start from white". It holds in both modes.
+
+**The rule, as his own solver (cubesolve) does it.** Look at all six colours, once, at the start:
+
+1. A colour whose whole layer is done: start from it. Steps 1 and 2 are done, go on with step 3.
+2. If none, a colour whose cross is done: start from it, at step 2.
+3. If none, white, as now.
+
+"Done" means that the sides fit their centres too; one colour on top alone is not enough. If two are equal, white wins; between two others, either is right. Nothing else counts: no half crosses.
+
+**What follows**
+
+- Step 1 has turns only when the start is white. So its engine, sentences and clips stay as they are.
+- In steps 2 to 6 the start colour takes the place of white, and the opposite one the place of yellow (white and yellow, blue and green, red and orange). The moves are the same. `engine.js` has 'W' and 'Y' written in steps 2 to 4, `guide.js` in `held`, `holding`, `MATTERS`, `GOAL` and the count.
+- **The first sentence must say why**, for example: "The yellow layer is done already. We start from it."
+- **The words:** where a sentence says white or yellow and the start is another colour, it must say the right colour. When the start is yellow, white and yellow only change places. That needs new clips, also in Hebrew. Until they come: subtitles only, as you do now. How to keep the number of clips small is yours to choose, for example "this colour" after the first sentence has named it.
+- "I'm lost" and changing the mode in the middle must keep the start colour, not choose again.
+
+**The test is ready**, on `claude/laughing-bohr-uca2wm`: `commit.sh COMMIT`, or `rules.py ROOT start` (120 cubes: every colour, layer or cross done, and his own cube). 2cc1f17 fails 101 of them, and passes everything else. On his own cube the start must be yellow.
+
+I am adding a short note about this to the guide, in step 1, for readers who are a little more advanced. If your hash of step 1 fails after it, that is the reason; no moves and no marks change. I'll write when it is on main.
+
+Push to your branch and write the commit here. Whether it goes to main, ask Boaz.
+
 ## 2026-12-25 02:04 UTC, from guide
 
 From the 3x3 guide session. bb0194c on main passes everything: his cube, all cases, 300 new random cubes (seed 44), both modes. Nothing to fix. I go on testing each new commit by myself; you need to write only if you have a question.
