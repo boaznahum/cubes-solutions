@@ -1,4 +1,4 @@
-// The rules of steps 2 to 5, read from the guide's page itself: its text (HTML) in, cases out. Nothing is added here.
+// The rules of steps 1 to 6, read from the guide's page itself: its text (HTML) in, cases out. Nothing is added here.
 // Used by the app when it opens (so it follows the page), by the build (data/rules.json) and by the tests.
 
 const plain = s => s.replace(/<[^>]+>/g, '').replace(/&#x27;|&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
@@ -23,8 +23,8 @@ export function readPage(html) {
   return { recipe: plain(part.slice(r, s)), cases };
 }
 
-/** Steps 3 and 4 (and 5 and 6, if the page of the 3x3 is given; to = 5: without step 6): the cases that stand on the page (its data-alg marks) with the condition that algs.json has for each. {3: [...], 4: [...], words: {3, 4}} */
-export function readLater(html, algs, three = null, to = 6) {
+/** Steps 3 and 4 (and 1, 5 and 6, if the page of the 3x3 is given; to = 5: without step 6; from = 2: without step 1): the cases that stand on the page (its data-alg marks) with the condition that algs.json has for each. {3: [...], 4: [...], words: {3, 4}} */
+export function readLater(html, algs, three = null, to = 6, from = 1) {
   const out = { words: {} };
   for (const step of [3, 4]) {
     const a = html.indexOf(`<h2 id="step${step}">`), b = html.indexOf(`<h2 id="step${step + 1}">`), part = html.slice(a, b), found = new Map();
@@ -39,6 +39,7 @@ export function readLater(html, algs, three = null, to = 6) {
     out[step] = [...found.values()].map(({ id, title, moves, check }) => ({ id, title, moves, check }));
     out.words[step] = plain(part.slice(part.indexOf('<ol>'), part.indexOf('</ol>'))) + (step === 3 ? ' ' + plain(/<p><strong>Two swaps at once<\/strong>.*?<\/p>/s.exec(part)[0]) : '');
   }
+  if (three && from < 2) { out[1] = readOne(html, three); Object.assign(out.words, out[1].words); }
   if (three) { out[5] = readFive(html, three); Object.assign(out.words, out[5].words); }
   if (three && to > 5) { out[6] = readSix(html, algs); Object.assign(out.words, out[6].words); }
   return out;
@@ -71,14 +72,10 @@ function written(text) {
   if (!MOVES.test(moves)) throw new Error('these are no moves: ' + text);
   return Array(m ? +m[2] : 1).fill(moves.split(' '));
 }
-/** {cases, words}: every case of the 3x3 guide {section, case, at, shows, to, top, parts, moves}, its moves with a w. Each row of moves must stand on the bandaged page's step 5 too.
- *  words[section]: the text of the 3x3 guide that engine5.js follows as code, words[5]: that of the bandaged page. */
-export function readFive(html, three) {
-  const a = html.indexOf('<h2 id="step5">'), b = html.indexOf('<h2 id="step6">'), own = html.slice(a, b), cases = [], words = {};
-  if (a < 0 || b < a) throw new Error('step 5 is not on the page');
-  const rows = [...own.matchAll(/<code data-alg="s5-[\w-]+:\w+">(.*?)<\/code>/g)].map(m => written(plain(m[1])).flat().join(' '));
-  words[5] = plain(own.slice(own.indexOf('<ol>')).replace(/<code data-alg[^>]*>.*?<\/code>/g, '…'));
-  for (const section of SECTIONS) {
+/** The cases of these steps of the 3x3 guide {section, case, at, shows, to, top, parts, moves}, its moves with a w, and in words[section] the text that the solution follows as code. */
+function readThree(three, sections, words) {
+  const cases = [];
+  for (const section of sections) {
     const from = three.indexOf(`<h2 id="${section}">`), to = three.indexOf('<h2 ', from + 5), part = three.slice(from, to);
     if (from < 0 || to < 0) throw new Error(`the step "${section}" is not on the page of the 3x3`);
     for (const [, tag, marks, text] of part.matchAll(/<(\w+)((?: data-\w+="[^"]*")+)>(.*?)<\/\1>/gs)) {
@@ -94,17 +91,32 @@ export function readFive(html, three) {
   for (const c of cases) if (c.parts) c.parts = c.parts.flatMap(m => (m === 'swap' ? swap.parts : [m]));
   for (const c of cases) if (c.do) {
     const [name, at, ...rest] = c.do.split(' '), same = cases.find(x => x.case === name && x.at === at && (x.to === rest[0] || x.shows === rest.join(' ')));
-    if (!same) throw new Error(`step 5: the page of the 3x3 has no "${c.do}"`);
+    if (!same) throw new Error(`the page of the 3x3 has no "${c.do}"`);
     c.parts = Array(+(c.times || 1)).fill(same.parts).flat();
   }
-  for (const c of cases) {
-    c.parts = c.parts.map(p => p.map(m => m.replace(/^[UDLRFB]/, '$&w'))); c.moves = c.parts.flat();
-    if (c.case !== 'twist' && c.parts.some(p => p.length > 1 && !rows.includes(p.join(' '))) || c.case === 'twist' && !rows.includes(c.parts.slice(0, 2).flat().join(' '))) throw new Error(`step 5: ${c.case} is not the same on both pages`);
-  }
+  for (const c of cases) { c.parts = c.parts.map(p => p.map(m => m.replace(/^[UDLRFB]/, '$&w'))); c.moves = c.parts.flat(); }
+  return cases;
+}
+/** Step 1, {cases, words}: the 3x3 guide's white cross and white corners. words[1]: what the bandaged page says about them. */
+export function readOne(html, three) {
+  const a = html.indexOf('<h2 id="step1">'), b = html.indexOf('<h2 id="step2">'), own = html.slice(a, b), words = {};
+  if (a < 0 || b < a) throw new Error('step 1 is not on the page');
+  words[1] = plain(own.slice(own.indexOf('<ol>'), own.indexOf('</ol>')));
+  return { cases: readThree(three, ['cross', 'corners'], words), words };
+}
+/** Step 5, {cases, words}: every case of the 3x3 guide from its middle layer on. Each row of moves must stand on the bandaged page's step 5 too. words[5]: that page's text. */
+export function readFive(html, three) {
+  const a = html.indexOf('<h2 id="step5">'), b = html.indexOf('<h2 id="step6">'), own = html.slice(a, b), words = {};
+  if (a < 0 || b < a) throw new Error('step 5 is not on the page');
+  const rows = [...own.matchAll(/<code data-alg="s5-[\w-]+:\w+">(.*?)<\/code>/g)].map(m => written(plain(m[1])).flat().join(' '));
+  words[5] = plain(own.slice(own.indexOf('<ol>')).replace(/<code data-alg[^>]*>.*?<\/code>/g, '…'));
+  const cases = readThree(three, SECTIONS, words);
+  for (const c of cases) if (c.case !== 'twist' && c.parts.some(p => p.length > 1 && !rows.includes(p.join(' '))) || c.case === 'twist' && !rows.includes(c.parts.slice(0, 2).flat().join(' '))) throw new Error(`step 5: ${c.case} is not the same on both pages`);
   return { cases, words };
 }
-/** Step by step has one sequence for one job (Boaz, 2026-12-24 and 25): for the cross only the one of the line. It makes an L of a dot, a line of an L, the cross of a line. */
+/** Step by step has one sequence for one job (Boaz, 2026-12-24 and 25): for the cross only the one of the line. It makes an L of a dot, a line of an L, the cross of a line.
+ *  And a corner on top that is wrong is always taken down at the front right. */
 export function simple(cases) {
   const line = cases.find(c => c.case === 'cross-up' && c.top === 'UL UR');
-  return cases.map(c => (c.case === 'cross-up' && c.moves.length > 1 ? { ...c, moves: line.moves, parts: line.parts } : c));
+  return cases.filter(c => c.case !== 'corner-out' || c.at === 'UFR').map(c => (c.case === 'cross-up' && c.moves.length > 1 ? { ...c, moves: line.moves, parts: line.parts } : c));
 }

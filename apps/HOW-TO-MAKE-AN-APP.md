@@ -44,19 +44,22 @@ Boaz, 2026-12-25: one common page "with all features", instructions, "issues his
 | --- | --- | --- |
 | **The first screen** | | |
 | "Take a photo" opens the camera (`capture="environment"`), only on phones; "Add photos" opens the gallery; the page counts how many are missing (#7, #12) | yes | yes |
-| All ways to start a cube, with photos and without, are in one row and one look: small buttons with the symbols that everybody knows (camera, gallery), a word below where it fits, on the screen without scrolling, also with photos there (Boaz: below them "the user don't see it"); "My cubes" is below the row (#39, #40, #41) | yes | #41 |
+| All ways to start a cube, with photos and without, are in one row and one look: small buttons with the symbols that everybody knows (camera, gallery), a word below where it fits, on the screen without scrolling, also with photos there (Boaz: below them "the user don't see it"); "My cubes" is below the row (#39, #40, #41) | yes | yes |
 | Ready cubes, from easy to the hardest, some that start late in the method; together they use every case | yes | yes |
 | "Scramble a cube": the moves to do on a solved cube, and "Another" | yes | todo |
 | "My cubes" with names, there also when the list is empty; the last cube (#5, #20) | yes | yes |
-| A trash icon in the row of every cube in "My cubes", with a name or without: it deletes this one, after one question in the row (#42, #43, #44) | yes | #44 |
-| Another cube, also one from a link, never deletes one: "My cubes" keeps the last five without a name too; the same cube again is no second row. The newest one from photos stays also after five others (#46, #48) | yes | #48 |
-| Right in the first minutes after an update too: new looks (CSS) with a new page, always. In the 3x3 app they are inside the page; or the address of `app.css` changes with its content, and each drawn symbol has its size and `currentColor` in the page itself (#45, #47) | yes | #47 |
+| "Which one is your cube?": when the photos fit more than one cube, the app never chooses: it shows them all, on one screen, and the reader taps theirs; it comes only then. Up to four cubes: all at once. More: first the yellow and the blue face together, each layout once, then the next two faces, until one cube is left (Boaz, 2026-12-25). Around each picture the squares that really touch the face, not the middle squares: with a turned layer they differ, and then the page warns (#53, #55, #57, #58, #59, #60, #64) | #58 | yes |
+| "Save" on the page "Is this your cube?", in the row with "Back to the photos" and "Yes, start": it opens the field for the name, OK and Cancel lead back, and a saved cube shows ✅ on the button; it is in "My cubes" also when it is never started (#50, #51, #52) | #51 | yes |
+| A trash icon in the row of every cube in "My cubes", with a name or without: it deletes this one, after one question in the row (#42, #43, #44) | yes | yes |
+| Another cube, also one from a link, never deletes one: "My cubes" keeps the last five without a name too; the same cube again is no second row. The newest one from photos stays also after five others (#46, #48) | yes | yes |
+| Right in the first minutes after an update too: new looks (CSS) with a new page, always. In the 3x3 app they are inside the page; or the address of `app.css` changes with its content, and each drawn symbol has its size and `currentColor` in the page itself (#45, #47) | yes | yes |
 | A link back to the guide, and a link to the app at the top of the guide, before the contents (#31) | yes | yes |
 | Hebrew, from right to left; the button עברית / English on the first screen, and עב / EN beside the speaker while solving, on the screen without scrolling. Not behind a secret address: hidden is `blocked`, not live (#4, #17) | yes | #17 |
 | **The photos** | | |
 | Six photos, any order, any way round; a face that isn't found: four dots on its corners | yes | yes |
 | "Is this your cube?" always; tap a wrong square and choose its colour (#16) | yes | yes |
 | Stickers in wrong places: said plainly, the squares framed, "Yes, start" off, and no good cube blamed (#6, #15) | yes | #15 |
+| Before "Yes, start" the app solves the cube once, silently, with a sand clock and "Analyzing your cube…". Cubes that can't be solved are not offered; if the reader's own can't be, the page says so, and there is no "Yes, start". Also when there is no doubt about the photos (#65, #66, #67) | #66 | #67 |
 | Squares that were hard to read have an orange frame, and the page asks to compare them | yes | yes |
 | No wrong square without a word: count the colours, every piece must exist (#27) | yes | yes |
 | A cube that can't be solved: say why, a flipped edge or a twisted corner | yes | todo |
@@ -65,9 +68,9 @@ Boaz, 2026-12-25: one common page "with all features", instructions, "issues his
 | **The guiding** | | |
 | Two ways: every step explained, or straight to what to do ("Advanced"); changed at any time | yes | yes |
 | Back, Pause, Next; Next is off while the app speaks or turns | yes | yes |
-| Fast forward: while a sequence plays, ">>" in the place of Next plays the rest of it at three times the speed, without the voice, to the end of the sequence, not of the step (#33, #34, #35) | yes | #35 |
+| Fast forward: while a sequence plays, ">>" in the place of Next plays the rest of it at three times the speed, without the voice, to the end of the sequence, not of the step (#33, #34, #35) | yes | yes |
 | A button straight to the next step, in the bar at the bottom right beside Next: only a symbol, drawn, at least 40 px (Boaz: at the top "this is hidden"); then "Your cube must look like this now." (#29, #30) | yes | yes |
-| A button back, the mirror of it at the other end of the same row, as in a music player: the first press goes to the start of the step, a second one within 2 seconds, or at the start already, to the previous step; no turns are played on the way. Five buttons in one row, each at least 40 px; Back and Pause become symbols where there is no space (#38, #36, #37) | yes | #37 |
+| A button back, the mirror of it at the other end of the same row, as in a music player: the first press goes to the start of the step, a second one within 2 seconds, or at the start already, to the previous step; no turns are played on the way. Five buttons in one row, each at least 40 px; Back and Pause become symbols where there is no space (#38, #36, #37) | yes | yes |
 | Advanced starts from what is done already; the beginner always at the same place | yes | yes |
 | How much of the step is done, "0 of 4 done" | yes | no: it says how many tiles are not in place yet |
 | Grey: what doesn't matter yet | yes | yes |
@@ -75,10 +78,10 @@ Boaz, 2026-12-25: one common page "with all features", instructions, "issues his
 | The line at the top says which step it is, and is never cut on a phone (#28) | yes | yes |
 | Orange outline on the piece that moves, from the first turn to the last; every piece that changes places has one (#3) | yes | yes |
 | Cyan outline on the place; it goes with the turns that carry it (#9) | yes | no: the slot's outline goes out before the moves |
-| Purple arrows before the first turn of a sequence, of a set-up move and of a turn of the whole cube; gone when it begins (#2, #3, #14) | yes | #14 |
+| Purple arrows before the first turn of a sequence, of a set-up move and of a turn of the whole cube; gone when it begins (#2, #3, #14, #63) | yes | #14 |
 | A place is named first, then its colour: "the top layer, the white one" (#1) | yes | no: yellow is always on top |
 | One way to do one job; the beginner turns the whole cube rather than use moves on the back (#10, #11) | yes | no: the cases of its guide are different |
-| Every step of the guide, from a full scramble to the solved cube (#22 to #26) | yes | #22 |
+| Every step of the guide, from a full scramble to the solved cube (#22 to #26) | yes | yes |
 | The cube never changes its size or place from step to step; each line of text keeps its height (#32) | yes | yes |
 | A cube drawn as in the realistic pictures, with floating hidden faces | yes | todo |
 | **The voice** | | |
@@ -233,6 +236,11 @@ Every issue of every app is named on this page; the check says which one is miss
 | #36, again | ⏮ passed over a part, only when the cube began with another colour and the way was changed | Tests started from ready cubes that all begin with white. Try those that begin with another colour too (`test/ways.mjs` of the 3x3 app) |
 | #45, #47 | Right after an update the buttons were gone: the new page came with the old style | The newest files are asked for, but GitHub itself may still send the old one. Test every push with old and new files mixed, light and dark |
 | #46, #48 | Another cube took the place of the last one, without a word | What the reader has begun is never thrown away by starting something else |
+| #61, #62 | After choosing photos the page looked stuck: "Reading photo 2 of 6" slid below the screen as the pictures came, and so did the error at the end | While the app works, something in view must say so, from the first moment to the last. Test what is inside the screen, not only what is on the page, with a slow phone and six real photos |
+| #64 | "Which one is your cube?" said "the blue face at the bottom" and meant the middle square, but the reader saw the tiles beside it, turned a quarter: he tapped a wrong cube, and a wrong cube can be solvable too | Name a side by what the reader sees next to the face. Warn when a layer is turned against the middles. Test such a page with turned layers |
+| #53, #55 | Right photos, but another cube: a face fits in more than one way round, and the app took the first | Real colours are not enough: count also what the puzzle can't have (here: a long tile without yellow). If more than one cube is still left, ask. Take only the different ways of a face, or doubles of one cube push the right one out. Test with a face photographed four ways round, also near the solved cube, and play real photos to the last step |
+| #49, #54, #56 | In the middle of a step "Advanced" showed another cube: the two ways have different turns, and the page went back to the start of the piece | What is played stays; the other way goes on from the cube in the hand. Test the change of the way in the middle of every step, and compare the cube, not only the step. It must be the cube in the hand, not one from before the last turns (#56) |
+| #60 | "Which one is your cube?" was empty: a new second place of a function got the number in the list from `map` | Test each page that comes up only sometimes, with a cube that brings it up: a solved cube after R |
 
 **What the QA learned:**
 

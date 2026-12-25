@@ -2,7 +2,8 @@
 way round), with the real cube's colours, a slanted camera, a colour cast, shadow, blur and noise. For
 tap_page_check.js.
 
-    python3 tap_page_photos.py OUTDIR 40        # <n>-<0..5>.jpg and cubes.json (the right answers)
+    python3 tap_page_photos.py OUTDIR 40             # <n>-<0..5>.jpg and cubes.json (the right answers)
+    python3 tap_page_photos.py OUTDIR 40 scrambled   # as they come from the scramble, step 1 not done either: for the app
 """
 import json
 import math
@@ -11,7 +12,7 @@ import os
 import random
 import sys
 
-OUT, COUNT = os.path.abspath(sys.argv[1]), int(sys.argv[2])
+OUT, COUNT, FULL = os.path.abspath(sys.argv[1]), int(sys.argv[2]), sys.argv[3:] == ["scrambled"]
 sys.argv = [sys.argv[0], os.devnull]
 import make  # noqa: E402
 import numpy as np  # noqa: E402
@@ -57,7 +58,8 @@ def shot(state, face, rnd, path):
 def one(i):
     r = V.Rec(T.make("full", 5, i))
     T.hold_by_centres(r)
-    V.beginner(r, ["cross", "corners"], T.yellow_ok)
+    if not FULL:
+        V.beginner(r, ["cross", "corners"], T.yellow_ok)
     at = {home: M.STICKERS[k] for k, home in enumerate(r.st)}        # home sticker -> where it is now
     answer = [[CELL[at[s]], NAME[c]] for p, _ in M.EDGE_TILES for s in M.PIECE_ST[p]
               for c in [M.FACE_OF[M.STICKERS[s][1]]] if c != "U"]
@@ -68,7 +70,8 @@ def one(i):
         faces[5] = faces[0]
     for k, f in enumerate(faces):
         shot(r.st, f, rnd, os.path.join(OUT, f"{i}-{k}.jpg"))
-    return {"wrong": twice, "answer": sorted(answer)}
+    colours = {CELL[at[s]]: {**NAME, "U": "Y", "D": "W"}[M.FACE_OF[M.STICKERS[s][1]]] for s in at}
+    return {"wrong": twice, "answer": sorted(answer), **({"colours": colours} if FULL else {})}
 
 
 if __name__ == "__main__":

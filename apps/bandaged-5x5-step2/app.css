@@ -1,17 +1,23 @@
 [hidden] { display: none !important; }
 main { max-width: 640px; }
 html[lang=he]:not(.ready) main { visibility: hidden; }     /* until the Hebrew words are in */
-button, .main-btn { font: inherit; border: 1px solid var(--line); background: var(--card); color: var(--fg); border-radius: 10px; padding: .75rem 1rem; min-height: 48px; cursor: pointer; }
-.go, .main-btn { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600; }
-@media (prefers-color-scheme: dark) { .go, .main-btn { color: #14181f; } }
-.main-btn { display: block; text-align: center; }
-.main-btn input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-.main-btn:focus-within, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+button, :where(#ways) label { font: inherit; border: 1px solid var(--line); background: var(--card); color: var(--fg); border-radius: 10px; padding: .75rem 1rem; min-height: 48px; cursor: pointer; }
+.go { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600; }
+@media (prefers-color-scheme: dark) { .go { color: #14181f; } }
+/* the ways to a cube: one row, one look, a symbol and a small word */
+#ways { display: flex; gap: .4rem; } #ways > * { flex: 1 1 0; min-width: 0; box-sizing: border-box; position: relative; display: grid; justify-items: center; align-content: center; gap: .15rem; padding: .4rem .1rem; min-height: 60px; font-size: .85rem; line-height: 1.2; white-space: nowrap; }
+#ways svg { width: 1.8rem; height: 1.8rem; color: var(--accent); } #ways input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+#ways label:focus-within, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .link { background: none; border: 0; padding: .3rem; min-height: 44px; color: var(--accent); text-decoration: underline; }
 .row { display: flex; gap: .6rem; margin: .8rem 0; } .row button { flex: 1; }
 .crumb { display: flex; justify-content: space-between; align-items: center; }
 #thumbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: .6rem; margin: 1rem 0; }
 #thumbs button { padding: 0; overflow: hidden; border-width: 3px; aspect-ratio: 3/4; position: relative; }
+#thumbs i { border: 2px dashed var(--line); border-radius: 10px; aspect-ratio: 3/4; }
+#problem:not(:empty) { position: sticky; bottom: 0; z-index: 1; margin: 0; padding: .7rem 0 calc(.7rem + env(safe-area-inset-bottom)); background: var(--bg); }
+#problem.busy { color: inherit; border-top: 4px solid; border-image: linear-gradient(90deg, var(--accent) var(--part), var(--line) 0) 1; }
+#problem.busy::before { content: ''; display: inline-block; width: 1em; height: 1em; margin-inline-end: .5em; box-sizing: border-box; border: 3px solid var(--accent); border-top-color: transparent; border-radius: 50%; vertical-align: -.12em; animation: turn 1s linear infinite; }
+@keyframes turn { to { transform: rotate(1turn); } }
 #thumbs button.bad { border-color: #d8312c; }
 #thumbs canvas { width: 100%; height: 100%; object-fit: cover; display: block; }
 #thumbs span { position: absolute; inset: auto 0 0 0; background: rgba(0,0,0,.7); color: #fff; font-size: .8rem; padding: .25rem; }
@@ -47,11 +53,14 @@ h2 .now { color: var(--accent); } h2 .seq { opacity: .35; }
 #lines li.head { padding-inline-start: .1rem; font-weight: 600; color: var(--muted); font-size: .95rem; }
 #where { margin: .4rem 0 0; height: 1.6rem; line-height: 1.6rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 #bar { position: sticky; bottom: 0; background: var(--bg); padding: .6rem 0 calc(.6rem + env(safe-area-inset-bottom)); margin: .4rem 0 0; }
-/* the button to the next step: a symbol beside Next, smaller than the others; where there is no next step its place stays empty, so that nothing moves */
-#bar button { padding-inline: .5rem; } #bar #skip { flex: none; width: 3rem; padding: 0; display: grid; place-items: center; } #bar #skip[hidden] { display: grid !important; visibility: hidden; } #skip svg { width: 1.6rem; fill: currentColor; } [dir=rtl] #skip svg { transform: scaleX(-1); }
-#photos .row { margin: 0; } #photos .row label { flex: 1; } @media not (pointer: coarse) { #camera { display: none; } }      /* a computer has no camera to open: there the button would be the same as the other one */
+/* symbols, so that Next has room for its word: to the start of the step, back, pause, Next, to the next step. Where there is no next step the place of the last one stays empty, so that nothing moves */
+#bar button { padding-inline: .3rem; } #bar :is(#first, #back, #pause, #skip) { flex: none; width: clamp(2.75rem, 12vw, 3.5rem); padding: 0; display: grid; place-items: center; position: relative; } #bar #skip[hidden] { display: grid !important; visibility: hidden; }
+#bar button > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }      /* the name, for a screen reader */
+#bar :disabled svg { opacity: .3; } [dir=rtl] #bar :is(#first, #back, #skip, #fast, #pause.on) svg { transform: scaleX(-1); }
+/* in the place of Next while a row of moves is played */
+#fast { display: grid; place-items: center; border-color: var(--accent); color: var(--accent); } #fast.on { background: var(--accent); color: var(--bg); }
+@media not (pointer: coarse) { #camera { display: none; } }      /* a computer has no camera to open: there the button would be the same as the other one */
 #mine { width: 100%; margin-top: .6rem; }
-#noPhotos { margin-top: 1.6rem; } #noPhotos h2 { font-size: 1.15rem; margin: 0; } #noPhotos p { margin: .3rem 0 .6rem; } #choose { width: 100%; }
 #list, #mineList { display: grid; gap: .6rem; margin: 1rem 0; } #list button, .pick { display: flex; gap: .8rem; align-items: center; text-align: start; padding: .5rem .7rem; }
 #list canvas, .pick canvas { width: 104px; flex: none; } #list span, .pick span { display: block; } #list button > span, .pick > span { flex: 1; min-width: 0; } #list button > span > span, .pick > span > span { color: var(--muted); font-size: .9rem; }
 .chips { margin-top: .25rem; } .chips i { display: inline-block; font-style: normal; color: #fff; padding: .05rem .5rem; margin-block: 0 .2rem; margin-inline: 0 .3rem; border-radius: 6px; }
@@ -72,7 +81,14 @@ main.guiding { padding-top: .3rem; } .guiding .crumb { margin: 0; } .guiding .wa
 }
 #palette { margin-top: .5rem; display: flex; gap: .4rem; justify-content: center; } #palette[hidden] { display: none; } #palette button { width: 46px; height: 46px; min-height: 0; padding: 0; border: 2px solid var(--line); }
 #palette [aria-pressed=true] { outline: 3px solid var(--accent); outline-offset: 2px; }
+#which h2 { border: 0; margin: .3rem 0; padding: 0; } #which p { margin: .3rem 0; } #which .row { margin: .5rem 0; }
+#faces { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; width: min(100%, 460px, 100vh - 17rem); margin: .5rem auto; } #faces button { padding: 0; } #faces canvas { display: block; width: 100%; aspect-ratio: 1; }
 #warn span { display: block; } #warn span + span { margin-top: .4rem; } #checkCube { cursor: pointer; }
+/* three in one row, also on a small phone; the tick: this cube is in "My cubes" */
+#check .row button { padding: .35rem .3rem; min-width: 0; line-height: 1.2; flex: 1 1 0; } #check .row #save { flex-grow: .8; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .1rem .3rem; } #save svg { width: 1.35rem; height: 1.35rem; color: #1f8a4c; } #check .naming { margin: .8rem 0; }
 #warn.good { color: #1f8a4c; } @media (prefers-color-scheme: dark) { #warn.good { color: #6cc48f; } }
-.own { display: flex; align-items: center; gap: .3rem; } .own .pick { flex: 1; min-width: 0; overflow-wrap: anywhere; } #library h2 { border: 0; margin: .3rem 0; padding: 0; }
+#mineList canvas { width: 84px; } @media (max-width: 359px) { #mineList canvas { width: 60px; } #mineList .pick { padding: .4rem; gap: .5rem; } }
+.own { display: flex; align-items: center; gap: .3rem; } .own .pick { flex: 1; min-width: 0; overflow-wrap: anywhere; } .own .link { flex: none; width: 44px; padding: 0; display: grid; place-items: center; }
+.own p { flex: 1; min-width: 0; margin: 0; overflow-wrap: anywhere; } .own p b { display: block; text-align: match-parent; } .own p ~ button { flex: none; padding-inline: .7rem; }
+ #library h2 { border: 0; margin: .3rem 0; padding: 0; }
 .naming { display: flex; flex-wrap: wrap; gap: .5rem; width: 100%; } .naming input { font: inherit; font-size: max(1rem, 16px); flex: 1 1 100%; min-width: 0; min-height: 48px; padding: .5rem .8rem; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--fg); } .naming button { flex: 1; }

@@ -1,10 +1,12 @@
-# Bandaged 5x5, steps 2 to 6: guided
+# Bandaged 5x5: guided
 
-A web page: six photos of the cube in, then it guides through steps 2 to 6 of the guide, to the solved cube, with pictures, voice and subtitles. All of it runs in the browser: no server, no AI, the photos never leave the phone. How and why: `PLAN.md`. The plan for all steps of the guide: `PLAN-ALL-STEPS.md`.
+A web page: six photos of the cube in, then it guides through the steps of the guide, 1 to 6, from wherever the cube is, to the solved cube, with pictures, voice and subtitles. All of it runs in the browser: no server, no AI, the photos never leave the phone. How and why: `PLAN.md`. The plan for all steps of the guide: `PLAN-ALL-STEPS.md`.
 
 | File | What it does |
 | --- | --- |
 | `src/engine.js` | **the solution**: the guide's recipe and nothing else. The app and the stress test both use it |
+| `src/engine1.js` | **the solution of step 1**: the beginner 3x3 guide's cross and corners, yellow for white, every letter with a w |
+| `src/guide1.js`, `src/he1.js` | step 1 for the reader, and its Hebrew. The cross turn by turn, each with its reason |
 | `src/engine34.js` | **the solution of steps 3 and 4**, in the same way: it sees only colours, never a cube |
 | `src/engine5.js` | **the solution of step 5**: the beginner 3x3 guide from its middle layer on, every letter with a w |
 | `src/engine6.js` | **the solution of step 6** (6a, 6b with its parity, 6c), from the page's cases and `algs.json` |
@@ -16,16 +18,27 @@ A web page: six photos of the cube in, then it guides through steps 2 to 6 of th
 | `src/guide34.js` | the same for steps 3 and 4. A case is explained move by move the first time, then its moves flow |
 | `src/guide5.js`, `src/he5.js` | step 5, and its Hebrew. `pale`: the squares that don't matter now are drawn pale (`isPale`, used by `draw.js`) |
 | `src/guide6.js`, `src/he6.js` | step 6, and its Hebrew; `pale6`: the pale squares of 6a and 6b |
-| `src/mine.js` | "My cubes": what is kept in the browser. Every cube from photos is in the list; a ready one when it gets a name |
+| `src/mine.js` | "My cubes": what is kept in the browser. Every cube from photos or with a name stays in the list; of the other ready ones the last five |
 | `src/words.js`, `src/he.js` | the language: the code has its texts in English, and `he.js` has the Hebrew of each. The button עברית / English changes it, also while solving, and the choice is kept. On the first screen it is a word, while solving עב / EN beside the speaker. `?lang=he` opens the page in Hebrew at once |
+| `src/apart.js` | step 4, "Elsewhere on the front": the guide's short row apart: the setup, the case, the undo (#63) |
+| `src/arrows.js` | the purple arrows before a turn (#14). A turn before a case gets one by itself (`app.js`); a case has `arrows` in its `acts` |
 | `src/draw.js`, `src/voice.js`, `src/app.js` | the drawing, the voice, the page |
 | `cubes.json`, `src/bank.js` | the ready cubes to choose from (made by `build/bank.py`: add a cube there); the app solves them live |
 | `voice/sentences.txt` | every sentence, for the recorded voice (made by `build/voice_list.mjs`). A sentence without a clip is only a subtitle, never the phone's own voice, so make the clips before an update. Clips that aren't used any more stay for one update. Hebrew: `voice/he/`, the same way (`node build/voice_list.mjs he`) |
+
+## The buttons of the guiding page
+
+- One row: to the start of the step (again, or at the start: the step before), back, pause, **Next**, to the next step. All but Next are symbols; the name of each is there for a screen reader (`#pause span` has the word that a tap does now).
+- While a row of moves is played, `>>` (`#fast`) stands in the place of Next: the rest of the row at three times the speed, silent, to its end.
+- `test/buttons.cjs` makes pictures of them, of the first screen and of "My cubes".
 
 ## A reload
 
 - **A reload goes on with the cube,** at the same step, and waits for Next. The address carries it after `#` (`cube=`), so it works also where the browser keeps nothing. That part of an address is not sent to the server. Opened again without it: the first screen, with "Go on with your last cube".
 - **After a push** a browser may still hold old files (GitHub Pages: 10 minutes), and old and new ones together don't start: no button, so the cube looked forgotten. `index.html` first asks for the newest of each file, then starts the app. A new file in `src/` must be imported as `from './name.js'`, or the loader doesn't see it (`test/update.cjs` tells).
+- "Which one is your cube?" comes before it when the photos fit more than one cube (`fits` in `src/assemble.js`): one face at a time, at most four pictures. The app never chooses.
+- "Advanced" and "Step by step" in the middle of a case: if it has been turned already, the case is finished as it began, and the other way begins with the next one. The cube on the page is always the one in the hand.
+- "Save" on "Is this your cube?" puts the cube in "My cubes" before it is started. A colour put right afterwards changes that cube, it doesn't make a second one.
 - Kept in the browser (`src/mine.js`): `bandaged-step2`, the last cube, and `bandaged-step2-cubes`, the list of "My cubes". A change of what is stored must still open a cube of the version before.
 
 ## Tests
@@ -33,11 +46,15 @@ A web page: six photos of the cube in, then it guides through steps 2 to 6 of th
 ```
 node test/page.mjs                        # does the app still follow the guide?
 node test/lost.mjs                        # "I'm lost": from every look it offers, the rest leads to the end
+node test/ways.mjs                        # the way changed in the middle of a solve: what was played stays, and the rest starts from the same cube
+NODE_PATH=$(npm root -g) node test/ways.cjs [live]                       # the same, as a reader does it, also after a reload
 node test/hebrew.mjs                      # is there Hebrew for every text, and can every sentence be spoken?
 node test/bank.mjs                        # the ready cubes: solved, and together they use every case
 python3 test/cube_model.py                # the app's cube = the guide's model.py
 python3 test/stress.py SEED N OUT.txt     # the solution on N random cubes; a referee checks after every case (big runs: the watcher)
 python3 test/stress.py broken             # is that test strict? Spoiled pages must be caught
+python3 test/stress1.py SEED N OUT.txt    # the same for step 1, from full scrambles, and `broken` too
+python3 build/bank.py later SEED N 0 | node test/words1.mjs   # step 1: is every sentence true for the cube at that moment? `broken`: is that check strict?
 python3 test/stress34.py SEED N OUT.txt   # the same for steps 3 and 4, and `broken` too
 python3 test/stress5.py SEED N OUT.txt    # the same for step 5, and `broken` too
 python3 test/stress6.py SEED N OUT.txt    # the same for step 6, and `broken` too
@@ -46,16 +63,19 @@ python3 test/photos.py DIR sets            # AFTER EVERY CHANGE of the photo rea
 python3 test/photos.py DIR or six photos  # the photo reader on made-up photos (DIR: from tools/bandaged-5x5/video/tap_page_photos.py), or what it reads in six photos
 node test/stickers.mjs DIR/faces.json [N] # stickers in wrong places: what the page says, and is a good cube blamed? (faces.json: photos.py DIR sets writes it)
 node test/squares.mjs DIR/faces.json [N]  # how often is one of the 150 squares wrong, in which light, and does the page notice?
+node test/ways_round.mjs [N]              # six photos, each any way round: is the one real cube put together? Also how often the photos fit more than one cube
 NODE_PATH=$(npm root -g) node test/browser.cjs [OUTDIR] [six photos]     # the whole page, phone size (PART=1..6: a part)
 NODE_PATH=$(npm root -g) node test/hebrew.cjs [OUTDIR]                   # the page in Hebrew: right to left, no English left, the moves not turned round
 NODE_PATH=$(npm root -g) node test/update.cjs [COMMIT]                   # after a push: a browser with the old files still starts, with the cube at the same step
 NODE_PATH=$(npm root -g) node test/live.cjs [here] [OUTDIR]              # the page on the site, on four screens: opens, fits, survives quick taps and three reloads
-NODE_PATH=$(npm root -g) node test/steps.cjs [live] [OUTDIR]             # every ready cube to its end, both ways; a reload and "I'm lost" in steps 3 and 4; small screens
+NODE_PATH=$(npm root -g) node test/steps.cjs [live] [OUTDIR]             # every ready cube to its end, both ways; a reload and "I'm lost"; small screens. PART=1, 2, 3 for a part
 NODE_PATH=$(npm root -g) node test/photo_sets.cjs DIR [live]             # the sets of photos through the whole page
 NODE_PATH=$(npm root -g) node test/comments.cjs [live] [issues] [N ...]  # Boaz's comments (the GitHub issues): FIXED or OPEN, one test for each issue
 NODE_PATH=$(npm root -g) python3 test/crude_fixes.py [N ...]             # can those tests say FIXED? On copies of the app with a crude fix
 NODE_PATH=$(npm root -g) node test/sound.cjs [OUTDIR]                    # the speaker: off at once, the step goes on, the choice holds; the camera button on phones; who sees the language button
 NODE_PATH=$(npm root -g) node test/mend.cjs [OUTDIR]                     # "Is this your cube?": a wrong square is put right with a tap, also from step 4; all 150 squares on the smallest phone
+NODE_PATH=$(npm root -g) node test/which.cjs [OUT.png]                   # "Which one is your cube?": the right cube starts, also with a square read wrong and with two such faces
+NODE_PATH=$(npm root -g) node test/save_shots.cjs OUT.png                # pictures of "Save" on "Is this your cube?", English and Hebrew
 NODE_PATH=$(npm root -g) node test/heights.cjs                            # the cube never moves: every title and sentence, on eight screens, in both languages
 NODE_PATH=$(npm root -g) node test/mine.cjs [OUTDIR]                     # "My cubes": names, removing, the same cube twice, a colour put right, nothing kept, damaged data
 NODE_PATH=$(npm root -g) node test/skip.cjs [OUTDIR]                     # the button straight to the next step, five screens; the line it stands on is never cut
@@ -115,6 +135,8 @@ A new set of his: add what each photo shows, read by eye, to `SETS` in `test/rea
 - In part 2 of 6b, `src/guide6.js` plays a case in three parts: three moves, the moves of a part 1 case, the three moves back. `test/page.mjs` checks that every case there is built like that.
 
 To see the work: `build/words.mjs` prints the guiding of a cube as text, `test/look.cjs` makes pictures of its screens.
+
+**After each change of `app.css`:** `python3 build/stamp.py`. It writes the number of the file into the page's link, so that a new page never gets the old looks. A new symbol in a button has its width, height and `currentColor` in the page itself, for the same reason.
 
 `python3 build/preview.py OUTDIR` makes a copy that stands alone, for a private artifact.
 

@@ -1,5 +1,5 @@
 """A copy of the app that stands alone, to try it as a private artifact before it is on the site.   python3 build/preview.py OUTDIR
-The guide's steps 2 to 6 and the site's style are packed in (a copy: it does not follow the guide); the clips become .mp3, all in voice/index.json."""
+The guide's steps 1 to 6 and the site's style are packed in (a copy: it does not follow the guide); the clips become .mp3, all in voice/index.json."""
 import base64, json, os, shutil, subprocess, sys  # noqa: E401
 APP = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GUIDES, OUT, SITE = os.path.join(APP, "../../guides"), os.path.abspath(sys.argv[1]), "https://boaznahum.github.io/cubes-solutions/guides/"

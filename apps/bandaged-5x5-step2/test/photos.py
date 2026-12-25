@@ -92,10 +92,10 @@ if len(sys.argv) == 2:
     good = [n for n, c in enumerate(cubes) if not c["wrong"]]
     with ThreadPoolExecutor(os.cpu_count()) as pool:
         for n, r in zip(good, pool.map(lambda n: read([os.path.join(d, f"{n}-{i}.jpg") for i in range(6)]), good)):
-            ok = sorted(r.get("wing") or []) == sorted(cubes[n]["answer"])
+            ok = sorted(r.get("wing") or []) == sorted(cubes[n]["answer"]) and cubes[n].get("colours", r.get("colours")) == r.get("colours")      # (colours: a full scramble, where every square matters)
             right += ok
             if not ok:
-                told = not all(r["sure"]) or r.get("error") or r.get("badTiles")       # does the page tell the reader?
+                told = not all(r["sure"]) or r.get("error") or r.get("badTiles") or "colours" in cubes[n] and r.get("bad")       # does the page tell the reader?
                 silent += not told
                 print("cube", n, "the page asks for help" if told else "WRONG AND NOT NOTICED", {k: r.get(k) for k in ("sure", "error", "bad", "badTiles")})
     print(f"{right} of {len(good)} cubes read right, {silent} wrong without the page noticing")

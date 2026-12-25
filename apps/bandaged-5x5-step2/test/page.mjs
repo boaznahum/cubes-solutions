@@ -1,5 +1,6 @@
 // Does the app still follow the guide?  node test/page.mjs
 import fs from 'node:fs';
+import { createHash } from 'node:crypto';
 import { readLater, readPage } from '../src/page.js';
 import { KNOWN, KNOWN34, mark } from '../src/recipe.js';
 import { COLOURS } from '../src/engine.js';
@@ -36,5 +37,7 @@ cases.forEach((c, i) => {
   }
 });
 if (cases.some((c, i) => i && COLOURS.indexOf(c.colour) < COLOURS.indexOf(cases[i - 1].colour))) bad.push('the colours are not in the order green, blue, grey');
+// the address of the looks has the number of the file: a new page never gets the old looks
+{ const app = f => fs.readFileSync(new URL('../' + f, import.meta.url)), v = createHash('sha1').update(app('app.css')).digest('hex').slice(0, 8); if (!app('index.html').includes(`href="app.css?v=${v}"`)) bad.push('app.css has changed: run python3 build/stamp.py'); }
 console.log(bad.length ? bad.join('\n') : `${cases.length} cases, ${later[3].length} of step 3 ${later[4].length} of step 4, ${later[5].cases.length} of step 5, ${['6a', '6b', '6c'].map(n => later[6][n].length).join(' + ')} of step 6, the recipes' words are the known ones`);
 process.exit(bad.length ? 1 : 0);

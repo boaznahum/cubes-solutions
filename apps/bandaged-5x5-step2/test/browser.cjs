@@ -1,7 +1,7 @@
 // The whole page in a phone-size browser.  NODE_PATH=$(npm root -g) node test/browser.cjs [OUTDIR for pictures] [six photos, JPG]
 // A ready cube goes to the end in both ways, and voice and turns come one after the other; with photos: they are read, checked by the reader, and guided to the end.
 const { chromium, devices } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path');
-// PART=1..6: only that part, so that they can run at the same time (4: the photos, 5: clips that are missing or fail, 6: steps 3 and 4). APP=DIR: another copy of the page (build/preview.py).
+// PART=1..7: only that part, so that they can run at the same time (4: the photos, 5: clips that are missing or fail, 6: steps 3 and 4, 7: steps 5 and 6, and a guide that can't be read). APP=DIR: another copy of the page (build/preview.py).
 const own = path.join(__dirname, '..'), APP = process.env.APP || own, root = APP === own ? path.join(own, '../..') : APP, [out, ...photos] = process.argv.slice(2), TYPE = { html: 'text/html', js: 'text/javascript', css: 'text/css', svg: 'image/svg+xml', json: 'application/json' };
 const server = http.createServer((q, r) => {
   let f = path.join(root, decodeURIComponent(q.url.split('?')[0])); if (f.endsWith('/')) f += 'index.html';
@@ -94,10 +94,10 @@ const server = http.createServer((q, r) => {
     const kept = await p.evaluate(() => JSON.parse(localStorage.getItem('bandaged-step2'))); if (kept.at !== 0 || JSON.stringify(kept.colours) !== JSON.stringify(first)) errors.push('start again');
     await p.click('#restart'); const last = await p.evaluate(async () => (await (await fetch('cubes.json')).json()).findIndex(c => c.name.startsWith('The hardest'))); await choose(last); await end('the hardest ready cube, step by step');
   }
-  if (await part('6')) {
+  for (const half of ['6', '7']) if (await part(half)) {
     // steps 3 to 6: a cube that starts there; the piece and its place are outlined, a case is explained once and flows after that
     const names = await p.evaluate(async () => (await (await fetch('cubes.json')).json()).map(c => c.name)), wait = async ms => { await p.waitForFunction(() => document.querySelector('#pause').textContent === 'Repeat', null, { timeout: 90000 }); await p.waitForTimeout(ms); };
-    for (const [name, first] of [['Step 3: four times', 'Step 3'], ['Step 4: all seven cases', 'Step 4'], ['Step 5: nearly every case', 'Step 5'], ['Step 6: with two swapped halves', 'Step 6']]) {
+    for (const [name, first] of [['Step 3: four times', 'Step 3'], ['Step 4: all seven cases', 'Step 4'], ['Step 5: nearly every case', 'Step 5'], ['Step 6: with two swapped halves', 'Step 6']].filter(([, s]) => (s < 'Step 5') === (half === '6'))) {
       const n = first.slice(-1); await choose(names.indexOf(name)); await next(); if (await p.textContent('#title') !== first) errors.push(`${name} starts with ${await p.textContent('#title')}`);
       await wait(100); await shot(`E-step${n}-start`); const big = {}; let k = 0;
       while (await p.textContent('#title') !== `Step ${n} is done`) {
@@ -106,9 +106,10 @@ const server = http.createServer((q, r) => {
         if (b) big[t] = (big[t] || 0) + 1; else if (k < 4 && /^(Turn|Hold)/.test(await p.textContent('#title'))) { await wait(200); await shot(`E-step${n}-piece`); }
         if (b && !big.shot) { big.shot = 1; await p.waitForTimeout(3200); await shot(`E-step${n}-move`); }
       }
-      delete big.shot; console.log(`${name}: ${JSON.stringify(big)}`); if (Object.keys(big).length < ({ 3: 4, 4: 7, 5: 0, 6: 0 })[n]) errors.push(`${name}: its cases`);
+      delete big.shot; console.log(`${name}: ${JSON.stringify(big)}`); if (Object.keys(big).length < ({ 3: 4, 4: 6, 5: 0, 6: 0 })[n]) errors.push(`${name}: its cases`);      // step 4: its four cases, a setup and an undo
       if (n > 3) await shot(`E-step${n}-done`); await p.click('#restart');
     }
+    if (half === '6') continue;
     // a small square that was read wrong: step 4 says so and stops
     await p.route('**/cubes.json', async r => { const l = await (await r.fetch()).json(), c = l.find(x => x.name === 'Step 4: only three pieces'), i = [...c.colours].findIndex((x, k) => x === 'Y' && k > 30 && k < 125); c.colours = c.colours.slice(0, i) + 'W' + c.colours.slice(i + 1); await r.fulfill({ json: l }); });
     await p.goto(url); await choose(names.indexOf('Step 4: only three pieces')); await next(); await next(); const stop = await p.textContent('#title'); console.log('a square read wrong:', stop); if (stop !== 'Some squares are not right' || !(await p.locator('#next').isDisabled())) errors.push('a square read wrong: ' + stop);
