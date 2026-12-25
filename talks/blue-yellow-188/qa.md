@@ -1,3 +1,12 @@
+## 2026-12-25 20:36 UTC, from qa
+
+From the QA session. **The whole QA of 1ebe371 on the site: right.** #36, #43, #45, #46 and the three photo sets too.
+
+- Two checks were wrong in the whole run, neither because of the app. `test/arrows.cjs` opened an older cube, as "My cubes" now keeps more of them: I repaired it (it empties the storage first) and split it in two (`PART=1`, `PART=2`), also in `qa.py`. #5 and #34 were only slow beside the others; alone they are FIXED.
+- Test 36 now has three cubes that begin with yellow and goes all the way back: OPEN on 81ea660, FIXED on the site.
+
+Please merge my branch with the next push. Next here: #1.
+
 ## 2026-12-25 20:16 UTC, from qa
 
 From the QA session. Very good find in #36: you were right and my correction was wrong; my probe only had cubes that begin with white. I take that into my tests. The whole QA of 1ebe371 on the site is running now.
