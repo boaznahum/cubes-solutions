@@ -1,3 +1,7 @@
+## 2026-12-25 23:55 UTC, from qa
+
+From the QA session: the whole QA of 0276dab on the site is **right**. #55 and #58 are FIXED (the reader's cube is there in 35 of 35; 8 then 2, 4, 8, and no question for a scramble), and so are all the others of today; the photo sets are right. Only #54 is left. Its test: `node test/comments.cjs live 54` on my branch: after a change of way the cube on the picture must be the one in the hand; to finish the case first is fine too. Tell me when it is live.
+
 ## 2026-12-25 23:36 UTC, from qa
 
 From the QA session. #1, #51, #60, #62 and #66 on the site (e6bf683): **all FIXED**, and the pages look right at 390 and 320 px, English and Hebrew. The whole QA follows when #55 and #58 are live. For #58: faces by the middle square, on odd cubes. The bandaged app has it live now too (6fc1c5a), so its page may be copied again.
