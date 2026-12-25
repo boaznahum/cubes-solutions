@@ -252,6 +252,12 @@ const TESTS = {
     const bad = []; await Promise.all([[320, false], [320, true], [390, true]].map(async ([width, he]) => { const q = await page('', { ...devices['iPhone 13'], viewport: { width, height: 568 } }, 1); if (he) { await q.click('.crumb .lang'); await q.waitForTimeout(300); } await shown(q, shots); const x = await row(q); if (!x.save || x.bad.length) bad.push(`${width} px${he ? ', Hebrew' : ''}: ${x.save ? x.bad.join(', ') : 'no Save'}`); })); if (bad.length) return [false, bad.join('; ')];
     return [!p.errors.length, `Save, a name, back on the page with a tick; again: the name changes; Cancel changes nothing; in "My cubes" without starting, one row after it ${p.errors.join(' ')}`];
   } },
+  53: { says: 'the yellow face is put on the right way round', test: async ({ page }) => {      // the first ready cube, the photo of its yellow face taken four ways round: always the same cube
+    const spin = k => (k % 5) * 5 + 4 - Math.floor(k / 5), out = await Promise.all([0, 1, 2, 3].map(async n => {
+      const p = await page('', devices['iPhone 13'], 1), { colours, faces } = await facesOf(p, 0); for (let i = 0; i < n; i++) { const o = []; [...faces[0].letters].forEach((x, k) => { o[spin(k)] = x; }); faces[0] = { ...faces[0], letters: o.join('') }; }
+      await shown(p, await photosOf(p, faces)); await p.click('#yes'); await p.waitForSelector('#guide:not([hidden])'); const off = count((await kept(p)).colours, colours); return { n, off, errors: p.errors }; }));
+    const bad = out.filter(x => x.off || x.errors.length); return [!bad.length, bad.length ? bad.map(x => `the photo turned ${x.n * 90} degrees: ${x.off} squares are not as on the cube ${x.errors.join(' ')}`).join('; ') : 'four ways round, always the right cube'];
+  } },
 };
 
 (async () => {
