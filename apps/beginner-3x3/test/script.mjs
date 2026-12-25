@@ -1,0 +1,58 @@
+// The steps for the reader, for random cubes in both ways:   node test/script.mjs [N, 60 if left out] [show]      show: prints one cube's steps
+// Do they lead to the solved cube? Are the outlines where the words say, does nothing follow twice, and is every sentence one that has a sound file?
+import fs from 'node:fs';
+import { Cube, PLACES, SOLVED } from '../src/cube.js';
+import { SAY, held, history, script } from '../src/guide.js';
+import { readPage } from '../src/page.js';
+import { simple } from '../src/simple.js';
+import { sentences } from '../build/voice_list.mjs';
+import { broken } from './rules.mjs';
+const { cases } = readPage(fs.readFileSync(new URL('../../../guides/beginner-3x3/index.html', import.meta.url), 'utf8')), WAYS = { beginner: simple(cases), advanced: cases };
+const N = +(process.argv[2] || 60), show = process.argv[3], bad = {}, used = new Set(), all = new Set(sentences(cases)), wrong = t => { bad[t] = (bad[t] || 0) + 1; };
+const crosses = [];
+// Boaz's own cube (2026-12-25): two opposite white edges swapped, the rest of the cross done. It must be his nine turns, with U' twice, not joined
+{
+  const cube = held(new Cube(SOLVED).turn('x2 U')).turn("U'").turn("R U R' U' R' F R2 U' R' U' R U R' F'");      // (it swaps two corners too)
+  for (const way of Object.keys(WAYS)) {
+    const steps = script(cube, WAYS[way], way), got = steps.filter(s => s.stage === 'cross').flatMap(s => s.turn).filter(m => m[0] !== 'y').join(' ');
+    if (got !== "U R' U' U' R U U L' U'") wrong(`${way}: Boaz's own cube: ${got}`);
+    if (!steps[steps.length - 1].after.solved()) wrong(`${way}: Boaz's own cube is not solved`);
+  }
+}
+let seed = 7; const rnd = n => { seed = (seed * 1103515245 + 12345) % 2147483648; return Math.floor(seed / 65536) % n; };
+const total = { beginner: [0, 0, 0], advanced: [0, 0, 0] };
+for (let n = 0; n < N; n++) {
+  // also cubes that are partly solved: the last turns of a solution
+  let cube = new Cube(SOLVED).turn(Array.from({ length: 30 }, () => 'UDFBRL'[rnd(6)] + ['', "'", '2'][rnd(3)]).join(' '));
+  if (n % 3 === 2) { const s = script(held(cube), cases, 'advanced'), i = rnd(s.length); cube = s[i].cube; }
+  for (const way of Object.keys(WAYS)) {
+    const steps = script(held(cube), WAYS[way], way), end = steps[steps.length - 1];
+    for (const t of broken(steps)) wrong(`${way}: ${t}`);
+    if (n % 3 !== 2) crosses.push(steps.filter(s => s.stage === 'cross').flatMap(s => s.turn).filter(m => m[0] !== 'y').length);
+    if (!end.after.solved() || !end.end) wrong(`${way}: not solved at the end`);
+    steps.forEach((s, i) => {
+      if (i && JSON.stringify(steps[i - 1].after.colours) !== JSON.stringify(s.cube.colours)) wrong('a step does not begin where the last one ended');
+      const says = s.acts.map(a => a.say || a).filter(t => typeof t === 'string');
+      says.forEach(t => { used.add(t); if (!all.has(t)) wrong('no sound file for: ' + t); });
+      if (!says.length && !s.turn.length) wrong(`an empty step: ${s.title}`);
+      for (const m of [...s.before, ...s.marks, ...s.acts.flatMap(a => a.marks || [])]) if (!PLACES.includes(m.at)) wrong('an outline at ' + m.at);
+      if (says.some(t => /orange\.$/.test(t)) && !s.acts.some(a => a.marks && a.marks.some(m => m.colour === 'orange'))) wrong('"orange" is said, nothing is orange: ' + says.join(' '));
+      if (says.includes(SAY.good) && s.marks.some(m => m.colour === 'cyan' && !s.marks.some(o => o.colour === 'orange' && o.at === m.at))) wrong('"in its place" is said, but it is not');
+      if (says.includes(SAY.place.cross) && !s.marks.some(m => m.colour === 'cyan' && m.at === 'UF')) wrong('the place is not at the top in front');
+      if (says.includes(SAY.place.corners) && !s.marks.some(m => m.colour === 'cyan' && m.at === 'UFR')) wrong('the place is not at the front right');
+    });
+    // "I'm lost": from every look that is offered the rest leads to the end
+    if (n < 6) for (const { step, done, cube: c } of history(steps, steps.length - 1)) if (!c.copy().turn([...steps[step].turn.slice(done), ...steps.slice(step + 1).flatMap(s => s.turn)].join(' ')).solved()) wrong('lost: the rest does not lead to the end');
+    // the other way, from the start of any round
+    const k = rnd(steps.length), at = steps.findIndex(s => s.round === steps[k].round), other = way === 'beginner' ? 'advanced' : 'beginner';
+    if (steps[at].stage !== 'start') { const s = script(steps[at].cube, WAYS[other], other, { open: { stage: steps[at].stage, intro: !!steps[at].intro } }); if (!s[s.length - 1].after.solved()) wrong('changing the way: not solved'); }
+    const t = total[way]; t[0] += steps.length; t[1] += steps.filter(s => s.wait).length; t[2] += steps.flatMap(s => s.turn).length;
+    if (show && !n && way === show) for (const s of steps) console.log(`${s.stage} ${s.round} ${s.count ?? ''} [${s.title}] ${s.sum || ''} ${s.acts.map(a => (a.move ? `«${a.say}» ${a.move}` : (a.say || (a.rest ? '(rest)' : a)) + (a.marks ? ' ' + a.marks.map(m => m.colour + m.at) : ''))).join(' | ')} → ${s.marks.map(m => m.colour + m.at)}${s.wait ? ' WAIT' : ''}`);
+  }
+}
+for (const w of Object.keys(WAYS)) console.log(`${w}: for one cube ${total[w].map(v => Math.round(v / N)).join(' / ')} steps / times Next / turns`);
+console.log(`the white cross of a random cube: ${(crosses.reduce((a, b) => a + b) / crosses.length).toFixed(1)} turns, at most ${Math.max(...crosses)}`);
+if (Math.max(...crosses) > 25) wrong('the white cross needs too many turns');
+console.log(`${all.size} sentences with a sound file, ${[...all].filter(t => !used.has(t)).length} not used by these cubes: ${[...all].filter(t => !used.has(t)).slice(0, 12).join(' ')}`);
+console.log(Object.keys(bad).length ? Object.entries(bad).map(([t, n]) => `WRONG ${n} times: ${t}`).join('\n') : 'all right');
+process.exit(Object.keys(bad).length ? 1 : 0);

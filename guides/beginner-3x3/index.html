@@ -20,6 +20,8 @@
     <figcaption>The goals. Grey pieces don't matter yet.</figcaption>
   </figure>
 
+  <p id="app" class="note"><strong><a href="../../apps/beginner-3x3/">Your own cube, step by step: open the app</a></strong><br>Add six photos of your cube, or choose a ready one. The app follows the six steps below, one move at a time, with voice and pictures. The photos stay on your phone.</p>
+
   <nav class="toc-box" id="contents" aria-labelledby="contents-title">
   <h2 id="contents-title">Contents</h2>
   <ol class="toc">
@@ -73,7 +75,7 @@
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <p>Find the edge, and look where its white side faces:</p>
-  <p><strong>In the middle layer, in front, white on the side.</strong> One turn: <code>F'</code> from the right, <code>F</code> from the left.</p>
+  <p><strong>In the middle layer, in front, white on the side.</strong> One turn: <code data-case="cross-in" data-at="FR" data-shows="white R">F'</code> from the right, <code data-case="cross-in" data-at="FL" data-shows="white L">F</code> from the left.</p>
   <figure>
     <div class="pair">
       <img src="img/cross-side-1.svg?v=1225a" alt="The white-blue edge, outlined in orange, at the front right with blue in front and white on the right side. After F' it is in place on top">
@@ -81,7 +83,7 @@
     </div>
     <figcaption>Its other colour already matches the front: <code>F'</code> or <code>F</code>.</figcaption>
   </figure>
-  <p><strong>In the middle layer, in front, white in front.</strong> From the right: <code>U' R U</code>. From the left: <code>U L' U'</code>.</p>
+  <p><strong>In the middle layer, in front, white in front.</strong> From the right: <code data-case="cross-in" data-at="FR" data-shows="white F">U' R U</code>. From the left: <code data-case="cross-in" data-at="FL" data-shows="white F">U L' U'</code>.</p>
   <figure>
     <div class="pair">
       <img src="img/cross-front-1.svg?v=1225a" alt="The white-blue edge at the front right with white in front. After U' R U it is in place on top">
@@ -92,10 +94,10 @@
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <p><strong>In the middle layer, at the back.</strong> On the back right:</p>
   <ul>
-    <li>White at the back: <code>U' R' U</code>.</li>
-    <li>White on the side: <code>U2 B U2</code>. The top goes half a turn, so the place comes to the back.</li>
+    <li>White at the back: <code data-case="cross-in" data-at="BR" data-shows="white B">U' R' U</code>.</li>
+    <li>White on the side: <code data-case="cross-in" data-at="BR" data-shows="white R">U2 B U2</code>. The top goes half a turn, so the place comes to the back.</li>
   </ul>
-  <p>On the back left, the mirror: <code>U L U'</code> with white at the back, <code>U2 B' U2</code> with white on the side.</p>
+  <p>On the back left, the mirror: <code data-case="cross-in" data-at="BL" data-shows="white B">U L U'</code> with white at the back, <code data-case="cross-in" data-at="BL" data-shows="white L">U2 B' U2</code> with white on the side.</p>
   <figure>
     <div class="pair">
       <img src="img/cross-back-1.svg?v=1225a" alt="The white-blue edge at the back right, blue on the right side, white at the back. After U' R' U it is in place on top">
@@ -104,7 +106,7 @@
     <figcaption>At the back right: <code>U' R' U</code> or <code>U2 B U2</code>.</figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
-  <p><strong>On the bottom.</strong> Turn <code>D</code> until the edge is right under its place. White facing down: <code>F2</code>. White in front: <code>F'</code> takes it to the front right, then <code>U' R U</code>.</p>
+  <p><strong>On the bottom.</strong> Turn <code>D</code> until the edge is right under its place. White facing down: <code data-case="cross-in" data-at="DF" data-shows="white D">F2</code>. White in front: <span data-case="cross-in" data-at="DF" data-shows="white F"><code>F'</code> takes it to the front right, then <code>U' R U</code></span>.</p>
   <figure>
     <div class="pair">
       <img src="img/cross-bottom-1.svg?v=1225a" alt="The white-blue edge at the bottom front, under its place, white facing down. After F2 it is in place on top">
@@ -112,7 +114,7 @@
     </div>
     <figcaption>Under its place: <code>F2</code> or <code>F' U' R U</code>.</figcaption>
   </figure>
-  <p><strong>On top, but wrong</strong> (in another place, or flipped). Take it down first: turn <code>U</code> until the edge is on the right, do <code>R'</code>, and turn the top back. Now it is at the front right:</p>
+  <p><strong>On top, but wrong</strong> (in another place, or flipped). Take it down first: turn <code>U</code> until the edge is on the right, do <code data-case="cross-out" data-at="UR" data-to="FR">R'</code>, and turn the top back. Now it is at the front right:</p>
   <ul>
     <li>White in front: <code>U' R U</code>.</li>
     <li>White on the side: <code>F'</code>.</li>
@@ -130,12 +132,12 @@
   <p><strong>Goal: the whole white layer done on top, each side's top row one colour.</strong></p>
   <p>White stays on top. Do the four white corners one at a time. For each, turn the cube (<code>y</code>) so its place, between the two centres of its other colours, is at the top front right.</p>
   <ul>
-    <li><strong>In the top layer, wrong</strong> (wrong place, or turned): take it down to the bottom. At the top front right: <code>R' D' R</code>. At the top back right: <code>B' D' B</code>. Top back left: <code>B D' B'</code>. Top front left: <code>F' D' F</code>.</li>
+    <li><strong>In the top layer, wrong</strong> (wrong place, or turned): take it down to the bottom. At the top front right: <code data-case="corner-out" data-at="UFR">R' D' R</code>. At the top back right: <code data-case="corner-out" data-at="UBR">B' D' B</code>. Top back left: <code data-case="corner-out" data-at="UBL">B D' B'</code>. Top front left: <code data-case="corner-out" data-at="UFL">F' D' F</code>.</li>
     <li><strong>On the bottom:</strong> turn <code>D</code> until it is right below its place (bottom front right).
       <ul>
-        <li>White facing down: first <code>R' D2 R D</code>. Now white faces a side.</li>
-        <li>White facing front: <code>D' R' D R</code>.</li>
-        <li>White facing right: <code>D F D' F'</code>.</li>
+        <li>White facing down: first <code data-case="corner-in" data-at="DFR" data-shows="white D">R' D2 R D</code>. Now white faces a side.</li>
+        <li>White facing front: <code data-case="corner-in" data-at="DFR" data-shows="white F">D' R' D R</code>.</li>
+        <li>White facing right: <code data-case="corner-in" data-at="DFR" data-shows="white R">D F D' F'</code>.</li>
       </ul>
     </li>
   </ul>
@@ -162,7 +164,7 @@
   <ol>
     <li>Find such an edge in the top layer. Look at its side colour (not the one on top). Turn the cube (<code>y</code>) so that colour's centre is in front.</li>
     <li>Turn <code>U</code> until the edge sits above that centre: its front colour matches.</li>
-    <li>Its top colour says where it goes. If it matches the right centre: <code>U R U' R' U' F' U F</code>. If the left: <code>U' L' U L U F U' F'</code>.</li>
+    <li>Its top colour says where it goes. If it matches the right centre: <code data-case="middle-in" data-at="UF" data-to="FR">U R U' R' U' F' U F</code>. If the left: <code data-case="middle-in" data-at="UF" data-to="FL">U' L' U L U F U' F'</code>.</li>
   </ol>
   <figure>
     <div class="pair">
@@ -171,7 +173,7 @@
     </div>
     <figcaption>The orange edge goes from the top front down into its slot. Grey pieces can be anything.</figcaption>
   </figure>
-  <p>If no edge on top is free of yellow, a middle edge is stuck in a wrong slot (or flipped in its own). Turn the cube so that slot is at the front right, and do <code>U R U' R' U' F' U F</code>. That lifts it to the top. Then place it as above.</p>
+  <p>If no edge on top is free of yellow, a middle edge is stuck in a wrong slot (or flipped in its own). Turn the cube so that slot is at the front right, and do <code data-case="middle-out" data-at="FR">U R U' R' U' F' U F</code>. That lifts it to the top. Then place it as above.</p>
 
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <h2 id="yellow-cross">Step 4: yellow cross</h2>
@@ -180,11 +182,11 @@
   <p>Look at the four top edges only (ignore the corners). Count how many show yellow on top: there is a line, an L, a dot, or the cross already.</p>
   <table>
     <tr><th>You see</th><th>Hold it</th><th>Do</th></tr>
-    <tr><td>Line</td><td>left to right</td><td><code>F R U R' U' F'</code></td></tr>
-    <tr><td>L shape</td><td>on the left and back (turn <code>U</code> to get there)</td><td><code>F U R U' R' F'</code></td></tr>
-    <tr><td>Dot</td><td>any way</td><td><code>F U R U' R' F'</code>, then <code>U</code>, then <code>F R U R' U' F'</code></td></tr>
+    <tr><td>Line</td><td>left to right</td><td data-case="cross-up" data-top="UL UR"><code>F R U R' U' F'</code></td></tr>
+    <tr><td>L shape</td><td>on the left and back (turn <code>U</code> to get there)</td><td data-case="cross-up" data-top="UB UL"><code>F U R U' R' F'</code></td></tr>
+    <tr><td>Dot</td><td>any way</td><td data-case="cross-up" data-top=""><code>F U R U' R' F'</code>, then <code>U</code>, then <code>F R U R' U' F'</code></td></tr>
   </table>
-  <p>A line from front to back: <code>U</code> first, to make it left to right.</p>
+  <p>A line from front to back: <code data-case="cross-up" data-top="UB UF">U</code> first, to make it left to right.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <figure>
     <div class="pair">
@@ -198,12 +200,12 @@
 
   <h3 id="yellow-cross-4b-the-cross-s">4b. The cross's side colours</h3>
   <p>One sequence does it all, <strong>the swap</strong>. It always swaps the <strong>front</strong> and <strong>left</strong> edges:</p>
-  <pre>R U R' U R U2 R' U</pre>
+  <pre data-case="swap" data-at="UF" data-to="UL">R U R' U R U2 R' U</pre>
   <p>Turn <code>U</code> until the right edge's side colour matches the right centre. Then look at the back edge:</p>
   <ul>
     <li>Back fits: go on to the left edge.</li>
-    <li>The back's edge is on the left: <code>U'</code>, swap, <code>U</code>.</li>
-    <li>The back's edge is in front: swap, <code>U'</code>, swap, <code>U</code>.</li>
+    <li data-case="sides" data-at="UL" data-to="UB">The back's edge is on the left: <code>U'</code>, swap, <code>U</code>.</li>
+    <li data-case="sides" data-at="UF" data-to="UB">The back's edge is in front: swap, <code>U'</code>, swap, <code>U</code>.</li>
   </ul>
   <p>Last, if the left and front edges are swapped: swap once more.</p>
   <figure>
@@ -217,10 +219,10 @@
   <p>One sequence does it all. It moves three corners round, and the front right one stays.</p>
   <ol>
     <li>Find a corner already in its place. Turn the whole cube (<code>y</code>: the right face comes to the front) until it's at the top front right.</li>
-    <li>Do <code>U R U' L' U R' U' L</code>.</li>
+    <li>Do <code data-case="places" data-at="UFR">U R U' L' U R' U' L</code>.</li>
     <li>Look again. If the corners aren't all in their places, do the same sequence <strong>once more</strong>: <code>U R U' L' U R' U' L</code>. Now they are.</li>
   </ol>
-  <p>No corner in its place? Do <code>U R U' L' U R' U' L</code> once from any side. Then one is: go back to point 1 above.</p>
+  <p>No corner in its place? Do <code data-case="places-none">U R U' L' U R' U' L</code> once from any side. Then one is: go back to point 1 above.</p>
   <figure>
     <div class="pair">
       <img src="img/cycle-1.svg?v=1225b" alt="Top view, yellow cross done, corners grey. The front right corner stays; arrows show the other three going anticlockwise. Do U R U' L' U R' U' L once">
@@ -236,7 +238,7 @@
   <p>From now on, <strong>don't turn the whole cube</strong>. Keep yellow on top and the same face in front until the end.</p>
   <ol>
     <li>Turn <code>U'</code> until a corner whose yellow doesn't face up is at the top front right.</li>
-    <li>Yellow on its right side: do <code>(R' D' R D) ×2</code> once. Yellow in front: do it twice.</li>
+    <li>Yellow on its right side: do <code data-case="twist" data-at="UFR" data-shows="yellow R">(R' D' R D) ×2</code> once. Yellow in front: <span data-case="twist" data-at="UFR" data-shows="yellow F" data-do="twist UFR yellow R" data-times="2">do it twice</span>.</li>
     <li>Go back to 1 until every corner shows yellow on top. Then turn <code>U</code> until the sides match.</li>
   </ol>
   <figure>

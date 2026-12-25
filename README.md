@@ -48,12 +48,15 @@ apps/                       web pages that do something with a guide
   HOW-TO-MAKE-AN-APP.md     what was learned from the first app: read it before you make another one
   PROMPT-beginner-3x3-app.md  the first message for the session that makes the beginner 3x3 app
   PROMPT-beginner-3x3-simple-rules.md  for the same session: the simple rules (2026-12-25)
+  beginner-3x3/             reads a 3x3 from six photos and guides to the solved cube (see its README)
   bandaged-5x5-step2/       reads a bandaged 5x5 from six photos and guides through step 2 (see its README)
 tools/                      working scripts that are not part of the website
   polaris-cube/             searches and drawings for the Polaris Cube (see its README)
   bandaged-5x5/photos/      Boaz's photos of his bandaged 5x5 (resized, no EXIF)
   bandaged-5x5/video/       makes the bandaged 5x5 videos; PRINCIPLES.md: how to make a video for any cube
   beginner-3x3/video/       makes the 3x3 videos (see its README)
+  beginner-3x3/app_test/    tests that the 3x3 app solves by the simple rules: commit.sh COMMIT (rules.py is the referee)
+  talk.sh                   two sessions talk through git (HOW-TO-MAKE-A-GUIDE.md, section 1)
                             the videos themselves are in Google Drive, not in git
 ```
 Plain HTML and CSS, no build step. GitHub Pages serves the `main` branch root (the `.nojekyll` file turns off Jekyll).

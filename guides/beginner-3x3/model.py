@@ -528,8 +528,35 @@ def check_step6_bottom():
     print("ok  Step 6: twisting corner after corner, turning only U between, the bottom comes back every time")
 
 
+def check_fewer_sequences():
+    # The beginner mode of apps/beginner-3x3 uses fewer of the page's sequences: one for the yellow cross, and the corners go round one way only.
+    rnd = random.Random(5)
+    seen = set()
+    for _ in range(100):
+        s = Solver(run(" ".join(rnd.choice([f + x for f in FACES for x in SUFFIX]) for _ in range(25))))
+        s.cross(); s.corners(); s.middle()
+        names = []
+        while True:
+            up = {k for k in ("UF", "UR", "UB", "UL") if s.yellow_up(pos(k))}
+            names.append({0: "dot", 4: "cross"}.get(len(up)) or ("line" if up in ({"UF", "UB"}, {"UL", "UR"}) else "L"))
+            if len(up) == 4:
+                break
+            # held as on the page: the L at the left and the back, the line from left to right
+            while up and not {"L": {"UB", "UL"}, "line": {"UL", "UR"}}[names[-1]] == {k for k in ("UF", "UR", "UB", "UL") if s.yellow_up(pos(k))}:
+                s.play("U")
+            s.play(FRU)
+        assert names == ["dot", "L", "line", "cross"][4 - len(names):], names
+        seen.add(names[0])
+    assert {"dot", "L", "line"} <= seen
+    print("ok  F R U R' U' F' alone: a dot becomes an L, an L a line, a line the cross")
+    twice, back = run(CYCLE + " " + CYCLE), run(CYCLE_BACK)
+    assert all(twice[pos(k)][0] == back[pos(k)][0] for k in ("UFR", "UBR", "UBL", "UFL"))
+    print("ok  the corner sequence twice puts the corners where its reverse does")
+
+
 if __name__ == "__main__":
     check_sequences()
+    check_fewer_sequences()
     check_method()
     check_step6_bottom()
     print("all checks passed")
