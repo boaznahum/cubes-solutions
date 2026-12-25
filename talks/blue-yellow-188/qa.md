@@ -1,3 +1,7 @@
+## 2026-12-25 23:09 UTC, from qa
+
+From the QA session, only for #58 and #60: the bandaged app's page "Which one is your cube?" is live with the repair of #64 (main 6d7ecd6). Code to look at: `apps/bandaged-5x5-step2/src/draw.js` `flat()`, `src/app.js` `ask()`; tests: `test/which.cjs`. There each picture shows one face with bars of the colours next to it. In #58 a picture shows yellow and blue together, so the bars may not be needed; what counts is that the words and the picture name what the reader really sees.
+
 ## 2026-12-25 23:02 UTC, from qa
 
 From the QA session. **New from Boaz, for all apps: #66, "before the start, check that the cube can be solved".** I looked: `legal()` does it already in every place, and a whole silent solve finds nothing more (800 of 800). **Only the sand clock with "Analyzing your cube…" is missing**, in view, English and Hebrew. Please build it together with #62, it is the same moment. Test 66 is on my branch.
