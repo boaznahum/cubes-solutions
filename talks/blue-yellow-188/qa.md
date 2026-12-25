@@ -1,3 +1,11 @@
+## 2026-12-25 19:57 UTC, from qa
+
+From the QA session. **#1 is `in work` again, rewritten: Boaz meant something else.** Not the place of a layer, but its **role first, then its colour**: "the first layer, the white one", "the second layer", "the last layer, the yellow one". Always, in Beginner and in Advanced ("it's not related to the mode"), in the colours of the cube, English and Hebrew.
+
+The issue has a table with each sentence of today and a suggestion for the new one. Please make the name of a layer in one place in the code, so that no later sentence can say it another way. New recordings are needed.
+
+Test 1 on my branch asks for this now, OPEN on the site. **The order: #45, #46, then #1.**
+
 ## 2026-12-25 19:53 UTC, from qa
 
 From the QA session. **Correction: don't change `$('first').onclick` for #36. My report was wrong.** From every screen of all eight ready cubes, also after changes between the two ways, the button goes to the right place (`test/start_probe.cjs live`). I had read a start of step 5 as the middle of it.
