@@ -1,11 +1,13 @@
 [hidden] { display: none !important; }
 main { max-width: 640px; }
-button, .main-btn { font: inherit; border: 1px solid var(--line); background: var(--card); color: var(--fg); border-radius: 10px; padding: .75rem 1rem; min-height: 48px; cursor: pointer; }
-.go, .main-btn { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600; }
-@media (prefers-color-scheme: dark) { .go, .main-btn { color: #14181f; } }
-.main-btn { display: block; text-align: center; }
-.main-btn input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-.main-btn:focus-within, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+button, :where(#ways) label { font: inherit; border: 1px solid var(--line); background: var(--card); color: var(--fg); border-radius: 10px; padding: .75rem 1rem; min-height: 48px; cursor: pointer; }
+.go { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600; }
+@media (prefers-color-scheme: dark) { .go { color: #14181f; } }
+/* the four ways to a cube: one row, one look, a symbol and a small word */
+#ways { display: flex; gap: .4rem; } #ways > * { flex: 1 1 0; min-width: 0; box-sizing: border-box; position: relative; display: grid; justify-items: center; align-content: center; gap: .15rem; padding: .4rem .1rem; min-height: 60px; font-size: .8rem; line-height: 1.2; white-space: nowrap; }
+#ways svg { width: 1.8rem; fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; } #ways input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+@media (max-width: 359px) { #ways > * { font-size: .7rem; } }
+#ways label:focus-within, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .row { display: flex; gap: .6rem; margin: .8rem 0; } .row button { flex: 1; }
 .crumb { display: flex; justify-content: space-between; align-items: center; }
 #thumbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: .6rem; margin: 1rem 0; }
@@ -25,12 +27,12 @@ button, .main-btn { font: inherit; border: 1px solid var(--line); background: va
 .link { background: none; border: 0; padding: .3rem .4rem; min-height: 44px; color: var(--accent); text-decoration: underline; white-space: nowrap; }
 .crumb a { white-space: nowrap; }
 .quiet { color: var(--muted); font-size: .95rem; text-align: center; }
-#photos .row { margin: 0; } #photos .row label { flex: 1; } @media not (pointer: coarse) { #camera { display: none; } }      /* a computer has no camera to open: there the button would be the same as the other one */
+@media not (pointer: coarse) { #camera { display: none; } }      /* a computer has no camera to open: there the button would be the same as the other one */
 #mine { width: 100%; margin-top: .6rem; }
-#noPhotos { margin-top: 1.6rem; } #noPhotos h2 { font-size: 1.15rem; margin: 0 0 .5rem; border: 0; padding: 0; } #noPhotos button { width: 100%; margin-bottom: .6rem; }
 .list { display: grid; gap: .6rem; margin: 1rem 0; } .pick { display: flex; gap: .8rem; align-items: center; text-align: start; padding: .5rem .7rem; }
 .pick canvas { width: 84px; flex: none; } .pick span { display: block; min-width: 0; overflow-wrap: anywhere; } .pick span span { color: var(--muted); font-size: .9rem; }
-.own { display: flex; align-items: center; gap: .3rem; } .own .pick { flex: 1; min-width: 0; }
+.own { display: flex; align-items: center; gap: .3rem; } .own .pick { flex: 1; min-width: 0; } .own .link { flex: none; width: 44px; padding: 0; display: grid; place-items: center; } .own svg { width: 1.5rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.own p { flex: 1; min-width: 0; margin: 0; overflow-wrap: anywhere; } .own p b { display: block; text-align: match-parent; } .own p ~ button { flex: none; padding-inline: .7rem; }
 .naming { display: flex; flex-wrap: wrap; gap: .5rem; width: 100%; } .naming input { font: inherit; font-size: max(1rem, 16px); flex: 1 1 100%; min-width: 0; min-height: 48px; padding: .5rem .8rem; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--fg); } .naming button { flex: 1; }
 #library h2, #bank h2, #mix h2, #lost h2 { border: 0; margin: .3rem 0; padding: 0; } #mix p, #lost p { margin: .3rem 0; }
 #mixMoves { direction: ltr; font-size: 1.5rem; font-weight: 700; display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: 0 1rem; } #mix .cube { max-width: min(100%, 40svh); }

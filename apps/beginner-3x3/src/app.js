@@ -189,7 +189,7 @@ const stepOf = (steps, k) => { const all = steps.map(lookOf), look = k.look && l
 const first = (colours, way, cut = 0) => ({ colours, way, base: startOf(new Cube(colours), way), open: null, cut });
 /** Advanced, and at step i more is done of another colour: a new start there. */
 const anew = i => { const s = steps[i]; if (betterStart(s.cube, s.base, s.stage)) { const p = first(s.cube.colours, 'advanced', i); parts = [...parts.filter(x => x.cut < i), p]; build(); return true; } return false; };
-const lastWay = () => { const k = kept(); return k ? k.parts[k.parts.length - 1].way : 'beginner'; };
+const lastWay = () => { const k = read(KEEP); return k?.parts ? k.parts[k.parts.length - 1].way : k?.way || 'beginner'; };      // a deleted cube leaves only its way
 
 // ---- my cubes: the last one, the last one from photos, and those with a name, each where the reader left it
 function cubes() {
@@ -202,18 +202,30 @@ async function library() {
   const all = cubes().map(c => { const steps = made(c.k.parts, c.k.from), i = stepOf(steps, c.k), n = STAGES[steps[i].stage]; return { ...c, cube: steps[i].cube, line: n ? `Step ${n[0]} of 6: ${inColour(n[1], steps[i].base)}` : steps[c.k.at]?.end ? 'Solved. Tap to start again.' : 'From the start' }; });
   screen('library'); $('mineNone').hidden = !!all.length; $('mineHow').hidden = !all.length; $('mineLost').hidden = lasts || !!window.claude;
   $('mineList').replaceChildren(...all.map(c => {
-    const box = document.createElement('div'), edit = document.createElement('button');
-    box.className = 'own'; edit.className = 'link'; edit.textContent = T(c.saved ? 'Edit' : 'Name it'); edit.onclick = () => naming(box, c);
-    box.append(row(c.name, T(c.line), () => begin(null, c.k.from, c.k)), edit); return box;
+    const box = document.createElement('div'); box.className = 'own';
+    box.append(row(c.name, T(c.line), () => begin(null, c.k.from, c.k)), symbol('M4 20l1-4.5L16.5 4a2.1 2.1 0 0 1 3 3L8.5 19zM14.5 6l3.5 3.5', `${T(c.saved ? 'Edit' : 'Name it')}: ${c.name}`, () => naming(box, c)), symbol('M4 7h16M9 7V4h6v3M6.5 7l1 13h9l1-13M10.2 11v5.5M13.8 11v5.5', `${T('Delete')}: ${c.name}`, () => deleting(box, c))); return box;
   }));
   pictures($('mineList'), all.map(c => c.cube));
 }
-/** The row turns into a field for the name; a cube that has one can be removed here, with a second tap. */
+/** A button of the row, only a symbol: a pencil, a trash. */
+function symbol(path, name, onclick) { const b = document.createElement('button'); b.className = 'link'; b.title = name; b.setAttribute('aria-label', name); b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${path}"/></svg>`; b.onclick = onclick; return b; }
+/** The row asks once; then this cube is gone, and no other one (Boaz, issue 43). */
+function deleting(box, { k, name, saved }) {
+  const ask = document.createElement('p'), title = document.createElement('b'), yes = document.createElement('button'), no = document.createElement('button');
+  box.style.minHeight = `${box.offsetHeight}px`; box.setAttribute('role', 'group'); title.textContent = name; title.dir = 'auto'; ask.append(T('Delete this cube?'), ' ', title); yes.textContent = T('Yes, delete'); no.textContent = T('No'); no.onclick = library;
+  yes.onclick = () => {
+    if (saved) setNamed(named().filter(x => x.id !== k.id));
+    for (const key of [KEEP, OWN]) { const o = kept(key); if (o && (saved ? o.id === k.id : JSON.stringify(o.parts) === JSON.stringify(k.parts))) write(key, { time: Date.now(), way: o.parts[o.parts.length - 1].way }); }      // the last cube may be the one from the photos too
+    if (saved && mine === k.id) mine = null;
+    library();
+  };
+  box.replaceChildren(ask, yes, no); no.focus();
+}
+/** The row turns into a field for the name. */
 function naming(box, { k, name, saved }) {
-  const form = document.createElement('form'), field = document.createElement('input'), ok = document.createElement('button'), no = document.createElement('button'), out = document.createElement('button');
+  const form = document.createElement('form'), field = document.createElement('input'), ok = document.createElement('button'), no = document.createElement('button');
   form.className = 'naming'; field.maxLength = 30; field.dir = 'auto'; field.value = saved ? name : ''; field.placeholder = T('A name for this cube'); field.setAttribute('aria-label', field.placeholder); field.enterKeyHint = 'done';
-  ok.className = 'go'; ok.textContent = T('Save'); no.type = out.type = 'button'; no.textContent = T('Cancel'); no.onclick = library; out.textContent = T('Remove');
-  out.onclick = () => { if (!out.sure) { out.sure = true; out.textContent = T('Yes, remove it'); return; } setNamed(named().filter(x => x.id !== k.id)); for (const key of [KEEP, OWN]) if (kept(key)?.id === k.id) write(key, { time: Date.now() }); library(); };
+  ok.className = 'go'; ok.textContent = T('Save'); no.type = 'button'; no.textContent = T('Cancel'); no.onclick = library;
   form.onsubmit = e => {
     e.preventDefault(); const now = field.value.trim(); if (!now) return field.focus();
     if (saved) setNamed(named().map(x => (x.id === k.id ? { ...x, name: now } : x)));
@@ -223,7 +235,7 @@ function naming(box, { k, name, saved }) {
     }
     library();
   };
-  form.append(field, ok, no, ...(saved ? [out] : [])); box.replaceChildren(form); field.focus();
+  form.append(field, ok, no); box.replaceChildren(form); field.focus();
 }
 $('mine').onclick = library;
 
