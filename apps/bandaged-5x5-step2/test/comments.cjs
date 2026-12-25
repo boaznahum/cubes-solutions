@@ -131,7 +131,13 @@ const TESTS = {
       }
       if (been.length < 2) return [false, 'no button to the next step']; if (!end || p.errors.length) return [false, `${way}: steps ${been.join(', ')}, then not the end ${p.errors.join(' ')}`]; told.push(`${way}: steps ${been.join(', ')}, the end`);
     }
-    return [true, told.join('; ')];
+    // Boaz, 2026-12-25: at the top it is hidden; in the bar, close to Next
+    for (const width of [390, 360, 320]) {
+      const p = await page('', { ...devices['iPhone 13'], viewport: { width, height: 664 } }); await ready(p, 5); await next(p);
+      const l = await p.evaluate(() => { const n = document.getElementById('next').getBoundingClientRect(); return [...document.querySelectorAll('#guide button')].filter(e => e.id !== 'next' && !e.dataset.way && !e.closest('#lines') && e.getBoundingClientRect().width > 0 && /next step|skip|\bstep \d/i.test(`${e.getAttribute('aria-label') || ''} ${e.title || ''} ${e.textContent}`)).map(e => { const r = e.getBoundingClientRect(); return { away: Math.round(Math.hypot(Math.max(0, r.left - n.right, n.left - r.right), Math.max(0, r.top - n.bottom, n.top - r.bottom))), size: Math.round(Math.min(r.width, r.height)), seen: r.left >= 0 && r.right <= innerWidth && r.bottom <= innerHeight }; }); });
+      if (l.length !== 1 || l[0].away > 24 || l[0].size < 40 || !l[0].seen) return [false, `it works, but on a screen ${width} wide: ${l.map(b => `${b.away} px from Next, ${b.size} px big${b.seen ? '' : ', not whole on the screen'}`).join(' and ') || 'no button'}`];
+    }
+    return [true, told.join('; ') + '; close to Next'];
   } },
   31: { says: 'a link to the app at the top of the guide', test: async ({ page }) => {      // on a phone, before the contents, as in the 3x3 guide; and it opens the app
     const p = await page(), app = p.start.split(/[?#]/)[0]; await p.goto(new URL('../../guides/bandaged-5x5/', app).href);
@@ -139,6 +145,11 @@ const TESTS = {
     if (l.first < 0) return [false, `no link before the contents; further down: ${l.all.map(t => `"${t}"`).join(', ') || 'none'}`];
     await p.evaluate(([app, k]) => [...document.querySelectorAll('a')].filter(a => a.href.split(/[?#]/)[0] === app && a.getBoundingClientRect().width > 0)[k].removeAttribute('target'), [app, l.first]);
     await p.getByText(l.all[l.first], { exact: true }).first().click(); await p.waitForSelector('#choose', { timeout: 15000 }); return [true, `"${l.all[l.first]}" opens the app`];
+  } },
+  32: { says: 'the cube jumps when the moves come', test: async ({ page }) => {      // through a solve with steps 2 to 4, step by step: the cube keeps its size and place (2 pixels don't count)
+    const p = await page(), at = {}; await ready(p, 6); let k = 0;
+    while (++k < 200) { const [t, h, title] = await p.evaluate(() => { const r = document.getElementById('cube').getBoundingClientRect(); return [Math.round(r.top + scrollY), Math.round(r.height), document.getElementById('title').textContent]; }); at[`${t} high ${h}`] = at[`${t} high ${h}`] || [t, h, title]; if (title === 'Step 4 is done') break; await next(p); }
+    const l = Object.values(at), wide = i => Math.max(...l.map(x => x[i])) - Math.min(...l.map(x => x[i])); return [k > 9 && k < 200 && wide(0) < 3 && wide(1) < 3 && !p.errors.length, `on ${k} screens the cube moves by ${wide(0)} pixels and changes its size by ${wide(1)}; lowest at "${l.sort((a, b) => b[0] - a[0])[0][2]}"`];
   } },
 };
 

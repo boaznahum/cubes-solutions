@@ -12,6 +12,7 @@ A web page: six photos of the cube in, then it guides through steps 2, 3 and 4 o
 | `src/photos.js`, `src/assemble.js` | one photo -> one face; six faces, any order and any way round -> one cube |
 | `src/guide.js` | the steps and every sentence, for "Step by step" and "Advanced" |
 | `src/guide34.js` | the same for steps 3 and 4. A case is explained move by move the first time, then its moves flow |
+| `src/mine.js` | "My cubes": what is kept in the browser. Every cube from photos is in the list; a ready one when it gets a name |
 | `src/words.js`, `src/he.js` | the language: the code has its texts in English, and `he.js` has the Hebrew of each. The button עברית / English changes it, also while solving, and the choice is kept. Until Boaz says that Hebrew may go live, the button is only on a phone that once opened `.../bandaged-5x5-step2/?he` (it remembers that); `?lang=he` opens the page in Hebrew at once |
 | `src/draw.js`, `src/voice.js`, `src/app.js` | the drawing, the voice, the page |
 | `cubes.json`, `src/bank.js` | the ready cubes to choose from (made by `build/bank.py`: add a cube there); the app solves them live |
@@ -21,7 +22,7 @@ A web page: six photos of the cube in, then it guides through steps 2, 3 and 4 o
 
 - **A reload goes on with the cube,** at the same step, and waits for Next. The address carries it after `#` (`cube=`), so it works also where the browser keeps nothing. That part of an address is not sent to the server. Opened again without it: the first screen, with "Go on with your last cube".
 - **After a push** a browser may still hold old files (GitHub Pages: 10 minutes), and old and new ones together don't start: no button, so the cube looked forgotten. `index.html` first asks for the newest of each file, then starts the app. A new file in `src/` must be imported as `from './name.js'`, or the loader doesn't see it (`test/update.cjs` tells).
-- Kept in the browser: `bandaged-step2`. A change of what is stored must still open a cube of the version before.
+- Kept in the browser (`src/mine.js`): `bandaged-step2`, the last cube, and `bandaged-step2-cubes`, the list of "My cubes". A change of what is stored must still open a cube of the version before.
 
 ## Tests
 
@@ -47,6 +48,9 @@ NODE_PATH=$(npm root -g) node test/photo_sets.cjs DIR [live]             # the s
 NODE_PATH=$(npm root -g) node test/comments.cjs [live] [issues] [N ...]  # Boaz's comments (the GitHub issues): FIXED or OPEN, one test for each issue
 NODE_PATH=$(npm root -g) python3 test/crude_fixes.py [N ...]             # can those tests say FIXED? On copies of the app with a crude fix
 NODE_PATH=$(npm root -g) node test/sound.cjs [OUTDIR]                    # the speaker: off at once, the step goes on, the choice holds; the camera button on phones; who sees the language button
+NODE_PATH=$(npm root -g) node test/mend.cjs [OUTDIR]                     # "Is this your cube?": a wrong square is put right with a tap, also from step 4; all 150 squares on the smallest phone
+NODE_PATH=$(npm root -g) node test/heights.cjs                            # the cube never moves: every title and sentence, on eight screens, in both languages
+NODE_PATH=$(npm root -g) node test/mine.cjs [OUTDIR]                     # "My cubes": names, removing, the same cube twice, a colour put right, nothing kept, damaged data
 NODE_PATH=$(npm root -g) node test/skip.cjs [OUTDIR]                     # the button straight to the next step, five screens; the line it stands on is never cut
 NODE_PATH=$(npm root -g) node test/one_voice.cjs [OUTDIR]                # only the recorded voice: the list of clips late, slow, never there, or with holes
 NODE_PATH=$(npm root -g) node test/list.cjs [OUTDIR]                     # seven screen sizes: the newest case is always seen above the buttons

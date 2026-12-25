@@ -1,6 +1,7 @@
 """The photo reader on photos.   python3 test/photos.py DIR sets   (AFTER EVERY CHANGE of the reader: all sets, DIR/black/N, DIR/plain/N, DIR/real/NAME; each cube must still be read)
                               python3 test/photos.py DIR [FIRST LAST]  (from test/make_photos.py: the truth is known; also in other light)
                               python3 test/photos.py DIR mixed  (five photos of one cube and one of another: is that noticed?)
+                              python3 test/photos.py DIR uneven (each of the six photos in another light, three mixes; DIR: a folder of sets, as DIR/real)
                               python3 test/photos.py DIR shapes (the same photos turned, smaller, from further away, blurred)
                               python3 test/photos.py DIR faces > FACES.json   (the colours of all squares of all sets, in all lights: for test/stickers.mjs)
                               python3 test/photos.py six photos  (JPG, PNG or HEIC: prints what it read; look if it is right)
@@ -13,6 +14,7 @@ from PIL import Image, ImageFilter, ImageOps
 HERE = os.path.dirname(os.path.abspath(__file__))
 # the same photos as another phone or lamp would show them: the strength of red, green, blue, and a curve
 LIGHTS = {"as it is": (1, 1, 1, 1), "warmer": (1.12, 1, .78, 1), "colder": (.86, 1, 1.12, 1), "darker": (.55, .55, .55, 1), "brighter": (1.3, 1.3, 1.3, 1), "flat": (1, 1, 1, .75)}
+UNEVEN = {f"uneven {k + 1}": [list(LIGHTS.values())[(n * (1, 5, 1)[k] + (0, 2, 3)[k]) % 6] for n in range(6)] for k in range(3)}      # one light for each photo: a window here, a lamp there
 
 
 def turned(a):
@@ -46,7 +48,8 @@ def read(files, light=(1, 1, 1, 1), shape=lambda im: im):
         for n, im in enumerate(ims):
             a = np.zeros((h, w, 3))
             a[:im.height, :im.width] = np.asarray(im)
-            a = 255 * np.clip(np.clip(a / 255 * light[:3], 0, 1) ** light[3], 0, 1)
+            one = light[n] if isinstance(light, list) else light
+            a = 255 * np.clip(np.clip(a / 255 * one[:3], 0, 1) ** one[3], 0, 1)
             a.astype(np.uint8).tofile(f"{d}/{n}.raw")
         out = subprocess.run(["node", os.path.join(HERE, "read.mjs"), str(w), str(h), *[f"{d}/{n}.raw" for n in range(len(ims))]], capture_output=True, text=True)
     return json.loads(out.stdout) if out.returncode == 0 else {"error": out.stderr[-400:]}
@@ -61,7 +64,7 @@ def ways(s):
 def one(a):
     there, name = a
     t = json.load(open(f"{there}/truth.json"))
-    r = read([f"{there}/{k}.jpg" for k in range(1, 7)], LIGHTS.get(name, LIGHTS["as it is"]), SHAPES.get(name, lambda im: im))
+    r = read([f"{there}/{k}.jpg" for k in range(1, 7)], {**LIGHTS, **UNEVEN}.get(name, LIGHTS["as it is"]), SHAPES.get(name, lambda im: im))
     if "seen" in t:                                                    # real photos: each may be read any way round
         same = [any(a == b for b in ways(s)) for a, s in zip(t["seen"], r.get("seen") or ["?" * 9] * 6)]
         right = all(same) and (len(r.get("cubes") or []) == 1 and r["solvable"] if t["fits"] else r.get("error") == "moved")
@@ -87,7 +90,7 @@ def mixed(a):
 if __name__ == "__main__":
     if os.path.isdir(sys.argv[1]):
         dirs = sorted((os.path.join(sys.argv[1], d) for d in os.listdir(sys.argv[1]) if os.path.exists(os.path.join(sys.argv[1], d, "truth.json"))), key=lambda d: (len(os.path.basename(d)), d))
-        names = SHAPES if sys.argv[2:] == ["shapes"] else LIGHTS
+        names = {"shapes": SHAPES, "uneven": UNEVEN}.get(sys.argv[2] if len(sys.argv) == 3 else "", LIGHTS)
         if sys.argv[2:] == ["sets"]:                                   # nothing may be missing, or "all right" would mean nothing
             sets = {k: sorted(glob.glob(os.path.join(sys.argv[1], k, "*", "truth.json"))) for k in ("black", "plain", "real")}
             if not all(sets.values()):

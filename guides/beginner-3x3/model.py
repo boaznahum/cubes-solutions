@@ -248,7 +248,9 @@ class Solver:
         if p == pos("UFR") and fits(self.st, p):
             return
         if p[1] == 1:
-            self.play(CORNER_OUT[{pos(k): k for k in CORNER_OUT}[p]])
+            self.turn_until(lambda: where(self.st, t) == pos("UFR"))          # always from the same place, then its own place back
+            self.play(CORNER_OUT["UFR"])
+            self.turn_until(lambda: wanted(self.st, pos("UFR")) == t)
         self.turn_until(lambda: where(self.st, t) == pos("DFR"), "D")
         if col(self.st, pos("DFR"), NORMAL["D"]) == "white":
             self.play(CORNER_WHITE_DOWN)

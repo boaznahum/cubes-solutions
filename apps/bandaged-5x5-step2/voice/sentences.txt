@@ -201,4 +201,4 @@ c36c6c3887.m4a	Turn Uw2: the top two layers, twice.	Turn U W 2: the top two laye
 209de22b21.m4a	Turn Uw': the top two layers, the other way.	Turn U W prime: the top two layers, the other way.
 9d58f26e68.m4a	All long tiles are home. Step 3 is done.	All long tiles are home. Step 3 is done.
 79acadfdb1.m4a	The whole yellow side is done. Step 4 is done.	The whole yellow side is done. Step 4 is done.
-4d68594c73.m4a	Some small squares were not read right. Press New cube, and take new photos.	Some small squares were not read right. Press New cube, and take new photos.
+78b5b90220.m4a	Some small squares were not read right. Press Put the colours right.	Some small squares were not read right. Press Put the colours right.

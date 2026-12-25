@@ -79,12 +79,13 @@ const NEIGHBOUR = new Set();                                       // two places
 for (const a of CELLS) for (const b of CELLS) if (a[0] === b[0] && Math.abs(a[1] - b[1]) + Math.abs(a[2] - b[2]) === 1) NEIGHBOUR.add(a + b);
 
 /** What doesn't fit: pieces the cube doesn't have, and long tiles that can't be. 0 = a real cube. */
-function wrong(col, pairs) {
+function wrong(col, pairs) { return pieces(col) + tilesOf(pairs).bad; }
+function pieces(col) {
   const n = {};
   for (const p of RING) { const t = nameOf(p, col); n[t] = (n[t] || 0) + 1; }
   let bad = 0;
   for (const t in { ...n, ...WANT }) bad += Math.abs((n[t] || 0) - (WANT[t] || 0));
-  return bad + tilesOf(pairs).bad;
+  return bad;
 }
 /** The long tiles from the joined squares. A corner tile shows on two faces: both must show it. */
 function tilesOf(pairs) {
@@ -159,14 +160,21 @@ function together(faces, centre, read) {
   return best;
 }
 
+/** Where a square is wrong: a piece that the cube doesn't have, or has too often (then all of them: one is wrong), and a long tile with two colours. */
+function odd(cube) {
+  const col = cube.colours, long = cube.long(), n = {}, name = Object.fromEntries(RING.map(p => [p.ids[0], nameOf(p, col)]));
+  for (const t of Object.values(name)) n[t] = (n[t] || 0) + 1;
+  const off = new Set(RING.filter(p => n[name[p.ids[0]]] > (WANT[name[p.ids[0]]] || 0)).flatMap(p => p.ids));
+  return CELLS.filter(id => long[id] && col[long[id]] !== col[id] || off.has(id));
+}
 /** Everything the app wants to know about a cube that was read, or changed by hand. */
-export function judge(cube, bad, badTiles) {
+export function judge(cube, bad = pieces(cube.colours), badTiles = 0) {
   const counts = {}, col = cube.colours;
   for (const id of CELLS) counts[col[id]] = (counts[col[id]] || 0) + 1;
   const row = f => ['11', '13', '15'].map(k => col[f + k]);
   const yellow = ['U11', 'U13', 'U15', 'U31', 'U35', 'U51', 'U53', 'U55'].every(id => col[id] === 'Y') && [...'FRBL'].every(f => new Set(row(f)).size === 1);
-  const unsure = !!bad || Object.keys(NAMES).some(c => counts[c] !== 25);      // a wrong square in the middle of a face makes no piece that can't be: only the count shows it
-  return { cube, bad, unsure, badTiles, yellow, counts, tiles: cube.look() };
+  const strange = odd(cube), unsure = !!bad || strange.length > 0 || Object.keys(NAMES).some(c => ['x', 't'].some(k => CELLS.filter(id => col[id] === c && kind(id) === k).length !== 4));      // a wrong square in the middle of a face makes no piece that can't be: only the count shows it: 4 of each kind in each colour
+  return { cube, bad, unsure, badTiles, yellow, counts, odd: strange, tiles: cube.look() };
 }
 
 /** The reader says the yellow layer is done, the photos were hard to read: the same cube with that layer's colours put right. */

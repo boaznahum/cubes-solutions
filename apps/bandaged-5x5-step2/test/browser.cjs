@@ -128,8 +128,8 @@ const server = http.createServer((q, r) => {
     await next(); await p.waitForTimeout(300); await p.click('#lostBtn'); await p.click('#lostNo'); await p.click('#lostYes'); await p.waitForTimeout(300); await shot('9-rest-of-moves');
     const before = await p.textContent('#title'); await p.reload(); await p.waitForTimeout(500); await shot('D-reload');
     if (!(await p.locator('#guide').isVisible()) || await p.textContent('#title') !== before || await p.locator('#next').isDisabled()) errors.push('a reload: not the same cube at the same step, waiting for Next');
-    await p.goto('about:blank'); await p.goto(url); await p.waitForTimeout(500); if (await p.locator('#guide').isVisible() || !(await p.locator('#resume').isVisible())) errors.push('opened again: not the first screen');
-    await p.click('#resume'); await p.waitForSelector('#guide:not([hidden])'); const now = await p.textContent('#title'); if (now !== before) errors.push(`opened again: ${now}, not ${before}`);
+    await p.goto('about:blank'); await p.goto(url); await p.waitForTimeout(500); if (await p.locator('#guide').isVisible() || !(await p.locator('#mine').isVisible())) errors.push('opened again: not the first screen');
+    await p.click('#mine'); await p.locator('#mineList .pick').first().click(); await p.waitForSelector('#guide:not([hidden])'); const now = await p.textContent('#title'); if (now !== before) errors.push(`opened again: ${now}, not ${before}`);
     await end('advanced, page opened again');
   }
   if (photos.length && await part('4')) {

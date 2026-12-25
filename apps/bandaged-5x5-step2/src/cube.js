@@ -65,6 +65,12 @@ export class Cube {
   /** colours: {name: 'Y' ...}; tiles: the long tiles, each as two names on the same face, for example ['F12', 'F22'] */
   constructor(colours, tiles) { this.colours = { ...colours }; this.tiles = tiles.map(t => [...t]); }
   copy() { return new Cube(this.colours, this.tiles); }
+  /** Which squares are one long tile, on each face: {name: the other name}. A long tile over an edge or a corner shows on two faces. */
+  long() {
+    const l = {};
+    for (const [a, b] of this.tiles) for (const x of pieceOf(a)) for (const y of pieceOf(b)) if (x[0] === y[0]) { l[x] = y; l[y] = x; }
+    return l;
+  }
 
   /** Would this turn cut a long tile? */
   blocked(move) {

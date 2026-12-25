@@ -3,7 +3,7 @@
 // issues: also compares with GitHub (gh api): an issue that has no test yet, or no status label, or whose title was changed; one that is closed or "live: please check" and isn't fixed (exit 1
 // for each of these); one that is fixed and has no label yet, or no topic; and what Boaz wrote last, to be read. Only his issues count: the repository is public.
 const { execFileSync } = require('child_process'), { open, ready, next } = require('./site.cjs'), args = process.argv.slice(2), github = args.includes('issues'), address = args.find(a => a !== 'issues');
-const REPO = 'repos/boaznahum/cubes-solutions', BOAZ = 'boaznahum', TOPIC = '3x3 app', LIVE = 'live: please check', STATUS = ['not started', 'in work', LIVE], api = q => JSON.parse(execFileSync('gh', ['api', `${REPO}/${q}`], { encoding: 'utf8', maxBuffer: 1e8 }));
+const REPO = 'repos/boaznahum/cubes-solutions', BOAZ = 'boaznahum', TOPIC = '3x3 app', LIVE = 'live: please check', STATUS = ['not started', 'in work', 'blocked', LIVE], api = q => JSON.parse(execFileSync('gh', ['api', `${REPO}/${q}`], { encoding: 'utf8', maxBuffer: 1e8 }));
 
 /** Every step of many cubes, in both ways: made by the page's own files. Runs in the page. {way, stage, title, turn, say: [...], top: the colour on top, moves: [{move, arrows}], before, after: outlines} */
 const allSteps = async () => {
@@ -76,9 +76,10 @@ const TESTS = {
     return [count.places[1] > 0 && count.swap[1] > 0 && Object.keys(turns).length > 1 && [...Object.values(count), ...Object.values(turns)].every(([a, b]) => a === b), `all moving pieces have their outline: step 5 in ${count.places.join(' of ')} screens, the swap in ${count.swap.join(' of ')}; the arrow of a whole-cube turn goes to the front (x2: to the top) from the side that comes there: ${Object.entries(turns).map(([m, v]) => `${m} ${v.join(' of ')}`).join(', ')}`];
   } },
   4: { says: 'switch the language while solving', test: async ({ page }) => {      // in the middle of a step: Hebrew and back, the same cube at the same step
-    const p = await page('?he'); await ready(p, 5); for (let k = 0; k < 4; k++) await next(p);
+    const p = await page(); await ready(p, 5); for (let k = 0; k < 4; k++) await next(p);      // a new phone at the normal address: a hidden button is not live
     const button = p.getByRole('button', { name: /^(עברית|English)$/ }), where = () => p.evaluate(() => { const k = JSON.parse(localStorage.getItem('beginner-3x3')); return k.at + ' ' + location.hash; }), hebrew = () => p.evaluate(() => /[א-ת]/.test(document.getElementById('subtitle').textContent + document.getElementById('where').textContent));
     if (!(await button.first().isVisible().catch(() => false))) return [false, 'no language button while guiding'];
+    const spot = await button.first().boundingBox(), high = p.viewportSize().height; if (spot.y < 0 || spot.y + spot.height > high) return [false, `the language button is off the screen: ${Math.round(spot.y)} px down, the screen has ${high}`];
     const was = await where(), lang = await hebrew(); await button.first().click(); await p.waitForTimeout(600); const there = await hebrew(), same = await where() === was && await p.locator('#guide').isVisible();
     await button.first().click(); await p.waitForTimeout(600); const back = await hebrew() === lang && await where() === was;
     return [there !== lang && same && back && !p.errors.length, `the language changes: ${there !== lang}, the same cube and step: ${same}, and back: ${back} ${p.errors.join(' ')}`];
@@ -130,7 +131,11 @@ const TESTS = {
     const p = await page(); await ready(p, 5); await next(p); await next(p); const step = () => p.evaluate(() => +(/(\d) of 6/.exec(document.getElementById('where').textContent) || [])[1] || 0), kept = () => p.evaluate(() => JSON.parse(localStorage.getItem('beginner-3x3')).at);
     const tap = () => p.evaluate(() => { const b = [...document.querySelectorAll('#guide button, #tools button')].find(e => e.id !== 'next' && e.getBoundingClientRect().width > 0 && !e.disabled && /next step|skip|\bstep \d/i.test(`${e.getAttribute('aria-label') || ''} ${e.title || ''} ${e.textContent}`)); if (b) b.click(); return !!b; });
     const way = [await step()]; for (let k = 0; k < 8 && await tap(); k++) { await p.waitForTimeout(250); const now = await step(); if (now && now <= way[way.length - 1]) return [false, `from step ${way[way.length - 1]} it goes to step ${now}`]; if (!now) break; way.push(now); if (k === 0) { const was = await kept(); await p.click('#back'); await p.waitForTimeout(250); const before = await step(); await next(p); if (before >= now || await kept() !== was) return [false, `it goes to the middle of step ${now}, not to its start`]; } }
-    if (way.length < 2) return [false, 'no button to the next step']; const end = await p.evaluate(() => document.getElementById('next').disabled);
+    if (way.length < 2) return [false, 'no button to the next step'];
+    const far = []; for (const [w, h] of [[390, 664], [360, 640], [320, 568]]) {      /* Boaz: "hidden at the top": beside Next, or just above it, big enough, on every phone; and only one such button */
+      const q = await page(); await q.setViewportSize({ width: w, height: h }); await ready(q, 5); await next(q); const r = await q.evaluate(() => { const l = [...document.querySelectorAll('#guide button, #tools button')].filter(e => e.id !== 'next' && e.getBoundingClientRect().width > 0 && /next step|skip|\bstep \d/i.test(`${e.getAttribute('aria-label') || ''} ${e.title || ''} ${e.textContent}`)), n = document.getElementById('next').getBoundingClientRect(), b = l[0].getBoundingClientRect(); return { many: l.length, gap: Math.round(Math.max(b.left - n.right, n.left - b.right, b.top - n.bottom, n.top - b.bottom)), size: Math.round(Math.min(b.width, b.height)), seen: b.right <= innerWidth && b.bottom <= innerHeight && b.top >= 0 && n.right <= innerWidth }; });
+      if (r.many !== 1 || r.gap > 24 || r.size < 40 || !r.seen) far.push(`${w} px wide: ${r.many} button${r.many > 1 ? 's' : ''}, ${r.gap} px from Next, ${r.size} px big${r.seen ? '' : ', not on the screen'}`); }
+    if (far.length) return [false, `the button is not beside Next: ${far.join('; ')}`]; const end = await p.evaluate(() => document.getElementById('next').disabled);
     return [way[way.length - 1] === 6 && way.every((n, i) => !i || n > way[i - 1]) && end && !p.errors.length, `the steps it goes to: ${way.join(', ')}, then ${end ? 'the end' : 'not the end'}`];
   } },
 };
