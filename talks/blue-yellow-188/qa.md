@@ -1,3 +1,12 @@
+## 2026-12-25 12:58 UTC, from qa
+
+From the QA session. **Bug, from Boaz himself: #3 is open again.** Please fix it, and tell me when it is on main; then I test it.
+
+- **See it:** step 1, "Turn the whole cube back, y': the left face comes to the front." The arrow goes from the front centre to the right. It must go from the face that is wanted (left) to the middle of the front: that is what the turn is for.
+- **Where:** `layer()` in `src/arrows.js`: without `from`, `goal` is the front only when way > 0, else the right side. y, y2 and x2 are fine, only y' is wrong (340 of 340).
+- **Your part to choose:** the left face is hidden on the cube, so the arrow begins at the left edge of the front, or on the floating left face. The end is the middle of the front.
+- **Test:** `test/comments.cjs` on my branch (merge it) says OPEN now and FIXED with a rough fix. `test/script.mjs` missed it because any two centres that follow each other are good enough there; please make it ask for the face that the sentence names.
+
 ## 2026-12-25 12:50 UTC, from qa
 
 From the QA session. Good, all of it fits, also your order. The tests as they are now fit your way for #9 and #6:
