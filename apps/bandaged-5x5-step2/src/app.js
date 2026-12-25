@@ -4,7 +4,6 @@ import { assemble, NAMES, yellowDone } from './assemble.js';
 import { readLater, readPage } from './page.js';
 import { KNOWN, KNOWN34, mark } from './recipe.js';
 import { history, SAY, script } from './guide.js';
-import { unsure } from './guide34.js';
 import { Cube, moved, UP } from './cube.js';
 import { Drawing } from './draw.js';
 import { Voice } from './voice.js';
@@ -72,7 +71,8 @@ function look() {
   const open1 = !read.yellow && !read.bad;
   put($('warn'), open1 ? "In these photos the yellow layer isn't done yet: the picture shows what I read. Finish step 1 first, then take new photos. If the picture is wrong, take the photos again in better light."
     : !read.yellow ? 'Some small squares were hard to read, also in the yellow layer. If yours is done and the long tiles match, go on.'
-      : { 0: '', 3: 'Some small squares were hard to read. From step 3 on they matter: better take the photos again in better light.', 4: read.cube.look().every(t => UP.includes(t)) ? 'Some small squares were hard to read. In step 4 they matter: you may need new photos then.' : 'Some small squares were hard to read. Step 2 needs only the long tiles: compare those well. Before step 4 you may need new photos.' }[unsure(read.cube, read.cube.look().every(t => UP.includes(t)))]);
+      : !read.unsure ? '' : read.cube.look().every(t => UP.includes(t)) ? 'Some small squares were hard to read. From step 3 on they matter: better take the photos again in better light.'
+        : 'Some small squares were hard to read. Step 2 needs only the long tiles: compare those well. Before step 4 you may need new photos.');
   $('yes').hidden = open1;
   screen('check');
   new Drawing($('checkCube')).show(read.cube);
@@ -150,7 +150,7 @@ const PARTS = { 3: SAY.part[3].slice(0, -1), 4: SAY.part[4].slice(0, -1) };
 function where(s, told) {
   const w = $('where'), p = s.place;
   w.replaceChildren(); delete w.dataset.en;
-  if (p && p.part) w.append(show(p.name ? `Step ${p.part}: ${p.name}` : PARTS[p.part]));
+  if (p && p.part) w.append(show(PARTS[p.part]));                            // the case's name is in the list: it doesn't fit here
   else if (p) { const b = document.createElement('b'); b.className = p.colour; b.textContent = show(p.colour); w.append(b, ' ', show(p.number && told ? `Case ${p.number}: ${p.name}` : `Front face ${p.side + 1} of 4 · Dw position ${p.dw + 1} of 4`)); }
 }
 function paint(s, told = true) {

@@ -165,7 +165,8 @@ export function judge(cube, bad, badTiles) {
   for (const id of CELLS) counts[col[id]] = (counts[col[id]] || 0) + 1;
   const row = f => ['11', '13', '15'].map(k => col[f + k]);
   const yellow = ['U11', 'U13', 'U15', 'U31', 'U35', 'U51', 'U53', 'U55'].every(id => col[id] === 'Y') && [...'FRBL'].every(f => new Set(row(f)).size === 1);
-  return { cube, bad, badTiles, yellow, counts, tiles: cube.look() };
+  const unsure = !!bad || Object.keys(NAMES).some(c => counts[c] !== 25);      // a wrong square in the middle of a face makes no piece that can't be: only the count shows it
+  return { cube, bad, unsure, badTiles, yellow, counts, tiles: cube.look() };
 }
 
 /** The reader says the yellow layer is done, the photos were hard to read: the same cube with that layer's colours put right. */

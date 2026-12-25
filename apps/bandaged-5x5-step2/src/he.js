@@ -114,7 +114,6 @@ export const EXACT = {
   "In these photos the yellow layer isn't done yet: the picture shows what I read. Finish step 1 first, then take new photos. If the picture is wrong, take the photos again in better light.": 'בתמונות האלה השכבה הצהובה עוד לא גמורה: הציור מראה מה נקרא מהן. סיימו קודם את שלב 1, ואז צלמו שוב. אם הציור לא נכון, צלמו שוב באור טוב יותר.',
   'Some small squares were hard to read, also in the yellow layer. If yours is done and the long tiles match, go on.': 'היה קשה לקרוא כמה ריבועים קטנים, גם בשכבה הצהובה. אם היא גמורה אצלכם והאריחים הארוכים תואמים, המשיכו.',
   'Some small squares were hard to read. From step 3 on they matter: better take the photos again in better light.': 'היה קשה לקרוא כמה ריבועים קטנים. משלב 3 הם חשובים: כדאי לצלם שוב באור טוב יותר.',
-  'Some small squares were hard to read. In step 4 they matter: you may need new photos then.': 'היה קשה לקרוא כמה ריבועים קטנים. בשלב 4 הם חשובים: ייתכן שתצטרכו לצלם אז שוב.',
   'Some small squares were hard to read. Step 2 needs only the long tiles: compare those well. Before step 4 you may need new photos.': 'היה קשה לקרוא כמה ריבועים קטנים. שלב 2 צריך רק את האריחים הארוכים: השוו אותם היטב. לפני שלב 4 ייתכן שתצטרכו לצלם שוב.',
   'Is this your cube?': 'זו הקובייה שלכם?', 'Hold it with the yellow face on top and the blue face in front, and compare it with the picture.': 'החזיקו אותה כך שהפאה הצהובה למעלה והפאה הכחולה מלפנים, והשוו אותה לציור.',
   'No, back to the photos': 'לא, חזרה לתמונות', 'Yes, start': 'כן, מתחילים',

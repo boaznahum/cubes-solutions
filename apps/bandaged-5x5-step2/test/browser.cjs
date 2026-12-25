@@ -102,11 +102,11 @@ const server = http.createServer((q, r) => {
       await wait(100); await shot(`E-step${n}-start`); const big = {}; let k = 0;
       while (await p.textContent('#title') !== `Step ${n} is done`) {
         if (++k > 300) throw new Error('no end of step ' + n);
-        await next(); const t = await p.textContent('#where'), b = await p.locator('#title.big').count();
+        await next(); const t = await p.evaluate(() => document.querySelector('#lines li')?.textContent), b = await p.locator('#title.big').count();
         if (b) big[t] = (big[t] || 0) + 1; else if (k < 4 && /^(Turn|Hold)/.test(await p.textContent('#title'))) { await wait(200); await shot(`E-step${n}-piece`); }
         if (b && !big.shot) { big.shot = 1; await p.waitForTimeout(3200); await shot(`E-step${n}-move`); }
       }
-      delete big.shot; console.log(`${name}: ${JSON.stringify(big)}`); if (Object.keys(big).length < (n === '3' ? 4 : 7) || Object.keys(big).some(x => !x.startsWith(`Step ${n}: `))) errors.push(`${name}: its cases`);
+      delete big.shot; console.log(`${name}: ${JSON.stringify(big)}`); if (Object.keys(big).length < (n === '3' ? 4 : 7) ) errors.push(`${name}: its cases`);
       if (n === '4') await shot('E-step4-done'); await p.click('#restart');
     }
     // a small square that was read wrong: step 4 says so and stops
@@ -138,7 +138,7 @@ const server = http.createServer((q, r) => {
     await p.waitForTimeout(200); await shot('5-check'); await p.click('#no'); await shot('6-photos'); await p.locator('#thumbs button').first().click(); await shot('7-corners'); await p.click('#cornersOk'); await p.click('#yes'); await end('photos');
     // hard to read: the reader may go on; read well and not done: not
     for (const [bad, hidden] of [[6, false], [0, true]]) {
-      await p.route('**/src/assemble.js', async r => { const t = await (await r.fetch()).text(); await r.fulfill({ contentType: 'text/javascript', body: t.replace('return { cube, bad, badTiles, yellow,', `cube.colours.U11 = 'G'; return { cube, bad: ${bad}, badTiles, yellow: false,`) }); });
+      await p.route('**/src/assemble.js', async r => { const t = await (await r.fetch()).text(); await r.fulfill({ contentType: 'text/javascript', body: t.replace('return { cube, bad, unsure, badTiles, yellow,', `cube.colours.U11 = 'G'; return { cube, bad: ${bad}, unsure: ${bad > 0}, badTiles, yellow: false,`) }); });
       await p.evaluate(() => localStorage.clear()); await p.reload(); await p.setInputFiles('#files', photos); await p.waitForSelector('#check:not([hidden])', { timeout: 60000 });
       console.log(`yellow layer not seen, ${bad} pieces misread: "${await p.textContent('#warn')}"`);
       if (await p.locator('#yes').isHidden() !== hidden) errors.push('the button Yes, with ' + bad);

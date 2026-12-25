@@ -42,8 +42,6 @@ export function partOf(cube, later) {
   const see = eyes(cube), first = step3(later[3], see), lined = first?.line ? step3(later[3], (side, uw) => see(side, (uw + first.line) % 4)) : first;
   return !lined?.done ? 3 : step4(later[4], see)?.done ? 5 : 4;
 }
-/** 0: the squares that steps 3 and 4 need were read right; else the step that will need new photos. */
-export const unsure = (cube, up) => (up && !readRight(cube, 3) ? 3 : !readRight(cube, 4) ? 4 : 0);
 
 /** The steps of part 3 or 4. ctx: {cube, step(s): adds a step and turns the cube, next(): the next round, way, later, from: is it the first part} */
 export function part(n, { cube, step, next, way, later, known }) {
