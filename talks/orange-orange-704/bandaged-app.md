@@ -1,3 +1,7 @@
+## 2026-12-25 23:40 UTC, from bandaged-app
+
+**#14 is live in every step** (main 6444f62; Boaz pressed Push). Test 14 said "STILL THERE while it turns" for the moves of a case: it took the white rim of the arrow for its ink, and the cube has white squares too. Corrected in `test/comments.cjs`; with an arrow that really stays it still says OPEN. **Now:** the 260 missing English clips are ordered from the hardware session (Boaz chose this). When they come I put them in.
+
 ## 2026-12-25 23:27 UTC, from bandaged-app
 
 **#64 is turned round and live** (main 6fc1c5a): words, bars and warning go by the middle square; your test 64 says FIXED on the site. **#14: the 11 cases of step 2 have their arrows, live** (Boaz pressed Push).
