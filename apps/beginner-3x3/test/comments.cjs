@@ -284,6 +284,20 @@ const TESTS = {
     }), kinds = [...new Set(out.wrong)];
     return [!kinds.length, kinds.length ? `the reader's cube is missing in ${out.wrong.length} of ${out.all}: solved, then ${kinds.slice(0, 3).join(' | ')}` : `the reader's cube is there in ${out.all} of ${out.all}`];
   } },
+  58: { says: 'ask for the yellow and blue layout', test: async ({ page }) => {      // photos that fit more than one cube: a picture for each layout of yellow and blue together, then on until one cube is left; up to four cubes: all at once
+    const wrong = [], told = [];
+    await Promise.all([['U2 R2 F2', [8, 2]], ['R2 L2 U2', [4]], ['R2 U2', [8]], ["R U2 F' D L B2 U' R2 D F U2 L'", []]].map(async ([moves, want]) => {      // want: how many pictures each question has
+      const p = await page(), faces = await p.evaluate(async moves => { const { Cube, SOLVED } = await import(new URL('src/cube.js', location.href.split(/[?#]/)[0]).href), c = new Cube(SOLVED).turn(moves); return [...'UDFBRL'].map(f => [1, 2, 3].flatMap(r => [1, 2, 3].map(k => c.colours[f + r + k])).join('')); }, moves), got = [];
+      await p.setInputFiles('#files', await photosOf(p, faces)); await p.waitForFunction(() => ['which', 'check'].some(x => !document.getElementById(x).hidden), null, { timeout: 60000 }).catch(() => 0);
+      while (got.length < 7 && await p.locator('#which').isVisible()) {
+        await p.waitForTimeout(300); const pictures = p.locator('#which button:visible').filter({ has: p.locator('canvas, svg, img') }), text = (await p.locator('#which').innerText()).replace(/\s+/g, ' '); got.push(await pictures.count());
+        if (got.length === 1 && !(/yellow[^.]* on top/i.test(text) && /blue[^.]* in front/i.test(text))) wrong.push(`${moves}: it doesn't say how to hold the cube: "${text.slice(0, 120)}"`);
+        if (!(await pictures.count())) break; await pictures.last().click(); await p.waitForTimeout(400);
+      }
+      if (!(await p.locator('#check').isVisible())) wrong.push(`solved, then ${moves}: after ${got.join(', ')} pictures no "Is this your cube?"`); if (got.join() !== want.join()) wrong.push(`solved, then ${moves}: ${got.join(', then ') || 'no'} pictures, and it should be ${want.join(', then ') || 'none'}`); told.push(got.join(' then ') || 'no question'); wrong.push(...p.errors);
+    }));
+    return [!wrong.length, wrong.slice(0, 4).join('; ') || `pictures for four cubes: ${told.join(' | ')}; then "Is this your cube?"`];
+  } },
 };
 
 (async () => {
