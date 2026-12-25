@@ -73,7 +73,7 @@ export const EXACT = {
   'Take six photos, one of each face, in any order and any way round. Then follow the voice.': 'צלמו שש תמונות, אחת לכל פאה, בכל סדר ובכל כיוון. אחר כך עקבו אחרי הקול.',
   'The yellow layer must be done (': 'השכבה הצהובה צריכה להיות גמורה (', 'step 1': 'שלב 1',
   '). Hold the phone straight above each face. The photos stay on your phone.': '). החזיקו את הטלפון ישר מעל כל פאה. התמונות נשארות בטלפון שלכם.',
-  'Add photos': 'הוספת תמונות', 'Go on with your last cube': 'המשך עם הקובייה האחרונה', 'No cube in your hand?': 'אין קובייה ביד?', 'Choose a ready cube and watch how it is solved.': 'בחרו קובייה מוכנה וראו איך פותרים אותה.', 'Choose a cube': 'בחירת קובייה',
+  'Take a photo': 'לצלם', 'Add photos': 'הוספת תמונות', 'Go on with your last cube': 'המשך עם הקובייה האחרונה', 'No cube in your hand?': 'אין קובייה ביד?', 'Choose a ready cube and watch how it is solved.': 'בחרו קובייה מוכנה וראו איך פותרים אותה.', 'Choose a cube': 'בחירת קובייה',
   'Real cubes with the yellow layer done. The numbers are the cases of the guide that each one needs. Blue and grey cases are the harder ones.': 'קוביות אמיתיות שהשכבה הצהובה שלהן גמורה. המספרים הם המקרים במדריך שכל קובייה צריכה. המקרים הכחולים והאפורים קשים יותר.',
   'Back to the photos': 'חזרה לתמונות',
   // photos

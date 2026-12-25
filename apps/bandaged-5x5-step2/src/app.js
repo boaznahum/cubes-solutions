@@ -10,11 +10,11 @@ import { Voice } from './voice.js';
 import { about, packed, ready } from './bank.js';
 import { lang, setLang, show } from './words.js';
 
-const $ = id => document.getElementById(id), KEEP = 'bandaged-step2';
+const $ = id => document.getElementById(id), KEEP = 'bandaged-step2', HEBREW = window.HEBREW;
 /** A text on the page: written here in English, shown in the reader's language, and again when the language changes. */
 const put = (el, text) => { el.dataset.en = text; el.textContent = show(text); };
 const SCREENS = ['photos', 'bank', 'corners', 'check', 'lost', 'guide'];
-const screen = name => { if (name === 'photos') address(''); SCREENS.forEach(s => { $(s).hidden = s !== name; }); $('tools').hidden = name !== 'guide'; $('lang').hidden = name !== 'photos'; $('guideStep').hidden = name === 'guide'; $('resume').hidden = !kept(); const full = name === 'guide' || name === 'lost'; $('name').hidden = full; document.querySelector('main').classList.toggle('guiding', full); scrollTo(0, 0); };
+const screen = name => { if (name === 'photos') address(''); SCREENS.forEach(s => { $(s).hidden = s !== name; }); $('tools').hidden = name !== 'guide'; $('lang').hidden = name !== 'photos' || !HEBREW; document.querySelector('#guide .lang').hidden = !HEBREW; $('guideStep').hidden = name === 'guide'; $('resume').hidden = !kept(); const full = name === 'guide' || name === 'lost'; $('name').hidden = full; document.querySelector('main').classList.toggle('guiding', full); scrollTo(0, 0); };
 const say = t => { put($('notice'), t); $('notice').hidden = !t; };
 
 // ---- the guide's page: the only place the cases come from
@@ -74,7 +74,7 @@ function look() {
   screen('check');
   new Drawing($('checkCube')).show(read.cube);
 }
-$('files').onchange = async e => {
+$('files').onchange = $('shot').onchange = async e => {
   const files = [...e.target.files], bad = [];
   e.target.value = '';
   for (const [i, f] of files.entries()) { put($('problem'), `Reading photo ${i + 1} of ${files.length}…`); await new Promise(r => setTimeout(r, 20)); try { await add(f); } catch (x) { bad.push(x.message); } thumbs(); }
@@ -160,7 +160,7 @@ function paint(s, told = true) {
   if (p && p.number && told) { const a = document.createElement('a'); a.href = `../../guides/bandaged-5x5/#step2-p${p.number}`; a.target = '_blank'; a.textContent = show(`Case ${p.number} in the guide`); m.append(a); }
   if (s.done) { const a = document.createElement('a'); a.href = '../../guides/bandaged-5x5/#step3'; a.textContent = show('Go on with step 3'); m.append(a); }
   $('back').disabled = !at;
-  put($('sound'), voice.on ? 'Turn the voice off' : 'Turn the voice on');
+  speaker();
 }
 /** The heading; for moves the whole row, with the one that is played now in colour. */
 function title(s, now = s.at) {
@@ -237,7 +237,10 @@ function halt() { go.run++; busy = false; free(); voice.stop(); drawing.stop(); 
 $('next').onclick = () => { if (at < steps.length - 1) go(at + 1); };
 $('back').onclick = () => { if (at) go(at - 1); };
 $('pause').onclick = () => { if (!busy) go(at); else if (paused) { put($('pause'), 'Pause'); free(); turnOf(false); } else hold(); };
-$('sound').onclick = () => { voice.on = !voice.on; go(at); };
+// the voice, on or off: for every cube, and the next visit (before 2026-12-25 it was kept with each cube)
+const heard = () => { try { const t = localStorage.getItem(KEEP + '-sound'); return t && t === 'on'; } catch { return null; } };
+function speaker() { const b = $('sound'); b.className = voice.on ? '' : 'muted'; b.title = show(voice.on ? 'Turn the voice off' : 'Turn the voice on'); b.setAttribute('aria-label', b.title); }
+$('sound').onclick = () => { voice.turn(!voice.on); try { localStorage.setItem(KEEP + '-sound', voice.on ? 'on' : 'off'); } catch { /* private window */ } speaker(); keep(); if (voice.on) go(at); };
 // lost: compare with how the cube should look, turn by turn backwards, and go on from there
 let past = [], back = 0;
 function compare(k) {
@@ -268,7 +271,7 @@ document.querySelectorAll('[data-way]').forEach(b => { b.onclick = () => { if (b
 document.onkeydown = e => { if ($('guide').hidden || e.target.closest('button,a')) return; const on = lang === 'he' ? 'ArrowLeft' : 'ArrowRight'; if (e.key === on) $('next').click(); else if (/^Arrow(Left|Right)$/.test(e.key)) $('back').click(); if (e.key === ' ') { e.preventDefault(); $('pause').click(); } };
 addEventListener('resize', () => { if (!$('guide').hidden && !busy) drawing.show(steps[at].after, steps[at].marks); });
 
-// ---- the language: English, or Hebrew by the button or with ?lang=he; the reader's choice is kept
+// ---- the language: English, or Hebrew by the button (?lang=he opens it in Hebrew); the reader's choice is kept. The button is there only on a phone that once opened ?he, until Hebrew may go live
 const fixed = [];                                                    // the texts that stand in index.html
 for (const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); w.nextNode();) { const n = w.currentNode, en = n.data.trim(); if (en && !n.parentNode.closest('script,.lang')) fixed.push([t => { n.data = n.data.replace(n.data.trim(), () => t); }, en]); }
 for (const e of document.querySelectorAll('[aria-label]')) fixed.push([t => e.setAttribute('aria-label', t), e.getAttribute('aria-label')]);
@@ -279,22 +282,23 @@ function language(l) {
   fixed.forEach(([set, en]) => set(show(en)));
   document.querySelectorAll('[data-en]').forEach(e => put(e, e.dataset.en));
   document.querySelectorAll('.lang').forEach(b => { b.textContent = lang === 'he' ? 'English' : 'עברית'; b.lang = lang === 'he' ? 'en' : 'he'; });
-  document.documentElement.classList.add('ready');
+  document.documentElement.classList.add('ready'); speaker();
   return voice.load(lang === 'he' ? 'voice/he/index.json' : 'voice/index.json');
 }
-document.querySelectorAll('.lang').forEach(b => { b.onclick = async () => {
+document.querySelectorAll('.lang').forEach(b => { b.onclick = () => {
   const l = lang === 'he' ? 'en' : 'he', on = !$('guide').hidden;
   try { localStorage.setItem(KEEP + '-lang', l); } catch { /* private window */ }
-  window.history.replaceState(null, '', location.pathname + location.hash);
+  window.history.replaceState(null, '', location.pathname + '?he' + location.hash);
   if (on) halt(); voice.unlock();
-  await language(l);
+  language(l);
   if (on) go(at); else if (photos.length) thumbs();
 }; });
 language(document.documentElement.lang);
 
 // Opened again: the first screen, with a button for the cube that was being solved. A reload, or an address with a cube: that cube, where it was.
 const given = location.hash;
-const goOn = (k, still) => { way = k.way; voice.on = k.sound; return begin(new Cube(k.colours, k.tiles), k.from, k, still); };
+const goOn = (k, still) => { way = k.way; voice.on = heard() ?? k.sound; return begin(new Cube(k.colours, k.tiles), k.from, k, still); };
 $('resume').onclick = () => { const k = kept(); if (k) goOn(k); };
+voice.on = heard() ?? kept()?.sound !== false;
 screen('photos');
 if (given.startsWith('#cube=')) try { const t = decodeURIComponent(given.slice(6)), k = long(t); if (k) { address('cube=' + t); goOn(k, true).catch(() => screen('photos')); } } catch { /* not a cube */ }

@@ -10,7 +10,7 @@ A web page: six photos of the cube in, then it guides through step 2 of the guid
 | `src/cube.js` | the cube on the screen: turns, blocked turns, where the long tiles lie |
 | `src/photos.js`, `src/assemble.js` | one photo -> one face; six faces, any order and any way round -> one cube |
 | `src/guide.js` | the steps and every sentence, for "Step by step" and "Advanced" |
-| `src/words.js`, `src/he.js` | the language: the code has its texts in English, and `he.js` has the Hebrew of each. `?lang=he` opens the page in Hebrew; the button עברית / English changes it, and the choice is kept |
+| `src/words.js`, `src/he.js` | the language: the code has its texts in English, and `he.js` has the Hebrew of each. The button עברית / English changes it, also while solving, and the choice is kept. Until Boaz says that Hebrew may go live, the button is only on a phone that once opened `.../bandaged-5x5-step2/?he` (it remembers that); `?lang=he` opens the page in Hebrew at once |
 | `src/draw.js`, `src/voice.js`, `src/app.js` | the drawing, the voice, the page |
 | `cubes.json`, `src/bank.js` | the ready cubes to choose from (made by `build/bank.py`: add a cube there); the app solves them live |
 | `voice/sentences.txt` | every sentence, for the recorded voice (made by `build/voice_list.mjs`). A sentence without a clip is only a subtitle, never the phone's own voice, so make the clips before an update. Clips that aren't used any more stay for one update. Hebrew: `voice/he/`, the same way (`node build/voice_list.mjs he`) |
@@ -36,13 +36,14 @@ NODE_PATH=$(npm root -g) node test/browser.cjs [OUTDIR] [six photos]     # the w
 NODE_PATH=$(npm root -g) node test/hebrew.cjs [OUTDIR]                   # the page in Hebrew: right to left, no English left, the moves not turned round
 NODE_PATH=$(npm root -g) node test/update.cjs [COMMIT]                   # after a push: a browser with the old files still starts, with the cube at the same step
 NODE_PATH=$(npm root -g) node test/live.cjs [URL]                        # the page on the site, after a push: a cube, three reloads, the same step
+NODE_PATH=$(npm root -g) node test/sound.cjs [OUTDIR]                    # the speaker: off at once, the step goes on, the choice holds; the camera button on phones; who sees the language button
 NODE_PATH=$(npm root -g) node test/one_voice.cjs [OUTDIR]                # only the recorded voice: the list of clips late, slow, never there, or with holes
 NODE_PATH=$(npm root -g) node test/list.cjs [OUTDIR]                     # seven screen sizes: the newest case is always seen above the buttons
 NODE_PATH=$(npm root -g) node test/turning.cjs SHEET.png [CUBE] [CASE]    # a sheet of pictures: the orange outline while a case is turned (both counted from 0)
 node test/light.mjs [six photos, raw]      # the same photos in other light: warm, cold, dark, bright
 ```
 
-GitHub runs all but the last seven after every change of the guide or the app (`.github/workflows/bandaged-5x5-step2-app.yml`).
+GitHub runs all but the last eight after every change of the guide or the app (`.github/workflows/bandaged-5x5-step2-app.yml`).
 
 ## When step 2 changes
 
