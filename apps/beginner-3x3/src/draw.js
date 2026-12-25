@@ -14,9 +14,15 @@ export const placeOf = id => PLACE_OF[id];
 /** Where a piece is after this move. */
 export const movedTo = (at, move) => PLACE_OF[carry(move)[square(at, at[0])]];
 
-const goes = (m, move) => m.colour === 'orange' || 'xyz'.includes(move[0]) || m.rides && move[0] === 'U';
-/** The outlines after a move: orange goes with its piece; cyan is a place, and goes only with the whole cube, or if it `rides` also with the top. */
-export const carried = (marks, move) => marks.map(m => (goes(m, move) ? { ...m, at: movedTo(m.at, move) } : m));
+const goes = (m, move) => m.colour === 'orange' || 'xyz'.includes(move[0]) || m.rides && move[0] === 'U' || m.trip && (m.away ? m.away === move[0] : m.at.includes(move[0]));
+/** The outlines after a move: orange goes with its piece; cyan is a place, and goes only with the whole cube, or if it `rides` also with the top. One that makes a `trip` goes with
+ *  the turn that takes its place away, stands still while other layers turn, and comes back with the next turn of that face (home, away: from where, with which face). */
+export const carried = (marks, move) => marks.map(m => {
+  if (!goes(m, move)) return m;
+  const at = movedTo(m.at, move);
+  if (!m.trip || 'xyz'.includes(move[0])) return { ...m, at };
+  return m.away ? { ...m, at: m.home, home: null, away: null } : { ...m, at, home: m.at, away: move[0] };
+});
 
 export class Drawing {
   /** small: only the cube, without the hidden faces (the pictures in the list) */
@@ -86,7 +92,7 @@ export class Drawing {
     return true;
   }
 
-  /** Plays moves one after the other from `cube`; the outlines go as in carried(); one that stays is not drawn while its layer turns. Resolves true when it reached the end. */
+  /** Plays moves one after the other from `cube`; the outlines go as in carried(); one that stays stands still while its layer turns. Resolves true when it reached the end. */
   async play(cube, moves, marks = [], speed = 1) {
     const run = ++this.run;
     let c = cube.copy();
@@ -95,7 +101,7 @@ export class Drawing {
       while (true) {
         const f = Math.min(1, (performance.now() - t0) / ms);
         if (run !== this.run) return false;
-        this.show(c, marks.filter(x => goes(x, m) || !squares(x.at).some(id => layers.includes(PLACE[id][axis]))), { axis, layers, angle: angle * (f * f * (3 - 2 * f)) });
+        this.show(c, marks.map(x => (goes(x, m) ? x : { ...x, still: true })), { axis, layers, angle: angle * (f * f * (3 - 2 * f)) });
         if (f === 1) break;
         await frameTime();
       }

@@ -2,6 +2,7 @@
                               python3 test/photos.py DIR [FIRST LAST]  (from test/make_photos.py: the truth is known; also in other light)
                               python3 test/photos.py DIR mixed  (five photos of one cube and one of another: is that noticed?)
                               python3 test/photos.py DIR shapes (the same photos turned, smaller, from further away, blurred)
+                              python3 test/photos.py DIR faces > FACES.json   (the colours of all squares of all sets, in all lights: for test/stickers.mjs)
                               python3 test/photos.py six photos  (JPG, PNG or HEIC: prints what it read; look if it is right)
 Real photos stay out of git: they are in Drive, "Photos of the cubes" (My-Videos-ai/3x3), a folder for each set, with its truth.json: "seen": what each
 photo shows, row by row, read by eye; "fits": false if the six are not one cube: then the page must say so."""
@@ -99,6 +100,13 @@ if __name__ == "__main__":
                 got = list(pool.map(mixed, [(d, dirs[(i + 1) % len(dirs)], 1 + i % 6) for i, d in enumerate(dirs)]))
             print("\n".join(g[1] for g in got))
             sys.exit(0 if all(g[0] for g in got) else 1)
+        if sys.argv[2:] == ["faces"]:
+            os.environ["FACES"] = "1"
+            dirs = sorted(os.path.dirname(f) for f in glob.glob(os.path.join(sys.argv[1], "*", "*", "truth.json")))
+            with ThreadPoolExecutor(os.cpu_count()) as pool:
+                got = list(pool.map(lambda a: {"set": os.path.relpath(a[0], sys.argv[1]), "light": a[1], "truth": json.load(open(f"{a[0]}/truth.json")), "read": read([f"{a[0]}/{k}.jpg" for k in range(1, 7)], LIGHTS[a[1]])}, [(d, n) for d in dirs for n in LIGHTS]))
+            print(json.dumps(got))
+            sys.exit(0)
         with ThreadPoolExecutor(os.cpu_count()) as pool:
             got = []
             for g in pool.map(one, [(d, n) for d in dirs for n in names]):
