@@ -15,7 +15,7 @@ import { keepLasting, openLasting } from './lasting.js';
 import { T, page as words, turnPage } from './words.js';
 
 const $ = id => document.getElementById(id), KEEP = 'beginner-3x3', HEBREW = location.search === '?he', SCREENS = ['photos', 'library', 'bank', 'mix', 'corners', 'which', 'check', 'lost', 'guide'];
-const screen = name => { if (['photos', 'library'].includes(name)) address(''); SCREENS.forEach(s => { $(s).hidden = s !== name; }); $('tools').hidden = name !== 'guide'; $('lang').hidden = name !== 'photos' || !HEBREW; offer(); $('name').hidden = !['photos', 'corners'].includes(name); document.querySelector('main').classList.toggle('guiding', ['guide', 'lost'].includes(name)); scrollTo(0, 0); };
+const screen = name => { if (['photos', 'library'].includes(name)) address(''); SCREENS.forEach(s => { $(s).hidden = s !== name; }); $('tools').hidden = name !== 'guide'; $('lang').hidden = name !== 'photos' || !HEBREW; $('name').hidden = !['photos', 'corners'].includes(name); document.querySelector('main').classList.toggle('guiding', ['guide', 'lost'].includes(name)); scrollTo(0, 0); };
 let noticed = '', told = '';
 const say = t => { noticed = t; $('notice').textContent = T(t); $('notice').hidden = !t; }, hands = c => T(`the ${NAMES[c.see('U', 'U')]} face on top and the ${NAMES[c.see('F', 'F')]} face in front`);
 const pause = ms => new Promise(r => setTimeout(r, ms));
@@ -194,13 +194,11 @@ function cubes() {
   const last = kept(), own = kept(OWN), list = named(), other = k => k && !list.some(x => x.id === k.id);
   return [...(other(last) ? [{ k: last, name: T('Last cube') }] : []), ...(other(own) && last?.from !== 'photos' ? [{ k: own, name: T('The cube from your photos') }] : []), ...list.sort((a, b) => b.time - a.time).map(k => ({ k, name: k.name, saved: true }))];
 }
-function offer() { $('mine').hidden = !cubes().length; }
 async function library() {
   await page;
   if (!rules) return;
   const all = cubes().map(c => { const steps = made(c.k.parts, c.k.from), i = stepOf(steps, c.k), n = STAGES[steps[i].stage]; return { ...c, cube: steps[i].cube, line: n ? `Step ${n[0]} of 6: ${inColour(n[1], steps[i].base)}` : steps[c.k.at]?.end ? 'Solved. Tap to start again.' : 'From the start' }; });
-  if (!all.length) return screen('photos');
-  screen('library'); $('mineLost').hidden = lasts || !!window.claude;
+  screen('library'); $('mineNone').hidden = !!all.length; $('mineHow').hidden = !all.length; $('mineLost').hidden = lasts || !!window.claude;
   $('mineList').replaceChildren(...all.map(c => {
     const box = document.createElement('div'), edit = document.createElement('button');
     box.className = 'own'; edit.className = 'link'; edit.textContent = T(c.saved ? 'Edit' : 'Name it'); edit.onclick = () => naming(box, c);
@@ -351,6 +349,6 @@ language(spoken);
 if (kept()?.from === 'photos' && !kept(OWN)) write(OWN, kept());      // kept before there was a second place
 const [what, given] = [location.hash.slice(1).split('=')[0], decodeURIComponent(location.hash).split('=')[1]];
 screen('photos');
-openLasting([KEEP, OWN, MINE], (key, t) => { const old = read(key); let k = null; try { k = JSON.parse(t); } catch { return; } if (!k || old && (old.time || 0) >= (k.time || 0)) return; memory[key] = t; try { localStorage.setItem(key, t); } catch { /* not allowed here */ } offer(); });
+openLasting([KEEP, OWN, MINE], (key, t) => { const old = read(key); let k = null; try { k = JSON.parse(t); } catch { return; } if (!k || old && (old.time || 0) >= (k.time || 0)) return; memory[key] = t; try { localStorage.setItem(key, t); } catch { /* not allowed here */ } if (!$('library').hidden && !document.querySelector('.naming')) library(); });
 if (what === 'cube') page.then(() => { const k = rules && long(given); if (k) { voice.on = k.sound; begin(null, k.from, k, true); } });
 if (what === 'check') try { check(new Cube(colours(given))); } catch { /* not a cube */ }
