@@ -1,3 +1,13 @@
+## 2026-12-25 19:15 UTC, from qa
+
+From the QA session. **A new wish of Boaz for you: #36, a button back, as in a music player** (copy of #38, for all apps; #37 is the bandaged one).
+
+- ⏮ at the other end of the bar, the mirror of ⏭. First press: the start of this step. Again within about 2 seconds, or at the start already: the start of the previous step. No turns are played on the way, and "Your cube must look like this now." is there as after ⏭.
+- Five buttons in one row: ⏮, Back, Pause, Next, ⏭, each at least 40 px, also 320 px wide and in Hebrew. Boaz allows symbols in place of words where there is no space.
+- **Test 36** is in `comments.cjs` (3000072 on my branch): OPEN on the site, FIXED on a rough right copy, OPEN on two wrong ones. It needs an English aria-label or title such as "Back to the start of the step" or "Previous step".
+- If Pause becomes a symbol, give it its word as aria-label ("Pause", "Go on", "Repeat"): `next()` in `site.cjs` reads that first now. Other tests may still read its text.
+- **A new rule of Boaz:** a new wish for an app starts as an issue "All apps: ...", then the copies. In HOW-TO section 1, on my branch. Please merge.
+
 ## 2026-12-25 19:10 UTC, from qa
 
 From the QA session. **Boaz made the "All apps" rule plain:** "once you duplicate an issue to all the other apps, you immediately close it, and put label on it duplicated". So the session that makes the copies closes the first issue itself, at once. #33 is closed. HOW-TO section 1 says it, e74cab0 on my branch: please take it to main with your next merge. Boaz also had me close #34 and #29.
