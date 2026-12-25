@@ -242,8 +242,8 @@ function paint(s) {
   document.querySelectorAll('[data-way]').forEach(b => b.setAttribute('aria-pressed', b.dataset.way === wayNow()));
   $('where').textContent = n && !s.done ? T(`Step ${n} of 6: ${name}${s.count === null ? '' : ` · ${s.count} of 4 done`}`) : '';
   $('part').textContent = at === jumped ? T('Your cube must look like this now.') : [s.name, s.sum].filter(Boolean).map(T).join(' · ');
-  const to = ahead(), k = to && !to.s.done && STAGES[to.s.stage][0]; $('skip').hidden = !to;
-  if (to) { $('skip').textContent = `${T(k ? `Step ${k}` : 'The end')} ›`; $('skip').setAttribute('aria-label', T(k ? `Skip to step ${k}` : 'Skip to the solved cube')); }
+  const to = ahead(), k = to && !to.s.done && STAGES[to.s.stage][0]; $('skip').disabled = !to;
+  $('skip').title = T(k ? `Skip to step ${k}` : 'Skip to the solved cube'); $('skip').setAttribute('aria-label', $('skip').title);
   title(s);
   const m = $('more'); m.replaceChildren();
   if (n && !s.done) { const a = document.createElement('a'); a.href = `../../guides/beginner-3x3/#${anchor}`; a.target = '_blank'; a.textContent = T(`Step ${n} in the guide`); m.append(a); }
