@@ -21,6 +21,21 @@ const allSteps = async () => {
   return out;
 };
 const NAMES = { B: 'blue', R: 'red', G: 'green', O: 'orange', Y: 'yellow', W: 'white' }, SWAP = "R U R' U R U2 R' U", CYCLE = "U R U' L' U R' U' L", few = l => [...new Set(l)].slice(0, 3).join(' | ');
+/** Six made-up photos: flat faces with black lines on a table. faces: nine letters each. */
+const photosOf = (p, faces) => p.evaluate(faces => faces.map((f, n) => {
+  const c = document.createElement('canvas'), g = c.getContext('2d'), C = { Y: '#ecde32', W: '#e4e2e0', B: '#285ac8', G: '#37a550', R: '#be2837', O: '#f27d28' }; c.width = 900; c.height = 1200; g.fillStyle = '#a89a86'; g.fillRect(0, 0, 900, 1200);
+  g.translate(450, 600); g.rotate((n - 2.5) * .03); g.fillStyle = '#141414'; g.fillRect(-300, -300, 600, 600); [...f].forEach((x, i) => { g.fillStyle = C[x]; g.fillRect(-288 + (i % 3) * 196, -288 + Math.floor(i / 3) * 196, 184, 184); }); return c.toDataURL('image/png').split(',')[1];
+}), faces).then(l => l.map((b, i) => ({ name: `${i + 1}.png`, mimeType: 'image/png', buffer: Buffer.from(b, 'base64') })));
+/** The nine letters of each face of ready cube n; swap: these squares change places, as stickers do. */
+const facesOf = (p, n, swap = []) => p.evaluate(async ([n, swap]) => {
+  const load = f => import(new URL('src/' + f, location.href.split(/[?#]/)[0]).href), { ready } = await load('bank.js'), c = { ...ready((await (await fetch('cubes.json')).json())[n]).colours };
+  for (const [a, b] of swap) [c[a], c[b]] = [c[b], c[a]]; return [...'UDFBRL'].map(f => [1, 2, 3].flatMap(r => [1, 2, 3].map(k => c[f + r + k])).join(''));
+}, [n, swap]);
+/** Adds the photos; what the page says then, and whether it lets the reader start. */
+async function shown(p, photos) {
+  await p.setInputFiles('#files', photos); await p.waitForFunction(() => document.querySelectorAll('#thumbs button').length === 6 && !/^Reading/.test(document.getElementById('problem').textContent), null, { timeout: 60000 }); await p.waitForTimeout(400);
+  return p.evaluate(() => { const at = ['photos', 'which', 'check'].map(x => document.getElementById(x)).find(x => x && !x.hidden) || document.querySelector('main'); return { screen: at.id, text: at.innerText.replace(/\s+/g, ' '), says: [...document.querySelectorAll('[role=alert]')].map(x => x.offsetParent ? x.textContent : '').join(' ').trim(), start: at.id === 'check' && !document.getElementById('yes').disabled }; });
+}
 const TESTS = {
   1: { says: 'The white layer', test: async ({ steps }) => {      // a layer is named by its place first, and it is the right place
     const wrong = [];
@@ -63,6 +78,18 @@ const TESTS = {
     await p.click('#mine'); await p.waitForTimeout(500); const there = await p.locator('#library').isVisible(), rows = await p.locator('#mineList .pick').count(), text = there ? (await p.locator('#library').innerText()).replace(/\s+/g, ' ') : '', empty = /no cubes?|empty|nothing|yet/i.test(text);
     if (there) await p.click('#mineBack'); const back = await p.locator('#photos').isVisible();
     return [there && !rows && empty && back && !p.errors.length, there ? `opens, and says: "${text.slice(0, 160)}"${empty ? '' : ' (nothing tells that there are no cubes yet)'}` : 'the button does nothing'];
+  } },
+  6: { says: 'Stickers in wrong places', test: async ({ page }) => {      // moved stickers are announced, and never a false cube; a good cube opens as always
+    const some = { 'two stickers': [['F12', 'L23']], 'four stickers': [['F12', 'L23'], ['U13', 'B32']], 'six stickers': [['F12', 'L23'], ['U13', 'B32'], ['R11', 'D12']] }, told = [];
+    const good = await page(), g = await shown(good, await photosOf(good, await facesOf(good, 5))); if (!g.start || /sticker/i.test(g.text)) return [false, `a good cube doesn't open: ${g.screen}: ${g.says}`];
+    for (const [name, swap] of Object.entries(some)) { const p = await page(), s = await shown(p, await photosOf(p, await facesOf(p, 5, swap))); const said = /sticker/i.test(s.text); told.push([name, said && (!s.start || swap.length === 1), s.start && !(said && swap.length === 1) ? `a false cube is offered, with "Yes, start". ${s.says}` : s.says]); /* two alone may also be a bad photo: then the page may ask */ }
+    return [told.every(t => t[1]), told.map(([n, is, t]) => `${n} moved: ${is ? 'announced' : 'not announced'}: "${t.slice(0, 110)}"`).join('; ')];
+  } },
+  7: { says: 'On Android there is no option to take pictures', test: async ({ page }) => {      // Android opens the camera only for a button of its own (capture); the gallery must stay
+    const p = await page(), look = await p.evaluate(() => [...document.querySelectorAll('#photos input[type=file]')].map(e => { const l = e.closest('label') || document.querySelector(`label[for="${e.id}"]`) || document.body, r = l.getBoundingClientRect(); return { camera: e.hasAttribute('capture'), seen: r.width > 40 && r.height > 30 && l !== document.body, text: l.innerText.trim() }; }));
+    const camera = look.find(x => x.camera), gallery = look.find(x => !x.camera); if (!camera || !camera.seen) return [false, `no button for the camera (${look.map(x => `"${x.text}": the gallery`).join(', ')})`];
+    const shots = await photosOf(p, await facesOf(p, 5)); for (const [k, s] of shots.entries()) { await p.setInputFiles('#photos input[type=file][capture]', s); await p.waitForFunction(k => document.querySelectorAll('#thumbs button').length === k && !/^Reading/.test(document.getElementById('problem').textContent), k + 1, { timeout: 30000 }); await p.waitForTimeout(300); }
+    const on = await p.locator('#check').isVisible(); return [!!gallery && gallery.seen && on && !p.errors.length, `"${camera.text}" opens the camera, six photos one by one ${on ? 'give the cube' : "don't give the cube"}${gallery ? '' : ', but the gallery is gone'}`];
   } },
 };
 
