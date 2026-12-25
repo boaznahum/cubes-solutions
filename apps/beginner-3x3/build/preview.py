@@ -23,7 +23,7 @@ end = html.index("<h2 ", html.index('<h2 id="twist">') + 5)
 open(os.path.join(OUT, "guide.txt"), "w", encoding="utf-8").write(html[html.index('<h2 id="cross">'):end] + "<h2 >")
 change("index.html", [('<link rel="icon" href="../../guides/beginner-3x3/img/icon.svg" type="image/svg+xml">\n', '<meta name="claude:search" content="A phone page that reads a 3x3 cube from six photos, or scrambles one, and guides to the solved cube move by move, with a realistic drawn cube, a voice and subtitles.">\n'),
                       ("../../guides/assets/style.css", "style.css"), ("../../guides/", SITE)])
-change("src/app.js", [("fetch('../../guides/beginner-3x3/index.html'", "fetch('guide.txt'"), ("../../guides/", SITE)])
+change("src/app.js", [("location.search === '?he'", 'true'), ("fetch('../../guides/beginner-3x3/index.html'", "fetch('guide.txt'"), ("../../guides/", SITE)])
 for folder in ("voice", "voice/he"):
     if not os.path.exists(os.path.join(APP, folder, "index.json")):
         continue

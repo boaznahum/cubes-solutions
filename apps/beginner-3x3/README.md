@@ -20,7 +20,7 @@ A web page: six photos of a 3x3 in (or a scrambled or a ready cube), then it gui
 
 ## Hebrew
 
-The code keeps its English texts; `T()` in `words.js` turns one into Hebrew when it is shown. The page goes from right to left, the moves stay left to right. A button on the first screen changes the language.
+The code keeps its English texts; `T()` in `words.js` turns one into Hebrew when it is shown. The page goes from right to left, the moves stay left to right. A button on the first screen changes the language. On the site it is there only at `.../beginner-3x3/?he`, until Boaz says that Hebrew may go live (`HEBREW` in `src/app.js`); the private page always has it.
 
 - **A new or changed English text needs its Hebrew:** a sentence in `src/he.js`, anything else in `src/words.js`. `node test/hebrew.mjs` finds what is missing.
 - Write a sentence with all its vowel points, so that masculine and feminine are plain (edge צלע, corner פינה, face פאה and layer שכבה are she; centre מרכז, cross צלב and place מקום are he). The reader is addressed in the plural.
