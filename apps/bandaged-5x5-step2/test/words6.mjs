@@ -22,6 +22,10 @@ const NAMES = { W: 'white', Y: 'yellow', R: 'red', O: 'orange', G: 'green', B: '
 const SWAPS = [['goes', S.goes6.F25, S.goes6.F21], ['colours of a half', S.half('red', 'blue'), S.half('red', 'green')], ['which edge', S.from.L, S.from.R], ['on top or on the side', S.way6.U, S.way6.side], ['stuck or not', S.seekHalf, S.stuck6], ['the back edge', S.inBack, S.empty6], ['wrong ones', S.missing(1), S.missing(2)], ['wrong ones, more', S.missing(4), S.missing(5)],
   ['colour of a centre', S.piece6('red'), S.piece6('blue')], ['face', S.face6('orange'), S.face6('green')], ['none on top', S.bring6, S.noneTop('red')], ['line', S.line6, S.front6], ['parity', S.parity, S.lastEdges], ['a good half', S.goodBack, S.turnEdges], ['the edges are done', S.line6, S.end6], ['outline']];
 let swap = null; const tell = t => (!swap || !swap[1] ? t : t === swap[1] ? swap[2] : t === swap[2] ? swap[1] : t);
+/** The step that ends the row of moves that begins with s. */
+const rowEnd = (steps, s) => { let e = s; for (let i = steps.indexOf(s) + 1; !s.together && steps[i]?.sequence === s.sequence && steps[i].at; i++) e = steps[i]; return e; };
+/** The next step says that no piece is on top: so one is fetched from another side first, and the named face waits. */
+const acts6 = (steps, s) => (steps[steps.indexOf(s) + 1]?.acts || []).some(a => Object.values(NAMES).some(n => (a.say || a) === S.noneTop(n)));
 const heard = new Set(), wrong = new Map(), no = (what, where) => wrong.set(what, [...(wrong.get(what) || []), where]); let sentences = 0;
 function check(cube, way, name) {
   const steps = script(cube, cases, way, 'bank', later); if (steps.at(-1).end !== true || !solved(steps.at(-1).after)) return no('the cube is not solved', name);
@@ -47,16 +51,16 @@ function check(cube, way, name) {
         if (say === S.push) true6(say, wing && !good(wing)); if (say === S.lastEdges) true6(say, at('L') === 2 && at('R') === 2 && at('F') + at('B') < 4); if (say === S.four) true6(say, at('F') + at('B') === 0);
         if (say === S.parity) { const bad = all.filter(p => !good(p)); true6(say, bad.length === 2 && sides === 4 && bad.flat().every(id => orange.includes(id)) && orange.length === 4); }
         const face = Object.entries(NAMES).find(([, n]) => say === S.piece6(n) || say === S.noneTop(n) || say === S.back6(n) || say === S.face6(n));
-        for (let n = 1; n <= 5; n++) if (say === S.missing(n)) true6(say, FREE.filter(k => col('F' + k) !== ctr('F')).length === n && cyan.length === n && cyan.every(id => id[0] === 'F' && col(id) !== ctr('F')));
+        for (let n = 1; n <= 5; n++) if (say === S.missing(n)) { /* the face that is named; it can wait on another side while a piece is fetched */ const f = [...'FRBL'].find(x => s.title === `The ${NAMES[ctr(x)]} face`); true6(say, f && FREE.filter(k => col(f + k) !== ctr(f)).length === n && cyan.length === n && cyan.every(id => id[0] === f && col(id) !== ctr(f))); }
         if (face && say === S.piece6(face[1])) true6(say, orange.length === 1 && cyan.length === 1 && orange[0][0] === 'U' && col(orange[0]) === face[0] && ctr('F') === face[0] && cyan[0][0] === 'F' && col(cyan[0]) !== face[0] && kind(orange[0]) === kind(cyan[0]));
         if (face && say === S.noneTop(face[1])) { const k = pick(acts[i + 1]?.marks, 'orange')[0]; true6(say, k && !['22', '23', '24', '32', '34', '42', '43', '44'].some(x => kind('U' + x) === kind(k) && col('U' + x) === face[0])); }
         if (say === S.elsewhere) true6(say, orange.length === 1 && orange[0][0] !== 'U' && col(orange[0]) !== ctr(orange[0][0]) && steps.length > 0);
-        if (face && [S.face6(face[1]), S.back6(face[1])].includes(say)) late.push([say, () => ctr('F') === face[0]]);
+        if (face && say === S.back6(face[1])) late.push([say, () => ctr('F') === face[0]]); if (face && say === S.face6(face[1])) late.push([say, () => { const o = pick(s.marks, 'cyan'); return o.length > 0 && o.every(id => ctr(id[0]) === face[0]) && (ctr('F') === face[0] || acts6(steps, s)); }]);
         if (say === S.end6) { true6(say, 'FRBL'.split('').every(f => FREE.every(k => col(f + k) === ctr(f)))); late.push([say, () => solved(c)]); }
         if (say === S.line6) late.push([say, () => [...'FRBL'].every(f => col(f + '13') === ctr(f) && col(f + '11') === ctr(f))]);
         if (say === S.above6) late.push([say, () => { const p = pick(s.marks, 'orange'), k = side(p); return p.length === 2 && col(k) === ctr(k[0]); }]);
         if (say === S.front6) late.push([say, () => { const p = pick(s.marks, 'orange'); return p.length === 2 && side(p)[0] === 'F' && col(side(p)) === ctr('F'); }]);
-        if (say === S.up6) late.push([say, () => pick(s.marks, 'orange').every(id => id[0] === 'U')]);
+        if (say === S.up6) late.push([say, () => pick(rowEnd(steps, s).marks, 'orange').every(id => id[0] === 'U')]);
         if (say === S.turnEdges) late.push([say, () => at('L') === 2 && at('R') === 2 && at('F') + at('B') < 4]); if (say === S.goodBack) late.push([say, () => at('B') > 0]);
         if (say === S.bring6) late.push([say, () => { const o = pick(s.marks, 'orange')[0], x = pick(s.marks, 'cyan')[0]; return o[0] === 'U' && x[0] === 'F' && kind(o) === kind(x) && col(o) === ctr('F'); }]);
       }
