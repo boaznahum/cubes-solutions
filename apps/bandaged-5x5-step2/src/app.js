@@ -1,11 +1,11 @@
 // The page: photos -> check -> guiding. Everything runs in the browser.
 import { onto, findFace, readFace } from './photos.js';
-import { assemble, judge, NAMES, yellowDone } from './assemble.js';
+import { assemble, fits, judge, NAMES, yellowDone } from './assemble.js';
 import { readLater, readPage } from './page.js';
 import { KNOWN, KNOWN34, mark } from './recipe.js';
 import { changed, history, isWay, SAY, script, wayAt } from './guide.js';
-import { Cube, moved, UP } from './cube.js';
-import { Drawing, HEX } from './draw.js';
+import { CELLS, Cube, moved, pieceOf, UP } from './cube.js';
+import { Drawing, flat, HEX } from './draw.js';
 import { Voice } from './voice.js';
 import { about, packed, ready } from './bank.js';
 import * as mine from './mine.js';
@@ -14,8 +14,8 @@ import { lang, setLang, show } from './words.js';
 const $ = id => document.getElementById(id), KEEP = 'bandaged-step2';
 /** A text on the page: written here in English, shown in the reader's language, and again when the language changes. */
 const put = (el, text) => { el.dataset.en = text; el.textContent = show(text); };
-const SCREENS = ['photos', 'library', 'bank', 'corners', 'check', 'lost', 'guide'];
-const screen = name => { if (['photos', 'library'].includes(name)) address(''); SCREENS.forEach(s => { $(s).hidden = s !== name; }); $('tools').hidden = name !== 'guide'; $('lang').hidden = name !== 'photos'; $('guideStep').hidden = name === 'guide';  const full = name === 'guide' || name === 'lost'; $('name').hidden = full; document.querySelector('main').classList.toggle('guiding', full); scrollTo(0, 0); };
+const SCREENS = ['photos', 'library', 'bank', 'corners', 'which', 'check', 'lost', 'guide'];
+const screen = name => { if (['photos', 'library'].includes(name)) address(''); SCREENS.forEach(s => { $(s).hidden = s !== name; }); $('tools').hidden = name !== 'guide'; $('lang').hidden = name !== 'photos'; $('guideStep').hidden = name === 'guide';  const full = name === 'guide' || name === 'lost' || name === 'which'; $('name').hidden = full; document.querySelector('main').classList.toggle('guiding', full); scrollTo(0, 0); };
 const say = t => { put($('notice'), t); $('notice').hidden = !t; };
 
 // ---- the guide's page: the only place the cases come from
@@ -69,15 +69,34 @@ function look() {
   read = assemble(photos.map(p => readFace(p.img, p.q)));
   if (read.error) { const l = a => a.map(c => NAMES[c]).join(' and '); put($('problem'), `Two photos show the ${l(read.twice)} face, and the ${l(read.missing)} face is missing. The middle square tells which face it is. Remove one and add the other.`); return; }
   if (read.badTiles) { put($('problem'), "The six photos don't fit together. Take them again: straight above, sharp, without a strong shadow or reflection. Don't turn any layer between photos."); return; }
-  check(read.cube);
+  settled = new Set(); ask(read.cube, cube => check(cube));
 }
+
+// ---- "Which one is your cube?": the photos can fit more than one, as after step 2, when the whole edge of the yellow face is yellow. Never choose for the reader (#53)
+let settled = null;                                                            // the faces that the reader has compared; null: this cube isn't from photos
+function ask(cube, done) {
+  const on = (c, f) => { const long = c.long(); return CELLS.filter(id => id[0] === f).map(id => c.colours[id] + (long[id] || '')).join(); };
+  const all = fits(cube).filter(c => [...settled].every(f => on(c, f) === on(cube, f))), f = [...'UDFBRL'].find(f => new Set(all.map(c => on(c, f))).size > 1);
+  if (!f) { done(cube); return; }
+  const near = pieceOf(f + '53').find(id => id[0] !== f)[0], face = x => NAMES[cube.colours[x + '33']];
+  put($('whichHow'), `Look straight at the ${face(f)} face, with the ${face(near)} face at the bottom. Tap the picture that looks the same.`);
+  $('whichWrong').hidden = !judge(cube).unsure; screen('which');
+  $('faces').replaceChildren(...all.filter((c, i) => all.findIndex(d => on(d, f) === on(c, f)) === i).map((c, i) => {
+    const b = document.createElement('button'), e = document.createElement('canvas'); b.setAttribute('aria-label', show(`Picture ${i + 1}`)); b.append(e); b.onclick = () => { settled.add(f); ask(c, done); };
+    requestAnimationFrame(() => flat(e, c, f)); return b;
+  }));
+}
+$('whichBack').onclick = () => screen('photos');
 
 // ---- "Is this your cube?": a square that was read wrong gets its right colour with a tap
 const view = new Drawing($('checkCube'));
 let picked = null, mended = false, was = null, own = false;                    // picked: the square that was tapped; mended: a colour was changed here; was: the kept cube that it is about, if it comes from the guiding or was saved here (own)
 function check(cube, about = null) { was = about; own = false; naming1(false); read = { ...judge(cube), cube: cube.copy() }; picked = null; mended = false; screen('check'); checked(); }
 /** The cube on this page is another one now: a colour put right, a face turned. */
-function change(cube) { read = judge(cube); picked = null; if (own) { mine.becomes(was, chosen()); was = chosen(); } checked(); }
+function change(cube) {
+  const go = cube => { read = judge(cube); picked = null; if (own) { mine.becomes(was, chosen()); was = chosen(); } screen('check'); checked(); };
+  if (settled && !judge(cube).unsure) ask(cube, go); else go(cube);
+}
 function checked() {
   const long = read.cube.long(), of = id => (long[id] ? [id, long[id]].sort().join(' ') : id), up = read.cube.look().every(t => UP.includes(t)), many = Object.keys(NAMES).filter(c => read.counts[c] !== 25);
   // "not done" only when every piece was read as a real one; otherwise the reader knows better than the photos
@@ -246,7 +265,7 @@ function paint(s, told = true) {
   if (p && p.number && told) { const a = document.createElement('a'); a.href = `../../guides/bandaged-5x5/#step2-p${p.number}`; a.target = '_blank'; a.textContent = show(`Case ${p.number} in the guide`); m.append(a); }
   const next = s.done && s.part !== 6 ? (s.part || 2) + 1 : 0;
   if (next || p && p.part) { const a = document.createElement('a'); a.href = `../../guides/bandaged-5x5/#step${next || numberOf(p)}`; a.textContent = show(next ? `Go on with step ${next} in the guide` : `Step ${numberOf(p)} in the guide`); if (!next) a.target = '_blank'; m.append(a); }
-  if (s.mend) { const li = document.createElement('li'), b = document.createElement('button'); b.id = 'mend'; b.textContent = show('Put the colours right'); b.onclick = () => { halt(); check(s.after, start); }; li.append(b); $('lines').append(li); }
+  if (s.mend) { const li = document.createElement('li'), b = document.createElement('button'); b.id = 'mend'; b.textContent = show('Put the colours right'); b.onclick = () => { halt(); settled = null; check(s.after, start); }; li.append(b); $('lines').append(li); }
   $('back').disabled = $('first').disabled = !at; $('back').title = show('Back'); $('first').title = show('Back to the start of the step. Twice: the previous step'); $('first').setAttribute('aria-label', $('first').title);
   speaker();
 }

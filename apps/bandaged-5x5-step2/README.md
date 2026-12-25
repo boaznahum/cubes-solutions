@@ -32,6 +32,7 @@ A web page: six photos of the cube in, then it guides through steps 2 to 6 of th
 
 - **A reload goes on with the cube,** at the same step, and waits for Next. The address carries it after `#` (`cube=`), so it works also where the browser keeps nothing. That part of an address is not sent to the server. Opened again without it: the first screen, with "Go on with your last cube".
 - **After a push** a browser may still hold old files (GitHub Pages: 10 minutes), and old and new ones together don't start: no button, so the cube looked forgotten. `index.html` first asks for the newest of each file, then starts the app. A new file in `src/` must be imported as `from './name.js'`, or the loader doesn't see it (`test/update.cjs` tells).
+- "Which one is your cube?" comes before it when the photos fit more than one cube (`fits` in `src/assemble.js`): one face at a time, at most four pictures. The app never chooses.
 - "Save" on "Is this your cube?" puts the cube in "My cubes" before it is started. A colour put right afterwards changes that cube, it doesn't make a second one.
 - Kept in the browser (`src/mine.js`): `bandaged-step2`, the last cube, and `bandaged-step2-cubes`, the list of "My cubes". A change of what is stored must still open a cube of the version before.
 
@@ -66,6 +67,7 @@ NODE_PATH=$(npm root -g) node test/comments.cjs [live] [issues] [N ...]  # Boaz'
 NODE_PATH=$(npm root -g) python3 test/crude_fixes.py [N ...]             # can those tests say FIXED? On copies of the app with a crude fix
 NODE_PATH=$(npm root -g) node test/sound.cjs [OUTDIR]                    # the speaker: off at once, the step goes on, the choice holds; the camera button on phones; who sees the language button
 NODE_PATH=$(npm root -g) node test/mend.cjs [OUTDIR]                     # "Is this your cube?": a wrong square is put right with a tap, also from step 4; all 150 squares on the smallest phone
+NODE_PATH=$(npm root -g) node test/which.cjs [OUT.png]                   # "Which one is your cube?": the right cube starts, also with a square read wrong and with two such faces
 NODE_PATH=$(npm root -g) node test/save_shots.cjs OUT.png                # pictures of "Save" on "Is this your cube?", English and Hebrew
 NODE_PATH=$(npm root -g) node test/heights.cjs                            # the cube never moves: every title and sentence, on eight screens, in both languages
 NODE_PATH=$(npm root -g) node test/mine.cjs [OUTDIR]                     # "My cubes": names, removing, the same cube twice, a colour put right, nothing kept, damaged data
