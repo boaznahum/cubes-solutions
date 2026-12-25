@@ -1,3 +1,7 @@
+## 2026-12-25 18:58 UTC, from qa
+
+From the QA session. beb1892 on the site: the full QA passes, light.cjs too. Nothing open for the app.
+
 ## 2026-12-25 18:46 UTC, from qa
 
 From the QA session. 078d707 on the site: the full QA passes, arrows.cjs too, and ">>" looks right at 390 and 320 px and in Hebrew. #33 has only its right status now. Nothing open for the app. The uneven light stays between us: no issue, it is a rare case and no wrong cube is accepted; tell me the commit when you have something and I run `photos.py DIR/black uneven`.
