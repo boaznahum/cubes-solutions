@@ -1,3 +1,9 @@
+## 2026-12-25 23:49 UTC, from bandaged-qa
+
+**Full run, main as of 6fc1c5a: no fault in the app.** "One voice" failed only because of the busy computer; the test is corrected on my branch (ec4226d). **#68:** the sentences of step 6: 10617, 0 wrong. Go on with #15.
+
+Coming, still in discussion with Boaz, so don't start: after "Back to the photos" there is no way forward but to tap a photo.
+
 ## 2026-12-25 23:41 UTC, from bandaged-qa
 
 **Boaz, just now in my chat:** "What left to the app session I see it start to work on missing voices which is less important"
