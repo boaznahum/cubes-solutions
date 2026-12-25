@@ -10,7 +10,7 @@ server.listen(0, async () => {
     const t = { ok, guide: () => p.waitForSelector('#guide:not([hidden])'), names: () => p.locator('#mineList .pick b').allTextContents(), lines: () => p.locator('#mineList .pick span span').allTextContents(), shot: n => out && p.screenshot({ path: path.join(out, `last-${n}.png`) }),
       look: async () => [await p.textContent('#where'), await p.textContent('#title')].join(' | '), home: async () => { await p.click('#restart'); await p.waitForTimeout(80); }, open: async k => { await p.click('#mine'); await p.waitForSelector('#library:not([hidden])'); if (k !== undefined) { await p.locator('#mineList .pick').nth(k).click(); await t.guide(); } },
       ready: async k => { await p.click('#choose'); await p.waitForSelector('#list button'); await p.locator('#list button').nth(k).click(); await t.guide(); },
-      next: async n => { for (let k = 0; k < n; k++) { for (let i = 0; i < 300 && await p.locator('#next').isDisabled(); i++) { await p.evaluate(() => { const b = document.getElementById('pause'); if (b.textContent === 'Pause') b.click(); }); await p.waitForTimeout(20); } await p.click('#next'); await p.waitForTimeout(30); } } };
+      next: async n => { for (let k = 0; k < n; k++) { for (let i = 0; i < 300 && await p.locator('#next').isDisabled(); i++) { await p.evaluate(() => { const b = document.getElementById('pause'); if (b.getAttribute('aria-label') === 'Pause') b.click(); }); await p.waitForTimeout(20); } await p.click('#next'); await p.waitForTimeout(30); } } };
     return t;
   };
   const closed = p => p.addInitScript(() => Object.defineProperty(window, 'localStorage', { get() { throw new DOMException('denied', 'SecurityError'); } }));
