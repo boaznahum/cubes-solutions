@@ -79,7 +79,7 @@ const NEIGHBOUR = new Set();                                       // two places
 for (const a of CELLS) for (const b of CELLS) if (a[0] === b[0] && Math.abs(a[1] - b[1]) + Math.abs(a[2] - b[2]) === 1) NEIGHBOUR.add(a + b);
 
 /** What doesn't fit: pieces the cube doesn't have, and long tiles that can't be. 0 = a real cube. */
-function wrong(col, pairs) { return pieces(col) + tilesOf(pairs).bad; }
+function wrong(col, pairs) { const t = tilesOf(pairs); return pieces(col) + t.bad + strangers(col, t.tiles).length; }
 function pieces(col) {
   const n = {};
   for (const p of RING) { const t = nameOf(p, col); n[t] = (n[t] || 0) + 1; }
@@ -87,6 +87,12 @@ function pieces(col) {
   for (const t in { ...n, ...WANT }) bad += Math.abs((n[t] || 0) - (WANT[t] || 0));
   return bad;
 }
+// Which two pieces each long tile holds: on this cube always the same two. The colours of the pieces alone can fit in more than one way round (#53).
+const HOME = [...'FRBL'].flatMap(f => ['1', '2', '3', '4', '5'].map(c => [`${f}1${c}`, `${f}2${c}`])), BY_ID = Object.fromEntries(RING.flatMap(p => p.ids.map(id => [id, p]))), INNER = ['x', 't'];
+const holds = ([a, b], col) => [a, b].map(id => (INNER.includes(kind(id)) ? kind(id) + col[id] : nameOf(BY_ID[id], col))).sort().join(' ');
+const REAL = new Set(HOME.map(t => holds(t, SOLVED)));
+/** The long tiles that this cube doesn't have: other pieces, or two colours. */
+const strangers = (col, tiles) => { const seen = new Set(); return tiles.filter(t => { const h = holds(t, col), bad = !REAL.has(h) || seen.has(h) || col[t[0]] !== col[t[1]]; seen.add(h); return bad; }); };
 /** The long tiles from the joined squares. A corner tile shows on two faces: both must show it. */
 function tilesOf(pairs) {
   const has = new Set(pairs.map(p => p.slice().sort().join())), tiles = [], count = { 'corner,wing': 0, 'midge,t': 0, 'wing,x': 0 };
@@ -165,16 +171,34 @@ function odd(cube) {
   const col = cube.colours, long = cube.long(), n = {}, name = Object.fromEntries(RING.map(p => [p.ids[0], nameOf(p, col)]));
   for (const t of Object.values(name)) n[t] = (n[t] || 0) + 1;
   const off = new Set(RING.filter(p => n[name[p.ids[0]]] > (WANT[name[p.ids[0]]] || 0)).flatMap(p => p.ids));
+  for (const id of strangers(col, cube.tiles).flat()) off.add(id);
   return CELLS.filter(id => long[id] && col[long[id]] !== col[id] || off.has(id));
 }
 /** Everything the app wants to know about a cube that was read, or changed by hand. */
-export function judge(cube, bad = pieces(cube.colours), badTiles = 0) {
+export function judge(cube, bad = pieces(cube.colours) + strangers(cube.colours, cube.tiles).length, badTiles = 0) {
   const counts = {}, col = cube.colours;
   for (const id of CELLS) counts[col[id]] = (counts[col[id]] || 0) + 1;
   const row = f => ['11', '13', '15'].map(k => col[f + k]);
   const yellow = ['U11', 'U13', 'U15', 'U31', 'U35', 'U51', 'U53', 'U55'].every(id => col[id] === 'Y') && [...'FRBL'].every(f => new Set(row(f)).size === 1);
   const strange = odd(cube), unsure = !!bad || strange.length > 0 || Object.keys(NAMES).some(c => ['x', 't'].some(k => CELLS.filter(id => col[id] === c && kind(id) === k).length !== 4));      // a wrong square in the middle of a face makes no piece that can't be: only the count shows it: 4 of each kind in each colour
   return { cube, bad, unsure, badTiles, yellow, counts, odd: strange, tiles: cube.look() };
+}
+
+/** This cube with one face turned by itself, as if its photo had been read another way round. null: then it isn't a real cube, or it looks the same. */
+function spun(cube, face, times) {
+  let at = [...Array(25).keys()]; for (let n = 0; n < times; n++) at = at.map(spin);
+  const name = k => face + (Math.floor(k / 5) + 1) + (k % 5 + 1), to = Object.fromEntries(at.map((k, i) => [name(i), name(k)])), col = { ...cube.colours }, pairs = [];
+  for (const id in to) col[to[id]] = cube.colours[id];
+  for (const [a, b] of Object.entries(cube.long())) if (a < b) pairs.push([to[a] || a, to[b] || b]);
+  if (wrong(col, pairs) > wrong(cube.colours, pairsOf(cube)) || CELLS.every(id => col[id] === cube.colours[id])) return null;
+  return new Cube(col, tilesOf(pairs).tiles);
+}
+const pairsOf = cube => Object.entries(cube.long()).filter(([a, b]) => a < b);
+/** Photos don't tell how a face is turned if its whole edge has one colour (the yellow one after step 2): only the reader can. {face: the cube with this face turned to the next way that fits too} */
+export function turnable(cube) {
+  const out = {};
+  for (const f of FACES) for (const n of [1, 2, 3]) if (!out[f]) { const c = spun(cube, f, n); if (c) out[f] = c; }
+  return out;
 }
 
 /** The reader says the yellow layer is done, the photos were hard to read: the same cube with that layer's colours put right. */
