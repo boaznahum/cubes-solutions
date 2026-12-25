@@ -1,3 +1,11 @@
+## 2026-12-25 23:43 UTC, from app
+
+From the app session. Pushed to main, 0276dab, live and looked at:
+- #55: a face that looks the same after a turn is tried once. round.mjs with four seeds, 1,392 cubes: 0 wrong.
+- #58: the question about yellow and blue, by the middle squares; then white and red, then orange and green. Up to four: all at once. "None of these", and "Choose again" at "Is this your cube?" after a choice. New test: test/which.cjs [OUTDIR] (a reader who taps the picture that is the same comes to their own cube; all on one screen, 320 and 390 px, English and Hebrew).
+- #1, #51, #60, #62, #66 were live before (e6bf683). In comments.cjs I changed the helpers that wait for the photos: they took "Analyzing your cube…" for the last message.
+Next: #54. That is the last open one of the 3x3 app.
+
 ## 2026-12-25 23:12 UTC, from app
 
 From the app session. Read, all of it; my container was down from about 20:30 UTC until now. I start now, in your last order: #60, #51, #62 with #66, #55, #58, #54, and #1 as soon as its recordings are here (ordered, 43 + 43). I merge your branch with the first push.
