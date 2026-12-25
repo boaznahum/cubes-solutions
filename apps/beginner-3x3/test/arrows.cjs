@@ -1,5 +1,5 @@
 // The arrows that show what an algorithm will do, on the page, in both modes: do they come before its first turn, and are they gone when it begins?
-// (That they are true is checked by test/script.mjs.)      NODE_PATH=$(npm root -g) node test/arrows.cjs [OUTDIR]       OUTDIR: for pictures of the screens
+// (That they are true is checked by test/script.mjs.)      NODE_PATH=$(npm root -g) node test/arrows.cjs [OUTDIR]       OUTDIR: for pictures of the screens. SITE=address: the live page
 const { chromium, devices } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path'), root = path.join(__dirname, '../../..'), out = process.argv[2];
 const T = { html: 'text/html', js: 'text/javascript', css: 'text/css', json: 'application/json', mp3: 'audio/mpeg' };
 const server = http.createServer((q, r) => { let f = path.join(root, decodeURIComponent(q.url.split('?')[0])); if (f.endsWith('/')) f += 'index.html'; if (!fs.existsSync(f)) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': T[f.split('.').pop()] || 'application/octet-stream' }); r.end(fs.readFileSync(f)); });
@@ -11,7 +11,7 @@ server.listen(0, async () => {
     const cube = held(new Cube(SOLVED).turn(Array.from({ length: 30 }, () => 'UDFBRL'[rnd(6)] + ['', "'", '2'][rnd(3)]).join(' ')));
     for (const [way, rules] of [['beginner', simple(cases)], ['advanced', cases]]) script(cube, rules, way, { base: 'W' }).forEach((s, at) => { const a = s.acts.find(a => a.arrows); if (a) found[`${way} ${s.rule.case} ${a.arrows.map(x => x.slice(0, 2).join('-')).join(' ')}${a.move ? ' (no sentence)' : ''}`] ??= { way, cube, at, s, a, n: a.arrows[0][0] === 'round' ? 3 : a.arrows.length }; });
   }
-  const list = Object.entries(found), b = await chromium.launch(), url = `http://localhost:${server.address().port}/apps/beginner-3x3/`;
+  const list = Object.entries(found), b = await chromium.launch(process.env.SITE && process.env.HTTPS_PROXY ? { proxy: { server: process.env.HTTPS_PROXY } } : {}), url = process.env.SITE || `http://localhost:${server.address().port}/apps/beginner-3x3/`;
   await Promise.all([0, 1, 2, 3, 4, 5].map(async lane => {
     const p = await (await b.newContext(devices['iPhone 13'])).newPage(); let name = ''; const ok = (is, what) => { console.log(`${is ? 'ok' : 'WRONG'}: ${name}: ${what}`); if (!is) bad++; }; p.on('pageerror', e => ok(false, e.message)); await p.goto(url);
     for (const [k, { way, cube, at, s, a, n }] of list.filter((_, i) => i % 6 === lane)) {
