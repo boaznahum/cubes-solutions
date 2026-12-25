@@ -26,20 +26,20 @@ FIX = {
   return { squares, joins };""")],
     22: [("src/app.js", "$('yes').hidden = $('save').hidden = open1", "$('yes').hidden = false"), ("src/guide.js", "  while (downOf(cube).length) {", SOLVED + "  steps.push({ round: 0, lines: [], marks: [], acts: ['Solved.'], turn: [], cube: cube.copy(), after: cube.copy(), title: 'Solved', end: true }); return steps;\n  while (!start.blocked && downOf(cube).length) {")],
 }
-WAY = "const r = steps[at].round; way = changed(way, r, b.dataset.way); steps = script(start, cases, way, from, later); jumped = -1; go(steps.findIndex(s => s.round === r));"
-FIX[56] = [("src/app.js", WAY, "const r = steps[at].round, first = steps.findIndex(s => s.round === r), mid = steps.slice(first, at + 1).some(s => s.turn.length); way = changed(way, mid ? r + 1 : r, b.dataset.way); steps = script(start, cases, way, from, later); jumped = -1; go(mid ? at : first);")]
 FIX[26] = FIX[22]
 
 # Changed in a wrong way: the test must still say OPEN
 GO = "if (to) { jumped = to.i; go(to.i); }"
 ROUGH = {
-    "49, all of it again in the other way": [("src/app.js", WAY, WAY.replace("changed(way, r, b.dataset.way)", "b.dataset.way"))],
+    "53, the long tiles don't count": [("src/assemble.js", "return pieces(col) + t.bad + strangers(col, t.tiles).length; }", "return pieces(col) + t.bad; }")],
     "53, never asks": [("src/app.js", "if (!f) { done(cube); return; }", "if (f || !f) { done(cube); return; }")],
-    "53, the right cube is not always there": [("src/app.js", "=== i).map((c, i) => {", "=== i).slice(0, 2).map((c, i) => {")],
-    "53, the same cube twice": [("src/app.js", "all.filter((c, i) => all.findIndex(d => on(d, f) === on(c, f)) === i)", "[...all, all[0]]")],
+    "49, all of it again in the other way": [("src/app.js", "way = changed(way, r + later1, b.dataset.way);", "way = b.dataset.way;")],
+    "56, back to the start of the case": [("src/app.js", "later1 = inside(), one", "later1 = false, one")],
+    "53, the right cube is not always there": [("src/app.js", "on(c, f)) === i).map((c, i)", "on(c, f)) === i).slice(0, 2).map((c, i)")],
+    "53, the same cube twice": [("src/app.js", "on(c, f)) === i).map((c, i)", "on(c, f)) === i).flatMap((c, i) => (i ? [c] : [c, c])).map((c, i)")],
     "52, Cancel saves too": [("src/app.js", "name === plain ? undefined : name); back();\n  }, back));", "name === plain ? undefined : name); back();\n  }, () => { mine.call({ colours: chosen().colours, tiles: chosen().tiles, from: 'photos', way: 'learn', at: 0, look: null, sound: true }, 'Other'); back(); }));")],
     "52, only until the page is closed": [("src/app.js", "name === plain ? undefined : name); back();", "name === plain ? undefined : name); addEventListener('pagehide', () => localStorage.removeItem('bandaged-step2-cubes')); back();")],
-    "53, the long tiles don't count": [("src/assemble.js", "return pieces(col) + t.bad + strangers(col, t.tiles).length; }", "return pieces(col) + t.bad; }")],
+    "53, never asks": [("src/app.js", "if (!f) { done(cube); return; }", "done(cube); return;")],
     "35, only to the end of the step": [("src/app.js", "if (on()) go(i + 1, 0, true); return; }", "hurry(false); }")],
     "35, not faster": [("src/app.js", "drawing.rate = on ? 3 : 1;", "drawing.rate = 1;")],
     "37, never the step before": [("src/app.js", "i = start && (again", "i = false && (again")],
@@ -76,7 +76,7 @@ def test(key):
         return key, next((x for x in r.stdout.split("\n") if x.startswith(("FIXED", "OPEN"))), r.stdout + r.stderr)
 
 
-asked = [int(a) for a in sys.argv[1:]] or [*FIX, 30, 35, 37, 41, 44, 47, 48, 49, 52, 53]
+asked = [int(a) for a in sys.argv[1:]] or [*FIX, 30, 35, 37, 41, 44, 47, 48, 49, 52, 53, 56]
 with ThreadPoolExecutor(3) as pool:
     got = list(pool.map(test, [n for n in asked if n in FIX] + [k for k in ROUGH if int(k.split(",")[0]) in asked]))
 bad = 0
