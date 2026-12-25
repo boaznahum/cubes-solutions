@@ -140,6 +140,11 @@ const TESTS = {
     await p.evaluate(([app, k]) => [...document.querySelectorAll('a')].filter(a => a.href.split(/[?#]/)[0] === app && a.getBoundingClientRect().width > 0)[k].removeAttribute('target'), [app, l.first]);
     await p.getByText(l.all[l.first], { exact: true }).first().click(); await p.waitForSelector('#choose', { timeout: 15000 }); return [true, `"${l.all[l.first]}" opens the app`];
   } },
+  32: { says: 'the cube jumps when the moves come', test: async ({ page }) => {      // through a solve with steps 2 to 4, step by step: the cube keeps its size and place (2 pixels don't count)
+    const p = await page(), at = {}; await ready(p, 6); let k = 0;
+    while (++k < 200) { const [t, h, title] = await p.evaluate(() => { const r = document.getElementById('cube').getBoundingClientRect(); return [Math.round(r.top + scrollY), Math.round(r.height), document.getElementById('title').textContent]; }); at[`${t} high ${h}`] = at[`${t} high ${h}`] || [t, h, title]; if (title === 'Step 4 is done') break; await next(p); }
+    const l = Object.values(at), wide = i => Math.max(...l.map(x => x[i])) - Math.min(...l.map(x => x[i])); return [k > 9 && k < 200 && wide(0) < 3 && wide(1) < 3 && !p.errors.length, `on ${k} screens the cube moves by ${wide(0)} pixels and changes its size by ${wide(1)}; lowest at "${l.sort((a, b) => b[0] - a[0])[0][2]}"`];
+  } },
 };
 
 (async () => {

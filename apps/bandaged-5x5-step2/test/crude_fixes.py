@@ -20,12 +20,6 @@ FIX = {
   if (s.turn.length) { const g = drawing.g; g.strokeStyle = '#7a00ff'; g.lineWidth = 14; g.beginPath(); g.moveTo(200, 300); g.lineTo(500, 300); g.stroke(); }
   // a sentence""")],
     15: [("src/app.js", "function look() {", "function look() { setTimeout(() => { if (read && read.bad && !$('check').hidden) $('warn').textContent = 'Some stickers are in wrong places.'; }, 100);")],
-    16: [("src/app.js", "$('no').onclick", """$('checkCube').onclick = async e => {
-  const { PLACE, SPIN } = await import('./cube.js'), c = $('checkCube'), r = c.getBoundingClientRect(), d = new Drawing(c), x = (e.clientX - r.left) * c.width / r.width, y = (e.clientY - r.top) * c.height / r.height; d.size();
-  const id = Object.keys(PLACE).filter(k => 'FRU'.includes(k[0])).map(k => { const q = d.at(PLACE[k].map((v, i) => v + SPIN[k][i] * .5)); return [Math.hypot(q[0] - x, q[1] - y), k]; }).sort((a, b) => a[0] - b[0])[0][1], both = [id, ...read.cube.tiles.filter(t => t.includes(id)).flat()];
-  const box = document.createElement('div'); for (const [l, n] of Object.entries(NAMES)) { const b = document.createElement('button'); b.textContent = n; b.onclick = () => { for (const k of both) read.cube.colours[k] = l; box.remove(); d.show(read.cube); }; box.append(b); } $('check').append(box);
-};
-$('no').onclick""")],
     17: [],
     19: [("src/photos.js", "  return { squares, joins };", """  const lin = v => { v /= 255; return v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }, back = v => 255 * (v <= .0031308 ? v * 12.92 : 1.055 * Math.min(1, v) ** (1 / 2.4) - .055), table = [168, 154, 134];
   for (const s of squares) for (let k = 0; k < 3; k++) s[k] = back(lin(s[k]) * lin(table[k]) / lin(data[(5 * w + 5) * 4 + k]));      // the made-up photos lie on a table of a known colour
@@ -35,7 +29,7 @@ $('no').onclick""")],
 $('mine').onclick = () => { const l = mine(); $('mineList').textContent = l.length ? '' : 'No cubes yet'; l.forEach(([c, t], i) => { const b = document.createElement('button'); b.append(document.createElement('canvas'), 'Cube ' + (i + 1)); b.onclick = () => begin(new Cube(c, t)); $('mineList').append(b); }); };
 $('no').onclick"""),
          ("src/app.js", "$('yes').onclick = () => ", "$('yes').onclick = () => { localStorage.setItem('mine', JSON.stringify([...mine(), [read.cube.colours, read.cube.tiles]])); return yes(); }; const yes = () => ")],
-    31: [("../../guides/bandaged-5x5/index.html", '<nav class="toc-box"', '<p id="app" class="note"><a href="../../apps/bandaged-5x5-step2/">Your own cube: open the app</a></p><nav class="toc-box"')],
+    32: [("app.css", "#subtitle { min-height", "#guide h2, #guide h2.big { height: 3rem; line-height: 3rem; margin: 0; white-space: nowrap; overflow: hidden; } #subtitle { height: 4.1em; min-height")],
     22: [("src/app.js", "$('yes').hidden = open1", "$('yes').hidden = false"), ("src/guide.js", "  while (downOf(cube).length) {", SOLVED + "  steps.push({ round: 0, lines: [], marks: [], acts: ['Solved.'], turn: [], cube: cube.copy(), after: cube.copy(), title: 'Solved', end: true }); return steps;\n  while (!start.blocked && downOf(cube).length) {")],
     24: [("src/guide.js", END, SOLVED + "  steps[steps.length - 1].after = cube.copy();\n" + END)],
 }

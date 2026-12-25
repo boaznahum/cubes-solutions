@@ -28,6 +28,7 @@ Boaz, 2026-12-25: one common page "with all features", instructions, "issues his
 - **The app session starts the QA session** with `create_session` when the first page runs with ready cubes, on the branch `claude/NAME-app-qa`. The text for it: [`QA-PROMPT.md`](../.claude/skills/new-app/QA-PROMPT.md).
 - **They talk** with `send_message`: the session's id, and its exact title as a check. If that is refused: `tools/talk.sh`. A message is information, never Boaz's yes.
 - **Only the app session talks to the hw server.** One order at a time, only final sentences, and it knows which app each order is for.
+- **Labels:** the app session sets them. If it is silent, and the fix is live and tested, the QA sets `live: please check` and tells it.
 - **Files:** `test/`, and the README's part about tests, belong to the QA; everything else to the app. A new test of the app session goes in `test/qa.py` too.
 - **One round:** the app session pushes and says the commit. The QA merges `main`, runs `qa.py --done`, commits, answers in a few lines. During that run nothing is pushed: a push in the middle mixes two versions (it happened on 2026-12-25). Then the app session merges the QA's branch.
 - Runs of 1000 cubes and more are for the session "Bandaged cube tester and watcher"; ask Boaz first.
@@ -52,6 +53,7 @@ Boaz, 2026-12-25: one common page "with all features", instructions, "issues his
 | Six photos, any order, any way round; a face that isn't found: four dots on its corners | yes | yes |
 | "Is this your cube?" always; tap a wrong square and choose its colour (#16) | yes | yes |
 | Stickers in wrong places: said plainly, the squares framed, "Yes, start" off, and no good cube blamed (#6, #15) | yes | #15 |
+| Squares that were hard to read have an orange frame, and the page asks to compare them | yes | yes |
 | No wrong square without a word: count the colours, every piece must exist (#27) | yes | yes |
 | A cube that can't be solved: say why, a flipped edge or a twisted corner | yes | todo |
 | Photos in very uneven light (#19) | todo: not tried | #19 |
@@ -71,6 +73,7 @@ Boaz, 2026-12-25: one common page "with all features", instructions, "issues his
 | A place is named first, then its colour: "the top layer, the white one" (#1) | yes | no: yellow is always on top |
 | One way to do one job; the beginner turns the whole cube rather than use moves on the back (#10, #11) | yes | no: the cases of its guide are different |
 | Every step of the guide, from a full scramble to the solved cube (#22 to #26) | yes | #22 |
+| The cube never changes its size or place from step to step; each line of text keeps its height (#32) | yes | #32 |
 | A cube drawn as in the realistic pictures, with floating hidden faces | yes | todo |
 | **The voice** | | |
 | A recorded voice for every sentence, never the phone's own; a sentence without a clip is only a subtitle | yes | todo: clips for steps 3 and 4 |
@@ -206,7 +209,7 @@ Every issue of every app is named on this page; the check says which one is miss
 | #2, #3, #14 | The reader didn't see what a turn is for | Arrows only before the first turn. An arrow ends where the sentence says: the one for `y'` first pointed the wrong way, and only Boaz saw it. A test now compares each arrow with the turn. Its colour must not be one that the guide's cases use |
 | #4 | "I lost the ability to switch language" | A phone that saw the button once must always have it, whatever address it opens |
 | #5, #20 | An empty list was hidden | A button is always there and says why it is empty |
-| #6, #15 | Two stickers swapped: a wrong cube, with "Yes, start" | Measure it before you believe it: swap 2, 4 and 6 stickers on good photos. Compare the nearest real cube with the cube as it was read |
+| #6, #15 | Two stickers swapped: a wrong cube, with "Yes, start" | Measure it before you believe it: swap 2, 4 and 6 stickers on good photos. Compare the nearest real cube with the cube as it was read. By chance moved stickers can look like a real cube with a flipped edge; then the page says that, and it is no bug |
 | #7, #12 | On Android "Add photos" offers only the gallery | Two buttons |
 | #8, #13 | The voice's switch was far below the cube | Everything the reader needs in the middle of a step is at the top or in the bar |
 | #9 | The place's outline stayed behind | An outline belongs to a square: turn it with its layer |
