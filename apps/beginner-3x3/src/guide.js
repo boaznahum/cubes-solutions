@@ -152,7 +152,7 @@ export function script(start, rules, way, { from = 'photos', open = null, base =
   function play(name, parts, words, marks, tail = null) {
     parts.forEach((moves, k) => {
       const row = moves.join(' '), last = k === parts.length - 1, sum = parts.length > 1 ? `${k + 1} of ${parts.length}` : '', say = (words[k] || []).filter(Boolean);
-      const lead = say.map((t, i) => (i || k ? t : { say: t, marks })), done = why(last && tail), base = { big: true, name, sum, sequence: moves, rule: played };
+      const lead = say.map((t, i) => (i || k ? t : { ...(t.say ? t : { say: t }), marks })), done = why(last && tail), base = { big: true, name, sum, sequence: moves, rule: played };
       const fresh = slow && moves.length > 1 && !known.has('row ' + row), again = slow && moves.length > 1 && !fresh && !k && !told.has(row);
       known.add('row ' + row); if (again) told.add(row);
       if (!fresh) { step({ ...base, title: row, acts: [...lead, ...(again ? [SAY.same] : []), ...turns(moves), ...done], together: true, before: marks, marks: after(marks, moves), wait: slow || last }); marks = after(marks, moves); return; }
@@ -267,7 +267,7 @@ export function script(start, rules, way, { from = 'photos', open = null, base =
     round++;
     const name = 'The side colours';
     if (hit.do === 'set') return set(name, why(SAY.right4), hit.moves, road(hit.at, hit.to));
-    const swap = () => { const t = known.has('swap') ? SAY.sameSwap : SAY.swap; known.add('swap'); return t; };       // one sequence, and each time the reader hears that it is the same
+    const swap = () => { const t = known.has('swap') ? SAY.sameSwap : SAY.swap; known.add('swap'); return { say: t, arrows: [['UF', 'UL'], ['UL', 'UF']] }; };       // the arrows show it while it is said. One sequence, and each time the reader hears that it is the same
     if (hit.last) return play(name, hit.rule.parts, [[SAY.lastTwo, swap()]], orange(['UF', 'UL']));
     const words = hit.at === 'UL' ? [[SAY.backLeft, SAY.swapReady], [swap()], [SAY.swapBack]] : [[SAY.backFront, swap()], [SAY.swapReady], [swap()], [SAY.swapBack]];
     play(name, hit.rule.parts, words, road(hit.at, hit.to));

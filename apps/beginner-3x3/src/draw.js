@@ -1,7 +1,7 @@
 // Shows the cube in a canvas of the page: the realistic cube (render.js), the hidden faces floating next to it, outlines that fade, flash and
 // turn with their piece. marks: [{at: 'UF', colour: 'orange'}]: the outline of the piece at this place; {ids}: only of these squares.
 import { T } from './words.js';
-import { arrow } from './arrows.js';
+import { arrow, onTop } from './arrows.js';
 import { CELLS, PLACE, PLACES, SPIN, carry, spec, square, squares } from './cube.js';
 import { C30, OUT, floating, scene, solid } from './render.js';
 
@@ -71,6 +71,17 @@ export class Drawing {
     }
   }
   stop() { this.run++; }
+
+  /** Arrows that say what the algorithm will do ([[from, to], ...] on the top) grow on the cube; they stay until this.arrows is emptied. */
+  async grow(cube, marks, list, ms) {
+    const run = ++this.run, t0 = performance.now(), all = onTop(list);
+    for (let f = 0; f < 1;) {
+      f = Math.min(1, (performance.now() - t0) / ms); const e = 1 - (1 - f) ** 3;
+      this.arrows = all.map(a => ({ ...a, pts: a.pts.slice(0, Math.max(6, Math.round(a.pts.length * e))) }));
+      this.show(cube, marks); await frameTime(); if (run !== this.run) return false;
+    }
+    return true;
+  }
 
   /** From the outlines `old` to the outlines `now`: slowly, what is in both stays. Resolves true at the end. */
   async fade(cube, old, now, ms) {

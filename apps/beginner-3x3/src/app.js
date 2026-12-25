@@ -208,7 +208,7 @@ async function go(i, done = 0) {               // done: turns of this step that 
   let cube = s.cube.copy().turn(s.turn.slice(0, done).join(' ')), acts = s.acts;
   if (done) { let n = 0; acts = acts.slice(acts.findIndex(a => a.move && ++n === done) + 1); }
   drawing.stop(); paint(s); $('pause').textContent = T('Pause'); turnOf(false);
-  drawing.matters = matters(s) || null; drawing.arrow = !done && s.arrow || null;
+  drawing.matters = matters(s) || null; drawing.arrow = !done && s.arrow || null; drawing.arrows = [];
   let drawn = !done && i && s.acts.some(a => a.marks) ? steps[i - 1].marks : s.turn.slice(0, done).reduce(carried, s.before);       // the outlines that are on the cube now
   drawing.show(cube, drawn);
   for (const a of acts) {
@@ -217,21 +217,23 @@ async function go(i, done = 0) {               // done: turns of this step that 
       const [said, there] = await Promise.all([speak(a.say), wait(WORD).then(ok => ok && drawing.fade(cube, drawn, a.marks, FADE))]);
       if (!said || !there || !on()) return;
       drawn = a.marks;
-    } else if (typeof a === 'string' || a.say) { if (!(await speak(a.say || a))) return; }
+    } else if (a.arrows) { if (!(await Promise.all([speak(a.say), drawing.grow(cube, drawn, a.arrows, 600)]))[0] || !on()) return; }      // they stay until the first turn: no time is added
+    else if (typeof a === 'string' || a.say) { if (!(await speak(a.say || a))) return; }
     if (a.rest && !(await wait(LOOK))) return;
     if (!a.move) continue;
-    drawing.arrow = null;
+    drawing.arrow = null; drawing.arrows = [];
     if (!(await drawing.play(cube, [a.move], drawn)) || !on()) return;
     cube = cube.copy().turn(a.move); drawn = carried(drawn, a.move); done++;
   }
   if (s.together) title(s);
+  drawing.arrows = [];
   drawing.show(cube, s.marks);
   if (s.done && !matchMedia('(prefers-reduced-motion: reduce)').matches && !(await drawing.play(cube, ['y2', 'y2']))) return;      // the solved cube shows itself all round
   busy = false; $('pause').textContent = T('Repeat'); turnOf(s.wait);
   if (!s.wait && !s.end) { await pause(500); if (on() && !busy) go(i + 1); }
 }
 go.run = 0;
-function halt() { go.run++; busy = false; free(); voice.stop(); drawing.stop(); const s = steps[at]; paint(s); drawing.matters = matters(s) || null; drawing.arrow = null; drawing.show(s.after, s.marks); $('pause').textContent = T('Repeat'); turnOf(true); }
+function halt() { go.run++; busy = false; free(); voice.stop(); drawing.stop(); const s = steps[at]; paint(s); drawing.matters = matters(s) || null; drawing.arrow = null; drawing.arrows = []; drawing.show(s.after, s.marks); $('pause').textContent = T('Repeat'); turnOf(true); }
 $('next').onclick = () => { if (at < steps.length - 1) go(at + 1); };
 $('back').onclick = () => { if (at) go(at - 1); };
 $('pause').onclick = () => { if (!busy) go(at); else if (paused) { $('pause').textContent = T('Pause'); free(); turnOf(false); } else hold(); };
