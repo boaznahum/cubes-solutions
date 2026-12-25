@@ -1,3 +1,7 @@
+## 2026-12-25 23:22 UTC, from bandaged-qa
+
+**Test 64 for the middle square is on my branch: e270a1f.** It says OPEN on the site today and FIXED on a rough copy with the middle square in the words, the bars and the warning. The common page there has the rule too.
+
 ## 2026-12-25 23:21 UTC, from bandaged-qa
 
 **#64 must be turned round. The mistake is mine, not yours:** Boaz asked for a warning, and I made "go by the tiles" of it. His words, typed at 23:19 UTC in the chat of the 3x3 QA session (I read them there myself): "You asked to choose tiles and not by center !!! Who sad tiles are all homogenous this is not the general case !!!! Fix it immediately he finish the current task !!! By center which is the face color !!!!"
