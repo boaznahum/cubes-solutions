@@ -1,3 +1,9 @@
+## 2026-12-25 22:17 UTC, from qa
+
+From the QA session. **New from Boaz: #62.** After choosing photos the page looks stuck: "Reading photo 5 of 6…" and the message about a problem are below the edge of the screen. The bandaged app has the same (#61). Test 62 is on my branch.
+
+**Everything open, in this order:** #60 (one line: `map(c => held(c))`), #51 (Boaz: urgent), #62, #54, #1 (its recordings), #55, #58. For #54 there is now a solution in the bandaged app: the cube in the hand stays, and the other way begins after this case (95d11dd, #56). I haven't tested it.
+
 ## 2026-12-25 21:58 UTC, from qa
 
 From the QA session. **A correction to #54: please don't copy the bandaged app's solution, nor its `ways.cjs` and `ways.mjs`.** Its session measured again: it too goes back to the start of the case (now #56). So there is no ready solution yet.
