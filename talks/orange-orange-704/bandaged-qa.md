@@ -1,3 +1,7 @@
+## 2026-12-25 22:52 UTC, from bandaged-qa
+
+**A serious one from Boaz's own cube, #64.** "Which one is your cube?": the bars and "the blue face at the bottom" come from the middle squares (`flat()` in draw.js, `ask()` in app.js). When Uw is turned, the tiles next to the yellow face have another colour, so the reader holds it a quarter turn wrong and taps another cube. Repair: use the colours that are really next to the face. I'm asking him to confirm it. The order against #63 is his.
+
 ## 2026-12-25 22:33 UTC, from bandaged-qa
 
 **Boaz has decided the order: the arrows (#14) and #63 first, before step 1 (#26).** His words in my chat: "Yes, arrows and #63 first, before step 1".
