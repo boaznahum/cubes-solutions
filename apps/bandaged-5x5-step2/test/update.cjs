@@ -7,7 +7,7 @@ const here = to => { for (const f of PARTS) fs.cpSync(path.join(root, f), path.j
 if (commit) execFileSync('sh', ['-c', 'git -C "$1" archive "$2" "$4" "$5" "$6" "$7" | tar x -C "$3"', 'sh', root, commit, old, ...PARTS]); else here(old);
 here(now);
 const edit = (f, a, b) => { const p = path.join(now, APP, f), s = fs.readFileSync(p, 'utf8'); if (!s.includes(a)) throw new Error(`${f}: no ${a}`); fs.writeFileSync(p, s.replaceAll(a, () => b)); };
-edit('index.html', 'id="resume"', 'id="goOn"'); edit('src/app.js', "$('resume')", "$('goOn')");
+edit('index.html', 'id="mine"', 'id="cubes"'); edit('src/app.js', "$('mine')", "$('cubes')");
 const TYPE = { html: 'text/html', js: 'text/javascript', css: 'text/css', json: 'application/json' }; let bad = 0;
 /** A server like GitHub Pages: each file may be kept for 10 minutes. */
 const serve = () => new Promise(done => { const s = http.createServer((q, r) => {
@@ -29,12 +29,12 @@ const serve = () => new Promise(done => { const s = http.createServer((q, r) => 
     const was = await look(p); s.from = now;
     if (how !== 'opened again') await p.reload(); else { await p.goto('about:blank'); await p.goto(url); }
     await p.waitForTimeout(3000); ok(!errors.length, `no error ${errors}`);
-    const guide = await p.locator('#guide').isVisible(), last = p.locator('#resume, #goOn'), button = await last.isVisible();
-    if (how === 'opened again' || commit && !loader(old)) { if (none) { console.log('that version had no cube in the address yet'); return; } ok(button, 'the button "Go on with your last cube" is there'); if (button) { await last.click(); await p.waitForTimeout(300); ok(same(await look(p), was), `it goes on where it was: ${was}`); } } else {
+    const guide = await p.locator('#guide').isVisible(), last = p.locator('#resume, #mine, #cubes'), button = await last.isVisible();
+    if (how === 'opened again' || commit && !loader(old)) { if (none) { console.log('that version had no cube in the address yet'); return; } ok(button, 'the button to the last cube is there'); if (button) { await last.click(); await p.waitForTimeout(300); if (await p.locator('#mineList .pick').count()) { await p.locator('#mineList .pick').first().click(); await p.waitForTimeout(300); } ok(same(await look(p), was), `it goes on where it was: ${was}`); } } else {
       ok(guide || button, 'the cube is there'); ok(guide && same(await look(p), was), `at once, at the same step: ${was}`); ok(guide && await p.locator('#next').isEnabled(), 'and it waits for Next');
     }
     if (how === 'opened again' && !loader(old)) { console.log('that version could not ask for the newest files yet: it may stay old for 10 minutes'); return; }
-    ok(await p.locator('#goOn').count() === 1 && await p.evaluate(async () => /goOn/.test(await (await fetch('src/app.js', { cache: 'force-cache' })).text())), 'and it is the new version');
+    ok(await p.locator('#cubes').count() === 1 && await p.evaluate(async () => /'cubes'/.test(await (await fetch('src/app.js', { cache: 'force-cache' })).text())), 'and it is the new version');
   }), (async () => {      // a slow connection: a tap before the app has started is not lost
     const [s, p, url] = await visit(); s.from = now; await p.route('**/src/*.js', async r => { await new Promise(f => setTimeout(f, 400)); r.continue().catch(() => {}); }); await p.goto(url, { waitUntil: 'commit' }); await p.click('#choose'); const early = await p.locator('#bank').isVisible(); await p.waitForTimeout(6000); say('a slow connection')(!early && await p.locator('#bank').isVisible(), 'a tap before the app has started counts');
   })(), (async () => {      // the loader sees every file that the app imports
@@ -45,9 +45,9 @@ const serve = () => new Promise(done => { const s = http.createServer((q, r) => 
     const bank = JSON.parse(fs.readFileSync(path.join(__dirname, '../cubes.json'), 'utf8')).map(ready), other = c => new Cube(Object.fromEntries([...CELLS].reverse().map(id => [id, c.colours[id]])), c.tiles), text = l => JSON.stringify(l.map(s => [s.title, s.turn, s.lines.map(x => x.text)]));
     ok(bank.every(c => ['learn', 'quick'].every(w => text(script(c, cases, w, 'bank')) === text(script(other(c), cases, w, 'bank')))), 'the order of the squares changes nothing');
     const c = other(bank[4]), steps = script(c, cases, 'quick', 'photos'), i = 7, at = () => p.evaluate(() => JSON.parse(localStorage.getItem('bandaged-step2'))), errors = []; p.on('pageerror', e => errors.push(e.message));
-    await p.goto(url); await p.evaluate(k => localStorage.setItem('bandaged-step2', k), JSON.stringify({ colours: c.colours, tiles: c.tiles, from: 'photos', way: 'quick', at: i, look: JSON.stringify([steps[i].title, steps[i].after.colours]), sound: false })); await p.goto(url + '?1'); await p.click('#goOn'); await p.waitForTimeout(300);
+    await p.goto(url); await p.evaluate(k => localStorage.setItem('bandaged-step2', k), JSON.stringify({ colours: c.colours, tiles: c.tiles, from: 'photos', way: 'quick', at: i, look: JSON.stringify([steps[i].title, steps[i].after.colours]), sound: false })); await p.goto(url + '?1'); await p.click('#cubes'); await p.locator('#mineList .pick').first().click(); await p.waitForTimeout(300);
     ok((await at()).at === i, 'it goes on where it was'); const was = await look(p); for (let n = 1; n < 4; n++) { await p.reload(); await p.waitForTimeout(700); const k = await at(); ok(await p.locator('#guide').isVisible() && k.at === i && k.way === 'quick' && k.from === 'photos' && k.sound === false && await look(p) === was, `reload ${n}: ${was}, Advanced, the voice still off`); }
-    await p.click('#restart'); ok(!p.url().includes('#'), 'New cube: no cube in the address'); await p.reload(); await p.waitForTimeout(500); ok(await p.locator('#goOn').isVisible(), 'and after a reload the first screen, with the button');
+    await p.click('#restart'); ok(!p.url().includes('#'), 'New cube: no cube in the address'); await p.reload(); await p.waitForTimeout(500); ok(await p.locator('#cubes').isVisible(), 'and after a reload the first screen, with the button');
     for (const h of ['#cube=x', '#cube=%', '#cube=bank;learn;3;x;1;' + 'Y'.repeat(150) + ';F12-F22']) { await p.goto('about:blank'); await p.goto(url + h); await p.waitForTimeout(600); ok(await p.locator('#photos').isVisible() || h.length > 50 && await p.locator('#guide').isVisible(), `a broken address, ${h.slice(0, 20)}: the page works`); } ok(!errors.length, `no error ${errors}`);
   })()]);
   await b.close(); servers.forEach(s => s.close()); fs.rmSync(tmp, { recursive: true }); process.exit(bad ? 1 : 0);

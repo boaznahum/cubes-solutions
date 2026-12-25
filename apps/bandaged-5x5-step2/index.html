@@ -23,7 +23,7 @@
     <p class="lead">Take six photos, one of each face, in any order and any way round. Then follow the voice.</p>
     <p>The yellow layer must be done (<a href="../../guides/bandaged-5x5/#step1">step 1</a>). Hold the phone straight above each face. The photos stay on your phone.</p>
     <div class="row"><label class="main-btn" id="camera">Take a photo<input type="file" id="shot" accept="image/*" capture="environment"></label><label class="main-btn">Add photos<input type="file" id="files" accept="image/*" multiple></label></div>
-    <button id="resume" hidden>Go on with your last cube</button>
+    <button id="mine">My cubes</button>
     <div id="thumbs"></div>
     <p id="problem" role="alert"></p>
     <div id="noPhotos"><h2>No cube in your hand?</h2>
@@ -31,6 +31,14 @@
     <button id="choose">Choose a cube</button></div>
   </section>
 
+  <section id="library" hidden>
+    <h2>My cubes</h2>
+    <p id="mineHow">Tap a cube to go on with it.</p>
+    <p class="notice" id="mineLost" hidden>This browser forgets your cubes when you close the page. Allow site data (cookies) for this site to keep them.</p>
+    <p id="mineNone" hidden>No cubes yet. A cube from your photos is kept here, on this phone, and you can give it a name.</p>
+    <div id="mineList"></div>
+    <div class="row"><button id="mineBack">Back</button></div>
+  </section>
   <section id="bank" hidden>
     <h2>Choose a cube</h2>
     <p>Real cubes with the yellow layer done. The numbers are the cases of the guide that each one needs. Blue and grey cases are the harder ones.</p>
