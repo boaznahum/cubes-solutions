@@ -1,6 +1,6 @@
 """For the app of all steps (apps/bandaged-5x5-step2/PLAN-ALL-STEPS.md): two numbers.
 
-1. How many turns does each step of the guide need, from a full scramble? (solve_test.py's solver, the page's algs only; whole-cube turns are not counted. Its steps: 4 = finish the 3x3, 5a = the yellow centres, 5b to 5d = the page's 6a to 6c.)
+1. How many turns does each step of the guide need, from a full scramble? (solve_test.py's solver, the page's algs only; whole-cube turns are not counted.)
 2. Six photos of a FULL scramble, each face any way round: is there only one cube that they can show? (faces_any_way_round.py asks it after step 1.)
     python3 tools/bandaged-5x5/whole_app_numbers.py [N]        # 100 cubes: about half a minute
 Perfect reading of the photos is assumed. Run from anywhere."""

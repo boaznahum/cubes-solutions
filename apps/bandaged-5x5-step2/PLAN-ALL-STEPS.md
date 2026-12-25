@@ -15,7 +15,7 @@ It stays as it is today: everything in the browser, no server, no AI, the photos
 | 1. Yellow layer | 48 | new; the solution of the 3x3 app (cross, corners), every letter with w, yellow instead of white |
 | 2. Long tiles up | 22 | done |
 | 3. Long tiles home | 13 | new: 4 swaps, and two swaps at once |
-| 4. Yellow centres | 56 | new: 7 cases, two with their mirror feeling: turn the front, do the case, turn back |
+| 4. Yellow centres | 56 | new: 7 cases (4 to remember, 3 with the front turned first) |
 | 5. Finish the 3x3 | 108 | new; the solution of the 3x3 app (middle layer to the last corners), every letter with w, the cube turned over |
 | 6a. Side edges | 30 | new: 2 cases |
 | 6b. White edges | 57 | new: 8 cases, 4 with a set-up, parity |
@@ -27,12 +27,13 @@ It stays as it is today: everything in the browser, no server, no AI, the photos
    - "Is this your cube?" shows the squares that are not sure, and a tap puts a colour right (issue 16 becomes part of this).
    - At the start of each step: "Does your cube look like this?", and new photos if not. A mistake is found after one step, not after 400 turns.
 2. **It must not be boring.** 6c is one idea about 18 times. The first time each move has its own Next; when a case comes again, its moves flow and the app waits at the end, as in the 3x3 app.
-3. **The reader may stop.** The cube is kept at its step; that works already.
+3. **Steps 4, 6b, its parity and 6c were never tried on Boaz's own cube,** only in the computer (`TEST-RESULTS.md`). The app is how he tries them.
+4. **The reader may stop.** The cube is kept at its step; that works already.
 
 ## How it is built
 
 - **One solution, one place.** One file for each step, like `src/engine.js`: it gets the cases from the guide's page and what a reader sees, never a cube, so it can't search or cheat. The app and the stress test use the same file.
-- **Cases** come from the guide's page itself (its `data-alg` marks, `algs.json` for where the piece is), so a change in the guide is followed. Steps 1 and 5 read the 3x3 guide's page, with Boaz's simple rules: one swap, one corner cycle.
+- **Cases** come from the guide's page itself (its `data-alg` marks, `algs.json` for where the piece is), so a change in the guide is followed. Steps 1 and 5 read the 3x3 guide's page, with Boaz's simple rules for step by step: one swap, one corner cycle.
 - **The app finds the step to start with:** the first one whose goal isn't reached. A scrambled cube starts at 1, a cube with the yellow layer done at 2, as today.
 - **The same look:** step by step and advanced, orange for the piece, cyan for its place, grey for what doesn't matter yet, "I'm lost", ready cubes for each step.
 - **The same address** until all is there. Then `apps/bandaged-5x5/`, and the old address leads to it.
