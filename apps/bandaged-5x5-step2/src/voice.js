@@ -50,5 +50,5 @@ const read = text => later(900 + text.length * 45);
 const packed = uri => URL.createObjectURL(new Blob([Uint8Array.from(atob(uri.split(',')[1]), c => c.charCodeAt(0))], { type: 'audio/mpeg' }));
 /** Written -> spoken: Fw' -> F W prime, r -> small R, Dw2 -> D W 2 */
 export function spoken(text) {
-  return text.replace(/\b(?:([UDFBLR])(w?)|([udfblr]|y))(['2]?)(?=[\s.,:]|$)/g, (_, big, w, small, t) => (small ? (small === 'y' ? 'Y' : 'small ' + small.toUpperCase()) : big + (w ? ' W' : '')) + (t === "'" ? ' prime' : t ? ' 2' : ''));
+  return text.replace(/\b(?:([UDFBLRMES])(w?)|([udfblr]|y))(['2]?)(?=[\s.,:]|$)/g, (_, big, w, small, t) => (small ? (small === 'y' ? 'Y' : 'small ' + small.toUpperCase()) : big + (w ? ' W' : '')) + (t === "'" ? ' prime' : t ? ' 2' : ''));
 }

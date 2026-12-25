@@ -107,6 +107,18 @@ a2ba5b60be.m4a	Flat on yellow, the opposite is free.	Flat on yellow, the opposit
 3d3f59b922.m4a	Standing.	Standing.
 ecfbde069a.m4a	Flat on yellow, the opposite is occupied.	Flat on yellow, the opposite is occupied.
 79f60b9ee4.m4a	Lying across.	Lying across.
+94298c5ca2.m4a	Two swaps at once.	Two swaps at once.
+4d1f1862ba.m4a	Left of centre, front and back.	Left of centre, front and back.
+1dacb00d8b.m4a	Left of centre, front and left face.	Left of centre, front and left face.
+ce33d707b5.m4a	Right of centre, front and back.	Right of centre, front and back.
+f25670c785.m4a	Right of centre, front and right face.	Right of centre, front and right face.
+468352929b.m4a	X-centre in row 4 of the front, right of centre.	X-centre in row 4 of the front, right of centre.
+c880cc1ffc.m4a	T-centre in row 4 of the front, in the middle.	T-centre in row 4 of the front, in the middle.
+5826ad4ec5.m4a	X-centre on white, nearest the front-left corner.	X-centre on white, nearest the front-left corner.
+bfb5cda359.m4a	T-centre on white, next to the front edge.	T-centre on white, next to the front edge.
+790cadbbdf.m4a	X-centre in row 4 of the front, left of centre.	X-centre in row 4 of the front, left of centre.
+4a48fb7295.m4a	T-centre in row 3 of the front, right of centre.	T-centre in row 3 of the front, right of centre.
+4ead04f280.m4a	T-centre in row 3 of the front, left of centre.	T-centre in row 3 of the front, left of centre.
 7b2b5b13dc.m4a	Turn the whole cube, y: like U, so the right face comes to the front.	Turn the whole cube, Y: like U, so the right face comes to the front.
 ec6c46d31d.m4a	Turn the whole cube twice, y2: the back face comes to the front.	Turn the whole cube twice, Y 2: the back face comes to the front.
 43237bb131.m4a	Turn the whole cube back, y': the left face comes to the front.	Turn the whole cube back, Y prime: the left face comes to the front.
@@ -134,6 +146,59 @@ bee3b1bc6b.m4a	Lw'.	L W prime.
 1aae57ea98.m4a	Lw.	L W.
 7fe4cfa834.m4a	Lw2.	L W 2.
 74003680bd.m4a	Rw2.	R W 2.
+69f179dccc.m4a	f2.	small F 2.
+8f49da7c60.m4a	Uw'.	U W prime.
+0b7d645fe6.m4a	Uw.	U W.
+2547bfc2f5.m4a	F2.	F 2.
+ac8eb7ffd6.m4a	F'.	F prime.
+fd0a559e71.m4a	F.	F.
+997645d52e.m4a	D'.	D prime.
+f9e487799d.m4a	D.	D.
+7b7c1c0ef2.m4a	M'.	M prime.
+d8b877d977.m4a	M.	M.
+3fddc398a1.m4a	Dw'.	D W prime.
+9d45786ae6.m4a	Dw.	D W.
+68a14bee55.m4a	D2.	D 2.
 c07624a83b.m4a	Good. Start again with green.	Good. Start again with green.
 d751e6c9e0.m4a	All eight long tiles are up. Step 2 is done.	All eight long tiles are up. Step 2 is done.
 003404a3c4.m4a	The guide has no case for this cube.	The guide has no case for this cube.
+af67c385d5.m4a	Step 3: the long tiles home.	Step 3: the long tiles home.
+ad350b0d1a.m4a	Step 4: the yellow centres.	Step 4: the yellow centres.
+51ad41983b.m4a	Each long tile goes to the face of its colour.	Each long tile goes to the face of its colour.
+5a4685e6f4.m4a	The small pieces inside the yellow face must all be yellow.	The small pieces inside the yellow face must all be yellow.
+04f99261af.m4a	A tile left of the centre stays left, a tile right of the centre stays right.	A tile left of the centre stays left, a tile right of the centre stays right.
+875a3370ae.m4a	Compare your cube with the picture. If it isn't the same, press I'm lost.	Compare your cube with the picture. If it isn't the same, press I'm lost.
+f71e23e6da.m4a	From here every small square matters.	From here every small square matters.
+2c33dcef91.m4a	Good.	Good.
+1d4ca75d34.m4a	2 long tiles are on the wrong face.	2 long tiles are on the wrong face.
+dc23f7f4bf.m4a	3 long tiles are on the wrong face.	3 long tiles are on the wrong face.
+19d00a48c6.m4a	4 long tiles are on the wrong face.	4 long tiles are on the wrong face.
+b6e3385766.m4a	5 long tiles are on the wrong face.	5 long tiles are on the wrong face.
+767a3a99e9.m4a	6 long tiles are on the wrong face.	6 long tiles are on the wrong face.
+c053eb5791.m4a	7 long tiles are on the wrong face.	7 long tiles are on the wrong face.
+725295eb47.m4a	8 long tiles are on the wrong face.	8 long tiles are on the wrong face.
+da1cd680fc.m4a	One yellow piece is not on top yet.	One yellow piece is not on top yet.
+cc0374ae8e.m4a	2 yellow pieces are not on top yet.	2 yellow pieces are not on top yet.
+522b54b304.m4a	3 yellow pieces are not on top yet.	3 yellow pieces are not on top yet.
+6c1c196bf7.m4a	4 yellow pieces are not on top yet.	4 yellow pieces are not on top yet.
+18d112fa52.m4a	5 yellow pieces are not on top yet.	5 yellow pieces are not on top yet.
+61c7da2894.m4a	6 yellow pieces are not on top yet.	6 yellow pieces are not on top yet.
+43ea49d4c5.m4a	7 yellow pieces are not on top yet.	7 yellow pieces are not on top yet.
+dcb803586c.m4a	8 yellow pieces are not on top yet.	8 yellow pieces are not on top yet.
+a2b185fc11.m4a	The yellow layer must match the centres of the sides.	The yellow layer must match the centres of the sides.
+307fc60e25.m4a	This tile is blue. It belongs on the blue face, in the cyan outline.	This tile is blue. It belongs on the blue face, in the cyan outline.
+bee741472b.m4a	This tile is red. It belongs on the red face, in the cyan outline.	This tile is red. It belongs on the red face, in the cyan outline.
+a6b2788974.m4a	This tile is green. It belongs on the green face, in the cyan outline.	This tile is green. It belongs on the green face, in the cyan outline.
+693d7ec912.m4a	This tile is orange. It belongs on the orange face, in the cyan outline.	This tile is orange. It belongs on the orange face, in the cyan outline.
+2ebad39de0.m4a	Two swaps at once: these two tiles go home.	Two swaps at once: these two tiles go home.
+326a493a63.m4a	One of the two places must be in front.	One of the two places must be in front.
+bed88d2248.m4a	This yellow piece goes to the top.	This yellow piece goes to the top.
+fc74e64ee4.m4a	First it must be in front.	First it must be in front.
+bc890e9402.m4a	It goes to the cyan outline.	It goes to the cyan outline.
+672648b17c.m4a	That place is yellow already.	That place is yellow already.
+1e6d3f62cd.m4a	Turn Uw: the top two layers.	Turn U W: the top two layers.
+c36c6c3887.m4a	Turn Uw2: the top two layers, twice.	Turn U W 2: the top two layers, twice.
+209de22b21.m4a	Turn Uw': the top two layers, the other way.	Turn U W prime: the top two layers, the other way.
+9d58f26e68.m4a	All long tiles are home. Step 3 is done.	All long tiles are home. Step 3 is done.
+79acadfdb1.m4a	The whole yellow side is done. Step 4 is done.	The whole yellow side is done. Step 4 is done.
+4d68594c73.m4a	Some small squares were not read right. Press New cube, and take new photos.	Some small squares were not read right. Press New cube, and take new photos.

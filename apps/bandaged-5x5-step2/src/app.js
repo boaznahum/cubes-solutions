@@ -1,10 +1,11 @@
 // The page: photos -> check -> guiding. Everything runs in the browser.
 import { onto, findFace, readFace } from './photos.js';
 import { assemble, NAMES, yellowDone } from './assemble.js';
-import { readPage } from './page.js';
-import { KNOWN, mark } from './recipe.js';
+import { readLater, readPage } from './page.js';
+import { KNOWN, KNOWN34, mark } from './recipe.js';
 import { history, SAY, script } from './guide.js';
-import { Cube, moved } from './cube.js';
+import { unsure } from './guide34.js';
+import { Cube, moved, UP } from './cube.js';
 import { Drawing } from './draw.js';
 import { Voice } from './voice.js';
 import { about, packed, ready } from './bank.js';
@@ -18,11 +19,13 @@ const screen = name => { if (name === 'photos') address(''); SCREENS.forEach(s =
 const say = t => { put($('notice'), t); $('notice').hidden = !t; };
 
 // ---- the guide's page: the only place the cases come from
-let cases = null;
-const page = fetch('../../guides/bandaged-5x5/index.html', { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(r.status); return r.text(); }).then(html => {
+let cases = null, later = null;                                   // step 2; steps 3 and 4 (null: the app stops after step 2)
+const file = name => fetch('../../guides/bandaged-5x5/' + name, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(r.status); return r.text(); });
+const page = Promise.all([file('index.html'), file('algs.json').catch(() => '')]).then(([html, algs]) => {
   const p = readPage(html);
+  try { later = readLater(html, JSON.parse(algs)); } catch { say('Steps 3 and 4 could not be read from the guide. This page stops after step 2.'); }
   cases = p.cases;
-  if (mark(p.recipe) !== KNOWN) say('The recipe in the guide has changed. This page may not follow it yet.');
+  if (mark(p.recipe) !== KNOWN || later && [3, 4].some(n => mark(later.words[n]) !== KNOWN34[n])) say('The recipe in the guide has changed. This page may not follow it yet.');
 }).catch(() => say('The guide could not be read. Check your connection and open the page again.'));
 
 // ---- 1. photos
@@ -69,7 +72,7 @@ function look() {
   const open1 = !read.yellow && !read.bad;
   put($('warn'), open1 ? "In these photos the yellow layer isn't done yet: the picture shows what I read. Finish step 1 first, then take new photos. If the picture is wrong, take the photos again in better light."
     : !read.yellow ? 'Some small squares were hard to read, also in the yellow layer. If yours is done and the long tiles match, go on.'
-      : read.bad ? 'Some small squares were hard to read. Only the long tiles matter here: compare those well.' : '');
+      : { 0: '', 3: 'Some small squares were hard to read. From step 3 on they matter: better take the photos again in better light.', 4: read.cube.look().every(t => UP.includes(t)) ? 'Some small squares were hard to read. In step 4 they matter: you may need new photos then.' : 'Some small squares were hard to read. Step 2 needs only the long tiles: compare those well. Before step 4 you may need new photos.' }[unsure(read.cube, read.cube.look().every(t => UP.includes(t)))]);
   $('yes').hidden = open1;
   screen('check');
   new Drawing($('checkCube')).show(read.cube);
@@ -101,8 +104,8 @@ $('choose').onclick = async () => {
   try { bank = bank || await (await fetch('cubes.json')).json(); } catch { say('The cubes could not be loaded. Check your connection and try again.'); return; }
   screen('bank');
   $('list').replaceChildren(...bank.map(c => {
-    const cube = ready(c), a = about(cube, cases), b = document.createElement('button'), pic = document.createElement('canvas'), text = document.createElement('span'), name = document.createElement('b'), info = document.createElement('span'), chips = document.createElement('span');
-    name.textContent = show(c.name); info.textContent = show(`${a.down} tiles not in place · ${a.used.length} cases to play`); chips.className = 'chips';
+    const cube = ready(c), a = about(cube, cases, later), b = document.createElement('button'), pic = document.createElement('canvas'), text = document.createElement('span'), name = document.createElement('b'), info = document.createElement('span'), chips = document.createElement('span');
+    name.textContent = show(c.name); info.textContent = show(a.part === 2 ? `${a.down} tiles not in place · ${a.used.length} cases to play` : `Starts with step ${a.part} · ${a.used.length} case${a.used.length > 1 ? 's' : ''} to play`); chips.className = 'chips';
     for (const { colour, cases: n } of a.colours) { const e = document.createElement('i'); e.className = colour; e.textContent = show(`${colour} ${n.join(', ')}`); chips.append(e); }
     pic.setAttribute('aria-hidden', 'true'); text.append(name, info, chips); b.append(pic, text); b.onclick = () => begin(cube, 'bank');
     return b;
@@ -138,15 +141,17 @@ async function begin(cube, source = 'photos', last = null, still = false) {
   if (still) addEventListener('click', () => voice.unlock(), { once: true, capture: true }); else voice.unlock();
   await page;
   if (!cases) return;
-  start = cube; from = source; steps = script(start, cases, way, from); at = last ? stepOf(last) : 0;
+  start = cube; from = source; steps = script(start, cases, way, from, later); at = last ? stepOf(last) : 0;
   screen('guide');
   if (still) { keep(); halt(); put($('subtitle'), 'Press Next to go on.'); } else go(at);
 }
-/** The line at the top: the colour, and the case that fits (told: it has been said) or the hold. */
+const PARTS = { 3: SAY.part[3].slice(0, -1), 4: SAY.part[4].slice(0, -1) };
+/** The line at the top: the step (3 and 4), or the colour, and the case that fits (told: it has been said) or the hold. */
 function where(s, told) {
   const w = $('where'), p = s.place;
   w.replaceChildren(); delete w.dataset.en;
-  if (p) { const b = document.createElement('b'); b.className = p.colour; b.textContent = show(p.colour); w.append(b, ' ', show(p.number && told ? `Case ${p.number}: ${p.name}` : `Front face ${p.side + 1} of 4 · Dw position ${p.dw + 1} of 4`)); }
+  if (p && p.part) w.append(show(p.name ? `Step ${p.part}: ${p.name}` : PARTS[p.part]));
+  else if (p) { const b = document.createElement('b'); b.className = p.colour; b.textContent = show(p.colour); w.append(b, ' ', show(p.number && told ? `Case ${p.number}: ${p.name}` : `Front face ${p.side + 1} of 4 · Dw position ${p.dw + 1} of 4`)); }
 }
 function paint(s, told = true) {
   document.querySelectorAll('[data-way]').forEach(b => b.setAttribute('aria-pressed', b.dataset.way === way));
@@ -158,7 +163,8 @@ function paint(s, told = true) {
   s.lines.forEach((l, i) => { const li = $('lines').children[i]; if (l.marks) { const b = document.createElement('button'); b.className = 'case'; b.append(...li.childNodes); b.onclick = () => { halt(); outlines(s, i); drawing.flash(s.after, l.marks, l.why, Promise.resolve()); }; li.replaceChildren(b); } });
   const m = $('more'); m.replaceChildren();
   if (p && p.number && told) { const a = document.createElement('a'); a.href = `../../guides/bandaged-5x5/#step2-p${p.number}`; a.target = '_blank'; a.textContent = show(`Case ${p.number} in the guide`); m.append(a); }
-  if (s.done) { const a = document.createElement('a'); a.href = '../../guides/bandaged-5x5/#step3'; a.textContent = show('Go on with step 3'); m.append(a); }
+  const next = s.done ? (s.part ? 5 : 3) : 0;
+  if (next || p && p.part) { const a = document.createElement('a'); a.href = `../../guides/bandaged-5x5/#step${next || p.part}`; a.textContent = show(next ? `Go on with step ${next} in the guide` : `Step ${p.part} in the guide`); if (!next) a.target = '_blank'; m.append(a); }
   $('back').disabled = !at;
   speaker();
 }
@@ -195,9 +201,9 @@ async function go(i, done = 0) {               // done: turns of this step that 
   const rows = t => [...box.children].slice(t.row, t.row + t.rows);
   tries.forEach(t => rows(t).forEach(li => { li.hidden = true; }));     // the answers come when they are said
   box.scrollTop = 0; edges();
-  let tile = s.tile && s.turn.slice(0, done).reduce(moved, s.tile);      // the moves of a case: the orange outline stays on the tile
-  const orange = () => (tile ? [{ place: tile, colour: 'orange' }] : []);
-  let drawn = tile ? orange() : done < moves || s.acts.some(a => a.marks) ? [] : open;   // the outlines that are on the cube now
+  let tiles = (s.tiles || (s.tile ? [s.tile] : [])).map(t => s.turn.slice(0, done).reduce((l, m) => moved(l, m), t));      // the moves of a case: the orange outline stays on the tile
+  const orange = () => tiles.map(place => ({ place, colour: 'orange' }));
+  let drawn = tiles.length ? orange() : done < moves || s.acts.some(a => a.marks) ? [] : open;   // the outlines that are on the cube now
   drawing.show(cube, drawn);
   // a sentence, and while it is said the outlines fade in
   const point = async (text, marks) => { const [said, there] = await Promise.all([speak([text]), wait(WORD).then(ok => ok && drawing.fade(cube, drawn, marks, FADE))]); drawn = marks; return said && there; };
@@ -208,8 +214,9 @@ async function go(i, done = 0) {               // done: turns of this step that 
     else if (!a.rest && !(await speak([a.say || a]))) return;
     if (a.rest && !(await wait(LOOK))) return;
     if (!a.move) continue;
-    if (!(await drawing.play(cube, [a.move], orange())) || !on()) return;
-    cube = cube.copy().turn(a.move); if (tile) tile = moved(tile, a.move); drawn = orange();
+    const along = a.along || orange();
+    if (!(await drawing.play(cube, [a.move], along)) || !on()) return;
+    cube = cube.copy().turn(a.move); tiles = tiles.map(t => moved(t, a.move)); drawn = along.map(m => ({ ...m, place: moved(m.place, a.move) }));
     if (++done === moves && s.together) title(s);
   }
   for (const [k, t] of tries.entries()) {
@@ -267,7 +274,7 @@ $('again').onclick = () => {
 };
 $('restart').onclick = () => { halt(); photos = []; look(); screen('photos'); };
 // the other way: from the start of the case that the reader is in
-document.querySelectorAll('[data-way]').forEach(b => { b.onclick = () => { if (b.dataset.way === way) return; const r = steps[at].round; way = b.dataset.way; steps = script(start, cases, way, from); go(steps.findIndex(s => s.round === r)); }; });
+document.querySelectorAll('[data-way]').forEach(b => { b.onclick = () => { if (b.dataset.way === way) return; const r = steps[at].round; way = b.dataset.way; steps = script(start, cases, way, from, later); go(steps.findIndex(s => s.round === r)); }; });
 document.onkeydown = e => { if ($('guide').hidden || e.target.closest('button,a')) return; const on = lang === 'he' ? 'ArrowLeft' : 'ArrowRight'; if (e.key === on) $('next').click(); else if (/^Arrow(Left|Right)$/.test(e.key)) $('back').click(); if (e.key === ' ') { e.preventDefault(); $('pause').click(); } };
 addEventListener('resize', () => { if (!$('guide').hidden && !busy) drawing.show(steps[at].after, steps[at].marks); });
 

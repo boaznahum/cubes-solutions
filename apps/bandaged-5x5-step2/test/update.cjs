@@ -2,9 +2,9 @@
 //   NODE_PATH=$(npm root -g) node test/update.cjs [COMMIT]       COMMIT: the version of before (if left out: the files here)   (from the beginner 3x3 app)
 // The new version is the files here with a button that has another name, in index.html and in src/app.js: neither mix of old and new can work.
 const { chromium, devices } = require('playwright'), { execFileSync } = require('child_process'), http = require('http'), fs = require('fs'), os = require('os'), path = require('path'), root = path.join(__dirname, '../../..'), commit = process.argv[2], APP = 'apps/bandaged-5x5-step2';
-const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'update-')), dir = n => { const d = path.join(tmp, n); fs.mkdirSync(d); return d; }, old = dir('old'), now = dir('new'), PARTS = [APP, 'guides/bandaged-5x5/index.html', 'guides/assets'];
+const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'update-')), dir = n => { const d = path.join(tmp, n); fs.mkdirSync(d); return d; }, old = dir('old'), now = dir('new'), PARTS = [APP, 'guides/bandaged-5x5/index.html', 'guides/bandaged-5x5/algs.json', 'guides/assets'];
 const here = to => { for (const f of PARTS) fs.cpSync(path.join(root, f), path.join(to, f), { recursive: true, filter: s => !/\.m4a$/.test(s) }); };
-if (commit) execFileSync('sh', ['-c', 'git -C "$1" archive "$2" "$4" "$5" "$6" | tar x -C "$3"', 'sh', root, commit, old, ...PARTS]); else here(old);
+if (commit) execFileSync('sh', ['-c', 'git -C "$1" archive "$2" "$4" "$5" "$6" "$7" | tar x -C "$3"', 'sh', root, commit, old, ...PARTS]); else here(old);
 here(now);
 const edit = (f, a, b) => { const p = path.join(now, APP, f), s = fs.readFileSync(p, 'utf8'); if (!s.includes(a)) throw new Error(`${f}: no ${a}`); fs.writeFileSync(p, s.replaceAll(a, () => b)); };
 edit('index.html', 'id="resume"', 'id="goOn"'); edit('src/app.js', "$('resume')", "$('goOn')");
