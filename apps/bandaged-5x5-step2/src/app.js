@@ -193,7 +193,7 @@ $('mine').onclick = library;
 $('mineBack').onclick = () => screen('photos');
 
 const PARTS = { 2: 'Step 2: the long tiles up', 3: SAY.part[3].slice(0, -1), 4: SAY.part[4].slice(0, -1) };
-/** The line at the top: the step (3 and 4), or the colour, and the case that fits (told: it has been said) or the hold. Short: the button to the next step stands beside it. */
+/** The line at the top: the step (3 and 4), or the colour, and the case that fits (told: it has been said) or the hold. Short: it is one row, also on a small phone. */
 function where(s, told) {
   const w = $('where'), p = s.place;
   w.replaceChildren(); delete w.dataset.en;
@@ -207,8 +207,8 @@ function paint(s, told = true) {
   title(s);
   $('lines').replaceChildren(...s.lines.map(l => { const li = document.createElement('li'), text = show(l.text), name = p && /^(Case|מקרה) \d+/.exec(text); if (name) { const e = document.createElement('span'); e.className = 'c-' + p.colour; e.textContent = name[0]; li.append(e, text.slice(name[0].length)); } else li.textContent = text; if (l.ok !== undefined) li.dataset.ok = l.ok; if (l.small) li.className = 'small'; if (l.head) li.className = 'head'; return li; }));
   if (at === jumped) { const li = document.createElement('li'); li.className = 'head'; li.textContent = show('Your cube must look like this now.'); $('lines').append(li); }
-  const to = ahead(), n = to && !to.s.done && to.s.place.part; $('skip').hidden = !to;
-  if (to) { $('skip').textContent = show(n ? `Step ${n} ›` : 'The end ›'); $('skip').setAttribute('aria-label', show(n ? `Skip to step ${n}` : 'Skip to the end')); }
+  const to = ahead(), n = to && !to.s.done && to.s.place.part; $('skip').hidden = $('skip').disabled = !to;
+  if (to) { $('skip').title = show(n ? `Skip to step ${n}` : 'Skip to the end'); $('skip').setAttribute('aria-label', $('skip').title); }
   // tap a case that doesn't fit: its outlines again
   s.lines.forEach((l, i) => { const li = $('lines').children[i]; if (l.marks) { const b = document.createElement('button'); b.className = 'case'; b.append(...li.childNodes); b.onclick = () => { halt(); outlines(s, i); drawing.flash(s.after, l.marks, l.why, Promise.resolve()); }; li.replaceChildren(b); } });
   const m = $('more'); m.replaceChildren();
@@ -327,7 +327,7 @@ $('lostYes').onclick = () => {
 $('lostPhotos').onclick = () => $('restart').click();
 $('again').onclick = () => {
   halt(); go(0);
-  put($('where'), 'Your cube must look like this, or press New cube.'); $('skip').hidden = true;      // the sentence needs the whole line
+  put($('where'), 'Your cube must look like this, or press New cube.');
 };
 $('restart').onclick = () => { halt(); photos = []; look(); screen('photos'); };
 // the other way: from the start of the case that the reader is in

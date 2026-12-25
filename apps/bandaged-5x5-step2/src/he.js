@@ -93,7 +93,7 @@ export const EXACT = {
   // buttons, links and notices
   '← The guide': '→ המדריך', ', step 2': ', שלב 2', "I'm lost": 'הלכתי לאיבוד', 'Start again': 'מההתחלה', 'New cube': 'קובייה חדשה', 'Step by step': 'צעד אחר צעד', Advanced: 'מתקדמים',
   Back: 'אחורה', Pause: 'הפסקה', 'Go on': 'המשך', Repeat: 'שוב', Next: 'הבא', 'Turn the voice off': 'כיבוי הקול', 'Turn the voice on': 'הפעלת הקול',
-  'Your cube must look like this now.': 'כך הקובייה צריכה להיראות עכשיו.', 'The end ›': 'הסוף ›', 'Skip to the end': 'לדלג לסוף',
+  'Your cube must look like this now.': 'כך הקובייה צריכה להיראות עכשיו.', 'Skip to the end': 'לדלג לסוף',
   'Your cube must look like this, or press New cube.': 'הקובייה שלכם צריכה להיראות כך.', 'Press Next to go on.': 'כדי להמשיך, לחצו על הבא.',
   'The recipe in the guide has changed. This page may not follow it yet.': 'המתכון במדריך השתנה. ייתכן שהדף הזה עוד לא תואם לו.',
   'Steps 3 and 4 could not be read from the guide. This page stops after step 2.': 'לא ניתן לקרוא את שלבים 3 ו-4 במדריך. הדף הזה מסתיים אחרי שלב 2.',
@@ -165,7 +165,7 @@ export const PATTERNS = [
   [/^(\d) yellow pieces are not on top yet\.$/, (_, n) => `${OF(+n)} חלקים צהובים עוד לא למעלה.`],
   [/^(\d) yellow pieces not on top yet$/, (_, n) => `${OF(+n)} חלקים צהובים עוד לא למעלה`],
   [/^This tile is (\w+)\. It belongs on the \w+ face, in the cyan outline\.$/, (_, c) => `האריח הזה ${TILE[c]}. המקום שלו בפאה ${FACE[c]}, במסגרת התכלת.`],
-  [/^Step (\d)$/, (_, n) => `שלב ${n}`], [/^Step (\d) ›$/, (_, n) => `שלב ${n} ›`], [/^Skip to step (\d)$/, (_, n) => `לדלג לשלב ${n}`],
+  [/^Step (\d)$/, (_, n) => `שלב ${n}`], [/^Skip to step (\d)$/, (_, n) => `לדלג לשלב ${n}`],
   [/^Step (\d) in the guide$/, (_, n) => `שלב ${n} במדריך`],
   [/^Go on with step (\d) in the guide$/, (_, n) => `ממשיכים לשלב ${n} במדריך`],
   [/^Starts with step (\d) · (\d+) cases? to play$/, (_, n, k) => `מתחילה בשלב ${n} · ${k === '1' ? 'מקרה אחד' : `${k} מקרים`}`],
