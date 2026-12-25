@@ -16,7 +16,7 @@ A web page: six photos of the cube in, then it guides through steps 2 to 6 of th
 | `src/guide34.js` | the same for steps 3 and 4. A case is explained move by move the first time, then its moves flow |
 | `src/guide5.js`, `src/he5.js` | step 5, and its Hebrew. `pale`: the squares that don't matter now are drawn pale (`isPale`, used by `draw.js`) |
 | `src/guide6.js`, `src/he6.js` | step 6, and its Hebrew; `pale6`: the pale squares of 6a and 6b |
-| `src/mine.js` | "My cubes": what is kept in the browser. Every cube from photos is in the list; a ready one when it gets a name |
+| `src/mine.js` | "My cubes": what is kept in the browser. Every cube from photos or with a name stays in the list; of the other ready ones the last five |
 | `src/words.js`, `src/he.js` | the language: the code has its texts in English, and `he.js` has the Hebrew of each. The button עברית / English changes it, also while solving, and the choice is kept. On the first screen it is a word, while solving עב / EN beside the speaker. `?lang=he` opens the page in Hebrew at once |
 | `src/draw.js`, `src/voice.js`, `src/app.js` | the drawing, the voice, the page |
 | `cubes.json`, `src/bank.js` | the ready cubes to choose from (made by `build/bank.py`: add a cube there); the app solves them live |
@@ -115,6 +115,8 @@ A new set of his: add what each photo shows, read by eye, to `SETS` in `test/rea
 - In part 2 of 6b, `src/guide6.js` plays a case in three parts: three moves, the moves of a part 1 case, the three moves back. `test/page.mjs` checks that every case there is built like that.
 
 To see the work: `build/words.mjs` prints the guiding of a cube as text, `test/look.cjs` makes pictures of its screens.
+
+**After each change of `app.css`:** `python3 build/stamp.py`. It writes the number of the file into the page's link, so that a new page never gets the old looks. A new symbol in a button has its width, height and `currentColor` in the page itself, for the same reason.
 
 `python3 build/preview.py OUTDIR` makes a copy that stands alone, for a private artifact.
 

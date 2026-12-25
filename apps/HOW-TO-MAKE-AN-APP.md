@@ -49,8 +49,8 @@ Boaz, 2026-12-25: one common page "with all features", instructions, "issues his
 | "Scramble a cube": the moves to do on a solved cube, and "Another" | yes | todo |
 | "My cubes" with names, there also when the list is empty; the last cube (#5, #20) | yes | yes |
 | A trash icon in the row of every cube in "My cubes", with a name or without: it deletes this one, after one question in the row (#42, #43, #44) | yes | #44 |
-| Another cube, also one from a link, never deletes one: "My cubes" keeps the last five without a name too; the same cube again is no second row (#46, #48) | #46 | #48 |
-| Right in the first minutes after an update too: the address of `app.css` changes with its content, and each drawn symbol has its size and `currentColor` in the page itself (#45, #47) | #45 | #47 |
+| Another cube, also one from a link, never deletes one: "My cubes" keeps the last five without a name too; the same cube again is no second row (#46, #48) | #46 | yes |
+| Right in the first minutes after an update too: the address of `app.css` changes with its content, and each drawn symbol has its size and `currentColor` in the page itself (#45, #47) | #45 | yes |
 | A link back to the guide, and a link to the app at the top of the guide, before the contents (#31) | yes | yes |
 | Hebrew, from right to left; the button עברית / English on the first screen, and עב / EN beside the speaker while solving, on the screen without scrolling. Not behind a secret address: hidden is `blocked`, not live (#4, #17) | yes | #17 |
 | **The photos** | | |

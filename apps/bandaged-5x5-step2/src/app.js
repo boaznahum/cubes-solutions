@@ -169,26 +169,26 @@ async function begin(cube, source = 'photos', last = null, still = false) {
 async function library() {
   await page;
   if (!cases) return;
-  const l = kept(), all = [...(l && !mine.listed(l) ? [{ k: l, name: 'Last cube' }] : []), ...mine.list().map(k => ({ k, name: k.name || `Cube ${k.n}`, own: k.name, saved: true }))];
+  const all = mine.list().map(k => ({ k, name: k.name || `Cube ${k.n}`, own: k.name }));
   const rows = all.flatMap(c => { try { const l = script(new Cube(c.k.colours, c.k.tiles), cases, c.k.way, c.k.from, later), i = stepOf(c.k, l), s = l[i], over = s.end && s.done; return { ...c, over, cube: (over ? l[0] : s).cube, line: over ? 'Done. Tap to start again.' : i ? PARTS[s.place?.part || s.part || 2] : 'From the start' }; } catch { return []; } });      // (a damaged one doesn't block the others)
   screen('library'); $('mineNone').hidden = !!rows.length; $('mineHow').hidden = !rows.length; $('mineLost').hidden = mine.lasts;
   $('mineList').replaceChildren(...rows.map(c => {
     const box = document.createElement('div'), b = document.createElement('button'), pic = document.createElement('canvas'), text = document.createElement('span'), name = document.createElement('b'), info = document.createElement('span'), edit = document.createElement('button');
     box.className = 'own'; pic.setAttribute('aria-hidden', 'true'); name.dir = 'auto'; name.textContent = c.own || show(c.name); info.textContent = show(c.line); text.append(name, info); b.append(pic, text); b.className = 'pick';
     b.onclick = () => goOn(c.over ? { ...c.k, at: 0, look: null } : c.k);
-    edit.className = 'link'; edit.textContent = show(c.saved ? 'Edit' : 'Name it'); edit.onclick = () => naming(box, c);
+    edit.className = 'link'; edit.textContent = show('Edit'); edit.onclick = () => naming(box, c);
     box.append(b, edit); return box;
   }));
   [...$('mineList').querySelectorAll('canvas')].forEach((e, i) => new Drawing(e).show(rows[i].cube));
 }
 /** The row turns into a field for the name; a cube of the list can be removed here, with a second tap. */
-function naming(box, { k, name, own, saved }) {
+function naming(box, { k, name, own }) {
   const form = document.createElement('form'), field = document.createElement('input'), [ok, no, out] = ['Save', 'Cancel', 'Remove'].map(t => { const b = document.createElement('button'); b.type = 'button'; b.textContent = show(t); return b; });
-  form.className = 'naming'; field.maxLength = 30; field.dir = 'auto'; field.value = own || (saved ? show(name) : ''); field.placeholder = show('A name for this cube'); field.setAttribute('aria-label', field.placeholder); field.enterKeyHint = 'done';
+  form.className = 'naming'; field.maxLength = 30; field.dir = 'auto'; field.value = own || show(name); field.placeholder = show('A name for this cube'); field.setAttribute('aria-label', field.placeholder); field.enterKeyHint = 'done';
   ok.className = 'go'; ok.type = 'submit'; no.onclick = library;
   out.onclick = () => { if (!out.sure) { out.sure = true; out.textContent = show('Yes, remove it'); return; } mine.remove(k); library(); };
-  form.onsubmit = e => { e.preventDefault(); const now = field.value.trim(); if (!now) { field.focus(); return; } if (own || !saved || now !== show(name)) mine.call(k, now); library(); };
-  form.append(field, ok, no, ...(saved ? [out] : [])); box.replaceChildren(form); field.focus(); field.select();
+  form.onsubmit = e => { e.preventDefault(); const now = field.value.trim(); if (!now) { field.focus(); return; } if (own || now !== show(name)) mine.call(k, now); library(); };
+  form.append(field, ok, no, out); box.replaceChildren(form); field.focus(); field.select();
 }
 $('mine').onclick = library;
 $('mineBack').onclick = () => screen('photos');

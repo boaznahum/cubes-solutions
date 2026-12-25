@@ -2,7 +2,6 @@
     NODE_PATH=$(npm root -g) python3 test/crude_fixes.py [NUMBER ...]        # about a minute
 ROUGH: changed in a wrong way, and the test must not be taken in.
 Nothing here is meant for the app. When an issue is really fixed, take its lines out."""
-import hashlib
 import os
 import shutil
 import subprocess
@@ -44,17 +43,14 @@ TRASH = """    const bin = document.createElement('button'); bin.textContent = '
     bin.onclick = () => { const y = document.createElement('button'); y.textContent = 'Yes, delete it'; y.onclick = () => { mine.remove(c.k); library(); }; box.replaceChildren(y); };
     box.append(b, edit, bin); return box;"""
 FIX[44] = [("src/app.js", "    box.append(b, edit); return box;", TRASH)]
-CSS = open(os.path.join(ROOT, APP, "app.css"), "rb").read()
-FIX[47] = [("index.html", 'href="app.css"', f'href="app.css?v={hashlib.sha1(CSS).hexdigest()[:8]}"'), ("index.html", '<button id="sound"><svg ', '<button id="sound"><svg width="24" height="24" stroke="currentColor" '), ("index.html", '<button id="skip" hidden><svg ', '<button id="skip" hidden><svg width="24" height="24" fill="currentColor" ')]
-FIX[48] = [("src/mine.js", "if (old || k.from === 'photos') write", "if (true) write")]
 FIX[26] = FIX[22]
 
 # Changed in a wrong way: the test must still say OPEN
 GO = "if (to) { jumped = to.i; go(to.i); }"
 ROUGH = {
-    "47, an old number": [(f, a, b.replace("?v=", "?v=00")) for f, a, b in FIX[47]],
-    "47, only the address": FIX[47][:1],
-    "48, all but those from a link": [("src/mine.js", "if (old || k.from === 'photos') write", "if (old || k.from === 'photos' || !window.linked) write"), ("src/app.js", "const given = location.hash;", "const given = location.hash; window.linked = given.startsWith('#cube=');")],
+    "47, an old number": [("index.html", 'href="app.css?v=', 'href="app.css?v=00')],
+    "47, only the address": [("index.html", ' width="26" height="26" fill="currentColor"', "")],
+    "48, all but those from a link": [("src/mine.js", "  let few = 0;", "  if (!old && window.linked) return; let few = 0;"), ("src/app.js", "const given = location.hash;", "const given = location.hash; window.linked = given.startsWith('#cube=');")],
     "37, from the beginning": FIX[37][:2] + [("src/app.js", "$('skip').onclick = ", FIRST.replace("let i = steps.findIndex(s => number(s) === n);", "let i = window.firsts?.[n] ?? steps.findIndex(s => number(s) === n); (window.firsts ||= {})[n] = i;") + "$('skip').onclick = ")],
     "44, without a question": [("src/app.js", "    box.append(b, edit); return box;", TRASH.replace("box.replaceChildren(y); };", "y.click(); };"))],
     "44, only out of the picture": [("src/app.js", "    box.append(b, edit); return box;", TRASH.replace("mine.remove(c.k); library();", "box.remove(); $('mineNone').hidden = !!$('mineList').children.length;"))],
@@ -90,7 +86,7 @@ def test(key):
         return key, next((x for x in r.stdout.split("\n") if x.startswith(("FIXED", "OPEN"))), r.stdout + r.stderr)
 
 
-asked = [int(a) for a in sys.argv[1:]] or [*FIX, 30]
+asked = [int(a) for a in sys.argv[1:]] or [*FIX, 30, 47, 48]
 with ThreadPoolExecutor(3) as pool:
     got = list(pool.map(test, [n for n in asked if n in FIX] + [k for k in ROUGH if int(k.split(",")[0]) in asked]))
 bad = 0

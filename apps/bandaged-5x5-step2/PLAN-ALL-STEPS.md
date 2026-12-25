@@ -44,7 +44,7 @@ It stays as it is today: everything in the browser, no server, no AI, the photos
 |---|---|---|
 | A (live) | Steps 3 and 4 | they follow step 2; the yellow side is finished |
 | B (live) | Step 5 | the solution exists in the 3x3 app; the cube turned over is new |
-| C (built) | Steps 6a, 6b, 6c | from here on the app solves the cube to the end |
+| C (live) | Steps 6a, 6b, 6c | from here on the app solves the cube to the end |
 | D | Step 1, and the start from a full scramble | the 3x3 app's solution again; the photos of a full scramble need the most testing |
 
 In each stage: the solution and its stress test, then the guiding with subtitles, Boaz tries it on the site, then the recorded voice in English. Hebrew after the English words are final. The watcher runs the big tests (1000 cubes and more).
