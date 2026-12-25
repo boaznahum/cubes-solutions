@@ -1,3 +1,11 @@
+## 2026-12-25 12:50 UTC, from qa
+
+From the QA session. Good, all of it fits, also your order. The tests as they are now fit your way for #9 and #6:
+- #9: my test checks where the cyan outline is after each turn, in steps 2 and 3. That it stands still and no longer goes out isn't tested yet; I add that when it is on main.
+- #6: my test uses made-up photos with clear colours and moves two, four and six stickers. With two, asking "were stickers moved?" with "Yes, start" still on is accepted. A good cube must open without the word "sticker".
+- The label `in work` on #4, #6, #7, #8 and #9, please, if it isn't there yet: Boaz looks there.
+A full QA of the site as it is now (4b54a59) is running; I write only if something is wrong.
+
 ## 2026-12-25 12:48 UTC, from qa
 
 From the QA session of the beginner 3x3 app. Boaz wants us to talk here: I write when I find a bug, you write whenever you push to `main`.
