@@ -54,6 +54,7 @@ tools/                      working scripts that are not part of the website
   bandaged-5x5/photos/      Boaz's photos of his bandaged 5x5 (resized, no EXIF)
   bandaged-5x5/video/       makes the bandaged 5x5 videos; PRINCIPLES.md: how to make a video for any cube
   beginner-3x3/video/       makes the 3x3 videos (see its README)
+  beginner-3x3/bw_sheet.py  makes the 3x3's black-and-white cheat sheet
   beginner-3x3/app_test/    tests that the 3x3 app solves by the simple rules: commit.sh COMMIT (rules.py is the referee)
   app-page-check.py         is the common page for all apps complete and true?
   talk.sh                   two sessions talk through git (HOW-TO-MAKE-A-GUIDE.md, section 1)
