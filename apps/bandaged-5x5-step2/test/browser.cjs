@@ -106,7 +106,7 @@ const server = http.createServer((q, r) => {
         if (b) big[t] = (big[t] || 0) + 1; else if (k < 4 && /^(Turn|Hold)/.test(await p.textContent('#title'))) { await wait(200); await shot(`E-step${n}-piece`); }
         if (b && !big.shot) { big.shot = 1; await p.waitForTimeout(3200); await shot(`E-step${n}-move`); }
       }
-      delete big.shot; console.log(`${name}: ${JSON.stringify(big)}`); if (Object.keys(big).length < ({ 3: 4, 4: 7, 5: 0, 6: 0 })[n]) errors.push(`${name}: its cases`);
+      delete big.shot; console.log(`${name}: ${JSON.stringify(big)}`); if (Object.keys(big).length < ({ 3: 4, 4: 6, 5: 0, 6: 0 })[n]) errors.push(`${name}: its cases`);      // step 4: its four cases, a setup and an undo
       if (n > 3) await shot(`E-step${n}-done`); await p.click('#restart');
     }
     if (half === '6') continue;

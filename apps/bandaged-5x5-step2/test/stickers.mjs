@@ -41,7 +41,7 @@ function says(r, want, tiles) {
   if (r.error === 'moved' || r.moved) return 'announced'; if (r.error) return 'blames the photos: "Two photos show the same face"'; if (r.badTiles) return 'blames the photos: "The six photos don\'t fit together. Take them again"';
   const off = Object.keys(want).filter(id => want[id] !== r.cube.colours[id]).length, same = r.cube.look().sort().join() === tiles;
   const cube = same && !off ? 'the cube as it is' : same ? 'a cube with other colours' : 'A WRONG CUBE, long tiles in wrong places';
-  if (!r.yellow && !r.bad) return `"the yellow layer isn't done yet", ${cube}, no "Yes, start"`;
+  if (!r.yellow && !r.nearly) return r.first ? `"The yellow layer isn't done yet, so we begin with step 1", ${r.unsure ? 'and some squares were hard to read' : 'NO WORD about a wrong square'}, ${cube}` : `"Some squares were hard to read. Tap the wrong ones", no "Yes, start" yet, ${cube}`;
   const word = !r.yellow || r.unsure;
   return word ? `"Some small squares were hard to read", "Yes, start", ${cube}` : !r.bad && same && !off ? 'no word: it is a real cube too, nobody can see it' : `no word, "Yes, start", ${cube}`;
 }

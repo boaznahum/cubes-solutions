@@ -1,4 +1,5 @@
 // Draws the cube as the guide does: from the front and right, the hidden faces floating next to it, and the guide's outlines.
+import { arrow, drawn } from './arrows.js';
 import { CELLS, PLACE, SPIN, moved, pieceOf, spec } from './cube.js';
 import { isPale } from './guide5.js';
 import { pale6 } from './guide6.js';
@@ -21,7 +22,7 @@ export function flat(canvas, cube, f) {
   for (const [k, x, y, X, Y] of [['13', 1, .35, 6, .75], ['53', 1, 6.25, 6, 6.65], ['31', .35, 1, .75, 6], ['35', 6.25, 1, 6.65, 6]]) box(x, y, X, Y, HEX[cube.colours[pieceOf(f + k).find(id => id[0] !== f)[0] + '33']]);
 }
 export class Drawing {
-  constructor(canvas) { this.el = canvas; this.g = canvas.getContext('2d'); this.run = 0; this.pale = null; }      // pale: guide5.js, guide6.js
+  constructor(canvas) { this.el = canvas; this.g = canvas.getContext('2d'); this.run = 0; this.pale = null; this.arrows = []; }      // pale: guide5.js, guide6.js
 
   size() {
     const w = this.el.clientWidth || 360, r = window.devicePixelRatio || 1, h = w * 1.02;
@@ -87,6 +88,7 @@ export class Drawing {
     g.globalAlpha = 1;
     this.solid(cube, turning, marks);
     if (!turning) for (const c of ['red', 'purple', 'cyan', 'orange']) for (const m of marks) if (m.colour === c) { g.globalAlpha = m.alpha ?? 1; this.outline(m); g.globalAlpha = 1; }
+    if (!turning) for (const pts of this.arrows) arrow(g, pts.map(p => this.at(p)), 1.6 * this.s);
     const dark = matchMedia('(prefers-color-scheme: dark)').matches;
     g.fillStyle = dark ? '#b9b7ae' : '#6b6a64'; g.font = `${.62 * this.s}px system-ui, sans-serif`; g.textAlign = 'center';
     for (const [t, p] of [['left', [-7.1, 3.1, -.6]], ['back', [-.6, 3.1, -7.1]], ['front', [-3.7, -4.2, 2.5]], ['right', [2.5, -4.2, -3.7]], ['bottom', [3.2, -7.1, 3.2]]]) g.fillText(show(t), ...this.at(p));
@@ -114,6 +116,18 @@ export class Drawing {
   rate = 1;                                                           // 3: everything that moves goes three times as fast, also what has begun
   /** How much of ms is over, 0 to 1. */
   clock(ms) { let f = 0, t = performance.now(); return () => { const now = performance.now(); f = Math.min(1, f + (now - t) * this.rate / ms); t = now; return f; }; }
+
+  /** Arrows (the kinds in arrows.js) grow on the cube; they stay until this.arrows is emptied. */
+  async grow(cube, marks, list, ms) {
+    const run = ++this.run, over = this.clock(ms), all = drawn(list);
+    for (let f = 0; f < 1;) {
+      f = over(); const e = 1 - (1 - f) ** 3;
+      this.arrows = all.map(pts => pts.slice(0, Math.max(6, Math.round(pts.length * e)))); this.show(cube, marks);
+      await new Promise(r => setTimeout(r, 30));
+      if (run !== this.run) return false;
+    }
+    return true;
+  }
 
   /** From the outlines `old` to the outlines `now`: slowly, what is in both stays. Resolves true at the end. */
   async fade(cube, old, now, ms) {

@@ -3,6 +3,7 @@
 // The reader is spoken to in the plural (הסתכלו), so that it fits everyone and the voice can't choose a wrong form of "your".
 // A new or changed English text needs its Hebrew here: test/hebrew.mjs finds what is missing.
 
+import { EXACT1, PATTERNS1 } from './he1.js';
 import { EXACT5, PATTERNS5 } from './he5.js';
 import { EXACT6, PATTERNS6 } from './he6.js';
 
@@ -82,6 +83,9 @@ export const EXACT = {
   'Two swaps at once: these two tiles go home.': 'שתי החלפות בבת אחת: שני האריחים האלה עוברים לבית.',
   'One of the two places must be in front.': 'אחד משני המקומות צריך להיות בחזית.',
   'This yellow piece goes to the top.': 'החלק הצהוב הזה עולה למעלה.', 'First it must be in front.': 'קודם הוא צריך להיות בחזית.', 'It goes to the cyan outline.': 'הוא עובר למסגרת התכלת.', 'That place is yellow already.': 'המקום הזה כבר צהוב.',
+  'No case starts here': 'אין מקרה שמתחיל כאן', 'No case starts from this place.': 'אין מקרה שמתחיל מהמקום הזה.', 'But one turn of the front takes the piece to a place that has a case.': 'אבל סיבוב אחד של החזית מביא את החלק למקום שיש לו מקרה.',
+  Setup: 'הכנה', Undo: 'ביטול', 'First the setup.': 'קודם ההכנה.', 'Now the case.': 'עכשיו המקרה.', 'Here f turns the other way.': 'כאן f מסתובב לכיוון השני.', 'And the undo: the front turns back.': 'ועכשיו הביטול: החזית חוזרת.',
+  'The f of the case and the undo F together are one turn, Fw.': 'ה-f של המקרה והביטול F הם יחד סיבוב אחד, Fw.', "The f' of the case and the undo F' together are one turn, Fw'.": "ה-f' של המקרה והביטול F' הם יחד סיבוב אחד, Fw'.",
   'Turn Uw: the top two layers.': 'מסובבים Uw: שתי השכבות העליונות.', 'Turn Uw2: the top two layers, twice.': 'מסובבים Uw2: שתי השכבות העליונות, פעמיים.', "Turn Uw': the top two layers, the other way.": "מסובבים Uw': שתי השכבות העליונות, לצד השני.",
   'All long tiles are home. Step 3 is done.': 'כל האריחים הארוכים בבית. שלב 3 הסתיים.', 'The whole yellow side is done. Step 4 is done.': 'כל הצד הצהוב גמור. שלב 4 הסתיים.',
   'Some small squares were not read right. Press Put the colours right.': 'כמה ריבועים קטנים לא נקראו נכון. לחצו על לתקן את הצבעים.',
@@ -94,7 +98,7 @@ export const EXACT = {
   'Look at the front': 'מסתכלים על החזית', 'Hold it as it is': 'ממשיכים להחזיק כך', 'Step 2 is done': 'שלב 2 הסתיים', 'All 8 long tiles are up.': 'כל 8 האריחים הארוכים למעלה.',
   'The cyan slot is free': 'משבצת התכלת פנויה', 'The purple slot is free': 'המשבצת הסגולה פנויה', 'A tile stands in the purple slot': 'אריח עומד במשבצת הסגולה', 'Every red outline is empty': 'כל המסגרות האדומות ריקות',
   // buttons, links and notices
-  '← The guide': '→ המדריך', ', step 2': ', שלב 2', "I'm lost": 'הלכתי לאיבוד', 'Start again': 'מההתחלה', 'New cube': 'קובייה חדשה', 'Step by step': 'צעד אחר צעד', Advanced: 'מתקדמים',
+  '← The guide': '→ המדריך', "I'm lost": 'הלכתי לאיבוד', 'Start again': 'מההתחלה', 'New cube': 'קובייה חדשה', 'Step by step': 'צעד אחר צעד', Advanced: 'מתקדמים',
   Back: 'אחורה', Pause: 'הפסקה', 'Go on': 'המשך', Repeat: 'שוב', Next: 'הבא', 'Fast forward': 'קדימה מהר', 'Back to the start of the step. Twice: the previous step': 'חזרה לתחילת השלב. פעמיים: לשלב הקודם', 'Turn the voice off': 'כיבוי הקול', 'Turn the voice on': 'הפעלת הקול',
   'Your cube must look like this now.': 'כך הקובייה צריכה להיראות עכשיו.', 'Skip to the end': 'לדלג לסוף',
   'Your cube must look like this, or press New cube.': 'הקובייה שלכם צריכה להיראות כך.', 'Press Next to go on.': 'כדי להמשיך, לחצו על הבא.',
@@ -103,17 +107,16 @@ export const EXACT = {
   'The guide could not be read. Check your connection and open the page again.': 'לא ניתן לקרוא את המדריך. בדקו את החיבור לאינטרנט ופתחו את הדף שוב.',
   'The cubes could not be loaded. Check your connection and try again.': 'לא ניתן לטעון את הקוביות. בדקו את החיבור לאינטרנט ונסו שוב.',
   // the first screen
-  'Bandaged 5x5, steps 2 to 6: guided': 'קוביית 5x5 חסומה, שלבים 2 עד 6: הדרכה',
-  'Photograph your bandaged 5x5 and be guided through steps 2 to 6, move by move, with voice and pictures.': 'מצלמים את קוביית ה-5x5 החסומה ומקבלים הדרכה בשלבים 2 עד 6, מהלך אחר מהלך, בקול ובתמונות.',
+  'Bandaged 5x5: guided': 'קוביית 5x5 חסומה: הדרכה',
+  'Photograph your bandaged 5x5 and be guided from a full scramble to the solved cube, move by move, with voice and pictures.': 'מצלמים את קוביית ה-5x5 החסומה ומקבלים הדרכה מקובייה מעורבבת עד לקובייה פתורה, מהלך אחר מהלך, בקול ובציורים.',
   'Take six photos, one of each face, in any order and any way round. Then follow the voice.': 'צלמו שש תמונות, אחת לכל פאה, בכל סדר ובכל כיוון. אחר כך עקבו אחרי הקול.',
-  'The yellow layer must be done (': 'השכבה הצהובה צריכה להיות גמורה (', 'step 1': 'שלב 1',
-  '). Hold the phone straight above each face. The photos stay on your phone.': '). החזיקו את הטלפון ישר מעל כל פאה. התמונות נשארות בטלפון שלכם.',
+  'Your cube can be fully scrambled. Hold the phone straight above each face. The photos stay on your phone.': 'הקובייה יכולה להיות מעורבבת לגמרי. החזיקו את הטלפון ישר מעל כל פאה. התמונות נשארות בטלפון שלכם.',
   'Take a photo': 'לצלם', 'Add photos': 'הוספת תמונות', 'My cubes': 'הקוביות שלי', 'Tap a cube to go on with it. Of the ready cubes without a name, the last five stay here.': 'לחצו על קובייה כדי להמשיך איתה. מהקוביות המוכנות בלי שם נשארות כאן חמש האחרונות.', 'No cubes yet. A cube that you start is kept here, on this phone, and you can give it a name.': 'אין עדיין קוביות. קובייה שתתחילו נשמרת כאן, בטלפון הזה, ואפשר לתת לה שם.',
   Camera: 'מצלמה', Gallery: 'גלריה', 'Ready cube': 'קובייה מוכנה', 'Choose a ready cube': 'לבחור קובייה מוכנה',
   'This browser forgets your cubes when you close the page. Allow site data (cookies) for this site to keep them.': 'הדפדפן הזה שוכח את הקוביות שלכם כשסוגרים את הדף. כדי לשמור אותן, אפשרו לאתר לשמור נתונים (עוגיות).',
   Edit: 'עריכה', 'A name for this cube': 'שם לקובייה', Save: 'שמירה', Saved: 'נשמרה', OK: 'אישור', 'Change the name': 'שינוי השם', Cancel: 'ביטול', Delete: 'מחיקה', 'Delete this cube?': 'למחוק את הקובייה?', 'Yes, delete': 'כן, למחוק', No: 'לא', 'Done. Tap to start again.': 'גמורה. לחצו כדי להתחיל מחדש.', 'From the start': 'מההתחלה', 'Step 2: the long tiles up': 'שלב 2: האריחים הארוכים למעלה',
   'Choose a cube': 'בחירת קובייה',
-  'Real cubes with the yellow layer done. The numbers are the cases of the guide that each one needs. Blue and grey cases are the harder ones.': 'קוביות אמיתיות שהשכבה הצהובה שלהן גמורה. המספרים הם המקרים במדריך שכל קובייה צריכה. המקרים הכחולים והאפורים קשים יותר.',
+  'Real cubes. The numbers are the cases of the guide that each one needs. Blue and grey cases are the harder ones.': 'קוביות אמיתיות. המספרים הם המקרים במדריך שכל קובייה צריכה. המקרים הכחולים והאפורים קשים יותר.',
   'Back to the photos': 'חזרה לתמונות',
   // photos
   'Put the four dots on the corners of the face': 'שימו את ארבע הנקודות על פינות הפאה', 'Remove photo': 'הסרת התמונה', Done: 'סיום', Found: 'נמצאה', 'Tap: show the corners': 'לחצו וסמנו את הפינות',
@@ -142,13 +145,13 @@ export const EXACT = {
   'All eight tiles to place': 'כל שמונת האריחים', 'All eight tiles, the long way': 'כל שמונת האריחים, הדרך הארוכה', 'The rarest: case 11': 'הנדירה ביותר: מקרה 11', 'All eight tiles, and case 11': 'כל שמונת האריחים, וגם מקרה 11',
   'The hardest: ten cases, three of them blue': 'הקשה ביותר: עשרה מקרים, שלושה מהם כחולים',
   'Step 3: one swap, then step 4': 'שלב 3: החלפה אחת, ואז שלב 4', 'Step 3: two swaps at once, then two more': 'שלב 3: שתי החלפות בבת אחת, ואז עוד שתיים', 'Step 3: four times': 'שלב 3: ארבע פעמים', 'Step 4: only three pieces': 'שלב 4: רק שלושה חלקים', 'Step 5: a short one': 'שלב 5: קצרה', 'Step 5: nearly every case': 'שלב 5: כמעט כל המקרים', 'Step 4: all seven cases': 'שלב 4: כל שבעת המקרים',
-  ...EXACT5, ...EXACT6, ...TITLES, ...Object.fromEntries(Object.entries(TITLES).map(([a, b]) => [a + '.', b + '.'])),
+  ...EXACT1, ...EXACT5, ...EXACT6, ...TITLES, ...Object.fromEntries(Object.entries(TITLES).map(([a, b]) => [a + '.', b + '.'])),
 };
 
 const WHERE = { top: 'למעלה', bottom: 'למטה' };
 /** Texts with a number, a colour or a move in them. t: the Hebrew of a part. */
 export const PATTERNS = [
-  ...PATTERNS5, ...PATTERNS6,
+  ...PATTERNS1, ...PATTERNS5, ...PATTERNS6,
   [/^The yellow face is on top, the (\w+) face is in front\.$/, (_, c) => `הפאה הצהובה למעלה, והפאה ${FACE[c]} מלפנים.`],
   [/^The (yellow|white) face on top, the (\w+) face in front\.$/, (_, u, c) => `הפאה ${FACE[u]} למעלה, והפאה ${FACE[c]} מלפנים.`],
   [/^(\d) long tiles are not in place yet\.$/, (_, n) => `${OF(+n)} אריחים ארוכים עוד לא במקום.`],

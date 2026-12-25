@@ -1,10 +1,12 @@
-# Bandaged 5x5, steps 2 to 6: guided
+# Bandaged 5x5: guided
 
-A web page: six photos of the cube in, then it guides through steps 2 to 6 of the guide, to the solved cube, with pictures, voice and subtitles. All of it runs in the browser: no server, no AI, the photos never leave the phone. How and why: `PLAN.md`. The plan for all steps of the guide: `PLAN-ALL-STEPS.md`.
+A web page: six photos of the cube in, then it guides through the steps of the guide, 1 to 6, from wherever the cube is, to the solved cube, with pictures, voice and subtitles. All of it runs in the browser: no server, no AI, the photos never leave the phone. How and why: `PLAN.md`. The plan for all steps of the guide: `PLAN-ALL-STEPS.md`.
 
 | File | What it does |
 | --- | --- |
 | `src/engine.js` | **the solution**: the guide's recipe and nothing else. The app and the stress test both use it |
+| `src/engine1.js` | **the solution of step 1**: the beginner 3x3 guide's cross and corners, yellow for white, every letter with a w |
+| `src/guide1.js`, `src/he1.js` | step 1 for the reader, and its Hebrew. The cross turn by turn, each with its reason |
 | `src/engine34.js` | **the solution of steps 3 and 4**, in the same way: it sees only colours, never a cube |
 | `src/engine5.js` | **the solution of step 5**: the beginner 3x3 guide from its middle layer on, every letter with a w |
 | `src/engine6.js` | **the solution of step 6** (6a, 6b with its parity, 6c), from the page's cases and `algs.json` |
@@ -18,6 +20,8 @@ A web page: six photos of the cube in, then it guides through steps 2 to 6 of th
 | `src/guide6.js`, `src/he6.js` | step 6, and its Hebrew; `pale6`: the pale squares of 6a and 6b |
 | `src/mine.js` | "My cubes": what is kept in the browser. Every cube from photos or with a name stays in the list; of the other ready ones the last five |
 | `src/words.js`, `src/he.js` | the language: the code has its texts in English, and `he.js` has the Hebrew of each. The button עברית / English changes it, also while solving, and the choice is kept. On the first screen it is a word, while solving עב / EN beside the speaker. `?lang=he` opens the page in Hebrew at once |
+| `src/apart.js` | step 4, "Elsewhere on the front": the guide's short row apart: the setup, the case, the undo (#63) |
+| `src/arrows.js` | the purple arrows before a turn (#14). A turn before a case gets one by itself (`app.js`); a case has `arrows` in its `acts` |
 | `src/draw.js`, `src/voice.js`, `src/app.js` | the drawing, the voice, the page |
 | `cubes.json`, `src/bank.js` | the ready cubes to choose from (made by `build/bank.py`: add a cube there); the app solves them live |
 | `voice/sentences.txt` | every sentence, for the recorded voice (made by `build/voice_list.mjs`). A sentence without a clip is only a subtitle, never the phone's own voice, so make the clips before an update. Clips that aren't used any more stay for one update. Hebrew: `voice/he/`, the same way (`node build/voice_list.mjs he`) |
@@ -49,6 +53,8 @@ node test/bank.mjs                        # the ready cubes: solved, and togethe
 python3 test/cube_model.py                # the app's cube = the guide's model.py
 python3 test/stress.py SEED N OUT.txt     # the solution on N random cubes; a referee checks after every case (big runs: the watcher)
 python3 test/stress.py broken             # is that test strict? Spoiled pages must be caught
+python3 test/stress1.py SEED N OUT.txt    # the same for step 1, from full scrambles, and `broken` too
+python3 build/bank.py later SEED N 0 | node test/words1.mjs   # step 1: is every sentence true for the cube at that moment? `broken`: is that check strict?
 python3 test/stress34.py SEED N OUT.txt   # the same for steps 3 and 4, and `broken` too
 python3 test/stress5.py SEED N OUT.txt    # the same for step 5, and `broken` too
 python3 test/stress6.py SEED N OUT.txt    # the same for step 6, and `broken` too

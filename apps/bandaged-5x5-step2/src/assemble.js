@@ -1,5 +1,5 @@
 // Six read faces, in any order and any way round -> one cube.
-import { CELLS, Cube, PIECES, FACES, kind, pieceOf } from './cube.js';
+import { big, CELLS, Cube, PIECES, FACES, kind, pieceOf } from './cube.js';
 
 export const COLOUR_OF = { F: 'B', R: 'R', B: 'G', L: 'O', U: 'Y', D: 'W' };
 export const NAMES = { B: 'blue', R: 'red', G: 'green', O: 'orange', Y: 'yellow', W: 'white' };
@@ -193,7 +193,9 @@ export function judge(cube, bad = pieces(cube.colours) + strangers(cube.colours,
   const row = f => ['11', '13', '15'].map(k => col[f + k]);
   const yellow = ['U11', 'U13', 'U15', 'U31', 'U35', 'U51', 'U53', 'U55'].every(id => col[id] === 'Y') && [...'FRBL'].every(f => new Set(row(f)).size === 1);
   const strange = odd(cube), unsure = !!bad || strange.length > 0 || Object.keys(NAMES).some(c => ['x', 't'].some(k => CELLS.filter(id => col[id] === c && kind(id) === k).length !== 4));      // a wrong square in the middle of a face makes no piece that can't be: only the count shows it: 4 of each kind in each colour
-  return { cube, bad, unsure, badTiles, yellow, counts, odd: strange, tiles: cube.look() };
+  // not done: hard to read (every square of the layer that is wrong is a strange one), or really not done yet. first: the corners and the edge middles are all real, so step 1 can begin
+  const layer = yellow ? null : yellowDone(cube).colours, off = CELLS.filter(id => layer && layer[id] !== col[id]), nearly = !yellow && off.length < 7 && off.every(id => strange.includes(id)), first = !strange.some(big);
+  return { cube, bad, unsure, badTiles, yellow, nearly, first, counts, odd: strange, tiles: cube.look() };
 }
 
 /** The reader says the yellow layer is done, the photos were hard to read: the same cube with that layer's colours put right. */
