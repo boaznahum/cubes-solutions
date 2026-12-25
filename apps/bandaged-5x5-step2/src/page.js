@@ -23,8 +23,8 @@ export function readPage(html) {
   return { recipe: plain(part.slice(r, s)), cases };
 }
 
-/** Steps 3 and 4 (and 5, if the page of the 3x3 is given): the cases that stand on the page (its data-alg marks) with the condition that algs.json has for each. {3: [...], 4: [...], words: {3, 4}} */
-export function readLater(html, algs, three = null) {
+/** Steps 3 and 4 (and 5 and 6, if the page of the 3x3 is given; to = 5: without step 6): the cases that stand on the page (its data-alg marks) with the condition that algs.json has for each. {3: [...], 4: [...], words: {3, 4}} */
+export function readLater(html, algs, three = null, to = 6) {
   const out = { words: {} };
   for (const step of [3, 4]) {
     const a = html.indexOf(`<h2 id="step${step}">`), b = html.indexOf(`<h2 id="step${step + 1}">`), part = html.slice(a, b), found = new Map();
@@ -40,6 +40,26 @@ export function readLater(html, algs, three = null) {
     out.words[step] = plain(part.slice(part.indexOf('<ol>'), part.indexOf('</ol>'))) + (step === 3 ? ' ' + plain(/<p><strong>Two swaps at once<\/strong>.*?<\/p>/s.exec(part)[0]) : '');
   }
   if (three) { out[5] = readFive(html, three); Object.assign(out.words, out[5].words); }
+  if (three && to > 5) { out[6] = readSix(html, algs); Object.assign(out.words, out[6].words); }
+  return out;
+}
+
+// ---- step 6: 6a, 6b and 6c, in the same way as steps 3 and 4. {'6a': [...], '6b': [...], '6c': [...], words}
+export function readSix(html, algs) {
+  const out = { words: {} };
+  for (const step of ['6a', '6b', '6c']) {
+    const a = html.indexOf(`<h3 id="step${step}">`), b = step === '6c' ? html.indexOf('<h2 ', a) : html.indexOf('<h3 ', a + 5), part = html.slice(a, b), found = [];
+    if (a < 0 || b < a) throw new Error(`step ${step} is not on the page`);
+    const titles = new Map([...part.matchAll(/<figcaption>([^<]*?): <code data-alg="([\w-]+):\w+">/g)].map(([, text, id]) => [id, plain(text)]));
+    for (const [, id, secret, text] of part.matchAll(/<code data-alg="([\w-]+):(\w+)">(.*?)<\/code>/g)) {
+      const rule = algs.cases.find(x => x.id === id), moves = plain(text);
+      if (!rule || rule.step !== step || rule.secret !== secret || rule.moves !== moves) throw new Error(`step ${step}: ${id} is not the same everywhere`);
+      found.push({ id, title: titles.get(id) || rule.name, moves, check: rule.conditions.check });
+    }
+    if (algs.cases.some(x => x.step === step && !found.some(c => c.id === x.id))) throw new Error(`step ${step}: a case is not on the page`);
+    out[step] = found;
+    out.words[step] = plain(part.replace(/<figure.*?<\/figure>/gs, '').replace(/<code data-alg[^>]*>.*?<\/code>/g, '…'));
+  }
   return out;
 }
 

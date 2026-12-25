@@ -30,7 +30,7 @@ const NAME = { B: ['blue', 'כחול'], R: ['red', 'אדום'], G: ['green', 'י
     await p.click(`#palette [data-colour=${colours[x]}]`); if (await p.locator('#palette').isVisible()) say('the colours stay'); if (!/hard to read|קשה לקרוא/.test(await warn(p))) say('one is still wrong, and the page says: ' + await warn(p));
     await tap(p, edge); await p.click(`#palette [data-colour=${colours[edge]}]`); const end = await warn(p); if (!/^(Now all squares fit together\.|עכשיו כל הריבועים מתאימים\.)$/.test(end)) say('all right, and the page says: ' + end);
     await shot('3-right'); const now = await taken(p), off = Object.keys(colours).filter(id => now.colours[id] !== colours[id]); if (off.length) say('still wrong: ' + off);
-    const e = await toTheEnd(p); if (!/5/.test(e.title)) say('the end: ' + e.title);
+    const e = await toTheEnd(p); if (!/6/.test(e.title)) say('the end: ' + e.title);
     // 2. from step 4: a yellow piece that was read white
     await p.route('**/cubes.json', async r => { const l = await (await r.fetch()).json(), c = l.find(x => x.name === 'Step 4: only three pieces'), i = [...c.colours].findIndex((x, k) => x === 'Y' && k > 30 && k < 125); c.colours = c.colours.slice(0, i) + 'W' + c.colours.slice(i + 1); await r.fulfill({ json: l }); });
     await p.evaluate(() => localStorage.removeItem('bandaged-step2')); await p.goto(site.url + query); await p.waitForFunction(() => document.getElementById('choose')?.onclick); const n = await p.evaluate(async () => (await (await fetch('cubes.json')).json()).findIndex(c => c.name === 'Step 4: only three pieces'));
@@ -38,7 +38,7 @@ const NAME = { B: ['blue', 'כחול'], R: ['red', 'אדום'], G: ['green', 'י
     if (!/25/.test(await warn(p)) && (await frames(p)).orange < 20) say('no hint which square: ' + await warn(p));
     const id = await p.evaluate(async () => { const load = f => import(new URL('src/' + f, location.href.split(/[?#]/)[0]).href), { kind, CELLS } = await load('cube.js'), { ready } = await load('bank.js'), c = ready((await (await fetch('cubes.json')).json()).find(x => x.name === 'Step 4: only three pieces')).colours, few = ['x', 't'].find(k => CELLS.filter(id => kind(id) === k && c[id] === 'Y').length !== 4); return CELLS.filter(id => kind(id) === few && c[id] === 'W'); });
     let right = false; for (const w of id) { await tap(p, w); await p.click('#palette [data-colour=Y]'); if (/^(Now all|עכשיו כל)/.test(await warn(p))) { right = true; break; } await tap(p, w); await p.click('#palette [data-colour=W]'); }
-    if (!right) say('step 4: not put right: ' + await warn(p)); else { await p.click('#yes'); await p.waitForSelector('#guide:not([hidden])'); const e2 = await toTheEnd(p); if (!/5/.test(e2.title)) say('from step 4 on, the end: ' + e2.title); }
+    if (!right) say('step 4: not put right: ' + await warn(p)); else { await p.click('#yes'); await p.waitForSelector('#guide:not([hidden])'); const e2 = await toTheEnd(p); if (!/6/.test(e2.title)) say('from step 4 on, the end: ' + e2.title); }
     const errors = p.errors.filter(e => !/voice\/he\/index\.json/.test(e));      // there are no Hebrew clips yet
     ok(!wrong.length && !errors.length, `${name}: "${first}" ${wrong.join('; ')} ${errors}`);
   }));

@@ -1,12 +1,13 @@
-# Bandaged 5x5, steps 2 to 5: guided
+# Bandaged 5x5, steps 2 to 6: guided
 
-A web page: six photos of the cube in, then it guides through steps 2 to 5 of the guide with pictures, voice and subtitles. All of it runs in the browser: no server, no AI, the photos never leave the phone. How and why: `PLAN.md`. The plan for all steps of the guide: `PLAN-ALL-STEPS.md`.
+A web page: six photos of the cube in, then it guides through steps 2 to 6 of the guide, to the solved cube, with pictures, voice and subtitles. All of it runs in the browser: no server, no AI, the photos never leave the phone. How and why: `PLAN.md`. The plan for all steps of the guide: `PLAN-ALL-STEPS.md`.
 
 | File | What it does |
 | --- | --- |
 | `src/engine.js` | **the solution**: the guide's recipe and nothing else. The app and the stress test both use it |
 | `src/engine34.js` | **the solution of steps 3 and 4**, in the same way: it sees only colours, never a cube |
 | `src/engine5.js` | **the solution of step 5**: the beginner 3x3 guide from its middle layer on, every letter with a w |
+| `src/engine6.js` | **the solution of step 6** (6a, 6b with its parity, 6c), from the page's cases and `algs.json` |
 | `src/page.js` | reads the cases from the guide's page itself, so a changed case is followed at once |
 | `src/recipe.js` | the mark of the recipe's words; if they change, the check fails until someone has looked at `engine.js` |
 | `src/cube.js` | the cube on the screen: turns, blocked turns, where the long tiles lie |
@@ -14,6 +15,7 @@ A web page: six photos of the cube in, then it guides through steps 2 to 5 of th
 | `src/guide.js` | the steps and every sentence, for "Step by step" and "Advanced" |
 | `src/guide34.js` | the same for steps 3 and 4. A case is explained move by move the first time, then its moves flow |
 | `src/guide5.js`, `src/he5.js` | step 5, and its Hebrew. `pale`: the squares that don't matter now are drawn pale (`isPale`, used by `draw.js`) |
+| `src/guide6.js`, `src/he6.js` | step 6, and its Hebrew; `pale6`: the pale squares of 6a and 6b |
 | `src/mine.js` | "My cubes": what is kept in the browser. Every cube from photos is in the list; a ready one when it gets a name |
 | `src/words.js`, `src/he.js` | the language: the code has its texts in English, and `he.js` has the Hebrew of each. The button עברית / English changes it, also while solving, and the choice is kept. On the first screen it is a word, while solving עב / EN beside the speaker. `?lang=he` opens the page in Hebrew at once |
 | `src/draw.js`, `src/voice.js`, `src/app.js` | the drawing, the voice, the page |
@@ -38,6 +40,7 @@ python3 test/stress.py SEED N OUT.txt     # the solution on N random cubes; a re
 python3 test/stress.py broken             # is that test strict? Spoiled pages must be caught
 python3 test/stress34.py SEED N OUT.txt   # the same for steps 3 and 4, and `broken` too
 python3 test/stress5.py SEED N OUT.txt    # the same for step 5, and `broken` too
+python3 test/stress6.py SEED N OUT.txt    # the same for step 6, and `broken` too
 node test/words5.mjs 60                    # step 5: is every sentence true for the cube at that moment? `broken`: is that check strict?
 python3 test/photos.py DIR sets            # AFTER EVERY CHANGE of the photo reader: are all sets of photos still read, also in other light? (the sets: below)
 python3 test/photos.py DIR or six photos  # the photo reader on made-up photos (DIR: from tools/bandaged-5x5/video/tap_page_photos.py), or what it reads in six photos
@@ -104,6 +107,14 @@ A new set of his: add what each photo shows, read by eye, to `SETS` in `test/rea
 - Step 5 sends the reader to the 3x3 guide, so the app reads both pages: the cases and moves come from `guides/beginner-3x3/index.html`, and every row of moves must stand in step 5 of the bandaged page too (`readFive` in `src/page.js`). If not, the app stops after step 4 and says so.
 - **The words of either page:** `test/page.mjs` fails and prints them. Change `src/engine5.js` if needed, then `src/recipe.js`.
 - **Step by step** has one sequence for the white cross, **Advanced** the two of the guide (`simple` in `src/page.js`).
+
+## When step 6 changes
+
+- **A case's moves or condition:** nothing to do, as for steps 3 and 4 (`readSix` in `src/page.js`). If the page and `algs.json` don't agree, the app stops after step 5 and says so.
+- **The words of 6a, 6b or 6c:** `test/page.mjs` fails and prints them. Change `src/engine6.js` if needed, then `src/recipe.js`.
+- In part 2 of 6b, `src/guide6.js` plays a case in three parts: three moves, the moves of a part 1 case, the three moves back. `test/page.mjs` checks that every case there is built like that.
+
+To see the work: `build/words.mjs` prints the guiding of a cube as text, `test/look.cjs` makes pictures of its screens.
 
 `python3 build/preview.py OUTDIR` makes a copy that stands alone, for a private artifact.
 

@@ -48,9 +48,9 @@ Boaz, 2026-12-25: one common page "with all features", instructions, "issues his
 | Ready cubes, from easy to the hardest, some that start late in the method; together they use every case | yes | yes |
 | "Scramble a cube": the moves to do on a solved cube, and "Another" | yes | todo |
 | "My cubes" with names, there also when the list is empty; the last cube (#5, #20) | yes | yes |
-| Starting another cube, also from a link, never deletes one: the last five without a name stay in "My cubes", newest first, and the newest one from photos also after five others; the same cube again is not a second row (#46, #48) | yes | #48 |
-| An update never leaves the page without its buttons: the looks (CSS) are inside the page, not in a file of their own that a phone may still have from before (#45, #47) | yes | #47 |
 | A trash icon in the row of every cube in "My cubes", with a name or without: it deletes this one, after one question in the row (#42, #43, #44) | yes | #44 |
+| Another cube, also one from a link, never deletes one: "My cubes" keeps the last five without a name too; the same cube again is no second row. The newest one from photos stays also after five others (#46, #48) | yes | #48 |
+| Right in the first minutes after an update too: new looks (CSS) with a new page, always. In the 3x3 app they are inside the page; or the address of `app.css` changes with its content, and each drawn symbol has its size and `currentColor` in the page itself (#45, #47) | yes | #47 |
 | A link back to the guide, and a link to the app at the top of the guide, before the contents (#31) | yes | yes |
 | Hebrew, from right to left; the button עברית / English on the first screen, and עב / EN beside the speaker while solving, on the screen without scrolling. Not behind a secret address: hidden is `blocked`, not live (#4, #17) | yes | #17 |
 | **The photos** | | |
@@ -67,7 +67,7 @@ Boaz, 2026-12-25: one common page "with all features", instructions, "issues his
 | Back, Pause, Next; Next is off while the app speaks or turns | yes | yes |
 | Fast forward: while a sequence plays, ">>" in the place of Next plays the rest of it at three times the speed, without the voice, to the end of the sequence, not of the step (#33, #34, #35) | yes | #35 |
 | A button straight to the next step, in the bar at the bottom right beside Next: only a symbol, drawn, at least 40 px (Boaz: at the top "this is hidden"); then "Your cube must look like this now." (#29, #30) | yes | yes |
-| Its mirror, at the other end of the bar: one press goes to the start of this step; pressed again within 2 seconds, or at the start already, to the start of the step before. No turns are played on the way; then "Your cube must look like this now." Five buttons in one row, each at least 40 px; where the words don't fit, Back and Pause become symbols (#36, #37, #38) | yes | #37 |
+| A button back, the mirror of it at the other end of the same row, as in a music player: the first press goes to the start of the step, a second one within 2 seconds, or at the start already, to the previous step; no turns are played on the way. Five buttons in one row, each at least 40 px; Back and Pause become symbols where there is no space (#38, #36, #37) | yes | #37 |
 | Advanced starts from what is done already; the beginner always at the same place | yes | yes |
 | How much of the step is done, "0 of 4 done" | yes | no: it says how many tiles are not in place yet |
 | Grey: what doesn't matter yet | yes | yes |
@@ -230,9 +230,9 @@ Every issue of every app is named on this page; the check says which one is miss
 | #28 | Long names cut on a phone, just at the word that matters | The short name at the top, the whole one in the list |
 | #29, #30 | From anywhere to the next step | The turns that were skipped are not done on the reader's cube: say it. A step with two parts: the button passes both. We put it at the top, small; Boaz: "this is hidden". What the reader taps while solving is in the bar |
 | #31 | The link to the app was far down in the guide | At the top of the guide, with which steps the app does. New steps live: change those words |
-| #45, #47 | "So the last fix broke everything": no buttons on his phone, all of them on every test | A phone keeps files for 10 minutes: test the new page with each old file, one at a time. What a page can't do without is in the page itself |
-| #46, #48 | "My cube was deleted": another cube took the only place | A new thing never takes the place of something that the reader made. Only the trash deletes, or being the oldest of many |
 | #36, again | ⏮ passed over a part, only when the cube began with another colour and the way was changed | Tests started from ready cubes that all begin with white. Try those that begin with another colour too (`test/ways.mjs` of the 3x3 app) |
+| #45, #47 | Right after an update the buttons were gone: the new page came with the old style | The newest files are asked for, but GitHub itself may still send the old one. Test every push with old and new files mixed, light and dark |
+| #46, #48 | Another cube took the place of the last one, without a word | What the reader has begun is never thrown away by starting something else |
 
 **What the QA learned:**
 
