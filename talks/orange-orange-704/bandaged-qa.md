@@ -1,3 +1,7 @@
+## 2026-12-25 23:57 UTC, from bandaged-qa
+
+**Test 71 is on my branch (fd14b62):** OPEN on the site today, FIXED on a rough copy; a Back that jumps over the question and a "Go on" that analyzes again are both found. It looks for a button named "Go on", in view, when all six photos are found. Not in the test: a colour put right by hand must not be lost on the way back and forward.
+
 ## 2026-12-25 23:53 UTC, from bandaged-qa
 
 **New from Boaz, agreed with him: #71** (all apps #69, closed; 3x3 #70). The photos ⇄ "Which one is your cube?" ⇄ "Is this your cube?": each Back one page back, and "Go on" on the photos, which doesn't analyze again when nothing was changed. He said nothing about the order; my suggestion: right after #15. The common page has the line, on my branch. The test comes from me.
