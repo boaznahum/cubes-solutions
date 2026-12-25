@@ -19,11 +19,12 @@ const screen = name => { if (['photos', 'library'].includes(name)) address(''); 
 const say = t => { put($('notice'), t); $('notice').hidden = !t; };
 
 // ---- the guide's page: the only place the cases come from
-let cases = null, later = null;                                   // step 2; steps 3 to 5 (null: the app stops after step 2)
+let cases = null, later = null;                                   // step 2; steps 3 to 6 (null: the app stops after step 2)
 const file = name => fetch('../../guides/bandaged-5x5/' + name, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(r.status); return r.text(); });
 const page = Promise.all([file('index.html'), file('algs.json').catch(() => ''), file('../beginner-3x3/index.html').catch(() => '')]).then(([html, algs, three]) => {
   const p = readPage(html);
-  try { later = readLater(html, JSON.parse(algs), three || null); if (!three) throw new Error('no 3x3'); } catch { if (!later) try { later = readLater(html, JSON.parse(algs)); } catch { /* step 2 only */ } say(later ? 'Step 5 could not be read from the guide. This page stops after step 4.' : 'Steps 3 and 4 could not be read from the guide. This page stops after step 2.'); }
+  for (const read of [() => readLater(html, JSON.parse(algs), three.slice()), () => readLater(html, JSON.parse(algs), three.slice(), 5), () => readLater(html, JSON.parse(algs))]) try { later = later || read(); } catch { /* then without its last step */ }
+  if (!later || !later[6]) say(!later ? 'Steps 3 and 4 could not be read from the guide. This page stops after step 2.' : later[5] ? 'Step 6 could not be read from the guide. This page stops after step 5.' : 'Step 5 could not be read from the guide. This page stops after step 4.');
   cases = p.cases;
   if (mark(p.recipe) !== KNOWN || later && Object.keys(later.words).some(n => mark(later.words[n]) !== KNOWN34[n])) say('The recipe in the guide has changed. This page may not follow it yet.');
 }).catch(() => say('The guide could not be read. Check your connection and open the page again.'));
@@ -192,7 +193,9 @@ function naming(box, { k, name, own, saved }) {
 $('mine').onclick = library;
 $('mineBack').onclick = () => screen('photos');
 
-const PARTS = { 2: 'Step 2: the long tiles up', 3: SAY.part[3].slice(0, -1), 4: SAY.part[4].slice(0, -1), 5: SAY.part[5].slice(0, -1) }, STAGE = { middle: 'Step 5: the middle layer', up: 'Step 5: the white cross', sides: 'Step 5: the side colours', places: 'Step 5: corner places', twist: 'Step 5: turn the corners' };
+const PARTS = { 2: 'Step 2: the long tiles up', 3: SAY.part[3].slice(0, -1), 4: SAY.part[4].slice(0, -1), 5: SAY.part[5].slice(0, -1), 6: SAY.part[6].slice(0, -1) }, STAGE = { middle: 'Step 5: the middle layer', up: 'Step 5: the white cross', sides: 'Step 5: the side colours', places: 'Step 5: corner places', twist: 'Step 5: turn the corners', side: 'Step 6a: the side edges', white: 'Step 6b: the white edges', centres: 'Step 6c: the last centres' }, SUB = { side: '6a', white: '6b', centres: '6c' };
+/** The guide's number of the step that this place is in: 3, '6b' */
+const numberOf = p => SUB[p.stage] || p.part;
 /** The line at the top: the step (3 and 4), or the colour, and the case that fits (told: it has been said) or the hold. Short: it is one row, also on a small phone. */
 function where(s, told) {
   const w = $('where'), p = s.place;
@@ -207,14 +210,14 @@ function paint(s, told = true) {
   title(s); drawing.pale = s.pale || null;
   $('lines').replaceChildren(...s.lines.map(l => { const li = document.createElement('li'), text = show(l.text), name = p && /^(Case|מקרה) \d+/.exec(text); if (name) { const e = document.createElement('span'); e.className = 'c-' + p.colour; e.textContent = name[0]; li.append(e, text.slice(name[0].length)); } else li.textContent = text; if (l.ok !== undefined) li.dataset.ok = l.ok; if (l.small) li.className = 'small'; if (l.head) li.className = 'head'; return li; }));
   if (at === jumped) { const li = document.createElement('li'); li.className = 'head'; li.textContent = show('Your cube must look like this now.'); $('lines').append(li); }
-  const to = ahead(), n = to && !to.s.done && to.s.place.part; $('skip').hidden = $('skip').disabled = !to;
+  const to = ahead(), n = to && !to.s.done && numberOf(to.s.place); $('skip').hidden = $('skip').disabled = !to;
   if (to) { $('skip').title = show(n ? `Skip to step ${n}` : 'Skip to the end'); $('skip').setAttribute('aria-label', $('skip').title); }
   // tap a case that doesn't fit: its outlines again
   s.lines.forEach((l, i) => { const li = $('lines').children[i]; if (l.marks) { const b = document.createElement('button'); b.className = 'case'; b.append(...li.childNodes); b.onclick = () => { halt(); outlines(s, i); drawing.flash(s.after, l.marks, l.why, Promise.resolve()); }; li.replaceChildren(b); } });
   const m = $('more'); m.replaceChildren();
   if (p && p.number && told) { const a = document.createElement('a'); a.href = `../../guides/bandaged-5x5/#step2-p${p.number}`; a.target = '_blank'; a.textContent = show(`Case ${p.number} in the guide`); m.append(a); }
-  const next = s.done ? (s.part || 2) + 1 : 0;
-  if (next || p && p.part) { const a = document.createElement('a'); a.href = `../../guides/bandaged-5x5/#step${next || p.part}`; a.textContent = show(next ? `Go on with step ${next} in the guide` : `Step ${p.part} in the guide`); if (!next) a.target = '_blank'; m.append(a); }
+  const next = s.done && s.part !== 6 ? (s.part || 2) + 1 : 0;
+  if (next || p && p.part) { const a = document.createElement('a'); a.href = `../../guides/bandaged-5x5/#step${next || numberOf(p)}`; a.textContent = show(next ? `Go on with step ${next} in the guide` : `Step ${numberOf(p)} in the guide`); if (!next) a.target = '_blank'; m.append(a); }
   if (s.mend) { const li = document.createElement('li'), b = document.createElement('button'); b.id = 'mend'; b.textContent = show('Put the colours right'); b.onclick = () => { halt(); check(s.after, start); }; li.append(b); $('lines').append(li); }
   $('back').disabled = !at;
   speaker();
@@ -298,7 +301,7 @@ function halt() { go.run++; busy = false; free(); voice.stop(); drawing.stop(); 
 $('next').onclick = () => { if (at < steps.length - 1) go(at + 1); };
 $('back').onclick = () => { if (at) go(at - 1); };
 /** The start of the next step of the guide, or the end (#30): {i, s}. */
-function ahead() { const number = s => (s.done ? 9 : s.place?.part || 2), n = number(steps[at]), i = steps.findIndex((s, k) => k > at && number(s) > n); return i < 0 ? null : { i, s: steps[i] }; }
+function ahead() { const number = s => (s.done ? 9 : (s.place?.part || 2) + ({ side: .1, white: .2, centres: .3 }[s.place?.stage] || 0)), n = number(steps[at]), i = steps.findIndex((s, k) => k > at && number(s) > n); return i < 0 ? null : { i, s: steps[i] }; }
 $('skip').onclick = () => { const to = ahead(); if (to) { jumped = to.i; go(to.i); } };
 $('pause').onclick = () => { if (!busy) go(at); else if (paused) { put($('pause'), 'Pause'); free(); turnOf(false); } else hold(); };
 // the voice, on or off: for every cube, and the next visit (before 2026-12-25 it was kept with each cube)

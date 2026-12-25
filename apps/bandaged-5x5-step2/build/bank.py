@@ -27,7 +27,7 @@ PICKS = [
 ]
 
 
-# cubes on which step 2 (3, 4) is done already: name, seed, number, the last step that is done, the cases of the first step to do
+# cubes on which step 2 (3, 4, 5) is done already: name, seed, number, the last step that is done, the cases of the first step to do
 LATER = [
     ("Step 3: one swap, then step 4", "k", 7, 2, "s3-left-front-and-back"),
     ("Step 3: two swaps at once, then two more", "k", 10, 2, "s3-two-swaps s3-left-front-and-back s3-right-front-and-right-face"),
@@ -36,6 +36,8 @@ LATER = [
     ("Step 4: all seven cases", "m", 95, 3, "s4-t-white s4-x-row4-L s4-t-row3-R s4-x-row4-R s4-t-row4 s4-x-white s4-t-row3-L"),
     ("Step 5: a short one", "f", 12, 4, "middle-in middle-in middle-in cross-up swap"),
     ("Step 5: nearly every case", "f", 51, 4, "middle-in middle-in middle-out middle-in middle-in cross-up sides swap places-none places places twist twist"),
+    ("Step 6: a short one", "s6", 8, 5, "s6a-right s6a-left s6b-B2 s6b-Bm2 s6b-Am s6b-S s6c-t-row-3 s6c-x-mirror s6c-x s6c-t-row-3-mirror s6c-t-row-2 s6c-t-row-3 s6c-x-mirror s6c-t-row-3 s6c-x-mirror s6c-t-row-3 s6c-t-row-3-mirror s6c-t-row-3-mirror s6c-x s6c-t-row-2"),
+    ("Step 6: with two swapped halves", "s6", 59, 5, "s6a-left s6a-left s6a-right s6a-left s6b-A2 s6b-Bm2 s6b-Bm2 s6b-B2 s6a-right s6a-left s6a-right s6a-left s6a-right s6b-Am s6b-B s6b-Am s6b-Sm2 s6c-x s6c-t-row-2 s6c-x s6c-x-mirror s6c-t-row-3 s6c-t-row-2 s6c-t-row-3-mirror s6c-x-mirror s6c-x-mirror s6c-x-mirror s6c-t-row-3 s6c-x s6c-x s6c-t-row-3 s6c-x-mirror"),
 ]
 
 
@@ -43,7 +45,7 @@ def cube(seed, i, done=1):
     if seed.endswith(".json"):                                      # found by build/all_colours.mjs
         return json.load(open(os.path.join(HERE, seed), encoding="utf-8"))[i]
     run = T.Run(T.make("full", seed, i))
-    for step in (T.step1, T.step2, T.step3, T.step5a)[:done]:      # step5a: the script's name of the guide's step 4
+    for step in (T.step1, T.step2, T.step3, T.step5a, T.step4)[:done]:      # step5a, step4: the script's names of the guide's steps 4 and 5
         step(run)
     assert T.yellow_ok(run.st), (seed, i)
     face = {k: M.FACE_OF[M.STICKERS[run.st[k]][1]] for k in range(150)}

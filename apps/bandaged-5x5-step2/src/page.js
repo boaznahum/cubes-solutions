@@ -23,8 +23,8 @@ export function readPage(html) {
   return { recipe: plain(part.slice(r, s)), cases };
 }
 
-/** Steps 3 and 4 (and 5, if the page of the 3x3 is given): the cases that stand on the page (its data-alg marks) with the condition that algs.json has for each. {3: [...], 4: [...], words: {3, 4}} */
-export function readLater(html, algs, three = null) {
+/** Steps 3 and 4 (and 5 and 6, if the page of the 3x3 is given; to = 5: without step 6): the cases that stand on the page (its data-alg marks) with the condition that algs.json has for each. {3: [...], 4: [...], words: {3, 4}} */
+export function readLater(html, algs, three = null, to = 6) {
   const out = { words: {} };
   for (const step of [3, 4]) {
     const a = html.indexOf(`<h2 id="step${step}">`), b = html.indexOf(`<h2 id="step${step + 1}">`), part = html.slice(a, b), found = new Map();
@@ -39,8 +39,8 @@ export function readLater(html, algs, three = null) {
     out[step] = [...found.values()].map(({ id, title, moves, check }) => ({ id, title, moves, check }));
     out.words[step] = plain(part.slice(part.indexOf('<ol>'), part.indexOf('</ol>'))) + (step === 3 ? ' ' + plain(/<p><strong>Two swaps at once<\/strong>.*?<\/p>/s.exec(part)[0]) : '');
   }
-  out[6] = readSix(html, algs); Object.assign(out.words, out[6].words);
   if (three) { out[5] = readFive(html, three); Object.assign(out.words, out[5].words); }
+  if (three && to > 5) { out[6] = readSix(html, algs); Object.assign(out.words, out[6].words); }
   return out;
 }
 

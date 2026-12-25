@@ -11,6 +11,7 @@ import { UP, moved } from './cube.js';
 import { NAMES } from './assemble.js';
 import { part, partOf, SAY34, SAY_Y } from './guide34.js';
 import { part5, SAY5 } from './guide5.js';
+import { part6, SAY6 } from './guide6.js';
 
 const NUMBER = [, 'one', 'two', 'three', 'four', 'five', 'six', 'seven'], NTH = [, 'first', 'second', 'third', 'fourth', 'fifth', 'sixth'];
 
@@ -51,6 +52,7 @@ export const SAY = {
   none: SAY34.noCase,
   ...SAY34,
   ...SAY5,
+  ...SAY6,
 };
 const TIMES = [[], [''], ['2'], ["'"]];
 const short = (m, n) => TIMES[n].map(t => m + t);
@@ -91,8 +93,8 @@ export function history(steps, at) {
   return out;
 }
 
-/** All steps from this cube to the end of step 5: step 2 (unless it is done), then 3 and 4 (guide34.js) and 5 (guide5.js). later: the cases of steps 3 to 5 (page.js);
- *  without them only step 2; without those of step 5 up to step 4. Each: {round, cube (before the turn), turn: [moves], title, lines, say, marks, wait, ...} */
+/** All steps from this cube to the end: step 2 (unless it is done), then 3 and 4 (guide34.js), 5 (guide5.js) and 6 (guide6.js). later: the cases of steps 3 to 6 (page.js);
+ *  without them only step 2; without those of step 6 up to step 5, without those of step 5 up to step 4. Each: {round, cube (before the turn), turn: [moves], title, lines, say, marks, wait, ...} */
 export function script(start, cases, way, from = 'photos', later = null) {
   const steps = [], cube = start.copy(), downOf = c => c.look().filter(t => !UP.includes(t));
   let round = 0;
@@ -144,10 +146,10 @@ export function script(start, cases, way, from = 'photos', later = null) {
   if (!later) { step({ title: 'Step 2 is done', acts: [SAY.done], ...over, end: true, done: true }); return steps; }
   if (round) step({ title: 'Step 2 is done', acts: [SAY.done], ...over });
   else step({ title: from === 'bank' ? 'The cube you chose' : 'Your cube', acts: [SAY.cube[from], { rest: true }, SAY.facing(NAMES[cube.colours.F33]), SAY.start] });
-  const known = new Set(), to = later[5] ? 5 : 4;
+  const known = new Set(), to = later[6] ? 6 : later[5] ? 5 : 4;
   for (let n = partOf(cube, later); n <= to; n++) {
-    if (!(n === 5 ? part5 : (...a) => part(n, ...a))({ cube, step, next: () => { round++; }, way, later, known })) return steps;
-    step({ title: `Step ${n} is done`, place: { part: n }, acts: [SAY.over[n]], lines: [{ ok: true, text: ['All 8 long tiles are home.', 'The yellow side is done.', 'Nine squares of each face are right.'][n - 3] }], part: n, ...(n === 5 ? { pale: 'all' } : {}), ...(n === to ? { end: true, done: true } : {}) });
+    if (!({ 5: part5, 6: part6 }[n] || ((...a) => part(n, ...a)))({ cube, step, next: () => { round++; }, way, later, known })) return steps;
+    step({ title: `Step ${n} is done`, place: { part: n }, acts: [SAY.over[n]], lines: [{ ok: true, text: ['All 8 long tiles are home.', 'The yellow side is done.', 'Nine squares of each face are right.', 'Every face has one colour.'][n - 3] }], part: n, ...(n === 5 ? { pale: 'all' } : {}), ...(n === to ? { end: true, done: true } : {}) });
   }
   if (!steps[steps.length - 1].done) step({ title: `Step ${to} is done`, place: { part: to }, acts: [SAY.over[to]], part: to, end: true, done: true });
   return steps;

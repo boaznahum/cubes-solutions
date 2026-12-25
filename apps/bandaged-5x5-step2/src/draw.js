@@ -1,6 +1,7 @@
 // Draws the cube as the guide does: from the front and right, the hidden faces floating next to it, and the guide's outlines.
 import { CELLS, PLACE, SPIN, moved, pieceOf, spec } from './cube.js';
 import { isPale } from './guide5.js';
+import { pale6 } from './guide6.js';
 import { show } from './words.js';
 
 export const HEX = { Y: '#f2d21b', W: '#f4f4f0', B: '#2f7fd0', G: '#2fa35f', R: '#d8312c', O: '#f08236' };
@@ -13,7 +14,7 @@ const AX = [[1, 0, 0], [0, 1, 0], [0, 0, 1]];
 const add = (a, b, k = 1) => a.map((v, i) => v + b[i] * k), dot = (a, b) => a.reduce((s, v, i) => s + v * b[i], 0);
 
 export class Drawing {
-  constructor(canvas) { this.el = canvas; this.g = canvas.getContext('2d'); this.run = 0; this.pale = null; }      // pale: guide5.js
+  constructor(canvas) { this.el = canvas; this.g = canvas.getContext('2d'); this.run = 0; this.pale = null; }      // pale: guide5.js, guide6.js
 
   size() {
     const w = this.el.clientWidth || 360, r = window.devicePixelRatio || 1, h = w * 1.02;
@@ -47,11 +48,11 @@ export class Drawing {
     return null;
   }
   face(cube, f, off, turn) {                          // stickers of one face (only those that pass `turn`)
-    const long = cube.long();
+    const long = cube.long(), six = this.pale === 'side' || this.pale === 'white', isGrey = id => (six ? pale6(cube, id, this.pale, long) : isPale(cube, id, this.pale));
     for (const id of CELLS) {
       if (id[0] !== f || (long[id] && long[id] < id)) continue;
       const q = turn ? turn(id) : p => p;
-      if (q) this.poly(this.quad(id, long[id] || id, 0, off).map(q), (isPale(cube, id, this.pale) && (!long[id] || isPale(cube, long[id], this.pale)) ? PALE : HEX)[cube.colours[id]], '#1f1f1c', .05);
+      if (q) this.poly(this.quad(id, long[id] || id, 0, off).map(q), (isGrey(id) && (!long[id] || isGrey(long[id])) ? PALE : HEX)[cube.colours[id]], '#1f1f1c', .05);
     }
   }
   /** The outlines of a mark: the tile (or one square: a centre piece), and the other square of its edge piece. rot: while a layer turns, for each square where its corners are (null: not seen here). only: not the other squares of the piece. */

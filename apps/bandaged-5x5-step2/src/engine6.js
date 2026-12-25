@@ -6,6 +6,7 @@
 //   {do: 'set', moves: ['U'], line}    turn the white layer: to a place, or (line) until it lines up
 //   {do: 'case', part, case, kind, at, to}   kind: 'in' the piece at `at` goes to `to`; 'out' the wrong piece at `at` goes out (no place for it is known); 'swapped' parity
 //   {do: 'done'}, {do: 'none'}
+// at, to: as the squares are named with the cube turned y `side` times (no side: as it is held now).
 // part: 'side' (6a), 'white' (6b), 'centres' (6c). Each answer has it.
 
 const ROUND = [...'FRBL'], SIDES = [0, 1, 3, 2], TOP = 'W';              // the shortest turn first
@@ -42,15 +43,15 @@ function side(cases, see, mine) {
   const found = [];
   for (const s of SIDES) for (const c of cases) {
     const at = first(ways(c)[0][0]), up = Object.keys(HALF).find(k => HALF[k] === at), a = see(s, 0)(at), b = see(s, 0)(up);      // F12, U52
-    if (a !== TOP && b !== TOP) found.push({ s, c, at, up, piece: a + b });
+    if (a !== TOP && b !== TOP) found.push({ s, c, at, piece: a + b });
   }
   const hit = found.find(x => x.piece === mine) || found[0];
   if (hit) {
     const { s, c, at, piece } = hit, rules = ways(c)[0], more = { part: 'side', piece };
     // which face has its side colour: so many turns of the layer (U takes the front to the left), and then it is in front there
-    const u = [0, 1, 2, 3].find(n => see(s, 0)(at) === see((s + n) % 4, 0)('F33')), turn = (4 - u) % 4, there = (s + u) % 4, squares = `${at} ${hit.up}`;
-    if (turn) return { do: 'set', moves: U[turn], at: squares, side: s, ...more };
-    if (there) return { do: 'hold', moves: Y[there], at: squares, side: s, ...more };
+    const u = [0, 1, 2, 3].find(n => see(s, 0)(at) === see((s + n) % 4, 0)('F33')), turn = (4 - u) % 4, there = (s + u) % 4;
+    if (turn) return { do: 'set', moves: U[turn], at, side: s, ...more };
+    if (there) return { do: 'hold', moves: Y[there], at, side: s, ...more };
     return all(rules, see(0, 0)) ? { do: 'case', case: c, kind: 'in', at, to: rules[1].slice(-1) === 'R' ? 'F25' : 'F21', ...more } : { do: 'none', part: 'side' };
   }
   // none on top: a side edge with the wrong upper half, to the front right
@@ -70,10 +71,10 @@ function edges(cases, see, wrong) {
   for (const s of [0, 2]) for (const c of list) if (all(c.check[0], see(s, 0))) {
     // where it is: "U41 = U", "L14 = F"; where it goes: in part 2 the good half at the back right (U14) means the front's right half
     const at = c.check[0].map(first).find(id => id[0] === 'U'), to = store ? (c.check[0][2].startsWith('U14') ? 'U54' : 'U52') : upTo(c.check[1][0]);
-    return s ? { do: 'hold', moves: Y[2], ...more } : { do: 'case', case: c, kind: 'in', at, to, ...more };
+    return s ? { do: 'hold', moves: Y[2], at, to, side: s, ...more } : { do: 'case', case: c, kind: 'in', at, to, ...more };
   }
   // none in the store (or: all four are wrong): any picture's moves for a wrong place in front
-  for (const s of [0, 2]) for (const c of list) if (all(c.check[1], see(s, 0))) return s ? { do: 'hold', moves: Y[2], out: true, ...more } : { do: 'case', case: c, kind: 'out', at: upTo(c.check[1][0]), ...more };
+  for (const s of [0, 2]) for (const c of list) if (all(c.check[1], see(s, 0))) return s ? { do: 'hold', moves: Y[2], out: true, at: upTo(c.check[1][0]), side: s, ...more } : { do: 'case', case: c, kind: 'out', at: upTo(c.check[1][0]), ...more };
   return { do: 'none', part };
 }
 
@@ -89,7 +90,7 @@ function centres(cases, see, mine) {
   }
   // none on top: it is on a side face that isn't done yet; from there it goes up
   const kinds = new Set(wrong.map(c => kindOf(first(c.check[0][1]))));
-  for (const t of left) if (t !== s) for (const c of cases) if (kinds.has(kindOf(first(c.check[0][1]))) && see(t, 0)(first(c.check[0][0])) === face && all(c.check[1], see(t, 0))) return t ? { do: 'hold', moves: Y[t], fetch: true, ...more } : { do: 'case', case: c, kind: 'out', at: first(c.check[0][0]), fetch: true, ...more };
+  for (const t of left) if (t !== s) for (const c of cases) if (kinds.has(kindOf(first(c.check[0][1]))) && see(t, 0)(first(c.check[0][0])) === face && all(c.check[1], see(t, 0))) return t ? { do: 'hold', moves: Y[t], at: first(c.check[0][0]), side: t, fetch: true, ...more } : { do: 'case', case: c, kind: 'out', at: first(c.check[0][0]), fetch: true, ...more };
   return { do: 'none', part };
 }
 /** An X-centre (corner of the nine) or a T-centre */

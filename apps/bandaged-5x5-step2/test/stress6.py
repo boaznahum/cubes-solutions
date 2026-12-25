@@ -168,6 +168,7 @@ def run(pool, files, seed, n):
 
 def broken(pool):
     page, algs = (open(f, encoding="utf-8").read() for f in FILES)
+    algs = json.dumps(json.loads(algs), ensure_ascii=False)          # each list in one line
     spoils = [                                                      # (what, the old and the new text, in both files)
         ("a wrong turn in 6a", ["U' f U F' U' f' U F"], ["U' f U F' U' f' U F'"]),
         ("the top colour not looked at", ['"U52 = R"'], ['"U52 = L"']),

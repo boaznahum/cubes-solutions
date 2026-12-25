@@ -1,7 +1,7 @@
 // Every ready cube through the page to its end, in both ways: is the goal of the last step reached? And in the steps after step 2: "I'm lost", a reload, and small screens.
 //   NODE_PATH=$(npm root -g) node test/steps.cjs [live] [OUTDIR]      OUTDIR: for pictures of the small screens
 const { devices } = require('playwright'), path = require('path'), { open, ready, next, kept, toTheEnd, done } = require('./site.cjs'), args = process.argv.slice(2), live = args.includes('live'), out = args.find(a => a !== 'live');
-const GOAL = 'step 5';      // how far the app goes today: 'step 5', then 'step 6' (site.cjs, done)
+const GOAL = 'step 6';      // how far the app goes today: 'step 5', then 'step 6' (site.cjs, done)
 const SCREENS = { 'iPhone 13': devices['iPhone 13'], 'iPhone SE': { ...devices['iPhone SE'], viewport: { width: 375, height: 547 } }, 'in the Claude app': { ...devices['iPhone 13'], viewport: { width: 393, height: 480 } }, 'on its side': devices['iPhone 13 landscape'] };
 (async () => {
   const site = await open(live ? 'live' : ''); let bad = 0; console.log(site.url); const wrong = t => { bad++; console.log('WRONG: ' + t); };

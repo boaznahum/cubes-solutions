@@ -4,6 +4,7 @@
 // A new or changed English text needs its Hebrew here: test/hebrew.mjs finds what is missing.
 
 import { EXACT5, PATTERNS5 } from './he5.js';
+import { EXACT6, PATTERNS6 } from './he6.js';
 
 const FACE = { blue: 'הכחולה', red: 'האדומה', green: 'הירוקה', orange: 'הכתומה', yellow: 'הצהובה', white: 'הלבנה' };
 const CASES = { green: 'הירוקים', blue: 'הכחולים', grey: 'האפורים' }, CHIP = { green: 'ירוק', blue: 'כחול', grey: 'אפור' };
@@ -85,7 +86,7 @@ export const EXACT = {
   'All long tiles are home. Step 3 is done.': 'כל האריחים הארוכים בבית. שלב 3 הסתיים.', 'The whole yellow side is done. Step 4 is done.': 'כל הצד הצהוב גמור. שלב 4 הסתיים.',
   'Some small squares were not read right. Press Put the colours right.': 'כמה ריבועים קטנים לא נקראו נכון. לחצו על לתקן את הצבעים.',
   'Some squares are not right': 'כמה ריבועים לא נכונים',
-  'Step 3 is done': 'שלב 3 הסתיים', 'Step 4 is done': 'שלב 4 הסתיים', 'Step 5 is done': 'שלב 5 הסתיים', 'All 8 long tiles are home.': 'כל 8 האריחים הארוכים בבית.', 'The yellow side is done.': 'הצד הצהוב גמור.', 'Orange: the piece. Cyan: where it goes.': 'כתום: החלק. תכלת: לאן הוא עובר.',
+  'Step 3 is done': 'שלב 3 הסתיים', 'Step 4 is done': 'שלב 4 הסתיים', 'Step 5 is done': 'שלב 5 הסתיים', 'Step 6 is done': 'שלב 6 הסתיים', 'All 8 long tiles are home.': 'כל 8 האריחים הארוכים בבית.', 'The yellow side is done.': 'הצד הצהוב גמור.', 'Orange: the piece. Cyan: where it goes.': 'כתום: החלק. תכלת: לאן הוא עובר.',
   // headings and the list
   'Your cube': 'הקובייה שלכם', 'The cube you chose': 'הקובייה שבחרתם', 'No case fits': 'שום מקרה לא מתאים',
   '1 tile not in place yet': 'אריח אחד עוד לא במקום',
@@ -102,8 +103,8 @@ export const EXACT = {
   'The guide could not be read. Check your connection and open the page again.': 'לא ניתן לקרוא את המדריך. בדקו את החיבור לאינטרנט ופתחו את הדף שוב.',
   'The cubes could not be loaded. Check your connection and try again.': 'לא ניתן לטעון את הקוביות. בדקו את החיבור לאינטרנט ונסו שוב.',
   // the first screen
-  'Bandaged 5x5, steps 2 to 5: guided': 'קוביית 5x5 חסומה, שלבים 2 עד 5: הדרכה',
-  'Photograph your bandaged 5x5 and be guided through steps 2 to 5, move by move, with voice and pictures.': 'מצלמים את קוביית ה-5x5 החסומה ומקבלים הדרכה בשלבים 2 עד 5, מהלך אחר מהלך, בקול ובתמונות.',
+  'Bandaged 5x5, steps 2 to 6: guided': 'קוביית 5x5 חסומה, שלבים 2 עד 6: הדרכה',
+  'Photograph your bandaged 5x5 and be guided through steps 2 to 6, move by move, with voice and pictures.': 'מצלמים את קוביית ה-5x5 החסומה ומקבלים הדרכה בשלבים 2 עד 6, מהלך אחר מהלך, בקול ובתמונות.',
   'Take six photos, one of each face, in any order and any way round. Then follow the voice.': 'צלמו שש תמונות, אחת לכל פאה, בכל סדר ובכל כיוון. אחר כך עקבו אחרי הקול.',
   'The yellow layer must be done (': 'השכבה הצהובה צריכה להיות גמורה (', 'step 1': 'שלב 1',
   '). Hold the phone straight above each face. The photos stay on your phone.': '). החזיקו את הטלפון ישר מעל כל פאה. התמונות נשארות בטלפון שלכם.',
@@ -138,13 +139,13 @@ export const EXACT = {
   'All eight tiles to place': 'כל שמונת האריחים', 'All eight tiles, the long way': 'כל שמונת האריחים, הדרך הארוכה', 'The rarest: case 11': 'הנדירה ביותר: מקרה 11', 'All eight tiles, and case 11': 'כל שמונת האריחים, וגם מקרה 11',
   'The hardest: ten cases, three of them blue': 'הקשה ביותר: עשרה מקרים, שלושה מהם כחולים',
   'Step 3: one swap, then step 4': 'שלב 3: החלפה אחת, ואז שלב 4', 'Step 3: two swaps at once, then two more': 'שלב 3: שתי החלפות בבת אחת, ואז עוד שתיים', 'Step 3: four times': 'שלב 3: ארבע פעמים', 'Step 4: only three pieces': 'שלב 4: רק שלושה חלקים', 'Step 5: a short one': 'שלב 5: קצרה', 'Step 5: nearly every case': 'שלב 5: כמעט כל המקרים', 'Step 4: all seven cases': 'שלב 4: כל שבעת המקרים',
-  ...EXACT5, ...TITLES, ...Object.fromEntries(Object.entries(TITLES).map(([a, b]) => [a + '.', b + '.'])),
+  ...EXACT5, ...EXACT6, ...TITLES, ...Object.fromEntries(Object.entries(TITLES).map(([a, b]) => [a + '.', b + '.'])),
 };
 
 const WHERE = { top: 'למעלה', bottom: 'למטה' };
 /** Texts with a number, a colour or a move in them. t: the Hebrew of a part. */
 export const PATTERNS = [
-  ...PATTERNS5,
+  ...PATTERNS5, ...PATTERNS6,
   [/^The yellow face is on top, the (\w+) face is in front\.$/, (_, c) => `הפאה הצהובה למעלה, והפאה ${FACE[c]} מלפנים.`],
   [/^The (yellow|white) face on top, the (\w+) face in front\.$/, (_, u, c) => `הפאה ${FACE[u]} למעלה, והפאה ${FACE[c]} מלפנים.`],
   [/^(\d) long tiles are not in place yet\.$/, (_, n) => `${OF(+n)} אריחים ארוכים עוד לא במקום.`],
@@ -168,8 +169,8 @@ export const PATTERNS = [
   [/^(\d) yellow pieces are not on top yet\.$/, (_, n) => `${OF(+n)} חלקים צהובים עוד לא למעלה.`],
   [/^(\d) yellow pieces not on top yet$/, (_, n) => `${OF(+n)} חלקים צהובים עוד לא למעלה`],
   [/^This tile is (\w+)\. It belongs on the \w+ face, in the cyan outline\.$/, (_, c) => `האריח הזה ${TILE[c]}. המקום שלו בפאה ${FACE[c]}, במסגרת התכלת.`],
-  [/^Step (\d)$/, (_, n) => `שלב ${n}`], [/^Skip to step (\d)$/, (_, n) => `לדלג לשלב ${n}`],
-  [/^Step (\d) in the guide$/, (_, n) => `שלב ${n} במדריך`],
+  [/^Step (\d)$/, (_, n) => `שלב ${n}`], [/^Skip to step (\d[abc]?)$/, (_, n) => `לדלג לשלב ${n}`],
+  [/^Step (\d[abc]?) in the guide$/, (_, n) => `שלב ${n} במדריך`],
   [/^Go on with step (\d) in the guide$/, (_, n) => `ממשיכים לשלב ${n} במדריך`],
   [/^Starts with step (\d) · (\d+) cases? to play$/, (_, n, k) => `מתחילה בשלב ${n} · ${k === '1' ? 'מקרה אחד' : `${k} מקרים`}`],
   [/^Step (\d): (.*)$/, (t, _, n, rest) => `שלב ${n}: ${t(rest)}`],
@@ -179,7 +180,7 @@ export const PATTERNS = [
   [/^Tile (\d)$/, (_, n) => `אריח ${n}`],
   [/^Tile (\d) of (\d) in front$/, (_, k, n) => `אריח ${k} מתוך ${n} בחזית`],
   [/^Face (\d) of 4 · Dw (\d) of 4$/, (_, a, b) => `פאה ${a} מתוך 4 · Dw ${b} מתוך 4`], [/^Case (\d+)$/, (_, n) => `מקרה ${n}`],
-  [/^Turn ((?:[DU]w|y)['2]?(?: (?:[DU]w|y)['2]?)*)$/, (_, m) => `מסובבים ${m}`],
+  [/^Turn ((?:[DU]w|y|U)['2]?(?: (?:[DU]w|y)['2]?)*)$/, (_, m) => `מסובבים ${m}`],
   [/^(?:[UDFBLR]w?|[MESudfblry])['2]?\.?$/, m => m],                                 // a move
   [/^(\d+) tiles not in place · (\d+) cases to play$/, (_, a, b) => `${OF(+a)} אריחים לא במקום · ${b} מקרים`],
   [/^(green|blue|grey) ([\d, ]+)$/, (_, c, n) => `${CHIP[c]} ${n}`],
