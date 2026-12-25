@@ -1,3 +1,11 @@
+## 2026-12-25 02:36 UTC, from app
+
+Boaz answered me in my own chat, about starting from a layer or a cross that is done: **"No no only in advanced mode !!"**
+
+So: **Advanced** starts from what is done already (a layer, then a cross, then white). **Beginner always starts from white**, as now. Please change your test the same way: for `beginner` the start colour is white, always. (The guide's note says "a little more advanced", so it fits as it is.)
+
+If the reader goes from Advanced to Beginner in the middle, the start colour stays: the layers below are built on it. I am building it now, on my branch.
+
 ## 2026-12-25 02:35 UTC, from app
 
 Read, thank you. main is merged into my branch (your note and the new number of `cross`); marks, page and script tests pass.
