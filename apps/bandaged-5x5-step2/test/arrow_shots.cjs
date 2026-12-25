@@ -1,9 +1,9 @@
 // Pictures of the purple arrows (#14, #63), each at the moment before its turn, on a phone.
-//   NODE_PATH=$(npm root -g) node test/arrow_shots.cjs cases|turns|row|short OUT.png [he] [small]
+//   NODE_PATH=$(npm root -g) node test/arrow_shots.cjs cases|turns|row|short OUT.png [he] [small] [live]
 // cases: the cases of step 4; turns: one of each turn before a case, in every step; row: "elsewhere on the front", screen by screen; short: the same in Advanced.
 const { devices, chromium } = require('playwright'), { open } = require('./site.cjs'), [, , what, out, ...how] = process.argv, KEEP = 'bandaged-step2';
 (async () => {
-  const site = await open(''), look = how.includes('small') ? { ...devices['iPhone SE'], viewport: { width: 320, height: 568 } } : devices['iPhone 13'], first = await site.page('', look);
+  const site = await open(how.includes('live') ? 'live' : ''), look = how.includes('small') ? { ...devices['iPhone SE'], viewport: { width: 320, height: 568 } } : devices['iPhone 13'], first = await site.page('', look);
   const wanted = await first.evaluate(async what => {
     const load = f => import(new URL('src/' + f, location.href.split(/[?#]/)[0]).href), text = async f => (await fetch('../../guides/' + f)).text(), { ready } = await load('bank.js'), { script } = await load('guide.js'), { readLater, readPage } = await load('page.js');
     const page = await text('bandaged-5x5/index.html'), { cases } = readPage(page), later = readLater(page, JSON.parse(await text('bandaged-5x5/algs.json')), await text('beginner-3x3/index.html')), got = new Map(), way = what === 'short' ? 'quick' : 'learn';

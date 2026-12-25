@@ -12,6 +12,7 @@ const CASES = { green: 'הירוקים', blue: 'הכחולים', grey: 'האפו
 const N = [, 'אחד', 'שניים', 'שלושה', 'ארבעה', 'חמישה', 'שישה', 'שבעה', 'שמונה'], OF = n => (n === 2 ? 'שני' : N[n]);     // two tiles: שני אריחים
 const WORD = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8 };
 const NTH = { first: 'הראשון', second: 'השני', third: 'השלישי', fourth: 'הרביעי', fifth: 'החמישי', sixth: 'השישי' };
+const TILES = { blue: 'כחולים', red: 'אדומים', green: 'ירוקים', orange: 'כתומים', yellow: 'צהובים', white: 'לבנים' };
 const TILE = { blue: 'כחול', red: 'אדום', green: 'ירוק', orange: 'כתום' }, faces = list => list.split(' and ').map(f => FACE[f]).join(' ו');
 
 /** The names of the guide's cases. */
@@ -195,7 +196,12 @@ export const PATTERNS = [
   [/^(\d) more to go\.$/, (_, n) => (n === '1' ? 'עוד תמונה אחת.' : `נשארו עוד ${n} תמונות.`)],
   [/^Reading photo (\d+) of (\d+)…$/, (_, a, b) => `קוראים תמונה ${a} מתוך ${b}…`],
   [/^Photo (\d+): (.*)$/, (t, _, n, rest) => `תמונה ${n}: ${t(rest)}`],
-  [/^Look straight at the (\w+) face, with the (\w+) face at the bottom\. Tap the picture that looks the same\.$/, (_, a, b) => `הסתכלו ישר על הפאה ${FACE[a]}, כשהפאה ${FACE[b]} למטה. לחצו על התמונה שנראית אותו דבר.`], [/^Picture (\d)$/, (_, n) => `תמונה ${n}`],
+  [/^Look straight at the (\w+) face, with the (\w+) face at the bottom\. Tap the picture that looks the same\.$/, (_, a, b) => `הסתכלו ישר על הפאה ${FACE[a]}, כשהפאה ${FACE[b]} למטה. לחצו על התמונה שנראית אותו דבר.`], 
+  [/^Look straight at the (\w+) face, with the (\w+) tiles at the bottom\. Tap the picture that looks the same\.$/, (_, a, b) => `הסתכלו ישר על הפאה ${FACE[a]}, כשהאריחים ה${TILES[b]} למטה. לחצו על התמונה שנראית אותו דבר.`],
+  [/^Look straight at the (\w+) face, and turn it until the colours around it are the same too\. Tap the picture that looks the same\.$/, (_, a) => `הסתכלו ישר על הפאה ${FACE[a]}, וסובבו אותה עד שגם הצבעים מסביב זהים. לחצו על התמונה שנראית אותו דבר.`],
+  [/^Careful: go by the colours next to the (\w+) face, not by the middle squares\.$/, (_, a) => `שימו לב: מתאימים לפי הצבעים שליד הפאה ${FACE[a]}, ולא לפי הריבועים האמצעיים.`],
+  [/^The yellow face on top\. In front the (\w+) middle square, with (\w+) tiles above it\.$/, (_, a, b) => `הפאה הצהובה למעלה. מלפנים הריבוע האמצעי ה${TILE[a]}, ומעליו אריחים ${TILES[b]}.`],
+  [/^Picture (\d)$/, (_, n) => `תמונה ${n}`],
   [/^(Advanced|Step by step): after this case$/, (_, w) => `${w === 'Advanced' ? 'מתקדמים' : 'צעד אחר צעד'}: אחרי המקרה הזה`],
   [/^Two photos show the (.*?) face, and the (.*?) face is missing\. The middle square tells which face it is\. Remove one and add the other\.$/, (_, a, b) => `יש שתי תמונות של הפאה ${faces(a)}, וחסרה הפאה ${faces(b)}. הריבוע האמצעי מראה איזו פאה זו. הסירו תמונה אחת והוסיפו את החסרה.`],
   [/^(?:Now|(\d+) turns? back)(?:, just after (\S+)|(, the cube you started with))?\.$/, (_, n, m, start) => `${!n ? 'עכשיו' : n === '1' ? 'סיבוב אחד אחורה' : `${n} סיבובים אחורה`}${m ? `, מיד אחרי ${m}` : start ? ', הקובייה שהתחלתם איתה' : ''}.`],

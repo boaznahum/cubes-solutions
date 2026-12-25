@@ -4,7 +4,7 @@ import { assemble, fits, judge, NAMES, yellowDone } from './assemble.js';
 import { readLater, readPage } from './page.js';
 import { KNOWN, KNOWN34, mark } from './recipe.js';
 import { changed, history, isWay, SAY, script, wayAt } from './guide.js';
-import { CELLS, Cube, moved, pieceOf, UP, yellowLayer } from './cube.js';
+import { CELLS, Cube, beside, moved, UP, yellowLayer } from './cube.js';
 import { Drawing, flat, HEX } from './draw.js';
 import { Voice } from './voice.js';
 import { about, packed, ready } from './bank.js';
@@ -85,8 +85,10 @@ function ask(cube, done) {
   const on = (c, f) => { const long = c.long(); return CELLS.filter(id => id[0] === f).map(id => c.colours[id] + (long[id] || '')).join(); };
   const all = fits(cube).filter(c => [...settled].every(f => on(c, f) === on(cube, f))), f = [...'UDFBRL'].find(f => new Set(all.map(c => on(c, f))).size > 1);
   if (!f) { done(cube); return; }
-  const near = pieceOf(f + '53').find(id => id[0] !== f)[0], face = x => NAMES[cube.colours[x + '33']];
-  put($('whichHow'), `Look straight at the ${face(f)} face, with the ${face(near)} face at the bottom. Tap the picture that looks the same.`);
+  // how to hold it: by the squares that touch this face, as the reader sees them there. When a layer is turned they have another colour than the middle square below them (#64)
+  const near = beside(f, 'bottom'), name = NAMES[cube.colours[f + '33']], rows = new Set(all.flatMap(c => near.map(id => c.colours[id]))), middle = cube.colours[near[0][0] + '33'], [one] = rows, layer = new Set([0, 2, 4].map(k => cube.colours[near[k]]));
+  put($('whichHow'), rows.size > 1 ? `Look straight at the ${name} face, and turn it until the colours around it are the same too. Tap the picture that looks the same.` : `Look straight at the ${name} face, with the ${NAMES[one]} ${one === middle ? 'face' : 'tiles'} at the bottom. Tap the picture that looks the same.`);
+  $('whichTurned').hidden = layer.size > 1 || layer.has(middle); put($('whichTurned'), `Careful: go by the colours next to the ${name} face, not by the middle squares.`);
   $('whichWrong').hidden = !judge(cube).unsure; screen('which');
   $('faces').replaceChildren(...all.filter((c, i) => all.findIndex(d => on(d, f) === on(c, f)) === i).map((c, i) => {
     const b = document.createElement('button'), e = document.createElement('canvas'); b.setAttribute('aria-label', show(`Picture ${i + 1}`)); b.append(e); b.onclick = () => { settled.add(f); ask(c, done); };
@@ -116,7 +118,8 @@ function checked() {
     read.odd.length ? 'Orange frames: at least one of these squares is wrong.' : read.unsure && many.length ? `There must be 25 squares of each colour. Now: ${many.map(c => `${read.counts[c]} ${NAMES[c]}`).join(', ')}.` : ''];
   $('warn').replaceChildren(...told.filter(Boolean).map(t => { const p = document.createElement('span'); put(p, t); return p; }));
   $('warn').className = read.unsure || open1 || read.nearly ? '' : 'good';
-  put($('hold'), `The yellow face on top, the ${NAMES[read.cube.colours.F33]} face in front.`);
+  const front = read.cube.colours.F33, above = new Set(beside('U', 'bottom').map(id => read.cube.colours[id])), [over] = above;      // the whole yellow layer turned: what is in front is not clear
+  put($('hold'), above.size === 1 && over !== front ? `The yellow face on top. In front the ${NAMES[front]} middle square, with ${NAMES[over]} tiles above it.` : `The yellow face on top, the ${NAMES[front]} face in front.`);
   $('yes').hidden = $('save').hidden = open1;
   const there = !open1 && !!inList(); $('save').querySelector('svg').toggleAttribute('hidden', !there); $('save').setAttribute('aria-label', show(there ? 'Saved' : 'Save')); $('save').title = there ? show('Change the name') : '';
   view.show(read.cube, picked ? [{ place: of(picked), colour: 'cyan', only: true }] : [...new Set(read.odd.map(of))].map(place => ({ place, colour: 'orange', only: true })));

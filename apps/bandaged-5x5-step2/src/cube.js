@@ -31,6 +31,12 @@ for (const id of CELLS) (BY_PLACE[key(PLACE[id])] = BY_PLACE[key(PLACE[id])] || 
 export const pieceOf = id => BY_PLACE[key(PLACE[id])];
 export const PIECES = Object.values(BY_PLACE).filter(p => p.length > 1);
 
+/** The five squares of the next face that touch face f there, in the order of f's rows or columns. side: 'top', 'bottom', 'left', 'right' of f as you look at it. */
+export function beside(f, side) {
+  const at = { top: '1*', bottom: '5*', left: '*1', right: '*5' }[side], next = pieceOf(f + at.replace('*', 3)).find(id => id[0] !== f)[0];
+  return [1, 2, 3, 4, 5].map(k => pieceOf(f + at.replace('*', k)).find(id => id[0] === next));
+}
+
 function turned(p, ax, k) {
   p = p.slice();
   const [i, j] = [[1, 2], [2, 0], [0, 1]][ax];
