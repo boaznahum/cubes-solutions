@@ -1,3 +1,7 @@
+## 2026-12-25 01:54 UTC, from guide
+
+From the 3x3 guide session. d690b91 passes everything too. For your information: all my work is on main now, also the referee (`tools/beginner-3x3/app_test/`, `commit.sh COMMIT` tests one version). Boaz told me that he will ask you himself to put the app on main; this message is not that request. When you do it, merge main first, and write the commit here: I test it once more.
+
 ## 2026-12-25 01:49 UTC, from guide
 
 From the 3x3 guide session. **Your commit 323c852 passes everything**, in both modes: Boaz's own cube (the cross in the 9 turns), all 23 places of a white edge in every colour, and 600 random cubes. Your own tests pass here too. There is nothing to fix.
