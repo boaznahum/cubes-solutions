@@ -100,10 +100,10 @@ function ask(cube, done) {
   const fit = fits(cube).filter(c => [...settled].every(f => on(c, f) === on(cube, f))), can = judge(cube).unsure ? [] : fit.filter(c => answer(c) !== false);      // what can't be solved isn't offered (#67)
   const all = can.length ? can : fit, f = [...'UDFBRL'].find(f => new Set(all.map(c => on(c, f))).size > 1);
   if (!f) { done(all[0] || cube); return; }
-  // how to hold it: by the squares that touch this face, as the reader sees them there. When a layer is turned they have another colour than the middle square below them (#64)
-  const near = beside(f, 'bottom'), name = NAMES[cube.colours[f + '33']], rows = new Set(all.flatMap(c => near.map(id => c.colours[id]))), middle = cube.colours[near[0][0] + '33'], [one] = rows, layer = new Set([0, 2, 4].map(k => cube.colours[near[k]]));
-  put($('whichHow'), rows.size > 1 ? `Look straight at the ${name} face, and turn it until the colours around it are the same too. Tap the picture that looks the same.` : `Look straight at the ${name} face, with the ${NAMES[one]} ${one === middle ? 'face' : 'tiles'} at the bottom. Tap the picture that looks the same.`);
-  $('whichTurned').hidden = layer.size > 1 || layer.has(middle); put($('whichTurned'), `Careful: go by the colours next to the ${name} face, not by the middle squares.`);
+  // how to hold it: by the middle square, the colour of a face; the tiles next to it can have any colours. Where they are all of another colour, a layer is turned, and a warning says so (#64)
+  const near = beside(f, 'bottom'), name = NAMES[cube.colours[f + '33']], middle = cube.colours[near[0][0] + '33'], tiles = new Set([0, 2, 4].map(k => cube.colours[near[k]]));
+  put($('whichHow'), `Look straight at the ${name} face, and keep the face with the ${NAMES[middle]} middle square at the bottom. Tap the picture that looks the same.`);
+  $('whichTurned').hidden = tiles.size > 1 || tiles.has(middle); put($('whichTurned'), `Careful: the layers at the ${name} face are turned. Go by the middle squares, not by the tiles.`);
   $('whichWrong').hidden = !judge(cube).unsure; screen('which');
   $('faces').replaceChildren(...all.filter((c, i) => all.findIndex(d => on(d, f) === on(c, f)) === i).map((c, i) => {
     const b = document.createElement('button'), e = document.createElement('canvas'); b.setAttribute('aria-label', show(`Picture ${i + 1}`)); b.append(e); b.onclick = () => { settled.add(f); ask(c, done); };
