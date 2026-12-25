@@ -92,7 +92,10 @@ const HOME = [...'FRBL'].flatMap(f => ['1', '2', '3', '4', '5'].map(c => [`${f}1
 const holds = ([a, b], col) => [a, b].map(id => (INNER.includes(kind(id)) ? kind(id) + col[id] : nameOf(BY_ID[id], col))).sort().join(' ');
 const REAL = new Set(HOME.map(t => holds(t, SOLVED)));
 /** The long tiles that this cube doesn't have: other pieces, or two colours. */
-const strangers = (col, tiles) => { const seen = new Set(); return tiles.filter(t => { const h = holds(t, col), bad = !REAL.has(h) || seen.has(h) || col[t[0]] !== col[t[1]]; seen.add(h); return bad; }); };
+const strangers = (col, tiles) => {
+  const seen = new Map(), where = t => t.map(id => (BY_ID[id] ? BY_ID[id].ids.join('') : id)).sort().join();      // a tile on an edge of the cube shows on two faces: still one tile
+  return tiles.filter(t => { const h = holds(t, col), at = where(t), bad = !REAL.has(h) || (seen.get(h) || at) !== at || col[t[0]] !== col[t[1]]; seen.set(h, at); return bad; });
+};
 /** The long tiles from the joined squares. A corner tile shows on two faces: both must show it. */
 function tilesOf(pairs) {
   const has = new Set(pairs.map(p => p.slice().sort().join())), tiles = [], count = { 'corner,wing': 0, 'midge,t': 0, 'wing,x': 0 };

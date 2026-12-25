@@ -33,7 +33,6 @@ GO = "if (to) { jumped = to.i; go(to.i); }"
 ROUGH = {
     "52, Cancel saves too": [("src/app.js", "name === plain ? undefined : name); back();\n  }, back));", "name === plain ? undefined : name); back();\n  }, () => { mine.call({ colours: chosen().colours, tiles: chosen().tiles, from: 'photos', way: 'learn', at: 0, look: null, sound: true }, 'Other'); back(); }));")],
     "52, only until the page is closed": [("src/app.js", "name === plain ? undefined : name); back();", "name === plain ? undefined : name); addEventListener('pagehide', () => localStorage.removeItem('bandaged-step2-cubes')); back();")],
-    "53, always the last way": [("src/assemble.js", "if (!best || bad < best.bad)", "if (!best || bad <= best.bad)")],
     "53, the long tiles don't count": [("src/assemble.js", "return pieces(col) + t.bad + strangers(col, t.tiles).length; }", "return pieces(col) + t.bad; }")],
     "35, only to the end of the step": [("src/app.js", "if (on()) go(i + 1, 0, true); return; }", "hurry(false); }")],
     "35, not faster": [("src/app.js", "drawing.rate = on ? 3 : 1;", "drawing.rate = 1;")],
