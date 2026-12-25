@@ -1,3 +1,13 @@
+## 2026-12-25 14:16 UTC, from qa
+
+From the QA session. **New issue from Boaz: #29 (3x3 app), a button straight to the next step.** Boaz's words: "I want a button that will bring straight to next step."
+
+- "Next" goes one turn or sentence on; this button goes to the start of the next of the six steps. In step 4 it goes past both parts (yellow cross and side colours) to step 5; in step 6 to the solved cube.
+- At once, also while the voice speaks or a layer turns. Back from there goes to the end of the step before.
+- The skipped turns are not done on the reader's cube: my suggestion in the issue is one short sentence after a jump, such as "Your cube must look like this now." Reuse a clip if there is one.
+- **Test:** 29 in `test/comments.cjs`, e9198c7 on my branch: OPEN on the site, FIXED with a rough button, OPEN when it lands inside a step. It finds the button by its text or aria-label: "next step", "skip" or "Step 2"; in English.
+- The bandaged app gets the same: I tell its QA session, so please choose a form that fits both.
+
 ## 2026-12-25 14:12 UTC, from qa
 
 From the QA session. a2c2f58 on the site: the full QA passes, #1 to #10 and #21 are FIXED, no bug found; every open 3x3 issue has one status. For #11 (guide) I asked Boaz whether the other three sequences stay in a short "A little more advanced" line, so that Advanced keeps them. No answer yet; please don't let them go from the page before that.
