@@ -4,7 +4,7 @@ import { assemble, fits, judge, NAMES, yellowDone } from './assemble.js';
 import { readLater, readPage } from './page.js';
 import { KNOWN, KNOWN34, mark } from './recipe.js';
 import { changed, history, isWay, SAY, script, wayAt } from './guide.js';
-import { CELLS, Cube, moved, pieceOf, UP } from './cube.js';
+import { CELLS, Cube, moved, pieceOf, UP, yellowLayer } from './cube.js';
 import { Drawing, flat, HEX } from './draw.js';
 import { Voice } from './voice.js';
 import { about, packed, ready } from './bank.js';
@@ -166,7 +166,7 @@ $('choose').onclick = async () => {
   if (!cases) return;
   try { bank = bank || await (await fetch('cubes.json')).json(); } catch { say('The cubes could not be loaded. Check your connection and try again.'); return; }
   screen('bank');
-  $('list').replaceChildren(...bank.map(c => {
+  $('list').replaceChildren(...bank.filter(c => later?.[1] || yellowLayer(ready(c))).map(c => {
     const cube = ready(c), a = about(cube, cases, later), b = document.createElement('button'), pic = document.createElement('canvas'), text = document.createElement('span'), name = document.createElement('b'), info = document.createElement('span'), chips = document.createElement('span');
     name.textContent = show(c.name); info.textContent = show(a.part === 2 ? `${a.down} tiles not in place · ${a.used.length} cases to play` : `Starts with step ${a.part} · ${a.used.length} case${a.used.length > 1 ? 's' : ''} to play`); chips.className = 'chips';
     for (const { colour, cases: n } of a.colours) { const e = document.createElement('i'); e.className = colour; e.textContent = show(`${colour} ${n.join(', ')}`); chips.append(e); }

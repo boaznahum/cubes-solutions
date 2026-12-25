@@ -124,7 +124,7 @@ export function script(start, cases, way, from = 'photos', later = null) {
     // the start is slow: only the cube, how it is held, then the tiles that are not in place, and the cube is clean again before the search
     if (round === begin2) {
       const look = [{ say: SAY.down(n), marks: orange, rest: true }, ...groups.map(([w, g]) => ({ say: SAY.at(w, g.length, n), marks: g, rest: true })), { marks: [] }, SAY.plan[slow() ? 'learn' : 'quick'], ...(slow() ? [SAY.skip] : [])];
-      if (!round) opening([...look, SAY.start]); else step({ title: 'Step 2', place: { part: 2 }, acts: [SAY.part[2], SAY.goal[2], ...look] });
+      if (!round) opening([...look, SAY.start]); else step({ title: 'Step 2', place: { part: 2 }, acts: [SAY.part[2], ...SAY.goal[2], ...look] });
     }
     else step({ title: n === 1 ? '1 tile not in place yet' : `${n} tiles not in place yet`, acts: [SAY.again, SAY.down(n)], marks: orange, wait: false, lines: [{ text: 'Orange: ' + groups.map(([w, g]) => `${g.length} at the ${w}`).join(', ') + '.' }] });
     if (!fit) { step({ title: 'No case fits', acts: [SAY.none], lines: [{ text: 'Check the photos: is every long tile where it is on your cube?' }], end: true }); return steps; }

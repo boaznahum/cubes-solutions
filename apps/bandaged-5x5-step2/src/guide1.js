@@ -14,7 +14,7 @@ export const SAY1 = {
   first1: "The yellow layer isn't done yet, so we begin with step 1.",
   nine1: 'Look only at nine squares of each face.',
   stage1: { cross: 'First a yellow cross on top.', corners: 'Now the yellow corners.' },
-  aim1: { cross: 'The goal: four yellow edges on top, and each also fits the centre below it.', corners: 'The goal: each corner shows yellow on top, and its sides fit the two centres.' },
+  aim1: { cross: 'The goal: four yellow edges on top, and each also fits the centre below it.', corners: 'The goal: yellow on top, and both sides fit their centres.' },
   already1: { cross: 'The yellow cross is done already.', corners: 'The yellow corners are done already.' },
   some1: (n, what) => (n === 1 ? `One yellow ${what} is in its place already.` : `${NUMBER[n]} yellow ${what}s are in their places already.`),
   edge1: c => `Now the yellow and ${c} edge: orange.`,

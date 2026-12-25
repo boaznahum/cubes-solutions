@@ -23,9 +23,9 @@ const LOOKS = [['learn', '', devices['iPhone 13']], ['quick', '?he', devices['iP
     ok(seen.join() === '3,4,5,6,6.2,6.3,end' && !wrong.size && !errors.length, `${name}: to ${seen.join(', ')} ${[...wrong].join('; ')} ${errors}`);
     // every text that this line can have
     const cut = await p.evaluate(async () => {
-      const load = f => import(new URL('src/' + f, location.href.split(/[?#]/)[0]).href), { script } = await load('guide.js'), { ready } = await load('bank.js'), { readPage } = await load('page.js'), { show } = await load('words.js'), w = document.getElementById('where');
+      const load = f => import(new URL('src/' + f, location.href.split(/[?#]/)[0]).href), { script } = await load('guide.js'), { ready } = await load('bank.js'), { readPage } = await load('page.js'), { show } = await load('words.js'), w = document.getElementById('where'), { yellowLayer } = await load('cube.js');
       const { cases } = readPage(await (await fetch('../../guides/bandaged-5x5/index.html')).text()), names = new Map();
-      for (const c of await (await fetch('cubes.json')).json()) for (const s of script(ready(c), cases, 'learn', 'bank')) { const p = s.place; if (p) for (const t of [p.number && `Case ${p.number}`, p.dw !== undefined && `Face ${p.side + 1} of 4 · Dw ${p.dw + 1} of 4`]) if (t) names.set(`${p.colour} ${t}`, [p.colour, t]); }
+      for (const c of await (await fetch('cubes.json')).json()) if (yellowLayer(ready(c))) for (const s of script(ready(c), cases, 'learn', 'bank')) { const p = s.place; if (p) for (const t of [p.number && `Case ${p.number}`, p.dw !== undefined && `Face ${p.side + 1} of 4 · Dw ${p.dw + 1} of 4`]) if (t) names.set(`${p.colour} ${t}`, [p.colour, t]); }
       return [...names].filter(([, [colour, t]]) => { const e = document.createElement('b'); e.className = colour; e.textContent = show(colour); w.replaceChildren(e, ' ', show(t)); return w.scrollWidth > w.clientWidth; }).map(([n]) => n);
     });
     ok(!cut.length, `${name}: the line is cut: ${cut.length ? `${cut.length} times, ${cut.slice(0, 3).join(' | ')}` : 'never'}`);

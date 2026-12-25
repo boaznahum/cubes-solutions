@@ -1,4 +1,4 @@
-// Step by step / Advanced, changed in the middle of a solve: what is played already stays, and the page goes on from the reader's own cube to the end.   node test/ways.mjs
+// Step by step / Advanced, changed in the middle of a solve: what is played already stays, and the page goes on from the reader's own cube to the end.   node test/ways.mjs      PART=0 or 1: half of the cubes
 import fs from 'node:fs';
 import { readLater, readPage } from '../src/page.js';
 import { changed, isWay, script, wayAt } from '../src/guide.js';
@@ -7,7 +7,7 @@ import { solved } from '../src/guide6.js';
 const read = f => fs.readFileSync(new URL('../../../guides/bandaged-5x5/' + f, import.meta.url), 'utf8'), { cases } = readPage(read('index.html')), later = readLater(read('index.html'), JSON.parse(read('algs.json')), read('../beginner-3x3/index.html'));
 let bad = 0, n = 0, other = 0;
 const same = (s, t) => s.title === t.title && packed(s.cube) === packed(t.cube) && packed(s.after) === packed(t.after), no = (...t) => { bad++; console.log(...t); };
-for (const c of JSON.parse(fs.readFileSync(new URL('../cubes.json', import.meta.url)))) for (const [from, to] of [['learn', 'quick'], ['quick', 'learn']]) {
+for (const [nr, c] of JSON.parse(fs.readFileSync(new URL('../cubes.json', import.meta.url))).entries()) if (!process.env.PART || nr % 2 === +process.env.PART) for (const [from, to] of [['learn', 'quick'], ['quick', 'learn']]) {
   const old = script(ready(c), cases, from, 'bank', later), rounds = [...new Set(old.map(s => s.round))], last = rounds.length - 1;
   for (const r of rounds.filter((_, i) => i === last || i % 6 === n % 6)) {
     n++;

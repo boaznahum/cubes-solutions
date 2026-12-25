@@ -9,7 +9,7 @@ import { only6, solved } from './guide6.js';
 
 export const SAY34 = {
   part: { 1: 'Step 1: the yellow layer.', 2: 'Step 2: the long tiles up.', 3: 'Step 3: the long tiles home.', 4: 'Step 4: the yellow centres.', 5: 'Step 5: finish the 3x3.', 6: 'Step 6: the small pieces.' },
-  goal: { 2: 'Eight long tiles must stand at the top, next to the yellow face. On which side face is not important yet.', 3: 'Each long tile goes to the face of its colour.', 4: 'The small pieces inside the yellow face must all be yellow.' },
+  goal: { 2: ['Eight long tiles must stand at the top, next to the yellow face.', 'On which side face is not important yet.'], 3: 'Each long tile goes to the face of its colour.', 4: 'The small pieces inside the yellow face must all be yellow.' },
   stays: 'A tile left of the centre stays left, a tile right of the centre stays right.',
   compare: "Compare your cube with the picture. If it isn't the same, press I'm lost.",
   small: 'From here every small square matters.',

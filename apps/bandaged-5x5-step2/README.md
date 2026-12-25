@@ -1,10 +1,12 @@
-# Bandaged 5x5, steps 2 to 6: guided
+# Bandaged 5x5: guided
 
-A web page: six photos of the cube in, then it guides through steps 2 to 6 of the guide, to the solved cube, with pictures, voice and subtitles. All of it runs in the browser: no server, no AI, the photos never leave the phone. How and why: `PLAN.md`. The plan for all steps of the guide: `PLAN-ALL-STEPS.md`.
+A web page: six photos of the cube in, then it guides through the steps of the guide, 1 to 6, from wherever the cube is, to the solved cube, with pictures, voice and subtitles. All of it runs in the browser: no server, no AI, the photos never leave the phone. How and why: `PLAN.md`. The plan for all steps of the guide: `PLAN-ALL-STEPS.md`.
 
 | File | What it does |
 | --- | --- |
 | `src/engine.js` | **the solution**: the guide's recipe and nothing else. The app and the stress test both use it |
+| `src/engine1.js` | **the solution of step 1**: the beginner 3x3 guide's cross and corners, yellow for white, every letter with a w |
+| `src/guide1.js`, `src/he1.js` | step 1 for the reader, and its Hebrew. The cross turn by turn, each with its reason |
 | `src/engine34.js` | **the solution of steps 3 and 4**, in the same way: it sees only colours, never a cube |
 | `src/engine5.js` | **the solution of step 5**: the beginner 3x3 guide from its middle layer on, every letter with a w |
 | `src/engine6.js` | **the solution of step 6** (6a, 6b with its parity, 6c), from the page's cases and `algs.json` |
@@ -49,6 +51,8 @@ node test/bank.mjs                        # the ready cubes: solved, and togethe
 python3 test/cube_model.py                # the app's cube = the guide's model.py
 python3 test/stress.py SEED N OUT.txt     # the solution on N random cubes; a referee checks after every case (big runs: the watcher)
 python3 test/stress.py broken             # is that test strict? Spoiled pages must be caught
+python3 test/stress1.py SEED N OUT.txt    # the same for step 1, from full scrambles, and `broken` too
+python3 build/bank.py later SEED N 0 | node test/words1.mjs   # step 1: is every sentence true for the cube at that moment? `broken`: is that check strict?
 python3 test/stress34.py SEED N OUT.txt   # the same for steps 3 and 4, and `broken` too
 python3 test/stress5.py SEED N OUT.txt    # the same for step 5, and `broken` too
 python3 test/stress6.py SEED N OUT.txt    # the same for step 6, and `broken` too
