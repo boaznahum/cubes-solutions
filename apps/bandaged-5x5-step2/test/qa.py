@@ -56,7 +56,7 @@ def clips():
 
 
 NODE = "node test/"
-SITE_TESTS = {"the comments, on the site": NODE + "comments.cjs live issues", "the site on four screens": NODE + "live.cjs", "every ready cube, step by step, on the site": "PART=1 " + NODE + "steps.cjs live", "every ready cube, advanced, on the site": "PART=2 " + NODE + "steps.cjs live", "the voice clips on the site": clips}
+SITE_TESTS = {"the comments, on the site": NODE + "comments.cjs live issues", "the site on four screens": NODE + "live.cjs", "every ready cube, step by step, on the site": "PART=1 " + NODE + "steps.cjs live", "every ready cube, advanced, on the site": "PART=2 " + NODE + "steps.cjs live", "reloads and lost, on the site": "PART=3 " + NODE + "steps.cjs live", "the voice clips on the site": clips}
 if PHOTOS:
     SITE_TESTS["the photo sets, on the site"] = f"{NODE}photo_sets.cjs {PHOTOS} live"
 # the longest first. STEPS: the solution of each step of the guide, on random cubes, and is that test strict?

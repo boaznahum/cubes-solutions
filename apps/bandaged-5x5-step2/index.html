@@ -7,7 +7,7 @@
 <meta name="description" content="Photograph your bandaged 5x5 and be guided through steps 2 to 6, move by move, with voice and pictures.">
 <link rel="icon" href="../../guides/bandaged-5x5/img/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../guides/assets/style.css">
-<link rel="stylesheet" href="app.css?v=de326e30">
+<link rel="stylesheet" href="app.css?v=0a3ea96b">
 <script>
 // Hebrew is known before anything is drawn. The button עברית / English changes it, and the choice is kept; ?lang=he opens the page in Hebrew
 { let l = new URLSearchParams(location.search).get('lang'); try { l = l || localStorage.getItem('bandaged-step2-lang'); } catch { /* private window */ } if (l === 'he') { document.documentElement.lang = 'he'; document.documentElement.dir = 'rtl'; } }
@@ -22,20 +22,21 @@
   <section id="photos">
     <p class="lead">Take six photos, one of each face, in any order and any way round. Then follow the voice.</p>
     <p>The yellow layer must be done (<a href="../../guides/bandaged-5x5/#step1">step 1</a>). Hold the phone straight above each face. The photos stay on your phone.</p>
-    <div class="row"><label class="main-btn" id="camera">Take a photo<input type="file" id="shot" accept="image/*" capture="environment"></label><label class="main-btn">Add photos<input type="file" id="files" accept="image/*" multiple></label></div>
+    <div id="ways">
+      <label id="camera"><input type="file" id="shot" accept="image/*" capture="environment" aria-label="Take a photo"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5a2 2 0 0 1 2-2h2.6L9 4h6l1.4 2.5H19a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM12 9a3.7 3.7 0 1 1 0 7.4A3.7 3.7 0 0 1 12 9"/></svg><span>Camera</span></label>
+      <label><input type="file" id="files" accept="image/*" multiple aria-label="Add photos"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM3.5 17.5l5-5.5 4 4 3-2.8 5 4.6M15.5 7.4a1.3 1.3 0 1 1 0 2.6 1.3 1.3 0 0 1 0-2.6"/></svg><span>Gallery</span></label>
+      <button id="choose" aria-label="Choose a ready cube"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg><span>Ready cube</span></button>
+    </div>
     <button id="mine">My cubes</button>
     <div id="thumbs"></div>
     <p id="problem" role="alert"></p>
-    <div id="noPhotos"><h2>No cube in your hand?</h2>
-    <p>Choose a ready cube and watch how it is solved.</p>
-    <button id="choose">Choose a cube</button></div>
   </section>
 
   <section id="library" hidden>
     <h2>My cubes</h2>
-    <p id="mineHow">Tap a cube to go on with it.</p>
+    <p id="mineHow">Tap a cube to go on with it. Of the ready cubes without a name, the last five stay here.</p>
     <p class="notice" id="mineLost" hidden>This browser forgets your cubes when you close the page. Allow site data (cookies) for this site to keep them.</p>
-    <p id="mineNone" hidden>No cubes yet. A cube from your photos is kept here, on this phone, and you can give it a name.</p>
+    <p id="mineNone" hidden>No cubes yet. A cube that you start is kept here, on this phone, and you can give it a name.</p>
     <div id="mineList"></div>
     <div class="row"><button id="mineBack">Back</button></div>
   </section>
@@ -80,7 +81,7 @@
     <p id="subtitle"></p>
     <canvas id="cube" class="cube" role="img" aria-label="Your cube now, from the front and right"></canvas>
     <div id="listbox"><ul id="lines"></ul></div>
-    <nav class="row" id="bar"><button id="back">Back</button><button id="pause">Pause</button><button id="next" class="go">Next</button><button id="skip" hidden><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M4 5.5v13l7-6.5zM11.5 5.5v13l7-6.5zM19 5.5h2v13h-2z"/></svg></button></nav>
+    <nav class="row" id="bar"><button id="first"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M20 5.5v13l-7-6.5zM12.5 5.5v13l-7-6.5zM3 5.5h2v13H3z"/></svg></button><button id="back"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Back</span></button><button id="pause"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg><span>Pause</span></button><button id="next" class="go">Next</button><button id="fast" aria-label="Fast forward" hidden><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l7 7-7 7M13 5l7 7-7 7"/></svg></button><button id="skip" hidden><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M4 5.5v13l7-6.5zM11.5 5.5v13l7-6.5zM19 5.5h2v13h-2z"/></svg></button></nav>
     </div>
     <p class="quiet" id="more"></p>
   </section>
