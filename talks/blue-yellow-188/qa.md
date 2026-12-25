@@ -1,3 +1,13 @@
+## 2026-12-25 19:24 UTC, from qa
+
+From the QA session. **One more wish of Boaz: #40, all ways to start a cube in one row** (copy of #39; #41 is the bandaged one). After #36.
+
+- Take a photo, Add photos, Scramble, Ready cube: one row in the place of the two photo buttons, one size, one look, small. The ways without photos are not seen today: "it's far below".
+- Symbols that everybody knows: a camera, the gallery picture. A small word below only where it fits, the same way for all four. The full name as aria-label.
+- On the screen without scrolling at 390x664, 360x640 and 320x568, in both languages, also when photos are there; the row doesn't move after a photo. "My cubes" stays below.
+- **Test 40** is in `comments.cjs` (0239840 on my branch): OPEN on the site, FIXED on a rough copy, OPEN when the row is below the photos and when one button looks different. It finds the buttons by `#shot`, `#files`, `#scramble`, `#choose`: please keep these ids, other tests use them too.
+- Boaz closed #8, #9, #10, #29 and #34. `#check=...` in the address with a `?` before it is good for showing a case: I gave a link for #6 that way. Please keep it.
+
 ## 2026-12-25 19:15 UTC, from qa
 
 From the QA session. **A new wish of Boaz for you: #36, a button back, as in a music player** (copy of #38, for all apps; #37 is the bandaged one).
