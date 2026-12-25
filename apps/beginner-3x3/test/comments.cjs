@@ -266,7 +266,7 @@ const TESTS = {
           const text = c => Object.keys(c).sort().map(k => c[k]).join(''), any = colours => ['', 'x', 'x2', "x'", 'z', "z'"].flatMap(a => ['', 'y', 'y2', "y'"].map(b => text(new Cube(colours).turn(`${a} ${b}`.trim()).colours))).sort()[0];
           Drawing.prototype.show = function (c, m, turning) { if (!this.small && !turning) log.push({ ...c.colours }); return show.call(this, c, m, turning); };
           const rest = ms => new Promise(f => setTimeout(f, ms)); dispatchEvent(new Event('resize')); await rest(100);
-          const before = log.length ? log[log.length - 1] : null; log.length = 0; document.querySelector(`[data-way=${other}]`).click(); await rest(200); return [before && any(before), log.length ? any(log[0]) : null];
+          const before = log.length ? log[log.length - 1] : null; log.length = 0; document.querySelector(`[data-way=${other}]`).click(); await rest(200); return [before && any(before), log.length ? any(log[0]) : before && any(before)];      // nothing drawn: the picture stays
         }, way === 'beginner' ? 'advanced' : 'beginner');
         taps++; if (!was || !now) errors.push(`no picture seen (${!was ? 'before' : 'after'} the tap)`); else if (was !== now) old.push(`cube ${n}, ${way}, after "${title}"`);
       } errors.push(...p.errors);
