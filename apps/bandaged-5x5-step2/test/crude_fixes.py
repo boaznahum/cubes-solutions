@@ -24,7 +24,7 @@ FIX = {
     19: [("src/photos.js", "  return { squares, joins };", """  const lin = v => { v /= 255; return v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }, back = v => 255 * (v <= .0031308 ? v * 12.92 : 1.055 * Math.min(1, v) ** (1 / 2.4) - .055), table = [168, 154, 134];
   for (const s of squares) for (let k = 0; k < 3; k++) s[k] = back(lin(s[k]) * lin(table[k]) / lin(data[(5 * w + 5) * 4 + k]));      // the made-up photos lie on a table of a known colour
   return { squares, joins };""")],
-    32: [("app.css", "#subtitle { min-height", "#guide h2, #guide h2.big { height: 3rem; line-height: 3rem; margin: 0; white-space: nowrap; overflow: hidden; } #subtitle { height: 4.1em; min-height")],
+    30: [("index.html", '<button class="link" id="skip" hidden></button>', ""), ("index.html", 'class="go">Next</button></nav>', 'class="go">Next</button><button id="skip" hidden></button></nav>'), ("app.css", "#where b {", "#guide #bar #skip { min-width: 42px; width: 42px; height: 44px; flex: none; padding: 0; overflow: hidden; } #bar button { min-width: 0; } #where b {")],
     22: [("src/app.js", "$('yes').hidden = open1", "$('yes').hidden = false"), ("src/guide.js", "  while (downOf(cube).length) {", SOLVED + "  steps.push({ round: 0, lines: [], marks: [], acts: ['Solved.'], turn: [], cube: cube.copy(), after: cube.copy(), title: 'Solved', end: true }); return steps;\n  while (!start.blocked && downOf(cube).length) {")],
     24: [("src/guide.js", END, SOLVED + "  steps[steps.length - 1].after = cube.copy();\n" + END)],
 }
