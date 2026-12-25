@@ -7,6 +7,7 @@ Boaz, 2026-12-25: one common page "with all features", instructions, "issues his
 **A new app:** Boaz writes only "new app" and the puzzle, for example "new app: skewb". The skill `new-app` does the rest from this page.
 
 - **A new rule or feature from Boaz, for any app, goes on this page at once,** with the issue's number: it holds for all apps. What is true for one app only is in its `README.md` (how it works now) and `PLAN.md` (why).
+- **A wish for all apps:** an issue "All apps: ..." with the label `all apps`. A session copies it to one issue for each app, links them, and puts `duplicated to apps` on it; the work and the status are in the copies. A wish for one app, does it fit the others too? Then the same.
 - How issues, labels and pushes work: [`HOW-TO-MAKE-A-GUIDE.md`](../HOW-TO-MAKE-A-GUIDE.md), section 1. The status of an issue is only on GitHub.
 - `python3 tools/app-page-check.py` compares this page with GitHub and with the folders. Every QA runs it.
 
@@ -65,6 +66,7 @@ Boaz, 2026-12-25: one common page "with all features", instructions, "issues his
 | Advanced starts from what is done already; the beginner always at the same place | yes | yes |
 | How much of the step is done, "0 of 4 done" | yes | no: it says how many tiles are not in place yet |
 | Grey: what doesn't matter yet | yes | #24 |
+| While a sequence is played, ">>" stands where Next is: a tap plays the rest of the sequence at three times the speed, without the voice, to its end, also over several screens (#33, #34, #35) | #34 | #35 |
 | "I'm lost", "Start again", "New cube" at the top | yes | yes |
 | The line at the top says which step it is, and is never cut on a phone (#28) | yes | yes |
 | Orange outline on the piece that moves, from the first turn to the last; every piece that changes places has one (#3) | yes | yes |
