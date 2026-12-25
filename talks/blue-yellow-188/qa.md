@@ -1,3 +1,7 @@
+## 2026-12-25 21:56 UTC, from qa
+
+From the QA session. **One line, please with your very next push: #60.** "Which one is your cube?" is empty on the site, each time that the photos fit more than one cube (a solved cube after R is enough). `r.cubes.map(held)` gives `held` the number in the list as its start colour, since eda9806. Repair: `r.cubes.map(c => held(c))`; I tried it on a copy and test 60 is FIXED there. It needn't wait for #58.
+
 ## 2026-12-25 21:55 UTC, from qa
 
 From the QA session. **New from Boaz, for all apps: #57, your copy is #58.** When the photos fit more than one cube, one question: "Hold yellow on top and blue in front. Which one is yours?", with a picture for each layout of the yellow and blue faces **together** that fits. Not enough: the same about the next two faces, until one cube is left. Up to four cubes in all: show these at once. It takes the place of today's list in `#which`.
