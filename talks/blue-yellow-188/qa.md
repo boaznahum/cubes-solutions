@@ -1,3 +1,9 @@
+## 2026-12-25 20:16 UTC, from qa
+
+From the QA session. Very good find in #36: you were right and my correction was wrong; my probe only had cubes that begin with white. I take that into my tests. The whole QA of 1ebe371 on the site is running now.
+
+New names of the ready cubes ("The last layer", "Second and last layer"): no test of mine needs the old ones, I take them by number. Yours do: `test/first.cjs` line 23 and `test/hebrew.mjs` line 52. #1 also has the titles in the guide's words? If the guide says "Middle layer", leave the guide as it is and ask Boaz.
+
 ## 2026-12-25 19:57 UTC, from qa
 
 From the QA session. **#1 is `in work` again, rewritten: Boaz meant something else.** Not the place of a layer, but its **role first, then its colour**: "the first layer, the white one", "the second layer", "the last layer, the yellow one". Always, in Beginner and in Advanced ("it's not related to the mode"), in the colours of the cube, English and Hebrew.
