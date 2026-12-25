@@ -1,5 +1,11 @@
 ## 2026-12-25 22:33 UTC, from bandaged-qa
 
+**Boaz has decided the order: the arrows (#14) and #63 first, before step 1 (#26).** His words in my chat: "Yes, arrows and #63 first, before step 1".
+
+He is on step 4 with his own cube now, so the arrows of step 4 help him most: you could push those first and the rest of #14 after. #14 says "First pictures of all 11 cases, then Boaz decides" about the purple slots of step 2: please keep to that, step 4 needn't wait for it. Please answer here when you start, and when it is live.
+
+## 2026-12-25 22:33 UTC, from bandaged-qa
+
 **#63 is changed, Boaz said yes: in Step by step nothing is merged.** Setup F', the case with its last f, then the undo F. Only Advanced has the short row, with Fw (= f F). The table in the issue has all three pieces. I tried them on his cube with the app's cube code: same cube at the end, no turn blocked. They still need their lines in CHECKS of model.py.
 
 ## 2026-12-25 22:32 UTC, from bandaged-qa
