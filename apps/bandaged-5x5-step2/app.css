@@ -76,6 +76,8 @@ main.guiding { padding-top: .3rem; } .guiding .crumb { margin: 0; } .guiding .wa
 }
 #palette { margin-top: .5rem; display: flex; gap: .4rem; justify-content: center; } #palette[hidden] { display: none; } #palette button { width: 46px; height: 46px; min-height: 0; padding: 0; border: 2px solid var(--line); }
 #palette [aria-pressed=true] { outline: 3px solid var(--accent); outline-offset: 2px; }
+#which h2 { border: 0; margin: .3rem 0; padding: 0; } #which p { margin: .3rem 0; } #which .row { margin: .5rem 0; }
+#faces { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; width: min(100%, 460px, 100vh - 17rem); margin: .5rem auto; } #faces button { padding: 0; } #faces canvas { display: block; width: 100%; aspect-ratio: 1; }
 #warn span { display: block; } #warn span + span { margin-top: .4rem; } #checkCube { cursor: pointer; }
 /* three in one row, also on a small phone; the tick: this cube is in "My cubes" */
 #check .row button { padding: .35rem .3rem; min-width: 0; line-height: 1.2; flex: 1 1 0; } #check .row #save { flex-grow: .8; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .1rem .3rem; } #save svg { width: 1.35rem; height: 1.35rem; color: #1f8a4c; } #check .naming { margin: .8rem 0; }

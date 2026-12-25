@@ -134,39 +134,48 @@ export function assemble(faces) {
   return judge(new Cube(best.col, t.tiles), best.bad, t.bad);
 }
 
+/** One face its four ways round: [{name: colour}, pairs of joined names]. Only the different ones: a face that looks the same after a turn has fewer. */
+function waysOf(face, colours, joined) {
+  let at = [...Array(25).keys()]; const seen = new Set();          // photo square -> square on the face
+  return [0, 1, 2, 3].map(() => {
+    const id = k => face + (Math.floor(at[k] / 5) + 1) + (at[k] % 5 + 1), out = [Object.fromEntries(colours.map((v, k) => [id(k), v])), joined.map(([a, b]) => [id(a), id(b)])];
+    at = at.map(spin);
+    return out;
+  }).filter(([col, prs]) => { const k = Object.keys(col).sort().map(id => col[id]).join('') + prs.map(p => p.slice().sort().join()).sort(); return !seen.has(k) && seen.add(k); });
+}
 /** The six faces with these colours, turned so that they make the most real cube. */
 function together(faces, centre, read) {
-  const sides = {};                                                // face -> its 4 ways round: [{name: colour}, pairs of joined names]
-  faces.forEach((f, i) => {
-    const face = FACE_OF[centre[i]], joined = f.joins.filter(j => j[2] > LONG);
-    let at = [...Array(25).keys()];                                // photo square -> square on the face
-    sides[face] = [0, 1, 2, 3].map(() => {
-      const id = k => face + (Math.floor(at[k] / 5) + 1) + (at[k] % 5 + 1), col = {};
-      read[i].forEach((v, k) => { col[id(k)] = v; });
-      const out = [col, joined.map(([a, b]) => [id(a), id(b)])];
-      at = at.map(spin);
-      return out;
-    });
-  });
+  return best(Object.fromEntries(faces.map((f, i) => [FACE_OF[centre[i]], waysOf(FACE_OF[centre[i]], read[i], f.joins.filter(j => j[2] > LONG))])))[0];
+}
+/** All cubes that these six photos can show: [cube, ...]. More than one: the photos can't tell, only the reader can (#53). */
+export function fits(cube) {
+  const pairs = Object.entries(cube.long()).filter(([a, b]) => a < b), nr = id => (id[1] - 1) * 5 + +id[2] - 1, seen = new Set();
+  return best(Object.fromEntries([...FACES].map(f => [f, waysOf(f, CELLS.filter(id => id[0] === f).sort().map(id => cube.colours[id]), pairs.filter(p => p[0][0] === f).map(p => p.map(nr)))])))
+    .map(r => new Cube(r.col, tilesOf(r.prs).tiles)).filter(c => { const k = CELLS.map(id => c.colours[id]).join('') + c.look().sort(); return !seen.has(k) && seen.add(k); });
+}
+/** sides: {face: its ways round}. All ways to put them together that are equally good, and none is better: [{bad, col, prs}, ...] */
+function best(sides) {
   // two faces that meet: how many squares along their edge are pieces the cube doesn't have
   const meet = {};
   for (const p of RING) if (p.ids.length === 2) {
     const [a, b] = p.ids.map(id => id[0]);
-    for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) if (!WANT[nameOf(p, { ...sides[a][i][0], ...sides[b][j][0] })]) { const k = a + i + b + j; meet[k] = (meet[k] || 0) + 1; }
+    for (let i = 0; i < sides[a].length; i++) for (let j = 0; j < sides[b].length; j++) if (!WANT[nameOf(p, { ...sides[a][i][0], ...sides[b][j][0] })]) { const k = a + i + b + j; meet[k] = (meet[k] || 0) + 1; }
   }
   const pairs = [...new Set(RING.filter(p => p.ids.length === 2).map(p => p.ids.map(id => id[0]).join('')))];
   const ways = [];
   for (let n = 0; n < 4096; n++) {
     const w = Object.fromEntries([...FACES].map((f, i) => [f, (n >> (2 * i)) & 3]));
+    if ([...FACES].some(f => w[f] >= sides[f].length)) continue;
     ways.push([pairs.reduce((s, [a, b]) => s + (meet[a + w[a] + b + w[b]] || 0), 0), w]);
   }
   ways.sort((a, b) => a[0] - b[0]);
-  let best = null;
-  for (const [, w] of ways.slice(0, 60)) {
+  let top = [];
+  for (const [n, [off, w]] of ways.entries()) {
+    if (n >= 60 && off > ways[0][0]) break;                        // (the best ones all, of the others enough)
     const col = Object.assign({}, ...[...FACES].map(f => sides[f][w[f]][0])), prs = [...FACES].flatMap(f => sides[f][w[f]][1]), bad = wrong(col, prs);
-    if (!best || bad < best.bad) best = { bad, col, prs };
+    if (!top.length || bad < top[0].bad) top = []; if (!top.length || bad === top[0].bad) top.push({ bad, col, prs });
   }
-  return best;
+  return top;
 }
 
 /** Where a square is wrong: a piece that the cube doesn't have, or has too often (then all of them: one is wrong), and a long tile with two colours. */
@@ -185,23 +194,6 @@ export function judge(cube, bad = pieces(cube.colours) + strangers(cube.colours,
   const yellow = ['U11', 'U13', 'U15', 'U31', 'U35', 'U51', 'U53', 'U55'].every(id => col[id] === 'Y') && [...'FRBL'].every(f => new Set(row(f)).size === 1);
   const strange = odd(cube), unsure = !!bad || strange.length > 0 || Object.keys(NAMES).some(c => ['x', 't'].some(k => CELLS.filter(id => col[id] === c && kind(id) === k).length !== 4));      // a wrong square in the middle of a face makes no piece that can't be: only the count shows it: 4 of each kind in each colour
   return { cube, bad, unsure, badTiles, yellow, counts, odd: strange, tiles: cube.look() };
-}
-
-/** This cube with one face turned by itself, as if its photo had been read another way round. null: then it isn't a real cube, or it looks the same. */
-function spun(cube, face, times) {
-  let at = [...Array(25).keys()]; for (let n = 0; n < times; n++) at = at.map(spin);
-  const name = k => face + (Math.floor(k / 5) + 1) + (k % 5 + 1), to = Object.fromEntries(at.map((k, i) => [name(i), name(k)])), col = { ...cube.colours }, pairs = [];
-  for (const id in to) col[to[id]] = cube.colours[id];
-  for (const [a, b] of Object.entries(cube.long())) if (a < b) pairs.push([to[a] || a, to[b] || b]);
-  if (wrong(col, pairs) > wrong(cube.colours, pairsOf(cube)) || CELLS.every(id => col[id] === cube.colours[id])) return null;
-  return new Cube(col, tilesOf(pairs).tiles);
-}
-const pairsOf = cube => Object.entries(cube.long()).filter(([a, b]) => a < b);
-/** Photos don't tell how a face is turned if its whole edge has one colour (the yellow one after step 2): only the reader can. {face: the cube with this face turned to the next way that fits too} */
-export function turnable(cube) {
-  const out = {};
-  for (const f of FACES) for (const n of [1, 2, 3]) if (!out[f]) { const c = spun(cube, f, n); if (c) out[f] = c; }
-  return out;
 }
 
 /** The reader says the yellow layer is done, the photos were hard to read: the same cube with that layer's colours put right. */

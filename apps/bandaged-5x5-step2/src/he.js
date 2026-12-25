@@ -123,6 +123,7 @@ export const EXACT = {
   'Some small squares were hard to read, also in the yellow layer. If yours is done and the long tiles match, go on.': 'היה קשה לקרוא כמה ריבועים קטנים, גם בשכבה הצהובה. אם היא גמורה אצלכם והאריחים הארוכים תואמים, המשיכו.',
   'Some small squares were hard to read, and from step 3 on they matter. Compare, and tap the wrong ones.': 'היה קשה לקרוא כמה ריבועים קטנים, ומשלב 3 הם חשובים. השוו, וגעו בריבועים הלא נכונים.',
   'Some small squares were hard to read. Step 2 needs only the long tiles, but step 4 needs every square: compare, and tap the wrong ones.': 'היה קשה לקרוא כמה ריבועים קטנים. שלב 2 צריך רק את האריחים הארוכים, אבל שלב 4 צריך כל ריבוע: השוו, וגעו בריבועים הלא נכונים.',
+  'Which one is your cube?': 'איזו היא הקובייה שלכם?', 'The photos fit more than one cube.': 'התמונות מתאימות ליותר מקובייה אחת.', 'Some squares were hard to read: you can put them right on the next page.': 'היה קשה לקרוא כמה ריבועים: אפשר לתקן אותם בעמוד הבא.',
   'Orange frames: at least one of these squares is wrong.': 'מסגרות כתומות: לפחות אחד מהריבועים האלה לא נכון.', 'Now all squares fit together.': 'עכשיו כל הריבועים מתאימים.',
   'Compare it with the picture. Is a square wrong? Tap it.': 'השוו אותה לציור. ריבוע לא נכון? געו בו.', 'The right colour': 'הצבע הנכון', 'Put the colours right': 'לתקן את הצבעים', 'Put the colours right, or take new photos.': 'תקנו את הצבעים, או צלמו שוב.',
   'Is this your cube?': 'זו הקובייה שלכם?',
@@ -190,6 +191,7 @@ export const PATTERNS = [
   [/^(\d) more to go\.$/, (_, n) => (n === '1' ? 'עוד תמונה אחת.' : `נשארו עוד ${n} תמונות.`)],
   [/^Reading photo (\d+) of (\d+)…$/, (_, a, b) => `קוראים תמונה ${a} מתוך ${b}…`],
   [/^Photo (\d+): (.*)$/, (t, _, n, rest) => `תמונה ${n}: ${t(rest)}`],
+  [/^Look straight at the (\w+) face, with the (\w+) face at the bottom\. Tap the picture that looks the same\.$/, (_, a, b) => `הסתכלו ישר על הפאה ${FACE[a]}, כשהפאה ${FACE[b]} למטה. לחצו על התמונה שנראית אותו דבר.`], [/^Picture (\d)$/, (_, n) => `תמונה ${n}`],
   [/^Two photos show the (.*?) face, and the (.*?) face is missing\. The middle square tells which face it is\. Remove one and add the other\.$/, (_, a, b) => `יש שתי תמונות של הפאה ${faces(a)}, וחסרה הפאה ${faces(b)}. הריבוע האמצעי מראה איזו פאה זו. הסירו תמונה אחת והוסיפו את החסרה.`],
   [/^(?:Now|(\d+) turns? back)(?:, just after (\S+)|(, the cube you started with))?\.$/, (_, n, m, start) => `${!n ? 'עכשיו' : n === '1' ? 'סיבוב אחד אחורה' : `${n} סיבובים אחורה`}${m ? `, מיד אחרי ${m}` : start ? ', הקובייה שהתחלתם איתה' : ''}.`],
 ];
