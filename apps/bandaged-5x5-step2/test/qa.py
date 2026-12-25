@@ -71,7 +71,7 @@ if PHOTOS:
     real = sorted(glob.glob(os.path.join(PHOTOS, "real", "*")))
     TESTS = {"stickers moved": f"node test/stickers.mjs {PHOTOS}/faces.json 6", **({"page, real photos": "PART=4 " + NODE + "browser.cjs '' " + " ".join(f"{real[-1]}/{k}.jpg" for k in range(1, 7))} if real else {}), **TESTS}
 ALONE = {"all photo sets": f"python3 test/photos.py {PHOTOS} sets"} if PHOTOS else {}      # it uses the whole computer
-NO_TEST = {"site.cjs", "ask.mjs", "ask34.mjs", "real_set.py", "qa.py", "turning.cjs", "hebrew_shots.cjs", "light.mjs", "squares.mjs", "crude_fixes.py"}      # helpers, pictures for the eye, measurements; light.mjs runs in photos.py
+NO_TEST = {"site.cjs", "ask.mjs", "ask34.mjs", "ask5.mjs", "real_set.py", "qa.py", "turning.cjs", "hebrew_shots.cjs", "light.mjs", "squares.mjs", "crude_fixes.py"}      # helpers, pictures for the eye, measurements; light.mjs runs in photos.py
 
 
 def run(a):

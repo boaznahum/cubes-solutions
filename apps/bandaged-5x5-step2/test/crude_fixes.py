@@ -34,11 +34,17 @@ FIX[35] = [("src/draw.js", "ms = k === 2 ? 1300 : 850;", "ms = (k === 2 ? 1300 :
            ("src/app.js", "$('next').onclick = () => { ", "$('next').onclick = () => { if ($('next').dataset.fast) { window.fast = true; voice.stop(); turnOf(false); return; } "),
            ("src/app.js", "  busy = false; put($('pause'), 'Repeat'); turnOf(s.wait);", """  if (window.fast) { if (s.sequence && s.at < s.sequence.length - 1) return go(i + 1); window.fast = false; }
   busy = false; put($('pause'), 'Repeat'); turnOf(s.wait);""")]
+FIRST = "$('first').onclick = () => { const number = s => (s.done ? 9 : s.place?.part || 2), n = number(steps[at]); let i = steps.findIndex(s => number(s) === n); if ((i === at || window.pressed === i && performance.now() - window.when < 2000) && i > 0) i = steps.findIndex(s => number(s) === number(steps[i - 1])); window.pressed = i; window.when = performance.now(); jumped = i; go(i); };\n"
+FIX[37] = [("index.html", 'id="bar"><button id="back">', 'id="bar"><button id="first" aria-label="Start of the step">|◀</button><button id="back">'), ("app.css", "#bar button { padding-inline: .5rem; }", "#bar button { padding-inline: .2rem; min-width: 0; } #bar #first { flex: none; width: 2.7rem; }"),
+           ("src/app.js", "$('skip').onclick = ", FIRST + "$('skip').onclick = ")]
 FIX[26] = FIX[22]
 
 # Changed in a wrong way: the test must still say OPEN
 GO = "if (to) { jumped = to.i; go(to.i); }"
 ROUGH = {
+    "37, never the step before": FIX[37][:2] + [("src/app.js", "$('skip').onclick = ", FIRST.replace("&& i > 0", "&& false") + "$('skip').onclick = ")],
+    "37, always the step before": FIX[37][:2] + [("src/app.js", "$('skip').onclick = ", FIRST.replace("(i === at || ", "(true || ") + "$('skip').onclick = ")],
+    "37, at the wrong end": [("index.html", '</svg></button></nav>', '</svg></button><button id="first" aria-label="Start of the step">|◀</button></nav>')] + FIX[37][1:],
     "35, only to the end of the step": FIX[35][:5] + [("src/app.js", FIX[35][5][1 - 1 + 1], "  window.fast = false;\n" + FIX[35][5][1])],
     "35, not faster": FIX[35][1:],
     "30, inside the step": [("src/app.js", GO, "if (to) go(to.i + 1);")],
