@@ -32,13 +32,14 @@ python3 test/stress.py broken             # is that test strict? Spoiled pages m
 python3 test/photos.py DIR or six photos  # the photo reader (DIR: from tools/bandaged-5x5/video/tap_page_photos.py)
 NODE_PATH=$(npm root -g) node test/browser.cjs [OUTDIR] [six photos]     # the whole page, phone size (PART=1..5: a part)
 NODE_PATH=$(npm root -g) node test/update.cjs [COMMIT]                   # after a push: a browser with the old files still starts, with the cube at the same step
+NODE_PATH=$(npm root -g) node test/live.cjs [URL]                        # the page on the site, after a push: a cube, three reloads, the same step
 NODE_PATH=$(npm root -g) node test/one_voice.cjs [OUTDIR]                # only the recorded voice: the list of clips late, slow, never there, or with holes
 NODE_PATH=$(npm root -g) node test/list.cjs [OUTDIR]                     # seven screen sizes: the newest case is always seen above the buttons
 NODE_PATH=$(npm root -g) node test/turning.cjs SHEET.png [CUBE] [CASE]    # a sheet of pictures: the orange outline while a case is turned (both counted from 0)
 node test/light.mjs [six photos, raw]      # the same photos in other light: warm, cold, dark, bright
 ```
 
-GitHub runs all but the last six after every change of the guide or the app (`.github/workflows/bandaged-5x5-step2-app.yml`).
+GitHub runs all but the last seven after every change of the guide or the app (`.github/workflows/bandaged-5x5-step2-app.yml`).
 
 ## When step 2 changes
 
