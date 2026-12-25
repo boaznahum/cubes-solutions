@@ -23,7 +23,7 @@ Everything needed for one puzzle, from the first look to the videos: the story, 
 [The issues](https://github.com/boaznahum/cubes-solutions/issues), for every cube, guide, app and video. No list anywhere else.
 
 - **Topic:** the title starts with it, "3x3 app: ...", "3x3 guide: ...", and the issue has a label with the same name. If Boaz leaves one out, add it. A new topic gets a new label.
-- **Status:** every open issue has exactly one of the four labels, always (Boaz, 2026-12-25: "#21 has no status"). A GitHub Action (`.github/workflows/issue-status.yml`) gives a new one `not started` and takes that off when it gets another status. Whoever makes an issue looks that it is there.
+- **Status:** every open issue has exactly one of the five labels of this table, always (Boaz, 2026-12-25: "#21 has no status"). A GitHub Action (`.github/workflows/issue-status.yml`) gives a new one `not started` and takes that off when it gets another status. Whoever makes an issue looks that it is there.
 
 | On GitHub | Means |
 |---|---|
@@ -31,10 +31,16 @@ Everything needed for one puzzle, from the first look to the videos: the story, 
 | Open, `in work` | A session works on it, not live |
 | Open, `blocked` | Ready or begun, but hidden from readers or waiting for an answer of Boaz; not live. The last comment says what it waits for |
 | Open, `live: please check` | On the site, and **everyone sees it**; Boaz looks at it |
+| Open, `duplicated to apps` | An issue for all apps: each app has its own copy, nothing more to do here |
 | Closed | Boaz checked it. **Only he closes** |
 
 - **Hidden is not live** (Boaz, 2026-12-25: "You hide feature you cannot label it is live, label it as blocked or something"). What only shows at a special address, on one phone or after a secret step is `blocked`, and Boaz gets a question with buttons at once, not a line in a comment. Before `live: please check`: look at the live page as a new reader, on a phone that has never opened it, at the normal address, and without scrolling to find a button.
 - **`feature`** (Boaz, 2026-12-25): this label too, for something new that the reader gets, or a new way it works. Not for a fault, better words, or a tool of ours. Whoever makes an issue decides it.
+- **"All apps: ..."** (Boaz, 2026-12-25): an issue for every app. The first session that sees it, whatever its cube, does this:
+  1. Look if the copies are there already. If not, put on `all apps` and the status `duplicated to apps`, at once, so that no other session does the same.
+  2. Make a copy for each app in the table "The apps" of [`apps/HOW-TO-MAKE-AN-APP.md`](apps/HOW-TO-MAKE-AN-APP.md): the same title with the app's topic ("3x3 app: ..."), its label, Boaz's words and priority, `feature` if it is one, and "for all apps (#33)".
+  3. Write one comment under the first one with the numbers of the copies, take the labels of single apps and `not started` off it, and tell the sessions of the other apps.
+  4. From then on all work, tests, comments and commits are in the copies. A new comment of Boaz under the first one goes to every copy.
 - **Priority** (Boaz, 2026-12-25): the label `urgent` comes before everything else, no label is normal, `later` only when nothing else is left. The same priority: the lowest number first. Boaz sets it; suggest one, but don't change his. Look at the labels again before you start the next issue.
 - **Commits:** write `#7` in the message, for each issue that the commit is about. Never "Fixes #7", "Closes #7" or "Resolves #7": on `main` they close the issue.
 - **When the fix is on the site:** look at the live page, take `in work` off, put `live: please check` on, and write one short comment: what changed, and where to look.
