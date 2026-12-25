@@ -1,8 +1,8 @@
-"""Everything at once: is there a new version on the site, and is it good?   python3 test/qa.py [--rows ROWS.json] [--photos DIR] [--quick] [--done]
+"""Everything at once: is there a new version on the site, and is it good?   python3 test/qa.py [--photos DIR] [--quick] [--done]
 
 1. Which version is on the site, is it new since the last QA (test/qa_last.json), and is it the one in this checkout? If not: git merge origin/main first.
 2. All tests of this folder, the referee of the simple rules (tools/beginner-3x3/app_test), and on the site itself: live.cjs, comments.cjs, photo_sets.cjs.
---rows    the rows of the Google Sheet "Beginner 3x3 app: comments", as the Sheets tool gives them, in a file: see comments.cjs
+Boaz's comments are the GitHub issues with the label "3x3 app": comments.cjs reads them.
 --photos  the sets of photos, as in the README (DIR/black, DIR/plain, DIR/real). Left out: said at the end, because they must always be read
 --quick   only what looks at the site       --done  write down that this version was tested (test/qa_last.json; commit it)
 Three tests at a time; about two and a half minutes. Exit 1: something is wrong. A comment that is still open is not an error."""
@@ -16,7 +16,7 @@ def option(name):
     return os.path.abspath(sys.argv[sys.argv.index(name) + 1]) if name in sys.argv else None
 
 
-ROWS, PHOTOS = option("--rows"), option("--photos")
+PHOTOS = option("--photos")
 
 
 def git(*a):
@@ -41,7 +41,7 @@ def version():
 
 
 REF, NODE = "../../tools/beginner-3x3/app_test/rules.py", "node test/"
-SITE_TESTS = {"the site on four screens": NODE + "live.cjs", "the comments, on the site": NODE + "comments.cjs live" + (f" {ROWS}" if ROWS else "")}
+SITE_TESTS = {"the site on four screens": NODE + "live.cjs", "the comments, on the site": NODE + "comments.cjs live issues"}
 if PHOTOS:
     SITE_TESTS["the photo sets, on the site"] = f"{NODE}photo_sets.cjs {PHOTOS} live"
 TESTS = {"page, hard cube": "PART=1 " + NODE + "browser.cjs -", "start": NODE + "start.cjs", "arrows": NODE + "arrows.cjs", "Hebrew page": NODE + "hebrew_page.cjs", "page, yellow layer": "PART=2 " + NODE + "browser.cjs -", "page, scrambled": "PART=3 " + NODE + "browser.cjs -",
@@ -86,8 +86,6 @@ if __name__ == "__main__":
     bad = [n for n, c, _ in got if c]
     if not PHOTOS:
         print("NOT TESTED: the photo sets (--photos)")
-    if not ROWS:
-        print("NOT COMPARED: the rows of the sheet (--rows)")
     print("WRONG: " + ", ".join(bad) if bad else "all right" + (", but this checkout is not what is on the site" if other else ""))
     if "--done" in sys.argv and not other:
         json.dump({"version": mark, "date": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"), "main": git("rev-parse", "--short", "origin/main"), "wrong": bad}, open(LAST, "w"), indent=1)
