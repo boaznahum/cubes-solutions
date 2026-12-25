@@ -262,16 +262,26 @@ const WORD = 450, FADE = 1200, LOOK = 1500, GROW = 600, same = (a, b) => JSON.st
 // Pause holds the step where it is: the sentence is said again when the reader goes on
 let paused = false, holds = 0, release = () => {}, gate = Promise.resolve();
 /** Next is on only when the page waits for the reader: the step is over, or they pressed Pause. */
-function turnOf(reader) { const n = $('next'), on = reader && !steps[at].end; n.disabled = !on; n.classList.toggle('calls', on && !paused); }
+function turnOf(reader) { const n = $('next'), on = reader && !steps[at].end; n.disabled = !on; n.classList.toggle('calls', on && !paused); forward(!on && left > 0); }
+// Fast forward (Boaz, issue 34): while a row of moves is played, >> is in the place of Next. A tap plays the rest of the row at three times the speed, without the voice, to its end.
+let left = 0, rush = false, soon = 0;           // left: moves of the row that are still to come
+/** Shows it, or Next. It works after a moment only: who taps Next twice doesn't want it. */
+function forward(there) {
+  const f = $('fast'), was = !f.hidden; $('next').hidden = there; f.hidden = !there; f.className = rush ? 'on' : ''; f.setAttribute('aria-pressed', rush);
+  if (!there || !was) { clearTimeout(soon); f.disabled = true; if (there) soon = setTimeout(() => { f.disabled = false; }, rush ? 0 : 350); }
+}
+function hurry(on) { rush = on; drawing.rate = on ? 3 : 1; }
+$('fast').onclick = () => { if (rush || !left) return; hurry(true); voice.stop(); forward(true); };
 function hold() { paused = true; holds++; gate = new Promise(r => { release = r; }); voice.stop(); $('pause').textContent = T('Go on'); turnOf(true); }
 function free() { paused = false; release(); }
 
 /** Shows step i. One thing after the other: a sentence, then the turn it speaks of, then the next sentence. */
-async function go(i, done = 0) {               // done: turns of this step that the reader has made already
-  free(); at = i; busy = true; keep();
+async function go(i, done = 0, fast = false) {               // done: turns of this step that the reader has made already; fast: the row goes on fast
+  free(); at = i; busy = true; hurry(fast); keep();
   const s = steps[i], mine = ++go.run, on = () => mine === go.run;
-  const speak = async t => { while (true) { await gate; if (!on()) return false; const h = holds, ok = await voice.say([t]); if (!on()) return false; if (ok) return true; if (h === holds) return false; } };
-  const wait = async ms => { for (let t = 0; t < ms; t += 100) { await gate; if (!on()) return false; await pause(100); } await gate; return on(); };
+  left = s.sequence && s.sequence.length > 1 ? s.sequence.length - (s.at || 0) - done : 0;
+  const speak = async t => { while (true) { await gate; if (!on()) return false; if (rush) { $('subtitle').textContent = ''; return true; } const h = holds, ok = await voice.say([t]); if (!on()) return false; if (ok) return true; if (h === holds && !rush) return false; } };
+  const wait = async ms => { for (let t = 0; t < ms && !rush; t += 100) { await gate; if (!on()) return false; await pause(100); } await gate; return on(); };
   let cube = s.cube.copy().turn(s.turn.slice(0, done).join(' ')), acts = s.acts;
   if (done) { let n = 0; acts = acts.slice(acts.findIndex(a => a.move && ++n === done) + 1); }
   drawing.stop(); paint(s); $('pause').textContent = T('Pause'); turnOf(false);
@@ -293,16 +303,18 @@ async function go(i, done = 0) {               // done: turns of this step that 
     drawing.arrows = [];
     if (!(await drawing.play(cube, [a.move], drawn)) || !on()) return;
     cube = cube.copy().turn(a.move); drawn = carried(drawn, a.move); done++;
+    if (left && !--left) { hurry(false); if (!paused) turnOf(false); }                 // the end of the row: as always again
   }
   if (s.together) title(s);
   drawing.arrows = [];
   drawing.show(cube, s.marks);
+  if (rush) { await gate; if (on()) go(i + 1, 0, true); return; }
   if (s.done && !matchMedia('(prefers-reduced-motion: reduce)').matches && !(await drawing.play(cube, ['y2', 'y2']))) return;      // the solved cube shows itself all round
   busy = false; $('pause').textContent = T('Repeat'); turnOf(s.wait);
   if (!s.wait && !s.end) { await pause(500); if (on() && !busy) go(i + 1); }
 }
 go.run = 0;
-function halt() { go.run++; busy = false; free(); voice.stop(); drawing.stop(); const s = steps[at]; paint(s); drawing.matters = matters(s) || null; drawing.arrows = []; drawing.show(s.after, s.marks); $('pause').textContent = T('Repeat'); turnOf(true); }
+function halt() { go.run++; busy = false; left = 0; hurry(false); free(); voice.stop(); drawing.stop(); const s = steps[at]; paint(s); drawing.matters = matters(s) || null; drawing.arrows = []; drawing.show(s.after, s.marks); $('pause').textContent = T('Repeat'); turnOf(true); }
 $('next').onclick = () => { if (at < steps.length - 1) go(at + 1); };
 $('back').onclick = () => { if (at) go(at - 1); };
 /** The start of the next of the six steps, or the solved cube (Boaz, issue 29): {i, s}. Step 4 has two parts; it goes past both. */
@@ -344,7 +356,7 @@ $('lostYes').onclick = () => {
 $('lostPhotos').onclick = () => $('restart').click();
 $('again').onclick = () => { halt(); parts = [first(parts[0].colours, wayNow())]; build(); go(0); $('where').textContent = T('Your cube must look like this, or press New cube.'); };
 $('restart').onclick = () => { halt(); photos = []; look(); screen('photos'); };
-document.onkeydown = e => { if ($('guide').hidden || e.target.closest('button,a')) return; const [on, off] = words.lang === 'he' ? ['ArrowLeft', 'ArrowRight'] : ['ArrowRight', 'ArrowLeft']; if (e.key === on) $('next').click(); if (e.key === off) $('back').click(); if (e.key === ' ') { e.preventDefault(); $('pause').click(); } };
+document.onkeydown = e => { if ($('guide').hidden || e.target.closest('button,a')) return; const [on, off] = words.lang === 'he' ? ['ArrowLeft', 'ArrowRight'] : ['ArrowRight', 'ArrowLeft']; if (e.key === on) $($('next').hidden ? 'fast' : 'next').click(); if (e.key === off) $('back').click(); if (e.key === ' ') { e.preventDefault(); $('pause').click(); } };
 addEventListener('resize', () => { if (!$('check').hidden) checked(); if (!$('guide').hidden && !busy) drawing.show(steps[at].after, steps[at].marks); });
 
 // the language: a button on the first screen, and one beside the speaker while guiding (the step is said again), for the page and its voice. For everyone since 2026-12-25 (Boaz)

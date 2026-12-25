@@ -67,12 +67,15 @@ export class Drawing {
     for (const [t, p] of [['left', [-1.5 - OUT, 1.86, -.36]], ['back', [-.36, 1.86, -1.5 - OUT]], ['front', [-2.2, -2.52, 1.5]], ['right', [1.5, -2.52, -2.2]], ['bottom', [2.75, -1.5 - OUT, .55]]]) g.fillText(T(t), ...this.at(p));
   }
   stop() { this.run++; }
+  rate = 1;                                                           // 3: everything that moves goes three times as fast, also what has begun
+  /** How much of ms is over, 0 to 1. */
+  clock(ms) { let f = 0, t = performance.now(); return () => { const now = performance.now(); f = Math.min(1, f + (now - t) * this.rate / ms); t = now; return f; }; }
 
   /** Arrows that say what the algorithm will do (the kinds in arrows.js) grow on the cube; they stay until this.arrows is emptied. */
   async grow(cube, marks, list, ms) {
-    const run = ++this.run, t0 = performance.now(), all = drawn(list);
+    const run = ++this.run, over = this.clock(ms), all = drawn(list);
     for (let f = 0; f < 1;) {
-      f = Math.min(1, (performance.now() - t0) / ms); const e = 1 - (1 - f) ** 3;
+      f = over(); const e = 1 - (1 - f) ** 3;
       this.arrows = all.map(a => ({ ...a, pts: part(a, Math.max(6, Math.round(a.pts.length * e))) }));
       this.show(cube, marks); await frameTime(); if (run !== this.run) return false;
     }
@@ -81,10 +84,10 @@ export class Drawing {
 
   /** From the outlines `old` to the outlines `now`: slowly, what is in both stays. Resolves true at the end. */
   async fade(cube, old, now, ms) {
-    const run = ++this.run, t0 = performance.now(), not = l => { const has = new Set(l.map(m => m.at + m.colour)); return m => !has.has(m.at + m.colour); };
+    const run = ++this.run, over = this.clock(ms), not = l => { const has = new Set(l.map(m => m.at + m.colour)); return m => !has.has(m.at + m.colour); };
     const go = old.filter(not(now)), stay = old.filter(m => !go.includes(m)), come = now.filter(not(old));
     for (let f = 0; f < 1;) {
-      f = Math.min(1, (performance.now() - t0) / ms);
+      f = over();
       this.show(cube, [...stay, ...go.map(m => ({ ...m, alpha: 1 - f })), ...come.map(m => ({ ...m, alpha: f }))]);
       await frameTime();
       if (run !== this.run) return false;
@@ -97,9 +100,9 @@ export class Drawing {
     const run = ++this.run;
     let c = cube.copy();
     for (const m of moves) {
-      const [axis, layers, k] = spec(m), angle = quarters(m) * Math.PI / 2, ms = (k === 2 ? 1300 : 850) / speed, t0 = performance.now();
+      const [axis, layers, k] = spec(m), angle = quarters(m) * Math.PI / 2, over = this.clock((k === 2 ? 1300 : 850) / speed);
       while (true) {
-        const f = Math.min(1, (performance.now() - t0) / ms);
+        const f = over();
         if (run !== this.run) return false;
         this.show(c, marks.map(x => (goes(x, m) ? x : { ...x, still: true })), { axis, layers, angle: angle * (f * f * (3 - 2 * f)) });
         if (f === 1) break;
@@ -107,7 +110,7 @@ export class Drawing {
       }
       c = c.copy().turn(m); marks = carried(marks, m);
       this.show(c, marks);
-      await new Promise(r => setTimeout(r, 260));
+      await new Promise(r => setTimeout(r, 260 / this.rate));
       if (run !== this.run) return false;
     }
     return true;

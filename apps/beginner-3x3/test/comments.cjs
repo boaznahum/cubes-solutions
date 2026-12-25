@@ -2,7 +2,7 @@
 // One test for each issue, by its number, in TESTS. It looks at what the app does, not at how it is built. It says FIXED or OPEN; that an issue is open is not an error.
 // issues: also compares with GitHub (gh api): an issue that has no test yet, or no status label, or whose title was changed; one that is closed or "live: please check" and isn't fixed (exit 1
 // for each of these); one that is fixed and has no label yet, or no topic; and what Boaz wrote last, to be read. Only his issues count: the repository is public.
-const { execFileSync } = require('child_process'), { open, ready, next } = require('./site.cjs'), args = process.argv.slice(2), github = args.includes('issues'), only = args.filter(a => /^\d+$/.test(a)), address = args.find(a => a !== 'issues' && !only.includes(a));
+const { execFileSync } = require('child_process'), { devices } = require('playwright'), { open, ready, next } = require('./site.cjs'), args = process.argv.slice(2), github = args.includes('issues'), only = args.filter(a => /^\d+$/.test(a)), address = args.find(a => a !== 'issues' && !only.includes(a));
 const REPO = 'repos/boaznahum/cubes-solutions', BOAZ = 'boaznahum', TOPIC = '3x3 app', LIVE = 'live: please check', STATUS = ['not started', 'in work', 'blocked', LIVE], api = q => JSON.parse(execFileSync('gh', ['api', `${REPO}/${q}`], { encoding: 'utf8', maxBuffer: 1e8 }));
 
 /** Every step of many cubes, in both ways: made by the page's own files. Runs in the page. {way, stage, title, turn, say: [...], top: the colour on top, moves: [{move, arrows}], before, after: outlines} */
@@ -140,7 +140,7 @@ const TESTS = {
   } },
   34: { says: 'fast play sequences', test: async ({ page }) => {      // both ways: at the start of a row of moves, instead of Next there is fast forward: the rest of the row at three times the speed, silent, to the end of the row and no further
     const at = async way => {
-      const p = await page(); await ready(p, 5); if (way === 'advanced') await p.click('[data-way=advanced]');
+      const p = await page('', { ...devices['iPhone 13'], deviceScaleFactor: 1 }); /* without a graphics chip a sharp picture takes 0.1 s: that is no speed of the app */ await ready(p, 5); if (way === 'advanced') await p.click('[data-way=advanced]');
       const row = () => p.evaluate(() => { const l = [...document.querySelectorAll('#title span')]; return l.length > 2 && l[0].className === 'now' ? l.length : 0; }); let turns = 0; for (let k = 0; k < 60 && !(turns = await row()); k++) await next(p); return [p, turns];
     };
     const usual = async way => { const [p] = await at(way); return p.evaluate(async () => { const title = () => document.getElementById('title').textContent.trim(), was = title(), t0 = performance.now(), n = document.getElementById('next'); while (title() === was && performance.now() - t0 < 30000) { if (!n.disabled && !/fast|>>|»|⏩/i.test(`${n.getAttribute('aria-label') || ''} ${n.textContent}`)) n.click(); await new Promise(r => setTimeout(r, 10)); } return performance.now() - t0; }); };      /* the same row without fast forward, with Next at once */

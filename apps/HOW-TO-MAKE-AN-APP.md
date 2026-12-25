@@ -66,7 +66,7 @@ Boaz, 2026-12-25: one common page "with all features", instructions, "issues his
 | Advanced starts from what is done already; the beginner always at the same place | yes | yes |
 | How much of the step is done, "0 of 4 done" | yes | no: it says how many tiles are not in place yet |
 | Grey: what doesn't matter yet | yes | #24 |
-| While a sequence is played, ">>" stands where Next is: a tap plays the rest of the sequence at three times the speed, without the voice, to its end, also over several screens (#33, #34, #35) | #34 | #35 |
+| While a sequence is played, ">>" stands where Next is: a tap plays the rest of the sequence at three times the speed, without the voice, to its end, also over several screens (#33, #34, #35) | yes | #35 |
 | "I'm lost", "Start again", "New cube" at the top | yes | yes |
 | The line at the top says which step it is, and is never cut on a phone (#28) | yes | yes |
 | Orange outline on the piece that moves, from the first turn to the last; every piece that changes places has one (#3) | yes | yes |
