@@ -269,6 +269,7 @@ const TESTS = {
   } },
   49: { says: '"Advanced" in the middle of step 5 or 6 shows another cube', test: ({ page }) => ways(page, (cube, had) => had.includes(cube), 'a cube that the reader never had', [[19, 2], [19, 3], [19, 5]], /corner places/) },
   56: { says: '"Advanced" or "Step by step" in the middle of a case goes back to an older cube', test: ({ page }) => ways(page, (cube, had) => cube === had.at(-1), 'not the cube in the hand') },
+  59: { says: 'when the photos fit more than one cube, ask for the yellow and blue layout', test: s => TESTS[53].test(s) },      // four at the most here, so all of them at once: the second half of 53
 };
 /** The other way, tapped again and again on the way through two ready cubes (steps 5 and 6): is the cube on the page then right? */
 async function ways(page, right, what, cubes = [[19, 3], [20, 4]], from = null) {      // from: the first tap is there; the white cross before it has other turns in the two ways
