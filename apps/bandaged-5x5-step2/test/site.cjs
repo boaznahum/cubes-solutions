@@ -82,7 +82,7 @@ exports.done = c => {
 /** Adds the photos; what the page says then, and whether it lets the reader start. */
 exports.shown = async (p, photos) => {
   await p.setInputFiles('#files', photos); await exports.readAll(p, 6);
-  return p.evaluate(() => { const at = ['photos', 'check'].map(x => document.getElementById(x)).find(x => x && !x.hidden) || document.querySelector('main'), yes = document.getElementById('yes'); return { screen: at.id, text: at.innerText.replace(/\s+/g, ' '), says: [...document.querySelectorAll('[role=alert]')].map(x => (x.offsetParent ? x.textContent : '')).join(' ').trim(), start: at.id === 'check' && !yes.hidden && !yes.disabled }; });
+  return p.evaluate(() => { const at = ['photos', 'which', 'check'].map(x => document.getElementById(x)).find(x => x && !x.hidden) || document.querySelector('main'), yes = document.getElementById('yes'); return { screen: at.id, text: at.innerText.replace(/\s+/g, ' '), says: [...document.querySelectorAll('[role=alert]')].map(x => (x.offsetParent ? x.textContent : '')).join(' ').trim(), start: at.id === 'check' && !yes.hidden && !yes.disabled }; });
 };
 /** Waits until n photos are read. */
 exports.readAll = async (p, n) => { await p.waitForFunction(n => document.querySelectorAll('#thumbs button').length === n && !/^Reading/.test(document.getElementById('problem').textContent), n, { timeout: 90000 }); await p.waitForTimeout(400); };

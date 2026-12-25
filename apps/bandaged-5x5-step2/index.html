@@ -7,7 +7,7 @@
 <meta name="description" content="Photograph your bandaged 5x5 and be guided through steps 2 to 6, move by move, with voice and pictures.">
 <link rel="icon" href="../../guides/bandaged-5x5/img/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../guides/assets/style.css">
-<link rel="stylesheet" href="app.css?v=f9f6de6f">
+<link rel="stylesheet" href="app.css?v=813ceb5d">
 <script>
 // Hebrew is known before anything is drawn. The button עברית / English changes it, and the choice is kept; ?lang=he opens the page in Hebrew
 { let l = new URLSearchParams(location.search).get('lang'); try { l = l || localStorage.getItem('bandaged-step2-lang'); } catch { /* private window */ } if (l === 'he') { document.documentElement.lang = 'he'; document.documentElement.dir = 'rtl'; } }
@@ -51,6 +51,15 @@
     <h2>Put the four dots on the corners of the face</h2>
     <canvas id="big"></canvas>
     <div class="row"><button id="remove">Remove photo</button><button id="cornersOk" class="go">Done</button></div>
+  </section>
+
+  <section id="which" hidden>
+    <h2>Which one is your cube?</h2>
+    <p>The photos fit more than one cube.</p>
+    <p id="whichHow"></p>
+    <div id="faces"></div>
+    <p id="whichWrong">Some squares were hard to read: you can put them right on the next page.</p>
+    <div class="row"><button id="whichBack">Back to the photos</button></div>
   </section>
 
   <section id="check" hidden>
