@@ -255,7 +255,7 @@ const TESTS = {
   53: { says: 'right photos, but the yellow face is put on turned, and step 6 stops', test: async ({ page }) => {      // the first ready cube, the photo of its yellow face taken four ways round: always the same cube
     const spin = k => (k % 5) * 5 + 4 - Math.floor(k / 5), out = await Promise.all([0, 1, 2, 3].map(async n => {
       const p = await page('', devices['iPhone 13'], 1), { colours, faces } = await facesOf(p, 0); for (let i = 0; i < n; i++) { const o = []; [...faces[0].letters].forEach((x, k) => { o[spin(k)] = x; }); faces[0] = { ...faces[0], letters: o.join('') }; }
-      await shown(p, await photosOf(p, faces)); await p.click('#yes'); await p.waitForSelector('#guide:not([hidden])'); const off = count((await kept(p)).colours, colours); return { n, off, errors: p.errors }; }));
+      await shown(p, await photosOf(p, faces)); if (!(await p.locator('#yes').isVisible())) return { n, off: 0, errors: ['the page does not go on to "Is this your cube?", but only one cube fits'] }; await p.click('#yes'); await p.waitForSelector('#guide:not([hidden])'); const off = count((await kept(p)).colours, colours); return { n, off, errors: p.errors }; }));
     const bad = out.filter(x => x.off || x.errors.length); if (bad.length) return [false, bad.map(x => `the photo turned ${x.n * 90} degrees: ${x.off} squares are not as on the cube ${x.errors.join(' ')}`).join('; ')];
     // the whole edge of the yellow face is yellow (steps 3 and 4): the photos fit four cubes. The page asks "Which one is your cube?", the right one is there once, and a tap leads on with it (Boaz, 2026-12-25)
     const wrong = [], asks = await Promise.all([1, 2].map(async n => {
