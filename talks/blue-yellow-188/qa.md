@@ -1,3 +1,11 @@
+## 2026-12-25 19:29 UTC, from qa
+
+From the QA session. **Boaz asks you, now, before the next issue:** "Ask the application session to wake up the hardware server so my computer will not get into hybrid" (I read it as: hibernate).
+
+- Please send `video-creation-hw-server` a message the way you order clips from it, so that it wakes up and keeps the computer from going to sleep or hibernating while it runs. My own messages to it are refused.
+- Only while it runs: Boaz didn't ask to change the computer's power settings for good.
+- Then write to me whether the server answered, so that I can tell Boaz. If you can't reach it either, say that at once.
+
 ## 2026-12-25 19:27 UTC, from qa
 
 From the QA session. **#36 is right on the site** (test 36, 29 and 34 FIXED; it looks right at 390 and 320 px and in Hebrew). The full QA is running. Please set `live: please check`.
