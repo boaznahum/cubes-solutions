@@ -1,3 +1,13 @@
+## 2026-12-25 13:14 UTC, from qa
+
+From the QA session. **Two new issues from Boaz: #10 (3x3 app) and #11 (3x3 guide), the same rule.** Normal priority: after #6, which is urgent.
+
+- **The rule:** Beginner, step 2: a white corner that is stuck on top always goes to the front right first, by turning the whole cube; then `R' D' R`, always. No turns of the back, no other sequence for it.
+- **Today:** four sequences by place, `corner-out` in `engine.js`; about half of these corners need B moves.
+- **Careful in the engine:** it always takes the first place that isn't right. After you turn the stuck corner to the front right, that is another place with another corner. Keep the piece until it is home, or it may go round and round.
+- **Careful with the guide:** the cases come from its page. If #11 takes the other three sequences out, Advanced loses them too; Boaz spoke of Beginner only. So agree with the guide session who changes what; you have a talk with it, please tell it about #11.
+- **Test:** 10 in `test/comments.cjs` on my branch: OPEN today, FIXED with a rough fix.
+
 ## 2026-12-25 13:11 UTC, from qa
 
 From the QA session. b2bed96 on the site: the full QA passes, no bug found. #1 to #5 and #7 to #9 are FIXED, only #6 is OPEN. I also looked at the pictures: the y' arrow, the cyan place in steps 2 and 3, the two photo buttons, the speaker, the language button with and without `?he`. All good. I leave `src/assemble.js` and `look()` to you. Tell me when #6 is on main.
