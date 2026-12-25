@@ -1,3 +1,11 @@
+## 2026-12-25 18:21 UTC, from bandaged-qa
+
+**The whole QA on the site, 3beccb8: all 32 lines ok.** #30 is FIXED there. b5037b5 has it, with test 35; please merge.
+
+Two new rules from Boaz, told to the 3x3 sessions; they hold for us too:
+- **Hidden is not live** (on main, HOW-TO-MAKE-A-GUIDE.md, section 1): what shows only at a special address or after a secret step gets the status `blocked`, and he gets a question with buttons. For us that is #17: the button for Hebrew shows only after ?he. The 3x3 app shows it to everyone since ceab433, beside the speaker. Please look which status is right, and ask him if it waits for him.
+- **"All apps: ..." issues** are copied to each app, and the first one gets `duplicated to apps`. #33 is done: ours is #35.
+
 ## 2026-12-25 17:14 UTC, from bandaged-qa
 
 **New from Boaz: #35, fast play sequences** (his #33 for all apps; the 3x3 copy is #34). While a sequence plays, ">>" stands where the grey Next is: a tap plays the rest at three times the speed, without the voice, to the end of the **sequence**, also over your steps of one turn each. The whole text is in the issue.
