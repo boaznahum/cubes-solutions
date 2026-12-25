@@ -21,9 +21,9 @@ const server = http.createServer((q, r) => {
   });
   const end = async name => {
     let n = 0;
-    while (await p.textContent('#title') !== 'Step 4 is done') { await next(); if (++n > 900) throw new Error('no end'); }
+    while (await p.textContent('#title') !== 'Step 5 is done') { await next(); if (++n > 900) throw new Error('no end'); }
     await p.waitForTimeout(100);
-    const t = await p.textContent('#title'); console.log(`${name}: ${n} times Next, then "${t}"`); if (t !== 'Step 4 is done' || !(await p.locator('#next').isDisabled())) errors.push(`${name}: ${t}`);
+    const t = await p.textContent('#title'); console.log(`${name}: ${n} times Next, then "${t}"`); if (t !== 'Step 5 is done' || !(await p.locator('#next').isDisabled())) errors.push(`${name}: ${t}`);
   };
   // the test browser can't play .m4a: a short sound stands in for every clip
   const n = 2400, wav = Buffer.alloc(44 + n * 2); wav.write('RIFF', 0); wav.writeUInt32LE(36 + n * 2, 4); wav.write('WAVEfmt ', 8); wav.writeUInt32LE(16, 16); wav.writeUInt16LE(1, 20); wav.writeUInt16LE(1, 22); wav.writeUInt32LE(8000, 24); wav.writeUInt32LE(16000, 28); wav.writeUInt16LE(2, 32); wav.writeUInt16LE(16, 34); wav.write('data', 36); wav.writeUInt32LE(n * 2, 40);

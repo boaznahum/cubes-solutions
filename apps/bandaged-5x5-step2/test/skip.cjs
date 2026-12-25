@@ -1,4 +1,4 @@
-// The button straight to the next step of the guide (issue 30): from anywhere in a step, at once, to the start of the next one, in both ways; from step 4 to the end.   (after the beginner 3x3 app's)
+// The button straight to the next step of the guide (issue 30): from anywhere in a step, at once, to the start of the next one, in both ways; from step 5 to the end.   (after the beginner 3x3 app's)
 // It is a symbol right beside Next (issue 29). And does the line at the top fit, on every screen of every ready cube?
 //   NODE_PATH=$(npm root -g) node test/skip.cjs [OUTDIR]      OUTDIR: for pictures
 const path = require('path'), { devices } = require('playwright'), { open, ready, next } = require('./site.cjs'), out = process.argv[2];
@@ -9,7 +9,7 @@ const LOOKS = [['learn', '', devices['iPhone 13']], ['quick', '?he', devices['iP
     const p = await site.page(query, look), name = `${way} ${query}`, shot = n => out && p.screenshot({ path: path.join(out, `skip-${way}${query.slice(1)}-${n}.png`) }), wrong = new Set(), seen = [];
     if (query === '?he') { await p.click('.crumb .lang'); await p.waitForTimeout(300); }
     await ready(p, 0); await p.waitForTimeout(200); await p.click(`[data-way=${way}]`); await next(p); await next(p);
-    const state = () => p.evaluate(() => { const $ = i => document.getElementById(i), n = $('next').getBoundingClientRect(), s = $('skip').getBoundingClientRect(); return { at: JSON.parse(localStorage.getItem('bandaged-step2')).at, step: +(/^\D*(3|4)(?=:)/.exec($('where').textContent) || [0, 2])[1], title: $('title').textContent, list: $('lines').textContent, button: $('skip').hidden ? '' : $('skip').getAttribute('aria-label'), over: Math.min(s.width, s.height) < 40 || Math.abs(s.top - n.top) > 2 || Math.max(s.left - n.right, n.left - s.right) > 24 || Math.max(s.left - n.right, n.left - s.right) < 4 || [...$('bar').children].some(b => b.scrollWidth > b.clientWidth), place: Math.round(n.left), wide: document.documentElement.scrollWidth > innerWidth, bar: $('bar').getBoundingClientRect().bottom <= innerHeight + 1 }; });
+    const state = () => p.evaluate(() => { const $ = i => document.getElementById(i), n = $('next').getBoundingClientRect(), s = $('skip').getBoundingClientRect(); return { at: JSON.parse(localStorage.getItem('bandaged-step2')).at, step: +(/^\D*(3|4|5)(?=:)/.exec($('where').textContent) || [0, 2])[1], title: $('title').textContent, list: $('lines').textContent, button: $('skip').hidden ? '' : $('skip').getAttribute('aria-label'), over: Math.min(s.width, s.height) < 40 || Math.abs(s.top - n.top) > 2 || Math.max(s.left - n.right, n.left - s.right) > 24 || Math.max(s.left - n.right, n.left - s.right) < 4 || [...$('bar').children].some(b => b.scrollWidth > b.clientWidth), place: Math.round(n.left), wide: document.documentElement.scrollWidth > innerWidth, bar: $('bar').getBoundingClientRect().bottom <= innerHeight + 1 }; });
     const says = s => /must look like this now|צריכה להיראות עכשיו/.test(s.list);
     for (let k = 0; k < 6; k++) {
       const was = await state(); if (!was.button) break; if (was.over || was.wide || !was.bar) wrong.add(`the bar is not right: ${JSON.stringify(was)}`); if (!/(skip to|לדלג ל)/i.test(was.button)) wrong.add('it has no name'); if (says(was)) wrong.add('it says how the cube must look without a jump');
@@ -20,7 +20,7 @@ const LOOKS = [['learn', '', devices['iPhone 13']], ['quick', '?he', devices['iP
       await next(p); await next(p); const on = await state(); await p.reload(); await p.waitForSelector('#guide:not([hidden])'); await p.waitForTimeout(300); if ((await state()).at !== on.at) wrong.add('a reload loses the place');
     }
     const errors = p.errors.filter(e => !/voice\/he\/index\.json/.test(e));      // there are no Hebrew clips yet
-    ok(seen.join() === '3,4,end' && !wrong.size && !errors.length, `${name}: to ${seen.join(', ')} ${[...wrong].join('; ')} ${errors}`);
+    ok(seen.join() === '3,4,5,end' && !wrong.size && !errors.length, `${name}: to ${seen.join(', ')} ${[...wrong].join('; ')} ${errors}`);
     // every text that this line can have
     const cut = await p.evaluate(async () => {
       const load = f => import(new URL('src/' + f, location.href.split(/[?#]/)[0]).href), { script } = await load('guide.js'), { ready } = await load('bank.js'), { readPage } = await load('page.js'), { show } = await load('words.js'), w = document.getElementById('where');

@@ -19,13 +19,13 @@ const screen = name => { if (['photos', 'library'].includes(name)) address(''); 
 const say = t => { put($('notice'), t); $('notice').hidden = !t; };
 
 // ---- the guide's page: the only place the cases come from
-let cases = null, later = null;                                   // step 2; steps 3 and 4 (null: the app stops after step 2)
+let cases = null, later = null;                                   // step 2; steps 3 to 5 (null: the app stops after step 2)
 const file = name => fetch('../../guides/bandaged-5x5/' + name, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(r.status); return r.text(); });
-const page = Promise.all([file('index.html'), file('algs.json').catch(() => '')]).then(([html, algs]) => {
+const page = Promise.all([file('index.html'), file('algs.json').catch(() => ''), file('../beginner-3x3/index.html').catch(() => '')]).then(([html, algs, three]) => {
   const p = readPage(html);
-  try { later = readLater(html, JSON.parse(algs)); } catch { say('Steps 3 and 4 could not be read from the guide. This page stops after step 2.'); }
+  try { later = readLater(html, JSON.parse(algs), three || null); if (!three) throw new Error('no 3x3'); } catch { if (!later) try { later = readLater(html, JSON.parse(algs)); } catch { /* step 2 only */ } say(later ? 'Step 5 could not be read from the guide. This page stops after step 4.' : 'Steps 3 and 4 could not be read from the guide. This page stops after step 2.'); }
   cases = p.cases;
-  if (mark(p.recipe) !== KNOWN || later && [3, 4].some(n => mark(later.words[n]) !== KNOWN34[n])) say('The recipe in the guide has changed. This page may not follow it yet.');
+  if (mark(p.recipe) !== KNOWN || later && Object.keys(later.words).some(n => mark(later.words[n]) !== KNOWN34[n])) say('The recipe in the guide has changed. This page may not follow it yet.');
 }).catch(() => say('The guide could not be read. Check your connection and open the page again.'));
 
 // ---- 1. photos
@@ -192,19 +192,19 @@ function naming(box, { k, name, own, saved }) {
 $('mine').onclick = library;
 $('mineBack').onclick = () => screen('photos');
 
-const PARTS = { 2: 'Step 2: the long tiles up', 3: SAY.part[3].slice(0, -1), 4: SAY.part[4].slice(0, -1) };
+const PARTS = { 2: 'Step 2: the long tiles up', 3: SAY.part[3].slice(0, -1), 4: SAY.part[4].slice(0, -1), 5: SAY.part[5].slice(0, -1) }, STAGE = { middle: 'Step 5: the middle layer', up: 'Step 5: the white cross', sides: 'Step 5: the side colours', places: 'Step 5: corner places', twist: 'Step 5: turn the corners' };
 /** The line at the top: the step (3 and 4), or the colour, and the case that fits (told: it has been said) or the hold. Short: it is one row, also on a small phone. */
 function where(s, told) {
   const w = $('where'), p = s.place;
   w.replaceChildren(); delete w.dataset.en;
-  if (p && p.part) w.append(show(PARTS[p.part]));                            // the case's name is in the list: it doesn't fit here
+  if (p && p.part) w.append(show(STAGE[p.stage] || PARTS[p.part]));                            // the case's name is in the list: it doesn't fit here
   else if (p) { const b = document.createElement('b'); b.className = p.colour; b.textContent = show(p.colour); w.append(b, ' ', show(p.number && told ? `Case ${p.number}` : `Face ${p.side + 1} of 4 · Dw ${p.dw + 1} of 4`)); }
 }
 function paint(s, told = true) {
   document.querySelectorAll('[data-way]').forEach(b => b.setAttribute('aria-pressed', b.dataset.way === way));
   const p = s.place;
   where(s, told);
-  title(s);
+  title(s); drawing.pale = s.pale || null;
   $('lines').replaceChildren(...s.lines.map(l => { const li = document.createElement('li'), text = show(l.text), name = p && /^(Case|מקרה) \d+/.exec(text); if (name) { const e = document.createElement('span'); e.className = 'c-' + p.colour; e.textContent = name[0]; li.append(e, text.slice(name[0].length)); } else li.textContent = text; if (l.ok !== undefined) li.dataset.ok = l.ok; if (l.small) li.className = 'small'; if (l.head) li.className = 'head'; return li; }));
   if (at === jumped) { const li = document.createElement('li'); li.className = 'head'; li.textContent = show('Your cube must look like this now.'); $('lines').append(li); }
   const to = ahead(), n = to && !to.s.done && to.s.place.part; $('skip').hidden = $('skip').disabled = !to;
@@ -213,7 +213,7 @@ function paint(s, told = true) {
   s.lines.forEach((l, i) => { const li = $('lines').children[i]; if (l.marks) { const b = document.createElement('button'); b.className = 'case'; b.append(...li.childNodes); b.onclick = () => { halt(); outlines(s, i); drawing.flash(s.after, l.marks, l.why, Promise.resolve()); }; li.replaceChildren(b); } });
   const m = $('more'); m.replaceChildren();
   if (p && p.number && told) { const a = document.createElement('a'); a.href = `../../guides/bandaged-5x5/#step2-p${p.number}`; a.target = '_blank'; a.textContent = show(`Case ${p.number} in the guide`); m.append(a); }
-  const next = s.done ? (s.part ? 5 : 3) : 0;
+  const next = s.done ? (s.part || 2) + 1 : 0;
   if (next || p && p.part) { const a = document.createElement('a'); a.href = `../../guides/bandaged-5x5/#step${next || p.part}`; a.textContent = show(next ? `Go on with step ${next} in the guide` : `Step ${p.part} in the guide`); if (!next) a.target = '_blank'; m.append(a); }
   if (s.mend) { const li = document.createElement('li'), b = document.createElement('button'); b.id = 'mend'; b.textContent = show('Put the colours right'); b.onclick = () => { halt(); check(s.after, start); }; li.append(b); $('lines').append(li); }
   $('back').disabled = !at;
@@ -257,7 +257,7 @@ async function go(i, done = 0) {               // done: turns of this step that 
   box.scrollTop = 0; edges();
   let tiles = (s.tiles || (s.tile ? [s.tile] : [])).map(t => s.turn.slice(0, done).reduce((l, m) => moved(l, m), t));      // the moves of a case: the orange outline stays on the tile
   const orange = () => tiles.map(place => ({ place, colour: 'orange' }));
-  let drawn = tiles.length ? orange() : done < moves || s.acts.some(a => a.marks) ? [] : open;   // the outlines that are on the cube now
+  let drawn = s.before && !done ? s.before : tiles.length ? orange() : done < moves || s.acts.some(a => a.marks) ? [] : open;   // the outlines that are on the cube now
   drawing.show(cube, drawn);
   // a sentence, and while it is said the outlines fade in
   const point = async (text, marks) => { const [said, there] = await Promise.all([speak([text]), wait(WORD).then(ok => ok && drawing.fade(cube, drawn, marks, FADE))]); drawn = marks; return said && there; };
@@ -311,7 +311,7 @@ function compare(k) {
   back = k;
   const { step, done, cube } = past[k], last = done ? steps[step].turn[done - 1] : null;
   screen('lost');
-  put($('lostHold'), `The yellow face on top, the ${NAMES[cube.colours.F33]} face in front.`);
+  put($('lostHold'), `The ${NAMES[cube.colours.U33]} face on top, the ${NAMES[cube.colours.F33]} face in front.`);
   put($('lostWhen'), `${k ? `${k} turn${k > 1 ? 's' : ''} back` : 'Now'}${last ? `, just after ${last}` : k === past.length - 1 ? ', the cube you started with' : ''}.`);
   $('lostNo').disabled = k === past.length - 1;
   new Drawing($('lostCube')).show(cube);

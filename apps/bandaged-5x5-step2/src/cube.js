@@ -92,3 +92,9 @@ export class Cube {
   }
 }
 export const UP = [...'FRBL'].flatMap(f => ['2', '4'].map(c => `${f}1${c} ${f}2${c}`));
+// The big 3x3 of step 5: its corners, edge middles and centres, named by their faces. spot('UFR', 'U') = 'U55'
+const SPOT = {}, ofFaces = (faces, face) => [...faces].sort().join('') + face;
+for (const id of CELLS) if (['corner', 'midge', 'centre'].includes(kind(id))) SPOT[ofFaces(pieceOf(id).map(x => x[0]), id[0])] = id;
+export const spot = (at, face) => SPOT[ofFaces(at, face)];
+/** Is this square one of the big 3x3's? */
+export const big = id => ['corner', 'midge', 'centre'].includes(kind(id));

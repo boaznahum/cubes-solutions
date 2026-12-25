@@ -3,6 +3,8 @@
 // The reader is spoken to in the plural (הסתכלו), so that it fits everyone and the voice can't choose a wrong form of "your".
 // A new or changed English text needs its Hebrew here: test/hebrew.mjs finds what is missing.
 
+import { EXACT5, PATTERNS5 } from './he5.js';
+
 const FACE = { blue: 'הכחולה', red: 'האדומה', green: 'הירוקה', orange: 'הכתומה', yellow: 'הצהובה', white: 'הלבנה' };
 const CASES = { green: 'הירוקים', blue: 'הכחולים', grey: 'האפורים' }, CHIP = { green: 'ירוק', blue: 'כחול', grey: 'אפור' };
 const N = [, 'אחד', 'שניים', 'שלושה', 'ארבעה', 'חמישה', 'שישה', 'שבעה', 'שמונה'], OF = n => (n === 2 ? 'שני' : N[n]);     // two tiles: שני אריחים
@@ -83,7 +85,7 @@ export const EXACT = {
   'All long tiles are home. Step 3 is done.': 'כל האריחים הארוכים בבית. שלב 3 הסתיים.', 'The whole yellow side is done. Step 4 is done.': 'כל הצד הצהוב גמור. שלב 4 הסתיים.',
   'Some small squares were not read right. Press Put the colours right.': 'כמה ריבועים קטנים לא נקראו נכון. לחצו על לתקן את הצבעים.',
   'Some squares are not right': 'כמה ריבועים לא נכונים',
-  'Step 3 is done': 'שלב 3 הסתיים', 'Step 4 is done': 'שלב 4 הסתיים', 'All 8 long tiles are home.': 'כל 8 האריחים הארוכים בבית.', 'The yellow side is done.': 'הצד הצהוב גמור.', 'Orange: the piece. Cyan: where it goes.': 'כתום: החלק. תכלת: לאן הוא עובר.',
+  'Step 3 is done': 'שלב 3 הסתיים', 'Step 4 is done': 'שלב 4 הסתיים', 'Step 5 is done': 'שלב 5 הסתיים', 'All 8 long tiles are home.': 'כל 8 האריחים הארוכים בבית.', 'The yellow side is done.': 'הצד הצהוב גמור.', 'Orange: the piece. Cyan: where it goes.': 'כתום: החלק. תכלת: לאן הוא עובר.',
   // headings and the list
   'Your cube': 'הקובייה שלכם', 'The cube you chose': 'הקובייה שבחרתם', 'No case fits': 'שום מקרה לא מתאים',
   '1 tile not in place yet': 'אריח אחד עוד לא במקום',
@@ -136,14 +138,15 @@ export const EXACT = {
   'All eight tiles to place': 'כל שמונת האריחים', 'All eight tiles, the long way': 'כל שמונת האריחים, הדרך הארוכה', 'The rarest: case 11': 'הנדירה ביותר: מקרה 11', 'All eight tiles, and case 11': 'כל שמונת האריחים, וגם מקרה 11',
   'The hardest: ten cases, three of them blue': 'הקשה ביותר: עשרה מקרים, שלושה מהם כחולים',
   'Step 3: one swap, then step 4': 'שלב 3: החלפה אחת, ואז שלב 4', 'Step 3: two swaps at once, then two more': 'שלב 3: שתי החלפות בבת אחת, ואז עוד שתיים', 'Step 3: four times': 'שלב 3: ארבע פעמים', 'Step 4: only three pieces': 'שלב 4: רק שלושה חלקים', 'Step 4: all seven cases': 'שלב 4: כל שבעת המקרים',
-  ...TITLES, ...Object.fromEntries(Object.entries(TITLES).map(([a, b]) => [a + '.', b + '.'])),
+  ...EXACT5, ...TITLES, ...Object.fromEntries(Object.entries(TITLES).map(([a, b]) => [a + '.', b + '.'])),
 };
 
 const WHERE = { top: 'למעלה', bottom: 'למטה' };
 /** Texts with a number, a colour or a move in them. t: the Hebrew of a part. */
 export const PATTERNS = [
+  ...PATTERNS5,
   [/^The yellow face is on top, the (\w+) face is in front\.$/, (_, c) => `הפאה הצהובה למעלה, והפאה ${FACE[c]} מלפנים.`],
-  [/^The yellow face on top, the (\w+) face in front\.$/, (_, c) => `הפאה הצהובה למעלה, והפאה ${FACE[c]} מלפנים.`],
+  [/^The (yellow|white) face on top, the (\w+) face in front\.$/, (_, u, c) => `הפאה ${FACE[u]} למעלה, והפאה ${FACE[c]} מלפנים.`],
   [/^(\d) long tiles are not in place yet\.$/, (_, n) => `${OF(+n)} אריחים ארוכים עוד לא במקום.`],
   [/^(\d) tiles not in place yet$/, (_, n) => `${OF(+n)} אריחים עוד לא במקום`],
   [/^It is at the (top|bottom)\.$/, (_, w) => `הוא ${WHERE[w]}.`],
@@ -189,6 +192,6 @@ export const PATTERNS = [
   [/^(?:Now|(\d+) turns? back)(?:, just after (\S+)|(, the cube you started with))?\.$/, (_, n, m, start) => `${!n ? 'עכשיו' : n === '1' ? 'סיבוב אחד אחורה' : `${n} סיבובים אחורה`}${m ? `, מיד אחרי ${m}` : start ? ', הקובייה שהתחלתם איתה' : ''}.`],
 ];
 
-const LETTER = { U: 'יוּ', D: 'דִי', F: 'אֶף', B: 'בִּי', L: 'אֶל', R: 'אָר', M: 'אֶם', E: 'אִי', S: 'אֶס', Y: 'וואי' }, AFTER = { "'": ' גֵרֵש', 2: ' שתיים', '': '' };
+const LETTER = { U: 'יוּ', D: 'דִי', F: 'אֶף', B: 'בִּי', L: 'אֶל', R: 'אָר', M: 'אֶם', E: 'אִי', S: 'אֶס', Y: 'וואי', Z: 'זֶד' }, AFTER = { "'": ' גֵרֵש', 2: ' שתיים', '': '' };
 /** Written -> spoken, as in the Hebrew videos (voice_he.py): Fw' -> אף דאבל יו גרש, r2 -> אר קטנה שתיים. */
-export const spokenHe = text => text.replace(/(?<![A-Za-z])(?:([UDFBLRMES])(w?)|([udfblr])|(y))(['2]?)(?![A-Za-z0-9])/g, (_, big, w, small, y, t) => (y ? LETTER.Y : small ? LETTER[small.toUpperCase()] + ' קטנה' : LETTER[big] + (w ? ' דאבל יוּ' : '')) + AFTER[t]).replace(/מרכז X/g, 'מרכז אֶקְס').replace(/מרכז T/g, 'מרכז טִי');
+export const spokenHe = text => text.replace(/(?<![A-Za-z])(?:([UDFBLRMES])(w?)|([udfblr])|([yz]))(['2]?)(?![A-Za-z0-9])/g, (_, big, w, small, y, t) => (y ? LETTER[y.toUpperCase()] : small ? LETTER[small.toUpperCase()] + ' קטנה' : LETTER[big] + (w ? ' דאבל יוּ' : '')) + AFTER[t]).replace(/3x3/g, 'שלוש על שלוש').replace(/מרכז X/g, 'מרכז אֶקְס').replace(/מרכז T/g, 'מרכז טִי');

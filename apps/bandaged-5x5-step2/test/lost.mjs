@@ -3,8 +3,9 @@ import fs from 'node:fs';
 import { readLater, readPage } from '../src/page.js';
 import { history, script } from '../src/guide.js';
 import { UP } from '../src/cube.js';
+import { solved5 } from '../src/guide5.js';
 import { ready } from '../src/bank.js';
-const read = f => fs.readFileSync(new URL('../../../guides/bandaged-5x5/' + f, import.meta.url), 'utf8'), { cases } = readPage(read('index.html')), later = readLater(read('index.html'), JSON.parse(read('algs.json')));
+const read = f => fs.readFileSync(new URL('../../../guides/bandaged-5x5/' + f, import.meta.url), 'utf8'), { cases } = readPage(read('index.html')), later = readLater(read('index.html'), JSON.parse(read('algs.json')), read('../beginner-3x3/index.html'));
 const all = JSON.parse(fs.readFileSync(new URL('../cubes.json', import.meta.url))).map(ready), same = (a, b) => JSON.stringify([a.colours, a.tiles]) === JSON.stringify([b.colours, b.tiles]);
 let bad = 0, n = 0;
 for (const cube of all) for (const way of ['learn', 'quick']) {
@@ -18,7 +19,7 @@ for (const cube of all) for (const way of ['learn', 'quick']) {
     n++;
     const rest = [...steps[step].turn.slice(done), ...steps.slice(step + 1).flatMap(s => s.turn)];
     const last = c.copy().turn(rest.join(' '));
-    if (UP.some(t => !last.look().includes(t)) || !same(last, steps[steps.length - 1].after) || Object.keys(last.colours).some(id => id[0] === 'U' && last.colours[id] !== 'Y')) bad++;
+    if (UP.some(t => !last.copy().turn('z2').look().includes(t)) || !same(last, steps[steps.length - 1].after) || Object.keys(last.colours).some(id => id[0] === 'D' && last.colours[id] !== 'Y') || !solved5(last)) bad++;
   }
 }
 console.log(`${n} places to go on from, ${bad} wrong`);

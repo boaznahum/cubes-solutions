@@ -1,16 +1,19 @@
 // Draws the cube as the guide does: from the front and right, the hidden faces floating next to it, and the guide's outlines.
 import { CELLS, PLACE, SPIN, moved, pieceOf, spec } from './cube.js';
+import { isPale } from './guide5.js';
 import { show } from './words.js';
 
 export const HEX = { Y: '#f2d21b', W: '#f4f4f0', B: '#2f7fd0', G: '#2fa35f', R: '#d8312c', O: '#f08236' };
 const MARK = { red: '#e8112d', purple: '#a020f0', cyan: '#00b8e6', orange: '#f5871f' };
+/** A colour that doesn't matter now: mixed with grey, still to be recognized. */
+const PALE = Object.fromEntries(Object.entries(HEX).map(([k, h]) => [k, '#' + [1, 3, 5].map((i, n) => Math.round(parseInt(h.slice(i, i + 2), 16) * .3 + [150, 149, 143][n] * .7).toString(16).padStart(2, '0')).join('')]));
 const FLOAT = { L: [-4.6, 0, 0], B: [0, 0, -4.6], D: [0, -4.6, 0] };     // the hidden faces float this far out
 const C30 = Math.cos(Math.PI / 6), OUT = 4.6, VIEW = [1, 1, 1];
 const AX = [[1, 0, 0], [0, 1, 0], [0, 0, 1]];
 const add = (a, b, k = 1) => a.map((v, i) => v + b[i] * k), dot = (a, b) => a.reduce((s, v, i) => s + v * b[i], 0);
 
 export class Drawing {
-  constructor(canvas) { this.el = canvas; this.g = canvas.getContext('2d'); this.run = 0; }
+  constructor(canvas) { this.el = canvas; this.g = canvas.getContext('2d'); this.run = 0; this.pale = null; }      // pale: guide5.js
 
   size() {
     const w = this.el.clientWidth || 360, r = window.devicePixelRatio || 1, h = w * 1.02;
@@ -48,7 +51,7 @@ export class Drawing {
     for (const id of CELLS) {
       if (id[0] !== f || (long[id] && long[id] < id)) continue;
       const q = turn ? turn(id) : p => p;
-      if (q) this.poly(this.quad(id, long[id] || id, 0, off).map(q), HEX[cube.colours[id]], '#1f1f1c', .05);
+      if (q) this.poly(this.quad(id, long[id] || id, 0, off).map(q), (isPale(cube, id, this.pale) && (!long[id] || isPale(cube, long[id], this.pale)) ? PALE : HEX)[cube.colours[id]], '#1f1f1c', .05);
     }
   }
   /** The outlines of a mark: the tile (or one square: a centre piece), and the other square of its edge piece. rot: while a layer turns, for each square where its corners are (null: not seen here). only: not the other squares of the piece. */

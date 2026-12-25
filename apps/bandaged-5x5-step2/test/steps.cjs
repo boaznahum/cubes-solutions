@@ -1,7 +1,7 @@
 // Every ready cube through the page to its end, in both ways: is the goal of the last step reached? And in the steps after step 2: "I'm lost", a reload, and small screens.
 //   NODE_PATH=$(npm root -g) node test/steps.cjs [live] [OUTDIR]      OUTDIR: for pictures of the small screens
 const { devices } = require('playwright'), path = require('path'), { open, ready, next, kept, toTheEnd, done } = require('./site.cjs'), args = process.argv.slice(2), live = args.includes('live'), out = args.find(a => a !== 'live');
-const GOAL = 'steps 3 and 4';      // how far the app goes today: 'step 5', then 'step 6' (site.cjs, done)
+const GOAL = 'step 5';      // how far the app goes today: 'step 5', then 'step 6' (site.cjs, done)
 const SCREENS = { 'iPhone 13': devices['iPhone 13'], 'iPhone SE': { ...devices['iPhone SE'], viewport: { width: 375, height: 547 } }, 'in the Claude app': { ...devices['iPhone 13'], viewport: { width: 393, height: 480 } }, 'on its side': devices['iPhone 13 landscape'] };
 (async () => {
   const site = await open(live ? 'live' : ''); let bad = 0; console.log(site.url); const wrong = t => { bad++; console.log('WRONG: ' + t); };
@@ -17,7 +17,7 @@ const SCREENS = { 'iPhone 13': devices['iPhone 13'], 'iPhone SE': { ...devices['
   for (const [screen, look] of Object.entries(SCREENS)) for (const way of ['learn', 'quick']) jobs.push([`${screen}, ${way}`, async () => {
     const p = await site.page('', look), [name, n] = later[later.length - 1], seen = new Set(); await ready(p, n); await p.click(`[data-way=${way}]`);
     for (let k = 0; k < 90; k++) {
-      const r = await p.evaluate(() => { const $ = id => document.getElementById(id), b = $('bar').getBoundingClientRect(), c = $('cube').getBoundingClientRect(), s = $('subtitle'), t = $('title'), w = $('where'); return { wide: document.documentElement.scrollWidth > innerWidth + 1, buttons: b.bottom <= innerHeight + 1, cube: Math.round(c.width), over: c.bottom > b.top + 1 && c.right > b.left, words: s.scrollHeight > s.clientHeight + 2, title: t.scrollWidth > t.clientWidth + 1, says: s.textContent, head: `${w.textContent} | ${t.textContent}`, end: $('title').textContent === 'Step 4 is done' }; });
+      const r = await p.evaluate(() => { const $ = id => document.getElementById(id), b = $('bar').getBoundingClientRect(), c = $('cube').getBoundingClientRect(), s = $('subtitle'), t = $('title'), w = $('where'); return { wide: document.documentElement.scrollWidth > innerWidth + 1, buttons: b.bottom <= innerHeight + 1, cube: Math.round(c.width), over: c.bottom > b.top + 1 && c.right > b.left, words: s.scrollHeight > s.clientHeight + 2, title: t.scrollWidth > t.clientWidth + 1, says: s.textContent, head: `${w.textContent} | ${t.textContent}`, end: $('title').textContent === 'Step 5 is done' }; });
       for (const [what, is] of [['wider than the screen', r.wide], ['the buttons are off the screen', !r.buttons], ['the cube is under the buttons', r.over], ['the cube is smaller than 120 px', r.cube < 120], ['the sentence is cut', r.words], ['the title is cut', r.title]]) if (is && !seen.has(what)) { seen.add(what); wrong(`${screen}, ${way}: ${what}: ${r.head}: "${r.says}"`); if (out) await p.screenshot({ path: path.join(out, `steps-${screen}-${way}-${seen.size}.png`.replace(/ /g, '-')) }); }
       if (out && k === 6) await p.screenshot({ path: path.join(out, `steps-${screen}-${way}.png`.replace(/ /g, '-')) }); if (r.end) break; await next(p); await p.waitForTimeout(30);
     }
