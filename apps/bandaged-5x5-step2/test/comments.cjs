@@ -114,6 +114,10 @@ const TESTS = {
     const p = await page(), { colours, faces } = await scrambled(p), s = await shown(p, await photosOf(p, faces)); if (!s.start) return [false, `a scrambled cube: ${s.says}`];
     const off = count(colours, (await taken(p)).colours) && 1, e = await toTheEnd(p), is = done(e.colours)['step 6']; return [is && !p.errors.length, `a scrambled cube is ${is ? 'solved' : 'NOT solved'}, the end: "${e.title}"${off ? ' (held another way than it was scrambled)' : ''}`];
   } },
+  27: { says: 'a wrong centre square is not noticed', test: async ({ page }) => {      // one square in the middle of a face has another colour: the page must say something, and a good cube opens without a word
+    const good = await page(), { colours, tiles, faces } = await facesOf(good, 3), g = await shown(good, await photosOf(good, faces)); if (!g.start || g.says) return [false, `a good cube doesn't open as always: ${g.says}`];
+    const id = Object.keys(colours).find(k => /^[FRBL]4[234]/.test(k) && !tiles.join().includes(k)), p = await page(), s = await shown(p, await photosOf(p, (await facesOf(p, 3, { [id]: colours[id] === 'G' ? 'R' : 'G' })).faces)); return [!!s.says && !p.errors.length, s.says ? `the page says: "${s.says.slice(0, 120)}"` : 'no word, and "Yes, start"'];
+  } },
 };
 
 (async () => {

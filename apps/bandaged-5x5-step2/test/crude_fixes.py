@@ -34,6 +34,7 @@ $('no').onclick""")],
 $('mine').onclick = () => { const l = mine(); $('mineList').textContent = l.length ? '' : 'No cubes yet'; l.forEach(([c, t], i) => { const b = document.createElement('button'); b.append(document.createElement('canvas'), 'Cube ' + (i + 1)); b.onclick = () => begin(new Cube(c, t)); $('mineList').append(b); }); };
 $('no').onclick"""),
          ("src/app.js", "$('yes').onclick = () => ", "$('yes').onclick = () => { localStorage.setItem('mine', JSON.stringify([...mine(), [read.cube.colours, read.cube.tiles]])); return yes(); }; const yes = () => ")],
+    27: [("src/app.js", "function look() {", "function look() { setTimeout(() => { if (read && read.counts && Object.values(read.counts).some(v => v !== 25)) $('warn').textContent = 'Some small squares were hard to read.'; }, 100);")],
     22: [("src/guide.js", END, SOLVED + END), ("src/app.js", "$('yes').hidden = open1", "$('yes').hidden = false"), ("src/guide.js", "  while (downOf(cube).length) {", "  while (!start.blocked && downOf(cube).length) {")],
     23: [("src/guide.js", END, SOLVED + END)],
 }

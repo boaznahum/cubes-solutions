@@ -49,7 +49,7 @@ NODE_PATH=$(npm root -g) node test/turning.cjs SHEET.png [CUBE] [CASE]    # a sh
 node test/light.mjs [six photos, raw]      # the same photos in other light: warm, cold, dark, bright
 ```
 
-GitHub runs all but the last eight after every change of the guide or the app (`.github/workflows/bandaged-5x5-step2-app.yml`).
+GitHub runs those that need no browser and no photos after every change of the guide or the app (`.github/workflows/bandaged-5x5-step2-app.yml`).
 
 ## QA: everything at once
 
