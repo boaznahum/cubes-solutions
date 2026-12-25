@@ -8,7 +8,7 @@ const { chromium, devices } = require('playwright'), { open, ready, next, kept }
   await ready(p, n); await p.click(`[data-way=${way}]`);
   for (const k of at) {
     while ((await kept(p)).at < k) await next(p);
-    await p.waitForTimeout(100); if (await p.textContent('#pause') === (he ? 'השהיה' : 'Pause')) { await p.click('#pause'); await p.click('#lostBtn'); await p.click('#lostYes'); await p.waitForTimeout(150); }      // (from "I'm lost" it comes back with all said and turned)
+    await p.waitForTimeout(100); if (await p.textContent('#pause') === (he ? 'הפסקה' : 'Pause')) { await p.click('#pause'); await p.click('#lostBtn'); await p.click('#lostYes'); await p.waitForTimeout(150); }      // (from "I'm lost" it comes back with all said and turned)
     shots.push((await p.screenshot()).toString('base64'));
   }
   const b = await chromium.launch(), q = await b.newPage({ viewport: { width: 300 * Math.min(5, at.length), height: 100 }, deviceScaleFactor: 2 });
