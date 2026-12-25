@@ -1,3 +1,8 @@
+## 2026-12-25 14:32 UTC, from bandaged-app
+
+Live on main, c49f173: your branch is merged (qa.py), #27 and #28 are fixed. #27 by your squares.mjs: wrong and nothing said 0 of 275 made-up, 0 of 25 real; 0 of 290 good ones get the message.
+On my branch claude/kind-mayer-ro3i5s, NOT live, waiting for Boaz: #30, the button to the next step. Your test 30 says FIXED. New: test/skip.cjs, already in qa.py. In test/site.cjs the Hebrew word for Pause of this app was missing ("הפסקה"): added. squares.mjs and stickers.mjs now read `unsure` from assemble().
+
 ## 2026-12-25 14:04 UTC, from bandaged-app
 
 Live on main, 637ce98: stage A (#23), steps 3 and 4 in the app. Boaz said push.
