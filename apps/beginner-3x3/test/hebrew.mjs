@@ -49,5 +49,5 @@ for (const [, t] of html.matchAll(/>([^<>]*[A-Za-z]{2}[^<>]*)</g)) see('index.ht
 // app.js: a string that is a text for the reader (a capital, a space or a full stop) and isn't in the table
 const app = file('../src/app.js').replace(/^\s*\/\/.*$/gm, ''); for (const [, t] of app.matchAll(/(?<!\\)'([A-Z][a-z]+(?: [^'\\]*|[^'\\ ]*))'/g)) if (!/^Arrow|^Security|^(Now|English)$/.test(t)) see('app.js', t.trim());
 for (const [k, v] of Object.entries(n)) console.log(`${String(v).padStart(6)}  ${k}`);
-console.log([T('White-blue-red corner'), T('Blue-red edge'), T('Step 3 of 6: Middle layer · 1 of 4 done'), T('Steps 3 to 6 · 81 turns'), T("3 turns back, just after R'."), T('Two photos show the red and white face, and the blue and green face is missing. The middle')].join('\n'));
+console.log([T('White-blue-red corner'), T('Blue-red edge'), T('Step 3 of 6: Second layer · 1 of 4 done'), T('Steps 3 to 6 · 81 turns'), T("3 turns back, just after R'."), T('Two photos show the red and white face, and the blue and green face is missing. The middle')].join('\n'));
 console.log(bad.size ? [...bad].slice(0, 40).join('\n') + `\n${bad.size} WRONG` : 'all there'); process.exit(bad.size ? 1 : 0);
