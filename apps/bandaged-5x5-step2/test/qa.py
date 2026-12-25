@@ -62,7 +62,8 @@ if PHOTOS:
 # the longest first. STEPS: the solution of each step of the guide, on random cubes, and is that test strict?
 STEPS = {"step 2: stress": "python3 test/stress.py qa 300", "step 2: stress is strict": "python3 test/stress.py broken",
          "steps 3 and 4: stress": "python3 test/stress34.py qa 200", "steps 3 and 4: stress is strict": "python3 test/stress34.py broken",
-         "step 5: stress": "python3 test/stress5.py qa 100", "step 5: stress is strict": "python3 test/stress5.py broken"}
+         "step 5: stress": "python3 test/stress5.py qa 100", "step 5: stress is strict": "python3 test/stress5.py broken",
+         "step 5: every sentence is true": "node test/words5.mjs 60", "step 5: the check of the sentences is strict": "node test/words5.mjs broken"}
 TESTS = {"one voice": NODE + "one_voice.cjs", "page, a case, the last cube": "PART=2 " + NODE + "browser.cjs", "lost": NODE + "lost.mjs", "seven screen sizes": NODE + "list.cjs", "the cube never moves": NODE + "heights.cjs", "my cubes": NODE + "mine.cjs", "a colour put right": NODE + "mend.cjs", "to the next step": NODE + "skip.cjs", "speaker, camera": NODE + "sound.cjs", "Hebrew page": NODE + "hebrew.cjs",
          "page, lost": "PART=1 " + NODE + "browser.cjs", "page, advanced, reload": "PART=3 " + NODE + "browser.cjs", "page, steps 3 to 5": "PART=6 " + NODE + "browser.cjs", "page, clips that fail": "PART=5 " + NODE + "browser.cjs", **STEPS, "update": NODE + "update.cjs",
          "guide's words": NODE + "page.mjs", "ready cubes": NODE + "bank.mjs", "cube = model": "python3 test/cube_model.py", "Hebrew words": NODE + "hebrew.mjs", "common page for all apps": "python3 ../../tools/app-page-check.py"}
