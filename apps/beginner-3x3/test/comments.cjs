@@ -7,7 +7,7 @@ const REPO = 'repos/boaznahum/cubes-solutions', BOAZ = 'boaznahum', TOPIC = '3x3
 
 /** Every step of many cubes, in both ways: made by the page's own files. Runs in the page. {way, stage, title, turn, say: [...], top: the colour on top, moves: [{move, arrows}], before, after: outlines} */
 const allSteps = async () => {
-  const load = f => import(new URL('src/' + f, location.href.split(/[?#]/)[0]).href), { Cube, SOLVED, CELLS } = await load('cube.js'), { held, script } = await load('guide.js'), { readPage } = await load('page.js'), { carried } = await load('draw.js'), { simple } = await load('simple.js'), { startOf } = await load('colours.js');
+  const load = f => import(new URL('src/' + f, location.href.split(/[?#]/)[0]).href), { Cube, SOLVED, CELLS } = await load('cube.js'), { held, script } = await load('guide.js'), { readPage } = await load('page.js'), { carried } = await load('draw.js'), { drawn } = await load('arrows.js'), { simple } = await load('simple.js'), { startOf } = await load('colours.js');
   const { cases } = readPage(await (await fetch('../../guides/beginner-3x3/index.html')).text()), list = [], out = []; let seed = 11; const rnd = n => { seed = (seed * 1103515245 + 12345) % 2147483648; return Math.floor(seed / 65536) % n; };
   for (let n = 0; n < 40; n++) list.push(new Cube(SOLVED).turn(Array.from({ length: 30 }, () => 'UDFBRL'[rnd(6)] + ['', "'", '2'][rnd(3)]).join(' ')));
   for (const c of await (await fetch('cubes.json')).json()) { const ids = [...CELLS].sort(); list.push(new Cube(Object.fromEntries(ids.map((id, i) => [id, c.colours[i]])))); }
@@ -24,7 +24,7 @@ const allSteps = async () => {
         if (was || away) { cyan[1]++; if (same(at(), away ? ride(home, away) : home)) cyan[0]++; }
       }
       for (const a of s.acts) { if (typeof a === 'string') say.push(a); else { if (a.say) say.push(a.say); if (a.arrows) arrows = a.arrows.length; if (a.move) { moves.push({ move: a.move, arrows }); arrows = 0; } } }
-      out.push({ way, stage: s.stage, title: s.title, sequence: (s.sequence || []).join(' '), at: s.at, say, moves, cyan, up: s.after.colours.U22, down: s.after.colours.D22, before: s.before.map(m => [m.at, m.colour]), after: s.marks.map(m => [m.at, m.colour]) });
+      out.push({ way, stage: s.stage, title: s.title, sequence: (s.sequence || []).join(' '), at: s.at, say, moves, cyan, whole: s.acts.filter(a => /^[xyz]/.test(a.move || '')).map(a => { const p = a.arrows && drawn(a.arrows)[0].pts; return [a.move, p && p[0], p && p[p.length - 1]]; }), up: s.after.colours.U22, down: s.after.colours.D22, before: s.before.map(m => [m.at, m.colour]), after: s.marks.map(m => [m.at, m.colour]) });
     }
   }
   return out;
@@ -66,13 +66,14 @@ const TESTS = {
     return [Object.keys(all).length === 4 && !Object.keys(no).length, `set-up turns with an arrow: ${l.join(', ')}`];
   } },
   3: { says: 'highlight the pieces that change places', test: async ({ steps }) => {      // the pieces that change places have their outline from the first turn to the last
-    const count = { places: [0, 0], swap: [0, 0] };
+    const count = { places: [0, 0], swap: [0, 0] }, turns = {};      // and an arrow shows what the turn is for: not any face that moves, but the one that must come to the front (Boaz, 2026-12-25: y' went from the front to the right)
+    for (const s of await steps()) for (const [m, from, to] of s.whole) { const t = turns[m] = turns[m] || [0, 0], front = to && Math.abs(to[0]) < .4 && to[2] > 1.4, right = { y: () => front && from[0] > .7, "y'": () => front && from[0] < -.7, y2: () => front, x2: () => to && to[1] > 1.4 }[m]; t[1]++; if (right && right()) t[0]++; }
     for (const s of await steps()) {
       const kind = s.stage === 'places' && s.sequence === CYCLE ? 'places' : s.stage === 'sides' && s.sequence === SWAP ? 'swap' : null; if (!kind || !s.moves.length) continue;
       const need = kind === 'places' ? 3 : 2, len = kind === 'places' ? 3 : 2, good = l => { const o = l.filter(m => m[1] === 'orange' && m[0].length === len); return new Set(o.map(m => m[0])).size === need && l.every(m => m[1] === 'cyan' || o.includes(m)); };
       count[kind][1]++; if (good(s.after) && (!s.at || good(s.before))) count[kind][0]++;
     }
-    return [count.places[1] > 0 && count.swap[1] > 0 && Object.values(count).every(([a, b]) => a === b), `all moving pieces have their outline: step 5 in ${count.places.join(' of ')} screens, the swap in ${count.swap.join(' of ')}`];
+    return [count.places[1] > 0 && count.swap[1] > 0 && Object.keys(turns).length > 1 && [...Object.values(count), ...Object.values(turns)].every(([a, b]) => a === b), `all moving pieces have their outline: step 5 in ${count.places.join(' of ')} screens, the swap in ${count.swap.join(' of ')}; the arrow of a whole-cube turn goes to the front (x2: to the top) from the side that comes there: ${Object.entries(turns).map(([m, v]) => `${m} ${v.join(' of ')}`).join(', ')}`];
   } },
   4: { says: 'switch the language while solving', test: async ({ page }) => {      // in the middle of a step: Hebrew and back, the same cube at the same step
     const p = await page('?he'); await ready(p, 5); for (let k = 0; k < 4; k++) await next(p);
