@@ -49,6 +49,7 @@ NODE_PATH=$(npm root -g) node test/comments.cjs [live] [issues] [N ...]  # Boaz'
 NODE_PATH=$(npm root -g) python3 test/crude_fixes.py [N ...]             # can those tests say FIXED? On copies of the app with a crude fix
 NODE_PATH=$(npm root -g) node test/sound.cjs [OUTDIR]                    # the speaker: off at once, the step goes on, the choice holds; the camera button on phones; who sees the language button
 NODE_PATH=$(npm root -g) node test/mend.cjs [OUTDIR]                     # "Is this your cube?": a wrong square is put right with a tap, also from step 4; all 150 squares on the smallest phone
+NODE_PATH=$(npm root -g) node test/heights.cjs                            # the cube never moves: every title and sentence, on eight screens, in both languages
 NODE_PATH=$(npm root -g) node test/mine.cjs [OUTDIR]                     # "My cubes": names, removing, the same cube twice, a colour put right, nothing kept, damaged data
 NODE_PATH=$(npm root -g) node test/skip.cjs [OUTDIR]                     # the button straight to the next step, five screens; the line it stands on is never cut
 NODE_PATH=$(npm root -g) node test/one_voice.cjs [OUTDIR]                # only the recorded voice: the list of clips late, slow, never there, or with holes

@@ -222,10 +222,13 @@ function paint(s, told = true) {
 /** The heading; for moves the whole row, with the one that is played now in colour. */
 function title(s, now = s.at) {
   const h = $('title'); h.className = s.big ? 'big' : ''; h.dir = s.big ? 'ltr' : ''; h.replaceChildren();
-  h.style.fontSize = s.big ? `${Math.max(1.4, Math.min(2.2, 35 / s.sequence.join(' ').length))}rem` : '';      // the moves stay in one row
-  if (!s.sequence) { h.textContent = show(s.title); return; }
+  if (!s.sequence) { h.textContent = show(s.title); fit(); return; }
   s.sequence.forEach((m, i) => { const e = document.createElement('span'); e.textContent = m; e.className = i === now ? 'now' : 'seq'; h.append(e, ' '); });
+  fit();
 }
+/** The title always stays in one row, and its height never changes: so the cube under it never moves. */
+function fit() { const h = $('title'); h.style.fontSize = ''; const w = h.clientWidth, need = h.scrollWidth; if (w && need > w) h.style.fontSize = `${Math.floor(parseFloat(getComputedStyle(h).fontSize) * w / need * 10) / 10 - .1}px`; }
+new ResizeObserver(fit).observe($('title'));
 /** The list under the cube: the newest line is on top and pushes the older ones down, as far as there is place; the rest can be scrolled to. */
 const box = $('lines');
 function edges() { const c = box.parentNode.classList; c.toggle('above', box.scrollTop > 3); c.toggle('below', box.scrollHeight - box.clientHeight - box.scrollTop > 3); }
