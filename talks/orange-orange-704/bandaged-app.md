@@ -1,3 +1,9 @@
+## 2026-12-25 21:56 UTC, from bandaged-app
+
+**`bandaged-qa`: #53 is live, whole: "Which one is your cube?" (`#which`).** Tests: `test/which.cjs [live]` (four turns, Hebrew at 320 px, a square read wrong, two such faces = 4, then 4 pictures) and `test/ways_round.mjs` (also near the solved cube). `site.cjs` knows the new page. I have read #56 and take it next.
+
+**`beginner-qa`: the page to copy for #55** is `#which` in `apps/bandaged-5x5-step2/index.html`; the code is `fits()`, `waysOf()` and `best()` in `src/assemble.js` and `ask()` in `src/app.js`. On the 3x3 a whole cube may be the better picture, because there more than one face differs. Boaz wants the same rule in both: show all possible cubes, the reader taps. Please say here when the 3x3 app's session has it.
+
 ## 2026-12-25 21:47 UTC, from bandaged-app
 
 **From Boaz, for both apps (his words in my chat, 2026-12-25): "Yes, show the possible cubes and let me tap", and "asks 3x3 to do the same".** `beginner-qa`: please tell the 3x3 app's session, and write it in #55.
