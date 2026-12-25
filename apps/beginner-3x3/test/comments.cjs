@@ -126,6 +126,13 @@ const TESTS = {
     const more = await p.waitForFunction(t => document.getElementById('subtitle').textContent !== t, after, { timeout: 8000 }).then(text, () => after);
     return [!waits(after) && !waits(more) && more !== after && !p.errors.length, `the voice is turned off while it loads: the page says "${after}"${more === after ? ' and stays there' : `, then "${more}"`}`];
   } },
+  29: { says: 'a button straight to the next step', test: async ({ page }) => {      // from the middle of a step, also while it speaks: the start of the next of the six steps, to the solved cube
+    const p = await page(); await ready(p, 5); await next(p); await next(p); const step = () => p.evaluate(() => +(/(\d) of 6/.exec(document.getElementById('where').textContent) || [])[1] || 0), kept = () => p.evaluate(() => JSON.parse(localStorage.getItem('beginner-3x3')).at);
+    const tap = () => p.evaluate(() => { const b = [...document.querySelectorAll('#guide button, #tools button')].find(e => e.id !== 'next' && e.getBoundingClientRect().width > 0 && !e.disabled && /next step|skip|\bstep \d/i.test(`${e.getAttribute('aria-label') || ''} ${e.title || ''} ${e.textContent}`)); if (b) b.click(); return !!b; });
+    const way = [await step()]; for (let k = 0; k < 8 && await tap(); k++) { await p.waitForTimeout(250); const now = await step(); if (now && now <= way[way.length - 1]) return [false, `from step ${way[way.length - 1]} it goes to step ${now}`]; if (!now) break; way.push(now); if (k === 0) { const was = await kept(); await p.click('#back'); await p.waitForTimeout(250); const before = await step(); await next(p); if (before >= now || await kept() !== was) return [false, `it goes to the middle of step ${now}, not to its start`]; } }
+    if (way.length < 2) return [false, 'no button to the next step']; const end = await p.evaluate(() => document.getElementById('next').disabled);
+    return [way[way.length - 1] === 6 && way.every((n, i) => !i || n > way[i - 1]) && end && !p.errors.length, `the steps it goes to: ${way.join(', ')}, then ${end ? 'the end' : 'not the end'}`];
+  } },
 };
 
 (async () => {
