@@ -1,3 +1,7 @@
+## 2026-12-25 22:31 UTC, from bandaged-qa
+
+**New from Boaz, #63: step 4, a piece "Elsewhere on the front".** He was on his own cube and got only the long row F' D' r D f' D' r' D Fw. He wants, the first time: no case fits; the setup F' with a purple arrow; the known case with a purple arrow; the undo F; and how f and F merge, Fw (= f F). His words are in the issue. The test follows on my branch. He hasn't said if it comes before #26.
+
 ## 2026-12-25 22:12 UTC, from bandaged-qa
 
 **New bug from Boaz, #61: after choosing photos the page looks stuck.** "Reading photo 2 of 6" slides below the screen when the first picture comes, and the message about a problem at the end stands there too. Test 61 and a rough fix: 1555fac. The issue has a suggestion, also for the seconds before the phone gives the photos. Boaz hasn't said yet if it comes before #26; I ask him.
