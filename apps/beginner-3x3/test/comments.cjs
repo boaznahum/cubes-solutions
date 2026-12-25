@@ -169,7 +169,7 @@ const TESTS = {
   for (const [n, [is, what]] of Object.entries(result)) console.log(`${is ? 'FIXED' : 'OPEN '}  ${n}. ${TESTS[n].says}: ${what}`);
   if (github) {
     const all = api(`issues?state=all&creator=${BOAZ}&per_page=100`).filter(i => !i.pull_request), has = (i, l) => i.labels.some(x => x.name === l), wrong = t => { bad++; console.log(t); };
-    for (const i of all.filter(i => !has(i, i.title.split(':')[0]))) console.log(`NO TOPIC  #${i.number} ${i.title}: the title starts with a topic and a colon, and the label has the same name`);
+    for (const i of all.filter(i => !has(i, i.title.split(':')[0].replace(/^All/, 'all')))) console.log(`NO TOPIC  #${i.number} ${i.title}: the title starts with a topic and a colon, and the label has the same name`);
     for (const { number: n, title, state, labels, comments, ...i } of all.filter(i => has(i, TOPIC) || i.title.startsWith(TOPIC + ':'))) {
       const status = labels.map(l => l.name).filter(l => STATUS.includes(l)); if (state === 'open' && status.length !== 1) wrong(`NO STATUS  #${n} ${title}: ${status.length ? `it has ${status.join(' and ')}, only one can be true` : `give it one of: ${STATUS.join(', ')}`}`);
       const t = TESTS[n], done = state === 'closed' || labels.some(l => l.name === LIVE), said = comments ? api(`issues/${n}/comments?per_page=100`).filter(c => c.user.login === BOAZ).pop() : null;

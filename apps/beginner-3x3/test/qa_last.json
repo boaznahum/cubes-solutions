@@ -1,7 +1,7 @@
 {
- "version": "09f4f145d717",
- "date": "2026-12-25 17:05 UTC",
- "main": "854db5f",
+ "version": "9f97bad9587d",
+ "date": "2026-12-25 17:27 UTC",
+ "main": "ceab433",
  "wrong": [],
- "note": "\"page, scrambled\" failed in the whole run, beside a heavy photo test; alone it passed twice"
+ "note": "\"common page\" failed in the whole run: #4 and #29 still had the label \"in work\"; right since then"
 }
