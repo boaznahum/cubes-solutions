@@ -5,6 +5,6 @@ const SORTED = [...CELLS].sort();                                  // the order 
 export const ready = c => new Cube(Object.fromEntries(SORTED.map((id, i) => [id, c.colours[i]])));
 export const packed = cube => SORTED.map(id => cube.colours[id]).join('');
 export function about(cube, rules) {
-  const steps = script(cube, rules, 'advanced'), first = steps.find(s => s.turn.length && STAGES[s.stage]), n = STAGES[first.stage][0];
+  const steps = script(cube, rules, 'advanced', { base: 'W' }), first = steps.find(s => s.turn.length && STAGES[s.stage]), n = STAGES[first.stage][0];
   return `${n === 1 ? 'All six steps' : n === 6 ? 'Only step 6' : `Steps ${n} to 6`} · ${steps.flatMap(s => s.turn).filter(m => !'xyz'.includes(m[0])).length} turns`;
 }

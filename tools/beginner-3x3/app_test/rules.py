@@ -3,6 +3,7 @@
     python3 rules.py ROOT               # Boaz's own cube, in both modes. ROOT: a checkout that has apps/beginner-3x3
     python3 rules.py ROOT "R U F2 ..."  # another cube: these moves on the solved cube, yellow on top, blue in front
     python3 rules.py ROOT cases         # every case of the white cross, with every colour
+    python3 rules.py ROOT start         # cubes with a layer or a cross done already, in every colour
     python3 rules.py ROOT random 200 7  # 200 random cubes, seed 7
     python3 rules.py guide [...]        # the same cubes, solved by the guide's model.py: the referee must pass them
     python3 rules.py broken             # is the referee strict? The guide's solutions, spoiled in many ways: each must be caught
@@ -26,6 +27,9 @@ import model as M  # noqa: E402
 BOAZ = "U D' R' D R D' R' D R D' R' D R D' R' D R U D' R' D R D' R' D R U U L' U R U' L U R' U' L' U R U' L U R' U' y2 L' U R U' L U R' U' U F U R U' R' F' F' U' F U R U R' U' U' y' F U F' U' L' U' L U U' y' F U F' U' L' U' L U U2 y2 F U F' U' L' U' L U U' x2 F D F' D' D' R' D2 R y' F D F' D' D2 y' F D F' D' D' y' F D F' D' D' R' D2 R D F2 R' D R F F' y2 F2 R' D R F E F E' B' y y2 x2"
 
 # ---- the rules ----
+# Where to start (Boaz, 2026-12-25, as his own solver does): a layer that is done; if none, a cross that is done; if none, white.
+# White wins between two that are equal. So step 1 has turns only when the start is white.
+# Only in Advanced (Boaz, the same day): Beginner always starts from white.
 # White cross. The edge's colour is in front. Where the edge is, the face its white is on: the moves
 CROSS = {"FR R": "F'", "FL L": "F", "FR F": "U' R U", "FL F": "U L' U'", "BR B": "U' R' U", "BL B": "U L U'",
          "BR R": "U2 B U2", "BL L": "U2 B' U2", "DF D": "F2", "DF F": "F' U' R U"}
@@ -36,11 +40,27 @@ OTHER = {"corners": ("D", ["R' D2 R D", "D' R' D R", "D F D' F'", "R' D' R", "B'
          "middle": ("U", ["U R U' R' U' F' U F", "U' L' U L U F U' F'"]),
          "up": ("U", ["F R U R' U' F'", "F U R U' R' F'"]),
          "twist": ("U", ["R' D' R D R' D' R D"])}                                      # the other steps: only these, and turns of one layer to set up
-NAMES = {"cross": "White cross, Boaz's way", "corners": "White corners: only the guide's sequences", "middle": "Middle layer: only the guide's sequences",
+NAMES = {"start": "The right colour to start from", "cross": "White cross, Boaz's way", "corners": "White corners: only the guide's sequences", "middle": "Middle layer: only the guide's sequences",
          "up": "Yellow cross: only the guide's sequences", "sides": "Only one swap, front and left", "places": "Only one corner cycle, no reverse",
          "twist": "Turn the corners: only the guide's sequence", "end": "The cube is solved"}
 TOP, SIDE = ["UF", "UR", "UB", "UL"], ["", "'", "2"]
 is_whole = lambda m: m[0] in "xyz"  # noqa: E731
+
+
+def grade(st, colour):
+    """2: this colour's layer is done, 1: its cross is done, 0: neither. Done: the sides fit too."""
+    up = M.face_normal_with(st, colour)
+    layer = [p for p in M.PIECES if sum(a * b for a, b in zip(p, up)) == 1 and M.kind(p) != "centre"]
+    if not all(M.fits(st, p) for p in layer if M.kind(p) == "edge"):
+        return 0
+    return 2 if all(M.fits(st, p) for p in layer) else 1
+
+
+def starts(st):
+    """The colours from which the app may start."""
+    grades = {c: grade(st, c) for c in M.COLOUR.values()}
+    best = [c for c, g in grades.items() if g == max(grades.values())]
+    return ["white"] if "white" in best else best
 
 
 def same(m):
@@ -65,6 +85,19 @@ class Referee:
 
     def fail(self, stage, where, did, rule):
         self.bad.append((stage, where, " ".join(did) or "nothing", rule))
+
+    def start(self, told, way):
+        """Which colour did the app start from? The top one in steps 1 and 2, the bottom one after that."""
+        stage, moves = next(((s, m) for s, m in told if m), ("cross", []))
+        n = next((i for i, m in enumerate(moves) if not is_whole(m)), len(moves))
+        colour = M.centre(M.run(" ".join(moves[:n]), self.st), M.NORMAL["U" if stage in ("cross", "corners") else "D"])
+        if way == "beginner":
+            if colour != "white" and not M.solved(self.st):
+                self.fail("start", "Beginner", [f"starts from {colour}"], "always start from white")
+            return
+        best = starts(self.st)
+        if colour not in best and not M.solved(self.st):
+            self.fail("start", f"{' or '.join(best)}: {['nothing', 'the cross', 'the layer'][grade(self.st, best[0])]} is done", [f"starts from {colour}"], f"start from {' or '.join(best)}")
 
     def judge(self, stage, moves):
         self.turns[stage] = sum(not is_whole(m) for m in moves)
@@ -212,6 +245,8 @@ def guide(cube):
 def judge(job):
     cube, way, holding, told = job
     ref = Referee(M.run(f"{cube} {holding}"))
+    if way != "the guide":                      # the guide's page always starts from white
+        ref.start(told, way)
     for stage, moves in told:
         ref.judge(stage, moves)
     if not M.solved(ref.st):
@@ -258,9 +293,39 @@ PLACED += [" ".join(m for m in (d, CROSS[k]) if m) for d in ("", "D", "D'", "D2"
 PLACED += [f"{CROSS_TOP[k]} {CROSS[e]}" for k in ("UR", "UB", "UL") for e in ("FR F", "FR R")] + [f"{CROSS_TOP['UF']} {CROSS['FR R']}"]
 
 
+def keep_cross(rng, n=12):
+    """Turns that keep the cross on top and mix the rest."""
+    return " ".join(rng.choice(["R' {} R", "F {} F'", "L {} L'", "B' {} B", "{}", "{} y"]).format(rng.choice(["D", "D'", "D2"])) for _ in range(n))
+
+
+def keep_layer(rng, n=8):
+    """Turns that keep the bottom layer and mix the rest."""
+    return " ".join(rng.choice(["R U R' U' F' U' F", "F R U R' U' F'", SWAP, CYCLE, "R U R' U R U2 R'", "U y"]) for _ in range(n))
+
+
 def every_case():
-    """White on top, each colour in front in its turn, the edge taken out to each place."""
-    return [" ".join(["x2", *["y"] * n, M.inverse(row)]) for n in range(4) for row in PLACED]
+    """White on top, each colour in front in its turn, the edge taken out to each place, the rest mixed: nothing else is done."""
+    rng, out = random.Random(4), []
+    for n in range(4):
+        for row in PLACED:
+            while True:
+                # y moves in keep_cross turn the cube: bring the colour to the front again
+                mixed = "x2 " + keep_cross(rng)
+                front = ["blue", "red", "green", "orange"][n]
+                cube = next(c for c in (" ".join([mixed, *["y"] * k]) for k in range(4)) if M.centre(M.run(c), M.NORMAL["F"]) == front) + " " + M.inverse(row)
+                if not any(grade(M.run(cube), c) for c in M.COLOUR.values()):
+                    out.append(cube)
+                    break
+    return out
+
+
+def done_already():
+    """Every colour: its layer done, or only its cross, the rest mixed. In some, white has a cross and the other one a layer."""
+    rng, out = random.Random(6), []
+    for whole in ("", "x2", "x", "x'", "z", "z'"):
+        for _ in range(10):
+            out += [f"{whole} {keep_layer(rng)}".strip(), f"{whole} {keep_cross(rng)}".strip()]
+    return out + [BOAZ]
 
 
 def scrambles(n, seed):
@@ -280,7 +345,14 @@ SPOILS = [("cross", "U' R U", "R' D' R F2 R"), ("cross", "U' R U", "E R E'"), ("
 
 
 def broken():
-    cubes, missed = scrambles(60, 3) + every_case()[:len(PLACED)], 0
+    told = guide(BOAZ)[0][2]
+    from_yellow = [x for x in told if x[0] == "middle"]              # it turns the cube over first: his cube then has yellow, which is done, at the bottom
+    wrong = 0
+    for name, job in (("start: Advanced, from white though yellow is done", (BOAZ, "advanced", "", told)), ("start: Beginner, not from white", (BOAZ, "beginner", "", from_yellow))):
+        ok = any(b[0] == "start" for b in judge(job).bad)
+        wrong += not ok
+        print(f"  {'caught' if ok else 'MISSED'}  {name}")
+    cubes, missed = scrambles(60, 3) + every_case()[:len(PLACED)], wrong
     with multiprocessing.Pool() as pool:
         told = [ways[0][2] for ways in pool.map(guide, cubes, 4)]
         for stage, was, now in SPOILS:
@@ -304,6 +376,6 @@ if __name__ == "__main__":
     root, what = sys.argv[1], sys.argv[2:] or [BOAZ]
     if root == "broken":
         sys.exit(0 if broken() else 1)
-    if what[0] in ("cases", "random"):
-        sys.exit(0 if many(root, every_case() if what[0] == "cases" else scrambles(int(what[1]), int(what[2]))) else 1)
+    if what[0] in ("cases", "start", "random"):
+        sys.exit(0 if many(root, {"cases": every_case, "start": done_already}[what[0]]() if len(what) == 1 else scrambles(int(what[1]), int(what[2]))) else 1)
     sys.exit(0 if all([report(what[0], *w) for w in (guide(what[0]) if root == "guide" else app(root, what)[0])]) else 1)

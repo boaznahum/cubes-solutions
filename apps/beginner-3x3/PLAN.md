@@ -52,7 +52,7 @@ Where the guide leaves a choice, the app needs one fixed answer. For choices 2 a
 | 6 | step 5: "look again" | the same sequence once more, if they are not all in their places |
 | 7 | step 5: no corner in place, "from any side" | as the cube is held now |
 | 8 | step 4b: how the cube is held | as it is held now |
-| 9 | the start | white on top, blue in front. If the white layer is done already: yellow on top |
+| 9 | the start | white on top, blue in front. If the white layer is done already: yellow on top. Only Advanced (Boaz, 2026-12-25): from a layer that is done, in any colour; if none, from a cross; if none, white |
 
 **Two choices about the guiding:**
 
@@ -76,6 +76,9 @@ The same as in the first app: photos, ready cubes, four dots, "Is this your cube
 - **At the top:** "Step 2 of 6: white corners, 3 of 4".
 - **Orange outline:** the piece we take now; it stays on it during the moves. **Cyan outline:** where it goes.
 - **Grey:** what doesn't matter yet, as in the guide's pictures.
+- **Purple arrows** (Boaz, 2026-12-25): what an algorithm will do, only before its first turn. They come with the sentence before it (Advanced: with the name of the first turn, if there is no sentence), go when the first turn begins, and add no time. Not for each turn.
+  - Middle layer: one, from the edge down to its place. A stuck edge: one, dashed: it only pops out. Yellow cross: always two that roll over the edge of the cube; an edge that loses its yellow goes down. The swap: one with two heads. Corners to their places: three. Turn a corner: one, from yellow up to the top.
+  - None: white cross, white corners.
 - **Hidden faces** float beside the cube, as in the first app.
 - **Ready cubes** also start late in the method (only step 6 left, only the yellow layer left), so that one step can be practised. The last one is the hardest. Together they use all 32 cases.
 
@@ -100,7 +103,7 @@ Each is one sound file, about 130 in all; some 15 exist already in the first app
 3. **The guiding** with ready cubes, subtitles only. 4. **Boaz tries it.**
 5. **Photos,** with his real cube. He sends six photos of it, scrambled; they stay out of git.
 6. **The voice,** when the words are final: `video-creation-hw-server`, in its own folder `beginner-3x3-app-voice`.
-7. **The site,** when he says yes. The marks change the guide's page, so they go live only then too. 8. **Hebrew,** later.
+7. **The site,** when he says yes. The marks change the guide's page, so they go live only then too. 8. **Hebrew** (asked for on 2026-12-25): the page is ready, right to left, with its own voice; `README.md` says how it works.
 
 **From his review, 2026-12-25:** the cube must not change its size or place from step to step (every text line keeps its height; `test/browser.cjs` checks it). The recorded voice, not the phone's, with the voice and pace of the bandaged app: all 155 clips are there (143 new, also in Drive, "Needed by the tools, keep"; `build/voice_order.py` lists what is missing after a change of the words).
 

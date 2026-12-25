@@ -18,6 +18,7 @@ jobs:
       - run: node test/page.mjs
       - run: node test/script.mjs 100
       - run: node test/legal.mjs
+      - run: node test/hebrew.mjs
       - run: node build/bank.mjs check
       - run: python3 test/cube_model.py
       - run: python3 test/stress.py push 200

@@ -11,7 +11,7 @@
 </head>
 <body>
 <main>
-  <div class="crumb"><a href="../../guides/beginner-3x3/">← The guide</a><span id="tools" hidden><button class="link" id="lostBtn">I'm lost</button><button class="link" id="again">Start again</button><button class="link" id="restart">New cube</button></span></div>
+  <div class="crumb"><a href="../../guides/beginner-3x3/">← The guide</a><button class="link" id="lang" data-own hidden>עברית</button><span id="tools" hidden><button class="link" id="lostBtn">I'm lost</button><button class="link" id="again">Start again</button><button class="link" id="restart">New cube</button></span></div>
   <h1 id="name">Beginner 3x3: guided</h1>
   <p class="notice" id="notice" hidden></p>
 
@@ -19,8 +19,7 @@
     <p class="lead">Take six photos, one of each face, in any order and any way round. Then follow the voice.</p>
     <p>Hold the phone straight above each face, and don't turn any layer between the photos. They stay on your phone.</p>
     <label class="main-btn">Add photos<input type="file" id="files" accept="image/*" multiple></label>
-    <button id="resume" hidden>Go on with your last cube</button>
-    <button id="own" hidden>Go on with the cube from your photos</button>
+    <button id="mine" hidden>My cubes</button>
     <div id="thumbs"></div>
     <p id="problem" role="alert"></p>
     <div id="noPhotos"><h2>Without photos</h2>
@@ -28,10 +27,18 @@
     <button id="choose">Choose a ready cube</button></div>
   </section>
 
+  <section id="library" hidden>
+    <h2>My cubes</h2>
+    <p>Tap a cube to go on with it. Give it a name to keep it.</p>
+    <p class="notice" id="mineLost" hidden>This browser forgets your cubes when you close the page. Allow site data (cookies) for this site to keep them.</p>
+    <div id="mineList" class="list"></div>
+    <div class="row"><button id="mineBack">Back</button></div>
+  </section>
+
   <section id="bank" hidden>
     <h2>Choose a cube</h2>
     <p>From the last step alone to a whole cube.</p>
-    <div id="list"></div>
+    <div id="list" class="list"></div>
     <div class="row"><button id="bankBack">Back</button></div>
   </section>
 
@@ -90,6 +97,18 @@
     <p class="quiet"><button class="link" id="sound"></button></p>
   </section>
 </main>
-<script type="module" src="src/app.js"></script>
+<script type="module">
+// A browser may keep each file for 10 minutes: after an update a page of new and old files doesn't work. So first ask for the newest of each (one that hasn't changed isn't sent again).
+const text = (f, cache) => fetch(f, { cache }).then(r => { if (!r.ok) throw new Error(f); return r.text(); }), seen = new Set();
+const newest = async f => { if (seen.has(f)) return; seen.add(f); const t = await text(f, 'no-cache'); await Promise.all([...t.matchAll(/ from '\.\/(\w+\.js)'/g)].map(m => newest('src/' + m[1]))); };
+const changed = async f => { const was = await text(f, 'force-cache'); return was !== await text(f, 'no-cache'); };      // this page itself and its looks: they are here already, so open it again
+let tapped = null; const early = e => { tapped = e.target.closest('button') || tapped; }, files = document.getElementById('files'); document.addEventListener('click', early);      // a tap before the app has started counts too
+try {
+  const [again] = await Promise.race([Promise.all([Promise.all([changed(location.href.split('#')[0]), changed('app.css')]).then(l => l.some(Boolean)), newest('src/app.js')]), new Promise((_, no) => setTimeout(no, 6000))]);
+  if (again && !history.state?.again) { history.replaceState({ again: true }, ''); location.reload(); await new Promise(() => {}); }      // once; the app clears this mark
+} catch { /* no connection: go on with what there is */ }
+await import('./src/app.js');
+document.removeEventListener('click', early); if (files.files.length) files.dispatchEvent(new Event('change')); else tapped?.click();
+</script>
 </body>
 </html>

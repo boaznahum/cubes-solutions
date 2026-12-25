@@ -11,7 +11,7 @@ Everything needed for one puzzle, from the first look to the videos: the story, 
 1. **Ask where the method comes from.** Every source is credited by name with a link.
 2. **Story first** (section 2). Boaz agrees to it before any step is written.
 3. **One step at a time:** model, text, pictures, checks, then show it.
-4. **Preview or push?** When a visible change is ready and checked, ask Boaz with buttons. He decides each time.
+4. **Preview or push?** When a visible change is ready and checked, ask Boaz with buttons. He decides each time. **Fixes need no question** (Boaz, 2026-12-25): check them, push to `main`, look at the live page, tell him.
 5. **A question is not an order.** When Boaz asks or discusses, answer in short; change things when he says so.
 6. **Order:** guide, cheat sheets, realistic pictures, videos. The cheat sheet waits until the guide is finished; the videos wait until the guide is final and on `main`.
 7. **No session leaves a script behind** (Boaz, 2026-12-21). Every script written for the work (searches, tests, figure or screenshot helpers) goes in `tools/<guide>/`, shared ones in `tools/`, from the start. It imports the guide's `model.py`, never a copy, opens with a docstring (what it is for, how to run it), and is committed with the work that used it. The scratch folder is only for output. A Stop hook runs `tools/scratch-scripts-check.py` and stops the session until this is right. Videos never go in git.
@@ -165,6 +165,7 @@ Tools, scripts and texts: `tools/<guide>/video/`, on `main`. All the principles:
 - New words or new timing in a video: make its Hebrew voice again too, also the full video's.
 - The Hebrew description is the whole one: links, chapters, moves.
 - The Hebrew thumbnail goes in YouTube Studio, on the video's Languages page, beside the Hebrew audio: add the audio first. (From guides on the web, not tried yet; not every channel has it.)
+- **Vowel points (ניקוד) for the Hebrew voice: only a few** (Boaz, 2026-12-25, after a sample of three: all points "sound awful", a few "is the best"). Only on a word that can be read in two ways: פונֶה, עולָה, שלָהּ, אותָהּ, עֲשו. The list of the 3x3 app: `ONLY` in `apps/beginner-3x3/src/he.js`.
 - Hebrew words: slot = משבצת, case = מקרה, source = מקור, recipe = מתכון.
 - `tools/srt_to_ytt.py` makes the `.ytt`; `tools/youtube_description_he.py` makes the Hebrew description. Check the subtitles on the normal YouTube page, not in the Studio preview.
 
@@ -226,4 +227,4 @@ node tools/contents-links.js
 node tools/cheat-sheet-fit.js
 ```
 
-Then ask: preview or push? After a push, look at the live page.
+Then ask: preview or push? (Not for a fix: push it.) After a push, look at the live page.

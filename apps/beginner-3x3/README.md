@@ -11,10 +11,30 @@ A web page: six photos of a 3x3 in (or a scrambled or a ready cube), then it gui
 | `src/cube.js`, `src/legal.js` | the cube on the screen; can this cube be, and if not, why |
 | `src/photos.js`, `src/assemble.js` | one photo -> one face; six faces, any order and any way round -> the nearest real cube, or which photo to take again |
 | `src/guide.js` | the steps for the reader and every sentence, for "Beginner" and "Advanced" |
+| `src/arrows.js` | the arrows before the first turn of an algorithm: what it will do. `play()` in `guide.js` gives them to a step |
 | `src/render.js`, `src/draw.js` | the realistic cube (WebGL), its hidden faces and outlines |
 | `src/voice.js`, `src/app.js` | the voice, the page |
+| `src/colours.js` | the start colour of Advanced, and the guide's words and pictures in other colours |
+| `src/lasting.js` | the last cube and My cubes on the private Claude page: kept in that page's own store too. On the site it does nothing |
+| `src/he.js`, `src/words.js` | Hebrew: every sentence of the guiding, and all other texts of the page |
 | `cubes.json`, `src/bank.js` | the ready cubes (made by `build/bank.mjs`) |
 | `voice/` | the recorded sentences, the same voice as the bandaged 5x5 app (Umbriel). `sentences.txt` lists them all (`build/voice_list.mjs`); a sentence without its clip is only a subtitle; `build/voice_speed.py` finds clips that are too fast |
+
+## My cubes
+
+- **My cubes** (Boaz, 2026-12-25) is one button on the first screen: the last cube, the last one from photos, and those with a name. Each goes on where it was; a solved one begins again. A name keeps a cube; Edit changes the name or removes it.
+- **A reload goes on with the cube.** The address carries it after `#` (`cube=` while guiding, `check=` at "Is this your cube?"), so it works also where the browser keeps nothing. That part of an address is not sent to the server.
+- **After a push** a browser may still hold old files (GitHub Pages: 10 minutes), and old and new ones together don't start: no button, so the cube looked forgotten. `index.html` first asks for the newest of each file, then starts the app. A new file in `src/` must be imported as `from './name.js'`, or the loader doesn't see it.
+- Kept in the browser: `beginner-3x3`, `beginner-3x3-photos`, `beginner-3x3-mine`. A change of what is stored must still open the cubes of the version before: `test/last.cjs` has one.
+
+## Hebrew
+
+The code keeps its English texts; `T()` in `words.js` turns one into Hebrew when it is shown. The page goes from right to left, the moves stay left to right. A button on the first screen changes the language. On the site it is there only at `.../beginner-3x3/?he`, until Boaz says that Hebrew may go live (`HEBREW` in `src/app.js`); the private page always has it.
+
+- **A new or changed English text needs its Hebrew:** a sentence in `src/he.js`, anything else in `src/words.js`. `node test/hebrew.mjs` finds what is missing.
+- Write a sentence with all its vowel points, so that masculine and feminine are plain (edge צלע, corner פינה, face פאה and layer שכבה are she; centre מרכז, cross צלב and place מקום are he). The reader is addressed in the plural.
+- **The voice gets only a few points** (Boaz, 2026-12-25: all of them "sound awful", a few "is the best"): `ONLY` in `he.js`, for words that can be read in two ways.
+- New clips: `node build/voice_list.mjs he > voice/he/order.txt` lists what is missing; `build/voice_he_clips.py` makes them on Boaz's computer (`video-creation-hw-server`); then `node build/voice_list.mjs index` and `python3 build/voice_speed.py he`.
 
 ## The simple rules
 
@@ -24,7 +44,11 @@ Boaz, 2026-12-25 (`../PROMPT-beginner-3x3-simple-rules.md`), in both modes: one 
 2. **Side colours of the yellow cross:** only the swap of front and left, `R U R' U R U2 R' U`.
 3. **Yellow corners to their places:** only `U R U' L' U R' U' L`. Look again; if needed, the same once more. Never the reverse.
 
-**The two modes differ in two things.** Beginner gives the reasons in every step and waits after each turn the first time that a case comes; Advanced says less and flows to the end of a case. And for the yellow cross (4a) Beginner uses one sequence, Advanced the guide's two.
+**The two modes differ in three things.** Beginner gives the reasons in every step and waits after each turn the first time that a case comes; Advanced says less and flows to the end of a case. And for the yellow cross (4a) Beginner uses one sequence, Advanced the guide's two. The third is where to start:
+
+**Where to start** (Boaz, 2026-12-25: "only in advanced mode"). Beginner always starts from white. Advanced starts from what is done already, in any colour: a whole layer (then it goes on with step 3); if there is none, a cross (step 2); if there is none, white. White wins between two that are equal. Done means that the sides fit too. The first words say it: "The yellow layer is done already. We start from it." A change to Beginner in the middle keeps the start colour. The start is looked at again whenever Advanced is entered: a new cube, the last cube opened again, "Start again", and the button Advanced in steps 1 and 2.
+
+`src/colours.js` does it. The solution (`engine.js`) knows only white and yellow, as the guide: the cube is given to it in other colours, and the real ones are put back in what is said and drawn.
 
 ## A whole solve for a script
 
@@ -40,6 +64,7 @@ Boaz, 2026-12-25 (`../PROMPT-beginner-3x3-simple-rules.md`), in both modes: one 
 node test/page.mjs                        # does the app still follow the guide?
 node test/script.mjs [N]                  # the reader's steps, both ways: solved, by the simple rules, outlines where the words say, "I'm lost", changing the way
 node test/script.mjs 1 beginner           # prints all steps of one cube: read them after a change of the words
+node test/hebrew.mjs                      # every text has its Hebrew
 node test/legal.mjs                       # real cubes pass, impossible ones are found
 node build/bank.mjs check                 # the ready cubes need every case
 python3 test/cube_model.py                # the app's cube = the guide's model.py
@@ -49,11 +74,16 @@ python3 test/make_photos.py DIR [A B]     # realistic made-up photos (Blender: p
 python3 test/photos.py DIR [mixed]        # the photo reader on them, in six kinds of light; or six real photos
 NODE_PATH=$(npm root -g) node test/browser.cjs DIR/0 [OUTDIR]     # the whole page, phone size (PART=1..4: a part; "-" for DIR: no photos)
 NODE_PATH=$(npm root -g) node test/voice_play.cjs OUTDIR          # the recorded clips really play (OUTDIR: from build/preview.py)
-NODE_PATH=$(npm root -g) node test/last.cjs                       # the last cube is offered again, also where the browser keeps nothing
+NODE_PATH=$(npm root -g) node test/last.cjs [OUTDIR]              # My cubes, names, a reload: no cube is lost, also where the browser keeps nothing
+NODE_PATH=$(npm root -g) node test/update.cjs [COMMIT]            # after a new version is pushed: a browser with the old files still starts, with the cube
 NODE_PATH=$(npm root -g) node test/one_voice.cjs                  # only the recorded voice, never the phone's own, also when the clips come late or never
+NODE_PATH=$(npm root -g) node test/start.cjs [OUTDIR]             # Advanced starts from what is done already, Beginner from white
+NODE_PATH=$(npm root -g) node test/hebrew_page.cjs [OUTDIR]       # the page in Hebrew: right to left, nothing left in English, every sentence has room
+NODE_PATH=$(npm root -g) node test/arrows.cjs [OUTDIR]            # the arrows come before the first turn and are gone when it begins, in both modes (script.mjs: they are true)
+NODE_PATH=$(npm root -g) node build/arrows.cjs OUTDIR [NAME]      # pictures of all the arrows, as the app draws them
 ```
 
-GitHub runs the first eight after every change of the guide or the app (`.github/workflows/beginner-3x3-app.yml`). To try the app before it is on the site: `python3 build/preview.py OUTDIR`.
+GitHub runs the first nine after every change of the guide or the app (`.github/workflows/beginner-3x3-app.yml`). To try the app before it is on the site: `python3 build/preview.py OUTDIR`.
 
 ## When the guide changes
 
