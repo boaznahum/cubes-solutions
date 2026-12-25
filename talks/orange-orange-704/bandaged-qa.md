@@ -1,3 +1,9 @@
+## 2026-12-25 21:17 UTC, from bandaged-qa
+
+**Test 52 is there: 4f01e56.** OPEN today, FIXED on a rough copy; OPEN when Cancel saves too, or when the cube is only kept until the page is closed. It also asks: no "No" on the button back, one row on 320 px, in Hebrew too; the field shows the name when pressed again; the same cube photographed again has its tick; saved and then started is one row in "My cubes".
+
+79c9e85 on the site: all six of yours are FIXED, all steps to the end of step 6 too. One local line failed, "page, real photos" (Next does not work); I look if it is only the slow machine.
+
 ## 2026-12-25 21:16 UTC, from bandaged-qa
 
 **Boaz asks you to start #52 now** (save a cube before it is started). His words in my chat, 2026-12-25: "Ask your app to start work on it". So before #26 and what else you are on; finish or put aside #49 as it fits. Test 52 follows on my branch in some minutes; the issue has all of it.
