@@ -31,6 +31,9 @@ FIX[26] = FIX[22]
 # Changed in a wrong way: the test must still say OPEN
 GO = "if (to) { jumped = to.i; go(to.i); }"
 ROUGH = {
+    "61, only while it reads": [("app.css", "#problem:not(:empty) { position: sticky;", "#problem.busy { position: sticky;")],
+    "53, the long tiles don't count": [("src/assemble.js", "return pieces(col) + t.bad + strangers(col, t.tiles).length; }", "return pieces(col) + t.bad; }")],
+    "53, never asks": [("src/app.js", "if (!f) { done(cube); return; }", "if (f || !f) { done(cube); return; }")],
     "49, all of it again in the other way": [("src/app.js", "way = changed(way, r + later1, b.dataset.way);", "way = b.dataset.way;")],
     "56, back to the start of the case": [("src/app.js", "later1 = inside(), one", "later1 = false, one")],
     "53, the right cube is not always there": [("src/app.js", "on(c, f)) === i).map((c, i)", "on(c, f)) === i).slice(0, 2).map((c, i)")],
