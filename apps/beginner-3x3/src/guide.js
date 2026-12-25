@@ -5,9 +5,10 @@
 import { STEPS, next } from './engine.js';
 import { carried } from './draw.js';
 import { NAMES } from './legal.js';
+import { ORDER, back, grade, guided, real, startOf, table } from './colours.js';
 
-const NUMBER = ['no', 'one', 'two', 'three', 'four'], Big = t => t[0].toUpperCase() + t.slice(1), ORDER = 'WYBRGO';
-const names = piece => [...piece].sort((a, b) => ORDER.indexOf(a) - ORDER.indexOf(b)).map(c => NAMES[c]), list = l => (l.length > 2 ? `${l.slice(0, -1).join(', ')} and ${l[l.length - 1]}` : l.join(' and '));
+const NUMBER = ['no', 'one', 'two', 'three', 'four'], Big = t => t[0].toUpperCase() + t.slice(1);
+const list = l => (l.length > 2 ? `${l.slice(0, -1).join(', ')} and ${l[l.length - 1]}` : l.join(' and '));
 const kind = piece => (piece.length === 3 ? 'corner' : 'edge');
 /** The guide's steps as the reader counts them (4a and 4b are both step 4), and their place in the guide's page. */
 export const STAGES = { cross: [1, 'White cross', 'cross'], corners: [2, 'White corners', 'corners'], middle: [3, 'Middle layer', 'middle'], up: [4, 'Yellow cross', 'yellow-cross'], sides: [4, 'Yellow cross', 'yellow-cross'], places: [5, 'Corners to their places', 'corner-places'], twist: [6, 'Turn the corners', 'twist'] };
@@ -16,6 +17,7 @@ export const STAGES = { cross: [1, 'White cross', 'cross'], corners: [2, 'White 
 export const SAY = {
   cube: { photos: 'This is your cube.', bank: 'This is the cube you chose.', scramble: 'This is the scrambled cube.' },
   facing: (up, front) => `The ${up} face is on top, the ${front} face is in front.`,
+  from: { layer: 'The white layer is done already. We start from it.', cross: 'The white cross is done already. We start from it.' },      // only Advanced: what is done, in any colour
   plan: 'We solve it in six steps, layer by layer.',
   start: 'Press Next to start.',
   ready: 'This cube is solved already.',
@@ -29,7 +31,7 @@ export const SAY = {
   // turning the whole cube: said each time what it does
   turnTo: { y: 'Turn the whole cube, y: like U, so the right face comes to the front.', y2: 'Turn the whole cube twice, y2: the back face comes to the front.', "y'": "Turn the whole cube back, y': the left face comes to the front.", x2: 'Turn the whole cube over, x2: yellow comes to the top.' },
   // a piece
-  now: piece => `Now the ${list(names(piece))} ${kind(piece)}: orange.`,
+  now: (piece, names) => `Now the ${list(names)} ${kind(piece)}: orange.`,
   place: { cross: 'Its place is at the top, in front: cyan.', corners: 'Its place is at the top, in front, on the right: cyan.' },
   good: 'Good, it is in its place.',
   moves: 'Now do the moves.',
@@ -100,11 +102,15 @@ export const SAY = {
   none6: 'The guide has no answer for this cube.',
 };
 
+/** The colours of a piece as they are named: the start colour first. In the colours of the guide. */
+export const names = (piece, base = 'W') => { const at = c => (c === 'W' ? -1 : ORDER.indexOf(table(base).back[c])); return [...piece].sort((a, b) => at(a) - at(b)).map(c => NAMES[c]); };
+
 /** Which squares have their colour in this step; the others are grey. A piece is named by its colours. */
-export const MATTERS = {
+const MATTERS = {
   cross: piece => piece.length === 2 && piece.includes('W'), corners: piece => piece.includes('W'), middle: piece => !piece.includes('Y'),
   up: (piece, colour) => !piece.includes('Y') || (piece.length === 2 && colour === 'Y'), sides: piece => !piece.includes('Y') || piece.length === 2,
 };
+export const matters = s => MATTERS[s.stage] && ((piece, colour) => { const { to } = table(s.base); return MATTERS[s.stage]([...piece].map(c => to[c]).join(''), to[colour]); });
 /** The places that a step fills, one after the other. */
 const GOAL = { cross: ['UF', 'UR', 'UB', 'UL'], corners: ['UFR', 'UBR', 'UBL', 'UFL'], middle: ['FR', 'BR', 'BL', 'FL'] };
 const fits = (cube, at) => [...at].every(f => cube.see(at, f) === cube.see(f, f));
@@ -114,25 +120,27 @@ function count(cube, stage) {
   const c = cube.copy(); if (c.see('U', 'U') !== (stage === 'middle' ? 'Y' : 'W')) c.turn('x2');
   return GOAL[stage].filter(at => fits(c, at)).length;
 }
-/** The turns of the whole cube that bring it to the hold of the start: white on top and blue in front; if the white layer is done already, yellow on top. */
-export function holding(cube) {
-  const moves = [], c = cube.copy(), bring = (list, face, colour) => { const m = list.find(m => c.copy().turn(m).see(face, face) === colour); if (m) { moves.push(m); c.turn(m); } }, Y = ['', 'y', 'y2', "y'"];
+/** The turns of the whole cube that bring it to the hold of the start: white on top and blue in front; if the white layer is done already, yellow on top.
+ *  base: the same with another start colour in the place of white. */
+export function holding(cube, base = 'W') {
+  const moves = [], c = guided(cube, base), bring = (list, face, colour) => { const m = list.find(m => c.copy().turn(m).see(face, face) === colour); if (m) { moves.push(m); c.turn(m); } }, Y = ['', 'y', 'y2', "y'"];
   bring(['', 'x2', 'x', "x'", 'z', "z'"], 'U', 'W'); bring(Y, 'F', 'B');
   if (count(c, 'cross') === 4 && count(c, 'corners') === 4) { moves.push('x2'); c.turn('x2'); bring(Y, 'F', 'B'); }
   return moves.join(' ');
 }
-export const held = cube => cube.copy().turn(holding(cube));
+export const held = (cube, base = 'W') => cube.copy().turn(holding(cube, base));
 
 /** All steps from this cube to the end. Each: {stage, round, count, cube (before the turn), after, turn: [moves], title, acts, before, marks (the outlines at its start and its end), wait, ...}
+ *  base: the start colour; left out: chosen here (colours.js), and then the cube is held for it. Every step has it: a new part of the same solve must get it.
  *  open: {stage, intro}: begin in this stage, with or without its first words (the reader changed the way). */
-export function script(start, rules, way, { from = 'photos', open = null } = {}) {
-  const steps = [], cube = start.copy(), slow = way === 'beginner', known = new Set(), told = new Set(), see = (a, f) => cube.see(a, f);
+export function script(start, rules, way, { from = 'photos', open = null, base = open ? 'W' : startOf(start, way) } = {}) {
+  const steps = [], cube = guided(open ? start : held(start, base), base), inReal = a => (typeof a === 'string' ? back(a, base) : a.say ? { ...a, say: back(a.say, base) } : a), slow = way === 'beginner', known = new Set(), told = new Set(), see = (a, f) => cube.see(a, f);
   let stage = open ? open.stage : 'start', round = 0, played = null, counted = [null, null];       // how many pieces are right, counted when a round begins
   const step = s => {
     const before = cube.copy(), turn = s.acts.filter(a => a.move).map(a => a.move);
     turn.forEach(m => cube.turn(m));
     if (s.over || counted[0] !== round) counted = [round, count(before, stage)];
-    steps.push({ stage, round, count: counted[1], before: [], marks: [], wait: true, ...s, turn, cube: before, after: cube.copy() });
+    steps.push({ stage, round, base, count: counted[1], before: [], marks: [], wait: true, ...s, title: back(s.title, base), name: back(s.name, base), acts: s.acts.map(inReal), turn, cube: real(before, base), after: real(cube, base) });
   };
   const after = (marks, moves) => moves.reduce(carried, marks), orange = ats => ats.map(at => ({ at, colour: 'orange' }));
   const road = (at, to) => [...(to && to !== at ? [{ at: to, colour: 'cyan', ...(stage === 'cross' && { rides: true }) }] : []), { at, colour: 'orange' }];
@@ -166,11 +174,12 @@ export function script(start, rules, way, { from = 'photos', open = null } = {})
   }
 
   if (!open) {
-    const front = NAMES[see('F', 'F')], up = NAMES[see('U', 'U')], over = cube.solved();
-    step({ title: { bank: 'The cube you chose', scramble: 'The scrambled cube' }[from] || 'Your cube', acts: over ? [SAY.cube[from], SAY.ready] : [SAY.cube[from], { rest: true }, SAY.facing(up, front), ...why(SAY.plan), SAY.start], end: over });
+    const front = NAMES[see('F', 'F')], up = NAMES[see('U', 'U')], over = cube.solved(), what = way === 'advanced' && !over ? [null, 'cross', 'layer'][grade(start, base)] : null;
+    step({ title: { bank: 'The cube you chose', scramble: 'The scrambled cube' }[from] || 'Your cube', acts: over ? [SAY.cube[from], SAY.ready] : [SAY.cube[from], { rest: true }, ...(what ? [SAY.from[what]] : []), SAY.facing(up, front), ...why(SAY.plan), SAY.start], end: over });
     if (over) return steps;
   }
-  for (const name of STEPS.slice(open ? STEPS.indexOf(open.stage) : 0)) {
+  const ready = open || way !== 'advanced' ? 0 : grade(start, base);      // the steps that the first words have spoken of already
+  for (const name of STEPS.slice(open ? STEPS.indexOf(open.stage) : ready)) {
     if (cube.solved()) break;
     stage = name; round++;
     const title = STAGES[name][1], ask = piece => next(name, rules, see, piece), now = { piece: null, last: null, side: null };
@@ -201,14 +210,14 @@ export function script(start, rules, way, { from = 'photos', open = null } = {})
 
   /** Steps 1 to 3: one piece after the other. */
   function pieces(hit, now, name) {
-    const what = Big(names(hit.piece).join('-')) + ' ' + kind(hit.piece), marks = road(hit.at, hit.to), rule = hit.rule && hit.rule.case, first = hit.piece !== now.piece;
+    const what = Big(names(hit.piece, base).join('-')) + ' ' + kind(hit.piece), marks = road(hit.at, hit.to), rule = hit.rule && hit.rule.case, first = hit.piece !== now.piece;
     if (first) round++;
     // which piece, and the cube is turned so that its place is in front
     const side = name === 'middle' && !hit.stuck && now.side !== hit.piece;
     if (first || hit.do === 'hold' || side) {
       const hold = hit.do === 'hold' ? hit.moves : [], acts = [];
       if (first && hit.stuck) acts.push(SAY.stuck); else if (first && name === 'middle') acts.push(...once(SAY.look3));
-      if (first) acts.push({ say: SAY.now(hit.piece), marks, rest: true });
+      if (first) acts.push({ say: SAY.now(hit.piece, names(hit.piece, base)), marks, rest: true });
       if (hit.stuck) acts.push(...why(SAY.stuckFront));
       if (side) { acts.push(...why(SAY.side(NAMES[hit.side]))); now.side = hit.piece; }
       acts.push(...whole(hold));

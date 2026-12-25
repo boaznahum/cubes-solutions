@@ -52,7 +52,7 @@ Where the guide leaves a choice, the app needs one fixed answer. For choices 2 a
 | 6 | step 5: "look again" | the same sequence once more, if they are not all in their places |
 | 7 | step 5: no corner in place, "from any side" | as the cube is held now |
 | 8 | step 4b: how the cube is held | as it is held now |
-| 9 | the start | white on top, blue in front. If the white layer is done already: yellow on top |
+| 9 | the start | white on top, blue in front. If the white layer is done already: yellow on top. Only Advanced (Boaz, 2026-12-25): from a layer that is done, in any colour; if none, from a cross; if none, white |
 
 **Two choices about the guiding:**
 

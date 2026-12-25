@@ -5,16 +5,18 @@ import { Cube, PLACES, SOLVED } from '../src/cube.js';
 import { SAY, held, history, script } from '../src/guide.js';
 import { readPage } from '../src/page.js';
 import { simple } from '../src/simple.js';
+import { real, startOf } from '../src/colours.js';
 import { sentences } from '../build/voice_list.mjs';
 import { broken } from './rules.mjs';
 const { cases } = readPage(fs.readFileSync(new URL('../../../guides/beginner-3x3/index.html', import.meta.url), 'utf8')), WAYS = { beginner: simple(cases), advanced: cases };
-const N = +(process.argv[2] || 60), show = process.argv[3], bad = {}, used = new Set(), all = new Set(sentences(cases)), wrong = t => { bad[t] = (bad[t] || 0) + 1; };
+const N = +(process.argv[2] || 60), show = process.argv[3], bad = {}, used = new Set(), all = new Set(sentences(cases)), sounds = all, wrong = t => { bad[t] = (bad[t] || 0) + 1; };
 const crosses = [];
 // Boaz's own cube (2026-12-25): two opposite white edges swapped, the rest of the cross done. It must be his nine turns, with U' twice, not joined
 {
   const cube = held(new Cube(SOLVED).turn('x2 U')).turn("U'").turn("R U R' U' R' F R2 U' R' U' R U R' F'");      // (it swaps two corners too)
   for (const way of Object.keys(WAYS)) {
-    const steps = script(cube, WAYS[way], way), got = steps.filter(s => s.stage === 'cross').flatMap(s => s.turn).filter(m => m[0] !== 'y').join(' ');
+    if (startOf(cube, way) !== (way === 'advanced' ? 'Y' : 'W')) wrong(`${way}: Boaz's own cube: from ${startOf(cube, way)}`);      // (its yellow layer is done)
+    const steps = script(cube, WAYS[way], way, { base: 'W' }), got = steps.filter(s => s.stage === 'cross').flatMap(s => s.turn).filter(m => m[0] !== 'y').join(' ');
     if (got !== "U R' U' U' R U U L' U'") wrong(`${way}: Boaz's own cube: ${got}`);
     if (!steps[steps.length - 1].after.solved()) wrong(`${way}: Boaz's own cube is not solved`);
   }
@@ -45,11 +47,28 @@ for (let n = 0; n < N; n++) {
     if (n < 6) for (const { step, done, cube: c } of history(steps, steps.length - 1)) if (!c.copy().turn([...steps[step].turn.slice(done), ...steps.slice(step + 1).flatMap(s => s.turn)].join(' ')).solved()) wrong('lost: the rest does not lead to the end');
     // the other way, from the start of any round
     const k = rnd(steps.length), at = steps.findIndex(s => s.round === steps[k].round), other = way === 'beginner' ? 'advanced' : 'beginner';
-    if (steps[at].stage !== 'start') { const s = script(steps[at].cube, WAYS[other], other, { open: { stage: steps[at].stage, intro: !!steps[at].intro } }); if (!s[s.length - 1].after.solved()) wrong('changing the way: not solved'); }
+    if (steps[at].stage !== 'start') { const s = script(steps[at].cube, WAYS[other], other, { base: steps[at].base, open: { stage: steps[at].stage, intro: !!steps[at].intro } }); if (!s[s.length - 1].after.solved()) wrong('changing the way: not solved'); }
     const t = total[way]; t[0] += steps.length; t[1] += steps.filter(s => s.wait).length; t[2] += steps.flatMap(s => s.turn).length;
     if (show && !n && way === show) for (const s of steps) console.log(`${s.stage} ${s.round} ${s.count ?? ''} [${s.title}] ${s.sum || ''} ${s.acts.map(a => (a.move ? `«${a.say}» ${a.move}` : (a.say || (a.rest ? '(rest)' : a)) + (a.marks ? ' ' + a.marks.map(m => m.colour + m.at) : ''))).join(' | ')} → ${s.marks.map(m => m.colour + m.at)}${s.wait ? ' WAIT' : ''}`);
   }
 }
+// Advanced starts from what is done already, in every colour; Beginner from white. A change of the mode in the middle keeps the start colour
+let begun = 0;
+for (const base of 'WYBRGO') for (const [stage, what] of [['corners', 'cross'], ['middle', 'layer']]) for (let k = 0; k < 4; k++) {
+  const all = script(held(new Cube(SOLVED).turn(Array.from({ length: 30 }, () => 'UDFBRL'[rnd(6)] + ['', "'", '2'][rnd(3)]).join(' '))), cases, 'advanced', { base: 'W' }), cube = real(all.find(s => s.stage === stage).cube, base), name = `${what} of ${base}`;
+  if (startOf(cube, 'beginner') !== 'W') wrong('Beginner does not start from white');
+  if (startOf(cube, 'advanced') !== base) { if (!(what === 'cross')) wrong(`${name}: starts from ${startOf(cube, 'advanced')}`); continue; }      // (two crosses can be done)
+  const steps = script(cube, cases, 'advanced'), first = steps.find(s => s.turn.some(m => !/[xyz]/.test(m))), says = steps[0].acts.map(a => a.say || a).join(' '); begun++;
+  if (!steps[steps.length - 1].after.solved() || steps.some(s => s.base !== base)) wrong(`${name}: not solved, or another start colour in the middle`);
+  if (steps.some(s => s.stage === 'cross')) wrong(`${name}: step 1 is there`);
+  if (!says.includes(`${what} is done already. We start from it.`)) wrong(`${name}: it does not say why: ${says}`);
+  if (first && steps[0].after.see('U', 'U') !== (what === 'cross' ? base : { W: 'Y', Y: 'W', B: 'G', G: 'B', R: 'O', O: 'R' }[base])) wrong(`${name}: held wrong`);
+  for (const t of steps.flatMap(s => s.acts.map(a => a.say || a)).filter(t => typeof t === 'string')) { used.add(t); if (!sounds.has(t)) wrong('no sound file for: ' + t); }
+  const at = steps.findIndex((s, i) => i > steps.length / 3 && s.round !== steps[i - 1].round), s = steps[at], rest = script(s.cube, WAYS.beginner, 'beginner', { base: s.base, open: { stage: s.stage, intro: !!s.intro } });
+  if (!rest[rest.length - 1].after.solved() || rest.some(x => x.base !== base) || JSON.stringify(rest[0].cube.colours) !== JSON.stringify(s.cube.colours)) wrong(`${name}: changing the mode does not keep the start colour`);
+  for (const t of rest.flatMap(s => s.acts.map(a => a.say || a)).filter(t => typeof t === 'string')) { used.add(t); if (!sounds.has(t)) wrong('no sound file for: ' + t); }
+}
+console.log(`${begun} cubes with a cross or a layer done already, in every colour`); if (begun < 36) wrong('too few of them');
 for (const w of Object.keys(WAYS)) console.log(`${w}: for one cube ${total[w].map(v => Math.round(v / N)).join(' / ')} steps / times Next / turns`);
 console.log(`the white cross of a random cube: ${(crosses.reduce((a, b) => a + b) / crosses.length).toFixed(1)} turns, at most ${Math.max(...crosses)}`);
 if (Math.max(...crosses) > 25) wrong('the white cross needs too many turns');

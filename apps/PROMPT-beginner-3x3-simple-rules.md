@@ -30,7 +30,7 @@ The person must always see why a turn is done. Never show the moves as a row of 
 
 ## What must hold
 
-- White on top. Always start with white, also when another layer is nearly done.
+- White on top. Always start with white, also when another layer is nearly done. (Changed by Boaz the same day, only for Advanced: it starts from a layer or a cross that is done already; `beginner-3x3/README.md`.)
 - One white edge at a time. The guide leaves the order open now; keep the app's order (blue, red, green, orange). Turn the whole cube until the centre of the edge's other colour is **in front**. The edge's place is then the top front.
 - **No middle-layer turns** (`E`, `M`, `S`) in step 1. No `F' R' D' R F2`.
 - `B` only in the one case below that needs it, and `B'` in its mirror.

@@ -1,0 +1,200 @@
+22dbf43974.m4a|The white layer is done already. We start from it.|3.0
+59eaa14c53.m4a|The white cross is done already. We start from it.|3.0
+aa44522662.m4a|The yellow layer is done already. We start from it.|3.2
+435e30f9ec.m4a|The yellow cross is done already. We start from it.|3.2
+4ea4d02127.m4a|Step 2: the yellow corners.|2.1
+54d4beb6b4.m4a|Step 4: the white cross.
+9544bd5429.m4a|Now the side colours of the white cross.|2.0
+9e9dbe68d9.m4a|Step 5: the white corners go to their places.|2.6
+ae2aa8a4ad.m4a|Step 6: turn the white corners.|2.1
+acd8e0d742.m4a|The goal: the whole yellow layer, with one colour in the top row of each face.|4.7
+84bda47cd8.m4a|The goal: the two bottom layers. Four edges are missing, the ones with no white.|4.8
+fcff61d42b.m4a|The goal: a white cross on top.|2.1
+979ac31a8d.m4a|The yellow layer is done.|1.5
+be278b161e.m4a|The white cross is there.
+3c52130216.m4a|The yellow corners are done already.|2.2
+07fb16ea77.m4a|The white cross is there already.|1.8
+ad49bd7922.m4a|One yellow corner is in its place already.|2.6
+2e715356a1.m4a|Two yellow corners are in their places already.|2.6
+dc4777f1b1.m4a|Three yellow corners are in their places already.|2.6
+af346bc97a.m4a|Turn the whole cube over, X 2: white comes to the top.|3.8
+a8f6b53df1.m4a|Now the yellow, blue and orange corner: orange.|3.4
+bfa6c71ccd.m4a|Now the yellow, green and orange corner: orange.|3.4
+e5aeff3dfb.m4a|Now the yellow, red and green corner: orange.|3.2
+fd5a560f06.m4a|Now the yellow, blue and red corner: orange.|3.2
+3d5c647bd9.m4a|Yellow faces down.
+02c25d283d.m4a|Yellow faces the front.
+929198226b.m4a|Yellow faces the right.
+bb0988b1dc.m4a|These moves turn it, so that yellow doesn't face down.|2.8
+f445f114b3.m4a|We look for an edge on top with no white.|2.2
+43c91e971f.m4a|Every edge on top has white. So one is stuck in a wrong place.|3.8
+1d262d757e.m4a|Look only at the four edges on top. How many show white?|3.4
+14a155b817.m4a|Turn U prime until a corner without white on top is at the front, on the right.|4.5
+4584ff071b.m4a|White is on top now. Turn U prime to bring the next corner.|3.4
+f0f5453c8e.m4a|White is on the right. Do the four moves two times.|2.8
+54029ee334.m4a|White is in front. Do the four moves four times.|2.6
+04c7bc39ae.m4a|Every corner shows white on top. Turn U until the faces fit.|3.8
+ef7d26a67c.m4a|The blue face is on top, the red face is in front.|3.0
+ee922c288e.m4a|The blue face is on top, the white face is in front.|3.0
+50b28c8ab7.m4a|The blue face is on top, the orange face is in front.|3.2
+af588a1e9e.m4a|The blue face is on top, the yellow face is in front.|3.2
+8fcedba39f.m4a|The green face is on top, the red face is in front.|3.0
+a4aeb68224.m4a|The green face is on top, the white face is in front.|3.0
+d590bd76dc.m4a|The green face is on top, the orange face is in front.|3.2
+8d697259a0.m4a|The green face is on top, the yellow face is in front.|3.2
+94cc6416d6.m4a|The blue layer is done already. We start from it.|3.0
+c5453f80d6.m4a|The blue cross is done already. We start from it.|3.0
+dd2c7ba9b2.m4a|Step 2: the blue corners.|1.9
+ba2464a748.m4a|Step 4: the green cross.
+9574a9adcf.m4a|Now the side colours of the green cross.|2.0
+bfb6de2e11.m4a|Step 5: the green corners go to their places.|2.6
+671b5d46ba.m4a|Step 6: turn the green corners.|2.1
+d332153f04.m4a|The goal: the whole blue layer, with one colour in the top row of each face.|4.6
+45738ea308.m4a|The goal: the two bottom layers. Four edges are missing, the ones with no green.|4.8
+58c104b5b1.m4a|The goal: a green cross on top.|2.1
+4c1f493240.m4a|The blue layer is done.
+673e76ff53.m4a|The green cross is there.
+2d45cf2f30.m4a|The green cross is done.
+395d103971.m4a|The blue corners are done already.|2.0
+95396f0242.m4a|The green cross is there already.|1.8
+7517f86d1a.m4a|One blue corner is in its place already.|2.4
+be6aff4915.m4a|Two blue corners are in their places already.|2.4
+761eeac611.m4a|Three blue corners are in their places already.|2.4
+e57cb2f171.m4a|Turn the whole cube over, X 2: green comes to the top.|3.8
+834f4ee483.m4a|Now the blue, white and red corner: orange.|3.0
+b57458a7a1.m4a|Now the blue, white and orange corner: orange.|3.2
+1d62565aa8.m4a|Now the blue, yellow and orange corner: orange.|3.4
+9d57f90960.m4a|Now the blue, yellow and red corner: orange.|3.2
+b0d477e7a9.m4a|Now the yellow and orange edge: orange.|2.6
+2143721eb5.m4a|Now the yellow and red edge: orange.|2.4
+67a5733020.m4a|Blue faces down.
+95e830a574.m4a|Blue faces the front.
+9037aa79a2.m4a|Blue faces the right.
+382ac6eca5.m4a|These moves turn it, so that blue doesn't face down.|2.6
+20ab2704cd.m4a|We look for an edge on top with no green.|2.2
+5678773772.m4a|Its side colour is white: the white centre must be in front.|3.2
+fe3f58fe1c.m4a|Its side colour is yellow: the yellow centre must be in front.|3.6
+83221cf613.m4a|Every edge on top has green. So one is stuck in a wrong place.|3.8
+a3ffa47a24.m4a|Look only at the four edges on top. How many show green?|3.4
+0b968bca30.m4a|From now on, don't turn the whole cube. The white face stays in front.|4.0
+b9c241761c.m4a|From now on, don't turn the whole cube. The yellow face stays in front.|4.2
+041bbab956.m4a|Turn U prime until a corner without green on top is at the front, on the right.|4.5
+a003a01774.m4a|Green is on top now. Turn U prime to bring the next corner.|3.4
+78f3c67575.m4a|Green is on the right. Do the four moves two times.|2.8
+97a95e87aa.m4a|Green is in front. Do the four moves four times.|2.6
+103e66ac3d.m4a|Every corner shows green on top. Turn U until the faces fit.|3.8
+3e17dc0415.m4a|The red face is on top, the blue face is in front.|3.0
+86efec4e9b.m4a|The red face is on top, the yellow face is in front.|3.2
+24273363af.m4a|The red face is on top, the green face is in front.|3.0
+da85207822.m4a|The red face is on top, the white face is in front.|3.0
+7215efda72.m4a|The orange face is on top, the blue face is in front.|3.2
+2e08610c1f.m4a|The orange face is on top, the yellow face is in front.|3.4
+6a38ade990.m4a|The orange face is on top, the green face is in front.|3.2
+4a7a8597c2.m4a|The orange face is on top, the white face is in front.|3.2
+030db3a53f.m4a|The red layer is done already. We start from it.|3.0
+baf509cec7.m4a|The red cross is done already. We start from it.|3.0
+f4e06babc2.m4a|Step 2: the red corners.|1.9
+55d7c96594.m4a|Step 4: the orange cross.|1.9
+781760513b.m4a|Now the side colours of the orange cross.|2.2
+832a51bbc0.m4a|Step 5: the orange corners go to their places.|2.8
+7d21b3e5eb.m4a|Step 6: turn the orange corners.|2.2
+1d2bb70400.m4a|The goal: the whole red layer, with one colour in the top row of each face.|4.6
+8ae3a55024.m4a|The goal: the two bottom layers. Four edges are missing, the ones with no orange.|5.0
+1efab0c4d0.m4a|The goal: a orange cross on top.|2.2
+0b0a8b92b3.m4a|The red layer is done.
+cb3a574c6a.m4a|The orange cross is there.|1.5
+fae76917cf.m4a|The orange cross is done.|1.5
+17f710587e.m4a|The red corners are done already.|2.0
+e8a760fe5d.m4a|The orange cross is there already.|2.0
+5bed89615e.m4a|One red corner is in its place already.|2.4
+be7857c4df.m4a|Two red corners are in their places already.|2.4
+060aaa57c1.m4a|Three red corners are in their places already.|2.4
+751085ab58.m4a|Turn the whole cube over, X 2: orange comes to the top.|4.0
+0bd0005ab8.m4a|Now the red, yellow and blue corner: orange.|3.2
+326abeb39e.m4a|Now the red, yellow and green corner: orange.|3.2
+9393166fad.m4a|Now the red, white and green corner: orange.|3.0
+5b099efd14.m4a|Now the red, white and blue corner: orange.|3.0
+46a42c974f.m4a|Now the yellow and blue edge: orange.|2.4
+02d7a2268c.m4a|Now the yellow and green edge: orange.|2.4
+6855ad5e84.m4a|Red faces down.
+8b43a05b83.m4a|Red faces the front.
+0a3f28c810.m4a|Red faces the right.
+a365d5875d.m4a|These moves turn it, so that red doesn't face down.|2.6
+922c0c9e1f.m4a|We look for an edge on top with no orange.|2.4
+aca5265e31.m4a|Every edge on top has orange. So one is stuck in a wrong place.|4.0
+b37c8ea199.m4a|Look only at the four edges on top. How many show orange?|3.6
+cc097934b5.m4a|Turn U prime until a corner without orange on top is at the front, on the right.|4.7
+ad4b7f0ac4.m4a|Orange is on top now. Turn U prime to bring the next corner.|3.6
+9c77a2a1b7.m4a|Orange is on the right. Do the four moves two times.|3.0
+a452ba706f.m4a|Orange is in front. Do the four moves four times.|2.8
+4ba45c4101.m4a|Every corner shows orange on top. Turn U until the faces fit.|4.0
+c4d41f0d34.m4a|The green layer is done already. We start from it.|3.0
+4c9b79d51a.m4a|The green cross is done already. We start from it.|3.0
+f5a6e10879.m4a|Step 2: the green corners.|1.9
+20d06a8403.m4a|Step 4: the blue cross.
+a60dfaa6c1.m4a|Now the side colours of the blue cross.|2.0
+d79da8d68f.m4a|Step 5: the blue corners go to their places.|2.6
+95efd43ab7.m4a|Step 6: turn the blue corners.|2.1
+50bc7366a4.m4a|The goal: the whole green layer, with one colour in the top row of each face.|4.6
+ea32f3e3f9.m4a|The goal: the two bottom layers. Four edges are missing, the ones with no blue.|4.8
+f4821aee06.m4a|The goal: a blue cross on top.|2.1
+c62c7ceb36.m4a|The green layer is done.
+cacdcc0870.m4a|The blue cross is there.
+1a0753c907.m4a|The blue cross is done.
+8b7c2a765a.m4a|The green corners are done already.|2.0
+b9d8a7d175.m4a|The blue cross is there already.|1.8
+3374f88a06.m4a|One green corner is in its place already.|2.4
+0897fe3db4.m4a|Two green corners are in their places already.|2.4
+1820fb1fe2.m4a|Three green corners are in their places already.|2.4
+098b224a5e.m4a|Turn the whole cube over, X 2: blue comes to the top.|3.8
+39b29a506d.m4a|Now the green, yellow and red corner: orange.|3.2
+89a9182c78.m4a|Now the green, yellow and orange corner: orange.|3.4
+5ada4f24ba.m4a|Now the green, white and orange corner: orange.|3.2
+ee259c85fd.m4a|Now the green, white and red corner: orange.|3.0
+3101501a3e.m4a|Green faces down.
+377e1c42bb.m4a|Green faces the front.
+f3f666af80.m4a|Green faces the right.
+09b7c03c59.m4a|These moves turn it, so that green doesn't face down.|2.6
+82e14c2b5f.m4a|We look for an edge on top with no blue.|2.2
+ada63e8bcd.m4a|Every edge on top has blue. So one is stuck in a wrong place.|3.8
+840fd3966b.m4a|Look only at the four edges on top. How many show blue?|3.4
+0e88269e3b.m4a|Turn U prime until a corner without blue on top is at the front, on the right.|4.5
+d1ab1091fd.m4a|Blue is on top now. Turn U prime to bring the next corner.|3.4
+3a720b398b.m4a|Blue is on the right. Do the four moves two times.|2.8
+294030561a.m4a|Blue is in front. Do the four moves four times.|2.6
+db72373c74.m4a|Every corner shows blue on top. Turn U until the faces fit.|3.8
+f89e35ff9a.m4a|The orange layer is done already. We start from it.|3.2
+3264c00c67.m4a|The orange cross is done already. We start from it.|3.2
+bef3d5fd14.m4a|Step 2: the orange corners.|2.1
+4c8d5380a7.m4a|Step 4: the red cross.
+727aa488f7.m4a|Now the side colours of the red cross.|2.0
+2ce15ae14c.m4a|Step 5: the red corners go to their places.|2.6
+6d1dfecdca.m4a|Step 6: turn the red corners.|2.1
+2102850562.m4a|The goal: the whole orange layer, with one colour in the top row of each face.|4.7
+7d6fa5135d.m4a|The goal: the two bottom layers. Four edges are missing, the ones with no red.|4.8
+41012162d1.m4a|The goal: a red cross on top.|2.1
+293a949f99.m4a|The orange layer is done.|1.5
+57766bc488.m4a|The red cross is there.
+9ab3221997.m4a|The red cross is done.
+98edd072be.m4a|The orange corners are done already.|2.2
+4345af97ac.m4a|The red cross is there already.|1.8
+38c098de00.m4a|One orange corner is in its place already.|2.6
+c41a674989.m4a|Two orange corners are in their places already.|2.6
+0c21a0f1a5.m4a|Three orange corners are in their places already.|2.6
+9d0da7ecba.m4a|Turn the whole cube over, X 2: red comes to the top.|3.8
+9847940eaf.m4a|Now the orange, white and blue corner: orange.|3.2
+8bed7c4eee.m4a|Now the orange, white and green corner: orange.|3.2
+d3a3a451dc.m4a|Now the orange, yellow and green corner: orange.|3.4
+b1fc50a760.m4a|Now the orange, yellow and blue corner: orange.|3.4
+0da30d7aa0.m4a|Orange faces down.
+799d018fa9.m4a|Orange faces the front.
+cf9525d533.m4a|Orange faces the right.
+da10a56ed2.m4a|These moves turn it, so that orange doesn't face down.|2.8
+22d0a043e6.m4a|We look for an edge on top with no red.|2.2
+42ffcd6965.m4a|Every edge on top has red. So one is stuck in a wrong place.|3.8
+32ab7a1eca.m4a|Look only at the four edges on top. How many show red?|3.4
+37e384c87d.m4a|Turn U prime until a corner without red on top is at the front, on the right.|4.5
+3d0f99d42f.m4a|Red is on top now. Turn U prime to bring the next corner.|3.4
+7a2b33f335.m4a|Red is on the right. Do the four moves two times.|2.8
+73b43ecfdd.m4a|Red is in front. Do the four moves four times.|2.6
+5f894c73dc.m4a|Every corner shows red on top. Turn U until the faces fit.|3.8

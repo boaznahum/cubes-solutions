@@ -5,7 +5,7 @@ import re
 from pathlib import Path
 VOICE = Path(__file__).resolve().parent.parent / 'voice'
 speed = Path(__file__).with_name('voice_speed.py').read_text(encoding='utf-8')
-ns = {'re': re}
+ns = {'re': re, 'HE': False}
 exec(re.search(r'^WORDS.*?(?=^def measure)', speed, re.S | re.M)[0], ns)      # the same count of syllables as there
 for line in (VOICE / 'sentences.txt').read_text(encoding='utf-8').splitlines():
     name, _, words = line.split('\t')

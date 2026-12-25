@@ -1,15 +1,19 @@
 // The Hebrew of every sentence (SAY in guide.js). The code keeps its English sentences; they are turned into Hebrew only when they are shown or spoken.
 // Written with vowel points, so that masculine and feminine are plain to whoever changes a text. The subtitle has none, and the voice gets only a few: ONLY below. Words as in the videos: edge צלע, corner פינה, face פאה, layer שכבה, centre מרכז, move מהלך. The reader is addressed in the plural.
+import { ORDER, table } from './colours.js';
+import { NAMES } from './legal.js';
 const HE_F = { white: 'לְּבָנָה', yellow: 'צְּהוּבָּה', blue: 'כְּחוּלָּה', red: 'אֲדוּמָּה', green: 'יְּרוּקָּה', orange: 'כְּתוּמָּה' };      // the face, the edge: she. After "the"
 const HE_M = { white: 'לָבָן', yellow: 'צָהוֹב', blue: 'כָּחוֹל', red: 'אָדוֹם', green: 'יָרוֹק', orange: 'כָּתוֹם' };            // the colour, the centre: he
-const THE_M = { blue: 'הַכָּחוֹל', red: 'הָאָדוֹם', green: 'הַיָּרוֹק', orange: 'הַכָּתוֹם' };
+const THE_M = { white: 'הַלָּבָן', yellow: 'הַצָּהוֹב',  blue: 'הַכָּחוֹל', red: 'הָאָדוֹם', green: 'הַיָּרוֹק', orange: 'הַכָּתוֹם' };
 const the = c => (c === 'red' ? 'הָ' : 'הַ') + HE_F[c], bare = c => ({ yellow: 'צְהוּבָּה', green: 'יְרוּקָּה', white: 'לְבָנָה' })[c] || HE_F[c], and = c => 'וְ' + HE_M[c].replace(/^(כ\u05b8)\u05bc/, '$1');
-const SIDES = ['blue', 'red', 'green', 'orange'], ORANGE = 'מְסוּמֶּנֶת בְּכָתוֹם', TOP = 'אֶת הַשִּׁכְבָה הָעֶלְיוֹנָה', HER = 'בַּמָּקוֹם שֶׁלָּהּ', THEIRS = 'בַּמְּקוֹמוֹת שֶׁלָּהֶן', GOAL = 'הַמַּטָּרָה: ', THESE = 'הַמַּהֲלָכִים הָאֵלֶּה', ALL = 'אֶת כָּל הַקּוּבִּיָּה';
+const ORANGE = 'מְסוּמֶּנֶת בְּכָתוֹם', TOP = 'אֶת הַשִּׁכְבָה הָעֶלְיוֹנָה', HER = 'בַּמָּקוֹם שֶׁלָּהּ', THEIRS = 'בַּמְּקוֹמוֹת שֶׁלָּהֶן', GOAL = 'הַמַּטָּרָה: ', THESE = 'הַמַּהֲלָכִים הָאֵלֶּה', ALL = 'אֶת כָּל הַקּוּבִּיָּה';
 
 export const HE = {
   'This is your cube.': 'זֹאת הַקּוּבִּיָּה שֶׁלָּכֶם.',
   'This is the cube you chose.': 'זֹאת הַקּוּבִּיָּה שֶׁבְּחַרְתֶּם.',
   'This is the scrambled cube.': 'זֹאת הַקּוּבִּיָּה הַמְּעוּרְבֶּבֶת.',
+  'The white layer is done already. We start from it.': 'הַשִּׁכְבָה הַלְּבָנָה כְּבָר גְּמוּרָה. מַתְחִילִים מֵהַשִּׁכְבָה הַזֹּאת.',
+  'The white cross is done already. We start from it.': 'הַצְּלָב הַלָּבָן כְּבָר גָּמוּר. מַתְחִילִים מֵהַצְּלָב הַזֶּה.',
   'We solve it in six steps, layer by layer.': 'נִפְתּוֹר אוֹתָהּ בְּשִׁישָּׁה שְׁלַבִּים, שִׁכְבָה אַחֲרֵי שִׁכְבָה.',
   'Press Next to start.': 'לַחֲצוּ עַל הַבָּא כְּדֵי לְהַתְחִיל.',
   'This cube is solved already.': 'הַקּוּבִּיָּה הַזֹּאת כְּבָר פְּתוּרָה.',
@@ -130,23 +134,35 @@ export const HE = {
   'The cube is solved. Well done!': 'הַקּוּבִּיָּה פְּתוּרָה. כָּל הַכָּבוֹד!',
   'The guide has no answer for this cube.': 'לַמַּדְרִיךְ אֵין תְּשׁוּבָה לַקּוּבִּיָּה הַזֹּאת.',
 };
-// the sentences with a colour or a number in them
-for (const up of ['white', 'yellow']) for (const f of SIDES) HE[`The ${up} face is on top, the ${f} face is in front.`] = `הַפֵּאָה ${the(up)} לְמַעְלָה, וְהַפֵּאָה ${the(f)} מִקָּדִימָה.`;
-for (const c of SIDES) {
-  HE[`Now the white and ${c} edge: orange.`] = `עַכְשָׁיו הַצֶּלַע הַלְּבָנָה-${bare(c)}, ${ORANGE}.`;
-  HE[`Its side colour is ${c}: the ${c} centre must be in front.`] = `צֶבַע הַצַּד שֶׁלָּהּ ${HE_M[c]}: הַמֶּרְכָּז ${THE_M[c]} צָרִיךְ לִהְיוֹת מִקָּדִימָה.`;
-  HE[`From now on, don't turn the whole cube. The ${c} face stays in front.`] = `מֵעַכְשָׁיו לֹא מְסוֹבְבִים ${ALL}. הַפֵּאָה ${the(c)} נִשְׁאֶרֶת מִקָּדִימָה.`;
-}
-for (const [a, b] of [['blue', 'red'], ['red', 'green'], ['green', 'orange'], ['blue', 'orange']]) {
-  HE[`Now the ${a} and ${b} edge: orange.`] = `עַכְשָׁיו הַצֶּלַע ${the(a)}-${bare(b)}, ${ORANGE}.`;
-  HE[`Now the white, ${a} and ${b} corner: orange.`] = `עַכְשָׁיו הַפִּינָה שֶׁל לָבָן, ${HE_M[a]} ${and(b)}, ${ORANGE}.`;
-}
+// the sentences with a number in them; those with colours: he() below
 for (const [en, one, many] of [['white edge', 'צֶלַע לְבָנָה', 'צְלָעוֹת לְבָנוֹת'], ['white corner', 'פִּינָה לְבָנָה', 'פִּינוֹת לְבָנוֹת'], ['middle edge', 'צֶלַע אֶמְצָעִית', 'צְלָעוֹת אֶמְצָעִיּוֹת']]) {
   HE[`One ${en} is in its place already.`] = `${one} אַחַת כְּבָר ${HER}.`;
   HE[`Two ${en}s are in their places already.`] = `שְׁתֵּי ${many} כְּבָר ${THEIRS}.`;
   HE[`Three ${en}s are in their places already.`] = `שָׁלוֹשׁ ${many} כְּבָר ${THEIRS}.`;
 }
 for (const l of 'UDFBRL') for (const t of ['', "'", '2']) HE[`${l + t}.`] = `${l + t}.`;
+
+// Another start colour (colours.js): the sentence of white and yellow with the other colours in it, he, she or many as there
+const MANY = { white: 'לְבָנוֹת', yellow: 'צְהוּבּוֹת', blue: 'כְּחוּלּוֹת', red: 'אֲדוּמּוֹת', green: 'יְרוּקּוֹת', orange: 'כְּתוּמּוֹת' }, BEFORE = { '': '', 'ה': 'הַ', 'שה': 'שֶׁהַ', 'וה': 'וְהַ', 'ל': 'לְ' };
+const bald = t => t.replace(/[\u0591-\u05c7]/g, ''), FORM = Object.fromEntries(Object.keys(HE_M).flatMap(c => [[bald(HE_M[c]), c, HE_M], [bald(HE_F[c]), c, HE_F], [bald(MANY[c]), c, MANY]].map(([w, ...f]) => [w, f])));
+const other = (t, change) => t.replace(/[\u0591-\u05ea]+/g, w => { const b = bald(w), m = FORM[b] ? [b, '', b] : /^(ה|שה|וה|ל)?(.+)$/.exec(b), f = m && FORM[m[2]]; return f ? BEFORE[m[1] || ''] + (f[1] === HE_F ? bare(change[f[0]]) : f[1][change[f[0]]]) : w; });
+const LETTERS = Object.fromEntries(Object.entries(NAMES).map(([k, v]) => [v, k])), COL = '(white|yellow|blue|red|green|orange)';
+const LIKE = [
+  [`Now the ${COL} and ${COL} edge: orange.`, (a, b) => `עַכְשָׁיו הַצֶּלַע ${the(a)}-${bare(b)}, ${ORANGE}.`],
+  [`Now the ${COL}, ${COL} and ${COL} corner: orange.`, (a, b, c) => `עַכְשָׁיו הַפִּינָה שֶׁל ${HE_M[a]}, ${HE_M[b]} ${and(c)}, ${ORANGE}.`],
+  [`The ${COL} face is on top, the ${COL} face is in front.`, (a, b) => `הַפֵּאָה ${the(a)} לְמַעְלָה, וְהַפֵּאָה ${the(b)} מִקָּדִימָה.`],
+  [`Its side colour is ${COL}: the ${COL} centre must be in front.`, c => `צֶבַע הַצַּד שֶׁלָּהּ ${HE_M[c]}: הַמֶּרְכָּז ${THE_M[c]} צָרִיךְ לִהְיוֹת מִקָּדִימָה.`],
+  [`From now on, don't turn the whole cube. The ${COL} face stays in front.`, c => `מֵעַכְשָׁיו לֹא מְסוֹבְבִים ${ALL}. הַפֵּאָה ${the(c)} נִשְׁאֶרֶת מִקָּדִימָה.`],
+].map(([t, make]) => [new RegExp(`^${t.replace(/\./g, '\\.')}$`), make]);
+/** The Hebrew of a sentence, with all its points; undefined: there is none. */
+export function he(t) {
+  if (HE[t]) return HE[t];
+  for (const [like, make] of LIKE) { const m = like.exec(t); if (m) return make(...m.slice(1)); }
+  for (const base of ORDER.slice(1)) {
+    const { to, back } = table(base), en = t.replace(new RegExp(`\\b${COL}\\b`, 'gi'), w => { const n = NAMES[to[LETTERS[w.toLowerCase()]]]; return w[0] < 'a' ? n[0].toUpperCase() + n.slice(1) : n; });
+    if (HE[en]) return other(HE[en], Object.fromEntries(Object.keys(to).map(c => [NAMES[c], NAMES[back[c]]])));
+  }
+}
 
 const POINTS = /[\u0591-\u05bd\u05bf\u05c1\u05c2\u05c4\u05c5\u05c7]/g, MOVE = /(?<![A-Za-z])[UDFBRLxy](?:['2](?![A-Za-z0-9]))?/g;
 /** The subtitle: without points; a move stays left to right (U', not 'U). */

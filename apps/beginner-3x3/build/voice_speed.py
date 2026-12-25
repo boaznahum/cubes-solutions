@@ -37,7 +37,7 @@ def measure(row):
 
 
 if HE:
-    points = json.loads(subprocess.run(['node', '--input-type=module', '-e', "import { HE } from './src/he.js'; console.log(JSON.stringify(HE))"], cwd=VOICE.parents[1], capture_output=True, check=True).stdout)
+    points = json.loads(subprocess.run(['node', '--input-type=module', '-e', "import { he } from './src/he.js'; import fs from 'node:fs'; console.log(JSON.stringify(Object.fromEntries(Object.keys(JSON.parse(fs.readFileSync('voice/he/index.json'))).map(t => [t, he(t)]))))"], cwd=VOICE.parents[1], capture_output=True, check=True).stdout)
     rows = [[f, points[t]] for t, f in json.loads((VOICE / 'index.json').read_text(encoding='utf-8')).items()]
 else:
     rows = [line.split('\t')[:2] for line in (VOICE / 'sentences.txt').read_text(encoding='utf-8').splitlines()]

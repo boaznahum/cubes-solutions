@@ -11,8 +11,8 @@ server.listen(0, async () => {
     const { Cube, SOLVED } = await import('/apps/beginner-3x3/src/cube.js'), { Drawing } = await import('/apps/beginner-3x3/src/draw.js');
     const put = () => { const c = document.createElement('canvas'); c.style.width = '400px'; document.body.append(c); return new Drawing(c); };
     if (how === 'cross') {
-      const { MATTERS } = await import('/apps/beginner-3x3/src/guide.js'), { carried } = await import('/apps/beginner-3x3/src/draw.js'), c = new Cube(SOLVED).turn("x2 U2 B' U2"), marks = [{ at: 'UF', colour: 'cyan', rides: true }, { at: 'BR', colour: 'orange' }], d = [put(), put(), put()];
-      d.forEach(x => { x.matters = MATTERS.cross; }); d[0].show(c, marks, { axis: 1, layers: [1], angle: -.9 }); const half = c.copy().turn('U2'), there = carried(marks, 'U2'); d[1].arrow = 'B'; d[1].show(half, there); d[2].show(half.copy().turn('B'), carried(there, 'B'));
+      const { matters } = await import('/apps/beginner-3x3/src/guide.js'), { carried } = await import('/apps/beginner-3x3/src/draw.js'), c = new Cube(SOLVED).turn("x2 U2 B' U2"), marks = [{ at: 'UF', colour: 'cyan', rides: true }, { at: 'BR', colour: 'orange' }], d = [put(), put(), put()];
+      d.forEach(x => { x.matters = matters({ stage: 'cross', base: 'W' }); }); d[0].show(c, marks, { axis: 1, layers: [1], angle: -.9 }); const half = c.copy().turn('U2'), there = carried(marks, 'U2'); d[1].arrow = 'B'; d[1].show(half, there); d[2].show(half.copy().turn('B'), carried(there, 'B'));
       return there.map(m => m.colour + ' ' + m.at).join(', ');
     }
     const mixed = new Cube(SOLVED).turn("R U2 F' L D B2 R' U F D' L2 B");

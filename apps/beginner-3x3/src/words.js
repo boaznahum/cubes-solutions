@@ -1,5 +1,5 @@
 // The language of the page. The code keeps its English texts; T() turns one into Hebrew when it is shown. The sentences of the guiding are in he.js.
-import { HE, shown } from './he.js';
+import { he, shown } from './he.js';
 export const page = { lang: 'en' };
 const M = { white: 'לבן', yellow: 'צהוב', blue: 'כחול', red: 'אדום', green: 'ירוק', orange: 'כתום' }, F = { white: 'לבנה', yellow: 'צהובה', blue: 'כחולה', red: 'אדומה', green: 'ירוקה', orange: 'כתומה' };      // he: colour, square is written with it; she: face, edge
 const MANY = { white: 'לבנות', yellow: 'צהובות', blue: 'כחולות', red: 'אדומות', green: 'ירוקות', orange: 'כתומות' };
@@ -45,6 +45,7 @@ const piece = (cols, k) => `${kind[k]} ${cols.toLowerCase().split('-').map(c => 
 const and = l => l.split(' and ').map(c => 'ה' + F[c]).join(' וה').replace(/והה/g, 'וה');
 const PIECE = '([A-Za-z]+(?:-[a-z]+){1,2}) (corner|edge)';
 const LIKE = [
+  [/^(\w+) cross$/, (_, c) => `הצלב ה${M[c.toLowerCase()]}`], [/^(\w+) corners$/, (_, c) => `הפינות ה${MANY[c.toLowerCase()]}`],
   [/^the (\w+) face on top and the (\w+) face in front$/, (_, a, b) => `הפאה ה${F[a]} למעלה והפאה ה${F[b]} מקדימה`],
   [/^Hold it with (.*)\.$/, (_, hold) => `החזיקו אותה כש${T(hold)}.`],
   [/^Step (\d) of 6: ([^·]+)(?: · (\d) of 4 done)?$/, (_, n, name, done) => `שלב ${n} מתוך 6: ${T(name)}${done ? ` · ${done} מתוך 4` : ''}`],
@@ -68,8 +69,8 @@ const compare = more => (more ? ' השוו, ולחצו על המשבצות הל�
 /** A text of the page in its language. A text without a Hebrew one stays English: test/hebrew.* finds it. */
 export function T(t) {
   if (page.lang === 'en' || !t) return t;
-  if (HE[t]) return shown(HE[t]);
   if (UI[t]) return UI[t];
+  const said = he(t); if (said) return shown(said);
   for (const [like, make] of LIKE) if (like.test(t)) return t.replace(like, make);
   return t;
 }
