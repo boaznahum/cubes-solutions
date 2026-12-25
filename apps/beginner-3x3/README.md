@@ -102,7 +102,7 @@ It says which version is on the site and if it is new since the last QA (`test/q
 
 - **ROWS.json:** the rows of the Google Sheet "Beginner 3x3 app: comments" (Drive, `My-Videos-ai/3x3`), range `A1:I60`, saved as the Sheets tool gives them. **DIR:** the sets of photos, below.
 - **A new row in the sheet needs a test:** `NO TEST` says so, and `CHANGED` when his words changed. Add it to `TESTS` in `test/comments.cjs`. Before you trust it, see it say OPEN on the app of today and FIXED on a copy where you made the change in a crude way.
-- `TO MARK`: fixed on the site: put ✅ and the date in "Fixed (Claude)". `NOT TRUE`: marked, but open. "Checked" and his notes are his own: never touch them.
+- `TO MARK`: fixed on the site: put "✅ Live" and the date in "Fixed (Claude)"; a new row gets "Open, not live". `NOT TRUE`: marked, but open. "Checked" and his notes are his own: never touch them.
 
 ## When the guide changes
 

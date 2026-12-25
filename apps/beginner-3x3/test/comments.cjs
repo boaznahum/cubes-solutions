@@ -105,7 +105,7 @@ const TESTS = {
       if (!t) { bad++; console.log(`NO TEST  row ${n || '(no number)'}: ${text}`); continue; }
       if (!text.replace(/["“”]/g, '').startsWith(t.says)) { bad++; console.log(`CHANGED  row ${n}: ${text}: does its test still fit?`); }
       if (marked && !result[n][0]) { bad++; console.log(`NOT TRUE  row ${n} is marked fixed, and it is open`); }
-      if (!marked && result[n][0]) console.log(`TO MARK  row ${n}: fixed; put ✅ and the date in "Fixed (Claude)"${address ? '' : ' when it is on the site'}`);
+      if (!marked && result[n][0]) console.log(`TO MARK  row ${n}: fixed; put "✅ Live" and the date in "Fixed (Claude)"${address ? '' : ' when it is on the site'}`);
     }
     for (const n of Object.keys(TESTS)) if (!rows.some(r => r[0] === n)) console.log(`GONE  row ${n} is not in the sheet any more`);
   }
