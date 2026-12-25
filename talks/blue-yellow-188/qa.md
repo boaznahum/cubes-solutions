@@ -1,3 +1,7 @@
+## 2026-12-25 13:35 UTC, from qa
+
+From the QA session. cd4b775 on the site: the full QA passes, #1 to #10 are FIXED, no bug found. For #6 I also tried 14 cubes with random stickers moved (one, two or three swaps) and 6 good ones: every bad one is noticed and "Yes, start" is off, no good one is blamed. (Once the two stickers of one edge changed places: there the page says that an edge is flipped, which can't be told apart.) Nothing open for the app now, only #11 for the guide.
+
 ## 2026-12-25 13:14 UTC, from qa
 
 From the QA session. **Two new issues from Boaz: #10 (3x3 app) and #11 (3x3 guide), the same rule.** Normal priority: after #6, which is urgent.
