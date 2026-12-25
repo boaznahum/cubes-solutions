@@ -25,7 +25,6 @@ FIX = {
   for (const s of squares) for (let k = 0; k < 3; k++) s[k] = back(lin(s[k]) * lin(table[k]) / lin(data[(5 * w + 5) * 4 + k]));      // the made-up photos lie on a table of a known colour
   return { squares, joins };""")],
     22: [("src/app.js", "$('yes').hidden = open1", "$('yes').hidden = false"), ("src/guide.js", "  while (downOf(cube).length) {", SOLVED + "  steps.push({ round: 0, lines: [], marks: [], acts: ['Solved.'], turn: [], cube: cube.copy(), after: cube.copy(), title: 'Solved', end: true }); return steps;\n  while (!start.blocked && downOf(cube).length) {")],
-    25: [("src/guide.js", END, SOLVED + "  steps[steps.length - 1].after = cube.copy();\n" + END)],
 }
 FIX[35] = [("src/draw.js", "ms = k === 2 ? 1300 : 850;", "ms = (k === 2 ? 1300 : 850) / (window.fast ? 3 : 1);"),
            ("src/app.js", "for (const t of list) while (true) { await gate;", "for (const t of list) while (true) { if (window.fast) return on(); await gate;"), ("src/app.js", "if (ok) break;", "if (ok || window.fast) break;"),

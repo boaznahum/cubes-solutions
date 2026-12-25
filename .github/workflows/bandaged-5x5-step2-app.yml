@@ -25,3 +25,5 @@ jobs:
       - run: python3 test/stress34.py broken
       - run: python3 test/stress5.py push 100
       - run: python3 test/stress5.py broken
+      - run: python3 test/stress6.py push 100
+      - run: python3 test/stress6.py broken

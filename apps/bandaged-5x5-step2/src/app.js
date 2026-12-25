@@ -226,7 +226,7 @@ function paint(s, told = true) {
 function title(s, now = s.at) {
   const h = $('title'); h.className = s.big ? 'big' : ''; h.dir = s.big ? 'ltr' : ''; h.replaceChildren();
   if (!s.sequence) { h.textContent = show(s.title); fit(); return; }
-  s.sequence.forEach((m, i) => { const e = document.createElement('span'); e.textContent = m; e.className = i === now ? 'now' : 'seq'; h.append(e, ' '); });
+  s.sequence.forEach((m, i) => { const e = document.createElement('span'); e.textContent = m; e.className = i === now ? 'now' : 'seq'; if (m[0] === 'l') e.style.fontFamily = 'ui-monospace, Menlo, monospace'; h.append(e, ' '); });
   fit();
 }
 /** The title always stays in one row, and its height never changes: so the cube under it never moves. */
@@ -301,7 +301,7 @@ function halt() { go.run++; busy = false; free(); voice.stop(); drawing.stop(); 
 $('next').onclick = () => { if (at < steps.length - 1) go(at + 1); };
 $('back').onclick = () => { if (at) go(at - 1); };
 /** The start of the next step of the guide, or the end (#30): {i, s}. */
-function ahead() { const number = s => (s.done ? 9 : (s.place?.part || 2) + ({ side: .1, white: .2, centres: .3 }[s.place?.stage] || 0)), n = number(steps[at]), i = steps.findIndex((s, k) => k > at && number(s) > n); return i < 0 ? null : { i, s: steps[i] }; }
+function ahead() { const number = s => (s.done ? 9 : s.place?.part === 6 ? 6 + ({ white: .2, centres: .3 }[s.place.stage] || .1) : s.place?.part || 2), n = number(steps[at]), i = steps.findIndex((s, k) => k > at && number(s) > n); return i < 0 ? null : { i, s: steps[i] }; }
 $('skip').onclick = () => { const to = ahead(); if (to) { jumped = to.i; go(to.i); } };
 $('pause').onclick = () => { if (!busy) go(at); else if (paused) { put($('pause'), 'Pause'); free(); turnOf(false); } else hold(); };
 // the voice, on or off: for every cube, and the next visit (before 2026-12-25 it was kept with each cube)

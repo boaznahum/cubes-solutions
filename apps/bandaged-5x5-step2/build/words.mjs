@@ -9,5 +9,5 @@ const [, , way = 'learn', only] = process.argv;
 for (const l of fs.readFileSync(0, 'utf8').trim().split('\n')) {
   const c = JSON.parse(l), steps = script(ready(c), cases, way, 'bank', later).filter(s => !only || String(s.part || 2) === only);
   console.log(`== ${c.name}: ${steps.length} steps, Next ${steps.filter(s => s.wait).length} times`);
-  for (const s of steps) console.log(`${s.wait ? 'N' : ' '} ${s.title} | ${s.acts.map(a => (a.move ? (a.say === a.move + '.' ? `[${a.move}]` : `${a.say} [${a.move}]`) : a.say || a) + (a.marks ? ' {' + a.marks.map(m => m.colour[0] + ':' + m.place).join(' ') + '}' : '')).join(' ')} | ${s.marks.map(m => m.colour[0] + ':' + m.place).join(' ')} | ${s.lines.map(x => x.text).join(' / ')}`);
+  for (const s of steps) console.log(`${s.wait ? 'N' : ' '} ${s.title} | ${s.acts.map(a => (a.move ? (a.say === a.move + '.' ? `[${a.move}]` : `${a.say} [${a.move}]`) : a.say || (a.rest || a.marks ? '' : a)) + (a.marks ? ' {' + a.marks.map(m => m.colour[0] + ':' + m.place).join(' ') + '}' : '')).join(' ')} | ${s.marks.map(m => m.colour[0] + ':' + m.place).join(' ')} | ${s.lines.map(x => x.text).join(' / ')}`);
 }

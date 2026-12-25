@@ -35,7 +35,7 @@ export const SAY6 = {
   lastEdges: 'Only two edges are left: one in front, one at the back.',
   turnEdges: 'The last two edges must be in front and at the back.',
   goodBack: 'A half that is home must be at the back.',
-  setup: 'First three moves to prepare.', known6: 'Now moves that we know from before.', undo6: 'And three moves to put it back.',
+  setup: 'First three moves to prepare.', known6: 'Now the moves that bring it home.', undo6: 'And three moves to put it back.',
   four: 'All four halves are wrong. We do the moves once, then some are home.',
   parity: 'Two halves are swapped: orange. This is called parity.',
   fault: "It isn't your mistake. It happens on about half of all cubes.",

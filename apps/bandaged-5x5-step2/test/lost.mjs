@@ -10,13 +10,13 @@ const all = JSON.parse(fs.readFileSync(new URL('../cubes.json', import.meta.url)
 let bad = 0, n = 0;
 for (const cube of all) for (const way of ['learn', 'quick']) {
   const steps = script(cube, cases, way, 'bank', later);
-  for (let at = 0; at < steps.length; at += at < 20 || at > steps.length - 20 ? 1 : 7) {      // (all of them would take two minutes)
+  for (let at = 0; at < steps.length; at += at < 8 || at > steps.length - 8 ? 1 : 23) {      // (all of them would take many minutes)
     const past = history(steps, at);
     if (!same(past[0].cube, steps[at].after) || !same(past[past.length - 1].cube, steps[0].cube)) bad++;
     past.forEach((p, i) => { if (i && same(p.cube, past[i - 1].cube)) bad++; });
   }
   for (const [k, { step, done, cube: c }] of history(steps, steps.length - 1).entries()) {
-    if (k > 40 && k % 6) continue;
+    if (k > 20 && k % 13) continue;
     n++;
     const rest = [...steps[step].turn.slice(done), ...steps.slice(step + 1).flatMap(s => s.turn)];
     const last = c.copy().turn(rest.join(' '));

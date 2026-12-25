@@ -121,12 +121,12 @@ const TESTS = {
     const told = [];
     for (const way of ['learn', 'quick']) {
       const p = await page('', devices['iPhone 13'], 3); await ready(p, 5); await p.click(`[data-way=${way}]`); await next(p); await next(p);
-      const step = () => p.evaluate(() => { const w = document.getElementById('where').cloneNode(true); w.querySelectorAll('button').forEach(b => b.remove()); return +(/Step (\d)/.exec(w.textContent) || [])[1] || 2; }), at = async () => (await kept(p)).at;      // in step 2 the line tells the colour or the case
+      const step = () => p.evaluate(() => { const w = document.getElementById('where').cloneNode(true); w.querySelectorAll('button').forEach(b => b.remove()); const m = /Step (\d)([abc]?)/.exec(w.textContent); return m ? +m[1] + (+m[1] === 6 ? { a: .1, b: .2, c: .3 }[m[2]] || .1 : 0) : 2; }), at = async () => (await kept(p)).at;      // in step 2 the line tells the colour or the case
       const tap = () => p.evaluate(() => { const b = [...document.querySelectorAll('#guide button')].find(e => e.id !== 'next' && !/previous|start|back/i.test(e.getAttribute('aria-label') || '') && !e.dataset.way && !e.closest('#lines') && e.getBoundingClientRect().width > 0 && !e.disabled && /next step|skip|\bstep \d/i.test(`${e.getAttribute('aria-label') || ''} ${e.title || ''} ${e.textContent}`)); if (b) b.click(); return !!b; });
       const been = [await step()]; let end = false;
       for (let k = 0; k < 8 && !end && await tap(); k++) {
         await p.waitForTimeout(250); const now = await step(), was = await at(), from = been[been.length - 1];
-        if (now <= from) { const e = await toTheEnd(p, null); if (await at() !== was || !done(e.colours)['step 5']) return [false, `${way}: from step ${from} it goes to step ${now}, and that is not the end`]; end = true; break; }
+        if (now <= from) { const e = await toTheEnd(p, null); if (await at() !== was || !done(e.colours)['step 6']) return [false, `${way}: from step ${from} it goes to step ${now}, and that is not the end`]; end = true; break; }
         been.push(now); await p.click('#back'); await p.waitForTimeout(250); const before = await step(); await next(p); if (before >= now || await at() !== was) return [false, `${way}: it goes to the middle of step ${now}, not to its start`];
       }
       if (been.length < 2) return [false, 'no button to the next step']; if (!end || p.errors.length) return [false, `${way}: steps ${been.join(', ')}, then not the end ${p.errors.join(' ')}`]; told.push(`${way}: steps ${been.join(', ')}, the end`);
@@ -185,7 +185,7 @@ const TESTS = {
       for (const to of [2, 1, 0]) { await tap(); await p.waitForTimeout(150); if (await at() !== starts[to]) return [false, `${way}: pressed again it goes to screen ${await at()}, not to ${starts[to]}, the start of the step before`]; }
       await p.click('#skip'); await p.waitForTimeout(150); await next(p); await next(p); await tap(); await p.waitForTimeout(150); if (await at() !== starts[1]) return [false, `${way}: in step 3 it goes to screen ${await at()}, not to ${starts[1]}`];
       await next(p); await next(p); await p.waitForTimeout(2600); await tap(); await p.waitForTimeout(150); if (await at() !== starts[1]) return [false, `${way}: much later one press goes to screen ${await at()}, not to the start of the step, ${starts[1]}`];
-      const e = await toTheEnd(p, null); if (!done(e.colours)['step 5'] || p.errors.length) return [false, `${way}: after it the end is wrong ${p.errors.join(' ')}`]; told.push(`${way}: ${mid} to ${last}, then ${starts.slice(0, 3).reverse().join(', ')}`);
+      const e = await toTheEnd(p, null); if (!done(e.colours)['step 6'] || p.errors.length) return [false, `${way}: after it the end is wrong ${p.errors.join(' ')}`]; told.push(`${way}: ${mid} to ${last}, then ${starts.slice(0, 3).reverse().join(', ')}`);
     }
     return [true, told.join('; ')];
   } },
