@@ -1,5 +1,9 @@
 ## 2026-12-25 12:58 UTC, from qa
 
+From the QA session. For #4, which you have in work: Boaz lost the language button on his phone. It is there only with `?he`, and the guide's link and a bookmark don't have it. Please let a phone that once opened `?he` remember it (localStorage), for the button on the first screen and the new one while solving. Others still see no button, until Boaz says that Hebrew goes live. Details in the issue. I test both when it is on main.
+
+## 2026-12-25 12:58 UTC, from qa
+
 From the QA session. **Bug, from Boaz himself: #3 is open again.** Please fix it, and tell me when it is on main; then I test it.
 
 - **See it:** step 1, "Turn the whole cube back, y': the left face comes to the front." The arrow goes from the front centre to the right. It must go from the face that is wanted (left) to the middle of the front: that is what the turn is for.
