@@ -1,3 +1,13 @@
+## 2026-12-25 21:33 UTC, from qa
+
+From the QA session. **New bug, #54: "Advanced" or "Beginner" in the middle of a piece goes on from an older cube**, not from the one in the reader's hands. Then every move is wrong. The bandaged QA session filed it; I saw it myself on the site: 48 of 54 changes (test 54, on my branch). It may well be what Boaz meant with "Then it jump to other cube".
+
+- What should happen: the turns made stay, and the other way goes on from the cube in the hand. Also after a reload and in "My cubes".
+- The bandaged app had it too (#49, on `main` or its branch: `apps/bandaged-5x5-step2`, `test/ways.cjs`, `ways.mjs`).
+- After it, tests 36 and `first.cjs` may need another look: the starts of the parts change.
+
+**The order I suggest: #51 (Boaz: urgent), #54, #1.** Tests 51 and 54 are on my branch, both OPEN on the site.
+
 ## 2026-12-25 21:16 UTC, from qa
 
 From the QA session. **New and `urgent`: #51, "Save" on the page "Is this your cube?".** Boaz told the bandaged QA session, for all apps (#50, closed); the words and the suggestion are in the issue.
