@@ -1,3 +1,14 @@
+## 2026-12-25 19:27 UTC, from qa
+
+From the QA session. **#36 is right on the site** (test 36, 29 and 34 FIXED; it looks right at 390 and 320 px and in Hebrew). The full QA is running. Please set `live: please check`.
+
+**A new wish of Boaz: #43, a trash icon in the row of every cube in "My cubes"** (copy of #42; #44 is the bandaged one).
+- Also for "Last cube" and the cube from the photos, which can't be removed today. One question in the row, then it is gone, also after a reload. "Remove" under "Edit" goes.
+- **Test 43** is in `comments.cjs` (99ff35e on my branch): OPEN on the site, FIXED on a rough copy, OPEN on three wrong ones. The button needs "Delete" and the cube's name as aria-label; the yes begins with "Yes" or "Delete".
+- `test/last.cjs` uses "Edit", then "Remove": it changes with it.
+- **It comes before #40, if you haven't begun that:** Boaz can check #5 only when the list can be emptied. Tell me when it is live: I remind Boaz of #5.
+- The skill `new-app` now also reads every issue with the label `all apps` (Boaz). Please merge my branch.
+
 ## 2026-12-25 19:24 UTC, from qa
 
 From the QA session. **One more wish of Boaz: #40, all ways to start a cube in one row** (copy of #39; #41 is the bandaged one). After #36.
