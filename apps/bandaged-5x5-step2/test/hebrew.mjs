@@ -1,0 +1,41 @@
+// Is there Hebrew for everything the app can show or say?   node test/hebrew.mjs
+// Every sentence, every step of every ready cube in both ways, the texts of index.html, and the texts in app.js.
+import fs from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import { readPage } from '../src/page.js';
+import { about, ready } from '../src/bank.js';
+import { script } from '../src/guide.js';
+import { spokenHe } from '../src/he.js';
+import { hebrew, missing, setLang, show } from '../src/words.js';
+const here = f => new URL('../' + f, import.meta.url), read = f => fs.readFileSync(here(f), 'utf8'), { cases } = readPage(read('../../guides/bandaged-5x5/index.html'));
+const texts = new Set(execFileSync('node', [fileURLToPath(here('build/voice_list.mjs'))], { encoding: 'utf8' }).trim().split('\n').map(l => l.split('\t')[1]));
+for (const c of JSON.parse(read('cubes.json'))) {
+  const cube = ready(c), a = about(cube, cases);
+  texts.add(c.name).add(`${a.down} tiles not in place · ${a.used.length} cases to play`);
+  for (const x of a.colours) texts.add(`${x.colour} ${x.cases.join(', ')}`);
+  for (const way of ['learn', 'quick']) for (const s of script(cube, cases, way, 'bank')) {
+    for (const t of [s.title, ...s.lines.map(l => l.text), ...s.acts.map(x => x.say || (typeof x === 'string' ? x : '')), ...(s.tries || []).flatMap(t => t.say)]) if (t && !s.sequence?.join(' ').includes(t)) texts.add(t);
+    if (s.place) texts.add(s.place.colour).add(s.place.number ? `Case ${s.place.number}: ${s.place.name}` : `Front face ${s.place.side + 1} of 4 · Dw position ${s.place.dw + 1} of 4`);
+  }
+}
+const html = read('index.html').replace(/<script[\s\S]*?<\/script>/g, '').replace(/<style[\s\S]*?<\/style>/g, '');
+for (const [, t] of html.matchAll(/>([^<>]+)</g)) if (t.trim()) texts.add(t.trim());
+for (const [, t] of html.matchAll(/aria-label="([^"]+)"/g)) texts.add(t);
+// the texts in app.js: whole sentences and button words in quotes
+for (const m of read('src/app.js').matchAll(/'((?:[^'\\\n]|\\.)*)'|"((?:[^"\\\n]|\\.)*)"/g)) { const t = m[1] ?? m[2]; if (/^[A-Z][a-z']+( .*)?$/.test(t) && !/^(Arrow.*|Now|English|Look at case 2)$/.test(t)) texts.add(t); }
+for (const t of ['The voice is loading …', 'Repeat', '1 more to go.', '3 more to go.', 'Reading photo 2 of 6…', 'Photo 2: Found', 'Now.', '1 turn back.', '2 turns back, just after Dw.', '9 turns back, the cube you started with.', "a.heic: this browser can't open the photo. Use a JPG or PNG.",
+  'Two photos show the blue and red face, and the white and green face is missing. The middle square tells which face it is. Remove one and add the other.', 'The yellow face on top, the red face in front.', 'Case 6 in the guide', 'left', 'back', 'front', 'right', 'bottom']) texts.add(t);
+let bad = 0;
+const wrong = (what, t) => { bad++; console.log(what + ':', JSON.stringify(t)); };
+setLang('he');
+for (const t of texts) {
+  const h = hebrew(t);
+  if (missing.has(t)) wrong('no Hebrew', t);
+  else if (/undefined|null|NaN/.test(h)) wrong('broken', `${t} -> ${h}`);
+  else if (/[A-Za-z]{2,}/.test(h.replace(/(?<![A-Za-z])[UDFBLR]w(?![A-Za-z])|JPG|PNG|a\.heic/g, '')) && !/\d/.test(t)) wrong('English left', `${t} -> ${h}`);
+  if (/[A-Za-z]/.test(spokenHe(h)) && !/JPG|heic|5x5/.test(h)) wrong('not spoken in Hebrew', `${t} -> ${spokenHe(h)}`);
+  if (/(?<!\u2066[^\u2069]*)['](?=\W|$)/.test(show(t)) && /[UDFBLRudfblry]'/.test(show(t).replace(/\u2066[^\u2069]*\u2069/g, ''))) wrong('a move can turn round', show(t));
+}
+console.log(`${texts.size} texts, ${bad} without good Hebrew`);
+process.exit(bad ? 1 : 0);

@@ -17,6 +17,7 @@ jobs:
       - run: node test/page.mjs
       - run: node test/lost.mjs
       - run: node test/bank.mjs
+      - run: node test/hebrew.mjs
       - run: python3 test/cube_model.py
       - run: python3 test/stress.py push 200
       - run: python3 test/stress.py broken
