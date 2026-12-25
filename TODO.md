@@ -20,7 +20,7 @@ Checked 2026-12-23 against the rules (now in `HOW-TO-MAKE-A-GUIDE.md`) and Boaz'
 - [ ] Step 3 opens with how to read the pictures; the goal must come first.
 - [ ] Step 6: no "Matters / Doesn't matter" and no goal picture of its own (6a, 6b and 6c have theirs).
 - [ ] 6b part 2: no goal, no goal picture.
-- [ ] Cheat sheet: the colour one is 4 pages, first version, waits for Boaz's review. The black-and-white one is one page, steps 2, 3, 4 and 6.
+- [ ] Cheat sheet: the colour one is 4 pages, first version, waits for Boaz's review. The black-and-white one is two pages, steps 2, 3, 4 and 6.
 - [ ] Not tried on Boaz's cube yet: see "Open issues" in its README.
 - [ ] The new videos (step 2, the full video, step 2 cases advanced 1) were made on 2026-12-24. When Boaz gives their YouTube links: put them on the page and take off the note `id="step2-video-note"`.
 
