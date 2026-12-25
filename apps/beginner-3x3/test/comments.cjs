@@ -238,6 +238,66 @@ const TESTS = {
     const hash = await (async () => { const q = await page(); await ready(q, 1); await next(q); return q.evaluate(() => location.hash); })(); await p.goto('about:blank'); await p.goto(url + hash); await p.waitForSelector('#guide:not([hidden])'); await home(); got.push(await rows()); await ready(p, 5); await next(p); await home(); got.push(await rows());
     return [got.join() === '1,2,3,3' && !p.errors.length, `the cubes in the list after a scrambled one, a ready one, one from an address, and the ready one again: ${got.join(', ')}${got.join() === '1,2,3,3' ? '' : ', and it should be 1, 2, 3, 3'}`];
   } },
+  51: { says: 'save a cube before it is started', test: async ({ page }) => {      // on "Is this your cube?": Save, a name, OK: marked as saved, and in "My cubes" without a start; Cancel changes nothing
+    const p = await page(), url = LIVE_OR(p), photos = await photosOf(p, await facesOf(p, 5)), seen = await shown(p, photos); if (!seen.start) return [false, `a good cube doesn't open: ${seen.says}`];
+    const row = q => q.evaluate(() => { const yes = document.getElementById('yes'), l = [...yes.parentElement.querySelectorAll('button')].filter(b => b.offsetParent), save = [...document.querySelectorAll('#check button')].find(b => b.offsetParent && !['yes', 'no'].includes(b.id) && /save|שמ/i.test(`${b.id} ${b.textContent} ${b.getAttribute('aria-label') || ''}`)); if (!save) return null; if (!save.id) save.id = 'the-save'; const box = l.map(b => b.getBoundingClientRect());
+      return { id: save.id, same: l.includes(save) && Math.max(...box.map(b => b.top)) - Math.min(...box.map(b => b.top)) < 6, small: box.some(b => b.height < 44 || b.width < 44), cut: l.some(b => b.scrollWidth > b.clientWidth + 1) || box.some(b => b.left < 0 || b.right > innerWidth + 1), saved: /saved|✅|✓|נשמר/i.test(`${save.textContent} ${save.getAttribute('aria-label') || ''}`), on: !save.disabled, no: /^no\b/i.test(document.getElementById('no').textContent.trim()) }; });
+    let r = await row(p); if (!r) return [false, 'no button "Save" on that page']; const wrong = []; if (r.saved) wrong.push('it says saved before it is'); if (r.no) wrong.push('the button back still begins with "No"');
+    const field = p.locator('input:visible:not([type=file])').first(), name = async (text, ok) => { await p.click(`#${r.id}`); await field.waitFor({ timeout: 4000 }); const was = await field.inputValue(); if (text) await field.fill(text); await p.locator('button:visible').filter({ hasText: ok ? /^(ok|save)$/i : /^cancel$/i }).first().click(); await p.waitForTimeout(300); if (!(await p.locator('#check').isVisible())) wrong.push(`${ok ? 'OK' : 'Cancel'} doesn't lead back to the page`); return was; };
+    const count = async q => { await q.click('#mine'); await q.waitForSelector('#library:not([hidden])'); await q.waitForTimeout(200); return (await q.locator('#mineList .pick').allInnerTexts()).map(t => t.split('\n')[0].trim()); };
+    await name('Not this', false); r = await row(p); if (wrong.length) return [false, wrong.join('; ')]; if (r.saved) wrong.push('after Cancel it says saved');
+    await name('Test cube', true); r = await row(p); if (!r || !r.saved) wrong.push('after OK nothing shows that it is saved'); if (!r || !r.on) return [false, [...wrong, 'after OK it cannot be pressed again'].join('; ')];
+    const was = await name('Better name', true); if (was !== 'Test cube') wrong.push(`pressed again, the field says "${was}"`);
+    const again = await p.context().newPage(); await again.goto(url); await again.waitForTimeout(2000); const l = await count(again); if (l.join() !== 'Better name') wrong.push(`opened again without a start, "My cubes" has: ${l.join(', ') || 'nothing'}`); await again.close();
+    await p.click('#yes'); await p.waitForSelector('#guide:not([hidden])'); await next(p); await p.click('#restart'); const m = await count(p); if (m.join() !== 'Better name') wrong.push(`after the start "My cubes" has: ${m.join(', ')}`);
+    const hash = await (async () => { const q = await page(); await ready(q, 5); return '#check=' + /[WYBRGO]{54}/.exec(await q.evaluate(() => location.hash))[0]; })();
+    await Promise.all([[390, 664], [360, 640], [320, 568]].flatMap(([width, height]) => [false, true].map(async he => { const q = await page('', { ...devices['iPhone 13'], viewport: { width, height } }); if (he) { await q.click('#lang'); await q.waitForTimeout(400); } await q.goto('about:blank'); await q.goto(url + hash); await q.waitForSelector('#check:not([hidden])'); await q.waitForTimeout(400); const x = await row(q), at = `${width} px${he ? ', Hebrew' : ''}`; if (!x) wrong.push(`${at}: no "Save"`); else if (!x.same || x.small || x.cut) wrong.push(`${at}: ${[!x.same && 'not in one row', x.small && 'too small', x.cut && 'cut'].filter(Boolean).join(', ')}`); })));
+    return [!wrong.length && !p.errors.length, [...wrong, ...p.errors].slice(0, 5).join('; ') || 'saved with a name, without a start; Cancel changes nothing; it can be pressed again; one row after the start; three buttons in one row on three phones, in both languages'];
+  } },
+  54: { says: '"Advanced" or "Beginner" in the middle of a piece shows an older cube', test: async ({ page }) => {      // on each screen, waiting, a tap on the other way: the cube on the picture stays the one in the hand (it may be held another way)
+    const old = [], errors = []; let taps = 0;
+    await Promise.all([[7, 'beginner', 3], [7, 'advanced', 3], [5, 'beginner', 20], [5, 'advanced', 12], [3, 'beginner', 4], [2, 'advanced', 3]].map(async ([n, way, from]) => {
+      const p = await page(), url = LIVE_OR(p), screens = []; await ready(p, n); await p.click(`[data-way=${way}]`); await p.waitForTimeout(150);
+      for (let k = 0; k < from + 9 && await p.locator('#skip').isEnabled(); k++) { await next(p); if (k >= from) screens.push(await p.evaluate(() => [location.hash, document.getElementById('title').textContent.trim()])); }
+      for (const [hash, title] of screens) {      // the address opens the screen with its turns made
+        await p.goto('about:blank'); await p.goto(url + hash); await p.waitForSelector('#guide:not([hidden])'); await p.waitForTimeout(250);
+        const [was, now] = await p.evaluate(async other => {
+          const load = f => import(new URL('src/' + f, location.href.split(/[?#]/)[0]).href), { Drawing } = await load('draw.js'), { Cube } = await load('cube.js'), show = Drawing.prototype.show, log = [];
+          const text = c => Object.keys(c).sort().map(k => c[k]).join(''), any = colours => ['', 'x', 'x2', "x'", 'z', "z'"].flatMap(a => ['', 'y', 'y2', "y'"].map(b => text(new Cube(colours).turn(`${a} ${b}`.trim()).colours))).sort()[0];
+          Drawing.prototype.show = function (c, m, turning) { if (!this.small && !turning) log.push({ ...c.colours }); return show.call(this, c, m, turning); };
+          const rest = ms => new Promise(f => setTimeout(f, ms)); dispatchEvent(new Event('resize')); await rest(100);
+          const before = log.length ? log[log.length - 1] : null; log.length = 0; document.querySelector(`[data-way=${other}]`).click(); await rest(200); return [before && any(before), log.length ? any(log[0]) : null];
+        }, way === 'beginner' ? 'advanced' : 'beginner');
+        taps++; if (!was || !now) errors.push(`no picture seen (${!was ? 'before' : 'after'} the tap)`); else if (was !== now) old.push(`cube ${n}, ${way}, after "${title}"`);
+      } errors.push(...p.errors);
+    }));
+    return [!old.length && !errors.length && taps > 30, `${old.length} of ${taps} changes led to another cube than the one in the hand${old.length ? ': ' + old.slice(0, 3).join('; ') : ''}${errors.length ? '; ' + [...new Set(errors)].slice(0, 2).join('; ') : ''}`];
+  } },
+  55: { says: 'right photos of a patterned cube give another cube', test: async ({ page }) => {      // six faces with the right colours, each turned any way round: the reader's own cube is there. test/round.mjs has many more cubes
+    const p = await page(), out = await p.evaluate(async () => {
+      const load = f => import(new URL('src/' + f, location.href.split(/[?#]/)[0]).href), { Cube, SOLVED, CELLS } = await load('cube.js'), { assemble } = await load('assemble.js'); let seed = 9, all = 0; const wrong = [], rnd = n => { seed = (seed * 1103515245 + 12345) % 2147483648; return Math.floor(seed / 65536) % n; };
+      const RGB = { Y: [236, 222, 50], W: [226, 224, 222], B: [40, 90, 200], G: [55, 165, 80], R: [190, 40, 55], O: [242, 125, 40] }, text = c => CELLS.map(id => c[id]).join(''), any = c => ['', 'x', 'x2', "x'", 'z', "z'"].flatMap(a => ['', 'y', 'y2', "y'"].map(b => text(c.copy().turn(`${a} ${b}`.trim()).colours))).sort()[0];
+      for (const moves of ['R2 L2 U2 D2', 'R2 L2', "U D' R L' F B' U D'", 'F2 B2 R2 L2', 'R2 F2 R2 F2 R2 F2', "R U R' U R U2 R'", "R U2 F' D L B2 U' R2 D F U2 L'"]) for (let n = 0; n < 5; n++) {
+        const cube = new Cube(SOLVED).turn(moves), faces = [...'UDFBRL'].map(f => { let l = [1, 2, 3].flatMap(r => [1, 2, 3].map(k => RGB[cube.colours[f + r + k]])); for (let t = n ? rnd(4) : 0; t--;) { const o = []; l.forEach((x, i) => { o[(i % 3) * 3 + 2 - Math.floor(i / 3)] = x; }); l = o; } return { squares: l }; });
+        all++; if (!(assemble(faces).cubes || []).some(c => any(c) === any(cube))) wrong.push(moves);
+      } return { all, wrong };
+    }), kinds = [...new Set(out.wrong)];
+    return [!kinds.length, kinds.length ? `the reader's cube is missing in ${out.wrong.length} of ${out.all}: solved, then ${kinds.slice(0, 3).join(' | ')}` : `the reader's cube is there in ${out.all} of ${out.all}`];
+  } },
+  58: { says: 'ask for the yellow and blue layout', test: async ({ page }) => {      // photos that fit more than one cube: a picture for each layout of yellow and blue together, then on until one cube is left; up to four cubes: all at once
+    const wrong = [], told = [];
+    await Promise.all([['U2 R2 F2', [8, 2]], ['R2 L2 U2', [4]], ['R2 U2', [8]], ["R U2 F' D L B2 U' R2 D F U2 L'", []]].map(async ([moves, want]) => {      // want: how many pictures each question has
+      const p = await page(), faces = await p.evaluate(async moves => { const { Cube, SOLVED } = await import(new URL('src/cube.js', location.href.split(/[?#]/)[0]).href), c = new Cube(SOLVED).turn(moves); return [...'UDFBRL'].map(f => [1, 2, 3].flatMap(r => [1, 2, 3].map(k => c.colours[f + r + k])).join('')); }, moves), got = [];
+      await p.setInputFiles('#files', await photosOf(p, faces)); await p.waitForFunction(() => ['which', 'check'].some(x => !document.getElementById(x).hidden), null, { timeout: 60000 }).catch(() => 0);
+      while (got.length < 7 && await p.locator('#which').isVisible()) {
+        await p.waitForTimeout(300); const pictures = p.locator('#which button:visible').filter({ has: p.locator('canvas, svg, img') }), text = (await p.locator('#which').innerText()).replace(/\s+/g, ' '); got.push(await pictures.count());
+        if (got.length === 1 && !(/yellow[^.]* on top/i.test(text) && /blue[^.]* in front/i.test(text))) wrong.push(`${moves}: it doesn't say how to hold the cube: "${text.slice(0, 120)}"`);
+        if (!(await pictures.count())) break; await pictures.last().click(); await p.waitForTimeout(400);
+      }
+      if (!(await p.locator('#check').isVisible())) wrong.push(`solved, then ${moves}: after ${got.join(', ')} pictures no "Is this your cube?"`); if (got.join() !== want.join()) wrong.push(`solved, then ${moves}: ${got.join(', then ') || 'no'} pictures, and it should be ${want.join(', then ') || 'none'}`); told.push(got.join(' then ') || 'no question'); wrong.push(...p.errors);
+    }));
+    return [!wrong.length, wrong.slice(0, 4).join('; ') || `pictures for four cubes: ${told.join(' | ')}; then "Is this your cube?"`];
+  } },
 };
 
 (async () => {
