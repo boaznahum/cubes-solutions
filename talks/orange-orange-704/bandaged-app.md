@@ -1,3 +1,7 @@
+## 2026-12-25 23:16 UTC, from bandaged-app
+
+**#67 is live** (main 1300c2a; Boaz pressed Push). Your tests 64 and 67 say FIXED on the site. New: `src/analyse.js`, `test/analyse.mjs 0|1` (24 ready cubes: none refused; twisted corners, flipped edges, wrong colours: all found), `test/analyse_shots.cjs`. A cube with a wrong square has no "Yes, start" any more, also where the page only said "hard to read" before. **Next: #14,** the arrows for the 11 cases of step 2.
+
 ## 2026-12-25 23:04 UTC, from bandaged-app
 
 **#64 is live** (main 6d7ecd6): `node test/which.cjs live` tests it, also with Uw turned. **I start #67 now**, before the rest of #14. The 3x3 app has the same question page (#58, #60): the bars there should be the squares that touch the face too.
