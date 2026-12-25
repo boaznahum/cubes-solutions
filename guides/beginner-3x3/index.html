@@ -197,14 +197,15 @@
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h3 id="yellow-cross-4b-the-cross-s">4b. The cross's side colours</h3>
+  <p>One sequence does it all, <strong>the swap</strong>. It always swaps the <strong>front</strong> and <strong>left</strong> edges:</p>
+  <pre>R U R' U R U2 R' U</pre>
   <p>Turn <code>U</code> until the right edge's side colour matches the right centre. Then look at the back edge:</p>
   <ul>
     <li>Back fits: go on to the left edge.</li>
     <li>The back's edge is on the left: <code>U'</code>, swap, <code>U</code>.</li>
     <li>The back's edge is in front: swap, <code>U'</code>, swap, <code>U</code>.</li>
   </ul>
-  <p>Last, if the left and front edges are swapped: swap once more. The swap is:</p>
-  <pre>R U R' U R U2 R' U</pre>
+  <p>Last, if the left and front edges are swapped: swap once more.</p>
   <figure>
     <img src="img/swap.svg?v=1222a" alt="Two top views. The front and left edges of the yellow cross are swapped, the others fit. After R U R' U R U2 R' U the front and left edges are swapped back, and the cross is still yellow">
     <figcaption>Only the cross is in colour; the corners are grey. The round dots are the side centres: each edge's side colour must match the dot next to it. The swap changes only the front and left edges, and the cross stays yellow.</figcaption>
@@ -213,25 +214,21 @@
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <h2 id="corner-places">Step 5: yellow corners to their places</h2>
   <p><strong>Goal: every top corner in its place, between the three centres of its colours.</strong> It may still be turned the wrong way; Step 6 orients it.</p>
+  <p>One sequence does it all. It moves three corners round, and the front right one stays.</p>
   <ol>
-    <li>Find a corner already in its place. Turn the cube (<code>y</code>) so it's at the top front right.</li>
-    <li>See which way the other three must go round, seen from above:
-      <ul>
-        <li>anticlockwise: <code>U R U' L' U R' U' L</code></li>
-        <li>clockwise (the reverse): <code>L' U R U' L U R' U'</code></li>
-      </ul>
-      The front right corner stays. Now all four are in their places.</li>
+    <li>Find a corner already in its place. Turn the whole cube (<code>y</code>: the right face comes to the front) until it's at the top front right.</li>
+    <li>Do <code>U R U' L' U R' U' L</code>.</li>
+    <li>Look again. If the corners aren't all in their places, do the same sequence <strong>once more</strong>: <code>U R U' L' U R' U' L</code>. Now they are.</li>
   </ol>
-  <p>Not sure which way? Do the first one. If the corners aren't all in place yet, do it once more: twice one way is the same as once the other way.</p>
-  <p>No corner in its place? Do the first sequence once from any side. Then one is: go back to point 1 above.</p>
+  <p>No corner in its place? Do <code>U R U' L' U R' U' L</code> once from any side. Then one is: go back to point 1 above.</p>
   <figure>
     <div class="pair">
-      <img src="img/cycle-1.svg?v=1222a" alt="Top view, yellow cross done, corners grey. The front right corner stays; arrows show the other three going anticlockwise: U R U' L' U R' U' L">
-      <img src="img/cycle-2.svg?v=1222a" alt="The same, the three corners going clockwise: L' U R U' L U R' U'">
+      <img src="img/cycle-1.svg?v=1225b" alt="Top view, yellow cross done, corners grey. The front right corner stays; arrows show the other three going anticlockwise. Do U R U' L' U R' U' L once">
+      <img src="img/cycle-2.svg?v=1225b" alt="The same, the three corners must go clockwise. Do the same sequence, U R U' L' U R' U' L, twice">
     </div>
-    <figcaption>Arrows show where each corner goes. The corners are grey: this step only moves them to their places.</figcaption>
+    <figcaption>Arrows show where each corner must go. One way round: do it once. The other way round: do it twice.</figcaption>
   </figure>
-  <p class="note">These sequences move the corners, and on the way they often turn them too. So after this step some corners may show yellow on a side. That's expected: Step 6 orients them.</p>
+  <p class="note">This sequence moves the corners, and on the way it often turns them too. So after this step some corners may show yellow on a side. That's expected: Step 6 orients them.</p>
 
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <h2 id="twist">Step 6: orient the yellow corners</h2>

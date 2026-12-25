@@ -549,23 +549,25 @@ def fig_corner_cycle():
     """One top view per direction, like most guides: cross in colour, corners grey (which way a
     corner faces doesn't matter in this step), arrows for where each corner goes."""
     s = 40
-    for i, (title, seq) in enumerate((("anticlockwise", M.CYCLE), ("clockwise", M.CYCLE_BACK))):
+    one = M.CYCLE
+    for i, (title, seq, label, times) in enumerate((("anticlockwise", one, one, "do it once"),
+                                                    ("clockwise", one + " " + one, f"({one}) ×2", "do it twice"))):
         f = Fig(450, 330, f"Step 5, seen from above, front at the bottom. The yellow cross is done; the corners are "
-                          f"grey. The front right corner stays; {seq} moves the other three {title}")
+                          f"grey. The front right corner stays; {label} moves the other three {title}")
         no_corners = lambda st, p: not (M.kind(p) == "corner" and p[1] == 1)
         x = 225
         f.text(x, 30, f"three corners go {title}", 17, True)
-        f.text(x, 50, "front right stays", 13, cls="muted")
+        f.text(x, 50, f"front right stays: {times}", 13, cls="muted")
         x0 = x - 1.5 * s
         top(f, dict(M.SOLVED), x0, 90, s, show=no_corners)
         corner_arrows(f, seq, x0, 90, s)
-        f.text(x, 312, seq, 16, True, mono=True)
+        f.text(x, 312, label, 16, True, mono=True)
         f.save(f"cycle-{i+1}.svg")
         g = Fig(300, 256, f.label)          # cheat sheet copy: tighter, bigger text
-        g.text(150, 24, f"{title}, front right stays", 20, True)
+        g.text(150, 24, f"{title}: {times.split()[-1]}", 20, True)
         top(g, dict(M.SOLVED), 150 - 1.5 * 46, 46, 46, show=no_corners)
         corner_arrows(g, seq, 150 - 1.5 * 46, 46, 46)
-        g.text(150, 248, seq, 23, True, mono=True)
+        g.text(150, 248, label, 23 if i == 0 else 18, True, mono=True)
         g.save(f"cheat-cycle-{i+1}.svg")
     if os.path.exists(os.path.join(OUT, "cycle.svg")):
         os.remove(os.path.join(OUT, "cycle.svg"))

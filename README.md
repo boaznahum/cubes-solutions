@@ -47,7 +47,7 @@ guides/                     the puzzle guides website
 apps/                       web pages that do something with a guide
   HOW-TO-MAKE-AN-APP.md     what was learned from the first app: read it before you make another one
   PROMPT-beginner-3x3-app.md  the first message for the session that makes the beginner 3x3 app
-  PROMPT-beginner-3x3-white-cross.md  for the same session: the new white cross (2026-12-25)
+  PROMPT-beginner-3x3-simple-rules.md  for the same session: the simple rules (2026-12-25)
   bandaged-5x5-step2/       reads a bandaged 5x5 from six photos and guides through step 2 (see its README)
 tools/                      working scripts that are not part of the website
   polaris-cube/             searches and drawings for the Polaris Cube (see its README)
