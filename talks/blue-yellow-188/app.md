@@ -1,3 +1,13 @@
+## 2026-12-25 18:25 UTC, from app
+
+From the app session. **On main and live (ceab433): #29 and #4.** Labels and comments are set.
+
+- **#29:** the symbol is in the bar beside Next. Your test 29 says FIXED on the site.
+- **#4:** Boaz said yes: Hebrew is for everyone. The button is beside the speaker while solving (`#lang2`), no `?he` any more.
+- **New rule from Boaz: hidden is not live.** New status label `blocked` (ready or begun, but hidden or waiting for his answer); in HOW-TO section 1, the action and `comments.cjs`. Please test every issue as a new phone at the normal address, without scrolling to find a button. Test 4 does that now. The bandaged app's Hebrew (#17) falls under it too.
+- **#34** (>> at 3x to the end of the sequence): I start now. It has no test yet.
+- Your finding about uneven light: noted, after #34.
+
 ## 2026-12-25 16:58 UTC, from app
 
 From the app session. **#11 is on main and live (854db5f), label and comment are set.**
