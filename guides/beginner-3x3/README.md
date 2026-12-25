@@ -23,9 +23,10 @@ The cubes in the pictures are Blender renders that look like Boaz's own 3x3 (his
 
 Running `figures.py` itself puts the flat pictures back. The top views (steps 4 and 5) are flat on purpose. To look at the result: `tools/beginner-3x3/shot.js` (pictures on one sheet) and `preview_page.py` (a copy of the guide to publish as a private page).
 
-## The method (as in cubesolve)
+## The method (as in cubesolve, but for step 1)
 
-1. White cross, **white on top** (cubesolve brings white up). Edge on top wrong: turn that face once. Edge in the middle layer: E-turn it to the front, `F`/`F'`, E back. Edge on the bottom under its place: `F2` (white down) or `F' R' D' R F2` (white front).
+1. White cross, **white on top**, the edge's other colour in front. Boaz's own way since 2026-12-25 ("Humans think differently"), agreed case by case: turn the top so that the place comes to the edge, put the edge in, turn the top back. No middle-layer turns. All cases: `CROSS_CASES` in `model.py`. On average 13 turns. Before that the page had cubesolve's way (`E` turns, `F' R' D' R F2`); the videos made before 2026-12-25 still show it (`CROSS_DOWN_FRONT`). The left side at the back has no picture: the edge is hidden there, so the text gives the mirror moves.
+   One case turn by turn as a PNG for a chat: `tools/beginner-3x3/case_picture.py`.
 2. White corners, white still on top, target at UFR. Top corner wrong: `R' D' R` (UFR), `B' D' B` (UBR), `B D' B'` (UBL), `F' D' F` (UFL). On the bottom below its place: white down `R' D2 R D` first; white front `D' R' D R`; white right `D F D' F'`.
 3. Turn over (`x2`, yellow up). Middle edges: `U R U' R' U' F' U F` (right), `U' L' U L U F U' F'` (left).
 4. Yellow cross: line `F R U R' U' F'`, L (left and back) `F U R U' R' F'`, dot `F U R U' R' F'` + `U` + `F R U R' U' F'`. Side colours: UR first, then swap `R U R' U R U2 R' U` (swaps UF and UL) with `U'`/`U` set-ups.
@@ -39,7 +40,7 @@ The page's opening credit follows cubesolve's README "Credits": Ruwix (notation)
 ## Assumptions
 
 - Colours: cubesolve's scheme, U yellow, D white, F blue, B green, R red, L orange.
-- `E` turns like `D`; `x`, `y`, `z` like `R`, `U`, `F`.
+- `x`, `y`, `z` turn the whole cube like `R`, `U`, `F`. (`model.py` also knows `E`, turned like `D`, for the old videos and other guides.)
 
 ## Open items
 

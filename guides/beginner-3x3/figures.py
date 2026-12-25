@@ -174,14 +174,15 @@ def yellow_only(st, p):
     return True
 
 
-def case_fig(name, label, cases, show, view="cube", w=900, h=330, s=28, track_fn=None):
-    """cases: list of (title, sub, before_state, seq). Before -> seq -> after, side by side."""
+def case_fig(name, label, cases, show, view="cube", w=900, h=330, s=28, track_fn=None, front=False):
+    """cases: list of (title, sub, before_state, seq). Before -> seq -> after, side by side.
+    front: write "front" under the front face of the first cube."""
     n = len(cases)
     if n > 1:                    # one picture per case, so they stack on a phone
         for i, case in enumerate(cases):
             big = 36 if view == "cube" else 38      # one case per picture: room for bigger cubes
             case_fig(name.replace(".svg", f"-{i+1}.svg"), f"{label} ({case[0]})", [case], show,
-                     view=view, w=450, h=h, s=big, track_fn=track_fn)
+                     view=view, w=450, h=h, s=big, track_fn=track_fn, front=front)
         stale = os.path.join(OUT, name)
         if os.path.exists(stale):
             os.remove(stale)
@@ -203,6 +204,8 @@ def case_fig(name, label, cases, show, view="cube", w=900, h=330, s=28, track_fn
             cube(f, st0, x - col * 0.25, 170, s, track=tr0, show=show)
             cube(f, st1, x + col * 0.25, 170, s, hot={p for p in hot if show(st1, p)}, track=tr1, show=show)
             f.arrow(x - 14, 170, x + 14)
+            if front:
+                f.text(x - col * 0.25 - 1.5 * s * C30 - 27, 170 + 1.5 * s * 1.75, "front", 13, cls="muted")
         else:
             yo = view == "top-yellow"
             ce = view == "top-cross"
@@ -272,22 +275,19 @@ def rows(n, cols):
 # ---- notation ----------------------------------------------------------------
 def fig_notation(cols, name):
     """cols = cubes per row (2 for phones, 4 for wide screens)."""
-    f = Fig(225 * cols, 230 * rows(8, cols) + 10, "The moves. Each small cube shows the layer that turns in colour and arrows for where "
-                      "its stickers go: U, D, R, L, F, B, then E (middle layer, like D) and y (whole cube, like U)")
+    f = Fig(225 * cols, 230 * rows(7, cols) + 10, "The moves. Each small cube shows the layer that turns in colour and arrows for where "
+                      "its stickers go: U, D, R, L, F, B, then y (whole cube, like U)")
     items = [("U", "top"), ("D", "bottom"), ("R", "right"), ("L", "left"),
-             ("F", "front"), ("B", "back"), ("E", "middle, like D"), ("y", "whole cube, like U")]
+             ("F", "front"), ("B", "back"), ("y", "whole cube, like U")]
     s = 26
     for i, (mv, sub) in enumerate(items):
-        x, y = cell(i, 8, cols, 225, 230)
+        x, y = cell(i, 7, cols, 225, 230)
         y += 150
         f.text(x, y - 108, mv, 24, True)
         f.text(x, y - 86, sub, 13, cls="muted")
         if mv in M.WHOLE:
             ax, sg = M.WHOLE[mv]
             layers = (-1, 0, 1)
-        elif mv in M.SLICES:
-            ax, sg = M.SLICES[mv]
-            layers = (0,)
         else:
             ax, sg = M.FACES[mv]
             layers = (sg,)
@@ -327,25 +327,92 @@ def fig_notation(cols, name):
 
 
 # ---- step 1: white cross (white up) ------------------------------------------
+def turn_arrows(f, mv, x, y, s):
+    """Two arrows on the layer that a face turn moves, for a cube at x, y of size s."""
+    ax, sg = M.FACES[mv[0]]
+    w = [0, 0, 0]
+    w[ax] = sg if mv.endswith("'") else -sg
+    for n in VIEW:
+        if n[ax]:
+            continue
+        p = [sg if k == ax else n[k] for k in range(3)]             # the middle sticker of the strip
+        c = [p[k] + 0.5 * n[k] for k in range(3)]
+        v = (w[1] * c[2] - w[2] * c[1], w[2] * c[0] - w[0] * c[2], w[0] * c[1] - w[1] * c[0])
+        k = next(i for i in range(3) if i != ax and not n[i])
+        v = [math.copysign(1.05, v[i]) if i == k else 0 for i in range(3)]
+        a, b = (proj([c[i] + q * v[i] for i in range(3)], x, y, s) for q in (-1, 1))
+        t = math.atan2(b[1] - a[1], b[0] - a[0])
+        u = s / 44
+        line = f"M{a[0]:.1f},{a[1]:.1f} L{b[0] - 12 * u * math.cos(t):.1f},{b[1] - 12 * u * math.sin(t):.1f}"
+        head = " L".join(f"{b[0] - r * u * math.cos(t + d):.1f},{b[1] - r * u * math.sin(t + d):.1f}"
+                         for r, d in ((0, 0), (22, .5), (22, -.5)))
+        f.p.append(f'<path d="{line}" stroke="#fff" stroke-width="{13*u:.1f}" stroke-linecap="round"/>'
+                   f'<path d="M{head} Z" fill="#fff" stroke="#fff" stroke-width="{7*u:.1f}" stroke-linejoin="round"/>'
+                   f'<path d="{line}" stroke="#1f62c8" stroke-width="{7*u:.1f}"/><path d="M{head} Z" fill="#1f62c8"/>')
+
+
+WB = frozenset({"white", "blue"})
+
+
+def cross_before(seq):
+    """The state from which seq brings the white-blue edge home, with the other three done."""
+    st = M.run(Z2 + " " + M.inverse(seq))
+    assert all(M.fits(st, M.pos(k)) for k in ("UR", "UB", "UL"))
+    return st
+
+
+def fig_cross_goal():
+    f = Fig(300, 262, "The goal of step 1: a white cross on top; blue and red above their centres. The corners are grey")
+    st = M.run(Z2)
+    cube(f, st, 150, 126, 38, show=lambda st, p: white_cross(st, p))
+    f.text(150 - 1.5 * 38 * C30 - 16, 126 + 1.5 * 38 * 1.75, "front", 13, cls="muted")
+    f.save("cross-goal.svg")
+
+
+def fig_cross_idea(cols, name):
+    """One case, turn by turn: the place comes to the edge, the edge goes in, the top goes back."""
+    f = Fig(230 * cols, 300 * rows(4, cols), "The white-blue edge at the front right, white in front, turn by turn. U': its place moves "
+            "to the right, over the edge. R: the edge goes up into it. U: the top goes back, and the cross is right")
+    turns = M.CROSS_RIGHT_FRONT.split()
+    st = cross_before(M.CROSS_RIGHT_FRONT)
+    words = ["its place comes to the edge", "the edge goes in", "the top goes back"]
+    for i in range(4):
+        x, y = cell(i, 4, cols, 230, 300)
+        f.text(x, y + 30, f"{i + 1}. {turns[i]}" if i < 3 else "Done", 20, True, mono=i < 3)
+        f.text(x, y + 52, words[i] if i < 3 else "the edge is in its place", 13, cls="muted")
+        cube(f, st, x, y + 170, 36, track=(M.where(st, WB),), show=white_cross)
+        f.text(x - 1.5 * 36 * C30 - 8, y + 170 + 1.5 * 36 * 1.75, "front", 13, cls="muted")
+        if i < 3:
+            turn_arrows(f, turns[i], x, y + 170, 36)
+            st = M.run(turns[i], st)
+    assert M.fits(st, M.pos("UF"))
+    f.save(name)
+
+
 def fig_cross():
-    wb = frozenset({"white", "blue"})
-    st_down = M.run(Z2 + " " + M.inverse("F2"))
-    st_front = M.run(Z2 + " " + M.inverse(M.CROSS_DOWN_FRONT))
-    case_fig("cross-bottom.svg", "Step 1, an edge on the bottom under its place. Left: white facing down: F2 brings "
-             "it up. Right: white facing front: F' R' D' R F2", [
-                 ("white facing down", "under its place", st_down, "F2"),
-                 ("white facing front", "under its place", st_front, M.CROSS_DOWN_FRONT)],
-             white_cross, track_fn=tracker(wb))
-    # middle layer: the edge at FR (after the E turn): F sends it down
-    st = M.run("F'", st_down)
-    assert M.where(st, wb) == M.pos("FR")
-    st_l = M.run("F", st_down)
-    assert M.where(st_l, wb) == M.pos("FL")
-    case_fig("cross-middle.svg", "Step 1, an edge in the middle layer of the front. On the right: F takes it down. "
-             "On the left: F' takes it down. Then it is on the bottom", [
-                 ("in the middle, right", "", st, "F"),
-                 ("in the middle, left", "", st_l, "F'")],
-             white_cross, track_fn=tracker(wb))
+    def pair(name, label, cases):
+        case_fig(name, "Step 1, the white-blue edge " + label,
+                 [(title, sub, cross_before(seq), seq) for title, sub, seq in cases], white_cross, track_fn=tracker(WB), front=True)
+
+    pair("cross-side.svg", "in the middle layer in front, blue in front", [
+        ("front right, white on the side", "one turn", M.CROSS_RIGHT_SIDE),
+        ("front left, white on the side", "one turn", M.CROSS_LEFT_SIDE)])
+    pair("cross-front.svg", "in the middle layer in front, white in front", [
+        ("front right, white in front", "", M.CROSS_RIGHT_FRONT),
+        ("front left, white in front", "the mirror", M.CROSS_LEFT_FRONT)])
+    pair("cross-back.svg", "in the middle layer at the back right", [
+        ("back right, white at the back", "", M.CROSS_BACK_RIGHT_BACK),
+        ("back right, white on the side", "", M.CROSS_BACK_RIGHT_SIDE)])
+    pair("cross-bottom.svg", "at the bottom, under its place", [
+        ("bottom, white facing down", "under its place", M.CROSS_BOTTOM_DOWN),
+        ("bottom, white in front", "under its place", M.CROSS_BOTTOM_FRONT)])
+    down = "U " + M.CROSS_OUT + " U'"               # the edge sits at the back: down, then the case "front right, white in front"
+    st = M.run(Z2 + " " + M.inverse(down + " " + M.CROSS_RIGHT_FRONT))
+    assert M.where(st, WB) == M.pos("UB") and M.col(st, M.pos("UB"), M.NORMAL["U"]) == "white"
+    case_fig("cross-top.svg", "Step 1, the white-blue edge on top, but wrong", [
+        ("on top, wrong place (at the back)", "take it down", st, down),
+        ("on top, in place but flipped", "down, and in again", cross_before(M.CROSS_FLIPPED), M.CROSS_FLIPPED)],
+             white_cross, track_fn=tracker(WB), front=True)
 
 
 # ---- step 2: white corners (white up) ----------------------------------------
@@ -569,6 +636,9 @@ if __name__ == "__main__":
     fig_notation(4, "notation-wide.svg")
     fig_steps(2, "steps.svg")
     fig_steps(5, "steps-wide.svg")
+    fig_cross_goal()
+    fig_cross_idea(2, "cross-idea.svg")
+    fig_cross_idea(4, "cross-idea-wide.svg")
     fig_cross()
     fig_corners()
     fig_middle()

@@ -149,16 +149,28 @@ def pos(name):
 
 # ---- the method (as in cubesolve's BeginnerSolver3x3, but for step 1) -----------------------
 # Step 1 cross and step 2 corners are built with the white face UP.
-# Step 1 is Boaz's own way (2026-12-25), not cubesolve's: no middle-layer turns, and the edge is seen at the front or on
-# the right. The place (UF) is empty, so U' may bring it over the right face; then R moves no edge that is done.
-CROSS_OUT = "R'"                       # an edge on top, turned to UR -> FR (and U back)
-CROSS_RIGHT_SIDE = "F'"                # edge at FR, white facing right -> UF
-CROSS_LEFT_SIDE = "F"                  # edge at FL, white facing left -> UF
-CROSS_RIGHT_FRONT = "U' R U"           # edge at FR, white facing front -> UF; also DR -> FR
-CROSS_LEFT_FRONT = "U L' U'"           # the mirror: FL -> UF
-CROSS_BACK_RIGHT = "U' R2 U"           # BR -> FR
-CROSS_BACK_LEFT = "U L2 U'"            # BL -> FL
+# Step 1 is Boaz's own way (2026-12-25), not cubesolve's: no middle-layer turns. One idea: turn the top so that the
+# edge's place is where the edge can reach it, put the edge in, turn the top back. The place is empty, so the turn that
+# puts the edge in moves no edge that is done.
+CROSS_OUT = "R'"                       # an edge on top, turned to UR -> FR (then the top back)
+CROSS_FLIPPED = "U' R' U F'"           # an edge in its place but flipped: the same, and in again
+CROSS_RIGHT_SIDE = "F'"                # edge at FR, white facing right
+CROSS_LEFT_SIDE = "F"                  # edge at FL, white facing left
+CROSS_RIGHT_FRONT = "U' R U"           # edge at FR, white facing front
+CROSS_LEFT_FRONT = "U L' U'"           # edge at FL, white facing front
+CROSS_BACK_RIGHT_BACK = "U' R' U"      # edge at BR, white facing back
+CROSS_BACK_LEFT_BACK = "U L U'"        # edge at BL, white facing back
+CROSS_BACK_RIGHT_SIDE = "U2 B U2"      # edge at BR, white facing right
+CROSS_BACK_LEFT_SIDE = "U2 B' U2"      # edge at BL, white facing left
+CROSS_BOTTOM_DOWN = "F2"               # edge at DF, white facing down
+CROSS_BOTTOM_FRONT = "F' U' R U"       # edge at DF, white facing front: to FR, then as there
 CROSS_DOWN_FRONT = "F' R' D' R F2"     # not on the page any more; the videos made before 2026-12-25 use it
+# where the edge is, which face its white is on -> the moves
+CROSS_CASES = {("FR", "R"): CROSS_RIGHT_SIDE, ("FL", "L"): CROSS_LEFT_SIDE,
+               ("FR", "F"): CROSS_RIGHT_FRONT, ("FL", "F"): CROSS_LEFT_FRONT,
+               ("BR", "B"): CROSS_BACK_RIGHT_BACK, ("BL", "B"): CROSS_BACK_LEFT_BACK,
+               ("BR", "R"): CROSS_BACK_RIGHT_SIDE, ("BL", "L"): CROSS_BACK_LEFT_SIDE,
+               ("DF", "D"): CROSS_BOTTOM_DOWN, ("DF", "F"): CROSS_BOTTOM_FRONT}
 CORNER_WHITE_DOWN = "R' D2 R D"       # corner at DFR with white facing down: turn it
 CORNER_WHITE_FRONT = "D' R' D R"      # corner at DFR, white facing front -> UFR
 CORNER_WHITE_RIGHT = "D F D' F'"      # corner at DFR, white facing right -> UFR
@@ -216,20 +228,11 @@ class Solver:
         if where(self.st, t)[1] == 1:              # on top, wrong: down, beside its place
             turn = {pos("UR"): "", pos("UB"): "U", pos("UL"): "U2", pos("UF"): "U'"}[where(self.st, t)]
             self.play(" ".join(m for m in (turn, CROSS_OUT, inverse(turn)) if m))
-        elif at("BR") or at("BL"):                 # at the back: to the front
-            self.play(CROSS_BACK_RIGHT if at("BR") else CROSS_BACK_LEFT)
         elif where(self.st, t)[1] == -1:
-            if col(self.st, where(self.st, t), NORMAL["D"]) == "white":
-                self.turn_until(lambda: at("DF"), "D")
-                self.play("F2")
-            else:
-                self.turn_until(lambda: at("DR"), "D")
-                self.play(CROSS_RIGHT_FRONT)
-                assert at("FR") and col(self.st, pos("FR"), NORMAL["R"]) == "white"
-        if at("FR"):
-            self.play(CROSS_RIGHT_FRONT if col(self.st, pos("FR"), NORMAL["F"]) == "white" else CROSS_RIGHT_SIDE)
-        elif at("FL"):
-            self.play(CROSS_LEFT_FRONT if col(self.st, pos("FL"), NORMAL["F"]) == "white" else CROSS_LEFT_SIDE)
+            self.turn_until(lambda: at("DF"), "D")
+        place = next(k for k in ("FR", "FL", "BR", "BL", "DF") if at(k))
+        white = next(f for f in place if col(self.st, pos(place), NORMAL[f]) == "white")
+        self.play(CROSS_CASES[place, white])
         assert fits(self.st, pos("UF"))
 
     # -- step 2: white corners, white up --
@@ -362,14 +365,18 @@ class Solver:
 
 # ---- checks -------------------------------------------------------------------
 CHECKS = [
-    ("Step 1: edge under its place, white facing down", "F2"),
+    ("Step 1: edge on top, turned to the right (U, U2 or U'): down to the front right, then the top back", CROSS_OUT),
+    ("Step 1: edge in its place but flipped", CROSS_FLIPPED),
     ("Step 1: edge at the front right, white facing right", CROSS_RIGHT_SIDE),
     ("Step 1: edge at the front left, white facing left", CROSS_LEFT_SIDE),
-    ("Step 1: edge at the front right, white facing front; an edge at the bottom right goes to the front right", CROSS_RIGHT_FRONT),
+    ("Step 1: edge at the front right, white facing front", CROSS_RIGHT_FRONT),
     ("Step 1: edge at the front left, white facing front", CROSS_LEFT_FRONT),
-    ("Step 1: edge at the back right: to the front right", CROSS_BACK_RIGHT),
-    ("Step 1: edge at the back left: to the front left", CROSS_BACK_LEFT),
-    ("Step 1: edge on top, turned to the right (U, U2 or U'): to the front right", CROSS_OUT),
+    ("Step 1: edge at the back right, white facing back", CROSS_BACK_RIGHT_BACK),
+    ("Step 1: edge at the back left, white facing back", CROSS_BACK_LEFT_BACK),
+    ("Step 1: edge at the back right, white facing right", CROSS_BACK_RIGHT_SIDE),
+    ("Step 1: edge at the back left, white facing left", CROSS_BACK_LEFT_SIDE),
+    ("Step 1: edge under its place, white facing down", CROSS_BOTTOM_DOWN),
+    ("Step 1: edge under its place, white facing front", CROSS_BOTTOM_FRONT),
     ("Step 2: corner below its place, white facing front", CORNER_WHITE_FRONT),
     ("Step 2: corner below its place, white facing right", CORNER_WHITE_RIGHT),
     ("Step 2: corner below its place, white facing down", CORNER_WHITE_DOWN),
@@ -402,10 +409,6 @@ def check_sequences():
     done = lambda st: all(fits(st, pos(k)) for k in ("UR", "UB", "UL"))
     edge = frozenset({"white", "blue"})
     white = lambda st: next(n for n in normals(where(st, edge)) if col(st, where(st, edge), n) == "white")
-    cases = [("FR", "R", CROSS_RIGHT_SIDE, "UF"), ("FL", "L", CROSS_LEFT_SIDE, "UF"), ("FR", "F", CROSS_RIGHT_FRONT, "UF"),
-             ("FL", "F", CROSS_LEFT_FRONT, "UF"), ("DF", "D", "F2", "UF"), ("DR", "R", CROSS_RIGHT_FRONT, "FR"),
-             ("BR", "R", CROSS_BACK_RIGHT, "FR"), ("BR", "B", CROSS_BACK_RIGHT, "FR"),
-             ("BL", "L", CROSS_BACK_LEFT, "FL"), ("BL", "B", CROSS_BACK_LEFT, "FL")]
     seen = {}
     todo = [run("z2")]                              # every place and way round, with the other three done
     while todo:
@@ -413,12 +416,11 @@ def check_sequences():
         key = where(st, edge), white(st)
         if done(st) and key not in seen:
             seen[key] = st
-            todo += [run(seq, st) for seq in ("D", "F", "F'", "F2", "U' R U", "U L' U'", "U' R2 U", "U L2 U'")]
-    for at, face, seq, to in cases:
+            todo += [run(seq, st) for seq in ("D", "F", "F'", "F2", *CROSS_CASES.values())]
+    assert len(seen) == 18                          # 4 in the middle and 4 at the bottom, both ways, and 2 at its place
+    for (at, face), seq in {**CROSS_CASES, ("UF", "F"): CROSS_FLIPPED}.items():
         st = run(seq, seen[pos(at), NORMAL[face]])
-        assert done(st) and where(st, edge) == pos(to), (at, face, seq)
-        assert to != "UF" or fits(st, pos("UF"))
-    assert white(run(CROSS_RIGHT_FRONT, seen[pos("DR"), NORMAL["R"]])) == NORMAL["R"]      # then F'
+        assert done(st) and fits(st, pos("UF")), (at, face, seq)
     # on top, wrong: it sits in the place of another edge, so that one isn't done; those that were stay done
     for k, turn in (("UR", ""), ("UB", "U"), ("UL", "U2"), ("UF", "U'")):
         for bad in ("", "flip"):

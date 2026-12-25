@@ -13,7 +13,7 @@
 <main>
   <div class="crumb"><a href="../">← All puzzles</a><a class="print-btn" href="cheat-sheet.html">Cheat sheet</a></div>
   <h1>3x3 Cube: Beginner's Method (Layer by Layer)</h1>
-  <p class="credit"><strong>Sources.</strong> The method is the one in the solver <a href="https://github.com/boaznahum/cubesolve">cubesolve</a> (its beginner layer-by-layer solver). Notation as in cubesolve's credits: <a href="https://ruwix.com/the-rubiks-cube/notation/advanced">Ruwix: notation</a> and <a href="https://alg.cubing.net/?alg=mx">alg.cubing.net</a>.</p>
+  <p class="credit"><strong>Sources.</strong> The method is the one in the solver <a href="https://github.com/boaznahum/cubesolve">cubesolve</a> (its beginner layer-by-layer solver), with simpler moves for the white cross. Notation as in cubesolve's credits: <a href="https://ruwix.com/the-rubiks-cube/notation/advanced">Ruwix: notation</a> and <a href="https://alg.cubing.net/?alg=mx">alg.cubing.net</a>.</p>
   <p class="lead">Six steps, layer by layer. The first two build the white layer with white on top. Then you turn the cube over and do the rest with yellow on top. Each case has a picture: before on the left, after on the right.</p>
   <figure>
     <picture><source media="(min-width: 700px), print" srcset="img/steps-wide.svg?v=1222a"><img src="img/steps.svg?v=1222a" alt="Five cubes, one per goal: 1 a white cross on top; 2 the whole white layer; 3 the cube turned over, the bottom two layers done; 4 a yellow cross on top; 5 and 6 the yellow corners: solved"></picture>
@@ -50,37 +50,79 @@
     <tr><td><code>U D R L F B</code></td><td>Turn that face 90° clockwise, as you look straight at it</td></tr>
     <tr><td><code>'</code></td><td>The other way: <code>R'</code> is R anticlockwise</td></tr>
     <tr><td><code>2</code></td><td>Half a turn: <code>F2</code></td></tr>
-    <tr><td><code>E</code></td><td>The middle layer between U and D, turned like <code>D</code>: its front goes to the right</td></tr>
     <tr><td><code>y</code></td><td>Turn the <strong>whole cube</strong> like <code>U</code>: the right face comes to the front. <code>x</code> is like <code>R</code>, so <code>x2</code> turns the cube over.</td></tr>
   </table>
   <figure>
-    <picture><source media="(min-width: 700px), print" srcset="img/notation-wide.svg?v=1222a"><img src="img/notation.svg?v=1222a" alt="Eight small cubes. In each, the layer that turns is in colour and arrows show where its stickers go. U: the front top row goes left. D: the front bottom row goes right. R: the right column goes up. L: the left column goes down. F: the top row goes right and the right column down. B: the top row goes left. E: the front middle row goes right. y: the whole cube turns, front to the left"></picture>
+    <picture><source media="(min-width: 700px), print" srcset="img/notation-wide.svg?v=1225a"><img src="img/notation.svg?v=1225a" alt="Seven small cubes. In each, the layer that turns is in colour and arrows show where its stickers go. U: the front top row goes left. D: the front bottom row goes right. R: the right column goes up. L: the left column goes down. F: the top row goes right and the right column down. B: the top row goes left. y: the whole cube turns, front to the left"></picture>
     <figcaption>The turning layer is in colour. Arrows show where its stickers go.</figcaption>
   </figure>
 
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <h2 id="cross">Step 1: white cross</h2>
   <p><strong>Goal: a white cross on top, each white edge's other colour matching the centre below it.</strong></p>
-  <p>Hold the white centre on top. Do the four white edges one at a time (white-blue, white-red, white-green, white-orange). For each, turn the cube (<code>y</code>) so the centre of its other colour is in front. Its place is then the top front. Find the edge:</p>
+  <p><strong>Matters:</strong> the four white edges, white up and in their own places.<br><strong>Doesn't matter:</strong> the corners and all the other edges.</p>
+  <figure>
+    <img src="img/cross-goal.svg?v=1225a" style="max-width:300px;margin:0 auto" alt="The goal: a white cross on top. The blue sticker of the front edge is above the blue centre, the orange one of the right edge above the orange centre. The corners are grey">
+    <figcaption>The goal. Grey pieces don't matter yet.</figcaption>
+  </figure>
+  <p>Hold the white centre on top. Do the four white edges one at a time. For each, turn the whole cube (<code>y</code>: the right face comes to the front) until the centre of its other colour is in front. The edge's place is then the <strong>top front</strong>.</p>
+  <p><strong>The idea is always the same:</strong> turn the top so that the place comes to the edge, put the edge in, turn the top back. The white edges that are done go round with the top and come back with it.</p>
+  <figure>
+    <picture><source media="(min-width: 700px), print" srcset="img/cross-idea-wide.svg?v=1225a"><img src="img/cross-idea.svg?v=1225a" alt="The white-blue edge at the front right, white in front, turn by turn. U': its place moves to the right, over the edge. R: the edge goes up into it. U: the top goes back, and the edge is in its place"></picture>
+    <figcaption>The white-blue edge, one turn at a time: <code>U' R U</code>.</figcaption>
+  </figure>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+  <p>Find the edge, and look where its white side faces:</p>
+  <p><strong>In the middle layer, in front, white on the side.</strong> One turn: <code>F'</code> from the right, <code>F</code> from the left.</p>
+  <figure>
+    <div class="pair">
+      <img src="img/cross-side-1.svg?v=1225a" alt="The white-blue edge, outlined in orange, at the front right with blue in front and white on the right side. After F' it is in place on top">
+      <img src="img/cross-side-2.svg?v=1225a" alt="The white-blue edge at the front left with blue in front and white on the left side. After F it is in place on top">
+    </div>
+    <figcaption>Its other colour already matches the front: <code>F'</code> or <code>F</code>.</figcaption>
+  </figure>
+  <p><strong>In the middle layer, in front, white in front.</strong> From the right: <code>U' R U</code>. From the left: <code>U L' U'</code>.</p>
+  <figure>
+    <div class="pair">
+      <img src="img/cross-front-1.svg?v=1225a" alt="The white-blue edge at the front right with white in front. After U' R U it is in place on top">
+      <img src="img/cross-front-2.svg?v=1225a" alt="The white-blue edge at the front left with white in front. After U L' U' it is in place on top">
+    </div>
+    <figcaption>The top turns towards the edge first, and back at the end.</figcaption>
+  </figure>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+  <p><strong>In the middle layer, at the back.</strong> On the back right:</p>
   <ul>
-    <li><strong>On top, but wrong</strong> (wrong place, or flipped): turn that face once (<code>F</code>, <code>R</code>, <code>B</code> or <code>L</code>, whichever it sits on). That drops it into the middle layer. Go on below.</li>
-    <li><strong>In the middle layer:</strong> turn the middle layer (<code>E</code>, <code>E'</code> or <code>E2</code>) until the edge is on the front face. Then <code>F</code> if it's on the right, <code>F'</code> if on the left: it goes to the bottom. Turn the middle layer back the way you turned it, so the centres are home again.<br><strong>On a Void Cube</strong> (no centres), nothing shows that the middle layer is off. Always turn it back: if you don't, the cube ends with two corners swapped. See <a href="../void-cube/#parity">Void Cube: the parity problem</a>.</li>
-    <li><strong>On the bottom:</strong> turn <code>D</code> until the edge is right under its place. Then <code>F2</code> if its white faces down, or <code>F' R' D' R F2</code> if its white faces the front.</li>
+    <li>White at the back: <code>U' R' U</code>.</li>
+    <li>White on the side: <code>U2 B U2</code>. The top goes half a turn, so the place comes to the back.</li>
+  </ul>
+  <p>On the back left, the mirror: <code>U L U'</code> with white at the back, <code>U2 B' U2</code> with white on the side.</p>
+  <figure>
+    <div class="pair">
+      <img src="img/cross-back-1.svg?v=1225a" alt="The white-blue edge at the back right, blue on the right side, white at the back. After U' R' U it is in place on top">
+      <img src="img/cross-back-2.svg?v=1225a" alt="The white-blue edge at the back right, white on the right side. After U2 B U2 it is in place on top">
+    </div>
+    <figcaption>At the back right: <code>U' R' U</code> or <code>U2 B U2</code>.</figcaption>
+  </figure>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+  <p><strong>On the bottom.</strong> Turn <code>D</code> until the edge is right under its place. White facing down: <code>F2</code>. White in front: <code>F'</code> takes it to the front right, then <code>U' R U</code>.</p>
+  <figure>
+    <div class="pair">
+      <img src="img/cross-bottom-1.svg?v=1225a" alt="The white-blue edge at the bottom front, under its place, white facing down. After F2 it is in place on top">
+      <img src="img/cross-bottom-2.svg?v=1225a" alt="The white-blue edge at the bottom front, white in front. After F' U' R U it is in place on top">
+    </div>
+    <figcaption>Under its place: <code>F2</code> or <code>F' U' R U</code>.</figcaption>
+  </figure>
+  <p><strong>On top, but wrong</strong> (in another place, or flipped). Take it down first: turn <code>U</code> until the edge is on the right, do <code>R'</code>, and turn the top back. Now it is at the front right:</p>
+  <ul>
+    <li>White in front: <code>U' R U</code>.</li>
+    <li>White on the side: <code>F'</code>.</li>
   </ul>
   <figure>
     <div class="pair">
-      <img src="img/cross-middle-1.svg?v=1222a" alt="The white-blue edge, outlined in orange, in the middle layer on the right of the front face. After F it is at the bottom front">
-      <img src="img/cross-middle-2.svg?v=1222a" alt="The white-blue edge in the middle layer on the left of the front face. After F prime it is at the bottom front">
+      <img src="img/cross-top-1.svg?v=1225a" alt="The white-blue edge on top at the back, white up. After U R' U' it is at the front right with white in front">
+      <img src="img/cross-top-2.svg?v=1225a" alt="The white-blue edge on top at the front, in its place but flipped: blue on top, white in front. After U' R' U F' it is right">
     </div>
-    <figcaption>In the middle layer, on the front: <code>F</code> or <code>F'</code> takes it down. Only the white edges and the centres are in colour.</figcaption>
-  </figure>
-  <p class="back"><a href="#contents">↑ Contents</a></p>
-  <figure>
-    <div class="pair">
-      <img src="img/cross-bottom-1.svg?v=1222a" alt="The white-blue edge at the bottom front, under its place, white facing down. After F2 it is in place on top">
-      <img src="img/cross-bottom-2.svg?v=1222a" alt="The white-blue edge at the bottom front, white facing front. After F' R' D' R F2 it is in place on top">
-    </div>
-    <figcaption>On the bottom, under its place: <code>F2</code> or <code>F' R' D' R F2</code>. The other cross edges stay where they are.</figcaption>
+    <figcaption>Left: from the back to the front right, then <code>U' R U</code>. Right: in its place but flipped.</figcaption>
   </figure>
 
   <p class="back"><a href="#contents">↑ Contents</a></p>
