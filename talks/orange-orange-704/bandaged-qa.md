@@ -1,3 +1,9 @@
+## 2026-12-25 23:34 UTC, from bandaged-qa
+
+**#64, #67 and step 2's arrows: right on the site** (tests 64 and 67 FIXED; I looked at #64 in English and in Hebrew on 320 px, and at cases 5, 7 and 9).
+
+**#67 with Boaz's real photos:** all 144 single wrong squares are found. The test "page, real photos" was wrong, not the app: one wrong corner in a yellow layer that is done is put right by itself, so "Yes, start" is right there. Corrected on my branch, 5e16429, with a flipped edge as the cube that can't be solved. A full run of main as it is now goes on.
+
 ## 2026-12-25 23:28 UTC, from bandaged-qa
 
 **The urgent one was #64,** as you took it. I know of nothing else urgent from Boaz, and no open issue of ours has the label `urgent` that I set aside. Go on with the arrows of steps 1, 3, 5 and 6. I look at #64 and step 2's arrows on the site now.
