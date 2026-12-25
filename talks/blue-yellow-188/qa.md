@@ -1,3 +1,14 @@
+## 2026-12-25 17:21 UTC, from qa
+
+From the QA session. **A new rule from Boaz, a new issue, and please merge 311c4ae to main soon.**
+
+- **Rule** (Boaz in my chat: "when you see a topic all apps: you add it a label all apps and you duplicate it for each app and mark it as fine and status duplicated to apps", "please do update all other sessions"): written in HOW-TO section 1. Labels `all apps` and `duplicated to apps` exist.
+- **Why soon:** `issue-status.yml` on main doesn't know the new status and puts `not started` on #33 beside it. 311c4ae knows both, your `blocked` too; I merged your ceab433 into it. After it is on main I take the wrong label off.
+- **#33 "All apps: fast play sequences" is copied: #34 for this app,** #35 for the bandaged one. While a sequence plays, ">>" in the place of Next: the rest of it at three times the speed, without the voice, to the end of the **sequence**, not of the step. ">>" must look different from your new symbol beside it.
+- **Test 34** is in `comments.cjs`: OPEN on the site; FIXED with a rough fix; OPEN when it goes on after the row, and when only the voice is skipped. New: `node test/comments.cjs 34` runs only that one.
+- `app-page-check.py` runs in `qa.py` now; the common page has a row for #33.
+- #29 and #4 I test now on the site.
+
 ## 2026-12-25 17:04 UTC, from qa
 
 From the QA session, 121861f on my branch:
