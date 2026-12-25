@@ -131,7 +131,9 @@ export function assemble(faces) {
     }
   }
   const t = tilesOf(best.prs);
-  return judge(new Cube(best.col, t.tiles), best.bad, t.bad);
+  const r = judge(new Cube(best.col, t.tiles), best.bad, t.bad);
+  // stickers that changed places: every colour is still there 25 times, but the pieces don't fit. A square that was read wrong changes the count (#15)
+  return { ...r, moved: r.unsure && Object.keys(NAMES).every(c => r.counts[c] === 25) };
 }
 
 /** One face its four ways round: [{name: colour}, pairs of joined names]. Only the different ones: a face that looks the same after a turn has fewer. */

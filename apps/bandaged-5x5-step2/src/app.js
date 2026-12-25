@@ -90,7 +90,7 @@ async function look() {
   await analyse(judge(read.cube).unsure ? [] : fits(read.cube));
   if (mine !== looking) return;
   busyWith(''); $('problem').classList.remove('clock');
-  settled = new Set(); ask(read.cube, cube => check(cube));
+  const { moved } = read; settled = new Set(); ask(read.cube, cube => check(cube, null, moved));
 }
 
 // ---- "Which one is your cube?": the photos can fit more than one, as after step 2, when the whole edge of the yellow face is yellow. Never choose for the reader (#53)
@@ -104,7 +104,7 @@ function ask(cube, done) {
   const near = beside(f, 'bottom'), name = NAMES[cube.colours[f + '33']], middle = cube.colours[near[0][0] + '33'], tiles = new Set([0, 2, 4].map(k => cube.colours[near[k]]));
   put($('whichHow'), `Look straight at the ${name} face, and keep the face with the ${NAMES[middle]} middle square at the bottom. Tap the picture that looks the same.`);
   $('whichTurned').hidden = tiles.size > 1 || tiles.has(middle); put($('whichTurned'), `Careful: the layers at the ${name} face are turned. Go by the middle squares, not by the tiles.`);
-  $('whichWrong').hidden = !judge(cube).unsure; screen('which');
+  $('whichWrong').hidden = !judge(cube).unsure || !!read?.moved; screen('which');
   $('faces').replaceChildren(...all.filter((c, i) => all.findIndex(d => on(d, f) === on(c, f)) === i).map((c, i) => {
     const b = document.createElement('button'), e = document.createElement('canvas'); b.setAttribute('aria-label', show(`Picture ${i + 1}`)); b.append(e); b.onclick = () => { settled.add(f); ask(c, done); };
     requestAnimationFrame(() => flat(e, c, f)); return b;
@@ -115,7 +115,7 @@ $('whichBack').onclick = () => screen('photos');
 // ---- "Is this your cube?": a square that was read wrong gets its right colour with a tap
 const view = new Drawing($('checkCube'));
 let picked = null, mended = false, was = null, own = false;                    // picked: the square that was tapped; mended: a colour was changed here; was: the kept cube that it is about, if it comes from the guiding or was saved here (own)
-function check(cube, about = null) { was = about; own = false; naming1(false); read = { ...judge(cube), cube: cube.copy() }; picked = null; mended = false; screen('check'); checked(); }
+function check(cube, about = null, moved = false) { was = about; own = false; naming1(false); read = { ...judge(cube), cube: cube.copy(), moved }; picked = null; mended = false; screen('check'); checked(); }
 /** The cube on this page is another one now: a colour put right, a face turned. */
 function change(cube) {
   const go = cube => { read = judge(cube); picked = null; if (own) { mine.becomes(was, chosen()); was = chosen(); } screen('check'); checked(); };
@@ -129,6 +129,8 @@ function checked() {
   const mine = ++looking, can = open1 || !cases || !later ? true : answer(chosen()), stop = open1 || !can;
   if (can === undefined) analyse([chosen()]).then(() => { if (mine === looking && !$('check').hidden) checked(); });
   const told = from1 && read.first && !later?.[1] ? ["In these photos the yellow layer isn't done yet: the picture shows what I read. Finish step 1 first, then take new photos. If the picture is wrong, tap the wrong squares."]
+    : read.moved && stop ? ["Some stickers seem to be in wrong places. Like this, the cube can't be solved.",      // (the photos were clear: the cube itself is wrong (#15). After the first colour that is put right: the other words)
+      read.odd.length ? "Orange frames: at least one of these stickers is in a wrong place. Is one of them different on your cube? Tap it." : 'Is a sticker different on your cube? Tap it.']
     : can === false && !read.unsure ? ["This cube can't be solved: at least one square is wrong. Compare, and tap the wrong ones.", 'Is every square right? Then a piece of your cube was twisted or put in wrongly.']
     : [open1 || can === false ? 'Some squares were hard to read. Tap the wrong ones, then we can start.' : from1 ? (read.unsure ? "The yellow layer isn't done yet, so we begin with step 1. Some small squares were hard to read, and later they matter. Compare, and tap the wrong ones." : "The yellow layer isn't done yet, so we begin with step 1.")
       : !read.yellow ? 'Some small squares were hard to read, also in the yellow layer. If yours is done and the long tiles match, go on.'
