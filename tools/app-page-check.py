@@ -2,7 +2,7 @@
 
 1. Every folder in apps/ is in the table "The apps", with its app session and its QA session, and has the files that every app must have.
 2. "The features": every feature says something for every app: yes, todo, no: why, or an issue (#14).
-3. Every issue of every app is named on the page. A cell with an issue that is live now must say yes. LOOK: a cell with yes, and the issue isn't live: is it in work again after Boaz's comment, or is the cell wrong? No error.
+3. Every issue of every app, and every one with the label "all apps", is named on the page. A cell with an issue that is live now must say yes. LOOK: a cell with yes, and the issue isn't live: is it in work again after Boaz's comment, or is the cell wrong? No error.
 --offline: without GitHub, so without 3. Exit 1: something is wrong. Every QA runs it (test/qa.py)."""
 import json
 import os
@@ -69,7 +69,7 @@ if "--offline" not in sys.argv:
     for i in issues():
         labels, n = [x["name"] for x in i["labels"]], i["number"]
         topic[n], done[n] = i["title"].split(":")[0], i["state"] == "closed" or "live: please check" in labels
-        if (topic[n] in apps or topic[n].endswith(" app") or topic[n].lower() == "all apps") and n not in named and i.get("state_reason") != "not_planned":
+        if (topic[n] in apps or topic[n].endswith(" app") or topic[n].lower() == "all apps" or "all apps" in labels) and n not in named and i.get("state_reason") != "not_planned":
             bad.append(f'#{n} "{i["title"]}" is not on the page: a line in "The features", or in "The issues"')
         if topic[n].endswith(" app") and topic[n] not in apps:
             bad.append(f'#{n}: the topic "{topic[n]}" is not in the table "The apps"')

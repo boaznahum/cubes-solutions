@@ -177,6 +177,37 @@ const TESTS = {
     if (wrong.length) return [false, wrong.join('; ')];
     return [!p.errors.length, `the steps it goes to: ${way.join(', ')}; five buttons in one row on three phones, in both languages`];
   } },
+  40: { says: 'all ways to start a cube in one row', test: async ({ page }) => {      // take a photo, add photos, scramble, a ready cube: one row, one look, on the screen without scrolling, also with photos there; and each still works
+    const wrong = [], look = p => p.evaluate(() => {
+      const find = { 'Take a photo': '#shot', 'Add photos': '#files', Scramble: '#scramble', 'Ready cube': '#choose' }, l = Object.entries(find).map(([name, q]) => { let e = document.querySelector(q); if (e && e.matches('input')) e = e.closest('label') || document.querySelector(`label[for="${e.id}"]`); return { name, e, r: e && e.getBoundingClientRect() }; });
+      const none = l.filter(x => !x.e || !x.r.width).map(x => x.name); if (none.length) return { bad: `${none.join(', ')}: not there` }; const all = f => l.map(f), far = v => Math.max(...v) - Math.min(...v), style = e => { const c = getComputedStyle(e); return [c.backgroundColor, c.color, c.borderRadius, c.fontSize].join(); };
+      const cut = l.filter(x => { const t = document.createRange(); t.selectNodeContents(x.e); return x.e.scrollWidth > x.e.clientWidth + 1 || x.e.scrollHeight > x.e.clientHeight + 1 || [...t.getClientRects()].some(b => b.width > 2 && (b.left < x.r.left - 1 || b.right > x.r.right + 1)); }).map(x => x.name);
+      const bad = [far(all(x => x.r.top)) > 4 && 'not in one row', far(all(x => x.r.height)) > 3 && 'not equally high', far(all(x => x.r.width)) > 12 && 'not equally wide', new Set(all(x => style(x.e))).size > 1 && 'not the same look', Math.min(...all(x => x.r.height)) < 44 && 'too low for a finger', cut.length && `cut: ${cut.join(', ')}`, l.some(x => x.r.bottom + scrollY > innerHeight || x.r.left < 0 || x.r.right > innerWidth) && 'not on the screen without scrolling'].filter(Boolean).join(', ');
+      return { bad, top: Math.round(l[0].r.top + scrollY) }; });
+    await Promise.all([[390, 664], [360, 640], [320, 568]].flatMap(([w, h]) => [false, true].map(async he => {
+      const p = await page(); await p.setViewportSize({ width: w, height: h }); if (he) { await p.click('#lang'); await p.waitForTimeout(300); } const r = await look(p), at = `${w} px${he ? ', Hebrew' : ''}`; if (r.bad) { wrong.push(`${at}: ${r.bad}`); return; }
+      if (w === 390 && !he) { await p.setInputFiles('#files', (await photosOf(p, await facesOf(p, 5))).slice(0, 5)); await p.waitForFunction(() => document.querySelectorAll('#thumbs button').length === 5 && !/^Reading/.test(document.getElementById('problem').textContent), null, { timeout: 60000 }); const now = await look(p); if (now.bad || Math.abs(now.top - r.top) > 8) wrong.push(`with five photos: ${now.bad || 'the row has moved'}`); }
+      if (p.errors.length) wrong.push(p.errors[0]);
+    })));
+    if (wrong.length) return [false, wrong.sort().slice(0, 3).join('; ')];
+    const p = await page(), seen = q => p.locator(q).isVisible(); await p.click('#scramble'); const mix = await seen('#mix'); await p.click('#mixBack'); await p.click('#choose'); await p.waitForSelector('#list button'); await p.click('#bankBack'); const [open] = await Promise.all([p.waitForEvent('filechooser', { timeout: 5000 }).catch(() => null), p.locator('label:has(#files)').click()]);
+    return [mix && !!open && !p.errors.length, `one row, one look, on three phones, in both languages, also with five photos; ${mix && open ? 'each opens its page' : 'a button does not work'}`];
+  } },
+  43: { says: 'delete a cube in "My cubes" with a trash icon', test: async ({ page }) => {      // a trash in the row of every cube, with a name or without; it deletes this one and no other, also after a reload; the last one gone: the empty list
+    const p = await page(), home = async (p, he) => { await p.click('#restart'); await p.click('#mine'); await p.waitForSelector('#library:not([hidden])'); await p.waitForTimeout(150); }, names = p => p.locator('#mineList .pick b').allTextContents();
+    const two = async p => { await ready(p, 5); await home(p); await p.locator('#mineList .link').first().click(); await p.fill('.naming input', 'Mine'); await p.click('.naming .go'); await p.click('#mineBack'); await ready(p, 1); await home(p); };
+    const look = p => p.evaluate(() => [...document.querySelectorAll('#mineList > *')].map(row => {
+      const say = b => `${b.getAttribute('aria-label') || ''} ${b.title} ${b.textContent}`, b = [...row.querySelectorAll('button')].find(b => !b.matches('.pick') && /delete|remove|למחוק|מחיקה|מחק|להסיר/i.test(say(b))), name = row.querySelector('.pick b').textContent; if (!b) return `"${name}": no trash in its row`;
+      const r = b.getBoundingClientRect(), c = row.querySelector('.pick').getBoundingClientRect(), mid = (r.top + r.bottom) / 2; return !b.querySelector('svg') && !b.textContent.includes('🗑') ? `"${name}": no icon` : Math.min(r.width, r.height) < 43.5 ? `"${name}": the trash is ${Math.round(Math.min(r.width, r.height))} px small` : mid < c.top || mid > c.bottom ? `"${name}": not in the same row` : r.left < 0 || r.right > innerWidth ? `"${name}": not on the screen` : ''; }).filter(Boolean));
+    await two(p); if ((await names(p)).length !== 2) return [false, `two cubes, and the list shows ${await names(p)}`]; const wrong = await look(p); if (wrong.length) return [false, wrong.join('; ')];
+    await Promise.all([false, true].map(async he => { const q = await page(); await q.setViewportSize({ width: 320, height: 568 }); await two(q); if (he) { await q.click('#mineBack'); await q.click('#lang'); await q.waitForTimeout(300); await q.click('#mine'); await q.waitForTimeout(300); } wrong.push(...(await look(q)).map(t => `320 px${he ? ', Hebrew' : ''}: ${t}`)); }));
+    if (wrong.length) return [false, wrong.join('; ')];
+    const away = async name => { const row = p.locator('#mineList > *').filter({ hasText: name }).first(); await row.evaluate(r => [...r.querySelectorAll('button')].find(b => !b.matches('.pick') && /delete|remove/i.test(`${b.getAttribute('aria-label') || ''} ${b.title} ${b.textContent}`)).click()); await p.waitForTimeout(200);
+      const asked = await p.evaluate(() => { const b = [...document.querySelectorAll('#library button, dialog button')].find(b => b.getBoundingClientRect().width && /^(yes|delete it|delete$|remove it)/i.test(b.textContent.trim())); if (b) b.click(); return !!b; }); await p.waitForTimeout(250); return asked; };
+    const asked = await away('Mine'); let now = await names(p); if (now.length !== 1 || /Mine/.test(now[0])) return [false, `"Mine" deleted, and the list shows: ${now.join(', ') || 'nothing'}`];
+    await away(now[0]); now = await names(p); const none = () => p.locator('#mineNone').isVisible(); if (now.length || !(await none())) return [false, `both deleted, and the list shows: ${now.join(', ') || 'no words about the empty list'}`];
+    await p.goto(p.url().split('#')[0]); await p.waitForTimeout(400); await p.click('#mine'); await p.waitForTimeout(300); now = await names(p); return [!now.length && await none() && !p.errors.length, now.length ? `opened again, and ${now.join(', ')} is back` : `a trash in the row of each cube, with a name or without${asked ? ', it asks once' : ''}; the empty list says so, also when opened again`];
+  } },
 };
 
 (async () => {
