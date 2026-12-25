@@ -32,6 +32,7 @@ Everything needed for one puzzle, from the first look to the videos: the story, 
 | Open, `live: please check` | Fixed and on the site; Boaz looks at it |
 | Closed | Boaz checked it. **Only he closes** |
 
+- **`feature`** (Boaz, 2026-12-25): this label too, for something new that the reader gets, or a new way it works. Not for a fault, better words, or a tool of ours. Whoever makes an issue decides it.
 - **Priority** (Boaz, 2026-12-25): the label `urgent` comes before everything else, no label is normal, `later` only when nothing else is left. The same priority: the lowest number first. Boaz sets it; suggest one, but don't change his. Look at the labels again before you start the next issue.
 - **Commits:** write `#7` in the message, for each issue that the commit is about. Never "Fixes #7", "Closes #7" or "Resolves #7": on `main` they close the issue.
 - **When the fix is on the site:** look at the live page, take `in work` off, put `live: please check` on, and write one short comment: what changed, and where to look.
