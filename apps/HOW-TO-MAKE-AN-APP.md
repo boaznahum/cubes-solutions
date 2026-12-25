@@ -61,7 +61,7 @@ Boaz, 2026-12-25: one common page "with all features", instructions, "issues his
 | **The guiding** | | |
 | Two ways: every step explained, or straight to what to do ("Advanced"); changed at any time | yes | yes |
 | Back, Pause, Next; Next is off while the app speaks or turns | yes | yes |
-| A button straight to the next step, in the bar right beside Next, only a symbol, the other buttons a little smaller; then "Your cube must look like this now." (#29, #30) | #29 | #30 |
+| A button straight to the next step, in the bar at the bottom right beside Next: only a symbol, drawn, at least 40 px (Boaz: at the top "this is hidden"); then "Your cube must look like this now." (#29, #30) | yes | yes |
 | Advanced starts from what is done already; the beginner always at the same place | yes | yes |
 | How much of the step is done, "0 of 4 done" | yes | no: it says how many tiles are not in place yet |
 | Grey: what doesn't matter yet | yes | #24 |

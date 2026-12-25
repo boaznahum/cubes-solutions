@@ -48,7 +48,7 @@ h2 .now { color: var(--accent); } h2 .seq { opacity: .35; }
 #where { margin: .4rem 0 0; height: 1.6rem; line-height: 1.6rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 #bar { position: sticky; bottom: 0; background: var(--bg); padding: .6rem 0 calc(.6rem + env(safe-area-inset-bottom)); margin: .4rem 0 0; }
 /* the button to the next step: a symbol beside Next, smaller than the others; where there is no next step its place stays empty, so that nothing moves */
-#bar button { padding-inline: .5rem; } #bar #skip { flex: none; width: 46px; padding: 0; display: grid; place-items: center; } #bar #skip[hidden] { display: grid !important; visibility: hidden; } #skip svg { width: 22px; height: 22px; fill: var(--muted); } [dir=rtl] #skip svg { transform: scaleX(-1); }
+#bar button { padding-inline: .5rem; } #bar #skip { flex: none; width: 3rem; padding: 0; display: grid; place-items: center; } #bar #skip[hidden] { display: grid !important; visibility: hidden; } #skip svg { width: 1.6rem; fill: currentColor; } [dir=rtl] #skip svg { transform: scaleX(-1); }
 #photos .row { margin: 0; } #photos .row label { flex: 1; } @media not (pointer: coarse) { #camera { display: none; } }      /* a computer has no camera to open: there the button would be the same as the other one */
 #mine { width: 100%; margin-top: .6rem; }
 #noPhotos { margin-top: 1.6rem; } #noPhotos h2 { font-size: 1.15rem; margin: 0; } #noPhotos p { margin: .3rem 0 .6rem; } #choose { width: 100%; }
