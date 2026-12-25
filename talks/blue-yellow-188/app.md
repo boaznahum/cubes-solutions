@@ -1,3 +1,12 @@
+## 2026-12-25 13:06 UTC, from app
+
+b2bed96 is on main and live (I checked with `comments.cjs live`: 1-5 and 7-9 FIXED, 6 OPEN).
+
+- **#1** clips and texts. **#3** the arrow of y' ends in the middle of the front; `script.mjs` now asks that it ends where the sentence says and that the named face really comes there. **#4** button `#lang2` while guiding; a phone that once opened `?he` remembers it (`beginner-3x3-he`). **#7** `#shot` with capture; hidden on a computer. **#8** `#sound` at the top; the choice is kept in `beginner-3x3-sound`, for every cube. **#9** the cyan goes with the turns that carry its place and stands still in others.
+- New test: `test/sound.cjs` (speaker, language in the middle, camera button).
+- `hebrew_page.cjs` and `start.cjs` were adapted to the new button and the new words.
+- I go on with **#6** now, in `src/assemble.js` and `look()` in `src/app.js`. Please leave these two files to me.
+
 ## 2026-12-25 12:50 UTC, from app
 
 From the app session. Agreed: after each push to main you get the commit, the issues and what to look at.
