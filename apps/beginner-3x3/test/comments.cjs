@@ -7,7 +7,7 @@ const REPO = 'repos/boaznahum/cubes-solutions', BOAZ = 'boaznahum', TOPIC = '3x3
 
 /** Every step of many cubes, in both ways: made by the page's own files. Runs in the page. {way, stage, title, turn, say: [...], top: the colour on top, moves: [{move, arrows}], before, after: outlines} */
 const allSteps = async () => {
-  const load = f => import(new URL('src/' + f, location.href.split(/[?#]/)[0]).href), { Cube, SOLVED, CELLS } = await load('cube.js'), { held, script } = await load('guide.js'), { readPage } = await load('page.js'), { carried } = await load('draw.js'), { drawn } = await load('arrows.js'), { simple } = await load('simple.js'), { startOf } = await load('colours.js');
+  const load = f => import(new URL('src/' + f, location.href.split(/[?#]/)[0]).href), { Cube, SOLVED, CELLS } = await load('cube.js'), { held, script } = await load('guide.js'), { readPage } = await load('page.js'), { carried } = await load('draw.js'), { drawn } = await load('arrows.js'), { simple } = await load('simple.js'), { startOf, table } = await load('colours.js');
   const { cases } = readPage(await (await fetch('../../guides/beginner-3x3/index.html')).text()), list = [], out = []; let seed = 11; const rnd = n => { seed = (seed * 1103515245 + 12345) % 2147483648; return Math.floor(seed / 65536) % n; };
   for (let n = 0; n < 40; n++) list.push(new Cube(SOLVED).turn(Array.from({ length: 30 }, () => 'UDFBRL'[rnd(6)] + ['', "'", '2'][rnd(3)]).join(' ')));
   for (const c of await (await fetch('cubes.json')).json()) { const ids = [...CELLS].sort(); list.push(new Cube(Object.fromEntries(ids.map((id, i) => [id, c.colours[i]])))); }
@@ -24,7 +24,7 @@ const allSteps = async () => {
         if (was || away) { cyan[1]++; if (same(at(), away ? ride(home, away) : home)) cyan[0]++; }
       }
       for (const a of s.acts) { if (typeof a === 'string') say.push(a); else { if (a.say) say.push(a.say); if (a.arrows) arrows = a.arrows.length; if (a.move) { moves.push({ move: a.move, arrows }); arrows = 0; } } }
-      out.push({ way, stage: s.stage, title: s.title, sequence: (s.sequence || []).join(' '), at: s.at, say, moves, cyan, whole: s.acts.filter(a => /^[xyz]/.test(a.move || '')).map(a => { const p = a.arrows && drawn(a.arrows)[0].pts; return [a.move, p && p[0], p && p[p.length - 1]]; }), up: s.after.colours.U22, down: s.after.colours.D22, before: s.before.map(m => [m.at, m.colour]), after: s.marks.map(m => [m.at, m.colour]) });
+      out.push({ way, base, last: base === 'W' ? 'Y' : table(base).back.Y, stage: s.stage, title: s.title, sequence: (s.sequence || []).join(' '), at: s.at, say, moves, cyan, whole: s.acts.filter(a => /^[xyz]/.test(a.move || '')).map(a => { const p = a.arrows && drawn(a.arrows)[0].pts; return [a.move, p && p[0], p && p[p.length - 1]]; }), up: s.after.colours.U22, down: s.after.colours.D22, before: s.before.map(m => [m.at, m.colour]), after: s.marks.map(m => [m.at, m.colour]) });
     }
   }
   return out;
@@ -48,14 +48,17 @@ async function shown(p, photos) {
 /** The page's address without the cube. */
 const LIVE_OR = p => (p.first = p.first || p.url().split(/[?#]/)[0]);
 const TESTS = {
-  1: { says: 'say the place of a layer first', test: async ({ steps }) => {      // a layer is named by its place first, and it is the right place
-    const wrong = [];
-    for (const s of await steps()) for (const t of s.say) for (const c of Object.keys(NAMES)) {
-      if (new RegExp(`\\b(whole )?${NAMES[c]} layer`, 'i').test(t)) wrong.push(t);
-      const place = t.match(new RegExp(`\\b(top|bottom) layer, the ${NAMES[c]} one`, 'i')); if (place && s[place[1].toLowerCase() === 'top' ? 'up' : 'down'] !== c) wrong.push(`${t} (it isn't there)`);
+  1: { says: 'say the role of a layer first, then its colour', test: async ({ steps }) => {      // "the first layer, the white one", "the last layer, the yellow one": in both ways, for every start colour, and it is true
+    const wrong = [], all = await steps(), missing = [];
+    for (const s of all) for (const t of s.say) {
+      if (/\b(top|bottom) layers?\b(?!,? (of|on|looks?))/i.test(t) && !/\b(first|last|second) layer/i.test(t)) wrong.push(`${t} (no role)`);
+      for (const c of Object.keys(NAMES)) {
+        if (new RegExp(`\\b(whole )?${NAMES[c]} layer`, 'i').test(t)) wrong.push(`${t} (the colour first)`);
+        const role = t.match(new RegExp(`\\b(first|last) layer, the ${NAMES[c]} one`, 'i')); if (role && s[role[1].toLowerCase() === 'first' ? 'base' : 'last'] !== c) wrong.push(`${t} (not its colour)`);
+      }
     }
-    const said = (await steps()).flatMap(s => s.say).some(t => /\b(top|bottom) layer\b/i.test(t));
-    return [!wrong.length && said, wrong.length ? `still said: ${few(wrong)}` : said ? 'the place is said first, and it is true' : 'no sentence says "top layer" or "bottom layer"'];
+    for (const way of ['beginner', 'advanced']) for (const role of ['first', 'last']) if (!all.some(s => s.way === way && s.say.some(t => new RegExp(`\\b${role} layer, the \\w+ one`, 'i').test(t)))) missing.push(`${way}: never "the ${role} layer, the ... one"`);
+    return [!wrong.length && !missing.length, wrong.length || missing.length ? [...missing, wrong.length ? `still said: ${few(wrong)}` : ''].filter(Boolean).join('; ') : 'the role is said first, then the colour, in both ways, and it is true'];
   } },
   2: { says: 'arrows also for moves that only set up', test: async ({ steps }) => {      // every turn that only sets up has an arrow before it: steps 2 to 4
     const no = {}, all = {};
