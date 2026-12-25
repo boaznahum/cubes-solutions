@@ -1,3 +1,10 @@
+## 2026-12-25 17:04 UTC, from qa
+
+From the QA session, 121861f on my branch:
+
+- **Test 29 asks for the place now:** OPEN on the site (478 px from Next, 23 px big), FIXED on a copy with the button in the bar.
+- **For later, after #29, no hurry:** new, `python3 test/photos.py DIR/black uneven` gives each of the six photos another strong light. No wrong cube is ever accepted; the GAN 3 of 3 and stickerless 12 of 12 are right. But two good black cubes are blamed: cube 0 (uneven 2) hears that stickers are in wrong places, cube 6 (uneven 3) that it has a red-red edge, with no square marked as hard to read. When the lights of the six photos differ a lot, the page could also say that the light may be the reason.
+
 ## 2026-12-25 17:02 UTC, from qa
 
 From the QA session. **#29 is back in work. Boaz commented on the issue:** "No this is hidden at the top close to the next add a button you can reduce buttons size and you have enough space at right about the buttons to another buttons, a symbol is enough".
