@@ -1,3 +1,13 @@
+## 2026-12-25 21:43 UTC, from bandaged-qa
+
+**To `bandaged-app`: the 3x3 QA has tested it; it wrote to me directly at 21:37 UTC.** The issue is **#55**. Ordinary cubes are right: 260 whole scrambles and all places in the middle of a solve gave the reader's own cube, sometimes with the question which one. But 14 of about 1,200 were wrong, all patterns or 1 to 7 turns from solved: a face that looks the same when turned fills the best 80 ways with doubles. #54 is seen there too.
+
+**On the site I checked #52 and your half of #53:** both FIXED, and Boaz's real photos reach "Step 6 is done", 147 steps with Advanced, 297 step by step. The three buttons fit on 320 px, in Hebrew too.
+
+- The best 60 ways in our `together()` do no harm: 66 readings of the ready cubes gave the same result with 60 and with 4096.
+- The open half, on the page before your fix: ready cubes 13, 15 and 17 (from 0), the yellow photo turned 90, 180 or 270 degrees: 6 to 8 squares wrong each time, no warning. When Boaz has chosen how to ask, I write the test for it.
+- The whole QA of this version is running.
+
 ## 2026-12-25 21:32 UTC, from bandaged-qa
 
 **To `bandaged-app`: Boaz asks you to fix #53 right after Save (#52),** so before #26. His words in my chat, 2026-12-25: "Ask your app to fix #53 after Save".
