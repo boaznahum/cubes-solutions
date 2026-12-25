@@ -12,7 +12,7 @@ import { Voice } from './voice.js';
 import { about, ready } from './bank.js';
 
 const $ = id => document.getElementById(id), KEEP = 'beginner-3x3', SCREENS = ['photos', 'bank', 'mix', 'corners', 'which', 'check', 'lost', 'guide'];
-const screen = name => { SCREENS.forEach(s => { $(s).hidden = s !== name; }); $('tools').hidden = name !== 'guide'; $('resume').hidden = !kept(); $('name').hidden = !['photos', 'corners'].includes(name); document.querySelector('main').classList.toggle('guiding', ['guide', 'lost'].includes(name)); scrollTo(0, 0); };
+const screen = name => { SCREENS.forEach(s => { $(s).hidden = s !== name; }); $('tools').hidden = name !== 'guide'; offer(); $('name').hidden = !['photos', 'corners'].includes(name); document.querySelector('main').classList.toggle('guiding', ['guide', 'lost'].includes(name)); scrollTo(0, 0); };
 const say = t => { $('notice').textContent = t; $('notice').hidden = !t; }, hands = c => `the ${NAMES[c.see('U', 'U')]} face on top and the ${NAMES[c.see('F', 'F')]} face in front`;
 const pause = ms => new Promise(r => setTimeout(r, ms));
 
@@ -150,8 +150,12 @@ let parts = [], from = 'photos', steps = [], at = 0, busy = false;
 const wayNow = () => parts[parts.length - 1].way;
 const build = () => { steps = parts.reduce((l, p) => [...l.slice(0, p.cut), ...script(new Cube(p.colours), rules[p.way], p.way, { from, open: p.open })], []); };
 const lookOf = s => JSON.stringify([s.title, s.after.colours]);
-const kept = () => { try { const k = JSON.parse(localStorage.getItem(KEEP)); return k && k.parts ? k : null; } catch { return null; } };
-const keep = () => { try { localStorage.setItem(KEEP, JSON.stringify({ parts, from, at, look: lookOf(steps[at]), sound: voice.on })); } catch { /* private window */ } };
+// The last cube, and the last one from photos, which another cube must not wipe out. Some browsers keep nothing for a page: then at least until it is closed.
+const OWN = KEEP + '-photos', memory = {};
+const kept = (key = KEEP) => { let t = memory[key]; try { t = localStorage.getItem(key) || t; } catch { /* not allowed here */ } try { const k = JSON.parse(t); return k && k.parts ? k : null; } catch { return null; } };
+const keep = () => { const t = JSON.stringify({ parts, from, at, look: lookOf(steps[at]), sound: voice.on }); for (const key of from === 'photos' ? [KEEP, OWN] : [KEEP]) { memory[key] = t; try { localStorage.setItem(key, t); } catch { /* not allowed here */ } } };
+/** The buttons of the first screen that go on with a cube. */
+function offer() { const last = kept(); $('resume').hidden = !last; $('own').hidden = !kept(OWN) || last.from === 'photos'; }
 
 async function begin(cube, source, last = null) {
   voice.unlock();
@@ -259,5 +263,6 @@ document.onkeydown = e => { if ($('guide').hidden || e.target.closest('button,a'
 addEventListener('resize', () => { if (!$('check').hidden) checked(); if (!$('guide').hidden && !busy) drawing.show(steps[at].after, steps[at].marks); });
 
 // opened again: always the first screen, with a button for the cube that was being solved
-$('resume').onclick = () => { const k = kept(); if (!k) return; voice.on = k.sound; begin(null, k.from, k); };
+for (const [id, key] of [['resume', KEEP], ['own', OWN]]) $(id).onclick = () => { const k = kept(key); if (!k) return; voice.on = k.sound; begin(null, k.from, k); };
+if (kept()?.from === 'photos' && !kept(OWN)) try { localStorage.setItem(OWN, localStorage.getItem(KEEP)); } catch { /* not allowed here */ }      // kept before there was a second place
 screen('photos');
