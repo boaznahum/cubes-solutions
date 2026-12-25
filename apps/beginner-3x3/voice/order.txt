@@ -1,0 +1,24 @@
+7f0046fc69.m4a|The bottom layer, the white one, is done already. We start from it.|4.6
+e8472a815f.m4a|The cross on top, the white one, is done already. We start from it.|4.6
+948aaa8656.m4a|The goal: the whole top layer, the white one, with one colour in the top row of each face.|5.5
+f63a080667.m4a|The top layer, the white one, is done.|2.6
+db30490abc.m4a|The bottom layer, the yellow one, is done already. We start from it.|4.8
+52986905b0.m4a|The cross on top, the yellow one, is done already. We start from it.|4.8
+dcbc3d7971.m4a|The goal: the whole top layer, the yellow one, with one colour in the top row of each face.|5.7
+0c0eaef2ed.m4a|The top layer, the yellow one, is done.|2.8
+68a537f2f1.m4a|The bottom layer, the blue one, is done already. We start from it.|4.6
+bea054a35b.m4a|The cross on top, the blue one, is done already. We start from it.|4.6
+c2841829c7.m4a|The goal: the whole top layer, the blue one, with one colour in the top row of each face.|5.5
+e788f77aa7.m4a|The top layer, the blue one, is done.|2.6
+8d601f4b67.m4a|The bottom layer, the red one, is done already. We start from it.|4.6
+e588277fd9.m4a|The cross on top, the red one, is done already. We start from it.|4.6
+f2bb33258f.m4a|The goal: the whole top layer, the red one, with one colour in the top row of each face.|5.5
+eca896252f.m4a|The top layer, the red one, is done.|2.6
+ed9b64cb7f.m4a|The bottom layer, the green one, is done already. We start from it.|4.6
+093a7926b8.m4a|The cross on top, the green one, is done already. We start from it.|4.6
+61ee63b064.m4a|The goal: the whole top layer, the green one, with one colour in the top row of each face.|5.5
+56b59abe0f.m4a|The top layer, the green one, is done.|2.6
+7f565b38f9.m4a|The bottom layer, the orange one, is done already. We start from it.|4.8
+fe7d9c3b83.m4a|The cross on top, the orange one, is done already. We start from it.|4.8
+d46c4e8f93.m4a|The goal: the whole top layer, the orange one, with one colour in the top row of each face.|5.7
+048063da48.m4a|The top layer, the orange one, is done.|2.8
