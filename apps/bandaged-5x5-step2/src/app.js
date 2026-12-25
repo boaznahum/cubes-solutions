@@ -173,22 +173,28 @@ async function library() {
   const rows = all.flatMap(c => { try { const l = script(new Cube(c.k.colours, c.k.tiles), cases, c.k.way, c.k.from, later), i = stepOf(c.k, l), s = l[i], over = s.end && s.done; return { ...c, over, cube: (over ? l[0] : s).cube, line: over ? 'Done. Tap to start again.' : i ? PARTS[s.place?.part || s.part || 2] : 'From the start' }; } catch { return []; } });      // (a damaged one doesn't block the others)
   screen('library'); $('mineNone').hidden = !!rows.length; $('mineHow').hidden = !rows.length; $('mineLost').hidden = mine.lasts;
   $('mineList').replaceChildren(...rows.map(c => {
-    const box = document.createElement('div'), b = document.createElement('button'), pic = document.createElement('canvas'), text = document.createElement('span'), name = document.createElement('b'), info = document.createElement('span'), edit = document.createElement('button');
+    const box = document.createElement('div'), b = document.createElement('button'), pic = document.createElement('canvas'), text = document.createElement('span'), name = document.createElement('b'), info = document.createElement('span');
     box.className = 'own'; pic.setAttribute('aria-hidden', 'true'); name.dir = 'auto'; name.textContent = c.own || show(c.name); info.textContent = show(c.line); text.append(name, info); b.append(pic, text); b.className = 'pick';
     b.onclick = () => goOn(c.over ? { ...c.k, at: 0, look: null } : c.k);
-    edit.className = 'link'; edit.textContent = show('Edit'); edit.onclick = () => naming(box, c);
-    box.append(b, edit); return box;
+    box.append(b, symbol('M4 20l1-4.5L16.5 4a2.1 2.1 0 0 1 3 3L8.5 19zM14.5 6l3.5 3.5', `${show('Edit')}: ${name.textContent}`, () => naming(box, c)), symbol('M4 7h16M9 7V4h6v3M6.5 7l1 13h9l1-13M10.2 11v5.5M13.8 11v5.5', `${show('Delete')}: ${name.textContent}`, () => deleting(box, c.k, name))); return box;
   }));
   [...$('mineList').querySelectorAll('canvas')].forEach((e, i) => new Drawing(e).show(rows[i].cube));
 }
-/** The row turns into a field for the name; a cube of the list can be removed here, with a second tap. */
+/** A button of the row, only a symbol: a pencil, a trash. */
+function symbol(path, name, onclick) { const b = document.createElement('button'); b.className = 'link'; b.title = name; b.setAttribute('aria-label', name); b.innerHTML = `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${path}"/></svg>`; b.onclick = onclick; return b; }
+/** The row asks once; then this cube is gone, and no other one (#44). */
+function deleting(box, k, name) {
+  const ask = document.createElement('p'), [yes, no] = ['Yes, delete', 'No'].map(t => { const b = document.createElement('button'); b.textContent = show(t); return b; });
+  box.style.minHeight = `${box.offsetHeight}px`; box.setAttribute('role', 'group'); ask.append(show('Delete this cube?'), ' ', name); no.onclick = library; yes.onclick = () => { mine.remove(k); library(); };
+  box.replaceChildren(ask, yes, no); no.focus();
+}
+/** The row turns into a field for the name. */
 function naming(box, { k, name, own }) {
-  const form = document.createElement('form'), field = document.createElement('input'), [ok, no, out] = ['Save', 'Cancel', 'Remove'].map(t => { const b = document.createElement('button'); b.type = 'button'; b.textContent = show(t); return b; });
+  const form = document.createElement('form'), field = document.createElement('input'), [ok, no] = ['Save', 'Cancel'].map(t => { const b = document.createElement('button'); b.type = 'button'; b.textContent = show(t); return b; });
   form.className = 'naming'; field.maxLength = 30; field.dir = 'auto'; field.value = own || show(name); field.placeholder = show('A name for this cube'); field.setAttribute('aria-label', field.placeholder); field.enterKeyHint = 'done';
   ok.className = 'go'; ok.type = 'submit'; no.onclick = library;
-  out.onclick = () => { if (!out.sure) { out.sure = true; out.textContent = show('Yes, remove it'); return; } mine.remove(k); library(); };
   form.onsubmit = e => { e.preventDefault(); const now = field.value.trim(); if (!now) { field.focus(); return; } if (own || now !== show(name)) mine.call(k, now); library(); };
-  form.append(field, ok, no, out); box.replaceChildren(form); field.focus(); field.select();
+  form.append(field, ok, no); box.replaceChildren(form); field.focus(); field.select();
 }
 $('mine').onclick = library;
 $('mineBack').onclick = () => screen('photos');
@@ -219,7 +225,7 @@ function paint(s, told = true) {
   const next = s.done && s.part !== 6 ? (s.part || 2) + 1 : 0;
   if (next || p && p.part) { const a = document.createElement('a'); a.href = `../../guides/bandaged-5x5/#step${next || numberOf(p)}`; a.textContent = show(next ? `Go on with step ${next} in the guide` : `Step ${numberOf(p)} in the guide`); if (!next) a.target = '_blank'; m.append(a); }
   if (s.mend) { const li = document.createElement('li'), b = document.createElement('button'); b.id = 'mend'; b.textContent = show('Put the colours right'); b.onclick = () => { halt(); check(s.after, start); }; li.append(b); $('lines').append(li); }
-  $('back').disabled = !at;
+  $('back').disabled = $('first').disabled = !at; $('back').title = show('Back'); $('first').title = show('Back to the start of the step. Twice: the previous step'); $('first').setAttribute('aria-label', $('first').title);
   speaker();
 }
 /** The heading; for moves the whole row, with the one that is played now in colour. */
@@ -241,20 +247,33 @@ const WORD = 450, FADE = 2000, LOOK = 2000, AFTER = 1200;
 // Pause holds the step where it is: the sentence is said again when the reader goes on
 let paused = false, holds = 0, release = () => {}, gate = Promise.resolve();
 /** Next is on only when the page waits for the reader: the step is over, or they pressed Pause. */
-function turnOf(reader) { const n = $('next'), on = reader && !steps[at].end; n.disabled = !on; n.classList.toggle('calls', on && !paused); }
-function hold() { paused = true; holds++; gate = new Promise(r => { release = r; }); voice.stop(); put($('pause'), 'Go on'); turnOf(true); }
+function turnOf(reader) { const n = $('next'), on = reader && !steps[at].end; n.disabled = !on; n.classList.toggle('calls', on && !paused); forward(!on && left > 0); }
+// Pause, Go on, Repeat: one button, with the symbol of what a tap does now
+const DRAWN = { Pause: 'M7 5h3.5v14H7zM13.5 5H17v14h-3.5z', 'Go on': 'M7 4.5v15l12-7.5z', Repeat: 'M12 5V1.8L7 6l5 4.2V7a5.5 5.5 0 1 1-5.5 5.5h-2A7.5 7.5 0 1 0 12 5z' };
+function pauseIs(word) { const b = $('pause'); b.className = word === 'Go on' ? 'on' : ''; b.title = show(word); put(b.querySelector('span'), word); b.querySelector('path').setAttribute('d', DRAWN[word]); }
+// Fast forward (#35): while a row of moves is played, >> is in the place of Next. A tap plays the rest of the row at three times the speed, without the voice, to its end.
+let left = 0, rush = false, soon = 0;           // left: moves of the row that are still to come
+/** Shows it, or Next. It works after a moment only: who taps Next twice doesn't want it. */
+function forward(there) {
+  const f = $('fast'), was = !f.hidden; $('next').hidden = there; f.hidden = !there; f.className = rush ? 'on' : ''; f.setAttribute('aria-pressed', rush); f.title = show('Fast forward');
+  if (!there || !was) { clearTimeout(soon); f.disabled = true; if (there) soon = setTimeout(() => { f.disabled = false; }, rush ? 0 : 350); }
+}
+function hurry(on) { rush = on; drawing.rate = on ? 3 : 1; }
+$('fast').onclick = () => { if (rush || !left) return; hurry(true); voice.stop(); if (paused) { pauseIs('Pause'); free(); } forward(true); };
+function hold() { paused = true; holds++; gate = new Promise(r => { release = r; }); voice.stop(); pauseIs('Go on'); turnOf(true); }
 function free() { paused = false; release(); }
 
 /** Shows step i. One thing after the other: a sentence, then the turn it speaks of, then the next sentence. Then the cases, one by one:
  *  "Look at case 2" while its outlines fade in, time to look, the answer. A step with nothing to do goes on by itself. */
-async function go(i, done = 0) {               // done: turns of this step that the reader has made already
-  free(); at = i; busy = true; keep();
+async function go(i, done = 0, fast = false) {               // done: turns of this step that the reader has made already; fast: the row goes on fast
+  free(); at = i; busy = true; turned = done; hurry(fast); keep();
   const s = steps[i], mine = ++go.run, on = () => mine === go.run, moves = s.turn.length, open = s.open || s.marks, tries = s.tries || [];
-  const speak = async list => { for (const t of list) while (true) { await gate; if (!on()) return false; const h = holds, ok = await voice.say([t]); if (!on()) return false; if (ok) break; if (h === holds) return false; } return true; };
-  const wait = async ms => { for (let t = 0; t < ms; t += 100) { await gate; if (!on()) return false; await new Promise(r => setTimeout(r, 100)); } await gate; return on(); };
+  left = s.sequence && s.sequence.length > 1 ? s.sequence.length - (s.together ? 0 : s.at || 0) - done : 0;
+  const speak = async list => { for (const t of list) while (true) { await gate; if (!on()) return false; if (rush) { $('subtitle').textContent = ''; break; } const h = holds, ok = await voice.say([t]); if (!on()) return false; if (ok) break; if (h === holds && !rush) return false; } return true; };
+  const wait = async ms => { for (let t = 0; t < ms && !rush; t += 100) { await gate; if (!on()) return false; await new Promise(r => setTimeout(r, 100)); } await gate; return on(); };
   let cube = s.cube.copy().turn(s.turn.slice(0, done).join(' ')), acts = s.acts;
   if (done) { let n = 0; acts = acts.slice(acts.findIndex(a => a.move && ++n === done) + 1); }
-  drawing.stop(); paint(s, !tries.length); put($('pause'), 'Pause'); turnOf(false);
+  drawing.stop(); paint(s, !tries.length); pauseIs('Pause'); turnOf(false);
   const rows = t => [...box.children].slice(t.row, t.row + t.rows);
   tries.forEach(t => rows(t).forEach(li => { li.hidden = true; }));     // the answers come when they are said
   box.scrollTop = 0; edges();
@@ -274,7 +293,8 @@ async function go(i, done = 0) {               // done: turns of this step that 
     const along = a.along || orange();
     if (!(await drawing.play(cube, [a.move], along)) || !on()) return;
     cube = cube.copy().turn(a.move); tiles = tiles.map(t => moved(t, a.move)); drawn = along.map(m => ({ ...m, place: moved(m.place, a.move) }));
-    if (++done === moves && s.together) title(s);
+    turned = ++done; if (done === moves && s.together) title(s);
+    if (left && !--left) { hurry(false); if (!paused) turnOf(false); }                 // the end of the row: as always again
   }
   for (const [k, t] of tries.entries()) {
     if (k) { drawn = open; drawing.show(cube, drawn); }
@@ -291,19 +311,29 @@ async function go(i, done = 0) {               // done: turns of this step that 
     if (k < tries.length - 1 && !(await wait(AFTER))) return;
   }
   if (!tries.length) drawing.show(cube, s.marks);
-  busy = false; put($('pause'), 'Repeat'); turnOf(s.wait);
+  if (rush) { await gate; if (on()) go(i + 1, 0, true); return; }
+  busy = false; pauseIs('Repeat'); turnOf(s.wait);
   if (!s.wait && !s.end) { await new Promise(r => setTimeout(r, 700)); if (on() && !busy) go(i + 1); }
 }
 go.run = 0;
 /** The outlines of the case in line i: one that doesn't fit, now or on a tile before, or the one that fits, with its checks under it. */
 function outlines(s, i) { const l = s.lines[i], li = box.children[i]; drawing.show(s.after, l.marks || s.marks); [...box.children].forEach(e => e.classList.toggle('now', e === li && !!l.marks)); edges(); }
-function halt() { go.run++; busy = false; free(); voice.stop(); drawing.stop(); const y = box.scrollTop; paint(steps[at]); box.scrollTop = y; edges(); drawing.show(steps[at].after, steps[at].marks); title(steps[at]); put($('pause'), 'Repeat'); turnOf(true); }
-$('next').onclick = () => { if (at < steps.length - 1) go(at + 1); };
-$('back').onclick = () => { if (at) go(at - 1); };
+function halt() { go.run++; busy = false; left = 0; hurry(false); turned = steps[at].turn.length; free(); voice.stop(); drawing.stop(); const y = box.scrollTop; paint(steps[at]); box.scrollTop = y; edges(); drawing.show(steps[at].after, steps[at].marks); title(steps[at]); pauseIs('Repeat'); turnOf(true); }
+$('next').onclick = () => { tapped = 0; if (at < steps.length - 1) go(at + 1); };
+$('back').onclick = () => { tapped = 0; if (at) go(at - 1); };
+/** The step of the guide that a screen is in; 6a, 6b and 6c are three. */
+const number = s => (s.done ? 9 : s.place?.part === 6 ? 6 + ({ white: .2, centres: .3 }[s.place.stage] || .1) : s.place?.part || 2);
 /** The start of the next step of the guide, or the end (#30): {i, s}. */
-function ahead() { const number = s => (s.done ? 9 : s.place?.part === 6 ? 6 + ({ white: .2, centres: .3 }[s.place.stage] || .1) : s.place?.part || 2), n = number(steps[at]), i = steps.findIndex((s, k) => k > at && number(s) > n); return i < 0 ? null : { i, s: steps[i] }; }
-$('skip').onclick = () => { const to = ahead(); if (to) { jumped = to.i; go(to.i); } };
-$('pause').onclick = () => { if (!busy) go(at); else if (paused) { put($('pause'), 'Pause'); free(); turnOf(false); } else hold(); };
+function ahead() { const n = number(steps[at]), i = steps.findIndex((s, k) => k > at && number(s) > n); return i < 0 ? null : { i, s: steps[i] }; }
+let tapped = 0, turned = 0;                   // when the button back was tapped last; the turns of this step that are made
+/** Back as in a music player (#37): to the start of this step; again within 2 seconds, or at the start already, to the start of the one before. */
+const startAt = i => { while (i && number(steps[i - 1]) === number(steps[i])) i--; return i; };
+$('first').onclick = () => {
+  const again = tapped && performance.now() - tapped < 2000, start = startAt(at), i = start && (again || (at === start && !turned)) ? startAt(start - 1) : start;
+  tapped = performance.now(); jumped = i; go(i);
+};
+$('skip').onclick = () => { const to = ahead(); tapped = 0; if (to) { jumped = to.i; go(to.i); } };
+$('pause').onclick = () => { if (!busy) go(at); else if (paused) { pauseIs('Pause'); free(); turnOf(false); } else hold(); };
 // the voice, on or off: for every cube, and the next visit (before 2026-12-25 it was kept with each cube)
 const heard = () => { try { const t = localStorage.getItem(KEEP + '-sound'); return t && t === 'on'; } catch { return null; } };
 function speaker() { const b = $('sound'); b.className = voice.on ? '' : 'muted'; b.title = show(voice.on ? 'Turn the voice off' : 'Turn the voice on'); b.setAttribute('aria-label', b.title); }
@@ -335,7 +365,7 @@ $('again').onclick = () => {
 $('restart').onclick = () => { halt(); photos = []; look(); screen('photos'); };
 // the other way: from the start of the case that the reader is in
 document.querySelectorAll('[data-way]').forEach(b => { b.onclick = () => { if (b.dataset.way === way) return; const r = steps[at].round; way = b.dataset.way; steps = script(start, cases, way, from, later); jumped = -1; go(steps.findIndex(s => s.round === r)); }; });
-document.onkeydown = e => { if ($('guide').hidden || e.target.closest('button,a')) return; const on = lang === 'he' ? 'ArrowLeft' : 'ArrowRight'; if (e.key === on) $('next').click(); else if (/^Arrow(Left|Right)$/.test(e.key)) $('back').click(); if (e.key === ' ') { e.preventDefault(); $('pause').click(); } };
+document.onkeydown = e => { if ($('guide').hidden || e.target.closest('button,a')) return; const on = lang === 'he' ? 'ArrowLeft' : 'ArrowRight'; if (e.key === on) $($('next').hidden ? 'fast' : 'next').click(); else if (/^Arrow(Left|Right)$/.test(e.key)) $('back').click(); if (e.key === ' ') { e.preventDefault(); $('pause').click(); } };
 addEventListener('resize', () => { if (!$('check').hidden) checked(); if (!$('guide').hidden && !busy) drawing.show(steps[at].after, steps[at].marks); });
 
 // ---- the language: English, or Hebrew by the button (?lang=he opens it in Hebrew); the reader's choice is kept.

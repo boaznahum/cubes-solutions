@@ -22,6 +22,12 @@ A web page: six photos of the cube in, then it guides through steps 2 to 6 of th
 | `cubes.json`, `src/bank.js` | the ready cubes to choose from (made by `build/bank.py`: add a cube there); the app solves them live |
 | `voice/sentences.txt` | every sentence, for the recorded voice (made by `build/voice_list.mjs`). A sentence without a clip is only a subtitle, never the phone's own voice, so make the clips before an update. Clips that aren't used any more stay for one update. Hebrew: `voice/he/`, the same way (`node build/voice_list.mjs he`) |
 
+## The buttons of the guiding page
+
+- One row: to the start of the step (again, or at the start: the step before), back, pause, **Next**, to the next step. All but Next are symbols; the name of each is there for a screen reader (`#pause span` has the word that a tap does now).
+- While a row of moves is played, `>>` (`#fast`) stands in the place of Next: the rest of the row at three times the speed, silent, to its end.
+- `test/buttons.cjs` makes pictures of them, of the first screen and of "My cubes".
+
 ## A reload
 
 - **A reload goes on with the cube,** at the same step, and waits for Next. The address carries it after `#` (`cube=`), so it works also where the browser keeps nothing. That part of an address is not sent to the server. Opened again without it: the first screen, with "Go on with your last cube".
@@ -50,7 +56,7 @@ NODE_PATH=$(npm root -g) node test/browser.cjs [OUTDIR] [six photos]     # the w
 NODE_PATH=$(npm root -g) node test/hebrew.cjs [OUTDIR]                   # the page in Hebrew: right to left, no English left, the moves not turned round
 NODE_PATH=$(npm root -g) node test/update.cjs [COMMIT]                   # after a push: a browser with the old files still starts, with the cube at the same step
 NODE_PATH=$(npm root -g) node test/live.cjs [here] [OUTDIR]              # the page on the site, on four screens: opens, fits, survives quick taps and three reloads
-NODE_PATH=$(npm root -g) node test/steps.cjs [live] [OUTDIR]             # every ready cube to its end, both ways; a reload and "I'm lost" in steps 3 and 4; small screens
+NODE_PATH=$(npm root -g) node test/steps.cjs [live] [OUTDIR]             # every ready cube to its end, both ways; a reload and "I'm lost"; small screens. PART=1, 2, 3 for a part
 NODE_PATH=$(npm root -g) node test/photo_sets.cjs DIR [live]             # the sets of photos through the whole page
 NODE_PATH=$(npm root -g) node test/comments.cjs [live] [issues] [N ...]  # Boaz's comments (the GitHub issues): FIXED or OPEN, one test for each issue
 NODE_PATH=$(npm root -g) python3 test/crude_fixes.py [N ...]             # can those tests say FIXED? On copies of the app with a crude fix

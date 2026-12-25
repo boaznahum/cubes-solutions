@@ -95,7 +95,7 @@ export const EXACT = {
   'The cyan slot is free': 'משבצת התכלת פנויה', 'The purple slot is free': 'המשבצת הסגולה פנויה', 'A tile stands in the purple slot': 'אריח עומד במשבצת הסגולה', 'Every red outline is empty': 'כל המסגרות האדומות ריקות',
   // buttons, links and notices
   '← The guide': '→ המדריך', ', step 2': ', שלב 2', "I'm lost": 'הלכתי לאיבוד', 'Start again': 'מההתחלה', 'New cube': 'קובייה חדשה', 'Step by step': 'צעד אחר צעד', Advanced: 'מתקדמים',
-  Back: 'אחורה', Pause: 'הפסקה', 'Go on': 'המשך', Repeat: 'שוב', Next: 'הבא', 'Turn the voice off': 'כיבוי הקול', 'Turn the voice on': 'הפעלת הקול',
+  Back: 'אחורה', Pause: 'הפסקה', 'Go on': 'המשך', Repeat: 'שוב', Next: 'הבא', 'Fast forward': 'קדימה מהר', 'Back to the start of the step. Twice: the previous step': 'חזרה לתחילת השלב. פעמיים: לשלב הקודם', 'Turn the voice off': 'כיבוי הקול', 'Turn the voice on': 'הפעלת הקול',
   'Your cube must look like this now.': 'כך הקובייה צריכה להיראות עכשיו.', 'Skip to the end': 'לדלג לסוף',
   'Your cube must look like this, or press New cube.': 'הקובייה שלכם צריכה להיראות כך.', 'Press Next to go on.': 'כדי להמשיך, לחצו על הבא.',
   'The recipe in the guide has changed. This page may not follow it yet.': 'המתכון במדריך השתנה. ייתכן שהדף הזה עוד לא תואם לו.',
@@ -108,10 +108,11 @@ export const EXACT = {
   'Take six photos, one of each face, in any order and any way round. Then follow the voice.': 'צלמו שש תמונות, אחת לכל פאה, בכל סדר ובכל כיוון. אחר כך עקבו אחרי הקול.',
   'The yellow layer must be done (': 'השכבה הצהובה צריכה להיות גמורה (', 'step 1': 'שלב 1',
   '). Hold the phone straight above each face. The photos stay on your phone.': '). החזיקו את הטלפון ישר מעל כל פאה. התמונות נשארות בטלפון שלכם.',
-  'Take a photo': 'לצלם', 'Add photos': 'הוספת תמונות', 'My cubes': 'הקוביות שלי', 'Tap a cube to go on with it.': 'לחצו על קובייה כדי להמשיך איתה.', 'No cubes yet. A cube from your photos is kept here, on this phone, and you can give it a name.': 'אין עדיין קוביות. קובייה מהתמונות שלכם נשמרת כאן, בטלפון הזה, ואפשר לתת לה שם.',
+  'Take a photo': 'לצלם', 'Add photos': 'הוספת תמונות', 'My cubes': 'הקוביות שלי', 'Tap a cube to go on with it. Of the ready cubes without a name, the last five stay here.': 'לחצו על קובייה כדי להמשיך איתה. מהקוביות המוכנות בלי שם נשארות כאן חמש האחרונות.', 'No cubes yet. A cube that you start is kept here, on this phone, and you can give it a name.': 'אין עדיין קוביות. קובייה שתתחילו נשמרת כאן, בטלפון הזה, ואפשר לתת לה שם.',
+  Camera: 'מצלמה', Gallery: 'גלריה', 'Ready cube': 'קובייה מוכנה', 'Choose a ready cube': 'לבחור קובייה מוכנה',
   'This browser forgets your cubes when you close the page. Allow site data (cookies) for this site to keep them.': 'הדפדפן הזה שוכח את הקוביות שלכם כשסוגרים את הדף. כדי לשמור אותן, אפשרו לאתר לשמור נתונים (עוגיות).',
-  Edit: 'עריכה', 'A name for this cube': 'שם לקובייה', Save: 'שמירה', Cancel: 'ביטול', Remove: 'הסרה', 'Yes, remove it': 'כן, להסיר', 'Done. Tap to start again.': 'גמורה. לחצו כדי להתחיל מחדש.', 'From the start': 'מההתחלה', 'Step 2: the long tiles up': 'שלב 2: האריחים הארוכים למעלה',
-  'No cube in your hand?': 'אין קובייה ביד?', 'Choose a ready cube and watch how it is solved.': 'בחרו קובייה מוכנה וראו איך פותרים אותה.', 'Choose a cube': 'בחירת קובייה',
+  Edit: 'עריכה', 'A name for this cube': 'שם לקובייה', Save: 'שמירה', Cancel: 'ביטול', Delete: 'מחיקה', 'Delete this cube?': 'למחוק את הקובייה?', 'Yes, delete': 'כן, למחוק', No: 'לא', 'Done. Tap to start again.': 'גמורה. לחצו כדי להתחיל מחדש.', 'From the start': 'מההתחלה', 'Step 2: the long tiles up': 'שלב 2: האריחים הארוכים למעלה',
+  'Choose a cube': 'בחירת קובייה',
   'Real cubes with the yellow layer done. The numbers are the cases of the guide that each one needs. Blue and grey cases are the harder ones.': 'קוביות אמיתיות שהשכבה הצהובה שלהן גמורה. המספרים הם המקרים במדריך שכל קובייה צריכה. המקרים הכחולים והאפורים קשים יותר.',
   'Back to the photos': 'חזרה לתמונות',
   // photos
