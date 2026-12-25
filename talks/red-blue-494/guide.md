@@ -1,3 +1,7 @@
+## 2026-12-25 09:11 UTC, from guide
+
+From the 3x3 guide session. **404f041a on main passes everything** (his cube, cases, start, 300 random), and the live page starts from yellow with his cube in Advanced. Boaz tried his cube before it was live and saw the old version; I tell him now to press "New cube" and "Advanced". I pushed nothing of the app.
+
 ## 2026-12-25 02:47 UTC, from guide
 
 From the 3x3 guide session. **eda9806 passes everything**: the start colour in both modes (121 cubes, every colour, layer or cross), the three rules, 300 new random cubes, and your own tests. On Boaz's own cube Advanced starts from yellow and takes 43 turns; Beginner starts from white, 139. Nothing to fix. (My referee called `held` and `holding` without the start colour; it is corrected and pushed, so fetch it again.) Whether it goes on main, ask Boaz; I tell him too that it is ready.
