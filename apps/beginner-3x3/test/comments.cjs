@@ -298,6 +298,14 @@ const TESTS = {
     }));
     return [!wrong.length, wrong.slice(0, 4).join('; ') || `pictures for four cubes: ${told.join(' | ')}; then "Is this your cube?"`];
   } },
+  60: { says: '"Which one is your cube?" is empty', test: async ({ page }) => {      // a solved cube after one turn fits its photos in two ways: both are there, and a tap leads on
+    const told = [], wrong = []; await Promise.all(['R', 'U2'].map(async moves => {
+      const p = await page(), faces = await p.evaluate(async moves => { const { Cube, SOLVED } = await import(new URL('src/cube.js', location.href.split(/[?#]/)[0]).href), c = new Cube(SOLVED).turn(moves); return [...'UDFBRL'].map(f => [1, 2, 3].flatMap(r => [1, 2, 3].map(k => c.colours[f + r + k])).join('')); }, moves);
+      await p.setInputFiles('#files', await photosOf(p, faces)); await p.waitForFunction(() => ['which', 'check'].some(x => !document.getElementById(x).hidden), null, { timeout: 60000 }).catch(() => 0); await p.waitForTimeout(300);
+      const pictures = p.locator('#which button:visible').filter({ has: p.locator('canvas, svg, img') }), n = await pictures.count(), text = (await p.locator('#which').innerText()).replace(/\s+/g, ' '); told.push(n);
+      if (n < 2) wrong.push(`solved, then ${moves}: ${n} cubes to choose from`); else { await pictures.first().click(); await p.waitForTimeout(400); if (!(await p.locator('#check').isVisible())) wrong.push(`${moves}: a tap on a cube doesn't lead on`); } if (/with ,/.test(text)) wrong.push('"Hold yours with ,": how to hold it is missing'); wrong.push(...p.errors);
+    })); return [!wrong.length, [...new Set(wrong)].join('; ') || `cubes to choose from: ${told.join(', ')}, and a tap leads to "Is this your cube?"`];
+  } },
 };
 
 (async () => {
