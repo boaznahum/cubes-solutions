@@ -45,6 +45,8 @@ async function shown(p, photos) {
   await p.setInputFiles('#files', photos); await p.waitForFunction(() => document.querySelectorAll('#thumbs button').length === 6 && !/^Reading/.test(document.getElementById('problem').textContent), null, { timeout: 60000 }); await p.waitForTimeout(400);
   return p.evaluate(() => { const at = ['photos', 'which', 'check'].map(x => document.getElementById(x)).find(x => x && !x.hidden) || document.querySelector('main'); return { screen: at.id, text: at.innerText.replace(/\s+/g, ' '), says: [...document.querySelectorAll('[role=alert]')].map(x => x.offsetParent ? x.textContent : '').join(' ').trim(), start: at.id === 'check' && !document.getElementById('yes').disabled }; });
 }
+/** The page's address without the cube. */
+const LIVE_OR = p => (p.first = p.first || p.url().split(/[?#]/)[0]);
 const TESTS = {
   1: { says: 'say the place of a layer first', test: async ({ steps }) => {      // a layer is named by its place first, and it is the right place
     const wrong = [];
@@ -169,6 +171,13 @@ const TESTS = {
     const hold = () => p.evaluate(() => { const b = document.getElementById('pause'); if (/^Pause/.test(b.getAttribute('aria-label') || b.textContent)) b.click(); });
     await inside(); let bad = await to(4, 'in the middle of step 4') || await to(3, 'pressed again at once'); if (!bad) { await inside(); bad = await to(3, 'in the middle of step 3'); } if (!bad) { await hold(); await wait(2300); bad = await to(2, 'later, at the start of step 3'); } if (!bad) bad = await to(1, 'pressed again at once'); if (!bad) { await inside(); bad = await to(1, 'in the middle of step 1'); }
     if (bad) return [false, bad]; const wrong = [];
+    await Promise.all([0, 1, 3, 5, 7].map(async n => {      /* Boaz: "it jump to other cube": after a change between the two ways the steps begin anew; the button goes to the start of this step, not of the same number long before */
+      const q = await page(); await ready(q, n); for (const [k, way] of [[5, 'advanced'], [4, 'beginner'], [6, 'advanced'], [5]]) { for (let i = 0; i < k; i++) await next(q); if (way) { await q.click(`[data-way=${way}]`); await q.waitForTimeout(100); } }
+      const all = await q.evaluate(() => { const at = () => JSON.parse(localStorage.getItem('beginner-3x3')).at, l = [], b = document.getElementById('back'); for (let k = at(); ; k--) { l[k] = +(/(\d) of 6/.exec(document.getElementById('where').textContent) || [])[1] || 0; if (!k) return l; b.click(); } }), last = all.length - 1;
+      const start = k => { while (k && all[k - 1] === all[k]) k--; return k; }, one = start(last); let two = one ? start(one - 1) : 0; if (two && !all[two]) two = start(two - 1); for (let k = 0; k < last; k++) await next(q); await q.waitForTimeout(2200);
+      const tap = () => q.evaluate(() => { const b = [...document.querySelectorAll('#bar button')].find(e => !/^(back|next|pause|fast|skip)$/.test(e.id) && !e.disabled); if (b) b.click(); return JSON.parse(localStorage.getItem('beginner-3x3')).at; }), x = await tap(), y = await tap();
+      if (x < one || x > last || all[x] !== all[last] || x > one + 1) wrong.push(`cube ${n}, after changes between the two ways, screen ${last} in step ${all[last]}: it goes to screen ${x} in step ${all[x]}, this step starts at ${one}`); else if (one && (y >= one || y < two)) wrong.push(`cube ${n}: the second press goes to screen ${y}, the step before starts at ${two}`);
+    })); if (wrong.length) return [false, wrong.slice(0, 3).join('; ')];
     for (const [w, h] of [[390, 664], [360, 640], [320, 568]]) for (const he of [false, true]) {
       const q = await page(); await q.setViewportSize({ width: w, height: h }); if (he) { await q.click('#lang'); await q.waitForTimeout(300); } await ready(q, 5); await next(q);
       const r = await q.evaluate(() => { const l = [...document.querySelectorAll('#bar button')].map(e => e.getBoundingClientRect()).filter(b => b.width > 0), top = Math.min(...l.map(b => b.top)); return { many: l.length, rows: l.some(b => b.top - top > 8), small: Math.round(Math.min(...l.map(b => Math.min(b.width, b.height)))), seen: l.every(b => b.left >= 0 && b.right <= innerWidth && b.bottom <= innerHeight), cut: [...document.querySelectorAll('#bar button')].some(e => e.scrollWidth > e.clientWidth + 1) }; });
@@ -207,6 +216,19 @@ const TESTS = {
     const asked = await away('Mine'); let now = await names(p); if (now.length !== 1 || /Mine/.test(now[0])) return [false, `"Mine" deleted, and the list shows: ${now.join(', ') || 'nothing'}`];
     await away(now[0]); now = await names(p); const none = () => p.locator('#mineNone').isVisible(); if (now.length || !(await none())) return [false, `both deleted, and the list shows: ${now.join(', ') || 'no words about the empty list'}`];
     await p.goto(p.url().split('#')[0]); await p.waitForTimeout(400); await p.click('#mine'); await p.waitForTimeout(300); now = await names(p); return [!now.length && await none() && !p.errors.length, now.length ? `opened again, and ${now.join(', ')} is back` : `a trash in the row of each cube, with a name or without${asked ? ', it asks once' : ''}; the empty list says so, also when opened again`];
+  } },
+  45: { says: 'the buttons are gone right after an update', test: async ({ page }) => {      // a phone that still has the old style file: asked for by its bare name it gets an old one; the buttons of the first screen are there all the same, light and dark
+    const wrong = []; await Promise.all(['light', 'dark'].map(async colorScheme => {
+      const p = await page('', { ...devices['iPhone 13'], colorScheme }); const url = LIVE_OR(p); let old = 0; await p.route(u => /\/app\.css$/.test(u.href), r => (/no-cache|no-store|max-age=0/.test(r.request().headers()['cache-control'] || '') ? r.continue() : (old++, r.fulfill({ contentType: 'text/css', body: 'button { min-height: 48px; }' })))); await p.goto('about:blank'); await p.goto(url); await p.waitForTimeout(2500);
+      const bad = await p.evaluate(() => ['#shot', '#files', '#scramble', '#choose', '#mine'].filter(q => { let e = document.querySelector(q); if (e && e.matches('input')) e = e.closest('label'); const r = e && e.getBoundingClientRect(); return !r || r.width < 40 || r.height < 30 || r.height > 130 || r.bottom > innerHeight; }));
+      if (bad.length) wrong.push(`${colorScheme}: with the style file of the version before, ${bad.join(', ')} ${bad.length > 1 ? 'are' : 'is'} not to be seen`); if (p.errors.length) wrong.push(p.errors[0]); }));
+    return [!wrong.length, wrong.length ? wrong.join('; ') : 'an old style file is never used for the new page, light and dark'];
+  } },
+  46: { says: 'another cube deletes the last cube', test: async ({ page }) => {      // a scrambled cube, a ready one, one from an address: all of them stay in "My cubes"; the same cube again is not a second row
+    const p = await page(), rows = async () => { await p.click('#mine'); await p.waitForSelector('#library:not([hidden])'); await p.waitForTimeout(150); const n = await p.locator('#mineList .pick').count(); await p.click('#mineBack'); return n; }, home = () => p.click('#restart'), url = LIVE_OR(p);
+    await p.click('#scramble'); await p.click('#mixGo'); await next(p); await next(p); await home(); const got = [await rows()]; await ready(p, 5); await next(p); await home(); got.push(await rows());
+    const hash = await (async () => { const q = await page(); await ready(q, 1); await next(q); return q.evaluate(() => location.hash); })(); await p.goto('about:blank'); await p.goto(url + hash); await p.waitForSelector('#guide:not([hidden])'); await home(); got.push(await rows()); await ready(p, 5); await next(p); await home(); got.push(await rows());
+    return [got.join() === '1,2,3,3' && !p.errors.length, `the cubes in the list after a scrambled one, a ready one, one from an address, and the ready one again: ${got.join(', ')}${got.join() === '1,2,3,3' ? '' : ', and it should be 1, 2, 3, 3'}`];
   } },
 };
 
