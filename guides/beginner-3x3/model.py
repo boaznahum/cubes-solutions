@@ -1,6 +1,7 @@
 """Computer model for the 3x3 beginner guide: the layer-by-layer method of
 Boaz's cubesolve beginner solver (src/cube/domain/solver/_3x3/beginner/ and
-_3x3/shared/L1Cross.py in https://github.com/boaznahum/cubesolve).
+_3x3/shared/L1Cross.py in https://github.com/boaznahum/cubesolve), with Boaz's
+own way for step 1, the white cross (2026-12-25).
 
 Pieces: 6 centres, 12 edges, 8 corners, each with a position and an
 orientation (3x3 rotation matrix). Axes: x = right, y = up, z = towards you.
@@ -146,9 +147,18 @@ def pos(name):
     return tuple(v)
 
 
-# ---- the method (as in cubesolve's BeginnerSolver3x3) -----------------------
+# ---- the method (as in cubesolve's BeginnerSolver3x3, but for step 1) -----------------------
 # Step 1 cross and step 2 corners are built with the white face UP.
-CROSS_DOWN_FRONT = "F' R' D' R F2"     # edge at DF, white facing front -> UF
+# Step 1 is Boaz's own way (2026-12-25), not cubesolve's: no middle-layer turns, and the edge is seen at the front or on
+# the right. The place (UF) is empty, so U' may bring it over the right face; then R moves no edge that is done.
+CROSS_OUT = "R'"                       # an edge on top, turned to UR -> FR (and U back)
+CROSS_RIGHT_SIDE = "F'"                # edge at FR, white facing right -> UF
+CROSS_LEFT_SIDE = "F"                  # edge at FL, white facing left -> UF
+CROSS_RIGHT_FRONT = "U' R U"           # edge at FR, white facing front -> UF; also DR -> FR
+CROSS_LEFT_FRONT = "U L' U'"           # the mirror: FL -> UF
+CROSS_BACK_RIGHT = "U' R2 U"           # BR -> FR
+CROSS_BACK_LEFT = "U L2 U'"            # BL -> FL
+CROSS_DOWN_FRONT = "F' R' D' R F2"     # not on the page any more; the videos made before 2026-12-25 use it
 CORNER_WHITE_DOWN = "R' D2 R D"       # corner at DFR with white facing down: turn it
 CORNER_WHITE_FRONT = "D' R' D R"      # corner at DFR, white facing front -> UFR
 CORNER_WHITE_RIGHT = "D F D' F'"      # corner at DFR, white facing right -> UFR
@@ -192,37 +202,34 @@ class Solver:
     def cross(self):
         self.bring_up("white")
         targets = [frozenset({"white", c}) for c in ("blue", "red", "green", "orange")]
-        for t in targets:
+        for i, t in enumerate(targets):
+            before = [u for u in targets if fits(self.st, where(self.st, u))]
             self.cross_edge(t)
+            assert all(fits(self.st, where(self.st, u)) for u in before + targets[:i + 1])     # nothing that was done is lost
 
     def cross_edge(self, t):
-        st = self.st
-        p = where(st, t)
-        if p[1] == 1 and fits(st, p):
+        if fits(self.st, where(self.st, t)):
             return
-        if p[1] == 1:                              # on top, wrong: push it into the middle layer
-            self.play({pos("UR"): "R", pos("UF"): "F", pos("UL"): "L", pos("UB"): "B"}[p])
-        p = where(self.st, t)
         other = [c for c in t if c != "white"][0]
-        # target face to the front
         self.turn_until(lambda: centre(self.st, NORMAL["F"]) == other)
-        p = where(self.st, t)
-        if p[1] == 0:                              # middle layer: E-turn it to the front, F or F', E back
-            e = ""
-            for cand in ("", "E", "E2", "E'"):
-                q = run(cand, self.st)
-                if where(q, t) in (pos("FR"), pos("FL")):
-                    e = cand
-                    break
-            self.play(e)
-            self.play("F" if where(self.st, t) == pos("FR") else "F'")
-            self.play(inverse(e) if e else "")
-        # now on the bottom: D-turn it under the front
-        self.turn_until(lambda: where(self.st, t) == pos("DF"), "D")
-        if col(self.st, pos("DF"), NORMAL["D"]) == "white":
-            self.play("F2")
-        else:
-            self.play(CROSS_DOWN_FRONT)
+        at = lambda k: where(self.st, t) == pos(k)
+        if where(self.st, t)[1] == 1:              # on top, wrong: down, beside its place
+            turn = {pos("UR"): "", pos("UB"): "U", pos("UL"): "U2", pos("UF"): "U'"}[where(self.st, t)]
+            self.play(" ".join(m for m in (turn, CROSS_OUT, inverse(turn)) if m))
+        elif at("BR") or at("BL"):                 # at the back: to the front
+            self.play(CROSS_BACK_RIGHT if at("BR") else CROSS_BACK_LEFT)
+        elif where(self.st, t)[1] == -1:
+            if col(self.st, where(self.st, t), NORMAL["D"]) == "white":
+                self.turn_until(lambda: at("DF"), "D")
+                self.play("F2")
+            else:
+                self.turn_until(lambda: at("DR"), "D")
+                self.play(CROSS_RIGHT_FRONT)
+                assert at("FR") and col(self.st, pos("FR"), NORMAL["R"]) == "white"
+        if at("FR"):
+            self.play(CROSS_RIGHT_FRONT if col(self.st, pos("FR"), NORMAL["F"]) == "white" else CROSS_RIGHT_SIDE)
+        elif at("FL"):
+            self.play(CROSS_LEFT_FRONT if col(self.st, pos("FL"), NORMAL["F"]) == "white" else CROSS_LEFT_SIDE)
         assert fits(self.st, pos("UF"))
 
     # -- step 2: white corners, white up --
@@ -356,7 +363,13 @@ class Solver:
 # ---- checks -------------------------------------------------------------------
 CHECKS = [
     ("Step 1: edge under its place, white facing down", "F2"),
-    ("Step 1: edge under its place, white facing front", CROSS_DOWN_FRONT),
+    ("Step 1: edge at the front right, white facing right", CROSS_RIGHT_SIDE),
+    ("Step 1: edge at the front left, white facing left", CROSS_LEFT_SIDE),
+    ("Step 1: edge at the front right, white facing front; an edge at the bottom right goes to the front right", CROSS_RIGHT_FRONT),
+    ("Step 1: edge at the front left, white facing front", CROSS_LEFT_FRONT),
+    ("Step 1: edge at the back right: to the front right", CROSS_BACK_RIGHT),
+    ("Step 1: edge at the back left: to the front left", CROSS_BACK_LEFT),
+    ("Step 1: edge on top, turned to the right (U, U2 or U'): to the front right", CROSS_OUT),
     ("Step 2: corner below its place, white facing front", CORNER_WHITE_FRONT),
     ("Step 2: corner below its place, white facing right", CORNER_WHITE_RIGHT),
     ("Step 2: corner below its place, white facing down", CORNER_WHITE_DOWN),
@@ -384,19 +397,39 @@ def check_sequences():
     def keep(st, ps):
         return all(st[p] == (p, I) for p in ps)
 
-    # Step 1 (white up): white is on U in this frame = the D colour of the model's scheme,
-    # so check them by the effect on the bottom-to-top piece they bring, with the cross kept.
-    z2 = "z2"
-    st = run(z2 + " " + inverse("F2"))           # the piece is at DF, white down
-    assert col(st, pos("DF"), NORMAL["D"]) == "white"
-    st = run("F2", st)
-    assert fits(st, pos("UF"))
-    st = run(z2 + " " + inverse(CROSS_DOWN_FRONT))
-    assert col(st, pos("DF"), NORMAL["F"]) == "white"
-    assert all(fits(st, pos(k)) for k in ("UR", "UB", "UL"))   # rest of the cross is in place
-    st = run(CROSS_DOWN_FRONT, st)
-    assert fits(st, pos("UF")) and all(fits(st, pos(k)) for k in ("UR", "UB", "UL"))
-    print("ok  Step 1: F2 / F' R' D' R F2 bring the DF edge up to UF; the other cross edges stay")
+    # Step 1 (white up): the white-blue edge anywhere, either way round; the other three edges of the cross are done and
+    # must be done after every case. The page's words as a table: (where, which face white is on) -> moves, where it goes.
+    done = lambda st: all(fits(st, pos(k)) for k in ("UR", "UB", "UL"))
+    edge = frozenset({"white", "blue"})
+    white = lambda st: next(n for n in normals(where(st, edge)) if col(st, where(st, edge), n) == "white")
+    cases = [("FR", "R", CROSS_RIGHT_SIDE, "UF"), ("FL", "L", CROSS_LEFT_SIDE, "UF"), ("FR", "F", CROSS_RIGHT_FRONT, "UF"),
+             ("FL", "F", CROSS_LEFT_FRONT, "UF"), ("DF", "D", "F2", "UF"), ("DR", "R", CROSS_RIGHT_FRONT, "FR"),
+             ("BR", "R", CROSS_BACK_RIGHT, "FR"), ("BR", "B", CROSS_BACK_RIGHT, "FR"),
+             ("BL", "L", CROSS_BACK_LEFT, "FL"), ("BL", "B", CROSS_BACK_LEFT, "FL")]
+    seen = {}
+    todo = [run("z2")]                              # every place and way round, with the other three done
+    while todo:
+        st = todo.pop()
+        key = where(st, edge), white(st)
+        if done(st) and key not in seen:
+            seen[key] = st
+            todo += [run(seq, st) for seq in ("D", "F", "F'", "F2", "U' R U", "U L' U'", "U' R2 U", "U L2 U'")]
+    for at, face, seq, to in cases:
+        st = run(seq, seen[pos(at), NORMAL[face]])
+        assert done(st) and where(st, edge) == pos(to), (at, face, seq)
+        assert to != "UF" or fits(st, pos("UF"))
+    assert white(run(CROSS_RIGHT_FRONT, seen[pos("DR"), NORMAL["R"]])) == NORMAL["R"]      # then F'
+    # on top, wrong: it sits in the place of another edge, so that one isn't done; those that were stay done
+    for k, turn in (("UR", ""), ("UB", "U"), ("UL", "U2"), ("UF", "U'")):
+        for bad in ("", "flip"):
+            st = run("z2" + {"": " U" if k != "UF" else " F R U' R' U", "flip": " F R U' R'"}[bad])
+            t = colours(st, pos(k))
+            if "white" not in t or fits(st, pos(k)):
+                continue
+            ok = [j for j in ("UF", "UR", "UB", "UL") if fits(st, pos(j))]
+            after = run(" ".join(m for m in (turn, CROSS_OUT, inverse(turn)) if m), st)
+            assert where(after, t) == pos("FR") and all(fits(after, pos(j)) for j in ok)
+    print("ok  Step 1: every case brings the edge to its place, or beside it; the cross edges that are done stay")
 
     # Step 2 (white up): each insert takes DFR to UFR and keeps the whole top layer otherwise
     for seq, face in ((CORNER_WHITE_FRONT, "F"), (CORNER_WHITE_RIGHT, "R")):
