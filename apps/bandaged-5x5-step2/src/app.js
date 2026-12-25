@@ -284,7 +284,8 @@ function paint(s, told = true) {
 function title(s, now = s.at) {
   const h = $('title'); h.className = s.big ? 'big' : ''; h.dir = s.big ? 'ltr' : ''; h.replaceChildren();
   if (!s.sequence) { h.textContent = show(s.title); fit(); return; }
-  s.sequence.forEach((m, i) => { const e = document.createElement('span'); e.textContent = m; e.className = i === now ? 'now' : 'seq'; if (m[0] === 'l') e.style.fontFamily = 'ui-monospace, Menlo, monospace'; h.append(e, ' '); });
+  s.sequence.forEach((m, i) => { if (s.gaps?.includes(i)) h.append('· '); const e = document.createElement('span'); e.textContent = m; e.className = i === now ? 'now' : 'seq'; if (m[0] === 'l') e.style.fontFamily = 'ui-monospace, Menlo, monospace'; h.append(e, ' '); });
+  if (s.sum) { const e = document.createElement('small'); e.textContent = s.sum; h.append(e); }
   fit();
 }
 /** The title always stays in one row, and its height never changes: so the cube under it never moves. */
@@ -295,7 +296,7 @@ const box = $('lines');
 function edges() { const c = box.parentNode.classList; c.toggle('above', box.scrollTop > 3); c.toggle('below', box.scrollHeight - box.clientHeight - box.scrollTop > 3); }
 box.onscroll = edges;
 // a case: its outlines start to fade in at the words "case 2" of "Look at case 2"; time to find them on the cube; time to take in the answer
-const WORD = 450, FADE = 2000, LOOK = 2000, AFTER = 1200;
+const WORD = 450, FADE = 2000, LOOK = 2000, AFTER = 1200, GROW = 600;
 // Pause holds the step where it is: the sentence is said again when the reader goes on
 let paused = false, holds = 0, release = () => {}, gate = Promise.resolve();
 /** Next is on only when the page waits for the reader: the step is over, or they pressed Pause. */
@@ -320,12 +321,12 @@ function free() { paused = false; release(); }
 async function go(i, done = 0, fast = false) {               // done: turns of this step that the reader has made already; fast: the row goes on fast
   free(); at = i; busy = true; turned = done; hurry(fast); keep();
   const s = steps[i], mine = ++go.run, on = () => mine === go.run, moves = s.turn.length, open = s.open || s.marks, tries = s.tries || [];
-  left = s.sequence && s.sequence.length > 1 ? s.sequence.length - (s.together ? 0 : s.at || 0) - done : 0;
+  left = s.sequence && s.sequence.length > 1 ? s.sequence.length - (s.start || s.at || 0) - done : 0;
   const speak = async list => { for (const t of list) while (true) { await gate; if (!on()) return false; if (rush) { $('subtitle').textContent = ''; break; } const h = holds, ok = await voice.say([t]); if (!on()) return false; if (ok) break; if (h === holds && !rush) return false; } return true; };
   const wait = async ms => { for (let t = 0; t < ms && !rush; t += 100) { await gate; if (!on()) return false; await new Promise(r => setTimeout(r, 100)); } await gate; return on(); };
   let cube = s.cube.copy().turn(s.turn.slice(0, done).join(' ')), acts = s.acts;
   if (done) { let n = 0; acts = acts.slice(acts.findIndex(a => a.move && ++n === done) + 1); }
-  drawing.stop(); paint(s, !tries.length); pauseIs('Pause'); turnOf(false);
+  drawing.stop(); paint(s, !tries.length); pauseIs('Pause'); turnOf(false); drawing.arrows = [];
   const rows = t => [...box.children].slice(t.row, t.row + t.rows);
   tries.forEach(t => rows(t).forEach(li => { li.hidden = true; }));     // the answers come when they are said
   box.scrollTop = 0; edges();
@@ -336,13 +337,15 @@ async function go(i, done = 0, fast = false) {               // done: turns of t
   // a sentence, and while it is said the outlines fade in
   const point = async (text, marks) => { const [said, there] = await Promise.all([speak([text]), wait(WORD).then(ok => ok && drawing.fade(cube, drawn, marks, FADE))]); drawn = marks; return said && there; };
   for (const a of acts) {
-    if (a.move && s.together) title(s, done);
+    if (a.move && s.together) title(s, (s.start || 0) + done);
+    const arrows = a.arrows || a.move && !s.sequence && [['turn', a.move]];                // before a turn that isn't one of a row: which way it goes
+    if (arrows) drawing.grow(cube, drawn, arrows, a.move ? GROW / 2 : GROW);               // nobody waits for them; they stay until the first turn
     if (a.marks && a.say) { if (!(await point(a.say, a.marks))) return; }
     else if (a.marks) { if (!(await drawing.fade(cube, drawn, a.marks, 700)) || !on()) return; drawn = a.marks; }
     else if (!a.rest && !(await speak([a.say || a]))) return;
     if (a.rest && !(await wait(LOOK))) return;
     if (!a.move) continue;
-    const along = a.along || orange();
+    const along = a.along || orange(); drawing.arrows = [];
     if (!(await drawing.play(cube, [a.move], along)) || !on()) return;
     cube = cube.copy().turn(a.move); tiles = tiles.map(t => moved(t, a.move)); drawn = along.map(m => ({ ...m, place: moved(m.place, a.move) }));
     turned = ++done; if (done === moves && s.together) title(s);
@@ -370,7 +373,7 @@ async function go(i, done = 0, fast = false) {               // done: turns of t
 go.run = 0;
 /** The outlines of the case in line i: one that doesn't fit, now or on a tile before, or the one that fits, with its checks under it. */
 function outlines(s, i) { const l = s.lines[i], li = box.children[i]; drawing.show(s.after, l.marks || s.marks); [...box.children].forEach(e => e.classList.toggle('now', e === li && !!l.marks)); edges(); }
-function halt() { go.run++; busy = false; left = 0; hurry(false); turned = steps[at].turn.length; free(); voice.stop(); drawing.stop(); const y = box.scrollTop; paint(steps[at]); box.scrollTop = y; edges(); drawing.show(steps[at].after, steps[at].marks); title(steps[at]); pauseIs('Repeat'); turnOf(true); }
+function halt() { go.run++; busy = false; left = 0; hurry(false); turned = steps[at].turn.length; free(); voice.stop(); drawing.stop(); drawing.arrows = []; const y = box.scrollTop; paint(steps[at]); box.scrollTop = y; edges(); drawing.show(steps[at].after, steps[at].marks); title(steps[at]); pauseIs('Repeat'); turnOf(true); }
 $('next').onclick = () => { tapped = 0; if (at < steps.length - 1) go(at + 1); };
 $('back').onclick = () => { tapped = 0; if (at) go(at - 1); };
 /** The step of the guide that a screen is in; 6a, 6b and 6c are three. */

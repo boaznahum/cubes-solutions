@@ -61,6 +61,7 @@ if PHOTOS:
     SITE_TESTS["the photo sets, on the site"] = f"{NODE}photo_sets.cjs {PHOTOS} live"
 # the longest first. STEPS: the solution of each step of the guide, on random cubes, and is that test strict?
 STEPS = {"step 2: stress": "python3 test/stress.py qa 300", "step 2: stress is strict": "python3 test/stress.py broken",
+         "purple arrows, and step 4 with a setup": "node test/arrows.mjs", "that test finds mistakes": "node test/arrows.mjs broken",
          "steps 3 and 4: stress": "python3 test/stress34.py qa 200", "steps 3 and 4: stress is strict": "python3 test/stress34.py broken",
          "step 5: stress": "python3 test/stress5.py qa 100", "step 5: stress is strict": "python3 test/stress5.py broken",
          "step 6: stress": "python3 test/stress6.py qa 100", "step 6: stress is strict": "python3 test/stress6.py broken",
@@ -73,7 +74,7 @@ if PHOTOS:
     real = sorted(glob.glob(os.path.join(PHOTOS, "real", "*")))
     TESTS = {"stickers moved": f"node test/stickers.mjs {PHOTOS}/faces.json 6", **({"page, real photos": "PART=4 " + NODE + "browser.cjs '' " + " ".join(f"{real[-1]}/{k}.jpg" for k in range(1, 7))} if real else {}), **TESTS}
 ALONE = {"all photo sets": f"python3 test/photos.py {PHOTOS} sets"} if PHOTOS else {}      # it uses the whole computer
-NO_TEST = {"site.cjs", "save_shots.cjs", "step1_shots.cjs", "reading_shots.cjs", "ask.mjs", "ask34.mjs", "ask5.mjs", "ask6.mjs", "ask1.mjs", "buttons.cjs", "real_set.py", "qa.py", "turning.cjs", "hebrew_shots.cjs", "light.mjs", "squares.mjs", "crude_fixes.py", "look.cjs"}      # helpers, pictures for the eye, measurements; light.mjs runs in photos.py
+NO_TEST = {"site.cjs", "save_shots.cjs", "step1_shots.cjs", "arrow_shots.cjs", "reading_shots.cjs", "ask.mjs", "ask34.mjs", "ask5.mjs", "ask6.mjs", "ask1.mjs", "buttons.cjs", "real_set.py", "qa.py", "turning.cjs", "hebrew_shots.cjs", "light.mjs", "squares.mjs", "crude_fixes.py", "look.cjs"}      # helpers, pictures for the eye, measurements; light.mjs runs in photos.py
 
 
 def run(a):
