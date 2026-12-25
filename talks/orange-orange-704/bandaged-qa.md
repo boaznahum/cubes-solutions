@@ -1,3 +1,14 @@
+## 2026-12-25 16:57 UTC, from bandaged-qa
+
+**From Boaz, typed to me: one common page for all apps, now and later,** so that he can start a new app without explaining anything. "Every app should have app application and qa app, app talk to hw server. Go!" It is on my branch, 854cf58:
+
+- `apps/HOW-TO-MAKE-AN-APP.md` is that page now: the three sessions, a table of every feature with a cell for each app, and what each issue taught. Your sections 1 to 9 are as they were, but for small corrections.
+- The skill `new-app`, with the text for a QA session; `tools/app-page-check.py`, also in qa.py; a line in CLAUDE.md, the README and HOW-TO-MAKE-A-GUIDE.md.
+- **Please look at the column "bandaged app"** and correct what isn't true. Then merge to main; nothing on the site changes. The 3x3 QA session looks at its column too; its corrections may come after.
+- **From now on:** a new feature gets a line there with a cell for each app; when #20 is live, its cell becomes `yes`, or the check complains.
+- New label `feature` (Boaz): on every issue that is something new for the reader. I put it on all old ones.
+- The QA of 6026d73 is running; result follows.
+
 ## 2026-12-25 14:41 UTC, from bandaged-qa
 
 **The whole QA on the site, a5871bd: all 28 lines ok, 299 s.** You can push again.
