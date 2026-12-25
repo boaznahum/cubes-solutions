@@ -1,5 +1,5 @@
 // The purple arrows tell the truth (#14), and a piece "elsewhere on the front" of step 4 gets its setup, the case and the undo (#63), in all ready cubes, both ways.
-//   node test/arrows.mjs [broken]      broken: five mistakes are put in, one at a time; the test must find each.
+//   node test/arrows.mjs [broken]      broken: seven mistakes are put in, one at a time; the test must find each.
 import fs from 'node:fs';
 import { drawn } from '../src/arrows.js';
 import { apart } from '../src/apart.js';
@@ -12,6 +12,8 @@ const MISTAKES = {
   'the arrow of a setup starts elsewhere': s => ({ ...s, acts: s.acts.map(a => (a.arrows?.[0][0] === 'turn' ? { ...a, arrows: [['turn', a.arrows[0][1], 'F22']] } : a)) }),
   'the arrow of a case ends elsewhere': s => ({ ...s, acts: s.acts.map(a => (a.arrows ? { ...a, arrows: a.arrows.map(l => (l[0] === 'to' ? ['to', l[1], 'U22'] : l)) } : a)) }),
   'no arrow before the case': s => ({ ...s, acts: s.acts.map(a => (a.arrows?.[0][0] === 'to' ? a.say : a)) }),
+  'the arrow of a long tile ends elsewhere': s => ({ ...s, acts: s.acts.map(a => (a.arrows?.[0][0] === 'tile' ? { ...a, arrows: [['tile', a.arrows[0][1], 'F12 F22']] } : a)) }),
+  'no arrow for a long tile': s => ({ ...s, acts: s.acts.map(a => (a.arrows?.[0][0] === 'tile' ? a.say : a)) }),
   'merged in step by step': s => (s.gaps ? { ...s, sequence: [...s.sequence.slice(0, -2), 'Fw'] } : s),
   'not said how it was merged': s => ({ ...s, sum: undefined }),
 };
@@ -28,12 +30,13 @@ function check(spoil) {
   for (const c of JSON.parse(fs.readFileSync(new URL('../cubes.json', import.meta.url)))) for (const way of ['learn', 'quick']) {
     const all = script(ready(c), cases, way, 'bank', later).map(s => (spoil ? spoil(s) : s)), where = s => `${c.name}, ${way}, "${s.title}"`; let told = new Set();
     all.forEach((s, i) => {
+      if (s.place?.number && s.sequence && !s.at && !s.acts.some(a => a.arrows?.[0][0] === 'tile' && a.arrows[0][1] === s.tile)) no(`${where(s)}: no arrow from the long tile`);
       let at = s.tiles?.[0] || s.marks.find(m => m.colour === 'orange')?.place;
       for (const [k, a] of s.acts.entries()) {
         for (const l of a.arrows || (a.move && !s.sequence ? [['turn', a.move]] : [])) {
           arrows++; if (goes(l) === false) no(`${l.join(' ')}: the wrong way`);
           if (l[0] === 'turn' && l[2]) { if (l[2] !== at) no(`${where(s)}: the setup's arrow isn't at the piece`); at = moved(l[2], l[1]); }
-          if (l[0] === 'to') {      // the piece really goes from here to there: the moves of this row that come after the arrow, up to the undo
+          if (l[0] === 'to' || l[0] === 'tile') {      // the piece really goes from here to there: the moves of this row that come after the arrow, up to the undo
             const rest = [...s.acts.slice(k).filter(x => x.move).map(x => x.move), ...(s.together ? [] : all.slice(i + 1).filter((x, j) => x.sequence === s.sequence && x.at === s.at + j + 1).flatMap(x => x.turn))], short = a.arrows.length > 1;
             const from = short ? moved(l[1], rest[0] === 'F' ? "F'" : 'F') : l[1];      // Advanced: both arrows are there before the setup
             if (rest.reduce(moved, from) !== l[2]) no(`${where(s)}: the piece doesn't go where the arrow points`);

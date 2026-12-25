@@ -157,9 +157,9 @@ export function script(start, cases, way, from = 'photos', later = null) {
       show(fit, [...(turn.length ? turn.map(m => ({ move: m, say: SAY.turnTo[m] })) : [SAY.stay]), { say: SAY.source, marks: marks(fit.fit.picture) }], [], { colour: fit.colour, side: fit.side, dw: fit.dw }, turn.length ? 'Turn ' + turn.join(' ') : 'Hold it as it is');
     }
     const { number, title, colour, picture } = named(fit.fit), moves = picture.moves.split(' '), all = { number, name: title, colour }, lines = [{ ok: true, text: `Case ${number} fits` }];
-    const at = moves.reduce((l, m) => [...l, moved(l[l.length - 1], m)], [picture.tile]), orangeAt = k => [{ place: at[k], colour: 'orange' }];      // where the tile lies after each move
-    if (slow()) moves.forEach((m, i) => step({ title: m, big: true, acts: [...(i ? [] : [SAY.moves]), { move: m, say: SAY.move(m) }], place: { ...all }, lines, sequence: moves, at: i, tile: at[i], marks: orangeAt(i + 1) }));
-    else step({ title: moves.join(' '), big: true, acts: [SAY.moves, ...moves.map(m => ({ move: m, say: SAY.move(m) }))], together: true, place: { ...all }, lines, sequence: moves, tile: at[0], marks: orangeAt(moves.length) });
+    const at = moves.reduce((l, m) => [...l, moved(l[l.length - 1], m)], [picture.tile]), go = { say: SAY.moves, arrows: [['tile', at[0], at[moves.length]]] }, orangeAt = k => [{ place: at[k], colour: 'orange' }];      // where the tile lies after each move
+    if (slow()) moves.forEach((m, i) => step({ title: m, big: true, acts: [...(i ? [] : [go]), { move: m, say: SAY.move(m) }], place: { ...all }, lines, sequence: moves, at: i, tile: at[i], marks: orangeAt(i + 1) }));
+    else step({ title: moves.join(' '), big: true, acts: [go, ...moves.map(m => ({ move: m, say: SAY.move(m) }))], together: true, place: { ...all }, lines, sequence: moves, tile: at[0], marks: orangeAt(moves.length) });
     round++;
   }
   const over = { lines: [{ ok: true, text: 'All 8 long tiles are up.' }] };
