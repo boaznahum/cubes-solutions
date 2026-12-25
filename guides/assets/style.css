@@ -114,6 +114,10 @@ a.print-btn { text-decoration: none; }
   .cheat-card pre { font-size: 9pt; }
   .cheat-card img { max-width: 205px; }
 }
+/* An iPhone prints everything about 1.2 times bigger than a computer (its print page is 161 mm wide), so a sheet that
+   fills its page on a computer runs over. body class="cheat phone-fit": there it is set at 83 %, the computer's size
+   (Boaz, 2026-12-25). tools/cheat-sheet-fit.js measures it. */
+@media print and (max-width: 170mm) { body.phone-fit main { zoom: .83; } }
 main img { cursor: zoom-in; }
 main a img { cursor: pointer; }
 .zoom-box { position: fixed; inset: 0; z-index: 100; background: var(--bg); overflow: auto;

@@ -26,6 +26,7 @@ def main():
         '<a class="print-btn" href="cheat-sheet.html">In colour</a>')
     c = c.replace('src="img/s', 'src="img/bw/s').replace(".svg?v=1220b", ".svg?v=1220bw2")   # bump with the pictures
     c = c.replace("outlined in orange", "outlined with a dashed line")
+    c = c.replace('<body class="cheat">', '<body class="cheat phone-fit">')      # too long on an iPhone without it (style.css)
     rep("<h1>ShengShou Five Axis 3x3 cheat sheet</h1>",
         "<h1>ShengShou Five Axis 3x3 cheat sheet <small>(black and white)</small></h1>\n"
         "  <p class=\"key\"><strong>Letters are colours:</strong> <b>Y</b> yellow, <b>W</b> white, <b>G</b> green, "

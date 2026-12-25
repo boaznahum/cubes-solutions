@@ -1,0 +1,258 @@
+// Boaz's comments on the app are GitHub issues with the label "3x3 app": is each one fixed?   NODE_PATH=$(npm root -g) node test/comments.cjs [live] [issues] [NUMBER ...: only these]
+// One test for each issue, by its number, in TESTS. It looks at what the app does, not at how it is built. It says FIXED or OPEN; that an issue is open is not an error.
+// issues: also compares with GitHub (gh api): an issue that has no test yet, or no status label, or whose title was changed; one that is closed or "live: please check" and isn't fixed (exit 1
+// for each of these); one that is fixed and has no label yet, or no topic; and what Boaz wrote last, to be read. Only his issues count: the repository is public.
+const { execFileSync } = require('child_process'), { devices } = require('playwright'), { open, ready, next } = require('./site.cjs'), args = process.argv.slice(2), github = args.includes('issues'), only = args.filter(a => /^\d+$/.test(a)), address = args.find(a => a !== 'issues' && !only.includes(a));
+const REPO = 'repos/boaznahum/cubes-solutions', BOAZ = 'boaznahum', TOPIC = '3x3 app', LIVE = 'live: please check', STATUS = ['not started', 'in work', 'blocked', LIVE], api = q => JSON.parse(execFileSync('gh', ['api', `${REPO}/${q}`], { encoding: 'utf8', maxBuffer: 1e8 }));
+
+/** Every step of many cubes, in both ways: made by the page's own files. Runs in the page. {way, stage, title, turn, say: [...], top: the colour on top, moves: [{move, arrows}], before, after: outlines} */
+const allSteps = async () => {
+  const load = f => import(new URL('src/' + f, location.href.split(/[?#]/)[0]).href), { Cube, SOLVED, CELLS } = await load('cube.js'), { held, script } = await load('guide.js'), { readPage } = await load('page.js'), { carried } = await load('draw.js'), { drawn } = await load('arrows.js'), { simple } = await load('simple.js'), { startOf, table } = await load('colours.js');
+  const { cases } = readPage(await (await fetch('../../guides/beginner-3x3/index.html')).text()), list = [], out = []; let seed = 11; const rnd = n => { seed = (seed * 1103515245 + 12345) % 2147483648; return Math.floor(seed / 65536) % n; };
+  for (let n = 0; n < 40; n++) list.push(new Cube(SOLVED).turn(Array.from({ length: 30 }, () => 'UDFBRL'[rnd(6)] + ['', "'", '2'][rnd(3)]).join(' ')));
+  for (const c of await (await fetch('cubes.json')).json()) { const ids = [...CELLS].sort(); list.push(new Cube(Object.fromEntries(ids.map((id, i) => [id, c.colours[i]])))); }
+  for (const cube of list) for (const [way, rules] of [['beginner', simple(cases)], ['advanced', cases]]) {
+    const base = startOf(cube, way); let home = null, away = null;
+    for (const s of script(held(cube, base), rules, way)) {
+      let arrows = 0; const moves = [], say = [], cyan = [0, 0]; let m = s.acts.find(a => a.marks) ? s.acts.filter(a => a.marks).pop().marks : s.before;
+      // cyan: [turns where its outline is right, all turns that take the place away, bring it back, or come between]. The place goes with a turn of its own two or three faces and comes back with the next turn of that face
+      const at = () => m.find(x => x.colour === 'cyan' && x.at)?.at, ride = (at, t) => carried([{ at, colour: 'orange' }], t)[0].at, same = (a, b) => !!a && [...a].sort().join() === [...b].sort().join();
+      if (!at() || s.acts.some(a => a.marks) || !home) { home = at(); away = null; }
+      for (const t of s.turn) {
+        m = carried(m, t); if (!home) continue; if ('xyz'.includes(t[0])) { home = ride(home, t); away = null; continue; }
+        const back = away && away[0] === t[0], was = away; if (back) away = null; else if (!away && home.includes(t[0])) away = t;
+        if (was || away) { cyan[1]++; if (same(at(), away ? ride(home, away) : home)) cyan[0]++; }
+      }
+      for (const a of s.acts) { if (typeof a === 'string') say.push(a); else { if (a.say) say.push(a.say); if (a.arrows) arrows = a.arrows.length; if (a.move) { moves.push({ move: a.move, arrows }); arrows = 0; } } }
+      out.push({ way, base, last: base === 'W' ? 'Y' : table(base).back.Y, stage: s.stage, title: s.title, sequence: (s.sequence || []).join(' '), at: s.at, say, moves, cyan, whole: s.acts.filter(a => /^[xyz]/.test(a.move || '')).map(a => { const p = a.arrows && drawn(a.arrows)[0].pts; return [a.move, p && p[0], p && p[p.length - 1]]; }), up: s.after.colours.U22, down: s.after.colours.D22, before: s.before.map(m => [m.at, m.colour]), after: s.marks.map(m => [m.at, m.colour]) });
+    }
+  }
+  return out;
+};
+const NAMES = { B: 'blue', R: 'red', G: 'green', O: 'orange', Y: 'yellow', W: 'white' }, SWAP = "R U R' U R U2 R' U", CYCLE = "U R U' L' U R' U' L", few = l => [...new Set(l)].slice(0, 3).join(' | ');
+/** Six made-up photos: flat faces with black lines on a table. faces: nine letters each. */
+const photosOf = (p, faces) => p.evaluate(faces => faces.map((f, n) => {
+  const c = document.createElement('canvas'), g = c.getContext('2d'), C = { Y: '#ecde32', W: '#e4e2e0', B: '#285ac8', G: '#37a550', R: '#be2837', O: '#f27d28' }; c.width = 900; c.height = 1200; g.fillStyle = '#a89a86'; g.fillRect(0, 0, 900, 1200);
+  g.translate(450, 600); g.rotate((n - 2.5) * .03); g.fillStyle = '#141414'; g.fillRect(-300, -300, 600, 600); [...f].forEach((x, i) => { g.fillStyle = C[x]; g.fillRect(-288 + (i % 3) * 196, -288 + Math.floor(i / 3) * 196, 184, 184); }); return c.toDataURL('image/png').split(',')[1];
+}), faces).then(l => l.map((b, i) => ({ name: `${i + 1}.png`, mimeType: 'image/png', buffer: Buffer.from(b, 'base64') })));
+/** The nine letters of each face of ready cube n; swap: these squares change places, as stickers do. */
+const facesOf = (p, n, swap = []) => p.evaluate(async ([n, swap]) => {
+  const load = f => import(new URL('src/' + f, location.href.split(/[?#]/)[0]).href), { ready } = await load('bank.js'), c = { ...ready((await (await fetch('cubes.json')).json())[n]).colours };
+  for (const [a, b] of swap) [c[a], c[b]] = [c[b], c[a]]; return [...'UDFBRL'].map(f => [1, 2, 3].flatMap(r => [1, 2, 3].map(k => c[f + r + k])).join(''));
+}, [n, swap]);
+/** Adds the photos; what the page says then, and whether it lets the reader start. */
+async function shown(p, photos) {
+  await p.setInputFiles('#files', photos); await p.waitForFunction(() => document.querySelectorAll('#thumbs button').length === 6 && !/^Reading/.test(document.getElementById('problem').textContent), null, { timeout: 60000 }); await p.waitForTimeout(400);
+  return p.evaluate(() => { const at = ['photos', 'which', 'check'].map(x => document.getElementById(x)).find(x => x && !x.hidden) || document.querySelector('main'); return { screen: at.id, text: at.innerText.replace(/\s+/g, ' '), says: [...document.querySelectorAll('[role=alert]')].map(x => x.offsetParent ? x.textContent : '').join(' ').trim(), start: at.id === 'check' && !document.getElementById('yes').disabled }; });
+}
+/** The page's address without the cube. */
+const LIVE_OR = p => (p.first = p.first || p.url().split(/[?#]/)[0]);
+const TESTS = {
+  1: { says: 'say the role of a layer first, then its colour', test: async ({ steps }) => {      // "the first layer, the white one", "the last layer, the yellow one": in both ways, for every start colour, and it is true
+    const wrong = [], all = await steps(), missing = [];
+    for (const s of all) for (const t of s.say) {
+      if (/\b(top|bottom) layers?\b(?!,? (of|on|looks?))/i.test(t) && !/\b(first|last|second) layer/i.test(t)) wrong.push(`${t} (no role)`);
+      for (const c of Object.keys(NAMES)) {
+        if (new RegExp(`\\b(whole )?${NAMES[c]} layer`, 'i').test(t)) wrong.push(`${t} (the colour first)`);
+        const role = t.match(new RegExp(`\\b(first|last) layer, the ${NAMES[c]} one`, 'i')); if (role && s[role[1].toLowerCase() === 'first' ? 'base' : 'last'] !== c) wrong.push(`${t} (not its colour)`);
+      }
+    }
+    for (const way of ['beginner', 'advanced']) for (const role of ['first', 'last']) if (!all.some(s => s.way === way && s.say.some(t => new RegExp(`\\b${role} layer, the \\w+ one`, 'i').test(t)))) missing.push(`${way}: never "the ${role} layer, the ... one"`);
+    return [!wrong.length && !missing.length, wrong.length || missing.length ? [...missing, wrong.length ? `still said: ${few(wrong)}` : ''].filter(Boolean).join('; ') : 'the role is said first, then the colour, in both ways, and it is true'];
+  } },
+  2: { says: 'arrows also for moves that only set up', test: async ({ steps }) => {      // every turn that only sets up has an arrow before it: steps 2 to 4
+    const no = {}, all = {};
+    for (const s of await steps()) {
+      const part = s.sequence.split(' ').length === 1 && s.moves.length === 1 ? s.moves[0] : null; if (!part || !/^[UD]/.test(part.move)) continue;
+      if (!['corners', 'middle', 'up', 'sides'].includes(s.stage)) continue;
+      all[s.stage] = (all[s.stage] || 0) + 1; if (!part.arrows) no[s.stage] = (no[s.stage] || 0) + 1;
+    }
+    const name = { corners: 'step 2', middle: 'step 3', up: 'step 4, yellow cross', sides: 'step 4, side colours' }, l = Object.keys(name).map(k => `${name[k]}: ${(all[k] || 0) - (no[k] || 0)} of ${all[k] || 0}`);
+    return [Object.keys(all).length === 4 && !Object.keys(no).length, `set-up turns with an arrow: ${l.join(', ')}`];
+  } },
+  3: { says: 'highlight the pieces that change places', test: async ({ steps }) => {      // the pieces that change places have their outline from the first turn to the last
+    const count = { places: [0, 0], swap: [0, 0] }, turns = {};      // and an arrow shows what the turn is for: not any face that moves, but the one that must come to the front (Boaz, 2026-12-25: y' went from the front to the right)
+    for (const s of await steps()) for (const [m, from, to] of s.whole) { const t = turns[m] = turns[m] || [0, 0], front = to && Math.abs(to[0]) < .4 && to[2] > 1.4, right = { y: () => front && from[0] > .7, "y'": () => front && from[0] < -.7, y2: () => front, x2: () => to && to[1] > 1.4 }[m]; t[1]++; if (right && right()) t[0]++; }
+    for (const s of await steps()) {
+      const kind = s.stage === 'places' && s.sequence === CYCLE ? 'places' : s.stage === 'sides' && s.sequence === SWAP ? 'swap' : null; if (!kind || !s.moves.length) continue;
+      const need = kind === 'places' ? 3 : 2, len = kind === 'places' ? 3 : 2, good = l => { const o = l.filter(m => m[1] === 'orange' && m[0].length === len); return new Set(o.map(m => m[0])).size === need && l.every(m => m[1] === 'cyan' || o.includes(m)); };
+      count[kind][1]++; if (good(s.after) && (!s.at || good(s.before))) count[kind][0]++;
+    }
+    return [count.places[1] > 0 && count.swap[1] > 0 && Object.keys(turns).length > 1 && [...Object.values(count), ...Object.values(turns)].every(([a, b]) => a === b), `all moving pieces have their outline: step 5 in ${count.places.join(' of ')} screens, the swap in ${count.swap.join(' of ')}; the arrow of a whole-cube turn goes to the front (x2: to the top) from the side that comes there: ${Object.entries(turns).map(([m, v]) => `${m} ${v.join(' of ')}`).join(', ')}`];
+  } },
+  4: { says: 'switch the language while solving', test: async ({ page }) => {      // in the middle of a step: Hebrew and back, the same cube at the same step
+    const p = await page(); await ready(p, 5); for (let k = 0; k < 4; k++) await next(p);      // a new phone at the normal address: a hidden button is not live
+    const button = p.getByRole('button', { name: /^(עברית|English)$/ }), where = () => p.evaluate(() => { const k = JSON.parse(localStorage.getItem('beginner-3x3')); return k.at + ' ' + location.hash; }), hebrew = () => p.evaluate(() => /[א-ת]/.test(document.getElementById('subtitle').textContent + document.getElementById('where').textContent));
+    if (!(await button.first().isVisible().catch(() => false))) return [false, 'no language button while guiding'];
+    const spot = await button.first().boundingBox(), high = p.viewportSize().height; if (spot.y < 0 || spot.y + spot.height > high) return [false, `the language button is off the screen: ${Math.round(spot.y)} px down, the screen has ${high}`];
+    const was = await where(), lang = await hebrew(); await button.first().click(); await p.waitForTimeout(600); const there = await hebrew(), same = await where() === was && await p.locator('#guide').isVisible();
+    await button.first().click(); await p.waitForTimeout(600); const back = await hebrew() === lang && await where() === was;
+    return [there !== lang && same && back && !p.errors.length, `the language changes: ${there !== lang}, the same cube and step: ${same}, and back: ${back} ${p.errors.join(' ')}`];
+  } },
+  5: { says: 'show My cubes even if the list is empty', test: async ({ page }) => {      // the first time ever: the button is there, and it leads to a screen that says something
+    const p = await page(); if (!(await p.locator('#mine').isVisible())) return [false, 'the first time there is no button "My cubes"'];
+    await p.click('#mine'); await p.waitForTimeout(500); const there = await p.locator('#library').isVisible(), rows = await p.locator('#mineList .pick').count(), text = there ? (await p.locator('#library').innerText()).replace(/\s+/g, ' ') : '', empty = /no cubes?|empty|nothing|yet/i.test(text);
+    if (there) await p.click('#mineBack'); const back = await p.locator('#photos').isVisible();
+    return [there && !rows && empty && back && !p.errors.length, there ? `opens, and says: "${text.slice(0, 160)}"${empty ? '' : ' (nothing tells that there are no cubes yet)'}` : 'the button does nothing'];
+  } },
+  6: { says: 'stickers in wrong places: detect and announce', test: async ({ page }) => {      // moved stickers are announced, and never a false cube; a good cube opens as always
+    const some = { 'two stickers': [['F12', 'L23']], 'four stickers': [['F12', 'L23'], ['U13', 'B32']], 'six stickers': [['F12', 'L23'], ['U13', 'B32'], ['R11', 'D12']] }, told = [];
+    const good = await page(), g = await shown(good, await photosOf(good, await facesOf(good, 5))); if (!g.start || /sticker/i.test(g.text)) return [false, `a good cube doesn't open: ${g.screen}: ${g.says}`];
+    for (const [name, swap] of Object.entries(some)) { const p = await page(), s = await shown(p, await photosOf(p, await facesOf(p, 5, swap))); const said = /sticker/i.test(s.text); told.push([name, said && (!s.start || swap.length === 1), s.start && !(said && swap.length === 1) ? `a false cube is offered, with "Yes, start". ${s.says}` : s.says]); /* two alone may also be a bad photo: then the page may ask */ }
+    return [told.every(t => t[1]), told.map(([n, is, t]) => `${n} moved: ${is ? 'announced' : 'not announced'}: "${t.slice(0, 110)}"`).join('; ')];
+  } },
+  7: { says: 'no camera on Android, only the gallery', test: async ({ page }) => {      // Android opens the camera only for a button of its own (capture); the gallery must stay
+    const p = await page(), look = await p.evaluate(() => [...document.querySelectorAll('#photos input[type=file]')].map(e => { const l = e.closest('label') || document.querySelector(`label[for="${e.id}"]`) || document.body, r = l.getBoundingClientRect(); return { camera: e.hasAttribute('capture'), seen: r.width > 40 && r.height > 30 && l !== document.body, text: l.innerText.trim() }; }));
+    const camera = look.find(x => x.camera), gallery = look.find(x => !x.camera); if (!camera || !camera.seen) return [false, `no button for the camera (${look.map(x => `"${x.text}": the gallery`).join(', ')})`];
+    const shots = await photosOf(p, await facesOf(p, 5)); for (const [k, s] of shots.entries()) { await p.setInputFiles('#photos input[type=file][capture]', s); await p.waitForFunction(k => document.querySelectorAll('#thumbs button').length === k && !/^Reading/.test(document.getElementById('problem').textContent), k + 1, { timeout: 30000 }); await p.waitForTimeout(300); }
+    const on = await p.locator('#check').isVisible(); return [!!gallery && gallery.seen && on && !p.errors.length, `"${camera.text}" opens the camera, six photos one by one ${on ? 'give the cube' : "don't give the cube"}${gallery ? '' : ', but the gallery is gone'}`];
+  } },
+  8: { says: 'voice off as an icon at the top', test: async ({ page }) => {      // while guiding: a button for the voice at the top, big enough; it works at once and the step stays
+    const p = await page(); await ready(p, 5); await next(p); const kept = () => p.evaluate(() => { const k = JSON.parse(localStorage.getItem('beginner-3x3')); return [k.at, k.sound]; });
+    const find = click => p.evaluate(click => { const l = [...document.querySelectorAll('#guide button, #guide a, header button')].map(e => ({ e, r: e.getBoundingClientRect(), name: `${e.getAttribute('aria-label') || ''} ${e.title || ''} ${e.textContent}`.trim() })).filter(x => /voice|sound|mute/i.test(x.name) && x.r.width > 0).sort((a, b) => a.r.top - b.r.top)[0]; if (!l) return null; if (click) l.e.click(); return { top: Math.round(l.r.top + scrollY), size: Math.round(Math.min(l.r.width, l.r.height)), name: l.name }; }, click);
+    const b = await find(false); if (!b || b.top > 110) return [false, b ? `the button "${b.name}" is ${b.top} px from the top, below the cube` : 'no button for the voice'];
+    const was = await kept(); await find(true); await p.waitForTimeout(300); const off = await kept(), name = (await find(false)).name; await find(true); await p.waitForTimeout(300); const on = await kept();
+    return [b.size >= 32 && was[1] && !off[1] && on[1] && off[0] === was[0] && on[0] === was[0] && name !== b.name && !p.errors.length, `${b.top} px from the top, ${b.size} px big; off and on: ${was[1]}, ${off[1]}, ${on[1]}; its name changes: ${name !== b.name}`];
+  } },
+  9: { says: 'the cyan outline does not travel', test: async ({ steps }) => {      // steps 2 and 3: when a turn takes the cyan place away, its outline goes along, as the orange one does, and comes back with it (in step 1 it goes with the top)
+    const n = {}; for (const s of await steps()) if (s.cyan[1] && ['corners', 'middle'].includes(s.stage)) { const k = n[s.stage] = n[s.stage] || [0, 0]; k[0] += s.cyan[0]; k[1] += s.cyan[1]; }
+    return [Object.keys(n).length > 1 && Object.values(n).every(([a, b]) => a === b), 'the cyan outline is where its place is while the layers turn: ' + Object.entries(n).map(([k, v]) => `${k} ${v.join(' of ')}`).join(', ')];
+  } },
+  10: { says: 'a corner stuck on top always goes to the front right first', test: async ({ steps }) => {      // Beginner, step 2: only R' D' R takes a corner down, and nothing is turned on the back or the left
+    const out = {}, OUT = ["R' D' R", "F' D' F", "B' D' B", "B D' B'"]; let turns = 0, back = 0;
+    for (const s of await steps()) if (s.way === 'beginner' && s.stage === 'corners') {
+      for (const { move } of s.moves) if (!/^[xyz]/.test(move)) { turns++; if (/^[BL]/.test(move)) back++; }
+      const q = s.sequence.split(' ').filter(m => !/^[xyz]/.test(m)).join(' '); if (OUT.includes(q) && !(s.at > 0)) out[q] = (out[q] || 0) + 1;
+    }
+    return [out[OUT[0]] > 0 && Object.keys(out).length === 1 && !back, `corners taken down: ${Object.entries(out).map(([q, n]) => `${q} ${n} times`).join(', ')}; turns of the back or the left: ${back} of ${turns}`];
+  } },
+  21: { says: 'voice off while the clips still load', test: async ({ page }) => {      // a slow connection: the list of the clips never comes; off ends the waiting, and the step goes on with the subtitles
+    const p = await page(), text = () => p.textContent('#subtitle'), waits = t => /voice is loading/.test(t); await p.route('**/voice/**/*.json', () => {}); await p.route('**/voice/index.json*', () => {}); await p.reload(); await p.waitForTimeout(1000);
+    await ready(p, 5); await p.waitForFunction(() => /voice is loading/.test(document.getElementById('subtitle').textContent), null, { timeout: 5000 }); await p.click('#sound'); await p.waitForTimeout(1500); const after = await text();
+    const more = await p.waitForFunction(t => document.getElementById('subtitle').textContent !== t, after, { timeout: 8000 }).then(text, () => after);
+    return [!waits(after) && !waits(more) && more !== after && !p.errors.length, `the voice is turned off while it loads: the page says "${after}"${more === after ? ' and stays there' : `, then "${more}"`}`];
+  } },
+  29: { says: 'a button straight to the next step', test: async ({ page }) => {      // from the middle of a step, also while it speaks: the start of the next of the six steps, to the solved cube
+    const p = await page(); await ready(p, 5); await next(p); await next(p); const step = () => p.evaluate(() => +(/(\d) of 6/.exec(document.getElementById('where').textContent) || [])[1] || 0), kept = () => p.evaluate(() => JSON.parse(localStorage.getItem('beginner-3x3')).at);
+    const tap = () => p.evaluate(() => { const b = [...document.querySelectorAll('#guide button, #tools button')].find(e => e.id !== 'next' && e.getBoundingClientRect().width > 0 && !e.disabled && /next step|skip|\bstep \d/i.test(`${e.getAttribute('aria-label') || ''} ${e.title || ''} ${e.textContent}`) && !/back|previous|start of/i.test(`${e.getAttribute('aria-label') || ''} ${e.title || ''}`)); if (b) b.click(); return !!b; });
+    const way = [await step()]; for (let k = 0; k < 8 && await tap(); k++) { await p.waitForTimeout(250); const now = await step(); if (now && now <= way[way.length - 1]) return [false, `from step ${way[way.length - 1]} it goes to step ${now}`]; if (!now) break; way.push(now); if (k === 0) { const was = await kept(); await p.click('#back'); await p.waitForTimeout(250); const before = await step(); await next(p); if (before >= now || await kept() !== was) return [false, `it goes to the middle of step ${now}, not to its start`]; } }
+    if (way.length < 2) return [false, 'no button to the next step'];
+    const far = []; for (const [w, h] of [[390, 664], [360, 640], [320, 568]]) {      /* Boaz: "hidden at the top": beside Next, or just above it, big enough, on every phone; and only one such button */
+      const q = await page(); await q.setViewportSize({ width: w, height: h }); await ready(q, 5); await next(q); const r = await q.evaluate(() => { const l = [...document.querySelectorAll('#guide button, #tools button')].filter(e => e.id !== 'next' && e.getBoundingClientRect().width > 0 && /next step|skip|\bstep \d/i.test(`${e.getAttribute('aria-label') || ''} ${e.title || ''} ${e.textContent}`) && !/back|previous|start of/i.test(`${e.getAttribute('aria-label') || ''} ${e.title || ''}`)), n = document.getElementById('next').getBoundingClientRect(), b = l[0].getBoundingClientRect(); return { many: l.length, gap: Math.round(Math.max(b.left - n.right, n.left - b.right, b.top - n.bottom, n.top - b.bottom)), size: Math.round(Math.min(b.width, b.height)), seen: b.right <= innerWidth && b.bottom <= innerHeight && b.top >= 0 && n.right <= innerWidth }; });
+      if (r.many !== 1 || r.gap > 24 || r.size < 40 || !r.seen) far.push(`${w} px wide: ${r.many} button${r.many > 1 ? 's' : ''}, ${r.gap} px from Next, ${r.size} px big${r.seen ? '' : ', not on the screen'}`); }
+    if (far.length) return [false, `the button is not beside Next: ${far.join('; ')}`]; const end = await p.evaluate(() => document.getElementById('next').disabled);
+    return [way[way.length - 1] === 6 && way.every((n, i) => !i || n > way[i - 1]) && end && !p.errors.length, `the steps it goes to: ${way.join(', ')}, then ${end ? 'the end' : 'not the end'}`];
+  } },
+  34: { says: 'fast play sequences', test: async ({ page }) => {      // both ways: at the start of a row of moves, instead of Next there is fast forward: the rest of the row at three times the speed, silent, to the end of the row and no further
+    const at = async way => {
+      const p = await page('', { ...devices['iPhone 13'], deviceScaleFactor: 1 }); /* without a graphics chip a sharp picture takes 0.1 s: that is no speed of the app */ await ready(p, 5); if (way === 'advanced') await p.click('[data-way=advanced]');
+      const row = () => p.evaluate(() => { const l = [...document.querySelectorAll('#title span')]; return l.length > 2 && l[0].className === 'now' ? l.length : 0; }); let turns = 0; for (let k = 0; k < 60 && !(turns = await row()); k++) await next(p); return [p, turns];
+    };
+    const usual = async way => { const [p] = await at(way); return p.evaluate(async () => { const title = () => document.getElementById('title').textContent.trim(), was = title(), t0 = performance.now(), n = document.getElementById('next'); while (title() === was && performance.now() - t0 < 30000) { if (!n.disabled && !/fast|>>|»|⏩/i.test(`${n.getAttribute('aria-label') || ''} ${n.textContent}`)) n.click(); await new Promise(r => setTimeout(r, 10)); } return performance.now() - t0; }); };      /* the same row without fast forward, with Next at once */
+    const one = async way => {
+      const slow = usual(way), [p, turns] = await at(way); if (!turns) return [false, `${way}: no row of moves`];
+      const r = await p.evaluate(async ([way, turns]) => {
+        const title = () => document.getElementById('title').textContent.trim(), kept = () => JSON.parse(localStorage.getItem('beginner-3x3')).at, sleep = ms => new Promise(r => setTimeout(r, ms)), was = title(), from = kept(), step = document.getElementById('where').textContent.slice(0, 6);
+        const fast = () => [...document.querySelectorAll('#bar button')].find(b => !b.disabled && b.getBoundingClientRect().width > 0 && !/^(back|pause|skip)$/.test(b.id) && /fast|>>|»|⏩/i.test(`${b.getAttribute('aria-label') || ''} ${b.title} ${b.textContent}`));
+        let b; for (let k = 0; k < 100 && !(b = fast()); k++) await sleep(20); if (!b) return [false, `${way}: while a row of ${turns} moves plays there is no fast forward, "Next" is off`];
+        const n = document.getElementById('next').getBoundingClientRect(), r = b.getBoundingClientRect(); if (b.id !== 'next' && n.width && Math.abs(r.left - n.left) > 4) return [false, `${way}: fast forward is not in the place of Next`];
+        let sounds = 0, last = 0, more = 0, end = 0; const play = HTMLMediaElement.prototype.play; HTMLMediaElement.prototype.play = function () { if (title() === was && !end) sounds++; else more++; return play.call(this); };
+        const t0 = performance.now(); b.click(); while (performance.now() - t0 < 20000) { await sleep(10); if (title() !== was) break; last = Math.max(last, [...document.querySelectorAll('#title span')].findIndex(e => e.className === 'now')); const next = document.getElementById('next'); if (!fast() && !next.disabled) break; }
+        const ms = Math.round(performance.now() - t0), there = kept(); end = 1; let on = 0; for (let k = 0; k < 250 && !more && on < 2; k++) { await sleep(10); on = kept() - there; } HTMLMediaElement.prototype.play = play; const good = last === turns - 1 && !sounds && on < 2 && document.getElementById('where').textContent.slice(0, 6) === step;
+        return [good, '', ms, `${last === turns - 1 ? '' : `, it stops at move ${last + 1}`}${sounds ? ', the voice speaks' : ', silent'}${on > 1 ? ', and it goes on fast after the row' : ''}`];
+      }, [way, turns]), normal = await slow; if (r[1]) return r;
+      return [r[0] && r[2] < normal * .5, `${way}: ${turns} moves in ${(r[2] / 1000).toFixed(1)} s instead of ${(normal / 1000).toFixed(1)}${r[3]}`];
+    };
+    const got = await Promise.all(['beginner', 'advanced'].map(one)); return [got.every(g => g[0]), got.map(g => g[1]).join('; ')];
+  } },
+  36: { says: 'a button to the start of the step, then to the previous step', test: async ({ page }) => {      // as in a music player: the start of this step; again within 2 seconds, or at the start already: the step before. All five buttons in one row, big enough
+    const p = await page(); await ready(p, 5); const wait = ms => p.waitForTimeout(ms), state = () => p.evaluate(() => ({ step: +(/(\d) of 6/.exec(document.getElementById('where').textContent) || [])[1] || 0, at: JSON.parse(localStorage.getItem('beginner-3x3')).at, says: document.getElementById('guide').innerText.includes('Your cube must look like this now.') }));
+    const press = back => p.evaluate(back => { const b = [...document.querySelectorAll('#bar button')].find(e => { const t = `${e.getAttribute('aria-label') || ''} ${e.title}`, old = /back|previous|start of/i.test(t); return !/^(back|next|pause|fast)$/.test(e.id) && e.getBoundingClientRect().width > 0 && !e.disabled && (back ? old && /step/i.test(t) : !old && /step|solved cube/i.test(t)); }); if (b) b.click(); return !!b; }, back);
+    const inside = async () => { await next(p); await next(p); await wait(2300); }, start = {}, way = []; if (await press(true)) return [false, 'at the very start the button is not off'];
+    let s = await state(); for (let k = 0; s.step !== 1 && k < 9; k++) { await next(p); s = await state(); } start[1] = s.at; for (let n = 1; n < 4; n++) { await press(false); await wait(200); s = await state(); start[s.step] = s.at; }
+    const to = async (step, why) => { const was = await state(); if (!(await press(true))) return way.length ? `${why}: the button is off` : 'no button to the start of the step'; await wait(200); const now = await state(); way.push(now.step); if ((now.step || 1) !== step) /* the words before step 1 are its start too */ return `${why}: from step ${was.step} it goes to step ${now.step}, not ${step}`; if (step > 1 ? now.at !== start[step] : now.at > start[1]) return `${why}: not at the start of step ${step}`; return now.says || !now.at ? '' : `${why}: the page does not say how the cube must look now`; };
+    const hold = () => p.evaluate(() => { const b = document.getElementById('pause'); if (/^Pause/.test(b.getAttribute('aria-label') || b.textContent)) b.click(); });
+    await inside(); let bad = await to(4, 'in the middle of step 4') || await to(3, 'pressed again at once'); if (!bad) { await inside(); bad = await to(3, 'in the middle of step 3'); } if (!bad) { await hold(); await wait(2300); bad = await to(2, 'later, at the start of step 3'); } if (!bad) bad = await to(1, 'pressed again at once'); if (!bad) { await inside(); bad = await to(1, 'in the middle of step 1'); }
+    if (bad) return [false, bad]; const wrong = [];
+    await Promise.all([0, 1, 3, 5, 7].map(async n => {      /* Boaz: "it jump to other cube": after a change between the two ways the steps begin anew; the button goes to the start of this step, not of the same number long before */
+      const q = await page(); await ready(q, n); for (const [k, way] of [[5, 'advanced'], [4, 'beginner'], [6, 'advanced'], [5]]) { for (let i = 0; i < k; i++) await next(q); if (way) { await q.click(`[data-way=${way}]`); await q.waitForTimeout(100); } }
+      const all = await q.evaluate(() => { const at = () => JSON.parse(localStorage.getItem('beginner-3x3')).at, l = [], b = document.getElementById('back'); for (let k = at(); ; k--) { l[k] = +(/(\d) of 6/.exec(document.getElementById('where').textContent) || [])[1] || 0; if (!k) return l; b.click(); } }), last = all.length - 1;
+      const start = k => { while (k && all[k - 1] === all[k]) k--; return k; }, one = start(last); let two = one ? start(one - 1) : 0; if (two && !all[two]) two = start(two - 1); for (let k = 0; k < last; k++) await next(q); await q.waitForTimeout(2200);
+      const tap = () => q.evaluate(() => { const b = [...document.querySelectorAll('#bar button')].find(e => !/^(back|next|pause|fast|skip)$/.test(e.id) && !e.disabled); if (b) b.click(); return JSON.parse(localStorage.getItem('beginner-3x3')).at; }), x = await tap(), y = await tap();
+      if (x < one || x > last || all[x] !== all[last] || x > one + 1) wrong.push(`cube ${n}, after changes between the two ways, screen ${last} in step ${all[last]}: it goes to screen ${x} in step ${all[x]}, this step starts at ${one}`); else if (one && (y >= one || y < two)) wrong.push(`cube ${n}: the second press goes to screen ${y}, the step before starts at ${two}`);
+    })); if (wrong.length) return [false, wrong.slice(0, 3).join('; ')];
+    for (const [w, h] of [[390, 664], [360, 640], [320, 568]]) for (const he of [false, true]) {
+      const q = await page(); await q.setViewportSize({ width: w, height: h }); if (he) { await q.click('#lang'); await q.waitForTimeout(300); } await ready(q, 5); await next(q);
+      const r = await q.evaluate(() => { const l = [...document.querySelectorAll('#bar button')].map(e => e.getBoundingClientRect()).filter(b => b.width > 0), top = Math.min(...l.map(b => b.top)); return { many: l.length, rows: l.some(b => b.top - top > 8), small: Math.round(Math.min(...l.map(b => Math.min(b.width, b.height)))), seen: l.every(b => b.left >= 0 && b.right <= innerWidth && b.bottom <= innerHeight), cut: [...document.querySelectorAll('#bar button')].some(e => e.scrollWidth > e.clientWidth + 1) }; });
+      if (r.many !== 5 || r.rows || r.small < 40 || !r.seen || r.cut) wrong.push(`${w} px${he ? ', Hebrew' : ''}: ${r.many} buttons${r.rows ? ', not in one row' : ''}, the smallest ${r.small} px${r.seen ? '' : ', not all on the screen'}${r.cut ? ', a word is cut' : ''}`);
+    }
+    if (wrong.length) return [false, wrong.join('; ')];
+    return [!p.errors.length, `the steps it goes to: ${way.join(', ')}; five buttons in one row on three phones, in both languages`];
+  } },
+  40: { says: 'all ways to start a cube in one row', test: async ({ page }) => {      // take a photo, add photos, scramble, a ready cube: one row, one look, on the screen without scrolling, also with photos there; and each still works
+    const wrong = [], look = p => p.evaluate(() => {
+      const find = { 'Take a photo': '#shot', 'Add photos': '#files', Scramble: '#scramble', 'Ready cube': '#choose' }, l = Object.entries(find).map(([name, q]) => { let e = document.querySelector(q); if (e && e.matches('input')) e = e.closest('label') || document.querySelector(`label[for="${e.id}"]`); return { name, e, r: e && e.getBoundingClientRect() }; });
+      const none = l.filter(x => !x.e || !x.r.width).map(x => x.name); if (none.length) return { bad: `${none.join(', ')}: not there` }; const all = f => l.map(f), far = v => Math.max(...v) - Math.min(...v), style = e => { const c = getComputedStyle(e); return [c.backgroundColor, c.color, c.borderRadius, c.fontSize].join(); };
+      const cut = l.filter(x => { const t = document.createRange(); t.selectNodeContents(x.e); return x.e.scrollWidth > x.e.clientWidth + 1 || x.e.scrollHeight > x.e.clientHeight + 1 || [...t.getClientRects()].some(b => b.width > 2 && (b.left < x.r.left - 1 || b.right > x.r.right + 1)); }).map(x => x.name);
+      const bad = [far(all(x => x.r.top)) > 4 && 'not in one row', far(all(x => x.r.height)) > 3 && 'not equally high', far(all(x => x.r.width)) > 12 && 'not equally wide', new Set(all(x => style(x.e))).size > 1 && 'not the same look', Math.min(...all(x => x.r.height)) < 44 && 'too low for a finger', cut.length && `cut: ${cut.join(', ')}`, l.some(x => x.r.bottom + scrollY > innerHeight || x.r.left < 0 || x.r.right > innerWidth) && 'not on the screen without scrolling'].filter(Boolean).join(', ');
+      return { bad, top: Math.round(l[0].r.top + scrollY) }; });
+    await Promise.all([[390, 664], [360, 640], [320, 568]].flatMap(([w, h]) => [false, true].map(async he => {
+      const p = await page(); await p.setViewportSize({ width: w, height: h }); if (he) { await p.click('#lang'); await p.waitForTimeout(300); } const r = await look(p), at = `${w} px${he ? ', Hebrew' : ''}`; if (r.bad) { wrong.push(`${at}: ${r.bad}`); return; }
+      if (w === 390 && !he) { await p.setInputFiles('#files', (await photosOf(p, await facesOf(p, 5))).slice(0, 5)); await p.waitForFunction(() => document.querySelectorAll('#thumbs button').length === 5 && !/^Reading/.test(document.getElementById('problem').textContent), null, { timeout: 60000 }); const now = await look(p); if (now.bad || Math.abs(now.top - r.top) > 8) wrong.push(`with five photos: ${now.bad || 'the row has moved'}`); }
+      if (p.errors.length) wrong.push(p.errors[0]);
+    })));
+    if (wrong.length) return [false, wrong.sort().slice(0, 3).join('; ')];
+    const p = await page(), seen = q => p.locator(q).isVisible(); await p.click('#scramble'); const mix = await seen('#mix'); await p.click('#mixBack'); await p.click('#choose'); await p.waitForSelector('#list button'); await p.click('#bankBack'); const [open] = await Promise.all([p.waitForEvent('filechooser', { timeout: 5000 }).catch(() => null), p.locator('label:has(#files)').click()]);
+    return [mix && !!open && !p.errors.length, `one row, one look, on three phones, in both languages, also with five photos; ${mix && open ? 'each opens its page' : 'a button does not work'}`];
+  } },
+  43: { says: 'delete a cube in "My cubes" with a trash icon', test: async ({ page }) => {      // a trash in the row of every cube, with a name or without; it deletes this one and no other, also after a reload; the last one gone: the empty list
+    const p = await page(), home = async (p, he) => { await p.click('#restart'); await p.click('#mine'); await p.waitForSelector('#library:not([hidden])'); await p.waitForTimeout(150); }, names = p => p.locator('#mineList .pick b').allTextContents();
+    const two = async p => { await ready(p, 5); await home(p); await p.locator('#mineList .link').first().click(); await p.fill('.naming input', 'Mine'); await p.click('.naming .go'); await p.click('#mineBack'); await ready(p, 1); await home(p); };
+    const look = p => p.evaluate(() => [...document.querySelectorAll('#mineList > *')].map(row => {
+      const say = b => `${b.getAttribute('aria-label') || ''} ${b.title} ${b.textContent}`, b = [...row.querySelectorAll('button')].find(b => !b.matches('.pick') && /delete|remove|למחוק|מחיקה|מחק|להסיר/i.test(say(b))), name = row.querySelector('.pick b').textContent; if (!b) return `"${name}": no trash in its row`;
+      const r = b.getBoundingClientRect(), c = row.querySelector('.pick').getBoundingClientRect(), mid = (r.top + r.bottom) / 2; return !b.querySelector('svg') && !b.textContent.includes('🗑') ? `"${name}": no icon` : Math.min(r.width, r.height) < 43.5 ? `"${name}": the trash is ${Math.round(Math.min(r.width, r.height))} px small` : mid < c.top || mid > c.bottom ? `"${name}": not in the same row` : r.left < 0 || r.right > innerWidth ? `"${name}": not on the screen` : ''; }).filter(Boolean));
+    await two(p); if ((await names(p)).length !== 2) return [false, `two cubes, and the list shows ${await names(p)}`]; const wrong = await look(p); if (wrong.length) return [false, wrong.join('; ')];
+    await Promise.all([false, true].map(async he => { const q = await page(); await q.setViewportSize({ width: 320, height: 568 }); await two(q); if (he) { await q.click('#mineBack'); await q.click('#lang'); await q.waitForTimeout(300); await q.click('#mine'); await q.waitForTimeout(300); } wrong.push(...(await look(q)).map(t => `320 px${he ? ', Hebrew' : ''}: ${t}`)); }));
+    if (wrong.length) return [false, wrong.join('; ')];
+    const away = async name => { const row = p.locator('#mineList > *').filter({ hasText: name }).first(); await row.evaluate(r => [...r.querySelectorAll('button')].find(b => !b.matches('.pick') && /delete|remove/i.test(`${b.getAttribute('aria-label') || ''} ${b.title} ${b.textContent}`)).click()); await p.waitForTimeout(200);
+      const asked = await p.evaluate(() => { const b = [...document.querySelectorAll('#library button, dialog button')].find(b => b.getBoundingClientRect().width && /^(yes|delete it|delete$|remove it)/i.test(b.textContent.trim())); if (b) b.click(); return !!b; }); await p.waitForTimeout(250); return asked; };
+    const asked = await away('Mine'); let now = await names(p); if (now.length !== 1 || /Mine/.test(now[0])) return [false, `"Mine" deleted, and the list shows: ${now.join(', ') || 'nothing'}`];
+    await away(now[0]); now = await names(p); const none = () => p.locator('#mineNone').isVisible(); if (now.length || !(await none())) return [false, `both deleted, and the list shows: ${now.join(', ') || 'no words about the empty list'}`];
+    await p.goto(p.url().split('#')[0]); await p.waitForTimeout(400); await p.click('#mine'); await p.waitForTimeout(300); now = await names(p); return [!now.length && await none() && !p.errors.length, now.length ? `opened again, and ${now.join(', ')} is back` : `a trash in the row of each cube, with a name or without${asked ? ', it asks once' : ''}; the empty list says so, also when opened again`];
+  } },
+  45: { says: 'the buttons are gone right after an update', test: async ({ page }) => {      // a phone that still has the old style file: asked for by its bare name it gets an old one; the buttons of the first screen are there all the same, light and dark
+    const wrong = []; await Promise.all(['light', 'dark'].map(async colorScheme => {
+      const p = await page('', { ...devices['iPhone 13'], colorScheme }); const url = LIVE_OR(p); let old = 0; await p.route(u => /\/app\.css$/.test(u.href), r => (/no-cache|no-store|max-age=0/.test(r.request().headers()['cache-control'] || '') ? r.continue() : (old++, r.fulfill({ contentType: 'text/css', body: 'button { min-height: 48px; }' })))); await p.goto('about:blank'); await p.goto(url); await p.waitForTimeout(2500);
+      const bad = await p.evaluate(() => ['#shot', '#files', '#scramble', '#choose', '#mine'].filter(q => { let e = document.querySelector(q); if (e && e.matches('input')) e = e.closest('label'); const r = e && e.getBoundingClientRect(); return !r || r.width < 40 || r.height < 30 || r.height > 130 || r.bottom > innerHeight; }));
+      if (bad.length) wrong.push(`${colorScheme}: with the style file of the version before, ${bad.join(', ')} ${bad.length > 1 ? 'are' : 'is'} not to be seen`); if (p.errors.length) wrong.push(p.errors[0]); }));
+    return [!wrong.length, wrong.length ? wrong.join('; ') : 'an old style file is never used for the new page, light and dark'];
+  } },
+  46: { says: 'another cube deletes the last cube', test: async ({ page }) => {      // a scrambled cube, a ready one, one from an address: all of them stay in "My cubes"; the same cube again is not a second row
+    const p = await page(), rows = async () => { await p.click('#mine'); await p.waitForSelector('#library:not([hidden])'); await p.waitForTimeout(150); const n = await p.locator('#mineList .pick').count(); await p.click('#mineBack'); return n; }, home = () => p.click('#restart'), url = LIVE_OR(p);
+    await p.click('#scramble'); await p.click('#mixGo'); await next(p); await next(p); await home(); const got = [await rows()]; await ready(p, 5); await next(p); await home(); got.push(await rows());
+    const hash = await (async () => { const q = await page(); await ready(q, 1); await next(q); return q.evaluate(() => location.hash); })(); await p.goto('about:blank'); await p.goto(url + hash); await p.waitForSelector('#guide:not([hidden])'); await home(); got.push(await rows()); await ready(p, 5); await next(p); await home(); got.push(await rows());
+    return [got.join() === '1,2,3,3' && !p.errors.length, `the cubes in the list after a scrambled one, a ready one, one from an address, and the ready one again: ${got.join(', ')}${got.join() === '1,2,3,3' ? '' : ', and it should be 1, 2, 3, 3'}`];
+  } },
+};
+
+(async () => {
+  const site = await open(address); let made = null, bad = 0; const result = {}, steps = () => (made = made || site.page().then(p => p.evaluate(allSteps)));
+  await Promise.all(Object.entries(TESTS).filter(([n]) => !only.length || only.includes(n)).map(async ([n, t]) => { try { result[n] = await t.test({ steps, page: site.page }); } catch (e) { bad++; result[n] = [false, 'THE TEST ITSELF FAILED: ' + e.message.split('\n')[0]]; } }));
+  await site.close(); console.log(site.url);
+  for (const [n, [is, what]] of Object.entries(result)) console.log(`${is ? 'FIXED' : 'OPEN '}  ${n}. ${TESTS[n].says}: ${what}`);
+  if (github) {
+    const all = api(`issues?state=all&creator=${BOAZ}&per_page=100`).filter(i => !i.pull_request), has = (i, l) => i.labels.some(x => x.name === l), wrong = t => { bad++; console.log(t); };
+    for (const i of all.filter(i => !has(i, i.title.split(':')[0].replace(/^All/, 'all')))) console.log(`NO TOPIC  #${i.number} ${i.title}: the title starts with a topic and a colon, and the label has the same name`);
+    for (const { number: n, title, state, labels, comments, ...i } of all.filter(i => (has(i, TOPIC) || i.title.startsWith(TOPIC + ':')) && (!only.length || only.includes(String(i.number))))) {
+      const status = labels.map(l => l.name).filter(l => STATUS.includes(l)); if (state === 'open' && status.length !== 1) wrong(`NO STATUS  #${n} ${title}: ${status.length ? `it has ${status.join(' and ')}, only one can be true` : `give it one of: ${STATUS.join(', ')}`}`);
+      const t = TESTS[n], done = state === 'closed' || labels.some(l => l.name === LIVE), said = comments ? api(`issues/${n}/comments?per_page=100`).filter(c => c.user.login === BOAZ).pop() : null;
+      if (said && state === 'open' && !/Generated by \[Claude Code\]/.test(said.body)) console.log(`READ  #${n}: Boaz wrote last: ${said.body.replace(/\s+/g, ' ').slice(0, 200)}`);
+      if (!t) { if (i.state_reason !== 'not_planned') wrong(`NO TEST  #${n} ${title}`); continue; }
+      if (title !== `${TOPIC}: ${t.says}`) wrong(`CHANGED  #${n} ${title}: does its test still fit?`);
+      if (done && !result[n][0] && i.state_reason !== 'not_planned') wrong(`NOT TRUE  #${n} is ${state === 'closed' ? 'closed' : `"${LIVE}"`}, and it isn't fixed`);
+      if (!done && result[n][0]) console.log(`TO MARK  #${n}: fixed; give it the label "${LIVE}"${address ? '' : ' when it is on the site'}`);
+    }
+    for (const n of Object.keys(TESTS)) if (!all.some(i => i.number === +n)) wrong(`GONE  #${n} is not on GitHub`);
+  }
+  process.exit(bad ? 1 : 0);
+})().catch(e => { console.error(e); process.exit(2); });

@@ -16,12 +16,12 @@ export function pieceIn(cols) {
 }
 const odd = to => { const seen = new Set(); let n = 0; for (const a of Object.keys(to)) for (let b = +a, first = true; !seen.has(b); b = to[b]) { seen.add(b); if (!first) n++; first = false; } return n % 2; };
 
-/** {ok} or {ok: false, why, squares} */
+/** {ok} or {ok: false, why, squares}; count: a colour is there too often; unsolvable: all pieces are real ones */
 export function legal(colours) {
   const count = {};
   for (const id of CELLS) count[colours[id]] = (count[colours[id]] || 0) + 1;
   const many = Object.keys(NAMES).filter(c => (count[c] || 0) > 9), few = Object.keys(NAMES).filter(c => (count[c] || 0) < 9);
-  if (many.length) return { ok: false, why: `There ${count[many[0]] === 1 ? 'is' : 'are'} ${count[many[0]]} ${NAMES[many[0]]} squares and only ${count[few[0]] || 0} ${NAMES[few[0]]} ones. Each colour must be there 9 times.`, squares: CELLS.filter(id => many.includes(colours[id]) && id[1] + id[2] !== '22') };
+  if (many.length) return { ok: false, count: true, why: `There ${count[many[0]] === 1 ? 'is' : 'are'} ${count[many[0]]} ${NAMES[many[0]]} squares and only ${count[few[0]] || 0} ${NAMES[few[0]]} ones. Each colour must be there 9 times.`, squares: CELLS.filter(id => many.includes(colours[id]) && id[1] + id[2] !== '22') };
   const at = SPOTS.map(p => pieceIn(p.map(id => colours[id]))), say = p => p.map(id => NAMES[colours[id]]).join('-'), kind = p => (p.length === 3 ? 'corner' : 'edge');
   const none = SPOTS.filter((_, i) => !at[i]);
   if (none.length) return { ok: false, why: `No cube has a ${say(none[0])} ${kind(none[0])}.`, squares: none.flat() };

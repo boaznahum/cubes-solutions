@@ -89,9 +89,11 @@ def referee(step, was, now, hit, way, again=False):
     return "an unknown case: " + case
 
 
-def simple_rules(step, moves, rule):
-    """Boaz's three rules (2026-12-25), whatever the page says: his moves for the cross, one swap, one corner sequence."""
+def simple_rules(step, moves, rule, way):
+    """Boaz's rules (2026-12-25), whatever the page says: his moves for the cross, one swap, one corner sequence; Beginner: a white corner is taken down only at the front right."""
     text = " ".join(moves)
+    if rule["case"] == "corner-out" and way == "simple":
+        return "" if text == "R' D' R" else "a corner is taken down with " + text
     if step == "cross":
         white, place = rule.get("shows", " ")[-1], rule["at"]
         ok = {" ".join(x for x in (t, M.CROSS_OUT, M.inverse(t)) if x) for t in ("", "U", "U2", "U'")} if rule["case"] == "cross-out" else {M.CROSS_CASES.get((place, white))}
@@ -134,7 +136,7 @@ def solve(bot, st, way):
             now, turns = M.run(" ".join(moves), st), turns + len(moves)
             if hit["do"] == "case":
                 r = hit["rule"]
-                bad = referee(step, st, now, hit, way, rounds > 0) or simple_rules(step, moves, r)
+                bad = referee(step, st, now, hit, way, rounds > 0) or simple_rules(step, moves, r, way)
                 used.append(" ".join([r["case"], r.get("at", ""), r.get("shows", ""), r.get("to", ""), r.get("top", "")]).strip() or r["case"])
                 if bad:
                     return f"{step}: {r['case']}: {bad}", used, turns

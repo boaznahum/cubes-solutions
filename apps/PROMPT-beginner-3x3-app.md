@@ -1,5 +1,7 @@
 # Prompt: the guided app for the beginner 3x3
 
+**History** (2026-12-24). For a new app say only "new app" and the puzzle: the skill `new-app` and [the common page](HOW-TO-MAKE-AN-APP.md) hold everything.
+
 Copy everything below the line into a new Claude session on `boaznahum/cubes-solutions`.
 
 ---

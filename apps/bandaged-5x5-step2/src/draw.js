@@ -1,15 +1,20 @@
 // Draws the cube as the guide does: from the front and right, the hidden faces floating next to it, and the guide's outlines.
 import { CELLS, PLACE, SPIN, moved, pieceOf, spec } from './cube.js';
+import { isPale } from './guide5.js';
+import { pale6 } from './guide6.js';
+import { show } from './words.js';
 
-const HEX = { Y: '#f2d21b', W: '#f4f4f0', B: '#2f7fd0', G: '#2fa35f', R: '#d8312c', O: '#f08236' };
+export const HEX = { Y: '#f2d21b', W: '#f4f4f0', B: '#2f7fd0', G: '#2fa35f', R: '#d8312c', O: '#f08236' };
 const MARK = { red: '#e8112d', purple: '#a020f0', cyan: '#00b8e6', orange: '#f5871f' };
+/** A colour that doesn't matter now: mixed with grey, still to be recognized. */
+const PALE = Object.fromEntries(Object.entries(HEX).map(([k, h]) => [k, '#' + [1, 3, 5].map((i, n) => Math.round(parseInt(h.slice(i, i + 2), 16) * .3 + [150, 149, 143][n] * .7).toString(16).padStart(2, '0')).join('')]));
 const FLOAT = { L: [-4.6, 0, 0], B: [0, 0, -4.6], D: [0, -4.6, 0] };     // the hidden faces float this far out
 const C30 = Math.cos(Math.PI / 6), OUT = 4.6, VIEW = [1, 1, 1];
 const AX = [[1, 0, 0], [0, 1, 0], [0, 0, 1]];
 const add = (a, b, k = 1) => a.map((v, i) => v + b[i] * k), dot = (a, b) => a.reduce((s, v, i) => s + v * b[i], 0);
 
 export class Drawing {
-  constructor(canvas) { this.el = canvas; this.g = canvas.getContext('2d'); this.run = 0; }
+  constructor(canvas) { this.el = canvas; this.g = canvas.getContext('2d'); this.run = 0; this.pale = null; }      // pale: guide5.js, guide6.js
 
   size() {
     const w = this.el.clientWidth || 360, r = window.devicePixelRatio || 1, h = w * 1.02;
@@ -31,19 +36,29 @@ export class Drawing {
     const du = half(u), dv = half(v);
     return [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([i, j]) => add(add(c, u, i * du), v, j * dv));
   }
+  /** The square at this point of the canvas (in the page's pixels), or null. */
+  squareAt(x, y) {
+    const k = this.el.width / this.el.clientWidth, P = [x * k, y * k];
+    for (const f of 'FRULBD') for (const id of CELLS) {
+      if (id[0] !== f) continue;
+      const q = this.quad(id, id, .08, FLOAT[f]).map(p => this.at(p));
+      const side = q.map((a, m) => { const b = q[(m + 1) % 4]; return (b[0] - a[0]) * (P[1] - a[1]) - (b[1] - a[1]) * (P[0] - a[0]) > 0; });
+      if (side.every(v => v === side[0])) return id;
+    }
+    return null;
+  }
   face(cube, f, off, turn) {                          // stickers of one face (only those that pass `turn`)
-    const long = {};
-    for (const [a, b] of cube.tiles) for (const x of pieceOf(a)) for (const y of pieceOf(b)) if (x[0] === y[0]) { long[x] = y; long[y] = x; }
+    const long = cube.long(), six = this.pale === 'side' || this.pale === 'white', isGrey = id => (six ? pale6(cube, id, this.pale, long) : isPale(cube, id, this.pale));
     for (const id of CELLS) {
       if (id[0] !== f || (long[id] && long[id] < id)) continue;
       const q = turn ? turn(id) : p => p;
-      if (q) this.poly(this.quad(id, long[id] || id, 0, off).map(q), HEX[cube.colours[id]], '#1f1f1c', .05);
+      if (q) this.poly(this.quad(id, long[id] || id, 0, off).map(q), (isGrey(id) && (!long[id] || isGrey(long[id])) ? PALE : HEX)[cube.colours[id]], '#1f1f1c', .05);
     }
   }
-  /** The outlines of a mark: the tile, and the other square of its edge piece. rot: while a layer turns, for each square where its corners are (null: not seen here). */
-  outline({ place, colour }, rot = () => p => p) {
-    const ids = place.split(' '), pairs = ids[1] ? [ids] : [];
-    if (colour !== 'red') for (const x of pieceOf(ids[0])) if (x !== ids[0]) pairs.push([x, x]);
+  /** The outlines of a mark: the tile (or one square: a centre piece), and the other square of its edge piece. rot: while a layer turns, for each square where its corners are (null: not seen here). only: not the other squares of the piece. */
+  outline({ place, colour, only }, rot = () => p => p) {
+    const ids = place.split(' '), pairs = [[ids[0], ids[1] || ids[0]]];
+    if (colour !== 'red' && !only) for (const x of pieceOf(ids[0])) if (x !== ids[0]) pairs.push([x, x]);
     for (const [a, b] of pairs) {
       const q = rot(a), P = q && this.quad(a, b, .03, FLOAT[a[0]]).map(q);
       if (P) { this.poly(P, null, '#fff', .34); this.poly(P, null, MARK[colour], .2); }
@@ -67,7 +82,7 @@ export class Drawing {
     if (!turning) for (const c of ['red', 'purple', 'cyan', 'orange']) for (const m of marks) if (m.colour === c) { g.globalAlpha = m.alpha ?? 1; this.outline(m); g.globalAlpha = 1; }
     const dark = matchMedia('(prefers-color-scheme: dark)').matches;
     g.fillStyle = dark ? '#b9b7ae' : '#6b6a64'; g.font = `${.62 * this.s}px system-ui, sans-serif`; g.textAlign = 'center';
-    for (const [t, p] of [['left', [-7.1, 3.1, -.6]], ['back', [-.6, 3.1, -7.1]], ['front', [-3.7, -4.2, 2.5]], ['right', [2.5, -4.2, -3.7]], ['bottom', [3.2, -7.1, 3.2]]]) g.fillText(t, ...this.at(p));
+    for (const [t, p] of [['left', [-7.1, 3.1, -.6]], ['back', [-.6, 3.1, -7.1]], ['front', [-3.7, -4.2, 2.5]], ['right', [2.5, -4.2, -3.7]], ['bottom', [3.2, -7.1, 3.2]]]) g.fillText(show(t), ...this.at(p));
   }
   /** The cube itself: slabs from the far end to the near end, each a closed box. */
   solid(cube, t, marks = []) {

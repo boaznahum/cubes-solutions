@@ -52,9 +52,9 @@ On `main` with the recorded voice since 2026-12-24, on Boaz's word.
 ## Still to do
 
 - A new sentence needs a new clip: `video-creation-hw-server` makes them from the lines of `voice/sentences.txt`. All clips are also in Google Drive, "Needed by the tools, keep".
-- Try it on Boaz's iPhone, with new photos in other light.
+- New photos of the real cube, in other light.
 - More photo tests with the realistic drawn pictures (`tools/bandaged-5x5/video/real3d.py`).
-- Hebrew. A link from the guide's step 2.
+- Hebrew, voice and subtitles (Boaz, 2026-12-24: "Start with the Hebrew voice and subtitles"). `src/he.js` has the Hebrew of every text, `src/words.js` gives a text in the reader's language. Still to do: use them in `app.js`, `draw.js`, `voice.js` and `index.html`, a button עברית / English, the page from right to left, `voice/he/` with its own list, the tests in Hebrew, the clips (Umbriel) from `video-creation-hw-server`. On the site for everyone since 2026-12-25 (his button: "Show it now"), as text; the clips are still to be made.
 
 ## After it went on the site (Boaz, 2026-12-24)
 

@@ -65,6 +65,12 @@ export class Cube {
   /** colours: {name: 'Y' ...}; tiles: the long tiles, each as two names on the same face, for example ['F12', 'F22'] */
   constructor(colours, tiles) { this.colours = { ...colours }; this.tiles = tiles.map(t => [...t]); }
   copy() { return new Cube(this.colours, this.tiles); }
+  /** Which squares are one long tile, on each face: {name: the other name}. A long tile over an edge or a corner shows on two faces. */
+  long() {
+    const l = {};
+    for (const [a, b] of this.tiles) for (const x of pieceOf(a)) for (const y of pieceOf(b)) if (x[0] === y[0]) { l[x] = y; l[y] = x; }
+    return l;
+  }
 
   /** Would this turn cut a long tile? */
   blocked(move) {
@@ -86,3 +92,9 @@ export class Cube {
   }
 }
 export const UP = [...'FRBL'].flatMap(f => ['2', '4'].map(c => `${f}1${c} ${f}2${c}`));
+// The big 3x3 of step 5: its corners, edge middles and centres, named by their faces. spot('UFR', 'U') = 'U55'
+const SPOT = {}, ofFaces = (faces, face) => [...faces].sort().join('') + face;
+for (const id of CELLS) if (['corner', 'midge', 'centre'].includes(kind(id))) SPOT[ofFaces(pieceOf(id).map(x => x[0]), id[0])] = id;
+export const spot = (at, face) => SPOT[ofFaces(at, face)];
+/** Is this square one of the big 3x3's? */
+export const big = id => ['corner', 'midge', 'centre'].includes(kind(id));

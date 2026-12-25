@@ -1,0 +1,7 @@
+// Pictures of a case and of its moves in Hebrew, for the eye.   NODE_PATH=$(npm root -g) node test/hebrew_shots.cjs URL OUTDIR
+const { chromium } = require('playwright');
+(async () => { const [url, out] = process.argv.slice(2), b = await chromium.launch(); await Promise.all([['case', 402, 714, 4], ['small', 375, 560, 4], ['wide', 844, 390, 4], ['moves', 402, 714, 1]].map(async ([name, width, height, i]) => {
+  const p = await b.newPage({ viewport: { width, height }, deviceScaleFactor: 2 }); await p.goto(url + '?lang=he'); await p.waitForSelector('html.ready'); await p.click('#choose'); await p.locator('#list button').nth(i).click();
+  if (name === 'moves') await p.click('[data-way=quick]');
+  await p.evaluate(async moves => { const $ = x => document.getElementById(x); for (let k = 0; k < 6000; k++) { if (moves ? $('title').className === 'big' : [...document.querySelectorAll('#lines li button')].length > 1) return; if (!$('next').disabled) $('next').click(); else if ($('pause').dataset.en === 'Pause') $('pause').click(); await new Promise(r => setTimeout(r, 5)); } }, name === 'moves');
+  if (name !== 'moves') { if (await p.evaluate(() => document.getElementById('pause').dataset.en) === 'Go on') await p.click('#pause'); await p.waitForFunction(() => document.querySelectorAll('#lines li:not([hidden]) button').length > 1, null, { timeout: 40000 }); } await p.waitForTimeout(300); await p.screenshot({ path: `${out}/he-${name}.png` }); })); await b.close(); })().catch(e => { console.error(e.message); process.exit(1); });

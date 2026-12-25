@@ -68,6 +68,9 @@ The 3x3's `make_real_pc.py` takes the sound from `sound/`, `full.py` needs the f
 
 - NVIDIA RTX 5060, 8 GB. RAM 31 GB, 20 GB free with no drawing running (about 5.6 GB free while the 5x5 was drawn). D: 418 GB free.
 - Windows draws the cubes with the card; WSL `Ubuntu-24.04` puts the video together.
+- Never sleeps or hibernates by itself on mains power (Boaz, 2026-12-25; before: sleep after 2 idle hours, hibernate after 3, and then no
+  session could reach the server). The screen still goes off after an hour. Undo: `powercfg /change standby-timeout-ac 120` and
+  `powercfg /change hibernate-timeout-ac 180`.
 - Speed: about 50 pictures a minute for the 5x5; 3 to 5 minutes a part for the 3x3. Step 2 again with all its pictures already
   there: 5 minutes, the short one 4.
 
@@ -121,12 +124,14 @@ For Umbriel set `GOOGLE_TTS_KEY_FILE` too, as for Hebrew below. `make.py` also s
   (`Needed by the tools, keep`). Then send that session the file id (Drive search, about 15 seconds later) and the sha256. All clips so far: `NW\video-output\step2-app-voice\all` (its `sentences.txt` is the list; one zip a batch
   in Drive). Windows is bad at hearing "four": such a clip gets a second hearing among the few
   sentences with the same end. If it still fails, the script makes new, slightly slower takes by itself. `CLIP_SPEED=0.9` before `bash` makes the whole batch calmer. `REPLACE=1` makes new takes of clips that exist (the old ones go to `all/old`), and `FILE.m4a|words|4.1` asks for about 4.1 seconds of speech. The app's session puts them in git and on the site when Boaz says so; the server doesn't.
-  **Beginner 3x3 app** (session "Beginner 3x3 app"): the same, with `APP_VOICE=beginner-3x3-app-voice` before `bash`: its own folder `NW\video-output\beginner-3x3-app-voice`, 165 clips so far
-  (2026-12-25). A line marked "unusual" with a peak above 32000 is clipped: make it again with `CLIP_SPEED=0.97`. Any other app: another folder name. The last lines must say "N of N as wanted" with the real number of clips.
-- **Hebrew clips for the beginner 3x3 app:** that session's own script, `apps/beginner-3x3/build/voice_he_clips.py` (on its branch until it is merged), environment as for the Hebrew voice. It needs the whole
+  **Beginner 3x3 app** (session "Beginner 3x3 app"): the same, with `APP_VOICE=beginner-3x3-app-voice` before `bash`: its own folder `NW\video-output\beginner-3x3-app-voice`, 389 clips so far
+  (2026-12-25; 200 clips took 13 minutes: run it in the background). A line marked "unusual" with a peak above 32000 is clipped: make it again with `CLIP_SPEED=0.97`. Any other app: another folder name. The last lines must say "N of N as wanted" with the real number of clips.
+- **Hebrew clips for the step 2 app:** the same script; folder `NW\video-output\step2-app-voice-he`; samples for Boaz's ear in Drive, `Temp, not for YouTube\Hebrew voice samples\Step 2 app, sample 1` (2026-12-25).
+- **Hebrew clips for the beginner 3x3 app:** that session's own script, `apps/beginner-3x3/build/voice_he_clips.py` (on `main`; new lists are on its branch), environment as for the Hebrew voice. It needs the whole
   repository: unpack the commit it names (`git -c core.autocrlf=false archive COMMIT | tar -x -C SCRATCH`), read the script, run it. Output: `NW\video-output\beginner-3x3-app-voice-he` (2026-12-25: a sample in three spellings;
-  Boaz, as told by that session: a few vowel points is best, all of them "sound awful"; then all 165 clips, in `all`, made in under 10 minutes).
+  Boaz, as told by that session: a few vowel points is best, all of them "sound awful"; then 165 clips, in `all`, 200 more, in `start-colours`, and 24, in `place-first`, made in under 10 minutes).
   A Hebrew clip of a wanted length: `tools/bandaged-5x5/video/voice_he_near.py` with `FILE.m4a|words|seconds` (up to 12 takes). In Hebrew the pace jumps from take to take, whatever the speed.
+  Which new Hebrew clips are too fast: `voice_he_pace.py` in the same folder (`NW\video-output\beginner-3x3-app-voice-he\log-all.txt` is the usual pace); its output is the list for `voice_he_near.py`.
 - The Google key is only in that file: not in git, not in Drive. **Never print it or read it into a chat.** To save a new one, open a window for Boaz with
   [`save-google-key.ps1`](save-google-key.ps1) (its first lines say how); Boaz pastes the key there and sees only stars.
 - **How much was used:** `gcloud` (installed 2026-12-24, Boaz signed in: `%LOCALAPPDATA%\Google\Cloud SDK\google-cloud-sdk\bin\gcloud.cmd`) gives a token for the Monitoring

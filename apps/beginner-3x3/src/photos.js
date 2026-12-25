@@ -1,18 +1,13 @@
 // A photo of one face -> where the face is, and the colour of its 9 squares. (From the bandaged 5x5 app, made for a 3x3.)
 // No library, no AI, nothing leaves the phone. An image is {data, w, h}: RGBA, as from a canvas.
-// The face is found by its black body: a net of black lines, one connected dark shape, with a bright square in every hole.
+// The face is found by its black body: a net of black lines, one connected dark shape, with a bright square in every hole. A cube without stickers: tiles.js.
+
+import { fourSides, hullOf, inOrder, onto } from './shape.js';
+import { SURE as FLAT, findTiles } from './tiles.js';
+export { onto };
 
 const median = a => a.slice().sort((x, y) => x - y)[a.length >> 1];
 const mean = a => a.reduce((s, v) => s + v, 0) / a.length;
-
-/** The place of (u, v), each 0..1 across the face, in the photo. q = corners: top left, top right, bottom right, bottom left. */
-export function onto(q, u, v) {
-  const [a, b, c, d] = q, x1 = b[0] - c[0], x2 = d[0] - c[0], x3 = a[0] - b[0] + c[0] - d[0];
-  const y1 = b[1] - c[1], y2 = d[1] - c[1], y3 = a[1] - b[1] + c[1] - d[1];
-  const k = x1 * y2 - x2 * y1, g = (x3 * y2 - x2 * y3) / k, h = (x1 * y3 - x3 * y1) / k, w = g * u + h * v + 1;
-  return [((b[0] - a[0] + g * b[0]) * u + (d[0] - a[0] + h * d[0]) * v + a[0]) / w,
-    ((b[1] - a[1] + g * b[1]) * u + (d[1] - a[1] + h * d[1]) * v + a[1]) / w];
-}
 
 /** Brightness (the strongest of red, green, blue) of a small copy of the photo: black stays dark, every colour is bright. */
 function bright({ data, w, h }) {
@@ -23,44 +18,6 @@ function bright({ data, w, h }) {
     v[y * W + x] = Math.max(...s) / step / step;
   }
   return { v, W, H, step };
-}
-
-function hullOf(P) {
-  P.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
-  const turn = (a, b, c) => (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
-  const half = l => { const o = []; for (const p of l) { while (o.length > 1 && turn(o[o.length - 2], o[o.length - 1], p) <= 0) o.pop(); o.push(p); } o.pop(); return o; };
-  return [...half(P), ...half(P.slice().reverse())];
-}
-
-/** The 4 corners round a shape: sides are taken away, the cheapest first, until 4 are left. */
-function fourSides(hull) {
-  const area2 = (a, b, c) => Math.abs((b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]));
-  hull = hull.slice();
-  while (hull.length > 4) {
-    let best = [1e9, -1, null];
-    hull.forEach((b, i) => {
-      const n = hull.length, a = hull[(i + n - 1) % n], c = hull[(i + 1) % n], d = hull[(i + 2) % n];
-      const r = [b[0] - a[0], b[1] - a[1]], s = [c[0] - d[0], c[1] - d[1]], k = r[0] * s[1] - r[1] * s[0];
-      if (Math.abs(k) < 1e-9) return;
-      const t = ((d[0] - a[0]) * s[1] - (d[1] - a[1]) * s[0]) / k, u = ((d[0] - a[0]) * r[1] - (d[1] - a[1]) * r[0]) / k;
-      if (t < 1 || u < 1) return;
-      const m = [a[0] + t * r[0], a[1] + t * r[1]], g = area2(b, m, c);
-      if (g < best[0]) best = [g, i, m];
-    });
-    if (best[1] < 0) return null;
-    const j = (best[1] + 1) % hull.length;
-    hull[best[1]] = best[2];
-    hull.splice(j, 1);
-  }
-  return hull.length === 4 ? hull : null;
-}
-
-/** Corners in the order top left, top right, bottom right, bottom left, as the photo shows them. */
-function inOrder(q) {
-  const m = [mean(q.map(p => p[0])), mean(q.map(p => p[1]))];
-  const s = q.slice().sort((a, b) => Math.atan2(a[1] - m[1], a[0] - m[0]) - Math.atan2(b[1] - m[1], b[0] - m[0]));
-  const first = s.reduce((k, p, i) => (p[0] + p[1] < s[k][0] + s[k][1] ? i : k), 0);
-  return [0, 1, 2, 3].map(i => s[(first + i) % 4]);
 }
 
 /** Dark connected shapes big enough to be the cube's black net, as first guesses of the 4 corners. */
@@ -135,15 +92,15 @@ const WAYS = (() => {
 })();
 
 /** Moves the corners a little, as long as the net fits better. */
-function settle(b, q) {
-  let best = fit(b, q);
+function settle(fits, q) {
+  let best = fits(q);
   const size = Math.sqrt(Math.abs((q[2][0] - q[0][0]) * (q[3][1] - q[1][1]) - (q[3][0] - q[1][0]) * (q[2][1] - q[0][1])) / 2);
   for (let d = size * .07; d > size * .003; d /= 1.8) for (let n = 0, go = true; go && n < 14; n++) {
     go = false;
     for (const way of WAYS) for (const s of [d, -d]) {
       const t = q.map(p => [...p]);
       for (const [k, x, y] of way) { t[k][0] += x * s; t[k][1] += y * s; }
-      const f = fit(b, t);
+      const f = fits(t);
       if (f > best + 1e-4) { best = f; q = t; go = true; }
     }
   }
@@ -159,7 +116,9 @@ const flat = q => { const d = (a, b) => Math.hypot(q[a][0] - q[b][0], q[a][1] - 
 export function findFace(img, near) {
   const b = bright(img), s = b.step;
   const [first, more] = near ? [[near.map(p => [p[0] / s, p[1] / s])], []] : guesses(b);
-  const done = q => { const [t, f] = settle(b, q); return [t, f - (near ? 0 : flat(t))]; }, tries = first.map(done);
+  const done = q => { const [t, f] = settle(p => fit(b, p), q); return [t, f - (near ? 0 : flat(t))]; }, tries = first.map(done);
+  // no net of black lines? Then perhaps a cube without stickers
+  if (!tries.some(t => t[1] > SURE)) { const t = findTiles(img, settle, near); if (t && t.fit > FLAT) return { q: t.q, sure: true, fit: t.fit, plain: true }; }
   // the best few of the rougher guesses, only when the first ones fail
   if (!near && !tries.some(t => t[1] > SURE)) tries.push(...more.map(q => [q, fit(b, q)]).sort((x, y) => y[1] - x[1]).slice(0, 8).map(([q]) => done(q)));
   if (!near && !tries.some(t => t[1] > SURE)) for (const k of [.9, .7, .55, .42]) for (const [dx, dy] of [[0, 0], [.1, 0], [-.1, 0], [0, .12], [0, -.12]]) for (const a of [0, .3, -.3]) {

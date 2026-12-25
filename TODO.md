@@ -20,7 +20,7 @@ Checked 2026-12-23 against the rules (now in `HOW-TO-MAKE-A-GUIDE.md`) and Boaz'
 - [ ] Step 3 opens with how to read the pictures; the goal must come first.
 - [ ] Step 6: no "Matters / Doesn't matter" and no goal picture of its own (6a, 6b and 6c have theirs).
 - [ ] 6b part 2: no goal, no goal picture.
-- [ ] Cheat sheet: the colour one is 4 pages, first version, waits for Boaz's review. The black-and-white one is one page, steps 2, 3, 4 and 6.
+- [ ] Cheat sheet: the colour one is 4 pages, first version, waits for Boaz's review. The black-and-white one is two pages, steps 2, 3, 4 and 6.
 - [ ] Not tried on Boaz's cube yet: see "Open issues" in its README.
 - [ ] The new videos (step 2, the full video, step 2 cases advanced 1) were made on 2026-12-24. When Boaz gives their YouTube links: put them on the page and take off the note `id="step2-video-note"`.
 
@@ -33,6 +33,7 @@ Checked 2026-12-23 against the rules (now in `HOW-TO-MAKE-A-GUIDE.md`) and Boaz'
 ## Some work
 
 ### Beginner 3x3
+- [ ] **The app:** Boaz's comments are the GitHub issues with the label [`3x3 app`](https://github.com/boaznahum/cubes-solutions/issues?q=label%3A%223x3+app%22). How they work: `HOW-TO-MAKE-A-GUIDE.md`, section 1.
 - [ ] **Step 1 is new (2026-12-25, Boaz's own way for the white cross, no `E`).** Step 5 has one sequence only, twice for the other way round. Still the old way: the videos (story and quick solve, step 1, step 5, full). The app follows the rules since 2026-12-25, on its branch.
 - [ ] "Matters / Doesn't matter" in every step (only step 1 has it).
 - [ ] A goal picture inside each step and in 4a and 4b (step 1 has one). Now one picture at the top shows all steps, and step 5 has no goal of its own there.

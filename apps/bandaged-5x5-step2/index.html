@@ -3,23 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bandaged 5x5, step 2: guided</title>
-<meta name="description" content="Photograph your bandaged 5x5 and be guided through step 2, move by move, with voice and pictures.">
+<title>Bandaged 5x5, steps 2 to 6: guided</title>
+<meta name="description" content="Photograph your bandaged 5x5 and be guided through steps 2 to 6, move by move, with voice and pictures.">
 <link rel="icon" href="../../guides/bandaged-5x5/img/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../guides/assets/style.css">
-<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="app.css?v=de326e30">
+<script>
+// Hebrew is known before anything is drawn. The button עברית / English changes it, and the choice is kept; ?lang=he opens the page in Hebrew
+{ let l = new URLSearchParams(location.search).get('lang'); try { l = l || localStorage.getItem('bandaged-step2-lang'); } catch { /* private window */ } if (l === 'he') { document.documentElement.lang = 'he'; document.documentElement.dir = 'rtl'; } }
+</script>
 </head>
 <body>
 <main>
-  <div class="crumb"><a href="../../guides/bandaged-5x5/#step2">← The guide<span id="guideStep">, step 2</span></a><span id="tools" hidden><button class="link" id="lostBtn">I'm lost</button><button class="link" id="again">Start again</button><button class="link" id="restart">New cube</button></span></div>
-  <h1 id="name">Bandaged 5x5, step 2: guided</h1>
+  <div class="crumb"><a href="../../guides/bandaged-5x5/#step2">← The guide<span id="guideStep">, step 2</span></a><span id="tools" hidden><button class="link" id="lostBtn">I'm lost</button><button class="link" id="again">Start again</button><button class="link" id="restart">New cube</button></span><button class="link lang" id="lang" hidden></button></div>
+  <h1 id="name">Bandaged 5x5, steps 2 to 6: guided</h1>
   <p class="notice" id="notice" hidden></p>
 
   <section id="photos">
     <p class="lead">Take six photos, one of each face, in any order and any way round. Then follow the voice.</p>
     <p>The yellow layer must be done (<a href="../../guides/bandaged-5x5/#step1">step 1</a>). Hold the phone straight above each face. The photos stay on your phone.</p>
-    <label class="main-btn">Add photos<input type="file" id="files" accept="image/*" multiple></label>
-    <button id="resume" hidden>Go on with your last cube</button>
+    <div class="row"><label class="main-btn" id="camera">Take a photo<input type="file" id="shot" accept="image/*" capture="environment"></label><label class="main-btn">Add photos<input type="file" id="files" accept="image/*" multiple></label></div>
+    <button id="mine">My cubes</button>
     <div id="thumbs"></div>
     <p id="problem" role="alert"></p>
     <div id="noPhotos"><h2>No cube in your hand?</h2>
@@ -27,6 +31,14 @@
     <button id="choose">Choose a cube</button></div>
   </section>
 
+  <section id="library" hidden>
+    <h2>My cubes</h2>
+    <p id="mineHow">Tap a cube to go on with it.</p>
+    <p class="notice" id="mineLost" hidden>This browser forgets your cubes when you close the page. Allow site data (cookies) for this site to keep them.</p>
+    <p id="mineNone" hidden>No cubes yet. A cube from your photos is kept here, on this phone, and you can give it a name.</p>
+    <div id="mineList"></div>
+    <div class="row"><button id="mineBack">Back</button></div>
+  </section>
   <section id="bank" hidden>
     <h2>Choose a cube</h2>
     <p>Real cubes with the yellow layer done. The numbers are the cases of the guide that each one needs. Blue and grey cases are the harder ones.</p>
@@ -42,8 +54,9 @@
 
   <section id="check" hidden>
     <h2>Is this your cube?</h2>
-    <p>Hold it with the yellow face on top and the blue face in front, and compare the long tiles.</p>
+    <p><span id="hold"></span> <span>Compare it with the picture. Is a square wrong? Tap it.</span></p>
     <canvas id="checkCube" class="cube" role="img" aria-label="Your cube from the front and right, the hidden faces next to it"></canvas>
+    <div id="palette" role="group" aria-label="The right colour" hidden></div>
     <p id="warn" role="alert"></p>
     <div class="row"><button id="no">No, back to the photos</button><button id="yes" class="go">Yes, start</button></div>
   </section>
@@ -60,18 +73,30 @@
 
   <section id="guide" hidden>
     <div id="stage">
-    <div class="ways" role="group" aria-label="How to go"><button data-way="learn">Step by step</button><button data-way="quick">Advanced</button></div>
+    <div id="head"><div class="ways" role="group" aria-label="How to go"><button data-way="learn">Step by step</button><button data-way="quick">Advanced</button></div>
+    <button class="lang" id="lang2"></button><button id="sound"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" aria-hidden="true"><path class="full" d="M3 9.5v5h3.6L12 19V5L6.6 9.5z"/><path class="on" d="M15.2 9a4.2 4.2 0 0 1 0 6M17.8 6.4a8 8 0 0 1 0 11.2"/><path class="off" d="M15.8 9.4l5.2 5.2M21 9.4l-5.2 5.2"/></svg></button></div>
     <p id="where"></p>
     <h2 id="title" aria-live="polite"></h2>
     <p id="subtitle"></p>
     <canvas id="cube" class="cube" role="img" aria-label="Your cube now, from the front and right"></canvas>
     <div id="listbox"><ul id="lines"></ul></div>
-    <nav class="row" id="bar"><button id="back">Back</button><button id="pause">Pause</button><button id="next" class="go">Next</button></nav>
+    <nav class="row" id="bar"><button id="back">Back</button><button id="pause">Pause</button><button id="next" class="go">Next</button><button id="skip" hidden><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M4 5.5v13l7-6.5zM11.5 5.5v13l7-6.5zM19 5.5h2v13h-2z"/></svg></button></nav>
     </div>
     <p class="quiet" id="more"></p>
-    <p class="quiet"><button class="link" id="sound"></button></p>
   </section>
 </main>
-<script type="module" src="src/app.js"></script>
+<script type="module">
+// A browser may keep each file for 10 minutes: after an update a page of new and old files doesn't work. So first ask for the newest of each (one that hasn't changed isn't sent again).
+const text = (f, cache) => fetch(f, { cache }).then(r => { if (!r.ok) throw new Error(f); return r.text(); }), seen = new Set();
+const newest = async f => { if (seen.has(f)) return; seen.add(f); const t = await text(f, 'no-cache'); await Promise.all([...t.matchAll(/ from '\.\/(\w+\.js)'/g)].map(m => newest('src/' + m[1]))); };
+const changed = async f => { const was = await text(f, 'force-cache'); return was !== await text(f, 'no-cache'); };      // this page itself and its looks: they are here already, so open it again
+let tapped = null; const early = e => { tapped = e.target.closest('button') || tapped; }, inputs = [...document.querySelectorAll('#photos input')]; document.addEventListener('click', early);      // a tap before the app has started counts too
+try {
+  const [again] = await Promise.race([Promise.all([Promise.all([changed(location.href.split('#')[0]), changed(document.querySelector('link[href^="app.css"]').href)]).then(l => l.some(Boolean)), newest('src/app.js')]), new Promise((_, no) => setTimeout(no, 6000))]);
+  if (again && !history.state?.again) { history.replaceState({ again: true }, ''); location.reload(); await new Promise(() => {}); }      // once; the app clears this mark
+} catch { /* no connection: go on with what there is */ }
+await import('./src/app.js');
+document.removeEventListener('click', early); const chosen = inputs.find(f => f.files.length); if (chosen) chosen.dispatchEvent(new Event('change')); else tapped?.click();
+</script>
 </body>
 </html>

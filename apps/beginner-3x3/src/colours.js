@@ -14,6 +14,12 @@ export function startOf(cube, way) {
   const g = Object.fromEntries([...ORDER].map(c => [c, grade(cube, c)]));
   return [...ORDER].find(c => g[c] === 2) || [...ORDER].find(c => g[c] === 1) || 'W';
 }
+/** Advanced is chosen, or a solve is opened again, in the middle: is more done of another colour than of this one? Then that colour, else null.
+ *  Only before step 3, and in step 2 only for a whole layer: later the turns of a case break the layer for a moment. */
+export function betterStart(cube, base, stage) {
+  const c = startOf(cube, 'advanced'), g = grade(cube, c);
+  return c !== base && g > grade(cube, base) && (['start', 'cross'].includes(stage) || stage === 'corners' && g === 2) ? c : null;
+}
 /** {to, back}: real colour -> the colour of the guide, and the other way. The start colour is its white; its blue is the first side colour of BRGOWY. */
 const TABLE = {};
 export function table(base) {
