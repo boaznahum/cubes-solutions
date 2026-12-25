@@ -48,6 +48,8 @@ Boaz, 2026-12-25: one common page "with all features", instructions, "issues his
 | Ready cubes, from easy to the hardest, some that start late in the method; together they use every case | yes | yes |
 | "Scramble a cube": the moves to do on a solved cube, and "Another" | yes | todo |
 | "My cubes" with names, there also when the list is empty; the last cube (#5, #20) | yes | yes |
+| Starting another cube, also from a link, never deletes one: the last five without a name stay in "My cubes", newest first, and the newest one from photos also after five others; the same cube again is not a second row (#46, #48) | yes | #48 |
+| An update never leaves the page without its buttons: the looks (CSS) are inside the page, not in a file of their own that a phone may still have from before (#45, #47) | yes | #47 |
 | A trash icon in the row of every cube in "My cubes", with a name or without: it deletes this one, after one question in the row (#42, #43, #44) | yes | #44 |
 | A link back to the guide, and a link to the app at the top of the guide, before the contents (#31) | yes | yes |
 | Hebrew, from right to left; the button עברית / English on the first screen, and עב / EN beside the speaker while solving, on the screen without scrolling. Not behind a secret address: hidden is `blocked`, not live (#4, #17) | yes | #17 |
@@ -228,6 +230,9 @@ Every issue of every app is named on this page; the check says which one is miss
 | #28 | Long names cut on a phone, just at the word that matters | The short name at the top, the whole one in the list |
 | #29, #30 | From anywhere to the next step | The turns that were skipped are not done on the reader's cube: say it. A step with two parts: the button passes both. We put it at the top, small; Boaz: "this is hidden". What the reader taps while solving is in the bar |
 | #31 | The link to the app was far down in the guide | At the top of the guide, with which steps the app does. New steps live: change those words |
+| #45, #47 | "So the last fix broke everything": no buttons on his phone, all of them on every test | A phone keeps files for 10 minutes: test the new page with each old file, one at a time. What a page can't do without is in the page itself |
+| #46, #48 | "My cube was deleted": another cube took the only place | A new thing never takes the place of something that the reader made. Only the trash deletes, or being the oldest of many |
+| #36, again | ⏮ passed over a part, only when the cube began with another colour and the way was changed | Tests started from ready cubes that all begin with white. Try those that begin with another colour too (`test/ways.mjs` of the 3x3 app) |
 
 **What the QA learned:**
 
