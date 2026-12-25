@@ -100,7 +100,7 @@ Each is one sound file, about 130 in all; some 15 exist already in the first app
 3. **The guiding** with ready cubes, subtitles only. 4. **Boaz tries it.**
 5. **Photos,** with his real cube. He sends six photos of it, scrambled; they stay out of git.
 6. **The voice,** when the words are final: `video-creation-hw-server`, in its own folder `beginner-3x3-app-voice`.
-7. **The site,** when he says yes. The marks change the guide's page, so they go live only then too. 8. **Hebrew,** later.
+7. **The site,** when he says yes. The marks change the guide's page, so they go live only then too. 8. **Hebrew** (asked for on 2026-12-25): the page is ready, right to left, with its own voice; `README.md` says how it works.
 
 **From his review, 2026-12-25:** the cube must not change its size or place from step to step (every text line keeps its height; `test/browser.cjs` checks it). The recorded voice, not the phone's, with the voice and pace of the bandaged app: all 155 clips are there (143 new, also in Drive, "Needed by the tools, keep"; `build/voice_order.py` lists what is missing after a change of the words).
 

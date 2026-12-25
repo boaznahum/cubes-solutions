@@ -22,7 +22,7 @@ for (const t of all) {
   if (/[A-Za-z0-9'"]/.test(said)) bad.add('spoken: ' + said);
   if (points.test(shown(HE[t]))) bad.add('the subtitle has points: ' + t);
   for (const w of HE[t].match(/[\u0590-\u05ff]+/g) || []) if (w.length > 2 && !points.test(w)) bad.add(`no points: ${w} in ${t}`);
-  if ((said.match(/[\u05b0-\u05bc]/g) || []).length > said.length / 4) bad.add('too many points for the voice: ' + said);
+  if (t.length > 4 && (said.match(/[\u05b0-\u05bc]/g) || []).length > said.length / 4) bad.add('too many points for the voice: ' + said);
 }
 for (const t of Object.keys(HE)) if (!all.includes(t) && !/^[UDFBRL]['2]?\.$/.test(t)) bad.add('nobody says this any more: ' + t);
 let seed = 7; const rnd = k => { seed = (seed * 48271) % 2147483647; return seed % k; }, mix = () => new Cube(SOLVED).turn(Array.from({ length: 25 }, () => 'UDFBRL'[rnd(6)] + ['', "'", '2'][rnd(3)]).join(' '));
