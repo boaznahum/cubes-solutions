@@ -1,6 +1,6 @@
 // The page: photos -> check -> guiding. Everything runs in the browser.
 import { onto, findFace, readFace } from './photos.js';
-import { assemble, judge, NAMES, turnable, yellowDone } from './assemble.js';
+import { assemble, judge, NAMES, yellowDone } from './assemble.js';
 import { readLater, readPage } from './page.js';
 import { KNOWN, KNOWN34, mark } from './recipe.js';
 import { changed, history, isWay, SAY, script, wayAt } from './guide.js';
@@ -87,12 +87,8 @@ function checked() {
       : !read.unsure ? (mended ? 'Now all squares fit together.' : '') : up ? 'Some small squares were hard to read, and from step 3 on they matter. Compare, and tap the wrong ones.'
         : 'Some small squares were hard to read. Step 2 needs only the long tiles, but step 4 needs every square: compare, and tap the wrong ones.',
     read.odd.length ? 'Orange frames: at least one of these squares is wrong.' : read.unsure && many.length ? `There must be 25 squares of each colour. Now: ${many.map(c => `${read.counts[c]} ${NAMES[c]}`).join(', ')}.` : ''];
-  // the photos can't tell how a face is turned whose whole edge has one colour: the reader compares, and turns it (#53)
-  const ways = open1 ? [] : Object.entries(turnable(read.cube)), face = f => NAMES[read.cube.colours[f + '33']];
-  told.push(...ways.map(([f]) => `The photos can't show how the ${face(f)} face is turned. Compare its middle with your cube.`));
-  $('spin').replaceChildren(...ways.map(([f, cube]) => { const b = document.createElement('button'); put(b, `Turn the ${face(f)} face`); b.onclick = () => change(cube); return b; }));
   $('warn').replaceChildren(...told.filter(Boolean).map(t => { const p = document.createElement('span'); put(p, t); return p; }));
-  $('warn').className = read.unsure || !read.yellow || ways.length ? '' : 'good';
+  $('warn').className = read.unsure || !read.yellow ? '' : 'good';
   put($('hold'), `The yellow face on top, the ${NAMES[read.cube.colours.F33]} face in front.`);
   $('yes').hidden = $('save').hidden = open1;
   const there = !open1 && !!inList(); $('save').querySelector('svg').toggleAttribute('hidden', !there); $('save').setAttribute('aria-label', show(there ? 'Saved' : 'Save')); $('save').title = there ? show('Change the name') : '';

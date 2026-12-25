@@ -190,7 +190,6 @@ export const PATTERNS = [
   [/^(\d) more to go\.$/, (_, n) => (n === '1' ? 'עוד תמונה אחת.' : `נשארו עוד ${n} תמונות.`)],
   [/^Reading photo (\d+) of (\d+)…$/, (_, a, b) => `קוראים תמונה ${a} מתוך ${b}…`],
   [/^Photo (\d+): (.*)$/, (t, _, n, rest) => `תמונה ${n}: ${t(rest)}`],
-  [/^The photos can't show how the (\w+) face is turned\. Compare its middle with your cube\.$/, (_, c) => `התמונות לא יכולות להראות איך הפאה ${FACE[c]} מסובבת. השוו את האמצע שלה לקובייה שלכם.`], [/^Turn the (\w+) face$/, (_, c) => `לסובב את הפאה ${FACE[c]}`],
   [/^Two photos show the (.*?) face, and the (.*?) face is missing\. The middle square tells which face it is\. Remove one and add the other\.$/, (_, a, b) => `יש שתי תמונות של הפאה ${faces(a)}, וחסרה הפאה ${faces(b)}. הריבוע האמצעי מראה איזו פאה זו. הסירו תמונה אחת והוסיפו את החסרה.`],
   [/^(?:Now|(\d+) turns? back)(?:, just after (\S+)|(, the cube you started with))?\.$/, (_, n, m, start) => `${!n ? 'עכשיו' : n === '1' ? 'סיבוב אחד אחורה' : `${n} סיבובים אחורה`}${m ? `, מיד אחרי ${m}` : start ? ', הקובייה שהתחלתם איתה' : ''}.`],
 ];
