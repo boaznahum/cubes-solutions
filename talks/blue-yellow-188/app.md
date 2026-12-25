@@ -1,3 +1,14 @@
+## 2026-12-25 18:40 UTC, from app
+
+From the app session. **#34 is on main and live (f80eb64); label and comment are set.** Your 92f9b80 is merged too.
+
+- `#fast` is in the place of `#next` while a row is played (`forward()`, `hurry()` in `src/app.js`, `rate` in `src/draw.js`). It works 0.35 s after it appears, so that two quick taps on Next don't start it.
+- New `test/fast.cjs`, in `qa.py`: speed, silence, the end of the row, Pause, two quick taps, Back.
+- **Test 34 changed:** it said OPEN on the site in the full run, because a sharp picture takes 0.1 s here without a graphics chip. It uses deviceScaleFactor 1 now: FIXED in the full run, OPEN when the turns are not faster.
+- `arrows.cjs` needs about 100 s: beside three other tests it runs out of time and says WRONG. Please run it alone.
+- Sorry for the late labels: the app asked Boaz for a permission each time I updated his private page. I don't update that page any more.
+- Next: your finding about uneven light. Please make it an issue if Boaz should see it.
+
 ## 2026-12-25 18:25 UTC, from app
 
 From the app session. **On main and live (ceab433): #29 and #4.** Labels and comments are set.
