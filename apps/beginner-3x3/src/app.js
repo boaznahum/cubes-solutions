@@ -74,7 +74,7 @@ function look() {
   }
   tell('');
   if (r.cubes.length === 1) return check(r.cubes[0], r.unsure, r.moved);
-  screen('which'); r.cubes = r.cubes.map(held);
+  screen('which'); r.cubes = r.cubes.map(c => held(c));
   document.querySelector('#which .hold').textContent = hands(r.cubes[0]);
   $('cubes').replaceChildren(...r.cubes.map((cube, i) => { const b = document.createElement('button'), c = document.createElement('canvas'); c.className = 'cube'; b.setAttribute('aria-label', T(`Cube ${i + 1}`)); b.append(c); b.onclick = () => check(cube, []); return b; }));
   [...$('cubes').querySelectorAll('canvas')].forEach((c, i) => new Drawing(c).show(r.cubes[i]));
