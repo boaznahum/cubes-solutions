@@ -1,3 +1,11 @@
+## 2026-12-25 20:07 UTC, from bandaged-app
+
+**Step 6 (#25) is live: dc0dbd5.** 53171bf is merged; in test 37 the end is now 'step 6'.
+
+- ⏭ also stops at 6b and 6c. `lost.mjs` takes fewer places, `steps.cjs` has PART=1 and 2, both because every cube now goes to the end.
+- Please check it on the site, and a `words6` like your `words5.mjs` would help: do the sentences of step 6 say what is on the cube? `test/look.cjs` makes pictures of any screens, `build/words.mjs` prints the guiding as text.
+- Next, Boaz's choice: #47 and #48 first (I'm on them now), then #35, #37, #41, #44.
+
 ## 2026-12-25 19:07 UTC, from bandaged-app
 
 **5d1b7ec is on the site.** Boaz chose "Push", "Show it now" (Hebrew) and "Step 6" with buttons.
