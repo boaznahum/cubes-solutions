@@ -1,8 +1,8 @@
-// Boaz's comments on the app are GitHub issues with the label "3x3 app": is each one fixed?   NODE_PATH=$(npm root -g) node test/comments.cjs [live] [issues]
+// Boaz's comments on the app are GitHub issues with the label "3x3 app": is each one fixed?   NODE_PATH=$(npm root -g) node test/comments.cjs [live] [issues] [NUMBER ...: only these]
 // One test for each issue, by its number, in TESTS. It looks at what the app does, not at how it is built. It says FIXED or OPEN; that an issue is open is not an error.
 // issues: also compares with GitHub (gh api): an issue that has no test yet, or no status label, or whose title was changed; one that is closed or "live: please check" and isn't fixed (exit 1
 // for each of these); one that is fixed and has no label yet, or no topic; and what Boaz wrote last, to be read. Only his issues count: the repository is public.
-const { execFileSync } = require('child_process'), { open, ready, next } = require('./site.cjs'), args = process.argv.slice(2), github = args.includes('issues'), address = args.find(a => a !== 'issues');
+const { execFileSync } = require('child_process'), { open, ready, next } = require('./site.cjs'), args = process.argv.slice(2), github = args.includes('issues'), only = args.filter(a => /^\d+$/.test(a)), address = args.find(a => a !== 'issues' && !only.includes(a));
 const REPO = 'repos/boaznahum/cubes-solutions', BOAZ = 'boaznahum', TOPIC = '3x3 app', LIVE = 'live: please check', STATUS = ['not started', 'in work', LIVE], api = q => JSON.parse(execFileSync('gh', ['api', `${REPO}/${q}`], { encoding: 'utf8', maxBuffer: 1e8 }));
 
 /** Every step of many cubes, in both ways: made by the page's own files. Runs in the page. {way, stage, title, turn, say: [...], top: the colour on top, moves: [{move, arrows}], before, after: outlines} */
@@ -137,11 +137,33 @@ const TESTS = {
     if (far.length) return [false, `the button is not beside Next: ${far.join('; ')}`]; const end = await p.evaluate(() => document.getElementById('next').disabled);
     return [way[way.length - 1] === 6 && way.every((n, i) => !i || n > way[i - 1]) && end && !p.errors.length, `the steps it goes to: ${way.join(', ')}, then ${end ? 'the end' : 'not the end'}`];
   } },
+  34: { says: 'fast play sequences', test: async ({ page }) => {      // both ways: at the start of a row of moves, instead of Next there is fast forward: the rest of the row at three times the speed, silent, to the end of the row and no further
+    const at = async way => {
+      const p = await page(); await ready(p, 5); if (way === 'advanced') await p.click('[data-way=advanced]');
+      const row = () => p.evaluate(() => { const l = [...document.querySelectorAll('#title span')]; return l.length > 2 && l[0].className === 'now' ? l.length : 0; }); let turns = 0; for (let k = 0; k < 60 && !(turns = await row()); k++) await next(p); return [p, turns];
+    };
+    const usual = async way => { const [p] = await at(way); return p.evaluate(async () => { const title = () => document.getElementById('title').textContent.trim(), was = title(), t0 = performance.now(), n = document.getElementById('next'); while (title() === was && performance.now() - t0 < 30000) { if (!n.disabled && !/fast|>>|»|⏩/i.test(`${n.getAttribute('aria-label') || ''} ${n.textContent}`)) n.click(); await new Promise(r => setTimeout(r, 10)); } return performance.now() - t0; }); };      /* the same row without fast forward, with Next at once */
+    const one = async way => {
+      const slow = usual(way), [p, turns] = await at(way); if (!turns) return [false, `${way}: no row of moves`];
+      const r = await p.evaluate(async ([way, turns]) => {
+        const title = () => document.getElementById('title').textContent.trim(), kept = () => JSON.parse(localStorage.getItem('beginner-3x3')).at, sleep = ms => new Promise(r => setTimeout(r, ms)), was = title(), from = kept(), step = document.getElementById('where').textContent.slice(0, 6);
+        const fast = () => [...document.querySelectorAll('#bar button')].find(b => !b.disabled && b.getBoundingClientRect().width > 0 && !/^(back|pause|skip)$/.test(b.id) && /fast|>>|»|⏩/i.test(`${b.getAttribute('aria-label') || ''} ${b.title} ${b.textContent}`));
+        let b; for (let k = 0; k < 100 && !(b = fast()); k++) await sleep(20); if (!b) return [false, `${way}: while a row of ${turns} moves plays there is no fast forward, "Next" is off`];
+        const n = document.getElementById('next').getBoundingClientRect(), r = b.getBoundingClientRect(); if (b.id !== 'next' && n.width && Math.abs(r.left - n.left) > 4) return [false, `${way}: fast forward is not in the place of Next`];
+        let sounds = 0, last = 0, more = 0, end = 0; const play = HTMLMediaElement.prototype.play; HTMLMediaElement.prototype.play = function () { if (title() === was && !end) sounds++; else more++; return play.call(this); };
+        const t0 = performance.now(); b.click(); while (performance.now() - t0 < 20000) { await sleep(10); if (title() !== was) break; last = Math.max(last, [...document.querySelectorAll('#title span')].findIndex(e => e.className === 'now')); const next = document.getElementById('next'); if (!fast() && !next.disabled) break; }
+        const ms = Math.round(performance.now() - t0), there = kept(); end = 1; let on = 0; for (let k = 0; k < 250 && !more && on < 2; k++) { await sleep(10); on = kept() - there; } HTMLMediaElement.prototype.play = play; const good = last === turns - 1 && !sounds && on < 2 && document.getElementById('where').textContent.slice(0, 6) === step;
+        return [good, '', ms, `${last === turns - 1 ? '' : `, it stops at move ${last + 1}`}${sounds ? ', the voice speaks' : ', silent'}${on > 1 ? ', and it goes on fast after the row' : ''}`];
+      }, [way, turns]), normal = await slow; if (r[1]) return r;
+      return [r[0] && r[2] < normal * .5, `${way}: ${turns} moves in ${(r[2] / 1000).toFixed(1)} s instead of ${(normal / 1000).toFixed(1)}${r[3]}`];
+    };
+    const got = await Promise.all(['beginner', 'advanced'].map(one)); return [got.every(g => g[0]), got.map(g => g[1]).join('; ')];
+  } },
 };
 
 (async () => {
   const site = await open(address); let made = null, bad = 0; const result = {}, steps = () => (made = made || site.page().then(p => p.evaluate(allSteps)));
-  await Promise.all(Object.entries(TESTS).map(async ([n, t]) => { try { result[n] = await t.test({ steps, page: site.page }); } catch (e) { bad++; result[n] = [false, 'THE TEST ITSELF FAILED: ' + e.message.split('\n')[0]]; } }));
+  await Promise.all(Object.entries(TESTS).filter(([n]) => !only.length || only.includes(n)).map(async ([n, t]) => { try { result[n] = await t.test({ steps, page: site.page }); } catch (e) { bad++; result[n] = [false, 'THE TEST ITSELF FAILED: ' + e.message.split('\n')[0]]; } }));
   await site.close(); console.log(site.url);
   for (const [n, [is, what]] of Object.entries(result)) console.log(`${is ? 'FIXED' : 'OPEN '}  ${n}. ${TESTS[n].says}: ${what}`);
   if (github) {
