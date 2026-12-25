@@ -1,7 +1,6 @@
 {
- "version": "9f97bad9587d",
- "date": "2026-12-25 17:27 UTC",
- "main": "ceab433",
- "wrong": [],
- "note": "\"common page\" failed in the whole run: #4 and #29 still had the label \"in work\"; right since then"
+ "version": "2538dfd58b85",
+ "date": "2026-12-25 18:58 UTC",
+ "main": "6f61459",
+ "wrong": []
 }
