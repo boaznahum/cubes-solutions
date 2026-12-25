@@ -6,7 +6,7 @@ A web page: six photos of a 3x3 in (or a scrambled or a ready cube), then it gui
 | --- | --- |
 | `src/engine.js` | **the solution**: the guide's six steps and nothing else. The app and the stress test both use it. It gets no cube that it can turn |
 | `src/page.js` | reads the 32 cases from the guide's page itself (its `data-case` marks, put there by `tools/beginner-3x3/marks.py`), so changed moves are followed at once |
-| `src/simple.js` | the beginner mode's yellow cross: one sequence for the dot, the L and the line |
+| `src/simple.js` | the beginner mode, one sequence for one job: white corners are taken down only at the front right; the yellow cross has the sequence of the line for the dot, the L and the line |
 | `src/recipe.js` | a mark of each step's words; if they change, a check fails until someone has looked at `engine.js` |
 | `src/cube.js`, `src/legal.js` | the cube on the screen; can this cube be, and if not, why |
 | `src/photos.js`, `src/tiles.js`, `src/shape.js`, `src/assemble.js` | one photo -> one face (`photos.js`: a cube with black lines; `tiles.js`: without stickers, or with a white body); six faces, any order and any way round -> the nearest real cube, or which photo to take again |
@@ -44,7 +44,7 @@ Boaz, 2026-12-25 (`../PROMPT-beginner-3x3-simple-rules.md`), in both modes: one 
 2. **Side colours of the yellow cross:** only the swap of front and left, `R U R' U R U2 R' U`.
 3. **Yellow corners to their places:** only `U R U' L' U R' U' L`. Look again; if needed, the same once more. Never the reverse.
 
-**The two modes differ in three things.** Beginner gives the reasons in every step and waits after each turn the first time that a case comes; Advanced says less and flows to the end of a case. And for the yellow cross (4a) Beginner uses one sequence, Advanced the guide's two. The third is where to start:
+**The two modes differ in four things.** Beginner gives the reasons in every step and waits after each turn the first time that a case comes; Advanced says less and flows to the end of a case. And for the yellow cross (4a) Beginner uses one sequence, Advanced the guide's two. A white corner that is wrong on top: Beginner always brings it to the front right first, then `R' D' R`; Advanced takes it down where it is. The fourth is where to start:
 
 **Where to start** (Boaz, 2026-12-25: "only in advanced mode"). Beginner always starts from white. Advanced starts from what is done already, in any colour: a whole layer (then it goes on with step 3); if there is none, a cross (step 2); if there is none, white. White wins between two that are equal. Done means that the sides fit too. The first words say it: "The yellow layer is done already. We start from it." A change to Beginner in the middle keeps the start colour. The start is looked at again whenever Advanced is entered: a new cube, the last cube opened again, "Start again", and the button Advanced in steps 1 and 2.
 

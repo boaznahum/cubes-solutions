@@ -45,11 +45,15 @@ export function next(step, cases, see, mine = null) {
   }
 
   // --- Step 2: the corners one at a time: the place at the front right first, then y to the next one
+  // A corner on top that is wrong: the guide has moves for all four places. With those of the front right only (simple.js) the corner itself comes there first,
+  // before its place does (out: the place comes later), and it stays the one in mind until it is home.
   if (step === 'corners') {
     const n = CORNERS.findIndex(s => !fits('U' + s));
     if (n < 0) return { do: 'done' };
-    const to = 'U' + CORNERS[n], piece = [...to].map(centre).sort().join(''), at = find(piece), about = { piece, at, to };
-    if (n) return hold(n, about);
+    const kept = mine && mine.length === 3 && home(mine), to = kept && !fits(kept) ? kept : 'U' + CORNERS[n], piece = [...to].map(centre).sort().join(''), at = find(piece), about = { piece, at, to };
+    const out = at[0] === 'U' && at !== to && !rule('corner-out', x => x.at !== 'UFR'), first = CORNERS.indexOf((out ? at : to).slice(1));
+    if (out) about.out = true;
+    if (first) return hold(first, about);
     if (at[0] === 'U') return play(rule('corner-out', x => x.at === at), about);
     if (at !== 'DFR') return { do: 'set', moves: bring('D', CORNERS.indexOf(at.slice(1))), ...about };
     return play(rule('corner-in', shows('DFR')), about);

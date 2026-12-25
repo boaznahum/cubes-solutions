@@ -18,6 +18,7 @@ Stage 1, 2026-12-24. The request: [`../PROMPT-beginner-3x3-app.md`](../PROMPT-be
   - Yellow cross: only `F R U R' U' F'`. Held as in the guide, it makes an L of a dot, a line of an L, the cross of a line.
   - Edges to their places: only the swap, `R U R' U R U2 R' U`.
   - Corners to their places: only `U R U' L' U R' U' L`, once or twice. The reverse is never spoken of.
+  - **White corners** (his issue 10, 2026-12-25), Beginner only: a corner on top that is wrong first comes to the front right, by turning the whole cube; then `R' D' R`; then its place comes to the front right.
   - `src/simple.js` does this. It holds no moves of its own: it uses fewer of the page's.
 - **Two modes, then:** "Beginner" (step by step, the simple sequences) and "Advanced" (says less, waits less; for the yellow cross the guide's own two sequences).
 - **A Scramble button:** unlike the bandaged cube, everybody can scramble a 3x3. The app gives a random cube and the moves to scramble one's own. **But first the photos must work.**

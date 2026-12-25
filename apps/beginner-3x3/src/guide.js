@@ -234,8 +234,10 @@ export function script(start, rules, way, { from = 'photos', open = null, base =
       if (first) acts.push({ say: SAY.now(hit.piece, names(hit.piece, base)), marks, rest: true });
       if (hit.stuck) acts.push(...why(SAY.stuckFront));
       if (side) { acts.push(...why(SAY.side(NAMES[hit.side]))); now.side = hit.piece; }
+      if (first) now.place = hit.at !== hit.to && SAY.place[name];
+      if (first && hit.out && hold.length) acts.push(...why(SAY.topWrong, SAY.stuckFront));      // a corner on top: it comes to the front right first, its place after that
       acts.push(...whole(hold));
-      if (first && hit.at !== hit.to && SAY.place[name]) { if (slow || !known.has(SAY.place[name])) acts.push(SAY.place[name]); known.add(SAY.place[name]); }
+      if (now.place && !hit.out) { now.place = null; if (slow || !known.has(SAY.place[name])) acts.push(SAY.place[name]); known.add(SAY.place[name]); }
       now.piece = hit.piece; if (first) now.last = null;
       if (acts.length) step({ title: what, acts, before: first ? [] : marks, marks: after(marks, hold), wait: slow });
       if (hold.length) return;
@@ -243,7 +245,7 @@ export function script(start, rules, way, { from = 'photos', open = null, base =
     if (hit.do === 'set') return set(what, name === 'cross' ? [SAY.atBottom, SAY.under] : why(!now.last && name !== 'middle' && SAY.atBottom, name === 'middle' ? SAY.above : SAY.under), hit.moves, marks);
     if (name === 'cross') return cross(what, hit, now, marks);
     const white = hit.rule.shows && hit.rule.shows.split(' ')[1];
-    if (rule === 'corner-out') return play(what, hit.rule.parts, [why(hit.at === hit.to ? SAY.topTurned : SAY.topWrong, SAY.takeOut)], marks);
+    if (rule === 'corner-out') return play(what, hit.rule.parts, [why(hit.at === hit.to ? SAY.topTurned : !(hit.out && now.last === 'hold') && SAY.topWrong, SAY.takeOut)], marks);
     if (rule === 'corner-in') return play(what, hit.rule.parts, [why(!now.last && SAY.atBottom, SAY.white[white], white === 'D' && SAY.roll)], marks, white === 'D' ? null : SAY.good);
     if (rule === 'middle-out') return play(what, hit.rule.parts, [why(SAY.lift)], marks, null, [[['pop']]]);
     return play(what, hit.rule.parts, [why(SAY.goes[hit.to])], marks, SAY.good, [[['in', hit.to === 'FR' ? 1 : -1]]]);
