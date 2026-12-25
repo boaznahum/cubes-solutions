@@ -21,9 +21,9 @@ const server = http.createServer((q, r) => {
   });
   const end = async name => {
     let n = 0;
-    while (await p.textContent('#title') !== 'Step 4 is done') { await next(); if (++n > 900) throw new Error('no end'); }
+    while (await p.textContent('#title') !== 'Step 5 is done') { await next(); if (++n > 900) throw new Error('no end'); }
     await p.waitForTimeout(100);
-    const t = await p.textContent('#title'); console.log(`${name}: ${n} times Next, then "${t}"`); if (t !== 'Step 4 is done' || !(await p.locator('#next').isDisabled())) errors.push(`${name}: ${t}`);
+    const t = await p.textContent('#title'); console.log(`${name}: ${n} times Next, then "${t}"`); if (t !== 'Step 5 is done' || !(await p.locator('#next').isDisabled())) errors.push(`${name}: ${t}`);
   };
   // the test browser can't play .m4a: a short sound stands in for every clip
   const n = 2400, wav = Buffer.alloc(44 + n * 2); wav.write('RIFF', 0); wav.writeUInt32LE(36 + n * 2, 4); wav.write('WAVEfmt ', 8); wav.writeUInt32LE(16, 16); wav.writeUInt16LE(1, 20); wav.writeUInt16LE(1, 22); wav.writeUInt32LE(8000, 24); wav.writeUInt32LE(16000, 28); wav.writeUInt16LE(2, 32); wav.writeUInt16LE(16, 34); wav.write('data', 36); wav.writeUInt32LE(n * 2, 40);
@@ -95,9 +95,9 @@ const server = http.createServer((q, r) => {
     await p.click('#restart'); const last = await p.evaluate(async () => (await (await fetch('cubes.json')).json()).findIndex(c => c.name.startsWith('The hardest'))); await choose(last); await end('the hardest ready cube, step by step');
   }
   if (await part('6')) {
-    // steps 3 and 4: a cube that starts there; the piece and its place are outlined, a case is explained once and flows after that
+    // steps 3 to 5: a cube that starts there; the piece and its place are outlined, a case is explained once and flows after that
     const names = await p.evaluate(async () => (await (await fetch('cubes.json')).json()).map(c => c.name)), wait = async ms => { await p.waitForFunction(() => document.querySelector('#pause').textContent === 'Repeat', null, { timeout: 90000 }); await p.waitForTimeout(ms); };
-    for (const [name, first] of [['Step 3: four times', 'Step 3'], ['Step 4: all seven cases', 'Step 4']]) {
+    for (const [name, first] of [['Step 3: four times', 'Step 3'], ['Step 4: all seven cases', 'Step 4'], ['Step 5: nearly every case', 'Step 5']]) {
       const n = first.slice(-1); await choose(names.indexOf(name)); await next(); if (await p.textContent('#title') !== first) errors.push(`${name} starts with ${await p.textContent('#title')}`);
       await wait(100); await shot(`E-step${n}-start`); const big = {}; let k = 0;
       while (await p.textContent('#title') !== `Step ${n} is done`) {
@@ -106,8 +106,8 @@ const server = http.createServer((q, r) => {
         if (b) big[t] = (big[t] || 0) + 1; else if (k < 4 && /^(Turn|Hold)/.test(await p.textContent('#title'))) { await wait(200); await shot(`E-step${n}-piece`); }
         if (b && !big.shot) { big.shot = 1; await p.waitForTimeout(3200); await shot(`E-step${n}-move`); }
       }
-      delete big.shot; console.log(`${name}: ${JSON.stringify(big)}`); if (Object.keys(big).length < (n === '3' ? 4 : 7) ) errors.push(`${name}: its cases`);
-      if (n === '4') await shot('E-step4-done'); await p.click('#restart');
+      delete big.shot; console.log(`${name}: ${JSON.stringify(big)}`); if (Object.keys(big).length < ({ 3: 4, 4: 7, 5: 0 })[n]) errors.push(`${name}: its cases`);
+      if (n > 3) await shot(`E-step${n}-done`); await p.click('#restart');
     }
     // a small square that was read wrong: step 4 says so and stops
     await p.route('**/cubes.json', async r => { const l = await (await r.fetch()).json(), c = l.find(x => x.name === 'Step 4: only three pieces'), i = [...c.colours].findIndex((x, k) => x === 'Y' && k > 30 && k < 125); c.colours = c.colours.slice(0, i) + 'W' + c.colours.slice(i + 1); await r.fulfill({ json: l }); });

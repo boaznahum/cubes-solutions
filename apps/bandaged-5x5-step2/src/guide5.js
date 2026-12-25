@@ -1,0 +1,175 @@
+// Step 5 for the reader: what engine5.js says, as steps in the form that guide.js explains. Every sentence is in SAY5. (After apps/beginner-3x3/src/guide.js; many sentences are the same.)
+// pale: which squares have their full colour; the others are pale: 'all' = the nine of each face; 'middle', 'up', 'sides' = of these only the ones that this part looks at.
+// before: the outlines at the start of a step. "learn": with the reasons; the first time that a row of moves comes, one move at a time. "quick": what to do.
+import { STAGES, next as ask } from './engine5.js';
+import { big, moved, pieceOf, spot } from './cube.js';
+import { simple } from './page.js';
+import { NAMES } from './assemble.js';
+import { SAY34, SAY_Y } from './guide34.js';
+
+const ORDER = 'BRGO', NUMBER = ['', 'One edge is', 'Two edges are', 'Three edges are'];
+export const SAY5 = {
+  nine: 'Now only nine squares of each face matter.',
+  which: 'They are the corners, the edge middles and the centre.',
+  pale: "The pale squares don't matter now. They just turn along.",
+  like: 'We solve it like a 3x3, and every turn takes two layers.',
+  z2: 'Turn the whole cube over, z2: like a steering wheel.',
+  white: 'White is on top now.',
+  stage: { middle: 'First the middle layer.', up: 'Now a white cross on top.', sides: 'Now the side colours of the white cross.', places: 'Now the white corners go to their places.', twist: 'Now we turn the white corners.' },
+  aim: { middle: 'Four edges go between the side centres: the ones with no white.', sides: 'The goal: each edge of the cross also fits the centre below it.', places: 'The goal: each corner is between the centres of its three colours.', twist: 'The goal: every corner shows white on top.' },
+  turned: 'It may still be turned.',
+  already: { middle: 'The middle layer is done already.', up: 'The white cross is there already.', sides: 'The side colours fit already.', places: 'The corners are in their places already.', twist: 'The corners are right already.' },
+  some: n => `${NUMBER[n]} in place already.`,
+  // the middle layer
+  seek: 'We look for an edge on top with no white.',
+  edge: (a, b) => `Now the ${a} and ${b} edge: orange.`,
+  centre: colour => `Its side colour is ${colour}: the ${colour} centre must be in front.`,
+  above: 'Turn Uw until it is above that centre.',
+  goes: { FR: 'Its top colour fits the right centre: it goes down to the right.', FL: 'Its top colour fits the left centre: it goes down to the left.' },
+  home: 'Good, it is in its place.',
+  stuck: 'Every edge on top has white. So one is stuck in a wrong place.',
+  stuckFront: 'It must be at the front, on the right.',
+  lift: 'These moves lift it to the top.',
+  // the white cross
+  only4: 'Look only at the four edges on top. How many show white?',
+  shape: { dot: 'None: only a dot.', L: 'Two, next to each other: an L.', line: 'Two, opposite each other: a line.' },
+  hold4: { L: 'Turn Uw until the L is at the left and at the back.', line: 'Turn Uw, so that the line goes from left to right.' },
+  makes: { dot: 'The same moves make an L of the dot.', L: 'The same moves make a line of the L.', line: 'The same moves make the cross of the line.' },
+  makesFirst: { dot: 'These moves make an L of the dot.', L: 'These moves make a line of the L.', line: 'These moves make the cross of the line.' },
+  cross: 'These moves make the cross.',
+  right4: 'Turn Uw until the right edge fits the right centre.',
+  backLeft: 'The edge for the back is on the left: orange.',
+  backFront: 'The edge for the back is in front: orange.',
+  lastTwo: 'The right and the back fit. The left and the front must be swapped.',
+  swap: 'This is the swap: the left and the front edge change places.',
+  sameSwap: 'It is the same swap: the left and the front edge change places.',
+  swapReady: 'We turn the top, so that the two edges are in front and on the left.',
+  swapBack: 'Turn Uw back.',
+  // the corners
+  one: 'One corner is in its place: orange.',
+  none5: 'No corner is in its place. We do the moves once, then one is.',
+  stay5: 'It must be at the front, on the right. There it stays.',
+  round: 'The moves take the other three corners one place further.',
+  roundAgain: 'They are not in their places yet. The same moves once more.',
+  noTurn: colour => `From now on, don't turn the whole cube. The ${colour} face stays in front.`,
+  broken: 'While we do this, the yellow side looks broken.',
+  keep: 'Keep going: it comes back at the end.',
+  find: "Turn Uw' until a corner without white on top is at the front, on the right.",
+  find1: "White is on top now. Turn Uw' to bring the next corner.",
+  times: { 2: 'White is on the right. Do the four moves two times.', 4: 'White is in front. Do the four moves four times.' },
+  faces: 'Every corner shows white on top. Turn Uw until the faces fit.',
+  odd: "These corners and edges don't fit together. Press Put the colours right.",
+};
+const NAME = { middle: 'The middle layer', up: 'The white cross', sides: 'The side colours', places: 'Corners to their places', twist: 'Turn the corners' };
+const eyes = cube => (at, face) => cube.colours[spot(at, face)], after = (at, moves) => moves.reduce(moved, at);
+
+/** Is the big 3x3 solved, with any side on top? */
+export const solved5 = cube => Object.keys(cube.colours).every(id => !big(id) || cube.colours[id] === cube.colours[id[0] + '33']);
+/** Can it be solved at all? A wrong square, or a piece that was put in wrongly: then the rules don't lead to the end. */
+function fitsTogether(start, rules) {
+  const cube = start.copy();
+  for (const stage of STAGES) for (let n = 0, mine = null; ; n++) { const hit = ask(stage, rules, eyes(cube), mine); if (hit.do === 'done') break; if (hit.do === 'none' || n > 60) return false; mine = hit.piece; cube.turn(hit.moves.join(' ')); }
+  return solved5(cube);
+}
+/** Is this square pale in a step with `pale`? */
+export function isPale(cube, id, pale) {
+  if (!pale) return false;
+  if (!big(id)) return true;
+  const piece = pieceOf(id), white = piece.some(x => cube.colours[x] === 'W');
+  if (piece.length === 1 || pale === 'all' || !white) return false;
+  return !(piece.length === 2 && (pale === 'sides' || pale === 'up' && cube.colours[id] === 'W'));
+}
+
+/** The steps of step 5. ctx: as for part() in guide34.js. True when the big 3x3 is solved. */
+export function part5({ cube, step: add, next, way, later, known }) {
+  const S = SAY5, slow = way === 'learn', rules = slow ? simple(later[5].cases) : later[5].cases, see = eyes(cube);
+  const square = at => spot(at, at[0]), orange = ats => ats.map(at => ({ place: square(at), colour: 'orange' })), cyan = at => ({ place: square(at), colour: 'cyan' }), road = (at, to) => [...(to && to !== at ? [cyan(to)] : []), ...orange([at])];
+  const why = (...l) => (slow ? l.flat().filter(Boolean) : []), once = t => { if (known.has(t)) return []; known.add(t); return why(t); };
+  const ride = (marks, moves) => marks.map(m => ({ ...m, place: after(m.place, moves) })), legend = { text: 'Orange: the piece. Cyan: where it goes.' };
+  let stage = 'all', pale = 'all';
+  const step = s => add({ part: 5, pale, ...s, place: { part: 5, stage: stage === 'all' ? null : stage, ...s.place } });
+  /** Turns of the whole cube: the outlines go with it. */
+  const whole = (moves, marks) => moves.map(move => ({ move, say: move === 'z2' ? S.z2 : SAY_Y[move], along: marks }));
+  /** A turn of the top that brings something to where it must be. words: why; without them the turn itself is told. */
+  const set = (words, moves, marks, more = {}) => { const o = marks.filter(m => m.colour === 'orange'); let at = o; step({ title: `Turn ${moves.join(' ')}`, acts: [...words, ...moves.map(move => { const along = at; at = ride(at, [move]); return { move, say: words.length ? `${move}.` : SAY34.turnUw[move], along }; })], before: marks, marks: [...marks.filter(m => m.colour !== 'orange'), ...at], wait: slow, ...more }); };
+  /** A case, one part after the other ("Uw'", the swap, "Uw"). words[k]: before its part k. marks[k]: the orange ones in it. */
+  function play(id, parts, words, marks, tail = null) {
+    parts.forEach((moves, k) => {
+      const row = moves.join(' '), last = k === parts.length - 1, fresh = slow && moves.length > 1 && !known.has(row), say = (words[k] || []).filter(Boolean), at = moves.reduce((l, m) => [...l, ride(l[l.length - 1], [m])], [marks[k] || marks[0]]), done = why(last && tail);
+      const base = { big: true, place: { id }, sequence: moves, lines: parts.length > 1 ? [{ text: `Part ${k + 1} of ${parts.length}` }] : [], more: k > 0 }, turn = (m, i) => ({ move: m, say: `${m}.`, along: at[i] });
+      known.add(row);
+      if (fresh) moves.forEach((m, i) => step({ ...base, title: m, at: i, acts: [...(i ? [] : [...say, 'Now do the moves.']), turn(m, i), ...(i === moves.length - 1 ? done : [])], before: at[i], marks: at[i + 1] }));
+      else step({ ...base, title: row, together: true, acts: [...say, ...moves.map(turn), ...done], before: at[0], marks: at[moves.length], wait: slow || last });
+    });
+  }
+
+  next();
+  step({ title: 'Step 5', acts: [SAY34.part[5], S.nine, S.which, ...why(S.pale)] });
+  if (!fitsTogether(cube, rules)) { step({ title: 'Some squares are not right', acts: [S.odd], lines: [{ ok: false, text: 'Put the colours right, or take new photos.' }], end: true, mend: true }); return false; }
+  for (const name of STAGES) {
+    stage = name; pale = { places: 'all', twist: 'all' }[name] || name; next();
+    let hit = ask(name, rules, see), last = null, mine = null, side = null;
+    if (hit.over) { pale = 'all'; step({ title: 'Turn z2', acts: [...why(S.like), ...whole(hit.moves, []), S.white], place: { stage: null } }); pale = name; hit = ask(name, rules, see); }
+    const right = name === 'middle' ? ['FR', 'BR', 'BL', 'FL'].filter(at => [...at].every(f => see(at, f) === see(f, f))).length : 0;
+    if (hit.do === 'done') { step({ title: NAME[name], acts: [S.stage[name], S.already[name]], wait: false }); continue; }
+    step({ title: NAME[name], acts: [S.stage[name], ...why(S.aim[name], name === 'places' && S.turned, right && S.some(right)), ...(name === 'twist' ? [S.noTurn(NAMES[see('F', 'F')]), S.broken, S.keep] : [])], wait: slow });
+    for (; hit.do !== 'done'; hit = ask(name, rules, see, mine)) {
+      ({ middle, up, sides, places, twist })[name](hit);
+      last = hit.do === 'case' ? hit.rule.case : hit.do; mine = hit.piece || null;
+    }
+    /** One edge after the other goes down into the middle layer. */
+    function middle(hit) {
+      const marks = road(hit.at, hit.to), first = hit.piece !== mine, turn = side !== hit.piece && !hit.stuck;
+      if (first || hit.do === 'hold' || turn && slow) {
+        const hold = hit.do === 'hold' ? hit.moves : [], acts = [], colours = [...hit.piece].sort((a, b) => ORDER.indexOf(a) - ORDER.indexOf(b)).map(c => NAMES[c]);
+        if (first) { next(); acts.push(...(hit.stuck ? [S.stuck] : once(S.seek)), { say: S.edge(...colours), marks, rest: true }); }
+        if (hit.stuck) acts.push(...why(S.stuckFront));
+        if (turn) { side = hit.piece; acts.push(...why(S.centre(NAMES[hit.side]))); }
+        step({ title: `The ${colours.join('-')} edge`, acts: [...acts, ...whole(hold, marks)], marks: ride(marks, hold), lines: hit.to ? [legend] : [], wait: slow, ...(first ? {} : { before: marks }) });
+        if (hold.length) return;
+      }
+      if (hit.do === 'set') return set(why(S.above), hit.moves, marks, { lines: [legend] });
+      play(hit.rule.case, hit.rule.parts, [why(hit.stuck ? S.lift : S.goes[hit.to])], [orange([hit.at])], hit.stuck ? null : S.home);
+    }
+    /** The white edges on top: a dot, an L or a line. Only their white squares count. */
+    function up(hit) {
+      const marks = hit.up.map(at => ({ place: spot(at, 'U'), colour: 'orange', only: true }));
+      if (last !== 'set') { next(); step({ title: { dot: 'A dot', L: 'An L', line: 'A line' }[hit.shape], acts: [...once(S.only4).map(say => ({ say, marks: [], rest: true })), marks.length ? { say: S.shape[hit.shape], marks, rest: true } : S.shape[hit.shape]], marks, wait: slow }); }
+      if (hit.do === 'set') return set(why(S.hold4[hit.shape]), hit.moves, marks);
+      const row = hit.rule.parts[0].join(' ');
+      play('cross-up', hit.rule.parts, [slow ? [(known.has(row) ? S.makes : S.makesFirst)[hit.shape]] : [S.cross]], [[]]);
+    }
+    /** The right edge, then the back, then the last two. */
+    function sides(hit) {
+      next();
+      if (hit.do === 'set') return set(why(S.right4), hit.moves, road(hit.at, hit.to), { lines: [legend] });
+      const swap = () => { const t = known.has('swap') ? S.sameSwap : S.swap; known.add('swap'); return t; }, both = orange(['UF', 'UL']);
+      if (hit.last) return play('swap', hit.rule.parts, [[S.lastTwo, swap()]], [both]);
+      const left = hit.at === 'UL', words = left ? [[S.backLeft, S.swapReady], [swap()], [S.swapBack]] : [[S.backFront, swap()], [S.swapReady], [swap()], [S.swapBack]];
+      let at = square(hit.at); const marks = hit.rule.parts.map(p => { const now = p.length > 1 ? both : [{ place: at, colour: 'orange' }]; at = after(at, p); return now; });
+      play('sides', hit.rule.parts, words, marks);
+    }
+    /** One corner stays, three go round. */
+    function places(hit) {
+      const three = orange(['UFL', 'UBR', 'UBL']);
+      if (!hit.right.length) { next(); return play('places-none', hit.rule.parts, [[S.none5]], [three]); }
+      if (last !== 'places' && last !== 'hold') {
+        next();
+        const hold = hit.do === 'hold' ? hit.moves : [], marks = orange(hit.right.slice(0, 1));
+        step({ title: NAME.places, acts: [{ say: S.one, marks, rest: true }, ...why(S.stay5), ...whole(hold, marks)], marks: ride(marks, hold), wait: slow });
+        if (hold.length) return;
+      }
+      play('places', hit.rule.parts, [last === 'places' ? [S.roundAgain] : why(S.round)], [three]);
+    }
+    /** The corners one after the other at the front right; only Uw between them. */
+    function twist(hit) {
+      next();
+      if (hit.last) return set(why(S.faces), hit.moves, []);
+      const marks = orange([hit.at]);
+      if (hit.do === 'set') return set(why(last === 'twist' ? S.find1 : S.find), hit.moves, marks);
+      play('twist', hit.rule.parts, [[S.times[hit.rule.parts.length]]], hit.rule.parts.map(() => marks));
+    }
+  }
+  stage = 'all'; pale = 'all';
+  return true;
+}

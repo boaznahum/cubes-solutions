@@ -11,7 +11,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 APP = "apps/bandaged-5x5-step2"
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../.."))
-END = "  if (!steps[steps.length - 1].done) step({ title: 'Step 4 is done'"
+END = "  if (!steps[steps.length - 1].done) step({ title: `Step ${to} is done`"
 # the end of the solution is a solved cube, by magic
 SOLVED = """  { const C = { F: 'B', R: 'R', B: 'G', L: 'O', U: 'Y', D: 'W' }; for (const id of Object.keys(cube.colours)) cube.colours[id] = C[id[0]]; }
 """
@@ -25,7 +25,7 @@ FIX = {
   for (const s of squares) for (let k = 0; k < 3; k++) s[k] = back(lin(s[k]) * lin(table[k]) / lin(data[(5 * w + 5) * 4 + k]));      // the made-up photos lie on a table of a known colour
   return { squares, joins };""")],
     22: [("src/app.js", "$('yes').hidden = open1", "$('yes').hidden = false"), ("src/guide.js", "  while (downOf(cube).length) {", SOLVED + "  steps.push({ round: 0, lines: [], marks: [], acts: ['Solved.'], turn: [], cube: cube.copy(), after: cube.copy(), title: 'Solved', end: true }); return steps;\n  while (!start.blocked && downOf(cube).length) {")],
-    24: [("src/guide.js", END, SOLVED + "  steps[steps.length - 1].after = cube.copy();\n" + END)],
+    25: [("src/guide.js", END, SOLVED + "  steps[steps.length - 1].after = cube.copy();\n" + END)],
 }
 FIX[35] = [("src/draw.js", "ms = k === 2 ? 1300 : 850;", "ms = (k === 2 ? 1300 : 850) / (window.fast ? 3 : 1);"),
            ("src/app.js", "for (const t of list) while (true) { await gate;", "for (const t of list) while (true) { if (window.fast) return on(); await gate;"), ("src/app.js", "if (ok) break;", "if (ok || window.fast) break;"),
@@ -34,7 +34,6 @@ FIX[35] = [("src/draw.js", "ms = k === 2 ? 1300 : 850;", "ms = (k === 2 ? 1300 :
            ("src/app.js", "$('next').onclick = () => { ", "$('next').onclick = () => { if ($('next').dataset.fast) { window.fast = true; voice.stop(); turnOf(false); return; } "),
            ("src/app.js", "  busy = false; put($('pause'), 'Repeat'); turnOf(s.wait);", """  if (window.fast) { if (s.sequence && s.at < s.sequence.length - 1) return go(i + 1); window.fast = false; }
   busy = false; put($('pause'), 'Repeat'); turnOf(s.wait);""")]
-FIX[25] = FIX[24]
 FIX[26] = FIX[22]
 
 # Changed in a wrong way: the test must still say OPEN
@@ -50,7 +49,7 @@ ROUGH = {
 def test(key):
     n = int(str(key).split(",")[0])
     with tempfile.TemporaryDirectory() as d:
-        for f in (APP, "guides/bandaged-5x5", "guides/assets"):
+        for f in (APP, "guides/bandaged-5x5", "guides/beginner-3x3", "guides/assets"):
             shutil.copytree(os.path.join(ROOT, f), os.path.join(d, f), ignore=shutil.ignore_patterns("test", "build", "*.png", "*.jpg"))
         for f, a, b in {**FIX, **ROUGH}[key]:
             p = os.path.join(d, APP, f)

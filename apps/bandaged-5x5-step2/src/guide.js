@@ -3,13 +3,14 @@
 // tries: the cases to look at, one by one: its name while its outlines (all) fade in, time to look, then the answer (say, with marks: what decides it).
 //       or {say, marks}: these outlines fade in while it is said (rest: then time to look); {marks} alone: they fade to these; {rest}: time to look.
 // tile: in the steps with a case's moves, where the orange tile lies before them; its outline stays on it while it moves.
-// tiles: the same for more than one tile (steps 3 and 4). along: outlines that go with one turn. part: 3 or 4; step 2 has none.
+// tiles: the same for more than one tile (steps 3 and 4). along: outlines that go with one turn. part: 3, 4 or 5; step 2 has none. before, pale: guide5.js.
 // open: the outlines before the first case, only the orange tile.
 // Two ways. "learn" walks the recipe stop by stop, also where nothing fits. "quick" goes straight to the case that fits.
 import { search } from './engine.js';
 import { UP, moved } from './cube.js';
 import { NAMES } from './assemble.js';
 import { part, partOf, SAY34, SAY_Y } from './guide34.js';
+import { part5, SAY5 } from './guide5.js';
 
 const NUMBER = [, 'one', 'two', 'three', 'four', 'five', 'six', 'seven'], NTH = [, 'first', 'second', 'third', 'fourth', 'fifth', 'sixth'];
 
@@ -49,6 +50,7 @@ export const SAY = {
   done: 'All eight long tiles are up. Step 2 is done.',
   none: SAY34.noCase,
   ...SAY34,
+  ...SAY5,
 };
 const TIMES = [[], [''], ['2'], ["'"]];
 const short = (m, n) => TIMES[n].map(t => m + t);
@@ -89,8 +91,8 @@ export function history(steps, at) {
   return out;
 }
 
-/** All steps from this cube to the end of step 4: step 2 (unless it is done), then 3 and 4 (guide34.js). later: the cases of steps 3 and 4 (page.js);
- *  without them only step 2. Each: {round, cube (before the turn), turn: [moves], title, lines, say, marks, wait, ...} */
+/** All steps from this cube to the end of step 5: step 2 (unless it is done), then 3 and 4 (guide34.js) and 5 (guide5.js). later: the cases of steps 3 to 5 (page.js);
+ *  without them only step 2; without those of step 5 up to step 4. Each: {round, cube (before the turn), turn: [moves], title, lines, say, marks, wait, ...} */
 export function script(start, cases, way, from = 'photos', later = null) {
   const steps = [], cube = start.copy(), downOf = c => c.look().filter(t => !UP.includes(t));
   let round = 0;
@@ -142,12 +144,12 @@ export function script(start, cases, way, from = 'photos', later = null) {
   if (!later) { step({ title: 'Step 2 is done', acts: [SAY.done], ...over, end: true, done: true }); return steps; }
   if (round) step({ title: 'Step 2 is done', acts: [SAY.done], ...over });
   else step({ title: from === 'bank' ? 'The cube you chose' : 'Your cube', acts: [SAY.cube[from], { rest: true }, SAY.facing(NAMES[cube.colours.F33]), SAY.start] });
-  const known = new Set();
-  for (let n = partOf(cube, later); n < 5; n++) {
-    if (!part(n, { cube, step, next: () => { round++; }, way, later, known })) return steps;
-    step({ title: `Step ${n} is done`, place: { part: n }, acts: [SAY.over[n]], lines: [{ ok: true, text: n === 3 ? 'All 8 long tiles are home.' : 'The yellow side is done.' }], part: n, ...(n === 4 ? { end: true, done: true } : {}) });
+  const known = new Set(), to = later[5] ? 5 : 4;
+  for (let n = partOf(cube, later); n <= to; n++) {
+    if (!(n === 5 ? part5 : (...a) => part(n, ...a))({ cube, step, next: () => { round++; }, way, later, known })) return steps;
+    step({ title: `Step ${n} is done`, place: { part: n }, acts: [SAY.over[n]], lines: [{ ok: true, text: ['All 8 long tiles are home.', 'The yellow side is done.', 'Nine squares of each face are right.'][n - 3] }], part: n, ...(n === 5 ? { pale: 'all' } : {}), ...(n === to ? { end: true, done: true } : {}) });
   }
-  if (!steps[steps.length - 1].done) step({ title: 'Step 4 is done', acts: [SAY.over[4]], end: true, done: true });
+  if (!steps[steps.length - 1].done) step({ title: `Step ${to} is done`, place: { part: to }, acts: [SAY.over[to]], part: to, end: true, done: true });
   return steps;
 
   function named(f) { const c = cases.find(x => x.number === f.number); return { number: c.number, title: c.title, colour: c.colour, picture: f.picture }; }

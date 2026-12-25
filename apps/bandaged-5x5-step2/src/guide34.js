@@ -4,9 +4,10 @@
 import { step3, step4 } from './engine34.js';
 import { kind, moved } from './cube.js';
 import { NAMES } from './assemble.js';
+import { solved5 } from './guide5.js';
 
 export const SAY34 = {
-  part: { 3: 'Step 3: the long tiles home.', 4: 'Step 4: the yellow centres.' },
+  part: { 3: 'Step 3: the long tiles home.', 4: 'Step 4: the yellow centres.', 5: 'Step 5: finish the 3x3.' },
   goal: { 3: 'Each long tile goes to the face of its colour.', 4: 'The small pieces inside the yellow face must all be yellow.' },
   stays: 'A tile left of the centre stays left, a tile right of the centre stays right.',
   compare: "Compare your cube with the picture. If it isn't the same, press I'm lost.",
@@ -23,7 +24,7 @@ export const SAY34 = {
   spot: 'It goes to the cyan outline.',
   yellow: 'That place is yellow already.',
   turnUw: { Uw: 'Turn Uw: the top two layers.', Uw2: 'Turn Uw2: the top two layers, twice.', "Uw'": "Turn Uw': the top two layers, the other way." },
-  over: { 3: 'All long tiles are home. Step 3 is done.', 4: 'The whole yellow side is done. Step 4 is done.' },
+  over: { 3: 'All long tiles are home. Step 3 is done.', 4: 'The whole yellow side is done. Step 4 is done.', 5: 'The big 3x3 is solved. Step 5 is done.' },
   misread: 'Some small squares were not read right. Press Put the colours right.',
   noCase: 'The guide has no case for this cube.',
 };
@@ -37,10 +38,10 @@ function readRight(cube, part) {
   if (part === 3) return ['12', '14'].every(k => new Set(sides.map(f => c[f + k])).size === 4 && sides.every(f => sides.some(g => c[g + '33'] === c[f + k]) && c[f + k] === c[f + '2' + k[1]]));
   return ['x', 't'].every(k => Object.keys(c).filter(id => kind(id) === k && c[id] === c.U33).length === 4);
 }
-/** With which step does this cube go on? 3, 4, or 5: steps 3 and 4 are done. For a cube whose 8 long tiles are up. */
+/** With which step does this cube go on? 3, 4, 5, or 6: all three are done. For a cube whose 8 long tiles are up. */
 export function partOf(cube, later) {
   const see = eyes(cube), first = step3(later[3], see), lined = first?.line ? step3(later[3], (side, uw) => see(side, (uw + first.line) % 4)) : first;
-  return !lined?.done ? 3 : step4(later[4], see)?.done ? 5 : 4;
+  return !lined?.done ? 3 : !step4(later[4], see)?.done ? 4 : solved5(cube) ? 6 : 5;
 }
 
 /** The steps of part 3 or 4. ctx: {cube, step(s): adds a step and turns the cube, next(): the next round, way, later, from: is it the first part} */
