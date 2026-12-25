@@ -122,7 +122,7 @@ const TESTS = {
     for (const way of ['learn', 'quick']) {
       const p = await page('', devices['iPhone 13'], 3); await ready(p, 5); await p.click(`[data-way=${way}]`); await next(p); await next(p);
       const step = () => p.evaluate(() => { const w = document.getElementById('where').cloneNode(true); w.querySelectorAll('button').forEach(b => b.remove()); return +(/Step (\d)/.exec(w.textContent) || [])[1] || 2; }), at = async () => (await kept(p)).at;      // in step 2 the line tells the colour or the case
-      const tap = () => p.evaluate(() => { const b = [...document.querySelectorAll('#guide button')].find(e => e.id !== 'next' && !e.dataset.way && !e.closest('#lines') && e.getBoundingClientRect().width > 0 && !e.disabled && /next step|skip|\bstep \d/i.test(`${e.getAttribute('aria-label') || ''} ${e.title || ''} ${e.textContent}`)); if (b) b.click(); return !!b; });
+      const tap = () => p.evaluate(() => { const b = [...document.querySelectorAll('#guide button')].find(e => e.id !== 'next' && !/previous|start|back/i.test(e.getAttribute('aria-label') || '') && !e.dataset.way && !e.closest('#lines') && e.getBoundingClientRect().width > 0 && !e.disabled && /next step|skip|\bstep \d/i.test(`${e.getAttribute('aria-label') || ''} ${e.title || ''} ${e.textContent}`)); if (b) b.click(); return !!b; });
       const been = [await step()]; let end = false;
       for (let k = 0; k < 8 && !end && await tap(); k++) {
         await p.waitForTimeout(250); const now = await step(), was = await at(), from = been[been.length - 1];
@@ -134,7 +134,7 @@ const TESTS = {
     // Boaz, 2026-12-25: at the top it is hidden; in the bar, close to Next
     for (const width of [390, 360, 320]) {
       const p = await page('', { ...devices['iPhone 13'], viewport: { width, height: 664 } }); await ready(p, 5); await next(p);
-      const l = await p.evaluate(() => { const n = document.getElementById('next').getBoundingClientRect(); return [...document.querySelectorAll('#guide button')].filter(e => e.id !== 'next' && !e.dataset.way && !e.closest('#lines') && e.getBoundingClientRect().width > 0 && /next step|skip|\bstep \d/i.test(`${e.getAttribute('aria-label') || ''} ${e.title || ''} ${e.textContent}`)).map(e => { const r = e.getBoundingClientRect(); return { away: Math.round(Math.hypot(Math.max(0, r.left - n.right, n.left - r.right), Math.max(0, r.top - n.bottom, n.top - r.bottom))), size: Math.round(Math.min(r.width, r.height)), seen: r.left >= 0 && r.right <= innerWidth && r.bottom <= innerHeight }; }); });
+      const l = await p.evaluate(() => { const n = document.getElementById('next').getBoundingClientRect(); return [...document.querySelectorAll('#guide button')].filter(e => e.id !== 'next' && !/previous|start|back/i.test(e.getAttribute('aria-label') || '') && !e.dataset.way && !e.closest('#lines') && e.getBoundingClientRect().width > 0 && /next step|skip|\bstep \d/i.test(`${e.getAttribute('aria-label') || ''} ${e.title || ''} ${e.textContent}`)).map(e => { const r = e.getBoundingClientRect(); return { away: Math.round(Math.hypot(Math.max(0, r.left - n.right, n.left - r.right), Math.max(0, r.top - n.bottom, n.top - r.bottom))), size: Math.round(Math.min(r.width, r.height)), seen: r.left >= 0 && r.right <= innerWidth && r.bottom <= innerHeight }; }); });
       if (l.length !== 1 || l[0].away > 24 || l[0].size < 40 || !l[0].seen) return [false, `it works, but on a screen ${width} wide: ${l.map(b => `${b.away} px from Next, ${b.size} px big${b.seen ? '' : ', not whole on the screen'}`).join(' and ') || 'no button'}`];
     }
     return [true, told.join('; ') + '; close to Next'];
@@ -167,6 +167,27 @@ const TESTS = {
       await next(p); await p.waitForTimeout(300); if (await p.evaluate(() => window.played.length) === said) return [false, `${way}: after it the voice stays silent`]; if (p.errors.length) return [false, p.errors.join(' ')]; told.push(`${way}: ${n} moves in ${ms} ms`);
     }
     return [true, told.join('; ') + ', silent, then Next is back'];
+  } },
+  37: { says: 'a button to the start of the step, then to the previous step', test: async ({ page }) => {      // the mirror of the one to the next step: at the other end of the bar; one press: the start of this step; again within 2 seconds, or at the start: the step before
+    const told = [], FIRST = '#bar button:not(#back):not(#pause):not(#next):not(#skip)';
+    for (const width of [390, 360, 320]) {
+      const p = await page('', { ...devices['iPhone 13'], viewport: { width, height: 664 } }); await ready(p, 5); await next(p);
+      const l = await p.evaluate(sel => [...document.querySelectorAll(`${sel}, #back, #pause, #next, #skip`)].map(e => { const r = e.getBoundingClientRect(); return { id: e.matches(sel) ? 'first' : e.id, name: `${e.getAttribute('aria-label') || ''} ${e.title || ''} ${e.textContent}`.trim(), x: r.left, size: Math.round(Math.min(r.width, r.height)), seen: r.left >= 0 && r.right <= innerWidth && r.bottom <= innerHeight, cut: e.scrollWidth > e.clientWidth + 1 }; }).sort((a, b) => a.x - b.x), FIRST);
+      const f = l.find(b => b.id === 'first'), order = l.map(b => b.id).join(' '); if (!f) return [false, 'no such button']; if (order !== 'first back pause next skip') return [false, `on a screen ${width} wide the row is: ${order}`];
+      if (!/start|previous|beginning/i.test(f.name)) return [false, `its name for a screen reader is "${f.name}"`]; const small = l.filter(b => b.size < 40 || !b.seen || b.cut || !b.name); if (small.length) return [false, `on a screen ${width} wide: ${small.map(b => `${b.id} is ${b.size} px${b.cut ? ', its word is cut' : ''}`).join(', ')}`];
+    }
+    for (const way of ['learn', 'quick']) {
+      const p = await page('', devices['iPhone 13'], 3), at = async () => (await kept(p)).at, tap = () => p.evaluate(sel => { const b = document.querySelector(sel); if (b.disabled || b.getBoundingClientRect().width === 0) return false; b.click(); return true; }, FIRST), says = () => p.evaluate(() => /must look like this now/.test(document.getElementById('lines').textContent));
+      await ready(p, 5); await p.click(`[data-way=${way}]`); const starts = [await at()]; if (await tap() && await at() !== 0) return [false, `${way}: at the very start it goes to screen ${await at()}`];
+      for (let k = 0; k < 3; k++) { await p.click('#skip'); await p.waitForTimeout(150); starts.push(await at()); }
+      await next(p); await next(p); await next(p); const mid = await at(), last = starts[3];
+      if (!await tap()) return [false, `${way}: it is off in the middle of a step`]; await p.waitForTimeout(150); if (await at() !== last) return [false, `${way}: from screen ${mid}, in the last step from ${last} on, it goes to ${await at()}`]; if (!await says()) return [false, `${way}: it doesn't say "Your cube must look like this now."`];
+      for (const to of [2, 1, 0]) { await tap(); await p.waitForTimeout(150); if (await at() !== starts[to]) return [false, `${way}: pressed again it goes to screen ${await at()}, not to ${starts[to]}, the start of the step before`]; }
+      await p.click('#skip'); await p.waitForTimeout(150); await next(p); await next(p); await tap(); await p.waitForTimeout(150); if (await at() !== starts[1]) return [false, `${way}: in step 3 it goes to screen ${await at()}, not to ${starts[1]}`];
+      await next(p); await next(p); await p.waitForTimeout(2600); await tap(); await p.waitForTimeout(150); if (await at() !== starts[1]) return [false, `${way}: much later one press goes to screen ${await at()}, not to the start of the step, ${starts[1]}`];
+      const e = await toTheEnd(p, null); if (!done(e.colours)['step 5'] || p.errors.length) return [false, `${way}: after it the end is wrong ${p.errors.join(' ')}`]; told.push(`${way}: ${mid} to ${last}, then ${starts.slice(0, 3).reverse().join(', ')}`);
+    }
+    return [true, told.join('; ')];
   } },
 };
 
