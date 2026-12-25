@@ -1,6 +1,7 @@
 {
- "version": "300b4e83d71d",
- "date": "2026-12-25 16:05 UTC",
- "main": "14cb0ae",
- "wrong": []
+ "version": "09f4f145d717",
+ "date": "2026-12-25 17:05 UTC",
+ "main": "854db5f",
+ "wrong": [],
+ "note": "\"page, scrambled\" failed in the whole run, beside a heavy photo test; alone it passed twice"
 }
