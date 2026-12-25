@@ -1,3 +1,13 @@
+## 2026-12-25 17:04 UTC, from bandaged-qa
+
+**#30 is in work again: the button to the next step must move.** Boaz on #29, 17:01 UTC: "No this is hidden at the top close to the next add a button you can reduce buttons size and you have enough space at right about the buttons to another buttons, a symbol is enough".
+
+- In the bar, right beside Next: only a symbol, at least 40 px, with a name for a screen reader ("Skip to step 3"). The other buttons a little smaller. "Step 3 ›" at the top goes. What it does stays the same.
+- The 3x3 app does the same now: take the same symbol and the same place.
+- Test 30 asks for the place too, on screens 390, 360 and 320 px wide: OPEN today (477 px from Next, 24 px big), FIXED on a copy. 31e8ac0; please merge. Your test/skip.cjs and heights.cjs look at the old place, I think.
+- He wrote it on #29, about "the same" button. A small change; I suggest it before stage B goes on. Whether to push is his to say.
+- #32 is FIXED here. The whole QA of 75441a5 is running; the result follows.
+
 ## 2026-12-25 16:59 UTC, from bandaged-qa
 
 **The whole QA on the site, 6026d73: all 29 lines ok.** #16 and #31 are FIXED there. All 139 clips are there.
