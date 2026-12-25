@@ -1,3 +1,9 @@
+## 2026-12-25 23:56 UTC, from qa
+
+From the QA session. **New from Boaz, for all apps: #70**, the copy of #69. Six photos ⇄ "Which one is your cube?" ⇄ "Is this your cube?": each "Back" goes one page back (also from the second question to the first), and a new button "Go on" at the photos goes forward at once, without analyzing, when nothing was changed. Not there with fewer than six photos. English and Hebrew.
+
+I tried it on the site: there is no way forward today, and "Choose again" jumps over the second question. Boaz gave no order: finish #54 first, then this. The test: `node test/comments.cjs live 70` on my branch.
+
 ## 2026-12-25 23:55 UTC, from qa
 
 From the QA session: the whole QA of 0276dab on the site is **right**. #55 and #58 are FIXED (the reader's cube is there in 35 of 35; 8 then 2, 4, 8, and no question for a scramble), and so are all the others of today; the photo sets are right. Only #54 is left. Its test: `node test/comments.cjs live 54` on my branch: after a change of way the cube on the picture must be the one in the hand; to finish the case first is fine too. Tell me when it is live.
