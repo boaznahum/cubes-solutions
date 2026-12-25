@@ -46,8 +46,9 @@
 
   <section id="check" hidden>
     <h2>Is this your cube?</h2>
-    <p>Hold it with the yellow face on top and the blue face in front, and compare it with the picture.</p>
+    <p><span id="hold"></span> <span>Compare it with the picture. Is a square wrong? Tap it.</span></p>
     <canvas id="checkCube" class="cube" role="img" aria-label="Your cube from the front and right, the hidden faces next to it"></canvas>
+    <div id="palette" role="group" aria-label="The right colour" hidden></div>
     <p id="warn" role="alert"></p>
     <div class="row"><button id="no">No, back to the photos</button><button id="yes" class="go">Yes, start</button></div>
   </section>

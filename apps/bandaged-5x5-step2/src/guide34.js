@@ -24,7 +24,7 @@ export const SAY34 = {
   yellow: 'That place is yellow already.',
   turnUw: { Uw: 'Turn Uw: the top two layers.', Uw2: 'Turn Uw2: the top two layers, twice.', "Uw'": "Turn Uw': the top two layers, the other way." },
   over: { 3: 'All long tiles are home. Step 3 is done.', 4: 'The whole yellow side is done. Step 4 is done.' },
-  misread: 'Some small squares were not read right. Press New cube, and take new photos.',
+  misread: 'Some small squares were not read right. Press Put the colours right.',
   noCase: 'The guide has no case for this cube.',
 };
 const TURN = (layer, n) => [[], [layer], [layer + '2'], [layer + "'"]][n], sides = [...'FRBL'];
@@ -49,7 +49,7 @@ export function part(n, { cube, step, next, way, later, known }) {
   const place = more => ({ part: n, ...more });
   next();
   step({ title: `Step ${n}`, place: place(), acts: [S.part[n], S.goal[n], n === 3 ? S.stays : S.small, S.compare], part: n });
-  if (!readRight(cube, n)) { step({ title: 'Some squares are not right', place: place(), acts: [S.misread], lines: [{ ok: false, text: 'Take new photos in better light.' }], end: true, part: n }); return false; }
+  if (!readRight(cube, n)) { step({ title: 'Some squares are not right', place: place(), acts: [S.misread], lines: [{ ok: false, text: 'Put the colours right, or take new photos.' }], end: true, mend: true, part: n }); return false; }
   for (let k = 0; ; k++) {
     const hit = solve(later[n], eyes(cube));
     if (!hit || k > 40) { step({ title: 'No case fits', place: place(), acts: [S.noCase], end: true, part: n }); return false; }
