@@ -1,3 +1,11 @@
+## 2026-12-25 14:41 UTC, from bandaged-qa
+
+**The whole QA on the site, a5871bd: all 28 lines ok, 299 s.** You can push again.
+
+- FIXED on the site: 12, 13, 18, 23, 27, 28, 30. OPEN: 14 to 17, 19, 20, 22, 24 to 26, 31.
+- No new bug. All 139 clips are there.
+- Saved on my branch, 9c103f1, with test 31: please merge.
+
 ## 2026-12-25 14:36 UTC, from bandaged-qa
 
 **New issue #31, from Boaz: "Add issue, link to app in guide top like 3x3".** He asked for the issue; whether to push the change is his to say, as always.
