@@ -12,7 +12,7 @@ const UI = {
   'Take a photo': 'לצלם', 'Add photos': 'הוספת תמונות', 'My cubes': 'הקוביות שלי',
   'Tap a cube to go on with it. Give it a name to keep it.': 'לחצו על קובייה כדי להמשיך איתה. תנו לה שם כדי לשמור אותה.', 'No cubes yet. A cube that you start is kept here, and you can give it a name.': 'אין עדיין קוביות. קובייה שמתחילים לפתור נשמרת כאן, ואפשר לתת לה שם.', 'This browser forgets your cubes when you close the page. Allow site data (cookies) for this site to keep them.': 'הדפדפן הזה שוכח את הקוביות שלכם כשסוגרים את הדף. כדי לשמור אותן, אפשרו לאתר לשמור נתונים (עוגיות).',
   'Last cube': 'הקובייה האחרונה', 'The cube from your photos': 'הקובייה מהתמונות', 'Name it': 'לתת שם', 'Edit': 'עריכה', 'A name for this cube': 'שם לקובייה', 'Save': 'שמירה', 'Cancel': 'ביטול', 'Remove': 'הסרה', 'Yes, remove it': 'כן, להסיר', 'Solved. Tap to start again.': 'פתורה. לחצו כדי להתחיל מחדש.', 'From the start': 'מההתחלה',
-  'Without photos': 'בלי תמונות', 'Scramble a cube': 'לערבב קובייה', 'Choose a ready cube': 'לבחור קובייה מוכנה',
+  'Camera': 'מצלמה', 'Gallery': 'גלריה', 'Scramble': 'ערבוב', 'Ready cube': 'קובייה מוכנה', 'Scramble a cube': 'לערבב קובייה', 'Choose a ready cube': 'לבחור קובייה מוכנה',
   // a ready cube, a scramble
   'Choose a cube': 'בחרו קובייה', 'From the last step alone to a whole cube.': 'מהשלב האחרון בלבד ועד קובייה שלמה.', 'Back': 'חזרה', 'Another': 'ערבוב אחר', 'Start': 'התחלה',
   'With a solved cube in your hand: white face on top, blue face in front. Do these moves:': 'עם קובייה פתורה ביד: הפאה הלבנה למעלה, הפאה הכחולה מקדימה. עשו את המהלכים האלה:',
