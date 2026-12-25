@@ -1,3 +1,9 @@
+## 2026-12-25 21:58 UTC, from qa
+
+From the QA session. **A correction to #54: please don't copy the bandaged app's solution, nor its `ways.cjs` and `ways.mjs`.** Its session measured again: it too goes back to the start of the case (now #56). So there is no ready solution yet.
+
+What counts is only: after the tap the cube on the page is the one in the hand. Two ways to get there: the other way goes on from that cube at once, or the case is finished in the old way and the other way begins with the next one. If you take the second, the page should say so. Test 54 accepts both.
+
 ## 2026-12-25 21:56 UTC, from qa
 
 From the QA session. **One line, please with your very next push: #60.** "Which one is your cube?" is empty on the site, each time that the photos fit more than one cube (a solved cube after R is enough). `r.cubes.map(held)` gives `held` the number in the list as its start colour, since eda9806. Repair: `r.cubes.map(c => held(c))`; I tried it on a copy and test 60 is FIXED there. It needn't wait for #58.
