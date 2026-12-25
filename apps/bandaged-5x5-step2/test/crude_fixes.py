@@ -35,27 +35,18 @@ $('no').onclick""")],
 $('mine').onclick = () => { const l = mine(); $('mineList').textContent = l.length ? '' : 'No cubes yet'; l.forEach(([c, t], i) => { const b = document.createElement('button'); b.append(document.createElement('canvas'), 'Cube ' + (i + 1)); b.onclick = () => begin(new Cube(c, t)); $('mineList').append(b); }); };
 $('no').onclick"""),
          ("src/app.js", "$('yes').onclick = () => ", "$('yes').onclick = () => { localStorage.setItem('mine', JSON.stringify([...mine(), [read.cube.colours, read.cube.tiles]])); return yes(); }; const yes = () => ")],
-    27: [("src/app.js", "function look() {", "function look() { setTimeout(() => { if (read && read.counts && Object.values(read.counts).some(v => v !== 25)) $('warn').textContent = 'Some small squares were hard to read.'; }, 100);")],
-    28: [("src/app.js", "`Step ${p.part}: ${p.name}`", "`Step ${p.part}`")],
+    31: [("../../guides/bandaged-5x5/index.html", '<nav class="toc-box"', '<p id="app" class="note"><a href="../../apps/bandaged-5x5-step2/">Your own cube: open the app</a></p><nav class="toc-box"')],
     22: [("src/app.js", "$('yes').hidden = open1", "$('yes').hidden = false"), ("src/guide.js", "  while (downOf(cube).length) {", SOLVED + "  steps.push({ round: 0, lines: [], marks: [], acts: ['Solved.'], turn: [], cube: cube.copy(), after: cube.copy(), title: 'Solved', end: true }); return steps;\n  while (!start.blocked && downOf(cube).length) {")],
     24: [("src/guide.js", END, SOLVED + "  steps[steps.length - 1].after = cube.copy();\n" + END)],
 }
-
-
-def jump(to):
-    """A button to the next step; to: the number of the screen it goes to (part(s): the step of a screen)."""
-    return [("index.html", '<p id="where"></p>', '<p id="where"></p><button id="jump">Next step</button>'),
-            ("src/app.js", "$('back').onclick", "const part = s => s.part || s.place?.part || 2; $('jump').onclick = () => { const last = steps.length - 1, i = " + to + "; go(i < 0 ? last : Math.min(i, last)); };\n$('back').onclick")]
-
-
-FIX[30] = jump("steps.findIndex(s => part(s) > part(steps[at]))")
 FIX[25] = FIX[24]
 FIX[26] = FIX[22]
 
 # Changed in a wrong way: the test must still say OPEN
+GO = "if (to) { jumped = to.i; go(to.i); }"
 ROUGH = {
-    "30, inside the step": jump("1 + steps.findIndex(s => part(s) > part(steps[at]))"),
-    "30, the next case": jump("steps.findIndex(s => s.round > steps[at].round)"),
+    "30, inside the step": [("src/app.js", GO, "if (to) go(to.i + 1);")],
+    "30, the next case": [("src/app.js", GO, "go(Math.max(at, steps.findIndex(s => s.round > steps[at].round)));")],
 }
 
 
@@ -78,9 +69,9 @@ def test(key):
         return key, next((x for x in r.stdout.split("\n") if x.startswith(("FIXED", "OPEN"))), r.stdout + r.stderr)
 
 
-asked = [int(a) for a in sys.argv[1:]] or list(FIX)
+asked = [int(a) for a in sys.argv[1:]] or [*FIX, 30]
 with ThreadPoolExecutor(3) as pool:
-    got = list(pool.map(test, asked + [k for k in ROUGH if int(k.split(",")[0]) in asked]))
+    got = list(pool.map(test, [n for n in asked if n in FIX] + [k for k in ROUGH if int(k.split(",")[0]) in asked]))
 bad = 0
 for key, line in got:
     ok = line.startswith("OPEN" if key in ROUGH else "FIXED") and "THE TEST ITSELF" not in line

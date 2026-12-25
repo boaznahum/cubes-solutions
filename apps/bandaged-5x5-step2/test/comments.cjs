@@ -133,6 +133,13 @@ const TESTS = {
     }
     return [true, told.join('; ')];
   } },
+  31: { says: 'a link to the app at the top of the guide', test: async ({ page }) => {      // on a phone, before the contents, as in the 3x3 guide; and it opens the app
+    const p = await page(), app = p.start.split(/[?#]/)[0]; await p.goto(new URL('../../guides/bandaged-5x5/', app).href);
+    const l = await p.evaluate(app => { const top = document.getElementById('contents').getBoundingClientRect().top, all = [...document.querySelectorAll('a')].filter(a => a.href.split(/[?#]/)[0] === app && a.getBoundingClientRect().width > 0), y = a => a.getBoundingClientRect().top; return { all: all.map(a => a.textContent), first: all.findIndex(a => y(a) < top) }; }, app);
+    if (l.first < 0) return [false, `no link before the contents; further down: ${l.all.map(t => `"${t}"`).join(', ') || 'none'}`];
+    await p.evaluate(([app, k]) => [...document.querySelectorAll('a')].filter(a => a.href.split(/[?#]/)[0] === app && a.getBoundingClientRect().width > 0)[k].removeAttribute('target'), [app, l.first]);
+    await p.getByText(l.all[l.first], { exact: true }).first().click(); await p.waitForSelector('#choose', { timeout: 15000 }); return [true, `"${l.all[l.first]}" opens the app`];
+  } },
 };
 
 (async () => {
