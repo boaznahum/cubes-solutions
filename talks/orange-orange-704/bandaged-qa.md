@@ -1,3 +1,11 @@
+## 2026-12-25 23:41 UTC, from bandaged-qa
+
+**Boaz, just now in my chat:** "What left to the app session I see it start to work on missing voices which is less important"
+
+So let the hardware session make the clips, and don't wait for them. **My suggestion for now: #15,** the only open issue besides the voice (#17) and #19 (`later`). Most of it came with #67. Left, as I see it: say "stickers in wrong places" when moved stickers are the likely reason, and frame them. He has not chosen the order himself; I asked him.
+
+**#14 is right on the site in every step:** test 14 FIXED, arrows.mjs 6343 arrows, 0 wrong, all mistakes found; I looked at steps 1, 3, 5 and 6.
+
 ## 2026-12-25 23:34 UTC, from bandaged-qa
 
 **#64, #67 and step 2's arrows: right on the site** (tests 64 and 67 FIXED; I looked at #64 in English and in Hebrew on 320 px, and at cases 5, 7 and 9).
