@@ -3,7 +3,7 @@
 // sentence, then the turn. An orange outline goes with its piece when the cube turns, a cyan one is a place and stays; in step 1 it goes with the top.
 // Two ways. "beginner": with the reasons; the first time a row of moves comes, one move for each Next, after that flowing. "advanced": what to do.
 import { STEPS, next } from './engine.js';
-import { carried } from './draw.js';
+import { carried, movedTo } from './draw.js';
 import { NAMES } from './legal.js';
 import { ORDER, back, grade, guided, real, startOf, table } from './colours.js';
 
@@ -144,7 +144,7 @@ export function script(start, rules, way, { from = 'photos', open = null, base =
   };
   const after = (marks, moves) => moves.reduce(carried, marks), orange = ats => ats.map(at => ({ at, colour: 'orange' }));
   const road = (at, to) => [...(to && to !== at ? [{ at: to, colour: 'cyan', ...(stage === 'cross' && { rides: true }) }] : []), { at, colour: 'orange' }];
-  const turns = moves => moves.map(m => ({ move: m, say: SAY.move(m) })), whole = moves => moves.map(m => ({ move: m, say: SAY.turnTo[m] }));
+  const turns = moves => moves.map(m => ({ move: m, say: SAY.move(m) })), whole = moves => moves.map(m => ({ move: m, say: SAY.turnTo[m], arrows: [['layer', m]] }));
   /** Only the beginner hears these; only the first time. */
   const why = (...l) => (slow ? l.flat().filter(Boolean) : []), once = t => { if (known.has(t)) return []; known.add(t); return why(t); };
 
@@ -170,16 +170,18 @@ export function script(start, rules, way, { from = 'photos', open = null, base =
     });
   }
   /** The round arrow for turns that only bring something to where it must be: from the orange piece to where it goes. Of two, the one that ends on the left. */
-  const way1 = (marks, moves) => { const l = marks.filter(m => m.colour === 'orange'), m = l.find(m => after([m], moves)[0].at === 'UL') || l[0]; return m && [['layer', moves, m.at]]; };
+  const way1 = (marks, moves) => { const l = marks.filter(m => m.colour === 'orange'), m = l.find(m => after([m], moves)[0].at === 'UL') || l[0]; return m && [['layer', moves[0], m.at]]; };
   /** A turn that brings something to where it must be. arrow: a round one shows the way. */
   const set = (name, words, moves, marks, arrow = true) => step({ title: moves.join(' '), name, big: true, sequence: moves, together: true, acts: showing(words, turns(moves), arrow && way1(marks, moves)), before: marks, marks: after(marks, moves), wait: slow });
 
-  /** Step 1: one turn after the other, each with its reason, never a row of letters. list: [{move, say, arrow}]. Slow the first time that a case comes. */
+  /** Step 1: one turn after the other, each with its reason, never a row of letters. list: [{move, say}]. Slow the first time that a case comes.
+   *  Each turn has its arrow: from the edge to where it goes; if the edge doesn't move, from its place, which goes with the top. */
   function thoughts(name, key, list, marks, { over = true, tail = null } = {}) {
-    const fresh = slow && !known.has('case ' + key), again = slow && !fresh; known.add('case ' + key);
-    list.forEach(({ move, say, arrow }, k) => {
+    const fresh = slow && !known.has('case ' + key), again = slow && !fresh; known.add('case ' + key); let place = 'UF';
+    list.forEach(({ move, say }, k) => {
       const last = over && k === list.length - 1, words = [...(again && !k ? [SAY.known] : []), ...say.filter(Boolean)];
-      step({ big: true, name, title: move, sequence: [move], rule: played, arrow, acts: [...words.map((t, i) => (i || k ? t : { say: t, marks })), ...turns([move]), ...why(last && tail)], together: true, before: marks, marks: after(marks, [move]), wait: fresh || last });
+      const from = marks.find(m => m.colour === 'orange' && m.at.includes(move[0]))?.at || place; if (move[0] === 'U') place = movedTo(place, move);
+      step({ big: true, name, title: move, sequence: [move], rule: played, acts: [...showing(words.map((t, i) => (i || k ? t : { say: t, marks })), turns([move]), [['layer', move, from]]), ...why(last && tail)], together: true, before: marks, marks: after(marks, [move]), wait: fresh || last });
       marks = after(marks, [move]);
     });
     return marks;
@@ -238,7 +240,7 @@ export function script(start, rules, way, { from = 'photos', open = null, base =
       if (acts.length) step({ title: what, acts, before: first ? [] : marks, marks: after(marks, hold), wait: slow });
       if (hold.length) return;
     }
-    if (hit.do === 'set') return set(what, name === 'cross' ? [SAY.atBottom, SAY.under] : why(!now.last && name !== 'middle' && SAY.atBottom, name === 'middle' ? SAY.above : SAY.under), hit.moves, marks, name !== 'cross');
+    if (hit.do === 'set') return set(what, name === 'cross' ? [SAY.atBottom, SAY.under] : why(!now.last && name !== 'middle' && SAY.atBottom, name === 'middle' ? SAY.above : SAY.under), hit.moves, marks);
     if (name === 'cross') return cross(what, hit, now, marks);
     const white = hit.rule.shows && hit.rule.shows.split(' ')[1];
     if (rule === 'corner-out') return play(what, hit.rule.parts, [why(hit.at === hit.to ? SAY.topTurned : SAY.topWrong, SAY.takeOut)], marks);
@@ -262,7 +264,7 @@ export function script(start, rules, way, { from = 'photos', open = null, base =
     if (hit.moves.length === 1) return thoughts(what, at + white, [{ move: hit.moves[0], say: at === 'DF' ? [where, SAY.white.D, SAY.straight] : [where, SAY.fitsFront] }], marks, done);
     return thoughts(what, at + white, row(hit.moves, [where, SAY.white[white]]), marks, done);
     /** The three thoughts: the place comes to the edge, the edge goes in, the top goes back. */
-    function row([there, into, home], lead) { return [{ move: there, say: [...lead, there === 'U2' ? SAY.comesBack : SAY.comes] }, { move: into, say: [SAY.upBack[into] || SAY.up], arrow: SAY.upBack[into] && into }, { move: home, say: [back(true)] }]; }
+    function row([there, into, home], lead) { return [{ move: there, say: [...lead, there === 'U2' ? SAY.comesBack : SAY.comes] }, { move: into, say: [SAY.upBack[into] || SAY.up] }, { move: home, say: [back(true)] }]; }
   }
 
   /** Step 4a: a dot, an L or a line. */
