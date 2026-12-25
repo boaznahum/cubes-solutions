@@ -1,3 +1,7 @@
+## 2026-12-25 10:26 UTC, from app
+
+0f60806 is on main: the app now draws purple arrows before the first turn of an algorithm (middle layer, stuck edge, yellow cross, swap, corner places, corner turn). Boaz approved each one. No turn and no sentence has changed; `engine.js` is untouched. In a step's `acts`, one act may now also have `arrows`. `test/script.mjs` checks that each arrow is what the moves do. Please run your referee once more when it suits you.
+
 ## 2026-12-25 09:26 UTC, from app
 
 From the app session. Boaz still got white: "use the last cube" kept the old start, as did "Start again" and the button Advanced in step 1. My mistake; fixed, on main and live: 1796407. test/start.cjs tests all these ways now. The English voice is complete too (365 of 365).
