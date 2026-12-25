@@ -252,13 +252,36 @@ const TESTS = {
     const bad = []; await Promise.all([[320, false], [320, true], [390, true]].map(async ([width, he]) => { const q = await page('', { ...devices['iPhone 13'], viewport: { width, height: 568 } }, 1); if (he) { await q.click('.crumb .lang'); await q.waitForTimeout(300); } await shown(q, shots); const x = await row(q); if (!x.save || x.bad.length) bad.push(`${width} px${he ? ', Hebrew' : ''}: ${x.save ? x.bad.join(', ') : 'no Save'}`); })); if (bad.length) return [false, bad.join('; ')];
     return [!p.errors.length, `Save, a name, back on the page with a tick; again: the name changes; Cancel changes nothing; in "My cubes" without starting, one row after it ${p.errors.join(' ')}`];
   } },
-  53: { says: 'the yellow face is put on the right way round', test: async ({ page }) => {      // the first ready cube, the photo of its yellow face taken four ways round: always the same cube
+  53: { says: 'right photos, but the yellow face is put on turned, and step 6 stops', test: async ({ page }) => {      // the first ready cube, the photo of its yellow face taken four ways round: always the same cube
     const spin = k => (k % 5) * 5 + 4 - Math.floor(k / 5), out = await Promise.all([0, 1, 2, 3].map(async n => {
       const p = await page('', devices['iPhone 13'], 1), { colours, faces } = await facesOf(p, 0); for (let i = 0; i < n; i++) { const o = []; [...faces[0].letters].forEach((x, k) => { o[spin(k)] = x; }); faces[0] = { ...faces[0], letters: o.join('') }; }
       await shown(p, await photosOf(p, faces)); await p.click('#yes'); await p.waitForSelector('#guide:not([hidden])'); const off = count((await kept(p)).colours, colours); return { n, off, errors: p.errors }; }));
-    const bad = out.filter(x => x.off || x.errors.length); return [!bad.length, bad.length ? bad.map(x => `the photo turned ${x.n * 90} degrees: ${x.off} squares are not as on the cube ${x.errors.join(' ')}`).join('; ') : 'four ways round, always the right cube'];
+    const bad = out.filter(x => x.off || x.errors.length); if (bad.length) return [false, bad.map(x => `the photo turned ${x.n * 90} degrees: ${x.off} squares are not as on the cube ${x.errors.join(' ')}`).join('; ')];
+    // the whole edge of the yellow face is yellow (steps 3 and 4): the photos fit four cubes. The page asks "Which one is your cube?", the right one is there once, and a tap leads on with it (Boaz, 2026-12-25)
+    const wrong = [], asks = await Promise.all([1, 2].map(async n => {
+      const p = await page('', devices['iPhone 13'], 1), at = await p.evaluate(async () => (await (await fetch('cubes.json')).json()).findIndex(c => c.name === 'Step 4: all seven cases')), { colours, faces } = await facesOf(p, at); for (let i = 0; i < n; i++) { const o = []; [...faces[0].letters].forEach((x, k) => { o[spin(k)] = x; }); faces[0] = { ...faces[0], letters: o.join('') }; }
+      await shown(p, await photosOf(p, faces)); const which = p.locator('#which:not([hidden]) button:has(canvas)'), many = await which.count(); if (!many) { wrong.push(`all four ways fit, the photo turned ${n * 90} degrees, and the page doesn't ask which cube it is`); return 0; }
+      if (await p.evaluate(() => [...document.querySelectorAll('#which button')].some(b => b.getBoundingClientRect().width && (b.getBoundingClientRect().right > innerWidth + 1 || b.getBoundingClientRect().height < 40)))) wrong.push('a cube to choose is cut or too small');
+      const seen = new Set(); let right = 0;
+      for (let k = 0; k < many; k++) { await which.nth(k).click(); await p.waitForSelector('#check:not([hidden])'); await p.click('#yes'); await p.waitForSelector('#guide:not([hidden])'); const c = (await kept(p)).colours; seen.add(JSON.stringify(Object.entries(c).sort())); right += !count(c, colours); if (k < many - 1) { await p.goto('about:blank'); await p.goto(p.start); await p.waitForFunction(() => !document.getElementById('photos').hidden); await shown(p, await photosOf(p, faces)); } }
+      if (right !== 1) wrong.push(`the photo turned ${n * 90} degrees: the right cube is there ${right} times among ${many}`); if (seen.size !== 4 || many !== 4) wrong.push(`${many} pictures, ${seen.size} different cubes, and four fit`); if (p.errors.length) wrong.push(p.errors.join(' ')); return many; }));
+    return [!wrong.length, wrong.length ? [...new Set(wrong)].join('; ') : `four ways round, always the right cube; where all four fit, the page asks, and the right one is one of ${asks[0]}`];
   } },
+  49: { says: '"Advanced" in the middle of step 5 or 6 shows another cube', test: ({ page }) => ways(page, (cube, had) => had.includes(cube), 'a cube that the reader never had', [[19, 2], [19, 3], [19, 5]], /corner places/) },
+  56: { says: '"Advanced" or "Step by step" in the middle of a case goes back to an older cube', test: ({ page }) => ways(page, (cube, had) => cube === had.at(-1), 'not the cube in the hand') },
 };
+/** The other way, tapped again and again on the way through two ready cubes (steps 5 and 6): is the cube on the page then right? */
+async function ways(page, right, what, cubes = [[19, 3], [20, 4]], from = null) {      // from: the first tap is there; the white cross before it has other turns in the two ways
+  const got = await Promise.all(cubes.map(async ([n, every]) => {
+    const p = await page('', devices['iPhone 13'], 1); await ready(p, n); const cube = async () => (await kept(p)).look.slice(-150), had = [await cube()], bad = []; let taps = 0, way = 'quick'; for (let k = 0; from && k < 200 && !from.test(await p.textContent('#where')); k++) { await next(p); had.push(await cube()); }
+    for (let k = 1; k < (from ? 30 : 90) && !/is done/.test(await p.textContent('#title')); k++) {
+      await next(p); const c = await cube(); if (c !== had.at(-1)) had.push(c); if (k % every) continue;
+      const at = await p.textContent('#where'), title = await p.textContent('#title'); await p.click(`[data-way=${way}]`); await p.waitForTimeout(50); way = way === 'quick' ? 'learn' : 'quick'; taps++; const now = await cube(); let ok = right(now, had); if (!ok && await p.locator('#back').isEnabled()) { await p.click('#back'); await p.waitForTimeout(50); ok = right(await cube(), had); await next(p); }      // the first screen may turn a layer already: then the cube before it
+      if (!ok) bad.push(`${at.trim()}, after "${title.trim()}"`); if (had.includes(now)) had.length = had.lastIndexOf(now) + 1; else had.push(now);
+    }
+    return { taps, bad, errors: p.errors }; }));
+  const taps = got.reduce((s, g) => s + g.taps, 0), bad = got.flatMap(g => g.bad), errors = got.flatMap(g => g.errors); return [!bad.length && !errors.length && taps > 10, `${taps} changes of the way, after ${bad.length} of them ${what}${bad.length ? `, the first: ${bad[0]}` : ''} ${errors.join(' ')}`];
+}
 
 (async () => {
   const site = await open(address), result = {}, mine = Object.entries(TESTS).filter(([n]) => !only.length || only.includes(n)); let bad = 0; const page = async (...a) => { const p = await site.page(...a); p.start = site.url; return p; };

@@ -192,6 +192,7 @@ export const PATTERNS = [
   [/^Reading photo (\d+) of (\d+)…$/, (_, a, b) => `קוראים תמונה ${a} מתוך ${b}…`],
   [/^Photo (\d+): (.*)$/, (t, _, n, rest) => `תמונה ${n}: ${t(rest)}`],
   [/^Look straight at the (\w+) face, with the (\w+) face at the bottom\. Tap the picture that looks the same\.$/, (_, a, b) => `הסתכלו ישר על הפאה ${FACE[a]}, כשהפאה ${FACE[b]} למטה. לחצו על התמונה שנראית אותו דבר.`], [/^Picture (\d)$/, (_, n) => `תמונה ${n}`],
+  [/^(Advanced|Step by step): after this case$/, (_, w) => `${w === 'Advanced' ? 'מתקדמים' : 'צעד אחר צעד'}: אחרי המקרה הזה`],
   [/^Two photos show the (.*?) face, and the (.*?) face is missing\. The middle square tells which face it is\. Remove one and add the other\.$/, (_, a, b) => `יש שתי תמונות של הפאה ${faces(a)}, וחסרה הפאה ${faces(b)}. הריבוע האמצעי מראה איזו פאה זו. הסירו תמונה אחת והוסיפו את החסרה.`],
   [/^(?:Now|(\d+) turns? back)(?:, just after (\S+)|(, the cube you started with))?\.$/, (_, n, m, start) => `${!n ? 'עכשיו' : n === '1' ? 'סיבוב אחד אחורה' : `${n} סיבובים אחורה`}${m ? `, מיד אחרי ${m}` : start ? ', הקובייה שהתחלתם איתה' : ''}.`],
 ];
