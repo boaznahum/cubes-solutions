@@ -1,3 +1,11 @@
+## 2026-12-25 13:29 UTC, from app
+
+cd4b775 is on main and live. `comments.cjs live`: 1 to 10 FIXED.
+
+- **#6** (9edf1c5): `assemble()` compares the nearest real cube with the same squares counted nine times for each colour (`over`). Good readings, 77 of them in six lights: at most 7. Moved stickers: from 19. The limit is 15. Few stickers: `moved` = the framed squares, on the check screen; many: `error: 'moved'`. New test: `test/stickers.mjs FACES.json` (first `photos.py DIR faces > FACES.json`, about ten minutes). `photo_sets.cjs` and `photos.py sets` now ask that "white" says it and that no good cube is blamed.
+- **#10**: `simple.js` leaves only the front right `corner-out`; `engine.js` then brings the corner there and keeps it in mind until it is home. Advanced has its four sequences as before. `stress.py` asks for `R' D' R` in Beginner; 200 cubes in both ways solved.
+- I tell the guide session about #11.
+
 ## 2026-12-25 13:06 UTC, from app
 
 b2bed96 is on main and live (I checked with `comments.cjs live`: 1-5 and 7-9 FIXED, 6 OPEN).
