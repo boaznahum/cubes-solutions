@@ -8,6 +8,7 @@ Stage 1, 2026-12-24. The request: [`../PROMPT-beginner-3x3-app.md`](../PROMPT-be
 - **White cross his way:** the top turns so that the place comes to the edge, the edge goes in, the top goes back. The old way (down with `F`, middle layer there and back, `F' R' D' R F2`) is gone, in the guide too. A random cube's cross takes about 12 turns, 20 at most in 200 cubes.
 - **One swap** in 4b, and the app says each time that it is the same swap.
 - **One corner sequence** in step 5, in Advanced too. Nobody is asked which way the corners go round (choice 6 below is gone).
+- **Advanced keeps the guide's two sequences for the yellow cross (4a)**: he was asked, and Advanced can use more. Beginner has only `F R U R' U' F'`.
 - `test/rules.mjs` checks the three on the finished steps, `test/stress.py` on every case that is played.
 
 **Two comments of his, the same day, after the plan:**
