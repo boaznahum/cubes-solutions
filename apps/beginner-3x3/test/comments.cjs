@@ -112,6 +112,14 @@ const TESTS = {
     const n = {}; for (const s of await steps()) if (s.cyan[1] && ['corners', 'middle'].includes(s.stage)) { const k = n[s.stage] = n[s.stage] || [0, 0]; k[0] += s.cyan[0]; k[1] += s.cyan[1]; }
     return [Object.keys(n).length > 1 && Object.values(n).every(([a, b]) => a === b), 'the cyan outline is where its place is while the layers turn: ' + Object.entries(n).map(([k, v]) => `${k} ${v.join(' of ')}`).join(', ')];
   } },
+  10: { says: 'a corner stuck on top always goes to the front right first', test: async ({ steps }) => {      // Beginner, step 2: only R' D' R takes a corner down, and nothing is turned on the back or the left
+    const out = {}, OUT = ["R' D' R", "F' D' F", "B' D' B", "B D' B'"]; let turns = 0, back = 0;
+    for (const s of await steps()) if (s.way === 'beginner' && s.stage === 'corners') {
+      for (const { move } of s.moves) if (!/^[xyz]/.test(move)) { turns++; if (/^[BL]/.test(move)) back++; }
+      const q = s.sequence.split(' ').filter(m => !/^[xyz]/.test(m)).join(' '); if (OUT.includes(q) && !(s.at > 0)) out[q] = (out[q] || 0) + 1;
+    }
+    return [out[OUT[0]] > 0 && Object.keys(out).length === 1 && !back, `corners taken down: ${Object.entries(out).map(([q, n]) => `${q} ${n} times`).join(', ')}; turns of the back or the left: ${back} of ${turns}`];
+  } },
 };
 
 (async () => {
