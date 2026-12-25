@@ -306,6 +306,16 @@ const TESTS = {
       if (n < 2) wrong.push(`solved, then ${moves}: ${n} cubes to choose from`); else { await pictures.first().click(); await p.waitForTimeout(400); if (!(await p.locator('#check').isVisible())) wrong.push(`${moves}: a tap on a cube doesn't lead on`); } if (/with ,/.test(text)) wrong.push('"Hold yours with ,": how to hold it is missing'); wrong.push(...p.errors);
     })); return [!wrong.length, [...new Set(wrong)].join('; ') || `cubes to choose from: ${told.join(', ')}, and a tap leads to "Is this your cube?"`];
   } },
+  62: { says: 'after choosing photos the page looks stuck', test: async ({ page }) => {      // in every moment until the next page: does something inside the screen say that it reads? And a problem at the end: is it inside the screen?
+    const bad = [], wait = p => p.waitForFunction(() => document.getElementById('photos').hidden || document.querySelectorAll('#thumbs button').length === 6 && !/^Reading/.test(document.getElementById('problem').textContent) && document.getElementById('problem').textContent, null, { timeout: 90000 }).then(() => p.waitForTimeout(700)),
+      one = async (height, wrong) => {
+      const p = await page('', { ...devices['iPhone 13'], viewport: { width: height < 600 ? 320 : 390, height } }), faces = await facesOf(p, 5), shots = await photosOf(p, wrong ? [...faces.slice(0, 5), faces[0]] : faces);
+      await p.evaluate(() => { window.seen = []; const inside = r => r.width && r.top >= 0 && r.bottom <= innerHeight + 1, look = () => { if (document.getElementById('photos').hidden) return; const walk = document.createTreeWalker(document.getElementById('photos'), NodeFilter.SHOW_TEXT); let says = false; while (walk.nextNode()) { const e = walk.currentNode; if (!/\breading\b/i.test(e.data)) continue; const r = document.createRange(); r.selectNodeContents(e); says ||= inside(r.getBoundingClientRect()); } const m = document.getElementById('problem').textContent; if (m && !/^Reading/.test(m) && document.querySelectorAll('#thumbs button').length === 6) window.busy = false; if (window.busy) seen.push(says); setTimeout(look, 30); }; look(); });
+      const [chooser] = await Promise.all([p.waitForEvent('filechooser'), p.locator('#files').evaluate(e => e.click())]); await p.evaluate(() => { document.getElementById('files').addEventListener('change', () => setTimeout(() => { window.busy = true; }, 50), { capture: true }); }); await chooser.setFiles(shots); await wait(p);
+      const seen = await p.evaluate(() => { window.busy = false; return seen; }), dark = seen.filter(x => !x).length; if (seen.length && dark > 2 && dark > seen.length * .1) bad.push(`${height} px high: for ${Math.round(100 * dark / seen.length)}% of the time nothing on the screen says that it is reading`);
+      if (wrong && !(await p.evaluate(() => { const r = document.getElementById('problem').getBoundingClientRect(); return document.getElementById('problem').textContent.trim() && r.top >= 0 && r.top < innerHeight - 20; }))) bad.push(`${height} px high: the message about a problem is below the screen`); if (p.errors.length) bad.push(p.errors.join(' ')); };
+    await Promise.all([one(664), one(568), one(664, true)]); return [!bad.length, bad.join('; ') || 'it always says in view that it is reading, and a problem is in view too'];
+  } },
 };
 
 (async () => {
