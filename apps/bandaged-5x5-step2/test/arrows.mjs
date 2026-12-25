@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import { drawn } from '../src/arrows.js';
 import { apart } from '../src/apart.js';
 import { packed, ready } from '../src/bank.js';
-import { carry, moved } from '../src/cube.js';
+import { carry, moved, pieceOf } from '../src/cube.js';
 import { script } from '../src/guide.js';
 import { readLater, readPage } from '../src/page.js';
 const read = f => fs.readFileSync(new URL('../../../guides/' + f, import.meta.url), 'utf8'), page = read('bandaged-5x5/index.html'), { cases } = readPage(page), later = readLater(page, JSON.parse(read('bandaged-5x5/algs.json')), read('beginner-3x3/index.html'));
@@ -25,19 +25,23 @@ function goes(l) {
   return Math.sign((b[0] - b[2]) - (a[0] - a[2])) === (to[row][0] === 'R' || to[row][0] === 'B' ? 1 : -1);
 }
 function check(spoil) {
-  const bad = [], no = t => { if (!bad.includes(t)) bad.push(t); }; let arrows = 0, setups = 0;
+  const bad = [], no = t => { if (!bad.includes(t)) bad.push(t); }; let arrows = 0, setups = 0; const rows = {};
   const known = later[4].filter(c => apart(c, later[4])).map(c => c.id).sort().join(); if (known !== 's4-t-row3-L,s4-t-row3-R,s4-x-row4-L') no(`taken apart: ${known}`);
   for (const c of JSON.parse(fs.readFileSync(new URL('../cubes.json', import.meta.url)))) for (const way of ['learn', 'quick']) {
     const all = script(ready(c), cases, way, 'bank', later).map(s => (spoil ? spoil(s) : s)), where = s => `${c.name}, ${way}, "${s.title}"`; let told = new Set();
     all.forEach((s, i) => {
-      if (s.place?.number && s.sequence && !s.at && !s.acts.some(a => a.arrows?.[0][0] === 'tile' && a.arrows[0][1] === s.tile)) no(`${where(s)}: no arrow from the long tile`);
+      // each orange piece that a row takes to another place has its arrow, and no other has one
+      if (s.sequence && !s.at && s.place?.part !== 4) {
+        const from = s.tiles || (s.tile ? [s.tile] : (s.before || []).filter(m => m.colour === 'orange' && !m.only).map(m => m.place)), of = id => pieceOf(id.split(' ')[0]).slice().sort().join(), go = (s.place.id === 'twist' ? [] : from).filter(p => of(s.sequence.reduce(moved, p)) !== of(p)).map(of).sort().join('|');
+        const has = s.acts.flatMap(a => (a.arrows || []).filter(l => l[0] === 'tile').map(l => of(l[1]))).sort().join('|'); if (has !== go) no(`${where(s)}: arrows from ${has || 'nowhere'}, not from ${go || 'nowhere'}`); if (go) rows[s.place?.part || 2] = (rows[s.place?.part || 2] || 0) + 1;
+      }
       let at = s.tiles?.[0] || s.marks.find(m => m.colour === 'orange')?.place;
       for (const [k, a] of s.acts.entries()) {
         for (const l of a.arrows || (a.move && !s.sequence ? [['turn', a.move]] : [])) {
           arrows++; if (goes(l) === false) no(`${l.join(' ')}: the wrong way`);
           if (l[0] === 'turn' && l[2]) { if (l[2] !== at) no(`${where(s)}: the setup's arrow isn't at the piece`); at = moved(l[2], l[1]); }
           if (l[0] === 'to' || l[0] === 'tile') {      // the piece really goes from here to there: the moves of this row that come after the arrow, up to the undo
-            const rest = [...s.acts.slice(k).filter(x => x.move).map(x => x.move), ...(s.together ? [] : all.slice(i + 1).filter((x, j) => x.sequence === s.sequence && x.at === s.at + j + 1).flatMap(x => x.turn))], short = a.arrows.length > 1;
+            const rest = [...s.acts.slice(k).filter(x => x.move).map(x => x.move), ...(s.together ? [] : all.slice(i + 1).filter((x, j) => x.sequence === s.sequence && x.at === s.at + j + 1).flatMap(x => x.turn))], short = l[0] === 'to' && a.arrows.length > 1;
             const from = short ? moved(l[1], rest[0] === 'F' ? "F'" : 'F') : l[1];      // Advanced: both arrows are there before the setup
             if (rest.reduce(moved, from) !== l[2]) no(`${where(s)}: the piece doesn't go where the arrow points`);
           }
@@ -55,11 +59,11 @@ function check(spoil) {
       if (start) { const cube = s.cube.copy(), long = packed(cube.copy().turn([split.setup, ...split.core, split.undo].join(' '))); if (long !== packed(cube.turn(hit.moves))) no(`${where(s)}: the two ways end in two cubes`); }
     });
   }
-  return { bad, arrows, setups };
+  return { bad, arrows, setups, rows };
 }
 if (process.argv[2] === 'broken') {
   let missed = 0; for (const [name, spoil] of Object.entries(MISTAKES)) { const { bad } = check(spoil); if (!bad.length) missed++; console.log(`${bad.length ? 'found' : 'MISSED'}: ${name}${bad.length ? ` (${bad[0]})` : ''}`); }
   process.exit(missed ? 1 : 0);
 }
-const { bad, arrows, setups } = check();
-bad.slice(0, 12).forEach(t => console.log(t)); console.log(`${arrows} arrows, ${setups} pieces with a setup, ${bad.length} wrong`); process.exit(bad.length || !setups ? 1 : 0);
+const { bad, arrows, setups, rows } = check();
+bad.slice(0, 12).forEach(t => console.log(t)); console.log(`rows with arrows in steps ${Object.entries(rows).map(([k, n]) => `${k}: ${n}`).join(', ')}`); console.log(`${arrows} arrows, ${setups} pieces with a setup, ${bad.length} wrong`); process.exit(bad.length || !setups || [1, 2, 3, 5, 6].some(k => !rows[k]) ? 1 : 0);

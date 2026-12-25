@@ -137,12 +137,13 @@ const server = http.createServer((q, r) => {
     const t = Date.now(); await p.setInputFiles('#files', photos);
     await p.waitForSelector('#check:not([hidden])', { timeout: 60000 }); console.log(`photos read in ${Date.now() - t} ms`, await p.textContent('#warn'));
     await p.waitForTimeout(200); await shot('5-check'); await p.click('#no'); await shot('6-photos'); await p.locator('#thumbs button').first().click(); await shot('7-corners'); await p.click('#cornersOk'); await p.click('#yes'); await end('photos');
-    // hard to read, but it can be solved: the reader may go on; a cube that can't be solved: not (#67)
-    for (const [bad, wrong, hidden] of [[6, false, false], [6, true, true], [0, true, true]]) {
-      await p.route('**/src/assemble.js', async r => { const t = await (await r.fetch()).text(); await r.fulfill({ contentType: 'text/javascript', body: t.replace('return { cube, bad, unsure, badTiles, yellow,', `${wrong ? "cube.colours.U11 = 'G'; " : ''}return { cube, bad: ${bad}, unsure: ${bad > 0}, badTiles, yellow: ${!wrong},`) }); });
+    // hard to read, but it can be solved: the reader may go on. One wrong square in a yellow layer that is done: the app puts it right by itself (yellowDone), so he may go on too. A cube that can't be solved: not (#67)
+    const LAYER = "cube.colours.U11 = 'G'; ", FLIPPED = '[cube.colours.F53, cube.colours.D13] = [cube.colours.D13, cube.colours.F53]; ';
+    for (const [bad, wrong, hidden] of [[6, '', false], [6, LAYER, false], [0, LAYER, false], [0, FLIPPED, true]]) {
+      await p.route('**/src/assemble.js', async r => { const t = await (await r.fetch()).text(); await r.fulfill({ contentType: 'text/javascript', body: t.replace('return { cube, bad, unsure, badTiles, yellow,', `${wrong}return { cube, bad: ${bad}, unsure: ${bad > 0}, badTiles, yellow: ${wrong !== LAYER},`) }); });
       await p.evaluate(() => localStorage.clear()); await p.reload(); await p.setInputFiles('#files', photos); await p.waitForSelector('#check:not([hidden])', { timeout: 60000 }); await p.waitForFunction(() => !document.getElementById('warn').classList.contains('clock'));
-      console.log(`yellow layer ${wrong ? 'not ' : ''}seen, ${bad} pieces misread: "${await p.textContent('#warn')}"`);
-      if (await p.locator('#yes').isHidden() !== hidden) errors.push('the button Yes, with ' + bad);
+      console.log(`yellow layer ${wrong === LAYER ? 'not ' : ''}seen, ${wrong === FLIPPED ? 'an edge flipped' : bad + ' pieces misread'}: "${await p.textContent('#warn')}"`);
+      if (await p.locator('#yes').isHidden() !== hidden) errors.push(`the button Yes, with ${bad}, ${wrong || 'nothing wrong'}`);
       if (!hidden) { await p.waitForTimeout(200); await shot('A-hard-to-read'); await p.click('#yes'); await end('hard to read, the reader went on'); }
       await p.unroute('**/src/assemble.js');
     }
