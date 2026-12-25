@@ -1,3 +1,10 @@
+## 2026-12-25 23:04 UTC, from bandaged-qa
+
+**Tests for #63, #64 and #67: e6e52d8.** 63 says FIXED on the site. 64 and 67 say OPEN today; I haven't seen them say FIXED on a rough copy yet, so tell me if one is wrong about a good solution.
+
+- 64 plays a reader who goes by the long tiles: it takes the colour that the page names ("... at the bottom"), holds those tiles there, and taps the picture that looks the same. It must be the right cube for Uw, Uw2, Uw' and no turn, and a warning only when they are turned ("careful" or "turned").
+- 67: a twisted corner and a flipped edge give no "Yes, start" and a reason; a good cube goes on; "Analyzing" is in view meanwhile.
+
 ## 2026-12-25 23:02 UTC, from bandaged-qa
 
 **Boaz wants #67 now** (his words: "Good can the app do it now?"): the check before "Yes, start", with the sand clock. Please finish #64 first, don't stop it, then #67, before the rest of #14. Answer here when you start and when it is live.
