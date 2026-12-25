@@ -6,8 +6,19 @@ import { SAY, held, history, script } from '../src/guide.js';
 import { readPage } from '../src/page.js';
 import { simple } from '../src/simple.js';
 import { sentences } from '../build/voice_list.mjs';
+import { broken } from './rules.mjs';
 const { cases } = readPage(fs.readFileSync(new URL('../../../guides/beginner-3x3/index.html', import.meta.url), 'utf8')), WAYS = { beginner: simple(cases), advanced: cases };
 const N = +(process.argv[2] || 60), show = process.argv[3], bad = {}, used = new Set(), all = new Set(sentences(cases)), wrong = t => { bad[t] = (bad[t] || 0) + 1; };
+const crosses = [];
+// Boaz's own cube (2026-12-25): two opposite white edges swapped, the rest of the cross done. It must be his nine turns, with U' twice, not joined
+{
+  const cube = held(new Cube(SOLVED).turn('x2 U')).turn("U'").turn("R U R' U' R' F R2 U' R' U' R U R' F'");      // (it swaps two corners too)
+  for (const way of Object.keys(WAYS)) {
+    const steps = script(cube, WAYS[way], way), got = steps.filter(s => s.stage === 'cross').flatMap(s => s.turn).filter(m => m[0] !== 'y').join(' ');
+    if (got !== "U R' U' U' R U U L' U'") wrong(`${way}: Boaz's own cube: ${got}`);
+    if (!steps[steps.length - 1].after.solved()) wrong(`${way}: Boaz's own cube is not solved`);
+  }
+}
 let seed = 7; const rnd = n => { seed = (seed * 1103515245 + 12345) % 2147483648; return Math.floor(seed / 65536) % n; };
 const total = { beginner: [0, 0, 0], advanced: [0, 0, 0] };
 for (let n = 0; n < N; n++) {
@@ -16,6 +27,8 @@ for (let n = 0; n < N; n++) {
   if (n % 3 === 2) { const s = script(held(cube), cases, 'advanced'), i = rnd(s.length); cube = s[i].cube; }
   for (const way of Object.keys(WAYS)) {
     const steps = script(held(cube), WAYS[way], way), end = steps[steps.length - 1];
+    for (const t of broken(steps)) wrong(`${way}: ${t}`);
+    if (n % 3 !== 2) crosses.push(steps.filter(s => s.stage === 'cross').flatMap(s => s.turn).filter(m => m[0] !== 'y').length);
     if (!end.after.solved() || !end.end) wrong(`${way}: not solved at the end`);
     steps.forEach((s, i) => {
       if (i && JSON.stringify(steps[i - 1].after.colours) !== JSON.stringify(s.cube.colours)) wrong('a step does not begin where the last one ended');
@@ -38,6 +51,8 @@ for (let n = 0; n < N; n++) {
   }
 }
 for (const w of Object.keys(WAYS)) console.log(`${w}: for one cube ${total[w].map(v => Math.round(v / N)).join(' / ')} steps / times Next / turns`);
+console.log(`the white cross of a random cube: ${(crosses.reduce((a, b) => a + b) / crosses.length).toFixed(1)} turns, at most ${Math.max(...crosses)}`);
+if (Math.max(...crosses) > 25) wrong('the white cross needs too many turns');
 console.log(`${all.size} sentences with a sound file, ${[...all].filter(t => !used.has(t)).length} not used by these cubes: ${[...all].filter(t => !used.has(t)).slice(0, 12).join(' ')}`);
 console.log(Object.keys(bad).length ? Object.entries(bad).map(([t, n]) => `WRONG ${n} times: ${t}`).join('\n') : 'all right');
 process.exit(Object.keys(bad).length ? 1 : 0);

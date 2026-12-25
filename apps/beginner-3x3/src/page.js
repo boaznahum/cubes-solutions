@@ -29,7 +29,7 @@ export function readPage(html) {
       cases.push(c);
     }
     // the moves of the cases may change: the app follows by itself. All other words are followed by engine.js
-    words[section] = plain(part.replace(/<figure>.*?<\/figure>/gs, '').replace(/<(code|pre) data-case[^>]*>.*?<\/\1>/gs, '…').replace(/(<(?:td|li) data-case[^>]*>)(.*?)(<\/(?:td|li)>)/gs, (_, x, t, y) => x + t.replace(/<code>.*?<\/code>/g, '…') + y));
+    words[section] = plain(part.replace(/<figure>.*?<\/figure>/gs, '').replace(/<(code|pre) data-case[^>]*>.*?<\/\1>/gs, '…').replace(/(<(?:td|li|span) data-case[^>]*>)(.*?)(<\/(?:td|li|span)>)/gs, (_, x, t, y) => x + t.replace(/<code>.*?<\/code>/g, '…') + y));
   }
   const swap = cases.find(c => c.case === 'swap');
   for (const c of cases) if (c.parts) c.parts = c.parts.flatMap(m => (m === 'swap' ? swap.parts : [m]));

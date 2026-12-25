@@ -30,6 +30,8 @@ one takes over from the other; they never draw side by side.
 - If it names another session, ask Boaz before you take over.
 - When you stop: bring this file up to date, set the line back to "nobody", commit and push.
 - Other sessions that need pictures or a video drawn ask the serving session; they don't start a drawing themselves.
+- A job from another session: the answer goes to that session, and Boaz isn't called aloud when it is finished (2026-12-25). Before each turn of such a job ends, make the quiet file
+  (`~/.claude/hooks/quiet-SESSION_ID`, see `call-boaz.ps1`). Call Boaz only for a decision that is theirs, or if the job failed.
 
 ## Where things are
 
@@ -119,6 +121,8 @@ For Umbriel set `GOOGLE_TTS_KEY_FILE` too, as for Hebrew below. `make.py` also s
   (`Needed by the tools, keep`). Then send that session the file id (Drive search, about 15 seconds later) and the sha256. All clips so far: `NW\video-output\step2-app-voice\all` (its `sentences.txt` is the list; one zip a batch
   in Drive). Windows is bad at hearing "four": such a clip gets a second hearing among the few
   sentences with the same end. If it still fails, the script makes new, slightly slower takes by itself. `CLIP_SPEED=0.9` before `bash` makes the whole batch calmer. `REPLACE=1` makes new takes of clips that exist (the old ones go to `all/old`), and `FILE.m4a|words|4.1` asks for about 4.1 seconds of speech. The app's session puts them in git and on the site when Boaz says so; the server doesn't.
+  **Beginner 3x3 app** (session "Voice generation server access"): the same, with `APP_VOICE=beginner-3x3-app-voice` before `bash`: its own folder `NW\video-output\beginner-3x3-app-voice`, 143 clips so far
+  (2026-12-25). Any other app: another folder name. The last lines must say "N of N as wanted" with the real number of clips.
 - The Google key is only in that file: not in git, not in Drive. **Never print it or read it into a chat.** To save a new one, open a window for Boaz with
   [`save-google-key.ps1`](save-google-key.ps1) (its first lines say how); Boaz pastes the key there and sees only stars.
 - **How much was used:** `gcloud` (installed 2026-12-24, Boaz signed in: `%LOCALAPPDATA%\Google\Cloud SDK\google-cloud-sdk\bin\gcloud.cmd`) gives a token for the Monitoring

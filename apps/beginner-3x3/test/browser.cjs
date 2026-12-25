@@ -51,6 +51,19 @@ const server = http.createServer((q, r) => {
     const before = await p.textContent('#title'), k = (await kept()).at; await p.reload(); await p.waitForTimeout(400); ok(await p.locator('#resume').isVisible() && !(await p.locator('#guide').isVisible()), 'opened again: the first screen, with a button for the last cube'); await shot('E-again');
     await p.click('#resume'); await p.waitForSelector('#guide:not([hidden])'); ok(await p.textContent('#title') === before && (await kept()).at === k, 'and it goes on where it was'); await end('the yellow layer, both ways');
   }
+  if (await part('3')) {                                             // step 1, the edge at the back: an arrow on the back layer while the words are said, none before and after
+    await p.evaluate(() => { window.strokes = 0; const c = document.querySelector('#cube').getContext('2d'), s = c.stroke; c.stroke = function () { window.strokes++; return s.call(this); }; });
+    const seen = {};
+    for (const k of [5, 6, 7]) {
+      await choose(k);
+      for (let i = 0; i < 60 && !/^Step 2/.test(await p.textContent('#where')); i++) {
+        const t = (await p.textContent('#title')).trim(); await p.waitForTimeout(60); await p.evaluate(() => { if (document.querySelector('#pause').textContent === 'Pause') document.querySelector('#pause').click(); });
+        const n = await p.evaluate(() => window.strokes); if (/^B'?$/.test(t) && n) await shot('H-arrow'); (seen[/^B'?$/.test(t) ? 'back' : 'other'] ||= []).push(n > 0); await p.evaluate(() => { window.strokes = 0; }); await next();
+      }
+      await p.goto(url); await p.evaluate(() => { localStorage.clear(); window.strokes = 0; const c = document.querySelector('#cube').getContext('2d'), s = c.stroke; c.stroke = function () { window.strokes++; return s.call(this); }; });
+    }
+    ok(seen.back?.length && seen.back.every(x => x) && seen.other.every(x => !x), `the arrow: at ${seen.back?.filter(x => x).length} of ${seen.back?.length} turns of the back, at ${seen.other.filter(x => x).length} of ${seen.other.length} other steps`);
+  }
   if (await part('3')) {                                             // scramble, small and big screens
     await p.click('#scramble'); await p.waitForTimeout(200); await shot('F-scramble'); const m = await p.textContent('#mixMoves'); await p.click('#mixNew'); ok(m !== await p.textContent('#mixMoves'), 'another scramble: ' + await p.textContent('#mixMoves')); await p.click('#mixGo'); await p.waitForSelector('#guide:not([hidden])');
     await p.click('[data-way=advanced]'); for (let k = 0; k < 200 && !/^Step [34]/.test(await p.textContent('#where')); k++) await next(); while (await p.evaluate(() => document.querySelector('#title').children.length < 8)) await next();

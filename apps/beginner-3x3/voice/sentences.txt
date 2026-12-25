@@ -70,35 +70,48 @@ b3d7ac4816.m4a	Its place is at the top, in front, on the right: cyan.	Its place 
 2bf31fda1c.m4a	Good, it is in its place.	Good, it is in its place.
 89a2a60824.m4a	Now do the moves.	Now do the moves.
 4791218c8d.m4a	You know these moves.	You know these moves.
-fd0a559e71.m4a	F.	F.
-43e7606a09.m4a	R.	R.
-be651d5a8e.m4a	B.	B.
-5bfe62d9f7.m4a	L.	L.
 ac8eb7ffd6.m4a	F'.	F prime.
-2547bfc2f5.m4a	F2.	F 2.
-56a3f26f64.m4a	R'.	R prime.
-997645d52e.m4a	D'.	D prime.
-9caedc0401.m4a	B'.	B prime.
-68a14bee55.m4a	D2.	D 2.
-f9e487799d.m4a	D.	D.
-d7eb7347e2.m4a	U.	U.
+fd0a559e71.m4a	F.	F.
 805b05d22d.m4a	U'.	U prime.
+43e7606a09.m4a	R.	R.
+d7eb7347e2.m4a	U.	U.
 afe940d993.m4a	U2.	U 2.
 aff3bf291c.m4a	L'.	L prime.
-11d718e08c.m4a	E.	E.
-5ba6bd7d7c.m4a	E'.	E prime.
+56a3f26f64.m4a	R'.	R prime.
+be651d5a8e.m4a	B.	B.
+5bfe62d9f7.m4a	L.	L.
+9caedc0401.m4a	B'.	B prime.
+2547bfc2f5.m4a	F2.	F 2.
+997645d52e.m4a	D'.	D prime.
+68a14bee55.m4a	D2.	D 2.
+f9e487799d.m4a	D.	D.
 d8c4fdafd2.m4a	It is on top, but not in its place.	It is on top, but not in its place.
 e54c71040e.m4a	It is in its place, but turned the wrong way.	It is in its place, but turned the wrong way.
-4d0f1a421b.m4a	One turn takes it down to the middle layer.	One turn takes it down to the middle layer.
-850405290d.m4a	It is in the middle layer.	It is in the middle layer.
-0b06980a2e.m4a	Turn the middle layer until the edge is in front.	Turn the middle layer until the edge is in front.
-ebadbd7b89.m4a	One turn of the front takes it to the bottom.	One turn of the front takes it to the bottom.
-254c16a246.m4a	Turn the middle layer back.	Turn the middle layer back.
+f58baf19d4.m4a	We turn the top until it is on the right.	We turn the top until it is on the right.
+dd2b7211ac.m4a	Now it goes down: to the front, on the right.	Now it goes down: to the front, on the right.
+20aca7bfab.m4a	We take it down and put it in again.	We take it down and put it in again.
+abdb75b387.m4a	We turn the top back.	We turn the top back.
+956cc757d0.m4a	We turn the top back, and the edge is home.	We turn the top back, and the edge is home.
+69375b3e5b.m4a	We turn the top back. The other white edge comes home.	We turn the top back. The other white edge comes home.
+c4f5ecbbea.m4a	We turn the top back. The other white edges come home.	We turn the top back. The other white edges come home.
+e05f829e02.m4a	It is in the middle layer, in front.	It is in the middle layer, in front.
+e485665705.m4a	It is in the middle layer, at the back.	It is in the middle layer, at the back.
 b5dcac5184.m4a	It is at the bottom.	It is at the bottom.
 3abb087c2f.m4a	Turn D until it is right below its place.	Turn D until it is right below its place.
 a8b3cc0e08.m4a	White faces down.	White faces down.
 8b58c97421.m4a	White faces the front.	White faces the front.
 0a1f6b7358.m4a	White faces the right.	White faces the right.
+caf7fb50fb.m4a	White faces the left.	White faces the left.
+fdb76818d3.m4a	White faces the back.	White faces the back.
+d75644c08d.m4a	Its colour fits the front: one turn puts it in.	Its colour fits the front: one turn puts it in.
+1cc57c7604.m4a	We turn the top, so that its place comes to it.	We turn the top, so that its place comes to it.
+55a4f41d36.m4a	We turn the top twice, so that its place comes to it, at the back.	We turn the top twice, so that its place comes to it, at the back.
+e1f9f5588d.m4a	Now the edge goes up into its place.	Now the edge goes up into its place.
+7a4bac5edd.m4a	Now the back face, up on the right: the edge goes into its place.	Now the back face, up on the right: the edge goes into its place.
+16a0b361f2.m4a	Now the back face, up on the left: the edge goes into its place.	Now the back face, up on the left: the edge goes into its place.
+7b67c5f0a8.m4a	Half a turn of the front takes it straight up.	Half a turn of the front takes it straight up.
+a4cb9196d5.m4a	One turn takes it to the middle layer, on the right.	One turn takes it to the middle layer, on the right.
+011395a4cf.m4a	This is a case that you know.	This is a case that you know.
 c3d8e55cf8.m4a	First we take it down to the bottom.	First we take it down to the bottom.
 59c80408a1.m4a	These moves turn it, so that white doesn't face down.	These moves turn it, so that white doesn't face down.
 4ec9cab36e.m4a	We look for an edge on top with no yellow.	We look for an edge on top with no yellow.
@@ -130,17 +143,14 @@ a8d1e87df9.m4a	These moves make the cross of the line.	These moves make the cros
 b51ca499d0.m4a	The edge for the back is in front: orange.	The edge for the back is in front: orange.
 7f3e1284f6.m4a	The right and the back fit. The left and the front must be swapped.	The right and the back fit. The left and the front must be swapped.
 560c1adbbb.m4a	This is the swap: the left and the front edge change places.	This is the swap: the left and the front edge change places.
-2e58470ea5.m4a	Now the swap again.	Now the swap again.
-55726c495f.m4a	First one turn, so that this edge is in front.	First one turn, so that this edge is in front.
+ce94882f71.m4a	It is the same swap: the left and the front edge change places.	It is the same swap: the left and the front edge change places.
+735074ef25.m4a	We turn the top, so that the two edges are in front and on the left.	We turn the top, so that the two edges are in front and on the left.
 b37fd47b0a.m4a	Turn U back.	Turn U back.
-0bec4581bf.m4a	One turn the other way.	One turn the other way.
 ef7d11cc07.m4a	One corner is in its place, between the centres of its three colours: orange.	One corner is in its place, between the centres of its three colours: orange.
 dd69e07b12.m4a	No corner is in its place. We do the moves once, then one is.	No corner is in its place. We do the moves once, then one is.
 95ba2149ac.m4a	It must be at the front, on the right. There it stays.	It must be at the front, on the right. There it stays.
 e1da8b443c.m4a	The moves take the other three corners one place further.	The moves take the other three corners one place further.
 0702957122.m4a	They are not in their places yet. The same moves once more.	They are not in their places yet. The same moves once more.
-5e6de77223.m4a	The other three must go anticlockwise.	The other three must go anticlockwise.
-04ba1e9c95.m4a	The other three must go clockwise.	The other three must go clockwise.
 0283843722.m4a	From now on, don't turn the whole cube. The blue face stays in front.	From now on, don't turn the whole cube. The blue face stays in front.
 d160b1cac7.m4a	From now on, don't turn the whole cube. The red face stays in front.	From now on, don't turn the whole cube. The red face stays in front.
 06f32f2054.m4a	From now on, don't turn the whole cube. The green face stays in front.	From now on, don't turn the whole cube. The green face stays in front.

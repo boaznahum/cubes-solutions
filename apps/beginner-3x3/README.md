@@ -5,8 +5,8 @@ A web page: six photos of a 3x3 in (or a scrambled or a ready cube), then it gui
 | File | What it does |
 | --- | --- |
 | `src/engine.js` | **the solution**: the guide's six steps and nothing else. The app and the stress test both use it. It gets no cube that it can turn |
-| `src/page.js` | reads the 30 cases from the guide's page itself (its `data-case` marks, put there by `tools/beginner-3x3/marks.py`), so changed moves are followed at once |
-| `src/simple.js` | the beginner mode: fewer of the guide's sequences, one for each thing to do in the last layer |
+| `src/page.js` | reads the 32 cases from the guide's page itself (its `data-case` marks, put there by `tools/beginner-3x3/marks.py`), so changed moves are followed at once |
+| `src/simple.js` | the beginner mode's yellow cross: one sequence for the dot, the L and the line |
 | `src/recipe.js` | a mark of each step's words; if they change, a check fails until someone has looked at `engine.js` |
 | `src/cube.js`, `src/legal.js` | the cube on the screen; can this cube be, and if not, why |
 | `src/photos.js`, `src/assemble.js` | one photo -> one face; six faces, any order and any way round -> the nearest real cube, or which photo to take again |
@@ -16,11 +16,29 @@ A web page: six photos of a 3x3 in (or a scrambled or a ready cube), then it gui
 | `cubes.json`, `src/bank.js` | the ready cubes (made by `build/bank.mjs`) |
 | `voice/` | the recorded sentences, the same voice as the bandaged 5x5 app (Umbriel). `sentences.txt` lists them all (`build/voice_list.mjs`); a sentence without its clip is only a subtitle; `build/voice_speed.py` finds clips that are too fast |
 
+## The simple rules
+
+Boaz, 2026-12-25 (`../PROMPT-beginner-3x3-simple-rules.md`), in both modes: one way to do one job.
+
+1. **White cross:** turn the top so that the place comes to the edge, put the edge in, turn the top back. No `E`, `M` or `S`. One turn on each screen, its reason first. The cyan place travels with the top.
+2. **Side colours of the yellow cross:** only the swap of front and left, `R U R' U R U2 R' U`.
+3. **Yellow corners to their places:** only `U R U' L' U R' U' L`. Look again; if needed, the same once more. Never the reverse.
+
+**The two modes differ in two things.** Beginner gives the reasons in every step and waits after each turn the first time that a case comes; Advanced says less and flows to the end of a case. And for the yellow cross (4a) Beginner uses one sequence, Advanced the guide's two.
+
+## A whole solve for a script
+
+`node test/solve.mjs "R U F2 D'"` (the cube after these turns; or a number: a random cube; or `-`: 54 squares as JSON on standard input) prints JSON: `start` (the squares) and for `beginner` and `advanced`:
+
+- `hold`: the turns of the whole cube before the first step; `moves`: all turns after them; `solved`; `crossTurns`
+- `steps`: `{stage, title, waits, acts}`. Each act is `{say}` or `{say, turn}`: the sentence, then the turn. `waits`: the page waits for Next
+- `breaks`: what goes against the three rules (`test/rules.mjs`); `[]` = nothing
+
 ## Tests
 
 ```
 node test/page.mjs                        # does the app still follow the guide?
-node test/script.mjs [N]                  # the reader's steps, both ways: solved, outlines where the words say, "I'm lost", changing the way
+node test/script.mjs [N]                  # the reader's steps, both ways: solved, by the simple rules, outlines where the words say, "I'm lost", changing the way
 node test/script.mjs 1 beginner           # prints all steps of one cube: read them after a change of the words
 node test/legal.mjs                       # real cubes pass, impossible ones are found
 node build/bank.mjs check                 # the ready cubes need every case

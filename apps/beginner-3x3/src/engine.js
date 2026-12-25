@@ -3,7 +3,7 @@
 // It gets no cube: it can't try a move or look ahead. It says ONE thing to do; after that it is asked again.
 //   {do: 'hold', moves}   turn the whole cube
 //   {do: 'set', moves}    turn a layer until something is where it must be
-//   {do: 'case', rule, moves, before, after}   a case of the guide (before, after: the middle layer, there and back)
+//   {do: 'case', rule, moves, before, after}   a case of the guide (before, after: turns of the top, there and back)
 //   {do: 'done'}          the step is over
 //   {do: 'none'}          the guide has no answer
 // `mine` is the piece that the reader has in mind until it is in its place: the answer names it, and it is given back with the next question.
@@ -25,20 +25,21 @@ export function next(step, cases, see, mine = null) {
   const home = piece => [...SIDES.map(s => 'U' + s), ...CORNERS.map(s => 'U' + s), ...CORNERS].find(at => at.length === piece.length && [...at].map(centre).sort().join('') === piece);
   const hold = (n, more) => ({ do: 'hold', moves: bring('y', n), ...more });
 
-  // --- Step 1: "Do the four white edges one at a time (white-blue, white-red, white-green, white-orange)"
+  // --- Step 1: "Do the four white edges one at a time": blue, red, green, orange
   if (step === 'cross') {
     if (centre('U') !== 'W') return { do: 'none' };
     const other = [...'BRGO'].find(c => !fits(home([c, 'W'].sort().join(''))));
     if (!other) return { do: 'done' };
     const piece = [other, 'W'].sort().join(''), at = find(piece), about = { piece, at, to: home(piece) };
-    // "turn the cube (y) so the centre of its other colour is in front"
+    // "turn the whole cube until the centre of its other colour is in front"
     if (centre('F') !== other) return hold(SIDES.findIndex(f => centre(f) === other), about);
-    if (at[0] === 'U') return play(rule('cross-drop', x => x.at === at), about);
-    // "turn the middle layer until the edge is on the front face ... Turn the middle layer back"
-    if (at.length === 2 && at[0] !== 'D') {
-      const before = at === 'BR' ? ["E'"] : at === 'BL' ? ['E'] : [], front = at.replace('B', 'F');
-      return play(rule('cross-down', x => x.at === front), { ...about, before, after: before.map(m => (m === 'E' ? "E'" : 'E')) });
+    // "On top, but wrong ... Take it down first: turn U until the edge is on the right, do R', and turn the top back"
+    if (at[0] === 'U') {
+      const before = bring('U', (SIDES.indexOf(at[1]) + 3) % 4), after = before.map(m => ({ U: "U'", "U'": 'U', U2: 'U2' })[m]);
+      return play(rule('cross-out', x => x.at === 'UR'), { ...about, before, after });
     }
+    // "Find the edge, and look where its white side faces"
+    if (at[0] !== 'D') return play(rule('cross-in', shows(at)), about);
     if (at !== 'DF') return { do: 'set', moves: bring('D', SIDES.indexOf(at[1])), ...about };
     return play(rule('cross-in', shows('DF')), about);
   }
@@ -98,8 +99,7 @@ export function next(step, cases, see, mine = null) {
     if (right.length === 4) return { do: 'done' };
     if (!right.length) return play(rule('places-none', () => true), about);
     if (right[0] !== 'UFR') return hold(top.indexOf(right[0]), about);
-    const goes = top.find(at => [...at].map(centre).sort().join('') === name('UFL'));       // where the front left corner belongs tells which way
-    return play(rule('places', x => !x.to || (x.at === 'UFL' && x.to === goes)), { ...about, at: 'UFL', to: goes });
+    return play(rule('places', x => x.at === 'UFR'), about);       // once; then look again, and once more if needed
   }
 
   // --- Step 6: turn the corners, only U' between them

@@ -3,6 +3,13 @@
 Stage 1, 2026-12-24. The request: [`../PROMPT-beginner-3x3-app.md`](../PROMPT-beginner-3x3-app.md). What the first app taught: [`../HOW-TO-MAKE-AN-APP.md`](../HOW-TO-MAKE-AN-APP.md). 
 **Boaz's answers, 2026-12-24:** yes to every suggestion below; "Step by step" plays a sequence slowly the first time and flowing after that; yes to the marks in the guide's page.
 
+**2026-12-25: his simple rules, in both modes** ([`../PROMPT-beginner-3x3-simple-rules.md`](../PROMPT-beginner-3x3-simple-rules.md)). They win over everything below:
+
+- **White cross his way:** the top turns so that the place comes to the edge, the edge goes in, the top goes back. The old way (down with `F`, middle layer there and back, `F' R' D' R F2`) is gone, in the guide too. A random cube's cross takes about 12 turns, 20 at most in 200 cubes.
+- **One swap** in 4b, and the app says each time that it is the same swap.
+- **One corner sequence** in step 5, in Advanced too. Nobody is asked which way the corners go round (choice 6 below is gone).
+- `test/rules.mjs` checks the three on the finished steps, `test/stress.py` on every case that is played.
+
 **Two comments of his, the same day, after the plan:**
 
 - **The cube must look realistic,** as in the guide's pictures. The first app drew it flat; this one should not.
@@ -11,7 +18,7 @@ Stage 1, 2026-12-24. The request: [`../PROMPT-beginner-3x3-app.md`](../PROMPT-be
   - Edges to their places: only the swap, `R U R' U R U2 R' U`.
   - Corners to their places: only `U R U' L' U R' U' L`, once or twice. The reverse is never spoken of.
   - `src/simple.js` does this. It holds no moves of its own: it uses fewer of the page's.
-- **Two modes, then:** "Beginner" (step by step, the simple sequences) and "Advanced" (straight to the case, the guide's own sequences).
+- **Two modes, then:** "Beginner" (step by step, the simple sequences) and "Advanced" (says less, waits less; for the yellow cross the guide's own two sequences).
 - **A Scramble button:** unlike the bandaged cube, everybody can scramble a 3x3. The app gives a random cube and the moves to scramble one's own. **But first the photos must work.**
 
 ## 1. The rules come from the guide's page
@@ -22,7 +29,7 @@ Stage 1, 2026-12-24. The request: [`../PROMPT-beginner-3x3-app.md`](../PROMPT-be
 <li data-case="corner-front" data-at="DFR" data-white="F">White facing front: <code>D' R' D R</code>.</li>
 ```
 
-30 marks: step 1 has 8, step 2 has 7, step 3 has 3, step 4a has 4, step 4b has 3, step 5 has 3, step 6 has 2. `tools/beginner-3x3/marks.py` puts them in, and checks each on `model.py`: do these moves do what the case says?
+32 marks: step 1 has 11, step 2 has 7, step 3 has 3, step 4a has 4, step 4b has 3, step 5 has 2, step 6 has 2. `tools/beginner-3x3/marks.py` puts them in, and checks each on `model.py`: do these moves do what the case says?
 
 **The rest is code** in `engine.js`: the order of the steps, "turn `U` until ...", "one at a time". Each step's words have a hash. A changed sentence fails a check until someone has looked at the code.
 
@@ -36,12 +43,12 @@ Where the guide leaves a choice, the app needs one fixed answer. For choices 2 a
 
 | | The guide says | The app does |
 | --- | --- | --- |
-| 1 | step 1: four edges "one at a time (white-blue, white-red, white-green, white-orange)" | this order; an edge that is right is skipped, and the app says so |
+| 1 | step 1: four edges "one at a time" | blue, red, green, orange; an edge that is right is skipped, and the app says so |
 | 2 | step 2: four corners "one at a time" | **first the place that is at the top front right now, then `y` to the next one** |
 | 3 | step 3: "find such an edge" on top | **look at the front, right, back, left; take the first with no yellow** |
 | 4 | step 3: a middle edge is stuck; which one, if several? | the same way round: the front right slot first, then `y` until a wrong one is there |
 | 5 | "turn `D` (or `U`, `E`, `y`) until ..." | the shorter way: `U'`, not `U` three times. Only step 6 always uses `U'`, as the guide says |
-| 6 | step 5: "see which way the other three must go round" | look at the front left corner: it belongs at the back right = anticlockwise; at the back left = clockwise |
+| 6 | step 5: "look again" | the same sequence once more, if they are not all in their places |
 | 7 | step 5: no corner in place, "from any side" | as the cube is held now |
 | 8 | step 4b: how the cube is held | as it is held now |
 | 9 | the start | white on top, blue in front. If the white layer is done already: yellow on top |
@@ -69,7 +76,7 @@ The same as in the first app: photos, ready cubes, four dots, "Is this your cube
 - **Orange outline:** the piece we take now; it stays on it during the moves. **Cyan outline:** where it goes.
 - **Grey:** what doesn't matter yet, as in the guide's pictures.
 - **Hidden faces** float beside the cube, as in the first app.
-- **Ready cubes** also start late in the method (only step 6 left, only the yellow layer left), so that one step can be practised. The last one is the hardest. Together they use all 30 cases.
+- **Ready cubes** also start late in the method (only step 6 left, only the yellow layer left), so that one step can be practised. The last one is the hardest. Together they use all 32 cases.
 
 ## 5. The sentences
 

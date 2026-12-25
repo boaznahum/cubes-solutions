@@ -23,13 +23,16 @@ The cubes in the pictures are Blender renders that look like Boaz's own 3x3 (his
 
 Running `figures.py` itself puts the flat pictures back. The top views (steps 4 and 5) are flat on purpose. To look at the result: `tools/beginner-3x3/shot.js` (pictures on one sheet) and `preview_page.py` (a copy of the guide to publish as a private page).
 
-## The method (as in cubesolve)
+## The method (as in cubesolve, but for step 1)
 
-1. White cross, **white on top** (cubesolve brings white up). Edge on top wrong: turn that face once. Edge in the middle layer: E-turn it to the front, `F`/`F'`, E back. Edge on the bottom under its place: `F2` (white down) or `F' R' D' R F2` (white front).
+**The rules for this guide, its app and its videos (Boaz, 2026-12-25: "I want one algorithm. It's a beginner"):** one sequence for one job. Edges of the yellow cross: only the swap of front and left, never a second one for front and right. Corners to their places: only one cycle; the other way round = twice. White cross: his own way (step 1).
+
+1. White cross, **white on top**, the edge's other colour in front. Boaz's own way since 2026-12-25 ("Humans think differently"), agreed case by case: turn the top so that the place comes to the edge, put the edge in, turn the top back. No middle-layer turns. All cases: `CROSS_CASES` in `model.py`. On average 13 turns. Before that the page had cubesolve's way (`E` turns, `F' R' D' R F2`); the videos made before 2026-12-25 still show it (`CROSS_DOWN_FRONT`). The left side at the back has no picture: the edge is hidden there, so the text gives the mirror moves.
+   One case turn by turn as a PNG for a chat: `tools/beginner-3x3/case_picture.py`.
 2. White corners, white still on top, target at UFR. Top corner wrong: `R' D' R` (UFR), `B' D' B` (UBR), `B D' B'` (UBL), `F' D' F` (UFL). On the bottom below its place: white down `R' D2 R D` first; white front `D' R' D R`; white right `D F D' F'`.
 3. Turn over (`x2`, yellow up). Middle edges: `U R U' R' U' F' U F` (right), `U' L' U L U F U' F'` (left).
 4. Yellow cross: line `F R U R' U' F'`, L (left and back) `F U R U' R' F'`, dot `F U R U' R' F'` + `U` + `F R U R' U' F'`. Side colours: UR first, then swap `R U R' U R U2 R' U` (swaps UF and UL) with `U'`/`U` set-ups.
-5. Corners to place: `U R U' L' U R' U' L` (three corners anticlockwise from above, UFR stays) or its reverse `L' U R U' L U R' U'` (clockwise). Added at Boaz's request (2026-12-14); cubesolve does the first one up to twice, which comes to the same thing.
+5. Corners to place: `U R U' L' U R' U' L` (three corners anticlockwise from above, UFR stays), once or twice, as in cubesolve. **No reverse sequence** (Boaz, 2026-12-25).
 6. Corners turned: `(R' D' R D) ×2` once (yellow right) or twice (yellow front), `U'` between, no cube turns.
 
 ## Credits
@@ -39,10 +42,10 @@ The page's opening credit follows cubesolve's README "Credits": Ruwix (notation)
 ## Assumptions
 
 - Colours: cubesolve's scheme, U yellow, D white, F blue, B green, R red, L orange.
-- `E` turns like `D`; `x`, `y`, `z` like `R`, `U`, `F`.
+- `x`, `y`, `z` turn the whole cube like `R`, `U`, `F`. (`model.py` also knows `E`, turned like `D`, for the old videos and other guides.)
 
 ## Open items
 
-- Boaz's review (2026-12-14): pictures zoom on tap (shared `assets/zoom.js`), Step 5 picture redrawn with yellow-up corners and arrows, reverse 3-cycle added. Colours stay as in cubesolve.
+- Boaz's review (2026-12-14): pictures zoom on tap (shared `assets/zoom.js`), Step 5 picture redrawn with yellow-up corners and arrows, reverse 3-cycle added (and taken out again 2026-12-25). Colours stay as in cubesolve.
 
 - The cubesolve solver in step 5 handles "no corner in place" with a set-up (`y'`, the cycle or its inverse, `y`); the page says "do the cycle once from any side", which the model checks gives a corner in place every time.

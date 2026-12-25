@@ -44,7 +44,7 @@ def done(step, st):
                     "places": len(fitting(st, TOP)) == 4 and len(in_place(st)) == 4, "twist": M.solved(st)}[step]
 
 
-def referee(step, was, now, hit, way):
+def referee(step, was, now, hit, way, again=False):
     """One case was played: what is wrong, or ''."""
     case, piece = hit["rule"]["case"], frozenset(FULL[c] for c in hit.get("piece", ""))
     at = M.where(now, piece) if piece else None
@@ -55,10 +55,8 @@ def referee(step, was, now, hit, way):
         return "something that was done is broken"
     if step in ("sides", "places") and len(yellow(now, TOP)) != 4 or step == "places" and len(fitting(now, TOP)) != 4:
         return "the yellow cross is broken"
-    if case == "cross-drop":
-        return "" if at in MIDDLE else "the edge is not in the middle layer"
-    if case == "cross-down":
-        return "" if len([c for c in at if c]) == 2 and at[1] == -1 else "the edge is not at the bottom"
+    if case == "cross-out":
+        return "" if at == P("FR") else "the edge is not at the front right"
     if case == "corner-out":
         return "" if at[1] == -1 else "the corner is not at the bottom"
     if case == "corner-in" and hit["rule"]["shows"] == "white D":
@@ -81,12 +79,27 @@ def referee(step, was, now, hit, way):
     if case == "places-none":
         return "" if len(in_place(now)) == 1 else "no corner in its place"
     if case == "places":
-        n = len(in_place(now))
-        return "" if P("UFR") in in_place(now) and (n == 4 or way == "simple") else "the corners are not in their places"
+        n = len(in_place(now))                                  # once or twice; the second time all four must be home
+        if any(M.colours(now, P(b)) != M.colours(was, P(a)) for a, b in (("UFL", "UBR"), ("UBR", "UBL"), ("UBL", "UFL"))):
+            return "the three corners did not go anticlockwise"
+        return "" if P("UFR") in in_place(now) and (n == 4 or not again) else "the corners are not in their places"
     if case == "twist":
         others = CORNERS[1:]
         return "" if M.col(now, P("UFR"), U) == "yellow" and all(was[p] == now[p] for p in TOP + others) else "not only this corner turned"
     return "an unknown case: " + case
+
+
+def simple_rules(step, moves, rule):
+    """Boaz's three rules (2026-12-25), whatever the page says: his moves for the cross, one swap, one corner sequence."""
+    text = " ".join(moves)
+    if step == "cross":
+        white, place = rule.get("shows", " ")[-1], rule["at"]
+        ok = {" ".join(x for x in (t, M.CROSS_OUT, M.inverse(t)) if x) for t in ("", "U", "U2", "U'")} if rule["case"] == "cross-out" else {M.CROSS_CASES.get((place, white))}
+        return "" if text in ok else "not the moves of the cross: " + text
+    if step == "sides":
+        s = M.SWAP
+        return "" if text in (s, f"U' {s} U", f"{s} U' {s} U") else "not the swap: " + text
+    return "" if step != "places" or text == M.CYCLE else "not the corner sequence: " + text
 
 
 class Solution:
@@ -121,12 +134,12 @@ def solve(bot, st, way):
             now, turns = M.run(" ".join(moves), st), turns + len(moves)
             if hit["do"] == "case":
                 r = hit["rule"]
-                bad = referee(step, st, now, hit, way)
+                bad = referee(step, st, now, hit, way, rounds > 0) or simple_rules(step, moves, r)
                 used.append(" ".join([r["case"], r.get("at", ""), r.get("shows", ""), r.get("to", ""), r.get("top", "")]).strip() or r["case"])
                 if bad:
                     return f"{step}: {r['case']}: {bad}", used, turns
                 rounds = rounds + 1 if r["case"] == "places" else 0
-                if rounds > (2 if way == "simple" else 1):
+                if rounds > 2:
                     return "places: played too often", used, turns
             st = now
         if not done(step, st):
@@ -159,9 +172,16 @@ def swapped(a, b):
 
 
 SPOILS = [                                                      # (what, how): each must make the test fail
-    ("step 1: F and F' mixed up", swapped('data-case="cross-down" data-at="FR"', 'data-case="cross-down" data-at="FL"')),
+    ("step 1: F and F' mixed up", swapped('data-case="cross-in" data-at="FR" data-shows="white R"', 'data-case="cross-in" data-at="FL" data-shows="white L"')),
     ("step 1: white down and white in front mixed up", swapped('data-at="DF" data-shows="white D"', 'data-at="DF" data-shows="white F"')),
-    ("step 1: R turned for the edge at the back", swapped('data-case="cross-drop" data-at="UB"', 'data-case="cross-drop" data-at="UR"')),
+    ("step 1: R and R' mixed up, front right", lambda s: s.replace("data-case=\"cross-in\" data-at=\"FR\" data-shows=\"white F\">U' R U<", "data-case=\"cross-in\" data-at=\"FR\" data-shows=\"white F\">U' R' U<")),
+    ("step 1: R' and R mixed up, back right", lambda s: s.replace("data-case=\"cross-in\" data-at=\"BR\" data-shows=\"white B\">U' R' U<", "data-case=\"cross-in\" data-at=\"BR\" data-shows=\"white B\">U' R U<")),
+    ("step 1: B and B' mixed up, back right", lambda s: s.replace("data-case=\"cross-in\" data-at=\"BR\" data-shows=\"white R\">U2 B U2<", "data-case=\"cross-in\" data-at=\"BR\" data-shows=\"white R\">U2 B' U2<")),
+    ("step 1: B' and B mixed up, back left", lambda s: s.replace("data-case=\"cross-in\" data-at=\"BL\" data-shows=\"white L\">U2 B' U2<", "data-case=\"cross-in\" data-at=\"BL\" data-shows=\"white L\">U2 B U2<")),
+    ("step 1: the last turn of the top left out, front left", lambda s: s.replace("data-case=\"cross-in\" data-at=\"FL\" data-shows=\"white F\">U L' U'<", "data-case=\"cross-in\" data-at=\"FL\" data-shows=\"white F\">U L'<")),
+    ("step 1: the last turn of the top left out, back", lambda s: s.replace("data-case=\"cross-in\" data-at=\"BR\" data-shows=\"white R\">U2 B U2<", "data-case=\"cross-in\" data-at=\"BR\" data-shows=\"white R\">U2 B<")),
+    ("step 1: R instead of R' takes the edge down", lambda s: s.replace("data-to=\"FR\">R'<", "data-to=\"FR\">R<")),
+    ("step 1: the second part of the bottom case left out", lambda s: s.replace("</code> takes it to the front right, then <code>U' R U</code>", "</code> takes it to the front right")),
     ("step 2: a move left out", lambda s: s.replace("data-shows=\"white F\">D' R' D R<", "data-shows=\"white F\">D' R' D<")),
     ("step 2: the back right corner is not taken down", lambda s: s.replace("B' D' B<", "B' D B'<")),
     ("step 2: white facing down gone", lambda s: s.replace('data-case="corner-in" data-at="DFR" data-shows="white D"', "")),
@@ -171,8 +191,9 @@ SPOILS = [                                                      # (what, how): e
     ("step 4a: the L held wrong", lambda s: s.replace('data-top="UB UL"', 'data-top="UF UR"')),
     ("step 4b: the swap without its last move", lambda s: s.replace("U2 R' U</pre>", "U2 R'</pre>")),
     ("step 4b: left and front mixed up", swapped('data-case="sides" data-at="UL"', 'data-case="sides" data-at="UF"')),
-    ("step 5: the first sequence with a wrong turn", lambda s: s.replace("data-to=\"UBR\">U R U' L' U R' U' L", "data-to=\"UBR\">U R U' L' U R' U L")),
-    ("step 5: the two ways round mixed up", swapped('data-at="UFL" data-to="UBR"', 'data-at="UFL" data-to="UBL"')),
+    ("step 5: the sequence with a wrong turn", lambda s: s.replace("data-case=\"places\" data-at=\"UFR\">U R U' L' U R' U' L", "data-case=\"places\" data-at=\"UFR\">U R U' L' U R' U L")),
+    ("step 5: the reverse sequence instead of the right one", lambda s: s.replace("data-case=\"places\" data-at=\"UFR\">U R U' L' U R' U' L", "data-case=\"places\" data-at=\"UFR\">L' U R U' L U R' U'")),
+    ("step 5: the reverse sequence when no corner is in its place", lambda s: s.replace("data-case=\"places-none\">U R U' L' U R' U' L", "data-case=\"places-none\">L' U R U' L U R' U'")),
     ("step 6: yellow in front only once", lambda s: s.replace('data-times="2"', 'data-times="1"')),
 ]
 

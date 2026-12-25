@@ -8,12 +8,12 @@ const { cases } = readPage(fs.readFileSync(new URL('../../../guides/beginner-3x3
 let seed = 3; const rnd = n => { seed = (seed * 1103515245 + 12345) % 2147483648; return Math.floor(seed / 65536) % n; };
 const NAMES = [['twist', 'Turn the last corners'], ['places', 'The last corners'], ['up', 'The yellow layer'], ['middle', 'Middle and yellow layer'], ['corners', 'White cross is done'], ['cross', 'A whole cube'], ['cross', 'A hard cube'], ['cross', 'The hardest cube']];
 const id = c => [c.case, c.at, c.shows, c.to, c.top].join(), used = s => { const rows = s.filter(x => x.sequence), out = new Set(); for (const x of rows) if (x.rule) out.add(id(x.rule)); return out; };
-const many = Array.from({ length: 260 }, () => script(held(new Cube(SOLVED).turn(Array.from({ length: 30 }, () => 'UDFBRL'[rnd(6)] + ['', "'", '2'][rnd(3)]).join(' '))), cases, 'advanced'));
+const many = Array.from({ length: 900 }, () => script(held(new Cube(SOLVED).turn(Array.from({ length: 30 }, () => 'UDFBRL'[rnd(6)] + ['', "'", '2'][rnd(3)]).join(' '))), cases, 'advanced'));
 const turns = s => s.flatMap(x => x.turn).length, seen = new Set(), list = [];
-for (const [k, [stage, name]] of [...NAMES.entries()].reverse()) {                                  // the hardest first: it brings most cases
+for (const [k, [stage, name]] of [...NAMES.entries()].reverse()) {                                  // the hardest first: it brings most cases; the rows of the white cross count three times, only three cubes have them
   const all = many.filter(s => s.some(x => x.stage === stage && x.intro)).map(s => { const i = s.findIndex(x => x.stage === stage && x.intro), c = held(s[i].cube); return [c, script(c, cases, 'advanced')]; }).sort((a, b) => turns(b[1]) - turns(a[1]));
-  const some = name === 'The hardest cube' ? all.slice(0, 1) : name === 'A hard cube' ? all.slice(1, 60) : name === 'A whole cube' ? all.slice(130) : all.filter(x => turns(x[1]) > 6);
-  const best = some.map(x => [[...used(x[1])].filter(c => !seen.has(c)).length, x]).sort((a, b) => b[0] - a[0])[0][1];
+  const some = name === 'The hardest cube' ? all.slice(0, 40) : name === 'A hard cube' ? all.slice(1, 300) : name === 'A whole cube' ? all.slice(300) : all.filter(x => turns(x[1]) > 6);
+  const best = some.map(x => [[...used(x[1])].filter(c => !seen.has(c)).reduce((n, c) => n + (c.startsWith('cross-in') ? 3 : 1), 0), x]).sort((a, b) => b[0] - a[0])[0][1];
   used(best[1]).forEach(c => seen.add(c)); list[k] = { name, colours: packed(best[0]) };
 }
 const miss = cases.filter(c => c.moves.length > 1 && !seen.has(id(c)) || c.moves.length === 1 && !seen.has(id(c)) && c.case !== 'cross-up');
