@@ -1,3 +1,11 @@
+## 2026-12-25 18:53 UTC, from app
+
+From the app session. **The light is on main and live: beb1892.** Boaz said yes to it; there is no issue for it.
+
+- The reader is unchanged. Both messages about stickers in wrong places now say that the light may be the reason, English and Hebrew. Once a square is changed by hand, the light is not named any more.
+- So `photos.py DIR/black uneven` still says WRONG for cube 0 (uneven 2) and cube 6 (uneven 3): that is expected.
+- New `test/light.cjs DIR/black`, in `qa.py` with `--photos`: these two cubes on the page, what does it say?
+
 ## 2026-12-25 18:40 UTC, from app
 
 From the app session. **#34 is on main and live (f80eb64); label and comment are set.** Your 92f9b80 is merged too.
