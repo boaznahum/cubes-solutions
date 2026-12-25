@@ -10,12 +10,12 @@ import { changed } from './recipe.js';
 import { SAY, STAGES, held, history, holding, matters, script } from './guide.js';
 import { back as inColour, betterStart, startOf } from './colours.js';
 import { Voice } from './voice.js';
-import { about, ready } from './bank.js';
+import { about, packed, ready } from './bank.js';
 import { keepLasting, openLasting } from './lasting.js';
 import { T, page as words, turnPage } from './words.js';
 
-const $ = id => document.getElementById(id), KEEP = 'beginner-3x3', HEBREW = location.search === '?he', SCREENS = ['photos', 'bank', 'mix', 'corners', 'which', 'check', 'lost', 'guide'];
-const screen = name => { SCREENS.forEach(s => { $(s).hidden = s !== name; }); $('tools').hidden = name !== 'guide'; $('lang').hidden = name !== 'photos' || !HEBREW; offer(); $('name').hidden = !['photos', 'corners'].includes(name); document.querySelector('main').classList.toggle('guiding', ['guide', 'lost'].includes(name)); scrollTo(0, 0); };
+const $ = id => document.getElementById(id), KEEP = 'beginner-3x3', HEBREW = location.search === '?he', SCREENS = ['photos', 'library', 'bank', 'mix', 'corners', 'which', 'check', 'lost', 'guide'];
+const screen = name => { if (['photos', 'library'].includes(name)) address(''); SCREENS.forEach(s => { $(s).hidden = s !== name; }); $('tools').hidden = name !== 'guide'; $('lang').hidden = name !== 'photos' || !HEBREW; offer(); $('name').hidden = !['photos', 'corners'].includes(name); document.querySelector('main').classList.toggle('guiding', ['guide', 'lost'].includes(name)); scrollTo(0, 0); };
 let noticed = '', told = '';
 const say = t => { noticed = t; $('notice').textContent = T(t); $('notice').hidden = !t; }, hands = c => T(`the ${NAMES[c.see('U', 'U')]} face on top and the ${NAMES[c.see('F', 'F')]} face in front`);
 const pause = ms => new Promise(r => setTimeout(r, ms));
@@ -105,7 +105,7 @@ function check(c, hard = []) {                                       // held as 
   const moves = holding(c, startOf(c, lastWay())), now = new Cube(Object.fromEntries(CELLS.map(id => [id, id]))).turn(moves).colours;
   cube = c.copy().turn(moves); unsure = CELLS.filter(id => hard.includes(now[id])); picked = null;
   document.querySelector('#check .hold').textContent = hands(cube);
-  screen('check'); checked();
+  screen('check'); address('check=' + packed(cube)); checked();
 }
 function checked() {
   const r = legal(cube.colours), marks = r.ok ? unsure : r.squares;
@@ -113,7 +113,7 @@ function checked() {
   $('warn').textContent = T(r.ok ? (unsure.length ? 'The squares with an orange frame were hard to read. Compare them well.' : '') : `${r.why}${r.unsolvable ? '' : ' Compare, and tap the wrong squares.'}`);
   $('yes').disabled = !r.ok;
   $('palette').hidden = !picked;
-  $('palette').replaceChildren(...Object.keys(NAMES).map(k => { const b = document.createElement('button'); b.style.background = { Y: '#ffd800', W: '#fff', B: '#1f55d0', G: '#1d9b4e', R: '#c8202e', O: '#ff7f1f' }[k]; b.setAttribute('aria-label', T(NAMES[k])); b.setAttribute('aria-pressed', !!picked && cube.colours[picked] === k); b.onclick = () => { cube.colours[picked] = k; unsure = unsure.filter(id => id !== picked); picked = null; checked(); }; return b; }));
+  $('palette').replaceChildren(...Object.keys(NAMES).map(k => { const b = document.createElement('button'); b.style.background = { Y: '#ffd800', W: '#fff', B: '#1f55d0', G: '#1d9b4e', R: '#c8202e', O: '#ff7f1f' }[k]; b.setAttribute('aria-label', T(NAMES[k])); b.setAttribute('aria-pressed', !!picked && cube.colours[picked] === k); b.onclick = () => { cube.colours[picked] = k; unsure = unsure.filter(id => id !== picked); picked = null; address('check=' + packed(cube)); checked(); }; return b; }));
 }
 $('checkCube').onclick = e => { const id = view.squareAt(e.offsetX, e.offsetY); picked = id && placeOf(id) ? id : null; checked(); };      // (a centre is never wrong: it names the face)
 $('yes').onclick = () => begin(held(cube), 'photos');
@@ -130,20 +130,23 @@ function mix() {
 $('scramble').onclick = () => { screen('mix'); mix(); };
 $('mixNew').onclick = mix;
 $('mixGo').onclick = () => begin(held(mixed), 'scramble');
-$('mixBack').onclick = $('bankBack').onclick = () => screen('photos');
+$('mixBack').onclick = $('bankBack').onclick = $('mineBack').onclick = () => screen('photos');
+/** One cube in a list: its picture, its name, a line about it. */
+function row(title, line, onclick) {
+  const b = document.createElement('button'), pic = document.createElement('canvas'), text = document.createElement('span'), name = document.createElement('b'), info = document.createElement('span');
+  b.className = 'pick'; name.textContent = title; name.dir = 'auto'; info.textContent = line; pic.setAttribute('aria-hidden', 'true'); text.append(name, info); b.append(pic, text); b.onclick = onclick;
+  return b;
+}
+const pictures = (list, cubes) => [...list.querySelectorAll('canvas')].forEach((e, i) => new Drawing(e, true).show(cubes[i]));
 let bank = null;
 $('choose').onclick = async () => {
   await page;
   if (!rules) return;
   try { bank = bank || await (await fetch('cubes.json')).json(); } catch { say('The cubes could not be loaded. Check your connection and try again.'); return; }
   screen('bank');
-  $('list').replaceChildren(...bank.map(c => {
-    const cube = ready(c), b = document.createElement('button'), pic = document.createElement('canvas'), text = document.createElement('span'), name = document.createElement('b'), info = document.createElement('span');
-    name.textContent = T(c.name); info.textContent = T(about(cube, rules.beginner)); pic.setAttribute('aria-hidden', 'true');
-    text.append(name, info); b.append(pic, text); b.onclick = () => begin(cube, 'bank');
-    return b;
-  }));
-  [...$('list').querySelectorAll('canvas')].forEach((e, i) => new Drawing(e, true).show(ready(bank[i])));
+  const cubes = bank.map(ready);
+  $('list').replaceChildren(...bank.map((c, i) => row(T(c.name), T(about(cubes[i], rules.beginner)), () => begin(cubes[i], 'bank'))));
+  pictures($('list'), cubes);
 };
 
 // ---- 3. guiding
@@ -151,26 +154,88 @@ const drawing = new Drawing($('cube')), voice = new Voice(t => { $('subtitle').t
 // The steps are made from parts: {colours, way, base, open, cut}: a new part begins where the reader changed the way; `cut` steps before it stay. base: the start colour (colours.js).
 let parts = [], from = 'photos', steps = [], at = 0, busy = false;
 const wayNow = () => parts[parts.length - 1].way;
-const build = () => { steps = parts.reduce((l, p) => [...l.slice(0, p.cut), ...script(new Cube(p.colours), rules[p.way], p.way, { from, open: p.open, base: p.base || 'W' })], []); };
-const lookOf = s => JSON.stringify([s.title, s.after.colours]);
-// The last cube, and the last one from photos, which another cube must not wipe out. Some browsers keep nothing for a page: then at least until it is closed.
-const OWN = KEEP + '-photos', memory = {};
-const kept = (key = KEEP) => { let t = memory[key]; try { t = localStorage.getItem(key) || t; } catch { /* not allowed here */ } try { const k = JSON.parse(t); return k && k.parts ? k : null; } catch { return null; } };
-const keep = () => { const t = JSON.stringify({ parts, from, at, look: lookOf(steps[at]), sound: voice.on, time: Date.now() }); for (const key of from === 'photos' ? [KEEP, OWN] : [KEEP]) { keepLasting(key, t); memory[key] = t; try { localStorage.setItem(key, t); } catch { /* not allowed here */ } } };
+const made = (parts, from) => parts.reduce((l, p) => [...l.slice(0, p.cut), ...script(new Cube(p.colours), rules[p.way], p.way, { from, open: p.open, base: p.base || 'W' })], []), build = () => { steps = made(parts, from); };
+const lookOf = s => `${s.title} ${packed(s.after)}`;
+/** A cube that was kept before 2026-12-25 has all squares by name. */
+const lookNow = t => { try { const [title, c] = JSON.parse(t); return `${title} ${packed(new Cube(c))}`; } catch { return t; } };
+// What is kept: the last cube, the last one from photos (another cube must not wipe it out), and the ones with a name: {time, list: [{id, name, parts, at, ...}]}.
+// Some browsers keep nothing for a page: then at least until it is closed.
+const OWN = KEEP + '-photos', MINE = KEEP + '-mine', memory = {};
+let mine = null, lasts = true;                                      // the id of the named cube that is being solved; does this browser keep anything?
+const read = key => { let t = memory[key]; try { t = localStorage.getItem(key) || t; } catch { lasts = false; } try { return JSON.parse(t) || null; } catch { return null; } };
+const write = (key, k) => { const t = JSON.stringify(k); keepLasting(key, t); memory[key] = t; try { localStorage.setItem(key, t); } catch { lasts = false; } };
+const kept = (key = KEEP) => { const k = read(key); return k && k.parts ? k : null; }, named = () => read(MINE)?.list || [], setNamed = list => write(MINE, { time: Date.now(), list });
+const keep = () => {
+  const k = { parts, from, at, look: lookOf(steps[at]), sound: voice.on, time: Date.now(), id: mine }, list = named();
+  for (const key of from === 'photos' ? [KEEP, OWN] : [KEEP]) write(key, k);
+  if (mine && list.some(x => x.id === mine)) setNamed(list.map(x => (x.id === mine ? { ...k, name: x.name } : x)));
+  address('cube=' + short(k));
+};
+// The page's address carries the cube too (after #: it is never sent anywhere), so that a reload goes on with it, also where the browser keeps nothing.
+const address = t => { try { window.history.replaceState(null, '', location.pathname + location.search + (t && '#' + t)); } catch { /* not allowed here */ } };
+const sum = t => { let h = 0; for (const c of t) h = h * 31 + c.charCodeAt(0) | 0; return (h >>> 0).toString(36); };
+const short = k => [k.from, k.id || '', k.at, sum(k.look), ...k.parts.map(p => [packed(new Cube(p.colours)), p.way, p.base || 'W', p.open ? p.open.stage + (p.open.intro ? '.' : '') : '', p.cut].join())].join(';');
+const colours = t => { if (!/^[WYBRGO]{54}$/.test(t)) throw new Error('no cube'); return ready({ colours: t }).colours; };
+function long(t) {
+  try {
+    const [source, id, at, look, ...l] = t.split(';'), parts = l.map(p => { const [c, way, base, stage, cut] = p.split(','), name = stage.replace('.', ''); if (!rules[way] || !/^[WYBRGO]$/.test(base) || stage && !STAGES[name]) throw new Error('no part'); return { colours: colours(c), way, base, open: stage ? { stage: name, intro: stage.endsWith('.') } : null, cut: +cut || 0 }; });
+    return parts.length && legal(parts[0].colours).ok ? { parts, from: source, at: +at, sum: look, sound: (kept() || { sound: true }).sound, id: id || null } : null;
+  } catch { return null; }
+}
+/** The step where a kept cube goes on. The app may have changed since: then the step that looks the same. A solved one begins again. */
+const stepOf = (steps, k) => { const all = steps.map(lookOf), look = k.look && lookNow(k.look), same = t => (look ? t === look : sum(t) === k.sum), i = all[k.at] && same(all[k.at]) ? k.at : Math.max(0, all.findIndex(same)); return steps[i].end ? 0 : i; };
 const first = (colours, way, cut = 0) => ({ colours, way, base: startOf(new Cube(colours), way), open: null, cut });
 /** Advanced, and at step i more is done of another colour: a new start there. */
 const anew = i => { const s = steps[i]; if (betterStart(s.cube, s.base, s.stage)) { const p = first(s.cube.colours, 'advanced', i); parts = [...parts.filter(x => x.cut < i), p]; build(); return true; } return false; };
 const lastWay = () => { const k = kept(); return k ? k.parts[k.parts.length - 1].way : 'beginner'; };
-/** The buttons of the first screen that go on with a cube. */
-function offer() { const last = kept(); $('resume').hidden = !last; $('own').hidden = !kept(OWN) || last.from === 'photos'; }
 
-async function begin(cube, source, last = null) {
-  voice.unlock();
+// ---- my cubes: the last one, the last one from photos, and those with a name, each where the reader left it
+function cubes() {
+  const last = kept(), own = kept(OWN), list = named(), other = k => k && !list.some(x => x.id === k.id);
+  return [...(other(last) ? [{ k: last, name: T('Last cube') }] : []), ...(other(own) && last?.from !== 'photos' ? [{ k: own, name: T('The cube from your photos') }] : []), ...list.sort((a, b) => b.time - a.time).map(k => ({ k, name: k.name, saved: true }))];
+}
+function offer() { $('mine').hidden = !cubes().length; }
+async function library() {
   await page;
   if (!rules) return;
-  from = source; parts = last ? last.parts : [first(cube.colours, lastWay())]; build(); at = 0;
-  if (last) { const same = steps.map(lookOf); at = same[last.at] === last.look ? last.at : Math.max(0, same.indexOf(last.look)); if (wayNow() === 'advanced') anew(at); }      // the app may have changed since
-  screen('guide'); go(at);
+  const all = cubes().map(c => { const steps = made(c.k.parts, c.k.from), i = stepOf(steps, c.k), n = STAGES[steps[i].stage]; return { ...c, cube: steps[i].cube, line: n ? `Step ${n[0]} of 6: ${inColour(n[1], steps[i].base)}` : steps[c.k.at]?.end ? 'Solved. Tap to start again.' : 'From the start' }; });
+  if (!all.length) return screen('photos');
+  screen('library'); $('mineLost').hidden = lasts || !!window.claude;
+  $('mineList').replaceChildren(...all.map(c => {
+    const box = document.createElement('div'), edit = document.createElement('button');
+    box.className = 'own'; edit.className = 'link'; edit.textContent = T(c.saved ? 'Edit' : 'Name it'); edit.onclick = () => naming(box, c);
+    box.append(row(c.name, T(c.line), () => { voice.on = c.k.sound; begin(null, c.k.from, c.k); }), edit); return box;
+  }));
+  pictures($('mineList'), all.map(c => c.cube));
+}
+/** The row turns into a field for the name; a cube that has one can be removed here, with a second tap. */
+function naming(box, { k, name, saved }) {
+  const form = document.createElement('form'), field = document.createElement('input'), ok = document.createElement('button'), no = document.createElement('button'), out = document.createElement('button');
+  form.className = 'naming'; field.maxLength = 30; field.dir = 'auto'; field.value = saved ? name : ''; field.placeholder = T('A name for this cube'); field.setAttribute('aria-label', field.placeholder); field.enterKeyHint = 'done';
+  ok.className = 'go'; ok.textContent = T('Save'); no.type = out.type = 'button'; no.textContent = T('Cancel'); no.onclick = library; out.textContent = T('Remove');
+  out.onclick = () => { if (!out.sure) { out.sure = true; out.textContent = T('Yes, remove it'); return; } setNamed(named().filter(x => x.id !== k.id)); for (const key of [KEEP, OWN]) if (kept(key)?.id === k.id) write(key, { time: Date.now() }); library(); };
+  form.onsubmit = e => {
+    e.preventDefault(); const now = field.value.trim(); if (!now) return field.focus();
+    if (saved) setNamed(named().map(x => (x.id === k.id ? { ...x, name: now } : x)));
+    else {
+      const id = Date.now().toString(36), t = JSON.stringify(k.parts); setNamed([...named(), { ...k, id, name: now }]);
+      for (const key of [KEEP, OWN]) { const o = kept(key); if (o && JSON.stringify(o.parts) === t) write(key, { ...o, id }); }      // it is the same cube
+    }
+    library();
+  };
+  form.append(field, ok, no, ...(saved ? [out] : [])); box.replaceChildren(form); field.focus();
+}
+$('mine').onclick = library;
+
+/** last: a kept cube, to go on with. still: after a reload; the page may not play a sound before a tap. */
+async function begin(cube, source, last = null, still = false) {
+  if (still) addEventListener('click', () => voice.unlock(), { once: true, capture: true }); else voice.unlock();
+  await page;
+  if (!rules) return;
+  from = source; mine = last ? last.id || null : null; parts = last ? last.parts : [first(cube.colours, lastWay())]; build(); at = last ? stepOf(steps, last) : 0;
+  if (last && wayNow() === 'advanced') anew(at);
+  screen('guide');
+  if (still) { keep(); halt(); $('subtitle').textContent = T('Press Next to go on.'); } else go(at);
 }
 function paint(s) {
   const [n, title1, anchor] = STAGES[s.stage] || [], name = inColour(title1, s.base);
@@ -282,8 +347,10 @@ $('lang').onclick = () => { const lang = words.lang === 'he' ? 'en' : 'he'; try 
 let spoken = 'en'; if (HEBREW) try { spoken = localStorage.getItem(LANG) || spoken; } catch { /* not allowed here */ }
 language(spoken);
 
-// opened again: always the first screen, with a button for the cube that was being solved
-for (const [id, key] of [['resume', KEEP], ['own', OWN]]) $(id).onclick = () => { const k = kept(key); if (!k) return; voice.on = k.sound; begin(null, k.from, k); };
-if (kept()?.from === 'photos' && !kept(OWN)) try { localStorage.setItem(OWN, localStorage.getItem(KEEP)); } catch { /* not allowed here */ }      // kept before there was a second place
+// Opened again: the first screen, with "My cubes". A reload, or an address with a cube: that cube, where it was.
+if (kept()?.from === 'photos' && !kept(OWN)) write(OWN, kept());      // kept before there was a second place
+const [what, given] = [location.hash.slice(1).split('=')[0], decodeURIComponent(location.hash).split('=')[1]];
 screen('photos');
-openLasting([KEEP, OWN], (key, t) => { const old = kept(key); let k = null; try { k = JSON.parse(t); } catch { return; } if (!k || old && (old.time || 0) >= (k.time || 0)) return; memory[key] = t; try { localStorage.setItem(key, t); } catch { /* not allowed here */ } offer(); });
+openLasting([KEEP, OWN, MINE], (key, t) => { const old = read(key); let k = null; try { k = JSON.parse(t); } catch { return; } if (!k || old && (old.time || 0) >= (k.time || 0)) return; memory[key] = t; try { localStorage.setItem(key, t); } catch { /* not allowed here */ } offer(); });
+if (what === 'cube') page.then(() => { const k = rules && long(given); if (k) { voice.on = k.sound; begin(null, k.from, k, true); } });
+if (what === 'check') try { check(new Cube(colours(given))); } catch { /* not a cube */ }

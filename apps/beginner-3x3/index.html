@@ -19,8 +19,7 @@
     <p class="lead">Take six photos, one of each face, in any order and any way round. Then follow the voice.</p>
     <p>Hold the phone straight above each face, and don't turn any layer between the photos. They stay on your phone.</p>
     <label class="main-btn">Add photos<input type="file" id="files" accept="image/*" multiple></label>
-    <button id="resume" hidden>Go on with your last cube</button>
-    <button id="own" hidden>Go on with the cube from your photos</button>
+    <button id="mine" hidden>My cubes</button>
     <div id="thumbs"></div>
     <p id="problem" role="alert"></p>
     <div id="noPhotos"><h2>Without photos</h2>
@@ -28,10 +27,18 @@
     <button id="choose">Choose a ready cube</button></div>
   </section>
 
+  <section id="library" hidden>
+    <h2>My cubes</h2>
+    <p>Tap a cube to go on with it. Give it a name to keep it.</p>
+    <p class="notice" id="mineLost" hidden>This browser forgets your cubes when you close the page. Allow site data (cookies) for this site to keep them.</p>
+    <div id="mineList" class="list"></div>
+    <div class="row"><button id="mineBack">Back</button></div>
+  </section>
+
   <section id="bank" hidden>
     <h2>Choose a cube</h2>
     <p>From the last step alone to a whole cube.</p>
-    <div id="list"></div>
+    <div id="list" class="list"></div>
     <div class="row"><button id="bankBack">Back</button></div>
   </section>
 

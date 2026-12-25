@@ -9,7 +9,9 @@ const UI = {
   'Beginner 3x3: guided': 'קובייה 3x3 למתחילים: פתרון מודרך', '← The guide': '→ המדריך', "I'm lost": 'התבלבלתי', 'Start again': 'מההתחלה', 'New cube': 'קובייה חדשה',
   'Take six photos, one of each face, in any order and any way round. Then follow the voice.': 'צלמו שש תמונות, אחת של כל פאה, בכל סדר ובכל כיוון. אחר כך פשוט הקשיבו לקול.',
   "Hold the phone straight above each face, and don't turn any layer between the photos. They stay on your phone.": 'החזיקו את הטלפון ישר מעל כל פאה, ואל תסובבו שום שכבה בין התמונות. התמונות נשארות בטלפון שלכם.',
-  'Add photos': 'הוספת תמונות', 'Go on with your last cube': 'להמשיך עם הקובייה האחרונה', 'Go on with the cube from your photos': 'להמשיך עם הקובייה מהתמונות',
+  'Add photos': 'הוספת תמונות', 'My cubes': 'הקוביות שלי',
+  'Tap a cube to go on with it. Give it a name to keep it.': 'לחצו על קובייה כדי להמשיך איתה. תנו לה שם כדי לשמור אותה.', 'This browser forgets your cubes when you close the page. Allow site data (cookies) for this site to keep them.': 'הדפדפן הזה שוכח את הקוביות שלכם כשסוגרים את הדף. כדי לשמור אותן, אפשרו לאתר לשמור נתונים (עוגיות).',
+  'Last cube': 'הקובייה האחרונה', 'The cube from your photos': 'הקובייה מהתמונות', 'Name it': 'לתת שם', 'Edit': 'עריכה', 'A name for this cube': 'שם לקובייה', 'Save': 'שמירה', 'Cancel': 'ביטול', 'Remove': 'הסרה', 'Yes, remove it': 'כן, להסיר', 'Solved. Tap to start again.': 'פתורה. לחצו כדי להתחיל מחדש.', 'From the start': 'מההתחלה',
   'Without photos': 'בלי תמונות', 'Scramble a cube': 'לערבב קובייה', 'Choose a ready cube': 'לבחור קובייה מוכנה',
   // a ready cube, a scramble
   'Choose a cube': 'בחרו קובייה', 'From the last step alone to a whole cube.': 'מהשלב האחרון בלבד ועד קובייה שלמה.', 'Back': 'חזרה', 'Another': 'ערבוב אחר', 'Start': 'התחלה',

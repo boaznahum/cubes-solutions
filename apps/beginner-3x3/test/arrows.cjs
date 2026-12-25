@@ -16,9 +16,9 @@ server.listen(0, async () => {
     const p = await (await b.newContext(devices['iPhone 13'])).newPage(); let name = ''; const ok = (is, what) => { console.log(`${is ? 'ok' : 'WRONG'}: ${name}: ${what}`); if (!is) bad++; }; p.on('pageerror', e => ok(false, e.message)); await p.goto(url);
     for (const [k, { way, cube, at, s, a, n }] of list.filter((_, i) => i % 6 === lane)) {
       name = k;
-      await p.evaluate(t => localStorage.setItem('beginner-3x3', t), JSON.stringify({ parts: [{ colours: cube.colours, way, base: 'W', open: null, cut: 0 }], from: 'photos', at, look: JSON.stringify([s.title, s.after.colours]), sound: true })); await p.reload();
+      await p.evaluate(t => localStorage.setItem('beginner-3x3', t), JSON.stringify({ parts: [{ colours: cube.colours, way, base: 'W', open: null, cut: 0 }], from: 'photos', at, look: JSON.stringify([s.title, s.after.colours]), sound: true })); await p.goto(url);
       await p.evaluate(async () => { const { Drawing } = await import('./src/draw.js'), show = Drawing.prototype.show; window.log = []; Drawing.prototype.show = function (c, m, turning) { if (!this.small) window.log.push([performance.now(), this.arrows.length, !!turning, document.getElementById('subtitle').textContent]); return show.call(this, c, m, turning); }; });
-      await p.click('#resume');
+      await p.click('#mine'); await p.locator('#mineList .pick').first().click();
       try {
         await p.waitForFunction(() => window.log.some(x => x[1]), null, { timeout: 25000 }); await p.waitForTimeout(a.move ? 330 : 750); if (out) await p.screenshot({ path: path.join(out, `${k.replace(/[^a-z-]+/gi, '_')}.png`) });
         await p.waitForFunction(() => window.log.some(x => x[2]), null, { timeout: 25000 });

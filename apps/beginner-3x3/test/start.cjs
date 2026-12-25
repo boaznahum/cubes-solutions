@@ -12,7 +12,7 @@ server.listen(0, async () => {
   await Promise.all([['middle', 'Y'], ['corners', 'R'], ['middle', 'B'], ['corners', 'G']].flatMap(x => [[...x, 1], [...x, 2], [...x, 3]]).map(async ([stage, base, part]) => {
     const p = await (await b.newContext(devices['iPhone 13'])).newPage(), name = `${NAME[base]} ${stage === 'middle' ? 'layer' : 'cross'}`, ok = (is, what) => { console.log(`${is ? 'ok' : 'WRONG'}: ${name}: ${what}`); if (!is) bad++; };
     p.on('pageerror', e => ok(false, e.message));
-    const open = async part => { await p.goto(url); await p.evaluate(t => localStorage.setItem('beginner-3x3', t), JSON.stringify({ parts: [{ colours: made(stage, base), open: null, cut: 0, ...part }], from: 'photos', at: 0, look: '', sound: false })); await p.reload(); await p.click('#resume'); await p.waitForSelector('#guide:not([hidden])'); };
+    const open = async part => { await p.goto(url); await p.evaluate(t => localStorage.setItem('beginner-3x3', t), JSON.stringify({ parts: [{ colours: made(stage, base), open: null, cut: 0, ...part }], from: 'photos', at: 0, look: '', sound: false })); await p.reload(); await p.click('#mine'); await p.locator('#mineList .pick').first().click(); await p.waitForSelector('#guide:not([hidden])'); };
     const heard = async () => { const all = new Set(); for (let k = 0; k < 400; k++) { all.add(await p.textContent('#subtitle')); if (!(await p.locator('#next').isDisabled())) break; await p.waitForTimeout(50); } return [...all].join(' '); };
     const next = async () => { await p.click('#next'); await p.waitForTimeout(150); }, way = w => p.click(`[data-way=${w}]`);
     if (part === 1) {
@@ -31,7 +31,7 @@ server.listen(0, async () => {
     if (part !== 3) return;
     await open({ way: 'beginner', base: 'W' }); await heard(); await next(); await heard(); await way('advanced'); await p.waitForTimeout(150); ok((await heard()).includes(we), 'Advanced in step 1'); await next(); ok(await there(), 'and goes on there');
     await p.click('#back'); await p.waitForTimeout(150); await way('beginner'); await p.waitForTimeout(150); ok(!(await heard()).includes(we), 'and back to Beginner there: nothing of it'); await next(); ok(/Step 1/.test(await p.textContent('#where')), 'step 1');
-    await p.click('#restart'); await p.click('#resume'); await p.waitForTimeout(300); ok(/Step 1/.test(await p.textContent('#where')), 'opened again: Beginner stays with white');
+    await p.click('#restart'); await p.click('#mine'); await p.locator('#mineList .pick').first().click(); await p.waitForTimeout(300); ok(/Step 1/.test(await p.textContent('#where')), 'opened again: Beginner stays with white');
   }));
   await b.close(); server.close(); process.exit(bad ? 1 : 0);
 });
