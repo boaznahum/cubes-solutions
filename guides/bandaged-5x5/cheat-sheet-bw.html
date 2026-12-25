@@ -26,11 +26,11 @@
   .bw figure .mi code { font-size: .8rem; }
   .bw code { background: none; padding: 0; white-space: nowrap; color: inherit; }
   .bw img { display: block; width: calc(var(--w) * var(--u)); height: auto; margin: 3px auto 0; background: #fff; }
-  .bw .pair { display: grid; grid-template-columns: auto auto; justify-content: center; gap: 0 14px; }
-  .bw .pair .t { grid-column: 1 / -1; }
+  .bw .both { display: grid; grid-template-columns: auto auto; justify-content: center; gap: 0 14px; }
+  .bw .both .t { grid-column: 1 / -1; }
   .bw .s2 { --u: min(11px, 2.5vw); }
   .bw .key { display: inline-block; box-sizing: border-box; width: .5em; height: .95em; border: 2px solid currentColor; vertical-align: -.12em; }
-  .bw .key.t { background: currentColor; }
+  .bw .key.t { border-width: .5em .3em; }   /* no background: phones don't print it */
   @media print {
     .bw { color: #000; }
     body.cheat .bw h1 { font-size: 11pt; margin: 0 0 .8mm; }
@@ -39,12 +39,12 @@
     .bw h2 { font-size: 9.5pt; }
     .bw .say { font-size: 7.6pt; }
     .bw .row { gap: 1mm 1.5mm; margin-top: .8mm; flex-wrap: nowrap; }
-    .bw .two { break-before: page; }
-    .bw .s2 { --u: 2.05mm; } .bw .s2 .row { margin-top: 1.8mm; }
-    .bw .pair { gap: 0 3mm; }
-    .bw .s34 { --u: 2.8mm; }
-    .bw .s6 { --u: 2.8mm; }
-    .bw .key { border-width: 1px; width: .55em; }
+    .bw .two section, .bw .row { break-inside: avoid; }   /* no forced page break: an iPhone then loses the last page */
+    .bw .s2 { --u: 1.85mm; } .bw .s2 .row { margin-top: 1.4mm; }
+    .bw .both { gap: 0 3mm; }
+    .bw .s34 { --u: 2.5mm; }
+    .bw .s6 { --u: 2.5mm; }
+    .bw .key { width: .55em; } .bw .key:not(.t) { border-width: 1px; }
     .bw figure { break-inside: avoid; }
     .bw figure p { font-size: 7pt; line-height: 1.2; }
     .bw figure .mv code { font-size: 8pt; }
@@ -60,17 +60,17 @@
   <section class="s2">
     <h2>2. Long tiles up</h2><p class="say">Yellow on top. Loops, outside to inside: green (1 to 8), blue (9), grey (10, 11); side in front (<code>y</code>: like <code>U</code>); <code>Dw</code>; a tile in front, not in place yet. All marks fit: do the moves, start again with green.
     <span class="key t"></span> the tile. <span class="key"></span> it goes here: free. <b>○</b> free too. <b>●</b> a tile stands here. <b>✕</b> no tile exactly here.</p>
-    <div class="row"><figure class="pair"><p class="t"><b>1</b> Standing</p><div><p class="mv"><code>Dw2 r2</code></p><img src="img/bw/s2-1.svg?v=1225bw4" style="--w:13.84" alt="Case 1: standing, both are free. Dw2 r2."></div><div><p class="mv"><code>Dw2 l2</code></p><img src="img/bw/s2-1-m.svg?v=1225bw4" style="--w:13.84" alt="Case 1, the mirror. Dw2 l2."></div></figure>
-<figure class="pair"><p class="t"><b>2</b> Standing</p><div><p class="mv"><code>r Dw2 r' Dw2 r'</code></p><img src="img/bw/s2-2.svg?v=1225bw4" style="--w:13.84" alt="Case 2: standing, the opposite is free or occupied. r Dw2 r' Dw2 r'."></div><div><p class="mv"><code>l' Dw2 l Dw2 l</code></p><img src="img/bw/s2-2-m.svg?v=1225bw4" style="--w:13.84" alt="Case 2, the mirror. l' Dw2 l Dw2 l."></div></figure></div>
-<div class="row"><figure class="pair"><p class="t"><b>3</b> Flat on white</p><div><p class="mv"><code>r</code></p><img src="img/bw/s2-3.svg?v=1225bw4" style="--w:13.84" alt="Case 3: flat on white, both are free. r."></div><div><p class="mv"><code>l'</code></p><img src="img/bw/s2-3-m.svg?v=1225bw4" style="--w:13.84" alt="Case 3, the mirror. l'."></div></figure>
-<figure class="pair"><p class="t"><b>4</b> Flat on white</p><div><p class="mv"><code>Fw d Fw'</code></p><img src="img/bw/s2-4.svg?v=1225bw4" style="--w:17.29" alt="Case 4: flat on white, the opposite is free or occupied. Fw d Fw'."></div><div><p class="mv"><code>Fw' d' Fw</code></p><img src="img/bw/s2-4-m.svg?v=1225bw4" style="--w:17.29" alt="Case 4, the mirror. Fw' d' Fw."></div></figure></div>
-<div class="row"><figure class="pair"><p class="t"><b>5</b> Flat on white</p><div><p class="mv"><code>Fw2 l Fw2</code></p><img src="img/bw/s2-5.svg?v=1225bw4" style="--w:13.84" alt="Case 5: flat on white, another back slot is free. Fw2 l Fw2."></div><div><p class="mv"><code>Fw2 r' Fw2</code></p><img src="img/bw/s2-5-m.svg?v=1225bw4" style="--w:13.84" alt="Case 5, the mirror. Fw2 r' Fw2."></div></figure>
-<figure class="pair"><p class="t"><b>6</b> Lying across</p><div><p class="mv"><code>Rw f' Rw'</code></p><img src="img/bw/s2-6.svg?v=1225bw4" style="--w:17.29" alt="Case 6: lying across, the opposite is free or occupied. Rw f' Rw'."></div><div><p class="mv"><code>Lw' f Lw</code></p><img src="img/bw/s2-6-m.svg?v=1225bw4" style="--w:17.29" alt="Case 6, the mirror. Lw' f Lw."></div></figure></div>
-<div class="row"><figure class="pair"><p class="t"><b>7</b> Lying across</p><div><p class="mv"><code>Lw Fw' r' Fw Lw'</code></p><img src="img/bw/s2-7.svg?v=1225bw4" style="--w:17.29" alt="Case 7: lying across, the back slot is free. Lw Fw' r' Fw Lw'."></div><div><p class="mv"><code>Rw' Fw l Fw' Rw</code></p><img src="img/bw/s2-7-m.svg?v=1225bw4" style="--w:17.29" alt="Case 7, the mirror. Rw' Fw l Fw' Rw."></div></figure>
-<figure class="pair"><p class="t"><b>8</b> Flat on yellow</p><div><p class="mv"><code>r</code></p><img src="img/bw/s2-8.svg?v=1225bw4" style="--w:13.84" alt="Case 8: flat on yellow, the opposite is free. r."></div><div><p class="mv"><code>l'</code></p><img src="img/bw/s2-8-m.svg?v=1225bw4" style="--w:13.84" alt="Case 8, the mirror. l'."></div></figure></div>
-<div class="row"><figure class="pair"><p class="t"><b>9</b> Standing, nothing to check</p><div><p class="mv"><code>Lw2 Dw2 Lw</code><br><code>Dw2 Lw2</code></p><img src="img/bw/s2-9.svg?v=1225bw4" style="--w:11.10" alt="Case 9: standing. Lw2 Dw2 Lw Dw2 Lw2."></div><div><p class="mv"><code>Rw2 Dw2 Rw'</code><br><code>Dw2 Rw2</code></p><img src="img/bw/s2-9-m.svg?v=1225bw4" style="--w:11.10" alt="Case 9, the mirror. Rw2 Dw2 Rw' Dw2 Rw2."></div></figure>
-<figure class="pair"><p class="t"><b>10</b> Flat on yellow</p><div><p class="mv"><code>r</code></p><img src="img/bw/s2-10.svg?v=1225bw4" style="--w:13.84" alt="Case 10: flat on yellow, the opposite is occupied. r."></div><div><p class="mv"><code>l'</code></p><img src="img/bw/s2-10-m.svg?v=1225bw4" style="--w:13.84" alt="Case 10, the mirror. l'."></div></figure>
-<figure class="pair"><p class="t"><b>11</b> Lying across, nothing to check</p><div><p class="mv"><code>Lw2 Dw2 Lw</code><br><code>Dw2 Lw2</code></p><img src="img/bw/s2-11.svg?v=1225bw4" style="--w:11.10" alt="Case 11: lying across. Lw2 Dw2 Lw Dw2 Lw2."></div><div><p class="mv"><code>Rw2 Dw2 Rw'</code><br><code>Dw2 Rw2</code></p><img src="img/bw/s2-11-m.svg?v=1225bw4" style="--w:11.10" alt="Case 11, the mirror. Rw2 Dw2 Rw' Dw2 Rw2."></div></figure></div>
+    <div class="row"><figure class="both"><p class="t"><b>1</b> Standing</p><div><p class="mv"><code>Dw2 r2</code></p><img src="img/bw/s2-1.svg?v=1225bw4" style="--w:13.84" alt="Case 1: standing, both are free. Dw2 r2."></div><div><p class="mv"><code>Dw2 l2</code></p><img src="img/bw/s2-1-m.svg?v=1225bw4" style="--w:13.84" alt="Case 1, the mirror. Dw2 l2."></div></figure>
+<figure class="both"><p class="t"><b>2</b> Standing</p><div><p class="mv"><code>r Dw2 r' Dw2 r'</code></p><img src="img/bw/s2-2.svg?v=1225bw4" style="--w:13.84" alt="Case 2: standing, the opposite is free or occupied. r Dw2 r' Dw2 r'."></div><div><p class="mv"><code>l' Dw2 l Dw2 l</code></p><img src="img/bw/s2-2-m.svg?v=1225bw4" style="--w:13.84" alt="Case 2, the mirror. l' Dw2 l Dw2 l."></div></figure></div>
+<div class="row"><figure class="both"><p class="t"><b>3</b> Flat on white</p><div><p class="mv"><code>r</code></p><img src="img/bw/s2-3.svg?v=1225bw4" style="--w:13.84" alt="Case 3: flat on white, both are free. r."></div><div><p class="mv"><code>l'</code></p><img src="img/bw/s2-3-m.svg?v=1225bw4" style="--w:13.84" alt="Case 3, the mirror. l'."></div></figure>
+<figure class="both"><p class="t"><b>4</b> Flat on white</p><div><p class="mv"><code>Fw d Fw'</code></p><img src="img/bw/s2-4.svg?v=1225bw4" style="--w:17.29" alt="Case 4: flat on white, the opposite is free or occupied. Fw d Fw'."></div><div><p class="mv"><code>Fw' d' Fw</code></p><img src="img/bw/s2-4-m.svg?v=1225bw4" style="--w:17.29" alt="Case 4, the mirror. Fw' d' Fw."></div></figure></div>
+<div class="row"><figure class="both"><p class="t"><b>5</b> Flat on white</p><div><p class="mv"><code>Fw2 l Fw2</code></p><img src="img/bw/s2-5.svg?v=1225bw4" style="--w:13.84" alt="Case 5: flat on white, another back slot is free. Fw2 l Fw2."></div><div><p class="mv"><code>Fw2 r' Fw2</code></p><img src="img/bw/s2-5-m.svg?v=1225bw4" style="--w:13.84" alt="Case 5, the mirror. Fw2 r' Fw2."></div></figure>
+<figure class="both"><p class="t"><b>6</b> Lying across</p><div><p class="mv"><code>Rw f' Rw'</code></p><img src="img/bw/s2-6.svg?v=1225bw4" style="--w:17.29" alt="Case 6: lying across, the opposite is free or occupied. Rw f' Rw'."></div><div><p class="mv"><code>Lw' f Lw</code></p><img src="img/bw/s2-6-m.svg?v=1225bw4" style="--w:17.29" alt="Case 6, the mirror. Lw' f Lw."></div></figure></div>
+<div class="row"><figure class="both"><p class="t"><b>7</b> Lying across</p><div><p class="mv"><code>Lw Fw' r' Fw Lw'</code></p><img src="img/bw/s2-7.svg?v=1225bw4" style="--w:17.29" alt="Case 7: lying across, the back slot is free. Lw Fw' r' Fw Lw'."></div><div><p class="mv"><code>Rw' Fw l Fw' Rw</code></p><img src="img/bw/s2-7-m.svg?v=1225bw4" style="--w:17.29" alt="Case 7, the mirror. Rw' Fw l Fw' Rw."></div></figure>
+<figure class="both"><p class="t"><b>8</b> Flat on yellow</p><div><p class="mv"><code>r</code></p><img src="img/bw/s2-8.svg?v=1225bw4" style="--w:13.84" alt="Case 8: flat on yellow, the opposite is free. r."></div><div><p class="mv"><code>l'</code></p><img src="img/bw/s2-8-m.svg?v=1225bw4" style="--w:13.84" alt="Case 8, the mirror. l'."></div></figure></div>
+<div class="row"><figure class="both"><p class="t"><b>9</b> Standing, nothing to check</p><div><p class="mv"><code>Lw2 Dw2 Lw</code><br><code>Dw2 Lw2</code></p><img src="img/bw/s2-9.svg?v=1225bw4" style="--w:11.10" alt="Case 9: standing. Lw2 Dw2 Lw Dw2 Lw2."></div><div><p class="mv"><code>Rw2 Dw2 Rw'</code><br><code>Dw2 Rw2</code></p><img src="img/bw/s2-9-m.svg?v=1225bw4" style="--w:11.10" alt="Case 9, the mirror. Rw2 Dw2 Rw' Dw2 Rw2."></div></figure>
+<figure class="both"><p class="t"><b>10</b> Flat on yellow</p><div><p class="mv"><code>r</code></p><img src="img/bw/s2-10.svg?v=1225bw4" style="--w:13.84" alt="Case 10: flat on yellow, the opposite is occupied. r."></div><div><p class="mv"><code>l'</code></p><img src="img/bw/s2-10-m.svg?v=1225bw4" style="--w:13.84" alt="Case 10, the mirror. l'."></div></figure>
+<figure class="both"><p class="t"><b>11</b> Lying across, nothing to check</p><div><p class="mv"><code>Lw2 Dw2 Lw</code><br><code>Dw2 Lw2</code></p><img src="img/bw/s2-11.svg?v=1225bw4" style="--w:11.10" alt="Case 11: lying across. Lw2 Dw2 Lw Dw2 Lw2."></div><div><p class="mv"><code>Rw2 Dw2 Rw'</code><br><code>Dw2 Rw2</code></p><img src="img/bw/s2-11-m.svg?v=1225bw4" style="--w:11.10" alt="Case 11, the mirror. Rw2 Dw2 Rw' Dw2 Rw2."></div></figure></div>
   </section>
   <div class="two s34">
   <section>

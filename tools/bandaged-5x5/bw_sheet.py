@@ -239,7 +239,7 @@ def step2():
         checks = algs[cid]["conditions"]["check"]
         assert marks(checks, slot, -1) == marks(algs[mid]["conditions"]["check"], slot), f"{mid} is not the mirror of {cid}"
         short = title.split(",")[0] + (", nothing to check" if len(checks) == 1 else "")
-        out.append(f'<figure class="pair"><p class="t"><b>{num}</b> {short}</p>'
+        out.append(f'<figure class="both"><p class="t"><b>{num}</b> {short}</p>'
                    + "".join(f'<div><p class="mv">{lines(mv, 17)}</p>{img}</div>' for mv, img in both) + "</figure>")
     return out
 
@@ -389,11 +389,11 @@ PAGE = """<!doctype html>
   .bw figure .mi code { font-size: .8rem; }
   .bw code { background: none; padding: 0; white-space: nowrap; color: inherit; }
   .bw img { display: block; width: calc(var(--w) * var(--u)); height: auto; margin: 3px auto 0; background: #fff; }
-  .bw .pair { display: grid; grid-template-columns: auto auto; justify-content: center; gap: 0 14px; }
-  .bw .pair .t { grid-column: 1 / -1; }
+  .bw .both { display: grid; grid-template-columns: auto auto; justify-content: center; gap: 0 14px; }
+  .bw .both .t { grid-column: 1 / -1; }
   .bw .s2 { --u: min(11px, 2.5vw); }
   .bw .key { display: inline-block; box-sizing: border-box; width: .5em; height: .95em; border: 2px solid currentColor; vertical-align: -.12em; }
-  .bw .key.t { background: currentColor; }
+  .bw .key.t { border-width: .5em .3em; }   /* no background: phones don't print it */
   @media print {
     .bw { color: #000; }
     body.cheat .bw h1 { font-size: 11pt; margin: 0 0 .8mm; }
@@ -402,12 +402,12 @@ PAGE = """<!doctype html>
     .bw h2 { font-size: 9.5pt; }
     .bw .say { font-size: 7.6pt; }
     .bw .row { gap: 1mm 1.5mm; margin-top: .8mm; flex-wrap: nowrap; }
-    .bw .two { break-before: page; }
-    .bw .s2 { --u: 2.05mm; } .bw .s2 .row { margin-top: 1.8mm; }
-    .bw .pair { gap: 0 3mm; }
-    .bw .s34 { --u: 2.8mm; }
-    .bw .s6 { --u: 2.8mm; }
-    .bw .key { border-width: 1px; width: .55em; }
+    .bw .two section, .bw .row { break-inside: avoid; }   /* no forced page break: an iPhone then loses the last page */
+    .bw .s2 { --u: 1.85mm; } .bw .s2 .row { margin-top: 1.4mm; }
+    .bw .both { gap: 0 3mm; }
+    .bw .s34 { --u: 2.5mm; }
+    .bw .s6 { --u: 2.5mm; }
+    .bw .key { width: .55em; } .bw .key:not(.t) { border-width: 1px; }
     .bw figure { break-inside: avoid; }
     .bw figure p { font-size: 7pt; line-height: 1.2; }
     .bw figure .mv code { font-size: 8pt; }

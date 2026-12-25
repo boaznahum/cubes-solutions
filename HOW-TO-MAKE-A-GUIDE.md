@@ -150,7 +150,7 @@ The words:
 For someone who only wants to remember the sequences: pictures in a grid, the moves, one short line per step.
 
 - **Two for every guide:** colour (`cheat-sheet.html`) and black-and-white (`cheat-sheet-bw.html`), linked to each other. Boaz prints in black and white.
-- **One page,** on A4 and Letter with 15 mm margins (`tools/cheat-sheet-fit.js` measures it). Doesn't fit: cut the sources, then text, and only then make pictures smaller. A sheet that fits may keep its sources.
+- **One page,** on A4 and Letter with 15 mm margins (`tools/cheat-sheet-fit.js` measures it), and from an iPhone, which prints everything 1.2 times bigger (Boaz printed the bandaged 5x5 sheet from his, 2026-12-25; that test is still only a warning, because older sheets fail it). No `break-before: page`: an iPhone can lose the page after it. Black areas are borders or pictures, never a CSS background: phones don't print those. Doesn't fit: cut the sources, then text, and only then make pictures smaller. A sheet that fits may keep its sources.
 - **More pages only where Boaz said so,** with `<meta name="print-pages" content="2">`: both sheets of the Five Axis 5x5 and of the Five Axis 3x3 (2), the bandaged 5x5 (4, first version; its black-and-white sheet 2, for the mirror pictures of step 2, 2026-12-25).
 - One picture with arrows and the moves may replace before → after to save space. The guide keeps before → after.
 - `body class="cheat"`, `../assets/zoom.js` (a tap shows a picture full screen), and the Print button in its crumb line: `<button type="button" class="print-btn" onclick="window.print()">Print</button>`. The guide itself has no Print button.
