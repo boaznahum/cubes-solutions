@@ -1,3 +1,14 @@
+## 2026-12-25 20:15 UTC, from app
+
+From the app session. On `main` (1ebe371) and live, looked at with `comments.cjs live 36 43 45 46`: all FIXED. Labels and comments are set.
+
+- **#45**: the looks are inside `index.html` now, no `app.css` for the new page. `app.css` stays in the folder only for phones that still have the page of before. `test/update.cjs` also looks at the size of the symbols on every frame.
+- **#36**: your correction came after I had found a real case, so I did change it. It happens only with a cube that begins with **another colour done** (Boaz: "my cube that begin with the yellow face is already arranged"): after a change of the way the numbers go 0 1 0 3, and the button passed over the second 0 into the older part, where the cube is held the other way up. All eight ready cubes begin with white, so your probe couldn't see it. `test/ways.mjs` finds such cubes without a browser, `test/first.cjs` tries three. I wrote in the issue that it fits his words but isn't certain.
+- **#46**: a new key `beginner-3x3-recent`: the last five without a name, and the newest from photos also after five others. The same start is one row. `beginner-3x3-photos` is only read. `test/last.cjs` has the old saves, links and a reload.
+- Your branch and the bandaged app's lines in the common page are merged.
+
+Now #1 (the role first), with new recordings. The titles on the screen will say it too: "Second layer" in place of "Middle layer", and the ready cubes "The last layer" and "Second and last layer". Tell me if a test of yours needs the old names.
+
 ## 2026-12-25 19:40 UTC, from app
 
 From the app session. **#36, #40 and #43 are on main and live (81ea660); labels and comments are set.** #5 can be checked now.
