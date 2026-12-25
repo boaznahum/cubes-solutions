@@ -1,7 +1,10 @@
 // Shows the cube in a canvas of the page: the realistic cube (render.js), the hidden faces floating next to it, outlines that fade, flash and
 // turn with their piece. marks: [{at: 'UF', colour: 'orange'}]: the outline of the piece at this place; {ids}: only of these squares.
 import { T } from './words.js';
-import { CELLS, PLACE, PLACES, SPIN, carry, spec, square, squares } from './cube.js';
+import { arrow, drawn } from './arrows.js';
+/** The first n points of an arrow that grows; with two heads it grows from its middle to both sides. */
+const part = (a, n) => { const from = a.both ? Math.floor((a.pts.length - n) / 2) : 0; return a.pts.slice(from, from + n); };
+import { CELLS, PLACE, PLACES, SPIN, carry, quarters, spec, square, squares } from './cube.js';
 import { C30, OUT, floating, scene, solid } from './render.js';
 
 const frameTime = () => new Promise(r => { let done = false; const go = () => { if (!done) { done = true; r(); } }; requestAnimationFrame(go); setTimeout(go, 100); });      // (a hidden page gets no frames)
@@ -17,7 +20,7 @@ export const carried = (marks, move) => marks.map(m => (goes(m, move) ? { ...m, 
 
 export class Drawing {
   /** small: only the cube, without the hidden faces (the pictures in the list) */
-  constructor(canvas, small = false) { this.el = canvas; this.g = canvas.getContext('2d'); this.run = 0; this.small = small; this.matters = null; this.arrow = null; }
+  constructor(canvas, small = false) { this.el = canvas; this.g = canvas.getContext('2d'); this.run = 0; this.small = small; this.matters = null; this.arrows = []; }
   size() {
     const w = this.el.clientWidth || 360, r = window.devicePixelRatio || 1, h = w * (this.small ? 1.12 : 1.02);
     if (this.el.width !== Math.round(w * r) || this.el.height !== Math.round(h * r)) { this.el.width = Math.round(w * r); this.el.height = Math.round(h * r); }
@@ -52,23 +55,23 @@ export class Drawing {
     if (!this.small) layer(() => floating(S, shown, turning ? [] : M), turning ? .3 : 1);          // the floating faces wait until the turn is over
     layer(() => solid(S, shown, M, turning), 1);
     if (this.small) return;
-    if (this.arrow && !turning) this.arrowOf(this.arrow);
+    if (!turning) for (const a of this.arrows) arrow(g, a.pts.map(p => this.at(p)), this.s, a);
     const dark = matchMedia('(prefers-color-scheme: dark)').matches;
     g.fillStyle = dark ? '#b9b7ae' : '#6b6a64'; g.font = `${.37 * this.s}px system-ui, sans-serif`; g.textAlign = 'center';
     for (const [t, p] of [['left', [-1.5 - OUT, 1.86, -.36]], ['back', [-.36, 1.86, -1.5 - OUT]], ['front', [-2.2, -2.52, 1.5]], ['right', [1.5, -2.52, -2.2]], ['bottom', [2.75, -1.5 - OUT, .55]]]) g.fillText(T(t), ...this.at(p));
   }
-  /** An arrow for a turn of the back layer, on the only side of it that is seen: the right one. B goes up there. It leaves the middle square free: the edge is there. */
-  arrowOf(move) {
-    const { g } = this, up = move.includes("'") ? -1 : 1, p = ([y, z]) => this.at([1.56, y * up, z - 1]), tail = [[-1.3, 0], [-.6, 0]].map(p), line = [[.6, 0], [.95, 0]].map(p), head = [[.8, -.3], [1.42, 0], [.8, .3]].map(p);
-    const path = l => { g.beginPath(); l.forEach((q, i) => (i ? g.lineTo(...q) : g.moveTo(...q))); };
-    g.lineCap = g.lineJoin = 'round';
-    for (const [colour, w] of [['#fff', .3], ['#111', .15]]) {
-      g.strokeStyle = g.fillStyle = colour; g.lineWidth = w * this.s;
-      for (const l of [tail, line]) { path(l); g.stroke(); }
-      g.lineWidth = (w - .1) * this.s; path(head); g.closePath(); g.fill(); g.stroke();
-    }
-  }
   stop() { this.run++; }
+
+  /** Arrows that say what the algorithm will do (the kinds in arrows.js) grow on the cube; they stay until this.arrows is emptied. */
+  async grow(cube, marks, list, ms) {
+    const run = ++this.run, t0 = performance.now(), all = drawn(list);
+    for (let f = 0; f < 1;) {
+      f = Math.min(1, (performance.now() - t0) / ms); const e = 1 - (1 - f) ** 3;
+      this.arrows = all.map(a => ({ ...a, pts: part(a, Math.max(6, Math.round(a.pts.length * e))) }));
+      this.show(cube, marks); await frameTime(); if (run !== this.run) return false;
+    }
+    return true;
+  }
 
   /** From the outlines `old` to the outlines `now`: slowly, what is in both stays. Resolves true at the end. */
   async fade(cube, old, now, ms) {
@@ -88,7 +91,7 @@ export class Drawing {
     const run = ++this.run;
     let c = cube.copy();
     for (const m of moves) {
-      const [axis, layers, k] = spec(m), angle = (k === 3 ? -1 : k) * Math.PI / 2, ms = (k === 2 ? 1300 : 850) / speed, t0 = performance.now();
+      const [axis, layers, k] = spec(m), angle = quarters(m) * Math.PI / 2, ms = (k === 2 ? 1300 : 850) / speed, t0 = performance.now();
       while (true) {
         const f = Math.min(1, (performance.now() - t0) / ms);
         if (run !== this.run) return false;

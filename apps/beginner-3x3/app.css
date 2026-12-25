@@ -25,11 +25,13 @@ button, .main-btn { font: inherit; border: 1px solid var(--line); background: va
 .link { background: none; border: 0; padding: .3rem .4rem; min-height: 44px; color: var(--accent); text-decoration: underline; white-space: nowrap; }
 .crumb a { white-space: nowrap; }
 .quiet { color: var(--muted); font-size: .95rem; text-align: center; }
-#resume, #own { width: 100%; margin-top: .6rem; }
+#mine { width: 100%; margin-top: .6rem; }
 #noPhotos { margin-top: 1.6rem; } #noPhotos h2 { font-size: 1.15rem; margin: 0 0 .5rem; border: 0; padding: 0; } #noPhotos button { width: 100%; margin-bottom: .6rem; }
-#list { display: grid; gap: .6rem; margin: 1rem 0; } #list button { display: flex; gap: .8rem; align-items: center; text-align: start; padding: .5rem .7rem; }
-#list canvas { width: 84px; flex: none; } #list span { display: block; } #list span span { color: var(--muted); font-size: .9rem; }
-#bank h2, #mix h2, #lost h2 { border: 0; margin: .3rem 0; padding: 0; } #mix p, #lost p { margin: .3rem 0; }
+.list { display: grid; gap: .6rem; margin: 1rem 0; } .pick { display: flex; gap: .8rem; align-items: center; text-align: start; padding: .5rem .7rem; }
+.pick canvas { width: 84px; flex: none; } .pick span { display: block; min-width: 0; overflow-wrap: anywhere; } .pick span span { color: var(--muted); font-size: .9rem; }
+.own { display: flex; align-items: center; gap: .3rem; } .own .pick { flex: 1; min-width: 0; }
+.naming { display: flex; flex-wrap: wrap; gap: .5rem; width: 100%; } .naming input { font: inherit; font-size: max(1rem, 16px); flex: 1 1 100%; min-width: 0; min-height: 48px; padding: .5rem .8rem; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--fg); } .naming button { flex: 1; }
+#library h2, #bank h2, #mix h2, #lost h2 { border: 0; margin: .3rem 0; padding: 0; } #mix p, #lost p { margin: .3rem 0; }
 #mixMoves { direction: ltr; font-size: 1.5rem; font-weight: 700; display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: 0 1rem; } #mix .cube { max-width: min(100%, 40svh); }
 /* guiding: everything on one screen, the cube takes the room that is left */
 main.guiding { padding-top: .3rem; } .guiding .crumb { margin: 0; } .guiding .cube { max-width: min(100%, 52svh); }

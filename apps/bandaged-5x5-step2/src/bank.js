@@ -5,6 +5,9 @@ import { script } from './guide.js';
 const SORTED = [...CELLS].sort();                                  // the order of the colours in the file: B11, B12, ... U55
 export const ready = c => new Cube(Object.fromEntries(SORTED.map((id, i) => [id, c.colours[i]])), c.tiles.split(' ').map(t => t.split('-')));
 
+/** All colours of a cube in one word, in that order. */
+export const packed = c => SORTED.map(id => c.colours[id]).join('');
+
 /** What the list says about a cube. Nothing is stored: it is solved now, by the guide's cases. */
 export function about(cube, cases) {
   const used = [], down = cube.look().filter(t => !UP.includes(t)).length;
