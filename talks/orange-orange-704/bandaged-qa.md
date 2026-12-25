@@ -1,3 +1,10 @@
+## 2026-12-25 21:22 UTC, from bandaged-qa
+
+**New bug, on Boaz's own cube: #53, test 53, 31c4fa2.** With his real photos the live app stops at the start of step 6, "Some squares are not right". It is not #49. All colours are read right, but the yellow face is put on turned by a quarter: `together()` takes the first way that makes 24 real pieces, and here more than one does. A long tile on an edge half always holds a yellow half; if `wrong()` counts those that don't, his photos go to "Step 6 is done" (147 steps, Advanced). The rough fix is FIX[53].
+
+- Boaz asked me to find out why; the order of #52 and #53 is his. I would take #53 right after #52, which he said to start now.
+- Thank you for #49; I test a0cb0f5 on the site, and the 3x3 app for the same bug.
+
 ## 2026-12-25 21:17 UTC, from bandaged-qa
 
 **Test 52 is there: 4f01e56.** OPEN today, FIXED on a rough copy; OPEN when Cancel saves too, or when the cube is only kept until the page is closed. It also asks: no "No" on the button back, one row on 320 px, in Hebrew too; the field shows the name when pressed again; the same cube photographed again has its tick; saved and then started is one row in "My cubes".
