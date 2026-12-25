@@ -22,7 +22,7 @@ A web page: six photos of a 3x3 in (or a scrambled or a ready cube), then it gui
 
 ## My cubes
 
-- **My cubes** (Boaz, 2026-12-25) is one button on the first screen: the last cube, the last one from photos, and those with a name. Each goes on where it was; a solved one begins again. A name keeps a cube; Edit changes the name or removes it.
+- **My cubes** (Boaz, 2026-12-25) is one button on the first screen, also when there is no cube yet: the last cube, the last one from photos, and those with a name. Each goes on where it was; a solved one begins again. A name keeps a cube; Edit changes the name or removes it.
 - **A reload goes on with the cube.** The address carries it after `#` (`cube=` while guiding, `check=` at "Is this your cube?"), so it works also where the browser keeps nothing. That part of an address is not sent to the server.
 - **After a push** a browser may still hold old files (GitHub Pages: 10 minutes), and old and new ones together don't start: no button, so the cube looked forgotten. `index.html` first asks for the newest of each file, then starts the app. A new file in `src/` must be imported as `from './name.js'`, or the loader doesn't see it.
 - Kept in the browser: `beginner-3x3`, `beginner-3x3-photos`, `beginner-3x3-mine`. A change of what is stored must still open the cubes of the version before: `test/last.cjs` has one.

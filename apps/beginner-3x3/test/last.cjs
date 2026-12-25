@@ -16,7 +16,7 @@ server.listen(0, async () => {
   const closed = p => p.addInitScript(() => Object.defineProperty(window, 'localStorage', { get() { throw new DOMException('denied', 'SecurityError'); } }));
   await Promise.all([true, false].map(async storage => {
     const p = await (await b.newContext(devices['iPhone 13'])).newPage(), t = tools(p, storage ? 'storage' : 'no storage'), { ok } = t; if (!storage) await closed(p);
-    await p.goto(url); ok(!(await p.locator('#mine').isVisible()), 'the first time: no "My cubes"');
+    await p.goto(url); ok(await p.locator('#mine').isVisible(), 'the first time: "My cubes" is there'); await t.open(); ok(await p.locator('#mineNone').isVisible() && !(await p.locator('#mineHow').isVisible()) && !(await t.names()).length, 'and says that there is no cube yet'); await t.shot(`none-${storage}`); await p.click('#mineBack');
     await t.ready(6); await t.next(6); const where = await t.look();
     // a reload: right there again, also where nothing is kept
     await p.reload(); await t.guide(); await p.waitForTimeout(200); ok(await t.look() === where, `a reload goes on where it was: ${where}`); ok(await p.locator('#next').isEnabled(), 'and waits for Next'); await t.shot(`reload-${storage}`); await t.next(1); ok(!(await p.locator('#next').isEnabled()) || await t.look() !== where, 'Next works');
@@ -35,7 +35,7 @@ server.listen(0, async () => {
       // the cube from photos is not wiped out by another one
       await p.evaluate(() => { const k = { ...JSON.parse(localStorage.getItem('beginner-3x3')), from: 'photos', id: null }, s = JSON.stringify(k); localStorage.setItem('beginner-3x3', s); localStorage.setItem('beginner-3x3-photos', s); }); await p.goto(url); await t.ready(0); await t.home(); await t.open(); ok((await t.names()).slice(0, 2).join() === 'Last cube,The cube from your photos', 'a ready cube after one from photos: both are there'); await p.locator('#mineList .pick').nth(1).click(); await t.guide(); ok(await t.look() === later, 'the one from the photos goes on where it was'); await t.home();
     }
-    if (storage) await t.open(); const n = (await t.names()).length, mine = p.locator('#mineList .own:has-text("הקובייה")'); await mine.locator('.link').click(); await p.click('.naming button:has-text("Remove")'); ok(await p.locator('.naming').isVisible(), 'Remove asks once more'); await p.click('.naming button:has-text("Yes")'); await p.waitForTimeout(150); ok(!(await t.names()).includes('הקובייה שלי') && (storage ? (await t.names()).length === n - 1 : !(await p.locator('#library').isVisible())), 'removed');
+    if (storage) await t.open(); const n = (await t.names()).length, mine = p.locator('#mineList .own:has-text("הקובייה")'); await mine.locator('.link').click(); await p.click('.naming button:has-text("Remove")'); ok(await p.locator('.naming').isVisible(), 'Remove asks once more'); await p.click('.naming button:has-text("Yes")'); await p.waitForTimeout(150); ok(!(await t.names()).includes('הקובייה שלי') && (await t.names()).length === n - 1 && await p.locator('#mineNone').isVisible() === (n === 1), 'removed');
     // a cube that is read from photos but not started
     await p.goto(url + '#check=' + 'x'); await p.reload(); await p.waitForTimeout(200); ok(await p.locator('#photos').isVisible(), 'a broken address: the first screen'); await p.goto(url); await p.goto(url + '#cube=photos;;3;x;abc'); await p.reload(); await p.waitForTimeout(300); ok(await p.locator('#photos').isVisible(), 'a broken cube in the address: the first screen');
     const cube = JSON.parse(fs.readFileSync(path.join(__dirname, '../cubes.json'), 'utf8'))[5].colours; await p.goto(url); await p.goto(url + '#check=' + cube); await p.reload(); await p.waitForTimeout(300); ok(await p.locator('#check').isVisible() && await p.locator('#yes').isEnabled(), 'a reload at "Is this your cube?": it is still there'); await p.click('#yes'); await t.guide(); ok(p.url().includes('#cube=photos'), 'and it starts');
@@ -53,7 +53,7 @@ server.listen(0, async () => {
     await p.addInitScript(() => { window.claude = { use: async () => ({ doc: k => ({ get: async () => { const v = await window.dbGet(k); return { exists: !!v, data: () => v }; }, set: v => window.dbSet(k, v) }) }) }; });
     await p.goto(url); await p.waitForTimeout(400); return [p, tools(p, 'Claude page')];
   };
-  let [p, t] = await visit(); t.ok(!(await p.locator('#mine').isVisible()), 'the first time: no "My cubes"'); await t.ready(6); await t.next(6); const look = await t.look(); await t.home(); await t.open(); await p.click('#mineList .link'); await p.fill('.naming input', 'Mine'); await p.click('.naming .go'); await p.waitForTimeout(2300);
+  let [p, t] = await visit(); t.ok(await p.locator('#mine').isVisible(), 'the first time: "My cubes" is there'); await t.ready(6); await t.next(6); const look = await t.look(); await t.home(); await t.open(); await p.click('#mineList .link'); await p.fill('.naming input', 'Mine'); await p.click('.naming .go'); await p.waitForTimeout(2300);
   [p, t] = await visit(); await t.open(); t.ok((await t.names()).join() === 'Mine', 'after a new version: the cube with its name is there'); await p.locator('#mineList .pick').first().click(); await t.guide(); t.ok(await t.look() === look, `it goes on where it was: ${look}`);
   await b.close(); server.close(); process.exit(bad ? 1 : 0);
 });
