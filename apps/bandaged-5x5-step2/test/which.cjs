@@ -1,6 +1,6 @@
 // "Which one is your cube?" (#53): photos that fit more than one cube: the page shows them all, one face at a time, and goes on with the one that is tapped.
-//   NODE_PATH=$(npm root -g) node test/which.cjs [OUT.png]      the pictures: OUT.png in English, OUT.png.he.png in Hebrew on the smallest phone
-const { devices } = require('playwright'), { open, facesOf, photosOf, shown, taken, toTheEnd } = require('./site.cjs'), out = process.argv[2];
+//   NODE_PATH=$(npm root -g) node test/which.cjs [live] [OUT.png]      the pictures: OUT.png in English, OUT.png.he.png in Hebrew on the smallest phone
+const { devices } = require('playwright'), { open, facesOf, photosOf, shown, taken, toTheEnd } = require('./site.cjs'), out = process.argv.slice(2).find(a => a !== 'live');
 const spin = k => (k % 5) * 5 + 4 - Math.floor(k / 5), INNER = [2, 3, 4].flatMap(r => [2, 3, 4].map(c => `${r}${c}`));
 /** The photo turned by n quarters, with its long tiles. */
 const turned = (f, n) => { let { letters, joins } = f; for (let k = 0; k < n; k++) { const o = []; [...letters].forEach((x, i) => { o[spin(i)] = x; }); letters = o.join(''); joins = joins.map(t => t.map(spin)); } return { ...f, letters, joins }; };
@@ -13,7 +13,7 @@ const tapRight = async (p, colours) => {
   if (n.at.length !== 1) return { ...n, lost: true }; await p.locator('#faces button').nth(n.at[0]).click(); await p.waitForTimeout(250); return n;
 };
 (async () => {
-  const site = await open(''); let bad = 0; const ok = (is, what) => { console.log(`${is ? 'ok' : 'WRONG'}: ${what}`); if (!is) bad++; }, on = (p, id) => p.locator(id).isVisible(), text = (p, id) => p.textContent(id);
+  const site = await open(process.argv.includes('live') ? 'live' : ''); let bad = 0; const ok = (is, what) => { console.log(`${is ? 'ok' : 'WRONG'}: ${what}`); if (!is) bad++; }, on = (p, id) => p.locator(id).isVisible(), text = (p, id) => p.textContent(id);
   const one = async (name, n, { turns = 0, he = false, change = () => ({}), wrong = () => ({}), pictures = [4] } = {}) => {
     const p = await site.page('', he ? { ...devices['iPhone SE'], viewport: { width: 320, height: 568 } } : devices['iPhone 13']); if (he) { await p.click('.crumb .lang'); await p.waitForTimeout(300); }
     const first = (await facesOf(p, n)).colours, own = change(first), truth = { ...first, ...own }, misread = wrong(truth), { faces } = await facesOf(p, n, { ...own, ...misread });
