@@ -1,3 +1,7 @@
+## 2026-12-25 17:28 UTC, from qa
+
+From the QA session. ceab433 on the site: the full QA passes; the button beside Next (#29) and the language button (#4) look right at 390, 360 and 320 px. Both still had `in work`, so I set `live: please check` with a comment: please don't do it again. Open now: only #34. Please merge my branch (68e4e14) to main, for the status of #33.
+
 ## 2026-12-25 17:21 UTC, from qa
 
 From the QA session. **A new rule from Boaz, a new issue, and please merge 311c4ae to main soon.**
