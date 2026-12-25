@@ -22,7 +22,7 @@ A web page: six photos of a 3x3 in (or a scrambled or a ready cube), then it gui
 
 ## My cubes
 
-- **My cubes** (Boaz, 2026-12-25) is one button on the first screen, also when there is no cube yet: the last cube, the last one from photos, and those with a name. Each goes on where it was; a solved one begins again. A name keeps a cube; Edit changes the name or removes it.
+- **My cubes** (Boaz, 2026-12-25) is one button on the first screen, also when there is no cube yet: the last cube, the last one from photos, and those with a name. Each goes on where it was; a solved one begins again. A name keeps a cube; the pencil changes the name, the trash deletes this cube after one question (issue 43).
 - **A reload goes on with the cube.** The address carries it after `#` (`cube=` while guiding, `check=` at "Is this your cube?"), so it works also where the browser keeps nothing. That part of an address is not sent to the server.
 - **After a push** a browser may still hold old files (GitHub Pages: 10 minutes), and old and new ones together don't start: no button, so the cube looked forgotten. `index.html` first asks for the newest of each file, then starts the app. A new file in `src/` must be imported as `from './name.js'`, or the loader doesn't see it.
 - Kept in the browser: `beginner-3x3`, `beginner-3x3-photos`, `beginner-3x3-mine`, `beginner-3x3-sound` (the voice on or off, for every cube), `beginner-3x3-lang`. A change of what is stored must still open the cubes of the version before: `test/last.cjs` has one.
@@ -86,6 +86,7 @@ NODE_PATH=$(npm root -g) node build/arrows.cjs OUTDIR [NAME]      # pictures of 
 NODE_PATH=$(npm root -g) node test/comments.cjs [live] [issues] [NUMBER ...]      # Boaz's comments (the GitHub issues): FIXED or OPEN, one test for each issue
 python3 test/photos.py DIR faces > FACES.json && node test/stickers.mjs FACES.json      # stickers in wrong places are announced, and no good cube is blamed; half a minute (FACES.json: about ten)
 NODE_PATH=$(npm root -g) node test/light.cjs DIR/black [OUTDIR]   # photos in very different light: a good cube that is blamed hears that the light may be the reason
+node test/ways.mjs [TRIES]                                         # changes between Beginner and Advanced: where the steps begin anew (cubes for first.cjs)
 NODE_PATH=$(npm root -g) node test/ways.cjs OUTDIR [six photos]    # pictures of the first screen, with the four ways to a cube
 NODE_PATH=$(npm root -g) node test/first.cjs [OUTDIR]             # the button back: to the start of the step, then to the step before
 NODE_PATH=$(npm root -g) node test/fast.cjs [OUTDIR]              # fast forward: the rest of a row of moves, silent, three times as fast
