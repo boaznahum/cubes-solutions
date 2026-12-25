@@ -22,7 +22,7 @@ Boaz wants to say only the puzzle's name (2026-12-25). Everything else is writte
 ## 2. Set up, without asking
 
 1. Your session's title: "NAME app" (`set_session_title`), NAME as in the guide.
-2. The label "NAME app" on GitHub (look first if it is there), and these issues, each with the label, "Boaz: new app" with the date, and the footer: the whole app; one for each stage of section 4 below. The status `not started` comes by itself.
+2. The label "NAME app" on GitHub (look first if it is there), and these issues, each with the label, "Boaz: new app" with the date, and the footer: the whole app; one for each stage of section 4 below. They get the label `feature` too. The status `not started` comes by itself.
 3. On the common page: a line in "The apps", and a column in "The features", every cell `todo` or `no: why`. **That column is your list of work.** `python3 tools/app-page-check.py` names what is missing.
 4. The folder `apps/GUIDE-FOLDER/`. **Copy** the files of the other app and change them; never import from its folder, and don't change that app.
 5. `PLAN.md`: every place where the guide leaves a choice, with the answer you took (the guide's order; else the fewest turns of the whole cube). Tell Boaz only those that change what the reader does.
