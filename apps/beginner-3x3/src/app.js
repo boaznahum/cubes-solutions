@@ -67,12 +67,13 @@ function look() {
   if (photos.length > 6) return tell('There are more than six photos. Tap the extra ones and remove them.');
   const r = assemble(photos.map(p => readFace(p.img, p.q)));
   if (r.error === 'twice') return tell(`Two photos show the ${list(r.twice)} face, and the ${list(r.missing)} face is missing. The middle square tells which face it is. Remove one and add the other.`);
+  if (r.error === 'moved') return tell("Some stickers are in wrong places. This cube can't be solved until they are put right. Or was a layer turned between the photos? Then take all six again.");
   if (r.error) {
     photos.forEach((p, i) => { p.again = r.photos.includes(i); }); thumbs();
     return tell(`The six photos don't fit together.${r.photos.length ? ' The red ones fit least: tap them, remove them, and take them again.' : ''} Look that no lamp or window shines on the face, and that no layer was turned between the photos.`);
   }
   tell('');
-  if (r.cubes.length === 1) return check(r.cubes[0], r.unsure);
+  if (r.cubes.length === 1) return check(r.cubes[0], r.unsure, r.moved);
   screen('which'); r.cubes = r.cubes.map(held);
   document.querySelector('#which .hold').textContent = hands(r.cubes[0]);
   $('cubes').replaceChildren(...r.cubes.map((cube, i) => { const b = document.createElement('button'), c = document.createElement('canvas'); c.className = 'cube'; b.setAttribute('aria-label', T(`Cube ${i + 1}`)); b.append(c); b.onclick = () => check(cube, []); return b; }));
@@ -100,20 +101,20 @@ $('whichBack').onclick = $('no').onclick = () => { screen('photos'); };
 
 // ---- 2. Is this your cube? The reader can put a square right
 const view = new Drawing($('checkCube'));
-let cube = null, picked = null, unsure = [];
-function check(c, hard = []) {                                       // held as at the start of the guiding; the squares that were hard to read go with it
+let cube = null, picked = null, unsure = [], moved = [];
+function check(c, hard = [], wrong = []) {                                       // held as at the start of the guiding; the squares that were hard to read go with it
   const moves = holding(c, startOf(c, lastWay())), now = new Cube(Object.fromEntries(CELLS.map(id => [id, id]))).turn(moves).colours;
-  cube = c.copy().turn(moves); unsure = CELLS.filter(id => hard.includes(now[id])); picked = null;
+  cube = c.copy().turn(moves); unsure = CELLS.filter(id => hard.includes(now[id])); moved = CELLS.filter(id => wrong.includes(now[id])); picked = null;
   document.querySelector('#check .hold').textContent = hands(cube);
   screen('check'); address('check=' + packed(cube)); checked();
 }
 function checked() {
-  const r = legal(cube.colours), marks = r.ok ? unsure : r.squares;
+  const r = legal(cube.colours), marks = r.ok ? unsure : moved.length ? moved : r.squares, stickers = !r.ok && !r.unsolvable && !r.count;
   view.show(cube, picked ? [{ ids: [picked], colour: 'cyan' }] : marks.length ? [{ ids: marks, colour: 'orange' }] : []);
-  $('warn').textContent = T(r.ok ? (unsure.length ? 'The squares with an orange frame were hard to read. Compare them well.' : '') : `${r.why}${r.unsolvable ? '' : ' Compare, and tap the wrong squares.'}`);
+  $('warn').textContent = T(stickers ? "The stickers with an orange frame seem to be in wrong places. Like this, the cube can't be solved. Is one of them different on your cube? Tap it." : r.ok ? (unsure.length ? 'The squares with an orange frame were hard to read. Compare them well.' : '') : `${r.why}${r.unsolvable ? '' : ' Compare, and tap the wrong squares.'}`);
   $('yes').disabled = !r.ok;
   $('palette').hidden = !picked;
-  $('palette').replaceChildren(...Object.keys(NAMES).map(k => { const b = document.createElement('button'); b.style.background = { Y: '#ffd800', W: '#fff', B: '#1f55d0', G: '#1d9b4e', R: '#c8202e', O: '#ff7f1f' }[k]; b.setAttribute('aria-label', T(NAMES[k])); b.setAttribute('aria-pressed', !!picked && cube.colours[picked] === k); b.onclick = () => { cube.colours[picked] = k; unsure = unsure.filter(id => id !== picked); picked = null; address('check=' + packed(cube)); checked(); }; return b; }));
+  $('palette').replaceChildren(...Object.keys(NAMES).map(k => { const b = document.createElement('button'); b.style.background = { Y: '#ffd800', W: '#fff', B: '#1f55d0', G: '#1d9b4e', R: '#c8202e', O: '#ff7f1f' }[k]; b.setAttribute('aria-label', T(NAMES[k])); b.setAttribute('aria-pressed', !!picked && cube.colours[picked] === k); b.onclick = () => { cube.colours[picked] = k; unsure = unsure.filter(id => id !== picked); moved = []; picked = null; address('check=' + packed(cube)); checked(); }; return b; }));
 }
 $('checkCube').onclick = e => { const id = view.squareAt(e.offsetX, e.offsetY); picked = id && placeOf(id) ? id : null; checked(); };      // (a centre is never wrong: it names the face)
 $('yes').onclick = () => begin(held(cube), 'photos');

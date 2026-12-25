@@ -23,6 +23,7 @@ const around = s => [0, 1, 2, 3].reduce(l => [...l, QUARTER.map(i => l[l.length 
       if (fits && c && !s.yes) wrong.push(`"Yes, start" is off: ${s.warn}`);
       if (!fits && c && s.yes) wrong.push(`offers a cube that isn't there, ${off.length} faces differ from the photos`);
       note = s.says || s.warn;
+      if (/sticker/i.test(note) === fits) wrong.push(fits ? 'a good cube is said to have stickers in wrong places' : `it doesn't say that stickers are in wrong places`);
     } catch (e) { wrong.push(e.message.split('\n')[0]); }
     wrong.push(...p.errors); if (wrong.length) bad++;
     console.log(`${wrong.length ? 'WRONG' : 'ok'}: set ${d}${fits ? '' : ' (no real cube)'}, ${((Date.now() - t0) / 1000).toFixed(0)} s: ${wrong.join('; ') || (fits ? 'the right cube' : 'six faces found, and no false cube')}${note ? ` [the page says: ${note}]` : ''}`);

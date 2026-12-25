@@ -64,7 +64,7 @@ def one(a):
     r = read([f"{there}/{k}.jpg" for k in range(1, 7)], LIGHTS.get(name, LIGHTS["as it is"]), SHAPES.get(name, lambda im: im))
     if "seen" in t:                                                    # real photos: each may be read any way round
         same = [any(a == b for b in ways(s)) for a, s in zip(t["seen"], r.get("seen") or ["?" * 9] * 6)]
-        right = all(same) and (len(r.get("cubes") or []) == 1 and r["solvable"] if t["fits"] else r.get("error") == "misfit")
+        right = all(same) and (len(r.get("cubes") or []) == 1 and r["solvable"] if t["fits"] else r.get("error") == "moved")
         if r.get("cubes") and t["fits"]:                               # the page takes the nearest real cube: that one counts, not each square
             c = r["cubes"][0]
             right = all(any(a == b for b in ways("".join(c[f"{f}{i}{j}"] for i in (1, 2, 3) for j in (1, 2, 3)))) for a in t["seen"] for f in "UDFBRL" if c[f + "22"] == a[4])
@@ -72,7 +72,7 @@ def one(a):
     else:
         right = bool(r.get("cubes")) and t["squares"] in r["cubes"]
     note = "" if right and all(r["sure"]) and len(r.get("cubes") or [1]) == 1 else json.dumps({k: r.get(k) for k in ("sure", "fit", "photos", "error", "twice", "missing", "cost", "unsure", "why")})
-    how = "right" if right else "asked" if r.get("error") in ("misfit", "twice") or r.get("solvable") is False else "WRONG"          # asked: the page says that this is no real cube, and what to look at
+    how = "right" if right else "asked" if r.get("error") in ("misfit", "twice") or r.get("solvable") is False and not r.get("moved") else "WRONG"          # asked: the page says that this is no real cube, and what to look at
     return right, how != "WRONG", f"{how}  cube {os.path.basename(there)} ({t['light']}), {name}: {len(r.get('unsure') or [])} squares hard to read, cost {r.get('cost')}, strain {r.get('strain')}, {r.get('ms')} ms {note}"
 
 

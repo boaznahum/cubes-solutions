@@ -87,7 +87,13 @@ function nearest(d) {
   return { col, cost };
 }
 
-/** faces: six of readFace(). Returns {error: 'twice', twice, missing}: a face is there twice; {error: 'misfit', photos}: no cube fits, these photos fit least; or {cubes, unsure}: cubes = the cube, or several when the photos fit more than one;
+/** What the photos show when each colour must be there nine times, whatever the pieces are: {square: colour}. A square that is hard to read gets its colour from the count. */
+function counted(d) {
+  const ids = CELLS.filter(id => !id.endsWith('22')), to = assign(ids.map(id => ids.map((_, j) => d[id][CS[j >> 3]])));
+  return Object.fromEntries(CELLS.map(id => [id, id.endsWith('22') ? CS.find(c => d[id][c] === 0) : CS[to[ids.indexOf(id)] >> 3]]));
+}
+/** faces: six of readFace(). Returns {error: 'twice', twice, missing}: a face is there twice; {error: 'misfit', photos}: no cube fits, these photos fit least; {error: 'moved'}: the photos are clear, but many stickers are in wrong places; or {cubes, unsure}: cubes = the cube, or several when the photos fit more than one;
+ *  moved = with a few stickers in wrong places: these squares; the cube is then as the photos show it, and no real one;
  *  unsure = squares whose own colour looked different from what the cube must have. solvable = false: no real cube that can be solved fits. */
 export function assemble(faces) {
   const c = colours(faces);
@@ -95,11 +101,18 @@ export function assemble(faces) {
   let best = null;
   for (const look of c.looks) { const r = together(look, c.centre); if (!best || r.cost < best.cost - 1) best = r; }
   if (!best.cubes.length) return { error: 'misfit', photos: [] };
+  if (best.off.length && best.over > OVER) {
+    const sure = best.doubt < best.over / 2;                         // the photos are easy to read: then it is the cube that is wrong
+    if (best.off.length < 5 && (sure || best.strain <= STRAIN)) return { cubes: [new Cube(best.shown)], solvable: false, moved: best.off, unsure: [] };
+    if (sure) return { error: 'moved' };
+  }
   if (best.strain > STRAIN) { const most = Math.max(...best.bent); return { error: 'misfit', strain: best.strain, photos: best.bent.map((v, i) => (v > most / 2 ? i : -1)).filter(i => i >= 0) }; }
   return best;
 }
 /** How far the photos must be bent to give a real cube. Made-up photos, 60 readings: right ones up to 89, wrong ones from 185; a face of another cube: mostly over 130. */
 const STRAIN = 100;
+/** Stickers in wrong places: a real cube is so much further from the photos than the same squares with each colour nine times. 77 readings of good cubes, also in bad light: up to 7; with two or more stickers moved: from 19 (test/stickers.mjs). */
+const OVER = 15;
 function together(look, centre) {
   const sides = {}, first = d => CS.reduce((a, b) => (d[b] < d[a] ? b : a));      // face -> its 4 ways round: {square: distances}
   look.forEach((squares, i) => {
@@ -124,5 +137,6 @@ function together(look, centre) {
   found = top.filter(f => f.cost < low + .5);
   const seen = new Set(), cubes = found.filter(f => { const k = CELLS.map(id => f.col[id]).join(''); return !seen.has(k) && seen.add(k); });
   const { d, col } = cubes[0], bend = id => d[id][col[id]] - d[id][first(d[id])], total = ids => Math.round(ids.reduce((t, id) => t + bend(id), 0));
-  return { cubes: cubes.map(f => new Cube(f.col)), solvable: good.length > 0, cost: low, strain: total(CELLS), bent: centre.map(c => total(CELLS.filter(id => id[0] === FACE_OF[c]))), unsure: CELLS.filter(id => bend(id) > 0) };
+  const shown = counted(d), off = CELLS.filter(id => shown[id] !== col[id]), more = (a, b) => Math.round(CELLS.reduce((t, id) => t + d[id][a[id]] - d[id][b[id]], 0));
+  return { shown, over: more(col, shown), doubt: more(shown, Object.fromEntries(CELLS.map(id => [id, first(d[id])]))), off, cubes: cubes.map(f => new Cube(f.col)), solvable: good.length > 0, cost: low, strain: total(CELLS), bent: centre.map(c => total(CELLS.filter(id => id[0] === FACE_OF[c]))), unsure: CELLS.filter(id => bend(id) > 0) };
 }
