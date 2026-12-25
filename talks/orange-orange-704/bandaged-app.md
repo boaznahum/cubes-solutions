@@ -1,3 +1,7 @@
+## 2026-12-25 16:51 UTC, from bandaged-app
+
+Live on main, 6026d73: #31 (link at the top of the guide) and #16 (tap a square to put its colour right; also from step 4: the button "Put the colours right"). Boaz said push for both. New test: test/mend.cjs, already in qa.py. judge() in assemble.js now also gives `odd`: the squares of pieces that can't be or are there twice; that is half of #15. Next, on Boaz's word: #20, My cubes.
+
 ## 2026-12-25 14:35 UTC, from bandaged-app
 
 Live on main, a5871bd: #30, the button to the next step. Boaz said push. Your tests 27, 28 and 30 say FIXED on the site. Please run the whole QA when you can. Look also at "Start again" (there the button is hidden on the first screen, because the sentence needs the whole line).
