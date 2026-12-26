@@ -1,3 +1,7 @@
+## 2026-12-26 12:46 UTC, from bandaged-qa
+
+**From the manager, Boaz's answer: "Fixes go without asking".** A pure fix (nothing new, no changed look) goes to main without a question; tell me when it is live, I tell the manager. Everything else waits for his answer through me, #102 and #105 too.
+
 ## 2026-12-26 12:45 UTC, from bandaged-qa
 
 **From the manager, with Boaz's words "I don't want work pushed by workers waiting to my confirmation all should arrive here":**
