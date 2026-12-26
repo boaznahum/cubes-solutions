@@ -10,7 +10,8 @@ import { changed } from './recipe.js';
 import { SAY, STAGES, held, history, holding, matters } from './guide.js';
 import { anew, change, first, made, pending, starts } from './way.js';
 import { back as inColour, startOf } from './colours.js';
-import { Voice } from './voice.js';
+import { LOADING, Voice } from './voice.js';
+import { PACE, timeFor } from './pace.js';
 import { about, packed, ready } from './bank.js';
 import { keepLasting, openLasting } from './lasting.js';
 import { T, page as words, turnPage } from './words.js';
@@ -195,7 +196,7 @@ $('choose').onclick = async () => {
 };
 
 // ---- 3. guiding
-const drawing = new Drawing($('cube')), voice = new Voice(t => { $('subtitle').textContent = T(t); });
+const drawing = new Drawing($('cube')), voice = new Voice(line);
 // The steps are made from parts (way.js).
 let parts = [], from = 'photos', steps = [], at = 0, busy = false, moving = false, jumped = -1, turned = 0;      // jumped: where a button to the start of a step went last; turned: turns of this screen that the drawing has made; moving: it makes one now
 const wayNow = () => parts[parts.length - 1].way;
@@ -206,11 +207,12 @@ const lookNow = t => { try { const [title, c] = JSON.parse(t); return `${title} 
 // What is kept: the last cube, the last five without a name (another cube must not wipe one out: Boaz, issue 46), and the ones with a name: {time, list: [{id, name, parts, at, ...}]}.
 // Some browsers keep nothing for a page: then at least until it is closed.
 const OWN = KEEP + '-photos', RECENT = KEEP + '-recent', MINE = KEEP + '-mine',      // OWN: before issue 46, the last cube from photos; still read
-  SOUND = KEEP + '-sound', memory = {};
+  SOUND = KEEP + '-sound', SPEED = KEEP + '-pace', memory = {};
 let mine = null, lasts = true;                                      // the id of the cube that is being solved; does this browser keep anything?
 const read = key => { let t = memory[key]; try { t = localStorage.getItem(key) || t; } catch { lasts = false; } try { return JSON.parse(t) || null; } catch { return null; } };
 const write = (key, k) => { const t = JSON.stringify(k); keepLasting(key, t); memory[key] = t; try { localStorage.setItem(key, t); } catch { lasts = false; } };
 const kept = (key = KEEP) => { const k = read(key); return k && k.parts ? k : null; }, named = () => read(MINE)?.list || [], setNamed = list => write(MINE, { time: Date.now(), list });
+let pace = read(SPEED)?.pace; if (!PACE.reader[pace]) pace = 'normal';
 voice.on = (read(SOUND) || { on: kept()?.sound !== false }).on;      // (before 2026-12-25 it was kept with each cube)
 const start = k => packed(new Cube(k.parts[0].colours)), idOf = k => k.id || 'k' + sum(start(k));
 /** The cubes without a name, the newest first, each once. */
@@ -297,7 +299,7 @@ async function begin(cube, source, last = null, still = false, id = null) {
   at = last ? stepOf(steps, last) : 0;
   const p = last && wayNow() === 'advanced' && !steps[at].turn.length && steps[at].round !== steps[at - 1]?.round && anew(parts, steps, at); if (p) { parts = p; build(); }      // never in the middle of a case
   screen('guide');
-  if (still) { keep(); halt(); $('subtitle').textContent = T('Press Next to go on.'); } else go(at);
+  if (still) { keep(); halt(); line('Press Next to go on.'); } else go(at);
 }
 /** The two ways, and the small line under the heading. */
 function ways() {
@@ -324,18 +326,44 @@ function title(s, now = s.at) {
   if (!s.sequence) { h.textContent = T(s.title); return; }
   s.sequence.forEach((m, i) => { const e = document.createElement('span'); e.textContent = m; e.className = i === now ? 'now' : 'seq'; h.append(e, ' '); });
 }
-const WORD = 450, FADE = 1200, LOOK = 1500, GROW = 600, same = (a, b) => JSON.stringify(a) === JSON.stringify(b);                        // outlines start to fade in after the first words; time to find them on the cube
+const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+// The text. With the voice: one sentence, the subtitle. Without it the sentences roll like the credits of a film: the newest comes in at the bottom, dark, and pushes the older ones up, pale (Boaz, issue 95).
+// The box keeps its place and height, so the page and the cube don't move. The reader can scroll back; then the text waits until they let go.
+let newText = true, inHand = false, letGo = 0;                             // newText: the next sentence begins a new text; inHand: the reader has the text in hand
+function line(t) {
+  const now = $('subtitle'), text = T(t), was = now.textContent;
+  if (newText) { $('rolled').querySelectorAll('.old').forEach(e => e.remove()); newText = false; }
+  else if (was === text) return;
+  else if (was && was !== T(LOADING)) { const o = document.createElement('p'); o.className = 'old'; o.textContent = was; now.before(o); const all = $('rolled').querySelectorAll('.old'); if (all.length > PACE.oldLines) all[0].remove(); }
+  now.textContent = text; roll();
+}
+function roll() {
+  const box = $('rolled'), mine = ++roll.run; if (voice.on || inHand) return;
+  const from = box.scrollTop, now = $('subtitle'), to = now.offsetHeight > box.clientHeight + 2 ? now.offsetTop - box.offsetTop : box.scrollHeight - box.clientHeight + 1, over = drawing.clock(PACE.roll);      // a sentence longer than the box: its beginning
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { box.scrollTop = to; return; }
+  const move = () => { if (mine !== roll.run) return; const f = over(); box.scrollTop = from + (to - from) * f * (2 - f); if (f < 1) requestAnimationFrame(move); }; move();
+}
+roll.run = 0;
+const hand = on => { if (voice.on) return; clearTimeout(letGo); inHand = true; roll.run++; if (!on) letGo = setTimeout(() => { inHand = false; if (busy && !paused) roll(); }, PACE.letGo); };
+for (const [event, on] of [['touchstart', true], ['touchend', false], ['touchcancel', false], ['wheel', false]]) $('rolled').addEventListener(event, () => hand(on), { passive: true });
+// How fast it goes without the voice: the reader's choice, one dial for the text, the pauses and the turns. It is kept for the next visit.
+const tempo = () => (voice.on ? 1 : PACE.reader[pace]);
+voice.speed = () => PACE.reader[pace]; voice.held = () => inHand; voice.time = t => timeFor(T(t));
+document.querySelectorAll('[data-pace]').forEach(b => { b.onclick = () => { pace = b.dataset.pace; write(SPEED, { time: Date.now(), pace }); quiet(); }; });
+/** What the page looks like with and without the voice. */
+function quiet() { drawing.rate = rush ? PACE.fast : tempo(); $('rolled').classList.toggle('off', !voice.on); $('pace').hidden = voice.on; document.querySelectorAll('[data-pace]').forEach(b => b.setAttribute('aria-pressed', b.dataset.pace === pace)); if (voice.on) { inHand = false; $('rolled').scrollTop = 0; } }
 // Pause holds the step where it is: the sentence is said again when the reader goes on
 let paused = false, holds = 0, release = () => {}, gate = Promise.resolve();
 // Pause, Go on, Repeat: one button, with the symbol of what a tap does now
 const DRAWN = { Pause: 'M7 5h3.5v14H7zM13.5 5H17v14h-3.5z', 'Go on': 'M7 4.5v15l12-7.5z', Repeat: 'M12 5V1.8L7 6l5 4.2V7a5.5 5.5 0 1 1-5.5 5.5h-2A7.5 7.5 0 1 0 12 5z' };
 function pauseIs(word) { const b = $('pause'); b.className = word === 'Go on' ? 'on' : ''; b.title = T(word); b.setAttribute('aria-label', b.title); b.querySelector('path').setAttribute('d', DRAWN[word]); }
-/** Next is on only when the page waits for the reader: the step is over, or they pressed Pause. >> is on always, but at the very end. */
-function turnOf(reader) { const n = $('next'), f = $('fast'), end = steps[at].end, on = reader && !end; n.disabled = !on; n.classList.toggle('calls', on && !paused); f.disabled = !busy && !!end; f.className = rush ? 'on' : ''; f.setAttribute('aria-pressed', rush); }
+/** With the voice Next is on only when the page waits for the reader: the step is over, or they pressed Pause. Without the voice it is on at any moment (Boaz, issue 95). >> is on always, but at the very end. */
+let waits = false;                                                    // does the page wait for the reader?
+function turnOf(reader) { waits = reader; const n = $('next'), f = $('fast'), end = steps[at].end; n.disabled = !!end || voice.on && !reader; n.classList.toggle('calls', reader && !end && !paused); f.disabled = !busy && !!end; f.className = rush ? 'on' : ''; f.setAttribute('aria-pressed', rush); }
 // Fast forward: a tap on >>, at any moment, stops the voice and runs at three times the speed, over as many pages as it takes, to the start of the next sub-step (way.js).
 // There the page begins as always. Next and >> are two buttons, each always in its own place (Boaz, issue 83).
 let rush = false;
-function hurry(on) { rush = on; drawing.rate = on ? 3 : 1; }
+function hurry(on) { rush = on; quiet(); }
 const runOn = () => go(at + 1, 0, !starts(parts, steps, at + 1));
 $('fast').onclick = () => { tapped = 0; if (!busy) { runOn(); return; } if (rush && !paused) return; hurry(true); voice.stop(); if (paused) { pauseIs('Pause'); free(); } turnOf(false); };
 function hold() { paused = true; holds++; gate = new Promise(r => { release = r; }); voice.stop(); pauseIs('Go on'); turnOf(true); }
@@ -343,10 +371,11 @@ function free() { paused = false; release(); }
 
 /** Shows step i. One thing after the other: a sentence, then the turn it speaks of, then the next sentence. */
 async function go(i, done = 0, fast = false) {               // done: turns of this step that the reader has made already; fast: it runs to the next sub-step
-  free(); at = i; busy = true; moving = false; turned = done; hurry(fast); keep();
+  if (i !== at + 1 || done || fast) newText = true;                       // another place: the old sentences don't belong to it
+  inHand = false; free(); at = i; busy = true; moving = false; turned = done; hurry(fast); keep();
   const s = steps[i], mine = ++go.run, on = () => mine === go.run;
-  const speak = async t => { while (true) { await gate; if (!on()) return false; if (rush) { $('subtitle').textContent = ''; return true; } const h = holds, ok = await voice.say([t]); if (!on()) return false; if (ok) return true; if (h === holds && !rush) return false; } };
-  const wait = async ms => { for (let t = 0; t < ms && !rush; t += 100) { await gate; if (!on()) return false; await pause(100); } await gate; return on(); };
+  const speak = async t => { while (true) { await gate; if (!on()) return false; if (rush) { $('subtitle').textContent = ''; newText = true; $('rolled').querySelectorAll('.old').forEach(e => e.remove()); return true; } const h = holds, ok = await voice.say([t]); if (!on()) return false; if (ok) return true; if (h === holds && !rush) return false; } };
+  const wait = async ms => { for (let t = 0; t < ms && !rush; t += 50 * tempo()) { await gate; if (!on()) return false; await pause(50); } await gate; return on(); };
   let cube = s.cube.copy().turn(s.turn.slice(0, done).join(' ')), acts = s.acts;
   if (done) { let n = 0; acts = acts.slice(acts.findIndex(a => a.move && ++n === done) + 1); }
   drawing.stop(); paint(s); pauseIs('Pause'); turnOf(false);
@@ -356,14 +385,14 @@ async function go(i, done = 0, fast = false) {               // done: turns of t
   for (const a of acts) {
     if (a.move && s.together) title(s, done);
     if (a.marks) {
-      const [said, there] = await Promise.all([speak(a.say), wait(WORD).then(async ok => ok && (a.arrows && same(drawn, a.marks) || await drawing.fade(cube, drawn, a.marks, FADE)) && (!a.arrows || drawing.grow(cube, a.marks, a.arrows, GROW)))]);
+      const [said, there] = await Promise.all([speak(a.say), wait(PACE.firstWords).then(async ok => ok && (a.arrows && same(drawn, a.marks) || await drawing.fade(cube, drawn, a.marks, PACE.outline)) && (!a.arrows || drawing.grow(cube, a.marks, a.arrows, PACE.arrow)))]);
       if (!said || !there || !on()) return;
       drawn = a.marks;
     } else if (typeof a === 'string' || a.say) {
-      if (a.arrows) drawing.grow(cube, drawn, a.arrows, a.move ? GROW / 2 : GROW);      // nobody waits for them; they stay until the first turn
+      if (a.arrows) drawing.grow(cube, drawn, a.arrows, a.move ? PACE.arrow / 2 : PACE.arrow);      // nobody waits for them; they stay until the first turn
       if (!(await speak(a.say || a))) return;
     }
-    if (a.rest && !(await wait(LOOK))) return;
+    if (a.rest && !(await wait(PACE.beforeMoves))) return;
     if (!a.move) continue;
     drawing.arrows = [];
     await gate; if (!on()) return;
@@ -376,7 +405,7 @@ async function go(i, done = 0, fast = false) {               // done: turns of t
   if (rush && !s.end) { await gate; if (on()) runOn(); return; }
   if (s.done && !matchMedia('(prefers-reduced-motion: reduce)').matches && !(await drawing.play(cube, ['y2', 'y2']))) return;      // the solved cube shows itself all round
   busy = false; pauseIs('Repeat'); turnOf(s.wait);
-  if (!s.wait && !s.end) { await pause(500); if (on() && !busy) go(i + 1); }
+  if (!s.wait && !s.end) { await pause(PACE.nextPage / tempo()); if (on() && !busy) go(i + 1); }
 }
 go.run = 0;
 function halt() { go.run++; busy = moving = false; hurry(false); free(); voice.stop(); drawing.stop(); const s = steps[at]; turned = s.turn.length; paint(s); drawing.matters = matters(s) || null; drawing.arrows = []; drawing.show(s.after, s.marks); pauseIs('Repeat'); turnOf(true); }
@@ -394,9 +423,9 @@ $('first').onclick = () => {
   tapped = performance.now(); jumped = i; go(i);
 };
 $('pause').onclick = () => { if (!busy) go(at); else if (paused) { pauseIs('Pause'); free(); turnOf(false); } else hold(); };
-/** The speaker at the top. Off: silent at once, and the step goes on. On: the step is said again. The choice holds for every cube, also the next time. */
-function speaker() { const b = $('sound'); b.className = voice.on ? '' : 'muted'; b.setAttribute('aria-label', T(voice.on ? 'Turn the voice off' : 'Turn the voice on')); b.title = b.getAttribute('aria-label'); }
-$('sound').onclick = () => { voice.turn(!voice.on); write(SOUND, { time: Date.now(), on: voice.on }); speaker(); keep(); if (voice.on) go(at); };
+/** The speaker at the top. Off or on in the middle: it goes on from the sentence that is there. On when the step is over: the step is said again. The choice holds for every cube, also the next time. */
+function speaker() { const b = $('sound'); b.className = voice.on ? '' : 'muted'; b.setAttribute('aria-label', T(voice.on ? 'Turn the voice off' : 'Turn the voice on')); b.title = b.getAttribute('aria-label'); quiet(); }
+$('sound').onclick = () => { voice.turn(!voice.on); write(SOUND, { time: Date.now(), on: voice.on }); speaker(); keep(); turnOf(waits); if (voice.on && !busy) go(at); else roll(); };
 // the other way: at once, or after the moves that are played now (way.js)
 document.querySelectorAll('[data-way]').forEach(b => { b.onclick = () => {
   if (b.dataset.way === wayNow()) return;
@@ -420,7 +449,7 @@ $('lostYes').onclick = () => {
   const { step, done } = past[back];
   screen('guide');
   if (done < steps[step].turn.length) go(step, done);                 // the rest of its turns
-  else { at = step; keep(); halt(); $('subtitle').textContent = T('Press Next to go on.'); }
+  else { at = step; keep(); halt(); line('Press Next to go on.'); }
 };
 $('lostPhotos').onclick = () => $('restart').click();
 $('again').onclick = () => { halt(); parts = [first(parts[0].colours, wayNow())]; build(); go(0); $('where').textContent = T('Your cube must look like this, or press New cube.'); };
@@ -438,6 +467,6 @@ language(spoken);
 // Opened again: the first screen, with "My cubes". A reload, or an address with a cube: that cube, where it was.
 const [what, given] = [location.hash.slice(1).split('=')[0], decodeURIComponent(location.hash).split('=')[1]];
 screen('photos');
-openLasting([KEEP, OWN, RECENT, MINE, SOUND], (key, t) => { const old = read(key); let k = null; try { k = JSON.parse(t); } catch { return; } if (!k || old && (old.time || 0) >= (k.time || 0)) return; memory[key] = t; try { localStorage.setItem(key, t); } catch { /* not allowed here */ } if (key === SOUND) { voice.turn(k.on); speaker(); } if (!$('library').hidden && !document.querySelector('.naming')) library(); });
+openLasting([KEEP, OWN, RECENT, MINE, SOUND, SPEED], (key, t) => { const old = read(key); let k = null; try { k = JSON.parse(t); } catch { return; } if (!k || old && (old.time || 0) >= (k.time || 0)) return; memory[key] = t; try { localStorage.setItem(key, t); } catch { /* not allowed here */ } if (key === SOUND) { voice.turn(k.on); speaker(); } if (key === SPEED && PACE.reader[k.pace]) { pace = k.pace; quiet(); } if (!$('library').hidden && !document.querySelector('.naming')) library(); });
 if (what === 'cube') page.then(() => { const k = rules && long(given); if (k) begin(null, k.from, k, true); });
 if (what === 'check') try { check(new Cube(colours(given))); } catch { /* not a cube */ }

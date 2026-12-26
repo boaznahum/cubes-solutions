@@ -33,6 +33,7 @@ const UI = {
   // lost
   'Does your cube look like this?': 'הקובייה שלכם נראית כך?', 'No, go one turn back': 'לא, סיבוב אחד אחורה', 'Yes, go on from here': 'כן, להמשיך מכאן', 'You know which turn went wrong? Undo it on your cube, then compare again.': 'אתם יודעים איזה סיבוב השתבש? בטלו אותו בקובייה, והשוו שוב.', 'Nothing fits: take new photos': 'שום דבר לא מתאים: לצלם שוב',
   // the guiding
+  'Slow': 'לאט', 'Normal': 'רגיל', 'Fast': 'מהר', 'How fast': 'כמה מהר',
   'Beginner': 'מתחילים', 'Advanced': 'מתקדמים', 'Pause': 'עצירה', 'Go on': 'להמשיך', 'Repeat': 'שוב', 'Next': 'הבא', 'Turn the voice off': 'לכבות את הקול', 'Turn the voice on': 'להפעיל את הקול',
   'White cross': 'הצלב הלבן', 'White corners': 'הפינות הלבנות', 'Second layer': 'השכבה השנייה', 'Yellow cross': 'הצלב הצהוב', 'Corners to their places': 'הפינות למקומות שלהן', 'Turn the corners': 'סיבוב הפינות',
   'Your cube': 'הקובייה שלכם', 'The cube you chose': 'הקובייה שבחרתם', 'The scrambled cube': 'הקובייה המעורבבת', 'A dot': 'נקודה', 'An L': 'צורת L', 'A line': 'קו', 'The side colours': 'צבעי הצדדים', 'The last turn': 'הסיבוב האחרון', 'The next corner': 'הפינה הבאה', 'Turn the corner': 'סיבוב הפינה', 'Solved!': 'פתורה!', 'No answer': 'אין תשובה',

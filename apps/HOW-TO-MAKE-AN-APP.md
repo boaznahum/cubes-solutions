@@ -92,6 +92,7 @@ Boaz, 2026-12-25: one common page "with all features", instructions, "issues his
 | A cube drawn as in the realistic pictures, with floating hidden faces (#78) | yes | yes |
 | **The voice** | | |
 | A recorded voice for every sentence, never the phone's own; a sentence without a clip is only a subtitle | yes | yes |
+| **Voice off: the text rolls from the bottom up,** the newest sentence dark, the older ones pale, always in the same place; the reader can scroll back; Next and ">>" work at any moment; slow, normal, fast for the reader (#94, #95, #96; how: section 5, "Without the voice") | #95 | #96 |
 | The speaker at the top right: off at once, the step goes on with the text; the choice holds for every cube and the next visit (#8, #13) | yes | yes |
 | Off also while "The voice is loading …" (#21) | yes | yes |
 | **Behind it** | | |
@@ -171,6 +172,24 @@ Every line here was a comment of his. Start with them instead of learning them a
 - A phone lets a page speak only after a tap: `voice.unlock()` in the first tap, and one `Audio` object for everything.
 - Nobody can listen to a clip in the cloud. Measure length and pitch there, and let Boaz listen.
 
+### Without the voice (#94, #95)
+
+- **One door for waiting:** the guiding only says "say this and wait" (`voice.say`). With the voice that is the clip's end; without the voice, or without a clip, a time from `src/pace.js`. Turned off or on in the middle: it goes on from the sentence that is there.
+- **All times stand in `src/pace.js`, nowhere else.** One number changed there is changed for every reader. The names are the same in all apps:
+
+| Name | What | 3x3 app |
+| --- | --- | --- |
+| `sentence`, `letter`, `shortest`, `longest` | a sentence waits `sentence` + `letter` for each letter, never less or more than the two limits | 900, 45, 1000, 7000 |
+| `beforeMoves` | the pause before the moves, to find the outlined pieces | 1500 |
+| `nextPage` | the pause before a page that comes by itself | 500 |
+| `turn`, `halfTurn`, `afterTurn` | a quarter turn, a half turn, the rest after it | 850, 1300, 260 |
+| `firstWords`, `outline`, `arrow` | when the outlines begin, how long they and an arrow take to come | 450, 1200, 600 |
+| `fast` | ">>": so many times as fast | 3 |
+| `roll`, `letGo`, `oldLines` | a new sentence pushes up; the wait after the reader let go of the text; how many old sentences are kept | 400, 1500, 40 |
+| `reader` | the reader's choice: `slow`, `normal`, `fast`, so many times as fast, for text, pauses and turns together | 0.6, 1, 1.7 |
+
+- On the page: `#rolled` holds the older sentences (`.old`) and `#subtitle`, the newest alone. `#pace` has three buttons, `data-pace`, seen only without the voice, in the free corner beside the cube, so that nothing moves. Kept as `<app>-pace`.
+
 ## 6. The clips are made in the cloud session
 
 **All voices can be made here** (Boaz, 2026-12-26): make them yourself. The environment "cubes-solutions" has the Google key as a network secret (`get_environment` shows the host `texttospeech.googleapis.com`); it is added to the request on its way out, and nobody sees it. English: `python3 tools/bandaged-5x5/video/voice_clips.py LIST.txt OUTDIR`; Hebrew: `build/voice_he_clips.py`. Then `voice_list.mjs index` and `voice_speed.py`. Don't wait for his computer (2026-12-26: three clips waited for it for nothing).
@@ -236,6 +255,7 @@ Every issue of every app is named on this page; the check says which one is miss
 | #9 | The place's outline stayed behind | An outline belongs to a square: turn it with its layer |
 | #10, #11 | Four sequences for one job | A beginner learns one; the others stay on the page for Advanced. The app reads its cases from the guide's page, so a change of the guide can change the app: the two sessions agree first |
 | #88, #89 | Step 1 still had moves on the back, after step 2 had lost them | A rule for one step holds for the others too: look through all the steps for the same thing at once |
+| #95 | Without the voice Next was grey for 20 seconds, and nothing said why | A button that can't be used must be able to be used, or the reader must see what is going on. No time in the code: a settings file |
 | #16 | One wrong square meant six new photos | Tap and correct. A joined tile changes as one |
 | #17 | Hebrew came last | All texts in one table from the start (section 9) |
 | #18 | Each test was started by hand | `qa.py` from the first page on |
