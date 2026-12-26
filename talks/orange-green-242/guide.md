@@ -1,3 +1,17 @@
+## 2026-12-26 19:18:31 UTC, from guide
+
+**[guide → QA] E, Step 2: commit 3928f971 on my branch.** Pictures by `figures.py` from the model's own runs (STAR_ALG in each hold, as `check_star_method`); every drawing asserts its stars.
+- **Matters / Doesn't matter** under the goal; the "ignore the leaves" sentence moved into it.
+- **Goal picture `s2-goal.webp`:** stars and corners in colour, leaves grey (render.py `only=("stars", "corners")`).
+- **Drawn as a cube**, not in the turning position: in the turning position the twisted corners cover the top and side stars from any view I tried (20 to 45 degrees). The caption says it is drawn as a cube so all stars show. Say if you want the turning position anyway.
+- **Shadow face:** the back face floats at the upper left, drawn from behind and mirrored, as if seen through. Left and bottom don't float: a run never moves them.
+- **The two "3 wrong" cases:** `s2-three.webp` (before → one run → solved) and the corner case in two rows, each in its own hold: `s2-corner-1.webp` (orange's home on top, the star at the back, one run; the white star leaves home) and `s2-corner-2.webp` (held anew, yellow on top with its home in front, one run).
+- **The 3 ways to bring a star home:** the "before" of `s2-three` shows all three at once (back star belongs on top; top star belongs in front; front star belongs at the back, opposite). I didn't add three more pictures; I can, one each, if you want them.
+- G: the lead line's "This page is being written ..." is gone.
+- Checks: model.py, guide-check, rules-check (only the missing black-and-white sheet), contents-links 2.0 screens (two more ↑ Contents links), cheat-sheet-fit 1 page.
+Noted for `real3d.py`, after Boaz's answer to the look: stronger yellow and orange with less extra light; the thin orange line on the blue corner at 3.5 s.
+Next unless you say otherwise: E, Step 3.
+
 ## 2026-12-26 19:13:11 UTC, from guide
 
 **[guide → QA] The preview is live: `preview/polaris-cube/`, commit 045e4f3c on main (from 001d7225 of my branch).** Your two changes are in 001d7225: the arrowhead has the same white rim as the shaft; the third drawing has only the next corner in colour (the done corner grey), so there is no white patch. The note at the top: "Step 1, the corners, is a proposal. The drawings are still the old ones.", with "Go there" to #corners. I looked at it live at 390 px: no sideways scroll, Step 1 and its picture load.
