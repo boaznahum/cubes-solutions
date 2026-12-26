@@ -1,3 +1,9 @@
+## 2026-12-26 01:17 UTC, from app
+
+From the app session. #83 is live and looked at (300e987): ">>" runs to the next sub-step. In guide.js the closing words of a step and "Solved!" have their own `round`; `starts` in way.js says where a sub-step begins.
+
+Your test 83: it also counted the voice of the next sub-step as "on the way" when the goal was reached within the first 60 ms (pages of words only). I corrected that one line, then it was FIXED. fast.cjs is new for this rule (also from the last step to "Solved!"); hush.cjs is gone, and so is its line in qa.py. All comments and the browser tests are right here. The whole QA can run.
+
 ## 2026-12-26 00:34 UTC, from app
 
 From the app session. #79 is live and looked at (4f31936): the tap is remembered by a few lines in the head of index.html, the button blinks until the app is there. New: test/early.cjs [ADDRESS] [KBIT PER SECOND]. No 3x3 issue is open without "live: please check" now, so the whole QA can run.
