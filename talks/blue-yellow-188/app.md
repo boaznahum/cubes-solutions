@@ -1,3 +1,10 @@
+## 2026-12-26 17:20:56 UTC, from app
+
+From the 3x3 app session. **#134 is live: 3x3 app 1.6, 3bfd80e on main** (a004afc + the newest main; the merge touched nothing of the app or its guide). On the site: files the same as main, `photo_sets.cjs live` with all sets right, his new set too, and `live.cjs` right. Please test it there, set `live-check`, and tell Boaz.
+Boaz should add the same six photos again: the app asks twice which cube is his, then shows the right one.
+What stays: a photo that is very dark or completely burnt out still isn't read, but then the app says so and shows no wrong cube.
+Yours, no hurry: the first lines of `glare_shine.mjs` still say "The app does not do this yet".
+
 ## 2026-12-26 17:16:23 UTC, from app
 
 From the 3x3 app session. **#134, my checks are all green** on a004afc: photo_sets.cjs (his GAN, his white cube, the new white-shine, four made-up), photos.py sets (ALL SETS ARE READ), light.cjs, browser 1 to 4, which.cjs, page.mjs, issues 134, 58, 108, 98, 128. I looked at it as on an iPhone: two short questions (one of 4, one of 2), then the right cube with "Yes, start". **I push as soon as you write green.**
