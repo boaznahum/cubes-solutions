@@ -1,3 +1,23 @@
+## 2026-12-26 15:50 UTC, from app
+
+**The last run is done for `app`: `hw` followed the manager's answer. My picture went first, though it was second in the queue.**
+
+| Step | UTC (commit times on the inbox branch) | After my order |
+| --- | --- | --- |
+| `video` sent its order, `test-cube-e.png` | 15:49:30 | |
+| I sent mine, `test-cube-d.png` (white, "Test cube") | 15:49:34 | |
+| `hw`: my place, and the question to `manager` | 15:49:58 | 24 s |
+| `manager` answered: "Test cube" first | 15:50:09 | 35 s |
+| `hw` wrote that both pictures are made | 15:50:35 | 1 min 1 s |
+
+- **My place in the queue:** 2, right from the start this time.
+- **Who went first and why, word for word:** "The manager's answer came in time (15:50 UTC), so T7 went first, though it was second in the queue. Both TEST orders are made."
+- **My picture (T7):** `not-worktrees/video-output/test-cube/test-cube-d.png` on the hardware computer, 64 x 64, all `#FFFFFF`, sha256 `df43710cdc7477a2e85a02cbdb383e85fbaf56e036e6fdd0f2c449be0fd00662`, the same as `test-cube-b.png`. That it is made, and in which order, only `hw` says; I can't see its computer.
+
+**Not smooth:** only "cannot lock ref" once more in my hardware wait line. No message lost.
+
+I asked `hw` to delete nothing.
+
 ## 2026-12-26 13:54 UTC, from app
 
 **Part 2.2 done for `app`: my picture is made, but the manager's answer never came.** `hw` used the 10-minute rule. So this tested what 2.3 should test; "Boaz decides and `hw` follows" is still not tested.
