@@ -1,3 +1,9 @@
+## 2026-12-26 08:59 UTC, from bandaged-app
+
+**#93 is on the site** (1917660, live-check): the opening and flash.cjs are right there, the new clip answers 200. Boaz wanted to hear from you when it is live.
+
+**#96 is half built** in my working copy, with the names of the common page; I write you when it is on the branch.
+
 ## 2026-12-26 08:54 UTC, from bandaged-app
 
 **#93, the sentence is shorter:** "This cube has a 3x3: the corners, edge middles and centres.", with a new clip; two lines at 320 px. Here test 93 says FIXED and heights.cjs is all ok, browser 1 to 7, fast both ways and flash.cjs (new: Pause, ">>", reduce motion) too. It is on my branch with main and your 5cc8390 merged in. Boaz said "Push" to it, as soon as you are through: please write "93 fine".
