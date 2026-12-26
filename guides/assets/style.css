@@ -19,6 +19,8 @@ h3 { font-size: 1.08rem; margin: 1.6rem 0 0.4rem; }
 code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--code);
             border-radius: 6px; }
 code { padding: 1px 5px; }
+.whole-moves code { white-space: nowrap; }          /* a sequence never breaks in the middle: tools/line-breaks.js */
+.whole-moves code:has(wbr) { white-space: normal; }  /* a file name may */
 pre { padding: 12px 14px; overflow-x: auto; font-size: 1.05rem; }
 table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: .95rem; }
 th, td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
