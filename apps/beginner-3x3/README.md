@@ -14,6 +14,8 @@ A web page: six photos of a 3x3 in (or a scrambled or a ready cube), then it gui
 | `src/arrows.js` | the arrows before the first turn of an algorithm: what it will do. `play()` in `guide.js` gives them to a step |
 | `src/render.js`, `src/draw.js` | the realistic cube (WebGL), its hidden faces and outlines |
 | `src/voice.js`, `src/app.js` | the voice, the page |
+| `src/pace.js` | **all times of the guiding** (Boaz, issue 95): change a number there and it is changed for every reader |
+| `src/version.js` | **the version**, x.y, shown at the top (Boaz, issue 98). Every push that changes the app needs a higher one: `python3 tools/app-version-check.py` |
 | `src/colours.js` | the start colour of Advanced, and the guide's words and pictures in other colours |
 | `src/lasting.js` | the last cube and My cubes on the private Claude page: kept in that page's own store too. On the site it does nothing |
 | `src/he.js`, `src/words.js` | Hebrew: every sentence of the guiding, and all other texts of the page |
@@ -26,7 +28,7 @@ A web page: six photos of a 3x3 in (or a scrambled or a ready cube), then it gui
 - **"Save"** at "Is this your cube?" (issue 51) puts the cube in My cubes with a name, also when it is never started; ✅ on the button. A colour that is put right after that is still the same cube.
 - **A reload goes on with the cube.** The address carries it after `#` (`cube=` while guiding, `check=` at "Is this your cube?"), so it works also where the browser keeps nothing. That part of an address is not sent to the server.
 - **After a push** a browser may still hold old files (GitHub Pages: 10 minutes), and old and new ones together don't start: no button, so the cube looked forgotten. `index.html` first asks for the newest of each file, then starts the app. A new file in `src/` must be imported as `from './name.js'`, or the loader doesn't see it.
-- Kept in the browser: `beginner-3x3` (the last cube), `beginner-3x3-recent` (those without a name), `beginner-3x3-mine` (those with a name), `beginner-3x3-photos` (only read: the version before issue 46), `beginner-3x3-sound` (the voice on or off, for every cube), `beginner-3x3-lang`. A change of what is stored must still open the cubes of the version before: `test/last.cjs` has one.
+- Kept in the browser: `beginner-3x3` (the last cube), `beginner-3x3-recent` (those without a name), `beginner-3x3-mine` (those with a name), `beginner-3x3-photos` (only read: the version before issue 46), `beginner-3x3-sound` (the voice on or off, for every cube), `beginner-3x3-pace` (slow, normal, fast), `beginner-3x3-lang`. A change of what is stored must still open the cubes of the version before: `test/last.cjs` has one.
 
 ## Hebrew
 
@@ -98,6 +100,10 @@ NODE_PATH=$(npm root -g) node test/first.cjs [OUTDIR]             # the button b
 NODE_PATH=$(npm root -g) node test/fast.cjs [OUTDIR]              # fast forward: silent and three times as fast to the start of the next sub-step
 NODE_PATH=$(npm root -g) node test/skip.cjs [OUTDIR]              # the button to the next of the six steps, in both ways, on five screens
 NODE_PATH=$(npm root -g) node test/sound.cjs [OUTDIR]             # the speaker at the top: off at once, the step goes on, the choice holds; the language in the middle; the camera button on phones
+NODE_PATH=$(npm root -g) node test/pace.cjs                       # the voice is off: the text rolls, Next at any moment, scrolling back, the three speeds; the voice off and on in the middle
+NODE_PATH=$(npm root -g) node test/picture_lost.cjs               # the phone takes the drawn picture away (page in the background): the cube is still there, the same, also in the middle of a turn (issue 100)
+NODE_PATH=$(npm root -g) node test/pace_look.cjs OUTDIR           # pictures of it on six screens
+NODE_PATH=$(npm root -g) node test/screens_look.cjs OUTDIR [live]  # pictures of the first screen and the guiding, 390 px English and 320 px Hebrew
 NODE_PATH=$(npm root -g) node test/photo_sets.cjs DIR [live]      # the sets of photos through the whole page: the right cube, or no false one
 NODE_PATH=$(npm root -g) node test/live.cjs [here] [OUTDIR]       # the page on the site, on four screens: opens, fits, survives quick taps and a reload
 node test/photo_fit.mjs truth.json ...    # can the photos of a set be one real cube? If not: was a layer turned between two photos?

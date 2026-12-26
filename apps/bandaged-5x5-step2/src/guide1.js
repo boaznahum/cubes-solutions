@@ -7,12 +7,12 @@ import { moved, spot, yellowLayer } from './cube.js';
 import { simple } from './page.js';
 import { NAMES } from './assemble.js';
 import { SAY34, SAY_Y } from './guide34.js';
-import { SAY5, solved5 } from './guide5.js';
+import { SAY5, open3, solved5 } from './guide5.js';
 
 const ORDER = 'BRGO', NUMBER = ['', 'One', 'Two', 'Three'];
 export const SAY1 = {
   first1: "The yellow layer isn't done yet, so we begin with step 1.",
-  nine1: 'Look only at nine squares of each face.',
+  layer1: { first: 'Now its first layer, the yellow one.', edges1: 'First its cross.', corners1: 'Then its corners.' },
   stage1: { cross: 'First a yellow cross on top.', corners: 'Now the yellow corners.' },
   aim1: { cross: 'The goal: four yellow edges on top, and each also fits the centre below it.', corners: 'The goal: yellow on top, and both sides fit their centres.' },
   already1: { cross: 'The yellow cross is done already.', corners: 'The yellow corners are done already.' },
@@ -68,7 +68,7 @@ export function part1({ cube, step: add, next, slow, later, known }) {
   const whole = (moves, marks) => moves.map(move => ({ move, say: SAY_Y[move], along: marks }));
 
   next();
-  step({ opens: 1, title: 'Step 1', acts: [SAY34.part[1], S.nine1, SAY5.which, ...why(SAY5.pale), ...why(SAY5.like)] });
+  step({ opens: 1, title: 'Step 1, 3x3: the first layer', acts: [SAY34.part[1], ...open3(cube, 1, slow(), Object.entries(S.layer1).map(([part, say]) => ({ say, lit: 'lit-' + part })))] });
   if (!canSolve(cube, later, rules())) { step({ title: 'Some squares are not right', acts: [SAY5.odd], lines: [{ ok: false, text: 'Put the colours right, or take new photos.' }], end: true, mend: true }); return false; }
   for (const name of STAGES1) {
     stage = name; next();

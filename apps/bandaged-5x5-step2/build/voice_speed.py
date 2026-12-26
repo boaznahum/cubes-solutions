@@ -1,15 +1,19 @@
-"""The speed and the pitch of the recorded clips: python3 build/voice_speed.py [part of a sentence or file name ...]
-One voice at one speed (Boaz, 2026-12-24): a sentence much faster than the others needs a new take. Needs ffmpeg and numpy."""
+"""The speed and the pitch of the recorded clips: python3 build/voice_speed.py [he] [part of a sentence or file name ...]
+One voice at one speed (Boaz, 2026-12-24): a sentence much faster than the others needs a new take. Needs ffmpeg and numpy.
+he: the Hebrew clips, by the letters of the spoken text; also those much slower than the others."""
 import re, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import numpy as np
 
 VOICE = Path(__file__).resolve().parent.parent / 'voice'
+HE = sys.argv[1:2] == ['he']
+if HE: sys.argv.pop(1); VOICE /= 'he'
 WORDS = 'zero one two three four five six seven eight nine ten eleven'.split()
 
 
 def syllables(text):
+    if HE: return len(re.findall('[א-ת]', re.sub(r'\d', 'שלוש', text))) / 2      # most vowels aren't written: about two letters a syllable
     text = re.sub(r'\b\d+\b', lambda m: WORDS[int(m[0])] if int(m[0]) < 12 else m[0], text)
     return sum(max(1, len(re.findall('[aeiouy]+', re.sub(r'(?<![aeiouyl])e$|(?<=[^td])ed$|(?<=[^sxz])es$', '', w.lower())))) for w in re.findall("[A-Za-z']+", text))
 
@@ -32,10 +36,10 @@ def measure(row):
     return length, syllables(row[1]) / speech, np.median(pitch) if pitch else 0
 
 
-rows = [line.split('\t')[:2] for line in (VOICE / 'sentences.txt').read_text(encoding='utf-8').splitlines()]
+rows = [line.split('\t')[slice(0, 3, 2) if HE else slice(2)] for line in (VOICE / 'sentences.txt').read_text(encoding='utf-8').splitlines()]
 with ThreadPoolExecutor(8) as pool: got = list(pool.map(measure, rows))
 usual = np.median([g[1] for g, r in zip(got, rows) if syllables(r[1]) > 5])
 print(f'usual speed: {usual:.1f} syllables a second')
 for (length, speed, pitch), (name, text) in sorted(zip(got, rows), key=lambda t: -t[0][1]):
-    if any(a in text or a in name for a in sys.argv[1:]) if len(sys.argv) > 1 else syllables(text) > 5 and speed > 1.2 * usual:
+    if any(a in text or a in name for a in sys.argv[1:]) if len(sys.argv) > 1 else syllables(text) > 5 and (speed > (1.3 if HE else 1.2) * usual or HE and speed < .7 * usual):
         print(f'{speed:.1f} a second  {length:.2f} s  {pitch:.0f} Hz  {name}  {text}')

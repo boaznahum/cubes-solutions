@@ -1,4 +1,5 @@
 // Draws the cube as the guide does: from the front and right, the hidden faces floating next to it, and the guide's outlines.
+import { PACE } from './pace.js';
 import { arrow, drawn } from './arrows.js';
 import { CELLS, PLACE, SPIN, beside, moved, pieceOf, spec } from './cube.js';
 import { isPale } from './guide5.js';
@@ -68,7 +69,7 @@ export class Drawing {
     for (const [t, p] of [['left', [-7.1, 3.1, -.6]], ['back', [-.6, 3.1, -7.1]], ['front', [-3.7, -4.2, 2.5]], ['right', [2.5, -4.2, -3.7]], ['bottom', [3.2, -7.1, 3.2]]]) g.fillText(show(t), ...this.at(p));
   }
   stop() { this.run++; }
-  rate = 1;                                                           // 3: everything that moves goes three times as fast, also what has begun
+  rate = 1;                                                           // 3: everything that moves goes three times as fast, also what has begun (pace.js)
   /** How much of ms is over, 0 to 1. */
   clock(ms) { let f = 0, t = performance.now(); return () => { const now = performance.now(); f = Math.min(1, f + (now - t) * this.rate / ms); t = now; return f; }; }
 
@@ -99,12 +100,12 @@ export class Drawing {
 
   /** The outlines of one colour flash, the others stay: three times at least, and until `until` is over. While still() they don't flash. */
   async flash(cube, marks, colour, until, still = () => false) {
-    const run = ++this.run, TIME = 650; let over = false;
+    const run = ++this.run; let over = false;
     until.then(() => { over = true; });
     this.show(cube, marks);
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) { await until; return run === this.run; }
     for (let k = 0; k < 3 || !over; k++) for (let f = 0, t0 = performance.now(); f < 1;) {
-      f = Math.min(1, (performance.now() - t0) * this.rate / TIME);
+      f = Math.min(1, (performance.now() - t0) * this.rate / PACE.flash);
       const alpha = still() ? 1 : .5 + .5 * Math.cos(f * 2 * Math.PI);
       this.show(cube, marks.map(m => (m.colour === colour ? { ...m, alpha } : m)));
       await new Promise(r => setTimeout(r, 30));
@@ -118,7 +119,7 @@ export class Drawing {
     const run = ++this.run;
     let c = cube.copy();
     for (const m of moves) {
-      const [axis, layers, k] = spec(m), angle = (k === 3 ? -1 : k) * Math.PI / 2, over = this.clock(k === 2 ? 1300 : 850);
+      const [axis, layers, k] = spec(m), angle = (k === 3 ? -1 : k) * Math.PI / 2, over = this.clock(k === 2 ? PACE.halfTurn : PACE.turn);
       while (true) {
         const f = over();
         if (run !== this.run) return false;
@@ -128,7 +129,7 @@ export class Drawing {
       }
       c = c.copy().turn(m); marks = marks.map(x => (x.still ? x : { ...x, place: moved(x.place, m) }));
       this.show(c, marks);
-      await new Promise(r => setTimeout(r, 260 / this.rate));
+      await new Promise(r => setTimeout(r, PACE.afterTurn / this.rate));
       if (run !== this.run) return false;
     }
     return true;

@@ -4,7 +4,8 @@ const { devices } = require('playwright'), { open, ready } = require('./site.cjs
 const SIZES = [[320, 568], [360, 700], [375, 547], [390, 664], [393, 480], [440, 796], [844, 390], [1200, 800]];
 (async () => {
   const site = await open(); let bad = 0;
-  await Promise.all(SIZES.flatMap(([width, height]) => ['', '?he'].map(async query => {
+  const todo = SIZES.flatMap(size => ['', '?he'].map(query => [size, query]));      // five pages at a time: all sixteen at once are too much beside other tests
+  await Promise.all([1, 2, 3, 4, 5].map(async () => { for (let x; (x = todo.shift());) { const [[width, height], query] = x;
     const p = await site.page(query, { ...devices['iPhone 13'], viewport: { width, height } }); if (query) { await p.click('.crumb .lang'); await p.waitForTimeout(200); } await ready(p, 0); await p.click('#pause');
     const got = await p.evaluate(async () => {
       const load = f => import(new URL('src/' + f, location.href.split(/[?#]/)[0]).href), { script } = await load('guide.js'), { ready } = await load('bank.js'), { readPage, readLater } = await load('page.js'), { show } = await load('words.js'), $ = id => document.getElementById(id);
@@ -17,6 +18,6 @@ const SIZES = [[320, 568], [360, 700], [375, 547], [390, 664], [393, 480], [440,
     });
     const k = Object.keys(got).sort((a, b) => got[b].length - got[a].length), ok = k.filter(x => !/small/.test(x)).length === 1; if (!ok) bad++;
     console.log(`${ok ? 'ok' : 'WRONG'}: ${width}x${height} ${query}: ${k.map(x => `${x}: ${got[x].length}${got[x].length < 40 && k.indexOf(x) ? ` ("${got[x].slice(0, 2).join('", "')}")` : ''}`).join(' | ')}`.slice(0, 420));
-  })));
+  } }));
   await site.close(); process.exit(bad ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(2); });

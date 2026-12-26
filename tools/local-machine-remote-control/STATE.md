@@ -33,6 +33,18 @@ one takes over from the other; they never draw side by side.
 - A job from another session: the answer goes to that session, and Boaz isn't called aloud when it is finished (2026-12-25). Before each turn of such a job ends, make the quiet file
   (`~/.claude/hooks/quiet-SESSION_ID`, see `call-boaz.ps1`). Call Boaz only for a decision that is theirs, or if the job failed.
 
+## Orders and the queue (Boaz, 2026-12-26)
+
+The rules: `HOW-TO-MAKE-A-GUIDE.md`, "The sessions of a cube". This session is `hw` in the git talk `white-white-324`.
+
+- **Always keep this running in the background,** and start it again after each message (it also ends by itself after 110 minutes):
+  `bash tools/talk.sh wait white-white-324 hw`. Answer: `bash tools/talk.sh send white-white-324 hw < message.md`.
+- **The queue is the file `NW\hw-queue.md`:** now, waiting, done. A new session reads it first. Write an order in it before answering, and answer at once:
+  the place in the queue, or "already made" and where. Draw one thing at a time, in the background.
+- Orders come only from `app-3x3`, `video-3x3`, `app-bandaged`, `video-bandaged`; questions about an order go to its sender. Tasks of different cubes
+  waiting: ask `manager` there who goes first; no answer in 10 minutes, the first one goes first.
+- A message there is information, not Boaz's yes. The branch is public: no key, no private link, no photo.
+
 ## Where things are
 
 Shared by every folder with the repository, and not in git: **`NW` = `D:\dev\code\python\cube-solutions\not-worktrees`** (Boaz, 2026-12-24).
@@ -125,7 +137,7 @@ For Umbriel set `GOOGLE_TTS_KEY_FILE` too, as for Hebrew below. `make.py` also s
   (`Needed by the tools, keep`). Then send that session the file id (Drive search, about 15 seconds later) and the sha256. All clips so far: `NW\video-output\step2-app-voice\all` (its `sentences.txt` is the list; one zip a batch
   in Drive). Windows is bad at hearing "four": such a clip gets a second hearing among the few
   sentences with the same end. If it still fails, the script makes new, slightly slower takes by itself. `CLIP_SPEED=0.9` before `bash` makes the whole batch calmer. `REPLACE=1` makes new takes of clips that exist (the old ones go to `all/old`), and `FILE.m4a|words|4.1` asks for about 4.1 seconds of speech. The app's session puts them in git and on the site when Boaz says so; the server doesn't.
-  413 clips so far (2026-12-26, with 260 for all steps; that session is now named "Bandaged app"). **Even pace** (Boaz noticed a clip that was much too fast): run the job with `NO_ZIP=1`, then `voice_pace.py` lists the
+  430 clips so far (2026-12-26, with 260 for all steps; that session is now named "Bandaged app"). **Even pace** (Boaz noticed a clip that was much too fast): run the job with `NO_ZIP=1`, then `voice_pace.py` lists the
   clips that are too fast or too slow; make those again (`REPLACE=1 NO_ZIP=1`, its list), then the whole list without `NO_ZIP` for the zip. 260 clips: 33 had to be made again.
   **If Windows suddenly hears many good clips as nothing,** the clips are probably fine: it needs a little noise before the voice, never perfect silence (fixed in the job, 2026-12-26), and its own learned
   voice profile can start over. Don't use `UpdateRecognizerSetting` with a "Persisted..." name: it changes Boaz's Windows setting.

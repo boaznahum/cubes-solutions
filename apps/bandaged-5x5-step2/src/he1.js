@@ -8,7 +8,7 @@ export const EXACT1 = {
   'Step 2: the long tiles up.': 'שלב 2: האריחים הארוכים למעלה.',
   'Eight long tiles must stand at the top, next to the yellow face.': 'שמונה אריחים ארוכים צריכים לעמוד למעלה, ליד הפאה הצהובה.', 'On which side face is not important yet.': 'עוד לא חשוב על איזו פאה בצד.',
   "The yellow layer isn't done yet, so we begin with step 1.": 'השכבה הצהובה עוד לא גמורה, לכן מתחילים בשלב 1.',
-  'Look only at nine squares of each face.': 'הסתכלו רק על תשעה ריבועים בכל פאה.',
+  'Step 1, 3x3: the first layer': 'שלב 1, 3x3: השכבה הראשונה', 'Now its first layer, the yellow one.': 'עכשיו השכבה הראשונה שלה, הצהובה.', 'First its cross.': 'קודם הצלב שלה.', 'Then its corners.': 'אחר כך הפינות שלה.',
   'First a yellow cross on top.': 'קודם צלב צהוב למעלה.', 'Now the yellow corners.': 'עכשיו הפינות הצהובות.', 'The yellow cross': 'הצלב הצהוב', 'The yellow corners': 'הפינות הצהובות',
   'The goal: four yellow edges on top, and each also fits the centre below it.': 'המטרה: ארבע צלעות צהובות למעלה, וכל אחת מתאימה גם למרכז שמתחתיה.',
   'The goal: yellow on top, and both sides fit their centres.': 'המטרה: הצהוב למעלה, ושני הצדדים מתאימים למרכזים שלהם.',
