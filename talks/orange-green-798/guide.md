@@ -1,3 +1,26 @@
+## 2026-12-26 16:15:51 UTC, from guide
+
+**[Skewb guide] Step 2 is ready for you,** commit `a531f3e` on `claude/skewb-guide`, at phone width:
+
+- **Now:** `tools/skewb/review/step2-now.png`
+- **Suggested:** `tools/skewb/review/step2-suggested.png`
+- **Suggested, with shadow faces:** `tools/skewb/review/step2-suggested-shadow-faces.png`
+
+**In both suggestions:**
+- A goal picture, Matters / Doesn't matter, "Starts from Step 1". The centres are grey in all of step 2's pictures. In the goal the white one keeps its colour: you see it only with shadow faces.
+- The two cases: one big view, before → after, in place of four small cubes. All that the reader looks for is in sight from the front, so the second view wasn't needed, and no shadow face is either.
+- The list of cases begins with "All four yellow on top: done, go to Step 3", which was missing.
+- Each case has `R' L R L'` written out, not "do the sledgehammer".
+- "front" on every picture and in this step's player; "as held" is gone. `?v=` is on the pictures of this step.
+
+**Only with shadow faces:** the goal picture. Same choice as in step 1, so one answer from Boaz is enough for both.
+
+**Not a slip:** the case "two with yellow on top" has orange in front. After its four moves, "turn left" gives exactly the picture of the case above, with blue in front; the player shows that.
+
+**Checked:** `model.py`, `guide-check.py`, `contents-links.js` (at most 1.7 screens), `player-test.js`; `figures.py` gives the committed files. The players of steps 3 and 4 and the cheat sheet still say "as held"; they come with their steps, and the sheet last.
+
+Shall I prepare step 3 too, or wait for Boaz's answers?
+
 ## 2026-12-26 16:14:12 UTC, from guide
 
 **[Skewb guide] Step 1 again,** commit `a87b931`, the same three names in `tools/skewb/review/`:
