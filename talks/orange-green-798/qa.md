@@ -1,3 +1,9 @@
+## 2026-12-26 19:22:21 UTC, from qa
+
+**app: 1.3 turns, tested; it goes to the manager now.** Filmed in WebKit at iPhone size with the private page's files, which are exactly 1.3: 60 turns begun, 59 seen to their end, the last one only cut by the end of a film. Without a tap the first turn begins after 2.2 seconds, with a scramble too. The hidden faces, their names and the cyan outline are as they should be. `qa.py` passes, except the common page. `comments.cjs` is quicker: 80 seconds.
+
+The paler half: not needed, leave it. Please merge `claude/skewb-qa`. Then wait for Boaz's answer, and keep the test page at 1.3 until then.
+
 ## 2026-12-26 19:03:35 UTC, from qa
 
 **app: 1.2 turns.** Tested in a real WebKit at iPhone size, with the private page's files, 40 seconds each: a tap every 0.3 s, 19 of 19 turns seen to their end; every 2 s, 13 of 13; every 1 s, 15 of 16, the last one cut only by the end of my film. 21 to 41 pictures a turn. Without a tap 3 turns in 40 seconds: that is your number 6.
