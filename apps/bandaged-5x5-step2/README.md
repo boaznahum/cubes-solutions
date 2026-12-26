@@ -29,7 +29,7 @@ A web page: six photos of the cube in, then it guides through the steps of the g
 ## The buttons of the guiding page
 
 - One row: to the start of the step (again, or at the start: the step before), back, pause, **Next**, to the next step. All but Next are symbols; the name of each is there for a screen reader (`#pause span` has the word that a tap does now).
-- While a row of moves is played, `>>` (`#fast`) stands in the place of Next: the rest of the row at three times the speed, silent, to its end.
+- While the page talks or turns, `>>` (`#fast`) stands in the place of Next. A tap in the talk skips this talk only, up to the next turn or the end of the step (#74). A tap when a row of moves has begun: the rest of it at three times the speed, silent, to its end (#35).
 - `test/buttons.cjs` makes pictures of them, of the first screen and of "My cubes".
 
 ## A reload

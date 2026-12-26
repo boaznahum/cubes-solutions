@@ -156,7 +156,7 @@ const TESTS = {
     const told = [], fast = /fast|forward|>>|»|⏩/i;
     for (const way of ['learn', 'quick']) {
       const p = await page('', devices['iPhone 13'], 1), at = async () => (await kept(p)).at; await ready(p, 5); await p.click(`[data-way=${way}]`);
-      const spot = await p.evaluate(() => { const r = document.getElementById('next').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; });
+      const spot = await p.evaluate(() => { const r = document.getElementById(document.getElementById('next').hidden ? 'fast' : 'next').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; });
       const there = () => p.evaluate(([x, y]) => { const b = document.elementFromPoint(x, y)?.closest('button'); return b ? { name: `${b.getAttribute('aria-label') || ''} ${b.title} ${b.textContent}`.trim(), on: !b.disabled } : { name: 'nothing', on: false }; }, spot);
       const row = () => p.evaluate(() => (document.getElementById('title').className === 'big' ? document.querySelectorAll('#title span').length : 0)); let n = 0; for (let k = 0; k < 60 && (n = await row()) < 3; k++) await next(p);
       const from = await at(); await p.waitForTimeout(500); const b = await there();      /* it works after a third of a second: who taps Next twice doesn't want it */ if (!b.on || !fast.test(b.name)) return [false, `${way}: while ${n} moves are played, "${b.name}" is there${b.on ? '' : ', off'}`];
