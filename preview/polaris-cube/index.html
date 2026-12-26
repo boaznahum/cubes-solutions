@@ -13,11 +13,11 @@
 </head>
 <body>
 <main>
-  <p style="background:#ffe27a;color:#1a1a1a;padding:12px 14px;border-radius:10px"><strong>Preview: not finished yet, and no page links to it.</strong> Step 1, the corners, is a proposal. The drawings are still the old ones. <a href="#corners"><strong>Go there</strong></a></p>
+  <p style="background:#ffe27a;color:#1a1a1a;padding:12px 14px;border-radius:10px"><strong>Preview: not finished yet, and no page links to it.</strong> Step 1, the corners, is a proposal. The drawings are still in the old look. <a href="#corners"><strong>Go there</strong></a></p>
   <div class="crumb"><a href="https://boaznahum.github.io/cubes-solutions/guides/">← All puzzles</a><a class="print-btn" href="cheat-sheet.html">Cheat sheet</a></div>
   <h1>Polaris Cube: How to Solve It</h1>
   <p class="credit"><strong>Credit.</strong> The method on this page comes from the YouTube video <a href="https://youtu.be/-k71Fdnp2j4">How To Solve A Polaris Cube</a> by <a href="https://www.youtube.com/@SimplyBaileyJ">Simply Bailey</a>. This page writes its steps down and adds pictures.</p>
-  <p class="lead">Solve it in three steps: corners, stars, leaves. This page is being written: so far it has the <a href="#corners">corners step</a>, the <a href="#stars">stars step</a> and the <a href="#leaves">leaves step</a>.</p>
+  <p class="lead">Solve it in three steps: corners, stars, leaves.</p>
 
   <nav class="toc-box" id="contents" aria-labelledby="contents-title">
   <h2 id="contents-title">Contents</h2>
@@ -169,11 +169,20 @@
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <h2 id="stars">6. Step 2: the stars</h2>
   <p><strong>Goal:</strong> every star on its own face.</p>
-  <p>Start here when all 8 corners are in place. The stars can be anywhere. Ignore the leaves in this step: the algorithm moves them, and Step 3 puts them right.</p>
+  <ul>
+    <li><strong>Matters:</strong> where each star is. The corners stay in their places.</li>
+    <li><strong>Doesn't matter:</strong> the leaves (the algorithm moves them, and Step 3 puts them right), and how a corner is twisted where it sits.</li>
+  </ul>
+  <figure>
+    <img src="img/s2-goal.webp?v=1" style="max-width:300px;margin:0 auto" alt="The goal of Step 2, drawn as a cube: an orange star on the orange top, a yellow star on the yellow front, a green star on the green right side. The leaves are grey. At the upper left floats the back face, white with its white star">
+    <figcaption>The goal: every star on its own face. Drawn as a cube, so all the stars show; the leaves are grey. The small face at the upper left is the back, as if you saw through the puzzle.</figcaption>
+  </figure>
+  <p>Start here when all 8 corners are in place. The stars can be anywhere.</p>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
   <p>A star's face is the one whose 4 corners all <strong>have</strong> its colour. Look for the one colour that all 4 have, not the one they show: a corner can still be turned where it sits.</p>
 
   <h3 id="stars-the-two-rotation-corners">The two rotation corners and the four moves</h3>
-  <p>Hold the puzzle with one star facing you, one arm pointing up. The step turns around only two corners, the <strong>rotation corners</strong>. To find them, look at the star facing you: they are the two corners <strong>between its upper arms</strong>, one on each side of the arm that points up. They are <strong>Left</strong> and <strong>Right</strong>.</p>
+  <p>Twist all 8 corners half a click, so the puzzle is in the turning position. Then hold it with one star facing you, one arm pointing up. The step turns around only two corners, the <strong>rotation corners</strong>. To find them, look at the star facing you: they are the two corners <strong>between its upper arms</strong>, one on each side of the arm that points up. They are <strong>Left</strong> and <strong>Right</strong>.</p>
   <figure>
     <img src="img/corners.webp" alt="The puzzle in the turning position with a yellow star facing the camera. The corner pieces at the star's top left and top right are ringed and named Left and Right">
     <figcaption>The two rotation corners, Left and Right. They sit between the upper arms of the front star, one on each side of the arm that points up. Photo, background removed.</figcaption>
@@ -188,6 +197,7 @@
     <tr><td><strong>Left up</strong></td><td>Left corner, anticlockwise</td><td>the reverse: front → top</td></tr>
   </table>
   <p>Clockwise is as you see it when you look straight at that corner. Easier to remember: a <strong>down</strong> move brings the top star down to the front, and an <strong>up</strong> move sends the front star up to the top.</p>
+  <p>How the puzzle looks in the turning position depends on which way you twisted the corners at the start, clockwise or anticlockwise. The moves are the same either way, and so is where the stars go.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <figure>
     <img src="img/moves.svg?v=1" alt="Four cubes, one for each move, seen from the front. Left down: around the top-left corner the top star goes to the front, the front star to the left side and the left star to the top. Right down: the same around the top-right corner with the right side. Left up and Right up: the same turns the other way, so the front star goes up to the top">
@@ -204,7 +214,7 @@
   <p>It moves 3 stars: <strong>back → top, top → front, front → back</strong> (named as you held it at the start). The left, right and bottom stars stay. All 8 corners end where they were.</p>
   <p class="note">The same algorithm swaps the centres of a plain Skewb: see the <a href="https://boaznahum.github.io/cubes-solutions/guides/skewb/#step3">Skewb page, Step 3</a>. The Skewb centres move exactly like these stars, so the rule below works there too.</p>
   <figure>
-    <img src="img/cycle.svg?v=1" alt="The puzzle seen from the front and a little from above. The hidden back star comes over to the top, the top star comes down to the front, and the front star goes round to the back">
+    <img src="img/cycle.svg?v=2" alt="The puzzle seen from the front and a little from above. The hidden back star comes over to the top, the top star comes down to the front, and the front star goes round to the back">
     <figcaption>One run of the algorithm, as you see the puzzle while you hold it. The back star is hidden, so it is drawn above.</figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
@@ -263,6 +273,16 @@
     <tr><td><strong>5</strong></td><td>Bring stars home with the rule, one run at a time, until three are left.</td><td>up to 4</td></tr>
     <tr><td><strong>6</strong></td><td>The same.</td><td>up to 5</td></tr>
   </table>
+  <figure>
+    <img src="img/s2-three.webp?v=1" style="max-width:560px;margin:0 auto" alt="Before: a yellow star on the orange top, a white star on the yellow front, and an orange star on the white back face, which floats at the upper left. After one run: every star on its own face">
+    <figcaption>3 wrong, two of them on opposite faces (front and back). The top star, yellow, belongs in front: one run brings all three home.</figcaption>
+  </figure>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+  <figure>
+    <img src="img/s2-corner-1.webp?v=2" style="max-width:560px;margin:0 auto" alt="Before: a green star on the orange top, an orange star on the yellow face, held at the back, and a yellow star on the green face, on the left; the back and left faces float beside the puzzle. The white front and the blue right side are home. After one run: the orange star is home on top, the green star has come to the front and the white star has gone to the back">
+    <img src="img/s2-corner-2.webp?v=1" style="max-width:560px;margin:0 auto" alt="Held anew, with the green face on top and the white face at the back: a yellow star on the green top, a white star on the yellow front, a green star on the white back. After one run: every star on its own face">
+    <figcaption>3 wrong at a corner. The third wrong star, yellow, is on the left: the left face floats at the left. Above: the orange star's home on top, the star at the back, one run. The white star leaves home, but now two wrong stars are on opposite faces. Below: hold the third one, yellow, on top with its home in front, and one run finishes.</figcaption>
+  </figure>
   <p>When you have a choice, leave three wrong stars with two of them on opposite faces. Then one run finishes.</p>
   <p>The rule works for all 360 ways the stars can be arranged, whatever you choose. It gets stuck only in the corner case in the table.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
@@ -271,6 +291,14 @@
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <h2 id="leaves">7. Step 3: the leaves</h2>
   <p><strong>Goal:</strong> every corner has its own 3 leaves, each in its right place.</p>
+  <ul>
+    <li><strong>Matters:</strong> each leaf: at its own corner, in its right place. The corners and the stars stay where they are.</li>
+    <li><strong>Doesn't matter:</strong> how a corner is twisted where it sits. You twist them all back after this step.</li>
+  </ul>
+  <figure>
+    <img src="img/s3-goal.webp?v=1" style="max-width:300px;margin:0 auto" alt="The solved puzzle drawn as a cube: orange top, yellow front, green right side, every star and every leaf in its own colour. The white back face floats at the upper left">
+    <figcaption>The goal, once the corners are twisted back: every leaf home, so every face is one colour. The small face at the upper left is the back.</figcaption>
+  </figure>
   <p>Start here when the corners and the stars are in place. You put the leaves right one at a time, almost always with one sequence: the <strong>elevator</strong>, which carries a leaf from one corner to another. Only at the very end you may need a second one: <strong>Up twist, Down twist, Up twist, Down</strong>, which moves the three leaves of one corner one place round.</p>
 
   <h3 id="leaves-where-a-leaf-belongs">Where a leaf belongs</h3>
@@ -314,6 +342,11 @@
     <li><strong>Down:</strong> turn back. The star goes home and takes the leaf to the target corner.</li>
   </ol>
   <p class="note">Up and Down are named for the hold in the photos. If you hold the target above the source, the star comes down first and goes back up after.</p>
+  <figure>
+    <img src="img/s3-elevator.webp?v=2" style="max-width:560px;margin:0 auto" alt="Four drawings, seen from the front left, with the leaf outlined in orange and the rest of the leaves grey. 1-2: the leaf, yellow and red, waits at the source corner at the upper left, in the gap of the blue star. 3, Up: the yellow star has come up to the top. 4, twist: one click of the source corner, and the leaf is in the yellow star's gap. 5, Down: the leaf is at the target corner at the bottom. The source, the target and the rotation corner, at the upper right, are in colour">
+    <figcaption>The elevator. The leaf (outlined in orange) waits at the source corner, upper left. 3: Up brings the yellow star up to the source. 4: one click of the source corner puts the leaf in that star's gap. 5: Down takes it to the target corner, at the bottom. The rotation corner is the one at the upper right.</figcaption>
+  </figure>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
   <p><strong>The far corner works too.</strong> The turn leaves three corners where they are: the source, the target, and a third one behind the star's left corner. If the leaf belongs at that far corner, the principle is the same: turn the other way, so that the star at the far corner comes to the source. Twist the leaf into its gap and turn back.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <div class="grid2">
@@ -375,6 +408,10 @@
   </ul>
   <p>Remember it in pairs: <strong>Up twist, Down twist, Up twist</strong>, and a last <strong>Down</strong>.</p>
   <p>The three leaves of that corner each move one place round, anticlockwise. The corner ends as it started, because three clicks make a full circle. Nothing else moves.</p>
+  <figure>
+    <img src="img/s3-round.webp?v=2" style="max-width:500px;margin:0 auto" alt="Two drawings of one corner seen straight on, its three leaves outlined in orange. Before: each leaf's colours lie beside the corner faces of the same colour. After: each leaf has moved one place round">
+    <figcaption>Up twist, Down twist, Up twist, Down on a corner that is right: its three leaves (outlined) go one place round, anticlockwise.</figcaption>
+  </figure>
   <p><strong>If the leaves need to go the other way,</strong> do it twice. With practice, once is enough: make every twist anticlockwise instead, and the leaves go one place round clockwise. So look first which way the leaves must go, and choose the twist to match: the twists always go against the way the leaves must go.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <div class="grid2">
