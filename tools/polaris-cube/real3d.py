@@ -1,35 +1,55 @@
-"""The Polaris Cube in Blender, whole solid pieces in the colours of the real puzzle. Written for the clip of the full
-corner turn, until tools/polaris-cube/real3d.py is there; both have the same pose().
+"""The Polaris Cube drawn by Blender: realistic pictures and clips from a model.py state, a pose and a point of view.
 
-    pip install bpy                        # Blender as a Python package
-    python3 standin.py                     # checks shapes and poses against the guide's model.py, draws nothing
+Made once for the whole cube (the guide's pictures, the app and the videos), so there is one look. The pieces are
+video's stand-in (tools/polaris-cube/video/standin.py, 9f11373a), chosen by the QA on 2026-12-26: whole solid pieces
+of coloured plastic, as on Boaz's stickerless puzzle, a dark core, checked against model.py. Colours and light are
+the guide's, from the photos taken in good light.
 
-    pieces = build()                       # makes the 38 pieces, once
-    pose(twist={"URF": 60}, turn=("URF", 120))   # degrees, anticlockwise seen from outside that corner
-
-Every cut of the puzzle goes through its centre, so each piece is a cone from the centre over its outline on the cube's
-surface (half edge = 1). The outlines, on the face z = 1 with the middle at (0, 0):
+Every cut of the puzzle goes through its centre, so each piece is a cone from the centre over its outline on the
+cube's surface (half edge = 1). The outlines, on the face z = 1 with the middle at (0, 0):
   - corner / leaf: the plane y = 0.2 (1 + x). After the half twist it is the plane of a turn, so no leaf stands in a cut;
   - the star's tips and inner corners and the leaf's third side: read on the straight photos of the solved faces. The
     star's sides are straight there. A corner with its leaves stays inside a round cone about the diagonal, so it can twist.
+
+    pip install bpy pillow numpy           # Blender as a Python package
+    python3 real3d.py                      # checks shapes and poses against the guide's model.py, draws nothing
+    python3 real3d.py OUT_DIR [--px N] [--samples N] [--gpu]    # also draws the sample stills
+
+    import real3d
+    real3d.build(state, grey=())           # once: the 38 pieces in the colours of a model.py state (turning position)
+    real3d.pose(twist=60, turn=("URF", 120))   # each frame: degrees, anticlockwise seen from outside that corner
+    real3d.render("out.png", front="F", top="U", yaw=-28, pitch=24, px=900)
+    real3d.picture(state, "out.png", turning=("URF", 60))   # one still; turning counts clockwise, as render.py's
+
+twist: one number for all 8 corners (0 = cube shape, 60 = turning position) or {corner: degrees}. "Right down" (URF')
+is turn=("URF", 120). grey: places drawn grey, as model.py names them: ("star", n), ("corner", p), ("leaf", p, f).
+Render settings as the other guides': orthographic camera, three area lights, one square on to each face that is seen,
+a weak bluish world, no floor and no shadow, a see-through background, Cycles with denoising, "Standard" colours.
+--gpu switches the graphics card on (graphics_card(): OptiX, else CUDA), for the hardware session.
 """
 import math
 import os
 import sys
+import time
 
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(HERE, "..", "..", "..", "guides", "polaris-cube"))
+GUIDE = os.path.join(HERE, "..", "..", "guides", "polaris-cube")
+sys.path.insert(0, GUIDE)
 from model import AXIS, CORNERS, FACE, START, cname, corner, faces_of, rot, run  # noqa: E402
 
 GAP = 0.007                                # half the gap between corner and leaf, as a change of the slope 0.2
 INNER = 0.38                               # the pieces end here, on the dark core
 TIP, INNER_CORNER = (0.90, 0.0), (0.27, 0.27)      # the star: straight lines between its tips and its inner corners
 LEAF_END, LEAF_FOOT = 0.45, 0.05           # the leaf: where its point is (x), and its distance from the edge's middle
-# From the straight photos, made neutral (their light is warm). Orange up, yellow front, green right.
-COLOUR = {"U": "#ff6410", "D": "#c8102e", "F": "#ffd800", "B": "#f1f1ee", "R": "#3cc02c", "L": "#0d58b8"}
-DARK = "#141416"
+# Colours of Boaz's puzzle, from the faces turned to the light in start-cube-white-red-green.jpg,
+# start-turning-white.jpg and midturn-2-yellow-star-front.jpg (the straight photos are washed out).
+COLOUR = {"U": (240, 98, 30), "D": (212, 40, 52), "F": (236, 212, 44),
+          "B": (234, 234, 230), "R": (104, 212, 80), "L": (28, 92, 168)}
+GREY = (169, 167, 161)
+DARK = (20, 20, 22)
+LIGHT = 0.22         # the lights of the 3x3 (900, 950, 850), for a puzzle of half-edge 1
 
 
 def vec(*v):
@@ -130,9 +150,21 @@ def to_blender(v):
     return float(v[0]), float(-v[2]), float(v[1])
 
 
-def linear(h):
-    c = [int(h[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+def linear(rgb):
+    c = [x / 255 for x in rgb]
     return [x / 12.92 if x <= 0.04045 else ((x + 0.055) / 1.055) ** 2.4 for x in c] + [1]
+
+
+def piece_colours(state, q, grey=()):
+    """The colour of each face of piece q (in the order of OUTLINES[q]) in `state`."""
+    if q in grey:
+        return [GREY] * len(OUTLINES[q])
+    if q[0] == "star":
+        return [COLOUR[state[(q[1], q[1])].split()[1]]]
+    if q[0] == "corner":
+        return [COLOUR[state[(q[1], AXIS[letter])].split()[1].split(".")[1]] for letter, _ in OUTLINES[q]]
+    c, f = state[q].split()[1].split(".")
+    return [COLOUR[f], COLOUR[FACE[rot(corner(c), AXIS[f])]]]
 
 
 def material(name, colour, rough=0.35, coat=0.2):
@@ -161,11 +193,18 @@ def rounded(pts, radius):
     return out
 
 
-def build():
-    """Makes the pieces and the core in the open scene. Returns {piece: object}, also kept for pose()."""
-    import bmesh
+def build(state=START, grey=()):
+    """Makes the pieces and the core in a new scene, in the colours of `state`. Returns {piece: object}, also kept
+    for pose()."""
     import bpy
-    mats = {f: material("plastic " + f, c) for f, c in COLOUR.items()}
+    import bmesh
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    cache = {}
+
+    def mat(c):
+        if c not in cache:
+            cache[c] = material(f"plastic {len(cache)}", c, 0.5 if c == GREY else 0.35, 0 if c == GREY else 0.2)
+        return cache[c]
     dark = material("inside", DARK, 0.6, 0)
     build.pieces = {}
     for q, faces in OUTLINES.items():
@@ -211,8 +250,8 @@ def build():
         mesh = bpy.data.meshes.new("-".join(map(str, q)))
         bm.to_mesh(mesh)
         bm.free()
-        for letter, _ in faces:
-            mesh.materials.append(mats[letter])
+        for c in piece_colours(state, q, grey):
+            mesh.materials.append(mat(c))
         for f in mesh.polygons:
             f.use_smooth = True
         o = bpy.data.objects.new(mesh.name, mesh)
@@ -224,6 +263,7 @@ def build():
         build.pieces[q] = o
     bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=24, radius=INNER + 0.05)
     bpy.context.object.data.materials.append(dark)
+    pose(60)
     return build.pieces
 
 
@@ -235,5 +275,113 @@ def pose(twist=None, turn=None):
         build.pieces[q].matrix_world = Matrix((to @ m @ to.T).tolist()).to_4x4()
 
 
+def graphics_card(scene):
+    """Switch the graphics card on, for the hardware session: OptiX, else CUDA. False if there is none."""
+    import bpy
+    prefs = bpy.context.preferences.addons["cycles"].preferences
+    for kind in ("OPTIX", "CUDA"):
+        try:
+            prefs.compute_device_type = kind
+            prefs.get_devices()
+        except TypeError:
+            continue
+        cards = [d for d in prefs.devices if d.type == kind]
+        if cards:
+            for d in prefs.devices:
+                d.use = d.type == kind
+            scene.cycles.device = "GPU"
+            return True
+    return False
+
+
+def render(out, front="F", top="U", yaw=-28.0, pitch=24.0, px=1200, samples=32, gpu=False, scale=4.2):
+    """Draw the scene into `out` (PNG, see-through background). Returns the seconds it took."""
+    import bpy
+    from mathutils import Matrix
+    from render import camera
+    to = np.array([[1, 0, 0], [0, 0, -1], [0, 1, 0]], float)    # model to Blender, as pose()
+
+    t0 = time.time()
+    scene = bpy.context.scene
+    for ob in [o for o in scene.objects if o.type in ("CAMERA", "LIGHT")]:
+        bpy.data.objects.remove(ob)
+    R = camera(front, top, yaw, pitch) @ to.T                   # rows: right, up, towards the eye, in Blender
+    cam = bpy.data.objects.new("cam", bpy.data.cameras.new("cam"))
+    scene.collection.objects.link(cam)
+    M = np.eye(4)
+    M[:3, 0], M[:3, 1], M[:3, 2], M[:3, 3] = R[0], R[1], R[2], R[2] * 10
+    cam.matrix_world = Matrix(M.tolist())
+    cam.data.type = "ORTHO"
+    cam.data.ortho_scale = scale
+    scene.camera = cam
+
+    seen = sorted(AXIS, key=lambda f: -float(np.dot(to @ np.array(AXIS[f], float), R[2])))[:3]   # the faces you see
+    for face, energy in zip(seen, (LIGHT * 900, LIGHT * 950, LIGHT * 850)):
+        d = to @ np.array(AXIS[face], float)
+        ld = bpy.data.lights.new(face, "AREA")
+        ld.energy, ld.size = energy, 8
+        ob = bpy.data.objects.new(face, ld)
+        scene.collection.objects.link(ob)
+        x = np.cross(np.array([0, 0, 1.0]) if abs(d[2]) < 0.9 else np.array([1, 0, 0.0]), d)
+        x /= np.linalg.norm(x)
+        L = np.eye(4)
+        L[:3, 0], L[:3, 1], L[:3, 2], L[:3, 3] = x, np.cross(d, x), d, d * 6
+        ob.matrix_world = Matrix(L.tolist())
+
+    if not scene.world:
+        world = bpy.data.worlds.new("w")
+        world.use_nodes = True
+        world.node_tree.nodes["Background"].inputs["Color"].default_value = (0.8, 0.86, 1.0, 1)
+        world.node_tree.nodes["Background"].inputs["Strength"].default_value = 0.45
+        scene.world = world
+
+    scene.render.engine = "CYCLES"
+    scene.cycles.device = "CPU"
+    if gpu and not graphics_card(scene):
+        print("no graphics card: CPU")
+    scene.cycles.samples = samples
+    scene.cycles.use_denoising = True
+    scene.render.resolution_x = scene.render.resolution_y = px
+    scene.render.film_transparent = True
+    scene.view_settings.view_transform = "Standard"
+    scene.render.image_settings.file_format = "PNG"
+    scene.render.image_settings.color_mode = "RGBA"
+    scene.render.filepath = os.path.abspath(out)
+    bpy.ops.render.render(write_still=True)
+    return time.time() - t0
+
+
+def picture(state=START, out="polaris.png", cube=False, turning=None, grey=(), twist=None, **view):
+    """One still: build, pose and render. turning = (corner, degrees) clockwise, as render.py's."""
+    t0 = time.time()
+    build(state, grey)
+    pose(0 if cube else (60 if twist is None else twist), (turning[0], -turning[1]) if turning else None)
+    render(out, **view)
+    return time.time() - t0
+
+
+def sample(outdir, px=900, samples=32, gpu=False):
+    """The stills for the QA and Boaz: solved cube shape, turning position, the Right corner (URF) 60 degrees into
+    "Right down", in the view of clip.py's start; and the cube shape and the turning position white in front and
+    red on top, as in Boaz's photos start-cube-white-red-green.jpg and start-turning-white.jpg."""
+    os.makedirs(outdir, exist_ok=True)
+    build(START)
+    shots = [("sample-cube.png", dict(twist=0), dict()), ("sample-turning.png", dict(twist=60), dict()),
+             ("sample-turn-60.png", dict(twist=60, turn=("URF", 60)), dict()),
+             ("sample-cube-as-photo.png", dict(twist=0), dict(front="B", top="D")),
+             ("sample-turning-as-photo.png", dict(twist=60), dict(front="B", top="D"))]
+    for name, p, view in shots:
+        pose(**p)
+        s = render(os.path.join(outdir, name), px=px, samples=samples, gpu=gpu, **view)
+        print(f"wrote {os.path.join(outdir, name)} in {s:.0f} s")
+
+
 if __name__ == "__main__":
     check()
+    args = sys.argv[1:]
+    if args and not args[0].startswith("--"):
+        outdir = args.pop(0)
+        gpu = "--gpu" in args
+        args = [a for a in args if a != "--gpu"]
+        opts = dict(zip(args[::2], args[1::2]))
+        sample(outdir, px=int(opts.get("--px", 900)), samples=int(opts.get("--samples", 32)), gpu=gpu)

@@ -6,30 +6,29 @@
 
 Same hold and move as tools/polaris-cube/review/15-right-down.jpg: yellow star in front, orange on top. The camera
 stands still. A frame that is in FRAMES_DIR already is not drawn again, so a stopped run goes on where it was: take a
-new folder for another size or quality. The puzzle comes from real3d.py, one folder up, if it is there; else standin.py.
+new folder for another size or quality. The puzzle, its colours and its light come from ../real3d.py, the same for the guide, the app and the videos.
 """
-import math
 import os
 import subprocess
 import sys
+import tempfile
 import time
 
 import bpy
-import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path[:0] = [HERE, os.path.join(HERE, "..")]
-if os.path.exists(os.path.join(HERE, "..", "real3d.py")) and "--standin" not in sys.argv:
-    import real3d as P
-else:
-    import standin as P
-import standin  # noqa: E402
+sys.path.insert(0, os.path.join(HERE, ".."))
+import real3d as P  # noqa: E402
 
 FPS = 30
 PARTS = [("rest", 0.8), ("twist", 1.6), ("rest", 0.6), ("turn", 2.8), ("rest", 1.2)]      # seconds
 CORNERS = ["".join(c) for c in ((u, r, f) for u in "UD" for r in "RL" for f in "FB")]
-VIEW = (-20, 22)                           # the eye: degrees to the right of the front, and above it
+VIEW = (20, 22)                            # real3d.py's yaw and pitch: the front, the right and the top are seen
 WIDE = 6.6                                 # what the picture shows from left to right (the edge is 2): a corner swings out to 1.73
+
+
+SHIFT = 0.023                              # the camera a little up: as much room above the puzzle as below it, over the clip
+FRONT = 1.45                               # more light on the front than real3d.py gives, else the yellow looks like mustard
 
 
 def smooth(t):
@@ -51,61 +50,19 @@ def timeline():
     return out
 
 
-def light(at, power, size):
-    from mathutils import Vector
-    bpy.ops.object.light_add(type="AREA", location=at)
-    o = bpy.context.object
-    o.data.energy, o.data.size = power, size
-    o.rotation_euler = (-Vector(at)).to_track_quat("-Z", "Y").to_euler()
-
-
 def scene(width, samples):
-    from mathutils import Matrix
-    bpy.ops.wm.read_factory_settings(use_empty=True)
+    """Builds the puzzle once. real3d.py's own render() sets the camera and the light, with one tiny picture."""
     P.build()
-    yaw, up = map(math.radians, VIEW)
-    eye = np.array([-math.sin(yaw) * math.cos(up), math.sin(up), math.cos(yaw) * math.cos(up)])
-    right = np.cross((0, 1, 0), eye)
-    right /= np.linalg.norm(right)
-    b = [standin.to_blender(v) for v in (right, np.cross(eye, right), eye)]
-    cam = bpy.data.objects.new("camera", bpy.data.cameras.new("camera"))
-    bpy.context.collection.objects.link(cam)
-    cam.matrix_world = Matrix.Translation([12 * x for x in b[2]]) @ Matrix(b).transposed().to_4x4()
-    cam.data.type, cam.data.ortho_scale = "ORTHO", WIDE
+    P.pose(twist=0)
+    with tempfile.TemporaryDirectory() as d:
+        P.render(os.path.join(d, "x.png"), yaw=VIEW[0], pitch=VIEW[1], px=16, samples=1, scale=WIDE)
     sc = bpy.context.scene
-    sc.camera = cam
-    light((0.5, -8, 1.5), 330, 6)          # square on to the front, the right and the top
-    light((8, -1, 1), 300, 6)
-    light((-1, -1.5, 8), 380, 6)
-    sc.world = bpy.data.worlds.new("w")
-    sc.world.use_nodes = True
-    sc.world.node_tree.nodes["Background"].inputs[0].default_value = (0.9, 0.93, 1, 1)
-    sc.world.node_tree.nodes["Background"].inputs[1].default_value = 0.45
-    r = sc.render
-    r.engine, sc.cycles.samples, sc.cycles.use_denoising = "CYCLES", samples, True
-    if os.environ.get("CUBE_GPU") == "1":
-        sc.cycles.device = graphics_card()
-    r.resolution_x, r.resolution_y = width, width * 9 // 16
-    r.film_transparent, r.use_persistent_data = True, True
-    sc.view_settings.view_transform = "Standard"
-    r.image_settings.file_format, r.image_settings.color_mode = "PNG", "RGBA"
-
-
-def graphics_card():
-    """Switches Blender to the NVIDIA card (OptiX, else CUDA); stops when there is none."""
-    prefs = bpy.context.preferences.addons["cycles"].preferences
-    for kind in ("OPTIX", "CUDA"):
-        try:
-            prefs.compute_device_type = kind
-        except TypeError:                  # not in this build
-            continue
-        prefs.refresh_devices()
-        found = [d for d in prefs.devices if d.type == kind]
-        for d in prefs.devices:
-            d.use = d.type == kind
-        if found:
-            return "GPU"
-    sys.exit("no NVIDIA card that Blender can use")
+    sc.camera.data.shift_y = SHIFT
+    bpy.data.objects["F"].data.energy *= FRONT
+    sc.cycles.samples = samples
+    if os.environ.get("CUBE_GPU") == "1" and not P.graphics_card(sc):
+        sys.exit("no NVIDIA card that Blender can use")
+    sc.render.resolution_x, sc.render.resolution_y, sc.render.use_persistent_data = width, width * 9 // 16, True
 
 
 def draw(path, twist, turn):
@@ -117,8 +74,7 @@ def draw(path, twist, turn):
 def main():
     out, frames, width, samples = sys.argv[1], sys.argv[2], int(sys.argv[3]), int(sys.argv[4])
     os.makedirs(frames, exist_ok=True)
-    print("the puzzle comes from", P.__file__, flush=True)
-    standin.check()
+    P.check()
     scene(width, samples)
     if "--stills" in sys.argv:
         for name, twist, turn in (("1-solved", 0, 0), ("2-twist-30", 30, 0), ("3-turning-position", 60, 0), ("4-turn-40", 60, 40),

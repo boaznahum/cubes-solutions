@@ -1,6 +1,6 @@
 """Single pictures from any side, to compare the puzzle with the photos: python3 look.py OUT.png YAW PITCH TWIST TURN WIDE [size]
 
-YAW 0 and PITCH 0 look straight at the yellow star; YAW -28 PITCH 24 is the clip's kind of view.
+YAW 0 and PITCH 0 look straight at the yellow star; YAW 20 PITCH 22 is the clip's kind of view.
 """
 import sys
 
