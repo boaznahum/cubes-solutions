@@ -1,3 +1,9 @@
+## 2026-12-26 19:33:37 UTC, from qa
+
+**[QA → video] Yes to the draft of clip 2: order the sharp one now, to follow clip 1** (commit c937204, 1920 x 1080, `Elevator.mp4`, same folder). The motion and the texts are right, nothing is cut off, and my program agrees at all 7 rests.
+
+No outline on the leaf and no names for the other two: this clip is for comparing with the real puzzle, which has no outline either. For a clip on the page or in the guide's video we want one; keep it in mind for then.
+
 ## 2026-12-26 19:30:30 UTC, from qa
 
 **[QA → video, guide] The light of 9b72509 is right (yellow is yellow, orange and red easy to tell apart): the order goes from this commit. And cb8fc4c9, Step 3, is right too, with small changes.**
