@@ -351,7 +351,17 @@ const TESTS = {
     }));
     const q = await page('', { ...devices['iPhone 13'], deviceScaleFactor: 1 }); await ready(q, 5); for (let k = 0; k < 2; k++) await next(q); await q.waitForFunction(() => !document.getElementById('fast').hidden && !document.getElementById('fast').disabled); await q.click('#fast'); await q.waitForTimeout(350); await q.click('#pause'); await q.waitForTimeout(150);
     const at = () => q.evaluate(() => JSON.stringify([JSON.parse(localStorage['beginner-3x3']).at, document.querySelector('#guide canvas').toDataURL().length])), was = await at(); await q.waitForTimeout(1500); if (await at() !== was) wrong.push('Pause does not stop the run');
-    return [!wrong.length, wrong.slice(0, 4).join('; ') || `each tap runs to the next sub-step: ${told.join('; ')}; Pause stops it`];
+    /* two buttons, both always there, each in its own place: Next grey while the page talks, >> never grey, also on a page that waits */
+    await Promise.all([[390, 664, false], [360, 640, true], [320, 568, false], [320, 568, true], [844, 390, false]].map(async ([width, height, he]) => {
+      const name = `${width} px${he ? ', Hebrew' : ''}`, p = await page('', { ...devices['iPhone 13'], viewport: { width, height }, deviceScaleFactor: 1 }); if (he) { await p.click('#lang'); await p.waitForTimeout(300); } await ready(p, 5); await next(p); await p.waitForTimeout(500);
+      const look = () => p.evaluate(() => { const box = id => { const e = document.getElementById(id), r = e.getBoundingClientRect(); return { there: r.width > 0, off: e.disabled, x: Math.round(r.left), y: Math.round(r.top), w: r.width, h: r.height, cut: e.scrollWidth > e.clientWidth + 1 || r.right > innerWidth + 1 || r.left < -1 || r.bottom > innerHeight + 1 }; }; return { next: box('next'), fast: box('fast'), all: ['first', 'back', 'pause', 'next', 'fast', 'skip'].map(box) }; });
+      const talks = await look(); await p.waitForFunction(() => !document.getElementById('next').hidden && !document.getElementById('next').disabled, null, { timeout: 40000 }).catch(() => 0); const waits = await look();
+      for (const [when, l] of [['while it talks', talks], ['on a page that waits', waits]]) { if (!l.next.there || !l.fast.there) { wrong.push(`${name}, ${when}: ${l.next.there ? '">>"' : 'Next'} is not there`); continue; } if (l.fast.off) wrong.push(`${name}, ${when}: ">>" is grey`); if (l.next.off !== (when === 'while it talks')) wrong.push(`${name}, ${when}: Next is ${l.next.off ? '' : 'not '}grey`);
+        if (Math.max(...l.all.map(b => b.y)) - Math.min(...l.all.map(b => b.y)) > 4) wrong.push(`${name}: not all in one row`); if (l.all.some(b => b.cut)) wrong.push(`${name}: a button is cut off`); if (l.all.some(b => Math.min(b.w, b.h) < 40)) wrong.push(`${name}: a button is only ${Math.round(Math.min(...l.all.map(b => Math.min(b.w, b.h))))} px`); }
+      if (talks.next.there && waits.next.there && (Math.abs(talks.next.x - waits.next.x) > 1 || Math.abs(talks.fast.x - waits.fast.x) > 1)) wrong.push(`${name}: the buttons change places`);
+      if (waits.fast.there && !waits.fast.off) { const at = () => p.evaluate(() => JSON.parse(localStorage['beginner-3x3']).at), was = await at(); await p.click('#fast'); await p.waitForTimeout(1500); if (await at() === was) wrong.push(`${name}: on a page that waits a tap on ">>" does nothing`); } wrong.push(...p.errors);
+    }));
+    return [!wrong.length, wrong.slice(0, 4).join('; ') || `each tap runs to the next sub-step: ${told.join('; ')}; Pause stops it; Next and ">>" are two buttons, always there`];
   } },
 };
 
