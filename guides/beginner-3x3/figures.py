@@ -174,6 +174,19 @@ def yellow_only(st, p):
     return True
 
 
+BESIDE = False          # True: the moves stand above the arrow, between the two cubes, not under the picture (a suggestion, #110)
+
+
+def beside(f, x, y, label):
+    """The moves over an arrow at (x, y): at most four turns in a line."""
+    turns = label.split(" ")
+    n = 4 if len(turns) % 4 != 1 else 3
+    lines = [" ".join(turns[k:k + n]) for k in range(0, len(turns), n)]
+    for k, line in enumerate(lines):
+        f.text(x, y - 18 - 23 * (len(lines) - 1 - k), line, 19, True, mono=True)
+    f.arrow(x - 26, y, x + 26)
+
+
 def case_fig(name, label, cases, show, view="cube", w=900, h=330, s=28, track_fn=None, front=False):
     """cases: list of (title, sub, before_state, seq). Before -> seq -> after, side by side.
     front: write "front" under the front face of the first cube."""
@@ -182,7 +195,7 @@ def case_fig(name, label, cases, show, view="cube", w=900, h=330, s=28, track_fn
         for i, case in enumerate(cases):
             big = 36 if view == "cube" else 38      # one case per picture: room for bigger cubes
             case_fig(name.replace(".svg", f"-{i+1}.svg"), f"{label} ({case[0]})", [case], show,
-                     view=view, w=450, h=h, s=big, track_fn=track_fn, front=front)
+                     view=view, w=560 if BESIDE else 450, h=h - 45 if BESIDE else h, s=big, track_fn=track_fn, front=front)
         stale = os.path.join(OUT, name)
         if os.path.exists(stale):
             os.remove(stale)
@@ -203,7 +216,7 @@ def case_fig(name, label, cases, show, view="cube", w=900, h=330, s=28, track_fn
         if view == "cube":
             cube(f, st0, x - col * 0.25, 170, s, track=tr0, show=show)
             cube(f, st1, x + col * 0.25, 170, s, hot={p for p in hot if show(st1, p)}, track=tr1, show=show)
-            f.arrow(x - 14, 170, x + 14)
+            beside(f, x, 178, label) if BESIDE else f.arrow(x - 14, 170, x + 14)
             if front:
                 f.text(x - col * 0.25 - 1.5 * s * C30 - 27, 170 + 1.5 * s * 1.75, "front", 13, cls="muted")
         else:
@@ -213,8 +226,9 @@ def case_fig(name, label, cases, show, view="cube", w=900, h=330, s=28, track_fn
             top(f, st1, x + col * 0.25 - 1.5 * s, 110, s,
                 hot=() if yo else {p for p in hot if p[1] == 1 and show(st1, p)},
                 track=tr1, show=show, yellow_only=yo, centres=ce)
-            f.arrow(x - 14, 110 + 1.5 * s, x + 14)
-        f.text(x, h - 18, label, 15, True, mono=True)
+            beside(f, x, 118 + 1.5 * s, label) if BESIDE else f.arrow(x - 14, 110 + 1.5 * s, x + 14)
+        if not BESIDE:
+            f.text(x, h - 18, label, 15, True, mono=True)
     f.save(name)
     if n == 1:
         cheat_fig("cheat-" + name, f.label, cases[0], show, view, track_fn)
@@ -369,6 +383,35 @@ def fig_cross_goal():
     f.save("cross-goal.svg")
 
 
+def fig_goals():
+    """The goals of the steps after the first: what matters in colour. Step 4's two halves are seen from above, as their cases are."""
+    def goal(name, label, st, show):
+        f = Fig(300, 262, label)
+        cube(f, st, 150, 126, 38, show=show)
+        f.text(150 - 1.5 * 38 * C30 - 16, 126 + 1.5 * 38 * 1.75, "front", 13, cls="muted")
+        f.save(name + "-goal.svg")
+
+    def goal_top(name, label, st, **kw):
+        c = 44
+        h = 3 * c + (150 if kw.get("centres") else 90)
+        f = Fig(300, h, label)
+        top(f, st, 150 - 1.5 * c, 62 if kw.get("centres") else 32, c, show=cross_only, **kw)
+        f.save(name + "-goal.svg")
+
+    goal("corners", "The goal of step 2: the white layer done on top, each side's top row one colour. The rest is grey", M.run(Z2), white_layer)
+    goal("middle", "The goal of step 3: yellow on top, the bottom two layers done. The top layer is grey", M.SOLVED, two_layers)
+    goal("yellow-cross", "The goal of step 4: a yellow cross on top, each edge above the centre of its side colour. The top corners are grey",
+         M.SOLVED, all_but_top_corners)
+    mixed = M.run(M.SWAP + " U")                # yellow up, but no edge has to be above its own centre
+    assert shape(mixed) == {"UF", "UR", "UB", "UL"} and not all(M.fits(mixed, M.pos(k)) for k in shape(mixed))
+    goal_top("yellow-up", "The goal of step 4a, seen from above: yellow up on the four top edges. All else is grey", mixed, yellow_only=True)
+    goal_top("sides", "The goal of step 4b, seen from above: yellow up on the four top edges, and each edge's side colour the same as the centre next to it", M.SOLVED, centres=True)
+    turned = M.run(f"{M.TWIST} U' {M.TWIST} {M.TWIST} U")       # the two front corners turned in their places, all else done
+    assert {p for p in M.PIECES if not M.fits(turned, p)} == {M.pos("UFR"), M.pos("UFL")} and all(turned[p][0] == p for p in M.PIECES)
+    goal("places", "The goal of step 5: every top corner between the three centres of its colours. The two front ones are still turned the wrong way", turned, None)
+    goal("twist", "The goal of step 6: the cube solved", M.SOLVED, None)
+
+
 def fig_cross_idea(cols, name):
     """One case, turn by turn: the place comes to the edge, the edge goes in, the top goes back."""
     f = Fig(230 * cols, 300 * rows(4, cols), "The white-blue edge at the front right, white in front, turn by turn. U': its place moves "
@@ -423,7 +466,7 @@ def fig_corners():
         st = M.run(Z2 + " " + M.inverse(seq))
         cases.append((title, "below its place", st, seq))
     case_fig("corners.svg", "Step 2, the corner below its place, at the bottom front right. White facing front: "
-             "D' R' D R. White facing right: D F D' F'", cases, white_layer, track_fn=at_ufr)
+             "D' R' D R. White facing right: D F D' F'", cases, white_layer, track_fn=at_ufr, front=True)
     for nxt in (M.CORNER_WHITE_FRONT, M.CORNER_WHITE_RIGHT):
         st = M.run(Z2 + " " + M.inverse(M.CORNER_WHITE_DOWN + " " + nxt))
         if M.col(st, M.pos("DFR"), M.NORMAL["D"]) == "white":
@@ -434,7 +477,7 @@ def fig_corners():
              "the side. Corner in the top layer in the wrong place or turned: R' D' R takes it down", [
                  ("white facing down", "turn it first", st, M.CORNER_WHITE_DOWN),
                  ("stuck in the top", "take it down first", st_out, M.CORNER_OUT["UFR"])],
-             white_layer, track_fn=at_ufr)
+             white_layer, track_fn=at_ufr, front=True)
 
 
 # ---- step 3: second layer (yellow up) ----------------------------------------
@@ -447,7 +490,7 @@ def fig_middle():
                                                           frozenset({"blue", "orange"})))]
     case_fig("middle.svg", "Step 3. An edge with no yellow at the top front, its front colour matching the front "
              "centre, goes down to the right with U R U' R' U' F' U F, or to the left with U' L' U L U F U' F'",
-             cases, two_layers)
+             cases, two_layers, front=True)
 
 
 # ---- step 4: yellow cross ----------------------------------------------------
@@ -583,7 +626,7 @@ def fig_twist():
              "Yellow on the front: twice. Only that corner changes in the top layer", [
                  ("yellow on the right", "do it once", st1, M.TWIST, "(R' D' R D) ×2"),
                  ("yellow on the front", "do it twice", st2, M.TWIST + " " + M.TWIST, "(R' D' R D) ×2, twice")],
-             show, view="cube", s=28, track_fn=lambda st: (M.pos("UFR"),))
+             show, view="cube", s=28, track_fn=lambda st: (M.pos("UFR"),), front=True)
 
 
 def fig_twist_mess():
@@ -593,6 +636,7 @@ def fig_twist_mess():
     f.text(225, 30, "after a twist: don't panic", 17, True)
     f.text(225, 50, "the lower layers come back at the end", 13, cls="muted")
     cube(f, st, 225, 200, 42, hot={p for p in M.moved(st) if p[1] != 1})
+    f.text(225 - 1.5 * 42 * C30 - 20, 200 + 1.5 * 42 * 1.75, "front", 13, cls="muted")
     f.save("twist-mess.svg")
 
 
@@ -612,6 +656,7 @@ def fig_steps(cols, name):
         x, y = cell(i, 5, cols, 180, 220)
         f.text(x, y + 30, lb, 15, True)
         cube(f, st, x, y + 130, 26, show=sh)
+        f.text(x - 1.5 * 26 * C30 - 8, y + 130 + 1.5 * 26 * 1.75, "front", 12, cls="muted")
     f.save(name)
 
 
@@ -639,6 +684,7 @@ if __name__ == "__main__":
     fig_steps(2, "steps.svg")
     fig_steps(5, "steps-wide.svg")
     fig_cross_goal()
+    fig_goals()
     fig_cross_idea(2, "cross-idea.svg")
     fig_cross_idea(4, "cross-idea-wide.svg")
     fig_cross()
