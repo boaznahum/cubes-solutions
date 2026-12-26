@@ -39,5 +39,14 @@ const S = { U: ['UULB', 'UURB', 'UURF', 'UULF'], F: ['FULF', 'FURF', 'FDRF', 'FD
   }
   { const p = await site.page(), c = new Cube(SOLVED).turn("R L y R' side L'"), six = set(c, {}); errors.push(p.errors); six[3] = six[0]; await p.setInputFiles('#files', six.map(x => x.file)); await rest(p); await p.waitForTimeout(800); const t = await says(p); ok(/two red photos show the same/.test(t), `one face twice: ${t}`); await snap(p, 'twice');
     await p.locator('#thumbs button').nth(3).click(); await p.click('#remove'); ok(await says(p) === '1 more to go.', 'one removed: 1 more to go'); await p.context().close(); }
+  // "Which one is your Skewb?" with six to choose from, and "None of these". Real photos seldom fit more than one, so the answer of assemble.js is put in its place
+  for (const [name, w, h, he] of [['which', 390, 664, false], ['which, small, Hebrew', 320, 568, true]]) {
+    const c = new Cube(SOLVED).turn("R L' y R side L"), many = [c, ...['R', 'L', "R'", "L'", 'R L'].map(m => c.copy().turn(m))].map(x => x.colours), key = name.replace(/\W+/g, '-');
+    const p = await site.page('', look(w, h), p => p.route('**/src/assemble.js*', async t => { const a = await t.fetch(), body = (await a.text()).replace('export function assemble(', 'function _assemble(') + `\nexport const assemble = () => ({ cubes: ${JSON.stringify(many)}.map(x => new Cube(x)), unsures: [[], [], [], [], [], []] });`; await t.fulfill({ response: a, body }); })); errors.push(p.errors);
+    if (he) { await p.click('#lang'); await p.waitForTimeout(200); } await p.setInputFiles('#files', set(c, {}).map(x => x.file)); await rest(p); await p.waitForTimeout(900);
+    ok(await p.isVisible('#which') && await p.locator('#cubes button').count() === 6, `${name}: six Skewbs to choose from`); ok(await wide(p) && await p.evaluate(() => document.getElementById('whichNone').getBoundingClientRect().bottom <= innerHeight), `${name}: all of it on one screen, the buttons too`); await snap(p, key);
+    await p.click('#whichNone'); const text = await p.textContent('#none'); ok(he ? !/קוביי?ה|שכבה/.test(text) && /סקיוב/.test(text) : !/cube|layer/i.test(text) && /Skewb/.test(text), `${name}: "None of these" speaks of a Skewb`); ok(await wide(p), `${name}: "None of these" is not wider than the phone`); await snap(p, key + '-none');
+    await p.click('#noneBack'); await p.locator('#cubes button').nth(2).click(); await p.waitForTimeout(500); const got = await p.evaluate(() => decodeURIComponent(location.hash).split('=')[1]); ok(await p.isVisible('#check') && same([...got], new Cube(many[2])), `${name}: a tap on the third one opens the third one`);
+  }
   for (const e of errors) for (const x of e) ok(false, 'error in the page: ' + x); await site.close(); console.log(bad ? `${bad} wrong` : 'all right'); process.exit(bad ? 1 : 0);
 })().catch(e => { console.error(e.message.slice(0, 900)); process.exit(2); });

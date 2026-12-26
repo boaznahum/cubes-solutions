@@ -77,3 +77,11 @@ export function turnPage(lang, doc = document) {
   for (let n; (n = walk.nextNode());) { if (n.parentElement.closest('script, .hold, [data-own]')) continue; if (!first.has(n)) first.set(n, n.data); const t = first.get(n), key = t.trim(); if (UI[key]) n.data = t.replace(key, () => T(key)); }
   for (const e of doc.querySelectorAll('[aria-label]')) { if (!first.has(e)) first.set(e, e.getAttribute('aria-label')); e.setAttribute('aria-label', T(first.get(e))); }
 }
+
+/** The page "None of these" in the words of the Skewb: apps/shared/none.js says "cube" and "layer". */
+export const NONE = {
+  en: { more: 'More than one Skewb fits them.', title: 'None of these is your Skewb?',
+    say: hold => [['Hold it as in the pictures', ` and look once more: ${hold}.`], ['Was anything turned', ' between the photos, or after them? Take all six again.'], ['Still none?', " Then a piece is in a wrong place. The Skewb can't be solved until that is put right."]] },
+  he: { more: 'יותר מסקיוב אחד מתאים להן.', title: 'אף אחד מהם לא הסקיוב שלכם?', none: 'אף אחד מהם',
+    say: hold => [['החזיקו אותו כמו בתמונות שעל המסך', ` והסתכלו שוב: ${hold}.`], ['סובבתם משהו', ' בין התמונות, או אחריהן? צלמו שוב את כל השש.'], ['עדיין אף אחד?', ' אז יש חלק במקום לא נכון. אי אפשר לפתור את הסקיוב עד שמתקנים את זה.']] },
+};

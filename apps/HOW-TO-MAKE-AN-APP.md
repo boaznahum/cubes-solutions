@@ -168,7 +168,7 @@ The older files on that branch (`APP-INBOX.md`, `STEP2-INBOX.md`, `VIDEO-INBOX.m
 | "I'm lost", "Start again", "New cube" at the top | yes | yes | yes |
 | **The version number at the top,** small and gray, x.y; a new one with every push (section 8) (#97, #98, #99) | yes | yes | yes |
 | The version stands in the first line, beside text that is there anyway; no line and no height of its own on a phone (#127) | yes | yes | yes |
-| A menu at the top left, in place of "← The guide": the guide, all apps (the page `apps/`, #159), release notes, about. Release notes: the current version, then each version, its features and fixes in one line at most; every new version adds its line (#135, #136, #137); shared code (#141): `apps/shared/menu.js`, and each app's texts in `src/notes.js` | yes | yes | todo: #141 |
+| A menu at the top left, in place of "← The guide": the guide, all apps (the page `apps/`, #159), release notes, about. Release notes: the current version, then each version, its features and fixes in one line at most; every new version adds its line (#135, #136, #137); "About" begins with "Made by Boaz Nahum and Claude" (Boaz, 2026-12-26: "Give me credit", "Boaz and Claude", #161); shared code (#141): `apps/shared/menu.js`, and each app's texts in `src/notes.js` | yes | yes | todo: #141 |
 | The line at the top says which step it is, and is never cut on a phone (#28) | yes | yes | yes |
 | Orange outline on the piece that moves, from the first turn to the last; every piece that changes places has one (#3) | yes | yes | yes |
 | Cyan outline on the place; it stays during the moves and goes with the turns that carry it (#9, #75) | yes | yes | yes |
@@ -182,7 +182,7 @@ The older files on that branch (`APP-INBOX.md`, `STEP2-INBOX.md`, `VIDEO-INBOX.m
 | **Voice off: the text rolls by itself,** like the credits of a film: a fixed place, the new sentence comes in at the bottom and pushes the older ones up; Next and ">>" work at any moment (#94, #95, #96) | yes | yes | yes |
 | Voice off: Next before the turn of a page is seen shows that turn first, at once and at the usual speed, then the next page; a second tap goes on (#157, #158) | #157 | yes | yes |
 | **The pace is in one place,** no fixed numbers in the code: the time for a sentence and a letter, the pauses, the speed of a turn and of ">>". The app only says "say this and wait"; with voice that is the end of the clip, without it a time from there. The reader chooses slow, normal or fast when the voice is off (#94, #95, #96) | yes | yes | yes |
-| A cube drawn as in the realistic pictures, with floating hidden faces (#78) | yes | yes | yes |
+| A cube drawn as in the realistic pictures, with floating hidden faces (#78, #160) | yes | yes | #160 |
 | A phone that takes the WebGL picture away in the background gets the cube again (#100) | yes | yes | yes |
 | A phone without WebGL still gets a cube, drawn flat | no: Boaz, 2026-12-26, #121 | yes | no: as in the 3x3 app, #121 |
 | **The voice** | | | |
@@ -308,7 +308,7 @@ One job for each file, no build step, no library: plain ES modules that the brow
 | `assemble.js` | six faces, any order, any way round -> one cube, or a clear reason why not. The light and the colours: `apps/shared/light.js` | the pieces change |
 | `guide.js` | the solution -> steps. **Every sentence is in `SAY`** | new sentences, same shape |
 | `draw.js` | the drawn cube, the floating hidden faces, outlines that fade, flash and turn with their layer | the size changes |
-| `voice.js` | recorded clips, one after the other | the same |
+| `voice.js` | how this cube's moves are spoken, for the list of clips. The voice itself is shared: `apps/shared/voice.js` | the moves |
 | `render.js`, `arrows.js` | the realistic cube (WebGL), the purple arrows | the size changes |
 | `words.js`, `he.js` | every text in the reader's language | new sentences |
 | `pace.js`, `version.js`, `notes.js` | all times (section 5), the version (section 8), what the menu says: the release notes and "about" | the same names |
@@ -363,7 +363,7 @@ Every line here was a comment of his. Start with them instead of learning them a
 ### Without the voice (#94, #95)
 
 - **One door for waiting:** the guiding only says "say this and wait" (`voice.say`). With the voice that is the clip's end; without the voice, or without a clip, a time from `src/pace.js`. Turned off or on in the middle: it goes on from the sentence that is there.
-- **All times stand in `src/pace.js`, nowhere else.** One number changed there is changed for every reader. The names are the same in all apps:
+- **All times stand in `apps/shared/pace.js`, and in `src/pace.js` only the ones that are other in this app; nowhere else.** One number changed there is changed for every reader. The names are the same in all apps:
 
 | Name | What | 3x3 app |
 | --- | --- | --- |
@@ -435,7 +435,6 @@ Every issue of every app is named on this page; the check says which one is miss
 
 | Issue | What it was | What to do from the start |
 | --- | --- | --- |
-| #146 to #152 | The Skewb app: the whole, and its stages | One issue for each stage; nothing on the site before Boaz has seen it |
 | #1 | "The white layer", but it was at the bottom | We said the place ("the top layer, the white one"); Boaz meant the role: "the first layer, the white one". The names of the layers are in one place in the code. A sentence must be true for every cube and every start |
 | #2, #3, #14 | The reader didn't see what a turn is for | Arrows only before the first turn. An arrow ends where the sentence says: the one for `y'` first pointed the wrong way, and only Boaz saw it. A test now compares each arrow with the turn. Its colour must not be one that the guide's cases use |
 | #4 | "I lost the ability to switch language" | A phone that saw the button once must always have it, whatever address it opens |
@@ -464,6 +463,7 @@ Every issue of every app is named on this page; the check says which one is miss
 | #36, again | ⏮ passed over a part, only when the cube began with another colour and the way was changed | Tests started from ready cubes that all begin with white. Try those that begin with another colour too (`test/ways.mjs` of the 3x3 app) |
 | #45, #47 | Right after an update the buttons were gone: the new page came with the old style | The newest files are asked for, but GitHub itself may still send the old one. Test every push with old and new files mixed, light and dark |
 | #46, #48 | Another cube took the place of the last one, without a word | What the reader has begun is never thrown away by starting something else |
+| #146 to #152, #160 | The Skewb app: the whole, its stages, and its real look | One issue for each stage; on the site since 1.4, with the flag "Under construction" |
 | #157, #158 | "There is no motion at all": with the voice off, a tap on Next before the turn went to the next page, and the turn was never seen (first seen in the Skewb app; all three had it) | Next plays the turn first, always. The test taps early and fast, and looks at the pictures in the middle of a turn, not only at the start and the end |
 | #61, #62 | After choosing photos the page looked stuck: "Reading photo 2 of 6" slid below the screen as the pictures came, and so did the error at the end | While the app works, something in view must say so, from the first moment to the last. Test what is inside the screen, not only what is on the page, with a slow phone and six real photos |
 | #69, #70, #71 | "Back to the photos" led to six good photos and no way forward; and it jumped over "Which one is your cube?" | Every page has a way forward and a way back. "Back" goes one page back, never over a question; "Go on" on the photos goes forward again without analyzing, when nothing was changed |

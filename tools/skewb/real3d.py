@@ -22,6 +22,7 @@ import model as M  # noqa: E402
 PLASTIC = {"yellow": "#f1e806", "white": "#f0eee7", "blue": "#4fa3d2", "green": "#74cc1c", "red": "#cb1c34",
            "orange": "#f56c08", "grey": "#a9a7a1"}
 COLOUR = dict(zip((M.U, M.D, M.F, M.B, M.R_, M.L_), ("yellow", "white", "blue", "green", "red", "orange")))
+FACE_OF = {c: n for n, c in COLOUR.items()}
 INSIDE = "#17171a"
 SEAM = 0.003              # from the cut to the field: half a seam
 TIP = 0.20                # radius of a centre's four round ends
@@ -86,8 +87,9 @@ def field(place):
     return outline(poly, radii), rim, (ax, i, j)
 
 
-def tile(place, mat):
-    """One coloured field: its flat face, the round edges, and the walls that run to the middle of the Skewb."""
+def tile(place, mat, inward=False):
+    """One coloured field: its flat face, the round edges, and the walls that run to the middle of the Skewb.
+    inward: a thin field that looks to the middle of the Skewb, for a floating face that is seen through it."""
     ring, rim, (ax, i, j) = field(place)
     sign = place[1][ax]
     levels = 6
@@ -95,7 +97,7 @@ def tile(place, mat):
 
     def put(x, y, z):
         v = [0, 0, 0]
-        v[ax], v[i], v[j] = sign * z, x, y
+        v[ax], v[i], v[j] = sign * (2 - z if inward else z), x, y
         verts.append(turned(v))
     for k in range(levels + 1):
         for x, y, nx, ny, e, f, part in ring:
@@ -109,7 +111,11 @@ def tile(place, mat):
             put(x - inset * nx, y - inset * ny, z)
     n = len(ring)
     last = verts[-n:]
-    verts += [v * DEEP for v in last]
+    if inward:
+        back = turned([0.05 * c for c in place[1]])
+        verts += [v + back for v in last]
+    else:
+        verts += [v * DEEP for v in last]
     faces.append(list(range(n)))
     for k in range(levels + 1):
         for q in range(n):
@@ -126,7 +132,7 @@ def tile(place, mat):
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
     if bm.faces.active is None:
         bm.faces.ensure_lookup_table()
-    if bm.faces[0].normal.dot(turned(place[1])) < 0:
+    if bm.faces[0].normal.dot(turned(place[1])) * (-1 if inward else 1) < 0:
         bmesh.ops.reverse_faces(bm, faces=bm.faces)
     bm.to_mesh(me)
     bm.free()
@@ -160,6 +166,13 @@ def build(state, grey=(), corner=None, angle=0.0):
         if corner and sum(a * b for a, b in zip(piece, corner)) > 0:
             for o in made:
                 o.matrix_world = spin @ o.matrix_world
+
+
+def build_face(n, colours):
+    """The five fields of the face n, seen from the inside of the Skewb; colours in the order of model.PLACES."""
+    mats = {c: material(c, h) for c, h in PLASTIC.items()}
+    for p, c in zip([p for p in M.PLACES if p[1] == n], colours):
+        tile(p, mats[c], inward=True)
 
 
 def aim(o, at=(0, 0, 0)):

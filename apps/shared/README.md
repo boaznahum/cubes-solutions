@@ -7,8 +7,10 @@ One copy of what every app needs. Only the session "Cube infra" changes it. The 
 | `net.js` | one photo -> where the face is, the colour of its squares, and which squares are one long tile | the size (or the fields of the face), how thick the lines are, a finder for faces without black lines |
 | `shape.js` | a square seen from the side: its corners, points on it | nothing |
 | `light.js` | the colours of six photos: which photo has which centre, in which light; and how far each square is from each colour, also with a lamp's reflection on it | the size (or how many fields, and which is the centre), the six colours |
-| `menu.js` | the menu at the start of the first line: the guide, all apps (`apps/index.html`, #159), the release notes, about (#141); its words, English and Hebrew, its looks, and Back closes it; the guiding waits behind it | the version, `hold(on)`, its own Pause, and `NOTES` and `ABOUT` from the app's `src/notes.js` |
-| `none.js` | "Which one is your cube?": the line "Your photos are read", the button "None of these" and the page behind it (#145); it makes the pictures fit on the screen | its `screen`, how to hold the cube now, new photos |
+| `menu.js` | the menu at the start of the first line: the guide, all apps (`apps/index.html`, #159), the release notes, about (#141); "About" names the makers and has the contact line (#161); its words, English and Hebrew, its looks, and Back closes it; the guiding waits behind it | the version, `hold(on)`, its own Pause, and `NOTES` and `ABOUT` from the app's `src/notes.js` |
+| `none.js` | "Which one is your cube?": the line "Your photos are read", the button "None of these" and the page behind it (#145); it makes the pictures fit on the screen | its `screen`, how to hold the cube now, new photos; `words` if the puzzle isn't called a cube |
+| `voice.js` | the recorded voice: one sentence after the other, on or off in the middle, and the time to read it where there is no clip | what to do with each sentence, `voice.time`, `voice.speed`, `voice.held`, and `voice.key` if the clips are listed by other words |
+| `pace.js` | all times of the guiding | only the times that are other in this app: `pace({ outline: 2000 })` in its `src/pace.js` |
 | `assign.js` | every piece has one place: the cheapest way | the costs |
 
 ## How an app loads it
@@ -31,7 +33,8 @@ export const { findFace, readFace } = reader({ n: 4, around: 9, spot: .23, edge:
 - **Another face than a grid of squares** (a Skewb: a diamond and four triangles): in place of `n` the app gives `fields`, the middle of each field, and `dark`, the places of black lines with the fields beside them, all from 0 to 1 across and down the face. Then `spot` and `points` are parts of the whole face, not of one square. `colourReader({ fields: 5, centre: 0, plain, middle })`: how many fields, and which one is the centre. The example is `test/fields.mjs`. The outline of the face must still be a square.
 - **Which face is it?** The reader only says which photo has which colour in its middle. What that means, the app decides: on a Skewb the centres change places, so its corners must tell.
 - **The menu:** `menu({ version: VERSION, notes: NOTES, ...ABOUT, hold })` in `src/app.js`, a `src/notes.js` like the 3x3's, and in `index.html` the button `#menuBtn` beside `#version` in `.crumb > .home`, with its one line of looks. The language is that of `<html lang>`.
-- **Not shared yet:** voice and pace, drawing, "My cubes", buttons. Until then copy them from the 3x3 app, with the same file names and ids.
+- **The voice:** `import { LOADING, Voice } from '../../shared/voice.js'` in `src/app.js`, and `src/pace.js` like the 3x3's. How the moves of a cube are spoken stays in the app: `src/voice.js`, for `build/voice_list.mjs`.
+- **Not shared yet:** the rolling text and the buttons for the pace, drawing, "My cubes", buttons. Until then copy them from the 3x3 app, with the same file names and ids.
 
 **What stays in the app:** putting the pieces together (`src/assemble.js`), because each cube has its own pieces, and what the reader is told.
 

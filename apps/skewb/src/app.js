@@ -12,7 +12,7 @@ import { LOADING, Voice } from './voice.js';
 import { PACE, timeFor } from './pace.js';
 import { about, packed, ready } from './bank.js';
 import { keepLasting, openLasting } from './lasting.js';
-import { T, page as words, turnPage } from './words.js';
+import { NONE, T, page as words, turnPage } from './words.js';
 import { menu } from '../../shared/menu.js';
 import { none } from '../../shared/none.js';
 import { ABOUT, NOTES } from './notes.js';
@@ -93,7 +93,7 @@ async function look() {
   const only = {}; forth(r.cubes.length === 1 ? () => check(r.cubes[0], r.unsures[0], null, only) : which(r.cubes, r.unsures)); onward();
 }
 /** The photos fit more than one Skewb: the reader chooses, the app never does (issue 58). Each is shown whole, the likeliest first. */
-const MOST = 6, fitting = none({ screen: name => screen(name), hold: () => T('the white centre at the bottom'), fresh: () => newPhotos() });
+const MOST = 6, fitting = none({ screen: name => screen(name), hold: () => T('the white centre at the bottom'), fresh: () => newPhotos(), words: NONE });
 function which(cubes, hard) {
   const all = cubes.slice(0, MOST).map((c, i) => ({ c: held(c), hard: hard[i], note: {}, own: c }));
   return function ask() {
