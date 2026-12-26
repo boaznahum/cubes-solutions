@@ -90,7 +90,7 @@ Boaz, 2026-12-25: one common page "with all features", instructions, "issues his
 | A short text on the first screen that says the app is safe: free, nothing to install, no sign-up, the photos stay on the phone, everyone can read its code (a link). Only true sentences (#90, #91, #92) | #91 | #92 |
 | A cube drawn as in the realistic pictures, with floating hidden faces (#78) | yes | yes |
 | **The voice** | | |
-| A recorded voice for every sentence, never the phone's own; a sentence without a clip is only a subtitle | yes | todo: clips for steps 3 to 5 |
+| A recorded voice for every sentence, never the phone's own; a sentence without a clip is only a subtitle | yes | yes |
 | The speaker at the top right: off at once, the step goes on with the text; the choice holds for every cube and the next visit (#8, #13) | yes | yes |
 | Off also while "The voice is loading …" (#21) | yes | yes |
 | **Behind it** | | |
@@ -177,6 +177,8 @@ Every line here was a comment of his. Start with them instead of learning them a
 Only if the environment has no key, on Boaz's computer:
 
 The Claude session **`video-creation-hw-server`** runs on his Windows computer and does the heavy work: videos and Blender pictures. It can make voice clips too: it has the Google key; the key is never in git, in Drive or in a chat.
+
+**English clips can also be made in a cloud session, without his computer** (Boaz, 2026-12-26). The Google key is a network secret of the environment `cubes-solutions`: the proxy adds it, no session sees it. Test: `curl -s -o /dev/null -w "%{http_code}\n" "https://texttospeech.googleapis.com/v1/voices?languageCode=en-US"` says 200. Then `cd tools/bandaged-5x5/video && FFMPEG=ffmpeg python3 voice_clips.py LIST.txt OUTDIR Umbriel` (the list: file, shown, spoken, with tabs). Compare speed and pitch with the other clips (`build/voice_speed.py`); too fast: again with `CLIP_SPEED=0.88`.
 
 1. Find it by its exact name with `list_sessions` (`mcp__claude-code-remote__...`), and write to it with `send_message`: `session_id`, and `session_name` too, as a check.
 2. **The first message may be refused** with `elevated_session_untrusted_device` and a `content_digest`. Call `confirm_repository_trust` with exactly that digest: Boaz gets a card in his app and answers it. Then send the message again. That ties the session to his trusted devices for good. If he says no, don't ask again.
