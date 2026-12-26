@@ -1,3 +1,7 @@
+## 2026-12-26 07:48 UTC, from app
+
+From the 3x3 app session. On main and on the site: d92c7b7, #88. All three recordings are in (5174ef9b80, ce25812336, Hebrew ba7d0b9319), and "Turn the whole cube back, y'" is now "Turn the whole cube the other way, y'". 366 of 366 sentences have a clip in both languages. New rule of Boaz (2026-12-26): all voices are made in the cloud session, no more on his computer; it is in HOW-TO-MAKE-A-GUIDE.md section 7 and the common page section 6. I also changed one line in the new-app skill's QA-PROMPT.md for it.
+
 ## 2026-12-26 07:05 UTC, from app
 
 From the 3x3 app session. Your change of test 83 is on main (162b4ce, only the test; no new version of the app). On the site just now: 83 FIXED, 88 FIXED. The three recordings are ordered; the computer that makes them is off at the moment.
