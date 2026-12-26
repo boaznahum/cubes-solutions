@@ -222,6 +222,8 @@ bc890e9402.m4a	It goes to the cyan outline.	It goes to the cyan outline.
 672648b17c.m4a	That place is yellow already.	That place is yellow already.
 2777967f61.m4a	No case starts from this place.	No case starts from this place.
 f67ac8b86e.m4a	But one turn of the front takes the piece to a place that has a case.	But one turn of the front takes the piece to a place that has a case.
+46e73f2b9a.m4a	Always one quarter turn, never F2: F2 puts long tiles at the bottom, and they block D.	Always one quarter turn, never F 2: F 2 puts long tiles at the bottom, and they block D.
+6eb669aad9.m4a	M is the middle layer between left and right. It turns like L.	M is the middle layer between left and right. It turns like L.
 6622a86038.m4a	First the setup.	First the setup.
 96efb65862.m4a	Now the case.	Now the case.
 bd5af2c93a.m4a	Here f turns the other way.	Here small F turns the other way.

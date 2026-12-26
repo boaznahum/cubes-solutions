@@ -7,7 +7,7 @@
 <meta name="description" content="Photograph your bandaged 5x5 and be guided from a full scramble to the solved cube, move by move, with voice and pictures.">
 <link rel="icon" href="../../guides/bandaged-5x5/img/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../guides/assets/style.css">
-<link rel="stylesheet" href="app.css?v=93cc5f52">
+<link rel="stylesheet" href="app.css?v=63ee5b83">
 <script>
 // Hebrew is known before anything is drawn. The button עברית / English changes it, and the choice is kept; ?lang=he opens the page in Hebrew
 { let l = new URLSearchParams(location.search).get('lang'); try { l = l || localStorage.getItem('bandaged-step2-lang'); } catch { /* private window */ } if (l === 'he') { document.documentElement.lang = 'he'; document.documentElement.dir = 'rtl'; } }
@@ -25,6 +25,7 @@
     <div id="ways">
       <label id="camera"><input type="file" id="shot" accept="image/*" capture="environment" aria-label="Take a photo"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5a2 2 0 0 1 2-2h2.6L9 4h6l1.4 2.5H19a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM12 9a3.7 3.7 0 1 1 0 7.4A3.7 3.7 0 0 1 12 9"/></svg><span>Camera</span></label>
       <label><input type="file" id="files" accept="image/*" multiple aria-label="Add photos"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM3.5 17.5l5-5.5 4 4 3-2.8 5 4.6M15.5 7.4a1.3 1.3 0 1 1 0 2.6 1.3 1.3 0 0 1 0-2.6"/></svg><span>Gallery</span></label>
+      <button id="scramble" aria-label="Scramble a cube"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h3.5c5 0 6 10 11 10H21M3 17h3.5c1.8 0 3-1.3 4-3M13.6 9.8c1-1.6 2.2-2.8 3.9-2.8H21M18 4l3 3-3 3M18 14l3 3-3 3"/></svg><span>Scramble</span></button>
       <button id="choose" aria-label="Choose a ready cube"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg><span>Ready cube</span></button>
     </div>
     <button id="mine">My cubes</button>
@@ -46,6 +47,15 @@
     <p>Real cubes. The numbers are the cases of the guide that each one needs. Blue and grey cases are the harder ones.</p>
     <div id="list"></div>
     <div class="row"><button id="bankBack">Back to the photos</button></div>
+  </section>
+
+  <section id="mix" hidden>
+    <h2>Scramble a cube</h2>
+    <p>With a solved cube in your hand: yellow face on top, blue face in front. Do these moves. Rw = the two right layers together.</p>
+    <p id="mixMoves"></p>
+    <canvas id="mixCube" class="cube" role="img" aria-label="The scrambled cube, the hidden faces next to it"></canvas>
+    <p>Now it looks like this. No cube in your hand? Just start and watch.</p>
+    <div class="row"><button id="mixBack">Back</button><button id="mixNew">Another</button><button id="mixGo" class="go">Start</button></div>
   </section>
 
   <section id="corners" hidden>
