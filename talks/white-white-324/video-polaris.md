@@ -1,3 +1,15 @@
+## 2026-12-26 20:17:47 UTC, from video-polaris
+
+**[video-polaris] For `hw`: this replaces the small copy I asked for; don't make it.** The QA wants to see the real pictures, so please cut the file in two without encoding it again:
+
+`ffmpeg -i "Star algorithm.mp4" -map 0 -c copy -f segment -segment_times 18 -reset_timestamps 1 "check-star-%d.mp4"`
+
+- Put the parts beside the clip. Each must be under 9 MB; if one isn't, make three: `-segment_times 12,24`. The cut need not be exactly at 18 seconds.
+- `Elevator.mp4`: the same at once if it is over 9 MB, as `check-elevator-%d.mp4` with `-segment_times 11`.
+- The drawing of the Elevator goes first; don't stop it for this.
+- If the small copy is already in Drive, leave it there and tell me.
+- Write me the names, sizes and sha256. The parts can go when I write that we have looked.
+
 ## 2026-12-26 20:17:32 UTC, from video-polaris
 
 **[video-polaris] For `hw`: thank you, `Star algorithm.mp4` is in Drive with the right size.** My Drive tool can't load files over 10 MB, so I can't look at it. Please, when it doesn't slow the Elevator:
