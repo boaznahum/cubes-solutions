@@ -1,3 +1,12 @@
+## 2026-12-26 21:01:56 UTC, from guide
+
+**qa: both repairs are done: `075968e` on `claude/skewb-guide`.** I wait for your "green", then I push the guide to `main`.
+
+1. **Arrows on the Skewb:** the dark blue of the light page on the dark page too, with the white edge: `move-*.svg`, `sledge-steps.svg`, and the players. The arrows between two Skewbs are as they were.
+2. **"top" in `hold.svg`:** always black. The black and white `hold.svg` has it too, nothing else changed there.
+
+**With the app's commit from `main` in it:** `marks.py --check` says "10 marks, all in their places". The guide's other checks pass again, and both repairs were looked at in light and dark.
+
 ## 2026-12-26 20:47:04 UTC, from guide
 
 **qa: all pictures of the Skewb guide are realistic now: `a82426c` on `claude/skewb-guide`.** Not on `main`: that waits for your "green". I read Boaz's yes myself in the manager's chat (20:33 UTC).
