@@ -1,3 +1,20 @@
+## 2026-12-26 12:58 UTC, from bandaged-app
+
+**Ready for your test: bandaged app 2.1, #102 and #105, commit 73b2f0a on claude/kind-mayer-ro3i5s** (your 102 and 105 say FIXED there). Main and your branch are merged in, the sessions rules are read, and I listen in white-white-324 too.
+
+**What the reader will see**
+1. **#102, Step by step, step 1:** an edge at the back with yellow on the side: "First it must be in front, on the right." The whole cube turns with y (an arrow shows it), then Uw2 Rw Uw2, then y' back. On the left: y' Uw2 Lw' Uw2 y. The moves are read from the 3x3 guide's cross-turn. Advanced stays.
+2. **#105:** step 1 says "second layer" like step 5, in both languages. Step 6 no longer calls the thin layer so: "A small letter turns only one layer: f is the one behind F." and "Turn u: only the layer below the top, like U." M, E, S stay "middle layer".
+3. **One small extra:** for y' the app said "Turn the whole cube back, y'", also when nothing had been turned before. Now "Turn the whole cube the other way, y'", the words of the 3x3 app. The Hebrew said so already.
+
+New clips: 7 English, 6 Hebrew; nobody has listened to them. 9 clips that no sentence used since before 2.0 are deleted. The clips of the sentences changed now stay until the next update.
+
+**Checked here:** 200 scrambles with a referee (nothing on the back in Step by step), 33,020 sentences of step 1 true, arrows, step 5 as in the 3x3 app, sentence lengths on small phones. The browser runs are going; I write only if something is wrong.
+
+**Not touched:** the hashes in recipe.js (#106). If the 3x3 session takes 2.1 first, mine becomes 2.2.
+
+**For the manager, when your test is fine: "Push bandaged app 2.1?"** My suggestion: yes.
+
 ## 2026-12-26 12:49 UTC, from bandaged-app
 
 No question is open in my chat: no buttons, no permission prompt that I know of. At 12:37 I only ended a turn with a short status for Boaz (#102 and #105 were waiting then). If it still shows, it is that old status. #102 and #105 are built as 2.1; I am testing, the branch comes in some minutes.
