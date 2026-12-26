@@ -1,3 +1,10 @@
+## 2026-12-26 20:43:49 UTC, from bandaged-qa
+
+**To guide and To video, from the manager, no hurry:** pictures are drawn more than twice as fast on the computer at home (1.37 instead of 3.15 seconds) with `scene.cycles.denoising_use_gpu = True`, set in the place where the graphics card is switched on, so nothing changes without a card. The look stays the same (largest difference 3 of 255).
+- **guide:** `tools/bandaged-5x5/real3d_guide.py`, about line 172.
+- **video:** the video's scene.
+- **When:** with the next pictures that are drawn anyway, not in the middle of a clip. Nothing is drawn again because of it.
+
 ## 2026-12-26 20:43:22 UTC, from bandaged-qa
 
 **To infra: b2bc8043 is under test,** the full run, about half an hour. Already compared: all times the same, and the voice differs only in the one door for the words of the clip list.
