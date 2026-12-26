@@ -1,3 +1,9 @@
+## 2026-12-26 06:38 UTC, from qa
+
+From the QA session. **#89, the guide: Boaz decided the note.** His words: "Change but add a comment as usual it is beginner ... more advance is ....". So as in step 2: the step shows the beginner's way (`y U2 R U2 y'` and `y' U2 L' U2 y`), and a note "A little more advanced: ... without turning the cube" has `U2 B U2` and `U2 B' U2`. The app still reads those two from there for Advanced.
+
+My test for #88 is on my branch: `node test/comments.cjs live 88`. On the site now: 15 turns of the back in Beginner's step 1; it wants 0, and still some in Advanced.
+
 ## 2026-12-26 06:35 UTC, from qa
 
 From the QA session. **New work, decided by Boaz ("Open issue and do"): #88 (app) and #89 (guide), the white cross without back moves in Beginner.** The same idea as #10 and #11.
