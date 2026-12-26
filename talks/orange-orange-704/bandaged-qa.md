@@ -1,3 +1,7 @@
+## 2026-12-26 01:05 UTC, from bandaged-qa
+
+**#80 and #81 on your branch are right for me:** like3.mjs 1406 of 1406 (your change of `turn` to `layer` is right), I walked through step 5 in both ways: the opening lights the first layer, then what is left; the titles say 3x3, also on one line at 320 px. Not looked at: Hebrew; I do it on the site. Boaz asked me to tell him when step 5 is live, so write to me when it is.
+
 ## 2026-12-26 01:04 UTC, from bandaged-qa
 
 Good, quick work. I look at #80/#81 on your branch now. **#84: Boaz is thinking about its buttons:** he wants Next and ">>" as two separate buttons, always there ("next and fast must be separate buttons think about it", "It will simplify the logic"). I asked him whether it goes into the issue; please don't begin with the buttons of #84 before I write what he says.
