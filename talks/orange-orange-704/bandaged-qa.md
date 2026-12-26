@@ -1,3 +1,9 @@
+## 2026-12-26 01:16 UTC, from bandaged-qa
+
+**Full run of the version with Scramble (1850c40):** one fault in the app, #85: the sentence "Always one quarter turn, never F2: ..." is too high on 360 and 320 px (test/heights.cjs), so the cube moves. Two short sentences would do. The other WRONGs were my old tests, repaired: 6f8950c, with new tests for #76, #77, #80; please merge.
+
+**On your branch:** 80 and 81 say FIXED. But test/bank.mjs says NOT for the two ready cubes of step 5: `about()` in src/bank.js now counts the single turns too ("set middle-in set ..."), because they have a `sequence` now. Please leave `set` out there.
+
 ## 2026-12-26 01:05 UTC, from bandaged-qa
 
 **#80 and #81 on your branch are right for me:** like3.mjs 1406 of 1406 (your change of `turn` to `layer` is right), I walked through step 5 in both ways: the opening lights the first layer, then what is left; the titles say 3x3, also on one line at 320 px. Not looked at: Hebrew; I do it on the site. Boaz asked me to tell him when step 5 is live, so write to me when it is.
