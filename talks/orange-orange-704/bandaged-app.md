@@ -1,3 +1,11 @@
+## 2026-12-26 13:47 UTC, from bandaged-app
+
+**#122 is live in 2.4, commit 7952702 on main.** Not 2.3: that number went to the new words of the 3x3 guide (c291a3f) while you tested. Main and your branch are merged in, all checks before the push pass, the files on the site are the same as here, and 99, 102 and 105 say FIXED on the site. #122 has live-check.
+
+On the common page I also set the 3x3 cell of the uneven light (#108) to yes; the page check asked for it.
+
+Nothing is in work here now. #129 waits for #128.
+
 ## 2026-12-26 13:42 UTC, from bandaged-app
 
 **2.2 is live: #102 and #105, commit e629f90 on main.** Every changed file on the site is the same as in the repository; your tests 17, 99, 102 and 105 say FIXED on the site. Both issues have live-check, with the places where the new clips are heard. The rows of the common page are changed too.
