@@ -3,7 +3,7 @@
 import { PACE } from './pace.js';
 import { T } from './words.js';
 import { arrow, drawn } from './arrows.js';
-import { PLACES, movedTo, spec, squares, whole } from './cube.js';
+import { PLACES, inTurn, movedTo, placeOf, spec, squares, whole } from './cube.js';
 import { floating, onPicture, scene, solid } from './render.js';
 export { movedTo };
 /** The first n points of an arrow that grows. */
@@ -17,6 +17,8 @@ const big = new Map(), again = () => { if (!document.hidden) for (const [el, d] 
 const listen = () => { document.addEventListener('picturelost', again); document.addEventListener('visibilitychange', again); addEventListener('pageshow', again); };      // with the first one: guide.js is also used without a page
 const NAMED = [['left', [-2.13, 1.86]], ['back', [2.42, 2.3]], ['front', [-1.02, -1.62]], ['right', [1.3, -1.36]], ['bottom', [1.3, -3.2]]];
 
+/** 1 as a turn begins and ends, 0 in the middle. */
+const ends = f => Math.max(0, Math.min(1, Math.abs(f - .5) * 4 - 1));
 export class Drawing {
   /** small: only the Skewb, without the hidden faces (the pictures in the list) */
   constructor(canvas, small = false) { this.el = canvas; this.g = canvas.getContext('2d'); this.run = 0; this.small = small; this.matters = null; this.arrows = []; if (!small) { listen(); big.set(canvas, this); } }
@@ -38,15 +40,19 @@ export class Drawing {
     const layer = (draw, alpha) => { S.start(w, h, this.s, this.ox, this.oy); draw(); g.save(); g.globalAlpha = alpha; g.drawImage(S.el, 0, 0, w, h, 0, 0, w, h); g.restore(); };
     g.clearRect(0, 0, w, h);
     // the floating faces don't turn: they go as a turn begins and come with their new colours as it ends, so that no old colour stands beside a Skewb that has turned
-    const { part = 0, next, then } = turning || {}, come = part > .5, there = turning ? Math.max(0, Math.abs(part - .5) * 4 - 1) : 1;
+    const { part = 0, next, then, more } = turning || {}, come = part > .5, there = turning ? (come ? !more() : !this.away) * ends(part) : +!this.away;      // in a row of turns they stay away until the last one
     if (!this.small && there) layer(() => (come ? floating(S, colours(next), order(then)) : floating(S, shown, M)), there);
     layer(() => solid(S, shown, M, turning), 1);
     if (this.small) return;
     if (!turning) for (const a of this.arrows) arrow(g, a.pts.map(p => this.at(p)), this.s * .62, a);
     g.fillStyle = matchMedia('(prefers-color-scheme: dark)').matches ? '#b9b7ae' : '#6b6a64'; g.font = `${.215 * this.s}px system-ui, sans-serif`; g.textAlign = 'center';
-    for (const [t, p] of NAMED) g.fillText(T(t), ...this.at(p));
+    for (const [t, p] of NAMED) { g.globalAlpha = ['left', 'back', 'bottom'].includes(t) ? there : 1; g.fillText(T(t), ...this.at(p)); }      // the name of a hidden face goes and comes with it
+    g.globalAlpha = 1;
   }
-  stop() { this.run++; }
+  stop() { this.run++; this.away = false; }
+  /** The page waits between two turns of a row: the hidden faces come back. */
+  rest() { if (this.away && !this.last[2]) { this.away = false; this.show(...this.last); } }
+  away = false;                                                       // the hidden faces are away, between two turns of a row
   rate = 1;                                                           // 3: everything that moves goes three times as fast, also what has begun (pace.js)
   /** How much of ms is over, 0 to 1. */
   clock(ms) { let f = 0, t = performance.now(); return () => { const now = performance.now(); f = Math.min(1, f + (now - t) * this.rate / ms); t = now; return f; }; }
@@ -73,20 +79,21 @@ export class Drawing {
     }
     return true;
   }
-  /** Plays moves one after the other from `cube`; the outlines go as in carried(). Resolves true when it reached the end. */
-  async play(cube, moves, marks = []) {
+  /** Plays moves one after the other from `cube`; the outlines go as in carried(), and one of a place fades while the place is empty. follows(): another turn comes right after these. Resolves true when it reached the end. */
+  async play(cube, moves, marks = [], follows = () => false) {
     const run = ++this.run;
     let c = cube.copy();
-    for (const m of moves) {
+    for (const [i, m] of moves.entries()) {
+      const more = () => i < moves.length - 1 || follows();
       const move = spec(m), next = c.copy().turn(m), then = carried(marks, m), over = this.clock(m === 'y2' ? PACE.halfTurn : whole(m) ? PACE.wholeTurn : PACE.turn);
       while (true) {
         const f = over();
         if (run !== this.run) return false;
-        this.show(c, marks.map(x => (goes(x, m) ? x : { ...x, still: true })), { move, f: f * f * (3 - 2 * f), part: f, next, then });
+        this.show(c, marks.map(x => (goes(x, m) ? x : { ...x, still: true, ...(inTurn(move, placeOf(squares(x.at)[0])) ? { alpha: ends(f) } : {}) })), { move, f: f * f * (3 - 2 * f), part: f, next, then, more });
         if (f === 1) break;
         await frameTime();
       }
-      c = next; marks = then;
+      c = next; marks = then; this.away = more();
       this.show(c, marks);
       await new Promise(r => setTimeout(r, PACE.afterTurn / this.rate));
       if (run !== this.run) return false;

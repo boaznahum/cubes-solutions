@@ -227,7 +227,7 @@ let rush = false;
 function hurry(on) { rush = on; quiet(); }
 const runOn = () => go(at + 1, 0, !starts(parts, steps, at + 1));
 $('fast').onclick = () => { tapped = 0; if (!busy) { runOn(); return; } if (rush && !paused) return; through = false; hurry(true); voice.stop(); if (paused) { pauseIs('Pause'); free(); } turnOf(false); };
-function hold() { paused = true; holds++; gate = new Promise(r => { release = r; }); voice.stop(); pauseIs('Go on'); turnOf(true); }
+function hold() { paused = true; holds++; gate = new Promise(r => { release = r; }); voice.stop(); pauseIs('Go on'); turnOf(true); drawing.rest(); }
 function free() { paused = false; release(); }
 
 /** Shows step i. One thing after the other: a sentence, then the turn it speaks of, then the next sentence. */
@@ -243,7 +243,8 @@ async function go(i, done = 0, fast = false) {               // done: turns of t
   drawing.matters = matters(s) || null; drawing.arrows = [];
   let drawn = !done && i && s.acts.some(a => a.marks) ? steps[i - 1].marks : s.turn.slice(0, done).reduce(carried, s.before);       // the outlines that are on the cube now
   drawing.show(cube, drawn);
-  for (const a of acts) {
+  for (const [k, a] of acts.entries()) {
+    const follows = () => !paused && !!acts[k + 1]?.move;      // the next turn comes at once: the hidden faces wait for the last one
     if (a.move && s.together) title(s, done);
     if (a.marks) {
       const [said, there] = await Promise.all([speak(a.say), wait(PACE.firstWords).then(async ok => ok && (a.arrows && same(drawn, a.marks) || await drawing.fade(cube, drawn, a.marks, PACE.outline)) && (!a.arrows || drawing.grow(cube, a.marks, a.arrows, PACE.arrow)))]);
@@ -251,7 +252,7 @@ async function go(i, done = 0, fast = false) {               // done: turns of t
       drawn = a.marks;
     } else if (a.show) {
       showing = true; quiet(); if (through) drawing.rate = PACE.fast;
-      const show = async () => { for (const m of a.show) { if (rush) return true; await gate; if (!on() || !(await drawing.play(cube, [m], drawn))) return false; cube = cube.copy().turn(m); } return true; };      // it ends as it began
+      const show = async () => { for (const [n, m] of a.show.entries()) { if (rush && !n) return true; await gate; if (!on() || !(await drawing.play(cube, [m], drawn, () => !paused && n < a.show.length - 1))) return false; cube = cube.copy().turn(m); } return true; };      // it ends as it began
       const [said, shown] = await Promise.all([speak(a.say), show()]); if (!said || !shown || !on()) return;
       showing = false; if (through && !s.turn.length) { go(at + 1); return; }
     } else if (typeof a === 'string' || a.say) {
@@ -262,7 +263,7 @@ async function go(i, done = 0, fast = false) {               // done: turns of t
     if (!a.move) continue;
     drawing.arrows = [];
     await gate; if (!on()) return;
-    quiet(); moving = true; const played = await drawing.play(cube, [a.move], drawn); if (!on()) return; moving = false; if (!played) return;
+    quiet(); moving = true; const played = await drawing.play(cube, [a.move], drawn, follows); if (!on()) return; moving = false; if (!played) return;
     cube = cube.copy().turn(a.move); drawn = carried(drawn, a.move); turned = ++done;
     if (through) { if (done === s.turn.length) { go(at + 1); return; } drawing.rate = PACE.fast; }
   }
