@@ -63,7 +63,8 @@ say "4 of 5: the program (about 5 minutes)"
 image=${regions[0]}-docker.pkg.dev/$project/cloud-hw/draw:1
 gcloud artifacts repositories describe cloud-hw --location="${regions[0]}" >/dev/null 2>&1 ||
   gcloud artifacts repositories create cloud-hw --repository-format=docker --location="${regions[0]}"
-again gcloud builds submit . --config=build.yaml --substitutions="_IMAGE=$image" --service-account="projects/$project/serviceAccounts/$(who builder)"
+build() { gcloud builds submit . --config=build.yaml --substitutions="_IMAGE=$image" --service-account="projects/$project/serviceAccounts/$(who builder)"; }
+build || { sleep 60; build; } || stop "the program could not be built"      # at most twice: a build that fails must not run for hours
 
 say "5 of 5: the machine with the card, and the gate"
 region=
