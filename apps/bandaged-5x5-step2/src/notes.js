@@ -1,6 +1,7 @@
 // What the menu says about this app (../../shared/menu.js, #141). A new version gets one line here, the newest first: what the reader gets, so short that it stays one line on a 320 px phone.
 export const NOTES = [      // [version, English, Hebrew]
   ['2.11', 'Next shows every turn', '"הבא" מראה כל סיבוב'],
+  ['2.10', 'New button: "None of these"', 'כפתור חדש: "אף אחת מהן"'],
   ['2.9', 'New: this menu', 'חדש: התפריט הזה'],
   ['2.8', 'Reads shiny stickers better', 'קוראת טוב יותר תמונות עם ברק'],
   ['2.7', 'Layers: first, second, last', 'שכבות: ראשונה, שנייה, אחרונה'],
