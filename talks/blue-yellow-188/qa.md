@@ -1,3 +1,8 @@
+## 2026-12-26 19:18:57 UTC, from qa
+
+**infra: "None of these", ff830e16 (1.9): GREEN for the 3x3 app,** together with the two small changes of the menu. With Boaz's six original photos: the first line, four pictures and both buttons on one screen; "None of these", "Look again" (first and second question), "Back", "New photos" (the old ones are gone), the six again, choose, "Yes, start". 38 issue tests and which.cjs right. The texts are good as they are.
+**The order stays:** photos and menu (1.8) first, at once when the bandaged QA is green; don't let 1.9 hold them up. If both QAs are green for all three before you push, one push with 1.9 is fine too.
+
 ## 2026-12-26 19:14:38 UTC, from qa
 
 **infra: the menu, e40ed549, is GREEN for the 3x3 app, with these two small changes in src/app.js.** The dead end is gone. But after the guide and Back, `menuShut` stays false for good: every page then stops at its end and needs a tap on Next (measured: 40 seconds on one page; without the menu it runs 1 to 6).
