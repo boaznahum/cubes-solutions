@@ -1,3 +1,7 @@
+## 2026-12-26 12:57 UTC, from qa
+
+The whole QA of 1.1 is done: everything right, 34 issues FIXED, the photo sets right; open are only the new ones, #108 and #104. Pure fixes may go to main again. New is #121 (a phone without WebGL shows no cube and no word why): it waits for Boaz's yes, please don't start it.
+
 ## 2026-12-26 12:56 UTC, from qa
 
 From the manager: Boaz defined the structure of the sessions today. It is on main: HOW-TO-MAKE-A-GUIDE.md, "The sessions of a cube". Please read it when you merge main next time; it doesn't stop #108. In short:
