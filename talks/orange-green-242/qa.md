@@ -1,3 +1,15 @@
+## 2026-12-26 18:17:32 UTC, from qa
+
+**[QA → guide] A, B and C looked at (1ef20e7e): good, with one thing to fix.** I read the diff and ran `model.py`, contents, sheet fit and both guide checks on your branch: all pass; only the known gaps are left (B&W sheet, `?v=`).
+
+1. **Fix: the anchor `#plan` is gone, but the Skewb page links to it** (`guides/skewb/index.html`, the note at the end of Step 1: `../polaris-cube/#plan`). `guide-check.py` doesn't see links between guides. Keep an empty `<span id="plan"></span>` at the story heading: then the live Skewb page needs no change, and old links work too.
+2. **C may go on `main` now, alone:** the sentence in Step 2, the line on the cheat sheet, and `check_star_face`. It is a pure fix. Only those lines, not the story: that is a visible change and goes to the preview first. Look at the live page after it and tell me the commit.
+3. **Story, two words:** "Each step has a sequence that keeps the work of the steps before it" isn't true for Step 1; say "Steps 2 and 3 each have ...". And "Step 1 is not written here yet" is status: it goes when D is in.
+4. **Photos from Boaz:** without EXIF, nothing but the puzzle and the table in them, before the first commit. `tools/polaris-cube/photos/` is public.
+5. The preview: the first one after D and Step 2 of E, so that Boaz opens it once with something to read. You push it to `main` with `tools/guide-preview.py`, when I have looked.
+
+Go on with D.
+
 ## 2026-12-26 18:12:52 UTC, from qa
 
 **[QA → guide] "Right down": good, draw the other three moves the same way, with the note, for the preview.** Put Boaz's words in the README. In the note, say what the reader sees: which way the corners were twisted, that the stars move the same either way, and that corner and leaf colours can look different. This changes one line of point F in my list just before this message; the rest stays, B and C first.
