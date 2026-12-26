@@ -181,7 +181,7 @@ afe940d993.m4a	U2.	U 2.
 c07624a83b.m4a	Good. Start again with green.	Good. Start again with green.
 d751e6c9e0.m4a	All eight long tiles are up. Step 2 is done.	All eight long tiles are up. Step 2 is done.
 003404a3c4.m4a	The guide has no case for this cube.	The guide has no case for this cube.
-863dfa2f51.m4a	Step 1: the yellow layer.	Step 1: the yellow layer.
+17fe9e931a.m4a	Step 1: the first layer, the yellow one.	Step 1: the first layer, the yellow one.
 108bb57236.m4a	Step 2: the long tiles up.	Step 2: the long tiles up.
 af67c385d5.m4a	Step 3: the long tiles home.	Step 3: the long tiles home.
 ad350b0d1a.m4a	Step 4: the yellow centres.	Step 4: the yellow centres.
@@ -210,7 +210,7 @@ cc0374ae8e.m4a	2 yellow pieces are not on top yet.	2 yellow pieces are not on to
 61c7da2894.m4a	6 yellow pieces are not on top yet.	6 yellow pieces are not on top yet.
 43ea49d4c5.m4a	7 yellow pieces are not on top yet.	7 yellow pieces are not on top yet.
 dcb803586c.m4a	8 yellow pieces are not on top yet.	8 yellow pieces are not on top yet.
-a2b185fc11.m4a	The yellow layer must match the centres of the sides.	The yellow layer must match the centres of the sides.
+aa779d86e8.m4a	The first layer, the yellow one, must match the centres of the sides.	The first layer, the yellow one, must match the centres of the sides.
 307fc60e25.m4a	This tile is blue. It belongs on the blue face, in the cyan outline.	This tile is blue. It belongs on the blue face, in the cyan outline.
 bee741472b.m4a	This tile is red. It belongs on the red face, in the cyan outline.	This tile is red. It belongs on the red face, in the cyan outline.
 a6b2788974.m4a	This tile is green. It belongs on the green face, in the cyan outline.	This tile is green. It belongs on the green face, in the cyan outline.
@@ -235,7 +235,7 @@ bd5af2c93a.m4a	Here f turns the other way.	Here small F turns the other way.
 1e6d3f62cd.m4a	Turn Uw: the top two layers.	Turn U W: the top two layers.
 c36c6c3887.m4a	Turn Uw2: the top two layers, twice.	Turn U W 2: the top two layers, twice.
 209de22b21.m4a	Turn Uw': the top two layers, the other way.	Turn U W prime: the top two layers, the other way.
-d1d883d92d.m4a	The yellow layer is done. Step 1 is done.	The yellow layer is done. Step 1 is done.
+a8b06f9f75.m4a	The first layer, the yellow one, is done. Step 1 is done.	The first layer, the yellow one, is done. Step 1 is done.
 9d58f26e68.m4a	All long tiles are home. Step 3 is done.	All long tiles are home. Step 3 is done.
 79acadfdb1.m4a	The whole yellow side is done. Step 4 is done.	The whole yellow side is done. Step 4 is done.
 2d8ae1ac47.m4a	The big 3x3 is solved. Step 5 is done.	The big 3 by 3 is solved. Step 5 is done.
@@ -367,7 +367,7 @@ afc2bbb842.m4a	Now the white and green half: orange.	Now the white and green hal
 1226af7de7.m4a	Its top colour fits the right centre: it goes to the right.	Its top colour fits the right centre: it goes to the right.
 5ae016f39c.m4a	Its top colour fits the left centre: it goes to the left.	Its top colour fits the left centre: it goes to the left.
 d6f994e18f.m4a	Every half on top has white. So one is stuck in a wrong place.	Every half on top has white. So one is stuck in a wrong place.
-6510278057.m4a	Turn U until the white layer fits.	Turn U until the white layer fits.
+900a75a3ac.m4a	Turn U until the last layer, the white one, fits.	Turn U until the last layer, the white one, fits.
 d7d766795e.m4a	Part 1: the front and back edges.	Part 1: the front and back edges.
 6c40d6537e.m4a	Part 2: the left and right edges.	Part 2: the left and right edges.
 752c9b3efb.m4a	Now they are in front and at the back.	Now they are in front and at the back.
@@ -417,7 +417,7 @@ a8f4d62e31.m4a	No green piece of this kind is on top.	No green piece of this kin
 80af686101.m4a	Back to the green face.	Back to the green face.
 bb616fb615.m4a	Back to the orange face.	Back to the orange face.
 d7258f3f1b.m4a	All side faces are done. Turn U until the top fits.	All side faces are done. Turn U until the top fits.
-c97e5c23ee.m4a	The yellow layer isn't done yet, so we begin with step 1.	The yellow layer isn't done yet, so we begin with step 1.
+9e2fbc1a73.m4a	The first layer, the yellow one, isn't done yet, so we begin with step 1.	The first layer, the yellow one, isn't done yet, so we begin with step 1.
 db2025a4cf.m4a	Now its first layer, the yellow one.	Now its first layer, the yellow one.
 85a0a6b7c6.m4a	First its cross.	First its cross.
 07bf111f52.m4a	Then its corners.	Then its corners.

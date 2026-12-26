@@ -5,6 +5,7 @@ import { kind, moved, pieceOf } from './cube.js';
 import { NAMES } from './assemble.js';
 import { SAY34, SAY_Y } from './guide34.js';
 import { SAY5, solved5 } from './guide5.js';
+import { LAST } from './layers.js';
 
 const COUNT = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight'], LEFT = ['', 'One place is', 'Two places are', 'Three places are', 'Four places are', 'Five places are'];
 export const SAY6 = {
@@ -24,7 +25,7 @@ export const SAY6 = {
   front6: 'That face must be in front.',
   goes6: { F25: 'Its top colour fits the right centre: it goes to the right.', F21: 'Its top colour fits the left centre: it goes to the left.' },
   stuck6: 'Every half on top has white. So one is stuck in a wrong place.',
-  line6: 'Turn U until the white layer fits.',
+  line6: `Turn U until the ${LAST}, fits.`,
   // 6b
   // 6b has two parts, as in the guide (#86)
   half1: 'Part 1: the front and back edges.', half2: 'Part 2: the left and right edges.', now2: 'Now they are in front and at the back.', done1: 'Part 1 is done already: two edges are right.',

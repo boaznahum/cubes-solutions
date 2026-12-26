@@ -1,6 +1,6 @@
 // "Which one is yours?" (issue 58): a reader who holds the cube as the page says and taps the picture that is the same comes to their own cube. Photos taken any way round.
 //   NODE_PATH=$(npm root -g) node test/which.cjs [OUTDIR]      with OUTDIR: a picture of each question, on small phones, English and Hebrew
-const { devices } = require('playwright'), { open } = require('./site.cjs'), out = process.argv[2];
+const { devices } = require('playwright'), { open } = require('./site.cjs'), { none, fresh } = require('../../shared/test/_none.cjs'), out = process.argv[2];
 const CUBES = ['U2 R2 F2', 'R2 L2 U2', 'R2 U2', 'R', 'U2 D2 F2 B2 R2 L2', 'R2 L2', "U D' R L' F B' U D'", 'F2 R2 F2 R2', 'L2 D2 B2 R2', 'U2 B2 D2'];
 let bad = 0; const ok = (yes, t) => { console.log(`${yes ? 'ok' : 'WRONG'}: ${t}`); if (!yes) bad++; };
 /** Six made-up photos of the solved cube after these moves, each turned some quarters. */
@@ -26,13 +26,14 @@ const same = (p, moves) => p.evaluate(async moves => {
       const s = await same(p, moves); told.push(s.n); if (out) await p.screenshot({ path: `${out}/which-${moves.replace(/[^\w]/g, '')}-${told.length}${he ? '-he' : ''}-${size.width}.png` });
       if (s.hit.length !== 1) { ok(false, `${name}: ${s.hit.length} of ${s.n} pictures are the reader's own: ${s.text}`); return; }
       if (s.over > 0 || s.wide > 0 || s.least < 64) ok(false, `${name}: ${s.n} pictures don't fit on one screen: ${s.over} px too high, ${s.wide} too wide, ${Math.round(s.least)} px each`);
+      const hold = [...s.text.matchAll(/(?:the |האמצעית ה)([a-zא-ת]+) (?:middle|למעלה|מקדימה)/g)].map(m => m[1]), odd = await none(p, he, hold, n => out && p.screenshot({ path: `${out}/${n}-${told.length}${he ? '-he' : ''}-${size.width}.png` })); if (odd.length || hold.length !== 2) ok(false, `${name}: "None of these": ${odd.join('; ')} ${hold}`);      // #145
       await p.locator('#cubes button').nth(s.hit[0]).click(); await p.waitForTimeout(150);
     }
     const is = /check=([A-Z]+)/.exec(await p.evaluate(() => location.hash))?.[1]; ok(own.includes(is), `${name}: ${told.join(' pictures, then ') || 'no question'}${told.length ? ' pictures' : ''}, and it is the reader's own cube`);
     const steps = [...told]; let right = true; for (const n of steps.reverse()) { await p.locator('#which:visible #whichBack, #check:visible #no').click(); right &&= (await same(p, moves)).n === n; }
     if (told.length) { ok(right, `${name}: each Back one page back`); await p.click('#whichBack'); } else await p.click('#no'); ok(await p.locator('#photos').isVisible(), `${name}: then the photos`);
     await p.click('#onward'); ok(told.length ? (await same(p, moves)).n === told[0] : await p.locator('#check').isVisible(), `${name}: "Go on": forward again`);
-    await p.close();
+    if (told.length) ok(await fresh(p), `${name}: "None of these", "New photos": the first screen without the old photos`); await p.close();
   };
   const big = { width: 390, height: 664 }, small = { width: 320, height: 568 };
   for (let i = 0; i < CUBES.length; i += 3) await Promise.all(CUBES.slice(i, i + 3).map((m, j) => one(m, i + j + 1, (i + j) % 2 === 1, (i + j) % 3 ? big : small)));

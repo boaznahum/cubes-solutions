@@ -4,6 +4,7 @@
 // A new or changed English text needs its Hebrew here: test/hebrew.mjs finds what is missing.
 
 import { EXACT1, PATTERNS1 } from './he1.js';
+import { FIRST_HE } from './layers.js';
 import { EXACT5, PATTERNS5 } from './he5.js';
 import { EXACT6, PATTERNS6 } from './he6.js';
 
@@ -80,7 +81,7 @@ export const EXACT = {
   "Compare your cube with the picture. If it isn't the same, press I'm lost.": 'השוו את הקובייה שלכם לציור. אם היא לא נראית אותו דבר, לחצו על הלכתי לאיבוד.',
   'From here every small square matters.': 'מכאן כל ריבוע קטן חשוב.', 'Good.': 'יפה.',
   'One yellow piece is not on top yet.': 'חלק צהוב אחד עוד לא למעלה.', '1 yellow piece not on top yet': 'חלק צהוב אחד עוד לא למעלה',
-  'The yellow layer must match the centres of the sides.': 'השכבה הצהובה צריכה להתאים למרכזים של הפאות.',
+  'The first layer, the yellow one, must match the centres of the sides.': FIRST_HE + ', צריכה להתאים למרכזים של הפאות.',
   'Two swaps at once: these two tiles go home.': 'שתי החלפות בבת אחת: שני האריחים האלה עוברים לבית.',
   'One of the two places must be in front.': 'אחד משני המקומות צריך להיות בחזית.',
   'This yellow piece goes to the top.': 'החלק הצהוב הזה עולה למעלה.', 'First it must be in front.': 'קודם הוא צריך להיות בחזית.', 'It goes to the cyan outline.': 'הוא עובר למסגרת התכלת.', 'That place is yellow already.': 'המקום הזה כבר צהוב.',
@@ -101,7 +102,7 @@ export const EXACT = {
   'Look at the front': 'מסתכלים על החזית', 'Hold it as it is': 'ממשיכים להחזיק כך', 'Step 2 is done': 'שלב 2 הסתיים', 'All 8 long tiles are up.': 'כל 8 האריחים הארוכים למעלה.',
   'The cyan slot is free': 'משבצת התכלת פנויה', 'The purple slot is free': 'המשבצת הסגולה פנויה', 'A tile stands in the purple slot': 'אריח עומד במשבצת הסגולה', 'Every red outline is empty': 'כל המסגרות האדומות ריקות',
   // buttons, links and notices
-  '← The guide': '→ המדריך', "I'm lost": 'הלכתי לאיבוד', 'Start again': 'מההתחלה', 'New cube': 'קובייה חדשה', 'Step by step': 'צעד אחר צעד', Advanced: 'מתקדמים',
+  "I'm lost": 'הלכתי לאיבוד', 'Start again': 'מההתחלה', 'New cube': 'קובייה חדשה', 'Step by step': 'צעד אחר צעד', Advanced: 'מתקדמים',
   Back: 'אחורה', Pause: 'הפסקה', 'Go on': 'המשך', Repeat: 'שוב', Slow: 'לאט', Normal: 'רגיל', Fast: 'מהר', 'How fast': 'כמה מהר', Next: 'הבא', 'Fast forward': 'קדימה מהר', 'Back to the start of the step. Twice: the previous step': 'חזרה לתחילת השלב. פעמיים: לשלב הקודם', 'Turn the voice off': 'כיבוי הקול', 'Turn the voice on': 'הפעלת הקול',
   'Your cube must look like this now.': 'כך הקובייה צריכה להיראות עכשיו.', 'Skip to the end': 'לדלג לסוף',
   'Your cube must look like this, or press New cube.': 'הקובייה שלכם צריכה להיראות כך.', 'Press Next to go on.': 'כדי להמשיך, לחצו על הבא.',
@@ -127,13 +128,13 @@ export const EXACT = {
   'Waiting for your photos…': 'ממתינים לתמונות שלכם…',
   'Tap the red photos and show me the corners.': 'לחצו על התמונות האדומות וסמנו את הפינות.', 'There are more than six photos. Tap the extra ones and remove them.': 'יש יותר משש תמונות. לחצו על המיותרות והסירו אותן.',
   "The six photos don't fit together. Take them again: straight above, sharp, without a strong shadow or reflection. Don't turn any layer between photos.": 'שש התמונות לא מתאימות זו לזו. צלמו אותן שוב: ישר מלמעלה, חד, בלי צל חזק או השתקפות. אל תסובבו שום שכבה בין התמונות.',
-  "In these photos the yellow layer isn't done yet: the picture shows what I read. Finish step 1 first, then take new photos. If the picture is wrong, tap the wrong squares.": 'בתמונות האלה השכבה הצהובה עוד לא גמורה: הציור מראה מה נקרא מהן. סיימו קודם את שלב 1, ואז צלמו שוב. אם הציור לא נכון, געו בריבועים הלא נכונים.',
-  'Some small squares were hard to read, also in the yellow layer. If yours is done and the long tiles match, go on.': 'היה קשה לקרוא כמה ריבועים קטנים, גם בשכבה הצהובה. אם היא גמורה אצלכם והאריחים הארוכים תואמים, המשיכו.',
+  "In these photos the first layer, the yellow one, isn't done yet: the picture shows what I read. Finish step 1 first, then take new photos. If the picture is wrong, tap the wrong squares.": 'בתמונות האלה ' + FIRST_HE + ', עוד לא גמורה: הציור מראה מה נקרא מהן. סיימו קודם את שלב 1, ואז צלמו שוב. אם הציור לא נכון, געו בריבועים הלא נכונים.',
+  'Some small squares were hard to read, also in the first layer, the yellow one. If yours is done and the long tiles match, go on.': 'היה קשה לקרוא כמה ריבועים קטנים, גם בשכבה הראשונה, הצהובה. אם היא גמורה אצלכם והאריחים הארוכים תואמים, המשיכו.',
   'Some small squares were hard to read, and from step 3 on they matter. Compare, and tap the wrong ones.': 'היה קשה לקרוא כמה ריבועים קטנים, ומשלב 3 הם חשובים. השוו, וגעו בריבועים הלא נכונים.',
   'Some small squares were hard to read. Step 2 needs only the long tiles, but step 4 needs every square: compare, and tap the wrong ones.': 'היה קשה לקרוא כמה ריבועים קטנים. שלב 2 צריך רק את האריחים הארוכים, אבל שלב 4 צריך כל ריבוע: השוו, וגעו בריבועים הלא נכונים.',
   "Some stickers seem to be in wrong places. Like this, the cube can't be solved.": 'כנראה יש מדבקות שלא במקום שלהן. ככה אי אפשר לפתור את הקובייה.', "Orange frames: at least one of these stickers is in a wrong place. Is one of them different on your cube? Tap it.": 'מסגרות כתומות: לפחות אחת מהמדבקות האלה לא במקום שלה. אחת מהן נראית אחרת בקובייה שלכם? געו בה.', 'Is a sticker different on your cube? Tap it.': 'מדבקה נראית אחרת בקובייה שלכם? געו בה.',
   'Analyzing your cube…': 'מנתחים את הקובייה…', "This cube can't be solved: at least one square is wrong. Compare, and tap the wrong ones.": 'אי אפשר לפתור את הקובייה הזאת: לפחות ריבוע אחד לא נכון. השוו, וגעו בריבועים הלא נכונים.', 'Is every square right? Then a piece of your cube was twisted or put in wrongly.': 'כל הריבועים נכונים? אז חלק בקובייה סובב במקום או הורכב לא נכון.',
-  'Which one is your cube?': 'איזו היא הקובייה שלכם?', 'The photos fit more than one cube.': 'התמונות מתאימות ליותר מקובייה אחת.', 'Some squares were hard to read: you can put them right on the next page.': 'היה קשה לקרוא כמה ריבועים: אפשר לתקן אותם בעמוד הבא.',
+  'Which one is your cube?': 'איזו היא הקובייה שלכם?', 'Some squares were hard to read: you can put them right on the next page.': 'היה קשה לקרוא כמה ריבועים: אפשר לתקן אותם בעמוד הבא.',
   'Orange frames: at least one of these squares is wrong.': 'מסגרות כתומות: לפחות אחד מהריבועים האלה לא נכון.', 'Now all squares fit together.': 'עכשיו כל הריבועים מתאימים.',
   'Compare it with the picture. Is a square wrong? Tap it.': 'השוו אותה לציור. ריבוע לא נכון? געו בו.', 'The right colour': 'הצבע הנכון', 'Put the colours right': 'לתקן את הצבעים', 'Put the colours right, or take new photos.': 'תקנו את הצבעים, או צלמו שוב.',
   'Is this your cube?': 'זו הקובייה שלכם?',
@@ -203,6 +204,7 @@ export const PATTERNS = [
   [/^(\d) more to go\.$/, (_, n) => (n === '1' ? 'עוד תמונה אחת.' : `נשארו עוד ${n} תמונות.`)],
   [/^Reading photo (\d+) of (\d+)…$/, (_, a, b) => `קוראים תמונה ${a} מתוך ${b}…`],
   [/^Photo (\d+): (.*)$/, (t, _, n, rest) => `תמונה ${n}: ${t(rest)}`],
+  [/^the (\w+) face towards you, the (\w+) middle square at the bottom$/, (_, a, b) => `הפאה ${FACE[a]} מולכם, והריבוע האמצעי ה${TILE[b]} למטה`],
   [/^Look straight at the (\w+) face, and keep the face with the (\w+) middle square at the bottom\. Tap the picture that looks the same\.$/, (_, a, b) => `הסתכלו ישר על הפאה ${FACE[a]}, והחזיקו למטה את הפאה עם הריבוע האמצעי ה${TILE[b]}. לחצו על התמונה שנראית אותו דבר.`],
   [/^Careful: the layers at the (\w+) face are turned\. Go by the middle squares, not by the tiles\.$/, (_, a) => `שימו לב: השכבות שליד הפאה ${FACE[a]} מסובבות. מתאימים לפי הריבועים האמצעיים, לא לפי האריחים.`],
   [/^The yellow face on top\. In front the (\w+) middle square, with (\w+) tiles above it\.$/, (_, a, b) => `הפאה הצהובה למעלה. מלפנים הריבוע האמצעי ה${TILE[a]}, ומעליו אריחים ${TILES[b]}.`],

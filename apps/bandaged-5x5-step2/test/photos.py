@@ -1,6 +1,7 @@
 """Reads whole cubes from photos with the app's own code.
     python3 test/photos.py DIR                   # photos of tools/bandaged-5x5/video/tap_page_photos.py: checked against its answers
     python3 test/photos.py DIR sets              # AFTER EVERY CHANGE of the photo reader: all sets of photos, DIR/drawn and DIR/real, the real ones in other light too; writes DIR/faces.json as well
+    python3 test/photos.py DIR shine             # the lamp's reflection on the stickers, an orange nearly red (#139): how many are read right; about 3 minutes
     python3 test/photos.py DIR faces > F.json    # what the reader sees in every photo of the sets, for test/stickers.mjs
     python3 test/photos.py A.jpg ... F.jpg       # six real photos (JPG, PNG; HEIC with `pip install pillow-heif`): prints the cube"""
 import glob, json, os, subprocess, sys, tempfile  # noqa: E401
@@ -59,6 +60,33 @@ def as_seen(r, truth):
     return off
 
 
+if len(sys.argv) == 3 and sys.argv[2] == "shine":
+    d, bad, count = sys.argv[1], 0, {}
+    chosen = real(d) + drawn(os.path.join(d, "drawn"))[:2]
+    for name, files, _ in chosen:
+        with tempfile.TemporaryDirectory() as t:
+            raw = []
+            for i, f in enumerate(files):
+                im = ImageOps.exif_transpose(Image.open(f)).convert("RGBA")
+                k = min(1, 900 / min(im.size))
+                im = im.resize((round(im.width * k), round(im.height * k)))
+                raw.append(os.path.join(t, str(i)))
+                open(raw[-1], "wb").write(im.width.to_bytes(4, "little") + im.height.to_bytes(4, "little") + im.tobytes())
+            four = [subprocess.Popen(["node", os.path.join(HERE, "shine.mjs"), *raw], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, env={**os.environ, "PART": str(k)}) for k in range(4)]
+            out = [p.communicate()[0] for p in four]
+            if any(p.returncode for p in four):
+                bad += 1
+                print(f"WRONG: {name}: {out[0].strip()[-200:]}")
+                continue
+        rows = [x.split("\t") for o in out for x in o.strip().split("\n")]
+        print(f"{name}: {len(rows)} cases")
+        for kind, colour, what, *_ in rows:
+            count.setdefault(kind, {}).setdefault(what, []).append(colour)
+    print(f"{'':36}right  wrong, the page says so  wrong in silence")
+    for kind in sorted(count):
+        c = count[kind]
+        print(f"{kind:36}{len(c.get('right', [])):5}{len(c.get('noticed', [])):26}{len(c.get('SILENT', [])):18}   {', '.join(sorted(set(c.get('SILENT', []))))}")
+    sys.exit(1 if bad or not chosen else 0)
 if len(sys.argv) == 3 and sys.argv[2] in ("sets", "faces"):
     d = sys.argv[1]
     made, own = drawn(os.path.join(d, "drawn")), real(d)
