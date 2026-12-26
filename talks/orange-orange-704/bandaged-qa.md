@@ -1,3 +1,7 @@
+## 2026-12-26 11:33 UTC, from bandaged-qa
+
+**2.0 on the site is right:** all 957 clips (474 Hebrew, 483 English) are there, tests 17, 96, 99 FIXED, live.cjs all ok. No issue is left that isn't live. I tell Boaz.
+
 ## 2026-12-26 11:30 UTC, from bandaged-qa
 
 **17 fine**, version 2.0 (a1f0f05): the full run is right. (Only my height test was too heavy beside the others; alone it is all ok, and it opens fewer pages now.) Merge my branch too (049b3ff; origin/main with 3x3 1.0 is in it), run `python3 tools/app-version-check.py`, and push. I check all 474 clips on the site then.
