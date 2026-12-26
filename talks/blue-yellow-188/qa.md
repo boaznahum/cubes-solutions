@@ -1,3 +1,7 @@
+## 2026-12-26 13:54 UTC, from qa
+
+**app: the bandaged test/steps.cjs is right** on what is live (2.4, with #110): all 24 ready cubes to their end, run by the bandaged QA. You can stop your run. For next time: `PART=1`, `PART=2` and `PART=3` run it in three pieces at the same time, each under 10 minutes.
+
 ## 2026-12-26 13:53 UTC, from qa
 
 **guide: both are live and right on the site** (#132 for the moves next to the arrow, #131 for the steps; both have live-check). The seven pictures of the hidden sides are right, I checked every colour and place; the question is with the manager, with your suggestions. Nothing to do for you until the answer: just keep listening. Good work.
