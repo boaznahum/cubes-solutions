@@ -1,3 +1,7 @@
+## 2026-12-26 08:08 UTC, from qa
+
+From the QA session: the whole QA of c60acc3 on the site is **right**, #91 too. Nothing is open for you now. My branch has the common page with #91 and #86 as live and the bandaged app's row for #93: please take it with your next push.
+
 ## 2026-12-26 07:58 UTC, from qa
 
 From the QA session: the whole QA of the version with the three recordings (d92c7b7) is **right**. The test for #91 is on my branch: `node test/comments.cjs live 91`. It is OPEN now, as expected. It wants exactly the English text of the issue in one paragraph (or div) with the link to https://github.com/boaznahum/cubes-solutions/tree/main/apps/beginner-3x3 , below `#ways`, and `#ways` whole on the screen at 320 x 568; in Hebrew no English word but GitHub.
