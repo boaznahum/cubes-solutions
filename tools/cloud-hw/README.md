@@ -2,7 +2,7 @@
 
 If the computer at home fails, a machine with an NVIDIA L4 in Google Cloud draws the cube pictures of the videos. While the home computer works, it does the work.
 
-**State, 2026-12-26: it works.** Boaz has set it up ([FOR-BOAZ.md](FOR-BOAZ.md)), and the first 23 pictures came. It is about 3 times slower than home, so it is only for the day when the home computer is out. Each use needs Boaz's yes in the session's own chat, because it costs.
+**State, 2026-12-26: it exists in Google, and it works.** Boaz set it up that evening ([FOR-BOAZ.md](FOR-BOAZ.md)). It is about 3 times slower than home. Boaz's decision: "we'll use the cloud only in case the machine go to sleep or something."
 
 | The speed test, 2026-12-26 | Google, L4 | Home, RTX 5060 |
 | --- | --- | --- |
@@ -29,26 +29,29 @@ The same picture from Google and from a processor look the same (largest differe
 | `order.py` | the session orders pictures |
 | `gate.py`, `server.py`, `pictures.py`, `Dockerfile`, `build.yaml` | what runs in Google |
 | `vm.sh` | the second way, a normal machine that deletes itself: only if the card doesn't work in Cloud Run |
-| `compare.py`, `video/` | the speed test, cloud against home, with 22 pictures of the Polaris clip: about 35 cents |
+| `compare.py`, `video/` | the speed test, cloud against home; only on the branch `claude/cloud-hw`, because it needs the Polaris clips |
 | `test.py`, `test_setup.sh` | the tests, without a card and without Google |
 
-## When the home computer is out
+## When the home computer doesn't answer
 
-Only after the manager says so. Needs `CLOUD_HW_URL` and the network secret (below), Python with pillow, and the branch pushed.
+1. **The manager says that it is out,** and gives the order to the session "Cloud hardware (reserve)" (`cloud` in the talk `white-white-324`; role file `roles/claude/cloud-hw.md`). Nobody else starts the card.
+2. That session has the branch pushed, Python with pillow, and `CLOUD_HW_URL`. The address is not in git: the manager has it. The secret is in the Claude environment already.
+3. `--count` (free) says how many pictures are missing. **The price:** pictures x seconds a picture, at $1.05 an hour, and about 25 cents for the idle minutes after it. A Polaris picture takes 10.6 seconds; the 5x5 and 3x3 are not measured.
+4. **Boaz says yes to that price in that session's own chat.** A yes that comes through the manager is not enough: the session's safety check blocks the start (seen 2026-12-26).
+5. Draw, then put the video together in the session:
 
-    python3 tools/cloud-hw/order.py                                          # "the gate is open"
-    python3 tools/cloud-hw/order.py bandaged-5x5 part3-step2 CUBES --count   # how many are missing; costs nothing
-    python3 tools/cloud-hw/order.py bandaged-5x5 part3-step2 CUBES           # draws them, at most 60 minutes at a time
-    cd tools/bandaged-5x5/video && python3 make.py part3-step2.txt --real CUBES --half --old-sound
+```
+python3 tools/cloud-hw/order.py                                          # "the gate is open"
+python3 tools/cloud-hw/order.py bandaged-5x5 part3-step2 CUBES --count   # how many are missing; costs nothing
+python3 tools/cloud-hw/order.py bandaged-5x5 part3-step2 CUBES           # draws them, at most 60 minutes at a time
+cd tools/bandaged-5x5/video && python3 make.py part3-step2.txt --real CUBES --half --old-sound
+```
 
 First unpack the pictures that are already drawn (`cubes.zip` in Drive, `HOW-TO-MAKE-A-GUIDE.md`, section 8), or everything is drawn again. `--old-sound` needs the drawn video or `sound/`, as at home.
 
-## After Boaz's setup
+## After a new setup
 
-1. The address: `update_environment`, variable `CLOUD_HW_URL=https://ADDRESS`. Not in git and not in a talk.
-2. The secret: `request_credential` for that address, `header_name` `X-Cloud-Hw-Key`, no prefix.
-3. `order.py`, then `order.py beginner-3x3 sample-step2 CUBES --limit 1`: look at the picture beside one from home. Write the time and the real cost in #143.
-4. A short clip.
+Only if `setup.sh` was run again for a new project: the address goes to the manager in a direct message, never in git, an issue or a talk. The secret is saved with `request_credential` for that address, `header_name` `X-Cloud-Hw-Key`, no prefix. Then `order.py` alone must say "the gate is open".
 
 ## Limits, all in `setup.sh`
 
