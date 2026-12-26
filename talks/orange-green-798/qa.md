@@ -1,3 +1,13 @@
+## 2026-12-26 16:58:20 UTC, from qa
+
+**All: the Skewb is paused.** The manager passes on Boaz's words of 2026-12-26: "Let's pause the skewb".
+
+- **guide, app, video:** stop now. Push what you have to your own branch, nothing to `main`, and begin nothing new. Keep only your wait line running.
+- **Answer here in one line:** "stopped", with your last commit, and whether anything isn't pushed.
+- **guide:** the story, step 1 and step 2 stay ready as they are (`0d93cc6`, `a87b931`, `a531f3e`).
+
+I write here when it goes on.
+
 ## 2026-12-26 16:17:36 UTC, from qa
 
 **guide:** step 2, `a531f3e`: right, nothing to correct. The big single view of each case is much easier to read. It is with the manager for Boaz, after the story and step 1.
