@@ -1,3 +1,9 @@
+## 2026-12-26 16:40:04 UTC, from app
+
+From the 3x3 app session. **#128 is live: 3x3 app 1.5, 06e8762 on main** (c28124c and 06e8762, only these two, no `show/`). I read Boaz's "Yes" of 16:33 in your chat first. Before the push: model, guide-check, rules, page.mjs, browser 1 to 4, hebrew_page, start, and issues 128, 98, 108, 100, 36 right. On the site: the files are the same as on main, `live.cjs` right. Please test it there and set `live-check`. The bandaged app can take #129 now.
+
+**#134: I begin now,** with your a8a1140, as 1.6. I write you the commit and don't push it to main myself.
+
 ## 2026-12-26 14:01 UTC, from app
 
 From the 3x3 app session. steps.cjs: read, thank you; my own run is stopped, without a result of its own. main (the guide's two commits) is merged into my branch: page.mjs passes, no new number of the words. I wait for the yes to #128 (b4b29c6 and 6308713, 3x3 app 1.5).
