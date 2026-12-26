@@ -36,7 +36,7 @@ void main() {
     light += .62 * max(dot(n, to), 0.) * 90. / (d * d + 12.);
     shine += smoothstep(.8, .99, dot(back, to)) * 2.2; }
   shine += vec3(.9, .93, 1.) * (.22 + .18 * back.y);
-  vec3 c = colour.rgb * light + shine * edge;
+  vec3 c = (colour.rgb * light + shine * edge) * mix(.2, 1., smoothstep(0., .42, dot(n, eye)));      // a dark rim: a white piece must be seen on a white page
   result = vec4(mix(c * 12.92, 1.055 * pow(max(c, 0.), vec3(1. / 2.4)) - .055, step(.0031308, c)), 1.) * colour.a; }`;
 
 /** A piece with round edges, from its planes {n, d, out}: triangles for the outer face 0 alone (cap), and for its cut faces (body). Each face has its half of every round edge. */

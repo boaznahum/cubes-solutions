@@ -226,17 +226,17 @@ function turnOf(reader) { waits = reader; const n = $('next'), f = $('fast'), en
 let rush = false;
 function hurry(on) { rush = on; quiet(); }
 const runOn = () => go(at + 1, 0, !starts(parts, steps, at + 1));
-$('fast').onclick = () => { tapped = 0; if (!busy) { runOn(); return; } if (rush && !paused) return; hurry(true); voice.stop(); if (paused) { pauseIs('Pause'); free(); } turnOf(false); };
+$('fast').onclick = () => { tapped = 0; if (!busy) { runOn(); return; } if (rush && !paused) return; through = false; hurry(true); voice.stop(); if (paused) { pauseIs('Pause'); free(); } turnOf(false); };
 function hold() { paused = true; holds++; gate = new Promise(r => { release = r; }); voice.stop(); pauseIs('Go on'); turnOf(true); }
 function free() { paused = false; release(); }
 
 /** Shows step i. One thing after the other: a sentence, then the turn it speaks of, then the next sentence. */
 async function go(i, done = 0, fast = false) {               // done: turns of this step that the reader has made already; fast: it runs to the next sub-step
   if (i !== at + 1 || done || fast) newText = true;                       // another place: the old sentences don't belong to it
-  inHand = false; free(); at = i; busy = true; moving = false; turned = done; hurry(fast); keep();
+  inHand = through = false; free(); at = i; busy = true; moving = false; turned = done; hurry(fast); keep();
   const s = steps[i], mine = ++go.run, on = () => mine === go.run;
-  const speak = async t => { while (true) { await gate; if (!on()) return false; if (rush) { $('subtitle').textContent = ''; newText = true; $('rolled').querySelectorAll('.old').forEach(e => e.remove()); return true; } const h = holds, ok = await voice.say([t]); if (!on()) return false; if (ok) return true; if (h === holds && !rush) return false; } };
-  const wait = async ms => { for (let t = 0; t < ms && !rush; t += 50 * tempo()) { await gate; if (!on()) return false; await pause(50); } await gate; return on(); };
+  const speak = async t => { while (true) { await gate; if (!on()) return false; if (rush) { $('subtitle').textContent = ''; newText = true; $('rolled').querySelectorAll('.old').forEach(e => e.remove()); return true; } if (through) { if ($('subtitle').textContent !== T(t)) voice.onSentence(t); return true; } const h = holds, ok = await voice.say([t]); if (!on()) return false; if (ok) return true; if (h === holds && !rush && !through) return false; } };
+  const wait = async ms => { for (let t = 0; t < ms && !rush && !through; t += 50 * tempo()) { await gate; if (!on()) return false; await pause(50); } await gate; return on(); };
   let cube = s.cube.copy().turn(s.turn.slice(0, done).join(' ')), acts = s.acts;
   if (done) { let n = 0; acts = acts.slice(acts.findIndex(a => a.move && ++n === done) + 1); }
   drawing.stop(); paint(s); pauseIs('Pause'); turnOf(false);
@@ -257,8 +257,9 @@ async function go(i, done = 0, fast = false) {               // done: turns of t
     if (!a.move) continue;
     drawing.arrows = [];
     await gate; if (!on()) return;
-    moving = true; const played = await drawing.play(cube, [a.move], drawn); if (!on()) return; moving = false; if (!played) return;
+    quiet(); moving = true; const played = await drawing.play(cube, [a.move], drawn); if (!on()) return; moving = false; if (!played) return;
     cube = cube.copy().turn(a.move); drawn = carried(drawn, a.move); turned = ++done;
+    if (through) { if (done === s.turn.length) { go(at + 1); return; } drawing.rate = PACE.fast; }
   }
   if (s.together) title(s);
   drawing.arrows = [];
@@ -269,8 +270,15 @@ async function go(i, done = 0, fast = false) {               // done: turns of t
   if (!s.wait && !s.end) { await pause(PACE.nextPage / tempo()); if (on() && !busy) go(i + 1); }
 }
 go.run = 0;
-function halt() { go.run++; busy = moving = false; hurry(false); free(); voice.stop(); drawing.stop(); const s = steps[at]; turned = s.turn.length; paint(s); drawing.matters = matters(s) || null; drawing.arrows = []; drawing.show(s.after, s.marks); pauseIs('Repeat'); turnOf(true); }
-$('next').onclick = () => { tapped = 0; if (at < steps.length - 1) go(at + 1); };
+function halt() { go.run++; busy = moving = through = false; hurry(false); free(); voice.stop(); drawing.stop(); const s = steps[at]; turned = s.turn.length; paint(s); drawing.matters = matters(s) || null; drawing.arrows = []; drawing.show(s.after, s.marks); pauseIs('Repeat'); turnOf(true); }
+/** Next, before the turns of this page are over: the talk ends at once, they are all played, and then the next page comes. So no turn is ever missed, however fast somebody taps. */
+let through = false;
+$('next').onclick = () => {
+  tapped = 0; if (at >= steps.length - 1) return;
+  if (!busy || turned >= steps[at].turn.length) { go(at + 1); return; }
+  if (through) return;
+  through = true; hurry(false); if (!moving) drawing.rate = PACE.fast; voice.stop(); if (paused) { pauseIs('Pause'); free(); }
+};
 $('back').onclick = () => { tapped = 0; if (at) go(at - 1); };
 /** The start of the next of the four steps, or the solved Skewb (issue 29): {i, s} */
 const number = i => (steps[i].done ? 5 : (STAGES[steps[i].stage] || [0])[0]);

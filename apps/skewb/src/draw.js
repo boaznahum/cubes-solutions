@@ -32,13 +32,14 @@ export class Drawing {
     this.last = [cube, marks, turning];
     const S = scene(); if (!S) return;                                // no picture to be had now: what was drawn last stays
     this.size();
-    const { width: w, height: h } = this.el, g = this.g, grey = {};
-    if (this.matters) for (const p of PLACES) { const name = cube.piece(p); for (const id of squares(p)) grey[id] = !this.matters(name, cube.colours[id], id); }
-    const shown = id => (grey[id] ? 'grey' : cube.colours[id]);
-    const M = marks.filter(m => m.colour !== 'cyan' || !marks.some(o => o.colour === 'orange' && o.at && o.at === m.at)).sort((a, b) => (b.colour === 'orange') - (a.colour === 'orange')).map(m => ({ ...m, ids: m.ids || squares(m.at) }));      // the orange one first: what comes later at the same height is not seen
-    const layer = (draw, alpha) => { S.start(w, h, this.s, this.ox, this.oy); draw(); g.save(); g.globalAlpha = alpha; if (alpha === 1) g.shadowColor = '#000'; g.shadowBlur = Math.max(1.5, .022 * this.s); g.drawImage(S.el, 0, 0, w, h, 0, 0, w, h); g.restore(); };      // a thin dark rim: a white piece must be seen on a white page
+    const { width: w, height: h } = this.el, g = this.g;
+    const colours = cube => { const grey = {}; if (this.matters) for (const p of PLACES) { const name = cube.piece(p); for (const id of squares(p)) grey[id] = !this.matters(name, cube.colours[id], id); } return id => (grey[id] ? 'grey' : cube.colours[id]); };
+    const order = marks => marks.filter(m => m.colour !== 'cyan' || !marks.some(o => o.colour === 'orange' && o.at && o.at === m.at)).sort((a, b) => (b.colour === 'orange') - (a.colour === 'orange')).map(m => ({ ...m, ids: m.ids || squares(m.at) })), M = order(marks), shown = colours(cube);      // the orange one first: what comes later at the same height is not seen
+    const layer = (draw, alpha) => { S.start(w, h, this.s, this.ox, this.oy); draw(); g.save(); g.globalAlpha = alpha; g.drawImage(S.el, 0, 0, w, h, 0, 0, w, h); g.restore(); };
     g.clearRect(0, 0, w, h);
-    if (!this.small) layer(() => floating(S, shown, turning ? [] : M), turning ? .3 : 1);          // the floating faces wait until the turn is over
+    // the floating faces don't turn: they go as a turn begins and come with their new colours as it ends, so that no old colour stands beside a Skewb that has turned
+    const { part = 0, next, then } = turning || {}, come = part > .5, there = turning ? Math.max(0, Math.abs(part - .5) * 4 - 1) : 1;
+    if (!this.small && there) layer(() => (come ? floating(S, colours(next), order(then)) : floating(S, shown, M)), there);
     layer(() => solid(S, shown, M, turning), 1);
     if (this.small) return;
     if (!turning) for (const a of this.arrows) arrow(g, a.pts.map(p => this.at(p)), this.s * .62, a);
@@ -77,15 +78,15 @@ export class Drawing {
     const run = ++this.run;
     let c = cube.copy();
     for (const m of moves) {
-      const move = spec(m), over = this.clock(m === 'y2' ? PACE.halfTurn : PACE.turn);
+      const move = spec(m), next = c.copy().turn(m), then = carried(marks, m), over = this.clock(m === 'y2' ? PACE.halfTurn : whole(m) ? PACE.wholeTurn : PACE.turn);
       while (true) {
         const f = over();
         if (run !== this.run) return false;
-        this.show(c, marks.map(x => (goes(x, m) ? x : { ...x, still: true })), { move, f: f * f * (3 - 2 * f) });
+        this.show(c, marks.map(x => (goes(x, m) ? x : { ...x, still: true })), { move, f: f * f * (3 - 2 * f), part: f, next, then });
         if (f === 1) break;
         await frameTime();
       }
-      c = c.copy().turn(m); marks = carried(marks, m);
+      c = next; marks = then;
       this.show(c, marks);
       await new Promise(r => setTimeout(r, PACE.afterTurn / this.rate));
       if (run !== this.run) return false;
