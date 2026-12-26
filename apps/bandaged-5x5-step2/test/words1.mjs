@@ -7,6 +7,7 @@ import { readLater, readPage } from '../src/page.js';
 import { script } from '../src/guide.js';
 import { ready } from '../src/bank.js';
 import { SAY1 } from '../src/guide1.js';
+import { SAY5, isPale } from '../src/guide5.js';
 const read = f => fs.readFileSync(new URL('../../../guides/bandaged-5x5/' + f, import.meta.url), 'utf8'), { cases } = readPage(read('index.html')), later = readLater(read('index.html'), JSON.parse(read('algs.json')), read('../beginner-3x3/index.html'));
 const cubes = fs.readFileSync(0, 'utf8').trim().split('\n').map(l => JSON.parse(l)), S = SAY1, HOME = 'Good, it is in its place.';
 // the nine squares of each face by hand: an edge or a corner -> its squares, each with the face that it is on
@@ -35,6 +36,8 @@ function check(cube, way, name) {
       const e = /^Now the yellow and (\w+) edge: orange\.$/.exec(say), v = /^Now the yellow, (\w+) and (\w+) corner: orange\.$/.exec(say);
       if (e || v) { mine = ['Y', ...(e || v).slice(1).map(w => NAMES[w])].sort().join(''); is(!!where() && where() !== undefined && !fit(where())); place = start = goal(); told = new Set(); net = {}; }
       if (a.marks) marked(a.marks, 'said'); if (a.move && a.along) marked(a.along, 'during a turn');
+      if (say === SAY5.in3[1]) is(JSON.stringify((a.flash || []).map(m => m.place).sort()) === JSON.stringify([...'UDFRBL'].flatMap(f => ['11', '13', '15', '31', '33', '35', '51', '53', '55'].map(x => f + x)).sort()));
+      for (const [part, L] of [['edges1', EDGE], ['corners1', CORNER], ['first', ALL]]) if (say === S.layer1[part]) { const want = [...new Set([...Object.keys(L).filter(x => x[0] === 'U').flatMap(x => L[x]), ...(part === 'corners1' ? [] : ['U33'])])].sort(), got = Object.keys(c.colours).filter(id => !isPale(c, id, a.lit)).sort(); is(ctr('U') === 'Y' && want.join() === got.join()); }
       if (say === S.first1) is(!(['UF', 'UR', 'UB', 'UL', 'UFR', 'UFL', 'UBR', 'UBL'].every(fit)));
       for (const L of [EDGE, CORNER]) for (const n of [1, 2, 3]) if (say === S.some1(n, L === EDGE ? 'edge' : 'corner')) is(done(L) === n);
       if (say === S.already1.cross) is(done(EDGE) === 4); if (say === S.already1.corners) is(done(CORNER) === 4 && done(EDGE) === 4); if (say === S.stage1.corners) is(done(EDGE) === 4); if (say === S.stage1.cross) is(ctr('U') === 'Y');

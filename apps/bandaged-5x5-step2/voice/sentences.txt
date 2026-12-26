@@ -241,8 +241,10 @@ d1d883d92d.m4a	The yellow layer is done. Step 1 is done.	The yellow layer is don
 2d8ae1ac47.m4a	The big 3x3 is solved. Step 5 is done.	The big 3 by 3 is solved. Step 5 is done.
 5e6ba99e2e.m4a	The whole cube is solved. Well done!	The whole cube is solved. Well done!
 78b5b90220.m4a	Some small squares were not read right. Press Put the colours right.	Some small squares were not read right. Press Put the colours right.
-44d7330a82.m4a	Now only nine squares of each face matter.	Now only nine squares of each face matter.
-601c4860df.m4a	They are the corners, the edge middles and the centre.	They are the corners, the edge middles and the centre.
+c931f03fa6.m4a	This cube has a 3x3: the corners, edge middles and centres.	This cube has a 3 by 3: the corners, edge middles and centres.
+4aa684e899.m4a	Back to the 3x3: the corners, the edge middles and the centres.	Back to the 3 by 3: the corners, the edge middles and the centres.
+bdc7e8c9f0.m4a	We do the moves of the 3x3, but each turn takes two layers.	We do the moves of the 3 by 3, but each turn takes two layers.
+fec71f7a3a.m4a	R becomes Rw, U becomes Uw.	R becomes R W, U becomes U W.
 447686eef8.m4a	The pale squares don't matter now. They just turn along.	The pale squares don't matter now. They just turn along.
 5a8413bff2.m4a	The first layer is done: the yellow one.	The first layer is done: the yellow one.
 14a27e4788.m4a	Still to do: the second layer, four edges.	Still to do: the second layer, four edges.
@@ -251,7 +253,6 @@ d1d883d92d.m4a	The yellow layer is done. Step 1 is done.	The yellow layer is don
 2bd5c63418.m4a	The white cross is done too.	The white cross is done too.
 75367a4337.m4a	And then its corners.	And then its corners.
 7906d23f42.m4a	Still to do: the white corners.	Still to do: the white corners.
-03aa5544c8.m4a	We solve it like a 3x3, and every turn takes two layers.	We solve it like a 3 by 3, and every turn takes two layers.
 c7e12c645e.m4a	Turn the whole cube over, z2: like a steering wheel.	Turn the whole cube over, Z 2: like a steering wheel.
 0c7af76891.m4a	White is on top now.	White is on top now.
 fa5f63321c.m4a	Now the second layer.	Now the second layer.
@@ -417,7 +418,9 @@ a8f4d62e31.m4a	No green piece of this kind is on top.	No green piece of this kin
 bb616fb615.m4a	Back to the orange face.	Back to the orange face.
 d7258f3f1b.m4a	All side faces are done. Turn U until the top fits.	All side faces are done. Turn U until the top fits.
 c97e5c23ee.m4a	The yellow layer isn't done yet, so we begin with step 1.	The yellow layer isn't done yet, so we begin with step 1.
-e420988d55.m4a	Look only at nine squares of each face.	Look only at nine squares of each face.
+db2025a4cf.m4a	Now its first layer, the yellow one.	Now its first layer, the yellow one.
+85a0a6b7c6.m4a	First its cross.	First its cross.
+07bf111f52.m4a	Then its corners.	Then its corners.
 8e9ad4f7d8.m4a	First a yellow cross on top.	First a yellow cross on top.
 b31490ae02.m4a	Now the yellow corners.	Now the yellow corners.
 786cc7f919.m4a	The goal: four yellow edges on top, and each also fits the centre below it.	The goal: four yellow edges on top, and each also fits the centre below it.

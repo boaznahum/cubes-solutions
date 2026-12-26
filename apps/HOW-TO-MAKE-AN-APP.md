@@ -79,6 +79,7 @@ Boaz, 2026-12-25: one common page "with all features", instructions, "issues his
 | How much of the step is done, "0 of 4 done" | yes | no: it says how many tiles are not in place yet |
 | Grey: what doesn't matter yet | yes | yes |
 | "I'm lost", "Start again", "New cube" at the top | yes | yes |
+| **The version number at the top,** small and gray, x.y; a new one with every push (section 8) (#97, #98, #99) | #98 | yes |
 | The line at the top says which step it is, and is never cut on a phone (#28) | yes | yes |
 | Orange outline on the piece that moves, from the first turn to the last; every piece that changes places has one (#3) | yes | yes |
 | Cyan outline on the place; it stays during the moves and goes with the turns that carry it (#9, #75) | yes | yes |
@@ -88,11 +89,12 @@ Boaz, 2026-12-25: one common page "with all features", instructions, "issues his
 | Every step of the guide, from a full scramble to the solved cube (#22 to #26) | yes | yes |
 | The cube never changes its size or place from step to step; each line of text keeps its height (#32) | yes | yes |
 | A short text on the first screen that says the app is safe: free, nothing to install, no sign-up, the photos stay on the phone, everyone can read its code (a link). Only true sentences (#90, #91, #92) | yes | yes |
-| A part that is solved like another cube says so first: the squares of that cube flash in cyan, and the words tell how its moves are written here ("R becomes Rw") (#93) | no: it is that cube | #93 |
+| A part that is solved like another cube says so first: the squares of that cube flash in cyan, and the words tell how its moves are written here ("R becomes Rw") (#93) | no: it is that cube | yes |
+| **Voice off: the text rolls by itself,** like the credits of a film: a fixed place, the new sentence comes in at the bottom and pushes the older ones up; Next and ">>" work at any moment (#94, #95, #96) | yes | yes |
+| **The pace is in one place,** no fixed numbers in the code: the time for a sentence and a letter, the pauses, the speed of a turn and of ">>". The app only says "say this and wait"; with voice that is the end of the clip, without it a time from there. The reader chooses slow, normal or fast when the voice is off (#94, #95, #96) | yes | yes |
 | A cube drawn as in the realistic pictures, with floating hidden faces (#78) | yes | yes |
 | **The voice** | | |
 | A recorded voice for every sentence, never the phone's own; a sentence without a clip is only a subtitle | yes | yes |
-| **Voice off: the text rolls from the bottom up,** the newest sentence dark, the older ones pale, always in the same place; the reader can scroll back; Next and ">>" work at any moment; slow, normal, fast for the reader (#94, #95, #96; how: section 5, "Without the voice") | yes | #96 |
 | The speaker at the top right: off at once, the step goes on with the text; the choice holds for every cube and the next visit (#8, #13) | yes | yes |
 | Off also while "The voice is loading …" (#21) | yes | yes |
 | **Behind it** | | |
@@ -192,13 +194,11 @@ Every line here was a comment of his. Start with them instead of learning them a
 
 ## 6. The clips are made in the cloud session
 
-**All voices can be made here** (Boaz, 2026-12-26): make them yourself. The environment "cubes-solutions" has the Google key as a network secret (`get_environment` shows the host `texttospeech.googleapis.com`); it is added to the request on its way out, and nobody sees it. English: `python3 tools/bandaged-5x5/video/voice_clips.py LIST.txt OUTDIR`; Hebrew: `build/voice_he_clips.py`. Then `voice_list.mjs index` and `voice_speed.py`. Don't wait for his computer (2026-12-26: three clips waited for it for nothing).
+**All voices can be made here** (Boaz, 2026-12-26): make them yourself. The environment "cubes-solutions" has the Google key as a network secret (`get_environment` shows the host `texttospeech.googleapis.com`); it is added to the request on its way out, and nobody sees it. English: `python3 tools/bandaged-5x5/video/voice_clips.py LIST.txt OUTDIR`; Hebrew: `build/voice_he_clips.py`. Then `voice_list.mjs index` and `voice_speed.py`; a take that is too fast or too high: again with `CLIP_SPEED=0.9`. Don't wait for his computer (2026-12-26: three clips waited for it for nothing).
 
 Only if the environment has no key, on Boaz's computer:
 
 The Claude session **`video-creation-hw-server`** runs on his Windows computer and does the heavy work: videos and Blender pictures. It can make voice clips too: it has the Google key; the key is never in git, in Drive or in a chat.
-
-**English clips can also be made in a cloud session, without his computer** (Boaz, 2026-12-26). The Google key is a network secret of the environment `cubes-solutions`: the proxy adds it, no session sees it. Test: `curl -s -o /dev/null -w "%{http_code}\n" "https://texttospeech.googleapis.com/v1/voices?languageCode=en-US"` says 200. Then `cd tools/bandaged-5x5/video && FFMPEG=ffmpeg python3 voice_clips.py LIST.txt OUTDIR Umbriel` (the list: file, shown, spoken, with tabs). Compare speed and pitch with the other clips (`build/voice_speed.py`); too fast: again with `CLIP_SPEED=0.88`.
 
 1. Find it by its exact name with `list_sessions` (`mcp__claude-code-remote__...`), and write to it with `send_message`: `session_id`, and `session_name` too, as a check.
 2. **The first message may be refused** with `elevated_session_untrusted_device` and a `content_digest`. Call `confirm_repository_trust` with exactly that digest: Boaz gets a card in his app and answers it. Then send the message again. That ties the session to his trusted devices for good. If he says no, don't ask again.
@@ -229,6 +229,8 @@ The Claude session **`video-creation-hw-server`** runs on his Windows computer a
 ## 8. Putting it on the site
 
 - Work on the session's branch. When a visible change is ready and tested, ask Boaz with buttons: "Push" or "Not yet". A fix needs no question (Boaz, 2026-12-25). Then push to `main`, and compare the live files with the repository.
+- **Every push that changes an app has a new version number, x.y** (Boaz, 2026-12-26, #97). x: a big new feature, and y begins again at 0. y: a fix or a small change (1.9, then 1.10). It begins with 1.0, each app counts for itself, and it stands only in `src/version.js` (`VERSION`); the page shows it at the top, small and gray (`#version`). A push of only tests or documents keeps the number.
+- **Say the version whenever you ask him to approve,** "Push 3x3 app 1.4?", and when you tell him or write in an issue that something is live, "Live in 1.4". All sessions, the QA too.
 - GitHub Pages lets a phone keep files for 10 minutes. Tell him to reload after that, and never let new code meet an old list (section 5).
 - **After a push a reload can mix old and new files,** and then the app stops before it shows anything, so the cube looks forgotten. From the start: the loader at the end of `index.html` asks for the newest of each file before it starts the app, and the address carries the cube and the step after `#`, so a reload goes on there. Copy `test/update.cjs`; its new version must rename something that the old `app.js` uses, or the test shows nothing.
 - If the branch also holds something he hasn't approved, take only the approved commit to `main` (`git worktree`, `git cherry-pick`).

@@ -9,15 +9,16 @@ import { SAY34, SAY_Y } from './guide34.js';
 
 const ORDER = 'BRGO', NUMBER = ['', 'One edge is', 'Two edges are', 'Three edges are'];
 export const SAY5 = {
-  nine: 'Now only nine squares of each face matter.',
-  which: 'They are the corners, the edge middles and the centre.',
+  // steps 1 and 5 open with the 3x3: its squares flash in cyan while the first sentence is said (#93)
+  in3: { 1: 'This cube has a 3x3: the corners, edge middles and centres.', 5: 'Back to the 3x3: the corners, the edge middles and the centres.' },
+  moves3: 'We do the moves of the 3x3, but each turn takes two layers.',
+  wide: 'R becomes Rw, U becomes Uw.',
   pale: "The pale squares don't matter now. They just turn along.",
   // the opening: what is done of the 3x3 and what is left, each part lit up while it is said (#80)
   first5: 'The first layer is done: the yellow one.',
   second5: { left: 'Still to do: the second layer, four edges.', done: 'The second layer is done too.' },
   cross5: { left: 'Still to do: the last layer, the white one. First its cross.', done: 'The white cross is done too.' },
   corners5: { left: 'And then its corners.', only: 'Still to do: the white corners.' },
-  like: 'We solve it like a 3x3, and every turn takes two layers.',
   z2: 'Turn the whole cube over, z2: like a steering wheel.',
   white: 'White is on top now.',
   stage: { middle: 'Now the second layer.', up: 'Now a white cross on top.', sides: 'Now the side colours of the white cross.', places: 'Now the white corners go to their places.', twist: 'Now we turn the white corners.' },
@@ -78,7 +79,9 @@ function fitsTogether(start, rules) {
   return solved5(cube);
 }
 /** The parts of the 3x3, by the faces that a place is on (the colours of their centres): the place lights up, whatever stands there. */
-const LIT = { first: f => f.includes('Y'), second: f => f.length === 2 && !f.includes('Y') && !f.includes('W'), cross: f => f.length < 3 && f.includes('W'), corners: f => f.length === 3 && f.includes('W') };
+const LIT = { first: f => f.includes('Y'), edges1: f => f.length < 3 && f.includes('Y'), corners1: f => f.length === 3 && f.includes('Y'), second: f => f.length === 2 && !f.includes('Y') && !f.includes('W'), cross: f => f.length < 3 && f.includes('W'), corners: f => f.length === 3 && f.includes('W') };
+/** The opening of steps 1 and 5: where the 3x3 is, and that R becomes Rw. more: what is said between the two. */
+export const open3 = (cube, n, slow, more = []) => [{ say: SAY5.in3[n], flash: Object.keys(cube.colours).filter(big).map(place => ({ place, colour: 'cyan', only: true })) }, ...(slow ? [SAY5.pale, ...more, { say: SAY5.moves3, lit: 'all' }] : []), SAY5.wide];
 /** Is this square pale in a step with `pale`? */
 export function isPale(cube, id, pale) {
   if (!pale) return false;
@@ -122,7 +125,7 @@ export function part5({ cube, step: add, next, slow, later, known }) {
   }
 
   next();
-  step({ opens: 5, title: 'Step 5', acts: [SAY34.part[5], S.nine, ...(slow() ? [S.which, S.pale] : [])] });
+  step({ opens: 5, title: 'Step 5: back to the 3x3', acts: [SAY34.part[5], ...open3(cube, 5, slow())] });
   if (!fitsTogether(cube, rules())) { step({ title: 'Some squares are not right', acts: [S.odd], lines: [{ ok: false, text: 'Put the colours right, or take new photos.' }], end: true, mend: true }); return false; }
   // what is done and what is left. A later part counts as done only when the ones before it are: they turn it again
   const right5 = part => Object.keys(cube.colours).every(id => !big(id) || !LIT[part](pieceOf(id).map(x => cube.colours[x[0] + '33'])) || cube.colours[id] === cube.colours[id[0] + '33']);
@@ -131,7 +134,7 @@ export function part5({ cube, step: add, next, slow, later, known }) {
   for (const name of STAGES) {
     stage = name; pale = { places: 'all', twist: 'all' }[name] || name; next();
     let hit = ask(name, rules(), see), last = null, mine = null, side = null;
-    if (hit.over) { pale = 'all'; step({ opens: 5, title: 'Turn z2', acts: [...why(S.like), ...whole(hit.moves, []), S.white], place: { stage: null } }); pale = name; hit = ask(name, rules(), see); }
+    if (hit.over) { pale = 'all'; step({ opens: 5, title: 'Turn z2', acts: [...whole(hit.moves, []), S.white], place: { stage: null } }); pale = name; hit = ask(name, rules(), see); }
     const right = name === 'middle' ? ['FR', 'BR', 'BL', 'FL'].filter(at => [...at].every(f => see(at, f) === see(f, f))).length : 0;
     if (hit.do === 'done') { step({ title: NAME[name], acts: [S.stage[name], S.already[name]], wait: false }); continue; }
     step({ title: NAME[name], acts: [S.stage[name], ...why(S.aim[name], name === 'places' && S.turned, right && S.some(right)), ...(name === 'twist' ? [S.noTurn(NAMES[see('F', 'F')]), S.broken, S.keep] : [])], wait: slow() });

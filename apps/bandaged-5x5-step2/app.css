@@ -10,6 +10,8 @@ button, :where(#ways) label { font: inherit; border: 1px solid var(--line); back
 #ways label:focus-within, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .link { background: none; border: 0; padding: .3rem; min-height: 44px; color: var(--accent); text-decoration: underline; }
 .row { display: flex; gap: .6rem; margin: .8rem 0; } .row button { flex: 1; }
+/* over the first line, out of the flow: nothing moves because of it */
+main { position: relative; } #version { position: absolute; top: 1px; left: 0; right: 0; text-align: center; font-size: .68rem; line-height: 1; color: var(--muted); pointer-events: none; }
 .crumb { display: flex; justify-content: space-between; align-items: center; }
 #thumbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: .6rem; margin: 1rem 0; }
 #thumbs button { padding: 0; overflow: hidden; border-width: 3px; aspect-ratio: 3/4; position: relative; }
@@ -34,7 +36,11 @@ button, :where(#ways) label { font: inherit; border: 1px solid var(--line); back
 #where b { color: #fff; padding: .05rem .5rem; border-radius: 6px; } b.green { background: #1f7a43; } b.blue { background: #2362a8; } b.grey { background: #5f5e58; }
 #guide h2 { margin: 0; height: 2.6rem; line-height: 2.6rem; white-space: nowrap; border: 0; padding: 0; } #guide h2.big { font-size: 2.2rem; text-align: center; }
 h2 .now { color: var(--accent); } h2 .seq { opacity: .35; }
-#subtitle { height: 2.7em; margin: .1rem 0; font-size: 1.1rem; line-height: 1.35; }
+#rolled { height: 4.05em; margin: .1rem 0; font-size: 1.1rem; line-height: 1.35; } #rolled p { margin: 0; } #rolled:not(.off) #subtitle { height: 100%; } #rolled:not(.off) .old { display: none; }
+/* the voice is off: the sentences roll from the bottom up in the same place, the newest dark, the older ones pale; an empty box above them, so that the first one comes from below too */
+#rolled.off { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; } #rolled.off::-webkit-scrollbar { display: none; } #rolled.off::before { content: ''; display: block; height: 100%; } #rolled .old { color: var(--muted); opacity: .75; }
+/* slow, normal, fast: in the free corner beside the cube, so that nothing moves when they come */
+#cubebox { position: relative; } #pace { position: absolute; bottom: 0; inset-inline-start: 0; display: grid; width: 62px; } #pace[hidden] { display: none; } #pace button { padding: 0; min-height: 34px; font-size: .8rem; border-radius: 0; } #pace button + button { border-top: 0; } #pace button:first-child { border-radius: 10px 10px 0 0; } #pace button:last-child { border-radius: 0 0 10px 10px; } #pace [aria-pressed=true] { background: var(--fg); color: var(--bg); }
 #lines { list-style: none; padding: 0; margin: 0; } #lines li { padding-block: .15rem; padding-inline: 1.7rem 0; position: relative; } #lines li.small { margin-inline-start: 1.7rem; }
 #lines li[data-ok]::before { position: absolute; inset-inline-start: .1rem; font-weight: 700; } #lines li[data-ok=true]::before { content: "✓"; color: #1f8a4c; } #lines li[data-ok=false]::before { content: "✗"; color: #d8312c; }
 #back:disabled { opacity: .4; cursor: default; }
@@ -73,12 +79,12 @@ main.guiding { padding-top: .3rem; } .guiding .crumb { margin: 0; } .guiding .wa
 .guiding .cube { max-width: min(100%, 52vh); max-width: min(100%, 52svh); }
 #guide #cube { max-width: 460px; max-width: clamp(230px, calc((100svh - 24rem) / 1.02), 460px); width: 100%; }
 #lines .case { all: unset; cursor: pointer; display: block; min-height: 1.9rem; } #lines .now { font-weight: 600; } #lines .case:focus-visible { outline: 3px solid var(--accent); }
-@media (max-height: 620px) { #guide #stage h2 { height: 2.3rem; line-height: 2.3rem; } #guide #stage h2:not(.big) { font-size: 1.15rem; } #guide #subtitle { margin: 0; font-size: 1rem; } #stage #bar { padding: .3rem 0; margin: .2rem 0 0; } #guide #cube { max-width: clamp(130px, calc((100svh - 21.5rem) / 1.02), 460px); } }
+@media (max-height: 620px) { #guide #stage h2 { height: 2.3rem; line-height: 2.3rem; } #guide #stage h2:not(.big) { font-size: 1.15rem; } #rolled { margin: 0; font-size: 1rem; height: 2.7em; } #stage #bar { padding: .3rem 0; margin: .2rem 0 0; } #guide #cube { max-width: clamp(130px, calc((100svh - 21.5rem) / 1.02), 460px); } }
 /* a phone on its side: the cube on the left, the rest on the right */
 @media (max-height: 480px) and (min-width: 560px) {
   main.guiding { max-width: 900px; }
   #stage { display: grid; min-height: 0; grid-template: auto auto auto auto minmax(0, 1fr) auto / minmax(0, 1fr) minmax(0, 1.2fr); column-gap: 1rem; }
-  #stage > * { grid-column: 2; } #guide #stage > #cube { grid-column: 1; grid-row: 1 / -1; max-width: calc((100svh - 3.4rem) / 1.02); align-self: start; }
+  #stage > * { grid-column: 2; } #rolled { height: 4.05em; } #guide #stage > #cubebox { grid-column: 1; grid-row: 1 / -1; align-self: start; } #guide #cube { max-width: calc((100svh - 3.4rem) / 1.02); }
 }
 #palette { margin-top: .5rem; display: flex; gap: .4rem; justify-content: center; } #palette[hidden] { display: none; } #palette button { width: 46px; height: 46px; min-height: 0; padding: 0; border: 2px solid var(--line); }
 #palette [aria-pressed=true] { outline: 3px solid var(--accent); outline-offset: 2px; }

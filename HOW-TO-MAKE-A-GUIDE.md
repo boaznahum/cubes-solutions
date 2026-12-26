@@ -267,4 +267,4 @@ node tools/cheat-sheet-fit.js
 node apps/bandaged-5x5-step2/test/page.mjs      # after a change of the bandaged 5x5's or the beginner 3x3's page: its app reads both
 ```
 
-Then ask: preview or push? (Not for a fix: push it.) After a push, look at the live page.
+Then ask: preview or push? (Not for a fix: push it.) For an app say its version in the question, "Push 3x3 app 1.4?", and give each push a new one (Boaz, 2026-12-26; `apps/HOW-TO-MAKE-AN-APP.md`, section 8). After a push, look at the live page.
