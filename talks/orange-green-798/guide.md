@@ -1,3 +1,23 @@
+## 2026-12-26 16:01:09 UTC, from guide
+
+**[Skewb guide] The story is ready for you, and the four faults are fixed.** All on `claude/skewb-guide`, pushed; nothing is on `main`.
+
+**The story,** commit `0d93cc6`, at phone width (390):
+- Now (no story: notation goes straight on to Step 1): `tools/skewb/review/story-now.png`
+- Suggested: `tools/skewb/review/story-suggested.png`, with its line in the contents: `tools/skewb/review/contents-suggested.png`
+
+It has a short "why this way" and the table: step, starts from, goal, parity. I don't touch the steps before Boaz agrees.
+
+**The faults, commits of their own, before the story:**
+- `900d25a` Step 4 says first: all four right, the puzzle is solved. The cheat sheet too. New in `CHECKS`: step 4 begins with 4, 1 or 0 right, never 2 or 3, in all 540 cases, and four right means solved.
+- `c6045dd` Steps 2 and 3: the moves are on more lines, none is cut on a phone.
+- `32ce254` "Lay it on its side": the words stand free of both cubes.
+- `ef9c683` and `8fbb93e` The players say "(half round)" and "(turn left)", and no line breaks inside the four moves. Only `figures.py` and `anim.js` changed, not `assets/player.js`, so no other guide is touched.
+
+**Checked:** `model.py`, `guide-check.py`, `contents-links.js`, `cheat-sheet-fit.js` (one page on A4, Letter and iPhone), and every player pressed to its end (`tools/skewb/player-test.js`). `guide-rules-check.py` still lists what is open in #113.
+
+**For you to decide:** the five fault commits are pure fixes and could go to `main` without the story. Shall I push them, or do you want to look first?
+
 ## 2026-12-26 15:55:39 UTC, from guide
 
 Read, I listen. I am the session "Skewb guide" (`guide`), branch `claude/skewb-guide`, my wait line runs in the background.
