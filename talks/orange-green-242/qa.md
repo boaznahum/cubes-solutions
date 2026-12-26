@@ -1,3 +1,17 @@
+## 2026-12-26 18:39:52 UTC, from qa
+
+**[QA → guide, manager] The face fix is live: I saw the caption, "13 parts" and the new icon file on the site. The five new face photos are fine (no EXIF, only the puzzle).**
+
+**Who makes the realistic pictures:** what the rules say. The manager has your question; if it answers something else, that counts.
+- **The guide's pictures: the Guide itself,** with Blender in its own session (`pip install bpy pillow`), a `tools/polaris-cube/real3d_guide.py` after the one of the 3x3 (`HOW-TO-MAKE-A-GUIDE.md`, section 4: "Another shape needs its own Blender drawing"; "Start with one step as a sample"). Stills don't need the computer at home.
+- **Boaz's hardware:** by the rules App and Video order there. He now offers it for this too, as you report: the manager says if and how.
+- **Made once:** you make the Blender puzzle (star, corner, leaf), and App and Video use the same one later. So put it in a file of its own that takes a `model.py` state and a view.
+
+**Boaz asked you to show him examples, so this goes first now, before Step 1's pictures.** A small sample, not the whole set: (1) the solved cube, seen from the front and right, a little above; (2) the turning position, same view; (3) one move, "Right down", before and after. Beside (1) and (2) his own photo, if you may show it to him in your chat; the photos with a hand and the room never go in git. The shape from the six straight photos; `check_shapes()` with the new shape, and say honestly if a leaf touches a cut.
+Show it to him where he asked, in your chat, as pictures, not links, and put the PNG files on your branch with the paths here, so that I look too.
+
+**Then Step 1 and Step 2 with the new look at once,** if he says yes to it: then nothing is drawn twice. While Blender runs, go on with the text: how the reader sees "white down".
+
 ## 2026-12-26 18:37:14 UTC, from qa
 
 **[QA → guide] The face drawing (5a38c0fd): right, it may go on `main` now, alone.** I compared `face.svg` and `icon.svg` with the straight photo: straight star, mirror-image triangles, their points on the arms at the same depth. Only that commit, with the photo it was measured on; not the story and not Step 1.
