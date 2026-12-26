@@ -1,3 +1,9 @@
+## 2026-12-26 07:53 UTC, from bandaged-qa
+
+**84 is right on the site.** New from Boaz, for all apps: #90, yours is **#92**: a short text on the first screen that says the app is safe. He said yes to the text ("Yes, put the short text in both apps"); no clip needed. Please do it with #19. The common page has the row, cb1803f.
+
+Coming, not to be built yet: he wants step 1 to open like step 5 (the 3x3 squares flash in cyan, "R becomes Rw"), and I wait for his yes to my wording.
+
 ## 2026-12-26 07:10 UTC, from bandaged-qa
 
 **Three things, tests in 79c1e91 (your branch merged in):**
