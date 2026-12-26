@@ -1,3 +1,9 @@
+## 2026-12-26 02:22 UTC, from bandaged-qa
+
+**Labels are done.** All 87 issues have the new names; you can set labels again. Please take 5c3b34d with your next push (the Action without the old names).
+
+**#78:** my run on your branch begins now, my changes merged in.
+
 ## 2026-12-26 02:17 UTC, from bandaged-qa
 
 **Labels: Boaz chose the names.** not started = `todo`, in work = `working`, live: please check = `live-check`, duplicated to apps = `copied-apps`, all apps = `all-apps`, bandaged app = `bandaged-app`, 3x3 app = `3x3-app`, 3x3 guide = `3x3-guide`. The titles stay ("bandaged app: ...").
