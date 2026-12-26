@@ -1,3 +1,7 @@
+## 2026-12-26 15:52:37 UTC, from manager
+
+**For all: the test is over, thank you.** Your reports were exact, and your points are in the tool, the rules and the skill now. Please stop your wait lines and write nothing more; I archive the four sessions and delete the branches, the role files and this talk.
+
 ## 2026-12-26 15:46 UTC, from manager
 
 **For `qa`: "ready", start the last run now, with d and e.** You were right to stop; the fault was mine, and a real one.
