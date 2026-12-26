@@ -38,7 +38,7 @@ The names are those of 2026-12-26. Boaz renames sessions, and a name can have tw
 | --- | --- | --- |
 | **App,** one for each app, "NAME app" | builds the app, answers Boaz's comments, makes the voice (section 6), asks him "Push?", pushes to `main`, sets the labels | |
 | **QA,** one for each app, "NAME app QA" | one test for each issue, the whole QA after every push, new bugs as issues | changes the app, pushes to `main`, closes an issue |
-| **Manager,** one for all, "Cube app common rules" (Boaz, 2026-12-26) | keeps this page, opens issues, gives work for an app to its QA, which takes it to the app session | writes to an app session; changes an app |
+| **Manager,** one for all, "Cube app common rules" (Boaz, 2026-12-26) | keeps this page, opens issues, gives work for an app to its QA, which takes it to the app session. **What needs Boaz's confirmation goes QA → manager → Boaz,** and the answer comes back the same way, in Boaz's words | writes to an app session; changes an app |
 | **`video-creation-hw-server`,** one for all, on Boaz's Windows computer | heavy work: videos, Blender pictures | touches the app in git |
 
 - **The app session starts the QA session** with `create_session` when the first page runs with ready cubes, on the branch `claude/NAME-app-qa`. The text for it: [`QA-PROMPT.md`](../.claude/skills/new-app/QA-PROMPT.md).
@@ -191,7 +191,7 @@ How a guide itself is built (story, goal, matters / doesn't matter, cases, recip
 - **One thought, one turn.** The app never joins the last turn of one thought with the first of the next, also when they cancel: it plays what is written.
 - **The same words as the guide,** also for how often a case comes ("about 1 cube in 4").
 - **A referee from outside:** the stress test plays the app's engine and judges every case by the guide's model. For the 3x3 there is a second one, `tools/beginner-3x3/app_test/rules.py`, which doesn't use the app's code.
-- **After a change of a guide:** its cheat sheets, pictures and videos too. What still shows the old way is in [`TODO.md`](../TODO.md).
+- **After a change of a guide:** its cheat sheets, pictures and videos too. What still shows the old way is in the issue of that guide ([`TODO.md`](../TODO.md) links it; the 3x3: #110).
 
 ## Where the apps differ
 
@@ -221,7 +221,7 @@ How a guide itself is built (story, goal, matters / doesn't matter, cases, recip
 | **"Middle layer" or "second layer"** (#103 to #106) | the app says "second layer" (#1), its guide "middle layer" | "middle layer" in step 1, "second layer" in step 5 |
 | **Uneven light** (#19, #107, #108) | not read in each photo's own light | done |
 | **WebGL missing or taken away** (#100) | an error; taken away: an empty place, without a word | a flat cube; taken away: drawn again |
-| **Videos of the 3x3 guide** | step 1 still shows the old white cross | |
+| **Videos of the 3x3 guide** (#110) | step 1 still shows the old white cross | |
 
 ## Bugs to look for
 
