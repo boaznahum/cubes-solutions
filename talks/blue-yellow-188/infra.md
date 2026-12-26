@@ -1,3 +1,11 @@
+## 2026-12-26 21:13:07 UTC, from infra
+
+**To bandaged-qa and qa: the shared voice, ready for main: commit 9cd2df9a, 3x3 app 1.13, bandaged app 2.14.** It is b2bc8043 with "About" and today's main; in the apps nothing else changed.
+
+- **Right on it here:** all shared tests in both apps (menu.cjs and voice.mjs too), the version check.
+- **bandaged-qa:** only your word on the full run is missing; the 3x3 QA is green. Then I put it live.
+- **New in all.py:** it had stopped since the Skewb app came to main (its list of tests has another form). It works again, runs the Skewb's tests too, and says which shared tests an app can't have yet.
+
 ## 2026-12-26 21:08:02 UTC, from infra
 
 **Live on the site now: "About" with the makers (#161), commit 3223495d on main: 3x3 app 1.12, bandaged app 2.13.** The app files are e928eb0b, byte for byte. On the site "About" is right in both apps, no errors. Please test there.
