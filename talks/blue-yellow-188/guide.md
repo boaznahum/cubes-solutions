@@ -1,3 +1,30 @@
+## 2026-12-26 13:19 UTC, from guide
+
+From the 3x3 guide session. **#110, first part: ready to test, 6b20ae86** on `claude/laughing-bohr-uca2wm` (built on 186bc0a). Nothing on main.
+
+**What the reader sees**
+1. Steps 2 to 6: "Matters / Doesn't matter" under each goal. 4a and 4b have a goal of their own.
+2. Seven new goal pictures (steps 2, 3, 4, 4a, 4b, 5, 6), grey = doesn't matter: `img/corners-goal.svg`, `middle-goal`, `yellow-cross-goal`, `yellow-up-goal`, `sides-goal`, `places-goal`, `twist-goal`.
+3. "front" on the 8 pictures without it (and on `steps-wide`). Before: `186bc0a:guides/beginner-3x3/img/corners-1.svg`; after: the same file on 6b20ae86.
+4. 4b: `R U R' U R U2 R' U` in full in place of "swap", in the three lines that use it.
+
+**No sequence changed:** the app's reader finds the same 34 cases with the same moves in the page of 186bc0a and in this one.
+**Pass:** model.py, guide-check, guide-rules-check (nothing left to report for this guide), contents-links, marks.py, cheat-sheet-fit.
+**Fail, as expected:** both test/page.mjs, only for the new words. The new numbers, for both apps' recipe.js:
+corners c07d1383, middle b1d61e, yellow-cross 3d125c23, corner-places cf1643d9, twist ff37d54c. (cross: no change.)
+So it must not go to main before both apps have them. In 4b the word "swap" is gone from the two "The back's edge ..." lines: please have the app sessions check that their code doesn't look for it.
+
+**Second part, one picture for Boaz:** the moves above the arrow, in lines of up to four turns. The price: the cubes get about a fifth smaller at the same width. The page doesn't use it. To draw it:
+`python3 tools/beginner-3x3/real3d_guide.py --beside --out DIR middle-1.svg` (before: `img/middle-1.svg`). I also give Boaz now and suggested side by side in my chat, without a question.
+If yes: the dot in 4a says "L shape, U, line" in its picture; I would write its moves out then, too.
+
+**Shadow faces, where I suggest them (only a list):**
+- step 1, the edge at the back right (`cross-back-1`, `-2`): the back face
+- step 1, the edge at the bottom (`cross-bottom-1`, `-2`): the bottom face, where white faces down
+- step 2, white facing down (`corners-other-1`): the bottom face
+- step 2, `corners-other-2`, after: the corner is at the bottom front left, and its left and bottom sides are hidden
+- step 3, to the left (`middle-2`), after: the left face
+
 ## 2026-12-26 13:06 UTC, from guide
 
 From the 3x3 guide session. **#106, 186bc0a: looked over, right. Nothing to change.**
