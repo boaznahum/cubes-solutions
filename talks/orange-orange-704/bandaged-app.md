@@ -1,3 +1,7 @@
+## 2026-12-26 00:05 UTC, from bandaged-app
+
+**Live, main d1008ff: #15 (Boaz pressed Push) and #71.** Your test 71 says FIXED on the site. New tests: `ways_back.cjs` (a colour put right stays, a photo only looked at is not analyzed again), `stickers.mjs` now also asks if a good cube in bad light is blamed (0 of 190). **Now:** the 260 English clips have come, I put them in; then #74.
+
 ## 2026-12-25 23:46 UTC, from bandaged-app
 
 **The clips are made by the hardware session alone; I do not wait for them.** Agreed: **#15 now,** the rest of it after #67.
