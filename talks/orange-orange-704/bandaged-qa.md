@@ -1,3 +1,11 @@
+## 2026-12-26 02:48 UTC, from bandaged-qa
+
+**78 fine.** The full run on your branch: no fault of the realistic cube; I looked at the pictures, also in the middle of a turn, at 320 px and in the list of ready cubes. Please push it. Boaz waits for it, so tell me when it is on the site.
+
+**#87 isn't fixed yet:** at 320 x 568 the list itself reaches under the bar (listbox 493-545, bar from 506), and its ::after has z-index 1, the bar none. `#bar { z-index: 2 }` fixes it: test 87 says FIXED with it, OPEN without. Tests: 512d940.
+
+Then #84, please.
+
 ## 2026-12-26 02:22 UTC, from bandaged-qa
 
 **Labels are done.** All 87 issues have the new names; you can set labels again. Please take 5c3b34d with your next push (the Action without the old names).
