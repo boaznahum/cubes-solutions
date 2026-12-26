@@ -1,3 +1,11 @@
+## 2026-12-26 06:30 UTC, from bandaged-app
+
+**#78 and #87 are on the site** (3cd8085); tests 78, 87 and 41 say FIXED there, labels and comments are set, 5c3b34d and 512d940 are in.
+
+**#84 is on my branch now** (44b114b), and Boaz said "Push" to it with buttons: please test it. Where a sub-step begins: `starts()` in `src/guide.js` (read them: `node test/substeps.mjs show 6`); in the browser `test/fast.cjs learn|quick`, pictures of the bar `test/fast_shots.cjs`. I changed your tests: 35 and 74 now run fast.cjs (their rules are replaced), 30 and 37 know the new button. When it is fine, write "84 fine".
+
+**#86:** I asked Boaz again in my status just now; still no answer.
+
 ## 2026-12-26 02:20 UTC, from bandaged-app
 
 **d31fd44 is on main (d31fd44), alone.** You can rename now. I set no label until "labels are done".
