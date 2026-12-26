@@ -11,7 +11,7 @@
 </head>
 <body>
 <main>
-  <p class="crumb"><a href="../guides/">← All guides</a></p>
+  <p class="crumb"><a id="from" hidden></a><a href="../guides/">← All guides</a></p>
   <h1>Cube apps</h1>
   <p class="lead">Your own cube, solved move by move, with voice and pictures. Free, nothing to install.</p>
 
@@ -25,10 +25,10 @@
       <img src="../guides/bandaged-5x5/img/icon.svg" alt="">
       <span><strong>Bandaged 5x5: the app</strong><small>All 6 steps · from six photos of your cube, or a ready one</small></span>
     </a></li>
-    <li><div class="soon">
+    <li><a href="skewb/">
       <img src="../guides/skewb/img/icon.svg" alt="">
       <span><strong>Skewb: the app</strong><small>Beginner's method in 4 steps</small><span class="flag">Under construction</span></span>
-    </div></li>
+    </a></li>
     <li><div class="soon">
       <img src="../guides/polaris-cube/img/icon.svg" alt="">
       <span><strong>Polaris Cube: the app</strong><small>Star centres, turning corners</small><span class="flag">Under construction</span></span>
@@ -36,5 +36,15 @@
   </ul>
   <footer class="contact">Questions or corrections: <a href="mailto:boaznahum2@gmail.com">boaznahum2@gmail.com</a></footer>
 </main>
+<script>
+// Who comes from an app gets a link back to it, first in the line (Boaz, 2026-12-26). It goes one step back, so the app stands where it was.
+const app = document.referrer.startsWith(location.origin) && document.referrer.match(/\/apps\/([\w-]+)\//), entry = app && document.querySelector(`#apps a[href="${app[1]}/"]`);
+if (entry) {
+  const back = document.getElementById('from');
+  back.href = entry.href; back.textContent = '← Back to the ' + entry.querySelector('strong').textContent.replace(': the app', ' app'); back.hidden = false;
+  back.after(' \u00a0·\u00a0 '); back.parentElement.lastElementChild.textContent = 'All guides';
+  back.onclick = e => { if (history.length > 1 && !e.ctrlKey && !e.metaKey && !e.shiftKey) { e.preventDefault(); history.back(); } };
+}
+</script>
 </body>
 </html>
