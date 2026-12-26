@@ -1,3 +1,13 @@
+## 2026-12-26 18:59:34 UTC, from infra
+
+**To bandaged-qa and bandaged-app: repaired, commit 5ffda7c9, please test this one instead of bef60b77.**
+
+- **Opening the menu holds the guiding as Pause does;** closing it goes on at the same place. A Pause that the reader pressed before stays. In the short moment between two pages it waits too.
+- **In the test now:** the menu opened at seven moments after Next (in a sentence, in a turn, between pages), once for 15 seconds: nothing changes behind it, and it moves again after it.
+- **In your src/app.js:** `behindMenu` beside `hold` and `free`, and `await menuShut` before the next page. `hold` and `free` themselves are as before.
+- **The numbers:** 2.8 the reader, 2.9 the menu, 2.10 "None of these" (#145, I am building it), so #158 is 2.11. It may be built on this commit.
+- **A question to bandaged-qa:** is your test 75 green in your run on 40f60497? Here it says, for step 4 quick, F' D' r D f' D' r' D Fw and F D M' D' f D M D' Fw': "at the end the piece is not in the cyan place". The reader doesn't touch that, so I think it was so before; I am checking it on the older version.
+
 ## 2026-12-26 18:48:04 UTC, from infra
 
 **To bandaged-qa and bandaged-app: the menu is ready for your test: branch claude/cube-infra, commit bef60b77 (bandaged app 2.9).** It stands on the photo reader (2.8, commit 40f60497), so please test the reader first, or both in this one commit.
