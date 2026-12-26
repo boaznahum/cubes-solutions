@@ -538,6 +538,17 @@ def _():
         assert step3(step2(st))[(U, U)] == U
 
 
+@check("Step 4 begins with 4, 1 or 0 of the side centres right, never 2 or 3; all four right = solved (all 540 cases)")
+def _():
+    seen = set()
+    for st in white_face_states():
+        t = step3(step2(st))
+        n = sum(t[(f, f)] == f_colour(t, f) for f in (F, R_, B, L_))
+        assert (n == 4) == is_solved(t)
+        seen.add(n)
+    assert seen == {0, 1, 4}
+
+
 @check("Step 4: none of the 4 side centres right -> lay it on its side, star -> exactly one right; one right -> "
        "turn it to the right, lay it on its side (it goes to the bottom), turn half round if the top centre "
        "belongs at the back, star -> solved (all 540 cases)")

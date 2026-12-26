@@ -78,7 +78,7 @@ def check(folder):
     if bad:
         out.append(f'{len(bad)} pictures would print in dark colours: {", ".join(bad[:3])}')
     if name not in NOT_CUBES:
-        bad = [p[4:-4] for p, s in drawn.items() if not re.search(r'>\s*front', s, re.I)]
+        bad = [p[4:-4] for p, s in drawn.items() if not re.search(r'>\s*front(\s*<|:| (view|edge|face)\b)', s, re.I)]
         if bad:
             out.append(f'{len(bad)} of {len(drawn)} drawings without the word "front": {", ".join(bad)}')
     turns = re.findall(r"<code>[^<]*(?<![A-Za-z])y['2’]?(?![A-Za-z])[^<]*</code>", main)

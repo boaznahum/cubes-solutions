@@ -212,8 +212,8 @@ def move_arrow(f, x, y, top="", bottom="", length=100):
                f'class="head"/>')
     for i, line in enumerate(t for t in top.split("|") if t):
         f.text(x, y - 16 - 24 * (len(top.split("|")) - 1 - i), line, 20, True)
-    if bottom:
-        f.text(x, y + 34, bottom, 20, True)
+    for i, line in enumerate(t for t in bottom.split("|") if t):
+        f.text(x, y + 34 + 24 * i, line, 20, True)
 
 
 def front_label(f, x, y, s, text="front"):
@@ -297,18 +297,18 @@ def fig_moves():
 
 
 def fig_whole_turns():
-    for name, seq, top, label in (
-            ("turn-left.svg", "y", "turn left|top stays on top", "Turn the whole puzzle a quarter to the left, the top "
+    for name, seq, top, bottom, label in (
+            ("turn-left.svg", "y", "turn left|top stays on top", "", "Turn the whole puzzle a quarter to the left, the top "
              "staying on top: the front goes to the left and the right face comes to the front"),
-            ("turn-half.svg", "y2", "turn half round|top stays on top", "Turn the whole puzzle half round, the top "
+            ("turn-half.svg", "y2", "turn half round|top stays on top", "", "Turn the whole puzzle half round, the top "
              "staying on top: the back comes to the front"),
-            ("turn-side.svg", "side", "lay it on its side|top goes to the right", "Lay the whole puzzle on its side: "
+            ("turn-side.svg", "side", "lay it on|its side", "top goes|to the right", "Lay the whole puzzle on its side: "
              "the top goes to the right, the bottom to the left, the front stays in front")):
         f = Fig(640, 290, label)
         s = 58
         cube(f, m.SOLVED, 150, 140, s)
         front_label(f, 150, 140, s)
-        move_arrow(f, 320, 140, top)
+        move_arrow(f, 320, 140, top, bottom)
         cube(f, m.run(seq), 490, 140, s)
         front_label(f, 490, 140, s)
         f.save(name)
@@ -598,6 +598,10 @@ WHOLE_TEXT = {"y": "turn the whole puzzle a quarter left", "y'": "turn the whole
               "y2": "turn the whole puzzle half round", "side": "lay the puzzle on its side"}
 
 
+# under the player, as the page says it: never a letter for a whole-puzzle turn
+TOKEN = {"y": "(turn left)", "y'": "(turn right)", "y2": "(half round)", "side": "(lay on its side)"}
+
+
 def anim_data(start, rounds, label, views=("front", "back"), grey_fn=None):
     s, w, h = 34, 400, 210
     f = Fig(w, h, label)
@@ -632,9 +636,19 @@ def anim_data(start, rounds, label, views=("front", "back"), grey_fn=None):
             steps.append(dict(frame(nxt, st, mv), t=m.WORDS.get(mv, WHOLE_TEXT.get(mv, mv)), g=r, a=mv))
             st = nxt
     data = {"base": f.svg(), "keys": keys, "dur": 900, "start": frame(start, None, ""),
-            "groups": [{"label": t, "cap": c, "moves": [[mv, False] for mv in ms]} for t, c, ms in rounds],
+            "groups": [{"label": t, "cap": c, "moves": [[TOKEN.get(mv, mv), False] for mv in ms]} for t, c, ms in rounds],
             "steps": steps}
     return data, st
+
+
+def star_rounds(end):
+    """The star algorithm on three lines, so that a phone breaks no line inside the four moves."""
+    four = m.SLEDGE.split()
+    out = [("star algorithm, the first four", "now turn half round.", four),
+           ("turn half round", "now the same four moves.", ["y2"]),
+           ("star algorithm, the same four", end, four)]
+    assert [mv for _, _, ms in out for mv in ms] == m.STAR.split()
+    return out
 
 
 def animations():
@@ -651,13 +665,13 @@ def animations():
                                   "Animation of Step 2 from two yellows on top: sledgehammer, turn, sledgehammer",
                                   grey_fn=centres)
     assert m.yellow_up(end) == 4
-    out["star"], end = anim_data(s3_case(), [("star algorithm", "the yellow centre is on top.", m.STAR.split())],
+    out["star"], end = anim_data(s3_case(), star_rounds("the yellow centre is on top."),
                                  "Animation of the star algorithm: Right down, Left down, Right up, Left up, turn "
                                  "half round, the same four")
     assert end[(m.U, m.U)] == m.U
     go, half = s4_cases()
-    out["step4"], end = anim_data(half, [("half round", "the top centre's home is in front now.", ["y2"]),
-                                         ("star algorithm", "every centre is right.", m.STAR.split())],
+    out["step4"], end = anim_data(half, [("half round", "the top centre's home is in front now.", ["y2"])]
+                                 + star_rounds("every centre is right."),
                                   "Animation of Step 4: turn half round, then the star algorithm")
     assert m.is_solved(end)
     with open(os.path.join(HERE, "anim.js"), "w") as fh:
