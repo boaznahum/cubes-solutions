@@ -40,9 +40,11 @@ for x, name in ((20, "3x3"), (520, "Bandaged 5x5")):
         line((at + 87, 715), (at + 87, 790), colour=GO, arrow='marker-end="url(#go)"')
         line((at + 87, 900), (at + 87, 1010), colour=HW, dash=DASH)
     out.append(f'<text x="{x + 230}" y="764" font-size="20" fill="{GO}" text-anchor="middle">changes</text>')
+for x, y, colour, words in ((270, 336, INK, "reports"), (512, 980, INK, "questions"), (165, 980, HW, "orders"), (665, 980, HW, "orders"), (512, 162, INK, "asks, brings the answer")):
+    out.append(f'<text x="{x}" y="{y}" font-size="20" fill="{colour}">{words}</text>')
 box(90, 1010, 820, 120, "Hardware session", "one for all cubes, on the computer at home|realistic pictures and videos, each made only once", "#efdcf8", HW)
 box(90, 1160, 820, 100, "A new cube", "Boaz activates it; the Manager creates the same four sessions", "#fff", "#889", dash=DASH)
-for y, colour, dash, t in ((1300, INK, "", "reports to; questions go up, answers come down"), (1335, GO, "", "each change in the guide goes on to the app and the videos"), (1370, HW, DASH, "orders for the hardware session")):
+for y, colour, dash, t in ((1300, INK, "", "reports and questions go up, answers come down"), (1335, GO, "", "each change in the guide goes on to the app and the videos"), (1370, HW, DASH, "orders for the hardware session")):
     line((120, y - 7), (180, y - 7), colour=colour, dash=dash)
     out.append(f'<text x="200" y="{y}" font-size="22" fill="#445">{t}</text>')
 out.append('<text x="500" y="1420" font-size="23" font-weight="700" fill="#445" text-anchor="middle">They all talk by themselves, through the git inbox where messages are blocked.</text>')
