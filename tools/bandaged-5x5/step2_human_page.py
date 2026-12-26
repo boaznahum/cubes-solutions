@@ -284,7 +284,7 @@ def page():
 <li><span class="rd">Red:</span> a long tile that lies exactly there blocks the moves.</li>
 <li>The left, back and bottom faces float next to the cube, as if you look through it. Grey stickers can be anything.</li>
 </ul>
-<p>The moves: <code>Fw</code> turns the front two layers together (<code>Rw</code>, <code>Lw</code>, <code>Dw</code> the same way). A small letter (<code>r</code>, <code>l</code>, <code>d</code>, <code>f</code>) turns only the second layer, the one behind that face. Each turns clockwise as you look at that face; <code>'</code> is the other way, <code>2</code> is twice.</p>
+<p>The moves: <code>Fw</code> turns the front two layers together (<code>Rw</code>, <code>Lw</code>, <code>Dw</code> the same way). A small letter (<code>r</code>, <code>l</code>, <code>d</code>, <code>f</code>) turns only one layer, the one behind that face. Each turns clockwise as you look at that face; <code>'</code> is the other way, <code>2</code> is twice.</p>
 {"".join(group(c) for c in KINDS)}
 """
     css = """:root{--bg:#fbfaf6;--ink:#1d1d1b;--mut:#66645e;--line:#dcd9cf;--card:#fff;--cy:#007fa3;--or:#b85c00;--rd:#d0021b;--gr:#1a7f37;--bl:#1f5fd6;--gy:#6d6b64}
