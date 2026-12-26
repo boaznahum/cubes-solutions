@@ -10,7 +10,7 @@
 <style>
 /* The looks of the app. In the page itself, not in a file of their own: a phone keeps each file for 10 minutes, and a new page with old looks has no buttons (Boaz, issue 45). */
 [hidden] { display: none !important; }
-main { max-width: 640px; }
+main { max-width: 640px; padding-top: .3rem; }      /* no empty strip above the first line, on any screen (#128) */
 button, :where(#ways) label { font: inherit; border: 1px solid var(--line); background: var(--card); color: var(--fg); border-radius: 10px; padding: .75rem 1rem; min-height: 48px; cursor: pointer; }
 .go { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600; }
 @media (prefers-color-scheme: dark) { .go { color: #14181f; } }
@@ -62,7 +62,7 @@ button, :where(#ways) label { font: inherit; border: 1px solid var(--line); back
 #library h2, #bank h2, #mix h2, #lost h2 { border: 0; margin: .3rem 0; padding: 0; } #mix p, #lost p { margin: .3rem 0; }
 #mixMoves { direction: ltr; font-size: 1.5rem; font-weight: 700; display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: 0 1rem; } #mix .cube { max-width: min(100%, 40svh); }
 /* guiding: everything on one screen, the cube takes the room that is left */
-main.guiding { padding-top: .3rem; } .guiding .crumb { margin: 0; } .guiding .cube { max-width: min(100%, 52svh); }
+.guiding .crumb { margin: 0; } .guiding .cube { max-width: min(100%, 52svh); }
 #head { display: flex; gap: .5rem; } #head .ways { flex: 1; } #sound, #lang2 { flex: none; width: 48px; min-height: 44px; padding: 0; display: grid; place-items: center; }
 #sound svg { width: 26px; height: 26px; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; fill: none; } #sound .full { fill: currentColor; } #sound.muted .on, #sound:not(.muted) .off { display: none; } #sound.muted { color: var(--muted); }
 .ways { display: flex; } .ways button { flex: 1; border-radius: 0; padding: .35rem; min-height: 44px; } .ways button:first-child { border-start-start-radius: 10px; border-end-start-radius: 10px; } .ways button:last-child { border-start-end-radius: 10px; border-end-end-radius: 10px; }
