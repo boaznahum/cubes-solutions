@@ -1,5 +1,6 @@
 // The page: photos -> check -> guiding. Everything runs in the browser.
-import { answer, solvable } from './analyse.js';
+import { answer, reason, solvable } from './analyse.js';
+import { scramble } from './scramble.js';
 import { onto, findFace, readFace } from './photos.js';
 import { assemble, fits, judge, NAMES, yellowDone } from './assemble.js';
 import { readLater, readPage } from './page.js';
@@ -15,7 +16,7 @@ import { lang, setLang, show } from './words.js';
 const $ = id => document.getElementById(id), KEEP = 'bandaged-step2';
 /** A text on the page: written here in English, shown in the reader's language, and again when the language changes. */
 const put = (el, text) => { el.dataset.en = text; el.textContent = show(text); };
-const SCREENS = ['photos', 'library', 'bank', 'corners', 'which', 'check', 'lost', 'guide'];
+const SCREENS = ['photos', 'library', 'bank', 'mix', 'corners', 'which', 'check', 'lost', 'guide'];
 const screen = name => { if (['photos', 'library'].includes(name)) address(''); SCREENS.forEach(s => { $(s).hidden = s !== name; }); $('tools').hidden = name !== 'guide'; $('lang').hidden = name !== 'photos'; const full = name === 'guide' || name === 'lost' || name === 'which'; $('name').hidden = full; document.querySelector('main').classList.toggle('guiding', full); scrollTo(0, 0); };
 const say = t => { put($('notice'), t); $('notice').hidden = !t; };
 
@@ -146,7 +147,7 @@ function checked() {
   const told = from1 && read.first && !later?.[1] ? ["In these photos the yellow layer isn't done yet: the picture shows what I read. Finish step 1 first, then take new photos. If the picture is wrong, tap the wrong squares."]
     : read.moved && stop ? ["Some stickers seem to be in wrong places. Like this, the cube can't be solved.",      // (the photos were clear: the cube itself is wrong (#15). After the first colour that is put right: the other words)
       read.odd.length ? "Orange frames: at least one of these stickers is in a wrong place. Is one of them different on your cube? Tap it." : 'Is a sticker different on your cube? Tap it.']
-    : can === false && !read.unsure ? ["This cube can't be solved: at least one square is wrong. Compare, and tap the wrong ones.", 'Is every square right? Then a piece of your cube was twisted or put in wrongly.']
+    : can === false && !read.unsure ? reason(fits(read.cube)) || ["This cube can't be solved: at least one square is wrong. Compare, and tap the wrong ones.", 'Is every square right? Then a piece of your cube was twisted or put in wrongly.']
     : [open1 || can === false ? 'Some squares were hard to read. Tap the wrong ones, then we can start.' : from1 ? (read.unsure ? "The yellow layer isn't done yet, so we begin with step 1. Some small squares were hard to read, and later they matter. Compare, and tap the wrong ones." : "The yellow layer isn't done yet, so we begin with step 1.")
       : !read.yellow ? 'Some small squares were hard to read, also in the yellow layer. If yours is done and the long tiles match, go on.'
       : !read.unsure ? (mended ? 'Now all squares fit together.' : '') : up ? 'Some small squares were hard to read, and from step 3 on they matter. Compare, and tap the wrong ones.'
@@ -215,7 +216,21 @@ $('choose').onclick = async () => {
   }));
   [...$('list').querySelectorAll('canvas')].forEach((e, i) => new Drawing(e).show(ready(bank[i])));
 };
-$('bankBack').onclick = () => screen('photos');
+$('bankBack').onclick = $('mixBack').onclick = () => screen('photos');
+// ---- a scrambled cube: the moves for a solved one (#76). Shown only after the app has solved it itself, to the end
+let mixed = null, mixing = 0;
+async function mix() {
+  const mine = ++mixing, wait = on => { $('mixNew').disabled = $('mixGo').disabled = on; $('mixMoves').className = on ? 'clock' : ''; };
+  wait(true); put($('mixMoves'), 'Scrambling…'); $('mixCube').style.visibility = 'hidden'; let one;
+  do { await pause(30); one = scramble(); } while (mine === mixing && !solvable(one.cube, cases, later));
+  if (mine !== mixing) return;
+  mixed = one.cube; delete $('mixMoves').dataset.en; $('mixCube').style.visibility = ''; new Drawing($('mixCube')).show(mixed);
+  $('mixMoves').replaceChildren(...Array.from({ length: one.moves.length / 4 }, (_, i) => { const e = document.createElement('span'); e.textContent = one.moves.slice(4 * i, 4 * i + 4).join(' '); return e; }));
+  wait(false);
+}
+$('scramble').onclick = async () => { await page; if (!cases) return; if (!later?.[1]) { say('Step 1 could not be read from the guide. This page starts with step 2.'); return; } screen('mix'); mix(); };
+$('mixNew').onclick = mix;
+$('mixGo').onclick = () => begin(mixed, 'scramble');
 $('yes').onclick = () => { const cube = chosen(); if (was) mine.becomes(was, cube); begin(cube); };
 
 // ---- 2. guiding
@@ -231,7 +246,7 @@ const sum = t => { let h = 0; for (const c of t) h = h * 31 + c.charCodeAt(0) | 
 const short = () => [from, way, at, sum(lookOf(steps[at])), voice.on ? 1 : 0, packed(start), start.tiles.map(t => t.join('-')).join('.')].join(';');
 function long(t) {
   const [source, way, at, look, sound, colours, tiles] = t.split(';'), l = (tiles || '').split('.');
-  if (!['photos', 'bank'].includes(source) || !isWay(way) || !/^[WYBRGO]{150}$/.test(colours) || !l.every(t => /^([FRBLUD])[1-5]{2}-\1[1-5]{2}$/.test(t))) return null;
+  if (!['photos', 'bank', 'scramble'].includes(source) || !isWay(way) || !/^[WYBRGO]{150}$/.test(colours) || !l.every(t => /^([FRBLUD])[1-5]{2}-\1[1-5]{2}$/.test(t))) return null;
   const c = ready({ colours, tiles: l.join(' ') });
   return { colours: c.colours, tiles: c.tiles, from: source, way, at: +at, sum: look, sound: sound === '1' };
 }
@@ -290,7 +305,7 @@ function nameForm(value, done, cancel) {
 $('mine').onclick = library;
 $('mineBack').onclick = () => screen('photos');
 
-const PARTS = { 1: SAY.part[1].slice(0, -1), 2: 'Step 2: the long tiles up', 3: SAY.part[3].slice(0, -1), 4: SAY.part[4].slice(0, -1), 5: SAY.part[5].slice(0, -1), 6: SAY.part[6].slice(0, -1) }, STAGE = { cross1: 'Step 1: the yellow cross', corners1: 'Step 1: the yellow corners', middle: 'Step 5: the middle layer', up: 'Step 5: the white cross', sides: 'Step 5: the side colours', places: 'Step 5: corner places', twist: 'Step 5: turn the corners', side: 'Step 6a: the side edges', white: 'Step 6b: the white edges', centres: 'Step 6c: the last centres' }, SUB = { side: '6a', white: '6b', centres: '6c' };
+const PARTS = { 1: SAY.part[1].slice(0, -1), 2: 'Step 2: the long tiles up', 3: SAY.part[3].slice(0, -1), 4: SAY.part[4].slice(0, -1), 5: SAY.part[5].slice(0, -1), 6: SAY.part[6].slice(0, -1) }, STAGE = { cross1: 'Step 1: the yellow cross', corners1: 'Step 1: the yellow corners', middle: 'Step 5, 3x3: the second layer', up: 'Step 5, 3x3: the white cross', sides: 'Step 5, 3x3: the side colours', places: 'Step 5, 3x3: corner places', twist: 'Step 5, 3x3: turn the corners', side: 'Step 6a: the side edges', white: 'Step 6b: the white edges', centres: 'Step 6c: the last centres' }, SUB = { side: '6a', white: '6b', centres: '6c' };
 /** The guide's number of the step that this place is in: 3, '6b' */
 const numberOf = p => SUB[p?.stage] || p?.part || 2;      // (a screen of step 2 has no part)
 /** The line at the top: the step (3 and 4), or the colour, and the case that fits (told: it has been said) or the hold. Short: it is one row, also on a small phone. */
@@ -388,6 +403,7 @@ async function go(i, done = 0, fast = false) {               // done: turns of t
     if (a.move && s.together) title(s, (s.start || 0) + done);
     const arrows = a.arrows || a.move && !s.sequence && [['turn', a.move]];                // before a turn that isn't one of a row: which way it goes
     if (arrows) drawing.grow(cube, drawn, arrows, a.move ? GROW / 2 : GROW);               // nobody waits for them; they stay until the first turn
+    if (a.lit) { drawing.pale = a.lit; drawing.show(cube, drawn); }                         // one part of the cube has its full colour while it is said (#80)
     if (a.marks && a.say) { if (!(await point(a.say, a.marks))) return; }
     else if (a.marks) { if (!(await drawing.fade(cube, drawn, a.marks, 700)) || !on()) return; drawn = a.marks; }
     else if (!a.rest && !(await speak([a.say || a]))) return;

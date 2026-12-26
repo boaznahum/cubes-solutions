@@ -124,7 +124,7 @@ For Umbriel set `GOOGLE_TTS_KEY_FILE` too, as for Hebrew below. `make.py` also s
   (`Needed by the tools, keep`). Then send that session the file id (Drive search, about 15 seconds later) and the sha256. All clips so far: `NW\video-output\step2-app-voice\all` (its `sentences.txt` is the list; one zip a batch
   in Drive). Windows is bad at hearing "four": such a clip gets a second hearing among the few
   sentences with the same end. If it still fails, the script makes new, slightly slower takes by itself. `CLIP_SPEED=0.9` before `bash` makes the whole batch calmer. `REPLACE=1` makes new takes of clips that exist (the old ones go to `all/old`), and `FILE.m4a|words|4.1` asks for about 4.1 seconds of speech. The app's session puts them in git and on the site when Boaz says so; the server doesn't.
-  411 clips so far (2026-12-26, with 260 for all steps; that session is now named "Bandaged app"). **Even pace** (Boaz noticed a clip that was much too fast): run the job with `NO_ZIP=1`, then `voice_pace.py` lists the
+  413 clips so far (2026-12-26, with 260 for all steps; that session is now named "Bandaged app"). **Even pace** (Boaz noticed a clip that was much too fast): run the job with `NO_ZIP=1`, then `voice_pace.py` lists the
   clips that are too fast or too slow; make those again (`REPLACE=1 NO_ZIP=1`, its list), then the whole list without `NO_ZIP` for the zip. 260 clips: 33 had to be made again.
   **If Windows suddenly hears many good clips as nothing,** the clips are probably fine: it needs a little noise before the voice, never perfect silence (fixed in the job, 2026-12-26), and its own learned
   voice profile can start over. Don't use `UpdateRecognizerSetting` with a "Persisted..." name: it changes Boaz's Windows setting.

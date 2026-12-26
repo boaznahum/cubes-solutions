@@ -27,6 +27,8 @@ export const SAY34 = {
   yellow: 'That place is yellow already.',
   // "Elsewhere on the front": the setup, the case, the undo (apart.js)
   elsewhere4: ['No case starts from this place.', 'But one turn of the front takes the piece to a place that has a case.'],
+  never4: ['Always one quarter turn, never F2.', 'F2 puts long tiles at the bottom, and they block D.'],
+  middle4: 'M is the middle layer between left and right. It turns like L.',
   setup4: 'First the setup.',
   case4: 'Now the case.',
   other4: 'Here f turns the other way.',
@@ -57,17 +59,17 @@ export function partOf(cube, later) {
 export function part(n, { cube, step, next, slow, later, known }) {
   const S = SAY34, solve = n === 3 ? step3 : step4, name = S.part[n].slice(0, -1), out = (colour, places) => places.map(place => ({ place, colour }));
   const place = more => ({ part: n, ...more });
-  const turn = m => ({ move: m, say: `${m}.` });
+  const turn = m => ({ move: m, say: `${m}.` }), once = t => { if (known.has(t)) return []; known.add(t); return [t]; }, middle = moves => (n === 4 && moves.some(m => m[0] === 'M') ? once(S.middle4) : []);      // what a sentence explains, it explains once
   /** The moves of a case that is another one after a turn of the front. Step by step: the setup, the case as always, the undo, and nothing is merged; the first time a move at a time (the case only if it is new).
    *  Advanced: the guide's short row, and what its last turn is made of. from: [the piece, where it goes]; one: what these steps have in common; short: where the piece is, move by move, in the short row. */
   function elsewhere({ setup, core, undo, base, other, wide }, from, one, short) {
     const { id } = one.place, fresh = !known.has(id), goes = [['turn', setup, from[0]]], takes = [['to', moved(from[0], setup), from[1]]], orange = p => out('orange', [p]);
-    if (fresh) step({ ...one, big: false, sequence: null, title: 'No case starts here', acts: [S.elsewhere4[0], { say: S.elsewhere4[1], arrows: goes }], marks: [...orange(from[0]), ...out('cyan', [from[1]])] });
-    if (!slow()) step({ ...one, title: one.sequence.join(' '), acts: [{ say: 'Now do the moves.', arrows: [...goes, ...takes] }, ...one.sequence.slice(0, -1).map(turn), ...(fresh ? [S.merged4[wide]] : []), turn(wide)], together: true, sum: `(= ${core[core.length - 1]} ${undo})`, tiles: short.slice(0, 1), marks: orange(short[short.length - 1]) });
+    if (fresh) step({ ...one, big: false, sequence: null, title: 'No case starts here', acts: [S.elsewhere4[0], { say: S.elsewhere4[1], arrows: goes }, ...S.never4.flatMap(once)], marks: [...orange(from[0]), ...out('cyan', [from[1]])] });
+    if (!slow()) step({ ...one, title: one.sequence.join(' '), acts: [...middle(one.sequence), { say: 'Now do the moves.', arrows: [...goes, ...takes] }, ...one.sequence.slice(0, -1).map(turn), ...(fresh ? [S.merged4[wide]] : []), turn(wide)], together: true, sum: `(= ${core[core.length - 1]} ${undo})`, tiles: short.slice(0, 1), marks: orange(short[short.length - 1]) });
     else {
       const all = [setup, ...core, undo], end = all.length - 1, way = all.reduce((l, m) => [...l, moved(l[l.length - 1], m)], [from[0]]), caseId = other ? `${id} f` : base.id;
       const row = { ...one, sequence: all, gaps: [1, end] }, line = a => [a ? a === end ? { text: 'Undo' } : { ok: true, text: base.title } : { text: 'Setup' }];
-      const words = { 0: [{ say: S.setup4, arrows: goes }], 1: [S.case4, { say: base.title.replace(/\.?$/, '.'), arrows: takes }, ...(other ? [S.other4] : [])], [end]: [S.undo4] };
+      const words = { 0: [{ say: S.setup4, arrows: goes }], 1: [S.case4, { say: base.title.replace(/\.?$/, '.'), arrows: takes }, ...(other ? [S.other4] : []), ...middle(core)], [end]: [S.undo4] };
       const play = (a, b) => step({ ...row, lines: line(b > end && !a ? 1 : a), title: all.slice(a, b).join(' '), acts: all.slice(a, b).flatMap((m, i) => [...(words[a + i] || []), turn(m)]), ...(b - a > 1 ? { together: true, start: a } : { at: a }), tiles: [way[a]], marks: orange(way[b]) });
       if (!fresh) play(0, end + 1);
       else { play(0, 1); if (known.has(caseId)) play(1, end); else core.forEach((_, i) => play(i + 1, i + 2)); play(end, end + 1); }
@@ -101,9 +103,9 @@ export function part(n, { cube, step, next, slow, later, known }) {
     const one = { big: true, place: place({ name: c.title, id: c.id }), sequence: moves, lines: lines.slice(0, 1), part: n };
     const from = hit.pairs[0];
     if (split) { elsewhere(split, from, one, at.map(l => l[0])); continue; }
-    const go = { say: 'Now do the moves.', ...(n === 4 ? { arrows: [['to', ...from]] } : {}) };
-    if (slow() && !known.has(c.id)) moves.forEach((m, i) => step({ ...one, title: m, acts: [...(i ? [] : [go]), turn(m)], at: i, tiles: at[i], marks: out('orange', at[i + 1]) }));
-    else step({ ...one, title: moves.join(' '), acts: [go, ...moves.map(turn)], together: true, tiles: at[0], marks: out('orange', at[moves.length]) });
+    const m4 = middle(moves), go = { say: 'Now do the moves.', ...(n === 4 ? { arrows: [['to', ...from]] } : {}) };
+    if (slow() && !known.has(c.id)) moves.forEach((m, i) => step({ ...one, title: m, acts: [...(i ? [] : [...m4, go]), turn(m)], at: i, tiles: at[i], marks: out('orange', at[i + 1]) }));
+    else step({ ...one, title: moves.join(' '), acts: [...m4, go, ...moves.map(turn)], together: true, tiles: at[0], marks: out('orange', at[moves.length]) });
     known.add(c.id);
   }
 }

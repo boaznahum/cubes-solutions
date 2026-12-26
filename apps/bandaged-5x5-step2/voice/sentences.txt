@@ -1,5 +1,6 @@
 57e9d2ac51.m4a	This is your cube.	This is your cube.
 021df52012.m4a	This is the cube you chose.	This is the cube you chose.
+9fd99d29f5.m4a	This is the scrambled cube.	This is the scrambled cube.
 3249251db8.m4a	The yellow face is on top, the blue face is in front.	The yellow face is on top, the blue face is in front.
 a670c9ae51.m4a	The yellow face is on top, the red face is in front.	The yellow face is on top, the red face is in front.
 3496c23196.m4a	The yellow face is on top, the green face is in front.	The yellow face is on top, the green face is in front.
@@ -222,6 +223,9 @@ bc890e9402.m4a	It goes to the cyan outline.	It goes to the cyan outline.
 672648b17c.m4a	That place is yellow already.	That place is yellow already.
 2777967f61.m4a	No case starts from this place.	No case starts from this place.
 f67ac8b86e.m4a	But one turn of the front takes the piece to a place that has a case.	But one turn of the front takes the piece to a place that has a case.
+760e979914.m4a	Always one quarter turn, never F2.	Always one quarter turn, never F 2.
+38df0e2d71.m4a	F2 puts long tiles at the bottom, and they block D.	F 2 puts long tiles at the bottom, and they block D.
+6eb669aad9.m4a	M is the middle layer between left and right. It turns like L.	M is the middle layer between left and right. It turns like L.
 6622a86038.m4a	First the setup.	First the setup.
 96efb65862.m4a	Now the case.	Now the case.
 bd5af2c93a.m4a	Here f turns the other way.	Here small F turns the other way.
@@ -240,10 +244,17 @@ d1d883d92d.m4a	The yellow layer is done. Step 1 is done.	The yellow layer is don
 44d7330a82.m4a	Now only nine squares of each face matter.	Now only nine squares of each face matter.
 601c4860df.m4a	They are the corners, the edge middles and the centre.	They are the corners, the edge middles and the centre.
 447686eef8.m4a	The pale squares don't matter now. They just turn along.	The pale squares don't matter now. They just turn along.
+5a8413bff2.m4a	The first layer is done: the yellow one.	The first layer is done: the yellow one.
+14a27e4788.m4a	Still to do: the second layer, four edges.	Still to do: the second layer, four edges.
+7a62cb33df.m4a	The second layer is done too.	The second layer is done too.
+3d1a529ff2.m4a	Still to do: the last layer, the white one. First its cross.	Still to do: the last layer, the white one. First its cross.
+2bd5c63418.m4a	The white cross is done too.	The white cross is done too.
+75367a4337.m4a	And then its corners.	And then its corners.
+7906d23f42.m4a	Still to do: the white corners.	Still to do: the white corners.
 03aa5544c8.m4a	We solve it like a 3x3, and every turn takes two layers.	We solve it like a 3 by 3, and every turn takes two layers.
 c7e12c645e.m4a	Turn the whole cube over, z2: like a steering wheel.	Turn the whole cube over, Z 2: like a steering wheel.
 0c7af76891.m4a	White is on top now.	White is on top now.
-5f48b12753.m4a	First the middle layer.	First the middle layer.
+fa5f63321c.m4a	Now the second layer.	Now the second layer.
 bef0a864b7.m4a	Now a white cross on top.	Now a white cross on top.
 9544bd5429.m4a	Now the side colours of the white cross.	Now the side colours of the white cross.
 e9cb4d2f24.m4a	Now the white corners go to their places.	Now the white corners go to their places.
@@ -253,11 +264,15 @@ c90490f0be.m4a	The goal: each edge of the cross also fits the centre below it.	T
 57550f446e.m4a	The goal: each corner is between the centres of its three colours.	The goal: each corner is between the centres of its three colours.
 d96934b600.m4a	The goal: every corner shows white on top.	The goal: every corner shows white on top.
 0dcb36b538.m4a	It may still be turned.	It may still be turned.
-b24fd20c5f.m4a	The middle layer is done already.	The middle layer is done already.
+96a67a752f.m4a	The second layer is done already.	The second layer is done already.
 07fb16ea77.m4a	The white cross is there already.	The white cross is there already.
 bf80729569.m4a	The side colours fit already.	The side colours fit already.
 57b5c1fbf8.m4a	The corners are in their places already.	The corners are in their places already.
 b4cdade71f.m4a	The corners are right already.	The corners are right already.
+beaa6bea4e.m4a	The first two layers are done.	The first two layers are done.
+be278b161e.m4a	The white cross is there.	The white cross is there.
+edd9662581.m4a	The white cross is done.	The white cross is done.
+f7f3189745.m4a	All four corners are in their places.	All four corners are in their places.
 137b56ae07.m4a	One edge is in place already.	One edge is in place already.
 a29b0d0b02.m4a	Two edges are in place already.	Two edges are in place already.
 087230145e.m4a	Three edges are in place already.	Three edges are in place already.

@@ -8,7 +8,7 @@ import { readPage } from './page.js';
 import { simple } from './simple.js';
 import { changed } from './recipe.js';
 import { SAY, STAGES, held, history, holding, matters } from './guide.js';
-import { anew, change, first, made, pending } from './way.js';
+import { anew, change, first, made, pending, starts } from './way.js';
 import { back as inColour, startOf } from './colours.js';
 import { Voice } from './voice.js';
 import { about, packed, ready } from './bank.js';
@@ -332,31 +332,26 @@ const DRAWN = { Pause: 'M7 5h3.5v14H7zM13.5 5H17v14h-3.5z', 'Go on': 'M7 4.5v15l
 function pauseIs(word) { const b = $('pause'); b.className = word === 'Go on' ? 'on' : ''; b.title = T(word); b.setAttribute('aria-label', b.title); b.querySelector('path').setAttribute('d', DRAWN[word]); }
 /** Next is on only when the page waits for the reader: the step is over, or they pressed Pause. */
 function turnOf(reader) { const n = $('next'), on = reader && !steps[at].end; n.disabled = !on; n.classList.toggle('calls', on && !paused); forward(!on && (busy || !steps[at].end)); }
-// Fast forward: while the page talks or plays, >> is in the place of Next. In a row of moves a tap plays the rest of it at three times the speed, without the voice, to its end (Boaz, issue 34).
-// While the app talks before the moves, or where there are none, it skips this talk only; the moves after it are played as always (Boaz, issue 73).
-let left = 0, rush = false, soon = 0, inRow = false, skipped = false;           // left: moves of the row that are still to come; inRow: the row has begun; skipped: the talk up to the next move is skipped
+// Fast forward: while the page talks or plays, >> is in the place of Next. A tap, at any moment, stops the voice and runs at three times the speed, over as many pages as it takes, to the start
+// of the next sub-step (way.js). There the page begins as always (Boaz, issue 83).
+let rush = false, soon = 0;
 /** Shows it, or Next. It works after a moment only: who taps Next twice doesn't want it. */
 function forward(there) {
   const f = $('fast'), was = !f.hidden; $('next').hidden = there; f.hidden = !there; f.className = rush ? 'on' : ''; f.setAttribute('aria-pressed', rush);
   if (!there || !was) { clearTimeout(soon); f.disabled = true; if (there) soon = setTimeout(() => { f.disabled = false; }, rush ? 0 : 350); }
 }
-function hurry(on) { rush = on; skipped = false; drawing.rate = on ? 3 : 1; }
-function hush(on) { skipped = on; drawing.rate = on ? 40 : rush ? 3 : 1; }      // the outlines and arrows of a skipped talk are there at once
-$('fast').onclick = () => {
-  if (rush || moving && !left) return;
-  if (!busy) { go(at + 1); return; }                                  // the short rest before the next page comes by itself
-  if (inRow && left) { hurry(true); voice.stop(); forward(true); } else { hush(true); voice.stop(); }
-};
+function hurry(on) { rush = on; drawing.rate = on ? 3 : 1; }
+const runOn = () => go(at + 1, 0, !starts(parts, steps, at + 1));
+$('fast').onclick = () => { if (rush) return; if (!busy) { runOn(); return; } hurry(true); voice.stop(); forward(true); };      // not busy: the short rest before the next page comes by itself
 function hold() { paused = true; holds++; gate = new Promise(r => { release = r; }); voice.stop(); pauseIs('Go on'); turnOf(true); }
 function free() { paused = false; release(); }
 
 /** Shows step i. One thing after the other: a sentence, then the turn it speaks of, then the next sentence. */
-async function go(i, done = 0, fast = false) {               // done: turns of this step that the reader has made already; fast: the row goes on fast
+async function go(i, done = 0, fast = false) {               // done: turns of this step that the reader has made already; fast: it runs to the next sub-step
   free(); at = i; busy = true; moving = false; turned = done; hurry(fast); keep();
   const s = steps[i], mine = ++go.run, on = () => mine === go.run;
-  left = s.sequence && s.sequence.length > 1 ? s.sequence.length - (s.at || 0) - done : 0; inRow = left > 0 && (s.at || 0) + done > 0;
-  const speak = async t => { while (true) { await gate; if (!on()) return false; if (rush) { $('subtitle').textContent = ''; return true; } if (skipped) { voice.onSentence(t); return true; } const h = holds, ok = await voice.say([t]); if (!on()) return false; if (ok) return true; if (h === holds && !rush && !skipped) return false; } };
-  const wait = async ms => { for (let t = 0; t < ms && !rush && !skipped; t += 100) { await gate; if (!on()) return false; await pause(100); } await gate; return on(); };
+  const speak = async t => { while (true) { await gate; if (!on()) return false; if (rush) { $('subtitle').textContent = ''; return true; } const h = holds, ok = await voice.say([t]); if (!on()) return false; if (ok) return true; if (h === holds && !rush) return false; } };
+  const wait = async ms => { for (let t = 0; t < ms && !rush; t += 100) { await gate; if (!on()) return false; await pause(100); } await gate; return on(); };
   let cube = s.cube.copy().turn(s.turn.slice(0, done).join(' ')), acts = s.acts;
   if (done) { let n = 0; acts = acts.slice(acts.findIndex(a => a.move && ++n === done) + 1); }
   drawing.stop(); paint(s); pauseIs('Pause'); turnOf(false);
@@ -364,7 +359,6 @@ async function go(i, done = 0, fast = false) {               // done: turns of t
   let drawn = !done && i && s.acts.some(a => a.marks) ? steps[i - 1].marks : s.turn.slice(0, done).reduce(carried, s.before);       // the outlines that are on the cube now
   drawing.show(cube, drawn);
   for (const a of acts) {
-    if (a.move) { if (skipped) hush(false); inRow = left > 0; }
     if (a.move && s.together) title(s, done);
     if (a.marks) {
       const [said, there] = await Promise.all([speak(a.say), wait(WORD).then(async ok => ok && (a.arrows && same(drawn, a.marks) || await drawing.fade(cube, drawn, a.marks, FADE)) && (!a.arrows || drawing.grow(cube, a.marks, a.arrows, GROW)))]);
@@ -377,21 +371,20 @@ async function go(i, done = 0, fast = false) {               // done: turns of t
     if (a.rest && !(await wait(LOOK))) return;
     if (!a.move) continue;
     drawing.arrows = [];
-    if (skipped) hush(false); moving = true; $('fast').disabled ||= !left; const played = await drawing.play(cube, [a.move], drawn); if (!on()) return; moving = false; if (!left) $('fast').disabled = false; if (!played) return;
+    await gate; if (!on()) return;
+    moving = true; const played = await drawing.play(cube, [a.move], drawn); if (!on()) return; moving = false; if (!played) return;
     cube = cube.copy().turn(a.move); drawn = carried(drawn, a.move); turned = ++done;
-    if (left && !--left) { hurry(false); if (!paused) turnOf(false); }                 // the end of the row: as always again
   }
-  if (skipped) hush(false);
   if (s.together) title(s);
   drawing.arrows = [];
   drawing.show(cube, s.marks);
-  if (rush) { await gate; if (on()) go(i + 1, 0, true); return; }
+  if (rush && !s.end) { await gate; if (on()) runOn(); return; }
   if (s.done && !matchMedia('(prefers-reduced-motion: reduce)').matches && !(await drawing.play(cube, ['y2', 'y2']))) return;      // the solved cube shows itself all round
   busy = false; pauseIs('Repeat'); turnOf(s.wait);
   if (!s.wait && !s.end) { await pause(500); if (on() && !busy) go(i + 1); }
 }
 go.run = 0;
-function halt() { go.run++; busy = moving = false; left = 0; hurry(false); free(); voice.stop(); drawing.stop(); const s = steps[at]; turned = s.turn.length; paint(s); drawing.matters = matters(s) || null; drawing.arrows = []; drawing.show(s.after, s.marks); pauseIs('Repeat'); turnOf(true); }
+function halt() { go.run++; busy = moving = false; hurry(false); free(); voice.stop(); drawing.stop(); const s = steps[at]; turned = s.turn.length; paint(s); drawing.matters = matters(s) || null; drawing.arrows = []; drawing.show(s.after, s.marks); pauseIs('Repeat'); turnOf(true); }
 $('next').onclick = () => { tapped = 0; if (at < steps.length - 1) go(at + 1); };
 $('back').onclick = () => { tapped = 0; if (at) go(at - 1); };
 /** The start of the next of the six steps, or the solved cube (Boaz, issue 29): {i, s}. Step 4 has two parts; it goes past both. */

@@ -21,6 +21,7 @@ A web page: six photos of the cube in, then it guides through the steps of the g
 | `src/mine.js` | "My cubes": what is kept in the browser. Every cube from photos or with a name stays in the list; of the other ready ones the last five |
 | `src/words.js`, `src/he.js` | the language: the code has its texts in English, and `he.js` has the Hebrew of each. The button עברית / English changes it, also while solving, and the choice is kept. On the first screen it is a word, while solving עב / EN beside the speaker. `?lang=he` opens the page in Hebrew at once |
 | `src/apart.js` | step 4, "Elsewhere on the front": the guide's short row apart: the setup, the case, the undo (#63) |
+| `src/scramble.js` | "Scramble a cube": moves for a solved cube that its long tiles let through (#76) |
 | `src/slot.js` | the cyan outline: stays from the explanation to the end of the row, and travels with the turns that take its place (#75) |
 | `src/arrows.js` | the purple arrows before a turn (#14). A turn before a case gets one by itself (`app.js`); a case has `arrows` in its `acts` |
 | `src/draw.js`, `src/voice.js`, `src/app.js` | the drawing, the voice, the page |
@@ -60,6 +61,8 @@ python3 test/stress34.py SEED N OUT.txt   # the same for steps 3 and 4, and `bro
 python3 test/stress5.py SEED N OUT.txt    # the same for step 5, and `broken` too
 python3 test/stress6.py SEED N OUT.txt    # the same for step 6, and `broken` too
 node test/words5.mjs 60                    # step 5: is every sentence true for the cube at that moment? `broken`: is that check strict?
+node test/like3.mjs                       # step 5 is played as in the beginner 3x3 app: the same rows, outlines and arrows. After a change of step 5 here or of `guide.js` there
+node test/lit_shots.cjs OUT.png [he] [small] [live]      # pictures of the opening of step 5
 python3 test/photos.py DIR sets            # AFTER EVERY CHANGE of the photo reader: are all sets of photos still read, also in other light? (the sets: below)
 python3 test/photos.py DIR or six photos  # the photo reader on made-up photos (DIR: from tools/bandaged-5x5/video/tap_page_photos.py), or what it reads in six photos
 node test/stickers.mjs DIR/faces.json [N] # stickers in wrong places: what the page says, and is a good cube blamed? (faces.json: photos.py DIR sets writes it)

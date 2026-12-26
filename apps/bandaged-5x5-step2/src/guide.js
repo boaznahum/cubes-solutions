@@ -20,7 +20,7 @@ const NUMBER = [, 'one', 'two', 'three', 'four', 'five', 'six', 'seven'], NTH = 
 
 // Every sentence is one of a limited number, so that each can be a sound file (build/voice_list.mjs lists them all).
 export const SAY = {
-  cube: { photos: 'This is your cube.', bank: 'This is the cube you chose.' },
+  cube: { photos: 'This is your cube.', bank: 'This is the cube you chose.', scramble: 'This is the scrambled cube.' },
   facing: name => `The yellow face is on top, the ${name} face is in front.`,
   down: n => (n === 1 ? 'One long tile is not in place yet.' : `${n} long tiles are not in place yet.`),
   // of the tiles that are not in place: how many lie at the top, on yellow, and how many are at the bottom
@@ -126,7 +126,7 @@ function all(start, cases, way, from = 'photos', later = null) {
   let round = 0;
   const slow = () => wayAt(way, round) === 'learn';
   const step = one => { const s = pointed(one), before = cube.copy(), turn = s.acts.filter(a => a.move).map(a => a.move); turn.forEach(m => cube.turn(m)); steps.push({ round, lines: [], marks: [], wait: true, ...s, turn, cube: before, after: cube.copy() }); };
-  const known = new Set(), opening = (say, first) => step({ title: from === 'bank' ? 'The cube you chose' : 'Your cube', acts: [SAY.cube[from], { rest: true }, SAY.facing(NAMES[cube.colours.F33]), ...say], first });
+  const known = new Set(), opening = (say, first) => step({ title: { bank: 'The cube you chose', scramble: 'The scrambled cube' }[from] || 'Your cube', acts: [SAY.cube[from], { rest: true }, SAY.facing(NAMES[cube.colours.F33]), ...say], first });
   let begin2 = 0;                                                   // the round in which step 2 begins
   if (later?.[1] && !yellowLayer(cube)) {
     opening([SAY.first1, SAY.start], 1);      // (first: with which step this cube begins)

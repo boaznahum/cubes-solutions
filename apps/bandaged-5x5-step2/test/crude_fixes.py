@@ -11,42 +11,22 @@ from concurrent.futures import ThreadPoolExecutor
 
 APP = "apps/bandaged-5x5-step2"
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../.."))
-END = "  if (!steps[steps.length - 1].done) step({ title: `Step ${to} is done`"
-# the end of the solution is a solved cube, by magic
-SOLVED = """  { const C = { F: 'B', R: 'R', B: 'G', L: 'O', U: 'Y', D: 'W' }; for (const id of Object.keys(cube.colours)) cube.colours[id] = C[id[0]]; }
-"""
-SKIP74 = [("src/app.js", "forward(!on && left > 0); }", "forward(!on); }"),
-          ("src/app.js", "$('fast').onclick = () => { if (rush || !left) return; hurry(true);", "let brief = false; $('fast').onclick = () => { if (rush) return; brief = !left || fresh; hurry(true);"),
-          ("src/app.js", "f.setAttribute('aria-pressed', rush);", "f.setAttribute('aria-pressed', rush && !brief);"),
-          ("src/app.js", "let left = 0, rush = false,", "let fresh = true, left = 0, rush = false,"),
-          ("src/app.js", "if (rush) { $('subtitle').textContent = ''; break; }", "if (rush) { $('subtitle').textContent = brief ? t : ''; break; }"),
-          ("src/app.js", "  left = s.sequence &&", "  fresh = !done && !(s.start || s.at); left = s.sequence &&"),
-          ("src/app.js", "const along = a.along || orange(); drawing.arrows = [];", "const along = a.along || orange(); drawing.arrows = []; fresh = false; if (brief) { brief = false; hurry(false); forward(true); }"),
-          ("src/app.js", "  if (rush) { await gate; if (on()) go(i + 1, 0, true); return; }", "  if (brief) { brief = false; hurry(false); }\n  if (rush) { await gate; if (on()) go(i + 1, 0, true); return; }")]
-BACK71 = [("src/app.js", "settled = new Set(); ask(read.cube, cube => check(cube));", """const start = read.cube.copy(); window.asked = false;
-  window.again = () => { settled = new Set(); ask(start.copy(), cube => check(cube)); if (!$('which').hidden) window.asked = true; }; window.again();
-  if (!$('forward')) { const b = document.createElement('button'); b.id = 'forward'; b.textContent = 'Go on'; b.style.cssText = 'position:sticky;bottom:0'; b.onclick = () => window.again(); $('problem').after(b); }""")]
 FIX = {
-    14: [("src/app.js", "  drawing.show(cube, drawn);\n  // a sentence", """  drawing.show(cube, drawn);
-  if (s.turn.length) { const g = drawing.g; g.strokeStyle = '#7a00ff'; g.lineWidth = 14; g.beginPath(); g.moveTo(200, 300); g.lineTo(500, 300); g.stroke(); }
-  // a sentence""")],
-    15: [("src/app.js", "function look() {", "function look() { setTimeout(() => { if (read && read.bad && !$('check').hidden) $('warn').textContent = 'Some stickers are in wrong places.'; }, 100);")],
     17: [],
     19: [("src/photos.js", "  return { squares, joins };", """  const lin = v => { v /= 255; return v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }, back = v => 255 * (v <= .0031308 ? v * 12.92 : 1.055 * Math.min(1, v) ** (1 / 2.4) - .055), table = [168, 154, 134];
   for (const s of squares) for (let k = 0; k < 3; k++) s[k] = back(lin(s[k]) * lin(table[k]) / lin(data[(5 * w + 5) * 4 + k]));      // the made-up photos lie on a table of a known colour
   return { squares, joins };""")],
-    22: [("src/app.js", "$('yes').hidden = $('save').hidden = open1", "$('yes').hidden = false"), ("src/guide.js", "  while (downOf(cube).length) {", SOLVED + "  steps.push({ round: 0, lines: [], marks: [], acts: ['Solved.'], turn: [], cube: cube.copy(), after: cube.copy(), title: 'Solved', end: true }); return steps;\n  while (!start.blocked && downOf(cube).length) {")],
-    74: SKIP74,
-    71: BACK71 + [("src/app.js", "$('no').onclick = () => { screen('photos'); };", "$('no').onclick = () => { if (window.asked) window.again(); else screen('photos'); };")],
 }
-FIX[26] = FIX[22]
 
 # Changed in a wrong way: the test must still say OPEN
 GO = "if (to) { jumped = to.i; go(to.i); }"
 ROUGH = {
-    "74, the row is played fast too": [(f, a, b.replace("brief = !left || fresh", "brief = !left")) for f, a, b in SKIP74],
-    "71, Back jumps over the question": BACK71,
-    "71, analyzes again": [(f, a, b.replace("b.onclick = () => window.again()", "b.onclick = () => look()")) for f, a, b in FIX[71]],
+    "75, not while a layer turns": [("src/slot.js", "along: [...put(k, true), ...noCyan(a.along || orange())]", "along: noCyan(a.along || orange())")],
+    "75, not between the pages": [("src/slot.js", "s.marks = [...put(k), ...noCyan(s.marks)];", "s.marks = noCyan(s.marks);")],
+    "75, at a wrong place": [("src/slot.js", "const go = !!away && s[0] === away.axis && on(here, s);", "const go = !away && on(here, s);")],
+    "74, the row is played fast too": [("src/app.js", "if (talks && !(left && begun)) {", "if (talks && !left) {")],
+    "71, Back jumps over the question": [("src/app.js", "if (steps.length && !settled) screen('guide'); else goBack(); };", "screen('photos'); };")],
+    "71, analyzes again": [("src/app.js", "$('goOn').onclick = () => turnTo(first);", "$('goOn').onclick = () => look();")],
     "61, only while it reads": [("app.css", "#problem:not(:empty) { position: sticky;", "#problem.busy { position: sticky;")],
     "53, the long tiles don't count": [("src/assemble.js", "return pieces(col) + t.bad + strangers(col, t.tiles).length; }", "return pieces(col) + t.bad; }")],
     "53, never asks": [("src/app.js", "if (!f) { done(cube); return; }", "if (f || !f) { done(cube); return; }")],
@@ -93,7 +73,7 @@ def test(key):
         return key, next((x for x in r.stdout.split("\n") if x.startswith(("FIXED", "OPEN"))), r.stdout + r.stderr)
 
 
-asked = [int(a) for a in sys.argv[1:]] or [*FIX, 30, 35, 37, 41, 44, 47, 48, 49, 52, 53, 56]
+asked = [int(a) for a in sys.argv[1:]] or sorted({*FIX, *(int(k.split(",")[0]) for k in ROUGH)})
 with ThreadPoolExecutor(3) as pool:
     got = list(pool.map(test, [n for n in asked if n in FIX] + [k for k in ROUGH if int(k.split(",")[0]) in asked]))
 bad = 0
