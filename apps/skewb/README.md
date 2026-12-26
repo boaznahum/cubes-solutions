@@ -1,0 +1,28 @@
+# Skewb: guided
+
+A web page: a scrambled or a ready Skewb, then it guides to the solved one with a realistic drawn Skewb and subtitles, in English and Hebrew. All of it runs in the browser. Not on the site yet; photos (#149) and the voice (#150) are still to come. The choices it takes: `PLAN.md`. Copied from `../beginner-3x3`, same names of files and ids.
+
+| File | What it does |
+| --- | --- |
+| `src/engine.js` | **the solution**: the guide's four steps and nothing else. It gets no Skewb that it can turn; it says one thing to do |
+| `src/page.js` | reads the 10 cases from the guide's page (its `data-case` marks, written by `tools/skewb/marks.py`) |
+| `src/recipe.js` | a mark of each step's words; if they change, a check fails until someone has looked at `engine.js` |
+| `src/cube.js`, `src/legal.js` | the Skewb: 30 squares, `U` a centre, `UURF` the U side of corner URF; the names of the colours |
+| `src/guide.js`, `src/way.js` | the steps for the reader, "Beginner" and "Advanced"; the change between them |
+| `src/say.js`, `src/he.js`, `src/words.js` | every sentence; its Hebrew; all other texts of the page |
+| `src/render.js`, `src/draw.js`, `src/arrows.js` | the realistic Skewb (WebGL), hidden faces, outlines, arrows |
+| `src/app.js`, `src/pace.js`, `src/voice.js`, `src/lasting.js` | the page; all its times; the voice (off until there are clips: `VOICE` in `app.js`); keeping on the private page |
+| `src/version.js` | the version, x.y: `python3 tools/app-version-check.py` |
+| `cubes.json`, `src/bank.js`, `build/bank.mjs` | the ready Skewbs; together they use all 10 cases |
+| `build/preview.py` | a copy that stands alone, to try it as a private page |
+
+## Tests
+
+| Command, in this folder | What it looks at |
+| --- | --- |
+| `python3 ../../tools/skewb/marks.py --check`, `node test/page.mjs`, `node test/links.mjs` | the marks, the guide's words, the links into the guide |
+| `python3 test/cube_model.py` | the Skewb turns like `guides/skewb/model.py` |
+| `python3 test/stress.py a 3000`, `... broken` | random Skewbs with a referee after every case; 22 spoiled pages must all be found |
+| `node test/script.mjs 1500`, `node test/hebrew.mjs` | both ways, every sentence is said; every text has its Hebrew |
+| `node build/bank.mjs check` | the ready Skewbs use every case |
+| `node test/page_look.cjs OUTDIR [390 760] [he]` | the whole app in a browser, with pictures. Needs `NODE_PATH=$(npm root -g)` |

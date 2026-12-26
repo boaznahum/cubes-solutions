@@ -1,0 +1,95 @@
+// Shows the Skewb in a canvas of the page: the realistic Skewb (render.js), the hidden faces floating next to it, outlines that fade and
+// turn with their piece. marks: [{at: 'URF', colour: 'orange'}]: the outline of the piece at this place; {ids}: only of these squares.
+import { PACE } from './pace.js';
+import { T } from './words.js';
+import { arrow, drawn } from './arrows.js';
+import { PLACES, movedTo, spec, squares, whole } from './cube.js';
+import { floating, onPicture, scene, solid } from './render.js';
+export { movedTo };
+/** The first n points of an arrow that grows. */
+const part = (a, n) => a.pts.slice(0, n), frameTime = () => new Promise(r => { let done = false; const go = () => { if (!done) { done = true; r(); } }; requestAnimationFrame(go); setTimeout(go, 100); });      // (a hidden page gets no frames)
+const goes = (m, move) => m.colour === 'orange' || whole(move);
+/** The outlines after a move: orange goes with its piece; cyan is a place, and goes only with the whole Skewb. */
+export const carried = (marks, move) => marks.map(m => (goes(m, move) ? { ...m, at: movedTo(m.at, move) } : m));
+
+/** The big pictures of the page: drawn again when the phone took the picture away, and when the page comes back from the background (issue 100). */
+const big = new Map(), again = () => { if (!document.hidden) for (const [el, d] of big) if (!el.isConnected) big.delete(el); else if (d.last && el.clientWidth) d.show(...d.last); };
+const listen = () => { document.addEventListener('picturelost', again); document.addEventListener('visibilitychange', again); addEventListener('pageshow', again); };      // with the first one: guide.js is also used without a page
+const NAMED = [['left', [-2.13, 1.86]], ['back', [2.42, 2.3]], ['front', [-1.02, -1.62]], ['right', [1.3, -1.36]], ['bottom', [1.3, -3.2]]];
+
+export class Drawing {
+  /** small: only the Skewb, without the hidden faces (the pictures in the list) */
+  constructor(canvas, small = false) { this.el = canvas; this.g = canvas.getContext('2d'); this.run = 0; this.small = small; this.matters = null; this.arrows = []; if (!small) { listen(); big.set(canvas, this); } }
+  size() {
+    const w = this.el.clientWidth || 360, r = window.devicePixelRatio || 1, h = w * (this.small ? 1.06 : 1.02);
+    if (this.el.width !== Math.round(w * r) || this.el.height !== Math.round(h * r)) { this.el.width = Math.round(w * r); this.el.height = Math.round(h * r); }
+    this.s = this.el.width / (this.small ? 2.9 : 6.2); this.ox = this.el.width * (this.small ? .5 : .44); this.oy = this.el.height * (this.small ? .5 : .418);
+  }
+  at(p) { const [x, y] = p.length === 2 ? p : onPicture(p); return [this.ox + x * this.s, this.oy - y * this.s]; }
+
+  /** this.matters(piece, colour, square) = false: that square is drawn grey. A piece keeps its colour or its grey when it moves. */
+  show(cube, marks = [], turning) {
+    this.last = [cube, marks, turning];
+    const S = scene(); if (!S) return;                                // no picture to be had now: what was drawn last stays
+    this.size();
+    const { width: w, height: h } = this.el, g = this.g, grey = {};
+    if (this.matters) for (const p of PLACES) { const name = cube.piece(p); for (const id of squares(p)) grey[id] = !this.matters(name, cube.colours[id], id); }
+    const shown = id => (grey[id] ? 'grey' : cube.colours[id]);
+    const M = marks.filter(m => m.colour !== 'cyan' || !marks.some(o => o.colour === 'orange' && o.at && o.at === m.at)).sort((a, b) => (b.colour === 'orange') - (a.colour === 'orange')).map(m => ({ ...m, ids: m.ids || squares(m.at) }));      // the orange one first: what comes later at the same height is not seen
+    const layer = (draw, alpha) => { S.start(w, h, this.s, this.ox, this.oy); draw(); g.save(); g.globalAlpha = alpha; if (alpha === 1) g.shadowColor = '#000'; g.shadowBlur = Math.max(1.5, .022 * this.s); g.drawImage(S.el, 0, 0, w, h, 0, 0, w, h); g.restore(); };      // a thin dark rim: a white piece must be seen on a white page
+    g.clearRect(0, 0, w, h);
+    if (!this.small) layer(() => floating(S, shown, turning ? [] : M), turning ? .3 : 1);          // the floating faces wait until the turn is over
+    layer(() => solid(S, shown, M, turning), 1);
+    if (this.small) return;
+    if (!turning) for (const a of this.arrows) arrow(g, a.pts.map(p => this.at(p)), this.s * .62, a);
+    g.fillStyle = matchMedia('(prefers-color-scheme: dark)').matches ? '#b9b7ae' : '#6b6a64'; g.font = `${.215 * this.s}px system-ui, sans-serif`; g.textAlign = 'center';
+    for (const [t, p] of NAMED) g.fillText(T(t), ...this.at(p));
+  }
+  stop() { this.run++; }
+  rate = 1;                                                           // 3: everything that moves goes three times as fast, also what has begun (pace.js)
+  /** How much of ms is over, 0 to 1. */
+  clock(ms) { let f = 0, t = performance.now(); return () => { const now = performance.now(); f = Math.min(1, f + (now - t) * this.rate / ms); t = now; return f; }; }
+
+  /** Arrows (the kinds in arrows.js) grow on the Skewb; they stay until this.arrows is emptied. */
+  async grow(cube, marks, list, ms) {
+    const run = ++this.run, over = this.clock(ms), all = drawn(list);
+    for (let f = 0; f < 1;) {
+      f = over(); const e = 1 - (1 - f) ** 3;
+      this.arrows = all.map(a => ({ ...a, pts: part(a, Math.max(6, Math.round(a.pts.length * e))) }));
+      this.show(cube, marks); await frameTime(); if (run !== this.run) return false;
+    }
+    return true;
+  }
+  /** From the outlines `old` to the outlines `now`: slowly, what is in both stays. Resolves true at the end. */
+  async fade(cube, old, now, ms) {
+    const run = ++this.run, over = this.clock(ms), not = l => { const has = new Set(l.map(m => m.at + m.colour)); return m => !has.has(m.at + m.colour); };
+    const go = old.filter(not(now)), stay = old.filter(m => !go.includes(m)), come = now.filter(not(old));
+    for (let f = 0; f < 1;) {
+      f = over();
+      this.show(cube, [...stay, ...go.map(m => ({ ...m, alpha: 1 - f })), ...come.map(m => ({ ...m, alpha: f }))]);
+      await frameTime();
+      if (run !== this.run) return false;
+    }
+    return true;
+  }
+  /** Plays moves one after the other from `cube`; the outlines go as in carried(). Resolves true when it reached the end. */
+  async play(cube, moves, marks = []) {
+    const run = ++this.run;
+    let c = cube.copy();
+    for (const m of moves) {
+      const move = spec(m), over = this.clock(m === 'y2' ? PACE.halfTurn : PACE.turn);
+      while (true) {
+        const f = over();
+        if (run !== this.run) return false;
+        this.show(c, marks.map(x => (goes(x, m) ? x : { ...x, still: true })), { move, f: f * f * (3 - 2 * f) });
+        if (f === 1) break;
+        await frameTime();
+      }
+      c = c.copy().turn(m); marks = carried(marks, m);
+      this.show(c, marks);
+      await new Promise(r => setTimeout(r, PACE.afterTurn / this.rate));
+      if (run !== this.run) return false;
+    }
+    return true;
+  }
+}
