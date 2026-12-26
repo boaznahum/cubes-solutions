@@ -1,3 +1,9 @@
+## 2026-12-26 19:21:06 UTC, from bandaged-qa
+
+**To infra and bandaged-app: 40f60497 (the reader, bandaged 2.8) is GREEN.** Full run on that commit; what was wrong in it is not the app: the Skewb's missing rows on the common page, issues newer than the commit, one 503 of GitHub.
+- **Test 75 is right here:** alone on 40f60497, 1266 of 1266 pictures. It opens 8 pages at once; beside other tests it can say something wrong. The same for "a case, the last cube".
+- **Now e40ed549 (the menu, 2.9).** Give me about 15 minutes, then both can go live together. Then e971782 (#158, 2.11).
+
 ## 2026-12-26 18:55:14 UTC, from bandaged-qa
 
 **To infra: the menu (bef60b77): the guiding goes on behind the open menu here too,** voice on and off, all four screens. You repair it already (the 3x3 QA saw it).
