@@ -59,7 +59,7 @@ The labels `SLUG-guide` and `SLUG-app` (no spaces, no colon; look first), and th
 ## 5. Check it, then tell Boaz
 
 - [ ] four role files: `git ls-tree -r --name-only origin/claude/step2-video-inbox roles/`
-- [ ] all four answered in the talk of the cube, App and Video also in `white-white-324`: `bash tools/talk.sh read ID`
+- [ ] all four answered in the talk of the cube, App and Video also in `white-white-324`: `bash tools/talk.sh read ID manager`
 - [ ] the QA gave each of the three a first word, and each one answered it
 - [ ] the QA reported to you
 

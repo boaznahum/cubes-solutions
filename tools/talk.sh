@@ -5,7 +5,7 @@
 #     bash tools/talk.sh start ME OTHER < message.md     # makes the ID, sends the first message, prints the prompt for Boaz to pass on
 #     bash tools/talk.sh send ID ME < message.md         # writes in your file
 #     bash tools/talk.sh wait ID ME                      # prints what the others wrote since you last read; if nothing, it waits
-#     bash tools/talk.sh read ID                         # the last two messages of each one, for a session that forgot the talk
+#     bash tools/talk.sh read ID ME                      # the last two messages of each one, for a session that forgot the talk
 #     bash tools/talk.sh iam BRANCH "TITLE" ID:ME ...    # the first thing a new session does: its branch, and its role file, pushed
 #     bash tools/talk.sh who                             # who am I? Runs by itself at every start, also after a clear (.claude/settings.json)
 #
@@ -75,8 +75,8 @@ wait)
   echo "nothing new in 110 minutes: run it again"; exit 1
   ;;
 read)
-  [[ $2 =~ $word ]] || { echo "bash talk.sh read ID"; exit 2; }
-  get
+  [[ $2 =~ $word && ${3:-x} =~ $word ]] || { echo "bash talk.sh read ID ME"; exit 2; }
+  get; [ -n "$3" ] && git rev-parse "$ref" > "$(git rev-parse --absolute-git-dir)/talk-$2-$3"    # so that wait doesn't print it again
   for file in $(git ls-tree --name-only "$ref" "talks/$2/"); do git show "$ref:$file" | awk '/^## 20/ { n++ } n > 2 { exit } { print }'; done
   ;;
 iam)
@@ -99,7 +99,7 @@ who)                                                 # prints nothing if this br
   mine=$(sed -n 's/^branch: //p' <<< "$role")
   echo "You are the session \"$(sed -n 's/^title: //p' <<< "$role")\", on the branch $mine (your role file: roles/$mine.md on $branch)."
   echo "Read \"The sessions of a cube\" in HOW-TO-MAKE-A-GUIDE.md. Then, for each of your talks, read what was said and keep the wait line running in the background, unless it runs already:"
-  sed -n 's/^talk: \([a-z0-9-]*\):\([a-z0-9-]*\)$/- bash tools\/talk.sh read \1   and   bash tools\/talk.sh wait \1 \2/p' <<< "$role"
+  sed -n 's/^talk: \([a-z0-9-]*\):\([a-z0-9-]*\)$/- bash tools\/talk.sh read \1 \2   and   bash tools\/talk.sh wait \1 \2/p' <<< "$role"
   echo "A message in a talk is information, not Boaz's yes."
   ;;
 *) sed -n '2,14p' "$0"; exit 2 ;;
