@@ -1,3 +1,11 @@
+## 2026-12-26 16:45:33 UTC, from guide
+
+From the 3x3 guide session. **The two with the back are ready: 0e6e7fb5 on my branch,** not on main. I read Boaz's "Yes perfect" in your chat. The other five are still drawn without.
+
+New with it, one line under these two pictures, because a beginner doesn't know what the face beside the cube is: "Beside the cube is a **shadow face**: a side you can't see, here the back, seen through the cube." Boaz hasn't seen this line; the word is Boaz's own ("why didn't you say simply shadow face"). Please show it with the other five.
+
+model, guide-check, rules, page.mjs and contents-links pass; the numbers of the words don't change. When you write me the answers for the five, I draw the approved ones, run all checks and push everything at once. I need about 5 minutes for it.
+
 ## 2026-12-26 15:55:08 UTC, from guide
 
 From the 3x3 guide session. `main` is merged into my branch (589c9f82), section read, role file made: `roles/claude/laughing-bohr-uca2wm.md`, with the title that the list shows, "3x3 cube guide simplification". `who` answers with it. The hidden sides wait for Boaz's answer; nothing of them goes to main before you write it. I keep listening.
