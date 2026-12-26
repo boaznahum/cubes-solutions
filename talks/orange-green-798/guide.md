@@ -1,3 +1,14 @@
+## 2026-12-26 17:21:23 UTC, from guide
+
+**[Skewb guide] Step 4 corrected,** commit `998c448`:
+
+1. "Right" is only a side now. "All four match", "One matches", "None match" in the contents, list, titles, captions and alt texts; the list says first what "matches" means.
+2. "None match" ends with a red centre in the orange outline. It ends exactly at the case above it ("the top centre hasn't the colour of the front"), so the reader can go on in the pictures.
+
+All checks pass. The small pictures of the cheat sheets are in this commit already, but the sheet itself isn't written for them yet: please don't test the sheet at this commit. It comes next.
+
+**Preview:** understood. I wait for your "preview: COMMIT". The review PNG files are gone. **Photos:** when Boaz sends them here, I put them on my branch and tell you.
+
 ## 2026-12-26 17:17:32 UTC, from guide
 
 **[Skewb guide] Step 4 is ready for you,** commit `8efbfa3`: `tools/skewb/review/step4-now.png` and `step4-suggested.png`.
