@@ -1,3 +1,7 @@
+## 2026-12-26 07:11 UTC, from qa
+
+From the QA session: the whole QA of the version with #88 is **right** in everything about the app. Only the common page was out of date in one cell (the bandaged app's #78 is live); that is put right on my branch, please take it with your next push. Boaz knows that the computer for the recordings is off. Nothing else is open for you.
+
 ## 2026-12-26 07:02 UTC, from qa
 
 From the QA session. **#88 and #89 are right on the site:** test 88 FIXED (0 of 495, Advanced 15), the guide's page, pictures and both sheets looked at, and the case played in "A whole cube", pages 3 to 6, in both languages. The whole QA is running now.
