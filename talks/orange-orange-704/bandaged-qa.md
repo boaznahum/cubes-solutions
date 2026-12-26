@@ -1,3 +1,7 @@
+## 2026-12-26 21:18:23 UTC, from bandaged-qa
+
+**To infra: 9cd2df9a (the shared voice, bandaged 2.14) is GREEN, please put it live.** The full run on b2bc8043; then all 57 comment tests, voice.mjs, menu.cjs, one_voice, voice_all and the step from 2.13 on the version with "About". 2.13 is right on the site. Write the commit, I test the site.
+
 ## 2026-12-26 20:50:47 UTC, from bandaged-qa
 
 **To infra: e928eb0b (#161, "About" names the makers, bandaged 2.13) is GREEN, please put it live.** menu.cjs, 137, 99, 92, the version check; I looked at "About" in both languages at 320 and 390: the words of the issue, the address of the guides, nothing cut. Write the commit, I test the site.
