@@ -351,6 +351,25 @@ const TESTS = {
     }));
     return [!wrong.length, wrong.slice(0, 4).join('; ') || `each talk is skipped by one tap; ${counts.join('; ')}`];
   } },
+  75: { says: 'the cyan outline goes out when the moves start', test: async ({ page }) => {      // each row of moves that was explained with a cyan place: the outline is there in every picture, also while a layer turns; at the end the piece stands in it. (Does it travel with the right turns? Look at it: only the app knows which place is meant)
+    const names = [[3, 'Step 3: four times'], [4, 'Step 4: all seven cases'], [5, 'Step 5: a short one'], [6, 'Step 6: a short one']], bad = [], n = {};
+    await Promise.all(names.flatMap(([step, name]) => ['learn', 'quick'].map(async way => {
+      const p = await page('', devices['iPhone 13'], 1), nr = await p.evaluate(async name => (await (await fetch('cubes.json')).json()).findIndex(c => c.name === name), name);
+      await p.evaluate(async () => { const { Drawing } = await import(new URL('src/draw.js', location.href.split(/[?#]/)[0]).href), show = Drawing.prototype.show; window.seen = []; const list = (marks, c) => (marks || []).filter(m => m.colour === c && (m.alpha ?? 1) > .5).map(m => m.place || m.at);
+        Drawing.prototype.show = function (cube, marks, turning) { if (this.el.id === 'cube') { Object.defineProperty(this, 'rate', { get: () => 12, set() {}, configurable: true }); window.seen.push({ cyan: list(marks, 'cyan'), orange: list(marks, 'orange'), turning: !!turning }); } return show.call(this, cube, marks, turning); }; });
+      await ready(p, nr); await p.click(`[data-way=${way}]`); let rows = 0; const row = () => p.evaluate(() => (document.getElementById('title').className === 'big' ? document.getElementById('title').textContent.trim() : '')), t0 = Date.now();
+      while (rows < 3 && Date.now() - t0 < 60000 && !/is done/.test(await p.textContent('#title'))) {
+        await p.evaluate(() => { window.said = window.said || window.seen.some(s => s.cyan.length); window.seen = []; }); await next(p); await p.waitForTimeout(60); const name = await row(); if (!name) { await p.waitForTimeout(500); continue; }      // (the outlines of an explanation come with its words)
+        const said = await p.evaluate(() => { const s = window.said; window.said = false; return s; });
+        for (let k = 0; k < 14 && await row() === name; k++) { await p.waitForFunction(name => !document.getElementById('next').disabled && !document.getElementById('next').hidden || document.getElementById('title').textContent.trim() !== name, name, { timeout: 20000 }).catch(() => {}); if (way === 'quick' || await row() !== name) break; await p.click('#next', { timeout: 1000 }).catch(() => {}); await p.waitForTimeout(60); }
+        const seen = await p.evaluate(() => window.seen), from = seen.findIndex(s => s.turning), to = seen.findLastIndex(s => s.turning); if (from < 0 || !(said || seen.some(s => s.cyan.length))) continue;      // (a row without a cyan place at all has nothing to keep)
+        rows++; const during = seen.slice(from, to + 1), there = during.filter(s => s.cyan.length).length, k = n[step] = n[step] || [0, 0]; k[0] += there; k[1] += during.length; if (there < during.length) { bad.push(`step ${step}, ${way}, ${name}: ${there} of ${during.length} pictures`); continue; }
+        const same = (a, b) => a.some(x => b.some(y => x.split(' ').some(i => y.split(' ').includes(i)))), end = seen[to + 1] || during[during.length - 1]; if (end.orange.length && !same(end.cyan.length ? end.cyan : during[during.length - 1].cyan, end.orange)) bad.push(`step ${step}, ${way}, ${name}: at the end the piece is not in the cyan place`);
+      }
+      if (!rows) bad.push(`step ${step}, ${way}: no row with a cyan place`); if (p.errors.length) bad.push(p.errors.join(' '));
+    })));
+    return [!bad.length, `the cyan outline is there while the moves are played: ${Object.entries(n).map(([k, v]) => `step ${k}: ${v.join(' of ')}`).join(', ')}${bad.length ? '; ' + bad.slice(0, 5).join('; ') : ''}`];
+  } },
   59: { says: 'when the photos fit more than one cube, ask for the yellow and blue layout', test: s => TESTS[53].test(s) },      // four at the most here, so all of them at once: the second half of 53
 };
 /** The faces of a ready cube as facesOf gives them, the blue middle in front, after a turn; piece: [its squares, by how many places its colours go round]. */
