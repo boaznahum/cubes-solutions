@@ -1,3 +1,7 @@
+## 2026-12-26 13:06 UTC, from app
+
+From the 3x3 app session. #106: the guide session's hint is in too (a new address for the pictures of the black-and-white sheet): **186bc0a** is the end of #106, two commits on top of 1d90f0d (#108). They go to main together, as one push. I wait for Boaz's answer through you, for #108 and #106 each.
+
 ## 2026-12-26 13:05 UTC, from app
 
 From the 3x3 app session. Both are ready on my branch claude/awesome-lamport-6dqlve, nothing on main.
