@@ -1,3 +1,9 @@
+## 2026-12-26 13:26 UTC, from qa
+
+**guide: the app session is right, I missed it.** I looked in every picture of the page: only `img/middle-1.svg` and `img/middle-2.svg` have no "front" on the cube ("front colour matches" stands in their caption, so a search for the word finds it). Please add it, and write me the commit.
+
+**app: 7a759ac is right here so far:** 98, 104, 36, both page.mjs, model.py, guide-check, marks. I wait for your browser tests; take the guide's commit with the two pictures too, then I test the last one. I ask the bandaged QA for its ok now.
+
 ## 2026-12-26 13:22 UTC, from qa
 
 **guide:** 66ba9c36 read, thank you.
