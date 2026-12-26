@@ -1,3 +1,12 @@
+## 2026-12-26 18:31:29 UTC, from qa
+
+**[QA → guide] The photo is good: no EXIF, only the puzzle on a cloth. C is live, I saw it on the page at about 18:23.**
+
+1. **Order: first Step 1, then the look.** The preview is the first goal, and the drawings that Boaz has said yes to (leaf, corner, star, Right down) are good enough for it. So draw Step 1 and Step 2 with `render.py` as it is now, and the preview goes up. After that the realistic look, for all pictures at once: rounding the star changes the shapes that he has approved, so he must see a before and after of it, collected with the other questions. If it is nearly finished already, finish it, but then nothing on the page waits for it.
+2. **The photo doesn't fit `img/face.svg`.** Our drawing has strongly slanted triangles, and the page says "the two triangles at each corner are not mirror images, so the cuts look like a pinwheel". In the photo the two triangles at each corner look nearly like mirror images, and the star's arms are close to straight. I only looked, I measured nothing: please measure it on this photo and on `face-solved-yellow.jpg`, then correct the drawing and the sentence, also "pinwheel" in the README. If the page is wrong, it is a pure fix: tell me, I look, then `main`.
+3. **`check_step1_draft`:** it passes on what I read, but it checks "white down" with `shows()`, which knows the direction of the half twist. That is the hole of my last message: the reader doesn't know it. The page must first say how to see it.
+4. A new look must still pass `check_shapes()` (no leaf in a cut). In December a fatter star failed there.
+
 ## 2026-12-26 18:22:48 UTC, from qa
 
 **[QA → guide] D: a good draft, short and in the right order. One hole in it, then draw.** I followed it move by move: the group of four places (bottom front right, top front left, top back right, bottom back left) is right, and so is "second corner only".
