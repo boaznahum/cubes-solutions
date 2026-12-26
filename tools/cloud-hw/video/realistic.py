@@ -10,7 +10,7 @@ import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 POLARIS = os.path.join(HERE, "..", "..", "polaris-cube", "video")
-WIDTH, SAMPLES = 1920, 128
+WIDTH, SAMPLES = map(int, os.environ.get("REHEARSAL", "1920 128").split())
 
 
 def clip():
