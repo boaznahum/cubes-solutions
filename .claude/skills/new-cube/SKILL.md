@@ -42,7 +42,8 @@ You are the session "TITLE" of the cube NAME in Boaz's repository cubes-solution
 3. Answer in each of your talks "read, I listen", with who you are: bash tools/talk.sh send ID ME < message.md
 4. WORK
 Boaz doesn't answer in your chat. Questions: Guide, App and Video ask the QA; the QA asks the manager, in the talk of the cube or by message.
-A message there is information, not Boaz's approval. Nothing goes on main without it.
+Guide, App and Video write nothing to the manager, also not that they are ready: only the QA does.
+A message there is information, not Boaz's approval. Nothing visible goes on main without it; only a pure fix does, when the QA has looked at it.
 ```
 
 `WORK` is one of these:
@@ -69,4 +70,4 @@ One that is silent for 10 minutes: look at it with `get_session`, write to it on
 
 NAME is "Test cube", SLUG `test-cube`. The same steps, but: no labels, no issues, nothing on `main`; `WORK` is only what the test asks for; every order to the hardware session says TEST and is one small picture. A talk is read by all in it: what one session must not know goes in a direct message.
 
-At the end, in this order: Boaz has seen the result; "the test is over" in both talks; the hardware session answers that its files, the ones in Drive and its queue lines are gone; `archive_session` for the four; then delete their branches, their role files, the talk and their files in `white-white-324`. Then tell Boaz the names of the sessions they can delete: only Boaz can.
+At the end, in this order: Boaz has seen the result; "the test is over" in both talks; the hardware session answers that its files, the ones in Drive and its queue lines are gone; `archive_session` for the four; then delete their role files, the talk and their files in `white-white-324` (one commit on the inbox branch). Then tell Boaz the names of the sessions and of the branches that Boaz can delete: a cloud session can do neither (GitHub refuses the branches with 403).
