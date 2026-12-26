@@ -5,7 +5,7 @@
 // for each of these); one that is fixed and has no label yet; and what Boaz wrote last, to be read. Only his issues count: the repository is public.
 const { execFileSync } = require('child_process'), { devices } = require('playwright'), { open, ready, next, kept, facesOf, photosOf, scrambled, toTheEnd, done, shown, readAll, taken, root } = require('./site.cjs');
 const args = process.argv.slice(2), github = args.includes('issues'), only = args.filter(a => /^\d+$/.test(a)), address = args.find(a => a !== 'issues' && !only.includes(a));
-const part = +process.env.PART || 0;      // PART=1, 2 or 3: a third of the tests, for qa.py
+const part = +process.env.PART || 0;      // PART=1 to 5: a fifth of the tests, for qa.py
 const REPO = 'repos/boaznahum/cubes-solutions', BOAZ = 'boaznahum', TOPIC = 'bandaged app', LABEL = 'bandaged-app', LIVE = 'live-check', api = q => JSON.parse(execFileSync('gh', ['api', `${REPO}/${q}`], { encoding: 'utf8', maxBuffer: 1e8 }));
 const count = (a, b) => Object.keys(a).filter(k => a[k] !== b[k]).length, sorted = l => [...l].sort().join();
 /** Two squares of the cube change colours, as stickers do. */
@@ -353,6 +353,25 @@ const TESTS = {
         const ys = w.filter(x => x.turn.join() === 'y'); out.y += ys.length; if (!w.some(x => /Part 1/.test(says(x)))) out.bad.push(`${c.name}, ${way}: no "Part 1"`); if (ys.some(x => !/Part 2.*front/.test(says(x)))) out.bad.push(`${c.name}, ${way}: a y, and not said that part 2 begins or where the edges are now`); }
       return out; }); return [r.cubes > 0 && r.y > 0 && !r.bad.length, `${r.cubes} times step 6b, ${r.y} turns y; ${r.bad.slice(0, 3).join('; ') || 'always says which part it is'}`];
   } },
+  92: { says: 'a short text that says the app is safe', test: async ({ page }) => {      // on the first screen, in both languages, no wider than a small phone, below the ways to start; and nothing is loaded from another address
+    const told = []; for (const [query, words] of [['', ['Free', 'no sign-up', 'stay on your phone']], ['?lang=he', ['חינם', 'בטלפון']]]) { const p = await page(query, { ...devices['iPhone SE'], viewport: { width: 320, height: 568 } }, 1), away = []; p.on('request', r => { if (/^http/.test(r.url()) && new URL(r.url()).host !== new URL(p.url()).host) away.push(r.url()); }); await p.reload(); await p.waitForSelector('html.ready'); await p.waitForTimeout(500);
+      const r = await p.evaluate(() => { const a = [...document.querySelectorAll('a')].find(a => a.href.endsWith('/apps/bandaged-5x5-step2') && /github\.com/.test(a.href) && a.checkVisibility()); return a && { text: a.closest('p').innerText, below: a.closest('p').getBoundingClientRect().top > document.getElementById('choose').getBoundingClientRect().bottom, wide: document.documentElement.scrollWidth - innerWidth }; });
+      told.push([!!r && words.every(w => r.text.includes(w)) && r.below && r.wide <= 0 && !away.length, `${query || 'English'}: ${r ? r.text.slice(0, 40) : 'no text with a link to the code'}${away.length ? ', loads from ' + away[0] : ''}`]); }
+    return [told.every(x => x[0]), told.map(x => x[1]).join('; ')];
+  } },
+  93: { says: 'steps 1 and 5 open with the 3x3 in flashing cyan, and say that R becomes Rw', test: async ({ page }) => {      // both ways to solve: the title, the 3x3's squares and no others, the words about the w; on a small phone the cyan comes and goes, and no sentence has three lines
+    const p = await page('', { ...devices['iPhone SE'], viewport: { width: 320, height: 568 } }, 1), { bad, n, at } = await p.evaluate(async () => {
+      const load = f => import(new URL('src/' + f, location.href.split(/[?#]/)[0]).href), { ready } = await load('bank.js'), { script } = await load('guide.js'), { big } = await load('cube.js'), { readPage, readLater } = await load('page.js'), text = async f => (await fetch('../../guides/' + f)).text(), html = await text('bandaged-5x5/index.html'), later = readLater(html, JSON.parse(await text('bandaged-5x5/algs.json')), await text('beginner-3x3/index.html')), { cases } = readPage(html), bank = await (await fetch('cubes.json')).json(), bad = []; let n = 0, at = -1;
+      for (const [k, c] of bank.entries()) for (const way of ['learn', 'quick']) for (const part of [1, 5]) {
+        const all = script(ready(c), cases, way, 'bank', later), i = all.findIndex(s => s.opens === part); if (i < 0) continue; const s = all[i], says = s.acts.map(a => a.say || a).join(' '), flash = s.acts.filter(a => a.flash).flatMap(a => a.flash); n++; if (part === 1 && at < 0) at = k;
+        if (!/3x3/.test(s.title) || !/R becomes Rw/.test(says) || flash.length !== 54 || new Set(flash.map(m => m.place)).size !== 54 || flash.some(m => m.colour !== 'cyan' || typeof big === 'function' && !big(m.place))) bad.push(`${c.name}, ${way}, step ${part}: "${s.title}", ${flash.length} squares flash`);
+      } return { bad, n, at }; });
+    if (bad.length || at < 0) return [false, `${bad.length} of ${n} openings: ${bad.slice(0, 2).join('; ') || 'no ready cube has step 1'}`];
+    const told = []; for (const way of ['learn', 'quick']) { const q = await page('', { ...devices['iPhone SE'], viewport: { width: 320, height: 568 } }, 1); await ready(q, at); await q.click(`[data-way=${way}]`); await q.waitForTimeout(300); for (let k = 0; k < 12 && !/^Step 1, 3.3/.test(await q.textContent('#title')); k++) { await q.click('#fast'); await q.waitForTimeout(400); }
+      const r = await q.evaluate(async () => { const c = document.getElementById('cube'), s = document.getElementById('subtitle'), g = c.getContext('2d'); let lines = 0, long = '', seen = 0, change = 0, was = null; for (const t0 = performance.now(); performance.now() - t0 < 14000 && !/U becomes Uw/.test(s.textContent);) { const h = Math.round(s.scrollHeight / parseFloat(getComputedStyle(s).lineHeight)); if (h > lines) { lines = h; long = s.textContent; } const d = g.getImageData(0, 0, c.width, c.height).data; let m = 0; for (let i = 0; i < d.length; i += 4) if (d[i] < 40 && d[i + 1] > 160 && d[i + 2] > 215) m++; const on = m > 150; if (on) seen++; if (was !== null && on !== was) change++; was = on; await new Promise(r => setTimeout(r, 60)); } return { lines, long, seen, change }; });
+      told.push([r.lines < 3 && r.change >= 3, `${way}: ${r.lines} lines at most${r.lines > 2 ? ` ("${r.long}")` : ''}, the cyan came or went ${r.change} times`]); }
+    return [told.every(x => x[0]), `${n} openings; ${told.map(x => x[1]).join('; ')}`];
+  } },
   85: { says: 'step 4, "never F2" is too long for small phones, the cube moves', test: async () => ran('heights.cjs') },      // every sentence of the app on four screens: the cube stays where it is
   87: { says: 'on the smallest phones the buttons at the bottom look half faded', test: async ({ page }) => {      // nothing with a colour of its own lies over the bar: the soft edges of the list either end above it or are in a lower layer
     const bad = [], sizes = [[320, 568], [360, 640], [375, 667], [390, 844]]; await Promise.all(sizes.map(async ([width, height]) => {
@@ -408,7 +427,7 @@ async function ways(page, right, what, cubes = [[19, 3], [20, 4]], from = null) 
 const ran = (f, ...more) => new Promise((r, no) => require('child_process').execFile('node', [require('path').join(__dirname, f), ...more], { encoding: 'utf8', maxBuffer: 1e8 }, (e, out, err) => { const l = out.trim().split('\n').filter(Boolean); if (!l.length) return no(new Error(err.slice(0, 200))); r([!e, `${l.pop().trim()}${e && l.length ? `; ${l.slice(0, 6).map(x => x.trim()).join('; ')}` : ''}`]); }));
 
 (async () => {
-  const site = await open(address), result = {}, mine = Object.entries(TESTS).filter(([n], i) => (!only.length || only.includes(n)) && (!part || i % 3 === part - 1)); let bad = 0; const page = async (...a) => { const p = await site.page(...a); p.start = site.url; return p; };
+  const site = await open(address), result = {}, mine = Object.entries(TESTS).filter(([n], i) => (!only.length || only.includes(n)) && (!part || i % 5 === part - 1)); let bad = 0; const page = async (...a) => { const p = await site.page(...a); p.start = site.url; return p; };
   const todo = [...mine]; await Promise.all((part ? [0, 1] : [0, 1, 2, 3]).map(async () => { for (let x; (x = todo.shift());) { const [n, t] = x; try { result[n] = await t.test({ page, started: site.started }); } catch (e) { bad++; result[n] = [false, 'THE TEST ITSELF FAILED: ' + e.message.split('\n')[0]]; } } }));
   await site.close(); console.log(site.url);
   for (const [n, [is, what]] of Object.entries(result)) console.log(`${is ? 'FIXED' : 'OPEN '}  ${n}. ${TESTS[n].says}: ${what}`);

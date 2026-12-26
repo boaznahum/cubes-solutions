@@ -10,7 +10,7 @@ import { SAY34, SAY_Y } from './guide34.js';
 const ORDER = 'BRGO', NUMBER = ['', 'One edge is', 'Two edges are', 'Three edges are'];
 export const SAY5 = {
   // steps 1 and 5 open with the 3x3: its squares flash in cyan while the first sentence is said (#93)
-  in3: { 1: 'On this cube there is a 3x3: the corners, the edge middles and the centres.', 5: 'Back to the 3x3: the corners, the edge middles and the centres.' },
+  in3: { 1: 'This cube has a 3x3: the corners, edge middles and centres.', 5: 'Back to the 3x3: the corners, the edge middles and the centres.' },
   moves3: 'We do the moves of the 3x3, but each turn takes two layers.',
   wide: 'R becomes Rw, U becomes Uw.',
   pale: "The pale squares don't matter now. They just turn along.",

@@ -241,7 +241,7 @@ d1d883d92d.m4a	The yellow layer is done. Step 1 is done.	The yellow layer is don
 2d8ae1ac47.m4a	The big 3x3 is solved. Step 5 is done.	The big 3 by 3 is solved. Step 5 is done.
 5e6ba99e2e.m4a	The whole cube is solved. Well done!	The whole cube is solved. Well done!
 78b5b90220.m4a	Some small squares were not read right. Press Put the colours right.	Some small squares were not read right. Press Put the colours right.
-af1ebcbf3e.m4a	On this cube there is a 3x3: the corners, the edge middles and the centres.	On this cube there is a 3 by 3: the corners, the edge middles and the centres.
+c931f03fa6.m4a	This cube has a 3x3: the corners, edge middles and centres.	This cube has a 3 by 3: the corners, edge middles and centres.
 4aa684e899.m4a	Back to the 3x3: the corners, the edge middles and the centres.	Back to the 3 by 3: the corners, the edge middles and the centres.
 bdc7e8c9f0.m4a	We do the moves of the 3x3, but each turn takes two layers.	We do the moves of the 3 by 3, but each turn takes two layers.
 fec71f7a3a.m4a	R becomes Rw, U becomes Uw.	R becomes R W, U becomes U W.
