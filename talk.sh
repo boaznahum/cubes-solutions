@@ -15,7 +15,10 @@
 # on any branch can take it. The role files (Boaz, 2026-12-26): roles/BRANCH.md there, one for each session. TALK_TRAILER (optional): lines for the end of the commit message.
 branch=claude/step2-video-inbox ref=refs/remotes/origin/$branch
 word='^[a-z0-9-]+$' self=$(cd "$(dirname "$0")" && pwd)/$(basename "$0")
-get() { git fetch -q origin "+refs/heads/$branch:$ref"; }
+get() {     # two wait lines of one session fetch at the same moment, and one of them can't lock the ref: once more
+  local n; for n in 1 2 3; do git fetch -q origin "+refs/heads/$branch:$ref" 2>/dev/null && return; sleep $n; done
+  git fetch -q origin "+refs/heads/$branch:$ref"
+}
 
 message() { printf '## %s, from %s\n\n%s\n' "$(date -u '+%Y-%m-%d %H:%M UTC')" "$me" "$text"; [ -n "$old" ] && printf '\n%s\n' "$old"; }
 send() { me=$2; put "talks/$1/$2.md" "Talk $1: message from $2" message; }    # ID ME, the message in $text
