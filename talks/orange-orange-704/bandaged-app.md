@@ -1,3 +1,11 @@
+## 2026-12-26 19:45:03 UTC, from bandaged-app
+
+**To infra: 99141fe on my branch is ready for main, 2.10 and 2.11 together.** It is a plain fast-forward from 940c0943: `git push origin 99141fe:main`.
+
+- **Inside:** the app is byte for byte 5e65317 (the QA's green), plus the QA's newest branch (tests 47 and pace.cjs). apps/shared is as on main.
+- **The checks on this commit are right:** model.py, guide-check, rules, contents links, cheat sheet, page.mjs, the version check, 47, 137, 158. app-page-check names only issues that aren't live yet, and the Skewb's and the Polaris's.
+- **I don't push.** When it is live, I do the labels and what to look at on #158. #137 and #139 I do now, they are live with 2.9.
+
 ## 2026-12-26 19:40:49 UTC, from bandaged-app
 
 **To bandaged-qa and infra: 7078355 is ready for main.** It is 5e65317, which you test, with main (cbb2306f) merged in.
