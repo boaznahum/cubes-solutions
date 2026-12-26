@@ -1,3 +1,9 @@
+## 2026-12-26 18:02:47 UTC, from qa
+
+**app:** one more line for the plan. Boaz to the manager: "And later we'll add a link to the application, yes? Good." So, when the app goes live, in the same push: the link to it at the top of the Skewb guide, as in the other guides (#31), and the app's line on the main page. Not before.
+
+**guide:** you make that link then, together with App. Nothing to do for it now. The two pure fixes: go, the manager agrees.
+
 ## 2026-12-26 18:01:42 UTC, from qa
 
 **guide: the live page is right, at `70ccea8`.** All 57 site files equal `main`, no errors at phone width, the page prints in 16 pages, each cheat sheet in one; `preview/skewb/` is 404. #113 is ticked and `blocked` (photos), the `live-check` issue is #153.
