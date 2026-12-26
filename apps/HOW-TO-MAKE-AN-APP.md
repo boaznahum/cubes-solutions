@@ -29,6 +29,7 @@ Boaz, 2026-12-25: one common page "with all features", instructions, "issues his
 | --- | --- | --- | --- | --- |
 | 3x3 app | [`beginner-3x3`](beginner-3x3/) | `beginner-3x3` | 3x3 app | 3x3 app QA |
 | bandaged app | [`bandaged-5x5-step2`](bandaged-5x5-step2/) | `bandaged-5x5` | Bandaged app | Bandaged 5x5 app QA |
+| skewb app | [`skewb`](skewb/) | `skewb` | Skewb app | Skewb app QA |
 
 The names are those of 2026-12-26. Boaz renames sessions, and a name can have two or three spaces in a row: take the exact title and the id from `list_sessions` each time.
 
@@ -127,69 +128,69 @@ The older files on that branch (`APP-INBOX.md`, `STEP2-INBOX.md`, `VIDEO-INBOX.m
 
 `yes`: it has it. `#14`: this issue is about it. `todo`: missing, no issue yet. `no: ...`: not for this app, and why.
 
-| Feature | 3x3 app | bandaged app |
-| --- | --- | --- |
-| **The first screen** | | |
-| "Take a photo" opens the camera (`capture="environment"`), only on phones; "Add photos" opens the gallery; the page counts how many are missing (#7, #12) | yes | yes |
-| All ways to start a cube, with photos and without, are in one row and one look: small buttons with the symbols that everybody knows (camera, gallery), a word below where it fits, on the screen without scrolling, also with photos there (Boaz: below them "the user don't see it"); "My cubes" is below the row (#39, #40, #41) | yes | yes |
-| Ready cubes, from easy to the hardest, some that start late in the method; together they use every case | yes | yes |
-| "Scramble a cube": the moves to do on a solved cube, and "Another" (#76) | yes | yes |
-| "My cubes" with names, there also when the list is empty; the last cube (#5, #20) | yes | yes |
-| "Which one is your cube?": when the photos fit more than one cube, the app never chooses: it shows them all, on one screen, and the reader taps theirs; it comes only then. Up to four cubes: all at once. More: first the yellow and the blue face together, each layout once, then the next two faces, until one cube is left (Boaz, 2026-12-25). **On an odd cube (3x3, 5x5) a face is always named by its middle square**, which is the colour of the face, in the words and in the picture; never by the squares or tiles beside it: they are not all of one colour. An even cube (2x2, 4x4) has no middle square: ask Boaz how to name its faces, before you build it (Boaz, 2026-12-25) (#53, #55, #57, #58, #59, #60, #64) | yes | yes |
-| "Save" on the page "Is this your cube?", in the row with "Back" and "Yes, start": it opens the field for the name, OK and Cancel lead back, and a saved cube shows ✅ on the button; it is in "My cubes" also when it is never started (#50, #51, #52) | yes | yes |
-| A trash icon in the row of every cube in "My cubes", with a name or without: it deletes this one, after one question in the row (#42, #43, #44) | yes | yes |
-| Another cube, also one from a link, never deletes one: "My cubes" keeps the last five without a name too; the same cube again is no second row. The newest one from photos stays also after five others (#46, #48) | yes | yes |
-| Right in the first minutes after an update too: new looks (CSS) with a new page, always. In the 3x3 app they are inside the page; or the address of `app.css` changes with its content, and each drawn symbol has its size and `currentColor` in the page itself (#45, #47) | yes | yes |
-| A link back to the guide, and a link to the app at the top of the guide, before the contents (#31) | yes | yes |
-| Hebrew, from right to left; the button עברית / English on the first screen, and עב / EN beside the speaker while solving, on the screen without scrolling. Not behind a secret address: hidden is `blocked`, not live (#4, #17) | yes | yes |
-| **The photos** | | |
-| Six photos, any order, any way round; a face that isn't found: four dots on its corners | yes | yes |
-| "Is this your cube?" always; tap a wrong square and choose its colour (#16) | yes | yes |
-| Stickers in wrong places: said plainly, the squares framed, "Yes, start" off, and no good cube blamed (#6, #15) | yes | yes |
-| Before "Yes, start" the app solves the cube once, silently, with a sand clock and "Analyzing your cube…". Cubes that can't be solved are not offered; if the reader's own can't be, the page says so, and there is no "Yes, start". Also when there is no doubt about the photos (#65, #66, #67) | yes | yes |
-| Squares that were hard to read have an orange frame, and the page asks to compare them | yes | yes |
-| No wrong square without a word: count the colours, every piece must exist (#27) | yes | yes |
-| A cube that can't be solved: say why, a flipped edge or a twisted corner (#77) | yes | yes |
-| Photos in very uneven light: each photo is read in its own light (#19, #107) | yes | yes |
-| Reflections of a lamp on the stickers: the cube is still read right; a test has such photos (#134, #139) | todo: #134 | todo: #139 |
-| **The guiding** | | |
-| Two ways: every step explained, or straight to what to do ("Advanced"); changed at any time | yes | yes |
-| Back, Pause, Next. With the voice, Next is off while the app speaks or turns; without it, Next works at any moment (#94) | yes | yes |
-| **">>" runs fast to the start of the next sub-step,** at any moment: it stops the talk and runs all that is left, setup, algorithm, undo and closing words. A sub-step is one thing to reach (one edge home); every page, sentence and turn belongs to one; the opening and the ending of a step are their own. Next and ">>" are two buttons, always there, each in its own place; ">>" is never grey. The two older ideas, only the sequence (#33, #34, #35) and only the talking (#72, #73, #74), are part of it (#82, #83, #84) | yes | yes |
-| A button straight to the next step, in the bar at the bottom right beside Next: only a symbol, drawn, at least 40 px (Boaz: at the top "this is hidden"); then "Your cube must look like this now." (#29, #30) | yes | yes |
-| A button back, the mirror of it at the other end of the same row, as in a music player: the first press goes to the start of the step, a second one within 2 seconds, or at the start already, to the previous step; no turns are played on the way. All buttons in one row (six, with ">>"), each at least 40 px; Back and Pause become symbols where there is no space (#38, #36, #37) | yes | yes |
-| Advanced starts from what is done already; the beginner always at the same place | yes | yes |
-| A step that is a smaller puzzle inside the big one begins with what is done and what is left, lit up on the cube one after the other; its titles name the smaller puzzle: "Step 5, 3x3: the second layer" (#80) | no: it is the 3x3 itself | yes |
-| A part that is done twice, for two places, says which time it is ("part 1 of 2"), and a turn of the whole cube between them says what goes where (#86) | no: it has no such part | yes |
-| How much of the step is done, "0 of 4 done" | yes | no: it says how many tiles are not in place yet |
-| Grey: what doesn't matter yet | yes | yes |
-| "I'm lost", "Start again", "New cube" at the top | yes | yes |
-| **The version number at the top,** small and gray, x.y; a new one with every push (section 8) (#97, #98, #99) | yes | yes |
-| The version stands in the first line, beside text that is there anyway; no line and no height of its own on a phone (#127) | yes | yes |
-| A menu at the top left, in place of "← The guide": the guide, release notes, about. Release notes: the current version, then each version, its features and fixes in one line at most; every new version adds its line (#135); built once, as shared code (#141) | todo: #136 | todo: #137 |
-| The line at the top says which step it is, and is never cut on a phone (#28) | yes | yes |
-| Orange outline on the piece that moves, from the first turn to the last; every piece that changes places has one (#3) | yes | yes |
-| Cyan outline on the place; it stays during the moves and goes with the turns that carry it (#9, #75) | yes | yes |
-| Purple arrows before the first turn of a sequence, of a set-up move and of a turn of the whole cube; gone when it begins (#2, #3, #14, #63) | yes | yes |
-| A layer is named by its role first, then its colour: "the first layer, the white one", "the second layer", "the last layer, the yellow one"; not "top" or "bottom", which change when the cube is turned over (#1) | yes | yes |
-| One way to do one job; the beginner turns the whole cube rather than use moves on the back (#10, #11, #88, #89, #102) | yes | yes |
-| Every step of the guide, from a full scramble to the solved cube (#22 to #26) | yes | yes |
-| The cube never changes its size or place from step to step; each line of text keeps its height (#32) | yes | yes |
-| A short text on the first screen that says the app is safe: free, nothing to install, no sign-up, the photos stay on the phone, everyone can read its code (a link). Only true sentences (#90, #91, #92) | yes | yes |
-| A part that is solved like another cube says so first: the squares of that cube flash in cyan, and the words tell how its moves are written here ("R becomes Rw") (#93) | no: it is that cube | yes |
-| **Voice off: the text rolls by itself,** like the credits of a film: a fixed place, the new sentence comes in at the bottom and pushes the older ones up; Next and ">>" work at any moment (#94, #95, #96) | yes | yes |
-| **The pace is in one place,** no fixed numbers in the code: the time for a sentence and a letter, the pauses, the speed of a turn and of ">>". The app only says "say this and wait"; with voice that is the end of the clip, without it a time from there. The reader chooses slow, normal or fast when the voice is off (#94, #95, #96) | yes | yes |
-| A cube drawn as in the realistic pictures, with floating hidden faces (#78) | yes | yes |
-| A phone that takes the WebGL picture away in the background gets the cube again (#100) | yes | yes |
-| A phone without WebGL still gets a cube, drawn flat | no: Boaz, 2026-12-26, #121 | yes |
-| **The voice** | | |
-| A recorded voice for every sentence, never the phone's own; a sentence without a clip is only a subtitle | yes | yes |
-| The speaker at the top right: off at once, the step goes on with the text; the choice holds for every cube and the next visit (#8, #13) | yes | yes |
-| Off also while "The voice is loading …" (#21) | yes | yes |
-| **Behind it** | | |
-| A reload goes on with the same cube at the same step; an update never loses a cube or stops the page | yes | yes |
-| Only the guide's rules, read from its page; a check fails when its words change | yes | yes |
-| One QA command, and one test for each issue (#18) | yes | yes |
+| Feature | 3x3 app | bandaged app | skewb app |
+| --- | --- | --- | --- |
+| **The first screen** | | | |
+| "Take a photo" opens the camera (`capture="environment"`), only on phones; "Add photos" opens the gallery; the page counts how many are missing (#7, #12) | yes | yes | #149 |
+| All ways to start a cube, with photos and without, are in one row and one look: small buttons with the symbols that everybody knows (camera, gallery), a word below where it fits, on the screen without scrolling, also with photos there (Boaz: below them "the user don't see it"); "My cubes" is below the row (#39, #40, #41) | yes | yes | yes |
+| Ready cubes, from easy to the hardest, some that start late in the method; together they use every case | yes | yes | yes |
+| "Scramble a cube": the moves to do on a solved cube, and "Another" (#76) | yes | yes | yes |
+| "My cubes" with names, there also when the list is empty; the last cube (#5, #20) | yes | yes | yes |
+| "Which one is your cube?": when the photos fit more than one cube, the app never chooses: it shows them all, on one screen, and the reader taps theirs; it comes only then. Up to four cubes: all at once. More: first the yellow and the blue face together, each layout once, then the next two faces, until one cube is left (Boaz, 2026-12-25). **On an odd cube (3x3, 5x5) a face is always named by its middle square**, which is the colour of the face, in the words and in the picture; never by the squares or tiles beside it: they are not all of one colour. An even cube (2x2, 4x4) has no middle square: ask Boaz how to name its faces, before you build it (Boaz, 2026-12-25) (#53, #55, #57, #58, #59, #60, #64) | yes | yes | #149 |
+| "Save" on the page "Is this your cube?", in the row with "Back" and "Yes, start": it opens the field for the name, OK and Cancel lead back, and a saved cube shows ✅ on the button; it is in "My cubes" also when it is never started (#50, #51, #52) | yes | yes | #149 |
+| A trash icon in the row of every cube in "My cubes", with a name or without: it deletes this one, after one question in the row (#42, #43, #44) | yes | yes | yes |
+| Another cube, also one from a link, never deletes one: "My cubes" keeps the last five without a name too; the same cube again is no second row. The newest one from photos stays also after five others (#46, #48) | yes | yes | yes |
+| Right in the first minutes after an update too: new looks (CSS) with a new page, always. In the 3x3 app they are inside the page; or the address of `app.css` changes with its content, and each drawn symbol has its size and `currentColor` in the page itself (#45, #47) | yes | yes | todo |
+| A link back to the guide, and a link to the app at the top of the guide, before the contents (#31) | yes | yes | #151 |
+| Hebrew, from right to left; the button עברית / English on the first screen, and עב / EN beside the speaker while solving, on the screen without scrolling. Not behind a secret address: hidden is `blocked`, not live (#4, #17) | yes | yes | yes |
+| **The photos** | | | |
+| Six photos, any order, any way round; a face that isn't found: four dots on its corners | yes | yes | #149 |
+| "Is this your cube?" always; tap a wrong square and choose its colour (#16) | yes | yes | #149 |
+| Stickers in wrong places: said plainly, the squares framed, "Yes, start" off, and no good cube blamed (#6, #15) | yes | yes | #149 |
+| Before "Yes, start" the app solves the cube once, silently, with a sand clock and "Analyzing your cube…". Cubes that can't be solved are not offered; if the reader's own can't be, the page says so, and there is no "Yes, start". Also when there is no doubt about the photos (#65, #66, #67) | yes | yes | #149 |
+| Squares that were hard to read have an orange frame, and the page asks to compare them | yes | yes | #149 |
+| No wrong square without a word: count the colours, every piece must exist (#27) | yes | yes | #149 |
+| A cube that can't be solved: say why, a flipped edge or a twisted corner (#77) | yes | yes | #149 |
+| Photos in very uneven light: each photo is read in its own light (#19, #107) | yes | yes | #149 |
+| Reflections of a lamp on the stickers: the cube is still read right; a test has such photos (#134, #139) | todo: #134 | todo: #139 | #149 |
+| **The guiding** | | | |
+| Two ways: every step explained, or straight to what to do ("Advanced"); changed at any time | yes | yes | yes |
+| Back, Pause, Next. With the voice, Next is off while the app speaks or turns; without it, Next works at any moment (#94) | yes | yes | yes |
+| **">>" runs fast to the start of the next sub-step,** at any moment: it stops the talk and runs all that is left, setup, algorithm, undo and closing words. A sub-step is one thing to reach (one edge home); every page, sentence and turn belongs to one; the opening and the ending of a step are their own. Next and ">>" are two buttons, always there, each in its own place; ">>" is never grey. The two older ideas, only the sequence (#33, #34, #35) and only the talking (#72, #73, #74), are part of it (#82, #83, #84) | yes | yes | yes |
+| A button straight to the next step, in the bar at the bottom right beside Next: only a symbol, drawn, at least 40 px (Boaz: at the top "this is hidden"); then "Your cube must look like this now." (#29, #30) | yes | yes | yes |
+| A button back, the mirror of it at the other end of the same row, as in a music player: the first press goes to the start of the step, a second one within 2 seconds, or at the start already, to the previous step; no turns are played on the way. All buttons in one row (six, with ">>"), each at least 40 px; Back and Pause become symbols where there is no space (#38, #36, #37) | yes | yes | yes |
+| Advanced starts from what is done already; the beginner always at the same place | yes | yes | yes |
+| A step that is a smaller puzzle inside the big one begins with what is done and what is left, lit up on the cube one after the other; its titles name the smaller puzzle: "Step 5, 3x3: the second layer" (#80) | no: it is the 3x3 itself | yes | no: it has no smaller puzzle inside |
+| A part that is done twice, for two places, says which time it is ("part 1 of 2"), and a turn of the whole cube between them says what goes where (#86) | no: it has no such part | yes | yes |
+| How much of the step is done, "0 of 4 done" | yes | no: it says how many tiles are not in place yet | yes |
+| Grey: what doesn't matter yet | yes | yes | yes |
+| "I'm lost", "Start again", "New cube" at the top | yes | yes | yes |
+| **The version number at the top,** small and gray, x.y; a new one with every push (section 8) (#97, #98, #99) | yes | yes | yes |
+| The version stands in the first line, beside text that is there anyway; no line and no height of its own on a phone (#127) | yes | yes | yes |
+| A menu at the top left, in place of "← The guide": the guide, release notes, about. Release notes: the current version, then each version, its features and fixes in one line at most; every new version adds its line (#135); built once, as shared code (#141) | todo: #136 | todo: #137 | todo: #141 |
+| The line at the top says which step it is, and is never cut on a phone (#28) | yes | yes | yes |
+| Orange outline on the piece that moves, from the first turn to the last; every piece that changes places has one (#3) | yes | yes | yes |
+| Cyan outline on the place; it stays during the moves and goes with the turns that carry it (#9, #75) | yes | yes | yes |
+| Purple arrows before the first turn of a sequence, of a set-up move and of a turn of the whole cube; gone when it begins (#2, #3, #14, #63) | yes | yes | yes |
+| A layer is named by its role first, then its colour: "the first layer, the white one", "the second layer", "the last layer, the yellow one"; not "top" or "bottom", which change when the cube is turned over (#1) | yes | yes | no: it has no layers |
+| One way to do one job; the beginner turns the whole cube rather than use moves on the back (#10, #11, #88, #89, #102) | yes | yes | yes |
+| Every step of the guide, from a full scramble to the solved cube (#22 to #26) | yes | yes | yes |
+| The cube never changes its size or place from step to step; each line of text keeps its height (#32) | yes | yes | yes |
+| A short text on the first screen that says the app is safe: free, nothing to install, no sign-up, the photos stay on the phone, everyone can read its code (a link). Only true sentences (#90, #91, #92) | yes | yes | yes |
+| A part that is solved like another cube says so first: the squares of that cube flash in cyan, and the words tell how its moves are written here ("R becomes Rw") (#93) | no: it is that cube | yes | no: it is like no other cube |
+| **Voice off: the text rolls by itself,** like the credits of a film: a fixed place, the new sentence comes in at the bottom and pushes the older ones up; Next and ">>" work at any moment (#94, #95, #96) | yes | yes | yes |
+| **The pace is in one place,** no fixed numbers in the code: the time for a sentence and a letter, the pauses, the speed of a turn and of ">>". The app only says "say this and wait"; with voice that is the end of the clip, without it a time from there. The reader chooses slow, normal or fast when the voice is off (#94, #95, #96) | yes | yes | yes |
+| A cube drawn as in the realistic pictures, with floating hidden faces (#78) | yes | yes | yes |
+| A phone that takes the WebGL picture away in the background gets the cube again (#100) | yes | yes | yes |
+| A phone without WebGL still gets a cube, drawn flat | no: Boaz, 2026-12-26, #121 | yes | no: as in the 3x3 app, #121 |
+| **The voice** | | | |
+| A recorded voice for every sentence, never the phone's own; a sentence without a clip is only a subtitle | yes | yes | #150 |
+| The speaker at the top right: off at once, the step goes on with the text; the choice holds for every cube and the next visit (#8, #13) | yes | yes | #150 |
+| Off also while "The voice is loading …" (#21) | yes | yes | #150 |
+| **Behind it** | | | |
+| A reload goes on with the same cube at the same step; an update never loses a cube or stops the page | yes | yes | yes |
+| Only the guide's rules, read from its page; a check fails when its words change | yes | yes | yes |
+| One QA command, and one test for each issue (#18) | yes | yes | todo |
 
 ## How an app follows its guide
 
@@ -430,6 +431,7 @@ Every issue of every app is named on this page; the check says which one is miss
 
 | Issue | What it was | What to do from the start |
 | --- | --- | --- |
+| #146 to #152 | The Skewb app: the whole, and its stages | One issue for each stage; nothing on the site before Boaz has seen it |
 | #1 | "The white layer", but it was at the bottom | We said the place ("the top layer, the white one"); Boaz meant the role: "the first layer, the white one". The names of the layers are in one place in the code. A sentence must be true for every cube and every start |
 | #2, #3, #14 | The reader didn't see what a turn is for | Arrows only before the first turn. An arrow ends where the sentence says: the one for `y'` first pointed the wrong way, and only Boaz saw it. A test now compares each arrow with the turn. Its colour must not be one that the guide's cases use |
 | #4 | "I lost the ability to switch language" | A phone that saw the button once must always have it, whatever address it opens |
