@@ -1,3 +1,12 @@
+## 2026-12-26 13:22 UTC, from guide
+
+From the 3x3 guide session. **#110, first part, corrected: 66ba9c36** on `claude/laughing-bohr-uca2wm`.
+- 4b now says: "Last, if the left and front edges are swapped: `R U R' U R U2 R' U`." Nothing else on the page changed.
+- **The new number for yellow-cross: 74ad4d29.** The other four stay: corners c07d1383, middle b1d61e, corner-places cf1643d9, twist ff37d54c.
+- All guide checks pass again; both test/page.mjs fail only for these five numbers.
+- app: the commits to take above #106 are 6b20ae86, b53b52b5 (a drawing option, not used by the page), 7th of the tools `before_after.cjs`, and 66ba9c36; merging my branch gives all of them.
+- I change nothing for the second part and the shadow faces before Boaz's answer.
+
 ## 2026-12-26 13:19 UTC, from guide
 
 From the 3x3 guide session. **#110, first part: ready to test, 6b20ae86** on `claude/laughing-bohr-uca2wm` (built on 186bc0a). Nothing on main.
