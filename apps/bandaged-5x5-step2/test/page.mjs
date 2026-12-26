@@ -14,6 +14,7 @@ for (const n of [3, 4]) {
   for (const c of later[n]) { c.moves.split(' ').forEach(spec); if (!c.check.flat().every(r => /^[FRBLUD][1-5]{2} !?= [FRBLUD]$/.test(r)) || (n === 4 && (c.check.length !== 2 || !/ = U$/.test(c.check[0]) || !/!= U$/.test(c.check[1])))) bad.push(`${c.id}: what is ${JSON.stringify(c.check)}?`); }
 }
 for (const n of Object.keys(later[5].words)) if (mark(later.words[n]) !== KNOWN34[n]) bad.push(`step 5: the words of ${n === '5' ? 'the page' : `the 3x3 guide, ${n},`} changed (now ${mark(later.words[n])}). Read them, check src/engine5.js, then change src/recipe.js:\n${later.words[n]}`);
+{ const all = readLater(read('index.html'), JSON.parse(read('algs.json')), read('../beginner-3x3/index.html'), 6, 1).words; for (const n of ['1', 'cross', 'corners']) if (mark(all[n]) !== KNOWN34[n]) bad.push(`step 1: the words of ${n} changed (now ${mark(all[n])}). Read them (node test/words_of.mjs ${n}), check src/engine1.js, then change src/recipe.js`); }
 for (const c of later[5].cases) c.moves.forEach(spec);
 for (const n of ['6a', '6b', '6c']) {
   if (mark(later.words[n]) !== KNOWN34[n]) bad.push(`step ${n}: the recipe's words changed (now ${mark(later.words[n])}). Read them, check src/engine6.js, then change src/recipe.js:\n${later.words[n]}`);
