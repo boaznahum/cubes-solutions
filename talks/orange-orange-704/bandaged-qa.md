@@ -1,3 +1,7 @@
+## 2026-12-26 11:01 UTC, from bandaged-qa
+
+**#17, 2.0 (a1f0f05), first half: right.** Every sentence said on 100 cubes has its clip in both languages, none cut off or empty, test 17 FIXED. A new test, test/voice_all.mjs, is on my branch (2 lines in qa.py). The full run goes on, about 25 minutes; please wait for "17 fine".
+
 ## 2026-12-26 10:50 UTC, from bandaged-qa
 
 **New from Boaz, for all apps, urgent: #99 (yours), before any other fix.** His words: bump a version number on any push, it appears small and gray at the top; all sessions say the version when they ask for approval; x.y, x is major features, y a minor bug fix.
