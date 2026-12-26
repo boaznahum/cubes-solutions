@@ -36,9 +36,9 @@ The names are those of 2026-12-26. Boaz renames sessions, and a name can have tw
 
 | Session | Does | Never |
 | --- | --- | --- |
-| **App,** one for each app, "NAME app" | builds the app, answers Boaz's comments, makes the voice (section 6), asks him "Push?", pushes to `main`, sets the labels | |
+| **App,** one for each app, "NAME app" | builds the app, answers Boaz's comments, makes the voice (section 6), asks "Push?" through its QA, pushes to `main`, sets the labels | |
 | **QA,** one for each app, "NAME app QA" | one test for each issue, the whole QA after every push, new bugs as issues | changes the app, pushes to `main`, closes an issue |
-| **Manager,** one for all, "Cube app common rules" (Boaz, 2026-12-26) | keeps this page, opens issues, gives work for an app to its QA, which takes it to the app session | writes to an app session; changes an app |
+| **Manager,** one for all, "Cube app common rules" (Boaz, 2026-12-26) | keeps this page, opens issues, gives work for an app to its QA, which takes it to the app session. **What needs Boaz's confirmation goes QA → manager → Boaz,** and the answer comes back the same way, in Boaz's words | writes to an app session; changes an app |
 | **`video-creation-hw-server`,** one for all, on Boaz's Windows computer | heavy work: videos, Blender pictures | touches the app in git |
 
 - **The app session starts the QA session** with `create_session` when the first page runs with ready cubes, on the branch `claude/NAME-app-qa`. The text for it: [`QA-PROMPT.md`](../.claude/skills/new-app/QA-PROMPT.md).
@@ -54,7 +54,7 @@ The names are those of 2026-12-26. Boaz renames sessions, and a name can have tw
 1. **The app session takes an issue** (`urgent` first, then the lowest number) and sets `working` at once: Boaz follows the work on GitHub. **The QA writes the test at the same time,** on its branch: it says OPEN now.
 2. The app session builds it, tests it, and pushes its own branch. It tells the QA: the commit, the issues, what to look at, what it is not sure of.
 3. **A big change: the QA tests that branch first** and answers "17 fine", or what is wrong. A small fix goes on without waiting.
-4. Boaz says yes to a visible change ("Push 3x3 app 1.4?"); a fix needs no question. Then `git fetch`, merge `main`, the checks, push to `main`.
+4. **"Push 3x3 app 1.4?" and every other question for Boaz goes app → QA → manager → Boaz** (2026-12-26), with the version, what the reader will see, and a suggestion. No push of a visible change before the answer. A yes to an issue counts when it stands in the issue and `need-confirmation` is gone. What Boaz says in the app session's own chat counts too. A fix needs no question. Then `git fetch`, merge `main`, the checks, push to `main`.
 5. **The app session looks at the live page. Only then** `live-check` and "Live in 1.4" in the issue. Once a push was refused, and it had already been called live.
 6. The QA merges `main`, runs `qa.py --done`, commits and answers in a few lines. **During that run nothing is pushed:** a push in the middle mixes two versions (it happened on 2026-12-25).
 7. The app session merges the QA's branch.
@@ -191,7 +191,7 @@ How a guide itself is built (story, goal, matters / doesn't matter, cases, recip
 - **One thought, one turn.** The app never joins the last turn of one thought with the first of the next, also when they cancel: it plays what is written.
 - **The same words as the guide,** also for how often a case comes ("about 1 cube in 4").
 - **A referee from outside:** the stress test plays the app's engine and judges every case by the guide's model. For the 3x3 there is a second one, `tools/beginner-3x3/app_test/rules.py`, which doesn't use the app's code.
-- **After a change of a guide:** its cheat sheets, pictures and videos too. What still shows the old way is in [`TODO.md`](../TODO.md).
+- **After a change of a guide:** its cheat sheets, pictures and videos too. What still shows the old way is in the issue of that guide ([`TODO.md`](../TODO.md) links it; the 3x3: #110).
 
 ## Where the apps differ
 
@@ -213,15 +213,17 @@ How a guide itself is built (story, goal, matters / doesn't matter, cases, recip
 | Pace | `beforeMoves` 1500, `nextPage` 500, `outline` 1200 | 2000, 700, 2000: its cases are harder to find |
 | Steps 1 and 5 | it is the 3x3 itself | open with the 3x3 in flashing cyan, "R becomes Rw" (#93). **Step 5 is exactly as in the 3x3 app** (Boaz, #81): `test/like3.mjs` after a change in either app |
 
-**Not decided. Boaz decides,** in the issues with the label `need-confirmation`:
+**Must become the same.** Decided by Boaz, 2026-12-26; the status is in the issues.
 
 | What | 3x3 | bandaged |
 | --- | --- | --- |
-| **Moves on the back** in the cross, for the beginner (#101, #102) | none, the whole cube turns first (#88) | Step by step, step 1, still has `Uw2 Bw Uw2` and `Uw2 Bw' Uw2` |
-| **"Middle layer" or "second layer"** (#103 to #106) | the app says "second layer" (#1), its guide "middle layer" | "middle layer" in step 1, "second layer" in step 5 |
-| **Uneven light** (#19, #107, #108) | not read in each photo's own light | done |
+| **No moves on the back** in the cross, for the beginner (#101, #102) | done: the whole cube turns first (#88) | Step by step, step 1, still has `Uw2 Bw Uw2` and `Uw2 Bw' Uw2` |
+| **"Second layer",** the one name for the layer in the middle (#103 to #106) | the app says it (#1); its guide still says "middle layer" | step 5 says it; step 1 still says "middle layer" |
+| **Each photo in its own light** (#19, #107, #108) | not yet | done |
 | **WebGL missing or taken away** (#100) | an error; taken away: an empty place, without a word | a flat cube; taken away: drawn again |
-| **Videos of the 3x3 guide** | step 1 still shows the old white cross | |
+| **Videos of the 3x3 guide** (#110) | step 1 still shows the old white cross | |
+
+A new difference that nobody has decided: an issue with the label `need-confirmation`.
 
 ## Bugs to look for
 
@@ -391,7 +393,7 @@ The Claude session **`video-creation-hw-server`** runs on his Windows computer a
 
 ## 8. Putting it on the site
 
-- Work on the session's branch. When a visible change is ready and tested, ask Boaz with buttons: "Push" or "Not yet". A fix needs no question (Boaz, 2026-12-25). Then push to `main`, and compare the live files with the repository.
+- Work on the session's branch. When a visible change is ready and tested, ask "Push?" on the way of "One round of app and QA"; the manager asks Boaz with buttons. A fix needs no question (Boaz, 2026-12-25). Then push to `main`, and compare the live files with the repository.
 - **Every push that changes an app has a new version number, x.y** (Boaz, 2026-12-26, #97). x: a big new feature, and y begins again at 0. y: a fix or a small change (1.9, then 1.10). It begins with 1.0, each app counts for itself, and it stands only in `src/version.js` (`VERSION`); the page shows it at the top, small and gray (`#version`). A push of only tests or documents keeps the number. The check: `git fetch origin main`, then `python3 tools/app-version-check.py`.
 - **Say the version whenever you ask him to approve,** "Push 3x3 app 1.4?", and when you tell him or write in an issue that something is live, "Live in 1.4". All sessions, the QA too.
 - GitHub Pages lets a phone keep files for 10 minutes. Tell him to reload after that, and never let new code meet an old list (section 5).
