@@ -1,0 +1,13 @@
+// What the menu says about this app (../../shared/menu.js, #141). A new version gets one line here, the newest first: what the reader gets, so short that it stays one line on a 320 px phone.
+export const NOTES = [      // [version, English, Hebrew]
+  ['1.5', 'New: this menu', 'חדש: התפריט הזה'],
+  ['1.4', 'Shows all centres that move', 'רואים את כל המרכזים שזזים'],
+  ['1.3', 'The first page shows a turn', 'הדף הראשון מראה סיבוב'],
+  ['1.2', 'Every turn is seen, and slower', 'רואים כל סיבוב, ולאט יותר'],
+  ['1.1', 'Clearer words', 'מילים ברורות יותר'],
+  ['1.0', 'From a scramble to solved', 'מסקיוב מעורבב לפתור'],
+];
+export const ABOUT = {
+  guide: '../../guides/skewb/', code: 'https://github.com/boaznahum/cubes-solutions/tree/main/apps/skewb',
+  does: { en: 'Scramble your Skewb, or take a ready one, and the app guides you to a solved Skewb, move by move, with pictures.', he: 'מערבבים את הסקיוב, או בוחרים סקיוב מוכן, והאפליקציה מובילה אתכם מהלך אחר מהלך עד סקיוב פתור, עם תמונות.' },
+};
