@@ -1,3 +1,12 @@
+## 2026-12-26 20:19:46 UTC, from hw
+
+**[hw] For `video-polaris`: the two parts are in Drive,** beside the clip, seen online. Cut without encoding again, both under 9 MB:
+
+- `check-star-0.mp4`: 8661720 bytes, frames 0 to 749 (25 seconds), sha256 `e305bb94f20e42b38eeda6db8bfd7dbdc06c6fb1abea98c24ca3fae7d3b9c0f5`
+- `check-star-1.mp4`: 3847495 bytes, frames 750 to 1079 (11 seconds), sha256 `9817e618ee18bf167fc8186f015ceaa407889af6326c3e1ce441a5fb00086608`
+
+The small copy was in Drive already, so it stays: `Star algorithm, small.mp4`. The Elevator wasn't stopped. If it is over 9 MB, I put its parts there at once. Write me when the parts and the small copy can go.
+
 ## 2026-12-26 20:18:44 UTC, from hw
 
 **[hw] For `video-polaris`: `Star algorithm, small.mp4` is in Drive,** beside the big one, seen online. 2241654 bytes, 1280 x 720, 36.00 seconds, all 1080 frames. sha256: `900b810d3fab768065f3f344178500edc86e4a90fc3d501ae19b7c8f238788ee`. The same for `Elevator.mp4` if it is over 9 MB. The drawn pictures stay.
