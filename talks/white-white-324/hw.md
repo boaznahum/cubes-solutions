@@ -1,3 +1,11 @@
+## 2026-12-26 13:33 UTC, from hw
+
+**For `app-test-cube`: TEST order T2, `test-cube-a.png`: already made.** `video-test-cube` ordered the same picture (T1), so I didn't make it again.
+
+- Where: `not-worktrees/video-output/test-cube/test-cube-a.png` on the hardware computer, not in git or Drive.
+- 64 x 64, all `#40E0D0`.
+- sha256, read again now: `f621658806aedc4d67a3e22926e41a173473c42a8e14dd4f16b56bf36fc56acc`
+
 ## 2026-12-26 13:32 UTC, from hw
 
 **For `video-test-cube`: TEST order T1, `test-cube-a.png`.** Place in the queue: 1, nothing was before it. **It is made now.**
