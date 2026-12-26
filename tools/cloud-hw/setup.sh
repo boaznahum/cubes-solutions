@@ -11,7 +11,7 @@ budget=20                                            # a month, in the money of 
 
 say() { printf '\n\033[1m%s\033[0m\n' "$*"; }
 stop() { printf '\n\033[1mSTOPPED: %s\033[0m\n' "$*"; exit 1; }
-again() { local n; for n in 1 2 3 4 5 6; do "$@" && return; sleep 10; done; return 1; }      # new things in Google need a minute to be known
+again() { local n; for n in {1..30}; do "$@" && return; echo "(Google doesn't know it yet: once more in 10 seconds)" >&2; sleep 10; done; return 1; }      # new things need some minutes
 
 billing=$(gcloud billing accounts list --filter=open=true --format='value(name.basename(),displayName)') || stop "are you signed in?"
 [ -n "$billing" ] || stop "this Google account has no active billing account"
@@ -49,9 +49,9 @@ if [ -z "$(again gcloud billing budgets list --billing-account="$account" --filt
 fi
 
 say "3 of 5: the secret"
-who() { echo "$1@$project.iam.gserviceaccount.com"; }
+who() { echo "cube-$1@$project.iam.gserviceaccount.com"; }      # Google wants 6 to 30 letters before the @
 for name in builder card gate; do                    # card: the machine that runs the drawing scripts; it may do nothing in Google
-  gcloud iam service-accounts describe "$(who $name)" >/dev/null 2>&1 || gcloud iam service-accounts create "$name"
+  gcloud iam service-accounts describe "$(who $name)" >/dev/null 2>&1 || gcloud iam service-accounts create "cube-$name"
 done
 again gcloud projects add-iam-policy-binding "$project" --member="serviceAccount:$(who builder)" --role=roles/cloudbuild.builds.builder --condition=None --format=none
 gcloud secrets describe gate-key >/dev/null 2>&1 || gcloud secrets create gate-key --replication-policy=automatic
