@@ -39,10 +39,13 @@ GUIDE = os.path.join(HERE, "..", "..", "guides", "polaris-cube")
 sys.path.insert(0, GUIDE)
 from model import AXIS, CORNERS, FACE, START, cname, corner, faces_of, rot, run  # noqa: E402
 
-GAP = 0.007                                # half the gap between corner and leaf, as a change of the slope 0.2
+GAP = 0.003                                # half the gap between corner and leaf, as a change of the slope 0.2: a hairline
 INNER = 0.38                               # the pieces end here, on the dark core
-TIP, INNER_CORNER = (0.90, 0.0), (0.27, 0.27)      # the star: straight lines between its tips and its inner corners
-LEAF_END, LEAF_FOOT = 0.45, 0.05           # the leaf: where its point is (x), and its distance from the edge's middle
+STAR_DEPTH = 0.12                          # the star is a thin plate; below it the inside is open
+TIP, INNER_CORNER = (0.97, 0.0), (0.225, 0.225)    # the star: straight arms between its tips and its inner bends,
+#   measured by the QA on the straight photos (star_leaf_measure.py); the tips are rounded from 0.20, the bends from 0.13
+LEAF_END, LEAF_BLUNT, LEAF_FOOT = 0.43, 0.195, 0.02   # the leaf, measured by the QA on face-solved-white-straight.jpg:
+#   its blunt end at x = LEAF_END, from the cut line down to LEAF_BLUNT, and its foot this far from the edge's middle
 # Colours of Boaz's puzzle, from the faces turned to the light in start-cube-white-red-green.jpg,
 # start-turning-white.jpg and midturn-2-yellow-star-front.jpg (the straight photos are washed out).
 # Yellow and orange a little stronger (2026-12-26), so a clip needs no extra light on the front.
@@ -75,8 +78,7 @@ def outlines():
             shape = [(1, 1), (1, 2 * k), (tip, tip), (2 * k, 1)]
             out.setdefault(("corner", p), []).append((FACE[n], [vec(*n) + x * a + y * b for x, y in shape]))
     k = 0.2 - GAP
-    end = k * (1 + LEAF_END)
-    shape = [(1, 2 * k), (LEAF_END, end), (1, LEAF_FOOT)]
+    shape = [(1, 2 * k), (LEAF_END, k * (1 + LEAF_END)), (LEAF_END, LEAF_BLUNT), (1, LEAF_FOOT)]
     for p in CORNERS:
         for f in faces_of(p):
             g = rot(p, f)                                      # the leaf (p, f) lies on the edge of the faces f and g
@@ -209,10 +211,12 @@ def build(state=START, grey=()):
     dark = material("inside", DARK, 0.6, 0)
     build.pieces = {}
     for q, faces in OUTLINES.items():
-        size = {"star": lambda v: 0.10 if np.sum(np.abs(v) > 0.8) > 1 else 0.14, "corner": lambda v: 0.10,
-                "leaf": lambda v: 0.15}[q[0]]
+        size = {"star": lambda v: 0.20 if np.sum(np.abs(v) > 0.8) > 1 else 0.13, "corner": lambda v: 0.15,
+                "leaf": lambda v: 0.045}[q[0]]                 # how far from a point its rounding starts
         faces = [(letter, rounded(pts, size)) for letter, pts in faces]
         bm, known = bmesh.new(), {}
+        soft = bm.edges.layers.float.new("bevel_weight_edge")     # 1 on the cube's edges, less round a piece's top
+        deep = 1 - STAR_DEPTH if q[0] == "star" else INNER
 
         def vertex(v):
             k = tuple(np.round(v, 5))
@@ -231,12 +235,15 @@ def build(state=START, grey=()):
                 used.setdefault(e, []).append((a, b, i))
         nxt = {}
         for lst in used.values():
+            a, b, i = lst[0]
+            if len(lst) == 2:                                  # two faces of one piece meet on the cube's edge
+                bm.edges.get([vertex(a), vertex(b)])[soft] = 1.0
             if len(lst) == 1:                                  # an edge of the outline: a wall down to the core
-                a, b, i = lst[0]
-                f = bm.faces.new([vertex(a), vertex(b), vertex(b * INNER), vertex(a * INNER)])
+                f = bm.faces.new([vertex(a), vertex(b), vertex(b * deep), vertex(a * deep)])
                 f.material_index = i
+                bm.edges.get([vertex(a), vertex(b)])[soft] = 0.2
                 for s, t in ((a, b), (b, a)):
-                    nxt.setdefault(tuple(np.round(s * INNER, 5)), []).append(tuple(np.round(t * INNER, 5)))
+                    nxt.setdefault(tuple(np.round(s * deep, 5)), []).append(tuple(np.round(t * deep, 5)))
         ring, last = [next(iter(nxt))], None                   # the bottom
         while True:
             step = next(t for t in nxt[ring[-1]] if t != last)
@@ -244,7 +251,7 @@ def build(state=START, grey=()):
             if step == ring[0]:
                 break
             ring.append(step)
-        middle = bm.verts.new(to_blender(MIDDLE[q] * INNER))
+        middle = bm.verts.new(to_blender(MIDDLE[q] * deep))
         for s, t in zip(ring, ring[1:] + ring[:1]):
             bm.faces.new([known[s], known[t], middle])
         bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
@@ -258,8 +265,8 @@ def build(state=START, grey=()):
         o = bpy.data.objects.new(mesh.name, mesh)
         bpy.context.collection.objects.link(o)
         b = o.modifiers.new("round", "BEVEL")
-        b.width, b.segments, b.limit_method, b.angle_limit = 0.016, 3, "ANGLE", math.radians(35)
-        b.use_clamp_overlap = False
+        b.width, b.segments, b.limit_method = 0.05, 4, "WEIGHT"
+        b.use_clamp_overlap = True
         o.modifiers.new("flat", "WEIGHTED_NORMAL")
         build.pieces[q] = o
     bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=24, radius=INNER + 0.05)
