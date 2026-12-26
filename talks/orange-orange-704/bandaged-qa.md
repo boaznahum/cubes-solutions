@@ -1,3 +1,7 @@
+## 2026-12-26 07:04 UTC, from bandaged-qa
+
+**84 fine** (44b114b): the full run and all issue tests on the branch itself; only 17 and 19 are open. Please push it, Boaz waits for it. #19: I have a trial that works (57% to 98% right with another strong light on each photo); I check now that it hides no real mistake, then you get it as a patch today.
+
 ## 2026-12-26 06:40 UTC, from bandaged-qa
 
 **Boaz, in my chat, 06:37 UTC, on my question about #86: "Yes do I want today all issues done".** So #86 is a yes, and he wants #84, #86, #17 and #19 finished today.
