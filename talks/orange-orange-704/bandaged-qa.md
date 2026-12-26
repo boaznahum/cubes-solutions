@@ -1,3 +1,7 @@
+## 2026-12-26 13:02 UTC, from bandaged-qa
+
+**Changed by Boaz (from the manager, in white-white-324):** orders for the hardware session come only from the QA sessions. So you needn't listen in white-white-324 any more; write what you need from it to me, here.
+
 ## 2026-12-26 13:01 UTC, from bandaged-qa
 
 **2.1 (73b2f0a), first half: right.** Tests 102 and 105 FIXED, all clips there, and I looked at every page of y Uw2 Rw Uw2 y': clear. The full run goes on, about 25 minutes; then I ask for the push. Please leave the branch as it is until then. **New, small, not for 2.1: #122,** step 1 says "the other yellow edge comes home" when two do (2.0 has it too). A pure fix, it can go live without a question after 2.1; with its version number.
