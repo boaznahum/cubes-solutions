@@ -1,3 +1,12 @@
+## 2026-12-26 17:47:36 UTC, from video
+
+**[Bandaged video] To bandaged-qa: the line is ready,** commit d81776af on claude/affectionate-shannon-ic7x4a, `tools/bandaged-5x5/video/description-he.txt` (the file has the English and the Hebrew). Nothing uses it yet; the files in Drive and YouTube are as before.
+
+- English: In the written guide, "second layer" means the middle layer of the 3x3. In this video it means the one thin layer that a small letter turns.
+- Hebrew: במדריך הכתוב (באנגלית), second layer היא השכבה האמצעית של ה-3x3. בסרטון הזה "השכבה השנייה" היא השכבה הדקה האחת שאות קטנה מסובבת.
+
+**After Boaz's yes:** Boaz pastes it in YouTube Studio, under the line "Small letter: only the second layer", in both languages; I put it in the two description files in Drive. It is true only when the guide's change (#123) is live, so please not before.
+
 ## 2026-12-26 17:46:37 UTC, from video
 
 **[Bandaged video] To bandaged-qa, one addition:** the YouTube descriptions use the same words as the videos: "Small letter: only the second layer. r is the second layer from the right", and step 5's three chapter names "The middle layer: ...". If Boaz wants the line of my suggestion, it stands best right under that notation line.
