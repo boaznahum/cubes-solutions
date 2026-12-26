@@ -66,15 +66,15 @@
 
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <h2 id="check">2. Check your puzzle</h2>
-  <p>Look at one face while the puzzle is a cube. It should have 13 pieces:</p>
+  <p>Look at one face while the puzzle is a cube. It should have 13 parts:</p>
   <ul>
     <li><strong>1 star</strong> in the middle, with 4 points.</li>
     <li><strong>4 corner pieces</strong>, one in each corner.</li>
     <li><strong>8 triangles</strong>, two next to each corner piece, between the arms of the star.</li>
   </ul>
   <figure>
-    <img src="img/face.svg" alt="Drawing of one solved face: the star centre, four corner pieces and eight triangles, labelled">
-    <figcaption>The pieces on one face. The two triangles at each corner are not mirror images, so the cuts look like a pinwheel.</figcaption>
+    <img src="img/face.svg?v=2" alt="Drawing of one solved face: the star centre, four corner pieces and eight triangles, labelled">
+    <figcaption>The pieces on one face. The two triangles at each corner are mirror images of each other.</figcaption>
   </figure>
 
   <p class="back"><a href="#contents">↑ Contents</a></p>
@@ -126,7 +126,7 @@
   <h2 id="stars">5. Step 2: the stars</h2>
   <p><strong>Goal:</strong> every star on its own face.</p>
   <p>Start here when all 8 corners are in place. The stars can be anywhere. Ignore the leaves in this step: the algorithm moves them, and Step 3 puts them right.</p>
-  <p>A star's face is the one whose 4 corners show its colour.</p>
+  <p>A star's face is the one whose 4 corners all <strong>have</strong> its colour. Look for the one colour that all 4 have, not the one they show: a corner can still be turned where it sits.</p>
 
   <h3 id="stars-the-two-rotation-corners">The two rotation corners and the four moves</h3>
   <p>Hold the puzzle with one star facing you, one arm pointing up. The step turns around only two corners, the <strong>rotation corners</strong>. To find them, look at the star facing you: they are the two corners <strong>between its upper arms</strong>, one on each side of the arm that points up. They are <strong>Left</strong> and <strong>Right</strong>.</p>

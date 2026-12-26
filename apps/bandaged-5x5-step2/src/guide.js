@@ -15,6 +15,7 @@ import { part, partOf, SAY34, SAY_Y } from './guide34.js';
 import { part1, SAY1 } from './guide1.js';
 import { part5, SAY5 } from './guide5.js';
 import { part6, SAY6 } from './guide6.js';
+import { FIRST } from './layers.js';
 
 const NUMBER = [, 'one', 'two', 'three', 'four', 'five', 'six', 'seven'], NTH = [, 'first', 'second', 'third', 'fourth', 'fifth', 'sixth'];
 
@@ -134,7 +135,7 @@ function all(start, cases, way, from = 'photos', later = null) {
   if (later?.[1] && !yellowLayer(cube)) {
     opening([SAY.first1, SAY.start], 1);      // (first: with which step this cube begins)
     if (!part1({ cube, step, next: () => { round++; }, slow, later, known })) return steps;
-    step({ ends: true, title: 'Step 1 is done', place: { part: 1 }, acts: [SAY.over[1]], lines: [{ ok: true, text: 'The yellow layer is done.' }], part: 1 });
+    step({ ends: true, title: 'Step 1 is done', place: { part: 1 }, acts: [SAY.over[1]], lines: [{ ok: true, text: `The ${FIRST}, is done.` }], part: 1 });
     round++; begin2 = round;
   }
   while (downOf(cube).length) {

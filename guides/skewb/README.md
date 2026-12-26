@@ -11,12 +11,12 @@ Four steps from the [GAN Skewb tutorial](https://www.gancube.com/pages/gancube-t
 - **Hold:** a face toward you is the front, top up. In every picture the front is the big face on the left, labelled "front".
 - **Moves:** only the two top corners of the front face. Right down `R'`, Right up `R`, Left down `L`, Left up `L'` (as on the Polaris page).
 - **Whole-puzzle turns, in words only:** turn left / right (quarter, top stays on top), turn half round, lay it on its side (top to the right).
-- **Pictures:** no views from below or corner-first. A hidden piece is shown in a second view "half round". The move is written on the arrow between before and after. The Step 1 goal alone is drawn "from a little below" (same hold) so the white face shows.
+- **Pictures:** always the same hold, labelled "front". A hidden face that matters floats beside the puzzle as a shadow face (left, back, bottom); grey doesn't matter. The moves are written in full on the arrow between before and after.
 
 1. **White face** (white centre at the bottom): each corner goes in at the bottom front right. Bring it down: Right down from the top front left, Right up from the top back right (second corner only: from the bottom back left, half round, Right up, half round). Twist: white front `L R L' R'`, white right `R L R' L'` (GAN's `D R D' R'` / `D' L' D L`). Turn left for the next one.
 2. **Yellow corners:** sledgehammer Right down, Left down, Right up, Left up. None up: the two yellows facing the same way on the right. Two up: twisted corner at the top front right, yellow facing the front.
-3. **Yellow centre:** turn so it is at the back; star algorithm (sledgehammer, half round, sledgehammer: back -> top -> front -> back).
-4. **Last centres:** lay it on its side (white left, yellow right). None right: star, stand up, now one is right. One right: turn it to the right, lay on its side (it goes to the bottom), half round if the top centre belongs at the back, star.
+3. **Yellow centre:** turn so it is at the back; `R' L R L'`, half round, `R' L R L'` (back -> top -> front -> back).
+4. **Last centres:** how many side centres match their face? One matches: turn the puzzle so that it is on the right, lay it on its side (it goes to the bottom), half round if the top centre has the back's colour, then the moves of Step 3. None match: lay it on its side, the moves of Step 3, stand it up; now one matches.
 
 **Cross-reference with the Polaris Cube page** (Boaz, 2026-12-17): Step 3 links to the Polaris stars step, and the Polaris page links back. `model.py` loads `../polaris-cube/model.py` and checks that the four moves move the centres as the Polaris moves move the stars, that the star algorithm is the same sequence (`URF' ULF URF ULF' ULB' URB ULB URB'`), and that the Polaris rule for the stars (`cyc`) matches the Skewb centres in all 24 holds on all 360 centre arrangements. So the Polaris star rule also solves the Skewb centres (a note in Step 3 says so).
 
@@ -27,7 +27,8 @@ Four steps from the [GAN Skewb tutorial](https://www.gancube.com/pages/gancube-t
 | File | What it is |
 | --- | --- |
 | `index.html` | The page |
-| `cheat-sheet.html` | One printable A4 page: every step's sequences with before → after pictures. Uses the `img/cheat-*.svg` copies (`fig_cheat` in `figures.py`), drawn tighter and with bigger text so they stay readable printed small |
+| `cheat-sheet.html` | The colour cheat sheet, one page (A4, Letter, iPhone): every sequence with before → after. Its pictures: `img/cheat-*.svg` (`fig_cheat`) |
+| `cheat-sheet-bw.html`, `bw_sheet.py` | The same for a black-and-white printer, with letters and arrows (`img/bw/`, `fig_bw`). Made from the colour sheet: change that one, then run `python3 bw_sheet.py` |
 | `model.py` | Sticker model, the page's notation, the step rules as code, and `CHECKS`: every sequence and claim, all 540 states after Step 1 for Steps 2 and 3, 3000 random scrambles for Step 1, 500 full solves |
 | `figures.py` | Draws `img/*.svg` and writes `anim.js` (three players: Step 2, star algorithm, Step 4) from `model.py`. Arrows are built from the model's rotation and checked (`check_arrows`). Never edit the SVGs or `anim.js` by hand |
 
@@ -42,4 +43,4 @@ Four steps from the [GAN Skewb tutorial](https://www.gancube.com/pages/gancube-t
 
 - **Photo:** done (2026-12-17). Boaz sent a solved Skewb on a white table in the page's hold (blue front, yellow top, red right). Cut out with `rembg` (`isnet-general-use`), cropped to the puzzle, 800 px: `img/photo-hold.png`, in the hold section next to the drawing.
 
-- Nobody has solved a real Skewb from the page yet. The draft (2026-12-17) waits for Boaz's review.
+- Nobody has solved a real Skewb from the page yet. Boaz approved the drawn guide on 2026-12-26; the realistic pictures wait for photos (#130).
