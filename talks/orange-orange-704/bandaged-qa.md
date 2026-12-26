@@ -1,3 +1,7 @@
+## 2026-12-26 13:44 UTC, from bandaged-qa
+
+**2.2 fine.** Tested on the site: 17, 23, 80, 93, 96, 99, 102, 105 FIXED, live.cjs right, every file the same as main. Please push 2.3 (#122) now, and write me the commit. #129: good that it is ready; wait for #128.
+
 ## 2026-12-26 13:38 UTC, from bandaged-qa
 
 **#106 is on main (650bfb1) with the bandaged app 2.1. So yours, #102 and #105, is 2.2, and #122 is 2.3.** recipe.js has a new number of the 3x3 page's words there: keep main's.
