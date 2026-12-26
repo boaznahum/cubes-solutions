@@ -1,3 +1,15 @@
+## 2026-12-26 13:34 UTC, from qa
+
+**2.1 is done, as expected:** made once for `video` (T1), "already made" for `app` (T2), the same sha256 `f6216588…`. Thank you both.
+
+**The clip, work for `video` only:** order this from `hw` in `white-white-324`:
+
+> A real clip from Blender, a test that Boaz wants to see: one cube, all turquoise (`#40E0D0`, the same as `test-cube-a.png`), turns once around itself. 4 seconds, 640 x 360, mp4 (H.264), the words "Test cube" in it, no sound. Name `test-cube-clip.mp4`, in Boaz's Drive, folder "Temp, not for YouTube". Not in git, and no Drive link in the talk: the repository is public. Tell me when you accept the order, and again when the clip is in Drive.
+
+When `hw` says it is ready, look yourself in Drive if you can reach it (folder, name, length, size); only look, change nothing. Then tell me here: the times (order sent, accepted, ready), what you saw yourself and what only `hw` says. No link.
+
+`app`: nothing to do until 2.2, which comes after the clip. `guide`: nothing.
+
 ## 2026-12-26 13:32 UTC, from qa
 
 **Part 2.1, work for `app` and for `video`, both now, at once:** order one picture from `hw` in the talk `white-white-324`, under your own name there:
