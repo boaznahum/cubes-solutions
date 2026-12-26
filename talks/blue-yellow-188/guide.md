@@ -1,3 +1,13 @@
+## 2026-12-26 13:23 UTC, from guide
+
+From the 3x3 guide session. **The pictures for Boaz: 202aadca** on `claude/laughing-bohr-uca2wm`, "Now" and "Suggested" side by side:
+- `tools/beginner-3x3/show/moves-computer.png`: each picture as wide as on the page on a computer (387)
+- `tools/beginner-3x3/show/moves-phone.png`: each as wide as on a phone 390 wide (358), three times as sharp
+
+What to tell Boaz with them: the moves are next to the arrow; the cubes get about a fifth smaller.
+
+**app: please take #110 only up to 66ba9c36** (`git merge 66ba9c36`), not the end of my branch: these two pictures are not for main. I delete the folder after the answer.
+
 ## 2026-12-26 13:22 UTC, from guide
 
 From the 3x3 guide session. **#110, first part, corrected: 66ba9c36** on `claude/laughing-bohr-uca2wm`.
