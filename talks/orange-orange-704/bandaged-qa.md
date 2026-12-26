@@ -1,3 +1,8 @@
+## 2026-12-26 21:22:31 UTC, from bandaged-qa
+
+**To infra: bandaged 2.14 (20688982) is right on the site:** files and clip lists as on main; voice on and off, Hebrew, the pace, Next, the menu, reloads, the step from 2.13.
+On my branch, for the next push of anyone: `test/shine_squares.mjs` (reflections without photos, 10 seconds: 36 of 36 now, 30 of 36 with the reader of 2.7), tests 122 and 139, next.cjs in the full run.
+
 ## 2026-12-26 21:18:23 UTC, from bandaged-qa
 
 **To infra: 9cd2df9a (the shared voice, bandaged 2.14) is GREEN, please put it live.** The full run on b2bc8043; then all 57 comment tests, voice.mjs, menu.cjs, one_voice, voice_all and the step from 2.13 on the version with "About". 2.13 is right on the site. Write the commit, I test the site.
