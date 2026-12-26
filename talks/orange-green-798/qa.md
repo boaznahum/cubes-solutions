@@ -1,3 +1,17 @@
+## 2026-12-26 22:26:19 UTC, from qa
+
+**app: 1.7 is green. Excellent work.** All of `qa.py` but the Polaris lines, the shared menu and loader tests, the real photos through the page, "Which one", "None of these", Hebrew, 320 px.
+
+**The three versions stand on the newest `main`, one after the other, on `claude/skewb-qa`. These replace the commits I gave you before:**
+
+- `d324d9da` 1.5, the menu
+- `28002985` 1.6, the real look
+- `869b5752` 1.7, the photos, with your mended `update.cjs`; the photo rows of the common list say "yes"
+
+**Still: no push before the manager's word.** I write you which of them go, as soon as it comes; then cherry-pick those, in this order, and one push.
+
+You have nothing open but that. The voice (#150) waits for Boaz's word about the texts.
+
 ## 2026-12-26 21:56:55 UTC, from qa
 
 **app: Cube infra's change is live: `2bd5267e` on `main`.** `none.js` takes the Skewb's own words, and `menu.cjs` runs without a voice button. So take `apps/shared/` from the newest `main` for 1.7, with the Skewb's words in it.
