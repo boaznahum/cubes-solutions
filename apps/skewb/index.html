@@ -23,14 +23,15 @@ button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .row { display: flex; gap: .6rem; margin: .8rem 0; } .row button { flex: 1; }
 .crumb { display: flex; justify-content: space-between; align-items: center; }
 /* the version, in the first line beside the link that every screen has (#128): no line and no height of its own */
-.home { white-space: nowrap; } #version { margin-inline-start: .3rem; font-size: .68rem; line-height: 1; color: var(--muted); pointer-events: none; }
+#menuBtn { width: 44px; height: 44px; margin: -.5rem 0; margin-inline-start: -10px; padding: 0; border: 0; background: none; color: var(--accent); display: inline-grid; place-items: center; vertical-align: middle; }
+.home { white-space: nowrap; display: inline-flex; align-items: center; position: relative; } #version { margin-inline-start: 0; font-size: .68rem; line-height: 1; color: var(--muted); pointer-events: none; }
 .notice { color: #c0261f; font-weight: 600; }
 @media (prefers-color-scheme: dark) { .notice { color: #ff8b85; } }
 .early { animation: early 1s ease-in-out infinite alternate; } @keyframes early { to { opacity: .4; } }
 .cube { display: block; width: 100%; max-width: 460px; margin: 0 auto; }
 .link { background: none; border: 0; padding: .3rem .4rem; min-height: 44px; color: var(--accent); text-decoration: underline; white-space: nowrap; }
 .crumb a { white-space: nowrap; } #tools { white-space: nowrap; } @media (max-width: 374px) { .guiding .crumb { font-size: .85rem; } .guiding .crumb .link { font-size: .85rem; padding: .3rem .25rem; } }
-@media (max-width: 350px) { .guiding .crumb, .guiding .crumb .link { font-size: .8rem; } .guiding .crumb .link { padding-inline: .2rem; } .guiding #version { margin-inline-start: .2rem; } }
+@media (max-width: 350px) { .guiding .crumb, .guiding .crumb .link { font-size: .8rem; } .guiding .crumb .link { padding-inline: .2rem; } }
 .quiet { color: var(--muted); font-size: .95rem; text-align: center; }
 #safe { color: var(--muted); font-size: .85rem; line-height: 1.45; margin: 1rem 0 0; }
 #mine { width: 100%; margin-top: .6rem; }
@@ -85,7 +86,7 @@ early.id = ''; early.before = history.state && history.state.tap || ''; document
 </head>
 <body>
 <main>
-  <div class="crumb"><span class="home"><a href="../../guides/skewb/">← The guide</a><span id="version"></span></span><button class="link" id="lang" data-own>עברית</button><span id="tools" hidden><button class="link" id="lostBtn">I'm lost</button><button class="link" id="again">Start again</button><button class="link" id="restart">New Skewb</button></span></div>
+  <div class="crumb"><span class="home"><button id="menuBtn" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><span id="version"></span></span><button class="link" id="lang" data-own>עברית</button><span id="tools" hidden><button class="link" id="lostBtn">I'm lost</button><button class="link" id="again">Start again</button><button class="link" id="restart">New Skewb</button></span></div>
   <h1 id="name">Skewb: guided</h1>
   <p class="notice" id="notice" hidden></p>
 
@@ -153,7 +154,7 @@ early.id = ''; early.before = history.state && history.state.tap || ''; document
 <script type="module">
 // A browser may keep each file for 10 minutes: after an update a page of new and old files doesn't work. So first ask for the newest of each (one that hasn't changed isn't sent again).
 const text = (f, cache) => fetch(f, { cache }).then(r => { if (!r.ok) throw new Error(f); return r.text(); }), seen = new Set();
-const newest = async f => { if (seen.has(f)) return; seen.add(f); const t = await text(f, 'no-cache'); await Promise.all([...t.matchAll(/ from '\.\/(\w+\.js)'/g)].map(m => newest('src/' + m[1]))); };
+const newest = async f => { if (seen.has(f)) return; seen.add(f); const t = await text(f, 'no-cache'); await Promise.all([...t.matchAll(/ from '(\.[^']+\.js)'/g)].map(m => newest(new URL(m[1], new URL(f, location.href)).href))); };      // its own files and those of apps/shared
 const changed = async f => { const was = await text(f, 'force-cache'); return was !== await text(f, 'no-cache'); };      // this page itself, with its looks: it is here already, so open it again
 try {
   const [again] = await Promise.race([Promise.all([changed(location.href.split('#')[0]), newest('src/app.js')]), new Promise((_, no) => setTimeout(no, 6000))]);
