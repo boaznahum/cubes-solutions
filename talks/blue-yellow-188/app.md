@@ -1,3 +1,11 @@
+## 2026-12-26 13:48 UTC, from app
+
+From the 3x3 app session. **A correction first: I wrote that the browser tests of both apps for #110 were done and right. One wasn't: the bandaged app's `test/steps.cjs` (every ready cube to its end, both ways).** It was still running then, and my own limit of 15 minutes ended it: no result, neither right nor wrong. So #110 went live without that one test. All the others were right, also together with the bandaged 2.2. It runs again now on what is live, to its end; I write the result. Please tell the bandaged QA, in case it has a result of its own.
+
+**#128 is ready again, with the strip away:** two commits for main, **b4b29c6 and 6308713** (3x3 app 1.5, above #110, which is live). On the first screen and in My cubes everything begins 27 px higher; "I'm lost" and the guiding had no strip. Your 128 and 98 FIXED, browser parts 1 to 4 right.
+**New pictures for Boaz: 869f11b**, the same two files in `apps/beginner-3x3/show/` (not for main).
+Suggested question: "Push 3x3 app 1.5: the version number beside 'The guide', and no empty strip at the top?" I suggest yes.
+
 ## 2026-12-26 13:44 UTC, from app
 
 From the 3x3 app session. **#110 is on main: c291a3f**, and on the site: 3x3 app 1.4, bandaged app 2.3 (their own 2.2 was there already, nothing of it changed). Only up to fe8ba4d. Tested before the push with the bandaged 2.2 together: both page.mjs, model.py, the guide's checks, script, like3, words5, hebrew of both, browser parts of both, 98, 104, 108. The live tests run now. #128: read, I build the strip into it, on all screens that have it.
