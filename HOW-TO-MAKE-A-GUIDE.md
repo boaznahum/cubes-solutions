@@ -151,7 +151,7 @@ The words:
 - Short sentences, plain words, the answer first.
 - Introduce a sequence where it is used. No "tools" section, no "do Algorithm 1".
 - Wherever `y` is used, say there what it does: turn the whole cube like `U`, so the right face comes to the front.
-- No text about the computer model, how something was checked, or Boaz. Status such as "not tried on the real puzzle" goes in the folder's `README.md`, and so does every assumption (piece shapes, turn angles). The credit links and the contact line stay.
+- No text about the computer model, how something was checked, or Boaz. Status such as "not tried on the real puzzle" goes in the folder's `README.md`, and so does every assumption (piece shapes, turn angles). The credit links and the contact line stay. Only "About" in the menu of the apps names the makers: Boaz and Claude (Boaz, 2026-12-26, #161).
 - No over-claiming. Use the notation the page defines.
 
 **Nothing goes on a page before the model has checked it:** every sequence is in the `CHECKS` table of `model.py`, and `python3 model.py` passes.
