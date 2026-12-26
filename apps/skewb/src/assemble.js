@@ -39,7 +39,8 @@ export function possible(colours) {
 const TURNS = [0, 1, 2, 3], NEAR = 20, SAME = 1e-6;
 
 /** The same for one Skewb, whichever way its front is turned round: a front of one colour looks alike four times, and that is no second Skewb. */
-const oneName = colours => ['', 'side', 'side side', 'side side side'].map(m => { const c = new Cube(colours).turn(m).colours; return CELLS.map(id => c[id]).join(''); }).sort()[0];
+const HOLDS = ['', 'side', 'side side', 'side side side', 'y side', "y' side"].flatMap(a => ['', ' y', ' y2', " y'"].map(b => (a + b).trim()));      // all 24
+const oneName = colours => HOLDS.map(m => { const c = new Cube(colours).turn(m).colours; return CELLS.map(id => c[id]).join(''); }).sort()[0];
 
 /** d[photo][square]{colour: how far it is from this colour}; centre[photo]: the colour of its centre, six different ones.
  *  {cubes, cost, strain, gap, bent}: cubes = the Skewb, or several when the same photos fit more than one; the first photo is in front, as it was taken. cost: how far it is from the photos. strain: how much further than each square by itself, 0 when the photos show it as it is.

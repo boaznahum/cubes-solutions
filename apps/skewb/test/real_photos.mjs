@@ -16,11 +16,13 @@ const held = c => ['', 'y', 'y2', "y'"].flatMap(a => ['', 'side', 'side side', '
 const by = Object.keys(Q).filter(c => findFace(img[c]).sure); console.log(`found without a hand: ${by.length} of 6 ${by}`);
 for (const c in Q) console.log(c, read(c).squares.map(q => q.map(Math.round).join()).join('  '));
 { const x = assemble([...FACES].map(f => read(SOLVED[f]))); const ok = !x.error && x.cubes.some(c => held(c) === held(new Cube(SOLVED))); console.log(ok ? 'ok   ' : 'WRONG', `the six photos: ${x.error ? `${x.error} ${x.photos}` : `${x.cubes.length} Skewb${x.cubes.length > 1 ? 's' : ''}, the solved one is there: ${ok}, hard to read: ${x.unsures[0].join(' ') || 'none'}`}`); if (!ok) bad++; }
-{ let alone = 0, among = 0, warned = 0, again = 0, silent = 0, frames = 0;
+const mixed = a => a.map(x => [r(), x]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
+{ const orders = ['WRBYGO', ...Array.from({ length: 29 }, () => mixed([...'WRBYGO']).join(''))], wrong = orders.filter(o => { const x = assemble([...o].map(read)); return x.error || x.cubes.length !== 1 || held(x.cubes[0]) !== held(new Cube(SOLVED)); }); console.log(wrong.length ? 'WRONG' : 'ok   ', `the same photos in ${orders.length} orders: one Skewb, the solved one${wrong.length ? `; not with ${wrong}` : ''}`); if (wrong.length) bad++; }
+{ let alone = 0, among = 0, warned = 0, again = 0, silent = 0, frames = 0, twice = 0;
   for (let i = 0; i < N; i++) {
     const c = new Cube(SOLVED).turn(Array.from({ length: 40 }, () => ['R', "R'", 'L', "L'", 'y', 'side'][n(6)]).join(' ')), real = Object.fromEntries(Object.keys(Q).map(k => [k, read(k)]));
-    const x = assemble([...FACES].map(f => { const w = n(4), ids = [f, ...[0, 1, 2, 3].map(k => S[f][(k + w) % 4])], of = ids.map((id, k) => real[c.colours[id]].squares[k]); return { ...real[c.colours[f]], squares: of }; }));
-    if (x.error) again++; else if (x.cubes.some(y => held(y) === held(c))) { x.cubes.length > 1 ? among++ : alone++; if (x.unsures[0].length) frames++; } else if (x.unsures[0].length || x.cubes.length > 1) warned++; else silent++;
+    const x = assemble(mixed([...FACES]).map(f => { const w = n(4), ids = [f, ...[0, 1, 2, 3].map(k => S[f][(k + w) % 4])], of = ids.map((id, k) => real[c.colours[id]].squares[k]); return { ...real[c.colours[f]], squares: of }; }));
+    if (x.error) again++; else if (new Set(x.cubes.map(held)).size < x.cubes.length) twice++; else if (x.cubes.some(y => held(y) === held(c))) { x.cubes.length > 1 ? among++ : alone++; if (x.unsures[0].length) frames++; } else if (x.unsures[0].length || x.cubes.length > 1) warned++; else silent++;
   }
-  console.log(silent ? 'WRONG' : 'ok   ', `${N} scrambled ones from real fields: right ${alone}, among several ${among} (with orange frames ${frames}); new photos ${again}; wrong with a warning ${warned}, wrong without a word ${silent}`); if (silent) bad++; }
+  console.log(silent || twice ? 'WRONG' : 'ok   ', `${N} scrambled ones from real fields: right ${alone}, among several ${among} (with orange frames ${frames}); new photos ${again}; wrong with a warning ${warned}, wrong without a word ${silent}, one Skewb offered twice ${twice}`); if (silent || twice) bad++; }
 process.exit(bad ? 1 : 0);
