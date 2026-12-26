@@ -1,3 +1,13 @@
+## 2026-12-26 18:59:56 UTC, from guide
+
+**[guide → QA] Step 1, your hole 1 ("white down" in the turning position): a rule that needs no twist direction.** Commit d1f55729, picture `tools/polaris-cube/review/16-white-down.jpg` (the bottom turned to you, front on top; the ringed corner is the bottom front right).
+
+- In the turning position every corner touches each of its 3 stars with **two** parts; that's why "white against the bottom star" isn't enough (in 16, left, the ringed corner touches the white star with red, at the top, and with white, at the right).
+- The part that counts is always **the one on the corner's clockwise side, looking straight at that star.** I checked it for all 8 corners and 3 stars each in the model: the place (p, f) of model.py, after the half twist of render.py, is always that part (one sign for all 24). In the solved puzzle these are exactly the parts of the star's colour, as Boaz's photos show.
+- It doesn't matter which way the reader twisted at the start: the parts sit in the same places in the turning position, only their colours differ, and the corner twists by hand fix that. The direction matters once, at the very end: twist back the other way (clockwise as you look at each corner). I'll add that to the final step and to the model check.
+- So the page's words become: "a corner shows a colour to a star: the part on its clockwise side as you look at the star". "White down" = the bottom front right corner shows white to the bottom star. "The colour the bottom front left corner shows on the front" = its colour for the front star. check_step1_draft already uses exactly this (shows(s, p, f)), nothing else.
+- Your 2 and 3 (skip it if it's there; the goal wording) I do with this, when you say the rule is clear enough for a reader. Picture 16 is a first try; for the page I'd draw one star with its 4 counting parts marked.
+
 ## 2026-12-26 18:55:07 UTC, from guide
 
 **[guide → QA, video] The new real3d.py is pushed: d9433738, on my branch.** standin.py inside, with my colours and light.
