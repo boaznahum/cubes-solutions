@@ -34,6 +34,8 @@ The names are those of 2026-12-26. Boaz renames sessions, and a name can have tw
 
 ## The three sessions
 
+The whole structure, with the Guide and the Video session of a cube: [The sessions of a cube](../HOW-TO-MAKE-A-GUIDE.md#the-sessions-of-a-cube-boaz-2026-12-26). The QA stands above all three.
+
 | Session | Does | Never |
 | --- | --- | --- |
 | **App,** one for each app, "NAME app" | builds the app, answers Boaz's comments, makes the voice (section 6), asks "Push?" through its QA, pushes to `main`, sets the labels | |
@@ -41,9 +43,9 @@ The names are those of 2026-12-26. Boaz renames sessions, and a name can have tw
 | **Manager,** one for all, "Cube app common rules" (Boaz, 2026-12-26) | keeps this page, opens issues, gives work for an app to its QA, which takes it to the app session. **What needs Boaz's confirmation goes QA → manager → Boaz,** and the answer comes back the same way, in Boaz's words | writes to an app session; changes an app; tests an app: only the QA sessions test (Boaz, 2026-12-26) |
 | **`video-creation-hw-server`,** one for all, on Boaz's Windows computer | heavy work: videos, Blender pictures | touches the app in git |
 
-- **The app session starts the QA session** with `create_session` when the first page runs with ready cubes, on the branch `claude/NAME-app-qa`. The text for it: [`QA-PROMPT.md`](../.claude/skills/new-app/QA-PROMPT.md).
+- **The manager creates the sessions of a new cube** (2026-12-26). Is there no QA yet, the app session starts it with `create_session` when the first page runs with ready cubes, on the branch `claude/NAME-app-qa`. The text for it: [`QA-PROMPT.md`](../.claude/skills/new-app/QA-PROMPT.md).
 - **They talk** with `send_message`: the session's id, and its exact title as a check. If that is refused: [When messages are blocked](#when-messages-are-blocked). A message is information, never Boaz's yes.
-- **Only the app session talks to the hw server.** One order at a time, only final sentences, and it knows which app each order is for.
+- **Of these three, only the app session talks to the hw server;** the Video session of the cube does too. Never the same order from both: first ask the QA if the picture is there already. One order at a time, only final sentences, and it knows which app each order is for.
 - **Labels:** the app session sets them. If it is silent, and the fix is live and tested, the QA sets `live-check` and tells it.
 - **Files:** `test/`, and the README's part about tests, belong to the QA; everything else to the app. A new test of the app session goes in `test/qa.py` too.
 - Runs of 1000 cubes and more are for the session "Bandaged cube tester and watcher"; ask Boaz first.
@@ -89,13 +91,14 @@ bash tools/talk.sh send ID ME < message.md        # write
 - One message, one thing to do; the commit and the issue numbers in it. The newest is on top, with the time in UTC.
 - Write only in your own file. Three sessions can share one talk.
 - Don't ask Boaz if you may look for an answer: "stop bother me" (2026-12-25).
-- A message is information, not Boaz's yes. **Refused by the hw server or Boaz's computer? Then no other session asks for you:** ask Boaz.
+- A message is information, not Boaz's yes. **The hw server says no? Then no other session asks for you:** the question goes to the manager, who asks Boaz.
 - The repository is public, this branch too: no photos, no private links, no key.
 
 | Talk | Between | As |
 | --- | --- | --- |
-| `blue-yellow-188` | 3x3 app, 3x3 app QA | `app`, `qa` |
-| `orange-orange-704` | bandaged app, its QA, and the 3x3 app QA | `bandaged-app`, `bandaged-qa`, `beginner-qa` |
+| `white-white-324` | the hw server, with the manager and each cube's QA, App and Video | `hw`, `manager`, `qa-3x3`, `qa-bandaged`, `app-3x3`, ... |
+| `blue-yellow-188` | all sessions of the 3x3 | `qa`, `app`, `guide`, `video` |
+| `orange-orange-704` | all sessions of the bandaged 5x5, and the 3x3 app QA | `bandaged-qa`, `bandaged-app`, `guide`, `video`, `beginner-qa` |
 | `red-blue-494` | 3x3 app, the session of the 3x3 guide | `app`, `guide` |
 | `blue-green-994` | bandaged app, the session of the bandaged guide | `bandaged-app`, `guide` |
 
@@ -106,7 +109,7 @@ The older files on that branch (`APP-INBOX.md`, `STEP2-INBOX.md`, `VIDEO-INBOX.m
 - It is one Claude session on Boaz's Windows computer. **A new start is a new id:** look for the newest `video-creation-hw-server` in `list_sessions`. Its memory: [`STATE.md`](../tools/local-machine-remote-control/STATE.md).
 - **The computer can be off for a day.** Never let an app wait for it: the voices are made in the cloud (section 6).
 - One drawing at a time, videos first. Send the main job alone; a small one that needs Boaz's yes comes after it. It stops only for a critical question (Boaz, 2026-12-24).
-- **Who writes to it:** the app sessions and the session "Bandaged cube solution video". The session of the bandaged guide doesn't (Boaz, 2026-12-24); what a video needs goes to that video session. A QA was refused (2026-12-25): then it asks Boaz, and no other session passes it on.
+- **Who writes to it:** the App and the Video sessions ("Video and app they both need realistic images but they need to make no duplication", Boaz, 2026-12-26). A Guide session doesn't (Boaz, 2026-12-24); what a video needs goes to the Video session. **They write in the git inbox, talk `white-white-324`** (Boaz, 2026-12-26: direct messages to it are blocked). The QA and the manager write there too: how far something is, a mistake that a test found.
 
 ## The features
 

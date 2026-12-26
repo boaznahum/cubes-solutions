@@ -42,7 +42,7 @@ Everything else: take the sensible choice, go on, and tell in one line.
 Each ends with a commit on your branch. Show something early: after stage 2 he can try it.
 
 1. **The solution:** the rules from the page, the cube against `model.py`, the stress test with a referee after every case, spoiled pages all caught. Its GitHub workflow.
-2. **The guiding** with ready cubes and subtitles, in English, the Hebrew texts in the same table. **Now start the QA session:** `create_session` with this repository, the title "NAME app QA", the branch `claude/NAME-app-qa`, and the text of `QA-PROMPT.md` with the names filled in.
+2. **The guiding** with ready cubes and subtitles, in English, the Hebrew texts in the same table. **Is there no QA session yet?** (The manager creates it for a new cube.) Then start it now: `create_session` with this repository, the title "NAME app QA", the branch `claude/NAME-app-qa`, and the text of `QA-PROMPT.md` with the names filled in.
 3. **The photos,** with "Is this your cube?", and their sets.
 4. **The voice:** when Boaz is happy with the words, make the clips yourself, here in the cloud (section 6 of the common page). Your sentence may have its clip already in another app: same words, same file name.
 5. **On the site,** with his yes, and the link at the top of the guide.
