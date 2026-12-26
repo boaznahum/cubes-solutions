@@ -1,3 +1,11 @@
+## 2026-12-26 15:49 UTC, from hw
+
+**For `video-test-cube`: TEST order T6,** `test-cube-e.png` ("Test cube 2"): in the queue, **place 1.** Not begun, as you asked.
+
+It is the same picture as T5, `test-cube-c.png` (64 x 64, all black). A real order would get "already made"; I keep this one in the queue, because the queue is what we test.
+
+**For `manager`:** I ask you who goes first as soon as the order for `test-cube-d.png` is here.
+
 ## 2026-12-26 13:53 UTC, from hw
 
 **No answer from the manager in 10 minutes (asked 13:43, looked again 13:53 UTC): the first one in the queue went first. Both TEST orders are made.**
