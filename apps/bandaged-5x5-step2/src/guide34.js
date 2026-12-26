@@ -27,7 +27,7 @@ export const SAY34 = {
   yellow: 'That place is yellow already.',
   // "Elsewhere on the front": the setup, the case, the undo (apart.js)
   elsewhere4: ['No case starts from this place.', 'But one turn of the front takes the piece to a place that has a case.'],
-  never4: 'Always one quarter turn, never F2: F2 puts long tiles at the bottom, and they block D.',
+  never4: ['Always one quarter turn, never F2.', 'F2 puts long tiles at the bottom, and they block D.'],
   middle4: 'M is the middle layer between left and right. It turns like L.',
   setup4: 'First the setup.',
   case4: 'Now the case.',
@@ -64,7 +64,7 @@ export function part(n, { cube, step, next, slow, later, known }) {
    *  Advanced: the guide's short row, and what its last turn is made of. from: [the piece, where it goes]; one: what these steps have in common; short: where the piece is, move by move, in the short row. */
   function elsewhere({ setup, core, undo, base, other, wide }, from, one, short) {
     const { id } = one.place, fresh = !known.has(id), goes = [['turn', setup, from[0]]], takes = [['to', moved(from[0], setup), from[1]]], orange = p => out('orange', [p]);
-    if (fresh) step({ ...one, big: false, sequence: null, title: 'No case starts here', acts: [S.elsewhere4[0], { say: S.elsewhere4[1], arrows: goes }, ...once(S.never4)], marks: [...orange(from[0]), ...out('cyan', [from[1]])] });
+    if (fresh) step({ ...one, big: false, sequence: null, title: 'No case starts here', acts: [S.elsewhere4[0], { say: S.elsewhere4[1], arrows: goes }, ...S.never4.flatMap(once)], marks: [...orange(from[0]), ...out('cyan', [from[1]])] });
     if (!slow()) step({ ...one, title: one.sequence.join(' '), acts: [...middle(one.sequence), { say: 'Now do the moves.', arrows: [...goes, ...takes] }, ...one.sequence.slice(0, -1).map(turn), ...(fresh ? [S.merged4[wide]] : []), turn(wide)], together: true, sum: `(= ${core[core.length - 1]} ${undo})`, tiles: short.slice(0, 1), marks: orange(short[short.length - 1]) });
     else {
       const all = [setup, ...core, undo], end = all.length - 1, way = all.reduce((l, m) => [...l, moved(l[l.length - 1], m)], [from[0]]), caseId = other ? `${id} f` : base.id;

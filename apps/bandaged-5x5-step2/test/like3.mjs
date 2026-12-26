@@ -23,7 +23,7 @@ function rows(steps, stageOf, at) {
     const stage = stageOf(s); if (!stage || !BOTH.includes(stage)) continue;
     let marks = s.before || [], words = 0, arrows = [];
     for (const a of s.acts) {
-      if (a.marks) marks = a.marks; if (a.arrows) arrows.push(...a.arrows.map(x => x[0]));
+      if (a.marks) marks = a.marks; if (a.arrows) arrows.push(...a.arrows.map(x => (x[0] === 'turn' ? 'layer' : x[0])));      // (the same arrow has another name here)
       if (!a.move) { if (typeof a === 'string' || a.say) words++; continue; }
       if (/^[xyz]/.test(a.move)) continue; const moves = s.sequence || s.turn.filter(m => !/^[xyz]/.test(m));      // (a turn of the top alone has no sequence here, and app.js draws its arrow)
       const now = a.along || marks, turn = { orange: same(now.filter(m => m.colour === 'orange').map(at)), cyan: same(now.filter(m => m.colour === 'cyan').map(at)) };

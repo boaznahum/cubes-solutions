@@ -44,6 +44,7 @@ export function slots(steps) {
 function cyan(row, now) {
   const moves = row.flatMap(s => s.turn), end = cyanOf(row[row.length - 1].marks).map(m => m.place);
   const ways = now.map(m => {
+    if (m.stays) return { at: [m.place, ...moves.map(() => m.place)], rides: moves.map(() => false) };      // (the side colours: the place at the back, whatever the top does)
     if (row[0].sequence) return travel(m.place, moves);
     const at = [m.place], rides = []; const goes = moves.reduce(moved, m.place), home = end.includes(m.place) || !end.includes(goes);      // one turn: the place stays, or it goes along (the whole cube turns), as the outline at the end of the step says
     for (const x of moves) { const go = whole(x) || !home; rides.push(go); at.push(go ? moved(at[at.length - 1], x) : at[at.length - 1]); }
