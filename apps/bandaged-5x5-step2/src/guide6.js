@@ -15,7 +15,7 @@ export const SAY6 = {
   more6: { centres: ['Two kinds of pieces: beside the centre, and at its corners.', 'A piece keeps its kind.'] },
   again6: { side: 'So the side edges once more.', white: 'And the white edges once more.' },
   turnU: { U: 'Turn U: the top layer.', U2: 'Turn U2: the top layer, twice.', "U'": "Turn U': the top layer, the other way." },
-  little: 'A small letter turns only the second layer: f is the one behind F.',
+  little: 'A small letter turns only one layer: f is the one behind F.',
   slice: { E: 'E is the middle layer that lies flat. It turns like D.', S: 'S is the middle layer behind f. It turns like F.' },
   // 6a
   seekHalf: 'We look for a half on top with no white.',
@@ -40,7 +40,7 @@ export const SAY6 = {
   four: 'All four halves are wrong. We do the moves once, then some are home.',
   parity: 'Two halves are swapped: orange. This is called parity.',
   fault: "It isn't your mistake. It happens on about half of all cubes.",
-  turn_u: 'Turn u: only the second layer, like U.',
+  turn_u: 'Turn u: only the layer below the top, like U.',
   // 6c
   face6: colour => `Now the ${colour} face.`,
   missing: n => `${LEFT[n]} still wrong: cyan.`,

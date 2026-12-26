@@ -65,7 +65,7 @@ export const EXACT = {
   'A tile lies in a red outline.': 'אריח שוכב במסגרת אדומה.',
   'Turn the whole cube, y: like U, so the right face comes to the front.': 'מסובבים את כל הקובייה, y: כמו U, והפאה הימנית עוברת לחזית.',
   'Turn the whole cube twice, y2: the back face comes to the front.': 'מסובבים את כל הקובייה פעמיים, y2: הפאה האחורית עוברת לחזית.',
-  "Turn the whole cube back, y': the left face comes to the front.": "מסובבים את כל הקובייה לצד השני, y': הפאה השמאלית עוברת לחזית.",
+  "Turn the whole cube the other way, y': the left face comes to the front.": "מסובבים את כל הקובייה לצד השני, y': הפאה השמאלית עוברת לחזית.",
   'Turn Dw2: the bottom two layers, twice.': 'מסובבים Dw2: שתי השכבות התחתונות, פעמיים.',
   "Turn Dw': the bottom two layers, the other way.": "מסובבים Dw': שתי השכבות התחתונות, לצד השני.",
   'The cube is held right already.': 'הקובייה כבר מוחזקת נכון.',

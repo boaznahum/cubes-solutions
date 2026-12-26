@@ -14,7 +14,7 @@ const cubes = fs.readFileSync(0, 'utf8').trim().split('\n').map(l => JSON.parse(
 const EDGE = { UF: ['U53', 'F13'], UR: ['U35', 'R13'], UB: ['U13', 'B13'], UL: ['U31', 'L13'], DF: ['D13', 'F53'], DR: ['D35', 'R53'], DB: ['D53', 'B53'], DL: ['D31', 'L53'], FR: ['F35', 'R31'], FL: ['F31', 'L35'], BR: ['B31', 'R35'], BL: ['B35', 'L31'] };
 const CORNER = { UFR: ['U55', 'F15', 'R11'], UFL: ['U51', 'F11', 'L15'], UBR: ['U15', 'B11', 'R15'], UBL: ['U11', 'B15', 'L11'], DFR: ['D15', 'F55', 'R51'], DFL: ['D11', 'F51', 'L55'], DBR: ['D55', 'B51', 'R55'], DBL: ['D51', 'B55', 'L51'] };
 const NAMES = { yellow: 'Y', blue: 'B', red: 'R', green: 'G', orange: 'O' }, ALL = { ...EDGE, ...CORNER };
-const t = S.topBack, SWAPS = [[S.topWrong, S.topTurned], [S.inFront, S.atBack], [S.atBottom, S.inFront], ...['DF', 'FR', 'RL', 'LB', 'BD'].map(([a, b]) => [S.faces1[a], S.faces1[b]]), [S.comes, S.comesBack], [S.up1, S.upBack1.Bw], [S.upBack1.Bw, S.upBack1["Bw'"]], [S.fitsFront, S.straight], [t.none, t.one], [t.one, t.all], [t.it, t.none],
+const t = S.topBack, SWAPS = [[S.topWrong, S.topTurned], [S.inFront, S.atBack], [S.atBottom, S.inFront], ...['DF', 'FR', 'RL', 'LB', 'BD'].map(([a, b]) => [S.faces1[a], S.faces1[b]]), [S.stuckFront1, S.frontLeft1], [S.comes, S.up1], [S.fitsFront, S.straight], [t.none, t.one], [t.one, t.all], [t.it, t.none],
   [S.place1.cross, S.place1.corners], [S.under, S.toRight], [S.stuckFront1, S.takeOut], [S.some1(1, 'edge'), S.some1(2, 'edge')], [S.some1(1, 'corner'), S.some1(2, 'corner')], [S.toSide, S.down1], [S.known1, S.again1], ['orange'], ['cyan'], ['after']];
 let swap = null, heard = new Set(), wrong = new Map(), sentences = 0;
 const tell = x => (!swap || !swap[1] ? x : x === swap[0] ? swap[1] : x === swap[1] ? swap[0] : x), no = (what, where) => wrong.set(what, [...(wrong.get(what) || []), where]);
@@ -43,21 +43,22 @@ function check(cube, way, name) {
       if (say === S.already1.cross) is(done(EDGE) === 4); if (say === S.already1.corners) is(done(CORNER) === 4 && done(EDGE) === 4); if (say === S.stage1.corners) is(done(EDGE) === 4); if (say === S.stage1.cross) is(ctr('U') === 'Y');
       if (say === S.place1.cross) is(goal() === 'UF' && where() !== 'UF'); if (say === S.place1.corners) is(goal() === 'UFR' && where() !== 'UFR');
       if (say === S.topWrong) is(where()[0] === 'U' && where() !== place); if (say === S.topTurned) is(where() === goal() && !fit(where()));
-      if (say === S.stuckFront1) is(mine.length === 3 && where() !== 'UFR');
+      if (say === S.stuckFront1) is(mine.length === 3 ? where() !== 'UFR' : where() === 'BR' && next === 'y'); if (say === S.frontLeft1) is(where() === 'BL' && next === "y'");
       if (say === S.inFront) is(['FR', 'FL'].includes(where())); if (say === S.atBack) is(['BR', 'BL'].includes(where())); if (say === S.atBottom) is(where()[0] === 'D');
       for (const f of 'DFRLB') if (say === S.faces1[f]) is(yellow() === f);
       if (say === S.fitsFront) is(/^Fw'?$/.test(next) && where()[0] === 'F' && ALL[where()].some(id => id[0] === 'F' && col(id) === ctr('F'))); if (say === S.straight) is(next === 'Fw2' && where() === 'DF');
       if (say === S.toSide) is(/^Fw'?$/.test(next)); if (say === S.toRight) is(/^Uw/.test(next)); if (say === S.down1) is(next === "Rw'" && where() === 'UR'); if (say === S.again1) is(where()[0] === 'U');
       if (say === S.under) is(/^Dw/.test(next)); if (say === S.takeOut) is(where()[0] === 'U'); if (say === S.roll1) is(yellow() === 'D');
-      if (say === S.comes) is(/^Uw'?$/.test(next)); if (say === S.comesBack) is(next === 'Uw2' && where()[0] === 'B');
-      if (say === S.up1) is(/^[RL]w/.test(next)); if (say === S.upBack1.Bw) is(next === 'Bw' && where() === 'BR'); if (say === S.upBack1["Bw'"]) is(next === "Bw'" && where() === 'BL');
+      if (say === S.comes) is(/^Uw/.test(next));
+      if (say === S.up1) is(/^[RL]w/.test(next));
       if (say === S.known1) { const key = s.place?.id; is(seen.has(key)); } if (s.place?.id && s.sequence?.length === 1) told.add(s.place.id);
       if (say === HOME) is(fit(where()));
       const back = Object.values(t).includes(say) && say;
+      if (way === 'learn' && /^B/.test(a.move || '')) no('a move on the back, step by step (#102)', `${name}, ${s.title}`);
       if (a.move) { if (a.move !== next) no('the turns are mixed up', name); if (/^U/.test(a.move)) place = turned(place, a.move); c.turn(a.move); if (/^[RLFB]/.test(a.move)) net[a.move[0]] = ((net[a.move[0]] || 0) + (a.move.endsWith('2') ? 2 : a.move.endsWith("'") ? 3 : 1)) % 4; if (/^y/.test(a.move)) place = goal(); k++; }
       // what a sentence says about the turn after it
       then.push([back, () => { const n = done(EDGE) - (fit(where()) ? 1 : 0); return back === t.none ? !n && !fit(where()) : back === t.it ? !n && fit(where()) : back === t.one ? n === 1 : n > 1; }], [say === S.under && say, () => where() === (mine.length === 2 ? 'DF' : 'DFR')], [say === S.toRight && say, () => where() === 'UR'], [say === S.toSide && say, () => where() === 'FR'], [say === S.down1 && say, () => where() === 'FR'],
-        [(say === S.comes || say === S.comesBack) && say, () => { const w = where(); return place === 'U' + { FR: 'R', FL: 'L', BR: say === S.comesBack ? 'B' : 'R', BL: say === S.comesBack ? 'B' : 'L' }[w]; }], [say === S.up1 && say, () => where() === place && yellow() === 'U']);
+        [say === S.comes && say, () => place === 'U' + { FR: 'R', FL: 'L', BR: 'R', BL: 'L' }[where()]], [say === S.up1 && say, () => where() === place && yellow() === 'U']);
       if (a.move) for (const [w, ok] of then.splice(0)) if (w) { heard.add(w); sentences++; if (!ok()) no(w + ' (after the turn)', `${name}, ${way}, ${s.title}`); }
     }
     for (const [w, ok] of then.splice(0)) if (w) { sentences++; if (!ok()) no(w + ' (at the end)', `${name}, ${way}, ${s.title}`); }
