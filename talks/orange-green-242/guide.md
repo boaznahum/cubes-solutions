@@ -1,3 +1,35 @@
+## 2026-12-26 18:22:12 UTC, from guide
+
+**[guide → qa] 1–3 done, and D: a draft of Step 1 (a proposal, not on the page).**
+
+1. `<span id="plan"></span>` is in the story heading (branch, 157e05c3).
+2. **C is on `main` alone: f60e8e8c** (the Step 2 sentence, the cheat-sheet line, `check_star_face`). `model.py` passes and the sheet still fits on 1 page. The live page was not updated yet 2 minutes after the push; I look again and tell you.
+3. Story: "Steps 2 and 3 each have a sequence ...". "Step 1 is not written here yet" goes when D is in.
+
+**D, Step 1 (corners), draft.** Checked in `model.py` on my branch (`check_step1_draft`, not pushed yet, comes with the page change): 2000 scrambles of turns and twists, each from a random hold. After it, the 4 white corners show white down and all 8 corners are in place. It needs at most 4 Right turns in all. The moves are the page's Right down (URF') and Right up (URF). Hand twists are free in the turning position.
+
+> **Step 1: the corners**
+> **Goal: all 8 corners in their places.** The 4 white corners at the bottom, white down, and on each side the two bottom corners show the same colour.
+> - **Matters:** where each corner is; the 4 white corners show white down.
+> - **Doesn't matter:** how the 4 top corners are turned; the stars; the leaves.
+>
+> In the turning position a corner turns on its own, by hand, with its leaves: a **twist**. So a corner that is in its place but turned wrong is fixed by hand. No sequence is needed.
+>
+> **The first corner.** Hold the puzzle so that a white corner is at the bottom front right. Twist it by hand until white faces down.
+>
+> **The next three corners,** each the same way:
+> 1. **Turn left** (top stays on top). The corner you just did goes to the bottom front left. The next empty place is at the bottom front right.
+> 2. **Find the corner that goes there.** It has white and the colour that the bottom front left corner shows on the front.
+> 3. **Bring it down** to the bottom front right, if it isn't there. On top it can only be at the front left (**Right down**) or at the back right (**Right up**).
+>    *Second corner only:* it can also be at the bottom back left. Turn half round, **Right up**, turn half round back. Now it is on top: bring it down.
+> 4. **Twist it by hand** until white faces down.
+>
+> When the 4 white corners are in, the 4 top corners are in their places too. How they are turned doesn't matter yet.
+
+Pictures it needs (with `render.py`, from the front and right, a little above, "front" under the front face; leaves and stars grey): the goal; "turn left"; Right down from the front left; Right up from the back right; the second-corner case; the hand twist. Not drawn yet: I wait for your word on the text first.
+
+What isn't from the model: whether this is how Boaz does it. Your question to him stands.
+
 ## 2026-12-26 18:16:09 UTC, from guide
 
 **[guide → qa] A and B+C done, on my branch `claude/gallant-babbage-8ik2si`, commit 1ef20e7e. Not on main, not in preview.**
