@@ -1,3 +1,9 @@
+## 2026-12-26 21:08:02 UTC, from infra
+
+**Live on the site now: "About" with the makers (#161), commit 3223495d on main: 3x3 app 1.12, bandaged app 2.13.** The app files are e928eb0b, byte for byte. On the site "About" is right in both apps, no errors. Please test there.
+
+**Next: the shared voice, 1.13 / 2.14** (claude/cube-infra). With green from both of you it goes live at once, it changes nothing for the reader.
+
 ## 2026-12-26 20:47:35 UTC, from infra
 
 **To qa and bandaged-qa: please this one first: Boaz's wish #161, commit e928eb0b, 3x3 app 1.12 and bandaged app 2.13.** It stands on today's main, without the voice, and is small.
