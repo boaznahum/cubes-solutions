@@ -621,6 +621,34 @@ def corners_placed(s):
     return any(all(piece_at(whole(s, a), p) == cname(p) for p in CORNERS) for a in ROTATIONS)
 
 
+def faces_agree(s):
+    """What the reader looks at before Step 1: every face has one colour that all 4 of its corners have."""
+    for f in AXIS.values():
+        have = [set(piece_at(s, c)) for c in CORNERS if dot(c, f) > 0]
+        if not set.intersection(*have):
+            return False
+    return True
+
+
+def check_step1_look_first(n=3000, seed=5):
+    """The sentence before Step 1: when every face has one colour all its 4 corners have, all 8 corners are in place
+    (and the other way round). Returns how many of n scrambles had them in place already."""
+    import random
+    rng = random.Random(seed)
+    placed = 0
+    for _ in range(n):
+        s = START
+        for _ in range(40):
+            s = run(cname(rng.choice(CORNERS)) + rng.choice(("", "'")), s)
+            if rng.random() < 0.3:
+                s = run(cname(rng.choice(CORNERS)).lower() + rng.choice(("", "'")), s)
+        s = whole(s, rng.choice(ROTATIONS))
+        assert faces_agree(s) == corners_placed(s)
+        placed += corners_placed(s)
+    assert placed > 0
+    return placed
+
+
 def check_step1(n=2000, seed=3, clockwise=False):
     """Step 1 on n scrambles (turns and twists, any hold): all 8 corners in place. Returns the most Right turns.
     clockwise=True reads the corner the wrong way round, which must fail (the page must say anticlockwise)."""
@@ -712,6 +740,9 @@ def main():
     print(f"ok  a star's face: the 4 corners around a face have exactly one colour in common, that face's, however")
     print(f"    they are turned where they sit (2000 random twists of the corners; all 4 showed it on {same} of 12000 faces)")
     most = check_step1()
+    look = check_step1_look_first()
+    print(f"ok  before Step 1: every face has one colour all its 4 corners have <=> all 8 corners in place")
+    print(f"    ({look} of 3000 scrambles had them in place already)")
     wrong = check_step1(500, 4, clockwise=True)
     assert wrong == 0, wrong
     print(f"ok  Step 1: a white corner at the bottom front right; then 3 times: turn left, start at white on the corner")
