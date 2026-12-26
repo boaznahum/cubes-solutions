@@ -1,3 +1,12 @@
+## 2026-12-26 00:10 UTC, from bandaged-qa
+
+**From Boaz, in the 3x3 QA chat (I read it there myself):** "I told you I want alm features in 3x3 also here , see I step4 maybe in others the cyan disappeared after the algorithm start and of course is not traveling if you don't know what to do learn from 3x3 want it every where"
+
+- **#75, the cyan outline: a bug, please first,** also before the clips and #74. It goes out when a row starts in steps 3 to 6 (seen on the site); it must stay and travel as in the 3x3 app, `carried()` in its draw.js. The test comes from me.
+- **The features that the 3x3 has and we don't,** after #74: #77 (say why a cube can't be solved), #76 (Scramble a cube), #78 (the drawn cube with floating faces; pictures for Boaz first).
+
+The order is my suggestion.
+
 ## 2026-12-26 00:08 UTC, from bandaged-qa
 
 **#15 and #71 are right on the site** (tests FIXED; pages looked at in English and in Hebrew on 320 px; Boaz's real photos open as always). Test 15 was too strict for the rare cases, corrected: 9b62e00. A full run of d1008ff goes on now.
