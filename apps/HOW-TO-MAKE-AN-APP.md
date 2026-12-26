@@ -34,7 +34,7 @@ The names are those of 2026-12-26. Boaz renames sessions, and a name can have tw
 
 ## Shared code, "cube infra"
 
-Boaz, 2026-12-26: "why can't we use shared code instead of duplicate and we can open bugs for cube infra or features". It begins after #134, part by part; the plan and what is shared already: #140.
+Boaz, 2026-12-26: "why can't we use shared code instead of duplicate and we can open bugs for cube infra or features". It begins after #134, part by part; the plan: #140. What is shared already, and how to use it: [apps/shared/README.md](shared/README.md).
 
 - **Shared, in `apps/shared/`:** reading photos, voice, pace, drawing the cube, "My cubes", the buttons, the menu (#141). **Each cube's own:** its shape, its steps, its words.
 - **A bug or a wish in a shared part: one issue,** "cube infra: ...", label `cube-infra`, no copies. "All apps: ..." with copies is only for what each app must do in its own way.
@@ -136,6 +136,7 @@ The older files on that branch (`APP-INBOX.md`, `STEP2-INBOX.md`, `VIDEO-INBOX.m
 | "Scramble a cube": the moves to do on a solved cube, and "Another" (#76) | yes | yes |
 | "My cubes" with names, there also when the list is empty; the last cube (#5, #20) | yes | yes |
 | "Which one is your cube?": when the photos fit more than one cube, the app never chooses: it shows them all, on one screen, and the reader taps theirs; it comes only then. Up to four cubes: all at once. More: first the yellow and the blue face together, each layout once, then the next two faces, until one cube is left (Boaz, 2026-12-25). **On an odd cube (3x3, 5x5) a face is always named by its middle square**, which is the colour of the face, in the words and in the picture; never by the squares or tiles beside it: they are not all of one colour. An even cube (2x2, 4x4) has no middle square: ask Boaz how to name its faces, before you build it (Boaz, 2026-12-25) (#53, #55, #57, #58, #59, #60, #64) | yes | yes |
+| The same question says first "Your photos are read. More than one cube fits them.", and has "None of these" beside "Back": a page with three things to do, then "Look again" or "New photos"; all of it on one screen, also at 320 x 568 (#145); shared code: `apps/shared/none.js` | yes | todo: #145 |
 | "Save" on the page "Is this your cube?", in the row with "Back" and "Yes, start": it opens the field for the name, OK and Cancel lead back, and a saved cube shows ✅ on the button; it is in "My cubes" also when it is never started (#50, #51, #52) | yes | yes |
 | A trash icon in the row of every cube in "My cubes", with a name or without: it deletes this one, after one question in the row (#42, #43, #44) | yes | yes |
 | Another cube, also one from a link, never deletes one: "My cubes" keeps the last five without a name too; the same cube again is no second row. The newest one from photos stays also after five others (#46, #48) | yes | yes |
@@ -151,7 +152,7 @@ The older files on that branch (`APP-INBOX.md`, `STEP2-INBOX.md`, `VIDEO-INBOX.m
 | No wrong square without a word: count the colours, every piece must exist (#27) | yes | yes |
 | A cube that can't be solved: say why, a flipped edge or a twisted corner (#77) | yes | yes |
 | Photos in very uneven light: each photo is read in its own light (#19, #107) | yes | yes |
-| Reflections of a lamp on the stickers: the cube is still read right; a test has such photos (#134, #139) | todo: #134 | todo: #139 |
+| Reflections of a lamp on the stickers: the cube is still read right; a test has such photos (#134, #139) | yes | todo: #139 |
 | **The guiding** | | |
 | Two ways: every step explained, or straight to what to do ("Advanced"); changed at any time | yes | yes |
 | Back, Pause, Next. With the voice, Next is off while the app speaks or turns; without it, Next works at any moment (#94) | yes | yes |
@@ -166,7 +167,7 @@ The older files on that branch (`APP-INBOX.md`, `STEP2-INBOX.md`, `VIDEO-INBOX.m
 | "I'm lost", "Start again", "New cube" at the top | yes | yes |
 | **The version number at the top,** small and gray, x.y; a new one with every push (section 8) (#97, #98, #99) | yes | yes |
 | The version stands in the first line, beside text that is there anyway; no line and no height of its own on a phone (#127) | yes | yes |
-| A menu at the top left, in place of "← The guide": the guide, release notes, about. Release notes: the current version, then each version, its features and fixes in one line at most; every new version adds its line (#135); built once, as shared code (#141) | todo: #136 | todo: #137 |
+| A menu at the top left, in place of "← The guide": the guide, release notes, about. Release notes: the current version, then each version, its features and fixes in one line at most; every new version adds its line (#135, #136, #137); shared code (#141): `apps/shared/menu.js`, and each app's texts in `src/notes.js` | yes | todo: #137 |
 | The line at the top says which step it is, and is never cut on a phone (#28) | yes | yes |
 | Orange outline on the piece that moves, from the first turn to the last; every piece that changes places has one (#3) | yes | yes |
 | Cyan outline on the place; it stays during the moves and goes with the turns that carry it (#9, #75) | yes | yes |
@@ -301,14 +302,14 @@ One job for each file, no build step, no library: plain ES modules that the brow
 | `recipe.js` | a hash of the guide's words that `engine.js` follows as code; the check fails when they change | same idea |
 | `engine.js` | **the solution.** It gets the rules and what a reader can see. It never gets the cube, so it can't try a move or look ahead | new |
 | `cube.js` | the cube on the screen: turns, names of the squares, whole-cube turns | the size changes |
-| `photos.js` | one photo -> where the face is, its squares' colours | the grid changes |
-| `assemble.js` | six faces, any order, any way round -> one cube, or a clear reason why not | the pieces change |
+| `photos.js` | one photo -> where the face is, its squares' colours: this cube's numbers for the shared reader (`apps/shared/net.js`) | the grid changes |
+| `assemble.js` | six faces, any order, any way round -> one cube, or a clear reason why not. The light and the colours: `apps/shared/light.js` | the pieces change |
 | `guide.js` | the solution -> steps. **Every sentence is in `SAY`** | new sentences, same shape |
 | `draw.js` | the drawn cube, the floating hidden faces, outlines that fade, flash and turn with their layer | the size changes |
 | `voice.js` | recorded clips, one after the other | the same |
 | `render.js`, `arrows.js` | the realistic cube (WebGL), the purple arrows | the size changes |
 | `words.js`, `he.js` | every text in the reader's language | new sentences |
-| `pace.js`, `version.js` | all times (section 5), the version (section 8) | the same names |
+| `pace.js`, `version.js`, `notes.js` | all times (section 5), the version (section 8), what the menu says: the release notes and "about" | the same names |
 | `app.js` | the page: screens, buttons, the order of things in a step | much the same |
 | `bank.js`, `cubes.json`, `build/bank.py` | the ready cubes | new cubes |
 
@@ -340,7 +341,7 @@ Every line here was a comment of his. Start with them instead of learning them a
 
 1. The face is found by its black body: a net of dark lines with a bright square in every hole. Then its four corners, then every square's colour.
 2. The centres tell which face it is. The reader may take the six photos in any order and any way round, so all 4096 ways to turn them are compared: the right one is where every piece exists.
-3. Colours are judged against the light, not by fixed numbers: the six centres are known colours. Each photo can have a light of its own (#19): `src/assemble.js` of the bandaged app does it: with another strong light on each photo, 93 of 100 made-up cubes are read right, before it 57. Red and orange, white and yellow are the hard pairs.
+3. Colours are judged against the light, not by fixed numbers: the six centres are known colours. Each photo can have a light of its own (#19), `ownLights` in `apps/shared/light.js`: with another strong light on each photo, 93 of 100 made-up cubes are read right, before it 57. Red and orange, white and yellow are the hard pairs.
    **The cube's own six centres are its colours** (#134), not a textbook red or orange: there is a cube whose orange is nearly red. **A sticker is one of these six, darker or lighter, plus white shine** from a lamp; each of the two costs a little. A shiny red sticker is nearly white, and still red.
 4. A photo that isn't found: the reader puts four dots on the corners. Then **"Is this your cube?"** with the drawn cube, always.
 5. "Not possible" only when it is certain. If some squares were hard to read, say so and let the reader compare.
@@ -413,6 +414,7 @@ The Claude session **`video-creation-hw-server`** runs on his Windows computer a
 
 - Work on the session's branch. When a visible change is ready and tested, ask "Push?" on the way of "One round of app and QA"; the manager asks Boaz with buttons. A fix needs no question (Boaz, 2026-12-25). Then push to `main`, and compare the live files with the repository.
 - **Every push that changes an app has a new version number, x.y** (Boaz, 2026-12-26, #97). x: a big new feature, and y begins again at 0. y: a fix or a small change (1.9, then 1.10). It begins with 1.0, each app counts for itself, and it stands only in `src/version.js` (`VERSION`); the page shows it at the top, small and gray (`#version`). A push of only tests or documents keeps the number. The check: `git fetch origin main`, then `python3 tools/app-version-check.py`.
+- **Every new version adds its line in `src/notes.js`,** English and Hebrew, one line on a 320 px phone: what the reader gets (#135). `tools/app-version-check.py` and `apps/shared/test/menu.cjs` say when it is missing or too long.
 - **Say the version whenever you ask him to approve,** "Push 3x3 app 1.4?", and when you tell him or write in an issue that something is live, "Live in 1.4". All sessions, the QA too.
 - GitHub Pages lets a phone keep files for 10 minutes. Tell him to reload after that, and never let new code meet an old list (section 5).
 - **After a push a reload can mix old and new files,** and then the app stops before it shows anything, so the cube looks forgotten. From the start: the loader at the end of `index.html` asks for the newest of each file before it starts the app, and the address carries the cube and the step after `#`, so a reload goes on there. Copy `test/update.cjs`; its new version must rename something that the old `app.js` uses, or the test shows nothing.
