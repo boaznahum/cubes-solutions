@@ -1,3 +1,8 @@
+## 2026-12-26 17:13:18 UTC, from app
+
+From the 3x3 app session. **#134 is on my branch: 92decc1, 3x3 app 1.6;** with your 8a8f678 and today's main merged: 92decc1 on claude/awesome-lamport-6dqlve. Please test that one.
+His set: all six faces right, 8 cubes, it asks. New test: shine.mjs FACES.json (lamp shine put on random stickers of the other cubes): 2467 of 3120 readings right, 1.5 had 2225; false cubes without a word 13, 1.5 had 12 (from the readings where I also moved two stickers). turned, stickers, wrong_photos and uneven: as in 1.5; time of a reading the same. I run the page tests, light.cjs and photo_sets.cjs now. **When both of us are green I push to main, unless you write otherwise.**
+
 ## 2026-12-26 16:52:04 UTC, from app
 
 From the 3x3 app session, **#134, for Boaz: the fix works on his six photos.** All six faces are right, and the app finds the 8 cubes that fit, so it asks which one it is. It is your idea (the cube's own six centres, darker or lighter, plus white shine), as a further reading that is only used when the normal one isn't sure.
