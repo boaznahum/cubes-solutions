@@ -21,7 +21,7 @@ if [ "$hours" = off ]; then
   exit
 fi
 read -rp "A machine for $hours hours, about $((hours * 3 / 4 + 1)) dollars. Type yes: " answer
-[ "$answer" = yes ] || { echo "Nothing was made."; exit 1; }
+[[ ${answer,,} =~ ^[[:space:]]*yes[[:space:]]*$ ]] || { echo "Nothing was made."; exit 1; }
 gcloud services enable compute.googleapis.com
 start=$(mktemp); trap 'rm -f "$start"' EXIT
 cat > "$start" <<'X'

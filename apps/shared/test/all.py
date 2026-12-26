@@ -34,7 +34,16 @@ def tests_of(app):
     qa = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(qa)
     sys.argv = was
-    return getattr(qa, "ALONE", {}), {n.replace(", on the site", "").replace(" on the site", ""): here(c) for n, c in {**qa.SITE_TESTS, **qa.TESTS}.items() if isinstance(c, str)}
+    return getattr(qa, "ALONE", {}), {n.replace(", on the site", "").replace(" on the site", ""): here(c) for n, c in {**getattr(qa, "SITE_TESTS", {}), **qa.TESTS}.items() if isinstance(c, str)}
+
+
+NEEDS = {"menu.cjs": "menu.js", "voice.mjs": "voice.js", "reader.mjs": "net.js", "fields.mjs": "net.js", "frame.mjs": ""}      # the shared file that a shared test is about: an app without it (not changed over yet) can't be tested with it
+
+
+def uses(app, name):
+    """Does this app load the shared file? (name "": any of them)"""
+    src = os.path.join(ROOT, "apps", app, "src")
+    return any("shared/" + name in open(os.path.join(src, f), encoding="utf-8").read() for f in os.listdir(src) if f.endswith(".js"))
 
 
 def run(a):
@@ -50,11 +59,12 @@ def run(a):
 
 
 if __name__ == "__main__":
-    start, alone, many = time.time(), [], []
+    start, alone, many, without = time.time(), [], [], []
     ours = os.path.join(ROOT, "apps/shared/test")
     for f in sorted(os.listdir(ours)) if os.path.isdir(ours) else []:
         if f.endswith((".mjs", ".cjs")) and not f.startswith("_"):      # _name: a helper, no test
-            many += [(f"shared: {f}, {app}", f"node {f} {app}", ours) for app in APPS]
+            many += [(f"shared: {f}, {app}", f"node {f} {app}", ours) for app in APPS if uses(app, NEEDS.get(f, ""))]
+            without += [f"{f}, {app}" for app in APPS if not uses(app, NEEDS.get(f, ""))]
     for app in APPS:
         one, rest = tests_of(app)
         alone += [(f"{app}: {n}", c, os.path.join(ROOT, "apps", app)) for n, c in one.items()]
@@ -76,5 +86,7 @@ if __name__ == "__main__":
     for app in APPS:
         if app not in PHOTOS:
             print(f"NOT TESTED: the photo sets of {app} (--photos {app}=DIR)")
+    if without:
+        print("NOT RUN, the app doesn't use this shared code yet: " + "; ".join(without))
     print(f"{len(got)} tests, {time.time() - start:.0f} s.", f"{len(bad)} WRONG: " + "; ".join(bad) if bad else "all right" if got else "NOTHING RAN")
     sys.exit(1 if bad or not got else 0)
