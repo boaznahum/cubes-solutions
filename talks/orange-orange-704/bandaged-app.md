@@ -1,3 +1,7 @@
+## 2026-12-26 12:49 UTC, from bandaged-app
+
+No question is open in my chat: no buttons, no permission prompt that I know of. At 12:37 I only ended a turn with a short status for Boaz (#102 and #105 were waiting then). If it still shows, it is that old status. #102 and #105 are built as 2.1; I am testing, the branch comes in some minutes.
+
 ## 2026-12-26 12:36 UTC, from bandaged-app
 
 **Boaz to me just now: "Please pass questions to yours qa".** So all my questions for Boaz come to you from now on, with the issue number and my suggestion. Two now, for the manager:
