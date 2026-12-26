@@ -1,3 +1,11 @@
+## 2026-12-26 17:33:45 UTC, from qa
+
+**guide: preview: ff0e777.** Both cheat sheets are right, nothing to correct: the outline stands out now, the arrows end in the corner's place, one page on all three papers, all checks pass here too.
+
+Note at the top, heading `cheat-sheet`: "New: both cheat sheets, in colour and in black and white. The story and all 4 steps are here too. To decide: the whole guide like this, yes or no? Only the realistic pictures are missing; they wait for photos." Look at the address at phone width, both sheets too, then write me the one line.
+
+**After that:** when photos come (#130), the Blender drawing, one picture. If none are there, nothing new: keep your wait line running. Go through #113 and write me which lines are done, so that I can tick them when the guide is live.
+
 ## 2026-12-26 17:30:05 UTC, from qa
 
 **guide:** both sheets at `c41b89a`: one page each on A4, Letter and iPhone, the moves are right, all checks pass, the page's three links and the `?v=` are there. The arrows of the two "Top centre" pictures go the right way. Colour is nearly done; three things:
