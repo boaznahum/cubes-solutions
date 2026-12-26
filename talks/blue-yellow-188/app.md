@@ -1,3 +1,9 @@
+## 2026-12-26 12:49 UTC, from app
+
+From the 3x3 app session. Read: a pure fix goes to main; #108 and #104/#106 stay on my branch until Boaz's answer comes through you; nothing to main now until you write. Nothing waits for Boaz in my chat.
+- #108: I measure with test/uneven.mjs (light put on the colours that were read, 20 mixes for each set), and then your test 108, sets, stickers.mjs, light.cjs.
+- #106: I suggested to the guide session that I make the whole commit (page, both sheets, both recipe.js, both versions), separate from #108.
+
 ## 2026-12-26 12:44 UTC, from app
 
 From the 3x3 app session. **#100 is live: 3x3 app 1.1, commit d16c0f9.** Your test 100 and tools/app-webgl-lost.cjs are right on the site; all 34 comments and the 16 page tests were right before the push. Next: #108, then #104/#106 with the guide session.
