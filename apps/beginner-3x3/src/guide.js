@@ -209,16 +209,16 @@ export function script(start, rules, way, { from = 'photos', open = null, base =
       hit = ask(null);
     }
     for (let n = 0; hit.do !== 'done'; n++) {
-      if (hit.do === 'none') { step({ title: 'No answer', acts: [SAY.none6], end: true, none: true }); return steps; }
+      if (hit.do === 'none') { round++; step({ title: 'No answer', acts: [SAY.none6], end: true, none: true }); return steps; }
       if (n > 80) throw new Error('no end');
       played = hit.rule || null;
       (GOAL[name] ? pieces : { up, sides, places, twist }[name])(hit, now, name);
       now.last = hit.do === 'case' ? hit.rule.case : hit.do;
       hit = ask(now.piece);
     }
-    if (slow && SAY.over[name]) step({ title, acts: [SAY.over[name]], over: true, wait: false });
+    if (slow && SAY.over[name]) round++, step({ title, acts: [SAY.over[name]], over: true, wait: false });
   }
-  stage = 'twist';
+  stage = 'twist'; round++;                                             // the closing words are a sub-step of their own (Boaz, issue 83)
   step({ title: 'Solved!', acts: [SAY.solved], end: true, done: true, wait: false });
   return steps;
 

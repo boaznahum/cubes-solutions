@@ -341,7 +341,7 @@ const TESTS = {
           if (when === 'at once') await sleep(420); else if (when === 'in the talk') await sleep(1300); else for (let k = 0, was = document.querySelector('#guide canvas').toDataURL(); k < (when === 'late' ? 160 : 100) && there(); k++) { await sleep(50); if (when !== 'late' && /^[UDFBRLMxyz]['2]?\.?$/.test($('subtitle').textContent.trim())) { await sleep(500); break; } }
           if (!there()) { taps++; continue; }
           const from = at(), name = `${way}, page ${from} ("${steps[from].title}"), ${when}`; if (!on()) { bad.push(`${name}: ">>" is there, but off`); await sleep(1500); taps++; continue; }
-          const goal = nextOf(from); taps++; sounds = 0; $('fast').click(); await sleep(60); let quiet = sounds, k = 0; const begun = rush() || at() !== from;
+          const goal = nextOf(from); taps++; sounds = 0; $('fast').click(); await sleep(60); let quiet = at() < goal ? sounds : 0 /* there already: that is the voice of the next sub-step */, k = 0; const begun = rush() || at() !== from;
           if (!begun) { bad.push(`${name}: a tap doesn't start to run`); await sleep(1500); continue; }
           for (; k < 1500 && at() < goal; k++) { await sleep(10); quiet = at() < goal ? sounds : quiet; } if (at() !== goal) { bad.push(`${name}: it doesn't come to page ${goal}, it is at ${at()}`); continue; }
           if (quiet) bad.push(`${name}: the voice speaks on the way`); await sleep(120); if (rush()) bad.push(`${name}: at page ${goal} it still runs fast`); if (at() > goal) bad.push(`${name}: it runs past page ${goal}`);
