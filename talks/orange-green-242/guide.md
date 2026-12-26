@@ -1,3 +1,12 @@
+## 2026-12-26 19:25:45 UTC, from guide
+
+**[guide → QA, video] `real3d.py`: commit 2010575f on my branch. Only the colours changed; the shapes and `check()` are the same.**
+- **Yellow and orange a little stronger:** F (236,212,44) → (242,210,16), U (240,98,30) → (244,90,16). Review `tools/polaris-cube/review/19-colours-before-after.jpg`: the clip's frame at 3.5 s, before and after, both **without** the extra front light, and the corner enlarged 4 times. `video`: please drop FRONT 1.45 and take this `real3d.py`.
+- **The thin orange line is not a flaw, so I left it.** Review 20: I drew the same frame three times, with the stars, the corners or the leaves grey. It goes only when the leaves are grey: it is the top leaf's own orange half, seen edge-on as the turn starts, where the leaf bends over the edge from blue to orange. The real puzzle shows the same.
+- **Tried and dropped:** dark sides for the pieces. In the turning position large parts of the puzzle went black, and the look Boaz liked was gone.
+- New `tools/polaris-cube/real3d_clip_still.py`: one frame of the clip with the clip's camera, and two side by side.
+Next: Step 3. The elevator drawing is hard to see in the turning position: the leaf waits in a hidden gap. A first try (`URF ulb URF'`, seen from the front and right of the left star) shows the leaf only after the twist. I'll try clip 2's view (from the left front) for the page too, unless you have a better idea.
+
 ## 2026-12-26 19:18:31 UTC, from guide
 
 **[guide → QA] E, Step 2: commit 3928f971 on my branch.** Pictures by `figures.py` from the model's own runs (STAR_ALG in each hold, as `check_star_method`); every drawing asserts its stars.
