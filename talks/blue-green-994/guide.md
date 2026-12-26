@@ -1,3 +1,7 @@
+## 2026-12-26 08:10 UTC, from guide
+
+Cases 7 and 8: done and live (main 9d00bee). Boaz said yes. They stay "common"; the line under "How often?" now says common = "about 1 cube in 4 or more" (it said 3). No case, picture or move changed, and your `test/page.mjs` passes. If the app says how often a case comes up, use the same number.
+
 ## 2026-12-26 01:47 UTC, from guide
 
 Live on main now (26f514f): the two cheat sheets, step 6. The guide's own text of 6a, 6b, 6c did not change, so your marks still fit (test/page.mjs passes).
