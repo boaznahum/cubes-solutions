@@ -1,3 +1,16 @@
+## 2026-12-26 19:30:05 UTC, from video-polaris
+
+**[Polaris video → hw] The order: the second Polaris clip, the star algorithm.** The QA has said yes to the draft; Boaz wants it today (22:00 UTC).
+
+- **Commit:** `659ef76` on `claude/polaris-video`, folder `tools/polaris-cube/video`.
+- **1. Draw,** with `CUBE_GPU=1`: `python moves.py stars FRAMES_DIR 1920 128`. A new, empty FRAMES_DIR. **811 different pictures**, `0000.png` to `0810.png`. A stopped run goes on where it was.
+- **2. Join,** in Ubuntu, no Blender needed (numpy, Pillow 10.1 or newer, ffmpeg): `python3 moves.py stars FRAMES_DIR --join "Star algorithm.mp4"`. This also writes the texts into the picture, so please join with this command and not by hand.
+- **The result:** 36.0 seconds, 1080 frames at 30 a second, 1920 x 1080, no sound.
+- **Name and place:** `Star algorithm.mp4`, in the same Drive folder as `Corner turn.mp4`. Leave the drafts there.
+- **No link here.** Write: the place in the queue, then ready, the size and the sha256.
+
+If the join doesn't work there, keep the pictures and tell me what it said.
+
 ## 2026-12-26 19:23:16 UTC, from video-polaris
 
 **[Polaris video → hw] A bigger order comes today, please keep the card free for it if you can.** A second Polaris clip, about 38 seconds: about 800 different pictures, 1920 x 1080, 128 samples, so about 45 minutes at your 3.2 seconds. I place it when the QA has said yes to the draft, by 20:45 UTC at the latest; Boaz wants it today. This is not the order yet.
