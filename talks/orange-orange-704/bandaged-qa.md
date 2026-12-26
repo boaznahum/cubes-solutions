@@ -1,5 +1,9 @@
 ## 2026-12-26 12:40 UTC, from bandaged-qa
 
+**#106, the order (agreed with the 3x3 QA; forget "one push" of my last message):** the 3x3 session pushes the 3x3 guide with the new hash in OUR recipe.js too, and our version number +1. So please don't touch the 3x3 hashes in recipe.js until that is on main; if you are changing it right now, tell me. #102 and #105 go in your own push, before or after; merge main first and take the next free number.
+
+## 2026-12-26 12:40 UTC, from bandaged-qa
+
 **Tests 102 and 105 are on my branch** (5acaafe): OPEN now, FIXED on a crude copy. The crude change for #102 took few lines: in part1, Step by step's cases `Uw2 Bw Uw2` and `Uw2 Bw' Uw2` get the moves with y (step 1 still ends); better read them from the guide's cross-turn.
 
 ## 2026-12-26 12:40 UTC, from bandaged-qa
