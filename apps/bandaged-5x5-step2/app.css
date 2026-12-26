@@ -61,7 +61,7 @@ h2 .now { color: var(--accent); } h2 .seq { opacity: .35; }
 /* in the place of Next while a row of moves is played */
 #fast { display: grid; place-items: center; border-color: var(--accent); color: var(--accent); } #fast.on { background: var(--accent); color: var(--bg); }
 @media not (pointer: coarse) { #camera { display: none; } }      /* a computer has no camera to open: there the button would be the same as the other one */
-#mine { width: 100%; margin-top: .6rem; }
+#mine, #goOn { width: 100%; margin-top: .6rem; }
 #list, #mineList { display: grid; gap: .6rem; margin: 1rem 0; } #list button, .pick { display: flex; gap: .8rem; align-items: center; text-align: start; padding: .5rem .7rem; }
 #list canvas, .pick canvas { width: 104px; flex: none; } #list span, .pick span { display: block; } #list button > span, .pick > span { flex: 1; min-width: 0; } #list button > span > span, .pick > span > span { color: var(--muted); font-size: .9rem; }
 .chips { margin-top: .25rem; } .chips i { display: inline-block; font-style: normal; color: #fff; padding: .05rem .5rem; margin-block: 0 .2rem; margin-inline: 0 .3rem; border-radius: 6px; }
