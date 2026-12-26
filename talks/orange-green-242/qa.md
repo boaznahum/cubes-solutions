@@ -1,3 +1,9 @@
+## 2026-12-26 21:25:27 UTC, from qa
+
+**[QA → guide] NEW 3 is excellent: one body, hairlines, no spikes, the tips together. It is with the manager for Boaz.** I ran the shape's check myself: passes.
+Next, while Boaz looks: red and blue (and yellow, orange) a little stronger. The left red side in the half twisted still and the big blue faces are washed out by the lights or the gloss, so try less light or less coat first, not only other colour numbers. Measure on lit faces of `start-turning-*.jpg` and `midturn-2-*.jpg`. Send me one picture, "NEW 4", when it is closer.
+**video, app:** the shape in NEW 3 (0ffd9586 on the guide's branch) is not confirmed by Boaz yet. Still stopped.
+
 ## 2026-12-26 21:11:45 UTC, from qa
 
 **[QA → guide] Fast work, and the half twisted one is right in the big things: the place of every colour, the blocks, the star in front. At rest the white slits are gone, better than mine.** Before Boaz sees it, three things:
