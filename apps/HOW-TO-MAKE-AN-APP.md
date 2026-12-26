@@ -140,7 +140,7 @@ The older files on that branch (`APP-INBOX.md`, `STEP2-INBOX.md`, `VIDEO-INBOX.m
 | Squares that were hard to read have an orange frame, and the page asks to compare them | yes | yes |
 | No wrong square without a word: count the colours, every piece must exist (#27) | yes | yes |
 | A cube that can't be solved: say why, a flipped edge or a twisted corner (#77) | yes | yes |
-| Photos in very uneven light: each photo is read in its own light (#19, #107) | #108 | yes |
+| Photos in very uneven light: each photo is read in its own light (#19, #107) | yes | yes |
 | **The guiding** | | |
 | Two ways: every step explained, or straight to what to do ("Advanced"); changed at any time | yes | yes |
 | Back, Pause, Next. With the voice, Next is off while the app speaks or turns; without it, Next works at any moment (#94) | yes | yes |
@@ -154,12 +154,13 @@ The older files on that branch (`APP-INBOX.md`, `STEP2-INBOX.md`, `VIDEO-INBOX.m
 | Grey: what doesn't matter yet | yes | yes |
 | "I'm lost", "Start again", "New cube" at the top | yes | yes |
 | **The version number at the top,** small and gray, x.y; a new one with every push (section 8) (#97, #98, #99) | yes | yes |
+| The version stands in the first line, beside text that is there anyway; no line and no height of its own on a phone (#127) | #128 | #129 |
 | The line at the top says which step it is, and is never cut on a phone (#28) | yes | yes |
 | Orange outline on the piece that moves, from the first turn to the last; every piece that changes places has one (#3) | yes | yes |
 | Cyan outline on the place; it stays during the moves and goes with the turns that carry it (#9, #75) | yes | yes |
 | Purple arrows before the first turn of a sequence, of a set-up move and of a turn of the whole cube; gone when it begins (#2, #3, #14, #63) | yes | yes |
 | A layer is named by its role first, then its colour: "the first layer, the white one", "the second layer", "the last layer, the yellow one"; not "top" or "bottom", which change when the cube is turned over (#1) | yes | no: yellow is on top in steps 1 to 4; step 5, where white is on top, says "the second layer" |
-| One way to do one job; the beginner turns the whole cube rather than use moves on the back (#10, #11, #88, #89) | yes | #102 |
+| One way to do one job; the beginner turns the whole cube rather than use moves on the back (#10, #11, #88, #89, #102) | yes | yes |
 | Every step of the guide, from a full scramble to the solved cube (#22 to #26) | yes | yes |
 | The cube never changes its size or place from step to step; each line of text keeps its height (#32) | yes | yes |
 | A short text on the first screen that says the app is safe: free, nothing to install, no sign-up, the photos stay on the phone, everyone can read its code (a link). Only true sentences (#90, #91, #92) | yes | yes |
@@ -221,8 +222,8 @@ How a guide itself is built (story, goal, matters / doesn't matter, cases, recip
 
 | What | 3x3 | bandaged |
 | --- | --- | --- |
-| **No moves on the back** in the cross, for the beginner (#101, #102) | done: the whole cube turns first (#88) | Step by step, step 1, still has `Uw2 Bw Uw2` and `Uw2 Bw' Uw2` |
-| **"Second layer",** the one name for the layer in the middle (#103 to #106) | the app says it (#1); its guide still says "middle layer" | step 5 says it; step 1 still says "middle layer" |
+| **No moves on the back** in the cross, for the beginner (#101, #102) | done: the whole cube turns first (#88) | done: Step by step, step 1, turns the whole cube first (#102); Advanced still has them |
+| **"Second layer",** the one name for the layer in the middle (#103 to #106) | the app says it (#1); its guide still says "middle layer" | done: steps 1 and 5 say it (#105); the thin layer that `u` or `f` turns is not called so |
 | **Each photo in its own light** (#19, #107, #108) | not yet | done |
 | **A phone without WebGL** | an error | a flat cube |
 | **Videos of the 3x3 guide** (#110) | step 1 still shows the old white cross | |
@@ -426,6 +427,8 @@ Every issue of every app is named on this page; the check says which one is miss
 | #9 | The place's outline stayed behind | An outline belongs to a square: turn it with its layer |
 | #10, #11 | Four sequences for one job | A beginner learns one; the others stay on the page for Advanced. The app reads its cases from the guide's page, so a change of the guide can change the app: the two sessions agree first |
 | #88, #89 | Step 1 still had moves on the back, after step 2 had lost them | A rule for one step holds for the others too: look through all the steps for the same thing at once |
+| #127, #128, #129 | The version number took a whole line of the iPhone's screen | A small new thing goes beside what is there. The first line of the guiding is full already at 320 px, in Hebrew first: look there |
+| #121 | A phone without WebGL: the 3x3 app shows no cube and doesn't say why (a suggestion, waits for Boaz) | What can't be drawn needs another way or a word |
 | #95 | Without the voice Next was grey for 20 seconds, and nothing said why | A button that can't be used must be able to be used, or the reader must see what is going on. No time in the code: a settings file |
 | #16 | One wrong square meant six new photos | Tap and correct. A joined tile changes as one |
 | #17 | Hebrew came last | All texts in one table from the start (section 9) |
@@ -444,6 +447,7 @@ Every issue of every app is named on this page; the check says which one is miss
 | #69, #70, #71 | "Back to the photos" led to six good photos and no way forward; and it jumped over "Which one is your cube?" | Every page has a way forward and a way back. "Back" goes one page back, never over a question; "Go on" on the photos goes forward again without analyzing, when nothing was changed |
 | #79 | The first screen is seen at once, but its buttons work only when the app is loaded: on a slow connection a tap in the first 3 to 5 seconds is lost | Remember the tap: the lines for it stand in the `<head>` (at the end of the page they come too late), and the button blinks until then (`apps/beginner-3x3/index.html`). A test waits until the button works, not some seconds |
 | #75, #81 | The outlines stayed during the moves, but some rows had none at all: the white cross, the side colours, a stuck edge that is lifted | Count for every row of every part: which piece moves, and where does it go? A test that looks only at rows that have an outline finds nothing missing. The same step in two apps: play one cube in both and compare every row (`like3.mjs` of the bandaged app) |
+| #122 | One turn brought two edges home, and the sentence said "the other edge" | A sentence that counts pieces is true only for one case: count them in the code, and test the sentence on many cubes |
 | #85 | A new sentence was too long for a phone 320 px wide, and the cube moved | Each new sentence through the test of the heights before it goes to the voice |
 | #87 | The soft edge of the list lay over the buttons on a small screen: they looked disabled | Look at a picture of 320 x 568 with a long list; the bar lies above everything else |
 | #64 | "Which one is your cube?" said "the blue face at the bottom" and meant the middle square, but the reader saw the tiles beside it, turned a quarter: he tapped a wrong cube, and a wrong cube can be solvable too | On an odd cube name the face by its middle square, and say so: "the blue middle square at the bottom". Never by the tiles beside it: in general they have many colours. Warn when a layer is turned against the middles. Test such a page with turned layers |

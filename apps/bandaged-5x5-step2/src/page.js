@@ -65,7 +65,7 @@ export function readSix(html, algs) {
 }
 
 // ---- step 5: the bandaged guide sends the reader to the beginner 3x3 guide, steps 3 to 6, "every letter gets a w"
-const SECTIONS = ['middle', 'yellow-cross', 'corner-places', 'twist'], MARKS = ['case', 'at', 'shows', 'to', 'top', 'do', 'times'], MOVES = /^[UDLRFB]w?['2]?( [UDLRFB]w?['2]?)*$/;
+const SECTIONS = ['middle', 'yellow-cross', 'corner-places', 'twist'], MARKS = ['case', 'at', 'shows', 'to', 'top', 'do', 'times'], MOVES = /^([UDLRFB]w?|y)['2]?( ([UDLRFB]w?|y)['2]?)*$/;
 /** The moves of one text, in parts: "(R' D' R D) ×2" -> two parts of four moves */
 function written(text) {
   const m = /^\(([^)]*)\) ×(\d)$/.exec(text), moves = m ? m[1] : text;
@@ -81,7 +81,6 @@ function readThree(three, sections, words) {
     for (const [, tag, marks, text] of part.matchAll(/<(\w+)((?: data-\w+="[^"]*")+)>(.*?)<\/\1>/gs)) {
       const c = { section };
       for (const [, k, v] of marks.matchAll(/data-(\w+)="([^"]*)"/g)) { if (!MARKS.includes(k)) throw new Error(`the page has a new kind of mark: data-${k}`); c[k] = v; }
-      if (c.case === 'cross-turn') continue;                 // the beginner's way with y: the same edge stands there as cross-in too, without a turn
       const codes = [...text.matchAll(/<code>(.*?)<\/code>|\bswap\b/gs)].map(m => (m[1] ? written(plain(m[1])) : ['swap']));
       c.parts = c.do ? null : tag === 'code' || tag === 'pre' ? written(plain(text)) : codes.flat();
       cases.push(c);
@@ -116,8 +115,9 @@ export function readFive(html, three) {
   return { cases, words };
 }
 /** Step by step has one sequence for one job (Boaz, 2026-12-24 and 25): for the cross only the one of the line. It makes an L of a dot, a line of an L, the cross of a line.
- *  And a corner on top that is wrong is always taken down at the front right. */
+ *  A corner on top that is wrong is always taken down at the front right. And nothing is turned on the back (#102): an edge there with yellow on the side comes to the front with y first (the guide's "cross-turn", which only this way uses). */
 export function simple(cases) {
   const line = cases.find(c => c.case === 'cross-up' && c.top === 'UL UR');
-  return cases.filter(c => c.case !== 'corner-out' || c.at === 'UFR').map(c => (c.case === 'cross-up' && c.moves.length > 1 ? { ...c, moves: line.moves, parts: line.parts } : c));
+  const turned = c => c.case === 'cross-in' && cases.find(t => t.case === 'cross-turn' && t.at === c.at && t.shows === c.shows);
+  return cases.filter(c => c.case !== 'cross-turn' && (c.case !== 'corner-out' || c.at === 'UFR')).map(c => (turned(c) ? { ...turned(c), case: c.case } : c)).map(c => (c.case === 'cross-up' && c.moves.length > 1 ? { ...c, moves: line.moves, parts: line.parts } : c));
 }

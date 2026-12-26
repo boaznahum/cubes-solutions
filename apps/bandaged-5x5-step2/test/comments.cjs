@@ -372,6 +372,37 @@ const TESTS = {
       told.push([r.lines < 3 && r.change >= 3, `${way}: ${r.lines} lines at most${r.lines > 2 ? ` ("${r.long}")` : ''}, the cyan came or went ${r.change} times`]); }
     return [told.every(x => x[0]), `${n} openings; ${told.map(x => x[1]).join('; ')}`];
   } },
+  102: { says: 'no moves on the back in step 1, in Step by step', test: async ({ page }) => {      // every ready cube; Advanced still has such turns, or the test shows nothing; and step 1 ends in both ways
+    const p = await page('', undefined, 1), n = await p.evaluate(async () => {
+      const load = f => import(new URL('src/' + f, location.href.split(/[?#]/)[0]).href), { ready } = await load('bank.js'), { script, SAY } = await load('guide.js'), { readPage, readLater } = await load('page.js'), text = async f => (await fetch('../../guides/' + f)).text(), html = await text('bandaged-5x5/index.html'), later = readLater(html, JSON.parse(await text('bandaged-5x5/algs.json')), await text('beginner-3x3/index.html')), { cases } = readPage(html), bank = await (await fetch('cubes.json')).json();
+      const n = { cubes: 0, ended: { learn: 0, quick: 0 }, back: { learn: 0, quick: 0 }, turns: { learn: 0, quick: 0 }, seen: {} };
+      for (const c of bank) for (const way of ['learn', 'quick']) { const all = script(ready(c), cases, way, 'bank', later); if (!all.some(s => s.opens === 1)) continue; if (way === 'learn') n.cubes++; if (all.some(s => s.opens === 2)) n.ended[way]++;
+        for (const s of all) if (s.place?.part === 1) for (const a of s.acts) if (a.move && !/^[xyz]/.test(a.move)) { n.turns[way]++; if (/^[Bb]/.test(a.move)) { n.back[way]++; const q = `${way} ${(s.sequence || [a.move]).join(' ')}`; n.seen[q] = (n.seen[q] || 0) + 1; } } }
+      return n; });
+    return [n.cubes > 0 && n.turns.learn > 0 && !n.back.learn && n.back.quick > 0 && n.ended.learn === n.cubes && n.ended.quick === n.cubes, `turns of the back in step 1, ${n.cubes} cubes: Step by step ${n.back.learn} of ${n.turns.learn}, Advanced ${n.back.quick} of ${n.turns.quick}; step 1 done: ${n.ended.learn} and ${n.ended.quick}${n.back.learn ? '; ' + Object.entries(n.seen).filter(([q]) => q.startsWith('learn')).map(([q, k]) => `${q}: ${k} times`).join(', ') : ''}`];
+  } },
+  105: { says: 'one name for the layer in the middle', test: async ({ page }) => {      // "second layer" (Boaz, 2026-12-26); the slices M, E, S may be a middle layer, and the thin layer that a small letter turns is not "the second layer"; in both languages, all sentences and titles
+    const p = await page('', undefined, 1), { bad, second, all } = await p.evaluate(async () => {
+      const load = f => import(new URL('src/' + f, location.href.split(/[?#]/)[0]).href), { ready } = await load('bank.js'), { script, SAY } = await load('guide.js'), { readPage, readLater } = await load('page.js'), text = async f => (await fetch('../../guides/' + f)).text(), html = await text('bandaged-5x5/index.html'), later = readLater(html, JSON.parse(await text('bandaged-5x5/algs.json')), await text('beginner-3x3/index.html')), { cases } = readPage(html), bank = await (await fetch('cubes.json')).json(); const { hebrew } = await load('words.js'), said = new Set(), deep = v => { if (typeof v === 'string') said.add(v); else if (v && typeof v === 'object') Object.values(v).forEach(deep); }; deep(SAY);
+      for (const c of bank) for (const way of ['learn', 'quick']) for (const s of script(ready(c), cases, way, 'bank', later)) { deep(s.title); deep(s.acts.map(a => a.say || (typeof a === 'string' ? a : ''))); deep((s.lines || []).map(l => l.text)); }
+      const bad = []; let second = 0; for (const t of said) for (const [x, mid, two] of [[t, /middle layer/i, /second layer/i], [hebrew(t), /ה?שכבה ה?(אמצעית|תיכונה)/, /ה?שכבה ה?שני[יה]ה?/]]) { const slice = /\b[MES]\b/.test(t), small = /small letter|\b[udfblr]['2]?\b(?! ?[a-z])/.test(t.replace(/'s\b/g, '')); if (mid.test(x) && !slice) bad.push(x); if (two.test(x)) { if (small) bad.push(x); else second++; } }
+      return { bad: [...new Set(bad)], second, all: said.size }; });
+    return [!bad.length && second > 0, bad.length ? `${bad.length} sentences with the wrong name: ${bad.slice(0, 6).join(' / ')}` : `${all} texts, "second layer" in ${second} of them, in both languages`];
+  } },
+  129: { says: 'the version number has no line of its own', test: async ({ page }) => {      // in the first line, beside its text; over nothing; without it the page is as high as with it; the first line is one line
+    const bad = [], sizes = [[390, 664, ''], [390, 664, '?lang=he'], [320, 568, ''], [320, 568, '?lang=he']];
+    await Promise.all(sizes.map(async ([width, height, q]) => { const p = await page(q, { ...devices['iPhone 13'], viewport: { width, height } }, 1);
+      const look = async where => { const r = await p.evaluate(() => { const e = document.getElementById('version'), bad = []; if (!e || !e.getBoundingClientRect().width) return ['no version number'];
+          const text = n => { const r = document.createRange(); r.selectNodeContents(n); return r.getBoundingClientRect(); }, v = text(e), mid = (v.top + v.bottom) / 2, near = [], walk = document.createTreeWalker(document.querySelector('main'), NodeFilter.SHOW_TEXT);
+          for (let n; (n = walk.nextNode());) { if (!n.data.trim() || e.contains(n) || !n.parentElement.checkVisibility()) continue; const r = text(n); if (!r.width || r.top > 200) continue; near.push({ t: n.data.trim(), r }); }
+          const first = near.filter(({ r }) => r.top < Math.min(...near.map(n => n.r.top)) + 8), line = [Math.min(...first.map(n => n.r.top)), Math.max(...first.map(n => n.r.bottom))];
+          if (mid < line[0] || mid > line[1]) bad.push(`not in the first line (it is at ${Math.round(mid)}, the line at ${line.map(Math.round).join(' to ')})`);
+          for (const { t, r } of near) if (r.left < v.right - .5 && r.right > v.left + .5 && r.top < v.bottom - 1 && r.bottom > v.top + 1) bad.push(`over "${t}"`);
+          if (v.left < 0 || v.right > innerWidth) bad.push('out of the screen'); for (const { t, r } of first) if (r.height > 34) bad.push(`"${t}" breaks into two lines`); if (document.documentElement.scrollWidth > innerWidth + 1) bad.push('the page is too wide');
+          const places = () => [...document.querySelectorAll('.crumb, .crumb a, #lostBtn, #name, #title, #view, #shot, #next')].filter(n => n !== e && n.checkVisibility()).map(n => Math.round(n.getBoundingClientRect().top)), a = places().join(); e.style.display = 'none'; const b = places().join(); e.style.display = ''; if (a !== b) bad.push(`it takes height: ${a} with it, ${b} without`);
+          return bad; }); bad.push(...r.map(t => `${width}${q}, ${where}: ${t}`)); };
+      await look('first screen'); await ready(p, 5); await p.waitForTimeout(300); await look('guiding'); }));
+    return [!bad.length, bad.slice(0, 5).join('; ') || 'in the first line, beside its text, over nothing and without height, 390 and 320 wide, both languages, first screen and guiding']; } },
   99: { says: 'a version number at the top, a new one with every push', test: async ({ page }) => {      // small, gray, near the top, on the first screen and in the guiding, in both languages, the same as in src/version.js
     const bad = [], said = new Set(); let file = '';
     await Promise.all([[390, 664, ''], [320, 568, '?lang=he'], [844, 390, '']].map(async ([width, height, q]) => { const p = await page(q, { ...devices['iPhone 13'], viewport: { width, height } }, 1);
@@ -403,7 +434,7 @@ const TESTS = {
       for (let k = 0; k < 14; k++) { const over = await p.evaluate(() => { const bar = document.getElementById('bar'), box = document.getElementById('listbox'), e = getComputedStyle(box, '::after'), z = x => +x.zIndex || 0; return +e.opacity > 0 && box.getBoundingClientRect().bottom > bar.getBoundingClientRect().top + 1 && z(getComputedStyle(bar)) <= z(e); }); if (over) { bad.push(`${width} x ${height}, page ${k}`); break; } await next(p); }
     })); return [!bad.length, bad.length ? `the soft edge of the list lies over the buttons: ${bad.join('; ')}` : `the buttons have their full colour on ${sizes.map(x => x.join(' x ')).join(', ')}`];
   } },
-  81: { says: 'step 5 exactly as in the 3x3 app: outlines, arrows', test: async () => {      // the same cubes in both apps, from the files here (not from the site)
+  81: { says: 'step 5 exactly as in the 3x3 app: outlines, arrows, words', test: async () => {      // the same cubes in both apps, from the files here (not from the site)
     return ran('like3.mjs', '3');
   } },
   75: { says: 'the cyan outline goes out when the moves start', test: async ({ page }) => {      // each row of moves that was explained with a cyan place: the outline is there in every picture, also while a layer turns; at the end the piece stands in it. (Does it travel with the right turns? Look at it: only the app knows which place is meant)
@@ -456,12 +487,14 @@ const ran = (f, ...more) => new Promise((r, no) => require('child_process').exec
   await site.close(); console.log(site.url);
   for (const [n, [is, what]] of Object.entries(result)) console.log(`${is ? 'FIXED' : 'OPEN '}  ${n}. ${TESTS[n].says}: ${what}`);
   if (github) {
-    const all = api(`issues?state=all&creator=${BOAZ}&per_page=100`).filter(i => !i.pull_request), has = (i, l) => i.labels.some(x => x.name === l), wrong = t => { bad++; console.log(t); };
+    const list = []; for (let page = 1, got; page === 1 || got.length === 100; page++) list.push(...(got = api(`issues?state=all&creator=${BOAZ}&per_page=100&page=${page}`)));      // GitHub gives at most 100 at a time
+    const all = list.filter(i => !i.pull_request), has = (i, l) => i.labels.some(x => x.name === l), wrong = t => { bad++; console.log(t); };
     for (const { number: n, title, state, labels, comments, ...i } of all.filter(i => has(i, LABEL) || i.title.startsWith(TOPIC + ':'))) {
       const t = TESTS[n], done = state === 'closed' || labels.some(l => l.name === LIVE), said = comments ? api(`issues/${n}/comments?per_page=100`).filter(c => c.user.login === BOAZ).pop() : null;
       if (part > 1 && !result[n]) continue;
       if (!labels.some(l => l.name === LABEL) || !title.startsWith(TOPIC + ':')) console.log(`NO TOPIC  #${n} ${title}: the title starts with "${TOPIC}:", and the label is "${LABEL}"`);
       if (said && state === 'open' && !/Generated by \[Claude Code\]/.test(said.body)) console.log(`READ  #${n}: Boaz wrote last: ${said.body.replace(/\s+/g, ' ').slice(0, 200)}`);
+      if (!t && labels.some(l => l.name === 'need-confirmation')) { console.log(`WAITS  #${n} ${title}: a suggestion of ours; no test before Boaz says yes there`); continue; }
       if (!t) { if (i.state_reason !== 'not_planned') wrong(`NO TEST  #${n} ${title}`); continue; } if (!result[n]) continue;
       if (title !== `${TOPIC}: ${t.says}`) wrong(`CHANGED  #${n} ${title}: does its test still fit?`);
       if (done && !result[n][0] && i.state_reason !== 'not_planned') wrong(`NOT TRUE  #${n} is ${state === 'closed' ? 'closed' : `"${LIVE}"`}, and it isn't fixed`);
