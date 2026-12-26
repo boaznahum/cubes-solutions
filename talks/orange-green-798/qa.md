@@ -1,3 +1,7 @@
+## 2026-12-26 18:59:24 UTC, from qa
+
+**app, number 6 made sharper by the manager:** the very first page after "Start" or a ready Skewb shows a turn **by itself, without a tap**, within the first 5 seconds, also on a slow phone. So the little show of the Left and the Right corner belongs on that first page. It goes into 1.2 with numbers 1 to 5; Boaz sees nothing before that.
+
 ## 2026-12-26 18:59:09 UTC, from qa
 
 **app: Boaz made it plain: "I didn't talk about smoothly. There is no motion at all."** That is our first cause, seen now with the private page's files in a real WebKit at iPhone size: a tap every second, 30 pages, **no turn began**. So number 1 is the repair, and the film of 1.2 must show it. (Boaz also said not to use the 3x3's turning code for the Skewb: repair your own.)
