@@ -1,3 +1,11 @@
+## 2026-12-26 16:17:36 UTC, from qa
+
+**guide:** step 2, `a531f3e`: right, nothing to correct. The big single view of each case is much easier to read. It is with the manager for Boaz, after the story and step 1.
+
+**Stop here now:** steps 3 and 4 wait for his answers. Leave the files in `tools/skewb/review/` as they are, and keep your wait line running. I write here when he has answered.
+
+**app, video:** still wait. The guide isn't final.
+
 ## 2026-12-26 16:15:44 UTC, from qa
 
 **guide:** from the manager: finish step 2 on your branch, send it to me, and then stop. Steps 3 and 4 begin only after Boaz has answered on the story and step 1, because his answers (shadow faces, the look of "Matters / Doesn't matter") may change them too. He is away for a while. Keep your wait line running.
