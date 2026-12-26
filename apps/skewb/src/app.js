@@ -233,7 +233,7 @@ function free() { paused = false; release(); }
 /** Shows step i. One thing after the other: a sentence, then the turn it speaks of, then the next sentence. */
 async function go(i, done = 0, fast = false) {               // done: turns of this step that the reader has made already; fast: it runs to the next sub-step
   if (i !== at + 1 || done || fast) newText = true;                       // another place: the old sentences don't belong to it
-  inHand = through = false; free(); at = i; busy = true; moving = false; turned = done; hurry(fast); keep();
+  inHand = through = showing = false; free(); at = i; busy = true; moving = false; turned = done; hurry(fast); keep();
   const s = steps[i], mine = ++go.run, on = () => mine === go.run;
   const speak = async t => { while (true) { await gate; if (!on()) return false; if (rush) { $('subtitle').textContent = ''; newText = true; $('rolled').querySelectorAll('.old').forEach(e => e.remove()); return true; } if (through) { if ($('subtitle').textContent !== T(t)) voice.onSentence(t); return true; } const h = holds, ok = await voice.say([t]); if (!on()) return false; if (ok) return true; if (h === holds && !rush && !through) return false; } };
   const wait = async ms => { for (let t = 0; t < ms && !rush && !through; t += 50 * tempo()) { await gate; if (!on()) return false; await pause(50); } await gate; return on(); };
@@ -249,6 +249,11 @@ async function go(i, done = 0, fast = false) {               // done: turns of t
       const [said, there] = await Promise.all([speak(a.say), wait(PACE.firstWords).then(async ok => ok && (a.arrows && same(drawn, a.marks) || await drawing.fade(cube, drawn, a.marks, PACE.outline)) && (!a.arrows || drawing.grow(cube, a.marks, a.arrows, PACE.arrow)))]);
       if (!said || !there || !on()) return;
       drawn = a.marks;
+    } else if (a.show) {
+      showing = true; quiet(); if (through) drawing.rate = PACE.fast;
+      const show = async () => { for (const m of a.show) { if (rush) return true; await gate; if (!on() || !(await drawing.play(cube, [m], drawn))) return false; cube = cube.copy().turn(m); } return true; };      // it ends as it began
+      const [said, shown] = await Promise.all([speak(a.say), show()]); if (!said || !shown || !on()) return;
+      showing = false; if (through && !s.turn.length) { go(at + 1); return; }
     } else if (typeof a === 'string' || a.say) {
       if (a.arrows) drawing.grow(cube, drawn, a.arrows, a.move ? PACE.arrow / 2 : PACE.arrow);      // nobody waits for them; they stay until the first turn
       if (!(await speak(a.say || a))) return;
@@ -270,12 +275,12 @@ async function go(i, done = 0, fast = false) {               // done: turns of t
   if (!s.wait && !s.end) { await pause(PACE.nextPage / tempo()); if (on() && !busy) go(i + 1); }
 }
 go.run = 0;
-function halt() { go.run++; busy = moving = through = false; hurry(false); free(); voice.stop(); drawing.stop(); const s = steps[at]; turned = s.turn.length; paint(s); drawing.matters = matters(s) || null; drawing.arrows = []; drawing.show(s.after, s.marks); pauseIs('Repeat'); turnOf(true); }
+function halt() { go.run++; busy = moving = through = showing = false; hurry(false); free(); voice.stop(); drawing.stop(); const s = steps[at]; turned = s.turn.length; paint(s); drawing.matters = matters(s) || null; drawing.arrows = []; drawing.show(s.after, s.marks); pauseIs('Repeat'); turnOf(true); }
 /** Next, before the turns of this page are over: the talk ends at once, they are all played, and then the next page comes. So no turn is ever missed, however fast somebody taps. */
-let through = false;
+let through = false, showing = false;                                 // showing: the turns of the first page, which only show something
 $('next').onclick = () => {
   tapped = 0; if (at >= steps.length - 1) return;
-  if (!busy || turned >= steps[at].turn.length) { go(at + 1); return; }
+  if (!busy || !showing && turned >= steps[at].turn.length) { go(at + 1); return; }
   if (through) return;
   through = true; hurry(false); if (!moving) drawing.rate = PACE.fast; voice.stop(); if (paused) { pauseIs('Pause'); free(); }
 };

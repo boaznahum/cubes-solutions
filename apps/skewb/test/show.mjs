@@ -7,5 +7,5 @@ const { cases } = readPage(fs.readFileSync(new URL('../../../guides/skewb/index.
 const marks = l => l.map(m => `${m.colour} ${m.at}`).join(', ');
 for (const s of script(new Cube(SOLVED).turn(process.argv[3] || "R L' y R L side R' L y R L' R side L R'"), cases, way, { from: 'scramble' })) {
   console.log(`\n[${s.stage} ${s.round}${s.count === null ? '' : ` ${s.count}/4`}] ${s.title}${s.name ? ` · ${s.name}` : ''}${s.sum ? ` · ${s.sum}` : ''}${s.wait ? '' : ' (goes on)'}`);
-  for (const a of s.acts) console.log('  ', typeof a === 'string' ? a : a.rest && !a.say ? '(look)' : `${a.say}${a.marks ? ` {${marks(a.marks)}}` : ''}${a.move ? ` -> ${a.move}` : ''}`);
+  for (const a of s.acts) console.log('  ', typeof a === 'string' ? a : a.rest && !a.say ? '(look)' : `${a.say}${a.marks ? ` {${marks(a.marks)}}` : ''}${a.move ? ` -> ${a.move}` : ''}${a.show ? ` (shows ${a.show.join(' ')})` : ''}`);
 }

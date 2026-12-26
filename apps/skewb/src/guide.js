@@ -1,6 +1,7 @@
 // Turns the solution (engine.js) into steps for the reader. Every step: what is said, what to turn, what to see. It is data: tests read it too.
 // acts, in order: a sentence; {say, marks, rest}: these outlines fade in while it is said, rest: then time to look; {move, say, arrows}: first the
 // sentence, with an arrow, then the turn. An orange outline goes with its piece when the Skewb turns, a cyan one is a place and stays.
+// {say, show}: turns that only show something and end where they began; the reader doesn't do them, and they are not in `turn`.
 // Two ways. "beginner": with the reasons; the first time a row of moves comes, one move for each Next, after that flowing. "advanced": what to do.
 import { whole } from './cube.js';
 import { STEPS, next } from './engine.js';
@@ -26,6 +27,9 @@ export function holding(cube) {
   return best ?? down;
 }
 export const held = cube => cube.copy().turn(holding(cube));
+
+/** On the first page the Skewb moves by itself: the Left corner down and up again, then the Right one. */
+const SHOW = ['L', "L'", "R'", 'R'];
 
 /** All steps from this Skewb to the end. Each: {stage, round, count, cube (before the turn), after, turn: [moves], title, acts, before, marks (the outlines at its start and its end), wait, ...}
  *  open: {stage, intro}: begin in this stage, with or without its first words (the reader changed the way). */
@@ -60,7 +64,7 @@ export function script(start, rules, way, { from = 'photos', open = null } = {})
 
   if (!open) {
     const over = cube.solved(), todo = undone(cube), done = way === 'advanced' && !over ? STEPS[STEPS.indexOf(todo) - 1] : null;
-    step({ title: { bank: 'The Skewb you chose', scramble: 'The scrambled Skewb' }[from] || 'Your Skewb', acts: over ? [SAY.cube[from], SAY.ready] : [SAY.cube[from], { rest: true }, SAY.facing(NAMES[see('D', 'D')], NAMES[see('F', 'F')]), ...(done ? [SAY.from[done]] : []), ...why(SAY.plan, SAY.two), SAY.start], end: over });
+    step({ title: { bank: 'The Skewb you chose', scramble: 'The scrambled Skewb' }[from] || 'Your Skewb', acts: over ? [SAY.cube[from], SAY.ready] : [SAY.cube[from], { say: SAY.two, show: SHOW }, SAY.facing(NAMES[see('D', 'D')], NAMES[see('F', 'F')]), ...(done ? [SAY.from[done]] : []), ...why(SAY.plan), SAY.start], end: over });
     if (over) return steps;
   }
   const ready = open || slow ? 0 : STEPS.indexOf(undone(cube));      // the steps that the first words have spoken of already

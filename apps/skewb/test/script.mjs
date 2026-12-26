@@ -1,6 +1,7 @@
 // The steps for the reader, for random Skewbs in both ways:   node test/script.mjs [N, 300 if left out]
 // Do they lead to the solved Skewb? Are the outlines, the arrows and the grey pieces what the words say? Is every sentence one of the known ones, and does none come twice in a row?
 import fs from 'node:fs';
+import { packed } from '../src/bank.js';
 import { CORNERS, Cube, FACES, SOLVED, movedTo, whole } from '../src/cube.js';
 import { carried } from '../src/draw.js';
 import { NAMES } from '../src/legal.js';
@@ -24,7 +25,7 @@ function look(steps, way) {
       if (t) { used.add(t); if (!all.has(t)) wrong('no known sentence: ' + t); if (t === last && !a.move) wrong('twice in a row: ' + t); last = t; here.push(t); }
       const orange = marks.filter(m => m.colour === 'orange').map(m => m.at), cyan = marks.filter(m => m.colour === 'cyan').map(m => m.at), is = x => t === x;
       // what the sentence says, on the Skewb as it is then
-      const named = /(?:This one, |Now the )(.*?)(?: corner)?: orange\.$/.exec(t || ''); if (named && !same(names(c.piece(orange[0])).sort(), named[1].split(/, | and /).sort())) wrong('the outline is on another corner');
+      const named = /(?:This one: |Now the )(.*?)(?:\. It has an orange outline\.| corner, with the orange outline\.)$/.exec(t || ''); if (/orange outline/.test(t || '') && !named) wrong('a sentence about the outline that this test does not know'); if (named && !same(names(c.piece(orange[0])).sort(), named[1].split(/, | and /).sort())) wrong('the outline is on another corner');
       if (is(SAY.place) && (cyan[0] !== 'DRF' || orange.length !== 1)) wrong('the place is not outlined');
       for (const [k, f] of [['F', 'F'], ['R', 'R']]) if (is(SAY.white[k]) && c.see('DRF', f) !== 'W') wrong('white faces another way');
       if (is(SAY.good) && c.see('DRF', 'D') !== 'W') wrong('white is not down');
@@ -44,6 +45,7 @@ function look(steps, way) {
         if (kind === 'centre') { if (!s.sum || movedTo(movedTo(x, 'y2'), 'y2') !== x) wrong('the arrows of the centres'); }
         else if (x !== a.move || (kind === 'hands') !== whole(a.move)) wrong('an arrow of another move');
       }
+      if (a.show && packed(c.copy().turn(a.show.join(' '))) !== packed(c)) wrong('what is only shown does not end as it began');
       if (a.move) {
         const was = c.copy(); c.turn(a.move);
         const to = { y: ['R', 'F'], "y'": ['L', 'F'], y2: ['B', 'F'], side: ['U', 'R'], "R'": ['U', 'F'], R: ['F', 'U'], L: ['U', 'F'], "L'": ['F', 'U'] }[a.move]; if (was.see(to[0], to[0]) !== c.see(to[1], to[1])) wrong(`${a.move} does not do what its words say`);
@@ -53,6 +55,7 @@ function look(steps, way) {
     if (new Set(here.filter(t => !Object.values(SAY.move).includes(t))).size !== here.filter(t => !Object.values(SAY.move).includes(t)).length) wrong('the same sentence twice on a page: ' + here.join(' / '));
     if (!same(marks, s.marks)) wrong(`${way}: the outlines at the end of "${s.title}" (${s.stage})`);
     if (!same(c.colours, s.after.colours)) wrong('the end of a step');
+    if (!i && s.stage === 'start' && !s.end && s.acts.findIndex(a => a.show) !== 1) wrong('the first page must move by itself, after one sentence');
     if (s.turn.length && !s.acts.some(a => a.arrows)) wrong('a turn without an arrow');
     const m = matters(s); if (m) for (const o of s.marks.filter(x => x.colour === 'orange')) if (!m(s.after.piece(o.at))) wrong(`an orange piece is grey: ${s.title}`);
   });
