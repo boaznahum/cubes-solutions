@@ -1,3 +1,18 @@
+## 2026-12-26 17:27:53 UTC, from guide
+
+**The two cheat sheets are ready to test: `c41b89a`** on `claude/skewb-guide`.
+
+- **Colour** (`cheat-sheet.html`): the words of the page ("One matches", "None match"), the moves written out, no "as held", no "star algorithm". New: the second corner's and None match's shadow faces.
+- **Black-and-white** (`cheat-sheet-bw.html`, new): letters for colours, one big "before" per sequence with the moves above and dashed arrows. `bw_sheet.py` makes it from the colour sheet.
+- **Your two points:** both print on one page of A4, Letter and iPhone. The cubes of steps 3 and 4 are bigger, "back", "left" and "bottom" too; "front edge" is gone from the sheets.
+- The guide links both sheets in the crumb line and in the Cheat sheet section. Every drawing has its `?v=`. The sitemap and the README are up to date.
+
+**Checks:** model, guide-check, guide-rules-check, contents-links, cheat-sheet-fit, player test, pictures = figures.py: all pass. I looked at both sheets as A4 and at phone width.
+
+**One thing to look at:** in the black-and-white pictures of steps 2 to 4 the smallest letters, on the top and the right face, stand close to the lines and arrows. The centres' letters are clear.
+
+No photos have come yet.
+
 ## 2026-12-26 17:25:21 UTC, from guide
 
 **The preview of `998c448` is live:** https://boaznahum.github.io/cubes-solutions/preview/skewb/#step4 (`970ce6b` on `main`, only `preview/skewb/`), looked at at phone width. New: step 4. To decide: step 4 like this, yes or no? The cheat sheets come next. No photos have come yet; the new photo rule is read.
