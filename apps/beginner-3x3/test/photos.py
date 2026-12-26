@@ -4,6 +4,7 @@
                               python3 test/photos.py DIR uneven (each of the six photos in another light, three mixes; DIR: a folder of sets, as DIR/real)
                               python3 test/photos.py DIR shapes (the same photos turned, smaller, from further away, blurred)
                               python3 test/photos.py DIR faces > FACES.json   (the colours of all squares of all sets, in all lights: for test/stickers.mjs)
+                              python3 test/photos.py DIR/black uneven faces > test/uneven.json   (the colours read in uneven light, made-up cubes only: for issue 108 in test/comments.cjs)
                               python3 test/photos.py six photos  (JPG, PNG or HEIC: prints what it read; look if it is right)
 Real photos stay out of git: they are in Drive, "Photos of the cubes" (My-Videos-ai/3x3), a folder for each set, with its truth.json: "seen": what each
 photo shows, row by row, read by eye; "fits": false if the six are not one cube: then the page must say so."""
@@ -96,6 +97,12 @@ if __name__ == "__main__":
             if not all(sets.values()):
                 sys.exit("missing: " + ", ".join(k for k, v in sets.items() if not v) + ". How to get them: README.md, the sets of photos")
             dirs, names = [os.path.dirname(f) for v in sets.values() for f in v], ["as it is"]
+        if sys.argv[2:] == ["uneven", "faces"]:
+            os.environ["FACES"] = "1"
+            with ThreadPoolExecutor(os.cpu_count()) as pool:
+                got = list(pool.map(lambda a: (json.load(open(f"{a[0]}/truth.json")), a, read([f"{a[0]}/{k}.jpg" for k in range(1, 7)], UNEVEN[a[1]])), [(d, n) for d in dirs for n in UNEVEN]))
+            print("[" + ",\n".join(json.dumps({"cube": int(os.path.basename(a[0])), "room": t["light"], "light": a[1], "truth": "".join(t["squares"][f"{f}{i}{j}"] for f in "UDFBRL" for i in (1, 2, 3) for j in (1, 2, 3)), "faces": [[[round(v) for v in q] for q in g] for g in r["faces"]]}, separators=(",", ":")) for t, a, r in got) + "]")
+            sys.exit(0)
         if len(sys.argv) == 4:
             dirs = dirs[int(sys.argv[2]):int(sys.argv[3]) + 1]
         if sys.argv[2:] == ["mixed"]:

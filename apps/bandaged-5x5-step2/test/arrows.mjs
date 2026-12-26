@@ -49,7 +49,8 @@ function check(spoil) {
       if (s.sequence && !s.at && s.place?.part === 5) { rows[5] = (rows[5] || 0) + 1; const rest = []; for (let k = i, n = 0; all[k]?.sequence && (k === i || n > 0 || all[k].more); k++) { if (n <= 0) n = all[k].sequence.length; n -= all[k].turn.length; rest.push(...all[k].turn); } step5(s, rest, t => no(`${where(s)}: ${t}`)); }
       if (s.sequence && !s.at && s.place?.part !== 4 && s.place?.part !== 5) {
         const from = s.tiles || (s.tile ? [s.tile] : (s.before || []).filter(m => m.colour === 'orange' && !m.only).map(m => m.place)), of = id => pieceOf(id.split(' ')[0]).slice().sort().join(), go = (s.place.id === 'twist' ? [] : from).filter(p => of(s.sequence.reduce(moved, p)) !== of(p)).map(of).sort().join('|');
-        const has = s.acts.flatMap(a => (a.arrows || []).filter(l => l[0] === 'tile').map(l => of(l[1]))).sort().join('|'); if (has !== go) no(`${where(s)}: arrows from ${has || 'nowhere'}, not from ${go || 'nowhere'}`); if (go) rows[s.place?.part || 2] = (rows[s.place?.part || 2] || 0) + 1;
+        const has = s.acts.flatMap(a => (a.arrows || []).filter(l => l[0] === 'tile').map(l => of(l[1]))).sort().join('|'); const whole = /^y/.test(s.sequence[0]) && s.sequence.length === 1;      // the whole cube turns: the arrow of the turn, not of the piece
+        if (whole ? !s.acts.some(a => a.arrows?.some(l => l[0] === 'turn' && l[1] === s.sequence[0])) : has !== go) no(`${where(s)}: arrows from ${has || 'nowhere'}, not from ${go || 'nowhere'}`); if (go) rows[s.place?.part || 2] = (rows[s.place?.part || 2] || 0) + 1;
       }
       let at = s.tiles?.[0] || s.marks.find(m => m.colour === 'orange')?.place;
       for (const [k, a] of s.acts.entries()) {

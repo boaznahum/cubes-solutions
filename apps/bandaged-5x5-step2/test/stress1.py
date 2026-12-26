@@ -1,6 +1,6 @@
 """The stress test of step 1: the app's own solution (src/engine1.js) against the guide's model of the cube.
 The solution gets only the two pages' cases and the colours that a reader sees. The model turns the cube, and after EVERY answer a referee checks:
-no blocked turn; only the turns that the guide allows (every letter with a w, and y); what was done stays done; and the case did what the page says.
+no blocked turn; only the turns that the guide allows (every letter with a w, and y; step by step none on the back); what was done stays done; and the case did what the page says.
 At the end the yellow layer must be done, on top, and match the centres. It fails too when no case fits, or after 60 answers in one part (a circle).
     python3 test/stress1.py SEED N [OUT.txt]      # N full scrambles, half of them step by step, half advanced
     python3 test/stress1.py broken                # is the test strict? Spoils the cases in several ways: each must be found
@@ -105,7 +105,7 @@ def solve(bot, name, st, way):
                 end = f"{stage}: no case fits"
                 break
             seq = [*hit.get("before", []), *hit["moves"], *hit.get("after", [])]
-            good = {"hold": r"y['2]?", "set": r"Dw['2]?", "case": r"[UDLRFB]w['2]?"}[hit["do"]]
+            good = {"hold": r"y['2]?", "set": r"Dw['2]?", "case": r"([UDLRF]w|y)['2]?" if way == "learn" else r"[UDLRFB]w['2]?"}[hit["do"]]      # step by step: nothing on the back (#102)
             if not seq or not all(re.fullmatch(good, m) for m in seq):
                 end = f"{stage}: a turn that the guide doesn't have: {' '.join(seq)}"
                 break

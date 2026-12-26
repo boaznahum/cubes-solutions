@@ -16,7 +16,7 @@
   <p class="credit"><strong>Sources.</strong> The method is the one in the solver <a href="https://github.com/boaznahum/cubesolve">cubesolve</a> (its beginner layer-by-layer solver), with simpler moves for the white cross. Notation as in cubesolve's credits: <a href="https://ruwix.com/the-rubiks-cube/notation/advanced">Ruwix: notation</a> and <a href="https://alg.cubing.net/?alg=mx">alg.cubing.net</a>.</p>
   <p class="lead">Six steps, layer by layer. The first two build the white layer with white on top. Then you turn the cube over and do the rest with yellow on top. Each case has a picture: before on the left, after on the right.</p>
   <figure>
-    <picture><source media="(min-width: 700px), print" srcset="img/steps-wide.svg?v=1222a"><img src="img/steps.svg?v=1222a" alt="Five cubes, one per goal: 1 a white cross on top; 2 the whole white layer; 3 the cube turned over, the bottom two layers done; 4 a yellow cross on top; 5 and 6 the yellow corners: solved"></picture>
+    <picture><source media="(min-width: 700px), print" srcset="img/steps-wide.svg?v=1226b"><img src="img/steps.svg?v=1226b" alt="Five cubes, one per goal: 1 a white cross on top; 2 the whole white layer; 3 the cube turned over, the bottom two layers done; 4 a yellow cross on top; 5 and 6 the yellow corners: solved"></picture>
     <figcaption>The goals. Grey pieces don't matter yet.</figcaption>
   </figure>
 
@@ -29,7 +29,7 @@
     <li><a href="#notation">Notation</a></li>
     <li><a href="#cross">Step 1: white cross</a></li>
     <li><a href="#corners">Step 2: white corners</a></li>
-    <li><a href="#middle">Step 3: middle layer</a></li>
+    <li><a href="#middle">Step 3: second layer</a></li>
     <li><a href="#yellow-cross">Step 4: yellow cross</a>
       <ol>
         <li><a href="#yellow-cross-4a-yellow-up-on">4a. Yellow up on the edges</a></li>
@@ -82,7 +82,7 @@
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <p>Find the edge, and look where its white side faces:</p>
-  <p><strong>In the middle layer, in front, white on the side.</strong> One turn: <code data-case="cross-in" data-at="FR" data-shows="white R">F'</code> from the right, <code data-case="cross-in" data-at="FL" data-shows="white L">F</code> from the left.</p>
+  <p><strong>In the second layer, in front, white on the side.</strong> One turn: <code data-case="cross-in" data-at="FR" data-shows="white R">F'</code> from the right, <code data-case="cross-in" data-at="FL" data-shows="white L">F</code> from the left.</p>
   <figure>
     <div class="pair">
       <img src="img/cross-side-1.svg?v=1225a" alt="The white-blue edge, outlined in orange, at the front right with blue in front and white on the right side. After F' it is in place on top">
@@ -90,7 +90,7 @@
     </div>
     <figcaption>Its other colour already matches the front: <code>F'</code> or <code>F</code>.</figcaption>
   </figure>
-  <p><strong>In the middle layer, in front, white in front.</strong> From the right: <code data-case="cross-in" data-at="FR" data-shows="white F">U' R U</code>. From the left: <code data-case="cross-in" data-at="FL" data-shows="white F">U L' U'</code>.</p>
+  <p><strong>In the second layer, in front, white in front.</strong> From the right: <code data-case="cross-in" data-at="FR" data-shows="white F">U' R U</code>. From the left: <code data-case="cross-in" data-at="FL" data-shows="white F">U L' U'</code>.</p>
   <figure>
     <div class="pair">
       <img src="img/cross-front-1.svg?v=1225a" alt="The white-blue edge at the front right with white in front. After U' R U it is in place on top">
@@ -99,7 +99,7 @@
     <figcaption>The top turns towards the edge first, and back at the end.</figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
-  <p><strong>In the middle layer, at the back.</strong> On the back right:</p>
+  <p><strong>In the second layer, at the back.</strong> On the back right:</p>
   <ul>
     <li>White at the back: <code data-case="cross-in" data-at="BR" data-shows="white B">U' R' U</code>.</li>
     <li>White on the side: turn the whole cube first, so that the edge comes to the front. <span data-case="cross-turn" data-at="BR" data-shows="white R"><code>y</code> (the right face comes to the front), <code>U2 R U2</code>, and turn the cube back: <code>y'</code></span>.</li>
@@ -177,9 +177,9 @@
   </figure>
 
   <p class="back"><a href="#contents">↑ Contents</a></p>
-  <h2 id="middle">Step 3: middle layer</h2>
+  <h2 id="middle">Step 3: second layer</h2>
   <p><strong>Goal: the bottom two layers done, with yellow on top.</strong></p>
-  <p>Turn the cube over (<code>x2</code>): white goes down, yellow comes up. Now place the four middle-layer edges, the ones with no yellow.</p>
+  <p>Turn the cube over (<code>x2</code>): white goes down, yellow comes up. Now place the four second-layer edges, the ones with no yellow.</p>
   <ol>
     <li>Find such an edge in the top layer. Look at its side colour (not the one on top). Turn the cube (<code>y</code>) so that colour's centre is in front.</li>
     <li>Turn <code>U</code> until the edge sits above that centre: its front colour matches.</li>
@@ -192,7 +192,7 @@
     </div>
     <figcaption>The orange edge goes from the top front down into its slot. Grey pieces can be anything.</figcaption>
   </figure>
-  <p>If no edge on top is free of yellow, a middle edge is stuck in a wrong slot (or flipped in its own). Turn the cube so that slot is at the front right, and do <code data-case="middle-out" data-at="FR">U R U' R' U' F' U F</code>. That lifts it to the top. Then place it as above.</p>
+  <p>If no edge on top is free of yellow, a second-layer edge is stuck in a wrong slot (or flipped in its own). Turn the cube so that slot is at the front right, and do <code data-case="middle-out" data-at="FR">U R U' R' U' F' U F</code>. That lifts it to the top. Then place it as above.</p>
 
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <h2 id="yellow-cross">Step 4: yellow cross</h2>
@@ -268,7 +268,7 @@
     <figcaption><code>(R' D' R D) ×2</code> means <code>R' D' R D R' D' R D</code>. It turns only the front right corner of the top layer.</figcaption>
   </figure>
   <figure>
-    <img src="img/twist-mess.svg?v=1222a" alt="A cube after one (R' D' R D) x2: the top layer is fine but some pieces in the middle and bottom layers are out of place, outlined">
+    <img src="img/twist-mess.svg?v=1222a" alt="A cube after one (R' D' R D) x2: the top layer is fine but some pieces in the second and bottom layers are out of place, outlined">
     <figcaption>Between corners, the bottom two layers look broken. That's expected: keep going. They come back after the last corner.</figcaption>
   </figure>
 
