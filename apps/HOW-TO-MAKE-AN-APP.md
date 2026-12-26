@@ -92,7 +92,7 @@ Boaz, 2026-12-25: one common page "with all features", instructions, "issues his
 | A cube drawn as in the realistic pictures, with floating hidden faces (#78) | yes | yes |
 | **The voice** | | |
 | A recorded voice for every sentence, never the phone's own; a sentence without a clip is only a subtitle | yes | yes |
-| **Voice off: the text rolls from the bottom up,** the newest sentence dark, the older ones pale, always in the same place; the reader can scroll back; Next and ">>" work at any moment; slow, normal, fast for the reader (#94, #95, #96; how: section 5, "Without the voice") | #95 | #96 |
+| **Voice off: the text rolls from the bottom up,** the newest sentence dark, the older ones pale, always in the same place; the reader can scroll back; Next and ">>" work at any moment; slow, normal, fast for the reader (#94, #95, #96; how: section 5, "Without the voice") | yes | #96 |
 | The speaker at the top right: off at once, the step goes on with the text; the choice holds for every cube and the next visit (#8, #13) | yes | yes |
 | Off also while "The voice is loading …" (#21) | yes | yes |
 | **Behind it** | | |
