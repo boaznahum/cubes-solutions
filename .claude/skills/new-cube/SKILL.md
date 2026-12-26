@@ -67,4 +67,6 @@ One that is silent for 10 minutes: look at it with `get_session`, write to it on
 
 ## A test with a cube that doesn't exist
 
-NAME is "Test cube", SLUG `test-cube`. The same steps, but: no labels, no issues, nothing on `main`; `WORK` is only what the test asks for; every order to the hardware session says TEST and is one small picture. At the end `archive_session` for the four, their role files and branches stay until Boaz has seen the result.
+NAME is "Test cube", SLUG `test-cube`. The same steps, but: no labels, no issues, nothing on `main`; `WORK` is only what the test asks for; every order to the hardware session says TEST and is one small picture. A talk is read by all in it: what one session must not know goes in a direct message.
+
+At the end, in this order: Boaz has seen the result; "the test is over" in both talks; the hardware session answers that its files, the ones in Drive and its queue lines are gone; `archive_session` for the four; then delete their branches, their role files, the talk and their files in `white-white-324`. Then tell Boaz the names of the sessions they can delete: only Boaz can.

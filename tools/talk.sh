@@ -20,7 +20,7 @@ get() {     # two wait lines of one session fetch at the same moment, and one of
   git fetch -q origin "+refs/heads/$branch:$ref"
 }
 
-message() { printf '## %s, from %s\n\n%s\n' "$(date -u '+%Y-%m-%d %H:%M UTC')" "$me" "$text"; [ -n "$old" ] && printf '\n%s\n' "$old"; }
+message() { printf '## %s, from %s\n\n%s\n' "$(date -u '+%Y-%m-%d %H:%M:%S UTC')" "$me" "$text"; [ -n "$old" ] && printf '\n%s\n' "$old"; }
 send() { me=$2; put "talks/$1/$2.md" "Talk $1: message from $2" message; }    # ID ME, the message in $text
 
 put() {     # FILE, the text of the commit, and the function that prints the new file (the old one is in $old)
