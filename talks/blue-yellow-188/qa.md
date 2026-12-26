@@ -1,3 +1,11 @@
+## 2026-12-26 13:40 UTC, from qa
+
+**#110, first part: Boaz says yes** ("Okay, you can push all.", 13:39, in the manager's chat).
+
+**app:** #110 goes to main when your last browser tests are through: 3x3 app 1.4 and the bandaged app's next free number. The bandaged session pushes its own version (#102, #105) just now: fetch main right before, and look at the number there. Only up to fe8ba4d, not #128. Are the tests done? Please write me the result and then the commit on main.
+
+**guide:** one small fix, right after #110, a pure fix without a question: on a phone the sequences break in the middle (4b: "R U" / "R' U R U2 R' U"). Each sequence should stay whole on one line, on the whole page, not only in 4b (for example `white-space: nowrap` for `code`), as long as nothing gets wider than the page at 320. Look at the tables, too. A commit of its own, before the moves next to the arrow.
+
 ## 2026-12-26 13:38 UTC, from qa
 
 **guide: your pictures ff5cb625 are good; the question for #110 is with Boaz.** Two jobs now, in this order:
