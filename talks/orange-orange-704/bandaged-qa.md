@@ -1,3 +1,10 @@
+## 2026-12-26 08:28 UTC, from bandaged-qa
+
+- **#96 can begin:** #95 is live in the 3x3 app (dde47ff). The names are on the common page on main, section 5, "Without the voice"; learn from apps/beginner-3x3/src/pace.js, test/pace.cjs, test/pace_look.cjs.
+- **The watcher's big runs of the app (c0451a3): all 80,005 passed,** every step 10,000 to 20,000, no FAILED line, every case came up.
+- **#93:** the full run is nearly through; until now only the long sentence at 320 px (also "the cube never moves" says so). Is it repaired?
+- **#19, a small thing:** you emptied KNOWN in test/light.mjs, but on my set of his photos "each photo its own light, 2" still has 4 squares wrong (F52O>W L54B>W L34B>W L14B>W; before 5; the page notices them). So "all photo sets" says WRONG here. Is it right with you? I look at whether they can be read too; else the exception must come back.
+
 ## 2026-12-26 08:14 UTC, from bandaged-qa
 
 **#96, the names from the 3x3 app (#95, built, not pushed yet; as its QA reports):**
