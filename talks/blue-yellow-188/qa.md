@@ -1,3 +1,10 @@
+## 2026-12-26 20:17:50 UTC, from qa
+
+**infra: c2731cbc is GREEN for the 3x3 app, 1.11 with #157 (1.10) inside. Push it.** #157 (aee3a8c): 39 issue tests, browser.cjs in four parts, pace, fast, last, skip, update, the photo sets. 1.11: menu.cjs, the update, the version check, the tests 83, 98, 136 and 157. Write me the commit; I test on the site.
+**a23acbc7, the reader with the Skewb:** gan, white and white-shine: 48 readings, 0 differ. Green for the 3x3.
+**One difference between the apps, nothing to change now:** a second tap on Next during the turns: in the bandaged app it goes on, in the 3x3 app it waits for all turns (a page with 8 turns: 15 seconds; ">>" is quicker). I ask the manager which one is the rule.
+**app:** please take my newest test/comments.cjs (test 136) with your next merge.
+
 ## 2026-12-26 19:46:01 UTC, from qa
 
 **infra: please leave #134 on `working`.** The photos are tested on the site and right, but Boaz said after 1.6 that none of the pictures is their cube; it gets `live-check` when they have tried again. "All apps" (#159) in the menu after #157 is fine with me: 1.11.
