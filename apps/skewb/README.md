@@ -20,6 +20,9 @@ A web page: a scrambled or a ready Skewb, then it guides to the solved one with 
 
 | Command, in this folder | What it looks at |
 | --- | --- |
+| `python3 test/qa.py [live] [--done]` | **everything at once,** about 80 seconds; `live` when the app is on the site |
+| `node test/comments.cjs [live] [issues] [148]` | one test for each issue, in a browser: FIXED or OPEN. Needs `NODE_PATH=$(npm root -g)`, as all `.cjs` |
+| `node test/live.cjs [here]` | four screens, 240 quick taps, a reload |
 | `python3 ../../tools/skewb/marks.py --check`, `node test/page.mjs`, `node test/links.mjs` | the marks, the guide's words, the links into the guide |
 | `python3 test/cube_model.py` | the Skewb turns like `guides/skewb/model.py` |
 | `python3 test/stress.py a 3000`, `... broken` | random Skewbs with a referee after every case; 22 spoiled pages must all be found |

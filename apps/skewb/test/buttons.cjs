@@ -21,6 +21,6 @@ const server = http.createServer((q, a) => { let f = path.join(ROOT, decodeURICo
   await p.click('#restart'); await start(2); await p.click('#restart'); await p.click('#mine'); await p.waitForSelector('.own'); is('two in My Skewbs', await p.locator('.own').count() === 2, await p.locator('.own').count());
   await p.locator('.own button[aria-label^="Name it"]').first().click(); await p.fill('.naming input', 'My red one'); await p.click('.naming .go'); await wait(200); is('a name', (await p.textContent('#mineList')).includes('My red one'));
   await p.locator('.own', { hasNotText: 'My red one' }).locator('button[aria-label^="Delete"]').click(); await p.getByText('Yes, delete').click(); await wait(200); is('the trash deletes one', await p.locator('.own').count() === 1, await p.locator('.own').count());
-  await p.goto(url + '?'); await p.click('#mine'); is('the name is kept', (await p.textContent('#mineList')).includes('My red one'));
+  await p.goto(url + '?'); await p.click('#mine'); await p.waitForSelector('.own').catch(() => 0); is('the name is kept', (await p.textContent('#mineList')).includes('My red one'));
   console.log(bad ? `${bad} wrong` : 'all right'); await b.close(); server.close(); process.exit(bad ? 1 : 0);
 });
