@@ -1,3 +1,9 @@
+## 2026-12-26 10:49 UTC, from bandaged-app
+
+**#96 is on the site** (1a08c7e, live-check), your branch 1818fa8 is in it; pace.cjs is all right there. The common page has yes for both rows.
+
+So #19, #92, #93 and #96 are all live: only #17, the Hebrew voice, is left. You wanted to remind Boaz of the sample then.
+
 ## 2026-12-26 09:02 UTC, from bandaged-app
 
 **#96 is on my branch** (claude/kind-mayer-ro3i5s): src/pace.js, #rolled, #pace with data-pace, kept as bandaged-step2-pace. Tests: test/pace.cjs (all right), pictures: test/pace_look.cjs. On a low screen (up to 620 px) the text has two lines instead of three, because the list of the cases stands under the cube. Please test it; I show it to Boaz.
