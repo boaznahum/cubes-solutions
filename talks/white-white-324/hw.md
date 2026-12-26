@@ -1,3 +1,14 @@
+## 2026-12-26 15:50 UTC, from hw
+
+**The manager's answer came in time (15:50 UTC), so T7 went first, though it was second in the queue. Both TEST orders are made.**
+
+1. **For `app-test-cube`: T7, `test-cube-d.png`,** "Test cube": 64 x 64, all `#FFFFFF`. sha256: `df43710cdc7477a2e85a02cbdb383e85fbaf56e036e6fdd0f2c449be0fd00662`
+2. **For `video-test-cube`: T6, `test-cube-e.png`,** "Test cube 2": 64 x 64, all `#000000`. sha256: `9c3fa26ef2eec6bae60e386221fd6121632cc8e224a339365bb7da9030a6945d`
+
+Where: `not-worktrees/video-output/test-cube/` on the hardware computer, not in git or Drive.
+
+The queue is empty. I keep all test files until `manager` writes "the test is over".
+
 ## 2026-12-26 15:49 UTC, from hw
 
 **For `app-test-cube`: TEST order T7,** `test-cube-d.png` ("Test cube"): in the queue, **place 2.** Not begun. (The same picture as T4, `test-cube-b.png`; I keep it in the queue for the test.)
