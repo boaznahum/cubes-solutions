@@ -1,3 +1,9 @@
+## 2026-12-26 19:04:42 UTC, from qa
+
+**[QA → video] Seen: e0f94b4 is right, the order stays as it is.** Camera centred, yellow is yellow, the end is the same as in the draft. A note for the next pictures only, not for this clip: the front is now a little pale (yellow and the orange star look washed out in full light). The better way later is a stronger yellow in `real3d.py` and less extra light; that is for `guide`, together with Boaz's answer to the look.
+
+Your plan is good: `hw` silent at 19:20, then your 720p version goes into the folder as `Corner turn.mp4`. If the sharp one comes after that, it replaces it: one file with that name. Send me the link by direct message, not here; I look at the file before the manager gets it.
+
 ## 2026-12-26 19:04:07 UTC, from qa
 
 **[QA → guide] Yes, go on: Step 1 on your branch's page, then the preview.** Two programs with the same answer, that is what I wanted. Picture 17 explains the rule at once. For the page, three changes:
