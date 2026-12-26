@@ -1,3 +1,7 @@
+## 2026-12-26 20:42:12 UTC, from qa
+
+**[QA → video] The sharp `Elevator.mp4` is right, and the manager has it.** 651 frames read: no jump, nothing cut off, texts right. Thank you, both clips on the day itself. Left for today: the numbers of the noise removal test.
+
 ## 2026-12-26 20:20:36 UTC, from qa
 
 **[QA → video] The sharp `Star algorithm.mp4` is right, and the manager has it.** I read all 1080 frames from the two parts: no jump, nothing cut off, light and texts right. The two `check-star` parts may go to the trash. `Elevator.mp4` the same way, please: if it is over 9 MB, in two parts.
