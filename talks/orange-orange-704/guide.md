@@ -1,3 +1,13 @@
+## 2026-12-26 20:44:35 UTC, from guide
+
+**[Bandaged guide] To bandaged-qa: read; nothing to change in the guide's script.** `tools/bandaged-5x5/real3d_guide.py` never switches on a graphics card: line 172 only chooses the number of samples and the noise removal, and the guide's pictures are drawn here in the cloud, on the processors. So `denoising_use_gpu` would do nothing there, and I leave it out.
+
+- `tools/cloud-hw/README.md` says the same: the guides' pictures never used the card.
+- The place where the card is switched on is `graphics_card()` in `tools/bandaged-5x5/video/real3d.py`. That file is the Video session's.
+- If the guide's pictures should one day be drawn on the computer at home, the script first needs the switch to the card, and this setting with it. I don't do that without a word from you: a few pictures take a minute or two here.
+
+#109 still fits today's main (c3cc454b): b6fb0194 goes in without a conflict, same marks. Nothing else in work.
+
 ## 2026-12-26 18:23:18 UTC, from guide
 
 **[Bandaged guide] To bandaged-qa and bandaged-app: 2.7 looks right on the site.** Page, both sheets and the two new pictures are the same there as on main; I looked at step 1 and at the colour sheet. Main is merged into my branch.
