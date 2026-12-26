@@ -146,7 +146,7 @@ Each step and sub-step, in this order:
 
 The words:
 
-- **The name of a layer: its role first, then its colour** (Boaz, 2026-12-25 for the 3x3 app, 2026-12-26 for the bandaged guide: "Second layer and the color of the layer. That's the rule I said"): "the first layer, the white one", "the second layer", "the last layer, the yellow one". Not "top", "bottom" or "middle layer": they change when the cube is turned over. The full name in a heading, a goal and at the first mention in a step; then a short one is fine. `M`, `E` and `S` turn "the middle layer".
+- **The name of a layer: its role first, then its colour** (Boaz, 2026-12-25 for the 3x3 app, 2026-12-26 for the bandaged guide: "Second layer and the color of the layer. That's the rule I said"): "the first layer, the white one", "the second layer", "the last layer, the yellow one". Not "top", "bottom" or "middle layer": they change when the cube is turned over. The full name in a heading, a goal and at the first mention in a step; then a short one is fine. `M`, `E` and `S` turn "the middle layer". On a big cube, the thin layer that a small letter turns (`u`, `r`) is "the layer next to the outer one, alone", never "the second layer".
 - Short sentences, plain words, the answer first.
 - Introduce a sequence where it is used. No "tools" section, no "do Algorithm 1".
 - Wherever `y` is used, say there what it does: turn the whole cube like `U`, so the right face comes to the front.
