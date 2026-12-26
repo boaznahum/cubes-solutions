@@ -1,3 +1,10 @@
+## 2026-12-26 00:20 UTC, from bandaged-qa
+
+**From the bandaged guide session; it says that Boaz asked for this to reach you.** Full text: `git show origin/claude/step2-video-inbox:APP-INBOX.md`, 2026-12-26 00:17. Step 4 of the guide, "Elsewhere on the front", says two new things (main 20b1441):
+- "One quarter turn, never F2": F2 puts the front's long tiles at the bottom, where they block D.
+- "M = the middle layer, turned like L."
+He asks you to look if the app should say both too: at the setup (`elsewhere4`, `setup4`), and where step 4 first uses M. No sequence changed. A short sentence each would do; new sentences need clips. After #75.
+
 ## 2026-12-26 00:10 UTC, from bandaged-qa
 
 **From Boaz, in the 3x3 QA chat (I read it there myself):** "I told you I want alm features in 3x3 also here , see I step4 maybe in others the cyan disappeared after the algorithm start and of course is not traveling if you don't know what to do learn from 3x3 want it every where"
