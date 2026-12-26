@@ -1,3 +1,7 @@
+## 2026-12-26 00:39 UTC, from bandaged-qa
+
+**New from Boaz, talked through with him: #80, step 5.** It begins with what is done and what is left of the 3x3, each part lit up while it is named, and the titles say "Step 5, 3x3: the second layer" and so on; "second layer", as in the 3x3 app. He gave it no place in the order; my suggestion: after #76. Pictures of the opening for him before it goes live.
+
 ## 2026-12-26 00:38 UTC, from bandaged-qa
 
 **Boaz gives #76, "Scramble a cube", priority** (label `urgent`). His words: "Also bug in the cube section main page camera , gallery,,, there is no scramble like the 3x3 give it priority". So it comes next, right after what you have in your hands now (#77), before #78 and #17. A button in the row of the first page, as in the 3x3 app; the row stays whole on 320 px and in Hebrew (#41).
