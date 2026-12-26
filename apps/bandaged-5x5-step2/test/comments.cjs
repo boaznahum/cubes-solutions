@@ -389,6 +389,22 @@ const TESTS = {
       return { bad: [...new Set(bad)], second, all: said.size }; });
     return [!bad.length && second > 0, bad.length ? `${bad.length} sentences with the wrong name: ${bad.slice(0, 6).join(' / ')}` : `${all} texts, "second layer" in ${second} of them, in both languages`];
   } },
+  137: { says: "a menu at the top left: the guide, release notes, about", test: async ({ page }) => {      // the three lines are there, in both languages, on three screens; the newest note is this version, each note one line; the guiding waits while the menu is open, voice on and off, and goes on after it
+    const wrong = [], view = (width, height) => ({ ...devices['iPhone 13'], viewport: { width, height }, deviceScaleFactor: 1 }), step = p => p.evaluate(() => { const k = JSON.parse(localStorage['bandaged-step2']); return `${k.at}/${k.done || 0}`; }), now = p => p.evaluate(() => document.getElementById('subtitle').textContent.trim());
+    await Promise.all([[390, 664, 0, 1], [320, 568, 1, 0], [320, 568, 0, 0], [844, 390, 0, 1]].map(async ([w, h, he, voice]) => {
+      const at = `${w}x${h}${he ? ' Hebrew' : ''}, voice ${voice ? 'on' : 'off'}: `, p = await page('', view(w, h), 1); if (!(await p.$('#menuBtn'))) return wrong.push(at + 'no menu');
+      if (he) { await p.click('.crumb .lang'); await p.waitForTimeout(400); } await ready(p, 5); if (!voice) await p.click('#sound'); await p.waitForTimeout(500);
+      const v = (await p.textContent('#version')).trim(); await p.click('#menuBtn'); await p.waitForTimeout(1200); const was = [await step(p), await now(p)], cube = () => p.evaluate(() => document.getElementById('cube').toDataURL()), pic = await cube(); await p.waitForTimeout(9000);      // the sentence that was begun may end
+      const is = [await step(p), await now(p)]; if (is[0] !== was[0] || is[1] !== was[1]) wrong.push(`${at}the guiding goes on behind the open menu: ${was.join(' "')}" then ${is.join(' "')}"`); else if (await cube() !== pic) wrong.push(at + 'the cube moves behind the open menu');
+      const rows = await p.$$eval('#menu .m-row span', l => l.map(e => e.textContent)); if (rows.length !== 3) wrong.push(`${at}${rows.length} lines: ${rows}`); await p.click('#menu [data-part=notes]');
+      const notes = await p.$$eval('#menu li', l => l.map(e => [e.querySelector('b').textContent, e.querySelector('span').textContent, Math.round(e.getBoundingClientRect().height / parseFloat(getComputedStyle(e).lineHeight)), e.scrollWidth > e.clientWidth + 1])); if (!notes.length || !v.includes(notes[0][0])) wrong.push(`${at}the newest note is ${notes[0]}, the app is ${v}`); for (const n of notes) if (n[2] !== 1 || n[3]) wrong.push(`${at}"${n[1]}" is not one line`); if (he && notes.some(n => !/[א-ת]/.test(n[1]))) wrong.push(at + 'a note is not Hebrew');
+      if (!(await p.getAttribute('#menu a.m-row', 'href')).includes('guides/bandaged-5x5')) wrong.push(at + 'the guide is another one');
+      await p.click('#menuBtn'); await p.waitForTimeout(300); if (await p.$('#menu')) wrong.push(at + 'the cross does not close it'); const shut = await step(p); if (shut.split('/')[0] !== was[0].split('/')[0]) wrong.push(`${at}another step after closing: ${was[0]} then ${shut}`);
+      for (let k = 0, s; k < 100; k++) { s = [await step(p), await now(p)]; if (s[0] !== was[0] || s[1] !== was[1]) break; await p.waitForTimeout(150); if (k === 99) wrong.push(at + 'it does not go on after the menu is closed'); }
+      if (p.errors.length) wrong.push(at + p.errors[0]);
+    }));
+    return [!wrong.length, wrong.slice(0, 5).join('; ') || 'three lines, both languages, three screens; the guiding waits while it is open and goes on after it, voice on and off'];
+  } },
   158: { says: 'voice off, a tap on Next must not hide the turn', test: async ({ page }) => {      // a reader who taps Next before the turn has come sees the cube jump from picture to picture (Boaz saw it in the Skewb app)
     const run = async wait => {
       const p = await page('', { ...devices['iPhone 13'], deviceScaleFactor: 1 }, 1); await ready(p, 5); await p.click('#sound');
