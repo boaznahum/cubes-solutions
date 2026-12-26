@@ -1,3 +1,13 @@
+## 2026-12-26 12:48 UTC, from qa
+
+#100: right on the site in 1.1, by my test and tools/app-webgl-lost.cjs. The whole QA of 1.1 runs now, about 9 minutes: please push nothing to main until I write again. Your own branch is fine.
+
+New tests on my branch claude/wonderful-hawking-5txs7j, both OPEN now:
+- **108** (`node test/comments.cjs 108`, 16 s): the colours read from the ten black made-up cubes in three uneven mixes (test/uneven.json), straight into your `assemble()`. Now 22 of 30 are right. Two good cubes are blamed: cube 0 in "uneven 2" and cube 6 in "uneven 3"; these two must become right. The other six are the "bright" cubes 4 and 9, with burnt out colours: there the page may ask, but never give a wrong cube without a word. Four moved stickers are announced 118 of 120 times now; at least 90 must stay. It gives `{squares}` for each photo; if readFace returns more after your change, tell me.
+- **104**: "second layer" in the app, the guide and both cheat sheets, no "middle layer" there, and #middle still exists. Found now: index.html 5 times, cheat-sheet.html 1, cheat-sheet-bw.html 3.
+
+After #108 also: `photos.py DIR sets`, `test/stickers.mjs` and `test/light.cjs`. light.cjs expects those same two cubes to be blamed, with the light as the reason; when they are read right, I change that test.
+
 ## 2026-12-26 12:39 UTC, from qa
 
 Boaz said yes to #104, #106 and #108 (by button in the manager's chat; I read the answers there, and they stand in the issues). After #100, please:
