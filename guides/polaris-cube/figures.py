@@ -282,7 +282,8 @@ def round_arrow(im, centre, frm, to, ink=(194, 37, 92), stop=16):
             (tip[0] + nx * k * 0.75, tip[1] + ny * k * 0.75)]
     rim = (255, 255, 255, 255)
     d.line(pts, fill=rim, width=lw + 8, joint="curve")
-    d.polygon(head, fill=rim, outline=rim, width=8)
+    gx, gy = sum(x for x, _ in head) / 3, sum(y for _, y in head) / 3
+    d.polygon([(gx + (x - gx) * 1.45, gy + (y - gy) * 1.45) for x, y in head], fill=rim)   # the head's rim
     r0 = lw * 0.9                                                   # a dot where it starts: the middle of white
     d.ellipse([pts[0][0] - r0 - 4, pts[0][1] - r0 - 4, pts[0][0] + r0 + 4, pts[0][1] + r0 + 4], fill=rim)
     d.line(pts, fill=ink, width=lw, joint="curve")
@@ -337,9 +338,8 @@ def step1_order():
 
     (a, ca), (b, cb) = panel(held), panel(run("dlf", held))
     assert ca == cb
-    # the result: the next corner in its place at the bottom front right, looked at straight (the corner done is
-    # in colour too, at the left)
-    c = clear_render(held, at="DRF", top="U", zoom=0.25, only=("DLF", "DRF"))
+    # the result: the next corner in its place at the bottom front right, looked at straight
+    c = clear_render(held, at="DRF", top="U", zoom=0.25, only=("DRF",))
     assert {WHITE, ca} <= set(round_anticlockwise(held, corner("DRF")))
     box = [min(v) if i < 2 else max(v) for i, v in
            enumerate(zip(*(im.getchannel("A").getbbox() for im in (a, b, c))))]
