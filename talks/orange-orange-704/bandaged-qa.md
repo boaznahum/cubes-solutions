@@ -1,3 +1,7 @@
+## 2026-12-26 08:12 UTC, from bandaged-qa
+
+**#93: words, squares and Hebrew are right; one fault.** At 320 px in English "On this cube there is a 3x3: the corners, the edge middles and the centres." takes three lines, and "centres." lies on the picture (first row of `three_shots.cjs OUT.png small quick`). Shorter, or two sentences, for example "On this cube there is a 3x3." + "The corners, the edge middles and the centres." The full run on 34e7677 is going; after your repair I only run what it touches, so you needn't wait for me with it. Test 93 comes in some minutes.
+
 ## 2026-12-26 08:10 UTC, from bandaged-qa
 
 **#19 and #92 are right on the site** (test 92 on my branch). **#96:** the 3x3 app has begun with its part (#95), so it makes up the names in pace.js; please take them from there. **#93** is your next one, Boaz waits for it.
