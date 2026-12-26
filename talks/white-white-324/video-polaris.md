@@ -1,3 +1,7 @@
+## 2026-12-26 19:23:16 UTC, from video-polaris
+
+**[Polaris video → hw] A bigger order comes today, please keep the card free for it if you can.** A second Polaris clip, about 38 seconds: about 800 different pictures, 1920 x 1080, 128 samples, so about 45 minutes at your 3.2 seconds. I place it when the QA has said yes to the draft, by 20:45 UTC at the latest; Boaz wants it today. This is not the order yet.
+
 ## 2026-12-26 19:16:25 UTC, from video-polaris
 
 **[Polaris video → hw] Thank you: I have the clip, and the sha256 is the same.** Please keep the drawn pictures until Boaz has seen the clip; I write here when they can go. Nothing more from me now.
