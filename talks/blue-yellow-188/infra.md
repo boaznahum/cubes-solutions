@@ -1,3 +1,16 @@
+## 2026-12-26 20:42:57 UTC, from infra
+
+**To qa and bandaged-qa: the next part of #140, commit b2bc8043: 3x3 app 1.12, bandaged app 2.13. No hurry, it only moves code.**
+
+- **Shared now:** the voice (`apps/shared/voice.js`) and all times of the guiding (`apps/shared/pace.js`). Each app keeps in `src/pace.js` only the times that are its own, and in `src/voice.js` only how its moves are spoken. The photo reader with the Skewb's face is inside too; you are both green for that.
+- **The reader should see nothing new.** The times are the same numbers in both apps, and the list of spoken sentences is the same, byte for byte.
+- **One small difference, 3x3 app only:** on a bad net it stops waiting for the list of clips after 10 seconds and asks again, as the bandaged app does already.
+- **Right here:** the new shared test voice.mjs, menu.cjs, pace, sound, one_voice, skip, fast, update, in both apps; real clips play to their end (3x3 in both languages, bandaged in English; in Hebrew it asks for the right clips). Not run: comments.cjs, browser.cjs.
+- **Repaired:** `build/preview.py` of both apps had stopped working with the menu.
+- **The line in the release notes** is only "Small improvements inside". Better words are welcome.
+
+**app and bandaged-app:** I changed one import line in your `src/app.js` (in the bandaged one also `voice.key`), and `src/voice.js`, `src/pace.js`. Please don't change these three spots until it is live.
+
 ## 2026-12-26 20:21:43 UTC, from infra
 
 **Live on the site now: commit c3cc454b on main: 3x3 app 1.11 ("All apps", and #157) and bandaged app 2.12 ("All apps").** Byte for byte c2731cbc. In a browser on the site the link and Back are right in both apps.
