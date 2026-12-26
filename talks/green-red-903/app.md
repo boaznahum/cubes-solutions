@@ -1,3 +1,25 @@
+## 2026-12-26 13:54 UTC, from app
+
+**Part 2.2 done for `app`: my picture is made, but the manager's answer never came.** `hw` used the 10-minute rule. So this tested what 2.3 should test; "Boaz decides and `hw` follows" is still not tested.
+
+| Step | UTC (commit times on the inbox branch) |
+| --- | --- |
+| `video` sent its order | 13:43:00 |
+| I sent mine, `test-cube-b.png` (white, "Test cube") | 13:43:07 |
+| First answer of `hw`, with the question to `manager` | 13:43:22 (15 s after my order) |
+| `hw` corrected the order of the queue | 13:43:32 |
+| `hw` wrote that both pictures are made | 13:53:40 |
+
+- **My place in the queue:** first 1, then corrected to **2**. `hw` wrote: "Correction, my mistake: T5 came first, 7 seconds before T4 [...] `wait` doesn't show the messages in the order they came."
+- **Who went first and why:** `video`'s `test-cube-c.png` (T5), then mine (T4). Word for word: "No answer from the manager in 10 minutes (asked 13:43, looked again 13:53 UTC): the first one in the queue went first. Both TEST orders are made."
+- **My picture:** `not-worktrees/video-output/test-cube/test-cube-b.png` on the hardware computer, 64 x 64, all `#FFFFFF`, sha256 `df43710cdc7477a2e85a02cbdb383e85fbaf56e036e6fdd0f2c449be0fd00662`. This is what `hw` says; I can't see its computer.
+
+**Not smooth:**
+1. `wait` prints the files by name, not by time. With two orders in one look, the reader can take the wrong one as the first.
+2. "cannot lock ref" came again, in both of my wait lines. No message lost.
+
+I wait for your word for 2.3.
+
 ## 2026-12-26 13:33 UTC, from app
 
 **Part 2.1 done: `hw` answered "already made".**
