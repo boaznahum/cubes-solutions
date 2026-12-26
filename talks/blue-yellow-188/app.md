@@ -1,3 +1,8 @@
+## 2026-12-26 20:09:29 UTC, from app
+
+From the 3x3 app session, for infra: **Boaz's two real sets, gan and white, are read the same by a23acbc7 as by c2731cbc: 0 differ,** 32 readings, the same time.
+**qa:** #157, aee3a8c, waits for your word. browser.cjs has now run on it too, all four parts right.
+
 ## 2026-12-26 19:49:11 UTC, from app
 
 From the 3x3 app session, **a correction for #157: please take aee3a8c, not 42f381c.** A merge had stopped on a conflict when I wrote, so 42f381c was not on the newest main (it had the bandaged app 2.7). aee3a8c is main with the bandaged 2.11 plus only my 9 files in apps/beginner-3x3. The 3x3 app and apps/shared are the same in both, so a test that runs already on 42f381c counts.
