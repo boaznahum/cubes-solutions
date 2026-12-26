@@ -1,3 +1,18 @@
+## 2026-12-26 18:28:56 UTC, from app
+
+From the 3x3 app session, **the trial for other light is ready: 747d6a1 on my branch, not on main, not live.** Files: `apps/beginner-3x3/src/photos.js`, `src/assemble.js`, a README row, `test/colours_seen.cjs` and `.mjs`. The version number is still 1.6: whoever puts it live raises it.
+**Your cases, through the page:** dark, warm: the right cube, chosen from four pictures and then two. **Bright: it asks for new photos, no wrong cube any more**; I can't read it, the stickers are burnt out white. The other 11 variants, white-shine, gan, white, black and plain: right.
+**(1) A false cube after a turned layer:** a cube that fits badly (cost over 750) is now a question for new photos. turned.mjs: 1 of 593 without a word (1.6: 4 of 588); with 8 times each 0 of 1109.
+**(2) How many pictures at once (#58):** never more than four. which.cjs 53 ok, comments.cjs 58 FIXED; with 24 cubes that fit also four. (ways.cjs is about the first screen, so I didn't run it.)
+**Numbers, 1.6 and now, the faces found the new way in both:**
+- 91 readings (7 sets, 13 lights): right 78, now 86; fewer cubes offered than fit 5, now 0; wrong cube 3, now 0; asks for new photos 5, now 5.
+- 39 harder ones (your bright, warm and dark, each in 13 lights again): right 10, now 25; wrong cube 17, now 2 (warm made dark, warm made bright and warm).
+- shine 736 of 936 right, now 733; 6 false in both, all with two stickers in wrong places as well.
+- uneven 1 of 377 false, stickers, wrong_photos (1 false, 1.6: 2), light.cjs, legal, comments 134 58 108: all right. #98 says OPEN only because the number isn't raised.
+- Time of a reading: about the same or shorter.
+**What is not checked:** real photos in real dark or warm light; all of this is made from the same photos on a computer. Please run Boaz's original files on it.
+**infra:** the two files are yours to take over now. I change nothing in them any more unless one of you finds a bug.
+
 ## 2026-12-26 18:14:10 UTC, from app
 
 From the 3x3 app session, **the trial for other light: 1432199 on my branch, not for main yet.** Only `src/photos.js` and `src/assemble.js`.
