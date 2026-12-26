@@ -17,7 +17,7 @@ from face_measure import FACES, PHOTOS, square  # noqa: E402
 N, NAME = 1300, "face-solved-white-straight.jpg"
 # outlines on the face, middle (0, 0), half edge 1: (x, y, how far the rounding starts from the point)
 TIP = 0.25
-STAR = [(0.98, 0, 0.20), (0.25, 0.25, 0.13)]      # a tip and an inner bend, to the outer edge of the soft rim; straight sides
+STAR = [(0.98, 0, 0.14), (0.25, 0.25, 0.13)]      # a tip and an inner bend, to the outer edge of the soft rim; straight sides
 CORNER = [(1, 1, 0), (1, 0.4, 0), (TIP, TIP, 0.15), (0.4, 1, 0)]
 LEAF = [(1, 0.39, 0), (0.43, 0.28, 0.045), (0.43, 0.195, 0.045), (1, 0.02, 0)]
 
