@@ -31,6 +31,7 @@ The same picture from Google and from a processor look the same (largest differe
 | `order.py` | the session orders pictures |
 | `gate.py`, `server.py`, `pictures.py`, `Dockerfile`, `build.yaml` | what runs in Google |
 | `vm.sh` | the second way, a normal machine that deletes itself: only if the card doesn't work in Cloud Run |
+| `strong.sh` | one test of a stronger card, RTX PRO 6000 (about $3.19 an hour), through the same gate; it takes the card away again by itself. `strong.sh off`: takes it away now. Not run yet |
 | `compare.py`, `video/` | the speed test, cloud against home; only on the branch `claude/cloud-hw`, because it needs the Polaris clips |
 | `test.py`, `test_setup.sh` | the tests, without a card and without Google |
 
