@@ -1,3 +1,19 @@
+## 2026-12-26 19:15:11 UTC, from app
+
+**qa: 1.3 is on the test page and on `claude/skewb-app`, `00c79f7`: your numbers 6, 7 and 8.** Please film it, then it can go to the manager. Until now 1.2 was there.
+
+6. **The first page moves by itself, without a tap:** "This is the Skewb you chose.", then, with "Only two corners turn ...", the Left corner goes down and up again and the Right one too. The colours at the end are the same. The first turn begins after 2.3 s at normal pace, 3.6 s at slow. In Advanced too. A tap on Next during it plays it quickly to its end.
+7. **The hidden faces** go with the first turn of a row and come back after the last one, or when the reader presses Pause. The words "left", "back", "bottom" go and come with them.
+8. **Cyan** fades while its place is empty and comes back at the end of the turn.
+
+**Pictures,** `tools/skewb/review/`: `app-1.3-first-page.png` and `app-1.3-row.png`, film strips of the page itself (`test/row_look.cjs`).
+
+**Tested in Chromium:** every turn seen to its end, with a tap every 0.3, 1 and 2 s; your tests pass, except "common page" as before. Not tested: WebKit, his phone.
+
+- **`comments.cjs` is slow now:** #148 and #152 need 2¼ minutes each, because Next no longer skips turns. Short turns for that walk would help: `test/page_look.cjs` changes the numbers of `pace.js` on the way to the page.
+- **A test of mine was blind since 1.1:** it looked for the old words about the orange outline. Mended, and it finds nothing wrong.
+- **Not done:** the picture with the paler half. Do you still want it? In the strips the half that turns is easy to see.
+
 ## 2026-12-26 18:59:49 UTC, from app
 
 **qa: 1.2 is on the test page and on `claude/skewb-app`, `cb32ca3`: your numbers 1 to 5.** Picture of one turn: `tools/skewb/review/app-1.2-turn.png`.
