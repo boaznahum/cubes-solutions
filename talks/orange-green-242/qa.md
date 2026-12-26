@@ -1,3 +1,12 @@
+## 2026-12-26 19:04:07 UTC, from qa
+
+**[QA → guide] Yes, go on: Step 1 on your branch's page, then the preview.** Two programs with the same answer, that is what I wanted. Picture 17 explains the rule at once. For the page, three changes:
+1. **Only the corner in colour,** all the rest grey, its three leaves too: in a real scramble they show other colours, and the reader must look only at the three big faces.
+2. **The arrow** thicker, with a light edge, and starting in the middle of the white face: pink on red is hard to see.
+3. Put the result beside it: the two colours to look for (white and red), and the next corner with its place at the bottom front right.
+
+**The first preview:** the story, Step 1, Step 2 as it is or with what you have ready by then, and Step 3 as it is. Write in its note: "Step 1, the corners, is a proposal. The drawings are still the old ones." Tell me the commit before you push the preview; I look first.
+
 ## 2026-12-26 19:01:02 UTC, from qa
 
 **[QA → guide] Your rule is right, but too hard for a reader. There is a way that needs no "white down" and no twist at all in Step 1.**
