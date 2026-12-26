@@ -401,6 +401,7 @@ const TESTS = {
       if (!(await p.getAttribute('#menu a.m-row', 'href')).includes('guides/bandaged-5x5')) wrong.push(at + 'the guide is another one');
       await p.click('#menuBtn'); await p.waitForTimeout(300); if (await p.$('#menu')) wrong.push(at + 'the cross does not close it'); const shut = await step(p); if (shut.split('/')[0] !== was[0].split('/')[0]) wrong.push(`${at}another step after closing: ${was[0]} then ${shut}`);
       for (let k = 0, s; k < 100; k++) { s = [await step(p), await now(p)]; if (s[0] !== was[0] || s[1] !== was[1]) break; await p.waitForTimeout(150); if (k === 99) wrong.push(at + 'it does not go on after the menu is closed'); }
+      if (await p.isEnabled('#pause') && /Pause|השהיה|עצירה|הפסקה/.test(await p.textContent('#pause'))) { await p.click('#pause'); const word = await p.textContent('#pause'), i = await step(p); await p.click('#menuBtn'); await p.waitForTimeout(300); await p.click('#menuBtn'); await p.waitForTimeout(2500); if (await p.textContent('#pause') !== word || await step(p) !== i) wrong.push(at + 'the reader had pressed Pause, and closing the menu goes on'); } else wrong.push(at + 'the test could not press Pause');
       if (p.errors.length) wrong.push(at + p.errors[0]);
     }));
     return [!wrong.length, wrong.slice(0, 5).join('; ') || 'three lines, both languages, three screens; the guiding waits while it is open and goes on after it, voice on and off'];
@@ -419,7 +420,7 @@ const TESTS = {
     const got = await Promise.all([run(250), run(900)]);
     return [got.every(([hidden, all,, e]) => !hidden && all > 3 && !e), got.map(([hidden, all, pages], i) => `Next ${[.25, .9][i]} s after a page begins: ${hidden} of ${all} turns not seen on ${pages} pages`).join('; ')];
   } },
-  144: { says: "a layer's role first, then its colour", test: async ({ page }) => {      // "the first layer, the yellow one" (Boaz, #1, #123): in all sentences and titles, and in the page's own messages; both languages. A place ("the top two layers", what Uw turns) is no name
+  144: { says: "say the role of a layer first, then its colour", test: async ({ page }) => {      // "the first layer, the yellow one" (Boaz, #1, #123): in all sentences and titles, and in the page's own messages; both languages. A place ("the top two layers", what Uw turns) is no name
     const p = await page('', undefined, 1), { bad, good, all } = await p.evaluate(async () => {
       const base = location.href.split(/[?#]/)[0], load = f => import(new URL('src/' + f, base).href), { ready } = await load('bank.js'), { script, SAY } = await load('guide.js'), { readPage, readLater } = await load('page.js'), text = async f => (await fetch('../../guides/' + f)).text(), html = await text('bandaged-5x5/index.html'), later = readLater(html, JSON.parse(await text('bandaged-5x5/algs.json')), await text('beginner-3x3/index.html')), { cases } = readPage(html), bank = await (await fetch('cubes.json')).json(), { hebrew } = await load('words.js');
       const said = new Set(), deep = v => { if (typeof v === 'string') said.add(v); else if (v && typeof v === 'object') Object.values(v).forEach(deep); }; deep(SAY);
@@ -430,7 +431,7 @@ const TESTS = {
       return { bad: [...new Set(bad)], good, all: said.size }; });
     return [!bad.length && good > 0, bad.length ? `${bad.length} texts name a layer by its colour or its place alone: ${bad.slice(0, 14).join(' / ')}` : `${all} sentences and the page's messages: role first in ${good} of them, in both languages`];
   } },
-  129: { says: 'the version number has no line of its own', test: async ({ page }) => {      // in the first line, beside its text; over nothing; without it the page is as high as with it; the first line is one line
+  129: { says: "the version number without a line of its own", test: async ({ page }) => {      // in the first line, beside its text; over nothing; without it the page is as high as with it; the first line is one line
     const bad = [], sizes = [[390, 664, ''], [390, 664, '?lang=he'], [320, 568, ''], [320, 568, '?lang=he']];
     await Promise.all(sizes.map(async ([width, height, q]) => { const p = await page(q, { ...devices['iPhone 13'], viewport: { width, height } }, 1);
       const look = async where => { const r = await p.evaluate(() => { const e = document.getElementById('version'), bad = []; if (!e || !e.getBoundingClientRect().width) return ['no version number'];
