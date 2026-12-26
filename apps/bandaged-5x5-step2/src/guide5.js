@@ -12,13 +12,18 @@ export const SAY5 = {
   nine: 'Now only nine squares of each face matter.',
   which: 'They are the corners, the edge middles and the centre.',
   pale: "The pale squares don't matter now. They just turn along.",
+  // the opening: what is done of the 3x3 and what is left, each part lit up while it is said (#80)
+  first5: 'The first layer is done: the yellow one.',
+  second5: { left: 'Still to do: the second layer, four edges.', done: 'The second layer is done too.' },
+  cross5: { left: 'Still to do: the last layer, the white one. First its cross.', done: 'The white cross is done too.' },
+  corners5: { left: 'And then its corners.', only: 'Still to do: the white corners.' },
   like: 'We solve it like a 3x3, and every turn takes two layers.',
   z2: 'Turn the whole cube over, z2: like a steering wheel.',
   white: 'White is on top now.',
-  stage: { middle: 'First the middle layer.', up: 'Now a white cross on top.', sides: 'Now the side colours of the white cross.', places: 'Now the white corners go to their places.', twist: 'Now we turn the white corners.' },
+  stage: { middle: 'Now the second layer.', up: 'Now a white cross on top.', sides: 'Now the side colours of the white cross.', places: 'Now the white corners go to their places.', twist: 'Now we turn the white corners.' },
   aim: { middle: 'Four edges go between the side centres: the ones with no white.', sides: 'The goal: each edge of the cross also fits the centre below it.', places: 'The goal: each corner is between the centres of its three colours.', twist: 'The goal: every corner shows white on top.' },
   turned: 'It may still be turned.',
-  already: { middle: 'The middle layer is done already.', up: 'The white cross is there already.', sides: 'The side colours fit already.', places: 'The corners are in their places already.', twist: 'The corners are right already.' },
+  already: { middle: 'The second layer is done already.', up: 'The white cross is there already.', sides: 'The side colours fit already.', places: 'The corners are in their places already.', twist: 'The corners are right already.' },
   some: n => `${NUMBER[n]} in place already.`,
   // the middle layer
   seek: 'We look for an edge on top with no white.',
@@ -60,7 +65,7 @@ export const SAY5 = {
   faces: 'Every corner shows white on top. Turn Uw until the faces fit.',
   odd: "These corners and edges don't fit together. Press Put the colours right.",
 };
-const NAME = { middle: 'The middle layer', up: 'The white cross', sides: 'The side colours', places: 'Corners to their places', twist: 'Turn the corners' };
+const NAME = { middle: 'The second layer', up: 'The white cross', sides: 'The side colours', places: 'Corners to their places', twist: 'Turn the corners' };
 const eyes = cube => (at, face) => cube.colours[spot(at, face)], after = (at, moves) => moves.reduce(moved, at);
 
 /** Is the big 3x3 solved, with any side on top? */
@@ -71,10 +76,13 @@ function fitsTogether(start, rules) {
   for (const stage of STAGES) for (let n = 0, mine = null; ; n++) { const hit = ask(stage, rules, eyes(cube), mine); if (hit.do === 'done') break; if (hit.do === 'none' || n > 60) return false; mine = hit.piece; cube.turn(hit.moves.join(' ')); }
   return solved5(cube);
 }
+/** The parts of the 3x3, by the faces that a place is on (the colours of their centres): the place lights up, whatever stands there. */
+const LIT = { first: f => f.includes('Y'), second: f => f.length === 2 && !f.includes('Y') && !f.includes('W'), cross: f => f.length < 3 && f.includes('W'), corners: f => f.length === 3 && f.includes('W') };
 /** Is this square pale in a step with `pale`? */
 export function isPale(cube, id, pale) {
   if (!pale) return false;
   if (!big(id)) return true;
+  if (pale.startsWith('lit-')) return !LIT[pale.slice(4)](pieceOf(id).map(x => cube.colours[x[0] + '33']));
   if (/1$/.test(pale)) { const p = pieceOf(id); return p.length > 1 && !(p.length === (pale === 'cross1' ? 2 : 3) && p.some(x => cube.colours[x] === 'Y') || pale === 'corners1' && p.some(x => cube.colours[x] === 'Y')); }      // step 1: guide1.js
   const piece = pieceOf(id), white = piece.some(x => cube.colours[x] === 'W');
   if (piece.length === 1 || pale === 'all' || !white) return false;
@@ -105,8 +113,12 @@ export function part5({ cube, step: add, next, slow, later, known }) {
   }
 
   next();
-  step({ title: 'Step 5', acts: [SAY34.part[5], S.nine, S.which, ...why(S.pale)] });
+  step({ title: 'Step 5', acts: [SAY34.part[5], S.nine, ...(slow() ? [S.which, S.pale] : [])] });
   if (!fitsTogether(cube, rules())) { step({ title: 'Some squares are not right', acts: [S.odd], lines: [{ ok: false, text: 'Put the colours right, or take new photos.' }], end: true, mend: true }); return false; }
+  // what is done and what is left. A later part counts as done only when the ones before it are: they turn it again
+  const right5 = part => Object.keys(cube.colours).every(id => !big(id) || !LIT[part](pieceOf(id).map(x => cube.colours[x[0] + '33'])) || cube.colours[id] === cube.colours[id[0] + '33']);
+  const lit = (part, say) => ({ say, lit: 'lit-' + part }), second = right5('second'), cross = second && right5('cross'), corners = cross && right5('corners');
+  if (!corners) step({ title: 'What is left', acts: [...(slow() ? [lit('first', S.first5)] : []), ...(second && !slow() ? [] : [lit('second', S.second5[second ? 'done' : 'left'])]), ...(cross && !slow() ? [] : [lit('cross', S.cross5[cross ? 'done' : 'left'])]), lit('corners', S.corners5[cross ? 'only' : 'left'])], wait: slow() });
   for (const name of STAGES) {
     stage = name; pale = { places: 'all', twist: 'all' }[name] || name; next();
     let hit = ask(name, rules(), see), last = null, mine = null, side = null;

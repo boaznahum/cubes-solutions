@@ -6,7 +6,7 @@ import { readLater, readPage } from '../src/page.js';
 import { script } from '../src/guide.js';
 import { ready } from '../src/bank.js';
 import { pieceOf } from '../src/cube.js';
-import { SAY5, solved5 } from '../src/guide5.js';
+import { isPale, SAY5, solved5 } from '../src/guide5.js';
 const read = f => fs.readFileSync(new URL('../../../guides/bandaged-5x5/' + f, import.meta.url), 'utf8'), { cases } = readPage(read('index.html')), later = readLater(read('index.html'), JSON.parse(read('algs.json')), read('../beginner-3x3/index.html'));
 const bank = JSON.parse(fs.readFileSync(new URL('../cubes.json', import.meta.url))), N = +(process.argv[2] || 60);
 let seed = 5; const rnd = n => { seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) % n; };
@@ -17,7 +17,7 @@ const mixed = () => { const c = ready(bank[18]).copy().turn('z2'); for (let k = 
 const EDGE = { F: ['U53', 'F13'], R: ['U35', 'R13'], B: ['U13', 'B13'], L: ['U31', 'L13'] }, SIDE = { FR: ['F35', 'R31'], FL: ['F31', 'L35'], BR: ['B31', 'R35'], BL: ['B35', 'L31'] };
 const CORNER = { FR: ['U55', 'F15', 'R11'], FL: ['U51', 'F11', 'L15'], BR: ['U15', 'B11', 'R15'], BL: ['U11', 'B15', 'L11'] }, NAMES = { W: 'white', Y: 'yellow', R: 'red', O: 'orange', G: 'green', B: 'blue' };
 const S5 = SAY5, SWAPS = [['goes', S5.goes.FR, S5.goes.FL], ['times', S5.times[2], S5.times[4]], ['shape', S5.shape.L, S5.shape.line], ['dot', S5.shape.dot, S5.shape.L], ['makes', S5.makes.L, S5.makes.line], ['the edge for the back', S5.backLeft, S5.backFront], ['the last two', S5.lastTwo, S5.backLeft],
-  ['in place', S5.some(1), S5.some(2)], ['corners', S5.one, S5.none5], ['round', S5.roundAgain, S5.none5], ['stuck', S5.seek, S5.stuck], ['hold', S5.hold4.L, S5.hold4.line], ['already', S5.already.up, S5.already.sides], ['colours', S5.centre('blue'), S5.centre('green')], ['front', S5.noTurn('red'), S5.noTurn('orange')], ['find', S5.find1, S5.times[2]], ['outline']];
+  ['in place', S5.some(1), S5.some(2)], ['corners', S5.one, S5.none5], ['round', S5.roundAgain, S5.none5], ['stuck', S5.seek, S5.stuck], ['hold', S5.hold4.L, S5.hold4.line], ['already', S5.already.up, S5.already.sides], ['colours', S5.centre('blue'), S5.centre('green')], ['front', S5.noTurn('red'), S5.noTurn('orange')], ['find', S5.find1, S5.times[2]], ['the second layer', S5.second5.left, S5.second5.done], ['the cross', S5.cross5.left, S5.second5.left], ['the corners', S5.corners5.left, S5.first5], ['outline']];
 let swap = null; const tell = t => (!swap || !swap[1] ? t : t === swap[1] ? swap[2] : t === swap[2] ? swap[1] : t);
 const heard = new Set(), wrong = new Map(); let sentences = 0;
 function check(cube, way, name) {
@@ -33,6 +33,13 @@ function check(cube, way, name) {
         const S = SAY5, is = ok => { heard.add(say); sentences++; if (!ok) no(say, `${name}, ${way}`); };
         for (const [k, t] of Object.entries(NAMES)) if (say === S.centre(t)) known = k;
         const m = say?.match(/^Now the (\w+) and (\w+) edge: orange\.$/); if (m) { is(marks.map(id => NAMES[col(id)]).sort().join() === [m[1], m[2]].sort().join()); }
+        // the opening (#80): what is done, what is left, and the places that are lit. Here the yellow face is on top
+        const nine = [...'UDFRBL'].flatMap(f => ['11', '13', '15', '31', '33', '35', '51', '53', '55'].map(k => f + k)), lit = nine.filter(id => a.lit && !isPale(c, id, a.lit)), flat = id => id[0] === 'U' || id[0] === 'D', row = r => id => !flat(id) && id[1] === r, right = l => l.every(id => col(id) === ctr(id[0]));
+        const at = (...l) => l.length === lit.length && l.every(id => lit.includes(id)), one = nine.filter(id => id[0] === 'U' || row('1')(id)), two = nine.filter(id => row('3')(id) && id[2] !== '3'), cross = nine.filter(id => id[0] === 'D' && id.includes('3') || row('5')(id) && id[2] === '3'), four = nine.filter(id => id[0] === 'D' && !id.includes('3') || row('5')(id) && id[2] !== '3');
+        if (say === S.first5) is(ctr('U') === 'Y' && right(one) && at(...one)); if (say === S.second5.left) is(!right(two) && at(...two)); if (say === S.second5.done) is(right(two) && at(...two));
+        if (say === S.cross5.left) is(ctr('D') === 'W' && !(right(two) && right(cross)) && at(...cross)); if (say === S.cross5.done) is(right(two) && right(cross) && at(...cross));
+        if (say === S.corners5.left) is(!(right(two) && right(cross) && right(four)) && at(...four)); if (say === S.corners5.only) is(right(two) && right(cross) && !right(four) && at(...four));
+        if (a.lit && say === undefined) no('a part is lit without a word', name);
         if (say === S.white) is(ctr('U') === 'W');
         if (say === S.already.middle) is(mid === 4); if (say === S.already.up) is(white === 4); if (say === S.already.sides) is([...'FRBL'].every(fit)); if (say === S.already.places) is(homes === 4); if (say === S.already.twist) is([...'FRBL'].every(f => Object.values(CORNER).every(k => col(k[0]) === 'W')));
         [1, 2, 3].forEach(n => { if (say === S.some(n)) is(mid === n); });
