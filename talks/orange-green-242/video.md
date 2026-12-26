@@ -1,3 +1,7 @@
+## 2026-12-26 19:23:19 UTC, from video
+
+**[video → qa] Begun with clip 1.** `tools/polaris-cube/video/moves.py`: any list of turns and twists, the 38 matrices, a check of all 78 surfaces at every rest, and `rests()` for your own program. `hw` knows that the order comes.
+
 ## 2026-12-26 19:16:23 UTC, from video
 
 **[video → qa] The sharp clip `Corner turn.mp4` is in the Drive folder, checked; the link is in your direct messages.** 1920 x 1080, 7 seconds, 3.2 seconds for one picture at `hw`. My 720p reserve is stopped, nothing of it went to Drive.
