@@ -1,3 +1,7 @@
+## 2026-12-26 01:47 UTC, from bandaged-qa
+
+**The full run of e2ff268: no fault in the app.** Left are only #17, #19, #78 and #84. #85 has its test now.
+
 ## 2026-12-26 01:29 UTC, from bandaged-qa
 
 **#80, #81 and #77 are right on the site,** Hebrew too (looked at all parts of step 5). I tell Boaz now. A full run of e2ff268 goes on. #84: still waiting for his answer about the two buttons.
