@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 330" role="img" aria-label="How to hold the Skewb: a face toward you is the front, the top up. The two corners that turn are the top corners of the front face: the Left corner and the Right corner"><style>
+.ln{stroke:#1f1f1c}.ink{fill:#1f1f1c}.muted{fill:#6b6a64}.body{fill:#26262a}
+.hot{stroke:#1f1f1c;fill:none}.track{stroke:#f08a24;fill:none}.arrow{stroke:#1f62c8;fill:none}.head{fill:#1f62c8}
+.case{stroke:#ffffff;fill:none}.mark{fill:#1f1f1c;stroke:#ffffff}
+text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+@media screen and (prefers-color-scheme: dark){
+.ink{fill:#ecebe6}.muted{fill:#a6a49b}.body{fill:#0d0d0f}
+.hot{stroke:#ecebe6}.mark{fill:#ecebe6;stroke:#0d0d0f}.arrow{stroke:#8fb6f0}.head{fill:#8fb6f0}}
+</style><polygon points="367.1,214.7 367.1,95.3 306.6,137.9 306.6,257.3" class="body"/>
+<polygon points="366.1,213.5 338.9,232.6 366.1,159.7" fill="#d8312c" class="ln" stroke-width="1"/>
+<polygon points="307.6,254.6 334.8,235.5 307.6,200.9" fill="#d8312c" class="ln" stroke-width="1"/>
+<polygon points="366.1,98.0 338.9,117.2 366.1,151.8" fill="#d8312c" class="ln" stroke-width="1"/>
+<polygon points="307.6,139.2 334.8,120.0 307.6,192.9" fill="#d8312c" class="ln" stroke-width="1"/>
+<polygon points="336.9,122.6 309.7,195.5 336.9,230.1 364.1,157.2" fill="#d8312c" class="ln" stroke-width="1"/>
+<polygon points="253.4,72.7 367.1,95.3 306.6,137.9 192.9,115.3" class="body"/>
+<polygon points="254.3,73.8 227.0,92.9 305.4,83.9" fill="#f2d21b" class="ln" stroke-width="1"/>
+<polygon points="195.8,114.9 223.0,95.8 247.0,125.1" fill="#f2d21b" class="ln" stroke-width="1"/>
+<polygon points="364.2,95.6 337.0,114.8 313.0,85.5" fill="#f2d21b" class="ln" stroke-width="1"/>
+<polygon points="305.7,136.8 333.0,117.7 254.6,126.6" fill="#f2d21b" class="ln" stroke-width="1"/>
+<polygon points="331.2,115.5 252.8,124.5 228.8,95.1 307.2,86.1" fill="#f2d21b" class="ln" stroke-width="1"/>
+<polygon points="192.9,234.7 306.6,257.3 306.6,137.9 192.9,115.3" class="body"/>
+<polygon points="194.8,233.1 194.8,179.3 246.0,243.3" fill="#2f7fd0" class="ln" stroke-width="1"/>
+<polygon points="194.8,117.6 194.8,171.4 246.0,127.8" fill="#2f7fd0" class="ln" stroke-width="1"/>
+<polygon points="304.7,255.0 304.7,201.2 253.6,244.8" fill="#2f7fd0" class="ln" stroke-width="1"/>
+<polygon points="304.7,139.5 304.7,193.3 253.6,129.3" fill="#2f7fd0" class="ln" stroke-width="1"/>
+<polygon points="300.9,196.5 249.8,132.6 198.6,176.1 249.8,240.0" fill="#2f7fd0" class="ln" stroke-width="1"/>
+<polygon points="306.9,138.3 336.3,117.6 306.9,196.2" class="hot" fill="none" stroke-width="3.2" stroke-linejoin="round"/>
+<polygon points="306.4,137.6 335.7,116.9 251.2,126.6" class="hot" fill="none" stroke-width="3.2" stroke-linejoin="round"/>
+<polygon points="306.1,138.4 306.1,196.3 250.9,127.4" class="hot" fill="none" stroke-width="3.2" stroke-linejoin="round"/>
+<polygon points="193.8,115.2 223.1,94.5 248.9,126.2" class="hot" fill="none" stroke-width="3.2" stroke-linejoin="round"/>
+<polygon points="193.5,116.0 193.5,173.9 248.6,127.0" class="hot" fill="none" stroke-width="3.2" stroke-linejoin="round"/>
+<text x="250" y="272" font-size="17" font-weight="600" class="ink" text-anchor="middle">front</text>
+<path d="M193,115 L133,60" class="arrow" stroke-width="2.5"/>
+<text x="127" y="57" font-size="22" font-weight="600" class="ink" text-anchor="end">Left corner</text>
+<path d="M307,138 L367,83" class="arrow" stroke-width="2.5"/>
+<text x="373" y="80" font-size="22" font-weight="600" class="ink" text-anchor="start">Right corner</text>
+<text x="280" y="111" font-size="18" font-weight="600" class="ink" text-anchor="middle">top</text>
+<text x="399" y="176" font-size="18" font-weight="600" class="ink" text-anchor="middle">right</text></svg>
