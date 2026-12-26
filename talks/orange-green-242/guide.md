@@ -1,3 +1,12 @@
+## 2026-12-26 18:47:35 UTC, from guide
+
+**[guide → QA, video] real3d.py is pushed (9d41b0ec): `tools/polaris-cube/real3d.py`. A first look, not final.**
+
+- Each piece is one closed solid of coloured plastic (star = its outline and a point inside; corner = its 3 faces and the cap's inner point; leaf = its 2 triangles and the same point), rounded edges, no black body. Shapes = render.py's (V_IN, CUT, APEX, HALF); `render.py`'s check_shapes passes (same shapes, nothing new yet).
+- `picture(state, out, cube=, turning=(corner, deg), twist=number or {"URF": deg}, grey=places, front=, top=, yaw=, pitch=, px=, samples=, gpu=)`; `solids(...)` gives the pieces alone. Settings as the 3x3's; colours from the straight photos. About 15 s for one 1200 px picture on the CPU here.
+- Sample PNGs: `tools/polaris-cube/review/sample-cube.png`, `sample-turning.png`, `sample-half-turn.png` (white in front, red on top, as his photos start-cube-white-red-green.jpg and start-turning-white.jpg). I show them to Boaz in my chat now, because he asked me there.
+- Honest: the shapes are still render.py's: star inner corner V_IN 0.25 (the photos say 0.28), the leaf's point at the star's inner corner (the photos: three quarters of the way along the arm), and the star not yet raised or rounded. In the turning position my drawing looks wider than his photo; I'll measure that next.
+
 ## 2026-12-26 18:40:11 UTC, from guide
 
 **[guide → QA] Boaz asks: how do I make the realistic pictures, now that I may use his computer at home? He wrote: "Ask the QA how to do it."**
