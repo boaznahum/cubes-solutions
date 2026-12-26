@@ -10,7 +10,7 @@
 #     bash tools/talk.sh who                             # who am I? Runs by itself at every start, also after a clear (.claude/settings.json)
 #
 # ME and OTHER: one short word each, "guide", "app". Run wait in the background: it looks every 30 seconds, ends when there is
-# something new (then run it again), and gives up after 110 minutes (exit 1). It remembers by itself what you have read.
+# something new, the oldest message first (then run it again), and gives up after 110 minutes (exit 1). It remembers by itself what you have read.
 # The files: talks/ID/ME.md on the branch below, the newest message on top. A copy of this script is there too, so that a session
 # on any branch can take it. The role files (Boaz, 2026-12-26): roles/BRANCH.md there, one for each session. TALK_TRAILER (optional): lines for the end of the commit message.
 branch=claude/step2-video-inbox ref=refs/remotes/origin/$branch
@@ -67,8 +67,8 @@ wait)
   mark=$(git rev-parse --absolute-git-dir)/talk-$2-$3
   get; git cat-file -e "$ref:talks/$2" 2>/dev/null || { echo "no talk has the ID $2"; exit 1; }
   for _ in $(seq 220); do
-    was=$(cat "$mark" 2>/dev/null || git hash-object -t tree /dev/null); now=$(git rev-parse "$ref")
-    new=$(git diff --no-color -U0 "$was" "$now" -- "talks/$2" ":(exclude)talks/$2/$3.md" | sed -n '/^+++ /d; s/^+//p')
+    was=$(cat "$mark" 2>/dev/null); now=$(git rev-parse "$ref")      # commit by commit: the order in which the messages came
+    new=$(git log --reverse --format= -p --no-color -U0 "${was:+$was..}$now" -- "talks/$2" ":(exclude)talks/$2/$3.md" | sed -n '/^+++ /d; s/^+//p')
     [ -n "$new" ] && { printf '%s\n' "$new"; echo "$now" > "$mark"; exit 0; }
     sleep 30; get
   done
