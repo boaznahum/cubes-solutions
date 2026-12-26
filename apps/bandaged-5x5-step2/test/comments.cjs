@@ -351,6 +351,10 @@ const TESTS = {
     }));
     return [!wrong.length, wrong.slice(0, 4).join('; ') || `each talk is skipped by one tap; ${counts.join('; ')}`];
   } },
+  81: { says: 'step 5 exactly as in the 3x3 app: outlines, arrows', test: async () => {      // the same cubes in both apps, from the files here (not from the site)
+    const r = require('child_process').spawnSync('node', [require('path').join(__dirname, 'like3.mjs'), '3'], { encoding: 'utf8' }), l = r.stdout.trim().split('\n'); if (r.status > 1 || !l[0]) throw new Error(r.stderr.slice(0, 200));
+    return [r.status === 0, `${l.pop()}${l.length ? `; ${l.map(x => x.trim()).join('; ')}` : ''}`];
+  } },
   75: { says: 'the cyan outline goes out when the moves start', test: async ({ page }) => {      // each row of moves that was explained with a cyan place: the outline is there in every picture, also while a layer turns; at the end the piece stands in it. (Does it travel with the right turns? Look at it: only the app knows which place is meant)
     const names = [[3, 'Step 3: four times'], [4, 'Step 4: all seven cases'], [5, 'Step 5: a short one'], [6, 'Step 6: a short one']], bad = [], n = {};
     await Promise.all(names.flatMap(([step, name]) => ['learn', 'quick'].map(async way => {
