@@ -143,15 +143,15 @@ def fig_e_move():
     s = 46
     st = dict(model.SOLVED)
     after = model.run("E")
-    f = Fig(450, 400, "The E move on a solved Void Cube: the middle layer turns, the arrow shows its front "
+    f = Fig(472, 400, "The E move on a solved Void Cube: the middle layer turns, the arrow shows its front "
                       "going to the right and on round the right face. Top and bottom layers stay")
-    f.text(225, 34, "E: the middle layer, turned like D", 20, True)
-    cube(f, st, 260, 200, s)
-    arrow3d(f, E_PATH, 260, 200, s)
+    f.text(236, 34, "E: the middle layer, turned like D", 20, True)
+    cube(f, st, 282, 200, s)
+    arrow3d(f, E_PATH, 282, 200, s)
     for y, t in ((1, "top: stays"), (0, "middle: turns"), (-1, "bottom: stays")):
-        x, yy = proj((-1.5, y, 1.5), 260, 200, s)
-        f.text(x - 14, yy + 5, t, 15, t.startswith("middle"), anchor="end")
-    f.text(225, 375, "front of the middle goes to the right", 16, cls="muted")
+        x, yy = proj((-1.5, y, 1.5), 282, 200, s)
+        f.text(x - 14, yy + 6, t, 19, t.startswith("middle"), anchor="end")
+    f.text(236, 375, "front of the middle goes to the right", 16, cls="muted")
     f.save("e-move.svg")
     f = Fig(450, 400, "After E: the front middle row shows orange, which came from the left, and the right "
                       "middle row shows blue, which came from the front. Top and bottom unchanged")

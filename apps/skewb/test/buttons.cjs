@@ -1,0 +1,26 @@
+// The buttons that go through the steps, a reload, a lost picture, a change of the way, and My Skewbs, in a browser.   NODE_PATH=$(npm root -g) node test/buttons.cjs [width height]
+const { chromium } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path');
+const ROOT = path.join(__dirname, '../../..'), W = +(process.argv[2] || 390), H = +(process.argv[3] || 760), TYPE = { '.js': 'text/javascript', '.html': 'text/html', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml' };
+const server = http.createServer((q, a) => { let f = path.join(ROOT, decodeURIComponent(q.url.split('?')[0])); if (f.endsWith('/')) f += 'index.html'; fs.readFile(f, (e, d) => { a.writeHead(e ? 404 : 200, { 'content-type': TYPE[path.extname(f)] || 'text/plain' }); a.end(e ? '' : d); }); }).listen(0, async () => {
+  let bad = 0; const is = (what, ok, more = '') => { if (!ok) bad++; console.log(ok ? 'ok   ' : 'WRONG', what, ok ? '' : more); };
+  const b = await chromium.launch(), p = await b.newPage({ viewport: { width: W, height: H } }), url = `http://localhost:${server.address().port}/apps/skewb/`; p.setDefaultTimeout(8000);
+  p.on('pageerror', e => is('no error', false, e.message));
+  const t = id => p.textContent('#' + id), step = async () => +((await t('where')).match(/Step (\d)/) || [])[1] || 0, wait = ms => p.waitForTimeout(ms), start = async n => { await p.click('#choose'); await p.click(`.pick:nth-child(${n})`); await p.waitForSelector('#guide:not([hidden])'); };
+  const picture = () => p.evaluate(() => new Promise(r => requestAnimationFrame(() => { const c = document.querySelector('#cube canvas') || document.querySelector('#cube'); const k = document.createElement('canvas'); k.width = k.height = 60; const g = k.getContext('2d'); g.drawImage(c, 0, 0, 60, 60); r([...g.getImageData(0, 0, 60, 60).data].filter((v, i) => i % 4 === 3 && v > 200).length); })));
+  await p.goto(url); await start(5); await p.click('#next'); await wait(200);
+  is('the buttons of the bar are at least 40 px', await p.evaluate(() => [...document.querySelectorAll('#bar button')].every(b => { const r = b.getBoundingClientRect(); return r.width >= 40 && r.height >= 40 && r.bottom <= innerHeight; })));
+  is('begins with step 1', await step() === 1, await t('where'));
+  for (const n of [2, 3, 4]) { await p.click('#skip'); await wait(200); is(`⏭ to step ${n}`, await step() === n, await t('where')); if (n === 2) is('"must look like this now"', /must look like this now/.test(await p.textContent('#guide')), await t('subtitle')); }
+  await p.click('#next'); await wait(100); await p.click('#next'); await wait(100); await p.click('#first'); await wait(100); is('⏮ to the start of step 4', await step() === 4, await t('where'));
+  await p.click('#first'); await wait(200); is('⏮ twice: step 3', await step() === 3, await t('where'));
+  const before = [await t('where'), await t('title')].join(); await p.reload(); await p.waitForSelector('#guide:not([hidden])'); await wait(300); is('a reload keeps the step', [await t('where'), await t('title')].join() === before, before + ' -> ' + await t('where') + ' ' + await t('title'));
+  const full = await picture(); await p.evaluate(() => { const c = document.querySelector('#cube canvas') || document.querySelector('#cube'); c.dispatchEvent(new Event('webglcontextlost')); document.dispatchEvent(new Event('visibilitychange')); }); await wait(700); const again = await picture(); is('a lost picture is drawn again', full > 500 && Math.abs(again - full) < full / 10, `${full} -> ${again}`);
+  await p.click('#stage button:nth-of-type(2), [data-way=advanced]').catch(() => is('the button Advanced', false)); await wait(400); is('Advanced: the same step or its note', await step() === 3, await t('where'));
+  await p.click('#skip'); await wait(100); await p.click('#skip'); await wait(400); is('⏭ to the solved Skewb', /Solved/.test(await t('title')), await t('title'));
+  await p.click('#lostBtn'); const w = await t('lostWhen'); await p.click('#lostNo'); await wait(150); is("I'm lost goes one turn back", /1 turn back/.test(await t('lostWhen')), w + ' -> ' + await t('lostWhen')); await p.click('#lostYes'); await wait(300); is('goes on from there', await p.isVisible('#guide') && await step() === 4, await t('where'));
+  await p.click('#restart'); await start(2); await p.click('#restart'); await p.click('#mine'); await p.waitForSelector('.own'); is('two in My Skewbs', await p.locator('.own').count() === 2, await p.locator('.own').count());
+  await p.locator('.own button[aria-label^="Name it"]').first().click(); await p.fill('.naming input', 'My red one'); await p.click('.naming .go'); await wait(200); is('a name', (await p.textContent('#mineList')).includes('My red one'));
+  await p.locator('.own', { hasNotText: 'My red one' }).locator('button[aria-label^="Delete"]').click(); await p.getByText('Yes, delete').click(); await wait(200); is('the trash deletes one', await p.locator('.own').count() === 1, await p.locator('.own').count());
+  await p.goto(url + '?'); await p.click('#mine'); is('the name is kept', (await p.textContent('#mineList')).includes('My red one'));
+  console.log(bad ? `${bad} wrong` : 'all right'); await b.close(); server.close(); process.exit(bad ? 1 : 0);
+});

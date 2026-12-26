@@ -92,6 +92,7 @@ NODE_PATH=$(npm root -g) node test/comments.cjs [live] [issues] [NUMBER ...]    
 python3 test/photos.py DIR faces > FACES.json && node test/stickers.mjs FACES.json      # stickers in wrong places are announced, and no good cube is blamed; half a minute (FACES.json: about ten)
 node test/uneven.mjs FACES.json      # each photo in another strong light: at least 90 of 100 cubes are read right, and how often another cube is shown without a word (issue 108); a minute
 node test/turned.mjs FACES.json      # a layer turned between the photos, a face of another cube, moved stickers in uneven light: is a cube that nobody holds ever shown? two minutes
+node test/shine.mjs FACES.json       # a lamp shines on 1 to 12 stickers, or on a centre: how often is the cube read right, and is a wrong one ever shown without a word (issue 134)? A second file, ASSEMBLE.js, compares another version; a minute
 NODE_PATH=$(npm root -g) node test/which.cjs [OUTDIR]     # photos that fit more than one cube: who taps the picture that is the same comes to their own cube; pictures of each question
 NODE_PATH=$(npm root -g) node test/early.cjs [ADDRESS] [KBIT PER SECOND]   # a tap before the app has started, on a slow connection, is done when it is there
 NODE_PATH=$(npm root -g) node test/bar_look.cjs OUTDIR            # pictures of the six buttons on each size of phone, while it talks and while it waits
@@ -108,6 +109,7 @@ NODE_PATH=$(npm root -g) node test/pace.cjs                       # the voice is
 NODE_PATH=$(npm root -g) node test/picture_lost.cjs               # the phone takes the drawn picture away (page in the background): the cube is still there, the same, also in the middle of a turn (issue 100)
 NODE_PATH=$(npm root -g) node test/pace_look.cjs OUTDIR           # pictures of it on six screens
 NODE_PATH=$(npm root -g) node test/screens_look.cjs OUTDIR [live]  # pictures of the first screen and the guiding, 390 px English and 320 px Hebrew
+NODE_PATH=$(npm root -g) node test/version_look.cjs OUTDIR [three] [NUMBER]   # the version number in the first line: pictures, and the room between its words on four widths
 NODE_PATH=$(npm root -g) node test/photo_sets.cjs DIR [live]      # the sets of photos through the whole page: the right cube, or no false one
 NODE_PATH=$(npm root -g) node test/live.cjs [here] [OUTDIR]       # the page on the site, on four screens: opens, fits, survives quick taps and a reload
 node test/photo_fit.mjs truth.json ...    # can the photos of a set be one real cube? If not: was a layer turned between two photos?
@@ -146,7 +148,8 @@ It says which version is on the site and if it is new since the last QA (`test/q
 |---|---|---|
 | `DIR/black/N` | made-up cubes with black lines | `python3 test/make_photos.py DIR/black 0 9` (always the same ones) |
 | `DIR/plain/N` | made-up cubes without stickers | `python3 test/make_photos.py DIR/plain 0 3 stickerless` |
-| `DIR/real/NAME` | Boaz's own cubes: `gan` (no stickers), `white` (white body, marks, a hand in the photo) | Drive, `My-Videos-ai/3x3/Photos of the cubes`: never in git, never public |
+| `DIR/real/NAME` | Boaz's own cubes: `gan` (no stickers), `white` (white body, marks, a hand in the photo) | Drive, `My-Videos-ai/3x3/Photos of the cubes`: not in git |
+| `test/sets/NAME`, in the repository | **every set of Boaz's that was once read wrong** (Boaz, 2026-12-26): `white-shine` (the white cube, a lamp shines on some stickers, #134) | read always, also without DIR: `node test/photo_sets.cjs` |
 
-- A new cube of his: its six photos go in a new folder there, `1.jpg` to `6.jpg`, with a `truth.json`: `seen` = the nine letters of each photo, row by row, read by eye; `fits` = are they one real cube. The photos of `white` are not one real cube: there every square must be read right, and the page must say that the photos don't fit.
+- A set that is read wrong: agree with Boaz on the right cube, then its six photos go in a new folder of `test/sets`, `1.jpg` to `6.jpg`, 1200 px wide, without EXIF, with a `truth.json`: `seen` = the nine letters of each photo, row by row, read by eye; `fits` = are they one real cube; `cubes` = how many real cubes have these six faces, if more than one (`node test/photo_fit.mjs truth.json` counts them). `node test/glare.cjs FOLDER` says which stickers are read wrong, and the colour seen there. The photos of `white` are not one real cube: there every square must be read right, and the page must say that the photos don't fit.
 - The made-up "bright" cubes (4 and 9) have burnt-out colours: there the page may ask for new photos.

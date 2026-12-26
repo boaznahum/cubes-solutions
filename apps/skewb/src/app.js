@@ -1,0 +1,332 @@
+// The page: a scrambled or a ready Skewb -> guiding. Everything runs in the browser. (The photos are stage 3: issue 149.)
+import { NAMES } from './legal.js';
+import { Drawing, carried } from './draw.js';
+import { Cube, SOLVED, whole } from './cube.js';
+import { readPage } from './page.js';
+import { changed } from './recipe.js';
+import { STAGES, history, matters } from './guide.js';
+import { change, first, made, pending, starts } from './way.js';
+import { LOADING, Voice } from './voice.js';
+import { PACE, timeFor } from './pace.js';
+import { about, packed, ready } from './bank.js';
+import { keepLasting, openLasting } from './lasting.js';
+import { T, page as words, turnPage } from './words.js';
+import { VERSION } from './version.js';
+
+const $ = id => document.getElementById(id), KEEP = 'skewb', SCREENS = ['photos', 'library', 'bank', 'mix', 'lost', 'guide'], VOICE = false;      // photos: the first screen; VOICE: are there clips already? (stage 4: issue 150)
+$('version').textContent = VERSION;
+const screen = name => { if (['photos', 'library'].includes(name)) address(''); SCREENS.forEach(s => { $(s).hidden = s !== name; }); $('tools').hidden = name !== 'guide'; $('lang').hidden = name !== 'photos'; $('name').hidden = name !== 'photos'; document.querySelector('main').classList.toggle('guiding', ['guide', 'lost'].includes(name)); scrollTo(0, 0); };
+let noticed = '';
+const say = t => { noticed = t; $('notice').textContent = T(t); $('notice').hidden = !t; }, hands = c => T(`the ${NAMES[c.see('D', 'D')]} centre at the bottom and the ${NAMES[c.see('F', 'F')]} centre in front`);
+const pause = ms => new Promise(r => setTimeout(r, ms));
+
+// ---- the guide's page: the only place the cases come from.
+let rules = null;
+const page = fetch('../../guides/skewb/index.html', { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(r.status); return r.text(); }).then(html => {
+  const p = readPage(html);
+  rules = { beginner: p.cases, advanced: p.cases };
+  if (changed(p.words).length) say('The guide has changed. This page may not follow it yet.');
+}).catch(() => say('The guide could not be read. Check your connection and open the page again.'));
+
+// ---- 1. a scrambled Skewb, or a ready one
+let mixed = null;
+/** Five rows of three turns, Left and Right in turn, and between them the whole Skewb is turned: so every corner gets its turn. */
+function mix() {
+  const rnd = n => Math.floor(Math.random() * n), rows = Array.from({ length: 5 }, (_, k) => { const from = rnd(2); return [...[0, 1, 2].map(i => 'RL'[(i + from) % 2] + ['', "'"][rnd(2)]), ...(k < 4 ? [k % 2 ? 'y' : 'side'] : [])]; });
+  mixed = new Cube(SOLVED).turn(rows.flat().join(' '));
+  $('mixMoves').replaceChildren(...rows.map(l => { const e = document.createElement('li'), b = document.createElement('b'), t = document.createElement('span'); b.dir = 'ltr'; b.textContent = l.filter(m => !whole(m)).join(' '); t.textContent = l[3] ? T({ y: 'then turn left', side: 'then lay it on its side' }[l[3]]) : ''; e.append(b, t); return e; }));
+  new Drawing($('mixCube')).show(mixed);
+}
+$('scramble').onclick = () => { screen('mix'); mix(); };
+$('mixNew').onclick = mix;
+$('mixGo').onclick = () => begin(mixed, 'scramble');
+$('mixBack').onclick = $('bankBack').onclick = $('mineBack').onclick = () => screen('photos');
+/** One cube in a list: its picture, its name, a line about it. */
+function row(title, line, onclick) {
+  const b = document.createElement('button'), pic = document.createElement('canvas'), text = document.createElement('span'), name = document.createElement('b'), info = document.createElement('span');
+  b.className = 'pick'; name.textContent = title; name.dir = 'auto'; info.textContent = line; pic.setAttribute('aria-hidden', 'true'); text.append(name, info); b.append(pic, text); b.onclick = onclick;
+  return b;
+}
+const pictures = (list, cubes) => [...list.querySelectorAll('canvas')].forEach((e, i) => new Drawing(e, true).show(cubes[i]));
+let bank = null;
+$('choose').onclick = async () => {
+  await page;
+  if (!rules) return;
+  try { bank = bank || await (await fetch('cubes.json')).json(); } catch { say('The Skewbs could not be loaded. Check your connection and try again.'); return; }
+  screen('bank');
+  const cubes = bank.map(ready);
+  $('list').replaceChildren(...bank.map((c, i) => row(T(c.name), T(about(cubes[i], rules.advanced)), () => begin(cubes[i], 'bank'))));
+  pictures($('list'), cubes);
+};
+
+// ---- 2. guiding
+const drawing = new Drawing($('cube')), voice = new Voice(line);
+// The steps are made from parts (way.js).
+let parts = [], from = 'photos', steps = [], at = 0, busy = false, moving = false, jumped = -1, turned = 0;      // jumped: where a button to the start of a step went last; turned: turns of this screen that the drawing has made; moving: it makes one now
+const wayNow = () => parts[parts.length - 1].way;
+const build = () => { steps = made(parts, rules, from); jumped = -1; };
+const lookOf = s => `${s.title} ${packed(s.after)}`;
+// What is kept: the last cube, the last five without a name (another cube must not wipe one out: Boaz, issue 46), and the ones with a name: {time, list: [{id, name, parts, at, ...}]}.
+// Some browsers keep nothing for a page: then at least until it is closed.
+const RECENT = KEEP + '-recent', MINE = KEEP + '-mine',
+  SOUND = KEEP + '-sound', SPEED = KEEP + '-pace', memory = {};
+let mine = null, lasts = true;                                      // the id of the cube that is being solved; does this browser keep anything?
+const read = key => { let t = memory[key]; try { t = localStorage.getItem(key) || t; } catch { lasts = false; } try { return JSON.parse(t) || null; } catch { return null; } };
+const write = (key, k) => { const t = JSON.stringify(k); keepLasting(key, t); memory[key] = t; try { localStorage.setItem(key, t); } catch { lasts = false; } };
+const kept = (key = KEEP) => { const k = read(key); return k && k.parts ? k : null; }, named = () => read(MINE)?.list || [], setNamed = list => write(MINE, { time: Date.now(), list });
+let pace = read(SPEED)?.pace; if (!PACE.reader[pace]) pace = 'normal';
+voice.on = VOICE && (read(SOUND) || { on: true }).on; $('sound').hidden = !VOICE;
+const start = k => packed(new Cube(k.parts[0].colours)), idOf = k => k.id || 'k' + sum(start(k));
+/** The cubes without a name, the newest first, each once. */
+const recent = () => { const names = new Set(named().map(x => x.id)), seen = new Set(); return [...(read(RECENT)?.list || []), kept()].filter(Boolean).map(k => ({ ...k, id: idOf(k) })).sort((a, b) => (b.time || 0) - (a.time || 0)).filter(k => !names.has(k.id) && !seen.has(start(k)) && seen.add(start(k))); };
+/** Five, and the newest one from photos also when five others came after it. */
+const setRecent = list => { const own = list.find(k => k.from === 'photos'); write(RECENT, { time: Date.now(), list: list.filter((k, i) => i < 5 || k === own) }); };
+const keep = () => {
+  const k = { parts, from, at, look: lookOf(steps[at]), sound: voice.on, time: Date.now(), id: mine }, list = named();
+  if (list.some(x => x.id === mine)) { setRecent(recent()); setNamed(list.map(x => (x.id === mine ? { ...k, name: x.name } : x))); } else setRecent([k, ...recent().filter(x => x.id !== mine && start(x) !== start(k))]);
+  write(KEEP, k);
+  address('cube=' + short(k));
+};
+// The page's address carries the cube too (after #: it is never sent anywhere), so that a reload goes on with it, also where the browser keeps nothing.
+const address = t => { try { window.history.replaceState(null, '', location.pathname + location.search + (t && '#' + t)); } catch { /* not allowed here */ } };
+const sum = t => { let h = 0; for (const c of t) h = h * 31 + c.charCodeAt(0) | 0; return (h >>> 0).toString(36); };
+const short = k => [k.from, k.id || '', k.at, sum(k.look), ...k.parts.map(p => [packed(new Cube(p.colours)), p.way, p.open ? p.open.stage + (p.open.intro ? '.' : '') : '', p.cut].join())].join(';');
+const colours = t => { if (!/^[WYBRGO]{30}$/.test(t)) throw new Error('no cube'); return ready({ colours: t }).colours; };
+function long(t) {
+  try {
+    const [source, id, at, look, ...l] = t.split(';'), parts = l.map(p => { const [c, way, stage, cut] = p.split(','), name = stage.replace('.', ''); if (!rules[way] || stage && !STAGES[name]) throw new Error('no part'); return { colours: colours(c), way, open: stage ? { stage: name, intro: stage.endsWith('.') } : null, cut: +cut || 0 }; });
+    return parts.length ? { parts, from: source, at: +at, sum: look, sound: voice.on, id: id || null } : null;
+  } catch { return null; }
+}
+/** The step where a kept cube goes on. The app may have changed since: then the step that looks the same. A solved one begins again. */
+const stepOf = (steps, k) => { const all = steps.map(lookOf), look = k.look, same = t => (look ? t === look : sum(t) === k.sum), i = all[k.at] && same(all[k.at]) ? k.at : Math.max(0, all.findIndex(same)); return steps[i].end ? 0 : i; };
+const lastWay = () => { const k = read(KEEP); return k?.parts ? k.parts[k.parts.length - 1].way : k?.way || 'beginner'; };      // a deleted cube leaves only its way
+
+// ---- my cubes: the last five without a name, and those with a name, each where the reader left it
+function cubes() {
+  const last = kept() && idOf(kept()), name = k => T(k.id === last ? 'Last Skewb' : { photos: 'The Skewb from your photos', scramble: 'The scrambled Skewb' }[k.from] || 'The Skewb you chose');
+  return [...recent().map(k => ({ k, name: name(k) })), ...named().sort((a, b) => b.time - a.time).map(k => ({ k, name: k.name, saved: true }))];
+}
+async function library() {
+  await page;
+  if (!rules) return;
+  const all = cubes().map(c => { const steps = made(c.k.parts, rules, c.k.from), i = stepOf(steps, c.k), n = STAGES[steps[i].stage]; return { ...c, cube: steps[i].cube, line: n ? `Step ${n[0]} of 4: ${n[1]}` : steps[c.k.at]?.end ? 'Solved. Tap to start again.' : 'From the start' }; });
+  screen('library'); $('mineNone').hidden = !!all.length; $('mineHow').hidden = !all.length; $('mineLost').hidden = lasts || !!window.claude;
+  $('mineList').replaceChildren(...all.map(c => {
+    const box = document.createElement('div'); box.className = 'own';
+    box.append(row(c.name, T(c.line), () => begin(null, c.k.from, c.k)), symbol('M4 20l1-4.5L16.5 4a2.1 2.1 0 0 1 3 3L8.5 19zM14.5 6l3.5 3.5', `${T(c.saved ? 'Edit' : 'Name it')}: ${c.name}`, () => naming(box, c)), symbol('M4 7h16M9 7V4h6v3M6.5 7l1 13h9l1-13M10.2 11v5.5M13.8 11v5.5', `${T('Delete')}: ${c.name}`, () => deleting(box, c))); return box;
+  }));
+  pictures($('mineList'), all.map(c => c.cube));
+}
+/** A button of the row, only a symbol: a pencil, a trash. */
+function symbol(path, name, onclick) { const b = document.createElement('button'); b.className = 'link'; b.title = name; b.setAttribute('aria-label', name); b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${path}"/></svg>`; b.onclick = onclick; return b; }
+/** The row asks once; then this cube is gone, and no other one (issue 43). */
+function deleting(box, { k, name, saved }) {
+  const ask = document.createElement('p'), title = document.createElement('b'), yes = document.createElement('button'), no = document.createElement('button');
+  box.style.minHeight = `${box.offsetHeight}px`; box.setAttribute('role', 'group'); title.textContent = name; title.dir = 'auto'; ask.append(T('Delete this Skewb?'), ' ', title); yes.textContent = T('Yes, delete'); no.textContent = T('No'); no.onclick = library;
+  yes.onclick = () => {
+    const rest = recent().filter(x => x.id !== k.id), last = kept();
+    if (last && idOf(last) === k.id) write(KEEP, { time: Date.now(), way: lastWay() });
+    if (saved) setNamed(named().filter(x => x.id !== k.id));
+    setRecent(rest);
+    library();
+  };
+  box.replaceChildren(ask, yes, no); no.focus();
+}
+/** The row turns into a field for the name. */
+function naming(box, { k, name, saved }) {
+  const form = nameForm(saved ? name : '', now => {
+    if (saved) setNamed(named().map(x => (x.id === k.id ? { ...x, name: now } : x)));
+    else { setNamed([...named(), { ...k, name: now }]); setRecent(recent()); }      // the same id: from now on it is a named one
+    library();
+  }, library);
+  box.replaceChildren(form); form.ready();
+}
+/** The field for a cube's name, with OK and Cancel. ready(): it is on the page now. */
+function nameForm(value, done, cancel) {
+  const form = document.createElement('form'), field = document.createElement('input'), [ok, no] = ['OK', 'Cancel'].map(t => { const b = document.createElement('button'); b.type = 'button'; b.textContent = T(t); return b; });
+  form.className = 'naming'; field.maxLength = 30; field.dir = 'auto'; field.value = value; field.placeholder = T('A name for this Skewb'); field.setAttribute('aria-label', field.placeholder); field.enterKeyHint = 'done';
+  ok.className = 'go'; ok.type = 'submit'; no.onclick = cancel;
+  form.onsubmit = e => { e.preventDefault(); const now = field.value.trim(); if (now) done(now); else field.focus(); };
+  form.append(field, ok, no); form.ready = () => { field.focus(); field.select(); form.scrollIntoView({ block: 'nearest' }); }; return form;
+}
+$('mine').onclick = library;
+
+/** last: a kept cube, to go on with. still: after a reload; the page may not play a sound before a tap. id: the cube has a name already. */
+async function begin(cube, source, last = null, still = false, id = null) {
+  if (still) addEventListener('click', () => voice.unlock(), { once: true, capture: true }); else voice.unlock();
+  await page;
+  if (!rules) return;
+  from = source; parts = last ? last.parts : [first(cube.colours, lastWay())]; mine = last?.id || id || recent().find(k => start(k) === start({ parts }))?.id || Date.now().toString(36); build();      // the same cube again is not a second row
+  at = last ? stepOf(steps, last) : 0;
+  screen('guide');
+  if (still) { keep(); halt(); line('Press Next to go on.'); } else go(at);
+}
+/** The two ways, and the small line under the heading. */
+function ways() {
+  const s = steps[at], then = pending(parts, steps, at); document.querySelectorAll('[data-way]').forEach(b => b.setAttribute('aria-pressed', b.dataset.way === wayNow()));
+  $('part').textContent = then ? T(`${then === 'advanced' ? 'Advanced' : 'Beginner'} starts after ${s.stage === 'white' ? 'this corner' : 'these moves'}.`) : at === jumped ? T('Your Skewb must look like this now.') : [s.name, s.sum].filter(Boolean).map(T).join(' · ');
+}
+function paint(s) {
+  const [n, name, anchor] = STAGES[s.stage] || [];
+  $('where').textContent = n && !s.done ? T(`Step ${n} of 4: ${name}${s.count === null ? '' : ` · ${s.count} of 4 done`}`) : '';
+  ways();
+  const to = ahead(), k = to && !to.s.done && STAGES[to.s.stage][0]; $('skip').disabled = !to;
+  $('skip').title = T(k ? `Skip to step ${k}` : 'Skip to the solved Skewb'); $('skip').setAttribute('aria-label', $('skip').title);
+  title(s);
+  const m = $('more'); m.replaceChildren();
+  if (n && !s.done) { const a = document.createElement('a'); a.href = `../../guides/skewb/#${anchor}`; a.target = '_blank'; a.textContent = T(`Step ${n} in the guide`); m.append(a); }
+  $('back').disabled = $('first').disabled = !at; $('back').title = T('Back'); $('first').title = T('Back to the start of the step. Twice: the previous step'); for (const b of ['back', 'first']) $(b).setAttribute('aria-label', $(b).title);
+  speaker();
+}
+/** The heading; for moves the whole row, with the one that is played now in colour. */
+function title(s, now = s.at) {
+  const h = $('title'); h.className = s.big ? 'big' : ''; h.replaceChildren();
+  h.style.fontSize = s.big ? `${Math.max(1.4, Math.min(2.2, 35 / s.sequence.join(' ').length))}rem` : '';      // the moves stay in one row
+  h.dir = s.sequence ? 'ltr' : '';                                    // moves go from left to right, also in Hebrew
+  if (!s.sequence) { h.textContent = T(s.title); return; }
+  s.sequence.forEach((m, i) => { const e = document.createElement('span'); e.textContent = m; e.className = i === now ? 'now' : 'seq'; h.append(e, ' '); });
+}
+const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+// The text. With the voice: one sentence, the subtitle. Without it the sentences roll like the credits of a film: the newest comes in at the bottom, dark, and pushes the older ones up, pale (issue 95).
+// The box keeps its place and height, so the page and the cube don't move. The reader can scroll back; then the text waits until they let go.
+let newText = true, inHand = false, letGo = 0;                             // newText: the next sentence begins a new text; inHand: the reader has the text in hand
+function line(t) {
+  const now = $('subtitle'), text = T(t), was = now.textContent;
+  if (newText) { $('rolled').querySelectorAll('.old').forEach(e => e.remove()); newText = false; }
+  else if (was === text) return;
+  else if (was && was !== T(LOADING)) { const o = document.createElement('p'); o.className = 'old'; o.textContent = was; now.before(o); const all = $('rolled').querySelectorAll('.old'); if (all.length > PACE.oldLines) all[0].remove(); }
+  now.textContent = text; roll();
+}
+function roll() {
+  const box = $('rolled'), mine = ++roll.run; if (voice.on || inHand) return;
+  const from = box.scrollTop, now = $('subtitle'), to = now.offsetHeight > box.clientHeight + 2 ? now.offsetTop - box.offsetTop : box.scrollHeight - box.clientHeight + 1, over = drawing.clock(PACE.roll);      // a sentence longer than the box: its beginning
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { box.scrollTop = to; return; }
+  const move = () => { if (mine !== roll.run) return; const f = over(); box.scrollTop = from + (to - from) * f * (2 - f); if (f < 1) requestAnimationFrame(move); }; move();
+}
+roll.run = 0;
+const hand = on => { if (voice.on) return; clearTimeout(letGo); inHand = true; roll.run++; if (!on) letGo = setTimeout(() => { inHand = false; if (busy && !paused) roll(); }, PACE.letGo); };
+for (const [event, on] of [['touchstart', true], ['touchend', false], ['touchcancel', false], ['wheel', false]]) $('rolled').addEventListener(event, () => hand(on), { passive: true });
+// How fast it goes without the voice: the reader's choice, one dial for the text, the pauses and the turns. It is kept for the next visit.
+const tempo = () => (voice.on ? 1 : PACE.reader[pace]);
+voice.speed = () => PACE.reader[pace]; voice.held = () => inHand; voice.time = t => timeFor(T(t));
+document.querySelectorAll('[data-pace]').forEach(b => { b.onclick = () => { pace = b.dataset.pace; write(SPEED, { time: Date.now(), pace }); quiet(); }; });
+/** What the page looks like with and without the voice. */
+function quiet() { drawing.rate = rush ? PACE.fast : tempo(); $('rolled').classList.toggle('off', !voice.on); $('pace').hidden = voice.on; document.querySelectorAll('[data-pace]').forEach(b => b.setAttribute('aria-pressed', b.dataset.pace === pace)); if (voice.on) { inHand = false; $('rolled').scrollTop = 0; } }
+// Pause holds the step where it is: the sentence is said again when the reader goes on
+let paused = false, holds = 0, release = () => {}, gate = Promise.resolve();
+// Pause, Go on, Repeat: one button, with the symbol of what a tap does now
+const DRAWN = { Pause: 'M7 5h3.5v14H7zM13.5 5H17v14h-3.5z', 'Go on': 'M7 4.5v15l12-7.5z', Repeat: 'M12 5V1.8L7 6l5 4.2V7a5.5 5.5 0 1 1-5.5 5.5h-2A7.5 7.5 0 1 0 12 5z' };
+function pauseIs(word) { const b = $('pause'); b.className = word === 'Go on' ? 'on' : ''; b.title = T(word); b.setAttribute('aria-label', b.title); b.querySelector('path').setAttribute('d', DRAWN[word]); }
+/** With the voice Next is on only when the page waits for the reader: the step is over, or they pressed Pause. Without the voice it is on at any moment (issue 95). >> is on always, but at the very end. */
+let waits = false;                                                    // does the page wait for the reader?
+function turnOf(reader) { waits = reader; const n = $('next'), f = $('fast'), end = steps[at].end; n.disabled = !!end || voice.on && !reader; n.classList.toggle('calls', reader && !end && !paused); f.disabled = !busy && !!end; f.className = rush ? 'on' : ''; f.setAttribute('aria-pressed', rush); }
+// Fast forward: a tap on >>, at any moment, stops the voice and runs at three times the speed, over as many pages as it takes, to the start of the next sub-step (way.js).
+// There the page begins as always. Next and >> are two buttons, each always in its own place (issue 83).
+let rush = false;
+function hurry(on) { rush = on; quiet(); }
+const runOn = () => go(at + 1, 0, !starts(parts, steps, at + 1));
+$('fast').onclick = () => { tapped = 0; if (!busy) { runOn(); return; } if (rush && !paused) return; hurry(true); voice.stop(); if (paused) { pauseIs('Pause'); free(); } turnOf(false); };
+function hold() { paused = true; holds++; gate = new Promise(r => { release = r; }); voice.stop(); pauseIs('Go on'); turnOf(true); }
+function free() { paused = false; release(); }
+
+/** Shows step i. One thing after the other: a sentence, then the turn it speaks of, then the next sentence. */
+async function go(i, done = 0, fast = false) {               // done: turns of this step that the reader has made already; fast: it runs to the next sub-step
+  if (i !== at + 1 || done || fast) newText = true;                       // another place: the old sentences don't belong to it
+  inHand = false; free(); at = i; busy = true; moving = false; turned = done; hurry(fast); keep();
+  const s = steps[i], mine = ++go.run, on = () => mine === go.run;
+  const speak = async t => { while (true) { await gate; if (!on()) return false; if (rush) { $('subtitle').textContent = ''; newText = true; $('rolled').querySelectorAll('.old').forEach(e => e.remove()); return true; } const h = holds, ok = await voice.say([t]); if (!on()) return false; if (ok) return true; if (h === holds && !rush) return false; } };
+  const wait = async ms => { for (let t = 0; t < ms && !rush; t += 50 * tempo()) { await gate; if (!on()) return false; await pause(50); } await gate; return on(); };
+  let cube = s.cube.copy().turn(s.turn.slice(0, done).join(' ')), acts = s.acts;
+  if (done) { let n = 0; acts = acts.slice(acts.findIndex(a => a.move && ++n === done) + 1); }
+  drawing.stop(); paint(s); pauseIs('Pause'); turnOf(false);
+  drawing.matters = matters(s) || null; drawing.arrows = [];
+  let drawn = !done && i && s.acts.some(a => a.marks) ? steps[i - 1].marks : s.turn.slice(0, done).reduce(carried, s.before);       // the outlines that are on the cube now
+  drawing.show(cube, drawn);
+  for (const a of acts) {
+    if (a.move && s.together) title(s, done);
+    if (a.marks) {
+      const [said, there] = await Promise.all([speak(a.say), wait(PACE.firstWords).then(async ok => ok && (a.arrows && same(drawn, a.marks) || await drawing.fade(cube, drawn, a.marks, PACE.outline)) && (!a.arrows || drawing.grow(cube, a.marks, a.arrows, PACE.arrow)))]);
+      if (!said || !there || !on()) return;
+      drawn = a.marks;
+    } else if (typeof a === 'string' || a.say) {
+      if (a.arrows) drawing.grow(cube, drawn, a.arrows, a.move ? PACE.arrow / 2 : PACE.arrow);      // nobody waits for them; they stay until the first turn
+      if (!(await speak(a.say || a))) return;
+    }
+    if (a.rest && !(await wait(PACE.beforeMoves))) return;
+    if (!a.move) continue;
+    drawing.arrows = [];
+    await gate; if (!on()) return;
+    moving = true; const played = await drawing.play(cube, [a.move], drawn); if (!on()) return; moving = false; if (!played) return;
+    cube = cube.copy().turn(a.move); drawn = carried(drawn, a.move); turned = ++done;
+  }
+  if (s.together) title(s);
+  drawing.arrows = [];
+  drawing.show(cube, s.marks);
+  if (rush && !s.end) { await gate; if (on()) runOn(); return; }
+  if (s.done && !matchMedia('(prefers-reduced-motion: reduce)').matches && !(await drawing.play(cube, ['y2', 'y2']))) return;      // the solved cube shows itself all round
+  busy = false; pauseIs('Repeat'); turnOf(s.wait);
+  if (!s.wait && !s.end) { await pause(PACE.nextPage / tempo()); if (on() && !busy) go(i + 1); }
+}
+go.run = 0;
+function halt() { go.run++; busy = moving = false; hurry(false); free(); voice.stop(); drawing.stop(); const s = steps[at]; turned = s.turn.length; paint(s); drawing.matters = matters(s) || null; drawing.arrows = []; drawing.show(s.after, s.marks); pauseIs('Repeat'); turnOf(true); }
+$('next').onclick = () => { tapped = 0; if (at < steps.length - 1) go(at + 1); };
+$('back').onclick = () => { tapped = 0; if (at) go(at - 1); };
+/** The start of the next of the four steps, or the solved Skewb (issue 29): {i, s} */
+const number = i => (steps[i].done ? 5 : (STAGES[steps[i].stage] || [0])[0]);
+function ahead() { const n = number(at), i = steps.findIndex((s, k) => k > at && number(k) > n && !s.none); return i < 0 ? null : { i, s: steps[i] }; }
+$('skip').onclick = () => { const to = ahead(); tapped = 0; if (to) { jumped = to.i; go(to.i); } };
+let tapped = 0;                                                       // when the button back was tapped last
+/** Back as in a music player (issue 36): to the start of this step; again within 2 seconds, or at the start already, to the start of the one before. Found by going back from here: after a change between Beginner and Advanced the steps begin anew. */
+const startAt = i => { while (i && number(i - 1) === number(i)) i--; return i; };
+$('first').onclick = () => {
+  const again = tapped && performance.now() - tapped < 2000, start = startAt(at), i = start && (again || (at === start && !turned)) ? startAt(start - 1) : start;
+  tapped = performance.now(); jumped = i; go(i);
+};
+$('pause').onclick = () => { if (!busy) go(at); else if (paused) { pauseIs('Pause'); free(); turnOf(false); } else hold(); };
+/** The speaker at the top. Off or on in the middle: it goes on from the sentence that is there. On when the step is over: the step is said again. The choice holds for every cube, also the next time. */
+function speaker() { const b = $('sound'); b.className = voice.on ? '' : 'muted'; b.setAttribute('aria-label', T(voice.on ? 'Turn the voice off' : 'Turn the voice on')); b.title = b.getAttribute('aria-label'); quiet(); }
+$('sound').onclick = () => { voice.turn(!voice.on); write(SOUND, { time: Date.now(), on: voice.on }); speaker(); keep(); turnOf(waits); if (voice.on && !busy) go(at); else roll(); };
+// the other way: at once, or after the moves that are played now (way.js)
+document.querySelectorAll('[data-way]').forEach(b => { b.onclick = () => {
+  if (b.dataset.way === wayNow()) return;
+  const s = steps[at], to = change(parts, rules, from, at, s.cube.copy().turn(s.turn.slice(0, moving ? turned + 1 : turned).join(' ')), b.dataset.way);
+  parts = to.parts; build(); if (to.go === null) { keep(); ways(); } else go(to.go);
+}; });
+// lost: compare with how the cube should look, turn by turn backwards, and go on from there
+let past = [], back = 0;
+function compare(k) {
+  back = k;
+  const { step, done, cube } = past[k], m = done ? steps[step].turn[done - 1] : null, last = { y: 'the turn to the left', "y'": 'the turn to the right', y2: 'half round', side: 'it was laid on its side' }[m] || m;
+  screen('lost');
+  $('lostHold').textContent = `${T('Hold it with')}${words.lang === 'en' ? ' ' : ''}${hands(cube)}.`;
+  $('lostWhen').textContent = T(`${k ? `${k} turn${k > 1 ? 's' : ''} back` : 'Now'}${last ? `, just after ${last}` : k === past.length - 1 ? ', the Skewb you started with' : ''}.`);
+  $('lostNo').disabled = k === past.length - 1;
+  new Drawing($('lostCube')).show(cube);
+}
+$('lostBtn').onclick = () => { halt(); past = history(steps, at); compare(0); };
+$('lostNo').onclick = () => compare(back + 1);
+$('lostYes').onclick = () => {
+  const { step, done } = past[back];
+  screen('guide');
+  if (done < steps[step].turn.length) go(step, done);                 // the rest of its turns
+  else { at = step; keep(); halt(); line('Press Next to go on.'); }
+};
+$('lostPhotos').onclick = () => $('restart').click();
+$('again').onclick = () => { halt(); parts = [first(parts[0].colours, wayNow())]; build(); go(0); $('where').textContent = T('Your Skewb must look like this, or press New Skewb.'); };
+$('restart').onclick = () => { halt(); screen('photos'); };
+document.onkeydown = e => { if ($('guide').hidden || e.target.closest('button,a')) return; const [on, off] = words.lang === 'he' ? ['ArrowLeft', 'ArrowRight'] : ['ArrowRight', 'ArrowLeft']; if (e.key === on) $('next').click(); if (e.key === off) $('back').click(); if (e.key === ' ') { e.preventDefault(); $('pause').click(); } };
+addEventListener('resize', () => { if (!$('guide').hidden && !busy) drawing.show(steps[at].after, steps[at].marks); });
+
+// the language: a button on the first screen, and one beside the speaker while guiding (the step is said again), for the page and its voice. For everyone since 2026-12-25
+const LANG = KEEP + '-lang';
+function language(lang) { turnPage(lang); if (VOICE) voice.load(lang === 'he' ? 'voice/he/index.json' : 'voice/index.json'); const other = lang === 'he' ? ['en', 'English', 'EN'] : ['he', 'עברית', 'עב']; for (const b of [$('lang'), $('lang2')]) [b.lang, b.title, b.textContent] = [other[0], other[1], b === $('lang') ? other[1] : other[2]]; $('lang2').setAttribute('aria-label', other[1]); say(noticed); }
+$('lang').onclick = $('lang2').onclick = () => { const lang = words.lang === 'he' ? 'en' : 'he'; try { localStorage.setItem(LANG, lang); } catch { /* not allowed here */ } language(lang); if (!$('guide').hidden) go(at); };
+let spoken = 'en'; try { spoken = localStorage.getItem(LANG) || spoken; } catch { /* not allowed here */ }
+language(spoken);
+
+// Opened again: the first screen, with "My Skewbs". A reload, or an address with a Skewb: that one, where it was.
+const [what, given] = [location.hash.slice(1).split('=')[0], decodeURIComponent(location.hash).split('=')[1]];
+screen('photos');
+openLasting([KEEP, RECENT, MINE, SOUND, SPEED], (key, t) => { const old = read(key); let k = null; try { k = JSON.parse(t); } catch { return; } if (!k || old && (old.time || 0) >= (k.time || 0)) return; memory[key] = t; try { localStorage.setItem(key, t); } catch { /* not allowed here */ } if (key === SOUND && VOICE) { voice.turn(k.on); speaker(); } if (key === SPEED && PACE.reader[k.pace]) { pace = k.pace; quiet(); } if (!$('library').hidden && !document.querySelector('.naming')) library(); });
+if (what === 'cube') page.then(() => { const k = rules && long(given); if (k) begin(null, k.from, k, true); });

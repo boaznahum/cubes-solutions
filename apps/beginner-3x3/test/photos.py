@@ -6,8 +6,8 @@
                               python3 test/photos.py DIR faces > FACES.json   (the colours of all squares of all sets, in all lights: for test/stickers.mjs)
                               python3 test/photos.py DIR/black uneven faces > test/uneven.json   (the colours read in uneven light, made-up cubes only: for issue 108 in test/comments.cjs)
                               python3 test/photos.py six photos  (JPG, PNG or HEIC: prints what it read; look if it is right)
-Real photos stay out of git: they are in Drive, "Photos of the cubes" (My-Videos-ai/3x3), a folder for each set, with its truth.json: "seen": what each
-photo shows, row by row, read by eye; "fits": false if the six are not one cube: then the page must say so."""
+Every set of Boaz's that was once read wrong is in test/sets/NAME (Boaz, 2026-12-26), and `sets` always reads those too. The first real photos are in Drive, "Photos of the cubes" (My-Videos-ai/3x3), a folder for each set, with its truth.json: "seen": what each
+photo shows, row by row, read by eye; "fits": false if the six are not one cube: then the page must say so; "cubes": how many real cubes fit them, if more than one: then the page must ask."""
 import glob, json, os, subprocess, sys, tempfile  # noqa: E401
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np
@@ -68,14 +68,14 @@ def one(a):
     r = read([f"{there}/{k}.jpg" for k in range(1, 7)], {**LIGHTS, **UNEVEN}.get(name, LIGHTS["as it is"]), SHAPES.get(name, lambda im: im))
     if "seen" in t:                                                    # real photos: each may be read any way round
         same = [any(a == b for b in ways(s)) for a, s in zip(t["seen"], r.get("seen") or ["?" * 9] * 6)]
-        right = all(same) and (len(r.get("cubes") or []) == 1 and r["solvable"] if t["fits"] else r.get("error") == "moved")
+        right = all(same) and (len(r.get("cubes") or []) == t.get("cubes", 1) and r["solvable"] if t["fits"] else r.get("error") == "moved")
         if r.get("cubes") and t["fits"]:                               # the page takes the nearest real cube: that one counts, not each square
             c = r["cubes"][0]
-            right = all(any(a == b for b in ways("".join(c[f"{f}{i}{j}"] for i in (1, 2, 3) for j in (1, 2, 3)))) for a in t["seen"] for f in "UDFBRL" if c[f + "22"] == a[4])
+            right = all(any(a == b for b in ways("".join(c[f"{f}{i}{j}"] for i in (1, 2, 3) for j in (1, 2, 3)))) for a in t["seen"] for f in "UDFBRL" if c[f + "22"] == a[4]) and len(r["cubes"]) == t.get("cubes", 1)
         t["light"] = "real" if all(same) else f"real, {same.count(False)} photos with a square misread"
     else:
         right = bool(r.get("cubes")) and t["squares"] in r["cubes"]
-    note = "" if right and all(r["sure"]) and len(r.get("cubes") or [1]) == 1 else json.dumps({k: r.get(k) for k in ("sure", "fit", "photos", "error", "twice", "missing", "cost", "unsure", "why")})
+    note = "" if right and all(r["sure"]) and len(r.get("cubes") or [1]) == t.get("cubes", 1) else json.dumps({k: r.get(k) for k in ("sure", "fit", "photos", "error", "twice", "missing", "cost", "unsure", "why")})
     how = "right" if right else "asked" if r.get("error") in ("misfit", "twice") or r.get("solvable") is False and not r.get("moved") else "WRONG"          # asked: the page says that this is no real cube, and what to look at
     return right, how != "WRONG", f"{how}  cube {os.path.basename(there)} ({t['light']}), {name}: {len(r.get('unsure') or [])} squares hard to read, cost {r.get('cost')}, strain {r.get('strain')}, {r.get('ms')} ms {note}"
 
@@ -94,6 +94,7 @@ if __name__ == "__main__":
         names = {"shapes": SHAPES, "uneven": UNEVEN}.get(sys.argv[2] if len(sys.argv) == 3 else "", LIGHTS)
         if sys.argv[2:] == ["sets"]:                                   # nothing may be missing, or "all right" would mean nothing
             sets = {k: sorted(glob.glob(os.path.join(sys.argv[1], k, "*", "truth.json"))) for k in ("black", "plain", "real")}
+            sets["in the repository"] = sorted(glob.glob(os.path.join(HERE, "sets", "*", "truth.json")))
             if not all(sets.values()):
                 sys.exit("missing: " + ", ".join(k for k, v in sets.items() if not v) + ". How to get them: README.md, the sets of photos")
             dirs, names = [os.path.dirname(f) for v in sets.values() for f in v], ["as it is"]

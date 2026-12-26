@@ -8,10 +8,11 @@
 <link rel="canonical" href="https://boaznahum.github.io/cubes-solutions/guides/skewb/">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/style.css">
+<style>@media print { h3 { break-after: avoid; } }</style>
 </head>
 <body>
-<main>
-  <div class="crumb"><a href="../">← All puzzles</a><a class="print-btn" href="cheat-sheet.html">Cheat sheet</a></div>
+<main class="whole-moves">
+  <div class="crumb"><a href="../">← All puzzles</a><a class="print-btn" href="cheat-sheet-bw.html">B&amp;W cheat</a><a class="print-btn" href="cheat-sheet.html">Cheat sheet</a></div>
   <h1>Skewb: Beginner's Method</h1>
   <p class="credit"><strong>Credit.</strong> The four steps follow the <a href="https://www.gancube.com/pages/gancube-tutorials-skewb">GAN Skewb tutorial</a> (gancube.com) and <a href="https://www.speedcube.com.au/blogs/speedcubing-solutions/how-to-solve-a-skewb-in-4-steps-easy-to-follow-beginners-steps">Speedcube Australia: How to solve a Skewb in 4 steps</a>. The notation and the centre algorithm are the ones on the <a href="../polaris-cube/">Polaris Cube</a> page, which takes the algorithm from the video <a href="https://youtu.be/-k71Fdnp2j4">How To Solve A Polaris Cube</a> by <a href="https://www.youtube.com/@SimplyBaileyJ">Simply Bailey</a>. Written with <a href="https://claude.ai/code">Claude Code</a> (December 2026).</p>
   <p class="lead"><strong>Goal: every face one colour.</strong> Four steps: the white face, the yellow corners, the yellow centre, the last centres. You turn only two corners, Left and Right, as on the Polaris page.</p>
@@ -26,6 +27,7 @@
         <li><a href="#moves">The four moves</a></li>
         <li><a href="#turns">Turning the whole puzzle</a></li>
       </ol></li>
+    <li><a href="#story">The story: all 4 steps</a></li>
     <li><a href="#step1">Step 1: the white face</a>
       <ol>
         <li><a href="#step1-first">The first corner</a></li>
@@ -38,13 +40,18 @@
         <li><a href="#step2-cases">The two cases</a></li>
       </ol></li>
     <li><a href="#step3">Step 3: the yellow centre</a></li>
-    <li><a href="#step4">Step 4: the last centres</a></li>
+    <li><a href="#step4">Step 4: the last centres</a>
+      <ol>
+        <li><a href="#step4-one">One matches</a></li>
+        <li><a href="#step4-none">None match</a></li>
+      </ol></li>
     <li><a href="#sources">Sources and assumptions</a></li>
   </ol>
   </nav>
 
   <h2 id="cheat-sheet">Cheat sheet</h2>
   <p>The whole solve on one printable page, with pictures: <a href="cheat-sheet.html"><strong>open the cheat sheet</strong></a>, then print it from your browser.</p>
+  <p>For a black-and-white printer, one page too: <a href="cheat-sheet-bw.html"><strong>black-and-white cheat sheet</strong></a>. Letters stand for the colours, and grey pieces don't matter.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h2 id="notation">How to hold it, and the moves</h2>
@@ -53,7 +60,7 @@
   <p><strong>Hold the puzzle with a face toward you: that face is the front.</strong> The top is up. In every picture the front is the big face on the left, with the word "front" under it; you also see the top and the right face.</p>
   <p>Only two corners turn: the two <strong>top corners of the front face</strong>. They are the <strong>Left</strong> corner and the <strong>Right</strong> corner.</p>
   <figure>
-    <img src="img/hold.svg" style="max-width:480px;margin:0 auto" alt="A solved Skewb, blue front, yellow top, red right. Labels: front, top, right, and the two top corners of the front face: Left corner and Right corner">
+    <img src="img/hold.svg?v=1226k" style="max-width:480px;margin:0 auto" alt="A solved Skewb, blue front, yellow top, red right. Labels: front, top, right, and the two top corners of the front face: Left corner and Right corner">
     <figcaption>The hold. The Left and Right corners are the two top corners of the front face.</figcaption>
   </figure>
   <figure>
@@ -65,19 +72,19 @@
   <h3 id="moves">The four moves</h3>
   <p>The same moves as on the <a href="../polaris-cube/">Polaris Cube</a> page. A <strong>down</strong> move brings the top down to the front; an <strong>up</strong> move sends the front up to the top. The letter is there for short sequences: <code>R</code> and <code>L</code> are the corners, <code>'</code> is the other way.</p>
   <figure>
-    <img src="img/move-right-down.svg" style="max-width:520px;margin:0 auto" alt="Right down, R prime. Before: the arrow runs over the top front edge next to the Right corner, from the top down onto the front. After: the top centre (yellow) is on the front, the front centre on the right, the right centre on top. Outlined pieces moved">
+    <img src="img/move-right-down.svg?v=1226k" style="max-width:520px;margin:0 auto" alt="Right down, R prime. Before: the arrow runs over the top front edge next to the Right corner, from the top down onto the front. After: the top centre (yellow) is on the front, the front centre on the right, the right centre on top. Outlined pieces moved">
     <figcaption><strong>Right down</strong> (<code>R'</code>): the top comes down to the front.</figcaption>
   </figure>
   <figure>
-    <img src="img/move-right-up.svg" style="max-width:520px;margin:0 auto" alt="Right up, R. The arrow runs from the front up onto the top next to the Right corner. After: the front centre is on top">
+    <img src="img/move-right-up.svg?v=1226k" style="max-width:520px;margin:0 auto" alt="Right up, R. The arrow runs from the front up onto the top next to the Right corner. After: the front centre is on top">
     <figcaption><strong>Right up</strong> (<code>R</code>): the front goes up to the top. It undoes Right down.</figcaption>
   </figure>
   <figure>
-    <img src="img/move-left-down.svg" style="max-width:520px;margin:0 auto" alt="Left down, L. The arrow runs from the top down onto the front next to the Left corner. After: the top centre is on the front, the front centre on the left">
+    <img src="img/move-left-down.svg?v=1226k" style="max-width:520px;margin:0 auto" alt="Left down, L. The arrow runs from the top down onto the front next to the Left corner. After: the top centre is on the front, the front centre on the left">
     <figcaption><strong>Left down</strong> (<code>L</code>): the top comes down to the front.</figcaption>
   </figure>
   <figure>
-    <img src="img/move-left-up.svg" style="max-width:520px;margin:0 auto" alt="Left up, L prime. The arrow runs from the front up onto the top next to the Left corner. After: the front centre is on top">
+    <img src="img/move-left-up.svg?v=1226k" style="max-width:520px;margin:0 auto" alt="Left up, L prime. The arrow runs from the front up onto the top next to the Left corner. After: the front centre is on top">
     <figcaption><strong>Left up</strong> (<code>L'</code>): the front goes up to the top. It undoes Left down.</figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
@@ -85,11 +92,11 @@
   <h3 id="turns">Turning the whole puzzle</h3>
   <p>Three ways to turn the whole puzzle in your hands. They are written in words, never as letters.</p>
   <figure>
-    <img src="img/turn-left.svg" style="max-width:520px;margin:0 auto" alt="Turn left, top stays on top: the blue front goes to the left and the red right face comes to the front">
+    <img src="img/turn-left.svg?v=1226k" style="max-width:520px;margin:0 auto" alt="Turn left, top stays on top: the blue front goes to the left and the red right face comes to the front">
     <figcaption><strong>Turn left</strong>: a quarter turn, the top stays on top. The right face comes to the front. (<strong>Turn right</strong> is the other way.)</figcaption>
   </figure>
   <figure>
-    <img src="img/turn-half.svg" style="max-width:520px;margin:0 auto" alt="Turn half round, top stays on top: the green back comes to the front">
+    <img src="img/turn-half.svg?v=1226k" style="max-width:520px;margin:0 auto" alt="Turn half round, top stays on top: the green back comes to the front">
     <figcaption><strong>Turn half round</strong>, the top stays on top. The back comes to the front.</figcaption>
   </figure>
   <figure>
@@ -99,11 +106,32 @@
   <p class="note">Other Skewb guides (GAN's too) use the competition notation, with letters such as <code>U</code>, <code>B</code> or <code>D</code> for other corners. This page doesn't: it uses only the Left and Right corners and turns the whole puzzle instead.</p>
 
   <p class="back"><a href="#contents">↑ Contents</a></p>
+  <h2 id="story">The story: all 4 steps</h2>
+  <p><strong>First the corners, then the centres.</strong> Every turn moves corners and centres together. But one longer sequence moves three centres and no corner, so the centres can wait until the end.</p>
+  <ul>
+    <li><strong>White goes at the bottom.</strong> There, a Left or Right move touches only one of the four white corners, so the others stay safe.</li>
+    <li><strong>The yellow corners come almost free.</strong> When the white corners are in, the four yellow ones are in their places too. They can only be twisted.</li>
+    <li><strong>The centres come last,</strong> yellow first, then the four on the sides.</li>
+  </ul>
+  <p>Each step starts where the one before ends and keeps its work.</p>
+  <table>
+    <tr><th>Step</th><th>Starts from</th><th>Goal when done</th><th>Parity?</th></tr>
+    <tr><td><a href="#step1">1.&nbsp;White face</a></td><td>A scramble</td><td>White centre and four white corners at the bottom, side colours matching</td><td>No</td></tr>
+    <tr><td><a href="#step2">2.&nbsp;Yellow corners</a></td><td>Step 1: 0, 2 or 4 corners show yellow on top</td><td>All four show yellow on top: every corner is done</td><td>No: never 1 or 3</td></tr>
+    <tr><td><a href="#step3">3.&nbsp;Yellow centre</a></td><td>Step 2. Already on top? Skip this step</td><td>The yellow centre on top</td><td>No</td></tr>
+    <tr><td><a href="#step4">4.&nbsp;Last centres</a></td><td>Step 3: 0, 1 or 4 side centres match</td><td>Solved</td><td>No: never 2 or 3</td></tr>
+  </table>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+
   <h2 id="step1">Step 1: the white face</h2>
-  <p><strong>Goal: the white centre at the bottom with its four white corners, white down, and on each side the two bottom corners showing the same colour.</strong> The top corners and the side centres don't matter yet.</p>
+  <p><strong>Goal: the white centre at the bottom with its four white corners, white down, and on each side the two bottom corners showing the same colour.</strong> Starts from a scramble.</p>
+  <ul>
+    <li><strong>Matters:</strong> the white centre and the four white corners, with their side colours.</li>
+    <li><strong>Doesn't matter:</strong> the four top corners and the other centres.</li>
+  </ul>
   <figure>
-    <img src="img/goal1.svg" style="max-width:520px;margin:0 auto" alt="The goal of Step 1, seen a little from below so the white bottom shows: white centre and four white corners at the bottom; on each side the two bottom corners show the same colour. The other pieces are grey">
-    <figcaption>The goal of Step 1, seen a little from below. Grey pieces can be anything.</figcaption>
+    <img src="img/goal1.svg?v=1226g" style="max-width:420px;margin:0 auto" alt="The goal of Step 1: white centre and four white corners at the bottom; on each side the two bottom corners show the same colour. The other pieces are grey. The left, back and bottom faces float beside the puzzle">
+    <figcaption>The goal of Step 1. Three faces are hidden: the left, the back and the bottom. In the pictures they float beside the puzzle, as if you see through it. Grey pieces can be anything.</figcaption>
   </figure>
   <p><strong>Hold: white centre at the bottom</strong> for all of Step 1. <strong>Front: the face whose bottom right corner you fill next.</strong> Each white corner goes in at the <strong>bottom front right</strong>. Right up and Right down move only this one bottom corner; Left moves only the bottom front left one, and the sequences below put it back.</p>
   <h3 id="step1-first">The first corner</h3>
@@ -114,20 +142,20 @@
   <ol>
     <li><strong>Turn left.</strong> The corner you just did goes to the bottom front left, and the next empty place comes to the bottom front right.</li>
     <li><strong>Find the corner that goes here.</strong> It has white and the front colour of the corner at the bottom front left.</li>
-    <li><strong>Bring it down</strong> to the bottom front right, if it isn't there. On top it can only be at the front left (<strong>Right down</strong>) or at the back right (<strong>Right up</strong>).</li>
+    <li><strong>Bring it down</strong> to the bottom front right, if it isn't there. On top it can only be at the front left (<strong data-case="bring" data-at="ULF">Right down</strong>) or at the back right (<strong data-case="bring" data-at="URB">Right up</strong>).</li>
     <li><strong>Twist it</strong> so white faces down (below).</li>
   </ol>
   <figure>
-    <img src="img/s1-next.svg" style="max-width:560px;margin:0 auto" alt="Left: a white corner done at the bottom front right, outlined in orange. Turn left, top stays on top. Right: the corner is now at the bottom front left, and the next empty place is at the bottom front right">
+    <img src="img/s1-next.svg?v=1226c" style="max-width:560px;margin:0 auto" alt="Left: a white corner done at the bottom front right, outlined in orange. Turn left, top stays on top. Right: the corner is now at the bottom front left, and the next empty place is at the bottom front right">
     <figcaption>After each corner, turn left: the corner done (orange) goes to the bottom front left.</figcaption>
   </figure>
   <figure>
-    <img src="img/s1-bring.svg" style="max-width:600px;margin:0 auto" alt="Two rows, the white corner outlined in orange. On top at the front left: Right down brings it to the bottom front right. On top at the back right: Right up brings it there. The corner done at the bottom front left stays">
-    <figcaption>Bringing the corner (orange) down. The corner done stays.</figcaption>
+    <img src="img/s1-bring.svg?v=1226c" style="max-width:600px;margin:0 auto" alt="Two rows, the white corner outlined in orange. On top at the front left: Right down brings it to the bottom front right. On top at the back right: Right up brings it there. White faces the front after both. The corner done at the bottom front left stays">
+    <figcaption>Bringing the corner (orange) down. The corner done stays. Here white then faces the front: twist it next.</figcaption>
   </figure>
-  <p><strong>Second corner only:</strong> it can also be at the bottom back left. Turn half round, do Right up, turn half round back. Now it is on top: bring it down as above.</p>
+  <p><strong>Second corner only:</strong> it can also be at the bottom back left. <span data-case="back" data-at="DLB">Turn half round, do Right up, turn half round back.</span> Now it is on top: bring it down as above.</p>
   <figure>
-    <img src="img/s1-back.svg" style="max-width:600px;margin:0 auto" alt="The second corner, outlined in orange, at the bottom back left: seen as held and turned half round. After turning half round, Right up and turning half round back, it is on top at the back right">
+    <img src="img/s1-back.svg?v=1226g" style="max-width:600px;margin:0 auto" alt="The second corner, outlined in orange, at the bottom back left: hidden, so it shows on the left and back faces, which float beside the puzzle. Half round: it is at the bottom front right. Right up and half round: it is on top at the back right">
     <figcaption>The second corner at the bottom back left: half round, Right up, half round.</figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
@@ -136,19 +164,28 @@
   <p>The corner is at the bottom front right. Look where its <strong>white</strong> faces:</p>
   <ul>
     <li>White down: nothing to do.</li>
-    <li>White facing the <strong>front</strong>: <code>L R L' R'</code> (Left down, Right up, Left up, Right down).</li>
-    <li>White facing the <strong>right</strong>: <code>R L R' L'</code> (Right up, Left down, Right down, Left up).</li>
+    <li>White facing the <strong>front</strong>: <code data-case="twist" data-at="DRF" data-shows="white F">L R L' R'</code> (Left down, Right up, Left up, Right down).</li>
+    <li>White facing the <strong>right</strong>: <code data-case="twist" data-at="DRF" data-shows="white R">R L R' L'</code> (Right up, Left down, Right down, Left up).</li>
   </ul>
   <figure>
-    <img src="img/s1-twist.svg" style="max-width:600px;margin:0 auto" alt="Two rows. The corner at the bottom front right, outlined in orange, with white facing the front: after L R L prime R prime, white faces down. With white facing the right: after R L R prime L prime, white faces down. The corner done stays">
-    <figcaption>The two twist cases. The corners done stay.</figcaption>
+    <img src="img/s1-twist.svg?v=1226g" style="max-width:600px;margin:0 auto" alt="Two rows. The corner at the bottom front right, outlined in orange, with white facing the front: after L R L prime R prime, white faces down. With white facing the right: after R L R prime L prime, white faces down. The bottom face floats below the puzzle: white arrives there. The corner done stays">
+    <figcaption>The two twist cases. On the bottom face, below the puzzle, you see white arrive. The corners done stay.</figcaption>
   </figure>
   <p>Do the four corners in turn. Then Step 1 is done.</p>
 
   <p class="note">This step also does the corners of the <a href="../polaris-cube/#plan">Polaris Cube</a> (its Step 1): the turns are the same. Hold the white star at the bottom. When the four white corners are in, all 8 corners are in place.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <h2 id="step2">Step 2: the yellow corners</h2>
-  <p><strong>Goal: all four top corners show yellow on top.</strong> <strong>Hold: white at the bottom, yellow corners on top</strong>, as you finished Step 1. <strong>Front: chosen by the case</strong>, below.</p>
+  <p><strong>Goal: all four top corners show yellow on top.</strong> Then every corner is done. Starts from Step 1: the white face is done.</p>
+  <ul>
+    <li><strong>Matters:</strong> which way the four top corners show their yellow. The white face stays done.</li>
+    <li><strong>Doesn't matter:</strong> the yellow centre and the four side centres.</li>
+  </ul>
+  <figure>
+    <img src="img/goal2.svg?v=1226g" style="max-width:420px;margin:0 auto" alt="The goal of Step 2: all four top corners show yellow on top, and every corner's side colours match. The top and side centres are grey. The left, back and bottom faces float beside the puzzle">
+    <figcaption>The goal of Step 2. Grey pieces can be anything.</figcaption>
+  </figure>
+  <p><strong>Hold: white at the bottom, yellow corners on top</strong>, as you finished Step 1. <strong>Front: chosen by the case</strong>, below.</p>
   <p>The top corners are already in their places; they can only be twisted. You will see 0, 2 or all 4 with yellow on top.</p>
   <h3 id="sledge">The sledgehammer</h3>
   <pre>Right down, Left down,
@@ -156,64 +193,107 @@ Right up, Left up
 (R' L R L')</pre>
   <p>It twists the four top corners and keeps the white face. It also moves some centres; Steps 3 and 4 fix them. It is GAN's "S" and the first half of the Polaris star algorithm.</p>
   <figure>
-    <img src="img/sledge-steps.svg" style="max-width:460px;margin:0 auto" alt="Five pictures: the case with no yellow on top, then after Right down, Left down, Right up and Left up, with the arrow of the next move. The last picture shows yellow on top of all four top corners. Centres are grey">
+    <img src="img/sledge-steps.svg?v=1226e" style="max-width:460px;margin:0 auto" alt="Five pictures: the case with no yellow on top, then after Right down, Left down, Right up and Left up, with the arrow of the next move. The last picture shows yellow on top of all four top corners. Centres are grey">
     <figcaption>The sledgehammer move by move. Each arrow shows the next move.</figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h3 id="step2-cases">The two cases</h3>
   <ul>
-    <li><strong>No yellow on top.</strong> Two corners next to each other show their yellow on the same side. Turn the puzzle so that side is <strong>on the right</strong>. Do the sledgehammer. Done.</li>
-    <li><strong>Two with yellow on top.</strong> Turn the puzzle so a twisted corner is <strong>at the top front right with its yellow facing the front</strong>. Do the sledgehammer. Now none has yellow on top: do the case above.</li>
+    <li><strong>All four yellow on top:</strong> done, go to Step 3.</li>
+    <li><strong>No yellow on top.</strong> Two corners next to each other show their yellow on the same side. Turn the puzzle so that side is <strong>on the right</strong>. Do <code data-case="none-up" data-shows="yellow R">R' L R L'</code>. Done.</li>
+    <li><strong>Two with yellow on top.</strong> Turn the puzzle so a twisted corner is <strong>at the top front right with its yellow facing the front</strong>. Do <code data-case="two-up" data-shows="yellow F">R' L R L'</code>. Now none has yellow on top: do the case above.</li>
   </ul>
   <figure>
-    <img src="img/s2-none.svg" style="max-width:380px;margin:0 auto" alt="No yellow on top, seen as held and turned half round. The two right corners, outlined in orange, show yellow on the right face. After R prime L R L prime, all four top corners show yellow on top">
+    <img src="img/s2-none.svg?v=1226e" style="max-width:520px;margin:0 auto" alt="No yellow on top. The two right corners, outlined in orange, show yellow on the right face. After R prime L R L prime, all four top corners show yellow on top">
     <figcaption>No yellow on top: the two yellows facing the same way (outlined in orange) on the right.</figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <figure>
-    <img src="img/s2-two.svg" style="max-width:380px;margin:0 auto" alt="Two corners with yellow on top. The top front right corner, outlined in orange, has its yellow facing the front. After R prime L R L prime no corner shows yellow on top">
+    <img src="img/s2-two.svg?v=1226e" style="max-width:520px;margin:0 auto" alt="Two corners with yellow on top. The top front right corner, outlined in orange, has its yellow facing the front. After R prime L R L prime no corner shows yellow on top">
     <figcaption>Two with yellow on top: a twisted corner at the top front right, yellow facing the front (outlined in orange).</figcaption>
   </figure>
   <div class="player" data-anim="step2"><p class="pl-cap">Animation of Step 2 from two yellows on top. It needs JavaScript; the pictures above show the same.</p></div>
 
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <h2 id="step3">Step 3: the yellow centre</h2>
-  <p><strong>Goal: the yellow centre on top.</strong> If it is there already, go to Step 4. <strong>Hold: white at the bottom. Front: turn the puzzle so the yellow centre is at the back.</strong> Then do the <strong>star algorithm</strong>, the same one as in the <a href="../polaris-cube/#stars">Polaris Cube stars step</a>:</p>
+  <p><strong>Goal: the yellow centre on top.</strong> Starts from Step 2: every corner is done.</p>
+  <ul>
+    <li><strong>Matters:</strong> the yellow centre. The corners and the white centre stay done.</li>
+    <li><strong>Doesn't matter:</strong> the four side centres.</li>
+  </ul>
+  <figure>
+    <img src="img/goal3.svg?v=1226g" style="max-width:420px;margin:0 auto" alt="The goal of Step 3: the yellow centre on top, every corner done. The side centres are grey. The left, back and bottom faces float beside the puzzle">
+    <figcaption>The goal of Step 3. Grey pieces can be anything.</figcaption>
+  </figure>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+  <ul>
+    <li><strong>Yellow centre on top:</strong> done, go to Step 4.</li>
+    <li><strong>Yellow centre on a side.</strong> <strong>Hold: white at the bottom. Front: turn the puzzle so the yellow centre is at the back.</strong> Do <span data-case="star-top" data-at="B"><code>R' L R L'</code>, turn half round, <code>R' L R L'</code></span>. Done.</li>
+  </ul>
+  <figure>
+    <img src="img/s3.svg?v=1226g" style="max-width:600px;margin:0 auto" alt="Before: the yellow centre, outlined in orange, at the back, on the back face that floats behind the puzzle. After R prime L R L prime, half round, R prime L R L prime it is on top. Outlined centres moved">
+    <figcaption>The yellow centre (outlined in orange) goes from the back to the top.</figcaption>
+  </figure>
+  <p>In words, the sledgehammer twice, with a half turn of the puzzle between. This is the <strong>star algorithm</strong>, the same one as in the <a href="../polaris-cube/#stars">Polaris Cube stars step</a>:</p>
   <pre>Right down, Left down,
 Right up, Left up,
 turn half round,
 Right down, Left down,
 Right up, Left up</pre>
   <p>Named as you held it at the start, it moves three centres: <strong>back → top, top → front, front → back</strong>. The left, right and bottom centres stay, and so do all the corners. The puzzle ends turned half round.</p>
-  <p class="note">The Skewb centres move exactly like the Polaris stars: the same four moves, the same algorithm, the same 360 ways the six can be mixed up. So if you know the <a href="../polaris-cube/#stars">Polaris rule for the stars</a>, you can use it here for Steps 3 and 4 together.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
-  <figure>
-    <img src="img/s3.svg" style="max-width:380px;margin:0 auto" alt="Before: the yellow centre, outlined in orange, at the back, seen turned half round. After the star algorithm it is on top. Outlined centres moved">
-    <figcaption>The star algorithm brings the yellow centre (outlined in orange) from the back to the top.</figcaption>
-  </figure>
   <div class="player" data-anim="star"><p class="pl-cap">Animation of the star algorithm. It needs JavaScript; the picture above shows the same.</p></div>
 
+  <p class="note">The Skewb centres move exactly like the Polaris stars: the same four moves, the same algorithm, the same 360 ways the six can be mixed up. So if you know the <a href="../polaris-cube/#stars">Polaris rule for the stars</a>, you can use it here for Steps 3 and 4 together.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <h2 id="step4">Step 4: the last centres</h2>
-  <p><strong>Goal: every centre the colour of its face.</strong> The star algorithm leaves the left, right and bottom centres alone. So here you <strong>lay the puzzle on its side</strong>: white goes to the left, yellow to the right, and they stay put.</p>
-  <p>Look at the four side centres (white at the bottom, yellow on top):</p>
+  <p><strong>Goal: every centre the colour of its face.</strong> Then the puzzle is solved. Starts from Step 3: the yellow centre is on top.</p>
   <ul>
-    <li><strong>All four right:</strong> the puzzle is solved.</li>
-    <li><strong>None of them right:</strong> lay it on its side and do the star algorithm. Stand it up again, white at the bottom. Now exactly one is right.</li>
-    <li><strong>One right.</strong> <strong>Hold: white at the bottom. Front: turn the puzzle so the right one is on the right.</strong> Lay it on its side: the right one goes to the bottom. Look at the <strong>top</strong> centre: its colour belongs either on the front or on the back. <strong>If it belongs on the back, turn half round.</strong> Do the star algorithm. Done.</li>
+    <li><strong>Matters:</strong> the four side centres. Everything else stays done.</li>
+    <li><strong>Doesn't matter:</strong> nothing. This is the last step.</li>
   </ul>
   <figure>
-    <img src="img/s4-go.svg" style="max-width:380px;margin:0 auto" alt="Laid on its side, white left, yellow right. The bottom centre is right. The top centre, outlined in orange, is the colour of the front. After the star algorithm every centre is right">
-    <figcaption>The top centre (outlined in orange) belongs on the front: go. The star algorithm solves it.</figcaption>
+    <img src="img/goal4.svg?v=1226h" style="max-width:420px;margin:0 auto" alt="The goal of Step 4: the solved puzzle, every face one colour. The left, back and bottom faces float beside the puzzle">
+    <figcaption>The goal of Step 4: solved.</figcaption>
+  </figure>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+  <p>The moves are the ones of Step 3. They leave the left, right and bottom centres alone. So here you <strong>lay the puzzle on its side</strong>: white goes to the left, yellow to the right, and they stay put.</p>
+  <p><strong>Hold: white at the bottom.</strong> Turn the puzzle round and look at the four side centres. A centre <strong>matches</strong> when it has the colour of the corners round it:</p>
+  <ul>
+    <li><strong>All four match:</strong> the puzzle is solved.</li>
+    <li><strong>One matches:</strong> one round of the moves solves it.</li>
+    <li><strong>None match:</strong> one round of the moves, and then one matches.</li>
+  </ul>
+  <h3 id="step4-one">One matches</h3>
+  <ol>
+    <li>White at the bottom. <strong>Front: turn the puzzle so that the centre that matches is on the right.</strong></li>
+    <li><strong>Lay it on its side:</strong> that centre goes to the bottom.</li>
+    <li>Look at the <strong>top</strong> centre. Has it the colour of the front face's corners? Go on. If not, <strong>turn half round</strong>: now it has.</li>
+    <li>Do <span data-case="star-one"><code>R' L R L'</code>, turn half round, <code>R' L R L'</code></span>. Solved.</li>
+  </ol>
+  <figure>
+    <img src="img/s4-go.svg?v=1226j" style="max-width:520px;margin:0 auto" alt="The centre that matches is on the right. Laid on its side, it is at the bottom, and the top centre, outlined in orange, has the colour of the front. After R prime L R L prime, half round, R prime L R L prime every centre matches">
+    <figcaption>The top centre (outlined in orange) has the colour of the front: do the moves at once.</figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <figure>
-    <img src="img/s4-half.svg" style="max-width:380px;margin:0 auto" alt="The top centre, outlined in orange, is green, the colour of the back. Turn half round, then the star algorithm: every centre is right">
-    <figcaption>The top centre (outlined in orange) belongs on the back: turn half round first, then the star algorithm.</figcaption>
+    <img src="img/s4-half.svg?v=1226j" style="max-width:520px;margin:0 auto" alt="The centre that matches is on the right. Laid on its side, the top centre, outlined in orange, has the colour of the back face. After half round it has the colour of the front. After R prime L R L prime, half round, R prime L R L prime every centre matches">
+    <figcaption>The top centre (outlined in orange) has the colour of the back: turn half round first, then do the moves.</figcaption>
   </figure>
-  <div class="player" data-anim="step4"><p class="pl-cap">Animation of the last case: turn half round, then the star algorithm. It needs JavaScript; the picture above shows the same.</p></div>
+  <div class="player" data-anim="step4"><p class="pl-cap">Animation of this last case. It needs JavaScript; the picture above shows the same.</p></div>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
 
+  <h3 id="step4-none">None match</h3>
+  <ol>
+    <li>White at the bottom, any side in front. <strong>Lay it on its side.</strong></li>
+    <li>Do <span data-case="star-none"><code>R' L R L'</code>, turn half round, <code>R' L R L'</code></span>.</li>
+    <li><strong>Stand it up,</strong> white at the bottom: again the top goes to the right. Now exactly one matches: do <a href="#step4-one">One matches</a>.</li>
+  </ol>
+  <figure>
+    <img src="img/s4-none.svg?v=1226j" style="max-width:520px;margin:0 auto" alt="None of the four side centres matches. Lay it on its side. After R prime L R L prime, half round, R prime L R L prime, stand it up, white at the bottom: one centre matches, outlined in orange">
+    <figcaption>None match: after one round, one matches (outlined in orange). Go on with the case above.</figcaption>
+  </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <h2 id="sources">Sources and assumptions</h2>
   <ul>
@@ -226,7 +306,7 @@ Right up, Left up</pre>
   <footer class="contact">Questions or corrections: <a href="mailto:boaznahum2@gmail.com">boaznahum2@gmail.com</a></footer>
 </main>
 <script src="../assets/zoom.js" defer></script>
-<script src="anim.js?v=1226b"></script>
+<script src="anim.js?v=1226j"></script>
 <script src="../assets/player.js"></script>
 </body>
 </html>
