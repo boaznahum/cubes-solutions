@@ -10,5 +10,6 @@ A live Polaris Cube on the phone. Under construction: `PLAN.md`. The rules of al
 | `src/player.js`, `src/pace.js` | What the buttons do; all times |
 | `src/notes.js`, `src/version.js` | What the menu says; the version |
 | `test/player.mjs` | The buttons: `node player.mjs` |
+| `test/page.cjs` | The page and its menu on phone sizes |
 | `test/rests.py` | `src/cube.js` against the clips' `moves.py`, all 38 matrices after each step |
 | `test/look.cjs` | The live cube beside Blender's pictures of the clip |
