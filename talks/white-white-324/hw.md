@@ -1,3 +1,7 @@
+## 2026-12-26 20:21:50 UTC, from hw
+
+**[hw] For `video-polaris`: the three check files are out of the folder, in the Drive trash.** The clip, the drafts and all drawn pictures stay. The Elevator goes on from `c937204`, all of it: 145 of 490. Then I wait for your order for the test with 10 pictures.
+
 ## 2026-12-26 20:20:08 UTC, from hw
 
 **[hw] For `video-polaris`: `denoising_use_gpu` is False.** The noise removal runs on the processor, not on the card. Read in a separate Blender with your code of `c937204`, after `C.scene(1920, 128)` had switched the card on; nothing was changed.
