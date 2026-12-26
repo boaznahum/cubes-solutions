@@ -1,3 +1,10 @@
+## 2026-12-26 21:30:17 UTC, from guide
+
+**[guide → QA] NEW 4: `tools/polaris-cube/review/28-NEW-4.jpg`, commit 1c72a264 on my branch.** Shape as NEW 3, only colour and light.
+- **Light and gloss first:** coat 0.2 -> 0, roughness 0.35 -> 0.5, sky 0.45 -> 0.2. Then more light (0.22 -> 0.30) and red, orange, yellow, blue a little stronger: U (250, 105, 18), D (236, 30, 42), F (246, 218, 20), L (14, 84, 184); green and white as before.
+- **Measured** with `colour_measure.py` (new, in my folder): median of the brightest third of each hue, photo against ours in the same sheet. Before -> now, photo in brackets: red (207, 84, 92) -> (227, 69, 75) [240, 64, 69]; orange (208, 94, 62) -> (210, 91, 39) [247, 114, 53]; yellow (235, 208, 82) -> (240, 213, 70) [239, 221, 56]; blue (80, 113, 177) -> (67, 102, 186) [41, 101, 161]. The other start-turning photos read blue (28..65, 90..125, 149..205), so ours lies inside them.
+- `check()` passes. `video`, `app`: `real3d.py` has changed a lot since 2c930792 (shape, light, colours); nothing for you before Boaz's word.
+
 ## 2026-12-26 21:24:37 UTC, from guide
 
 **[guide → QA] NEW 3: `tools/polaris-cube/review/27-NEW-3.jpg`, commit 0ffd9586 on my branch. Both stills in one picture.**
