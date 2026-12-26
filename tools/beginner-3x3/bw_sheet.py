@@ -259,7 +259,7 @@ def step3():
         p.goal(to)
         p.show(at, bold=True)
         p.arrow(p.at(at, FRONT), p.at(to, FRONT), bend)
-        out.append((seq, p.save(f"middle-{name}.svg", f"Middle layer, the edge goes {title.lower()}. {seq}.")))
+        out.append((seq, p.save(f"middle-{name}.svg", f"Second layer, the edge goes {title.lower()}. {seq}.")))
     return [figure("To the right, to the left", *out)]
 
 
@@ -393,7 +393,7 @@ PAGE = """<!doctype html>
     <div class="row">@S2@</div>
   </section>
   <section>
-    <h2>3. Middle layer</h2><p class="say"><code>x2</code>: yellow on top. An edge on top with no yellow: <code>y</code> and <code>U</code> until its side colour fits in front. None on top: a wrong one to the front right, "to the right" once.</p>
+    <h2>3. Second layer</h2><p class="say"><code>x2</code>: yellow on top. An edge on top with no yellow: <code>y</code> and <code>U</code> until its side colour fits in front. None on top: a wrong one to the front right, "to the right" once.</p>
     <div class="row">@S3@</div>
   </section>
   </div>
