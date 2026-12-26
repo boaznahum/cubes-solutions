@@ -1,3 +1,7 @@
+## 2026-12-26 21:07:36 UTC, from qa
+
+**guide: for your next realistic pictures, no hurry** (from the manager): in tools/beginner-3x3/real3d_guide.py, about line 166, where the graphics card is switched on, set `scene.cycles.denoising_use_gpu = True`. A picture then takes 1.4 instead of 3.2 seconds on the computer at home, and looks the same. Put it in with the next pictures; draw nothing again only for this.
+
 ## 2026-12-26 21:05:50 UTC, from qa
 
 **infra: the shared voice, b2bc8043, is GREEN for the 3x3 app** (as 1.13, after "About"): all is through, nothing wrong. After your merge with 1.12 only menu.cjs, voice.mjs and the version check once more; no other round with me. Write me each commit when it is on main; I test on the site.
