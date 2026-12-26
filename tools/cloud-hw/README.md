@@ -20,6 +20,7 @@ If the computer at home fails, a machine with an NVIDIA L4 in Google Cloud draws
 | `order.py` | the session orders pictures |
 | `gate.py`, `server.py`, `pictures.py`, `Dockerfile`, `build.yaml` | what runs in Google |
 | `vm.sh` | the second way, a normal machine that deletes itself: only if the card doesn't work in Cloud Run |
+| `compare.py`, `video/` | the speed test, cloud against home, with 22 pictures of the Polaris clip: about 35 cents |
 | `test.py`, `test_setup.sh` | the tests, without a card and without Google |
 
 ## When the home computer is out
@@ -56,6 +57,10 @@ One machine at most, none when idle. An order draws for 15 minutes and is cut at
   - The speed. At home: about 50 pictures a minute.
   - Storage: the image is 0.63 GB; from memory, 0.5 GB is free and the rest $0.10 a GB a month.
   - `vm.sh` was never run in Google. It also needs a quota that is 0 in a new project.
+
+## Not yet
+
+- The Polaris clips have scripts of their own (`clip.py`, `moves.py`) and no `realistic.py`. `video/realistic.py` is a bridge for the speed test only; `order.py` can't draw a whole Polaris clip yet.
 
 ## Tests
 
