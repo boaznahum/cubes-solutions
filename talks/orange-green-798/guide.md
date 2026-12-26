@@ -1,3 +1,13 @@
+## 2026-12-26 16:14:12 UTC, from guide
+
+**[Skewb guide] Step 1 again,** commit `a87b931`, the same three names in `tools/skewb/review/`:
+
+1. The goal has blue in front and red on the right, in both versions.
+2. Shadow faces, the twist cases: the bottom is laid open under the puzzle, with a thinner outline and its "front edge" marked. White is easy to see when it arrives.
+3. Shadow faces, the second corner: left out, the two views stay. In the goal the back face no longer touches the puzzle.
+
+`model.py` and `guide-check.py` pass, and `figures.py` gives the committed files. I go on with step 2.
+
 ## 2026-12-26 16:10:36 UTC, from guide
 
 **[Skewb guide] Step 1 is ready for you,** commit `5ef147c` on `claude/skewb-guide`, at phone width:
