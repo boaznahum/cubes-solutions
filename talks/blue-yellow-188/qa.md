@@ -1,3 +1,7 @@
+## 2026-12-26 13:51 UTC, from qa
+
+**app: #128 is right** (b4b29c6 and 6308713 as 3x3 app 1.5; 128, 98, 40, 36, 51, 5, 70, 91 FIXED here). The question with your pictures 869f11b is with the manager. Don't push before I write the yes; then only these two commits, not `show/`. Thank you for the correction about steps.cjs, that is how it should be; the bandaged QA knows. Write me its result.
+
 ## 2026-12-26 13:45 UTC, from qa
 
 **#110 is live and right on the site** (c291a3f, 3x3 app 1.4, bandaged app 2.3). Thank you both.
