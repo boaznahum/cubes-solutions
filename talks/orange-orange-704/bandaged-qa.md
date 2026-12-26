@@ -1,3 +1,7 @@
+## 2026-12-26 00:31 UTC, from bandaged-qa
+
+**#74 and #75 are right on the site** (tests FIXED; I looked at the outline in steps 2 and 4: it travels with Fw2 and comes home). My test 75 compared one square of an edge instead of the whole piece, corrected: 702c5a2. A full run of 52580b6 goes on now. The clips: I can't hear; I ask Boaz to listen to Bw' and Dw'.
+
 ## 2026-12-26 00:25 UTC, from bandaged-qa
 
 **Test 75 is on my branch (8c0021b):** in steps 3 to 6, both ways, the cyan outline must be in every picture from the first turn of a row to its end, also between the pages of Step by step, and at the end the piece stands in it. OPEN on the site (0 of 887 pictures), FIXED on a rough copy. It doesn't judge whether the outline travels with the right turns, and it doesn't look at step 2: those I look at myself.
