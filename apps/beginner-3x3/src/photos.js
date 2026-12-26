@@ -111,10 +111,18 @@ const SURE = .42;
 /** A side is a square: seen from above it is about as wide as it is high. A net of the wrong rows is flatter, and loses. */
 const flat = q => { const d = (a, b) => Math.hypot(q[a][0] - q[b][0], q[a][1] - q[b][1]), w = d(0, 1) + d(3, 2), h = d(0, 3) + d(1, 2); return Math.max(0, .8 - Math.min(w, h) / Math.max(w, h)); };
 
+/** A dark photo as if there had been more light, only to find the face: its brightest places become nearly white. (issue 134) */
+function lit({ data, w, h }) {
+  const many = new Uint32Array(256); let n = 0; for (let i = 0; i < data.length; i += 44) { many[Math.max(data[i], data[i + 1], data[i + 2])]++; n++; }
+  let top = 255; for (let left = n * .02; top > 60 && (left -= many[top]) > 0;) top--;
+  if (top >= DIM) return { data, w, h };
+  const more = Uint8ClampedArray.from({ length: 256 }, (_, v) => v * 235 / top); return { data: data.map((v, i) => (i % 4 === 3 ? v : more[v])), w, h };
+}
+const DIM = 170;
 /** {q, sure}: the 4 corners of the face in the photo's pixels. sure = false: ask the reader to put the corners right.
  *  near: corners the reader has placed roughly. */
-export function findFace(img, near) {
-  const b = bright(img), s = b.step;
+export function findFace(photo, near) {
+  const img = lit(photo), b = bright(img), s = b.step;
   const [first, more] = near ? [[near.map(p => [p[0] / s, p[1] / s])], []] : guesses(b);
   const done = q => { const [t, f] = settle(p => fit(b, p), q); return [t, f - (near ? 0 : flat(t))]; }, tries = first.map(done);
   // no net of black lines? Then perhaps a cube without stickers
