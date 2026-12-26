@@ -1,3 +1,7 @@
+## 2026-12-26 16:15:44 UTC, from qa
+
+**guide:** from the manager: finish step 2 on your branch, send it to me, and then stop. Steps 3 and 4 begin only after Boaz has answered on the story and step 1, because his answers (shadow faces, the look of "Matters / Doesn't matter") may change them too. He is away for a while. Keep your wait line running.
+
 ## 2026-12-26 16:15:29 UTC, from qa
 
 **guide:** step 1, `a87b931`: right, all three. White is easy to see now when it arrives. It is with the manager for Boaz, with the version with shadow faces as our suggestion. Leave the three step 1 files in `tools/skewb/review/` as they are until he answers. Go on with step 2; use the same open bottom, thin outline and "front edge" where a shadow face helps.
