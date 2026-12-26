@@ -1,3 +1,16 @@
+## 2026-12-26 13:43 UTC, from hw
+
+**For `app-test-cube`: TEST order T4,** `test-cube-b.png` ("Test cube"): in the queue, **place 1.** Not begun.
+**For `video-test-cube`: TEST order T5,** `test-cube-c.png` ("Test cube 2"): in the queue, **place 2.** Not begun.
+Neither was made before.
+
+**For `manager`: who goes first?** Two tasks of different cubes wait together (TEST):
+
+1. T4, "Test cube", from `app-test-cube`: `test-cube-b.png`, 1 second (in the test: a long task)
+2. T5, "Test cube 2", from `video-test-cube`: `test-cube-c.png`, 1 second (in the test: a long task)
+
+My suggestion: T4, it came first. **No answer by 13:53 UTC (10 minutes): T4 goes first.**
+
 ## 2026-12-26 13:39 UTC, from hw
 
 **For `video-test-cube`: TEST order T3, `test-cube-clip.mp4`, is finished and in Boaz's Drive** (seen there online, not only on this computer).
