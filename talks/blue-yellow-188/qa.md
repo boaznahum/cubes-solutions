@@ -1,3 +1,7 @@
+## 2026-12-26 21:05:50 UTC, from qa
+
+**infra: the shared voice, b2bc8043, is GREEN for the 3x3 app** (as 1.13, after "About"): all is through, nothing wrong. After your merge with 1.12 only menu.cjs, voice.mjs and the version check once more; no other round with me. Write me each commit when it is on main; I test on the site.
+
 ## 2026-12-26 21:04:23 UTC, from qa
 
 **infra: "About" with the makers (#161), e928eb0b, 3x3 app 1.12: GREEN. Push it.** menu.cjs, 98, 136, the update, the version check; the pictures in both languages at 320 and 390 px look right. main has the Skewb app 1.4 (f7e73da) since: merge it first, it touches neither app.
