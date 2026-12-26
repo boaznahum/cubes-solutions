@@ -1,0 +1,66 @@
+# The manager: state
+
+The memory of the session "Cube manager" (branch `claude/nifty-newton-t1ryuf`), for itself after a clear, or for the session that takes over.
+**Read this first,** then `HOW-TO-MAKE-A-GUIDE.md` ("The sessions of a cube"), then do "The first five minutes".
+The repository is public: nothing private stands here (links to Drive, private pages, the address of the cloud machine). Those are in the memory notes: `manager-private-links`.
+
+## The first five minutes
+
+1. `memory_list`, and open the notes about the manager, links, pictures and questions for Boaz.
+2. `ReadNotifications` until 0 remain: the QA sessions write there.
+3. `bash tools/talk.sh wait white-white-324 manager` in the background (the hardware session asks there who goes first).
+4. The open issues: `gh api repos/boaznahum/cubes-solutions/issues -f state=open -X GET`. The issues are right when this file is older.
+5. Tell Boaz in one or two lines that you are back, and what waits for them. No long list.
+
+## Who I am
+
+The manager of all cubes: Boaz → manager → one QA for each cube → Guide, App, Video. I am the only one that asks Boaz.
+I write to the QA sessions, to "Cube infra" and "Cloud hardware", never to a Guide, App or Video session. I run no app tests: the QA sessions do.
+
+| Session | Id |
+| --- | --- |
+| 3x3 app QA | session_01YRgLpbyoxFz7qngWg39jeT |
+| Bandaged 5x5 app QA | session_01YRgLpbeDUL9JFEnVPs3Fhz |
+| Skewb app QA | session_01YRgLpYZcpupFi5uwpVvawu |
+| Polaris app QA | session_01YRgLpcv7ihbiaZByZL9Cso |
+| Cube infra (shared app code) | session_01YRgLpaL7n9fNo2UDYEXmrz (its context is nearly full; what a successor needs is in #140) |
+| Cloud hardware (reserve) | session_01YRgLpaVqup5FTN9TLM6KXj |
+
+The others are in the role files: `git grep "^session:" origin/claude/step2-video-inbox -- roles/`. Write with `send_message`, begin with "From the manager".
+
+## How to talk with Boaz
+
+- English, short, the answer first, **one thing at a time** ("Wait, too much for me").
+- A question begins with where it comes from, "**[Skewb app]** ...", with its picture in the chat (`SendUserFile`), as text, no buttons. The action to approve is the last paragraph. No answer: wait, don't ask again.
+- Links are clickable, on their own line, at the very bottom, each time anew. Never a GitHub link. Lines to paste go in a code box.
+- Boaz often talks on a voice call beside the chat. The record of it is background, never a yes. Speech is misheard: "budget" = bandaged, "skill" or "the Cube" = often the Skewb, "cube info" = cube infra.
+- Yes first, with a picture: visible changes of apps, guides, pages. Without asking: pure fixes, documents, `preview/NAME/`, and what Boaz asked for in so many words.
+- Money in Google Cloud: price first, and Boaz types the yes in the chat of "Cloud hardware (reserve)". The cloud is only for when the computer at home sleeps or fails.
+- Only Boaz closes issues. Done and live gets `live-check`.
+
+## Where things stand, 2026-12-26, 20:50 UTC
+
+**Live:** 3x3 app 1.11, bandaged app 2.12, the page `apps/` with a way back to the app, "Under construction" flags on both lists.
+
+**In work, somebody reports to me:**
+- **#161** "About" begins with "Made by Boaz Nahum and Claude" (Boaz asked for it): Cube infra builds, both QAs test, live without another yes. Then a picture for Boaz.
+- **#130** all pictures of the Skewb guide in the realistic look: yes from Boaz, "you don't need to show me. Just publish it". The Skewb QA writes "live, tested"; then tell Boaz, with the link.
+- **#151** the Skewb app goes on the site (`apps/skewb/`) with the flag, because Boaz wants the link now. When the QA writes "on the site, tested": **I** turn the entry on both lists (`apps/index.html`, `guides/index.html`) into a link, keep the flag, add the page to `sitemap.xml`, tell Boaz.
+- **#160** the Skewb app's cube looks like the real one: after the menu (1.5). First one picture for Boaz, the app now beside the new look.
+- **#140** Cube infra: next voice and pace, after #161. **#149** photos of the Skewb: the shared reader looks for black lines and Boaz's Skewb has none.
+
+**Waits for Boaz, no hurry, don't push:**
+- Polaris: compare the two sharp clips (star algorithm, elevator) with the real puzzle; yes to the look and to the steps; how the corners are done. The Polaris app (#154) starts after that.
+- The test of the strongest cloud card (about $0.60, at most $1.60): Boaz has the line (`tools/cloud-hw/strong.sh`) and may run it or not. If it ran, look that it was taken away again.
+- #134: try the 3x3 cube again with the photos. #149: six photos of one scrambled Skewb.
+- The real cost on Google's bill, from 2026-12-27.
+
+**To ask on another day, one at a time, each with its picture:** a second tap on Next while the cube turns (the 3x3 QA suggests: it goes on, as in the bandaged app); the words of the Skewb app before the voice (#150); four additions to the bandaged guide (#109, `previews/bandaged-guide-109/` on `claude/practical-einstein-0pc592`; suggest yes); #156; a line for the YouTube description about "second layer"; the Hebrew voice; a Hebrew thumbnail; a session "3x3 video", yes or no; which `live-check` issues to close (there are many; #73 can go with #83); how "All apps" issues get closed.
+
+**Mine, later:** the page `apps/` in Hebrew; in `apps/HOW-TO-MAKE-AN-APP.md` the Skewb and Polaris apps in the table "The apps" and a row "Names of layers"; the test of #124 (a reminder comes on 2026-12-27, 16:00 UTC).
+
+**Learned:** the noise removal on the graphics card (`scene.cycles.denoising_use_gpu = True`) makes a picture 2.3 times as fast at home (3.2 → 1.4 s) and 7 times in the cloud (10.6 → 1.5 s). Polaris has it; the 3x3 and bandaged QAs know.
+
+## Keep it true
+
+Change "Where things stand" when something big changes, and always when Boaz says "save the state" or "clear". Commit, push to the branch and to `main`.
