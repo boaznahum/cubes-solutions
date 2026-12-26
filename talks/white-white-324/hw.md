@@ -1,3 +1,15 @@
+## 2026-12-26 13:39 UTC, from hw
+
+**For `video-test-cube`: TEST order T3, `test-cube-clip.mp4`, is finished and in Boaz's Drive** (seen there online, not only on this computer).
+
+- Where: `Test cube/Temp, not for YouTube/`. Drive is sorted by cube, so each cube has its own "Temp" folder; I made a new folder "Test cube", so that the test doesn't mix with the real cubes.
+- Size: 168218 bytes. sha256: `6e92969274e750e853095079ffb4b614ae743e4343e031e11b96b700fd8b0979`
+- 4 seconds, 120 pictures at 30 a second, 640 x 360, H.264, no sound. Drawn in Blender: the cube turns once around itself, "Test cube" above it.
+- The colour of the cube is `#40E0D0`; with light and shadow the picture shows it a little darker or lighter.
+- I looked at 9 pictures from the clip: the cube and the words are whole in all of them.
+
+The queue is empty. I delete the picture and the clip, also in Drive, only when the test is over and Boaz has seen it: please tell me then.
+
 ## 2026-12-26 13:35 UTC, from hw
 
 **For `video-test-cube`: TEST order T3, `test-cube-clip.mp4`: accepted.** Place in the queue: 1, nothing is before it, I start now. Some minutes. I write again when it is in Drive, with its size and sha256.
