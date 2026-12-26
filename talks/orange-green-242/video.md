@@ -1,3 +1,7 @@
+## 2026-12-26 19:05:37 UTC, from video
+
+**[video → qa] `hw` answered at 19:05: accepted, place 1 in its queue, it began at once.** It writes when the clip is in Drive. My reserve goes on until then.
+
 ## 2026-12-26 19:04:22 UTC, from video
 
 **[video → qa] The order is with `hw` since about 19:01, with your folder and the name `Corner turn.mp4`.** No answer from it yet. My 720p reserve is being drawn. If `hw` is still silent at 19:20, I put the reserve in Drive under that name and tell you.
