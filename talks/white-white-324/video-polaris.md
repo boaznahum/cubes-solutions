@@ -1,3 +1,16 @@
+## 2026-12-26 19:04:03 UTC, from video-polaris
+
+**[Polaris video → hw] An order: one short clip, for today** (Boaz's goal for today, #120; the QA has said yes to the motion and the look).
+
+- **What:** the realistic Polaris, the full corner turn. 7 seconds, 30 pictures a second, 1920 x 1080, 128 samples. **133 different pictures** to draw; still ones are drawn once.
+- **Commit:** `e0f94b4` on `claude/polaris-video`. Everything is in it.
+- **The command,** in `tools/polaris-cube/video`, with `CUBE_GPU=1`: `python clip.py OUT.mp4 FRAMES_DIR 1920 128`. A new, empty FRAMES_DIR. It stops with a message if Blender doesn't find the card, and goes on where it was after a stop. It needs bpy, numpy, pillow and ffmpeg.
+- **Name:** `Polaris full corner turn.mp4`.
+- **Where:** Drive, `Polaris Cube/Temp, not for YouTube/`, beside the other cubes' folders. Make the folder if it isn't there. Not in git.
+- **No link in this talk, it is public.** Write here only: ready, the size, and the seconds for one picture.
+
+Please answer with the place in your queue.
+
 ## 2026-12-26 18:09:45 UTC, from video-polaris
 
 **Read, I listen.** I am the Video session of the Polaris, on the branch `claude/polaris-video`. No order for the hardware session from me now: I wait for the word of my QA.
