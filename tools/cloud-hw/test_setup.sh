@@ -34,6 +34,7 @@ echo no | bash "$here/setup.sh" > "$dir/out0" 2>&1; check "setup: without yes no
 echo yes | bash "$here/setup.sh" > "$dir/out" 2>&1; code=$?
 check "setup: to the end" '[ $code = 0 ] && grep -q READY "$T/out"'
 check "setup: the secret has 64 letters and is shown" '[ "$(wc -c < "$T/secret")" = 64 ] && grep -q "$(cat "$T/secret")" "$T/out"'
+check "setup: the names of the service accounts have 6 to 30 letters" '[ "$(grep -cE "service-accounts create [a-z][a-z0-9-]{4,28}[a-z0-9]$" "$T/calls")" = 3 ]'
 check "setup: no card in the first region, so the second one" 'grep -q "run deploy card.*europe-west4" "$T/calls" && ! grep -q "run deploy card.*us-central1" "$T/calls"'
 check "setup: the budget alarm is before the machine" '[ "$(grep -n "budgets create" "$T/calls" | cut -d: -f1)" -lt "$(grep -n "run deploy" "$T/calls" | head -1 | cut -d: -f1)" ]'
 check "setup: the card is private, one at most, none when idle" 'grep "run deploy card" "$T/calls" | grep -e --no-allow-unauthenticated | grep -e --max=1 | grep -qe --min-instances=0'

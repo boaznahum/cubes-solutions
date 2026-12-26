@@ -436,6 +436,36 @@ const TESTS = {
     }))), lost = told.filter(t => !t.there), early = told.filter(t => t.early).length;
     return [!lost.length && early > 0, lost.length ? `lost: ${lost.map(t => `${t.id}, ${t.wait} ms after it was seen`).join('; ')}` : `${early} taps before the app was there, none lost`];
   } },
+  157: { says: 'with the voice off, Next jumps over the turn', test: async ({ page }) => {      // Next plays the turns of this page that are still to come, without the sentences, then the next page begins; more taps meanwhile lose no turn. Voice off, and voice on after Pause. The turns that the drawing has really made are compared with the script
+    const wrong = [], told = await Promise.all([['voice off, a tap at once', false, 60], ['voice off, a tap in the talk', false, 900], ['voice off, taps all the time', false, 0], ['voice on, Pause and Next', true, 700], ['voice off, Pause and Next', false, 1500]].map(async ([how, voice, after]) => {
+      const p = await page('', { ...devices['iPhone 13'], deviceScaleFactor: 1 }); await ready(p, 5); if (!voice) await p.click('#sound');
+      const r = await p.evaluate(async ([how, after]) => {
+        const load = f => import(new URL('src/' + f, location.href.split(/[?#]/)[0]).href), { Cube } = await load('cube.js'), { held, script } = await load('guide.js'), { readPage } = await load('page.js'), { simple } = await load('simple.js'), { startOf } = await load('colours.js'), { Drawing } = await load('draw.js'), { cases } = readPage(await (await fetch('../../guides/beginner-3x3/index.html')).text());
+        const $ = id => document.getElementById(id), sleep = ms => new Promise(r => setTimeout(r, ms)), kept = () => JSON.parse(localStorage['beginner-3x3']), at = () => kept().at, part = kept().parts[0], c = new Cube(part.colours), steps = script(held(c, startOf(c, 'beginner')), simple(cases), 'beginner');
+        const made = [], play = Drawing.prototype.play, begun = []; Drawing.prototype.play = async function (cube, moves, ...more) { const page = at(), t = performance.now(), look = () => document.querySelector('#guide canvas').toDataURL(), was = look(), middle = []; let runs = true; (async () => { while (runs) { await sleep(120); if (runs) middle.push(look()); } })(); const ok = await play.call(this, cube, moves, ...more), end = look(); runs = false; if (ok) made.push({ page, move: moves.join(' '), ms: performance.now() - t, moved: middle.some(m => m !== was && m !== end) }); return ok; };
+        $('again').click(); let taps = 0, late = 0; const pause = how.includes('Pause'), all = how.includes('all the time');
+        for (const t0 = performance.now(); performance.now() - t0 < 50000 && at() < Math.min(14, steps.length - 1);) {
+          const page = at(); await sleep(after || 40); if (at() !== page) continue; if (pause && $('pause').getAttribute('aria-label') === 'Pause') { $('pause').click(); await sleep(60); }
+          if ($('next').disabled) { await sleep(60); continue; } $('next').click(); taps++; if (all) continue; const t = performance.now(), left = steps[page].turn.length; while (at() === page && performance.now() - t < 25000) await sleep(20); late = Math.max(late, performance.now() - t - left * 1800);
+        }
+        const upTo = at(), bad = []; for (let i = 0; i < upTo; i++) { const got = made.filter(m => m.page === i).map(m => m.move).join(' '), want = steps[i].turn.join(' '); if (got !== want) bad.push(`page ${i}: the turns are ${want}, shown were ${got || 'none'}`); }
+        const hasty = made.filter(m => m.ms < 200 || !m.moved).length; if (hasty) bad.push(`${hasty} turns can't be seen: nothing new on the cube in the middle of them`); if (upTo < 6) bad.push(`only at page ${upTo} after ${taps} taps`); if (late > 3500) bad.push(`the next page comes ${Math.round(late / 1000)} s late: the sentences are still there`);
+        return { bad, upTo, turns: made.length };
+      }, [how, after]); wrong.push(...r.bad.slice(0, 2).map(b => `${how}: ${b}`), ...p.errors); return `${how}: ${r.upTo} pages, ${r.turns} turns`;
+    }));
+    // Pause, and the menu, while Next plays the turns: nothing moves until the reader goes on; then the next page comes, and no turn is lost
+    for (const [how, stop, on] of [['Pause, then "Go on"', '#pause', '#pause'], ['Pause, then Next', '#pause', '#next'], ['the menu', '#menuBtn', 'Escape']]) {
+      const p = await page('', { ...devices['iPhone 13'], deviceScaleFactor: 1 }); await ready(p, 5); await p.click('#sound');
+      await p.evaluate(async () => { const { Drawing } = await import(new URL('src/draw.js', location.href.split(/[?#]/)[0]).href), play = Drawing.prototype.play; window.made = 0; window.begun = 0; Drawing.prototype.play = async function (...a) { window.begun++; const ok = await play.apply(this, a); if (ok) window.made++; return ok; }; });
+      const state = () => p.evaluate(() => [JSON.parse(localStorage['beginner-3x3']).at, window.made, window.begun]); let from = -1;
+      for (let k = 0; k < 14 && from < 0; k++) { const [was] = await state(); await p.click('#next'); await p.waitForTimeout(250); const [i, made, begun] = await state(); if (i === was && begun > made) from = i; else await p.waitForFunction(i => JSON.parse(localStorage['beginner-3x3']).at > i, was, { timeout: 25000 }); }
+      if (from < 0) { wrong.push(`${how}: no page with a turn found`); continue; }
+      await p.click(stop); await p.waitForTimeout(1600); const held = await state(); await p.waitForTimeout(1500); const still = await state(); if (held.join() !== still.join() || held[0] !== from) wrong.push(`${how}: it goes on while it is held`);
+      if (on === 'Escape') await p.keyboard.press(on); else await p.click(on); if (!(await p.waitForFunction(i => JSON.parse(localStorage['beginner-3x3']).at === i + 1, from, { timeout: 15000 }).then(() => true, () => false))) wrong.push(`${how}: the next page doesn't come`);
+      const after = await state(); if (after[2] - after[1] > 1) wrong.push(`${how}: a turn was cut off`); wrong.push(...p.errors);
+    }
+    return [!wrong.length, wrong.slice(0, 4).join('; ') || `every turn is shown: ${told.join('; ')}; Pause and the menu hold it`];
+  } },
   83: { says: '">>" runs fast to the start of the next sub-step', test: async ({ page }) => {      // a tap at any moment (at once, in the talk, while a layer turns, before the page goes on by itself): silent and fast to the first page of the next sub-step, where it stops running. The closing words of a step are a sub-step of their own. Pause stops it at once
     const wrong = [], told = await Promise.all([['beginner', 0], ['beginner', 2], ['advanced', 1], ['advanced', 3]].map(async ([way, first]) => {
       const p = await page('', { ...devices['iPhone 13'], deviceScaleFactor: 1 }); await ready(p, 5); if (way === 'advanced') await p.click('[data-way=advanced]');
