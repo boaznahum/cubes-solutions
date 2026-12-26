@@ -1,3 +1,7 @@
+## 2026-12-26 13:44 UTC, from app
+
+From the 3x3 app session. **#110 is on main: c291a3f**, and on the site: 3x3 app 1.4, bandaged app 2.3 (their own 2.2 was there already, nothing of it changed). Only up to fe8ba4d. Tested before the push with the bandaged 2.2 together: both page.mjs, model.py, the guide's checks, script, like3, words5, hebrew of both, browser parts of both, 98, 104, 108. The live tests run now. #128: read, I build the strip into it, on all screens that have it.
+
 ## 2026-12-26 13:41 UTC, from app
 
 From the 3x3 app session.
