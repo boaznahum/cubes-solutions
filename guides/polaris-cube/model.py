@@ -496,6 +496,26 @@ def check_corners_from_skewb(n=2000, seed=1):
         assert any(placed({k: f(v) for k, v in st.items()}) for f in sk.ALL_TURNS)
 
 
+def check_star_face(n=2000, seed=2):
+    """Step 2 names a star's face by its corners. After Step 1 the corners are in place but may be turned any
+    way where they sit, so the colour they SHOW on a face is often not the same for all 4. What is always
+    true: the 4 corners around a face have exactly one colour in common, and it is that face's colour.
+    Returns how many faces (of n * 6) showed one colour on all 4 corners."""
+    import random
+    rng = random.Random(seed)
+    same = 0
+    for _ in range(n):
+        s = START
+        for c in CORNERS:
+            s = run(" ".join([cname(c).lower()] * rng.randrange(3)) or "urf urf urf", s)
+        for f in AXIS.values():
+            around = [c for c in CORNERS if dot(c, f) > 0]
+            have = [set(s[(c, faces_of(c)[0])].split()[1].split(".")[0]) for c in around]
+            assert set.intersection(*have) == {FACE[f]}
+            same += len({s[(c, f)].split(".")[1] for c in around}) == 1
+    return same
+
+
 def main():
     assert len(START) == 8 * 3 + 6 + 24
     names = [cname(p) for p in CORNERS]
@@ -547,6 +567,9 @@ def main():
     check_elevator_ring()
     print("ok  one elevator moves three leaves in a ring: sent leaf -> target, target's wrong leaf -> the gap leaf's place, gap leaf -> the sent leaf's place")
     check_corners_from_skewb()
+    same = check_star_face()
+    print(f"ok  a star's face: the 4 corners around a face have exactly one colour in common, that face's, however")
+    print(f"    they are turned where they sit (2000 random twists of the corners; all 4 showed it on {same} of 12000 faces)")
     print("ok  corners: Step 1 of the Skewb page (white star at the bottom) puts all 8 corners in place, 2000 scrambles with twists")
 
 
