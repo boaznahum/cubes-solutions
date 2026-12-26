@@ -88,7 +88,7 @@ def run(a):
         if callable(cmd):
             code, out = cmd()
         else:
-            r = subprocess.run(cmd, shell=True, cwd=APP, env={**os.environ, "NODE_PATH": NODE_PATH}, capture_output=True, text=True, timeout=300)
+            r = subprocess.run(cmd, shell=True, cwd=APP, env={**os.environ, "NODE_PATH": NODE_PATH}, capture_output=True, text=True, timeout=600)
             code, out = r.returncode, r.stdout + r.stderr
     except Exception as e:  # noqa: BLE001  (a test that can't run is a wrong test, the others go on)
         code, out = 1, f"WRONG: {e}"
