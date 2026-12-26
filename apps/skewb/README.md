@@ -39,5 +39,7 @@ When the words are accepted, in this folder:
 | `node test/script.mjs 1500`, `node test/hebrew.mjs` | both ways, every sentence is said; every text has its Hebrew |
 | `node build/bank.mjs check` | the ready Skewbs use every case |
 | `node test/buttons.cjs [390 760]` | ⏮ ⏭, a reload, a lost picture, Advanced, "I'm lost", My Skewbs, in a browser |
+| `node test/turns.cjs [1000] [3] [fast]` | a tap on Next every 1000 ms: is every turn drawn to its end, with 5 pictures or more? |
+| `node test/motion.cjs skewb 1000 [3]` | how many turns a reader sees who taps Next every 1000 ms, and the time between two pictures; also for `beginner-3x3` |
 | `node test/preview_look.cjs OUTDIR` | the copy that `build/preview.py` makes starts and guides |
 | `node test/page_look.cjs OUTDIR [390 760] [he]` | the whole app in a browser, with pictures. Needs `NODE_PATH=$(npm root -g)` |

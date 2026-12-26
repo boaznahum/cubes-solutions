@@ -12,6 +12,7 @@ ROOT, LAST, LIVE = os.path.abspath(os.path.join(APP, "../..")), os.path.join(APP
 SITE, NODE = "https://boaznahum.github.io/cubes-solutions/", "node test/"
 TESTS = {"issue by issue": NODE + "comments.cjs issues" + (" live" if LIVE else ""), "four screens": NODE + "live.cjs" + ("" if LIVE else " here"),
          "buttons, phone": NODE + "buttons.cjs 390 760", "buttons, small": NODE + "buttons.cjs 320 640", "buttons, on its side": NODE + "buttons.cjs 800 380",
+         "every turn is seen": NODE + "turns.cjs 1000 2", "... also with quick taps": NODE + "turns.cjs 300 5 fast",
          "reader's steps": NODE + "script.mjs 500", "stress": f"python3 test/stress.py qa{int(time.time()) % 1000} 500", "stress is strict": "python3 test/stress.py broken",
          "guide's marks": "python3 ../../tools/skewb/marks.py --check", "guide's words": NODE + "page.mjs", "links": NODE + "links.mjs", "Hebrew": NODE + "hebrew.mjs", "ready Skewbs": "node build/bank.mjs check",
          "Skewb = model": "python3 test/cube_model.py", "guide's model": "python3 ../../guides/skewb/model.py", "version": "python3 ../../tools/app-version-check.py", "common page": "python3 ../../tools/app-page-check.py"}

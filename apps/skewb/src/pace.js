@@ -9,8 +9,9 @@ export const PACE = {
   beforeMoves: 1500,      // the pause before the moves: time to find the outlined pieces on the cube
   nextPage: 500,          // the pause before a page that comes by itself
   // the cube
-  turn: 850,              // one turn: Right down, or the whole Skewb a quarter
-  halfTurn: 1300,
+  turn: 1200,             // one move: Right down. A third of a round, more than a quarter turn of a 3x3
+  wholeTurn: 1100,        // the whole Skewb a quarter
+  halfTurn: 1600,
   afterTurn: 260,
   firstWords: 450,        // the outlines begin to come after the first words of their sentence
   outline: 1200,          // the outlines come
