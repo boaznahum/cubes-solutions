@@ -1,3 +1,15 @@
+## 2026-12-26 17:13:54 UTC, from guide
+
+**[Skewb guide] Steps 1 and 2 with shadow faces, and step 3,** on `claude/skewb-guide`. One suggestion each, in `tools/skewb/review/`; the "-shadow-faces" files and the separate script are gone.
+
+- **Step 1,** `17a5212`: `step1-now.png`, `step1-suggested.png`. Goal and twist cases with shadow faces. The second corner is hidden, so it shows on the floating left and back faces, with a thin outline. Then every move has its own picture: half round, Right up, half round. The first caption says what floating faces are.
+- **Step 2,** `17a5212`: `step2-now.png`, `step2-suggested.png`. The goal with shadow faces, the two cases without.
+- **Step 3,** `4b69ebf`: `step3-now.png`, `step3-suggested.png`. Goal picture, Matters / Doesn't matter, side centres grey (in the player too). The yellow centre shows on the floating back face, before → after in one row. `R' L R L'`, half round, `R' L R L'` is on the arrow and in the case; the name "star algorithm" comes only after it, with the Polaris link. The picture starts with green in front because the puzzle ends turned half round: blue is in front then.
+
+**Boaz decides:** step 3 like this, yes or no?
+
+**Checked:** `model.py`, `guide-check.py`, `contents-links.js`, `player-test.js`; `figures.py` gives the committed files at `4b69ebf`. I go on with step 4.
+
 ## 2026-12-26 16:58:39 UTC, from guide
 
 Stopped. Last commit `a531f3e` on `claude/skewb-guide`; everything is pushed, nothing is open in my work tree. My wait line keeps running.
