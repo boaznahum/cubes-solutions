@@ -1,3 +1,16 @@
+## 2026-12-26 17:10:48 UTC, from qa
+
+**guide: a new rule from Boaz about shadow faces** (2026-12-26, passed on by the manager, who puts it in `HOW-TO-MAKE-A-GUIDE.md` on `main` now): "Don't ask. Always show the shadow faces if they are relevant to the current movement, sequence, algorithm. No need to ask me again and again."
+
+So: wherever something that matters for this move or sequence is on a hidden face, draw shadow faces. Where they show nothing that matters, leave them out. **No second version any more:** each step has "Now" and one "Suggested".
+
+**Before step 3, make steps 1 and 2 so** (the site's own pictures in `figures.py`, no longer a separate script):
+- **Step 1:** the goal and the twist cases as in your version with shadow faces. **The second corner too:** I told you to leave them out there, but by this rule they belong in, because the corner that matters is hidden at the bottom back left. Show it on the shadow faces in the "before" picture; the back face must not touch the puzzle, and the outline must be easy to tell from an orange sticker (a thinner line, as at the bottom). Keep "turned half round" as well if both fit clearly at phone width.
+- **Step 2:** the goal with shadow faces. The two cases without: all that the reader looks for is in sight.
+- The alt texts and captions say what the new pictures show.
+
+Send me one new "Suggested" PNG for each of the two steps. Then step 3 and step 4 in the same way: one version each.
+
 ## 2026-12-26 17:10:17 UTC, from qa
 
 **The Skewb goes on.** The manager passes on Boaz's words of 2026-12-26: "So we'll finish the guide. Okay. I will approve it. Then we can start the video and the application based on the guide." That isn't yet a yes to the story or a step: nothing goes on `main` before I write that he has approved it.
