@@ -137,8 +137,13 @@ export function assemble(faces) {
   // so a cube with two names exchanged fits as well as the right one: how good the names are counts too.
   const C = faces.map(f => linear(f.squares[4])), names = new Map(middles.map(m => (redOrange(C, m) ? swapped(m) : m)).map(m => [m.join(''), m])); let best = null, least = 1e9;
   for (const m of names.values()) { const x = judged([[shining(faces, m), m]]), all = x.cost + named(C, m)[0]; if (clean(x) && x.cost < BAD && all < least) { best = x; least = all; } }
-  return best && best.strain <= SHINY && !(clean(r) && r.strain <= best.strain && r.cost < best.cost + 200) ? best : r;
+  if (best && best.strain <= SHINY && !(clean(r) && r.strain <= best.strain && r.cost < best.cost + 200)) return best;
+  return clean(r) && r.cost > POOR ? misfit(r) : r;                  // it is a real cube, but hardly any square looks like it: better new photos than a false cube
 }
+/** 1400 readings in every light: right cubes cost up to 750 (one in 30 more), nine of ten false ones more (issue 134). */
+const POOR = 750;
+/** No cube fits; these photos fit least. */
+function misfit(r) { const most = Math.max(...r.bent); return { error: 'misfit', strain: r.strain, photos: r.bent.map((v, i) => (v > most / 2 ? i : -1)).filter(i => i >= 0) }; }
 /** The reading with shine explains much, so it must need little bending. Made-up shine: with 40 a few more cubes are read, and still no false one (test/shine.mjs, test/turned.mjs). */
 const SHINY = 30;
 /** ... and the squares must look like its colours: 180 to 340 in the photos of issue 134, in any light; 540 when one of the photos was no face at all. */
@@ -155,7 +160,7 @@ function judged(looks) {
     if (best.off.length < 5 && (sure || best.strain <= STRAIN)) return { cubes: [new Cube(best.shown)], solvable: false, moved: best.off, unsure: [] };
     if (sure) return { error: 'moved' };
   }
-  if (best.strain > STRAIN) { const most = Math.max(...best.bent); return { error: 'misfit', strain: best.strain, photos: best.bent.map((v, i) => (v > most / 2 ? i : -1)).filter(i => i >= 0) }; }
+  if (best.strain > STRAIN) return misfit(best);
   return best;
 }
 /** How far the photos must be bent to give a real cube. Made-up photos, 60 readings: right ones up to 89, wrong ones from 185; a face of another cube: mostly over 130. */
