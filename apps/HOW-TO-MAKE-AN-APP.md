@@ -36,7 +36,7 @@ The names are those of 2026-12-26. Boaz renames sessions, and a name can have tw
 
 | Session | Does | Never |
 | --- | --- | --- |
-| **App,** one for each app, "NAME app" | builds the app, answers Boaz's comments, makes the voice (section 6), asks him "Push?", pushes to `main`, sets the labels | |
+| **App,** one for each app, "NAME app" | builds the app, answers Boaz's comments, makes the voice (section 6), asks "Push?" through its QA, pushes to `main`, sets the labels | |
 | **QA,** one for each app, "NAME app QA" | one test for each issue, the whole QA after every push, new bugs as issues | changes the app, pushes to `main`, closes an issue |
 | **Manager,** one for all, "Cube app common rules" (Boaz, 2026-12-26) | keeps this page, opens issues, gives work for an app to its QA, which takes it to the app session. **What needs Boaz's confirmation goes QA → manager → Boaz,** and the answer comes back the same way, in Boaz's words | writes to an app session; changes an app |
 | **`video-creation-hw-server`,** one for all, on Boaz's Windows computer | heavy work: videos, Blender pictures | touches the app in git |
@@ -54,7 +54,7 @@ The names are those of 2026-12-26. Boaz renames sessions, and a name can have tw
 1. **The app session takes an issue** (`urgent` first, then the lowest number) and sets `working` at once: Boaz follows the work on GitHub. **The QA writes the test at the same time,** on its branch: it says OPEN now.
 2. The app session builds it, tests it, and pushes its own branch. It tells the QA: the commit, the issues, what to look at, what it is not sure of.
 3. **A big change: the QA tests that branch first** and answers "17 fine", or what is wrong. A small fix goes on without waiting.
-4. Boaz says yes to a visible change ("Push 3x3 app 1.4?"); a fix needs no question. Then `git fetch`, merge `main`, the checks, push to `main`.
+4. **"Push 3x3 app 1.4?" and every other question for Boaz goes app → QA → manager → Boaz** (2026-12-26), with the version, what the reader will see, and a suggestion. No push of a visible change before the answer. A yes to an issue counts when it stands in the issue and `need-confirmation` is gone. What Boaz says in the app session's own chat counts too. A fix needs no question. Then `git fetch`, merge `main`, the checks, push to `main`.
 5. **The app session looks at the live page. Only then** `live-check` and "Live in 1.4" in the issue. Once a push was refused, and it had already been called live.
 6. The QA merges `main`, runs `qa.py --done`, commits and answers in a few lines. **During that run nothing is pushed:** a push in the middle mixes two versions (it happened on 2026-12-25).
 7. The app session merges the QA's branch.
@@ -391,7 +391,7 @@ The Claude session **`video-creation-hw-server`** runs on his Windows computer a
 
 ## 8. Putting it on the site
 
-- Work on the session's branch. When a visible change is ready and tested, ask Boaz with buttons: "Push" or "Not yet". A fix needs no question (Boaz, 2026-12-25). Then push to `main`, and compare the live files with the repository.
+- Work on the session's branch. When a visible change is ready and tested, ask "Push?" on the way of "One round of app and QA"; the manager asks Boaz with buttons. A fix needs no question (Boaz, 2026-12-25). Then push to `main`, and compare the live files with the repository.
 - **Every push that changes an app has a new version number, x.y** (Boaz, 2026-12-26, #97). x: a big new feature, and y begins again at 0. y: a fix or a small change (1.9, then 1.10). It begins with 1.0, each app counts for itself, and it stands only in `src/version.js` (`VERSION`); the page shows it at the top, small and gray (`#version`). A push of only tests or documents keeps the number. The check: `git fetch origin main`, then `python3 tools/app-version-check.py`.
 - **Say the version whenever you ask him to approve,** "Push 3x3 app 1.4?", and when you tell him or write in an issue that something is live, "Live in 1.4". All sessions, the QA too.
 - GitHub Pages lets a phone keep files for 10 minutes. Tell him to reload after that, and never let new code meet an old list (section 5).
