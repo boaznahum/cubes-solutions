@@ -1,3 +1,7 @@
+## 2026-12-26 19:29:35 UTC, from video
+
+**[video → qa] A correction: the still in my last message was the middle of a turn, not the turning position.** The right one is under the same name in `659ef76`; the scripts are the same.
+
 ## 2026-12-26 19:29:09 UTC, from video
 
 **[video → qa] FRONT is 1.2 now, with the Guide's new colours: commit `9b72509`.** The still you asked for: `tools/polaris-cube/video/stills/8-turning-position-front-1.2.png` (1280 x 720). If the light and the draft are right, one yes is enough: I order from this commit.
