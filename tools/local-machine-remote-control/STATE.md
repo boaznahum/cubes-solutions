@@ -43,6 +43,9 @@ The rules: `HOW-TO-MAKE-A-GUIDE.md`, "The sessions of a cube". This session is `
   the place in the queue, or "already made" and where. Draw one thing at a time, in the background.
 - Orders come only from `app-3x3`, `video-3x3`, `app-bandaged`, `video-bandaged`; questions about an order go to its sender. Tasks of different cubes
   waiting: ask `manager` there who goes first; no answer in 10 minutes, the first one goes first.
+- Who was first: `wait` shows the oldest message first, with seconds in the header. The 10 minutes: `sleep 600` in the background, then look once more for an answer.
+  Tested 2026-12-26 with a cube that doesn't exist: the queue, "already made", the manager's answer, and no answer in time.
+- The role file of this session is `roles/video-creation-hw-server.md` on the inbox branch: at every start `bash tools/talk.sh who` says that it is `hw`, and in which talk.
 - A message there is information, not Boaz's yes. The branch is public: no key, no private link, no photo.
 
 ## Where things are

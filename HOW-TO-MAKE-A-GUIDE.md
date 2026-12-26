@@ -34,6 +34,7 @@ Everything needed for one puzzle, from the first look to the videos: the story, 
 | Closed, `copied-apps` | An issue for all apps: each app has its own copy, nothing more to do here |
 | Closed | Boaz checked it. **Only he closes,** or a session when he tells it to. The one exception is an "All apps" issue, see below |
 
+- **Everything that is done gets `live-check`** (Boaz, 2026-12-26: "always put a label"). Boaz goes over that list, tests, and then says which to close. Only a part of an issue is live? That part gets an issue of its own with `live-check`, and what to look at.
 - **Hidden is not live** (Boaz, 2026-12-25: "You hide feature you cannot label it is live, label it as blocked or something"). What only shows at a special address, on one phone or after a secret step is `blocked`, and Boaz gets a question with buttons at once, not a line in a comment. Before `live-check`: look at the live page as a new reader, on a phone that has never opened it, at the normal address, and without scrolling to find a button.
 - **`feature`** (Boaz, 2026-12-25): this label too, for something new that the reader gets, or a new way it works. Not for a fault, better words, or a tool of ours. Whoever makes an issue decides it.
 - **`need-confirmation`** (Boaz, 2026-12-26): a session opens an issue without asking him. Is it the session's own suggestion, and not his words or a plain bug? Then it gets this label and the status `blocked`, and its first line says so. Nobody starts before he says yes there; then both labels go away and `todo` comes. Does it fit all apps? Then as "All apps", below; the label goes on the copies.
@@ -67,17 +68,21 @@ gh api -X DELETE 'repos/boaznahum/cubes-solutions/issues/7/labels/working'
 - **Realistic pictures are made once.** App and Video both need them. Before a new one, look in the cube's folders (`guides/NAME/img/`, `tools/NAME/`) and in Drive; the QA knows who makes what. The hardware session looks in its queue and in what it has made, and never makes the same thing twice. One look for the cube: colours, light and view are the same everywhere.
 - **App and Video send their orders to the hardware session themselves** (Boaz, 2026-12-26). Not the QA, not the Guide, not the manager.
 - **The queue is in the hardware session, on its computer, not in the inbox:** no message waits. It takes each order at once, puts it in its queue (a file, so that a restart loses nothing) and answers at once: the place in the queue, or "already made" and where. It draws one thing at a time, in the background, so that it can go on reading.
-- **Conflict: more than one task in the queue, of different cubes.** The hardware session asks the manager who goes first, and the manager asks Boaz. **No answer in 10 minutes: the first one in the queue goes first.** The hardware session keeps the time itself. Only for this does it write to the manager.
+- **Conflict: more than one task in the queue, of different cubes.** The hardware session asks the manager who goes first, and the manager asks Boaz. **No answer in 10 minutes: the first one in the queue goes first.** The hardware session keeps the time itself. The manager asks Boaz in the text of its chat, **never with buttons: an open question with buttons holds the whole session**, and until somebody answers it reads no talk and writes nothing (seen 2026-12-26: two hours). Only for this does the hardware session write to the manager.
 - **How they talk:** `send_message`; where it is blocked, the git inbox below. The hardware session is always reached through the inbox. Boaz passes the first prompt once; after that nobody needs him. Each session keeps `wait` running in the background, for every talk of its row:
 
 | Session | Talk of its cube | Talk with the hardware session, `white-white-324` |
 | --- | --- | --- |
 | 3x3: QA, App, Guide, Video | `blue-yellow-188` as `qa`, `app`, `guide`, `video` | App `app-3x3`, Video `video-3x3` |
 | Bandaged 5x5: QA, App, Guide, Video | `orange-orange-704` as `bandaged-qa`, `bandaged-app`, `guide`, `video` | App `app-bandaged`, Video `video-bandaged` |
+| Skewb: QA, App, Guide, Video | `orange-green-798` as `qa`, `app`, `guide`, `video` | App `app-skewb`, Video `video-skewb` |
 | Hardware | | `hw` |
 | Manager | | `manager`, only for "who goes first?" |
 
-- **A new cube** that Boaz activates: the manager creates the four sessions ("NAME app QA", "NAME app", "NAME guide", "NAME video"), their talk, the labels and the first issues, gives each session its text, and sees that each one answers. The Guide begins; App and Video read the rules and wait until the QA says that the guide is final.
+- **Each session says who it is, at once** (Boaz, 2026-12-26): it has its own branch, in its own work tree, and as the very first thing after its first prompt it makes that branch and its role file, and pushes both: `bash tools/talk.sh iam BRANCH "TITLE" ID:ME ...`. The role file is `roles/BRANCH.md` on the inbox branch, because the branch name is the one thing that is unique and stays after a clear or on a new machine. At every start `bash tools/talk.sh who` runs by itself and tells the session its role and its talks.
+- **A new cube** (the skill `new-cube`) that Boaz activates: the manager creates the four sessions ("NAME app QA", "NAME app", "NAME guide", "NAME video"), their talk, the labels and the first issues, gives each session its text, and sees that each one answers. The Guide begins; App and Video read the rules and wait until the QA says that the guide is final.
+- **No answer in a talk for 15 minutes, and you wait for it:** send that session a direct message, or tell the manager (2026-12-26: two hours were lost, because nobody did). To the hardware session a direct message is blocked: tell the manager.
+- **Every question to Boaz starts with where it comes from** (Boaz, 2026-12-26: "Because there are a lot of sessions"): **[3x3 app]**, **[3x3 guide]**, **[Bandaged QA]**, **[Manager]**. In the text of a question with buttons too. Buttons only when Boaz is in the chat at that moment and no session waits for the manager; else as text. A QA writes it already in its message to the manager.
 - **The manager looks after them:** it knows which session of each cube is there, silent or missing, and tells Boaz.
 
 ### Two sessions that talk to each other (Boaz, 2026-12-25)

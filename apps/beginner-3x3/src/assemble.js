@@ -28,6 +28,34 @@ export function nearness(a, b) {
 }
 /** Two photos of one face are nearer than this; the nearest two faces of made-up cubes are not (test/near.mjs). */
 const SAME = 9;
+/** all: the squares of the six photos in plain light. How far each is from each colour: [photo][square]{colour: distance}. */
+function distances(all, centre) {
+  // what each colour looks like on this cube: from all six photos together, starting with the known centres
+  let now = Object.fromEntries(CS.map(c => [c, all[centre.indexOf(c)][4].map((v, j) => (v + NOMINAL[c][j]) / 2)]));
+  for (let n = 0; n < 6; n++) {
+    const to = {};
+    all.forEach((g, i) => g.forEach((v, k) => { const c = k === 4 ? centre[i] : CS.reduce((a, b) => (far(v, now[b]) < far(v, now[a]) ? b : a)); (to[c] = to[c] || []).push(v); }));
+    now = Object.fromEntries(CS.map(c => [c, [0, 1, 2].map(j => (NOMINAL[c][j] * 2 + mid(to[c].map(v => v[j])) * to[c].length) / (2 + to[c].length))]));
+  }
+  return all.map((g, i) => g.map((v, k) => Object.fromEntries(CS.map(c => [c, k === 4 ? (c === centre[i] ? 0 : 45) : far(v, now[c])]))));
+}
+
+// Each photo in a light of its own (issue 108): the light in which its nine squares look most like the six colours, if its centre is this colour. [how far off, the squares in plain light]
+const TINTS = []; for (let r = -.5; r <= .61; r += .1) for (let b = -1.1; b <= .51; b += .1) TINTS.push([r, b, 0]);
+function ownLight(face, middle) {
+  const q = face.squares.map(linear), m = sum(LIN[middle]);
+  const lampOf = ([r, b, s]) => { const l = [Math.exp(r), 1, Math.exp(b)], k = Math.exp(s) * sum(under(q[4], l)) / m; return l.map(v => v * k); };
+  const cost = x => { const lamp = lampOf(x); return q.reduce((d, v, i) => { const p = labOf(under(v, lamp)); return d + (i === 4 ? 2 * far(p, NOMINAL[middle]) : Math.min(...CS.map(c => far(p, NOMINAL[c])))); }, 0) / 10 + 2 * (Math.abs(x[0]) + Math.abs(x[1])) + 4 * Math.abs(x[2]); };
+  let top = TINTS.map(x => [cost(x), x]).sort((a, b) => a[0] - b[0]).slice(0, 4);
+  top = top.map(([c, x]) => { for (let h = .08; h > .01; h /= 2) for (let go = true; go;) { go = false; for (let k = 0; k < 3; k++) for (const s of [h, -h]) { const y = x.slice(); y[k] += s; const d = cost(y); if (d < c - 1e-6) { c = d; x = y; go = true; } } } return [c, x]; });
+  const [c, x] = top.sort((a, b) => a[0] - b[0])[0], lamp = lampOf(x);
+  return [c, q.map(v => labOf(under(v, lamp)))];
+}
+/** The best ways to say which photo has which centre, each photo in its own light: [{centre, look}, ...] */
+function ownLights(faces) {
+  const M = faces.map(f => Object.fromEntries(CS.map(c => [c, ownLight(f, c)])));
+  return perms(CS).map(p => [p.reduce((s, c, i) => s + M[i][c][0], 0), p]).sort((a, b) => a[0] - b[0]).slice(0, 3).map(([, centre]) => ({ centre, look: distances(faces.map((_, i) => M[i][centre[i]][1]), centre) }));
+}
 /** The six centres first: six different colours in one light. Then for each photo, each square: how far it is from each colour. */
 function colours(faces) {
   const C = faces.map(f => linear(f.squares[4]));
@@ -42,14 +70,7 @@ function colours(faces) {
   // in the light of the six centres (1), in plain light (0), in between: a phone may colour each photo its own way
   const looks = [1, .5, 0].map(t => {
     const lampT = lamp.map(v => v ** t), all = faces.map((f, i) => { const b = Math.min(3, Math.max(1 / 3, sum(under(linear(f.squares[4]), lampT)) / sum(LIN[centre[i]]))); return f.squares.map(q => labOf(under(linear(q), lampT.map(v => v * b)))); });
-    // what each colour looks like on this cube: from all six photos together, starting with the known centres
-    let now = Object.fromEntries(CS.map(c => [c, all[centre.indexOf(c)][4].map((v, j) => (v + NOMINAL[c][j]) / 2)]));
-    for (let n = 0; n < 6; n++) {
-      const to = {};
-      all.forEach((g, i) => g.forEach((v, k) => { const c = k === 4 ? centre[i] : CS.reduce((a, b) => (far(v, now[b]) < far(v, now[a]) ? b : a)); (to[c] = to[c] || []).push(v); }));
-      now = Object.fromEntries(CS.map(c => [c, [0, 1, 2].map(j => (NOMINAL[c][j] * 2 + mid(to[c].map(v => v[j])) * to[c].length) / (2 + to[c].length))]));
-    }
-    return all.map((g, i) => g.map((v, k) => Object.fromEntries(CS.map(c => [c, k === 4 ? (c === centre[i] ? 0 : 45) : far(v, now[c])]))));
+    return distances(all, centre);
   });
   // the same face photographed twice? Then its other squares look the same too. (A glare on one centre looks like it, and is not.)
   const again = twice.filter(i => faces.some((o, j) => j !== i && nearness(faces[i], o) < SAME));
@@ -96,10 +117,17 @@ function counted(d) {
  *  moved = with a few stickers in wrong places: these squares; the cube is then as the photos show it, and no real one;
  *  unsure = squares whose own colour looked different from what the cube must have. solvable = false: no real cube that can be solved fits. */
 export function assemble(faces) {
-  const c = colours(faces);
-  if (c.error) return c;
+  const c = colours(faces), r = c.error ? c : judged(c.looks.map(l => [l, c.centre]));
+  if (clean(r)) return r;
+  for (const o of ownLights(faces)) { const x = judged([[o.look, o.centre]]); if (clean(x)) return x; }
+  return r;
+}
+/** The photos show one real cube, or several, and nothing speaks against it. */
+const clean = r => !r.error && !r.moved && r.solvable;
+/** The best of these readings, and what is wrong with it. looks: [[distances, centres], ...] */
+function judged(looks) {
   let best = null;
-  for (const look of c.looks) { const r = together(look, c.centre); if (!best || r.cost < best.cost - 1) best = r; }
+  for (const [look, centre] of looks) { const r = together(look, centre); if (!best || r.cost < best.cost - 1) best = r; }
   if (!best.cubes.length) return { error: 'misfit', photos: [] };
   if (best.off.length && best.over > OVER) {
     const sure = best.doubt < best.over / 2;                         // the photos are easy to read: then it is the cube that is wrong
