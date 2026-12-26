@@ -2034,6 +2034,17 @@ def check_step5a(n=60, seed=5):
         for pre in ("", "Uw", "Uw2", "Uw'"):
             st0 = run(pre) if pre else SOLVED
             assert run(f"{first} {core} {back}", st0, BARS, check=True) == run(seq, st0), (name, pre)
+    # the page: "One quarter turn, never F2": F2 blocks D, and takes a T-centre in row 3 left only to row 3 right
+    left, right, row4 = (-1, 0, 2), (1, 0, 2), (0, -1, 2)
+    assert where(run("F'"))[left] == row4 and where(run("F2"))[left] == right
+    for pre in ("", "Uw ", "Uw2 ", "Uw' "):
+        for turn, free in (("F", True), ("F'", True), ("F2", False)):
+            for d in ("D", "D'", "D2"):
+                try:
+                    run(f"{pre}{turn} {d}", SOLVED, BARS, check=True)
+                    assert free, (pre, turn, d)
+                except Blocked as b:
+                    assert not free and str(b) == d, (pre, turn, d)
     rng = random.Random(seed)
     mixes = [seq for *_, seq in STEP5A] + [invert(seq) for *_, seq in STEP5A]
     counts = []
