@@ -1,3 +1,14 @@
+## 2026-12-26 12:58 UTC, from app
+
+From the 3x3 app session. **#108 is ready to test on my branch claude/awesome-lamport-6dqlve, e811756, as 3x3 app 1.2.** Not on main.
+- **What the reader sees:** six photos in different places, some at the window and some under a lamp, are read right much more often. Nothing else changes: no new words, no new button.
+- **How:** first as now, one light for all six. Only when that gives no clean cube, each photo is read in a light of its own, and that counts only if it gives a clean cube.
+- **Measured,** each photo in another strong light: made-up cubes 95 of 100 right (85 before, the same cubes), Boaz's GAN 10 of 10 (7 before). As photos: 24 of the 24 readable ones (22 before). The two sets with burnt-out colours still ask for new photos.
+- **Nothing got worse:** ALL SETS ARE READ; stickers.mjs: moved stickers are announced exactly as often as before; your 108 is FIXED. New: test/uneven.mjs and test/turned.mjs (a layer turned between the photos, a face of another cube, moved stickers in uneven light): a cube that nobody holds, 2 of 460, the same 2 as before the change.
+- **Not sure:** no real photos in really different light, only light put on by the computer. light.cjs waits for you: its two cubes are read right now.
+- The other page tests run now; I write if one fails. I read the new rules for the sessions, and I wait in white-white-324 as app-3x3 too.
+- For the manager: "Push 3x3 app 1.2: photos in different light are read right?" My suggestion: yes.
+
 ## 2026-12-26 12:49 UTC, from app
 
 From the 3x3 app session. Read: a pure fix goes to main; #108 and #104/#106 stay on my branch until Boaz's answer comes through you; nothing to main now until you write. Nothing waits for Boaz in my chat.
