@@ -198,8 +198,8 @@ Tools, scripts and texts: `tools/<guide>/video/`, on `main`. All the principles:
 | Voice, videos finished before that; they stay as they are for now | `af_heart`, a woman | Kore, a woman |
 
 - One text for voice and subtitles: the voice reads the subtitles.
-- **Every video needs both voices, and the voices are made on Boaz's computer** (Boaz, 2026-12-24), by the session `video-creation-hw-server`:
-  - English: `voice.py`, through `make.py`. Works there; how: `tools/local-machine-remote-control/STATE.md`.
+- **Every video needs both voices** (Boaz, 2026-12-24). **All voices can be made in the cloud session** (Boaz, 2026-12-26), for videos and apps: the environment "cubes-solutions" has the Google key as a network secret. Don't wait for Boaz's computer; it can make them too:
+  - English: `voice.py`, through `make.py`. Works on his computer too; how: `tools/local-machine-remote-control/STATE.md`.
   - Hebrew: `tools/bandaged-5x5/video/voice_he.py VIDEO.mp4 HEBREW.srt OUT.m4a --voice Umbriel`, for every cube. The Google key it needs is on Boaz's computer since 2026-12-24 (how to run it there: `tools/local-machine-remote-control/STATE.md`), and in the cloud. The key is never in git, in Drive or in a chat.
 - New words or new timing in a video: make its Hebrew voice again too, also the full video's.
 - The Hebrew description is the whole one: links, chapters, moves.

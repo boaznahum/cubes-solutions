@@ -31,7 +31,7 @@ export const SAY = {
   already: { cross: 'The white cross is done already.', corners: 'The white corners are done already.', middle: `The ${SECOND} is done already.`, up: 'The yellow cross is there already.', sides: 'The side colours fit already.', places: 'The corners are in their places already.', twist: 'The corners are right already.' },
   some: (n, what) => (n === 1 ? `One ${what} is in its place already.` : `${Big(NUMBER[n])} ${what}s are in their places already.`),
   // turning the whole cube: said each time what it does
-  turnTo: { y: 'Turn the whole cube, y: like U, so the right face comes to the front.', y2: 'Turn the whole cube twice, y2: the back face comes to the front.', "y'": "Turn the whole cube back, y': the left face comes to the front.", x2: 'Turn the whole cube over, x2: yellow comes to the top.' },
+  turnTo: { y: 'Turn the whole cube, y: like U, so the right face comes to the front.', y2: 'Turn the whole cube twice, y2: the back face comes to the front.', "y'": "Turn the whole cube the other way, y': the left face comes to the front.", x2: 'Turn the whole cube over, x2: yellow comes to the top.' },
   // a piece
   now: (piece, names) => `Now the ${list(names)} ${kind(piece)}: orange.`,
   place: { cross: 'Its place is at the top, in front: cyan.', corners: 'Its place is at the top, in front, on the right: cyan.' },

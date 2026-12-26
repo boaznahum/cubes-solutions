@@ -35,7 +35,7 @@ The code keeps its English texts; `T()` in `words.js` turns one into Hebrew when
 - **A new or changed English text needs its Hebrew:** a sentence in `src/he.js`, anything else in `src/words.js`. `node test/hebrew.mjs` finds what is missing.
 - Write a sentence with all its vowel points, so that masculine and feminine are plain (edge צלע, corner פינה, face פאה and layer שכבה are she; centre מרכז, cross צלב and place מקום are he). The reader is addressed in the plural.
 - **The voice gets only a few points** (Boaz, 2026-12-25: all of them "sound awful", a few "is the best"): `ONLY` in `he.js`, for words that can be read in two ways.
-- New clips: `node build/voice_list.mjs he > voice/he/order.txt` lists what is missing; `build/voice_he_clips.py` makes them on Boaz's computer (`video-creation-hw-server`); then `node build/voice_list.mjs index` and `python3 build/voice_speed.py he`.
+- New clips: `node build/voice_list.mjs he > voice/he/order.txt` lists what is missing; `build/voice_he_clips.py` makes them, here in the cloud (the environment has the key) or on Boaz's computer (`video-creation-hw-server`); then `node build/voice_list.mjs index` and `python3 build/voice_speed.py he`.
 
 ## The simple rules
 
