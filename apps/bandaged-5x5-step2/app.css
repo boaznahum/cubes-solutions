@@ -54,12 +54,11 @@ h2 .now { color: var(--accent); } h2 .seq { opacity: .35; }
 #lines li.head { padding-inline-start: .1rem; font-weight: 600; color: var(--muted); font-size: .95rem; }
 #where { margin: .4rem 0 0; height: 1.6rem; line-height: 1.6rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 #bar { position: sticky; bottom: 0; background: var(--bg); padding: .6rem 0 calc(.6rem + env(safe-area-inset-bottom)); margin: .4rem 0 0; }
-/* symbols, so that Next has room for its word: to the start of the step, back, pause, Next, to the next step. Where there is no next step the place of the last one stays empty, so that nothing moves */
-#bar button { padding-inline: .3rem; } #bar :is(#first, #back, #pause, #skip) { flex: none; width: clamp(2.75rem, 12vw, 3.5rem); padding: 0; display: grid; place-items: center; position: relative; } #bar #skip[hidden] { display: grid !important; visibility: hidden; }
+/* symbols, so that Next has room for its word: to the start of the step, back, pause, Next, fast to the next sub-step (#84), to the next step. Where there is no next step the place of the last one stays empty, so that nothing moves */
+#stage #bar { gap: clamp(.3rem, 1.6vw, .6rem); } #bar button { padding-inline: .2rem; } #bar :is(#first, #back, #pause, #fast, #skip) { flex: none; width: clamp(2.5rem, 12vw, 3.5rem); padding: 0; display: grid; place-items: center; position: relative; } #bar #skip[hidden] { display: grid !important; visibility: hidden; }
 #bar button > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }      /* the name, for a screen reader */
 #bar :disabled svg { opacity: .3; } [dir=rtl] #bar :is(#first, #back, #skip, #fast, #pause.on) svg { transform: scaleX(-1); }
-/* in the place of Next while a row of moves is played */
-#fast { display: grid; place-items: center; border-color: var(--accent); color: var(--accent); } #fast.on { background: var(--accent); color: var(--bg); }
+#fast.on { background: var(--accent); color: var(--bg); }
 @media not (pointer: coarse) { #camera { display: none; } }      /* a computer has no camera to open: there the button would be the same as the other one */
 #mine, #goOn { width: 100%; margin-top: .6rem; }
 #list, #mineList { display: grid; gap: .6rem; margin: 1rem 0; } #list button, .pick { display: flex; gap: .8rem; align-items: center; text-align: start; padding: .5rem .7rem; }
