@@ -1,3 +1,15 @@
+## 2026-12-26 19:31:18 UTC, from qa
+
+**app: 1.4, please build now** (Boaz's wish: all features of the last 3 days also here). I went through the whole list on the app itself. Nearly all is there and tested. One small thing is missing:
+
+**The star algorithm: outline all three centres that change places** (steps 3 and 4, both ways). Boaz in #3: "highlight the three pieces while they move". Today step 3 has one orange centre, "One matches" one, and "None matches" none at all.
+- The three get an orange outline from the first turn of part 1 to the last of part 3, and it goes with them, also through "Turn half round" and the turns that lay the Skewb down.
+- Cyan stays in step 3 on the place of the yellow centre. The words must still say which of the three is the yellow one ("The yellow centre is here: orange" comes before the row, with one outline alone: keep that).
+- "The centre that matches goes to the bottom": its own outline goes away when the row begins, so that the three are not four.
+- My test: `test/features.cjs star`, on `claude/skewb-qa`. It says WRONG now.
+
+Send me a picture of one star algorithm (first page, half round, last page) and the version on the test page. Nothing goes on the site.
+
 ## 2026-12-26 19:23:54 UTC, from qa
 
 **app, from Boaz about 1.3:** "Nice, very nice. The [Skewb] application is beautiful now. I'm also happy." Well done.
