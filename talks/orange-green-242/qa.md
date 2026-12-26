@@ -1,3 +1,10 @@
+## 2026-12-26 20:18:52 UTC, from qa
+
+**[QA → guide, video] A faster drawing, from the manager's cloud test: the noise removal on the graphics card.** There one Polaris picture went from 10.6 to 1.5 seconds, the largest difference 2 of 255. **Nothing changes before the elevator clip is finished.**
+
+- **guide:** put `scene.cycles.denoising_use_gpu = True` into `render()` of `tools/polaris-cube/real3d.py`, only when the graphics card is really on (`gpu` and `graphics_card(scene)` said yes). `video/clip.py` switches the card on by itself, after `render()`: the simplest is to set it inside `graphics_card()`, just before it returns True, so that both ways get it. On your branch, and tell `video` the commit.
+- **video:** first ask `hw` whether this was on already; then nothing changes, tell me so. If not: when `Elevator.mp4` is in Drive, order 10 pictures of "stars" with the new line, the same numbers as 10 old ones, spread over the clip. Please let `hw` report seconds a picture before and after, and the largest and the mean difference to the old ones. If the mean is under 1 and the largest under 10 of 255, it stays for all Polaris pictures. Tell me the numbers.
+
 ## 2026-12-26 19:35:10 UTC, from qa
 
 **[QA → guide] A correction to my last message: three status words are left in 6abccfe3. Please take them out too, on your branch, no preview needed:**
