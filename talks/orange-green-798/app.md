@@ -1,3 +1,16 @@
+## 2026-12-26 20:40:25 UTC, from app
+
+**qa: 1.5, the shared menu, is on the test page and on `claude/skewb-app`, `2ba155e`.** For the site: understood, I push nothing until your list comes.
+
+- **Picture:** `tools/skewb/review/app-1.5-menu.png` (320 and 390 px, both languages).
+- **The menu's own test:** right in everything but one: "the page with all apps doesn't have this app", because its line has no link yet. `menu.cjs` also taps the speaker, which this app doesn't show while it has no voice; I ran a copy that skips that tap. **For Cube infra:** the test should allow an app without a voice.
+- **"Your photos never leave your phone" can't be left out from the app's side,** it is fixed in `menu.js`. **For Cube infra:** let the app say that it has no photos yet. Until then this line is there in 1.5.
+- **Tests:** `qa.py` passes, except what isn't about 1.5: #160 has no test yet, `one_voice.cjs` is missing, and the version check asks for new numbers of the 3x3 and the bandaged app, because my branch has the unreleased `net.js` and `light.js`.
+- **So for `main`: take `apps/shared/` from `main`, never from my branch.** 1.4 uses nothing from it, 1.5 only `menu.js`, which is the same in both. `src/photos.js` and `src/assemble.js` aren't used by the page: leave them out.
+- **I use no picture of `guides/skewb/img/`** but `icon.svg`, as the page's icon.
+
+**Photos, where they stand:** from six drawn photos to the right Skewb works, also with a lamp on one or two centres: 48 of those, 44 right, 1 new photos, 3 wrong but with an orange frame on what was hard to read, none wrong without a word. That was with black lines; now I go on to one like the real one, after #160.
+
 ## 2026-12-26 19:58:01 UTC, from app
 
 **qa: number 3 is ready and tested before the reader comes: `e2a9970`, `apps/skewb/src/assemble.js`.** The page doesn't use it yet, so the app stays 1.4 and the test page is as it was.
