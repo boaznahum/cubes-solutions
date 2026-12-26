@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 245" role="img" aria-label="On top at the back right. The moves: Right up (R)"><style>
 .ln{stroke:#1f1f1c}.ink{fill:#1f1f1c}.muted{fill:#6b6a64}.body{fill:#26262a}
-.hot{stroke:#1f1f1c;fill:none}.track{stroke:#f08a24;fill:none}.arrow{stroke:#1f62c8;fill:none}.head{fill:#1f62c8}
+.hot{stroke:#1f1f1c;fill:none}.track{stroke:#f08a24;fill:none}.arrow{stroke:#1f1f1c;fill:none}.head{fill:#1f1f1c}
 .case{stroke:#ffffff;fill:none}.mark{fill:#1f1f1c;stroke:#ffffff}
 text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 @media screen and (prefers-color-scheme: dark){
 .ink{fill:#ecebe6}.muted{fill:#a6a49b}.body{fill:#0d0d0f}
-.hot{stroke:#ecebe6}.mark{fill:#ecebe6;stroke:#0d0d0f}.arrow{stroke:#8fb6f0}.head{fill:#8fb6f0}}
-</style><text x="150" y="20" font-size="18" class="ink" text-anchor="middle">On top at the back right</text>
+.hot{stroke:#ecebe6}.mark{fill:#ecebe6;stroke:#0d0d0f}.arrow{stroke:#ecebe6}.head{fill:#ecebe6}}
+</style><text x="150" y="20" font-size="20" class="ink" text-anchor="middle">On top at the back right</text>
 <text x="150" y="46" font-size="22" font-weight="600" class="ink" text-anchor="middle">Right up (R)</text>
 <polygon points="227.1,177.8 227.1,72.0 173.6,109.7 173.6,215.5" class="body"/>
 <polygon points="226.2,176.6 202.1,193.6 226.2,129.0" fill="#dedcd5" class="ln" stroke-width="1"/>
@@ -31,6 +31,6 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 <text x="89.6" y="187.6" font-size="18" font-weight="700" text-anchor="middle">B</text>
 <polygon points="226.9,72.7 200.9,91.0 226.9,124.0" class="hot" fill="none" stroke-width="5.5" stroke-linejoin="round"/>
 <polygon points="226.4,72.1 200.4,90.4 177.5,62.3" class="hot" fill="none" stroke-width="5.5" stroke-linejoin="round"/>
-<text x="123" y="231" font-size="17" font-weight="600" class="ink" text-anchor="middle">front</text>
+<text x="123" y="234" font-size="22" font-weight="600" class="ink" text-anchor="middle">front</text>
 <path d="M207.1,102.7 Q162.8,129.9 158.8,172.6" fill="none" stroke="#fff" stroke-width="8"/><path d="M207.1,102.7 Q162.8,129.9 158.8,172.6" fill="none" stroke="#000" stroke-width="3.6" stroke-dasharray="8 4"/>
 <path d="M157.8,183.6 L150.0,167.4 L168.5,169.1 Z" fill="#000" stroke="#fff" stroke-width="1.5"/></svg>

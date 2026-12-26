@@ -1,12 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 391" role="img" aria-label="White facing the front. The moves: L R L' R'"><style>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 366" role="img" aria-label="White facing the front. The moves: L R L' R'"><style>
 .ln{stroke:#1f1f1c}.ink{fill:#1f1f1c}.muted{fill:#6b6a64}.body{fill:#26262a}
-.hot{stroke:#1f1f1c;fill:none}.track{stroke:#f08a24;fill:none}.arrow{stroke:#1f62c8;fill:none}.head{fill:#1f62c8}
+.hot{stroke:#1f1f1c;fill:none}.track{stroke:#f08a24;fill:none}.arrow{stroke:#1f1f1c;fill:none}.head{fill:#1f1f1c}
 .case{stroke:#ffffff;fill:none}.mark{fill:#1f1f1c;stroke:#ffffff}
 text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 @media screen and (prefers-color-scheme: dark){
 .ink{fill:#ecebe6}.muted{fill:#a6a49b}.body{fill:#0d0d0f}
-.hot{stroke:#ecebe6}.mark{fill:#ecebe6;stroke:#0d0d0f}.arrow{stroke:#8fb6f0}.head{fill:#8fb6f0}}
-</style><text x="150" y="20" font-size="18" class="ink" text-anchor="middle">White facing the front</text>
+.hot{stroke:#ecebe6}.mark{fill:#ecebe6;stroke:#0d0d0f}.arrow{stroke:#ecebe6}.head{fill:#ecebe6}}
+</style><text x="150" y="20" font-size="20" class="ink" text-anchor="middle">White facing the front</text>
 <text x="150" y="46" font-size="22" font-weight="600" class="ink" text-anchor="middle">L R L' R'</text>
 <polygon points="126.4,226.9 227.1,272.4 173.6,357.8 72.9,312.4" class="body"/>
 <polygon points="127.2,229.1 103.1,267.6 172.5,249.6" fill="#dedcd5" class="ln" stroke-width="1"/>
@@ -41,8 +41,7 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 <polygon points="173.9,214.8 199.8,196.5 173.9,163.5" class="hot" fill="none" stroke-width="5.5" stroke-linejoin="round"/>
 <polygon points="173.3,357.1 199.3,315.7 124.5,335.1" class="hot" fill="none" stroke-width="3.3" stroke-linejoin="round"/>
 <polygon points="173.1,214.9 173.1,163.6 124.2,205.1" class="hot" fill="none" stroke-width="3.3" stroke-linejoin="round"/>
-<text x="209" y="339" font-size="15" class="muted" text-anchor="start">bottom</text>
-<text x="113" y="364" font-size="14" class="muted" text-anchor="middle">front edge</text>
+<text x="209" y="339" font-size="20" class="muted" text-anchor="start">bottom</text>
 <text x="123" y="159" font-size="16" font-weight="600" class="ink" text-anchor="middle">front</text>
 <path d="M166.6,203.1 Q232.0,260.8 180.3,319.5" fill="none" stroke="#fff" stroke-width="8"/><path d="M166.6,203.1 Q232.0,260.8 180.3,319.5" fill="none" stroke="#000" stroke-width="3.6" stroke-dasharray="8 4"/>
 <path d="M173.0,327.7 L176.2,310.0 L190.2,322.3 Z" fill="#000" stroke="#fff" stroke-width="1.5"/></svg>

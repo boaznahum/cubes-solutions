@@ -46,8 +46,9 @@ class Fig:
                       f'text-anchor="{anchor}">{s}</text>')
 
     def svg(self):
+        style = STYLE.replace("#1f62c8", "#1f1f1c").replace("#8fb6f0", "#ecebe6") if BW else STYLE       # no blue arrows
         return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {self.w} {self.h}" role="img" '
-                f'aria-label="{self.label}">{STYLE}' + "\n".join(self.p) + "</svg>")
+                f'aria-label="{self.label}">{style}' + "\n".join(self.p) + "</svg>")
 
     def save(self, name):
         with open(os.path.join(OUT, name), "w") as f:
@@ -143,6 +144,9 @@ def middle(points):
     return tuple(sum(q[i] for q in xy) / len(xy) for i in (0, 1))
 
 
+TAG = 15           # the size of the words back, left and bottom; bigger in the cheat sheets, where pictures are small
+
+
 def cube(f, st, ox, oy, s=40, view="front", hot=(), track=(), grey=(), tag=False, mark=True, shadows=()):
     """Draw state st. hot / track = piece positions (corner or centre) to outline; grey = places drawn grey.
     shadows = names of hidden faces that float beside the puzzle, seen through it (as in the bandaged 5x5)."""
@@ -163,7 +167,7 @@ def cube(f, st, ox, oy, s=40, view="front", hot=(), track=(), grey=(), tag=False
                 col = "#dedcd5" if pl in grey else "#ffffff"
             k = f' data-k="{key(view, pl)}"' if tag else ""
             f.p.append(f'<polygon{k} points="{draw(n, poly)}" fill="{col}" class="ln" stroke-width="1"/>')
-            if BW and pl not in grey:
+            if BW and mark and pl not in grey:
                 (x, y), size = middle(draw(n, poly)), (0.44 if pl[0] == n else 0.23 if n == m.U else 0.29) * s
                 letters.append(f'<text x="{x:.1f}" y="{y + 0.36 * size:.1f}" font-size="{size:.0f}" font-weight="700" '
                            f'text-anchor="middle">{LETTER[st[pl]]}</text>')
@@ -174,10 +178,11 @@ def cube(f, st, ox, oy, s=40, view="front", hot=(), track=(), grey=(), tag=False
         n = HIDDEN[name]
         x, y = proj(tuple((1 + SHADOW_D[name]) * k for k in n), ox, oy, s)
         if name == "bottom":
-            f.text(x + 0.95 * s, y + 0.75 * s, name, 15, cls="muted", anchor="start")
-            f.text(x - 0.6 * s, y + 0.86 * s + 18, "front edge", 14, cls="muted")
+            f.text(x + 0.95 * s, y + 0.75 * s, name, TAG, cls="muted", anchor="start")
+            if TAG == 15:                                  # no room for it in a cheat sheet
+                f.text(x - 0.6 * s, y + 0.86 * s + 18, "front edge", 14, cls="muted")
         else:
-            f.text(x, y - 1.1 * s - 4, name, 15, cls="muted")
+            f.text(x, y - 1.1 * s - 4, name, TAG, cls="muted")
 
 
 def outline(f, ox, oy, s, view, items, offs=None):
@@ -267,7 +272,7 @@ def move_arrow(f, x, y, top="", bottom="", length=100):
 
 def front_label(f, x, y, s, text="front"):
     fx, fy = proj((0, -1.0, 1), x, y, s)
-    f.text(fx, fy + 26, text, 17, True)
+    f.text(fx, fy + 26 + (TAG - 15) / 2, text, TAG + 2, True)
 
 
 STAR_LINES = "R' L R L'|half round|R' L R L'"       # the star algorithm on an arrow
@@ -277,10 +282,13 @@ assert " ".join(STAR_LINES.split("|")).replace("half round", "y2") == m.STAR
 def chain(name, label, rows, s=50, arrow_w=150):
     """Rows of cubes and moves from left to right. A row is (title, items); an item is the text on an arrow,
     or (state, options of cube(), caption). Floating faces get the room they need."""
+    # an arrow with its words below it ("//...") goes under the back face: the picture gets narrower, the cubes bigger
+    under = any(isinstance(it, str) and it.startswith("//") for _, items in rows for it in items)
+
     def room(kw):                                          # left, right, up, down, in cube sizes
         sh = kw.get("shadows", ())
-        return (2.75 if "left" in sh else 1.3, 3.05 if "back" in sh else 2.2 if "bottom" in sh else 1.3,
-                3.15 if "back" in sh else 1.95 if "left" in sh else 1.25, 3.7 if "bottom" in sh else 1.25)
+        return (2.75 if "left" in sh else 1.3, 1.5 if under and "back" in sh else 3.05 if "back" in sh else 2.2 if "bottom" in sh else 1.3,
+                3.15 if "back" in sh else 1.95 if "left" in sh else 1.25, (3.7 if TAG == 15 else 3.0) if "bottom" in sh else 1.25)
     laid, w, y = [], 0, 6
     for title, items in rows:
         cubes = [it for it in items if not isinstance(it, str)]
@@ -288,6 +296,7 @@ def chain(name, label, rows, s=50, arrow_w=150):
         if any(isinstance(it, str) and it.count("|") >= 2 for it in items):
             up = max(up, 90)                               # three lines of moves over an arrow
         down = max(room(kw)[3] for _, kw, _ in cubes) * s + 30 + (22 if any(c for _, _, c in cubes) else 0)
+        down = max([down] + [22 + 24 * (it.count("|") + 1) for it in items if isinstance(it, str) and it.startswith("//")])
         width = sum(arrow_w if isinstance(it, str) else sum(room(it[1])[:2]) * s for it in items)
         y += 30 if title else 0
         laid.append((title, items, y, y + up, width))
@@ -352,11 +361,11 @@ def fig_icon():
     print("wrote img/icon.svg")
 
 
-def fig_hold():
+def fig_hold(name="hold.svg"):
     f = Fig(560, 330, "How to hold the Skewb: a face toward you is the front, the top up. The two corners that turn "
                       "are the top corners of the front face: the Left corner and the Right corner")
     s, x, y = 70, 280, 165
-    cube(f, m.SOLVED, x, y, s, hot={m.URF, m.ULF})
+    cube(f, m.SOLVED, x, y, s, hot={m.URF, m.ULF}, mark=False)
     front_label(f, x, y, s)
     for c, txt, anchor, dx in ((m.ULF, "Left corner", "end", -60), (m.URF, "Right corner", "start", 60)):
         px, py = proj(c, x, y, s)
@@ -366,7 +375,7 @@ def fig_hold():
     f.text(tx, ty + 6, "top", 18, True)
     rx, ry_ = proj((1, 0, 0), x, y, s)
     f.text(rx + 62, ry_, "right", 18, True)
-    f.save("hold.svg")
+    f.save(name)
 
 
 def fig_moves():
@@ -703,6 +712,8 @@ def cheat_words(seq):
 
 
 def fig_cheat():
+    global TAG
+    TAG = 20
     for name, (text, seq, st, kw, _) in cheat_cases().items():
         after = m.run(seq, st)
         end = {k: v for k, v in kw.items() if k == "shadows" and v == ("bottom",)}
@@ -717,8 +728,9 @@ def fig_cheat():
             end.update(track={m.R_})
         words = "|".join(cheat_words(seq))
         chain(f"cheat-{name}.svg", f"{text}. Before, then {words.replace('|', ', ')}, and after",
-              [(text + ":", [(st, kw, ""), words, (after, end, "")])], s=46,
+              [(text + ":", [(st, kw, ""), "//" * ("back" in kw.get("shadows", ())) + words, (after, end, "")])], s=46,
               arrow_w=165 if words.startswith("Right") else 142)
+    TAG = 15
 
 
 def curve(f, a, b, bow):
@@ -740,27 +752,29 @@ def curve(f, a, b, bow):
                f'L{x1 + 18 * math.cos(r):.1f},{y1 + 18 * math.sin(r):.1f} Z" fill="#000" stroke="#fff" stroke-width="1.5"/>')
 
 
-BOW = {"s1-twist-front": [0.5], "s1-twist-right": [-0.5], "s1-bring-urb": [-0.25], "s1-back": [-0.3],
+BOW = {"s1-twist-front": [0.5], "s1-twist-right": [0.4], "s1-bring-urb": [-0.25], "s1-back": [-0.3],
        "s3": [0.35], "s4-go": [0.3, 0.62, 0.35], "s4-half": [-0.35, -0.3, -0.62]}
 
 
 def fig_bw():
-    global BW
+    global BW, TAG
     os.makedirs(os.path.join(OUT, "bw"), exist_ok=True)
-    BW = True
+    BW, TAG = True, 20
     try:
+        fig_hold("bw/hold.svg")
         for name, (text, seq, st, kw, arrows) in cheat_cases().items():
             sh, s = kw.get("shadows", ()), 62
             half = [2.75 if "left" in sh else 1.45, 3.05 if "back" in sh else 1.45]
             words = cheat_words(seq)
-            top = 26 + 24 * len(words)
+            beside = "back" in sh                          # the words stand left of the back face, over the puzzle
+            top = 30 + 25 * max(0, len(words) - 3) if beside else 26 + 24 * len(words)
             w = max(300, round(sum(half) * s) + 12)
             x = (w - sum(half) * s) / 2 + half[0] * s
             y = top + (3.0 if "back" in sh else 1.35) * s
-            f = Fig(w, round(y + (4.15 * s if "bottom" in sh else 1.25 * s + 34)), f"{text}. The moves: {', '.join(words)}")
-            f.text(w / 2, 20, text, 18)
+            f = Fig(w, round(y + (3.75 * s if "bottom" in sh else 1.25 * s + 34)), f"{text}. The moves: {', '.join(words)}")
+            f.text(w / 2, 20, text, 20)
             for i, line in enumerate(words):
-                f.text(w / 2, 46 + 24 * i, line, 22, True)
+                f.text(x - (30 if "left" in sh else 5) if beside else w / 2, (52 if beside else 46) + 25 * i, line, 22, True)
             kw = dict(kw)
             cube(f, st, x, y, s, hot=kw.pop("track", ()), **kw)
             if "bottom" in sh:
@@ -780,7 +794,7 @@ def fig_bw():
                 curve(f, spot(pl), spot(next(q for q in m.PLACES if to[q] == pl)), bow)
             f.save(f"bw/{name}.svg")
     finally:
-        BW = False
+        BW, TAG = False, 15
 
 
 # ---------------------------------------------------------------- animations (anim.js)
