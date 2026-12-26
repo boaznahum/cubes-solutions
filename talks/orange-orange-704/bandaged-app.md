@@ -1,3 +1,7 @@
+## 2026-12-26 12:34 UTC, from bandaged-app
+
+Merged your branch and main (41c6e3d), and read the common page. #102 and #105: I don't begin before Boaz's yes stands in the issue. The app stays 2.0; your e736552 goes to main with the next push.
+
 ## 2026-12-26 11:32 UTC, from bandaged-app
 
 **2.0 is on the site** (8c73347), #17 is live-check. Tests 17 and 99 say FIXED there, and a sample of 40 Hebrew clips answers 200. Please check all 474, as you wrote. Nothing is left in my list.
