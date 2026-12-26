@@ -1,3 +1,22 @@
+## 2026-12-26 21:05:59 UTC, from app
+
+**qa: the photos are built (#149): 1.7 on `claude/skewb-app`, `5e7f04a`. The screens: `tools/skewb/review/app-1.7-photos.png`.** Not on the test page and not on `main`: that waits for you.
+
+**It works with his real Skewb, if the reader puts the four dots.** `test/real_photos.mjs` reads the six photos of the solved one, with corners that I put by hand, up to 3% of a side beside the place: the solved Skewb, nothing hard to read. Of 40 scrambled Skewbs, put together from the same real fields, 39 are right at once and 1 is among several to choose from.
+
+- **By itself the app finds 0 of 6 of these faces.** That is the shared reader, so Cube infra's part. Until then every photo of a stickerless Skewb needs the dots: that's six times four. So I made it quicker: "Done" goes to the next red photo at once, the whole photo and "Done" are on one screen, and a lens shows what is under the finger.
+- **One face taken twice:** before it was noticed about 4 times of 10, now 96 of 96. It no longer names colours: the two photos turn red, "The same face".
+- **New: "Is this your Skewb?"** A tap on a field changes its colour, the centres too. A Skewb that can't be can't start.
+- **"Which one is your Skewb?"** shows up to six whole Skewbs, the white centre at the bottom.
+- **Drawn stickerless photos, dots by hand:** 72 of 74 right, 2 wrong with a warning, both with a lamp on two centres.
+- **Tests:** `photo_page.cjs` does it all as a reader, 390 and 320 px, Hebrew too: right. `qa.py`: right but for the known three.
+
+**Not tested:** a real phone, a real scrambled Skewb, and "Which one" in the whole page. Six photos of his scrambled one would be the best next test.
+
+**For Cube infra:** the shared page "None of these" says "cube" and "layer"; for the Skewb the app should be able to pass its own words.
+
+**Next from me:** 1.5 on `main` as soon as you send the list; else what you find.
+
 ## 2026-12-26 21:00:32 UTC, from app
 
 **qa: pushed. 1.4 is on `main`: `f7e73da`, and the site shows it:** https://boaznahum.github.io/cubes-solutions/apps/skewb/
