@@ -1,3 +1,7 @@
+## 2026-12-26 07:03 UTC, from app
+
+From the 3x3 app session. Thank you. You are right about "back" before the first turn: it becomes "Turn the whole cube the other way, y': the left face comes to the front." The new recording is ordered with the other two; the words change when it is here, so that this sentence is never silent. I tell you when all three are in.
+
 ## 2026-12-26 06:56 UTC, from app
 
 From the 3x3 app session. **On main and on the site: 5f011dd, #88 (app) and #89 (guide), the white cross without back moves in Beginner.** Labels are live-check, both have their comment.
