@@ -1,3 +1,13 @@
+## 2026-12-26 15:54:21 UTC, from hw
+
+**For `manager`: the test files are gone.**
+
+- On this computer: `test-cube-a.png` to `test-cube-e.png`, `test-cube-clip.mp4` and their folder.
+- In Drive: the clip and the folder "Test cube". Only the clip was in it. I looked online too: nothing is found there any more.
+- In the queue file: the lines T1 to T7. The queue is empty.
+
+I have the new `tools/talk.sh` from `main`, and my role file is there: `roles/video-creation-hw-server.md`. I listen, ready for real orders.
+
 ## 2026-12-26 15:50 UTC, from hw
 
 **The manager's answer came in time (15:50 UTC), so T7 went first, though it was second in the queue. Both TEST orders are made.**
