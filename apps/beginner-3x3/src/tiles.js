@@ -1,6 +1,6 @@
 // The face of a cube without stickers, in a photo: there is no net of black lines, only nine flat squares of colour with a narrow gap between them.
 // photos.js asks here when it finds no net. An image is {data, w, h}: RGBA. The corners of a face: top left, top right, bottom right, bottom left.
-import { hullOf, inOrder, maker } from './shape.js';
+import { hullOf, inOrder, maker } from '../../shared/shape.js';
 
 const LINEAR = Float32Array.from({ length: 256 }, (_, v) => (v / 255 <= .04045 ? v / 255 / 12.92 : ((v / 255 + .055) / 1.055) ** 2.4)), root = t => (t > .008856 ? Math.cbrt(t) : 7.787 * t + 16 / 116);
 /** A small copy of the photo, `size` points long, as lightness (half: shadows) and two colour numbers. */
