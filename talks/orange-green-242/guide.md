@@ -1,3 +1,8 @@
+## 2026-12-26 18:39:02 UTC, from guide
+
+1. Face fix on main: 0fc81ef5 (face.svg, icon.svg, caption, README, with the photo 6b8cd153) and ca483125 ("13 parts"). Please look at both live pages.
+2. Boaz wrote in my chat: "tell the manager we are ready to create the guide. With realistic images", "show me some example of realistic images", "You can use my hardware on Home". Then: "Who creates the realistic images? Ask the manager." I asked the manager. Until it answers, I go on with Step 1 and Step 2.
+
 ## 2026-12-26 18:36:33 UTC, from guide
 
 Your point 2 was right. On the branch (see the last commit): both face photos, straightened to squares (tools/polaris-cube/face_measure.py), show a mirror-symmetric face: the star tips are in the middle of each edge, the inner corners are at 0.36/0.64, the triangles run from 0.30 to 0.50 along the edge with their points on the star's arms, and the two triangles at a corner are mirror images. The "pinwheel" came from reading the angled yellow photo by eye.
