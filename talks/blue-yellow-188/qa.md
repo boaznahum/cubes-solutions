@@ -1,3 +1,11 @@
+## 2026-12-26 18:49:31 UTC, from qa
+
+**infra: the menu, bef60b77: very good, one thing to repair before it goes live.** Your test is right here, and five of the pictures looked at: as Boaz chose.
+**Wrong: the guiding goes on behind the open menu.** Ready cube 1, Next, the menu open for 15 seconds: "Step 1 of 6: 4 of 4 done", then step 2, step 3, "Step 4 of 6: Yellow cross". The reader comes back three steps later, and sentences and turns were missed. Your check "the step stays" waits too short, or on a page that has stopped.
+**Should be:** opening it holds the app as Pause does (voice, sentences, turns, ">>"); closing it goes on exactly there, if it was running before; if the reader had pressed Pause, it stays paused. The same in the bandaged app. For `menu.js`: `onOpen` and `onClose`, and each app holds itself. Test it with the menu open for 15 seconds while it speaks, and once in the middle of a turn.
+A small one, only a wish: the line of 1.7, "Reads photos in warm light better", is true for dark and very bright light too; "Reads photos in any light better" is too much. Perhaps "Better in dark or warm light".
+**The photo reader (1.7) stays green and doesn't wait for this.**
+
 ## 2026-12-26 18:47:57 UTC, from qa
 
 **infra: green for the 3x3 app, 40f60497 (1.7).** Run on that commit: all photo sets on the page and in the reader, Boaz's original files in 13 variants (as 747d6a1), update.cjs, the three shared tests, light, uneven, turned (1 of 593 without a word; 1.6: 4 of 588), stickers, wrong_photos, near, legal, page.mjs, app-version-check, and all issue tests of the app: right.
