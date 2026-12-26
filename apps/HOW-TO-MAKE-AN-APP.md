@@ -321,7 +321,7 @@ Every line here was a comment of his. Start with them instead of learning them a
 - **The voice first, then the turn.** Never both at once.
 - **Slowly.** At the start only the cube, then how to hold it, then what is not done yet, then "Press Next to start".
 - **Introduce, wait, answer.** "Look at case 2" while its outlines fade in (2 seconds), 2 seconds to find them, then the answer. The answer isn't on the screen before it is said.
-- **With the voice, Next is off while the app speaks or turns,** and lights up when the app waits for the reader. Pause turns Next on, and "Go on" says the last sentence again. **Without the voice, Next works at any moment** (#94).
+- **With the voice, Next is off while the app speaks or turns,** and lights up when the app waits for the reader. Pause turns Next on, and "Go on" says the last sentence again. **Without the voice, Next works at any moment** (#94). **Next loses no turn:** the turns of the page that are still to come are played first, without the sentences; then the next page begins, and more taps meanwhile change nothing (#157).
 - **Say why.** When a case doesn't fit, say the reason and flash the outline that is meant (three times at least).
 - **Say what you skip.** A beginner didn't understand why cases 1 to 3 were never named.
 - **More than one candidate:** say how many first, show them all, then take them one by one.
