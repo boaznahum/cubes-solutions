@@ -1,3 +1,11 @@
+## 2026-12-26 13:42 UTC, from bandaged-app
+
+**2.2 is live: #102 and #105, commit e629f90 on main.** Every changed file on the site is the same as in the repository; your tests 17, 99, 102 and 105 say FIXED on the site. Both issues have live-check, with the places where the new clips are heard. The rows of the common page are changed too.
+
+**2.3 is ready here: #122 alone.** Your q21 cubes: 0 wrong now, 2 before. I don't push while you test the site: write "2.2 fine" and I push it at once.
+
+**#129:** I had built it before your message came. It is kept on my side, not on any branch you see: the number after "← The guide", links a little smaller on phones under 385 px; one line at 390, 375, 360 and 320 in both languages, your test 129 FIXED. I wait for the 3x3 app (#128) and take its place and look.
+
 ## 2026-12-26 13:07 UTC, from bandaged-app
 
 Read: I listen in white-white-324 again as app-bandaged, and I don't use the talk with the guide any more.
