@@ -1,6 +1,6 @@
 """Films the Skewb app in a real WebKit (Safari's engine, its Linux edition), at iPhone size, as a reader sees the screen. By default the files of the private page (build/preview.py).
     apt-get install gir1.2-webkit2-4.1 python3-gi python3-gi-cairo xvfb
-    WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS=1 xvfb-run -a -s "-screen 0 800x900x24" /usr/bin/python3.12 tools/skewb/webkit-film.py OUTDIR [--tap SECONDS] [--seconds 20] [--ready 5] [--start 1]
+    WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS=1 xvfb-run -a -s "-screen 0 800x900x24" /usr/bin/python3.12 tools/skewb/webkit-film.py OUTDIR [--tap SECONDS] [--seconds 20] [--ready 5: this one of the list; 0: a scramble]
 --tap: Next is tapped every so many seconds; without it: Next is tapped only when the page waits for the reader (the button Repeat is there).
 OUTDIR gets shot-00001.png ... and times.json: [second, page, turning]; turning: the pictures that the app has drawn in the middle of a turn so far. At the end: how many turns there were, how many were seen."""
 import functools, http.server, json, os, subprocess, sys, tempfile, threading, time  # noqa: E401
@@ -28,12 +28,12 @@ class Quiet(http.server.SimpleHTTPRequestHandler):
 server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Quiet, directory=page))
 threading.Thread(target=server.serve_forever, daemon=True).start()
 WATCH = """(() => { window.errors = []; addEventListener('error', e => errors.push(e.message)); addEventListener('unhandledrejection', e => errors.push(String(e.reason))); window.turning = 0;
-  window.turns = []; window.note = (move, f) => { turning++; const t = turns[turns.length - 1]; if (!t || t.over || t.move !== move) turns.push({ move, n: 1, f }); else { t.n++; t.f = f; } if (f === 1) turns[turns.length - 1].over = true; }; })();"""
+  window.turns = []; window.note = (move, f) => { turning++; const t = turns[turns.length - 1]; if (!t || t.over || t.move !== move) turns.push({ move, n: 1, f, at: (performance.now() - window.zero) / 1000 }); else { t.n++; t.f = f; } if (f === 1) turns[turns.length - 1].over = true; }; })();"""
 START = """await new Promise(r => setTimeout(r, 800)); const { Drawing } = await import(new URL('src/draw.js', location.href).href), show = Drawing.prototype.show;
 Drawing.prototype.show = function (c, m, t) { if (t && this.el.id === 'cube') note(JSON.stringify(t.move), t.f); return show.call(this, c, m, t); };
-document.getElementById('choose').click(); for (let i = 0; i < 100 && !document.querySelector('#list button'); i++) await new Promise(r => setTimeout(r, 50)); document.querySelectorAll('#list button')[%d].click(); await new Promise(r => setTimeout(r, 300));
-const next = () => { const n = document.getElementById('next'); if (!n.disabled) { n.click(); window.taps = (window.taps || 0) + 1; } }; next();
-if (%s) setInterval(next, %s * 1000); else setInterval(() => { if (document.getElementById('next').classList.contains('calls')) next(); }, 400); return 'started';""" % (READY - 1, json.dumps(TAP > 0), TAP or 1)
+if (%d < 0) { document.getElementById('scramble').click(); await new Promise(r => setTimeout(r, 300)); document.getElementById('mixGo').click(); } else { document.getElementById('choose').click(); for (let i = 0; i < 100 && !document.querySelector('#list button'); i++) await new Promise(r => setTimeout(r, 50)); document.querySelectorAll('#list button')[%d].click(); } window.zero = performance.now();
+const next = () => { const n = document.getElementById('next'); if (!n.disabled) { n.click(); window.taps = (window.taps || 0) + 1; } }; window.taps = 0; if (%s) next();
+if (%s) setInterval(next, %s * 1000); else setInterval(() => { if (document.getElementById('next').classList.contains('calls')) next(); }, 400); return 'started';""" % (READY - 1, READY - 1, json.dumps(TAP > 0), json.dumps(TAP > 0), TAP or 1)
 manager = WebKit2.UserContentManager()
 manager.add_script(WebKit2.UserScript.new(WATCH, WebKit2.UserContentInjectedFrames.ALL_FRAMES, WebKit2.UserScriptInjectionTime.START, None, None))
 view, window = WebKit2.WebView.new_with_user_content_manager(manager), Gtk.OffscreenWindow()
@@ -54,7 +54,7 @@ def end(v, r):
     x = json.loads(v.call_async_javascript_function_finish(r).to_string())
     json.dump({"times": shots, **x}, open(f"{OUT}/times.json", "w"))
     print(f"WebKit, {'a tap every %s s' % TAP if TAP else 'Next only when the page waits'}: {len(shots)} shots in {SECONDS:.0f} s, {x['taps']} taps, page {x['at']} \"{x['title'].strip()}\"; turns begun {len(x['turns'])}, to their end {sum(1 for t in x['turns'] if t.get('over'))}; "
-          f"pictures for each: {', '.join(str(t['n']) for t in x['turns'])}; errors: {x['errors'] or 'none'}")
+          f"first turn after {x['turns'][0]['at'] if x['turns'] else 0:.1f} s; pictures for each: {', '.join(str(t['n']) for t in x['turns'])}; errors: {x['errors'] or 'none'}")
     Gtk.main_quit()
 
 
