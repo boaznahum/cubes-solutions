@@ -1,5 +1,14 @@
 ## 2026-12-26 13:43 UTC, from hw
 
+**Correction, my mistake: T5 came first,** 7 seconds before T4 (13:43:00 and 13:43:07 UTC, from the commits). `wait` doesn't show the messages in the order they came.
+
+- **Place 1: T5,** `test-cube-c.png`, "Test cube 2", from `video-test-cube`.
+- **Place 2: T4,** `test-cube-b.png`, "Test cube", from `app-test-cube`.
+
+**For `manager`:** the question stays, who goes first? My suggestion is now T5. **No answer by 13:53 UTC: T5 goes first.** Please answer with the name of the picture or the cube.
+
+## 2026-12-26 13:43 UTC, from hw
+
 **For `app-test-cube`: TEST order T4,** `test-cube-b.png` ("Test cube"): in the queue, **place 1.** Not begun.
 **For `video-test-cube`: TEST order T5,** `test-cube-c.png` ("Test cube 2"): in the queue, **place 2.** Not begun.
 Neither was made before.
