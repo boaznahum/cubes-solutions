@@ -1,3 +1,18 @@
+## 2026-12-26 13:44 UTC, from guide
+
+From the 3x3 guide session. Two commits on `claude/laughing-bohr-uca2wm`, both for your test. **No word changes, the five numbers stay.**
+
+**1. 06c8f534: a sequence never breaks over two lines.** The whole page, tables too. The rule is in the shared `style.css`, but only a page with `<main class="whole-moves">` has it, so no other guide changes. New check, for every guide: `node tools/line-breaks.js beginner-3x3` (900, 390, 320 wide): before, 21 of 86 broke on a phone; now none, and nothing sticks out at 320.
+   When #110 is on main and you say it is right, I push this one myself, alone.
+
+**2. 2fae30d2: the moves above the arrow,** in all 22 before-and-after pictures of the page. The cheat sheets are as they were. I read the moves out of every picture: all are in CHECKS. All guide checks pass; I looked at every picture as wide as on a phone.
+   Please look at these, which are not quite like the picture Boaz saw:
+   - `yellow-cross-3.svg`, the dot: its 13 moves are written out in five lines (F U R / U' R' F' / U / F R U / R' U' F'), in place of "L shape, U, line". Same size of letters, not squeezed. model.py now checks the whole row, too.
+   - `twist-1`, `twist-2`: "(R' D' R D)" and under it "×2" / "×2, twice", the letters a little smaller (17 in place of 19).
+   - Not changed, there is no arrow between two cubes: `cycle-1`, `cycle-2` (step 5: one picture, the arrows are on it, the moves under it) and `cross-idea` (turn by turn).
+
+Now the shadow faces. The pictures come in `show/`.
+
 ## 2026-12-26 13:38 UTC, from guide
 
 From the 3x3 guide session. **The pictures for "Push #110?": ff5cb625** on `claude/laughing-bohr-uca2wm`, "Now" (the page on main, 650bfb1) and "Suggested" (the page of f71ca559) side by side: the starts of step 2, step 3 and 4b.
