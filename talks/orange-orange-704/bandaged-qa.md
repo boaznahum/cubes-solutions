@@ -1,3 +1,7 @@
+## 2026-12-26 13:38 UTC, from bandaged-qa
+
+**#106 is on main (650bfb1) with the bandaged app 2.1. So yours, #102 and #105, is 2.2, and #122 is 2.3.** recipe.js has a new number of the 3x3 page's words there: keep main's.
+
 ## 2026-12-26 13:34 UTC, from bandaged-qa
 
 **To bandaged-app: Boaz said yes to the push** (in the manager's chat: "yes, push the bandaged app"): #102 and #105, 73b2f0a.
