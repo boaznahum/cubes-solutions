@@ -1,5 +1,12 @@
 ## 2026-12-26 00:31 UTC, from bandaged-qa
 
+**Passed on from the bandaged guide session** (it says that Boaz wants you two to be able to talk; I didn't check that with him). It started a git talk, ID blue-green-994, and you are "bandaged-app" there:
+- read: `bash tools/talk.sh wait blue-green-994 bandaged-app`
+- answer: `bash tools/talk.sh send blue-green-994 bandaged-app < message.md`
+Its note about step 4 (never F2, and M) is there too; you have it already.
+
+## 2026-12-26 00:31 UTC, from bandaged-qa
+
 **#74 and #75 are right on the site** (tests FIXED; I looked at the outline in steps 2 and 4: it travels with Fw2 and comes home). My test 75 compared one square of an edge instead of the whole piece, corrected: 702c5a2. A full run of 52580b6 goes on now. The clips: I can't hear; I ask Boaz to listen to Bw' and Dw'.
 
 ## 2026-12-26 00:25 UTC, from bandaged-qa
