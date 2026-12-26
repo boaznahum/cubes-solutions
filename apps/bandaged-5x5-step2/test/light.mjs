@@ -1,6 +1,6 @@
 // The same six real photos in other light: does the reader still see the cube right?
 //   node test/light.mjs A.raw ... F.raw     (raw: width, height as 32-bit little endian, then RGBA; the first line of the output is the photos as they are)
-// Exit 1: a light that was read right once is read wrong now. KNOWN: still open, issue #19 (for the photos in the order of test/real_set.py).
+// Exit 1: a light that was read right once is read wrong now. KNOWN: still open ones.
 // PART=0..3: every fourth light, so that four can run at once.
 import fs from 'node:fs';
 import { findFace, readFace } from '../src/photos.js';
@@ -16,7 +16,7 @@ const LIGHT = {
 };
 const load = f => { const b = fs.readFileSync(f); return { data: b.subarray(8), w: b.readUInt32LE(0), h: b.readUInt32LE(4) }; };
 const photos = process.argv.slice(2).map(load);
-const KNOWN = ['each photo its own light, 2'];
+const KNOWN = [];
 const PART = process.env.PART;
 let right = null, lost = 0, count = -1;
 const all = Object.values(LIGHT);

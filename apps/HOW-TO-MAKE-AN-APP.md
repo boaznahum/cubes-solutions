@@ -63,7 +63,7 @@ Boaz, 2026-12-25: one common page "with all features", instructions, "issues his
 | Squares that were hard to read have an orange frame, and the page asks to compare them | yes | yes |
 | No wrong square without a word: count the colours, every piece must exist (#27) | yes | yes |
 | A cube that can't be solved: say why, a flipped edge or a twisted corner (#77) | yes | yes |
-| Photos in very uneven light (#19) | todo: not tried | #19 |
+| Photos in very uneven light (#19) | todo: not tried | yes |
 | More than one cube fits the photos: the reader chooses between the drawn ones | yes | no: only one cube ever fitted, in 100 of 100 tries |
 | **The guiding** | | |
 | Two ways: every step explained, or straight to what to do ("Advanced"); changed at any time | yes | yes |
@@ -75,7 +75,7 @@ Boaz, 2026-12-25: one common page "with all features", instructions, "issues his
 | A button back, the mirror of it at the other end of the same row, as in a music player: the first press goes to the start of the step, a second one within 2 seconds, or at the start already, to the previous step; no turns are played on the way. All buttons in one row (six, with ">>"), each at least 40 px; Back and Pause become symbols where there is no space (#38, #36, #37) | yes | yes |
 | Advanced starts from what is done already; the beginner always at the same place | yes | yes |
 | A step that is a smaller puzzle inside the big one begins with what is done and what is left, lit up on the cube one after the other; its titles name the smaller puzzle: "Step 5, 3x3: the second layer" (#80) | no: it is the 3x3 itself | yes |
-| A part that is done twice, for two places, says which time it is ("part 1 of 2"), and a turn of the whole cube between them says what goes where (#86) | no: it has no such part | #86 |
+| A part that is done twice, for two places, says which time it is ("part 1 of 2"), and a turn of the whole cube between them says what goes where (#86) | no: it has no such part | yes |
 | How much of the step is done, "0 of 4 done" | yes | no: it says how many tiles are not in place yet |
 | Grey: what doesn't matter yet | yes | yes |
 | "I'm lost", "Start again", "New cube" at the top | yes | yes |
@@ -87,7 +87,7 @@ Boaz, 2026-12-25: one common page "with all features", instructions, "issues his
 | One way to do one job; the beginner turns the whole cube rather than use moves on the back (#10, #11, #88, #89) | yes | no: the cases of its guide are different |
 | Every step of the guide, from a full scramble to the solved cube (#22 to #26) | yes | yes |
 | The cube never changes its size or place from step to step; each line of text keeps its height (#32) | yes | yes |
-| A short text on the first screen that says the app is safe: free, nothing to install, no sign-up, the photos stay on the phone, everyone can read its code (a link). Only true sentences (#90, #91, #92) | #91 | #92 |
+| A short text on the first screen that says the app is safe: free, nothing to install, no sign-up, the photos stay on the phone, everyone can read its code (a link). Only true sentences (#90, #91, #92) | #91 | yes |
 | A cube drawn as in the realistic pictures, with floating hidden faces (#78) | yes | yes |
 | **The voice** | | |
 | A recorded voice for every sentence, never the phone's own; a sentence without a clip is only a subtitle | yes | yes |
