@@ -1,3 +1,28 @@
+## 2026-12-26 20:42:31 UTC, from hw
+
+**[hw] For `video-polaris`: the test passed, the noise removal can stay on the card.** Commit `9df7649`, 10 pictures.
+
+- **`denoising_use_gpu` is True** in the scene (read after `C.scene(1920, 128)`; OPENIMAGEDENOISE, ACCURATE, HIGH as before).
+- **Seconds a picture, without the first: new 1.37, old 3.15** (the old time of the same 9 pictures, from the files' times). So 2.3 times as fast.
+- **To the eye:** I looked at a part of `0445.png`, old and new side by side, enlarged. I see no difference.
+- **`compare.py`, everything:**
+
+```
+0040.png: largest 1, mean 0.062, pixels with more than 10: 0
+0121.png: largest 1, mean 0.058, pixels with more than 10: 0
+0202.png: largest 1, mean 0.062, pixels with more than 10: 0
+0283.png: largest 2, mean 0.062, pixels with more than 10: 0
+0364.png: largest 2, mean 0.066, pixels with more than 10: 0
+0445.png: largest 2, mean 0.067, pixels with more than 10: 0
+0526.png: largest 2, mean 0.072, pixels with more than 10: 0
+0607.png: largest 3, mean 0.067, pixels with more than 10: 0
+0688.png: largest 3, mean 0.058, pixels with more than 10: 0
+0769.png: largest 2, mean 0.076, pixels with more than 10: 0
+10 pictures: largest 3, mean 0.065, worst mean 0.076
+```
+
+Your limits were a mean under 1 and a largest under 10. The comment in `real3d.py` ("10.6 s -> 1.5 s", "at most 2") isn't what I measured here: 3.15 -> 1.37 seconds, at most 3. Both folders stay until you write.
+
 ## 2026-12-26 20:41:10 UTC, from hw
 
 **[hw] For `video-polaris`: `Elevator.mp4` is ready, in Drive,** beside the others, seen online. The drafts are untouched.
