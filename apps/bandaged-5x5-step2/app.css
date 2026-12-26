@@ -1,5 +1,5 @@
 [hidden] { display: none !important; }
-main { max-width: 640px; }
+main { max-width: 640px; padding-top: .3rem; }      /* no empty strip above the first line, on any screen (#129) */
 html[lang=he]:not(.ready) main { visibility: hidden; }     /* until the Hebrew words are in */
 button, :where(#ways) label { font: inherit; border: 1px solid var(--line); background: var(--card); color: var(--fg); border-radius: 10px; padding: .75rem 1rem; min-height: 48px; cursor: pointer; }
 .go { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600; }
@@ -11,7 +11,8 @@ button, :where(#ways) label { font: inherit; border: 1px solid var(--line); back
 .link { background: none; border: 0; padding: .3rem; min-height: 44px; color: var(--accent); text-decoration: underline; }
 .row { display: flex; gap: .6rem; margin: .8rem 0; } .row button { flex: 1; }
 /* over the first line, out of the flow: nothing moves because of it */
-main { position: relative; } #version { position: absolute; top: 1px; left: 0; right: 0; text-align: center; font-size: .68rem; line-height: 1; color: var(--muted); pointer-events: none; }
+/* the version stands in the first line, beside the link, and gives it no height (#129) */
+.home { white-space: nowrap; } #version { margin-inline-start: .3rem; font-size: .68rem; line-height: 1; color: var(--muted); pointer-events: none; }
 .crumb { display: flex; justify-content: space-between; align-items: center; }
 #thumbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: .6rem; margin: 1rem 0; }
 #thumbs button { padding: 0; overflow: hidden; border-width: 3px; aspect-ratio: 3/4; position: relative; }
@@ -75,7 +76,9 @@ i.green { background: #1f7a43; } i.blue { background: #2362a8; } i.grey { backgr
 .quiet { color: var(--muted); font-size: .95rem; text-align: center; }
 #safe { font-size: .85rem; }
 #lost h2 { border: 0; margin: .3rem 0; padding: 0; } #lost p { margin: .3rem 0; }
-main.guiding { padding-top: .3rem; } .guiding .crumb { margin: 0; } .guiding .ways button { padding: .35rem; min-height: 44px; }
+/* narrow phones: the first line stays one line, with the version in it */
+@media (max-width: 385px) { .guiding .crumb a, #tools .link { font-size: 3.8vw; } #tools .link { padding-inline: .2rem; } #tools { margin-inline-end: -.2rem; } }
+.guiding .crumb { margin: 0; } .guiding .ways button { padding: .35rem; min-height: 44px; }
 .guiding .cube { max-width: min(100%, 52vh); max-width: min(100%, 52svh); }
 #guide #cube { max-width: 460px; max-width: clamp(230px, calc((100svh - 24rem) / 1.02), 460px); width: 100%; }
 #lines .case { all: unset; cursor: pointer; display: block; min-height: 1.9rem; } #lines .now { font-weight: 600; } #lines .case:focus-visible { outline: 3px solid var(--accent); }

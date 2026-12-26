@@ -32,6 +32,16 @@ Boaz, 2026-12-25: one common page "with all features", instructions, "issues his
 
 The names are those of 2026-12-26. Boaz renames sessions, and a name can have two or three spaces in a row: take the exact title and the id from `list_sessions` each time.
 
+## Shared code, "cube infra"
+
+Boaz, 2026-12-26: "why can't we use shared code instead of duplicate and we can open bugs for cube infra or features". It begins after #134, part by part; the plan and what is shared already: #140.
+
+- **Shared, in `apps/shared/`:** reading photos, voice, pace, drawing the cube, "My cubes", the buttons, the menu (#141). **Each cube's own:** its shape, its steps, its words.
+- **A bug or a wish in a shared part: one issue,** "cube infra: ...", label `cube-infra`, no copies. "All apps: ..." with copies is only for what each app must do in its own way.
+- **Only the session "Cube infra" changes the shared code,** and each of its issues has a test of its own, in `apps/shared/test/`.
+- **New infra is tested in all cubes** (Boaz, 2026-12-26: "new infra requires tests in all cubes"): the shared test runs in every app, then all tests of every app, all photo sets too, and the QA of each cube looks at it in its own app. The issue has one line to tick for each cube. One cube fails: it goes live in none. Then each app gets its next version.
+- What isn't shared yet is fixed in its app as before.
+
 ## The three sessions
 
 The whole structure, with the Guide and the Video session of a cube: [The sessions of a cube](../HOW-TO-MAKE-A-GUIDE.md#the-sessions-of-a-cube-boaz-2026-12-26). The QA stands above all three.
@@ -141,6 +151,7 @@ The older files on that branch (`APP-INBOX.md`, `STEP2-INBOX.md`, `VIDEO-INBOX.m
 | No wrong square without a word: count the colours, every piece must exist (#27) | yes | yes |
 | A cube that can't be solved: say why, a flipped edge or a twisted corner (#77) | yes | yes |
 | Photos in very uneven light: each photo is read in its own light (#19, #107) | yes | yes |
+| Reflections of a lamp on the stickers: the cube is still read right; a test has such photos (#134, #139) | todo: #134 | todo: #139 |
 | **The guiding** | | |
 | Two ways: every step explained, or straight to what to do ("Advanced"); changed at any time | yes | yes |
 | Back, Pause, Next. With the voice, Next is off while the app speaks or turns; without it, Next works at any moment (#94) | yes | yes |
@@ -154,7 +165,8 @@ The older files on that branch (`APP-INBOX.md`, `STEP2-INBOX.md`, `VIDEO-INBOX.m
 | Grey: what doesn't matter yet | yes | yes |
 | "I'm lost", "Start again", "New cube" at the top | yes | yes |
 | **The version number at the top,** small and gray, x.y; a new one with every push (section 8) (#97, #98, #99) | yes | yes |
-| The version stands in the first line, beside text that is there anyway; no line and no height of its own on a phone (#127) | #128 | #129 |
+| The version stands in the first line, beside text that is there anyway; no line and no height of its own on a phone (#127) | yes | yes |
+| A menu at the top left, in place of "← The guide": the guide, release notes, about. Release notes: the current version, then each version, its features and fixes in one line at most; every new version adds its line (#135) | todo: #136 | todo: #137 |
 | The line at the top says which step it is, and is never cut on a phone (#28) | yes | yes |
 | Orange outline on the piece that moves, from the first turn to the last; every piece that changes places has one (#3) | yes | yes |
 | Cyan outline on the place; it stays during the moves and goes with the turns that carry it (#9, #75) | yes | yes |
@@ -169,7 +181,7 @@ The older files on that branch (`APP-INBOX.md`, `STEP2-INBOX.md`, `VIDEO-INBOX.m
 | **The pace is in one place,** no fixed numbers in the code: the time for a sentence and a letter, the pauses, the speed of a turn and of ">>". The app only says "say this and wait"; with voice that is the end of the clip, without it a time from there. The reader chooses slow, normal or fast when the voice is off (#94, #95, #96) | yes | yes |
 | A cube drawn as in the realistic pictures, with floating hidden faces (#78) | yes | yes |
 | A phone that takes the WebGL picture away in the background gets the cube again (#100) | yes | yes |
-| A phone without WebGL still gets a cube, drawn flat | #121 | yes |
+| A phone without WebGL still gets a cube, drawn flat | no: Boaz, 2026-12-26, #121 | yes |
 | **The voice** | | |
 | A recorded voice for every sentence, never the phone's own; a sentence without a clip is only a subtitle | yes | yes |
 | The speaker at the top right: off at once, the step goes on with the text; the choice holds for every cube and the next visit (#8, #13) | yes | yes |
@@ -225,7 +237,7 @@ How a guide itself is built (story, goal, matters / doesn't matter, cases, recip
 | **No moves on the back** in the cross, for the beginner (#101, #102) | done: the whole cube turns first (#88) | done: Step by step, step 1, turns the whole cube first (#102); Advanced still has them |
 | **"Second layer",** the one name for the layer in the middle (#103 to #106) | the app says it (#1); its guide still says "middle layer" | done: steps 1 and 5 say it (#105); the thin layer that `u` or `f` turns is not called so |
 | **Each photo in its own light** (#19, #107, #108) | not yet | done |
-| **A phone without WebGL** | an error | a flat cube |
+| **A phone without WebGL** | not supported (#121) | a flat cube |
 | **Videos of the 3x3 guide** (#110) | step 1 still shows the old white cross | |
 
 A new difference that nobody has decided: an issue with the label `need-confirmation`.
@@ -329,9 +341,10 @@ Every line here was a comment of his. Start with them instead of learning them a
 1. The face is found by its black body: a net of dark lines with a bright square in every hole. Then its four corners, then every square's colour.
 2. The centres tell which face it is. The reader may take the six photos in any order and any way round, so all 4096 ways to turn them are compared: the right one is where every piece exists.
 3. Colours are judged against the light, not by fixed numbers: the six centres are known colours. Each photo can have a light of its own (#19): `src/assemble.js` of the bandaged app does it: with another strong light on each photo, 93 of 100 made-up cubes are read right, before it 57. Red and orange, white and yellow are the hard pairs.
+   **The cube's own six centres are its colours** (#134), not a textbook red or orange: there is a cube whose orange is nearly red. **A sticker is one of these six, darker or lighter, plus white shine** from a lamp; each of the two costs a little. A shiny red sticker is nearly white, and still red.
 4. A photo that isn't found: the reader puts four dots on the corners. Then **"Is this your cube?"** with the drawn cube, always.
 5. "Not possible" only when it is certain. If some squares were hard to read, say so and let the reader compare.
-6. Test with his real photos, and with the same photos made warmer, colder, darker and brighter (`test/light.mjs`). His photos stay out of git.
+6. Test with his real photos, and with the same photos made warmer, colder, darker and brighter (`test/light.mjs`). And with **reflections**: the 3x3 app's `test/sets/white-shine` shows what they look like. A set of his that was read wrong goes into the repository: `HOW-TO-MAKE-A-GUIDE.md`, section 1, rule 9.
 
 ## 5. The voice
 
@@ -428,7 +441,8 @@ Every issue of every app is named on this page; the check says which one is miss
 | #10, #11 | Four sequences for one job | A beginner learns one; the others stay on the page for Advanced. The app reads its cases from the guide's page, so a change of the guide can change the app: the two sessions agree first |
 | #88, #89 | Step 1 still had moves on the back, after step 2 had lost them | A rule for one step holds for the others too: look through all the steps for the same thing at once |
 | #127, #128, #129 | The version number took a whole line of the iPhone's screen | A small new thing goes beside what is there. The first line of the guiding is full already at 320 px, in Hebrew first: look there |
-| #121 | A phone without WebGL: the 3x3 app shows no cube and doesn't say why (a suggestion, waits for Boaz) | What can't be drawn needs another way or a word |
+| #134 | Lamp light on shiny stickers: a red one was read as white, and an orange that is nearly red as red. The app showed a wrong cube | The six centres are this cube's colours, not a textbook orange. A sticker is one of them, darker or lighter, plus white shine. Every set of photos that fails is kept as a test set |
+| #121 | A phone without WebGL: the 3x3 app shows no cube and doesn't say why | Boaz, 2026-12-26: "Not supporting". The bandaged app has a flat cube already and keeps it; no other app builds one |
 | #95 | Without the voice Next was grey for 20 seconds, and nothing said why | A button that can't be used must be able to be used, or the reader must see what is going on. No time in the code: a settings file |
 | #16 | One wrong square meant six new photos | Tap and correct. A joined tile changes as one |
 | #17 | Hebrew came last | All texts in one table from the start (section 9) |
@@ -462,7 +476,7 @@ Every issue of every app is named on this page; the check says which one is miss
 - **Test what the reader must understand,** not only that something is there. A test of #3 looked if the arrow was there, not where it points; Boaz found the wrong one and asked why the test didn't.
 - **Look at pictures of every changed screen,** also on a small phone and in Hebrew. Before you report a bug, look at the screen: a test can be wrong too.
 - **Some things only a real phone shows:** the camera, the sound. Say so, not "tested".
-- **The sets of photos:** made-up ones and each real cube of his, with a `truth.json` read by eye, which also says if they can be one real cube at all. Good cubes too, so that none is blamed.
+- **The sets of photos:** made-up ones and each real cube of his, with a `truth.json` read by eye, which also says if they can be one real cube at all. Good cubes too, so that none is blamed. **Every set of his that is read wrong is added** (2026-12-26), in the repository: `HOW-TO-MAKE-A-GUIDE.md`, section 1, rule 9.
 - **The other session is silent?** Look at it with `get_session`: once it only waited for a permission from Boaz.
 - **Look at what the app does,** not at its code or its ids: find a button by its words. Then the same test fits another app.
 - **Random numbers:** `s * 1103515245` is too big for JavaScript, and every start soon gives the same row of cubes. Use `Math.imul` (mulberry32).
