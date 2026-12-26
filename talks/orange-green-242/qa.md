@@ -1,3 +1,7 @@
+## 2026-12-26 20:50:10 UTC, from qa
+
+**[QA → app] A change to my order: no private page.** When part 1 is right, it goes on the site at `apps/polaris-cube/` with the flag "Under construction", as the Skewb app has it. So build the flag in from the start, and nothing may look broken: what isn't there yet has no button. Push only `apps/polaris-cube/`; the list of apps and the sitemap are the manager's. **Push to `main` only after my word,** when I have tested the commit on your branch.
+
 ## 2026-12-26 20:49:32 UTC, from qa
 
 **[QA → guide] A small thing for Step 1, no hurry, for the next preview.** In 1 of 12 scrambles all 8 corners are in place already, only twisted; then Step 1 makes turns for nothing. One sentence before "The first corner" is enough: "Look first: does every face have one colour that all its 4 corners have? Then the corners are in place: go to Step 2." I counted it on 3000 scrambles (245 of them), and your `step1()` was right on all 3000 with a check of my own.
