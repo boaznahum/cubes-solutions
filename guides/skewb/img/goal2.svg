@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 250" role="img" aria-label="Goal of Step 2: all four top corners show yellow on top, so every corner is done. The yellow centre and the side centres are grey: they can be anything. Right: the same, turned half round"><style>
+.ln{stroke:#1f1f1c}.ink{fill:#1f1f1c}.muted{fill:#6b6a64}.body{fill:#26262a}
+.hot{stroke:#1f1f1c;fill:none}.track{stroke:#f08a24;fill:none}.arrow{stroke:#1f62c8;fill:none}.head{fill:#1f62c8}
+.case{stroke:#ffffff;fill:none}.mark{fill:#1f1f1c;stroke:#ffffff}
+text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+@media screen and (prefers-color-scheme: dark){
+.ink{fill:#ecebe6}.muted{fill:#a6a49b}.body{fill:#0d0d0f}
+.hot{stroke:#ecebe6}.mark{fill:#ecebe6;stroke:#0d0d0f}.arrow{stroke:#8fb6f0}.head{fill:#8fb6f0}}
+</style><polygon points="214.7,131.9 214.7,43.2 169.8,74.9 169.8,163.6" class="body"/>
+<polygon points="214.0,131.0 193.7,145.2 214.0,91.1" fill="#d8312c" class="ln" stroke-width="1"/>
+<polygon points="170.5,161.6 190.7,147.3 170.5,121.7" fill="#d8312c" class="ln" stroke-width="1"/>
+<polygon points="214.0,45.2 193.7,59.5 214.0,85.2" fill="#d8312c" class="ln" stroke-width="1"/>
+<polygon points="170.5,75.8 190.7,61.6 170.5,115.8" fill="#d8312c" class="ln" stroke-width="1"/>
+<polygon points="192.2,63.5 172.0,117.7 192.2,143.3 212.5,89.2" fill="#c9c7c0" class="ln" stroke-width="1"/>
+<polygon points="130.2,26.4 214.7,43.2 169.8,74.9 85.3,58.1" class="body"/>
+<polygon points="130.9,27.2 110.7,41.5 168.9,34.8" fill="#f2d21b" class="ln" stroke-width="1"/>
+<polygon points="87.5,57.8 107.7,43.6 125.5,65.4" fill="#f2d21b" class="ln" stroke-width="1"/>
+<polygon points="212.5,43.5 192.3,57.7 174.5,35.9" fill="#f2d21b" class="ln" stroke-width="1"/>
+<polygon points="169.1,74.1 189.3,59.8 131.1,66.5" fill="#f2d21b" class="ln" stroke-width="1"/>
+<polygon points="188.0,58.2 129.8,64.9 112.0,43.1 170.2,36.4" fill="#c9c7c0" class="ln" stroke-width="1"/>
+<polygon points="85.3,146.8 169.8,163.6 169.8,74.9 85.3,58.1" class="body"/>
+<polygon points="86.7,145.6 86.7,105.6 124.7,153.1" fill="#2f7fd0" class="ln" stroke-width="1"/>
+<polygon points="86.7,59.8 86.7,99.7 124.7,67.4" fill="#2f7fd0" class="ln" stroke-width="1"/>
+<polygon points="168.4,161.8 168.4,121.9 130.4,154.3" fill="#2f7fd0" class="ln" stroke-width="1"/>
+<polygon points="168.4,76.1 168.4,116.0 130.4,68.5" fill="#2f7fd0" class="ln" stroke-width="1"/>
+<polygon points="165.6,118.4 127.5,70.9 89.5,103.3 127.5,150.7" fill="#c9c7c0" class="ln" stroke-width="1"/>
+<text x="128" y="181" font-size="17" font-weight="600" class="ink" text-anchor="middle">front</text>
+<polygon points="429.8,163.6 429.8,74.9 474.7,43.2 474.7,131.9" class="body"/>
+<polygon points="430.5,161.6 450.7,147.3 430.5,121.7" fill="#f08236" class="ln" stroke-width="1"/>
+<polygon points="474.0,131.0 453.7,145.2 474.0,91.1" fill="#f08236" class="ln" stroke-width="1"/>
+<polygon points="430.5,75.8 450.7,61.6 430.5,115.8" fill="#f08236" class="ln" stroke-width="1"/>
+<polygon points="474.0,45.2 453.7,59.5 474.0,85.2" fill="#f08236" class="ln" stroke-width="1"/>
+<polygon points="452.2,63.5 472.5,89.2 452.2,143.3 432.0,117.7" fill="#c9c7c0" class="ln" stroke-width="1"/>
+<polygon points="429.8,74.9 345.3,58.1 390.2,26.4 474.7,43.2" class="body"/>
+<polygon points="429.1,74.1 449.3,59.8 391.1,66.5" fill="#f2d21b" class="ln" stroke-width="1"/>
+<polygon points="472.5,43.5 452.3,57.7 434.5,35.9" fill="#f2d21b" class="ln" stroke-width="1"/>
+<polygon points="347.5,57.8 367.7,43.6 385.5,65.4" fill="#f2d21b" class="ln" stroke-width="1"/>
+<polygon points="390.9,27.2 370.7,41.5 428.9,34.8" fill="#f2d21b" class="ln" stroke-width="1"/>
+<polygon points="372.0,43.1 430.2,36.4 448.0,58.2 389.8,64.9" fill="#c9c7c0" class="ln" stroke-width="1"/>
+<polygon points="429.8,163.6 345.3,146.8 345.3,58.1 429.8,74.9" class="body"/>
+<polygon points="428.4,161.8 428.4,121.9 390.4,154.3" fill="#2fa35f" class="ln" stroke-width="1"/>
+<polygon points="428.4,76.1 428.4,116.0 390.4,68.5" fill="#2fa35f" class="ln" stroke-width="1"/>
+<polygon points="346.7,145.6 346.7,105.6 384.7,153.1" fill="#2fa35f" class="ln" stroke-width="1"/>
+<polygon points="346.7,59.8 346.7,99.7 384.7,67.4" fill="#2fa35f" class="ln" stroke-width="1"/>
+<polygon points="349.5,103.3 387.5,70.9 425.6,118.4 387.5,150.7" fill="#c9c7c0" class="ln" stroke-width="1"/>
+<text x="388" y="181" font-size="17" font-weight="600" class="ink" text-anchor="middle">front</text>
+<text x="410" y="232" font-size="17" class="muted" text-anchor="middle">the same, turned half round</text></svg>

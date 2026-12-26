@@ -513,20 +513,51 @@ def s2_cases():
     return none, two
 
 
+def side_centres(st):
+    """The five centres that don't matter in Step 2: all but the white one."""
+    return {(fc, fc) for fc in m.FACES if st[(fc, fc)] != m.D}
+
+
+def fig_goal2():
+    st = m.run(m.STAR)                                     # every corner done, the centres mixed
+    st = m.held(st, next(h for h in m.TURNS if m.held(st, h)[(m.DRF, m.F)] == m.F))
+    assert m.yellow_up(st) == 4 and m.white_face_done(st)
+    text = ("Goal of Step 2: all four top corners show yellow on top, so every corner is done. The yellow centre and "
+            "the side centres are grey: they can be anything")
+    if SHADOWS:
+        f = Fig(440, 400, text + ". The left, back and bottom faces float beside the puzzle, seen through it")
+        cube(f, st, 190, 180, 50, grey=side_centres(st), shadows=("left", "back", "bottom"))
+        fx, fy = proj((0, 0, 1), 190, 180, 50)
+        f.text(fx, fy + 6, "front", 17, True, cls="on")
+        f.save("goal2.svg")
+        return
+    f = Fig(560, 250, text + ". Right: the same, turned half round")
+    for x, v in ((150, "front"), (410, "back")):
+        cube(f, st, x, 95, 52, view=v, grey=side_centres(st))
+        front_label(f, x, 95, 52)
+        if v == "back":
+            f.text(x, 232, "the same, turned half round", 17, cls="muted")
+    f.save("goal2.svg")
+
+
 def fig_step2():
+    """One view each: everything the case is recognised by, and the yellow that comes up, shows from the front."""
     none, two = s2_cases()
-    s = 34
+    s, y = 58, 100
     for name, st, trk, label in (
             ("s2-none.svg", none, {m.URF, m.URB}, "No yellow on top. Held with the two right corners, outlined in "
              "orange, showing their yellow on the right face. After the sledgehammer all four top corners show "
              "yellow on top"),
             ("s2-two.svg", two, {m.URF}, "Two corners with yellow on top. Held with a twisted corner at the top front "
              "right, its yellow facing the front, outlined in orange. After the sledgehammer none does: the case "
-             "above")):
+             "with no yellow on top")):
         after = m.run(m.SLEDGE, st)
-        f = Fig(420, 540, label)
-        before_after(f, st, after, "R' L R L'", s, dict(track=trk, grey=centres(st)),
-                     dict(hot=set(m.TOP), grey=centres(after)))
+        f = Fig(560, 205, label)
+        cube(f, st, 95, y, s, track=trk, grey=centres(st))
+        front_label(f, 95, y, s)
+        move_arrow(f, 280, y, "R' L R L'", length=110)
+        cube(f, after, 465, y, s, hot=set(m.TOP), grey=centres(after))
+        front_label(f, 465, y, s)
         f.save(name)
 
 
@@ -541,6 +572,7 @@ def fig_sledge_steps():
         if i >= 3:
             x += 80
         cube(f, st, x, y, s, hot=changed(prev, st) if prev else (), grey=centres(st))
+        front_label(f, x, y, s)
         if mv:
             arrow(f, mv, x, y, s, w=5)
         f.text(x, y - 82, f"{i + 1}. {m.WORDS[mv]}" if mv else f"{i + 1}. done", 19, True)
@@ -684,13 +716,19 @@ WHOLE_TEXT = {"y": "turn the whole puzzle a quarter left", "y'": "turn the whole
 TOKEN = {"y": "(turn left)", "y'": "(turn right)", "y2": "(half round)", "side": "(lay on its side)"}
 
 
-def anim_data(start, rounds, label, views=("front", "back"), grey_fn=None):
+def anim_data(start, rounds, label, views=("front", "back"), grey_fn=None, front=False):
     s, w, h = 34, 400, 210
     f = Fig(w, h, label)
     xs = dict(zip(views, (100, 300)))
     for v, x in xs.items():
         cube(f, start, x, 105, s, view=v, tag=True)
-        f.text(x, 195, VIEW_LABEL[v], 13, cls="muted")
+        if front:                                          # the face toward you is named, not "as held"
+            fx, fy = proj((0, -1.0, 1), x, 105, s)
+            f.text(fx, fy + 18, "front", 13, True)
+            if v == "back":
+                f.text(x, 200, "the same, turned half round", 13, cls="muted")
+        else:
+            f.text(x, 195, VIEW_LABEL[v], 13, cls="muted")
     for p in m.CORNERS + m.FACES:
         f.p.append(f'<g data-hot="{p}" style="display:none">')
         for v, x in xs.items():
@@ -745,7 +783,7 @@ def animations():
                                         ("sledgehammer", "all four top corners show yellow on top.",
                                          m.SLEDGE.split())],
                                   "Animation of Step 2 from two yellows on top: sledgehammer, turn, sledgehammer",
-                                  grey_fn=centres)
+                                  grey_fn=centres, front=True)
     assert m.yellow_up(end) == 4
     out["star"], end = anim_data(s3_case(), star_rounds("the yellow centre is on top."),
                                  "Animation of the star algorithm: Right down, Left down, Right up, Left up, turn "
@@ -774,6 +812,7 @@ if __name__ == "__main__":
     fig_whole_turns()
     fig_goal1()
     fig_step1()
+    fig_goal2()
     fig_step2()
     fig_sledge_steps()
     fig_centres()
