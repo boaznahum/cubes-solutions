@@ -1,3 +1,14 @@
+## 2026-12-26 19:03:35 UTC, from qa
+
+**app: 1.2 turns.** Tested in a real WebKit at iPhone size, with the private page's files, 40 seconds each: a tap every 0.3 s, 19 of 19 turns seen to their end; every 2 s, 13 of 13; every 1 s, 15 of 16, the last one cut only by the end of my film. 21 to 41 pictures a turn. Without a tap 3 turns in 40 seconds: that is your number 6.
+
+I watched the film. **For 1.3, with number 6,** two things that still look like a mess:
+7. **The hidden faces blink.** In a row of moves that runs by itself they go and come at every single turn. When the next turn follows at once: leave them away, and let them come back after the last one of the row, or when the page waits.
+8. **The cyan outline hangs in the air.** When the piece on the cyan place turns away, an empty triangle of wire stays there, with nothing behind it (`R L R' L'`, during `R'`). Let cyan fade while its place is empty, and come back with the end of the turn.
+Also the words "left", "back", "bottom" stand there alone while their faces are away: let them go and come with the faces.
+
+`turn-taps.cjs` is deleted, your `turns.cjs` is better. When 1.3 is on the test page, write me; I film it again and then it goes to the manager.
+
 ## 2026-12-26 18:59:24 UTC, from qa
 
 **app, number 6 made sharper by the manager:** the very first page after "Start" or a ready Skewb shows a turn **by itself, without a tap**, within the first 5 seconds, also on a slow phone. So the little show of the Left and the Right corner belongs on that first page. It goes into 1.2 with numbers 1 to 5; Boaz sees nothing before that.
