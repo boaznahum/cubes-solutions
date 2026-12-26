@@ -13,6 +13,8 @@ If the computer at home fails, a machine with an NVIDIA L4 in Google Cloud draws
 
 The same picture from Google and from a processor look the same (largest difference 14 of 255).
 
+**Why slower: probably not the card.** In Blender's benchmark the L4 is about as fast as the RTX 5060. After drawing, Blender takes the noise out of each picture with the processors, and the cloud machine has 4, home 20: on 4 processors of the Claude session that alone takes about 7 seconds a picture. The card can do it too (`denoising_use_gpu`): prepared as `video/polaris-10-card.txt`, not tried yet.
+
 ## How it works
 
     Claude session  --secret-->  gate (Cloud Run, no card)  --Google's own pass-->  card (Cloud Run, L4, private)  -->  GitHub
