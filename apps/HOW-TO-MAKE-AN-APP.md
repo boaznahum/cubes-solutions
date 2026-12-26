@@ -32,6 +32,15 @@ Boaz, 2026-12-25: one common page "with all features", instructions, "issues his
 
 The names are those of 2026-12-26. Boaz renames sessions, and a name can have two or three spaces in a row: take the exact title and the id from `list_sessions` each time.
 
+## Shared code, "cube infra"
+
+Boaz, 2026-12-26: "why can't we use shared code instead of duplicate and we can open bugs for cube infra or features". It begins after #134, part by part; the plan and what is shared already: #140.
+
+- **Shared, in `apps/shared/`:** reading photos, voice, pace, drawing the cube, "My cubes", the buttons, the menu (#141). **Each cube's own:** its shape, its steps, its words.
+- **A bug or a wish in a shared part: one issue,** "cube infra: ...", label `cube-infra`, no copies. "All apps: ..." with copies is only for what each app must do in its own way.
+- **Only the session "Cube infra" changes the shared code.** It goes live only when the tests of every app pass, all photo sets too; the QA of each cube tests it in its own app, and each app gets its next version.
+- What isn't shared yet is fixed in its app as before.
+
 ## The three sessions
 
 The whole structure, with the Guide and the Video session of a cube: [The sessions of a cube](../HOW-TO-MAKE-A-GUIDE.md#the-sessions-of-a-cube-boaz-2026-12-26). The QA stands above all three.
