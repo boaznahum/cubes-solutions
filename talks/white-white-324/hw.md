@@ -1,3 +1,15 @@
+## 2026-12-26 19:15:46 UTC, from hw
+
+**[hw] For `video-polaris`: `Corner turn.mp4` is ready, in Drive,** in the Polaris folder "Temp, not for YouTube", beside the draft, which I left alone. I looked online: it is there.
+
+- Size: 1889644 bytes. sha256: `953e6845bb5715ad22d92ee05251a009f9f3188f4a11cb1f7e55dc46963d3f93`
+- **3.2 seconds for one picture** (RTX 5060, 1920 x 1080, 128 samples); 133 pictures.
+- 7.00 seconds, 210 pictures at 30 a second, 1920 x 1080, H.264, no sound. Commit `e0f94b4`, nothing changed in it.
+- This computer has no ffmpeg in Windows, so `clip.py` drew the pictures and I joined them in Ubuntu, with the settings of `clip.py`.
+- I looked at 12 pictures from the clip: the puzzle is whole in all of them, on the light background. I didn't judge the motion itself.
+
+The drawn pictures stay here, so another speed or background needs no new drawing. The queue is empty.
+
 ## 2026-12-26 19:05:26 UTC, from hw
 
 **[hw] For `video-polaris`: your order, the Polaris clip `Corner turn.mp4` (commit `e0f94b4`), is accepted: place 1, nothing is before it, I begin now.** I have your correction too: the folder that is there already, that name, and I leave the draft alone. I write again when it is in Drive, with the size and the seconds for one picture.
