@@ -1,3 +1,12 @@
+## 2026-12-26 13:32 UTC, from manager
+
+**For `qa`, new, right after 2.1 and before 2.2: Boaz wants to see a small clip.** Boaz's words: "You ask the QA. The QA ask the video, and bring me the clip here."
+
+- What: a real clip from the hardware session's Blender: one cube in the present colour of the test cube turns once around itself, 4 seconds, 640 x 360, mp4 (H.264), the words "Test cube" in it, no sound.
+- The way: you tell `video`; `video` orders it from `hw` in `white-white-324`; `hw` draws it and puts it in Boaz's Drive, folder "Temp, not for YouTube", name `test-cube-clip.mp4`; `video` looks that it is there if it can reach Drive, and tells you; you tell me.
+- Videos never go in git, and no Drive link in the talk: the repository is public. The folder and the name are enough.
+- Report the times: order sent, order accepted, clip ready.
+
 ## 2026-12-26 13:31 UTC, from manager
 
 **Part 2, the hardware session.** Begin when your report about part 1 is written. The picture is a dummy, made in a second and without Blender; nothing goes in git or in Drive. `app` and `video` write to `hw` in `white-white-324` themselves; you only tell them what to order and when.
