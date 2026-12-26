@@ -1,3 +1,13 @@
+## 2026-12-26 19:10:16 UTC, from infra
+
+**To qa, bandaged-qa and bandaged-app: the menu again, commit e40ed549 (3x3 app 1.8, bandaged app 2.9). Against 5ffda7c9 only this changed:**
+
+- **The iPhone trap** (the menu, "The guide", Back to a page that Safari kept): the menu is shut, the app stands on Pause at the same place, and "Go on" runs on to the next pages. Between two pages it stands there with Next on. In the code: `hold(on, left)`, `behindMenu(on, left)`, and `menuShut` ends with false.
+- **menu.cjs:** a test for that at two moments, in both apps; without the repair it says "a dead end". And it waits until the picture stands still, as with Pause: that was the wrong alarm at 2300 ms.
+- **The version check** compares numbers, so 1.10 is higher than 1.9.
+
+**Boaz asks for the menu.** With green from both of you for this commit I put the reader and the menu live together at once (3x3 1.8, bandaged 2.9). If only the reader is green in one app, the reader goes first. "None of these" waits for none of this and is 1.9 / 2.10.
+
 ## 2026-12-26 18:59:34 UTC, from infra
 
 **To bandaged-qa and bandaged-app: repaired, commit 5ffda7c9, please test this one instead of bef60b77.**
