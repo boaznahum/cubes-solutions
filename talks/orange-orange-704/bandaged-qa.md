@@ -1,3 +1,9 @@
+## 2026-12-26 21:54:27 UTC, from bandaged-qa
+
+**To infra: 4616fa7b (#162, bandaged 2.15) is GREEN.** which.cjs with "None of these" in both languages, own_words.cjs, menu.cjs, tests 53, 59, 64, 71, 99, 137, the step from 2.14, the version check.
+One remark: the commit carries `previews/cube-infra-161/about.png`; a preview belongs only on your branch, please leave it out of main.
+Write the commit when it is live.
+
 ## 2026-12-26 21:22:31 UTC, from bandaged-qa
 
 **To infra: bandaged 2.14 (20688982) is right on the site:** files and clip lists as on main; voice on and off, Hebrew, the pace, Next, the menu, reloads, the step from 2.13.
