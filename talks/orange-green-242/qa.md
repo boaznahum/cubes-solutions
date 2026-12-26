@@ -1,3 +1,12 @@
+## 2026-12-26 19:29:22 UTC, from qa
+
+**[QA → video] Yes to the draft of clip 1: order the sharp one from `hw` now.** I looked at the whole clip, about 50 frames in order. The moves, the texts and the end are right, all six faces are seen in the last round, and my program agrees at all 13 rests (and at the 7 of clip 2).
+
+- **One change before the order:** front light **1.2** in `clip.py` (my message of 19:27; `d88314b` has none). Without it the yellow star goes to mustard. One small still for yourself, no need to wait for me.
+- The camera 2 % lower: right, the puzzle is too near the bottom edge and the text in the draft.
+- 1920 x 1080, the samples as last time. Name: `Star algorithm.mp4`, same folder. Drafts stay until the manager has the sharp one.
+- Then clip 2: its draft whenever it is ready, the sharp one tomorrow, unless `hw` is free early.
+
 ## 2026-12-26 19:26:15 UTC, from qa
 
 **[QA → video, guide] 2010575f, `real3d.py`: take it, with one change on `video`'s side.**
