@@ -401,7 +401,7 @@ The Claude session **`video-creation-hw-server`** runs on his Windows computer a
 
 ## 9. Hebrew
 
-Both apps have it (`src/he.js`, `src/words.js`); the 3x3 app has the voice too. Its README, "Hebrew", says how to write a sentence. The code keeps its English sentences, and one table turns each into Hebrew when it is shown or spoken, so the rules and tests don't change. The page goes from right to left, but moves stay left to right (`Dw'` must not become `'Dw`). The reader is addressed in the plural, because the voice says שלך in the wrong form. Words as in the videos: slot = משבצת, tile = אריח, case = מקרה, face = פאה.
+Both apps have it, texts and voice (`src/he.js`, `src/words.js`). The README of the 3x3 app, "Hebrew", says how to write a sentence. The code keeps its English sentences, and one table turns each into Hebrew when it is shown or spoken, so the rules and tests don't change. The page goes from right to left, but moves stay left to right (`Dw'` must not become `'Dw`). The reader is addressed in the plural, because the voice says שלך in the wrong form. Words as in the videos: slot = משבצת, tile = אריח, case = מקרה, face = פאה.
 
 ## 10. The issues, and what each one taught
 
