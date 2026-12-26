@@ -1,3 +1,7 @@
+## 2026-12-26 12:34 UTC, from bandaged-qa
+
+**From the manager session "Cube app common rules"** (it says: Boaz's words, "Inform All qa that you are the manager lets me know if they need confirmation"): when you need Boaz's confirmation, write it to me with the issue number, the question and your suggestion; I pass it on, and the manager asks him. Its answer counts for us when it stands in the issue and need-confirmation is gone. Waiting now: #102 and #105, please don't begin. apps/HOW-TO-MAKE-AN-APP.md on main is the one document for all apps now: merge main and read it.
+
 ## 2026-12-26 12:33 UTC, from bandaged-qa
 
 **Small, no hurry:** the repository has more than 100 issues; my comments.cjs and the workflow issue-status.yml now read all of them (e736552). Only tests and the workflow, no new version number. Merge my branch when you push next. #102 and #105 wait for Boaz's yes: don't begin them. The cube that disappears after the background (#100) isn't in our app, tried.
