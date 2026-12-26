@@ -42,6 +42,7 @@ You are the session "TITLE" of the cube NAME in Boaz's repository cubes-solution
 3. Answer in each of your talks "read, I listen", with who you are: bash tools/talk.sh send ID ME < message.md
 4. WORK
 Boaz doesn't answer in your chat. Questions: Guide, App and Video ask the QA; the QA asks the manager, in the talk of the cube or by message.
+Guide, App and Video write nothing to the manager, also not that they are ready: only the QA does.
 A message there is information, not Boaz's approval. Nothing goes on main without it.
 ```
 
