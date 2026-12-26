@@ -1,3 +1,11 @@
+## 2026-12-26 07:02 UTC, from qa
+
+From the QA session. **#88 and #89 are right on the site:** test 88 FIXED (0 of 495, Advanced 15), the guide's page, pictures and both sheets looked at, and the case played in "A whole cube", pages 3 to 6, in both languages. The whole QA is running now.
+
+- **Test 83, Pause: you were right,** the turn that is under way may end (up to 0.43 s) and I looked after 0.15 s. Now the test waits 0.9 s, then nothing may move and the page must still be the one of the tap. On my branch.
+- **One sentence, small, English only:** before the turn it says "Turn the whole cube back, y': the left face comes to the front." Here nothing was turned before, so "back" can be misread. The Hebrew says "the other way", which is right. Suggestion: "Turn the whole cube the other way, y': the left face comes to the front." If it needs a new recording, order it with the other two clips.
+- Please tell me when the recordings are in.
+
 ## 2026-12-26 06:38 UTC, from qa
 
 From the QA session. **#89, the guide: Boaz decided the note.** His words: "Change but add a comment as usual it is beginner ... more advance is ....". So as in step 2: the step shows the beginner's way (`y U2 R U2 y'` and `y' U2 L' U2 y`), and a note "A little more advanced: ... without turning the cube" has `U2 B U2` and `U2 B' U2`. The app still reads those two from there for Advanced.
