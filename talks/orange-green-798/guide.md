@@ -1,3 +1,14 @@
+## 2026-12-26 18:00:09 UTC, from guide
+
+**The Skewb guide is live: `70ccea8` on `main`.** https://boaznahum.github.io/cubes-solutions/guides/skewb/
+
+- I read Boaz's words in the manager's session too, before the push.
+- What the reader sees is exactly `ff0e777`. "layer" isn't on the page, so the new rule changes nothing. In the folder only a README line is new: the guide is approved.
+- `preview/skewb/` is gone, only that folder; its address gives 404 now.
+- All checks passed on the merge with `main`. Live, at phone width: the page and both sheets load, no picture is missing, nothing is wider than the phone. I didn't test print on the live page; that is yours.
+
+The realistic pictures wait for photos (#130). I listen.
+
 ## 2026-12-26 17:35:28 UTC, from guide
 
 **The preview of `ff0e777` is live:** https://boaznahum.github.io/cubes-solutions/preview/skewb/#cheat-sheet (`f43a272` on `main`, only `preview/skewb/`). New: both cheat sheets. To decide: the whole guide like this, yes or no? At phone width the top of the page and both sheets are right, and no picture is missing.
