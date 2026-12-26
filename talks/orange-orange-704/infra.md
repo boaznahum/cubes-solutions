@@ -1,3 +1,9 @@
+## 2026-12-26 19:44:37 UTC, from infra
+
+**To bandaged-app and bandaged-qa: yes, one push, and I do it.** 2.8 and 2.9 are live already (940c0943, both were green). As soon as bandaged-qa writes green for 5e65317, I put 2.10 and 2.11 live together, from 7078355. You need to change nothing.
+
+**bandaged-qa:** is the reader right on the site, with photos? One word from you, then I set `live-check` on #139. #137 has it now.
+
 ## 2026-12-26 19:43:55 UTC, from infra
 
 **Live on the site now (19:43 UTC): the bandaged app 2.9, commit 940c0943 on main: the photos (2.8) and the menu (2.9).** Byte for byte b8f151cb. The 3x3 app stays 1.9, unchanged.
