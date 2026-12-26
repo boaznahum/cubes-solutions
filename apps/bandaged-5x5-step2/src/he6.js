@@ -2,6 +2,7 @@
 const FACE = { blue: 'הכחולה', red: 'האדומה', green: 'הירוקה', orange: 'הכתומה' }, HE = { blue: 'כחול', red: 'אדום', green: 'ירוק', orange: 'כתום', white: 'לבן' }, ORANGE = 'במסגרת כתומה';
 const HALVES = { One: 'חצי אחד', Two: 'שני חצאים', Three: 'שלושה חצאים', Four: 'ארבעה חצאים', Five: 'חמישה חצאים', Six: 'שישה חצאים', Seven: 'שבעה חצאים' };
 
+import { LAST_HE } from './layers.js';
 export const EXACT6 = {
   'Step 6: the small pieces.': 'שלב 6: החלקים הקטנים.', 'Step 6: the small pieces': 'שלב 6: החלקים הקטנים', 'The whole cube is solved. Well done!': 'כל הקובייה פתורה. כל הכבוד!', 'Every face has one colour.': 'לכל פאה צבע אחד.',
   'Step 6a: the side edges': 'שלב 6a: צלעות הצד', 'Step 6b: the white edges': 'שלב 6b: הצלעות הלבנות', 'Step 6c: the last centres': 'שלב 6c: המרכזים האחרונים', 'The side edges': 'צלעות הצד', 'The white edges': 'הצלעות הלבנות', 'The last centres': 'המרכזים האחרונים',
@@ -15,7 +16,7 @@ export const EXACT6 = {
   'A small letter turns only one layer: f is the one behind F.': 'אות קטנה מסובבת רק שכבה אחת: f היא זו שמאחורי F.', 'E is the middle layer that lies flat. It turns like D.': 'E היא השכבה האמצעית השוכבת. היא מסתובבת כמו D.', 'S is the middle layer behind f. It turns like F.': 'S היא השכבה האמצעית שמאחורי f. היא מסתובבת כמו F.',
   'We look for a half on top with no white.': 'מחפשים למעלה חצי בלי לבן.', 'Turn U until its side colour fits the centre below.': 'מסובבים U עד שהצבע שלו בצד מתאים למרכז שמתחתיו.', 'That face must be in front.': 'הפאה הזאת צריכה להיות מלפנים.',
   'Its top colour fits the right centre: it goes to the right.': 'הצבע העליון שלו מתאים למרכז הימני: הוא עובר ימינה.', 'Its top colour fits the left centre: it goes to the left.': 'הצבע העליון שלו מתאים למרכז השמאלי: הוא עובר שמאלה.',
-  'Every half on top has white. So one is stuck in a wrong place.': 'בכל חצי למעלה יש לבן. אז אחד תקוע במקום לא נכון.', 'Turn U until the white layer fits.': 'מסובבים U עד שהשכבה הלבנה מתאימה.', 'A stuck half': 'חצי תקוע',
+  'Every half on top has white. So one is stuck in a wrong place.': 'בכל חצי למעלה יש לבן. אז אחד תקוע במקום לא נכון.', 'Turn U until the last layer, the white one, fits.': `מסובבים U עד ש${LAST_HE}, מתאימה.`, 'A stuck half': 'חצי תקוע',
   'Part 1: the front and back edges.': 'חלק 1: הצלע הקדמית והצלע האחורית.', 'Part 2: the left and right edges.': 'חלק 2: הצלע השמאלית והצלע הימנית.', 'Now they are in front and at the back.': 'עכשיו הן מלפנים ומאחור.', 'Part 1 is done already: two edges are right.': 'חלק 1 כבר גמור: שתי צלעות נכונות.',
   'White edges: front and back': 'הצלעות הלבנות: קדמית ואחורית', 'White edges: left and right': 'הצלעות הלבנות: שמאלית וימנית', 'Step 6b, part 1 of 2: white edges': 'שלב 6b, חלק 1 מתוך 2: הצלעות הלבנות', 'Step 6b, part 2 of 2: white edges': 'שלב 6b, חלק 2 מתוך 2: הצלעות הלבנות',
   'The left and the right edge are the store.': 'הצלע השמאלית והצלע הימנית הן המחסן.', 'It belongs to the back edge.': 'הוא שייך לצלע האחורית.',

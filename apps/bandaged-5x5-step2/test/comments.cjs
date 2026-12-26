@@ -389,6 +389,17 @@ const TESTS = {
       return { bad: [...new Set(bad)], second, all: said.size }; });
     return [!bad.length && second > 0, bad.length ? `${bad.length} sentences with the wrong name: ${bad.slice(0, 6).join(' / ')}` : `${all} texts, "second layer" in ${second} of them, in both languages`];
   } },
+  144: { says: "a layer's role first, then its colour", test: async ({ page }) => {      // "the first layer, the yellow one" (Boaz, #1, #123): in all sentences and titles, and in the page's own messages; both languages. A place ("the top two layers", what Uw turns) is no name
+    const p = await page('', undefined, 1), { bad, good, all } = await p.evaluate(async () => {
+      const base = location.href.split(/[?#]/)[0], load = f => import(new URL('src/' + f, base).href), { ready } = await load('bank.js'), { script, SAY } = await load('guide.js'), { readPage, readLater } = await load('page.js'), text = async f => (await fetch('../../guides/' + f)).text(), html = await text('bandaged-5x5/index.html'), later = readLater(html, JSON.parse(await text('bandaged-5x5/algs.json')), await text('beginner-3x3/index.html')), { cases } = readPage(html), bank = await (await fetch('cubes.json')).json(), { hebrew } = await load('words.js');
+      const said = new Set(), deep = v => { if (typeof v === 'string') said.add(v); else if (v && typeof v === 'object') Object.values(v).forEach(deep); }; deep(SAY);
+      for (const c of bank) for (const way of ['learn', 'quick']) for (const s of script(ready(c), cases, way, 'bank', later)) { deep(s.title); deep(s.acts.map(a => a.say || (typeof a === 'string' ? a : ''))); deep((s.lines || []).map(l => l.text)); }
+      const names = /\b(yellow|white|top|bottom) layer\b(?! alone)|שכבה ה(צהובה|לבנה|עליונה|תחתונה)/i, place = /^(Turn |מסובבים |סובבו )?[UDFBRL]w?['2]?[:.]|\b[UDud]w?['2]?: |the layer below the top/, bad = [], roles = /(first|last) layer, the (yellow|white) one|שכבה ה(ראשונה|אחרונה), ה(צהובה|לבנה)/; let good = 0;
+      const look = x => { if (roles.test(x)) good++; if (names.test(x) && !place.test(x)) bad.push(x); }; for (const t of said) { look(t); const h = hebrew(t); if (h !== t) look(h); }
+      const files = [...new Set([...performance.getEntriesByType('resource')].map(e => e.name.split(/[?#]/)[0]).filter(n => n.startsWith(base) && n.endsWith('.js')))]; for (const f of [base + 'index.html', ...files]) for (const line of (await (await fetch(f)).text()).split('\n')) for (const [, , x] of line.replace(/(^|\s)\/\/.*$/, '').matchAll(/(['"`>])((?:(?!\1)[^\\<]|\\.)*)(?:\1|<)/g)) if (/ /.test(x)) look(x);
+      return { bad: [...new Set(bad)], good, all: said.size }; });
+    return [!bad.length && good > 0, bad.length ? `${bad.length} texts name a layer by its colour or its place alone: ${bad.slice(0, 14).join(' / ')}` : `${all} sentences and the page's messages: role first in ${good} of them, in both languages`];
+  } },
   129: { says: 'the version number has no line of its own', test: async ({ page }) => {      // in the first line, beside its text; over nothing; without it the page is as high as with it; the first line is one line
     const bad = [], sizes = [[390, 664, ''], [390, 664, '?lang=he'], [320, 568, ''], [320, 568, '?lang=he']];
     await Promise.all(sizes.map(async ([width, height, q]) => { const p = await page(q, { ...devices['iPhone 13'], viewport: { width, height } }, 1);
