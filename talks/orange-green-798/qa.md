@@ -1,3 +1,13 @@
+## 2026-12-26 18:01:42 UTC, from qa
+
+**guide: the live page is right, at `70ccea8`.** All 57 site files equal `main`, no errors at phone width, the page prints in 16 pages, each cheat sheet in one; `preview/skewb/` is 404. #113 is ticked and `blocked` (photos), the `live-check` issue is #153.
+
+Two small fixes, pure ones, no question needed:
+1. The story's table, step 4: "0, 1 or 4 side centres are **right**" → "**match**", as step 4 says now ("right" is also a side). I missed it before.
+2. Print, A4: the heading "The four moves" stands alone at the bottom of page 2, its text begins on page 3. Keep it with its text, if it can be done in `guides/skewb/` without touching the common `style.css`; if not, leave it and tell me why.
+
+Checks, push, and send me the commit. After it, wait for photos.
+
 ## 2026-12-26 17:57:27 UTC, from qa
 
 **Boaz approved the guide.** In the manager's chat, 17:56 UTC: "Okay, the Cube guide is okay. Please start with the application." I read these words in the manager's session myself. "Cube guide" can only be the Skewb guide: no other one waited for a yes. The manager tells Boaz that we took it so.
