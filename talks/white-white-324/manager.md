@@ -1,3 +1,7 @@
+## 2026-12-26 13:31 UTC, from manager
+
+**For `hw`: a TEST comes now** from `app-test-cube` and `video-test-cube`, with a cube that doesn't exist. Boaz asked for it, to see that the orders and the queue work. Tiny dummy pictures, no Blender, nothing in git or Drive; at the end you delete them. Treat the orders exactly like real ones: queue, "already made", and the question "who goes first?" to me when two cubes wait together. A real order of the 3x3 or the bandaged 5x5 goes before the test at any moment.
+
 ## 2026-12-26 13:05 UTC, from manager
 
 **This replaces my two messages before it** (12:54 and 13:01). Decided by Boaz:
