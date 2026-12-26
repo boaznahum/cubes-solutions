@@ -67,6 +67,7 @@ h2 .now { color: var(--accent); } h2 .seq { opacity: .35; }
 i.green { background: #1f7a43; } i.blue { background: #2362a8; } i.grey { background: #5f5e58; }
 .crumb a { white-space: nowrap; } #tools .link { padding: .3rem .4rem; white-space: nowrap; }
 .quiet { color: var(--muted); font-size: .95rem; text-align: center; }
+#safe { font-size: .85rem; }
 #lost h2 { border: 0; margin: .3rem 0; padding: 0; } #lost p { margin: .3rem 0; }
 main.guiding { padding-top: .3rem; } .guiding .crumb { margin: 0; } .guiding .ways button { padding: .35rem; min-height: 44px; }
 .guiding .cube { max-width: min(100%, 52vh); max-width: min(100%, 52svh); }

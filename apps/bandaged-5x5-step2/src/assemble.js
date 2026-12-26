@@ -37,6 +37,22 @@ function squaresIn(face, middle, lamp) {
   return g.map(pick);
 }
 
+// Each photo in a light of its own (#19): the light in which its 25 squares look most like the six colours, if its centre is this colour. [how far off, the lamp]
+const TINTS = []; for (let r = -.5; r <= .61; r += .1) for (let b = -1.1; b <= .51; b += .1) TINTS.push([r, b]);
+function ownLight(face, middle) {
+  const q = face.squares.map(linear), m = sum(LIN[middle]);
+  const cost = ([r, b, s]) => { const l = [Math.exp(r), 1, Math.exp(b)], k = Math.exp(s) * sum(under(q[12], l)) / m, lamp = l.map(v => v * k); let d = 0;
+    q.forEach((v, i) => { const x = labOf(under(v, lamp)); d += i === 12 ? 3 * far(x, NOMINAL[middle]) : Math.min(...CS.map(c => far(x, NOMINAL[c]))); }); return [d / 27 + 2 * (Math.abs(r) + Math.abs(b)) + 4 * Math.abs(s), lamp]; };
+  let top = TINTS.map(([r, b]) => { const x = [r, b, 0]; return [cost(x), x]; }).sort((x, y) => x[0][0] - y[0][0]).slice(0, 4);
+  top = top.map(([c, x]) => { for (let h = .08; h > .01; h /= 2) for (let go = true; go;) { go = false; for (let k = 0; k < 3; k++) for (const s of [h, -h]) { const y = x.slice(); y[k] += s; const d = cost(y); if (d[0] < c[0] - 1e-6) { c = d; x = y; go = true; } } } return [c, x]; });
+  return top.sort((x, y) => x[0][0] - y[0][0])[0][0];
+}
+/** The best ways to say which photo has which centre, each photo in its own light: [{centre, read}, ...] */
+function ownLights(faces) {
+  const M = faces.map(f => Object.fromEntries(CS.map(c => [c, ownLight(f, c)])));
+  return perms(CS).map(p => [p.reduce((s, c, i) => s + M[i][c][0], 0), p]).sort((a, b) => a[0] - b[0]).slice(0, 5).map(([, centre]) => ({ centre, read: faces.map((f, i) => squaresIn(f, centre[i], M[i][centre[i]][1])) }));
+}
+
 /** The colour of every square, from the six photos: the centres first (six different colours, one light), then each photo. */
 function colours(faces) {
   const C = faces.map(f => linear(f.squares[12]));
@@ -114,11 +130,9 @@ function tilesOf(pairs) {
   return { tiles, bad };
 }
 
-/** faces: six of readFace(). Returns {cube, bad, yellow, counts} or {error, ...}. bad = 0: every piece and every long tile is real;
- *  badTiles = 0: the long tiles are (all that step 2 needs). */
-export function assemble(faces) {
-  const c = colours(faces);
-  if (c.error) return c;
+const LIMIT = 6;
+/** One light for all photos, or plain light, or between: what gives the most real cube. */
+function common(faces, c) {
   // the light that gives the most real cube, first one for all photos, then photo by photo
   const make = use => ({ use, ...together(faces, c.centre, use.map((t, i) => c.read[t][i])) });
   let best = make([0, 0, 0, 0, 0, 0]);
@@ -130,6 +144,20 @@ export function assemble(faces) {
       if (r.bad < best.bad) { best = r; go = true; }
     }
   }
+  return best;
+}
+
+/** faces: six of readFace(). Returns {cube, bad, yellow, counts} or {error, ...}. bad = 0: every piece and every long tile is real;
+ *  badTiles = 0: the long tiles are (all that step 2 needs). */
+export function assemble(faces) {
+  const c = colours(faces); let best = { bad: 1e9 };
+  if (!c.error) best = common(faces, c);
+  if (best.bad) for (const o of ownLights(faces)) {
+    let r = { use: [], ...together(faces, o.centre, o.read) };
+    if (r.bad && !c.error && o.centre.join() === c.centre.join()) for (let i = 0; i < 6; i++) for (const t of [0, 1, 2]) { const read = (r.read || o.read).map((v, j) => (j === i ? c.read[t][i] : v)), x = together(faces, o.centre, read); if (x.bad < r.bad) r = { ...x, read }; }
+    if (r.bad < best.bad) best = r; if (!best.bad) break;
+  }
+  if (c.error && best.bad > LIMIT) return c;
   const t = tilesOf(best.prs);
   const r = judge(new Cube(best.col, t.tiles), best.bad, t.bad);
   // stickers that changed places: every colour is still there 25 times, but the pieces don't fit. A square that was read wrong changes the count (#15)
