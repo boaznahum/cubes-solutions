@@ -59,6 +59,10 @@ The others are in the role files: `git grep "^session:" origin/claude/step2-vide
 - #134: try the 3x3 cube again with the photos. #149: six photos of one scrambled Skewb.
 - The real cost on Google's bill, from 2026-12-27.
 
+- **The phone call** (Boaz: "I need a phone call"; the Claude app's notification didn't arrive on the iPhone): `tools/manager/call.py`. The Twilio trial account works and rang the phone; Twilio refuses the saved username. Boaz corrects it in the environment's settings (Network secrets, api.twilio.com: Account SID and Auth Token) and writes "saved"; then `call.py check`, then one test call. Don't open the key form again by yourself: it was closed.
+- Polaris NEW 4 (`tools/polaris-cube/review/28-NEW-4.jpg`, `claude/polaris-qa`), shown at 21:32 UTC: "Is this the shape of your cube now?" Until the yes: no motion, no clip, no app.
+- Skewb app 1.6, the realistic look, tested: show `tools/skewb/review/app-real-look.jpg` (`claude/skewb-qa`) and ask. Then one tap of Boaz in the "Skewb app" session puts 1.5 (menu) and 1.6 on the site.
+
 **To ask on another day, one at a time, each with its picture:** a second tap on Next while the cube turns (the 3x3 QA suggests: it goes on, as in the bandaged app); the words of the Skewb app before the voice (#150); four additions to the bandaged guide (#109, `previews/bandaged-guide-109/` on `claude/practical-einstein-0pc592`; suggest yes); #156; a line for the YouTube description about "second layer"; the Hebrew voice; a Hebrew thumbnail; a session "3x3 video", yes or no; which `live-check` issues to close (there are many; #73 can go with #83); how "All apps" issues get closed.
 
 **Mine, later:** the page `apps/` in Hebrew; in `apps/HOW-TO-MAKE-AN-APP.md` the Skewb and Polaris apps in the table "The apps" and a row "Names of layers"; the test of #124 (a reminder comes on 2026-12-27, 16:00 UTC).
