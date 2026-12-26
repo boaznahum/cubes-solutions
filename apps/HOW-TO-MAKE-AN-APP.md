@@ -79,6 +79,7 @@ Boaz, 2026-12-25: one common page "with all features", instructions, "issues his
 | How much of the step is done, "0 of 4 done" | yes | no: it says how many tiles are not in place yet |
 | Grey: what doesn't matter yet | yes | yes |
 | "I'm lost", "Start again", "New cube" at the top | yes | yes |
+| **The version number at the top,** small and gray, x.y; a new one with every push (section 8) (#97, #98, #99) | #98 | #99 |
 | The line at the top says which step it is, and is never cut on a phone (#28) | yes | yes |
 | Orange outline on the piece that moves, from the first turn to the last; every piece that changes places has one (#3) | yes | yes |
 | Cyan outline on the place; it stays during the moves and goes with the turns that carry it (#9, #75) | yes | yes |
@@ -228,6 +229,8 @@ The Claude session **`video-creation-hw-server`** runs on his Windows computer a
 ## 8. Putting it on the site
 
 - Work on the session's branch. When a visible change is ready and tested, ask Boaz with buttons: "Push" or "Not yet". A fix needs no question (Boaz, 2026-12-25). Then push to `main`, and compare the live files with the repository.
+- **Every push that changes an app has a new version number, x.y** (Boaz, 2026-12-26, #97). x: a big new feature, and y begins again at 0. y: a fix or a small change (1.9, then 1.10). It begins with 1.0, each app counts for itself, and it stands only in `src/version.js` (`VERSION`); the page shows it at the top, small and gray (`#version`). A push of only tests or documents keeps the number.
+- **Say the version whenever you ask him to approve,** "Push 3x3 app 1.4?", and when you tell him or write in an issue that something is live, "Live in 1.4". All sessions, the QA too.
 - GitHub Pages lets a phone keep files for 10 minutes. Tell him to reload after that, and never let new code meet an old list (section 5).
 - **After a push a reload can mix old and new files,** and then the app stops before it shows anything, so the cube looks forgotten. From the start: the loader at the end of `index.html` asks for the newest of each file before it starts the app, and the address carries the cube and the step after `#`, so a reload goes on there. Copy `test/update.cjs`; its new version must rename something that the old `app.js` uses, or the test shows nothing.
 - If the branch also holds something he hasn't approved, take only the approved commit to `main` (`git worktree`, `git cherry-pick`).
