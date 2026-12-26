@@ -1,0 +1,67 @@
+// Is each issue of the Skewb app done? From outside, as a reader on a phone.   NODE_PATH=$(npm root -g) node test/comments.cjs [live] [issues] [NUMBER ...: only these]
+// One test for each issue, by its number. It says FIXED or OPEN; that an issue is open is not an error.
+// issues: also compares with GitHub: an open issue of the app without a test here, or "live-check" and not done (exit 1 for each).
+const { execFileSync } = require('child_process'), { devices } = require('playwright'), { open, ready, next } = require('./site.cjs'), args = process.argv.slice(2), only = args.filter(a => /^\d+$/.test(a));
+const GUIDE = '**/guides/skewb/index.html', state = p => p.evaluate(() => JSON.parse(localStorage.getItem('skewb'))), title = p => p.evaluate(() => document.getElementById('title').textContent.trim());
+const few = l => [...new Set(l)].slice(0, 4).join(' | ');
+/** Next, until the last page; look(p) on each. How many pages there were. */
+async function walk(p, look) { for (let n = 0; n < 150; n++) { await look(p, n); if (await p.locator('#next').isDisabled()) return n + 1; await next(p); await p.waitForTimeout(25); } throw new Error('no end after 150 pages'); }
+const TESTS = {
+  147: { says: 'the solution comes from the guide', test: async ({ page }) => {
+    // The page's own solution, on 60 random Skewbs, both ways; then what the reader hears when the guide was changed or can't be read
+    const p = await page(), r = await p.evaluate(async () => {
+      const load = f => import(new URL('src/' + f, location.href.split(/[?#]/)[0]).href), { Cube, SOLVED } = await load('cube.js'), { script } = await load('guide.js'), { readPage } = await load('page.js');
+      const { cases } = readPage(await (await fetch('../../guides/skewb/index.html')).text()), M = ['R', "R'", 'L', "L'", 'y', 'side']; let good = 0, all = 0;
+      for (let n = 0; n < 60; n++) { const c = new Cube(SOLVED).turn(Array.from({ length: 40 }, () => M[Math.floor(Math.random() * 6)]).join(' ')); for (const way of ['beginner', 'advanced']) { all++; const s = script(c, cases, way); if (s[s.length - 1].after.solved() && !s.some(x => x.none)) good++; } }
+      return [good, all];
+    });
+    const other = async change => { const q = await page('', { guide: change }); await q.waitForTimeout(500); return q.evaluate(() => { const n = document.getElementById('notice'); return n.hidden ? '' : n.textContent; }); };
+    const words = await other(t => t.replace('Two corners next to each other', 'Two corners somewhere')), gone = await other(null);
+    return [r[0] === r[1] && /has changed/.test(words) && /could not be read/.test(gone), `${r[0]} of ${r[1]} solved; other words in the guide: "${words}"; no guide: "${gone}"`];
+  } },
+  148: { says: 'the guiding, with ready Skewbs and a scramble', test: async ({ page }) => {
+    const wrong = [], p = await page();
+    // a scramble: the moves on the screen lead to the Skewb that is guided
+    await p.click('#scramble'); await p.waitForSelector('#mixMoves li'); const rows = await p.locator('#mixMoves li').allInnerTexts();
+    await p.click('#mixGo'); await p.waitForSelector('#guide:not([hidden])');
+    const same = await p.evaluate(async rows => { const { Cube, SOLVED, CELLS } = await import(new URL('src/cube.js', location.href.split(/[?#]/)[0]).href); const c = new Cube(SOLVED); for (const r of rows) c.turn(r.replace(/then .*/s, '').match(/[RL]'?/g).join(' ') + (/turn left/.test(r) ? ' y' : /on its side/.test(r) ? ' side' : '')); const k = JSON.parse(localStorage.getItem('skewb')).parts[0].colours, inv = t => CELLS.map(id => t[id]).join(''); return inv(c.colours) === inv(k); }, rows);
+    if (rows.length !== 5 || !same) wrong.push('the moves of the scramble give another Skewb than the one that is guided');
+    // every ready Skewb to the end; the longest one page by page: nothing moves, nothing is cut
+    const n = await p.evaluate(async () => (await (await fetch('cubes.json')).json()).length); let pages = 0;
+    await Promise.all([0, 1, n - 1].map(async i => {
+      const q = await page('', { look: i === 1 ? { viewport: { width: 320, height: 640 }, hasTouch: true } : devices['iPhone 13'] }); await ready(q, i); let was = null;
+      pages += await walk(q, async q => {
+        const s = await q.evaluate(() => { const box = id => { const r = document.getElementById(id).getBoundingClientRect(); return [r.left, r.top, r.width, r.height].map(Math.round).join(); }, b = document.getElementById('bar').getBoundingClientRect(), w = document.getElementById('where'); return { cube: box('cube'), bar: box('bar'), below: b.bottom > innerHeight + 1, wide: document.documentElement.scrollWidth > innerWidth + 1, cut: w.scrollWidth > w.clientWidth + 1, title: document.getElementById('title').textContent }; });
+        if (was && (s.cube !== was.cube || s.bar !== was.bar)) wrong.push(`the Skewb or the buttons move at "${s.title}"`); if (s.below || s.wide || s.cut) wrong.push(`${s.below ? 'the buttons are below the screen' : s.wide ? 'wider than the screen' : 'the line at the top is cut'} at "${s.title}"`); was = s;
+      });
+      if (!/Solved/.test(await title(q))) wrong.push(`ready Skewb ${i + 1} ends with "${await title(q)}"`); if (q.errors.length) wrong.push(...q.errors);
+    }));
+    return [!wrong.length, wrong.length ? few(wrong) : `the scramble is right, ${n} ready Skewbs, ${pages} pages looked at, nothing moves and nothing is cut`];
+  } },
+  149: { says: 'photos', test: async ({ page }) => { const p = await page(), n = await p.locator('input[type=file]').count(); return [n > 0, n ? 'there are buttons for photos: WRITE THIS TEST' : 'no photos yet']; } },
+  150: { says: 'the voice', test: async ({ page }) => { const p = await page(); await ready(p, 0); const on = await p.locator('#sound').isVisible(); return [on, on ? 'there is a speaker: WRITE THIS TEST' : 'no voice yet']; } },
+  151: { says: 'on the site, with links', test: async () => {
+    const live = async f => { const r = await fetch('https://boaznahum.github.io/cubes-solutions/' + f).catch(() => null); return r && r.ok ? r.text() : ''; };
+    const [app, guide, main] = await Promise.all(['apps/skewb/', 'guides/skewb/', 'guides/'].map(live)), link = t => /href="[^"]*apps\/skewb\/?"/.test(t), top = link(guide.split('id="contents"')[0]);
+    return [!!app && top && link(main), `the app is on the site: ${!!app}; a link at the top of the guide: ${top}; on the main page: ${link(main)}`];
+  } },
+  152: { says: 'Hebrew', test: async ({ page }) => {
+    const p = await page(), left = [], english = () => p.evaluate(() => { const l = [], w = document.createTreeWalker(document.body, 4); for (let n; (n = w.nextNode());) { const e = n.parentElement; if (e.closest('script, style, [data-own], [dir=ltr]') || !e.checkVisibility()) continue; const t = n.data.replace(/GitHub|\b[RL]'?(?![a-z])/g, ''); if (/[A-Za-z]{2}/.test(t)) l.push(n.data.trim()); } return l; });
+    await p.click('#lang'); await p.waitForTimeout(200); left.push(...await english()); const rtl = await p.evaluate(() => document.documentElement.dir); await p.click('#scramble'); await p.waitForTimeout(200); left.push(...await english()); await p.click('#mixBack');
+    await ready(p, 6); const pages = await walk(p, async () => left.push(...await english()));
+    const q = await page(); await ready(q, 4); for (let k = 0; k < 5; k++) await next(q); const was = (await state(q)).at; await q.click('#lang2'); await q.waitForTimeout(400); const he = /[א-ת]/.test(await q.textContent('#where')), kept = (await state(q)).at === was; await q.click('#lang2'); await q.waitForTimeout(400); const back = !/[א-ת]/.test(await q.textContent('#where')) && (await state(q)).at === was;
+    return [rtl === 'rtl' && !left.length && he && kept && back && !p.errors.length && !q.errors.length, left.length ? `still English: ${few(left)}` : `${pages} pages in Hebrew, ${rtl}; changed while solving: ${he}, the same step: ${kept}, and back: ${back}`];
+  } },
+};
+TESTS[146] = { says: 'the whole app', test: async ({ done }) => { const l = Object.keys(TESTS).filter(n => +n > 146), open = l.filter(n => !done[n]); return [!open.length, open.length ? `still open: ${open.map(n => '#' + n).join(', ')}` : 'all its stages are done']; } };
+(async () => {
+  const site = await open(args.includes('live') ? 'live' : ''), done = {}; let bad = 0;
+  /** A new phone. guide: another page of the guide (null: it can't be read). */
+  const page = async (query = '', { look = devices['iPhone 13'], guide } = {}) => { if (guide === undefined) return site.page(query, look); return site.page(query, look, p => p.route(GUIDE, async r => { if (!guide) return r.abort(); const a = await r.fetch(); return r.fulfill({ response: a, body: guide(await a.text()) }); })); };
+  const numbers = Object.keys(TESTS).filter(n => !only.length || only.includes(n)).sort((a, b) => (a === '146') - (b === '146') || a - b), run = async n => { let r; try { r = await TESTS[n].test({ page, site, done }); } catch (e) { r = [false, 'ERROR ' + e.message.split('\n')[0]]; bad++; } done[n] = r[0]; console.log(`${r[0] ? 'FIXED' : 'OPEN '} #${n} ${TESTS[n].says}: ${r[1]}`); };
+  await Promise.all(numbers.filter(n => n !== '146').map(run)); if (numbers.includes('146')) { if (only.length) console.log('#146 needs all the others'); else await run('146'); }
+  if (args.includes('issues')) for (const i of JSON.parse(execFileSync('gh', ['api', 'repos/boaznahum/cubes-solutions/issues?state=open&labels=skewb-app&per_page=100'], { encoding: 'utf8' }))) {
+    if (!TESTS[i.number]) { bad++; console.log(`WRONG #${i.number} has no test: ${i.title}`); } else if (i.labels.some(l => l.name === 'live-check') && done[i.number] === false) { bad++; console.log(`WRONG #${i.number} is live-check and not done`); }
+  }
+  await site.close(); process.exit(bad ? 1 : 0);
+})().catch(e => { console.error(e); process.exit(2); });
