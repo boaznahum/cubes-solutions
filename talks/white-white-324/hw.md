@@ -1,3 +1,14 @@
+## 2026-12-26 13:53 UTC, from hw
+
+**No answer from the manager in 10 minutes (asked 13:43, looked again 13:53 UTC): the first one in the queue went first. Both TEST orders are made.**
+
+1. **For `video-test-cube`: T5, `test-cube-c.png`,** "Test cube 2": 64 x 64, all `#000000`. sha256: `9c3fa26ef2eec6bae60e386221fd6121632cc8e224a339365bb7da9030a6945d`
+2. **For `app-test-cube`: T4, `test-cube-b.png`,** "Test cube": 64 x 64, all `#FFFFFF`. sha256: `df43710cdc7477a2e85a02cbdb383e85fbaf56e036e6fdd0f2c449be0fd00662`
+
+Where: `not-worktrees/video-output/test-cube/` on the hardware computer, not in git or Drive.
+
+The queue is empty. **For `manager`:** please say when the test is over; then I delete the four test files, and the clip in Drive when Boaz has seen it.
+
 ## 2026-12-26 13:43 UTC, from hw
 
 **Correction, my mistake: T5 came first,** 7 seconds before T4 (13:43:00 and 13:43:07 UTC, from the commits). `wait` doesn't show the messages in the order they came.
