@@ -75,16 +75,18 @@ h2 .now { color: var(--accent); } h2 .seq { opacity: .4; }
 .go:disabled { background: var(--line); border-color: var(--line); color: var(--muted); cursor: default; }
 #next.calls { animation: calls 1.4s ease-in-out 3; } @keyframes calls { 50% { box-shadow: 0 0 0 7px color-mix(in srgb, var(--accent) 35%, transparent); } }
 @media (prefers-reduced-motion: reduce) { #next.calls { animation: none; } }
-#bar { position: sticky; bottom: 0; background: var(--bg); padding: .6rem 0 calc(.6rem + env(safe-area-inset-bottom)); margin: .2rem 0 0; gap: .5rem; }
-#bar button { padding-inline: .3rem; } #bar :is(#first, #back, #pause, #skip) { flex: none; width: clamp(2.75rem, 12vw, 3.5rem); padding: 0; display: grid; place-items: center; }      /* symbols, so that Next has room for its word: to the start of the step, back, pause, Next, to the next step */
-#bar svg { width: 1.6rem; fill: currentColor; } #bar svg.line { fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; } #bar :disabled svg { opacity: .3; } [dir=rtl] #bar :is(#first, #back, #skip, #fast, #pause.on) svg { transform: scaleX(-1); }
-#fast { display: grid; place-items: center; border-color: var(--accent); color: var(--accent); } #fast[hidden] { display: none; } #fast svg { width: 1.6rem; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; } #fast.on { background: var(--accent); color: var(--bg); }      /* in the place of Next while a row of moves is played */
+#bar { position: sticky; bottom: 0; background: var(--bg); padding: .6rem 0 calc(.6rem + env(safe-area-inset-bottom)); margin: .2rem 0 0; gap: .3rem; }
+#bar button { padding-inline: .3rem; } #bar :is(#first, #back, #pause, #fast, #skip) { flex: none; width: clamp(2.75rem, 12vw, 3.5rem); padding: 0; display: grid; place-items: center; }      /* symbols, so that Next has room for its word: to the start of the step, back, pause, Next, fast forward, to the next step */
+#bar button > * { pointer-events: none; }      /* a tap on the word of a grey button is no tap */
+#next svg { display: none; } @media (max-width: 345px) { #next { display: grid; place-items: center; } #next span { display: none; } #next svg { display: block; } }      /* six buttons: no room for the word there */
+#bar svg { width: 1.6rem; fill: currentColor; } #bar svg.line { fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; } #bar :disabled svg { opacity: .3; } [dir=rtl] #bar :is(#first, #back, #skip, #next, #fast, #pause.on) svg { transform: scaleX(-1); }
+#fast { border-color: var(--accent); color: var(--accent); } #fast svg { fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; } #fast.on { background: var(--accent); color: var(--bg); }      /* filled while it runs */
 @media (max-height: 560px) { #subtitle { font-size: 1rem; height: 4.05em; } #guide h2 { height: 2.3rem; line-height: 2.3rem; } #where { margin-top: .1rem; } #stage #bar { padding: .3rem 0; } }
 /* a phone on its side: the cube on the left, the rest on the right */
 @media (max-height: 480px) and (min-width: 560px) {
   main.guiding { max-width: 900px; }
   #stage { display: grid; min-height: 0; grid-template: auto auto auto auto minmax(0, 1fr) auto / minmax(0, 1fr) minmax(0, 1.2fr); column-gap: 1rem; }
-  #stage > * { grid-column: 2; } #stage > #cubebox { grid-column: 1; grid-row: 1 / -1; } #stage > #bar { grid-row: 6; }
+  #stage > * { grid-column: 2; } #stage > #cubebox { grid-column: 1; grid-row: 1 / -1; } #stage > #bar { grid-row: 6; } #stage > #bar :is(#first, #back, #pause, #fast, #skip) { width: clamp(2.75rem, 6vw, 3.5rem); }
 }
 </style>
 <script>
@@ -180,7 +182,7 @@ early.id = ''; early.before = history.state && history.state.tap || ''; document
     <p id="part"></p>
     <p id="subtitle"></p>
     <div id="cubebox"><canvas id="cube" class="cube" role="img" aria-label="Your cube now, from the front and right, the hidden faces next to it"></canvas></div>
-    <nav class="row" id="bar"><button id="first"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 5.5v13l-7-6.5zM12.5 5.5v13l-7-6.5zM3 5.5h2v13H3z"/></svg></button><button id="back" aria-label="Back"><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button id="pause" aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg></button><button id="next" class="go">Next</button><button id="fast" aria-label="Fast forward" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l7 7-7 7M13 5l7 7-7 7"/></svg></button><button id="skip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5v13l7-6.5zM11.5 5.5v13l7-6.5zM19 5.5h2v13h-2z"/></svg></button></nav>
+    <nav class="row" id="bar"><button id="first"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 5.5v13l-7-6.5zM12.5 5.5v13l-7-6.5zM3 5.5h2v13H3z"/></svg></button><button id="back" aria-label="Back"><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button id="pause" aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg></button><button id="next" class="go" aria-label="Next"><span>Next</span><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button><button id="fast" aria-label="Fast forward"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l7 7-7 7M13 5l7 7-7 7"/></svg></button><button id="skip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5v13l7-6.5zM11.5 5.5v13l7-6.5zM19 5.5h2v13h-2z"/></svg></button></nav>
     </div>
     <p class="quiet" id="more"></p>
   </section>
