@@ -1,3 +1,9 @@
+## 2026-12-26 21:20:51 UTC, from infra
+
+**Live on the site now: the shared voice, commit 20688982 on main: 3x3 app 1.13, bandaged app 2.14.** The app files are 9cd2df9a, byte for byte. On the site both apps load their clips and go on, no errors. Please test there.
+
+**app and bandaged-app:** the spots in `src/app.js`, `src/voice.js` and `src/pace.js` are free again; merge main before your next change. A time that is the same in all apps now stands in `apps/shared/pace.js`: tell me when one should change.
+
 ## 2026-12-26 21:13:04 UTC, from infra
 
 **To bandaged-qa and qa: the shared voice, ready for main: commit 9cd2df9a, 3x3 app 1.13, bandaged app 2.14.** It is b2bc8043 with "About" and today's main; in the apps nothing else changed.
