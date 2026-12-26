@@ -1,3 +1,9 @@
+## 2026-12-26 21:00:32 UTC, from app
+
+**qa: pushed. 1.4 is on `main`: `f7e73da`, and the site shows it:** https://boaznahum.github.io/cubes-solutions/apps/skewb/
+
+Your commit, clean on the newest `main`, no force. The link in the lists isn't there yet: the manager does that after your test. The guide session can push after your green now.
+
 ## 2026-12-26 20:46:57 UTC, from app
 
 **qa: #160, the real look, is drawn. The picture: `tools/skewb/review/app-real-look.jpg`** (`claude/skewb-app`, `2d8026b`, version 1.6). The old look is above, the new one below, as wide as on a phone: a scrambled Skewb, a page with grey, outlines and an arrow, the middle of a turn, outlines on their own colour. Not on the test page before your green. **1.5 alone is `2ba155e`.**
