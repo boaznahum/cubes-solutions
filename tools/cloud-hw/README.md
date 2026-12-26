@@ -2,12 +2,12 @@
 
 If the computer at home fails, a machine with an NVIDIA L4 in Google Cloud draws the cube pictures of the videos. While the home computer works, it does the work.
 
-**State, 2026-12-26: it exists in Google, and it works.** Boaz set it up that evening ([FOR-BOAZ.md](FOR-BOAZ.md)). With the noise removal on the card it is about twice as fast as home is today; without it, 3 times slower. Boaz's decision: "we'll use the cloud only in case the machine go to sleep or something."
+**State, 2026-12-26: it exists in Google, and it works.** Boaz set it up that evening ([FOR-BOAZ.md](FOR-BOAZ.md)). With the noise removal on the card it is about as fast as home; without it, 3 times slower. Boaz's decision: "we'll use the cloud only in case the machine go to sleep or something."
 
 | The speed test, 2026-12-26 | Google, L4 | Home, RTX 5060 |
 | --- | --- | --- |
-| A Polaris picture, 1920 x 1080, 128 samples | **1.5 s with the noise removal on the card**; 10.6 s without | 3.2 s, without; not tried with it |
-| A clip of 750 such pictures | about 19 minutes, about $0.60; without about 2 hours, about $2.35 | 40 minutes |
+| A Polaris picture, 1920 x 1080, 128 samples | **1.5 s with the noise removal on the card**; 10.6 s without | **1.4 s with it** (measured on other pictures of the same puzzle); 3.2 s without |
+| A clip of 750 such pictures | about 19 minutes, about $0.60; without about 2 hours, about $2.35 | about 17 minutes; without 40 |
 | From zero to the first picture (3x3) | 23 s | |
 | The test itself, 4.3 minutes of work | about $0.34, estimated with 15 idle minutes | |
 
