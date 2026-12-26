@@ -38,7 +38,25 @@ const TESTS = {
     }));
     return [!wrong.length, wrong.length ? few(wrong) : `the scramble is right, ${n} ready Skewbs, ${pages} pages looked at, nothing moves and nothing is cut`];
   } },
-  149: { says: 'photos', test: async ({ page }) => { const p = await page(), n = await p.locator('input[type=file]').count(); return [n > 0, n ? 'there are buttons for photos: WRITE THIS TEST' : 'no photos yet']; } },
+  149: { says: 'photos', test: async ({ page }) => {
+    // As the reader does it: the six real photos of the solved Skewb, a finger on the four dots, "Is this your Skewb?". Drawn photos, scrambled ones and Hebrew: photo_page.cjs
+    const p = await page(); if (!await p.locator('#files').count()) return [false, 'no photos yet'];
+    const dir = require('path').join(__dirname, '../../../tools/skewb/photos/solved-'), W = 620, H = 827;      // the corners in a photo of this size; two of the faces are cut by its edge
+    const Q = [['white-front-green-top', [110, 245], [584, 208], [579, 617], [132, 662]], ['red-front-green-top', [173, 165], [619, 135], [619, 568], [185, 598]], ['blue-front-yellow-top', [68, 132], [611, 134], [602, 612], [92, 614]], ['yellow-front-green-top', [213, 200], [619, 185], [619, 622], [223, 632]], ['green-front-white-top', [8, 133], [553, 130], [552, 608], [50, 610]], ['orange-front-green-top', [68, 263], [512, 225], [516, 617], [97, 654]]];
+    const rest = () => p.waitForFunction(() => document.querySelectorAll('#thumbs button').length === 6 && !/^(Reading|Analyzing|Waiting)/.test(document.getElementById('problem').textContent), null, { timeout: 90000 });
+    await p.setInputFiles('#files', Q.map(q => `${dir}${q[0]}.jpg`)); await rest(); await p.waitForTimeout(600); const alone = 6 - await p.locator('#thumbs button.bad').count(); let taps = 0;
+    if (alone < 6) {
+      await p.locator('#thumbs button.bad').first().click();
+      for (; taps < 6 && await p.isVisible('#corners'); taps++) {
+        const i = await p.evaluate(() => [...document.querySelectorAll('#thumbs button')].findIndex(b => b.classList.contains('bad'))), b = await p.locator('#big').boundingBox();
+        for (const [x, y] of Q[i].slice(1)) { const at = [b.x + x * b.width / W, b.y + y * b.height / H]; await p.mouse.move(...at); await p.mouse.down(); await p.mouse.move(at[0] + 1, at[1], { steps: 2 }); await p.mouse.up(); }
+        await p.click('#cornersOk'); await p.waitForTimeout(200);
+      }
+      await rest(); await p.waitForTimeout(900);
+    }
+    const there = await p.isVisible('#check'), got = there ? await p.evaluate(() => decodeURIComponent(location.hash).split('=')[1]) : '', cells = await p.evaluate(async () => (await import(new URL('src/cube.js', location.href.split(/[?#]/)[0]).href)).CELLS), solved = there && new Set(cells.map((id, k) => id[0] + got[k])).size === 6;
+    return [solved && await p.isEnabled('#yes') && !p.errors.length, there ? `six real photos: ${alone} faces found by itself, ${taps} with the four dots; "Is this your Skewb?" shows the solved one: ${solved}` : `it stands: ${await p.textContent('#problem')}`];
+  } },
   150: { says: 'the voice', test: async ({ page }) => { const p = await page(); await ready(p, 0); const on = await p.locator('#sound').isVisible(); return [on, on ? 'there is a speaker: WRITE THIS TEST' : 'no voice yet']; } },
   151: { says: 'on the site, with links', test: async () => {
     const live = async f => { const r = await fetch('https://boaznahum.github.io/cubes-solutions/' + f).catch(() => null); return r && r.ok ? r.text() : ''; };
