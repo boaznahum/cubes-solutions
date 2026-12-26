@@ -7,24 +7,24 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 @media screen and (prefers-color-scheme: dark){.ink{fill:#f2f1ec}.cut{stroke:#f2f1ec}.lab{stroke:#f2f1ec}
 .side{fill:#3a3a36}.go{fill:#ff8fb1}.gol{stroke:#ff8fb1}.dim{fill:#a9a8a0}}
 </style>
-<polygon class="star cut" points="204.0,40.0 219.0,151.0 330.0,214.0 219.0,229.0 156.0,340.0 141.0,229.0 30.0,166.0 141.0,151.0" stroke-width="2.5" stroke-linejoin="round"/>
-<polygon class="corner cut" points="258.0,40.0 330.0,40.0 330.0,148.0 219.0,151.0" stroke-width="2.5" stroke-linejoin="round"/>
-<polygon class="tri cut" points="204.0,40.0 258.0,40.0 219.0,151.0" stroke-width="2.5" stroke-linejoin="round"/>
-<polygon class="tri cut" points="330.0,148.0 330.0,214.0 219.0,151.0" stroke-width="2.5" stroke-linejoin="round"/>
-<polygon class="corner cut" points="330.0,268.0 330.0,340.0 222.0,340.0 219.0,229.0" stroke-width="2.5" stroke-linejoin="round"/>
-<polygon class="tri cut" points="330.0,214.0 330.0,268.0 219.0,229.0" stroke-width="2.5" stroke-linejoin="round"/>
-<polygon class="tri cut" points="222.0,340.0 156.0,340.0 219.0,229.0" stroke-width="2.5" stroke-linejoin="round"/>
-<polygon class="corner cut" points="102.0,340.0 30.0,340.0 30.0,232.0 141.0,229.0" stroke-width="2.5" stroke-linejoin="round"/>
-<polygon class="tri cut" points="156.0,340.0 102.0,340.0 141.0,229.0" stroke-width="2.5" stroke-linejoin="round"/>
-<polygon class="tri cut" points="30.0,232.0 30.0,166.0 141.0,229.0" stroke-width="2.5" stroke-linejoin="round"/>
-<polygon class="corner cut" points="30.0,112.0 30.0,40.0 138.0,40.0 141.0,151.0" stroke-width="2.5" stroke-linejoin="round"/>
-<polygon class="tri cut" points="30.0,166.0 30.0,112.0 141.0,151.0" stroke-width="2.5" stroke-linejoin="round"/>
-<polygon class="tri cut" points="138.0,40.0 204.0,40.0 141.0,151.0" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon class="star cut" points="180.0,40.0 222.0,148.0 330.0,190.0 222.0,232.0 180.0,340.0 138.0,232.0 30.0,190.0 138.0,148.0" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon class="corner cut" points="240.0,40.0 330.0,40.0 330.0,130.0 249.0,158.5 222.0,148.0 211.5,121.0" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon class="tri cut" points="180.0,40.0 240.0,40.0 211.5,121.0" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon class="tri cut" points="330.0,130.0 330.0,190.0 249.0,158.5" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon class="corner cut" points="330.0,250.0 330.0,340.0 240.0,340.0 211.5,259.0 222.0,232.0 249.0,221.5" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon class="tri cut" points="330.0,190.0 330.0,250.0 249.0,221.5" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon class="tri cut" points="240.0,340.0 180.0,340.0 211.5,259.0" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon class="corner cut" points="120.0,340.0 30.0,340.0 30.0,250.0 111.0,221.5 138.0,232.0 148.5,259.0" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon class="tri cut" points="180.0,340.0 120.0,340.0 148.5,259.0" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon class="tri cut" points="30.0,250.0 30.0,190.0 111.0,221.5" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon class="corner cut" points="30.0,130.0 30.0,40.0 120.0,40.0 148.5,121.0 138.0,148.0 111.0,158.5" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon class="tri cut" points="30.0,190.0 30.0,130.0 111.0,158.5" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon class="tri cut" points="120.0,40.0 180.0,40.0 148.5,121.0" stroke-width="2.5" stroke-linejoin="round"/>
 <line class="lab" x1="180" y1="190" x2="380" y2="120" stroke-width="1.5"/>
 <text class="ink" x="386" y="125" font-size="15">star centre (1)</text>
 <line class="lab" x1="315" y1="55" x2="380" y2="50" stroke-width="1.5"/>
 <text class="ink" x="386" y="55" font-size="15">corner piece (4)</text>
-<line class="lab" x1="294" y1="175" x2="380" y2="190" stroke-width="1.5"/>
+<line class="lab" x1="294" y1="160" x2="380" y2="190" stroke-width="1.5"/>
 <text class="ink" x="386" y="195" font-size="15">triangle (8)</text>
 <text class="ink" x="30" y="25" font-size="17" font-weight="600">One face, solved</text>
 </svg>
