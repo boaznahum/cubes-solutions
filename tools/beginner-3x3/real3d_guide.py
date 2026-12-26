@@ -256,7 +256,7 @@ def main():
     G.os.makedirs(G.OUT, exist_ok=True)
     for fn in (lambda: G.fig_notation(2, "notation.svg"), lambda: G.fig_notation(4, "notation-wide.svg"),
                lambda: G.fig_steps(2, "steps.svg"), lambda: G.fig_steps(5, "steps-wide.svg"),
-               G.fig_cross_goal, lambda: G.fig_cross_idea(2, "cross-idea.svg"),
+               G.fig_cross_goal, G.fig_goals, lambda: G.fig_cross_idea(2, "cross-idea.svg"),
                lambda: G.fig_cross_idea(4, "cross-idea-wide.svg"), G.fig_cross, G.fig_corners, G.fig_middle, G.fig_yellow_cross, G.fig_cross_sides,
                G.fig_corner_cycle, G.fig_twist, G.fig_twist_mess):
         fn()
