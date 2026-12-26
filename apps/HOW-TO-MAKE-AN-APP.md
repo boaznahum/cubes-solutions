@@ -58,7 +58,7 @@ The names are those of 2026-12-26. Boaz renames sessions, and a name can have tw
 6. The QA merges `main`, runs `qa.py --done`, commits and answers in a few lines. **During that run nothing is pushed:** a push in the middle mixes two versions (it happened on 2026-12-25).
 7. The app session merges the QA's branch.
 
-- **The QA finds a bug:** an issue with the steps to see it, what it should be, and where in the code it may come from. A repair that it has tried goes along as a patch; the app session puts it in.
+- **Open an issue without asking Boaz** (2026-12-26). A session's own suggestion gets the label `need-confirmation`: `HOW-TO-MAKE-A-GUIDE.md`, section 1. **The QA finds a bug:** an issue with the steps to see it, what it should be, and where in the code it may come from. A repair that it has tried goes along as a patch; the app session puts it in.
 - **A test is wrong?** Say so and repair the test. Never bend the app until a wrong test passes.
 - **Boaz's words and our suggestions stay apart** in an issue: his in quotes, ours under "Suggestion". Once a place on the screen that we had suggested was built as if he had asked for it (#29).
 - **Boaz's words that come through another session:** say which session heard them. Not sure? Ask him.
@@ -136,7 +136,7 @@ The older files on that branch (`APP-INBOX.md`, `STEP2-INBOX.md`, `VIDEO-INBOX.m
 | Squares that were hard to read have an orange frame, and the page asks to compare them | yes | yes |
 | No wrong square without a word: count the colours, every piece must exist (#27) | yes | yes |
 | A cube that can't be solved: say why, a flipped edge or a twisted corner (#77) | yes | yes |
-| Photos in very uneven light: each photo is read in its own light (#19) | todo: two good made-up cubes of ten are blamed; the page says only that the light may be the reason | yes |
+| Photos in very uneven light: each photo is read in its own light (#19, #107) | #108 | yes |
 | **The guiding** | | |
 | Two ways: every step explained, or straight to what to do ("Advanced"); changed at any time | yes | yes |
 | Back, Pause, Next. With the voice, Next is off while the app speaks or turns; without it, Next works at any moment (#94) | yes | yes |
@@ -155,7 +155,7 @@ The older files on that branch (`APP-INBOX.md`, `STEP2-INBOX.md`, `VIDEO-INBOX.m
 | Cyan outline on the place; it stays during the moves and goes with the turns that carry it (#9, #75) | yes | yes |
 | Purple arrows before the first turn of a sequence, of a set-up move and of a turn of the whole cube; gone when it begins (#2, #3, #14, #63) | yes | yes |
 | A layer is named by its role first, then its colour: "the first layer, the white one", "the second layer", "the last layer, the yellow one"; not "top" or "bottom", which change when the cube is turned over (#1) | yes | no: yellow is on top in steps 1 to 4; step 5, where white is on top, says "the second layer" |
-| One way to do one job; the beginner turns the whole cube rather than use moves on the back (#10, #11, #88, #89) | yes | no: the cases of its guide are different |
+| One way to do one job; the beginner turns the whole cube rather than use moves on the back (#10, #11, #88, #89) | yes | #102 |
 | Every step of the guide, from a full scramble to the solved cube (#22 to #26) | yes | yes |
 | The cube never changes its size or place from step to step; each line of text keeps its height (#32) | yes | yes |
 | A short text on the first screen that says the app is safe: free, nothing to install, no sign-up, the photos stay on the phone, everyone can read its code (a link). Only true sentences (#90, #91, #92) | yes | yes |
@@ -212,13 +212,13 @@ How a guide itself is built (story, goal, matters / doesn't matter, cases, recip
 | Pace | `beforeMoves` 1500, `nextPage` 500, `outline` 1200 | 2000, 700, 2000: its cases are harder to find |
 | Steps 1 and 5 | it is the 3x3 itself | open with the 3x3 in flashing cyan, "R becomes Rw" (#93). **Step 5 is exactly as in the 3x3 app** (Boaz, #81): `test/like3.mjs` after a change in either app |
 
-**Not decided. Boaz decides:**
+**Not decided. Boaz decides,** in the issues with the label `need-confirmation`:
 
 | What | 3x3 | bandaged |
 | --- | --- | --- |
-| **Moves on the back** in the cross, for the beginner | none, the whole cube turns first (#88) | Step by step, step 1, still has `Uw2 Bw Uw2` and `Uw2 Bw' Uw2` |
-| **"Middle layer" or "second layer"** | the app says "second layer" (#1), its guide "middle layer" | "middle layer" in step 1, "second layer" in step 5 |
-| **Uneven light** (#19) | not read in each photo's own light | done |
+| **Moves on the back** in the cross, for the beginner (#101, #102) | none, the whole cube turns first (#88) | Step by step, step 1, still has `Uw2 Bw Uw2` and `Uw2 Bw' Uw2` |
+| **"Middle layer" or "second layer"** (#103 to #106) | the app says "second layer" (#1), its guide "middle layer" | "middle layer" in step 1, "second layer" in step 5 |
+| **Uneven light** (#19, #107, #108) | not read in each photo's own light | done |
 | **WebGL missing or taken away** (#100) | an error; taken away: an empty place, without a word | a flat cube; taken away: drawn again |
 | **Videos of the 3x3 guide** | step 1 still shows the old white cross | |
 

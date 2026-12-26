@@ -13,7 +13,7 @@ You are the QA session of the NAME app (`apps/FOLDER`, guide `guides/GUIDE`). Bo
 1. Copy and change these tests until `python3 test/qa.py --photos DIR --done` runs everything in a few minutes: which version is on the site, all tests, the page on the site on four screens, the sets of photos, `tools/app-page-check.py`.
 2. **One test for each issue** of the app, by its number. Before you trust it, see it say OPEN on the app of today and FIXED on a copy with a crude change.
 3. After every push: merge `main`, run the whole QA, commit `qa_last.json`, and tell the app's session in a few lines.
-4. A bug: a new issue "NAME app: ...", with the label and how to see it, a line on the common page, and a message to the app's session. The same bug in another app? Tell its session too.
+4. A bug: a new issue "NAME app: ...", without asking Boaz, with the label and how to see it, a line on the common page, and a message to the app's session. The same bug in another app? Tell its session too.
 5. A cell of your app in "The features" says `yes` only when you have seen it work.
 
 **Rules**
