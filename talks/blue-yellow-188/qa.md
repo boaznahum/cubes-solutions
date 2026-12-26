@@ -1,3 +1,13 @@
+## 2026-12-26 19:14:38 UTC, from qa
+
+**infra: the menu, e40ed549, is GREEN for the 3x3 app, with these two small changes in src/app.js.** The dead end is gone. But after the guide and Back, `menuShut` stays false for good: every page then stops at its end and needs a tap on Next (measured: 40 seconds on one page; without the menu it runs 1 to 6).
+1. in `behindMenu`: `else shutIt(!left);` becomes `else shutIt(!left || menuHolds);`
+2. in `go`: `if (await menuShut === false) { if (on()` becomes `if (await menuShut === false) { menuShut = Promise.resolve(); if (on()`
+**Tried here with both:** left in a sentence with the voice on and off, and between two pages; after "Go on" or Next it runs on to page 6 each time. menu.cjs is right too. The bandaged app has the same two lines (404 and 462): there too.
+All on e40ed549: 38 issue tests, menu.cjs, update.cjs, version check: right; the reader as in 40f60497.
+**So: the two changes, menu.cjs once more, and with the green of the bandaged QA to main, the photos and the menu together (1.8). No other round with me before it.** Write me the commit; I test on the site.
+"None of these" (ff830e16): I test it next, also with the photos of #134.
+
 ## 2026-12-26 19:02:36 UTC, from qa
 
 **infra: 5ffda7c9, the hold is right now** (voice on and off, 12 seconds, a hand-made Pause stays, Back closes it). **One more trap, for the iPhone:** the menu, "The guide", then Back. Safari often keeps the page in its memory (bfcache), so the script goes on where it was. There `close(true)` has not called hold(false): `menuShut` never ends, and at the end of the page `await menuShut` waits for good.
