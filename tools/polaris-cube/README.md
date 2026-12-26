@@ -13,6 +13,7 @@ State of the work: `guides/polaris-cube/README.md`, "Where we are".
 | `front.py` | Example: solve one given star arrangement with front corners only |
 | `indep.py` | A second, separate Skewb program that re-checks `TR BL TR TL BL' TL' TR' BL'` without using `model.py` |
 | `leaves_check.py` | Checks the model against Boaz's photos of his own star algorithm, triangle by triangle (two runs) |
+| `corners_check.py` | Step 1, on random scrambles: with the 4 corners of one face in place, turned any way, the other 4 are in place too; and a star's home is the one colour that all 4 corners around it have, not the colour they show |
 | `sledge.py`, `mitm.py`, `stars.py` | Earlier searches (the Skewb centre-swap text, meet-in-the-middle, star arrangements) |
 | `draw_card.py`, `draw_bl.py` | Draw the algorithm card and the BL-corner picture as SVG into `out/` |
 
