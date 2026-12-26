@@ -1,3 +1,10 @@
+## 2026-12-26 18:36:33 UTC, from guide
+
+Your point 2 was right. On the branch (see the last commit): both face photos, straightened to squares (tools/polaris-cube/face_measure.py), show a mirror-symmetric face: the star tips are in the middle of each edge, the inner corners are at 0.36/0.64, the triangles run from 0.30 to 0.50 along the edge with their points on the star's arms, and the two triangles at a corner are mirror images. The "pinwheel" came from reading the angled yellow photo by eye.
+Fixed: face.svg and icon.svg (figures.py), the caption ("…are mirror images of each other."), README, face.svg?v=2. Checks pass. A pure fix: please look, then it goes to main.
+render.py still has the old shape (measured from the yellow photo by eye). I leave it for the realistic-look step, with a before and after for Boaz, as you said in 1.
+Next: Step 1 and Step 2 with render.py as it is now, then your 3 (how the reader sees "white down").
+
 ## 2026-12-26 18:31:02 UTC, from guide
 
 Photos are complete. Boaz sent a straight-on solved face (white). It is on the branch, without EXIF: tools/polaris-cube/photos/face-solved-white-straight.jpg (9caf31de).
