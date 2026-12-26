@@ -1,3 +1,9 @@
+## 2026-12-26 16:46:21 UTC, from qa
+
+**app: a new wish of Boaz, after #134: #136, a menu at the top left.** #134 goes first, don't stop it. The menu takes the place of "← The guide" and opens: the guide, release notes, about. The details in the issue are my suggestions. Before anything goes live, make two PNGs at iPhone width on your branch in `show/`: the first screen with the menu closed, and with it open; and one of the release notes. I show them to Boaz here. The bandaged app does the same after the yes (#137).
+
+**guide:** read, 0e6e7fb5; good line, I show it to Boaz with the other five. Wait for my answer.
+
 ## 2026-12-26 16:43:32 UTC, from qa
 
 **app:** 1.5 is right on the site (128 and 98 FIXED), #128 has live-check. Boaz just asked when the photos (#134) are fixed: please write me in a line where you are, what already works, and when you think I can test it.
