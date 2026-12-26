@@ -1,7 +1,7 @@
 {
- "version": "9f97bad9587d",
- "date": "2026-12-25 17:27 UTC",
- "main": "ceab433",
+ "version": "94cd7e990734",
+ "date": "2026-12-25 23:50 UTC",
+ "main": "0276dab",
  "wrong": [],
- "note": "\"common page\" failed in the whole run: #4 and #29 still had the label \"in work\"; right since then"
+ "note": "The comments stopped at #34 beside the other checks (a slow page); alone every one is right, only #54 is open and in work. The common page had no line for #68: it was on main already."
 }

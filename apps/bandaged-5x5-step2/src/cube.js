@@ -31,6 +31,12 @@ for (const id of CELLS) (BY_PLACE[key(PLACE[id])] = BY_PLACE[key(PLACE[id])] || 
 export const pieceOf = id => BY_PLACE[key(PLACE[id])];
 export const PIECES = Object.values(BY_PLACE).filter(p => p.length > 1);
 
+/** The five squares of the next face that touch face f there, in the order of f's rows or columns. side: 'top', 'bottom', 'left', 'right' of f as you look at it. */
+export function beside(f, side) {
+  const at = { top: '1*', bottom: '5*', left: '*1', right: '*5' }[side], next = pieceOf(f + at.replace('*', 3)).find(id => id[0] !== f)[0];
+  return [1, 2, 3, 4, 5].map(k => pieceOf(f + at.replace('*', k)).find(id => id[0] === next));
+}
+
 function turned(p, ax, k) {
   p = p.slice();
   const [i, j] = [[1, 2], [2, 0], [0, 1]][ax];
@@ -92,3 +98,11 @@ export class Cube {
   }
 }
 export const UP = [...'FRBL'].flatMap(f => ['2', '4'].map(c => `${f}1${c} ${f}2${c}`));
+// The big 3x3 of step 5: its corners, edge middles and centres, named by their faces. spot('UFR', 'U') = 'U55'
+const SPOT = {}, ofFaces = (faces, face) => [...faces].sort().join('') + face;
+for (const id of CELLS) if (['corner', 'midge', 'centre'].includes(kind(id))) SPOT[ofFaces(pieceOf(id).map(x => x[0]), id[0])] = id;
+export const spot = (at, face) => SPOT[ofFaces(at, face)];
+/** Is this square one of the big 3x3's? */
+export const big = id => ['corner', 'midge', 'centre'].includes(kind(id));
+/** Is step 1 done: the yellow layer of the big 3x3, held with yellow on top? Its side colours fit each other; the whole layer may be turned against the centres (step 3 puts that right). */
+export const yellowLayer = cube => ['11', '13', '15', '31', '35', '51', '53', '55'].every(k => cube.colours['U' + k] === 'Y') && [...'FRBL'].every(f => ['13', '15'].every(k => cube.colours[f + k] === cube.colours[f + '11']));

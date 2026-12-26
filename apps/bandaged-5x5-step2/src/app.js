@@ -1,31 +1,34 @@
 // The page: photos -> check -> guiding. Everything runs in the browser.
+import { answer, solvable } from './analyse.js';
 import { onto, findFace, readFace } from './photos.js';
-import { assemble, judge, NAMES, yellowDone } from './assemble.js';
+import { assemble, fits, judge, NAMES, yellowDone } from './assemble.js';
 import { readLater, readPage } from './page.js';
 import { KNOWN, KNOWN34, mark } from './recipe.js';
-import { history, SAY, script } from './guide.js';
-import { Cube, moved, UP } from './cube.js';
-import { Drawing, HEX } from './draw.js';
+import { changed, history, isWay, SAY, script, wayAt } from './guide.js';
+import { CELLS, Cube, beside, moved, UP, yellowLayer } from './cube.js';
+import { Drawing, flat, HEX } from './draw.js';
 import { Voice } from './voice.js';
 import { about, packed, ready } from './bank.js';
 import * as mine from './mine.js';
 import { lang, setLang, show } from './words.js';
 
-const $ = id => document.getElementById(id), KEEP = 'bandaged-step2', HEBREW = window.HEBREW;
+const $ = id => document.getElementById(id), KEEP = 'bandaged-step2';
 /** A text on the page: written here in English, shown in the reader's language, and again when the language changes. */
 const put = (el, text) => { el.dataset.en = text; el.textContent = show(text); };
-const SCREENS = ['photos', 'library', 'bank', 'corners', 'check', 'lost', 'guide'];
-const screen = name => { if (['photos', 'library'].includes(name)) address(''); SCREENS.forEach(s => { $(s).hidden = s !== name; }); $('tools').hidden = name !== 'guide'; $('lang').hidden = name !== 'photos' || !HEBREW; document.querySelector('#guide .lang').hidden = !HEBREW; $('guideStep').hidden = name === 'guide';  const full = name === 'guide' || name === 'lost'; $('name').hidden = full; document.querySelector('main').classList.toggle('guiding', full); scrollTo(0, 0); };
+const SCREENS = ['photos', 'library', 'bank', 'corners', 'which', 'check', 'lost', 'guide'];
+const screen = name => { if (['photos', 'library'].includes(name)) address(''); SCREENS.forEach(s => { $(s).hidden = s !== name; }); $('tools').hidden = name !== 'guide'; $('lang').hidden = name !== 'photos'; const full = name === 'guide' || name === 'lost' || name === 'which'; $('name').hidden = full; document.querySelector('main').classList.toggle('guiding', full); scrollTo(0, 0); };
 const say = t => { put($('notice'), t); $('notice').hidden = !t; };
 
 // ---- the guide's page: the only place the cases come from
-let cases = null, later = null;                                   // step 2; steps 3 and 4 (null: the app stops after step 2)
+let cases = null, later = null;                                   // step 2; steps 1 and 3 to 6 (null: only step 2; without step 1 the yellow layer must be done)
 const file = name => fetch('../../guides/bandaged-5x5/' + name, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(r.status); return r.text(); });
-const page = Promise.all([file('index.html'), file('algs.json').catch(() => '')]).then(([html, algs]) => {
+const page = Promise.all([file('index.html'), file('algs.json').catch(() => ''), file('../beginner-3x3/index.html').catch(() => '')]).then(([html, algs, three]) => {
   const p = readPage(html);
-  try { later = readLater(html, JSON.parse(algs)); } catch { say('Steps 3 and 4 could not be read from the guide. This page stops after step 2.'); }
+  for (const read of [...[[6, 1], [5, 1], [6, 2], [5, 2]].map(l => () => readLater(html, JSON.parse(algs), three.slice(), ...l)), () => readLater(html, JSON.parse(algs))]) try { later = later || read(); } catch { /* then without its last step */ }
+  if (!later || !later[6]) say(!later ? 'Steps 3 and 4 could not be read from the guide. This page stops after step 2.' : later[5] ? 'Step 6 could not be read from the guide. This page stops after step 5.' : 'Step 5 could not be read from the guide. This page stops after step 4.');
+  else if (!later[1]) say('Step 1 could not be read from the guide. This page starts with step 2.');
   cases = p.cases;
-  if (mark(p.recipe) !== KNOWN || later && [3, 4].some(n => mark(later.words[n]) !== KNOWN34[n])) say('The recipe in the guide has changed. This page may not follow it yet.');
+  if (mark(p.recipe) !== KNOWN || later && Object.keys(later.words).some(n => mark(later.words[n]) !== KNOWN34[n])) say('The recipe in the guide has changed. This page may not follow it yet.');
 }).catch(() => say('The guide could not be read. Check your connection and open the page again.'));
 
 // ---- 1. photos
@@ -50,7 +53,13 @@ function thumbs() {
     net(c, p); const found = p.sure ? 'Found' : 'Tap: show the corners'; put(s, found);
     b.className = p.sure ? '' : 'bad'; b.setAttribute('aria-label', show(`Photo ${i + 1}: ${found}`)); b.append(c, s); b.onclick = () => corners(p);
     return b;
-  }));
+  }), ...Array.from({ length: coming }, () => { const e = document.createElement('i'); e.setAttribute('aria-hidden', 'true'); return e; }));
+}
+/** The line that stays at the bottom of the screen while photos are read, with an empty place for each photo that is still to come (#61). */
+let coming = 0;
+function busyWith(text, part = 0) { const e = $('problem'); put(e, text); e.classList.toggle('busy', !!text); e.style.setProperty('--part', `${Math.round(part * 100)}%`); }
+for (const id of ['files', 'shot']) if ('oncancel' in $(id)) {      // the phone may need some seconds before it gives the photos to the page
+  $(id).addEventListener('click', () => busyWith('Waiting for your photos…')); $(id).addEventListener('cancel', () => { busyWith(''); look(); });
 }
 function net(c, p, dots) {
   const g = c.getContext('2d'), k = c.width / p.img.w;
@@ -59,7 +68,16 @@ function net(c, p, dots) {
   for (let i = 0; i < 6; i++) for (const [a, b] of [[[i / 5, 0], [i / 5, 1]], [[0, i / 5], [1, i / 5]]]) { g.beginPath(); g.moveTo(...onto(p.q, ...a).map(v => v * k)); g.lineTo(...onto(p.q, ...b).map(v => v * k)); g.stroke(); }
   if (dots) for (const [x, y] of p.q) { g.beginPath(); g.arc(x * k, y * k, c.width / 28, 0, 7); g.fillStyle = 'rgba(0,224,138,.45)'; g.fill(); g.stroke(); }
 }
-function look() {
+// #67: the cube is solved once before "Yes, start". A sand clock, long enough to be read; the photos that change meanwhile start it anew (looking)
+let looking = 0;
+const ANALYSING = 'Analyzing your cube…', pause = ms => new Promise(r => setTimeout(r, ms));
+async function analyse(cubes) {
+  const t0 = performance.now(); await page; await pause(60);
+  if (cases && later) for (const c of cubes) { solvable(c, cases, later); if (performance.now() - t0 > 4000) break; await pause(0); }      // (more than one: what isn't solved in time stays in the choice)
+  await pause(700 - (performance.now() - t0));
+}
+async function look() {
+  const mine = ++looking; $('problem').classList.remove('clock');
   thumbs();
   put($('problem'), '');
   if (photos.length < 6) { if (photos.length) put($('problem'), photos.some(p => !p.sure) ? 'Tap the red photos and show me the corners.' : `${6 - photos.length} more to go.`); return; }
@@ -68,31 +86,66 @@ function look() {
   read = assemble(photos.map(p => readFace(p.img, p.q)));
   if (read.error) { const l = a => a.map(c => NAMES[c]).join(' and '); put($('problem'), `Two photos show the ${l(read.twice)} face, and the ${l(read.missing)} face is missing. The middle square tells which face it is. Remove one and add the other.`); return; }
   if (read.badTiles) { put($('problem'), "The six photos don't fit together. Take them again: straight above, sharp, without a strong shadow or reflection. Don't turn any layer between photos."); return; }
-  check(read.cube);
+  busyWith(ANALYSING); $('problem').classList.add('clock');
+  await analyse(judge(read.cube).unsure ? [] : fits(read.cube));
+  if (mine !== looking) return;
+  busyWith(''); $('problem').classList.remove('clock');
+  settled = new Set(); ask(read.cube, cube => check(cube));
 }
+
+// ---- "Which one is your cube?": the photos can fit more than one, as after step 2, when the whole edge of the yellow face is yellow. Never choose for the reader (#53)
+let settled = null;                                                            // the faces that the reader has compared; null: this cube isn't from photos
+function ask(cube, done) {
+  const on = (c, f) => { const long = c.long(); return CELLS.filter(id => id[0] === f).map(id => c.colours[id] + (long[id] || '')).join(); };
+  const fit = fits(cube).filter(c => [...settled].every(f => on(c, f) === on(cube, f))), can = judge(cube).unsure ? [] : fit.filter(c => answer(c) !== false);      // what can't be solved isn't offered (#67)
+  const all = can.length ? can : fit, f = [...'UDFBRL'].find(f => new Set(all.map(c => on(c, f))).size > 1);
+  if (!f) { done(all[0] || cube); return; }
+  // how to hold it: by the middle square, the colour of a face; the tiles next to it can have any colours. Where they are all of another colour, a layer is turned, and a warning says so (#64)
+  const near = beside(f, 'bottom'), name = NAMES[cube.colours[f + '33']], middle = cube.colours[near[0][0] + '33'], tiles = new Set([0, 2, 4].map(k => cube.colours[near[k]]));
+  put($('whichHow'), `Look straight at the ${name} face, and keep the face with the ${NAMES[middle]} middle square at the bottom. Tap the picture that looks the same.`);
+  $('whichTurned').hidden = tiles.size > 1 || tiles.has(middle); put($('whichTurned'), `Careful: the layers at the ${name} face are turned. Go by the middle squares, not by the tiles.`);
+  $('whichWrong').hidden = !judge(cube).unsure; screen('which');
+  $('faces').replaceChildren(...all.filter((c, i) => all.findIndex(d => on(d, f) === on(c, f)) === i).map((c, i) => {
+    const b = document.createElement('button'), e = document.createElement('canvas'); b.setAttribute('aria-label', show(`Picture ${i + 1}`)); b.append(e); b.onclick = () => { settled.add(f); ask(c, done); };
+    requestAnimationFrame(() => flat(e, c, f)); return b;
+  }));
+}
+$('whichBack').onclick = () => screen('photos');
 
 // ---- "Is this your cube?": a square that was read wrong gets its right colour with a tap
 const view = new Drawing($('checkCube'));
-let picked = null, mended = false, was = null;                                 // picked: the square that was tapped; mended: a colour was changed here; was: the kept cube that it is about, if it comes from the guiding
-function check(cube, about = null) { was = about; read = { ...judge(cube), cube: cube.copy() }; picked = null; mended = false; screen('check'); checked(); }
+let picked = null, mended = false, was = null, own = false;                    // picked: the square that was tapped; mended: a colour was changed here; was: the kept cube that it is about, if it comes from the guiding or was saved here (own)
+function check(cube, about = null) { was = about; own = false; naming1(false); read = { ...judge(cube), cube: cube.copy() }; picked = null; mended = false; screen('check'); checked(); }
+/** The cube on this page is another one now: a colour put right, a face turned. */
+function change(cube) {
+  const go = cube => { read = judge(cube); picked = null; if (own) { mine.becomes(was, chosen()); was = chosen(); } screen('check'); checked(); };
+  if (settled && !judge(cube).unsure) ask(cube, go); else go(cube);
+}
 function checked() {
   const long = read.cube.long(), of = id => (long[id] ? [id, long[id]].sort().join(' ') : id), up = read.cube.look().every(t => UP.includes(t)), many = Object.keys(NAMES).filter(c => read.counts[c] !== 25);
-  // "not done" only when every piece was read as a real one; otherwise the reader knows better than the photos
-  const open1 = !read.yellow && !read.bad;
-  const told = open1 ? ["In these photos the yellow layer isn't done yet: the picture shows what I read. Finish step 1 first, then take new photos. If the picture is wrong, tap the wrong squares."]
-    : [!read.yellow ? 'Some small squares were hard to read, also in the yellow layer. If yours is done and the long tiles match, go on.'
+  // the yellow layer: done; or hard to read, and the reader knows better than the photos (nearly); or not done: step 1 begins, when its pieces are read right
+  const from1 = !read.yellow && !read.nearly, open1 = from1 && !(read.first && later?.[1]);
+  // can it be solved? Not known yet: the sand clock, and this page again with the answer (#67). Without the guide's later steps nobody knows
+  const mine = ++looking, can = open1 || !cases || !later ? true : answer(chosen()), stop = open1 || !can;
+  if (can === undefined) analyse([chosen()]).then(() => { if (mine === looking && !$('check').hidden) checked(); });
+  const told = from1 && read.first && !later?.[1] ? ["In these photos the yellow layer isn't done yet: the picture shows what I read. Finish step 1 first, then take new photos. If the picture is wrong, tap the wrong squares."]
+    : can === false && !read.unsure ? ["This cube can't be solved: at least one square is wrong. Compare, and tap the wrong ones.", 'Is every square right? Then a piece of your cube was twisted or put in wrongly.']
+    : [open1 || can === false ? 'Some squares were hard to read. Tap the wrong ones, then we can start.' : from1 ? (read.unsure ? "The yellow layer isn't done yet, so we begin with step 1. Some small squares were hard to read, and later they matter. Compare, and tap the wrong ones." : "The yellow layer isn't done yet, so we begin with step 1.")
+      : !read.yellow ? 'Some small squares were hard to read, also in the yellow layer. If yours is done and the long tiles match, go on.'
       : !read.unsure ? (mended ? 'Now all squares fit together.' : '') : up ? 'Some small squares were hard to read, and from step 3 on they matter. Compare, and tap the wrong ones.'
         : 'Some small squares were hard to read. Step 2 needs only the long tiles, but step 4 needs every square: compare, and tap the wrong ones.',
     read.odd.length ? 'Orange frames: at least one of these squares is wrong.' : read.unsure && many.length ? `There must be 25 squares of each colour. Now: ${many.map(c => `${read.counts[c]} ${NAMES[c]}`).join(', ')}.` : ''];
-  $('warn').replaceChildren(...told.filter(Boolean).map(t => { const p = document.createElement('span'); put(p, t); return p; }));
-  $('warn').className = read.unsure || !read.yellow ? '' : 'good';
-  put($('hold'), `The yellow face on top, the ${NAMES[read.cube.colours.F33]} face in front.`);
-  $('yes').hidden = open1;
+  $('warn').replaceChildren(...(can === undefined ? [ANALYSING] : told).filter(Boolean).map(t => { const p = document.createElement('span'); put(p, t); return p; }));
+  $('warn').className = can === undefined ? 'clock' : read.unsure || stop || read.nearly ? '' : 'good';
+  const front = read.cube.colours.F33, above = new Set(beside('U', 'bottom').map(id => read.cube.colours[id])), [over] = above;      // the whole yellow layer turned: what is in front is not clear
+  put($('hold'), above.size === 1 && over !== front ? `The yellow face on top. In front the ${NAMES[front]} middle square, with ${NAMES[over]} tiles above it.` : `The yellow face on top, the ${NAMES[front]} face in front.`);
+  $('yes').hidden = $('save').hidden = can === undefined ? $('yes').hidden : stop; $('yes').disabled = $('save').disabled = stop;      // (while it is analysed the buttons stay in their places)
+  const there = !stop && !!inList(); $('save').querySelector('svg').toggleAttribute('hidden', !there); $('save').setAttribute('aria-label', show(there ? 'Saved' : 'Save')); $('save').title = there ? show('Change the name') : '';
   view.show(read.cube, picked ? [{ place: of(picked), colour: 'cyan', only: true }] : [...new Set(read.odd.map(of))].map(place => ({ place, colour: 'orange', only: true })));
   $('palette').hidden = !picked;
   $('palette').replaceChildren(...Object.keys(NAMES).map(c => {
     const b = document.createElement('button'); b.style.background = HEX[c]; b.dataset.colour = c; b.setAttribute('aria-label', show(NAMES[c])); b.setAttribute('aria-pressed', !!picked && read.cube.colours[picked] === c);
-    b.onclick = () => { const cube = read.cube.copy(); for (const id of of(picked).split(' ')) cube.colours[id] = c; read = judge(cube); picked = null; mended = true; checked(); };
+    b.onclick = () => { const cube = read.cube.copy(); for (const id of of(picked).split(' ')) cube.colours[id] = c; mended = true; change(cube); };
     return b;
   }));
 }
@@ -100,8 +153,8 @@ $('checkCube').onclick = e => { const id = view.squareAt(e.offsetX, e.offsetY); 
 $('files').onchange = $('shot').onchange = async e => {
   const files = [...e.target.files], bad = [];
   e.target.value = '';
-  for (const [i, f] of files.entries()) { put($('problem'), `Reading photo ${i + 1} of ${files.length}…`); await new Promise(r => setTimeout(r, 20)); try { await add(f); } catch (x) { bad.push(x.message); } thumbs(); }
-  look();
+  for (const [i, f] of files.entries()) { coming = files.length - i; busyWith(`Reading photo ${i + 1} of ${files.length}…`, i / files.length); thumbs(); await new Promise(r => setTimeout(r, 20)); try { await add(f); } catch (x) { bad.push(x.message); } }
+  coming = 0; busyWith(''); look();
   if (bad.length) { delete $('problem').dataset.en; $('problem').textContent = bad.map(show).join(' '); }
 };
 function corners(p) {
@@ -116,6 +169,18 @@ function corners(p) {
 $('cornersOk').onclick = () => { if (open.moved) { const f = findFace(open.img, open.q); if (f.sure) open.q = f.q; } open.sure = true; screen('photos'); look(); };
 $('remove').onclick = () => { photos = photos.filter(p => p !== open); screen('photos'); look(); };
 $('no').onclick = () => { screen('photos'); };
+/** The cube that "Yes, start" starts and "Save" keeps. */
+const chosen = () => (!read.nearly ? read.cube : yellowDone(read.cube));
+/** It in "My cubes", also before it is started (#52). */
+const inList = () => mine.find(chosen()) || was && mine.find(was);
+function naming1(form) { const row = $('no').parentNode; if (row.nextElementSibling) row.nextElementSibling.remove(); row.hidden = !!form; if (form) { row.after(form); form.ready(); } }
+$('save').onclick = () => {
+  const k = inList(), plain = show(`Cube ${k ? k.n : mine.number()}`), back = () => { naming1(false); checked(); $('save').focus(); };
+  naming1(nameForm(k?.name || plain, name => {
+    const cube = chosen(); if (was) mine.becomes(was, cube); was = cube; own = true;
+    mine.call({ colours: cube.colours, tiles: cube.tiles, from: 'photos', way: wayNow(), at: 0, look: null, sound: voice.on }, name === plain ? undefined : name); back();
+  }, back));
+};
 // a ready cube instead of photos: the list tells what each needs, solved now by the guide's cases
 let bank = null;
 $('choose').onclick = async () => {
@@ -123,7 +188,7 @@ $('choose').onclick = async () => {
   if (!cases) return;
   try { bank = bank || await (await fetch('cubes.json')).json(); } catch { say('The cubes could not be loaded. Check your connection and try again.'); return; }
   screen('bank');
-  $('list').replaceChildren(...bank.map(c => {
+  $('list').replaceChildren(...bank.filter(c => later?.[1] || yellowLayer(ready(c))).map(c => {
     const cube = ready(c), a = about(cube, cases, later), b = document.createElement('button'), pic = document.createElement('canvas'), text = document.createElement('span'), name = document.createElement('b'), info = document.createElement('span'), chips = document.createElement('span');
     name.textContent = show(c.name); info.textContent = show(a.part === 2 ? `${a.down} tiles not in place · ${a.used.length} cases to play` : `Starts with step ${a.part} · ${a.used.length} case${a.used.length > 1 ? 's' : ''} to play`); chips.className = 'chips';
     for (const { colour, cases: n } of a.colours) { const e = document.createElement('i'); e.className = colour; e.textContent = show(`${colour} ${n.join(', ')}`); chips.append(e); }
@@ -133,7 +198,7 @@ $('choose').onclick = async () => {
   [...$('list').querySelectorAll('canvas')].forEach((e, i) => new Drawing(e).show(ready(bank[i])));
 };
 $('bankBack').onclick = () => screen('photos');
-$('yes').onclick = () => { const cube = read.yellow ? read.cube : yellowDone(read.cube); if (was) mine.becomes(was, cube); begin(cube); };
+$('yes').onclick = () => { const cube = chosen(); if (was) mine.becomes(was, cube); begin(cube); };
 
 // ---- 2. guiding
 const drawing = new Drawing($('cube')), voice = new Voice(t => { put($('subtitle'), t); });
@@ -148,10 +213,13 @@ const sum = t => { let h = 0; for (const c of t) h = h * 31 + c.charCodeAt(0) | 
 const short = () => [from, way, at, sum(lookOf(steps[at])), voice.on ? 1 : 0, packed(start), start.tiles.map(t => t.join('-')).join('.')].join(';');
 function long(t) {
   const [source, way, at, look, sound, colours, tiles] = t.split(';'), l = (tiles || '').split('.');
-  if (!['photos', 'bank'].includes(source) || !['learn', 'quick'].includes(way) || !/^[WYBRGO]{150}$/.test(colours) || !l.every(t => /^([FRBLUD])[1-5]{2}-\1[1-5]{2}$/.test(t))) return null;
+  if (!['photos', 'bank'].includes(source) || !isWay(way) || !/^[WYBRGO]{150}$/.test(colours) || !l.every(t => /^([FRBLUD])[1-5]{2}-\1[1-5]{2}$/.test(t))) return null;
   const c = ready({ colours, tiles: l.join(' ') });
   return { colours: c.colours, tiles: c.tiles, from: source, way, at: +at, sum: look, sound: sound === '1' };
 }
+/** Turns were made in this case already: then the other way begins after it, or the cube on the page would be an older one than the cube in the hand (#56). */
+const inside = () => { const r = steps[at]?.round || 0; return steps.slice(steps.findIndex(s => s.round === r), at + 1).some(s => s.turn.length); };
+const wayNow = () => wayAt(way, (steps[at]?.round || 0) + inside());           // step by step or advanced: what the buttons show
 /** The step where a kept cube goes on. The app may have changed since: then the step that looks the same. */
 const stepOf = (k, l = steps) => { const all = l.map(lookOf), look = k.look && lookNow(k.look), same = t => (look ? t === look : !k.sum || sum(t) === k.sum); return all[k.at] && same(all[k.at]) ? k.at : Math.max(0, all.findIndex(same)); };
 
@@ -160,6 +228,7 @@ async function begin(cube, source = 'photos', last = null, still = false) {
   if (still) addEventListener('click', () => voice.unlock(), { once: true, capture: true }); else voice.unlock();
   await page;
   if (!cases) return;
+  if (!last) way = wayNow();
   start = cube; from = source; steps = script(start, cases, way, from, later); jumped = -1; at = last ? stepOf(last) : 0;
   screen('guide');
   if (still) { keep(); halt(); put($('subtitle'), 'Press Next to go on.'); } else go(at);
@@ -168,62 +237,77 @@ async function begin(cube, source = 'photos', last = null, still = false) {
 async function library() {
   await page;
   if (!cases) return;
-  const l = kept(), all = [...(l && !mine.listed(l) ? [{ k: l, name: 'Last cube' }] : []), ...mine.list().map(k => ({ k, name: k.name || `Cube ${k.n}`, own: k.name, saved: true }))];
+  const all = mine.list().map(k => ({ k, name: k.name || `Cube ${k.n}`, own: k.name }));
   const rows = all.flatMap(c => { try { const l = script(new Cube(c.k.colours, c.k.tiles), cases, c.k.way, c.k.from, later), i = stepOf(c.k, l), s = l[i], over = s.end && s.done; return { ...c, over, cube: (over ? l[0] : s).cube, line: over ? 'Done. Tap to start again.' : i ? PARTS[s.place?.part || s.part || 2] : 'From the start' }; } catch { return []; } });      // (a damaged one doesn't block the others)
   screen('library'); $('mineNone').hidden = !!rows.length; $('mineHow').hidden = !rows.length; $('mineLost').hidden = mine.lasts;
   $('mineList').replaceChildren(...rows.map(c => {
-    const box = document.createElement('div'), b = document.createElement('button'), pic = document.createElement('canvas'), text = document.createElement('span'), name = document.createElement('b'), info = document.createElement('span'), edit = document.createElement('button');
+    const box = document.createElement('div'), b = document.createElement('button'), pic = document.createElement('canvas'), text = document.createElement('span'), name = document.createElement('b'), info = document.createElement('span');
     box.className = 'own'; pic.setAttribute('aria-hidden', 'true'); name.dir = 'auto'; name.textContent = c.own || show(c.name); info.textContent = show(c.line); text.append(name, info); b.append(pic, text); b.className = 'pick';
     b.onclick = () => goOn(c.over ? { ...c.k, at: 0, look: null } : c.k);
-    edit.className = 'link'; edit.textContent = show(c.saved ? 'Edit' : 'Name it'); edit.onclick = () => naming(box, c);
-    box.append(b, edit); return box;
+    box.append(b, symbol('M4 20l1-4.5L16.5 4a2.1 2.1 0 0 1 3 3L8.5 19zM14.5 6l3.5 3.5', `${show('Edit')}: ${name.textContent}`, () => naming(box, c)), symbol('M4 7h16M9 7V4h6v3M6.5 7l1 13h9l1-13M10.2 11v5.5M13.8 11v5.5', `${show('Delete')}: ${name.textContent}`, () => deleting(box, c.k, name))); return box;
   }));
   [...$('mineList').querySelectorAll('canvas')].forEach((e, i) => new Drawing(e).show(rows[i].cube));
 }
-/** The row turns into a field for the name; a cube of the list can be removed here, with a second tap. */
-function naming(box, { k, name, own, saved }) {
-  const form = document.createElement('form'), field = document.createElement('input'), [ok, no, out] = ['Save', 'Cancel', 'Remove'].map(t => { const b = document.createElement('button'); b.type = 'button'; b.textContent = show(t); return b; });
-  form.className = 'naming'; field.maxLength = 30; field.dir = 'auto'; field.value = own || (saved ? show(name) : ''); field.placeholder = show('A name for this cube'); field.setAttribute('aria-label', field.placeholder); field.enterKeyHint = 'done';
-  ok.className = 'go'; ok.type = 'submit'; no.onclick = library;
-  out.onclick = () => { if (!out.sure) { out.sure = true; out.textContent = show('Yes, remove it'); return; } mine.remove(k); library(); };
-  form.onsubmit = e => { e.preventDefault(); const now = field.value.trim(); if (!now) { field.focus(); return; } if (own || !saved || now !== show(name)) mine.call(k, now); library(); };
-  form.append(field, ok, no, ...(saved ? [out] : [])); box.replaceChildren(form); field.focus(); field.select();
+/** A button of the row, only a symbol: a pencil, a trash. */
+function symbol(path, name, onclick) { const b = document.createElement('button'); b.className = 'link'; b.title = name; b.setAttribute('aria-label', name); b.innerHTML = `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${path}"/></svg>`; b.onclick = onclick; return b; }
+/** The row asks once; then this cube is gone, and no other one (#44). */
+function deleting(box, k, name) {
+  const ask = document.createElement('p'), [yes, no] = ['Yes, delete', 'No'].map(t => { const b = document.createElement('button'); b.textContent = show(t); return b; });
+  box.style.minHeight = `${box.offsetHeight}px`; box.setAttribute('role', 'group'); ask.append(show('Delete this cube?'), ' ', name); no.onclick = library; yes.onclick = () => { mine.remove(k); library(); };
+  box.replaceChildren(ask, yes, no); no.focus();
+}
+/** The row turns into a field for the name. */
+function naming(box, { k, name, own }) {
+  const form = nameForm(own || show(name), now => { if (own || now !== show(name)) mine.call(k, now); library(); }, library);
+  box.replaceChildren(form); form.ready();
+}
+/** The field for a cube's name, with OK and Cancel. ready(): it is on the page now. */
+function nameForm(value, done, cancel) {
+  const form = document.createElement('form'), field = document.createElement('input'), [ok, no] = ['OK', 'Cancel'].map(t => { const b = document.createElement('button'); b.type = 'button'; b.textContent = show(t); return b; });
+  form.className = 'naming'; field.maxLength = 30; field.dir = 'auto'; field.value = value; field.placeholder = show('A name for this cube'); field.setAttribute('aria-label', field.placeholder); field.enterKeyHint = 'done';
+  ok.className = 'go'; ok.type = 'submit'; no.onclick = cancel;
+  form.onsubmit = e => { e.preventDefault(); const now = field.value.trim(); if (now) done(now); else field.focus(); };
+  form.append(field, ok, no); form.ready = () => { field.focus(); field.select(); }; return form;
 }
 $('mine').onclick = library;
 $('mineBack').onclick = () => screen('photos');
 
-const PARTS = { 2: 'Step 2: the long tiles up', 3: SAY.part[3].slice(0, -1), 4: SAY.part[4].slice(0, -1) };
+const PARTS = { 1: SAY.part[1].slice(0, -1), 2: 'Step 2: the long tiles up', 3: SAY.part[3].slice(0, -1), 4: SAY.part[4].slice(0, -1), 5: SAY.part[5].slice(0, -1), 6: SAY.part[6].slice(0, -1) }, STAGE = { cross1: 'Step 1: the yellow cross', corners1: 'Step 1: the yellow corners', middle: 'Step 5: the middle layer', up: 'Step 5: the white cross', sides: 'Step 5: the side colours', places: 'Step 5: corner places', twist: 'Step 5: turn the corners', side: 'Step 6a: the side edges', white: 'Step 6b: the white edges', centres: 'Step 6c: the last centres' }, SUB = { side: '6a', white: '6b', centres: '6c' };
+/** The guide's number of the step that this place is in: 3, '6b' */
+const numberOf = p => SUB[p?.stage] || p?.part || 2;      // (a screen of step 2 has no part)
 /** The line at the top: the step (3 and 4), or the colour, and the case that fits (told: it has been said) or the hold. Short: it is one row, also on a small phone. */
 function where(s, told) {
   const w = $('where'), p = s.place;
   w.replaceChildren(); delete w.dataset.en;
-  if (p && p.part) w.append(show(PARTS[p.part]));                            // the case's name is in the list: it doesn't fit here
+  if (p && p.part) w.append(show(STAGE[p.stage] || PARTS[p.part]));                            // the case's name is in the list: it doesn't fit here
   else if (p) { const b = document.createElement('b'); b.className = p.colour; b.textContent = show(p.colour); w.append(b, ' ', show(p.number && told ? `Case ${p.number}` : `Face ${p.side + 1} of 4 · Dw ${p.dw + 1} of 4`)); }
 }
+const pressed = () => document.querySelectorAll('[data-way]').forEach(b => b.setAttribute('aria-pressed', b.dataset.way === wayNow()));
 function paint(s, told = true) {
-  document.querySelectorAll('[data-way]').forEach(b => b.setAttribute('aria-pressed', b.dataset.way === way));
+  pressed();
   const p = s.place;
   where(s, told);
-  title(s);
+  title(s); drawing.pale = s.pale || null;
   $('lines').replaceChildren(...s.lines.map(l => { const li = document.createElement('li'), text = show(l.text), name = p && /^(Case|מקרה) \d+/.exec(text); if (name) { const e = document.createElement('span'); e.className = 'c-' + p.colour; e.textContent = name[0]; li.append(e, text.slice(name[0].length)); } else li.textContent = text; if (l.ok !== undefined) li.dataset.ok = l.ok; if (l.small) li.className = 'small'; if (l.head) li.className = 'head'; return li; }));
   if (at === jumped) { const li = document.createElement('li'); li.className = 'head'; li.textContent = show('Your cube must look like this now.'); $('lines').append(li); }
-  const to = ahead(), n = to && !to.s.done && to.s.place.part; $('skip').hidden = $('skip').disabled = !to;
+  const to = ahead(), n = to && !to.s.done && numberOf(to.s.place); $('skip').hidden = $('skip').disabled = !to;
   if (to) { $('skip').title = show(n ? `Skip to step ${n}` : 'Skip to the end'); $('skip').setAttribute('aria-label', $('skip').title); }
   // tap a case that doesn't fit: its outlines again
   s.lines.forEach((l, i) => { const li = $('lines').children[i]; if (l.marks) { const b = document.createElement('button'); b.className = 'case'; b.append(...li.childNodes); b.onclick = () => { halt(); outlines(s, i); drawing.flash(s.after, l.marks, l.why, Promise.resolve()); }; li.replaceChildren(b); } });
   const m = $('more'); m.replaceChildren();
   if (p && p.number && told) { const a = document.createElement('a'); a.href = `../../guides/bandaged-5x5/#step2-p${p.number}`; a.target = '_blank'; a.textContent = show(`Case ${p.number} in the guide`); m.append(a); }
-  const next = s.done ? (s.part ? 5 : 3) : 0;
-  if (next || p && p.part) { const a = document.createElement('a'); a.href = `../../guides/bandaged-5x5/#step${next || p.part}`; a.textContent = show(next ? `Go on with step ${next} in the guide` : `Step ${p.part} in the guide`); if (!next) a.target = '_blank'; m.append(a); }
-  if (s.mend) { const li = document.createElement('li'), b = document.createElement('button'); b.id = 'mend'; b.textContent = show('Put the colours right'); b.onclick = () => { halt(); check(s.after, start); }; li.append(b); $('lines').append(li); }
-  $('back').disabled = !at;
+  const next = s.done && s.part !== 6 ? (s.part || 2) + 1 : 0;
+  if (next || p && p.part) { const a = document.createElement('a'); a.href = `../../guides/bandaged-5x5/#step${next || numberOf(p)}`; a.textContent = show(next ? `Go on with step ${next} in the guide` : `Step ${numberOf(p)} in the guide`); if (!next) a.target = '_blank'; m.append(a); }
+  if (s.mend) { const li = document.createElement('li'), b = document.createElement('button'); b.id = 'mend'; b.textContent = show('Put the colours right'); b.onclick = () => { halt(); settled = null; check(s.after, start); }; li.append(b); $('lines').append(li); }
+  $('back').disabled = $('first').disabled = !at; $('back').title = show('Back'); $('first').title = show('Back to the start of the step. Twice: the previous step'); $('first').setAttribute('aria-label', $('first').title);
   speaker();
 }
 /** The heading; for moves the whole row, with the one that is played now in colour. */
 function title(s, now = s.at) {
   const h = $('title'); h.className = s.big ? 'big' : ''; h.dir = s.big ? 'ltr' : ''; h.replaceChildren();
   if (!s.sequence) { h.textContent = show(s.title); fit(); return; }
-  s.sequence.forEach((m, i) => { const e = document.createElement('span'); e.textContent = m; e.className = i === now ? 'now' : 'seq'; h.append(e, ' '); });
+  s.sequence.forEach((m, i) => { if (s.gaps?.includes(i)) h.append('· '); const e = document.createElement('span'); e.textContent = m; e.className = i === now ? 'now' : 'seq'; if (m[0] === 'l') e.style.fontFamily = 'ui-monospace, Menlo, monospace'; h.append(e, ' '); });
+  if (s.sum) { const e = document.createElement('small'); e.textContent = s.sum; h.append(e); }
   fit();
 }
 /** The title always stays in one row, and its height never changes: so the cube under it never moves. */
@@ -234,44 +318,60 @@ const box = $('lines');
 function edges() { const c = box.parentNode.classList; c.toggle('above', box.scrollTop > 3); c.toggle('below', box.scrollHeight - box.clientHeight - box.scrollTop > 3); }
 box.onscroll = edges;
 // a case: its outlines start to fade in at the words "case 2" of "Look at case 2"; time to find them on the cube; time to take in the answer
-const WORD = 450, FADE = 2000, LOOK = 2000, AFTER = 1200;
+const WORD = 450, FADE = 2000, LOOK = 2000, AFTER = 1200, GROW = 600;
 // Pause holds the step where it is: the sentence is said again when the reader goes on
 let paused = false, holds = 0, release = () => {}, gate = Promise.resolve();
 /** Next is on only when the page waits for the reader: the step is over, or they pressed Pause. */
-function turnOf(reader) { const n = $('next'), on = reader && !steps[at].end; n.disabled = !on; n.classList.toggle('calls', on && !paused); }
-function hold() { paused = true; holds++; gate = new Promise(r => { release = r; }); voice.stop(); put($('pause'), 'Go on'); turnOf(true); }
+function turnOf(reader) { const n = $('next'), on = reader && !steps[at].end; n.disabled = !on; n.classList.toggle('calls', on && !paused); forward(!on && left > 0); }
+// Pause, Go on, Repeat: one button, with the symbol of what a tap does now
+const DRAWN = { Pause: 'M7 5h3.5v14H7zM13.5 5H17v14h-3.5z', 'Go on': 'M7 4.5v15l12-7.5z', Repeat: 'M12 5V1.8L7 6l5 4.2V7a5.5 5.5 0 1 1-5.5 5.5h-2A7.5 7.5 0 1 0 12 5z' };
+function pauseIs(word) { const b = $('pause'); b.className = word === 'Go on' ? 'on' : ''; b.title = show(word); put(b.querySelector('span'), word); b.querySelector('path').setAttribute('d', DRAWN[word]); }
+// Fast forward (#35): while a row of moves is played, >> is in the place of Next. A tap plays the rest of the row at three times the speed, without the voice, to its end.
+let left = 0, rush = false, soon = 0;           // left: moves of the row that are still to come
+/** Shows it, or Next. It works after a moment only: who taps Next twice doesn't want it. */
+function forward(there) {
+  const f = $('fast'), was = !f.hidden; $('next').hidden = there; f.hidden = !there; f.className = rush ? 'on' : ''; f.setAttribute('aria-pressed', rush); f.title = show('Fast forward');
+  if (!there || !was) { clearTimeout(soon); f.disabled = true; if (there) soon = setTimeout(() => { f.disabled = false; }, rush ? 0 : 350); }
+}
+function hurry(on) { rush = on; drawing.rate = on ? 3 : 1; }
+$('fast').onclick = () => { if (rush || !left) return; hurry(true); voice.stop(); if (paused) { pauseIs('Pause'); free(); } forward(true); };
+function hold() { paused = true; holds++; gate = new Promise(r => { release = r; }); voice.stop(); pauseIs('Go on'); turnOf(true); }
 function free() { paused = false; release(); }
 
 /** Shows step i. One thing after the other: a sentence, then the turn it speaks of, then the next sentence. Then the cases, one by one:
  *  "Look at case 2" while its outlines fade in, time to look, the answer. A step with nothing to do goes on by itself. */
-async function go(i, done = 0) {               // done: turns of this step that the reader has made already
-  free(); at = i; busy = true; keep();
+async function go(i, done = 0, fast = false) {               // done: turns of this step that the reader has made already; fast: the row goes on fast
+  free(); at = i; busy = true; turned = done; hurry(fast); keep();
   const s = steps[i], mine = ++go.run, on = () => mine === go.run, moves = s.turn.length, open = s.open || s.marks, tries = s.tries || [];
-  const speak = async list => { for (const t of list) while (true) { await gate; if (!on()) return false; const h = holds, ok = await voice.say([t]); if (!on()) return false; if (ok) break; if (h === holds) return false; } return true; };
-  const wait = async ms => { for (let t = 0; t < ms; t += 100) { await gate; if (!on()) return false; await new Promise(r => setTimeout(r, 100)); } await gate; return on(); };
+  left = s.sequence && s.sequence.length > 1 ? s.sequence.length - (s.start || s.at || 0) - done : 0;
+  const speak = async list => { for (const t of list) while (true) { await gate; if (!on()) return false; if (rush) { $('subtitle').textContent = ''; break; } const h = holds, ok = await voice.say([t]); if (!on()) return false; if (ok) break; if (h === holds && !rush) return false; } return true; };
+  const wait = async ms => { for (let t = 0; t < ms && !rush; t += 100) { await gate; if (!on()) return false; await new Promise(r => setTimeout(r, 100)); } await gate; return on(); };
   let cube = s.cube.copy().turn(s.turn.slice(0, done).join(' ')), acts = s.acts;
   if (done) { let n = 0; acts = acts.slice(acts.findIndex(a => a.move && ++n === done) + 1); }
-  drawing.stop(); paint(s, !tries.length); put($('pause'), 'Pause'); turnOf(false);
+  drawing.stop(); paint(s, !tries.length); pauseIs('Pause'); turnOf(false); drawing.arrows = [];
   const rows = t => [...box.children].slice(t.row, t.row + t.rows);
   tries.forEach(t => rows(t).forEach(li => { li.hidden = true; }));     // the answers come when they are said
   box.scrollTop = 0; edges();
   let tiles = (s.tiles || (s.tile ? [s.tile] : [])).map(t => s.turn.slice(0, done).reduce((l, m) => moved(l, m), t));      // the moves of a case: the orange outline stays on the tile
   const orange = () => tiles.map(place => ({ place, colour: 'orange' }));
-  let drawn = tiles.length ? orange() : done < moves || s.acts.some(a => a.marks) ? [] : open;   // the outlines that are on the cube now
+  let drawn = s.before && !done ? s.before : tiles.length ? orange() : done < moves || s.acts.some(a => a.marks) ? [] : open;   // the outlines that are on the cube now
   drawing.show(cube, drawn);
   // a sentence, and while it is said the outlines fade in
   const point = async (text, marks) => { const [said, there] = await Promise.all([speak([text]), wait(WORD).then(ok => ok && drawing.fade(cube, drawn, marks, FADE))]); drawn = marks; return said && there; };
   for (const a of acts) {
-    if (a.move && s.together) title(s, done);
+    if (a.move && s.together) title(s, (s.start || 0) + done);
+    const arrows = a.arrows || a.move && !s.sequence && [['turn', a.move]];                // before a turn that isn't one of a row: which way it goes
+    if (arrows) drawing.grow(cube, drawn, arrows, a.move ? GROW / 2 : GROW);               // nobody waits for them; they stay until the first turn
     if (a.marks && a.say) { if (!(await point(a.say, a.marks))) return; }
     else if (a.marks) { if (!(await drawing.fade(cube, drawn, a.marks, 700)) || !on()) return; drawn = a.marks; }
     else if (!a.rest && !(await speak([a.say || a]))) return;
     if (a.rest && !(await wait(LOOK))) return;
     if (!a.move) continue;
-    const along = a.along || orange();
+    const along = a.along || orange(); drawing.arrows = [];
     if (!(await drawing.play(cube, [a.move], along)) || !on()) return;
     cube = cube.copy().turn(a.move); tiles = tiles.map(t => moved(t, a.move)); drawn = along.map(m => ({ ...m, place: moved(m.place, a.move) }));
-    if (++done === moves && s.together) title(s);
+    turned = ++done; if (done === moves && s.together) title(s);
+    if (left && !--left) { hurry(false); if (!paused) turnOf(false); }                 // the end of the row: as always again
   }
   for (const [k, t] of tries.entries()) {
     if (k) { drawn = open; drawing.show(cube, drawn); }
@@ -288,19 +388,29 @@ async function go(i, done = 0) {               // done: turns of this step that 
     if (k < tries.length - 1 && !(await wait(AFTER))) return;
   }
   if (!tries.length) drawing.show(cube, s.marks);
-  busy = false; put($('pause'), 'Repeat'); turnOf(s.wait);
+  if (rush) { await gate; if (on()) go(i + 1, 0, true); return; }
+  busy = false; pauseIs('Repeat'); turnOf(s.wait);
   if (!s.wait && !s.end) { await new Promise(r => setTimeout(r, 700)); if (on() && !busy) go(i + 1); }
 }
 go.run = 0;
 /** The outlines of the case in line i: one that doesn't fit, now or on a tile before, or the one that fits, with its checks under it. */
 function outlines(s, i) { const l = s.lines[i], li = box.children[i]; drawing.show(s.after, l.marks || s.marks); [...box.children].forEach(e => e.classList.toggle('now', e === li && !!l.marks)); edges(); }
-function halt() { go.run++; busy = false; free(); voice.stop(); drawing.stop(); const y = box.scrollTop; paint(steps[at]); box.scrollTop = y; edges(); drawing.show(steps[at].after, steps[at].marks); title(steps[at]); put($('pause'), 'Repeat'); turnOf(true); }
-$('next').onclick = () => { if (at < steps.length - 1) go(at + 1); };
-$('back').onclick = () => { if (at) go(at - 1); };
+function halt() { go.run++; busy = false; left = 0; hurry(false); turned = steps[at].turn.length; free(); voice.stop(); drawing.stop(); drawing.arrows = []; const y = box.scrollTop; paint(steps[at]); box.scrollTop = y; edges(); drawing.show(steps[at].after, steps[at].marks); title(steps[at]); pauseIs('Repeat'); turnOf(true); }
+$('next').onclick = () => { tapped = 0; if (at < steps.length - 1) go(at + 1); };
+$('back').onclick = () => { tapped = 0; if (at) go(at - 1); };
+/** The step of the guide that a screen is in; 6a, 6b and 6c are three. */
+const number = s => (s.done ? 9 : s.place?.part === 6 ? 6 + ({ white: .2, centres: .3 }[s.place.stage] || .1) : s.place?.part || s.first || 2);
 /** The start of the next step of the guide, or the end (#30): {i, s}. */
-function ahead() { const number = s => (s.done ? 9 : s.place?.part || 2), n = number(steps[at]), i = steps.findIndex((s, k) => k > at && number(s) > n); return i < 0 ? null : { i, s: steps[i] }; }
-$('skip').onclick = () => { const to = ahead(); if (to) { jumped = to.i; go(to.i); } };
-$('pause').onclick = () => { if (!busy) go(at); else if (paused) { put($('pause'), 'Pause'); free(); turnOf(false); } else hold(); };
+function ahead() { const n = number(steps[at]), i = steps.findIndex((s, k) => k > at && number(s) > n); return i < 0 ? null : { i, s: steps[i] }; }
+let tapped = 0, turned = 0;                   // when the button back was tapped last; the turns of this step that are made
+/** Back as in a music player (#37): to the start of this step; again within 2 seconds, or at the start already, to the start of the one before. */
+const startAt = i => { while (i && number(steps[i - 1]) === number(steps[i])) i--; return i; };
+$('first').onclick = () => {
+  const again = tapped && performance.now() - tapped < 2000, start = startAt(at), i = start && (again || (at === start && !turned)) ? startAt(start - 1) : start;
+  tapped = performance.now(); jumped = i; go(i);
+};
+$('skip').onclick = () => { const to = ahead(); tapped = 0; if (to) { jumped = to.i; go(to.i); } };
+$('pause').onclick = () => { if (!busy) go(at); else if (paused) { pauseIs('Pause'); free(); turnOf(false); } else hold(); };
 // the voice, on or off: for every cube, and the next visit (before 2026-12-25 it was kept with each cube)
 const heard = () => { try { const t = localStorage.getItem(KEEP + '-sound'); return t && t === 'on'; } catch { return null; } };
 function speaker() { const b = $('sound'); b.className = voice.on ? '' : 'muted'; b.title = show(voice.on ? 'Turn the voice off' : 'Turn the voice on'); b.setAttribute('aria-label', b.title); }
@@ -311,7 +421,7 @@ function compare(k) {
   back = k;
   const { step, done, cube } = past[k], last = done ? steps[step].turn[done - 1] : null;
   screen('lost');
-  put($('lostHold'), `The yellow face on top, the ${NAMES[cube.colours.F33]} face in front.`);
+  put($('lostHold'), `The ${NAMES[cube.colours.U33]} face on top, the ${NAMES[cube.colours.F33]} face in front.`);
   put($('lostWhen'), `${k ? `${k} turn${k > 1 ? 's' : ''} back` : 'Now'}${last ? `, just after ${last}` : k === past.length - 1 ? ', the cube you started with' : ''}.`);
   $('lostNo').disabled = k === past.length - 1;
   new Drawing($('lostCube')).show(cube);
@@ -330,12 +440,15 @@ $('again').onclick = () => {
   put($('where'), 'Your cube must look like this, or press New cube.');
 };
 $('restart').onclick = () => { halt(); photos = []; look(); screen('photos'); };
-// the other way: from the start of the case that the reader is in
-document.querySelectorAll('[data-way]').forEach(b => { b.onclick = () => { if (b.dataset.way === way) return; const r = steps[at].round; way = b.dataset.way; steps = script(start, cases, way, from, later); jumped = -1; go(steps.findIndex(s => s.round === r)); }; });
-document.onkeydown = e => { if ($('guide').hidden || e.target.closest('button,a')) return; const on = lang === 'he' ? 'ArrowLeft' : 'ArrowRight'; if (e.key === on) $('next').click(); else if (/^Arrow(Left|Right)$/.test(e.key)) $('back').click(); if (e.key === ' ') { e.preventDefault(); $('pause').click(); } };
+// the other way: from the start of the case that the reader is in; if it has been turned already, from the next one, and this screen goes on as it was
+document.querySelectorAll('[data-way]').forEach(b => { b.onclick = () => { if (b.dataset.way === wayNow()) return; const r = steps[at].round, later1 = inside(), one = wayAt(way, r) === b.dataset.way; way = changed(way, r + later1, b.dataset.way); steps = script(start, cases, way, from, later);
+  if (!later1) { jumped = -1; go(steps.findIndex(s => s.round === r)); return; }
+  keep(); pressed(); if (one || steps[steps.length - 1].round === r) where(steps[at], true); else put($('where'), `${b.dataset.way === 'quick' ? 'Advanced' : 'Step by step'}: after this case`);
+}; });
+document.onkeydown = e => { if ($('guide').hidden || e.target.closest('button,a')) return; const on = lang === 'he' ? 'ArrowLeft' : 'ArrowRight'; if (e.key === on) $($('next').hidden ? 'fast' : 'next').click(); else if (/^Arrow(Left|Right)$/.test(e.key)) $('back').click(); if (e.key === ' ') { e.preventDefault(); $('pause').click(); } };
 addEventListener('resize', () => { if (!$('check').hidden) checked(); if (!$('guide').hidden && !busy) drawing.show(steps[at].after, steps[at].marks); });
 
-// ---- the language: English, or Hebrew by the button (?lang=he opens it in Hebrew); the reader's choice is kept. The button is there only on a phone that once opened ?he, until Hebrew may go live
+// ---- the language: English, or Hebrew by the button (?lang=he opens it in Hebrew); the reader's choice is kept.
 const fixed = [];                                                    // the texts that stand in index.html
 for (const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); w.nextNode();) { const n = w.currentNode, en = n.data.trim(); if (en && !n.parentNode.closest('script,.lang')) fixed.push([t => { n.data = n.data.replace(n.data.trim(), () => t); }, en]); }
 for (const e of document.querySelectorAll('[aria-label]')) fixed.push([t => e.setAttribute('aria-label', t), e.getAttribute('aria-label')]);
@@ -345,14 +458,14 @@ function language(l) {
   document.documentElement.lang = lang; document.documentElement.dir = lang === 'he' ? 'rtl' : 'ltr';
   fixed.forEach(([set, en]) => set(show(en)));
   document.querySelectorAll('[data-en]').forEach(e => put(e, e.dataset.en));
-  document.querySelectorAll('.lang').forEach(b => { b.textContent = lang === 'he' ? 'English' : 'עברית'; b.lang = lang === 'he' ? 'en' : 'he'; });
+  document.querySelectorAll('.lang').forEach(b => { const other = lang === 'he' ? ['English', 'EN', 'en'] : ['עברית', 'עב', 'he']; b.textContent = other[b.id === 'lang2' ? 1 : 0]; b.title = other[0]; b.setAttribute('aria-label', other[0]); b.lang = other[2]; });
   document.documentElement.classList.add('ready'); speaker();
   return voice.load(lang === 'he' ? 'voice/he/index.json' : 'voice/index.json');
 }
 document.querySelectorAll('.lang').forEach(b => { b.onclick = () => {
   const l = lang === 'he' ? 'en' : 'he', on = !$('guide').hidden;
   try { localStorage.setItem(KEEP + '-lang', l); } catch { /* private window */ }
-  window.history.replaceState(null, '', location.pathname + '?he' + location.hash);
+  window.history.replaceState(null, '', location.pathname + location.hash);
   if (on) halt(); voice.unlock();
   language(l);
   if (on) go(at); else if (photos.length) thumbs();

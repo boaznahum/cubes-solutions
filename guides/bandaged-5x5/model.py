@@ -1980,6 +1980,13 @@ STEP5A = [
     ("t-row3-L", "t", (-1, 0, 2), (0, 2, 1), "F' D M' D' f' D M D' Fw"),
     ("t-white", "t", (0, -2, 1), (0, 2, 1), "D2 Lw2 f2 Lw2 D2 Lw2 f2 Lw2"),
 ]
+# The three "elsewhere on the front", apart, as the app plays them step by step: the front turned,
+# the case (its f as it is in that case, or the other way), the front turned back.
+STEP5A_APART = {
+    "x-row4-L": ("F'", "x-row4-R", "D' r D f' D' r' D f", "F"),
+    "t-row3-R": ("F", "t-row4", "D M' D' f D M D' f'", "F'"),
+    "t-row3-L": ("F'", "t-row4", "D M' D' f' D M D' f", "F"),
+}
 TOP_CENTRES = [p for p in POSITIONS if p[1] == 2 and kind(p) in ("x", "t")]
 
 
@@ -2019,6 +2026,14 @@ def check_step5a(n=60, seed=5):
             assert len(diff) == 3 and all(kind(p) == k for p in diff), (name, pre, diff)
             assert sum(p[1] == 2 for p in diff) == 1, name
         assert where(run(seq))[src] == tgt, name
+    for name, (first, base, core, back) in STEP5A_APART.items():
+        src, seq = {n: (s, q) for n, _, s, _, q in STEP5A}[name]
+        base_src, base_seq = {n: (s, q) for n, _, s, _, q in STEP5A}[base]
+        other = " ".join({"f": "f'", "f'": "f"}.get(m, m) for m in core.split())
+        assert where(run(first))[src] == base_src and base_seq in (core, other), name
+        for pre in ("", "Uw", "Uw2", "Uw'"):
+            st0 = run(pre) if pre else SOLVED
+            assert run(f"{first} {core} {back}", st0, BARS, check=True) == run(seq, st0), (name, pre)
     rng = random.Random(seed)
     mixes = [seq for *_, seq in STEP5A] + [invert(seq) for *_, seq in STEP5A]
     counts = []

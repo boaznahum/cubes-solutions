@@ -48,7 +48,7 @@ apps/                       web pages that do something with a guide
   PROMPT-beginner-3x3-app.md  how the 3x3 app began (history; a new app: the skill new-app)
   PROMPT-beginner-3x3-simple-rules.md  for the same session: the simple rules (2026-12-25)
   beginner-3x3/             reads a 3x3 from six photos and guides to the solved cube (see its README)
-  bandaged-5x5-step2/       reads a bandaged 5x5 from six photos and guides through steps 2 to 4 (see its README)
+  bandaged-5x5-step2/       reads a bandaged 5x5 from six photos and guides through all steps, from a full scramble (see its README)
 tools/                      working scripts that are not part of the website
   polaris-cube/             searches and drawings for the Polaris Cube (see its README)
   bandaged-5x5/photos/      Boaz's photos of his bandaged 5x5 (resized, no EXIF)

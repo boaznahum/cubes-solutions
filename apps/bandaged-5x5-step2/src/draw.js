@@ -1,16 +1,28 @@
 // Draws the cube as the guide does: from the front and right, the hidden faces floating next to it, and the guide's outlines.
-import { CELLS, PLACE, SPIN, moved, pieceOf, spec } from './cube.js';
+import { arrow, drawn } from './arrows.js';
+import { CELLS, PLACE, SPIN, beside, moved, pieceOf, spec } from './cube.js';
+import { isPale } from './guide5.js';
+import { pale6 } from './guide6.js';
 import { show } from './words.js';
 
 export const HEX = { Y: '#f2d21b', W: '#f4f4f0', B: '#2f7fd0', G: '#2fa35f', R: '#d8312c', O: '#f08236' };
 const MARK = { red: '#e8112d', purple: '#a020f0', cyan: '#00b8e6', orange: '#f5871f' };
+/** A colour that doesn't matter now: mixed with grey, still to be recognized. */
+const PALE = Object.fromEntries(Object.entries(HEX).map(([k, h]) => [k, '#' + [1, 3, 5].map((i, n) => Math.round(parseInt(h.slice(i, i + 2), 16) * .3 + [150, 149, 143][n] * .7).toString(16).padStart(2, '0')).join('')]));
 const FLOAT = { L: [-4.6, 0, 0], B: [0, 0, -4.6], D: [0, -4.6, 0] };     // the hidden faces float this far out
 const C30 = Math.cos(Math.PI / 6), OUT = 4.6, VIEW = [1, 1, 1];
 const AX = [[1, 0, 0], [0, 1, 0], [0, 0, 1]];
 const add = (a, b, k = 1) => a.map((v, i) => v + b[i] * k), dot = (a, b) => a.reduce((s, v, i) => s + v * b[i], 0);
 
+/** One face, seen straight: row 1 at the top. Around it the colours of the four faces next to it: their middle squares. The tiles that touch it can have any colours (#64). */
+export function flat(canvas, cube, f) {
+  const w = canvas.clientWidth || 150, r = window.devicePixelRatio || 1, g = canvas.getContext('2d'), long = cube.long(), at = id => [+id[2], +id[1]]; canvas.width = canvas.height = Math.round(w * r);
+  const u = canvas.width / 7, box = (x, y, X, Y, colour) => { g.fillStyle = '#1f1f1c'; g.fillRect(x * u, y * u, (X - x) * u, (Y - y) * u); g.fillStyle = colour; const e = u * .05; g.fillRect(x * u + e, y * u + e, (X - x) * u - 2 * e, (Y - y) * u - 2 * e); };
+  for (const id of CELLS) if (id[0] === f && !(long[id]?.[0] === f && long[id] < id)) { const [x, y] = at(id), [X, Y] = at(long[id]?.[0] === f ? long[id] : id); box(x, y, X + 1, Y + 1, HEX[cube.colours[id]]); }
+  for (const [side, x, y, X, Y] of [['top', 1, .35, 6, .75], ['bottom', 1, 6.25, 6, 6.65], ['left', .35, 1, .75, 6], ['right', 6.25, 1, 6.65, 6]]) box(x, y, X, Y, HEX[cube.colours[beside(f, side)[0][0] + '33']]);
+}
 export class Drawing {
-  constructor(canvas) { this.el = canvas; this.g = canvas.getContext('2d'); this.run = 0; }
+  constructor(canvas) { this.el = canvas; this.g = canvas.getContext('2d'); this.run = 0; this.pale = null; this.arrows = []; }      // pale: guide5.js, guide6.js
 
   size() {
     const w = this.el.clientWidth || 360, r = window.devicePixelRatio || 1, h = w * 1.02;
@@ -44,11 +56,11 @@ export class Drawing {
     return null;
   }
   face(cube, f, off, turn) {                          // stickers of one face (only those that pass `turn`)
-    const long = cube.long();
+    const long = cube.long(), six = this.pale === 'side' || this.pale === 'white', isGrey = id => (six ? pale6(cube, id, this.pale, long) : isPale(cube, id, this.pale));
     for (const id of CELLS) {
       if (id[0] !== f || (long[id] && long[id] < id)) continue;
       const q = turn ? turn(id) : p => p;
-      if (q) this.poly(this.quad(id, long[id] || id, 0, off).map(q), HEX[cube.colours[id]], '#1f1f1c', .05);
+      if (q) this.poly(this.quad(id, long[id] || id, 0, off).map(q), (isGrey(id) && (!long[id] || isGrey(long[id])) ? PALE : HEX)[cube.colours[id]], '#1f1f1c', .05);
     }
   }
   /** The outlines of a mark: the tile (or one square: a centre piece), and the other square of its edge piece. rot: while a layer turns, for each square where its corners are (null: not seen here). only: not the other squares of the piece. */
@@ -76,6 +88,7 @@ export class Drawing {
     g.globalAlpha = 1;
     this.solid(cube, turning, marks);
     if (!turning) for (const c of ['red', 'purple', 'cyan', 'orange']) for (const m of marks) if (m.colour === c) { g.globalAlpha = m.alpha ?? 1; this.outline(m); g.globalAlpha = 1; }
+    if (!turning) for (const pts of this.arrows) arrow(g, pts.map(p => this.at(p)), 1.6 * this.s);
     const dark = matchMedia('(prefers-color-scheme: dark)').matches;
     g.fillStyle = dark ? '#b9b7ae' : '#6b6a64'; g.font = `${.62 * this.s}px system-ui, sans-serif`; g.textAlign = 'center';
     for (const [t, p] of [['left', [-7.1, 3.1, -.6]], ['back', [-.6, 3.1, -7.1]], ['front', [-3.7, -4.2, 2.5]], ['right', [2.5, -4.2, -3.7]], ['bottom', [3.2, -7.1, 3.2]]]) g.fillText(show(t), ...this.at(p));
@@ -100,13 +113,28 @@ export class Drawing {
     }
   }
   stop() { this.run++; }
+  rate = 1;                                                           // 3: everything that moves goes three times as fast, also what has begun
+  /** How much of ms is over, 0 to 1. */
+  clock(ms) { let f = 0, t = performance.now(); return () => { const now = performance.now(); f = Math.min(1, f + (now - t) * this.rate / ms); t = now; return f; }; }
+
+  /** Arrows (the kinds in arrows.js) grow on the cube; they stay until this.arrows is emptied. */
+  async grow(cube, marks, list, ms) {
+    const run = ++this.run, over = this.clock(ms), all = drawn(list);
+    for (let f = 0; f < 1;) {
+      f = over(); const e = 1 - (1 - f) ** 3;
+      this.arrows = all.map(pts => pts.slice(0, Math.max(6, Math.round(pts.length * e)))); this.show(cube, marks);
+      await new Promise(r => setTimeout(r, 30));
+      if (run !== this.run) return false;
+    }
+    return true;
+  }
 
   /** From the outlines `old` to the outlines `now`: slowly, what is in both stays. Resolves true at the end. */
   async fade(cube, old, now, ms) {
-    const run = ++this.run, t0 = performance.now(), not = l => { const has = new Set(l.map(m => m.place + m.colour)); return m => !has.has(m.place + m.colour); };
+    const run = ++this.run, over = this.clock(ms), not = l => { const has = new Set(l.map(m => m.place + m.colour)); return m => !has.has(m.place + m.colour); };
     const go = old.filter(not(now)), stay = old.filter(m => !go.includes(m)), come = now.filter(not(old));
     for (let f = 0; f < 1;) {
-      f = Math.min(1, (performance.now() - t0) / ms);
+      f = over();
       this.show(cube, [...stay, ...go.map(m => ({ ...m, alpha: 1 - f })), ...come.map(m => ({ ...m, alpha: f }))]);
       await new Promise(r => setTimeout(r, 30));
       if (run !== this.run) return false;
@@ -135,10 +163,9 @@ export class Drawing {
     const run = ++this.run;
     let c = cube.copy();
     for (const m of moves) {
-      const [axis, layers, k] = spec(m), angle = (k === 3 ? -1 : k) * Math.PI / 2, ms = k === 2 ? 1300 : 850;
-      const t0 = performance.now();
+      const [axis, layers, k] = spec(m), angle = (k === 3 ? -1 : k) * Math.PI / 2, over = this.clock(k === 2 ? 1300 : 850);
       while (true) {
-        const f = Math.min(1, (performance.now() - t0) / ms);
+        const f = over();
         if (run !== this.run) return false;
         this.show(c, marks, { axis, layers, angle: angle * (f * f * (3 - 2 * f)) });
         if (f === 1) break;
@@ -146,7 +173,7 @@ export class Drawing {
       }
       c = c.copy().turn(m); marks = marks.map(x => ({ ...x, place: moved(x.place, m) }));
       this.show(c, marks);
-      await new Promise(r => setTimeout(r, 260));
+      await new Promise(r => setTimeout(r, 260 / this.rate));
       if (run !== this.run) return false;
     }
     return true;

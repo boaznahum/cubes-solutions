@@ -1,7 +1,7 @@
 // The whole page in a phone-size browser.  NODE_PATH=$(npm root -g) node test/browser.cjs [OUTDIR for pictures] [six photos, JPG]
 // A ready cube goes to the end in both ways, and voice and turns come one after the other; with photos: they are read, checked by the reader, and guided to the end.
 const { chromium, devices } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path');
-// PART=1..6: only that part, so that they can run at the same time (4: the photos, 5: clips that are missing or fail, 6: steps 3 and 4). APP=DIR: another copy of the page (build/preview.py).
+// PART=1..7: only that part, so that they can run at the same time (4: the photos, 5: clips that are missing or fail, 6: steps 3 and 4, 7: steps 5 and 6, and a guide that can't be read). APP=DIR: another copy of the page (build/preview.py).
 const own = path.join(__dirname, '..'), APP = process.env.APP || own, root = APP === own ? path.join(own, '../..') : APP, [out, ...photos] = process.argv.slice(2), TYPE = { html: 'text/html', js: 'text/javascript', css: 'text/css', svg: 'image/svg+xml', json: 'application/json' };
 const server = http.createServer((q, r) => {
   let f = path.join(root, decodeURIComponent(q.url.split('?')[0])); if (f.endsWith('/')) f += 'index.html';
@@ -21,9 +21,9 @@ const server = http.createServer((q, r) => {
   });
   const end = async name => {
     let n = 0;
-    while (await p.textContent('#title') !== 'Step 4 is done') { await next(); if (++n > 900) throw new Error('no end'); }
+    while (await p.textContent('#title') !== 'Step 6 is done') { await next(); if (++n > 900) throw new Error('no end'); }
     await p.waitForTimeout(100);
-    const t = await p.textContent('#title'); console.log(`${name}: ${n} times Next, then "${t}"`); if (t !== 'Step 4 is done' || !(await p.locator('#next').isDisabled())) errors.push(`${name}: ${t}`);
+    const t = await p.textContent('#title'); console.log(`${name}: ${n} times Next, then "${t}"`); if (t !== 'Step 6 is done' || !(await p.locator('#next').isDisabled())) errors.push(`${name}: ${t}`);
   };
   // the test browser can't play .m4a: a short sound stands in for every clip
   const n = 2400, wav = Buffer.alloc(44 + n * 2); wav.write('RIFF', 0); wav.writeUInt32LE(36 + n * 2, 4); wav.write('WAVEfmt ', 8); wav.writeUInt32LE(16, 16); wav.writeUInt16LE(1, 20); wav.writeUInt16LE(1, 22); wav.writeUInt32LE(8000, 24); wav.writeUInt32LE(16000, 28); wav.writeUInt16LE(2, 32); wav.writeUInt16LE(16, 34); wav.write('data', 36); wav.writeUInt32LE(n * 2, 40);
@@ -94,10 +94,10 @@ const server = http.createServer((q, r) => {
     const kept = await p.evaluate(() => JSON.parse(localStorage.getItem('bandaged-step2'))); if (kept.at !== 0 || JSON.stringify(kept.colours) !== JSON.stringify(first)) errors.push('start again');
     await p.click('#restart'); const last = await p.evaluate(async () => (await (await fetch('cubes.json')).json()).findIndex(c => c.name.startsWith('The hardest'))); await choose(last); await end('the hardest ready cube, step by step');
   }
-  if (await part('6')) {
-    // steps 3 and 4: a cube that starts there; the piece and its place are outlined, a case is explained once and flows after that
+  for (const half of ['6', '7']) if (await part(half)) {
+    // steps 3 to 6: a cube that starts there; the piece and its place are outlined, a case is explained once and flows after that
     const names = await p.evaluate(async () => (await (await fetch('cubes.json')).json()).map(c => c.name)), wait = async ms => { await p.waitForFunction(() => document.querySelector('#pause').textContent === 'Repeat', null, { timeout: 90000 }); await p.waitForTimeout(ms); };
-    for (const [name, first] of [['Step 3: four times', 'Step 3'], ['Step 4: all seven cases', 'Step 4']]) {
+    for (const [name, first] of [['Step 3: four times', 'Step 3'], ['Step 4: all seven cases', 'Step 4'], ['Step 5: nearly every case', 'Step 5'], ['Step 6: with two swapped halves', 'Step 6']].filter(([, s]) => (s < 'Step 5') === (half === '6'))) {
       const n = first.slice(-1); await choose(names.indexOf(name)); await next(); if (await p.textContent('#title') !== first) errors.push(`${name} starts with ${await p.textContent('#title')}`);
       await wait(100); await shot(`E-step${n}-start`); const big = {}; let k = 0;
       while (await p.textContent('#title') !== `Step ${n} is done`) {
@@ -106,9 +106,10 @@ const server = http.createServer((q, r) => {
         if (b) big[t] = (big[t] || 0) + 1; else if (k < 4 && /^(Turn|Hold)/.test(await p.textContent('#title'))) { await wait(200); await shot(`E-step${n}-piece`); }
         if (b && !big.shot) { big.shot = 1; await p.waitForTimeout(3200); await shot(`E-step${n}-move`); }
       }
-      delete big.shot; console.log(`${name}: ${JSON.stringify(big)}`); if (Object.keys(big).length < (n === '3' ? 4 : 7) ) errors.push(`${name}: its cases`);
-      if (n === '4') await shot('E-step4-done'); await p.click('#restart');
+      delete big.shot; console.log(`${name}: ${JSON.stringify(big)}`); if (Object.keys(big).length < ({ 3: 4, 4: 6, 5: 0, 6: 0 })[n]) errors.push(`${name}: its cases`);      // step 4: its four cases, a setup and an undo
+      if (n > 3) await shot(`E-step${n}-done`); await p.click('#restart');
     }
+    if (half === '6') continue;
     // a small square that was read wrong: step 4 says so and stops
     await p.route('**/cubes.json', async r => { const l = await (await r.fetch()).json(), c = l.find(x => x.name === 'Step 4: only three pieces'), i = [...c.colours].findIndex((x, k) => x === 'Y' && k > 30 && k < 125); c.colours = c.colours.slice(0, i) + 'W' + c.colours.slice(i + 1); await r.fulfill({ json: l }); });
     await p.goto(url); await choose(names.indexOf('Step 4: only three pieces')); await next(); await next(); const stop = await p.textContent('#title'); console.log('a square read wrong:', stop); if (stop !== 'Some squares are not right' || !(await p.locator('#next').isDisabled())) errors.push('a square read wrong: ' + stop);
@@ -136,12 +137,13 @@ const server = http.createServer((q, r) => {
     const t = Date.now(); await p.setInputFiles('#files', photos);
     await p.waitForSelector('#check:not([hidden])', { timeout: 60000 }); console.log(`photos read in ${Date.now() - t} ms`, await p.textContent('#warn'));
     await p.waitForTimeout(200); await shot('5-check'); await p.click('#no'); await shot('6-photos'); await p.locator('#thumbs button').first().click(); await shot('7-corners'); await p.click('#cornersOk'); await p.click('#yes'); await end('photos');
-    // hard to read: the reader may go on; read well and not done: not
-    for (const [bad, hidden] of [[6, false], [0, true]]) {
-      await p.route('**/src/assemble.js', async r => { const t = await (await r.fetch()).text(); await r.fulfill({ contentType: 'text/javascript', body: t.replace('return { cube, bad, unsure, badTiles, yellow,', `cube.colours.U11 = 'G'; return { cube, bad: ${bad}, unsure: ${bad > 0}, badTiles, yellow: false,`) }); });
-      await p.evaluate(() => localStorage.clear()); await p.reload(); await p.setInputFiles('#files', photos); await p.waitForSelector('#check:not([hidden])', { timeout: 60000 });
-      console.log(`yellow layer not seen, ${bad} pieces misread: "${await p.textContent('#warn')}"`);
-      if (await p.locator('#yes').isHidden() !== hidden) errors.push('the button Yes, with ' + bad);
+    // hard to read, but it can be solved: the reader may go on. One wrong square in a yellow layer that is done: the app puts it right by itself (yellowDone), so he may go on too. A cube that can't be solved: not (#67)
+    const LAYER = "cube.colours.U11 = 'G'; ", FLIPPED = '[cube.colours.F53, cube.colours.D13] = [cube.colours.D13, cube.colours.F53]; ';
+    for (const [bad, wrong, hidden] of [[6, '', false], [6, LAYER, false], [0, LAYER, false], [0, FLIPPED, true]]) {
+      await p.route('**/src/assemble.js', async r => { const t = await (await r.fetch()).text(); await r.fulfill({ contentType: 'text/javascript', body: t.replace('return { cube, bad, unsure, badTiles, yellow,', `${wrong}return { cube, bad: ${bad}, unsure: ${bad > 0}, badTiles, yellow: ${wrong !== LAYER},`) }); });
+      await p.evaluate(() => localStorage.clear()); await p.reload(); await p.setInputFiles('#files', photos); await p.waitForSelector('#check:not([hidden])', { timeout: 60000 }); await p.waitForFunction(() => !document.getElementById('warn').classList.contains('clock'));
+      console.log(`yellow layer ${wrong === LAYER ? 'not ' : ''}seen, ${wrong === FLIPPED ? 'an edge flipped' : bad + ' pieces misread'}: "${await p.textContent('#warn')}"`);
+      if (await p.locator('#yes').isHidden() !== hidden) errors.push(`the button Yes, with ${bad}, ${wrong || 'nothing wrong'}`);
       if (!hidden) { await p.waitForTimeout(200); await shot('A-hard-to-read'); await p.click('#yes'); await end('hard to read, the reader went on'); }
       await p.unroute('**/src/assemble.js');
     }

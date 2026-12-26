@@ -9,11 +9,11 @@ const SIZES = [[375, 547], [390, 664], [402, 714], [440, 796], [390, 600], [393,
 (async () => {
   await new Promise(r => server.listen(0, r));
   const url = `http://localhost:${server.address().port}/apps/bandaged-5x5-step2/`, b = await chromium.launch(), errors = [];
-  const { ready } = await import('../src/bank.js'), { readPage } = await import('../src/page.js'), { script } = await import('../src/guide.js');
+  const { ready } = await import('../src/bank.js'), { readPage } = await import('../src/page.js'), { script } = await import('../src/guide.js'), { yellowLayer } = await import('../src/cube.js');
   const { cases } = readPage(fs.readFileSync(path.join(root, 'guides/bandaged-5x5/index.html'), 'utf8')), bank = JSON.parse(fs.readFileSync(path.join(__dirname, '../cubes.json')));
   // the longest list of all ready cubes with two cases or more, the last one fits, and a tile before it whose cases stay
   let best = { n: 0 };
-  bank.forEach((c, cube) => script(ready(c), cases, 'learn', 'bank').forEach((s, at) => { const n = s.lines.length; if (n > best.n && s.place && s.place.number && (s.tries || []).length > 1 && s.lines.some(l => l.head)) best = { n, cube, at, lines: s.lines.map(l => l.text) }; }));
+  bank.forEach((c, cube) => yellowLayer(ready(c)) && script(ready(c), cases, 'learn', 'bank').forEach((s, at) => { const n = s.lines.length; if (n > best.n && s.place && s.place.number && (s.tries || []).length > 1 && s.lines.some(l => l.head)) best = { n, cube, at, lines: s.lines.map(l => l.text) }; }));
   console.log('the longest list:', JSON.stringify(best));
   await Promise.all(SIZES.map(async ([width, height]) => {
     const p = await b.newPage({ viewport: { width, height }, deviceScaleFactor: out ? 2 : 1, hasTouch: width < 900, reducedMotion: 'reduce' }), name = `${width}x${height}`;

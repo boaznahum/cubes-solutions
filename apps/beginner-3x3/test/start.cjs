@@ -5,7 +5,7 @@ const { chromium, devices } = require('playwright'), http = require('http'), fs 
 const TYPE = { html: 'text/html', js: 'text/javascript', css: 'text/css', json: 'application/json' };
 const server = http.createServer((q, r) => { let f = path.join(root, decodeURIComponent(q.url.split('?')[0])); if (f.endsWith('/')) f += 'index.html'; if (!fs.existsSync(f)) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': TYPE[f.split('.').pop()] || 'application/octet-stream' }); r.end(fs.readFileSync(f)); });
 server.listen(0, async () => {
-  const done = name => name.replace(/^(\w+) (\w+)$/, (_, c, what) => `The ${what === 'cross' ? 'cross on top' : 'bottom layer'}, the ${c} one, is done already. We start from it.`);
+  const done = name => name.replace(/^(\w+) (\w+)$/, (_, c, what) => `The ${what === 'cross' ? 'cross of the first layer' : 'first layer'}, the ${c} one, is done already. We start from it.`);
   const { Cube, SOLVED } = await import('../src/cube.js'), { held, script } = await import('../src/guide.js'), { real } = await import('../src/colours.js'), { readPage } = await import('../src/page.js');
   const { cases } = readPage(fs.readFileSync(path.join(root, 'guides/beginner-3x3/index.html'), 'utf8')), all = script(held(new Cube(SOLVED).turn("R U F2 D' L B2 U' R2 F D L2 B' U R' D2 F' L U2 B R")), cases, 'advanced', { base: 'W' });
   const made = (stage, base) => real(all.find(s => s.stage === stage).cube, base).colours, NAME = { Y: 'yellow', B: 'blue', R: 'red', G: 'green', O: 'orange' };
@@ -13,7 +13,7 @@ server.listen(0, async () => {
   await Promise.all([['middle', 'Y'], ['corners', 'R'], ['middle', 'B'], ['corners', 'G']].flatMap(x => [[...x, 1], [...x, 2], [...x, 3]]).map(async ([stage, base, part]) => {
     const p = await (await b.newContext(devices['iPhone 13'])).newPage(), name = `${NAME[base]} ${stage === 'middle' ? 'layer' : 'cross'}`, ok = (is, what) => { console.log(`${is ? 'ok' : 'WRONG'}: ${name}: ${what}`); if (!is) bad++; };
     p.on('pageerror', e => ok(false, e.message));
-    const open = async part => { await p.goto(url); await p.evaluate(t => localStorage.setItem('beginner-3x3', t), JSON.stringify({ parts: [{ colours: made(stage, base), open: null, cut: 0, ...part }], from: 'photos', at: 0, look: '', sound: false })); await p.reload(); await p.click('#mine'); await p.locator('#mineList .pick').first().click(); await p.waitForSelector('#guide:not([hidden])'); };
+    const open = async part => { await p.goto(url); await p.evaluate(t => { localStorage.clear(); localStorage.setItem('beginner-3x3', t); }, JSON.stringify({ parts: [{ colours: made(stage, base), open: null, cut: 0, ...part }], from: 'photos', at: 0, look: '', sound: false })); await p.reload(); await p.click('#mine'); await p.locator('#mineList .pick').first().click(); await p.waitForSelector('#guide:not([hidden])'); };
     const heard = async () => { const all = new Set(); for (let k = 0; k < 400; k++) { all.add(await p.textContent('#subtitle')); if (!(await p.locator('#next').isDisabled())) break; await p.waitForTimeout(50); } return [...all].join(' '); };
     const next = async () => { await p.click('#next'); await p.waitForTimeout(150); }, way = w => p.click(`[data-way=${w}]`);
     if (part === 1) {

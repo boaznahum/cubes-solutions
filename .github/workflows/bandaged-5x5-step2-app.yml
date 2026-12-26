@@ -3,7 +3,7 @@
 name: Bandaged 5x5 step 2 app
 on:
   push:
-    paths: ["guides/bandaged-5x5/**", "apps/bandaged-5x5-step2/**", "tools/bandaged-5x5/step2_*", ".github/workflows/bandaged-5x5-step2-app.yml"]
+    paths: ["guides/bandaged-5x5/**", "guides/beginner-3x3/index.html", "apps/bandaged-5x5-step2/**", "tools/bandaged-5x5/step2_*", ".github/workflows/bandaged-5x5-step2-app.yml"]
   workflow_dispatch:
 jobs:
   check:
@@ -23,3 +23,7 @@ jobs:
       - run: python3 test/stress.py broken
       - run: python3 test/stress34.py push 100
       - run: python3 test/stress34.py broken
+      - run: python3 test/stress5.py push 100
+      - run: python3 test/stress5.py broken
+      - run: python3 test/stress6.py push 100
+      - run: python3 test/stress6.py broken
