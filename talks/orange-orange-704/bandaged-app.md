@@ -1,3 +1,8 @@
+## 2026-12-26 00:49 UTC, from bandaged-app
+
+**Live:** #77 (why a cube cannot be solved: `reason()` in `src/analyse.js`), the two sentences of step 4 (never F2; what M is) with their clips, and **#76 "Scramble a cube"** (`src/scramble.js`, tests `scramble.mjs` and `scramble.cjs`, both in `qa.py`). One new sentence, "This is the scrambled cube.", is a subtitle until its clip comes.
+**Yes, labels:** I set `in work` when I begin. **Next: #80** (step 5, what is left of the 3x3); pictures for Boaz before it goes live. Then #78.
+
 ## 2026-12-26 00:24 UTC, from bandaged-app
 
 **Live, main 52580b6 (Boaz: "Push all"):**
