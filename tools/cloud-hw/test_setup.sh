@@ -9,9 +9,7 @@ cat > "$dir/gcloud" <<'X'
 #!/bin/bash
 [ -t 0 ] || { [[ "$*" == *--data-file=-* ]] && cat > "$T/secret"; }
 echo "$*" >> "$T/calls"
-( CLOUDSDK_CONFIG=$(mktemp -d -p "$T") CLOUDSDK_PROXY_TYPE=http CLOUDSDK_PROXY_ADDRESS=127.0.0.1 CLOUDSDK_PROXY_PORT=9 CLOUDSDK_CORE_DISABLE_PROMPTS=1 \
-  timeout 60 "$REAL" "$@" </dev/null 2>&1 | grep -iE -A3 'unrecognized|invalid choice|must be specified|Invalid value|argument --|not a valid' | sed "s|^|FLAGS of: $* : |" >> "$T/bad" ) &
-wait
+printf "%s\0" "$@" > "$(mktemp "$T/call.XXXXXX")"          # for the real gcloud, later
 case "$*" in
   "billing accounts list"*) printf 'AAAAAA-000000-AAAAAA\tMy Billing Account\n' ;;
   "billing accounts describe"*) echo ILS ;;
@@ -30,6 +28,7 @@ esac
 exit 0
 X
 chmod +x "$dir/gcloud"; export PATH=$dir:$PATH; touch "$dir/bad"; bad=0
+sleep() { :; }; export -f sleep
 check() { if eval "$2"; then echo "ok  $1"; else echo "BAD $1"; bad=1; fi; }
 echo no | bash "$here/setup.sh" > "$dir/out0" 2>&1; check "setup: without yes nothing is made" '! grep -qE "create|enable|deploy|link" "$T/calls"'
 echo yes | bash "$here/setup.sh" > "$dir/out" 2>&1; code=$?
@@ -42,6 +41,13 @@ echo yes | bash "$here/vm.sh" 2 > "$dir/out2" 2>&1; check "vm: made, with its en
 bash "$here/vm.sh" off > "$dir/out3" 2>&1; check "vm off: deleted" 'grep -q "instances delete card" "$T/calls"'
 echo no | bash "$here/remove.sh" > "$dir/out4" 2>&1; check "remove: without yes nothing goes" '! grep -qE "projects delete|unlink" "$T/calls"'
 echo yes | bash "$here/remove.sh" > "$dir/out5" 2>&1; check "remove: alarm, billing and project go" 'grep -q "budgets delete" "$T/calls" && grep -q "projects unlink" "$T/calls" && grep -q "projects delete" "$T/calls"'
-check "gcloud knows every flag" '[ ! -s "$T/bad" ]'
+flags() {     # a wrong word or flag stops gcloud at once; a good command waits for the network that isn't there
+  local words; mapfile -d '' words < "$1"
+  CLOUDSDK_CONFIG=$(mktemp -d -p "$T") CLOUDSDK_AUTH_ACCESS_TOKEN=none CLOUDSDK_PROXY_TYPE=http CLOUDSDK_PROXY_ADDRESS=127.0.0.1 CLOUDSDK_PROXY_PORT=9 \
+    CLOUDSDK_CORE_DISABLE_PROMPTS=1 timeout 6 "$REAL" "${words[@]}" </dev/null 2>&1 | grep -E -A2 'ERROR: \(gcloud[^)]*\) *(unrecognized|Invalid|argument|Exactly|At most|At least|No such)|must be specified' |
+    sed "s|^|${words[*]}: |" >> "$T/bad"
+}
+export -f flags; md5sum "$T"/call.* | sort | awk '!was[$1]++ { print $2 }' | xargs -P 6 -I{} bash -c 'flags {}'
+check "gcloud knows every flag ($(md5sum "$T"/call.* | cut -c1-32 | sort -u | wc -l) different commands)" '[ ! -s "$T/bad" ]'
 [ $bad = 0 ] || { cat "$dir/bad"; tail -n 5 "$dir"/out*; }
 exit $bad

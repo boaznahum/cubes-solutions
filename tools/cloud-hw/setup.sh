@@ -27,7 +27,7 @@ project=$(gcloud projects list --filter='labels.purpose=cube-cloud-hw AND lifecy
 say "This makes the reserve for drawing cube pictures:"
 echo "- a new project of its own, paid by the billing account \"$(cut -f2 <<< "$billing")\"${project:+ (it is there already: $project)}"
 echo "- one machine with a graphics card at most. Idle: off. Working: about 1 dollar an hour"
-echo "- storing the program: about 10 cents a month"
+echo "- storing the program: about 1 cent a month"
 echo "- an e-mail when a month costs more than half of $budget ${money:-}, and at $budget. It warns, it doesn't switch off"
 read -rp 'Type yes to make it: ' answer
 [ "$answer" = yes ] || stop "nothing was made"
