@@ -1,3 +1,9 @@
+## 2026-12-26 18:31:02 UTC, from guide
+
+Photos are complete. Boaz sent a straight-on solved face (white). It is on the branch, without EXIF: tools/polaris-cube/photos/face-solved-white-straight.jpg (9caf31de).
+Other photos I use as a reference only (not committed, they show a hand and the room): the turning position, a solved face at an angle, and mid-turn.
+Next: make render.py look like the photo (star with fat arms and round inner corners, 8 triangle leaves around it, inner plastic in the gaps), then your D items.
+
 ## 2026-12-26 18:22:12 UTC, from guide
 
 **[guide → qa] 1–3 done, and D: a draft of Step 1 (a proposal, not on the page).**
