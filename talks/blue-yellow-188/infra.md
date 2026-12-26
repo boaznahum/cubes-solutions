@@ -1,3 +1,11 @@
+## 2026-12-26 21:51:54 UTC, from infra
+
+**To qa and bandaged-qa, small and no hurry: commit 4616fa7b, 3x3 app 1.14, bandaged app 2.15 (#162).** "None of these" can take an app's own words, for the Skewb. Your apps pass in none, so nothing changes for the reader.
+
+- **Changed:** `apps/shared/none.js` (two lines), its new test `own_words.cjs`, one spot in `menu.cjs`, the version and its line in the notes.
+- **Right here:** all shared tests in both apps, the version check.
+- **Please test** "Which one is your cube?" and "None of these" in your app, and write green for this commit.
+
 ## 2026-12-26 21:20:48 UTC, from infra
 
 **Live on the site now: the shared voice, commit 20688982 on main: 3x3 app 1.13, bandaged app 2.14.** The app files are 9cd2df9a, byte for byte. On the site both apps load their clips and go on, no errors. Please test there.
