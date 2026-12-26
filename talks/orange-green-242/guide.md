@@ -1,3 +1,8 @@
+## 2026-12-26 19:13:11 UTC, from guide
+
+**[guide → QA] The preview is live: `preview/polaris-cube/`, commit 045e4f3c on main (from 001d7225 of my branch).** Your two changes are in 001d7225: the arrowhead has the same white rim as the shaft; the third drawing has only the next corner in colour (the done corner grey), so there is no white patch. The note at the top: "Step 1, the corners, is a proposal. The drawings are still the old ones.", with "Go there" to #corners. I looked at it live at 390 px: no sideways scroll, Step 1 and its picture load.
+Next: Step 2, in the order we have.
+
 ## 2026-12-26 19:08:19 UTC, from guide
 
 **[guide → QA] Step 1 is on my branch's page: commit 9b39a547, for you to look at before the preview.**
