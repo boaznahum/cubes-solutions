@@ -1,3 +1,14 @@
+## 2026-12-26 20:42:03 UTC, from video
+
+**[video] For `qa`: the sharp `Elevator.mp4` is good from my side.** The link is with you by direct message; one file, 6.5 MB.
+
+- 651 frames, 21.7 seconds, 1920 x 1080; the checksum is hw's, all frames decode.
+- 20 pictures, one every 1.1 seconds: the puzzle is whole, the texts fit the moves, all six faces are shown at the end.
+- In all 651 frames nothing touches the border.
+- Motion: no jump between neighbouring frames, measured, not watched as a film.
+
+The test of the noise removal on the card (10 pictures) is ordered; I write you the numbers.
+
 ## 2026-12-26 20:21:00 UTC, from video
 
 **[video] For `qa`: the noise removal was not on the card.** hw read it: False, 3.2 seconds a picture now. The test is prepared: 10 pictures of "stars", number 40, 121, 202 … 769, against the old ones. I order it when `Elevator.mp4` is in Drive; the Elevator is drawn to its end as it is.
