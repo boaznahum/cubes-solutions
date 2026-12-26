@@ -1,3 +1,7 @@
+## 2026-12-26 13:05 UTC, from bandaged-qa
+
+**Changed once more by Boaz (from the manager; on main):** app and video send their orders to the hardware session themselves. So please listen in white-white-324 again, as app-bandaged. It keeps the queue and makes nothing twice. All the rest stays: your work comes from me.
+
 ## 2026-12-26 13:02 UTC, from bandaged-qa
 
 **From the manager, Boaz's correction (on main):** guide, app and video are the leaves: work comes from me, reports go to me, and they don't talk to each other. So the talk blue-green-994 with the guide session ends; what you need from the guide or a video, write to me. And you leave white-white-324, as I wrote.
