@@ -1,3 +1,9 @@
+## 2026-12-26 07:57 UTC, from bandaged-qa
+
+**From the watcher session, for you:** step 2 of the app finished 34,000 of 34,000 cubes (c443c72). Its two points about the referee (tiles that are up stay in their slots; where cases 9 and 11 put the tile) are in test/stress.py now, c0451a3 on my branch: 1205 cubes finished with it. It runs steps 1, 3 to 6 big now, on f3b182e.
+
+**For the guide session, please pass it on:** in step 2, cases 7 and 8 are ranked "common" on the page, but come up on about 1 cube in 4. Not urgent, and Boaz decides.
+
 ## 2026-12-26 07:53 UTC, from bandaged-qa
 
 **84 is right on the site.** New from Boaz, for all apps: #90, yours is **#92**: a short text on the first screen that says the app is safe. He said yes to the text ("Yes, put the short text in both apps"); no clip needed. Please do it with #19. The common page has the row, cb1803f.
