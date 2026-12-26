@@ -516,6 +516,124 @@ def check_star_face(n=2000, seed=2):
     return same
 
 
+# ---- Step 1, the corners: a draft for the QA (2026-12-26), not on the page yet ----------------------------
+# Like Step 1 of the Skewb page, but a corner is twisted by hand (in the turning position it turns on its own),
+# so the Skewb's two twisting sequences are not needed. Hold: the white corners go at the bottom. Each one goes
+# in at the bottom front right. Right down = URF', Right up = URF. White is the B colour of Boaz's puzzle.
+WHITE = "B"
+
+
+def turn_left(s):
+    """Turn the whole puzzle a quarter, top stays on top: the right face comes to the front."""
+    return whole(s, lambda v: (-v[2], v[1], v[0]))                     # R -> F, F -> L
+
+
+def whole(s, rot_fn):
+    """Turn the whole puzzle so that corner place rot_fn(p) gets what was at p (any rotation of vectors)."""
+    return {(k[0], rot_fn(k[1]), rot_fn(k[2])) if k[0] == "leaf" else (rot_fn(k[0]), rot_fn(k[1])): v
+            for k, v in s.items()}
+
+
+def piece_at(s, p):
+    return s[(p, faces_of(p)[0])].split()[1].split(".")[0]           # e.g. "URF": the corner's home name
+
+
+def shows(s, p, f):
+    return s[(p, f)].split(".")[1]                                      # the colour the corner shows on face f
+
+
+DRF, DLF, ULF, URB, DLB = (corner(n) for n in ("DRF", "DLF", "ULF", "URB", "DLB"))
+DOWN, FRONT = AXIS["D"], AXIS["F"]
+
+
+def white_down(s, log):
+    """Twist the corner at the bottom front right by hand until white faces down."""
+    for _ in range(3):
+        if shows(s, DRF, DOWN) == WHITE:
+            return s
+        s = run("drf", s)
+        log.append("drf")
+    raise AssertionError("no white on this corner")
+
+
+def step1(s, log):
+    # the first corner: hold the puzzle so that a white corner is at the bottom front right
+    for a in ROTATIONS:
+        t = whole(s, a)
+        if WHITE in piece_at(t, DRF):
+            s = t
+            break
+    s = white_down(s, log)
+    for k in range(3):                                                  # the next three corners
+        s = turn_left(s)
+        log.append("turn left")
+        want = {WHITE, shows(s, DLF, FRONT)}
+        where = [p for p in CORNERS if want <= set(piece_at(s, p)) and p != DLF]
+        assert len(where) == 1
+        p = where[0]
+        if p == DLB:                                                    # second corner only
+            assert k == 0
+            s = whole(run("URF", whole(s, HALF_ROUND)), HALF_ROUND)
+            log += ["half round", "Right up", "half round"]
+            p = [q for q in CORNERS if want <= set(piece_at(s, q)) and q != DLF][0]
+        if p == ULF:
+            s = run("URF'", s)
+            log.append("Right down")
+        elif p == URB:
+            s = run("URF", s)
+            log.append("Right up")
+        else:
+            assert p == DRF, cname(p)
+        s = white_down(s, log)
+    return s
+
+
+HALF_ROUND = lambda v: (-v[0], v[1], -v[2])                             # noqa: E731
+
+
+def _rotations():
+    out, seen = [], set()
+    gens = [lambda v: (-v[2], v[1], v[0]), lambda v: (v[0], -v[2], v[1])]
+    frontier = [lambda v: v]
+    while frontier:
+        f = frontier.pop()
+        key = tuple(f(c) for c in CORNERS)
+        if key in seen:
+            continue
+        seen.add(key)
+        out.append(f)
+        frontier += [(lambda f, g: (lambda v: g(f(v))))(f, g) for g in gens]
+    assert len(out) == 24
+    return out
+
+
+ROTATIONS = _rotations()
+
+
+def corners_placed(s):
+    """All 8 corners in their places relative to each other (each may be turned where it sits)."""
+    return any(all(piece_at(whole(s, a), p) == cname(p) for p in CORNERS) for a in ROTATIONS)
+
+
+def check_step1_draft(n=2000, seed=3):
+    import random
+    rng = random.Random(seed)
+    lens = []
+    for _ in range(n):
+        s = START
+        for _ in range(40):
+            s = run(cname(rng.choice(CORNERS)) + rng.choice(("", "'")), s)
+            if rng.random() < 0.3:
+                s = run(cname(rng.choice(CORNERS)).lower() + rng.choice(("", "'")), s)
+        s = whole(s, rng.choice(ROTATIONS))
+        log = []
+        s = step1(s, log)
+        assert all(WHITE == shows(s, p, DOWN) for p in CORNERS if p[1] < 0)   # the 4 white corners, white down
+        assert corners_placed(s)                                             # and so all 8 are in place
+        lens.append(sum(m.startswith("Right") for m in log))
+    return max(lens)
+
+
 def main():
     assert len(START) == 8 * 3 + 6 + 24
     names = [cname(p) for p in CORNERS]
@@ -570,6 +688,10 @@ def main():
     same = check_star_face()
     print(f"ok  a star's face: the 4 corners around a face have exactly one colour in common, that face's, however")
     print(f"    they are turned where they sit (2000 random twists of the corners; all 4 showed it on {same} of 12000 faces)")
+    most = check_step1_draft()
+    print(f"ok  Step 1 draft: hold a white corner at the bottom front right, twist white down by hand; then 3 times:")
+    print(f"    turn left, find the corner, bring it down (Right down / Right up), twist by hand. All 8 corners in place,")
+    print(f"    2000 scrambles with twists, at most {most} Right turns")
     print("ok  corners: Step 1 of the Skewb page (white star at the bottom) puts all 8 corners in place, 2000 scrambles with twists")
 
 
