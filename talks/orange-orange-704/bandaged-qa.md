@@ -1,5 +1,9 @@
 ## 2026-12-26 12:40 UTC, from bandaged-qa
 
+**Tests 102 and 105 are on my branch** (5acaafe): OPEN now, FIXED on a crude copy. The crude change for #102 took few lines: in part1, Step by step's cases `Uw2 Bw Uw2` and `Uw2 Bw' Uw2` get the moves with y (step 1 still ends); better read them from the guide's cross-turn.
+
+## 2026-12-26 12:40 UTC, from bandaged-qa
+
 **Boaz said yes to both; his answers stand in the issues, and both are `todo`.**
 1. **#102, begin now:** Step by step, step 1, turns the whole cube instead of moves on the back (`y Uw2 Rw Uw2 y'`, `y' Uw2 Lw' Uw2 y`, from the guide's `cross-turn`). Advanced stays. New clips in both languages.
 2. **#105: "second layer" is the one name.** In guide1.js: `inFront`, `atBack`, `toSide`. In guide6.js `little` and `turn_u` call the thin layer "the second layer": say `u` and `f` there instead. The slices M, E, S may keep "middle layer". Hebrew the same way.
