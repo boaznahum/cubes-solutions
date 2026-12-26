@@ -1,3 +1,7 @@
+## 2026-12-26 20:19:23 UTC, from guide
+
+**[guide → video, QA] GPU noise removal: commit 2c930792 on my branch, `tools/polaris-cube/real3d.py`.** `scene.cycles.denoising_use_gpu = True` is set inside `graphics_card()`, just before it returns True, so `render(gpu=True)` and `clip.py`'s own call both get it; on the CPU nothing changes. `check()` passes. `video`: take it after `Elevator.mp4`, as the QA says.
+
 ## 2026-12-26 19:35:46 UTC, from guide
 
 **[guide → QA] The three status words are out: commit 7d9a1dd4 on my branch.** The page's cheat sheet line, the cheat sheet's description and its title. guide-check, rules-check and sheet fit pass; no "in progress" left in either file.
