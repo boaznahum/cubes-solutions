@@ -57,8 +57,16 @@ function look(steps, way) {
     if (!same(c.colours, s.after.colours)) wrong('the end of a step');
     if (!i && s.stage === 'start' && !s.end && s.acts.findIndex(a => a.show) !== 1) wrong('the first page must move by itself, after one sentence');
     if (s.turn.length && !s.acts.some(a => a.arrows)) wrong('a turn without an arrow');
-    const m = matters(s); if (m) for (const o of s.marks.filter(x => x.colour === 'orange')) if (!m(s.after.piece(o.at))) wrong(`an orange piece is grey: ${s.title}`);
+    const m = matters(s); if (m) for (const o of s.marks.filter(x => x.colour === 'orange' && !x.along)) if (!m(s.after.piece(o.at))) wrong(`an orange piece is grey: ${s.title}`);
   });
+  // the star algorithm: orange are, on each of its pages, the centres that it really moves, and no other piece
+  let row = []; for (const s of steps) if (['top', 'sides'].includes(s.stage) && / of 3$/.test(s.sum || '')) {
+    row.push(s); const next = steps[steps.indexOf(s) + 1]; if (s.sum[0] !== '3' || next && next.sum === s.sum) continue;
+    const was = row[0].cube.copy().turn('y2'), moved = 'UDFBRL'.split('').filter(f => was.piece(f) !== s.after.piece(f)).map(f => s.after.piece(f)).sort(); if (moved.length !== 3) wrong('the star algorithm moves ' + moved.length + ' centres');
+    for (const r of row) if (!same(r.marks.filter(m => m.colour === 'orange').map(m => r.after.piece(m.at)).sort(), moved)) wrong('another outline than the three centres: ' + r.title);
+    row = [];
+  }
+  if (row.length) wrong('a star algorithm without its end');
   // the centres' arrows: what the star algorithm does, named as it is held at the start
   steps.forEach((s, i) => { if (s.acts.some(a => a.arrows && a.arrows[0][0] === 'centre')) { const e = steps[i].cube.copy().turn("R' L R L' y2 R' L R L' y2"); for (const [x, y] of ['BU', 'UF', 'FB']) if (e.see(y, y) !== s.cube.see(x, x)) wrong('the star does something else'); } });
 }

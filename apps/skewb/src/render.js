@@ -92,7 +92,7 @@ const POSE = Object.fromEntries(CELLS.map(id => {
   if (dot(cross(n, u), v) < 0) [u, v] = [v, u];
   return [id, [n, u, v]];
 }));
-const ONE = [1, 0, 0, 0, 1, 0, 0, 0, 1], matrix = id => POSE[id].flat(), inside = id => [POSE[id][0].map(v => -v), ...POSE[id].slice(1)].flat();
+const ONE = [1, 0, 0, 0, 1, 0, 0, 0, 1], matrix = id => POSE[id].flat(), smaller = (m, id) => m.map((v, i) => (AXIS[id[0]][i % 3] ? v : v * .82)), inside = id => [POSE[id][0].map(v => -v), ...POSE[id].slice(1)].flat();
 const HIDDEN = ['L', 'B', 'D'];
 
 let shared = null;
@@ -141,7 +141,7 @@ export function solid(S, shown, marks, t) {
   S.look(CAM);
   for (const at of [...CORNERS, ...FACES]) { const id = at.length === 1 ? at : at[0] + at; for (const m of ['Core', 'Body']) S.put(kind(id) + m, LIN.body, { spin: matrix(id), turn: turnOf(id) }); }
   for (const id of CELLS) S.put(kind(id), LIN[shown(id)], { spin: matrix(id), turn: turnOf(id) });
-  for (const m of marks) for (const id of m.ids) if (t || !HIDDEN.includes(id[0])) S.put(kind(id) + 'Frame', LIN[m.colour], { spin: matrix(id), turn: m.still ? ONE : turnOf(id), alpha: m.alpha ?? 1, plain: 1 });
+  for (const m of marks) for (const id of m.ids) if (t || !HIDDEN.includes(id[0])) S.put(kind(id) + 'Frame', LIN[m.colour], { spin: m.inner ? smaller(matrix(id), id) : matrix(id), turn: m.still ? ONE : turnOf(id), alpha: m.alpha ?? 1, plain: 1 });
 }
 /** The three hidden faces float beside the Skewb, seen from inside, as if through it. */
 export function floating(S, shown, marks) {
