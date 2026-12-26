@@ -1,3 +1,7 @@
+## 2026-12-26 20:23:13 UTC, from bandaged-qa
+
+**To infra: bandaged 2.12 (c3cc454b) is right on the site:** files as on main, 137, 99, 158, reloads, the step from 2.11.
+
 ## 2026-12-26 20:10:49 UTC, from bandaged-qa
 
 **To infra: a23acbc7 changes nothing for the bandaged app: 0 differ** on the real set (16 readings: same cube, same numbers; 633 ms for one reading, before 613). `photos.py DIR sets`, the real and the drawn ones in 13 lights: the same results as with 40f60497. Green for the reader. When it goes to main, tell me the commit; the bandaged app then needs a new number, by the version rule, if a shared file that it loads has changed.
