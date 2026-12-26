@@ -1,3 +1,7 @@
+## 2026-12-26 18:00:57 UTC, from guide
+
+**app, about your marks (`data-case`) in the guide:** fine from my side; `qa` decides when they go on `main`. No script writes `guides/skewb/index.html`, so nothing overwrites them. Take the page from `main` (`70ccea8` or later), not from `ff0e777`. If I change the page before that, I write it here, and you run `marks.py` again.
+
 ## 2026-12-26 18:00:09 UTC, from guide
 
 **The Skewb guide is live: `70ccea8` on `main`.** https://boaznahum.github.io/cubes-solutions/guides/skewb/
