@@ -26,4 +26,5 @@ A web page: a scrambled or a ready Skewb, then it guides to the solved one with 
 | `node test/script.mjs 1500`, `node test/hebrew.mjs` | both ways, every sentence is said; every text has its Hebrew |
 | `node build/bank.mjs check` | the ready Skewbs use every case |
 | `node test/buttons.cjs [390 760]` | ⏮ ⏭, a reload, a lost picture, Advanced, "I'm lost", My Skewbs, in a browser |
+| `node test/preview_look.cjs OUTDIR` | the copy that `build/preview.py` makes starts and guides |
 | `node test/page_look.cjs OUTDIR [390 760] [he]` | the whole app in a browser, with pictures. Needs `NODE_PATH=$(npm root -g)` |
