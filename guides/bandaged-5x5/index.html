@@ -11,13 +11,14 @@
 </head>
 <body>
 <main>
-  <div class="crumb"><a href="../">← All puzzles</a><a class="print-btn" href="cheat-sheet.html">Cheat sheet</a></div>
+  <div class="crumb"><a href="../">← All puzzles</a><a class="print-btn" href="cheat-sheet-bw.html">B&amp;W cheat</a><a class="print-btn" href="cheat-sheet.html">Cheat sheet</a></div>
   <h1>Bandaged 5x5: How to Solve It</h1>
   <p class="credit"><strong>Credit.</strong> Steps 1 and 5 are the <a href="../beginner-3x3/">3x3 beginner guide</a> on this site, done with two-layer turns. The solved layout is from the maker's picture of the solved puzzle (Calvin's Puzzle 5x5x5 Bandage Cube B455). The idea of a bandaged cube (pieces joined so some turns are blocked) is described on the Rubik's wiki <a href="https://rubiks.fandom.com/wiki/Bandaged_Cube">Bandaged Cube</a> page. No guide for this puzzle was found, so the method was worked out with <a href="https://claude.ai/code">Claude Code</a> (December 2026).</p>
   <p class="lead"><strong>Goal: every face one colour.</strong> See the cube as a big 3x3. Solve its yellow layer, bring the long tiles up, put each long tile on its own face, and fill the yellow face: the yellow side is done. Then finish the 3x3, then the small pieces.</p>
   <p class="note"><strong>New (21 December 2026):</strong> the yellow side is finished first. The long tiles go home (step 3, with a new move that does two swaps at once) and the yellow centres are filled (step 4, was 5a) before the 3x3 is finished (step 5). The same moves; the small pieces are now step 6.</p>
   <figure style="max-width:300px"><img src="img/solved.svg?v=1222r" alt="The puzzle solved, seen from the front, right and above: yellow top, blue front, red right. On each side face the top two rows are five upright long tiles, outlined in orange."><figcaption>Solved. On each side face the top two rows are five long tiles (orange outline).</figcaption></figure>
 
+  <p id="app" class="note"><strong><a href="../../apps/bandaged-5x5-step2/">Your own cube, step by step: open the app</a></strong><br>The app does all six steps, also from a full scramble. Add six photos of your cube, or choose a ready one. The app follows the steps below, one move at a time, with voice and pictures. The photos stay on your phone.</p>
   <nav class="toc-box" id="contents" aria-labelledby="contents-title">
   <h2 id="contents-title">Contents</h2>
   <ol class="toc">
@@ -59,6 +60,7 @@
 
   <h2 id="cheat-sheet">Cheat sheet</h2>
   <p>Every step's pictures and moves, to print (4 pages): <a href="cheat-sheet.html"><strong>open the cheat sheet</strong></a>, then print it from your browser.</p>
+  <p>Smallest, two pages, for a black-and-white printer: <a href="cheat-sheet-bw.html"><strong>black-and-white cheat sheet</strong></a>. All the steps; steps 1 and 5 are one line each, because they are done like a 3x3. Letters stand for the colours, and grey pieces don't matter.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h2 id="puzzle">The puzzle</h2>
@@ -134,7 +136,7 @@
   <p><strong>Then solve the first layer like a 3x3:</strong></p>
   <ol>
     <li>Do the <a href="../beginner-3x3/">3x3 beginner guide</a>'s steps 1 and 2 (cross, corners), with <strong>yellow where it says white</strong>.</li>
-    <li><strong>Every letter gets a w:</strong> <code>Rw</code> for <code>R</code>, <code>Uw</code> for <code>U</code>, and so on. That is, grab the face <strong>and the layer next to it</strong>, and turn them together. The long tiles never block these turns. A middle-layer turn (<code>E</code>) and a whole-cube turn (<code>y</code>) stay as they are (<code>y</code>: the whole cube turned like <code>U</code>, round the yellow–white axis; the right face comes to the front).</li>
+    <li><strong>Every letter gets a w:</strong> <code>Rw</code> for <code>R</code>, <code>Uw</code> for <code>U</code>, and so on. That is, grab the face <strong>and the layer next to it</strong>, and turn them together. The long tiles never block these turns. A whole-cube turn (<code>y</code>) stays as it is (<code>y</code>: the whole cube turned like <code>U</code>, round the yellow–white axis; the right face comes to the front).</li>
     <li>Look only at the 9 tiles per face. Ignore the rest.</li>
     <li>End with yellow on top.</li>
   </ol>
@@ -143,6 +145,7 @@
   <h2 id="step2">Step 2: the long tiles up</h2>
   <p><strong>Goal: the 8 edge-half long tiles up, next to yellow, on any face.</strong> Starts from step 1.</p>
   <p id="step2-video-note" class="note"><strong>Did you come from the video?</strong> Step 2 was improved after the video was made: the marks in the pictures and some texts are new. Where they differ, follow this page.</p>
+  <p id="step2-app" class="note"><strong><a href="../../apps/bandaged-5x5-step2/">This step on your own cube: open the app</a></strong></p>
   <ul>
     <li><strong>Matters:</strong> each of the 8 tiles upright in the top two rows of a side face, left or right of the centre; the yellow layer still solved.</li>
     <li><strong>Doesn't matter:</strong> which face each tile is on (step 3 sorts them); everything else.</li>
@@ -155,7 +158,7 @@
   <div class="s2-loop"><p><strong>1. Colour:</strong> <strong class="s2-w s2-green">green</strong>, then <strong class="s2-w s2-blue">blue</strong>, then <strong class="s2-w s2-grey">grey</strong>. Look only at the cases of this colour.</p>
   <div class="s2-loop"><p><strong>2. Side:</strong> hold one side in front. Four sides: <code>y</code> turns the whole cube to the next one (like <code>U</code>, round the yellow–white axis: the right face comes to the front).</p>
   <div class="s2-loop"><p><strong>3. <code>Dw</code>:</strong> keep that side in front and turn the bottom two layers. Four positions.</p>
-  <div class="s2-loop"><p><strong>4. Source:</strong> every long tile that is down and shows in front. Go through its cases from the top, and take the first that fits. For each case, check:</p>
+  <div class="s2-loop"><p><strong>4. Source:</strong> every long tile that is not in place yet, at the top or at the bottom, and shows in front. Go through its cases from the top, and take the first that fits. For each case, check:</p>
   <ul>
     <li>Is the <strong class="s2-cy">cyan</strong> slot free?</li>
     <li>Is the <strong class="s2-pu">purple</strong> slot free? (In case 10 a tile stands there.)</li>
@@ -277,10 +280,10 @@
 
   <section class="s2-case s2-blue">
   <h4 id="step2-p9" data-colour="blue"><span class="s2-n">9</span> Standing <span class="s2-rank">sometimes</span></h4>
-  <p>The tile stands in the bottom two rows of the front.<br><strong>Changes:</strong> the orange tile turns and lies flat on white. Some other tiles that are down move too.<br><strong>Stays:</strong> every tile that is up.<br><strong>Check:</strong> nothing.<br><strong>Next:</strong> start again with green. Most often the orange tile goes up, now flat on white. If it can't, look at the other tiles.</p>
+  <p>The tile stands in the bottom two rows of the front.<br><strong>Changes:</strong> the orange tile turns and lies flat on white. Some other tiles that are not in place yet move too.<br><strong>Stays:</strong> every tile that is up.<br><strong>Check:</strong> nothing.<br><strong>Next:</strong> start again with green. Most often the orange tile goes up, now flat on white. If it can't, look at the other tiles.</p>
   <div class="grid2">
-    <figure><img src="img/s2l-9-s2-turn-standing-R.svg?v=1224a" data-tile="F52 F42" data-red="" data-moves="Lw2 Dw2 Lw Dw2 Lw2" alt="Case 9: standing. The cube from the front and right; hidden faces float next to it. Orange outline: the tile. Lw2 Dw2 Lw Dw2 Lw2. After: the cube, small."><figcaption>Moves: <code data-alg="s2-turn-standing-R:cc5f4abd">Lw2 Dw2 Lw Dw2 Lw2</code></figcaption></figure>
-    <figure><img src="img/s2l-9-s2-turn-standing-L.svg?v=1224a" data-tile="F54 F44" data-red="" data-moves="Rw2 Dw2 Rw&#x27; Dw2 Rw2" alt="Case 9, mirror: standing. The cube from the front and right; hidden faces float next to it. Orange outline: the tile. Rw2 Dw2 Rw&#x27; Dw2 Rw2. After: the cube, small."><figcaption>Mirror: <code data-alg="s2-turn-standing-L:0f359658">Rw2 Dw2 Rw&#x27; Dw2 Rw2</code></figcaption></figure>
+    <figure><img src="img/s2l-9-s2-turn-standing-R.svg?v=1224a" data-tile="F52 F42" data-red="" data-moves="Lw2 Dw2 Lw Dw2 Lw2" alt="Case 9: standing. The cube from the front and right; hidden faces float next to it. Orange outline: the tile. Lw2 Dw2 Lw Dw2 Lw2. After: the cube, small."><figcaption>Moves: <code data-alg="s2-turn-standing-R:a8dcee9a">Lw2 Dw2 Lw Dw2 Lw2</code></figcaption></figure>
+    <figure><img src="img/s2l-9-s2-turn-standing-L.svg?v=1224a" data-tile="F54 F44" data-red="" data-moves="Rw2 Dw2 Rw&#x27; Dw2 Rw2" alt="Case 9, mirror: standing. The cube from the front and right; hidden faces float next to it. Orange outline: the tile. Rw2 Dw2 Rw&#x27; Dw2 Rw2. After: the cube, small."><figcaption>Mirror: <code data-alg="s2-turn-standing-L:4b1c9269">Rw2 Dw2 Rw&#x27; Dw2 Rw2</code></figcaption></figure>
   </div>
   </section>
   <p class="back"><a href="#step2-recipe">Moves done? Start again with green ↑</a> · <a href="#contents">↑ Contents</a></p>
@@ -300,10 +303,10 @@
 
   <section class="s2-case s2-grey">
   <h4 id="step2-p11" data-colour="grey"><span class="s2-n">11</span> Lying across <span class="s2-rank">very rare</span></h4>
-  <p>The tile lies across the front, in the second row from the bottom, at one edge.<br><strong>Changes:</strong> the orange tile turns and lies flat on white. Some other tiles that are down move too.<br><strong>Stays:</strong> every tile that is up.<br><strong>Check:</strong> nothing.<br><strong>Next:</strong> the orange tile goes up with <a href='#step2-p3'>case 3</a>, <a href='#step2-p4'>4</a> or <a href='#step2-p5'>5</a>. Look for it, flat on white: turn <code>Dw</code>, then try the next side.</p>
+  <p>The tile lies across the front, in the second row from the bottom, at one edge.<br><strong>Changes:</strong> the orange tile turns and lies flat on white. Some other tiles that are not in place yet move too.<br><strong>Stays:</strong> every tile that is up.<br><strong>Check:</strong> nothing.<br><strong>Next:</strong> the orange tile goes up with <a href='#step2-p3'>case 3</a>, <a href='#step2-p4'>4</a> or <a href='#step2-p5'>5</a>. Look for it, flat on white: turn <code>Dw</code>, then try the next side.</p>
   <div class="grid2">
-    <figure><img src="img/s2l-11-s2-turn-lying-R.svg?v=1224a" data-tile="F41 F42" data-red="" data-moves="Lw2 Dw2 Lw Dw2 Lw2" alt="Case 11: lying across. The cube from the front and right; hidden faces float next to it. Orange outline: the tile. Lw2 Dw2 Lw Dw2 Lw2. After: the cube, small."><figcaption>Moves: <code data-alg="s2-turn-lying-R:ad6ff278">Lw2 Dw2 Lw Dw2 Lw2</code></figcaption></figure>
-    <figure><img src="img/s2l-11-s2-turn-lying-L.svg?v=1224a" data-tile="F45 F44" data-red="" data-moves="Rw2 Dw2 Rw&#x27; Dw2 Rw2" alt="Case 11, mirror: lying across. The cube from the front and right; hidden faces float next to it. Orange outline: the tile. Rw2 Dw2 Rw&#x27; Dw2 Rw2. After: the cube, small."><figcaption>Mirror: <code data-alg="s2-turn-lying-L:8a20104a">Rw2 Dw2 Rw&#x27; Dw2 Rw2</code></figcaption></figure>
+    <figure><img src="img/s2l-11-s2-turn-lying-R.svg?v=1224a" data-tile="F41 F42" data-red="" data-moves="Lw2 Dw2 Lw Dw2 Lw2" alt="Case 11: lying across. The cube from the front and right; hidden faces float next to it. Orange outline: the tile. Lw2 Dw2 Lw Dw2 Lw2. After: the cube, small."><figcaption>Moves: <code data-alg="s2-turn-lying-R:4e49d193">Lw2 Dw2 Lw Dw2 Lw2</code></figcaption></figure>
+    <figure><img src="img/s2l-11-s2-turn-lying-L.svg?v=1224a" data-tile="F45 F44" data-red="" data-moves="Rw2 Dw2 Rw&#x27; Dw2 Rw2" alt="Case 11, mirror: lying across. The cube from the front and right; hidden faces float next to it. Orange outline: the tile. Rw2 Dw2 Rw&#x27; Dw2 Rw2. After: the cube, small."><figcaption>Mirror: <code data-alg="s2-turn-lying-L:0c13e919">Rw2 Dw2 Rw&#x27; Dw2 Rw2</code></figcaption></figure>
   </div>
   </section>
   <p class="back"><a href="#step2-recipe">Moves done? Start again with green ↑</a> · <a href="#contents">↑ Contents</a></p>
@@ -363,7 +366,7 @@
     <li>Repeat until the top is all yellow. Then turn <code>Uw</code> until the yellow layer lines up with the side centres.</li>
   </ol>
   <p>After a <code>Uw</code> turn the sides don't line up; that's fine. Each sequence moves only its 3 small pieces, so the yellow layer and the long tiles stay home; the unfinished 3x3 below is never in the way, also after a <code>Uw</code> turn.</p>
-  <p>Four cases to remember: an X-centre and a T-centre on the front, and one of each on white.</p>
+  <p>Four cases to remember: an X-centre and a T-centre on the front, and one of each on white. <code>M</code> = the middle layer, turned like <code>L</code>.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <div class="grid2">
     <figure><img src="img/s5a-x-row4-R.svg?v=1222r" alt="Seen from the front and right; the front is the left half, marked front. Before: a yellow X-centre in row 4 of the front, right of centre; an orange arrow takes it to the top X-centre nearest the front-right corner, which is not yellow. D' r D f' D' r' D f. After: that spot is yellow."><figcaption>X-centre in row 4 of the front, right of centre: <code data-alg="s4-x-row4-R:96f6eab8">D' r D f' D' r' D f</code></figcaption></figure>
@@ -374,7 +377,9 @@
     <figure><img src="img/s5a-x-white.svg?v=1223c" alt="Seen from the front and right; the front is the left half, marked front. Before: a yellow X-centre on white, nearest the front-left corner (the bottom face floats under the cube); an orange arrow takes it to the top X-centre nearest the front-right corner, which is not yellow. f2 Dw' r Dw f2 Dw' r' Dw. After: that spot is yellow."><figcaption>X-centre on white, nearest the front-left corner: <code data-alg="s4-x-white:e9143922">f2 Dw' r Dw f2 Dw' r' Dw</code></figcaption></figure>
     <figure><img src="img/s5a-t-white.svg?v=1223c" alt="Seen from the front and right; the front is the left half, marked front. Before: a yellow T-centre on white, next to the front edge (the bottom face floats under the cube); an orange arrow takes it to the top T-centre next to the front edge, which is not yellow. D2 Lw2 f2 Lw2 D2 Lw2 f2 Lw2. After: that spot is yellow."><figcaption>T-centre on white, next to the front edge: <code data-alg="s4-t-white:1abd126c">D2 Lw2 f2 Lw2 D2 Lw2 f2 Lw2</code></figcaption></figure>
   </div>
-  <p><strong>Elsewhere on the front:</strong> turn the front to bring the piece to a case's spot, do that case, then turn the front back. Turn the case's <code>f</code> the same way as the front: then its last <code>f</code> and the turn back go together, as one <code>Fw</code>.</p>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+  <p><strong>Elsewhere on the front:</strong> turn the front to bring the piece to a case's spot, do that case, then turn the front back. Turn the case's <code>f</code> the same way as the front: then its last <code>f</code> and the turn back go together, as one <code>Fw</code>. <code>M</code> = the middle layer, turned like <code>L</code>.</p>
+  <p class="note" style="color:inherit"><strong>One quarter turn, never <code>F2</code>.</strong> <code>F2</code> puts the front's long tiles at the bottom, and they block <code>D</code>. A T-centre in row 3, left: <code>F'</code> takes it straight to row 4, middle; <code>F2</code> only takes it to row 3, right.</p>
   <ul>
     <li>X-centre in row 4, left (<code>F'</code> takes it to row 4, right): <code data-alg="s4-x-row4-L:0863c7d9">F' D' r D f' D' r' D Fw</code></li>
     <li>T-centre in row 3, right (<code>F</code> takes it to row 4, middle): <code data-alg="s4-t-row3-R:31e7545d">F D M' D' f D M D' Fw'</code></li>
@@ -403,7 +408,7 @@
   <ol>
     <li><strong>Turn the cube over</strong> like a steering wheel: yellow at the bottom, white on top. The long tiles are now at the bottom too.</li>
     <li>Do the <a href="../beginner-3x3/">3x3 beginner guide</a>'s steps 3 to 6 (middle layer, top cross, top corners), with <strong>white where it says yellow</strong>.</li>
-    <li><strong>Every letter gets a w</strong>, as in step 1. Only <code>E</code> (the middle layer) and <code>y</code> stay as they are (<code>y</code>: the whole cube turned like <code>U</code>, round the yellow–white axis; the right face comes to the front). The sequences, ready to use, are below.</li>
+    <li><strong>Every letter gets a w</strong>, as in step 1. Only <code>y</code> stays as it is (<code>y</code>: the whole cube turned like <code>U</code>, round the yellow–white axis; the right face comes to the front). The sequences, ready to use, are below.</li>
     <li>Each 3x3 layer is two rows thick, except the middle one. Ignore the colours of the inner row (the one next to the middle); it always turns with its outer row.</li>
     <li><strong>Stay turned over</strong> (yellow at the bottom): step 6 starts there.</li>
   </ol>

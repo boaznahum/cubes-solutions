@@ -23,7 +23,7 @@
   }
 </style>
 </head>
-<body class="cheat">
+<body class="cheat phone-fit">
 <main>
   <div class="crumb"><a href="./">← 3x3 beginner's method guide</a><button type="button" class="print-btn" onclick="window.print()">Print</button></div>
   <h1>3x3 beginner's method cheat sheet</h1>
@@ -32,26 +32,28 @@
     <section class="cheat-card">
       <h2>Hold it and the moves</h2>
       <p><code>U D R L F B</code>: turn that face 90° clockwise, looking straight at it. <code>'</code> the other way, <code>2</code> half a turn.</p>
-      <p><code>E</code>: the middle layer, turned like <code>D</code>. <code>y</code>: the whole cube like <code>U</code> (right face to the front). <code>x2</code>: turn the cube over.</p>
+      <p><code>y</code>: the whole cube like <code>U</code> (right face to the front). <code>x2</code>: turn the cube over.</p>
     </section>
 
     <section class="cheat-card">
       <h2>Step 1: white cross</h2>
       <p><strong>Goal:</strong> white cross on top, side colours matching the centres.</p>
-      <p>Per edge: <code>y</code> so its side colour's centre is in front.</p>
-      <p><strong>On top, wrong:</strong> turn that face once. <strong>Middle layer:</strong> <code>E</code> it to the front, <code>F</code> / <code>F'</code>, <code>E</code> back. <strong>Bottom:</strong> <code>D</code> until under its place, then:</p>
-      <div class="cyc">
-        <figure><img src="img/cheat-cross-middle-1.svg?v=1222a" alt="White-blue edge in the middle layer, front right. After F it is at the bottom front"></figure>
-        <figure><img src="img/cheat-cross-middle-2.svg?v=1222a" alt="White-blue edge in the middle layer, front left. After F' it is at the bottom front"></figure>
-        <figure><img src="img/cheat-cross-bottom-1.svg?v=1222a" alt="White-blue edge at the bottom front, white down. After F2 it is in place on top"></figure>
-        <figure><img src="img/cheat-cross-bottom-2.svg?v=1222a" alt="White-blue edge at the bottom front, white facing front. After F' R' D' R F2 it is in place on top"></figure>
+      <p>Per edge: <code>y</code> so its side colour's centre is in front. Left side: the mirror.</p>
+      <p><strong>Front right, white on the side:</strong> <code>F'</code>. <strong>Bottom:</strong> <code>D</code> until under its place; white down: <code>F2</code>. <strong>On top, wrong:</strong> <code>U</code> until on the right, <code>R'</code>, top back.</p>
+      <div class="cyc three">
+        <figure><img src="img/cheat-cross-front-1.svg?v=1225a" alt="White-blue edge at the front right, white in front. After U' R U it is in place on top"></figure>
+        <figure><img src="img/cheat-cross-back-1.svg?v=1225a" alt="White-blue edge at the back right, white at the back. After U' R' U it is in place on top"></figure>
+        <figure><img src="img/cheat-cross-back-2.svg?v=1225a" alt="White-blue edge at the back right, white on the side. After U2 B U2 it is in place on top"></figure>
+        <figure><img src="img/cheat-cross-bottom-2.svg?v=1225a" alt="White-blue edge at the bottom front, white in front. After F' U' R U it is in place on top"></figure>
+        <figure><img src="img/cheat-cross-top-1.svg?v=1225a" alt="White-blue edge on top at the back. After U R' U' it is at the front right, white in front"></figure>
+        <figure><img src="img/cheat-cross-top-2.svg?v=1225a" alt="White-blue edge in its place but flipped. After U' R' U F' it is right"></figure>
       </div>
     </section>
 
     <section class="cheat-card">
       <h2>Step 2: white corners</h2>
       <p><strong>Goal:</strong> white layer on top, each side's top row one colour.</p>
-      <p>Per corner: <code>y</code> so its place is top front right. <strong>Top, wrong:</strong> take it down: <code>R' D' R</code> (front right), <code>B' D' B</code> (back right), <code>B D' B'</code> (back left), <code>F' D' F</code> (front left). <strong>Bottom:</strong> <code>D</code> until below its place.</p>
+      <p>Per corner: <code>y</code> so its place is top front right. <strong>Top, wrong:</strong> <code>y</code> until the corner is top front right, <code>R' D' R</code>, then its place back there. <strong>Bottom:</strong> <code>D</code> until below its place.</p>
       <div class="cyc">
         <figure><img src="img/cheat-corners-1.svg?v=1222a" alt="Corner below its place, white facing front. After D' R' D R it is in place"></figure>
         <figure><img src="img/cheat-corners-2.svg?v=1222a" alt="Corner below its place, white facing right. After D F D' F' it is in place"></figure>
@@ -93,12 +95,12 @@
     <section class="cheat-card">
       <h2>Step 5: corners to places</h2>
       <p><strong>Goal:</strong> each top corner between its three centres (may be turned).</p>
-      <p><code>y</code> so a corner in place is front right. Others go anticlockwise / clockwise:</p>
+      <p><code>y</code> so a corner in place is front right. Then <code>U R U' L' U R' U' L</code>. Not all in place? Once more.</p>
       <div class="cyc small">
-        <figure><img src="img/cheat-cycle-1.svg?v=1222a" alt="Three corners go anticlockwise, front right stays: U R U' L' U R' U' L"></figure>
-        <figure><img src="img/cheat-cycle-2.svg?v=1222a" alt="Three corners go clockwise, front right stays: L' U R U' L U R' U'"></figure>
+        <figure><img src="img/cheat-cycle-1.svg?v=1225b" alt="Three corners go anticlockwise, front right stays: U R U' L' U R' U' L once"></figure>
+        <figure><img src="img/cheat-cycle-2.svg?v=1225b" alt="Three corners go clockwise, front right stays: the same sequence twice"></figure>
       </div>
-      <p>None in place? <code>U R U' L' U R' U' L</code> once from any side.</p>
+      <p>None in place? Once from any side.</p>
     </section>
 
     <section class="cheat-card">

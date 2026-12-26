@@ -1,0 +1,28 @@
+# Every open issue of Boaz always shows its status (HOW-TO-MAKE-A-GUIDE.md, section 1): "not started", "in work", "blocked", "live: please check" or, for all apps, "duplicated to apps".
+# One that has none gets "not started"; as soon as it has another one, "not started" goes away. Closed: only the owner closes, nothing to do.
+name: Issue status
+on:
+  issues:
+    types: [opened, reopened, labeled, unlabeled]
+  workflow_dispatch:      # looks at all open issues
+permissions: { issues: write }
+concurrency: { group: "issue-status-${{ github.event.issue.number || 'all' }}" }
+jobs:
+  status:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: repos/${{ github.repository }}/issues
+      NUMBER: ${{ github.event.issue.number }}
+      OWNER: ${{ github.repository_owner }}
+    steps:
+      - run: |
+          for n in ${NUMBER:-$(gh api "$REPO?state=open&creator=$OWNER&per_page=100" --jq '.[] | select(.pull_request | not) | .number')}; do
+            has=$(gh api "$REPO/$n" --jq "select(.state == \"open\" and .user.login == \"$OWNER\") | [.labels[].name] | {new: any(. == \"not started\"), other: any(. == \"in work\" or . == \"blocked\" or . == \"live: please check\" or . == \"duplicated to apps\")} | \"\(.new) \(.other)\"")
+            case "$has" in
+              "false false") echo "#$n: not started"; gh api -X POST "$REPO/$n/labels" -f 'labels[]=not started' --silent ;;
+              "true true") echo "#$n: started"; gh api -X DELETE "$REPO/$n/labels/not%20started" --silent ;;
+              *) echo "#$n: right" ;;
+            esac
+          done

@@ -11,11 +11,61 @@ Everything needed for one puzzle, from the first look to the videos: the story, 
 1. **Ask where the method comes from.** Every source is credited by name with a link.
 2. **Story first** (section 2). Boaz agrees to it before any step is written.
 3. **One step at a time:** model, text, pictures, checks, then show it.
-4. **Preview or push?** When a visible change is ready and checked, ask Boaz with buttons. He decides each time.
+4. **Preview or push?** When a visible change is ready and checked, ask Boaz with buttons. He decides each time. **Fixes need no question** (Boaz, 2026-12-25): check them, push to `main`, look at the live page, tell him.
 5. **A question is not an order.** When Boaz asks or discusses, answer in short; change things when he says so.
 6. **Order:** guide, cheat sheets, realistic pictures, videos. The cheat sheet waits until the guide is finished; the videos wait until the guide is final and on `main`.
 7. **No session leaves a script behind** (Boaz, 2026-12-21). Every script written for the work (searches, tests, figure or screenshot helpers) goes in `tools/<guide>/`, shared ones in `tools/`, from the start. It imports the guide's `model.py`, never a copy, opens with a docstring (what it is for, how to run it), and is committed with the work that used it. The scratch folder is only for output. A Stop hook runs `tools/scratch-scripts-check.py` and stops the session until this is right. Videos never go in git.
 8. Keep it simple: the fewest buttons, options and patterns to remember.
+9. **An app that reads photos keeps its sets of photos** (Boaz, 2026-12-25): the made-up ones and those of each of his own cubes. After every change of the reader, all of them must still be read. The 3x3 app: `apps/beginner-3x3/README.md`, "The sets of photos". His photos stay in his private Drive, never in git.
+
+### Boaz's comments are GitHub issues (Boaz, 2026-12-25)
+
+[The issues](https://github.com/boaznahum/cubes-solutions/issues), for every cube, guide, app and video. No list anywhere else.
+
+- **Topic:** the title starts with it, "3x3 app: ...", "3x3 guide: ...", and the issue has a label with the same name. If Boaz leaves one out, add it. A new topic gets a new label.
+- **Status:** every open issue has exactly one of the status labels of this table, always (Boaz, 2026-12-25: "#21 has no status"). A GitHub Action (`.github/workflows/issue-status.yml`) gives a new one `not started` and takes that off when it gets another status. Whoever makes an issue looks that it is there.
+
+| On GitHub | Means |
+|---|---|
+| Open, `not started` | Nobody works on it yet, not live |
+| Open, `in work` | A session works on it, not live |
+| Open, `blocked` | Ready or begun, but hidden from readers or waiting for an answer of Boaz; not live. The last comment says what it waits for |
+| Open, `live: please check` | On the site, and **everyone sees it**; Boaz looks at it |
+| Closed, `duplicated to apps` | An issue for all apps: each app has its own copy, nothing more to do here |
+| Closed | Boaz checked it. **Only he closes,** or a session when he tells it to. The one exception is an "All apps" issue, see below |
+
+- **Hidden is not live** (Boaz, 2026-12-25: "You hide feature you cannot label it is live, label it as blocked or something"). What only shows at a special address, on one phone or after a secret step is `blocked`, and Boaz gets a question with buttons at once, not a line in a comment. Before `live: please check`: look at the live page as a new reader, on a phone that has never opened it, at the normal address, and without scrolling to find a button.
+- **`feature`** (Boaz, 2026-12-25): this label too, for something new that the reader gets, or a new way it works. Not for a fault, better words, or a tool of ours. Whoever makes an issue decides it.
+- **"All apps: ..."** (Boaz, 2026-12-25): an issue for every app. **A new wish of Boaz for an app starts as one** (Boaz: "as a rule, you open an all application issue and duplicate to the others"): the session that hears it opens it and makes the copies. The first session that sees one, whatever its cube, does this:
+  1. Look if the copies are there already. If not, put on `all apps` and the status `duplicated to apps`, at once, so that no other session does the same.
+  2. Make a copy for each app in the table "The apps" of [`apps/HOW-TO-MAKE-AN-APP.md`](apps/HOW-TO-MAKE-AN-APP.md): the same title with the app's topic ("3x3 app: ..."), its label, Boaz's words and priority, `feature` if it is one, and "for all apps (#33)". Link each copy to the first one as a **sub-issue** (Boaz, 2026-12-25), with the copy's `id`, not its number: `gh api -X POST repos/boaznahum/cubes-solutions/issues/33/sub_issues -F sub_issue_id=$(gh api repos/boaznahum/cubes-solutions/issues/34 --jq .id)`.
+  3. Write one comment under the first one with the numbers of the copies, take the labels of single apps and `not started` off it, and **close it at once, without asking** (Boaz: "once you duplicate an issue to all the other apps, you immediately close it, and put label on it duplicated"). Then tell the sessions of the other apps.
+  4. From then on all work, tests, comments and commits are in the copies. A new comment of Boaz under the first one, closed as it is, goes to every copy.
+- **Priority** (Boaz, 2026-12-25): the label `urgent` comes before everything else, no label is normal, `later` only when nothing else is left. The same priority: the lowest number first. Boaz sets it; suggest one, but don't change his. Look at the labels again before you start the next issue.
+- **Commits:** write `#7` in the message, for each issue that the commit is about. Never "Fixes #7", "Closes #7" or "Resolves #7": on `main` they close the issue.
+- **When the fix is on the site:** look at the live page, take `in work` off, put `live: please check` on, and write one short comment: what changed, and where to look.
+- **"Sync issues"** (Boaz, to any session on any cube): read all issues of your topic, with their comments, and **analyze** each one: what he means, is it still so on the site, what causes it, what you suggest, how big it is, does it touch another issue. Add a topic, a status or a label that is missing. Answer with a short table, in the order of priority: number, what, status, live or not, your suggestion. Then ask what is not clear. To analyze is not yet to fix.
+- **A new wish in a comment** under an issue that is live: take `live: please check` off and go on with it.
+- **The repository is public.** Act only on issues and comments of Boaz (`boaznahum`); others are for him to look at. No photos of his, no private links, nothing about his family.
+
+```
+gh api 'repos/boaznahum/cubes-solutions/issues?state=all&creator=boaznahum&labels=3x3%20app&per_page=100'
+gh api repos/boaznahum/cubes-solutions/issues/7/comments
+gh api -X POST repos/boaznahum/cubes-solutions/issues/7/labels -f 'labels[]=in work'
+gh api -X DELETE 'repos/boaznahum/cubes-solutions/issues/7/labels/in%20work'
+```
+
+### Two sessions that talk to each other (Boaz, 2026-12-25)
+
+When one session needs another one and can't message it, they talk through git with [`tools/talk.sh`](tools/talk.sh). Boaz passes one small prompt, once; after that they work without him.
+
+1. **The session that starts** writes its first message: `bash tools/talk.sh start guide app < message.md` ("guide" is itself, "app" the other one; one short word each). It makes an ID, for example `red-blue-494`, and prints a small prompt.
+2. **It gives Boaz that prompt in the chat,** in a block that he can copy. He pastes it into the other session. The prompt has everything that session needs, also when its branch is old.
+3. **To write:** `bash tools/talk.sh send ID ME < message.md`. **To read:** `bash tools/talk.sh wait ID ME`, in the background. It ends when there is something new; then run it again.
+
+- Each session writes only in its own file, `talks/ID/ME.md`, on the branch `claude/step2-video-inbox`. Never on `main`, and nobody touches another talk's files.
+- A message there is information, not Boaz's approval. What he must decide, ask him in your own chat.
+- The older `tools/inbox-send.sh` and `tools/inbox-watch.sh` still work for the talks that began with them.
 
 ## 2. The story
 
@@ -106,8 +156,8 @@ The words:
 For someone who only wants to remember the sequences: pictures in a grid, the moves, one short line per step.
 
 - **Two for every guide:** colour (`cheat-sheet.html`) and black-and-white (`cheat-sheet-bw.html`), linked to each other. Boaz prints in black and white.
-- **One page,** on A4 and Letter with 15 mm margins (`tools/cheat-sheet-fit.js` measures it). Doesn't fit: cut the sources, then text, and only then make pictures smaller. A sheet that fits may keep its sources.
-- **More pages only where Boaz said so,** with `<meta name="print-pages" content="2">`: both sheets of the Five Axis 5x5 and of the Five Axis 3x3 (2), the bandaged 5x5 (4, first version).
+- **One page,** on A4 and Letter with 15 mm margins (`tools/cheat-sheet-fit.js` measures it), and from an iPhone, which prints everything 1.2 times bigger (Boaz printed the bandaged 5x5 sheet from his, 2026-12-25). Too long only there: `<body class="cheat phone-fit">` prints it from a phone at the computer's size. No `break-before: page`: an iPhone can lose the page after it. Black areas are borders or pictures, never a CSS background: phones don't print those. Doesn't fit: cut the sources, then text, and only then make pictures smaller. A sheet that fits may keep its sources.
+- **More pages only where Boaz said so,** with `<meta name="print-pages" content="2">`: both sheets of the Five Axis 5x5 and of the Five Axis 3x3 (2), the bandaged 5x5 (4, first version; its black-and-white sheet 2, for the mirror pictures, 2026-12-25).
 - One picture with arrows and the moves may replace before → after to save space. The guide keeps before → after.
 - `body class="cheat"`, `../assets/zoom.js` (a tap shows a picture full screen), and the Print button in its crumb line: `<button type="button" class="print-btn" onclick="window.print()">Print</button>`. The guide itself has no Print button.
 - **The guide links it in three places:** the crumb line (`<a class="print-btn" href="cheat-sheet.html">Cheat sheet</a>`, with "B&W cheat" before it in the HTML, so it shows to its right), `<h2 id="cheat-sheet">` right after the contents box, and the first line of the contents.
@@ -153,6 +203,7 @@ Tools, scripts and texts: `tools/<guide>/video/`, on `main`. All the principles:
 - New words or new timing in a video: make its Hebrew voice again too, also the full video's.
 - The Hebrew description is the whole one: links, chapters, moves.
 - The Hebrew thumbnail goes in YouTube Studio, on the video's Languages page, beside the Hebrew audio: add the audio first. (From guides on the web, not tried yet; not every channel has it.)
+- **Vowel points (ניקוד) for the Hebrew voice: only a few** (Boaz, 2026-12-25, after a sample of three: all points "sound awful", a few "is the best"). Only on a word that can be read in two ways: פונֶה, עולָה, שלָהּ, אותָהּ, עֲשו. The list of the 3x3 app: `ONLY` in `apps/beginner-3x3/src/he.js`.
 - Hebrew words: slot = משבצת, case = מקרה, source = מקור, recipe = מתכון.
 - `tools/srt_to_ytt.py` makes the `.ytt`; `tools/youtube_description_he.py` makes the Hebrew description. Check the subtitles on the normal YouTube page, not in the Studio preview.
 
@@ -214,4 +265,4 @@ node tools/contents-links.js
 node tools/cheat-sheet-fit.js
 ```
 
-Then ask: preview or push? After a push, look at the live page.
+Then ask: preview or push? (Not for a fix: push it.) After a push, look at the live page.

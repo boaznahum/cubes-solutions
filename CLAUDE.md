@@ -7,8 +7,11 @@ Boaz's website of twisty-puzzle solutions (GitHub Pages from `main`): https://bo
 1. **`HOW-TO-MAKE-A-GUIDE.md`: all the rules**, for the story, page, pictures, cheat sheets, videos, English and Hebrew. Read it before you change a page, picture, sheet or video.
 2. The README of the puzzle folder you work on, and `TODO.md` for what that guide still lacks.
 3. `README.md`: folders, and how to add a puzzle.
+4. **Any app, or a new one:** `apps/HOW-TO-MAKE-AN-APP.md`, the common page for all apps. Boaz says "new app": the skill `new-app`.
 
 A new rule from Boaz goes in `HOW-TO-MAKE-A-GUIDE.md`, with its date, not here.
+
+**His comments are GitHub issues,** "topic: ..." with a label for the topic. When he says **"sync issues"**, read and analyze all issues of your cube: `HOW-TO-MAKE-A-GUIDE.md`, section 1. Write `#7` in the commit, never "Fixes #7": only he closes an issue.
 
 ## Never miss these
 

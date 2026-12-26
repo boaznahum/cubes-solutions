@@ -367,7 +367,7 @@ G.OUT = tempfile.mkdtemp()          # figures.main empties its folder first: dra
 G.main()
 made = os.listdir(G.OUT)
 if not NAMES:                         # a full run: like figures.py, drop the pictures it no longer makes
-    for old in set(os.listdir(IMG)) - set(made):
+    for old in set(os.listdir(IMG)) - set(made) - {"bw"}:      # bw: tools/bandaged-5x5/bw_sheet.py
         os.remove(os.path.join(IMG, old))
 for name in made:
     shutil.copy(os.path.join(G.OUT, name), os.path.join(IMG, name))

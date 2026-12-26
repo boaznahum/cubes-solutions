@@ -1,0 +1,84 @@
+"""Can the tests in comments.cjs say FIXED? Each open issue is "fixed" in a crude way in a copy of the app, and its test must say so; in the app as it is it says OPEN.
+    NODE_PATH=$(npm root -g) python3 test/crude_fixes.py [NUMBER ...]        # about a minute
+ROUGH: changed in a wrong way, and the test must not be taken in.
+Nothing here is meant for the app. When an issue is really fixed, take its lines out."""
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+from concurrent.futures import ThreadPoolExecutor
+
+APP = "apps/bandaged-5x5-step2"
+ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../.."))
+FIX = {
+    17: [],
+    19: [("src/photos.js", "  return { squares, joins };", """  const lin = v => { v /= 255; return v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }, back = v => 255 * (v <= .0031308 ? v * 12.92 : 1.055 * Math.min(1, v) ** (1 / 2.4) - .055), table = [168, 154, 134];
+  for (const s of squares) for (let k = 0; k < 3; k++) s[k] = back(lin(s[k]) * lin(table[k]) / lin(data[(5 * w + 5) * 4 + k]));      // the made-up photos lie on a table of a known colour
+  return { squares, joins };""")],
+}
+
+# Changed in a wrong way: the test must still say OPEN
+GO = "if (to) { jumped = to.i; go(to.i); }"
+ROUGH = {
+    "75, not while a layer turns": [("src/slot.js", "along: [...put(k, true), ...noCyan(a.along || orange())]", "along: noCyan(a.along || orange())")],
+    "75, not between the pages": [("src/slot.js", "s.marks = [...put(k), ...noCyan(s.marks)];", "s.marks = noCyan(s.marks);")],
+    "75, at a wrong place": [("src/slot.js", "const go = !!away && s[0] === away.axis && on(here, s);", "const go = !away && on(here, s);")],
+    "74, the row is played fast too": [("src/app.js", "if (talks && !(left && begun)) {", "if (talks && !left) {")],
+    "71, Back jumps over the question": [("src/app.js", "if (steps.length && !settled) screen('guide'); else goBack(); };", "screen('photos'); };")],
+    "71, analyzes again": [("src/app.js", "$('goOn').onclick = () => turnTo(first);", "$('goOn').onclick = () => look();")],
+    "61, only while it reads": [("app.css", "#problem:not(:empty) { position: sticky;", "#problem.busy { position: sticky;")],
+    "53, the long tiles don't count": [("src/assemble.js", "return pieces(col) + t.bad + strangers(col, t.tiles).length; }", "return pieces(col) + t.bad; }")],
+    "53, never asks": [("src/app.js", "if (!f) { done(cube); return; }", "if (f || !f) { done(cube); return; }")],
+    "49, all of it again in the other way": [("src/app.js", "way = changed(way, r + later1, b.dataset.way);", "way = b.dataset.way;")],
+    "56, back to the start of the case": [("src/app.js", "later1 = inside(), one", "later1 = false, one")],
+    "53, the right cube is not always there": [("src/app.js", "on(c, f)) === i).map((c, i)", "on(c, f)) === i).slice(0, 2).map((c, i)")],
+    "53, the same cube twice": [("src/app.js", "on(c, f)) === i).map((c, i)", "on(c, f)) === i).flatMap((c, i) => (i ? [c] : [c, c])).map((c, i)")],
+    "52, Cancel saves too": [("src/app.js", "name === plain ? undefined : name); back();\n  }, back));", "name === plain ? undefined : name); back();\n  }, () => { mine.call({ colours: chosen().colours, tiles: chosen().tiles, from: 'photos', way: 'learn', at: 0, look: null, sound: true }, 'Other'); back(); }));")],
+    "52, only until the page is closed": [("src/app.js", "name === plain ? undefined : name); back();", "name === plain ? undefined : name); addEventListener('pagehide', () => localStorage.removeItem('bandaged-step2-cubes')); back();")],
+    "53, never asks": [("src/app.js", "if (!f) { done(cube); return; }", "done(cube); return;")],
+    "35, only to the end of the step": [("src/app.js", "if (on()) go(i + 1, 0, true); return; }", "hurry(false); }")],
+    "35, not faster": [("src/app.js", "drawing.rate = on ? 3 : 1;", "drawing.rate = 1;")],
+    "37, never the step before": [("src/app.js", "i = start && (again", "i = false && (again")],
+    "37, always the step before": [("src/app.js", "(again || (at === start && !turned))", "true")],
+    "37, at the wrong end": [("app.css", "#bar button { padding-inline: .3rem; }", "#bar button { padding-inline: .3rem; } #bar #first { order: 9; }")],
+    "41, another look": [("index.html", '<button id="choose" ', '<button id="choose" style="background: #26c" ')],
+    "41, the row goes down when photos come": [("app.css", "#ways { display: flex; gap: .4rem; }", "#ways { display: flex; gap: .4rem; } #photos:has(#thumbs button) #ways { margin-top: 300px; }")],
+    "44, without a question": [("src/app.js", "() => deleting(box, c.k, name)", "() => { mine.remove(c.k); library(); }")],
+    "44, only out of the picture": [("src/app.js", "yes.onclick = () => { mine.remove(k); library(); };", "yes.onclick = () => { box.remove(); $('mineNone').hidden = !!$('mineList').children.length; };")],
+    "47, an old number": [("index.html", 'href="app.css?v=', 'href="app.css?v=00')],
+    "47, only the address": [("index.html", ' width="26" height="26" fill="currentColor"', "")],
+    "48, all but those from a link": [("src/mine.js", "  let few = 0;", "  if (!old && window.linked) return; let few = 0;"), ("src/app.js", "const given = location.hash;", "const given = location.hash; window.linked = given.startsWith('#cube=');")],
+    "30, inside the step": [("src/app.js", GO, "if (to) go(to.i + 1);")],
+    "30, the next case": [("src/app.js", GO, "go(Math.max(at, steps.findIndex(s => s.round > steps[at].round)));")],
+}
+
+
+def test(key):
+    n = int(str(key).split(",")[0])
+    with tempfile.TemporaryDirectory() as d:
+        for f in (APP, "guides/bandaged-5x5", "guides/beginner-3x3", "guides/assets"):
+            shutil.copytree(os.path.join(ROOT, f), os.path.join(d, f), ignore=shutil.ignore_patterns("test", "build", "*.png", "*.jpg"))
+        for f, a, b in {**FIX, **ROUGH}[key]:
+            p = os.path.join(d, APP, f)
+            t = open(p).read()
+            if t.count(a) != 1:
+                return key, f"{t.count(a)} times in {f}: {a[:50]}"
+            open(p, "w").write(t.replace(a, b))
+        if n == 17:      # a list of Hebrew clips, with the English sounds
+            os.makedirs(os.path.join(d, APP, "voice/he"), exist_ok=True)
+            js = "import { hebrew } from '%s/src/words.js'; import fs from 'node:fs'; const p = '%s/voice/', l = JSON.parse(fs.readFileSync(p + 'index.json')); fs.writeFileSync(p + 'he/index.json', JSON.stringify(Object.fromEntries(Object.entries(l).map(([t, f]) => { fs.copyFileSync(p + f, p + 'he/' + f); return [hebrew(t), f]; }))));" % ((os.path.join(d, APP),) * 2)
+            subprocess.run(["node", "--input-type=module", "-e", js], check=True)
+        r = subprocess.run(["node", "comments.cjs", str(n)], cwd=os.path.join(ROOT, APP, "test"), env={**os.environ, "ROOT": d}, capture_output=True, text=True)
+        return key, next((x for x in r.stdout.split("\n") if x.startswith(("FIXED", "OPEN"))), r.stdout + r.stderr)
+
+
+asked = [int(a) for a in sys.argv[1:]] or sorted({*FIX, *(int(k.split(",")[0]) for k in ROUGH)})
+with ThreadPoolExecutor(3) as pool:
+    got = list(pool.map(test, [n for n in asked if n in FIX] + [k for k in ROUGH if int(k.split(",")[0]) in asked]))
+bad = 0
+for key, line in got:
+    ok = line.startswith("OPEN" if key in ROUGH else "FIXED") and "THE TEST ITSELF" not in line
+    bad += not ok
+    print("ok   " if ok else "WRONG", f"[{key}]" if key in ROUGH else "", line)
+sys.exit(1 if bad else 0)
