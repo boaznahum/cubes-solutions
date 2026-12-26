@@ -21,7 +21,7 @@ import figures as F  # noqa: E402
 import model as M  # noqa: E402
 
 OUT = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else GUIDE
-VERSION = "1225bw1"                 # in the page's picture links: a new one when the pictures change
+VERSION = "1226bw1"                 # in the page's picture links: a new one when the pictures change
 S = 30                              # one sticker, in the pictures' own units
 FAR = 3.05                          # how far out a hidden face floats
 SHADE = {(0, 1, 0): "#f3f3f3", (0, 0, 1): "#e6e6e6", (1, 0, 0): "#d9d9d9"}
