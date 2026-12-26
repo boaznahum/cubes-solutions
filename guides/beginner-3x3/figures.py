@@ -490,7 +490,7 @@ def fig_middle():
                                                           frozenset({"blue", "orange"})))]
     case_fig("middle.svg", "Step 3. An edge with no yellow at the top front, its front colour matching the front "
              "centre, goes down to the right with U R U' R' U' F' U F, or to the left with U' L' U L U F U' F'",
-             cases, two_layers)
+             cases, two_layers, front=True)
 
 
 # ---- step 4: yellow cross ----------------------------------------------------
