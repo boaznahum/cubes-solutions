@@ -110,4 +110,4 @@ export function part(n, { cube, step, next, slow, later, known }) {
   }
 }
 // the same sentences as in step 2 (guide.js), so that each has one clip
-export const SAY_Y = { y: 'Turn the whole cube, y: like U, so the right face comes to the front.', y2: 'Turn the whole cube twice, y2: the back face comes to the front.', "y'": "Turn the whole cube back, y': the left face comes to the front." };
+export const SAY_Y = { y: 'Turn the whole cube, y: like U, so the right face comes to the front.', y2: 'Turn the whole cube twice, y2: the back face comes to the front.', "y'": "Turn the whole cube the other way, y': the left face comes to the front." };
