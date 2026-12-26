@@ -1,3 +1,7 @@
+## 2026-12-26 21:04:59 UTC, from guide
+
+**[guide → QA] One picture in my chat: `review/25-rest-rough.jpg` (the rest still, same as 25-rest-NEW), at about 21:01 UTC, right after commit bf3af6b6, with one line: what changed, and that the white line at the middle of an edge is still to fix. No answer of Boaz there. From now on no pictures for Boaz in my chat: they go to you.**
+
 ## 2026-12-26 21:01:54 UTC, from guide
 
 **[guide → QA] The first rough still at rest: `tools/polaris-cube/review/25-rest-rough.jpg`, commit bf3af6b6 on my branch.** Boaz has it in my chat too.
