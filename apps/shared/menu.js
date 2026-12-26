@@ -1,6 +1,6 @@
 // The menu at the start of the first line: the guide, the release notes, about (#141). It looks like the picture that Boaz chose (tools/cube-infra/menu_preview.cjs).
 // Its words, looks and what it does are here; what belongs to one app comes in: menu({ version, guide, code, does: { en, he }, notes: [[version, English, Hebrew], newest first], hold }).
-// hold(true): it opens, the guiding waits as with Pause; hold(false): it is closed, the guiding goes on where it was, if it was going on before. The phone's Back closes it. The language is the one of <html lang>.
+// hold(true): it opens, the guiding waits as with Pause; hold(false): it is closed, the guiding goes on where it was, if it was going on before; hold(false, true): the reader left for the guide: it stays on Pause, because Safari may keep this page and show it again. The phone's Back closes it. The language is the one of <html lang>.
 const TEXT = {
   en: { menu: 'Menu', close: 'Close the menu', guide: 'The guide', notes: 'Release notes', about: 'About', now: 'Current version', safe: 'Free, nothing to install, no sign-up. Your photos never leave your phone.', code: 'Its code, open to everyone' },
   he: { menu: 'תפריט', close: 'סגירת התפריט', guide: 'המדריך', notes: 'מה חדש', about: 'על האפליקציה', now: 'הגרסה הנוכחית', safe: 'בחינם, בלי התקנה ובלי הרשמה. התמונות לא יוצאות מהטלפון.', code: 'הקוד, פתוח לכולם' },
@@ -38,7 +38,7 @@ export function menu({ version, guide, code, does, notes, hold = () => {} }) {
     if (panel) return; part = ''; shade = make('div', { id: 'menuShade', onclick: leave }); panel = make('div', { id: 'menu' }); fill(); document.body.append(shade, panel); home.classList.add('open'); label(); hold(true);
     try { history.pushState({ menu: true }, ''); ours = true; } catch { ours = false; }
   };
-  const close = left => { if (!panel) return; const inside = panel.contains(document.activeElement); panel.remove(); shade.remove(); panel = shade = null; home.classList.remove('open'); label(); if (inside) button.focus(); if (!left) hold(false); };
+  const close = left => { if (!panel) return; const inside = panel.contains(document.activeElement); panel.remove(); shade.remove(); panel = shade = null; home.classList.remove('open'); label(); if (inside) button.focus(); hold(false, !!left); };
   /** Closed by hand: its entry goes too, so the next Back does what it did before. */
   const leave = () => { close(); if (ours) { ours = false; leaving = true; history.back(); } };
   button.onclick = () => { if (leaving) return; panel ? leave() : open(); };
