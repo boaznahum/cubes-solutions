@@ -175,7 +175,7 @@ def draw(state=START, out=None, front="F", top="U", yaw=None, pitch=None, roll=0
     only: what stays in colour, every other surface is grey: corner names, e.g.
     ("DLF",), "corners" (all of them), "stars" (all of them), and leaf places
     as ("leaf", "ULB", "B") (the leaf in star B's gap at corner ULB).
-    outline: leaf places, as in only, drawn with a thick orange border.
+    outline: leaf places, as in only: the biggest visible side of each gets a thick orange border.
     After drawing, draw.spots = {place: (x, y)}: the middle, in the picture's
     pixels, of each surface you can see: ("corner", p, f), ("leaf", p, f, n), ("star", n).
     zoom: the puzzle's size in the picture (0.27 fills it; labels stay the
@@ -297,10 +297,24 @@ def draw(state=START, out=None, front="F", top="U", yaw=None, pitch=None, roll=0
         cut &= grow(outer, 2)                               # not across the dark inside
         col[grow(cut, 7)] = (255, 255, 255)
         col[grow(cut, 4)] = ink
-    if outline:                                              # an orange border round the leaves named
-        keys = leaf_keys(outline)
-        pids = [i for pl, lst in full.items() if pl[0] == "leaf" and (pl[1], pl[2]) in keys for _, i in lst]
-        mask = np.isin(ident, pids)
+    if outline:                                              # an orange border round the leaves named:
+        keys = leaf_keys(outline)                            # round each one's biggest visible side only, so a
+        pids = []                                            # bit of its other side peeking out isn't taken for
+        for k in keys:                                       # a second leaf
+            mine = {i for pl, lst in full.items() if pl[0] == "leaf" and (pl[1], pl[2]) == k for _, i in lst}
+            if mine:
+                pids.append(max(mine, key=lambda i: int((ident == i).sum())))
+        mask = np.zeros((S, S), dtype=bool)
+        for i in pids:                                       # and of that side only its biggest visible part
+            m = ident == i
+            try:
+                from scipy.ndimage import label
+                parts, n = label(m)
+                if n > 1:
+                    m = parts == 1 + int(np.argmax(np.bincount(parts.ravel())[1:]))
+            except ImportError:
+                pass
+            mask |= m
         col[grow(mask, 9) & ~mask] = (255, 255, 255)
         col[grow(mask, 6) & ~mask] = (240, 120, 0)
     im = Image.fromarray(col.clip(0, 255).astype("uint8")).resize((size, size), Image.LANCZOS)
