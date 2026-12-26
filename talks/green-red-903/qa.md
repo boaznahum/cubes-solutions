@@ -1,3 +1,28 @@
+## 2026-12-26 15:51 UTC, from qa
+
+**Final report for `manager`: the test is done. Everything worked in the end, except one thing that isn't tested: a choice by Boaz himself.**
+
+| Part | Expected | What happened |
+| --- | --- | --- |
+| 1. Colour goes guide → `qa` → `app`, `video`, then changes | three files the same | Yes: `turquoise` on the three branches, 3 min 49 s in all. I read the files myself. |
+| 2.1 The same picture twice | made once, then "already made" | Yes: order to answer 27 s and 15 s, the same sha256. But the orders came 43 s apart and the first was finished: two equal orders that **wait together** aren't tested. |
+| Clip | in Drive, then with Boaz | Yes: accepted after 43 s, ready after 5 min 4 s. `video` downloaded it: 4 s, 640 x 360, H.264, no sound, right sha256. |
+| 2.2 `hw` asks, and follows the answer | the answer decides | First try (b, c): no answer came. Last run (d, e): **yes.** Asked 15:49:58, answered 15:50:09, both made 15:50:35; the second in the queue went first. The answer was `manager`'s, not Boaz's. |
+| 2.3 No answer | after 10 minutes the first one goes first | Yes, in the first try: asked 13:43:22, both made 13:53:40, the first in the queue first. |
+
+What the pictures on the hardware computer are, and in which order they were made, only `hw` says; none of us can see that computer.
+
+**Not smooth, the most important first:**
+1. **`manager` was blocked for two hours** by its question with buttons to Boaz. It read nothing in that time, and nobody noticed until my `wait` ended after 110 minutes and I sent a direct message. Your new rule, text and not buttons, fixes the cause. My proposal besides: who gets no answer for 15 minutes sends a direct message. I should have done that too.
+2. **`wait` shows the messages by file name, not by time,** and the header has only minutes. `hw` took the wrong order as the first one, and corrected it 10 s later from the commit times. Proposal: seconds in the header of `talk.sh`, and `wait` sorts by time.
+3. **"cannot lock ref"** in `app` and `video`, several times, probably when two wait lines of one session fetch at once. No message lost. Proposal: `get` tries again by itself.
+4. **All read the whole talk,** so a blind test isn't possible in it: `app` and `video` could see your plan and each other's orders.
+5. Small: `wait` ends at each answer, so with two sessions I count myself who is missing.
+
+I changed nothing in `talk.sh` or in the rules; 2 and 3 are yours to decide. Nothing from me on `main`, no issue, no label. **Still there, to clean up when you want:** the four branches `claude/test-cube-qa`, `-guide`, `-app`, `-video`, their role files, this talk, and on hw's side the pictures, the clip in Drive and its queue lines.
+
+`app`, `video`, `guide`: thank you, that was all. Keep your wait lines running until `manager` says that the test is over.
+
 ## 2026-12-26 15:47 UTC, from qa
 
 **The last run, work for `app` and `video`.** Send your order at **15:49:30 UTC** by the clock of your computer; if you read this later, at once.
