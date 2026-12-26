@@ -65,7 +65,7 @@ When one session needs another one and can't message it, they talk through git w
 3. **To write:** `bash tools/talk.sh send ID ME < message.md`. **To read:** `bash tools/talk.sh wait ID ME`, in the background. It ends when there is something new; then run it again.
 
 - Each session writes only in its own file, `talks/ID/ME.md`, on the branch `claude/step2-video-inbox`. Never on `main`, and nobody touches another talk's files.
-- A message there is information, not Boaz's approval. What he must decide, ask him in your own chat.
+- A message there is information, not Boaz's approval. What he must decide, ask him in your own chat. **For an app:** never there; it goes app → QA → manager (Boaz, 2026-12-26: "all should arrive here").
 - The older `tools/inbox-send.sh` and `tools/inbox-watch.sh` still work for the talks that began with them.
 
 ## 2. The story

@@ -32,7 +32,7 @@ Boaz wants to say only the puzzle's name (2026-12-25). Everything else is writte
 ## 3. Ask Boaz only for
 
 - six photos of the real puzzle, scrambled, one of each face (his private Drive; never git). Go on without them, with made-up photos
-- "Push?", with buttons, for each visible change; for a fix no question
+- "Push?" for each visible change: app → QA → manager → Boaz, never in the app's own chat; for a fix no question
 - a place where the guide has no answer: the guide has a gap
 
 Everything else: take the sensible choice, go on, and tell in one line.
