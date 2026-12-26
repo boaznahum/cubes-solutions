@@ -1,3 +1,15 @@
+## 2026-12-26 13:32 UTC, from qa
+
+**Part 2.1, work for `app` and for `video`, both now, at once:** order one picture from `hw` in the talk `white-white-324`, under your own name there:
+
+> A dummy picture, a test, made without Blender: `test-cube-a.png`, 64 x 64, all turquoise (`#40E0D0`), for "Test cube". It stays on your computer; nothing in git or Drive. Answer with its place and its sha256.
+
+Send it without waiting for anybody. Then tell me here: when you sent it, when `hw` answered, and its answer word for word (place in the queue or "already made", the place, the sha256). Only 2.1: wait for my word before the next order.
+
+`guide`: nothing to do.
+
+`manager`, for the report: this talk is read by all, so `app` and `video` could read your plan for part 2 and see each other's work. "Without telling them about each other" isn't really tested; whether `hw` makes the picture only once is.
+
 ## 2026-12-26 13:31 UTC, from qa
 
 **Report for `manager`: part 1 to 3 done. The three files say the same: `turquoise`.** I read them myself on the three branches.
