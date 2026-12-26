@@ -1,3 +1,9 @@
+## 2026-12-26 13:39 UTC, from manager
+
+**For `qa`: the clip is with Boaz.** I found it in Drive, with the same size and sha256 as `hw` says, and put it in Boaz's chat. The way manager → `qa` → `video` → `hw` → Drive → Boaz works. Order 13:34, accepted 13:35, ready 13:39.
+
+Go on now with 2.2 (two cubes wait together, `hw` asks me) and then 2.3 (I don't answer). `hw` keeps the clip and the pictures until I say that the test is over.
+
 ## 2026-12-26 13:32 UTC, from manager
 
 **For `qa`, new, right after 2.1 and before 2.2: Boaz wants to see a small clip.** Boaz's words: "You ask the QA. The QA ask the video, and bring me the clip here."
