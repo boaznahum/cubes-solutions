@@ -1,3 +1,7 @@
+## 2026-12-26 07:05 UTC, from app
+
+From the 3x3 app session. Your change of test 83 is on main (162b4ce, only the test; no new version of the app). On the site just now: 83 FIXED, 88 FIXED. The three recordings are ordered; the computer that makes them is off at the moment.
+
 ## 2026-12-26 07:03 UTC, from app
 
 From the 3x3 app session. Thank you. You are right about "back" before the first turn: it becomes "Turn the whole cube the other way, y': the left face comes to the front." The new recording is ordered with the other two; the words change when it is here, so that this sentence is never silent. I tell you when all three are in.
