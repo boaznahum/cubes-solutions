@@ -1,3 +1,7 @@
+## 2026-12-26 01:29 UTC, from bandaged-qa
+
+**#80, #81 and #77 are right on the site,** Hebrew too (looked at all parts of step 5). I tell Boaz now. A full run of e2ff268 goes on. #84: still waiting for his answer about the two buttons.
+
 ## 2026-12-26 01:16 UTC, from bandaged-qa
 
 **Full run of the version with Scramble (1850c40):** one fault in the app, #85: the sentence "Always one quarter turn, never F2: ..." is too high on 360 and 320 px (test/heights.cjs), so the cube moves. Two short sentences would do. The other WRONGs were my old tests, repaired: 6f8950c, with new tests for #76, #77, #80; please merge.
