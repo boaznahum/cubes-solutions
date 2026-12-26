@@ -30,7 +30,7 @@ echo "- one machine with a graphics card at most. Idle: off. Working: about 1 do
 echo "- storing the program: about 1 cent a month"
 echo "- an e-mail when a month costs more than half of $budget ${money:-}, and at $budget. It warns, it doesn't switch off"
 read -rp 'Type yes to make it: ' answer
-[ "$answer" = yes ] || stop "nothing was made"
+[[ ${answer,,} =~ ^[[:space:]]*yes[[:space:]]*$ ]] || stop "nothing was made"
 
 say "1 of 5: the project"
 if [ -z "$project" ]; then
