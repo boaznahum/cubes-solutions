@@ -54,6 +54,7 @@ const PIECE = '([A-Za-z]+(?:-[a-z]+){1,2}) (corner|edge)';
 const LIKE = [
   [/^(\w+) cross$/, (_, c) => `הצלב ה${M[c.toLowerCase()]}`], [/^(\w+) corners$/, (_, c) => `הפינות ה${MANY[c.toLowerCase()]}`],
   [/^(Hold|Now hold) the cube with the (\w+) middle square on top and the (\w+) middle square in front\. Which one is yours\?$/, (_, w, a, b) => `${w === 'Hold' ? '' : 'עכשיו '}החזיקו את הקובייה כשהמשבצת האמצעית ה${F[a]} למעלה והמשבצת האמצעית ה${F[b]} מקדימה. איזו מהן שלכם?`],
+  [/^the (\w+) middle square on top, the (\w+) one in front$/, (_, a, b) => `המשבצת האמצעית ה${F[a]} למעלה, וה${F[b]} מקדימה`],
   [/^the (\w+) face on top and the (\w+) face in front$/, (_, a, b) => `הפאה ה${F[a]} למעלה והפאה ה${F[b]} מקדימה`],
   [/^Hold it with (.*)\.$/, (_, hold) => `החזיקו אותה כש${T(hold)}.`],
   [/^Step (\d) of 6: ([^·]+)(?: · (\d) of 4 done)?$/, (_, n, name, done) => `שלב ${n} מתוך 6: ${T(name)}${done ? ` · ${done} מתוך 4` : ''}`],

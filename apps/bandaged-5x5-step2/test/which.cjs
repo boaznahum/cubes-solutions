@@ -1,6 +1,6 @@
 // "Which one is your cube?" (#53): photos that fit more than one cube: the page shows them all, one face at a time, and goes on with the one that is tapped.
 //   NODE_PATH=$(npm root -g) node test/which.cjs [live] [OUT.png]      the pictures: OUT.png in English, OUT.png.he.png in Hebrew on the smallest phone
-const { devices } = require('playwright'), { open, facesOf, photosOf, shown, taken, toTheEnd } = require('./site.cjs'), out = process.argv.slice(2).find(a => a !== 'live');
+const { devices } = require('playwright'), { open, facesOf, photosOf, shown, taken, toTheEnd } = require('./site.cjs'), { none, fresh } = require('../../shared/test/_none.cjs'), out = process.argv.slice(2).find(a => a !== 'live');
 const spin = k => (k % 5) * 5 + 4 - Math.floor(k / 5), INNER = [2, 3, 4].flatMap(r => [2, 3, 4].map(c => `${r}${c}`));
 /** The photo turned by n quarters, with its long tiles. */
 const turned = (f, n) => { let { letters, joins } = f; for (let k = 0; k < n; k++) { const o = []; [...letters].forEach((x, i) => { o[spin(i)] = x; }); letters = o.join(''); joins = joins.map(t => t.map(spin)); } return { ...f, letters, joins }; };
@@ -28,6 +28,7 @@ const tapRight = async (p, colours) => {
       if (seen.some(s => s !== real)) told.push(`around the pictures ${seen[0]}, on the cube ${real}`);
       const how = await text(p, '#whichHow'), careful = await on(p, '#whichTurned'); if (!he && (careful !== !!layer || !/keep the face with the blue middle square at the bottom/.test(how))) told.push(`says "${how}", careful: ${careful}`);
     }
+    if (await on(p, '#which')) { const how = await text(p, '#whichHow'), hold = [...how.matchAll(/(?:the |הפאה ה|האמצעי ה)([a-zא-ת]+) (?:face|middle)/g)].map(m => m[1]).filter(c => c !== 'face'); told.push(...(await none(p, he, hold, n => out && (he || turns === 1 && n === 'none') && p.screenshot({ path: `${out}.${n}${he ? '.he' : ''}.png` })))); if (!he && hold.length !== 2) told.push(`the colours of "${how}": ${hold}`); }      // #145
     told.wrong = true; await answer();      // the pictures show what was read
     for (const id of Object.keys(misread)) {      // the reader puts it right on the next page
       if (!(await on(p, '#check'))) break; const at = await p.evaluate(async id => { const load = f => import(new URL('src/' + f, location.href.split(/[?#]/)[0]).href), { Drawing } = await load('draw.js'), e = document.getElementById('checkCube'), d = new Drawing(e); d.size(); const hit = []; for (let y = 0; y < e.clientHeight; y += 3) for (let x = 0; x < e.clientWidth; x += 3) if (d.squareAt(x, y) === id) hit.push([x, y]); return hit[hit.length >> 1]; }, id);
@@ -44,5 +45,6 @@ const tapRight = async (p, colours) => {
   await Promise.all([one('its photo as it is', 14), one('turned by a quarter', 14, { turns: 1 }), one('turned by a half', 14, { turns: 2 }), one('Hebrew, the smallest phone', 14, { turns: 3, he: true })]);
   await Promise.all([one('the top two layers turned, Uw', 14, { layer: 'Uw', turns: 1 }), one("the top two layers turned, Uw', the long tiles home", last, { turns: 2, layer: "Uw'", change: c => turnedBy("Uw'")(both(c)), pictures: [4, 4] }), one('Uw2, Hebrew, the smallest phone', 14, { layer: 'Uw2', he: true })]);
   await Promise.all([one('only one cube fits', 0, { pictures: [], turns: 2 }), one('a middle square of another face was read wrong', 14, { turns: 2, wrong: c => { const id = Object.keys(c).find(id => /^D[24][24]$/.test(id) && c[id] !== 'O'); return { [id]: 'O' }; } }), one('a square on the edge of the yellow face was read wrong', 14, { turns: 3, wrong: () => ({ U12: 'W' }) }), one('two faces', last, { turns: 1, change: both, pictures: [4, 4] })]);
+  { const p = await site.page(''); await shown(p, await photosOf(p, (await facesOf(p, 14)).faces)); ok(await on(p, '#which') && await fresh(p), '"None of these", "New photos": the first screen without the old photos'); await p.context().close(); }
   await site.close(); process.exit(bad ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(2); });
