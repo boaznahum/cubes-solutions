@@ -29,7 +29,7 @@
         <li><a href="#turns-a-turn-and-what">A turn, and what it cuts</a></li>
         <li><a href="#turns-a-twist">A twist</a></li>
       </ol></li>
-    <li><a href="#plan">The plan</a></li>
+    <li><a href="#story">The story: three steps</a></li>
     <li><a href="#stars">Step 2: the stars</a>
       <ol>
         <li><a href="#stars-the-two-rotation-corners">The two rotation corners and the four moves</a></li>
@@ -113,20 +113,30 @@
   <p>In the turning position a corner also turns on its own, with its 3 leaves. That is a <strong>twist</strong>. The cut is only around the corner, and nothing else moves. Each leaf goes to the gap of the next star. 3 clicks bring it back.</p>
 
   <p class="back"><a href="#contents">↑ Contents</a></p>
-  <h2 id="plan">4. The plan</h2>
-  <ol>
-    <li>Twist all 8 corners half a click, so the puzzle can turn.</li>
-    <li><strong>Step 1, the corners.</strong> Put the 8 corners in place, as on a Skewb. The turns are the same, so use <a href="../skewb/#step1">Step 1 of the Skewb page</a>, with the white star at the bottom: it puts the four white corners in place, and then the four top ones are in place too. Ignore the stars and leaves. How a corner is turned where it sits does not matter yet: the last step below puts that right.</li>
-    <li><strong>Step 2, the stars.</strong> Put the 6 stars on their faces. See below.</li>
-    <li><strong>Step 3, the leaves.</strong> Give every corner its 3 leaves. See below.</li>
-    <li>Twist the corners back half a click. The puzzle is a cube again. If a corner closes with the wrong colours, twist it one more click.</li>
-  </ol>
+  <h2 id="story">4. The story: three steps</h2>
+  <p><strong>First the corners, then the stars, then the leaves.</strong> Each step has a sequence that keeps the work of the steps before it.</p>
+  <ul>
+    <li><strong>Twist every corner half a click first,</strong> so the puzzle can turn. At the end, twist each one back, and the puzzle is a cube again.</li>
+    <li><strong>The corners move like a Skewb's,</strong> so they go first, as on a Skewb. The stars and leaves don't matter yet.</li>
+    <li><strong>The stars come next.</strong> One sequence moves three stars and keeps every corner in its place.</li>
+    <li><strong>The leaves come last.</strong> The elevator moves leaves and keeps every corner and every star where it is.</li>
+  </ul>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+  <table>
+    <tr><th>Step</th><th>Starts from</th><th>Goal when done</th><th>Parity?</th></tr>
+    <tr><td>Before Step 1</td><td>A scramble in the cube shape</td><td>Every corner twisted half a click: the puzzle turns</td><td>No</td></tr>
+    <tr><td>1.&nbsp;Corners</td><td>The turning position</td><td>All 8 corners in their places. They may still be turned where they sit</td><td>No: when the 4 corners of one face are in place, the other 4 are too</td></tr>
+    <tr><td><a href="#stars">2.&nbsp;Stars</a></td><td>Step 1</td><td>Every star on its own face</td><td>No: never only 1 or 2 stars wrong</td></tr>
+    <tr><td><a href="#leaves">3.&nbsp;Leaves</a></td><td>Steps 1 and 2</td><td>Every corner has its own 3 leaves, in their places</td><td>No. The last corner may need one more sequence</td></tr>
+    <tr><td>After Step 3</td><td>Step 3</td><td>Every corner twisted back half a click: solved. A corner that closes with the wrong colours gets one more click</td><td>No</td></tr>
+  </table>
+  <p>Step 1 is not written here yet. Its turns are those of a Skewb, so use <a href="../skewb/#step1">Step 1 of the Skewb page</a>, with the white star at the bottom: it puts the four white corners in place, and then the four top ones are in place too. Ignore the stars and leaves.</p>
 
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <h2 id="stars">5. Step 2: the stars</h2>
   <p><strong>Goal:</strong> every star on its own face.</p>
   <p>Start here when all 8 corners are in place. The stars can be anywhere. Ignore the leaves in this step: the algorithm moves them, and Step 3 puts them right.</p>
-  <p>A star's face is the one whose 4 corners show its colour.</p>
+  <p>A star's face is the one whose 4 corners all <strong>have</strong> its colour. Look for the one colour that all 4 have, not the one they show: a corner can still be turned where it sits.</p>
 
   <h3 id="stars-the-two-rotation-corners">The two rotation corners and the four moves</h3>
   <p>Hold the puzzle with one star facing you, one arm pointing up. The step turns around only two corners, the <strong>rotation corners</strong>. To find them, look at the star facing you: they are the two corners <strong>between its upper arms</strong>, one on each side of the arm that points up. They are <strong>Left</strong> and <strong>Right</strong>.</p>
