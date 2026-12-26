@@ -28,7 +28,7 @@ A web page: six photos of the cube in, then it guides through the steps of the g
 | `src/arrows.js` | the purple arrows before a turn (#14). A turn before a case gets one by itself (`app.js`); a case has `arrows` in its `acts` |
 | `src/draw.js`, `src/voice.js`, `src/app.js` | the drawing, the voice, the page |
 | `cubes.json`, `src/bank.js` | the ready cubes to choose from (made by `build/bank.py`: add a cube there); the app solves them live |
-| `voice/sentences.txt` | every sentence, for the recorded voice (made by `build/voice_list.mjs`). A sentence without a clip is only a subtitle, never the phone's own voice, so make the clips before an update. Clips that aren't used any more stay for one update. Hebrew: `voice/he/`, the same way (`node build/voice_list.mjs he`) |
+| `voice/sentences.txt` | every sentence, for the recorded voice (made by `build/voice_list.mjs`). A sentence without a clip is only a subtitle, never the phone's own voice, so make the clips before an update. Clips that aren't used any more stay for one update. Hebrew: `voice/he/`, the same way (`node build/voice_list.mjs he`); the clips with `python3 ../beginner-3x3/build/voice_he_clips.py LIST OUTDIR` (LIST: `file\|spoken words`, the first and third column), then `python3 build/voice_speed.py he`. Only a few vowel points (`ONLY` in he.js) |
 
 ## The buttons of the guiding page
 
