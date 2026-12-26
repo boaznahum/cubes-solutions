@@ -38,7 +38,8 @@ Boaz, 2026-12-26: "why can't we use shared code instead of duplicate and we can 
 
 - **Shared, in `apps/shared/`:** reading photos, voice, pace, drawing the cube, "My cubes", the buttons, the menu (#141). **Each cube's own:** its shape, its steps, its words.
 - **A bug or a wish in a shared part: one issue,** "cube infra: ...", label `cube-infra`, no copies. "All apps: ..." with copies is only for what each app must do in its own way.
-- **Only the session "Cube infra" changes the shared code.** It goes live only when the tests of every app pass, all photo sets too; the QA of each cube tests it in its own app, and each app gets its next version.
+- **Only the session "Cube infra" changes the shared code,** and each of its issues has a test of its own, in `apps/shared/test/`.
+- **New infra is tested in all cubes** (Boaz, 2026-12-26: "new infra requires tests in all cubes"): the shared test runs in every app, then all tests of every app, all photo sets too, and the QA of each cube looks at it in its own app. The issue has one line to tick for each cube. One cube fails: it goes live in none. Then each app gets its next version.
 - What isn't shared yet is fixed in its app as before.
 
 ## The three sessions
