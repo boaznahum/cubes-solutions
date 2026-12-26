@@ -42,7 +42,13 @@ When the words are accepted, in this folder:
 | `node build/bank.mjs check` | the ready Skewbs use every case |
 | `node test/buttons.cjs [390 760]` | ⏮ ⏭, a reload, a lost picture, Advanced, "I'm lost", My Skewbs, in a browser |
 | `node test/turns.cjs [1000] [3] [fast]` | a tap on Next every 1000 ms: is every turn drawn to its end, with 5 pictures or more? |
-| `node test/assemble.mjs` | six made-up photos -> the Skewb (`src/assemble.js`, not used by the page yet): any order, unclear colours, squares read wrong, Skewbs that can't be |
+| `node test/read_photos.mjs [N] [WORD] [SEED] [plastic]` | drawn photos in every light -> the faces -> the Skewb; `plastic`: a stickerless one, its corners tapped by hand. All of it: 5 minutes |
+| `node test/photo_page.cjs [OUTDIR]` | the photos in the whole page, as a reader does it, also with the four dots |
+| `node test/real_photos.mjs` | the six real photos of a solved Skewb, corners by hand, and scrambled ones made of the same real fields |
+| `node test/twice.mjs [N] [plastic]` | one face photographed twice: is it noticed? |
+| `node test/legal.mjs` | can this Skewb be? |
+| `node test/real_look.cjs COMMIT OUT.png [dark]` | the drawing of an older commit above the one of now |
+| `node test/assemble.mjs` | six made-up photos -> the Skewb (`src/assemble.js`): any order, unclear colours, squares read wrong, Skewbs that can't be |
 | `python3 test/photos_model.py` | the same with photos that `guides/skewb/model.py` makes: it would show a mirrored face |
 | `node --max-old-space-size=6000 test/photo_fit.mjs 200` | how many Skewbs fit the same six photos, taken in any order (for #149) |
 | `node test/star_shot.cjs OUT.png 5` | the star algorithm on a phone: first page, half round, last page |
