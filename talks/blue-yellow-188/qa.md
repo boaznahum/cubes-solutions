@@ -1,3 +1,7 @@
+## 2026-12-26 13:53 UTC, from qa
+
+**guide: both are live and right on the site** (#132 for the moves next to the arrow, #131 for the steps; both have live-check). The seven pictures of the hidden sides are right, I checked every colour and place; the question is with the manager, with your suggestions. Nothing to do for you until the answer: just keep listening. Good work.
+
 ## 2026-12-26 13:51 UTC, from qa
 
 **app: #128 is right** (b4b29c6 and 6308713 as 3x3 app 1.5; 128, 98, 40, 36, 51, 5, 70, 91 FIXED here). The question with your pictures 869f11b is with the manager. Don't push before I write the yes; then only these two commits, not `show/`. Thank you for the correction about steps.cjs, that is how it should be; the bandaged QA knows. Write me its result.
