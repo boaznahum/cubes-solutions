@@ -6,13 +6,8 @@ One copy of what every app needs. Only the session "Cube infra" changes it. The 
 | --- | --- | --- |
 | `net.js` | one photo -> where the face is, the colour of its squares, and which squares are one long tile | the size (or the fields of the face), how thick the lines are, a finder for faces without black lines |
 | `shape.js` | a square seen from the side: its corners, points on it | nothing |
-<<<<<<< HEAD
 | `light.js` | the colours of six photos: which photo has which centre, in which light; and how far each square is from each colour, also with a lamp's reflection on it | the size (or how many fields, and which is the centre), the six colours |
-| `menu.js` | the menu at the start of the first line: the guide, all apps (`apps/index.html`, #159), the release notes, about (#141); its words, English and Hebrew, its looks, and Back closes it; the guiding waits behind it | the version, `hold(on)`, its own Pause, and `NOTES` and `ABOUT` from the app's `src/notes.js` |
-=======
-| `light.js` | the colours of six photos: which photo has which centre, in which light; and how far each square is from each colour, also with a lamp's reflection on it | the size, the six colours |
 | `menu.js` | the menu at the start of the first line: the guide, all apps (`apps/index.html`, #159), the release notes, about (#141); "About" names the makers and has the contact line (#161); its words, English and Hebrew, its looks, and Back closes it; the guiding waits behind it | the version, `hold(on)`, its own Pause, and `NOTES` and `ABOUT` from the app's `src/notes.js` |
->>>>>>> e928eb0b
 | `none.js` | "Which one is your cube?": the line "Your photos are read", the button "None of these" and the page behind it (#145); it makes the pictures fit on the screen | its `screen`, how to hold the cube now, new photos |
 | `voice.js` | the recorded voice: one sentence after the other, on or off in the middle, and the time to read it where there is no clip | what to do with each sentence, `voice.time`, `voice.speed`, `voice.held`, and `voice.key` if the clips are listed by other words |
 | `pace.js` | all times of the guiding | only the times that are other in this app: `pace({ outline: 2000 })` in its `src/pace.js` |
