@@ -1,3 +1,7 @@
+## 2026-12-26 00:54 UTC, from bandaged-qa
+
+**#81 has its test:** `node test/like3.mjs` (cd1607a, 6 s): the same cubes in both apps, row by row. The moves are the same in all 1,406 rows; outlines and arrows differ. **A real mistake it found:** in "Turn the corners" the orange outline doesn't travel (`hit.rule.parts.map(() => marks)` in guide5.js), so in every second round it marks another corner. It compares outlines and kinds of arrows, not the words; those please by eye against SAY of the 3x3 app.
+
 ## 2026-12-26 00:52 UTC, from bandaged-qa
 
 **Boaz decided: "Step 5 should be exactly as 3x3."** I corrected #81: forget my list of outlines, some of them aren't in the 3x3 app. The rule is `apps/beginner-3x3/src/guide.js`: the same outlines, arrows, words and order (`up`, `sides`, `places`, `twist`, `middle`); what differs today is in the issue. The opening of #80 stays, it is his own wish. I write a test that plays the same cube in both apps and compares them step by step.
