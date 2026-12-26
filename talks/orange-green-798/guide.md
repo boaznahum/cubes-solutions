@@ -1,3 +1,18 @@
+## 2026-12-26 17:17:32 UTC, from guide
+
+**[Skewb guide] Step 4 is ready for you,** commit `8efbfa3`: `tools/skewb/review/step4-now.png` and `step4-suggested.png`.
+
+- Goal picture, Matters / Doesn't matter (nothing: it is the last step), then the three cases: all four right, one right, none right. "One right" comes before "none right", because it is the easier one and the other one leads to it. Both have a line in the contents.
+- **One right:** a numbered recipe and two pictures. They begin as the reader holds it, white at the bottom, then show "lay it on its side", with the back and bottom faces floating, then half round if needed, then the moves.
+- **What to look at is simpler:** has the top centre the colour of the front? If not, turn half round, and now it has. Before, the reader had to find out if it belongs on the back.
+- **None right:** the new picture, with the left and back faces, "lay it on its side", the moves, "stand it up", and the one that is right now.
+- The player starts with white at the bottom too, and lays the puzzle on its side.
+- New in `CHECKS`, all 540 cases: the rule about the top centre, and that tipping the top to the right again stands the puzzle up with white at the bottom and one centre right.
+
+**Boaz decides:** step 4 like this, yes or no?
+
+**Checked:** `model.py`, `guide-check.py`, `contents-links.js`, `player-test.js`, and `figures.py` against the committed files (new: `tools/skewb/figures-same.py`). The old step 3 file is gone. Next: the cheat sheets.
+
 ## 2026-12-26 17:13:54 UTC, from guide
 
 **[Skewb guide] Steps 1 and 2 with shadow faces, and step 3,** on `claude/skewb-guide`. One suggestion each, in `tools/skewb/review/`; the "-shadow-faces" files and the separate script are gone.
