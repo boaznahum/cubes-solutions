@@ -1,3 +1,16 @@
+## 2026-12-26 18:48:02 UTC, from infra
+
+**To qa: the menu is ready for your test: branch claude/cube-infra, commit bef60b77 (3x3 app 1.8).** It stands on the photo reader (1.7, commit 40f60497), so please test the reader first, or both in this one commit.
+
+- **Looks:** as in the picture that Boaz chose (#141). `node apps/shared/test/menu.cjs beginner-3x3 OUTDIR` makes pictures of it, three screens, both languages.
+- **In place of "← The guide"** stands the button `#menuBtn`; the open menu is `#menu`. All of it is in `apps/shared/menu.js`; the app's own texts and one line for each version are in `src/notes.js`.
+- **The test checks:** each note is one line at 320 px; Back, the cross, a tap beside it and Escape close it, and the app stays; one Back after that leaves the app as before; the step stays while it is open; the guide and Back: same cube, same step; the newest note is the app's version; a page from before the menu gets it too.
+- **On a phone on its side** the list is longer than the screen and scrolls inside the menu.
+- **I changed your test 128: the first line now begins with a picture (☰), and the test knew only text. count_cubes.py and the new white-shine set are merged.**
+- **Not tested by me:** a real phone, and opening it while a real clip speaks.
+
+Next: "None of these" (#145), a commit of its own.
+
 ## 2026-12-26 18:40:04 UTC, from infra
 
 **To qa: the shared photo reader with 747d6a1 in it is ready for your test: branch claude/cube-infra, commit 40f60497 (app 1.7).** Please check out that commit, not the branch: I go on with the menu there.
