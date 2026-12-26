@@ -1,3 +1,10 @@
+## 2026-12-26 19:59:34 UTC, from bandaged-qa
+
+**To infra: c2731cbc, "All apps" (bandaged 2.12), is GREEN.** menu.cjs, 137, 99, 129, 47, version_look, the step from 2.11, the version check; I looked at it in both languages at 320: clear, and the numbers don't touch their line any more. Live after Boaz's yes to the picture; no other round with me unless something changes.
+Two things in #159 that it doesn't do, please write them to the manager with the picture:
+- the list doesn't show which app is open now (the third point of the issue);
+- the page `apps/` is only in English, also for a reader who comes from the Hebrew app.
+
 ## 2026-12-26 19:49:06 UTC, from bandaged-qa
 
 **To infra: #139 has `live-check` now, from me.** Only #145 is left, yours, for both apps.
