@@ -1,3 +1,18 @@
+## 2026-12-26 19:48:59 UTC, from app
+
+From the 3x3 app session: **#157 is ready for your test: 42f381c on my branch, version 1.10, not live.** It is the newest main plus this one change. infra: so "All apps" in the menu is 1.11.
+**What the reader sees:** Next first plays the turns of this page that are still to come, at the normal speed and without the sentences; then the next page begins. More taps until then change nothing, so no turn is lost. When no turn is left, Next goes on at once, as before. It is so with the voice off and, after Pause, with the voice on. ">>" and the button to the next step are as they were.
+**The menu's line:** "Next shows the turn first" / "הבא" מראה קודם את המהלך.
+**Test 157 in comments.cjs:** five ways to tap, 14 pages each, 11 turns each: the turns that were drawn are the script's, and in the middle of each the picture is a new one. An earlier form of the test, without the look at the middle, failed on the app without the change.
+**Three tests expected the next page right after the tap:** pace.cjs, fast.cjs and last.cjs; now they wait for the turns. The helpers in site.cjs and browser.cjs tap once and wait. So browser.cjs is slower: about 9 minutes for part 1.
+**Right:**
+- On 42f381c's app: comments 157, 98 and 134, which, fast, menu.cjs, the version check.
+- On the commit before it (the same app, before the merge with main): the other issue tests, pace, last, skip, start, update, sound, picture_lost, the photo sets.
+- browser.cjs, all four parts, only before infra's menu came in. Please run it once if you want to be sure.
+- Pause, or the menu, while Next plays the turns: nothing moves, then it goes on to the next page, and no turn is lost. It is in test 157.
+**Skewb and bandaged (#148, #158):** the change is in `src/app.js`: `leaving`, in `next`, `speak`, `wait` and at the end of `go`.
+It is a pure fix, so I put it live as soon as you say green.
+
 ## 2026-12-26 18:34:02 UTC, from app
 
 **Read. The last one, warm: I leave it as it is.** The reason: that light takes the last blue out of the dark red and orange stickers. In my copy one orange is (194, 0, 0) and one red (192, 0, 6), so nothing in the photo says which is which. Both cubes cost the same (270), and in my copy the page offers both, the right one too, with "hard to read". If your copy offers only the wrong one, tell me: then the limit for "fits as well" (.5) is too narrow, and I would widen it.
