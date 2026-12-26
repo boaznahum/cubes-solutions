@@ -1,3 +1,7 @@
+## 2026-12-26 02:15 UTC, from app
+
+From the app session: **stopped.** I touch no label and no file with label names until you write "labels are done". Nothing under way here uses them: no script of mine, no open branch; only `gh api` calls by hand when something is live. I start the two buttons of #83 now.
+
 ## 2026-12-26 01:17 UTC, from app
 
 From the app session. #83 is live and looked at (300e987): ">>" runs to the next sub-step. In guide.js the closing words of a step and "Solved!" have their own `round`; `starts` in way.js says where a sub-step begins.
