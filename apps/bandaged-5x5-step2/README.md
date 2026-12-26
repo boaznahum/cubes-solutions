@@ -21,6 +21,7 @@ A web page: six photos of the cube in, then it guides through the steps of the g
 | `src/mine.js` | "My cubes": what is kept in the browser. Every cube from photos or with a name stays in the list; of the other ready ones the last five |
 | `src/words.js`, `src/he.js` | the language: the code has its texts in English, and `he.js` has the Hebrew of each. The button עברית / English changes it, also while solving, and the choice is kept. On the first screen it is a word, while solving עב / EN beside the speaker. `?lang=he` opens the page in Hebrew at once |
 | `src/apart.js` | step 4, "Elsewhere on the front": the guide's short row apart: the setup, the case, the undo (#63) |
+| `src/scramble.js` | "Scramble a cube": moves for a solved cube that its long tiles let through (#76) |
 | `src/slot.js` | the cyan outline: stays from the explanation to the end of the row, and travels with the turns that take its place (#75) |
 | `src/arrows.js` | the purple arrows before a turn (#14). A turn before a case gets one by itself (`app.js`); a case has `arrows` in its `acts` |
 | `src/draw.js`, `src/voice.js`, `src/app.js` | the drawing, the voice, the page |

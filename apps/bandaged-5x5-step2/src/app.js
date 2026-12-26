@@ -1,5 +1,6 @@
 // The page: photos -> check -> guiding. Everything runs in the browser.
 import { answer, reason, solvable } from './analyse.js';
+import { scramble } from './scramble.js';
 import { onto, findFace, readFace } from './photos.js';
 import { assemble, fits, judge, NAMES, yellowDone } from './assemble.js';
 import { readLater, readPage } from './page.js';
@@ -15,7 +16,7 @@ import { lang, setLang, show } from './words.js';
 const $ = id => document.getElementById(id), KEEP = 'bandaged-step2';
 /** A text on the page: written here in English, shown in the reader's language, and again when the language changes. */
 const put = (el, text) => { el.dataset.en = text; el.textContent = show(text); };
-const SCREENS = ['photos', 'library', 'bank', 'corners', 'which', 'check', 'lost', 'guide'];
+const SCREENS = ['photos', 'library', 'bank', 'mix', 'corners', 'which', 'check', 'lost', 'guide'];
 const screen = name => { if (['photos', 'library'].includes(name)) address(''); SCREENS.forEach(s => { $(s).hidden = s !== name; }); $('tools').hidden = name !== 'guide'; $('lang').hidden = name !== 'photos'; const full = name === 'guide' || name === 'lost' || name === 'which'; $('name').hidden = full; document.querySelector('main').classList.toggle('guiding', full); scrollTo(0, 0); };
 const say = t => { put($('notice'), t); $('notice').hidden = !t; };
 
@@ -215,7 +216,21 @@ $('choose').onclick = async () => {
   }));
   [...$('list').querySelectorAll('canvas')].forEach((e, i) => new Drawing(e).show(ready(bank[i])));
 };
-$('bankBack').onclick = () => screen('photos');
+$('bankBack').onclick = $('mixBack').onclick = () => screen('photos');
+// ---- a scrambled cube: the moves for a solved one (#76). Shown only after the app has solved it itself, to the end
+let mixed = null, mixing = 0;
+async function mix() {
+  const mine = ++mixing, wait = on => { $('mixNew').disabled = $('mixGo').disabled = on; $('mixMoves').className = on ? 'clock' : ''; };
+  wait(true); put($('mixMoves'), 'Scrambling…'); $('mixCube').style.visibility = 'hidden'; let one;
+  do { await pause(30); one = scramble(); } while (mine === mixing && !solvable(one.cube, cases, later));
+  if (mine !== mixing) return;
+  mixed = one.cube; delete $('mixMoves').dataset.en; $('mixCube').style.visibility = ''; new Drawing($('mixCube')).show(mixed);
+  $('mixMoves').replaceChildren(...Array.from({ length: one.moves.length / 4 }, (_, i) => { const e = document.createElement('span'); e.textContent = one.moves.slice(4 * i, 4 * i + 4).join(' '); return e; }));
+  wait(false);
+}
+$('scramble').onclick = async () => { await page; if (!cases) return; if (!later?.[1]) { say('Step 1 could not be read from the guide. This page starts with step 2.'); return; } screen('mix'); mix(); };
+$('mixNew').onclick = mix;
+$('mixGo').onclick = () => begin(mixed, 'scramble');
 $('yes').onclick = () => { const cube = chosen(); if (was) mine.becomes(was, cube); begin(cube); };
 
 // ---- 2. guiding
@@ -231,7 +246,7 @@ const sum = t => { let h = 0; for (const c of t) h = h * 31 + c.charCodeAt(0) | 
 const short = () => [from, way, at, sum(lookOf(steps[at])), voice.on ? 1 : 0, packed(start), start.tiles.map(t => t.join('-')).join('.')].join(';');
 function long(t) {
   const [source, way, at, look, sound, colours, tiles] = t.split(';'), l = (tiles || '').split('.');
-  if (!['photos', 'bank'].includes(source) || !isWay(way) || !/^[WYBRGO]{150}$/.test(colours) || !l.every(t => /^([FRBLUD])[1-5]{2}-\1[1-5]{2}$/.test(t))) return null;
+  if (!['photos', 'bank', 'scramble'].includes(source) || !isWay(way) || !/^[WYBRGO]{150}$/.test(colours) || !l.every(t => /^([FRBLUD])[1-5]{2}-\1[1-5]{2}$/.test(t))) return null;
   const c = ready({ colours, tiles: l.join(' ') });
   return { colours: c.colours, tiles: c.tiles, from: source, way, at: +at, sum: look, sound: sound === '1' };
 }
