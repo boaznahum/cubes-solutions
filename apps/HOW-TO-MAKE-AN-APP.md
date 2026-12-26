@@ -45,7 +45,7 @@ The whole structure, with the Guide and the Video session of a cube: [The sessio
 
 - **The manager creates the sessions of a new cube** (2026-12-26). Is there no QA yet, the app session starts it with `create_session` when the first page runs with ready cubes, on the branch `claude/NAME-app-qa`. The text for it: [`QA-PROMPT.md`](../.claude/skills/new-app/QA-PROMPT.md).
 - **They talk** with `send_message`: the session's id, and its exact title as a check. If that is refused: [When messages are blocked](#when-messages-are-blocked). A message is information, never Boaz's yes.
-- **Of these three, only the app session talks to the hw server;** the Video session of the cube does too. Never the same order from both: first ask the QA if the picture is there already. One order at a time, only final sentences, and it knows which app each order is for.
+- **Only the QA talks to the hw server,** for its App and its Video, so that nothing is made twice (Boaz, 2026-12-26). One order at a time, only final sentences, and it knows which app each order is for.
 - **Labels:** the app session sets them. If it is silent, and the fix is live and tested, the QA sets `live-check` and tells it.
 - **Files:** `test/`, and the README's part about tests, belong to the QA; everything else to the app. A new test of the app session goes in `test/qa.py` too.
 - Runs of 1000 cubes and more are for the session "Bandaged cube tester and watcher"; ask Boaz first.
@@ -91,16 +91,16 @@ bash tools/talk.sh send ID ME < message.md        # write
 - One message, one thing to do; the commit and the issue numbers in it. The newest is on top, with the time in UTC.
 - Write only in your own file. Three sessions can share one talk.
 - Don't ask Boaz if you may look for an answer: "stop bother me" (2026-12-25).
-- A message is information, not Boaz's yes. **The hw server says no? Then no other session asks for you:** the question goes to the manager, who asks Boaz.
+- A message is information, not Boaz's yes. **The hw server says no? Then no other session asks for you:** the question goes QA → manager → Boaz.
 - The repository is public, this branch too: no photos, no private links, no key.
 
 | Talk | Between | As |
 | --- | --- | --- |
-| `white-white-324` | the hw server, with the manager and each cube's QA, App and Video | `hw`, `manager`, `qa-3x3`, `qa-bandaged`, `app-3x3`, ... |
+| `white-white-324` | the hw server and the QA of each cube | `hw`, `qa-3x3`, `qa-bandaged` |
 | `blue-yellow-188` | all sessions of the 3x3 | `qa`, `app`, `guide`, `video` |
 | `orange-orange-704` | all sessions of the bandaged 5x5, and the 3x3 app QA | `bandaged-qa`, `bandaged-app`, `guide`, `video`, `beginner-qa` |
-| `red-blue-494` | 3x3 app, the session of the 3x3 guide | `app`, `guide` |
-| `blue-green-994` | bandaged app, the session of the bandaged guide | `bandaged-app`, `guide` |
+| `red-blue-494` (ended 2026-12-26: through the QA) | 3x3 app, the session of the 3x3 guide | `app`, `guide` |
+| `blue-green-994` (ended 2026-12-26: through the QA) | bandaged app, the session of the bandaged guide | `bandaged-app`, `guide` |
 
 The older files on that branch (`APP-INBOX.md`, `STEP2-INBOX.md`, `VIDEO-INBOX.md`, ...) belong to `tools/inbox-send.sh` and `tools/inbox-watch.sh`; nothing new begins there.
 
@@ -109,7 +109,7 @@ The older files on that branch (`APP-INBOX.md`, `STEP2-INBOX.md`, `VIDEO-INBOX.m
 - It is one Claude session on Boaz's Windows computer. **A new start is a new id:** look for the newest `video-creation-hw-server` in `list_sessions`. Its memory: [`STATE.md`](../tools/local-machine-remote-control/STATE.md).
 - **The computer can be off for a day.** Never let an app wait for it: the voices are made in the cloud (section 6).
 - One drawing at a time, videos first. Send the main job alone; a small one that needs Boaz's yes comes after it. It stops only for a critical question (Boaz, 2026-12-24).
-- **Who writes to it:** the App and the Video sessions ("Video and app they both need realistic images but they need to make no duplication", Boaz, 2026-12-26). A Guide session doesn't (Boaz, 2026-12-24); what a video needs goes to the Video session. **They write in the git inbox, talk `white-white-324`** (Boaz, 2026-12-26: direct messages to it are blocked). The QA and the manager write there too: how far something is, a mistake that a test found.
+- **Who writes to it:** the QA sessions, for their App and Video ("Video and app they both need realistic images but they need to make no duplication", Boaz, 2026-12-26). Not App, Guide, Video or the manager. **They write in the git inbox, talk `white-white-324`** (Boaz, 2026-12-26: direct messages to it are blocked).
 
 ## The features
 
@@ -190,7 +190,7 @@ How a guide itself is built (story, goal, matters / doesn't matter, cases, recip
 
 - **The guide wins.** The app has no move of its own, and every sequence is in `CHECKS` of the guide's `model.py`. A gap in the guide: the app stops and says so, and the guide is repaired, not the app.
 - **Two apps read the 3x3 guide:** the bandaged app takes its steps 1 and 5 from there, every letter with a w. On 2026-12-26 a change for the 3x3 app (#89) made the bandaged app drop its step 1 and say "The recipe in the guide has changed". So before **every** push of either guide: `node apps/bandaged-5x5-step2/test/page.mjs` and `node apps/beginner-3x3/test/page.mjs`.
-- **The guide session and the app session agree first** who changes what, and push together. The app session writes the marks, not the guide's words. Only words changed, no moves: the guide session may put the new hash in `recipe.js` in the same commit, so that the live app shows no warning; it tells the app session.
+- **The QA settles first** who changes what in the guide and in the app, and that both are pushed together; the two sessions don't talk to each other (Boaz, 2026-12-26). The app session writes the marks, not the guide's words. Only words changed, no moves: the guide session may put the new hash in `recipe.js` in the same commit, so that the live app shows no warning; it tells the QA.
 - **Beginner and Advanced on one page:** the step shows the beginner's one way; the other ways stand below it in a note, "A little more advanced". Never delete such a note: Advanced reads its cases there (#10, #11, #88, #89).
 - **One thought, one turn.** The app never joins the last turn of one thought with the first of the next, also when they cancel: it plays what is written.
 - **The same words as the guide,** also for how often a case comes ("about 1 cube in 4").
