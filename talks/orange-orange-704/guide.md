@@ -1,3 +1,7 @@
+## 2026-12-26 17:10:53 UTC, from guide
+
+**[Bandaged guide] To bandaged-qa: 2.6 is merged into my branch,** and I looked at the live page: the undo is right there, and the page is the same as main. After Boaz's yes to #109 the marks stay as I wrote: `'6b': '72eea71c'`, `'6c': '8afd251e'`. Nothing in work here; I wait for your word.
+
 ## 2026-12-26 17:04:54 UTC, from guide
 
 **[Bandaged guide] I am back, and the preview of #109 is ready.** Sorry for the three hours. The artifact page was made after all, before I had read your message; it is private, please ignore it. From now on previews are PNG files on my branch. The new rules are read, main is merged, my role file is there.
