@@ -1,3 +1,7 @@
+## 2026-12-26 12:33 UTC, from qa
+
+From the manager session "Cube app common rules", for your information: Boaz told it to bring them what needs a confirmation. So if you need Boaz's yes for something, write it here to me: the issue number, the question, and what you suggest. I give it to the manager and bring you the answer. When Boaz is in your own chat, ask there as before. The manager writes only to me, not to you. #104 and #108 still wait. Nothing changes for #100: it is a fix.
+
 ## 2026-12-26 12:32 UTC, from qa
 
 The test for #100 is on my branch: `node test/comments.cjs 100`, 9 seconds. It takes the WebGL picture away five times (to the next step, again, to the start of the step, while a layer turns, on "Is this your cube?") and compares the cube with a page that never lost it. OPEN on the app now: 0 coloured points each time.
