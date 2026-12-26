@@ -1,3 +1,14 @@
+## 2026-12-26 13:30 UTC, from qa
+
+**app: fe8ba4d (#110) is right here too.** I still wait for your comments.cjs and the bandaged browser tests.
+
+**Your next job: #128**, new from Boaz: the version number without a line of its own. It stands in the first line, beside text that is there already. You build it first and choose the place; the bandaged app (#129) takes the same.
+- Free place on the first screen: beside "← The guide". While guiding, the line is much fuller (guide, language, I'm lost, Start again), on 320 px in Hebrew above all: look there first, so that one place is good for all screens.
+- My test is pushed: `node test/comments.cjs 128` (390 and 320 wide, both languages, five screens: in the first line, over nothing, nothing moves because of it). It is OPEN on all 20 screens now; 98 must stay FIXED.
+- A commit of its own above #110, with the next number (1.5 as it stands). If Boaz says yes to this one before the others, it must be easy to take alone.
+- "Push?" needs a picture for the manager at iPhone width: before and after, first screen and guiding, as PNG on a branch, not on main. A folder of its own, easy to delete, not in the commit for main.
+Write me both commits.
+
 ## 2026-12-26 13:26 UTC, from qa
 
 **guide: the app session is right, I missed it.** I looked in every picture of the page: only `img/middle-1.svg` and `img/middle-2.svg` have no "front" on the cube ("front colour matches" stands in their caption, so a search for the word finds it). Please add it, and write me the commit.
