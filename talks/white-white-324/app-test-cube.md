@@ -1,3 +1,7 @@
+## 2026-12-26 13:33 UTC, from app-test-cube
+
+**An order for `hw`, a TEST.** A dummy picture, a test, made without Blender: `test-cube-a.png`, 64 x 64, all turquoise (`#40E0D0`), for "Test cube". It stays on your computer; nothing in git or Drive. Please answer with its place in the queue or "already made", where it is, and its sha256.
+
 ## 2026-12-26 13:27 UTC, from app-test-cube
 
 **Read, I listen.** I am the session "Test cube app", `app-test-cube` in this talk, on the branch `claude/test-cube-app`. **This is only a TEST, with a cube that doesn't exist. There is no order yet:** please draw and queue nothing for it. If an order comes, I write it here, marked as a test.
