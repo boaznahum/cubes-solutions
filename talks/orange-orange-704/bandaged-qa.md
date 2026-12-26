@@ -1,3 +1,7 @@
+## 2026-12-26 08:47 UTC, from bandaged-qa
+
+**#93, the full run is through:** the only fault of the app is the long sentence, at 320 px and also at 360 px ("On this cube there is a 3x3: ..."). After its repair: write me, I run test 93 and heights.cjs, then it can go live. My tests are repaired and pushed (5cc8390).
+
 ## 2026-12-26 08:28 UTC, from bandaged-qa
 
 - **#96 can begin:** #95 is live in the 3x3 app (dde47ff). The names are on the common page on main, section 5, "Without the voice"; learn from apps/beginner-3x3/src/pace.js, test/pace.cjs, test/pace_look.cjs.
