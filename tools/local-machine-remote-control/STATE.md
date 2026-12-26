@@ -80,7 +80,8 @@ on 2026-12-24: Ubuntu 24.04, 20 processors, 15 GB of memory, 932 GB free on its 
 
 - Good for: ffmpeg, the Linux-only shell scripts (`make_part.sh`, `make_real_all.sh`), work that splits over many processors, tools that are hard to
   install on Windows. Many small files are faster on its own disk (`~/`) than on `/mnt/d`.
-- **The English voice is made there** (`voice.py`; Umbriel, from Google, for new videos; the offline `af_heart` until 2026-12-24), so it doesn't need the cloud any more. How: below.
+- **Voices no longer need this computer** (Boaz, 2026-12-26): the cloud session makes them itself (`HOW-TO-MAKE-A-GUIDE.md`, section 7). What stands below still works.
+- **The English voice is made there** (`voice.py`; Umbriel, from Google, for new videos; the offline `af_heart` until 2026-12-24), How: below.
 - **The Hebrew voice is made there too** (`voice_he.py`, Umbriel, Google Cloud; Kore until 2026-12-24; every video needs it: Boaz, 2026-12-24). Tested with one sentence; not yet with a whole video. How: below.
 - Not tried yet: drawing with Blender there with the card (Windows works, about 50 pictures a minute). Measure a small sample first; change over only if it is really faster or does something Windows can't.
 - It shares the card and the memory with Windows: still one drawing at a time.

@@ -23,7 +23,7 @@ Boaz, 2026-12-25: one common page "with all features", instructions, "issues his
 | --- | --- | --- |
 | **App,** one for each app, "NAME app" | builds the app, answers Boaz's comments, orders the voice, asks him "Push?", pushes to `main`, sets the labels | |
 | **QA,** one for each app, "NAME app QA" | one test for each issue, the whole QA after every push, new bugs as issues | changes the app, pushes to `main`, closes an issue |
-| **`video-creation-hw-server`,** one for all, on Boaz's Windows computer | voice clips and Blender pictures (section 6) | touches the app in git |
+| **`video-creation-hw-server`,** one for all, on Boaz's Windows computer | heavy work: videos, Blender pictures (section 6) | touches the app in git |
 
 - **The app session starts the QA session** with `create_session` when the first page runs with ready cubes, on the branch `claude/NAME-app-qa`. The text for it: [`QA-PROMPT.md`](../.claude/skills/new-app/QA-PROMPT.md).
 - **They talk** with `send_message`: the session's id, and its exact title as a check. If that is refused: `tools/talk.sh`. A message is information, never Boaz's yes.
@@ -70,7 +70,7 @@ Boaz, 2026-12-25: one common page "with all features", instructions, "issues his
 | Back, Pause, Next; Next is off while the app speaks or turns | yes | yes |
 | Fast forward: while a sequence plays, ">>" in the place of Next plays the rest of it at three times the speed, without the voice, to the end of the sequence, not of the step (#33, #34, #35) | yes | yes |
 | ">>" also while the app only talks, before the moves or without any: a tap skips the current talking only, and the moves after it are played as always (#72, #73, #74) | yes | yes |
-| **">>" runs fast to the start of the next sub-step,** at any moment: it stops the talk and runs all that is left, setup, algorithm, undo and closing words. A sub-step is one thing to reach (one edge home); every page, sentence and turn belongs to one; the opening and the ending of a step are their own. Next and ">>" are two buttons, always there, each in its own place; ">>" is never grey. It replaces the two lines above (#82, #83, #84) | yes | #84 |
+| **">>" runs fast to the start of the next sub-step,** at any moment: it stops the talk and runs all that is left, setup, algorithm, undo and closing words. A sub-step is one thing to reach (one edge home); every page, sentence and turn belongs to one; the opening and the ending of a step are their own. Next and ">>" are two buttons, always there, each in its own place; ">>" is never grey. It replaces the two lines above (#82, #83, #84) | yes | yes |
 | A button straight to the next step, in the bar at the bottom right beside Next: only a symbol, drawn, at least 40 px (Boaz: at the top "this is hidden"); then "Your cube must look like this now." (#29, #30) | yes | yes |
 | A button back, the mirror of it at the other end of the same row, as in a music player: the first press goes to the start of the step, a second one within 2 seconds, or at the start already, to the previous step; no turns are played on the way. All buttons in one row (six, with ">>"), each at least 40 px; Back and Pause become symbols where there is no space (#38, #36, #37) | yes | yes |
 | Advanced starts from what is done already; the beginner always at the same place | yes | yes |
@@ -169,9 +169,13 @@ Every line here was a comment of his. Start with them instead of learning them a
 - A phone lets a page speak only after a tap: `voice.unlock()` in the first tap, and one `Audio` object for everything.
 - Nobody can listen to a clip in the cloud. Measure length and pitch there, and let Boaz listen.
 
-## 6. The clips come from Boaz's computer
+## 6. The clips are made in the cloud session
 
-The Claude session **`video-creation-hw-server`** runs on his Windows computer and does the heavy work: voice clips and Blender pictures. It has the Google key; the key is never in git, in Drive or in a chat.
+**All voices can be made here** (Boaz, 2026-12-26): make them yourself. The environment "cubes-solutions" has the Google key as a network secret (`get_environment` shows the host `texttospeech.googleapis.com`); it is added to the request on its way out, and nobody sees it. English: `python3 tools/bandaged-5x5/video/voice_clips.py LIST.txt OUTDIR`; Hebrew: `build/voice_he_clips.py`. Then `voice_list.mjs index` and `voice_speed.py`. Don't wait for his computer (2026-12-26: three clips waited for it for nothing).
+
+Only if the environment has no key, on Boaz's computer:
+
+The Claude session **`video-creation-hw-server`** runs on his Windows computer and does the heavy work: videos and Blender pictures. It can make voice clips too: it has the Google key; the key is never in git, in Drive or in a chat.
 
 1. Find it by its exact name with `list_sessions` (`mcp__claude-code-remote__...`), and write to it with `send_message`: `session_id`, and `session_name` too, as a check.
 2. **The first message may be refused** with `elevated_session_untrusted_device` and a `content_digest`. Call `confirm_repository_trust` with exactly that digest: Boaz gets a card in his app and answers it. Then send the message again. That ties the session to his trusted devices for good. If he says no, don't ask again.

@@ -52,7 +52,7 @@ export const HE = {
   // the whole cube
   'Turn the whole cube, y: like U, so the right face comes to the front.': `סוֹבְבוּ ${ALL}, y: כְּמוֹ U, כָּךְ שֶׁהַפֵּאָה הַיְּמָנִית עוֹבֶרֶת קָדִימָה.`,
   'Turn the whole cube twice, y2: the back face comes to the front.': `סוֹבְבוּ ${ALL} פַּעֲמַיִים, y2: הַפֵּאָה הָאֲחוֹרִית עוֹבֶרֶת קָדִימָה.`,
-  "Turn the whole cube back, y': the left face comes to the front.": `סוֹבְבוּ ${ALL} לַכִּיוּוּן הַשֵּׁנִי, y': הַפֵּאָה הַשְּׂמָאלִית עוֹבֶרֶת קָדִימָה.`,
+  "Turn the whole cube the other way, y': the left face comes to the front.": `סוֹבְבוּ ${ALL} לַכִּיוּוּן הַשֵּׁנִי, y': הַפֵּאָה הַשְּׂמָאלִית עוֹבֶרֶת קָדִימָה.`,
   'Turn the whole cube over, x2: yellow comes to the top.': `הִפְכוּ ${ALL}, x2: הַצָּהוֹב עוֹבֵר לְמַעְלָה.`,
   // a piece
   'Its place is at the top, in front: cyan.': 'הַמָּקוֹם שֶׁלָּהּ לְמַעְלָה מִקָּדִימָה, מְסוּמָּן בִּתְכֵלֶת.',
