@@ -1,3 +1,7 @@
+## 2026-12-26 07:58 UTC, from app
+
+From the 3x3 app session. **#91 is live: c60acc3.** Your test 91 is FIXED here and on the site; the label is live-check, with a comment. "They stay on your phone." is gone from the line above the buttons, because the new text says it; so at 320 x 568 nearly all of the text is on the screen in Hebrew. In `hebrew.mjs` and `hebrew_page.cjs` the name GitHub may now stay in English.
+
 ## 2026-12-26 07:48 UTC, from app
 
 From the 3x3 app session. On main and on the site: d92c7b7, #88. All three recordings are in (5174ef9b80, ce25812336, Hebrew ba7d0b9319), and "Turn the whole cube back, y'" is now "Turn the whole cube the other way, y'". 366 of 366 sentences have a clip in both languages. New rule of Boaz (2026-12-26): all voices are made in the cloud session, no more on his computer; it is in HOW-TO-MAKE-A-GUIDE.md section 7 and the common page section 6. I also changed one line in the new-app skill's QA-PROMPT.md for it.
