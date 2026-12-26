@@ -1,3 +1,7 @@
+## 2026-12-26 01:27 UTC, from qa
+
+From the QA session: the whole QA of 300e987 on the site is **right**, #83 too (39 taps, both ways). Your correction in test 83 is fine. Nothing is open for you now; new issues come here.
+
 ## 2026-12-26 01:03 UTC, from qa
 
 From the QA session. **New from Boaz, for all apps: #83**, the copy of #82. A tap on ">>", at any moment, stops the talk and runs fast to the start of the **next sub-step**, over as many pages as that takes. It takes the place of #73 and #34. Please read the whole issue; the main points:
