@@ -36,7 +36,8 @@ export class Drawing {
     this.size();
     const { width: w, height: h } = this.el, g = this.g;
     const colours = cube => { const grey = {}; if (this.matters) for (const p of PLACES) { const name = cube.piece(p); for (const id of squares(p)) grey[id] = !this.matters(name, cube.colours[id], id); } return id => (grey[id] ? 'grey' : cube.colours[id]); };
-    const order = marks => marks.filter(m => m.colour !== 'cyan' || !marks.some(o => o.colour === 'orange' && o.at && o.at === m.at)).sort((a, b) => (b.colour === 'orange') - (a.colour === 'orange')).map(m => ({ ...m, ids: m.ids || squares(m.at) })), M = order(marks), shown = colours(cube);      // the orange one first: what comes later at the same height is not seen
+    const order = marks => marks.filter(m => m.colour !== 'cyan' || !marks.some(o => o.colour === 'orange' && !o.along && o.at && o.at === m.at)).sort((a, b) => (b.colour === 'orange') - (a.colour === 'orange'))
+      .map(m => ({ ...m, ids: m.ids || squares(m.at), inner: m.colour === 'cyan' && marks.some(o => o.along && o.at === m.at) })), M = order(marks), shown = colours(cube);      // the orange one first: what comes later at the same height is not seen. A place that is not reached yet, under a piece that is only `along`: cyan inside the orange
     const layer = (draw, alpha) => { S.start(w, h, this.s, this.ox, this.oy); draw(); g.save(); g.globalAlpha = alpha; g.drawImage(S.el, 0, 0, w, h, 0, 0, w, h); g.restore(); };
     g.clearRect(0, 0, w, h);
     // the floating faces don't turn: they go as a turn begins and come with their new colours as it ends, so that no old colour stands beside a Skewb that has turned

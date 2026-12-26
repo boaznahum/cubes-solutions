@@ -51,7 +51,7 @@ export function script(start, rules, way, { from = 'photos', open = null } = {})
   function play(name, parts, words, marks, { tail = null, arrows = null } = {}) {
     parts.forEach((moves, k) => {
       const row = moves.join(' '), last = k === parts.length - 1, sum = parts.length > 1 ? `${k + 1} of ${parts.length}` : '', say = (words[k] || []).filter(Boolean), done = why(last && tail), base = { name, sum, rule: played };
-      const lead = say.map((t, i) => (typeof t === 'string' ? { say: t, ...(!k && !i ? { marks } : {}), ...(!k && arrows && i === say.length - 1 ? { arrows } : {}) } : t));
+      const lead = say.map((t, i) => ({ ...(typeof t === 'string' ? { say: t, ...(!k && !i ? { marks } : {}) } : t), ...(!k && arrows && i === say.length - 1 ? { arrows } : {}) }));
       if (whole(moves[0])) { step({ ...base, title: 'Turn half round', acts: [...lead, ...hands(moves)], before: marks, marks: after(marks, moves), wait: slow }); marks = after(marks, moves); return; }
       const fresh = slow && moves.length > 1 && !known.has('row ' + row), again = slow && moves.length > 1 && !fresh && !k && !told.has(row);
       known.add('row ' + row); if (again) told.add(row);
@@ -129,8 +129,11 @@ export function script(start, rules, way, { from = 'photos', open = null } = {})
     play(name, hit.rule.parts, [[hammer()]], marks, { tail: n ? SAY.none : SAY.all });
   }
 
-  /** The star algorithm: the sledgehammer, half round, the sledgehammer again. */
-  function star(name, hit, before, marks, tail) { const first = !known.has('star'); known.add('star'); known.add('sledge'); play(name, hit.rule.parts, [[...before, ...(first ? [SAY.star, ...why(SAY.three)] : [SAY.starAgain])], why(SAY.half), why(SAY.second)], marks, { tail, arrows: [['centre', 'B', 'U'], ['centre', 'U', 'F']] }); }
+  /** The star algorithm: the sledgehammer, half round, the sledgehammer again. The three centres that change places are orange, from its first sentence to its last turn. `own`: outlines that stay as they are (step 3: the yellow centre, and cyan its place); the others are only `along` then. */
+  function star(name, hit, before, own, tail) {
+    const first = !known.has('star'), marks = [...own, ...orange(['B', 'U', 'F'].filter(at => !own.some(m => m.colour === 'orange' && m.at === at))).map(m => (own.length ? { ...m, along: true } : m))], says = t => ({ say: t, marks });
+    known.add('star'); known.add('sledge'); play(name, hit.rule.parts, [[...before, ...(first ? [says(SAY.star), ...why(SAY.three)] : [says(SAY.starAgain)])], why(SAY.half), why(SAY.second)], marks, { tail, arrows: [['centre', 'B', 'U'], ['centre', 'U', 'F']] });
+  }
 
   /** Step 3: the yellow centre to the back, then the star algorithm. */
   function top(hit, now) {
@@ -155,7 +158,7 @@ export function script(start, rules, way, { from = 'photos', open = null } = {})
     if (lay) { const marks = orange(hit.right); step({ title: 'Lay it on its side', name, acts: [...hands(hit.moves), ...why(n ? SAY.down : SAY.rest)], before: marks, marks: after(marks, hit.moves), wait: slow }); return; }
     const marks = orange([hit.at || 'U']);
     if (hit.half) { step({ title: 'Turn half round', name, acts: [{ say: SAY.look, marks, rest: true }, ...why(SAY.behind), ...hands(hit.moves)], before: [], marks: after(marks, hit.moves), wait: slow }); now.looked = true; return; }
-    star(name, hit, n ? [...(now.looked ? [] : [{ say: SAY.look, marks, rest: true }, ...why(SAY.front)]), ...why(SAY.last)] : [], n ? marks : [], null);
+    star(name, hit, n ? [...(now.looked ? [] : [{ say: SAY.look, marks, rest: true }, ...why(SAY.front)]), ...why(SAY.last)] : [], [], null);
   }
 }
 
