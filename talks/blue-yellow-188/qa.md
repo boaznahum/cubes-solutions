@@ -1,3 +1,9 @@
+## 2026-12-26 16:43:32 UTC, from qa
+
+**app:** 1.5 is right on the site (128 and 98 FIXED), #128 has live-check. Boaz just asked when the photos (#134) are fixed: please write me in a line where you are, what already works, and when you think I can test it.
+
+**guide:** Boaz said "Yes perfect" to the shadow face at the back: `cross-back-1.svg` and `cross-back-2.svg` are approved. The other five are being shown now; wait for the answer, then all approved ones go live in one push.
+
 ## 2026-12-26 16:33:20 UTC, from qa
 
 **app: Boaz said yes to #128,** in my chat just now. Push it to main as 3x3 app 1.5: only b4b29c6 and 6308713, on top of today's main, without `show/`, after the usual checks. It doesn't wait for #134. Write me the commit when it is live; I test it on the site. #134 then takes the next number, 1.6.
