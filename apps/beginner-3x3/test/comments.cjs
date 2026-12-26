@@ -126,6 +126,11 @@ const TESTS = {
     }
     return [out[OUT[0]] > 0 && Object.keys(out).length === 1 && !back, `corners taken down: ${Object.entries(out).map(([q, n]) => `${q} ${n} times`).join(', ')}; turns of the back or the left: ${back} of ${turns}`];
   } },
+  88: { says: 'white cross without back moves in Beginner', test: async ({ steps }) => {      // step 1: nothing is turned on the back; the edge that needed U2 B U2 is still there in Advanced, or the test shows nothing
+    const back = { beginner: 0, advanced: 0 }, turns = { beginner: 0, advanced: 0 }, seen = {};
+    for (const s of await steps()) if (s.stage === 'cross') for (const { move } of s.moves) if (!/^[xyz]/.test(move)) { turns[s.way]++; if (/^B/.test(move)) { back[s.way]++; seen[`${s.way} ${s.sequence}`] = (seen[`${s.way} ${s.sequence}`] || 0) + 1; } }
+    return [turns.beginner > 0 && !back.beginner && back.advanced > 0, `turns of the back in step 1: Beginner ${back.beginner} of ${turns.beginner}, Advanced ${back.advanced} of ${turns.advanced}${back.beginner ? '; ' + Object.entries(seen).filter(([k]) => k.startsWith('beg')).map(([k, n]) => `${k}: ${n} times`).join(', ') : ''}`];
+  } },
   21: { says: 'voice off while the clips still load', test: async ({ page }) => {      // a slow connection: the list of the clips never comes; off ends the waiting, and the step goes on with the subtitles
     const p = await page(), text = () => p.textContent('#subtitle'), waits = t => /voice is loading/.test(t); await p.route('**/voice/**/*.json', () => {}); await p.route('**/voice/index.json*', () => {}); await p.reload(); await p.waitForTimeout(1000);
     await ready(p, 5); await p.waitForFunction(() => /voice is loading/.test(document.getElementById('subtitle').textContent), null, { timeout: 5000 }); await p.click('#sound'); await p.waitForTimeout(1500); const after = await text();

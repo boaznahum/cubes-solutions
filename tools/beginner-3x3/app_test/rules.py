@@ -33,6 +33,8 @@ BOAZ = "U D' R' D R D' R' D R D' R' D R D' R' D R U D' R' D R D' R' D R U U L' U
 # White cross. The edge's colour is in front. Where the edge is, the face its white is on: the moves
 CROSS = {"FR R": "F'", "FL L": "F", "FR F": "U' R U", "FL F": "U L' U'", "BR B": "U' R' U", "BL B": "U L U'",
          "BR R": "U2 B U2", "BL L": "U2 B' U2", "DF D": "F2", "DF F": "F' U' R U"}
+# Not in Advanced (Boaz, 2026-12-26, issue 88): no back moves for a beginner. The whole cube turns first, and back at the end
+CROSS_TURNED = {"BR R": "y U2 R U2 y'", "BL L": "y' U2 L' U2 y"}
 CROSS_TOP = {"UR": "R'", "UB": "U R' U'", "UL": "U2 R' U2", "UF": "U' R' U"}           # on top, wrong: down to the front right, the top back
 SWAP = "R U R' U R U2 R' U"                                                          # the one swap: front and left
 CYCLE = "U R U' L' U R' U' L"                                                        # the one corner cycle
@@ -70,7 +72,8 @@ def same(m):
 
 
 class Referee:
-    def __init__(self, st):
+    def __init__(self, st, way=""):
+        self.way = way
         self.st, self.bad, self.turns, self.seen = st, [], {}, set()
 
     def fits(self, at):
@@ -112,7 +115,7 @@ class Referee:
     def cross(self, moves, stage):
         moves, home = list(moves), set()
         while moves:
-            if is_whole(moves[0]):
+            if is_whole(moves[0]) and not self.turned(moves):
                 self.play([moves.pop(0)])
                 continue
             front = M.centre(self.st, M.NORMAL["F"])
@@ -141,6 +144,12 @@ class Referee:
         if not all(self.fits(k) for k in TOP):
             self.fail(stage, "at the end of the step", [], "all four white edges home")
 
+    def turned(self, moves):
+        """Does the whole cube turn here because the edge is at the back, and not to come to the next edge?"""
+        front = M.centre(self.st, M.NORMAL["F"])
+        row = self.way != "advanced" and M.centre(self.st, M.NORMAL["U"]) == "white" and CROSS_TURNED.get(" ".join(self.look(self.st, {"white", front})))
+        return row and moves[:5] == row.split()
+
     def cross_rule(self, front):
         """(where the edge is, in words; the rows that may come now). The whole way until the edge is in."""
         t, st, out = {"white", front}, self.st, []
@@ -152,7 +161,7 @@ class Referee:
             out = [next(m for m in ("", "D", "D'", "D2") if self.look(M.run(m, st), t)[0] == "DF")]
         out = [m for m in out if m]
         at, white = self.look(M.run(" ".join(out), st), t)
-        row = CROSS[f"{at} {white}"].split()
+        row = (CROSS if self.way == "advanced" else {**CROSS, **CROSS_TURNED})[f"{at} {white}"].split()
         return say, [turn + row for turn in (same(out[0]) if at[0] == "D" and out else [out])]
 
     @staticmethod
@@ -244,7 +253,7 @@ def guide(cube):
 
 def judge(job):
     cube, way, holding, told = job
-    ref = Referee(M.run(f"{cube} {holding}"))
+    ref = Referee(M.run(f"{cube} {holding}"), way)
     if way != "the guide":                      # the guide's page always starts from white
         ref.start(told, way)
     for stage, moves in told:
@@ -336,8 +345,8 @@ def scrambles(n, seed):
 # the guide's own solution, with one thing changed. A few change no cube, only the way: these must be caught too
 SWAP_RIGHT = "U " + SWAP + " U'"                                    # a second swap, for front and right
 BACK = "L' U R U' L U R' U'"                                         # the reverse corner sequence
-SPOILS = [("cross", "U' R U", "R' D' R F2 R"), ("cross", "U' R U", "E R E'"), ("cross", "U' R U", "U' R"), ("cross", "U' U'", "U2"), ("cross", "F'", "F"), ("cross", "U2 B U2", "U2 B' U2"),
-          ("cross", "U2 B U2", "R2 U' F' U R2"), ("cross", "U2 B U2", "U' R2 U F'"), ("cross", "U' R' U F'", "F U' R U"), ("cross", "F' U' R U", "F' R' D' R F2"), ("cross", "y", ""),
+SPOILS = [("cross", "U' R U", "R' D' R F2 R"), ("cross", "U' R U", "E R E'"), ("cross", "U' R U", "U' R"), ("cross", "U' U'", "U2"), ("cross", "F'", "F"), ("cross", "y U2 R U2 y'", "U2 B U2"), ("cross", "y' U2 L' U2 y", "U2 B' U2"), ("cross", "y U2 R U2 y'", "y U2 R' U2 y'"),
+          ("cross", "y U2 R U2 y'", "R2 U' F' U R2"), ("cross", "y U2 R U2 y'", "U' R2 U F'"), ("cross", "y U2 R U2 y'", "y U2 R U2"), ("cross", "U' R' U F'", "F U' R U"), ("cross", "F' U' R U", "F' R' D' R F2"), ("cross", "y", ""),
           ("corners", "D' R' D R", "R' D' R D R' D' R"), ("middle", "U R U' R' U' F' U F", "R U' R' U' F' U F"), ("up", "F R U R' U' F'", "F R U R' U' R U R' U' F'"),
           ("sides", f"U' {SWAP} U", SWAP), ("sides", f"U' {SWAP} U", "R' U' R U' R' U2 R"), ("sides", f"{SWAP} U' {SWAP} U", SWAP_RIGHT), ("sides", SWAP, "R U R' U R U2 R'"),
           ("places", f"{CYCLE} {CYCLE}", BACK), ("places", f"{CYCLE} {CYCLE}", f"{CYCLE} y {CYCLE}"), ("places", CYCLE, BACK), ("places", CYCLE, ""), ("places", CYCLE, " ".join([CYCLE] * 4)),

@@ -90,13 +90,15 @@ def referee(step, was, now, hit, way, again=False):
 
 
 def simple_rules(step, moves, rule, way):
-    """Boaz's rules (2026-12-25), whatever the page says: his moves for the cross, one swap, one corner sequence; Beginner: a white corner is taken down only at the front right."""
+    """Boaz's rules (2026-12-25), whatever the page says: his moves for the cross, one swap, one corner sequence; Beginner: a white corner is taken down only at the front right, and nothing is turned on the back in the cross."""
     text = " ".join(moves)
     if rule["case"] == "corner-out" and way == "simple":
         return "" if text == "R' D' R" else "a corner is taken down with " + text
     if step == "cross":
         white, place = rule.get("shows", " ")[-1], rule["at"]
         ok = {" ".join(x for x in (t, M.CROSS_OUT, M.inverse(t)) if x) for t in ("", "U", "U2", "U'")} if rule["case"] == "cross-out" else {M.CROSS_CASES.get((place, white))}
+        if way == "guide":
+            ok |= {{("BR", "R"): M.CROSS_BACK_RIGHT_ADV, ("BL", "L"): M.CROSS_BACK_LEFT_ADV}.get((place, white))}
         return "" if text in ok else "not the moves of the cross: " + text
     if step == "sides":
         s = M.SWAP
@@ -180,6 +182,9 @@ SPOILS = [                                                      # (what, how): e
     ("step 1: R' and R mixed up, back right", lambda s: s.replace("data-case=\"cross-in\" data-at=\"BR\" data-shows=\"white B\">U' R' U<", "data-case=\"cross-in\" data-at=\"BR\" data-shows=\"white B\">U' R U<")),
     ("step 1: B and B' mixed up, back right", lambda s: s.replace("data-case=\"cross-in\" data-at=\"BR\" data-shows=\"white R\">U2 B U2<", "data-case=\"cross-in\" data-at=\"BR\" data-shows=\"white R\">U2 B' U2<")),
     ("step 1: B' and B mixed up, back left", lambda s: s.replace("data-case=\"cross-in\" data-at=\"BL\" data-shows=\"white L\">U2 B' U2<", "data-case=\"cross-in\" data-at=\"BL\" data-shows=\"white L\">U2 B U2<")),
+    ("step 1, Beginner: the cube is turned the wrong way", lambda s: s.replace("data-case=\"cross-turn\" data-at=\"BR\" data-shows=\"white R\"><code>y</code>", "data-case=\"cross-turn\" data-at=\"BR\" data-shows=\"white R\"><code>y'</code>")),
+    ("step 1, Beginner: the cube is not turned back", lambda s: s.replace("<code>U2 L' U2</code>, and turn the cube back: <code>y</code>", "<code>U2 L' U2</code>")),
+    ("step 1, Beginner: only the back moves are there", lambda s: s.replace('data-case="cross-turn" data-at="BR" data-shows="white R"', "")),
     ("step 1: the last turn of the top left out, front left", lambda s: s.replace("data-case=\"cross-in\" data-at=\"FL\" data-shows=\"white F\">U L' U'<", "data-case=\"cross-in\" data-at=\"FL\" data-shows=\"white F\">U L'<")),
     ("step 1: the last turn of the top left out, back", lambda s: s.replace("data-case=\"cross-in\" data-at=\"BR\" data-shows=\"white R\">U2 B U2<", "data-case=\"cross-in\" data-at=\"BR\" data-shows=\"white R\">U2 B<")),
     ("step 1: R instead of R' takes the edge down", lambda s: s.replace("data-to=\"FR\">R'<", "data-to=\"FR\">R<")),

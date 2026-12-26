@@ -6,7 +6,7 @@ A web page: six photos of a 3x3 in (or a scrambled or a ready cube), then it gui
 | --- | --- |
 | `src/engine.js` | **the solution**: the guide's six steps and nothing else. The app and the stress test both use it. It gets no cube that it can turn |
 | `src/page.js` | reads the 32 cases from the guide's page itself (its `data-case` marks, put there by `tools/beginner-3x3/marks.py`), so changed moves are followed at once |
-| `src/simple.js` | the beginner mode, one sequence for one job: white corners are taken down only at the front right; the yellow cross has the sequence of the line for the dot, the L and the line |
+| `src/simple.js` | the beginner mode, one sequence for one job: nothing is turned on the back in the white cross (the whole cube turns first); white corners are taken down only at the front right; the yellow cross has the sequence of the line for the dot, the L and the line |
 | `src/recipe.js` | a mark of each step's words; if they change, a check fails until someone has looked at `engine.js` |
 | `src/cube.js`, `src/legal.js` | the cube on the screen; can this cube be, and if not, why |
 | `src/photos.js`, `src/tiles.js`, `src/shape.js`, `src/assemble.js` | one photo -> one face (`photos.js`: a cube with black lines; `tiles.js`: without stickers, or with a white body); six faces, any order and any way round -> the nearest real cube, or which photo to take again |
@@ -102,6 +102,8 @@ NODE_PATH=$(npm root -g) node test/photo_sets.cjs DIR [live]      # the sets of 
 NODE_PATH=$(npm root -g) node test/live.cjs [here] [OUTDIR]       # the page on the site, on four screens: opens, fits, survives quick taps and a reload
 node test/photo_fit.mjs truth.json ...    # can the photos of a set be one real cube? If not: was a layer turned between two photos?
 ```
+
+To read what the app says in one case of the white cross: `node test/show_case.mjs BR R`.
 
 GitHub runs the first nine after every change of the guide or the app (`.github/workflows/beginner-3x3-app.yml`). To try the app before it is on the site: `python3 build/preview.py OUTDIR`.
 

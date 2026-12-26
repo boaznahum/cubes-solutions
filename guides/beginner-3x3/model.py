@@ -160,8 +160,10 @@ CROSS_RIGHT_FRONT = "U' R U"           # edge at FR, white facing front
 CROSS_LEFT_FRONT = "U L' U'"           # edge at FL, white facing front
 CROSS_BACK_RIGHT_BACK = "U' R' U"      # edge at BR, white facing back
 CROSS_BACK_LEFT_BACK = "U L U'"        # edge at BL, white facing back
-CROSS_BACK_RIGHT_SIDE = "U2 B U2"      # edge at BR, white facing right
-CROSS_BACK_LEFT_SIDE = "U2 B' U2"      # edge at BL, white facing left
+CROSS_BACK_RIGHT_SIDE = "y U2 R U2 y'" # edge at BR, white facing right: the whole cube turns, so that nothing is turned on the back (Boaz, 2026-12-26)
+CROSS_BACK_LEFT_SIDE = "y' U2 L' U2 y" # edge at BL, white facing left
+CROSS_BACK_RIGHT_ADV = "U2 B U2"       # the same without turning the cube: the note "A little more advanced"
+CROSS_BACK_LEFT_ADV = "U2 B' U2"
 CROSS_BOTTOM_DOWN = "F2"               # edge at DF, white facing down
 CROSS_BOTTOM_FRONT = "F' U' R U"       # edge at DF, white facing front: to FR, then as there
 CROSS_DOWN_FRONT = "F' R' D' R F2"     # not on the page any more; the videos made before 2026-12-25 use it
@@ -378,6 +380,8 @@ CHECKS = [
     ("Step 1: edge at the back left, white facing back", CROSS_BACK_LEFT_BACK),
     ("Step 1: edge at the back right, white facing right", CROSS_BACK_RIGHT_SIDE),
     ("Step 1: edge at the back left, white facing left", CROSS_BACK_LEFT_SIDE),
+    ("Step 1, a little more advanced: edge at the back right, white facing right", CROSS_BACK_RIGHT_ADV),
+    ("Step 1, a little more advanced: edge at the back left, white facing left", CROSS_BACK_LEFT_ADV),
     ("Step 1: edge under its place, white facing down", CROSS_BOTTOM_DOWN),
     ("Step 1: edge under its place, white facing front", CROSS_BOTTOM_FRONT),
     ("Step 2: corner below its place, white facing front", CORNER_WHITE_FRONT),
@@ -423,6 +427,9 @@ def check_sequences():
     for (at, face), seq in {**CROSS_CASES, ("UF", "F"): CROSS_FLIPPED}.items():
         st = run(seq, seen[pos(at), NORMAL[face]])
         assert done(st) and fits(st, pos("UF")), (at, face, seq)
+    for (at, face), short in {("BR", "R"): CROSS_BACK_RIGHT_ADV, ("BL", "L"): CROSS_BACK_LEFT_ADV}.items():
+        assert run(short, seen[pos(at), NORMAL[face]]) == run(CROSS_CASES[at, face], seen[pos(at), NORMAL[face]])      # the same cube
+    assert not any("B" in seq for seq in CROSS_CASES.values())
     # on top, wrong: it sits in the place of another edge, so that one isn't done; those that were stay done
     for k, turn in (("UR", ""), ("UB", "U"), ("UL", "U2"), ("UF", "U'")):
         for bad in ("", "flip"):

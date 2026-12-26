@@ -84,7 +84,7 @@ Boaz, 2026-12-25: one common page "with all features", instructions, "issues his
 | Cyan outline on the place; it stays during the moves and goes with the turns that carry it (#9, #75) | yes | yes |
 | Purple arrows before the first turn of a sequence, of a set-up move and of a turn of the whole cube; gone when it begins (#2, #3, #14, #63) | yes | yes |
 | A layer is named by its role first, then its colour: "the first layer, the white one", "the second layer", "the last layer, the yellow one"; not "top" or "bottom", which change when the cube is turned over (#1) | yes | no: yellow is always on top |
-| One way to do one job; the beginner turns the whole cube rather than use moves on the back (#10, #11) | yes | no: the cases of its guide are different |
+| One way to do one job; the beginner turns the whole cube rather than use moves on the back (#10, #11, #88, #89) | yes | no: the cases of its guide are different |
 | Every step of the guide, from a full scramble to the solved cube (#22 to #26) | yes | yes |
 | The cube never changes its size or place from step to step; each line of text keeps its height (#32) | yes | yes |
 | A cube drawn as in the realistic pictures, with floating hidden faces (#78) | yes | #78 |
@@ -227,6 +227,7 @@ Every issue of every app is named on this page; the check says which one is miss
 | #8, #13 | The voice's switch was far below the cube | Everything the reader needs in the middle of a step is at the top or in the bar |
 | #9 | The place's outline stayed behind | An outline belongs to a square: turn it with its layer |
 | #10, #11 | Four sequences for one job | A beginner learns one; the others stay on the page for Advanced. The app reads its cases from the guide's page, so a change of the guide can change the app: the two sessions agree first |
+| #88, #89 | Step 1 still had moves on the back, after step 2 had lost them | A rule for one step holds for the others too: look through all the steps for the same thing at once |
 | #16 | One wrong square meant six new photos | Tap and correct. A joined tile changes as one |
 | #17 | Hebrew came last | All texts in one table from the start (section 9) |
 | #18 | Each test was started by hand | `qa.py` from the first page on |
