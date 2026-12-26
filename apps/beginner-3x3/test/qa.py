@@ -57,7 +57,7 @@ def run(a):
     name, cmd = a
     t = time.time()
     try:
-        r = subprocess.run(cmd, shell=True, cwd=APP, env={**os.environ, "NODE_PATH": NODE_PATH}, capture_output=True, text=True, timeout=300)
+        r = subprocess.run(cmd, shell=True, cwd=APP, env={**os.environ, "NODE_PATH": NODE_PATH}, capture_output=True, text=True, timeout=900 if 'comments' in cmd else 300)
         code, out = r.returncode, r.stdout + r.stderr
     except subprocess.TimeoutExpired:
         code, out = 1, "WRONG: no end after 300 s"

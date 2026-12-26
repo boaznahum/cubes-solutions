@@ -1,7 +1,9 @@
 {
- "version": "d35614b7b4f6",
- "date": "2026-12-26 00:09 UTC",
- "main": "8b906b1",
- "wrong": [],
- "note": "In the big run several tests of the comments tapped before the buttons worked, and the tap was lost (test/site.cjs waits for it now; the app itself: the new issue about a slow connection). Alone every one is right; #70 and #73 are not built yet."
+ "version": "44864a30a155",
+ "date": "2026-12-26 00:47 UTC",
+ "main": "ddc9268",
+ "wrong": [
+  "the comments, on the site",
+  "common page"
+ ]
 }

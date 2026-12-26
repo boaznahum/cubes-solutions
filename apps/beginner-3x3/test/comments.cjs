@@ -286,7 +286,7 @@ const TESTS = {
     }), kinds = [...new Set(out.wrong)];
     return [!kinds.length, kinds.length ? `the reader's cube is missing in ${out.wrong.length} of ${out.all}: solved, then ${kinds.slice(0, 3).join(' | ')}` : `the reader's cube is there in ${out.all} of ${out.all}`];
   } },
-  58: { says: 'ask for the yellow and blue layout', test: async ({ page }) => {      // photos that fit more than one cube: a picture for each layout of yellow and blue together, then on until one cube is left; up to four cubes: all at once
+  58: { says: 'when the photos fit more than one cube, ask for the yellow and blue layout', test: async ({ page }) => {      // photos that fit more than one cube: a picture for each layout of yellow and blue together, then on until one cube is left; up to four cubes: all at once
     const wrong = [], told = [];
     await Promise.all([['U2 R2 F2', [8, 2]], ['R2 L2 U2', [4]], ['R2 U2', [8]], ["R U2 F' D L B2 U' R2 D F U2 L'", []]].map(async ([moves, want]) => {      // want: how many pictures each question has
       const p = await page(), faces = await p.evaluate(async moves => { const { Cube, SOLVED } = await import(new URL('src/cube.js', location.href.split(/[?#]/)[0]).href), c = new Cube(SOLVED).turn(moves); return [...'UDFBRL'].map(f => [1, 2, 3].flatMap(r => [1, 2, 3].map(k => c.colours[f + r + k])).join('')); }, moves), got = [];
@@ -328,7 +328,7 @@ const TESTS = {
     const seen = await shown(p, await photosOf(p, await facesOf(p, 5))); if (!seen.start) wrong.push('six good photos: no "Yes, start"'); if (!(await p.evaluate(() => told.length))) wrong.push('after the photos nothing in view says "Analyzing your cube…"');
     return [!wrong.length, [...new Set(wrong)].slice(0, 5).join('; ') || `${Object.keys(cubes).length - 1} kinds of cubes that can't be solved: no start, and it says why; "Analyzing your cube…" comes after the photos`];
   } },
-  70: { says: 'back from "Is this your cube?", and on again', test: async ({ page }) => {      // photos <-> question <-> "Is this your cube?": each Back one page back, and "Go on" at the photos goes forward again at once, without analyzing; after a photo is removed there is no "Go on"
+  70: { says: '"Back to the photos" leaves no way forward: each Back one page back, and "Go on"', test: async ({ page }) => {      // photos <-> question <-> "Is this your cube?": each Back one page back, and "Go on" at the photos goes forward again at once, without analyzing; after a photo is removed there is no "Go on"
     const wrong = [], turned = (p, m) => p.evaluate(async m => { const { Cube, SOLVED } = await import(new URL('src/cube.js', location.href.split(/[?#]/)[0]).href), c = new Cube(SOLVED).turn(m); return [...'UDFBRL'].map(f => [1, 2, 3].flatMap(r => [1, 2, 3].map(k => c.colours[f + r + k])).join('')); }, m);
     const where = p => p.evaluate(() => { const s = ['photos', 'which', 'check'].find(x => !document.getElementById(x).hidden); return s === 'which' ? s + ' ' + document.querySelectorAll('#cubes button').length : s; }), cube = p => p.evaluate(() => /check=([A-Z]+)/.exec(location.hash)?.[1]);
     const back = async p => { await p.evaluate(() => [...document.querySelectorAll('#which button, #check button')].filter(b => b.offsetParent && (b.id === 'whichBack' || b.id === 'no' || /^back$/i.test(b.textContent.trim()))).sort((a, b) => /^back$/i.test(b.textContent.trim()) - /^back$/i.test(a.textContent.trim()))[0]?.click()); await p.waitForTimeout(250); return where(p); };
@@ -377,7 +377,9 @@ process.on('unhandledRejection', e => console.log(`(a part of a test failed: ${S
 
 (async () => {
   const site = await open(address); let made = null, bad = 0; const result = {}, steps = () => (made = made || site.page().then(p => p.evaluate(allSteps)));
-  await Promise.all(Object.entries(TESTS).filter(([n]) => !only.length || only.includes(n)).map(async ([n, t]) => { try { result[n] = await t.test({ steps, page: site.page }); } catch (e) { bad++; result[n] = [false, 'THE TEST ITSELF FAILED: ' + e.message.split('\n')[0]]; } }));
+  // four at a time, and each closes its pages: all at once they draw so many cubes that a list opens after 15 seconds, and good things look broken
+  const todo = Object.entries(TESTS).filter(([n]) => !only.length || only.includes(n)), one = async () => { for (let next; (next = todo.shift());) { const [n, t] = next, mine = [], page = async (...a) => { const p = await site.page(...a); mine.push(p); return p; }; try { result[n] = await t.test({ steps, page }); } catch (e) { bad++; result[n] = [false, 'THE TEST ITSELF FAILED: ' + e.message.split('\n')[0]]; } await Promise.all(mine.map(p => p.context().close().catch(() => 0))); } };
+  await Promise.all([1, 2, 3, 4].map(one));
   await site.close(); console.log(site.url);
   for (const [n, [is, what]] of Object.entries(result)) console.log(`${is ? 'FIXED' : 'OPEN '}  ${n}. ${TESTS[n].says}: ${what}`);
   if (github) {
