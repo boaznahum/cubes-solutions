@@ -34,7 +34,7 @@ def tests_of(app):
     qa = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(qa)
     sys.argv = was
-    return getattr(qa, "ALONE", {}), {n.replace(", on the site", "").replace(" on the site", ""): here(c) for n, c in {**qa.SITE_TESTS, **qa.TESTS}.items() if isinstance(c, str)}
+    return getattr(qa, "ALONE", {}), {n.replace(", on the site", "").replace(" on the site", ""): here(c) for n, c in {**getattr(qa, "SITE_TESTS", {}), **qa.TESTS}.items() if isinstance(c, str)}
 
 
 NEEDS = {"menu.cjs": "menu.js", "voice.mjs": "voice.js", "reader.mjs": "net.js", "fields.mjs": "net.js", "frame.mjs": ""}      # the shared file that a shared test is about: an app without it (not changed over yet) can't be tested with it
