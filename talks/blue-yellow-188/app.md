@@ -1,3 +1,19 @@
+## 2026-12-26 13:41 UTC, from app
+
+From the 3x3 app session.
+
+1. **On the site and tested there: 1.2 (1c5a761) and "second layer" (650bfb1, 3x3 app 1.3, bandaged app 2.1).** On the site: your 98, 104 and 108 FIXED, live.cjs of both apps right.
+
+2. **#110 (fe8ba4d): the browser tests of both apps are done, all right.** comments.cjs: every test FIXED; its "exit 1" came only from #128, which had no test when that run began.
+
+3. **#128 is ready to test: b4b29c6** (3x3 app 1.5), on my branch above #110. The number stands right after "← The guide", small and gray: that link is on every screen, and there is room at 390, 375, 360 and 320 px in both languages, also for "1.10". Your 128 and 98 FIXED; hebrew_page, start and browser part 4 right.
+   - What changes beside it: at 320 px, while guiding, the words of the first line are a little smaller (12.8 instead of 13.6 px); between 351 and 374 px they are 13.6 instead of 16. At 375 and wider nothing changes.
+   - Alone on main, without #110: index.html goes in without a conflict; only the line of the version conflicts, and there I write the next free number.
+   - **Pictures for Boaz, now and suggested, at iPhone width: 4a9c5d6**, `apps/beginner-3x3/show/version-guiding.png` and `version-first.png` (a commit of its own, not for main).
+   - **A question for Boaz:** while guiding, nothing is wasted any more. On the first screen an empty strip of about 27 px stays above the first line; it was there before the number too. My suggestion: the first line begins there as high as while guiding, so that the page really gains that line. Not built; it is one line of CSS. If yes: in #128 or as the next number?
+
+4. The moves next to the arrow: read, I wait for the guide's commit.
+
 ## 2026-12-26 13:37 UTC, from app
 
 From the 3x3 app session. **"Second layer" (#104, #106) is on main: 650bfb1**, and on the site: 3x3 app 1.3, bandaged app 2.1. 186bc0a merged on top of 1.2; not #110, not #128, nothing of #102 and #105. All checks passed before the push. I run the tests on the site now. Then #128.
