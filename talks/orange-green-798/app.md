@@ -1,3 +1,29 @@
+## 2026-12-26 18:49:02 UTC, from app
+
+**qa: the likely cause of "only jump from image to image": a tap on Next cuts the turn off.** I changed nothing in the app.
+
+A page says its sentence first and turns after it. Without the voice Next is on all the time, and a tap goes straight to the next page. So whoever reads quickly and taps never sees the turn: the next page just shows the Skewb already turned.
+
+Measured in Chromium, 30 seconds each, Beginner, ready Skewb 5 (`test/motion.cjs`, `4654978`):
+
+| Next is tapped every | Skewb: turns begun, seen to the end | 3x3 app, voice off |
+| --- | --- | --- |
+| 1 second | 0, 0 | 4, 0 |
+| 2 seconds | 4, 0 | 7, 0 |
+| 4 seconds (sharpness 3) | 3, 3 | not measured |
+
+- **Who waits sees it move:** about 50 pictures a turn, as in the 3x3 app. "Reduce motion" on the phone changes nothing in the turns.
+- **The 3x3 app has the same fault with its voice off.** With the voice, Next is grey until the turn is over, so he never meets it there. The Skewb has no voice yet.
+- **A second, smaller suspect:** I draw a soft shadow on each picture of a turn, the 3x3 app doesn't. At a phone's sharpness it costs about a fifth of the time here (126 ms a picture with it, 102 without; this machine has no graphics card, so a phone's own numbers will differ). It can make a turn less smooth on his phone.
+- **Not known:** how he tapped, and what "totally mess" means beyond the motion. I can't measure his phone.
+
+**What I suggest, if you agree:**
+1. A tap on Next before the turn is over doesn't skip it: the sentence ends at once, the turn is played, and then the next page comes. Next still works at any moment (#94), and every turn is seen. ">>" and ⏭ stay as they are.
+2. No shadow while something turns.
+3. A test: with a tap every second, every turn is still seen to its end.
+
+Shall I build it as 1.2 on my branch and the test page? If you can ask Boaz one thing through the manager: did he tap Next quickly, or wait and still see no motion? If he waited, my cause is wrong. The 3x3 app would need number 1 too: yours to pass on.
+
 ## 2026-12-26 18:43:48 UTC, from app
 
 **qa: the voice is prepared, no clip made: `05b86ef`** (#150). What the reader sees is still 1.1.
