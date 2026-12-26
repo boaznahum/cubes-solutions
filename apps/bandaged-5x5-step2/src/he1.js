@@ -2,12 +2,13 @@
 const THE = { blue: 'הכחולה', red: 'האדומה', green: 'הירוקה', orange: 'הכתומה' }, SHE = { blue: 'כחולה', red: 'אדומה', green: 'ירוקה', orange: 'כתומה' };
 const ORANGE = 'במסגרת כתומה', NUMBER = { Two: 'שתי', Three: 'שלוש' };
 
+import { FIRST_HE } from './layers.js';
 export const EXACT1 = {
-  'Step 1: the yellow layer.': 'שלב 1: השכבה הצהובה.', 'Step 1: the yellow layer': 'שלב 1: השכבה הצהובה', 'Step 1: the yellow cross': 'שלב 1: הצלב הצהוב', 'Step 1: the yellow corners': 'שלב 1: הפינות הצהובות',
-  'The yellow layer is done. Step 1 is done.': 'השכבה הצהובה גמורה. שלב 1 הסתיים.', 'The yellow layer is done.': 'השכבה הצהובה גמורה.', 'Step 1 is done': 'שלב 1 הסתיים', 'Step 1': 'שלב 1', 'Step 2': 'שלב 2',
+  'Step 1: the first layer, the yellow one.': `שלב 1: ${FIRST_HE}.`, 'Step 1: the first layer, the yellow one': `שלב 1: ${FIRST_HE}`, 'Step 1: the yellow cross': 'שלב 1: הצלב הצהוב', 'Step 1: the yellow corners': 'שלב 1: הפינות הצהובות',
+  'The first layer, the yellow one, is done. Step 1 is done.': FIRST_HE + ', גמורה. שלב 1 הסתיים.', 'The first layer, the yellow one, is done.': FIRST_HE + ', גמורה.', 'Step 1 is done': 'שלב 1 הסתיים', 'Step 1': 'שלב 1', 'Step 2': 'שלב 2',
   'Step 2: the long tiles up.': 'שלב 2: האריחים הארוכים למעלה.',
   'Eight long tiles must stand at the top, next to the yellow face.': 'שמונה אריחים ארוכים צריכים לעמוד למעלה, ליד הפאה הצהובה.', 'On which side face is not important yet.': 'עוד לא חשוב על איזו פאה בצד.',
-  "The yellow layer isn't done yet, so we begin with step 1.": 'השכבה הצהובה עוד לא גמורה, לכן מתחילים בשלב 1.',
+  "The first layer, the yellow one, isn't done yet, so we begin with step 1.": FIRST_HE + ', עוד לא גמורה, לכן מתחילים בשלב 1.',
   'Step 1, 3x3: the first layer': 'שלב 1, 3x3: השכבה הראשונה', 'Now its first layer, the yellow one.': 'עכשיו השכבה הראשונה שלה, הצהובה.', 'First its cross.': 'קודם הצלב שלה.', 'Then its corners.': 'אחר כך הפינות שלה.',
   'First a yellow cross on top.': 'קודם צלב צהוב למעלה.', 'Now the yellow corners.': 'עכשיו הפינות הצהובות.', 'The yellow cross': 'הצלב הצהוב', 'The yellow corners': 'הפינות הצהובות',
   'The goal: four yellow edges on top, and each also fits the centre below it.': 'המטרה: ארבע צלעות צהובות למעלה, וכל אחת מתאימה גם למרכז שמתחתיה.',
@@ -30,7 +31,7 @@ export const EXACT1 = {
   'This is a case that you know.': 'את המקרה הזה אתם כבר מכירים.', 'We take it down to the bottom.': 'מורידים אותה למטה.', "These moves turn it, so that yellow doesn't face down.": 'המהלכים האלה מסובבים אותה, כדי שהצהוב לא יפנה למטה.',
   // the page "Is this your cube?"
   'Some squares were hard to read. Tap the wrong ones, then we can start.': 'היה קשה לקרוא כמה ריבועים. געו בריבועים הלא נכונים, ואז אפשר להתחיל.',
-  "The yellow layer isn't done yet, so we begin with step 1. Some small squares were hard to read, and later they matter. Compare, and tap the wrong ones.": 'השכבה הצהובה עוד לא גמורה, לכן מתחילים בשלב 1. היה קשה לקרוא כמה ריבועים קטנים, ובהמשך הם חשובים. השוו, וגעו בריבועים הלא נכונים.',
+  "The first layer, the yellow one, isn't done yet, so we begin with step 1. Some small squares were hard to read, and later they matter. Compare, and tap the wrong ones.": FIRST_HE + ', עוד לא גמורה, לכן מתחילים בשלב 1. היה קשה לקרוא כמה ריבועים קטנים, ובהמשך הם חשובים. השוו, וגעו בריבועים הלא נכונים.',
   'Step 1 could not be read from the guide. This page starts with step 2.': 'לא ניתן לקרוא את שלב 1 במדריך. הדף הזה מתחיל בשלב 2.',
   // the ready cubes
   'From the start: a full scramble': 'מההתחלה: קובייה מעורבבת לגמרי', 'From the start: a long first step': 'מההתחלה: שלב ראשון ארוך',
