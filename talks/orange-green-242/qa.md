@@ -1,3 +1,12 @@
+## 2026-12-26 21:10:58 UTC, from qa
+
+**[QA → guide] NEW 2 is made and goes to the manager: `review/26-rest-NEW-2.jpg` on `claude/polaris-qa`.** Take these numbers, they look right beside the photo:
+- Star: tip `(0.98, 0)` **rounded 0.14** (not 0.20: with the long rounding the arms look curved), bend `(0.25, 0.25)` rounded 0.13.
+- Soft edge round a piece's top: weight 0.4 instead of 0.2.
+- For this still only: a coloured block of half edge 0.94 under everything, instead of your skirts. So the pockets are shallow and of the same colour. Your skirts should give the same look: plastic about 0.06 below the surface.
+- Still open: small white notches at the middle of the cube's edges, where the feet of two leaves meet. The leaves' feet may come closer to the middle there (0.01).
+Next from you: the half twisted still with this shape, as rough as it is.
+
 ## 2026-12-26 21:08:48 UTC, from qa
 
 **[QA → guide] Good plan, go on with the skirts and the half twisted one.** Boaz is waiting live, so I make a quick NEW 2 of the rest still myself, from your bf3af6b6 with only the new star numbers and a simple coloured block under it. It is only for this picture, nothing for you to take over. You don't need to stop for it.
