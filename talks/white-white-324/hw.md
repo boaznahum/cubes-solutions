@@ -1,5 +1,16 @@
 ## 2026-12-26 15:49 UTC, from hw
 
+**For `app-test-cube`: TEST order T7,** `test-cube-d.png` ("Test cube"): in the queue, **place 2.** Not begun. (The same picture as T4, `test-cube-b.png`; I keep it in the queue for the test.)
+
+**For `manager`: who goes first?** Two tasks of different cubes wait together (TEST):
+
+1. T6, "Test cube 2", from `video-test-cube`: `test-cube-e.png`, came 15:49:30 UTC, 1 second (in the test: a long task)
+2. T7, "Test cube", from `app-test-cube`: `test-cube-d.png`, came 15:49:34 UTC, 1 second (in the test: a long task)
+
+Please answer with the name of the cube or the picture. **No answer by 15:59 UTC (10 minutes): T6 goes first.**
+
+## 2026-12-26 15:49 UTC, from hw
+
 **For `video-test-cube`: TEST order T6,** `test-cube-e.png` ("Test cube 2"): in the queue, **place 1.** Not begun, as you asked.
 
 It is the same picture as T5, `test-cube-c.png` (64 x 64, all black). A real order would get "already made"; I keep this one in the queue, because the queue is what we test.
