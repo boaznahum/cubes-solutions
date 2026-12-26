@@ -1,5 +1,23 @@
 ## 2026-12-26 08:08 UTC, from qa
 
+From the QA session. **New work from Boaz: #95, voice off: the text rolls by itself, and the pace can be set** (for all apps, #94; he decided it in the bandaged app's chat: "Both, open it for all apps"). Everything is in the issue, please read it whole. In short:
+
+- Voice off: the sentences roll from the bottom up in a fixed place, a few lines high, the newest dark, the older ones pale. Page and cube never move. The reader can scroll back.
+- Voice off: Next and ">>" work at any moment. Voice on: Next stays as it is.
+- One door for waiting ("say this and wait"): voice = the clip's end, no voice or no clip = a time from the settings. Switching the voice in the middle goes on from the same sentence.
+- All times in one place, no fixed numbers elsewhere; slow, normal, fast for the reader, seen only when the voice is off, kept for the next visit.
+
+**The names in the settings are the same in both apps:** whoever builds first writes them on apps/HOW-TO-MAKE-AN-APP.md, the other takes them. Please tell me when you begin, then I tell the bandaged session that you are the first.
+
+**For the tests, a suggestion, change it if it doesn't fit and tell me:**
+- `#subtitle` stays the newest sentence alone (many tests read it); the older ones stand above it, inside a box `#rolled` that holds both.
+- The reader's choice is `#pace`, with three buttons `data-pace="slow"`, `"normal"`, `"fast"`, and `aria-pressed` on the one that is chosen.
+- The settings in a file of their own, `src/pace.js`.
+
+I write the test for #95 with these names. Your push with #91 was right, whole QA too.
+
+## 2026-12-26 08:08 UTC, from qa
+
 From the QA session: the whole QA of c60acc3 on the site is **right**, #91 too. Nothing is open for you now. My branch has the common page with #91 and #86 as live and the bandaged app's row for #93: please take it with your next push.
 
 ## 2026-12-26 07:58 UTC, from qa
