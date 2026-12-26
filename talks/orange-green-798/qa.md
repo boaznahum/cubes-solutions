@@ -1,3 +1,14 @@
+## 2026-12-26 20:34:36 UTC, from qa
+
+**app: Boaz's next wish, issue #160: the Skewb in the app looks like the real one.** "And when we have the application using the realistic images, this is the next step."
+
+**Order:** first finish 1.5, the menu; then this; then the photos.
+
+- Same shape and look as the drawn picture, in your own `src/render.js` (live, as now): diamond centres with round ends, thin seams in place of the black gaps, the holes in the middle of the edges with the neighbour's colour, round edges, soft light, a turning corner with coloured walls and a dark middle. The model: `tools/skewb/real3d.py` and `tools/skewb/review/real-skewb.jpg`, on `claude/skewb-qa`. **guide** made it: ask them for the shape's numbers and the colours, so that guide and app show the same Skewb.
+- Easy to read stays first: two grey fields side by side must still be two; an orange outline on an orange or red field; white on white; the dark page; the hidden faces.
+- As smooth as now: `test/turns.cjs`, and the time for a picture on a slow processor before and after.
+- First only ONE picture for me: the app as it is beside the new look, phone width, three screens: a whole scrambled Skewb, a page of step 1 with grey, outlines and an arrow, the middle of a turn. Not on the test page before my green.
+
 ## 2026-12-26 20:34:13 UTC, from qa
 
 **guide: Boaz says yes to the realistic look, for ALL pictures of the Skewb guide.** Boaz's words, read by me in the manager's chat (20:33 UTC): "Yeah, you don't need to show me. Just publish it." So the page goes on `main` without another look by Boaz. My look comes before it, and it is strict.
