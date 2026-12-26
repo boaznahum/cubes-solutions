@@ -37,10 +37,15 @@ def rot90(p, k):
 
 
 # One quarter of the face (the top-right corner region); the rest is this turned.
-TIP = (58, 0)          # star tip on the top edge
-INNER = (63, 37)       # star's inner corner between the top and right tips
-CUT_TOP = (76, 0)      # where the corner piece meets the top edge
-CUT_RIGHT = (100, 36)  # where the corner piece meets the right edge
+# Measured on Boaz's straight-on photo (tools/polaris-cube/photos/face-solved-white-straight.jpg)
+# and on face-solved-yellow.jpg straightened to a square: both agree. The face is mirror
+# symmetric: the two triangles at a corner are mirror images (no pinwheel).
+TIP = (50, 0)          # star tip, in the middle of the top edge
+INNER = (64, 36)       # star's inner corner between the top and right tips
+CUT_TOP = (70, 0)      # where the corner piece meets the top edge
+CUT_RIGHT = (100, 30)  # where the corner piece meets the right edge
+APEX_TOP = (60.5, 27)  # the top triangle's point, on the star's arm
+APEX_RIGHT = (73, 39.5)  # the right triangle's point, on the star's arm
 
 
 def face_parts(x0=0, y0=0, s=1.0):
@@ -53,9 +58,9 @@ def face_parts(x0=0, y0=0, s=1.0):
         r = lambda p: tr(rot90(p, k))
         tip, inner = r(TIP), r(INNER)
         tip2 = r(rot90(TIP, 1))
-        parts.append(("corner", [r(CUT_TOP), r((100, 0)), r(CUT_RIGHT), inner]))
-        parts.append(("tri", [tip, r(CUT_TOP), inner]))
-        parts.append(("tri", [r(CUT_RIGHT), tip2, inner]))
+        parts.append(("corner", [r(CUT_TOP), r((100, 0)), r(CUT_RIGHT), r(APEX_RIGHT), inner, r(APEX_TOP)]))
+        parts.append(("tri", [tip, r(CUT_TOP), r(APEX_TOP)]))
+        parts.append(("tri", [r(CUT_RIGHT), tip2, r(APEX_RIGHT)]))
         star += [tip, inner]
     parts.insert(0, ("star", star))
     return parts
@@ -90,7 +95,7 @@ def face():
 
     label(x0 + 150, y0 + 150, 380, 120, "star centre (1)")
     label(x0 + 285, y0 + 15, 380, 50, "corner piece (4)")
-    label(x0 + 264, y0 + 135, 380, 190, "triangle (8)")
+    label(x0 + 264, y0 + 120, 380, 190, "triangle (8)")
     body.append('<text class="ink" x="30" y="25" font-size="17" font-weight="600">One face, solved</text>')
     write("face.svg", 560, 360, "\n".join(body),
           "One solved face: a four-pointed star in the middle, a large piece in each corner, "

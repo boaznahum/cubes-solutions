@@ -11,7 +11,7 @@ budget=20                                            # a month, in the money of 
 
 say() { printf '\n\033[1m%s\033[0m\n' "$*"; }
 stop() { printf '\n\033[1mSTOPPED: %s\033[0m\n' "$*"; exit 1; }
-again() { local n; for n in 1 2 3 4 5 6; do "$@" && return; sleep 10; done; return 1; }      # new things in Google need a minute to be known
+again() { local n; for n in {1..30}; do "$@" && return; echo "(Google doesn't know it yet: once more in 10 seconds)" >&2; sleep 10; done; return 1; }      # new things need some minutes
 
 billing=$(gcloud billing accounts list --filter=open=true --format='value(name.basename(),displayName)') || stop "are you signed in?"
 [ -n "$billing" ] || stop "this Google account has no active billing account"
@@ -30,7 +30,7 @@ echo "- one machine with a graphics card at most. Idle: off. Working: about 1 do
 echo "- storing the program: about 1 cent a month"
 echo "- an e-mail when a month costs more than half of $budget ${money:-}, and at $budget. It warns, it doesn't switch off"
 read -rp 'Type yes to make it: ' answer
-[ "$answer" = yes ] || stop "nothing was made"
+[[ ${answer,,} =~ ^[[:space:]]*yes[[:space:]]*$ ]] || stop "nothing was made"
 
 say "1 of 5: the project"
 if [ -z "$project" ]; then
@@ -49,9 +49,9 @@ if [ -z "$(again gcloud billing budgets list --billing-account="$account" --filt
 fi
 
 say "3 of 5: the secret"
-who() { echo "$1@$project.iam.gserviceaccount.com"; }
+who() { echo "cube-$1@$project.iam.gserviceaccount.com"; }      # Google wants 6 to 30 letters before the @
 for name in builder card gate; do                    # card: the machine that runs the drawing scripts; it may do nothing in Google
-  gcloud iam service-accounts describe "$(who $name)" >/dev/null 2>&1 || gcloud iam service-accounts create "$name"
+  gcloud iam service-accounts describe "$(who $name)" >/dev/null 2>&1 || gcloud iam service-accounts create "cube-$name"
 done
 again gcloud projects add-iam-policy-binding "$project" --member="serviceAccount:$(who builder)" --role=roles/cloudbuild.builds.builder --condition=None --format=none
 gcloud secrets describe gate-key >/dev/null 2>&1 || gcloud secrets create gate-key --replication-policy=automatic
@@ -63,7 +63,8 @@ say "4 of 5: the program (about 5 minutes)"
 image=${regions[0]}-docker.pkg.dev/$project/cloud-hw/draw:1
 gcloud artifacts repositories describe cloud-hw --location="${regions[0]}" >/dev/null 2>&1 ||
   gcloud artifacts repositories create cloud-hw --repository-format=docker --location="${regions[0]}"
-again gcloud builds submit . --config=build.yaml --substitutions="_IMAGE=$image" --service-account="projects/$project/serviceAccounts/$(who builder)"
+build() { gcloud builds submit . --config=build.yaml --substitutions="_IMAGE=$image" --service-account="projects/$project/serviceAccounts/$(who builder)"; }
+build || { sleep 60; build; } || stop "the program could not be built"      # at most twice: a build that fails must not run for hours
 
 say "5 of 5: the machine with the card, and the gate"
 region=

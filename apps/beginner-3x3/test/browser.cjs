@@ -22,8 +22,9 @@ const server = http.createServer((q, r) => {
   const kept = () => p.evaluate(() => JSON.parse(localStorage.getItem('beginner-3x3')));
   // to the next step: while the page speaks Next is off: Pause first, then Next
   const next = () => p.evaluate(async () => {
-    const $ = id => document.getElementById(id), at = () => JSON.parse(localStorage.getItem('beginner-3x3')).at, was = at();
-    for (let k = 0; at() === was; k++) { if (k > 300) throw new Error('Next does not work'); if (!$('next').disabled) { window.strokes = 0; $('next').click(); } else if ($('pause').getAttribute('aria-label') === 'Pause') $('pause').click(); await new Promise(r => setTimeout(r, 5)); }
+    const $ = id => document.getElementById(id), at = () => JSON.parse(localStorage.getItem('beginner-3x3')).at, was = at(); let tapped = false;      // one tap: the turns of the page come first (issue 157)
+    for (let k = 0; at() === was; k++) { if (k > 5000) throw new Error('Next does not work'); if (tapped) { /* wait */ } else if (!$('next').disabled) { tapped = true; $('next').click(); } else if ($('pause').getAttribute('aria-label') === 'Pause') $('pause').click(); await new Promise(r => setTimeout(r, 5)); }
+    window.strokes = 0;
   });
   // the cube never changes its size or place from step to step, and nothing is cut off
   const place = () => p.evaluate(() => { const r = document.querySelector('#cube').getBoundingClientRect(), t = document.querySelector('#title'), s = document.querySelector('#subtitle'); return { at: [r.x, r.y, r.width].map(Math.round).join(), cut: t.scrollWidth > t.clientWidth + 1 ? t.textContent : s.scrollHeight > s.clientHeight + 2 ? s.textContent : '' }; });

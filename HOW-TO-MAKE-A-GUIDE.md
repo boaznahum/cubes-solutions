@@ -69,7 +69,7 @@ gh api -X DELETE 'repos/boaznahum/cubes-solutions/issues/7/labels/working'
 - **The QA manages all three. Guide, App and Video are the leaves:** they get their work from the QA, report to it, and don't talk to each other (Boaz, 2026-12-26: "The QA manage all", "App and video and guide are the leaf").
 - **A change in the guide goes on to the app and the videos, through the QA.** The Guide session tells the QA what changed. The QA opens an issue for the app and one for the video, or writes in each "nothing to change" and why; it closes neither. The change is done when all three show the same. A finished video is made again only after Boaz's yes.
 - **Realistic pictures are made once.** App and Video both need them. Before a new one, look in the cube's folders (`guides/NAME/img/`, `tools/NAME/`) and in Drive; the QA knows who makes what. The hardware session looks in its queue and in what it has made, and never makes the same thing twice. One look for the cube: colours, light and view are the same everywhere.
-- **App and Video send their orders to the hardware session themselves** (Boaz, 2026-12-26). Not the QA, not the Guide, not the manager.
+- **App and Video send their orders to the hardware session themselves** (Boaz, 2026-12-26). Not the QA, not the manager. The Guide too, for the realistic pictures of its guide, when Boaz has said so for that cube (first: Polaris, 2026-12-26).
 - **The queue is in the hardware session, on its computer, not in the inbox:** no message waits. It takes each order at once, puts it in its queue (a file, so that a restart loses nothing) and answers at once: the place in the queue, or "already made" and where. It draws one thing at a time, in the background, so that it can go on reading.
 - **Conflict: more than one task in the queue, of different cubes.** The hardware session asks the manager who goes first, and the manager asks Boaz. **No answer in 10 minutes: the first one in the queue goes first.** The hardware session keeps the time itself. The manager asks Boaz in the text of its chat, **never with buttons: an open question with buttons holds the whole session**, and until somebody answers it reads no talk and writes nothing (seen 2026-12-26: two hours). Only for this does the hardware session write to the manager.
 - **A reserve in Google Cloud** (Boaz, 2026-12-26: "in case my hardware fail", #143): the session "Cloud hardware (reserve)", `cloud` in the same talk. It takes orders only when the manager says that the computer at home is out.
@@ -80,7 +80,7 @@ gh api -X DELETE 'repos/boaznahum/cubes-solutions/issues/7/labels/working'
 | 3x3: QA, App, Guide, Video | `blue-yellow-188` as `qa`, `app`, `guide`, `video` | App `app-3x3`, Video `video-3x3` |
 | Bandaged 5x5: QA, App, Guide, Video | `orange-orange-704` as `bandaged-qa`, `bandaged-app`, `guide`, `video` | App `app-bandaged`, Video `video-bandaged` |
 | Skewb: QA, App, Guide, Video | `orange-green-798` as `qa`, `app`, `guide`, `video` | App `app-skewb`, Video `video-skewb` |
-| Polaris: QA, App, Guide ("Polaris Cube handoff guide"), Video | `orange-green-242` as `qa`, `app`, `guide`, `video` | App `app-polaris`, Video `video-polaris` |
+| Polaris: QA, App, Guide ("Polaris Cube handoff guide"), Video | `orange-green-242` as `qa`, `app`, `guide`, `video` | App `app-polaris`, Video `video-polaris`, Guide `guide-polaris` |
 | Hardware | | `hw` |
 | Cloud hardware (reserve) | | `cloud` |
 | Manager | | `manager`, only for "who goes first?" |
@@ -184,7 +184,7 @@ The words:
 
 **Photos** have their background removed: `rembg` (`pip install rembg onnxruntime`, model `isnet-general-use`), PNG in `img/`, at most 800 px on the long side, "background removed" in the caption. Look at the result. If a box stays or a part of the puzzle is gone, don't patch it by hand: ask Boaz for a photo on a plain background with nothing else in the frame.
 
-**Realistic pictures: every guide gets them,** after its drawn pictures are final. `real3d_guide.py` uses the same `figures.py`, but Blender draws the cube; arrows, outlines and moves stay where they were.
+**Realistic pictures: every guide gets them,** after its drawn pictures are final. **The guide session makes them** (App and Video take its drawing of the cube). `real3d_guide.py` uses the same `figures.py`, but Blender draws the cube; arrows, outlines and moves stay where they were.
 
 - Copy `tools/beginner-3x3/real3d_guide.py` (or the 5x5's) to `tools/<guide>/`, and fit the look to photos of Boaz's own puzzle. Another shape needs its own Blender drawing.
 - Start with one step as a sample.

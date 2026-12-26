@@ -1,5 +1,17 @@
 # The reserve in Google Cloud: your part
 
+**Done on 2026-12-26: it exists and works.** A test clip picture takes 1.5 seconds there, 3.2 on your computer at home. It is used only when that one is out. Then Claude asks you in the chat of "Cloud hardware (reserve)", with the price, and starts only after your yes there.
+
+**To see the secret again,** in <https://shell.cloud.google.com>, at a computer. Never paste it into a chat:
+
+```
+gcloud secrets versions access latest --secret=gate-key --project=$(gcloud projects list --filter=labels.purpose=cube-cloud-hw --format='value(projectId)')
+```
+
+**To remove everything:** the last line of this page.
+
+## The setup, if it is ever needed again
+
 About 10 minutes, once, at a computer. Half of it is waiting.
 
 **A computer is needed, not a tablet or a phone:** there Google says "Mobile browser not supported", and the black window never opens (tried 2026-12-26).

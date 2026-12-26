@@ -2,7 +2,18 @@
 
 If the computer at home fails, a machine with an NVIDIA L4 in Google Cloud draws the cube pictures of the videos. While the home computer works, it does the work.
 
-**State, 2026-12-26: prepared and tested without a card. Put off until Boaz is at a computer. Nothing exists in Google yet:** Boaz's part is [FOR-BOAZ.md](FOR-BOAZ.md).
+**State, 2026-12-26: it exists in Google, and it works.** Boaz set it up that evening ([FOR-BOAZ.md](FOR-BOAZ.md)). With the noise removal on the card it is about twice as fast as home is today; without it, 3 times slower. Boaz's decision: "we'll use the cloud only in case the machine go to sleep or something."
+
+| The speed test, 2026-12-26 | Google, L4 | Home, RTX 5060 |
+| --- | --- | --- |
+| A Polaris picture, 1920 x 1080, 128 samples | **1.5 s with the noise removal on the card**; 10.6 s without | 3.2 s, without; not tried with it |
+| A clip of 750 such pictures | about 19 minutes, about $0.60; without about 2 hours, about $2.35 | 40 minutes |
+| From zero to the first picture (3x3) | 23 s | |
+| The test itself, 4.3 minutes of work | about $0.34, estimated with 15 idle minutes | |
+
+The same picture from Google and from a processor look the same (largest difference 14 of 255).
+
+**The setting: `scene.cycles.denoising_use_gpu = True`.** After drawing, Blender takes the noise out of each picture, by default with the processors, and the cloud machine has only 4. On the card that goes from 10.6 to 1.5 seconds a picture, and the look is the same: the largest difference in 10 pictures is 2 of 255. Only the speed test (`video/polaris-10-card.txt`) sets it so far; until a guide's own scene has this line, its pictures are drawn at the slow speed.
 
 ## How it works
 
@@ -20,25 +31,30 @@ If the computer at home fails, a machine with an NVIDIA L4 in Google Cloud draws
 | `order.py` | the session orders pictures |
 | `gate.py`, `server.py`, `pictures.py`, `Dockerfile`, `build.yaml` | what runs in Google |
 | `vm.sh` | the second way, a normal machine that deletes itself: only if the card doesn't work in Cloud Run |
+| `strong.sh` | one test of a stronger card, RTX PRO 6000 (about $3.19 an hour), through the same gate; it takes the card away again by itself. `strong.sh off`: takes it away now. Not run yet |
+| `compare.py`, `video/` | the speed test, cloud against home; only on the branch `claude/cloud-hw`, because it needs the Polaris clips |
 | `test.py`, `test_setup.sh` | the tests, without a card and without Google |
 
-## When the home computer is out
+## When the home computer doesn't answer
 
-Only after the manager says so. Needs `CLOUD_HW_URL` and the network secret (below), Python with pillow, and the branch pushed.
+1. **The manager says that it is out,** and gives the order to the session "Cloud hardware (reserve)" (`cloud` in the talk `white-white-324`; role file `roles/claude/cloud-hw.md`). Nobody else starts the card.
+2. That session has the branch pushed, Python with pillow, and `CLOUD_HW_URL`. The address is not in git: the manager has it. The secret is in the Claude environment already.
+3. `--count` (free) says how many pictures are missing. **The price:** pictures x seconds a picture, at $1.05 an hour, and about 25 cents for the idle minutes after it. A Polaris picture takes 1.5 seconds with `denoising_use_gpu`, 10.6 without; the 5x5 and 3x3 are not measured.
+4. **Boaz says yes to that price in that session's own chat.** A yes that comes through the manager is not enough: the session's safety check blocks the start (seen 2026-12-26).
+5. Draw, then put the video together in the session:
 
-    python3 tools/cloud-hw/order.py                                          # "the gate is open"
-    python3 tools/cloud-hw/order.py bandaged-5x5 part3-step2 CUBES --count   # how many are missing; costs nothing
-    python3 tools/cloud-hw/order.py bandaged-5x5 part3-step2 CUBES           # draws them, at most 60 minutes at a time
-    cd tools/bandaged-5x5/video && python3 make.py part3-step2.txt --real CUBES --half --old-sound
+```
+python3 tools/cloud-hw/order.py                                          # "the gate is open"
+python3 tools/cloud-hw/order.py bandaged-5x5 part3-step2 CUBES --count   # how many are missing; costs nothing
+python3 tools/cloud-hw/order.py bandaged-5x5 part3-step2 CUBES           # draws them, at most 60 minutes at a time
+cd tools/bandaged-5x5/video && python3 make.py part3-step2.txt --real CUBES --half --old-sound
+```
 
 First unpack the pictures that are already drawn (`cubes.zip` in Drive, `HOW-TO-MAKE-A-GUIDE.md`, section 8), or everything is drawn again. `--old-sound` needs the drawn video or `sound/`, as at home.
 
-## After Boaz's setup
+## After a new setup
 
-1. The address: `update_environment`, variable `CLOUD_HW_URL=https://ADDRESS`. Not in git and not in a talk.
-2. The secret: `request_credential` for that address, `header_name` `X-Cloud-Hw-Key`, no prefix.
-3. `order.py`, then `order.py beginner-3x3 sample-step2 CUBES --limit 1`: look at the picture beside one from home. Write the time and the real cost in #143.
-4. A short clip.
+Only if `setup.sh` was run again for a new project: the address goes to the manager in a direct message, never in git, an issue or a talk. The secret is saved with `request_credential` for that address, `header_name` `X-Cloud-Hw-Key`, no prefix. Then `order.py` alone must say "the gate is open".
 
 ## Limits, all in `setup.sh`
 
@@ -49,13 +65,17 @@ One machine at most, none when idle. An order draws for 15 minutes and is cut at
 - **From Google's price page:** L4 $0.0001867, a processor $0.000018, a GB of memory $0.000002, each a second. With 4 processors and 16 GB: **$1.05 an hour** (the $0.67 is the card alone).
 - **From gcloud itself:** the card needs at least 4 processors and 16 GB. Every flag of the scripts exists.
 - **From search results that quote Google:** an order may last 60 minutes at most; NVIDIA driver 580 in Cloud Run (Blender 5.3 needs 575 for OptiX); 3 cards of quota by itself at the first setup in a region.
+- **Seen in the test:** Blender finds the L4 in Cloud Run, with OptiX; Google gave the new project a card at once, in the first region.
 - **NOT confirmed:**
-  - That Blender finds the card in Cloud Run: nobody was found who tried. The scripts take OptiX, else CUDA, else they stop. The first test picture shows it.
-  - The quota: one user reports 0 in a new project. Then `setup.sh` stops at step 5, and Boaz asks Google for the quota.
   - How long the idle machine is still paid: 10 to 15 minutes, by others' measurements.
-  - The speed. At home: about 50 pictures a minute.
+  - The real cost of the test: on Google's billing page, about a day later.
+  - The speed for the 5x5 and 3x3 videos, whose pictures are smaller.
   - Storage: the image is 0.63 GB; from memory, 0.5 GB is free and the rest $0.10 a GB a month.
   - `vm.sh` was never run in Google. It also needs a quota that is 0 in a new project.
+
+## Not yet
+
+- The Polaris clips have scripts of their own (`clip.py`, `moves.py`) and no `realistic.py`. `video/realistic.py` is a bridge for the speed test only; `order.py` can't draw a whole Polaris clip yet.
 
 ## Tests
 

@@ -203,7 +203,7 @@ Boaz asked to link the corners step to the Skewb page. The plan's Step 1 now say
 
 ## Pieces (from Boaz's photo of one solved face)
 
-Per face: 1 star centre, 4 corner pieces, 8 triangles (two next to each corner, not mirror images: a pinwheel).
+Per face: 1 star centre, 4 corner pieces, 8 triangles (two next to each corner, mirror images of each other). Measured 2026-12-26 on the straight-on photo `face-solved-white-straight.jpg` and on `face-solved-yellow.jpg` straightened to a square; the old "pinwheel" came from reading the angled yellow photo by eye.
 
 ## Checked by Boaz on his puzzle
 
