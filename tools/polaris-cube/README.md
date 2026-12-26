@@ -17,6 +17,7 @@ State of the work: `guides/polaris-cube/README.md`, "Where we are".
 | `turn_blockers.py` | Which corners block a Right turn in the cube shape (six of them: all but the Right corner and the one opposite it), and that a half twist either way clears them |
 | `clip_state_check.py` | Does a clip show the real puzzle? Works out every piece's place from its matrix at the rests of a clip and compares all 78 coloured surfaces with `model.py`; tests itself with slips |
 | `corners_question.py` | The picture for the question to Boaz about the corners: mixed, and all 8 in place (`review/21-corners-question.png`) |
+| `photo_match.py` | Two photos of the real puzzle (at rest, and in the middle of a turn) beside the drawing of `real3d.py` from the same side; the camera is fitted to points on the photo (`review/22-real-and-ours.jpg`). It needs `real3d.py` of the branch of the guide. |
 | `sledge.py`, `mitm.py`, `stars.py` | Earlier searches (the Skewb centre-swap text, meet-in-the-middle, star arrangements) |
 | `draw_card.py`, `draw_bl.py` | Draw the algorithm card and the BL-corner picture as SVG into `out/` |
 
