@@ -93,7 +93,7 @@
     <figcaption><strong>Turn half round</strong>, the top stays on top. The back comes to the front.</figcaption>
   </figure>
   <figure>
-    <img src="img/turn-side.svg" style="max-width:520px;margin:0 auto" alt="Lay it on its side: the yellow top goes to the right, the front stays in front, the left face (orange) comes to the top">
+    <img src="img/turn-side.svg?v=1226a" style="max-width:520px;margin:0 auto" alt="Lay it on its side: the yellow top goes to the right, the front stays in front, the left face (orange) comes to the top">
     <figcaption><strong>Lay it on its side</strong>: the top goes to the right, the bottom to the left. The front stays in front. Only Step 4 uses it.</figcaption>
   </figure>
   <p class="note">Other Skewb guides (GAN's too) use the competition notation, with letters such as <code>U</code>, <code>B</code> or <code>D</code> for other corners. This page doesn't: it uses only the Left and Right corners and turns the whole puzzle instead.</p>
@@ -151,7 +151,9 @@
   <p><strong>Goal: all four top corners show yellow on top.</strong> <strong>Hold: white at the bottom, yellow corners on top</strong>, as you finished Step 1. <strong>Front: chosen by the case</strong>, below.</p>
   <p>The top corners are already in their places; they can only be twisted. You will see 0, 2 or all 4 with yellow on top.</p>
   <h3 id="sledge">The sledgehammer</h3>
-  <pre>Right down, Left down, Right up, Left up       (R' L R L')</pre>
+  <pre>Right down, Left down,
+Right up, Left up
+(R' L R L')</pre>
   <p>It twists the four top corners and keeps the white face. It also moves some centres; Steps 3 and 4 fix them. It is GAN's "S" and the first half of the Polaris star algorithm.</p>
   <figure>
     <img src="img/sledge-steps.svg" style="max-width:460px;margin:0 auto" alt="Five pictures: the case with no yellow on top, then after Right down, Left down, Right up and Left up, with the arrow of the next move. The last picture shows yellow on top of all four top corners. Centres are grey">
@@ -178,9 +180,11 @@
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <h2 id="step3">Step 3: the yellow centre</h2>
   <p><strong>Goal: the yellow centre on top.</strong> If it is there already, go to Step 4. <strong>Hold: white at the bottom. Front: turn the puzzle so the yellow centre is at the back.</strong> Then do the <strong>star algorithm</strong>, the same one as in the <a href="../polaris-cube/#stars">Polaris Cube stars step</a>:</p>
-  <pre>Right down, Left down, Right up, Left up,
+  <pre>Right down, Left down,
+Right up, Left up,
 turn half round,
-Right down, Left down, Right up, Left up</pre>
+Right down, Left down,
+Right up, Left up</pre>
   <p>Named as you held it at the start, it moves three centres: <strong>back → top, top → front, front → back</strong>. The left, right and bottom centres stay, and so do all the corners. The puzzle ends turned half round.</p>
   <p class="note">The Skewb centres move exactly like the Polaris stars: the same four moves, the same algorithm, the same 360 ways the six can be mixed up. So if you know the <a href="../polaris-cube/#stars">Polaris rule for the stars</a>, you can use it here for Steps 3 and 4 together.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
@@ -195,6 +199,7 @@ Right down, Left down, Right up, Left up</pre>
   <p><strong>Goal: every centre the colour of its face.</strong> The star algorithm leaves the left, right and bottom centres alone. So here you <strong>lay the puzzle on its side</strong>: white goes to the left, yellow to the right, and they stay put.</p>
   <p>Look at the four side centres (white at the bottom, yellow on top):</p>
   <ul>
+    <li><strong>All four right:</strong> the puzzle is solved.</li>
     <li><strong>None of them right:</strong> lay it on its side and do the star algorithm. Stand it up again, white at the bottom. Now exactly one is right.</li>
     <li><strong>One right.</strong> <strong>Hold: white at the bottom. Front: turn the puzzle so the right one is on the right.</strong> Lay it on its side: the right one goes to the bottom. Look at the <strong>top</strong> centre: its colour belongs either on the front or on the back. <strong>If it belongs on the back, turn half round.</strong> Do the star algorithm. Done.</li>
   </ul>
@@ -221,7 +226,7 @@ Right down, Left down, Right up, Left up</pre>
   <footer class="contact">Questions or corrections: <a href="mailto:boaznahum2@gmail.com">boaznahum2@gmail.com</a></footer>
 </main>
 <script src="../assets/zoom.js" defer></script>
-<script src="anim.js"></script>
+<script src="anim.js?v=1226b"></script>
 <script src="../assets/player.js"></script>
 </body>
 </html>
