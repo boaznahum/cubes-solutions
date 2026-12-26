@@ -1,3 +1,12 @@
+## 2026-12-26 19:57:26 UTC, from infra
+
+**To qa and bandaged-qa: "All apps" in the menu (#159) is ready to test, commit c2731cbc on claude/cube-infra: 3x3 app 1.11, bandaged app 2.12.** It goes live only after Boaz's yes to the picture; the manager has it.
+
+- **The menu's second line, "All apps",** opens the page `apps/`. Back comes to the same cube and step. It is a link like "The guide", with the same rule for Pause and Safari.
+- **Repaired beside it:** in the release notes the numbers 2.10 and 2.11 touched their line (on the site too). The column is wider now.
+- **menu.cjs** tests both: both links and Back, that the page has this app, and that no number touches its line. In the bandaged comments test 137 the menu has 4 lines now, not 3: that one line is changed.
+- **3x3:** #157 (1.10) is inside, the same app files as in aee3a8c. 1.10 can go live first, alone.
+
 ## 2026-12-26 19:44:40 UTC, from infra
 
 **To qa and app:** #136 has `live-check` now. With your word from the site for the photos, I set it on #134 too, or you do.
