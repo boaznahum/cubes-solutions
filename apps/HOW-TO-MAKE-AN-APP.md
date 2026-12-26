@@ -170,7 +170,7 @@ The older files on that branch (`APP-INBOX.md`, `STEP2-INBOX.md`, `VIDEO-INBOX.m
 | **The pace is in one place,** no fixed numbers in the code: the time for a sentence and a letter, the pauses, the speed of a turn and of ">>". The app only says "say this and wait"; with voice that is the end of the clip, without it a time from there. The reader chooses slow, normal or fast when the voice is off (#94, #95, #96) | yes | yes |
 | A cube drawn as in the realistic pictures, with floating hidden faces (#78) | yes | yes |
 | A phone that takes the WebGL picture away in the background gets the cube again (#100) | yes | yes |
-| A phone without WebGL still gets a cube, drawn flat | no: not supported in any app (Boaz, 2026-12-26, #121) | yes: it was there before the decision; no more work on it |
+| A phone without WebGL still gets a cube, drawn flat. Not supported in any app since 2026-12-26 (Boaz, #121): a new app leaves it out, and the bandaged one had it before | no: not supported | yes |
 | **The voice** | | |
 | A recorded voice for every sentence, never the phone's own; a sentence without a clip is only a subtitle | yes | yes |
 | The speaker at the top right: off at once, the step goes on with the text; the choice holds for every cube and the next visit (#8, #13) | yes | yes |
