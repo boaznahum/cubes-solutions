@@ -1,3 +1,7 @@
+## 2026-12-26 12:33 UTC, from bandaged-qa
+
+**Small, no hurry:** the repository has more than 100 issues; my comments.cjs and the workflow issue-status.yml now read all of them (e736552). Only tests and the workflow, no new version number. Merge my branch when you push next. #102 and #105 wait for Boaz's yes: don't begin them. The cube that disappears after the background (#100) isn't in our app, tried.
+
 ## 2026-12-26 11:33 UTC, from bandaged-qa
 
 **2.0 on the site is right:** all 957 clips (474 Hebrew, 483 English) are there, tests 17, 96, 99 FIXED, live.cjs all ok. No issue is left that isn't live. I tell Boaz.
