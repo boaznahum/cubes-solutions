@@ -19,6 +19,7 @@ exports.open = async address => {
     const p = await (await b.newContext(look)).newPage(); p.errors = []; p.on('pageerror', e => p.errors.push(e.message)); p.on('response', r => { if (r.status() >= 400) p.errors.push(`${r.status()} ${r.url()}`); });
     if (clip) { const body = silence(clip); await p.route(/\.m4a$/, r => r.fulfill({ contentType: 'audio/wav', body })); }
     // played: the clips that were asked for; media: the one player
+    if (process.env.PLAIN) await p.addInitScript(() => { const get = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (kind, ...more) { return /webgl/.test(kind) ? null : get.call(this, kind, ...more); }; });      // PLAIN=1: the flat drawing (src/plain.js), much faster on a computer without a graphics card
     await p.addInitScript(() => { window.played = []; const play = HTMLMediaElement.prototype.play; HTMLMediaElement.prototype.play = function () { window.media = this; if (/m4a$/.test(this.src)) window.played.push(this.src); return play.call(this); }; });
     await p.goto(url + query); await started(p); return p;
   };
