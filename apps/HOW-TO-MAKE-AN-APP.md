@@ -213,15 +213,17 @@ How a guide itself is built (story, goal, matters / doesn't matter, cases, recip
 | Pace | `beforeMoves` 1500, `nextPage` 500, `outline` 1200 | 2000, 700, 2000: its cases are harder to find |
 | Steps 1 and 5 | it is the 3x3 itself | open with the 3x3 in flashing cyan, "R becomes Rw" (#93). **Step 5 is exactly as in the 3x3 app** (Boaz, #81): `test/like3.mjs` after a change in either app |
 
-**Not decided. Boaz decides,** in the issues with the label `need-confirmation`:
+**Must become the same.** Decided by Boaz, 2026-12-26; the status is in the issues.
 
 | What | 3x3 | bandaged |
 | --- | --- | --- |
-| **Moves on the back** in the cross, for the beginner (#101, #102) | none, the whole cube turns first (#88) | Step by step, step 1, still has `Uw2 Bw Uw2` and `Uw2 Bw' Uw2` |
-| **"Middle layer" or "second layer"** (#103 to #106) | the app says "second layer" (#1), its guide "middle layer" | "middle layer" in step 1, "second layer" in step 5 |
-| **Uneven light** (#19, #107, #108) | not read in each photo's own light | done |
+| **No moves on the back** in the cross, for the beginner (#101, #102) | done: the whole cube turns first (#88) | Step by step, step 1, still has `Uw2 Bw Uw2` and `Uw2 Bw' Uw2` |
+| **"Second layer",** the one name for the layer in the middle (#103 to #106) | the app says it (#1); its guide still says "middle layer" | step 5 says it; step 1 still says "middle layer" |
+| **Each photo in its own light** (#19, #107, #108) | not yet | done |
 | **WebGL missing or taken away** (#100) | an error; taken away: an empty place, without a word | a flat cube; taken away: drawn again |
 | **Videos of the 3x3 guide** (#110) | step 1 still shows the old white cross | |
+
+A new difference that nobody has decided: an issue with the label `need-confirmation`.
 
 ## Bugs to look for
 
