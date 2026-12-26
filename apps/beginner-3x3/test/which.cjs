@@ -29,11 +29,18 @@ const same = (p, moves) => p.evaluate(async moves => {
       await p.locator('#cubes button').nth(s.hit[0]).click(); await p.waitForTimeout(150);
     }
     const is = /check=([A-Z]+)/.exec(await p.evaluate(() => location.hash))?.[1]; ok(own.includes(is), `${name}: ${told.join(' pictures, then ') || 'no question'}${told.length ? ' pictures' : ''}, and it is the reader's own cube`);
-    if (told.length) { ok(/again|שוב/.test(await p.textContent('#no')), `${name}: "Choose again"`); await p.click('#no'); ok((await same(p, moves)).n === told[0], `${name}: that is the first question again`); await p.click('#whichBack'); ok(await p.locator('#photos').isVisible(), `${name}: "None of these": the photos`); }
+    const steps = [...told]; let right = true; for (const n of steps.reverse()) { await p.locator('#which:visible #whichBack, #check:visible #no').click(); right &&= (await same(p, moves)).n === n; }
+    if (told.length) { ok(right, `${name}: each Back one page back`); await p.click('#whichBack'); } else await p.click('#no'); ok(await p.locator('#photos').isVisible(), `${name}: then the photos`);
+    await p.click('#onward'); ok(told.length ? (await same(p, moves)).n === told[0] : await p.locator('#check').isVisible(), `${name}: "Go on": forward again`);
     await p.close();
   };
   const big = { width: 390, height: 664 }, small = { width: 320, height: 568 };
   for (let i = 0; i < CUBES.length; i += 3) await Promise.all(CUBES.slice(i, i + 3).map((m, j) => one(m, i + j + 1, (i + j) % 2 === 1, (i + j) % 3 ? big : small)));
   await Promise.all([one('U2 R2 F2', 3, true, small), one('R2 L2 U2', 2, true, small), one("U D' R L' F B' U D'", 1, false, small)]);
+  // a colour that was put right by hand is still there after Back and "Go on"
+  { const p = await site.page('', { ...devices['iPhone 13'], viewport: big }), hash = () => p.evaluate(() => location.hash), m = "R U2 F' D L B2 U' R2 F D2"; await p.setInputFiles('#files', await photos(p, m, 1)); await p.waitForSelector('#check:not([hidden])'); const was = await hash(), box = await p.locator('#checkCube').boundingBox();
+    await p.click('#checkCube', { position: { x: box.width * .5, y: box.height * .27 } }); if (await p.locator('#palette').isHidden()) await p.click('#checkCube', { position: { x: box.width * .5, y: box.height * .4 } }); await p.locator('#palette button[aria-pressed=false]').first().click(); const now = await hash(), warn = await p.textContent('#warn');
+    await p.click('#no'); if (out) await p.screenshot({ path: `${out}/photos-go-on.png` }); ok(await p.evaluate(() => { const r = document.getElementById('onward').getBoundingClientRect(); return r.height > 40 && r.top >= 0 && r.bottom <= innerHeight; }), '"Go on" is on the screen without scrolling'); await p.click('#onward'); ok(now !== was && await hash() === now && await p.textContent('#warn') === warn, 'a colour put right by hand stays after Back and "Go on"');
+    await p.click('#no'); await p.locator('#thumbs button').first().click(); await p.click('#cornersOk'); await p.waitForSelector('#check:not([hidden])'); ok(await hash() === now, 'a photo looked at, nothing changed: also as it was'); ok(!p.errors.length, `no errors ${p.errors}`); await p.close(); }
   await site.close(); process.exit(bad ? 1 : 0);
 })();
