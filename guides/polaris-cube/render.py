@@ -36,6 +36,7 @@ HALF = 60.0     # turning position = cube shape + this twist, anticlockwise
 COLOUR = {"U": (255, 122, 20), "D": (226, 38, 44), "F": (250, 214, 20),
           "B": (246, 246, 242), "R": (60, 200, 70), "L": (30, 110, 220)}
 INSIDE = (38, 38, 40)
+GREY = (176, 175, 170)                                       # a surface that doesn't matter (draw's only=)
 
 
 def _v(*p):
@@ -138,7 +139,7 @@ def camera(front="F", top="U", yaw=0.0, pitch=0.0, roll=0.0, at=None):
 
 def draw(state=START, out=None, front="F", top="U", yaw=None, pitch=None, roll=0.0,
          at=None, cube=False, size=640, marks=(), axes=(), turning=None, labels=False, zoom=None, lift="", key=None, along=None, fade=None,
-         bg=(251, 250, 247), dist=9.0):
+         bg=(251, 250, 247), dist=9.0, only=None):
     """Draw `state`; returns the PIL image and saves it to `out` if given.
 
     marks: places to ring, each (place, label). A place is ('star', 'F'),
@@ -166,6 +167,10 @@ def draw(state=START, out=None, front="F", top="U", yaw=None, pitch=None, roll=0
     Boaz found the most accurate, 2026-12-05).
     fade: a rotation corner; the pieces that do NOT turn with it are drawn
     pale, so the half that turns stands out.
+    only: corner names, e.g. ("DLF",); only those corners are in colour, every
+    other surface (stars, leaves, other corners) is grey.
+    After drawing, draw.spots = {place: (x, y)}: the middle, in the picture's
+    pixels, of each surface you can see: ("corner", p, f), ("leaf", p, f, n), ("star", n).
     zoom: the puzzle's size in the picture (0.27 fills it; labels stay the
     same between two pictures only at the same view and zoom).
     """
@@ -191,6 +196,7 @@ def draw(state=START, out=None, front="F", top="U", yaw=None, pitch=None, roll=0
     light /= np.linalg.norm(light)
     where = {}
     shown = {}                                               # pid -> (place, corner points)
+    full = {}                                                # place -> [(centre, pid)], every surface
 
     def project(q):
         c = R @ q
@@ -215,10 +221,14 @@ def draw(state=START, out=None, front="F", top="U", yaw=None, pitch=None, roll=0
         if place:
             shown.setdefault(pid, (place, []))[1].extend(pts if place[0] != "star" else pts[1:])
             where.setdefault(place[:3] if place[0] == "leaf" else place[:2], []).append((centre, pid))
+            full.setdefault(place, []).append((centre, pid))
         shade = 0.86 + 0.14 * max(0.0, float(np.dot(nrm, light))) if sticker else 0.8
         rgb = np.array(colour) * shade
         if fade and sticker and np.dot(home, corner(fade)) < 0:
             rgb = rgb * 0.22 + 255 * 0.78                    # stays: pale
+        if only is not None and sticker and not (place and place[0] == "corner" and
+                                                 place[1] in [corner(c) for c in only]):
+            rgb = np.array(GREY) * shade
         scr = [project(q) for q in pts]
         for i in range(1, len(scr) - 1):                     # fan of triangles
             (x0, y0, z0), (x1, y1, z1), (x2, y2, z2) = scr[0], scr[i], scr[i + 1]
@@ -277,6 +287,17 @@ def draw(state=START, out=None, front="F", top="U", yaw=None, pitch=None, roll=0
         col[grow(cut, 7)] = (255, 255, 255)
         col[grow(cut, 4)] = ink
     im = Image.fromarray(col.clip(0, 255).astype("uint8")).resize((size, size), Image.LANCZOS)
+
+    draw.spots = {}
+    for mk, lst in full.items():
+        seen = []
+        for c, i in lst:
+            x, y, _ = project(c)
+            if 0 <= x < S and 0 <= y < S and ident[int(y), int(x)] == i:
+                seen.append(c)
+        if seen:
+            x, y, _ = project(np.mean(seen, axis=0))
+            draw.spots[mk] = (x * size / S, y * size / S)
 
     if marks:
         d = ImageDraw.Draw(im)

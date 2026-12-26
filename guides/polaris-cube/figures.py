@@ -247,6 +247,114 @@ def turn_render():
     print("wrote turn.webp")
 
 
+def clear_render(state, size=700, **kw):
+    """render.py's drawing on a transparent background (drawn on white and on black), for light and dark mode."""
+    import numpy as np
+    from PIL import Image
+    from render import draw
+    w = np.asarray(draw(state, None, size=size, bg=(255, 255, 255), **kw).convert("RGB"), float)
+    b = np.asarray(draw(state, None, size=size, bg=(0, 0, 0), **kw).convert("RGB"), float)
+    a = (1 - (w - b).mean(axis=2) / 255).clip(0, 1)
+    rgb = (b / np.maximum(a, 1e-3)[..., None]).clip(0, 255)
+    return Image.fromarray(np.dstack([rgb, a * 255]).astype("uint8"), "RGBA")
+
+
+def round_arrow(im, centre, frm, to, ink=(194, 37, 92), stop=16):
+    """A thick round arrow about `centre` (picture pixels), from the point `frm` anticlockwise on the screen to
+    the angle of `to`, ending `stop` degrees short of it, with a light rim so it shows on any colour."""
+    from PIL import ImageDraw
+    d = ImageDraw.Draw(im)
+    w = im.size[0]
+    cx, cy = centre
+    R = math.hypot(frm[0] - cx, frm[1] - cy)
+    a0 = math.degrees(math.atan2(cy - frm[1], frm[0] - cx))           # angles with y up: anticlockwise grows
+    a1 = math.degrees(math.atan2(cy - to[1], to[0] - cx))
+    sweep = (a1 - a0) % 360 - stop
+    pts = [(cx + R * math.cos(math.radians(a0 + t)), cy - R * math.sin(math.radians(a0 + t)))
+           for t in [sweep * i / 40 for i in range(41)]]
+    a = math.radians(a0 + sweep)
+    tx, ty = -math.sin(a), -math.cos(a)                             # the way it goes at the tip, on the screen
+    nx, ny = -ty, tx
+    lw = max(9, w // 40)
+    k = lw * 2.2
+    tip = pts[-1]
+    head = [(tip[0] + tx * k, tip[1] + ty * k), (tip[0] - nx * k * 0.75, tip[1] - ny * k * 0.75),
+            (tip[0] + nx * k * 0.75, tip[1] + ny * k * 0.75)]
+    rim = (255, 255, 255, 255)
+    d.line(pts, fill=rim, width=lw + 8, joint="curve")
+    d.polygon(head, fill=rim, outline=rim, width=8)
+    r0 = lw * 0.9                                                   # a dot where it starts: the middle of white
+    d.ellipse([pts[0][0] - r0 - 4, pts[0][1] - r0 - 4, pts[0][0] + r0 + 4, pts[0][1] + r0 + 4], fill=rim)
+    d.line(pts, fill=ink, width=lw, joint="curve")
+    d.polygon(head, fill=ink)
+    d.ellipse([pts[0][0] - r0, pts[0][1] - r0, pts[0][0] + r0, pts[0][1] + r0], fill=ink)
+    return im
+
+
+def swatches(im, colours, y, r=26, gap=34):
+    """Round colour samples side by side, centred, at height y, with a "+" between them."""
+    from PIL import ImageDraw
+    d = ImageDraw.Draw(im)
+    n = len(colours)
+    x0 = im.size[0] / 2 - (n * 2 * r + (n - 1) * gap) / 2 + r
+    for i, c in enumerate(colours):
+        x = x0 + i * (2 * r + gap)
+        d.ellipse([x - r - 3, y - r - 3, x + r + 3, y + r + 3], fill=(22, 22, 20, 255))
+        d.ellipse([x - r, y - r, x + r, y + r], fill=c + (255,))
+        if i:
+            xm, k = x - r - gap / 2, gap / 3.2
+            for dx, dy in ((k, 0), (0, k)):                           # mid grey: seen in light and dark mode
+                d.line([(xm - dx, y - dy), (xm + dx, y + dy)], fill=(140, 139, 134, 255), width=7)
+    return im
+
+
+def step1_order():
+    """img/s1-order.webp, for Step 1. Left: the corner just done (now at the bottom front left), looked at straight,
+    only it in colour. A round arrow starts in the middle of its white and goes anticlockwise to the next colour.
+    Middle: the same corner twisted one click: the arrow still ends on the same colour. Right: the result, the two
+    colours to look for and the corner with them, in its place at the bottom front right. The colours come from the
+    model (next_colour), so the arrow always ends where check_step1 says."""
+    try:
+        import numpy as np
+        from PIL import Image
+        from model import START, run, whole, shows, next_colour, round_anticlockwise, corner, faces_of, WHITE
+        from render import draw, COLOUR
+    except ImportError:
+        print("skipped s1-order.webp (needs numpy and Pillow)")
+        return
+    held = whole(START, lambda v: (v[0], v[2], -v[1]))                 # white (B) at the bottom
+    dlf = corner("DLF")
+    look = dict(at="DLF", top="U", zoom=0.25, only=("DLF",))
+
+    def panel(state):
+        im = clear_render(state, **look)
+        draw(state, None, size=700, **look)                             # for draw.spots
+        sp = {f: draw.spots[("corner", dlf, f)] for f in faces_of(dlf)}
+        white = next(f for f in sp if shows(state, dlf, f) == WHITE)
+        want = next(f for f in sp if shows(state, dlf, f) == next_colour(state, dlf))
+        centre = np.mean(list(sp.values()), axis=0)
+        return round_arrow(im, centre, sp[white], sp[want]), next_colour(state, dlf)
+
+    (a, ca), (b, cb) = panel(held), panel(run("dlf", held))
+    assert ca == cb
+    # the result: the next corner in its place at the bottom front right, looked at straight (the corner done is
+    # in colour too, at the left)
+    c = clear_render(held, at="DRF", top="U", zoom=0.25, only=("DLF", "DRF"))
+    assert {WHITE, ca} <= set(round_anticlockwise(held, corner("DRF")))
+    box = [min(v) if i < 2 else max(v) for i, v in
+           enumerate(zip(*(im.getchannel("A").getbbox() for im in (a, b, c))))]
+    a, b, c = (im.crop(box) for im in (a, b, c))
+    top, gap = 90, 40
+    sheet = Image.new("RGBA", (3 * a.width + 2 * gap, a.height + top), (0, 0, 0, 0))
+    for i, im in enumerate((a, b, c)):
+        sheet.paste(im, (i * (a.width + gap), top))
+    tile = Image.new("RGBA", (a.width, top), (0, 0, 0, 0))
+    swatches(tile, [COLOUR[WHITE], COLOUR[ca]], top / 2)
+    sheet.alpha_composite(tile, (2 * (a.width + gap), 0))
+    sheet.save(os.path.join(OUT, "s1-order.webp"), quality=88)
+    print("wrote s1-order.webp")
+
+
 # ---- Photos -----------------------------------------------------------------
 # Boaz's photos (600 x 800, in tools/polaris-cube/photos) are cut out of their
 # background, so his hand does not show: he asked for that on 2026-12-04. Each
@@ -369,4 +477,5 @@ if __name__ == "__main__":
     moves()
     cycle()
     turn_render()
+    step1_order()
     page_photos()
