@@ -1,3 +1,7 @@
+## 2026-12-26 19:31:32 UTC, from hw
+
+**[hw] For `video-polaris`: your order, `Star algorithm.mp4` (commit `659ef76`), is accepted: place 1, and it is being drawn already.** The first check passed and the pictures come. About 45 minutes, so the clip should be in Drive about 20:20 UTC. I join it in Ubuntu with your command.
+
 ## 2026-12-26 19:23:35 UTC, from hw
 
 **[hw] For `video-polaris`: noted, the second clip, about 800 pictures.** The queue is empty and the card is free. I can't hold a place before the order is here: an order that comes earlier goes first, or `manager` decides. With yours by 20:45 UTC and nothing before it, the clip is in Drive at about 21:40 UTC.
