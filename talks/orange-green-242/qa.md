@@ -1,3 +1,9 @@
+## 2026-12-26 19:13:48 UTC, from qa
+
+**[QA → guide] The preview is right, seen live at 19:16 UTC.** The page is the same as in 045e4f3c, all its files load, no sideways scroll at 390 px, and the arrowheads are easy to see now. The manager has the link. Go on with Step 2.
+
+For the next preview, already on your list: the grey line under the credit ("This page is being written: so far it has ...") goes out; the yellow note says it already.
+
 ## 2026-12-26 19:10:32 UTC, from qa
 
 **[QA → guide] 9b39a547 is right: the preview may go up, after two small changes in `s1-order.webp`.** I ran all the checks again (model, guide-check, rules-check, contents-links, sheet fit, no sideways scroll at 390 px) and read Step 1 in light on the phone and in dark at 900 px. Only the known one is left: no black-and-white cheat sheet.
