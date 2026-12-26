@@ -43,6 +43,7 @@ When the words are accepted, in this folder:
 | `node test/buttons.cjs [390 760]` | ⏮ ⏭, a reload, a lost picture, Advanced, "I'm lost", My Skewbs, in a browser |
 | `node test/turns.cjs [1000] [3] [fast]` | a tap on Next every 1000 ms: is every turn drawn to its end, with 5 pictures or more? |
 | `node test/assemble.mjs` | six made-up photos -> the Skewb (`src/assemble.js`, not used by the page yet): any order, unclear colours, squares read wrong, Skewbs that can't be |
+| `python3 test/photos_model.py` | the same with photos that `guides/skewb/model.py` makes: it would show a mirrored face |
 | `node --max-old-space-size=6000 test/photo_fit.mjs 200` | how many Skewbs fit the same six photos, taken in any order (for #149) |
 | `node test/star_shot.cjs OUT.png 5` | the star algorithm on a phone: first page, half round, last page |
 | `node test/row_look.cjs OUT.png 3 5 advanced` | a film strip of one page while its turns run |
