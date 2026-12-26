@@ -10,7 +10,7 @@ const path = require('path'), fs = require('fs'), { devices } = require('playwri
     ok(await p.locator('#first').isDisabled() && await p.locator('#back').isDisabled(), `${name}: off at the very start`); const starts = [0];
     for (let n = 1; n < 4; n++) { await p.click('#skip'); await p.waitForTimeout(80); starts.push(await at()); }
     // in a row of turns
-    for (let k = 0; k < 60 && !(await p.locator('#fast').isVisible()); k++) { await next(p); await p.waitForTimeout(60); } await p.waitForTimeout(400); await shot('row'); const inside = await at();
+    for (let k = 0; k < 60 && !(await p.evaluate(() => document.querySelectorAll('#title span').length > 2)); k++) { await next(p); await p.waitForTimeout(60); } await p.waitForTimeout(400); await shot('row'); const inside = await at();
     await p.click('#first'); await p.waitForTimeout(150); ok(inside > starts[3] && await at() === starts[3] && await step() === 3, `${name}: while a row is played: to the start of step 3 (screen ${inside} -> ${await at()})`);
     ok(/must look like this now|צריכה להיראות עכשיו/.test(await p.textContent('#part')), `${name}: it says how the cube must look`); await shot('start');
     await p.reload(); await p.waitForSelector('#guide:not([hidden])'); await p.waitForTimeout(300); ok(await at() === starts[3], `${name}: a reload keeps the place`);

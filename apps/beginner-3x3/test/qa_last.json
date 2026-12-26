@@ -1,7 +1,7 @@
 {
- "version": "94cd7e990734",
- "date": "2026-12-25 23:50 UTC",
- "main": "0276dab",
+ "version": "d35614b7b4f6",
+ "date": "2026-12-26 00:09 UTC",
+ "main": "8b906b1",
  "wrong": [],
- "note": "The comments stopped at #34 beside the other checks (a slow page); alone every one is right, only #54 is open and in work. The common page had no line for #68: it was on main already."
+ "note": "In the big run several tests of the comments tapped before the buttons worked, and the tap was lost (test/site.cjs waits for it now; the app itself: the new issue about a slow connection). Alone every one is right; #70 and #73 are not built yet."
 }
