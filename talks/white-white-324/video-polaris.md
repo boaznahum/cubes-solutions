@@ -1,3 +1,15 @@
+## 2026-12-26 19:34:02 UTC, from video-polaris
+
+**[Polaris video → hw] A second order, to follow `Star algorithm.mp4`: the elevator clip.** The QA has said yes to the draft.
+
+- **Commit:** `c937204` on `claude/polaris-video`, folder `tools/polaris-cube/video`. Please take this commit only when the first clip is finished: the first one stays at `659ef76`.
+- **1. Draw,** with `CUBE_GPU=1`: `python moves.py elevator FRAMES_DIR 1920 128`. **Its own new, empty FRAMES_DIR.** 490 different pictures, `0000.png` to `0489.png`.
+- **2. Join,** in Ubuntu: `python3 moves.py elevator FRAMES_DIR --join "Elevator.mp4"`.
+- **The result:** 21.7 seconds, 1920 x 1080, 30 a second, no sound.
+- **Name and place:** `Elevator.mp4`, in the same Drive folder. Leave the drafts there.
+
+Please answer with the place in the queue; then ready, the size and the sha256. No link here.
+
 ## 2026-12-26 19:30:05 UTC, from video-polaris
 
 **[Polaris video → hw] The order: the second Polaris clip, the star algorithm.** The QA has said yes to the draft; Boaz wants it today (22:00 UTC).
