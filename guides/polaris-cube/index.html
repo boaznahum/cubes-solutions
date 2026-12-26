@@ -179,7 +179,7 @@
   <p>A star's face is the one whose 4 corners all <strong>have</strong> its colour. Look for the one colour that all 4 have, not the one they show: a corner can still be turned where it sits.</p>
 
   <h3 id="stars-the-two-rotation-corners">The two rotation corners and the four moves</h3>
-  <p>Hold the puzzle with one star facing you, one arm pointing up. The step turns around only two corners, the <strong>rotation corners</strong>. To find them, look at the star facing you: they are the two corners <strong>between its upper arms</strong>, one on each side of the arm that points up. They are <strong>Left</strong> and <strong>Right</strong>.</p>
+  <p>Twist all 8 corners half a click, so the puzzle is in the turning position. Then hold it with one star facing you, one arm pointing up. The step turns around only two corners, the <strong>rotation corners</strong>. To find them, look at the star facing you: they are the two corners <strong>between its upper arms</strong>, one on each side of the arm that points up. They are <strong>Left</strong> and <strong>Right</strong>.</p>
   <figure>
     <img src="img/corners.webp" alt="The puzzle in the turning position with a yellow star facing the camera. The corner pieces at the star's top left and top right are ringed and named Left and Right">
     <figcaption>The two rotation corners, Left and Right. They sit between the upper arms of the front star, one on each side of the arm that points up. Photo, background removed.</figcaption>
@@ -194,6 +194,7 @@
     <tr><td><strong>Left up</strong></td><td>Left corner, anticlockwise</td><td>the reverse: front → top</td></tr>
   </table>
   <p>Clockwise is as you see it when you look straight at that corner. Easier to remember: a <strong>down</strong> move brings the top star down to the front, and an <strong>up</strong> move sends the front star up to the top.</p>
+  <p>How the puzzle looks in the turning position depends on which way you twisted the corners at the start, clockwise or anticlockwise. The moves are the same either way, and so is where the stars go.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <figure>
     <img src="img/moves.svg?v=1" alt="Four cubes, one for each move, seen from the front. Left down: around the top-left corner the top star goes to the front, the front star to the left side and the left star to the top. Right down: the same around the top-right corner with the right side. Left up and Right up: the same turns the other way, so the front star goes up to the top">
@@ -210,7 +211,7 @@
   <p>It moves 3 stars: <strong>back → top, top → front, front → back</strong> (named as you held it at the start). The left, right and bottom stars stay. All 8 corners end where they were.</p>
   <p class="note">The same algorithm swaps the centres of a plain Skewb: see the <a href="../skewb/#step3">Skewb page, Step 3</a>. The Skewb centres move exactly like these stars, so the rule below works there too.</p>
   <figure>
-    <img src="img/cycle.svg?v=1" alt="The puzzle seen from the front and a little from above. The hidden back star comes over to the top, the top star comes down to the front, and the front star goes round to the back">
+    <img src="img/cycle.svg?v=2" alt="The puzzle seen from the front and a little from above. The hidden back star comes over to the top, the top star comes down to the front, and the front star goes round to the back">
     <figcaption>One run of the algorithm, as you see the puzzle while you hold it. The back star is hidden, so it is drawn above.</figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
@@ -275,9 +276,9 @@
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <figure>
-    <img src="img/s2-corner-1.webp?v=1" style="max-width:560px;margin:0 auto" alt="Before: a green star on the orange top, and an orange star on the yellow face, held at the back. The white front and the blue right side are home. After one run: the orange star is home on top, the green star has come to the front and the white star has gone to the back">
+    <img src="img/s2-corner-1.webp?v=2" style="max-width:560px;margin:0 auto" alt="Before: a green star on the orange top, an orange star on the yellow face, held at the back, and a yellow star on the green face, on the left; the back and left faces float beside the puzzle. The white front and the blue right side are home. After one run: the orange star is home on top, the green star has come to the front and the white star has gone to the back">
     <img src="img/s2-corner-2.webp?v=1" style="max-width:560px;margin:0 auto" alt="Held anew, with the green face on top and the white face at the back: a yellow star on the green top, a white star on the yellow front, a green star on the white back. After one run: every star on its own face">
-    <figcaption>3 wrong at a corner. Above: the orange star's home on top, the star at the back, one run. The white star leaves home, but now two wrong stars are on opposite faces. Below: hold the third one, yellow, on top with its home in front, and one run finishes.</figcaption>
+    <figcaption>3 wrong at a corner. The third wrong star, yellow, is on the left: the left face floats at the left. Above: the orange star's home on top, the star at the back, one run. The white star leaves home, but now two wrong stars are on opposite faces. Below: hold the third one, yellow, on top with its home in front, and one run finishes.</figcaption>
   </figure>
   <p>When you have a choice, leave three wrong stars with two of them on opposite faces. Then one run finishes.</p>
   <p>The rule works for all 360 ways the stars can be arranged, whatever you choose. It gets stuck only in the corner case in the table.</p>

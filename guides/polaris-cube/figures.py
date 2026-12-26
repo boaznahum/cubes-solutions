@@ -201,7 +201,7 @@ def cycle():
     arrow(body, (g[0] - 4, g[1] + 34), (t[0] + 6, t[1] - 16), centre, 0)                        # back -> top
     arrow(body, (t[0] - 22, t[1] + 14), (f[0] - 4, f[1] - 52), centre, 0)                       # top -> front
     arrow(body, (f[0] - 56, f[1] + 6), (g[0] - 50, g[1] - 4), (x0 + s * 1.6, y0 + s * 0.9), 0.62)  # front -> back, round the outside
-    body.append(f'<text class="go" x="{g[0] + 22}" y="{(g[1] + t[1]) / 2 + 12}" font-size="16" font-weight="600">1</text>')
+    body.append(f'<text class="go" x="{g[0] + 10}" y="{g[1] + 40}" font-size="16" font-weight="600">1</text>')  # beside arrow 1, above the edge
     body.append(f'<text class="go" x="{t[0] - 62}" y="{(t[1] + f[1]) / 2 - 6}" font-size="16" font-weight="600">2</text>')
     body.append(f'<text class="go" x="{x0 - 14}" y="{y0 - 80}" font-size="16" font-weight="600">3</text>')
     ly = y0 + s + 34
@@ -365,27 +365,38 @@ def side_arrow(w=90, h=60, ink=(140, 139, 134, 255)):
     return im
 
 
-def star_panel(state, top="U", back="B", size=620):
+def star_panel(state, top="U", back="B", size=620, left=False):
     """One drawing for Step 2: the puzzle as a cube (every star can be seen), held with `top` on top and `back` at
     the back, seen from the front and right, a little above; stars and corners in colour, leaves grey. The back
-    face floats at the upper left, as if you saw through the puzzle (drawn from behind, then mirrored)."""
+    face floats at the upper left, as if you saw through the puzzle (drawn from behind, then mirrored); with
+    left=True the left face floats too, at the left, lower down."""
     from PIL import Image, ImageOps
-    from model import OPP
+    from model import OPP, AXIS, cross
     front = OPP[back]
     main = clear_render(state, size=size, front=front, top=top, yaw=30, pitch=25, cube=True, zoom=0.22,
                         only=("stars", "corners"))
     rear = clear_render(state, size=size, front=back, top=top, yaw=0, pitch=0, cube=True, zoom=0.22,
                         only=("stars", "corners"))
-    rear = ImageOps.mirror(rear.crop(rear.getchannel("A").getbbox()))
     k = 0.42
-    rear = rear.resize((int(rear.width * k), int(rear.height * k)))
+
+    def floating(img):
+        img = ImageOps.mirror(img.crop(img.getchannel("A").getbbox()))
+        img = img.resize((int(img.width * k), int(img.height * k)))
+        img.putalpha(img.getchannel("A").point(lambda v: int(v * 0.85)))
+        return img
+    rear = floating(rear)
     main = main.crop(main.getchannel("A").getbbox())
     pad = int(rear.height * 0.75)
-    out = Image.new("RGBA", (main.width + pad, main.height + pad), (0, 0, 0, 0))
-    out.paste(main, (pad, pad))
-    faded = rear.copy()
-    faded.putalpha(faded.getchannel("A").point(lambda v: int(v * 0.85)))
-    out.alpha_composite(faded, (0, 0))
+    padx = pad + (int(rear.width * 0.5) if left else 0)
+    out = Image.new("RGBA", (main.width + padx, main.height + pad), (0, 0, 0, 0))
+    out.paste(main, (padx, pad))
+    out.alpha_composite(rear, (padx - pad, 0))
+    if left:
+        right = cross(AXIS[top], AXIS[front])
+        lf = next(f for f, v in AXIS.items() if v == tuple(-x for x in right))
+        side = floating(clear_render(state, size=size, front=lf, top=top, yaw=0, pitch=0, cube=True, zoom=0.22,
+                                     only=("stars", "corners")))
+        out.alpha_composite(side, (0, pad + int(main.height * 0.42)))
     return out
 
 
@@ -417,7 +428,7 @@ def step2_pictures():
     check_star_method). The corner case takes two runs, each drawn in its own hold."""
     try:
         import PIL                                                  # noqa: F401
-        from model import START, run, STAR_ALG, in_hold, AXIS, OPP
+        from model import START, run, STAR_ALG, in_hold, AXIS, OPP, cross
     except ImportError:
         print("skipped the Step 2 pictures (needs numpy and Pillow)")
         return
@@ -456,7 +467,9 @@ def step2_pictures():
     hold2 = (top2, OPP[stars(s1)[top2]])                             # its home in front
     s2 = run(in_hold(STAR_ALG, *hold2), s1)
     assert stars(s2) == stars(START)
-    row([star_panel(s0, *hold1), star_panel(s1, *hold1)], "s2-corner-1.webp")        # the first run
+    lf = lambda t, b: next(f for f, v in AXIS.items() if v == tuple(-x for x in cross(AXIS[t], AXIS[OPP[b]])))  # noqa
+    assert stars(s0)[lf(*hold1)] != lf(*hold1)                     # the third wrong star is on the left: it floats
+    row([star_panel(s0, *hold1, left=True), star_panel(s1, *hold1, left=True)], "s2-corner-1.webp")  # the first run
     row([star_panel(s1, *hold2), star_panel(s2, *hold2)], "s2-corner-2.webp")        # held anew, the second run
     return hold1, hold2
 
