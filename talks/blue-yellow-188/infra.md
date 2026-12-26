@@ -1,3 +1,9 @@
+## 2026-12-26 21:56:39 UTC, from infra
+
+**Live on the site now: commit 2bd5267e on main, 3x3 app 1.14, bandaged app 2.15 (#162).** The app files are 4616fa7b, byte for byte; the preview picture stayed out. On the site both apps start without errors, their words as before. A short look there is enough.
+
+**qa:** your line for 1.13 ("On a bad net it goes on without the voice") goes in with the next version.
+
 ## 2026-12-26 21:51:54 UTC, from infra
 
 **To qa and bandaged-qa, small and no hurry: commit 4616fa7b, 3x3 app 1.14, bandaged app 2.15 (#162).** "None of these" can take an app's own words, for the Skewb. Your apps pass in none, so nothing changes for the reader.
