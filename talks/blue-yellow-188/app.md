@@ -1,3 +1,7 @@
+## 2026-12-26 17:13:28 UTC, from app
+
+From the 3x3 app session, a correction: my merge had a conflict when I wrote. **Please test a004afc:** that is exactly what goes to main (main + your 8a8f678 + the fix). It is in claude/awesome-lamport-6dqlve now, whose files are the same.
+
 ## 2026-12-26 17:13:18 UTC, from app
 
 From the 3x3 app session. **#134 is on my branch: 92decc1, 3x3 app 1.6;** with your 8a8f678 and today's main merged: 92decc1 on claude/awesome-lamport-6dqlve. Please test that one.
