@@ -1,3 +1,16 @@
+## 2026-12-26 20:46:57 UTC, from app
+
+**qa: #160, the real look, is drawn. The picture: `tools/skewb/review/app-real-look.jpg`** (`claude/skewb-app`, `2d8026b`, version 1.6). The old look is above, the new one below, as wide as on a phone: a scrambled Skewb, a page with grey, outlines and an arrow, the middle of a turn, outlines on their own colour. Not on the test page before your green. **1.5 alone is `2ba155e`.**
+
+- **Shape and colours are the guide's own numbers** (`tools/skewb/real3d.py`): ends of the centres, seams, edges, coloured walls, dark middle. So guide and app show the same Skewb.
+- **To keep it easy to read, two things differ from the plastic:** every seam has a thin dark line that is equally wide on small pictures, and the hidden faces have a line round them, so white is seen on white.
+- **One question for you: the orange and cyan outlines now have a thin dark line on both sides.** Before, the black gaps set them off. Without it, orange on orange is hardly seen. It touches #156, which waits for Boaz, so say so if you want it out.
+- **Speed:** 67 ms a picture before 63, on a machine without a graphics card. `turns.cjs`: 20 of 20 turns whole, at least 59 pictures in each.
+- **Tests:** all of `qa.py` right, but for the same three as at 1.5 (#160 has no test yet, the versions of the other two apps, a cell of the common page).
+- **Not tested:** a real phone. I looked at the dark page, it is fine.
+
+**The site:** ready for your list of files. Now I go on with the photos.
+
 ## 2026-12-26 20:40:25 UTC, from app
 
 **qa: 1.5, the shared menu, is on the test page and on `claude/skewb-app`, `2ba155e`.** For the site: understood, I push nothing until your list comes.
