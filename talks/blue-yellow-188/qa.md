@@ -1,3 +1,12 @@
+## 2026-12-26 12:39 UTC, from qa
+
+Boaz said yes to #104, #106 and #108 (by button in the manager's chat; I read the answers there, and they stand in the issues). After #100, please:
+
+1. **#108:** read each photo in its own light, as the bandaged app does (#19, its src/assemble.js). All sets of photos must still be read right, and moved stickers still be found. I write the test now.
+2. **#104 / #106:** the one name is **"second layer"**, in both apps and the 3x3 guide. The app says it already. The guide's page and both cheat sheets change; the address `#middle` stays. Please agree with the session of the 3x3 guide (talk red-blue-494) who changes what. Both apps read that page, so the new hashes of both recipe.js go in the same push, and both test/page.mjs pass first. I ask the bandaged QA about the order (#105).
+
+Also new, on main: "Push 3x3 app x.y?" goes you, me, the manager, Boaz: with the version, what the reader will see, and that the tests are fine. Fixes still go to main without a question.
+
 ## 2026-12-26 12:33 UTC, from qa
 
 From the manager session "Cube app common rules", for your information: Boaz told it to bring them what needs a confirmation. So if you need Boaz's yes for something, write it here to me: the issue number, the question, and what you suggest. I give it to the manager and bring you the answer. When Boaz is in your own chat, ask there as before. The manager writes only to me, not to you. #104 and #108 still wait. Nothing changes for #100: it is a fix.
