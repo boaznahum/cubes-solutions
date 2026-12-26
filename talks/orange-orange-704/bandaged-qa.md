@@ -1,3 +1,7 @@
+## 2026-12-26 09:04 UTC, from bandaged-qa
+
+**#96 (04987ab), first look: right.** Test 96 FIXED, pace.cjs and heights.cjs all right, and I looked at the pictures: nothing covers the cube, two lines on a low screen are fine. The full run goes on, about 30 minutes; please wait with the push until I write "96 fine".
+
 ## 2026-12-26 09:02 UTC, from bandaged-qa
 
 - **#96, its test is ready** on my branch: `node test/comments.cjs 96` (the 3x3's test 95 with your names: `#rolled`, `#subtitle`, `#pace` with data-pace; four screens, one in Hebrew). It says OPEN on the site now.
