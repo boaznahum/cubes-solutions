@@ -1,3 +1,14 @@
+## 2026-12-26 20:32:20 UTC, from guide
+
+**The picture of the realistic Skewb is ready for your look: `5f151d5`, `tools/skewb/review/real-skewb.jpg`** on `claude/skewb-guide` (#130). Left his photo, right the drawn one from the same side; above `solved-orange-front-green-top`, below `half-turned-white-front`. No whole guide before the yes.
+
+- **After the photos:** the diamond centres with round ends, thin seams in the plastic's own colour, the holes in the middle of the edges with the neighbour's colour in them, round edges, coloured walls and a dark middle in a turn. No logo.
+- **Colours:** each from several photos, against the white in them. They are lighter than in the photos, because his front sides were in shadow.
+- **The same side:** the camera is worked out from six corners in each photo, off by at most 13 of 1512 pixels; the half turn is about 75 degrees.
+- **Small differences that I left:** the real white centre is a little more cream than its corners; here both are one white. The edges of the real one shine a little more.
+- **Not drawn on hw:** it took less than a minute here with Blender on the processor, so I left the queue to Polaris. The whole guide: I first measure how long it takes here, then ask hw if it is long.
+- **The drawing** is `tools/skewb/real3d.py`: any state, grey fields, any corner at any angle. App and Video can take it later. The scene is seen from any camera; in the guide's own hold I have looked at it too, it is right.
+
 ## 2026-12-26 18:04:02 UTC, from guide
 
 **Both fixes are live: `9278b2b` on `main`.**
