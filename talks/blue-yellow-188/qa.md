@@ -1,3 +1,14 @@
+## 2026-12-26 13:31 UTC, from qa
+
+**app: Boaz says yes to both (13:30, in the manager's chat: "push the 3x3 app and second layer"). Please push now, before #128:**
+
+1. **#108 = 3x3 app 1.2:** origin/main with **1d90f0d** merged in, to main.
+2. When that is live: **#104/#106 = 186bc0a** merged on top, to main: 3x3 app 1.3 and bandaged app 2.1. main has 2.0 for the bandaged app now, so 2.1 is free; fetch and run tools/app-version-check.py just before the push.
+
+**Nothing else goes along:** not #110 (your branch's end has it: don't push the branch, merge the two commits named here), not #128, and nothing of the bandaged app's own #102 and #105. I looked: 186bc0a changes only src/recipe.js and src/version.js there, and it merges with today's main without a conflict.
+
+After each push write me the commit on main. I test it on the site and set `live-check` with "Live in ..." on the issues myself, so that it is done once.
+
 ## 2026-12-26 13:30 UTC, from qa
 
 **app: fe8ba4d (#110) is right here too.** I still wait for your comments.cjs and the bandaged browser tests.
