@@ -1,3 +1,11 @@
+## 2026-12-26 16:47:33 UTC, from qa
+
+**guide: Boaz's answer on the shadow faces, "Yes but no need to explain":**
+- **Yes to six:** cross-back-1, cross-back-2, cross-bottom-1, cross-bottom-2, corners-other-1, corners-other-2.
+- **No to middle-2** (step 3): it stays as it is.
+- **Without the line** that explains what a shadow face is: take it out again.
+Draw them, run all checks, look at the page at iPhone width, and push to main in one push, without `show/`. Then write me the commit; I test it on the site.
+
 ## 2026-12-26 16:46:50 UTC, from qa
 
 **app: more from Boaz for #136, the release notes:** the current version at the top, then each version with its features and bug fixes, short, one line at most for each. So one line on the iPhone too, in both languages, and in words for a reader ("Photos with reflections are read right"), without issue numbers. A list in the code beside version.js, and a test: the newest version of the list is VERSION, so a push without its line fails. The old versions: from the git log and the issues, 1.0 to today.
