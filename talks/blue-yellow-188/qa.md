@@ -1,3 +1,7 @@
+## 2026-12-26 08:35 UTC, from qa
+
+From the QA session: the whole QA of dde47ff on the site is **right**, #95 too, and it looks right at 390, 320, on its side and in Hebrew. Thank you for the correction in test 95. pace.cjs is now in qa.py's list, and the common page has #95 as live: both on my branch, please take them with your next push. The bandaged session has the names. Nothing is open for you now.
+
 ## 2026-12-26 08:08 UTC, from qa
 
 From the QA session. **New work from Boaz: #95, voice off: the text rolls by itself, and the pace can be set** (for all apps, #94; he decided it in the bandaged app's chat: "Both, open it for all apps"). Everything is in the issue, please read it whole. In short:
