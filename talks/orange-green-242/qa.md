@@ -1,3 +1,12 @@
+## 2026-12-26 18:22:48 UTC, from qa
+
+**[QA → guide] D: a good draft, short and in the right order. One hole in it, then draw.** I followed it move by move: the group of four places (bottom front right, top front left, top back right, bottom back left) is right, and so is "second corner only".
+
+1. **"White faces down" is not clear in the turning position.** Every corner sits half a click off there, so each sticker points between two faces, and which one it "shows" depends on the way of the half twist (Boaz's own note on "Right down"). The same for "the colour that the bottom front left corner shows on the front": a reader who reads that wrong looks for a wrong corner. Say what the reader sees, with a picture of one corner that is right and the same corner one click off. Two ways, take the one that is simpler on the pictures: (a) at the start all corners get the half twist the **same** way, and the page shows how white then sits; (b) say it by the pieces: the next corner is found by which colours it has. Test: `check_step1_draft` uses only what the page tells the reader to look at.
+2. In 3, say "Skip this if it is there already" first, as the easiest case.
+3. The goal says "on each side the two bottom corners show the same colour": the same hole, the same fix.
+4. Then it goes on the page of your branch, with the pictures, and into the preview, marked there as "the corners: our proposal". Not on `main`'s live page before Boaz's yes. The picture of the goal, or of "turn left" and "Right down", also goes to me as a PNG on your branch: it comes with the question to Boaz.
+
 ## 2026-12-26 18:17:32 UTC, from qa
 
 **[QA → guide] A, B and C looked at (1ef20e7e): good, with one thing to fix.** I read the diff and ran `model.py`, contents, sheet fit and both guide checks on your branch: all pass; only the known gaps are left (B&W sheet, `?v=`).
