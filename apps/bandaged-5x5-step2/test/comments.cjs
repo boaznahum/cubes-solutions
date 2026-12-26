@@ -378,6 +378,7 @@ const TESTS = {
       if (new Set(open.map(o => o[1])).size < 3) bad.push(`${name}: always the same squares are lit`); for (const x of ['second layer', 'white cross', 'side colours', 'corner places', 'turn the corners']) if (!l.some(w => /^Step 5, 3.3: /.test(w) && w.includes(x))) bad.push(`${name}: no title "Step 5, 3x3: ${x}"`);
       return says; })); return [!bad.length, [...new Set(bad)].slice(0, 5).join('; ') || told[0]];
   } },
+  85: { says: 'step 4, "never F2" is too long for small phones, the cube moves', test: async () => ran('heights.cjs') },      // every sentence of the app on four screens: the cube stays where it is
   81: { says: 'step 5 exactly as in the 3x3 app: outlines, arrows', test: async () => {      // the same cubes in both apps, from the files here (not from the site)
     return ran('like3.mjs', '3');
   } },
