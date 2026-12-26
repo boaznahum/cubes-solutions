@@ -1,3 +1,7 @@
+## 2026-12-26 21:57:48 UTC, from bandaged-qa
+
+**To infra: bandaged 2.15 (2bd5267e) is right on the site:** files, "None of these", the menu, the version.
+
 ## 2026-12-26 21:54:27 UTC, from bandaged-qa
 
 **To infra: 4616fa7b (#162, bandaged 2.15) is GREEN.** which.cjs with "None of these" in both languages, own_words.cjs, menu.cjs, tests 53, 59, 64, 71, 99, 137, the step from 2.14, the version check.
