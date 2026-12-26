@@ -136,7 +136,7 @@ const TESTS = {
     // Boaz, 2026-12-25: at the top it is hidden; in the bar, close to Next
     for (const width of [390, 360, 320]) {
       const p = await page('', { ...devices['iPhone 13'], viewport: { width, height: 664 } }); await ready(p, 5); await next(p);
-      const l = await p.evaluate(() => { const n = document.getElementById('next').getBoundingClientRect(); return [...document.querySelectorAll('#guide button')].filter(e => e.id !== 'next' && !/previous|start|back/i.test(e.getAttribute('aria-label') || '') && !e.dataset.way && !e.closest('#lines') && e.getBoundingClientRect().width > 0 && /next step|skip|\bstep \d/i.test(`${e.getAttribute('aria-label') || ''} ${e.title || ''} ${e.textContent}`)).map(e => { const r = e.getBoundingClientRect(); return { away: Math.round(Math.hypot(Math.max(0, r.left - n.right, n.left - r.right), Math.max(0, r.top - n.bottom, n.top - r.bottom))), size: Math.round(Math.min(r.width, r.height)), seen: r.left >= 0 && r.right <= innerWidth && r.bottom <= innerHeight }; }); });
+      const l = await p.evaluate(() => { const n = [...document.querySelectorAll('#next, #fast')].find(e => e.getBoundingClientRect().width).getBoundingClientRect(); return [...document.querySelectorAll('#guide button')].filter(e => e.id !== 'next' && !/previous|start|back/i.test(e.getAttribute('aria-label') || '') && !e.dataset.way && !e.closest('#lines') && e.getBoundingClientRect().width > 0 && /next step|skip|\bstep \d/i.test(`${e.getAttribute('aria-label') || ''} ${e.title || ''} ${e.textContent}`)).map(e => { const r = e.getBoundingClientRect(); return { away: Math.round(Math.hypot(Math.max(0, r.left - n.right, n.left - r.right), Math.max(0, r.top - n.bottom, n.top - r.bottom))), size: Math.round(Math.min(r.width, r.height)), seen: r.left >= 0 && r.right <= innerWidth && r.bottom <= innerHeight }; }); });
       if (l.length !== 1 || l[0].away > 24 || l[0].size < 40 || !l[0].seen) return [false, `it works, but on a screen ${width} wide: ${l.map(b => `${b.away} px from Next, ${b.size} px big${b.seen ? '' : ', not whole on the screen'}`).join(' and ') || 'no button'}`];
     }
     return [true, told.join('; ') + '; close to Next'];
@@ -174,7 +174,7 @@ const TESTS = {
     const told = [], FIRST = '#bar button:not(#back):not(#pause):not(#next):not(#skip):not(#fast)';
     for (const width of [390, 360, 320]) {
       const p = await page('', { ...devices['iPhone 13'], viewport: { width, height: 664 } }); await ready(p, 5); await next(p);
-      const l = await p.evaluate(sel => [...document.querySelectorAll(`${sel}, #back, #pause, #next, #skip`)].map(e => { const r = e.getBoundingClientRect(); return { id: e.matches(sel) ? 'first' : e.id, name: `${e.getAttribute('aria-label') || ''} ${e.title || ''} ${e.textContent}`.trim(), x: r.left, size: Math.round(Math.min(r.width, r.height)), seen: r.left >= 0 && r.right <= innerWidth && r.bottom <= innerHeight, cut: e.scrollWidth > e.clientWidth + 1 }; }).sort((a, b) => a.x - b.x), FIRST);
+      const l = await p.evaluate(sel => [...document.querySelectorAll(`${sel}, #back, #pause, #next, #fast, #skip`)].filter(e => e.getBoundingClientRect().width).map(e => { const r = e.getBoundingClientRect(); return { id: e.matches(sel) ? 'first' : e.id === 'fast' ? 'next' : e.id, name: `${e.getAttribute('aria-label') || ''} ${e.title || ''} ${e.textContent}`.trim(), x: r.left, size: Math.round(Math.min(r.width, r.height)), seen: r.left >= 0 && r.right <= innerWidth && r.bottom <= innerHeight, cut: e.scrollWidth > e.clientWidth + 1 }; }).sort((a, b) => a.x - b.x), FIRST);
       const f = l.find(b => b.id === 'first'), order = l.map(b => b.id).join(' '); if (!f) return [false, 'no such button']; if (order !== 'first back pause next skip') return [false, `on a screen ${width} wide the row is: ${order}`];
       if (!/start|previous|beginning/i.test(f.name)) return [false, `its name for a screen reader is "${f.name}"`]; const small = l.filter(b => b.size < 40 || !b.seen || b.cut || !b.name); if (small.length) return [false, `on a screen ${width} wide: ${small.map(b => `${b.id} is ${b.size} px${b.cut ? ', its word is cut' : ''}`).join(', ')}`];
     }
@@ -351,9 +351,35 @@ const TESTS = {
     }));
     return [!wrong.length, wrong.slice(0, 4).join('; ') || `each talk is skipped by one tap; ${counts.join('; ')}`];
   } },
+  68: { says: 'step 6c, the orange outline is on a wrong square before U', test: async () => ran('words6.mjs') },      // each sentence and outline of step 6 against the colours of the cube
+  76: { says: '"Scramble a cube", as in the 3x3 app', test: async () => ran('scramble_model.cjs', '6', ...(address ? [address] : [])) },      // the moves read from the page, done with the guide's model
+  77: { says: 'say why a cube cannot be solved', test: async ({ page }) => {      // photos of a twisted corner, a flipped edge, and a square read wrong: the first two are named with what to do, the last is not
+    const said = await Promise.all([[['D11', 'L51', 'F51'], 1], [['F53', 'D13'], 1], null].map(async piece => {
+      const p = await page('', devices['iPhone 13'], 1), { faces } = await turned(p, 'Step 4: only three pieces', '', piece || []); if (!piece) faces[2].letters = (faces[2].letters[0] === 'W' ? 'R' : 'W') + faces[2].letters.slice(1);
+      await p.setInputFiles('#files', await photosOf(p, faces)); await p.waitForFunction(() => document.getElementById('photos').hidden || document.querySelectorAll('#thumbs button').length === 6 && !/reading|analy/i.test(document.getElementById('problem').textContent) && document.getElementById('problem').textContent, null, { timeout: 60000 }); await p.waitForTimeout(1500);
+      for (let k = 0; k < 4; k++) { const b = p.locator('#which button:has(canvas)').first(); if (!(await b.isVisible())) break; await b.click(); await p.waitForTimeout(1200); }
+      return p.evaluate(() => [...document.querySelectorAll('[role=alert], #check p')].map(e => (e.getBoundingClientRect().height ? e.textContent.trim() : '')).join(' ').trim()); }));
+    const ok = [/one corner is twisted/.test(said[0]) && /twist one corner/i.test(said[0]), /edge middle is flipped/.test(said[1]) && /turned round/.test(said[1]), !/is twisted|is flipped/.test(said[2])];
+    return [ok.every(Boolean), ok.every(Boolean) ? 'a twisted corner and a flipped edge are named, with what to do; a wrong square is not called one' : ['a twisted corner', 'a flipped edge', 'a square read wrong'].map((n, i) => (ok[i] ? '' : `${n}: "${said[i].slice(0, 160)}"`)).filter(Boolean).join('; ')];
+  } },
+  80: { says: 'step 5 begins with what is left of the 3x3, lit up, and its titles say "3x3"', test: async ({ page }) => {      // the first layer lit and called done, then what is left, each lit while it is named; every part of step 5 has "3x3" in its title, on one line
+    const bad = [], told = await Promise.all([['learn', 390], ['quick', 390], ['learn', 320]].map(async ([way, width]) => {
+      const p = await page('', { ...devices['iPhone 13'], viewport: { width, height: 664 } }, 1), nr = await p.evaluate(async () => (await (await fetch('cubes.json')).json()).findIndex(c => c.name === 'Step 5: nearly every case')), text = q => p.textContent(q).then(t => t.trim()); await ready(p, nr); await p.click(`[data-way=${way}]`);
+      const titles = new Set(), open = [], name = `${way}, ${width} px`;
+      for (let k = 0; k < 150; k++) {
+        const w = await text('#where'); if (/Step 6/.test(w)) break;
+        if (w && !titles.has(w)) { titles.add(w); if (await p.evaluate(() => { const r = document.createRange(); r.selectNodeContents(document.getElementById('where')); return new Set([...r.getClientRects()].map(x => Math.round(x.top / 8))).size > 1; })) bad.push(`${name}: "${w}" is not on one line`); }
+        if (/what is left/i.test(await text('#title'))) for (let n = 0, was = ''; n < 120 && /what is left/i.test(await text('#title')) && !(await p.evaluate(() => !document.getElementById('next').hidden && !document.getElementById('next').disabled)); n++) {      // what is said, and how many points have a strong colour then
+          const t = await text('#subtitle'); if (t && t !== was) { was = t; await p.waitForTimeout(900); open.push([t, await p.evaluate(() => { const c = document.getElementById('cube'), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let n = 0; for (let i = 0; i < d.length; i += 4) if (Math.max(d[i], d[i + 1], d[i + 2]) - Math.min(d[i], d[i + 1], d[i + 2]) > 130) n++; return n; })]); } await p.waitForTimeout(100); }
+        await next(p); await p.waitForTimeout(10);
+      }
+      const says = open.map(o => o[0]).join(' '), l = [...titles]; if (!open.length) { bad.push(`${name}: no page says what is left`); return ''; }
+      if (way === 'learn' && !/first layer is done/i.test(says)) bad.push(`${name}: it doesn't say that the first layer is done`); for (const x of ['second layer', 'cross', 'corners']) if (!says.includes(x)) bad.push(`${name}: it doesn't name the ${x}`);
+      if (new Set(open.map(o => o[1])).size < 3) bad.push(`${name}: always the same squares are lit`); for (const x of ['second layer', 'white cross', 'side colours', 'corner places', 'turn the corners']) if (!l.some(w => /^Step 5, 3.3: /.test(w) && w.includes(x))) bad.push(`${name}: no title "Step 5, 3x3: ${x}"`);
+      return says; })); return [!bad.length, [...new Set(bad)].slice(0, 5).join('; ') || told[0]];
+  } },
   81: { says: 'step 5 exactly as in the 3x3 app: outlines, arrows', test: async () => {      // the same cubes in both apps, from the files here (not from the site)
-    const r = require('child_process').spawnSync('node', [require('path').join(__dirname, 'like3.mjs'), '3'], { encoding: 'utf8' }), l = r.stdout.trim().split('\n'); if (r.status > 1 || !l[0]) throw new Error(r.stderr.slice(0, 200));
-    return [r.status === 0, `${l.pop()}${l.length ? `; ${l.map(x => x.trim()).join('; ')}` : ''}`];
+    return ran('like3.mjs', '3');
   } },
   75: { says: 'the cyan outline goes out when the moves start', test: async ({ page }) => {      // each row of moves that was explained with a cyan place: the outline is there in every picture, also while a layer turns; at the end the piece stands in it. (Does it travel with the right turns? Look at it: only the app knows which place is meant)
     const names = [[3, 'Step 3: four times'], [4, 'Step 4: all seven cases'], [5, 'Step 5: a short one'], [6, 'Step 6: a short one']], bad = [], n = {};
@@ -395,6 +421,9 @@ async function ways(page, right, what, cubes = [[19, 3], [20, 4]], from = null) 
     return { taps, bad, errors: p.errors }; }));
   const taps = got.reduce((s, g) => s + g.taps, 0), bad = got.flatMap(g => g.bad), errors = got.flatMap(g => g.errors); return [!bad.length && !errors.length && taps > 10, `${taps} changes of the way, after ${bad.length} of them ${what}${bad.length ? `, the first: ${bad[0]}` : ''} ${errors.join(' ')}`];
 }
+
+/** A test that is a file of its own: right or not, and what it says at its end */
+const ran = (f, ...more) => new Promise((r, no) => require('child_process').execFile('node', [require('path').join(__dirname, f), ...more], { encoding: 'utf8', maxBuffer: 1e8 }, (e, out, err) => { const l = out.trim().split('\n').filter(Boolean); if (!l.length) return no(new Error(err.slice(0, 200))); r([!e, `${l.pop().trim()}${e && l.length ? `; ${l.slice(0, 6).map(x => x.trim()).join('; ')}` : ''}`]); }));
 
 (async () => {
   const site = await open(address), result = {}, mine = Object.entries(TESTS).filter(([n], i) => (!only.length || only.includes(n)) && (!part || i % 3 === part - 1)); let bad = 0; const page = async (...a) => { const p = await site.page(...a); p.start = site.url; return p; };
