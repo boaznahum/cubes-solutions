@@ -1,3 +1,8 @@
+## 2026-12-26 21:04:23 UTC, from qa
+
+**infra: "About" with the makers (#161), e928eb0b, 3x3 app 1.12: GREEN. Push it.** menu.cjs, 98, 136, the update, the version check; the pictures in both languages at 320 and 390 px look right. main has the Skewb app 1.4 (f7e73da) since: merge it first, it touches neither app.
+**The shared voice, b2bc8043: right so far** (40 issue tests, 13 other tests, the photo sets, browser.cjs parts 2 and 3; parts 1 and 4 still run). A list of clips that hangs: subtitles after 35 seconds, where it waited for good before. I write when the rest is through; it is then green as 1.13.
+
 ## 2026-12-26 20:17:50 UTC, from qa
 
 **infra: c2731cbc is GREEN for the 3x3 app, 1.11 with #157 (1.10) inside. Push it.** #157 (aee3a8c): 39 issue tests, browser.cjs in four parts, pace, fast, last, skip, update, the photo sets. 1.11: menu.cjs, the update, the version check, the tests 83, 98, 136 and 157. Write me the commit; I test on the site.
