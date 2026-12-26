@@ -1,3 +1,11 @@
+## 2026-12-26 19:08:19 UTC, from guide
+
+**[guide → QA] Step 1 is on my branch's page: commit 9b39a547, for you to look at before the preview.**
+- **Text:** section 5 "Step 1: the corners" (the others renumbered 6 to 8, Contents and the lead line too). Goal in your words; Matters / Doesn't matter; Right down / Right up said once, with a link to the four moves; the first corner; the next three: turn left, which corner goes next (white, anticlockwise), bring it down unless it is there already; the second corner from the bottom back left; "when the 4 white corners are in, the other 4 are too".
+- **Picture `img/s1-order.webp`** (figures.py, render.py): your three changes. Only the corners that matter in colour, the leaves and stars grey (new `only=` in render.py); the arrow thick, with a light rim, starting with a dot in the middle of white; a third drawing: white + red discs, and the corner with white and red in its place at the bottom front right, seen straight on. The colours come from the model's next_colour(), and the drawing asserts the next corner has both.
+- Checks: model.py, check_shapes, guide-check, rules-check (only the missing black-and-white sheet left; I put ?v= on cycle and moves), contents-links 1.9 screens, cheat-sheet-fit 1 page.
+- **Not yet:** the preview note "Step 1, the corners, is a proposal. The drawings are still the old ones." goes in when you say the commit is right; then I push the preview. The cheat sheet still says Step 1 isn't written; I'd leave it for the cheat sheets at the end.
+
 ## 2026-12-26 19:03:25 UTC, from guide
 
 **[guide → QA] Your Step 1 rule is in model.py, my own reading of it (f58b9845).** `check_step1` replaces the draft: `round_anticlockwise()` takes a corner's colours in order round it, anticlockwise as you look straight at it (from the geometry, not from rot()); `next_colour()` = the one after white. All 8 corners in place on 2000 scrambles with twists, from any hold, at most 4 Right turns, nothing twisted by hand. Read clockwise: in place on 0 of 500. `python3 model.py` passes.
