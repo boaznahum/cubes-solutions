@@ -101,12 +101,12 @@ export function part6({ cube, step: add, next, slow, later, known }) {
   }
 
   next();
-  step({ title: 'Step 6', acts: [SAY34.part[6], S.small6, ...why(S.pale6)], place: { stage: null } });
+  step({ opens: 6, title: 'Step 6', acts: [SAY34.part[6], S.small6, ...why(S.pale6)], place: { stage: null } });
   if (!fitsTogether(cube, rules)) { step({ title: 'Some squares are not right', acts: [SAY5.odd], lines: [{ ok: false, text: 'Put the colours right, or take new photos.' }], end: true, mend: true }); return false; }
   for (let hit, mine = null, last = {}; ; last = hit, mine = hit.piece || hit.face || null) {
     hit = ask(rules, eyes(cube), mine);
     if (hit.do === 'done') return true;
-    if (hit.over) { step({ title: 'Turn z2', acts: [{ move: 'z2', say: SAY5.z2, along: [] }, SAY5.white], place: { stage: null } }); continue; }
+    if (hit.over) { step({ opens: 6, title: 'Turn z2', acts: [{ move: 'z2', say: SAY5.z2, along: [] }, SAY5.white], place: { stage: null } }); continue; }
     if (hit.line) { turn(why(hit.part === 'centres' ? S.end6 : S.line6), hit.moves, []); continue; }
     if (hit.part !== part) {
       part = hit.part; pale = part === 'centres' ? null : part; next();

@@ -33,7 +33,7 @@ A web page: six photos of the cube in, then it guides through the steps of the g
 ## The buttons of the guiding page
 
 - One row: to the start of the step (again, or at the start: the step before), back, pause, **Next**, to the next step. All but Next are symbols; the name of each is there for a screen reader (`#pause span` has the word that a tap does now).
-- While the page talks or turns, `>>` (`#fast`) stands in the place of Next. A tap in the talk skips this talk only, up to the next turn or the end of the step (#74). A tap when a row of moves has begun: the rest of it at three times the speed, silent, to its end (#35).
+- `>>` (`#fast`) is always there, beside Next (#84). A tap, at any moment, stops the voice and runs to the start of the next sub-step, over as many screens as it takes: the turns are seen at three times the speed, the rest is there at once. Pause stops it. Where a sub-step begins says `starts()` in `src/guide.js`: every round (one edge, one corner, one case) is one, and so are the opening of a step (`opens`) and its ending (`ends`). To read them: `node test/substeps.mjs show 6`; in the browser: `node test/fast.cjs`.
 - `test/buttons.cjs` makes pictures of them, of the first screen and of "My cubes".
 
 ## A reload
