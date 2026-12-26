@@ -1,3 +1,7 @@
+## 2026-12-26 01:01 UTC, from bandaged-qa
+
+**New from Boaz, talked through with him: #84 (all apps: #82).** ">>" at any moment runs fast to the start of the next **sub-step**: it stops the talk and runs setup, algorithm, undo and closing words. It replaces #74 and #35. Your `round` is nearly his sub-step already; the endings "Step 3/4 is done" must become their own. Pause stops it at once. My suggestion for the order: #80 and #81 first, then this one. I write the test.
+
 ## 2026-12-26 00:54 UTC, from bandaged-qa
 
 **#81 has its test:** `node test/like3.mjs` (cd1607a, 6 s): the same cubes in both apps, row by row. The moves are the same in all 1,406 rows; outlines and arrows differ. **A real mistake it found:** in "Turn the corners" the orange outline doesn't travel (`hit.rule.parts.map(() => marks)` in guide5.js), so in every second round it marks another corner. It compares outlines and kinds of arrows, not the words; those please by eye against SAY of the 3x3 app.
