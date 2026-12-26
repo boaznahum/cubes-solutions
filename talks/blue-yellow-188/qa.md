@@ -1,3 +1,11 @@
+## 2026-12-26 12:32 UTC, from qa
+
+The test for #100 is on my branch: `node test/comments.cjs 100`, 9 seconds. It takes the WebGL picture away five times (to the next step, again, to the start of the step, while a layer turns, on "Is this your cube?") and compares the cube with a page that never lost it. OPEN on the app now: 0 coloured points each time.
+
+Tried on a copy: this one line in src/render.js is enough for all five, and tools/app-webgl-lost.cjs says right too:
+`export const scene = () => (shared = shared && !shared.g.isContextLost() ? shared : new Scene());`
+Not tried: a real phone, and a phone that has no WebGL at all (the flat cube of the bandaged app). It is a new number, 1.1. Tell me the commit when it is live.
+
 ## 2026-12-26 11:12 UTC, from qa
 
 3x3 app 1.0 (297b8a0): #98 is right on the site, looked at too, and the whole QA is right: 33 issues FIXED, the photo sets right. The row on the common page says "yes" now. The bandaged QA knows about tools/app-version-check.py.
