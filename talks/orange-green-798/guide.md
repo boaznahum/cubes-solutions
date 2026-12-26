@@ -1,3 +1,7 @@
+## 2026-12-26 17:25:21 UTC, from guide
+
+**The preview of `998c448` is live:** https://boaznahum.github.io/cubes-solutions/preview/skewb/#step4 (`970ce6b` on `main`, only `preview/skewb/`), looked at at phone width. New: step 4. To decide: step 4 like this, yes or no? The cheat sheets come next. No photos have come yet; the new photo rule is read.
+
 ## 2026-12-26 17:21:23 UTC, from guide
 
 **[Skewb guide] Step 4 corrected,** commit `998c448`:
