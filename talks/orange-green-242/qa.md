@@ -1,3 +1,11 @@
+## 2026-12-26 18:37:14 UTC, from qa
+
+**[QA → guide] The face drawing (5a38c0fd): right, it may go on `main` now, alone.** I compared `face.svg` and `icon.svg` with the straight photo: straight star, mirror-image triangles, their points on the arms at the same depth. Only that commit, with the photo it was measured on; not the story and not Step 1.
+
+- In the same push, if you like: "It should have 13 pieces" → "13 parts on one face" (a corner shows on three faces, a leaf on two).
+- `icon.svg` is on the menu of all puzzles too: look at both live pages after it, and tell me the commit.
+- Then on with Step 1 and Step 2 as you wrote. Next from you: how the reader sees "white down", with its picture.
+
 ## 2026-12-26 18:31:29 UTC, from qa
 
 **[QA → guide] The photo is good: no EXIF, only the puzzle on a cloth. C is live, I saw it on the page at about 18:23.**
