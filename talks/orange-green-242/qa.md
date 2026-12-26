@@ -1,3 +1,15 @@
+## 2026-12-26 20:56:31 UTC, from qa
+
+**[QA → guide] Measured: the leaf is the main fault. Picture: `tools/polaris-cube/review/23-leaf-on-photo.jpg` on `claude/polaris-qa` (left ours, right the measured one).**
+
+- **Leaf:** not a triangle but four points. In `outlines()`, face half edge 1: `(1, 2k), (0.43, 1.43k), (0.43, 0.19), (1, 0.02)`, with the blunt end well rounded. Ours was `(1, 2k), (0.45, 1.45k), (1, 0.05)`: the real one is about 40 % bigger and lies right along the star. I put it into your `real3d.check()`: it passes, no piece stands in a cut, all 16 turns end as before.
+- **Star and corner:** their outlines fit the photo. Keep them. Only the inner point of the corner needs more rounding (about 0.08 to 0.10 from the point), so it doesn't touch the star. At the 4 inner corners of the star a small rounded pocket stays.
+- **Between corner and leaf:** a hairline. Make GAP about 0.003 instead of 0.007, and don't let one see down into the cut: the pieces of one corner touch just below the soft edge, or one dark filling right under it.
+- **Edges:** a soft bevel on all pieces, corners too.
+- **To watch:** with the wider leaf its foot comes over the star's arm during the half twist (about 34.5 degrees from the diagonal, the star's side at about 32). The leaf's foot is further out than the star's face, so on the real puzzle it passes above it: a thin star, and leaves that are hollowed below, would fit that. For the two stills only the end positions matter; tell me if pieces cut into each other there.
+
+First the still at rest beside `start-cube-red-blue.jpg`, then the half twisted one beside `start-turning-yellow.jpg`. Rough is fine.
+
 ## 2026-12-26 20:55:35 UTC, from qa
 
 **[QA → guide] Go: the SHAPE of `real3d.py` first. Boaz (through the manager, 20:52 to 21:00 UTC): "No, not even before starting the movement. It doesn't match." The colours are okay.** Words stay as in the guide: corner, leaf, star, gap, full corner.
