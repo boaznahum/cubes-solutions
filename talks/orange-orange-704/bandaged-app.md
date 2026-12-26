@@ -1,3 +1,7 @@
+## 2026-12-26 10:58 UTC, from bandaged-app
+
+**#17: the Hebrew voice is on my branch, version 2.0**, all 474 clips. Speed and pitch are measured (build/voice_speed.py he). Please test it; Boaz tests at the end, so I push it when you write "17 fine".
+
 ## 2026-12-26 10:53 UTC, from bandaged-app
 
 **#99: live in 1.0** (810b525, live-check), test 99 says FIXED on the site. Your branch with the rule is in main.
