@@ -53,11 +53,13 @@ SKIRT = 34.45        # degrees: a corner with its leaves fills this round cone a
 # Colours of Boaz's puzzle, from the faces turned to the light in start-cube-white-red-green.jpg,
 # start-turning-white.jpg and midturn-2-yellow-star-front.jpg (the straight photos are washed out).
 # Yellow and orange a little stronger (2026-12-26), so a clip needs no extra light on the front.
-COLOUR = {"U": (244, 90, 16), "D": (212, 40, 52), "F": (242, 210, 16),
-          "B": (234, 234, 230), "R": (104, 212, 80), "L": (28, 92, 168)}
+COLOUR = {"U": (250, 105, 18), "D": (236, 30, 42), "F": (246, 218, 20),
+          "B": (234, 234, 230), "R": (104, 212, 80), "L": (14, 84, 184)}
 GREY = (169, 167, 161)
 DARK = (20, 20, 22)
-LIGHT = 0.22         # the lights of the 3x3 (900, 950, 850), for a puzzle of half-edge 1
+LIGHT = 0.30         # a little more than the lights of the 3x3 (900, 950, 850), for a puzzle of half-edge 1
+ROUGH, COAT, WORLD = 0.5, 0.0, 0.2   # less gloss and a weaker sky than the 3x3's (0.35, 0.2, 0.45): the photos' lit
+#   faces are stronger in colour, measured with colour_measure.py (2026-12-26)
 
 
 def vec(*v):
@@ -434,7 +436,7 @@ def build(state=START, grey=()):
 
     def mat(c):
         if c not in cache:
-            cache[c] = material(f"plastic {len(cache)}", c, 0.5 if c == GREY else 0.35, 0 if c == GREY else 0.2)
+            cache[c] = material(f"plastic {len(cache)}", c, 0.5 if c == GREY else ROUGH, 0 if c == GREY else COAT)
         return cache[c]
     dark = material("inside", DARK, 0.6, 0)
     build.pieces = {}
@@ -542,7 +544,7 @@ def render(out, front="F", top="U", yaw=-28.0, pitch=24.0, px=1200, samples=32, 
         world = bpy.data.worlds.new("w")
         world.use_nodes = True
         world.node_tree.nodes["Background"].inputs["Color"].default_value = (0.8, 0.86, 1.0, 1)
-        world.node_tree.nodes["Background"].inputs["Strength"].default_value = 0.45
+        world.node_tree.nodes["Background"].inputs["Strength"].default_value = WORLD
         scene.world = world
 
     scene.render.engine = "CYCLES"

@@ -27,7 +27,7 @@ def main():
     sheet, font = Image.new("RGB", (1640, 1690), "white"), ImageFont.load_default(40)
     pen = ImageDraw.Draw(sheet)
     pen.text((410, 35), "The real puzzle", font=font, fill="#222", anchor="mm")
-    pen.text((1230, 35), "NEW 3", font=font, fill="#222", anchor="mm")
+    pen.text((1230, 35), "NEW 4", font=font, fill="#222", anchor="mm")
     for row, (name, box, view, twist, turning, points) in enumerate((M.REST, TWISTED)):
         photo = Image.open(os.path.join(HERE, "photos", name)).convert("RGB")
         x, e = M.fit(view, None, points, box[2] - box[0])
