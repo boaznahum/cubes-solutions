@@ -1,10 +1,12 @@
-// The page: a scrambled or a ready Skewb -> guiding. Everything runs in the browser. (The photos are stage 3: issue 149.)
-import { NAMES } from './legal.js';
+// The page: photos, a scrambled or a ready Skewb -> check -> guiding. Everything runs in the browser.
+import { LINES, findFace, onto, readFace } from './photos.js';
+import { assemble } from './assemble.js';
+import { NAMES, legal } from './legal.js';
 import { Drawing, carried } from './draw.js';
-import { Cube, SOLVED, whole } from './cube.js';
+import { CELLS, Cube, SOLVED, whole } from './cube.js';
 import { readPage } from './page.js';
 import { changed } from './recipe.js';
-import { STAGES, history, matters } from './guide.js';
+import { STAGES, held, history, holding, matters } from './guide.js';
 import { change, first, made, pending, starts } from './way.js';
 import { LOADING, Voice } from './voice.js';
 import { PACE, timeFor } from './pace.js';
@@ -12,13 +14,14 @@ import { about, packed, ready } from './bank.js';
 import { keepLasting, openLasting } from './lasting.js';
 import { T, page as words, turnPage } from './words.js';
 import { menu } from '../../shared/menu.js';
+import { none } from '../../shared/none.js';
 import { ABOUT, NOTES } from './notes.js';
 import { VERSION } from './version.js';
 
-const $ = id => document.getElementById(id), KEEP = 'skewb', SCREENS = ['photos', 'library', 'bank', 'mix', 'lost', 'guide'], VOICE = false;      // photos: the first screen; VOICE: are there clips already? (stage 4: issue 150)
+const $ = id => document.getElementById(id), KEEP = 'skewb', SCREENS = ['photos', 'library', 'bank', 'mix', 'corners', 'which', 'none', 'check', 'lost', 'guide'], VOICE = false;      // photos: the first screen; VOICE: are there clips already? (stage 4: issue 150)
 $('version').textContent = VERSION; menu({ version: VERSION, notes: NOTES, ...ABOUT, hold: (on, left) => behindMenu(on, left) });
 const screen = name => { if (['photos', 'library'].includes(name)) address(''); SCREENS.forEach(s => { $(s).hidden = s !== name; }); $('tools').hidden = name !== 'guide'; $('lang').hidden = name !== 'photos'; $('name').hidden = name !== 'photos'; document.querySelector('main').classList.toggle('guiding', ['guide', 'lost'].includes(name)); scrollTo(0, 0); };
-let noticed = '';
+let noticed = '', told = '';
 const say = t => { noticed = t; $('notice').textContent = T(t); $('notice').hidden = !t; }, hands = c => T(`the ${NAMES[c.see('D', 'D')]} centre at the bottom and the ${NAMES[c.see('F', 'F')]} centre in front`);
 const pause = ms => new Promise(r => setTimeout(r, ms));
 
@@ -30,7 +33,143 @@ const page = fetch('../../guides/skewb/index.html', { cache: 'no-cache' }).then(
   if (changed(p.words).length) say('The guide has changed. This page may not follow it yet.');
 }).catch(() => say('The guide could not be read. Check your connection and open the page again.'));
 
-// ---- 1. a scrambled Skewb, or a ready one
+// ---- 1. photos
+let photos = [], open = null;                                      // photo: {img, small, q, sure}
+async function add(file) {
+  const im = new Image(), url = URL.createObjectURL(file);
+  im.src = url;
+  try { await im.decode(); } catch { throw new Error(`${file.name}: this browser can't open the photo. Use a JPG or PNG.`); } finally { URL.revokeObjectURL(url); }
+  const c = document.createElement('canvas'), k = Math.min(1, 900 / Math.min(im.width, im.height));
+  c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
+  const g = c.getContext('2d', { willReadFrequently: true });
+  g.drawImage(im, 0, 0, c.width, c.height);
+  const p = { small: c, img: { data: g.getImageData(0, 0, c.width, c.height).data, w: c.width, h: c.height } };
+  await pause(20);
+  photos.push(Object.assign(p, findFace(p.img)));
+}
+function thumbs() {
+  $('thumbs').replaceChildren(...photos.map((p, i) => {
+    const b = document.createElement('button'), c = document.createElement('canvas'), s = document.createElement('span');
+    c.width = 240; c.height = Math.round(240 * p.img.h / p.img.w);
+    net(c, p); const state = !p.sure ? 'Tap: show the corners' : p.again ? p.again === true ? 'Take it again' : p.again : 'Found'; s.textContent = T(state);
+    b.className = p.sure && !p.again ? '' : 'bad'; b.setAttribute('aria-label', T(`Photo ${i + 1}: ${state}`)); b.append(c, s); b.onclick = () => corners(p);
+    return b;
+  }), ...Array.from({ length: coming }, () => { const e = document.createElement('i'); e.setAttribute('aria-hidden', 'true'); return e; }));
+}
+/** While the app works on the photos a line stays at the bottom of the screen: how far it is, an empty place for each photo that is still to come, and at the end a sand clock (Boaz, issues 62 and 66). */
+let coming = 0;
+function busyWith(text, part = 0, sand = false) { const e = $('problem'); told = text; e.textContent = T(text); e.classList.toggle('busy', !!text); e.classList.toggle('sand', sand); e.style.setProperty('--part', `${Math.round(part * 100)}%`); }
+for (const id of ['files', 'shot']) if ('oncancel' in $(id)) {      // the phone may need some seconds before it gives the photos to the page
+  let before = ''; $(id).addEventListener('click', () => { before = told; busyWith('Waiting for your photos…'); }); $(id).addEventListener('cancel', () => { busyWith(''); told = before; $('problem').textContent = T(told); });
+}
+function net(c, p, dots) {
+  const g = c.getContext('2d'), k = c.width / p.img.w;
+  g.drawImage(p.small, 0, 0, c.width, c.height);
+  g.strokeStyle = p.sure || dots ? '#00e08a' : '#ff4d4d'; g.lineWidth = Math.max(2, c.width / 160);
+  for (const [a, b] of LINES) { g.beginPath(); g.moveTo(...onto(p.q, ...a).map(v => v * k)); g.lineTo(...onto(p.q, ...b).map(v => v * k)); g.stroke(); }
+  if (dots) for (const [x, y] of p.q) { g.beginPath(); g.arc(x * k, y * k, c.width / 28, 0, 7); g.fillStyle = 'rgba(0,224,138,.45)'; g.fill(); g.stroke(); }
+}
+/** "Go on": forward again from the photos to where they led, at once, while nothing was changed (Boaz, issue 70). */
+let onward = null;
+function forth(f) { onward = f; $('onward').hidden = !f; }
+$('onward').onclick = () => onward();
+async function look() {
+  const run = look.run = (look.run || 0) + 1; busyWith(''); forth(null);
+  photos.forEach(p => { p.again = false; });
+  thumbs();
+  const tell = t => { told = t; $('problem').textContent = T(t); };
+  if (photos.some(p => !p.sure)) return tell('Tap the red photos and show me the corners.');
+  if (photos.length < 6) return tell(photos.length ? `${6 - photos.length} more to go.` : '');
+  if (photos.length > 6) return tell('There are more than six photos. Tap the extra ones and remove them.');
+  busyWith('Analyzing your Skewb…', 1, true); const since = performance.now(); await new Promise(r => requestAnimationFrame(() => setTimeout(r)));      // on the screen before the work begins, and long enough to read
+  const r = assemble(photos.map(p => readFace(p.img, p.q))); await pause(Math.max(0, 600 - (performance.now() - since)));
+  if (run !== look.run) return; busyWith(''); if ($('photos').hidden) return;
+  if (r.error === 'twice') { r.photos.forEach(i => { photos[i].again = 'The same face'; }); thumbs(); return tell('The two red photos show the same face. Remove one of them and add the face that is missing.'); }
+  if (r.error) {
+    photos.forEach((p, i) => { p.again = r.photos.includes(i); }); thumbs();
+    return tell(`The six photos don't fit together.${r.photos.length ? ' The red ones fit least: tap them, remove them, and take them again.' : ''} Look that no lamp or window shines on the face, and that nothing was turned between the photos.`);
+  }
+  tell('');
+  const only = {}; forth(r.cubes.length === 1 ? () => check(r.cubes[0], r.unsures[0], null, only) : which(r.cubes, r.unsures)); onward();
+}
+/** The photos fit more than one Skewb: the reader chooses, the app never does (issue 58). Each is shown whole, the likeliest first. */
+const MOST = 6, fitting = none({ screen: name => screen(name), hold: () => T('the white centre at the bottom'), fresh: () => newPhotos() });
+function which(cubes, hard) {
+  const all = cubes.slice(0, MOST).map((c, i) => ({ c: held(c), hard: hard[i], note: {}, own: c }));
+  return function ask() {
+    screen('which'); $('whichHold').textContent = T('Hold your Skewb with the white centre at the bottom. Which one is yours?');
+    const box = $('cubes'), across = 2; box.style.setProperty('--n', across); box.style.setProperty('--rows', Math.ceil(all.length / across)); box.style.setProperty('--high', 1.02);
+    box.replaceChildren(...all.map((o, i) => { const b = document.createElement('button'), e = document.createElement('canvas'); e.className = 'cube'; b.setAttribute('aria-label', T(`Skewb ${i + 1}`)); b.append(e); b.onclick = () => check(o.own, o.hard, ask, o.note); return b; })); $('whichBack').onclick = () => screen('photos');
+    const draw = () => all.forEach((o, i) => new Drawing(box.children[i].firstChild).show(o.c)); draw(); if (fitting()) draw();
+  };
+}
+$('files').onchange = $('shot').onchange = async e => {
+  if (e.target.files.length) forth(null);
+  const files = [...e.target.files], bad = [];
+  e.target.value = '';
+  for (const [i, f] of files.entries()) { coming = files.length - i; busyWith(`Reading photo ${i + 1} of ${files.length}…`, i / files.length); thumbs(); await pause(20); try { await add(f); } catch (x) { bad.push(T(x.message)); } }
+  coming = 0; await look();
+  if (bad.length) $('problem').textContent = bad.join(' ');
+};
+function corners(p) {
+  open = p; screen('corners');
+  const c = $('big'), lens = $('lens'); c.width = p.img.w; c.height = p.img.h; net(c, p, true); lens.hidden = true;
+  let held = -1, off = [0, 0];
+  const at = e => { const r = c.getBoundingClientRect(); return [(e.clientX - r.left) * c.width / r.width, (e.clientY - r.top) * c.height / r.height]; }, put = ([x, y]) => [Math.max(0, Math.min(c.width, x + off[0])), Math.max(0, Math.min(c.height, y + off[1]))];
+  const look = () => {      // under a finger nothing is seen: the place of the dot, larger, in the corner of the picture that is farther away
+    const [x, y] = p.q[held], g = lens.getContext('2d'), w = c.width / 5; lens.hidden = false; lens.style[x > c.width / 2 ? 'left' : 'right'] = '8px'; lens.style[x > c.width / 2 ? 'right' : 'left'] = 'auto';
+    g.fillStyle = '#000'; g.fillRect(0, 0, 240, 240); g.drawImage(p.small, x - w / 2, y - w / 2, w, w, 0, 0, 240, 240); g.lineWidth = 3; g.strokeStyle = '#00e08a'; g.beginPath(); for (const n of [1, 3]) { const [a, b] = p.q[(held + n) % 4], d = Math.hypot(a - x, b - y) || 1; g.moveTo(120, 120); g.lineTo(120 + (a - x) / d * 200, 120 + (b - y) / d * 200); } g.stroke();
+  };
+  c.onpointerdown = e => { const [x, y] = at(e), d = p.q.map(q => Math.hypot(q[0] - x, q[1] - y)); held = d.indexOf(Math.min(...d)); off = d[held] < c.width / 9 ? [p.q[held][0] - x, p.q[held][1] - y] : [0, 0]; p.q[held] = put([x, y]); p.moved ||= !off[0] && !off[1]; c.setPointerCapture(e.pointerId); net(c, p, true); look(); };      // near a dot: it is moved from where it is, without a jump
+  c.onpointermove = e => { if (held < 0) return; p.q[held] = put(at(e)); p.moved = true; net(c, p, true); look(); };
+  c.onpointerup = c.onpointercancel = () => { held = -1; lens.hidden = true; };
+}
+$('cornersOk').onclick = () => {
+  if (open.moved) { const f = findFace(open.img, open.q); if (f.sure) open.q = f.q; }
+  const same = open.sure && !open.moved, first = !open.sure; open.sure = true; open.moved = false; const more = first && photos.find(p => !p.sure); if (more) { corners(more); return; }      // the next red one at once
+  screen('photos'); same && onward ? onward() : look();
+};
+$('remove').onclick = () => { photos = photos.filter(p => p !== open); screen('photos'); look(); };
+$('no').onclick = () => { if (note) note.was = { cube, unsure, fresh, saved }; again ? again() : screen('photos'); };
+
+// ---- 2. Is this your Skewb? The reader can put a square right
+const view = new Drawing($('checkCube'));
+let cube = null, picked = null, unsure = [], fresh = false, saved = null;      // fresh: as the photos were read, no square changed yet; saved: the id of this cube in "My Skewbs", if it has a name there
+let again = null, note = null;                                                   // the question before "Is this your Skewb?", when the photos fit more than one; what the reader put right, for "Go on" after "Back"
+function check(c, hard = [], back = null, mine = null) {                                       // held as at the start of the guiding; the squares that were hard to read go with it
+  const now = held2(c); cube = now.cube; unsure = CELLS.filter(id => hard.includes(now.from[id])); picked = null; fresh = true; nameHere(null); saved = named().find(k => start(k) === packed(cube))?.id || null;
+  again = back; note = mine; if (note?.was) { ({ cube, unsure, fresh, saved } = note.was); if (!named().some(k => k.id === saved)) saved = null; }
+  document.querySelector('#check .hold').textContent = hands(cube);
+  screen('check'); address('check=' + packed(cube)); checked();
+}
+/** The Skewb as the guiding holds it, and where each square of it was before. */
+function held2(c) { const way = holding(c), from = new Cube(Object.fromEntries(CELLS.map(id => [id, id]))).turn(way).colours; return { cube: c.copy().turn(way), from }; }
+function checked() {
+  const r = legal(cube.colours), marks = r.ok ? unsure : r.squares;
+  view.show(cube, picked ? [{ ids: [picked], colour: 'cyan' }] : marks.length ? [{ ids: marks, colour: 'orange' }] : []);
+  $('warn').textContent = [r.ok ? unsure.length && 'The fields with an orange frame were hard to read. Compare them well.' : r.why, fresh && !r.ok && 'Are several fields different? The light may be the reason: take the photos again, all in the same light.'].filter(Boolean).map(T).join(' ');
+  $('yes').disabled = $('save').disabled = !r.ok;
+  $('save').querySelector('svg').toggleAttribute('hidden', !saved); $('save').setAttribute('aria-label', T(saved ? 'Saved' : 'Save')); $('save').title = saved ? T('Change the name') : '';
+  $('palette').hidden = !picked;
+  $('palette').replaceChildren(...Object.keys(NAMES).map(k => { const b = document.createElement('button'); b.style.background = { Y: '#f1e806', W: '#f0eee7', B: '#4fa3d2', G: '#74cc1c', R: '#cb1c34', O: '#f56c08' }[k]; b.setAttribute('aria-label', T(NAMES[k])); b.setAttribute('aria-pressed', !!picked && cube.colours[picked] === k); b.onclick = () => { cube.colours[picked] = k; unsure = unsure.filter(id => id !== picked); picked = null; fresh = false; address('check=' + packed(cube)); mended(); checked(); }; return b; }));
+}
+$('checkCube').onclick = e => { const id = view.squareAt(e.offsetX, e.offsetY); picked = id; checked(); document.querySelector('#check .hold').textContent = hands(cube); };      // a centre too: a lamp that shines on it can give it another name
+$('yes').onclick = () => begin(cube, 'photos', null, false, saved);
+// "Save": in "My Skewbs" with a name, also when it is never started (Boaz, issue 51)
+const asKept = () => ({ parts: [first(cube.colours, lastWay())], from: 'photos', at: 0, sound: voice.on, time: Date.now() });
+/** A colour was put right after it was saved: the same cube, the same name. (One that was solved already on this phone stays as it is.) */
+function mended() { const k = saved && named().find(x => x.id === saved); if (!k) return; if (k.at) saved = null; else if (legal(cube.colours).ok) setNamed(named().map(x => (x.id === saved ? { ...asKept(), id: saved, name: x.name } : x))); }
+function nameHere(form) { const row = $('no').parentNode; if (row.nextElementSibling) row.nextElementSibling.remove(); row.hidden = !!form; if (form) { row.after(form); form.ready(); } }
+$('save').onclick = () => {
+  const old = named().find(k => k.id === saved), n = 1 + Math.max(0, ...named().map(k => +(/^(?:Skewb|סקיוב) (\d+)$/.exec(k.name) || [])[1] || 0)), back = () => { nameHere(null); checked(); $('save').focus(); };
+  nameHere(nameForm(old ? old.name : T(`Skewb ${n}`), name => {
+    if (old) setNamed(named().map(k => (k.id === saved ? { ...k, name } : k)));
+    else { const same = recent().find(k => start(k) === packed(cube)), k = same || { ...asKept(), id: Date.now().toString(36) }; saved = k.id; setNamed([...named(), { ...k, name }]); setRecent(recent()); }
+    back();
+  }, back));
+};
+
+// ---- a scrambled Skewb, or a ready one, instead of photos
 let mixed = null;
 /** Five rows of three turns, Left and Right in turn, and between them the whole Skewb is turned: so every corner gets its turn. */
 function mix() {
@@ -61,7 +200,7 @@ $('choose').onclick = async () => {
   pictures($('list'), cubes);
 };
 
-// ---- 2. guiding
+// ---- 3. guiding
 const drawing = new Drawing($('cube')), voice = new Voice(line);
 // The steps are made from parts (way.js).
 let parts = [], from = 'photos', steps = [], at = 0, busy = false, moving = false, jumped = -1, turned = 0;      // jumped: where a button to the start of a step went last; turned: turns of this screen that the drawing has made; moving: it makes one now
@@ -317,7 +456,7 @@ function compare(k) {
   back = k;
   const { step, done, cube } = past[k], m = done ? steps[step].turn[done - 1] : null, last = { y: 'the turn to the left', "y'": 'the turn to the right', y2: 'half round', side: 'it was laid on its side' }[m] || m;
   screen('lost');
-  $('lostHold').textContent = `${T('Hold it with')}${words.lang === 'en' ? ' ' : ''}${hands(cube)}.`;
+  $('lostHold').textContent = `${T('Hold it with')} ${hands(cube)}.`;
   $('lostWhen').textContent = T(`${k ? `${k} turn${k > 1 ? 's' : ''} back` : 'Now'}${last ? `, just after ${last}` : k === past.length - 1 ? ', the Skewb you started with' : ''}.`);
   $('lostNo').disabled = k === past.length - 1;
   new Drawing($('lostCube')).show(cube);
@@ -332,13 +471,14 @@ $('lostYes').onclick = () => {
 };
 $('lostPhotos').onclick = () => $('restart').click();
 $('again').onclick = () => { halt(); parts = [first(parts[0].colours, wayNow())]; build(); go(0); $('where').textContent = T('Your Skewb must look like this, or press New Skewb.'); };
-$('restart').onclick = () => { halt(); screen('photos'); };
+$('restart').onclick = () => { halt(); newPhotos(); };
+function newPhotos() { photos = []; look(); screen('photos'); }
 document.onkeydown = e => { if ($('guide').hidden || e.target.closest('button,a')) return; const [on, off] = words.lang === 'he' ? ['ArrowLeft', 'ArrowRight'] : ['ArrowRight', 'ArrowLeft']; if (e.key === on) $('next').click(); if (e.key === off) $('back').click(); if (e.key === ' ') { e.preventDefault(); $('pause').click(); } };
 addEventListener('resize', () => { if (!$('guide').hidden && !busy) drawing.show(steps[at].after, steps[at].marks); });
 
 // the language: a button on the first screen, and one beside the speaker while guiding (the step is said again), for the page and its voice. For everyone since 2026-12-25
 const LANG = KEEP + '-lang';
-function language(lang) { turnPage(lang); if (VOICE) voice.load(lang === 'he' ? 'voice/he/index.json' : 'voice/index.json'); const other = lang === 'he' ? ['en', 'English', 'EN'] : ['he', 'עברית', 'עב']; for (const b of [$('lang'), $('lang2')]) [b.lang, b.title, b.textContent] = [other[0], other[1], b === $('lang') ? other[1] : other[2]]; $('lang2').setAttribute('aria-label', other[1]); say(noticed); }
+function language(lang) { turnPage(lang); if (VOICE) voice.load(lang === 'he' ? 'voice/he/index.json' : 'voice/index.json'); const other = lang === 'he' ? ['en', 'English', 'EN'] : ['he', 'עברית', 'עב']; for (const b of [$('lang'), $('lang2')]) [b.lang, b.title, b.textContent] = [other[0], other[1], b === $('lang') ? other[1] : other[2]]; $('lang2').setAttribute('aria-label', other[1]); say(noticed); $('problem').textContent = T(told); thumbs(); }
 $('lang').onclick = $('lang2').onclick = () => { const lang = words.lang === 'he' ? 'en' : 'he'; try { localStorage.setItem(LANG, lang); } catch { /* not allowed here */ } language(lang); if (!$('guide').hidden) go(at); };
 let spoken = 'en'; try { spoken = localStorage.getItem(LANG) || spoken; } catch { /* not allowed here */ }
 language(spoken);
@@ -347,4 +487,5 @@ language(spoken);
 const [what, given] = [location.hash.slice(1).split('=')[0], decodeURIComponent(location.hash).split('=')[1]];
 screen('photos');
 openLasting([KEEP, RECENT, MINE, SOUND, SPEED], (key, t) => { const old = read(key); let k = null; try { k = JSON.parse(t); } catch { return; } if (!k || old && (old.time || 0) >= (k.time || 0)) return; memory[key] = t; try { localStorage.setItem(key, t); } catch { /* not allowed here */ } if (key === SOUND && VOICE) { voice.turn(k.on); speaker(); } if (key === SPEED && PACE.reader[k.pace]) { pace = k.pace; quiet(); } if (!$('library').hidden && !document.querySelector('.naming')) library(); });
+if (what === 'check') try { check(new Cube(colours(given))); } catch { /* not a Skewb */ }
 if (what === 'cube') page.then(() => { const k = rules && long(given); if (k) begin(null, k.from, k, true); });

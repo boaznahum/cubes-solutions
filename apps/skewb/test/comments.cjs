@@ -38,7 +38,7 @@ const TESTS = {
     }));
     return [!wrong.length, wrong.length ? few(wrong) : `the scramble is right, ${n} ready Skewbs, ${pages} pages looked at, nothing moves and nothing is cut`];
   } },
-  149: { says: 'photos', test: async ({ page }) => { const p = await page(), n = await p.locator('input[type=file]').count(); return [n > 0, n ? 'there are buttons for photos: WRITE THIS TEST' : 'no photos yet']; } },
+  149: { says: 'photos', test: async () => { const r = require('child_process').spawnSync(process.execPath, [require('path').join(__dirname, 'photo_page.cjs')], { encoding: 'utf8', timeout: 170000 }), wrong = r.stdout.split('\n').filter(l => l.startsWith('WRONG')); return [r.status === 0, wrong.join('; ') || (r.status ? r.stderr.slice(0, 300) || 'too slow' : `${r.stdout.split('\n').filter(l => l.startsWith('ok')).length} things right: six drawn photos, with black lines and stickerless, two sizes, Hebrew`)]; } },
   150: { says: 'the voice', test: async ({ page }) => { const p = await page(); await ready(p, 0); const on = await p.locator('#sound').isVisible(); return [on, on ? 'there is a speaker: WRITE THIS TEST' : 'no voice yet']; } },
   151: { says: 'on the site, with links', test: async () => {
     const live = async f => { const r = await fetch('https://boaznahum.github.io/cubes-solutions/' + f).catch(() => null); return r && r.ok ? r.text() : ''; };

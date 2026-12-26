@@ -27,6 +27,15 @@ const PLACED = (() => {
 })();
 const HALVES = SETS.map((set, h) => { const all = new Map(); for (const p of PLACED) { const at = set.map(i => p.at[i]), k = at.join() + p.sums[h]; if (!all.has(k)) all.set(k, { at, sum: p.sums[h] }); p[h] = k; } return [...all]; });
 const TWISTS = [0, 1, 2].map(s => { const l = []; for (let n = 0; n < 81; n++) { const t = [n % 3, Math.floor(n / 3) % 3, Math.floor(n / 9) % 3, Math.floor(n / 27)]; if ((t[0] + t[1] + t[2] + t[3]) % 3 === s) l.push(t); } return l; });
+/** Can turning give these colours? {ok} or {ok: false, squares: the ones that can't be so, unsolvable: every piece is there, and yet it can't}. */
+export function possible(colours) {
+  const at = [], twist = [], bad = new Set(), centre = [...FACES].map(f => colours[f]);
+  SPOTS.forEach((s, i) => { const c = s.map(id => colours[id]); at[i] = HOMES.findIndex(h => { twist[i] = h.indexOf(c[0]); return twist[i] >= 0 && c.every((x, k) => h[(twist[i] + k) % 3] === x); }); });
+  SPOTS.forEach((s, i) => { if (at[i] < 0 || at.indexOf(at[i]) !== at.lastIndexOf(at[i])) s.forEach(id => bad.add(id)); }); [...FACES].forEach(f => { if (centre.filter(c => c === colours[f]).length > 1) bad.add(f); });
+  if (bad.size) return { ok: false, squares: CELLS.filter(id => bad.has(id)) };
+  const swap = odd([...FACES].map(f => [...FACES].findIndex(g => SOLVED[g] === colours[f]))), key = at.join(), sums = SETS.map(set => set.reduce((s, i) => s + twist[i], 0) % 3);
+  return PLACED.some(p => p.at.join() === key && p.swap === swap && p.sums.every((s, h) => s === sums[h])) ? { ok: true, squares: [] } : { ok: false, squares: [], unsolvable: true };
+}
 const TURNS = [0, 1, 2, 3], NEAR = 20, SAME = 1e-6;
 
 /** The same for one Skewb, whichever way its front is turned round: a front of one colour looks alike four times, and that is no second Skewb. */
@@ -93,19 +102,23 @@ export function readings(faces) {
   const shine = list => [...new Map(list.map(c => [c.join(), c])).values()].map(c => ({ way: 'shine', centre: c, d: shining(faces, c), extra: named(C, c)[0] }));
   return { one, each, shine, centre, own, twice, lights: c => faces.map((f, i) => inLight(f, c[i], lamp)) };
 }
-/** How far two read faces are from each other, on average for a square, at the nearest of the four ways round. */
+/** How far two read faces are from each other at the nearest of the four ways round, on average for a square, when one light more or less is allowed between them: red never becomes orange by it. */
 export function nearness(a, b) {
-  const [A, B] = [a, b].map(f => f.squares.map(q => labOf(linear(q))));
-  return Math.min(...TURNS.map(w => (far(A[0], B[0]) + TURNS.reduce((s, k) => s + far(A[k + 1], B[(k + w) % 4 + 1]), 0)) / 5));
+  const [A, B] = [a, b].map(f => f.squares.map(q => linear(q).map(v => Math.max(v, .004)))), log = (x, y, k) => Math.log(x[k] / y[k]);
+  return Math.min(...TURNS.map(w => {
+    const pairs = [[A[0], B[0]], ...TURNS.map(k => [A[k + 1], B[(k + w) % 4 + 1]])], light = [0, 1, 2].map(k => mid(pairs.map(([x, y]) => log(x, y, k)))), all = mid(light), g = light.map(v => Math.exp(all + Math.max(-LAMPS, Math.min(LAMPS, v - all))));
+    return pairs.reduce((s, [x, y]) => s + far(labOf(x), labOf(y.map((v, k) => v * g[k]))), 0) / 5;
+  }));
 }
-/** Two photos of one face are nearer than this. */
-const TWICE = 9;
+/** Two photos of one face are nearer than this; and how much one light can be warmer than the other. */
+const TWICE = 7, LAMPS = .35;
 /** Photos bent further than CAP are no reading at all; up to CLEAN they show the Skewb nearly by themselves. Another Skewb that is not CLEARLY worse is shown too, and the reader chooses. (Drawn photos, test/read_photos.mjs; real ones will move these numbers, #130.) */
 const CAP = 55, CLEAN = 3, CLEARLY = 45;
-/** faces: six of readFace(). {error: 'twice', twice, missing}: two photos show one face (the colours of their centres); {error: 'misfit', photos}: no Skewb fits, and these photos fit least;
+/** faces: six of readFace(). {error: 'twice', photos}: these two show one face; {error: 'misfit', photos}: no Skewb fits, and these photos fit least;
  *  or {cubes, unsures}: the Skewb, or several when more than one fits, the likeliest first; unsures: for each one its squares that were hard to read. */
 export function assemble(faces) {
-  const R = readings(faces), again = R.twice.filter(i => faces.some((o, j) => j !== i && nearness(faces[i], o) < TWICE)); if (again.length) return { error: 'twice', twice: again.map(i => R.own[i]), missing: again.map(i => R.centre[i]) };
+  let pair = null, least = TWICE; faces.forEach((f, i) => faces.slice(0, i).forEach((o, j) => { const n = nearness(f, o); if (n < least) { least = n; pair = [j, i]; } })); if (pair) return { error: 'twice', photos: pair };
+  const R = readings(faces);
   const found = [], ask = list => list.forEach(x => { const t = together(x.d, x.centre, CAP); if (t) found.push({ ...t, worth: t.cost + (x.extra || 0) + 3 * t.strain, d: x.d, lab: R.lights(x.centre) }); });
   const one = R.one(); ask(one); if (!found.some(f => f.strain <= CLEAN && f.gap >= NEAR) || R.own.join() !== R.centre.join()) { const each = R.each(); ask(each); ask(R.shine([R.centre, ...each.map(e => e.centre)])); }
   if (!found.length) { const bends = one[0].d.map((_, i) => worst(one[0].d, i)), most = Math.max(...bends); return { error: 'misfit', photos: bends.map((v, i) => (v > most * .6 ? i : -1)).filter(i => i >= 0) }; }

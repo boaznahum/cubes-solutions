@@ -18,7 +18,7 @@ for (const [kind, make] of Object.entries(KINDS)) if (kind.includes(word) && !(p
 }
 if (!word) {
   const plain = KINDS['a warm lamp'];
-  { let ok = 0; for (let i = 0; i < N; i++) { const six = photos(mixed()), a = n(6), b = (a + 1 + n(5)) % 6, missing = six[b][0]; six[b] = [six[a][0], ...[1, 2, 3, 0].map(k => six[a][k + 1])]; const x = solve(read(six, plain(r))); if (x.error === 'twice' && x.twice.join() === six[a][0] && x.missing.join() === missing) ok++; else if (!x.error && !x.unsures[0].length && x.cubes.length === 1) wrong('one face twice, and it says nothing'); } console.log(`one face photographed twice: said so, with the right colours, ${ok} of ${N}`); }
+  { let ok = 0; for (let i = 0; i < N; i++) { const six = photos(mixed()), a = n(6), b = (a + 1 + n(5)) % 6; six[b] = [six[a][0], ...[1, 2, 3, 0].map(k => six[a][k + 1])]; const x = solve(read(six, plain(r))); if (x.error === 'twice' && six[x.photos[0]][0] === six[x.photos[1]][0]) ok++; else if (!x.error && !x.unsures[0].length && x.cubes.length === 1) wrong('one face twice, and it says nothing'); } console.log(`one face photographed twice: said so, about the right two, ${ok} of ${N}`); }
   { let said = 0, one = 0; for (let i = 0; i < N; i++) { const c = mixed(), a = photos(c), b = photos(c.copy().turn(['R', 'L'][n(2)])), x = solve(read(a.map(f => (r() < .5 ? f : b.find(g => g[0] === f[0]))), plain(r))); if (x.error || x.cubes.length > 1 || x.unsures[0].length) said++; else one++; } console.log(`turned between the photos: noticed ${said} of ${N}; in ${one} the photos are those of a real Skewb`); }
 }
 console.log(`the slowest took ${Math.round(slow)} ms`, bad ? `\n${bad} wrong` : '\nall right'); process.exit(bad ? 1 : 0);

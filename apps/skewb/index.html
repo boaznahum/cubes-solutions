@@ -12,14 +12,14 @@
 /* The looks of the app. In the page itself, not in a file of their own: a phone keeps each file for 10 minutes, and a new page with old looks has no buttons (issue 45). */
 [hidden] { display: none !important; }
 main { max-width: 640px; padding-top: .3rem; }      /* no empty strip above the first line, on any screen (#128) */
-button { font: inherit; border: 1px solid var(--line); background: var(--card); color: var(--fg); border-radius: 10px; padding: .75rem 1rem; min-height: 48px; cursor: pointer; }
+button, :where(#ways) label { font: inherit; border: 1px solid var(--line); background: var(--card); color: var(--fg); border-radius: 10px; padding: .75rem 1rem; min-height: 48px; cursor: pointer; }
 .go { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600; }
 @media (prefers-color-scheme: dark) { .go { color: #14181f; } }
 /* the four ways to a cube: one row, one look, a symbol and a small word */
 #ways { display: flex; gap: .4rem; } #ways > * { flex: 1 1 0; min-width: 0; box-sizing: border-box; position: relative; display: grid; justify-items: center; align-content: center; gap: .15rem; padding: .4rem .1rem; min-height: 60px; font-size: .8rem; line-height: 1.2; white-space: nowrap; }
 #ways svg { width: 1.8rem; fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; } #ways input { position: absolute; opacity: 0; width: 1px; height: 1px; }
 @media (max-width: 359px) { #ways > * { font-size: .7rem; } }
-button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+#ways label:focus-within, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .row { display: flex; gap: .6rem; margin: .8rem 0; } .row button { flex: 1; }
 .crumb { display: flex; justify-content: space-between; align-items: center; }
 /* the version, in the first line beside the link that every screen has (#128): no line and no height of its own */
@@ -28,12 +28,36 @@ button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .notice { color: #c0261f; font-weight: 600; }
 @media (prefers-color-scheme: dark) { .notice { color: #ff8b85; } }
 .early { animation: early 1s ease-in-out infinite alternate; } @keyframes early { to { opacity: .4; } }
+#thumbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: .6rem; margin: 1rem 0; }
+#thumbs button { padding: 0; overflow: hidden; border-width: 3px; aspect-ratio: 3/4; position: relative; }
+#thumbs i { border: 2px dashed var(--line); border-radius: 10px; aspect-ratio: 3/4; }
+#thumbs button.bad { border-color: #d8312c; }
+#thumbs canvas { width: 100%; height: 100%; object-fit: cover; display: block; }
+#thumbs span { position: absolute; inset: auto 0 0 0; background: rgba(0,0,0,.7); color: #fff; font-size: .8rem; padding: .25rem; }
+#problem, #warn { color: #c0261f; font-weight: 600; }
+@media (prefers-color-scheme: dark) { #problem, #warn { color: #ff8b85; } }
+/* what the app does with the photos, and what is wrong with them, stays in view at the bottom of the screen */
+#problem:not(:empty) { position: sticky; bottom: 0; z-index: 1; margin: 0; padding: .7rem 0 calc(.7rem + env(safe-area-inset-bottom)); background: var(--bg); }
+#onward:not([hidden]) { display: block; width: 100%; position: sticky; bottom: calc(.6rem + env(safe-area-inset-bottom)); z-index: 1; margin: .8rem 0 0; }
+#problem.busy { color: inherit; border-top: 4px solid; border-image: linear-gradient(90deg, var(--accent) var(--part), var(--line) 0) 1; }
+#problem.busy::before { content: ''; display: inline-block; width: 1em; height: 1em; margin-inline-end: .5em; box-sizing: border-box; border: 3px solid var(--accent); border-top-color: transparent; border-radius: 50%; vertical-align: -.12em; animation: round 1s linear infinite; }
+#problem.sand::before { width: .95em; height: 1.25em; border: 0; border-radius: 0; background: var(--accent); clip-path: polygon(0 0, 100% 0, 100% 10%, 58% 50%, 100% 90%, 100% 100%, 0 100%, 0 90%, 42% 50%, 0 10%); animation: sand 1.2s ease-in-out infinite; }
+@keyframes round { to { transform: rotate(1turn); } } @keyframes sand { 40% { transform: none; } 100% { transform: rotate(.5turn); } }
+#big { display: block; max-width: 100%; max-height: calc(100svh - 12.5rem); margin: 0 auto; touch-action: none; border-radius: 8px; } #corners h2 { border: 0; margin: .3rem 0; padding: 0; font-size: 1.2rem; }      /* the whole photo and "Done" on one screen */
+#bigbox { position: relative; } #lens { position: absolute; top: 8px; width: 120px; height: 120px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 2px 12px #0009; pointer-events: none; }      /* what is under the finger */
 .cube { display: block; width: 100%; max-width: 460px; margin: 0 auto; }
+#check h2, #which h2 { border: 0; margin: .3rem 0; padding: 0; } #check p { margin: .3rem 0; }
+#check .cube { max-width: min(100%, 52svh); cursor: pointer; }
+#check .row button { padding: .35rem .3rem; min-width: 0; line-height: 1.2; flex: 1 1 0; } #check .row #save { flex-grow: .8; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .1rem .3rem; } #save svg { width: 1.35rem; height: 1.35rem; color: #1f8a4c; } #check .naming { margin: .8rem 0; }
+#palette { margin-top: .5rem; display: flex; gap: .4rem; justify-content: center; } #palette button { width: 46px; height: 46px; min-height: 0; padding: 0; border: 2px solid var(--line); }
+#palette [aria-pressed=true] { outline: 3px solid var(--accent); outline-offset: 2px; }
+#cubes { display: grid; grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr)); gap: .4rem; margin: .7rem 0; } #cubes button { padding: .15rem; min-width: 0; } #cubes canvas { display: block; width: 100%; max-width: min(var(--pic, 999px), calc(((100svh - 19rem) / var(--rows, 1) - .8rem) / var(--high, 1))); margin: 0 auto; } #which .row { margin-bottom: 0; } main:has(#which:not([hidden])) { padding-bottom: 0; }
 .link { background: none; border: 0; padding: .3rem .4rem; min-height: 44px; color: var(--accent); text-decoration: underline; white-space: nowrap; }
 .crumb a { white-space: nowrap; } #tools { white-space: nowrap; } @media (max-width: 374px) { .guiding .crumb { font-size: .85rem; } .guiding .crumb .link { font-size: .85rem; padding: .3rem .25rem; } }
 @media (max-width: 350px) { .guiding .crumb, .guiding .crumb .link { font-size: .8rem; } .guiding .crumb .link { padding-inline: .2rem; } }
 .quiet { color: var(--muted); font-size: .95rem; text-align: center; }
 #safe { color: var(--muted); font-size: .85rem; line-height: 1.45; margin: 1rem 0 0; }
+@media not (pointer: coarse) { #camera { display: none; } }      /* a computer has no camera to open: there the button would be the same as the other one */
 #mine { width: 100%; margin-top: .6rem; }
 .list { display: grid; gap: .6rem; margin: 1rem 0; } .pick { display: flex; gap: .8rem; align-items: center; text-align: start; padding: .5rem .7rem; }
 .pick canvas { width: 84px; flex: none; } .pick span { display: block; min-width: 0; overflow-wrap: anywhere; } .pick span span { color: var(--muted); font-size: .9rem; }
@@ -91,14 +115,20 @@ early.id = ''; early.before = history.state && history.state.tap || ''; document
   <p class="notice" id="notice" hidden></p>
 
   <section id="photos">
-    <p class="lead">Solve a Skewb step by step: the app says each move and shows it on a Skewb that turns with you.</p>
+    <p class="lead">Take six photos, one of each face, in any order and any way round. Then the app shows you each move.</p>
+    <p>Hold the phone straight above each face, and don't turn anything between the photos.</p>
     <div id="ways">
+      <label id="camera"><input type="file" id="shot" accept="image/*" capture="environment" aria-label="Take a photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8.5a2 2 0 0 1 2-2h2.6L9 4h6l1.4 2.5H19a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM12 9a3.7 3.7 0 1 1 0 7.4A3.7 3.7 0 0 1 12 9"/></svg><span>Camera</span></label>
+      <label><input type="file" id="files" accept="image/*" multiple aria-label="Add photos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM3.5 17.5l5-5.5 4 4 3-2.8 5 4.6M15.5 7.4a1.3 1.3 0 1 1 0 2.6 1.3 1.3 0 0 1 0-2.6"/></svg><span>Gallery</span></label>
       <button id="scramble" aria-label="Scramble a Skewb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3.5c5 0 6 10 11 10H21M3 17h3.5c1.8 0 3-1.3 4-3M13.6 9.8c1-1.6 2.2-2.8 3.9-2.8H21M18 4l3 3-3 3M18 14l3 3-3 3"/></svg><span>Scramble</span></button>
-      <button id="choose" aria-label="Choose a ready Skewb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM12 4l8 8-8 8-8-8z"/></svg><span>Ready Skewb</span></button>
+      <button id="choose" aria-label="Choose a ready Skewb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM12 4l8 8-8 8-8-8z"/></svg><span>Ready one</span></button>
     </div>
     <button id="mine">My Skewbs</button>
+    <div id="thumbs"></div>
+    <button id="onward" class="go" hidden>Go on</button>
+    <p id="problem" role="alert"></p>
     <!-- it must stay true (issue 91): if the app ever sends something away, or needs a sign-up, these words change first -->
-    <p id="safe">Free, nothing to install, no sign-up. This is a plain web page on GitHub, and everyone can read <a href="https://github.com/boaznahum/cubes-solutions/tree/main/apps/skewb">its code</a>.</p>
+    <p id="safe">Free, nothing to install, no sign-up. Your photos stay on your phone. This is a plain web page on GitHub, and everyone can read <a href="https://github.com/boaznahum/cubes-solutions/tree/main/apps/skewb">its code</a>.</p>
   </section>
 
   <section id="library" hidden>
@@ -127,6 +157,28 @@ early.id = ''; early.before = history.state && history.state.tap || ''; document
     <div class="row"><button id="mixBack">Back</button><button id="mixNew">Another</button><button id="mixGo" class="go">Start</button></div>
   </section>
 
+  <section id="corners" hidden>
+    <h2>Put the four dots on the corners of the face</h2>
+    <div id="bigbox"><canvas id="big"></canvas><canvas id="lens" width="240" height="240" hidden aria-hidden="true"></canvas></div>
+    <div class="row"><button id="remove">Remove photo</button><button id="cornersOk" class="go">Done</button></div>
+  </section>
+
+  <section id="which" hidden>
+    <h2>Which one is your Skewb?</h2>
+    <p id="whichHold"></p>
+    <div id="cubes"></div>
+    <div class="row"><button id="whichBack">Back</button></div>
+  </section>
+
+  <section id="check" hidden>
+    <h2>Is this your Skewb?</h2>
+    <p>Hold it with <span class="hold"></span>, and compare. Is a field wrong? Tap it.</p>
+    <canvas id="checkCube" class="cube" role="img" aria-label="Your Skewb from the front and right, the hidden faces next to it"></canvas>
+    <div id="palette" role="group" aria-label="The right colour" hidden></div>
+    <p id="warn" role="alert"></p>
+    <div class="row"><button id="no">Back</button><button id="save"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><circle cx="12" cy="12" r="11" fill="currentColor" stroke="none"/><path d="M7 12.5l3.4 3.4L17 9" stroke="#fff"/></svg><span>Save</span></button><button id="yes" class="go">Yes, start</button></div>
+  </section>
+
   <section id="lost" hidden>
     <h2>Does your Skewb look like this?</h2>
     <p id="lostHold"></p>
@@ -134,7 +186,7 @@ early.id = ''; early.before = history.state && history.state.tap || ''; document
     <p id="lostWhen" aria-live="polite"></p>
     <div class="row"><button id="lostNo">No, go one turn back</button><button id="lostYes" class="go">Yes, go on from here</button></div>
     <p>You know which turn went wrong? Undo it on your Skewb, then compare again.</p>
-    <p class="quiet"><button class="link" id="lostPhotos">Nothing fits: begin with another Skewb</button></p>
+    <p class="quiet"><button class="link" id="lostPhotos">Nothing fits: take new photos</button></p>
   </section>
 
   <section id="guide" hidden>
