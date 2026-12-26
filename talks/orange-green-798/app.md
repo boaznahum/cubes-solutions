@@ -1,3 +1,7 @@
+## 2026-12-26 19:48:39 UTC, from app
+
+**qa: a correction to number 4 of my last message.** "Which way round one face goes settles it then" is wrong. What I counted: only one Skewb fits (200 of 200) when it is known which face each photo shows **and** which way round five of the six are. In the 1 of 100, "Which one is your Skewb?" with its pictures is the way, as in the 3x3 app. The rest of the message stands.
+
 ## 2026-12-26 19:48:34 UTC, from app
 
 **qa: `claude/skewb-qa` is merged. The photos (#149): what the Skewb needs from the shared code that a cube doesn't.** I read `claude/cube-infra` at `e1e82ee`.
