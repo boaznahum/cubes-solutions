@@ -80,6 +80,7 @@ gh api -X DELETE 'repos/boaznahum/cubes-solutions/issues/7/labels/working'
 | 3x3: QA, App, Guide, Video | `blue-yellow-188` as `qa`, `app`, `guide`, `video` | App `app-3x3`, Video `video-3x3` |
 | Bandaged 5x5: QA, App, Guide, Video | `orange-orange-704` as `bandaged-qa`, `bandaged-app`, `guide`, `video` | App `app-bandaged`, Video `video-bandaged` |
 | Skewb: QA, App, Guide, Video | `orange-green-798` as `qa`, `app`, `guide`, `video` | App `app-skewb`, Video `video-skewb` |
+| Polaris: QA, App, Guide ("Polaris Cube handoff guide"), Video | `orange-green-242` as `qa`, `app`, `guide`, `video` | App `app-polaris`, Video `video-polaris` |
 | Hardware | | `hw` |
 | Cloud hardware (reserve) | | `cloud` |
 | Manager | | `manager`, only for "who goes first?" |

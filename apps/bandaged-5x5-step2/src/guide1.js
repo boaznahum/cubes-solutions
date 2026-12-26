@@ -7,12 +7,13 @@ import { moved, spot, yellowLayer } from './cube.js';
 import { simple } from './page.js';
 import { NAMES } from './assemble.js';
 import { SAY34, SAY_Y } from './guide34.js';
+import { FIRST, SECOND } from './layers.js';
 import { SAY5, open3, solved5 } from './guide5.js';
 
 const ORDER = 'BRGO', NUMBER = ['', 'One', 'Two', 'Three'];
 export const SAY1 = {
-  first1: "The yellow layer isn't done yet, so we begin with step 1.",
-  layer1: { first: 'Now its first layer, the yellow one.', edges1: 'First its cross.', corners1: 'Then its corners.' },
+  first1: `The ${FIRST}, isn't done yet, so we begin with step 1.`,
+  layer1: { first: `Now its ${FIRST}.`, edges1: 'First its cross.', corners1: 'Then its corners.' },
   stage1: { cross: 'First a yellow cross on top.', corners: 'Now the yellow corners.' },
   aim1: { cross: 'The goal: four yellow edges on top, and each also fits the centre below it.', corners: 'The goal: yellow on top, and both sides fit their centres.' },
   already1: { cross: 'The yellow cross is done already.', corners: 'The yellow corners are done already.' },
@@ -29,8 +30,8 @@ export const SAY1 = {
   down1: 'Now it goes down: to the front, on the right.',
   again1: 'We take it down and put it in again.',
   topBack: { none: 'We turn the top back.', it: 'We turn the top back, and the edge is home.', one: 'We turn the top back. The other yellow edge comes home.', all: 'We turn the top back. The other yellow edges come home.' },
-  inFront: 'It is in the second layer, in front.',
-  atBack: 'It is in the second layer, at the back.',
+  inFront: `It is in the ${SECOND}, in front.`,
+  atBack: `It is in the ${SECOND}, at the back.`,
   atBottom: 'It is at the bottom.',
   under: 'Turn Dw until it is right below its place.',
   faces1: { D: 'Yellow faces down.', F: 'Yellow faces the front.', R: 'Yellow faces the right.', L: 'Yellow faces the left.', B: 'Yellow faces the back.' },
@@ -38,7 +39,7 @@ export const SAY1 = {
   comes: 'We turn the top, so that its place comes to it.',
   up1: 'Now the edge goes up into its place.',
   straight: 'Half a turn of the front takes it straight up.',
-  toSide: 'One turn takes it to the second layer, on the right.',
+  toSide: `One turn takes it to the ${SECOND}, on the right.`,
   known1: 'This is a case that you know.',
   // the corners
   takeOut: 'We take it down to the bottom.',
