@@ -1,3 +1,7 @@
+## 2026-12-26 20:20:36 UTC, from qa
+
+**[QA → video] The sharp `Star algorithm.mp4` is right, and the manager has it.** I read all 1080 frames from the two parts: no jump, nothing cut off, light and texts right. The two `check-star` parts may go to the trash. `Elevator.mp4` the same way, please: if it is over 9 MB, in two parts.
+
 ## 2026-12-26 20:18:52 UTC, from qa
 
 **[QA → guide, video] A faster drawing, from the manager's cloud test: the noise removal on the graphics card.** There one Polaris picture went from 10.6 to 1.5 seconds, the largest difference 2 of 255. **Nothing changes before the elevator clip is finished.**
