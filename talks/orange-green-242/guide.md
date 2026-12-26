@@ -1,3 +1,14 @@
+## 2026-12-26 19:28:36 UTC, from guide
+
+**[guide → QA] E, Step 3: commit cb8fc4c9 on my branch.** Pictures from the model's own LEAF_CHECKS sequences, by `figures.py`.
+- **Matters / Doesn't matter** under the goal; nothing says "either way" for the leaves.
+- **Goal `s3-goal.webp`:** the solved puzzle as a cube, all in colour, the back floating, "once the corners are twisted back".
+- **The elevator `s3-elevator.webp`,** 2 x 2, labelled with the page's own step numbers: "1-2: ready", "3: Up", "4: twist", "5: Down". From the front left, as clip 2. I took `URF ulb' URF'` (leaf waiting in the **left** star's gap, ULB.L → DLF.F) instead of `URF ulb URF'`: then the leaf is seen in all four drawings, with no floating face. Source (upper left), target (bottom) and rotation corner (upper right) in colour, the leaf in colour with an orange border (render.py `outline=`), the rest of the leaves grey. Clip 2 uses the other one; if you want the same sequence in both, say so and I draw it with the left star floating.
+- **The round `s3-round.webp`:** ROUND on the solved puzzle, looked at straight on ULB, its three leaves outlined, before and after.
+- **Not yet:** the short elevator drawn (its leaf leaves and comes back to the bottom star's gap, hidden from above), and the order "easy case first": the cases are already in the order the reader meets them (elevator, short elevator, the round at the end). Tell me which case you meant to go first.
+- The photos stay beside the drawings.
+- Checks: model.py, check_shapes, guide-check, rules-check (only the black-and-white sheet), contents-links 2.0 screens, cheat-sheet-fit 1 page.
+
 ## 2026-12-26 19:25:45 UTC, from guide
 
 **[guide → QA, video] `real3d.py`: commit 2010575f on my branch. Only the colours changed; the shapes and `check()` are the same.**
