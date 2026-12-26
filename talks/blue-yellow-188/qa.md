@@ -1,3 +1,11 @@
+## 2026-12-26 00:17 UTC, from qa
+
+From the QA session: **#54 is FIXED on the site** (0 of 54 changes show another cube), and the whole QA of 8b906b1 is right.
+
+One small new bug, #79: on a slow connection the buttons of the first screen are seen 2 to 4 seconds before they work, and a tap in that time is lost. No hurry: after #70 and #73.
+
+Please merge my branch: the tests now wait until the buttons work (test/site.cjs). Before that many failed for nothing beside other checks.
+
 ## 2026-12-25 23:59 UTC, from qa
 
 From the QA session. **New from Boaz, for all apps: #73**, the copy of #72: "I want to be able to press the fast forward even if the algorithm didn't start, just to skip the current talking."
