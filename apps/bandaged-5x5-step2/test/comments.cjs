@@ -63,7 +63,8 @@ const TESTS = {
     const good = await page(), { colours, faces } = await facesOf(good, 3), g = await shown(good, await photosOf(good, faces)); if (!g.start || /sticker/i.test(g.says)) return [false, `a good cube doesn't open: ${g.screen}: ${g.says}`];
     const edge = Object.keys(colours).filter(id => /[FRBL](3[15]|5[1-5]|4[15])/.test(id)), pairs = []; for (const a of edge) { const b = edge.find(b => b[0] !== a[0] && colours[a] !== colours[b] && !pairs.flat().includes(b)); if (b && !pairs.flat().includes(a) && pairs.length < 3) pairs.push([a, b]); }
     for (const [k, name] of ['two', 'four', 'six'].entries()) { const p = await page(), s = await shown(p, await photosOf(p, (await facesOf(p, 3, swapped(colours, pairs.slice(0, k + 1)))).faces)); told.push([name, /sticker/i.test(s.text), s.says, s.start]); }
-    return [told.every(t => t[1]), told.map(([n, is, t, start]) => `${n} moved: ${is ? 'announced' : 'not announced'}: "${t.slice(0, 120)}"${start ? ', with "Yes, start"' : ''}`).join('; ')];
+    return [told.every(([, is, says, start]) => !start && (is || /hard to read/i.test(says))) && told.filter(t => t[1]).length > 1,      // about one in fifteen looks like squares that were hard to read: that is said then, and there is no "Yes, start"
+      told.map(([n, is, t, start]) => `${n} moved: ${is ? 'announced' : 'not announced'}: "${t.slice(0, 120)}"${start ? ', with "Yes, start"' : ''}`).join('; ')];
   } },
   16: { says: 'tap a square to put its colour right', test: async ({ page }) => {      // "Is this your cube?": tap a square that was read wrong, choose its colour; a long tile keeps its two squares together
     const NAMES = { B: 'blue', R: 'red', G: 'green', O: 'orange', Y: 'yellow', W: 'white' }, told = [];
@@ -158,10 +159,10 @@ const TESTS = {
       const p = await page('', devices['iPhone 13'], 1), at = async () => (await kept(p)).at; await ready(p, 5); await p.click(`[data-way=${way}]`);
       const spot = await p.evaluate(() => { const r = document.getElementById('next').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; });
       const there = () => p.evaluate(([x, y]) => { const b = document.elementFromPoint(x, y)?.closest('button'); return b ? { name: `${b.getAttribute('aria-label') || ''} ${b.title} ${b.textContent}`.trim(), on: !b.disabled } : { name: 'nothing', on: false }; }, spot);
-      await p.waitForTimeout(300); const words = await there(); if (words.on && fast.test(words.name)) return [false, `${way}: ">>" is there where nothing is turned`];
       const row = () => p.evaluate(() => (document.getElementById('title').className === 'big' ? document.querySelectorAll('#title span').length : 0)); let n = 0; for (let k = 0; k < 60 && (n = await row()) < 3; k++) await next(p);
       const from = await at(); await p.waitForTimeout(500); const b = await there();      /* it works after a third of a second: who taps Next twice doesn't want it */ if (!b.on || !fast.test(b.name)) return [false, `${way}: while ${n} moves are played, "${b.name}" is there${b.on ? '' : ', off'}`];
-      const said = await p.evaluate(() => window.played.length), t0 = Date.now(); await p.mouse.click(...spot); await p.waitForTimeout(100); const quiet = await p.evaluate(() => !window.media || window.media.paused);
+      let said, t0; for (let k = 0; k < 40; k++) {      /* the first tap may skip only the talk before the row (#74): then again, until the row is played fast */ const h = await there(); if (h.on && fast.test(h.name)) { said = await p.evaluate(() => window.played.length); t0 = Date.now(); await p.mouse.click(...spot); } await p.waitForTimeout(100); if (await p.evaluate(() => document.getElementById('fast').getAttribute('aria-pressed') === 'true' || document.getElementById('fast').hidden)) break; await p.waitForTimeout(150); }
+      const quiet = await p.evaluate(() => !window.media || window.media.paused);
       let e = null; while (Date.now() - t0 < 20000 && !((e = await there()).on && !fast.test(e.name))) await p.waitForTimeout(50); const ms = Date.now() - t0, end = way === 'learn' ? from + n - 1 : from, now = await at();
       if (now !== end || !e.on) return [false, `${way}: a tap ends ${Math.abs(now - end)} steps ${now < end ? 'before' : 'after'} the end of the sequence, there is "${e.name}"`];
       if (ms > 450 * n + 600) return [false, `${way}: ${n} moves still take ${ms} ms`]; if (!quiet || await p.evaluate(() => window.played.length) !== said) return [false, `${way}: the voice still speaks`];
@@ -325,6 +326,30 @@ const TESTS = {
       await pick(1); await back(p); if (await at(p) !== 'which') { bad.push(`Back from the cube jumps over the question, to ${await at(p)}`); } else { if (await p.locator('#which button:has(canvas)').count() !== many) bad.push('the question comes back with other pictures'); await back(p); if (await at(p) !== 'photos') bad.push(`Back from the question leads to ${await at(p)}`); }
       if (await at(p) === 'photos' && await forward(p, 'with a question', 'which')) { const one = await p.locator('#which button:has(canvas)').count(); if (one !== many) bad.push(`after "Go on" ${one} pictures, not ${many}`); await pick(0); if (!(await p.locator('#yes').isVisible())) bad.push('after "Go on" and a picture there is no "Yes, start"'); }
       if (p.errors.length) bad.push(p.errors.join(' ')); }].map(f => f())); return [!bad.length, bad.join('; ') || 'each Back goes one page back, over the question too, and "Go on" goes forward again without analyzing'];
+  } },
+  74: { says: '">>" also skips the talking, before the moves start', test: async ({ page }) => {      // on each page that talks ">>" is there; a tap skips this talk only: a page of words is at its end at once, with its text; a row after the talk is not played fast (from the 3x3 app's test 73)
+    const wrong = [], counts = await Promise.all(['learn', 'quick'].map(async way => {
+      const p = await page('', devices['iPhone 13'], 1); await ready(p, 5); await p.click(`[data-way=${way}]`); let words = 0, rows = 0, last = '';
+      const now = () => p.evaluate(() => { const v = id => { const e = document.getElementById(id); return e.offsetParent !== null && !e.disabled; }; return { next: v('next'), fast: v('fast'), row: document.getElementById('title').className === 'big' && document.querySelectorAll('#title span').length > 1, title: document.getElementById('title').textContent.trim(), rush: document.getElementById('fast').getAttribute('aria-pressed') === 'true', text: document.getElementById('subtitle').textContent.trim() }; });
+      const till = async (ok, ms) => { const t0 = Date.now(); let s = await now(); while (!ok(s) && Date.now() - t0 < ms) { await p.waitForTimeout(60); s = await now(); } return ok(s) ? s : null; };
+      for (let k = 0, t1 = Date.now(); k < 45 && (rows < 2 || words < 6) && wrong.length < 4 && Date.now() - t1 < 70000; k++) {
+        for (let j = 0; j < 20 && last && (await now()).title === last; j++) await next(p); last = '';      // the rest of a row that has begun: there a tap plays it fast, as in #35
+        for (let j = 0; words >= 6 && j < 80 && !(await now()).row; j++) await next(p);      // enough words: quickly on to a row
+        const s = await till(s => s.fast || s.next, 1500), name = `${way}, page ${k + 1} ("${(await now()).title.slice(0, 24)}")`;
+        if (!s) { wrong.push(`${name}: it talks, and there is no ">>"`); await till(s => s.next, 45000); }
+        else if (s.fast) {
+          await p.click('#fast'); await p.waitForTimeout(120); const a = await now();
+          if (s.row) { rows++; last = s.title; if (a.rush) wrong.push(`${name}: the row of moves is played fast too, not only the talk skipped`); }
+          else {      // Next is on, or the page went on by itself: some pages do; a page with several sentences may need a tap for each
+            words++; const from = (await kept(p)).at; let over = false; for (const t0 = Date.now(); Date.now() - t0 < 7000 && !over;) { const b = await now(); if ((await kept(p)).at !== from) { over = true; break; } if (b.next) { over = true; if (!b.text) wrong.push(`${name}: the text of the skipped talk is gone`); } else { if (b.fast) await p.click('#fast', { timeout: 300 }).catch(() => 0); await p.waitForTimeout(100); } }
+            if (!over) wrong.push(`${name}: after the taps the page is not over within 7 seconds`); else if ((await kept(p)).at !== from) continue; }
+          await till(s => s.next, 40000);
+        }
+        if ((await now()).next) await p.click('#next'); else break;
+      }
+      wrong.push(...p.errors); if (!words || !rows) wrong.push(`${way}: only ${words} pages of words and ${rows} rows seen`); return `${way}: ${words} pages of words, ${rows} rows`;
+    }));
+    return [!wrong.length, wrong.slice(0, 4).join('; ') || `each talk is skipped by one tap; ${counts.join('; ')}`];
   } },
   59: { says: 'when the photos fit more than one cube, ask for the yellow and blue layout', test: s => TESTS[53].test(s) },      // four at the most here, so all of them at once: the second half of 53
 };
