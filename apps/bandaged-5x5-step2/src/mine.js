@@ -24,11 +24,15 @@ export function save(k) {
   let few = 0; write(LIST, [{ ...k, name: old?.name, n: old?.n || free(all) }, ...all.filter(x => x !== old)].filter(x => !passing(x) || ++few <= FEW));
 }
 const free = all => 1 + Math.max(0, ...all.map(x => x.n || 0));
-/** Gives a cube a name. */
+/** The cube of the list that looks so at the start, or undefined. */
+export const find = k => list().find(sameAs(k));
+/** The number that a new cube gets: "Cube 3". */
+export const number = () => free(list());
+/** Gives a cube a name (none: it is "Cube n"). One that isn't in the list yet comes into it, not started. */
 export function call(k, name) { const all = list(), old = all.find(sameAs(k)); write(LIST, old ? all.map(x => (x === old ? { ...x, name } : x)) : [...all, { ...k, name, n: free(all), time: k.time || Date.now() }]); }
 export function remove(k) { const is = sameAs(k), l = last(); write(LIST, list().filter(x => !is(x))); if (l && is(l)) write(LAST, null); }
-/** The colours of cube a were put right: it is b now, with the same name. */
-export function becomes(a, b) { const all = list(), old = all.find(sameAs(a)); if (old) write(LIST, all.filter(x => x === old || !sameAs(b)(x)).map(x => (x === old ? { ...x, colours: b.colours, tiles: b.tiles } : x))); }
+/** The colours of cube a were put right: it is b now, with the same name, not started. */
+export function becomes(a, b) { const all = list(), old = all.find(sameAs(a)); if (old) write(LIST, all.filter(x => x === old || !sameAs(b)(x)).map(x => (x === old ? { ...x, colours: b.colours, tiles: b.tiles, at: 0, look: null } : x))); }
 const listed = k => list().some(sameAs(k));
 // before 2026-12-25 only the last cube was kept: it comes into the list too
 { const k = last(); if (k && !listed(k)) save(k); }

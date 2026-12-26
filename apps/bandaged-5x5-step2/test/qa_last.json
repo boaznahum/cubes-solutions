@@ -1,10 +1,11 @@
 {
- "version": "1ec649f71ca0",
- "date": "2026-12-25 19:15 UTC",
- "main": "5d1b7ec",
+ "version": "c749ec0b45bb",
+ "date": "2026-12-25 21:15 UTC",
+ "main": "79c9e85",
  "wrong": [
+  "page, real photos",
   "common page for all apps",
-  "ask5.mjs",
-  "words5.mjs"
+  "buttons.cjs",
+  "words6.mjs"
  ]
 }

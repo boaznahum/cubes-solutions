@@ -75,7 +75,7 @@ const server = http.createServer((q, r) => {
     // a case: its name while its outlines fade in, time to look, then the answer; and Pause holds it, Go on says the sentence again
     await choose(1);
     for (let i = 0; i < 60 && !(await p.locator('#lines li[hidden]').count()); i++) await next();
-    await p.evaluate(() => { window.told = []; window.fades = []; const g = document.querySelector('#cube').getContext('2d'), alpha = Object.getOwnPropertyDescriptor(CanvasRenderingContext2D.prototype, 'globalAlpha'); Object.defineProperty(g, 'globalAlpha', { get() { return alpha.get.call(g); }, set(v) { if (v > 0 && v < 1 && v !== .3) window.fades.push([performance.now(), v]); alpha.set.call(g, v); } }); const s = document.querySelector('#subtitle'), note = () => window.told.push([Math.round(performance.now()), s.textContent, document.querySelectorAll('#lines li:not([hidden])').length]); new MutationObserver(note).observe(s, { childList: true }); });
+    await p.evaluate(() => { window.told = []; window.fades = []; /* the white rim of each outline */ const put = WebGL2RenderingContext.prototype.uniform4f; WebGL2RenderingContext.prototype.uniform4f = function (at, ...v) { if (v[0] === 1 && v[1] === 1 && v[2] === 1 && v[3] > 0 && v[3] < 1) window.fades.push([performance.now(), v[3]]); return put.call(this, at, ...v); }; const s = document.querySelector('#subtitle'), note = () => window.told.push([Math.round(performance.now()), s.textContent, document.querySelectorAll('#lines li:not([hidden])').length]); new MutationObserver(note).observe(s, { childList: true }); });
     await p.click('#pause'); const label = await p.textContent('#pause'), open = await p.locator('#next').isEnabled(); await p.waitForTimeout(1500); const quiet = await p.evaluate(() => window.told.length); await p.click('#pause');
     if (label !== 'Go on' || quiet || !open || await p.locator('#next').isEnabled()) errors.push(`pause: ${label}, ${quiet} sentences while paused`);
     await p.waitForFunction(() => window.told.filter(t => t[1].startsWith('Look at case')).length && document.querySelector('#pause').textContent === 'Repeat', null, { timeout: 60000 });
@@ -106,7 +106,7 @@ const server = http.createServer((q, r) => {
         if (b) big[t] = (big[t] || 0) + 1; else if (k < 4 && /^(Turn|Hold)/.test(await p.textContent('#title'))) { await wait(200); await shot(`E-step${n}-piece`); }
         if (b && !big.shot) { big.shot = 1; await p.waitForTimeout(3200); await shot(`E-step${n}-move`); }
       }
-      delete big.shot; console.log(`${name}: ${JSON.stringify(big)}`); if (Object.keys(big).length < ({ 3: 4, 4: 7, 5: 0, 6: 0 })[n]) errors.push(`${name}: its cases`);
+      delete big.shot; console.log(`${name}: ${JSON.stringify(big)}`); if (Object.keys(big).length < ({ 3: 4, 4: 6, 5: 0, 6: 0 })[n]) errors.push(`${name}: its cases`);      // step 4: its four cases, a setup and an undo
       if (n > 3) await shot(`E-step${n}-done`); await p.click('#restart');
     }
     if (half === '6') continue;
@@ -137,12 +137,13 @@ const server = http.createServer((q, r) => {
     const t = Date.now(); await p.setInputFiles('#files', photos);
     await p.waitForSelector('#check:not([hidden])', { timeout: 60000 }); console.log(`photos read in ${Date.now() - t} ms`, await p.textContent('#warn'));
     await p.waitForTimeout(200); await shot('5-check'); await p.click('#no'); await shot('6-photos'); await p.locator('#thumbs button').first().click(); await shot('7-corners'); await p.click('#cornersOk'); await p.click('#yes'); await end('photos');
-    // hard to read: the reader may go on; read well and not done: not
-    for (const [bad, hidden] of [[6, false], [0, true]]) {
-      await p.route('**/src/assemble.js', async r => { const t = await (await r.fetch()).text(); await r.fulfill({ contentType: 'text/javascript', body: t.replace('return { cube, bad, unsure, badTiles, yellow,', `cube.colours.U11 = 'G'; return { cube, bad: ${bad}, unsure: ${bad > 0}, badTiles, yellow: false,`) }); });
-      await p.evaluate(() => localStorage.clear()); await p.reload(); await p.setInputFiles('#files', photos); await p.waitForSelector('#check:not([hidden])', { timeout: 60000 });
-      console.log(`yellow layer not seen, ${bad} pieces misread: "${await p.textContent('#warn')}"`);
-      if (await p.locator('#yes').isHidden() !== hidden) errors.push('the button Yes, with ' + bad);
+    // hard to read, but it can be solved: the reader may go on. One wrong square in a yellow layer that is done: the app puts it right by itself (yellowDone), so he may go on too. A cube that can't be solved: not (#67)
+    const LAYER = "cube.colours.U11 = 'G'; ", FLIPPED = '[cube.colours.F53, cube.colours.D13] = [cube.colours.D13, cube.colours.F53]; ';
+    for (const [bad, wrong, hidden] of [[6, '', false], [6, LAYER, false], [0, LAYER, false], [0, FLIPPED, true]]) {
+      await p.route('**/src/assemble.js', async r => { const t = await (await r.fetch()).text(); await r.fulfill({ contentType: 'text/javascript', body: t.replace('return { cube, bad, unsure, badTiles, yellow,', `${wrong}return { cube, bad: ${bad}, unsure: ${bad > 0}, badTiles, yellow: ${wrong !== LAYER},`) }); });
+      await p.evaluate(() => localStorage.clear()); await p.reload(); await p.setInputFiles('#files', photos); await p.waitForSelector('#check:not([hidden])', { timeout: 60000 }); await p.waitForFunction(() => !document.getElementById('warn').classList.contains('clock'));
+      console.log(`yellow layer ${wrong === LAYER ? 'not ' : ''}seen, ${wrong === FLIPPED ? 'an edge flipped' : bad + ' pieces misread'}: "${await p.textContent('#warn')}"`);
+      if (await p.locator('#yes').isHidden() !== hidden) errors.push(`the button Yes, with ${bad}, ${wrong || 'nothing wrong'}`);
       if (!hidden) { await p.waitForTimeout(200); await shot('A-hard-to-read'); await p.click('#yes'); await end('hard to read, the reader went on'); }
       await p.unroute('**/src/assemble.js');
     }

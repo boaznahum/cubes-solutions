@@ -11,7 +11,7 @@ const LIGHTS = [[1, 1, 1, 1], [1.12, 1, .78, 1], [.86, 1, 1.12, 1], [.55, .55, .
       const d = x.getImageData(0, 0, c.width, c.height); for (let i = 0; i < d.data.length; i += 4) [r, g, b].forEach((m, j) => { d.data[i + j] = 255 * Math.min(1, d.data[i + j] / 255 * m) ** curve; }); x.putImageData(d, 0, 0); return c.toDataURL('image/png').split(',')[1];
     })), [1, 2, 3, 4, 5, 6].map((n, i) => ({ url: 'data:image/jpeg;base64,' + fs.readFileSync(path.join(dir, String(cube), n + '.jpg')).toString('base64'), light: LIGHTS[UNEVEN[k](i)] })));
     await p.setInputFiles('#files', files.map((f, i) => ({ name: `${i}.png`, mimeType: 'image/png', buffer: Buffer.from(f, 'base64') })));
-    await p.waitForFunction(() => document.querySelectorAll('#thumbs button').length === 6 && !/^(Reading|קורא)/.test(document.getElementById('problem').textContent), null, { timeout: 90000 }); await p.waitForTimeout(500);
+    await p.waitForFunction(() => document.querySelectorAll('#thumbs button').length === 6 && !/^(Reading|Analyzing|קוראים|בודקים)/.test(document.getElementById('problem').textContent), null, { timeout: 90000 }); await p.waitForTimeout(500);
     const says = () => p.evaluate(() => (document.getElementById('check').hidden ? document.getElementById('problem') : document.getElementById('warn')).textContent), t = await says(), name = `cube ${cube}, uneven ${k}, ${lang}`;
     ok(/\blight\b|האור/.test(t), `${name}: "${t}"`); ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${name}: nothing is too wide`); if (out) await p.screenshot({ path: path.join(out, `light-${cube}-${lang}.png`), fullPage: true });
     if (await p.locator('#check').isVisible()) {      // a square that the reader changes: then it is no longer about the photos

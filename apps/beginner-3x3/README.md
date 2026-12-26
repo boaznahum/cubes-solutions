@@ -23,6 +23,7 @@ A web page: six photos of a 3x3 in (or a scrambled or a ready cube), then it gui
 ## My cubes
 
 - **My cubes** (Boaz, 2026-12-25) is one button on the first screen, also when there is no cube yet: the last five cubes without a name, the newest first, and those with a name. Starting another cube never deletes one before that (issue 46); the newest one from photos stays also after five others. The same cube started again is not a second row. Each goes on where it was; a solved one begins again. A name keeps a cube; the pencil changes the name, the trash deletes this cube after one question (issue 43).
+- **"Save"** at "Is this your cube?" (issue 51) puts the cube in My cubes with a name, also when it is never started; ✅ on the button. A colour that is put right after that is still the same cube.
 - **A reload goes on with the cube.** The address carries it after `#` (`cube=` while guiding, `check=` at "Is this your cube?"), so it works also where the browser keeps nothing. That part of an address is not sent to the server.
 - **After a push** a browser may still hold old files (GitHub Pages: 10 minutes), and old and new ones together don't start: no button, so the cube looked forgotten. `index.html` first asks for the newest of each file, then starts the app. A new file in `src/` must be imported as `from './name.js'`, or the loader doesn't see it.
 - Kept in the browser: `beginner-3x3` (the last cube), `beginner-3x3-recent` (those without a name), `beginner-3x3-mine` (those with a name), `beginner-3x3-photos` (only read: the version before issue 46), `beginner-3x3-sound` (the voice on or off, for every cube), `beginner-3x3-lang`. A change of what is stored must still open the cubes of the version before: `test/last.cjs` has one.
@@ -85,11 +86,16 @@ NODE_PATH=$(npm root -g) node test/arrows.cjs [OUTDIR]            # the arrows c
 NODE_PATH=$(npm root -g) node build/arrows.cjs OUTDIR [NAME]      # pictures of all the arrows, as the app draws them
 NODE_PATH=$(npm root -g) node test/comments.cjs [live] [issues] [NUMBER ...]      # Boaz's comments (the GitHub issues): FIXED or OPEN, one test for each issue
 python3 test/photos.py DIR faces > FACES.json && node test/stickers.mjs FACES.json      # stickers in wrong places are announced, and no good cube is blamed; half a minute (FACES.json: about ten)
+NODE_PATH=$(npm root -g) node test/which.cjs [OUTDIR]     # photos that fit more than one cube: who taps the picture that is the same comes to their own cube; pictures of each question
+NODE_PATH=$(npm root -g) node test/early.cjs [ADDRESS] [KBIT PER SECOND]   # a tap before the app has started, on a slow connection, is done when it is there
+NODE_PATH=$(npm root -g) node test/bar_look.cjs OUTDIR            # pictures of the six buttons on each size of phone, while it talks and while it waits
+NODE_PATH=$(npm root -g) node test/look_check.cjs DIR/black/0 OUTDIR [he]   # pictures: reading the photos, the sand clock, Save
 NODE_PATH=$(npm root -g) node test/light.cjs DIR/black [OUTDIR]   # photos in very different light: a good cube that is blamed hears that the light may be the reason
-node test/ways.mjs [TRIES]                                         # changes between Beginner and Advanced: where the steps begin anew (cubes for first.cjs)
+node test/ways.mjs [TRIES] [SEED]                                  # changes between Beginner and Advanced (src/way.js): the page goes on from the cube in the hand; and where the steps begin anew (cubes for first.cjs)
+NODE_PATH=$(npm root -g) node test/ways_look.cjs OUTDIR [he]       # pictures of such a change in the middle of a row of moves
 NODE_PATH=$(npm root -g) node test/ways.cjs OUTDIR [six photos]    # pictures of the first screen, with the four ways to a cube
 NODE_PATH=$(npm root -g) node test/first.cjs [OUTDIR]             # the button back: to the start of the step, then to the step before
-NODE_PATH=$(npm root -g) node test/fast.cjs [OUTDIR]              # fast forward: the rest of a row of moves, silent, three times as fast
+NODE_PATH=$(npm root -g) node test/fast.cjs [OUTDIR]              # fast forward: silent and three times as fast to the start of the next sub-step
 NODE_PATH=$(npm root -g) node test/skip.cjs [OUTDIR]              # the button to the next of the six steps, in both ways, on five screens
 NODE_PATH=$(npm root -g) node test/sound.cjs [OUTDIR]             # the speaker at the top: off at once, the step goes on, the choice holds; the language in the middle; the camera button on phones
 NODE_PATH=$(npm root -g) node test/photo_sets.cjs DIR [live]      # the sets of photos through the whole page: the right cube, or no false one
@@ -109,10 +115,10 @@ python3 test/qa.py --photos DIR [--quick] [--done]
 
 It says which version is on the site and if it is new since the last QA (`test/qa_last.json`; `--done` writes it), runs every test above, three at a time (about 4 minutes), and looks at the site itself. `--quick`: only the site.
 
-- **DIR:** the sets of photos, below. The issues it reads by itself (`gh api`), those with the label `3x3 app`; how they work: `HOW-TO-MAKE-A-GUIDE.md`, section 1.
+- **DIR:** the sets of photos, below. The issues it reads by itself (`gh api`), those with the label `3x3-app`; how they work: `HOW-TO-MAKE-A-GUIDE.md`, section 1.
 - **A new issue needs a test:** `NO TEST` says so, and `CHANGED` when its title changed. Add it to `TESTS` in `test/comments.cjs`, by its number. Before you trust it, see it say OPEN on the app of today and FIXED on a copy where you made the change in a crude way.
-- `NO STATUS`: an open issue must have exactly one of `not started`, `in work`, `blocked`, `live: please check`. The tests look at the app as a new phone at the normal address: what is hidden is not live.
-- `TO MARK`: fixed on the site: give it the label `live: please check`. `NOT TRUE`: it has that label, or is closed, and it isn't fixed. `READ`: Boaz wrote last.
+- `NO STATUS`: an open issue must have exactly one of `todo`, `working`, `blocked`, `live-check`. The tests look at the app as a new phone at the normal address: what is hidden is not live.
+- `TO MARK`: fixed on the site: give it the label `live-check`. `NOT TRUE`: it has that label, or is closed, and it isn't fixed. `READ`: Boaz wrote last.
 
 ## When the guide changes
 

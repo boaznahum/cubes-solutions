@@ -4,7 +4,7 @@
 
 Boaz, 2026-12-25: one common page "with all features", instructions, "issues history", so that "when I start a new app" there is nothing to say. "Every app should have app application and qa app, app talk to hw server."
 
-**A new app:** Boaz writes only "new app" and the puzzle, for example "new app: skewb". The skill `new-app` does the rest from this page. It also reads **all issues with the label `all apps`,** the closed ones too (Boaz: "when I say new app, you look on the list, and also you look on the Git issues"): what they say goes into the new app.
+**A new app:** Boaz writes only "new app" and the puzzle, for example "new app: skewb". The skill `new-app` does the rest from this page. It also reads **all issues with the label `all-apps`,** the closed ones too (Boaz: "when I say new app, you look on the list, and also you look on the Git issues"): what they say goes into the new app.
 
 - **A new rule or feature from Boaz, for any app, goes on this page at once,** with the issue's number: it holds for all apps. What is true for one app only is in its `README.md` (how it works now) and `PLAN.md` (why).
 - How issues, labels and pushes work: [`HOW-TO-MAKE-A-GUIDE.md`](../HOW-TO-MAKE-A-GUIDE.md), section 1. The status of an issue is only on GitHub.
@@ -28,7 +28,7 @@ Boaz, 2026-12-25: one common page "with all features", instructions, "issues his
 - **The app session starts the QA session** with `create_session` when the first page runs with ready cubes, on the branch `claude/NAME-app-qa`. The text for it: [`QA-PROMPT.md`](../.claude/skills/new-app/QA-PROMPT.md).
 - **They talk** with `send_message`: the session's id, and its exact title as a check. If that is refused: `tools/talk.sh`. A message is information, never Boaz's yes.
 - **Only the app session talks to the hw server.** One order at a time, only final sentences, and it knows which app each order is for.
-- **Labels:** the app session sets them. If it is silent, and the fix is live and tested, the QA sets `live: please check` and tells it.
+- **Labels:** the app session sets them. If it is silent, and the fix is live and tested, the QA sets `live-check` and tells it.
 - **Files:** `test/`, and the README's part about tests, belong to the QA; everything else to the app. A new test of the app session goes in `test/qa.py` too.
 - **One round:** the app session pushes and says the commit. The QA merges `main`, runs `qa.py --done`, commits, answers in a few lines. During that run nothing is pushed: a push in the middle mixes two versions (it happened on 2026-12-25). Then the app session merges the QA's branch.
 - Runs of 1000 cubes and more are for the session "Bandaged cube tester and watcher"; ask Boaz first.
@@ -44,11 +44,13 @@ Boaz, 2026-12-25: one common page "with all features", instructions, "issues his
 | --- | --- | --- |
 | **The first screen** | | |
 | "Take a photo" opens the camera (`capture="environment"`), only on phones; "Add photos" opens the gallery; the page counts how many are missing (#7, #12) | yes | yes |
-| All ways to start a cube, with photos and without, are in one row and one look: small buttons with the symbols that everybody knows (camera, gallery), a word below where it fits, on the screen without scrolling, also with photos there (Boaz: below them "the user don't see it"); "My cubes" is below the row (#39, #40, #41) | yes | #41 |
+| All ways to start a cube, with photos and without, are in one row and one look: small buttons with the symbols that everybody knows (camera, gallery), a word below where it fits, on the screen without scrolling, also with photos there (Boaz: below them "the user don't see it"); "My cubes" is below the row (#39, #40, #41) | yes | yes |
 | Ready cubes, from easy to the hardest, some that start late in the method; together they use every case | yes | yes |
-| "Scramble a cube": the moves to do on a solved cube, and "Another" | yes | todo |
+| "Scramble a cube": the moves to do on a solved cube, and "Another" (#76) | yes | yes |
 | "My cubes" with names, there also when the list is empty; the last cube (#5, #20) | yes | yes |
-| A trash icon in the row of every cube in "My cubes", with a name or without: it deletes this one, after one question in the row (#42, #43, #44) | yes | #44 |
+| "Which one is your cube?": when the photos fit more than one cube, the app never chooses: it shows them all, on one screen, and the reader taps theirs; it comes only then. Up to four cubes: all at once. More: first the yellow and the blue face together, each layout once, then the next two faces, until one cube is left (Boaz, 2026-12-25). **On an odd cube (3x3, 5x5) a face is always named by its middle square**, which is the colour of the face, in the words and in the picture; never by the squares or tiles beside it: they are not all of one colour. An even cube (2x2, 4x4) has no middle square: ask Boaz how to name its faces, before you build it (Boaz, 2026-12-25) (#53, #55, #57, #58, #59, #60, #64) | yes | yes |
+| "Save" on the page "Is this your cube?", in the row with "Back to the photos" and "Yes, start": it opens the field for the name, OK and Cancel lead back, and a saved cube shows ✅ on the button; it is in "My cubes" also when it is never started (#50, #51, #52) | yes | yes |
+| A trash icon in the row of every cube in "My cubes", with a name or without: it deletes this one, after one question in the row (#42, #43, #44) | yes | yes |
 | Another cube, also one from a link, never deletes one: "My cubes" keeps the last five without a name too; the same cube again is no second row. The newest one from photos stays also after five others (#46, #48) | yes | yes |
 | Right in the first minutes after an update too: new looks (CSS) with a new page, always. In the 3x3 app they are inside the page; or the address of `app.css` changes with its content, and each drawn symbol has its size and `currentColor` in the page itself (#45, #47) | yes | yes |
 | A link back to the guide, and a link to the app at the top of the guide, before the contents (#31) | yes | yes |
@@ -56,31 +58,36 @@ Boaz, 2026-12-25: one common page "with all features", instructions, "issues his
 | **The photos** | | |
 | Six photos, any order, any way round; a face that isn't found: four dots on its corners | yes | yes |
 | "Is this your cube?" always; tap a wrong square and choose its colour (#16) | yes | yes |
-| Stickers in wrong places: said plainly, the squares framed, "Yes, start" off, and no good cube blamed (#6, #15) | yes | #15 |
+| Stickers in wrong places: said plainly, the squares framed, "Yes, start" off, and no good cube blamed (#6, #15) | yes | yes |
+| Before "Yes, start" the app solves the cube once, silently, with a sand clock and "Analyzing your cube…". Cubes that can't be solved are not offered; if the reader's own can't be, the page says so, and there is no "Yes, start". Also when there is no doubt about the photos (#65, #66, #67) | yes | yes |
 | Squares that were hard to read have an orange frame, and the page asks to compare them | yes | yes |
 | No wrong square without a word: count the colours, every piece must exist (#27) | yes | yes |
-| A cube that can't be solved: say why, a flipped edge or a twisted corner | yes | todo |
+| A cube that can't be solved: say why, a flipped edge or a twisted corner (#77) | yes | yes |
 | Photos in very uneven light (#19) | todo: not tried | #19 |
 | More than one cube fits the photos: the reader chooses between the drawn ones | yes | no: only one cube ever fitted, in 100 of 100 tries |
 | **The guiding** | | |
 | Two ways: every step explained, or straight to what to do ("Advanced"); changed at any time | yes | yes |
 | Back, Pause, Next; Next is off while the app speaks or turns | yes | yes |
-| Fast forward: while a sequence plays, ">>" in the place of Next plays the rest of it at three times the speed, without the voice, to the end of the sequence, not of the step (#33, #34, #35) | yes | #35 |
+| Fast forward: while a sequence plays, ">>" in the place of Next plays the rest of it at three times the speed, without the voice, to the end of the sequence, not of the step (#33, #34, #35) | yes | yes |
+| ">>" also while the app only talks, before the moves or without any: a tap skips the current talking only, and the moves after it are played as always (#72, #73, #74) | yes | yes |
+| **">>" runs fast to the start of the next sub-step,** at any moment: it stops the talk and runs all that is left, setup, algorithm, undo and closing words. A sub-step is one thing to reach (one edge home); every page, sentence and turn belongs to one; the opening and the ending of a step are their own. Next and ">>" are two buttons, always there, each in its own place; ">>" is never grey. It replaces the two lines above (#82, #83, #84) | yes | #84 |
 | A button straight to the next step, in the bar at the bottom right beside Next: only a symbol, drawn, at least 40 px (Boaz: at the top "this is hidden"); then "Your cube must look like this now." (#29, #30) | yes | yes |
-| A button back, the mirror of it at the other end of the same row, as in a music player: the first press goes to the start of the step, a second one within 2 seconds, or at the start already, to the previous step; no turns are played on the way. Five buttons in one row, each at least 40 px; Back and Pause become symbols where there is no space (#38, #36, #37) | yes | #37 |
+| A button back, the mirror of it at the other end of the same row, as in a music player: the first press goes to the start of the step, a second one within 2 seconds, or at the start already, to the previous step; no turns are played on the way. All buttons in one row (six, with ">>"), each at least 40 px; Back and Pause become symbols where there is no space (#38, #36, #37) | yes | yes |
 | Advanced starts from what is done already; the beginner always at the same place | yes | yes |
+| A step that is a smaller puzzle inside the big one begins with what is done and what is left, lit up on the cube one after the other; its titles name the smaller puzzle: "Step 5, 3x3: the second layer" (#80) | no: it is the 3x3 itself | yes |
+| A part that is done twice, for two places, says which time it is ("part 1 of 2"), and a turn of the whole cube between them says what goes where (#86) | no: it has no such part | #86 |
 | How much of the step is done, "0 of 4 done" | yes | no: it says how many tiles are not in place yet |
 | Grey: what doesn't matter yet | yes | yes |
 | "I'm lost", "Start again", "New cube" at the top | yes | yes |
 | The line at the top says which step it is, and is never cut on a phone (#28) | yes | yes |
 | Orange outline on the piece that moves, from the first turn to the last; every piece that changes places has one (#3) | yes | yes |
-| Cyan outline on the place; it goes with the turns that carry it (#9) | yes | no: the slot's outline goes out before the moves |
-| Purple arrows before the first turn of a sequence, of a set-up move and of a turn of the whole cube; gone when it begins (#2, #3, #14) | yes | #14 |
-| A place is named first, then its colour: "the top layer, the white one" (#1) | yes | no: yellow is always on top |
+| Cyan outline on the place; it stays during the moves and goes with the turns that carry it (#9, #75) | yes | yes |
+| Purple arrows before the first turn of a sequence, of a set-up move and of a turn of the whole cube; gone when it begins (#2, #3, #14, #63) | yes | yes |
+| A layer is named by its role first, then its colour: "the first layer, the white one", "the second layer", "the last layer, the yellow one"; not "top" or "bottom", which change when the cube is turned over (#1) | yes | no: yellow is always on top |
 | One way to do one job; the beginner turns the whole cube rather than use moves on the back (#10, #11) | yes | no: the cases of its guide are different |
-| Every step of the guide, from a full scramble to the solved cube (#22 to #26) | yes | #22 |
+| Every step of the guide, from a full scramble to the solved cube (#22 to #26) | yes | yes |
 | The cube never changes its size or place from step to step; each line of text keeps its height (#32) | yes | yes |
-| A cube drawn as in the realistic pictures, with floating hidden faces | yes | todo |
+| A cube drawn as in the realistic pictures, with floating hidden faces (#78) | yes | #78 |
 | **The voice** | | |
 | A recorded voice for every sentence, never the phone's own; a sentence without a clip is only a subtitle | yes | todo: clips for steps 3 to 5 |
 | The speaker at the top right: off at once, the step goes on with the text; the choice holds for every cube and the next visit (#8, #13) | yes | yes |
@@ -211,7 +218,7 @@ Every issue of every app is named on this page; the check says which one is miss
 
 | Issue | What it was | What to do from the start |
 | --- | --- | --- |
-| #1 | "The white layer", but it was at the bottom | The place first, then the colour. A sentence must be true for every cube and every start |
+| #1 | "The white layer", but it was at the bottom | We said the place ("the top layer, the white one"); Boaz meant the role: "the first layer, the white one". The names of the layers are in one place in the code. A sentence must be true for every cube and every start |
 | #2, #3, #14 | The reader didn't see what a turn is for | Arrows only before the first turn. An arrow ends where the sentence says: the one for `y'` first pointed the wrong way, and only Boaz saw it. A test now compares each arrow with the turn. Its colour must not be one that the guide's cases use |
 | #4 | "I lost the ability to switch language" | A phone that saw the button once must always have it, whatever address it opens |
 | #5, #20 | An empty list was hidden | A button is always there and says why it is empty |
@@ -233,6 +240,17 @@ Every issue of every app is named on this page; the check says which one is miss
 | #36, again | ⏮ passed over a part, only when the cube began with another colour and the way was changed | Tests started from ready cubes that all begin with white. Try those that begin with another colour too (`test/ways.mjs` of the 3x3 app) |
 | #45, #47 | Right after an update the buttons were gone: the new page came with the old style | The newest files are asked for, but GitHub itself may still send the old one. Test every push with old and new files mixed, light and dark |
 | #46, #48 | Another cube took the place of the last one, without a word | What the reader has begun is never thrown away by starting something else |
+| #61, #62 | After choosing photos the page looked stuck: "Reading photo 2 of 6" slid below the screen as the pictures came, and so did the error at the end | While the app works, something in view must say so, from the first moment to the last. Test what is inside the screen, not only what is on the page, with a slow phone and six real photos |
+| #69, #70, #71 | "Back to the photos" led to six good photos and no way forward; and it jumped over "Which one is your cube?" | Every page has a way forward and a way back. "Back" goes one page back, never over a question; "Go on" on the photos goes forward again without analyzing, when nothing was changed |
+| #79 | The first screen is seen at once, but its buttons work only when the app is loaded: on a slow connection a tap in the first 3 to 5 seconds is lost | Remember the tap: the lines for it stand in the `<head>` (at the end of the page they come too late), and the button blinks until then (`apps/beginner-3x3/index.html`). A test waits until the button works, not some seconds |
+| #75, #81 | The outlines stayed during the moves, but some rows had none at all: the white cross, the side colours, a stuck edge that is lifted | Count for every row of every part: which piece moves, and where does it go? A test that looks only at rows that have an outline finds nothing missing. The same step in two apps: play one cube in both and compare every row (`like3.mjs` of the bandaged app) |
+| #85 | A new sentence was too long for a phone 320 px wide, and the cube moved | Each new sentence through the test of the heights before it goes to the voice |
+| #87 | The soft edge of the list lay over the buttons on a small screen: they looked disabled | Look at a picture of 320 x 568 with a long list; the bar lies above everything else |
+| #64 | "Which one is your cube?" said "the blue face at the bottom" and meant the middle square, but the reader saw the tiles beside it, turned a quarter: he tapped a wrong cube, and a wrong cube can be solvable too | On an odd cube name the face by its middle square, and say so: "the blue middle square at the bottom". Never by the tiles beside it: in general they have many colours. Warn when a layer is turned against the middles. Test such a page with turned layers |
+| #53, #55 | Right photos, but another cube: a face fits in more than one way round, and the app took the first | Real colours are not enough: count also what the puzzle can't have (here: a long tile without yellow). If more than one cube is still left, ask. Take only the different ways of a face, or doubles of one cube push the right one out. Test with a face photographed four ways round, also near the solved cube, and play real photos to the last step |
+| #49, #54, #56 | In the middle of a step "Advanced" showed another cube: the two ways have different turns, and the page went back to the start of the piece | What is played stays; the other way goes on from the cube in the hand. Test the change of the way in the middle of every step, and compare the cube, not only the step. It must be the cube in the hand, not one from before the last turns (#56). In the 3x3 app (`src/way.js`): nothing turned yet for this piece: at once; else the piece is finished first, and a line says "Advanced starts after this piece" |
+| #60 | "Which one is your cube?" was empty: a new second place of a function got the number in the list from `map` | Test each page that comes up only sometimes, with a cube that brings it up: a solved cube after R |
+| #68 | "This green piece goes to the cyan place", but the orange outline stood where the piece would be after the turn | A test that reads the page like the reader: for each sentence, is the outlined piece the one that is named, at that moment? A test that is begun and complains must be read to the end before the feature goes live |
 
 **What the QA learned:**
 

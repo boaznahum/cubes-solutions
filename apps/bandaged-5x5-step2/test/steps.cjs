@@ -1,4 +1,4 @@
-// PART=1: every ready cube step by step; PART=2: the rest; without it all, more than two minutes.
+// PART=1: every ready cube step by step; PART=2: advanced; PART=3: reloads, "I'm lost" and the screens; without it all, more than two minutes.
 // Every ready cube through the page to its end, in both ways: is the goal of the last step reached? And in the steps after step 2: "I'm lost", a reload, and small screens.
 //   NODE_PATH=$(npm root -g) node test/steps.cjs [live] [OUTDIR]      OUTDIR: for pictures of the small screens
 const { devices } = require('playwright'), path = require('path'), { open, ready, next, kept, toTheEnd, done } = require('./site.cjs'), args = process.argv.slice(2), live = args.includes('live'), out = args.find(a => a !== 'live');
@@ -24,7 +24,7 @@ const SCREENS = { 'iPhone 13': devices['iPhone 13'], 'iPhone SE': { ...devices['
     }
     return p;
   }]);
-  const part = +process.env.PART || 0; if (part) jobs.splice(0, jobs.length, ...jobs.filter(([name], i) => (i < 2 * bank.length && i % 2 === 0) === (part === 1)));
+  const part = +process.env.PART || 0; if (part) jobs.splice(0, jobs.length, ...jobs.filter(([name], i) => (i >= 2 * bank.length ? 3 : i % 2 + 1) === part));
   await Promise.all([0, 1, 2, 3].map(async () => { for (let j; (j = jobs.shift());) try { const p = await j[1](); if (p.errors.length) wrong(`${j[0]}: ${p.errors.join('; ')}`); await p.context().close(); } catch (e) { wrong(`${j[0]}: ${e.message.split('\n')[0]}`); } }));
   await site.close(); console.log(`${bank.length} ready cubes, step by step (${steps.learn || 'not here:'} screens) and advanced (${steps.quick || 'not here'}); reload and "I'm lost" in ${later.length} of them; ${Object.keys(SCREENS).length} screens: ${bad ? 'WRONG' : 'all right'}`); process.exit(bad ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(2); });

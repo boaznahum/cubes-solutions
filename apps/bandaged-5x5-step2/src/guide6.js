@@ -77,25 +77,25 @@ export function pale6(cube, id, pale, tiles) {
 }
 
 /** The steps of step 6. ctx: as for part() in guide34.js. True when the cube is solved. */
-export function part6({ cube, step: add, next, way, later, known }) {
-  const S = SAY6, slow = way === 'learn', rules = later[6], colour = id => cube.colours[id], centre = f => cube.colours[f + '33'];
+export function part6({ cube, step: add, next, slow, later, known }) {
+  const S = SAY6, rules = later[6], colour = id => cube.colours[id], centre = f => cube.colours[f + '33'];
   const orange = ids => ids.map(place => ({ place, colour: 'orange' })), cyan = ids => ids.map(place => ({ place, colour: 'cyan' })), ride = (marks, moves) => marks.map(m => ({ ...m, place: after(m.place, moves) }));
-  const why = (...l) => (slow ? l.flat().filter(Boolean) : []), once = t => { if (!t || known.has(t)) return []; known.add(t); return why(t); }, legend = { text: 'Orange: the piece. Cyan: where it goes.' };
+  const why = (...l) => (slow() ? l.flat().filter(Boolean) : []), once = t => { if (!t || known.has(t)) return []; known.add(t); return why(t); }, legend = { text: 'Orange: the piece. Cyan: where it goes.' };
   const back = (id, side) => after(id, TURN('y', (4 - (side || 0)) % 4)), road = (at, to) => [...(to ? cyan([to]) : []), ...orange([at])];
   let part = null, pale = 'side', rounds = 0;
   const step = s => add({ part: 6, pale, ...s, place: { part: 6, stage: part, ...s.place } });
   const whole = (moves, marks) => moves.map(move => ({ move, say: SAY_Y[move], along: marks }));
   /** Turns of the whole cube, or of the white layer. words: why. */
-  const turn = (words, moves, marks, more = {}) => step({ title: `Turn ${moves.join(' ')}`, acts: [...words, ...moves.map(move => ({ move, say: move[0] === 'y' ? SAY_Y[move] : words.length ? `${move}.` : S.turnU[move], along: marks }))], before: marks, marks: ride(marks, moves), wait: slow, ...more });
+  const turn = (words, moves, marks, more = {}) => step({ title: `Turn ${moves.join(' ')}`, acts: [...words, ...moves.map(move => ({ move, say: move[0] === 'y' ? SAY_Y[move] : words.length ? `${move}.` : S.turnU[move], along: marks }))], before: marks, marks: ride(marks, moves), wait: slow(), ...more });
   /** The moves of a case, one part after the other. words[k]: before its part k. A row that comes for the first time: one move at a time. */
   function play(id, parts, words, marks, tail = [], more = {}) {
     parts.forEach((moves, k) => {
-      const row = moves.join(' '), last = k === parts.length - 1, fresh = slow && moves.length > 1 && !known.has(row), at = moves.reduce((l, m) => [...l, ride(l[l.length - 1], [m])], [marks]), done = last ? tail : [];
+      const row = moves.join(' '), last = k === parts.length - 1, fresh = slow() && moves.length > 1 && !known.has(row), at = moves.reduce((l, m) => [...l, ride(l[l.length - 1], [m])], [marks]), done = last ? tail : [];
       const notes = [...(moves.some(m => /^[fbrlu]/.test(m)) ? once(S.little) : []), ...moves.flatMap(m => once(S.slice[m[0]]))], say = [...(words[k] || []), ...notes];
       const base = { big: true, place: { id }, sequence: moves, lines: parts.length > 1 ? [{ text: `Part ${k + 1} of ${parts.length}` }] : more.lines || [], more: k > 0 }, go = (m, i) => ({ move: m, say: `${m}.`, along: at[i] });
       known.add(row);
       if (fresh) moves.forEach((m, i) => step({ ...base, title: m, at: i, acts: [...(i ? [] : [...say, ...(more.start === false ? [] : ['Now do the moves.'])]), go(m, i), ...(i === moves.length - 1 ? done : [])], before: at[i], marks: at[i + 1] }));
-      else step({ ...base, title: row, together: true, acts: [...say, ...moves.map(go), ...done], before: at[0], marks: at[moves.length], wait: slow || last });
+      else step({ ...base, title: row, together: true, acts: [...say, ...moves.map(go), ...done], before: at[0], marks: at[moves.length], wait: slow() || last });
       marks = at[moves.length];
     });
   }
@@ -111,7 +111,7 @@ export function part6({ cube, step: add, next, way, later, known }) {
     if (hit.part !== part) {
       part = hit.part; pale = part === 'centres' ? null : part; next();
       const again = known.has(part), here = { side: SIDE.filter(id => [id, other(id)].every(x => colour(x) === centre(x[0]))), white: WHITE.flatMap(p => p.split(' ').slice(0, 1)).filter(id => [id, other(id)].every(x => colour(x) === centre(x[0]))), centres: [] }[part];
-      step({ title: NAME[part], acts: again ? [S.again6[part]] : [S.part6[part], ...why(S.goal6[part], part === 'white' && S.store, S.more6[part])], marks: orange([]), lines: here.length ? [{ ok: true, text: `${COUNT[here.length]} of ${part === 'side' ? 'four' : 'eight'} in place already` }] : [], wait: slow });
+      step({ title: NAME[part], acts: again ? [S.again6[part]] : [S.part6[part], ...why(S.goal6[part], part === 'white' && S.store, S.more6[part])], marks: orange([]), lines: here.length ? [{ ok: true, text: `${COUNT[here.length]} of ${part === 'side' ? 'four' : 'eight'} in place already` }] : [], wait: slow() });
       known.add(part); last = {};
     }
     ({ side, white, centres })[part](hit, last, mine);
@@ -127,8 +127,8 @@ export function part6({ cube, step: add, next, way, later, known }) {
     }
     const c = colour(at), f = sides.find(x => centre(x) === c), top = colour(other(at)), right = sides[(sides.indexOf(f) + 1) % 4], to = f + (centre(right) === top ? '25' : '21'), marks = road(at, to);
     if (hit.piece !== mine) { next(); rounds++; step({ title: `The ${NAMES[c]}-${NAMES[top]} half`, acts: [...once(S.seekHalf), { say: S.half(NAMES[c], NAMES[top]), marks, rest: true }], marks, lines: [legend], wait: false }); }
-    if (hit.do === 'set') return turn(why(S.above6), hit.moves, marks, { lines: [legend], wait: slow && rounds < 3, marks: [...cyan([to]), ...orange([after(at, hit.moves)])], acts: [...why(S.above6), ...hit.moves.map(move => ({ move, say: slow ? `${move}.` : S.turnU[move], along: orange([at]) }))] });
-    if (hit.do === 'hold') return turn(why(S.front6), hit.moves, marks, { lines: [legend], wait: slow && rounds < 3 });
+    if (hit.do === 'set') return turn(why(S.above6), hit.moves, marks, { lines: [legend], wait: slow() && rounds < 3, marks: [...cyan([to]), ...orange([after(at, hit.moves)])], acts: [...why(S.above6), ...hit.moves.map(move => ({ move, say: slow() ? `${move}.` : S.turnU[move], along: orange([at]) }))] });
+    if (hit.do === 'hold') return turn(why(S.front6), hit.moves, marks, { lines: [legend], wait: slow() && rounds < 3 });
     return play(hit.case.id, [hit.case.moves.split(' ')], [why(S.goes6[hit.to])], orange([hit.at]), why(SAY5.home));
   }
 
@@ -144,7 +144,7 @@ export function part6({ cube, step: add, next, way, later, known }) {
       if (out) words.push(hit.last ? S.four : S.empty6);
       else { const c = [at, other(at)].map(colour).find(x => x !== 'W'); step({ title: `The white-${NAMES[c]} half`, acts: [{ say: S.half('white', NAMES[c]), marks, rest: true }], marks, lines: [legend], wait: false }); }
     }
-    if (hit.do === 'hold') return turn([...words, ...(out ? [] : why(hit.last ? S.goodBack : S.inBack))], hit.moves, marks, { lines: out ? [] : [legend], wait: slow });
+    if (hit.do === 'hold') return turn([...words, ...(out ? [] : why(hit.last ? S.goodBack : S.inBack))], hit.moves, marks, { lines: out ? [] : [legend], wait: slow() });
     if (out && !hit.last) words.push(...why(S.push));
     if (!out) words.push(...why(S.from[other(hit.at)[0]], S.way6[colour(hit.at) === 'W' ? 'U' : 'side']));
     const l = hit.case.moves.split(' '), parts = hit.last ? [l.slice(0, 3), l.slice(3, -3), l.slice(-3)] : [l];
@@ -157,20 +157,20 @@ export function part6({ cube, step: add, next, way, later, known }) {
     if (hit.face !== mine) {
       next();
       const f = sides.find(x => centre(x) === hit.face), wrong = SPOTS.map(k => f + k).filter(id => colour(id) !== hit.face), marks = cyan(wrong), hold = hit.do === 'hold' && !hit.fetch ? hit.moves : [];
-      step({ title: `The ${name} face`, acts: [S.face6(name), ...whole(hold, []), { say: S.missing(wrong.length), marks: ride(marks, hold), rest: true }], marks: ride(marks, hold), wait: slow });
+      step({ title: `The ${name} face`, acts: [S.face6(name), ...whole(hold, []), { say: S.missing(wrong.length), marks: ride(marks, hold), rest: true }], marks: ride(marks, hold), wait: slow() });
       if (hold.length) return;
     }
     if (hit.do === 'hold' && !hit.fetch) return turn([S.back6(name)], hit.moves, [], { wait: false });
-    const at = back(hit.at, hit.side);
+    const at = hit.do === 'set' ? after(hit.at, [hit.moves[0], hit.moves[0], hit.moves[0]]) : back(hit.at, hit.side);      // the solution names the place after U; three times more is one back: where the piece is now
     if (hit.fetch) {
       const words = last.fetch ? [] : [S.noneTop(name), { say: S.elsewhere, marks: orange([at]), rest: true }];
       if (words.length) next();
-      if (hit.do === 'hold') return turn(words, hit.moves, orange([at]), { title: 'None on top', acts: [...words, ...whole(hit.moves, orange([at]))], before: [], wait: slow });
+      if (hit.do === 'hold') return turn(words, hit.moves, orange([at]), { title: 'None on top', acts: [...words, ...whole(hit.moves, orange([at]))], before: [], wait: slow() });
       return play(hit.case.id, [hit.case.moves.split(' ')], [[...words, ...why(S.up6)]], orange([hit.at]));
     }
     const marks = road(at, hit.to), row = hit.case.moves, told = known.has(row), words = { say: S.piece6(name), marks };
     if (last.do !== 'set') next();
-    if (hit.do === 'set') return step({ title: `Turn ${hit.moves.join(' ')}`, acts: [words, ...why(!told && S.bring6), ...hit.moves.map(move => ({ move, say: slow && !told ? `${move}.` : S.turnU[move], along: orange([at]) })), ...once(S.topLater)], marks: [...cyan([hit.to]), ...orange([after(at, hit.moves)])], lines: [legend], wait: slow && !told });
+    if (hit.do === 'set') return step({ title: `Turn ${hit.moves.join(' ')}`, acts: [words, ...why(!told && S.bring6), ...hit.moves.map(move => ({ move, say: slow() && !told ? `${move}.` : S.turnU[move], along: orange([at]) })), ...once(S.topLater)], marks: [...cyan([hit.to]), ...orange([after(at, hit.moves)])], lines: [legend], wait: slow() && !told });
     if (last.do !== 'set') step({ title: `The ${name} face`, acts: [words], marks, lines: [legend], wait: false });
     play(hit.case.id, [row.split(' ')], [[]], orange([hit.at]), told ? [] : why(SAY5.home));
   }

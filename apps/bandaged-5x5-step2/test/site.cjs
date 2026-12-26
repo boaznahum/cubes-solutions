@@ -19,6 +19,7 @@ exports.open = async address => {
     const p = await (await b.newContext(look)).newPage(); p.errors = []; p.on('pageerror', e => p.errors.push(e.message)); p.on('response', r => { if (r.status() >= 400) p.errors.push(`${r.status()} ${r.url()}`); });
     if (clip) { const body = silence(clip); await p.route(/\.m4a$/, r => r.fulfill({ contentType: 'audio/wav', body })); }
     // played: the clips that were asked for; media: the one player
+    if (process.env.PLAIN) await p.addInitScript(() => { const get = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (kind, ...more) { return /webgl/.test(kind) ? null : get.call(this, kind, ...more); }; });      // PLAIN=1: the flat drawing (src/plain.js), much faster on a computer without a graphics card
     await p.addInitScript(() => { window.played = []; const play = HTMLMediaElement.prototype.play; HTMLMediaElement.prototype.play = function () { window.media = this; if (/m4a$/.test(this.src)) window.played.push(this.src); return play.call(this); }; });
     await p.goto(url + query); await started(p); return p;
   };
@@ -65,7 +66,7 @@ exports.toTheEnd = async (p, way = 'quick') => {
   if (way) await p.click(`[data-way=${way}]`);
   return p.evaluate(async key => {
     const $ = id => document.getElementById(id), keep = () => JSON.parse(localStorage.getItem(key)), t0 = performance.now(); let still = 0;
-    while (performance.now() - t0 < 60000) {
+    while (performance.now() - t0 < 240000) {      // (without a graphics card each picture takes a while)
       const was = keep().at; if (!$('next').disabled) $('next').click(); else if (/^(Pause|השהיה|עצירה|הפסקה)/.test($('pause').textContent) && !$('pause').disabled) $('pause').click();
       await new Promise(r => setTimeout(r, 5)); still = keep().at === was ? still + 1 : 0; if (still > 60) break;
     }
@@ -82,9 +83,14 @@ exports.done = c => {
 /** Adds the photos; what the page says then, and whether it lets the reader start. */
 exports.shown = async (p, photos) => {
   await p.setInputFiles('#files', photos); await exports.readAll(p, 6);
-  return p.evaluate(() => { const at = ['photos', 'check'].map(x => document.getElementById(x)).find(x => x && !x.hidden) || document.querySelector('main'), yes = document.getElementById('yes'); return { screen: at.id, text: at.innerText.replace(/\s+/g, ' '), says: [...document.querySelectorAll('[role=alert]')].map(x => (x.offsetParent ? x.textContent : '')).join(' ').trim(), start: at.id === 'check' && !yes.hidden && !yes.disabled }; });
+  return p.evaluate(() => { const at = ['photos', 'which', 'check'].map(x => document.getElementById(x)).find(x => x && !x.hidden) || document.querySelector('main'), yes = document.getElementById('yes'); return { screen: at.id, text: at.innerText.replace(/\s+/g, ' '), says: [...document.querySelectorAll('[role=alert]')].map(x => (x.offsetParent ? x.textContent : '')).join(' ').trim(), start: at.id === 'check' && !yes.hidden && !yes.disabled }; });
 };
 /** Waits until n photos are read. */
-exports.readAll = async (p, n) => { await p.waitForFunction(n => document.querySelectorAll('#thumbs button').length === n && !/^Reading/.test(document.getElementById('problem').textContent), n, { timeout: 90000 }); await p.waitForTimeout(400); };
+exports.readAll = async (p, n) => { await p.waitForFunction(n => document.querySelectorAll('#thumbs button').length === n && !document.getElementById('problem').classList.contains('busy') && !/^Reading/.test(document.getElementById('problem').textContent) && !document.getElementById('warn').classList.contains('clock'), n, { timeout: 90000 }); await p.waitForTimeout(400); };
 /** "Yes, start": the cube that the page goes on with. {colours, tiles: the 8 long tiles of step 2} */
 exports.taken = async p => { await p.click('#yes'); await p.waitForSelector('#guide:not([hidden])'); return exports.kept(p); };
+/** Where square id is on "Is this your cube?" (from the left top corner of the canvas), by the drawing's own geometry; and a tap on it. */
+const spot = (p, id) => p.evaluate(async id => { const load = f => import(new URL('src/' + f, location.href.split(/[?#]/)[0]).href), { Drawing } = await load('draw.js'), { PLACE, SPIN } = await load('cube.js'), e = document.getElementById('checkCube'), d = new Drawing(e); d.size(); const f = { L: [-4.6, 0, 0], B: [0, 0, -4.6], D: [0, -4.6, 0] }[id[0]] || [0, 0, 0], [x, y] = d.at(PLACE[id].map((v, i) => v + SPIN[id][i] * .5 + f[i])); return { x: x * e.clientWidth / e.width, y: y * e.clientWidth / e.width }; }, id);
+exports.tap = async (p, id) => p.click('#checkCube', { position: await spot(p, id) });
+/** What "Is this your cube?" says, after the sand clock (#67). */
+exports.warned = async p => { await p.waitForFunction(() => !document.getElementById('warn').classList.contains('clock')); return p.textContent('#warn'); };

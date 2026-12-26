@@ -11,22 +11,24 @@ const NUMBER = ['no', 'one', 'two', 'three', 'four'], Big = t => t[0].toUpperCas
 const list = l => (l.length > 2 ? `${l.slice(0, -1).join(', ')} and ${l[l.length - 1]}` : l.join(' and '));
 const kind = piece => (piece.length === 3 ? 'corner' : 'edge');
 /** The guide's steps as the reader counts them (4a and 4b are both step 4), and their place in the guide's page. */
-export const STAGES = { cross: [1, 'White cross', 'cross'], corners: [2, 'White corners', 'corners'], middle: [3, 'Middle layer', 'middle'], up: [4, 'Yellow cross', 'yellow-cross'], sides: [4, 'Yellow cross', 'yellow-cross'], places: [5, 'Corners to their places', 'corner-places'], twist: [6, 'Turn the corners', 'twist'] };
+export const STAGES = { cross: [1, 'White cross', 'cross'], corners: [2, 'White corners', 'corners'], middle: [3, 'Second layer', 'middle'], up: [4, 'Yellow cross', 'yellow-cross'], sides: [4, 'Yellow cross', 'yellow-cross'], places: [5, 'Corners to their places', 'corner-places'], twist: [6, 'Turn the corners', 'twist'] };
 
+/** The names of the layers, here and nowhere else (Boaz, issue 1): the role first, then the colour. Not "top" or "bottom": that changes when the cube is turned over. */
+const FIRST = 'first layer, the white one,', SECOND = 'second layer', LAST = 'last layer, the yellow one', TWO = 'first two layers';
 // Every sentence is one of a limited number, so that each can be a sound file (build/voice_list.mjs lists them all).
 export const SAY = {
   cube: { photos: 'This is your cube.', bank: 'This is the cube you chose.', scramble: 'This is the scrambled cube.' },
   facing: (up, front) => `The ${up} face is on top, the ${front} face is in front.`,
-  from: { layer: 'The bottom layer, the white one, is done already. We start from it.', cross: 'The cross on top, the white one, is done already. We start from it.' },      // only Advanced: what is done, in any colour
+  from: { layer: `The ${FIRST} is done already. We start from it.`, cross: `The cross of the ${FIRST} is done already. We start from it.` },      // only Advanced: what is done, in any colour
   plan: 'We solve it in six steps, layer by layer.',
   start: 'Press Next to start.',
   ready: 'This cube is solved already.',
   // a step begins
-  step: { cross: 'Step 1: the white cross.', corners: 'Step 2: the white corners.', middle: 'Step 3: the middle layer.', up: 'Step 4: the yellow cross.', sides: 'Now the side colours of the yellow cross.', places: 'Step 5: the yellow corners go to their places.', twist: 'Step 6: turn the yellow corners.' },
-  goal: { cross: 'The goal: a white cross on top, and each white edge also fits the centre below it.', corners: 'The goal: the whole top layer, the white one, with one colour in the top row of each face.', middle: 'The goal: the two bottom layers. Four edges are missing, the ones with no yellow.', up: 'The goal: a yellow cross on top.', sides: 'The goal: each edge of the cross also fits the centre below it.', places: 'The goal: each corner is between the centres of its three colours. It may still be turned.', twist: 'The goal: the cube is solved.' },
+  step: { cross: 'Step 1: the white cross.', corners: 'Step 2: the white corners.', middle: `Step 3: the ${SECOND}.`, up: `Now the ${LAST}. Step 4: the yellow cross.`, sides: 'Now the side colours of the yellow cross.', places: 'Step 5: the yellow corners go to their places.', twist: 'Step 6: turn the yellow corners.' },
+  goal: { cross: 'The goal: a white cross on top, and each white edge also fits the centre below it.', corners: `The goal: the whole ${FIRST} with one colour in the top row of each face.`, middle: `The goal: the ${TWO}. Four edges are missing, the ones with no yellow.`, up: 'The goal: a yellow cross on top.', sides: 'The goal: each edge of the cross also fits the centre below it.', places: 'The goal: each corner is between the centres of its three colours. It may still be turned.', twist: 'The goal: the cube is solved.' },
   grey: "Grey pieces don't matter yet.",
-  over: { cross: 'The white cross is done.', corners: 'The top layer, the white one, is done.', middle: 'The two bottom layers are done.', up: 'The yellow cross is there.', sides: 'The yellow cross is done.', places: 'All four corners are in their places.' },
-  already: { cross: 'The white cross is done already.', corners: 'The white corners are done already.', middle: 'The middle layer is done already.', up: 'The yellow cross is there already.', sides: 'The side colours fit already.', places: 'The corners are in their places already.', twist: 'The corners are right already.' },
+  over: { cross: 'The white cross is done.', corners: `The ${FIRST} is done.`, middle: `The ${TWO} are done.`, up: 'The yellow cross is there.', sides: 'The yellow cross is done.', places: 'All four corners are in their places.' },
+  already: { cross: 'The white cross is done already.', corners: 'The white corners are done already.', middle: `The ${SECOND} is done already.`, up: 'The yellow cross is there already.', sides: 'The side colours fit already.', places: 'The corners are in their places already.', twist: 'The corners are right already.' },
   some: (n, what) => (n === 1 ? `One ${what} is in its place already.` : `${Big(NUMBER[n])} ${what}s are in their places already.`),
   // turning the whole cube: said each time what it does
   turnTo: { y: 'Turn the whole cube, y: like U, so the right face comes to the front.', y2: 'Turn the whole cube twice, y2: the back face comes to the front.', "y'": "Turn the whole cube back, y': the left face comes to the front.", x2: 'Turn the whole cube over, x2: yellow comes to the top.' },
@@ -45,8 +47,8 @@ export const SAY = {
   again: 'We take it down and put it in again.',
   // the top goes back: what comes home with it
   topBack: { none: 'We turn the top back.', it: 'We turn the top back, and the edge is home.', one: 'We turn the top back. The other white edge comes home.', all: 'We turn the top back. The other white edges come home.' },
-  inFront: 'It is in the middle layer, in front.',
-  atBack: 'It is in the middle layer, at the back.',
+  inFront: `It is in the ${SECOND}, in front.`,
+  atBack: `It is in the ${SECOND}, at the back.`,
   atBottom: 'It is at the bottom.',
   under: 'Turn D until it is right below its place.',
   white: { D: 'White faces down.', F: 'White faces the front.', R: 'White faces the right.', L: 'White faces the left.', B: 'White faces the back.' },
@@ -56,7 +58,7 @@ export const SAY = {
   up: 'Now the edge goes up into its place.',
   upBack: { B: 'Now the back face, up on the right: the edge goes into its place.', "B'": 'Now the back face, up on the left: the edge goes into its place.' },
   straight: 'Half a turn of the front takes it straight up.',
-  toSide: 'One turn takes it to the middle layer, on the right.',
+  toSide: `One turn takes it to the ${SECOND}, on the right.`,
   known: 'This is a case that you know.',
   // step 2
   takeOut: 'First we take it down to the bottom.',
@@ -93,7 +95,7 @@ export const SAY = {
   roundAgain: 'They are not in their places yet. The same moves once more.',
   // step 6
   noTurn: colour => `From now on, don't turn the whole cube. The ${colour} face stays in front.`,
-  broken: 'While we do this, the two bottom layers look broken. Keep going: they come back at the end.',
+  broken: `While we do this, the ${TWO} look broken. Keep going: they come back at the end.`,
   find6: "Turn U' until a corner without yellow on top is at the front, on the right.",
   next6: "Yellow is on top now. Turn U' to bring the next corner.",
   times: { 2: 'Yellow is on the right. Do the four moves two times.', 4: 'Yellow is in front. Do the four moves four times.' },
@@ -207,16 +209,16 @@ export function script(start, rules, way, { from = 'photos', open = null, base =
       hit = ask(null);
     }
     for (let n = 0; hit.do !== 'done'; n++) {
-      if (hit.do === 'none') { step({ title: 'No answer', acts: [SAY.none6], end: true, none: true }); return steps; }
+      if (hit.do === 'none') { round++; step({ title: 'No answer', acts: [SAY.none6], end: true, none: true }); return steps; }
       if (n > 80) throw new Error('no end');
       played = hit.rule || null;
       (GOAL[name] ? pieces : { up, sides, places, twist }[name])(hit, now, name);
       now.last = hit.do === 'case' ? hit.rule.case : hit.do;
       hit = ask(now.piece);
     }
-    if (slow && SAY.over[name]) step({ title, acts: [SAY.over[name]], over: true, wait: false });
+    if (slow && SAY.over[name]) round++, step({ title, acts: [SAY.over[name]], over: true, wait: false });
   }
-  stage = 'twist';
+  stage = 'twist'; round++;                                             // the closing words are a sub-step of their own (Boaz, issue 83)
   step({ title: 'Solved!', acts: [SAY.solved], end: true, done: true, wait: false });
   return steps;
 

@@ -14,6 +14,8 @@ if (part === undefined) {      // four at once
   for (const [what, { n, ...s }] of Object.entries(sum)) console.log(`${what} (${n}):\n${Object.entries(s).sort((a, b) => b[1] - a[1]).map(([k, v]) => `  ${String(Math.round(100 * v / n)).padStart(3)}%  ${k}`).join('\n')}`);
   console.log(`announced, of those that can be seen: 2, 4, 6 stickers: ${told.map(r => Math.round(100 * r) + '%').join(', ')}`);
   if (told.some(Boolean) && told.some(r => r < .75)) { bad++; console.log('WRONG: too few are announced'); }      // nothing is announced at all: the issue is still open
+  const dim = sum['a good cube, bad light'], blamed = dim['BLAMED: moved stickers'] || 0, asked = dim['some squares were hard to read'] || 0;
+  console.log(`a good cube with some squares read wrong: ${blamed} of ${blamed + asked} blamed on the stickers`); if (blamed > .05 * (blamed + asked)) { bad++; console.log('WRONG: too many good cubes are blamed'); }
   console.log(bad ? 'WRONG' : 'all right'); process.exit(bad ? 1 : 0);
 }
 let seed = 7 + +part * 1000; const rnd = n => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return Math.floor(((t ^ t >>> 14) >>> 0) / 4294967296 * n); };
@@ -41,7 +43,7 @@ function says(r, want, tiles) {
   if (r.error === 'moved' || r.moved) return 'announced'; if (r.error) return 'blames the photos: "Two photos show the same face"'; if (r.badTiles) return 'blames the photos: "The six photos don\'t fit together. Take them again"';
   const off = Object.keys(want).filter(id => want[id] !== r.cube.colours[id]).length, same = r.cube.look().sort().join() === tiles;
   const cube = same && !off ? 'the cube as it is' : same ? 'a cube with other colours' : 'A WRONG CUBE, long tiles in wrong places';
-  if (!r.yellow && !r.bad) return `"the yellow layer isn't done yet", ${cube}, no "Yes, start"`;
+  if (!r.yellow && !r.nearly) return r.first ? `"The yellow layer isn't done yet, so we begin with step 1", ${r.unsure ? 'and some squares were hard to read' : 'NO WORD about a wrong square'}, ${cube}` : `"Some squares were hard to read. Tap the wrong ones", no "Yes, start" yet, ${cube}`;
   const word = !r.yellow || r.unsure;
   return word ? `"Some small squares were hard to read", "Yes, start", ${cube}` : !r.bad && same && !off ? 'no word: it is a real cube too, nobody can see it' : `no word, "Yes, start", ${cube}`;
 }
@@ -49,6 +51,13 @@ const out = [];
 for (const [n, { set, faces }] of all.entries()) {
   if (n % PARTS !== +part) continue; const good = assemble(faces); if (good.error || good.bad) { out.push(['a good cube', 'WRONG: not read', set]); continue; }
   const how = says(good, good.cube.colours, good.cube.look().sort().join()); out.push(['a good cube', how === 'announced' ? 'WRONG: blamed' : good.moved ? 'WRONG' : 'opens as always', set]);
+  // the other way round: nothing was moved, but the light is bad (each photo has its own, and some squares have a shine or a shadow). Then the light is to blame, not the stickers
+  for (let t = 0; t < 3 * times; t++) {
+    const strong = [.15, .3, .5][t % 3], some = w => Math.exp((rnd(2001) / 1000 - 1) * w);
+    const dim = faces.map(f => { const g = [0, 1, 2].map(() => some(strong)); return { joins: f.joins, squares: f.squares.map(q => { const spot = rnd(12) ? 1 : some(2 * strong); return q.map((v, k) => Math.max(0, Math.min(255, v * (g[k] * spot) ** (1 / 2.2)))); }) }; });
+    const r = assemble(dim); if (r.error || r.badTiles) { out.push(['a good cube, bad light', 'asks for other photos', set]); continue; }
+    out.push(['a good cube, bad light', !r.unsure ? 'read as a real cube' : says(r, good.cube.colours, good.cube.look().sort().join()) === 'announced' ? 'BLAMED: moved stickers' : 'some squares were hard to read', set]);
+  }
   const cells = cellsOf(faces, good.cube), tiles = good.cube.look().sort().join(), stickers = [];      // each: the photo, its squares
   faces.forEach((f, i) => { const long = f.joins.filter(j => j[2] > LONG).map(([a, b]) => [a, b]); stickers.push(...long.map(s => [i, s])); for (let k = 0; k < 25; k++) if (k !== 12 && !long.flat().includes(k)) stickers.push([i, [k]]); });
   const colour = ([i, s]) => good.cube.colours[cells[i][s[0]]];

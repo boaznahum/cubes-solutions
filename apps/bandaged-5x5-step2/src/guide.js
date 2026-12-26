@@ -6,10 +6,13 @@
 // tiles: the same for more than one tile (steps 3 and 4). along: outlines that go with one turn. part: 3, 4 or 5; step 2 has none. before, pale: guide5.js.
 // open: the outlines before the first case, only the orange tile.
 // Two ways. "learn" walks the recipe stop by stop, also where nothing fits. "quick" goes straight to the case that fits.
+import { slots } from './slot.js';
+import { far } from './arrows.js';
 import { search } from './engine.js';
-import { UP, moved } from './cube.js';
+import { UP, moved, pieceOf, yellowLayer } from './cube.js';
 import { NAMES } from './assemble.js';
 import { part, partOf, SAY34, SAY_Y } from './guide34.js';
+import { part1, SAY1 } from './guide1.js';
 import { part5, SAY5 } from './guide5.js';
 import { part6, SAY6 } from './guide6.js';
 
@@ -17,7 +20,7 @@ const NUMBER = [, 'one', 'two', 'three', 'four', 'five', 'six', 'seven'], NTH = 
 
 // Every sentence is one of a limited number, so that each can be a sound file (build/voice_list.mjs lists them all).
 export const SAY = {
-  cube: { photos: 'This is your cube.', bank: 'This is the cube you chose.' },
+  cube: { photos: 'This is your cube.', bank: 'This is the cube you chose.', scramble: 'This is the scrambled cube.' },
   facing: name => `The yellow face is on top, the ${name} face is in front.`,
   down: n => (n === 1 ? 'One long tile is not in place yet.' : `${n} long tiles are not in place yet.`),
   // of the tiles that are not in place: how many lie at the top, on yellow, and how many are at the bottom
@@ -53,6 +56,7 @@ export const SAY = {
   ...SAY34,
   ...SAY5,
   ...SAY6,
+  ...SAY1,
 };
 const TIMES = [[], [''], ['2'], ["'"]];
 const short = (m, n) => TIMES[n].map(t => m + t);
@@ -93,22 +97,56 @@ export function history(steps, at) {
   return out;
 }
 
+/** The way can change during a solve: "learn", or "learn.12.quick" = step by step, and from round 12 on advanced. What came before stays as it was played:
+ *  the two ways don't always make the same turns (the white cross), so the rest must start from the reader's own cube. */
+export const wayAt = (way, round) => { const l = way.split('.'); let now = l[0]; for (let i = 1; i < l.length; i += 2) if (+l[i] <= round) now = l[i + 1]; return now; };
+export const changed = (way, round, to) => { const l = way.split('.'), out = round ? [l[0]] : [to]; for (let i = 1; round && i < l.length; i += 2) if (+l[i] < round) out.push(l[i], l[i + 1]); return out[out.length - 1] === to ? out.join('.') : [...out, round, to].join('.'); };
+export const isWay = t => /^(learn|quick)(\.\d+\.(learn|quick))*$/.test(t);
+
+/** The arrows of a row of moves (#14): from each orange piece to the place where the row leaves it, at the last sentence before the first turn. Step 4 has its own (guide34.js).
+ *  A piece has two or three squares: the arrow takes one that is in view before and after, and the shortest way. A piece that comes back to its place has none, also when it takes several rows (the corners of step 5 that turn). */
+function pointed(s) {
+  if (!s.sequence || s.at || s.place?.id === 'twist' || s.acts.some(a => a.arrows)) return s;
+  const from = s.tiles || (s.tile ? [s.tile] : (s.before || []).filter(m => m.colour === 'orange' && !m.only).map(m => m.place)), first = s.acts.findIndex(a => a.move), seen = id => 'FRU'.includes(id[0]);
+  const arrows = from.filter(p => !pieceOf(p.split(' ')[0]).includes(s.sequence.reduce(moved, p).split(' ')[0])).map(p => {
+    const ways = (p.includes(' ') ? [p] : [p, ...pieceOf(p).filter(id => id !== p)]).map(a => [a, s.sequence.reduce(moved, a)]), cost = ([a, b]) => 100 * (!seen(a) + !seen(b)) + far(a, b);
+    return ['tile', ...ways.sort((a, b) => cost(a) - cost(b))[0]];
+  });
+  if (!arrows.length || first < 0) return s;
+  const piece = id => pieceOf(id.split(' ')[0]);
+  for (const a of arrows) if (arrows.some(b => piece(b[1]).includes(a[2].split(' ')[0]) && piece(b[2]).includes(a[1].split(' ')[0]))) a[3] = 'swap';
+  const at = first && !s.acts[first - 1].marks && !s.acts[first - 1].rest ? first - 1 : first;
+  return { ...s, acts: s.acts.map((a, i) => (i === at ? { ...(typeof a === 'string' ? { say: a } : a), arrows } : a)) };
+}
 /** All steps from this cube to the end: step 2 (unless it is done), then 3 and 4 (guide34.js), 5 (guide5.js) and 6 (guide6.js). later: the cases of steps 3 to 6 (page.js);
  *  without them only step 2; without those of step 6 up to step 5, without those of step 5 up to step 4. Each: {round, cube (before the turn), turn: [moves], title, lines, say, marks, wait, ...} */
-export function script(start, cases, way, from = 'photos', later = null) {
+export const script = (...of) => slots(all(...of));
+function all(start, cases, way, from = 'photos', later = null) {
   const steps = [], cube = start.copy(), downOf = c => c.look().filter(t => !UP.includes(t));
   let round = 0;
-  const step = s => { const before = cube.copy(), turn = s.acts.filter(a => a.move).map(a => a.move); turn.forEach(m => cube.turn(m)); steps.push({ round, lines: [], marks: [], wait: true, ...s, turn, cube: before, after: cube.copy() }); };
+  const slow = () => wayAt(way, round) === 'learn';
+  const step = one => { const s = pointed(one), before = cube.copy(), turn = s.acts.filter(a => a.move).map(a => a.move); turn.forEach(m => cube.turn(m)); steps.push({ round, lines: [], marks: [], wait: true, ...s, turn, cube: before, after: cube.copy() }); };
+  const known = new Set(), opening = (say, first) => step({ title: { bank: 'The cube you chose', scramble: 'The scrambled cube' }[from] || 'Your cube', acts: [SAY.cube[from], { rest: true }, SAY.facing(NAMES[cube.colours.F33]), ...say], first });
+  let begin2 = 0;                                                   // the round in which step 2 begins
+  if (later?.[1] && !yellowLayer(cube)) {
+    opening([SAY.first1, SAY.start], 1);      // (first: with which step this cube begins)
+    if (!part1({ cube, step, next: () => { round++; }, slow, later, known })) return steps;
+    step({ title: 'Step 1 is done', place: { part: 1 }, acts: [SAY.over[1]], lines: [{ ok: true, text: 'The yellow layer is done.' }], part: 1 });
+    round++; begin2 = round;
+  }
   while (downOf(cube).length) {
     const n = downOf(cube).length, here = cube.copy();
     const { stops, fit } = search(cases, (side, dw) => { const c = here.copy(); for (let i = 0; i < side; i++) c.turn('y'); for (let i = 0; i < dw; i++) c.turn('Dw'); return c.look(); });
     const orange = downOf(cube).map(place => ({ place, colour: 'orange' })), high = m => m.place.split(' ').every(s => s[0] === 'U');
     const groups = [['top', orange.filter(high)], ['bottom', orange.filter(m => !high(m))]].filter(([, g]) => g.length);
     // the start is slow: only the cube, how it is held, then the tiles that are not in place, and the cube is clean again before the search
-    if (!round) step({ title: from === 'bank' ? 'The cube you chose' : 'Your cube', acts: [SAY.cube[from], { rest: true }, SAY.facing(NAMES[cube.colours.F33]), { say: SAY.down(n), marks: orange, rest: true }, ...groups.map(([w, g]) => ({ say: SAY.at(w, g.length, n), marks: g, rest: true })), { marks: [] }, SAY.plan[way], ...(way === 'learn' ? [SAY.skip] : []), SAY.start] });
+    if (round === begin2) {
+      const look = [{ say: SAY.down(n), marks: orange, rest: true }, ...groups.map(([w, g]) => ({ say: SAY.at(w, g.length, n), marks: g, rest: true })), { marks: [] }, SAY.plan[slow() ? 'learn' : 'quick'], ...(slow() ? [SAY.skip] : [])];
+      if (!round) opening([...look, SAY.start]); else step({ title: 'Step 2', place: { part: 2 }, acts: [SAY.part[2], ...SAY.goal[2], ...look] });
+    }
     else step({ title: n === 1 ? '1 tile not in place yet' : `${n} tiles not in place yet`, acts: [SAY.again, SAY.down(n)], marks: orange, wait: false, lines: [{ text: 'Orange: ' + groups.map(([w, g]) => `${g.length} at the ${w}`).join(', ') + '.' }] });
     if (!fit) { step({ title: 'No case fits', acts: [SAY.none], lines: [{ text: 'Check the photos: is every long tile where it is on your cube?' }], end: true }); return steps; }
-    if (way === 'learn') stops.forEach((s, i) => {
+    if (slow()) stops.forEach((s, i) => {
       const acts = [], place = { colour: s.colour, side: s.side, dw: s.dw };
       if (i && s.dw) acts.push({ move: 'Dw', say: SAY.dw });
       if (i && !s.dw) acts.push({ move: 'Dw', say: SAY.dwBack }, { move: 'y', say: SAY.y });
@@ -138,17 +176,17 @@ export function script(start, cases, way, from = 'photos', later = null) {
     }
     const { number, title, colour, picture } = named(fit.fit), moves = picture.moves.split(' '), all = { number, name: title, colour }, lines = [{ ok: true, text: `Case ${number} fits` }];
     const at = moves.reduce((l, m) => [...l, moved(l[l.length - 1], m)], [picture.tile]), orangeAt = k => [{ place: at[k], colour: 'orange' }];      // where the tile lies after each move
-    if (way === 'learn') moves.forEach((m, i) => step({ title: m, big: true, acts: [...(i ? [] : [SAY.moves]), { move: m, say: SAY.move(m) }], place: { ...all }, lines, sequence: moves, at: i, tile: at[i], marks: orangeAt(i + 1) }));
+    if (slow()) moves.forEach((m, i) => step({ title: m, big: true, acts: [...(i ? [] : [SAY.moves]), { move: m, say: SAY.move(m) }], place: { ...all }, lines, sequence: moves, at: i, tile: at[i], marks: orangeAt(i + 1) }));
     else step({ title: moves.join(' '), big: true, acts: [SAY.moves, ...moves.map(m => ({ move: m, say: SAY.move(m) }))], together: true, place: { ...all }, lines, sequence: moves, tile: at[0], marks: orangeAt(moves.length) });
     round++;
   }
   const over = { lines: [{ ok: true, text: 'All 8 long tiles are up.' }] };
   if (!later) { step({ title: 'Step 2 is done', acts: [SAY.done], ...over, end: true, done: true }); return steps; }
   if (round) step({ title: 'Step 2 is done', acts: [SAY.done], ...over });
-  else step({ title: from === 'bank' ? 'The cube you chose' : 'Your cube', acts: [SAY.cube[from], { rest: true }, SAY.facing(NAMES[cube.colours.F33]), SAY.start] });
-  const known = new Set(), to = later[6] ? 6 : later[5] ? 5 : 4;
+  else opening([SAY.start]);
+  const to = later[6] ? 6 : later[5] ? 5 : 4;
   for (let n = partOf(cube, later); n <= to; n++) {
-    if (!({ 5: part5, 6: part6 }[n] || ((...a) => part(n, ...a)))({ cube, step, next: () => { round++; }, way, later, known })) return steps;
+    if (!({ 5: part5, 6: part6 }[n] || ((...a) => part(n, ...a)))({ cube, step, next: () => { round++; }, slow, later, known })) return steps;
     step({ title: `Step ${n} is done`, place: { part: n }, acts: [SAY.over[n]], lines: [{ ok: true, text: ['All 8 long tiles are home.', 'The yellow side is done.', 'Nine squares of each face are right.', 'Every face has one colour.'][n - 3] }], part: n, ...(n === 5 ? { pale: 'all' } : {}), ...(n === to ? { end: true, done: true } : {}) });
   }
   if (!steps[steps.length - 1].done) step({ title: `Step ${to} is done`, place: { part: to }, acts: [SAY.over[to]], part: to, end: true, done: true });
