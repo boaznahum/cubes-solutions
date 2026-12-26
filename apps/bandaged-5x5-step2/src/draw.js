@@ -6,6 +6,8 @@ import { pale6 } from './guide6.js';
 import { show } from './words.js';
 
 export const HEX = { Y: '#f2d21b', W: '#f4f4f0', B: '#2f7fd0', G: '#2fa35f', R: '#d8312c', O: '#f08236' };
+/** The first n points of an arrow; of one with two heads, the middle ones. */
+const part = (pts, n) => { const from = pts.both ? Math.floor((pts.length - n) / 2) : 0; return pts.slice(from, from + n); };
 const MARK = { red: '#e8112d', purple: '#a020f0', cyan: '#00b8e6', orange: '#f5871f' };
 /** A colour that doesn't matter now: mixed with grey, still to be recognized. */
 const PALE = Object.fromEntries(Object.entries(HEX).map(([k, h]) => [k, '#' + [1, 3, 5].map((i, n) => Math.round(parseInt(h.slice(i, i + 2), 16) * .3 + [150, 149, 143][n] * .7).toString(16).padStart(2, '0')).join('')]));
@@ -88,7 +90,7 @@ export class Drawing {
     g.globalAlpha = 1;
     this.solid(cube, turning, marks);
     if (!turning) for (const c of ['red', 'purple', 'cyan', 'orange']) for (const m of marks) if (m.colour === c) { g.globalAlpha = m.alpha ?? 1; this.outline(m); g.globalAlpha = 1; }
-    if (!turning) for (const pts of this.arrows) arrow(g, pts.map(p => this.at(p)), 1.6 * this.s);
+    if (!turning) for (const pts of this.arrows) arrow(g, pts.map(p => this.at(p)), 1.6 * this.s, pts);
     const dark = matchMedia('(prefers-color-scheme: dark)').matches;
     g.fillStyle = dark ? '#b9b7ae' : '#6b6a64'; g.font = `${.62 * this.s}px system-ui, sans-serif`; g.textAlign = 'center';
     for (const [t, p] of [['left', [-7.1, 3.1, -.6]], ['back', [-.6, 3.1, -7.1]], ['front', [-3.7, -4.2, 2.5]], ['right', [2.5, -4.2, -3.7]], ['bottom', [3.2, -7.1, 3.2]]]) g.fillText(show(t), ...this.at(p));
@@ -122,7 +124,7 @@ export class Drawing {
     const run = ++this.run, over = this.clock(ms), all = drawn(list);
     for (let f = 0; f < 1;) {
       f = over(); const e = 1 - (1 - f) ** 3;
-      this.arrows = all.map(pts => pts.slice(0, Math.max(6, Math.round(pts.length * e)))); this.show(cube, marks);
+      this.arrows = all.map(pts => Object.assign(part(pts, Math.max(6, Math.round(pts.length * e))), { both: pts.both, dash: pts.dash })); this.show(cube, marks);
       await new Promise(r => setTimeout(r, 30));
       if (run !== this.run) return false;
     }

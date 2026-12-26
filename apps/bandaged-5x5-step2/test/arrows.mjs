@@ -4,19 +4,34 @@ import fs from 'node:fs';
 import { drawn } from '../src/arrows.js';
 import { apart } from '../src/apart.js';
 import { packed, ready } from '../src/bank.js';
-import { carry, moved, pieceOf } from '../src/cube.js';
+import { carry, moved, pieceOf, spot } from '../src/cube.js';
 import { script } from '../src/guide.js';
 import { readLater, readPage } from '../src/page.js';
 const read = f => fs.readFileSync(new URL('../../../guides/' + f, import.meta.url), 'utf8'), page = read('bandaged-5x5/index.html'), { cases } = readPage(page), later = readLater(page, JSON.parse(read('bandaged-5x5/algs.json')), read('beginner-3x3/index.html'));
 const MISTAKES = {
-  'the arrow of a setup starts elsewhere': s => ({ ...s, acts: s.acts.map(a => (a.arrows?.[0][0] === 'turn' ? { ...a, arrows: [['turn', a.arrows[0][1], 'F22']] } : a)) }),
+  'the arrow of a setup starts elsewhere': s => ({ ...s, acts: s.acts.map(a => (a.arrows?.[0]?.[0] === 'turn' ? { ...a, arrows: [['turn', a.arrows[0][1], 'F22']] } : a)) }),
   'the arrow of a case ends elsewhere': s => ({ ...s, acts: s.acts.map(a => (a.arrows ? { ...a, arrows: a.arrows.map(l => (l[0] === 'to' ? ['to', l[1], 'U22'] : l)) } : a)) }),
-  'no arrow before the case': s => ({ ...s, acts: s.acts.map(a => (a.arrows?.[0][0] === 'to' ? a.say : a)) }),
-  'the arrow of a long tile ends elsewhere': s => ({ ...s, acts: s.acts.map(a => (a.arrows?.[0][0] === 'tile' ? { ...a, arrows: [['tile', a.arrows[0][1], 'F12 F22']] } : a)) }),
-  'no arrow for a long tile': s => ({ ...s, acts: s.acts.map(a => (a.arrows?.[0][0] === 'tile' ? a.say : a)) }),
+  'no arrow before the case': s => ({ ...s, acts: s.acts.map(a => (a.arrows?.[0]?.[0] === 'to' ? a.say : a)) }),
+  'the arrow of a long tile ends elsewhere': s => ({ ...s, acts: s.acts.map(a => (a.arrows?.[0]?.[0] === 'tile' ? { ...a, arrows: [['tile', a.arrows[0][1], 'F12 F22']] } : a)) }),
+  'no arrow for a long tile': s => ({ ...s, acts: s.acts.map(a => (a.arrows?.[0]?.[0] === 'tile' ? a.say : a)) }),
+  'step 5: the round arrow of a turn starts elsewhere': s => five(s, 'turn', l => ['turn', l[1], 'B13']),
+  'step 5: the round goes the other way': s => five(s, 'round', ([k, a, b, c]) => [k, c, b, a]), 'step 5: another swap': s => five(s, 'swap', l => ['swap', l[1], 'U35']), 'step 5: down on the other side': s => five(s, 'in', l => ['in', -l[1]]),
+  'step 5: comes up instead of goes down': s => five(s, 'drop', l => ['roll', l[1], l[2]]), 'step 5: another corner turns': s => (s.place?.stage === 'twist' ? five(s, 'roll', () => ['roll', 'F11', 'U51']) : s), 'step 5: no arrow': s => (s.place?.part === 5 ? { ...s, acts: s.acts.map(a => (a.arrows ? { ...a, arrows: [] } : a)) } : s),
   'merged in step by step': s => (s.gaps ? { ...s, sequence: [...s.sequence.slice(0, -2), 'Fw'] } : s),
   'not said how it was merged': s => ({ ...s, sum: undefined }),
 };
+function five(s, kind, change) { return s.place?.part === 5 ? { ...s, acts: s.acts.map(a => (a.arrows?.some(l => l[0] === kind) ? { ...a, arrows: a.arrows.map(l => (l[0] === kind ? change(l) : l)) } : a)) } : s; }
+/** The arrows of step 5 (as in the 3x3 app, test/like3.mjs), against what the row does to the cube. rest: all moves from here to the end of the case. */
+function step5(s, rest, no) {
+  const list = s.acts.flatMap(a => a.arrows || []), stage = s.place.stage, end = (id, moves = s.sequence) => moves.reduce(moved, id), on = (id, to) => pieceOf(to).includes(end(id)), white = (c, id) => c.colours[id] === 'W', orange = s.before.filter(m => m.colour === 'orange').flatMap(m => pieceOf(m.place)), after = s.cube.copy().turn(s.sequence.join(' '));
+  const none = stage === 'twist' && (s.place.id === 'set' || s.more); if (!list.length !== none) no(none ? 'an arrow too many' : 'no arrow in step 5');
+  for (const [kind, a, b, c] of list) {
+    const ok = kind === 'turn' ? a === s.sequence[0] && (orange.includes(b) || stage === 'up' && s.more && pieceOf(b).some(id => id[0] === 'U' && white(s.cube, id))) : kind === 'swap' ? on(a, b) && on(b, a) : kind === 'round' ? on(a, b) && on(b, c) && on(c, a) : kind === 'in' ? on('U53', a > 0 ? 'F35' : 'F31') : kind === 'pop' ? end('F35')[0] === 'U' || pieceOf(end('F35')).some(id => id[0] === 'U')
+      : kind === 'roll' && stage === 'twist' ? white(s.cube, a) && orange.includes(a) && white(s.cube.copy().turn(rest.join(' ')), b) : kind === 'roll' ? !white(s.cube, b) && white(after, b) : kind === 'drop' ? white(s.cube, b) && !white(after, b) : false;
+    if (!ok || (kind === 'roll' || kind === 'drop') && !pieceOf(a).includes(b)) no(`step 5: the arrow ${[kind, a, b, c].filter(x => x).join(' ')} isn't what the moves do`);
+  }
+  if (stage === 'up' && s.sequence.length > 1) { const change = ['UF', 'UR', 'UB', 'UL'].filter(at => white(s.cube, spot(at, 'U')) !== white(after, spot(at, 'U'))).length; if (change !== list.length) no(`${list.length} arrows in the cross, ${change} edges change`); }
+}
 /** Which way the squares of the front go, on the picture: 1 to the right, -1 to the left; for a piece on the front, where it goes. */
 function goes(l) {
   const [pts] = drawn([l]), a = pts[0], b = pts[pts.length - 1];
@@ -31,7 +46,8 @@ function check(spoil) {
     const all = script(ready(c), cases, way, 'bank', later).map(s => (spoil ? spoil(s) : s)), where = s => `${c.name}, ${way}, "${s.title}"`; let told = new Set();
     all.forEach((s, i) => {
       // each orange piece that a row takes to another place has its arrow, and no other has one
-      if (s.sequence && !s.at && s.place?.part !== 4) {
+      if (s.sequence && !s.at && s.place?.part === 5) { rows[5] = (rows[5] || 0) + 1; const rest = []; for (let k = i, n = 0; all[k]?.sequence && (k === i || n > 0 || all[k].more); k++) { if (n <= 0) n = all[k].sequence.length; n -= all[k].turn.length; rest.push(...all[k].turn); } step5(s, rest, t => no(`${where(s)}: ${t}`)); }
+      if (s.sequence && !s.at && s.place?.part !== 4 && s.place?.part !== 5) {
         const from = s.tiles || (s.tile ? [s.tile] : (s.before || []).filter(m => m.colour === 'orange' && !m.only).map(m => m.place)), of = id => pieceOf(id.split(' ')[0]).slice().sort().join(), go = (s.place.id === 'twist' ? [] : from).filter(p => of(s.sequence.reduce(moved, p)) !== of(p)).map(of).sort().join('|');
         const has = s.acts.flatMap(a => (a.arrows || []).filter(l => l[0] === 'tile').map(l => of(l[1]))).sort().join('|'); if (has !== go) no(`${where(s)}: arrows from ${has || 'nowhere'}, not from ${go || 'nowhere'}`); if (go) rows[s.place?.part || 2] = (rows[s.place?.part || 2] || 0) + 1;
       }
@@ -39,7 +55,7 @@ function check(spoil) {
       for (const [k, a] of s.acts.entries()) {
         for (const l of a.arrows || (a.move && !s.sequence ? [['turn', a.move]] : [])) {
           arrows++; if (goes(l) === false) no(`${l.join(' ')}: the wrong way`);
-          if (l[0] === 'turn' && l[2]) { if (l[2] !== at) no(`${where(s)}: the setup's arrow isn't at the piece`); at = moved(l[2], l[1]); }
+          if (l[0] === 'turn' && l[2] && s.place?.part !== 5) { if (l[2] !== at) no(`${where(s)}: the setup's arrow isn't at the piece`); at = moved(l[2], l[1]); }
           if (l[0] === 'to' || l[0] === 'tile') {      // the piece really goes from here to there: the moves of this row that come after the arrow, up to the undo
             const rest = [...s.acts.slice(k).filter(x => x.move).map(x => x.move), ...(s.together ? [] : all.slice(i + 1).filter((x, j) => x.sequence === s.sequence && x.at === s.at + j + 1).flatMap(x => x.turn))], short = l[0] === 'to' && a.arrows.length > 1;
             const from = short ? moved(l[1], rest[0] === 'F' ? "F'" : 'F') : l[1];      // Advanced: both arrows are there before the setup
