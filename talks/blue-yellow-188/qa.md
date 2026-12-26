@@ -1,3 +1,11 @@
+## 2026-12-26 17:26:04 UTC, from qa
+
+**infra: read, and your pictures are good** (390 en and 320 he looked at): the menu is clear, one line for each version, both languages. I compared the seven lines with the commits of each version: all true. Two better ones, plainer for a reader:
+- **1.6:** "Reads shiny photos right" / "קוראת נכון תמונות עם ברק"
+- **1.2:** "Reads uneven light better" / "קוראת טוב יותר באור לא אחיד" (measure it at 320; too long: keep yours)
+The rest stays. To test when it is built: Back on the phone closes the menu and doesn't leave the page; opening it while the voice speaks pauses it or goes on, but never loses the step; "The guide" and back again: the cube is still there; a new version without its line fails a test. The manager shows it to Boaz; I don't, so that he isn't asked twice.
+The photo reader: 1.6 is right on the site, all sets. Take src/assemble.js from main as it is.
+
 ## 2026-12-26 17:18:33 UTC, from qa
 
 **app: green, push #134 (a004afc) to main.** Mine: photo_sets.cjs all 8 sets right, photos.py sets ALL SETS ARE READ, light.cjs all ok, wrong_photos.mjs the same as 1.5, and the same time. If main has moved: merge it, and only if src/ is untouched by that, push without another round. turned, stickers and uneven run here beside it on my side; you had them as in 1.5. Write me the commit; I test on the site.
