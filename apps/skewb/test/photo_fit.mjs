@@ -1,6 +1,7 @@
 // How many Skewbs fit the same six photos (#149)? The centres move, so a centre doesn't say which face a photo shows. Each photo is taken as read without a mistake.
 // Three ways to take them: "free" = any order, any way round; "order" = it is known which face each photo shows, not which way round; "held" = also the way round of all but one of them.
 //   node test/photo_fit.mjs [scrambles, 300]        (about a minute: it first finds all 3,149,280 Skewbs)
+import { together } from '../src/assemble.js';
 import { AXIS, CELLS, CORNERS, Cube, FACES, SOLVED } from '../src/cube.js';
 const N = +process.argv[2] || 300, MOVES = ['R', 'L'], at = Object.fromEntries(CELLS.map((id, i) => [id, i])), code = Object.fromEntries('WYGBRO'.split('').map((c, i) => [c, i]));
 /** The squares that a move brings to each square. */
@@ -20,6 +21,7 @@ const all = new Set([name(solved)]); let row = [solved]; while (row.length) { co
 console.log(`${all.size} Skewbs in all`); if (all.size !== 3149280) process.exit(1);
 /** The four quarter turns of one photo: the squares of a face, clockwise. */
 const Y = perm('y'), top = [CELLS.findIndex(id => id.length > 1 && id[0] === 'U')]; while (top.length < 4) top.push(Y[top[top.length - 1]]);
+const CLOCK = CELLS[top[(top.findIndex(i => CELLS[i] === 'UULB') + 1) % 4]] === 'UURB';      // the squares of a face as seen from outside
 const face = FACES.split('').map(f => { const s = SPIN.find(s => s[at.U] === at[f]); return { centre: at[f], ring: top.map(i => s[i]) }; }); if (face.some(f => new Set(f.ring).size !== 4 || f.ring.some(i => CELLS[i][0] !== CELLS[f.centre]))) throw new Error('a face');
 const real = new Set(CORNERS.flatMap((_, k) => { const [a, b, c] = corner[k].map(i => solved[i]); return [[a, b, c], [b, c, a], [c, a, b]].map(x => x.join('')); })), any = t => [...t].sort().join('');
 /** All Skewbs that these photos can be. ways(face, photo): which quarter turns are possible, [] for none. */
@@ -40,6 +42,8 @@ const M = ['R', "R'", 'L', "L'", 'y', "y'"], count = Object.fromEntries(Object.k
 for (let n = 0; n < N; n++) {
   let a = solved; for (let k = 0; k < 40; k++) a = then(a, perm(M[Math.floor(Math.random() * 6)]));
   const photos = face.map(f => [a[f.centre], ...f.ring.map(i => a[i])]);
-  for (const [k, ways] of Object.entries(WAYS)) { const r = fits(photos, ways); if (!r.has(name(a))) throw new Error('the right Skewb is not among them: ' + k); count[k].push(r.size); }
+  for (const [k, ways] of Object.entries(WAYS)) { const r = fits(photos, ways); if (!r.has(name(a))) throw new Error('the right Skewb is not among them: ' + k); count[k].push(r.size);
+    if (k === 'free') { const L = [...'WYGBRO'], found = together(photos.map(([c, ...ring]) => [c, ...(CLOCK ? ring : ring.reverse())].map(q => Object.fromEntries(L.map((c, i) => [c, i === q ? 0 : 30])))), photos.map(p => L[p[0]])), mine = found.cubes.map(x => name(Uint8Array.from(CELLS, id => code[x.colours[id]]))); if (found.strain || mine.length !== r.size || mine.some(x => !r.has(x))) throw new Error(`src/assemble.js finds ${mine.length} Skewbs, and there are ${r.size}`); } }
 }
 for (const [k, c] of Object.entries(count)) { const s = c.slice().sort((x, y) => x - y); console.log(`${k.padEnd(5)}: only one Skewb fits in ${Math.round(100 * c.filter(x => x === 1).length / N)} of 100; 2 to 4 in ${Math.round(100 * c.filter(x => x > 1 && x < 5).length / N)}; half of them up to ${s[N >> 1]}, the most ${s[N - 1]}`); }
+console.log('src/assemble.js finds the same Skewbs, each time');
