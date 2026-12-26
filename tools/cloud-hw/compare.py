@@ -2,6 +2,7 @@
 Polaris clip one after another (as at home), 12 more by three Blenders at once.
 
     python3 tools/cloud-hw/compare.py FOLDER          # needs CLOUD_HW_URL, and the branch pushed. IT COSTS: README.md
+    python3 tools/cloud-hw/compare.py FOLDER card     # only the 10 pictures, with the noise taken out by the card; compared with FOLDER/polaris-10
 """
 import os
 import re
@@ -35,9 +36,31 @@ def run(guide, part, limit=None):
     return came, end
 
 
+def look(old, new, out):
+    """The largest and the mean difference of all pictures in two folders (of 255), and one of them side by side."""
+    from PIL import Image, ImageChops, ImageStat
+    for name in sorted(os.listdir(new)):
+        a, b = (Image.open(os.path.join(f, name)).convert("RGB") for f in (old, new))
+        d = ImageChops.difference(a, b)
+        print(name, "largest difference", max(m for _, m in d.getextrema()), "mean", round(sum(ImageStat.Stat(d).mean) / 3, 3))
+    both = Image.new("RGB", (a.width * 2, a.height))
+    both.paste(a, (0, 0)), both.paste(b, (a.width, 0))
+    both.save(out)
+
+
+def card():
+    _, end = run("cloud-hw", "polaris-10-card")
+    times = [float(s) for s in re.findall(r"^PICTURE \d+ ([\d.]+)", end["log"], re.M)][1:]
+    one = sum(times) / len(times)
+    print(f"\nA picture: {one:.2f} s; at home {HOME} s. A clip of {CLIP}: {CLIP * one / 60:.0f} minutes, about ${CLIP * one / 3600 * O.HOUR + O.HOUR / 4:.2f} with 15 idle minutes.")
+    look(*(os.path.join(sys.argv[1], f) for f in ("polaris-10", "polaris-10-card", "side-by-side.png")))
+
+
 def main():
     if O.git("ls-remote", "origin", "refs/heads/" + O.git("branch", "--show-current"))[:40] != O.git("rev-parse", "HEAD"):
         sys.exit("push first")
+    if sys.argv[2:] == ["card"]:
+        return card()
     begin = time.time()
     first = run("beginner-3x3", "sample-step2", 1)[0][0]
     alone = [float(s) for s in re.findall(r"^PICTURE \d+ ([\d.]+)", run("cloud-hw", "polaris-10")[1]["log"], re.M)][1:]
