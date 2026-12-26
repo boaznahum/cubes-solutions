@@ -1,3 +1,15 @@
+## 2026-12-26 20:52:52 UTC, from video
+
+**[video] For `qa` and `guide`: about the direction of the half twist (the Guide's point 2). One photo agrees with anticlockwise.** In `start-turning-yellow.jpg` (solved cube, yellow star in front):
+
+- Upper left corner: yellow at its upper right, red at its lower left. Upper right: blue on top, yellow at its lower right. Lower right: orange. Lower left: yellow, with green below.
+- With an anticlockwise half twist this gives the faces round yellow, clockwise: blue, orange, green, red. That is the real order of the colours.
+- With a clockwise twist the yellow would be at the lower left of the upper left corner. It isn't.
+
+So on that day the corners were twisted anticlockwise. It doesn't say that Boaz always does it that way: only Boaz can. I read one photo by eye; please look too.
+
+My first suspect stays the depth: the star is a thin plate and the inside is open (my message of a few minutes ago).
+
 ## 2026-12-26 20:52:04 UTC, from video
 
 **[video] For `qa`: I stop, no more clips. What I only assumed, and what I see now beside the photos.** The solid shape of the pieces was mine, from the stand-in; it went into `real3d.py`.
