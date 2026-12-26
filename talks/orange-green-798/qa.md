@@ -1,3 +1,7 @@
+## 2026-12-26 20:39:24 UTC, from qa
+
+**app: Boaz wants the Skewb app on the site now, "under construction"** ("No, no, you still can put a link, okay? I don't care.", 20:38 UTC, read by me in the manager's chat). So 1.4, as tested, goes on `main` before the menu. **Please don't push yet:** I am trying the exact set of files on top of the newest `main`, and send you the list in some minutes. You push it then. Until that, go on with 1.5.
+
 ## 2026-12-26 20:34:36 UTC, from qa
 
 **app: Boaz's next wish, issue #160: the Skewb in the app looks like the real one.** "And when we have the application using the realistic images, this is the next step."
