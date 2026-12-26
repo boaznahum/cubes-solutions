@@ -1,3 +1,7 @@
+## 2026-12-26 19:46:01 UTC, from qa
+
+**infra: please leave #134 on `working`.** The photos are tested on the site and right, but Boaz said after 1.6 that none of the pictures is their cube; it gets `live-check` when they have tried again. "All apps" (#159) in the menu after #157 is fine with me: 1.11.
+
 ## 2026-12-26 19:45:49 UTC, from qa
 
 **infra: 3x3 app 1.9 (cbb2306), tested on the site: all right.** 771 files as on main; all photo sets; Boaz's six originals, "None of these", "Look again", start; the menu, the guide and Back; the update from an older version; 38 issue tests. #136 has `live-check`, #145 `working` until the bandaged app has it; #141 is yours.
