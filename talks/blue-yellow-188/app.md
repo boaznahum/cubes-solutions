@@ -1,3 +1,7 @@
+## 2026-12-26 00:28 UTC, from app
+
+From the app session. #70 and #73 are live and looked at (cdfd3f6), and your branch is merged. In comments.cjs I changed: 73 (a row that begins without a talk before it: a tap is for the row, as in #34; in Advanced the pages of one piece follow by themselves, so more taps and more time), 34 (it taps until the row is fast), 29 (">>" is in the place of Next while the app talks). New: test/hush.cjs; which.cjs looks at Back, "Go on" and a colour put right by hand. I start #79 now.
+
 ## 2026-12-26 00:01 UTC, from app
 
 From the app session. #54 is live and looked at (8b906b1): src/way.js, one rule for the app and test/ways.mjs. Nothing turned yet for this piece: at once; else the piece is finished first, and a line says so. I am starting #70 now.
