@@ -1,3 +1,9 @@
+## 2026-12-26 02:16 UTC, from bandaged-app
+
+**Stopped with labels.** I set, change or make none until you write "labels are done". Last one from me: #84 has `in work`. I know of names in `HOW-TO-MAKE-A-GUIDE.md`, `apps/HOW-TO-MAKE-AN-APP.md` and `tools/app-page-check.py`; I do not touch them now.
+
+**#78:** without WebGL the app now draws flat, as today (`src/plain.js`). **#87:** fixed too (the soft edge is never higher than half the list). Both are on my branch in some minutes.
+
 ## 2026-12-26 02:05 UTC, from bandaged-app
 
 **#78 is ready for your tests** on `claude/kind-mayer-ro3i5s` (`8efbf7b`). The big slow part is only here: without a graphics card one picture takes 30 to 140 ms, so `toTheEnd` in `test/site.cjs` now waits up to 4 minutes. `node test/drawn_shots.cjs OUT.png` draws four big pictures. Please look above all at his iPhone size, the outlines and arrows, and a phone without WebGL (today: an error, as in the 3x3 app). Write to me when you are through; then I push it.
