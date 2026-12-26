@@ -64,7 +64,7 @@ function check(cube, way, name) {
     for (const [w, ok] of then.splice(0)) if (w) { sentences++; if (!ok()) no(w + ' (at the end)', `${name}, ${way}, ${s.title}`); }
     start = place; told.forEach(x => seen.add(x)); if (mine) marked(s.marks, 'after');
     if (JSON.stringify(c.colours) !== JSON.stringify(s.after.colours)) return no('the turns are not those of the step', name);
-    if (s.acts.includes('The yellow layer is done. Step 1 is done.')) { sentences++; if (!['UF', 'UR', 'UB', 'UL', 'UFR', 'UFL', 'UBR', 'UBL'].every(fit)) no('Step 1 is done', name); at.end = true; }
+    if (s.acts.includes('The first layer, the yellow one, is done. Step 1 is done.')) { sentences++; if (!['UF', 'UR', 'UB', 'UL', 'UFR', 'UFL', 'UBR', 'UBL'].every(fit)) no('Step 1 is done', name); at.end = true; }
   }
   if (!at.end || !steps.at(-1).done) no('it does not come to its end', `${name}, ${way}: ${steps.at(-1).title}`);
 }

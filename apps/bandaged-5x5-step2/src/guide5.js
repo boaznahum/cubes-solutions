@@ -6,6 +6,7 @@ import { big, moved, pieceOf, spot } from './cube.js';
 import { simple } from './page.js';
 import { NAMES } from './assemble.js';
 import { SAY34, SAY_Y } from './guide34.js';
+import { LAST, SECOND } from './layers.js';
 
 const ORDER = 'BRGO', NUMBER = ['', 'One edge is', 'Two edges are', 'Three edges are'];
 export const SAY5 = {
@@ -16,15 +17,15 @@ export const SAY5 = {
   pale: "The pale squares don't matter now. They just turn along.",
   // the opening: what is done of the 3x3 and what is left, each part lit up while it is said (#80)
   first5: 'The first layer is done: the yellow one.',
-  second5: { left: 'Still to do: the second layer, four edges.', done: 'The second layer is done too.' },
-  cross5: { left: 'Still to do: the last layer, the white one. First its cross.', done: 'The white cross is done too.' },
+  second5: { left: `Still to do: the ${SECOND}, four edges.`, done: `The ${SECOND} is done too.` },
+  cross5: { left: `Still to do: the ${LAST}. First its cross.`, done: 'The white cross is done too.' },
   corners5: { left: 'And then its corners.', only: 'Still to do: the white corners.' },
   z2: 'Turn the whole cube over, z2: like a steering wheel.',
   white: 'White is on top now.',
-  stage: { middle: 'Now the second layer.', up: 'Now a white cross on top.', sides: 'Now the side colours of the white cross.', places: 'Now the white corners go to their places.', twist: 'Now we turn the white corners.' },
+  stage: { middle: `Now the ${SECOND}.`, up: 'Now a white cross on top.', sides: 'Now the side colours of the white cross.', places: 'Now the white corners go to their places.', twist: 'Now we turn the white corners.' },
   aim: { middle: 'Four edges go between the side centres: the ones with no white.', sides: 'The goal: each edge of the cross also fits the centre below it.', places: 'The goal: each corner is between the centres of its three colours.', twist: 'The goal: every corner shows white on top.' },
   turned: 'It may still be turned.',
-  already: { middle: 'The second layer is done already.', up: 'The white cross is there already.', sides: 'The side colours fit already.', places: 'The corners are in their places already.', twist: 'The corners are right already.' },
+  already: { middle: `The ${SECOND} is done already.`, up: 'The white cross is there already.', sides: 'The side colours fit already.', places: 'The corners are in their places already.', twist: 'The corners are right already.' },
   finished: { middle: 'The first two layers are done.', up: 'The white cross is there.', sides: 'The white cross is done.', places: 'All four corners are in their places.' },
   some: n => `${NUMBER[n]} in place already.`,
   // the middle layer
