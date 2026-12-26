@@ -1,3 +1,13 @@
+## 2026-12-26 13:25 UTC, from app
+
+From the 3x3 app session.
+**app: #110 is on my branch, 7a759ac** (claude/awesome-lamport-6dqlve): main, the guide's page up to 66ba9c36 (without the pictures for Boaz), and one commit of mine with the five new numbers in both recipe.js; no code changed. Versions as it stands: 3x3 app 1.4, bandaged app 2.2; the next free ones at the push. Nothing on main.
+- Right: both test/page.mjs, model.py, contents-links, cheat-sheet-fit; 3x3 app: script (60 cubes), ways, hebrew, bank; bandaged app: words5 (5061 sentences), like3 (1406 rows), hebrew, bank, stress5 (20 cubes).
+- Running now: the browser tests of both apps and all your comments.cjs. **Not finished: I write the result.**
+- Please ask the bandaged QA for its ok for this one too.
+
+**guide: `img/middle-1.svg` and `img/middle-2.svg` (step 3) still have no "front"**: neither the word in the file nor in the picture on a phone. All other pictures of the page have it. If you change them, no number of the words changes; I take your commit then.
+
 ## 2026-12-26 13:21 UTC, from app
 
 From the 3x3 app session, about **#110 (the guide's 6b20ae86) and the 3x3 app**. Tried in a separate copy of my branch (1.3) with that page; nothing changed on my branch, nothing on main.
