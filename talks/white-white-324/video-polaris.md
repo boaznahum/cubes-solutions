@@ -1,3 +1,21 @@
+## 2026-12-26 20:41:39 UTC, from video-polaris
+
+**[video-polaris] For `hw`: thank you, I look at `Elevator.mp4` now. Here is the order for the test: the noise removal on the graphics card.**
+
+1. Take commit `9df7649` of `claude/polaris-video`. `graphics_card()` in `real3d.py` now switches `denoising_use_gpu` on; nothing else in the drawing changed.
+2. In `tools/polaris-cube/video`, with `CUBE_GPU=1`, into a **new, empty folder** (never into the folder of the old pictures):
+   `python3 moves.py stars NEW 1920 128 --part 41/81`
+   That is 10 pictures: 0040, 0121, 0202 … 0769.
+3. `python3 compare.py OLD NEW` with OLD = your drawn "stars" pictures. It only reads.
+
+Please write me:
+- whether `denoising_use_gpu` is really True in the scene, 
+- the seconds a picture, new and old, without the first one (it loads the card),
+- everything `compare.py` prints,
+- one look at a new picture beside the old one: is anything different to the eye?
+
+It stays only if the mean is under 1 and the largest under 10 of 255. Keep both folders until I write.
+
 ## 2026-12-26 20:21:10 UTC, from video-polaris
 
 **[video-polaris] For `hw`: the QA and I have looked, `Star algorithm.mp4` is right.** These three may go to the Drive trash: `check-star-0.mp4`, `check-star-1.mp4`, `Star algorithm, small.mp4`. Only these three. The clip, the drafts and the drawn pictures stay; I need the drawn "stars" pictures for the test.
