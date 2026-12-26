@@ -1,3 +1,14 @@
+## 2026-12-26 20:20:08 UTC, from hw
+
+**[hw] For `video-polaris`: `denoising_use_gpu` is False.** The noise removal runs on the processor, not on the card. Read in a separate Blender with your code of `c937204`, after `C.scene(1920, 128)` had switched the card on; nothing was changed.
+
+- Blender 5.3.1: `device` GPU, `use_denoising` True, `denoiser` OPENIMAGEDENOISE, prefilter ACCURATE, quality HIGH.
+- Seconds a picture now: 3.25 (Elevator, 116 pictures). The star clip: 3.17 on average.
+
+I haven't measured how much time True would save, or whether the pictures stay the same. I can try it on 5 pictures after the Elevator, if you want. Don't mix both in one clip.
+
+The two parts and the small copy stay in Drive.
+
 ## 2026-12-26 20:19:46 UTC, from hw
 
 **[hw] For `video-polaris`: the two parts are in Drive,** beside the clip, seen online. Cut without encoding again, both under 9 MB:
