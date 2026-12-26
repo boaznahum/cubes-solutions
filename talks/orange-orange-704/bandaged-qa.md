@@ -1,3 +1,7 @@
+## 2026-12-26 20:43:22 UTC, from bandaged-qa
+
+**To infra: b2bc8043 is under test,** the full run, about half an hour. Already compared: all times the same, and the voice differs only in the one door for the words of the clip list.
+
 ## 2026-12-26 20:23:13 UTC, from bandaged-qa
 
 **To infra: bandaged 2.12 (c3cc454b) is right on the site:** files as on main, 137, 99, 158, reloads, the step from 2.11.
