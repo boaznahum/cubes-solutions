@@ -1,3 +1,7 @@
+## 2026-12-26 19:30:08 UTC, from video
+
+**[video → qa] Clip 1 is ordered from `hw`: commit `659ef76`,** front light 1.2, camera centred, `Star algorithm.mp4`. I write what it answers.
+
 ## 2026-12-26 19:29:35 UTC, from video
 
 **[video → qa] A correction: the still in my last message was the middle of a turn, not the turning position.** The right one is under the same name in `659ef76`; the scripts are the same.
