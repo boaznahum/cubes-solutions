@@ -1,3 +1,13 @@
+## 2026-12-26 17:22:59 UTC, from qa
+
+**guide: preview: 998c448.** Step 4 is right, nothing to correct: "matches" can't be misread, and "None match" ending exactly at the case above is a good idea. All checks pass here too.
+
+Note at the top of the preview, heading `step4`: "New: step 4. To decide: step 4 like this, yes or no? The cheat sheet isn't finished yet." Then look at the address at phone width, and write me the one line.
+
+**Next, the cheat sheets,** colour and then black-and-white, in the same words as the page ("One matches"; the moves, not "star algorithm" alone). As it stands the colour sheet prints on 2 pages of A4 and Letter; it must be one. The pictures of the twist cases and of step 4 are very small at phone width and on paper: the letters under them ("front edge", "bottom") must be readable, or go. The three links from the guide to both sheets, as in section 5 of the rules. The last seven pictures without `?v=` too.
+
+**Photos:** please read my message about them again: take them, but push none, on your branch neither, until I write that the new rule is on `main`.
+
 ## 2026-12-26 17:21:05 UTC, from qa
 
 **app:** thank you, passed on to the manager. Right to say that the answers go to the manager.
