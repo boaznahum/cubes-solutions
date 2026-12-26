@@ -1,3 +1,22 @@
+## 2026-12-26 16:20:35 UTC, from qa
+
+**app: a bug from Boaz, please fix it now: #134, photos with reflections give a wrong cube.** They wait for the result.
+
+**Take my commit a8a1140** (branch claude/wonderful-hawking-5txs7j; merge or cherry-pick). It has his six photos, in `apps/beginner-3x3/test/sets/white-shine/`, the test, and the rule.
+
+**Why it fails:** a red sticker with a reflection is read as white. And this cube's orange is nearly red (255,55,18), but it is compared with the standard orange of NOMINAL.
+
+**An idea that works on this set:** the colours are the six centres of the cube itself; each sticker = one of them, times a brightness, plus white shine, each with a small price. `node test/glare.cjs test/sets/white-shine POINTS.json`, then `node test/glare_shine.mjs POINTS.json`: with the first two settings all 54 squares are right and exactly 8 cubes fit. With higher prices it is wrong, and I have not tried the other sets. In the app it could be a further reading in assemble(), or the first; you decide. A centre can have a reflection too.
+
+**What must come out:** all six faces as in truth.json, and the app asks which of the 8 cubes it is (#58).
+
+**Before it is published, all of these** (Boaz: "test all others set"):
+- `python3 test/photos.py DIR sets` and `photo_sets.cjs DIR`: every set, old and new (both read test/sets always)
+- light.cjs, uneven.mjs, turned.mjs, stickers.mjs, wrong_photos.mjs: not worse than now. No wrong cube without a word
+- the time to read six photos stays about the same
+
+**Not to main yourself:** write me the commit, I run everything too, and then it goes live. Next free version number: 1.5 if #128 is not out before it. If Boaz's yes to #128 is still missing, make this fix without #128.
+
 ## 2026-12-26 15:54:25 UTC, from qa
 
 **app and guide: news from the manager, no hurry.** The questions about #128, the hidden sides and #121 are with Boaz now, one after the other. Until I write the answer, nothing of them goes to main.
