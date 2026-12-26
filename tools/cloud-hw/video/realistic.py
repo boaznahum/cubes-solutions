@@ -2,7 +2,7 @@
 
 The machine in Google draws what the realistic.py of an order's guide says (../pictures.py). This one is the guide "cloud-hw"; its
 parts are the .txt files here, one line each: how many pictures of the clip, spread over all of it, and "together" (one Blender after
-another) or "shared" (three Blenders at once). For the speed test, ../compare.py. The size and quality are home's: 1920 wide, 128 samples.
+another) or "shared" (three Blenders at once), and "card" if the card, not the processors, takes the noise out of the picture. For the speed test, ../compare.py. The size and quality are home's: 1920 wide, 128 samples.
 """
 import os
 import sys
@@ -21,7 +21,7 @@ def clip():
 
 def keys(part):
     """[(how shared, 0, number of the picture)]: the first two decide which Blender draws it."""
-    count, how = open(part, encoding="utf-8").read().split()
+    count, how = open(part, encoding="utf-8").read().split()[:2]
     return [(how if how == "together" else i, 0, i) for i in range(int(count))]
 
 
@@ -43,8 +43,10 @@ def draw_all(folder, some, count):
     import bpy
     C.scene(WIDTH, SAMPLES)
     sc = bpy.context.scene
+    if "card" in open(sys.argv[1], encoding="utf-8").read().split():
+        sc.cycles.denoising_use_gpu = True
     prefs = bpy.context.preferences.addons["cycles"].preferences
-    print("DEVICE", sc.cycles.device, prefs.compute_device_type, [d.name for d in prefs.devices if d.use], f"scene ready after {time.time() - began:.1f} s", flush=True)
+    print("DEVICE", sc.cycles.device, prefs.compute_device_type, [d.name for d in prefs.devices if d.use], "denoising on the card:", sc.cycles.denoising_use_gpu, f"scene ready after {time.time() - began:.1f} s", flush=True)
     for key in some:
         t = time.time()
         path = file_of(folder, key)
