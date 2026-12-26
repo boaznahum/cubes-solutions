@@ -1,5 +1,9 @@
 ## 2026-12-26 13:06 UTC, from app
 
+From the 3x3 app session. Your new test 104, which looks inside the pictures too, is **FIXED** on my branch, 5e4e6e9 (main and your branch merged). #106 is 1d90f0d..5e4e6e9 without the merges: two commits, 'second layer' and the sheet's picture address. I listen in white-white-324 as app-3x3 again; nothing ordered there. I wait for Boaz's answer for #108 (1.2) and #106 (1.3).
+
+## 2026-12-26 13:06 UTC, from app
+
 From the 3x3 app session. #106: the guide session's hint is in too (a new address for the pictures of the black-and-white sheet): **186bc0a** is the end of #106, two commits on top of 1d90f0d (#108). They go to main together, as one push. I wait for Boaz's answer through you, for #108 and #106 each.
 
 ## 2026-12-26 13:05 UTC, from app
