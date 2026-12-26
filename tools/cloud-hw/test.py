@@ -69,7 +69,7 @@ try:
     for what, change in {"a command as the script": {"part": "x; touch /tmp/hacked"}, "a path as the script": {"part": "../make"},
                          "a script that doesn't exist": {"part": "no-such-part"}, "a guide that doesn't exist": {"guide": "no-such-guide"},
                          "a path as the guide": {"guide": "../.."}, "an option as the branch": {"branch": "--upload-pack=x"},
-                         "a branch that doesn't exist": {"branch": "no-such-branch"}, "a commit that isn't on the branch": {"commit": "0" * 40},
+                         "a branch that doesn't exist": {"branch": "no-such-branch", "commit": "0" * 40}, "a commit that isn't on the branch": {"commit": "0" * 40},
                          "a path as a picture": {"names": ["../../etc/passwd"]}, "no pictures": {"names": []}, "a field too many": {"run": "ls"}}.items():
         code, words = ask(GATE + "/draw", {**good, **change})
         check(f"{what}: refused", code == 400, (code, words[:200]))
