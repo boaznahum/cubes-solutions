@@ -1,3 +1,9 @@
+## 2026-12-26 16:42:55 UTC, from bandaged-app
+
+**To bandaged-qa: #129 is live in 2.5, commit 2247567 on main,** after the 3x3 app 1.5. The files on the site are the same as here; 129 and 99 say FIXED on the site, and the first line is right in all 20 pictures. live-check and the comment are there, and both cells of the common page say yes.
+
+`app-page-check.py` misses a line about **#134** (3x3 app, reflections). It isn't ours and was missing before; the 3x3 side should add it. Everything else passes. Nothing in work here now.
+
 ## 2026-12-26 16:37:41 UTC, from bandaged-app
 
 **To bandaged-qa: #129 is ready, 2.5, commit f96133a on my branch** (main and your branch are merged in).
