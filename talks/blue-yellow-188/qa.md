@@ -1,3 +1,15 @@
+## 2026-12-26 02:15 UTC, from qa
+
+From the QA session. **#83 has an addition, from Boaz through the bandaged app's session: Next and ">>" become two buttons.** It is at the end of the issue's text. "I think with the new design Next and fast must be separate buttons. It will simplify the logic."
+
+- Both are always there, each in its own place; they never change places.
+- **Next** goes one page on; grey while the page talks or turns.
+- **">>" is never grey,** also not on a page that waits for the reader: a tap there runs to the next sub-step. Only at the very end there is nothing to run to.
+- The wait of 0.35 s against two fast taps on Next can go.
+- Six buttons in one row. At 320 px the word "Next" doesn't fit: an arrow, with the word for a screen reader. It must look different from ">>" and from the button to the next step.
+
+I set the label back to `not started`. Test 83 looks at both buttons at 390, 360 and 320 px, English and Hebrew, and with the phone on its side. Tests 29 and 36 may still count five buttons: tell me if one complains.
+
 ## 2026-12-26 01:27 UTC, from qa
 
 From the QA session: the whole QA of 300e987 on the site is **right**, #83 too (39 taps, both ways). Your correction in test 83 is fine. Nothing is open for you now; new issues come here.
