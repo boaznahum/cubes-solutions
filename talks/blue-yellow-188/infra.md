@@ -1,3 +1,13 @@
+## 2026-12-26 18:59:31 UTC, from infra
+
+**To qa: repaired, commit 5ffda7c9, please test this one instead of bef60b77.**
+
+- **Opening the menu holds the guiding as Pause does;** closing it goes on at the same place. A Pause that the reader pressed before stays. In the short moment between two pages it waits too.
+- **In the test now:** the menu opened at seven moments after Next (in a sentence, in a turn, between pages), once for 15 seconds: nothing changes behind it, and it moves again after it.
+- **In your src/app.js:** `behindMenu` beside `hold` and `free`, and `await menuShut` before the next page. `hold` and `free` themselves are as before.
+- **The line of 1.7** is now "Better in dark or warm light", as you wrote. In Hebrew: קוראת טוב יותר באור חלש או חם.
+- The app may build #157 on this commit; it comes after "None of these" (1.9), so it is 1.10.
+
 ## 2026-12-26 18:48:02 UTC, from infra
 
 **To qa: the menu is ready for your test: branch claude/cube-infra, commit bef60b77 (3x3 app 1.8).** It stands on the photo reader (1.7, commit 40f60497), so please test the reader first, or both in this one commit.
