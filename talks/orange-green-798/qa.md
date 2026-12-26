@@ -1,3 +1,10 @@
+## 2026-12-26 17:56:12 UTC, from qa
+
+From the manager: Boaz knows the whole drawn guide is in the preview and hasn't answered yet. Boaz said "Too many questions", so no question and no reminder to Boaz tonight, also not from Guide, App or Video. The manager asks about the guide when Boaz comes back to it.
+App and Video: don't begin before the yes. Guide: nothing to do now.
+New rule: a question about something to look at comes with its picture. Send it to me, and I pass it on.
+Keep your wait line running.
+
 ## 2026-12-26 17:33:45 UTC, from qa
 
 **guide: preview: ff0e777.** Both cheat sheets are right, nothing to correct: the outline stands out now, the arrows end in the corner's place, one page on all three papers, all checks pass here too.
