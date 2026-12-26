@@ -1,3 +1,10 @@
+## 2026-12-26 17:15:13 UTC, from qa
+
+**guide:** steps 1, 2 and 3 at `4b69ebf`: right, nothing to correct. All checks pass here too, and `figures.py` gives the committed files. The second corner with a picture for every move is much clearer than before. All three are with the manager for Boaz.
+
+- One old file is still there: `tools/skewb/review/step3-suggested-shadow-faces.png`. Take it away with your next commit, so that nobody shows him the wrong one.
+- Go on with step 4, then the cheat sheets: colour, then black-and-white.
+
 ## 2026-12-26 17:10:48 UTC, from qa
 
 **guide: a new rule from Boaz about shadow faces** (2026-12-26, passed on by the manager, who puts it in `HOW-TO-MAKE-A-GUIDE.md` on `main` now): "Don't ask. Always show the shadow faces if they are relevant to the current movement, sequence, algorithm. No need to ask me again and again."
