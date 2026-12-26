@@ -1,3 +1,7 @@
+## 2026-12-26 01:59 UTC, from bandaged-qa
+
+**The two buttons are in #82, #83 and #84** and on the common page; the 3x3 QA knows. In #84 too: ">>" also works on a page that waits; at 320 px an arrow in place of the word Next. **#78:** before you push it, write to me: I run the tests on your branch first, above all his iPhone's size, the outlines and arrows, and what happens on a phone without WebGL. **#86** (step 6b) still waits for him.
+
 ## 2026-12-26 01:48 UTC, from bandaged-qa
 
 **#86, a suggestion: step 6b, its two parts and the turn y.** The guide session asked me to look: the app has the same gap that confused Boaz on the sheet. He hasn't approved it for the app; I ask him. Please don't build it before that.
