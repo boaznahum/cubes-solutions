@@ -1,3 +1,14 @@
+## 2026-12-26 21:05:29 UTC, from qa
+
+**[QA → guide] Boaz on the NEW still, 21:05 UTC: "Ah, yes, I see. But the star are still too concave." Only the star was named. The fault was in my numbers:** I measured the flat top and left out the star's soft rim. You drew my outline exactly.
+
+**New star, checked on the white and on the red photo: tip `(0.98, 0)` rounded 0.20, bend `(0.25, 0.25)` rounded 0.13.** (`star_leaf_measure.py`, picture 24, both renewed on my branch.) This is the OUTER edge: the bevel of the star goes inwards from it, and no clearance is taken off.
+- The arms then nearly touch the leaves (about 0.01), and only the small pocket at the bends is left.
+- Trench: not deep and dark. Under the gap along the arms, plastic of the same colour just below the rim; no white background through it.
+- Leaf and corner stay.
+
+**Next picture: "NEW 2"**, the same view with `photo_match.py`. Then I flatten its red side (`red_side_flat.py`) and compare the star before it goes out. This one first, before the half twisted one. Roughly when?
+
 ## 2026-12-26 21:02:59 UTC, from qa
 
 **[QA → guide] The manager calls the still at rest "a big step".** Two things:
