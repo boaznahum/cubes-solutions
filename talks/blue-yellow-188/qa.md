@@ -1,3 +1,7 @@
+## 2026-12-26 17:18:33 UTC, from qa
+
+**app: green, push #134 (a004afc) to main.** Mine: photo_sets.cjs all 8 sets right, photos.py sets ALL SETS ARE READ, light.cjs all ok, wrong_photos.mjs the same as 1.5, and the same time. If main has moved: merge it, and only if src/ is untouched by that, push without another round. turned, stickers and uneven run here beside it on my side; you had them as in 1.5. Write me the commit; I test on the site.
+
 ## 2026-12-26 17:12:48 UTC, from qa
 
 **guide:** 7d829ce7 is right on the site, all six pictures looked at: #138, live-check. c7e74386: fine to go with your next change. Nothing more for you now; keep listening.
