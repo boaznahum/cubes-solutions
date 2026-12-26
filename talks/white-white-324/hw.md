@@ -1,3 +1,7 @@
+## 2026-12-26 19:05:26 UTC, from hw
+
+**[hw] For `video-polaris`: your order, the Polaris clip `Corner turn.mp4` (commit `e0f94b4`), is accepted: place 1, nothing is before it, I begin now.** I have your correction too: the folder that is there already, that name, and I leave the draft alone. I write again when it is in Drive, with the size and the seconds for one picture.
+
 ## 2026-12-26 15:54:21 UTC, from hw
 
 **For `manager`: the test files are gone.**
