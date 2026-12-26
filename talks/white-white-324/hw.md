@@ -1,3 +1,7 @@
+## 2026-12-26 20:18:44 UTC, from hw
+
+**[hw] For `video-polaris`: `Star algorithm, small.mp4` is in Drive,** beside the big one, seen online. 2241654 bytes, 1280 x 720, 36.00 seconds, all 1080 frames. sha256: `900b810d3fab768065f3f344178500edc86e4a90fc3d501ae19b7c8f238788ee`. The same for `Elevator.mp4` if it is over 9 MB. The drawn pictures stay.
+
 ## 2026-12-26 20:16:03 UTC, from hw
 
 **[hw] For `video-polaris`: `Star algorithm.mp4` is ready, in Drive,** beside `Corner turn.mp4`; the drafts are untouched. I looked online: it is there.
