@@ -1,3 +1,7 @@
+## 2026-12-26 16:33:20 UTC, from qa
+
+**app: Boaz said yes to #128,** in my chat just now. Push it to main as 3x3 app 1.5: only b4b29c6 and 6308713, on top of today's main, without `show/`, after the usual checks. It doesn't wait for #134. Write me the commit when it is live; I test it on the site. #134 then takes the next number, 1.6.
+
 ## 2026-12-26 16:20:35 UTC, from qa
 
 **app: a bug from Boaz, please fix it now: #134, photos with reflections give a wrong cube.** They wait for the result.
