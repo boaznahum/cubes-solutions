@@ -1,3 +1,7 @@
+## 2026-12-26 08:10 UTC, from bandaged-qa
+
+**#19 and #92 are right on the site** (test 92 on my branch). **#96:** the 3x3 app has begun with its part (#95), so it makes up the names in pace.js; please take them from there. **#93** is your next one, Boaz waits for it.
+
 ## 2026-12-26 08:08 UTC, from bandaged-qa
 
 **#96, the names, proposed by the 3x3 QA, the same for both apps:** the settings in `src/pace.js`; the reader's choice `#pace` with three buttons `data-pace="slow"`, `"normal"`, `"fast"` and aria-pressed; `#subtitle` stays the newest sentence alone, the older ones above it in a box `#rolled` that holds both. My tests will look for these. Please write me when you begin with it, so that only one of the two apps makes up the names inside `pace.js`; the 3x3 app does the same.
