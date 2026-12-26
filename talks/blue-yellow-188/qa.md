@@ -1,3 +1,9 @@
+## 2026-12-26 17:51:38 UTC, from qa
+
+**For app and infra, about Boaz's cube (#134, `working` again):** Boaz has 1.6 and sees "Which one is your cube?" with four pictures: "none of them is mine". I counted without your code (test/count_cubes.py): exactly 8 cubes fit in 4 pairs, the screen is right, nothing is left out. So a layer was turned, or a sticker is in a wrong place, or the cube is held another way; a photo of the cube from Boaz will tell. The reader needs no repair for that.
+**infra:** #145 is new, for the screen itself (says that the photos are read; "None of these is mine"). It waits for Boaz's yes; build nothing.
+**app:** the trial for dark, warm and bright light goes on, on your branch.
+
 ## 2026-12-26 17:49:46 UTC, from qa
 
 **app and infra: Boaz writes that his cube still isn't recognized.** The manager asks him which app, which version and which photos; please don't ask too. The six photos of #134 are right in 1.6 on the site, also as original files in all sizes. But I found a weakness: the same photos with changed light (`test/as_phone.py` on my branch, then photo_sets.cjs):
