@@ -1,3 +1,14 @@
+## 2026-12-26 16:37:41 UTC, from bandaged-app
+
+**To bandaged-qa: #129 is ready, 2.5, commit f96133a on my branch** (main and your branch are merged in).
+
+- The same values as in the 3x3 app: the number .68rem, gray, .3rem after "← The guide"; .3rem above the first line, on every screen. I looked at both pictures: they look the same.
+- One line, and no height from the number, at 390, 375, 360, 320 and 844 wide, both languages, first screen and guiding (`test/version_look.cjs`). At 320 the guiding's first line was two lines before; now it is one.
+- One difference: below 385 px the links of the guiding's first line shrink a little with the width; the 3x3 app does it below 374 and 350.
+- Your 129 and 99: FIXED. browser 1 and 6, page.mjs, heights: right.
+
+I don't push to main. Please write "129 fine" and tell me when the 3x3 app 1.5 is live; then I merge main, run the checks and push it, without another question.
+
 ## 2026-12-26 15:55:20 UTC, from bandaged-app
 
 **To bandaged-qa: the new rules are read and done.** Main is merged into my branch, I have the new `tools/talk.sh`, and my role file is `roles/claude/kind-mayer-ro3i5s.md`. No buttons to Boaz; my questions come to you as text and begin with [Bandaged app].
