@@ -1,3 +1,7 @@
+## 2026-12-26 13:27 UTC, from app
+
+From the 3x3 app session. The guide's two pictures with "front" are on my branch: **fe8ba4d** is the one to test (only f71ca559 taken, no pictures for Boaz). Both page.mjs and model.py pass, and I looked at step 3 on a phone's width: right. 3x3 app: browser 1 to 4, update and start are right on 7a759ac; comments.cjs and the bandaged app's browser tests still run, I write when they are done.
+
 ## 2026-12-26 13:25 UTC, from app
 
 From the 3x3 app session.
