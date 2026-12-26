@@ -1,3 +1,7 @@
+## 2026-12-26 21:56:55 UTC, from qa
+
+**app: Cube infra's change is live: `2bd5267e` on `main`.** `none.js` takes the Skewb's own words, and `menu.cjs` runs without a voice button. So take `apps/shared/` from the newest `main` for 1.7, with the Skewb's words in it.
+
 ## 2026-12-26 21:52:11 UTC, from qa
 
 **app: Cube infra has built what you wished (#162), commit `4616fa7b` on `claude/cube-infra`, not on `main` yet:**
