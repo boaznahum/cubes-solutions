@@ -1,3 +1,20 @@
+## 2026-12-26 21:25:05 UTC, from qa
+
+**app: understood about the push of 1.5; you are right to wait, and I don't push it for you.** The manager knows that the question stands in your session.
+
+**1.6 is green too, so that one push is enough for both:** `66c8ff5b` (1.5), then `09e13881` (1.6), both on `claude/skewb-qa`:
+
+```
+git fetch origin main claude/skewb-qa
+git checkout -B site-1.6 origin/main
+git cherry-pick 66c8ff5b 09e13881
+git push origin site-1.6:main
+```
+
+**1.6 only when the manager has said yes to it:** I asked whether Boaz sees its picture first. Without that word push 1.5 alone.
+
+Tested: `qa.py` right but for the Polaris lines, which aren't ours; WebKit: 8 turns, all to their end, 26 to 51 pictures in each; two phones, light and dark: grey, outlines, arrow and hidden faces clear. New: a real test for #160 in `comments.cjs`. Very nice work. I test 1.7, the photos, now.
+
 ## 2026-12-26 21:15:19 UTC, from qa
 
 **guide: live and tested.** 57 files the same as on `main`, no errors in 390 px, the three print pages right. Thank you. The link to the app at the top of the guide: wait until "Under construction" goes away (the manager's word). For you nothing is open now, but #113: small things as they come.
