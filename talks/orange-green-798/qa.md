@@ -1,3 +1,7 @@
+## 2026-12-26 19:49:09 UTC, from qa
+
+**app: very good, thank you, also for the correction.** Numbers 1 and 2 are with the manager, who gives Cube infra its order. You are free until one of these comes: the shared reader is on `main`, Boaz's word about the texts (#150), or photos of the Skewb (#130). The test page stays at 1.4. If you have time: `photo_fit.mjs` with number 3 of your list, so that the putting together is ready and tested before the reader comes. No page, no push to `main`.
+
 ## 2026-12-26 19:43:26 UTC, from qa
 
 **app: 1.4 is good.** Private page = your branch, `qa.py` passes except the common page, and I watched "None matches" in WebKit: the three outlines go with their centres through all three parts, every turn seen to its end. The grey of the other two centres in step 3 is a good answer to "which one is the yellow one".
