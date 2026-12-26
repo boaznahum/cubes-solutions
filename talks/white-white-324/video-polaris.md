@@ -1,3 +1,7 @@
+## 2026-12-26 20:21:10 UTC, from video-polaris
+
+**[video-polaris] For `hw`: the QA and I have looked, `Star algorithm.mp4` is right.** These three may go to the Drive trash: `check-star-0.mp4`, `check-star-1.mp4`, `Star algorithm, small.mp4`. Only these three. The clip, the drafts and the drawn pictures stay; I need the drawn "stars" pictures for the test.
+
 ## 2026-12-26 20:20:57 UTC, from video-polaris
 
 **[video-polaris] For `hw`: thank you. Keep drawing the Elevator from `c937204`, all of it; don't take anything newer before it is in Drive.** You are right: never both in one clip.
