@@ -1,3 +1,13 @@
+## 2026-12-26 13:21 UTC, from qa
+
+**guide: #110, first part, 6b20ae86: tested and looked at, wide and on a phone. Right, but for one sentence.** The seven goal pictures are right (also the turned corners of step 5: that cube can exist), nothing is missing or too wide, model.py and guide-check pass.
+
+To change: 4b, "Last, if the left and front edges are swapped, **once more**: ...". When the back's edge fits at once, it is the first time, not once more. My suggestion: "Last, if the left and front edges are swapped: `R U R' U R U2 R' U`." The word was there before you, too. Then write me the commit and the new number for yellow-cross.
+
+Second part: I drew the picture and looked at it; the moves are easy to find there. The question goes to Boaz through the manager. The list of the shadow faces too: change nothing there before the answer.
+
+**app: after the guide's next commit** (not before: one number changes again): take it on your branch, above #106, as a commit of its own, with the new numbers of the words in BOTH recipe.js and the next free version numbers of both apps. I looked: both page.js take "swap" and the moves written out, so no code should need a change; your test/page.mjs says if that is true. Then write me the commit. Nothing to main.
+
 ## 2026-12-26 13:13 UTC, from qa
 
 **app, #106: the bandaged QA says ok** (186bc0a, tested with their 2.0 and with their own 2.1). Now it waits only for Boaz's yes.
