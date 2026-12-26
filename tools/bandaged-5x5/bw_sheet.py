@@ -447,7 +447,10 @@ PAGE = """<!doctype html>
 <body class="cheat">
 <main class="bw">
   <div class="crumb"><a href="./">← Bandaged 5x5 guide</a><button type="button" class="print-btn" onclick="window.print()">Print</button><a class="print-btn" href="cheat-sheet.html">In colour</a></div>
-  <h1>Bandaged 5x5: steps 2 to 6 <small>Letters are colours. Grey doesn't matter.</small></h1>
+  <h1>Bandaged 5x5 <small>Letters are colours. Grey doesn't matter.</small></h1>
+  <section>
+    <h2>1. Yellow layer</h2><p class="say"><b>Goal: yellow on top, its sides match the centres.</b> Like a 3x3's cross and corners, each letter with <code>w</code>.</p>
+  </section>
   <section class="s2">
     <h2>2. Long tiles up</h2><p class="say">Yellow on top. Loops, outside to inside: green (1 to 8), blue (9), grey (10, 11); side in front (<code>y</code>: like <code>U</code>); <code>Dw</code>; a tile in front, not in place yet. All marks fit: do the moves, start again with green.
     <span class="key t"></span> the tile. <span class="key"></span> it goes here: free. <b>○</b> free too. <b>●</b> a tile stands here. <b>✕</b> no tile exactly here.</p>
@@ -471,7 +474,7 @@ PAGE = """<!doctype html>
     <div class="row">@S6@</div>
     <div class="row">@S6S@
     <div class="part"><p><b>6b, the last two edges:</b> <code>y</code>: in front and behind, a good half at the back (if not, <code>y2</code>). All 4 wrong: do one, look again. Two halves swapped: <code>u</code>, then 6a and 6b again.</p>
-    <p><b>6c. Last centres:</b> a top piece of the front's colour, <code>U</code> to the spot shown, the moves. Next face: <code>y</code>. End: <code>U</code> to line up.</p></div></div>
+    <p><b>6c. Last centres:</b> a top piece of the front's colour, <code>U</code> to the spot shown, the moves. Next face: <code>y</code>. End: <code>U</code> to line up. <code>E</code> = middle, like <code>D</code>; <code>S</code> = middle, like <code>F</code>.</p></div></div>
     <div class="row">@S6L@</div>
     <div class="row">@S6C@</div>
   </section>
