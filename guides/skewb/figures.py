@@ -641,6 +641,16 @@ def anim_data(start, rounds, label, views=("front", "back"), grey_fn=None):
     return data, st
 
 
+def star_rounds(end):
+    """The star algorithm on three lines, so that a phone breaks no line inside the four moves."""
+    four = m.SLEDGE.split()
+    out = [("star algorithm, the first four", "now turn half round.", four),
+           ("turn half round", "now the same four moves.", ["y2"]),
+           ("star algorithm, the same four", end, four)]
+    assert [mv for _, _, ms in out for mv in ms] == m.STAR.split()
+    return out
+
+
 def animations():
     none, two = s2_cases()
     mid = m.run(m.SLEDGE, two)
@@ -655,13 +665,13 @@ def animations():
                                   "Animation of Step 2 from two yellows on top: sledgehammer, turn, sledgehammer",
                                   grey_fn=centres)
     assert m.yellow_up(end) == 4
-    out["star"], end = anim_data(s3_case(), [("star algorithm", "the yellow centre is on top.", m.STAR.split())],
+    out["star"], end = anim_data(s3_case(), star_rounds("the yellow centre is on top."),
                                  "Animation of the star algorithm: Right down, Left down, Right up, Left up, turn "
                                  "half round, the same four")
     assert end[(m.U, m.U)] == m.U
     go, half = s4_cases()
-    out["step4"], end = anim_data(half, [("half round", "the top centre's home is in front now.", ["y2"]),
-                                         ("star algorithm", "every centre is right.", m.STAR.split())],
+    out["step4"], end = anim_data(half, [("half round", "the top centre's home is in front now.", ["y2"])]
+                                 + star_rounds("every centre is right."),
                                   "Animation of Step 4: turn half round, then the star algorithm")
     assert m.is_solved(end)
     with open(os.path.join(HERE, "anim.js"), "w") as fh:
