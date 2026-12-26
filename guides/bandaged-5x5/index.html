@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bandaged 5x5: How to Solve It</title>
-<meta name="description" content="How to solve the bandaged 5x5 (Calvin's Puzzle B455), where long tiles join pairs of pieces: the whole plan; the yellow layer with two-layer turns; the long tiles up; short swaps that put them on their own faces; then the rest of the big 3x3 and the small pieces.">
+<meta name="description" content="How to solve the bandaged 5x5 (Calvin's Puzzle B455), where long tiles join pairs of pieces: the whole plan; the first layer with two-layer turns; the long tiles up; short swaps that put them on their own faces; then the rest of the big 3x3 and the small pieces.">
 <link rel="canonical" href="https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/style.css?v=1223">
@@ -14,7 +14,7 @@
   <div class="crumb"><a href="../">← All puzzles</a><a class="print-btn" href="cheat-sheet-bw.html">B&amp;W cheat</a><a class="print-btn" href="cheat-sheet.html">Cheat sheet</a></div>
   <h1>Bandaged 5x5: How to Solve It</h1>
   <p class="credit"><strong>Credit.</strong> Steps 1 and 5 are the <a href="../beginner-3x3/">3x3 beginner guide</a> on this site, done with two-layer turns. The solved layout is from the maker's picture of the solved puzzle (Calvin's Puzzle 5x5x5 Bandage Cube B455). The idea of a bandaged cube (pieces joined so some turns are blocked) is described on the Rubik's wiki <a href="https://rubiks.fandom.com/wiki/Bandaged_Cube">Bandaged Cube</a> page. No guide for this puzzle was found, so the method was worked out with <a href="https://claude.ai/code">Claude Code</a> (December 2026).</p>
-  <p class="lead"><strong>Goal: every face one colour.</strong> See the cube as a big 3x3. Solve its yellow layer, bring the long tiles up, put each long tile on its own face, and fill the yellow face: the yellow side is done. Then finish the 3x3, then the small pieces.</p>
+  <p class="lead"><strong>Goal: every face one colour.</strong> See the cube as a big 3x3. Solve its first layer (the yellow one), bring the long tiles up, put each long tile on its own face, and fill the yellow face: the yellow side is done. Then finish the 3x3, then the small pieces.</p>
   <p id="videos"><strong>Videos:</strong> <a href="https://youtu.be/UPlcvhL_EKM">the full solution, every step slowly</a> (63 minutes) · <a href="https://youtu.be/ypQKJUOwzPE">step 2 cases, advanced 1</a> (16 minutes)</p>
   <p class="note"><strong>New (21 December 2026):</strong> the yellow side is finished first. The long tiles go home (step 3, with a new move that does two swaps at once) and the yellow centres are filled (step 4, was 5a) before the 3x3 is finished (step 5). The same moves; the small pieces are now step 6.</p>
   <figure style="max-width:300px"><img src="img/solved.svg?v=1222r" alt="The puzzle solved, seen from the front, right and above: yellow top, blue front, red right. On each side face the top two rows are five upright long tiles, outlined in orange."><figcaption>Solved. On each side face the top two rows are five long tiles (orange outline).</figcaption></figure>
@@ -31,7 +31,7 @@
       </ol></li>
     <li><a href="#moves">How to hold it, and the moves</a></li>
     <li><a href="#story">The story</a></li>
-    <li><a href="#step1">Step 1: the yellow layer</a></li>
+    <li><a href="#step1">Step 1: the first layer, the yellow one</a></li>
     <li><a href="#step2">Step 2: the long tiles up</a>
       <ol>
         <li><a href="#step2-recipe">The recipe</a></li>
@@ -86,19 +86,19 @@
   <p>All of them are red, blue, green or orange, and each of those faces has the same five. So, solved, they are the <strong>top two rows of each side face</strong>, around the yellow face (picture above). The maker's picture of the solved puzzle shows the same.</p>
   <ul>
     <li><strong>Always free:</strong> two-layer turns (<code>Rw</code>, <code>Uw</code>, …) and the middle layers (<code>M</code>, <code>E</code>, <code>S</code>). A long tile never crosses their cuts.</li>
-    <li><strong>Sometimes blocked:</strong> an outer layer alone (<code>U</code>) or the second layer alone (<code>u</code>), when a long tile crosses that cut.</li>
+    <li><strong>Sometimes blocked:</strong> an outer layer alone (<code>U</code>) or the layer next to it alone (<code>u</code>), when a long tile crosses that cut.</li>
   </ul>
-  <figure style="max-width:460px"><img src="img/blocked.svg?v=1222r" alt="Two solved cubes. Left: U, with the top layer coloured and the long tiles outlined: they reach into the second layer, so U is blocked. Right: Uw, the top two layers coloured: they turn freely."><figcaption>Solved, <code>U</code> alone is blocked; <code>Uw</code> (the top two layers) turns.</figcaption></figure>
+  <figure style="max-width:460px"><img src="img/blocked.svg?v=1222r" alt="Two solved cubes. Left: U, with the layer it turns coloured and the long tiles outlined: they reach into the layer next to it, so U is blocked. Right: Uw, the top two layers coloured: they turn freely."><figcaption>Solved, <code>U</code> alone is blocked; <code>Uw</code> (the top two layers) turns.</figcaption></figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h2 id="moves">How to hold it, and the moves</h2>
   <ul>
     <li><code>U D R L F B</code>: the outer layer of that face, a quarter turn clockwise as you look at that face. <code>'</code> = the other way, <code>2</code> = a half turn.</li>
     <li><code>Uw Dw Rw Lw Fw Bw</code>: the outer layer and the one next to it, together. Steps 1 and 5 use only these.</li>
-    <li><code>u d r l f b</code>: the <strong>second</strong> layer alone, turned like its face. Steps 2, 3, 4 and 6 use them. <code>M</code> <code>E</code> <code>S</code>: the middle layer, turned like <code>L</code>, <code>D</code> and <code>F</code>.</li>
+    <li><code>u d r l f b</code>: the layer <strong>next to</strong> the outer one, alone, turned like its face. Steps 2, 3, 4 and 6 use them. <code>M</code> <code>E</code> <code>S</code>: the middle layer, turned like <code>L</code>, <code>D</code> and <code>F</code>.</li>
     <li><code>y</code>: the whole cube, turned like <code>U</code>, round the yellow–white axis: the right face comes to the front.</li>
   </ul>
-  <figure><img src="img/notation.svg?v=1222r" alt="Eleven small cubes, each with one layer in colour and an arrow showing which way it turns: R, r, Rw, M, D, d, E, F, f, S and y."><figcaption>The moves. The layer that turns is in colour; the arrow shows where its stickers go.</figcaption></figure>
+  <figure><img src="img/notation.svg?v=1226b" alt="Eleven small cubes, each with one layer in colour and an arrow showing which way it turns: R, r, Rw, M, D, d, E, F, f, S and y."><figcaption>The moves. The layer that turns is in colour; the arrow shows where its stickers go.</figcaption></figure>
   <p><strong>The hidden faces in the pictures.</strong> The faces you can't see (left, back, bottom) float next to the cube as its <strong>shadows</strong>: seen <strong>through the cube</strong>, from where you stand. So the back's left side is on your left, as you look at the front, and the bottom's front edge lies right under the front. Don't turn the cube to compare. A picture shows only the hidden faces it needs.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
@@ -107,23 +107,23 @@
   <p>Each step starts where the one before ends.</p>
   <table>
     <tr><th>Step</th><th>Goal when done</th><th>Parity?</th></tr>
-    <tr><td><a href="#step1">1. Yellow layer</a></td><td>The yellow layer of the big 3x3: top corners and edge middles in place, with their long tiles.</td><td>No</td></tr>
+    <tr><td><a href="#step1">1. First layer, the yellow one</a></td><td>The first layer of the big 3x3: top corners and edge middles in place, with their long tiles.</td><td>No</td></tr>
     <tr><td><a href="#step2">2. Long tiles up</a></td><td>The 8 edge-half long tiles up next to yellow, on any face.</td><td>No</td></tr>
-    <tr><td><a href="#step3">3. Long tiles home</a></td><td>The yellow layer, and the top two rows of every side face solved.</td><td>No</td></tr>
+    <tr><td><a href="#step3">3. Long tiles home</a></td><td>The first layer, the yellow one, and the top two rows of every side face solved.</td><td>No</td></tr>
     <tr><td><a href="#step4">4. Yellow centres</a></td><td>The 8 small pieces inside the yellow face yellow: the yellow side done.</td><td>No</td></tr>
     <tr><td><a href="#step5">5. Finish the 3x3</a></td><td>Every face like a solved 3x3. The long tiles and yellow centres still home.</td><td>No</td></tr>
     <tr><td><a href="#step6">6. Small pieces</a></td><td>Solved. In parts: 6a the side edges, 6b the white edges, 6c the last centres.</td><td>Can be, in 6b: two edge halves swapped</td></tr>
   </table>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
-  <h2 id="step1">Step 1: the yellow layer</h2>
-  <p><strong>Goal: the yellow layer of the big 3x3.</strong> Yellow on top; the 4 top corners and 4 top edge middles in place, each with its long tile; their side colours match the centres. Starts from a scramble.</p>
+  <h2 id="step1">Step 1: the first layer, the yellow one</h2>
+  <p><strong>Goal: the first layer of the big 3x3, the yellow one</strong> (two rows thick). Yellow on top; the 4 top corners and 4 top edge middles in place, each with its long tile; their side colours match the centres. Starts from a scramble.</p>
   <ul>
     <li><strong>Matters:</strong> the yellow corners and edge middles, and their side colours.</li>
     <li><strong>Doesn't matter:</strong> everything else, the other 8 long tiles too.</li>
   </ul>
   <figure style="max-width:220px"><img src="img/goal1.svg?v=1223c" alt="The goal of step 1: yellow on top; the top corners and edge middles in place with their long tiles, side colours matching the centres. Everything else grey; some edge-half tiles are not up yet. The bottom face below: only its centre in colour."><figcaption>The goal of step 1. Grey: doesn't matter yet.</figcaption></figure>
-  <p><strong>See the 3x3 in the 5x5.</strong> Split each face into 2 rows, 1 row, 2 rows, and the same across. That is a 3x3: each outer layer is two layers thick, and the middle layer is the one middle layer.</p>
+  <p><strong>See the 3x3 in the 5x5.</strong> Split each face into 2 rows, 1 row, 2 rows, and the same across. That is a 3x3: the first layer, the yellow one, is two rows thick; the second layer is the one middle row; the last layer, the white one, is two rows thick again.</p>
   <figure style="max-width:330px"><img src="img/face3x3.svg?v=1220b" alt="One face of the 5x5, split into a 3x3: two rows, one row, two rows, and the same across. Only nine tiles are in colour: the four corners, the middle tile of each edge, and the centre. The rest are grey."><figcaption>One face seen as a 3x3. Watch only the 9 tiles in colour.</figcaption></figure>
   <p><strong>The 3x3's pieces are chunks of the 5x5.</strong></p>
   <ul>
@@ -148,7 +148,7 @@
   <p id="step2-videos"><strong>Videos:</strong> <a href="https://youtu.be/UPlcvhL_EKM?t=422">this step, in the full video</a> (20 minutes) · <a href="https://youtu.be/ypQKJUOwzPE">advanced 1</a>: six real cubes that need blue and grey cases (16 minutes)</p>
   <p id="step2-app" class="note"><strong><a href="../../apps/bandaged-5x5-step2/">This step on your own cube: open the app</a></strong></p>
   <ul>
-    <li><strong>Matters:</strong> each of the 8 tiles upright in the top two rows of a side face, left or right of the centre; the yellow layer still solved.</li>
+    <li><strong>Matters:</strong> each of the 8 tiles upright in the top two rows of a side face, left or right of the centre; the first layer, the yellow one, still solved.</li>
     <li><strong>Doesn't matter:</strong> which face each tile is on (step 3 sorts them); everything else.</li>
   </ul>
   <figure style="max-width:220px"><img src="img/goal2.svg?v=1223c" alt="The goal of step 2: the yellow layer solved, and in the top two rows of each side face two long tiles, outlined in orange, drawn grey: any colour."><figcaption>The goal of step 2. The 8 long tiles (orange outline) may be any colour.</figcaption></figure>
@@ -313,7 +313,7 @@
   <p class="back"><a href="#step2-recipe">Moves done? Start again with green ↑</a> · <a href="#contents">↑ Contents</a></p>
 
   <h2 id="step3">Step 3: the long tiles home</h2>
-  <p><strong>Goal: the top two rows of every side face solved:</strong> five long tiles of the face's colour. Starts from step 2: the yellow layer solved, the 8 long tiles up, maybe on the wrong faces.</p>
+  <p><strong>Goal: the top two rows of every side face solved:</strong> five long tiles of the face's colour. Starts from step 2: the first layer (the yellow one) solved, the 8 long tiles up, maybe on the wrong faces.</p>
   <ul>
     <li><strong>Matters:</strong> each long tile on the face of its colour, and the yellow layer (these moves keep it).</li>
     <li><strong>Doesn't matter:</strong> the rest of the 3x3 (step 5; these moves don't change it either); the small pieces below the tiles and inside the yellow face (they get mixed here; steps 4 and 6 sort them).</li>
@@ -352,7 +352,7 @@
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h2 id="step4">Step 4: the yellow centres</h2>
-  <p><strong>Goal: the 8 small pieces inside the yellow face yellow.</strong> Starts from step 3: the yellow layer and the 8 long tiles home. With this step the whole yellow side is done.</p>
+  <p><strong>Goal: the 8 small pieces inside the yellow face yellow.</strong> Starts from step 3: the first layer (the yellow one) and the 8 long tiles home. With this step the whole yellow side is done.</p>
   <ul>
     <li><strong>Matters:</strong> the 4 X-centres and 4 T-centres around the yellow centre; the yellow layer and the long tiles stay home.</li>
     <li><strong>Doesn't matter:</strong> which yellow piece is where (they look alike); the rest of the 3x3 (step 5); all the other small pieces.</li>
@@ -397,7 +397,7 @@
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h2 id="step5">Step 5: finish the 3x3</h2>
-  <p><strong>Goal: every face like a solved 3x3:</strong> its 4 corners, 4 edge middles and centre all its colour. Starts from step 4: the yellow side done (the yellow layer, the 8 long tiles and the yellow centres home).</p>
+  <p><strong>Goal: every face like a solved 3x3:</strong> its 4 corners, 4 edge middles and centre all its colour. Starts from step 4: the yellow side done: the first layer (the yellow one), the 8 long tiles and the yellow centres home.</p>
   <ul>
     <li><strong>Matters:</strong> the 9 tiles on each face.</li>
     <li><strong>Doesn't matter:</strong> all the other tiles. The long tiles and the yellow centres stay home by themselves.</li>
@@ -408,18 +408,18 @@
   <p><strong>How:</strong></p>
   <ol>
     <li><strong>Turn the cube over</strong> like a steering wheel: yellow at the bottom, white on top. The long tiles are now at the bottom too.</li>
-    <li>Do the <a href="../beginner-3x3/">3x3 beginner guide</a>'s steps 3 to 6 (middle layer, top cross, top corners), with <strong>white where it says yellow</strong>.</li>
+    <li>Do the <a href="../beginner-3x3/">3x3 beginner guide</a>'s steps 3 to 6 (the second layer; then the last layer, the white one: its cross, its corners), with <strong>white where it says yellow</strong>.</li>
     <li><strong>Every letter gets a w</strong>, as in step 1. Only <code>y</code> stays as it is (<code>y</code>: the whole cube turned like <code>U</code>, round the yellow–white axis; the right face comes to the front). The sequences, ready to use, are below.</li>
-    <li>Each 3x3 layer is two rows thick, except the middle one. Ignore the colours of the inner row (the one next to the middle); it always turns with its outer row.</li>
+    <li>The first and the last layer are two rows thick, the second layer is one row. Ignore the colours of a thick layer's inner row (the one next to the middle); it always turns with its outer row.</li>
     <li><strong>Stay turned over</strong> (yellow at the bottom): step 6 starts there.</li>
   </ol>
   <p><strong>The long tiles and the yellow centres stay home by themselves.</strong> They sit inside the yellow layer's two rows, and two-layer turns move them with the corners and edge middles. In the corner-twisting step the yellow layer looks broken between corners, as in the beginner guide; it comes back after the last corner.</p>
   <p><strong>The sequences, two-layer</strong> (the pictures of each case are in the beginner guide):</p>
   <ul>
-    <li><a href="../beginner-3x3/#middle">Middle layer</a>, edge to the right: <code data-alg="s5-middle-layer-edge-to-the-right:e504d259">Uw Rw Uw' Rw' Uw' Fw' Uw Fw</code>; to the left: <code data-alg="s5-middle-layer-edge-to-the-left:bbc331c3">Uw' Lw' Uw Lw Uw Fw Uw' Fw'</code></li>
-    <li><a href="../beginner-3x3/#yellow-cross">Top cross</a> (white here): a line: <code data-alg="s5-white-cross-line:b9c98bdf">Fw Rw Uw Rw' Uw' Fw'</code>; a dot or an L: <code data-alg="s5-white-cross-dot-or:6f16ec77">Fw Uw Rw Uw' Rw' Fw'</code>; the side colours (swap the front and left edges): <code data-alg="s5-white-cross-swap-two-edges:7489dfe5">Rw Uw Rw' Uw Rw Uw2 Rw' Uw</code></li>
-    <li><a href="../beginner-3x3/#corner-places">Top corners to their places</a>: <code data-alg="s5-white-corners-three-round:c2168d17">Uw Rw Uw' Lw' Uw Rw' Uw' Lw</code>, or the other way round: <code data-alg="s5-white-corners-three-round-the-other-way:6edb08bb">Lw' Uw Rw Uw' Lw Uw Rw' Uw'</code></li>
-    <li><a href="../beginner-3x3/#twist">Turn a top corner</a>: <code data-alg="s5-twist-a-white-corner:b1d159f9">(Rw' Dw' Rw Dw) ×2</code></li>
+    <li><a href="../beginner-3x3/#middle">Second layer</a>, edge to the right: <code data-alg="s5-middle-layer-edge-to-the-right:e504d259">Uw Rw Uw' Rw' Uw' Fw' Uw Fw</code>; to the left: <code data-alg="s5-middle-layer-edge-to-the-left:bbc331c3">Uw' Lw' Uw Lw Uw Fw Uw' Fw'</code></li>
+    <li><a href="../beginner-3x3/#yellow-cross">The last layer's cross</a> (white here): a line: <code data-alg="s5-white-cross-line:b9c98bdf">Fw Rw Uw Rw' Uw' Fw'</code>; a dot or an L: <code data-alg="s5-white-cross-dot-or:6f16ec77">Fw Uw Rw Uw' Rw' Fw'</code>; the side colours (swap the front and left edges): <code data-alg="s5-white-cross-swap-two-edges:7489dfe5">Rw Uw Rw' Uw Rw Uw2 Rw' Uw</code></li>
+    <li><a href="../beginner-3x3/#corner-places">The last layer's corners to their places</a>: <code data-alg="s5-white-corners-three-round:c2168d17">Uw Rw Uw' Lw' Uw Rw' Uw' Lw</code>, or the other way round: <code data-alg="s5-white-corners-three-round-the-other-way:6edb08bb">Lw' Uw Rw Uw' Lw Uw Rw' Uw'</code></li>
+    <li><a href="../beginner-3x3/#twist">Turn a corner of the last layer</a>: <code data-alg="s5-twist-a-white-corner:b1d159f9">(Rw' Dw' Rw Dw) ×2</code></li>
   </ul>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
@@ -444,10 +444,10 @@
     <li><strong>Matters:</strong> the free half of each side edge (the 4 upright edges); the 3x3, the long tiles and the yellow face stay solved.</li>
     <li><strong>Doesn't matter:</strong> the white edges' halves (6b); the side and white centres.</li>
   </ul>
-  <p><strong>The cube is still turned over</strong> from step 5: yellow at the bottom, white on top. The free half of each side edge is now its upper half. The white layer is the store, as in the 3x3 beginner guide's middle layer.</p>
+  <p><strong>The cube is still turned over</strong> from step 5: yellow at the bottom, white on top. The free half of each side edge is now its upper half. The white layer, here only the thin one that <code>U</code> turns, is the store, as for the second layer in the 3x3 beginner guide.</p>
   <figure style="max-width:220px"><img src="img/goal5b.svg?v=1223c" alt="The goal of step 6a, the cube turned over: yellow at the bottom, white on top; the upper half of each side edge home; the white edges' halves and the centres grey: they don't matter yet."><figcaption>The goal of step 6a, the cube turned over. Grey: doesn't matter yet.</figcaption></figure>
   <ol>
-    <li>Find an edge half in the top layer with <strong>no white</strong>. It belongs in a side edge.</li>
+    <li>Find an edge half on top with <strong>no white</strong>. It belongs in a side edge.</li>
     <li>Turn <code>U</code> until its side colour matches the centre below it. Turn the whole cube (yellow stays at the bottom) so that face is in front.</li>
     <li>Its top colour says where it goes: the right face's colour, to the right; the left face's colour, to the left. Do that picture's moves.</li>
     <li>None on top, but a side edge has the wrong upper half? Turn that edge to the front right and do the right case: the wrong half goes up to the white layer.</li>
@@ -464,7 +464,7 @@
   <h3 id="step6b">6b: the white edges</h3>
   <p><strong>Goal: the 4 white edges whole.</strong> Starts from 6a, the cube still turned over: yellow at the bottom, white on top.</p>
   <ul>
-    <li><strong>Matters:</strong> both free halves of each white edge (8 halves, all in the top layer); everything solved before stays solved.</li>
+    <li><strong>Matters:</strong> both free halves of each white edge (8 halves, all on top); everything solved before stays solved.</li>
     <li><strong>Doesn't matter:</strong> the side and white centres (6c).</li>
   </ul>
   <figure style="max-width:220px"><img src="img/goal5c.svg?v=1223c" alt="The goal of step 6b, the cube held as in 6a: yellow at the bottom, white on top, blue in front. The 4 white edges whole; the side and white centres grey: they don't matter yet."><figcaption>The goal of step 6b. Grey: doesn't matter yet.</figcaption></figure>
@@ -533,12 +533,12 @@
   <h4 id="step6b-parity">Parity: two halves swapped</h4>
   <p>At the end of 6b, two white halves may be left <strong>swapped</strong>: in one edge (it looks flipped in the middle) or in two different edges. No 3-cycle can fix that.</p>
   <ol>
-    <li>Turn <code data-alg="s6b-parity:0d9ee914">u</code> once (the second layer from the top, turned like <code>U</code>). It moves no long tile and nothing of the 3x3 or the yellow face, only the 4 side halves from 6a (and centres, which don't matter until 6c).</li>
+    <li>Turn <code data-alg="s6b-parity:0d9ee914">u</code> once (only the layer next to <code>U</code>, turned like <code>U</code>). It moves no long tile and nothing of the 3x3 or the yellow face, only the 4 side halves from 6a (and centres, which don't matter until 6c).</li>
     <li>Do <a href="#step6a">6a</a> again: put the 4 side halves back.</li>
     <li>Do 6b again, from part 1. This time nothing is left swapped.</li>
   </ol>
   <p>No new sequence to learn. After <code>u</code>, 6a takes 5 cases, and then 6b always ends with nothing swapped.</p>
-  <figure style="max-width:600px"><img src="img/s5c-parity.svg?v=1222r" alt="The cube held as in 6b (white on top), three pictures. First: the 4 white edges done except two halves of the front edge, swapped (orange outline). u turns the second layer from the top (dark arrow): the 4 side halves from 6a move round (thick outline). Then 6a again and 6b again, by their recipes: everything solved, nothing swapped."><figcaption>Two halves swapped: <code>u</code>, then 6a and 6b again.</figcaption></figure>
+  <figure style="max-width:600px"><img src="img/s5c-parity.svg?v=1226b" alt="The cube held as in 6b (white on top), three pictures. First: the 4 white edges done except two halves of the front edge, swapped (orange outline). u turns only the layer next to U (dark arrow): the 4 side halves from 6a move round (thick outline). Then 6a again and 6b again, by their recipes: everything solved, nothing swapped."><figcaption>Two halves swapped: <code>u</code>, then 6a and 6b again.</figcaption></figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h3 id="step6c">6c: the last centres</h3>

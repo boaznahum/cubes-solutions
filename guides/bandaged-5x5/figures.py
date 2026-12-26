@@ -407,8 +407,8 @@ def parity_fig():
     a, b = (-2, -1, 2), (2, -1, 2)
     show = shower("2c")
     w, h = 470, 345
-    f = Fig(w, h, "The parity case: the two front low edge halves swapped. Do d' (one turn of the second layer "
-                  "from the bottom), then Q: F d B D2 B' d' B D2 B' F'. The centres it moves are fixed later.")
+    f = Fig(w, h, "The parity case: the two front low edge halves swapped. Do d' (one turn of the layer "
+                  "next to D), then Q: F d B D2 B' d' B D2 B' F'. The centres it moves are fixed later.")
     f.text(w / 2, 22, "Parity: two low halves swapped", 17, True)
     unit(f, st0, 82, 36, hot={a}, track=(b,), show=show, s=16)
     unit(f, st1, w - 82, 36, hot={b}, track=(a,), show=show, s=16)
@@ -455,9 +455,9 @@ def names_fig():
 
 
 def notation_fig():
-    items = [("R", "right face"), ("r", "second layer, like R"), ("Rw", "both: R and r"),
-             ("M", "middle, like L"), ("D", "bottom face"), ("d", "second from the bottom, like D"),
-             ("E", "middle, like D"), ("F", "front face"), ("f", "second layer, like F"),
+    items = [("R", "right face"), ("r", "next to R, like R"), ("Rw", "both: R and r"),
+             ("M", "middle, like L"), ("D", "bottom face"), ("d", "next to D, like D"),
+             ("E", "middle, like D"), ("F", "front face"), ("f", "next to F, like F"),
              ("S", "middle, like F"), ("y", "whole cube, like U")]
     cols = 4
     cw, ch = 180, 190
@@ -1647,8 +1647,8 @@ def main():
                f"{M.step5c_moves(seq, times)}. After: it is home.")
         s5c_fig(f"s5c-{name.replace(chr(39), 'm')}.svg", name, "", seq, times, src, tgt, lab, S5B)
     s5c_parity_fig("s5c-parity.svg", "The cube held as in 6b (white on top), three pictures. First: the 4 white edges "
-                   "done except two halves of the front edge, swapped (orange outline). u turns the second layer from "
-                   "the top (dark arrow): the 4 side halves from 6a move round (thick outline). Then 6a again and 6b "
+                   "done except two halves of the front edge, swapped (orange outline). u turns only the layer next to "
+                   "U (dark arrow): the 4 side halves from 6a move round (thick outline). Then 6a again and 6b "
                    "again, by their recipes: everything solved, nothing swapped.")
     S5C2 = M.run("y", S5B)
     goal_new("goal5c2.svg", S5C2, STEP5C_SHOW, "Goal of part 2 of step 6b, the cube turned with y: the last two white edges, "
