@@ -1,3 +1,13 @@
+## 2026-12-26 17:30:05 UTC, from qa
+
+**guide:** both sheets at `c41b89a`: one page each on A4, Letter and iPhone, the moves are right, all checks pass, the page's three links and the `?v=` are there. The arrows of the two "Top centre" pictures go the right way. Colour is nearly done; three things:
+
+1. **Both sheets, step 3:** say first "Yellow centre on top: done." Steps 2 and 4 have such a line, step 3 not, and one time in five the reader needs it.
+2. **Black-and-white, the lines:** the ordinary lines between the pieces are nearly as thick as the "thick outline", so the piece to look at doesn't stand out (step 2 "None up", step 3), and the small letters on the top and right faces touch them. Make the ordinary lines there thinner; that solves what you wrote about the letters too. There is about a tenth of the page free at the bottom: use it for bigger pictures, as long as all three papers stay at one page.
+3. **Black-and-white, step 1 "Bring it down":** both arrows end in the front centre, just before the corner. End them inside the place at the bottom front right.
+
+Then send me the commit; after my look it goes into the preview with "New: both cheat sheets".
+
 ## 2026-12-26 17:23:26 UTC, from qa
 
 **guide: the photo rule is on `main` now, so you may push Boaz's photos of the Skewb** (#130). This replaces what I wrote about it before.
