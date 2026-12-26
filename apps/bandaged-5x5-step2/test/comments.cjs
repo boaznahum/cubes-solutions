@@ -389,6 +389,20 @@ const TESTS = {
       return { bad: [...new Set(bad)], second, all: said.size }; });
     return [!bad.length && second > 0, bad.length ? `${bad.length} sentences with the wrong name: ${bad.slice(0, 6).join(' / ')}` : `${all} texts, "second layer" in ${second} of them, in both languages`];
   } },
+  129: { says: 'the version number has no line of its own', test: async ({ page }) => {      // in the first line, beside its text; over nothing; without it the page is as high as with it; the first line is one line
+    const bad = [], sizes = [[390, 664, ''], [390, 664, '?lang=he'], [320, 568, ''], [320, 568, '?lang=he']];
+    await Promise.all(sizes.map(async ([width, height, q]) => { const p = await page(q, { ...devices['iPhone 13'], viewport: { width, height } }, 1);
+      const look = async where => { const r = await p.evaluate(() => { const e = document.getElementById('version'), bad = []; if (!e || !e.getBoundingClientRect().width) return ['no version number'];
+          const text = n => { const r = document.createRange(); r.selectNodeContents(n); return r.getBoundingClientRect(); }, v = text(e), mid = (v.top + v.bottom) / 2, near = [], walk = document.createTreeWalker(document.querySelector('main'), NodeFilter.SHOW_TEXT);
+          for (let n; (n = walk.nextNode());) { if (!n.data.trim() || e.contains(n) || !n.parentElement.checkVisibility()) continue; const r = text(n); if (!r.width || r.top > 200) continue; near.push({ t: n.data.trim(), r }); }
+          const first = near.filter(({ r }) => r.top < Math.min(...near.map(n => n.r.top)) + 8), line = [Math.min(...first.map(n => n.r.top)), Math.max(...first.map(n => n.r.bottom))];
+          if (mid < line[0] || mid > line[1]) bad.push(`not in the first line (it is at ${Math.round(mid)}, the line at ${line.map(Math.round).join(' to ')})`);
+          for (const { t, r } of near) if (r.left < v.right - .5 && r.right > v.left + .5 && r.top < v.bottom - 1 && r.bottom > v.top + 1) bad.push(`over "${t}"`);
+          if (v.left < 0 || v.right > innerWidth) bad.push('out of the screen'); for (const { t, r } of first) if (r.height > 34) bad.push(`"${t}" breaks into two lines`); if (document.documentElement.scrollWidth > innerWidth + 1) bad.push('the page is too wide');
+          const places = () => [...document.querySelectorAll('.crumb, .crumb a, #lostBtn, #name, #title, #view, #shot, #next')].filter(n => n !== e && n.checkVisibility()).map(n => Math.round(n.getBoundingClientRect().top)), a = places().join(); e.style.display = 'none'; const b = places().join(); e.style.display = ''; if (a !== b) bad.push(`it takes height: ${a} with it, ${b} without`);
+          return bad; }); bad.push(...r.map(t => `${width}${q}, ${where}: ${t}`)); };
+      await look('first screen'); await ready(p, 5); await p.waitForTimeout(300); await look('guiding'); }));
+    return [!bad.length, bad.slice(0, 5).join('; ') || 'in the first line, beside its text, over nothing and without height, 390 and 320 wide, both languages, first screen and guiding']; } },
   99: { says: 'a version number at the top, a new one with every push', test: async ({ page }) => {      // small, gray, near the top, on the first screen and in the guiding, in both languages, the same as in src/version.js
     const bad = [], said = new Set(); let file = '';
     await Promise.all([[390, 664, ''], [320, 568, '?lang=he'], [844, 390, '']].map(async ([width, height, q]) => { const p = await page(q, { ...devices['iPhone 13'], viewport: { width, height } }, 1);
