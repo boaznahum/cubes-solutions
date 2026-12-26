@@ -1,0 +1,14 @@
+# Polaris Cube: the app
+
+A live Polaris Cube on the phone. Under construction: `PLAN.md`. The rules of all apps: `../HOW-TO-MAKE-AN-APP.md`.
+
+| File | What |
+| --- | --- |
+| `build/from_guide.py` | Writes `src/guide.js` and `src/shape.js` from the guide's `model.py` and `real3d.py` and the clips' `moves.py`. `--check`: are they up to date? |
+| `src/cube.js` | The 38 pieces and their matrices, every move; `rests('stars')` gives the state after each step |
+| `src/render.js` | Draws the cube live (WebGL) |
+| `src/player.js`, `src/pace.js` | What the buttons do; all times |
+| `src/notes.js`, `src/version.js` | What the menu says; the version |
+| `test/player.mjs` | The buttons: `node player.mjs` |
+| `test/rests.py` | `src/cube.js` against the clips' `moves.py`, all 38 matrices after each step |
+| `test/look.cjs` | The live cube beside Blender's pictures of the clip |
