@@ -24,6 +24,7 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 <polygon points="92.0,173.7 92.0,147.6 67.2,168.7" fill="#2f7fd0" class="ln" stroke-width="1"/>
 <polygon points="92.0,117.6 92.0,143.7 67.2,112.7" fill="#d8312c" class="ln" stroke-width="1"/>
 <polygon points="90.2,145.3 65.3,114.2 40.5,135.4 65.3,166.4" fill="#c9c7c0" class="ln" stroke-width="1"/>
+<text x="65" y="195" font-size="17" font-weight="600" class="ink" text-anchor="middle">front</text>
 <path d="M96.0,101.3 L85.7,108.6 L78.7,113.5 L78.7,127.5 L78.7,139.0" class="case" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M96.0,101.3 L85.7,108.6 L78.7,113.5 L78.7,127.5 L78.7,139.0" class="arrow" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M78.7,149.2 L69.9,134.6 L87.4,134.6 Z" class="head"/>
@@ -58,6 +59,7 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 <polygon points="253.1,117.0 267.3,107.0 253.1,145.2" class="hot" fill="none" stroke-width="3.2" stroke-linejoin="round"/>
 <polygon points="252.8,116.7 267.0,106.7 226.0,111.4" class="hot" fill="none" stroke-width="3.2" stroke-linejoin="round"/>
 <polygon points="252.7,117.1 252.7,145.2 225.9,111.7" class="hot" fill="none" stroke-width="3.2" stroke-linejoin="round"/>
+<text x="225" y="195" font-size="17" font-weight="600" class="ink" text-anchor="middle">front</text>
 <path d="M228.4,95.8 L218.1,103.1 L211.1,108.0 L211.1,122.0 L211.1,133.5" class="case" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M228.4,95.8 L218.1,103.1 L211.1,108.0 L211.1,122.0 L211.1,133.5" class="arrow" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M211.1,143.7 L202.3,129.1 L219.8,129.1 Z" class="head"/>
@@ -89,6 +91,7 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 <polygon points="413.1,117.0 427.3,107.0 413.1,145.2" class="hot" fill="none" stroke-width="3.2" stroke-linejoin="round"/>
 <polygon points="412.8,116.7 427.0,106.7 386.0,111.4" class="hot" fill="none" stroke-width="3.2" stroke-linejoin="round"/>
 <polygon points="412.7,117.1 412.7,145.2 385.9,111.7" class="hot" fill="none" stroke-width="3.2" stroke-linejoin="round"/>
+<text x="385" y="195" font-size="17" font-weight="600" class="ink" text-anchor="middle">front</text>
 <path d="M398.7,149.2 L398.7,127.5 L398.7,113.5 L405.7,108.6 L407.7,107.2" class="case" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M398.7,149.2 L398.7,127.5 L398.7,113.5 L405.7,108.6 L407.7,107.2" class="arrow" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M416.0,101.3 L409.2,116.9 L399.1,102.6 Z" class="head"/>
@@ -123,6 +126,7 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 <polygon points="173.1,342.0 187.3,332.0 173.1,370.2" class="hot" fill="none" stroke-width="3.2" stroke-linejoin="round"/>
 <polygon points="172.8,341.7 187.0,331.7 146.0,336.4" class="hot" fill="none" stroke-width="3.2" stroke-linejoin="round"/>
 <polygon points="172.7,342.1 172.7,370.2 145.9,336.7" class="hot" fill="none" stroke-width="3.2" stroke-linejoin="round"/>
+<text x="145" y="420" font-size="17" font-weight="600" class="ink" text-anchor="middle">front</text>
 <path d="M131.1,368.7 L131.1,347.0 L131.1,333.0 L138.1,328.1 L140.1,326.7" class="case" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M131.1,368.7 L131.1,347.0 L131.1,333.0 L138.1,328.1 L140.1,326.7" class="arrow" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M148.4,320.8 L141.5,336.4 L131.4,322.1 Z" class="head"/>
@@ -154,4 +158,5 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 <polygon points="333.1,342.0 347.3,332.0 333.1,370.2" class="hot" fill="none" stroke-width="3.2" stroke-linejoin="round"/>
 <polygon points="332.8,341.7 347.0,331.7 306.0,336.4" class="hot" fill="none" stroke-width="3.2" stroke-linejoin="round"/>
 <polygon points="332.7,342.1 332.7,370.2 305.9,336.7" class="hot" fill="none" stroke-width="3.2" stroke-linejoin="round"/>
+<text x="305" y="420" font-size="17" font-weight="600" class="ink" text-anchor="middle">front</text>
 <text x="320" y="273" font-size="19" font-weight="600" class="ink" text-anchor="middle">5. done</text></svg>

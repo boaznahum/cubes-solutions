@@ -16,9 +16,12 @@ import { about, packed, ready } from './bank.js';
 import { keepLasting, openLasting } from './lasting.js';
 import { T, page as words, turnPage } from './words.js';
 import { VERSION } from './version.js';
+import { ABOUT, NOTES } from './notes.js';
+import { menu } from '../../shared/menu.js';
+import { none } from '../../shared/none.js';
 
-const $ = id => document.getElementById(id), KEEP = 'beginner-3x3', SCREENS = ['photos', 'library', 'bank', 'mix', 'corners', 'which', 'check', 'lost', 'guide'];
-$('version').textContent = VERSION;
+const $ = id => document.getElementById(id), KEEP = 'beginner-3x3', SCREENS = ['photos', 'library', 'bank', 'mix', 'corners', 'which', 'none', 'check', 'lost', 'guide'];
+$('version').textContent = VERSION; menu({ version: VERSION, notes: NOTES, ...ABOUT, hold: (on, left) => behindMenu(on, left) });
 const screen = name => { if (['photos', 'library'].includes(name)) address(''); SCREENS.forEach(s => { $(s).hidden = s !== name; }); $('tools').hidden = name !== 'guide'; $('lang').hidden = name !== 'photos'; $('name').hidden = !['photos', 'corners'].includes(name); document.querySelector('main').classList.toggle('guiding', ['guide', 'lost'].includes(name)); scrollTo(0, 0); };
 let noticed = '', told = '';
 const say = t => { noticed = t; $('notice').textContent = T(t); $('notice').hidden = !t; }, hands = c => T(`the ${NAMES[c.see('U', 'U')]} face on top and the ${NAMES[c.see('F', 'F')]} face in front`);
@@ -95,6 +98,8 @@ async function look() {
 /** The photos fit more than one cube: the reader chooses, the app never does (Boaz, issue 58). Up to four cubes: all of them, whole. More: one picture for each look of the yellow and the blue face
  *  together, then of the next two faces, until one cube is left. A face is named by its middle square. */
 const ASK = [['Y', 'B', ''], ['W', 'R', 'x2 y'], ['O', 'G', 'x2 z']];      // the middle squares on top and in front, and the turn from yellow on top, blue in front
+let asked = ['yellow', 'blue'];                                   // the middle squares on top and in front in the question that is asked now
+const fitting = none({ screen: name => screen(name), hold: () => T(`the ${asked[0]} middle square on top, the ${asked[1]} one in front`), fresh: () => newPhotos() });
 function which(cubes, hard) {
   const few = cubes.length < 5, all = cubes.map((c, i) => ({ c, hard: hard[i], note: {} })), photosAgain = () => screen('photos');
   const ask = (left, n, back) => {
@@ -102,10 +107,10 @@ function which(cubes, hard) {
     const [top, front, turn] = ASK[n], looks = new Map();
     for (const o of left) { const c = turn ? o.c.copy().turn(turn) : o.c, k = CELLS.filter(id => few || 'UF'.includes(id[0])).map(id => c.colours[id]).join(''); looks.has(k) ? looks.get(k).of.push(o) : looks.set(k, { c, of: [o] }); }
     if (looks.size === 1) return ask(left, n + 1, back);
-    screen('which'); $('whichHold').textContent = T(`${n ? 'Now hold' : 'Hold'} the cube with the ${NAMES[top]} middle square on top and the ${NAMES[front]} middle square in front. Which one is yours?`);
+    asked = [NAMES[top], NAMES[front]]; screen('which'); $('whichHold').textContent = T(`${n ? 'Now hold' : 'Hold'} the cube with the ${NAMES[top]} middle square on top and the ${NAMES[front]} middle square in front. Which one is yours?`);
     const box = $('cubes'), across = looks.size < 5 ? 2 : looks.size > 9 ? 4 : 3; box.style.setProperty('--n', across); box.style.setProperty('--rows', Math.ceil(looks.size / across)); box.style.setProperty('--high', few ? 1.02 : 1.12);
     box.replaceChildren(...[...looks.values()].map(({ of }, i) => { const b = document.createElement('button'), e = document.createElement('canvas'); e.className = few ? 'cube' : ''; b.setAttribute('aria-label', T(`Cube ${i + 1}`)); b.append(e); b.onclick = () => ask(of, n + 1, () => ask(left, n, back)); return b; })); $('whichBack').onclick = back;
-    [...looks.values()].forEach(({ c }, i) => { const d = new Drawing(box.children[i].firstChild, !few); if (!few) d.matters = (_, __, id) => 'UF'.includes(id[0]); d.show(c); });
+    const draw = () => [...looks.values()].forEach(({ c }, i) => { const d = new Drawing(box.children[i].firstChild, !few); if (!few) d.matters = (_, __, id) => 'UF'.includes(id[0]); d.show(c); }); draw(); if (fitting()) draw();
   };
   return () => ask(all, 0, photosAgain);
 }
@@ -372,6 +377,8 @@ const runOn = () => go(at + 1, 0, !starts(parts, steps, at + 1));
 $('fast').onclick = () => { tapped = 0; if (!busy) { runOn(); return; } if (rush && !paused) return; hurry(true); voice.stop(); if (paused) { pauseIs('Pause'); free(); } turnOf(false); };
 function hold() { paused = true; holds++; gate = new Promise(r => { release = r; }); voice.stop(); pauseIs('Go on'); turnOf(true); }
 function free() { paused = false; release(); }
+let menuHolds = false, menuShut = Promise.resolve(), shutIt = () => {};                                                       // the menu is open: Pause, and it goes on after it, but not when the reader had pressed Pause before. left: they went to the guide, so it stays on Pause
+function behindMenu(on, left) { if (on) menuShut = new Promise(r => { shutIt = r; }); else shutIt(!left || menuHolds); if (on) { menuHolds = !$('guide').hidden && busy && !paused; if (menuHolds) hold(); } else if (menuHolds) { menuHolds = false; if (!left && busy && paused) $('pause').click(); } }
 
 /** Shows step i. One thing after the other: a sentence, then the turn it speaks of, then the next sentence. */
 async function go(i, done = 0, fast = false) {               // done: turns of this step that the reader has made already; fast: it runs to the next sub-step
@@ -410,7 +417,7 @@ async function go(i, done = 0, fast = false) {               // done: turns of t
   if (leaving) { await gate; if (on()) go(i + 1); return; }
   if (s.done && !matchMedia('(prefers-reduced-motion: reduce)').matches && !(await drawing.play(cube, ['y2', 'y2']))) return;      // the solved cube shows itself all round
   busy = false; pauseIs('Repeat'); turnOf(s.wait);
-  if (!s.wait && !s.end) { await pause(PACE.nextPage / tempo()); if (on() && !busy) go(i + 1); }
+  if (!s.wait && !s.end) { await pause(PACE.nextPage / tempo()); if (await menuShut === false) { menuShut = Promise.resolve(); if (on() && !busy) turnOf(true); return; } if (on() && !busy) go(i + 1); }
 }
 go.run = 0;
 function halt() { go.run++; busy = moving = false; hurry(false); free(); voice.stop(); drawing.stop(); const s = steps[at]; turned = s.turn.length; paint(s); drawing.matters = matters(s) || null; drawing.arrows = []; drawing.show(s.after, s.marks); pauseIs('Repeat'); turnOf(true); }
@@ -462,7 +469,8 @@ $('lostYes').onclick = () => {
 };
 $('lostPhotos').onclick = () => $('restart').click();
 $('again').onclick = () => { halt(); parts = [first(parts[0].colours, wayNow())]; build(); go(0); $('where').textContent = T('Your cube must look like this, or press New cube.'); };
-$('restart').onclick = () => { halt(); photos = []; look(); screen('photos'); };
+$('restart').onclick = () => { halt(); newPhotos(); };
+function newPhotos() { photos = []; look(); screen('photos'); }
 document.onkeydown = e => { if ($('guide').hidden || e.target.closest('button,a')) return; const [on, off] = words.lang === 'he' ? ['ArrowLeft', 'ArrowRight'] : ['ArrowRight', 'ArrowLeft']; if (e.key === on) $('next').click(); if (e.key === off) $('back').click(); if (e.key === ' ') { e.preventDefault(); $('pause').click(); } };
 addEventListener('resize', () => { if (!$('check').hidden) checked(); if (!$('guide').hidden && !busy) drawing.show(steps[at].after, steps[at].marks); });
 

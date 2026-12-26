@@ -7,9 +7,9 @@ const fs = require('fs'), os = require('os'), path = require('path');
   const [out, ...files] = process.argv.slice(2);
   const b = await chromium.launch();
   const p = await b.newPage({viewport: {width: 1000, height: 400}});
-  const html = '<body style="margin:8px;background:#fff;display:grid;grid-template-columns:repeat(${process.env.COLS || 4},1fr);gap:8px">' +
+  const html = `<body style="margin:8px;background:#fff;display:grid;grid-template-columns:repeat(${process.env.COLS || 4},1fr);gap:8px">` +
     files.map(f => `<img src="file://${path.resolve(f)}" style="width:100%;border:1px solid #ccc">`).join('') + '</body>';
-  const tmp = path.join(os.tmpdir(), 'svg-preview.html');
+  const tmp = path.join(os.tmpdir(), `svg-preview-${process.pid}.html`);
   fs.writeFileSync(tmp, html);
   await p.goto('file://' + tmp); await p.waitForTimeout(300);
   await p.screenshot({path: out, fullPage: true}); await b.close();

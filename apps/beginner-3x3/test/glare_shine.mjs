@@ -3,8 +3,8 @@
 //   node test/glare_shine.mjs POINTS.json      POINTS.json: from test/glare.cjs DIR POINTS.json
 import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path';
 const src = new URL('../src/', import.meta.url).pathname, tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'shine-'));      // a copy of src that also exports what is inside assemble.js
-fs.cpSync(src, tmp + '/src', { recursive: true }); fs.writeFileSync(tmp + '/package.json', '{"type":"module"}'); fs.appendFileSync(tmp + '/src/assemble.js', '\nexport { judged, labOf, linear };\n');
-const A = await import(tmp + '/src/assemble.js'); fs.rmSync(tmp, { recursive: true });
+fs.cpSync(src, tmp + '/apps/x/src', { recursive: true }); fs.cpSync(src + '../../shared', tmp + '/apps/shared', { recursive: true }); fs.writeFileSync(tmp + '/package.json', '{"type":"module"}'); fs.appendFileSync(tmp + '/apps/x/src/assemble.js', '\nexport { judged, labOf, linear };\n');
+const A = await import(tmp + '/apps/x/src/assemble.js'); fs.rmSync(tmp, { recursive: true });
 const { seen, points } = JSON.parse(fs.readFileSync(process.argv[2])), Q=[6,3,0,7,4,1,8,5,2], around=s=>[0,1,2,3].reduce(l=>[...l,Q.map(i=>l[l.length-1][i]).join('')],[s]).slice(0,4), CS=[...'YWBGRO'];
 const med=a=>a.slice().sort((x,y)=>x-y)[a.length>>1], inner=l=>l.filter((_,n)=>Math.abs((n/13|0)-6)<5&&Math.abs(n%13-6)<5), m3=l=>[0,1,2].map(k=>med(l.map(p=>p[k])));
 const least=(l,part)=>m3(l.slice().sort((a,b)=>Math.min(...a)-Math.min(...b)).slice(0,Math.ceil(l.length*part)));

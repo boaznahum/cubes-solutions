@@ -6,10 +6,11 @@ import { kind, moved } from './cube.js';
 import { apart } from './apart.js';
 import { NAMES } from './assemble.js';
 import { solved5 } from './guide5.js';
+import { FIRST } from './layers.js';
 import { only6, solved } from './guide6.js';
 
 export const SAY34 = {
-  part: { 1: 'Step 1: the yellow layer.', 2: 'Step 2: the long tiles up.', 3: 'Step 3: the long tiles home.', 4: 'Step 4: the yellow centres.', 5: 'Step 5: finish the 3x3.', 6: 'Step 6: the small pieces.' },
+  part: { 1: `Step 1: the ${FIRST}.`, 2: 'Step 2: the long tiles up.', 3: 'Step 3: the long tiles home.', 4: 'Step 4: the yellow centres.', 5: 'Step 5: finish the 3x3.', 6: 'Step 6: the small pieces.' },
   goal: { 2: ['Eight long tiles must stand at the top, next to the yellow face.', 'On which side face is not important yet.'], 3: 'Each long tile goes to the face of its colour.', 4: 'The small pieces inside the yellow face must all be yellow.' },
   stays: 'A tile left of the centre stays left, a tile right of the centre stays right.',
   compare: "Compare your cube with the picture. If it isn't the same, press I'm lost.",
@@ -17,7 +18,7 @@ export const SAY34 = {
   good: 'Good.',
   wrong: n => `${n} long tiles are on the wrong face.`,
   below: n => (n === 1 ? 'One yellow piece is not on top yet.' : `${n} yellow pieces are not on top yet.`),
-  line: 'The yellow layer must match the centres of the sides.',
+  line: `The ${FIRST}, must match the centres of the sides.`,
   tile: c => `This tile is ${c}. It belongs on the ${c} face, in the cyan outline.`,
   two: 'Two swaps at once: these two tiles go home.',
   bring: 'One of the two places must be in front.',
@@ -35,7 +36,7 @@ export const SAY34 = {
   undo4: 'And the undo: the front turns back.',
   merged4: { Fw: 'The f of the case and the undo F together are one turn, Fw.', "Fw'": "The f' of the case and the undo F' together are one turn, Fw'." },
   turnUw: { Uw: 'Turn Uw: the top two layers.', Uw2: 'Turn Uw2: the top two layers, twice.', "Uw'": "Turn Uw': the top two layers, the other way." },
-  over: { 1: 'The yellow layer is done. Step 1 is done.', 3: 'All long tiles are home. Step 3 is done.', 4: 'The whole yellow side is done. Step 4 is done.', 5: 'The big 3x3 is solved. Step 5 is done.', 6: 'The whole cube is solved. Well done!' },
+  over: { 1: `The ${FIRST}, is done. Step 1 is done.`, 3: 'All long tiles are home. Step 3 is done.', 4: 'The whole yellow side is done. Step 4 is done.', 5: 'The big 3x3 is solved. Step 5 is done.', 6: 'The whole cube is solved. Well done!' },
   misread: 'Some small squares were not read right. Press Put the colours right.',
   noCase: 'The guide has no case for this cube.',
 };

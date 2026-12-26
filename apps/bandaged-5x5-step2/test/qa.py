@@ -40,7 +40,7 @@ def on_site(f, method="GET"):
 def version():
     """(mark of the files on the site, files here that differ from them)"""
     ours = [f for f in git("ls-files", NAME).split("\n") if (f.count("/") == 2 and f.endswith((".html", ".css", "cubes.json"))) or f.startswith(NAME + "/src/") or f.endswith("/index.json")]
-    files = ours + GUIDE
+    files = ours + GUIDE + [f for f in git("ls-files", "apps/shared").split("\n") if f.count("/") == 2 and f.endswith(".js")]
     with ThreadPoolExecutor(8) as pool:
         got = dict(zip(files, pool.map(on_site, files)))
     return hashlib.sha1(b"".join(hashlib.sha1(got[f]).digest() for f in files)).hexdigest()[:12], [f for f in files if open(os.path.join(ROOT, f), "rb").read() != got[f]]
@@ -77,7 +77,7 @@ TESTS = {"photos, question, cube: back and forward": NODE + "ways_back.cjs", "th
 if PHOTOS:
     real = sorted(glob.glob(os.path.join(PHOTOS, "real", "*")))
     TESTS = {"stickers moved": f"node test/stickers.mjs {PHOTOS}/faces.json 6", **({"page, real photos": "PART=4 " + NODE + "browser.cjs '' " + " ".join(f"{real[-1]}/{k}.jpg" for k in range(1, 7))} if real else {}), **TESTS}
-ALONE = {"all photo sets": f"python3 test/photos.py {PHOTOS} sets"} if PHOTOS else {}      # it uses the whole computer
+ALONE = {"all photo sets": f"python3 test/photos.py {PHOTOS} sets", "reflections on the stickers": f"python3 test/photos.py {PHOTOS} shine"} if PHOTOS else {}      # it uses the whole computer
 NO_TEST = {"pages_shots.cjs", "words_of.mjs", "site.cjs", "drawn_shots.cjs", "fast_shots.cjs", "parts6_shots.cjs", "three_shots.cjs", "pace_look.cjs", "safe_shots.cjs", "lit_shots.cjs", "talk_shot.cjs", "slot_shots.cjs", "save_shots.cjs", "step1_shots.cjs", "arrow_shots.cjs", "reading_shots.cjs", "ask.mjs", "ask34.mjs", "ask5.mjs", "ask6.mjs", "ask1.mjs", "buttons.cjs", "analyse_shots.cjs", "real_set.py", "qa.py", "turning.cjs", "hebrew_shots.cjs", "light.mjs", "squares.mjs", "crude_fixes.py", "look.cjs"}      # helpers, pictures for the eye, measurements; light.mjs runs in photos.py
 
 

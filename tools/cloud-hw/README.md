@@ -2,7 +2,7 @@
 
 If the computer at home fails, a machine with an NVIDIA L4 in Google Cloud draws the cube pictures of the videos. While the home computer works, it does the work.
 
-**State, 2026-12-26: prepared and tested without a card. Nothing exists in Google yet:** Boaz's part is [FOR-BOAZ.md](FOR-BOAZ.md).
+**State, 2026-12-26: prepared and tested without a card. Put off until Boaz is at a computer. Nothing exists in Google yet:** Boaz's part is [FOR-BOAZ.md](FOR-BOAZ.md).
 
 ## How it works
 

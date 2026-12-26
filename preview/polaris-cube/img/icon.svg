@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Polaris Cube">
+<style>
+.ink{fill:#161614}.cut{stroke:#161614}.lab{stroke:#161614;fill:none}
+.star{fill:#f2c230}.corner{fill:#f6d75c}.tri{fill:#f9e48f}
+.side{fill:#ecebe6}.go{fill:#c2255c}.gol{stroke:#c2255c;fill:none}.dim{fill:#77766f}
+text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+@media screen and (prefers-color-scheme: dark){.ink{fill:#f2f1ec}.cut{stroke:#f2f1ec}.lab{stroke:#f2f1ec}
+.side{fill:#3a3a36}.go{fill:#ff8fb1}.gol{stroke:#ff8fb1}.dim{fill:#a9a8a0}}
+</style>
+<polygon class="star cut" points="32.0,4.0 39.8,24.2 60.0,32.0 39.8,39.8 32.0,60.0 24.2,39.8 4.0,32.0 24.2,24.2" stroke-width="2.2" stroke-linejoin="round"/>
+<polygon class="corner cut" points="43.2,4.0 60.0,4.0 60.0,20.8 44.9,26.1 39.8,24.2 37.9,19.1" stroke-width="2.2" stroke-linejoin="round"/>
+<polygon class="tri cut" points="32.0,4.0 43.2,4.0 37.9,19.1" stroke-width="2.2" stroke-linejoin="round"/>
+<polygon class="tri cut" points="60.0,20.8 60.0,32.0 44.9,26.1" stroke-width="2.2" stroke-linejoin="round"/>
+<polygon class="corner cut" points="60.0,43.2 60.0,60.0 43.2,60.0 37.9,44.9 39.8,39.8 44.9,37.9" stroke-width="2.2" stroke-linejoin="round"/>
+<polygon class="tri cut" points="60.0,32.0 60.0,43.2 44.9,37.9" stroke-width="2.2" stroke-linejoin="round"/>
+<polygon class="tri cut" points="43.2,60.0 32.0,60.0 37.9,44.9" stroke-width="2.2" stroke-linejoin="round"/>
+<polygon class="corner cut" points="20.8,60.0 4.0,60.0 4.0,43.2 19.1,37.9 24.2,39.8 26.1,44.9" stroke-width="2.2" stroke-linejoin="round"/>
+<polygon class="tri cut" points="32.0,60.0 20.8,60.0 26.1,44.9" stroke-width="2.2" stroke-linejoin="round"/>
+<polygon class="tri cut" points="4.0,43.2 4.0,32.0 19.1,37.9" stroke-width="2.2" stroke-linejoin="round"/>
+<polygon class="corner cut" points="4.0,20.8 4.0,4.0 20.8,4.0 26.1,19.1 24.2,24.2 19.1,26.1" stroke-width="2.2" stroke-linejoin="round"/>
+<polygon class="tri cut" points="4.0,32.0 4.0,20.8 19.1,26.1" stroke-width="2.2" stroke-linejoin="round"/>
+<polygon class="tri cut" points="20.8,4.0 32.0,4.0 26.1,19.1" stroke-width="2.2" stroke-linejoin="round"/>
+</svg>
