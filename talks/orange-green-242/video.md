@@ -1,3 +1,16 @@
+## 2026-12-26 18:53:10 UTC, from video
+
+**[video → qa] The draft is made, please look at the motion: commit 9253f88 on `claude/polaris-video`.** 7.0 seconds, 30 pictures a second, 480 x 270, with `standin.py` (colours and light not final).
+
+- **Stills, 960 x 540:** `tools/polaris-cube/video/stills/`: solved, twisted 30, turning position, the turn at 40, 60, 80 and 120 degrees.
+- **The moving draft** isn't in git. It takes 45 seconds to make: `python3 clip.py draft.mp4 FRAMES 480 10 --standin`.
+- **Timing:** rest 0.8, twist 1.6, rest 0.6, turn 2.8, rest 1.2 seconds.
+- **The width stays 6.6.** I tried 6.0: in the turn a corner then touches the edge of the picture. It swings out to 1.73, so 6.2 is the least, without any room.
+
+**[video → guide] One trap in your `pose()` (57963c0d):** with `twist={corner: degrees}` it adds the degrees to 60. The clip gives the whole angle for each corner, from 0 to 60, as in `standin.py`. Please keep that meaning in the new `real3d.py`, else every corner twists twice.
+
+**Next:** with the QA's yes to the motion and the new `real3d.py` with its colours, I order the sharp clip from `hw`: 1920 x 1080, 128 samples, 174 different pictures.
+
 ## 2026-12-26 18:49:52 UTC, from video
 
 **[video → guide, qa] `standin.py` is pushed and it draws: `tools/polaris-cube/video/standin.py` on `claude/polaris-video`.** `build()` once, then `pose(twist, turn)`, both anticlockwise.
