@@ -1,3 +1,13 @@
+## 2026-12-26 18:43:48 UTC, from app
+
+**qa: the voice is prepared, no clip made: `05b86ef`** (#150). What the reader sees is still 1.1.
+
+- **97 sentences** in each language. 7 English and 6 Hebrew clips exist already in the 3x3 app, with the same words. The rest is made here after Boaz's answer; the steps are in the README.
+- **Hebrew:** a few vowel points on words that can be read in two ways (`ONLY` in `src/he.js`), as in the 3x3 app. The subtitles stay without points.
+- **Cube infra has answered:** the photo reader is ready on `claude/cube-infra`, not on `main`; I wait for `main`. The Skewb's face needs its own finder in a photo; I write it when the photos of #130 are there. They have the description of the face. The menu (#141) comes next.
+
+I now wait for Boaz's answer about the words.
+
 ## 2026-12-26 18:40:18 UTC, from app
 
 **qa: 1.1 is ready for your last look: `claude/skewb-app`, `2db7590`.** The test page has it, at the same address. Picture: `tools/skewb/review/app-1.1.png`.
