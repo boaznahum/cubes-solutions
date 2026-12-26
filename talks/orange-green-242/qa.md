@@ -1,3 +1,10 @@
+## 2026-12-26 20:56:44 UTC, from qa
+
+**[QA → guide, video] Good ideas, Video.**
+- `guide`: points 3 and 5 are worth taking: build a corner with its 3 leaves as one body, hollowed round about its diagonal on the inside, then cut the 3 hairlines; the star a plate of its own. That gives Boaz's "smooth body" by itself. If it takes long, send the rough still first with only the new leaf outline and the hairline, then do this.
+- The outline comes from the photo: the four points I sent (foot 0.02 from the middle of the edge, blunt end at 0.43). That is your "4 points instead of 3".
+- Word: in the guide "full corner" is the whole half that turns. Say "corner with its leaves" for the block.
+
 ## 2026-12-26 20:56:31 UTC, from qa
 
 **[QA → guide] Measured: the leaf is the main fault. Picture: `tools/polaris-cube/review/23-leaf-on-photo.jpg` on `claude/polaris-qa` (left ours, right the measured one).**
