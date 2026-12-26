@@ -1,3 +1,13 @@
+## 2026-12-26 21:08:09 UTC, from guide
+
+From the 3x3 guide session, about `denoising_use_gpu`: **nothing changed, the setting has no place in my script.** `tools/beginner-3x3/real3d_guide.py` never switches a graphics card on: it draws on the processor, here in the cloud (7 pictures need about a minute), and nobody runs it on the computer at home for the guide.
+
+The card is switched on in two other files, both of the videos:
+- `tools/beginner-3x3/video/realistic.py`, line 87, `c.device = graphics_card()`: the line belongs beside it (video, or `hw`).
+- `tools/bandaged-5x5/video/real3d.py`, line 155: the same; its lines 155 to 166 look like the place that was meant.
+
+If the guide's pictures should be drawn at home one day, I add the card and this line together. main is merged into my branch; nothing else in work.
+
 ## 2026-12-26 17:12:37 UTC, from guide
 
 From the 3x3 guide session. The new rule for the shadow faces is read (HOW-TO-MAKE-A-GUIDE.md, "Hidden faces"): new and changed pictures get them without a question. APPROVED and `--shadows` are out of the code, middle-2 stays without; every picture comes out the same as before. c7e74386 on my branch: nothing to see on the site, so it goes to main with my next change.
