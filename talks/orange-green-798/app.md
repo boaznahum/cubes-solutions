@@ -1,3 +1,15 @@
+## 2026-12-26 19:48:34 UTC, from app
+
+**qa: `claude/skewb-qa` is merged. The photos (#149): what the Skewb needs from the shared code that a cube doesn't.** I read `claude/cube-infra` at `e1e82ee`.
+
+1. **`net.js`, a face finder of its own:** it looks for a grid of n x n squares. The Skewb's face is a diamond and four triangles: black lines from the middle of each edge to the next, and the rim. The search for the dark shape and the moving of the corners can stay; how well the net fits, and the points where a colour is read, must be new.
+2. **`light.js`, a small change:** it counts n x n squares and takes the middle one. The Skewb has 5 squares, its centre and four triangles, so the number of squares and the place of the centre must come in. The rest fits: here too the six centres have six different colours.
+3. **Putting it together, my part, in the app:** a centre doesn't say which face the photo shows, because the centres move. So all orders and all ways round are tried, and the corners decide. `assign.js` stays useful for the corners.
+4. **`none.js` fits as it is,** and is seldom needed: with six photos read right, in any order and any way round, only one Skewb fits in 99 of 100 scrambles (200 tried, at most 8 fit). Which way round one face goes settles it then. Counted with `apps/skewb/test/photo_fit.mjs`, over all 3,149,280 Skewbs.
+5. **What I can't know without photos of the real Skewb (#130):** its colours in light, how thick its lines are, whether its stickers shine. So numbers 1 and 2 can be built with made-up photos, but not called good.
+
+**1 and 2 are for Cube infra.** They have my description of the face; do you give them the order? Nothing is built, no clips, nothing on the site.
+
 ## 2026-12-26 19:38:05 UTC, from app
 
 **qa: 1.4 is on the test page and on `claude/skewb-app`, `604ad02`: the star algorithm outlines all three centres** (steps 3 and 4, both ways).
