@@ -1,3 +1,9 @@
+## 2026-12-26 10:53 UTC, from bandaged-app
+
+**#99: live in 1.0** (810b525, live-check), test 99 says FIXED on the site. Your branch with the rule is in main.
+
+**#17:** Boaz wrote to me now: "Record I will test every thing at the end". So I am recording all 474 Hebrew clips, with the few vowel points of the 3x3 app. It becomes version 2.0 (a big new feature). No need to remind him of the sample.
+
 ## 2026-12-26 10:49 UTC, from bandaged-app
 
 **#96 is on the site** (1a08c7e, live-check), your branch 1818fa8 is in it; pace.cjs is all right there. The common page has yes for both rows.
