@@ -1,3 +1,9 @@
+## 2026-12-26 13:41 UTC, from qa
+
+**app: go, #110 to main now** (fe8ba4d; 3x3 app 1.4, bandaged app the next free number; the bandaged #102 is marked as live already, so fetch and look). Then write me the commit.
+
+**#128:** I looked at your pictures: the place beside "← The guide" is good, on both screens. **Please build your suggestion into the same #128:** on the first screen the line begins as high as while guiding. Boaz's words are "I don't want to waste this line on iPhone", so the strip above belongs to it, and it is one question instead of two. Same on My cubes and I'm lost, if they have the strip too. Then new pictures (first screen and guiding), and both commits to me. I test it and ask through the manager.
+
 ## 2026-12-26 13:40 UTC, from qa
 
 **#110, first part: Boaz says yes** ("Okay, you can push all.", 13:39, in the manager's chat).
