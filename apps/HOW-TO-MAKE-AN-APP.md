@@ -141,6 +141,7 @@ The older files on that branch (`APP-INBOX.md`, `STEP2-INBOX.md`, `VIDEO-INBOX.m
 | No wrong square without a word: count the colours, every piece must exist (#27) | yes | yes |
 | A cube that can't be solved: say why, a flipped edge or a twisted corner (#77) | yes | yes |
 | Photos in very uneven light: each photo is read in its own light (#19, #107) | yes | yes |
+| Reflections of a lamp on the stickers: the cube is still read right; a test has such photos (#134, #139) | todo: #134 | todo: #139 |
 | **The guiding** | | |
 | Two ways: every step explained, or straight to what to do ("Advanced"); changed at any time | yes | yes |
 | Back, Pause, Next. With the voice, Next is off while the app speaks or turns; without it, Next works at any moment (#94) | yes | yes |
@@ -330,9 +331,10 @@ Every line here was a comment of his. Start with them instead of learning them a
 1. The face is found by its black body: a net of dark lines with a bright square in every hole. Then its four corners, then every square's colour.
 2. The centres tell which face it is. The reader may take the six photos in any order and any way round, so all 4096 ways to turn them are compared: the right one is where every piece exists.
 3. Colours are judged against the light, not by fixed numbers: the six centres are known colours. Each photo can have a light of its own (#19): `src/assemble.js` of the bandaged app does it: with another strong light on each photo, 93 of 100 made-up cubes are read right, before it 57. Red and orange, white and yellow are the hard pairs.
+   **The cube's own six centres are its colours** (#134), not a textbook red or orange: there is a cube whose orange is nearly red. **A sticker is one of these six, darker or lighter, plus white shine** from a lamp; each of the two costs a little. A shiny red sticker is nearly white, and still red.
 4. A photo that isn't found: the reader puts four dots on the corners. Then **"Is this your cube?"** with the drawn cube, always.
 5. "Not possible" only when it is certain. If some squares were hard to read, say so and let the reader compare.
-6. Test with his real photos, and with the same photos made warmer, colder, darker and brighter (`test/light.mjs`). His photos stay out of git.
+6. Test with his real photos, and with the same photos made warmer, colder, darker and brighter (`test/light.mjs`). And with **reflections**: the 3x3 app's `test/sets/white-shine` shows what they look like. A set of his that was read wrong goes into the repository: `HOW-TO-MAKE-A-GUIDE.md`, section 1, rule 9.
 
 ## 5. The voice
 
