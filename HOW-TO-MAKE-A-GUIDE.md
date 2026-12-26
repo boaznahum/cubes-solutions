@@ -77,7 +77,8 @@ gh api -X DELETE 'repos/boaznahum/cubes-solutions/issues/7/labels/working'
 | Hardware | | `hw` |
 | Manager | | `manager`, only for "who goes first?" |
 
-- **A new cube** that Boaz activates: the manager creates the four sessions ("NAME app QA", "NAME app", "NAME guide", "NAME video"), their talk, the labels and the first issues, gives each session its text, and sees that each one answers. The Guide begins; App and Video read the rules and wait until the QA says that the guide is final.
+- **Each session says who it is, at once** (Boaz, 2026-12-26): it has its own branch, in its own work tree, and as the very first thing after its first prompt it makes that branch and its role file, and pushes both: `bash tools/talk.sh iam BRANCH "TITLE" ID:ME ...`. The role file is `roles/BRANCH.md` on the inbox branch, because the branch name is the one thing that is unique and stays after a clear or on a new machine. At every start `bash tools/talk.sh who` runs by itself and tells the session its role and its talks.
+- **A new cube** (the skill `new-cube`) that Boaz activates: the manager creates the four sessions ("NAME app QA", "NAME app", "NAME guide", "NAME video"), their talk, the labels and the first issues, gives each session its text, and sees that each one answers. The Guide begins; App and Video read the rules and wait until the QA says that the guide is final.
 - **The manager looks after them:** it knows which session of each cube is there, silent or missing, and tells Boaz.
 
 ### Two sessions that talk to each other (Boaz, 2026-12-25)
