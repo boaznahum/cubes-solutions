@@ -1,4 +1,5 @@
-// Six read faces, in any order and any way round -> one cube.
+// Six read faces, in any order and any way round -> one cube. The light and the colours: apps/shared/light.js.
+import { colourReader, far, mid, spun } from '../../shared/light.js';
 import { big, CELLS, Cube, PIECES, FACES, kind, pieceOf } from './cube.js';
 
 export const COLOUR_OF = { F: 'B', R: 'R', B: 'G', L: 'O', U: 'Y', D: 'W' };
@@ -6,27 +7,11 @@ export const NAMES = { B: 'blue', R: 'red', G: 'green', O: 'orange', Y: 'yellow'
 const FACE_OF = Object.fromEntries(Object.entries(COLOUR_OF).map(([f, c]) => [c, f])), CS = Object.keys(NAMES);
 const LONG = .75;                     // a line this bright (against its squares) is no black line: one long tile. Real photos: 0.97+ or under 0.52
 
-const linear = rgb => rgb.map(v => { v /= 255; return v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; });
-const lab = rgb => labOf(linear(rgb));
-function labOf([r, g, b]) {
-  const f = t => (t > .008856 ? Math.cbrt(t) : 7.787 * t + 16 / 116);
-  const x = f((.4124 * r + .3576 * g + .1805 * b) / .9505), y = f(.2126 * r + .7152 * g + .0722 * b), z = f((.0193 * r + .1192 * g + .9505 * b) / 1.089);
-  return [(116 * y - 16) * .5, 500 * (x - y), 200 * (y - z)];      // brightness counts half: shadows
-}
-const far = (a, b) => Math.min(45, Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2])), mid = a => a.slice().sort((x, y) => x - y)[a.length >> 1];
 const PLAIN = { Y: [236, 226, 50], W: [226, 224, 222], B: [90, 164, 220], G: [47, 160, 80], R: [189, 47, 69], O: [240, 122, 44] };
-const LIN = Object.fromEntries(CS.map(c => [c, linear(PLAIN[c])])), NOMINAL = Object.fromEntries(CS.map(c => [c, labOf(LIN[c])]));
-const perms = l => (l.length < 2 ? [l] : l.flatMap((x, i) => perms([...l.slice(0, i), ...l.slice(i + 1)]).map(p => [x, ...p])));
+const { NOMINAL, centres, inLight, ownLights, shining } = colourReader({ n: 5, plain: Object.fromEntries(CS.map(c => [c, PLAIN[c]])), middle: 3 }), spin = spun(5);
 
-/** The light in the photos, if the centres have these colours: how strong its red, green and blue are. A warm lamp has little blue. */
-function light(C, p) { return [0, 1, 2].map(k => Math.max(.02, C.reduce((s, c, i) => s + c[k] * LIN[p[i]][k], 0) / C.reduce((s, c, i) => s + LIN[p[i]][k] ** 2, 0))); }
-const under = (c, g) => c.map((v, k) => v / g[k]);                 // the same square in plain light
-
-const sum = a => a[0] + a[1] + a[2];
-/** One photo's 25 colours in this light. Its centre's colour is known: that tells how bright the photo is. */
-function squaresIn(face, middle, lamp) {
-  const bright = Math.min(3, Math.max(1 / 3, sum(under(linear(face.squares[12]), lamp)) / sum(LIN[middle])));
-  const g = face.squares.map(q => labOf(under(linear(q), lamp.map(v => v * bright))));
+/** One photo's 25 squares in plain light -> their colours. The centre's is known. */
+function squaresIn(g, middle) {
   let now = NOMINAL;
   const pick = (v, k) => (k === 12 ? middle : CS.reduce((a, b) => (far(v, now[b]) < far(v, now[a]) ? b : a)));
   for (let n = 0; n < 4; n++) {
@@ -37,40 +22,18 @@ function squaresIn(face, middle, lamp) {
   return g.map(pick);
 }
 
-// Each photo in a light of its own (#19): the light in which its 25 squares look most like the six colours, if its centre is this colour. [how far off, the lamp]
-const TINTS = []; for (let r = -.5; r <= .61; r += .1) for (let b = -1.1; b <= .51; b += .1) TINTS.push([r, b]);
-function ownLight(face, middle) {
-  const q = face.squares.map(linear), m = sum(LIN[middle]);
-  const cost = ([r, b, s]) => { const l = [Math.exp(r), 1, Math.exp(b)], k = Math.exp(s) * sum(under(q[12], l)) / m, lamp = l.map(v => v * k); let d = 0;
-    q.forEach((v, i) => { const x = labOf(under(v, lamp)); d += i === 12 ? 3 * far(x, NOMINAL[middle]) : Math.min(...CS.map(c => far(x, NOMINAL[c]))); }); return [d / 27 + 2 * (Math.abs(r) + Math.abs(b)) + 4 * Math.abs(s), lamp]; };
-  let top = TINTS.map(([r, b]) => { const x = [r, b, 0]; return [cost(x), x]; }).sort((x, y) => x[0][0] - y[0][0]).slice(0, 4);
-  top = top.map(([c, x]) => { for (let h = .08; h > .01; h /= 2) for (let go = true; go;) { go = false; for (let k = 0; k < 3; k++) for (const s of [h, -h]) { const y = x.slice(); y[k] += s; const d = cost(y); if (d[0] < c[0] - 1e-6) { c = d; x = y; go = true; } } } return [c, x]; });
-  return top.sort((x, y) => x[0][0] - y[0][0])[0][0];
-}
-/** The best ways to say which photo has which centre, each photo in its own light: [{centre, read}, ...] */
-function ownLights(faces) {
-  const M = faces.map(f => Object.fromEntries(CS.map(c => [c, ownLight(f, c)])));
-  return perms(CS).map(p => [p.reduce((s, c, i) => s + M[i][c][0], 0), p]).sort((a, b) => a[0] - b[0]).slice(0, 5).map(([, centre]) => ({ centre, read: faces.map((f, i) => squaresIn(f, centre[i], M[i][centre[i]][1])) }));
-}
+/** The best ways to say which photo has which centre, each photo in its own light (#19): [{centre, read}, ...] */
+const ownReads = faces => ownLights(faces, 5).map(({ centre, lamps }) => ({ centre, read: faces.map((f, i) => squaresIn(inLight(f, centre[i], lamps[i]), centre[i])) }));
 
 /** The colour of every square, from the six photos: the centres first (six different colours, one light), then each photo. */
 function colours(faces) {
-  const C = faces.map(f => linear(f.squares[12]));
-  let best = [1e9];
-  for (const p of perms(CS)) {
-    const g = light(C, p), tint = Math.abs(Math.log(g[0] / g[1])) + Math.abs(Math.log(g[2] / g[1]));
-    const d = p.reduce((s, c, i) => s + far(labOf(under(C[i], g)), NOMINAL[c]), 0) + 10 * tint;
-    if (d < best[0]) best = [d, p, g];
-  }
-  const [, centre, lamp] = best, mids = C.map(c => labOf(under(c, lamp))), own = mids.map(m => CS.slice().sort((a, b) => far(m, NOMINAL[a]) - far(m, NOMINAL[b]))[0]);
-  const twice = own.map((c, i) => (c !== centre[i] && far(mids[i], NOMINAL[centre[i]]) - far(mids[i], NOMINAL[c]) > 14 ? i : -1)).filter(i => i >= 0);
+  const { centre, lamp, own, twice } = centres(faces);
   if (twice.length) return { error: 'twice', twice: twice.map(i => own[i]), missing: twice.map(i => centre[i]) };
   // read[t][i]: photo i in the light of the six centres (t = 0), in plain light (2), in between (1). A phone may colour each photo its own way.
-  const read = [1, 0, .5].map(t => faces.map((f, i) => squaresIn(f, centre[i], lamp.map(v => v ** t))));
+  const read = [1, 0, .5].map(t => faces.map((f, i) => squaresIn(inLight(f, centre[i], lamp.map(v => v ** t)), centre[i])));
   return { centre, read };
 }
 
-const spin = i => (i % 5) * 5 + 4 - Math.floor(i / 5);             // square i after a quarter turn of the photo, clockwise
 const RING = PIECES.map(ids => ({ ids, type: kind(ids[0]) }));
 /** A piece's name by its colours, the same whichever way it sits. An edge half also has a left and a right form. */
 function nameOf({ ids, type }, col) {
@@ -152,7 +115,7 @@ function common(faces, c) {
 export function assemble(faces) {
   const c = colours(faces); let best = { bad: 1e9 };
   if (!c.error) best = common(faces, c);
-  if (best.bad) for (const o of ownLights(faces)) {
+  if (best.bad) for (const o of ownReads(faces)) {
     let r = { use: [], ...together(faces, o.centre, o.read) };
     if (r.bad && !c.error && o.centre.join() === c.centre.join()) for (let i = 0; i < 6; i++) for (const t of [0, 1, 2]) { const read = (r.read || o.read).map((v, j) => (j === i ? c.read[t][i] : v)), x = together(faces, o.centre, read); if (x.bad < r.bad) r = { ...x, read }; }
     if (r.bad < best.bad) best = r; if (!best.bad) break;
