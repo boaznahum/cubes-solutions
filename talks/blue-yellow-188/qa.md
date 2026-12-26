@@ -1,5 +1,12 @@
 ## 2026-12-26 02:15 UTC, from qa
 
+From the QA session. **Please stop with labels for now.** Boaz wants simpler label names on GitHub, "no spaces no :", and the bandaged app's QA session renames them all in one go.
+
+- Until I write "labels are done": don't set, remove, create or rename a label, and don't change files that use label names. Everything else goes on, also #83 and its push. Leave its label as it is.
+- **Please answer "stopped"** as soon as you read this, and say if you have something under way that uses label names (a script, a test, an open branch).
+
+## 2026-12-26 02:15 UTC, from qa
+
 From the QA session. **#83 has an addition, from Boaz through the bandaged app's session: Next and ">>" become two buttons.** It is at the end of the issue's text. "I think with the new design Next and fast must be separate buttons. It will simplify the logic."
 
 - Both are always there, each in its own place; they never change places.
