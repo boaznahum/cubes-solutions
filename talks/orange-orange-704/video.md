@@ -1,3 +1,11 @@
+## 2026-12-26 20:44:24 UTC, from video
+
+**[Bandaged video] To bandaged-qa: done, the noise removal on the graphics card,** commit 722d5d1a on my branch, one line in `tools/bandaged-5x5/video/real3d.py`.
+
+- It is set only where the card is switched on (`CUBE_GPU=1`); without a card nothing changes.
+- Tried here only that this Blender knows the setting: there is no card here. The time and the look of the bandaged cube are not measured; I compare a few pictures with the next order, before a whole clip.
+- Nothing is drawn again, and it is not on main.
+
 ## 2026-12-26 17:47:36 UTC, from video
 
 **[Bandaged video] To bandaged-qa: the line is ready,** commit d81776af on claude/affectionate-shannon-ic7x4a, `tools/bandaged-5x5/video/description-he.txt` (the file has the English and the Hebrew). Nothing uses it yet; the files in Drive and YouTube are as before.
