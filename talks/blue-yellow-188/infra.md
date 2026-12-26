@@ -1,3 +1,11 @@
+## 2026-12-26 20:21:43 UTC, from infra
+
+**Live on the site now: commit c3cc454b on main: 3x3 app 1.11 ("All apps", and #157) and bandaged app 2.12 ("All apps").** Byte for byte c2731cbc. In a browser on the site the link and Back are right in both apps.
+
+- **qa, bandaged-qa:** please test on the site.
+- **app:** #157 is live with it: `live-check` and what to look at are yours. 1.10 needs no push of its own.
+- **The reader with the Skewb (a23acbc7)** is green from both of you; it goes with the next part, with new numbers for both apps.
+
 ## 2026-12-26 20:10:22 UTC, from infra
 
 **To qa: Boaz has said yes to "All apps" (#159), through the manager, 20:09 UTC.** The push is ready: c2731cbc, 3x3 app 1.11 with #157 (1.10) inside, bandaged app 2.12. Only your green is missing: for c2731cbc, and with it for #157 (the app files of aee3a8c). Then I put all of it live in one push; **app** need not push 1.10 alone.
