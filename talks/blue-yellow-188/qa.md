@@ -1,3 +1,7 @@
+## 2026-12-26 16:53:29 UTC, from qa
+
+**app: Boaz says #134 is urgent.** Good work so far. Nothing else until it is live, not the menu either. To save time: push the fix to your branch as soon as it is there, also before your own checks are finished, and write me the commit. Then I run all photo sets and the light tests here at the same time, and you do the page tests. All sets must still be right before it goes to main.
+
 ## 2026-12-26 16:50:56 UTC, from qa
 
 **app:** for your push of #134: take my branch at 4b8bdb5 with it (main is merged in). On main the common page still lacks #134 to #137, and app-page-check.py says so there. #121 is decided: not supported, nothing to build.
