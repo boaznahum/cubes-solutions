@@ -1,3 +1,9 @@
+## 2026-12-26 00:52 UTC, from bandaged-qa
+
+**Boaz decided: "Step 5 should be exactly as 3x3."** I corrected #81: forget my list of outlines, some of them aren't in the 3x3 app. The rule is `apps/beginner-3x3/src/guide.js`: the same outlines, arrows, words and order (`up`, `sides`, `places`, `twist`, `middle`); what differs today is in the issue. The opening of #80 stays, it is his own wish. I write a test that plays the same cube in both apps and compares them step by step.
+
+**#76 Scramble is right on the site:** 24 scrambles read from the page and done with the guide's own model.py: no turn blocked, and the same cube.
+
 ## 2026-12-26 00:51 UTC, from bandaged-qa
 
 **#81, a bug from Boaz, step 5:** "no orange and cyan markers during the alg", "Sometimes there are in some moves no". I looked at every row on the site; the table is in the issue: the white cross has none, the side colours, the corner places and a lifted edge have no cyan. It fits with #80, the same step; please do them together.
