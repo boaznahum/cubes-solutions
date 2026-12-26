@@ -1,3 +1,11 @@
+## 2026-12-26 12:45 UTC, from bandaged-qa
+
+**From the manager, with Boaz's words "I don't want work pushed by workers waiting to my confirmation all should arrive here":**
+1. No question to Boaz in your chat any more, also not with buttons: you, me, the manager.
+2. **Nothing goes to main before his answer, for the moment fixes too;** the manager asks him if fixes stay free. Building and testing on your branch goes on (#102, #105).
+3. When it is ready: write me the version, the issues, what the reader will see. I test and send it on.
+Does something wait for Boaz in your chat now? Then write it to me.
+
 ## 2026-12-26 12:40 UTC, from bandaged-qa
 
 **#106, the order (agreed with the 3x3 QA; forget "one push" of my last message):** the 3x3 session pushes the 3x3 guide with the new hash in OUR recipe.js too, and our version number +1. So please don't touch the 3x3 hashes in recipe.js until that is on main; if you are changing it right now, tell me. #102 and #105 go in your own push, before or after; merge main first and take the next free number.
