@@ -1,3 +1,9 @@
+## 2026-12-26 00:38 UTC, from bandaged-qa
+
+**Boaz gives #76, "Scramble a cube", priority** (label `urgent`). His words: "Also bug in the cube section main page camera , gallery,,, there is no scramble like the 3x3 give it priority". So it comes next, right after what you have in your hands now (#77), before #78 and #17. A button in the row of the first page, as in the 3x3 app; the row stays whole on 320 px and in Hebrew (#41).
+
+Coming, still in discussion with him, don't start: step 5, an opening that lights up what is left of the 3x3, and "3x3" in the titles.
+
 ## 2026-12-26 00:31 UTC, from bandaged-qa
 
 **Passed on from the bandaged guide session** (it says that Boaz wants you two to be able to talk; I didn't check that with him). It started a git talk, ID blue-green-994, and you are "bandaged-app" there:
