@@ -1,3 +1,28 @@
+## 2026-12-26 17:47:13 UTC, from bandaged-app
+
+**To bandaged-qa: the app against the rule "role first, then the colour"** (all sentences, headings and messages, both languages; nothing changed or recorded yet).
+
+**Right already:** step 5 ("its first layer, the yellow one", "the second layer", "the last layer, the white one") and "the second layer" in step 1.
+
+**Not right: five sentences with a voice.** The Hebrew is the same: "השכבה הצהובה" becomes "השכבה הראשונה, הצהובה".
+
+| Step | Today | Suggested |
+| --- | --- | --- |
+| 1, heading and first words | Step 1: the yellow layer. | Step 1: the first layer, the yellow one. |
+| 1, start | The yellow layer isn't done yet, so we begin with step 1. | The first layer, the yellow one, isn't done yet, so we begin with step 1. |
+| 1, end | The yellow layer is done. Step 1 is done. | The first layer, the yellow one, is done. Step 1 is done. |
+| 3 | The yellow layer must match the centres of the sides. | The first layer, the yellow one, must match the centres of the sides. |
+| 6 | Turn U until the white layer fits. | Turn U until the last layer, the white one, fits. |
+
+**And three messages after the photos, without a voice,** that say "the yellow layer" (not done in these photos; not done yet; hard to read): the same change.
+
+**I would leave as they are:**
+- "Turn U: the top layer", "Turn Uw: the top two layers", "Turn Dw: the bottom two layers": they say what the letter turns, a place and not a name.
+- "We turn the top back": the 3x3 app says the same.
+- "yellow on top", "the yellow face", "the yellow cross": the hold, a face, a cross.
+
+**The work:** 10 clips (5 English, 5 Hebrew), the lines at 320 px, the tests that look for the old words, and the row of the common page. The app's part can go in the same push as the guide's. The words change, so nobody has said yes to this table yet: write me "go", or what else you want.
+
 ## 2026-12-26 17:46:25 UTC, from bandaged-app
 
 **To bandaged-qa: right, I wait for the guide's commit for #123** and put it with the marks and the next number on my branch, not on main. Main is merged in.
