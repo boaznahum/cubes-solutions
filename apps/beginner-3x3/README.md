@@ -15,6 +15,7 @@ A web page: six photos of a 3x3 in (or a scrambled or a ready cube), then it gui
 | `src/render.js`, `src/draw.js` | the realistic cube (WebGL), its hidden faces and outlines |
 | `src/voice.js`, `src/app.js` | the voice, the page |
 | `src/pace.js` | **all times of the guiding** (Boaz, issue 95): change a number there and it is changed for every reader |
+| `src/version.js` | **the version**, x.y, shown at the top (Boaz, issue 98). Every push that changes the app needs a higher one: `python3 tools/app-version-check.py` |
 | `src/colours.js` | the start colour of Advanced, and the guide's words and pictures in other colours |
 | `src/lasting.js` | the last cube and My cubes on the private Claude page: kept in that page's own store too. On the site it does nothing |
 | `src/he.js`, `src/words.js` | Hebrew: every sentence of the guiding, and all other texts of the page |
@@ -101,6 +102,7 @@ NODE_PATH=$(npm root -g) node test/skip.cjs [OUTDIR]              # the button t
 NODE_PATH=$(npm root -g) node test/sound.cjs [OUTDIR]             # the speaker at the top: off at once, the step goes on, the choice holds; the language in the middle; the camera button on phones
 NODE_PATH=$(npm root -g) node test/pace.cjs                       # the voice is off: the text rolls, Next at any moment, scrolling back, the three speeds; the voice off and on in the middle
 NODE_PATH=$(npm root -g) node test/pace_look.cjs OUTDIR           # pictures of it on six screens
+NODE_PATH=$(npm root -g) node test/screens_look.cjs OUTDIR [live]  # pictures of the first screen and the guiding, 390 px English and 320 px Hebrew
 NODE_PATH=$(npm root -g) node test/photo_sets.cjs DIR [live]      # the sets of photos through the whole page: the right cube, or no false one
 NODE_PATH=$(npm root -g) node test/live.cjs [here] [OUTDIR]       # the page on the site, on four screens: opens, fits, survives quick taps and a reload
 node test/photo_fit.mjs truth.json ...    # can the photos of a set be one real cube? If not: was a layer turned between two photos?
