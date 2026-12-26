@@ -8,7 +8,7 @@ import { KNOWN, KNOWN34, mark } from './recipe.js';
 import { changed, history, isWay, SAY, script, starts, wayAt } from './guide.js';
 import { CELLS, Cube, beside, moved, UP, yellowLayer } from './cube.js';
 import { Drawing, flat, HEX } from './draw.js';
-import { LOADING, Voice } from './voice.js';
+import { LOADING, Voice } from '../../shared/voice.js';
 import { PACE, timeFor } from './pace.js';
 import { about, packed, ready } from './bank.js';
 import * as mine from './mine.js';
@@ -381,7 +381,7 @@ for (const [event, on] of [['touchstart', true], ['touchend', false], ['touchcan
 // How fast it goes without the voice: the reader's choice, one dial for the text, the pauses and the turns. It is kept for the next visit.
 let pace = 'normal'; try { const t = localStorage.getItem(KEEP + '-pace'); if (Object.hasOwn(PACE.reader, t)) pace = t; } catch { /* private window */ }
 const tempo = () => (voice.on ? 1 : PACE.reader[pace]);
-voice.speed = () => PACE.reader[pace]; voice.held = () => inHand; voice.time = t => timeFor(T(t));
+voice.speed = () => PACE.reader[pace]; voice.held = () => inHand; voice.time = t => timeFor(T(t)); voice.key = T;
 document.querySelectorAll('[data-pace]').forEach(b => { b.onclick = () => { pace = b.dataset.pace; try { localStorage.setItem(KEEP + '-pace', pace); } catch { /* private window */ } quiet(); }; });
 /** What the page looks like with and without the voice. */
 function quiet() { speed(); $('rolled').classList.toggle('off', !voice.on); $('pace').hidden = voice.on; document.querySelectorAll('[data-pace]').forEach(b => b.setAttribute('aria-pressed', b.dataset.pace === pace)); if (voice.on) { inHand = false; $('rolled').scrollTop = 0; } }
