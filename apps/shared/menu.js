@@ -1,6 +1,6 @@
 // The menu at the start of the first line: the guide, the release notes, about (#141). It looks like the picture that Boaz chose (tools/cube-infra/menu_preview.cjs).
-// Its words, looks and what it does are here; what belongs to one app comes in: menu({ version, guide, code, does: { en, he }, notes: [[version, English, Hebrew], newest first] }).
-// It changes nothing of the app: the voice goes on, the step stays. The phone's Back closes it. The language is the one of <html lang>.
+// Its words, looks and what it does are here; what belongs to one app comes in: menu({ version, guide, code, does: { en, he }, notes: [[version, English, Hebrew], newest first], hold }).
+// hold(true): it opens, the guiding waits as with Pause; hold(false): it is closed, the guiding goes on where it was, if it was going on before. The phone's Back closes it. The language is the one of <html lang>.
 const TEXT = {
   en: { menu: 'Menu', close: 'Close the menu', guide: 'The guide', notes: 'Release notes', about: 'About', now: 'Current version', safe: 'Free, nothing to install, no sign-up. Your photos never leave your phone.', code: 'Its code, open to everyone' },
   he: { menu: 'תפריט', close: 'סגירת התפריט', guide: 'המדריך', notes: 'מה חדש', about: 'על האפליקציה', now: 'הגרסה הנוכחית', safe: 'בחינם, בלי התקנה ובלי הרשמה. התמונות לא יוצאות מהטלפון.', code: 'הקוד, פתוח לכולם' },
@@ -21,7 +21,7 @@ const BOOK = 'M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2zM4 20a2 2 0 0 0 2 1h13', 
 const make = (name, more = {}, ...inside) => { const e = document.createElement(name); for (const [k, v] of Object.entries(more)) k === 'class' ? (e.className = v) : k in e ? (e[k] = v) : e.setAttribute(k, v); e.append(...inside); return e; };
 const icon = (d, name = '') => { const s = document.createElementNS(SVG, 'svg'), p = document.createElementNS(SVG, 'path'); for (const [k, v] of Object.entries({ class: name, width: 22, height: 22, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', 'stroke-width': 2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true' })) s.setAttribute(k, v); p.setAttribute('d', d); s.append(p); return s; };
 
-export function menu({ version, guide, code, does, notes }) {
+export function menu({ version, guide, code, does, notes, hold = () => {} }) {
   const root = document.documentElement, home = document.querySelector('.home'), t = () => TEXT[root.lang === 'he' ? 'he' : 'en'];
   document.head.append(make('style', { id: 'menuCss', textContent: LOOKS }));
   let button = document.getElementById('menuBtn'); if (!button) { button = make('button', { id: 'menuBtn', type: 'button' }); const link = home.querySelector('a'); link ? link.replaceWith(button) : home.prepend(button); }      // a page from before the menu
@@ -29,16 +29,16 @@ export function menu({ version, guide, code, does, notes }) {
   const label = () => { button.setAttribute('aria-label', panel ? t().close : t().menu); button.setAttribute('aria-expanded', String(!!panel)); button.replaceChildren(icon(panel ? CROSS : BARS)); };
   const fill = () => {
     const w = t(), he = w === TEXT.he, fold = (name, d) => make('button', { class: 'm-row', type: 'button', 'aria-expanded': String(part === name), onclick: () => { part = part === name ? '' : name; fill(); panel.querySelector(`[data-part=${name}]`).focus(); }, 'data-part': name }, icon(d), make('span', {}, w[name]), icon(part === name ? UP : DOWN, 'm-end'));
-    const go = e => { if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return; e.preventDefault(); const own = ours; ours = false; close(); if (own) location.replace(e.currentTarget.href); else location.assign(e.currentTarget.href); };      // in place of the menu's entry: Back from the guide opens the app, not its menu
+    const go = e => { if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return; e.preventDefault(); const own = ours; ours = false; close(true); if (own) location.replace(e.currentTarget.href); else location.assign(e.currentTarget.href); };      // in place of the menu's entry: Back from the guide opens the app, not its menu
     panel.replaceChildren(make('a', { class: 'm-row', href: guide, onclick: go }, icon(BOOK), make('span', {}, w.guide), icon('M9 6l6 6-6 6', 'm-end m-go')),
       fold('notes', STAR), ...(part === 'notes' ? [make('div', { class: 'm-in' }, make('p', { class: 'now' }, w.now + ': ', make('bdi', {}, version)), make('ul', {}, ...notes.map(n => make('li', {}, make('b', {}, n[0]), make('span', {}, n[he ? 2 : 1])))))] : []),
       fold('about', INFO), ...(part === 'about' ? [make('div', { class: 'm-in' }, make('p', {}, does[he ? 'he' : 'en']), make('p', {}, w.safe), make('p', {}, make('a', { href: code }, w.code)))] : []));
   };
   const open = () => {
-    if (panel) return; part = ''; shade = make('div', { id: 'menuShade', onclick: leave }); panel = make('div', { id: 'menu' }); fill(); document.body.append(shade, panel); home.classList.add('open'); label();
+    if (panel) return; part = ''; shade = make('div', { id: 'menuShade', onclick: leave }); panel = make('div', { id: 'menu' }); fill(); document.body.append(shade, panel); home.classList.add('open'); label(); hold(true);
     try { history.pushState({ menu: true }, ''); ours = true; } catch { ours = false; }
   };
-  const close = () => { if (!panel) return; const inside = panel.contains(document.activeElement); panel.remove(); shade.remove(); panel = shade = null; home.classList.remove('open'); label(); if (inside) button.focus(); };
+  const close = left => { if (!panel) return; const inside = panel.contains(document.activeElement); panel.remove(); shade.remove(); panel = shade = null; home.classList.remove('open'); label(); if (inside) button.focus(); if (!left) hold(false); };
   /** Closed by hand: its entry goes too, so the next Back does what it did before. */
   const leave = () => { close(); if (ours) { ours = false; leaving = true; history.back(); } };
   button.onclick = () => { if (leaving) return; panel ? leave() : open(); };
