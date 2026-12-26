@@ -12,6 +12,7 @@ import { LOADING, Voice } from './voice.js';
 import { PACE, timeFor } from './pace.js';
 import { about, packed, ready } from './bank.js';
 import * as mine from './mine.js';
+import { VERSION } from './version.js';
 import { lang, setLang, show, T } from './words.js';
 
 const $ = id => document.getElementById(id), KEEP = 'bandaged-step2';
@@ -19,6 +20,7 @@ const $ = id => document.getElementById(id), KEEP = 'bandaged-step2';
 const put = (el, text) => { el.dataset.en = text; el.textContent = show(text); };
 const SCREENS = ['photos', 'library', 'bank', 'mix', 'corners', 'which', 'check', 'lost', 'guide'];
 const screen = name => { if (['photos', 'library'].includes(name)) address(''); SCREENS.forEach(s => { $(s).hidden = s !== name; }); $('tools').hidden = name !== 'guide'; $('lang').hidden = name !== 'photos'; const full = name === 'guide' || name === 'lost' || name === 'which'; $('name').hidden = full; document.querySelector('main').classList.toggle('guiding', full); scrollTo(0, 0); };
+$('version').textContent = VERSION;
 const say = t => { put($('notice'), t); $('notice').hidden = !t; };
 
 // ---- the guide's page: the only place the cases come from
