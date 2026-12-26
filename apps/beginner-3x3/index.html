@@ -200,7 +200,7 @@ early.id = ''; early.before = history.state && history.state.tap || ''; document
 <script type="module">
 // A browser may keep each file for 10 minutes: after an update a page of new and old files doesn't work. So first ask for the newest of each (one that hasn't changed isn't sent again).
 const text = (f, cache) => fetch(f, { cache }).then(r => { if (!r.ok) throw new Error(f); return r.text(); }), seen = new Set();
-const newest = async f => { if (seen.has(f)) return; seen.add(f); const t = await text(f, 'no-cache'); await Promise.all([...t.matchAll(/ from '\.\/(\w+\.js)'/g)].map(m => newest('src/' + m[1]))); };
+const newest = async f => { if (seen.has(f)) return; seen.add(f); const t = await text(f, 'no-cache'); await Promise.all([...t.matchAll(/ from '(\.[^']+\.js)'/g)].map(m => newest(new URL(m[1], new URL(f, location.href)).href))); };      // its own files and those of apps/shared
 const changed = async f => { const was = await text(f, 'force-cache'); return was !== await text(f, 'no-cache'); };      // this page itself, with its looks: it is here already, so open it again
 const inputs = [...document.querySelectorAll('#photos input')];
 try {
