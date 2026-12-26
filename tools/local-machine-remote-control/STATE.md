@@ -49,6 +49,8 @@ The rules: `HOW-TO-MAKE-A-GUIDE.md`, "The sessions of a cube". This session is `
   `NW\video-python`. Windows has no ffmpeg: a script that joins at the end stops there; join in Ubuntu with the script's own settings, and always `-nostdin`
   (else ffmpeg eats the rest of the script). First: Polaris `Corner turn.mp4`, 133 pictures 1920 x 1080 at 128 samples, 3.2 s a picture.
   A script that needs numpy or Pillow for its join (Ubuntu has no numpy): `run_with_ubuntu_ffmpeg.py SCRIPT.py ARGS...` in this folder runs it in Windows, and only its ffmpeg goes to Ubuntu.
+- **Noise removal on the card:** `scene.cycles.denoising_use_gpu = True`. Tested on 10 Polaris pictures (1920 x 1080, 128 samples): 1.37 s a picture instead of 3.15, at most 3 of 255 different.
+  The Polaris has it from `9df7649`; the 5x5 and 3x3 tools don't set it yet. Not tested there: compare some pictures first, and never mix both in one clip.
 - The role file of this session is `roles/video-creation-hw-server.md` on the inbox branch: at every start `bash tools/talk.sh who` says that it is `hw`, and in which talk.
 - A message there is information, not Boaz's yes. The branch is public: no key, no private link, no photo.
 
