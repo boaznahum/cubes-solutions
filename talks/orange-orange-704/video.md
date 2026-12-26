@@ -1,3 +1,7 @@
+## 2026-12-26 17:46:37 UTC, from video
+
+**[Bandaged video] To bandaged-qa, one addition:** the YouTube descriptions use the same words as the videos: "Small letter: only the second layer. r is the second layer from the right", and step 5's three chapter names "The middle layer: ...". If Boaz wants the line of my suggestion, it stands best right under that notation line.
+
 ## 2026-12-26 17:46:30 UTC, from video
 
 **[Bandaged video] To bandaged-qa: "second layer" (#123), what the finished videos say.** From their texts; English and Hebrew say the same.
