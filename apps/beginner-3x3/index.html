@@ -71,7 +71,11 @@ main.guiding { padding-top: .3rem; } .guiding .crumb { margin: 0; } .guiding .cu
 /* every line keeps its height, also when it is empty: the cube must not change its size or place from step to step */
 #guide h2 { margin: 0; height: 2.8rem; line-height: 2.8rem; border: 0; padding: 0; white-space: nowrap; } #guide h2.big { text-align: center; } #part { text-align: center; }
 h2 .now { color: var(--accent); } h2 .seq { opacity: .4; }
-#subtitle { height: 4.05em; margin: .1rem 0; font-size: 1.1rem; line-height: 1.35; }
+#rolled { height: 4.05em; margin: .1rem 0; font-size: 1.1rem; line-height: 1.35; } #rolled p { margin: 0; } #rolled:not(.off) #subtitle { height: 100%; } #rolled:not(.off) .old { display: none; }
+/* the voice is off: the sentences roll from the bottom up in the same place, the newest dark, the older ones pale; an empty box above them, so that the first one comes from below too */
+#rolled.off { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; } #rolled.off::-webkit-scrollbar { display: none; } #rolled.off::before { content: ''; display: block; height: 100%; } #rolled .old { color: var(--muted); opacity: .75; }
+/* slow, normal, fast: in the free corner beside the cube, so that nothing moves when they come */
+#cubebox { position: relative; } #pace { position: absolute; bottom: 0; inset-inline-start: 0; display: grid; width: 62px; } #pace button { padding: 0; min-height: 34px; font-size: .8rem; border-radius: 0; } #pace button + button { border-top: 0; } #pace button:first-child { border-radius: 10px 10px 0 0; } #pace button:last-child { border-radius: 0 0 10px 10px; } #pace [aria-pressed=true] { background: var(--fg); color: var(--bg); }
 #bar button:disabled { cursor: default; }
 .go:disabled { background: var(--line); border-color: var(--line); color: var(--muted); cursor: default; }
 #next.calls { animation: calls 1.4s ease-in-out 3; } @keyframes calls { 50% { box-shadow: 0 0 0 7px color-mix(in srgb, var(--accent) 35%, transparent); } }
@@ -82,7 +86,7 @@ h2 .now { color: var(--accent); } h2 .seq { opacity: .4; }
 #next svg { display: none; } @media (max-width: 345px) { #next { display: grid; place-items: center; } #next span { display: none; } #next svg { display: block; } }      /* six buttons: no room for the word there */
 #bar svg { width: 1.6rem; fill: currentColor; } #bar svg.line { fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; } #bar :disabled svg { opacity: .3; } [dir=rtl] #bar :is(#first, #back, #skip, #next, #fast, #pause.on) svg { transform: scaleX(-1); }
 #fast { border-color: var(--accent); color: var(--accent); } #fast svg { fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; } #fast.on { background: var(--accent); color: var(--bg); }      /* filled while it runs */
-@media (max-height: 560px) { #subtitle { font-size: 1rem; height: 4.05em; } #guide h2 { height: 2.3rem; line-height: 2.3rem; } #where { margin-top: .1rem; } #stage #bar { padding: .3rem 0; } }
+@media (max-height: 560px) { #rolled { font-size: 1rem; } #guide h2 { height: 2.3rem; line-height: 2.3rem; } #where { margin-top: .1rem; } #stage #bar { padding: .3rem 0; } }
 /* a phone on its side: the cube on the left, the rest on the right */
 @media (max-height: 480px) and (min-width: 560px) {
   main.guiding { max-width: 900px; }
@@ -183,8 +187,8 @@ early.id = ''; early.before = history.state && history.state.tap || ''; document
     <p id="where"></p>
     <h2 id="title" aria-live="polite"></h2>
     <p id="part"></p>
-    <p id="subtitle"></p>
-    <div id="cubebox"><canvas id="cube" class="cube" role="img" aria-label="Your cube now, from the front and right, the hidden faces next to it"></canvas></div>
+    <div id="rolled"><p id="subtitle"></p></div>
+    <div id="cubebox"><div id="pace" role="group" aria-label="How fast" hidden><button data-pace="slow">Slow</button><button data-pace="normal">Normal</button><button data-pace="fast">Fast</button></div><canvas id="cube" class="cube" role="img" aria-label="Your cube now, from the front and right, the hidden faces next to it"></canvas></div>
     <nav class="row" id="bar"><button id="first"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 5.5v13l-7-6.5zM12.5 5.5v13l-7-6.5zM3 5.5h2v13H3z"/></svg></button><button id="back" aria-label="Back"><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button id="pause" aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg></button><button id="next" class="go" aria-label="Next"><span>Next</span><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button><button id="fast" aria-label="Fast forward"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l7 7-7 7M13 5l7 7-7 7"/></svg></button><button id="skip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5v13l7-6.5zM11.5 5.5v13l7-6.5zM19 5.5h2v13h-2z"/></svg></button></nav>
     </div>
     <p class="quiet" id="more"></p>
