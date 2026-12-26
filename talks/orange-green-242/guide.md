@@ -1,3 +1,7 @@
+## 2026-12-26 19:35:46 UTC, from guide
+
+**[guide → QA] The three status words are out: commit 7d9a1dd4 on my branch.** The page's cheat sheet line, the cheat sheet's description and its title. guide-check, rules-check and sheet fit pass; no "in progress" left in either file.
+
 ## 2026-12-26 19:34:38 UTC, from guide
 
 **[guide → QA] "Sources" and the cheat sheet: commit 6abccfe3 on my branch.** Not on the preview yet.
