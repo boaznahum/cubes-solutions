@@ -38,9 +38,9 @@ S = 17
 GREEN, BLUE, GREY = "green", "blue", "grey"
 COMMON, SOMETIMES, RARE, BACKUP = "common", "sometimes", "very rare", "backup"
 # number: (place, the marked second slot: "+" free, "-" occupied, "" doesn't matter, title, colour, what to see, rank), in page
-# order: by colour, then by how the tile lies. Ranks from the watcher's 8500 new cubes of 2026-12-22 (test-runs/step2-recipe-9655ced):
-# common = used on 31% of the cubes or more, sometimes = 17%, very rare = under 0.5%; backup = used on 28%, but without it only
-# 1 cube in 8500 didn't finish (Boaz, 2026-12-23: yes to "backup" and to these texts)
+# order: by colour, then by how the tile lies. Ranks from the watcher's 34,000 cubes of 2026-12-24, on the cases' present order:
+# common = used on 24% of the cubes or more, sometimes = 19%, very rare = under 0.5%; backup = used on 13%, and without it only
+# 1 cube in 8500 didn't finish (Boaz, 2026-12-23: yes to "backup" and to these texts; 2026-12-26: "1 cube in 4", it was 3)
 PICS = {
     "1": ("S2", "+", "Standing, both are free", GREEN,
           "The tile stands in the bottom two rows of the front, on the <strong>other side of the centre</strong> "
@@ -272,7 +272,7 @@ def page():
 <ul class="kinds">
 {"".join(f'<li><span class="{c} w">{c.capitalize()}</span> {KINDS[c]}<br>{links(c)}</li>' for c in KINDS)}
 </ul>
-<p><strong>How often?</strong> Each case has a rank. <span class="rank">common</span> comes up on about 1 cube in 3 or more, <span class="rank">sometimes</span> on about 1 in 5, <span class="rank">very rare</span> on fewer than 1 in 200. <span class="rank">backup</span> fits often, but nearly always another case fits too. Learn the common ones first.</p>
+<p><strong>How often?</strong> Each case has a rank. <span class="rank">common</span> comes up on about 1 cube in 4 or more, <span class="rank">sometimes</span> on about 1 in 5, <span class="rank">very rare</span> on fewer than 1 in 200. <span class="rank">backup</span> fits often, but nearly always another case fits too. Learn the common ones first.</p>
 <h2>How to read a picture</h2>
 <ul class="do">
 <li><strong>Long tile:</strong> one of the 8 tiles from the goal picture. The corner tiles and the tiles in the centre columns don't count.</li>
