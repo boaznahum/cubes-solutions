@@ -355,6 +355,112 @@ def step1_order():
     print("wrote s1-order.webp")
 
 
+def side_arrow(w=90, h=60, ink=(140, 139, 134, 255)):
+    """A plain arrow to the right, mid grey (seen in light and dark mode), between two drawings."""
+    from PIL import Image, ImageDraw
+    im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.line([(6, h / 2), (w - 26, h / 2)], fill=ink, width=10)
+    d.polygon([(w - 4, h / 2), (w - 34, h / 2 - 22), (w - 34, h / 2 + 22)], fill=ink)
+    return im
+
+
+def star_panel(state, top="U", back="B", size=620):
+    """One drawing for Step 2: the puzzle as a cube (every star can be seen), held with `top` on top and `back` at
+    the back, seen from the front and right, a little above; stars and corners in colour, leaves grey. The back
+    face floats at the upper left, as if you saw through the puzzle (drawn from behind, then mirrored)."""
+    from PIL import Image, ImageOps
+    from model import OPP
+    front = OPP[back]
+    main = clear_render(state, size=size, front=front, top=top, yaw=30, pitch=25, cube=True, zoom=0.22,
+                        only=("stars", "corners"))
+    rear = clear_render(state, size=size, front=back, top=top, yaw=0, pitch=0, cube=True, zoom=0.22,
+                        only=("stars", "corners"))
+    rear = ImageOps.mirror(rear.crop(rear.getchannel("A").getbbox()))
+    k = 0.42
+    rear = rear.resize((int(rear.width * k), int(rear.height * k)))
+    main = main.crop(main.getchannel("A").getbbox())
+    pad = int(rear.height * 0.75)
+    out = Image.new("RGBA", (main.width + pad, main.height + pad), (0, 0, 0, 0))
+    out.paste(main, (pad, pad))
+    faded = rear.copy()
+    faded.putalpha(faded.getchannel("A").point(lambda v: int(v * 0.85)))
+    out.alpha_composite(faded, (0, 0))
+    return out
+
+
+def row(panels, out):
+    """Panels side by side with an arrow between each two, bottoms lined up."""
+    from PIL import Image
+    arrow = side_arrow()
+    h = max(p.height for p in panels)
+    w = sum(p.width for p in panels) + arrow.width * (len(panels) - 1)
+    sheet = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    x = 0
+    for i, p in enumerate(panels):
+        if i:
+            sheet.alpha_composite(arrow, (x, h // 2 - arrow.height // 2 + 20))
+            x += arrow.width
+        sheet.alpha_composite(p, (x, h - p.height))
+        x += p.width
+    sheet.save(os.path.join(OUT, out), quality=88)
+    print("wrote", out)
+
+
+def inverse(seq):
+    return " ".join(m[:-1] if m.endswith("'") else m + "'" for m in reversed(seq.split()))
+
+
+def step2_pictures():
+    """img/s2-goal.webp, s2-three.webp, s2-corner-1.webp and s2-corner-2.webp: the goal of Step 2 and its two
+    cases of three wrong stars, before and after, drawn from the model's own runs (STAR_ALG in each hold, as
+    check_star_method). The corner case takes two runs, each drawn in its own hold."""
+    try:
+        import PIL                                                  # noqa: F401
+        from model import START, run, STAR_ALG, in_hold, AXIS, OPP
+    except ImportError:
+        print("skipped the Step 2 pictures (needs numpy and Pillow)")
+        return
+    stars = lambda s: {f: s[(AXIS[f], AXIS[f])].split()[1] for f in AXIS}     # noqa: E731
+    wrong = lambda s: [f for f, x in stars(s).items() if x != f]               # noqa: E731
+    star_panel(START).save(os.path.join(OUT, "s2-goal.webp"), quality=88)
+    print("wrote s2-goal.webp")
+    # three wrong, two of them opposite: one run, held with U on top and B at the back
+    before = run(inverse(STAR_ALG))
+    assert sorted(wrong(before)) == ["B", "F", "U"] and stars(run(STAR_ALG, before)) == stars(START)
+    row([star_panel(before), star_panel(run(STAR_ALG, before))], "s2-three.webp")
+    # three wrong at a corner (U, F, R): hold a wrong star's home on top and the star at the back, run; that is the
+    # case above, and one more run finishes
+    s0 = None
+    for t1 in AXIS:                                                  # find a corner case the model reaches
+        for b1 in AXIS:
+            if b1 in (t1, OPP[t1]):
+                continue
+            for t2 in AXIS:
+                for b2 in AXIS:
+                    if b2 in (t2, OPP[t2]) or s0:
+                        continue
+                    s = run(in_hold(STAR_ALG, t2, b2), run(in_hold(STAR_ALG, t1, b1)))
+                    w = wrong(s)
+                    if len(w) == 3 and not any(OPP[a] in w for a in w) and sorted(w) == ["F", "R", "U"]:
+                        s0 = s
+    assert s0
+    st = stars(s0)
+    # the page: "Hold a wrong star's home on top and the star at the back": take the star whose home is U
+    where_u = next(f for f, x in st.items() if x == "U")
+    hold1 = ("U", where_u)
+    s1 = run(in_hold(STAR_ALG, *hold1), s0)
+    w1 = wrong(s1)
+    assert len(w1) == 3 and any(OPP[a] in w1 for a in w1)
+    top2 = next(f for f in w1 if OPP[f] not in w1)                   # the third one on top
+    hold2 = (top2, OPP[stars(s1)[top2]])                             # its home in front
+    s2 = run(in_hold(STAR_ALG, *hold2), s1)
+    assert stars(s2) == stars(START)
+    row([star_panel(s0, *hold1), star_panel(s1, *hold1)], "s2-corner-1.webp")        # the first run
+    row([star_panel(s1, *hold2), star_panel(s2, *hold2)], "s2-corner-2.webp")        # held anew, the second run
+    return hold1, hold2
+
+
 # ---- Photos -----------------------------------------------------------------
 # Boaz's photos (600 x 800, in tools/polaris-cube/photos) are cut out of their
 # background, so his hand does not show: he asked for that on 2026-12-04. Each
@@ -478,4 +584,5 @@ if __name__ == "__main__":
     cycle()
     turn_render()
     step1_order()
+    step2_pictures()
     page_photos()

@@ -167,8 +167,8 @@ def draw(state=START, out=None, front="F", top="U", yaw=None, pitch=None, roll=0
     Boaz found the most accurate, 2026-12-05).
     fade: a rotation corner; the pieces that do NOT turn with it are drawn
     pale, so the half that turns stands out.
-    only: corner names, e.g. ("DLF",); only those corners are in colour, every
-    other surface (stars, leaves, other corners) is grey.
+    only: what stays in colour, every other surface is grey: corner names, e.g.
+    ("DLF",), and/or "corners" (all of them) and "stars" (all of them).
     After drawing, draw.spots = {place: (x, y)}: the middle, in the picture's
     pixels, of each surface you can see: ("corner", p, f), ("leaf", p, f, n), ("star", n).
     zoom: the puzzle's size in the picture (0.27 fills it; labels stay the
@@ -226,8 +226,10 @@ def draw(state=START, out=None, front="F", top="U", yaw=None, pitch=None, roll=0
         rgb = np.array(colour) * shade
         if fade and sticker and np.dot(home, corner(fade)) < 0:
             rgb = rgb * 0.22 + 255 * 0.78                    # stays: pale
-        if only is not None and sticker and not (place and place[0] == "corner" and
-                                                 place[1] in [corner(c) for c in only]):
+        if only is not None and sticker and not (
+                place and (place[0] == "corner" and ("corners" in only or place[1] in [corner(c) for c in only
+                                                                                       if c != "stars"])
+                           or place[0] == "star" and "stars" in only)):
             rgb = np.array(GREY) * shade
         scr = [project(q) for q in pts]
         for i in range(1, len(scr) - 1):                     # fan of triangles
