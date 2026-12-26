@@ -12,6 +12,7 @@ import math
 import re
 import json
 import os
+import random
 
 import model as M
 
@@ -588,11 +589,12 @@ NOW3 = M.run(NOW2_SEQ, M.SOLVED, M.BARS, check=True)     # end of step 3: tiles 
 assert all(NOW2[i] == MIX[i] for p in YELLOW_LAYER - CENTRES for i in M.PIECE_ST[p]), "yellow layer kept"
 
 
-def goal_new(name, st, keep, label, title, outline=()):
+def goal_new(name, st, keep, label, title, outline=(), track=()):
+    """outline: home places of long tiles, track: places of single pieces, both in orange."""
     w, h = 200, 248
     f = Fig(w, h, label)
     f.text(w / 2, 20, title, 15, True)
-    unit(f, st, w / 2, 32, show=lambda hp: hp in keep, bar_line=set(outline) or False)
+    unit(f, st, w / 2, 32, show=lambda hp: hp in keep, bar_line=set(outline) or False, track=track)
     f.save(name)
 
 
@@ -629,29 +631,57 @@ def net(f, st, x0, y0, keep, outline=(), c=17, gap=7):
                        f'fill="{fill(i_)}" class="ln" stroke-width="1"/>')
 
 
-def nets_fig():
-    """Where step 5 starts and its goal: two cubes, the left, back and bottom faces floating close by, seen through
-    it, as in step 2 (Boaz, 2026-12-22: shadow faces "much better" than the unfolded nets; "make the shadow closer
-    as possible to the cube but still make it clear")."""
+def start_goal(name, label, pairs, bar_line=False):
+    """Where a step starts and its goal: two cubes (state, what is in colour, title), the left, back and bottom faces
+    floating close by (nets_fig says why)."""
     global SHADOW_D
-    f = Fig(0, 0, "Two cubes, seen from the front and right, the front the left half, marked front; the left, back and "
-                  "bottom faces float next to each, seen through it. Left: now, at the end of step 4: the yellow layer "
-                  "of the big 3x3 with its centres, the centres and the 8 edge-half long tiles (orange outline) home "
-                  "are in colour. Right: the goal of step 5: on every face the 4 corners, the 4 edge middles and the "
-                  "centre in its colour; the long tiles still home.")
+    f = Fig(0, 0, label)
     old, SHADOW_D = SHADOW_D, 4.6                 # as close as step 2's pictures
     s = 12
-    for i, (st, keep, title) in enumerate(((NOW3, TILES_KEEP | YELLOW_CENTRES, "Now: end of step 4"),
-                                           (M.SOLVED, STEP4_KEEP | YELLOW_CENTRES, "Goal of step 5"))):
+    for i, (st, keep, title) in enumerate(pairs):
         ox = i * 21.5 * s
         f.text(ox, -9.2 * s, title, 15, True)
-        cube(f, st, ox, 0, s, show=lambda hp, k=keep: hp in k, bar_line=set(EDGE_TILE), shadows=True)
+        cube(f, st, ox, 0, s, show=lambda hp, k=keep: hp in k, bar_line=bar_line, shadows=True)
     SHADOW_D = old
     x0, y0, x1, y1 = _bbox(f.p)
     y0 -= 16                                        # the titles' tops (_bbox sees the text's baseline)
     f.w, f.h = x1 - x0 + 16, y1 - y0 + 16
     f.p = [f'<g transform="translate({8 - x0:.0f},{8 - y0:.0f})">'] + f.p + ["</g>"]
-    f.save("nets3.svg")
+    f.save(name)
+
+
+def nets_fig():
+    """Where step 5 starts and its goal: two cubes, the left, back and bottom faces floating close by, seen through
+    it, as in step 2 (Boaz, 2026-12-22: shadow faces "much better" than the unfolded nets; "make the shadow closer
+    as possible to the cube but still make it clear")."""
+    start_goal("nets3.svg", "Two cubes, seen from the front and right, the front the left half, marked front; the left, back and "
+               "bottom faces float next to each, seen through it. Left: now, at the end of step 4: the yellow layer "
+               "of the big 3x3 with its centres, the centres and the 8 edge-half long tiles (orange outline) home "
+               "are in colour. Right: the goal of step 5: on every face the 4 corners, the 4 edge middles and the "
+               "centre in its colour; the long tiles still home.",
+               ((NOW3, TILES_KEEP | YELLOW_CENTRES, "Now: end of step 4"),
+                (M.SOLVED, STEP4_KEEP | YELLOW_CENTRES, "Goal of step 5")), bar_line=set(EDGE_TILE))
+
+
+def end_of_step5():
+    """A cube at the end of step 5, still turned over: the small pieces mixed by step 6's own moves, from every side and
+    after every turn of U (undone), so that only they move. The same cube every time."""
+    rnd, st = random.Random(6), S5B
+    seqs = [c[3] for c in M.STEP5B] + [M.step5c_moves(seq, 1) for _, seq, *_ in M.STEP5C] + [c[3] for c in M.STEP5D]
+    for _ in range(80):
+        y, u, back = rnd.choice([("", ""), ("y", "y'"), ("y2", "y2"), ("y'", "y")]), *rnd.choice([("", ""), ("U", "U'"), ("U2", "U2"), ("U'", "U")])
+        st = M.run(" ".join(filter(None, [y[0], u, rnd.choice(seqs), back, y[1]])), st, M.BARS, check=True)
+    moved = {M.STICKERS[S5B[i]][0] for i in range(len(st)) if st[i] != S5B[i]}      # by their home places
+    assert not moved & (STEP4_KEEP | YELLOW_CENTRES), "only small pieces are mixed"
+    return st
+
+
+def step6_fig():
+    start_goal("goal6.svg", "Two cubes, turned over (yellow at the bottom, white on top), seen from the front and right, the "
+               "front the left half, marked front; the left, back and bottom faces float next to each, seen through it. "
+               "Left: now, at the end of step 5: on every face the corners, edge middles and centre in its colour and the "
+               "long tiles and the yellow face home; the small pieces between them are mixed. Right: the goal of step 6: solved.",
+               ((end_of_step5(), set(M.POSITIONS), "Now: end of step 5"), (S5B, set(M.POSITIONS), "Goal of step 6")))
 
 
 # -- step 4: the top seen from above, the side faces' top two rows folded out round it
@@ -1589,6 +1619,7 @@ def main():
         s5a_fig(f"s5a-{case[0]}.svg", case, lab)
         if case[0] not in STEP5A_SETUP:     # the sheet gives the front turn in words
             s5a_fig(f"cheat-s5a-{case[0]}.svg", case, lab, cheat=True)
+    step6_fig()
     goal_new("goal5b.svg", S5B, STEP5B_SHOW, "Goal of step 6a, the cube turned over: yellow at the bottom, white on "
              "top, blue in front. The upper half of each side edge home, so the side edges are whole; the 3x3, the "
              "long tiles and the yellow face still solved. Grey: the white edges' halves and the centres, which "
@@ -1620,6 +1651,10 @@ def main():
                    "the top (dark arrow): the 4 side halves from 6a move round (thick outline). Then 6a again and 6b "
                    "again, by their recipes: everything solved, nothing swapped.")
     S5C2 = M.run("y", S5B)
+    goal_new("goal5c2.svg", S5C2, STEP5C_SHOW, "Goal of part 2 of step 6b, the cube turned with y: the last two white edges, "
+             "in front and behind (orange outline), whole too, so all 4 white edges are whole. Grey: the side and white "
+             "centres, which don't matter yet.", "Goal of 6b part 2",
+             track=[(x, 2, z) for z in (2, -2) for x in (-1, 1)])
     for name, setup, seq, times, src, tgt in M.STEP5C_LAST:
         lab = (f"Part 2, the cube turned so the last two white edges are in front and behind; seen from the front "
                f"and right. Before: the half for the {SIDE_NAME[tgt]} is in the {SIDE_NAME[src]}, white "
