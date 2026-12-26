@@ -75,8 +75,39 @@ def sticker_colour(st, p, n, show):
     return HEX["grey"]
 
 
-def cube(f, st, ox, oy, s=30, hot=(), track=(), show=None):
-    """show(st, p) -> True if the piece at p is drawn in colour (else grey)."""
+HIDDEN = {"left": (-1, 0, 0), "back": (0, 0, -1), "bottom": (0, -1, 0)}
+SHADOW_D = 3.25         # how far out a shadow face floats: just clear of the cube (half its width is 1.5)
+# Shadow faces: a hidden face floats beside the cube, seen through it, as in the bandaged 5x5 guide. picture -> (faces before, faces after).
+SHADOWS = {"cross-back-1.svg": (("back",), ()), "cross-back-2.svg": (("back",), ()),
+           "cross-bottom-1.svg": (("bottom",), ()), "cross-bottom-2.svg": (("bottom",), ()),
+           "corners-other-1.svg": (("bottom",), ()), "corners-other-2.svg": ((), ("left", "bottom")),
+           "middle-2.svg": ((), ("left",))}
+APPROVED = set()        # Boaz approves each picture by itself; the others are drawn without. real3d_guide.py --shadows draws them all, to show
+
+
+def reach(shadows, s):
+    """How far a cube with these shadow faces goes from its middle: left, right, up, down."""
+    w, h, d = 3 * C30 * s, 3 * s, SHADOW_D
+    return ((1.5 + d + 1.5) * C30 * s if "left" in shadows else w,
+            (1.5 + d + 1.5) * C30 * s if "back" in shadows else w,
+            ((1.5 + d) / 2 + 2.25) * s if {"left", "back"} & set(shadows) else h,
+            (1.5 + d + 1.5) * s if "bottom" in shadows else h)
+
+
+def cube(f, st, ox, oy, s=30, hot=(), track=(), show=None, shadows=()):
+    """show(st, p) -> True if the piece at p is drawn in colour (else grey). shadows: names of HIDDEN."""
+    for name in shadows:
+        n = HIDDEN[name]
+        ax, (u, v) = [i for i in range(3) if n[i]][0], axes(n)
+        at = lambda c: tuple(c[i] + SHADOW_D * n[i] for i in range(3))
+        f.p.append(f'<polygon points="{pts(quad(at(tuple(1.5*k for k in n)), u, v, 1.5), ox, oy, s)}" class="body"/>')
+        for p in M.PIECES:
+            if p[ax] == n[ax]:
+                q = pts(quad(at(tuple(p[i] + 0.5 * n[i] for i in range(3))), u, v, 0.43), ox, oy, s)
+                f.p.append(f'<polygon points="{q}" fill="{sticker_colour(st, p, n, show)}" class="ln" stroke-width="1"/>')
+        x, y = proj(at(tuple(1.5 * k for k in n)), ox, oy, s)
+        dx, dy = {"left": (0.75, 1.9), "back": (-0.75, 1.9), "bottom": (-1.75, 1.35)}[name]
+        f.text(x + dx * s, y + dy * s, name, 13, cls="muted")
     for n in VIEW:
         u, v = axes(n)
         f.p.append(f'<polygon points="{pts(quad(tuple(1.5*k for k in n), u, v, 1.5), ox, oy, s)}" class="body"/>')
@@ -96,6 +127,12 @@ def cube(f, st, ox, oy, s=30, hot=(), track=(), show=None):
             c = tuple(p[i] + 0.5 * n[i] for i in range(3))
             f.p.append(f'<polygon points="{pts(quad(c, u, v, 0.45), ox, oy, s)}" class="{cls}" fill="none" '
                        f'stroke-width="{w}" stroke-linejoin="round"/>')
+        for n in [HIDDEN[name] for name in shadows if cls != "hot"]:
+            ax, (u, v) = [i for i in range(3) if n[i]][0], axes(n)
+            if p[ax] == n[ax]:
+                c = tuple(p[i] + (0.5 + SHADOW_D) * n[i] for i in range(3))
+                f.p.append(f'<polygon points="{pts(quad(c, u, v, 0.45), ox, oy, s)}" class="{cls}" fill="none" '
+                           f'stroke-width="{w}" stroke-linejoin="round"/>')
 
 
 def top(f, st, x, y, c=30, hot=(), track=(), show=None, yellow_only=False, centres=False):
@@ -207,6 +244,10 @@ def case_fig(name, label, cases, show, view="cube", w=560, h=285, s=28, track_fn
         if os.path.exists(stale):
             os.remove(stale)
         return
+    if name in SHADOWS and name in APPROVED:
+        shadow_fig(name, label, cases[0], show, s, track_fn)
+        cheat_fig("cheat-" + name, label, cases[0], show, view, track_fn)
+        return
     f = Fig(w, h, label)
     col = w / n
     for i, case in enumerate(cases):
@@ -237,6 +278,28 @@ def case_fig(name, label, cases, show, view="cube", w=560, h=285, s=28, track_fn
     f.save(name)
     if n == 1:
         cheat_fig("cheat-" + name, f.label, cases[0], show, view, track_fn)
+
+
+def shadow_fig(name, label, case, show, s, track_fn):
+    """A one-case picture with shadow faces: as case_fig, with the room that the faces need."""
+    title, sub, st0, seq = case[:4]
+    tfn = case[5] if len(case) > 5 else track_fn
+    st1 = M.run(seq, st0)
+    sh0, sh1 = SHADOWS[name]
+    a, b = reach(sh0, s), reach(sh1, s)
+    x0 = 46.5 + a[0]
+    mid = x0 + a[1] + 46.5
+    x1 = mid + 46.5 + b[0]
+    w, y = x1 + b[1] + 46.5, 62 + max(a[2], b[2])
+    f = Fig(round(w), round(y + max(a[3], b[3]) + 7), label)
+    f.text(w / 2, 30, title, 17, True)
+    f.text(w / 2, 50, sub, 13, cls="muted")
+    tr1 = tfn(st1)
+    cube(f, st0, x0, y, s, track=tfn(st0), show=show, shadows=sh0)
+    cube(f, st1, x1, y, s, hot={p for p in changed(st0, st1) - set(tr1) if show(st1, p)}, track=tr1, show=show, shadows=sh1)
+    beside(f, mid, y + 8, seq)
+    f.text(x0 - 1.5 * s * C30 - 27, y + 1.5 * s * 1.75, "front", 13, cls="muted")
+    f.save(name)
 
 
 def cheat_fig(name, label, case, show, view, track_fn):

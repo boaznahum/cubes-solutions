@@ -10,11 +10,12 @@ stay flat, in
 the same colours. Same idea as tools/bandaged-5x5/real3d_guide.py, adapted to this figures.py.
 
     pip install bpy pillow             # Blender as a Python package (Python 3.13)
-    python3 tools/beginner-3x3/real3d_guide.py [--out DIR] [--samples N] [name.svg ...]
+    python3 tools/beginner-3x3/real3d_guide.py [--out DIR] [--samples N] [--shadows] [name.svg ...]
 
 Run it after every change to figures.py, in place of figures.py: it writes each picture into
 guides/beginner-3x3/img/ (or DIR/img/), each cube inside as a WebP picture. With names, only those pictures are drawn
-and nothing else in img/ changes.
+and nothing else in img/ changes. --shadows: all the shadow faces of figures.SHADOWS, also those that Boaz hasn't
+approved; use it with --out, so that the guide's own pictures stay.
 """
 import base64
 import io
@@ -28,13 +29,15 @@ import tempfile
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 GUIDE = os.path.join(ROOT, "guides", "beginner-3x3")
 ARGS = sys.argv[1:]
-OUT, SAMPLES, NAMES = None, "32", []
+OUT, SAMPLES, NAMES, SHADOWS = None, "32", [], False
 while ARGS:
     a = ARGS.pop(0)
     if a == "--out":
         OUT = os.path.abspath(ARGS.pop(0))
     elif a == "--samples":
         SAMPLES = ARGS.pop(0)
+    elif a == "--shadows":
+        SHADOWS = True
     else:
         NAMES.append(a)
 IMG = os.path.join(OUT, "img") if OUT else os.path.join(GUIDE, "img")
@@ -44,6 +47,8 @@ sys.path.insert(0, GUIDE)
 sys.argv = sys.argv[:1]
 import model as M  # noqa: E402
 import figures as G  # noqa: E402
+if SHADOWS:
+    G.APPROVED = set(G.SHADOWS)
 import bpy  # noqa: E402
 import bmesh  # noqa: E402
 from mathutils import Vector  # noqa: E402
@@ -175,6 +180,23 @@ def build(fills):
         sticker(p, n, mm[c])
 
 
+def build_plates(fills, plates):
+    """The shadow faces: a black plate each, its stickers on the side that faces the cube. Drawn without the cube, which would
+    put them in its shadow: a white sticker there would look grey."""
+    body = material("body", BODY, 0.3, 0.15)
+    mm = {c: material(c, h, 0.35 if c != "grey" else 0.5, 0.2) for c, h in PLASTIC.items()}
+    for n in plates:
+        ax, out = [i for i in range(3) if n[i]][0], 1.5 + G.SHADOW_D
+        lo, hi = [-1.485] * 3, [1.485] * 3
+        lo[ax], hi[ax] = sorted((n[ax] * out, n[ax] * (out + 0.12)))
+        rounded(lo, hi, body, 0.05)
+        for p, m, c in fills:
+            if m == n:
+                q = list(p)
+                q[ax] = n[ax] * (out + 0.48)
+                sticker(q, tuple(-k for k in n), mm[c])
+
+
 def draw():
     path = os.path.join(G.OUT, "_tmp.png")
     bpy.context.scene.render.filepath = path
@@ -190,19 +212,28 @@ CACHE = {}
 
 def picture(key):
     """key -> (RGBA picture, x, y, w, h in drawing units, relative to where figures.py put the cube)."""
-    fills, size = key
-    if fills in CACHE:                  # the cheat sheet's copy is the same cube at another size: drawn once
-        img, *box = CACHE[fills]
+    fills, size, plates = key
+    if (fills, plates) in CACHE:        # the cheat sheet's copy is the same cube at another size: drawn once
+        img, *box = CACHE[fills, plates]
         return (img, *(v * size / S0 for v in box))
     s = S0
     xy = [G.proj((a, b, c), 0, 0, s) for a in (-1.6, 1.6) for b in (-1.6, 1.6) for c in (-1.6, 1.6)]
+    for n in plates:
+        ax = [i for i in range(3) if n[i]][0]
+        far = n[ax] * (1.65 + G.SHADOW_D)
+        xy += [G.proj((a, b)[:ax] + (far,) + (a, b)[ax:], 0, 0, s) for a in (-1.6, 1.6) for b in (-1.6, 1.6)]
     rx, ry = max(abs(x) for x, _ in xy) + 2, max(abs(y) for _, y in xy) + 2
     w, h = round(2 * rx * SS), round(2 * ry * SS)
     setup(2 * max(rx, ry) / (s * K3), w, h)
     build(fills)
-    res = (draw(), -rx, -ry, 2 * rx, 2 * ry)
+    img = draw()
+    if plates:
+        setup(2 * max(rx, ry) / (s * K3), w, h)
+        build_plates(fills, plates)
+        img = Image.alpha_composite(draw(), img)
+    res = (img, -rx, -ry, 2 * rx, 2 * ry)
     print(f"  drawn: {res[0].size}", flush=True)
-    CACHE[fills] = res
+    CACHE[fills, plates] = res
     return picture(key)
 
 
@@ -211,16 +242,16 @@ FLAT = re.compile(r'class="body"|fill="#[0-9a-f]{6}" class="ln" stroke-width="1"
 ORIG_CUBE = G.cube
 
 
-def cube(f, st, ox, oy, s=30, hot=(), track=(), show=None):
+def cube(f, st, ox, oy, s=30, hot=(), track=(), show=None, shadows=()):
     k = len(f.p)
-    ORIG_CUBE(f, st, ox, oy, s, hot=hot, track=track, show=show)
+    ORIG_CUBE(f, st, ox, oy, s, hot=hot, track=track, show=show, shadows=shadows)
     for i in range(k, len(f.p)):
         if FLAT.search(f.p[i]):
             f.p[i] = re.sub(r"^<polygon", '<polygon data-flat="1"', f.p[i])
     fills = tuple((p, n, FACE_BY_HEX[G.sticker_colour(st, p, n, show)]) for p in M.PIECES for n in M.normals(p))
     if not hasattr(f, "real"):
         f.real = []
-    f.real.append(((fills, s), ox, oy))
+    f.real.append(((fills, s, tuple(G.HIDDEN[name] for name in shadows)), ox, oy))
     f.p.insert(k, f"<!--REAL{len(f.real) - 1}-->")
 
 
