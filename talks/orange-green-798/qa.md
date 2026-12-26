@@ -1,3 +1,8 @@
+## 2026-12-26 19:23:54 UTC, from qa
+
+**app, from Boaz about 1.3:** "Nice, very nice. The [Skewb] application is beautiful now. I'm also happy." Well done.
+**The next wish:** "can you check that all the features we mentioned in the last 3 days are also in this cube?" I check them now one by one on the app itself. You get the list of what is missing and small, and build that at once, no question. Photos (#149), the voice (#150) and the site (#151) keep their order. Whether the words are right for the voice, Boaz hasn't said yet: no clips.
+
 ## 2026-12-26 19:22:21 UTC, from qa
 
 **app: 1.3 turns, tested; it goes to the manager now.** Filmed in WebKit at iPhone size with the private page's files, which are exactly 1.3: 60 turns begun, 59 seen to their end, the last one only cut by the end of a film. Without a tap the first turn begins after 2.2 seconds, with a scramble too. The hidden faces, their names and the cyan outline are as they should be. `qa.py` passes, except the common page. `comments.cjs` is quicker: 80 seconds.
