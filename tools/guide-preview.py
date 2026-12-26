@@ -1,15 +1,20 @@
-"""A guide of any branch as a folder that can be published as a Claude artifact: Boaz reads it on the phone, where GitHub
-is blocked (Boaz, 2026-12-26). The live guide isn't touched.
+"""A guide of any branch as a folder that Boaz can read on the phone before it is live. The live guide isn't touched.
+
+1. On the site, at an address that no page links to (Boaz, 2026-12-26: "don't add it to the main page, so only us can read it"):
+   OUTDIR is preview/GUIDE; push it to main, and the address is https://boaznahum.github.io/cubes-solutions/preview/GUIDE/.
+   When the guide itself is live, delete preview/GUIDE.
+2. Or as a Claude artifact: OUTDIR is a scratch folder.
 
     git fetch origin +refs/heads/BRANCH:refs/remotes/origin/BRANCH       (FETCH_HEAD changes when a wait line fetches)
     python3 tools/guide-preview.py skewb origin/claude/skewb-guide OUTDIR "What is new, and what to decide" [story]
 
-The last word is the id of the heading that the note at the top leads to. Then publish every file of OUTDIR (publish_files: the
-printed list), always into the same artifact of that guide.
+The last word is the id of the heading that the note at the top leads to. For an artifact publish every file of OUTDIR
+(publish_files: the printed list), always into the same artifact of that guide.
 """
 import html
 import os
 import re
+import shutil
 import subprocess
 import sys
 
@@ -34,6 +39,7 @@ for page in ("index.html", "cheat-sheet.html", "cheat-sheet-bw.html"):
         files[own] = show(f"guides/{guide}/{own}")
     t = t.replace('"../assets/', '"assets/')
     t = re.sub(r'href="\.\./', f'href="{SITE}', t)
+    t = t.replace("</title>", '</title>\n<meta name="robots" content="noindex">', 1)
     if page == "index.html":
         link = f' <a href="#{go}"><strong>Go there</strong></a>' if go else ""
         t = t.replace("<main>", '<main>\n  <p style="background:#ffe27a;color:#1a1a1a;padding:12px 14px;border-radius:10px">'
@@ -43,6 +49,8 @@ for page in ("index.html", "cheat-sheet.html", "cheat-sheet-bw.html"):
     files[page] = t.encode()
 if "index.html" not in files:
     sys.exit(f"no guides/{guide}/index.html in {ref}")
+if os.path.exists(os.path.join(out, "index.html")):      # an older preview: its files that are gone must go too
+    shutil.rmtree(out)
 for name, data in files.items():
     path = os.path.join(out, name)
     os.makedirs(os.path.dirname(path), exist_ok=True)
