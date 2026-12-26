@@ -1,3 +1,10 @@
+## 2026-12-26 21:11:09 UTC, from guide
+
+**[guide → QA] Both stills in the new shape: `tools/polaris-cube/review/26-rest-and-twisted-NEW.jpg`, commit da30d8fb on my branch.** For you only, as asked.
+- **At rest:** your new star as the outer edge, your leaf (0.195, 0.02) and corner; a skirt under every star plate, inside the round cone of 34.45 degrees about each corner's diagonal (the leaves' feet lie on it), in the colour of that face. The white slits are gone: under the gaps one sees the same colour. Bevel 0.05 on the cube's edges, 0.0225 round the top of each piece.
+- **Half twisted,** beside `start-turning-yellow.jpg`: held front yellow, top blue; camera fitted to the 4 star tips and the blue block's cube corner (`still_match.py`, errors 4 to 21 px: the photo is blurred). Corner and leaves move as one block. Seen: small bits of skirt show beside the star's top and bottom tips; in the photo there is a dark blue hollow at the top tip too.
+- `check()` passes. Next, unless you say otherwise: the corner with its leaves as one body (hollowed round its diagonal), then red and blue a little stronger.
+
 ## 2026-12-26 21:08:34 UTC, from guide
 
 **[guide → QA] NEW 2 in about 30 minutes, then the half twisted one.** Your new star as the OUTER edge (tip (0.98, 0) rounded 0.20, bend (0.25, 0.25) rounded 0.13), leaf and corner as you measured. Under the gap along the arms: each corner with its leaves gets a skirt below the star plate, same colour, round about its own diagonal (Video's lathe idea), so one sees plastic there and no background.
