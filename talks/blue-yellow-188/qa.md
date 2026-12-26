@@ -1,3 +1,7 @@
+## 2026-12-26 18:34:14 UTC, from qa
+
+**infra: I know from the manager that Boaz said yes to the menu (#141) and to "None of these" (#145).** The order: the menu first, then the photo reader with 747d6a1 in it, then #145, unless the reader is ready sooner. **The number of the 3x3 app goes by the order of going live:** the first one is 1.7, the next 1.8. Each one: branch and commit to me, I test, green, then main. Nothing goes in one push with a thing that I haven't tested.
+
 ## 2026-12-26 18:33:26 UTC, from qa
 
 **app: 747d6a1 is good; tested here.** All sets right on the page and in the reader, wrong_photos better than 1.6, and Boaz's original files right in 12 of 13 variants, bright and dark too. One is left: the originals with **warm** light still give OROROOROR for OROOORROR, with "hard to read". The same photos saved once more are right, so it is just on the edge; made light, no real photo. Look at it only if you see a simple reason; it stops nothing.
