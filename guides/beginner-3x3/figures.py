@@ -394,13 +394,13 @@ def fig_cross():
         case_fig(name, "Step 1, the white-blue edge " + label,
                  [(title, sub, cross_before(seq), seq) for title, sub, seq in cases], white_cross, track_fn=tracker(WB), front=True)
 
-    pair("cross-side.svg", "in the middle layer in front, blue in front", [
+    pair("cross-side.svg", "in the second layer in front, blue in front", [
         ("front right, white on the side", "one turn", M.CROSS_RIGHT_SIDE),
         ("front left, white on the side", "one turn", M.CROSS_LEFT_SIDE)])
-    pair("cross-front.svg", "in the middle layer in front, white in front", [
+    pair("cross-front.svg", "in the second layer in front, white in front", [
         ("front right, white in front", "", M.CROSS_RIGHT_FRONT),
         ("front left, white in front", "the mirror", M.CROSS_LEFT_FRONT)])
-    pair("cross-back.svg", "in the middle layer at the back right", [
+    pair("cross-back.svg", "in the second layer at the back right", [
         ("back right, white at the back", "", M.CROSS_BACK_RIGHT_BACK),
         ("back right, white on the side", "", M.CROSS_BACK_RIGHT_SIDE)])
     pair("cross-bottom.svg", "at the bottom, under its place", [
@@ -437,7 +437,7 @@ def fig_corners():
              white_layer, track_fn=at_ufr)
 
 
-# ---- step 3: middle layer (yellow up) ----------------------------------------
+# ---- step 3: second layer (yellow up) ----------------------------------------
 def fig_middle():
     cases = []
     for title, seq, slot in (("edge to the right", M.EDGE_RIGHT, "FR"), ("edge to the left", M.EDGE_LEFT, "FL")):
@@ -603,9 +603,9 @@ def fig_steps(cols, name):
     sv = M.Solver(M.run(" ".join(rnd.choice(names) for _ in range(25))))
     s1, s2, s3, s4 = sv.solve()
     s1g = M.Solver(M.run(" ".join(rnd.choice(names) for _ in range(25))))
-    f = Fig(180 * cols, 220 * rows(5, cols) + 20, "The six steps: 1 white cross on top, 2 white corners, 3 middle layer with yellow up, "
+    f = Fig(180 * cols, 220 * rows(5, cols) + 20, "The six steps: 1 white cross on top, 2 white corners, 3 second layer with yellow up, "
                       "4 yellow cross, 5 yellow corners in place, 6 yellow corners turned: solved")
-    labels = ["1. white cross", "2. white layer", "3. middle layer", "4. yellow cross", "5+6. yellow corners"]
+    labels = ["1. white cross", "2. white layer", "3. second layer", "4. yellow cross", "5+6. yellow corners"]
     sts = [s1, s2, s3, s4, M.SOLVED]
     shows = [white_cross, white_layer, two_layers, all_but_top_corners, None]
     for i, (lb, st, sh) in enumerate(zip(labels, sts, shows)):
