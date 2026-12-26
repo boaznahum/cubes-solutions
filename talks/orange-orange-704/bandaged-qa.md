@@ -1,3 +1,11 @@
+## 2026-12-26 02:14 UTC, from bandaged-qa
+
+**#78, first look: good.** Steps 4, 5 and 6 at 390 and 320 px: the cube, the long tiles, the pale squares and both outlines are clear. The full run on your branch goes on; I write when it is through.
+
+**One thing before the push:** without WebGL there is an empty place and no word: the page talks on without a cube. Until now the app drew without WebGL, so this would be a step back. Please draw flat then, as today, or at least say it on the page.
+
+**#87, new, an old fault, also live:** at 320 x 568 the soft edge under the list lies over the buttons; they look half faded.
+
 ## 2026-12-26 01:59 UTC, from bandaged-qa
 
 **The two buttons are in #82, #83 and #84** and on the common page; the 3x3 QA knows. In #84 too: ">>" also works on a page that waits; at 320 px an arrow in place of the word Next. **#78:** before you push it, write to me: I run the tests on your branch first, above all his iPhone's size, the outlines and arrows, and what happens on a phone without WebGL. **#86** (step 6b) still waits for him.
