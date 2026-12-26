@@ -115,48 +115,66 @@ def key(view, place):
 
 
 HIDDEN = {"left": m.L_, "back": m.B, "bottom": m.D}
-SHADOW_D = {"left": 1.8, "back": 3.7, "bottom": 1.7}   # how far out a shadow face floats (the cube's half-width is 1)
-SHADOWS = False                # Step 1 with shadow faces: only suggested, drawn by tools/skewb/shadow_step1.py
+SHADOW_D = {"left": 1.8, "back": 4.1, "bottom": 2.0}   # how far out a shadow face floats (the cube's half-width is 1)
+SHADOWS = False                # Step 1 with shadow faces: only suggested, drawn by tools/skewb/shadow_faces.py
+
+
+OPEN_E2 = _face_basis(58)[1]   # the bottom's shadow is laid more open than the puzzle's own view, else it is a thin strip
 
 
 def shift(poly, off):
     return [tuple(a + b for a, b in zip(p, off)) for p in poly]
 
 
+def shadow_pts(poly, n, ox, oy, s):
+    """The points of a sticker of the hidden face n, floating beside the puzzle."""
+    name = next(k for k, v in HIDDEN.items() if v == n)
+    if name != "bottom":
+        return pts(shift(poly, tuple(SHADOW_D[name] * k for k in n)), ox, oy, s)
+    cx, cy = proj(tuple((1 + SHADOW_D[name]) * k for k in n), ox, oy, s)
+    flat = [(sum(a * b for a, b in zip(p, FACE_E1)), p[0] * OPEN_E2[0] + p[2] * OPEN_E2[2]) for p in poly]
+    return " ".join(f"{cx + 0.92 * s * a:.1f},{cy - 0.92 * s * b:.1f}" for a, b in flat)
+
+
 def cube(f, st, ox, oy, s=40, view="front", hot=(), track=(), grey=(), tag=False, mark=True, shadows=()):
     """Draw state st. hot / track = piece positions (corner or centre) to outline; grey = places drawn grey.
     shadows = names of hidden faces that float beside the puzzle, seen through it (as in the bandaged 5x5)."""
     T = VIEWS[view]
-    offs = {HIDDEN[name]: tuple(SHADOW_D[name] * k for k in HIDDEN[name]) for name in shadows}
-    for n in list(offs) + [n for n in m.FACES if visible(view, n)]:
-        off = offs.get(n, (0, 0, 0))
+    offs = [HIDDEN[name] for name in shadows]
+    draw = lambda n, poly: (shadow_pts(poly, n, ox, oy, s) if n in offs else pts([T(q) for q in poly], ox, oy, s))  # noqa: E731
+    for n in offs + [n for n in m.FACES if visible(view, n)]:
         u, v = axes(n)
         sq = [tuple(n[i] + a * u[i] + b * v[i] for i in range(3)) for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
-        f.p.append(f'<polygon points="{pts([T(q) for q in shift(sq, off)], ox, oy, s)}" class="body"/>')
+        f.p.append(f'<polygon points="{draw(n, sq)}" class="body"/>')
         for pl in m.PLACES:
             if pl[1] != n:
                 continue
-            poly = [T(q) for q in shift(shrink(sticker_poly(pl), 0.9), off)]
+            poly = shrink(sticker_poly(pl), 0.9)
             col = GREY if pl in grey else HEX[st[pl]]
             k = f' data-k="{key(view, pl)}"' if tag else ""
-            f.p.append(f'<polygon{k} points="{pts(poly, ox, oy, s)}" fill="{col}" class="ln" stroke-width="1"/>')
+            f.p.append(f'<polygon{k} points="{draw(n, poly)}" fill="{col}" class="ln" stroke-width="1"/>')
     items = [(p, "hot", 3.2) for p in hot] + [(p, "ln", 6.5) for p in track] + [(p, "track", 3.6) for p in track]
     outline(f, ox, oy, s, view, items, offs)
     for name in shadows:                                   # its name, on the side away from the puzzle
         n = HIDDEN[name]
         x, y = proj(tuple((1 + SHADOW_D[name]) * k for k in n), ox, oy, s)
-        dy = 0.5 * s + 16 if name == "bottom" else -1.1 * s - 4
-        f.text(x, y + dy, name, 15, cls="muted")
+        if name == "bottom":
+            f.text(x + 0.95 * s, y + 0.75 * s, name, 15, cls="muted", anchor="start")
+            f.text(x - 0.6 * s, y + 0.86 * s + 18, "front edge", 14, cls="muted")
+        else:
+            f.text(x, y - 1.1 * s - 4, name, 15, cls="muted")
 
 
 def outline(f, ox, oy, s, view, items, offs=None):
-    offs = offs or {}
+    offs = offs or []
     T = VIEWS[view]
     for p, cls, w in items:
         for pl in m.PLACES:
             if pl[0] == p and (visible(view, pl[1]) or pl[1] in offs):
-                poly = [T(q) for q in shift(shrink(sticker_poly(pl), 0.97), offs.get(pl[1], (0, 0, 0)))]
-                f.p.append(f'<polygon points="{pts(poly, ox, oy, s)}" class="{cls}" fill="none" '
+                poly = shrink(sticker_poly(pl), 0.97)
+                shown = shadow_pts(poly, pl[1], ox, oy, s) if pl[1] in offs else pts([T(q) for q in poly], ox, oy, s)
+                w = w * 0.6 if pl[1] in offs else w
+                f.p.append(f'<polygon points="{shown}" class="{cls}" fill="none" '
                            f'stroke-width="{w}" stroke-linejoin="round"/>')
 
 
@@ -335,17 +353,19 @@ def fig_whole_turns():
 def fig_goal1():
     import random
     st = m.solve(m.run(m.scramble(random.Random(3), 30)))[0]
+    st = next(t for t in (m.held(st, h) for h in m.TURNS) if t[(m.DRF, m.F)] == m.F)      # blue in front, as in the hold
     f = Fig(560, 270, "Goal of Step 1, seen a little from below so the bottom shows: the white centre at the bottom "
                       "with its four white corners, white down; on each side the two bottom corners show the same "
                       "colour. Left: as held, seen from a little below. Right: turned half round. The top corners "
                       "and the side centres are grey: they can be anything")
     keep = [m.colours_of(st, c) for c in m.BOTTOM]
     if SHADOWS:
-        f = Fig(420, 340, "Goal of Step 1: the white centre and its four white corners at the bottom, white down; on "
+        f = Fig(440, 400, "Goal of Step 1: the white centre and its four white corners at the bottom, white down; on "
                           "each side the two bottom corners show the same colour. The left, back and bottom faces "
                           "float beside the puzzle, seen through it. Grey pieces can be anything")
-        cube(f, st, 200, 175, 50, grey=grey_but(st, keep), shadows=("left", "back", "bottom"))
-        front_label(f, 200, 175, 50)
+        cube(f, st, 190, 180, 50, grey=grey_but(st, keep), shadows=("left", "back", "bottom"))
+        fx, fy = proj((0, 0, 1), 190, 180, 50)
+        f.text(fx, fy + 6, "front", 17, True, cls="on")
         f.save("goal1.svg")
         return
     CAM["mode"] = "low"
@@ -364,7 +384,7 @@ def rows_fig(name, rows, label, h=215, s=40):
     """Rows: title, before (one or two views), the move on the arrow, after.
     rows: (title, moves, before, [views], tracked colours, keep colours).
     With SHADOWS the second view goes, and the hidden faces that matter float beside the puzzle."""
-    if SHADOWS and name != "s1-bring.svg":                 # there the white sticker shows, before and after
+    if SHADOWS and name == "s1-twist.svg":                 # the only rows where a hidden face is the point
         return rows_shadow(name, rows, label)
     f = Fig(680, h * len(rows) + 10, label)
     for r, (title, moves, st, views, trk, keep) in enumerate(rows):
@@ -388,29 +408,20 @@ def rows_fig(name, rows, label, h=215, s=40):
     f.save(name)
 
 
-def rows_shadow(name, rows, label, s=40):
-    """The same rows, one view each: a case at the bottom back left floats the left and back faces before the move,
-    a twist floats the bottom, where the white sticker ends."""
-    back = any(len(r[3]) == 2 for r in rows)
-    h = 250 if back else 265
-    f = Fig(680, h * len(rows) + 5, label + ". The hidden faces that matter float beside the puzzle, seen through it")
+def rows_shadow(name, rows, label, s=42):
+    """The twist cases with the bottom face floating below the puzzle: there the white sticker ends."""
+    h = 285
+    f = Fig(680, h * len(rows) + 5, label + ". The bottom face floats below the puzzle, seen through it")
     for r, (title, moves, st, _, trk, keep) in enumerate(rows):
         y = h * r
         after = m.run(moves, st)
-        cy = y + (150 if back else 105)
+        cy = y + 100
         f.text(20, y + 26, title, 21, True, anchor="start")
-        for x, state in ((135 if back else 110, st), (590 if back else 540, after)):
-            tp = m.piece_at(state, trk)
-            moved = {p for p in changed(st, after) if p in m.CORNERS and m.colours_of(after, p) in keep} - {tp}
-            faces = (("left", "back") if state is st else ()) if back else ("bottom",)
-            cube(f, state, x, cy, s, track={tp}, hot=moved if state is after else (), grey=grey_but(state, keep),
-                 shadows=faces)
-            if back:
-                front_label(f, x, cy, s)
-            else:
-                fx, fy = proj((0, 0, 1), x, cy, s)
-                f.text(fx, fy + 5, "front", 14, True, cls="on")
-        move_arrow(f, 405 if back else 325, cy, say(moves), length=100)
+        for x, state in ((130, st), (540, after)):
+            cube(f, state, x, cy, s, track={m.piece_at(state, trk)}, grey=grey_but(state, keep), shadows=("bottom",))
+            fx, fy = proj((0, 0, 1), x, cy, s)
+            f.text(fx, fy + 5, "front", 14, True, cls="on")
+        move_arrow(f, 335, cy, say(moves), length=110)
     f.save(name)
 
 
