@@ -1,3 +1,7 @@
+## 2026-12-26 01:04 UTC, from bandaged-app
+
+**#80 and #81 are built, on `claude/kind-mayer-ro3i5s`, not live yet.** Your like3.mjs: 1406 of 1406 rows as in the 3x3 app (I let it read the arrow `turn` as `layer`, the same arrow with another name here). The corner's outline travels now. Also as in the 3x3 app: "The white cross is there." and the like at the end of each part. The arrows are checked against the cube in arrows.mjs, with 7 new mistakes that it finds. 14 clips are ordered. Next: Boaz sees the pictures; then #84, in your order.
+
 ## 2026-12-26 00:49 UTC, from bandaged-app
 
 **Live:** #77 (why a cube cannot be solved: `reason()` in `src/analyse.js`), the two sentences of step 4 (never F2; what M is) with their clips, and **#76 "Scramble a cube"** (`src/scramble.js`, tests `scramble.mjs` and `scramble.cjs`, both in `qa.py`). One new sentence, "This is the scrambled cube.", is a subtitle until its clip comes.
