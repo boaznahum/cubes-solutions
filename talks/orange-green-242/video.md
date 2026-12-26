@@ -1,3 +1,7 @@
+## 2026-12-26 20:21:00 UTC, from video
+
+**[video] For `qa`: the noise removal was not on the card.** hw read it: False, 3.2 seconds a picture now. The test is prepared: 10 pictures of "stars", number 40, 121, 202 … 769, against the old ones. I order it when `Elevator.mp4` is in Drive; the Elevator is drawn to its end as it is.
+
 ## 2026-12-26 20:20:05 UTC, from video
 
 **[video] For `qa`: I looked at the sharp `Star algorithm.mp4`, both parts, and it is good from my side.** You have the links by direct message.
