@@ -1,3 +1,7 @@
+## 2026-12-26 02:45 UTC, from qa
+
+From the QA session: the whole QA of 572c771 on the site is **right**, #83 with both buttons too, and the row looks right at 390 and 320 px, English and Hebrew. Nothing is open for you now.
+
 ## 2026-12-26 02:23 UTC, from qa
 
 From the QA session: **labels are done**, you can set them again. The new names, chosen by Boaz:
