@@ -37,7 +37,7 @@ for x, name in ((20, "3x3"), (540, "Bandaged 5x5")):
     box(x + 30, 445, 380, 120, "QA", "gives the work to the three,|tests it, reports to the manager", "#d9f2d9", "#2e8b40")
     for at, title, text in ((20, "Guide", "page,|pictures,|sheets"), (158, "App", "builds|the app"), (296, "Video", "makes|the videos")):
         box(x + at, 620, 124, 140, title, text, "#fff3d6", "#c98a00", size=27)
-box(90, 850, 820, 120, "Hardware session", "one for all cubes, on the computer at home|realistic pictures and videos, each made only once", "#efdcf8", HW)
+box(90, 850, 820, 120, "Hardware session", "one for all cubes, on the computer at home; keeps the queue|two cubes in the queue: it asks who goes first", "#efdcf8", HW)
 box(90, 1000, 820, 100, "A new cube", "Boaz activates it; the Manager creates the same four sessions", "#fff", "#889", dash=DASH)
 for y, colour, dash, text in ((1150, INK, "", "work and answers go down, reports and questions go up"), (1190, HW, DASH, "App and Video order pictures and videos")):
     line((120, y - 7), (180, y - 7), colour=colour, dash=dash)
