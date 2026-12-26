@@ -78,7 +78,7 @@ export function part(n, { cube, step, next, slow, later, known }) {
     known.add(id);
   }
   next();
-  step({ title: `Step ${n}`, place: place(), acts: [S.part[n], S.goal[n], n === 3 ? S.stays : S.small, S.compare], part: n });
+  step({ opens: n, title: `Step ${n}`, place: place(), acts: [S.part[n], S.goal[n], n === 3 ? S.stays : S.small, S.compare], part: n });
   if (!readRight(cube, n)) { step({ title: 'Some squares are not right', place: place(), acts: [S.misread], lines: [{ ok: false, text: 'Put the colours right, or take new photos.' }], end: true, mend: true, part: n }); return false; }
   for (let k = 0; ; k++) {
     const hit = solve(later[n], eyes(cube));

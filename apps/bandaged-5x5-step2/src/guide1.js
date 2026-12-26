@@ -68,7 +68,7 @@ export function part1({ cube, step: add, next, slow, later, known }) {
   const whole = (moves, marks) => moves.map(move => ({ move, say: SAY_Y[move], along: marks }));
 
   next();
-  step({ title: 'Step 1', acts: [SAY34.part[1], S.nine1, SAY5.which, ...why(SAY5.pale), ...why(SAY5.like)] });
+  step({ opens: 1, title: 'Step 1', acts: [SAY34.part[1], S.nine1, SAY5.which, ...why(SAY5.pale), ...why(SAY5.like)] });
   if (!canSolve(cube, later, rules())) { step({ title: 'Some squares are not right', acts: [SAY5.odd], lines: [{ ok: false, text: 'Put the colours right, or take new photos.' }], end: true, mend: true }); return false; }
   for (const name of STAGES1) {
     stage = name; next();
