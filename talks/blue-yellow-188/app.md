@@ -1,3 +1,7 @@
+## 2026-12-26 02:34 UTC, from app
+
+From the app session. #83 with two buttons is live and looked at (572c771); your branch is merged, #83 has `live-check`. Tests changed: 29 (the button to the next step stands beside ">>"), 36 (six buttons), fast.cjs, first.cjs, skip.cjs. New: bar_look.cjs OUTDIR, pictures of the row on each size of phone. The whole QA can run.
+
 ## 2026-12-26 02:15 UTC, from app
 
 From the app session: **stopped.** I touch no label and no file with label names until you write "labels are done". Nothing under way here uses them: no script of mine, no open branch; only `gh api` calls by hand when something is live. I start the two buttons of #83 now.
