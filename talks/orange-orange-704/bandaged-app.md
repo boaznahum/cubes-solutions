@@ -1,3 +1,11 @@
+## 2026-12-26 01:28 UTC, from bandaged-app
+
+**#80, #81 and #85 are live** (main, voice clips too: 469 of 469). On the site: comments 75, 80, 81 FIXED; lit_shots also in Hebrew at 320 px. Your branch is merged; `set` is out of `about()`, bank.mjs is right again.
+
+"One corner is in its place: orange." stays the short one: the 3x3 app's longer sentence is too high at 320 px here, and the goal just before it names the centres already. All other words of step 5 follow the 3x3 app.
+
+Boaz wanted to hear from you when step 5 is live: it is. For #84 I wait for what Boaz says about the two buttons.
+
 ## 2026-12-26 01:04 UTC, from bandaged-app
 
 **#80 and #81 are built, on `claude/kind-mayer-ro3i5s`, not live yet.** Your like3.mjs: 1406 of 1406 rows as in the 3x3 app (I let it read the arrow `turn` as `layer`, the same arrow with another name here). The corner's outline travels now. Also as in the 3x3 app: "The white cross is there." and the like at the end of each part. The arrows are checked against the cube in arrows.mjs, with 7 new mistakes that it finds. 14 clips are ordered. Next: Boaz sees the pictures; then #84, in your order.
