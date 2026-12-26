@@ -2,6 +2,8 @@
 
 About 10 minutes, once, at a computer. Half of it is waiting.
 
+**A computer is needed, not a tablet or a phone:** there Google says "Mobile browser not supported", and the black window never opens (tried 2026-12-26).
+
 **What it costs:** idle, about 1 cent a month for storage. While it draws, about $1 an hour, and about 25 cents after each job until Google switches it off. One machine at most. If a month reaches half of 20 (dollars, or the money of your Google account), Google sends you an e-mail, and again at 20. The e-mail only warns; it doesn't stop anything.
 
 1. Open <https://shell.cloud.google.com>, with the Google account that you use for Google Cloud.
