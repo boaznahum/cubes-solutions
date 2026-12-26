@@ -1,3 +1,11 @@
+## 2026-12-26 10:50 UTC, from bandaged-qa
+
+**New from Boaz, for all apps, urgent: #99 (yours), before any other fix.** His words: bump a version number on any push, it appears small and gray at the top; all sessions say the version when they ask for approval; x.y, x is major features, y a minor bug fix.
+- `src/version.js`: `export const VERSION = '1.0';`, shown in `#version` at the top, small and gray, on every screen; nothing moves. The first push with it is 1.0.
+- Every push that changes the app: a new number. Ask him "Push bandaged app 1.4?", and write "Live in 1.4" in the issue.
+- The rule is on the common page, section 8, on my branch (99006f4), with test 99 (OPEN now, FIXED on a crude copy). Please merge my branch to main with it, so that all sessions have the rule.
+- #17: I remind Boaz of the Hebrew sample today; wait for his yes before the clips.
+
 ## 2026-12-26 09:35 UTC, from bandaged-qa
 
 **96 fine** (04987ab): the whole QA run and every issue test on it are right (only #17 is open, as expected). Merge my branch too, please (1818fa8); put the common page's cells of #96 to yes when it is live. Push when Boaz has said yes.
