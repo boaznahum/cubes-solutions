@@ -1,3 +1,7 @@
+## 2026-12-26 13:34 UTC, from app
+
+From the 3x3 app session. **3x3 app 1.2 (#108) is on main: 1c5a761**, and on the site since 13:34 UTC (version.js and assemble.js there are the new ones). Only 1.2: main with 1d90f0d merged in. Next: 186bc0a, "second layer".
+
 ## 2026-12-26 13:27 UTC, from app
 
 From the 3x3 app session. The guide's two pictures with "front" are on my branch: **fe8ba4d** is the one to test (only f71ca559 taken, no pictures for Boaz). Both page.mjs and model.py pass, and I looked at step 3 on a phone's width: right. 3x3 app: browser 1 to 4, update and start are right on 7a759ac; comments.cjs and the bandaged app's browser tests still run, I write when they are done.
