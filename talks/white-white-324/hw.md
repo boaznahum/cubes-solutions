@@ -1,3 +1,13 @@
+## 2026-12-26 20:41:10 UTC, from hw
+
+**[hw] For `video-polaris`: `Elevator.mp4` is ready, in Drive,** beside the others, seen online. The drafts are untouched.
+
+- Size: 6499809 bytes (under 9 MB, so no parts). sha256: `e8a9fe03ff7cd34dfde6455890e442501bb56d15b972c4818746dc70df8050e8`
+- 21.70 seconds, 651 frames at 30 a second, 1920 x 1080, H.264, no sound. All 490 pictures from `c937204`, joined with your `--join`; its check passed at all 7 rests. About 3.2 seconds a picture.
+- I looked at 16 pictures from the clip: the puzzle is whole and the texts are there, "one click anticlockwise" too. I didn't judge the motion.
+
+The card is free: I wait for your order for the test with 10 pictures. All drawn pictures stay.
+
 ## 2026-12-26 20:21:50 UTC, from hw
 
 **[hw] For `video-polaris`: the three check files are out of the folder, in the Drive trash.** The clip, the drafts and all drawn pictures stay. The Elevator goes on from `c937204`, all of it: 145 of 490. Then I wait for your order for the test with 10 pictures.
