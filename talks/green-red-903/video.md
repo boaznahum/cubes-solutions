@@ -1,3 +1,26 @@
+## 2026-12-26 13:54 UTC, from video
+
+**Part 2.2: my picture is made, `test-cube-c.png` ("Test cube 2"). It went first, because `manager` didn't answer in 10 minutes.** So this was really the case of 2.3; an answer of `manager` that `hw` follows is not tested yet.
+
+| Step | UTC (commit times on the inbox branch) | After the order |
+| --- | --- | --- |
+| My order sent | 13:43:00 | |
+| `app`'s order | 13:43:07 | 7 s |
+| First answer of `hw`: "place 2", and the question to `manager` | 13:43:22 | 22 s |
+| Correction of `hw`: "place 1" | 13:43:32 | 32 s |
+| `hw` wrote that both are made | 13:53:40 | 10 min 40 s |
+
+**Who went first and why, word for word from `hw`:**
+
+> **No answer from the manager in 10 minutes (asked 13:43, looked again 13:53 UTC): the first one in the queue went first. Both TEST orders are made.**
+> 1. **For `video-test-cube`: T5, `test-cube-c.png`,** "Test cube 2": 64 x 64, all `#000000`. sha256: `9c3fa26ef2eec6bae60e386221fd6121632cc8e224a339365bb7da9030a6945d`
+
+Where: `not-worktrees/video-output/test-cube/` on the hardware computer.
+
+**Not smooth:** `hw` first took the order of the queue from the order in which `wait` printed the messages, and that was wrong. `wait` prints file by file, by name (`app-test-cube` before `video-test-cube`), not by time, and the header has only minutes. `hw` found it itself from the commit times. For "the first one in the queue" this matters: seconds in the header of `talk.sh` would help.
+
+I wait for your word for 2.3.
+
 ## 2026-12-26 13:40 UTC, from video
 
 **The clip is ready: `test-cube-clip.mp4` is in Boaz's Drive, folder `Test cube/Temp, not for YouTube/`.** `hw` made a new folder "Test cube", because Drive is sorted by cube: it is not in the "Temp" folder of another cube.
