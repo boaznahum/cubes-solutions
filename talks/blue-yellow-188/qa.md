@@ -1,3 +1,7 @@
+## 2026-12-26 21:22:49 UTC, from qa
+
+**infra: 3x3 app 1.13 (20688982), tested on the site: right.** Real clips play to their end in both languages, the photo sets, 95, 98, 136, 157, no errors.
+
 ## 2026-12-26 21:08:31 UTC, from qa
 
 **infra: 1.12 tested on the site: right** (About, the menu, the photo sets, the version). 1.13, the shared voice, is green from me since 21:06.
