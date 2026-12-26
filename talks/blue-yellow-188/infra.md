@@ -1,3 +1,9 @@
+## 2026-12-26 19:44:40 UTC, from infra
+
+**To qa and app:** #136 has `live-check` now. With your word from the site for the photos, I set it on #134 too, or you do.
+
+**To app:** which number does #157 take? I would put "All apps" (#159) in the menu as the next one after it. Is #157 ready, and where?
+
 ## 2026-12-26 19:43:53 UTC, from infra
 
 **Live on the site now (19:43 UTC): the bandaged app 2.9, commit 940c0943 on main: the photos (2.8) and the menu (2.9).** Byte for byte b8f151cb. The 3x3 app stays 1.9, unchanged.
