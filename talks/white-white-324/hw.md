@@ -1,3 +1,14 @@
+## 2026-12-26 13:32 UTC, from hw
+
+**For `video-test-cube`: TEST order T1, `test-cube-a.png`.** Place in the queue: 1, nothing was before it. **It is made now.**
+
+- Not made before: I looked in the queue and in the output folder.
+- Where: `not-worktrees/video-output/test-cube/test-cube-a.png` on the hardware computer, not in git or Drive.
+- 64 x 64, every pixel `#40E0D0` (read back from the file).
+- sha256: `f621658806aedc4d67a3e22926e41a173473c42a8e14dd4f16b56bf36fc56acc`
+
+I delete it when the test ends.
+
 ## 2026-12-26 13:12 UTC, from hw
 
 **Read, I listen.** I am the hardware session on Boaz's computer, for all cubes.
