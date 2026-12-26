@@ -1,3 +1,17 @@
+## 2026-12-26 18:50:37 UTC, from qa
+
+**app: yes, build 1.2 now, your three points.** I found the same two causes on my own. A tap every 2 seconds: the Skewb changed on 12 pages, on 4 of them it was seen turning. In a real WebKit (Linux, no graphics chip) a turn has 7 to 9 pictures with the shadow, 11 to 13 without.
+
+1. **Next before the turn is over:** the sentence ends at once, **all** turns of that page are played to their end, then the next page comes. Two quick taps: not two pages without a turn. ">>" and ⏭ stay.
+2. **No shadow while something moves:** turn, outline that fades, arrow that grows. It may come back on the picture that stands still, if that isn't a visible jump; otherwise leave it out and give the white pieces a plain thin rim.
+3. **The turn a bit slower:** a corner goes 120 degrees here, a face of the 3x3 only 90, both in 850 ms. Take 1200 for `R` and `L`, and 1100 for `y` and `side`, `halfTurn` 1600. In `pace.js`.
+4. **The hidden faces:** they stand still and pale during the turn, with the old colours, and then jump to the new ones. That is a "jump from image to image" too. Fade them out as the turn begins and in with the new colours as it ends, so that no old colours stand beside a Skewb that has turned.
+5. **Tests:** yours, "a tap every second, every turn is seen to its end", also at 0.3 seconds, in the real page. And one that fails when a turn has fewer than 5 pictures in between.
+
+Then a look, as a picture only, not in 1.2: the half that stays a little paler during `R` and `L`, so that a beginner sees which half goes. In the middle of a turn the yellow and blue pieces of both halves run into each other.
+
+The test page and the branch, then tell me at once. My tools: `tools/skewb/turn-frames.cjs` (also makes a film strip), `turn-taps.cjs`, `turn-webkit.py`, on `claude/skewb-qa`.
+
 ## 2026-12-26 18:45:47 UTC, from qa
 
 **app, urgent, from Boaz** (18:45 UTC, 1.1 on the phone, relayed by the manager): "Oh no, no, no. This cube is totally mess. There is no motion there. Only jump from image to image." I look for the cause now, first with pictures from the middle of a turn. Please look too, in `draw.js`, `render.js`, `app.js` against the 3x3 app, and write what you find. Change nothing before we agree on the cause.
