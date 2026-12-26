@@ -5,8 +5,9 @@
 # (voice_clips_hear.ps1), and only if every new one is heard right: zips the new ones and copies the zip to Drive. It never writes over a zip.
 # A new clip that isn't heard right gets a new, slightly slower take, up to five times. Calmer and slower: CLIP_SPEED=0.9 bash voice_clips_job.sh ...
 # New takes of clips that exist: REPLACE=1 before bash. FILE.m4a|words|4.1 asks for about 4.1 seconds of speech.
-# Another app has its own folder: APP_VOICE=beginner-3x3-app-voice before bash. A single move ("B prime.") that Windows still mishears after all
+# Another app has its own folder: APP_VOICE=beginner-3x3-app-voice before bash. A single move ("B prime.", "small U W 2.") that Windows still mishears after all
 # rounds doesn't stop the job: its first take is used, and it is named at the end.
+# NO_ZIP=1 before bash stops before the zip: look at the pace first (voice_pace.py), then run it again without NO_ZIP.
 set -euo pipefail
 NEW=$(realpath "$1"); ZIP=$2
 HERE=$(cd "$(dirname "$0")" && pwd)
@@ -35,7 +36,7 @@ export CLIP_SPEED=$speed PYTHONUTF8=1 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=\$L:\
 export GOOGLE_TTS_KEY_FILE=/mnt/c/Users/boazn/.config/cube-solutions/google-tts-key.txt
 python3 voice_clips.py "\$A/new.txt" "\$A/clips" </dev/null > "\$A/log.txt" 2>&1; echo "exit \$?" >> "\$A/log.txt"
 for f in "\$A"/clips/*.m4a; do
-  \$FFMPEG -y -v error -i "\$f" -af "adelay=400,apad=pad_dur=0.6" -ar 16000 -ac 1 -c:a pcm_s16le "\$A/wav/\$(basename "\$f" .m4a).wav" </dev/null || echo "BAD \$f" >> "\$A/log.txt"
+  \$FFMPEG -y -v error -i "\$f" -f lavfi -i anoisesrc=r=16000:a=0.003:seed=1 -filter_complex "[0]adelay=1000,apad=pad_dur=1,aresample=16000[a];[a][1]amix=inputs=2:duration=first:normalize=0" -ar 16000 -ac 1 -c:a pcm_s16le "\$A/wav/\$(basename "\$f" .m4a).wav" </dev/null || echo "BAD \$f" >> "\$A/log.txt"
 done
 X
 sed -E 's/AIza[A-Za-z0-9_-]+/KEY/g; /^kept /d' "$A/log.txt"
@@ -52,13 +53,14 @@ done < "$A/new.txt"
 [ $bad = 0 ] && break
 if [ $round = 6 ]; then
   while IFS=$'\t' read -r name words _; do
-    if [ ! -e "$A/clips/$name" ] && [[ $words =~ ^[A-Z](\ prime|\ 2)?\.$ ]]; then cp "$A/first/$name" "$A/clips/$name"; bad=$((bad - 1)); echo "NOT HEARD RIGHT, first take used: $words"; fi
+    if [ ! -e "$A/clips/$name" ] && [[ $words =~ ^(small\ )?[A-Z](\ W)?(\ prime|\ 2)?\.$ ]]; then cp "$A/first/$name" "$A/clips/$name"; bad=$((bad - 1)); echo "NOT HEARD RIGHT, first take used: $words"; fi
   done < "$A/new.txt"
   [ $bad = 0 ] && break
 fi
 [ $round -lt 6 ] || { echo "still not heard right after $round rounds: no zip made"; exit 1; }
 done
 rm -r "$A/wav" "$A/first"
+if [ "${NO_ZIP:-}" = 1 ]; then echo "no zip yet"; exit 0; fi
 PYTHONUTF8=1 python - "$(cygpath -w "$A")" "$(cygpath -w "$OUT")\\$ZIP" <<'P'
 import os, sys, zipfile
 folder, out = sys.argv[1:]
