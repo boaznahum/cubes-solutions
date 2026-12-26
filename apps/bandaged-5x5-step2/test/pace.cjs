@@ -33,7 +33,7 @@ const KEEP = 'bandaged-step2', NONE = "The pale squares don't matter now. They j
     },
     async () => {                                                      // Next at any moment; back: a new text; the cube stays where it is
       const p = await open(false); await said(p, 1); const place = () => p.evaluate(() => { const r = document.getElementById('cube').getBoundingClientRect(); return [r.x, r.y, r.width, scrollY].map(Math.round).join(); }), a = await state(p), from = await at(p), spot = await place(), moved = new Set(); await p.click('#next'); await p.waitForTimeout(150); ok(a.next && await at(p) === from + 1, 'Next works while the text rolls');
-      for (let k = 0; k < 25; k++) { const was = await at(p); await p.click('#next'); await p.waitForTimeout(k % 3 * 160); const t = await place(); if (t !== spot) moved.add(t); if (await at(p) < was + 1) { ok(false, 'Next did nothing at page ' + was); break; } }
+      for (let k = 0; k < 25; k++) { const was = await at(p); await p.click('#next'); await p.waitForTimeout(k % 3 * 160); const t = await place(); if (t !== spot) moved.add(t); for (let n = 0; n < 50 && await at(p) < was + 1; n++) await p.waitForTimeout(100); /* a turn that wasn't seen yet comes first (#158) */ if (await at(p) < was + 1) { ok(false, 'Next did nothing at page ' + was); break; } }
       ok(!moved.size, `the cube stays in its place ${spot} ${[...moved]}`);
       const i = await at(p); await p.click('#back'); await p.waitForTimeout(150); ok(await at(p) === i - 1 && !(await state(p)).old.length, 'Back: the text begins anew');
       await p.click('#fast'); await p.waitForFunction(() => !document.querySelector('#fast.on'), null, { timeout: 30000 }); ok(await at(p) >= i, '">>" works too');
