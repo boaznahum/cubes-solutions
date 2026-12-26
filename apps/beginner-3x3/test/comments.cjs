@@ -140,6 +140,22 @@ const TESTS = {
     const seen = await shown(p, await photosOf(p, await facesOf(p, 5))); if (!seen.start) wrong.push(`a good cube doesn't open: ${seen.says}`); if (sent.length) wrong.push('not true, something is sent: ' + sent[0]);
     return [!wrong.length, wrong.slice(0, 4).join('; ') || 'the text and the link to the code are on the first screen in both languages, below the ways to start; nothing is sent while six photos are read'];
   } },
+  100: { says: 'the cube can disappear after the page was in the background', test: async ({ page }) => {      // the phone takes the WebGL picture away: between two steps, twice, while a layer turns, and on "Is this your cube?"; the cube is drawn again each time, as on a page that never lost it
+    const wrong = [], drawn = [], keep = () => { const get = HTMLCanvasElement.prototype.getContext, all = window.gl = new Set(); HTMLCanvasElement.prototype.getContext = function (kind, ...a) { const g = get.call(this, kind, ...a); if (g && /webgl/.test(kind)) all.add(g); return g; }; };
+    const points = p => p.evaluate(() => [...document.querySelectorAll('canvas')].filter(c => c.offsetParent && c.width).reduce((n, c) => { const g = c.getContext('2d'), d = g ? g.getImageData(0, 0, c.width, c.height).data : []; for (let i = 0; i < d.length; i += 4) if (d[i + 3] > 200 && Math.max(d[i], d[i + 1], d[i + 2]) - Math.min(d[i], d[i + 1], d[i + 2]) > 60) n++; return n; }, 0));
+    const take = p => p.evaluate(() => [...window.gl].filter(g => { if (g.isContextLost()) return false; const x = g.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); return x; }).length);
+    const start = async () => { const p = await page('', { ...devices['iPhone 13'], deviceScaleFactor: 1 }); await p.addInitScript(keep); await p.reload(); await p.waitForFunction(() => window.gl && document.getElementById('choose').onclick); return p; }, still = async p => { let n = await points(p), same = 0; for (let k = 0; k < 40 && same < 4; k++) { await p.waitForTimeout(200); const m = await points(p); same = m === n ? same + 1 : 0; n = m; } return n; };
+    // each way is a list of [name, what is done]; the picture is taken away before each one, on one page of the two
+    const press = id => p => p.click('#' + id), hash = async () => { const q = await page(); await ready(q, 5); return '#check=' + /[WYBRGO]{54}/.exec(await q.evaluate(() => location.hash))[0]; };
+    const ways = [
+      { open: p => ready(p, 5), acts: [['to the next step', press('skip')], ['to the next step again', press('skip')], ['to the start of the step', press('first')]] },
+      { open: async p => { await ready(p, 5); await next(p); await next(p); await p.click('#fast'); await p.waitForTimeout(150); }, acts: [['while a layer turns', p => p.waitForTimeout(2500)]] },
+      { open: async p => { const url = LIVE_OR(p), h = await hash(); await p.goto('about:blank'); await p.goto(url + h); await p.waitForSelector('#check:not([hidden])'); await p.waitForTimeout(800); }, acts: [['after "Is this your cube?"', async p => { await p.click('#yes'); await p.waitForSelector('#guide:not([hidden])'); }]] },
+    ];
+    await Promise.all(ways.map(async ({ open, acts }) => { const [a, b] = await Promise.all([true, false].map(async lose => { const p = await start(), out = []; await open(p); if (acts[0][0] !== 'while a layer turns') await p.waitForTimeout(600); for (const [, act] of acts) { const n = lose ? await take(p) : 1; await p.waitForTimeout(100); await act(p); out.push([n, await still(p), p.errors.splice(0)[0]]); } return out; }));
+      acts.forEach(([name], i) => { const [lost, n, error] = a[i], right = b[i][1]; drawn.push(n); if (right < 500) wrong.push(`${name}: the test sees no cube on a good page either`); else if (Math.abs(n - right) > right * .15) wrong.push(`${name}: ${n} coloured points, and ${right} on a page that never lost its picture${error ? `; an error: ${error}` : ''}`); else if (!lost) wrong.push(`${name}: the test took nothing away`); }); }));
+    return [!wrong.length, wrong.slice(0, 5).join('; ') || `the WebGL picture taken away ${drawn.length} times, and each time the cube is drawn again as before (${drawn.join(', ')} coloured points)`];
+  } },
   98: { says: 'a version number at the top, a new one with every push', test: async ({ page }) => {      // x.y, small and gray, near the top, the same as in src/version.js: on four screens of the app, three phones, both languages; it lies over nothing; and the app's files don't change without a higher number
     const bad = [], said = new Set(); let file = '';
     await Promise.all([[390, 664, 0], [320, 568, 0], [320, 568, 1], [844, 390, 0]].map(async ([width, height, he]) => { const p = await page('', { ...devices['iPhone 13'], viewport: { width, height }, deviceScaleFactor: 1 }); if (he) { await p.click('#lang'); await p.waitForTimeout(400); }
@@ -420,12 +436,14 @@ process.on('unhandledRejection', e => console.log(`(a part of a test failed: ${S
   await site.close(); console.log(site.url);
   for (const [n, [is, what]] of Object.entries(result)) console.log(`${is ? 'FIXED' : 'OPEN '}  ${n}. ${TESTS[n].says}: ${what}`);
   if (github) {
-    const all = api(`issues?state=all&creator=${BOAZ}&per_page=100`).filter(i => !i.pull_request), has = (i, l) => i.labels.some(x => x.name === l), wrong = t => { bad++; console.log(t); };
+    const list = []; for (let page = 1, got; page === 1 || got.length === 100; page++) list.push(...(got = api(`issues?state=all&creator=${BOAZ}&per_page=100&page=${page}`)));      // GitHub gives at most 100 at a time
+    const all = list.filter(i => !i.pull_request), has = (i, l) => i.labels.some(x => x.name === l), wrong = t => { bad++; console.log(t); };
     for (const i of all.filter(i => !has(i, label(i.title.split(':')[0])))) console.log(`NO TOPIC  #${i.number} ${i.title}: the title starts with a topic and a colon, and the label has the same name, in small letters with hyphens`);
     for (const { number: n, title, state, labels, comments, ...i } of all.filter(i => (has(i, label(TOPIC)) || i.title.startsWith(TOPIC + ':')) && (!only.length || only.includes(String(i.number))))) {
       const status = labels.map(l => l.name).filter(l => STATUS.includes(l)); if (state === 'open' && status.length !== 1) wrong(`NO STATUS  #${n} ${title}: ${status.length ? `it has ${status.join(' and ')}, only one can be true` : `give it one of: ${STATUS.join(', ')}`}`);
       const t = TESTS[n], done = state === 'closed' || labels.some(l => l.name === LIVE), said = comments ? api(`issues/${n}/comments?per_page=100`).filter(c => c.user.login === BOAZ).pop() : null;
       if (said && state === 'open' && !/Generated by \[Claude Code\]/.test(said.body)) console.log(`READ  #${n}: Boaz wrote last: ${said.body.replace(/\s+/g, ' ').slice(0, 200)}`);
+      if (!t && labels.some(l => l.name === 'need-confirmation')) { console.log(`WAITS  #${n} ${title}: a suggestion of ours; no test before Boaz says yes there`); continue; }
       if (!t) { if (i.state_reason !== 'not_planned') wrong(`NO TEST  #${n} ${title}`); continue; }
       if (title !== `${TOPIC}: ${t.says}`) wrong(`CHANGED  #${n} ${title}: does its test still fit?`);
       if (done && !result[n][0] && i.state_reason !== 'not_planned') wrong(`NOT TRUE  #${n} is ${state === 'closed' ? 'closed' : `"${LIVE}"`}, and it isn't fixed`);
