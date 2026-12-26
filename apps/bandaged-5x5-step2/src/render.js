@@ -7,7 +7,7 @@ const PLASTIC = { Y: '#ece22e', W: '#f1f1ee', B: '#4d9fe0', G: '#22a045', R: '#c
 const MARK = { white: '#ffffff', red: '#e8112d', purple: '#a020f0', cyan: '#00b8e6', orange: '#f5871f' };
 export const C30 = Math.cos(Math.PI / 6), OUT = 4.6;               // the hidden faces float this far out
 const linear = c => { const v = c / 255; return v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }, rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
-const LIN = Object.fromEntries(Object.entries({ ...PLASTIC, ...MARK, body: BODY }).map(([k, h]) => [k, rgb(h).map(linear)]));
+const LIN = Object.fromEntries(Object.entries({ ...PLASTIC, body: BODY }).map(([k, h]) => [k, rgb(h).map(linear)])), FLAT = Object.fromEntries(Object.entries(MARK).map(([k, h]) => [k, rgb(h).map(c => c / 255)]));      // FLAT: without light
 /** A colour that doesn't matter now: mixed with grey, still to be recognized. */
 for (const [k, h] of Object.entries(PLASTIC)) LIN[k + 'pale'] = rgb(h).map((c, i) => linear(c * .3 + GREY[i] * .7));
 
@@ -19,7 +19,7 @@ const PIXEL = `#version 300 es
 precision highp float; in vec3 N, P; uniform vec4 colour; uniform float plain; out vec4 result;
 const vec3 LAMP[3] = vec3[3](vec3(-2., 12., -2.), vec3(-3., 2., 12.), vec3(12., 2., -3.));
 void main() {
-  if (plain > .5) { result = vec4(pow(colour.rgb, vec3(1. / 2.2)) * colour.a, colour.a); return; }
+  if (plain > .5) { result = vec4(colour.rgb * colour.a, colour.a); return; }
   vec3 n = normalize(N), eye = normalize(vec3(1.)), back = reflect(-eye, n), light = vec3(.9, .93, 1.) * .34, shine = vec3(0.);
   float edge = .045 + .75 * pow(1. - max(dot(n, eye), 0.), 5.);
   for (int i = 0; i < 3; i++) { vec3 to = LAMP[i] - P; float d = length(to); to /= d;
@@ -99,8 +99,8 @@ function sticker(S, colour, a, b, out, how) {
 /** The outline of a mark on one tile: white, and its colour on it. The orange one is on top. */
 function outline(S, m, [a, b], out, how) {
   const t = tile(a, b), n = out ? t.n.map(v => -v) : t.n, h = t.half(n), spin = facing(n, t.u), high = .012 + .002 * ['red', 'purple', 'cyan', 'orange'].indexOf(m.colour), at = k => away(t.middle, t.n, out ? .5 + OUT - .057 - k : .527 + k);
-  S.put(S.shape(`rim ${h}`, () => frame(h, -.1, .2)), LIN.white, at(high - .001), { spin, plain: 1, alpha: m.alpha ?? 1, ...how });
-  S.put(S.shape(`frame ${h}`, () => frame(h, -.04, .15)), LIN[m.colour], at(high), { spin, plain: 1, alpha: m.alpha ?? 1, ...how });
+  S.put(S.shape(`rim ${h}`, () => frame(h, -.1, .2)), FLAT.white, at(high - .001), { spin, plain: 1, alpha: m.alpha ?? 1, ...how });
+  S.put(S.shape(`frame ${h}`, () => frame(h, -.04, .15)), FLAT[m.colour], at(high), { spin, plain: 1, alpha: m.alpha ?? 1, ...how });
 }
 /** The cube itself. tiles: [[a, b, its colour ('W', 'Wpale')]]; pairs: the two squares of each long tile, one block under it; marks: [{tiles: [[a, b]], colour, alpha, still}], still: it doesn't go with the layer; t: {axis, layers, angle} while a layer turns. */
 export function solid(S, tiles, pairs, marks, t) {

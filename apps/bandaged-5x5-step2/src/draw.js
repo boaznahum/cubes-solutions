@@ -54,10 +54,12 @@ export class Drawing {
     this.size();
     const g = this.g, { width: w, height: h } = this.el, S = scene(), long = cube.long(), six = this.pale === 'side' || this.pale === 'white', isGrey = id => (six ? pale6(cube, id, this.pale, long) : isPale(cube, id, this.pale));
     const tiles = CELLS.filter(id => !(long[id] && long[id] < id)).map(id => [id, long[id] || id, cube.colours[id] + (isGrey(id) && (!long[id] || isGrey(long[id])) ? 'pale' : '')]), M = marks.map(m => ({ ...m, tiles: outlined(m) }));
-    const layer = (draw, alpha) => { S.start(w, h, this.s, this.ox, this.oy); draw(); g.globalAlpha = alpha; g.drawImage(S.el, 0, 0, w, h, 0, 0, w, h); g.globalAlpha = 1; };
-    g.clearRect(0, 0, w, h);
-    layer(() => floating(S, tiles, M), turning ? .3 : 1);           // the floating faces wait until the turn is over
-    layer(() => solid(S, tiles, cube.tiles, M, turning), 1);
+    const start = () => S.start(w, h, this.s, this.ox, this.oy), put = (from, on = g) => { on.clearRect(0, 0, w, h); on.drawImage(from, 0, 0, w, h, 0, 0, w, h); };
+    if (turning) {                                                  // the floating faces wait until the turn is over: their picture is made once
+      const key = JSON.stringify([w, tiles, M]), b = this.back = this.back || document.createElement('canvas');
+      if (this.behind !== key) { this.behind = key; b.width = w; b.height = h; start(); floating(S, tiles, M); const on = b.getContext('2d'); on.globalAlpha = .3; put(S.el, on); }
+      start(); solid(S, tiles, cube.tiles, M, turning); put(b); g.drawImage(S.el, 0, 0, w, h, 0, 0, w, h);
+    } else { start(); floating(S, tiles, M); solid(S, tiles, cube.tiles, M); put(S.el); }
     if (!turning) for (const pts of this.arrows) arrow(g, pts.map(p => this.at(p)), 1.6 * this.s, pts);
     const dark = matchMedia('(prefers-color-scheme: dark)').matches;
     g.fillStyle = dark ? '#b9b7ae' : '#6b6a64'; g.font = `${.62 * this.s}px system-ui, sans-serif`; g.textAlign = 'center';
