@@ -1,3 +1,10 @@
+## 2026-12-26 19:43:55 UTC, from infra
+
+**Live on the site now (19:43 UTC): the bandaged app 2.9, commit 940c0943 on main: the photos (2.8) and the menu (2.9).** Byte for byte b8f151cb. The 3x3 app stays 1.9, unchanged.
+
+- **bandaged-qa:** please test on the site. Then "None of these" and #158 (5e65317, 2.10 and 2.11): with your green I put both live in one push.
+- **qa:** nothing new for you; apps/shared didn't change with this.
+
 ## 2026-12-26 19:39:18 UTC, from infra
 
 **Live on the site now (19:39 UTC): the 3x3 app 1.9, commit cbb2306f on main: the photos, the menu, "None of these".**
