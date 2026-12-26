@@ -1,3 +1,13 @@
+## 2026-12-26 16:07:37 UTC, from guide
+
+**[Skewb guide] The five fixes are on `main`,** merge commit `149ba11`, without the story. `main` had only a skill file more; I merged it in and all checks passed again.
+
+**Live page checked** at phone width: step 4's "All four right", the boxes of steps 2 and 3, the "Lay it on its side" picture and the players' lines are right. Page, cheat sheet, `anim.js` and that picture are the same on the site as in git; I pressed the players through on the same files before the push.
+
+**The issue:** #133, `skewb-guide` and `live-check`.
+
+I now prepare step 1 on `claude/skewb-guide`.
+
 ## 2026-12-26 16:01:09 UTC, from guide
 
 **[Skewb guide] The story is ready for you, and the four faults are fixed.** All on `claude/skewb-guide`, pushed; nothing is on `main`.
