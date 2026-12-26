@@ -16,7 +16,7 @@
   <p class="credit"><strong>Sources.</strong> The method is the one in the solver <a href="https://github.com/boaznahum/cubesolve">cubesolve</a> (its beginner layer-by-layer solver), with simpler moves for the white cross. Notation as in cubesolve's credits: <a href="https://ruwix.com/the-rubiks-cube/notation/advanced">Ruwix: notation</a> and <a href="https://alg.cubing.net/?alg=mx">alg.cubing.net</a>.</p>
   <p class="lead">Six steps, layer by layer. The first two build the white layer with white on top. Then you turn the cube over and do the rest with yellow on top. Each case has a picture: before on the left, after on the right.</p>
   <figure>
-    <picture><source media="(min-width: 700px), print" srcset="img/steps-wide.svg?v=1226b"><img src="img/steps.svg?v=1226b" alt="Five cubes, one per goal: 1 a white cross on top; 2 the whole white layer; 3 the cube turned over, the bottom two layers done; 4 a yellow cross on top; 5 and 6 the yellow corners: solved"></picture>
+    <picture><source media="(min-width: 700px), print" srcset="img/steps-wide.svg?v=1226c"><img src="img/steps.svg?v=1226c" alt="Five cubes, one per goal: 1 a white cross on top; 2 the whole white layer; 3 the cube turned over, the bottom two layers done; 4 a yellow cross on top; 5 and 6 the yellow corners: solved"></picture>
     <figcaption>The goals. Grey pieces don't matter yet.</figcaption>
   </figure>
 
@@ -142,6 +142,12 @@
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <h2 id="corners">Step 2: white corners</h2>
   <p><strong>Goal: the whole white layer done on top, each side's top row one colour.</strong></p>
+  <p><strong>Matters:</strong> the four white corners, white up and in their own places. The white cross stays.<br><strong>Doesn't matter:</strong> the two layers below.</p>
+  <figure>
+    <img src="img/corners-goal.svg?v=1226c" style="max-width:300px;margin:0 auto" alt="The goal: the whole top layer white, the top rows of the sides blue and orange like their centres. The layers below are grey">
+    <figcaption>The goal. Grey pieces don't matter yet.</figcaption>
+  </figure>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
   <p>White stays on top. Do the four white corners one at a time. For each, turn the cube (<code>y</code>) so its place, between the two centres of its other colours, is at the top front right.</p>
   <ul>
     <li><strong>In the top layer, wrong</strong> (wrong place, or turned): take it down to the bottom first. Always from the same place:
@@ -162,16 +168,16 @@
   <p class="note"><strong>A little more advanced: take it down without turning the cube.</strong> At the top back right: <code data-case="corner-out" data-at="UBR">B' D' B</code>. Top back left: <code data-case="corner-out" data-at="UBL">B D' B'</code>. Top front left: <code data-case="corner-out" data-at="UFL">F' D' F</code>.</p>
   <figure>
     <div class="pair">
-      <img src="img/corners-1.svg?v=1222a" alt="The corner, outlined in orange, at the bottom front right with white facing front. After D' R' D R it is in place at the top front right">
-      <img src="img/corners-2.svg?v=1222a" alt="The corner at the bottom front right with white facing right. After D F D' F' it is in place">
+      <img src="img/corners-1.svg?v=1226c" alt="The corner, outlined in orange, at the bottom front right with white facing front. After D' R' D R it is in place at the top front right">
+      <img src="img/corners-2.svg?v=1226c" alt="The corner at the bottom front right with white facing right. After D F D' F' it is in place">
     </div>
     <figcaption>Below its place: <code>D' R' D R</code> (white in front) or <code>D F D' F'</code> (white on the right).</figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <figure>
     <div class="pair">
-      <img src="img/corners-other-1.svg?v=1222a" alt="The corner at the bottom front right with white facing down. After R' D2 R D, white faces a side, still below its place">
-      <img src="img/corners-other-2.svg?v=1222a" alt="A corner in the top front right, turned the wrong way. After R' D' R it is at the bottom front left">
+      <img src="img/corners-other-1.svg?v=1226c" alt="The corner at the bottom front right with white facing down. After R' D2 R D, white faces a side, still below its place">
+      <img src="img/corners-other-2.svg?v=1226c" alt="A corner in the top front right, turned the wrong way. After R' D' R it is at the bottom front left">
     </div>
     <figcaption>The two other cases lead to the first two.</figcaption>
   </figure>
@@ -179,6 +185,12 @@
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <h2 id="middle">Step 3: second layer</h2>
   <p><strong>Goal: the bottom two layers done, with yellow on top.</strong></p>
+  <p><strong>Matters:</strong> the four edges with no yellow, each between the two centres of its colours. The white layer, now at the bottom, stays.<br><strong>Doesn't matter:</strong> the top layer.</p>
+  <figure>
+    <img src="img/middle-goal.svg?v=1226c" style="max-width:300px;margin:0 auto" alt="The goal: yellow centre on top, the bottom two rows of the front blue and of the right side red. The rest of the top layer is grey">
+    <figcaption>The goal. The top layer doesn't matter yet.</figcaption>
+  </figure>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
   <p>Turn the cube over (<code>x2</code>): white goes down, yellow comes up. Now place the four second-layer edges, the ones with no yellow.</p>
   <ol>
     <li>Find such an edge in the top layer. Look at its side colour (not the one on top). Turn the cube (<code>y</code>) so that colour's centre is in front.</li>
@@ -187,8 +199,8 @@
   </ol>
   <figure>
     <div class="pair">
-      <img src="img/middle-1.svg?v=1222a" alt="Yellow on top. The blue-red edge at the top front, blue in front, goes down to the front right slot with U R U' R' U' F' U F">
-      <img src="img/middle-2.svg?v=1222a" alt="The blue-orange edge at the top front goes down to the front left slot with U' L' U L U F U' F'">
+      <img src="img/middle-1.svg?v=1226d" alt="Yellow on top. The blue-red edge at the top front, blue in front, goes down to the front right slot with U R U' R' U' F' U F">
+      <img src="img/middle-2.svg?v=1226d" alt="The blue-orange edge at the top front goes down to the front left slot with U' L' U L U F U' F'">
     </div>
     <figcaption>The orange edge goes from the top front down into its slot. Grey pieces can be anything.</figcaption>
   </figure>
@@ -197,7 +209,19 @@
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <h2 id="yellow-cross">Step 4: yellow cross</h2>
   <p><strong>Goal: a yellow cross on top, each edge's side colour matching the centre below it.</strong></p>
+  <p><strong>Matters:</strong> the four yellow edges, yellow up and in their own places. The bottom two layers stay.<br><strong>Doesn't matter:</strong> the yellow corners.</p>
+  <figure>
+    <img src="img/yellow-cross-goal.svg?v=1226c" style="max-width:300px;margin:0 auto" alt="The goal: a yellow cross on top, the blue and red sides of its edges above the blue and red centres. The top corners are grey">
+    <figcaption>The goal, in two parts: first yellow up (4a), then the side colours (4b).</figcaption>
+  </figure>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
   <h3 id="yellow-cross-4a-yellow-up-on">4a. Yellow up on the edges</h3>
+  <p><strong>Goal: yellow up on all four top edges.</strong></p>
+  <p><strong>Matters:</strong> which way the top edges face.<br><strong>Doesn't matter:</strong> their side colours, and the corners.</p>
+  <figure>
+    <img src="img/yellow-up-goal.svg?v=1226c" style="max-width:240px;margin:0 auto" alt="Seen from above: a yellow cross, all else grey">
+    <figcaption>The goal, seen from above, front at the bottom.</figcaption>
+  </figure>
   <p>Look at the four top edges only (ignore the corners). Count how many show yellow on top: there is a line, an L, a dot, or the cross already.</p>
   <table>
     <tr><th>You see</th><th>Hold it</th><th>Do</th></tr>
@@ -218,15 +242,22 @@
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h3 id="yellow-cross-4b-the-cross-s">4b. The cross's side colours</h3>
+  <p><strong>Goal: each edge of the cross above the centre of its side colour.</strong></p>
+  <p><strong>Matters:</strong> where each edge of the cross is. Yellow stays up.<br><strong>Doesn't matter:</strong> the corners.</p>
+  <figure>
+    <img src="img/sides-goal.svg?v=1226c" style="max-width:260px;margin:0 auto" alt="Seen from above: the yellow cross, each edge's side colour the same as the dot next to it. The corners are grey">
+    <figcaption>The goal, seen from above. The dots are the side centres.</figcaption>
+  </figure>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
   <p>One sequence does it all, <strong>the swap</strong>. It always swaps the <strong>front</strong> and <strong>left</strong> edges:</p>
   <pre data-case="swap" data-at="UF" data-to="UL">R U R' U R U2 R' U</pre>
   <p>Turn <code>U</code> until the right edge's side colour matches the right centre. Then look at the back edge:</p>
   <ul>
     <li>Back fits: go on to the left edge.</li>
-    <li data-case="sides" data-at="UL" data-to="UB">The back's edge is on the left: <code>U'</code>, swap, <code>U</code>.</li>
-    <li data-case="sides" data-at="UF" data-to="UB">The back's edge is in front: swap, <code>U'</code>, swap, <code>U</code>.</li>
+    <li data-case="sides" data-at="UL" data-to="UB">The back's edge is on the left: <code>U'</code>, <code>R U R' U R U2 R' U</code>, <code>U</code>.</li>
+    <li data-case="sides" data-at="UF" data-to="UB">The back's edge is in front: <code>R U R' U R U2 R' U</code>, <code>U'</code>, <code>R U R' U R U2 R' U</code>, <code>U</code>.</li>
   </ul>
-  <p>Last, if the left and front edges are swapped: swap once more.</p>
+  <p>Last, if the left and front edges are swapped: <code>R U R' U R U2 R' U</code>.</p>
   <figure>
     <img src="img/swap.svg?v=1222a" alt="Two top views. The front and left edges of the yellow cross are swapped, the others fit. After R U R' U R U2 R' U the front and left edges are swapped back, and the cross is still yellow">
     <figcaption>Only the cross is in colour; the corners are grey. The round dots are the side centres: each edge's side colour must match the dot next to it. The swap changes only the front and left edges, and the cross stays yellow.</figcaption>
@@ -235,6 +266,12 @@
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <h2 id="corner-places">Step 5: yellow corners to their places</h2>
   <p><strong>Goal: every top corner in its place, between the three centres of its colours.</strong> It may still be turned the wrong way; Step 6 orients it.</p>
+  <p><strong>Matters:</strong> where each yellow corner is. The yellow cross and the bottom two layers stay.<br><strong>Doesn't matter:</strong> which way the corners face.</p>
+  <figure>
+    <img src="img/places-goal.svg?v=1226c" style="max-width:300px;margin:0 auto" alt="The goal: all four top corners in their places. The two at the front show yellow on a side, not on top">
+    <figcaption>The goal. Here the two front corners are in their places, but still turned the wrong way.</figcaption>
+  </figure>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
   <p>One sequence does it all. It moves three corners round, and the front right one stays.</p>
   <ol>
     <li>Find a corner already in its place. Turn the whole cube (<code>y</code>: the right face comes to the front) until it's at the top front right.</li>
@@ -254,6 +291,12 @@
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <h2 id="twist">Step 6: orient the yellow corners</h2>
   <p><strong>Goal: the cube solved.</strong> To orient a corner is to turn it in its place until yellow is on top.</p>
+  <p><strong>Matters:</strong> yellow up on all four corners.<br><strong>Doesn't matter:</strong> the bottom two layers, while you work: they look broken between corners and come back at the end.</p>
+  <figure>
+    <img src="img/twist-goal.svg?v=1226c" style="max-width:300px;margin:0 auto" alt="The goal: the cube solved, yellow on top, blue in front, red on the right">
+    <figcaption>The goal.</figcaption>
+  </figure>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
   <p>From now on, <strong>don't turn the whole cube</strong>. Keep yellow on top and the same face in front until the end.</p>
   <ol>
     <li>Turn <code>U'</code> until a corner whose yellow doesn't face up is at the top front right.</li>
@@ -262,13 +305,13 @@
   </ol>
   <figure>
     <div class="pair">
-      <img src="img/twist-1.svg?v=1222a" alt="Top layer in colour. The top front right corner, outlined in orange, has yellow on its right side; after (R' D' R D) x2, yellow is on top">
-      <img src="img/twist-2.svg?v=1222a" alt="The corner has yellow in front; after (R' D' R D) x2 twice, yellow is on top">
+      <img src="img/twist-1.svg?v=1226c" alt="Top layer in colour. The top front right corner, outlined in orange, has yellow on its right side; after (R' D' R D) x2, yellow is on top">
+      <img src="img/twist-2.svg?v=1226c" alt="The corner has yellow in front; after (R' D' R D) x2 twice, yellow is on top">
     </div>
     <figcaption><code>(R' D' R D) ×2</code> means <code>R' D' R D R' D' R D</code>. It turns only the front right corner of the top layer.</figcaption>
   </figure>
   <figure>
-    <img src="img/twist-mess.svg?v=1222a" alt="A cube after one (R' D' R D) x2: the top layer is fine but some pieces in the second and bottom layers are out of place, outlined">
+    <img src="img/twist-mess.svg?v=1226c" alt="A cube after one (R' D' R D) x2: the top layer is fine but some pieces in the second and bottom layers are out of place, outlined">
     <figcaption>Between corners, the bottom two layers look broken. That's expected: keep going. They come back after the last corner.</figcaption>
   </figure>
 
