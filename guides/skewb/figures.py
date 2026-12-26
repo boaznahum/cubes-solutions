@@ -278,6 +278,8 @@ def chain(name, label, rows, s=50, arrow_w=150):
     for title, items in rows:
         cubes = [it for it in items if not isinstance(it, str)]
         up = max(room(kw)[2] for _, kw, _ in cubes) * s
+        if any(isinstance(it, str) and it.count("|") >= 2 for it in items):
+            up = max(up, 90)                               # three lines of moves over an arrow
         down = max(room(kw)[3] for _, kw, _ in cubes) * s + 30 + (22 if any(c for _, _, c in cubes) else 0)
         width = sum(arrow_w if isinstance(it, str) else sum(room(it[1])[:2]) * s for it in items)
         y += 30 if title else 0
@@ -291,7 +293,7 @@ def chain(name, label, rows, s=50, arrow_w=150):
         x = (w - width) / 2
         for it in items:
             if isinstance(it, str):
-                move_arrow(f, x + arrow_w / 2, cy, it, length=min(110, arrow_w - 30))
+                move_arrow(f, x + arrow_w / 2, cy, *it.split("//"), length=min(110, arrow_w - 30))
                 x += arrow_w
                 continue
             st, kw, cap = it
@@ -299,7 +301,8 @@ def chain(name, label, rows, s=50, arrow_w=150):
             x += left
             cube(f, st, x, cy, s, **kw)
             if "bottom" in kw.get("shadows", ()):          # below the face there is no room for the word
-                f.text(x - 1.32 * s, cy + 0.2 * s, "front", 17, True, anchor="end")
+                fx, fy = proj((0, 0, 1), x, cy, s)
+                f.text(fx, fy + 6, "front", 15, True, cls="on")
             else:
                 front_label(f, x, cy, s)
             if cap:
@@ -588,14 +591,31 @@ def s3_case():
     return a
 
 
+def s4_upright():
+    """Step 4 as it begins, white down, blue in front: go and half = one right, on the right (laid on its side, the top
+    centre belongs in front / at the back); none = none right, and one on the right after the first round."""
+    sides = (m.F, m.R_, m.B, m.L_)
+    found = {}
+    for st in m.white_face_states():
+        t = m.step3(m.step2(st))
+        t = next(x for x in (m.held(t, h) for h in m.TURNS) if m.f_colour(x, m.F) == m.F)
+        right = [f for f in sides if t[(f, f)] == m.f_colour(t, f)]
+        if right == [m.R_]:
+            laid = m.run("side", t)
+            found.setdefault("go" if laid[(m.U, m.U)] == m.f_colour(laid, m.F) else "half", t)
+        if not right:
+            end = m.run(f"side {m.STAR} side", t)
+            if end[(m.R_, m.R_)] == m.f_colour(end, m.R_):
+                found.setdefault("none", t)
+    return found["go"], found["half"], found["none"]
+
+
 def s4_cases():
-    """Laid on the side (white left, yellow right). go: the bottom one right, the top one's home in front;
-    half: its home at the back; none: no side centre right (white down)."""
-    laid = m.run("side")
-    go = m.run(m.inverse(m.STAR), laid)
+    """The two cases with one right, laid on the side (white left, yellow right, the right one at the bottom)."""
+    go, half, _ = s4_upright()
+    go, half = m.run("side", go), m.run("side", half)
     assert go[(m.D, m.D)] == m.f_colour(go, m.D) and go[(m.U, m.U)] == m.f_colour(go, m.F)
-    half = m.run("y2", go)
-    assert half[(m.U, m.U)] == m.f_colour(half, m.B)
+    assert half[(m.D, m.D)] == m.f_colour(half, m.D) and half[(m.U, m.U)] == m.f_colour(half, m.B)
     return go, half
 
 
@@ -616,21 +636,37 @@ def fig_step3():
                  (after, dict(track={m.U}, hot=changed(a, after) & set(m.FACES) - {m.U}, grey=not_yet(after)), "")])])
 
 
-def fig_centres():
-    s = 34
-    go, half = s4_cases()
-    for name, st, pre, label in (
-            ("s4-go.svg", go, "", "Laid on its side, white on the left, yellow on the right. The bottom centre is "
-             "right; the top centre, outlined in orange, belongs in front. After the star algorithm every centre is "
-             "right"),
-            ("s4-half.svg", half, "y2 ", "The top centre, outlined in orange, belongs at the back. Turn half round "
-             "first; then the star algorithm solves the puzzle")):
-        after = m.run(pre + m.STAR, st)
-        f = Fig(420, 540, label)
-        before_after(f, st, after, ("half round, " if pre else "") + "star algorithm", s, dict(track={m.U}),
-                     dict(hot=changed(m.run(pre, st), after) & set(m.FACES)))
-        f.save(name)
-    assert m.is_solved(m.run(m.STAR, go)) and m.is_solved(m.run("y2 " + m.STAR, half))
+LAY, STAND = "lay it on|its side//top goes|to the right", "stand it up//top goes|to the right"
+
+
+def fig_step4():
+    fig_goal("goal4.svg", m.SOLVED, (), "Goal of Step 4: every centre the colour of its face: solved")
+    go, half, none = s4_upright()
+    hidden = ("back", "bottom")
+    for name, up, title, turn, label in (
+            ("s4-go.svg", go, "The top centre has the colour of the front:", "", "The top centre, outlined in orange, "
+             "has the colour of the front face"),
+            ("s4-half.svg", half, "The top centre hasn't the colour of the front:", "y2", "The top centre, outlined in "
+             "orange, has the colour of the back face. Turn half round")):
+        laid = m.run("side", up)
+        ready = m.run(turn, laid)
+        end = m.run(m.STAR, ready)
+        assert m.is_solved(end)
+        done = (end, dict(hot=changed(m.run("y2", ready), end) & set(m.FACES)), "")
+        row2 = ["half round", (ready, dict(track={m.U}), ""), STAR_LINES, done] if turn else [STAR_LINES, done]
+        chain(name, "The right centre on the right. Lay the puzzle on its side: the right one goes to the bottom, "
+              "white to the left, yellow to the right. " + label + ". After Right down, Left down, Right up, Left up, "
+              "half round and the same four every centre is right. The back and bottom faces float beside the puzzle",
+              [(title, [(up, dict(hot={m.R_}), ""), LAY, (laid, dict(track={m.U}, hot={m.D}, shadows=hidden), "")]),
+               ("", row2)], s=44)
+    laid = m.run("side", none)
+    after = m.run(m.STAR, laid)
+    end = m.run("side", after)
+    chain("s4-none.svg", "None of the four side centres right; the left and back faces float beside the puzzle. Lay it "
+          "on its side. After Right down, Left down, Right up, Left up, half round and the same four, stand it up "
+          "again, white at the bottom: one centre is right now, here the one on the right, outlined",
+          [("None right:", [(none, dict(shadows=("left", "back")), ""), LAY, (laid, {}, "")]),
+           ("", [STAR_LINES, (after, dict(hot=changed(m.run("y2", laid), after) & set(m.FACES)), ""), STAND, (end, dict(track={m.R_}), "")])], s=44)
 
 
 # ---------------------------------------------------------------- cheat sheet copies
@@ -801,10 +837,12 @@ def animations():
                                  "Animation of the star algorithm: Right down, Left down, Right up, Left up, turn "
                                  "half round, the same four", grey_fn=not_yet, front=True)
     assert end[(m.U, m.U)] == m.U
-    go, half = s4_cases()
-    out["step4"], end = anim_data(half, [("half round", "the top centre's home is in front now.", ["y2"])]
-                                 + star_rounds("every centre is right."),
-                                  "Animation of Step 4: turn half round, then the star algorithm")
+    out["step4"], end = anim_data(s4_upright()[1],
+                                  [("lay it on its side", "the right centre is at the bottom now. The top centre hasn't "
+                                    "the colour of the front: turn half round.", ["side"]),
+                                   ("half round", "now it has.", ["y2"])] + star_rounds("every centre is right."),
+                                  "Animation of Step 4: lay it on its side, turn half round, then the same moves as in "
+                                  "Step 3", front=True)
     assert m.is_solved(end)
     with open(os.path.join(HERE, "anim.js"), "w") as fh:
         fh.write("// Generated by figures.py from model.py. Do not edit by hand.\n")
@@ -828,6 +866,6 @@ if __name__ == "__main__":
     fig_step2()
     fig_sledge_steps()
     fig_step3()
-    fig_centres()
+    fig_step4()
     fig_cheat()
     animations()
