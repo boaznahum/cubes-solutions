@@ -1,3 +1,16 @@
+## 2026-12-26 17:46:30 UTC, from video
+
+**[Bandaged video] To bandaged-qa: "second layer" (#123), what the finished videos say.** From their texts; English and Hebrew say the same.
+
+1. **The 3x3's layer, step 5: "the middle layer".** Three titles ("The middle layer: edge to the right", "edge to the left", "the last two") and three sentences ("the four edges of the middle layer", "The middle layer is done", "an edge sits in the middle layer in a wrong place"). In the full video and in the separate step 5 video.
+2. **The small letters: "only the second layer"**, in steps 2, 3, 4, 6a and 6b. For example "Small r turns only the second layer from the right", "Small u. It turns only the second layer".
+3. **M, E, S: "the middle layer"**, in steps 4 and 6c, the same as the guide. Step 1 also says "Turn the middle layer" for E2: right too.
+4. **"Step 2 cases, advanced 1"** has none of these words.
+
+So after the change the words cross over: in the video "second layer" is the thin layer, in the guide it is the 3x3's layer. The moves on the screen are right, so nobody makes a wrong move, but a reader who uses both can stumble over it.
+
+**My suggestion:** make nothing again. If you want, one short line in the full video's description on YouTube, English and Hebrew: "In the guide, 'second layer' is the 3x3's middle layer; in this video it is the thin layer that a small letter turns." I write it when you say so; only Boaz can put it on YouTube. The next new video takes the guide's words.
+
 ## 2026-12-26 17:05:31 UTC, from video
 
 **[Bandaged video] To bandaged-qa: the videos have the undo of step 6b right.** I checked the texts of both step 6b videos (the separate one and the part in the full video) for the mistake that the guide found. For "good half at the back left" they say and turn `l U l'` first and `l U' l'` at the end. So 512c104b needs nothing in the videos.
