@@ -174,20 +174,27 @@ def yellow_only(st, p):
     return True
 
 
-BESIDE = False          # True: the moves stand above the arrow, between the two cubes, not under the picture (a suggestion, #110)
-
-
 def beside(f, x, y, label):
-    """The moves over an arrow at (x, y): at most four turns in a line."""
-    turns = label.split(" ")
-    n = 4 if len(turns) % 4 != 1 else 3
-    lines = [" ".join(turns[k:k + n]) for k in range(0, len(turns), n)]
+    """The moves above an arrow at (x, y), between the two cubes (Boaz, 2026-12-26): lines of three or four turns, as even as can be."""
+    if "×" in label:                                    # "(R' D' R D) ×2, twice": the group in one line
+        a, b = label.split(") ")
+        lines, size = [a + ")", b], 17
+    else:
+        turns, size = label.split(" "), 19
+        k = -(-len(turns) // 4) if len(turns) != 13 else 5      # the dot of step 4: two sequences of six with a U between
+        if k == 5:
+            sizes = [3, 3, 1, 3, 3]
+        else:
+            sizes = [len(turns) // k + (i < len(turns) % k) for i in range(k)]
+        lines = [" ".join(turns[sum(sizes[:i]):sum(sizes[:i + 1])]) for i in range(k)]
+        assert " ".join(lines) == label
+    y += max(0, 11 * (len(lines) - 2))                  # many lines: the arrow a little lower, all of it in the middle
     for k, line in enumerate(lines):
-        f.text(x, y - 18 - 23 * (len(lines) - 1 - k), line, 19, True, mono=True)
+        f.text(x, y - 18 - 23 * (len(lines) - 1 - k), line, size, True, mono=True)
     f.arrow(x - 26, y, x + 26)
 
 
-def case_fig(name, label, cases, show, view="cube", w=900, h=330, s=28, track_fn=None, front=False):
+def case_fig(name, label, cases, show, view="cube", w=560, h=285, s=28, track_fn=None, front=False):
     """cases: list of (title, sub, before_state, seq). Before -> seq -> after, side by side.
     front: write "front" under the front face of the first cube."""
     n = len(cases)
@@ -195,7 +202,7 @@ def case_fig(name, label, cases, show, view="cube", w=900, h=330, s=28, track_fn
         for i, case in enumerate(cases):
             big = 36 if view == "cube" else 38      # one case per picture: room for bigger cubes
             case_fig(name.replace(".svg", f"-{i+1}.svg"), f"{label} ({case[0]})", [case], show,
-                     view=view, w=560 if BESIDE else 450, h=h - 45 if BESIDE else h, s=big, track_fn=track_fn, front=front)
+                     view=view, w=w, h=h, s=big, track_fn=track_fn, front=front)
         stale = os.path.join(OUT, name)
         if os.path.exists(stale):
             os.remove(stale)
@@ -204,7 +211,7 @@ def case_fig(name, label, cases, show, view="cube", w=900, h=330, s=28, track_fn
     col = w / n
     for i, case in enumerate(cases):
         title, sub, st0, seq = case[:4]
-        label = case[4] if len(case) > 4 and case[4] else seq
+        label = case[4] if len(case) > 4 and case[4] and "×" in case[4] else seq       # the turns, always written out
         tfn = case[5] if len(case) > 5 else track_fn
         st1 = M.run(seq, st0)
         x = col * i + col / 2
@@ -216,7 +223,7 @@ def case_fig(name, label, cases, show, view="cube", w=900, h=330, s=28, track_fn
         if view == "cube":
             cube(f, st0, x - col * 0.25, 170, s, track=tr0, show=show)
             cube(f, st1, x + col * 0.25, 170, s, hot={p for p in hot if show(st1, p)}, track=tr1, show=show)
-            beside(f, x, 178, label) if BESIDE else f.arrow(x - 14, 170, x + 14)
+            beside(f, x, 178, label)
             if front:
                 f.text(x - col * 0.25 - 1.5 * s * C30 - 27, 170 + 1.5 * s * 1.75, "front", 13, cls="muted")
         else:
@@ -226,9 +233,7 @@ def case_fig(name, label, cases, show, view="cube", w=900, h=330, s=28, track_fn
             top(f, st1, x + col * 0.25 - 1.5 * s, 110, s,
                 hot=() if yo else {p for p in hot if p[1] == 1 and show(st1, p)},
                 track=tr1, show=show, yellow_only=yo, centres=ce)
-            beside(f, x, 118 + 1.5 * s, label) if BESIDE else f.arrow(x - 14, 110 + 1.5 * s, x + 14)
-        if not BESIDE:
-            f.text(x, h - 18, label, 15, True, mono=True)
+            beside(f, x, 118 + 1.5 * s, label)
     f.save(name)
     if n == 1:
         cheat_fig("cheat-" + name, f.label, cases[0], show, view, track_fn)
@@ -539,8 +544,8 @@ def fig_yellow_cross():
              "L shape (left and back): F U R U' R' F'. Dot: F U R U' R' F', U, F R U R' U' F'", [
                  ("line", "left to right", line, M.FRU),
                  ("L shape", "left and back", ell, M.FUR),
-                 ("dot", "no yellow edge up", dot, M.FUR + " U " + M.FRU, "L shape, U, line")],
-             cross_only, view="top-yellow", s=30, h=320)
+                 ("dot", "no yellow edge up", dot, M.DOT, "L shape, U, line")],
+             cross_only, view="top-yellow", h=275)
 
 
 def cross_only(st, p):
@@ -557,7 +562,7 @@ def fig_cross_sides():
     case_fig("swap.svg", "Step 4, putting the yellow cross edges in place. R U R' U R U2 R' U swaps the front and "
              "left edges; the yellow cross stays", [
                  ("front and left swapped", "the others fit", st, M.SWAP)],
-             cross_only, view="top-cross", w=450, h=340, s=34)
+             cross_only, view="top-cross", h=275, s=34)
 
 
 # ---- step 5 and 6 ------------------------------------------------------------

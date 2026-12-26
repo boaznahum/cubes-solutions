@@ -118,7 +118,8 @@ export function part1({ cube, step: add, next, slow, later, known }) {
   }
   /** The top turns so that the place comes to the edge, the edge goes in, the top goes back. */
   function cross(what, hit, now, marks, lines) {
-    const others = right('cross'), back = it => (others ? S.topBack[others === 1 ? 'one' : 'all'] : S.topBack[it ? 'it' : 'none']);
+    // the other yellow edges that are home when the top is back: also one that comes home by luck (#122)
+    const end = eyes(cube.copy().turn([...hit.before, ...hit.moves, ...hit.after].join(' '))), others = GOAL.cross.filter(at => [...at].every(f => end(at, f) === end(f, f)) && [...at].map(f => end(at, f)).sort().join('') !== hit.piece).length, back = it => (others ? S.topBack[others === 1 ? 'one' : 'all'] : S.topBack[it ? 'it' : 'none']);
     if (hit.rule.case === 'cross-out') {
       const reasons = hit.at === hit.to ? [S.topTurned, S.again1] : [S.topWrong], [there] = hit.before, [home] = hit.after;
       return thoughts('out ' + hit.at, [...(there ? [[there, [...reasons, S.toRight]]] : []), [hit.moves[0], [...(there ? [] : reasons), S.down1]], ...(home ? [[home, [back(false)]]] : [])], marks, lines);
