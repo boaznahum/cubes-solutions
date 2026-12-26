@@ -176,7 +176,7 @@ const TESTS = {
       acts.forEach(([name], i) => { const [lost, n, error] = a[i], right = b[i][1]; drawn.push(n); if (right < 500) wrong.push(`${name}: the test sees no cube on a good page either`); else if (Math.abs(n - right) > right * .15) wrong.push(`${name}: ${n} coloured points, and ${right} on a page that never lost its picture${error ? `; an error: ${error}` : ''}`); else if (!lost) wrong.push(`${name}: the test took nothing away`); }); }));
     return [!wrong.length, wrong.slice(0, 5).join('; ') || `the WebGL picture taken away ${drawn.length} times, and each time the cube is drawn again as before (${drawn.join(', ')} coloured points)`];
   } },
-  128: { says: 'the version number stands in the first line, not in a line of its own', test: async ({ page }) => {      // beside text that is there already: on the iPhone and a 320 px phone, both languages, on five screens; without the number every other thing stands at the same place
+  128: { says: 'the version number without a line of its own', test: async ({ page }) => {      // beside text that is there already: on the iPhone and a 320 px phone, both languages, on five screens; without the number every other thing stands at the same place
     const bad = []; let seen = 0;
     await Promise.all([[390, 664, 0], [390, 664, 1], [320, 568, 0], [320, 568, 1]].map(async ([width, height, he]) => { const p = await page('', { ...devices['iPhone 13'], viewport: { width, height }, deviceScaleFactor: 1 }); if (he) { await p.click('#lang'); await p.waitForTimeout(400); }
       const look = async where => { const at = `${width}${he ? ' Hebrew' : ''}, ${where}: `, r = await p.evaluate(() => { const v = document.getElementById('version'); if (!v || !v.getBoundingClientRect().height) return null;

@@ -68,7 +68,7 @@ def run(a):
 if __name__ == "__main__":
     NODE_PATH = subprocess.run(["npm", "root", "-g"], capture_output=True, text=True).stdout.strip()
     git("fetch", "-q", "origin", "main")
-    mark, other = version()
+    mark, other = version(); main_then = git("rev-parse", "--short", "origin/main")      # at the start: main can move while the tests run
     last = json.load(open(LAST)) if os.path.exists(LAST) else {}
     print(f"on the site: version {mark}, " + ("the one that was tested on " + last["date"] if last.get("version") == mark else f"NEW since the last QA ({last.get('date', 'never')})"))
     ahead = git("log", "--oneline", "HEAD..origin/main", "--", "apps/beginner-3x3", "guides/beginner-3x3")
@@ -88,5 +88,5 @@ if __name__ == "__main__":
         print("NOT TESTED: the photo sets (--photos)")
     print("WRONG: " + ", ".join(bad) if bad else "all right" + (", but this checkout is not what is on the site" if other else ""))
     if "--done" in sys.argv and not other:
-        json.dump({"version": mark, "date": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"), "main": git("rev-parse", "--short", "origin/main"), "wrong": bad}, open(LAST, "w"), indent=1)
+        json.dump({"version": mark, "date": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"), "main": main_then, "wrong": bad}, open(LAST, "w"), indent=1)
     sys.exit(1 if bad or other else 0)
