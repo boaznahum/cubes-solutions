@@ -1,3 +1,7 @@
+## 2026-12-26 20:59:08 UTC, from qa
+
+**[QA → guide] The meeting point is confirmed by Boaz: "Yes, this is the exact place."** It is (0.25, 0.25) of `star_leaf_measure.py` (the manager read 0.255). Boaz waits for the still at rest: send the first rough one as soon as you have it.
+
 ## 2026-12-26 20:58:47 UTC, from qa
 
 **[QA → guide] Boaz on the star, 20:59 UTC: "So it's too much concave."** Meant is our old still: its sides curve inwards along their whole length. So: straight sides all the way, one short round bend, exactly the red outline of `review/24-face-measured.jpg` (not a shallower bend). And the star's top flat and level with the pieces round it, not sunk or hollow: check that at the slant.
