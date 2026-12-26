@@ -2,18 +2,18 @@
 
 If the computer at home fails, a machine with an NVIDIA L4 in Google Cloud draws the cube pictures of the videos. While the home computer works, it does the work.
 
-**State, 2026-12-26: it exists in Google, and it works.** Boaz set it up that evening ([FOR-BOAZ.md](FOR-BOAZ.md)). It is about 3 times slower than home. Boaz's decision: "we'll use the cloud only in case the machine go to sleep or something."
+**State, 2026-12-26: it exists in Google, and it works.** Boaz set it up that evening ([FOR-BOAZ.md](FOR-BOAZ.md)). With the noise removal on the card it is about twice as fast as home is today; without it, 3 times slower. Boaz's decision: "we'll use the cloud only in case the machine go to sleep or something."
 
 | The speed test, 2026-12-26 | Google, L4 | Home, RTX 5060 |
 | --- | --- | --- |
-| A Polaris picture, 1920 x 1080, 128 samples | 10.6 s with one Blender; three at once gain almost nothing | 3.2 s |
-| A clip of 750 such pictures | about 2 hours, about $2.35 | 40 minutes |
+| A Polaris picture, 1920 x 1080, 128 samples | **1.5 s with the noise removal on the card**; 10.6 s without | 3.2 s, without; not tried with it |
+| A clip of 750 such pictures | about 19 minutes, about $0.60; without about 2 hours, about $2.35 | 40 minutes |
 | From zero to the first picture (3x3) | 23 s | |
 | The test itself, 4.3 minutes of work | about $0.34, estimated with 15 idle minutes | |
 
 The same picture from Google and from a processor look the same (largest difference 14 of 255).
 
-**Why slower: probably not the card.** In Blender's benchmark the L4 is about as fast as the RTX 5060. After drawing, Blender takes the noise out of each picture with the processors, and the cloud machine has 4, home 20: on 4 processors of the Claude session that alone takes about 7 seconds a picture. The card can do it too (`denoising_use_gpu`): prepared as `video/polaris-10-card.txt`, not tried yet.
+**The setting: `scene.cycles.denoising_use_gpu = True`.** After drawing, Blender takes the noise out of each picture, by default with the processors, and the cloud machine has only 4. On the card that goes from 10.6 to 1.5 seconds a picture, and the look is the same: the largest difference in 10 pictures is 2 of 255. Only the speed test (`video/polaris-10-card.txt`) sets it so far; until a guide's own scene has this line, its pictures are drawn at the slow speed.
 
 ## How it works
 
@@ -38,7 +38,7 @@ The same picture from Google and from a processor look the same (largest differe
 
 1. **The manager says that it is out,** and gives the order to the session "Cloud hardware (reserve)" (`cloud` in the talk `white-white-324`; role file `roles/claude/cloud-hw.md`). Nobody else starts the card.
 2. That session has the branch pushed, Python with pillow, and `CLOUD_HW_URL`. The address is not in git: the manager has it. The secret is in the Claude environment already.
-3. `--count` (free) says how many pictures are missing. **The price:** pictures x seconds a picture, at $1.05 an hour, and about 25 cents for the idle minutes after it. A Polaris picture takes 10.6 seconds; the 5x5 and 3x3 are not measured.
+3. `--count` (free) says how many pictures are missing. **The price:** pictures x seconds a picture, at $1.05 an hour, and about 25 cents for the idle minutes after it. A Polaris picture takes 1.5 seconds with `denoising_use_gpu`, 10.6 without; the 5x5 and 3x3 are not measured.
 4. **Boaz says yes to that price in that session's own chat.** A yes that comes through the manager is not enough: the session's safety check blocks the start (seen 2026-12-26).
 5. Draw, then put the video together in the session:
 

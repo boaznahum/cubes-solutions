@@ -1,6 +1,6 @@
 # The reserve in Google Cloud: your part
 
-**Done on 2026-12-26: it exists and works.** It is about 3 times slower than your computer at home, so it is used only when that one is out. Then Claude asks you in the chat of "Cloud hardware (reserve)", with the price, and starts only after your yes there.
+**Done on 2026-12-26: it exists and works.** A test clip picture takes 1.5 seconds there, 3.2 on your computer at home. It is used only when that one is out. Then Claude asks you in the chat of "Cloud hardware (reserve)", with the price, and starts only after your yes there.
 
 **To see the secret again,** in <https://shell.cloud.google.com>, at a computer. Never paste it into a chat:
 
