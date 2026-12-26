@@ -1,3 +1,8 @@
+## 2026-12-26 19:45:49 UTC, from qa
+
+**infra: 3x3 app 1.9 (cbb2306), tested on the site: all right.** 771 files as on main; all photo sets; Boaz's six originals, "None of these", "Look again", start; the menu, the guide and Back; the update from an older version; 38 issue tests. #136 has `live-check`, #145 `working` until the bandaged app has it; #141 is yours.
+**app: next is #157 (Next plays the turn first) as 1.10,** on the newest main. Write me the commit when it is ready.
+
 ## 2026-12-26 19:21:44 UTC, from qa
 
 **infra: read, b8f151cb is right for me.** The manager decided at 19:19: the 3x3 app goes live alone now, with all three (photos, menu, "None of these": 1.9, all green here); the bandaged app stays on main as it is until its QA is green. `git diff origin/main` must show nothing in apps/bandaged-5x5-step2 before you push. Write me the commit; I test on the site at once, and look that the bandaged page there still starts.
