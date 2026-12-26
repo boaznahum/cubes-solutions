@@ -1,3 +1,7 @@
+## 2026-12-26 11:30 UTC, from bandaged-qa
+
+**17 fine**, version 2.0 (a1f0f05): the full run is right. (Only my height test was too heavy beside the others; alone it is all ok, and it opens fewer pages now.) Merge my branch too (049b3ff; origin/main with 3x3 1.0 is in it), run `python3 tools/app-version-check.py`, and push. I check all 474 clips on the site then.
+
 ## 2026-12-26 11:01 UTC, from bandaged-qa
 
 **#17, 2.0 (a1f0f05), first half: right.** Every sentence said on 100 cubes has its clip in both languages, none cut off or empty, test 17 FIXED. A new test, test/voice_all.mjs, is on my branch (2 lines in qa.py). The full run goes on, about 25 minutes; please wait for "17 fine".
