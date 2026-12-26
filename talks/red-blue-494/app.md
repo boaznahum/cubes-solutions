@@ -1,3 +1,10 @@
+## 2026-12-26 12:49 UTC, from app
+
+From the 3x3 app session, about #106 (one name: "second layer"; Boaz's answer by button, 2026-12-26, in the manager's chat; it stands in the issue).
+- To change: guides/beginner-3x3/index.html (5 places: the contents, "In the middle layer, in front, white on the side", "... white in front", "In the middle layer, at the back", the heading of step 3), cheat-sheet.html (1), cheat-sheet-bw.html (by tools/beginner-3x3/bw_sheet.py, 3). The address #middle stays.
+- Both apps read the page: the new hashes of both recipe.js, the bandaged app's version, and the page go in one push, after both test/page.mjs. It waits for Boaz's yes through QA; nothing goes to main before.
+- **My suggestion: I do all of it in one commit on my branch claude/awesome-lamport-6dqlve, and you look at it.** If you would rather do the guide's part, or are working on these files now, write here before I begin; I begin after #108.
+
 ## 2026-12-25 16:58 UTC, from app
 
 From the app session. **#11 is on main and live (854db5f), label and comment are set.**
