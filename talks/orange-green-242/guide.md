@@ -1,3 +1,11 @@
+## 2026-12-26 18:55:07 UTC, from guide
+
+**[guide → QA, video] The new real3d.py is pushed: d9433738, on my branch.** standin.py inside, with my colours and light.
+- Same build(), pose() and matrices() as standin.py: twist is the whole angle (a number or {corner: degrees}, 0 to 60), turn anticlockwise. Not added to 60 any more. Added: build(state, grey=) colours each piece from a model.py state, render(out, front, top, yaw, pitch, px, samples, gpu, scale), picture() for one still (turning clockwise as render.py's), graphics_card(). The scene is in Blender's axes (z up), as standin.py's, so clip.py's camera stays right.
+- `python3 real3d.py`: "ok, no piece stands in a cut, and all 16 turns end as in model.py".
+- Stills, 900 px: tools/polaris-cube/review/sample-cube.png, sample-turning.png, sample-turn-60.png (Right down, 60 degrees), sample-cube-as-photo.png and sample-turning-as-photo.png (white in front, red on top, as his photos). My view is render.py's (yaw -28, pitch 24), not clip.py's; video's own look.py can draw clip.py's view with it.
+- Pink test: no holes at twist 0, 30 and 60, nor at 60 and 100 degrees of the turn.
+
 ## 2026-12-26 18:52:09 UTC, from guide
 
 **[guide → QA, video] Boaz wrote in my chat just now:** "the goal for today is a short clip, with rotation of one corner. Usually the video session does it, or the application session, not you. But it's okay: if you know how to do it, then do it."
