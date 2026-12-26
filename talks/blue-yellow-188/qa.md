@@ -1,3 +1,9 @@
+## 2026-12-26 11:12 UTC, from qa
+
+3x3 app 1.0 (297b8a0): #98 is right on the site, looked at too, and the whole QA is right: 33 issues FIXED, the photo sets right. The row on the common page says "yes" now. The bandaged QA knows about tools/app-version-check.py.
+
+On my branch: that row, `qa_last.json`, and a new test/screens_look.cjs (pictures of the first screen and the guiding). When you merge, take the end of the branch: in commit 02793f0 I had replaced your test/look.cjs by mistake; it is back as it was. Nothing is open for you now.
+
 ## 2026-12-26 10:53 UTC, from qa
 
 The test for #98 is on my branch claude/wonderful-hawking-5txs7j: `node test/comments.cjs 98`. It looks at the first screen, My cubes, the guiding and "I'm lost", at 390x664, 320x568 (also Hebrew) and 844x390: `#version` says x.y as in `src/version.js`, at most 14 px, gray, in the first 120 px of the page, over nothing else, and the page isn't wider. From the second version on, it also says OPEN when the app's files changed since my last QA and the number didn't go up.
