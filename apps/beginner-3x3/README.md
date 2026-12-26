@@ -146,7 +146,8 @@ It says which version is on the site and if it is new since the last QA (`test/q
 |---|---|---|
 | `DIR/black/N` | made-up cubes with black lines | `python3 test/make_photos.py DIR/black 0 9` (always the same ones) |
 | `DIR/plain/N` | made-up cubes without stickers | `python3 test/make_photos.py DIR/plain 0 3 stickerless` |
-| `DIR/real/NAME` | Boaz's own cubes: `gan` (no stickers), `white` (white body, marks, a hand in the photo) | Drive, `My-Videos-ai/3x3/Photos of the cubes`: never in git, never public |
+| `DIR/real/NAME` | Boaz's own cubes: `gan` (no stickers), `white` (white body, marks, a hand in the photo) | Drive, `My-Videos-ai/3x3/Photos of the cubes`: not in git |
+| `test/sets/NAME`, in the repository | **every set of Boaz's that was once read wrong** (Boaz, 2026-12-26): `white-shine` (the white cube, a lamp shines on some stickers, #134) | read always, also without DIR: `node test/photo_sets.cjs` |
 
-- A new cube of his: its six photos go in a new folder there, `1.jpg` to `6.jpg`, with a `truth.json`: `seen` = the nine letters of each photo, row by row, read by eye; `fits` = are they one real cube. The photos of `white` are not one real cube: there every square must be read right, and the page must say that the photos don't fit.
+- A set that is read wrong: agree with Boaz on the right cube, then its six photos go in a new folder of `test/sets`, `1.jpg` to `6.jpg`, 1200 px wide, without EXIF, with a `truth.json`: `seen` = the nine letters of each photo, row by row, read by eye; `fits` = are they one real cube; `cubes` = how many real cubes have these six faces, if more than one (`node test/photo_fit.mjs truth.json` counts them). `node test/glare.cjs FOLDER` says which stickers are read wrong, and the colour seen there. The photos of `white` are not one real cube: there every square must be read right, and the page must say that the photos don't fit.
 - The made-up "bright" cubes (4 and 9) have burnt-out colours: there the page may ask for new photos.

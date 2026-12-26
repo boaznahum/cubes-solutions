@@ -42,8 +42,7 @@ def version():
 
 REF, NODE = "../../tools/beginner-3x3/app_test/rules.py", "node test/"
 SITE_TESTS = {"the site on four screens": NODE + "live.cjs", "the comments, on the site": NODE + "comments.cjs live issues"}
-if PHOTOS:
-    SITE_TESTS["the photo sets, on the site"] = f"{NODE}photo_sets.cjs {PHOTOS} live"
+SITE_TESTS["the photo sets, on the site"] = f"{NODE}photo_sets.cjs {PHOTOS or '-'} live"
 TESTS = {"common page": "python3 ../../tools/app-page-check.py", "page, hard cube": "PART=1 " + NODE + "browser.cjs -", "start": NODE + "start.cjs", "arrows, one half": "PART=1 " + NODE + "arrows.cjs", "arrows, the other half": "PART=2 " + NODE + "arrows.cjs", "Hebrew page": NODE + "hebrew_page.cjs", "page, yellow layer": "PART=2 " + NODE + "browser.cjs -", "page, scrambled": "PART=3 " + NODE + "browser.cjs -",
          "one voice": NODE + "one_voice.cjs", "My cubes, reload": NODE + "last.cjs", "update": NODE + "update.cjs", "speaker, language, camera": NODE + "sound.cjs", "to the next step": NODE + "skip.cjs", "to the start of the step": NODE + "first.cjs", "fast forward": NODE + "fast.cjs", "voice off, the pace": NODE + "pace.cjs", "which one is your cube": NODE + "which.cjs", "change of way": NODE + "ways.mjs 150", "a tap too early": NODE + "early.cjs 6000", "reader's steps": NODE + "script.mjs 200", "stress": "python3 test/stress.py qa 300", "stress is strict": "python3 test/stress.py broken",
          "guide's marks": "python3 ../../tools/beginner-3x3/marks.py --check", "photos that are not one cube": NODE + "wrong_photos.mjs", "guide's words": NODE + "page.mjs", "legal": NODE + "legal.mjs", "Hebrew": NODE + "hebrew.mjs", "ready cubes": "node build/bank.mjs check", "cube = model": "python3 test/cube_model.py",
@@ -85,7 +84,7 @@ if __name__ == "__main__":
             print(f"--- {name}\n" + "\n".join([x for x in out.split("\n") if "WRONG" in x or "Error" in x][:12] or out.strip().split("\n")[-12:]) + "\n")
     bad = [n for n, c, _ in got if c]
     if not PHOTOS:
-        print("NOT TESTED: the photo sets (--photos)")
+        print("NOT TESTED: the made-up photo sets and those in Drive (--photos)")
     print("WRONG: " + ", ".join(bad) if bad else "all right" + (", but this checkout is not what is on the site" if other else ""))
     if "--done" in sys.argv and not other:
         json.dump({"version": mark, "date": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"), "main": main_then, "wrong": bad}, open(LAST, "w"), indent=1)

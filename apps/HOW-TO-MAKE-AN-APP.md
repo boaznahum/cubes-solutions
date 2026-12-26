@@ -428,6 +428,7 @@ Every issue of every app is named on this page; the check says which one is miss
 | #10, #11 | Four sequences for one job | A beginner learns one; the others stay on the page for Advanced. The app reads its cases from the guide's page, so a change of the guide can change the app: the two sessions agree first |
 | #88, #89 | Step 1 still had moves on the back, after step 2 had lost them | A rule for one step holds for the others too: look through all the steps for the same thing at once |
 | #127, #128, #129 | The version number took a whole line of the iPhone's screen | A small new thing goes beside what is there. The first line of the guiding is full already at 320 px, in Hebrew first: look there |
+| #134 | Lamp light on shiny stickers: a red one was read as white, and an orange that is nearly red as red. The app showed a wrong cube | The six centres are this cube's colours, not a textbook orange. A sticker is one of them, darker or lighter, plus white shine. Every set of photos that fails is kept as a test set |
 | #121 | A phone without WebGL: the 3x3 app shows no cube and doesn't say why (a suggestion, waits for Boaz) | What can't be drawn needs another way or a word |
 | #95 | Without the voice Next was grey for 20 seconds, and nothing said why | A button that can't be used must be able to be used, or the reader must see what is going on. No time in the code: a settings file |
 | #16 | One wrong square meant six new photos | Tap and correct. A joined tile changes as one |
@@ -462,7 +463,7 @@ Every issue of every app is named on this page; the check says which one is miss
 - **Test what the reader must understand,** not only that something is there. A test of #3 looked if the arrow was there, not where it points; Boaz found the wrong one and asked why the test didn't.
 - **Look at pictures of every changed screen,** also on a small phone and in Hebrew. Before you report a bug, look at the screen: a test can be wrong too.
 - **Some things only a real phone shows:** the camera, the sound. Say so, not "tested".
-- **The sets of photos:** made-up ones and each real cube of his, with a `truth.json` read by eye, which also says if they can be one real cube at all. Good cubes too, so that none is blamed.
+- **The sets of photos:** made-up ones and each real cube of his, with a `truth.json` read by eye, which also says if they can be one real cube at all. Good cubes too, so that none is blamed. **Every set of his that is read wrong is added** (2026-12-26), in the repository: `HOW-TO-MAKE-A-GUIDE.md`, section 1, rule 9.
 - **The other session is silent?** Look at it with `get_session`: once it only waited for a permission from Boaz.
 - **Look at what the app does,** not at its code or its ids: find a button by its words. Then the same test fits another app.
 - **Random numbers:** `s * 1103515245` is too big for JavaScript, and every start soon gives the same row of cubes. Use `Math.imul` (mulberry32).
