@@ -38,12 +38,13 @@ def ask(path, order=None):
     return urllib.request.urlopen(r, timeout=600)
 
 
-def one(order, folder):
-    """One order. Returns (how many pictures came, end.json or None if the line was cut)."""
+def one(order, folder, seen=lambda name: None):
+    """One order. Returns (how many pictures came, end.json or None if the line was cut). seen(name): something arrived."""
     got, end = 0, None
     try:
         with ask("/draw", order) as r, tarfile.open(fileobj=r, mode="r|") as tar:
             for m in tar:
+                seen(m.name)
                 data = tar.extractfile(m).read()
                 if m.name == "end.json":
                     end = json.loads(data)
