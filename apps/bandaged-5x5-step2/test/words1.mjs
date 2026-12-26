@@ -2,6 +2,7 @@
 //   python3 build/bank.py later SEED N 0 | node test/words1.mjs [broken] [-v]
 //   broken: is the check strict? Says one sentence in the place of another, or puts an outline on another piece: each must be found
 import fs from 'node:fs';
+import { moved } from '../src/cube.js';
 import { readLater, readPage } from '../src/page.js';
 import { script } from '../src/guide.js';
 import { ready } from '../src/bank.js';
@@ -17,22 +18,22 @@ const t = S.topBack, SWAPS = [[S.topWrong, S.topTurned], [S.inFront, S.atBack], 
 let swap = null, heard = new Set(), wrong = new Map(), sentences = 0;
 const tell = x => (!swap || !swap[1] ? x : x === swap[0] ? swap[1] : x === swap[1] ? swap[0] : x), no = (what, where) => wrong.set(what, [...(wrong.get(what) || []), where]);
 function check(cube, way, name) {
-  const steps = script(cube, cases, way, 'bank', later), c = steps[0].cube.copy(), at = {}, seen = new Set(); let mine = null, start = null, told = new Set();
+  const steps = script(cube, cases, way, 'bank', later), c = steps[0].cube.copy(), at = {}, seen = new Set(); let mine = null, start = null, told = new Set(), net = {};      // net: how far each side layer is from home
   const col = id => c.colours[id], ctr = f => col(f + '33'), of = l => l.map(col).sort().join(''), where = () => Object.keys(ALL).find(k => of(ALL[k]) === mine), fit = k => ALL[k].every(id => col(id) === ctr(id[0]));
   const goal = () => Object.keys(ALL).find(k => k[0] === 'U' && [...k].map(ctr).sort().join('') === mine), yellow = () => ALL[where()].find(id => col(id) === 'Y')[0], done = L => Object.keys(L).filter(k => k[0] === 'U' && fit(k)).length;
   for (const s of steps.filter(s => s.place?.part === 1 || s.first)) {
     if (s.mend) return no('a real cube is said to be wrong', `${name}, ${way}`);
     const turns = s.acts.filter(a => a.move).map(a => a.move); let k = 0;
-    const marked = (marks, when) => {                                   // orange: the piece; cyan: its place on top, wherever the top has been turned to
+    const marked = (marks, when) => {                                   // orange: the piece; cyan: its place on top, wherever the top has been turned to, or where a side layer that isn't home yet has taken it (#75)
       const o = marks.filter(m => m.colour === 'orange').map(m => m.place), y = marks.filter(m => m.colour === 'cyan').map(m => m.place); if (!o.length && !y.length) return;
-      const squares = ALL[where()], good = ALL[place]; if (swap?.[0] === 'orange') o[0] = Object.values(ALL).flat().find(id => !squares.includes(id)); if (swap?.[0] === 'cyan') y[0] = 'U33'; if (swap?.[0] === 'after' && when === 'after') o[0] = 'F33';
+      const squares = ALL[where()], good = [...ALL[place], ...Object.entries(net).filter(([, n]) => n).flatMap(([f, n]) => ALL[place].map(id => Array(n).fill(f + 'w').reduce((p, m) => moved(p, m), id)))]; if (swap?.[0] === 'orange') o[0] = Object.values(ALL).flat().find(id => !squares.includes(id)); if (swap?.[0] === 'cyan') y[0] = 'U33'; if (swap?.[0] === 'after' && when === 'after') o[0] = 'F33';
       sentences++; if (o.length !== 1 || !squares.includes(o[0])) no(`orange outline, ${when}`, `${name}, ${way}, ${s.title}`); if (y.length > 1 || y.length && !good.includes(y[0]) || !y.length && where() !== place && when === 'said') no(`cyan outline, ${when}`, `${name}, ${way}, ${s.title}`);
     };
     let place = start;
     for (const a of s.acts) {
       const say = tell(typeof a === 'string' ? a : a.say), next = turns[k], is = ok => { heard.add(say); sentences++; if (!ok) no(say, `${name}, ${way}, ${s.title}`); };
       const e = /^Now the yellow and (\w+) edge: orange\.$/.exec(say), v = /^Now the yellow, (\w+) and (\w+) corner: orange\.$/.exec(say);
-      if (e || v) { mine = ['Y', ...(e || v).slice(1).map(w => NAMES[w])].sort().join(''); is(!!where() && where() !== undefined && !fit(where())); place = start = goal(); told = new Set(); }
+      if (e || v) { mine = ['Y', ...(e || v).slice(1).map(w => NAMES[w])].sort().join(''); is(!!where() && where() !== undefined && !fit(where())); place = start = goal(); told = new Set(); net = {}; }
       if (a.marks) marked(a.marks, 'said'); if (a.move && a.along) marked(a.along, 'during a turn');
       if (say === S.first1) is(!(['UF', 'UR', 'UB', 'UL', 'UFR', 'UFL', 'UBR', 'UBL'].every(fit)));
       for (const L of [EDGE, CORNER]) for (const n of [1, 2, 3]) if (say === S.some1(n, L === EDGE ? 'edge' : 'corner')) is(done(L) === n);
@@ -50,7 +51,7 @@ function check(cube, way, name) {
       if (say === S.known1) { const key = s.place?.id; is(seen.has(key)); } if (s.place?.id && s.sequence?.length === 1) told.add(s.place.id);
       if (say === HOME) is(fit(where()));
       const back = Object.values(t).includes(say) && say;
-      if (a.move) { if (a.move !== next) no('the turns are mixed up', name); if (/^U/.test(a.move)) place = turned(place, a.move); c.turn(a.move); if (/^y/.test(a.move)) place = goal(); k++; }
+      if (a.move) { if (a.move !== next) no('the turns are mixed up', name); if (/^U/.test(a.move)) place = turned(place, a.move); c.turn(a.move); if (/^[RLFB]/.test(a.move)) net[a.move[0]] = ((net[a.move[0]] || 0) + (a.move.endsWith('2') ? 2 : a.move.endsWith("'") ? 3 : 1)) % 4; if (/^y/.test(a.move)) place = goal(); k++; }
       // what a sentence says about the turn after it
       then.push([back, () => { const n = done(EDGE) - (fit(where()) ? 1 : 0); return back === t.none ? !n && !fit(where()) : back === t.it ? !n && fit(where()) : back === t.one ? n === 1 : n > 1; }], [say === S.under && say, () => where() === (mine.length === 2 ? 'DF' : 'DFR')], [say === S.toRight && say, () => where() === 'UR'], [say === S.toSide && say, () => where() === 'FR'], [say === S.down1 && say, () => where() === 'FR'],
         [(say === S.comes || say === S.comesBack) && say, () => { const w = where(); return place === 'U' + { FR: 'R', FL: 'L', BR: say === S.comesBack ? 'B' : 'R', BL: say === S.comesBack ? 'B' : 'L' }[w]; }], [say === S.up1 && say, () => where() === place && yellow() === 'U']);
