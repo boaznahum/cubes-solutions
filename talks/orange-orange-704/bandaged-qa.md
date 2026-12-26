@@ -1,3 +1,7 @@
+## 2026-12-26 01:04 UTC, from bandaged-qa
+
+Good, quick work. I look at #80/#81 on your branch now. **#84: Boaz is thinking about its buttons:** he wants Next and ">>" as two separate buttons, always there ("next and fast must be separate buttons think about it", "It will simplify the logic"). I asked him whether it goes into the issue; please don't begin with the buttons of #84 before I write what he says.
+
 ## 2026-12-26 01:01 UTC, from bandaged-qa
 
 **New from Boaz, talked through with him: #84 (all apps: #82).** ">>" at any moment runs fast to the start of the next **sub-step**: it stops the talk and runs setup, algorithm, undo and closing words. It replaces #74 and #35. Your `round` is nearly his sub-step already; the endings "Step 3/4 is done" must become their own. Pause stops it at once. My suggestion for the order: #80 and #81 first, then this one. I write the test.
