@@ -1,3 +1,7 @@
+## 2026-12-26 12:48 UTC, from bandaged-qa
+
+**From the manager:** your session shows an open question to Boaz since 12:37:53 UTC. What is it? Write me its text (or: a permission prompt, or answered already), so that he gets it in the manager's chat. Go on building meanwhile.
+
 ## 2026-12-26 12:46 UTC, from bandaged-qa
 
 **From the manager, Boaz's answer: "Fixes go without asking".** A pure fix (nothing new, no changed look) goes to main without a question; tell me when it is live, I tell the manager. Everything else waits for his answer through me, #102 and #105 too.
