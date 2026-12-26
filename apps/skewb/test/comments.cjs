@@ -52,7 +52,17 @@ const TESTS = {
     const q = await page(); await ready(q, 4); for (let k = 0; k < 5; k++) await next(q); const was = (await state(q)).at; await q.click('#lang2'); await q.waitForTimeout(400); const he = /[א-ת]/.test(await q.textContent('#where')), kept = (await state(q)).at === was; await q.click('#lang2'); await q.waitForTimeout(400); const back = !/[א-ת]/.test(await q.textContent('#where')) && (await state(q)).at === was;
     return [rtl === 'rtl' && !left.length && he && kept && back && !p.errors.length && !q.errors.length, left.length ? `still English: ${few(left)}` : `${pages} pages in Hebrew, ${rtl}; changed while solving: ${he}, the same step: ${kept}, and back: ${back}`];
   } },
-  160: { says: 'the Skewb looks like the real one', test: async () => [false, 'the drawing is not changed yet'] },
+  160: { says: 'the Skewb looks like the real one', test: async ({ page }) => {
+    // The thick black gaps are gone, thin seams are there, and the yellow is the guide's: how much of the Skewb in the middle of the picture is black
+    const p = await page(), r = await p.evaluate(async () => {
+      const load = f => import(new URL('src/' + f, location.href.split(/[?#]/)[0]).href), { Drawing } = await load('draw.js'), { Cube, SOLVED } = await load('cube.js');
+      const c = document.createElement('canvas'); c.style.width = '390px'; document.body.append(c); new Drawing(c).show(new Cube(SOLVED), []); await new Promise(x => setTimeout(x, 300));
+      const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let black = 0, dark = 0, all = 0, yellow = 0;
+      for (let k = 0; k < d.length; k += 4) { if (d[k + 3] < 250) continue; const m = Math.max(d[k], d[k + 1], d[k + 2]); all++; if (m < 45) black++; if (m < 110) dark++; if (d[k] > 200 && d[k + 1] > 200 && d[k + 2] < 90) yellow++; }
+      return { black: black / all, dark: dark / all, yellow: yellow / all };
+    });
+    return [r.black < .02 && r.dark > .005 && r.yellow > .03, `black ${(r.black * 100).toFixed(1)} %, seams and black ${(r.dark * 100).toFixed(1)} %, the guide's yellow ${(r.yellow * 100).toFixed(1)} %`];
+  } },
 };
 TESTS[146] = { says: 'the whole app', test: async ({ done }) => { const l = Object.keys(TESTS).filter(n => +n > 146), open = l.filter(n => !done[n]); return [!open.length, open.length ? `still open: ${open.map(n => '#' + n).join(', ')}` : 'all its stages are done']; } };
 (async () => {
