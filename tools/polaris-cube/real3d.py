@@ -291,8 +291,8 @@ def graphics_card(scene):
             for d in prefs.devices:
                 d.use = d.type == kind
             scene.cycles.device = "GPU"
-            scene.cycles.denoising_use_gpu = True             # the noise removal on the card too: 10.6 s -> 1.5 s
-            return True                                       # a picture in a test, at most 2 of 255 different
+            scene.cycles.denoising_use_gpu = True             # the noise removal on the card too: on hw's card
+            return True                                       # 3.15 -> 1.37 s a picture, at most 3 of 255 different
     return False
 
 
