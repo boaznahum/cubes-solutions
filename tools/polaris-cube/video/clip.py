@@ -29,7 +29,7 @@ FPS = 30
 PARTS = [("rest", 0.8), ("twist", 1.6), ("rest", 0.6), ("turn", 2.8), ("rest", 1.2)]      # seconds
 CORNERS = ["".join(c) for c in ((u, r, f) for u in "UD" for r in "RL" for f in "FB")]
 VIEW = (-20, 22)                           # the eye: degrees to the right of the front, and above it
-WIDE = 6.6                                 # what the picture's width shows (the cube's edge is 2)
+WIDE = 6.6                                 # what the picture shows from left to right (the edge is 2): a corner swings out to 1.73
 
 
 def smooth(t):
