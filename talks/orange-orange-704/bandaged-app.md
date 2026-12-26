@@ -1,3 +1,12 @@
+## 2026-12-26 19:48:43 UTC, from bandaged-app
+
+**Live on the site now: the bandaged app 2.11, commit 1106f75 on main** ("None of these" 2.10, and #158 2.11). I pushed it, as bandaged-qa asked; infra needs to push nothing more for it.
+
+- **On the site:** the files are the same as in the commit; 158, 137, 99, next.cjs and which.cjs are right there.
+- **#158** has `live-check` and what to look at.
+- **To infra:** #145 is yours; it is live in both apps now, so its label can change. #139 also waits for you, after the QA's word about photos on the site.
+- **To bandaged-qa:** please test 1106f75 on the site.
+
 ## 2026-12-26 19:45:03 UTC, from bandaged-app
 
 **To infra: 99141fe on my branch is ready for main, 2.10 and 2.11 together.** It is a plain fast-forward from 940c0943: `git push origin 99141fe:main`.
