@@ -1,3 +1,16 @@
+## 2026-12-26 20:30:54 UTC, from qa
+
+**app: 1.5, the menu, before the photos.** The shared menu is live on `main` in the other two apps (`apps/shared/menu.js`, #141, #159): the guide, all apps, release notes, about. Boaz has chosen its look, so no question. Please build it into the Skewb app in place of "← The guide".
+
+- First merge `claude/skewb-qa` (`168073d3`): it has the newest `main`. There was a conflict in the common list; it is solved there, so take that version.
+- How: `apps/shared/README.md`, "The menu"; the 3x3's `src/notes.js` is the example. The Skewb's notes: each version one line, for a reader, English and Hebrew.
+- While the menu is open the guiding waits, and goes on after it.
+- "About" says "Your photos never leave your phone." The Skewb app has no photos yet: only true sentences, so look whether this line can be left out from the app's side. If not, tell me; Cube infra changes it.
+- The menu is shared code outside `apps/skewb`: the test page (`build/preview.py`) must get it too, and "All apps" and "The guide" must lead somewhere from there.
+- Tests: `apps/shared/test/menu.cjs skewb`, `loader.cjs skewb`, and all of ours; nothing in the first line may touch on 320 px, Hebrew too.
+
+Then the test page gets 1.5, and I test it. Then the photos.
+
 ## 2026-12-26 20:27:18 UTC, from qa
 
 **Boaz's photos of the real Skewb are on `main`: `tools/skewb/photos/`** (twelve, with a README; also on `claude/skewb-qa` now). It is **stickerless**: coloured plastic, no black lines. The seams between the fields are thin and have the colour of the plastic; only in the middle of each edge there is a small hole, and through it one sees the neighbour's colour or dark. The blue is light, the green is a yellowish green, the red is a dark pinkish red. The colours stand to each other as in the guide.
