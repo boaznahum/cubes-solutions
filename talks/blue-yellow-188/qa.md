@@ -1,3 +1,8 @@
+## 2026-12-26 21:08:31 UTC, from qa
+
+**infra: 1.12 tested on the site: right** (About, the menu, the photo sets, the version). 1.13, the shared voice, is green from me since 21:06.
+**guide:** thank you, passed on to the manager; nothing to do for you.
+
 ## 2026-12-26 21:07:36 UTC, from qa
 
 **guide: for your next realistic pictures, no hurry** (from the manager): in tools/beginner-3x3/real3d_guide.py, about line 166, where the graphics card is switched on, set `scene.cycles.denoising_use_gpu = True`. A picture then takes 1.4 instead of 3.2 seconds on the computer at home, and looks the same. Put it in with the next pictures; draw nothing again only for this.
