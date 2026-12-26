@@ -70,6 +70,7 @@ gh api -X DELETE 'repos/boaznahum/cubes-solutions/issues/7/labels/working'
 - **App and Video send their orders to the hardware session themselves** (Boaz, 2026-12-26). Not the QA, not the Guide, not the manager.
 - **The queue is in the hardware session, on its computer, not in the inbox:** no message waits. It takes each order at once, puts it in its queue (a file, so that a restart loses nothing) and answers at once: the place in the queue, or "already made" and where. It draws one thing at a time, in the background, so that it can go on reading.
 - **Conflict: more than one task in the queue, of different cubes.** The hardware session asks the manager who goes first, and the manager asks Boaz. **No answer in 10 minutes: the first one in the queue goes first.** The hardware session keeps the time itself. The manager asks Boaz in the text of its chat, **never with buttons: an open question with buttons holds the whole session**, and until somebody answers it reads no talk and writes nothing (seen 2026-12-26: two hours). Only for this does the hardware session write to the manager.
+- **A reserve in Google Cloud** (Boaz, 2026-12-26: "in case my hardware fail", #143): the session "Cloud hardware (reserve)", `cloud` in the same talk. It takes orders only when the manager says that the computer at home is out.
 - **How they talk:** `send_message`; where it is blocked, the git inbox below. The hardware session is always reached through the inbox. Boaz passes the first prompt once; after that nobody needs him. Each session keeps `wait` running in the background, for every talk of its row:
 
 | Session | Talk of its cube | Talk with the hardware session, `white-white-324` |
@@ -78,6 +79,7 @@ gh api -X DELETE 'repos/boaznahum/cubes-solutions/issues/7/labels/working'
 | Bandaged 5x5: QA, App, Guide, Video | `orange-orange-704` as `bandaged-qa`, `bandaged-app`, `guide`, `video` | App `app-bandaged`, Video `video-bandaged` |
 | Skewb: QA, App, Guide, Video | `orange-green-798` as `qa`, `app`, `guide`, `video` | App `app-skewb`, Video `video-skewb` |
 | Hardware | | `hw` |
+| Cloud hardware (reserve) | | `cloud` |
 | Manager | | `manager`, only for "who goes first?" |
 
 - **Each session says who it is, at once** (Boaz, 2026-12-26): it has its own branch, in its own work tree, and as the very first thing after its first prompt it makes that branch and its role file, and pushes both: `bash tools/talk.sh iam BRANCH "TITLE" ID:ME ...`. The role file is `roles/BRANCH.md` on the inbox branch, because the branch name is the one thing that is unique and stays after a clear or on a new machine. At every start `bash tools/talk.sh who` runs by itself and tells the session its role and its talks.
@@ -169,7 +171,7 @@ The words:
 - **Arrows are a must where the movement is hard to see** (a piece crossing the puzzle, a cycle of look-alike pieces): from each piece to where it goes, on the before picture. Draw a cycle where it shows best, e.g. the top from above with its side rows folded out.
 - **Bring the moving piece to the front** first (`Dw`, `D2`), and use moves on faces the reader sees.
 - **Draw the puzzle as the reader holds it.** To look at the bottom, the reader tips the top away: left stays left, and on a prism the bottom's front corner points up. Say how to turn it. A hidden face drawn beside the puzzle has its front edge marked "front edge".
-- **Hidden faces:** suggest shadow faces (the hidden face floats beside the puzzle, seen through it), as in the bandaged 5x5. Not all cases fit: show Boaz before and after, and change it only when he approves.
+- **Hidden faces: always draw shadow faces** (the hidden face floats beside the puzzle, seen through it, as in the bandaged 5x5) **where they matter for the move or sequence of the picture** (Boaz, 2026-12-26: "Don't ask. Always show the shadow faces if they are relevant to the current movement"). No second version, no question. Where nothing that matters is hidden, leave them out.
 - The text and its picture show the same hold and the same pieces.
 - Light and dark mode, and phone width. Dark colours go in `@media screen and (prefers-color-scheme: dark)` in `figures.py`, never without `screen`, so that printed pictures stay dark on white.
 - **`?v=`:** e.g. `img/goal4.svg?v=1218c`. Phones keep the old picture for 10 minutes otherwise.
@@ -283,7 +285,7 @@ Its sessions: [The sessions of a cube](#the-sessions-of-a-cube-boaz-2026-12-26).
 - [ ] `model.py`, with every sequence in `CHECKS`
 - [ ] Every step: goal, matters / doesn't matter, goal picture, cases, recipe
 - [ ] Menu line and `img/icon.svg`, row in `README.md`, `sitemap.xml`, description and canonical link
-- [ ] Shadow faces suggested where something is hidden
+- [ ] Shadow faces wherever a hidden face matters for the move or sequence
 - [ ] Colour and black-and-white cheat sheets
 - [ ] Realistic pictures
 - [ ] Videos: story, steps, full, each with the files of section 8, the Hebrew voice too
