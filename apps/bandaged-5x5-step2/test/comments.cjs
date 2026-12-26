@@ -389,6 +389,11 @@ const TESTS = {
       return { bad: [...new Set(bad)], second, all: said.size }; });
     return [!bad.length && second > 0, bad.length ? `${bad.length} sentences with the wrong name: ${bad.slice(0, 6).join(' / ')}` : `${all} texts, "second layer" in ${second} of them, in both languages`];
   } },
+  122: { says: "step 1 says \"the other yellow edge comes home\" when two come home", test: async ({ page }) => {      // every ready cube, step 1: a sentence of one or of more yellow edges that come home is true; q21, the third cube, had the wrong one
+    const { execFileSync } = require('child_process'), root = require('path').join(__dirname, '..'), cubes = execFileSync('python3', ['build/bank.py', 'later', 'q21', '3', '0'], { cwd: root }), said = execFileSync('node', ['test/words1.mjs'], { cwd: root, input: cubes, encoding: 'utf8' }).trim().split('\n').pop();
+    return [/ 0 wrong/.test(said), said];
+  } },
+  139: { says: "photos with reflections, does the reader get the colours right?", test: async () => ran('shine_squares.mjs') },      // white light on some stickers; real photos: python3 test/photos.py DIR shine
   137: { says: "a menu at the top left: the guide, release notes, about", test: async ({ page }) => {      // the three lines are there, in both languages, on three screens; the newest note is this version, each note one line; the guiding waits while the menu is open, voice on and off, and goes on after it
     const wrong = [], view = (width, height) => ({ ...devices['iPhone 13'], viewport: { width, height }, deviceScaleFactor: 1 }), step = p => p.evaluate(() => { const k = JSON.parse(localStorage['bandaged-step2']); return `${k.at}/${k.done || 0}`; }), now = p => p.evaluate(() => document.getElementById('subtitle').textContent.trim());
     await Promise.all([[390, 664, 0, 1], [320, 568, 1, 0], [320, 568, 0, 0], [844, 390, 0, 1]].map(async ([w, h, he, voice]) => {
