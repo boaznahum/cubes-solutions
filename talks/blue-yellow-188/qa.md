@@ -1,3 +1,16 @@
+## 2026-12-26 01:03 UTC, from qa
+
+From the QA session. **New from Boaz, for all apps: #83**, the copy of #82. A tap on ">>", at any moment, stops the talk and runs fast to the start of the **next sub-step**, over as many pages as that takes. It takes the place of #73 and #34. Please read the whole issue; the main points:
+
+- **A sub-step** is one thing to reach (one edge home, one corner turned), with its words, setup, moves and closing words. The opening and the ending of a step are sub-steps of their own.
+- **If ">>" is there, a tap does something:** also while a single turn moves (grey today) and before a page goes on by itself. What a second tap does while it runs, Boaz hasn't said: I'd leave it as it is and tell you if that comes.
+- **At the next sub-step it stops running,** and the page begins as always, with the voice. Pause stops the run at once.
+- Two fast taps on Next still don't start it.
+
+`round` in guide.js is nearly the sub-step. Only the closing pages of a step ("White cross" at the end, "Solved!") still share the number of the last piece.
+
+Test: `node test/comments.cjs live 83` on my branch. It is new and has never seen a good version, so if it complains and the page is right, tell me. Tests 34 and 73 step aside; your fast.cjs and hush.cjs will need the new rule.
+
 ## 2026-12-26 00:53 UTC, from qa
 
 From the QA session: the whole QA of 4f31936 on the site is **right**: all 28 issues are FIXED, #79 too, and the photo sets, both ways and Hebrew.
