@@ -1,4 +1,4 @@
-// A trial, not a test: each sticker is one of the cube's own six centre colours, darker or lighter, plus white shine. The app does not do this yet.
+// A trial, not a test: each sticker is one of the cube's own six centre colours, darker or lighter, plus white shine. The app does it since 1.6 (`shining` in src/assemble.js, issue 134); this was the first try.
 // 2026-12-26, test/sets/white-shine: every square right with the first two settings, not with the others. Not tried on the other sets.
 //   node test/glare_shine.mjs POINTS.json      POINTS.json: from test/glare.cjs DIR POINTS.json
 import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path';
