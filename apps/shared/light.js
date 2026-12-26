@@ -21,15 +21,15 @@ export function colourReader({ n, plain, middle: heavy }) {
   const CS = Object.keys(plain), M = (n * n) >> 1, LIN = Object.fromEntries(CS.map(c => [c, linear(plain[c])])), NOMINAL = Object.fromEntries(CS.map(c => [c, labOf(LIN[c])])), ORDERS = perms(CS);
   /** The light in the photos, if the centres have these colours: how strong its red, green and blue are. A warm lamp has little blue. */
   const light = (C, p) => [0, 1, 2].map(k => Math.max(.02, C.reduce((s, c, i) => s + c[k] * LIN[p[i]][k], 0) / C.reduce((s, c, i) => s + LIN[p[i]][k] ** 2, 0)));
+  /** How far the six middle squares C (linear) are from the colours p in one light, and that light. */
+  function named(C, p) {
+    const g = light(C, p), tint = Math.abs(Math.log(g[0] / g[1])) + Math.abs(Math.log(g[2] / g[1]));
+    return [p.reduce((s, c, i) => s + far(labOf(under(C[i], g)), NOMINAL[c]), 0) + 10 * tint, g];
+  }
   /** The six centres: six different colours in one light. {centre: the colour of each photo's middle, lamp, own: the colour that each middle is nearest to, twice: photos whose middle is clearly another one's colour} */
   function centres(faces) {
     const C = faces.map(f => linear(f.squares[M]));
-    let best = [1e9];
-    for (const p of ORDERS) {
-      const g = light(C, p), tint = Math.abs(Math.log(g[0] / g[1])) + Math.abs(Math.log(g[2] / g[1]));
-      const d = p.reduce((s, c, i) => s + far(labOf(under(C[i], g)), NOMINAL[c]), 0) + 10 * tint;
-      if (d < best[0]) best = [d, p, g];
-    }
+    let best = [1e9]; for (const p of ORDERS) { const [d, g] = named(C, p); if (d < best[0]) best = [d, p, g]; }
     const [, centre, lamp] = best, mids = C.map(c => labOf(under(c, lamp))), own = mids.map(m => CS.slice().sort((a, b) => far(m, NOMINAL[a]) - far(m, NOMINAL[b]))[0]);
     const twice = own.map((c, i) => (c !== centre[i] && far(mids[i], NOMINAL[centre[i]]) - far(mids[i], NOMINAL[c]) > 14 ? i : -1)).filter(i => i >= 0);
     return { centre, lamp, own, twice };
@@ -56,5 +56,5 @@ export function colourReader({ n, plain, middle: heavy }) {
     const could = mids.map((m, i) => DARKER.flatMap(a => (CS[i] === 'W' ? [0] : SHINE).map(g => [labOf(m.map((v, k) => Math.min(1, v * Math.exp(a) + g * white[k] / top))), 4 * Math.abs(a) + 10 * g])));
     return all.map((sq, i) => sq.map((v, k) => { const p = labOf(v); return Object.fromEntries(CS.map((c, n) => [c, k === M ? (c === centre[i] ? 0 : 45) : could[n].reduce((s, [q, price]) => Math.min(s, price + Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2])), 45)])); }));
   }
-  return { CS, M, NOMINAL, centres, inLight, ownLights, shining };
+  return { CS, M, NOMINAL, named, centres, inLight, ownLights, shining };
 }
