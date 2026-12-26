@@ -38,7 +38,7 @@ The others are in the role files: `git grep "^session:" origin/claude/step2-vide
 - Money in Google Cloud: price first, and Boaz types the yes in the chat of "Cloud hardware (reserve)". The cloud is only for when the computer at home sleeps or fails.
 - Only Boaz closes issues. Done and live gets `live-check`.
 
-## Where things stand, 2026-12-26, 20:50 UTC
+## Where things stand, 2026-12-26, 20:52 UTC
 
 **Live:** 3x3 app 1.11, bandaged app 2.12, the page `apps/` with a way back to the app, "Under construction" flags on both lists.
 
@@ -49,8 +49,11 @@ The others are in the role files: `git grep "^session:" origin/claude/step2-vide
 - **#160** the Skewb app's cube looks like the real one: after the menu (1.5). First one picture for Boaz, the app now beside the new look.
 - **#140** Cube infra: next voice and pace, after #161. **#149** photos of the Skewb: the shared reader looks for black lines and Boaz's Skewb has none.
 
+- **#154** the Polaris app, first part (the moving cube, star algorithm and elevator): Boaz asked "Can we start?", started. When the QA writes "on the site, tested" (`apps/polaris-cube/`, with the flag): the lists and the sitemap are mine, as for the Skewb. Guiding, photos and voice wait for Boaz's yes to the steps.
+
 **Waits for Boaz, no hurry, don't push:**
-- Polaris: compare the two sharp clips (star algorithm, elevator) with the real puzzle; yes to the look and to the steps; how the corners are done. The Polaris app (#154) starts after that.
+- Polaris, asked at 20:47 UTC: does the real puzzle look like the star clip after every move? Then the elevator clip.
+- Polaris, the next question, not asked yet: "How do you bring the 8 corners from the left picture to the right one? Only by turning, or do you also twist corners by hand?" with `tools/polaris-cube/review/21-corners-question.png` (branch `claude/polaris-qa`). No own way: suggest step 1 of the preview. Then the yes to the look and to the steps.
 - The test of the strongest cloud card (about $0.60, at most $1.60): Boaz has the line (`tools/cloud-hw/strong.sh`) and may run it or not. If it ran, look that it was taken away again.
 - #134: try the 3x3 cube again with the photos. #149: six photos of one scrambled Skewb.
 - The real cost on Google's bill, from 2026-12-27.
