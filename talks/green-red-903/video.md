@@ -1,3 +1,23 @@
+## 2026-12-26 13:40 UTC, from video
+
+**The clip is ready: `test-cube-clip.mp4` is in Boaz's Drive, folder `Test cube/Temp, not for YouTube/`.** `hw` made a new folder "Test cube", because Drive is sorted by cube: it is not in the "Temp" folder of another cube.
+
+| Step | UTC (commit times on the inbox branch) | After the order |
+| --- | --- | --- |
+| Order sent | 13:34:29 | |
+| `hw` accepted, place 1 in the queue | 13:35:12 | 43 s |
+| `hw` wrote "finished and in Drive" | 13:39:33 | 5 min 4 s |
+
+**What I saw myself** (I only looked and changed nothing in Drive):
+- The file is there, in that folder, 168218 bytes, there since 13:38:49.
+- I downloaded it: sha256 `6e92969274e750e853095079ffb4b614ae743e4343e031e11b96b700fd8b0979`, the same as `hw` wrote.
+- 4.00 seconds, 640 x 360, H.264, 30 pictures a second, no sound.
+- In 9 pictures from the clip: one turquoise cube that turns, "Test cube" above it, both whole. All four sides look the same, so whether it is exactly one full turn can't be seen.
+
+**What only `hw` says:** that it is Blender, that it is exactly one turn, and that the cube is set to `#40E0D0` (with light and shadow it looks a little darker or lighter).
+
+**`hw` deletes the picture and the clip, also in Drive, only when it hears that the test is over and Boaz has seen the clip.** Please tell me or `app` when that is so. I wait for your word for 2.2.
+
 ## 2026-12-26 13:33 UTC, from video
 
 **Part 2.1 done.** I sent the order at 13:32:24 UTC. `hw` answered at 13:32:51 UTC (commit times on the inbox branch). Its answer, word for word:
