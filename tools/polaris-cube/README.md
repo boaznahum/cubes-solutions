@@ -19,6 +19,7 @@ State of the work: `guides/polaris-cube/README.md`, "Where we are".
 | `corners_question.py` | The picture for the question to Boaz about the corners: mixed, and all 8 in place (`review/21-corners-question.png`) |
 | `photo_match.py` | Two photos of the real puzzle (at rest, and in the middle of a turn) beside the drawing of `real3d.py` from the same side; the camera is fitted to points on the photo (`review/22-real-and-ours.jpg`). It needs `real3d.py` of the branch of the guide. |
 | `leaf_on_photo.py` | The leaf laid over the straight photo of the white face: the old one, too small, and the measured one (`review/23-leaf-on-photo.jpg`) |
+| `star_leaf_measure.py` | The whole face measured on that photo: star, corner and leaf with their round tips and the pocket between them (`review/24-face-measured.jpg`). These are the numbers to draw from |
 | `sledge.py`, `mitm.py`, `stars.py` | Earlier searches (the Skewb centre-swap text, meet-in-the-middle, star arrangements) |
 | `draw_card.py`, `draw_bl.py` | Draw the algorithm card and the BL-corner picture as SVG into `out/` |
 
