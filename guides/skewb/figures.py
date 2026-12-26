@@ -598,6 +598,10 @@ WHOLE_TEXT = {"y": "turn the whole puzzle a quarter left", "y'": "turn the whole
               "y2": "turn the whole puzzle half round", "side": "lay the puzzle on its side"}
 
 
+# under the player, as the page says it: never a letter for a whole-puzzle turn
+TOKEN = {"y": "(turn left)", "y'": "(turn right)", "y2": "(half round)", "side": "(lay on its side)"}
+
+
 def anim_data(start, rounds, label, views=("front", "back"), grey_fn=None):
     s, w, h = 34, 400, 210
     f = Fig(w, h, label)
@@ -632,7 +636,7 @@ def anim_data(start, rounds, label, views=("front", "back"), grey_fn=None):
             steps.append(dict(frame(nxt, st, mv), t=m.WORDS.get(mv, WHOLE_TEXT.get(mv, mv)), g=r, a=mv))
             st = nxt
     data = {"base": f.svg(), "keys": keys, "dur": 900, "start": frame(start, None, ""),
-            "groups": [{"label": t, "cap": c, "moves": [[mv, False] for mv in ms]} for t, c, ms in rounds],
+            "groups": [{"label": t, "cap": c, "moves": [[TOKEN.get(mv, mv), False] for mv in ms]} for t, c, ms in rounds],
             "steps": steps}
     return data, st
 
