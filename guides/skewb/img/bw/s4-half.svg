@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 420" role="img" aria-label="Top centre: the back's colour. The moves: half round, R' L R L', half round, R' L R L'"><style>
+.ln{stroke:#1f1f1c}.ink{fill:#1f1f1c}.muted{fill:#6b6a64}.body{fill:#26262a}
+.hot{stroke:#1f1f1c;fill:none}.track{stroke:#f08a24;fill:none}.arrow{stroke:#1f62c8;fill:none}.head{fill:#1f62c8}
+.case{stroke:#ffffff;fill:none}.mark{fill:#1f1f1c;stroke:#ffffff}
+text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+@media screen and (prefers-color-scheme: dark){
+.ink{fill:#ecebe6}.muted{fill:#a6a49b}.body{fill:#0d0d0f}
+.hot{stroke:#ecebe6}.mark{fill:#ecebe6;stroke:#0d0d0f}.arrow{stroke:#8fb6f0}.head{fill:#8fb6f0}}
+</style><text x="150" y="20" font-size="18" class="ink" text-anchor="middle">Top centre: the back's colour</text>
+<text x="150" y="46" font-size="22" font-weight="600" class="ink" text-anchor="middle">half round</text>
+<text x="150" y="70" font-size="22" font-weight="600" class="ink" text-anchor="middle">R' L R L'</text>
+<text x="150" y="94" font-size="22" font-weight="600" class="ink" text-anchor="middle">half round</text>
+<text x="150" y="118" font-size="22" font-weight="600" class="ink" text-anchor="middle">R' L R L'</text>
+<polygon points="186.6,254.6 287.3,274.7 287.3,168.9 186.6,148.9" class="body"/>
+<polygon points="188.3,253.2 188.3,205.6 233.6,262.2" fill="#ffffff" class="ln" stroke-width="1"/>
+<polygon points="188.3,151.0 188.3,198.6 233.6,160.0" fill="#ffffff" class="ln" stroke-width="1"/>
+<polygon points="285.7,272.6 285.7,225.0 240.3,263.6" fill="#ffffff" class="ln" stroke-width="1"/>
+<polygon points="285.7,170.4 285.7,218.0 240.3,161.3" fill="#ffffff" class="ln" stroke-width="1"/>
+<polygon points="282.3,220.8 237.0,164.2 191.6,202.8 237.0,259.4" fill="#ffffff" class="ln" stroke-width="1"/>
+<polygon points="177.5,352.1 177.5,246.3 124.0,284.0 124.0,389.8" class="body"/>
+<polygon points="176.6,350.9 152.5,367.9 176.6,303.3" fill="#ffffff" class="ln" stroke-width="1"/>
+<polygon points="124.9,387.4 149.0,370.4 124.9,339.8" fill="#ffffff" class="ln" stroke-width="1"/>
+<polygon points="176.6,248.7 152.5,265.7 176.6,296.3" fill="#ffffff" class="ln" stroke-width="1"/>
+<polygon points="124.9,285.1 149.0,268.2 124.9,332.7" fill="#ffffff" class="ln" stroke-width="1"/>
+<polygon points="150.8,270.4 126.7,335.0 150.8,365.6 174.9,301.1" fill="#ffffff" class="ln" stroke-width="1"/>
+<polygon points="76.8,226.2 177.5,246.3 124.0,284.0 23.3,263.9" class="body"/>
+<polygon points="77.6,227.2 53.5,244.2 122.9,236.2" fill="#ffffff" class="ln" stroke-width="1"/>
+<polygon points="25.8,263.7 49.9,246.7 71.2,272.7" fill="#ffffff" class="ln" stroke-width="1"/>
+<polygon points="175.0,246.6 150.9,263.6 129.6,237.5" fill="#ffffff" class="ln" stroke-width="1"/>
+<polygon points="123.2,283.0 147.3,266.1 77.9,274.0" fill="#ffffff" class="ln" stroke-width="1"/>
+<polygon points="145.7,264.1 76.3,272.1 55.1,246.1 124.5,238.1" fill="#ffffff" class="ln" stroke-width="1"/>
+<polygon points="23.3,369.7 124.0,389.8 124.0,284.0 23.3,263.9" class="body"/>
+<polygon points="24.9,368.3 24.9,320.7 70.3,377.3" fill="#ffffff" class="ln" stroke-width="1"/>
+<polygon points="24.9,266.0 24.9,313.6 70.3,275.1" fill="#ffffff" class="ln" stroke-width="1"/>
+<polygon points="122.3,387.7 122.3,340.1 77.0,378.7" fill="#ffffff" class="ln" stroke-width="1"/>
+<polygon points="122.3,285.4 122.3,333.0 77.0,276.4" fill="#ffffff" class="ln" stroke-width="1"/>
+<polygon points="118.9,335.9 73.6,279.3 28.3,317.8 73.6,374.5" fill="#ffffff" class="ln" stroke-width="1"/>
+<text x="203.4" y="246.8" font-size="18" font-weight="700" text-anchor="middle">G</text>
+<text x="203.4" y="176.3" font-size="18" font-weight="700" text-anchor="middle">G</text>
+<text x="270.6" y="260.2" font-size="18" font-weight="700" text-anchor="middle">G</text>
+<text x="270.6" y="189.7" font-size="18" font-weight="700" text-anchor="middle">G</text>
+<text x="237.0" y="221.6" font-size="27" font-weight="700" text-anchor="middle">B</text>
+<text x="168.6" y="347.2" font-size="18" font-weight="700" text-anchor="middle">Y</text>
+<text x="132.9" y="372.3" font-size="18" font-weight="700" text-anchor="middle">Y</text>
+<text x="168.6" y="276.7" font-size="18" font-weight="700" text-anchor="middle">Y</text>
+<text x="132.9" y="301.8" font-size="18" font-weight="700" text-anchor="middle">Y</text>
+<text x="150.8" y="327.8" font-size="27" font-weight="700" text-anchor="middle">Y</text>
+<text x="84.7" y="241.0" font-size="14" font-weight="700" text-anchor="middle">O</text>
+<text x="49.0" y="266.2" font-size="14" font-weight="700" text-anchor="middle">O</text>
+<text x="151.8" y="254.4" font-size="14" font-weight="700" text-anchor="middle">O</text>
+<text x="116.1" y="279.5" font-size="14" font-weight="700" text-anchor="middle">O</text>
+<text x="100.4" y="264.9" font-size="27" font-weight="700" text-anchor="middle">G</text>
+<text x="40.0" y="361.9" font-size="18" font-weight="700" text-anchor="middle">B</text>
+<text x="40.0" y="291.4" font-size="18" font-weight="700" text-anchor="middle">B</text>
+<text x="107.2" y="375.3" font-size="18" font-weight="700" text-anchor="middle">B</text>
+<text x="107.2" y="304.7" font-size="18" font-weight="700" text-anchor="middle">B</text>
+<text x="73.6" y="336.7" font-size="27" font-weight="700" text-anchor="middle">O</text>
+<polygon points="149.3,264.8 74.4,273.4 51.5,245.4 126.4,236.8" class="hot" fill="none" stroke-width="5.5" stroke-linejoin="round"/>
+<text x="237" y="140" font-size="15" class="muted" text-anchor="middle">back</text>
+<text x="74" y="406" font-size="17" font-weight="600" class="ink" text-anchor="middle">front</text>
+<path d="M112.8,259.0 Q183.9,281.2 223.6,229.3" fill="none" stroke="#fff" stroke-width="8"/><path d="M112.8,259.0 Q183.9,281.2 223.6,229.3" fill="none" stroke="#000" stroke-width="3.6" stroke-dasharray="8 4"/>
+<path d="M230.3,220.5 L228.3,238.4 L213.6,227.1 Z" fill="#000" stroke="#fff" stroke-width="1.5"/>
+<path d="M83.8,318.8 Q108.5,299.0 104.4,276.7" fill="none" stroke="#fff" stroke-width="8"/><path d="M83.8,318.8 Q108.5,299.0 104.4,276.7" fill="none" stroke="#000" stroke-width="3.6" stroke-dasharray="8 4"/>
+<path d="M102.4,265.9 L114.3,279.4 L96.1,282.8 Z" fill="#000" stroke="#fff" stroke-width="1.5"/>
+<path d="M224.5,208.2 Q83.9,168.0 75.1,304.9" fill="none" stroke="#fff" stroke-width="8"/><path d="M224.5,208.2 Q83.9,168.0 75.1,304.9" fill="none" stroke="#000" stroke-width="3.6" stroke-dasharray="8 4"/>
+<path d="M74.3,315.9 L66.1,299.9 L84.6,301.1 Z" fill="#000" stroke="#fff" stroke-width="1.5"/></svg>
