@@ -46,7 +46,7 @@ for x, name in ((20, "3x3"), (540, "Bandaged 5x5")):
     out.append(f'<rect x="{x}" y="390" width="440" height="390" rx="20" fill="#f6f7fa" stroke="#aab" stroke-width="2"/>')
     out.append(f'<text x="{x + 220}" y="428" font-size="28" font-weight="700" fill="#556" text-anchor="middle">Cube: {name}</text>')
     for at in (220, 358):
-        line((x + at, 760), (x + at, 850), colour=HW, dash=DASH)
+        line((x + at, 760), (x + at, 805), colour=HW, dash=DASH)
     line((x + 220, 565), (x + 220, 620))
     line((x + 82, 620), (x + 82, 590), (x + 358, 590), (x + 358, 620))
     box(x + 30, 445, 380, 120, "QA", "gives the work to the three,|tests it, reports to the manager", "#d9f2d9", "#2e8b40")
@@ -56,8 +56,12 @@ for x, name in ((20, "3x3"), (540, "Bandaged 5x5")):
         else:
             box(x + at, 620, 124, 140, title, text, "#fff3d6", "#c98a00", size=27)
         badge(f"{name} {title}", x + at + 112, 624)
-box(90, 850, 820, 120, "Hardware session", "one for all cubes, on the computer at home; keeps the queue|two cubes in the queue: it asks who goes first", "#efdcf8", HW)
-badge("hw", 898, 854)
+box(60, 850, 600, 120, "Hardware session", "one for all cubes, on the computer at home; keeps the|queue; two cubes in the queue: it asks who goes first", "#efdcf8", HW)
+line((240, 805), (898, 805), colour=HW, dash=DASH)
+line((360, 805), (360, 850), colour=HW, dash=DASH)
+badge("hw", 648, 854)
+box(700, 850, 240, 120, "Reserve", "in Google Cloud, if the|one at home fails", "#fff", HW, dash=DASH, size=27)
+line((660, 910), (700, 910), colour=HW, dash=DASH)
 box(90, 1000, 820, 100, "A new cube", "Boaz activates it; the Manager creates the same four sessions", "#fff", "#889", dash=DASH)
 for y, colour, dash, text in ((1150, INK, "", "work and answers go down, reports and questions go up"), (1190, HW, DASH, "App and Video order pictures and videos")):
     line((120, y - 7), (180, y - 7), colour=colour, dash=dash)

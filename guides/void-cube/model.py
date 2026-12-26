@@ -18,6 +18,7 @@ import random
 
 FACES = {"R": (0, 1), "L": (0, -1), "U": (1, 1), "D": (1, -1), "F": (2, 1), "B": (2, -1)}
 SLICES = {"M": (0, -1), "E": (1, -1)}   # (axis, the face it turns like)
+WHOLE = {"x": (0, 1), "y": (1, 1), "z": (2, 1)}
 SUFFIX = {"": 1, "2": 2, "'": 3}
 I = ((1, 0, 0), (0, 1, 0), (0, 0, 1))
 
@@ -55,15 +56,18 @@ SOLVED = {p: (p, I) for p in PIECES}                       # position -> (home, 
 
 
 def move(st, name):
-    if name[0] in SLICES:
+    if name[0] in WHOLE:                                   # the beginner guide's cross turns the whole cube
+        ax, s = WHOLE[name[0]]
+        layers = (-1, 0, 1)
+    elif name[0] in SLICES:
         ax, s = SLICES[name[0]]
-        layer = 0
+        layers = (0,)
     else:
         ax, s = FACES[name[0]]
-        layer = s
+        layers = (s,)
     m = quarter(ax, s)
     for _ in range(SUFFIX[name[1:]]):
-        st = {(app(m, p) if p[ax] == layer else p): ((h, mul(m, o)) if p[ax] == layer else (h, o))
+        st = {(app(m, p) if p[ax] in layers else p): ((h, mul(m, o)) if p[ax] in layers else (h, o))
               for p, (h, o) in st.items()}
     return st
 
