@@ -31,7 +31,7 @@ export const SAY = {
   already: { cross: 'The white cross is done already.', corners: 'The white corners are done already.', middle: `The ${SECOND} is done already.`, up: 'The yellow cross is there already.', sides: 'The side colours fit already.', places: 'The corners are in their places already.', twist: 'The corners are right already.' },
   some: (n, what) => (n === 1 ? `One ${what} is in its place already.` : `${Big(NUMBER[n])} ${what}s are in their places already.`),
   // turning the whole cube: said each time what it does
-  turnTo: { y: 'Turn the whole cube, y: like U, so the right face comes to the front.', y2: 'Turn the whole cube twice, y2: the back face comes to the front.', "y'": "Turn the whole cube back, y': the left face comes to the front.", x2: 'Turn the whole cube over, x2: yellow comes to the top.' },
+  turnTo: { y: 'Turn the whole cube, y: like U, so the right face comes to the front.', y2: 'Turn the whole cube twice, y2: the back face comes to the front.', "y'": "Turn the whole cube the other way, y': the left face comes to the front.", x2: 'Turn the whole cube over, x2: yellow comes to the top.' },
   // a piece
   now: (piece, names) => `Now the ${list(names)} ${kind(piece)}: orange.`,
   place: { cross: 'Its place is at the top, in front: cyan.', corners: 'Its place is at the top, in front, on the right: cyan.' },
@@ -49,6 +49,7 @@ export const SAY = {
   topBack: { none: 'We turn the top back.', it: 'We turn the top back, and the edge is home.', one: 'We turn the top back. The other white edge comes home.', all: 'We turn the top back. The other white edges come home.' },
   inFront: `It is in the ${SECOND}, in front.`,
   atBack: `It is in the ${SECOND}, at the back.`,
+  frontLeft: 'It must be at the front, on the left.',
   atBottom: 'It is at the bottom.',
   under: 'Turn D until it is right below its place.',
   white: { D: 'White faces down.', F: 'White faces the front.', R: 'White faces the right.', L: 'White faces the left.', B: 'White faces the back.' },
@@ -177,11 +178,12 @@ export function script(start, rules, way, { from = 'photos', open = null, base =
   const set = (name, words, moves, marks, arrow = true) => step({ title: moves.join(' '), name, big: true, sequence: moves, together: true, acts: showing(words, turns(moves), arrow && way1(marks, moves)), before: marks, marks: after(marks, moves), wait: slow });
 
   /** Step 1: one turn after the other, each with its reason, never a row of letters. list: [{move, say}]. Slow the first time that a case comes.
-   *  Each turn has its arrow: from the edge to where it goes; if the edge doesn't move, from its place, which goes with the top. */
+   *  A turn of the whole cube can be one of them. Each turn has its arrow: from the edge to where it goes; if the edge doesn't move, from its place, which goes with the top. */
   function thoughts(name, key, list, marks, { over = true, tail = null } = {}) {
     const fresh = slow && !known.has('case ' + key), again = slow && !fresh; known.add('case ' + key); let place = 'UF';
     list.forEach(({ move, say }, k) => {
       const last = over && k === list.length - 1, words = [...(again && !k ? [SAY.known] : []), ...say.filter(Boolean)];
+      if (move[0] === 'y') { place = movedTo(place, move); step({ title: name, rule: played, acts: [...words, ...whole([move]), ...why(last && tail)], before: marks, marks: after(marks, [move]), wait: fresh || last }); marks = after(marks, [move]); return; }
       const from = marks.find(m => m.colour === 'orange' && m.at.includes(move[0]))?.at || place; if (move[0] === 'U') place = movedTo(place, move);
       step({ big: true, name, title: move, sequence: [move], rule: played, acts: [...showing(words.map((t, i) => (i || k ? t : { say: t, marks })), turns([move]), [['layer', move, from]]), ...why(last && tail)], together: true, before: marks, marks: after(marks, [move]), wait: fresh || last });
       marks = after(marks, [move]);
@@ -265,10 +267,14 @@ export function script(start, rules, way, { from = 'photos', open = null, base =
       marks = thoughts(what, at + white, [{ move: hit.moves[0], say: [where, SAY.white[white], SAY.toSide] }], marks, { over: false });
       return thoughts(what, 'FRF', row(hit.rule.parts[1], [SAY.white.F]), marks, done);
     }
+    if (hit.rule.parts.length === 3) {                                              // at the back: the whole cube turns, so that the edge is in front, and back at the end
+      const [[there], turns3, [home]] = hit.rule.parts;
+      return thoughts(what, at + white + 'y', [{ move: there, say: [where, SAY.white[white], at === 'BR' ? SAY.stuckFront : SAY.frontLeft] }, ...row(turns3, [SAY.white.F], SAY.comes), { move: home, say: [] }], marks, done);
+    }
     if (hit.moves.length === 1) return thoughts(what, at + white, [{ move: hit.moves[0], say: at === 'DF' ? [where, SAY.white.D, SAY.straight] : [where, SAY.fitsFront] }], marks, done);
     return thoughts(what, at + white, row(hit.moves, [where, SAY.white[white]]), marks, done);
     /** The three thoughts: the place comes to the edge, the edge goes in, the top goes back. */
-    function row([there, into, home], lead) { return [{ move: there, say: [...lead, there === 'U2' ? SAY.comesBack : SAY.comes] }, { move: into, say: [SAY.upBack[into] || SAY.up] }, { move: home, say: [back(true)] }]; }
+    function row([there, into, home], lead, comes = there === 'U2' ? SAY.comesBack : SAY.comes) { return [{ move: there, say: [...lead, comes] }, { move: into, say: [SAY.upBack[into] || SAY.up] }, { move: home, say: [back(true)] }]; }
   }
 
   /** Step 4a: a dot, an L or a line. */

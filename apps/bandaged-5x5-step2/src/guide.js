@@ -97,6 +97,9 @@ export function history(steps, at) {
   return out;
 }
 
+/** Does a sub-step begin with this screen (#84)? A sub-step is one thing that the reader wants to reach, a round: the words before it, the turns of the cube, the setup, the moves and the words after them.
+ *  The opening of a step is one of its own, and so is its ending ("Step 3 is done"). Every screen is in one. */
+export const starts = (steps, i) => { const s = steps[i], p = steps[i - 1], same = s.opens ? s.opens === p?.opens : p && !p.opens && s.round === p.round; return !p || !same || !!s.ends || !!p.ends; };
 /** The way can change during a solve: "learn", or "learn.12.quick" = step by step, and from round 12 on advanced. What came before stays as it was played:
  *  the two ways don't always make the same turns (the white cross), so the rest must start from the reader's own cube. */
 export const wayAt = (way, round) => { const l = way.split('.'); let now = l[0]; for (let i = 1; i < l.length; i += 2) if (+l[i] <= round) now = l[i + 1]; return now; };
@@ -126,12 +129,12 @@ function all(start, cases, way, from = 'photos', later = null) {
   let round = 0;
   const slow = () => wayAt(way, round) === 'learn';
   const step = one => { const s = pointed(one), before = cube.copy(), turn = s.acts.filter(a => a.move).map(a => a.move); turn.forEach(m => cube.turn(m)); steps.push({ round, lines: [], marks: [], wait: true, ...s, turn, cube: before, after: cube.copy() }); };
-  const known = new Set(), opening = (say, first) => step({ title: { bank: 'The cube you chose', scramble: 'The scrambled cube' }[from] || 'Your cube', acts: [SAY.cube[from], { rest: true }, SAY.facing(NAMES[cube.colours.F33]), ...say], first });
+  const known = new Set(), opening = (say, first) => step({ title: { bank: 'The cube you chose', scramble: 'The scrambled cube' }[from] || 'Your cube', opens: 'cube', acts: [SAY.cube[from], { rest: true }, SAY.facing(NAMES[cube.colours.F33]), ...say], first });
   let begin2 = 0;                                                   // the round in which step 2 begins
   if (later?.[1] && !yellowLayer(cube)) {
     opening([SAY.first1, SAY.start], 1);      // (first: with which step this cube begins)
     if (!part1({ cube, step, next: () => { round++; }, slow, later, known })) return steps;
-    step({ title: 'Step 1 is done', place: { part: 1 }, acts: [SAY.over[1]], lines: [{ ok: true, text: 'The yellow layer is done.' }], part: 1 });
+    step({ ends: true, title: 'Step 1 is done', place: { part: 1 }, acts: [SAY.over[1]], lines: [{ ok: true, text: 'The yellow layer is done.' }], part: 1 });
     round++; begin2 = round;
   }
   while (downOf(cube).length) {
@@ -142,7 +145,7 @@ function all(start, cases, way, from = 'photos', later = null) {
     // the start is slow: only the cube, how it is held, then the tiles that are not in place, and the cube is clean again before the search
     if (round === begin2) {
       const look = [{ say: SAY.down(n), marks: orange, rest: true }, ...groups.map(([w, g]) => ({ say: SAY.at(w, g.length, n), marks: g, rest: true })), { marks: [] }, SAY.plan[slow() ? 'learn' : 'quick'], ...(slow() ? [SAY.skip] : [])];
-      if (!round) opening([...look, SAY.start]); else step({ title: 'Step 2', place: { part: 2 }, acts: [SAY.part[2], ...SAY.goal[2], ...look] });
+      if (!round) opening([...look, SAY.start]); else step({ opens: 2, title: 'Step 2', place: { part: 2 }, acts: [SAY.part[2], ...SAY.goal[2], ...look] });
     }
     else step({ title: n === 1 ? '1 tile not in place yet' : `${n} tiles not in place yet`, acts: [SAY.again, SAY.down(n)], marks: orange, wait: false, lines: [{ text: 'Orange: ' + groups.map(([w, g]) => `${g.length} at the ${w}`).join(', ') + '.' }] });
     if (!fit) { step({ title: 'No case fits', acts: [SAY.none], lines: [{ text: 'Check the photos: is every long tile where it is on your cube?' }], end: true }); return steps; }
@@ -181,15 +184,15 @@ function all(start, cases, way, from = 'photos', later = null) {
     round++;
   }
   const over = { lines: [{ ok: true, text: 'All 8 long tiles are up.' }] };
-  if (!later) { step({ title: 'Step 2 is done', acts: [SAY.done], ...over, end: true, done: true }); return steps; }
-  if (round) step({ title: 'Step 2 is done', acts: [SAY.done], ...over });
+  if (!later) { step({ ends: true, title: 'Step 2 is done', acts: [SAY.done], ...over, end: true, done: true }); return steps; }
+  if (round) step({ ends: true, title: 'Step 2 is done', acts: [SAY.done], ...over });
   else opening([SAY.start]);
   const to = later[6] ? 6 : later[5] ? 5 : 4;
   for (let n = partOf(cube, later); n <= to; n++) {
     if (!({ 5: part5, 6: part6 }[n] || ((...a) => part(n, ...a)))({ cube, step, next: () => { round++; }, slow, later, known })) return steps;
-    step({ title: `Step ${n} is done`, place: { part: n }, acts: [SAY.over[n]], lines: [{ ok: true, text: ['All 8 long tiles are home.', 'The yellow side is done.', 'Nine squares of each face are right.', 'Every face has one colour.'][n - 3] }], part: n, ...(n === 5 ? { pale: 'all' } : {}), ...(n === to ? { end: true, done: true } : {}) });
+    step({ ends: true, title: `Step ${n} is done`, place: { part: n }, acts: [SAY.over[n]], lines: [{ ok: true, text: ['All 8 long tiles are home.', 'The yellow side is done.', 'Nine squares of each face are right.', 'Every face has one colour.'][n - 3] }], part: n, ...(n === 5 ? { pale: 'all' } : {}), ...(n === to ? { end: true, done: true } : {}) });
   }
-  if (!steps[steps.length - 1].done) step({ title: `Step ${to} is done`, place: { part: to }, acts: [SAY.over[to]], part: to, end: true, done: true });
+  if (!steps[steps.length - 1].done) step({ ends: true, title: `Step ${to} is done`, place: { part: to }, acts: [SAY.over[to]], part: to, end: true, done: true });
   return steps;
 
   function named(f) { const c = cases.find(x => x.number === f.number); return { number: c.number, title: c.title, colour: c.colour, picture: f.picture }; }

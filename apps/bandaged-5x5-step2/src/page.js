@@ -81,6 +81,7 @@ function readThree(three, sections, words) {
     for (const [, tag, marks, text] of part.matchAll(/<(\w+)((?: data-\w+="[^"]*")+)>(.*?)<\/\1>/gs)) {
       const c = { section };
       for (const [, k, v] of marks.matchAll(/data-(\w+)="([^"]*)"/g)) { if (!MARKS.includes(k)) throw new Error(`the page has a new kind of mark: data-${k}`); c[k] = v; }
+      if (c.case === 'cross-turn') continue;                 // the beginner's way with y: the same edge stands there as cross-in too, without a turn
       const codes = [...text.matchAll(/<code>(.*?)<\/code>|\bswap\b/gs)].map(m => (m[1] ? written(plain(m[1])) : ['swap']));
       c.parts = c.do ? null : tag === 'code' || tag === 'pre' ? written(plain(text)) : codes.flat();
       cases.push(c);

@@ -6,7 +6,7 @@ A web page: six photos of a 3x3 in (or a scrambled or a ready cube), then it gui
 | --- | --- |
 | `src/engine.js` | **the solution**: the guide's six steps and nothing else. The app and the stress test both use it. It gets no cube that it can turn |
 | `src/page.js` | reads the 32 cases from the guide's page itself (its `data-case` marks, put there by `tools/beginner-3x3/marks.py`), so changed moves are followed at once |
-| `src/simple.js` | the beginner mode, one sequence for one job: white corners are taken down only at the front right; the yellow cross has the sequence of the line for the dot, the L and the line |
+| `src/simple.js` | the beginner mode, one sequence for one job: nothing is turned on the back in the white cross (the whole cube turns first); white corners are taken down only at the front right; the yellow cross has the sequence of the line for the dot, the L and the line |
 | `src/recipe.js` | a mark of each step's words; if they change, a check fails until someone has looked at `engine.js` |
 | `src/cube.js`, `src/legal.js` | the cube on the screen; can this cube be, and if not, why |
 | `src/photos.js`, `src/tiles.js`, `src/shape.js`, `src/assemble.js` | one photo -> one face (`photos.js`: a cube with black lines; `tiles.js`: without stickers, or with a white body); six faces, any order and any way round -> the nearest real cube, or which photo to take again |
@@ -35,7 +35,7 @@ The code keeps its English texts; `T()` in `words.js` turns one into Hebrew when
 - **A new or changed English text needs its Hebrew:** a sentence in `src/he.js`, anything else in `src/words.js`. `node test/hebrew.mjs` finds what is missing.
 - Write a sentence with all its vowel points, so that masculine and feminine are plain (edge צלע, corner פינה, face פאה and layer שכבה are she; centre מרכז, cross צלב and place מקום are he). The reader is addressed in the plural.
 - **The voice gets only a few points** (Boaz, 2026-12-25: all of them "sound awful", a few "is the best"): `ONLY` in `he.js`, for words that can be read in two ways.
-- New clips: `node build/voice_list.mjs he > voice/he/order.txt` lists what is missing; `build/voice_he_clips.py` makes them on Boaz's computer (`video-creation-hw-server`); then `node build/voice_list.mjs index` and `python3 build/voice_speed.py he`.
+- New clips: `node build/voice_list.mjs he > voice/he/order.txt` lists what is missing; `build/voice_he_clips.py` makes them, here in the cloud (the environment has the key) or on Boaz's computer (`video-creation-hw-server`); then `node build/voice_list.mjs index` and `python3 build/voice_speed.py he`.
 
 ## The simple rules
 
@@ -88,6 +88,7 @@ NODE_PATH=$(npm root -g) node test/comments.cjs [live] [issues] [NUMBER ...]    
 python3 test/photos.py DIR faces > FACES.json && node test/stickers.mjs FACES.json      # stickers in wrong places are announced, and no good cube is blamed; half a minute (FACES.json: about ten)
 NODE_PATH=$(npm root -g) node test/which.cjs [OUTDIR]     # photos that fit more than one cube: who taps the picture that is the same comes to their own cube; pictures of each question
 NODE_PATH=$(npm root -g) node test/early.cjs [ADDRESS] [KBIT PER SECOND]   # a tap before the app has started, on a slow connection, is done when it is there
+NODE_PATH=$(npm root -g) node test/bar_look.cjs OUTDIR            # pictures of the six buttons on each size of phone, while it talks and while it waits
 NODE_PATH=$(npm root -g) node test/look_check.cjs DIR/black/0 OUTDIR [he]   # pictures: reading the photos, the sand clock, Save
 NODE_PATH=$(npm root -g) node test/light.cjs DIR/black [OUTDIR]   # photos in very different light: a good cube that is blamed hears that the light may be the reason
 node test/ways.mjs [TRIES] [SEED]                                  # changes between Beginner and Advanced (src/way.js): the page goes on from the cube in the hand; and where the steps begin anew (cubes for first.cjs)
@@ -102,6 +103,8 @@ NODE_PATH=$(npm root -g) node test/live.cjs [here] [OUTDIR]       # the page on 
 node test/photo_fit.mjs truth.json ...    # can the photos of a set be one real cube? If not: was a layer turned between two photos?
 ```
 
+To read what the app says in one case of the white cross: `node test/show_case.mjs BR R`.
+
 GitHub runs the first nine after every change of the guide or the app (`.github/workflows/beginner-3x3-app.yml`). To try the app before it is on the site: `python3 build/preview.py OUTDIR`.
 
 ## QA: everything at once
@@ -114,10 +117,10 @@ python3 test/qa.py --photos DIR [--quick] [--done]
 
 It says which version is on the site and if it is new since the last QA (`test/qa_last.json`; `--done` writes it), runs every test above, three at a time (about 4 minutes), and looks at the site itself. `--quick`: only the site.
 
-- **DIR:** the sets of photos, below. The issues it reads by itself (`gh api`), those with the label `3x3 app`; how they work: `HOW-TO-MAKE-A-GUIDE.md`, section 1.
+- **DIR:** the sets of photos, below. The issues it reads by itself (`gh api`), those with the label `3x3-app`; how they work: `HOW-TO-MAKE-A-GUIDE.md`, section 1.
 - **A new issue needs a test:** `NO TEST` says so, and `CHANGED` when its title changed. Add it to `TESTS` in `test/comments.cjs`, by its number. Before you trust it, see it say OPEN on the app of today and FIXED on a copy where you made the change in a crude way.
-- `NO STATUS`: an open issue must have exactly one of `not started`, `in work`, `blocked`, `live: please check`. The tests look at the app as a new phone at the normal address: what is hidden is not live.
-- `TO MARK`: fixed on the site: give it the label `live: please check`. `NOT TRUE`: it has that label, or is closed, and it isn't fixed. `READ`: Boaz wrote last.
+- `NO STATUS`: an open issue must have exactly one of `todo`, `working`, `blocked`, `live-check`. The tests look at the app as a new phone at the normal address: what is hidden is not live.
+- `TO MARK`: fixed on the site: give it the label `live-check`. `NOT TRUE`: it has that label, or is closed, and it isn't fixed. `READ`: Boaz wrote last.
 
 ## When the guide changes
 

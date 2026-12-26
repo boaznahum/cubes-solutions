@@ -122,16 +122,16 @@ export function part5({ cube, step: add, next, slow, later, known }) {
   }
 
   next();
-  step({ title: 'Step 5', acts: [SAY34.part[5], S.nine, ...(slow() ? [S.which, S.pale] : [])] });
+  step({ opens: 5, title: 'Step 5', acts: [SAY34.part[5], S.nine, ...(slow() ? [S.which, S.pale] : [])] });
   if (!fitsTogether(cube, rules())) { step({ title: 'Some squares are not right', acts: [S.odd], lines: [{ ok: false, text: 'Put the colours right, or take new photos.' }], end: true, mend: true }); return false; }
   // what is done and what is left. A later part counts as done only when the ones before it are: they turn it again
   const right5 = part => Object.keys(cube.colours).every(id => !big(id) || !LIT[part](pieceOf(id).map(x => cube.colours[x[0] + '33'])) || cube.colours[id] === cube.colours[id[0] + '33']);
   const lit = (part, say) => ({ say, lit: 'lit-' + part }), second = right5('second'), cross = second && right5('cross'), corners = cross && right5('corners');
-  if (!corners) step({ title: 'What is left', acts: [...(slow() ? [lit('first', S.first5)] : []), ...(second && !slow() ? [] : [lit('second', S.second5[second ? 'done' : 'left'])]), ...(cross && !slow() ? [] : [lit('cross', S.cross5[cross ? 'done' : 'left'])]), lit('corners', S.corners5[cross ? 'only' : 'left'])], wait: slow() });
+  if (!corners) step({ opens: 5, title: 'What is left', acts: [...(slow() ? [lit('first', S.first5)] : []), ...(second && !slow() ? [] : [lit('second', S.second5[second ? 'done' : 'left'])]), ...(cross && !slow() ? [] : [lit('cross', S.cross5[cross ? 'done' : 'left'])]), lit('corners', S.corners5[cross ? 'only' : 'left'])], wait: slow() });
   for (const name of STAGES) {
     stage = name; pale = { places: 'all', twist: 'all' }[name] || name; next();
     let hit = ask(name, rules(), see), last = null, mine = null, side = null;
-    if (hit.over) { pale = 'all'; step({ title: 'Turn z2', acts: [...why(S.like), ...whole(hit.moves, []), S.white], place: { stage: null } }); pale = name; hit = ask(name, rules(), see); }
+    if (hit.over) { pale = 'all'; step({ opens: 5, title: 'Turn z2', acts: [...why(S.like), ...whole(hit.moves, []), S.white], place: { stage: null } }); pale = name; hit = ask(name, rules(), see); }
     const right = name === 'middle' ? ['FR', 'BR', 'BL', 'FL'].filter(at => [...at].every(f => see(at, f) === see(f, f))).length : 0;
     if (hit.do === 'done') { step({ title: NAME[name], acts: [S.stage[name], S.already[name]], wait: false }); continue; }
     step({ title: NAME[name], acts: [S.stage[name], ...why(S.aim[name], name === 'places' && S.turned, right && S.some(right)), ...(name === 'twist' ? [S.noTurn(NAMES[see('F', 'F')]), S.broken, S.keep] : [])], wait: slow() });
@@ -139,7 +139,7 @@ export function part5({ cube, step: add, next, slow, later, known }) {
       ({ middle, up, sides, places, twist })[name](hit);
       last = hit.do === 'case' ? hit.rule.case : hit.do; mine = hit.piece || null;
     }
-    if (slow() && S.finished[name]) step({ title: NAME[name], acts: [S.finished[name]], wait: false });
+    if (slow() && S.finished[name]) step({ title: NAME[name], acts: [S.finished[name]], ends: true, wait: false });
     /** One edge after the other goes down into the middle layer. */
     function middle(hit) {
       const marks = road(hit.at, hit.to), first = hit.piece !== mine, turn = side !== hit.piece && !hit.stuck;
@@ -191,7 +191,7 @@ export function part5({ cube, step: add, next, slow, later, known }) {
     }
     /** The corners one after the other at the front right; only Uw between them. */
     function twist(hit) {
-      next();
+      if (last !== 'set') next();                                      // the turn that brings a corner to the front belongs to it
       if (hit.last) return set(why(S.faces), hit.moves, [], {}, false);
       const marks = orange([hit.at]);
       if (hit.do === 'set') return set(why(last === 'twist' ? S.find1 : S.find), hit.moves, marks, {}, false);

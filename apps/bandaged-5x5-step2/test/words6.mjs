@@ -20,7 +20,7 @@ const mixed = (few = 0) => { const c = BASE.copy(); if (c.colours.U33 !== 'W') c
 const TOP = { F: [['U54', 'F14'], ['U52', 'F12']], B: [['U14', 'B12'], ['U12', 'B14']], L: [['U41', 'L14'], ['U21', 'L12']], R: [['U45', 'R12'], ['U25', 'R14']] }, SIDES = [['F25', 'R21'], ['R25', 'B21'], ['B25', 'L21'], ['L25', 'F21']], FREE = ['22', '23', '24', '32', '34'];
 const NAMES = { W: 'white', Y: 'yellow', R: 'red', O: 'orange', G: 'green', B: 'blue' }, S = SAY6, all = Object.values(TOP).flat();
 const SWAPS = [['goes', S.goes6.F25, S.goes6.F21], ['colours of a half', S.half('red', 'blue'), S.half('red', 'green')], ['which edge', S.from.L, S.from.R], ['on top or on the side', S.way6.U, S.way6.side], ['stuck or not', S.seekHalf, S.stuck6], ['the back edge', S.inBack, S.empty6], ['wrong ones', S.missing(1), S.missing(2)], ['wrong ones, more', S.missing(4), S.missing(5)],
-  ['colour of a centre', S.piece6('red'), S.piece6('blue')], ['face', S.face6('orange'), S.face6('green')], ['none on top', S.bring6, S.noneTop('red')], ['line', S.line6, S.front6], ['parity', S.parity, S.lastEdges], ['a good half', S.goodBack, S.turnEdges], ['the edges are done', S.line6, S.end6], ['outline']];
+  ['colour of a centre', S.piece6('red'), S.piece6('blue')], ['face', S.face6('orange'), S.face6('green')], ['none on top', S.bring6, S.noneTop('red')], ['line', S.line6, S.front6], ['parity', S.parity, S.lastEdges], ['a good half', S.goodBack, S.now2], ['the two parts', S.half1, S.half2], ['part 1 is done', S.done1, S.half1], ['the edges are done', S.line6, S.end6], ['outline']];
 let swap = null; const tell = t => (!swap || !swap[1] ? t : t === swap[1] ? swap[2] : t === swap[2] ? swap[1] : t);
 /** The step that ends the row of moves that begins with s. */
 const rowEnd = (steps, s) => { let e = s; for (let i = steps.indexOf(s) + 1; !s.together && steps[i]?.sequence === s.sequence && steps[i].at; i++) e = steps[i]; return e; };
@@ -61,7 +61,8 @@ function check(cube, way, name) {
         if (say === S.above6) late.push([say, () => { const p = pick(s.marks, 'orange'), k = side(p); return p.length === 2 && col(k) === ctr(k[0]); }]);
         if (say === S.front6) late.push([say, () => { const p = pick(s.marks, 'orange'); return p.length === 2 && side(p)[0] === 'F' && col(side(p)) === ctr('F'); }]);
         if (say === S.up6) late.push([say, () => pick(rowEnd(steps, s).marks, 'orange').every(id => id[0] === 'U')]);
-        if (say === S.turnEdges) late.push([say, () => at('L') === 2 && at('R') === 2 && at('F') + at('B') < 4]); if (say === S.goodBack) late.push([say, () => at('B') > 0]);
+        if (say === S.half1) true6(say, at('F') + at('B') < 4 && at('L') + at('R') < 4 && s.place.half === 1); if (say === S.half2) true6(say, at('F') + at('B') === 4 && at('L') + at('R') < 4 && s.place.half === 2); if (say === S.done1) true6(say, at('F') + at('B') === 4 || at('L') + at('R') === 4);
+        if (say === S.now2) late.push([say, () => at('L') === 2 && at('R') === 2 && at('F') + at('B') < 4]); if (say === S.goodBack) late.push([say, () => at('B') > 0]);
         if (say === S.bring6) late.push([say, () => { const o = pick(s.marks, 'orange')[0], x = pick(s.marks, 'cyan')[0]; return o[0] === 'U' && x[0] === 'F' && kind(o) === kind(x) && col(o) === ctr('F'); }]);
       }
       if (a.move) c.turn(a.move);

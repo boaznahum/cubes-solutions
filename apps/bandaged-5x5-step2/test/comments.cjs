@@ -1,12 +1,12 @@
 // Boaz's comments on the app are GitHub issues with the label "bandaged app": is each one fixed?   NODE_PATH=$(npm root -g) node test/comments.cjs [live] [issues] [ONLY NUMBERS ...]
 // One test for each issue, by its number, in TESTS. It looks at what the app does, not at how it is built. It says FIXED or OPEN; that an issue is open is not an error.
 // ROOT=DIR: another copy of the repository, to see that a test says FIXED when the change is made.   (from the beginner 3x3 app)
-// issues: also compares with GitHub (gh api): an issue that has no test yet, or whose title was changed; one that is closed or "live: please check" and isn't fixed (exit 1
+// issues: also compares with GitHub (gh api): an issue that has no test yet, or whose title was changed; one that is closed or "live-check" and isn't fixed (exit 1
 // for each of these); one that is fixed and has no label yet; and what Boaz wrote last, to be read. Only his issues count: the repository is public.
 const { execFileSync } = require('child_process'), { devices } = require('playwright'), { open, ready, next, kept, facesOf, photosOf, scrambled, toTheEnd, done, shown, readAll, taken, root } = require('./site.cjs');
 const args = process.argv.slice(2), github = args.includes('issues'), only = args.filter(a => /^\d+$/.test(a)), address = args.find(a => a !== 'issues' && !only.includes(a));
 const part = +process.env.PART || 0;      // PART=1, 2 or 3: a third of the tests, for qa.py
-const REPO = 'repos/boaznahum/cubes-solutions', BOAZ = 'boaznahum', TOPIC = 'bandaged app', LIVE = 'live: please check', api = q => JSON.parse(execFileSync('gh', ['api', `${REPO}/${q}`], { encoding: 'utf8', maxBuffer: 1e8 }));
+const REPO = 'repos/boaznahum/cubes-solutions', BOAZ = 'boaznahum', TOPIC = 'bandaged app', LABEL = 'bandaged-app', LIVE = 'live-check', api = q => JSON.parse(execFileSync('gh', ['api', `${REPO}/${q}`], { encoding: 'utf8', maxBuffer: 1e8 }));
 const count = (a, b) => Object.keys(a).filter(k => a[k] !== b[k]).length, sorted = l => [...l].sort().join();
 /** Two squares of the cube change colours, as stickers do. */
 const swapped = (c, pairs) => Object.fromEntries(pairs.flatMap(([a, b]) => [[a, c[b]], [b, c[a]]]));
@@ -44,7 +44,7 @@ const TESTS = {
       }, first && first.source);
       if (at === 999) { told.push([name, false, 'no ready cube has it']); continue; }
       await ready(p, cube); await p.click('[data-way=quick]');
-      await p.evaluate(() => { window.turning = false; const g = document.getElementById('cube').getContext('2d'), alpha = Object.getOwnPropertyDescriptor(CanvasRenderingContext2D.prototype, 'globalAlpha'); Object.defineProperty(g, 'globalAlpha', { get() { return alpha.get.call(g); }, set(v) { if (v === .3) window.turning = true; alpha.set.call(g, v); } }); });      // draw.js: .3 only while a layer turns
+      await p.evaluate(async () => { window.turning = false; const { Drawing } = await import(new URL('src/draw.js', location.href.split(/[?#]/)[0]).href), show = Drawing.prototype.show; Drawing.prototype.show = function (cube, marks, turning) { if (this.el.id === 'cube' && turning) window.turning = true; return show.call(this, cube, marks, turning); }; });      // a third argument only while a layer turns
       while ((await kept(p)).at < at) { await p.evaluate(() => { window.turning = false; }); await next(p); }
       const r = await p.evaluate(async ([n, at]) => {
         const load = f => import(new URL('src/' + f, location.href.split(/[?#]/)[0]).href), { ready } = await load('bank.js'), { script } = await load('guide.js'), { readPage } = await load('page.js'), { Drawing } = await load('draw.js'), { cases } = readPage(await (await fetch('../../guides/bandaged-5x5/index.html')).text()), s = script(ready((await (await fetch('cubes.json')).json())[n]), cases, 'quick', 'bank')[at];
@@ -124,7 +124,7 @@ const TESTS = {
     for (const way of ['learn', 'quick']) {
       const p = await page('', devices['iPhone 13'], 3); await ready(p, 5); await p.click(`[data-way=${way}]`); await next(p); await next(p);
       const step = () => p.evaluate(() => { const w = document.getElementById('where').cloneNode(true); w.querySelectorAll('button').forEach(b => b.remove()); const m = /Step (\d)([abc]?)/.exec(w.textContent); return m ? +m[1] + (+m[1] === 6 ? { a: .1, b: .2, c: .3 }[m[2]] || .1 : 0) : 2; }), at = async () => (await kept(p)).at;      // in step 2 the line tells the colour or the case
-      const tap = () => p.evaluate(() => { const b = [...document.querySelectorAll('#guide button')].find(e => e.id !== 'next' && !/previous|start|back/i.test(e.getAttribute('aria-label') || '') && !e.dataset.way && !e.closest('#lines') && e.getBoundingClientRect().width > 0 && !e.disabled && /next step|skip|\bstep \d/i.test(`${e.getAttribute('aria-label') || ''} ${e.title || ''} ${e.textContent}`)); if (b) b.click(); return !!b; });
+      const tap = () => p.evaluate(() => { const b = [...document.querySelectorAll('#guide button')].find(e => e.id !== 'next' && !/previous|start|back/i.test(e.getAttribute('aria-label') || '') && !e.dataset.way && !e.closest('#lines') && e.id !== 'fast' && e.getBoundingClientRect().width > 0 && !e.disabled && /next step|skip|\bstep \d/i.test(`${e.getAttribute('aria-label') || ''} ${e.title || ''} ${e.textContent}`)); if (b) b.click(); return !!b; });
       const been = [await step()]; let end = false;
       for (let k = 0; k < 8 && !end && await tap(); k++) {
         await p.waitForTimeout(250); const now = await step(), was = await at(), from = been[been.length - 1];
@@ -136,7 +136,7 @@ const TESTS = {
     // Boaz, 2026-12-25: at the top it is hidden; in the bar, close to Next
     for (const width of [390, 360, 320]) {
       const p = await page('', { ...devices['iPhone 13'], viewport: { width, height: 664 } }); await ready(p, 5); await next(p);
-      const l = await p.evaluate(() => { const n = [...document.querySelectorAll('#next, #fast')].find(e => e.getBoundingClientRect().width).getBoundingClientRect(); return [...document.querySelectorAll('#guide button')].filter(e => e.id !== 'next' && !/previous|start|back/i.test(e.getAttribute('aria-label') || '') && !e.dataset.way && !e.closest('#lines') && e.getBoundingClientRect().width > 0 && /next step|skip|\bstep \d/i.test(`${e.getAttribute('aria-label') || ''} ${e.title || ''} ${e.textContent}`)).map(e => { const r = e.getBoundingClientRect(); return { away: Math.round(Math.hypot(Math.max(0, r.left - n.right, n.left - r.right), Math.max(0, r.top - n.bottom, n.top - r.bottom))), size: Math.round(Math.min(r.width, r.height)), seen: r.left >= 0 && r.right <= innerWidth && r.bottom <= innerHeight }; }); });
+      const l = await p.evaluate(() => { const n = document.getElementById('fast').getBoundingClientRect(); return [...document.querySelectorAll('#guide button')].filter(e => e.id !== 'next' && !/previous|start|back/i.test(e.getAttribute('aria-label') || '') && !e.dataset.way && !e.closest('#lines') && e.id !== 'fast' && e.getBoundingClientRect().width > 0 && /next step|skip|\bstep \d/i.test(`${e.getAttribute('aria-label') || ''} ${e.title || ''} ${e.textContent}`)).map(e => { const r = e.getBoundingClientRect(); return { away: Math.round(Math.hypot(Math.max(0, r.left - n.right, n.left - r.right), Math.max(0, r.top - n.bottom, n.top - r.bottom))), size: Math.round(Math.min(r.width, r.height)), seen: r.left >= 0 && r.right <= innerWidth && r.bottom <= innerHeight }; }); });
       if (l.length !== 1 || l[0].away > 24 || l[0].size < 40 || !l[0].seen) return [false, `it works, but on a screen ${width} wide: ${l.map(b => `${b.away} px from Next, ${b.size} px big${b.seen ? '' : ', not whole on the screen'}`).join(' and ') || 'no button'}`];
     }
     return [true, told.join('; ') + '; close to Next'];
@@ -153,29 +153,13 @@ const TESTS = {
     while (++k < 330) { const [t, h, title] = await p.evaluate(() => { const r = document.getElementById('cube').getBoundingClientRect(); return [Math.round(r.top + scrollY), Math.round(r.height), document.getElementById('title').textContent]; }); at[`${t} high ${h}`] = at[`${t} high ${h}`] || [t, h, title]; if (title === 'Step 5 is done') break; await next(p); }
     const l = Object.values(at), wide = i => Math.max(...l.map(x => x[i])) - Math.min(...l.map(x => x[i])); return [k > 9 && k < 330 && wide(0) < 3 && wide(1) < 3 && !p.errors.length, `on ${k} screens the cube moves by ${wide(0)} pixels and changes its size by ${wide(1)}; lowest at "${l.sort((a, b) => b[0] - a[0])[0][2]}"`];
   } },
-  35: { says: 'fast play sequences', test: async ({ page }) => {      // while a sequence is played, ">>" stands where Next is: a tap plays the rest of it three times as fast, without a word, to its end, also over the steps of one turn each
-    const told = [], fast = /fast|forward|>>|»|⏩/i;
-    for (const way of ['learn', 'quick']) {
-      const p = await page('', devices['iPhone 13'], 1), at = async () => (await kept(p)).at; await ready(p, 5); await p.click(`[data-way=${way}]`);
-      const spot = await p.evaluate(() => { const r = document.getElementById(document.getElementById('next').hidden ? 'fast' : 'next').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; });
-      const there = () => p.evaluate(([x, y]) => { const b = document.elementFromPoint(x, y)?.closest('button'); return b ? { name: `${b.getAttribute('aria-label') || ''} ${b.title} ${b.textContent}`.trim(), on: !b.disabled } : { name: 'nothing', on: false }; }, spot);
-      const row = () => p.evaluate(() => (document.getElementById('title').className === 'big' ? document.querySelectorAll('#title span').length : 0)); let n = 0; for (let k = 0; k < 60 && (n = await row()) < 3; k++) await next(p);
-      const from = await at(); await p.waitForTimeout(500); const b = await there();      /* it works after a third of a second: who taps Next twice doesn't want it */ if (!b.on || !fast.test(b.name)) return [false, `${way}: while ${n} moves are played, "${b.name}" is there${b.on ? '' : ', off'}`];
-      let said, t0; for (let k = 0; k < 40; k++) {      /* the first tap may skip only the talk before the row (#74): then again, until the row is played fast */ const h = await there(); if (h.on && fast.test(h.name)) { said = await p.evaluate(() => window.played.length); t0 = Date.now(); await p.mouse.click(...spot); } await p.waitForTimeout(100); if (await p.evaluate(() => document.getElementById('fast').getAttribute('aria-pressed') === 'true' || document.getElementById('fast').hidden)) break; await p.waitForTimeout(150); }
-      const quiet = await p.evaluate(() => !window.media || window.media.paused);
-      let e = null; while (Date.now() - t0 < 20000 && !((e = await there()).on && !fast.test(e.name))) await p.waitForTimeout(50); const ms = Date.now() - t0, end = way === 'learn' ? from + n - 1 : from, now = await at();
-      if (now !== end || !e.on) return [false, `${way}: a tap ends ${Math.abs(now - end)} steps ${now < end ? 'before' : 'after'} the end of the sequence, there is "${e.name}"`];
-      if (ms > 450 * n + 600) return [false, `${way}: ${n} moves still take ${ms} ms`]; if (!quiet || await p.evaluate(() => window.played.length) !== said) return [false, `${way}: the voice still speaks`];
-      await next(p); await p.waitForTimeout(300); if (await p.evaluate(() => window.played.length) === said) return [false, `${way}: after it the voice stays silent`]; if (p.errors.length) return [false, p.errors.join(' ')]; told.push(`${way}: ${n} moves in ${ms} ms`);
-    }
-    return [true, told.join('; ') + ', silent, then Next is back'];
-  } },
+  35: { says: 'fast play sequences', test: async () => ran('fast.cjs', 'learn') },      // replaced by #84: ">>" runs to the start of the next sub-step
   37: { says: 'a button to the start of the step, then to the previous step', test: async ({ page }) => {      // the mirror of the one to the next step: at the other end of the bar; one press: the start of this step; again within 2 seconds, or at the start: the step before
     const told = [], FIRST = '#bar button:not(#back):not(#pause):not(#next):not(#skip):not(#fast)';
     for (const width of [390, 360, 320]) {
       const p = await page('', { ...devices['iPhone 13'], viewport: { width, height: 664 } }); await ready(p, 5); await next(p);
-      const l = await p.evaluate(sel => [...document.querySelectorAll(`${sel}, #back, #pause, #next, #fast, #skip`)].filter(e => e.getBoundingClientRect().width).map(e => { const r = e.getBoundingClientRect(); return { id: e.matches(sel) ? 'first' : e.id === 'fast' ? 'next' : e.id, name: `${e.getAttribute('aria-label') || ''} ${e.title || ''} ${e.textContent}`.trim(), x: r.left, size: Math.round(Math.min(r.width, r.height)), seen: r.left >= 0 && r.right <= innerWidth && r.bottom <= innerHeight, cut: e.scrollWidth > e.clientWidth + 1 }; }).sort((a, b) => a.x - b.x), FIRST);
-      const f = l.find(b => b.id === 'first'), order = l.map(b => b.id).join(' '); if (!f) return [false, 'no such button']; if (order !== 'first back pause next skip') return [false, `on a screen ${width} wide the row is: ${order}`];
+      const l = await p.evaluate(sel => [...document.querySelectorAll(`${sel}, #back, #pause, #next, #fast, #skip`)].filter(e => e.getBoundingClientRect().width).map(e => { const r = e.getBoundingClientRect(); return { id: e.matches(sel) ? 'first' : e.id, name: `${e.getAttribute('aria-label') || ''} ${e.title || ''} ${e.textContent}`.trim(), x: r.left, size: Math.round(Math.min(r.width, r.height)), seen: r.left >= 0 && r.right <= innerWidth && r.bottom <= innerHeight, cut: e.scrollWidth > e.clientWidth + 1 }; }).sort((a, b) => a.x - b.x), FIRST);
+      const f = l.find(b => b.id === 'first'), order = l.map(b => b.id).join(' '); if (!f) return [false, 'no such button']; if (order !== 'first back pause next fast skip') return [false, `on a screen ${width} wide the row is: ${order}`];
       if (!/start|previous|beginning/i.test(f.name)) return [false, `its name for a screen reader is "${f.name}"`]; const small = l.filter(b => b.size < 40 || !b.seen || b.cut || !b.name); if (small.length) return [false, `on a screen ${width} wide: ${small.map(b => `${b.id} is ${b.size} px${b.cut ? ', its word is cut' : ''}`).join(', ')}`];
     }
     for (const way of ['learn', 'quick']) {
@@ -327,30 +311,7 @@ const TESTS = {
       if (await at(p) === 'photos' && await forward(p, 'with a question', 'which')) { const one = await p.locator('#which button:has(canvas)').count(); if (one !== many) bad.push(`after "Go on" ${one} pictures, not ${many}`); await pick(0); if (!(await p.locator('#yes').isVisible())) bad.push('after "Go on" and a picture there is no "Yes, start"'); }
       if (p.errors.length) bad.push(p.errors.join(' ')); }].map(f => f())); return [!bad.length, bad.join('; ') || 'each Back goes one page back, over the question too, and "Go on" goes forward again without analyzing'];
   } },
-  74: { says: '">>" also skips the talking, before the moves start', test: async ({ page }) => {      // on each page that talks ">>" is there; a tap skips this talk only: a page of words is at its end at once, with its text; a row after the talk is not played fast (from the 3x3 app's test 73)
-    const wrong = [], counts = await Promise.all(['learn', 'quick'].map(async way => {
-      const p = await page('', devices['iPhone 13'], 1); await ready(p, 5); await p.click(`[data-way=${way}]`); let words = 0, rows = 0, last = '';
-      const now = () => p.evaluate(() => { const v = id => { const e = document.getElementById(id); return e.offsetParent !== null && !e.disabled; }; return { next: v('next'), fast: v('fast'), row: document.getElementById('title').className === 'big' && document.querySelectorAll('#title span').length > 1, title: document.getElementById('title').textContent.trim(), rush: document.getElementById('fast').getAttribute('aria-pressed') === 'true', text: document.getElementById('subtitle').textContent.trim() }; });
-      const till = async (ok, ms) => { const t0 = Date.now(); let s = await now(); while (!ok(s) && Date.now() - t0 < ms) { await p.waitForTimeout(60); s = await now(); } return ok(s) ? s : null; };
-      for (let k = 0, t1 = Date.now(); k < 45 && (rows < 2 || words < 6) && wrong.length < 4 && Date.now() - t1 < 70000; k++) {
-        for (let j = 0; j < 20 && last && (await now()).title === last; j++) await next(p); last = '';      // the rest of a row that has begun: there a tap plays it fast, as in #35
-        for (let j = 0; words >= 6 && j < 80 && !(await now()).row; j++) await next(p);      // enough words: quickly on to a row
-        const s = await till(s => s.fast || s.next, 1500), name = `${way}, page ${k + 1} ("${(await now()).title.slice(0, 24)}")`;
-        if (!s) { wrong.push(`${name}: it talks, and there is no ">>"`); await till(s => s.next, 45000); }
-        else if (s.fast) {
-          await p.click('#fast'); await p.waitForTimeout(120); const a = await now();
-          if (s.row) { rows++; last = s.title; if (a.rush) wrong.push(`${name}: the row of moves is played fast too, not only the talk skipped`); }
-          else {      // Next is on, or the page went on by itself: some pages do; a page with several sentences may need a tap for each
-            words++; const from = (await kept(p)).at; let over = false; for (const t0 = Date.now(); Date.now() - t0 < 7000 && !over;) { const b = await now(); if ((await kept(p)).at !== from) { over = true; break; } if (b.next) { over = true; if (!b.text) wrong.push(`${name}: the text of the skipped talk is gone`); } else { if (b.fast) await p.click('#fast', { timeout: 300 }).catch(() => 0); await p.waitForTimeout(100); } }
-            if (!over) wrong.push(`${name}: after the taps the page is not over within 7 seconds`); else if ((await kept(p)).at !== from) continue; }
-          await till(s => s.next, 40000);
-        }
-        if ((await now()).next) await p.click('#next'); else break;
-      }
-      wrong.push(...p.errors); if (!words || !rows) wrong.push(`${way}: only ${words} pages of words and ${rows} rows seen`); return `${way}: ${words} pages of words, ${rows} rows`;
-    }));
-    return [!wrong.length, wrong.slice(0, 4).join('; ') || `each talk is skipped by one tap; ${counts.join('; ')}`];
-  } },
+  74: { says: '">>" also skips the talking, before the moves start', test: async () => ran('fast.cjs', 'quick') },      // replaced by #84: ">>" runs to the start of the next sub-step
   68: { says: 'step 6c, the orange outline is on a wrong square before U', test: async () => ran('words6.mjs') },      // each sentence and outline of step 6 against the colours of the cube
   76: { says: '"Scramble a cube", as in the 3x3 app', test: async () => ran('scramble_model.cjs', '6', ...(address ? [address] : [])) },      // the moves read from the page, done with the guide's model
   77: { says: 'say why a cube cannot be solved', test: async ({ page }) => {      // photos of a twisted corner, a flipped edge, and a square read wrong: the first two are named with what to do, the last is not
@@ -361,6 +322,11 @@ const TESTS = {
       return p.evaluate(() => [...document.querySelectorAll('[role=alert], #check p')].map(e => (e.getBoundingClientRect().height ? e.textContent.trim() : '')).join(' ').trim()); }));
     const ok = [/one corner is twisted/.test(said[0]) && /twist one corner/i.test(said[0]), /edge middle is flipped/.test(said[1]) && /turned round/.test(said[1]), !/is twisted|is flipped/.test(said[2])];
     return [ok.every(Boolean), ok.every(Boolean) ? 'a twisted corner and a flipped edge are named, with what to do; a wrong square is not called one' : ['a twisted corner', 'a flipped edge', 'a square read wrong'].map((n, i) => (ok[i] ? '' : `${n}: "${said[i].slice(0, 160)}"`)).filter(Boolean).join('; ')];
+  } },
+  78: { says: 'the drawn cube as in the realistic pictures, with floating hidden faces', test: async ({ page }) => {      // drawn with WebGL; and a phone without it still sees a cube
+    const look = async without => { const p = await page('', devices['iPhone 13'], 1); await p.addInitScript(no => { const get = HTMLCanvasElement.prototype.getContext; window.gl = 0; HTMLCanvasElement.prototype.getContext = function (kind, ...more) { if (/webgl/.test(kind)) { if (no) return null; window.gl++; } return get.call(this, kind, ...more); }; }, without); await p.reload(); await ready(p, 3); await p.waitForTimeout(1500);
+      return { ...(await p.evaluate(() => { const c = document.getElementById('cube'), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let n = 0; for (let i = 0; i < d.length; i += 4) if (d[i + 3] > 200 && Math.max(d[i], d[i + 1], d[i + 2]) - Math.min(d[i], d[i + 1], d[i + 2]) > 90) n++; return { part: n / (d.length / 4), gl: window.gl }; })), errors: p.errors }; }, [real, flat] = await Promise.all([look(false), look(true)]);
+    const bad = [!real.gl && 'it is not drawn with WebGL', real.part < .1 && 'no cube is seen', flat.part < .1 && 'without WebGL no cube is seen', ...real.errors, ...flat.errors].filter(Boolean); return [!bad.length, bad.join('; ') || 'the realistic cube is there, and a flat one where a phone has no WebGL'];
   } },
   80: { says: 'step 5 begins with what is left of the 3x3, lit up, and its titles say "3x3"', test: async ({ page }) => {      // the first layer lit and called done, then what is left, each lit while it is named; every part of step 5 has "3x3" in its title, on one line
     const bad = [], told = await Promise.all([['learn', 390], ['quick', 390], ['learn', 320]].map(async ([way, width]) => {
@@ -377,6 +343,22 @@ const TESTS = {
       if (way === 'learn' && !/first layer is done/i.test(says)) bad.push(`${name}: it doesn't say that the first layer is done`); for (const x of ['second layer', 'cross', 'corners']) if (!says.includes(x)) bad.push(`${name}: it doesn't name the ${x}`);
       if (new Set(open.map(o => o[1])).size < 3) bad.push(`${name}: always the same squares are lit`); for (const x of ['second layer', 'white cross', 'side colours', 'corner places', 'turn the corners']) if (!l.some(w => /^Step 5, 3.3: /.test(w) && w.includes(x))) bad.push(`${name}: no title "Step 5, 3x3: ${x}"`);
       return says; })); return [!bad.length, [...new Set(bad)].slice(0, 5).join('; ') || told[0]];
+  } },
+  84: { says: '">>" runs fast to the start of the next sub-step', test: async ({ page }) => {      // the sub-steps of all ready cubes, and both buttons are there from the first moment. Its taps in the browser: tests 35 and 74 (fast.cjs)
+    const p = await page('', devices['iPhone 13'], 1); await ready(p, 5); const both = await p.evaluate(() => ['next', 'fast'].every(i => { const e = document.getElementById(i); return e && e.checkVisibility(); }) && !document.getElementById('fast').disabled); if (!both) return [false, 'Next and >> are not two buttons']; return ran('substeps.mjs');
+  } },
+  86: { says: 'step 6b, say that it has two parts, and what the turn y does', test: async ({ page }) => {      // in every ready cube, both ways: part 1 is said, and at the y that part 2 begins and where its edges are now. (After part 1 all can be home: then there is no y)
+    const p = await page(), r = await p.evaluate(async () => { const load = f => import(new URL('src/' + f, location.href.split(/[?#]/)[0]).href), { ready } = await load('bank.js'), { script } = await load('guide.js'), { readPage, readLater } = await load('page.js'), text = async f => (await fetch('../../guides/' + f)).text(), html = await text('bandaged-5x5/index.html'), later = readLater(html, JSON.parse(await text('bandaged-5x5/algs.json')), await text('beginner-3x3/index.html')), { cases } = readPage(html), bank = await (await fetch('cubes.json')).json(), out = { cubes: 0, y: 0, bad: [] };
+      for (const c of bank) for (const way of ['learn', 'quick']) { let s; try { s = script(ready(c), cases, way, 'bank', later); } catch { continue; } const w = s.filter(x => x.place && x.place.stage === 'white'); if (!w.length) continue; out.cubes++; const says = x => x.acts.map(a => (typeof a === 'string' ? a : a.say || '')).join(' ');
+        const ys = w.filter(x => x.turn.join() === 'y'); out.y += ys.length; if (!w.some(x => /Part 1/.test(says(x)))) out.bad.push(`${c.name}, ${way}: no "Part 1"`); if (ys.some(x => !/Part 2.*front/.test(says(x)))) out.bad.push(`${c.name}, ${way}: a y, and not said that part 2 begins or where the edges are now`); }
+      return out; }); return [r.cubes > 0 && r.y > 0 && !r.bad.length, `${r.cubes} times step 6b, ${r.y} turns y; ${r.bad.slice(0, 3).join('; ') || 'always says which part it is'}`];
+  } },
+  85: { says: 'step 4, "never F2" is too long for small phones, the cube moves', test: async () => ran('heights.cjs') },      // every sentence of the app on four screens: the cube stays where it is
+  87: { says: 'on the smallest phones the buttons at the bottom look half faded', test: async ({ page }) => {      // nothing with a colour of its own lies over the bar: the soft edges of the list either end above it or are in a lower layer
+    const bad = [], sizes = [[320, 568], [360, 640], [375, 667], [390, 844]]; await Promise.all(sizes.map(async ([width, height]) => {
+      const p = await page('', { ...devices['iPhone 13'], viewport: { width, height } }, 1), nr = await p.evaluate(async () => (await (await fetch('cubes.json')).json()).findIndex(c => c.name === 'Step 4: all seven cases')); await ready(p, nr);
+      for (let k = 0; k < 14; k++) { const over = await p.evaluate(() => { const bar = document.getElementById('bar'), box = document.getElementById('listbox'), e = getComputedStyle(box, '::after'), z = x => +x.zIndex || 0; return +e.opacity > 0 && box.getBoundingClientRect().bottom > bar.getBoundingClientRect().top + 1 && z(getComputedStyle(bar)) <= z(e); }); if (over) { bad.push(`${width} x ${height}, page ${k}`); break; } await next(p); }
+    })); return [!bad.length, bad.length ? `the soft edge of the list lies over the buttons: ${bad.join('; ')}` : `the buttons have their full colour on ${sizes.map(x => x.join(' x ')).join(', ')}`];
   } },
   81: { says: 'step 5 exactly as in the 3x3 app: outlines, arrows', test: async () => {      // the same cubes in both apps, from the files here (not from the site)
     return ran('like3.mjs', '3');
@@ -432,10 +414,10 @@ const ran = (f, ...more) => new Promise((r, no) => require('child_process').exec
   for (const [n, [is, what]] of Object.entries(result)) console.log(`${is ? 'FIXED' : 'OPEN '}  ${n}. ${TESTS[n].says}: ${what}`);
   if (github) {
     const all = api(`issues?state=all&creator=${BOAZ}&per_page=100`).filter(i => !i.pull_request), has = (i, l) => i.labels.some(x => x.name === l), wrong = t => { bad++; console.log(t); };
-    for (const { number: n, title, state, labels, comments, ...i } of all.filter(i => has(i, TOPIC) || i.title.startsWith(TOPIC + ':'))) {
+    for (const { number: n, title, state, labels, comments, ...i } of all.filter(i => has(i, LABEL) || i.title.startsWith(TOPIC + ':'))) {
       const t = TESTS[n], done = state === 'closed' || labels.some(l => l.name === LIVE), said = comments ? api(`issues/${n}/comments?per_page=100`).filter(c => c.user.login === BOAZ).pop() : null;
       if (part > 1 && !result[n]) continue;
-      if (!labels.some(l => l.name === TOPIC) || !title.startsWith(TOPIC + ':')) console.log(`NO TOPIC  #${n} ${title}: the title starts with "${TOPIC}:", and the label has the same name`);
+      if (!labels.some(l => l.name === LABEL) || !title.startsWith(TOPIC + ':')) console.log(`NO TOPIC  #${n} ${title}: the title starts with "${TOPIC}:", and the label is "${LABEL}"`);
       if (said && state === 'open' && !/Generated by \[Claude Code\]/.test(said.body)) console.log(`READ  #${n}: Boaz wrote last: ${said.body.replace(/\s+/g, ' ').slice(0, 200)}`);
       if (!t) { if (i.state_reason !== 'not_planned') wrong(`NO TEST  #${n} ${title}`); continue; } if (!result[n]) continue;
       if (title !== `${TOPIC}: ${t.says}`) wrong(`CHANGED  #${n} ${title}: does its test still fit?`);

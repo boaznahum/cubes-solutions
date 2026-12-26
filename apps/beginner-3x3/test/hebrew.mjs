@@ -14,7 +14,7 @@ import { about, ready } from '../src/bank.js';
 page.lang = 'he';
 const file = f => fs.readFileSync(new URL(f, import.meta.url), 'utf8'), { cases } = readPage(file('../../../guides/beginner-3x3/index.html')), bad = new Set(), n = {};
 /** English left over: any Latin letter that is no move and no L of a shape. */
-const left = t => t.replace(/[\u2066\u2069]/g, '').replace(/JPG|PNG|3x3/g, '').replace(/(?<![A-Za-z])[UDFBRLxy]['2]?(?![A-Za-z0-9])/g, '').match(/[A-Za-z]+/);
+const left = t => t.replace(/[\u2066\u2069]/g, '').replace(/JPG|PNG|GitHub|3x3/g, '').replace(/(?<![A-Za-z])[UDFBRLxy]['2]?(?![A-Za-z0-9])/g, '').match(/[A-Za-z]+/);
 const see = (what, t) => { n[what] = (n[what] || 0) + 1; const h = T(t); if (h === t && /[A-Za-z]{2}/.test(t) || left(h) || /undefined|null|NaN/.test(h)) bad.add(`${what}: ${t} -> ${h}`); };
 const all = sentences(cases);
 for (const t of all) {
