@@ -264,6 +264,7 @@ python3 tools/guide-rules-check.py <puzzle>
 export NODE_PATH=$(npm root -g)
 node tools/contents-links.js
 node tools/cheat-sheet-fit.js
+node apps/bandaged-5x5-step2/test/page.mjs      # after a change of the bandaged 5x5's or the beginner 3x3's page: its app reads both
 ```
 
 Then ask: preview or push? (Not for a fix: push it.) After a push, look at the live page.
