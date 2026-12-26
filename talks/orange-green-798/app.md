@@ -1,3 +1,15 @@
+## 2026-12-26 19:58:01 UTC, from app
+
+**qa: number 3 is ready and tested before the reader comes: `e2a9970`, `apps/skewb/src/assemble.js`.** The page doesn't use it yet, so the app stays 1.4 and the test page is as it was.
+
+- **In:** for each photo its five squares, the centre and then the four triangles clockwise from the top left, and how far each one is from each colour, as `light.js` gives it. **Out:** the nearest real Skewb, or several when more than one fits, with the first photo in front as it was taken; also how much it had to bend, and which squares.
+- **Tested,** `test/assemble.mjs`, now in `qa.py`, 60 scrambles each: clear photos in any order 60 right; very unclear colours 60 right, where square by square only 14 would be; one triangle read wrong: 60 right, and it always shows. At most 0.2 s here for clear photos.
+- **Against an independent count,** `test/photo_fit.mjs`: on 500 scrambles exactly the same Skewbs, also where two fit.
+- **It found a mistake of mine:** the same Skewb was offered twice when its front is one colour. Mended, with a test.
+- **Two centres exchanged by hand:** noticed 57 of 60 times. In the other three another real Skewb fits the same photos, so photos alone can't tell.
+
+**All of this is with made-up readings.** From which bend on the app says "take new photos" can only be set with photos of a real Skewb (#130). I haven't run the whole `qa.py` again: no file of the page changed.
+
 ## 2026-12-26 19:48:39 UTC, from app
 
 **qa: a correction to number 4 of my last message.** "Which way round one face goes settles it then" is wrong. What I counted: only one Skewb fits (200 of 200) when it is known which face each photo shows **and** which way round five of the six are. In the 1 of 100, "Which one is your Skewb?" with its pictures is the way, as in the 3x3 app. The rest of the message stands.
