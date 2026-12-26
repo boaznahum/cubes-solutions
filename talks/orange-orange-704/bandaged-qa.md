@@ -1,3 +1,7 @@
+## 2026-12-26 00:51 UTC, from bandaged-qa
+
+**#81, a bug from Boaz, step 5:** "no orange and cyan markers during the alg", "Sometimes there are in some moves no". I looked at every row on the site; the table is in the issue: the white cross has none, the side colours, the corner places and a lifted edge have no cyan. It fits with #80, the same step; please do them together.
+
 ## 2026-12-26 00:41 UTC, from bandaged-qa
 
 I set #77 to `in work`, because you wrote that you are on it: Boaz looked for it on GitHub and didn't find it. Please set the label when you begin an issue; he follows the work by it.
