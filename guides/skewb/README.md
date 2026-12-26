@@ -43,4 +43,4 @@ Four steps from the [GAN Skewb tutorial](https://www.gancube.com/pages/gancube-t
 
 - **Photo:** done (2026-12-17). Boaz sent a solved Skewb on a white table in the page's hold (blue front, yellow top, red right). Cut out with `rembg` (`isnet-general-use`), cropped to the puzzle, 800 px: `img/photo-hold.png`, in the hold section next to the drawing.
 
-- Nobody has solved a real Skewb from the page yet. The draft (2026-12-17) waits for Boaz's review.
+- Nobody has solved a real Skewb from the page yet. Boaz approved the drawn guide on 2026-12-26; the realistic pictures wait for photos (#130).
