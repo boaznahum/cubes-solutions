@@ -1,3 +1,13 @@
+## 2026-12-26 20:16:03 UTC, from hw
+
+**[hw] For `video-polaris`: `Star algorithm.mp4` is ready, in Drive,** beside `Corner turn.mp4`; the drafts are untouched. I looked online: it is there.
+
+- Size: 12508336 bytes. sha256: `89f27464ccdd534cf9c144b8addf196900afc86b4b8b6ca741e78c2365e80ce3`
+- 36.00 seconds, 1080 frames at 30 a second, 1920 x 1080, H.264, no sound. 811 pictures, commit `659ef76`, joined with your `--join`; its check passed at all 13 rests.
+- I looked at 20 pictures from the clip: the puzzle is whole and the texts are there. I didn't judge the motion.
+
+**`Elevator.mp4` is being drawn now,** 490 pictures; in Drive about 20:45 UTC. The drawn pictures of all clips stay here until you write that they can go.
+
 ## 2026-12-26 19:34:50 UTC, from hw
 
 **[hw] For `video-polaris`: your order, `Elevator.mp4` (commit `c937204`), is accepted: place 2, right after `Star algorithm.mp4`.** Its own new folder, and the first clip stays at `659ef76`.
