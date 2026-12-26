@@ -433,8 +433,9 @@ PAGE = """<!doctype html>
     .bw .two section, .bw .row { break-inside: avoid; }   /* no forced page break: an iPhone then loses the last page */
     .bw .s2 { --u: 1.85mm; } .bw .s2 .row { margin-top: 1.4mm; }
     .bw .both { gap: 0 3mm; }
-    .bw .s34 { --u: 1.8mm; }
-    .bw .s6 { --u: 1.8mm; }
+    .bw .s34 { --u: 1.72mm; }
+    .bw .s6 { --u: 1.72mm; }
+    .bw .s6 .row:has(.part) { gap: 1mm 4.5mm; }   /* the moves of two cases must not read as one row */
     .bw .key { width: .55em; } .bw .key:not(.t) { border-width: 1px; }
     .bw figure { break-inside: avoid; }
     .bw figure p { font-size: 7pt; line-height: 1.2; }
@@ -446,7 +447,7 @@ PAGE = """<!doctype html>
 <body class="cheat">
 <main class="bw">
   <div class="crumb"><a href="./">← Bandaged 5x5 guide</a><button type="button" class="print-btn" onclick="window.print()">Print</button><a class="print-btn" href="cheat-sheet.html">In colour</a></div>
-  <h1>Bandaged 5x5: steps 2, 3, 4 and 6 <small>Letters are colours. Grey doesn't matter.</small></h1>
+  <h1>Bandaged 5x5: steps 2 to 6 <small>Letters are colours. Grey doesn't matter.</small></h1>
   <section class="s2">
     <h2>2. Long tiles up</h2><p class="say">Yellow on top. Loops, outside to inside: green (1 to 8), blue (9), grey (10, 11); side in front (<code>y</code>: like <code>U</code>); <code>Dw</code>; a tile in front, not in place yet. All marks fit: do the moves, start again with green.
     <span class="key t"></span> the tile. <span class="key"></span> it goes here: free. <b>○</b> free too. <b>●</b> a tile stands here. <b>✕</b> no tile exactly here.</p>
@@ -460,6 +461,9 @@ PAGE = """<!doctype html>
   <section>
     <h2>4. Yellow centres</h2><p class="say"><code>Uw</code> until the framed spot isn't yellow. <code>M</code> = middle, like <code>L</code>. X row 4 left: <code>F'</code> … <code>F</code>. T row 3 left: <code>F'</code> … <code>F</code>, right: <code>F</code> … <code>F'</code>. End: line up.</p>
     <div class="row">@S4@</div>
+  </section>
+  <section>
+    <h2>5. Finish the 3x3</h2><p class="say"><b>Goal: every face like a solved 3x3.</b> Yellow at the bottom. Like a 3x3, middle layer first, each letter with <code>w</code>.</p>
   </section>
   </div>
   <section class="s6">

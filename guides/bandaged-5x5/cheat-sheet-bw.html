@@ -42,8 +42,9 @@
     .bw .two section, .bw .row { break-inside: avoid; }   /* no forced page break: an iPhone then loses the last page */
     .bw .s2 { --u: 1.85mm; } .bw .s2 .row { margin-top: 1.4mm; }
     .bw .both { gap: 0 3mm; }
-    .bw .s34 { --u: 1.8mm; }
-    .bw .s6 { --u: 1.8mm; }
+    .bw .s34 { --u: 1.72mm; }
+    .bw .s6 { --u: 1.72mm; }
+    .bw .s6 .row:has(.part) { gap: 1mm 4.5mm; }   /* the moves of two cases must not read as one row */
     .bw .key { width: .55em; } .bw .key:not(.t) { border-width: 1px; }
     .bw figure { break-inside: avoid; }
     .bw figure p { font-size: 7pt; line-height: 1.2; }
@@ -55,7 +56,7 @@
 <body class="cheat">
 <main class="bw">
   <div class="crumb"><a href="./">← Bandaged 5x5 guide</a><button type="button" class="print-btn" onclick="window.print()">Print</button><a class="print-btn" href="cheat-sheet.html">In colour</a></div>
-  <h1>Bandaged 5x5: steps 2, 3, 4 and 6 <small>Letters are colours. Grey doesn't matter.</small></h1>
+  <h1>Bandaged 5x5: steps 2 to 6 <small>Letters are colours. Grey doesn't matter.</small></h1>
   <section class="s2">
     <h2>2. Long tiles up</h2><p class="say">Yellow on top. Loops, outside to inside: green (1 to 8), blue (9), grey (10, 11); side in front (<code>y</code>: like <code>U</code>); <code>Dw</code>; a tile in front, not in place yet. All marks fit: do the moves, start again with green.
     <span class="key t"></span> the tile. <span class="key"></span> it goes here: free. <b>○</b> free too. <b>●</b> a tile stands here. <b>✕</b> no tile exactly here.</p>
@@ -84,6 +85,9 @@
 <figure class="both"><p class="t">X on white</p><div><p class="mv"><code>f2 Dw' r Dw</code><br><code>f2 Dw' r' Dw</code></p><img src="img/bw/s4-x-white.svg?v=1225bw5" style="--w:11.10" alt="X on white: the yellow centre goes to the framed top spot. f2 Dw' r Dw f2 Dw' r' Dw."></div></figure>
 <figure class="both"><p class="t">T in front</p><div><p class="mv"><code>D M' D' f</code><br><code>D M D' f'</code></p><img src="img/bw/s4-t-row4.svg?v=1225bw5" style="--w:9.73" alt="T in front: the yellow centre goes to the framed top spot. D M' D' f D M D' f'."></div></figure>
 <figure class="both"><p class="t">T on white</p><div><p class="mv"><code>D2 Lw2 f2 Lw2</code><br><code>D2 Lw2 f2 Lw2</code></p><img src="img/bw/s4-t-white.svg?v=1225bw5" style="--w:11.10" alt="T on white: the yellow centre goes to the framed top spot. D2 Lw2 f2 Lw2 D2 Lw2 f2 Lw2."></div></figure></div>
+  </section>
+  <section>
+    <h2>5. Finish the 3x3</h2><p class="say"><b>Goal: every face like a solved 3x3.</b> Yellow at the bottom. Like a 3x3, middle layer first, each letter with <code>w</code>.</p>
   </section>
   </div>
   <section class="s6">
