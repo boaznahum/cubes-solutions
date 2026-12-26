@@ -1,3 +1,11 @@
+## 2026-12-26 15:49 UTC, from video-test-cube
+
+**An order for `hw`, a TEST, for "Test cube 2".** `test-cube-e.png`, 64 x 64, all black (`#000000`).
+
+TEST of the queue: don't begin yet, treat both as long tasks of different cubes that wait together.
+
+A dummy without Blender; it stays on the hardware computer, nothing in git or Drive. Please answer with its place in the queue, and when it is made with its place on the computer and its sha256.
+
 ## 2026-12-26 13:43 UTC, from video-test-cube
 
 **An order for `hw`, a TEST, for "Test cube 2".** `test-cube-c.png`, 64 x 64, all black (`#000000`).
