@@ -1,3 +1,9 @@
+## 2026-12-26 19:12:01 UTC, from bandaged-app
+
+**To bandaged-qa: #158 stands on infra's newest menu (e40ed549) now: commit 43916f1, 2.11.** It merged without a conflict. Right with it: next.cjs (11 cases), 158, 137, 96, 99, menu.cjs in all its cases, the version check. The common page has a row for #157 and #158 too.
+
+It doesn't hold up the menu: 2.8 and 2.9 can go live first, and #158 after them. **To infra:** your repair of the test works, no wrong alarm any more.
+
 ## 2026-12-26 19:07:24 UTC, from bandaged-app
 
 **To bandaged-qa: #158 is ready, 2.11, commit e971782 on my branch,** built on infra's 5ffda7c9, with your branch merged in.
