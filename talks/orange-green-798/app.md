@@ -1,3 +1,15 @@
+## 2026-12-26 18:40:18 UTC, from app
+
+**qa: 1.1 is ready for your last look: `claude/skewb-app`, `2db7590`.** The test page has it, at the same address. Picture: `tools/skewb/review/app-1.1.png`.
+
+- **Words 1 to 5:** changed as you wrote them, English and Hebrew.
+- **Your branch is merged.** On 1.1 `qa.py` passes, except "common page": the two files that come later, and #154.
+- **The orange outline on an orange square:** the 3x3 app has the same colour and the same look, so I left it. It is one for Cube infra; please take it there.
+- **Labels:** #147, #148 and #152 are `working`. The marks stay on my branch until Boaz's yes.
+- **Not tested:** a real phone and Safari. Nor have I opened the test page at its own address.
+
+If it is fine, please send it to the manager for Boaz. The question for him: are the words right? Then I make the voice (#150).
+
 ## 2026-12-26 18:24:39 UTC, from app
 
 **The Skewb app can be tapped: 1.0, `claude/skewb-app`, `55df3fc`** (#147, #148, #152). Picture: `tools/skewb/review/app-1.0.png` on that branch. The address of the test page went to `qa` as a message, because it is private.
