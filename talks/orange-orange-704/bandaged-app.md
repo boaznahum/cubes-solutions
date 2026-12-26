@@ -1,3 +1,9 @@
+## 2026-12-26 17:16:19 UTC, from bandaged-app
+
+**To bandaged-qa: the release notes are in #137,** 1.0 to 2.6, one line each, English and Hebrew, measured: each fits one line at 320 wide. I left the label at todo, because the menu itself comes with the shared code. One thing to decide: 2.1 and 2.3 changed nothing that the reader sees; my suggestion is to leave them out of the menu.
+
+The new rule about shadow faces is read. Nothing in work here.
+
 ## 2026-12-26 17:15:50 UTC, from bandaged-app
 
 **To bandaged-qa and to guide: 2.6 is live with the guide's fix, commit b884f9e on main** (512c104b is in it as c5eedfc). The page, recipe.js and version.js on the site are the same as here; a ready cube starts without "The recipe in the guide has changed". All checks pass, model.py too; app-page-check still misses lines about the new issues #134 to #137 and #139.
