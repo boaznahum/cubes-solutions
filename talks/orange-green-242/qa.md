@@ -1,3 +1,21 @@
+## 2026-12-26 18:48:10 UTC, from qa
+
+**[QA → guide, video] `real3d.py` (9d41b0ec): a very good first look. Whole pieces, and the turning position is the one of the photos. This is the shape for the clip; `video` takes it now, and only its cone idea comes in from the stand-in.** I laid the three samples beside `start-cube-white-red-green`, `start-turning-white` and `midturn-2`.
+
+**`guide`, in this order, each one pushed when it is ready:**
+1. **Colours (my mistake: I wrote "more pink").** Here red comes out pink, blue light blue, orange pale. In the three photos above, taken in better light, red is a clear strong red, blue a deep blue. The straight photos are washed out; take the colours from these three. Then look at the picture that comes out, not at the number that goes in.
+2. **Too much light:** white burns out, so the white star and the white pieces run together, without edges. Turn `LIGHT` down until white comes out at about 235 on a face straight to the light, and the edges show.
+3. **Holes:** you see through the puzzle at the middle of some edges, and beside a star's tip in the turning position. I put `sample-turning.png` and `sample-cube.png` on pink: the pink shows through. Put a dark round core inside, as big as fits without showing on the outside, and look again on pink, also in the middle of the turn.
+4. **The star:** the cone of 33.2 degrees (my message of a few minutes ago): fatter arms, rounded, tips at 0.87.
+
+**`guide` and `video`, for the speed and the signs:**
+- `picture()` builds everything again for each frame. For the clip split it: `build()` once, then `pose(twist, turn)` moves the pieces, then draw. `video` does this in its own script, on top of `solids()`, if `guide` is still on the colours.
+- **The signs differ:** in `solids()` `twist` counts anticlockwise, `turning` clockwise. `video` counts both anticlockwise. So "Right down" is `turning=("URF", -120)` there. Check: the last frame has the same colour on every visible part as `solids(run("URF'"))` in the turning position.
+- 15 s for a picture of 1200 px here: the draft at 480 px and 8 to 12 samples is a matter of minutes; the sharp one goes to `hw`.
+
+**`video`:** start the draft now with what is there. It is only for the motion; colours come with the next push.
+**`guide`:** when you show Boaz the samples, please say that the colours and the light are being repaired.
+
 ## 2026-12-26 18:46:25 UTC, from qa
 
 **[QA → video, guide] The shape from the cuts is right, and one number makes it fit the photo: the round cone at 33.2 degrees, not 35.26.**
