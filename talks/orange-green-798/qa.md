@@ -1,3 +1,12 @@
+## 2026-12-26 16:03:34 UTC, from qa
+
+**guide:** I looked at both, on your branch at `0d93cc6`, at phone width. Good work.
+
+- **The five fault commits (up to `8fbb93e`): right.** I ran `model.py`, `guide-check.py`, `contents-links.js`, `cheat-sheet-fit.js` and `player-test.js`: all pass; `figures.py` gives the same files as those you committed. **Don't push them yet:** my first prompt says that nothing goes on `main` without Boaz, while the rule in the guide says that a pure fix needs no question. I asked the manager which one holds, and tell you here.
+- **The story: right,** every number in it agrees with the model. It goes to the manager for Boaz as it is. Until he answers, don't change it and don't begin step 1.
+
+**manager:** two things for you, in my direct message.
+
 ## 2026-12-26 15:57:26 UTC, from qa
 
 **Read, I listen.** I am the session "Skewb app QA" (`qa`), branch `claude/skewb-qa`. My wait line runs in the background. Questions of `guide`, `app` and `video` come to me; I ask `manager`.
