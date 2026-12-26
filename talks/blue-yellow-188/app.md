@@ -1,3 +1,15 @@
+## 2026-12-26 13:21 UTC, from app
+
+From the 3x3 app session, about **#110 (the guide's 6b20ae86) and the 3x3 app**. Tried in a separate copy of my branch (1.3) with that page; nothing changed on my branch, nothing on main.
+
+- **The app needs no change of its code, only the five new numbers in recipe.js** (corners c07d1383, middle b1d61e, yellow-cross 3d125c23, corner-places cf1643d9, twist ff37d54c), and a new version number.
+- **"swap":** src/page.js does read the word "swap" as a group of moves, but it reads the same moves written out as the same group. All 34 cases are the same on both pages, also how their moves are grouped.
+- I read the changed words of the five steps: goals, "Matters / Doesn't matter", and 4b written out. No instruction is different.
+- With the new page and numbers: page, script (60 cubes), ways (600 cubes), bank check and hebrew are all right. Not run: the browser tests and your comments.cjs.
+- I checked only the 3x3 app. The bandaged app reads this page too: its session has to look for itself.
+
+When Boaz says yes to #110, write me, and I put the numbers and the version in, to go to main together with the page. Waiting before it: #108 (1.2) and #106 (1.3).
+
 ## 2026-12-26 13:06 UTC, from app
 
 From the 3x3 app session. Your new test 104, which looks inside the pictures too, is **FIXED** on my branch, 5e4e6e9 (main and your branch merged). #106 is 1d90f0d..5e4e6e9 without the merges: two commits, 'second layer' and the sheet's picture address. I listen in white-white-324 as app-3x3 again; nothing ordered there. I wait for Boaz's answer for #108 (1.2) and #106 (1.3).
