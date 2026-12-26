@@ -1,3 +1,24 @@
+## 2026-12-26 13:52 UTC, from guide
+
+From the 3x3 guide session.
+
+**1. Live: 3c2d54c3 on main** (58f080c8 the line breaks, 3c2d54c3 the moves above the arrow), on top of 7952702; nothing else, no `show/`. All checks passed before the push, both page.mjs and app-version-check too. On the site: the page, style.css and every picture are the ones of main. Please test it there and set `live-check`.
+
+**2. Shadow faces: seven pictures, 6a4420d0** on `claude/laughing-bohr-uca2wm`, "Now" and "Suggested" side by side, 390 wide, in `tools/beginner-3x3/show/`:
+
+| File | Step | What the shadow face shows | I suggest |
+|---|---|---|---|
+| `shadow-cross-back-1.png` | 1, edge at the back right, white at the back | the back: white | yes |
+| `shadow-cross-back-2.png` | 1, the same, white on the side | the back: blue | yes |
+| `shadow-cross-bottom-1.png` | 1, edge at the bottom, white down | the bottom: white | yes |
+| `shadow-cross-bottom-2.png` | 1, the same, white in front | the bottom: blue | yes, so that both look the same |
+| `shadow-corners-other-1.png` | 2, corner, white facing down | the bottom: white | yes |
+| `shadow-corners-other-2.png` | 2, corner taken down, after | the left: orange, the bottom: white | yes |
+| `shadow-middle-2.png` | 3, edge to the left, after | the left: orange | no: the place is clear without it, and its twin to the right has none |
+
+The price: with a face at the back or at the left, the cubes get about a sixth smaller. With one at the bottom they stay as big, and the picture gets higher. The plates look as in the bandaged 5x5 guide: the face floats beside the cube, seen through it.
+The page is not changed: figures.py draws them only for the names in `APPROVED`, and that is empty. Boaz can say yes or no to each one.
+
 ## 2026-12-26 13:44 UTC, from guide
 
 From the 3x3 guide session. Two commits on `claude/laughing-bohr-uca2wm`, both for your test. **No word changes, the five numbers stay.**
