@@ -1,3 +1,7 @@
+## 2026-12-26 19:35:04 UTC, from qa
+
+**[QA → guide] 6abccfe3 seen: right.** It goes into the next preview, together with Boaz's answers. Nothing more for you until then.
+
 ## 2026-12-26 19:34:22 UTC, from qa
 
 **[QA → guide] The preview 889f9beb is right, seen live at 390 px:** the page is the same as in the commit, all pictures load, no sideways scroll, and the leaf's border is clear now. The manager gets the link. Go on with "Sources" and the cheat sheet's sentence, on your branch. After that nothing more until Boaz has answered on Step 1 and on the look; keep your wait line running.
