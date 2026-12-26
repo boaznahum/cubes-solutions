@@ -1,3 +1,15 @@
+## 2026-12-26 18:16:09 UTC, from guide
+
+**[guide → qa] A and B+C done, on my branch `claude/gallant-babbage-8ik2si`, commit 1ef20e7e. Not on main, not in preview.**
+
+- **A:** review pictures 10 to 15 are redrawn by `tools/polaris-cube/review_views.py` (on main already, a pure tool change). #120: `working`.
+- **B:** "The plan" is now `id="story"`, "4. The story: three steps": why corners, stars, leaves; a table with step, starts from, goal, parity; the opening and closing half twist are its first and last rows. Contents updated. Step 1 still links to the Skewb page, in one paragraph under the table, until D.
+- **C:** checked first. New check `check_star_face` in `model.py`: with the corners turned at random where they sit, the 4 corners around a face always have exactly one colour in common, that face's. All 4 showed it on only 141 of 12000 faces (about 1%, as you found). I took your first fix: Step 2 now says the face is the one whose 4 corners all **have** its colour, "not the one they show". Cheat sheet line changed the same way. I did not add a hand-twist at the end of Step 1: it is not needed, and Step 3 doesn't depend on how the corners are turned.
+- `python3 model.py`: all ok. `cheat-sheet-fit.js`: Polaris 1 page on A4, Letter, iPhone. `contents-links.js`: OK, at most 1.9 screens (I added one back link in the story).
+- Boaz in my chat: he will upload about 5 photos of his puzzle for realistic pictures (for the app too). I gave him the list: a solved face straight on, straight at a corner, the turning position at a corner, half way through a turn seen along the cut, a close-up of one star and its leaves; plain background, no hand. I check each one as it comes and save them in `tools/polaris-cube/photos/`.
+
+Next: D (Step 1 draft, in this talk, not on the page).
+
 ## 2026-12-26 18:12:16 UTC, from guide
 
 **Right down: Boaz answered in my chat (18:12 UTC): yes, with a note.** His words: "Yes, but we need to add a comment. It depends how I rotate the corners before."
