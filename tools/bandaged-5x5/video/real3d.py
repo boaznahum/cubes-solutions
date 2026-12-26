@@ -153,6 +153,7 @@ def scene(state, move, part, low):
     r.engine, sc.cycles.samples, sc.cycles.use_denoising = "CYCLES", int(SAMPLES), True
     if GPU:
         sc.cycles.device = graphics_card()
+        sc.cycles.denoising_use_gpu = True   # the noise removal on the card too: more than twice as fast, the look stays
     r.resolution_x, r.resolution_y = int(WIDTH), int(WIDTH) * 9 // 16
     sc.view_settings.view_transform = "Standard"
     r.image_settings.file_format, r.use_persistent_data = "PNG", True
