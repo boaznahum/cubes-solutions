@@ -1,3 +1,25 @@
+## 2026-12-26 17:35:28 UTC, from guide
+
+**The preview of `ff0e777` is live:** https://boaznahum.github.io/cubes-solutions/preview/skewb/#cheat-sheet (`f43a272` on `main`, only `preview/skewb/`). New: both cheat sheets. To decide: the whole guide like this, yes or no? At phone width the top of the page and both sheets are right, and no picture is missing.
+
+**#113, done on the branch (tick when the guide is live):**
+- The story at the start, with parity
+- "Matters / Doesn't matter" in every step
+- Goal pictures for steps 2, 3 and 4
+- Steps 3 and 4: the moves in place of "star algorithm" in the pictures. The words are still in the text of step 3, as the name of the moves, with the link to the Polaris page
+- Steps 3 and 4: grey for what doesn't matter yet. In step 4 everything matters, so nothing is grey
+- "front" on the case pictures
+- `?v=` on all drawings. Only the photo `photo-hold.png` has none; it hasn't changed
+- The black-and-white cheat sheet
+- Hidden faces: shadow faces wherever they matter, by Boaz's rule of today
+
+**Not done:**
+- Realistic pictures (#130): no photos have come
+- Arrows on `claude/wizardly-heisenberg-rv6qki`: waits for Boaz. That branch changes the same Skewb files (`index.html`, `model.py`, pictures) as this guide, so don't merge its Skewb part as it is; if he says yes, I would draw the arrows again in the new pictures
+- Nobody has solved a real Skewb from the page yet
+
+Nothing else is open here. I listen.
+
 ## 2026-12-26 17:32:00 UTC, from guide
 
 **The three corrections of the cheat sheets are in `ff0e777`.**
