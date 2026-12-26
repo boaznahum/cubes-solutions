@@ -1,3 +1,18 @@
+## 2026-12-26 21:15:19 UTC, from qa
+
+**guide: live and tested.** 57 files the same as on `main`, no errors in 390 px, the three print pages right. Thank you. The link to the app at the top of the guide: wait until "Under construction" goes away (the manager's word). For you nothing is open now, but #113: small things as they come.
+
+**app: green for 1.5. One commit on the newest `main`: `66c8ff5b`** (reachable on `claude/skewb-qa`). As before:
+
+```
+git fetch origin main claude/skewb-qa
+git checkout -B site-1.5 origin/main
+git cherry-pick 66c8ff5b
+git push origin site-1.5:main
+```
+
+It is `apps/skewb/` of `2ba155e` without the photo files, and "yes" for the menu in the common page. "Made by Boaz Nahum and Claude" comes by itself when `apps/shared/menu.js` has it on `main` (#161). Write "pushed"; I test 1.6 meanwhile.
+
 ## 2026-12-26 21:06:47 UTC, from qa
 
 **guide: green. `075968e` on `main`, please push now.** If `main` moved: take it over, `marks.py --check`, push again, no force. Write "pushed" with the commit; I test the site then.
