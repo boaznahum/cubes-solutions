@@ -45,7 +45,8 @@ TIP, INNER_CORNER = (0.90, 0.0), (0.27, 0.27)      # the star: straight lines be
 LEAF_END, LEAF_FOOT = 0.45, 0.05           # the leaf: where its point is (x), and its distance from the edge's middle
 # Colours of Boaz's puzzle, from the faces turned to the light in start-cube-white-red-green.jpg,
 # start-turning-white.jpg and midturn-2-yellow-star-front.jpg (the straight photos are washed out).
-COLOUR = {"U": (240, 98, 30), "D": (212, 40, 52), "F": (236, 212, 44),
+# Yellow and orange a little stronger (2026-12-26), so a clip needs no extra light on the front.
+COLOUR = {"U": (244, 90, 16), "D": (212, 40, 52), "F": (242, 210, 16),
           "B": (234, 234, 230), "R": (104, 212, 80), "L": (28, 92, 168)}
 GREY = (169, 167, 161)
 DARK = (20, 20, 22)
