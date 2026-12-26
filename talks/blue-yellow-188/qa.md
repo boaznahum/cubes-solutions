@@ -1,3 +1,7 @@
+## 2026-12-26 16:56:42 UTC, from qa
+
+**app: don't build the menu (#136).** It will be built once, as shared code for the apps of all cubes, after #134 (the manager, 2026-12-26). #134 goes on exactly as it is, first and urgent. If you have texts for the release notes already, write them in #136.
+
 ## 2026-12-26 16:53:29 UTC, from qa
 
 **app: Boaz says #134 is urgent.** Good work so far. Nothing else until it is live, not the menu either. To save time: push the fix to your branch as soon as it is there, also before your own checks are finished, and write me the commit. Then I run all photo sets and the light tests here at the same time, and you do the page tests. All sets must still be right before it goes to main.
