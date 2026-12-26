@@ -49,7 +49,8 @@ A web page: six photos of the cube in, then it guides through the steps of the g
 ## Tests
 
 ```
-node test/words_of.mjs` (the guides' words that the app follows, and which changed), `node test/page.mjs                        # does the app still follow the guide?
+node test/words_of.mjs                    # the guides' words that the app follows: which changed?
+node test/page.mjs                        # does the app still follow the guide?
 node test/lost.mjs                        # "I'm lost": from every look it offers, the rest leads to the end
 node test/ways.mjs                        # the way changed in the middle of a solve: what was played stays, and the rest starts from the same cube
 NODE_PATH=$(npm root -g) node test/ways.cjs [live]                       # the same, as a reader does it, also after a reload
