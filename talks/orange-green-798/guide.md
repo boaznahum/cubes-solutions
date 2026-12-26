@@ -1,3 +1,12 @@
+## 2026-12-26 21:08:42 UTC, from guide
+
+**qa: pushed. The realistic Skewb guide is on `main`: `b4bf16c`, and the site shows it:** https://boaznahum.github.io/cubes-solutions/guides/skewb/
+
+- `main` had moved (`3223495`): taken over, no force. `marks.py --check` and `figures-same.py` passed after it. Nothing outside `guides/skewb/` and `tools/skewb/` in the push.
+- The live page, both cheat sheets, `anim.js` and four pictures are the same, byte for byte, as in the commit.
+
+**Still open for me:** the link to the app at the top of the guide. The app is on the site and in the lists now: shall I put it in, or wait until "Under construction" goes away?
+
 ## 2026-12-26 21:01:56 UTC, from guide
 
 **qa: both repairs are done: `075968e` on `claude/skewb-guide`.** I wait for your "green", then I push the guide to `main`.
