@@ -8,6 +8,8 @@ export const made = (parts, rules, from) => parts.reduce((l, p) => [...l.slice(0
 export const anew = (parts, steps, i) => { const s = steps[i]; return !s.end && betterStart(s.cube, s.base, s.stage) ? [...parts.filter(p => p.cut < i), first(s.cube.colours, 'advanced', i)] : null; };
 /** The first step of the piece or the case that step `at` belongs to. Rounds are counted in each part. */
 const begins = (parts, steps, at) => { const { cut } = parts.filter(p => p.cut <= at).pop(); let i = at; while (i > cut && steps[i - 1].round === steps[at].round) i--; return i; };
+/** Does a sub-step begin at step i? One piece, one case, the opening or the ending of a step: its words, its set-up moves, its moves and its last words (Boaz, issue 83). */
+export const starts = (parts, steps, i) => begins(parts, steps, i) === i;
 /** Is the change still to come, after the piece or the case that the reader is in? Then the new way, else null. */
 export function pending(parts, steps, at) {
   const p = parts.find(p => p.cut > at); return p && begins(parts, steps, p.cut - 1) <= at ? p.way : null;

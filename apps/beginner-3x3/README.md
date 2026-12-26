@@ -87,7 +87,6 @@ NODE_PATH=$(npm root -g) node build/arrows.cjs OUTDIR [NAME]      # pictures of 
 NODE_PATH=$(npm root -g) node test/comments.cjs [live] [issues] [NUMBER ...]      # Boaz's comments (the GitHub issues): FIXED or OPEN, one test for each issue
 python3 test/photos.py DIR faces > FACES.json && node test/stickers.mjs FACES.json      # stickers in wrong places are announced, and no good cube is blamed; half a minute (FACES.json: about ten)
 NODE_PATH=$(npm root -g) node test/which.cjs [OUTDIR]     # photos that fit more than one cube: who taps the picture that is the same comes to their own cube; pictures of each question
-NODE_PATH=$(npm root -g) node test/hush.cjs [OUTDIR]       # ">>" while the app talks skips this talk only
 NODE_PATH=$(npm root -g) node test/early.cjs [ADDRESS] [KBIT PER SECOND]   # a tap before the app has started, on a slow connection, is done when it is there
 NODE_PATH=$(npm root -g) node test/look_check.cjs DIR/black/0 OUTDIR [he]   # pictures: reading the photos, the sand clock, Save
 NODE_PATH=$(npm root -g) node test/light.cjs DIR/black [OUTDIR]   # photos in very different light: a good cube that is blamed hears that the light may be the reason
@@ -95,7 +94,7 @@ node test/ways.mjs [TRIES] [SEED]                                  # changes bet
 NODE_PATH=$(npm root -g) node test/ways_look.cjs OUTDIR [he]       # pictures of such a change in the middle of a row of moves
 NODE_PATH=$(npm root -g) node test/ways.cjs OUTDIR [six photos]    # pictures of the first screen, with the four ways to a cube
 NODE_PATH=$(npm root -g) node test/first.cjs [OUTDIR]             # the button back: to the start of the step, then to the step before
-NODE_PATH=$(npm root -g) node test/fast.cjs [OUTDIR]              # fast forward: the rest of a row of moves, silent, three times as fast
+NODE_PATH=$(npm root -g) node test/fast.cjs [OUTDIR]              # fast forward: silent and three times as fast to the start of the next sub-step
 NODE_PATH=$(npm root -g) node test/skip.cjs [OUTDIR]              # the button to the next of the six steps, in both ways, on five screens
 NODE_PATH=$(npm root -g) node test/sound.cjs [OUTDIR]             # the speaker at the top: off at once, the step goes on, the choice holds; the language in the middle; the camera button on phones
 NODE_PATH=$(npm root -g) node test/photo_sets.cjs DIR [live]      # the sets of photos through the whole page: the right cube, or no false one
