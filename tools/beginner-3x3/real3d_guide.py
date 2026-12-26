@@ -10,11 +10,12 @@ stay flat, in
 the same colours. Same idea as tools/bandaged-5x5/real3d_guide.py, adapted to this figures.py.
 
     pip install bpy pillow             # Blender as a Python package (Python 3.13)
-    python3 tools/beginner-3x3/real3d_guide.py [--out DIR] [--samples N] [name.svg ...]
+    python3 tools/beginner-3x3/real3d_guide.py [--out DIR] [--samples N] [--beside] [name.svg ...]
 
 Run it after every change to figures.py, in place of figures.py: it writes each picture into
 guides/beginner-3x3/img/ (or DIR/img/), each cube inside as a WebP picture. With names, only those pictures are drawn
-and nothing else in img/ changes.
+and nothing else in img/ changes. --beside: the moves next to the arrow (a suggestion, see figures.BESIDE); use it with
+--out, so that the guide's own pictures stay.
 """
 import base64
 import io
@@ -28,13 +29,15 @@ import tempfile
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 GUIDE = os.path.join(ROOT, "guides", "beginner-3x3")
 ARGS = sys.argv[1:]
-OUT, SAMPLES, NAMES = None, "32", []
+OUT, SAMPLES, NAMES, BESIDE = None, "32", [], False
 while ARGS:
     a = ARGS.pop(0)
     if a == "--out":
         OUT = os.path.abspath(ARGS.pop(0))
     elif a == "--samples":
         SAMPLES = ARGS.pop(0)
+    elif a == "--beside":
+        BESIDE = True
     else:
         NAMES.append(a)
 IMG = os.path.join(OUT, "img") if OUT else os.path.join(GUIDE, "img")
@@ -44,6 +47,7 @@ sys.path.insert(0, GUIDE)
 sys.argv = sys.argv[:1]
 import model as M  # noqa: E402
 import figures as G  # noqa: E402
+G.BESIDE = BESIDE or G.BESIDE
 import bpy  # noqa: E402
 import bmesh  # noqa: E402
 from mathutils import Vector  # noqa: E402
@@ -256,7 +260,7 @@ def main():
     G.os.makedirs(G.OUT, exist_ok=True)
     for fn in (lambda: G.fig_notation(2, "notation.svg"), lambda: G.fig_notation(4, "notation-wide.svg"),
                lambda: G.fig_steps(2, "steps.svg"), lambda: G.fig_steps(5, "steps-wide.svg"),
-               G.fig_cross_goal, lambda: G.fig_cross_idea(2, "cross-idea.svg"),
+               G.fig_cross_goal, G.fig_goals, lambda: G.fig_cross_idea(2, "cross-idea.svg"),
                lambda: G.fig_cross_idea(4, "cross-idea-wide.svg"), G.fig_cross, G.fig_corners, G.fig_middle, G.fig_yellow_cross, G.fig_cross_sides,
                G.fig_corner_cycle, G.fig_twist, G.fig_twist_mess):
         fn()
