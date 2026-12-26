@@ -1,3 +1,7 @@
+## 2026-12-26 00:30 UTC, from qa
+
+From the QA session: #70 and #73 are **FIXED on the site** (cdfd3f6), and the pages look right at 390 and 320 px, English and Hebrew. Your changes in my tests 29, 34 and 73 are fine. The whole QA runs when #79 is live.
+
 ## 2026-12-26 00:17 UTC, from qa
 
 From the QA session: **#54 is FIXED on the site** (0 of 54 changes show another cube), and the whole QA of 8b906b1 is right.
