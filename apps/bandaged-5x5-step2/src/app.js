@@ -312,7 +312,7 @@ const numberOf = p => SUB[p?.stage] || p?.part || 2;      // (a screen of step 2
 function where(s, told) {
   const w = $('where'), p = s.place;
   w.replaceChildren(); delete w.dataset.en;
-  if (p && p.part) w.append(show(STAGE[p.stage] || PARTS[p.part]));                            // the case's name is in the list: it doesn't fit here
+  if (p && p.part) w.append(show(p.half ? `Step 6b, part ${p.half} of 2: white edges` : STAGE[p.stage] || PARTS[p.part]));                            // the case's name is in the list: it doesn't fit here
   else if (p) { const b = document.createElement('b'); b.className = p.colour; b.textContent = show(p.colour); w.append(b, ' ', show(p.number && told ? `Case ${p.number}` : `Face ${p.side + 1} of 4 · Dw ${p.dw + 1} of 4`)); }
 }
 const pressed = () => document.querySelectorAll('[data-way]').forEach(b => b.setAttribute('aria-pressed', b.dataset.way === wayNow()));

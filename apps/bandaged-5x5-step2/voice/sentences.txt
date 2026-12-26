@@ -367,7 +367,10 @@ afc2bbb842.m4a	Now the white and green half: orange.	Now the white and green hal
 5ae016f39c.m4a	Its top colour fits the left centre: it goes to the left.	Its top colour fits the left centre: it goes to the left.
 d6f994e18f.m4a	Every half on top has white. So one is stuck in a wrong place.	Every half on top has white. So one is stuck in a wrong place.
 6510278057.m4a	Turn U until the white layer fits.	Turn U until the white layer fits.
-0733525d28.m4a	The front and the back edge first.	The front and the back edge first.
+d7d766795e.m4a	Part 1: the front and back edges.	Part 1: the front and back edges.
+6c40d6537e.m4a	Part 2: the left and right edges.	Part 2: the left and right edges.
+752c9b3efb.m4a	Now they are in front and at the back.	Now they are in front and at the back.
+9d9a7a0f5e.m4a	Part 1 is done already: two edges are right.	Part 1 is done already: two edges are right.
 b49bd46775.m4a	The left and the right edge are the store.	The left and the right edge are the store.
 651e5abcfc.m4a	It belongs to the back edge.	It belongs to the back edge.
 6bc0bd1221.m4a	It is in the left edge.	It is in the left edge.
@@ -379,7 +382,6 @@ b49bd46775.m4a	The left and the right edge are the store.	The left and the right
 ed279f3585.m4a	The store has no half for these two edges.	The store has no half for these two edges.
 176c54addd.m4a	These moves push a wrong half out to the store.	These moves push a wrong half out to the store.
 c3493b94dd.m4a	Only two edges are left: one in front, one at the back.	Only two edges are left: one in front, one at the back.
-ae499b90bd.m4a	The last two edges must be in front and at the back.	The last two edges must be in front and at the back.
 6c608028b4.m4a	A half that is home must be at the back.	A half that is home must be at the back.
 396f2b24ea.m4a	First three moves to prepare.	First three moves to prepare.
 ab6a770c54.m4a	Now the moves that bring it home.	Now the moves that bring it home.

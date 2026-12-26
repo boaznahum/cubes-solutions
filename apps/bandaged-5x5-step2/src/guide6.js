@@ -26,14 +26,15 @@ export const SAY6 = {
   stuck6: 'Every half on top has white. So one is stuck in a wrong place.',
   line6: 'Turn U until the white layer fits.',
   // 6b
-  store: ['The front and the back edge first.', 'The left and the right edge are the store.'],
+  // 6b has two parts, as in the guide (#86)
+  half1: 'Part 1: the front and back edges.', half2: 'Part 2: the left and right edges.', now2: 'Now they are in front and at the back.', done1: 'Part 1 is done already: two edges are right.',
+  store: 'The left and the right edge are the store.',
   inBack: 'It belongs to the back edge.',
   from: { L: 'It is in the left edge.', R: 'It is in the right edge.', F: 'It is in the front edge, in the wrong half.', B: 'It is in the back edge.' },
   way6: { U: 'Its white square is on top.', side: 'Its white square is on the side.' },
   empty6: 'The store has no half for these two edges.',
   push: 'These moves push a wrong half out to the store.',
   lastEdges: 'Only two edges are left: one in front, one at the back.',
-  turnEdges: 'The last two edges must be in front and at the back.',
   goodBack: 'A half that is home must be at the back.',
   setup: 'First three moves to prepare.', known6: 'Now the moves that bring it home.', undo6: 'And three moves to put it back.',
   four: 'All four halves are wrong. We do the moves once, then some are home.',
@@ -82,8 +83,8 @@ export function part6({ cube, step: add, next, slow, later, known }) {
   const orange = ids => ids.map(place => ({ place, colour: 'orange' })), cyan = ids => ids.map(place => ({ place, colour: 'cyan' })), ride = (marks, moves) => marks.map(m => ({ ...m, place: after(m.place, moves) }));
   const why = (...l) => (slow() ? l.flat().filter(Boolean) : []), once = t => { if (!t || known.has(t)) return []; known.add(t); return why(t); }, legend = { text: 'Orange: the piece. Cyan: where it goes.' };
   const back = (id, side) => after(id, TURN('y', (4 - (side || 0)) % 4)), road = (at, to) => [...(to ? cyan([to]) : []), ...orange([at])];
-  let part = null, pale = 'side', rounds = 0;
-  const step = s => add({ part: 6, pale, ...s, place: { part: 6, stage: part, ...s.place } });
+  let part = null, pale = 'side', rounds = 0, half = 0;      // half: which part of 6b
+  const step = s => add({ part: 6, pale, ...s, place: { part: 6, stage: part, ...(part === 'white' && half ? { half } : {}), ...s.place } });
   const whole = (moves, marks) => moves.map(move => ({ move, say: SAY_Y[move], along: marks }));
   /** Turns of the whole cube, or of the white layer. words: why. */
   const turn = (words, moves, marks, more = {}) => step({ title: `Turn ${moves.join(' ')}`, acts: [...words, ...moves.map(move => ({ move, say: move[0] === 'y' ? SAY_Y[move] : words.length ? `${move}.` : S.turnU[move], along: marks }))], before: marks, marks: ride(marks, moves), wait: slow(), ...more });
@@ -111,7 +112,9 @@ export function part6({ cube, step: add, next, slow, later, known }) {
     if (hit.part !== part) {
       part = hit.part; pale = part === 'centres' ? null : part; next();
       const again = known.has(part), here = { side: SIDE.filter(id => [id, other(id)].every(x => colour(x) === centre(x[0]))), white: WHITE.flatMap(p => p.split(' ').slice(0, 1)).filter(id => [id, other(id)].every(x => colour(x) === centre(x[0]))), centres: [] }[part];
-      step({ title: NAME[part], acts: again ? [S.again6[part]] : [S.part6[part], ...why(S.goal6[part], part === 'white' && S.store, S.more6[part])], marks: orange([]), lines: here.length ? [{ ok: true, text: `${COUNT[here.length]} of ${part === 'side' ? 'four' : 'eight'} in place already` }] : [], wait: slow() });
+      half = part !== 'white' || hit.last || hit.kind === 'swapped' ? 0 : 1;
+      const two = part !== 'white' ? [] : half ? [S.half1, ...(again ? [] : why(S.store))] : hit.last ? [S.done1] : [];
+      step({ title: half ? 'White edges: front and back' : NAME[part], acts: again ? [S.again6[part], ...two] : [S.part6[part], ...why(S.goal6[part], S.more6[part]), ...two], marks: orange([]), lines: here.length ? [{ ok: true, text: `${COUNT[here.length]} of ${part === 'side' ? 'four' : 'eight'} in place already` }] : [], wait: slow() });
       known.add(part); last = {};
     }
     ({ side, white, centres })[part](hit, last, mine);
@@ -135,8 +138,8 @@ export function part6({ cube, step: add, next, slow, later, known }) {
   /** 6b: the front and the back edge from the store, then the last two; parity. */
   function white(hit, last) {
     if (hit.kind === 'swapped') { next(); return step({ title: 'Two halves are swapped', acts: [{ say: S.parity, marks: orange(hit.at), rest: true }, ...why(S.fault), { move: 'u', say: S.turn_u, along: orange(hit.at) }], marks: orange(hit.at), place: { id: hit.case.id } }); }
-    if (hit.last && !known.has('last' + rounds)) { known.add('last' + rounds); if (hit.do !== 'hold' || hit.at) step({ title: 'The last two edges', acts: [S.lastEdges], wait: false }); }
-    if (hit.last && hit.do === 'hold' && !hit.at) { next(); return turn([S.turnEdges], hit.moves, [], { title: 'The last two edges' }); }
+    if (hit.last && half !== 2) { half = 2; if (hit.do !== 'hold' || hit.at) { next(); step({ title: 'The last two edges', acts: [S.lastEdges], wait: false }); } }
+    if (hit.last && hit.do === 'hold' && !hit.at) { next(); return turn([], hit.moves, [], { title: 'White edges: left and right', acts: [S.half2, ...whole(hit.moves, []), S.now2] }); }
     const at = back(hit.at, hit.side), to = hit.to && back(hit.to, hit.side), out = hit.out || hit.kind === 'out', marks = out ? orange([at]) : road(at, to), first = last.do !== 'hold' || !last.at;
     const words = [];
     if (first) {
