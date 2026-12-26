@@ -376,7 +376,7 @@ $('fast').onclick = () => { tapped = 0; if (!busy) { runOn(); return; } if (rush
 function hold() { paused = true; holds++; gate = new Promise(r => { release = r; }); voice.stop(); pauseIs('Go on'); turnOf(true); }
 function free() { paused = false; release(); }
 let menuHolds = false, menuShut = Promise.resolve(), shutIt = () => {};                                                       // the menu is open: Pause, and it goes on after it, but not when the reader had pressed Pause before. left: they went to the guide, so it stays on Pause
-function behindMenu(on, left) { if (on) menuShut = new Promise(r => { shutIt = r; }); else shutIt(!left); if (on) { menuHolds = !$('guide').hidden && busy && !paused; if (menuHolds) hold(); } else if (menuHolds) { menuHolds = false; if (!left && busy && paused) $('pause').click(); } }
+function behindMenu(on, left) { if (on) menuShut = new Promise(r => { shutIt = r; }); else shutIt(!left || menuHolds); if (on) { menuHolds = !$('guide').hidden && busy && !paused; if (menuHolds) hold(); } else if (menuHolds) { menuHolds = false; if (!left && busy && paused) $('pause').click(); } }
 
 /** Shows step i. One thing after the other: a sentence, then the turn it speaks of, then the next sentence. */
 async function go(i, done = 0, fast = false) {               // done: turns of this step that the reader has made already; fast: it runs to the next sub-step
@@ -414,7 +414,7 @@ async function go(i, done = 0, fast = false) {               // done: turns of t
   if (rush && !s.end) { await gate; if (on()) runOn(); return; }
   if (s.done && !matchMedia('(prefers-reduced-motion: reduce)').matches && !(await drawing.play(cube, ['y2', 'y2']))) return;      // the solved cube shows itself all round
   busy = false; pauseIs('Repeat'); turnOf(s.wait);
-  if (!s.wait && !s.end) { await pause(PACE.nextPage / tempo()); if (await menuShut === false) { if (on() && !busy) turnOf(true); return; } if (on() && !busy) go(i + 1); }
+  if (!s.wait && !s.end) { await pause(PACE.nextPage / tempo()); if (await menuShut === false) { menuShut = Promise.resolve(); if (on() && !busy) turnOf(true); return; } if (on() && !busy) go(i + 1); }
 }
 go.run = 0;
 function halt() { go.run++; busy = moving = false; hurry(false); free(); voice.stop(); drawing.stop(); const s = steps[at]; turned = s.turn.length; paint(s); drawing.matters = matters(s) || null; drawing.arrows = []; drawing.show(s.after, s.marks); pauseIs('Repeat'); turnOf(true); }
