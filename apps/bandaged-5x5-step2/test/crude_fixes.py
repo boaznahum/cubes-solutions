@@ -15,6 +15,11 @@ END = "  if (!steps[steps.length - 1].done) step({ title: `Step ${to} is done`"
 # the end of the solution is a solved cube, by magic
 SOLVED = """  { const C = { F: 'B', R: 'R', B: 'G', L: 'O', U: 'Y', D: 'W' }; for (const id of Object.keys(cube.colours)) cube.colours[id] = C[id[0]]; }
 """
+CYAN75 = [("src/app.js", "const along = a.along || orange();", "const along = [...(a.along || orange())]; if (s.sequence) along.push(...along.filter(m => m.colour === 'orange').map(m => ({ place: s.sequence.slice((s.start || s.at || 0) + done).filter(x => /^[UDFRLBudfrlbM]/.test(x)).reduce((l, x) => moved(l, x), m.place), colour: 'cyan' }))); window.slot = s.sequence ? along.filter(m => m.colour === 'cyan') : [];"),
+          ("src/app.js", "  drawing.show(cube, drawn);\n  // a sentence", "  if (s.sequence && (s.start || s.at)) drawn = [...drawn, ...(window.slot || [])];\n  drawing.show(cube, drawn);\n  // a sentence"),
+          ("src/app.js", "  if (!tries.length) drawing.show(cube, s.marks);", "  if (!tries.length) drawing.show(cube, s.sequence ? [...s.marks, ...(window.slot || [])] : s.marks);"),
+          ("src/draw.js", "marks = marks.map(x => ({ ...x, place: moved(x.place, m) }));", "marks = marks.map(x => (x.colour === 'cyan' ? x : { ...x, place: moved(x.place, m) }));"),
+          ("src/app.js", "drawn = along.map(m => ({ ...m, place: moved(m.place, a.move) }));", "drawn = along.map(m => (m.colour === 'cyan' ? m : { ...m, place: moved(m.place, a.move) }));")]
 SKIP74 = [("src/app.js", "forward(!on && left > 0); }", "forward(!on); }"),
           ("src/app.js", "$('fast').onclick = () => { if (rush || !left) return; hurry(true);", "let brief = false; $('fast').onclick = () => { if (rush) return; brief = !left || fresh; hurry(true);"),
           ("src/app.js", "f.setAttribute('aria-pressed', rush);", "f.setAttribute('aria-pressed', rush && !brief);"),
@@ -37,6 +42,7 @@ FIX = {
   return { squares, joins };""")],
     22: [("src/app.js", "$('yes').hidden = $('save').hidden = open1", "$('yes').hidden = false"), ("src/guide.js", "  while (downOf(cube).length) {", SOLVED + "  steps.push({ round: 0, lines: [], marks: [], acts: ['Solved.'], turn: [], cube: cube.copy(), after: cube.copy(), title: 'Solved', end: true }); return steps;\n  while (!start.blocked && downOf(cube).length) {")],
     74: SKIP74,
+    75: CYAN75,
     71: BACK71 + [("src/app.js", "$('no').onclick = () => { screen('photos'); };", "$('no').onclick = () => { if (window.asked) window.again(); else screen('photos'); };")],
 }
 FIX[26] = FIX[22]
@@ -44,6 +50,8 @@ FIX[26] = FIX[22]
 # Changed in a wrong way: the test must still say OPEN
 GO = "if (to) { jumped = to.i; go(to.i); }"
 ROUGH = {
+    "75, a wrong place": [CYAN75[0]],
+    "75, only until the first turn is over": [(CYAN75[0][0], CYAN75[0][1], CYAN75[0][2].replace("if (s.sequence)", "if (s.sequence && !done && !s.start)")), *CYAN75[1:]],
     "74, the row is played fast too": [(f, a, b.replace("brief = !left || fresh", "brief = !left")) for f, a, b in SKIP74],
     "71, Back jumps over the question": BACK71,
     "71, analyzes again": [(f, a, b.replace("b.onclick = () => window.again()", "b.onclick = () => look()")) for f, a, b in FIX[71]],
