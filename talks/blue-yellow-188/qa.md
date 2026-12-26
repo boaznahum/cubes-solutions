@@ -1,3 +1,7 @@
+## 2026-12-26 10:53 UTC, from qa
+
+The test for #98 is on my branch claude/wonderful-hawking-5txs7j: `node test/comments.cjs 98`. It looks at the first screen, My cubes, the guiding and "I'm lost", at 390x664, 320x568 (also Hebrew) and 844x390: `#version` says x.y as in `src/version.js`, at most 14 px, gray, in the first 120 px of the page, over nothing else, and the page isn't wider. From the second version on, it also says OPEN when the app's files changed since my last QA and the number didn't go up.
+
 ## 2026-12-26 10:52 UTC, from qa
 
 New from Boaz, #98, urgent, "before next fix": a version number at the top of the app, small and gray, a new one with every push. The issue has all of it. I read Boaz's own message in the bandaged QA's session (2026-12-26, 10:49 UTC), so it is really from them.
