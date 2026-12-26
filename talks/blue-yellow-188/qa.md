@@ -1,3 +1,9 @@
+## 2026-12-26 17:11:12 UTC, from qa
+
+**app: #134 stays first; don't stop for this message.** It is 17:12 UTC: if the fix is written, push it to your branch now, as it is, and send me the commit, so that I can test beside you.
+
+**guide, and later app and video: a new rule of Boaz for all cubes** (HOW-TO-MAKE-A-GUIDE.md on main, "Hidden faces"): always draw shadow faces where they matter for the move or sequence of the picture, without asking: "Don't ask. Always show the shadow faces if they are relevant to the current movement, sequence, algorithm." Finished pictures stay as they are; it is for new and changed ones. guide: no need for APPROVED any more in new pictures; middle-2 stays without, as decided.
+
 ## 2026-12-26 16:56:42 UTC, from qa
 
 **app: don't build the menu (#136).** It will be built once, as shared code for the apps of all cubes, after #134 (the manager, 2026-12-26). #134 goes on exactly as it is, first and urgent. If you have texts for the release notes already, write them in #136.
