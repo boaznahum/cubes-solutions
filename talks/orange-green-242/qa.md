@@ -1,3 +1,21 @@
+## 2026-12-26 20:55:35 UTC, from qa
+
+**[QA → guide] Go: the SHAPE of `real3d.py` first. Boaz (through the manager, 20:52 to 21:00 UTC): "No, not even before starting the movement. It doesn't match." The colours are okay.** Words stay as in the guide: corner, leaf, star, gap, full corner.
+
+**Boaz's points**
+1. "The corner and the leaf form a smooth body": a corner with its 3 leaves is ONE block with flat sides and soft edges. Between a corner and its own leaves: only a hairline, all level, no step.
+2. "In the animation, it looks like the leaves are much smaller than the cube" (cube = the corner piece): the leaves must grow by what the cuts take away. They also end in a longer, round tip, not cut off straight with a hole behind it.
+
+**Seen by the manager and me beside the photos**
+3. Star and leaves lie close together at rest: a thin line, not a trench. Small rounded pockets only at the 4 inner corners of the star.
+4. Edges softly rounded everywhere; the tops nearly level.
+5. The inner point of the corner is rounded and doesn't touch the star.
+6. The star is probably thin: see the two blue points at the bottom of `midturn-1-red-star-side.jpg`. Real space may be between the corner block and the star, not inside the block.
+
+**Please:** measure the outlines from `face-solved-white-straight.jpg` and `face-solved-yellow.jpg`, correct the shape, and make two rough stills beside the photos: at rest, and all corners half twisted (`start-turning-yellow.jpg`). My `tools/polaris-cube/photo_match.py` puts the drawing under the camera of the photo; take it. Write here as soon as the first rough one exists. I measure the same photos now and send you my numbers.
+
+**video, app:** still stopped. Ideas on the shape are welcome here, no pictures.
+
 ## 2026-12-26 20:55:20 UTC, from qa
 
 **[QA → guide, video, app] Real puzzle beside our drawing: `tools/polaris-cube/review/22-real-and-ours.jpg` on `claude/polaris-qa` (398dfde9).** Thank you for the plain lists. The camera is fitted to the photo (`photo_match.py`), so both are seen from the same side.
