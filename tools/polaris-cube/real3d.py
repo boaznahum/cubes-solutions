@@ -42,10 +42,13 @@ from model import AXIS, CORNERS, FACE, START, cname, corner, faces_of, rot, run 
 GAP = 0.003                                # half the gap between corner and leaf, as a change of the slope 0.2: a hairline
 INNER = 0.38                               # the pieces end here, on the dark core
 STAR_DEPTH = 0.12                          # the star is a thin plate; below it the inside is open
-TIP, INNER_CORNER = (0.97, 0.0), (0.225, 0.225)    # the star: straight arms between its tips and its inner bends,
-#   measured by the QA on the straight photos (star_leaf_measure.py); the tips are rounded from 0.20, the bends from 0.13
+TIP, INNER_CORNER = (0.98, 0.0), (0.25, 0.25)      # the star's outer edge: straight arms between its tips and its
+#   inner bends, measured by the QA on the white and the red photo (star_leaf_measure.py); tips rounded from 0.20,
+#   bends from 0.13. The bend is the point where the sides of the corner meet too.
 LEAF_END, LEAF_BLUNT, LEAF_FOOT = 0.43, 0.195, 0.02   # the leaf, measured by the QA on face-solved-white-straight.jpg:
 #   its blunt end at x = LEAF_END, from the cut line down to LEAF_BLUNT, and its foot this far from the edge's middle
+SKIRT = 34.45        # degrees: a corner with its leaves fills this round cone about its diagonal (its leaves' feet are
+#   on it). Below the star plates the cone is filled too, a skirt of the same colour: no background through the gaps
 # Colours of Boaz's puzzle, from the faces turned to the light in start-cube-white-red-green.jpg,
 # start-turning-white.jpg and midturn-2-yellow-star-front.jpg (the straight photos are washed out).
 # Yellow and orange a little stronger (2026-12-26), so a clip needs no extra light on the front.
@@ -196,6 +199,38 @@ def rounded(pts, radius):
     return out
 
 
+ROUND = {"star": lambda v: 0.20 if np.sum(np.abs(v) > 0.8) > 1 else 0.13,     # how far from a point of an
+         "corner": lambda v: 0.15, "leaf": lambda v: 0.045}                       # outline its rounding starts
+
+
+def skirts():
+    """{(corner, face): [outlines]}: the parts of a star's outline that lie inside the round cone about the corner's
+    diagonal. Below the star plate the corner with its leaves fills them."""
+    from shapely.geometry import Polygon
+    out = {}
+    cos = math.cos(math.radians(SKIRT))
+    for n in AXIS.values():
+        a = next(vec(*f) for f in AXIS.values() if np.dot(f, n) == 0)
+        b = np.cross(n, a)
+        star = Polygon([(v @ a, v @ b) for v in rounded(OUTLINES[("star", n)][0][1], ROUND["star"])])
+        for p in CORNERS:
+            if np.dot(p, n) < 0:
+                continue
+            d = vec(*p) / math.sqrt(3)
+            ring = []
+            for phi in np.linspace(0, 2 * math.pi, 180, endpoint=False):   # the cone meets the face in an ellipse
+                lo, hi, u = 0.0, 4.0, math.cos(phi) * a + math.sin(phi) * b
+                for _ in range(40):
+                    t = (lo + hi) / 2
+                    v = vec(*p) + t * u
+                    lo, hi = (t, hi) if v @ d / np.linalg.norm(v) > cos else (lo, t)
+                ring.append((v @ a, v @ b))
+            part = star.intersection(Polygon(ring))
+            parts = [part] if part.geom_type == "Polygon" else list(part.geoms)
+            out[(p, n)] = [[vec(*n) + x * a + y * b for x, y in g.exterior.coords[:-1]] for g in parts if g.area > 1e-5]
+    return out
+
+
 def build(state=START, grey=()):
     """Makes the pieces and the core in a new scene, in the colours of `state`. Returns {piece: object}, also kept
     for pose()."""
@@ -211,9 +246,7 @@ def build(state=START, grey=()):
     dark = material("inside", DARK, 0.6, 0)
     build.pieces = {}
     for q, faces in OUTLINES.items():
-        size = {"star": lambda v: 0.20 if np.sum(np.abs(v) > 0.8) > 1 else 0.13, "corner": lambda v: 0.15,
-                "leaf": lambda v: 0.045}[q[0]]                 # how far from a point its rounding starts
-        faces = [(letter, rounded(pts, size)) for letter, pts in faces]
+        faces = [(letter, rounded(pts, ROUND[q[0]])) for letter, pts in faces]
         bm, known = bmesh.new(), {}
         soft = bm.edges.layers.float.new("bevel_weight_edge")     # 1 on the cube's edges, less round a piece's top
         deep = 1 - STAR_DEPTH if q[0] == "star" else INNER
@@ -241,7 +274,7 @@ def build(state=START, grey=()):
             if len(lst) == 1:                                  # an edge of the outline: a wall down to the core
                 f = bm.faces.new([vertex(a), vertex(b), vertex(b * deep), vertex(a * deep)])
                 f.material_index = i
-                bm.edges.get([vertex(a), vertex(b)])[soft] = 0.2
+                bm.edges.get([vertex(a), vertex(b)])[soft] = 0.45
                 for s, t in ((a, b), (b, a)):
                     nxt.setdefault(tuple(np.round(s * deep, 5)), []).append(tuple(np.round(t * deep, 5)))
         ring, last = [next(iter(nxt))], None                   # the bottom
@@ -269,7 +302,28 @@ def build(state=START, grey=()):
         b.use_clamp_overlap = True
         o.modifiers.new("flat", "WEIGHTED_NORMAL")
         build.pieces[q] = o
-    bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=24, radius=INNER + 0.05)
+    for (p, n), parts in skirts().items():                     # below the star plates, round about the diagonal
+        top = 1 - STAR_DEPTH - 0.004
+        corner_obj = build.pieces[("corner", p)]
+        i = [AXIS[f] for f, _ in OUTLINES[("corner", p)]].index(n)
+        for k, pts in enumerate(parts):
+            bm = bmesh.new()
+            up = [bm.verts.new(to_blender(v * top)) for v in pts]
+            down = [bm.verts.new(to_blender(v * INNER)) for v in pts]
+            bm.faces.new(up)
+            bm.faces.new(down[::-1])
+            for j in range(len(pts)):
+                bm.faces.new([up[j - 1], down[j - 1], down[j], up[j]])
+            bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+            mesh = bpy.data.meshes.new(f"skirt-{cname(p)}-{FACE[n]}-{k}")
+            bm.to_mesh(mesh)
+            bm.free()
+            mesh.materials.append(corner_obj.data.materials[i])
+            o = bpy.data.objects.new(mesh.name, mesh)
+            bpy.context.collection.objects.link(o)
+            o.parent = corner_obj                              # it twists and turns with its corner
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=64, ring_count=32, radius=1 - STAR_DEPTH - 0.02)   # the dark inside,
+    #   just under the star plates: seen through the gaps, never through to the other side
     bpy.context.object.data.materials.append(dark)
     pose(60)
     return build.pieces
