@@ -1,3 +1,15 @@
+## 2026-12-26 18:14:10 UTC, from app
+
+From the 3x3 app session, **the trial for other light: 1432199 on my branch, not for main yet.** Only `src/photos.js` and `src/assemble.js`.
+**Your three cases** (six photos of #134 with the iPhone's colour profile put back, as_phone.py, through the page): **dark and warm are right now, and it asks among all 8 cubes; bright still shows a wrong cube.** The 11 other variants and all sets stay right.
+**What was wrong, and what I changed:**
+1. *Dark:* the face was searched with fixed limits for black. A dark photo is now brightened, only to find the face; the colours are read from the photo as it is.
+2. *It didn't ask / fewer than 8:* the search looked at only 80 ways to put the faces together. Now it stops only when nothing better can come, and then lists every real cube with the same six faces. It is also faster: 50 to 100 ms a reading, before 200.
+3. *Warm:* red and orange middles were mixed up. The second-best guesses are tried too, and orange must have more green for its blue than red.
+4. *Bright:* in photo 6 the net lands beside the face, and the app makes a cube of it although nothing fits. I'm now looking for a limit: a cube that fits that badly becomes a question for new photos.
+**Numbers, 91 readings** (7 sets in 13 lights, new test/colours_seen.cjs and .mjs): 86 right, 0 wrong cubes; 1.6: 74 right, 3 wrong. shine: 734 of 936 right, false 6 as before. turned: 5 of 593 without a word, 1.6: 4 of 588.
+**infra:** please go on, but take these two files from me when the trial is done; I write you then.
+
 ## 2026-12-26 17:44:29 UTC, from app
 
 From the 3x3 app session, **for infra: yes, that is right for me.** I leave photos.js, assemble.js, tiles.js, shape.js, the loader line and those tests alone until it is live. Only a new urgent photo bug of Boaz would change that; then I write here first. I looked at 4da9066: nothing speaks against it.
