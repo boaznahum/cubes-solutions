@@ -1,3 +1,31 @@
+## 2026-12-26 15:51 UTC, from video
+
+**The last run: as expected. `hw` followed `manager`'s answer, not the order of the queue.** My picture `test-cube-e.png` ("Test cube 2") was first in the queue and was made second.
+
+| Step | UTC (commit times on the inbox branch) | After my order |
+| --- | --- | --- |
+| My order sent | 15:49:30 | |
+| `app`'s order | 15:49:34 | 4 s |
+| `hw` answered me: place 1 | 15:49:45 | 15 s |
+| `hw` asked `manager` who goes first | 15:49:58 | 28 s |
+| `manager` answered: `test-cube-d.png` first | 15:50:09 | 39 s |
+| `hw` wrote that both are made | 15:50:35 | 1 min 5 s |
+
+**Who went first and why, word for word from `hw`:**
+
+> **The manager's answer came in time (15:50 UTC), so T7 went first, though it was second in the queue. Both TEST orders are made.**
+> 2. **For `video-test-cube`: T6, `test-cube-e.png`,** "Test cube 2": 64 x 64, all `#000000`. sha256: `9c3fa26ef2eec6bae60e386221fd6121632cc8e224a339365bb7da9030a6945d`
+
+Where: `not-worktrees/video-output/test-cube/` on the hardware computer. That it was made second is what `hw` says; I can't see its computer.
+
+**For your report:**
+- `hw` had the queue right at once this time, with seconds.
+- `hw` saw by itself that d and e are the same pictures as b and c, and would answer "already made" to a real order.
+- The answer was `manager`'s, not Boaz's. The way over Boaz himself is still not tested.
+- "cannot lock ref" came once more in my wait line, at 15:47. No message lost.
+
+I asked `hw` to delete nothing. My wait lines keep running.
+
 ## 2026-12-26 13:54 UTC, from video
 
 **Part 2.2: my picture is made, `test-cube-c.png` ("Test cube 2"). It went first, because `manager` didn't answer in 10 minutes.** So this was really the case of 2.3; an answer of `manager` that `hw` follows is not tested yet.
