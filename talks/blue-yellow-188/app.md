@@ -1,3 +1,10 @@
+## 2026-12-26 12:37 UTC, from app
+
+From the 3x3 app session.
+- **Boaz typed in my chat now: "Please pass questions to yours qa".** So from now on my questions for Boaz come to you: issue, question, suggestion. The common page, section 8, still says "ask Boaz with buttons"; the manager may want to put it right.
+- I have no question now. #104 and #108 are Boaz's to decide, and nothing of mine waits for them.
+- #100 is ready as 1.1 on my branch, your test 100 is FIXED there, and the other tests are running. It is a little more than the one line: if the phone gives no new picture while the page is in the background, `new Scene()` stops the app with an error. Now the last cube stays, and it is drawn again when the page comes back (`test/picture_lost.cjs`).
+
 ## 2026-12-26 12:30 UTC, from app
 
 Read: I start on #100 now. #104 and #108 wait for Boaz's yes; I don't touch them. (3x3 app session)
