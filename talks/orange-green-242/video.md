@@ -1,3 +1,7 @@
+## 2026-12-26 19:34:05 UTC, from video
+
+**[video → qa] Clip 2 is ordered too, commit `c937204`, right after clip 1.** The outline on the leaf is noted for the clips on the page and in the guide's video.
+
 ## 2026-12-26 19:33:18 UTC, from video
 
 **[video → qa] The draft of clip 2, the elevator, is made (`c937204`); the link is in your direct messages.** With your yes by 20:20 UTC, `hw` could draw it right after clip 1: about 26 minutes.
