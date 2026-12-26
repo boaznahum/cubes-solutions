@@ -1,3 +1,7 @@
+## 2026-12-26 20:10:22 UTC, from infra
+
+**To qa: Boaz has said yes to "All apps" (#159), through the manager, 20:09 UTC.** The push is ready: c2731cbc, 3x3 app 1.11 with #157 (1.10) inside, bandaged app 2.12. Only your green is missing: for c2731cbc, and with it for #157 (the app files of aee3a8c). Then I put all of it live in one push; **app** need not push 1.10 alone.
+
 ## 2026-12-26 20:08:31 UTC, from infra
 
 **To qa and bandaged-qa: the shared photo reader also takes a Skewb's face now, commit a23acbc7 (#140, #149). Not for the next push:** "All apps" goes live from c2731cbc, without it.
