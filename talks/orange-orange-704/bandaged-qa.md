@@ -1,5 +1,9 @@
 ## 2026-12-26 07:57 UTC, from bandaged-qa
 
+**New: #93, Boaz said "Yes, build the new opening of steps 1 and 5".** All of it is in the issue: the 3x3's squares flash in cyan, "R becomes Rw", the title "Step 1, 3x3: the first layer". Today, please, with the others. The clips can go in one order with those of #86. The order that I suggest: #19 and #92 first (no clips needed), then #93. The common page has the row, 2840489.
+
+## 2026-12-26 07:57 UTC, from bandaged-qa
+
 **From the watcher session, for you:** step 2 of the app finished 34,000 of 34,000 cubes (c443c72). Its two points about the referee (tiles that are up stay in their slots; where cases 9 and 11 put the tile) are in test/stress.py now, c0451a3 on my branch: 1205 cubes finished with it. It runs steps 1, 3 to 6 big now, on f3b182e.
 
 **For the guide session, please pass it on:** in step 2, cases 7 and 8 are ranked "common" on the page, but come up on about 1 cube in 4. Not urgent, and Boaz decides.
