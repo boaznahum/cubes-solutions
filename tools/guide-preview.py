@@ -42,8 +42,9 @@ for page in ("index.html", "cheat-sheet.html", "cheat-sheet-bw.html"):
     t = t.replace("</title>", '</title>\n<meta name="robots" content="noindex">', 1)
     if page == "index.html":
         link = f' <a href="#{go}"><strong>Go there</strong></a>' if go else ""
-        t = t.replace("<main>", '<main>\n  <p style="background:#ffe27a;color:#1a1a1a;padding:12px 14px;border-radius:10px">'
-                      f'<strong>Preview, not on the site yet.</strong> {html.escape(note)}{link}</p>', 1)
+        main = re.search("<main[^>]*>", t)[0]
+        t = t.replace(main, main + '\n  <p style="background:#ffe27a;color:#1a1a1a;padding:12px 14px;border-radius:10px">'
+                      f'<strong>Preview: not finished yet, and no page links to it.</strong> {html.escape(note)}{link}</p>', 1)
         t = t.replace("</title>", '</title>\n<meta name="claude:search" content="Preview of a puzzle guide: how to solve it step by step, '
                       'with drawn pictures of the cube and moves. A page to read on a phone before it goes on the site.">', 1)
     files[page] = t.encode()

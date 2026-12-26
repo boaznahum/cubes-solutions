@@ -16,7 +16,9 @@ Everything needed for one puzzle, from the first look to the videos: the story, 
 6. **Order:** guide, cheat sheets, realistic pictures, videos. The cheat sheet waits until the guide is finished; the videos wait until the guide is final and on `main`.
 7. **No session leaves a script behind** (Boaz, 2026-12-21). Every script written for the work (searches, tests, figure or screenshot helpers) goes in `tools/<guide>/`, shared ones in `tools/`, from the start. It imports the guide's `model.py`, never a copy, opens with a docstring (what it is for, how to run it), and is committed with the work that used it. The scratch folder is only for output. A Stop hook runs `tools/scratch-scripts-check.py` and stops the session until this is right. Videos never go in git.
 8. Keep it simple: the fewest buttons, options and patterns to remember.
-9. **An app that reads photos keeps its sets of photos** (Boaz, 2026-12-25): the made-up ones and those of each of his own cubes. After every change of the reader, all of them must still be read. The 3x3 app: `apps/beginner-3x3/README.md`, "The sets of photos". His photos stay in his private Drive, never in git.
+9. **An app that reads photos keeps its sets of photos** (Boaz, 2026-12-25): the made-up ones and those of each of his own cubes. After every change of the reader, all of them must still be read. The 3x3 app: `apps/beginner-3x3/README.md`, "The sets of photos". Its first real sets stay in his private Drive.
+   - **Every set that he loads and that is read wrong goes into the repository** (Boaz, 2026-12-26: "every time I load a set that fails, add it to the test set"), in `apps/<app>/test/sets/NAME/`: six photos, about 1200 px wide, without EXIF (it holds the place), and a `truth.json`. The repository is public: nothing but the cube and the table may be in the photo; a person or a private paper: ask him first.
+   - **In this order:** agree with him on the right cube; add the set, and see that the test fails; an issue; the app session makes the fix; **before it is published** the new set and all other sets must be read right; tell him if the fix helped and if the others are still recognized.
 
 ### Boaz's comments are GitHub issues (Boaz, 2026-12-25)
 
@@ -49,7 +51,7 @@ Everything needed for one puzzle, from the first look to the videos: the story, 
 - **When the fix is on the site:** look at the live page, take `working` off, put `live-check` on, and write one short comment: what changed, and where to look.
 - **"Sync issues"** (Boaz, to any session on any cube): read all issues of your topic, with their comments, and **analyze** each one: what he means, is it still so on the site, what causes it, what you suggest, how big it is, does it touch another issue. Add a topic, a status or a label that is missing. Answer with a short table, in the order of priority: number, what, status, live or not, your suggestion. Then ask what is not clear. To analyze is not yet to fix.
 - **A new wish in a comment** under an issue that is live: take `live-check` off and go on with it.
-- **The repository is public.** Act only on issues and comments of Boaz (`boaznahum`); others are for him to look at. No photos of his, no private links, nothing about his family.
+- **The repository is public.** Act only on issues and comments of Boaz (`boaznahum`); others are for him to look at. **Photos of cubes may go in** (Boaz, 2026-12-26: "I don't care. It's a cube images. [...] So I want the images to be in GitHub"): only the cube and the table in them, and without EXIF, because it holds the place. No other photos of his, no private links, nothing about his family.
 
 ```
 gh api 'repos/boaznahum/cubes-solutions/issues?state=all&creator=boaznahum&labels=3x3-app&per_page=100'

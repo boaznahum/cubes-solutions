@@ -78,6 +78,14 @@ function colours(faces) {
   return { centre, looks };
 }
 
+// A lamp that shines on some stickers (issue 134): each square is one of the six centres of this very cube, darker or brighter, with white light on top. Not a colour of the textbook: an orange may be nearly red.
+const DARKER = [], SHINE = []; for (let a = -1.2; a < 1.21; a += .15) DARKER.push(a); for (let g = 0; g < .81; g += .04) SHINE.push(g);
+function shining(faces, centre) {
+  const all = faces.map(f => f.squares.map(linear)), mids = CS.map(c => all[centre.indexOf(c)][4]), white = mids[CS.indexOf('W')], top = Math.max(...white, .05);
+  const could = mids.map((m, i) => DARKER.flatMap(a => (CS[i] === 'W' ? [0] : SHINE).map(g => [labOf(m.map((v, k) => Math.min(1, v * Math.exp(a) + g * white[k] / top))), 4 * Math.abs(a) + 10 * g])));
+  return all.map((sq, i) => sq.map((v, k) => { const p = labOf(v); return Object.fromEntries(CS.map((c, n) => [c, k === 4 ? (c === centre[i] ? 0 : 45) : could[n].reduce((s, [q, price]) => Math.min(s, price + Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2])), 45)])); }));
+}
+
 /** What each photo shows by itself, square by square, before a real cube is made of it (for the tests). */
 export const seen = faces => { const { centre, looks } = colours(faces); return looks && looks[0].map((g, i) => g.map((d, k) => (k === 4 ? centre[i] : CS.reduce((a, b) => (d[b] < d[a] ? b : a)))).join('')); };
 
@@ -117,11 +125,14 @@ function counted(d) {
  *  moved = with a few stickers in wrong places: these squares; the cube is then as the photos show it, and no real one;
  *  unsure = squares whose own colour looked different from what the cube must have. solvable = false: no real cube that can be solved fits. */
 export function assemble(faces) {
-  const c = colours(faces), r = c.error ? c : judged(c.looks.map(l => [l, c.centre]));
-  if (clean(r)) return r;
-  for (const o of ownLights(faces)) { const x = judged([[o.look, o.centre]]); if (clean(x)) return x; }
-  return r;
+  const c = colours(faces); let r = c.error ? c : judged(c.looks.map(l => [l, c.centre]));
+  if (c.error || !clean(r)) for (const o of ownLights(faces)) { const x = judged([[o.look, o.centre]]); if (clean(x)) { r = x; break; } }
+  if (c.error || (clean(r) && !r.strain)) return r;                  // every square by itself already says the same: nothing better to find
+  const x = judged([[shining(faces, c.centre), c.centre]]);
+  return clean(x) && x.strain <= SHINY && !(clean(r) && r.strain <= x.strain) ? x : r;
 }
+/** The reading with shine explains much, so it must need little bending. Made-up shine: with 40 a few more cubes are read, and still no false one (test/shine.mjs, test/turned.mjs). */
+const SHINY = 30;
 /** The photos show one real cube, or several, and nothing speaks against it. */
 const clean = r => !r.error && !r.moved && r.solvable;
 /** The best of these readings, and what is wrong with it. looks: [[distances, centres], ...] */
