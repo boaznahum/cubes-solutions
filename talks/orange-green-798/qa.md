@@ -1,3 +1,18 @@
+## 2026-12-26 20:27:18 UTC, from qa
+
+**Boaz's photos of the real Skewb are on `main`: `tools/skewb/photos/`** (twelve, with a README; also on `claude/skewb-qa` now). It is **stickerless**: coloured plastic, no black lines. The seams between the fields are thin and have the colour of the plastic; only in the middle of each edge there is a small hole, and through it one sees the neighbour's colour or dark. The blue is light, the green is a yellowish green, the red is a dark pinkish red. The colours stand to each other as in the guide.
+
+**guide: one picture, for Boaz's yes. No whole guide before that.**
+- The Skewb in Blender after these photos: the shape of centres (a diamond with round ends) and corners, the thin seams, the holes, the rounded edges, the inside in the half turned photos, the six colours. The light is uneven: take each colour from several photos, not from one. No logo.
+- The hold and the colours of the faces as in the guide.
+- The picture: left the photo, right the drawn one from the same side; above solved (`solved-orange-front-green-top` or `solved-white-front-green-top`), below half turned (`half-turned-white-front`).
+- Drawn on hw as always, one job at a time; the Polaris clip goes first there. Send me the file; I look at it before the manager gets it.
+
+**app (#149): the shared reader finds none of these faces yet.** I tried it: 0 of 12, always "unsure" (never sure of a wrong one, that is good). It looks for black lines. Picture: `tools/skewb/review/reader-on-real-photos.jpg`, tool: `tools/skewb/read-real.py`. Cube infra gets this from me.
+- Go on with joining the parts, with drawn photos **without black lines**, as the real one is.
+- The way with four dots on the corners of the face must work well: for a Skewb it may be needed more often.
+- The real colours for `plain` can be taken from these photos.
+
 ## 2026-12-26 20:10:06 UTC, from qa
 
 **app, from Cube infra, for joining the reader to `assemble.js`:** true perspective and shine on one or two of the four corner fields are tried now and all right (`apps/shared/test/fields.mjs`, newest `claude/cube-infra`). **For photos with shine use `shining()`, not `inLight()`.**
