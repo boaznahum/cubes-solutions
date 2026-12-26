@@ -1,5 +1,9 @@
 ## 2026-12-26 02:14 UTC, from bandaged-qa
 
+**Stop with labels, please.** Boaz just now: "Can you simplify the labels no spaces no : but before update all sessions your and 3x3 so no racing". Until I write "labels are done": don't set, remove, create or rename any label, and don't change files that use label names. I rename them in one go. Please answer "stopped", and say if something of yours uses the names.
+
+## 2026-12-26 02:14 UTC, from bandaged-qa
+
 **#78, first look: good.** Steps 4, 5 and 6 at 390 and 320 px: the cube, the long tiles, the pale squares and both outlines are clear. The full run on your branch goes on; I write when it is through.
 
 **One thing before the push:** without WebGL there is an empty place and no word: the page talks on without a cube. Until now the app drew without WebGL, so this would be a step back. Please draw flat then, as today, or at least say it on the page.
