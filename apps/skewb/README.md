@@ -1,0 +1,49 @@
+# Skewb: guided
+
+A web page: a scrambled or a ready Skewb, then it guides to the solved one with a realistic drawn Skewb and subtitles, in English and Hebrew. All of it runs in the browser. Not on the site yet; photos (#149) and the voice (#150) are still to come. The choices it takes: `PLAN.md`. Copied from `../beginner-3x3`, same names of files and ids.
+
+| File | What it does |
+| --- | --- |
+| `src/engine.js` | **the solution**: the guide's four steps and nothing else. It gets no Skewb that it can turn; it says one thing to do |
+| `src/page.js` | reads the 10 cases from the guide's page (its `data-case` marks, written by `tools/skewb/marks.py`) |
+| `src/recipe.js` | a mark of each step's words; if they change, a check fails until someone has looked at `engine.js` |
+| `src/cube.js`, `src/legal.js` | the Skewb: 30 squares, `U` a centre, `UURF` the U side of corner URF; the names of the colours |
+| `src/guide.js`, `src/way.js` | the steps for the reader, "Beginner" and "Advanced"; the change between them |
+| `src/say.js`, `src/he.js`, `src/words.js` | every sentence; its Hebrew; all other texts of the page |
+| `src/render.js`, `src/draw.js`, `src/arrows.js` | the realistic Skewb (WebGL), hidden faces, outlines, arrows |
+| `src/app.js`, `src/pace.js`, `src/voice.js`, `src/lasting.js` | the page; all its times; the voice (off until there are clips: `VOICE` in `app.js`); keeping on the private page |
+| `src/version.js` | the version, x.y: `python3 tools/app-version-check.py` |
+| `cubes.json`, `src/bank.js`, `build/bank.mjs` | the ready Skewbs; together they use all 10 cases |
+| `build/preview.py` | a copy that stands alone, to try it as a private page |
+
+## The voice (#150, prepared; no clip yet)
+
+When the words are accepted, in this folder:
+
+1. Copy the clips that `../beginner-3x3/voice/` and `voice/he/` have already: same words, same file name (7 English, 6 Hebrew).
+2. `node build/voice_list.mjs en > LIST.txt`, then `python3 ../../tools/bandaged-5x5/video/voice_clips.py LIST.txt voice`.
+3. `node build/voice_list.mjs he > LIST.txt`, then `python3 build/voice_he_clips.py LIST.txt voice/he`. A few words get vowel points: `ONLY` in `src/he.js`.
+4. `node build/voice_list.mjs > voice/sentences.txt`, `node build/voice_list.mjs index`, `python3 build/voice_speed.py` and `... he`.
+5. `VOICE = true` in `src/app.js`, and a new version.
+
+## Tests
+
+| Command, in this folder | What it looks at |
+| --- | --- |
+| `python3 test/qa.py [live] [--done]` | **everything at once,** about 80 seconds; `live` when the app is on the site |
+| `node test/comments.cjs [live] [issues] [148]` | one test for each issue, in a browser: FIXED or OPEN. Needs `NODE_PATH=$(npm root -g)`, as all `.cjs` |
+| `node test/features.cjs [live] [WORD]` | the features of the common list that no other test looks at: My Skewbs, the way changed anywhere, small phones, `>>`, the pace, outlines |
+| `node test/update.cjs`, `node test/early.cjs` | an update while the page is open; a tap before the app is ready, on a slow connection |
+| `node test/live.cjs [here]` | four screens, 240 quick taps, a reload |
+| `python3 ../../tools/skewb/marks.py --check`, `node test/page.mjs`, `node test/links.mjs` | the marks, the guide's words, the links into the guide |
+| `python3 test/cube_model.py` | the Skewb turns like `guides/skewb/model.py` |
+| `python3 test/stress.py a 3000`, `... broken` | random Skewbs with a referee after every case; 22 spoiled pages must all be found |
+| `node test/script.mjs 1500`, `node test/hebrew.mjs` | both ways, every sentence is said; every text has its Hebrew |
+| `node build/bank.mjs check` | the ready Skewbs use every case |
+| `node test/buttons.cjs [390 760]` | ⏮ ⏭, a reload, a lost picture, Advanced, "I'm lost", My Skewbs, in a browser |
+| `node test/turns.cjs [1000] [3] [fast]` | a tap on Next every 1000 ms: is every turn drawn to its end, with 5 pictures or more? |
+| `node test/star_shot.cjs OUT.png 5` | the star algorithm on a phone: first page, half round, last page |
+| `node test/row_look.cjs OUT.png 3 5 advanced` | a film strip of one page while its turns run |
+| `node test/motion.cjs skewb 1000 [3]` | how many turns a reader sees who taps Next every 1000 ms, and the time between two pictures; also for `beginner-3x3` |
+| `node test/preview_look.cjs OUTDIR` | the copy that `build/preview.py` makes starts and guides |
+| `node test/page_look.cjs OUTDIR [390 760] [he]` | the whole app in a browser, with pictures. Needs `NODE_PATH=$(npm root -g)` |
