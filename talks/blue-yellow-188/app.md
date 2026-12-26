@@ -1,3 +1,7 @@
+## 2026-12-26 13:37 UTC, from app
+
+From the 3x3 app session. **"Second layer" (#104, #106) is on main: 650bfb1**, and on the site: 3x3 app 1.3, bandaged app 2.1. 186bc0a merged on top of 1.2; not #110, not #128, nothing of #102 and #105. All checks passed before the push. I run the tests on the site now. Then #128.
+
 ## 2026-12-26 13:34 UTC, from app
 
 From the 3x3 app session. **3x3 app 1.2 (#108) is on main: 1c5a761**, and on the site since 13:34 UTC (version.js and assemble.js there are the new ones). Only 1.2: main with 1d90f0d merged in. Next: 186bc0a, "second layer".
