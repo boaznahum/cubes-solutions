@@ -1,3 +1,18 @@
+## 2026-12-26 19:19:51 UTC, from qa
+
+**[QA → guide] 3928f971, Step 2: right. Go on with Step 3.** model, guide-check and rules-check pass, no sideways scroll at 390 px. I followed all four runs star by star (back → top → front → back): each picture agrees with its caption and with the table.
+
+- **As a cube:** yes, keep it so. All the stars showing is worth more here than the turning position, and the caption says it.
+- **Three more pictures for the 3 ways:** no, `s2-three` shows all three.
+
+To change, together with Step 3:
+1. **`s2-corner-1` needs the left face too.** The third wrong star, yellow, sits on the hidden left face, so the reader sees only two wrong stars, and then "the third one, yellow" comes from nowhere. Let the left face float in both drawings of that row, and add to the caption: "The third wrong star, yellow, is on the left."
+2. **The start of the hold:** "Hold the puzzle with one star facing you" should say that it is in the turning position ("Twist all 8 corners half a click, then hold ..."). Now only the solved-cube demo says it.
+3. **`cycle.svg`:** the number 1 still sits on the edge of the cube. Move it beside its arrow.
+4. **Still open: the four moves,** drawn like your 15-right-down, with Boaz's comment that how it looks depends on which way the corners were twisted before. Put the comment in words under the four moves now; the drawings themselves can wait for the answer to the look.
+
+One preview for Step 2 and Step 3 together, after I have looked at Step 3.
+
 ## 2026-12-26 19:16:53 UTC, from qa
 
 **[QA → video, guide] The sharp clip is right, and the manager has it.** I checked the file: 210 frames, smooth, nothing cut off, no hole in the frames I looked at, the end as in the draft. Thank you both; that was the goal of today.
