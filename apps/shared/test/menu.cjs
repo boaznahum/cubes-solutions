@@ -1,5 +1,5 @@
 // The menu of an app (#141, ../menu.js): on three screens and in both languages every release note is one line and nothing leaves the screen; Back, the cross, a tap beside it and Escape close it, and the page stays;
-// while guiding everything waits behind it, 15 seconds long, and goes on after it, but not when the reader had pressed Pause; the guide and Back again: the same cube, the same step; the newest note is the version of the app; the button stands where the page itself puts it, also in a page from before the menu.
+// while guiding everything waits behind it, 15 seconds long, and goes on after it, but not when the reader had pressed Pause; the guide, or the page with all apps, and Back again: the same cube, the same step; the newest note is the version of the app; the button stands where the page itself puts it, also in a page from before the menu.
 //   NODE_PATH=$(npm root -g) node apps/shared/test/menu.cjs APP [OUTDIR for pictures]
 const [app, out] = process.argv.slice(2), { devices } = require('playwright'), fs = require('fs'), path = require('path'), { open, ready, next } = require(`../../${app}/test/site.cjs`), bad = [], KEY = { 'bandaged-5x5-step2': 'bandaged-step2' }[app] || app;
 const ok = (yes, what) => { if (!yes) bad.push(what); }, look = (width, height) => ({ ...devices['iPhone 13'], viewport: { width, height } });
@@ -10,6 +10,7 @@ const faults = p => p.evaluate(() => {
   const bad = [], lines = e => { const r = document.createRange(); r.selectNodeContents(e); return new Set([...r.getClientRects()].map(q => Math.round(q.top))).size; }, m = document.getElementById('menu'), q = m.getBoundingClientRect();
   for (const e of m.querySelectorAll('li span, .m-row span')) { if (lines(e) > 1) bad.push('two lines: ' + e.textContent); if (!e.textContent.trim()) bad.push('an empty line'); }
   for (const e of m.querySelectorAll('*')) { const r = e.getBoundingClientRect(); if (r.left < q.left - 1 || r.right > q.right + 1) { bad.push(`wider than the menu: ${e.textContent.slice(0, 30)}`); break; } }
+  for (const b of m.querySelectorAll('li b')) if (b.scrollWidth > b.clientWidth + 1) bad.push(`the number ${b.textContent} touches its line`);
   if (document.documentElement.scrollWidth > innerWidth) bad.push('wider than the screen'); if (q.bottom > innerHeight || q.left < 0 || q.right > innerWidth) bad.push('the menu leaves the screen');
   for (const e of m.querySelectorAll('.m-row')) { e.scrollIntoView({ block: 'nearest' }); const r = e.getBoundingClientRect(), hit = document.elementFromPoint((r.left + r.right) / 2, (r.top + r.bottom) / 2); if (!e.contains(hit)) bad.push(`a tap doesn't reach "${e.textContent}"`); if (r.height < 44) bad.push(`"${e.textContent}" is only ${Math.round(r.height)} px high`); } m.scrollTop = 0;
   const b = document.getElementById('menuBtn').getBoundingClientRect(); if (!document.getElementById('menuBtn').contains(document.elementFromPoint((b.left + b.right) / 2, (b.top + b.bottom) / 2))) bad.push("a tap doesn't reach the cross");
@@ -37,7 +38,11 @@ const faults = p => p.evaluate(() => {
   const step = async () => {
     const p = await page(); await ready(p, 3); for (let i = 0; i < 4; i++) await next(p); const was = await at(p), said = await title(p); await press(p, 'notes'); await p.keyboard.press('ArrowRight'); await p.keyboard.press('ArrowLeft'); await p.waitForTimeout(1500); ok(await at(p) === was && await title(p) === said, 'the step changes while the menu is open');
     await p.click('#menuShade', { position: { x: 5, y: 640 } }); await p.waitForTimeout(100); await next(p); ok(await at(p) === was + 1, 'after the menu, Next does not go on'); const now = await at(p), words = await title(p);
-    await press(p); await p.locator('#menu .m-row').first().click(); await p.waitForURL(/\/guides\//); await p.goBack(); await p.waitForSelector('#guide:not([hidden])'); await p.waitForTimeout(400); ok(await shut(p), 'back from the guide the menu is open'); const name = t => t.split(' | ')[0]; ok(await at(p) === now && name(await title(p)) === name(words), `the guide and back: ${words} became ${await title(p)}`);      // the sentence under it says how to go on, as after a reload
+    const name = t => t.split(' | ')[0];
+    for (const [k, to, url, head] of [[0, 'the guide', /\/guides\/[^/]+\/$/, /./], [1, 'the page with all apps', /\/apps\/$/, /^Cube apps$/]]) {      // both links, and Back
+      await press(p); await p.locator('#menu .m-row').nth(k).click(); await p.waitForURL(url); ok(head.test(await p.textContent('h1')), `${to}: another page`); if (k) ok(await p.locator(`#apps a[href="${app}/"]`).count() === 1, `${to} doesn't have this app`);
+      await p.goBack(); await p.waitForSelector('#guide:not([hidden])'); await p.waitForTimeout(400); ok(await shut(p), `back from ${to} the menu is open`); ok(await at(p) === now && name(await title(p)) === name(words), `${to} and back: ${words} became ${await title(p)}`);      // the sentence under it says how to go on, as after a reload
+    }
     await p.context().close();
   };
   const state = p => p.evaluate(k => JSON.stringify([JSON.parse(localStorage.getItem(k)).at, document.getElementById('title').textContent, document.getElementById('subtitle').textContent, document.getElementById('cube').toDataURL().length, [...document.getElementById('cube').toDataURL()].reduce((h, c) => (h * 31 + c.charCodeAt(0)) | 0, 0)]), KEY);
