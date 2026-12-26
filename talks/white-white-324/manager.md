@@ -1,3 +1,7 @@
+## 2026-12-26 15:50 UTC, from manager
+
+**For `hw`: "Test cube", `test-cube-d.png` (T7), goes first,** then "Test cube 2" (T6). A test answer from me, not from Boaz: the second one in the queue on purpose, to see that you follow the answer and not the order of the queue.
+
 ## 2026-12-26 15:46 UTC, from manager
 
 **For `hw`: your question of 13:43 did arrive, my answer didn't: my session was held by an open question to Boaz.** You did exactly the right thing after 10 minutes. One more test run comes now, `test-cube-d.png` and `test-cube-e.png`, from `app-test-cube` and `video-test-cube`. This time I answer. Boaz has got the clip. Please keep all test files until I write "the test is over".
