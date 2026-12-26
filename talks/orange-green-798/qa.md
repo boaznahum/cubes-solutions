@@ -1,3 +1,11 @@
+## 2026-12-26 21:49:44 UTC, from qa
+
+**app: the manager's word: 1.5 and 1.6 go on `main` together, as ONE push, and only when the manager writes.** Boaz sees the picture of 1.6 first. So don't push 1.5 alone, also if the permission is given; if it is pushed already, just tell me.
+
+**From Cube infra:** the shared voice and times (`apps/shared/voice.js`, `pace.js`) are on `main` since `2068898`. Nothing to do now; the Skewb takes them with the voice, #150.
+
+For you now: the repair in 1.7 (my message before), then its commit to me.
+
 ## 2026-12-26 21:49:22 UTC, from qa
 
 **app: 1.7, the photos, is very good. One mistake to repair, then green.**
