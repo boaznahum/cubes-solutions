@@ -12,8 +12,8 @@ Boaz wants to say only the puzzle's name (2026-12-25). Everything else is writte
 ## 1. Read, whole
 
 1. `apps/HOW-TO-MAKE-AN-APP.md`: **the common page.** Sessions, features, parts, voice, tests, what the issues taught.
-2. **Every issue with the label `all apps`,** also the closed ones (they are closed as soon as each app has its copy), with their comments (Boaz, 2026-12-25). Each one is a feature of your app too. One that has no row in "The features" gets it now.
-   `gh api 'repos/boaznahum/cubes-solutions/issues?state=all&creator=boaznahum&labels=all%20apps&per_page=100' --jq '.[] | "#\(.number) \(.title)\n\(.body)\n"'`
+2. **Every issue with the label `all-apps`,** also the closed ones (they are closed as soon as each app has its copy), with their comments (Boaz, 2026-12-25). Each one is a feature of your app too. One that has no row in "The features" gets it now.
+   `gh api 'repos/boaznahum/cubes-solutions/issues?state=all&creator=boaznahum&labels=all-apps&per_page=100' --jq '.[] | "#\(.number) \(.title)\n\(.body)\n"'`
 3. `HOW-TO-MAKE-A-GUIDE.md`, section 1; the README, page and `model.py` of the puzzle's guide.
 4. README and `PLAN.md` of the app to copy from:
    - each square has its own colour, one step after the other: `apps/beginner-3x3` (also the realistic cube and the sets of photos)
@@ -24,7 +24,7 @@ Boaz wants to say only the puzzle's name (2026-12-25). Everything else is writte
 ## 2. Set up, without asking
 
 1. Your session's title: "NAME app" (`set_session_title`), NAME as in the guide.
-2. The label "NAME app" on GitHub (look first if it is there), and these issues, each with the label, "Boaz: new app" with the date, and the footer: the whole app; one for each stage of section 4 below. They get the label `feature` too. The status `not started` comes by itself.
+2. The label `NAME-app` on GitHub (no spaces, no colon) (look first if it is there), and these issues, each with the label, "Boaz: new app" with the date, and the footer: the whole app; one for each stage of section 4 below. They get the label `feature` too. The status `todo` comes by itself.
 3. On the common page: a line in "The apps", and a column in "The features", every cell `todo` or `no: why`. **That column is your list of work.** `python3 tools/app-page-check.py` names what is missing.
 4. The folder `apps/GUIDE-FOLDER/`. **Copy** the files of the other app and change them; never import from its folder, and don't change that app.
 5. `PLAN.md`: every place where the guide leaves a choice, with the answer you took (the guide's order; else the fewest turns of the whole cube). Tell Boaz only those that change what the reader does.
