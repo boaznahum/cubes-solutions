@@ -6,6 +6,7 @@
 // tiles: the same for more than one tile (steps 3 and 4). along: outlines that go with one turn. part: 3, 4 or 5; step 2 has none. before, pale: guide5.js.
 // open: the outlines before the first case, only the orange tile.
 // Two ways. "learn" walks the recipe stop by stop, also where nothing fits. "quick" goes straight to the case that fits.
+import { slots } from './slot.js';
 import { far } from './arrows.js';
 import { search } from './engine.js';
 import { UP, moved, pieceOf, yellowLayer } from './cube.js';
@@ -119,7 +120,8 @@ function pointed(s) {
 }
 /** All steps from this cube to the end: step 2 (unless it is done), then 3 and 4 (guide34.js), 5 (guide5.js) and 6 (guide6.js). later: the cases of steps 3 to 6 (page.js);
  *  without them only step 2; without those of step 6 up to step 5, without those of step 5 up to step 4. Each: {round, cube (before the turn), turn: [moves], title, lines, say, marks, wait, ...} */
-export function script(start, cases, way, from = 'photos', later = null) {
+export const script = (...of) => slots(all(...of));
+function all(start, cases, way, from = 'photos', later = null) {
   const steps = [], cube = start.copy(), downOf = c => c.look().filter(t => !UP.includes(t));
   let round = 0;
   const slow = () => wayAt(way, round) === 'learn';

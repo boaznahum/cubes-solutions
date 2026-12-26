@@ -109,7 +109,7 @@ export class Drawing {
         if (Math.abs(flat) === 2.5) this.face(cube, 'FRBLUD'['0,0,1|1,0,0|0,0,-1|-1,0,0|0,1,0|0,-1,0'.split('|').indexOf(n.join())], [0, 0, 0], id => { const p = PLACE[id][axis]; return p >= from && p <= to ? rot : null; });
       }
       // the outlines on this slab, before the nearer slabs cover what is behind them
-      if (t) for (const m of marks) this.outline(m, id => { const p = PLACE[id][axis], back = (FLOAT[id[0]] || [0, 0, 0]).map(v => -v); return p >= from && p <= to && dot(rot(SPIN[id]), VIEW) > 1e-6 ? q => rot(add(q, back)) : null; });
+      if (t) for (const m of marks) this.outline(m, id => { const p = PLACE[id][axis], back = (FLOAT[id[0]] || [0, 0, 0]).map(v => -v); const go = m.still ? v => v : rot; return p >= from && p <= to && dot(go(SPIN[id]), VIEW) > 1e-6 ? q => go(add(q, back)) : null; });      // (still: a place that its layer doesn't take along, #75)
     }
   }
   stop() { this.run++; }
@@ -171,7 +171,7 @@ export class Drawing {
         if (f === 1) break;
         await new Promise(r => setTimeout(r, 16));
       }
-      c = c.copy().turn(m); marks = marks.map(x => ({ ...x, place: moved(x.place, m) }));
+      c = c.copy().turn(m); marks = marks.map(x => (x.still ? x : { ...x, place: moved(x.place, m) }));
       this.show(c, marks);
       await new Promise(r => setTimeout(r, 260 / this.rate));
       if (run !== this.run) return false;

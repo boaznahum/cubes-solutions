@@ -378,7 +378,8 @@ async function go(i, done = 0, fast = false) {               // done: turns of t
   box.scrollTop = 0; edges();
   let tiles = (s.tiles || (s.tile ? [s.tile] : [])).map(t => s.turn.slice(0, done).reduce((l, m) => moved(l, m), t));      // the moves of a case: the orange outline stays on the tile
   const orange = () => tiles.map(place => ({ place, colour: 'orange' }));
-  let drawn = s.before && !done ? s.before : tiles.length ? orange() : done < moves || s.acts.some(a => a.marks) ? [] : open;   // the outlines that are on the cube now
+  const going = done ? s.acts.filter(a => a.move)[done]?.along : null;
+  let drawn = going || (s.before && !done) ? (going || s.before).map(({ still, ...m }) => m) : tiles.length ? orange() : done < moves || s.acts.some(a => a.marks) ? [] : open;   // the outlines that are on the cube now
   drawing.show(cube, drawn);
   // a sentence, and while it is said the outlines fade in
   const point = async (text, marks) => { const [said, there] = await Promise.all([speak([text]), wait(WORD).then(ok => ok && drawing.fade(cube, drawn, marks, FADE))]); drawn = marks; return said && there; };
@@ -394,7 +395,7 @@ async function go(i, done = 0, fast = false) {               // done: turns of t
     if (!a.move) continue;
     const along = a.along || orange(); drawing.arrows = []; skipTalk(false); talks = false;
     if (!(await drawing.play(cube, [a.move], along)) || !on()) return;
-    cube = cube.copy().turn(a.move); tiles = tiles.map(t => moved(t, a.move)); drawn = along.map(m => ({ ...m, place: moved(m.place, a.move) }));
+    cube = cube.copy().turn(a.move); tiles = tiles.map(t => moved(t, a.move)); drawn = along.map(m => (m.still ? m : { ...m, place: moved(m.place, a.move) }));
     talks = true; turned = ++done; if (done === moves && s.together) title(s);
     if (left && !--left) { hurry(false); if (!paused) turnOf(false); }                 // the end of the row: as always again
   }
