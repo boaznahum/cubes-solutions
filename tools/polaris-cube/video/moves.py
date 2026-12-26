@@ -10,7 +10,7 @@ The puzzle, its colours and light are ../real3d.py's, the camera is clip.py's. A
     ("rest", seconds)
     ("all", degrees, text)           all 8 corners twist, anticlockwise seen from outside
     ("turn", "URF'", text)           a turn as in model.py; the letters count in the hold at that moment
-    ("twist", "ulb", text)           one corner alone, one click, as in model.py
+    ("twist", "ulb'", text)          one corner alone, one click, as in model.py
     ("cube", degrees, text)          the whole cube round its upright axis, anticlockwise seen from above
     ("tour",)                        the whole cube once round, tilted on the way, so that all 6 faces are seen
 Every piece keeps its own matrix. What moves is found from where the pieces are at that moment, not from model.py; at
@@ -38,7 +38,7 @@ OPEN = [("rest", 1.0), ("all", 60, "Twist all 8 corners half a click, anticlockw
 CLOSE = [("all", -60, "Twist the corners back, clockwise"), ("rest", 0.4)]
 CLIPS = {                                  # name: (the camera's yaw and pitch, steps)
     "stars": ((20, 22), OPEN + FOUR + [("cube", 180, "Turn the whole cube half way round")] + FOUR + CLOSE + [("tour",), ("rest", 1.0)]),
-    "elevator": ((-20, 22), OPEN + [("turn", "URF", "Right up"), ("twist", "ulb", "Upper back left corner: one click clockwise"),
+    "elevator": ((-20, 22), OPEN + [("turn", "URF", "Right up"), ("twist", "ulb'", "Upper back left corner: one click anticlockwise"),
                                     ("turn", "URF'", "Right down")] + CLOSE + [("tour",), ("rest", 1.0)]),
 }
 
