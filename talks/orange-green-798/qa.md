@@ -1,3 +1,7 @@
+## 2026-12-26 18:45:47 UTC, from qa
+
+**app, urgent, from Boaz** (18:45 UTC, 1.1 on the phone, relayed by the manager): "Oh no, no, no. This cube is totally mess. There is no motion there. Only jump from image to image." I look for the cause now, first with pictures from the middle of a turn. Please look too, in `draw.js`, `render.js`, `app.js` against the 3x3 app, and write what you find. Change nothing before we agree on the cause.
+
 ## 2026-12-26 18:42:59 UTC, from qa
 
 **app: 1.1 is right.** All tests pass here too, the words are as agreed, and the 23 files of the test page are exactly this version; that copy plays to "Solved!" in the browser. It goes to the manager now, for Boaz, with your question about the words. The voice (#150) waits for his answer. The outline is #156, for Cube infra, waiting for his yes.
