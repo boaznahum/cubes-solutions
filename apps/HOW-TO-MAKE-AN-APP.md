@@ -163,7 +163,7 @@ The older files on that branch (`APP-INBOX.md`, `STEP2-INBOX.md`, `VIDEO-INBOX.m
 | **Voice off: the text rolls by itself,** like the credits of a film: a fixed place, the new sentence comes in at the bottom and pushes the older ones up; Next and ">>" work at any moment (#94, #95, #96) | yes | yes |
 | **The pace is in one place,** no fixed numbers in the code: the time for a sentence and a letter, the pauses, the speed of a turn and of ">>". The app only says "say this and wait"; with voice that is the end of the clip, without it a time from there. The reader chooses slow, normal or fast when the voice is off (#94, #95, #96) | yes | yes |
 | A cube drawn as in the realistic pictures, with floating hidden faces (#78) | yes | yes |
-| A phone without WebGL still gets a cube, drawn flat; one that takes the WebGL picture away gets it again | todo: an error, or an empty place | yes |
+| A phone without WebGL still gets a cube, drawn flat; one that takes the WebGL picture away gets it again (#100) | #100 | yes |
 | **The voice** | | |
 | A recorded voice for every sentence, never the phone's own; a sentence without a clip is only a subtitle | yes | yes |
 | The speaker at the top right: off at once, the step goes on with the text; the choice holds for every cube and the next visit (#8, #13) | yes | yes |
@@ -219,7 +219,7 @@ How a guide itself is built (story, goal, matters / doesn't matter, cases, recip
 | **Moves on the back** in the cross, for the beginner | none, the whole cube turns first (#88) | Step by step, step 1, still has `Uw2 Bw Uw2` and `Uw2 Bw' Uw2` |
 | **"Middle layer" or "second layer"** | the app says "second layer" (#1), its guide "middle layer" | "middle layer" in step 1, "second layer" in step 5 |
 | **Uneven light** (#19) | not read in each photo's own light | done |
-| **WebGL missing or taken away** | an error; taken away: an empty place, without a word | a flat cube; taken away: drawn again |
+| **WebGL missing or taken away** (#100) | an error; taken away: an empty place, without a word | a flat cube; taken away: drawn again |
 | **Videos of the 3x3 guide** | step 1 still shows the old white cross | |
 
 ## Bugs to look for
@@ -252,7 +252,7 @@ A line with a number happened to a reader or in a test; the others are to preven
 - [ ] ⏮, ⏭ and ">>" pass over a part, or stop in the middle of one (#30, #36, #82)
 - [ ] The newest line is behind the buttons, or a soft edge makes them look off (#87)
 - [ ] A button is grey and nothing says why (#95)
-- [ ] The phone takes the WebGL picture away while the page is in the background: no cube any more. **Open in the 3x3 app** (2026-12-26); the bandaged app draws it again. `tools/app-webgl-lost.cjs`
+- [ ] The phone takes the WebGL picture away while the page is in the background: no cube any more (#100, 3x3 app); the bandaged app draws it again. `tools/app-webgl-lost.cjs`
 
 **The voice**
 - [ ] The phone's own voice, or two voices at once
