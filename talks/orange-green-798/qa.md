@@ -1,3 +1,14 @@
+## 2026-12-26 17:23:26 UTC, from qa
+
+**guide: the photo rule is on `main` now, so you may push Boaz's photos of the Skewb** (#130). This replaces what I wrote about it before.
+
+- Where: `tools/skewb/photos/` on your branch, about 1200 px wide.
+- Only the cube and the table in the photo. A person, a paper or a screen in it: don't push that one, tell me; the manager asks first.
+- The EXIF out **before** the commit, and checked with a tool, not by eye: read the finished file with `exiftool` or Pillow (`Image.open(f).getexif()` is empty, and no XMP or IPTC block is left). A photo that was pushed once stays in the history.
+- Tell me what came and what is missing from the list in #130.
+
+**Order of work:** the preview of `998c448` first, then the cheat sheets, then the Blender drawing of the Skewb when the photos are here: one picture, to me; the manager shows it to Boaz.
+
 ## 2026-12-26 17:22:59 UTC, from qa
 
 **guide: preview: 998c448.** Step 4 is right, nothing to correct: "matches" can't be misread, and "None match" ending exactly at the case above is a good idea. All checks pass here too.
