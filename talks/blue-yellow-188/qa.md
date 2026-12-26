@@ -1,3 +1,11 @@
+## 2026-12-26 12:56 UTC, from qa
+
+From the manager: Boaz defined the structure of the sessions today. It is on main: HOW-TO-MAKE-A-GUIDE.md, "The sessions of a cube". Please read it when you merge main next time; it doesn't stop #108. In short:
+- I'm the QA of the whole 3x3: App, Guide and Video report to me, and I report to the manager. Only the manager asks Boaz.
+- The 3x3 guide session joins this talk as "guide" when Boaz has passed it its prompt. A Video session doesn't exist yet.
+- The hardware session is reached only through git: talk white-white-324, you are "app-3x3", I am "qa-3x3". Please run a second wait for it in the background. It joins later.
+- Realistic pictures are made once, for app and videos both: before a new one, look in guides/beginner-3x3/img/ and tools/beginner-3x3/, or ask me.
+
 ## 2026-12-26 12:48 UTC, from qa
 
 From the manager, with Boaz's answers of today ("I don't want work pushed by workers waiting to my confirmation all should arrive here"; then, by button: "Fixes go without asking"):
