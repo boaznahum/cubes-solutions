@@ -50,9 +50,9 @@ export function colourReader({ n, plain, middle: heavy }) {
     const all = faces.map(f => Object.fromEntries(CS.map(c => [c, ownLight(f, c)])));
     return ORDERS.map(p => [p.reduce((s, c, i) => s + all[i][c][0], 0), p]).sort((a, b) => a[0] - b[0]).slice(0, few).map(([, centre]) => ({ centre, lamps: centre.map((c, i) => all[i][c][1]) }));
   }
-  /** How far each square is from each colour when a lamp may shine on it: [photo][square]{colour: distance}. */
-  function shining(faces, centre) {
-    const all = faces.map(f => f.squares.map(linear)), mids = CS.map(c => all[centre.indexOf(c)][M]), white = mids[CS.indexOf('W')], top = Math.max(...white, .05);
+  /** How far each square is from each colour when a lamp may shine on it: [photo][square]{colour: distance}. lamps: the own light of each photo, to be taken away first (none: the photos as they are). */
+  function shining(faces, centre, lamps) {
+    const all = faces.map((f, i) => f.squares.map(q => (lamps ? under(linear(q), lamps[i]) : linear(q)))), mids = CS.map(c => all[centre.indexOf(c)][M]), white = mids[CS.indexOf('W')], top = Math.max(...white, .05);
     const could = mids.map((m, i) => DARKER.flatMap(a => (CS[i] === 'W' ? [0] : SHINE).map(g => [labOf(m.map((v, k) => Math.min(1, v * Math.exp(a) + g * white[k] / top))), 4 * Math.abs(a) + 10 * g])));
     return all.map((sq, i) => sq.map((v, k) => { const p = labOf(v); return Object.fromEntries(CS.map((c, n) => [c, k === M ? (c === centre[i] ? 0 : 45) : could[n].reduce((s, [q, price]) => Math.min(s, price + Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2])), 45)])); }));
   }

@@ -1,4 +1,5 @@
 // Six read faces, in any order and any way round -> one cube. The light and the colours: apps/shared/light.js.
+import { assign } from '../../shared/assign.js';
 import { colourReader, far, mid, spun } from '../../shared/light.js';
 import { big, CELLS, Cube, PIECES, FACES, kind, pieceOf } from './cube.js';
 
@@ -110,6 +111,40 @@ function common(faces, c) {
   return best;
 }
 
+const each25 = col => CS.every(c => CELLS.filter(id => col[id] === c).length === 25);
+// Square by square a sticker with a lamp on it can't be told from another colour. But every piece is there once: of all real cubes the one is taken whose colours are nearest to the photos.
+/** A piece's squares in the order in which its colours are compared: a corner clockwise, an edge half as in its name. */
+const order = ({ ids, type }) => (type === 'corner' ? (handed(ids) ? ids : [ids[0], ids[2], ids[1]]) : type !== 'midge' && !halfForm(ids) ? [ids[1], ids[0]] : ids);
+const SPOTS = [...['corner', 'midge', 'wing'].map(t => RING.filter(p => p.type === t).map(order)), ...INNER.map(t => CELLS.filter(id => kind(id) === t).map(id => [id]))].map((spots, k) => ({ spots, turns: [3, 2, 1, 1, 1][k], homes: spots.map(s => s.map(id => SOLVED[id])) }));
+/** The nearest cube with all the right pieces. d: {square: {colour: how far}}. */
+function nearest(d) {
+  const col = Object.fromEntries(FACES.split('').map(f => [f + '33', CS.find(c => d[f + '33'][c] === 0)])); let cost = 0, gap = 1e9;
+  for (const { spots, turns, homes } of SPOTS) {
+    const way = spots.map(s => homes.map(h => { let least = [1e9]; for (let by = 0; by < turns; by++) { const c = h.reduce((t, x, i) => t + d[s[(i + by) % s.length]][x], 0); if (c < least[0]) least = [c, by]; } return least; }));
+    const to = assign(way.map(r => r.map(x => x[0])));
+    to.forEach((h, i) => to.slice(0, i).forEach((g, j) => { if (homes[h].join() !== homes[g].join()) gap = Math.min(gap, way[i][g][0] + way[j][h][0] - way[i][h][0] - way[j][g][0]); }));
+    to.forEach((h, i) => { const [c, by] = way[i][h]; cost += c; homes[h].forEach((x, k) => { col[spots[i][(k + by) % spots[i].length]] = x; }); });
+  }
+  return { col, cost, gap };
+}
+/** No light alone gives a real cube: a lamp may shine on some stickers (#139). The nearest real cube whose long tiles are real too, if the photos need little bending for it. */
+function shone(faces, c, best) {
+  const first = d => CS.reduce((a, b) => (d[b] < d[a] ? b : a)), own = ownLights(faces, 2); let top = null;
+  for (const { centre, lamps } of [...(c.error ? [] : [{ centre: c.centre }]), ...own]) {
+    const look = shining(faces, centre, lamps), read = look.map(sq => sq.map(first)), nr = Object.fromEntries(centre.map((x, i) => [FACE_OF[x], i]));
+    for (const w of orderly(sidesOf(faces, centre, read))) {
+      const d = {}; for (const f in w.at) w.at[f].forEach((id, k) => { d[id] = look[nr[f]][k]; });
+      const { col, gap } = nearest(d), bad = wrong(col, w.prs); if (bad) continue;
+      const bent = CELLS.reduce((t, id) => t + d[id][col[id]] - d[id][first(d[id])], 0);
+      if (!top || bent < top.bent) top = { bad, col, prs: w.prs, bent, gap };
+    }
+  }
+  return top && top.bent < BENT && top.gap > GAP ? top : best;
+}
+/** BENT: the photos may be bent only so little for it. Made-up shine on six cubes: right ones mostly under 8, wrong ones from 21.
+ *  GAP: every other real cube must be so much further away. Two small squares of a face can change places and it is still a real cube: wrong ones had 0 to 5. */
+const BENT = 8, GAP = 7;
+
 /** faces: six of readFace(). Returns {cube, bad, yellow, counts} or {error, ...}. bad = 0: every piece and every long tile is real;
  *  badTiles = 0: the long tiles are (all that step 2 needs). */
 export function assemble(faces) {
@@ -120,6 +155,7 @@ export function assemble(faces) {
     if (r.bad && !c.error && o.centre.join() === c.centre.join()) for (let i = 0; i < 6; i++) for (const t of [0, 1, 2]) { const read = (r.read || o.read).map((v, j) => (j === i ? c.read[t][i] : v)), x = together(faces, o.centre, read); if (x.bad < r.bad) r = { ...x, read }; }
     if (r.bad < best.bad) best = r; if (!best.bad) break;
   }
+  if (!each25(best.col)) best = shone(faces, c, best);             // (each colour 25 times and still no real cube: stickers changed places, no light does that)
   if (c.error && best.bad > LIMIT) return c;
   const t = tilesOf(best.prs);
   const r = judge(new Cube(best.col, t.tiles), best.bad, t.bad);
@@ -131,23 +167,24 @@ export function assemble(faces) {
 function waysOf(face, colours, joined) {
   let at = [...Array(25).keys()]; const seen = new Set();          // photo square -> square on the face
   return [0, 1, 2, 3].map(() => {
-    const id = k => face + (Math.floor(at[k] / 5) + 1) + (at[k] % 5 + 1), out = [Object.fromEntries(colours.map((v, k) => [id(k), v])), joined.map(([a, b]) => [id(a), id(b)])];
+    const id = k => face + (Math.floor(at[k] / 5) + 1) + (at[k] % 5 + 1), out = [Object.fromEntries(colours.map((v, k) => [id(k), v])), joined.map(([a, b]) => [id(a), id(b)]), colours.map((_, k) => id(k))];
     at = at.map(spin);
     return out;
   }).filter(([col, prs]) => { const k = Object.keys(col).sort().map(id => col[id]).join('') + prs.map(p => p.slice().sort().join()).sort(); return !seen.has(k) && seen.add(k); });
 }
 /** The six faces with these colours, turned so that they make the most real cube. */
 function together(faces, centre, read) {
-  return best(Object.fromEntries(faces.map((f, i) => [FACE_OF[centre[i]], waysOf(FACE_OF[centre[i]], read[i], f.joins.filter(j => j[2] > LONG))])))[0];
+  return best(sidesOf(faces, centre, read))[0];
 }
+const sidesOf = (faces, centre, read) => Object.fromEntries(faces.map((f, i) => [FACE_OF[centre[i]], waysOf(FACE_OF[centre[i]], read[i], f.joins.filter(j => j[2] > LONG))]));
 /** All cubes that these six photos can show: [cube, ...]. More than one: the photos can't tell, only the reader can (#53). */
 export function fits(cube) {
   const pairs = Object.entries(cube.long()).filter(([a, b]) => a < b), nr = id => (id[1] - 1) * 5 + +id[2] - 1, seen = new Set();
   return best(Object.fromEntries([...FACES].map(f => [f, waysOf(f, CELLS.filter(id => id[0] === f).sort().map(id => cube.colours[id]), pairs.filter(p => p[0][0] === f).map(p => p.map(nr)))])))
     .map(r => new Cube(r.col, tilesOf(r.prs).tiles)).filter(c => { const k = CELLS.map(id => c.colours[id]).join('') + c.look().sort(); return !seen.has(k) && seen.add(k); });
 }
-/** sides: {face: its ways round}. All ways to put them together that are equally good, and none is better: [{bad, col, prs}, ...] */
-function best(sides) {
+/** sides: {face: its ways round}. The ways to put them together, the most likely ones first: [{col, prs, at}, ...] */
+function* orderly(sides) {
   // two faces that meet: how many squares along their edge are pieces the cube doesn't have
   const meet = {};
   for (const p of RING) if (p.ids.length === 2) {
@@ -162,10 +199,16 @@ function best(sides) {
     ways.push([pairs.reduce((s, [a, b]) => s + (meet[a + w[a] + b + w[b]] || 0), 0), w]);
   }
   ways.sort((a, b) => a[0] - b[0]);
-  let top = [];
   for (const [n, [off, w]] of ways.entries()) {
     if (n >= 60 && off > ways[0][0]) break;                        // (the best ones all, of the others enough)
-    const col = Object.assign({}, ...[...FACES].map(f => sides[f][w[f]][0])), prs = [...FACES].flatMap(f => sides[f][w[f]][1]), bad = wrong(col, prs);
+    yield { col: Object.assign({}, ...[...FACES].map(f => sides[f][w[f]][0])), prs: [...FACES].flatMap(f => sides[f][w[f]][1]), at: Object.fromEntries([...FACES].map(f => [f, sides[f][w[f]][2]])) };
+  }
+}
+/** All ways to put the sides together that are equally good, and none is better: [{bad, col, prs}, ...] */
+function best(sides) {
+  let top = [];
+  for (const { col, prs } of orderly(sides)) {
+    const bad = wrong(col, prs);
     if (!top.length || bad < top[0].bad) top = []; if (!top.length || bad === top[0].bad) top.push({ bad, col, prs });
   }
   return top;

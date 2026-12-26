@@ -1,5 +1,6 @@
 // Six read faces, in any order and any way round -> one cube. For a 3x3 every square must be right, so the reading is not square by square
 // alone: of all real cubes (every piece once) the one is taken whose colours are nearest to the photos. The light and the colours: apps/shared/light.js.
+import { assign } from '../../shared/assign.js';
 import { colourReader, far, labOf, linear, mid, spun } from '../../shared/light.js';
 import { CELLS, Cube, FACES } from './cube.js';
 import { HOMES, NAMES, SPOTS, legal, pieceIn } from './legal.js';
@@ -45,21 +46,6 @@ function colours(faces) {
 /** What each photo shows by itself, square by square, before a real cube is made of it (for the tests). */
 export const seen = faces => { const { centre, looks } = colours(faces); return looks && looks[0].map((g, i) => g.map((d, k) => (k === 4 ? centre[i] : CS.reduce((a, b) => (d[b] < d[a] ? b : a)))).join('')); };
 
-/** The cheapest way to give every row its own column (Hungarian method). cost[row][column] -> column of each row */
-function assign(cost) {
-  const n = cost.length, u = Array(n + 1).fill(0), v = Array(n + 1).fill(0), p = Array(n + 1).fill(0), way = Array(n + 1).fill(0);
-  for (let i = 1; i <= n; i++) {
-    p[0] = i; let j0 = 0; const least = Array(n + 1).fill(1e9), used = Array(n + 1).fill(false);
-    do {
-      used[j0] = true; let d = 1e9, j1 = 0;
-      for (let j = 1; j <= n; j++) if (!used[j]) { const c = cost[p[j0] - 1][j - 1] - u[p[j0]] - v[j]; if (c < least[j]) { least[j] = c; way[j] = j0; } if (least[j] < d) { d = least[j]; j1 = j; } }
-      for (let j = 0; j <= n; j++) if (used[j]) { u[p[j]] += d; v[j] -= d; } else least[j] -= d;
-      j0 = j1;
-    } while (p[j0]);
-    do { p[j0] = p[way[j0]]; j0 = way[j0]; } while (j0);
-  }
-  const out = []; for (let j = 1; j <= n; j++) out[p[j] - 1] = j - 1; return out;
-}
 const KINDS = [2, 3].map(n => ({ spots: SPOTS.filter(p => p.length === n), homes: HOMES.filter(h => h.length === n) }));
 /** The real cube that is nearest to these distances: far[square][colour]. */
 function nearest(d) {
