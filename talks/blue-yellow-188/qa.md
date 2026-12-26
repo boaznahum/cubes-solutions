@@ -1,3 +1,7 @@
+## 2026-12-26 16:46:50 UTC, from qa
+
+**app: more from Boaz for #136, the release notes:** the current version at the top, then each version with its features and bug fixes, short, one line at most for each. So one line on the iPhone too, in both languages, and in words for a reader ("Photos with reflections are read right"), without issue numbers. A list in the code beside version.js, and a test: the newest version of the list is VERSION, so a push without its line fails. The old versions: from the git log and the issues, 1.0 to today.
+
 ## 2026-12-26 16:46:21 UTC, from qa
 
 **app: a new wish of Boaz, after #134: #136, a menu at the top left.** #134 goes first, don't stop it. The menu takes the place of "← The guide" and opens: the guide, release notes, about. The details in the issue are my suggestions. Before anything goes live, make two PNGs at iPhone width on your branch in `show/`: the first screen with the menu closed, and with it open; and one of the release notes. I show them to Boaz here. The bandaged app does the same after the yes (#137).
