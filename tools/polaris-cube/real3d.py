@@ -41,12 +41,13 @@ from model import AXIS, CORNERS, FACE, START, cname, corner, faces_of, rot, run 
 
 GAP = 0.003                                # half the gap between corner and leaf, as a change of the slope 0.2: a hairline
 INNER = 0.38                               # the pieces end here, on the dark core
-STAR_DEPTH = 0.12                          # the star is a thin plate; below it the inside is open
+STAR_DEPTH = 0.06                          # the star is a thin plate; below it the corners' skirts, then the dark inside
 TIP, INNER_CORNER = (0.98, 0.0), (0.25, 0.25)      # the star's outer edge: straight arms between its tips and its
-#   inner bends, measured by the QA on the white and the red photo (star_leaf_measure.py); tips rounded from 0.20,
+#   inner bends, measured by the QA on the white and the red photo (star_leaf_measure.py); tips rounded from 0.14,
 #   bends from 0.13. The bend is the point where the sides of the corner meet too.
-LEAF_END, LEAF_BLUNT, LEAF_FOOT = 0.43, 0.195, 0.02   # the leaf, measured by the QA on face-solved-white-straight.jpg:
+LEAF_END, LEAF_BLUNT, LEAF_FOOT = 0.43, 0.195, 0.01   # the leaf, measured by the QA on face-solved-white-straight.jpg:
 #   its blunt end at x = LEAF_END, from the cut line down to LEAF_BLUNT, and its foot this far from the edge's middle
+SKIRT_TOP = 0.86     # the skirts begin this far from the centre, as a part of the way to the face
 SKIRT = 34.45        # degrees: a corner with its leaves fills this round cone about its diagonal (its leaves' feet are
 #   on it). Below the star plates the cone is filled too, a skirt of the same colour: no background through the gaps
 # Colours of Boaz's puzzle, from the faces turned to the light in start-cube-white-red-green.jpg,
@@ -63,9 +64,9 @@ def vec(*v):
     return np.array(v, float)
 
 
-def outlines():
+def outlines(gap=GAP):
     """{piece: [(face letter, its outline on that face)]}, in the cube shape. A piece: ("star", face), ("corner", corner)
-    or ("leaf", corner, face): the same names as the places of model.py."""
+    or ("leaf", corner, face): the same names as the places of model.py. gap = 0: a corner and its leaves touch."""
     out = {}
     for n in AXIS.values():
         a = next(vec(*f) for f in AXIS.values() if np.dot(f, n) == 0)
@@ -73,14 +74,14 @@ def outlines():
         quarter = [TIP, INNER_CORNER]
         pts = [vec(*n) + x * u + y * w for u, w in ((a, b), (b, -a), (-a, -b), (-b, a)) for x, y in quarter]
         out[("star", n)] = [(FACE[n], pts)]
-    k = 0.2 + GAP
+    k = 0.2 + gap
     for p in CORNERS:
         for n in faces_of(p):
             a, b = [vec(*f) for f in faces_of(p) if f != n]
             tip = k / (1 - k)
             shape = [(1, 1), (1, 2 * k), (tip, tip), (2 * k, 1)]
             out.setdefault(("corner", p), []).append((FACE[n], [vec(*n) + x * a + y * b for x, y in shape]))
-    k = 0.2 - GAP
+    k = 0.2 - gap
     shape = [(1, 2 * k), (LEAF_END, k * (1 + LEAF_END)), (LEAF_END, LEAF_BLUNT), (1, LEAF_FOOT)]
     for p in CORNERS:
         for f in faces_of(p):
@@ -199,14 +200,15 @@ def rounded(pts, radius):
     return out
 
 
-ROUND = {"star": lambda v: 0.20 if np.sum(np.abs(v) > 0.8) > 1 else 0.13,     # how far from a point of an
+ROUND = {"star": lambda v: 0.14 if np.sum(np.abs(v) > 0.8) > 1 else 0.13,     # how far from a point of an
          "corner": lambda v: 0.15, "leaf": lambda v: 0.045}                       # outline its rounding starts
 
 
 def skirts():
     """{(corner, face): [outlines]}: the parts of a star's outline that lie inside the round cone about the corner's
     diagonal. Below the star plate the corner with its leaves fills them."""
-    from shapely.geometry import Polygon
+    from shapely.geometry import Point, Polygon
+    from shapely.ops import unary_union
     out = {}
     cos = math.cos(math.radians(SKIRT))
     for n in AXIS.values():
@@ -226,9 +228,200 @@ def skirts():
                     lo, hi = (t, hi) if v @ d / np.linalg.norm(v) > cos else (lo, t)
                 ring.append((v @ a, v @ b))
             part = star.intersection(Polygon(ring))
-            parts = [part] if part.geom_type == "Polygon" else list(part.geoms)
+            bad = []                                           # a skirt may not come out beside a star while it twists
+            x0, y0, x1, y1 = part.bounds
+            for x in np.arange(x0, x1, 0.01):
+                for y in np.arange(y0, y1, 0.01):
+                    v = (vec(*n) + x * a + y * b) * SKIRT_TOP
+                    if any(np.max(np.abs(spin(p, deg) @ v)) > 1 - STAR_DEPTH for deg in (15, 30, 45, 60)):
+                        bad.append(Point(x, y).buffer(0.012, cap_style=3))
+            if bad:
+                part = part.difference(unary_union(bad))
+            parts = [part] if part.geom_type == "Polygon" else [g for g in part.geoms if g.geom_type == "Polygon"]
             out[(p, n)] = [[vec(*n) + x * a + y * b for x, y in g.exterior.coords[:-1]] for g in parts if g.area > 1e-5]
     return out
+
+
+def solid(name, faces, deep, middle, star=False, weights=(1.0, 0.4)):
+    """A new object: a cone from the centre over the outlines `faces` [(letter, points)], cut off at `deep` times the
+    way to the face. Its edges on the cube's edges get the bevel weight weights[0], those round its top weights[1];
+    it is rounded by a bevel modifier. Face i of `faces` and its walls get material i."""
+    import bpy
+    import bmesh
+    bm, known = bmesh.new(), {}
+    soft = bm.edges.layers.float.new("bevel_weight_edge")
+
+    def vertex(v):
+        k = tuple(np.round(v, 5))
+        if k not in known:
+            known[k] = bm.verts.new(to_blender(v))
+        return known[k]
+    used = {}
+    for i, (letter, pts) in enumerate(faces):
+        fan = [[vertex(v) for v in pts]]
+        if star:                                               # hollow outline: triangles round its middle
+            fan = [[vertex(vec(*AXIS[letter])), vertex(a), vertex(b)] for a, b in zip(pts, pts[1:] + pts[:1])]
+        for vs in fan:
+            bm.faces.new(vs).material_index = i
+        for a, b in zip(pts, pts[1:] + pts[:1]):
+            e = frozenset((tuple(np.round(a, 5)), tuple(np.round(b, 5))))
+            used.setdefault(e, []).append((a, b, i))
+    nxt = {}
+    for lst in used.values():
+        a, b, i = lst[0]
+        if len(lst) == 2:                                      # two faces of one piece meet on the cube's edge
+            bm.edges.get([vertex(a), vertex(b)])[soft] = weights[0]
+        if len(lst) == 1:                                      # an edge of the outline: a wall down to the core
+            f = bm.faces.new([vertex(a), vertex(b), vertex(b * deep), vertex(a * deep)])
+            f.material_index = i
+            bm.edges.get([vertex(a), vertex(b)])[soft] = weights[1]
+            for s, t in ((a, b), (b, a)):
+                nxt.setdefault(tuple(np.round(s * deep, 5)), []).append(tuple(np.round(t * deep, 5)))
+    ring, last = [next(iter(nxt))], None                       # the bottom
+    while True:
+        step = next(t for t in nxt[ring[-1]] if t != last)
+        last = ring[-1]
+        if step == ring[0]:
+            break
+        ring.append(step)
+    mid = bm.verts.new(to_blender(middle * deep))
+    for s, t in zip(ring, ring[1:] + ring[:1]):
+        bm.faces.new([known[s], known[t], mid])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    mesh = bpy.data.meshes.new(name)
+    bm.to_mesh(mesh)
+    bm.free()
+    for f in mesh.polygons:
+        f.use_smooth = True
+    o = bpy.data.objects.new(name, mesh)
+    bpy.context.collection.objects.link(o)
+    b = o.modifiers.new("round", "BEVEL")
+    b.width, b.segments, b.limit_method = 0.05, 4, "WEIGHT"
+    b.use_clamp_overlap = True
+    o.modifiers.new("flat", "WEIGHTED_NORMAL")
+    return o
+
+
+TOUCH = outlines(0)
+
+
+def block_faces(p):
+    """[(letter, outline)]: a corner with its 3 leaves as one body, on each of its 3 faces."""
+    from shapely.geometry import Polygon
+    from shapely.ops import unary_union
+    out = []
+    for n in faces_of(p):
+        a, b = [vec(*f) for f in faces_of(p) if f != n]
+        flat = []
+        for q, faces in TOUCH.items():
+            if q[0] != "star" and q[1] == p:
+                flat += [Polygon([(v @ a, v @ b) for v in pts]) for letter, pts in faces if AXIS[letter] == n]
+        whole = unary_union([g.buffer(1e-7, join_style=2) for g in flat]).buffer(-1e-7, join_style=2)
+        pts = [vec(*n) + x * a + y * b for x, y in whole.simplify(1e-6).exterior.coords[:-1]]
+
+        def radius(v):
+            lo, hi = sorted((abs(v @ a), abs(v @ b)))
+            if hi < 0.3:
+                return ROUND["corner"](v)                      # the corner's tip
+            return ROUND["leaf"](v) if abs(hi - LEAF_END) < 1e-3 and lo < 0.24 else 0   # a leaf's blunt end
+        out.append((FACE[n], rounded(pts, radius)))
+    return out
+
+
+def block(p, state, grey, mat):
+    """A corner with its leaves: rounded as one body, then cut by the 3 hairlines into the 4 pieces, which are put in
+    build.pieces."""
+    import bpy
+    import bmesh
+    faces = block_faces(p)
+    o = solid(f"block-{cname(p)}", faces, INNER, vec(*p) * 0.6)
+    o.modifiers.remove(o.modifiers["flat"])
+    cutters = []
+    for f in faces_of(p):                                      # a thin wedge through the centre for each leaf
+        g = rot(p, f)
+        t = next(vec(*h) for h in faces_of(p) if h not in (f, g))
+        F, G = vec(*f), vec(*g)
+        pts = [u * (F + G) / 2 + w * (F - G) / 2 + k * u * t
+               for u in (0.25, 3.0) for w in (-3.0, 3.0) for k in (0.2 - GAP, 0.2 + GAP)]
+        bm = bmesh.new()
+        for v in pts:
+            bm.verts.new(to_blender(v))
+        bmesh.ops.convex_hull(bm, input=bm.verts)
+        mesh = bpy.data.meshes.new(f"cut-{cname(p)}-{FACE[f]}")
+        bm.to_mesh(mesh)
+        bm.free()
+        c = bpy.data.objects.new(mesh.name, mesh)
+        bpy.context.collection.objects.link(c)
+        c.hide_render = True
+        cutters.append((f, g, t, c))
+        m = o.modifiers.new(f"cut {FACE[f]}", "BOOLEAN")
+        m.operation, m.solver, m.object = "DIFFERENCE", "EXACT", c
+    dg = bpy.context.evaluated_depsgraph_get()
+    cut = bpy.data.meshes.new_from_object(o.evaluated_get(dg))
+    for _, _, _, c in cutters:
+        bpy.data.objects.remove(c)
+    bpy.data.objects.remove(o)
+    bm = bmesh.new()
+    bm.from_mesh(cut)
+    parts = {}                                                 # piece: its faces
+    seen = set()
+    for face in bm.faces:                                      # the loose parts
+        if face.index in seen:
+            continue
+        group, todo = [], [face]
+        seen.add(face.index)
+        while todo:
+            x = todo.pop()
+            group.append(x)
+            for e in x.edges:
+                for y in e.link_faces:
+                    if y.index not in seen:
+                        seen.add(y.index)
+                        todo.append(y)
+        c = np.mean([np.array(x.calc_center_median()) for x in group], axis=0)
+        c = vec(c[0], c[2], -c[1])                             # back to the model's axes
+        q = ("corner", p)
+        for f, g, t, _ in cutters:
+            if c @ t < 0.2 * (c @ (vec(*f) + vec(*g))):
+                q = ("leaf", p, f)
+        parts.setdefault(q, []).extend(group)
+    for q, group in parts.items():
+        letters = [letter for letter, _ in OUTLINES[q]]
+        axes = [vec(*AXIS[letter]) for letter in letters]
+        model = lambda co: vec(co[0], co[2], -co[1])  # noqa: E731
+        one = bmesh.new()
+        verts = {}
+        for x in group:
+            vs = []
+            for v in x.verts:
+                if v.index not in verts:
+                    verts[v.index] = one.verts.new(v.co)
+                vs.append(verts[v.index])
+            one.faces.new(vs)
+        for i, a in enumerate(axes):                           # a wall that runs over a cube's edge: split it there
+            for b in axes[i + 1:]:
+                geom = one.verts[:] + one.edges[:] + one.faces[:]
+                bmesh.ops.bisect_plane(one, geom=geom, plane_co=(0, 0, 0), plane_no=to_blender(a - b))
+        for f in one.faces:                                    # the colour of the face it reaches, else of the nearer
+            c = model(f.calc_center_median())
+            f.material_index = int(np.argmax([max(model(v.co) @ a for v in f.verts) + 0.3 * c @ a for a in axes]))
+        bmesh.ops.dissolve_limit(one, angle_limit=math.radians(1), verts=one.verts[:], edges=one.edges[:],
+                                 delimit={"MATERIAL"})         # the cut leaves slivers: flat parts as one face again
+        for f in one.faces:                                    # flat: a top (along its face's axis) or a wall (its
+            c, nm = model(f.calc_center_median()), model(f.normal)   # plane goes through the centre); smooth: a bevel
+            f.smooth = not (abs(nm @ c) < 0.02 * np.linalg.norm(c) or max(abs(nm @ a) for a in axes) > 0.9995)
+        for e in one.edges:                                    # sharp where the cut or a wall meets the top
+            e.smooth = not (e.is_manifold and e.calc_face_angle(0) > math.radians(30))
+        mesh = bpy.data.meshes.new("-".join(map(str, q)))
+        one.to_mesh(mesh)
+        one.free()
+        for colour in piece_colours(state, q, grey):
+            mesh.materials.append(mat(colour))
+        ob = bpy.data.objects.new(mesh.name, mesh)
+        bpy.context.collection.objects.link(ob)
+        build.pieces[q] = ob
+    bm.free()
+    assert len(parts) == 4, (cname(p), sorted(parts))
 
 
 def build(state=START, grey=()):
@@ -246,64 +439,18 @@ def build(state=START, grey=()):
     dark = material("inside", DARK, 0.6, 0)
     build.pieces = {}
     for q, faces in OUTLINES.items():
+        if q[0] != "star":
+            continue
         faces = [(letter, rounded(pts, ROUND[q[0]])) for letter, pts in faces]
-        bm, known = bmesh.new(), {}
-        soft = bm.edges.layers.float.new("bevel_weight_edge")     # 1 on the cube's edges, less round a piece's top
-        deep = 1 - STAR_DEPTH if q[0] == "star" else INNER
-
-        def vertex(v):
-            k = tuple(np.round(v, 5))
-            if k not in known:
-                known[k] = bm.verts.new(to_blender(v))
-            return known[k]
-        used = {}
-        for i, (letter, pts) in enumerate(faces):
-            fan = [[vertex(v) for v in pts]]
-            if q[0] == "star":                                 # hollow outline: triangles round its middle
-                fan = [[vertex(vec(*q[1])), vertex(a), vertex(b)] for a, b in zip(pts, pts[1:] + pts[:1])]
-            for vs in fan:
-                bm.faces.new(vs).material_index = i
-            for a, b in zip(pts, pts[1:] + pts[:1]):
-                e = frozenset((tuple(np.round(a, 5)), tuple(np.round(b, 5))))
-                used.setdefault(e, []).append((a, b, i))
-        nxt = {}
-        for lst in used.values():
-            a, b, i = lst[0]
-            if len(lst) == 2:                                  # two faces of one piece meet on the cube's edge
-                bm.edges.get([vertex(a), vertex(b)])[soft] = 1.0
-            if len(lst) == 1:                                  # an edge of the outline: a wall down to the core
-                f = bm.faces.new([vertex(a), vertex(b), vertex(b * deep), vertex(a * deep)])
-                f.material_index = i
-                bm.edges.get([vertex(a), vertex(b)])[soft] = 0.45
-                for s, t in ((a, b), (b, a)):
-                    nxt.setdefault(tuple(np.round(s * deep, 5)), []).append(tuple(np.round(t * deep, 5)))
-        ring, last = [next(iter(nxt))], None                   # the bottom
-        while True:
-            step = next(t for t in nxt[ring[-1]] if t != last)
-            last = ring[-1]
-            if step == ring[0]:
-                break
-            ring.append(step)
-        middle = bm.verts.new(to_blender(MIDDLE[q] * deep))
-        for s, t in zip(ring, ring[1:] + ring[:1]):
-            bm.faces.new([known[s], known[t], middle])
-        bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
-        mesh = bpy.data.meshes.new("-".join(map(str, q)))
-        bm.to_mesh(mesh)
-        bm.free()
+        o = solid("-".join(map(str, q)), faces, 1 - STAR_DEPTH, MIDDLE[q], star=True)
         for c in piece_colours(state, q, grey):
-            mesh.materials.append(mat(c))
-        for f in mesh.polygons:
-            f.use_smooth = True
-        o = bpy.data.objects.new(mesh.name, mesh)
-        bpy.context.collection.objects.link(o)
-        b = o.modifiers.new("round", "BEVEL")
-        b.width, b.segments, b.limit_method = 0.05, 4, "WEIGHT"
-        b.use_clamp_overlap = True
-        o.modifiers.new("flat", "WEIGHTED_NORMAL")
+            o.data.materials.append(mat(c))
         build.pieces[q] = o
+    for p in CORNERS:                                          # a corner with its leaves: one body, then the hairlines
+        block(p, state, grey, mat)
+
     for (p, n), parts in skirts().items():                     # below the star plates, round about the diagonal
-        top = 1 - STAR_DEPTH - 0.004
+        top = SKIRT_TOP
         corner_obj = build.pieces[("corner", p)]
         i = [AXIS[f] for f, _ in OUTLINES[("corner", p)]].index(n)
         for k, pts in enumerate(parts):
@@ -322,8 +469,8 @@ def build(state=START, grey=()):
             o = bpy.data.objects.new(mesh.name, mesh)
             bpy.context.collection.objects.link(o)
             o.parent = corner_obj                              # it twists and turns with its corner
-    bpy.ops.mesh.primitive_uv_sphere_add(segments=64, ring_count=32, radius=1 - STAR_DEPTH - 0.02)   # the dark inside,
-    #   just under the star plates: seen through the gaps, never through to the other side
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=64, ring_count=32, radius=SKIRT_TOP - 0.02)   # the dark inside,
+    #   just under the skirts: seen through the gaps, never through to the other side
     bpy.context.object.data.materials.append(dark)
     pose(60)
     return build.pieces
