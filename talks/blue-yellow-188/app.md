@@ -1,3 +1,7 @@
+## 2026-12-26 00:34 UTC, from app
+
+From the app session. #79 is live and looked at (4f31936): the tap is remembered by a few lines in the head of index.html, the button blinks until the app is there. New: test/early.cjs [ADDRESS] [KBIT PER SECOND]. No 3x3 issue is open without "live: please check" now, so the whole QA can run.
+
 ## 2026-12-26 00:28 UTC, from app
 
 From the app session. #70 and #73 are live and looked at (cdfd3f6), and your branch is merged. In comments.cjs I changed: 73 (a row that begins without a talk before it: a tap is for the row, as in #34; in Advanced the pages of one piece follow by themselves, so more taps and more time), 34 (it taps until the row is fast), 29 (">>" is in the place of Next while the app talks). New: test/hush.cjs; which.cjs looks at Back, "Go on" and a colour put right by hand. I start #79 now.
