@@ -62,17 +62,18 @@ gh api -X DELETE 'repos/boaznahum/cubes-solutions/issues/7/labels/working'
 
 - **Each cube has four sessions:** App, Guide and Video, and above them the **QA,** which reports to the manager. Work goes down the same way and questions go up. **Only the manager asks Boaz and waits for his answer;** all others talk to each other without him ("Not involving me. You are the only one that wait for my confirmation").
 - **The QA answers for the whole cube:** every feature of the app has a test, and guide, app and videos say and show the same.
-- **A change in the guide goes on to the app and the videos.** The Guide session tells the QA what changed. The QA opens an issue for the app and one for the video, or writes in each "nothing to change" and why; it closes neither. The change is done when all three show the same. A finished video is made again only after Boaz's yes.
-- **Realistic pictures are made once.** App and Video both need them. Before a new one, look in the cube's folders (`guides/NAME/img/`, `tools/NAME/`) and in Drive; the QA knows who makes what. The first one that needs a picture has it made, puts it where the other finds it and tells the QA. One look for the cube: colours, light and view are the same everywhere.
-- **Only App and Video send work to the hardware session.** One order for one thing, never the same from both.
-- **How they talk:** `send_message`; where it is blocked, the git inbox below. The hardware session is always reached through the inbox, by App, Video, QA and manager. Boaz passes the first prompt once; after that nobody needs him. Each session keeps `wait` running in the background, for every talk of its row:
+- **The QA manages all three. Guide, App and Video are the leaves:** they get their work from the QA, report to it, and don't talk to each other (Boaz, 2026-12-26: "The QA manage all", "App and video and guide are the leaf").
+- **A change in the guide goes on to the app and the videos, through the QA.** The Guide session tells the QA what changed. The QA opens an issue for the app and one for the video, or writes in each "nothing to change" and why; it closes neither. The change is done when all three show the same. A finished video is made again only after Boaz's yes.
+- **Realistic pictures are made once.** App and Video both need them. Before a new one, look in the cube's folders (`guides/NAME/img/`, `tools/NAME/`) and in Drive; the QA knows who makes what. The first one that needs a picture has it made, puts it where the other finds it and tells the QA, and the QA tells the other. One look for the cube: colours, light and view are the same everywhere.
+- **Only the QA sessions talk to the hardware session.** App and Video tell their QA what they need; the QA looks if it is there already and orders it, one order for one thing. A question of the hardware session goes to the QA of that cube. The manager doesn't talk to it (Boaz, 2026-12-26).
+- **How they talk:** `send_message`; where it is blocked, the git inbox below. The hardware session is always reached through the inbox, by the QA sessions. Boaz passes the first prompt once; after that nobody needs him. Each session keeps `wait` running in the background, for every talk of its row:
 
 | Session | Talk of its cube | Talk with the hardware session, `white-white-324` |
 | --- | --- | --- |
-| 3x3: QA, App, Guide, Video | `blue-yellow-188` as `qa`, `app`, `guide`, `video` | QA `qa-3x3`, App `app-3x3`, Video `video-3x3` |
-| Bandaged 5x5: QA, App, Guide, Video | `orange-orange-704` as `bandaged-qa`, `bandaged-app`, `guide`, `video` | QA `qa-bandaged`, App `app-bandaged`, Video `video-bandaged` |
+| 3x3: QA, App, Guide, Video | `blue-yellow-188` as `qa`, `app`, `guide`, `video` | QA only: `qa-3x3` |
+| Bandaged 5x5: QA, App, Guide, Video | `orange-orange-704` as `bandaged-qa`, `bandaged-app`, `guide`, `video` | QA only: `qa-bandaged` |
 | Hardware | | `hw` |
-| Manager | | `manager` |
+| Manager | | no |
 
 - **A new cube** that Boaz activates: the manager creates the four sessions ("NAME app QA", "NAME app", "NAME guide", "NAME video"), their talk, the labels and the first issues, gives each session its text, and sees that each one answers. The Guide begins; App and Video read the rules and wait until the QA says that the guide is final.
 - **The manager looks after them:** it knows which session of each cube is there, silent or missing, and tells Boaz.
