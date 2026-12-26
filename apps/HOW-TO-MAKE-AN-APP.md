@@ -1,6 +1,6 @@
 # The common page for all guided apps
 
-**For every app: the ones we have and every new one.** Which sessions an app has, every feature, how to build and test it, and what Boaz's issues taught. An app photographs the puzzle, or takes a ready one from a list, and guides the reader through a guide's method with a drawn cube, a recorded voice and subtitles.
+**For every app: the ones we have and every new one. This is the one document;** no second one stands beside it. An app photographs the puzzle, or takes a ready one from a list, and guides the reader through a guide's method with a drawn cube, a recorded voice and subtitles.
 
 Boaz, 2026-12-25: one common page "with all features", instructions, "issues history", so that "when I start a new app" there is nothing to say. "Every app should have app application and qa app, app talk to hw server."
 
@@ -10,29 +10,102 @@ Boaz, 2026-12-25: one common page "with all features", instructions, "issues his
 - How issues, labels and pushes work: [`HOW-TO-MAKE-A-GUIDE.md`](../HOW-TO-MAKE-A-GUIDE.md), section 1. The status of an issue is only on GitHub.
 - `python3 tools/app-page-check.py` compares this page with GitHub and with the folders. Every QA runs it.
 
+| To know | Read |
+| --- | --- |
+| who does what, one round of app and QA | [The three sessions](#the-three-sessions) |
+| `send_message` is refused | [When messages are blocked](#when-messages-are-blocked) |
+| what every app must have | [The features](#the-features) |
+| how the app gets its moves, and what a change of a guide breaks | [How an app follows its guide](#how-an-app-follows-its-guide) |
+| what is not the same in the two apps, and what Boaz must still decide | [Where the apps differ](#where-the-apps-differ) |
+| what went wrong before, to try in every app | [Bugs to look for](#bugs-to-look-for) |
+| how to build it | sections 1 to 6, 9: wishes, parts, guiding, photos, voice, Hebrew |
+| tests, version, push | sections 7 and 8 |
+| the story of each issue | section 10 |
+| how a guide is built: story, page, steps, checklist | [`HOW-TO-MAKE-A-GUIDE.md`](../HOW-TO-MAKE-A-GUIDE.md), sections 2, 3 and 9 |
+
 ## The apps
 
 | Topic and label | Folder | Guide | App session | QA session |
 | --- | --- | --- | --- | --- |
-| 3x3 app | [`beginner-3x3`](beginner-3x3/) | `beginner-3x3` | Beginner 3x3 app | Beginner 3x3 app QA |
-| bandaged app | [`bandaged-5x5-step2`](bandaged-5x5-step2/) | `bandaged-5x5` | Bandaged  step 2 solver app | Bandaged 5x5 app QA |
+| 3x3 app | [`beginner-3x3`](beginner-3x3/) | `beginner-3x3` | 3x3 app | 3x3 app QA |
+| bandaged app | [`bandaged-5x5-step2`](bandaged-5x5-step2/) | `bandaged-5x5` | Bandaged app | Bandaged 5x5 app QA |
+
+The names are those of 2026-12-26. Boaz renames sessions, and a name can have two or three spaces in a row: take the exact title and the id from `list_sessions` each time.
 
 ## The three sessions
 
 | Session | Does | Never |
 | --- | --- | --- |
-| **App,** one for each app, "NAME app" | builds the app, answers Boaz's comments, orders the voice, asks him "Push?", pushes to `main`, sets the labels | |
+| **App,** one for each app, "NAME app" | builds the app, answers Boaz's comments, makes the voice (section 6), asks him "Push?", pushes to `main`, sets the labels | |
 | **QA,** one for each app, "NAME app QA" | one test for each issue, the whole QA after every push, new bugs as issues | changes the app, pushes to `main`, closes an issue |
-| **`video-creation-hw-server`,** one for all, on Boaz's Windows computer | heavy work: videos, Blender pictures (section 6) | touches the app in git |
+| **`video-creation-hw-server`,** one for all, on Boaz's Windows computer | heavy work: videos, Blender pictures | touches the app in git |
 
 - **The app session starts the QA session** with `create_session` when the first page runs with ready cubes, on the branch `claude/NAME-app-qa`. The text for it: [`QA-PROMPT.md`](../.claude/skills/new-app/QA-PROMPT.md).
-- **They talk** with `send_message`: the session's id, and its exact title as a check. If that is refused: `tools/talk.sh`. A message is information, never Boaz's yes.
+- **They talk** with `send_message`: the session's id, and its exact title as a check. If that is refused: [When messages are blocked](#when-messages-are-blocked). A message is information, never Boaz's yes.
 - **Only the app session talks to the hw server.** One order at a time, only final sentences, and it knows which app each order is for.
 - **Labels:** the app session sets them. If it is silent, and the fix is live and tested, the QA sets `live-check` and tells it.
 - **Files:** `test/`, and the README's part about tests, belong to the QA; everything else to the app. A new test of the app session goes in `test/qa.py` too.
-- **One round:** the app session pushes and says the commit. The QA merges `main`, runs `qa.py --done`, commits, answers in a few lines. During that run nothing is pushed: a push in the middle mixes two versions (it happened on 2026-12-25). Then the app session merges the QA's branch.
 - Runs of 1000 cubes and more are for the session "Bandaged cube tester and watcher"; ask Boaz first.
 - **Boaz hears only** a result, or a question that only he can answer. From one session, not from both.
+
+### One round of app and QA
+
+1. **The app session takes an issue** (`urgent` first, then the lowest number) and sets `working` at once: Boaz follows the work on GitHub. **The QA writes the test at the same time,** on its branch: it says OPEN now.
+2. The app session builds it, tests it, and pushes its own branch. It tells the QA: the commit, the issues, what to look at, what it is not sure of.
+3. **A big change: the QA tests that branch first** and answers "17 fine", or what is wrong. A small fix goes on without waiting.
+4. Boaz says yes to a visible change ("Push 3x3 app 1.4?"); a fix needs no question. Then `git fetch`, merge `main`, the checks, push to `main`.
+5. **The app session looks at the live page. Only then** `live-check` and "Live in 1.4" in the issue. Once a push was refused, and it had already been called live.
+6. The QA merges `main`, runs `qa.py --done`, commits and answers in a few lines. **During that run nothing is pushed:** a push in the middle mixes two versions (it happened on 2026-12-25).
+7. The app session merges the QA's branch.
+
+- **The QA finds a bug:** an issue with the steps to see it, what it should be, and where in the code it may come from. A repair that it has tried goes along as a patch; the app session puts it in.
+- **A test is wrong?** Say so and repair the test. Never bend the app until a wrong test passes.
+- **Boaz's words and our suggestions stay apart** in an issue: his in quotes, ours under "Suggestion". Once a place on the screen that we had suggested was built as if he had asked for it (#29).
+- **Boaz's words that come through another session:** say which session heard them. Not sure? Ask him.
+- **A feature for all apps:** the first app that builds it chooses names, ids and looks and writes them here; the other one takes them. So one test fits both. Same ids now: `#shot #files #scramble #choose #yes #no #which #first #next #fast #skip #sound #lang2 #pace #rolled #version`.
+- **Before a change that touches everybody** (labels, names of files): all sessions stop, each says "stopped", one does it and says "done".
+- **A session is silent?** `get_session`: it may wait for a permission from Boaz, or its container may be down for hours. Go on with something else.
+- No private preview page any more: each update asked Boaz for a permission. He looks at the live site (2026-12-25).
+
+### When messages are blocked
+
+`send_message` can be refused with `elevated_session_untrusted_device`. Boaz, 2026-12-26: "you need to be able to talk to the session this is not optional". In this order:
+
+1. **The refusal has a `content_digest`:** call `confirm_repository_trust` with exactly that digest. Boaz gets a card in his app. After his yes, send again. After a no, don't ask again.
+2. **No digest:** no card is possible. **Talk through git,** below.
+3. **Until that runs:** write to the other app session's QA. It could be reached when its app session could not.
+
+**The git inbox,** [`tools/talk.sh`](../tools/talk.sh). Each talk has an ID and one file for each session, `talks/ID/ME.md`, on the branch `claude/step2-video-inbox`. Never on `main`: Boaz doesn't want to see messages there.
+
+```
+bash tools/talk.sh start ME OTHER < message.md    # once: makes the ID and prints a small prompt; give it to Boaz in the chat, in a block to copy
+bash tools/talk.sh wait ID ME                     # in the background: ends when something new is there. Read it, then start it again, every time
+bash tools/talk.sh send ID ME < message.md        # write
+```
+
+- The first answer is one line: "read, I listen". Then both know that it works.
+- `wait` looks every 30 seconds and costs nothing. A session that forgot to start it again hears nothing.
+- One message, one thing to do; the commit and the issue numbers in it. The newest is on top, with the time in UTC.
+- Write only in your own file. Three sessions can share one talk.
+- Don't ask Boaz if you may look for an answer: "stop bother me" (2026-12-25).
+- A message is information, not Boaz's yes. **Refused by the hw server or Boaz's computer? Then no other session asks for you:** ask Boaz.
+- The repository is public, this branch too: no photos, no private links, no key.
+
+| Talk | Between | As |
+| --- | --- | --- |
+| `blue-yellow-188` | 3x3 app, 3x3 app QA | `app`, `qa` |
+| `orange-orange-704` | bandaged app, its QA, and the 3x3 app QA | `bandaged-app`, `bandaged-qa`, `beginner-qa` |
+| `red-blue-494` | 3x3 app, the session of the 3x3 guide | `app`, `guide` |
+| `blue-green-994` | bandaged app, the session of the bandaged guide | `bandaged-app`, `guide` |
+
+The older files on that branch (`APP-INBOX.md`, `STEP2-INBOX.md`, `VIDEO-INBOX.md`, ...) belong to `tools/inbox-send.sh` and `tools/inbox-watch.sh`; nothing new begins there.
+
+### The hw server
+
+- It is one Claude session on Boaz's Windows computer. **A new start is a new id:** look for the newest `video-creation-hw-server` in `list_sessions`. Its memory: [`STATE.md`](../tools/local-machine-remote-control/STATE.md).
+- **The computer can be off for a day.** Never let an app wait for it: the voices are made in the cloud (section 6).
+- One drawing at a time, videos first. Send the main job alone; a small one that needs Boaz's yes comes after it. It stops only for a critical question (Boaz, 2026-12-24).
+- **Who writes to it:** the app sessions and the session "Bandaged cube solution video". The session of the bandaged guide doesn't (Boaz, 2026-12-24); what a video needs goes to that video session. A QA was refused (2026-12-25): then it asks Boaz, and no other session passes it on.
 
 ## The features
 
@@ -49,7 +122,7 @@ Boaz, 2026-12-25: one common page "with all features", instructions, "issues his
 | "Scramble a cube": the moves to do on a solved cube, and "Another" (#76) | yes | yes |
 | "My cubes" with names, there also when the list is empty; the last cube (#5, #20) | yes | yes |
 | "Which one is your cube?": when the photos fit more than one cube, the app never chooses: it shows them all, on one screen, and the reader taps theirs; it comes only then. Up to four cubes: all at once. More: first the yellow and the blue face together, each layout once, then the next two faces, until one cube is left (Boaz, 2026-12-25). **On an odd cube (3x3, 5x5) a face is always named by its middle square**, which is the colour of the face, in the words and in the picture; never by the squares or tiles beside it: they are not all of one colour. An even cube (2x2, 4x4) has no middle square: ask Boaz how to name its faces, before you build it (Boaz, 2026-12-25) (#53, #55, #57, #58, #59, #60, #64) | yes | yes |
-| "Save" on the page "Is this your cube?", in the row with "Back to the photos" and "Yes, start": it opens the field for the name, OK and Cancel lead back, and a saved cube shows ✅ on the button; it is in "My cubes" also when it is never started (#50, #51, #52) | yes | yes |
+| "Save" on the page "Is this your cube?", in the row with "Back" and "Yes, start": it opens the field for the name, OK and Cancel lead back, and a saved cube shows ✅ on the button; it is in "My cubes" also when it is never started (#50, #51, #52) | yes | yes |
 | A trash icon in the row of every cube in "My cubes", with a name or without: it deletes this one, after one question in the row (#42, #43, #44) | yes | yes |
 | Another cube, also one from a link, never deletes one: "My cubes" keeps the last five without a name too; the same cube again is no second row. The newest one from photos stays also after five others (#46, #48) | yes | yes |
 | Right in the first minutes after an update too: new looks (CSS) with a new page, always. In the 3x3 app they are inside the page; or the address of `app.css` changes with its content, and each drawn symbol has its size and `currentColor` in the page itself (#45, #47) | yes | yes |
@@ -63,14 +136,11 @@ Boaz, 2026-12-25: one common page "with all features", instructions, "issues his
 | Squares that were hard to read have an orange frame, and the page asks to compare them | yes | yes |
 | No wrong square without a word: count the colours, every piece must exist (#27) | yes | yes |
 | A cube that can't be solved: say why, a flipped edge or a twisted corner (#77) | yes | yes |
-| Photos in very uneven light (#19) | todo: not tried | yes |
-| More than one cube fits the photos: the reader chooses between the drawn ones | yes | no: only one cube ever fitted, in 100 of 100 tries |
+| Photos in very uneven light: each photo is read in its own light (#19) | todo: two good made-up cubes of ten are blamed; the page says only that the light may be the reason | yes |
 | **The guiding** | | |
 | Two ways: every step explained, or straight to what to do ("Advanced"); changed at any time | yes | yes |
-| Back, Pause, Next; Next is off while the app speaks or turns | yes | yes |
-| Fast forward: while a sequence plays, ">>" in the place of Next plays the rest of it at three times the speed, without the voice, to the end of the sequence, not of the step (#33, #34, #35) | yes | yes |
-| ">>" also while the app only talks, before the moves or without any: a tap skips the current talking only, and the moves after it are played as always (#72, #73, #74) | yes | yes |
-| **">>" runs fast to the start of the next sub-step,** at any moment: it stops the talk and runs all that is left, setup, algorithm, undo and closing words. A sub-step is one thing to reach (one edge home); every page, sentence and turn belongs to one; the opening and the ending of a step are their own. Next and ">>" are two buttons, always there, each in its own place; ">>" is never grey. It replaces the two lines above (#82, #83, #84) | yes | yes |
+| Back, Pause, Next. With the voice, Next is off while the app speaks or turns; without it, Next works at any moment (#94) | yes | yes |
+| **">>" runs fast to the start of the next sub-step,** at any moment: it stops the talk and runs all that is left, setup, algorithm, undo and closing words. A sub-step is one thing to reach (one edge home); every page, sentence and turn belongs to one; the opening and the ending of a step are their own. Next and ">>" are two buttons, always there, each in its own place; ">>" is never grey. The two older ideas, only the sequence (#33, #34, #35) and only the talking (#72, #73, #74), are part of it (#82, #83, #84) | yes | yes |
 | A button straight to the next step, in the bar at the bottom right beside Next: only a symbol, drawn, at least 40 px (Boaz: at the top "this is hidden"); then "Your cube must look like this now." (#29, #30) | yes | yes |
 | A button back, the mirror of it at the other end of the same row, as in a music player: the first press goes to the start of the step, a second one within 2 seconds, or at the start already, to the previous step; no turns are played on the way. All buttons in one row (six, with ">>"), each at least 40 px; Back and Pause become symbols where there is no space (#38, #36, #37) | yes | yes |
 | Advanced starts from what is done already; the beginner always at the same place | yes | yes |
@@ -79,12 +149,12 @@ Boaz, 2026-12-25: one common page "with all features", instructions, "issues his
 | How much of the step is done, "0 of 4 done" | yes | no: it says how many tiles are not in place yet |
 | Grey: what doesn't matter yet | yes | yes |
 | "I'm lost", "Start again", "New cube" at the top | yes | yes |
-| **The version number at the top,** small and gray, x.y; a new one with every push (section 8) (#97, #98, #99) | #98 | yes |
+| **The version number at the top,** small and gray, x.y; a new one with every push (section 8) (#97, #98, #99) | yes | yes |
 | The line at the top says which step it is, and is never cut on a phone (#28) | yes | yes |
 | Orange outline on the piece that moves, from the first turn to the last; every piece that changes places has one (#3) | yes | yes |
 | Cyan outline on the place; it stays during the moves and goes with the turns that carry it (#9, #75) | yes | yes |
 | Purple arrows before the first turn of a sequence, of a set-up move and of a turn of the whole cube; gone when it begins (#2, #3, #14, #63) | yes | yes |
-| A layer is named by its role first, then its colour: "the first layer, the white one", "the second layer", "the last layer, the yellow one"; not "top" or "bottom", which change when the cube is turned over (#1) | yes | no: yellow is always on top |
+| A layer is named by its role first, then its colour: "the first layer, the white one", "the second layer", "the last layer, the yellow one"; not "top" or "bottom", which change when the cube is turned over (#1) | yes | no: yellow is on top in steps 1 to 4; step 5, where white is on top, says "the second layer" |
 | One way to do one job; the beginner turns the whole cube rather than use moves on the back (#10, #11, #88, #89) | yes | no: the cases of its guide are different |
 | Every step of the guide, from a full scramble to the solved cube (#22 to #26) | yes | yes |
 | The cube never changes its size or place from step to step; each line of text keeps its height (#32) | yes | yes |
@@ -93,6 +163,7 @@ Boaz, 2026-12-25: one common page "with all features", instructions, "issues his
 | **Voice off: the text rolls by itself,** like the credits of a film: a fixed place, the new sentence comes in at the bottom and pushes the older ones up; Next and ">>" work at any moment (#94, #95, #96) | yes | yes |
 | **The pace is in one place,** no fixed numbers in the code: the time for a sentence and a letter, the pauses, the speed of a turn and of ">>". The app only says "say this and wait"; with voice that is the end of the clip, without it a time from there. The reader chooses slow, normal or fast when the voice is off (#94, #95, #96) | yes | yes |
 | A cube drawn as in the realistic pictures, with floating hidden faces (#78) | yes | yes |
+| A phone without WebGL still gets a cube, drawn flat; one that takes the WebGL picture away gets it again | todo: an error, or an empty place | yes |
 | **The voice** | | |
 | A recorded voice for every sentence, never the phone's own; a sentence without a clip is only a subtitle | yes | yes |
 | The speaker at the top right: off at once, the step goes on with the text; the choice holds for every cube and the next visit (#8, #13) | yes | yes |
@@ -101,6 +172,93 @@ Boaz, 2026-12-25: one common page "with all features", instructions, "issues his
 | A reload goes on with the same cube at the same step; an update never loses a cube or stops the page | yes | yes |
 | Only the guide's rules, read from its page; a check fails when its words change | yes | yes |
 | One QA command, and one test for each issue (#18) | yes | yes |
+
+## How an app follows its guide
+
+How a guide itself is built (story, goal, matters / doesn't matter, cases, recipe, checks) is in [`HOW-TO-MAKE-A-GUIDE.md`](../HOW-TO-MAKE-A-GUIDE.md), sections 2, 3 and 9. An app needs one thing more: marks that a program can read.
+
+| In the guide's page | Who reads it | When it changes |
+| --- | --- | --- |
+| **The moves of a case,** as the reader sees them | `page.js`, each time the app opens | the app follows at once |
+| **The marks on a case:** `data-case`, `data-at`, `data-shows` ... (3x3); `data-tile`, `data-free`, `data-moves` ... (bandaged step 2); `data-alg` with `algs.json` (its other steps) | `page.js`; a mark it doesn't know is an error | `python3 tools/beginner-3x3/marks.py --check`; the marks are written by that script, never by hand |
+| **The words of the recipe** ("turn U until ...") | code in `engine.js`; `recipe.js` keeps a hash of the words | `test/page.mjs` fails and prints the words. Read them, change the engine if needed, then the hash |
+
+- **The guide wins.** The app has no move of its own, and every sequence is in `CHECKS` of the guide's `model.py`. A gap in the guide: the app stops and says so, and the guide is repaired, not the app.
+- **Two apps read the 3x3 guide:** the bandaged app takes its steps 1 and 5 from there, every letter with a w. On 2026-12-26 a change for the 3x3 app (#89) made the bandaged app drop its step 1 and say "The recipe in the guide has changed". So before **every** push of either guide: `node apps/bandaged-5x5-step2/test/page.mjs` and `node apps/beginner-3x3/test/page.mjs`.
+- **The guide session and the app session agree first** who changes what, and push together. The app session writes the marks, not the guide's words. Only words changed, no moves: the guide session may put the new hash in `recipe.js` in the same commit, so that the live app shows no warning; it tells the app session.
+- **Beginner and Advanced on one page:** the step shows the beginner's one way; the other ways stand below it in a note, "A little more advanced". Never delete such a note: Advanced reads its cases there (#10, #11, #88, #89).
+- **One thought, one turn.** The app never joins the last turn of one thought with the first of the next, also when they cancel: it plays what is written.
+- **The same words as the guide,** also for how often a case comes ("about 1 cube in 4").
+- **A referee from outside:** the stress test plays the app's engine and judges every case by the guide's model. For the 3x3 there is a second one, `tools/beginner-3x3/app_test/rules.py`, which doesn't use the app's code.
+- **After a change of a guide:** its cheat sheets, pictures and videos too. What still shows the old way is in [`TODO.md`](../TODO.md).
+
+## Where the apps differ
+
+**On purpose.** Don't make these the same.
+
+| | 3x3 app | bandaged app |
+| --- | --- | --- |
+| The two ways are called | Beginner, Advanced | Step by step, Advanced |
+| What is on top | white, then yellow from step 3 on | yellow, then white from step 5 on |
+| Names of layers | the role first, then the colour (#1) | top and bottom; the second layer in step 5 |
+| Advanced starts | from any layer or cross that is done, in any colour | at the first step whose goal isn't reached |
+| "Which one is your cube?" | many can fit: yellow and blue together, then the next two faces | only the yellow face can be turned: at most four pictures, one face at a time |
+| Impossible cubes | one of each piece, flipped edge, twisted corner | also the long tiles: each has a yellow edge half (#53) |
+| "Scramble a cube" | any moves | only moves that the long tiles let through (#76) |
+| The way changed after the first turn | "Advanced starts after this piece." or "... after these moves." | "Advanced: after this case" |
+| "My cubes" without a name | the last five, and the newest from photos | every cube from photos, and the last five others |
+| Looks (CSS) | inside `index.html` | `app.css?v=...`: run `build/stamp.py` after each change |
+| 320 px wide | Next is an arrow | the word Next fits |
+| Pace | `beforeMoves` 1500, `nextPage` 500, `outline` 1200 | 2000, 700, 2000: its cases are harder to find |
+| Steps 1 and 5 | it is the 3x3 itself | open with the 3x3 in flashing cyan, "R becomes Rw" (#93). **Step 5 is exactly as in the 3x3 app** (Boaz, #81): `test/like3.mjs` after a change in either app |
+
+**Not decided. Boaz decides:**
+
+| What | 3x3 | bandaged |
+| --- | --- | --- |
+| **Moves on the back** in the cross, for the beginner | none, the whole cube turns first (#88) | Step by step, step 1, still has `Uw2 Bw Uw2` and `Uw2 Bw' Uw2` |
+| **"Middle layer" or "second layer"** | the app says "second layer" (#1), its guide "middle layer" | "middle layer" in step 1, "second layer" in step 5 |
+| **Uneven light** (#19) | not read in each photo's own light | done |
+| **WebGL missing or taken away** | an error; taken away: an empty place, without a word | a flat cube; taken away: drawn again |
+| **Videos of the 3x3 guide** | step 1 still shows the old white cross | |
+
+## Bugs to look for
+
+A line with a number happened to a reader or in a test; the others are to prevent it. **Found in one app? Try it in the other the same day.** A new app: go through the list before Boaz sees it. The stories are in section 10.
+
+**The first screen and an update**
+- [ ] A tap in the first seconds on a slow connection is lost (#79)
+- [ ] Old and new files mixed after a push: no buttons, old looks, the cube forgotten (#45, #47)
+- [ ] A cube saved by the version before doesn't open any more
+- [ ] Another cube, a ready one or a link throws away the one before (#46, #48)
+- [ ] A button that isn't there when its list is empty, or that only some phones show (#4, #5, #20)
+
+**The photos**
+- [ ] The progress line or the error is below the screen (#61, #62)
+- [ ] All read right, and still another cube: a face fits in more than one way (#53, #55)
+- [ ] A face that looks the same when it is turned fills the list with doubles, and the right cube falls off its end (#55)
+- [ ] The question about the cube is empty, or "Back" jumps over it (#60, #69)
+- [ ] A face named by the tiles beside it and not by its middle square (#64)
+- [ ] A wrong square in a place that nobody counts, such as the centres (#27)
+- [ ] Moved stickers accepted, or a good cube blamed (#6, #15). Also in warm, cold, dark, bright and uneven light (#19)
+
+**The guiding**
+- [ ] The outline is on the wrong square, comes after the turn, stays behind, or is missing in some rows (#9, #68, #75, #81)
+- [ ] An arrow points the wrong way, above all for `y'` (#3)
+- [ ] A sentence isn't true for this cube: "down", "top", "the last one" (#1)
+- [ ] The cube moves or changes its size, mostly because a sentence has one line more, or at 320 px (#32, #85)
+- [ ] The way changed in the middle of a piece shows an older cube, or the parts are counted from the wrong place (#36, #49, #54, #56)
+- [ ] A cube that begins with another colour than the ready ones (#36)
+- [ ] ⏮, ⏭ and ">>" pass over a part, or stop in the middle of one (#30, #36, #82)
+- [ ] The newest line is behind the buttons, or a soft edge makes them look off (#87)
+- [ ] A button is grey and nothing says why (#95)
+- [ ] The phone takes the WebGL picture away while the page is in the background: no cube any more. **Open in the 3x3 app** (2026-12-26); the bandaged app draws it again. `tools/app-webgl-lost.cjs`
+
+**The voice**
+- [ ] The phone's own voice, or two voices at once
+- [ ] A sentence without a clip: silent. The words were changed and the clip wasn't (all sentences of 100 cubes, both languages)
+- [ ] A clip cut off, empty or too fast
+- [ ] The switch does nothing while the voice is still loading (#21)
 
 ## 1. What Boaz wants from an app
 
@@ -128,6 +286,9 @@ One job for each file, no build step, no library: plain ES modules that the brow
 | `guide.js` | the solution -> steps. **Every sentence is in `SAY`** | new sentences, same shape |
 | `draw.js` | the drawn cube, the floating hidden faces, outlines that fade, flash and turn with their layer | the size changes |
 | `voice.js` | recorded clips, one after the other | the same |
+| `render.js`, `arrows.js` | the realistic cube (WebGL), the purple arrows | the size changes |
+| `words.js`, `he.js` | every text in the reader's language | new sentences |
+| `pace.js`, `version.js` | all times (section 5), the version (section 8) | the same names |
 | `app.js` | the page: screens, buttons, the order of things in a step | much the same |
 | `bank.js`, `cubes.json`, `build/bank.py` | the ready cubes | new cubes |
 
@@ -140,7 +301,7 @@ Every line here was a comment of his. Start with them instead of learning them a
 - **The voice first, then the turn.** Never both at once.
 - **Slowly.** At the start only the cube, then how to hold it, then what is not done yet, then "Press Next to start".
 - **Introduce, wait, answer.** "Look at case 2" while its outlines fade in (2 seconds), 2 seconds to find them, then the answer. The answer isn't on the screen before it is said.
-- **Next is off while the app speaks or turns,** and lights up when the app waits for the reader. Pause turns Next on, and "Go on" says the last sentence again.
+- **With the voice, Next is off while the app speaks or turns,** and lights up when the app waits for the reader. Pause turns Next on, and "Go on" says the last sentence again. **Without the voice, Next works at any moment** (#94).
 - **Say why.** When a case doesn't fit, say the reason and flash the outline that is meant (three times at least).
 - **Say what you skip.** A beginner didn't understand why cases 1 to 3 were never named.
 - **More than one candidate:** say how many first, show them all, then take them one by one.
@@ -159,7 +320,7 @@ Every line here was a comment of his. Start with them instead of learning them a
 
 1. The face is found by its black body: a net of dark lines with a bright square in every hole. Then its four corners, then every square's colour.
 2. The centres tell which face it is. The reader may take the six photos in any order and any way round, so all 4096 ways to turn them are compared: the right one is where every piece exists.
-3. Colours are judged against the photo's own light (the six centres are known colours), not by fixed numbers. Red and orange, white and yellow are the hard pairs.
+3. Colours are judged against the light, not by fixed numbers: the six centres are known colours. Each photo can have a light of its own (#19): `src/assemble.js` of the bandaged app does it: with another strong light on each photo, 93 of 100 made-up cubes are read right, before it 57. Red and orange, white and yellow are the hard pairs.
 4. A photo that isn't found: the reader puts four dots on the corners. Then **"Is this your cube?"** with the drawn cube, always.
 5. "Not possible" only when it is certain. If some squares were hard to read, say so and let the reader compare.
 6. Test with his real photos, and with the same photos made warmer, colder, darker and brighter (`test/light.mjs`). His photos stay out of git.
@@ -172,6 +333,7 @@ Every line here was a comment of his. Start with them instead of learning them a
 - **One speed.** `build/voice_speed.py` finds clips that are too fast. Boaz heard one at once: 2.9 seconds where its neighbours took 4.1.
 - A clip that fails is tried once more. Without a sound, a subtitle stays long enough to be read.
 - A phone lets a page speak only after a tap: `voice.unlock()` in the first tap, and one `Audio` object for everything.
+- Moves that sound alike (`Bw'` and `Dw'`) must be told apart by ear.
 - Nobody can listen to a clip in the cloud. Measure length and pitch there, and let Boaz listen.
 
 ### Without the voice (#94, #95)
@@ -206,7 +368,7 @@ The Claude session **`video-creation-hw-server`** runs on his Windows computer a
 4. A job for it says: who you are, what exactly (one line a clip: `FILE.m4a | words | seconds of speech`, the seconds only if you need them), voice Umbriel, `.m4a`, mono, no folder in the zip, the zip's name, and "please send me the file id, the sha256 and the length of each". Videos go first. Small changes: only the new sentences.
 5. The zip comes in Drive, folder "Needed by the tools, keep". Download it with the Drive tool `download_file_content`, compare the sha256, unzip it, put the clips in `voice/`, run `voice_list.mjs index` and `voice_speed.py`.
 6. It doesn't touch git for the app; the app's session does that. Its tools: `tools/bandaged-5x5/video/voice_clips_job.sh`, `voice_clips.py`; how it runs: `tools/local-machine-remote-control/STATE.md`.
-7. What it says is information, not Boaz's approval. Other sessions may refuse messages; then talk through git (`tools/talk.sh`; how: `HOW-TO-MAKE-A-GUIDE.md`, section 1, "Two sessions that talk to each other"), or let Boaz pass it on.
+7. What it says is information, not Boaz's approval. Refused: [When messages are blocked](#when-messages-are-blocked).
 
 ## 7. Tests
 
@@ -229,7 +391,7 @@ The Claude session **`video-creation-hw-server`** runs on his Windows computer a
 ## 8. Putting it on the site
 
 - Work on the session's branch. When a visible change is ready and tested, ask Boaz with buttons: "Push" or "Not yet". A fix needs no question (Boaz, 2026-12-25). Then push to `main`, and compare the live files with the repository.
-- **Every push that changes an app has a new version number, x.y** (Boaz, 2026-12-26, #97). x: a big new feature, and y begins again at 0. y: a fix or a small change (1.9, then 1.10). It begins with 1.0, each app counts for itself, and it stands only in `src/version.js` (`VERSION`); the page shows it at the top, small and gray (`#version`). A push of only tests or documents keeps the number.
+- **Every push that changes an app has a new version number, x.y** (Boaz, 2026-12-26, #97). x: a big new feature, and y begins again at 0. y: a fix or a small change (1.9, then 1.10). It begins with 1.0, each app counts for itself, and it stands only in `src/version.js` (`VERSION`); the page shows it at the top, small and gray (`#version`). A push of only tests or documents keeps the number. The check: `git fetch origin main`, then `python3 tools/app-version-check.py`.
 - **Say the version whenever you ask him to approve,** "Push 3x3 app 1.4?", and when you tell him or write in an issue that something is live, "Live in 1.4". All sessions, the QA too.
 - GitHub Pages lets a phone keep files for 10 minutes. Tell him to reload after that, and never let new code meet an old list (section 5).
 - **After a push a reload can mix old and new files,** and then the app stops before it shows anything, so the cube looks forgotten. From the start: the loader at the end of `index.html` asks for the newest of each file before it starts the app, and the address carries the cube and the step after `#`, so a reload goes on there. Copy `test/update.cjs`; its new version must rename something that the old `app.js` uses, or the test shows nothing.
@@ -261,7 +423,7 @@ Every issue of every app is named on this page; the check says which one is miss
 | #16 | One wrong square meant six new photos | Tap and correct. A joined tile changes as one |
 | #17 | Hebrew came last | All texts in one table from the start (section 9) |
 | #18 | Each test was started by hand | `qa.py` from the first page on |
-| #19 | Another strong light on each photo | Judge colours against each photo's own light. Not solved yet |
+| #19 | Another strong light on each photo | Judge colours against each photo's own light. Solved in the bandaged app, not yet in the 3x3 app |
 | #21, #27, #28 | Found by one session, or only on one app | The same bug may be in the other app too: look there, and tell its session |
 | #22 to #26 | A big wish | One issue for the whole, one for each stage; each stage goes live alone |
 | #27 | Edges and corners were checked, centre squares not | Check everything that the next step needs. Look again when a step is added: what didn't matter in step 2 leads to a wrong move in step 4 |
@@ -295,3 +457,8 @@ Every issue of every app is named on this page; the check says which one is miss
 - **Random numbers:** `s * 1103515245` is too big for JavaScript, and every start soon gives the same row of cubes. Use `Math.imul` (mulberry32).
 - **Say where it was tested.** "On the site" only when the site's files were the ones of that commit; `qa.py` compares them.
 - Four screens at least: iPhone 13, a small iPhone in Safari (375 x 547), the Claude app (393 x 480), on its side.
+- **A test can be wrong too.** So far: a white rim that belonged to an arrow, a tap on a button that is grey on the first page, a look 0.15 seconds after Pause, the tap area of a link taken for its word.
+- **A busy machine makes false errors.** At most four browser tests at a time, close each page, the heavy ones alone, and run a failed one again alone before you report it. For speed `deviceScaleFactor` 1.
+- **Wait until something is there,** a button that works, a sentence, never a number of seconds.
+- **Every size:** 390, 375, 360 and 320 px wide, and on its side. Every screen in both languages, with the voice and without.
+- **A run that complains is read to its end** before the feature goes live (#68).

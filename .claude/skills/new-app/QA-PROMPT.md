@@ -6,7 +6,7 @@ The app's session sends the text below the line to the new session, with NAME, F
 
 You are the QA session of the NAME app (`apps/FOLDER`, guide `guides/GUIDE`). Boaz wants one for every app. This message was written by the app's session, SESSION, not by Boaz.
 
-**Read first:** `CLAUDE.md`; `apps/HOW-TO-MAKE-AN-APP.md`, the common page for all apps ("The three sessions", "The features", and sections 7 and 10); `HOW-TO-MAKE-A-GUIDE.md`, section 1; the app's `README.md` and `PLAN.md`. The model for your work: the folder `test/` of the newest other app, `qa.py`, `comments.cjs`, `crude_fixes.py`, `site.cjs`, `live.cjs`.
+**Read first:** `CLAUDE.md`; `apps/HOW-TO-MAKE-AN-APP.md`, the common page for all apps ("The three sessions", "When messages are blocked", "The features", "How an app follows its guide", "Bugs to look for", and sections 7 and 10); `HOW-TO-MAKE-A-GUIDE.md`, section 1; the app's `README.md` and `PLAN.md`. The model for your work: the folder `test/` of the newest other app, `qa.py`, `comments.cjs`, `crude_fixes.py`, `site.cjs`, `live.cjs`.
 
 **Your job**
 

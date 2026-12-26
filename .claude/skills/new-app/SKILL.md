@@ -11,7 +11,7 @@ Boaz wants to say only the puzzle's name (2026-12-25). Everything else is writte
 
 ## 1. Read, whole
 
-1. `apps/HOW-TO-MAKE-AN-APP.md`: **the common page.** Sessions, features, parts, voice, tests, what the issues taught.
+1. `apps/HOW-TO-MAKE-AN-APP.md`: **the common page.** Sessions and how they talk, features, how an app follows its guide, where the apps differ, bugs to look for, parts, voice, tests, what the issues taught.
 2. **Every issue with the label `all-apps`,** also the closed ones (they are closed as soon as each app has its copy), with their comments (Boaz, 2026-12-25). Each one is a feature of your app too. One that has no row in "The features" gets it now.
    `gh api 'repos/boaznahum/cubes-solutions/issues?state=all&creator=boaznahum&labels=all-apps&per_page=100' --jq '.[] | "#\(.number) \(.title)\n\(.body)\n"'`
 3. `HOW-TO-MAKE-A-GUIDE.md`, section 1; the README, page and `model.py` of the puzzle's guide.

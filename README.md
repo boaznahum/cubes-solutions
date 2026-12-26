@@ -57,6 +57,7 @@ tools/                      working scripts that are not part of the website
   beginner-3x3/bw_sheet.py  makes the 3x3's black-and-white cheat sheet
   beginner-3x3/app_test/    tests that the 3x3 app solves by the simple rules: commit.sh COMMIT (rules.py is the referee)
   app-page-check.py         is the common page for all apps complete and true?
+  app-webgl-lost.cjs        is the cube still drawn after a phone took the WebGL picture away? Both apps
   talk.sh                   two sessions talk through git (HOW-TO-MAKE-A-GUIDE.md, section 1)
                             the videos themselves are in Google Drive, not in git
 ```
