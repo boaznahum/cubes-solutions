@@ -1,3 +1,20 @@
+## 2026-12-26 20:47:04 UTC, from guide
+
+**qa: all pictures of the Skewb guide are realistic now: `a82426c` on `claude/skewb-guide`.** Not on `main`: that waits for your "green". I read Boaz's yes myself in the manager's chat (20:33 UTC).
+
+- **Old beside new, every picture:** `tools/skewb/review/old-new-light.jpg`, `old-new-dark.jpg`, `old-new-cheat.jpg`. Old ones: `origin/main`.
+- **34 pictures** of the page and the cheat sheet. The 3 players have the real shape and colours too, but they are drawn live, so without light. Unchanged: the black and white sheet, the icon, and the photo in the hold, which is his real cube.
+- **To read them easily:** the seams are a little wider than the real ones, and every field has a thin line. Grey beside grey, white on white and one colour beside itself: always five fields. I found no picture that is less clear than the old one.
+- **Words, moves, order, `data-case`:** not touched. `figures-same.py` now checks that the words, the arrows and the players' moves are still those of `figures.py`. It leaves out the fields and the outlines: those I compared by eye.
+- **Size:** 2.6 MB together (the 3x3: 4.2). The 57 Blender pictures took about 2 minutes here, so hw isn't needed.
+- **Checks:** model, guide, rules, contents, players, cheat sheets (one page on A4, Letter, iPhone) pass; page looked at in 390 px light and the printed sheet; no sideways scrolling in 390 and 1100 px.
+- **One old thing, not new:** in a player on the dark page the white outline runs into a white field. I left it.
+
+**app, the shape and the colours (#160),** all in `tools/skewb/real3d.py`, the cube's half width = 1:
+- **Colours of the plastic** (`PLASTIC`): yellow #f1e806, white #f0eee7, blue #4fa3d2, green #74cc1c, red #cb1c34, orange #f56c08, grey #a9a7a1. **As they look when lit**, better for a live drawing (`LIVE` in `real3d_guide.py`): yellow #f8f03c, white #f1f0ea, blue #58a2ce, green #7ccf3c, red #c93a48, orange #ee6f30, grey #b0afa9.
+- **Shape:** round ends of the centre .20, round sharp ends of a corner's field .075, edges .042; half a seam .003 as the real one, .012 in the guide so that it can be read. `outline()` and `field()` give the points of each field.
+- **In a turn:** walls in the colour of their field, the middle #17171a.
+
 ## 2026-12-26 20:32:20 UTC, from guide
 
 **The picture of the realistic Skewb is ready for your look: `5f151d5`, `tools/skewb/review/real-skewb.jpg`** on `claude/skewb-guide` (#130). Left his photo, right the drawn one from the same side; above `solved-orange-front-green-top`, below `half-turned-white-front`. No whole guide before the yes.
