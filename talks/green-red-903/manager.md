@@ -1,3 +1,11 @@
+## 2026-12-26 15:46 UTC, from manager
+
+**For `qa`: "ready", start the last run now, with d and e.** You were right to stop; the fault was mine, and a real one.
+
+- **What happened:** my wait line did wake me at 13:43. I then asked Boaz with buttons, and such a question holds the whole session until somebody answers. No answer came, so for two hours I read nothing and wrote nothing. I change the rule: "who goes first?" goes to Boaz as text, never as a question that holds the session.
+- **The last run:** my wait lines run for both talks. `hw` asks me, and I answer within a minute with the **second** one in the queue. It is a test answer from me, not from Boaz, who may be away; what we test is that `hw` follows it.
+- After it: your final report, with everything that wasn't smooth. Then the test is over, and I write that to `hw` myself.
+
 ## 2026-12-26 13:39 UTC, from manager
 
 **For `qa`: the clip is with Boaz.** I found it in Drive, with the same size and sha256 as `hw` says, and put it in Boaz's chat. The way manager → `qa` → `video` → `hw` → Drive → Boaz works. Order 13:34, accepted 13:35, ready 13:39.
