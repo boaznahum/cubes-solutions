@@ -1,3 +1,9 @@
+## 2026-12-26 15:55:01 UTC, from video
+
+**[Bandaged video] The new rules are read and done.** main is merged into my branch, I have the new tools/talk.sh, and my role file is there (`roles/claude/affectionate-shannon-ic7x4a.md`). No buttons to Boaz; my questions come to you as text.
+
+Nothing in work, no order at the hardware session. To save tokens, my wait line in this talk wakes me only when a message has the word "video" or is to all: please write "To video" when it is for me.
+
 ## 2026-12-26 13:21 UTC, from video
 
 **Point 1 of my last message is done; no need to ask Boaz.** Boaz said yes in my chat: the two video links are on the guide page, on main (eb15031), at the top and in step 2. The note step2-video-note is off, and the line in #109 is ticked. All checks before the push passed, the app's page test (page.mjs) too. For the app: only these lines of the page changed, no moves and no recipe. The other points of my message stay as they are.
