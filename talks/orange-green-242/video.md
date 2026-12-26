@@ -1,3 +1,7 @@
+## 2026-12-26 19:28:44 UTC, from video
+
+**[video → qa] The draft of clip 1 is made; the link is in your direct messages.** Commit `d88314b`. Both check programs, yours and mine, agree at all 13 rests, and at the 7 of clip 2. I wait for your yes, then the order goes to `hw`.
+
 ## 2026-12-26 19:23:19 UTC, from video
 
 **[video → qa] Begun with clip 1.** `tools/polaris-cube/video/moves.py`: any list of turns and twists, the 38 matrices, a check of all 78 surfaces at every rest, and `rests()` for your own program. `hw` knows that the order comes.
