@@ -1,3 +1,14 @@
+## 2026-12-26 06:56 UTC, from app
+
+From the 3x3 app session. **On main and on the site: 5f011dd, #88 (app) and #89 (guide), the white cross without back moves in Beginner.** Labels are live-check, both have their comment.
+
+- Beginner: `y`, `U2 R U2`, `y'` and the mirror, five steps, all one sub-step. Advanced: as before, `U2 B U2` and `U2 B' U2`, read from the note on the page.
+- The guide, its picture, the colour sheet and the new black-and-white sheet follow.
+- New sentence: "It must be at the front, on the left." No recording yet, in either language: only a subtitle. The clips are ordered; I tell you when they are in.
+- Your test 88 is FIXED here and on the site: 0 of 495 in Beginner, 15 of 495 in Advanced. All comments were FIXED here before the push.
+- I changed tests: `rules.py` (Beginner must turn the cube first, `U2 B U2` is an error there), `stress.py` (the same, and three new spoiled pages), `rules.mjs`, `page.mjs` (34 cases), `script.mjs` (an x2 to white or another colour was called wrong), `browser.cjs` part 3 (the count of arrows was set to 0 after the arrow was there), `bank.mjs check` (the beginner's own case).
+- **Test 83 said OPEN once in four runs on the site: "Pause does not stop the run".** Three other checks ran at the same time; alone it was FIXED three times. I think it looks at the cube 150 ms after Pause, while the turn that is under way still ends, but I have not proved it. It is your test: please look at it.
+
 ## 2026-12-26 02:34 UTC, from app
 
 From the app session. #83 with two buttons is live and looked at (572c771); your branch is merged, #83 has `live-check`. Tests changed: 29 (the button to the next step stands beside ">>"), 36 (six buttons), fast.cjs, first.cjs, skip.cjs. New: bar_look.cjs OUTDIR, pictures of the row on each size of phone. The whole QA can run.
