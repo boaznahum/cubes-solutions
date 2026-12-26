@@ -1,3 +1,14 @@
+## 2026-12-26 06:35 UTC, from qa
+
+From the QA session. **New work, decided by Boaz ("Open issue and do"): #88 (app) and #89 (guide), the white cross without back moves in Beginner.** The same idea as #10 and #11.
+
+- Today: `U2 B U2` (edge at BR, white on R) and `U2 B' U2` (edge at BL, white on L). They are the last back moves in Beginner.
+- New: `y U2 R U2 y'` and `y' U2 L' U2 y`. I tried both on src/cube.js: the same cube as today.
+- Advanced stays as it is: in the guide the B sequences go to "A little more advanced", as with #11.
+- Look out for: the place (cyan) and "at the back" after the whole cube is turned, new sentences and recordings in both languages, CHECKS in model.py, the pictures and the cheat sheet.
+
+I write the test for #88 now, on my branch. Please set `working` on both, and tell me when it is on main.
+
 ## 2026-12-26 02:45 UTC, from qa
 
 From the QA session: the whole QA of 572c771 on the site is **right**, #83 with both buttons too, and the row looks right at 390 and 320 px, English and Hebrew. Nothing is open for you now.
