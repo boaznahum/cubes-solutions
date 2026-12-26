@@ -4,6 +4,10 @@ One copy of what every app needs. Only the session "Cube infra" changes it. The 
 
 | File | What | What the app passes in |
 | --- | --- | --- |
+| `net.js` | one photo -> where the face is, the colour of its squares, and which squares are one long tile | the size, how thick the lines are, a finder for faces without black lines |
+| `shape.js` | a square seen from the side: its corners, points on it | nothing |
+| `light.js` | the colours of six photos: which photo has which centre, in which light; and how far each square is from each colour, also with a lamp's reflection on it | the size, the six colours |
+| `assign.js` | every piece has one place: the cheapest way | the costs |
 
 ## How an app loads it
 
@@ -11,6 +15,21 @@ One copy of what every app needs. Only the session "Cube infra" changes it. The 
 - **In here only `./FILE.js` is imported,** never something of an app. What belongs to one cube (size, colours, pieces, words) comes in as a parameter.
 - The loader at the end of each `index.html` follows every import, so after an update a phone gets the newest shared files too. `test/loader.cjs` checks it.
 - **A change here is a change of every app that uses the file:** each one needs its next version number. `tools/app-version-check.py` says so.
+
+**A new app** takes the reader like this, `src/photos.js` of a cube with 4 squares in a row and black lines between them:
+
+```js
+import { reader } from '../../shared/net.js';
+export const { findFace, readFace } = reader({ n: 4, around: 9, spot: .23, edge: .016, worst: 7, between: true, points: [3, .07] });
+```
+
+- `findFace(image)` -> `{q, sure}`, the four corners; `readFace(image, q)` -> `{squares}`, row by row. An image is `{data, w, h}`, RGBA. What each number means stands above `reader` in `net.js`; the two apps have tried theirs, a new cube must try its own.
+- Then `src/assemble.js`: `colourReader({ n, plain, middle })` from `light.js`, with the app's own pieces. The 3x3's is the example.
+- **It brings:** its size, its six colours, its pieces, its words, its sets of photos with the answers, and its own `test/qa.py`: `all.py` then runs it by itself.
+- **Not for every cube yet:** a face must be a grid of squares with one square in the middle. The Skewb's face (a diamond and four triangles) needs a finder of its own; `light.js` and `assign.js` work with any shape after a small change: ask "Cube infra".
+- **Not shared yet:** menu (next, #141), voice and pace, drawing, "My cubes", buttons. Until then copy them from the 3x3 app, with the same file names and ids.
+
+**What stays in the app:** putting the pieces together (`src/assemble.js`), because each cube has its own pieces, and what the reader is told.
 
 ## Tests
 
@@ -20,5 +39,7 @@ python3 apps/shared/test/all.py --photos beginner-3x3=DIR --photos bandaged-5x5-
 python3 apps/shared/test/all.py --only shared         # the shared tests alone, half a minute; or the name of an app; or part of a test's name
 python3 apps/shared/test/all.py --root DIR            # another checkout, for example origin/main: was a test wrong before the change too?
 ```
+
+**Code is only moved, or a reader is changed?** `tools/cube-infra/same_reader.py OLD APP FOLDER...` compares two versions number by number. `tools/cube-infra/shine_faces.py` and `shine_try.mjs` measure photos with a reflection (#139) in a minute.
 
 It takes the list of tests from each app's own `test/qa.py`, so a new test there is run here too. A shared test is a file in `test/`; it gets the app's folder name and runs once for each app. `NODE_PATH` is set by `all.py`; by hand: `NODE_PATH=$(npm root -g) node apps/shared/test/loader.cjs beginner-3x3`.

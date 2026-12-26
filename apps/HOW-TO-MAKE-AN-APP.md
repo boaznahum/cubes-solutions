@@ -34,7 +34,7 @@ The names are those of 2026-12-26. Boaz renames sessions, and a name can have tw
 
 ## Shared code, "cube infra"
 
-Boaz, 2026-12-26: "why can't we use shared code instead of duplicate and we can open bugs for cube infra or features". It begins after #134, part by part; the plan and what is shared already: #140.
+Boaz, 2026-12-26: "why can't we use shared code instead of duplicate and we can open bugs for cube infra or features". It begins after #134, part by part; the plan: #140. What is shared already, and how to use it: [apps/shared/README.md](shared/README.md).
 
 - **Shared, in `apps/shared/`:** reading photos, voice, pace, drawing the cube, "My cubes", the buttons, the menu (#141). **Each cube's own:** its shape, its steps, its words.
 - **A bug or a wish in a shared part: one issue,** "cube infra: ...", label `cube-infra`, no copies. "All apps: ..." with copies is only for what each app must do in its own way.
@@ -301,8 +301,8 @@ One job for each file, no build step, no library: plain ES modules that the brow
 | `recipe.js` | a hash of the guide's words that `engine.js` follows as code; the check fails when they change | same idea |
 | `engine.js` | **the solution.** It gets the rules and what a reader can see. It never gets the cube, so it can't try a move or look ahead | new |
 | `cube.js` | the cube on the screen: turns, names of the squares, whole-cube turns | the size changes |
-| `photos.js` | one photo -> where the face is, its squares' colours | the grid changes |
-| `assemble.js` | six faces, any order, any way round -> one cube, or a clear reason why not | the pieces change |
+| `photos.js` | one photo -> where the face is, its squares' colours: this cube's numbers for the shared reader (`apps/shared/net.js`) | the grid changes |
+| `assemble.js` | six faces, any order, any way round -> one cube, or a clear reason why not. The light and the colours: `apps/shared/light.js` | the pieces change |
 | `guide.js` | the solution -> steps. **Every sentence is in `SAY`** | new sentences, same shape |
 | `draw.js` | the drawn cube, the floating hidden faces, outlines that fade, flash and turn with their layer | the size changes |
 | `voice.js` | recorded clips, one after the other | the same |
@@ -340,7 +340,7 @@ Every line here was a comment of his. Start with them instead of learning them a
 
 1. The face is found by its black body: a net of dark lines with a bright square in every hole. Then its four corners, then every square's colour.
 2. The centres tell which face it is. The reader may take the six photos in any order and any way round, so all 4096 ways to turn them are compared: the right one is where every piece exists.
-3. Colours are judged against the light, not by fixed numbers: the six centres are known colours. Each photo can have a light of its own (#19): `src/assemble.js` of the bandaged app does it: with another strong light on each photo, 93 of 100 made-up cubes are read right, before it 57. Red and orange, white and yellow are the hard pairs.
+3. Colours are judged against the light, not by fixed numbers: the six centres are known colours. Each photo can have a light of its own (#19), `ownLights` in `apps/shared/light.js`: with another strong light on each photo, 93 of 100 made-up cubes are read right, before it 57. Red and orange, white and yellow are the hard pairs.
    **The cube's own six centres are its colours** (#134), not a textbook red or orange: there is a cube whose orange is nearly red. **A sticker is one of these six, darker or lighter, plus white shine** from a lamp; each of the two costs a little. A shiny red sticker is nearly white, and still red.
 4. A photo that isn't found: the reader puts four dots on the corners. Then **"Is this your cube?"** with the drawn cube, always.
 5. "Not possible" only when it is certain. If some squares were hard to read, say so and let the reader compare.
@@ -442,7 +442,7 @@ Every issue of every app is named on this page; the check says which one is miss
 | #88, #89 | Step 1 still had moves on the back, after step 2 had lost them | A rule for one step holds for the others too: look through all the steps for the same thing at once |
 | #127, #128, #129 | The version number took a whole line of the iPhone's screen | A small new thing goes beside what is there. The first line of the guiding is full already at 320 px, in Hebrew first: look there |
 | #134 | Lamp light on shiny stickers: a red one was read as white, and an orange that is nearly red as red. The app showed a wrong cube | The six centres are this cube's colours, not a textbook orange. A sticker is one of them, darker or lighter, plus white shine. Every set of photos that fails is kept as a test set |
-| #139 | A clear reflection on a sticker is read as another colour: 57 of 90 cases right; the page noticed every wrong one | Test the reader with made-up shine on every colour (`test/shine.mjs`), and count what is wrong in silence: that must be none. The fix comes with the shared photo reader (#140) |
+| #139 | A clear reflection on a sticker is read as another colour: 57 of 90 cases right; the page noticed every wrong one | Test the reader with made-up shine on every colour (`test/shine.mjs`), and count what is wrong in silence: that must be none. Fixed with the shared photo reader (#140): square by square a shiny sticker can't be told, so the nearest real cube is taken, but only if hardly any square must bend for it and no other cube is nearly as near |
 | #121 | A phone without WebGL: the 3x3 app shows no cube and doesn't say why | Boaz, 2026-12-26: "Not supporting". The bandaged app has a flat cube already and keeps it; no other app builds one |
 | #95 | Without the voice Next was grey for 20 seconds, and nothing said why | A button that can't be used must be able to be used, or the reader must see what is going on. No time in the code: a settings file |
 | #16 | One wrong square meant six new photos | Tap and correct. A joined tile changes as one |

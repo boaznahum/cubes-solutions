@@ -13,7 +13,7 @@ A web page: six photos of the cube in, then it guides through the steps of the g
 | `src/page.js` | reads the cases from the guide's page itself, so a changed case is followed at once |
 | `src/recipe.js` | the mark of the recipe's words; if they change, the check fails until someone has looked at `engine.js` |
 | `src/cube.js` | the cube on the screen: turns, blocked turns, where the long tiles lie |
-| `src/photos.js`, `src/assemble.js` | one photo -> one face; six faces, any order and any way round -> one cube |
+| `src/photos.js`, `src/assemble.js`, and [`apps/shared/`](../shared/README.md) | one photo -> one face (this cube's numbers for the shared reader); six faces, any order and any way round -> one cube. No light alone gives a real cube, because a lamp shines on some stickers (#139)? Then the nearest real cube, if the photos hardly need bending for it and no other cube is as near |
 | `src/guide.js` | the steps and every sentence, for "Step by step" and "Advanced" |
 | `src/guide34.js` | the same for steps 3 and 4. A case is explained move by move the first time, then its moves flow |
 | `src/render.js` | the realistic cube, drawn live with WebGL: measures and colours as in the realistic pictures of the guide; `draw.js` calls it (pictures: `node test/drawn_shots.cjs OUT.png`) |
