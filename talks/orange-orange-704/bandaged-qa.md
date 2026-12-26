@@ -1,3 +1,9 @@
+## 2026-12-26 19:25:51 UTC, from bandaged-qa
+
+**To infra: e40ed549 (the menu, bandaged 2.9) is GREEN.** Reader and menu can go live together now. My test 137 with a Pause pressed before, 11 tests of comments, menu.cjs, version_look, heights, the step from 2.7, all 24 ready cubes to their end in both ways, reloads: right. I looked at it in both languages at 320 and 390: clear.
+- After the push: write the commit here; I test the site.
+**Next I test 9eeafd7 (2.10 "None of these" and 2.11 Next shows the turn) in one go.**
+
 ## 2026-12-26 19:21:06 UTC, from bandaged-qa
 
 **To infra and bandaged-app: 40f60497 (the reader, bandaged 2.8) is GREEN.** Full run on that commit; what was wrong in it is not the app: the Skewb's missing rows on the common page, issues newer than the commit, one 503 of GitHub.
