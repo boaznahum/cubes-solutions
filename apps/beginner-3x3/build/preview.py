@@ -1,10 +1,16 @@
 """A copy of the app that stands alone, to try it as a private artifact before it is on the site.   python3 build/preview.py OUTDIR
 The guide's steps and the site's style are packed in (a copy: it does not follow the guide); clips become .mp3, all in voice/index.json."""
-import base64, json, os, shutil, subprocess, sys  # noqa: E401
+import base64, glob, json, os, shutil, subprocess, sys  # noqa: E401
 APP = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GUIDES, OUT, SITE = os.path.join(APP, "../../guides"), os.path.abspath(sys.argv[1]), "https://boaznahum.github.io/cubes-solutions/guides/"
 os.makedirs(os.path.join(OUT, "voice"), exist_ok=True)
 shutil.copytree(os.path.join(APP, "src"), os.path.join(OUT, "src"), dirs_exist_ok=True)
+os.makedirs(os.path.join(OUT, "shared"), exist_ok=True)      # the code of all apps lies beside src/ there
+for f in glob.glob(os.path.join(APP, "../shared/*.js")):
+    shutil.copy(f, os.path.join(OUT, "shared"))
+for f in glob.glob(os.path.join(OUT, "src/*.js")):
+    s = open(f, encoding="utf-8").read()
+    open(f, "w", encoding="utf-8").write(s.replace("'../../shared/", "'../shared/"))
 shutil.copy(os.path.join(APP, "cubes.json"), OUT)
 shutil.copy(os.path.join(GUIDES, "assets/style.css"), os.path.join(OUT, "style.css"))
 

@@ -9,13 +9,14 @@ A web page: six photos of a 3x3 in (or a scrambled or a ready cube), then it gui
 | `src/simple.js` | the beginner mode, one sequence for one job: nothing is turned on the back in the white cross (the whole cube turns first); white corners are taken down only at the front right; the yellow cross has the sequence of the line for the dot, the L and the line |
 | `src/recipe.js` | a mark of each step's words; if they change, a check fails until someone has looked at `engine.js` |
 | `src/cube.js`, `src/legal.js` | the cube on the screen; can this cube be, and if not, why |
-| `src/photos.js`, `src/tiles.js`, `src/shape.js`, `src/assemble.js` | one photo -> one face (`photos.js`: a cube with black lines; `tiles.js`: without stickers, or with a white body); six faces, any order and any way round -> the nearest real cube, or which photo to take again; first in one light for all six, and if that gives no clean cube, each photo in a light of its own (issue 108) |
+| `src/photos.js`, `src/tiles.js`, `src/assemble.js`, and [`apps/shared/`](../shared/README.md) | one photo -> one face (`photos.js`: this cube's numbers for the shared reader, a cube with black lines; `tiles.js`: without stickers, or with a white body); six faces, any order and any way round -> the nearest real cube, or which photo to take again; first in one light for all six, and if that gives no clean cube, each photo in a light of its own (issue 108) |
 | `src/guide.js` | the steps for the reader and every sentence, for "Beginner" and "Advanced" |
 | `src/arrows.js` | the arrows before the first turn of an algorithm: what it will do. `play()` in `guide.js` gives them to a step |
 | `src/render.js`, `src/draw.js` | the realistic cube (WebGL), its hidden faces and outlines |
 | `src/voice.js`, `src/app.js` | the voice, the page |
 | `src/pace.js` | **all times of the guiding** (Boaz, issue 95): change a number there and it is changed for every reader |
 | `src/version.js` | **the version**, x.y, shown at the top (Boaz, issue 98). Every push that changes the app needs a higher one: `python3 tools/app-version-check.py` |
+| `src/notes.js` | what the menu says (`apps/shared/menu.js`): one line for each version, and "about" |
 | `src/colours.js` | the start colour of Advanced, and the guide's words and pictures in other colours |
 | `src/lasting.js` | the last cube and My cubes on the private Claude page: kept in that page's own store too. On the site it does nothing |
 | `src/he.js`, `src/words.js` | Hebrew: every sentence of the guiding, and all other texts of the page |
@@ -93,6 +94,7 @@ python3 test/photos.py DIR faces > FACES.json && node test/stickers.mjs FACES.js
 node test/uneven.mjs FACES.json      # each photo in another strong light: at least 90 of 100 cubes are read right, and how often another cube is shown without a word (issue 108); a minute
 node test/turned.mjs FACES.json      # a layer turned between the photos, a face of another cube, moved stickers in uneven light: is a cube that nobody holds ever shown? two minutes
 node test/shine.mjs FACES.json       # a lamp shines on 1 to 12 stickers, or on a centre: how often is the cube read right, and is a wrong one ever shown without a word (issue 134)? A second file, ASSEMBLE.js, compares another version; a minute
+node test/colours_seen.cjs OUT.json DIR..   # reads sets of photos in the browser in 13 lights; then  node test/colours_seen.mjs OUT.json : is each cube right, are all that fit offered, and is a wrong one ever shown (issue 134)? A second file, ASSEMBLE.js, compares another version; two minutes
 NODE_PATH=$(npm root -g) node test/which.cjs [OUTDIR]     # photos that fit more than one cube: who taps the picture that is the same comes to their own cube; pictures of each question
 NODE_PATH=$(npm root -g) node test/early.cjs [ADDRESS] [KBIT PER SECOND]   # a tap before the app has started, on a slow connection, is done when it is there
 NODE_PATH=$(npm root -g) node test/bar_look.cjs OUTDIR            # pictures of the six buttons on each size of phone, while it talks and while it waits
