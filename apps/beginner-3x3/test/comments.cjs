@@ -442,7 +442,18 @@ const TESTS = {
         return { bad, upTo, turns: made.length };
       }, [how, after]); wrong.push(...r.bad.slice(0, 2).map(b => `${how}: ${b}`), ...p.errors); return `${how}: ${r.upTo} pages, ${r.turns} turns`;
     }));
-    return [!wrong.length, wrong.slice(0, 4).join('; ') || `every turn is shown: ${told.join('; ')}`];
+    // Pause, and the menu, while Next plays the turns: nothing moves until the reader goes on; then the next page comes, and no turn is lost
+    for (const [how, stop, on] of [['Pause, then "Go on"', '#pause', '#pause'], ['Pause, then Next', '#pause', '#next'], ['the menu', '#menuBtn', 'Escape']]) {
+      const p = await page('', { ...devices['iPhone 13'], deviceScaleFactor: 1 }); await ready(p, 5); await p.click('#sound');
+      await p.evaluate(async () => { const { Drawing } = await import(new URL('src/draw.js', location.href.split(/[?#]/)[0]).href), play = Drawing.prototype.play; window.made = 0; window.begun = 0; Drawing.prototype.play = async function (...a) { window.begun++; const ok = await play.apply(this, a); if (ok) window.made++; return ok; }; });
+      const state = () => p.evaluate(() => [JSON.parse(localStorage['beginner-3x3']).at, window.made, window.begun]); let from = -1;
+      for (let k = 0; k < 14 && from < 0; k++) { const [was] = await state(); await p.click('#next'); await p.waitForTimeout(250); const [i, made, begun] = await state(); if (i === was && begun > made) from = i; else await p.waitForFunction(i => JSON.parse(localStorage['beginner-3x3']).at > i, was, { timeout: 25000 }); }
+      if (from < 0) { wrong.push(`${how}: no page with a turn found`); continue; }
+      await p.click(stop); await p.waitForTimeout(1600); const held = await state(); await p.waitForTimeout(1500); const still = await state(); if (held.join() !== still.join() || held[0] !== from) wrong.push(`${how}: it goes on while it is held`);
+      if (on === 'Escape') await p.keyboard.press(on); else await p.click(on); if (!(await p.waitForFunction(i => JSON.parse(localStorage['beginner-3x3']).at === i + 1, from, { timeout: 15000 }).then(() => true, () => false))) wrong.push(`${how}: the next page doesn't come`);
+      const after = await state(); if (after[2] - after[1] > 1) wrong.push(`${how}: a turn was cut off`); wrong.push(...p.errors);
+    }
+    return [!wrong.length, wrong.slice(0, 4).join('; ') || `every turn is shown: ${told.join('; ')}; Pause and the menu hold it`];
   } },
   83: { says: '">>" runs fast to the start of the next sub-step', test: async ({ page }) => {      // a tap at any moment (at once, in the talk, while a layer turns, before the page goes on by itself): silent and fast to the first page of the next sub-step, where it stops running. The closing words of a step are a sub-step of their own. Pause stops it at once
     const wrong = [], told = await Promise.all([['beginner', 0], ['beginner', 2], ['advanced', 1], ['advanced', 3]].map(async ([way, first]) => {
