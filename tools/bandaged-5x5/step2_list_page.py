@@ -70,7 +70,7 @@ def section():
   <div class="s2-loop"><p><strong>1. Colour:</strong> {W["green"]}, then {W["blue"]}, then {W["grey"]}. Look only at the cases of this colour.</p>
   <div class="s2-loop"><p><strong>2. Side:</strong> hold one side in front. Four sides: <code>y</code> turns the whole cube to the next one (like <code>U</code>, round the yellow–white axis: the right face comes to the front).</p>
   <div class="s2-loop"><p><strong>3. <code>Dw</code>:</strong> keep that side in front and turn the bottom two layers. Four positions.</p>
-  <div class="s2-loop"><p><strong>4. Source:</strong> every long tile that is down and shows in front. Go through its cases from the top, and take the first that fits. For each case, check:</p>
+  <div class="s2-loop"><p><strong>4. Source:</strong> every long tile that is not in place yet, at the top or at the bottom, and shows in front. Go through its cases from the top, and take the first that fits. For each case, check:</p>
   <ul>
     <li>Is the <strong class="s2-cy">cyan</strong> slot free?</li>
     <li>Is the <strong class="s2-pu">purple</strong> slot free? (In case 10 a tile stands there.)</li>
@@ -84,7 +84,7 @@ def section():
   <h3 id="step2-colours">The colours</h3>
   <ul class="s2-kinds">
 ''' + "".join(f'    <li><strong class="s2-w s2-{c}">{c.capitalize()}</strong> {P.KINDS[c]}<br>{links(c)}</li>\n' for c in P.KINDS) + f'''  </ul>
-  <p><strong>How often?</strong> Each case has a rank. {RANK("common")} comes up on about 1 cube in 3 or more, {RANK("sometimes")} on about 1 in 5, {RANK("very rare")} on fewer than 1 in 200. {RANK("backup")} fits often, but nearly always another case fits too. Learn the common ones first.</p>
+  <p><strong>How often?</strong> Each case has a rank. {RANK("common")} comes up on about 1 cube in 4 or more, {RANK("sometimes")} on about 1 in 5, {RANK("very rare")} on fewer than 1 in 200. {RANK("backup")} fits often, but nearly always another case fits too. Learn the common ones first.</p>
 {BACK}
   <h3 id="step2-read">How to read a picture</h3>
   <ul>

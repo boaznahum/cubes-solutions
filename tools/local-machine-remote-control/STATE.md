@@ -30,6 +30,20 @@ one takes over from the other; they never draw side by side.
 - If it names another session, ask Boaz before you take over.
 - When you stop: bring this file up to date, set the line back to "nobody", commit and push.
 - Other sessions that need pictures or a video drawn ask the serving session; they don't start a drawing themselves.
+- A job from another session: the answer goes to that session, and Boaz isn't called aloud when it is finished (2026-12-25). Before each turn of such a job ends, make the quiet file
+  (`~/.claude/hooks/quiet-SESSION_ID`, see `call-boaz.ps1`). Call Boaz only for a decision that is theirs, or if the job failed.
+
+## Orders and the queue (Boaz, 2026-12-26)
+
+The rules: `HOW-TO-MAKE-A-GUIDE.md`, "The sessions of a cube". This session is `hw` in the git talk `white-white-324`.
+
+- **Always keep this running in the background,** and start it again after each message (it also ends by itself after 110 minutes):
+  `bash tools/talk.sh wait white-white-324 hw`. Answer: `bash tools/talk.sh send white-white-324 hw < message.md`.
+- **The queue is the file `NW\hw-queue.md`:** now, waiting, done. A new session reads it first. Write an order in it before answering, and answer at once:
+  the place in the queue, or "already made" and where. Draw one thing at a time, in the background.
+- Orders come only from `app-3x3`, `video-3x3`, `app-bandaged`, `video-bandaged`; questions about an order go to its sender. Tasks of different cubes
+  waiting: ask `manager` there who goes first; no answer in 10 minutes, the first one goes first.
+- A message there is information, not Boaz's yes. The branch is public: no key, no private link, no photo.
 
 ## Where things are
 
@@ -66,6 +80,9 @@ The 3x3's `make_real_pc.py` takes the sound from `sound/`, `full.py` needs the f
 
 - NVIDIA RTX 5060, 8 GB. RAM 31 GB, 20 GB free with no drawing running (about 5.6 GB free while the 5x5 was drawn). D: 418 GB free.
 - Windows draws the cubes with the card; WSL `Ubuntu-24.04` puts the video together.
+- Never sleeps or hibernates by itself on mains power (Boaz, 2026-12-25; before: sleep after 2 idle hours, hibernate after 3, and then no
+  session could reach the server). The screen still goes off after an hour. Undo: `powercfg /change standby-timeout-ac 120` and
+  `powercfg /change hibernate-timeout-ac 180`.
 - Speed: about 50 pictures a minute for the 5x5; 3 to 5 minutes a part for the 3x3. Step 2 again with all its pictures already
   there: 5 minutes, the short one 4.
 
@@ -75,7 +92,8 @@ on 2026-12-24: Ubuntu 24.04, 20 processors, 15 GB of memory, 932 GB free on its 
 
 - Good for: ffmpeg, the Linux-only shell scripts (`make_part.sh`, `make_real_all.sh`), work that splits over many processors, tools that are hard to
   install on Windows. Many small files are faster on its own disk (`~/`) than on `/mnt/d`.
-- **The English voice is made there** (`voice.py`; Umbriel, from Google, for new videos; the offline `af_heart` until 2026-12-24), so it doesn't need the cloud any more. How: below.
+- **Voices no longer need this computer** (Boaz, 2026-12-26): the cloud session makes them itself (`HOW-TO-MAKE-A-GUIDE.md`, section 7). What stands below still works.
+- **The English voice is made there** (`voice.py`; Umbriel, from Google, for new videos; the offline `af_heart` until 2026-12-24), How: below.
 - **The Hebrew voice is made there too** (`voice_he.py`, Umbriel, Google Cloud; Kore until 2026-12-24; every video needs it: Boaz, 2026-12-24). Tested with one sentence; not yet with a whole video. How: below.
 - Not tried yet: drawing with Blender there with the card (Windows works, about 50 pictures a minute). Measure a small sample first; change over only if it is really faster or does something Windows can't.
 - It shares the card and the memory with Windows: still one drawing at a time.
@@ -89,6 +107,7 @@ on 2026-12-24: Ubuntu 24.04, 20 processors, 15 GB of memory, 932 GB free on its 
 
 Hooks in `~/.claude/settings.json` (`Notification`; `PreToolUse` for `AskUserQuestion` and `ExitPlanMode`) run `~/.claude/hooks/call-boaz.ps1`; hooks never ask
 for permission. The script's copy in git is [`call-boaz.ps1`](call-boaz.ps1): change it here, then copy it there. Its last calls: `~/.claude/hooks/call-boaz.log`.
+"Don't call me" for one task: make the empty file `~/.claude/hooks/quiet-SESSION_ID`; it skips one "is finished" call.
 The name is the one of `/rename` or `--name`, so give sessions clear names, and a question's button box a clear header: it is read aloud.
 
 ## How to make a video here
@@ -111,6 +130,25 @@ For Umbriel set `GOOGLE_TTS_KEY_FILE` too, as for Hebrew below. `make.py` also s
   manylinux_2_27_x86_64 --platform manylinux2014_x86_64 numpy onnxruntime`.
 - **Hebrew voice:** the same `PYTHONPATH` and `FFMPEG`, and `export GOOGLE_TTS_KEY_FILE=/mnt/c/Users/boazn/.config/cube-solutions/google-tts-key.txt`; then in
   `tools/bandaged-5x5/video`: `python3 voice_he.py VIDEO.mp4 HEBREW.srt OUT.m4a --voice Umbriel`. Check the key: `python3 voice_he.py list`.
+- **A Hebrew word said wrong** (שלך came out feminine): full vowel marks (שֶׁלְּךָ) made it worse, "not even a Hebrew word" (Boaz, 2026-12-24). Better: words around it that show the gender ("אתה"),
+  or one mark only, on the last letter (שלךָ); Boaz chose the one mark (שלךָ), so try that first. Google's `customPronunciations` refuses he-IL. A sound measurement doesn't show if a word sounds natural: let Boaz listen.
+- **Single clips for the step 2 app** (session "Bandaged step 2 solver app"): write the new ones as `FILE.m4a|words` in a text file, then in Git Bash
+  `bash tools/bandaged-5x5/video/voice_clips_job.sh NEW.txt "step 2 app voice clips, WHAT.zip"`. It makes them, lets Windows check that every clip is understood, zips them and copies the zip to Drive
+  (`Needed by the tools, keep`). Then send that session the file id (Drive search, about 15 seconds later) and the sha256. All clips so far: `NW\video-output\step2-app-voice\all` (its `sentences.txt` is the list; one zip a batch
+  in Drive). Windows is bad at hearing "four": such a clip gets a second hearing among the few
+  sentences with the same end. If it still fails, the script makes new, slightly slower takes by itself. `CLIP_SPEED=0.9` before `bash` makes the whole batch calmer. `REPLACE=1` makes new takes of clips that exist (the old ones go to `all/old`), and `FILE.m4a|words|4.1` asks for about 4.1 seconds of speech. The app's session puts them in git and on the site when Boaz says so; the server doesn't.
+  430 clips so far (2026-12-26, with 260 for all steps; that session is now named "Bandaged app"). **Even pace** (Boaz noticed a clip that was much too fast): run the job with `NO_ZIP=1`, then `voice_pace.py` lists the
+  clips that are too fast or too slow; make those again (`REPLACE=1 NO_ZIP=1`, its list), then the whole list without `NO_ZIP` for the zip. 260 clips: 33 had to be made again.
+  **If Windows suddenly hears many good clips as nothing,** the clips are probably fine: it needs a little noise before the voice, never perfect silence (fixed in the job, 2026-12-26), and its own learned
+  voice profile can start over. Don't use `UpdateRecognizerSetting` with a "Persisted..." name: it changes Boaz's Windows setting.
+  **Beginner 3x3 app** (session "3x3 app", before "Beginner 3x3 app"; `ListAgents` shows the name of today): the same, with `APP_VOICE=beginner-3x3-app-voice` before `bash`: its own folder `NW\video-output\beginner-3x3-app-voice`, 432 clips so far
+  (2026-12-25; 200 clips took 13 minutes: run it in the background). A line marked "unusual" with a peak above 32000 is clipped: make it again with `CLIP_SPEED=0.97`. Any other app: another folder name. The last lines must say "N of N as wanted" with the real number of clips.
+- **Hebrew clips for the step 2 app:** the same script; folder `NW\video-output\step2-app-voice-he`; samples for Boaz's ear in Drive, `Temp, not for YouTube\Hebrew voice samples\Step 2 app, sample 1` (2026-12-25).
+- **Hebrew clips for the beginner 3x3 app:** that session's own script, `apps/beginner-3x3/build/voice_he_clips.py` (on `main`; new lists are on its branch), environment as for the Hebrew voice. It needs the whole
+  repository: unpack the commit it names (`git -c core.autocrlf=false archive COMMIT | tar -x -C SCRATCH`), read the script, run it. Output: `NW\video-output\beginner-3x3-app-voice-he` (2026-12-25: a sample in three spellings;
+  Boaz, as told by that session: a few vowel points is best, all of them "sound awful"; then 165 clips, in `all`, 200 more, in `start-colours`, 24, in `place-first`, and 43, in `role-first`, made in under 10 minutes).
+  A Hebrew clip of a wanted length: `tools/bandaged-5x5/video/voice_he_near.py` with `FILE.m4a|words|seconds` (up to 12 takes). In Hebrew the pace jumps from take to take, whatever the speed.
+  Which new Hebrew clips are too fast: `voice_he_pace.py` in the same folder (`NW\video-output\beginner-3x3-app-voice-he\log-all.txt` is the usual pace); its output is the list for `voice_he_near.py`. About a quarter of a new batch is too fast (11 of 43, 2026-12-26).
 - The Google key is only in that file: not in git, not in Drive. **Never print it or read it into a chat.** To save a new one, open a window for Boaz with
   [`save-google-key.ps1`](save-google-key.ps1) (its first lines say how); Boaz pastes the key there and sees only stars.
 - **How much was used:** `gcloud` (installed 2026-12-24, Boaz signed in: `%LOCALAPPDATA%\Google\Cloud SDK\google-cloud-sdk\bin\gcloud.cmd`) gives a token for the Monitoring

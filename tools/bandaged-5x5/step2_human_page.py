@@ -38,9 +38,9 @@ S = 17
 GREEN, BLUE, GREY = "green", "blue", "grey"
 COMMON, SOMETIMES, RARE, BACKUP = "common", "sometimes", "very rare", "backup"
 # number: (place, the marked second slot: "+" free, "-" occupied, "" doesn't matter, title, colour, what to see, rank), in page
-# order: by colour, then by how the tile lies. Ranks from the watcher's 8500 new cubes of 2026-12-22 (test-runs/step2-recipe-9655ced):
-# common = used on 31% of the cubes or more, sometimes = 17%, very rare = under 0.5%; backup = used on 28%, but without it only
-# 1 cube in 8500 didn't finish (Boaz, 2026-12-23: yes to "backup" and to these texts)
+# order: by colour, then by how the tile lies. Ranks from the watcher's 34,000 cubes of 2026-12-24, on the cases' present order:
+# common = used on 24% of the cubes or more, sometimes = 19%, very rare = under 0.5%; backup = used on 13%, and without it only
+# 1 cube in 8500 didn't finish (Boaz, 2026-12-23: yes to "backup" and to these texts; 2026-12-26: "1 cube in 4", it was 3)
 PICS = {
     "1": ("S2", "+", "Standing, both are free", GREEN,
           "The tile stands in the bottom two rows of the front, on the <strong>other side of the centre</strong> "
@@ -69,7 +69,7 @@ PICS = {
           "on the back.", COMMON),
     "9": ("T", "", "Standing", BLUE,
           "The tile stands in the bottom two rows of the front.<br><strong>Changes:</strong> the orange tile turns "
-          "and lies flat on white. Some other tiles that are down move too.<br><strong>Stays:</strong> every tile "
+          "and lies flat on white. Some other tiles that are not in place yet move too.<br><strong>Stays:</strong> every tile "
           "that is up.<br><strong>Check:</strong> nothing.<br><strong>Next:</strong> start again with green. Most "
           "often the orange tile goes up, now flat on white. If it can't, look at the other tiles.", SOMETIMES),
     "10": ("Y", "-", "Flat on yellow, the opposite is occupied", GREY,
@@ -81,7 +81,7 @@ PICS = {
     "11": ("A", "", "Lying across", GREY,
           "The tile lies across the front, in the second row from the bottom, at one "
           "edge.<br><strong>Changes:</strong> the orange tile turns and lies flat on white. Some other tiles that "
-          "are down move too.<br><strong>Stays:</strong> every tile that is up.<br><strong>Check:</strong> "
+          "are not in place yet move too.<br><strong>Stays:</strong> every tile that is up.<br><strong>Check:</strong> "
           "nothing.<br><strong>Next:</strong> the orange tile goes up with <a href='#step2-p3'>case 3</a>, "
           "<a href='#step2-p4'>4</a> or <a href='#step2-p5'>5</a>. Look for it, flat on white: "
           "turn <code>Dw</code>, then try the next side.", RARE),
@@ -260,7 +260,7 @@ def page():
 <div class="loop"><p><b>1. Colour:</b> <span class="green w">green</span>, then <span class="blue w">blue</span>, then <span class="grey w">grey</span>. Look only at the cases of this colour.</p>
 <div class="loop"><p><b>2. Side:</b> hold one side in front. Four sides: <code>y</code> turns the whole cube to the next one, yellow stays on top.</p>
 <div class="loop"><p><b>3. <code>Dw</code>:</b> keep that side in front and turn the bottom two layers. Four positions.</p>
-<div class="loop"><p><b>4. Source:</b> every long tile that is down and shows in front. Find its case, then check:</p>
+<div class="loop"><p><b>4. Source:</b> every long tile that is not in place yet, at the top or at the bottom, and shows in front. Find its case, then check:</p>
 <ul class="do"><li>Is the <span class="cy">cyan</span> slot free?</li>
 <li>Is the slot with the thin line free or occupied, as drawn?</li>
 <li>Is every <span class="rd">red</span> outline empty? Only a tile that lies exactly in it counts, not one that covers just one end.</li></ul>
@@ -272,7 +272,7 @@ def page():
 <ul class="kinds">
 {"".join(f'<li><span class="{c} w">{c.capitalize()}</span> {KINDS[c]}<br>{links(c)}</li>' for c in KINDS)}
 </ul>
-<p><strong>How often?</strong> Each case has a rank. <span class="rank">common</span> comes up on about 1 cube in 3 or more, <span class="rank">sometimes</span> on about 1 in 5, <span class="rank">very rare</span> on fewer than 1 in 200. <span class="rank">backup</span> fits often, but nearly always another case fits too. Learn the common ones first.</p>
+<p><strong>How often?</strong> Each case has a rank. <span class="rank">common</span> comes up on about 1 cube in 4 or more, <span class="rank">sometimes</span> on about 1 in 5, <span class="rank">very rare</span> on fewer than 1 in 200. <span class="rank">backup</span> fits often, but nearly always another case fits too. Learn the common ones first.</p>
 <h2>How to read a picture</h2>
 <ul class="do">
 <li><strong>Long tile:</strong> one of the 8 tiles from the goal picture. The corner tiles and the tiles in the centre columns don't count.</li>

@@ -1503,7 +1503,8 @@ def main():
     (tool_fig, cheat_fig, parity_fig, story_fig) come back as the new steps are written."""
     os.makedirs(OUT, exist_ok=True)
     for old in os.listdir(OUT):
-        os.remove(os.path.join(OUT, old))
+        if old != "bw":                      # the black-and-white sheet's: tools/bandaged-5x5/bw_sheet.py
+            os.remove(os.path.join(OUT, old))
     solved_fig()
     names_fig()
     notation_fig()

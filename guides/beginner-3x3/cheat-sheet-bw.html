@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3x3 Beginner's Method Cheat Sheet (black and white)</title>
+<meta name="description" content="The whole 3x3 beginner's (layer by layer) solve on one small page, for a black-and-white printer (letters for colours): every case of the six steps with its picture and moves.">
+<link rel="canonical" href="https://boaznahum.github.io/cubes-solutions/guides/beginner-3x3/cheat-sheet-bw.html">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<!-- Made by tools/beginner-3x3/bw_sheet.py: change that, not this page. -->
+<style>
+  .bw { --u: 17px; }
+  .bw h1 small { font-size: .6em; font-weight: 600; }
+  .bw section { border-top: 2px solid currentColor; margin-top: 10px; padding-top: 4px; line-height: 1.4; }
+  .bw h2 { display: inline; margin: 0 5px 0 0; padding: 0; border: 0; font-size: 1.05rem; }
+  .bw .say { display: inline; font-size: .9rem; }
+  .bw .row { display: flex; flex-wrap: wrap; justify-content: space-around; align-items: flex-start; gap: 10px 14px; margin-top: 6px; }
+  .bw figure { margin: 0; text-align: center; }
+  .bw figure p { margin: 0; font-size: .85rem; line-height: 1.3; }
+  .bw figure .mv code { font-weight: 700; font-size: .95rem; }
+  .bw code { background: none; padding: 0; white-space: nowrap; color: inherit; }
+  .bw img { display: block; width: calc(var(--w) * var(--u)); max-width: none; height: auto; margin: 3px auto 0; background: #fff; }
+  .bw .n2 { display: grid; grid-template-columns: auto auto; justify-content: center; align-content: start; align-items: end; gap: 0 14px; }
+  .bw .n2 .t { grid-column: 1 / -1; }
+  .bw .key { display: inline-block; box-sizing: border-box; width: .8em; height: .8em; border: 2px solid currentColor; vertical-align: -.05em; }
+  @media (max-width: 500px) { .bw { --u: 3.6vw; } }
+  @media print {
+    .bw { color: #000; --u: 3.2mm; } .bw .top { --u: 3.7mm; }
+    body.cheat .bw h1 { font-size: 11pt; margin: 0 0 .8mm; }
+    .bw > p, .bw .say, .bw section { font-size: 7.8pt; line-height: 1.25; } .bw > p { margin: 0 0 1mm; }
+    .bw section { margin-top: 1.4mm; padding-top: .5mm; border-top-width: 1pt; }
+    .bw h2 { font-size: 9.5pt; }
+    .bw .row { gap: 1mm 1.5mm; margin-top: 1mm; }
+    .bw .two { display: flex; gap: 4mm; } .bw .two section { flex: 1 1 0; } .bw .two section.wide { flex: 1.75 1 0; }
+    .bw section, .bw .row, .bw figure { break-inside: avoid; }
+    .bw .n2 { gap: 0 2mm; }
+    .bw .key { border-width: 1.2px; }
+    .bw figure p { font-size: 7.2pt; line-height: 1.2; }
+    .bw figure .mv code { font-size: 8.4pt; }
+    .bw img { margin-top: .5mm; }
+  }
+</style>
+</head>
+<body class="cheat phone-fit">
+<main class="bw">
+  <div class="crumb"><a href="./">← 3x3 beginner's method guide</a><button type="button" class="print-btn" onclick="window.print()">Print</button><a class="print-btn" href="cheat-sheet.html">In colour</a></div>
+  <h1>3x3 beginner's method <small>Letters are colours. Grey doesn't matter. <span class="key"></span> it goes here.</small></h1>
+  <p><code>U D R L F B</code>: that face a quarter turn clockwise, looking straight at it. <code>'</code>: the other way. <code>2</code>: half a turn. <code>y</code>: the whole cube like <code>U</code> (right face to the front). <code>x2</code>: turn the cube over.</p>
+  <section>
+    <h2>1. White cross</h2><p class="say">White on top. One edge at a time: <code>y</code> until its side colour's centre is in front (here blue). On the bottom: <code>D</code> until it is under its place. On top, wrong place: <code>U</code> until it is on the right, <code>R'</code>, top back.</p>
+    <div class="row"><figure class="n2"><p class="t">Front, white on the side</p><p class="mv"><code>F'</code></p><p class="mv"><code>F</code></p><img src="img/bw/cross-side.svg?v=1226bw1" style="--w:5.76" alt="White cross, front, white on the side. F'."><img src="img/bw/cross-side-m.svg?v=1226bw1" style="--w:8.10" alt="White cross, front, white on the side. F."></figure>
+<figure class="n2"><p class="t">Front, white in front</p><p class="mv"><code>U' R U</code></p><p class="mv"><code>U L' U'</code></p><img src="img/bw/cross-front.svg?v=1226bw1" style="--w:5.76" alt="White cross, front, white in front. U' R U."><img src="img/bw/cross-front-m.svg?v=1226bw1" style="--w:8.10" alt="White cross, front, white in front. U L' U'."></figure>
+<figure class="n2"><p class="t">Bottom, under its place</p><p class="mv"><code>F2</code></p><p class="mv"><code>F' U' R U</code></p><img src="img/bw/cross-bottom.svg?v=1226bw1" style="--w:6.45" alt="White cross, bottom, under its place. F2."><img src="img/bw/cross-bottom-front.svg?v=1226bw1" style="--w:6.45" alt="White cross, bottom, under its place. F' U' R U."></figure></div>
+    <div class="row"><figure class="n2"><p class="t">Back, white at the back</p><p class="mv"><code>U' R' U</code></p><p class="mv"><code>U L U'</code></p><img src="img/bw/cross-back.svg?v=1226bw1" style="--w:8.41" alt="White cross, back, white at the back. U' R' U."><img src="img/bw/cross-back-m.svg?v=1226bw1" style="--w:10.75" alt="White cross, back, white at the back. U L U'."></figure>
+<figure class="n2"><p class="t">Back, white on the side</p><p class="mv"><code>y U2 R U2 y'</code></p><p class="mv"><code>y' U2 L' U2 y</code></p><img src="img/bw/cross-back-side.svg?v=1226bw1" style="--w:8.41" alt="White cross, back, white on the side. y U2 R U2 y'."><img src="img/bw/cross-back-side-m.svg?v=1226bw1" style="--w:10.75" alt="White cross, back, white on the side. y' U2 L' U2 y."></figure>
+<figure class="n2"><p class="t">On top: wrong place, or flipped</p><p class="mv"><code>U R' U'</code></p><p class="mv"><code>U' R' U F'</code></p><img src="img/bw/cross-down.svg?v=1226bw1" style="--w:8.41" alt="White cross, the edge is on top in a wrong place: take it down. U R' U'."><img src="img/bw/cross-flipped.svg?v=1226bw1" style="--w:5.76" alt="White cross, in its place but flipped. U' R' U F'."></figure></div>
+  </section>
+  <div class="two">
+  <section class="wide">
+    <h2>2. White corners</h2><p class="say"><code>y</code> until its place is top front right, <code>D</code> until it is below. On top, wrong: <code>y</code> until the corner is there, take it down.</p>
+    <div class="row"><figure class="n1"><p class="t">White in front</p><p class="mv"><code>D' R' D R</code></p><img src="img/bw/corner-front.svg?v=1226bw1" style="--w:5.76" alt="White corner. White in front. D' R' D R."></figure>
+<figure class="n1"><p class="t">White on the right</p><p class="mv"><code>D F D' F'</code></p><img src="img/bw/corner-right.svg?v=1226bw1" style="--w:5.76" alt="White corner. White on the right. D F D' F'."></figure>
+<figure class="n1"><p class="t">White down: turn it</p><p class="mv"><code>R' D2 R D</code></p><img src="img/bw/corner-down.svg?v=1226bw1" style="--w:6.45" alt="White corner. White down: turn it. R' D2 R D."></figure>
+<figure class="n1"><p class="t">On top, wrong</p><p class="mv"><code>R' D' R</code></p><img src="img/bw/corner-stuck.svg?v=1226bw1" style="--w:5.76" alt="White corner. On top, wrong. R' D' R."></figure></div>
+  </section>
+  <section>
+    <h2>3. Middle layer</h2><p class="say"><code>x2</code>: yellow on top. An edge on top with no yellow: <code>y</code> and <code>U</code> until its side colour fits in front. None on top: a wrong one to the front right, "to the right" once.</p>
+    <div class="row"><figure class="n2"><p class="t">To the right, to the left</p><p class="mv"><code>U R U' R'</code><br><code>U' F' U F</code></p><p class="mv"><code>U' L' U L</code><br><code>U F U' F'</code></p><img src="img/bw/middle-right.svg?v=1226bw1" style="--w:5.76" alt="Middle layer, the edge goes to the right. U R U' R' U' F' U F."><img src="img/bw/middle-left.svg?v=1226bw1" style="--w:8.10" alt="Middle layer, the edge goes to the left. U' L' U L U F U' F'."></figure></div>
+  </section>
+  </div>
+  <div class="two">
+  <section>
+    <h2>4a. Yellow cross</h2><p class="say">From above. <code>U</code> until it looks like this.</p>
+    <div class="row top"><figure class="n1"><p class="t">Line, left to right</p><p class="mv"><code>F R U R' U' F'</code></p><img src="img/bw/yellow-line.svg?v=1226bw1" style="--w:4.68" alt="Yellow cross, seen from above. Line, left to right. F R U R' U' F'."></figure>
+<figure class="n1"><p class="t">L, left and back</p><p class="mv"><code>F U R U' R' F'</code></p><img src="img/bw/yellow-l.svg?v=1226bw1" style="--w:4.68" alt="Yellow cross, seen from above. L, left and back. F U R U' R' F'."></figure>
+<figure class="n1"><p class="t">Dot</p><p class="mv"><code>as L, U, as line</code></p><img src="img/bw/yellow-dot.svg?v=1226bw1" style="--w:4.68" alt="Yellow cross, seen from above. Dot. F U R U' R' F' U F R U R' U' F'."></figure></div>
+  </section>
+  <section>
+    <h2>4b. Its side colours</h2><p class="say"><code>U</code> until the right edge fits. <b>swap</b> = <code>R U R' U R U2 R' U</code></p>
+    <div class="row top"><figure class="n1"><p class="t">Back's edge on the left</p><p class="mv"><code>U' swap U</code></p><img src="img/bw/swap-left.svg?v=1226bw1" style="--w:6.63" alt="The cross's side colours, seen from above. Back's edge on the left. U' swap U, swap = R U R' U R U2 R' U."></figure>
+<figure class="n1"><p class="t">Back's edge in front</p><p class="mv"><code>swap U' swap U</code></p><img src="img/bw/swap-front.svg?v=1226bw1" style="--w:6.63" alt="The cross's side colours, seen from above. Back's edge in front. swap U' swap U, swap = R U R' U R U2 R' U."></figure>
+<figure class="n1"><p class="t">Left ↔ front</p><p class="mv"><code>swap</code></p><img src="img/bw/swap-last.svg?v=1226bw1" style="--w:6.63" alt="The cross's side colours, seen from above. Left ↔ front. swap, swap = R U R' U R U2 R' U."></figure></div>
+  </section>
+  </div>
+  <div class="two">
+  <section>
+    <h2>5. Corners to their places</h2><p class="say">They may be turned. <code>y</code> until one that is in its place (✓) is at the front right. None: any side, once. <b>cycle</b> = <code>U R U' L' U R' U' L</code></p>
+    <div class="row top"><figure class="n1"><p class="t">This way round</p><p class="mv"><code>cycle</code></p><img src="img/bw/cycle-once.svg?v=1226bw1" style="--w:4.68" alt="Corners to their places, seen from above. This way round. U R U' L' U R' U' L."></figure>
+<figure class="n1"><p class="t">The other way</p><p class="mv"><code>cycle ×2</code></p><img src="img/bw/cycle-twice.svg?v=1226bw1" style="--w:4.68" alt="Corners to their places, seen from above. The other way. U R U' L' U R' U' L."></figure></div>
+  </section>
+  <section>
+    <h2>6. Turn the corners</h2><p class="say">No <code>y</code> any more. <code>U'</code> until a wrong corner is at the front right. Repeat. End: <code>U</code>. The layers below look broken between corners: keep going.</p>
+    <div class="row"><figure class="n1"><p class="t">Yellow on the right</p><p class="mv"><code>(R' D' R D) ×2</code></p><img src="img/bw/twist-right.svg?v=1226bw1" style="--w:5.76" alt="Turn the corners. Yellow on the right. (R' D' R D) x2."></figure>
+<figure class="n1"><p class="t">Yellow in front: the same, twice</p><p class="mv"><code>(R' D' R D) ×2</code></p><img src="img/bw/twist-front.svg?v=1226bw1" style="--w:5.76" alt="Turn the corners. Yellow in front: the same, twice. (R' D' R D) x2."></figure></div>
+  </section>
+  </div>
+</main>
+<script src="../assets/zoom.js" defer></script>
+</body>
+</html>

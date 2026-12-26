@@ -32,7 +32,6 @@ Pages that work for many puzzles. Same folder layout as a puzzle, listed under "
 ## Layout
 
 ```
-index.html                  redirects the site root to guides/
 guides/                     the puzzle guides website
   index.html                main page: a menu, one icon + name per puzzle, linking to its page
   assets/style.css          shared look for every page (light and dark)
@@ -44,11 +43,22 @@ guides/                     the puzzle guides website
     model.py                computer model + asserts for every sequence on the page
     figures.py              draws the pictures into img/
     img/                    icon.svg (64x64, for the menu), photo.png (background removed), and the generated *.svg pictures
+apps/                       web pages that do something with a guide
+  HOW-TO-MAKE-AN-APP.md     the common page for all apps: sessions, features, rules, what the issues taught (tools/app-page-check.py: is it complete?)
+  PROMPT-beginner-3x3-app.md  how the 3x3 app began (history; a new app: the skill new-app)
+  PROMPT-beginner-3x3-simple-rules.md  for the same session: the simple rules (2026-12-25)
+  beginner-3x3/             reads a 3x3 from six photos and guides to the solved cube (see its README)
+  bandaged-5x5-step2/       reads a bandaged 5x5 from six photos and guides through all steps, from a full scramble (see its README)
 tools/                      working scripts that are not part of the website
   polaris-cube/             searches and drawings for the Polaris Cube (see its README)
   bandaged-5x5/photos/      Boaz's photos of his bandaged 5x5 (resized, no EXIF)
   bandaged-5x5/video/       makes the bandaged 5x5 videos; PRINCIPLES.md: how to make a video for any cube
   beginner-3x3/video/       makes the 3x3 videos (see its README)
+  beginner-3x3/bw_sheet.py  makes the 3x3's black-and-white cheat sheet
+  beginner-3x3/app_test/    tests that the 3x3 app solves by the simple rules: commit.sh COMMIT (rules.py is the referee)
+  app-page-check.py         is the common page for all apps complete and true?
+  app-webgl-lost.cjs        is the cube still drawn after a phone took the WebGL picture away? Both apps
+  talk.sh                   two sessions talk through git (HOW-TO-MAKE-A-GUIDE.md, section 1)
                             the videos themselves are in Google Drive, not in git
 ```
 Plain HTML and CSS, no build step. GitHub Pages serves the `main` branch root (the `.nojekyll` file turns off Jekyll).
@@ -90,7 +100,7 @@ cd guides/mefferts-pocket-cube && python3 model.py && python3 figures.py   # mod
 ## Work in progress
 
 - **How to make a guide, from the story to the videos:** [`HOW-TO-MAKE-A-GUIDE.md`](HOW-TO-MAKE-A-GUIDE.md).
-- **To-do list per guide:** [`TODO.md`](TODO.md): where each guide doesn't follow the general rules yet (checked 2026-12-23 with `tools/guide-rules-check.py` and by eye).
+- **To-do list per guide:** [`TODO.md`](TODO.md): one GitHub issue for each guide says where it doesn't follow the general rules yet.
 - **Cheat sheets:** done for every guide (rule in `HOW-TO-MAKE-A-GUIDE.md`, Boaz 2026-12-18: every guide has a one-page printable `cheat-sheet.html`, linked from its crumb line, a section after the contents box and the first contents line). When a guide gets a new step or sequence, add it to the sheet too. The Polaris Cube sheet covers only the steps written so far. The Five Axis 5x5 sheet covers steps 1 to 4, and has a black-and-white twin, `cheat-sheet-bw.html` (letters for colours, for black-and-white printers; Boaz 2026-12-19); so does the Five Axis 3x3 sheet. Check that every sheet (every `cheat-sheet*.html`) prints on one page with `NODE_PATH=$(npm root -g) node tools/cheat-sheet-fit.js` (A4 and Letter, 15 mm margins). On 2026-12-19 eight sheets lost their sources box to pass it (Boaz: only where a sheet doesn't fit).
 - **Arrows on five more cheat sheets: waiting for Boaz's review (2026-12-20; the 3x3 Octahedron one is on `main` since 2026-12-23).** Done on branch `claude/wizardly-heisenberg-rv6qki` only, not on `main`, as on the Five Axis sheets: arrows from each piece to where it goes, where the movement is hard to see. Models, `tools/guide-check.py` and the fit check pass. Per guide:
   - Beginner 3x3: arrows on the step 1, 2 and 3 cases, the 4b swap and the step 5 corner cycles, on the sheet and on the guide's before pictures. Also a fix: step 2 "stuck in the top" showed a bottom corner going up into place while the text says to take the top corner down; it now starts with the corner turned at the top, arrow down (`R' D' R`).
@@ -113,4 +123,5 @@ Set up on 2026-12-04, at Boaz's request ("how to add the main page to Google sea
 
 - `sitemap.xml` in the repository root lists the main page and every puzzle page. Each page has a `<meta name="description">` and an absolute `<link rel="canonical">`.
 - A `robots.txt` here would do nothing: Google only reads it at the top of the domain (`boaznahum.github.io/robots.txt`), which is another repository. None exists, so nothing is blocked.
+- The site starts at `guides/`. The root address `https://boaznahum.github.io/cubes-solutions/` has no page: its redirect to `guides/` was removed on 2026-12-25 (Boaz). Always give out the `guides/` address.
 - The rest is done by Boaz in Google Search Console (https://search.google.com/search-console): add the property `https://boaznahum.github.io/cubes-solutions/` (type "URL prefix"), verify it with the HTML file Google gives (put the file in the repository root and push), submit `sitemap.xml` under Sitemaps, then use URL inspection on `https://boaznahum.github.io/cubes-solutions/guides/` and press "Request indexing". Status: the verification file `googlec6abcc18119706a3.html` is in the repository root since 2026-12-04. **Never delete it**: Google re-checks it to keep the property verified. On 2026-12-04 Boaz verified the property, submitted `sitemap.xml` and requested indexing of the main page (Google: "Page can be indexed", "Indexing requested"). Nothing more to do but wait; progress shows in Search Console under Sitemaps and Pages.
