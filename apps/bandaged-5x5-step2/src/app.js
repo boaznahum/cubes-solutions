@@ -340,30 +340,36 @@ const WORD = 450, FADE = 2000, LOOK = 2000, AFTER = 1200, GROW = 600;
 // Pause holds the step where it is: the sentence is said again when the reader goes on
 let paused = false, holds = 0, release = () => {}, gate = Promise.resolve();
 /** Next is on only when the page waits for the reader: the step is over, or they pressed Pause. */
-function turnOf(reader) { const n = $('next'), on = reader && !steps[at].end; n.disabled = !on; n.classList.toggle('calls', on && !paused); forward(!on && left > 0); }
+function turnOf(reader) { const n = $('next'), on = reader && !steps[at].end; n.disabled = !on; n.classList.toggle('calls', on && !paused); forward(!reader); }
 // Pause, Go on, Repeat: one button, with the symbol of what a tap does now
 const DRAWN = { Pause: 'M7 5h3.5v14H7zM13.5 5H17v14h-3.5z', 'Go on': 'M7 4.5v15l12-7.5z', Repeat: 'M12 5V1.8L7 6l5 4.2V7a5.5 5.5 0 1 1-5.5 5.5h-2A7.5 7.5 0 1 0 12 5z' };
 function pauseIs(word) { const b = $('pause'); b.className = word === 'Go on' ? 'on' : ''; b.title = show(word); put(b.querySelector('span'), word); b.querySelector('path').setAttribute('d', DRAWN[word]); }
-// Fast forward (#35): while a row of moves is played, >> is in the place of Next. A tap plays the rest of the row at three times the speed, without the voice, to its end.
-let left = 0, rush = false, soon = 0;           // left: moves of the row that are still to come
+// Fast forward: while the page talks or turns, >> is in the place of Next. A tap in the talk skips this talk only, up to the next turn or to the end of the step (#74).
+// A tap when a row of moves has begun plays the rest of it at three times the speed, without the voice, to its end (#35)
+let left = 0, rush = false, soon = 0, skipping = false, talks = false, begun = false;           // left: moves of the row that are still to come; talks: before a turn, or no turn comes; begun: the first move of the row
 /** Shows it, or Next. It works after a moment only: who taps Next twice doesn't want it. */
 function forward(there) {
   const f = $('fast'), was = !f.hidden; $('next').hidden = there; f.hidden = !there; f.className = rush ? 'on' : ''; f.setAttribute('aria-pressed', rush); f.title = show('Fast forward');
   if (!there || !was) { clearTimeout(soon); f.disabled = true; if (there) soon = setTimeout(() => { f.disabled = false; }, rush ? 0 : 350); }
 }
 function hurry(on) { rush = on; drawing.rate = on ? 3 : 1; }
-$('fast').onclick = () => { if (rush || !left) return; hurry(true); voice.stop(); if (paused) { pauseIs('Pause'); free(); } forward(true); };
+/** Skip what is said now: no voice, no waiting, the pictures at once. The words stay on the page. */
+function skipTalk(on) { skipping = on; if (!rush) drawing.rate = on ? 1000 : 1; }
+$('fast').onclick = () => {
+  if (rush || skipping) return;
+  if (talks && !(left && begun)) { skipTalk(true); voice.stop(); if (paused) { pauseIs('Pause'); free(); } forward(false); forward(true); return; }
+  if (!left) return; hurry(true); voice.stop(); if (paused) { pauseIs('Pause'); free(); } forward(true); };
 function hold() { paused = true; holds++; gate = new Promise(r => { release = r; }); voice.stop(); pauseIs('Go on'); turnOf(true); }
 function free() { paused = false; release(); }
 
 /** Shows step i. One thing after the other: a sentence, then the turn it speaks of, then the next sentence. Then the cases, one by one:
  *  "Look at case 2" while its outlines fade in, time to look, the answer. A step with nothing to do goes on by itself. */
 async function go(i, done = 0, fast = false) {               // done: turns of this step that the reader has made already; fast: the row goes on fast
-  free(); at = i; busy = true; turned = done; hurry(fast); keep();
+  free(); at = i; busy = true; turned = done; skipTalk(false); hurry(fast); talks = true; keep();
   const s = steps[i], mine = ++go.run, on = () => mine === go.run, moves = s.turn.length, open = s.open || s.marks, tries = s.tries || [];
-  left = s.sequence && s.sequence.length > 1 ? s.sequence.length - (s.start || s.at || 0) - done : 0;
-  const speak = async list => { for (const t of list) while (true) { await gate; if (!on()) return false; if (rush) { $('subtitle').textContent = ''; break; } const h = holds, ok = await voice.say([t]); if (!on()) return false; if (ok) break; if (h === holds && !rush) return false; } return true; };
-  const wait = async ms => { for (let t = 0; t < ms && !rush; t += 100) { await gate; if (!on()) return false; await new Promise(r => setTimeout(r, 100)); } await gate; return on(); };
+  left = s.sequence && s.sequence.length > 1 ? s.sequence.length - (s.start || s.at || 0) - done : 0; begun = !!(s.at || done);
+  const speak = async list => { for (const t of list) while (true) { await gate; if (!on()) return false; if (rush) { $('subtitle').textContent = ''; break; } if (skipping) { put($('subtitle'), t); break; } const h = holds, ok = await voice.say([t]); if (!on()) return false; if (ok) break; if (h === holds && !rush && !skipping) return false; } return true; };
+  const wait = async ms => { for (let t = 0; t < ms && !rush && !skipping; t += 100) { await gate; if (!on()) return false; await new Promise(r => setTimeout(r, 100)); } await gate; return on(); };
   let cube = s.cube.copy().turn(s.turn.slice(0, done).join(' ')), acts = s.acts;
   if (done) { let n = 0; acts = acts.slice(acts.findIndex(a => a.move && ++n === done) + 1); }
   drawing.stop(); paint(s, !tries.length); pauseIs('Pause'); turnOf(false); drawing.arrows = [];
@@ -377,6 +383,7 @@ async function go(i, done = 0, fast = false) {               // done: turns of t
   // a sentence, and while it is said the outlines fade in
   const point = async (text, marks) => { const [said, there] = await Promise.all([speak([text]), wait(WORD).then(ok => ok && drawing.fade(cube, drawn, marks, FADE))]); drawn = marks; return said && there; };
   for (const a of acts) {
+    if (a.move) { skipTalk(false); begun = true; }                                          // the turns come as always, with the voice
     if (a.move && s.together) title(s, (s.start || 0) + done);
     const arrows = a.arrows || a.move && !s.sequence && [['turn', a.move]];                // before a turn that isn't one of a row: which way it goes
     if (arrows) drawing.grow(cube, drawn, arrows, a.move ? GROW / 2 : GROW);               // nobody waits for them; they stay until the first turn
@@ -385,10 +392,10 @@ async function go(i, done = 0, fast = false) {               // done: turns of t
     else if (!a.rest && !(await speak([a.say || a]))) return;
     if (a.rest && !(await wait(LOOK))) return;
     if (!a.move) continue;
-    const along = a.along || orange(); drawing.arrows = [];
+    const along = a.along || orange(); drawing.arrows = []; skipTalk(false); talks = false;
     if (!(await drawing.play(cube, [a.move], along)) || !on()) return;
     cube = cube.copy().turn(a.move); tiles = tiles.map(t => moved(t, a.move)); drawn = along.map(m => ({ ...m, place: moved(m.place, a.move) }));
-    turned = ++done; if (done === moves && s.together) title(s);
+    talks = true; turned = ++done; if (done === moves && s.together) title(s);
     if (left && !--left) { hurry(false); if (!paused) turnOf(false); }                 // the end of the row: as always again
   }
   for (const [k, t] of tries.entries()) {
@@ -406,6 +413,7 @@ async function go(i, done = 0, fast = false) {               // done: turns of t
     if (k < tries.length - 1 && !(await wait(AFTER))) return;
   }
   if (!tries.length) drawing.show(cube, s.marks);
+  skipTalk(false); talks = false;
   if (rush) { await gate; if (on()) go(i + 1, 0, true); return; }
   busy = false; pauseIs('Repeat'); turnOf(s.wait);
   if (!s.wait && !s.end) { await new Promise(r => setTimeout(r, 700)); if (on() && !busy) go(i + 1); }
@@ -413,7 +421,7 @@ async function go(i, done = 0, fast = false) {               // done: turns of t
 go.run = 0;
 /** The outlines of the case in line i: one that doesn't fit, now or on a tile before, or the one that fits, with its checks under it. */
 function outlines(s, i) { const l = s.lines[i], li = box.children[i]; drawing.show(s.after, l.marks || s.marks); [...box.children].forEach(e => e.classList.toggle('now', e === li && !!l.marks)); edges(); }
-function halt() { go.run++; busy = false; left = 0; hurry(false); turned = steps[at].turn.length; free(); voice.stop(); drawing.stop(); drawing.arrows = []; const y = box.scrollTop; paint(steps[at]); box.scrollTop = y; edges(); drawing.show(steps[at].after, steps[at].marks); title(steps[at]); pauseIs('Repeat'); turnOf(true); }
+function halt() { go.run++; busy = false; left = 0; skipTalk(false); hurry(false); talks = false; turned = steps[at].turn.length; free(); voice.stop(); drawing.stop(); drawing.arrows = []; const y = box.scrollTop; paint(steps[at]); box.scrollTop = y; edges(); drawing.show(steps[at].after, steps[at].marks); title(steps[at]); pauseIs('Repeat'); turnOf(true); }
 $('next').onclick = () => { tapped = 0; if (at < steps.length - 1) go(at + 1); };
 $('back').onclick = () => { tapped = 0; if (at) go(at - 1); };
 /** The step of the guide that a screen is in; 6a, 6b and 6c are three. */

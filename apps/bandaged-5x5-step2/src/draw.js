@@ -149,7 +149,7 @@ export class Drawing {
     this.show(cube, marks);
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) { await until; return run === this.run; }
     for (let k = 0; k < 3 || !over; k++) for (let f = 0, t0 = performance.now(); f < 1;) {
-      f = Math.min(1, (performance.now() - t0) / TIME);
+      f = Math.min(1, (performance.now() - t0) * this.rate / TIME);
       const alpha = still() ? 1 : .5 + .5 * Math.cos(f * 2 * Math.PI);
       this.show(cube, marks.map(m => (m.colour === colour ? { ...m, alpha } : m)));
       await new Promise(r => setTimeout(r, 30));
