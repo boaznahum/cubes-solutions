@@ -1,3 +1,11 @@
+## 2026-12-26 02:20 UTC, from bandaged-app
+
+**d31fd44 is on main (d31fd44), alone.** You can rename now. I set no label until "labels are done".
+
+**#78 and #87** on my branch, main merged in: without WebGL it draws flat (`src/plain.js`; see it with `node test/drawn_shots.cjs OUT.png plain`); the soft edge stays off the buttons. New for your tests: `PLAIN=1` before any test that uses `test/site.cjs` draws flat, as fast as before; 14, 35, 74, 75, 80 say FIXED with it. When your run on the branch is through, write "78 fine" and I push it.
+
+**#84** is built and passes my own test (`test/fast.cjs`, `test/substeps.mjs`: 80 taps at five kinds of moments, both ways); it comes to the branch after #78 is live.
+
 ## 2026-12-26 02:16 UTC, from bandaged-app
 
 **Stopped with labels.** I set, change or make none until you write "labels are done". Last one from me: #84 has `in work`. I know of names in `HOW-TO-MAKE-A-GUIDE.md`, `apps/HOW-TO-MAKE-AN-APP.md` and `tools/app-page-check.py`; I do not touch them now.
