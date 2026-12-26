@@ -1,5 +1,5 @@
 // The Hebrew of every sentence (say.js). The code keeps its English sentences; they are turned into Hebrew only when they are shown or spoken.
-// Words as in the other apps: corner פינה, centre מרכז, face פאה, move מהלך. The reader is addressed in the plural. Vowel points for the voice come with stage 4.
+// Words as in the other apps: corner פינה, centre מרכז, face פאה, move מהלך. The reader is addressed in the plural. The texts have no vowel points; the voice gets a few: ONLY below.
 import { SAY } from './say.js';
 const M = { white: 'לבן', yellow: 'צהוב', blue: 'כחול', red: 'אדום', green: 'ירוק', orange: 'כתום' };
 const all = l => l.split(/, | and /).map(c => M[c]).join('-'), row = l => l.replace(/\w+/g, w => M[w] || w).replace(/ and /, ' ו'), centre = c => `המרכז ה${M[c]}`;
@@ -66,3 +66,8 @@ const LIKE = [
 ];
 /** The Hebrew of a sentence, or nothing: then it is no sentence of the guiding. */
 export function he(t) { if (HE[t]) return HE[t]; for (const [like, make] of LIKE) if (like.test(t)) return t.replace(like, make); return null; }
+
+/** What the voice gets: only these points, each on a word that can be read in two ways. All points sound awful in this voice, a few are the best (2026-12-25, the 3x3 app). */
+const ONLY = { 'פונה': 'פונֶה', 'שלה': 'שלָהּ', 'אותה': 'אותָהּ', 'סובבו': 'סובְבו', 'עשו': 'עֲשו', 'צבע': 'צֶבע', 'שם': 'שָם', 'אלה': 'אֵלה', 'מהן': 'מֵהן' };
+/** As it is spoken: the points of ONLY, also after "and", "the", "to"; no hyphens. */
+export const spoken = t => t.replace(/(?<![א-ת])(וה|ש?ה|ו|ל|מ)?([א-ת]+)/g, (w, a = '', b) => (w === 'האלה' ? w : ONLY[w] || (ONLY[b] ? a + ONLY[b] : w))).replace(/-/g, ' ');

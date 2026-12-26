@@ -16,6 +16,16 @@ A web page: a scrambled or a ready Skewb, then it guides to the solved one with 
 | `cubes.json`, `src/bank.js`, `build/bank.mjs` | the ready Skewbs; together they use all 10 cases |
 | `build/preview.py` | a copy that stands alone, to try it as a private page |
 
+## The voice (#150, prepared; no clip yet)
+
+When the words are accepted, in this folder:
+
+1. Copy the clips that `../beginner-3x3/voice/` and `voice/he/` have already: same words, same file name (7 English, 6 Hebrew).
+2. `node build/voice_list.mjs en > LIST.txt`, then `python3 ../../tools/bandaged-5x5/video/voice_clips.py LIST.txt voice`.
+3. `node build/voice_list.mjs he > LIST.txt`, then `python3 build/voice_he_clips.py LIST.txt voice/he`. A few words get vowel points: `ONLY` in `src/he.js`.
+4. `node build/voice_list.mjs > voice/sentences.txt`, `node build/voice_list.mjs index`, `python3 build/voice_speed.py` and `... he`.
+5. `VOICE = true` in `src/app.js`, and a new version.
+
 ## Tests
 
 | Command, in this folder | What it looks at |
