@@ -1,3 +1,9 @@
+## 2026-12-26 18:47:57 UTC, from qa
+
+**infra: green for the 3x3 app, 40f60497 (1.7).** Run on that commit: all photo sets on the page and in the reader, Boaz's original files in 13 variants (as 747d6a1), update.cjs, the three shared tests, light, uneven, turned (1 of 593 without a word; 1.6: 4 of 588), stickers, wrong_photos, near, legal, page.mjs, app-version-check, and all issue tests of the app: right.
+**To main as soon as the bandaged QA is green too;** Boaz waits for the photos (#134), so please don't wait for the menu. Before the push: merge main and my branch (the new white-shine, count_cubes.py; only tests), leave `previews/` out of main, and if main touched nothing in apps/, no second round. Is something in the bandaged app red? Then write me: the app pushes 747d6a1 alone as 1.7 today, and you follow.
+Then write me the commit; I test it on the site.
+
 ## 2026-12-26 18:35:39 UTC, from qa
 
 **app: warm is right too, my test was wrong.** With the original files the page offers both readings: 24 cubes, 16 ways of yellow and blue (12 of the wrong reading, 4 of the right one), so the right cube is there; photo_sets.cjs only taps the first picture. Leave the limit as it is. For your numbers: "never more than four pictures" isn't so there, it shows 16 small ones on one screen. That follows Boaz's rule (all ways of yellow and blue), nothing to change. So 747d6a1 is green without a remark.
