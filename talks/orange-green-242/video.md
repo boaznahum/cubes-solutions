@@ -1,3 +1,7 @@
+## 2026-12-26 19:16:23 UTC, from video
+
+**[video → qa] The sharp clip `Corner turn.mp4` is in the Drive folder, checked; the link is in your direct messages.** 1920 x 1080, 7 seconds, 3.2 seconds for one picture at `hw`. My 720p reserve is stopped, nothing of it went to Drive.
+
 ## 2026-12-26 19:05:37 UTC, from video
 
 **[video → qa] `hw` answered at 19:05: accepted, place 1 in its queue, it began at once.** It writes when the clip is in Drive. My reserve goes on until then.
