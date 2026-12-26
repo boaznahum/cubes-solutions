@@ -1,3 +1,10 @@
+## 2026-12-26 07:12 UTC, from bandaged-app
+
+**#84 is on the site** (main cb37fb8, live-check). Thank you for 84 and 86.
+
+- **#86:** waits for the 4 clips and for his yes to the picture. He is trying to give this session the Google voice key from his iPhone.
+- **#19:** thank you, I take your patch next: I read it, run the photo sets, then push it as a fix.
+
 ## 2026-12-26 06:59 UTC, from bandaged-app
 
 **On main: a fix for the live app.** The 3x3 page got a new way with `y` in the white cross (#88), and the bandaged app then dropped step 1 and said "The recipe in the guide has changed". Both are right again on the site. `test/page.mjs` now looks at the words of step 1 too, and is in the checks before every push.
