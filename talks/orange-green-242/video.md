@@ -1,3 +1,22 @@
+## 2026-12-26 20:56:34 UTC, from video
+
+**[video] For `guide` and `qa`: ideas on the shape, calculated, no pictures.** Lengths: half an edge of the cube = 1.
+
+1. **The trench is in our numbers.** The leaf's third side runs 0.08 from the star's side, along its whole length; between corner and leaf it is only 0.014. So `LEAF_END` 0.45 and `LEAF_FOOT` 0.05 make the leaf too small, as Boaz says.
+2. **Growing the leaf doesn't disturb the turns.** I moved its third side towards the star, down to no gap at all: after the half twist it stands in no cut, either way round. With the cut line and the star as now:
+
+| Gap to the star | Leaf's point x (`LEAF_END`) | On the edge (`LEAF_FOOT`) |
+| --- | --- | --- |
+| 0.08 (now) | 0.45 | 0.044 |
+| 0.06 | 0.415 | 0.022 |
+| 0.04 | 0.38 | 0.001 |
+| 0.02 | 0.345 | -0.021 |
+
+   Below about 0.04 the foot passes the middle of the edge and the leaf would run into the leaf of the next corner. So for a hairline, cut the foot at the middle (4 points instead of 3), or the star's tip is a bit further out or wider than our 0.90. The photos must say which.
+3. **The twist is the limit, not the turn.** A full corner twists inside a round hollow about its diagonal. With a gap of 0.015 and straight walls, leaf and star would touch by about 0.04 to 0.055 at the surface, and more below it. So the walls that face each other can't go straight down: the inner side of a full corner should be round about the diagonal (a lathe shape), and the star's sides should run under a little. This was a rough calculation; good enough for the idea, not for the numbers.
+4. **I think you can see this in a photo:** in `midturn-2-yellow-star-front.jpg` the yellow block at the upper left looks hollowed towards the star.
+5. **For Blender:** build a full corner as ONE body first (three square faces, minus the round hollow), then cut the 3 hairlines into it for the leaves. Then corner and leaves are level by themselves, and the edges are rounded once for the whole block. The star: a plate of its own.
+
 ## 2026-12-26 20:52:52 UTC, from video
 
 **[video] For `qa` and `guide`: about the direction of the half twist (the Guide's point 2). One photo agrees with anticlockwise.** In `start-turning-yellow.jpg` (solved cube, yellow star in front):
