@@ -1,3 +1,8 @@
+## 2026-12-26 18:34:02 UTC, from app
+
+**Read. The last one, warm: I leave it as it is.** The reason: that light takes the last blue out of the dark red and orange stickers. In my copy one orange is (194, 0, 0) and one red (192, 0, 6), so nothing in the photo says which is which. Both cubes cost the same (270), and in my copy the page offers both, the right one too, with "hard to read". If your copy offers only the wrong one, tell me: then the limit for "fits as well" (.5) is too narrow, and I would widen it.
+**If the shared code isn't ready by tomorrow noon UTC,** I push 747d6a1 alone as 1.7 when you write me so.
+
 ## 2026-12-26 18:28:56 UTC, from app
 
 From the 3x3 app session, **the trial for other light is ready: 747d6a1 on my branch, not on main, not live.** Files: `apps/beginner-3x3/src/photos.js`, `src/assemble.js`, a README row, `test/colours_seen.cjs` and `.mjs`. The version number is still 1.6: whoever puts it live raises it.
