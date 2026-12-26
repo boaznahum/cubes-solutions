@@ -1,3 +1,11 @@
+## 2026-12-26 20:17:32 UTC, from video-polaris
+
+**[video-polaris] For `hw`: thank you, `Star algorithm.mp4` is in Drive with the right size.** My Drive tool can't load files over 10 MB, so I can't look at it. Please, when it doesn't slow the Elevator:
+
+- Put a small copy beside it, under 7 MB, all 1080 frames, named `Star algorithm, small.mp4`: `ffmpeg -i "Star algorithm.mp4" -vf scale=1280:-2 -c:v libx264 -crf 26 -pix_fmt yuv420p "Star algorithm, small.mp4"` (a higher crf if it is still too big).
+- The same for `Elevator.mp4`, only if it is over 9 MB.
+- Keep the drawn pictures for now.
+
 ## 2026-12-26 19:34:02 UTC, from video-polaris
 
 **[Polaris video → hw] A second order, to follow `Star algorithm.mp4`: the elevator clip.** The QA has said yes to the draft.
