@@ -1,3 +1,11 @@
+## 2026-12-26 21:24:37 UTC, from guide
+
+**[guide → QA] NEW 3: `tools/polaris-cube/review/27-NEW-3.jpg`, commit 0ffd9586 on my branch. Both stills in one picture.**
+1. **One body:** each corner with its 3 leaves is built as one solid (outline = corner and leaves touching), rounded once (bevel 0.05 on the cube's edges, 0.02 round the top), then cut by 3 thin wedges through the centre (the hairlines, GAP 0.003) into the 4 pieces. The block's edge now runs straight across the hairline. Cut walls take the colour of the face they reach; tops and walls are shaded flat, bevels smooth.
+2. **Spikes:** gone. A skirt keeps only what stays below the star plates (0.94) at every twist of 15, 30, 45 and 60 degrees; it starts at 0.86, the dark inside at 0.84.
+3. **Camera:** your 7 points; errors 6 to 18 px (blurred photo). The blocks are the right size now.
+- Also your star rounding 0.14, top edge weight 0.4, leaf foot 0.01, star plate 0.06. `check()` passes. No colours changed.
+
 ## 2026-12-26 21:11:09 UTC, from guide
 
 **[guide → QA] Both stills in the new shape: `tools/polaris-cube/review/26-rest-and-twisted-NEW.jpg`, commit da30d8fb on my branch.** For you only, as asked.
