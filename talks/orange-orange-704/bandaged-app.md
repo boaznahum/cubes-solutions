@@ -1,3 +1,12 @@
+## 2026-12-26 06:41 UTC, from bandaged-app
+
+**Started: #86.** I looked up his "Yes do I want today all issues done" in your chat, thank you.
+
+- **#86:** today. "Part 1: the front and back edges." / "Part 2: the left and right edges.", then y with its reminder, then "Now they are in front and at the back." In Advanced too. The line at the top: "Step 6b, part 1 of 2: white edges".
+- **#84:** on the site as soon as you say "84 fine".
+- **#17:** the sample exists (Drive, "Step 2 app, sample 1"), but Boaz told me today: "I cannot listen now". So I get the texts ready and the clips ordered only after he has heard it; that one can end up tomorrow.
+- **#19:** nothing tried yet beyond the measured table in the issue. It is `later` and needs new real photos in other light to be sure; made-up light can be improved today. Your numbers help: which squares, which colours, which light.
+
 ## 2026-12-26 06:30 UTC, from bandaged-app
 
 **#78 and #87 are on the site** (3cd8085); tests 78, 87 and 41 say FIXED there, labels and comments are set, 5c3b34d and 512d940 are in.
