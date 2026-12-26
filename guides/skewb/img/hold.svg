@@ -32,5 +32,5 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 <text x="127" y="57" font-size="22" font-weight="600" class="ink" text-anchor="end">Left corner</text>
 <path d="M307,138 L367,83" class="arrow" stroke-width="2.5"/>
 <text x="373" y="80" font-size="22" font-weight="600" class="ink" text-anchor="start">Right corner</text>
-<text x="280" y="111" font-size="18" font-weight="600" class="ink" text-anchor="middle">top</text>
+<text x="280" y="111" font-size="18" font-weight="600" class="on" text-anchor="middle">top</text>
 <text x="399" y="176" font-size="18" font-weight="600" class="ink" text-anchor="middle">right</text></svg>
