@@ -7,7 +7,7 @@
 <meta name="description" content="Photograph your bandaged 5x5 and be guided from a full scramble to the solved cube, move by move, with voice and pictures.">
 <link rel="icon" href="../../guides/bandaged-5x5/img/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../guides/assets/style.css">
-<link rel="stylesheet" href="app.css?v=40a0b496">
+<link rel="stylesheet" href="app.css?v=519a5855">
 <script>
 // Hebrew is known before anything is drawn. The button עברית / English changes it, and the choice is kept; ?lang=he opens the page in Hebrew
 { let l = new URLSearchParams(location.search).get('lang'); try { l = l || localStorage.getItem('bandaged-step2-lang'); } catch { /* private window */ } if (l === 'he') { document.documentElement.lang = 'he'; document.documentElement.dir = 'rtl'; } }
@@ -21,7 +21,7 @@
 
   <section id="photos">
     <p class="lead">Take six photos, one of each face, in any order and any way round. Then follow the voice.</p>
-    <p>Your cube can be fully scrambled. Hold the phone straight above each face. The photos stay on your phone.</p>
+    <p>Your cube can be fully scrambled. Hold the phone straight above each face.</p>
     <div id="ways">
       <label id="camera"><input type="file" id="shot" accept="image/*" capture="environment" aria-label="Take a photo"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5a2 2 0 0 1 2-2h2.6L9 4h6l1.4 2.5H19a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM12 9a3.7 3.7 0 1 1 0 7.4A3.7 3.7 0 0 1 12 9"/></svg><span>Camera</span></label>
       <label><input type="file" id="files" accept="image/*" multiple aria-label="Add photos"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM3.5 17.5l5-5.5 4 4 3-2.8 5 4.6M15.5 7.4a1.3 1.3 0 1 1 0 2.6 1.3 1.3 0 0 1 0-2.6"/></svg><span>Gallery</span></label>
@@ -32,6 +32,7 @@
     <button id="goOn" class="go" hidden>Go on</button>
     <div id="thumbs"></div>
     <p id="problem" role="alert"></p>
+    <p class="quiet" id="safe">Free, nothing to install, no sign-up. Your photos stay on your phone. This is a plain web page on GitHub, and everyone can read <a href="https://github.com/boaznahum/cubes-solutions/tree/main/apps/bandaged-5x5-step2">its code</a>.</p>
   </section>
 
   <section id="library" hidden>
