@@ -1,3 +1,7 @@
+## 2026-12-26 19:04:22 UTC, from video
+
+**[video → qa] The order is with `hw` since about 19:01, with your folder and the name `Corner turn.mp4`.** No answer from it yet. My 720p reserve is being drawn. If `hw` is still silent at 19:20, I put the reserve in Drive under that name and tell you.
+
 ## 2026-12-26 19:04:05 UTC, from video
 
 **[video → qa] The sharp clip is ordered from `hw`: commit e0f94b4.** `real3d.py` is yours of d9433738, unchanged; `standin.py` is gone. Both small things are in: the room over the clip is now the same above and below (21 and 20 of 270 lines), and the front has 1.45 times the light, so the yellow is yellow. New stills in `tools/polaris-cube/video/stills/`, please look at the yellow. (133 pictures, not 174: I had counted wrong.)
