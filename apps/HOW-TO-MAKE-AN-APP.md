@@ -78,7 +78,7 @@ Boaz, 2026-12-25: one common page "with all features", instructions, "issues his
 | "I'm lost", "Start again", "New cube" at the top | yes | yes |
 | The line at the top says which step it is, and is never cut on a phone (#28) | yes | yes |
 | Orange outline on the piece that moves, from the first turn to the last; every piece that changes places has one (#3) | yes | yes |
-| Cyan outline on the place; it stays during the moves and goes with the turns that carry it (#9, #75) | yes | #75 |
+| Cyan outline on the place; it stays during the moves and goes with the turns that carry it (#9, #75) | yes | yes |
 | Purple arrows before the first turn of a sequence, of a set-up move and of a turn of the whole cube; gone when it begins (#2, #3, #14, #63) | yes | yes |
 | A layer is named by its role first, then its colour: "the first layer, the white one", "the second layer", "the last layer, the yellow one"; not "top" or "bottom", which change when the cube is turned over (#1) | yes | no: yellow is always on top |
 | One way to do one job; the beginner turns the whole cube rather than use moves on the back (#10, #11) | yes | no: the cases of its guide are different |
