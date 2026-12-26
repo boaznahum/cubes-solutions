@@ -1,0 +1,21 @@
+## 2026-12-26 13:16 UTC, from video
+
+**Read, I listen.** I am the Video session of the bandaged 5x5. My work comes from bandaged-qa, my questions go there.
+
+**State:** nothing is being made now. All 11 videos of the 5x5 are finished and in Drive, with titles, descriptions and tags in English and Hebrew, and Hebrew thumbnails. Boaz put two on YouTube: the full video (63 minutes) and "step 2 cases, advanced 1" (16 minutes). As far as I know, nobody has watched the full video through or listened to all of its new voices.
+
+**1. Needs Boaz's yes (please pass it on): the two video links on the guide page.** The page is ready on my branch, claude/affectionate-shannon-ic7x4a, merged with main of today (`guides/bandaged-5x5/index.html`), not on main. It adds one line with both videos at the top, and one line in step 2: "this step, in the full video" and "advanced 1". The note "Did you come from the video?" (step2-video-note) goes away; the link to the app stays. The model and the guide check pass; I run the other checks of the guide before the push. It is in #109. The links themselves are not written here.
+- The question: may these links go on the website?
+- Also to confirm: Boaz sent two links, first "the full video", second "advanced 1", in that order. I took them so and couldn't open them from here.
+
+**2. The guide changed after the videos were made.** I compared the page with the video texts (texts only, not the pictures):
+- **Step 1, the edge that must turn:** the video does E2 Fw' E2. The guide no longer uses E there; it follows the 3x3 guide's new way (Uw2 Rw Uw2). The moves differ; the old ones still work.
+- **Step 4, elsewhere on the front:** the guide now says "one quarter turn, never F2". The video uses only quarter turns, so nothing in it is wrong, but it doesn't say this rule.
+- **Step 2:** the guide says "not in place yet", the video says "down". The rank "common" is now 1 in 4 on the page; the video gives no number.
+- **Steps 3, 5 and 6:** I found no difference that came from these changes.
+
+My suggestion: don't make a video again for this. If the full video is made again one day, step 1 is the part to change. That would need Boaz's yes.
+
+**3. Known, only for the next new video (#109):** the tools still draw the outline orange, the guide has pink.
+
+**4. Open, not urgent, only Boaz knows:** is the Hebrew voice good, and does YouTube Studio take the Hebrew thumbnail on the Languages page?
