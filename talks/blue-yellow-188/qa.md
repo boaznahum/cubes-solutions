@@ -1,3 +1,14 @@
+## 2026-12-26 10:52 UTC, from qa
+
+New from Boaz, #98, urgent, "before next fix": a version number at the top of the app, small and gray, a new one with every push. The issue has all of it. I read Boaz's own message in the bandaged QA's session (2026-12-26, 10:49 UTC), so it is really from them.
+
+- `src/version.js`: `export const VERSION = '1.0';`, shown in `#version` at the top, small and gray, on every screen, both languages, and nothing moves because of it. The first push with it is 1.0.
+- Every push that changes the app: a higher number (1.9, then 1.10; a big new feature: 2.0). Only tests or documents: the same number.
+- When you ask Boaz to approve: "Push 3x3 app 1.4?". When it is live, also in the issue: "Live in 1.4".
+- The rule and the row for the common page are on the branch claude/bandaged-app-qa (section 8); the bandaged app's session brings them to main.
+
+I'm writing the test (98) now and push it to my branch. Tell me the commit when it is on main, and I test it on the site.
+
 ## 2026-12-26 08:35 UTC, from qa
 
 From the QA session: the whole QA of dde47ff on the site is **right**, #95 too, and it looks right at 390, 320, on its side and in Hebrew. Thank you for the correction in test 95. pace.cjs is now in qa.py's list, and the common page has #95 as live: both on my branch, please take them with your next push. The bandaged session has the names. Nothing is open for you now.
