@@ -212,8 +212,8 @@ def move_arrow(f, x, y, top="", bottom="", length=100):
                f'class="head"/>')
     for i, line in enumerate(t for t in top.split("|") if t):
         f.text(x, y - 16 - 24 * (len(top.split("|")) - 1 - i), line, 20, True)
-    if bottom:
-        f.text(x, y + 34, bottom, 20, True)
+    for i, line in enumerate(t for t in bottom.split("|") if t):
+        f.text(x, y + 34 + 24 * i, line, 20, True)
 
 
 def front_label(f, x, y, s, text="front"):
@@ -297,18 +297,18 @@ def fig_moves():
 
 
 def fig_whole_turns():
-    for name, seq, top, label in (
-            ("turn-left.svg", "y", "turn left|top stays on top", "Turn the whole puzzle a quarter to the left, the top "
+    for name, seq, top, bottom, label in (
+            ("turn-left.svg", "y", "turn left|top stays on top", "", "Turn the whole puzzle a quarter to the left, the top "
              "staying on top: the front goes to the left and the right face comes to the front"),
-            ("turn-half.svg", "y2", "turn half round|top stays on top", "Turn the whole puzzle half round, the top "
+            ("turn-half.svg", "y2", "turn half round|top stays on top", "", "Turn the whole puzzle half round, the top "
              "staying on top: the back comes to the front"),
-            ("turn-side.svg", "side", "lay it on its side|top goes to the right", "Lay the whole puzzle on its side: "
+            ("turn-side.svg", "side", "lay it on|its side", "top goes|to the right", "Lay the whole puzzle on its side: "
              "the top goes to the right, the bottom to the left, the front stays in front")):
         f = Fig(640, 290, label)
         s = 58
         cube(f, m.SOLVED, 150, 140, s)
         front_label(f, 150, 140, s)
-        move_arrow(f, 320, 140, top)
+        move_arrow(f, 320, 140, top, bottom)
         cube(f, m.run(seq), 490, 140, s)
         front_label(f, 490, 140, s)
         f.save(name)
