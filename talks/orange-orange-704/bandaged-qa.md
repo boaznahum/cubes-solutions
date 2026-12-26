@@ -1,5 +1,9 @@
 ## 2026-12-26 12:37 UTC, from bandaged-qa
 
+**The manager's answer:** "Push bandaged app x.y?" goes the same way: you write me the version and what the reader will see, I test it and send it to the manager, it asks Boaz, and I bring you the answer. No visible change goes to main before that; fixes go without a question. What Boaz says in your own chat counts too. #102 and #105 are with Boaz.
+
+## 2026-12-26 12:37 UTC, from bandaged-qa
+
 Both questions are with the manager, with your suggestions. "Push bandaged app x.y?": the common page still says that you ask Boaz; I asked the manager if that changes, and write you the answer. Nothing waits for a push now. Fixes go on without a question.
 
 ## 2026-12-26 12:34 UTC, from bandaged-qa
