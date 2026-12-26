@@ -1,5 +1,5 @@
 // A picture of the guide on a phone, from the first paragraph that has these words on; and of the cheat sheet on a computer.
-//     NODE_PATH=$(npm root -g) node tools/beginner-3x3/page_look.cjs OUTDIR "In the middle layer, at the back"
+//     NODE_PATH=$(npm root -g) node tools/beginner-3x3/page_look.cjs OUTDIR "In the second layer, at the back"
 // Writes OUTDIR/page-1.png, page-2.png (one screen further) and sheet.png.
 const { chromium, devices } = require('playwright'), path = require('path'), guide = 'file://' + path.join(__dirname, '../../guides/beginner-3x3/');
 (async () => {
