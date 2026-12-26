@@ -166,12 +166,12 @@ The older files on that branch (`APP-INBOX.md`, `STEP2-INBOX.md`, `VIDEO-INBOX.m
 | "I'm lost", "Start again", "New cube" at the top | yes | yes |
 | **The version number at the top,** small and gray, x.y; a new one with every push (section 8) (#97, #98, #99) | yes | yes |
 | The version stands in the first line, beside text that is there anyway; no line and no height of its own on a phone (#127) | yes | yes |
-| A menu at the top left, in place of "← The guide": the guide, release notes, about (#135); built once, as shared code (#141). Release notes: the current version, then each version, its features and fixes in one line at most; every new version adds its line | #136 | #137 |
+| A menu at the top left, in place of "← The guide": the guide, release notes, about. Release notes: the current version, then each version, its features and fixes in one line at most; every new version adds its line (#135); built once, as shared code (#141) | todo: #136 | todo: #137 |
 | The line at the top says which step it is, and is never cut on a phone (#28) | yes | yes |
 | Orange outline on the piece that moves, from the first turn to the last; every piece that changes places has one (#3) | yes | yes |
 | Cyan outline on the place; it stays during the moves and goes with the turns that carry it (#9, #75) | yes | yes |
 | Purple arrows before the first turn of a sequence, of a set-up move and of a turn of the whole cube; gone when it begins (#2, #3, #14, #63) | yes | yes |
-| A layer is named by its role first, then its colour: "the first layer, the white one", "the second layer", "the last layer, the yellow one"; not "top" or "bottom", which change when the cube is turned over (#1) | yes | no: yellow is on top in steps 1 to 4; step 5, where white is on top, says "the second layer" |
+| A layer is named by its role first, then its colour: "the first layer, the white one", "the second layer", "the last layer, the yellow one"; not "top" or "bottom", which change when the cube is turned over (#1) | yes | yes |
 | One way to do one job; the beginner turns the whole cube rather than use moves on the back (#10, #11, #88, #89, #102) | yes | yes |
 | Every step of the guide, from a full scramble to the solved cube (#22 to #26) | yes | yes |
 | The cube never changes its size or place from step to step; each line of text keeps its height (#32) | yes | yes |
@@ -218,7 +218,7 @@ How a guide itself is built (story, goal, matters / doesn't matter, cases, recip
 | --- | --- | --- |
 | The two ways are called | Beginner, Advanced | Step by step, Advanced |
 | What is on top | white, then yellow from step 3 on | yellow, then white from step 5 on |
-| Names of layers | the role first, then the colour (#1) | top and bottom; the second layer in step 5 |
+| Names of layers | the role first, then the colour (#1) | done: the same (#144); all the names are in `src/layers.js` |
 | Advanced starts | from any layer or cross that is done, in any colour | at the first step whose goal isn't reached |
 | "Which one is your cube?" | many can fit: yellow and blue together, then the next two faces | only the yellow face can be turned: at most four pictures, one face at a time |
 | Impossible cubes | one of each piece, flipped edge, twisted corner | also the long tiles: each has a yellow edge half (#53) |

@@ -18,7 +18,7 @@ Two sessions edit this file (step 2, and the rest of the guide): each changes on
 
 | Step | Case | Moves | Boaz's cube |
 |---|---|---|---|
-| 1 | Yellow layer: the 3x3 beginner guide's steps 1-2, every letter two-layer | (beginner guide, `w` form) | Step done |
+| 1 | First layer, the yellow one: the 3x3 beginner guide's steps 1-2, every letter two-layer | (beginner guide, `w` form) | Step done |
 | 2 | Case 1 (green): standing, both are free; moves / mirror | `Dw2 r2` / `Dw2 l2` | The new step 2 solved Boaz's stuck cube (2026-12-23: "easily solved my case with the new guide"); which cases he used isn't recorded. The same moves worked on 2026-12-20 ("Done it works", "Case 2 works": 2 of the 6 one-tile cases, which two isn't recorded; cases 1 and 3 here were four of those six) |
 | 2 | Case 2 (green): standing, the opposite is free or occupied; moves / mirror | `r Dw2 r' Dw2 r'` / `l' Dw2 l Dw2 l` | (see case 1) |
 | 2 | Case 3 (green): flat on white, both are free; moves / mirror | `r` / `l'` | (see case 1) |
@@ -40,8 +40,8 @@ Two sessions edit this file (step 2, and the rest of the guide): each changes on
 | 4 | Yellow centre: X on white | `f2 Dw' r Dw f2 Dw' r' Dw` | Step done |
 | 4 | Yellow centre: T on white | `D2 Lw2 f2 Lw2 D2 Lw2 f2 Lw2` | Step done |
 | 4 | Front-turn variants (set-up `F'`/`F`, last `f` + turn back = `Fw`) | `F' D' r D f' D' r' D Fw`, `F D M' D' f D M D' Fw'`, `F' D M' D' f' D M D' Fw` | Step done |
-| 5 | Middle layer, edge to the right | `Uw Rw Uw' Rw' Uw' Fw' Uw Fw` | Step done |
-| 5 | Middle layer, edge to the left | `Uw' Lw' Uw Lw Uw Fw Uw' Fw'` | Step done |
+| 5 | Second layer, edge to the right | `Uw Rw Uw' Rw' Uw' Fw' Uw Fw` | Step done |
+| 5 | Second layer, edge to the left | `Uw' Lw' Uw Lw Uw Fw Uw' Fw'` | Step done |
 | 5 | Top cross: a line | `Fw Rw Uw Rw' Uw' Fw'` | Step done |
 | 5 | Top cross: a dot or an L | `Fw Uw Rw Uw' Rw' Fw'` | Step done |
 | 5 | Top cross: side colours (swap front and left edges) | `Rw Uw Rw' Uw Rw Uw2 Rw' Uw` | Step done |

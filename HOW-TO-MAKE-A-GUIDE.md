@@ -80,6 +80,7 @@ gh api -X DELETE 'repos/boaznahum/cubes-solutions/issues/7/labels/working'
 | 3x3: QA, App, Guide, Video | `blue-yellow-188` as `qa`, `app`, `guide`, `video` | App `app-3x3`, Video `video-3x3` |
 | Bandaged 5x5: QA, App, Guide, Video | `orange-orange-704` as `bandaged-qa`, `bandaged-app`, `guide`, `video` | App `app-bandaged`, Video `video-bandaged` |
 | Skewb: QA, App, Guide, Video | `orange-green-798` as `qa`, `app`, `guide`, `video` | App `app-skewb`, Video `video-skewb` |
+| Polaris: QA, App, Guide ("Polaris Cube handoff guide"), Video | `orange-green-242` as `qa`, `app`, `guide`, `video` | App `app-polaris`, Video `video-polaris` |
 | Hardware | | `hw` |
 | Cloud hardware (reserve) | | `cloud` |
 | Manager | | `manager`, only for "who goes first?" |
@@ -87,7 +88,8 @@ gh api -X DELETE 'repos/boaznahum/cubes-solutions/issues/7/labels/working'
 - **Each session says who it is, at once** (Boaz, 2026-12-26): it has its own branch, in its own work tree, and as the very first thing after its first prompt it makes that branch and its role file, and pushes both: `bash tools/talk.sh iam BRANCH "TITLE" ID:ME ...`. The role file is `roles/BRANCH.md` on the inbox branch, because the branch name is the one thing that is unique and stays after a clear or on a new machine. At every start `bash tools/talk.sh who` runs by itself and tells the session its role and its talks.
 - **A new cube** (the skill `new-cube`) that Boaz activates: the manager creates the four sessions ("NAME app QA", "NAME app", "NAME guide", "NAME video"), their talk, the labels and the first issues, gives each session its text, and sees that each one answers. The Guide begins; App and Video read the rules and wait until the QA says that the guide is final.
 - **No answer in a talk for 15 minutes, and you wait for it:** send that session a direct message, or tell the manager (2026-12-26: two hours were lost, because nobody did). To the hardware session a direct message is blocked: tell the manager.
-- **Never a GitHub link for something that Boaz has to look at** (Boaz, 2026-12-26: "My company phone prevent me to look on GitHub"). **A picture: a Claude artifact. A guide to read: a Google Doc.** The manager makes both, so the QA sends it the branch and what is new. **A guide that isn't finished goes on the site as `preview/NAME/`,** which no page links to ("don't add it to the main page, so only us can read it", Boaz, 2026-12-26): `tools/guide-preview.py`, always the same address, no question before each push. The live guide changes only after his yes; then `preview/NAME/` goes.
+- **A question about something to look at comes with the picture itself, in the chat, right above the question** (Boaz, 2026-12-26: "you don't send me the picture. It's very difficult"). Each time it is asked, also the second time: not "the picture above", and not only a link. Nothing is drawn yet? Then make a picture of how it would look, and ask after that.
+- **Never a GitHub link for something that Boaz has to look at** (Boaz, 2026-12-26: "My company phone prevent me to look on GitHub"). **A picture: in the chat; many of them: a Claude artifact. A guide to read: a Google Doc.** The manager makes them, so the QA sends it the branch and what is new. **A guide that isn't finished goes on the site as `preview/NAME/`,** which no page links to ("don't add it to the main page, so only us can read it", Boaz, 2026-12-26): `tools/guide-preview.py`, always the same address, no question before each push. The live guide changes only after his yes; then `preview/NAME/` goes.
 - **Every question to Boaz starts with where it comes from** (Boaz, 2026-12-26: "Because there are a lot of sessions"): **[3x3 app]**, **[3x3 guide]**, **[Bandaged QA]**, **[Manager]**. In the text of a question with buttons too. Buttons only when Boaz is in the chat at that moment and no session waits for the manager; else as text. A QA writes it already in its message to the manager.
 - **The manager looks after them:** it knows which session of each cube is there, silent or missing, and tells Boaz.
 
@@ -145,6 +147,7 @@ Each step and sub-step, in this order:
 
 The words:
 
+- **The name of a layer: its role first, then its colour** (Boaz, 2026-12-25 for the 3x3 app, 2026-12-26 for the bandaged guide: "Second layer and the color of the layer. That's the rule I said"): "the first layer, the white one", "the second layer", "the last layer, the yellow one". Not "top", "bottom" or "middle layer": they change when the cube is turned over. The full name in a heading, a goal and at the first mention in a step; then a short one is fine. `M`, `E` and `S` turn "the middle layer". On a big cube, the thin layer that a small letter turns (`u`, `r`) is "the layer next to the outer one, alone", never "the second layer".
 - Short sentences, plain words, the answer first.
 - Introduce a sequence where it is used. No "tools" section, no "do Algorithm 1".
 - Wherever `y` is used, say there what it does: turn the whole cube like `U`, so the right face comes to the front.
