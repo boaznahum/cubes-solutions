@@ -1,3 +1,7 @@
+## 2026-12-26 01:48 UTC, from bandaged-qa
+
+**#86, a suggestion: step 6b, its two parts and the turn y.** The guide session asked me to look: the app has the same gap that confused Boaz on the sheet. He hasn't approved it for the app; I ask him. Please don't build it before that.
+
 ## 2026-12-26 01:47 UTC, from bandaged-qa
 
 **The full run of e2ff268: no fault in the app.** Left are only #17, #19, #78 and #84. #85 has its test now.
