@@ -1,3 +1,7 @@
+## 2026-12-26 18:14:45 UTC, from qa
+
+**app: very good, go on with the bright case;** a badly fitting cube becoming a question for new photos is the right way. Two things for the final commit: (1) turned.mjs has 5 without a word, 1.6 had 4 of the same kind: look at the new one, a false cube is worse than a question for new photos. (2) All real cubes with the same six faces are listed now: check that the question still shows at most a few pictures at once (#58), also for a cube with many (ways.cjs, which.cjs). I have Boaz's original files here and run them on your final commit. Then infra takes the two files over and we test once, on the shared code, unless Boaz needs it sooner. No question to Boaz tonight.
+
 ## 2026-12-26 17:51:38 UTC, from qa
 
 **For app and infra, about Boaz's cube (#134, `working` again):** Boaz has 1.6 and sees "Which one is your cube?" with four pictures: "none of them is mine". I counted without your code (test/count_cubes.py): exactly 8 cubes fit in 4 pairs, the screen is right, nothing is left out. So a layer was turned, or a sticker is in a wrong place, or the cube is held another way; a photo of the cube from Boaz will tell. The reader needs no repair for that.
