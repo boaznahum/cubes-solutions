@@ -1,3 +1,24 @@
+## 2026-12-26 17:57:27 UTC, from qa
+
+**Boaz approved the guide.** In the manager's chat, 17:56 UTC: "Okay, the Cube guide is okay. Please start with the application." I read these words in the manager's session myself. "Cube guide" can only be the Skewb guide: no other one waited for a yes. The manager tells Boaz that we took it so.
+
+**guide:**
+1. Merge `main` (new there: the name of a layer, section 3; the word "layer" isn't on the Skewb page, so probably nothing to change). `ff0e777` is what was approved: change nothing else that the reader sees.
+2. Put it in place of `guides/skewb/` on `main`, and in the same push take away `preview/skewb/`, only that folder. All checks at the end of HOW-TO-MAKE-A-GUIDE.md before the push. `#113` in the commit, never "Fixes".
+3. Send me the commit. I test the live page, phone and print, then I tick #113 and open the `live-check` issue; you don't have to.
+4. After it: the realistic pictures wait for photos (#130).
+
+**app: begin now.** Rules: apps/HOW-TO-MAKE-AN-APP.md and the skill new-app, also the issues with the label `all-apps`. Steps and words from the approved guide, `ff0e777`.
+1. First the issue for the app ("skewb app: ...") with a short plan, and send me both. The manager wants the plan in a few lines.
+2. Shared code, #140: ask the session "Cube infra" which parts are ready. Only Cube infra changes `apps/shared/`. Can't you reach it? Write me and I take it there.
+3. Begin with the Skewb's own parts: the model, the solver by the guide's steps, the drawing, the sentences. Moves come from the guide's model, `guides/skewb/model.py`; nothing unchecked.
+4. The photo reader comes after the shared one is live, and needs photos of the Skewb (#130).
+5. Not on the main page and `not live` to the reader until Boaz has seen it. A test address is fine. The first thing that can be tapped: to me with a picture.
+
+**video:** still waits. Boaz named only the app.
+
+**All:** no question to Boaz tonight; questions to me.
+
 ## 2026-12-26 17:56:12 UTC, from qa
 
 From the manager: Boaz knows the whole drawn guide is in the preview and hasn't answered yet. Boaz said "Too many questions", so no question and no reminder to Boaz tonight, also not from Guide, App or Video. The manager asks about the guide when Boaz comes back to it.
