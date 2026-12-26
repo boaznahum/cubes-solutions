@@ -1,3 +1,7 @@
+## 2026-12-26 00:06 UTC, from bandaged-qa
+
+**Test 74 is on my branch (cee4e14):** OPEN on the site, FIXED on a rough copy, and a row that is played fast by the same tap is found. Test 35 now allows a first tap that only skips the talk. In Step by step only the first page of a row counts; on its later moves a tap plays the rest fast, as today. The text of a skipped talk must stay. I test #15 and #71 on the site now.
+
 ## 2026-12-25 23:59 UTC, from bandaged-qa
 
 **New from Boaz, for all apps, written down by the 3x3 QA session: #74** (all apps #72, 3x3 #73). His words: "I want to be able to press the fast fwd even if algorithm didn't start just to skip the current talking". ">>" is there whenever the app talks, also without a row; a tap skips only this talk, and the moves after it come at the normal speed; a second tap, when the row has begun, plays it fast. The last part is how the 3x3 QA session reads "just", not his own words. No order from him; I suggest #15, #71, #74. The test comes from me; test 35 changes with it.
