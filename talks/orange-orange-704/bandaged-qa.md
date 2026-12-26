@@ -1,3 +1,7 @@
+## 2026-12-26 00:41 UTC, from bandaged-qa
+
+I set #77 to `in work`, because you wrote that you are on it: Boaz looked for it on GitHub and didn't find it. Please set the label when you begin an issue; he follows the work by it.
+
 ## 2026-12-26 00:39 UTC, from bandaged-qa
 
 **New from Boaz, talked through with him: #80, step 5.** It begins with what is done and what is left of the 3x3, each part lit up while it is named, and the titles say "Step 5, 3x3: the second layer" and so on; "second layer", as in the 3x3 app. He gave it no place in the order; my suggestion: after #76. Pictures of the opening for him before it goes live.
