@@ -44,7 +44,7 @@ const TESTS = {
       }, first && first.source);
       if (at === 999) { told.push([name, false, 'no ready cube has it']); continue; }
       await ready(p, cube); await p.click('[data-way=quick]');
-      await p.evaluate(() => { window.turning = false; const g = document.getElementById('cube').getContext('2d'), alpha = Object.getOwnPropertyDescriptor(CanvasRenderingContext2D.prototype, 'globalAlpha'); Object.defineProperty(g, 'globalAlpha', { get() { return alpha.get.call(g); }, set(v) { if (v === .3) window.turning = true; alpha.set.call(g, v); } }); });      // draw.js: .3 only while a layer turns
+      await p.evaluate(async () => { window.turning = false; const { Drawing } = await import(new URL('src/draw.js', location.href.split(/[?#]/)[0]).href), show = Drawing.prototype.show; Drawing.prototype.show = function (cube, marks, turning) { if (this.el.id === 'cube' && turning) window.turning = true; return show.call(this, cube, marks, turning); }; });      // a third argument only while a layer turns
       while ((await kept(p)).at < at) { await p.evaluate(() => { window.turning = false; }); await next(p); }
       const r = await p.evaluate(async ([n, at]) => {
         const load = f => import(new URL('src/' + f, location.href.split(/[?#]/)[0]).href), { ready } = await load('bank.js'), { script } = await load('guide.js'), { readPage } = await load('page.js'), { Drawing } = await load('draw.js'), { cases } = readPage(await (await fetch('../../guides/bandaged-5x5/index.html')).text()), s = script(ready((await (await fetch('cubes.json')).json())[n]), cases, 'quick', 'bank')[at];
@@ -362,6 +362,11 @@ const TESTS = {
     const ok = [/one corner is twisted/.test(said[0]) && /twist one corner/i.test(said[0]), /edge middle is flipped/.test(said[1]) && /turned round/.test(said[1]), !/is twisted|is flipped/.test(said[2])];
     return [ok.every(Boolean), ok.every(Boolean) ? 'a twisted corner and a flipped edge are named, with what to do; a wrong square is not called one' : ['a twisted corner', 'a flipped edge', 'a square read wrong'].map((n, i) => (ok[i] ? '' : `${n}: "${said[i].slice(0, 160)}"`)).filter(Boolean).join('; ')];
   } },
+  78: { says: 'the drawn cube as in the realistic pictures, with floating hidden faces', test: async ({ page }) => {      // drawn with WebGL; and a phone without it still sees a cube
+    const look = async without => { const p = await page('', devices['iPhone 13'], 1); await p.addInitScript(no => { const get = HTMLCanvasElement.prototype.getContext; window.gl = 0; HTMLCanvasElement.prototype.getContext = function (kind, ...more) { if (/webgl/.test(kind)) { if (no) return null; window.gl++; } return get.call(this, kind, ...more); }; }, without); await p.reload(); await ready(p, 3); await p.waitForTimeout(1500);
+      return { ...(await p.evaluate(() => { const c = document.getElementById('cube'), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let n = 0; for (let i = 0; i < d.length; i += 4) if (d[i + 3] > 200 && Math.max(d[i], d[i + 1], d[i + 2]) - Math.min(d[i], d[i + 1], d[i + 2]) > 90) n++; return { part: n / (d.length / 4), gl: window.gl }; })), errors: p.errors }; }, [real, flat] = await Promise.all([look(false), look(true)]);
+    const bad = [!real.gl && 'it is not drawn with WebGL', real.part < .1 && 'no cube is seen', flat.part < .1 && 'without WebGL no cube is seen', ...real.errors, ...flat.errors].filter(Boolean); return [!bad.length, bad.join('; ') || 'the realistic cube is there, and a flat one where a phone has no WebGL'];
+  } },
   80: { says: 'step 5 begins with what is left of the 3x3, lit up, and its titles say "3x3"', test: async ({ page }) => {      // the first layer lit and called done, then what is left, each lit while it is named; every part of step 5 has "3x3" in its title, on one line
     const bad = [], told = await Promise.all([['learn', 390], ['quick', 390], ['learn', 320]].map(async ([way, width]) => {
       const p = await page('', { ...devices['iPhone 13'], viewport: { width, height: 664 } }, 1), nr = await p.evaluate(async () => (await (await fetch('cubes.json')).json()).findIndex(c => c.name === 'Step 5: nearly every case')), text = q => p.textContent(q).then(t => t.trim()); await ready(p, nr); await p.click(`[data-way=${way}]`);
@@ -379,6 +384,12 @@ const TESTS = {
       return says; })); return [!bad.length, [...new Set(bad)].slice(0, 5).join('; ') || told[0]];
   } },
   85: { says: 'step 4, "never F2" is too long for small phones, the cube moves', test: async () => ran('heights.cjs') },      // every sentence of the app on four screens: the cube stays where it is
+  87: { says: 'on the smallest phones the buttons at the bottom look half faded', test: async ({ page }) => {      // nothing with a colour of its own lies over the bar: the soft edges of the list either end above it or are in a lower layer
+    const bad = [], sizes = [[320, 568], [360, 640], [375, 667], [390, 844]]; await Promise.all(sizes.map(async ([width, height]) => {
+      const p = await page('', { ...devices['iPhone 13'], viewport: { width, height } }, 1), nr = await p.evaluate(async () => (await (await fetch('cubes.json')).json()).findIndex(c => c.name === 'Step 4: all seven cases')); await ready(p, nr);
+      for (let k = 0; k < 14; k++) { const over = await p.evaluate(() => { const bar = document.getElementById('bar'), box = document.getElementById('listbox'), e = getComputedStyle(box, '::after'), z = x => +x.zIndex || 0; return +e.opacity > 0 && box.getBoundingClientRect().bottom > bar.getBoundingClientRect().top + 1 && z(getComputedStyle(bar)) <= z(e); }); if (over) { bad.push(`${width} x ${height}, page ${k}`); break; } await next(p); }
+    })); return [!bad.length, bad.length ? `the soft edge of the list lies over the buttons: ${bad.join('; ')}` : `the buttons have their full colour on ${sizes.map(x => x.join(' x ')).join(', ')}`];
+  } },
   81: { says: 'step 5 exactly as in the 3x3 app: outlines, arrows', test: async () => {      // the same cubes in both apps, from the files here (not from the site)
     return ran('like3.mjs', '3');
   } },
