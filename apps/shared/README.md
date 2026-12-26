@@ -7,6 +7,7 @@ One copy of what every app needs. Only the session "Cube infra" changes it. The 
 | `net.js` | one photo -> where the face is, the colour of its squares, and which squares are one long tile | the size, how thick the lines are, a finder for faces without black lines |
 | `shape.js` | a square seen from the side: its corners, points on it | nothing |
 | `light.js` | the colours of six photos: which photo has which centre, in which light; and how far each square is from each colour, also with a lamp's reflection on it | the size, the six colours |
+| `menu.js` | the menu at the start of the first line: the guide, the release notes, about (#141); its words, English and Hebrew, its looks, and Back closes it | the version, `NOTES` and `ABOUT` from the app's `src/notes.js` |
 | `assign.js` | every piece has one place: the cheapest way | the costs |
 
 ## How an app loads it
@@ -27,7 +28,8 @@ export const { findFace, readFace } = reader({ n: 4, around: 9, spot: .23, edge:
 - Then `src/assemble.js`: `colourReader({ n, plain, middle })` from `light.js`, with the app's own pieces. The 3x3's is the example.
 - **It brings:** its size, its six colours, its pieces, its words, its sets of photos with the answers, and its own `test/qa.py`: `all.py` then runs it by itself.
 - **Not for every cube yet:** a face must be a grid of squares with one square in the middle. The Skewb's face (a diamond and four triangles) needs a finder of its own; `light.js` and `assign.js` work with any shape after a small change: ask "Cube infra".
-- **Not shared yet:** menu (next, #141), voice and pace, drawing, "My cubes", buttons. Until then copy them from the 3x3 app, with the same file names and ids.
+- **The menu:** `menu({ version: VERSION, notes: NOTES, ...ABOUT })` in `src/app.js`, a `src/notes.js` like the 3x3's, and in `index.html` the button `#menuBtn` beside `#version` in `.crumb > .home`, with its one line of looks. The language is that of `<html lang>`.
+- **Not shared yet:** voice and pace, drawing, "My cubes", buttons. Until then copy them from the 3x3 app, with the same file names and ids.
 
 **What stays in the app:** putting the pieces together (`src/assemble.js`), because each cube has its own pieces, and what the reader is told.
 

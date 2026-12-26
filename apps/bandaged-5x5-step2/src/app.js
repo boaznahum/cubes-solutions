@@ -13,6 +13,8 @@ import { PACE, timeFor } from './pace.js';
 import { about, packed, ready } from './bank.js';
 import * as mine from './mine.js';
 import { VERSION } from './version.js';
+import { ABOUT, NOTES } from './notes.js';
+import { menu } from '../../shared/menu.js';
 import { FIRST } from './layers.js';
 import { lang, setLang, show, T } from './words.js';
 
@@ -519,6 +521,7 @@ const fixed = [];                                                    // the text
 for (const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); w.nextNode();) { const n = w.currentNode, en = n.data.trim(); if (en && !n.parentNode.closest('script,.lang')) fixed.push([t => { n.data = n.data.replace(n.data.trim(), () => t); }, en]); }
 for (const e of document.querySelectorAll('[aria-label]')) fixed.push([t => e.setAttribute('aria-label', t), e.getAttribute('aria-label')]);
 fixed.push([t => { document.title = t; }, document.title]);
+menu({ version: VERSION, notes: NOTES, ...ABOUT });
 function language(l) {
   setLang(l);
   document.documentElement.lang = lang; document.documentElement.dir = lang === 'he' ? 'rtl' : 'ltr';

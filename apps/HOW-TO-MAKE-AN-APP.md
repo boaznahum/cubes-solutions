@@ -166,7 +166,7 @@ The older files on that branch (`APP-INBOX.md`, `STEP2-INBOX.md`, `VIDEO-INBOX.m
 | "I'm lost", "Start again", "New cube" at the top | yes | yes |
 | **The version number at the top,** small and gray, x.y; a new one with every push (section 8) (#97, #98, #99) | yes | yes |
 | The version stands in the first line, beside text that is there anyway; no line and no height of its own on a phone (#127) | yes | yes |
-| A menu at the top left, in place of "← The guide": the guide, release notes, about. Release notes: the current version, then each version, its features and fixes in one line at most; every new version adds its line (#135); built once, as shared code (#141) | todo: #136 | todo: #137 |
+| A menu at the top left, in place of "← The guide": the guide, release notes, about. Release notes: the current version, then each version, its features and fixes in one line at most; every new version adds its line (#135); shared code (#141): `apps/shared/menu.js`, and each app's texts in `src/notes.js` | yes | yes |
 | The line at the top says which step it is, and is never cut on a phone (#28) | yes | yes |
 | Orange outline on the piece that moves, from the first turn to the last; every piece that changes places has one (#3) | yes | yes |
 | Cyan outline on the place; it stays during the moves and goes with the turns that carry it (#9, #75) | yes | yes |
@@ -308,7 +308,7 @@ One job for each file, no build step, no library: plain ES modules that the brow
 | `voice.js` | recorded clips, one after the other | the same |
 | `render.js`, `arrows.js` | the realistic cube (WebGL), the purple arrows | the size changes |
 | `words.js`, `he.js` | every text in the reader's language | new sentences |
-| `pace.js`, `version.js` | all times (section 5), the version (section 8) | the same names |
+| `pace.js`, `version.js`, `notes.js` | all times (section 5), the version (section 8), what the menu says: the release notes and "about" | the same names |
 | `app.js` | the page: screens, buttons, the order of things in a step | much the same |
 | `bank.js`, `cubes.json`, `build/bank.py` | the ready cubes | new cubes |
 
@@ -413,6 +413,7 @@ The Claude session **`video-creation-hw-server`** runs on his Windows computer a
 
 - Work on the session's branch. When a visible change is ready and tested, ask "Push?" on the way of "One round of app and QA"; the manager asks Boaz with buttons. A fix needs no question (Boaz, 2026-12-25). Then push to `main`, and compare the live files with the repository.
 - **Every push that changes an app has a new version number, x.y** (Boaz, 2026-12-26, #97). x: a big new feature, and y begins again at 0. y: a fix or a small change (1.9, then 1.10). It begins with 1.0, each app counts for itself, and it stands only in `src/version.js` (`VERSION`); the page shows it at the top, small and gray (`#version`). A push of only tests or documents keeps the number. The check: `git fetch origin main`, then `python3 tools/app-version-check.py`.
+- **Every new version adds its line in `src/notes.js`,** English and Hebrew, one line on a 320 px phone: what the reader gets (#135). `tools/app-version-check.py` and `apps/shared/test/menu.cjs` say when it is missing or too long.
 - **Say the version whenever you ask him to approve,** "Push 3x3 app 1.4?", and when you tell him or write in an issue that something is live, "Live in 1.4". All sessions, the QA too.
 - GitHub Pages lets a phone keep files for 10 minutes. Tell him to reload after that, and never let new code meet an old list (section 5).
 - **After a push a reload can mix old and new files,** and then the app stops before it shows anything, so the cube looks forgotten. From the start: the loader at the end of `index.html` asks for the newest of each file before it starts the app, and the address carries the cube and the step after `#`, so a reload goes on there. Copy `test/update.cjs`; its new version must rename something that the old `app.js` uses, or the test shows nothing.

@@ -1,5 +1,6 @@
 """Before a push: an app that changed has a higher version number than the one on the site (Boaz, issue 97).
 Compares the files here with origin/main (run `git fetch origin main` first). Tests, build scripts and documents don't count.
+The newest line of src/notes.js, the release notes in the menu, is for this version (#135).
 A file of apps/shared counts for every app that uses it, also through another shared file (#140).
     python3 tools/app-version-check.py"""
 import re, subprocess, sys
@@ -30,5 +31,7 @@ for file in sorted(ROOT.glob('apps/*/src/version.js')):
     show = '.'.join(map(str, here))
     if there and (here < there or changed and here == there):
         wrong += 1; print(f'WRONG: {app} is {show}, and the site has {".".join(map(str, there))}: it needs a higher number. Changed: {", ".join(changed[:4])}')
+    elif (notes := file.parent / 'notes.js').exists() and (line := re.search(r"^ *\['([\d.]+)'", notes.read_text(encoding='utf-8'), re.M).group(1)) != show:
+        wrong += 1; print(f'WRONG: {app} is {show}, but the newest line of its release notes, src/notes.js, is for {line}')
     else: print(f'ok: {app} {show}' + ('' if changed else ', nothing changed'))
 sys.exit(1 if wrong else 0)
