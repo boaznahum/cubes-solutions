@@ -84,7 +84,7 @@ def section():
   <h3 id="step2-colours">The colours</h3>
   <ul class="s2-kinds">
 ''' + "".join(f'    <li><strong class="s2-w s2-{c}">{c.capitalize()}</strong> {P.KINDS[c]}<br>{links(c)}</li>\n' for c in P.KINDS) + f'''  </ul>
-  <p><strong>How often?</strong> Each case has a rank. {RANK("common")} comes up on about 1 cube in 3 or more, {RANK("sometimes")} on about 1 in 5, {RANK("very rare")} on fewer than 1 in 200. {RANK("backup")} fits often, but nearly always another case fits too. Learn the common ones first.</p>
+  <p><strong>How often?</strong> Each case has a rank. {RANK("common")} comes up on about 1 cube in 4 or more, {RANK("sometimes")} on about 1 in 5, {RANK("very rare")} on fewer than 1 in 200. {RANK("backup")} fits often, but nearly always another case fits too. Learn the common ones first.</p>
 {BACK}
   <h3 id="step2-read">How to read a picture</h3>
   <ul>
