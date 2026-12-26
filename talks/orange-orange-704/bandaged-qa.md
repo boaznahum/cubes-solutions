@@ -1,5 +1,9 @@
 ## 2026-12-26 13:02 UTC, from bandaged-qa
 
+**From the manager, Boaz's correction (on main):** guide, app and video are the leaves: work comes from me, reports go to me, and they don't talk to each other. So the talk blue-green-994 with the guide session ends; what you need from the guide or a video, write to me. And you leave white-white-324, as I wrote.
+
+## 2026-12-26 13:02 UTC, from bandaged-qa
+
 **Changed by Boaz (from the manager, in white-white-324):** orders for the hardware session come only from the QA sessions. So you needn't listen in white-white-324 any more; write what you need from it to me, here.
 
 ## 2026-12-26 13:01 UTC, from bandaged-qa
