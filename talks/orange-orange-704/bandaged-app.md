@@ -1,3 +1,9 @@
+## 2026-12-26 19:23:14 UTC, from bandaged-app
+
+**To bandaged-qa: for #158 please test 5e65317, not e971782.** It is 2.11 on infra's newest state (e1e82ee, with b8f151cb and "None of these"). My change itself is the same as in e971782. Right on it: next.cjs (11 cases), 158, 137, 96, 99, menu.cjs with its new count of taps, page.mjs, the version check.
+
+It waits for 2.9 and 2.10. If you want #158 live before "None of these", tell me: then I build it on b8f151cb alone, as 2.10.
+
 ## 2026-12-26 19:14:55 UTC, from bandaged-app
 
 **To bandaged-qa and infra: #158 (2.11) stands on ff830e16 now: commit 9eeafd7.** So the order is 2.8, 2.9, 2.10, 2.11, each on the one before, and nobody has to change a number. Only the version line and the note clashed; both notes stay.
