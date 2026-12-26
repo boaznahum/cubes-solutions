@@ -338,6 +338,26 @@ const TESTS = {
     (async () => { const p = await start('U2 R2 F2'); must('the question', await where(p), 'which 8'); await p.locator('#cubes button').first().click(); await p.waitForTimeout(250); const two = await where(p); await p.locator('#cubes button').first().click(); await p.waitForTimeout(250); must('two taps', await where(p), 'check'); must('Back from the cube', await back(p), two); must('Back again', await back(p), 'which 8'); must('and again', await back(p), 'photos'); must('then "Go on"', await on(p), 'which 8'); wrong.push(...p.errors); })()]);
     return [!wrong.length, wrong.slice(0, 6).join('; ') || 'photos, 8 pictures, 2 pictures, the cube, and back one page each time; "Go on" goes forward at once; not with five photos'];
   } },
+  73: { says: '">>" also skips the talking, before the moves start', test: async ({ page }) => {      // on each page that talks ">>" is there; a tap skips this talk only: a page of words is at its end at once, with its text; a row of moves after the talk is not played fast
+    const wrong = [], counts = await Promise.all(['beginner', 'advanced'].map(async way => {
+      const p = await page('', { ...devices['iPhone 13'], deviceScaleFactor: 1 }); await ready(p, 5); if (way === 'advanced') await p.click('[data-way=advanced]'); let words = 0, rows = 0;
+      const now = () => p.evaluate(() => { const v = id => { const e = document.getElementById(id); return e.offsetParent !== null && !e.disabled; }; return { next: v('next'), fast: v('fast'), row: document.querySelectorAll('#title span').length > 1, title: document.getElementById('title').textContent.trim(), rush: document.getElementById('fast').getAttribute('aria-pressed') === 'true', text: document.querySelector('#guide').innerText.length }; });
+      const till = async (ok, ms) => { const t0 = Date.now(); let s = await now(); while (!ok(s) && Date.now() - t0 < ms) { await p.waitForTimeout(80); s = await now(); } return ok(s) ? s : null; };
+      for (let k = 0; k < 9 && wrong.length < 4; k++) {
+        const s = await till(s => s.fast || s.next, 1500), name = `${way}, page ${k + 1} ("${(await now()).title.slice(0, 24)}")`;
+        if (!s) { wrong.push(`${name}: it talks, and there is no ">>"`); await till(s => s.next, 45000); }
+        else if (s.fast) {
+          await p.click('#fast'); await p.waitForTimeout(150); const a = await now();
+          if (s.row) { rows++; if (a.rush) wrong.push(`${name}: the row of moves is played fast too, not only the talk skipped`); }
+          else { words++; for (let j = 0; j < 5; j++) { const b = await till(s => s.fast || s.next, 3000); if (!b || b.next) break; await p.click('#fast').catch(() => 0); } if (!(await till(s => s.next, 3000))) wrong.push(`${name}: after the taps Next is not there within 3 seconds`); }
+          await till(s => s.next, 40000);
+        }
+        if ((await now()).next) await p.click('#next'); else break;
+      }
+      wrong.push(...p.errors); return `${way}: ${words} pages of words, ${rows} rows`;
+    }));
+    return [!wrong.length, wrong.slice(0, 4).join('; ') || `each talk is skipped by one tap; ${counts.join('; ')}`];
+  } },
 };
 
 process.on('unhandledRejection', e => console.log(`(a part of a test failed: ${String(e.message).split('\n')[0]})`));      // one test that fails must not stop all the others: the test itself says it too
