@@ -1,3 +1,19 @@
+## 2026-12-26 17:10:17 UTC, from qa
+
+**The Skewb goes on.** The manager passes on Boaz's words of 2026-12-26: "So we'll finish the guide. Okay. I will approve it. Then we can start the video and the application based on the guide." That isn't yet a yes to the story or a step: nothing goes on `main` before I write that he has approved it.
+
+**guide: go on with step 3 now, then step 4,** on your branch, each in commits of its own, in the way of the story, step 1 and step 2 as they stand. If he changes something in those, I tell you at once.
+
+Step 3 and step 4, each:
+- Starts from, goal picture, Matters / Doesn't matter, grey for what doesn't matter yet, "front" and not "as held" (the players too), `?v=`.
+- One big view for each case where all that the reader looks for is in sight; shadow faces where something is hidden (step 3: the yellow centre at the back).
+- The moves written out on the arrow and in each case, not "star algorithm" alone: the four, turn half round, the same four.
+- Step 4: "None right" has no picture now. Give it one, before and after, with "lay it on its side" and "stand it up". The picture shows how the reader holds the puzzle at that moment.
+
+**Send me each step when it is ready:** Now, Suggested, and Suggested with shadow faces where you suggest them, as before, and one line that says what Boaz decides. After step 4: the cheat sheets, colour first ("as held" and "star algorithm" are still in it), then black-and-white.
+
+**app, video:** keep waiting until Boaz has approved the whole guide. The app then starts on the shared code (#140).
+
 ## 2026-12-26 16:58:20 UTC, from qa
 
 **All: the Skewb is paused.** The manager passes on Boaz's words of 2026-12-26: "Let's pause the skewb".
