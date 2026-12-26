@@ -353,6 +353,12 @@ const TESTS = {
         const ys = w.filter(x => x.turn.join() === 'y'); out.y += ys.length; if (!w.some(x => /Part 1/.test(says(x)))) out.bad.push(`${c.name}, ${way}: no "Part 1"`); if (ys.some(x => !/Part 2.*front/.test(says(x)))) out.bad.push(`${c.name}, ${way}: a y, and not said that part 2 begins or where the edges are now`); }
       return out; }); return [r.cubes > 0 && r.y > 0 && !r.bad.length, `${r.cubes} times step 6b, ${r.y} turns y; ${r.bad.slice(0, 3).join('; ') || 'always says which part it is'}`];
   } },
+  92: { says: 'a short text that says the app is safe', test: async ({ page }) => {      // on the first screen, in both languages, no wider than a small phone, below the ways to start; and nothing is loaded from another address
+    const told = []; for (const [query, words] of [['', ['Free', 'no sign-up', 'stay on your phone']], ['?lang=he', ['חינם', 'בטלפון']]]) { const p = await page(query, { ...devices['iPhone SE'], viewport: { width: 320, height: 568 } }, 1), away = []; p.on('request', r => { if (/^http/.test(r.url()) && new URL(r.url()).host !== new URL(p.url()).host) away.push(r.url()); }); await p.reload(); await p.waitForSelector('html.ready'); await p.waitForTimeout(500);
+      const r = await p.evaluate(() => { const a = [...document.querySelectorAll('a')].find(a => a.href.endsWith('/apps/bandaged-5x5-step2') && /github\.com/.test(a.href) && a.checkVisibility()); return a && { text: a.closest('p').innerText, below: a.closest('p').getBoundingClientRect().top > document.getElementById('choose').getBoundingClientRect().bottom, wide: document.documentElement.scrollWidth - innerWidth }; });
+      told.push([!!r && words.every(w => r.text.includes(w)) && r.below && r.wide <= 0 && !away.length, `${query || 'English'}: ${r ? r.text.slice(0, 40) : 'no text with a link to the code'}${away.length ? ', loads from ' + away[0] : ''}`]); }
+    return [told.every(x => x[0]), told.map(x => x[1]).join('; ')];
+  } },
   85: { says: 'step 4, "never F2" is too long for small phones, the cube moves', test: async () => ran('heights.cjs') },      // every sentence of the app on four screens: the cube stays where it is
   87: { says: 'on the smallest phones the buttons at the bottom look half faded', test: async ({ page }) => {      // nothing with a colour of its own lies over the bar: the soft edges of the list either end above it or are in a lower layer
     const bad = [], sizes = [[320, 568], [360, 640], [375, 667], [390, 844]]; await Promise.all(sizes.map(async ([width, height]) => {
