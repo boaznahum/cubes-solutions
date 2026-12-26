@@ -88,6 +88,7 @@ NODE_PATH=$(npm root -g) node test/comments.cjs [live] [issues] [NUMBER ...]    
 python3 test/photos.py DIR faces > FACES.json && node test/stickers.mjs FACES.json      # stickers in wrong places are announced, and no good cube is blamed; half a minute (FACES.json: about ten)
 NODE_PATH=$(npm root -g) node test/which.cjs [OUTDIR]     # photos that fit more than one cube: who taps the picture that is the same comes to their own cube; pictures of each question
 NODE_PATH=$(npm root -g) node test/early.cjs [ADDRESS] [KBIT PER SECOND]   # a tap before the app has started, on a slow connection, is done when it is there
+NODE_PATH=$(npm root -g) node test/bar_look.cjs OUTDIR            # pictures of the six buttons on each size of phone, while it talks and while it waits
 NODE_PATH=$(npm root -g) node test/look_check.cjs DIR/black/0 OUTDIR [he]   # pictures: reading the photos, the sand clock, Save
 NODE_PATH=$(npm root -g) node test/light.cjs DIR/black [OUTDIR]   # photos in very different light: a good cube that is blamed hears that the light may be the reason
 node test/ways.mjs [TRIES] [SEED]                                  # changes between Beginner and Advanced (src/way.js): the page goes on from the cube in the hand; and where the steps begin anew (cubes for first.cjs)
@@ -114,10 +115,10 @@ python3 test/qa.py --photos DIR [--quick] [--done]
 
 It says which version is on the site and if it is new since the last QA (`test/qa_last.json`; `--done` writes it), runs every test above, three at a time (about 4 minutes), and looks at the site itself. `--quick`: only the site.
 
-- **DIR:** the sets of photos, below. The issues it reads by itself (`gh api`), those with the label `3x3 app`; how they work: `HOW-TO-MAKE-A-GUIDE.md`, section 1.
+- **DIR:** the sets of photos, below. The issues it reads by itself (`gh api`), those with the label `3x3-app`; how they work: `HOW-TO-MAKE-A-GUIDE.md`, section 1.
 - **A new issue needs a test:** `NO TEST` says so, and `CHANGED` when its title changed. Add it to `TESTS` in `test/comments.cjs`, by its number. Before you trust it, see it say OPEN on the app of today and FIXED on a copy where you made the change in a crude way.
-- `NO STATUS`: an open issue must have exactly one of `not started`, `in work`, `blocked`, `live: please check`. The tests look at the app as a new phone at the normal address: what is hidden is not live.
-- `TO MARK`: fixed on the site: give it the label `live: please check`. `NOT TRUE`: it has that label, or is closed, and it isn't fixed. `READ`: Boaz wrote last.
+- `NO STATUS`: an open issue must have exactly one of `todo`, `working`, `blocked`, `live-check`. The tests look at the app as a new phone at the normal address: what is hidden is not live.
+- `TO MARK`: fixed on the site: give it the label `live-check`. `NOT TRUE`: it has that label, or is closed, and it isn't fixed. `READ`: Boaz wrote last.
 
 ## When the guide changes
 

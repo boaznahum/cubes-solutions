@@ -53,7 +53,7 @@ h2 .now { color: var(--accent); } h2 .seq { opacity: .35; }
 @media (prefers-color-scheme: dark) { .c-green { color: #6cc48f; } .c-blue { color: #7fb2ee; } .c-grey { color: #a9a79e; } }
 #lines li.head { padding-inline-start: .1rem; font-weight: 600; color: var(--muted); font-size: .95rem; }
 #where { margin: .4rem 0 0; height: 1.6rem; line-height: 1.6rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-#bar { position: sticky; bottom: 0; background: var(--bg); padding: .6rem 0 calc(.6rem + env(safe-area-inset-bottom)); margin: .4rem 0 0; }
+#bar { position: sticky; bottom: 0; z-index: 2; background: var(--bg); padding: .6rem 0 calc(.6rem + env(safe-area-inset-bottom)); margin: .4rem 0 0; }
 /* symbols, so that Next has room for its word: to the start of the step, back, pause, Next, fast to the next sub-step (#84), to the next step. Where there is no next step the place of the last one stays empty, so that nothing moves */
 #stage #bar { gap: clamp(.3rem, 1.6vw, .6rem); } #bar button { padding-inline: .2rem; } #bar :is(#first, #back, #pause, #fast, #skip) { flex: none; width: clamp(2.5rem, 12vw, 3.5rem); padding: 0; display: grid; place-items: center; position: relative; } #bar #skip[hidden] { display: grid !important; visibility: hidden; }
 #bar button > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }      /* the name, for a screen reader */

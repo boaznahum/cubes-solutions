@@ -330,19 +330,14 @@ let paused = false, holds = 0, release = () => {}, gate = Promise.resolve();
 // Pause, Go on, Repeat: one button, with the symbol of what a tap does now
 const DRAWN = { Pause: 'M7 5h3.5v14H7zM13.5 5H17v14h-3.5z', 'Go on': 'M7 4.5v15l12-7.5z', Repeat: 'M12 5V1.8L7 6l5 4.2V7a5.5 5.5 0 1 1-5.5 5.5h-2A7.5 7.5 0 1 0 12 5z' };
 function pauseIs(word) { const b = $('pause'); b.className = word === 'Go on' ? 'on' : ''; b.title = T(word); b.setAttribute('aria-label', b.title); b.querySelector('path').setAttribute('d', DRAWN[word]); }
-/** Next is on only when the page waits for the reader: the step is over, or they pressed Pause. */
-function turnOf(reader) { const n = $('next'), on = reader && !steps[at].end; n.disabled = !on; n.classList.toggle('calls', on && !paused); forward(!on && (busy || !steps[at].end)); }
-// Fast forward: while the page talks or plays, >> is in the place of Next. A tap, at any moment, stops the voice and runs at three times the speed, over as many pages as it takes, to the start
-// of the next sub-step (way.js). There the page begins as always (Boaz, issue 83).
-let rush = false, soon = 0;
-/** Shows it, or Next. It works after a moment only: who taps Next twice doesn't want it. */
-function forward(there) {
-  const f = $('fast'), was = !f.hidden; $('next').hidden = there; f.hidden = !there; f.className = rush ? 'on' : ''; f.setAttribute('aria-pressed', rush);
-  if (!there || !was) { clearTimeout(soon); f.disabled = true; if (there) soon = setTimeout(() => { f.disabled = false; }, rush ? 0 : 350); }
-}
+/** Next is on only when the page waits for the reader: the step is over, or they pressed Pause. >> is on always, but at the very end. */
+function turnOf(reader) { const n = $('next'), f = $('fast'), end = steps[at].end, on = reader && !end; n.disabled = !on; n.classList.toggle('calls', on && !paused); f.disabled = !busy && !!end; f.className = rush ? 'on' : ''; f.setAttribute('aria-pressed', rush); }
+// Fast forward: a tap on >>, at any moment, stops the voice and runs at three times the speed, over as many pages as it takes, to the start of the next sub-step (way.js).
+// There the page begins as always. Next and >> are two buttons, each always in its own place (Boaz, issue 83).
+let rush = false;
 function hurry(on) { rush = on; drawing.rate = on ? 3 : 1; }
 const runOn = () => go(at + 1, 0, !starts(parts, steps, at + 1));
-$('fast').onclick = () => { if (rush) return; if (!busy) { runOn(); return; } hurry(true); voice.stop(); forward(true); };      // not busy: the short rest before the next page comes by itself
+$('fast').onclick = () => { tapped = 0; if (!busy) { runOn(); return; } if (rush && !paused) return; hurry(true); voice.stop(); if (paused) { pauseIs('Pause'); free(); } turnOf(false); };
 function hold() { paused = true; holds++; gate = new Promise(r => { release = r; }); voice.stop(); pauseIs('Go on'); turnOf(true); }
 function free() { paused = false; release(); }
 
@@ -430,7 +425,7 @@ $('lostYes').onclick = () => {
 $('lostPhotos').onclick = () => $('restart').click();
 $('again').onclick = () => { halt(); parts = [first(parts[0].colours, wayNow())]; build(); go(0); $('where').textContent = T('Your cube must look like this, or press New cube.'); };
 $('restart').onclick = () => { halt(); photos = []; look(); screen('photos'); };
-document.onkeydown = e => { if ($('guide').hidden || e.target.closest('button,a')) return; const [on, off] = words.lang === 'he' ? ['ArrowLeft', 'ArrowRight'] : ['ArrowRight', 'ArrowLeft']; if (e.key === on) $($('next').hidden ? 'fast' : 'next').click(); if (e.key === off) $('back').click(); if (e.key === ' ') { e.preventDefault(); $('pause').click(); } };
+document.onkeydown = e => { if ($('guide').hidden || e.target.closest('button,a')) return; const [on, off] = words.lang === 'he' ? ['ArrowLeft', 'ArrowRight'] : ['ArrowRight', 'ArrowLeft']; if (e.key === on) $('next').click(); if (e.key === off) $('back').click(); if (e.key === ' ') { e.preventDefault(); $('pause').click(); } };
 addEventListener('resize', () => { if (!$('check').hidden) checked(); if (!$('guide').hidden && !busy) drawing.show(steps[at].after, steps[at].marks); });
 
 // the language: a button on the first screen, and one beside the speaker while guiding (the step is said again), for the page and its voice. For everyone since 2026-12-25 (Boaz)

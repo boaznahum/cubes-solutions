@@ -1,4 +1,4 @@
-// Fast forward (Boaz, issue 83): while the page talks or plays, >> is in the place of Next. A tap at any moment runs silent and fast to the start of the next sub-step, and the page there begins as always.
+// Fast forward (Boaz, issue 83): a button of its own beside Next. A tap at any moment, also on a page that waits, runs silent and fast to the start of the next sub-step, and the page there begins as always.
 //   NODE_PATH=$(npm root -g) node test/fast.cjs [OUTDIR]      OUTDIR: for pictures      (each moment and each page: comments.cjs 83)
 const path = require('path'), { devices } = require('playwright'), { open, ready, next } = require('./site.cjs'), out = process.argv[2];
 (async () => {
@@ -17,16 +17,18 @@ const path = require('path'), { devices } = require('playwright'), { open, ready
     ok(to > from && (out || ms < 1200 + turns * 700), `${way}: from page ${from} to ${to} in ${ms} ms`); ok(!p.errors.length, `${way}: no errors ${p.errors}`);
   }));
   // Next twice quickly: only one page on. Pause in the run, "Go on"; Back
-  const p = await row('beginner'); await p.waitForTimeout(500); await p.click('#pause'); ok(await p.locator('#next').isVisible() && !(await p.locator('#fast').isVisible()), 'Pause: Next is back in its place'); const was = await at(p);
-  await p.evaluate(() => { const b = document.elementFromPoint(...(r => [r.x + r.width / 2, r.y + r.height / 2])(document.getElementById('next').getBoundingClientRect())); b.click(); document.getElementById('fast').click(); }); await p.waitForTimeout(150); ok(await at(p) === was + 1 && !(await fast(p)), 'Next tapped twice: one page on, not fast');
+  const p = await row('beginner'); await p.waitForTimeout(500); await p.click('#pause'); ok(await p.locator('#next').isEnabled() && await p.locator('#fast').isEnabled(), 'Pause: Next is on, and >> too'); const was = await at(p);
+  await p.evaluate(() => { const b = document.elementFromPoint(...(r => [r.x + r.width / 2, r.y + r.height / 2])(document.getElementById('next').getBoundingClientRect())); b.click(); b.click(); }); await p.waitForTimeout(150); ok(await at(p) === was + 1 && !(await fast(p)), 'Next tapped twice: one page on, not fast');
   await p.click('#back'); await p.waitForTimeout(100); await tap(p); await p.waitForTimeout(300); await p.click('#pause'); await p.waitForTimeout(900); const held = await at(p), still = await p.evaluate(() => document.getElementById('cube').toDataURL()); await p.waitForTimeout(900); ok(await at(p) === held && await p.locator('#next').isVisible() && still === await p.evaluate(() => document.getElementById('cube').toDataURL()), 'Pause stops the run');
   await p.click('#pause'); await p.waitForTimeout(60); ok(await fast(p), '"Go on": it runs on'); await p.waitForFunction(() => document.getElementById('fast').className !== 'on', null, { timeout: 30000 }); const end = await at(p); ok(end > held, `to the next sub-step, page ${end}`);
   await p.click('#back'); await p.waitForTimeout(100); ok(await at(p) === end - 1 && !(await fast(p)), 'Back: one page back, at the normal speed'); ok(!p.errors.length, `no errors ${p.errors}`);
+  await p.waitForTimeout(100); await p.click('#pause'); await p.waitForTimeout(100); await tap(p); await p.waitForTimeout(60); ok((await fast(p) || await at(p) === end) && /^Pause/.test(await p.getAttribute('#pause', 'aria-label')), 'a tap on >> while it is paused: it runs'); await p.waitForFunction(() => document.getElementById('fast').className !== 'on', null, { timeout: 30000 });
+  await p.waitForFunction(() => !document.getElementById('next').disabled, null, { timeout: 60000 }); const here = await at(p); await tap(p); await p.waitForTimeout(200); ok(await at(p) > here, 'a tap on >> on a page that waits');
   // from the start of the last step, one tap after the other, to the solved cube
   await Promise.all(['beginner', 'advanced'].map(async way => {
     const q = await site.page('', look); await ready(q, 5); if (way === 'advanced') await q.click('[data-way=advanced]'); for (let k = 0; k < 9 && !(await q.evaluate(() => /6 of 6/.test(document.getElementById('where').textContent))); k++) { await q.click('#skip'); await q.waitForTimeout(100); }
     const stops = []; for (let k = 0; k < 20 && !(await q.evaluate(() => document.getElementById('title').textContent === 'Solved!')); k++) { await tap(q); await q.waitForTimeout(80); await q.waitForFunction(() => document.getElementById('fast').className !== 'on', null, { polling: 20, timeout: 30000 }); stops.push(await at(q)); }
-    ok(stops.length > 1 && stops.every((n, i) => !i || n > stops[i - 1]), `${way}, the last step: it stops at pages ${stops.join(', ')}, the last one is "Solved!"`); await tap(q); await q.waitForFunction(() => document.getElementById('fast').hidden, null, { timeout: 15000 }); ok(await q.locator('#next').isDisabled() && !q.errors.length, `${way}: a tap there too, and then nothing more comes ${q.errors}`);
+    ok(stops.length > 1 && stops.every((n, i) => !i || n > stops[i - 1]), `${way}, the last step: it stops at pages ${stops.join(', ')}, the last one is "Solved!"`); await tap(q); await q.waitForFunction(() => document.getElementById('fast').disabled, null, { timeout: 15000 }); ok(await q.locator('#next').isDisabled() && !q.errors.length, `${way}: a tap there too, and then nothing more comes ${q.errors}`);
   }));
   await site.close(); process.exit(bad ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(2); });

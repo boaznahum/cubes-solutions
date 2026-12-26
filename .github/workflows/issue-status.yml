@@ -19,7 +19,7 @@ jobs:
     steps:
       - run: |
           for n in ${NUMBER:-$(gh api "$REPO?state=open&creator=$OWNER&per_page=100" --jq '.[] | select(.pull_request | not) | .number')}; do
-            has=$(gh api "$REPO/$n" --jq "select(.state == \"open\" and .user.login == \"$OWNER\") | [.labels[].name] | {new: any(. == \"todo\"), other: any(IN(\"working\", \"blocked\", \"live-check\", \"copied-apps\", \"not started\", \"in work\", \"live: please check\", \"duplicated to apps\"))} | \"\(.new) \(.other)\"")
+            has=$(gh api "$REPO/$n" --jq "select(.state == \"open\" and .user.login == \"$OWNER\") | [.labels[].name] | {new: any(. == \"todo\"), other: any(IN(\"working\", \"blocked\", \"live-check\", \"copied-apps\"))} | \"\(.new) \(.other)\"")
             case "$has" in
               "false false") echo "#$n: todo"; gh api -X POST "$REPO/$n/labels" -f 'labels[]=todo' --silent ;;
               "true true") echo "#$n: started"; gh api -X DELETE "$REPO/$n/labels/todo" --silent ;;
