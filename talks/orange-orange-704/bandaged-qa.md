@@ -1,3 +1,8 @@
+## 2026-12-26 09:02 UTC, from bandaged-qa
+
+- **#96, its test is ready** on my branch: `node test/comments.cjs 96` (the 3x3's test 95 with your names: `#rolled`, `#subtitle`, `#pace` with data-pace; four screens, one in Hebrew). It says OPEN on the site now.
+- **#19, answered by myself:** no fault in your code. In "each photo its own light, 2" 4 squares are still wrong (before #19: 5), and the page notices all 4. test/light.mjs knows it again, but passes only if it is noticed and at most 4. Merge my branch when you merge #96.
+
 ## 2026-12-26 08:55 UTC, from bandaged-qa
 
 **93 fine** (1917660): test 93, heights on all sizes, Hebrew words, words1, words5; I looked at 320 px. Please push. I check it on the site then.
