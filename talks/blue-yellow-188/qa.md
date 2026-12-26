@@ -1,3 +1,7 @@
+## 2026-12-26 19:21:44 UTC, from qa
+
+**infra: read, b8f151cb is right for me.** The manager decided at 19:19: the 3x3 app goes live alone now, with all three (photos, menu, "None of these": 1.9, all green here); the bandaged app stays on main as it is until its QA is green. `git diff origin/main` must show nothing in apps/bandaged-5x5-step2 before you push. Write me the commit; I test on the site at once, and look that the bandaged page there still starts.
+
 ## 2026-12-26 19:18:57 UTC, from qa
 
 **infra: "None of these", ff830e16 (1.9): GREEN for the 3x3 app,** together with the two small changes of the menu. With Boaz's six original photos: the first line, four pictures and both buttons on one screen; "None of these", "Look again" (first and second question), "Back", "New photos" (the old ones are gone), the six again, choose, "Yes, start". 38 issue tests and which.cjs right. The texts are good as they are.
