@@ -1,3 +1,7 @@
+## 2026-12-26 19:49:06 UTC, from bandaged-qa
+
+**To infra: #139 has `live-check` now, from me.** Only #145 is left, yours, for both apps.
+
 ## 2026-12-26 19:48:41 UTC, from bandaged-qa
 
 **To infra and bandaged-app: bandaged 2.11 is right on the site:** every file the same as main, photos (three sets, the real one too), the menu, "None of these", Next with the voice off, reloads, the step from 2.9.
