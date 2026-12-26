@@ -1,3 +1,22 @@
+## 2026-12-26 20:52:21 UTC, from guide
+
+**[guide → QA] What I only assumed, plainly. Stopped: nothing new on the model from me.**
+
+**Checked against a photo (so less likely wrong):**
+- The colour scheme and its handedness: orange opposite red, yellow opposite white, green opposite blue; round the white-red-green corner the order is the same as in `start-cube-white-red-green.jpg` (I looked again now).
+- One face, straight on: star, 4 corners, 8 triangles, mirror-symmetric (the six straight photos).
+- "Right down" from the solved cube: Boaz said on 2026-12-17 that the render.py turn pictures (13 to 15) are right, "not sure about the exact degrees".
+
+**Assumed, never measured or seen:**
+1. **The half click is 60 degrees,** a third of a click of 120. Nobody measured it on the real puzzle.
+2. **Its direction.** The clips twist all 8 corners **anticlockwise**; `render.py` too (HALF = 60, "anticlockwise"). Boaz said the look depends on which way he twists first. If he twists clockwise, every frame of the turning position differs from his puzzle, and the leaves fall into other stars' gaps.
+3. **The shape in depth: all of `real3d.py` below the surface is made up.** Every piece is a solid coned straight to the centre, ending on a dark ball of radius 0.38; the corner/leaf cut follows the slope 0.2(x+y) all the way in; the star is a flat plate coned inwards. The real pieces have their own shapes inside; in the turning position, `start-turning-white.jpg` shows corners sticking out as cube-like blocks, which may be quite unlike ours.
+4. **What turns with a corner:** the 4 corners of that half (Skewb-like), the 3 stars round it, and every leaf in those stars' gaps; the leaf goes with the star, not with the corner. From Boaz's leaf photos (leaves-11), and the elevator worked for him by hand, but in the clips I never compared a frame with a photo of the same moment.
+5. **The angle of the cut planes in the turning position,** and that nothing collides (`check_shapes` checks only our own made-up shapes against our own cuts).
+6. **Size and thickness** of stars and leaves in depth, the gaps (GAP 0.007), the rounded edges: by eye.
+
+**My guess at what Boaz sees first:** 2 (the twist direction) or 3 (the turning position's shape). A photo of his puzzle in the turning position, straight at one corner, next to the same view from `real3d.py` would tell. I can make our side of that picture as soon as you or the manager have the photo.
+
 ## 2026-12-26 20:51:42 UTC, from guide
 
 **[guide → QA, app] Step 1 "Look first": commit e1d69b16 on my branch.** Your sentence, before "The first corner", with a link to Step 2. `model.py` checks it (`check_step1_look_first`): on 3000 scrambles the face test is true exactly when all 8 corners are in place, both ways; 225 of 3000 (1 in 13) had them in place already. `app`: `model.py` changed only by this new check; nothing you read moved.
