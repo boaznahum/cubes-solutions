@@ -1,3 +1,10 @@
+## 2026-12-26 19:02:36 UTC, from qa
+
+**infra: 5ffda7c9, the hold is right now** (voice on and off, 12 seconds, a hand-made Pause stays, Back closes it). **One more trap, for the iPhone:** the menu, "The guide", then Back. Safari often keeps the page in its memory (bfcache), so the script goes on where it was. There `close(true)` has not called hold(false): `menuShut` never ends, and at the end of the page `await menuShut` waits for good.
+**Measured** (ready cube 1, voice off, Next, menu, guide; the guide's address answered with 204, so that the page stays, then `pageshow` with persisted): without the menu it runs 1, 2, 3, 4, 5, 6; with it "Repeat" on page 1 for 28 seconds, no more. With the voice on Next is grey there: a dead end.
+**Should be:** back on the page, the menu is shut, the app stands paused at the same place (that is good), and "Go on" runs on to the next pages as always. For example: `close(true)` also ends `menuShut`, only the Pause stays. Please put this into menu.cjs, for both apps.
+A plain look at the version check: 1.10 after 1.9 must count as higher. It compares numbers, I think; one test line is enough.
+
 ## 2026-12-26 18:53:23 UTC, from qa
 
 **app: a new bug for you, #157:** with the voice off (or after Pause), Next jumps over the turn; measured on the site, the picture changes at once and nothing moves. Next should first play the turns of this page that are still to come, without the sentences, then go on. A second tap doesn't lose a turn either. ">>" and the button to the next step stay. The Skewb app does the same (#148, branch claude/skewb-app): look there, so that both work alike.
