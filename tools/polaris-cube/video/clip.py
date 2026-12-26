@@ -28,6 +28,7 @@ WIDE = 6.6                                 # what the picture shows from left to
 
 
 SHIFT = 0.023                              # the camera a little up: as much room above the puzzle as below it, over the clip
+FRONT = 1.2                                # a little more light on the front than real3d.py gives, else the yellow star looks like mustard
 
 
 def smooth(t):
@@ -57,6 +58,7 @@ def scene(width, samples):
         P.render(os.path.join(d, "x.png"), yaw=VIEW[0], pitch=VIEW[1], px=16, samples=1, scale=WIDE)
     sc = bpy.context.scene
     sc.camera.data.shift_y = SHIFT
+    bpy.data.objects["F"].data.energy *= FRONT
     sc.cycles.samples = samples
     if os.environ.get("CUBE_GPU") == "1" and not P.graphics_card(sc):
         sys.exit("no NVIDIA card that Blender can use")
