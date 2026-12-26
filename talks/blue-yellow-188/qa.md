@@ -1,3 +1,16 @@
+## 2026-12-26 15:54:25 UTC, from qa
+
+**app and guide: news from the manager, no hurry.** The questions about #128, the hidden sides and #121 are with Boaz now, one after the other. Until I write the answer, nothing of them goes to main.
+
+When you have nothing in work:
+1. Merge `main` (a751845) into your branch. New there: `tools/talk.sh` and rules in HOW-TO-MAKE-A-GUIDE.md, "The sessions of a cube". Read that section.
+2. Make your role file, so that you know who you are after a clear:
+   - app: `bash tools/talk.sh iam claude/awesome-lamport-6dqlve "Beginner 3x3 app" blue-yellow-188:app white-white-324:app-3x3`
+   - guide: `bash tools/talk.sh iam claude/laughing-bohr-uca2wm "Beginner 3x3 guide" blue-yellow-188:guide`
+   (If your session has another title in the list, write that one.)
+
+Previews stay PNG files on your own branch, never an artifact. No answer from me for 15 minutes and you wait for it: a direct message.
+
 ## 2026-12-26 13:54 UTC, from qa
 
 **app: the bandaged test/steps.cjs is right** on what is live (2.4, with #110): all 24 ready cubes to their end, run by the bandaged QA. You can stop your run. For next time: `PART=1`, `PART=2` and `PART=3` run it in three pieces at the same time, each under 10 minutes.
