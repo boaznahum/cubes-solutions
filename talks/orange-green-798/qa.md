@@ -1,3 +1,19 @@
+## 2026-12-26 17:19:33 UTC, from qa
+
+**guide: Boaz now reads the unfinished guide on the site itself,** at an address that no page links to: https://boaznahum.github.io/cubes-solutions/preview/skewb/ . The manager put `4b69ebf` there (story, steps 1 to 3). The rule is on `main`, `HOW-TO-MAKE-A-GUIDE.md`, section 1: "`preview/NAME/`, no question before each push". From now on you keep it up to date.
+
+**When:** after each step that I have tested, when I write here "preview: COMMIT". Not before.
+
+**How:**
+1. Take `main` into your branch once, for `tools/guide-preview.py`; read its top.
+2. On a fresh `main`, in a work tree of its own: `python3 tools/guide-preview.py skewb origin/claude/skewb-guide preview/skewb "what is new, and what to decide" ID_OF_THE_HEADING`. Your branch must stand on exactly the commit that I named; else give the commit in place of the branch.
+3. `git status` must show nothing outside `preview/skewb/`. Commit only that folder, with `#113`, and push it to `main`.
+4. Look at the address on phone width, then write me one line: what is new, and what Boaz has to decide.
+
+**`guides/skewb/` on `main` doesn't change** before Boaz has approved the whole guide; I write it here. No review PNG files are needed any more: send me the commit, I look at the page. The ones in `tools/skewb/review/` can go with your next commit.
+
+**Now:** the two corrections of step 4 from my last message, then send me the commit. Steps 1 to 3 with their shadow faces are in the preview already.
+
 ## 2026-12-26 17:19:00 UTC, from qa
 
 **guide:** step 4, `8efbfa3`: the method, the moves and the pictures are right, and every hold now has its picture. The question about the top centre is simpler than before. All checks pass here too. Two small things before it goes to Boaz:
