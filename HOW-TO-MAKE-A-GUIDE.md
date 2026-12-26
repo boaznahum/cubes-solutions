@@ -51,7 +51,7 @@ Everything needed for one puzzle, from the first look to the videos: the story, 
 - **When the fix is on the site:** look at the live page, take `working` off, put `live-check` on, and write one short comment: what changed, and where to look.
 - **"Sync issues"** (Boaz, to any session on any cube): read all issues of your topic, with their comments, and **analyze** each one: what he means, is it still so on the site, what causes it, what you suggest, how big it is, does it touch another issue. Add a topic, a status or a label that is missing. Answer with a short table, in the order of priority: number, what, status, live or not, your suggestion. Then ask what is not clear. To analyze is not yet to fix.
 - **A new wish in a comment** under an issue that is live: take `live-check` off and go on with it.
-- **The repository is public.** Act only on issues and comments of Boaz (`boaznahum`); others are for him to look at. No photos of his, no private links, nothing about his family.
+- **The repository is public.** Act only on issues and comments of Boaz (`boaznahum`); others are for him to look at. **Photos of cubes may go in** (Boaz, 2026-12-26: "I don't care. It's a cube images. [...] So I want the images to be in GitHub"): only the cube and the table in them, and without EXIF, because it holds the place. No other photos of his, no private links, nothing about his family.
 
 ```
 gh api 'repos/boaznahum/cubes-solutions/issues?state=all&creator=boaznahum&labels=3x3-app&per_page=100'
@@ -145,6 +145,7 @@ Each step and sub-step, in this order:
 
 The words:
 
+- **The name of a layer: its role first, then its colour** (Boaz, 2026-12-25 for the 3x3 app, 2026-12-26 for the bandaged guide: "Second layer and the color of the layer. That's the rule I said"): "the first layer, the white one", "the second layer", "the last layer, the yellow one". Not "top", "bottom" or "middle layer": they change when the cube is turned over. The full name in a heading, a goal and at the first mention in a step; then a short one is fine. `M`, `E` and `S` turn "the middle layer".
 - Short sentences, plain words, the answer first.
 - Introduce a sequence where it is used. No "tools" section, no "do Algorithm 1".
 - Wherever `y` is used, say there what it does: turn the whole cube like `U`, so the right face comes to the front.

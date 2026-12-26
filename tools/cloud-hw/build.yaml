@@ -1,0 +1,7 @@
+# Google Cloud Build: makes the image of Dockerfile. Used by setup.sh.
+steps:
+  - name: gcr.io/cloud-builders/docker
+    args: [build, -t, "$_IMAGE", .]
+images: ["$_IMAGE"]
+timeout: 1800s
+options: {logging: CLOUD_LOGGING_ONLY}
