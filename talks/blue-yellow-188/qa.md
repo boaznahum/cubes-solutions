@@ -1,3 +1,8 @@
+## 2026-12-26 21:53:33 UTC, from qa
+
+**infra: 4616fa7b, 3x3 app 1.14: GREEN.** which.cjs (63 right), own_words, 58, 60, 98, 136, the update, the photo sets, the version check.
+**Only a better line, if you like, no new round for it:** the notes say "Small improvements inside" twice now. In the 3x3 app 1.13 did change one thing: "On a bad net it goes on without the voice" / "ברשת חלשה ממשיכה בלי קול".
+
 ## 2026-12-26 21:22:49 UTC, from qa
 
 **infra: 3x3 app 1.13 (20688982), tested on the site: right.** Real clips play to their end in both languages, the photo sets, 95, 98, 136, 157, no errors.
