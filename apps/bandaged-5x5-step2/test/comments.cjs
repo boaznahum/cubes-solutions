@@ -389,6 +389,20 @@ const TESTS = {
       return { bad: [...new Set(bad)], second, all: said.size }; });
     return [!bad.length && second > 0, bad.length ? `${bad.length} sentences with the wrong name: ${bad.slice(0, 6).join(' / ')}` : `${all} texts, "second layer" in ${second} of them, in both languages`];
   } },
+  158: { says: 'voice off, a tap on Next must not hide the turn', test: async ({ page }) => {      // a reader who taps Next before the turn has come sees the cube jump from picture to picture (Boaz saw it in the Skewb app)
+    const run = async wait => {
+      const p = await page('', { ...devices['iPhone 13'], deviceScaleFactor: 1 }, 1); await ready(p, 5); await p.click('#sound');
+      await p.evaluate(async () => { const { Drawing } = await import(new URL('src/draw.js', location.href).href), show = Drawing.prototype.show; window.turns = []; let still = true;
+        Drawing.prototype.show = function (c, m, t, ...more) { if (t && t.angle) { if (still || !turns.length) turns.push(0); still = false; turns[turns.length - 1]++; } else still = true; return show.call(this, c, m, t, ...more); }; });
+      const step = () => p.evaluate(() => JSON.parse(localStorage['bandaged-step2']).at);
+      const need = await p.evaluate(async () => { const at = f => new URL('src/' + f, location.href).href, [{ readPage }, { script }, { ready }] = await Promise.all(['page.js', 'guide.js', 'bank.js'].map(f => import(at(f)))), { cases } = readPage(await (await fetch('../../guides/bandaged-5x5/index.html')).text()); return script(ready((await (await fetch('cubes.json')).json())[5]), cases, 'learn').map(s => s.turn.length); });
+      let hidden = 0, all = 0, pages = 0; const t0 = Date.now();
+      while (pages < 40 && all < 10 && Date.now() - t0 < 60000) { const i = await step(); await p.evaluate(() => { turns.length = 0; }); await p.waitForTimeout(wait); if (await step() !== i) continue; await p.click('#next'); for (let k = 0; k < 60 && await step() === i; k++) await p.waitForTimeout(100); pages++; const seen = await p.evaluate(() => turns.filter(n => n > 3).length); if (need[i]) { all += need[i]; hidden += Math.max(0, need[i] - seen); } }
+      return [hidden, all, pages, p.errors.length];
+    };
+    const got = await Promise.all([run(250), run(900)]);
+    return [got.every(([hidden, all,, e]) => !hidden && all > 3 && !e), got.map(([hidden, all, pages], i) => `Next ${[.25, .9][i]} s after a page begins: ${hidden} of ${all} turns not seen on ${pages} pages`).join('; ')];
+  } },
   144: { says: "a layer's role first, then its colour", test: async ({ page }) => {      // "the first layer, the yellow one" (Boaz, #1, #123): in all sentences and titles, and in the page's own messages; both languages. A place ("the top two layers", what Uw turns) is no name
     const p = await page('', undefined, 1), { bad, good, all } = await p.evaluate(async () => {
       const base = location.href.split(/[?#]/)[0], load = f => import(new URL('src/' + f, base).href), { ready } = await load('bank.js'), { script, SAY } = await load('guide.js'), { readPage, readLater } = await load('page.js'), text = async f => (await fetch('../../guides/' + f)).text(), html = await text('bandaged-5x5/index.html'), later = readLater(html, JSON.parse(await text('bandaged-5x5/algs.json')), await text('beginner-3x3/index.html')), { cases } = readPage(html), bank = await (await fetch('cubes.json')).json(), { hebrew } = await load('words.js');
