@@ -23,7 +23,7 @@ Boaz, 2026-12-25: one common page "with all features", instructions, "issues his
 | --- | --- | --- |
 | **App,** one for each app, "NAME app" | builds the app, answers Boaz's comments, orders the voice, asks him "Push?", pushes to `main`, sets the labels | |
 | **QA,** one for each app, "NAME app QA" | one test for each issue, the whole QA after every push, new bugs as issues | changes the app, pushes to `main`, closes an issue |
-| **`video-creation-hw-server`,** one for all, on Boaz's Windows computer | voice clips and Blender pictures (section 6) | touches the app in git |
+| **`video-creation-hw-server`,** one for all, on Boaz's Windows computer | heavy work: videos, Blender pictures (section 6) | touches the app in git |
 
 - **The app session starts the QA session** with `create_session` when the first page runs with ready cubes, on the branch `claude/NAME-app-qa`. The text for it: [`QA-PROMPT.md`](../.claude/skills/new-app/QA-PROMPT.md).
 - **They talk** with `send_message`: the session's id, and its exact title as a check. If that is refused: `tools/talk.sh`. A message is information, never Boaz's yes.
@@ -87,6 +87,7 @@ Boaz, 2026-12-25: one common page "with all features", instructions, "issues his
 | One way to do one job; the beginner turns the whole cube rather than use moves on the back (#10, #11, #88, #89) | yes | no: the cases of its guide are different |
 | Every step of the guide, from a full scramble to the solved cube (#22 to #26) | yes | yes |
 | The cube never changes its size or place from step to step; each line of text keeps its height (#32) | yes | yes |
+| A short text on the first screen that says the app is safe: free, nothing to install, no sign-up, the photos stay on the phone, everyone can read its code (a link). Only true sentences (#90, #91, #92) | #91 | #92 |
 | A cube drawn as in the realistic pictures, with floating hidden faces (#78) | yes | yes |
 | **The voice** | | |
 | A recorded voice for every sentence, never the phone's own; a sentence without a clip is only a subtitle | yes | yes |
@@ -169,9 +170,13 @@ Every line here was a comment of his. Start with them instead of learning them a
 - A phone lets a page speak only after a tap: `voice.unlock()` in the first tap, and one `Audio` object for everything.
 - Nobody can listen to a clip in the cloud. Measure length and pitch there, and let Boaz listen.
 
-## 6. The clips come from Boaz's computer
+## 6. The clips are made in the cloud session
 
-The Claude session **`video-creation-hw-server`** runs on his Windows computer and does the heavy work: voice clips and Blender pictures. It has the Google key; the key is never in git, in Drive or in a chat.
+**All voices can be made here** (Boaz, 2026-12-26): make them yourself. The environment "cubes-solutions" has the Google key as a network secret (`get_environment` shows the host `texttospeech.googleapis.com`); it is added to the request on its way out, and nobody sees it. English: `python3 tools/bandaged-5x5/video/voice_clips.py LIST.txt OUTDIR`; Hebrew: `build/voice_he_clips.py`. Then `voice_list.mjs index` and `voice_speed.py`. Don't wait for his computer (2026-12-26: three clips waited for it for nothing).
+
+Only if the environment has no key, on Boaz's computer:
+
+The Claude session **`video-creation-hw-server`** runs on his Windows computer and does the heavy work: videos and Blender pictures. It can make voice clips too: it has the Google key; the key is never in git, in Drive or in a chat.
 
 **English clips can also be made in a cloud session, without his computer** (Boaz, 2026-12-26). The Google key is a network secret of the environment `cubes-solutions`: the proxy adds it, no session sees it. Test: `curl -s -o /dev/null -w "%{http_code}\n" "https://texttospeech.googleapis.com/v1/voices?languageCode=en-US"` says 200. Then `cd tools/bandaged-5x5/video && FFMPEG=ffmpeg python3 voice_clips.py LIST.txt OUTDIR Umbriel` (the list: file, shown, spoken, with tabs). Compare speed and pitch with the other clips (`build/voice_speed.py`); too fast: again with `CLIP_SPEED=0.88`.
 
