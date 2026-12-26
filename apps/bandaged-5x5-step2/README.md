@@ -17,6 +17,7 @@ A web page: six photos of the cube in, then it guides through the steps of the g
 | `src/guide.js` | the steps and every sentence, for "Step by step" and "Advanced" |
 | `src/guide34.js` | the same for steps 3 and 4. A case is explained move by move the first time, then its moves flow |
 | `src/render.js` | the realistic cube, drawn live with WebGL: measures and colours as in the realistic pictures of the guide; `draw.js` calls it (pictures: `node test/drawn_shots.cjs OUT.png`) |
+| `src/plain.js` | the same cube, flat: only for a phone without WebGL (picture: `node test/drawn_shots.cjs OUT.png plain`) |
 | `src/guide5.js`, `src/he5.js` | step 5, and its Hebrew. `pale`: the squares that don't matter now are drawn pale (`isPale`, used by `draw.js`) |
 | `src/guide6.js`, `src/he6.js` | step 6, and its Hebrew; `pale6`: the pale squares of 6a and 6b |
 | `src/mine.js` | "My cubes": what is kept in the browser. Every cube from photos or with a name stays in the list; of the other ready ones the last five |

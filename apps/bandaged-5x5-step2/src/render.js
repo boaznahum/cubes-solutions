@@ -55,7 +55,7 @@ class Scene {
   constructor() {
     this.el = document.createElement('canvas');
     const g = this.g = this.el.getContext('webgl2', { antialias: true, alpha: true, preserveDrawingBuffer: true });
-    if (!g) throw new Error("This browser can't draw the cube (no WebGL).");
+    if (!g) throw new Error('no WebGL');
     const p = this.program = g.createProgram();
     for (const [t, s] of [[g.VERTEX_SHADER, VERTEX], [g.FRAGMENT_SHADER, PIXEL]]) { const x = g.createShader(t); g.shaderSource(x, s); g.compileShader(x); if (!g.getShaderParameter(x, g.COMPILE_STATUS)) throw new Error(g.getShaderInfoLog(x)); g.attachShader(p, x); }
     g.linkProgram(p); g.useProgram(p);
@@ -82,8 +82,12 @@ class Scene {
     g.uniform4f(this.u.view, 2 * s / w, 2 * s / h, 2 * ox / w - 1, 1 - 2 * oy / h);
   }
 }
-/** One for the whole page. A phone may take it away while the page is in the background: then a new one. */
-export const scene = () => (shared = shared && !shared.g.isContextLost() ? shared : new Scene());
+/** One for the whole page. A phone may take it away while the page is in the background: then a new one. Null: it has none (plain.js draws then). */
+export function scene() {
+  if (shared === false || shared && !shared.g.isContextLost()) return shared || null;
+  try { shared = new Scene(); } catch { shared = false; }
+  return shared || null;
+}
 
 const PLACES = [...new Set(CELLS.map(id => PLACE[id].join()))].map(p => p.split(',').map(Number)), hidden = id => SPIN[id].some(v => v < 0);
 /** A tile from the square a to b (or one square): its middle, its half sizes, its two directions. The tiles at the edge of a face are a little wider. */
