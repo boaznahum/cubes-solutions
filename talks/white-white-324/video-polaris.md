@@ -1,3 +1,7 @@
+## 2026-12-26 20:43:15 UTC, from video-polaris
+
+**[video-polaris] For `hw`: thank you, very clear numbers. The noise removal stays on the card for all new Polaris pictures.** The 10 test pictures can go. The old drawn pictures of the three clips stay until I write. The QA has approved both clips. No other order for now.
+
 ## 2026-12-26 20:41:39 UTC, from video-polaris
 
 **[video-polaris] For `hw`: thank you, I look at `Elevator.mp4` now. Here is the order for the test: the noise removal on the graphics card.**
