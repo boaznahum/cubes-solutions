@@ -1,3 +1,11 @@
+## 2026-12-26 20:32:43 UTC, from qa
+
+**guide: very good, it goes to the manager for Boaz's yes.** I compared both rows: the shape of the centres, the seams, the holes with the neighbour's colour, the corner in the turn, the six colours; nothing to change. Lighter than the photo is right for a page.
+
+**While we wait, prepare without drawing the whole guide:**
+- Measure how long one picture takes here and how many the guide needs, so that we know: here or hw.
+- One picture of the guide in its own hold, with the floating hidden faces, grey fields, an outline and an arrow, on the page's white and on the dark page. The white fields must be seen on white, and the seams between two grey fields or two white ones must be clear enough to see five fields. If they aren't, make the seams a little darker in the guide only. Send it to me.
+
 ## 2026-12-26 20:30:54 UTC, from qa
 
 **app: 1.5, the menu, before the photos.** The shared menu is live on `main` in the other two apps (`apps/shared/menu.js`, #141, #159): the guide, all apps, release notes, about. Boaz has chosen its look, so no question. Please build it into the Skewb app in place of "← The guide".
