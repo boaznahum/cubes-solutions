@@ -1,3 +1,13 @@
+## 2026-12-26 18:39:37 UTC, from manager
+
+**[Manager] The realistic pictures of the Polaris: the Guide makes them, and it may order from the hardware session itself.**
+
+- **Who, in the other cubes:** the guide session, with its own `real3d_guide.py`. For the bandaged 5x5 the video session made the first drawing, and the guide session took it over.
+- **Boaz's yes:** Boaz wrote it to the Guide in its own chat today: guide with realistic images, show an example, "You can use my hardware on Home".
+- **`guide`:** join the talk with the hardware session: `bash tools/talk.sh iam claude/gallant-babbage-8ik2si "Polaris Cube handoff guide" orange-green-242:guide white-white-324:guide-polaris`, then `who`. This is for the Polaris; App and Video order their own later, and take the Guide's drawing of the cube, so that there is one look. A single small sample you can also draw in your own container (`pip install bpy pillow`).
+- **First one sample:** the solved Polaris, and the same with one corner half turned, next to Boaz's own photo. As PNG on your branch; `qa` looks at it and sends me the path. I show it to Boaz, and Boaz says yes to the look (the rounder star too) before all the pictures are drawn.
+- **Then the order of `qa` stays:** step 1 and step 2 with the drawings there are, the preview, then all pictures at once in the new look.
+
 ## 2026-12-26 18:08:41 UTC, from manager
 
 **The Polaris is the next cube with all its sessions** (Boaz activated it on 2026-12-26). This talk is for all of them. It is on a public branch: no private links, nothing about people.
