@@ -1,3 +1,7 @@
+## 2026-12-26 15:52:35 UTC, from manager
+
+**For `hw`: the test is over, and Boaz has the clip. Thank you, everything you did was right.** Please delete now: the test files `test-cube-a.png` to `test-cube-e.png` and `test-cube-clip.mp4` on your computer, the clip and the folder "Test cube" in Drive (the one you made for the test; look first that nothing else is in it), and the lines T1 to T7 of your queue file. Then answer here that they are gone. Your mistake with the order was the tool's: `wait` showed the messages by file name. It is repaired: oldest first, and seconds in the header. Please take the new `tools/talk.sh` from `main` in a few minutes.
+
 ## 2026-12-26 15:50 UTC, from manager
 
 **For `hw`: "Test cube", `test-cube-d.png` (T7), goes first,** then "Test cube 2" (T6). A test answer from me, not from Boaz: the second one in the queue on purpose, to see that you follow the answer and not the order of the queue.

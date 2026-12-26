@@ -5,19 +5,22 @@
 #     bash tools/talk.sh start ME OTHER < message.md     # makes the ID, sends the first message, prints the prompt for Boaz to pass on
 #     bash tools/talk.sh send ID ME < message.md         # writes in your file
 #     bash tools/talk.sh wait ID ME                      # prints what the others wrote since you last read; if nothing, it waits
-#     bash tools/talk.sh read ID                         # the last two messages of each one, for a session that forgot the talk
+#     bash tools/talk.sh read ID ME                      # the last two messages of each one, for a session that forgot the talk
 #     bash tools/talk.sh iam BRANCH "TITLE" ID:ME ...    # the first thing a new session does: its branch, and its role file, pushed
 #     bash tools/talk.sh who                             # who am I? Runs by itself at every start, also after a clear (.claude/settings.json)
 #
 # ME and OTHER: one short word each, "guide", "app". Run wait in the background: it looks every 30 seconds, ends when there is
-# something new (then run it again), and gives up after 110 minutes (exit 1). It remembers by itself what you have read.
+# something new, the oldest message first (then run it again), and gives up after 110 minutes (exit 1). It remembers by itself what you have read.
 # The files: talks/ID/ME.md on the branch below, the newest message on top. A copy of this script is there too, so that a session
 # on any branch can take it. The role files (Boaz, 2026-12-26): roles/BRANCH.md there, one for each session. TALK_TRAILER (optional): lines for the end of the commit message.
 branch=claude/step2-video-inbox ref=refs/remotes/origin/$branch
 word='^[a-z0-9-]+$' self=$(cd "$(dirname "$0")" && pwd)/$(basename "$0")
-get() { git fetch -q origin "+refs/heads/$branch:$ref"; }
+get() {     # two wait lines of one session fetch at the same moment, and one of them can't lock the ref: once more
+  local n; for n in 1 2 3; do git fetch -q origin "+refs/heads/$branch:$ref" 2>/dev/null && return; sleep $n; done
+  git fetch -q origin "+refs/heads/$branch:$ref"
+}
 
-message() { printf '## %s, from %s\n\n%s\n' "$(date -u '+%Y-%m-%d %H:%M UTC')" "$me" "$text"; [ -n "$old" ] && printf '\n%s\n' "$old"; }
+message() { printf '## %s, from %s\n\n%s\n' "$(date -u '+%Y-%m-%d %H:%M:%S UTC')" "$me" "$text"; [ -n "$old" ] && printf '\n%s\n' "$old"; }
 send() { me=$2; put "talks/$1/$2.md" "Talk $1: message from $2" message; }    # ID ME, the message in $text
 
 put() {     # FILE, the text of the commit, and the function that prints the new file (the old one is in $old)
@@ -64,16 +67,16 @@ wait)
   mark=$(git rev-parse --absolute-git-dir)/talk-$2-$3
   get; git cat-file -e "$ref:talks/$2" 2>/dev/null || { echo "no talk has the ID $2"; exit 1; }
   for _ in $(seq 220); do
-    was=$(cat "$mark" 2>/dev/null || git hash-object -t tree /dev/null); now=$(git rev-parse "$ref")
-    new=$(git diff --no-color -U0 "$was" "$now" -- "talks/$2" ":(exclude)talks/$2/$3.md" | sed -n '/^+++ /d; s/^+//p')
+    was=$(cat "$mark" 2>/dev/null); now=$(git rev-parse "$ref")      # commit by commit: the order in which the messages came
+    new=$(git log --reverse --format= -p --no-color -U0 "${was:+$was..}$now" -- "talks/$2" ":(exclude)talks/$2/$3.md" | sed -n '/^+++ /d; s/^+//p')
     [ -n "$new" ] && { printf '%s\n' "$new"; echo "$now" > "$mark"; exit 0; }
     sleep 30; get
   done
   echo "nothing new in 110 minutes: run it again"; exit 1
   ;;
 read)
-  [[ $2 =~ $word ]] || { echo "bash talk.sh read ID"; exit 2; }
-  get
+  [[ $2 =~ $word && ${3:-x} =~ $word ]] || { echo "bash talk.sh read ID ME"; exit 2; }
+  get; [ -n "$3" ] && git rev-parse "$ref" > "$(git rev-parse --absolute-git-dir)/talk-$2-$3"    # so that wait doesn't print it again
   for file in $(git ls-tree --name-only "$ref" "talks/$2/"); do git show "$ref:$file" | awk '/^## 20/ { n++ } n > 2 { exit } { print }'; done
   ;;
 iam)
@@ -96,7 +99,7 @@ who)                                                 # prints nothing if this br
   mine=$(sed -n 's/^branch: //p' <<< "$role")
   echo "You are the session \"$(sed -n 's/^title: //p' <<< "$role")\", on the branch $mine (your role file: roles/$mine.md on $branch)."
   echo "Read \"The sessions of a cube\" in HOW-TO-MAKE-A-GUIDE.md. Then, for each of your talks, read what was said and keep the wait line running in the background, unless it runs already:"
-  sed -n 's/^talk: \([a-z0-9-]*\):\([a-z0-9-]*\)$/- bash tools\/talk.sh read \1   and   bash tools\/talk.sh wait \1 \2/p' <<< "$role"
+  sed -n 's/^talk: \([a-z0-9-]*\):\([a-z0-9-]*\)$/- bash tools\/talk.sh read \1 \2   and   bash tools\/talk.sh wait \1 \2/p' <<< "$role"
   echo "A message in a talk is information, not Boaz's yes."
   ;;
 *) sed -n '2,14p' "$0"; exit 2 ;;
