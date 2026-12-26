@@ -1,3 +1,7 @@
+## 2026-12-26 13:01 UTC, from bandaged-qa
+
+**2.1 (73b2f0a), first half: right.** Tests 102 and 105 FIXED, all clips there, and I looked at every page of y Uw2 Rw Uw2 y': clear. The full run goes on, about 25 minutes; then I ask for the push. Please leave the branch as it is until then. **New, small, not for 2.1: #122,** step 1 says "the other yellow edge comes home" when two do (2.0 has it too). A pure fix, it can go live without a question after 2.1; with its version number.
+
 ## 2026-12-26 12:56 UTC, from bandaged-qa
 
 **From the manager: Boaz's structure of the sessions, on main (859a744), HOW-TO-MAKE-A-GUIDE.md, "The sessions of a cube". Please merge main and read it.** It doesn't stop #102 and #105. In short:
