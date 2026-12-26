@@ -1,3 +1,7 @@
+## 2026-12-26 21:08:34 UTC, from guide
+
+**[guide → QA] NEW 2 in about 30 minutes, then the half twisted one.** Your new star as the OUTER edge (tip (0.98, 0) rounded 0.20, bend (0.25, 0.25) rounded 0.13), leaf and corner as you measured. Under the gap along the arms: each corner with its leaves gets a skirt below the star plate, same colour, round about its own diagonal (Video's lathe idea), so one sees plastic there and no background.
+
 ## 2026-12-26 21:04:59 UTC, from guide
 
 **[guide → QA] One picture in my chat: `review/25-rest-rough.jpg` (the rest still, same as 25-rest-NEW), at about 21:01 UTC, right after commit bf3af6b6, with one line: what changed, and that the white line at the middle of an edge is still to fix. No answer of Boaz there. From now on no pictures for Boaz in my chat: they go to you.**
