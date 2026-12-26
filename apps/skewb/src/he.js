@@ -2,7 +2,7 @@
 // Words as in the other apps: corner פינה, centre מרכז, face פאה, move מהלך. The reader is addressed in the plural. Vowel points for the voice come with stage 4.
 import { SAY } from './say.js';
 const M = { white: 'לבן', yellow: 'צהוב', blue: 'כחול', red: 'אדום', green: 'ירוק', orange: 'כתום' };
-const all = l => l.split(/, | and /).map(c => M[c]).join('-'), centre = c => `המרכז ה${M[c]}`;
+const all = l => l.split(/, | and /).map(c => M[c]).join('-'), row = l => l.replace(/\w+/g, w => M[w] || w).replace(/ and /, ' ו'), centre = c => `המרכז ה${M[c]}`;
 export const HE = {
   'This is your Skewb.': 'זה הסקיוב שלכם.',
   'This is the Skewb you chose.': 'זה הסקיוב שבחרתם.',
@@ -30,10 +30,10 @@ export const HE = {
   'Right down.': 'ימין למטה.', 'Right up.': 'ימין למעלה.', 'Left down.': 'שמאל למטה.', 'Left up.': 'שמאל למעלה.',
   [SAY.moves]: 'עכשיו עשו את המהלכים.', [SAY.same]: 'את המהלכים האלה אתם כבר מכירים.',
   [SAY.place]: 'המקום שלה למטה, מקדימה מימין: בתכלת.',
-  [SAY.left]: 'הפינה הגמורה עוברת למטה, לקדימה משמאל. המקום הריק הבא מגיע לקדימה מימין.',
+  [SAY.left]: 'הפינה הגמורה עוברת לפינה התחתונה הקדמית משמאל. המקום הריק הבא מגיע לקדמת הצד הימני.',
   [SAY.too]: 'גם הפינה שאחריה גמורה.',
   [SAY.bring.ULF]: 'היא למעלה, מקדימה משמאל: ימין למטה מביא אותה למקום שלה.', [SAY.bring.URB]: 'היא למעלה, מאחור מימין: ימין למעלה מביא אותה למקום שלה.',
-  [SAY.back]: 'היא למטה, מאחור משמאל. קודם היא צריכה לעלות למעלה.',
+  [SAY.back]: 'היא למטה, מאחור משמאל. קודם היא צריכה לעלות.',
   [SAY.there]: 'היא כבר במקום שלה.',
   [SAY.white.F]: 'הלבן פונה קדימה.', [SAY.white.R]: 'הלבן פונה ימינה.',
   [SAY.twist]: 'ארבעת המהלכים האלה מסובבים אותה, עד שהלבן פונה למטה.',
@@ -60,8 +60,8 @@ export const HE = {
 };
 const LIKE = [
   [/^Hold it with the (\w+) centre at the bottom and the (\w+) centre in front\.$/, (_, d, f) => `החזיקו אותו כש${centre(d)} למטה ו${centre(f)} מקדימה.`],
-  [/^We can take any white corner\. This one, (.*): orange\.$/, (_, l) => `אפשר לקחת כל פינה לבנה. את זאת, ${all(l)}: בכתום.`],
-  [/^Now the (.*) corner: orange\.$/, (_, l) => `עכשיו הפינה ${all(l)}: בכתום.`],
+  [/^We can take any white corner\. This one: (.*)\. It has an orange outline\.$/, (_, l) => `אפשר לקחת כל פינה לבנה. את זאת: ${row(l)}. המסגרת שלה כתומה.`],
+  [/^Now the (.*) corner, with the orange outline\.$/, (_, l) => `עכשיו הפינה ${all(l)}, עם המסגרת הכתומה.`],
   [/^The corner that goes there has white and (\w+), the front colour of the corner beside it\.$/, (_, c) => `בפינה ששייכת לשם יש לבן ו${M[c]}, הצבע הקדמי של הפינה שלידה.`],
 ];
 /** The Hebrew of a sentence, or nothing: then it is no sentence of the guiding. */
