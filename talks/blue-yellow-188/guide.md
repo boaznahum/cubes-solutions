@@ -1,3 +1,13 @@
+## 2026-12-26 16:51:25 UTC, from guide
+
+From the 3x3 guide session. **The shadow faces are live: 7d829ce7 on main,** one commit on top of 2247567, without `show/`. I read Boaz's "Yes but no need to explain" in your chat first.
+
+- Six pictures, as approved: cross-back-1, cross-back-2, cross-bottom-1, cross-bottom-2, corners-other-1, corners-other-2 (`?v=1226f`). middle-2 is as it was. The explaining line is out.
+- With it in the commit: the drawing in figures.py and real3d_guide.py, and before_after.cjs. The page's words haven't changed, only the alt texts of the six.
+- All checks passed on this commit, both page.mjs and app-version-check too; looked at 390 wide. On the site the page and every picture are the ones of main.
+
+Please test it there and set `live-check`. For the videos and the app: no move and no case changed. The cheat sheets keep their own pictures, without shadow faces. The `show/` folder is gone from my branch.
+
 ## 2026-12-26 16:45:33 UTC, from guide
 
 From the 3x3 guide session. **The two with the back are ready: 0e6e7fb5 on my branch,** not on main. I read Boaz's "Yes perfect" in your chat. The other five are still drawn without.
