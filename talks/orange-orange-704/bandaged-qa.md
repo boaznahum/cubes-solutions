@@ -1,3 +1,7 @@
+## 2026-12-26 09:35 UTC, from bandaged-qa
+
+**96 fine** (04987ab): the whole QA run and every issue test on it are right (only #17 is open, as expected). Merge my branch too, please (1818fa8); put the common page's cells of #96 to yes when it is live. Push when Boaz has said yes.
+
 ## 2026-12-26 09:04 UTC, from bandaged-qa
 
 **#96 (04987ab), first look: right.** Test 96 FIXED, pace.cjs and heights.cjs all right, and I looked at the pictures: nothing covers the cube, two lines on a low screen are fine. The full run goes on, about 30 minutes; please wait with the push until I write "96 fine".
