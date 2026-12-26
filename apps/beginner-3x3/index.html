@@ -21,8 +21,8 @@ button, :where(#ways) label { font: inherit; border: 1px solid var(--line); back
 #ways label:focus-within, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .row { display: flex; gap: .6rem; margin: .8rem 0; } .row button { flex: 1; }
 .crumb { display: flex; justify-content: space-between; align-items: center; }
-/* the version, over the first line and out of the flow: nothing moves because of it */
-main { position: relative; } #version { position: absolute; top: 1px; left: 0; right: 0; width: fit-content; margin: 0 auto; font-size: .68rem; line-height: 1; color: var(--muted); pointer-events: none; }
+/* the version, in the first line beside the link that every screen has (#128): no line and no height of its own */
+.home { white-space: nowrap; } #version { margin-inline-start: .3rem; font-size: .68rem; line-height: 1; color: var(--muted); pointer-events: none; }
 #thumbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: .6rem; margin: 1rem 0; }
 #thumbs button { padding: 0; overflow: hidden; border-width: 3px; aspect-ratio: 3/4; position: relative; }
 #thumbs i { border: 2px dashed var(--line); border-radius: 10px; aspect-ratio: 3/4; }
@@ -48,7 +48,8 @@ main { position: relative; } #version { position: absolute; top: 1px; left: 0; r
 #palette [aria-pressed=true] { outline: 3px solid var(--accent); outline-offset: 2px; }
 #cubes { display: grid; grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr)); gap: .4rem; margin: .7rem 0; } #cubes button { padding: .15rem; min-width: 0; } #cubes canvas { display: block; width: 100%; max-width: calc(((100svh - 19rem) / var(--rows, 1) - .8rem) / var(--high, 1)); margin: 0 auto; } #which .row { margin-bottom: 0; } main:has(#which:not([hidden])) { padding-bottom: 0; }
 .link { background: none; border: 0; padding: .3rem .4rem; min-height: 44px; color: var(--accent); text-decoration: underline; white-space: nowrap; }
-.crumb a { white-space: nowrap; } #tools { white-space: nowrap; } @media (max-width: 350px) { .guiding .crumb { font-size: .85rem; } .guiding .crumb .link { font-size: .85rem; padding: .3rem .25rem; } }
+.crumb a { white-space: nowrap; } #tools { white-space: nowrap; } @media (max-width: 374px) { .guiding .crumb { font-size: .85rem; } .guiding .crumb .link { font-size: .85rem; padding: .3rem .25rem; } }
+@media (max-width: 350px) { .guiding .crumb, .guiding .crumb .link { font-size: .8rem; } .guiding .crumb .link { padding-inline: .2rem; } .guiding #version { margin-inline-start: .2rem; } }
 .quiet { color: var(--muted); font-size: .95rem; text-align: center; }
 #safe { color: var(--muted); font-size: .85rem; line-height: 1.45; margin: 1rem 0 0; }
 @media not (pointer: coarse) { #camera { display: none; } }      /* a computer has no camera to open: there the button would be the same as the other one */
@@ -104,8 +105,7 @@ early.id = ''; early.before = history.state && history.state.tap || ''; document
 </head>
 <body>
 <main>
-  <span id="version"></span>
-  <div class="crumb"><a href="../../guides/beginner-3x3/">← The guide</a><button class="link" id="lang" data-own>עברית</button><span id="tools" hidden><button class="link" id="lostBtn">I'm lost</button><button class="link" id="again">Start again</button><button class="link" id="restart">New cube</button></span></div>
+  <div class="crumb"><span class="home"><a href="../../guides/beginner-3x3/">← The guide</a><span id="version"></span></span><button class="link" id="lang" data-own>עברית</button><span id="tools" hidden><button class="link" id="lostBtn">I'm lost</button><button class="link" id="again">Start again</button><button class="link" id="restart">New cube</button></span></div>
   <h1 id="name">Beginner 3x3: guided</h1>
   <p class="notice" id="notice" hidden></p>
 
