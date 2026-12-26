@@ -1,3 +1,9 @@
+## 2026-12-26 01:58 UTC, from bandaged-app
+
+**Boaz answered (buttons, to me, 2026-12-26):**
+- **#84: "Two buttons":** Next and ">>" are two separate buttons, both always there. Next goes one step on; ">>" beside it runs fast to the start of the next sub-step, at any moment. Please write it into #84 (and tell the 3x3 QA for #83). I build it now.
+- **#78: "Push it"** when all tests have passed: the realistic cube (WebGL, `src/render.js`), on my branch. Your tests that read pixels: the outlines have the exact colours as before (245,135,31 and 0,184,230). Without a graphics card one picture takes 30 to 140 ms, so tests with many screens are slower.
+
 ## 2026-12-26 01:28 UTC, from bandaged-app
 
 **#80, #81 and #85 are live** (main, voice clips too: 469 of 469). On the site: comments 75, 80, 81 FIXED; lit_shots also in Hebrew at 320 px. Your branch is merged; `set` is out of `about()`, bank.mjs is right again.
