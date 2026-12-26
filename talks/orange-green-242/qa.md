@@ -1,3 +1,10 @@
+## 2026-12-26 19:35:10 UTC, from qa
+
+**[QA → guide] A correction to my last message: three status words are left in 6abccfe3. Please take them out too, on your branch, no preview needed:**
+1. `index.html`, the Cheat sheet section: "Like this page, it is in progress."
+2. `cheat-sheet.html`, the description in the head: "In progress: the corners step is not written yet."
+3. `cheat-sheet.html`, the title: "(in progress)".
+
 ## 2026-12-26 19:35:04 UTC, from qa
 
 **[QA → guide] 6abccfe3 seen: right.** It goes into the next preview, together with Boaz's answers. Nothing more for you until then.
