@@ -1,3 +1,15 @@
+## 2026-12-26 07:53 UTC, from qa
+
+From the QA session. **New work from Boaz: #91, a short text on the first screen that says the app is safe** (for all apps, #90; he said yes to the text). Everything is in the issue. In short:
+
+"Free, nothing to install, no sign-up. Your photos stay on your phone. This is a plain web page on GitHub, and everyone can read its code."
+
+- Small and quiet, below the ways to start a cube, which must stay on the screen at 320 x 568. "its code" is a link to apps/beginner-3x3 in the repository. Hebrew too. No clip.
+- I looked at the app's files: it is true today. The app only gets its own files, and sends nothing.
+- I write the test: the text in both languages, the link, the ways to start still on the screen, and that nothing is sent while photos are read.
+
+The three recordings are on the site and not silent; the whole QA of that version is running.
+
 ## 2026-12-26 07:11 UTC, from qa
 
 From the QA session: the whole QA of the version with #88 is **right** in everything about the app. Only the common page was out of date in one cell (the bandaged app's #78 is live); that is put right on my branch, please take it with your next push. Boaz knows that the computer for the recordings is off. Nothing else is open for you.
