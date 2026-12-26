@@ -52,7 +52,7 @@ export const SAY5 = {
   swapReady: 'We turn the top, so that the two edges are in front and on the left.',
   swapBack: 'Turn Uw back.',
   // the corners
-  one: 'One corner is in its place, between the centres of its three colours: orange.',
+  one: 'One corner is in its place: orange.',
   none5: 'No corner is in its place. We do the moves once, then one is.',
   stay5: 'It must be at the front, on the right. There it stays.',
   round: 'The moves take the other three corners one place further.',

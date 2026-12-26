@@ -223,7 +223,8 @@ bc890e9402.m4a	It goes to the cyan outline.	It goes to the cyan outline.
 672648b17c.m4a	That place is yellow already.	That place is yellow already.
 2777967f61.m4a	No case starts from this place.	No case starts from this place.
 f67ac8b86e.m4a	But one turn of the front takes the piece to a place that has a case.	But one turn of the front takes the piece to a place that has a case.
-46e73f2b9a.m4a	Always one quarter turn, never F2: F2 puts long tiles at the bottom, and they block D.	Always one quarter turn, never F 2: F 2 puts long tiles at the bottom, and they block D.
+760e979914.m4a	Always one quarter turn, never F2.	Always one quarter turn, never F 2.
+38df0e2d71.m4a	F2 puts long tiles at the bottom, and they block D.	F 2 puts long tiles at the bottom, and they block D.
 6eb669aad9.m4a	M is the middle layer between left and right. It turns like L.	M is the middle layer between left and right. It turns like L.
 6622a86038.m4a	First the setup.	First the setup.
 96efb65862.m4a	Now the case.	Now the case.
@@ -312,7 +313,7 @@ b51ca499d0.m4a	The edge for the back is in front: orange.	The edge for the back 
 ce94882f71.m4a	It is the same swap: the left and the front edge change places.	It is the same swap: the left and the front edge change places.
 735074ef25.m4a	We turn the top, so that the two edges are in front and on the left.	We turn the top, so that the two edges are in front and on the left.
 546e05624a.m4a	Turn Uw back.	Turn U W back.
-ef7d11cc07.m4a	One corner is in its place, between the centres of its three colours: orange.	One corner is in its place, between the centres of its three colours: orange.
+1df6f33f4e.m4a	One corner is in its place: orange.	One corner is in its place: orange.
 dd69e07b12.m4a	No corner is in its place. We do the moves once, then one is.	No corner is in its place. We do the moves once, then one is.
 95ba2149ac.m4a	It must be at the front, on the right. There it stays.	It must be at the front, on the right. There it stays.
 e1da8b443c.m4a	The moves take the other three corners one place further.	The moves take the other three corners one place further.

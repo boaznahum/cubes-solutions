@@ -224,7 +224,6 @@
  "That place is yellow already.": "672648b17c.m4a",
  "No case starts from this place.": "2777967f61.m4a",
  "But one turn of the front takes the piece to a place that has a case.": "f67ac8b86e.m4a",
- "Always one quarter turn, never F2: F2 puts long tiles at the bottom, and they block D.": "46e73f2b9a.m4a",
  "M is the middle layer between left and right. It turns like L.": "6eb669aad9.m4a",
  "First the setup.": "6622a86038.m4a",
  "Now the case.": "96efb65862.m4a",
@@ -313,7 +312,7 @@
  "It is the same swap: the left and the front edge change places.": "ce94882f71.m4a",
  "We turn the top, so that the two edges are in front and on the left.": "735074ef25.m4a",
  "Turn Uw back.": "546e05624a.m4a",
- "One corner is in its place, between the centres of its three colours: orange.": "ef7d11cc07.m4a",
+ "One corner is in its place: orange.": "1df6f33f4e.m4a",
  "No corner is in its place. We do the moves once, then one is.": "dd69e07b12.m4a",
  "It must be at the front, on the right. There it stays.": "95ba2149ac.m4a",
  "The moves take the other three corners one place further.": "e1da8b443c.m4a",
@@ -467,7 +466,7 @@
  "This is a case that you know.": "011395a4cf.m4a",
  "We take it down to the bottom.": "c2f526299c.m4a",
  "These moves turn it, so that yellow doesn't face down.": "bb0988b1dc.m4a",
+ "Always one quarter turn, never F2: F2 puts long tiles at the bottom, and they block D.": "46e73f2b9a.m4a",
  "First the middle layer.": "5f48b12753.m4a",
- "The middle layer is done already.": "b24fd20c5f.m4a",
- "One corner is in its place: orange.": "1df6f33f4e.m4a"
+ "The middle layer is done already.": "b24fd20c5f.m4a"
 }
