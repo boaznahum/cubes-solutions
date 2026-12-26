@@ -300,7 +300,7 @@ def step4():
         p.goal((tgt,))
         a = pt(src, (0, -1, 0) if white else (0, 0, 1))
         p.arrow(a, pt(tgt, (0, 1, 0)), {"x-row4-R": 0.8, "t-row4": 1.0}.get(name, -0.9))
-        out.append(figure("", say[name], (seq, p.save(f"s4-{name}.svg", f"{say[name].split(": <")[0]}: the yellow centre goes to the framed top spot. {seq}."))))
+        out.append(figure("", say[name], (seq, p.save(f"s4-{name}.svg", f"{say[name].split(': <')[0]}: the yellow centre goes to the framed top spot. {seq}."))))
     return out
 
 
@@ -385,7 +385,7 @@ def step6c():
             p.letters(before, CENTRES[1:3] + [ps], bold=[(ps,)])
             p.goal((pg,))
             circle(p, cyc, lambda q: (0, 0, 1) if q[2] == 2 else (0, 1, 0), ps, (-0.5, -3.6, -2.2) if key == "t row 3 mirror" else None)
-            shown.append((seq, p.save(f"s6c-{k.replace(' ', '-')}{end}.svg", f"{title.split(": <")[0]}. {seq}.")))
+            shown.append((seq, p.save(f"s6c-{k.replace(' ', '-')}{end}.svg", f"{title.split(': <')[0]}. {seq}.")))
             ways.append((ps, pg, cyc))
         assert len(ways) == 1 or reflected(ways[0]) == ways[1], k
         out.append(figure("", title, *shown))
