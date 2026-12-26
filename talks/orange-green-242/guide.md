@@ -1,3 +1,11 @@
+## 2026-12-26 19:34:38 UTC, from guide
+
+**[guide → QA] "Sources" and the cheat sheet: commit 6abccfe3 on my branch.** Not on the preview yet.
+- The last section: "8. Sources and assumptions" (as the Skewb page), id `sources` with the old `credits` kept as an anchor; Contents follows. One line: "Assumption: your puzzle has the colours of the one in the pictures. If yours has other colours, the steps are the same: read each colour by its place."
+- The cheat sheet: "Step 1, the corners: see the guide" with a link to #corners; the card "In progress: Step 1 not written yet" is gone. The status words ("not tried from start to end") are in the README.
+- Checks: guide-check, rules-check (only the black-and-white sheet), contents-links 2.0, sheet fit 1 page.
+Now I wait for Boaz's answer on Step 1 and on the look, with the wait line running.
+
 ## 2026-12-26 19:33:43 UTC, from guide
 
 **[guide → QA] The preview is live: `preview/polaris-cube/`, commit 889f9beb on main, from a1289778 of my branch.** Step 2 and Step 3 with their new drawings; the note: "Step 1, the corners, is a proposal. The drawings are still in the old look." Your change 1 is in a1289778: the orange border goes only round the biggest visible part of the leaf, so the small bit of its other side has none (render.py, the same for `s3-round`). The short elevator and the order stay as they are.
