@@ -442,6 +442,7 @@ Every issue of every app is named on this page; the check says which one is miss
 | #88, #89 | Step 1 still had moves on the back, after step 2 had lost them | A rule for one step holds for the others too: look through all the steps for the same thing at once |
 | #127, #128, #129 | The version number took a whole line of the iPhone's screen | A small new thing goes beside what is there. The first line of the guiding is full already at 320 px, in Hebrew first: look there |
 | #134 | Lamp light on shiny stickers: a red one was read as white, and an orange that is nearly red as red. The app showed a wrong cube | The six centres are this cube's colours, not a textbook orange. A sticker is one of them, darker or lighter, plus white shine. Every set of photos that fails is kept as a test set |
+| #148, #157 | With the voice off, Next jumped over the turn: "no motion at all, only jump from image to image" | Next first plays the turns of the page that are still to come, then goes on. No tap may lose a turn, but ">>" and the button to the next step |
 | #121 | A phone without WebGL: the 3x3 app shows no cube and doesn't say why | Boaz, 2026-12-26: "Not supporting". The bandaged app has a flat cube already and keeps it; no other app builds one |
 | #95 | Without the voice Next was grey for 20 seconds, and nothing said why | A button that can't be used must be able to be used, or the reader must see what is going on. No time in the code: a settings file |
 | #16 | One wrong square meant six new photos | Tap and correct. A joined tile changes as one |
