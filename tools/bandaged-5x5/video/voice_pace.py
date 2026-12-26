@@ -3,7 +3,7 @@
     python voice_pace.py ALLDIR NEW.txt ODD.txt      # ALLDIR has sentences.txt and clips\\ (voice_clips_job.sh); NEW.txt: the new FILE.m4a|words
 
 The usual length of a sentence comes from the clips that are not in NEW.txt: so many seconds a syllable, a pause (. , : inside) and a sentence.
-Marked: under 0.8 or over 1.3 of that. Single moves ("U W prime.") and clips of up to 3 syllables are printed, not judged. For Hebrew: voice_he_pace.py.
+Marked: under 0.88 or over 1.3 of that (0.8 let 14 through that the app session found too fast, 2026-12-26). Single moves ("U W prime.") and clips of up to 3 syllables are printed, not judged. For Hebrew: voice_he_pace.py.
 Then: REPLACE=1 NO_ZIP=1 bash voice_clips_job.sh ODD.txt "NAME.zip", and look again.
 """
 import os
@@ -55,7 +55,7 @@ for name, words in new.items():
     usual = sum(a * b for a, b in zip(k, parts(words)))
     rows.append((s / usual, s, usual, name, words))
 for p, s, usual, name, words in sorted(rows):
-    if not 0.8 <= p <= 1.3:
+    if not 0.88 <= p <= 1.3:
         marked.append(f"{name}|{words}|{usual:.1f}\n")
         print(f"{'too fast' if p < 1 else 'too slow'}: {p:.2f} of usual, {s:.2f} s, usual {usual:.1f} s  {name} {words}")
 if rows:

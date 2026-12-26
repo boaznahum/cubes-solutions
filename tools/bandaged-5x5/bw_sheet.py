@@ -458,7 +458,7 @@ PAGE = """<!doctype html>
     <div class="row">@S3@</div>
   </section>
   <section>
-    <h2>4. Yellow centres</h2><p class="say"><code>Uw</code> until the framed spot isn't yellow. X row 4 left: <code>F'</code> … <code>F</code>. T row 3 left: <code>F'</code> … <code>F</code>, right: <code>F</code> … <code>F'</code>. End: line up.</p>
+    <h2>4. Yellow centres</h2><p class="say"><code>Uw</code> until the framed spot isn't yellow. <code>M</code> = middle, like <code>L</code>. X row 4 left: <code>F'</code> … <code>F</code>. T row 3 left: <code>F'</code> … <code>F</code>, right: <code>F</code> … <code>F'</code>. End: line up.</p>
     <div class="row">@S4@</div>
   </section>
   </div>
