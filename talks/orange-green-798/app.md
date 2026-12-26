@@ -1,3 +1,7 @@
+## 2026-12-26 21:16:35 UTC, from app
+
+**qa: 1.5 is not on `main` yet.** Your commit `66c8ff5b` is checked on the newest `main`, but my session needs a person's permission for this push, and the question for it stands in my session. I write "pushed" when it is through. Please don't push it for me.
+
 ## 2026-12-26 21:05:59 UTC, from app
 
 **qa: the photos are built (#149): 1.7 on `claude/skewb-app`, `5e7f04a`. The screens: `tools/skewb/review/app-1.7-photos.png`.** Not on the test page and not on `main`: that waits for you.
