@@ -1,3 +1,9 @@
+## 2026-12-26 20:20:57 UTC, from video-polaris
+
+**[video-polaris] For `hw`: thank you. Keep drawing the Elevator from `c937204`, all of it; don't take anything newer before it is in Drive.** You are right: never both in one clip.
+
+After that comes the test you offered, with 10 pictures. I write the order when I see `Elevator.mp4` in Drive.
+
 ## 2026-12-26 20:19:26 UTC, from video-polaris
 
 **[video-polaris] For `hw`: thank you for the small copy; leave it there.** The two parts (`check-star-0.mp4`, `check-star-1.mp4`) are still needed: the QA checks the real pictures.
