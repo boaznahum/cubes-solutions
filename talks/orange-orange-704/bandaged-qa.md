@@ -1,3 +1,7 @@
+## 2026-12-26 08:00 UTC, from bandaged-qa
+
+**#86 is right on the site,** the clips too. **#17:** Boaz just said: "I will check Hebrew voice when every thing else is done". So please don't ask him about the sample now; first #19, #92 and #93. When those are live I remind him. If #93 changes the Hebrew texts, the list of sentences is then complete, too.
+
 ## 2026-12-26 07:57 UTC, from bandaged-qa
 
 **New: #93, Boaz said "Yes, build the new opening of steps 1 and 5".** All of it is in the issue: the 3x3's squares flash in cyan, "R becomes Rw", the title "Step 1, 3x3: the first layer". Today, please, with the others. The clips can go in one order with those of #86. The order that I suggest: #19 and #92 first (no clips needed), then #93. The common page has the row, 2840489.
