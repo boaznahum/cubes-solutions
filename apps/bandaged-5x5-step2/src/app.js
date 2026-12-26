@@ -394,7 +394,10 @@ async function go(i, done = 0, fast = false) {               // done: turns of t
     const arrows = a.arrows || a.move && !s.sequence && [['turn', a.move]];                // before a turn that isn't one of a row: which way it goes
     if (arrows) drawing.grow(cube, drawn, arrows, a.move ? GROW / 2 : GROW);               // nobody waits for them; they stay until the first turn
     if (a.lit) { drawing.pale = a.lit; drawing.show(cube, drawn); }                         // one part of the cube has its full colour while it is said (#80)
-    if (a.marks && a.say) { if (!(await point(a.say, a.marks))) return; }
+    if (a.flash && !rush) {                                                                // the squares that the sentence speaks of (#93)
+      const said = speak([a.say]), [ok, there] = await Promise.all([said, drawing.flash(cube, [...drawn, ...a.flash], 'cyan', said, () => paused)]);
+      if (!ok || !there || !on()) return; drawing.show(cube, drawn);
+    } else if (a.marks && a.say) { if (!(await point(a.say, a.marks))) return; }
     else if (a.marks) { if (!(await drawing.fade(cube, drawn, a.marks, 700)) || !on()) return; drawn = a.marks; }
     else if (!a.rest && !(await speak([a.say || a]))) return;
     if (a.rest && !(await wait(LOOK))) return;

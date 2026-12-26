@@ -5,9 +5,10 @@ const ORANGE = 'במסגרת כתומה', STAGE = { 'the second layer': 'השכ�
 export const EXACT5 = {
   'Step 5: finish the 3x3.': 'שלב 5: מסיימים את ה-3x3.', 'Step 5: finish the 3x3': 'שלב 5: מסיימים את ה-3x3',
   'The big 3x3 is solved. Step 5 is done.': 'ה-3x3 הגדולה פתורה. שלב 5 הסתיים.', 'Nine squares of each face are right.': 'תשעה ריבועים בכל פאה נכונים.',
-  'Now only nine squares of each face matter.': 'עכשיו חשובים רק תשעה ריבועים בכל פאה.', 'They are the corners, the edge middles and the centre.': 'אלה הפינות, אמצעי הצלעות והמרכז.',
+  'Step 5: back to the 3x3': 'שלב 5: חוזרים ל-3x3',
+  'On this cube there is a 3x3: the corners, the edge middles and the centres.': 'בקובייה הזאת יש 3x3: הפינות, אמצעי הצלעות והמרכזים.', 'Back to the 3x3: the corners, the edge middles and the centres.': 'חוזרים ל-3x3: הפינות, אמצעי הצלעות והמרכזים.',
   "The pale squares don't matter now. They just turn along.": 'הריבועים החיוורים לא חשובים עכשיו. הם רק מסתובבים יחד.',
-  'We solve it like a 3x3, and every turn takes two layers.': 'פותרים כמו 3x3, ובכל סיבוב מסובבים שתי שכבות.',
+  'We do the moves of the 3x3, but each turn takes two layers.': 'עושים את המהלכים של ה-3x3, אבל בכל סיבוב מסובבים שתי שכבות.', 'R becomes Rw, U becomes Uw.': 'R נהיה Rw, ‏U נהיה Uw.',
   'Turn the whole cube over, z2: like a steering wheel.': 'הופכים את כל הקובייה, z2: כמו הגה של מכונית.', 'White is on top now.': 'עכשיו הלבן למעלה.', 'Turn z2': 'מסובבים z2',
   'Now the second layer.': 'עכשיו השכבה השנייה.', 'Now a white cross on top.': 'עכשיו צלב לבן למעלה.', 'Now the side colours of the white cross.': 'עכשיו צבעי הצדדים של הצלב הלבן.',
   'Now the white corners go to their places.': 'עכשיו הפינות הלבנות עוברות למקומות שלהן.', 'Now we turn the white corners.': 'עכשיו מסובבים את הפינות הלבנות.',

@@ -97,8 +97,8 @@ const server = http.createServer((q, r) => {
   for (const half of ['6', '7']) if (await part(half)) {
     // steps 3 to 6: a cube that starts there; the piece and its place are outlined, a case is explained once and flows after that
     const names = await p.evaluate(async () => (await (await fetch('cubes.json')).json()).map(c => c.name)), wait = async ms => { await p.waitForFunction(() => document.querySelector('#pause').textContent === 'Repeat', null, { timeout: 90000 }); await p.waitForTimeout(ms); };
-    for (const [name, first] of [['Step 3: four times', 'Step 3'], ['Step 4: all seven cases', 'Step 4'], ['Step 5: nearly every case', 'Step 5'], ['Step 6: with two swapped halves', 'Step 6']].filter(([, s]) => (s < 'Step 5') === (half === '6'))) {
-      const n = first.slice(-1); await choose(names.indexOf(name)); await next(); if (await p.textContent('#title') !== first) errors.push(`${name} starts with ${await p.textContent('#title')}`);
+    for (const [name, first] of [['Step 3: four times', 'Step 3'], ['Step 4: all seven cases', 'Step 4'], ['Step 5: nearly every case', 'Step 5: back to the 3x3'], ['Step 6: with two swapped halves', 'Step 6']].filter(([, s]) => (s < 'Step 5') === (half === '6'))) {
+      const n = first[5]; await choose(names.indexOf(name)); await next(); if (await p.textContent('#title') !== first) errors.push(`${name} starts with ${await p.textContent('#title')}`);
       await wait(100); await shot(`E-step${n}-start`); const big = {}; let k = 0;
       while (await p.textContent('#title') !== `Step ${n} is done`) {
         if (++k > 300) throw new Error('no end of step ' + n);
