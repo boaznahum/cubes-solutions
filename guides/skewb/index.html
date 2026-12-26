@@ -211,21 +211,35 @@ Right up, Left up
 
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <h2 id="step3">Step 3: the yellow centre</h2>
-  <p><strong>Goal: the yellow centre on top.</strong> If it is there already, go to Step 4. <strong>Hold: white at the bottom. Front: turn the puzzle so the yellow centre is at the back.</strong> Then do the <strong>star algorithm</strong>, the same one as in the <a href="../polaris-cube/#stars">Polaris Cube stars step</a>:</p>
+  <p><strong>Goal: the yellow centre on top.</strong> Starts from Step 2: every corner is done.</p>
+  <ul>
+    <li><strong>Matters:</strong> the yellow centre. The corners and the white centre stay done.</li>
+    <li><strong>Doesn't matter:</strong> the four side centres.</li>
+  </ul>
+  <figure>
+    <img src="img/goal3.svg?v=1226g" style="max-width:420px;margin:0 auto" alt="The goal of Step 3: the yellow centre on top, every corner done. The side centres are grey. The left, back and bottom faces float beside the puzzle">
+    <figcaption>The goal of Step 3. Grey pieces can be anything.</figcaption>
+  </figure>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+  <ul>
+    <li><strong>Yellow centre on top:</strong> done, go to Step 4.</li>
+    <li><strong>Yellow centre on a side.</strong> <strong>Hold: white at the bottom. Front: turn the puzzle so the yellow centre is at the back.</strong> Do <code>R' L R L'</code>, turn half round, <code>R' L R L'</code>. Done.</li>
+  </ul>
+  <figure>
+    <img src="img/s3.svg?v=1226g" style="max-width:600px;margin:0 auto" alt="Before: the yellow centre, outlined in orange, at the back, on the back face that floats behind the puzzle. After R prime L R L prime, half round, R prime L R L prime it is on top. Outlined centres moved">
+    <figcaption>The yellow centre (outlined in orange) goes from the back to the top.</figcaption>
+  </figure>
+  <p>In words, the sledgehammer twice, with a half turn of the puzzle between. This is the <strong>star algorithm</strong>, the same one as in the <a href="../polaris-cube/#stars">Polaris Cube stars step</a>:</p>
   <pre>Right down, Left down,
 Right up, Left up,
 turn half round,
 Right down, Left down,
 Right up, Left up</pre>
   <p>Named as you held it at the start, it moves three centres: <strong>back → top, top → front, front → back</strong>. The left, right and bottom centres stay, and so do all the corners. The puzzle ends turned half round.</p>
-  <p class="note">The Skewb centres move exactly like the Polaris stars: the same four moves, the same algorithm, the same 360 ways the six can be mixed up. So if you know the <a href="../polaris-cube/#stars">Polaris rule for the stars</a>, you can use it here for Steps 3 and 4 together.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
-  <figure>
-    <img src="img/s3.svg" style="max-width:380px;margin:0 auto" alt="Before: the yellow centre, outlined in orange, at the back, seen turned half round. After the star algorithm it is on top. Outlined centres moved">
-    <figcaption>The star algorithm brings the yellow centre (outlined in orange) from the back to the top.</figcaption>
-  </figure>
   <div class="player" data-anim="star"><p class="pl-cap">Animation of the star algorithm. It needs JavaScript; the picture above shows the same.</p></div>
 
+  <p class="note">The Skewb centres move exactly like the Polaris stars: the same four moves, the same algorithm, the same 360 ways the six can be mixed up. So if you know the <a href="../polaris-cube/#stars">Polaris rule for the stars</a>, you can use it here for Steps 3 and 4 together.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <h2 id="step4">Step 4: the last centres</h2>
   <p><strong>Goal: every centre the colour of its face.</strong> The star algorithm leaves the left, right and bottom centres alone. So here you <strong>lay the puzzle on its side</strong>: white goes to the left, yellow to the right, and they stay put.</p>
