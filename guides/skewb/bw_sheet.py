@@ -30,7 +30,8 @@ def main():
         "to look at. <strong>Dashed arrow</strong> = where it goes.")
     rep(".lead2 { font-size: .92rem; margin: 4px 0 10px; }",
         ".lead2 { font-size: .92rem; margin: 4px 0 10px; }\n  h1 small { font-size: .6em; font-weight: 600; }")
-    rep("    .cheat-card img { max-width: 100%; }", "    .cheat-card img { max-width: 65%; }")
+    rep("    .cheat-card img { max-width: 100%; }", "    .cheat-card img { max-width: 65%; }\n"
+        "    .cheat-card img[src*='/s1-'], .cheat-card img[src*='/s2-'] { max-width: 76%; }")
     rep("    .cheat-card img.hold { max-width: 90%; }", "    .cheat-card img.hold { max-width: 80%; }")
     c = c.replace('src="img/cheat-', 'src="img/bw/')
     rep('src="img/hold.svg', 'src="img/bw/hold.svg')

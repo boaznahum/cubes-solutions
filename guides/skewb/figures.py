@@ -161,14 +161,14 @@ def cube(f, st, ox, oy, s=40, view="front", hot=(), track=(), grey=(), tag=False
         for pl in m.PLACES:
             if pl[1] != n:
                 continue
-            poly = shrink(sticker_poly(pl), 0.9)
+            poly = shrink(sticker_poly(pl), 0.965 if BW else 0.9)          # thin lines: the thick outline stands out
             col = GREY if pl in grey else HEX[st[pl]]
             if BW:
                 col = "#dedcd5" if pl in grey else "#ffffff"
             k = f' data-k="{key(view, pl)}"' if tag else ""
             f.p.append(f'<polygon{k} points="{draw(n, poly)}" fill="{col}" class="ln" stroke-width="1"/>')
             if BW and mark and pl not in grey:
-                (x, y), size = middle(draw(n, poly)), (0.44 if pl[0] == n else 0.23 if n == m.U else 0.29) * s
+                (x, y), size = middle(draw(n, poly)), (0.44 if pl[0] == n else 0.23 if n == m.U else 0.25 if n == m.R_ else 0.29) * s
                 letters.append(f'<text x="{x:.1f}" y="{y + 0.36 * size:.1f}" font-size="{size:.0f}" font-weight="700" '
                            f'text-anchor="middle">{LETTER[st[pl]]}</text>')
     f.p += letters
@@ -193,7 +193,7 @@ def outline(f, ox, oy, s, view, items, offs=None):
             if pl[0] == p and (visible(view, pl[1]) or pl[1] in offs):
                 poly = shrink(sticker_poly(pl), 0.97)
                 shown = shadow_pts(poly, pl[1], ox, oy, s) if pl[1] in offs else pts([T(q) for q in poly], ox, oy, s)
-                w = w * 0.6 if pl[1] in offs else w
+                w = w * 0.6 if pl[1] in offs and not BW else w
                 f.p.append(f'<polygon points="{shown}" class="{cls}" fill="none" '
                            f'stroke-width="{w}" stroke-linejoin="round"/>')
 
@@ -733,8 +733,9 @@ def fig_cheat():
     TAG = 15
 
 
-def curve(f, a, b, bow):
-    """A dashed black arrow from a to b, bent to one side; it leaves the letters at both ends free."""
+def curve(f, a, b, bow, gap=11):
+    """A dashed black arrow from a to b, bent to one side; it leaves the letters at both ends free
+    (gap 0: no letter at the end, the tip goes into the place)."""
     (x0, y0), (x1, y1) = a, b
     d = math.hypot(x1 - x0, y1 - y0)
     nx, ny = (y1 - y0) / d, -(x1 - x0) / d
@@ -742,7 +743,7 @@ def curve(f, a, b, bow):
     t = math.atan2(cy - y0, cx - x0)
     x0, y0 = x0 + 13 * math.cos(t), y0 + 13 * math.sin(t)
     ang = math.atan2(y1 - cy, x1 - cx)
-    x1, y1 = x1 - 11 * math.cos(ang), y1 - 11 * math.sin(ang)
+    x1, y1 = x1 - gap * math.cos(ang), y1 - gap * math.sin(ang)
     bx, by = x1 - 11 * math.cos(ang), y1 - 11 * math.sin(ang)
     path = f"M{x0:.1f},{y0:.1f} Q{cx:.1f},{cy:.1f} {bx:.1f},{by:.1f}"
     f.p.append(f'<path d="{path}" fill="none" stroke="#fff" stroke-width="8"/>'
@@ -791,7 +792,8 @@ def fig_bw():
                 assert hidden or visible("front", pl[1]), (name, pl)
                 return middle(shadow_pts(poly, pl[1], x, y, s) if hidden else pts(poly, x, y, s))
             for pl, bow in zip(arrows, BOW.get(name, [0.25] * len(arrows))):
-                curve(f, spot(pl), spot(next(q for q in m.PLACES if to[q] == pl)), bow)
+                end = next(q for q in m.PLACES if to[q] == pl)
+                curve(f, spot(pl), spot(end), bow, -5 if end in kw.get("grey", ()) else 11)
             f.save(f"bw/{name}.svg")
     finally:
         BW, TAG = False, 15
