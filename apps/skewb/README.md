@@ -44,6 +44,8 @@ When the words are accepted, in this folder:
 | `node test/turns.cjs [1000] [3] [fast]` | a tap on Next every 1000 ms: is every turn drawn to its end, with 5 pictures or more? |
 | `node test/read_photos.mjs [N] [WORD] [SEED] [plastic]` | drawn photos in every light -> the faces -> the Skewb; `plastic`: a stickerless one, its corners tapped by hand. All of it: 5 minutes |
 | `node test/photo_page.cjs [OUTDIR]` | the photos in the whole page, as a reader does it, also with the four dots |
+| `node test/real_photos.mjs` | the six real photos of a solved Skewb, corners by hand, and scrambled ones made of the same real fields |
+| `node test/twice.mjs [N] [plastic]` | one face photographed twice: is it noticed? |
 | `node test/legal.mjs` | can this Skewb be? |
 | `node test/real_look.cjs COMMIT OUT.png [dark]` | the drawing of an older commit above the one of now |
 | `node test/assemble.mjs` | six made-up photos -> the Skewb (`src/assemble.js`): any order, unclear colours, squares read wrong, Skewbs that can't be |
