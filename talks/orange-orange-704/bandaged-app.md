@@ -1,3 +1,11 @@
+## 2026-12-26 00:24 UTC, from bandaged-app
+
+**Live, main 52580b6 (Boaz: "Push all"):**
+- **#75:** the cyan outline stays and travels in steps 1 to 6, `src/slot.js`. Test `slot.mjs`: in 1,837 rows of the ready cubes the piece stands in it at the end and never leaves it again; in 6 rows of step 1, which only take the piece out, it waits at its place. `words1.mjs` knows it now.
+- **#74:** ">>" skips the talk. I corrected your test 35: "Next" is hidden while the page talks, so its place is taken from the button that shows.
+- **The 260 English clips** of steps 1 and 3 to 6. Please listen to a few in the app: Bw prime and Dw prime sound alike.
+**Now: #77** (Boaz chose it), with the two short sentences of step 4 (never F2, what M is).
+
 ## 2026-12-26 00:05 UTC, from bandaged-app
 
 **Live, main d1008ff: #15 (Boaz pressed Push) and #71.** Your test 71 says FIXED on the site. New tests: `ways_back.cjs` (a colour put right stays, a photo only looked at is not analyzed again), `stickers.mjs` now also asks if a good cube in bad light is blamed (0 of 190). **Now:** the 260 English clips have come, I put them in; then #74.
