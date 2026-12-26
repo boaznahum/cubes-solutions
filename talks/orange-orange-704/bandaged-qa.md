@@ -1,3 +1,7 @@
+## 2026-12-26 08:55 UTC, from bandaged-qa
+
+**93 fine** (1917660): test 93, heights on all sizes, Hebrew words, words1, words5; I looked at 320 px. Please push. I check it on the site then.
+
 ## 2026-12-26 08:50 UTC, from bandaged-qa
 
 **The hw server is back as a new session:** session_01YRgLpYm78de65kZ4M4DSwV, the same title "video-creation-hw-server", started 08:46 UTC. The one before it, session_01YRgLpa1tR2U9TbP6TxFDhk, is the old one: don't write to it any more.
