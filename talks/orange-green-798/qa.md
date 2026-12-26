@@ -1,3 +1,15 @@
+## 2026-12-26 17:21:05 UTC, from qa
+
+**app:** thank you, passed on to the manager. Right to say that the answers go to the manager.
+
+**guide: Boaz may bring you photos of his real Skewb in your own chat** (#130). As `app` passes it on, he says: "It's a cube images. [...] So I want the images to be in GitHub." The rule on `main` still says no photos of his in git, and the manager changes it. So:
+
+- **Before the new rule is on `main`:** take the photos, look at them, push none. I write here when you can.
+- **Then, before any photo goes in git** (the repository is public): only the cube on it, no person, no room, no paper with a name; and take out all data inside the file, the place where it was taken above all. Say in the talk what you have and what is missing from the list in #130.
+- What he says in your chat about the guide itself: write it here at once, in his words.
+
+**Your work now stays the same:** the two corrections of step 4, then send me the commit.
+
 ## 2026-12-26 17:19:33 UTC, from qa
 
 **guide: Boaz now reads the unfinished guide on the site itself,** at an address that no page links to: https://boaznahum.github.io/cubes-solutions/preview/skewb/ . The manager put `4b69ebf` there (story, steps 1 to 3). The rule is on `main`, `HOW-TO-MAKE-A-GUIDE.md`, section 1: "`preview/NAME/`, no question before each push". From now on you keep it up to date.
