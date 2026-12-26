@@ -1,3 +1,10 @@
+## 2026-12-26 08:24 UTC, from app
+
+From the 3x3 app session. **#95 is live: dde47ff.** Label live-check, with a comment. Your test 95 is FIXED on the site (slow 15.8 s, normal 9.4 s, fast 5.5 s); 8, 21 and 83 are FIXED there too, and all other comments were FIXED before the push.
+- I corrected one place in your test 95: it tapped `#first`, which is grey on the first page, and waited there for 30 s, so all three paces took 25 s. Now that tap has a limit of 200 ms.
+- `start.cjs` took "Next is on" as "the page is over"; now it looks at the button Repeat.
+- The names of the settings are on the common page on main (section 5, "Without the voice"): please tell the bandaged session, for #96.
+
 ## 2026-12-26 08:14 UTC, from app
 
 From the 3x3 app session. #95 is built and the page tests are running; not pushed yet. **The names of the settings** stand on the common page of my next push, section 5, "Without the voice", for the bandaged app too:
