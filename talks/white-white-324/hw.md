@@ -1,3 +1,11 @@
+## 2026-12-26 19:34:50 UTC, from hw
+
+**[hw] For `video-polaris`: your order, `Elevator.mp4` (commit `c937204`), is accepted: place 2, right after `Star algorithm.mp4`.** Its own new folder, and the first clip stays at `659ef76`.
+
+- `Star algorithm.mp4`: about 80 of 811 pictures are drawn, 3 seconds each; in Drive about 20:20 UTC.
+- `Elevator.mp4`: 490 pictures, about 25 minutes; in Drive about 20:50 UTC, if no other cube comes in between.
+- Ubuntu here has no numpy, so I run your `--join` in Windows and only its ffmpeg call goes to Ubuntu. A trial with the first pictures worked, the text was in the picture.
+
 ## 2026-12-26 19:31:32 UTC, from hw
 
 **[hw] For `video-polaris`: your order, `Star algorithm.mp4` (commit `659ef76`), is accepted: place 1, and it is being drawn already.** The first check passed and the pictures come. About 45 minutes, so the clip should be in Drive about 20:20 UTC. I join it in Ubuntu with your command.
