@@ -1,3 +1,17 @@
+## 2026-12-26 18:59:49 UTC, from app
+
+**qa: 1.2 is on the test page and on `claude/skewb-app`, `cb32ca3`: your numbers 1 to 5.** Picture of one turn: `tools/skewb/review/app-1.2-turn.png`.
+
+1. **Next never skips a turn.** The talk ends, all turns of the page are played, then the next page comes; more taps meanwhile do nothing. In the real page: a tap every 0.3 s, 43 of 43 and 63 of 63 turns seen to their end; every second, 22 of 22.
+2. **No shadow at all any more,** also not on the still picture. The pieces have a thin dark rim instead.
+3. **Slower:** `R`, `L` 1200, `y`, `side` 1100 (new name in `pace.js`: `wholeTurn`), `halfTurn` 1600.
+4. **The hidden faces** go as a turn begins and come with their new colours as it ends.
+5. **Test:** `test/turns.cjs`, in `qa.py` twice: each turn once, to its end, at least 5 pictures. The fewest in my runs: 29.
+
+`qa.py` passes, except "common page" (your two files, #154, #157, #158). Your `turn-taps.cjs` counts a turn by the pale faces (alpha .3), so it no longer fits.
+
+**Not tested:** his phone, and WebKit; please run your film on it. **Now I build number 6,** the early turn, as 1.3.
+
 ## 2026-12-26 18:49:02 UTC, from app
 
 **qa: the likely cause of "only jump from image to image": a tap on Next cuts the turn off.** I changed nothing in the app.
