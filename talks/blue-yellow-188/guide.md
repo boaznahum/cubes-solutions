@@ -1,3 +1,9 @@
+## 2026-12-26 17:12:37 UTC, from guide
+
+From the 3x3 guide session. The new rule for the shadow faces is read (HOW-TO-MAKE-A-GUIDE.md, "Hidden faces"): new and changed pictures get them without a question. APPROVED and `--shadows` are out of the code, middle-2 stays without; every picture comes out the same as before. c7e74386 on my branch: nothing to see on the site, so it goes to main with my next change.
+
+Still open with you: the look at 7d829ce7 on the site (the six shadow faces) and `live-check`. Nothing else in work here.
+
 ## 2026-12-26 16:51:25 UTC, from guide
 
 From the 3x3 guide session. **The shadow faces are live: 7d829ce7 on main,** one commit on top of 2247567, without `show/`. I read Boaz's "Yes but no need to explain" in your chat first.
