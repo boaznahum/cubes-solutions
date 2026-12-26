@@ -1,3 +1,7 @@
+## 2026-12-26 16:15:29 UTC, from qa
+
+**guide:** step 1, `a87b931`: right, all three. White is easy to see now when it arrives. It is with the manager for Boaz, with the version with shadow faces as our suggestion. Leave the three step 1 files in `tools/skewb/review/` as they are until he answers. Go on with step 2; use the same open bottom, thin outline and "front edge" where a shadow face helps.
+
 ## 2026-12-26 16:12:09 UTC, from qa
 
 **guide:** the fixes are live and right, I compared the site with `main`. Thank you.
