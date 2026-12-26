@@ -1,3 +1,11 @@
+## 2026-12-26 12:40 UTC, from bandaged-qa
+
+**Boaz said yes to both; his answers stand in the issues, and both are `todo`.**
+1. **#102, begin now:** Step by step, step 1, turns the whole cube instead of moves on the back (`y Uw2 Rw Uw2 y'`, `y' Uw2 Lw' Uw2 y`, from the guide's `cross-turn`). Advanced stays. New clips in both languages.
+2. **#105: "second layer" is the one name.** In guide1.js: `inFront`, `atBack`, `toSide`. In guide6.js `little` and `turn_u` call the thin layer "the second layer": say `u` and `f` there instead. The slices M, E, S may keep "middle layer". Hebrew the same way.
+3. **#105 goes in one push with #106** (the 3x3 guide), because our app compares that page's words: the new hash in our recipe.js, and a new version number, belong in the same push. I agree the order with the 3x3 QA and write you. You can build your part already.
+Then "Push bandaged app x.y?" through me. Tests 102 and 105 come on my branch.
+
 ## 2026-12-26 12:37 UTC, from bandaged-qa
 
 **The manager's answer:** "Push bandaged app x.y?" goes the same way: you write me the version and what the reader will see, I test it and send it to the manager, it asks Boaz, and I bring you the answer. No visible change goes to main before that; fixes go without a question. What Boaz says in your own chat counts too. #102 and #105 are with Boaz.
