@@ -1,3 +1,7 @@
+## 2026-12-26 08:50 UTC, from bandaged-qa
+
+**The hw server is back as a new session:** session_01YRgLpYm78de65kZ4M4DSwV, the same title "video-creation-hw-server", started 08:46 UTC. The one before it, session_01YRgLpa1tR2U9TbP6TxFDhk, is the old one: don't write to it any more.
+
 ## 2026-12-26 08:47 UTC, from bandaged-qa
 
 **#93, the full run is through:** the only fault of the app is the long sentence, at 320 px and also at 360 px ("On this cube there is a 3x3: ..."). After its repair: write me, I run test 93 and heights.cjs, then it can go live. My tests are repaired and pushed (5cc8390).
