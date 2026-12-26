@@ -5,7 +5,7 @@
 // for each of these); one that is fixed and has no label yet; and what Boaz wrote last, to be read. Only his issues count: the repository is public.
 const { execFileSync } = require('child_process'), { devices } = require('playwright'), { open, ready, next, kept, facesOf, photosOf, scrambled, toTheEnd, done, shown, readAll, taken, root } = require('./site.cjs');
 const args = process.argv.slice(2), github = args.includes('issues'), only = args.filter(a => /^\d+$/.test(a)), address = args.find(a => a !== 'issues' && !only.includes(a));
-const part = +process.env.PART || 0;      // PART=1, 2 or 3: a third of the tests, for qa.py
+const part = +process.env.PART || 0;      // PART=1 to 5: a fifth of the tests, for qa.py
 const REPO = 'repos/boaznahum/cubes-solutions', BOAZ = 'boaznahum', TOPIC = 'bandaged app', LABEL = 'bandaged-app', LIVE = 'live-check', api = q => JSON.parse(execFileSync('gh', ['api', `${REPO}/${q}`], { encoding: 'utf8', maxBuffer: 1e8 }));
 const count = (a, b) => Object.keys(a).filter(k => a[k] !== b[k]).length, sorted = l => [...l].sort().join();
 /** Two squares of the cube change colours, as stickers do. */
@@ -427,7 +427,7 @@ async function ways(page, right, what, cubes = [[19, 3], [20, 4]], from = null) 
 const ran = (f, ...more) => new Promise((r, no) => require('child_process').execFile('node', [require('path').join(__dirname, f), ...more], { encoding: 'utf8', maxBuffer: 1e8 }, (e, out, err) => { const l = out.trim().split('\n').filter(Boolean); if (!l.length) return no(new Error(err.slice(0, 200))); r([!e, `${l.pop().trim()}${e && l.length ? `; ${l.slice(0, 6).map(x => x.trim()).join('; ')}` : ''}`]); }));
 
 (async () => {
-  const site = await open(address), result = {}, mine = Object.entries(TESTS).filter(([n], i) => (!only.length || only.includes(n)) && (!part || i % 3 === part - 1)); let bad = 0; const page = async (...a) => { const p = await site.page(...a); p.start = site.url; return p; };
+  const site = await open(address), result = {}, mine = Object.entries(TESTS).filter(([n], i) => (!only.length || only.includes(n)) && (!part || i % 5 === part - 1)); let bad = 0; const page = async (...a) => { const p = await site.page(...a); p.start = site.url; return p; };
   const todo = [...mine]; await Promise.all((part ? [0, 1] : [0, 1, 2, 3]).map(async () => { for (let x; (x = todo.shift());) { const [n, t] = x; try { result[n] = await t.test({ page, started: site.started }); } catch (e) { bad++; result[n] = [false, 'THE TEST ITSELF FAILED: ' + e.message.split('\n')[0]]; } } }));
   await site.close(); console.log(site.url);
   for (const [n, [is, what]] of Object.entries(result)) console.log(`${is ? 'FIXED' : 'OPEN '}  ${n}. ${TESTS[n].says}: ${what}`);
