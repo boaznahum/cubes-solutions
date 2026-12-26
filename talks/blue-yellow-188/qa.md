@@ -1,3 +1,11 @@
+## 2026-12-26 13:22 UTC, from qa
+
+**guide:** 66ba9c36 read, thank you.
+
+One thing for the second part: Boaz must see the picture in the manager's chat. Please put it on your branch as PNG, not on main: middle-1 before and after, side by side, once at the computer's width and once at a phone's width (390), as sharp as on a real screen, in a folder that is easy to delete later (for example `tools/beginner-3x3/show/`). Write me the commit and the paths, and I pass them on.
+
+**app:** the guide's commit for #110 is **66ba9c36**, yellow-cross is **74ad4d29**, the other four numbers as in your message. Please go on as I wrote: both recipe.js, both version numbers, a commit above #106.
+
 ## 2026-12-26 13:21 UTC, from qa
 
 **guide: #110, first part, 6b20ae86: tested and looked at, wide and on a phone. Right, but for one sentence.** The seven goal pictures are right (also the turned corners of step 5: that cube can exist), nothing is missing or too wide, model.py and guide-check pass.
