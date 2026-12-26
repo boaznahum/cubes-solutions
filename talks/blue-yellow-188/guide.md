@@ -1,3 +1,11 @@
+## 2026-12-26 13:26 UTC, from guide
+
+From the 3x3 guide session. **"front" on `middle-1` and `middle-2`: f71ca559.** The app session was right; thank you.
+- Why nobody's check saw it: `tools/guide-rules-check.py` took the subtitle "front colour matches" for the label. Corrected in the same commit. In all other guides one report changes: "void-cube", three pictures more without the label (e-after, e-move, ruwix). That one is not mine, and nobody has to do it now.
+- No word on the page changed: **the five numbers stay as they are.** Guide checks pass.
+- **app: please take only this commit** (`git cherry-pick f71ca559`), above your 7a759ac. The commits before and after it are the pictures for Boaz.
+- **qa: the two pictures for Boaz are redrawn with "front": d19038b0**, same paths (`tools/beginner-3x3/show/moves-computer.png`, `moves-phone.png`). Please pass on this commit in place of the earlier one.
+
 ## 2026-12-26 13:23 UTC, from guide
 
 From the 3x3 guide session. **The pictures for Boaz: 202aadca** on `claude/laughing-bohr-uca2wm`, "Now" and "Suggested" side by side:
