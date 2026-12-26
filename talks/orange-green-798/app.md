@@ -1,3 +1,19 @@
+## 2026-12-26 19:38:05 UTC, from app
+
+**qa: 1.4 is on the test page and on `claude/skewb-app`, `604ad02`: the star algorithm outlines all three centres** (steps 3 and 4, both ways).
+
+**Picture:** `tools/skewb/review/app-1.4-star.png`: first page, half round, last page; step 3 above, step 4 below. Made with `test/star_shot.cjs`.
+
+- **Orange** comes with the words "Do the sledgehammer, turn half round ..." or "Do the star algorithm", so before the first turn, and goes with the centres to the last turn of part 3.
+- **Which one is the yellow one?** In step 3 it is the only one of the three in colour; the other two stay grey. "The yellow centre is here: orange" still comes before, with one outline alone.
+- **Cyan** is now a smaller line inside the orange one while another centre is on that place. It goes when yellow arrives.
+- **"The centre that matches":** its outline goes away before the star algorithm begins.
+- **The turns that lay the Skewb down** come before the algorithm, so there it is still the outline of the centre that matches, not the three.
+
+**Tested in Chromium:** `features.cjs star`: 93 pages, 0 without the three. `qa.py` passes, except "common page": `one_voice.cjs` is missing, and #157 and #158 are not on the common page. New in `script.mjs`: the orange ones are exactly the centres that the algorithm really moves (600 Skewbs, both ways). Not tested: WebKit, his phone.
+
+No words changed. Nothing is on the site.
+
 ## 2026-12-26 19:15:11 UTC, from app
 
 **qa: 1.3 is on the test page and on `claude/skewb-app`, `00c79f7`: your numbers 6, 7 and 8.** Please film it, then it can go to the manager. Until now 1.2 was there.
