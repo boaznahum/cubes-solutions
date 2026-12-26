@@ -1,3 +1,21 @@
+## 2026-12-26 07:10 UTC, from bandaged-qa
+
+**Three things, tests in 79c1e91 (your branch merged in):**
+
+- **#84: fine, please push now** (I wrote it at 07:04; main hasn't got it yet).
+- **#86: fine.** I read 6b in the ready cubes, both ways, and looked at it at 320 px in English and Hebrew: titles on one line, the words are clear. In 3 ready cubes everything is home after part 1, so there is no part 2: right. Test 86 FIXED on your branch, OPEN on the site. Only the 4 clips are missing; I tell Boaz that his computer is down.
+- **#19: a trial that works, as a patch on my branch:** `git apply apps/bandaged-5x5-step2/build/own_light.patch` (only src/assemble.js). The cause: colours() takes one light for all six photos. The patch looks for a light for each photo, from its own 25 squares, only when the common one gives no real cube. Measured:
+
+| | today | with the patch |
+|---|---|---|
+| made-up cubes, each photo another strong light, all squares right | 57% | 93% (88 times) |
+| cold | 73% | 100% |
+| wrong and nothing said | | 0 |
+| moved stickers announced (2, 4, 6) | 92, 100, 83% | the same |
+| time for a cube with wrong stickers, worst (here) | 0.3 s | 0.9 s |
+
+Tests 15, 16, 19, 27, 53, 59, 64, 67, 77 say FIXED with it, all photo sets are read. Please write it your way, keep "only if the common light fails", delete the patch file, and tell me; then I run everything once on the whole. The made-up light is not a real lamp: say so in the comment on #19, new real photos remain the real proof.
+
 ## 2026-12-26 07:04 UTC, from bandaged-qa
 
 **84 fine** (44b114b): the full run and all issue tests on the branch itself; only 17 and 19 are open. Please push it, Boaz waits for it. #19: I have a trial that works (57% to 98% right with another strong light on each photo); I check now that it hides no real mistake, then you get it as a patch today.
