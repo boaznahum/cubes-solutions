@@ -31,6 +31,7 @@ button, :where(#ways) label { font: inherit; border: 1px solid var(--line); back
 @media (prefers-color-scheme: dark) { #problem, #warn, .notice { color: #ff8b85; } }
 /* what the app does with the photos, and what is wrong with them, stays in view at the bottom of the screen */
 #problem:not(:empty) { position: sticky; bottom: 0; z-index: 1; margin: 0; padding: .7rem 0 calc(.7rem + env(safe-area-inset-bottom)); background: var(--bg); }
+.early { animation: early 1s ease-in-out infinite alternate; } @keyframes early { to { opacity: .4; } }
 #onward:not([hidden]) { display: block; width: 100%; position: sticky; bottom: calc(.6rem + env(safe-area-inset-bottom)); z-index: 1; margin: .8rem 0 0; }
 #problem.busy { color: inherit; border-top: 4px solid; border-image: linear-gradient(90deg, var(--accent) var(--part), var(--line) 0) 1; }
 #problem.busy::before { content: ''; display: inline-block; width: 1em; height: 1em; margin-inline-end: .5em; box-sizing: border-box; border: 3px solid var(--accent); border-top-color: transparent; border-radius: 50%; vertical-align: -.12em; animation: round 1s linear infinite; }
@@ -86,6 +87,11 @@ h2 .now { color: var(--accent); } h2 .seq { opacity: .4; }
   #stage > * { grid-column: 2; } #stage > #cubebox { grid-column: 1; grid-row: 1 / -1; } #stage > #bar { grid-row: 6; }
 }
 </style>
+<script>
+// A tap before the app has started counts too (issue 79): it is remembered from the first moment, the button shows it, and it is done when the app is there. Also when the page opens itself again after an update.
+function early(e) { const b = e.target.closest('button'); if (!b || !b.id) return; document.querySelectorAll('.early').forEach(o => o.classList.remove('early')); b.classList.add('early'); early.id = b.id; }
+early.id = ''; early.before = history.state && history.state.tap || ''; document.addEventListener('click', early);
+</script>
 </head>
 <body>
 <main>
@@ -184,13 +190,13 @@ h2 .now { color: var(--accent); } h2 .seq { opacity: .4; }
 const text = (f, cache) => fetch(f, { cache }).then(r => { if (!r.ok) throw new Error(f); return r.text(); }), seen = new Set();
 const newest = async f => { if (seen.has(f)) return; seen.add(f); const t = await text(f, 'no-cache'); await Promise.all([...t.matchAll(/ from '\.\/(\w+\.js)'/g)].map(m => newest('src/' + m[1]))); };
 const changed = async f => { const was = await text(f, 'force-cache'); return was !== await text(f, 'no-cache'); };      // this page itself, with its looks: it is here already, so open it again
-let tapped = null; const early = e => { tapped = e.target.closest('button') || tapped; }, inputs = [...document.querySelectorAll('#photos input')]; document.addEventListener('click', early);      // a tap before the app has started counts too
+const inputs = [...document.querySelectorAll('#photos input')];
 try {
   const [again] = await Promise.race([Promise.all([changed(location.href.split('#')[0]), newest('src/app.js')]), new Promise((_, no) => setTimeout(no, 6000))]);
-  if (again && !history.state?.again) { history.replaceState({ again: true }, ''); location.reload(); await new Promise(() => {}); }      // once; the app clears this mark
+  if (again && !history.state?.again) { history.replaceState({ again: true, tap: early.id }, ''); location.reload(); await new Promise(() => {}); }      // once; the app clears this mark
 } catch { /* no connection: go on with what there is */ }
 await import('./src/app.js');
-document.removeEventListener('click', early); const chosen = inputs.find(f => f.files.length); if (chosen) chosen.dispatchEvent(new Event('change')); else tapped?.click();
+document.removeEventListener('click', early); const tapped = document.getElementById(early.id || early.before); document.querySelectorAll('.early').forEach(b => b.classList.remove('early')); const chosen = inputs.find(f => f.files.length); if (chosen) chosen.dispatchEvent(new Event('change')); else tapped?.click();
 </script>
 </body>
 </html>
