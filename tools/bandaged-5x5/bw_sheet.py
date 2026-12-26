@@ -288,7 +288,7 @@ def pt(p, n):
 
 
 def step4():
-    say = {"x-row4-R": "X in front", "t-row4": "T in front", "x-white": "X on white", "t-white": "T on white"}
+    say = {"x-row4-R": "X in front", "t-row4": "T in front: <b><code>M</code> = middle column, like <code>L</code></b>", "x-white": "X on white", "t-white": "T on white"}
     out = []
     for name, _, src, tgt, seq in M.STEP5A:
         if name not in say:
@@ -300,7 +300,7 @@ def step4():
         p.goal((tgt,))
         a = pt(src, (0, -1, 0) if white else (0, 0, 1))
         p.arrow(a, pt(tgt, (0, 1, 0)), {"x-row4-R": 0.8, "t-row4": 1.0}.get(name, -0.9))
-        out.append(figure("", say[name], (seq, p.save(f"s4-{name}.svg", f"{say[name]}: the yellow centre goes to the framed top spot. {seq}."))))
+        out.append(figure("", say[name], (seq, p.save(f"s4-{name}.svg", f"{say[name].split(': <')[0]}: the yellow centre goes to the framed top spot. {seq}."))))
     return out
 
 
@@ -370,7 +370,7 @@ def step6b():
 
 def step6c():
     by, done, out = {r[0]: r for r in M.STEP5D}, M.where(F.S5B), []
-    for k, title in (("x", "X, row 2"), ("t row 3", "T, row 3 (<code>E</code> = middle, like <code>D</code>)"), ("t row 2", "T, row 2 (<code>S</code> = middle, like <code>F</code>)")):
+    for k, title in (("x", "X, row 2"), ("t row 3", "T, row 3: <b><code>E</code> = middle row, like <code>D</code></b>"), ("t row 2", "T, row 2: <b><code>S</code> = middle layer behind <code>f</code>, like <code>F</code></b>")):
         shown, ways = [], []
         for key, end in ((k, ""), (k + " mirror", "-m")):
             if key not in by:
@@ -385,7 +385,7 @@ def step6c():
             p.letters(before, CENTRES[1:3] + [ps], bold=[(ps,)])
             p.goal((pg,))
             circle(p, cyc, lambda q: (0, 0, 1) if q[2] == 2 else (0, 1, 0), ps, (-0.5, -3.6, -2.2) if key == "t row 3 mirror" else None)
-            shown.append((seq, p.save(f"s6c-{k.replace(' ', '-')}{end}.svg", f"{title.split(' (')[0]}. {seq}.")))
+            shown.append((seq, p.save(f"s6c-{k.replace(' ', '-')}{end}.svg", f"{title.split(': <')[0]}. {seq}.")))
             ways.append((ps, pg, cyc))
         assert len(ways) == 1 or reflected(ways[0]) == ways[1], k
         out.append(figure("", title, *shown))
@@ -466,7 +466,7 @@ PAGE = """<!doctype html>
     <div class="row">@S3@</div>
   </section>
   <section>
-    <h2>4. Yellow centres</h2><p class="say"><code>Uw</code> until the framed spot isn't yellow. <code>M</code> = middle, like <code>L</code>. X row 4 left: <code>F'</code> … <code>F</code>. T row 3 left: <code>F'</code> … <code>F</code>, right: <code>F</code> … <code>F'</code>. End: line up.</p>
+    <h2>4. Yellow centres</h2><p class="say"><code>Uw</code> until the framed spot isn't yellow. X row 4 left: <code>F'</code> … <code>F</code>. T row 3 left: <code>F'</code> … <code>F</code>, right: <code>F</code> … <code>F'</code>. End: line up.</p>
     <div class="row">@S4@</div>
   </section>
   <section>
