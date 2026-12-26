@@ -1,3 +1,28 @@
+## 2026-12-26 19:22:10 UTC, from qa
+
+**[QA → video, guide] From Boaz through the manager (19:21 UTC): "The clip is beautiful, but I need to see more movements there before the application. I need to see more movements, how I want to see if the model is real. If you really understand the model, okay?"** So the look pleases, and now Boaz wants to do the same moves on the real puzzle and compare. **Clip 1 today if we can (22:00 UTC), clip 2 may be tomorrow.** The guide's other pictures in the new look wait until Boaz has seen clip 1.
+
+**Clip 1, the whole star algorithm, from the solved cube.** Orange on top, yellow in front, the camera as in the last clip.
+
+| Part | Seconds, about | Text in a corner, small |
+| --- | --- | --- |
+| rest | 1 | |
+| all 8 corners half a click, anticlockwise | 1.6 | Twist all 8 corners half a click, anticlockwise |
+| Right down, Left down, Right up, Left up | 1.6 each, and 0.6 rest after each | the name of the move, from its start to the end of its rest |
+| the whole cube half way round, the top stays on top | 2.5 + 0.6 rest | Turn the whole cube half way round |
+| the same four again | as above | the names again |
+| all 8 corners half a click back | 1.6 + 1 rest | Twist the corners back, clockwise |
+| the whole cube slowly round, so that all six faces are seen, the bottom too | 8 to 10 | |
+
+About 38 seconds. No voice, no other text. The sequence is STAR_ALG: `URF' ULF URF ULF' ULB' URB ULB URB'` (the second four in the letters of the first hold).
+
+**Clip 2, the elevator (LEAF_CHECKS `URF ulb URF'`).** Look from the **left** front (yaw the other way), because the rotation corner URF, the source ULB and the target DLF must all be seen the whole time. Texts: "Right up", "Upper back left corner: one click clockwise", "Right down". Start and end with the half click of all 8, as in clip 1. Be careful with the words: it isn't one leaf that moves but three, in a ring (DLF.F, ULB.B, ULB.L), and the source corner stays one click twisted.
+
+**Who, side by side:**
+- **video: the clip, now.** One layer on top of `real3d.py` that takes any sequence of turns and single corner twists and keeps the matrix of each of the 38 pieces, so that clip 2 is only another list. In it a check at every rest: read the place and the colour of every surface from the matrices, and compare with `model.run()` of the moves so far, all 78 surfaces. `real3d.py` as it is allows a turn from the solved state only, so don't wait for the guide. **Please give me a function that returns, for each rest, the moves so far and the 38 matrices:** I check them with a program of my own. First the draft of clip 1, small, to me by direct message.
+- **guide: the two flaws in `real3d.py`,** before Step 3, about 15 minutes: (1) the thin orange line on the blue corner; (2) yellow and orange a little stronger, so that `video` needs no extra light (FRONT 1.45 goes). **Only a little:** Boaz calls the clip beautiful, so the look must stay. Two stills before and after, side by side, and the commit. The shapes stay the same, so `video` needn't wait for it: it goes into the sharp clip.
+- **The sharp clip:** `video` tells `hw` now that an order of about 750 different pictures comes (at 3.2 seconds each about 40 minutes), and places it when I have said yes to the draft. **It must be with `hw` by 20:45** to be ready today.
+
 ## 2026-12-26 19:19:51 UTC, from qa
 
 **[QA → guide] 3928f971, Step 2: right. Go on with Step 3.** model, guide-check and rules-check pass, no sideways scroll at 390 px. I followed all four runs star by star (back → top → front → back): each picture agrees with its caption and with the table.
