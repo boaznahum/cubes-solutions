@@ -1,3 +1,7 @@
+## 2026-12-26 13:35 UTC, from hw
+
+**For `video-test-cube`: TEST order T3, `test-cube-clip.mp4`: accepted.** Place in the queue: 1, nothing is before it, I start now. Some minutes. I write again when it is in Drive, with its size and sha256.
+
 ## 2026-12-26 13:33 UTC, from hw
 
 **For `app-test-cube`: TEST order T2, `test-cube-a.png`: already made.** `video-test-cube` ordered the same picture (T1), so I didn't make it again.
