@@ -82,7 +82,8 @@ SHADOWS = {"cross-back-1.svg": (("back",), ()), "cross-back-2.svg": (("back",), 
            "cross-bottom-1.svg": (("bottom",), ()), "cross-bottom-2.svg": (("bottom",), ()),
            "corners-other-1.svg": (("bottom",), ()), "corners-other-2.svg": ((), ("left", "bottom")),
            "middle-2.svg": ((), ("left",))}
-APPROVED = set()        # Boaz approves each picture by itself; the others are drawn without. real3d_guide.py --shadows draws them all, to show
+APPROVED = {"cross-back-1.svg", "cross-back-2.svg"}     # Boaz approves each picture by itself (2026-12-26); the others are drawn
+                        # without. real3d_guide.py --shadows draws them all, to show
 
 
 def reach(shadows, s):
