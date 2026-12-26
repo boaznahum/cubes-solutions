@@ -169,7 +169,7 @@ The older files on that branch (`APP-INBOX.md`, `STEP2-INBOX.md`, `VIDEO-INBOX.m
 | The version stands in the first line, beside text that is there anyway; no line and no height of its own on a phone (#127) | yes | yes | yes |
 | A menu at the top left, in place of "← The guide": the guide, release notes, about. Release notes: the current version, then each version, its features and fixes in one line at most; every new version adds its line (#135); built once, as shared code (#141) | todo: #136 | todo: #137 | todo: #141 |
 | The line at the top says which step it is, and is never cut on a phone (#28) | yes | yes | yes |
-| Orange outline on the piece that moves, from the first turn to the last; every piece that changes places has one (#3) | yes | yes | #148 |
+| Orange outline on the piece that moves, from the first turn to the last; every piece that changes places has one (#3) | yes | yes | yes |
 | Cyan outline on the place; it stays during the moves and goes with the turns that carry it (#9, #75) | yes | yes | yes |
 | Purple arrows before the first turn of a sequence, of a set-up move and of a turn of the whole cube; gone when it begins (#2, #3, #14, #63) | yes | yes | yes |
 | A layer is named by its role first, then its colour: "the first layer, the white one", "the second layer", "the last layer, the yellow one"; not "top" or "bottom", which change when the cube is turned over (#1) | yes | yes | no: it has no layers |
