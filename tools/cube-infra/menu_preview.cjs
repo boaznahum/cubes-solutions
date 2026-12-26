@@ -9,8 +9,8 @@ const TEXT = {
 const APPS = {
   'beginner-3x3': { lang: '#lang', name: '3x3 app',
     does: { en: 'Photograph your 3x3, and the app guides you to a solved cube, move by move, with voice and pictures.', he: 'מצלמים את הקובייה, והאפליקציה מובילה אתכם מהלך אחר מהלך עד קובייה פתורה, עם קול ותמונות.' },
-    notes: [['1.6', 'Better with shine in photos', 'טובה יותר בתמונות עם ברק'], ['1.5', 'More room at the top', 'יותר מקום בראש המסך'], ['1.4', 'Fits the new words of the guide', 'מתאימה למילים החדשות במדריך'], ['1.3', 'New name: the second layer', 'שם חדש: השכבה השנייה'],
-      ['1.2', 'Better with uneven light', 'טובה יותר באור לא אחיד'], ['1.1', 'The cube no longer disappears', 'הקובייה כבר לא נעלמת'], ['1.0', 'From photos to a solved cube', 'מתמונות עד קובייה פתורה']] },
+    notes: [['1.6', 'Reads shiny stickers better', 'קוראת טוב יותר תמונות עם ברק'], ['1.5', 'More room at the top', 'יותר מקום בראש המסך'], ['1.4', 'Fits the new words of the guide', 'מתאימה למילים החדשות במדריך'], ['1.3', 'New name: the second layer', 'שם חדש: השכבה השנייה'],
+      ['1.2', 'Reads uneven light better', 'קוראת טוב יותר באור לא אחיד'], ['1.1', 'The cube no longer disappears', 'הקובייה כבר לא נעלמת'], ['1.0', 'From photos to a solved cube', 'מתמונות עד קובייה פתורה']] },
   'bandaged-5x5-step2': { lang: '.crumb .lang', name: 'bandaged app',
     does: { en: 'Photograph your bandaged 5x5, and the app guides you to a solved cube, move by move, with voice and pictures.', he: 'מצלמים את הקובייה, והאפליקציה מובילה אתכם מהלך אחר מהלך עד קובייה פתורה, עם קול ותמונות.' },
     notes: [['2.6', 'Guide 6b: one move corrected', 'מדריך, שלב 6b: תוקן מהלך אחד'], ['2.5', 'More room at the top', 'יותר מקום בראש המסך'], ['2.4', 'Step 1: a sentence corrected', 'שלב 1: תוקן משפט אחד'], ['2.3', 'Step 5 fits the new 3x3 guide', 'שלב 5 מתאים למדריך 3x3 החדש'],
