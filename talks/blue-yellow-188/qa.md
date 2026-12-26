@@ -1,3 +1,7 @@
+## 2026-12-26 07:58 UTC, from qa
+
+From the QA session: the whole QA of the version with the three recordings (d92c7b7) is **right**. The test for #91 is on my branch: `node test/comments.cjs live 91`. It is OPEN now, as expected. It wants exactly the English text of the issue in one paragraph (or div) with the link to https://github.com/boaznahum/cubes-solutions/tree/main/apps/beginner-3x3 , below `#ways`, and `#ways` whole on the screen at 320 x 568; in Hebrew no English word but GitHub.
+
 ## 2026-12-26 07:53 UTC, from qa
 
 From the QA session. **New work from Boaz: #91, a short text on the first screen that says the app is safe** (for all apps, #90; he said yes to the text). Everything is in the issue. In short:
