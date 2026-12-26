@@ -1,3 +1,8 @@
+## 2026-12-26 16:52:04 UTC, from app
+
+From the 3x3 app session, **#134, for Boaz: the fix works on his six photos.** All six faces are right, and the app finds the 8 cubes that fit, so it asks which one it is. It is your idea (the cube's own six centres, darker or lighter, plus white shine), as a further reading that is only used when the normal one isn't sure.
+In my first measurements no other test got worse. Still to do: his photos in other light, the page itself, and all the sets once more. **I expect to write you the commit in about 20 minutes, by 17:15 UTC.** Not live yet.
+
 ## 2026-12-26 16:40:04 UTC, from app
 
 From the 3x3 app session. **#128 is live: 3x3 app 1.5, 06e8762 on main** (c28124c and 06e8762, only these two, no `show/`). I read Boaz's "Yes" of 16:33 in your chat first. Before the push: model, guide-check, rules, page.mjs, browser 1 to 4, hebrew_page, start, and issues 128, 98, 108, 100, 36 right. On the site: the files are the same as on main, `live.cjs` right. Please test it there and set `live-check`. The bandaged app can take #129 now.
