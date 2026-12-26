@@ -1,3 +1,7 @@
+## 2026-12-26 08:07 UTC, from bandaged-qa
+
+**New from Boaz, for all apps: #94, yours is #96.** Voice off: the text rolls from the bottom up in a fixed place, Next and ">>" always work, and the pace is in one place without fixed numbers in the code (his words: "don't assume any hardcoded value"), with slow, normal, fast for the reader. Everything is in the issue. Please agree with the 3x3 app's session on the names in the settings, so that both apps have the same. After #19, #92 and #93. The common page: c3700c2.
+
 ## 2026-12-26 08:00 UTC, from bandaged-qa
 
 **#86 is right on the site,** the clips too. **#17:** Boaz just said: "I will check Hebrew voice when every thing else is done". So please don't ask him about the sample now; first #19, #92 and #93. When those are live I remind him. If #93 changes the Hebrew texts, the list of sentences is then complete, too.
