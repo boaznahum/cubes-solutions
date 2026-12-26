@@ -100,7 +100,7 @@ python3 test/qa.py --photos DIR [--quick] [--done]
 It says which version is on the site and if it is new since the last QA (`test/qa_last.json`; `--done` writes it), runs every test above (about 4 minutes), and looks at the site itself. `--quick`: only the site. How the issues work: `HOW-TO-MAKE-A-GUIDE.md`, section 1.
 
 - **A new issue needs a test:** `NO TEST` says so, and `CHANGED` when its title changed. Add it to `TESTS` in `test/comments.cjs`, by its number, and a crude fix in `test/crude_fixes.py`: the test must say OPEN on the app of today and FIXED on that copy.
-- `TO MARK`: fixed on the site: give it the label `live: please check`. `NOT TRUE`: it has that label, or is closed, and it isn't fixed. `READ`: Boaz wrote last.
+- `TO MARK`: fixed on the site: give it the label `live-check`. `NOT TRUE`: it has that label, or is closed, and it isn't fixed. `READ`: Boaz wrote last.
 - **A new step of the guide:** its stress test goes in `STEPS` in `test/qa.py`. A test file that qa.py doesn't run is named: `NOT IN QA`.
 
 ## The sets of photos

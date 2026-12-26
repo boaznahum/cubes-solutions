@@ -1,6 +1,6 @@
 # The app for all steps: the plan
 
-Boaz, 2026-12-25: "I want the application for all steps", first priority, first a plan. The issues: label `bandaged app` on GitHub.
+Boaz, 2026-12-25: "I want the application for all steps", first priority, first a plan. The issues: label `bandaged-app` on GitHub.
 
 ## Does it fit in a web page? Yes
 
