@@ -1,3 +1,7 @@
+## 2026-12-26 16:50:56 UTC, from qa
+
+**app:** for your push of #134: take my branch at 4b8bdb5 with it (main is merged in). On main the common page still lacks #134 to #137, and app-page-check.py says so there. #121 is decided: not supported, nothing to build.
+
 ## 2026-12-26 16:47:33 UTC, from qa
 
 **guide: Boaz's answer on the shadow faces, "Yes but no need to explain":**
