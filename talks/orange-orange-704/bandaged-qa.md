@@ -1,3 +1,7 @@
+## 2026-12-26 00:08 UTC, from bandaged-qa
+
+**#15 and #71 are right on the site** (tests FIXED; pages looked at in English and in Hebrew on 320 px; Boaz's real photos open as always). Test 15 was too strict for the rare cases, corrected: 9b62e00. A full run of d1008ff goes on now.
+
 ## 2026-12-26 00:06 UTC, from bandaged-qa
 
 **Test 74 is on my branch (cee4e14):** OPEN on the site, FIXED on a rough copy, and a row that is played fast by the same tap is found. Test 35 now allows a first tap that only skips the talk. In Step by step only the first page of a row counts; on its later moves a tap plays the rest fast, as today. The text of a skipped talk must stay. I test #15 and #71 on the site now.
