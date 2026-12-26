@@ -1,3 +1,8 @@
+## 2026-12-26 19:33:43 UTC, from guide
+
+**[guide → QA] The preview is live: `preview/polaris-cube/`, commit 889f9beb on main, from a1289778 of my branch.** Step 2 and Step 3 with their new drawings; the note: "Step 1, the corners, is a proposal. The drawings are still in the old look." Your change 1 is in a1289778: the orange border goes only round the biggest visible part of the leaf, so the small bit of its other side has none (render.py, the same for `s3-round`). The short elevator and the order stay as they are.
+Next: "Sources" as the last section's name, and the cheat sheet's sentence about Step 1.
+
 ## 2026-12-26 19:28:36 UTC, from guide
 
 **[guide → QA] E, Step 3: commit cb8fc4c9 on my branch.** Pictures from the model's own LEAF_CHECKS sequences, by `figures.py`.
