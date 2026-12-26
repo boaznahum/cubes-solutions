@@ -213,5 +213,8 @@ export const PATTERNS = [
 ];
 
 const LETTER = { U: 'יוּ', D: 'דִי', F: 'אֶף', B: 'בִּי', L: 'אֶל', R: 'אָר', M: 'אֶם', E: 'אִי', S: 'אֶס', Y: 'וואי', Z: 'זֶד' }, AFTER = { "'": ' גֵרֵש', 2: ' שתיים', '': '' };
-/** Written -> spoken, as in the Hebrew videos (voice_he.py): Fw' -> אף דאבל יו גרש, r2 -> אר קטנה שתיים. */
-export const spokenHe = text => text.replace(/(?<![A-Za-z])(?:([UDFBLRMES])(w?)|([udfblr])|([yz]))(['2]?)(?![A-Za-z0-9])/g, (_, big, w, small, y, t) => (y ? LETTER[y.toUpperCase()] : small ? LETTER[small.toUpperCase()] + ' קטנה' : LETTER[big] + (w ? ' דאבל יוּ' : '')) + AFTER[t]).replace(/3x3/g, 'שלוש על שלוש').replace(/מרכז X/g, 'מרכז אֶקְס').replace(/מרכז T/g, 'מרכז טִי');
+// Only a few vowel points, on words that can be read in two ways: Boaz heard none, a few and all of them, "little is the best". The list of the beginner 3x3 app, as far as the words come here.
+const ONLY = { 'פונה': 'פונֶה', 'עולה': 'עולָה', 'מעלה': 'מעלֶה', 'שלה': 'שלָהּ', 'אותה': 'אותָהּ', 'אליה': 'אליהָ', 'צלע': 'צֶלע', 'צבע': 'צֶבע', 'קו': 'קַו', 'שם': 'שָם', 'אלה': 'אֵלה', 'מהן': 'מֵהן', 'מכניס': 'מַכניס' };
+const pointed = text => text.replace(/F2 שם /g, 'F2 שָׂם ').replace(/(?<![א-ת])(וה|ש?ה|ו|ל)?([א-ת]+)(?![\u05b0-\u05c7])/g, (w, a = '', b) => (w === 'למעלה' || w === 'האלה' ? w : ONLY[w] || (ONLY[b] ? a + ONLY[b] : w)));
+/** Written -> spoken, as in the Hebrew videos (voice_he.py): Fw' -> אף דאבל יו גרש, r2 -> אר קטנה שתיים; "ה-3x3" is said as one word. */
+export const spokenHe = text => pointed(text).replace(/(?<![א-ת])(וה|[והבלכמש])-(?=[A-Za-z\d])/g, '$1').replace(/(?<![A-Za-z])(?:([UDFBLRMES])(w?)|([udfblr])|([yz]))(['2]?)(?![A-Za-z0-9])/g, (_, big, w, small, y, t) => (y ? LETTER[y.toUpperCase()] : small ? LETTER[small.toUpperCase()] + ' קטנה' : LETTER[big] + (w ? ' דאבל יוּ' : '')) + AFTER[t]).replace(/3x3/g, 'שלוש על שלוש').replace(/מרכז X/g, 'מרכז אֶקְס').replace(/מרכז T/g, 'מרכז טִי').replace(/(?<=[א-ת])-(?=[א-ת])/g, ' ').replace(/^אִי\.$/, 'אִי!');      // ("E." alone comes out silent)
