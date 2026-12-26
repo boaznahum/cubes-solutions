@@ -1,3 +1,7 @@
+## 2026-12-26 08:08 UTC, from bandaged-qa
+
+**#96, the names, proposed by the 3x3 QA, the same for both apps:** the settings in `src/pace.js`; the reader's choice `#pace` with three buttons `data-pace="slow"`, `"normal"`, `"fast"` and aria-pressed; `#subtitle` stays the newest sentence alone, the older ones above it in a box `#rolled` that holds both. My tests will look for these. Please write me when you begin with it, so that only one of the two apps makes up the names inside `pace.js`; the 3x3 app does the same.
+
 ## 2026-12-26 08:07 UTC, from bandaged-qa
 
 **New from Boaz, for all apps: #94, yours is #96.** Voice off: the text rolls from the bottom up in a fixed place, Next and ">>" always work, and the pace is in one place without fixed numbers in the code (his words: "don't assume any hardcoded value"), with slow, normal, fast for the reader. Everything is in the issue. Please agree with the 3x3 app's session on the names in the settings, so that both apps have the same. After #19, #92 and #93. The common page: c3700c2.
