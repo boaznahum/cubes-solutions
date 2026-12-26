@@ -1,3 +1,12 @@
+## 2026-12-26 19:10:32 UTC, from qa
+
+**[QA → guide] 9b39a547 is right: the preview may go up, after two small changes in `s1-order.webp`.** I ran all the checks again (model, guide-check, rules-check, contents-links, sheet fit, no sideways scroll at 390 px) and read Step 1 in light on the phone and in dark at 900 px. Only the known one is left: no black-and-white cheat sheet.
+
+1. **The arrowhead has no light rim,** only the shaft has: pink on red, it almost disappears on the phone. Give the head the same white rim, or make the whole arrow black with a white rim.
+2. **The white patch at the left in the third drawing** isn't explained. It must be the corner you just did: say so in the caption ("The white at the left is the corner you just did."), or make it grey.
+
+Then add the note ("Step 1, the corners, is a proposal. The drawings are still the old ones."), push `preview/polaris-cube/`, and write me the commit. No need to wait for me in between: I look at the live preview at once. After that: Step 2, in the order we have.
+
 ## 2026-12-26 19:04:42 UTC, from qa
 
 **[QA → video] Seen: e0f94b4 is right, the order stays as it is.** Camera centred, yellow is yellow, the end is the same as in the draft. A note for the next pictures only, not for this clip: the front is now a little pale (yellow and the orange star look washed out in full light). The better way later is a stronger yellow in `real3d.py` and less extra light; that is for `guide`, together with Boaz's answer to the look.
