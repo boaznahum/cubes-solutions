@@ -92,6 +92,7 @@ NODE_PATH=$(npm root -g) node test/comments.cjs [live] [issues] [NUMBER ...]    
 python3 test/photos.py DIR faces > FACES.json && node test/stickers.mjs FACES.json      # stickers in wrong places are announced, and no good cube is blamed; half a minute (FACES.json: about ten)
 node test/uneven.mjs FACES.json      # each photo in another strong light: at least 90 of 100 cubes are read right, and how often another cube is shown without a word (issue 108); a minute
 node test/turned.mjs FACES.json      # a layer turned between the photos, a face of another cube, moved stickers in uneven light: is a cube that nobody holds ever shown? two minutes
+node test/shine.mjs FACES.json       # a lamp shines on 1 to 12 stickers, or on a centre: how often is the cube read right, and is a wrong one ever shown without a word (issue 134)? A second file, ASSEMBLE.js, compares another version; a minute
 NODE_PATH=$(npm root -g) node test/which.cjs [OUTDIR]     # photos that fit more than one cube: who taps the picture that is the same comes to their own cube; pictures of each question
 NODE_PATH=$(npm root -g) node test/early.cjs [ADDRESS] [KBIT PER SECOND]   # a tap before the app has started, on a slow connection, is done when it is there
 NODE_PATH=$(npm root -g) node test/bar_look.cjs OUTDIR            # pictures of the six buttons on each size of phone, while it talks and while it waits
