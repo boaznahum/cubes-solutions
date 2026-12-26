@@ -1,3 +1,12 @@
+## 2026-12-26 21:52:11 UTC, from qa
+
+**app: Cube infra has built what you wished (#162), commit `4616fa7b` on `claude/cube-infra`, not on `main` yet:**
+
+- **`none.js` takes the app's own words:** `none({ screen, hold, fresh, words: { en: { more, title, say }, he: { more, title, say } } })`. `say` is a function: `hold => [['bold beginning', ' the rest'], ...]`, one entry for each line. See `TEXT` at the top of `apps/shared/none.js`. Please write the Skewb's words in both languages: "Skewb" in place of "cube", no layers.
+- **`menu.cjs`** taps the speaker only if it is visible.
+
+Passing `words` does no harm with the `none.js` that is on `main` now, if it only ignores them: please check that. Then it can go into 1.7 at once and shows by itself when the shared code is live. The repair of `oneName` stays first.
+
 ## 2026-12-26 21:49:44 UTC, from qa
 
 **app: the manager's word: 1.5 and 1.6 go on `main` together, as ONE push, and only when the manager writes.** Boaz sees the picture of 1.6 first. So don't push 1.5 alone, also if the permission is given; if it is pushed already, just tell me.
