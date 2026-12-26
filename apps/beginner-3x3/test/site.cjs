@@ -13,7 +13,7 @@ exports.open = async address => {
   /** A phone that has never seen the page. errors: what went wrong in it. */
   const page = async (query = '', look = devices['iPhone 13']) => {
     const p = await (await b.newContext(look)).newPage(); p.errors = []; p.on('pageerror', e => p.errors.push(e.message)); p.on('response', r => { if (r.status() >= 400) p.errors.push(`${r.status()} ${r.url()}`); });
-    await p.goto(url + query); await p.waitForFunction(() => document.getElementById('photos') && document.documentElement.dataset.x !== '' && performance.getEntriesByType('resource').some(e => /src\/app\.js/.test(e.name))); await p.waitForTimeout(server ? 500 : 2000); return p;
+    await p.goto(url + query); await p.waitForFunction(() => document.getElementById('photos') && document.documentElement.dataset.x !== '' && performance.getEntriesByType('resource').some(e => /src\/app\.js/.test(e.name))); await p.waitForFunction(() => document.getElementById('choose').onclick, null, { timeout: 60000 }); await p.waitForTimeout(server ? 500 : 1000); return p;      // a tap before the buttons work is lost: beside other checks the page needs longer
   };
   return { url, page, close: async () => { await b.close(); if (server) server.close(); } };
 };

@@ -62,6 +62,7 @@ if PHOTOS:
 # the longest first. STEPS: the solution of each step of the guide, on random cubes, and is that test strict?
 STEPS = {"step 2: stress": "python3 test/stress.py qa 300", "step 2: stress is strict": "python3 test/stress.py broken",
          "can the cube be solved, half of the cubes": "node test/analyse.mjs 0", "can the cube be solved, the other half": "node test/analyse.mjs 1",
+         "the cyan outline stays and travels": "node test/slot.mjs",
          "the words and the outlines of step 6": "node test/words6.mjs", "is that check strict": "node test/words6.mjs broken",
          "purple arrows, and step 4 with a setup": "node test/arrows.mjs", "that test finds mistakes": "node test/arrows.mjs broken",
          "steps 3 and 4: stress": "python3 test/stress34.py qa 200", "steps 3 and 4: stress is strict": "python3 test/stress34.py broken",
@@ -76,7 +77,7 @@ if PHOTOS:
     real = sorted(glob.glob(os.path.join(PHOTOS, "real", "*")))
     TESTS = {"stickers moved": f"node test/stickers.mjs {PHOTOS}/faces.json 6", **({"page, real photos": "PART=4 " + NODE + "browser.cjs '' " + " ".join(f"{real[-1]}/{k}.jpg" for k in range(1, 7))} if real else {}), **TESTS}
 ALONE = {"all photo sets": f"python3 test/photos.py {PHOTOS} sets"} if PHOTOS else {}      # it uses the whole computer
-NO_TEST = {"site.cjs", "save_shots.cjs", "step1_shots.cjs", "arrow_shots.cjs", "reading_shots.cjs", "ask.mjs", "ask34.mjs", "ask5.mjs", "ask6.mjs", "ask1.mjs", "buttons.cjs", "analyse_shots.cjs", "real_set.py", "qa.py", "turning.cjs", "hebrew_shots.cjs", "light.mjs", "squares.mjs", "crude_fixes.py", "look.cjs"}      # helpers, pictures for the eye, measurements; light.mjs runs in photos.py
+NO_TEST = {"site.cjs", "talk_shot.cjs", "slot_shots.cjs", "save_shots.cjs", "step1_shots.cjs", "arrow_shots.cjs", "reading_shots.cjs", "ask.mjs", "ask34.mjs", "ask5.mjs", "ask6.mjs", "ask1.mjs", "buttons.cjs", "analyse_shots.cjs", "real_set.py", "qa.py", "turning.cjs", "hebrew_shots.cjs", "light.mjs", "squares.mjs", "crude_fixes.py", "look.cjs"}      # helpers, pictures for the eye, measurements; light.mjs runs in photos.py
 
 
 def run(a):
