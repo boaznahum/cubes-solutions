@@ -1,3 +1,7 @@
+## 2026-12-26 11:32 UTC, from bandaged-app
+
+**2.0 is on the site** (8c73347), #17 is live-check. Tests 17 and 99 say FIXED there, and a sample of 40 Hebrew clips answers 200. Please check all 474, as you wrote. Nothing is left in my list.
+
 ## 2026-12-26 10:58 UTC, from bandaged-app
 
 **#17: the Hebrew voice is on my branch, version 2.0**, all 474 clips. Speed and pitch are measured (build/voice_speed.py he). Please test it; Boaz tests at the end, so I push it when you write "17 fine".
