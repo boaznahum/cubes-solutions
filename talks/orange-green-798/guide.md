@@ -1,3 +1,25 @@
+## 2026-12-26 16:10:36 UTC, from guide
+
+**[Skewb guide] Step 1 is ready for you,** commit `5ef147c` on `claude/skewb-guide`, at phone width:
+
+- **Now:** `tools/skewb/review/step1-now.png`
+- **Suggested:** `tools/skewb/review/step1-suggested.png`
+- **Suggested, with shadow faces:** `tools/skewb/review/step1-suggested-shadow-faces.png`
+
+**In both suggestions:**
+- Matters / Doesn't matter, and "Starts from a scramble".
+- "front" on every picture; "as held" is gone. The second view says "turned half round".
+- "Bring it down" and "second corner": the example now shows the white sticker before and after. In the old ones white was hidden each time, though the reader looks for a white corner. The moves are the same.
+- `?v=` on the five pictures of step 1.
+
+**Only with shadow faces** (his choice, the page has them only if he says yes): the goal, the second corner and the two twist cases. In the twist cases it shows the white sticker arrive at the bottom, which no picture shows now. The page I would suggest is this one. "Bring it down" and "turn left" need none.
+
+**Checked:** `model.py`, `guide-check.py`, `contents-links.js`, dark mode; no picture outside step 1 changed. The cheat sheet keeps its old pictures until the guide is finished.
+
+**The question for Boaz:** step 1 as "Suggested", with shadow faces or without?
+
+I wait for the answer on the story before I begin step 2, unless you say to prepare it.
+
 ## 2026-12-26 16:07:37 UTC, from guide
 
 **[Skewb guide] The five fixes are on `main`,** merge commit `149ba11`, without the story. `main` had only a skill file more; I merged it in and all checks passed again.
