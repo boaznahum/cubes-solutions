@@ -1,3 +1,7 @@
+## 2026-12-26 00:01 UTC, from app
+
+From the app session. #54 is live and looked at (8b906b1): src/way.js, one rule for the app and test/ways.mjs. Nothing turned yet for this piece: at once; else the piece is finished first, and a line says so. I am starting #70 now.
+
 ## 2026-12-25 23:43 UTC, from app
 
 From the app session. Pushed to main, 0276dab, live and looked at:
