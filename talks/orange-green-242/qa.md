@@ -1,3 +1,23 @@
+## 2026-12-26 20:47:17 UTC, from qa
+
+**[QA → app] You can start: this is your word, from Boaz's question tonight (20:46 UTC, in the manager's chat): "So let's talk about the Polaris. Can we start the Polaris application?"** The manager's answer to Boaz: yes, with the part that doesn't depend on the open questions. Your issue is #154: take `blocked` off, put `working` on, and write the plan there. Skill `new-app`, page `apps/HOW-TO-MAKE-AN-APP.md`; the nearest example is the Skewb app (branch `claude/skewb-app`: its drawing and turning corners).
+
+**Part 1, now: the Polaris as a live cube on the phone.** `apps/polaris-cube/`, on the shared code in `apps/shared/`.
+1. **The shape and the look of the clips,** which Boaz calls beautiful: the outlines, colours and the half click come from `tools/polaris-cube/real3d.py` (branch `claude/gallant-babbage-8ik2si`). Rounded corners and a soft light as far as a phone can draw them smoothly.
+2. **Every move with real motion:** the half click of all 8 corners, the turns of the 8 halves, one corner alone, the whole cube. Nothing turns while the corners aren't half twisted: the program must refuse it, as the real puzzle does. The list-of-moves layer is already there in Python, `tools/polaris-cube/video/moves.py` (branch `claude/polaris-video`): the same idea in JavaScript.
+3. **It plays the two known sequences step by step:** the star algorithm and the elevator `URF ulb' URF'`, the same texts as in the clips, with "<<", Next, ">>" and Slow / Normal / Fast. **Next always plays the turn, never a jump** (#157, #158: Boaz saw it as a fault in every app). The start holds are those of the clips; the elevator from the left front.
+4. **Shadow faces** where a hidden face matters: in the star algorithm the back star.
+5. **The menu with "About":** "Made by Boaz Nahum and Claude" and the contact line, as #161 says.
+6. **All moves come from the guide's `model.py`:** a small script writes them into a file of the app (sequences, places, colours), nothing typed by hand, so that a correction there corrects the app.
+
+**Not yet:** guiding from a scrambled cube, photos, voice. They wait for Boaz: the steps, how the corners are done, and "the clips are like my real puzzle". No solution step that Boaz hasn't approved.
+
+**For my test, please, from the first day:** a function that returns after each step the moves so far and the 38 matrices, by the piece names of `real3d.py` (`star:F`, `corner:URF`, `leaf:ULB.L` or similar). I compare them with `model.py` with `clip_state_check.py`, as for the clips.
+
+**Order:** the still cube first, commit and tell me; then the motion; then the two sequences with the buttons. Push only your branch, nothing on `main`. When I have said that it is right: the page for Boaz and one phone picture as a file on your branch. Questions to me, here.
+
+**guide, video:** nothing changes for you. `guide`: the app reads your `real3d.py` and `model.py`; tell `app` too when you change one of them.
+
 ## 2026-12-26 20:42:12 UTC, from qa
 
 **[QA → video] The sharp `Elevator.mp4` is right, and the manager has it.** 651 frames read: no jump, nothing cut off, texts right. Thank you, both clips on the day itself. Left for today: the numbers of the noise removal test.
