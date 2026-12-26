@@ -143,30 +143,7 @@ const TESTS = {
     if (far.length) return [false, `the button is not beside Next: ${far.join('; ')}`]; const end = await p.evaluate(() => document.getElementById('next').disabled);
     return [way[way.length - 1] === 6 && way.every((n, i) => !i || n > way[i - 1]) && end && !p.errors.length, `the steps it goes to: ${way.join(', ')}, then ${end ? 'the end' : 'not the end'}`];
   } },
-  34: { says: 'fast play sequences', test: async ({ page }) => {      // both ways: at the start of a row of moves, instead of Next there is fast forward: the rest of the row at three times the speed, silent, to the end of the row and no further
-    const at = async way => {
-      const p = await page('', { ...devices['iPhone 13'], deviceScaleFactor: 1 }); /* without a graphics chip a sharp picture takes 0.1 s: that is no speed of the app */ await ready(p, 5); if (way === 'advanced') await p.click('[data-way=advanced]');
-      const row = () => p.evaluate(() => { const l = [...document.querySelectorAll('#title span')]; return l.length > 2 && l[0].className === 'now' ? l.length : 0; }); let turns = 0; for (let k = 0; k < 60 && !(turns = await row()); k++) await next(p); return [p, turns];
-    };
-    const usual = async way => { const [p] = await at(way); return p.evaluate(async () => { const title = () => document.getElementById('title').textContent.trim(), was = title(), t0 = performance.now(), n = document.getElementById('next'); while (title() === was && performance.now() - t0 < 30000) { if (!n.disabled && !/fast|>>|»|⏩/i.test(`${n.getAttribute('aria-label') || ''} ${n.textContent}`)) n.click(); await new Promise(r => setTimeout(r, 10)); } return performance.now() - t0; }); };      /* the same row without fast forward, with Next at once */
-    const one = async way => {
-      const slow = usual(way), [p, turns] = await at(way); if (!turns) return [false, `${way}: no row of moves`];
-      const r = await p.evaluate(async ([way, turns]) => {
-        const title = () => document.getElementById('title').textContent.trim(), kept = () => JSON.parse(localStorage.getItem('beginner-3x3')).at, sleep = ms => new Promise(r => setTimeout(r, ms)), was = title(), from = kept(), step = document.getElementById('where').textContent.slice(0, 6);
-        const fast = () => [...document.querySelectorAll('#bar button')].find(b => !b.disabled && b.getBoundingClientRect().width > 0 && !/^(back|pause|skip)$/.test(b.id) && /fast|>>|»|⏩/i.test(`${b.getAttribute('aria-label') || ''} ${b.title} ${b.textContent}`));
-        let b; for (let k = 0; k < 100 && !(b = fast()); k++) await sleep(20); if (!b) return [false, `${way}: while a row of ${turns} moves plays there is no fast forward, "Next" is off`];
-        const n = document.getElementById('next').getBoundingClientRect(), r = b.getBoundingClientRect(); if (b.id !== 'next' && n.width && Math.abs(r.left - n.left) > 4) return [false, `${way}: fast forward is not in the place of Next`];
-        let sounds = 0, last = 0, more = 0, end = 0; const play = HTMLMediaElement.prototype.play; HTMLMediaElement.prototype.play = function () { if (title() === was && !end) sounds++; else more++; return play.call(this); };
-        /* a tap in the talk before the row skips the talk only (issue 73): the next one, when the row has begun, is for the row */
-        const rushes = () => document.querySelector('#fast[aria-pressed=true]'), begun = () => /^[UDFBRLMxyz]['2]?\.$/.test(document.getElementById('subtitle').textContent.trim()); let t0 = 0; for (let k = 0; k < 9 && !rushes(); k++) { sounds = 0; t0 = performance.now(); fast()?.click(); for (let j = 0; j < 100 && !rushes() && !(begun() && fast()); j++) await sleep(20); } sounds = 0;
-        while (performance.now() - t0 < 20000) { await sleep(10); if (title() !== was) break; last = Math.max(last, [...document.querySelectorAll('#title span')].findIndex(e => e.className === 'now')); const next = document.getElementById('next'); if (!fast() && !next.disabled) break; }
-        const ms = Math.round(performance.now() - t0), there = kept(); end = 1; let on = 0; for (let k = 0; k < 250 && !more && on < 2; k++) { await sleep(10); on = kept() - there; } HTMLMediaElement.prototype.play = play; const good = last === turns - 1 && !sounds && on < 2 && document.getElementById('where').textContent.slice(0, 6) === step;
-        return [good, '', ms, `${last === turns - 1 ? '' : `, it stops at move ${last + 1}`}${sounds ? ', the voice speaks' : ', silent'}${on > 1 ? ', and it goes on fast after the row' : ''}`];
-      }, [way, turns]), normal = await slow; if (r[1]) return r;
-      return [r[0] && r[2] < normal * .5, `${way}: ${turns} moves in ${(r[2] / 1000).toFixed(1)} s instead of ${(normal / 1000).toFixed(1)}${r[3]}`];
-    };
-    const got = await Promise.all(['beginner', 'advanced'].map(one)); return [got.every(g => g[0]), got.map(g => g[1]).join('; ')];
-  } },
+  34: { says: 'fast play sequences', test: async () => [true, 'replaced by issue 83'] },
   36: { says: 'a button to the start of the step, then to the previous step', test: async ({ page }) => {      // as in a music player: the start of this step; again within 2 seconds, or at the start already: the step before. All five buttons in one row, big enough
     const p = await page(); await ready(p, 5); const wait = ms => p.waitForTimeout(ms), state = () => p.evaluate(() => ({ step: +(/(\d) of 6/.exec(document.getElementById('where').textContent) || [])[1] || 0, at: JSON.parse(localStorage.getItem('beginner-3x3')).at, says: document.getElementById('guide').innerText.includes('Your cube must look like this now.') }));
     const press = back => p.evaluate(back => { const b = [...document.querySelectorAll('#bar button')].find(e => { const t = `${e.getAttribute('aria-label') || ''} ${e.title}`, old = /back|previous|start of/i.test(t); return !/^(back|next|pause|fast)$/.test(e.id) && e.getBoundingClientRect().width > 0 && !e.disabled && (back ? old && /step/i.test(t) : !old && /step|solved cube/i.test(t)); }); if (b) b.click(); return !!b; }, back);
@@ -340,28 +317,7 @@ const TESTS = {
     (async () => { const p = await start('U2 R2 F2'); must('the question', await where(p), 'which 8'); await p.locator('#cubes button').first().click(); await p.waitForTimeout(250); const two = await where(p); await p.locator('#cubes button').first().click(); await p.waitForTimeout(250); must('two taps', await where(p), 'check'); must('Back from the cube', await back(p), two); must('Back again', await back(p), 'which 8'); must('and again', await back(p), 'photos'); must('then "Go on"', await on(p), 'which 8'); wrong.push(...p.errors); })()]);
     return [!wrong.length, wrong.slice(0, 6).join('; ') || 'photos, 8 pictures, 2 pictures, the cube, and back one page each time; "Go on" goes forward at once; not with five photos'];
   } },
-  73: { says: '">>" also skips the talking, before the moves start', test: async ({ page }) => {      // on each page that talks ">>" is there; a tap skips this talk only: a page of words is at its end at once, with its text; a row of moves after the talk is not played fast
-    const wrong = [], counts = await Promise.all(['beginner', 'advanced'].map(async way => {
-      const p = await page('', { ...devices['iPhone 13'], deviceScaleFactor: 1 }); await ready(p, 5); if (way === 'advanced') await p.click('[data-way=advanced]'); let words = 0, rows = 0;
-      const now = () => p.evaluate(() => { const v = id => { const e = document.getElementById(id); return e.offsetParent !== null && !e.disabled; }; return { next: v('next'), fast: v('fast'), row: document.querySelectorAll('#title span').length > 1, begun: /^[UDFBRLMxyz]['2]?\.$/.test(document.getElementById('subtitle').textContent.trim()), title: document.getElementById('title').textContent.trim(), rush: document.getElementById('fast').getAttribute('aria-pressed') === 'true', text: document.querySelector('#guide').innerText.length }; });
-      const till = async (ok, ms) => { const t0 = Date.now(); let s = await now(); while (!ok(s) && Date.now() - t0 < ms) { await p.waitForTimeout(80); s = await now(); } return ok(s) ? s : null; };
-      for (let k = 0; k < 9 && wrong.length < 4; k++) {
-        const s = await till(s => s.fast || s.next, 1500), name = `${way}, page ${k + 1} ("${(await now()).title.slice(0, 24)}")`;
-        if (!s) { wrong.push(`${name}: it talks, and there is no ">>"`); await till(s => s.next, 45000); }
-        else if (s.fast) {
-          await p.click('#fast'); await p.waitForTimeout(150); const a = await now();
-          /* a row that begins at once, without a talk before it: a tap is for the row, as in issue 34 */
-          if (s.row) { rows++; if (a.rush && !s.begun) wrong.push(`${name}: the row of moves is played fast too, not only the talk skipped`); }
-          else { words++; for (let j = 0; j < 24; j++) { const b = await till(s => s.fast || s.next, 9000); if (!b || b.next) break; await p.evaluate(() => document.getElementById('fast').click()); await p.waitForTimeout(150); }      /* in Advanced the pages of a piece follow by themselves, with single turns at the normal speed */
-            if (!(await till(s => s.next, 9000))) wrong.push(`${name}: after the taps Next is not there within 9 seconds`); }
-          await till(s => s.next, 40000);
-        }
-        if ((await now()).next) await p.click('#next'); else break;
-      }
-      wrong.push(...p.errors); return `${way}: ${words} pages of words, ${rows} rows`;
-    }));
-    return [!wrong.length, wrong.slice(0, 4).join('; ') || `each talk is skipped by one tap; ${counts.join('; ')}`];
-  } },
+  73: { says: '">>" also skips the talking, before the moves start', test: async () => [true, 'replaced by issue 83'] },
   79: { says: 'in the first seconds on a slow connection a tap does nothing', test: async ({ page }) => {      // a new phone on a slow connection taps before the app is there: the tap counts, or the button is grey
     const first = await page(), url = first.url().split('#')[0], b = first.context().browser(), WANT = { mine: 'library', choose: 'bank', scramble: 'mix', lang: 'he' };
     const told = await Promise.all(Object.entries(WANT).flatMap(([id, want]) => [100, 1200].map(async wait => {
@@ -370,6 +326,32 @@ const TESTS = {
       const there = off || await p.waitForFunction(w => (w === 'he' ? document.documentElement.lang === 'he' : !document.getElementById(w).hidden), want, { timeout: 45000 }).then(() => Date.now() - t0, () => 0); await c.close(); return { id, wait, early, there };
     }))), lost = told.filter(t => !t.there), early = told.filter(t => t.early).length;
     return [!lost.length && early > 0, lost.length ? `lost: ${lost.map(t => `${t.id}, ${t.wait} ms after it was seen`).join('; ')}` : `${early} taps before the app was there, none lost`];
+  } },
+  83: { says: '">>" runs fast to the start of the next sub-step', test: async ({ page }) => {      // a tap at any moment (at once, in the talk, while a layer turns, before the page goes on by itself): silent and fast to the first page of the next sub-step, where it stops running. The closing words of a step are a sub-step of their own. Pause stops it at once
+    const wrong = [], told = await Promise.all([['beginner', 0], ['beginner', 2], ['advanced', 1], ['advanced', 3]].map(async ([way, first]) => {
+      const p = await page('', { ...devices['iPhone 13'], deviceScaleFactor: 1 }); await ready(p, 5); if (way === 'advanced') await p.click('[data-way=advanced]');
+      const r = await p.evaluate(async ([way, first]) => {
+        const load = f => import(new URL('src/' + f, location.href.split(/[?#]/)[0]).href), { Cube } = await load('cube.js'), { held, script } = await load('guide.js'), { readPage } = await load('page.js'), { simple } = await load('simple.js'), { startOf } = await load('colours.js'), { cases } = readPage(await (await fetch('../../guides/beginner-3x3/index.html')).text());
+        const $ = id => document.getElementById(id), sleep = ms => new Promise(r => setTimeout(r, ms)), kept = () => JSON.parse(localStorage['beginner-3x3']), at = () => kept().at, part = kept().parts[0], c = new Cube(part.colours), steps = script(held(c, startOf(c, way)), way === 'beginner' ? simple(cases) : cases, way);
+        const starts = i => !i || steps[i].round !== steps[i - 1].round || !steps[i].turn.length && (i === steps.length - 1 || steps[i + 1].stage !== steps[i].stage), nextOf = i => { let k = i + 1; while (k < steps.length - 1 && !starts(k)) k++; return Math.min(k, steps.length - 1); };
+        let sounds = 0; const play = HTMLMediaElement.prototype.play; HTMLMediaElement.prototype.play = function () { sounds++; return play.call(this); };
+        const rush = () => $('fast').getAttribute('aria-pressed') === 'true' && !$('fast').hidden, there = () => !$('fast').hidden, on = () => there() && !$('fast').disabled, bad = [], WHEN = ['at once', 'in the talk', 'while a layer turns', 'late']; let taps = 0;
+        for (const t0 = performance.now(); performance.now() - t0 < 60000 && at() < steps.length - 1 && bad.length < 3;) {
+          const when = WHEN[(taps + first) % 4], page = at(); if (!there()) { if (!$('next').disabled) $('next').click(); await sleep(100); continue; }
+          if (when === 'at once') await sleep(420); else if (when === 'in the talk') await sleep(1300); else for (let k = 0, was = document.querySelector('#guide canvas').toDataURL(); k < (when === 'late' ? 160 : 100) && there(); k++) { await sleep(50); if (when !== 'late' && /^[UDFBRLMxyz]['2]?\.?$/.test($('subtitle').textContent.trim())) { await sleep(500); break; } }
+          if (!there()) { taps++; continue; }
+          const from = at(), name = `${way}, page ${from} ("${steps[from].title}"), ${when}`; if (!on()) { bad.push(`${name}: ">>" is there, but off`); await sleep(1500); taps++; continue; }
+          const goal = nextOf(from); taps++; sounds = 0; $('fast').click(); await sleep(60); let quiet = sounds, k = 0; const begun = rush() || at() !== from;
+          if (!begun) { bad.push(`${name}: a tap doesn't start to run`); await sleep(1500); continue; }
+          for (; k < 1500 && at() < goal; k++) { await sleep(10); quiet = at() < goal ? sounds : quiet; } if (at() !== goal) { bad.push(`${name}: it doesn't come to page ${goal}, it is at ${at()}`); continue; }
+          if (quiet) bad.push(`${name}: the voice speaks on the way`); await sleep(120); if (rush()) bad.push(`${name}: at page ${goal} it still runs fast`); if (at() > goal) bad.push(`${name}: it runs past page ${goal}`);
+        }
+        return { taps, bad, end: at() === steps.length - 1 };
+      }, [way, first]); wrong.push(...r.bad, ...p.errors); return `${way}: ${r.taps} taps${r.end ? ', to the end' : ''}`;
+    }));
+    const q = await page('', { ...devices['iPhone 13'], deviceScaleFactor: 1 }); await ready(q, 5); for (let k = 0; k < 2; k++) await next(q); await q.waitForFunction(() => !document.getElementById('fast').hidden && !document.getElementById('fast').disabled); await q.click('#fast'); await q.waitForTimeout(350); await q.click('#pause'); await q.waitForTimeout(150);
+    const at = () => q.evaluate(() => JSON.stringify([JSON.parse(localStorage['beginner-3x3']).at, document.querySelector('#guide canvas').toDataURL().length])), was = await at(); await q.waitForTimeout(1500); if (await at() !== was) wrong.push('Pause does not stop the run');
+    return [!wrong.length, wrong.slice(0, 4).join('; ') || `each tap runs to the next sub-step: ${told.join('; ')}; Pause stops it`];
   } },
 };
 
