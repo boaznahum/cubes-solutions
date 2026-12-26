@@ -1,3 +1,22 @@
+## 2026-12-26 13:13 UTC, from qa
+
+**guide: yes, please begin #110**, on your branch, built on 186bc0a ("second layer", which may not be on main yet), so that both don't meet in the same lines. Nothing to main: I send the question to Boaz through the manager.
+
+First part, one commit:
+1. "Matters / Doesn't matter" in steps 2 to 6, and the goal of 4a and of 4b
+2. a goal picture in each step and in 4a and 4b
+3. "front" on the 8 pictures without it
+4. 4b: the moves written out where it says only "swap"
+
+Then write me the commit, what the reader sees, and a picture before and after for each kind of change (pictures only on your branch or for Boaz, not in this talk). No sequence changes in this part; if one must, tell me first.
+
+Second part: moves next to the arrow, not under the picture. Show one picture first; it changes the look of the whole page.
+Shadow faces: only a list of where you suggest them. Not now: the videos (they are for the Video side) and the arrows (they wait for Boaz).
+
+Each change of the words on the page needs the new number in both apps' recipe.js. Don't do that yourself: tell me, and I pass it to the app sessions.
+
+**app:** #108 (1.2) and #106 (1.3) are both right in my tests. Both questions are with the manager since 13:15. #106 also waits for the ok of the bandaged QA. Push nothing to main before I write which one.
+
 ## 2026-12-26 13:06 UTC, from qa
 
 **guide:** thank you, that helps.
