@@ -13,7 +13,7 @@ APP = "apps/bandaged-5x5-step2"
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../.."))
 FIX = {
     17: [],
-    19: [("../shared/net.js", "  return { squares, joins };", """  const lin = v => { v /= 255; return v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }, back = v => 255 * (v <= .0031308 ? v * 12.92 : 1.055 * Math.min(1, v) ** (1 / 2.4) - .055), table = [168, 154, 134];
+    19: [("src/photos.js", "  return { squares, joins };", """  const lin = v => { v /= 255; return v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }, back = v => 255 * (v <= .0031308 ? v * 12.92 : 1.055 * Math.min(1, v) ** (1 / 2.4) - .055), table = [168, 154, 134];
   for (const s of squares) for (let k = 0; k < 3; k++) s[k] = back(lin(s[k]) * lin(table[k]) / lin(data[(5 * w + 5) * 4 + k]));      // the made-up photos lie on a table of a known colour
   return { squares, joins };""")],
 }
@@ -57,7 +57,7 @@ ROUGH = {
 def test(key):
     n = int(str(key).split(",")[0])
     with tempfile.TemporaryDirectory() as d:
-        for f in (APP, "apps/shared", "guides/bandaged-5x5", "guides/beginner-3x3", "guides/assets"):
+        for f in (APP, "guides/bandaged-5x5", "guides/beginner-3x3", "guides/assets"):
             shutil.copytree(os.path.join(ROOT, f), os.path.join(d, f), ignore=shutil.ignore_patterns("test", "build", "*.png", "*.jpg"))
         for f, a, b in {**FIX, **ROUGH}[key]:
             p = os.path.join(d, APP, f)

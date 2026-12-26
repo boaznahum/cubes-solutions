@@ -13,17 +13,14 @@ import { PACE, timeFor } from './pace.js';
 import { about, packed, ready } from './bank.js';
 import * as mine from './mine.js';
 import { VERSION } from './version.js';
-import { ABOUT, NOTES } from './notes.js';
-import { menu } from '../../shared/menu.js';
-import { none } from '../../shared/none.js';
 import { FIRST } from './layers.js';
 import { lang, setLang, show, T } from './words.js';
 
 const $ = id => document.getElementById(id), KEEP = 'bandaged-step2';
 /** A text on the page: written here in English, shown in the reader's language, and again when the language changes. */
 const put = (el, text) => { el.dataset.en = text; el.textContent = show(text); };
-const SCREENS = ['photos', 'library', 'bank', 'mix', 'corners', 'which', 'none', 'check', 'lost', 'guide'];
-const screen = name => { if (['photos', 'library'].includes(name)) address(''); SCREENS.forEach(s => { $(s).hidden = s !== name; }); $('tools').hidden = name !== 'guide'; $('lang').hidden = name !== 'photos'; const full = name === 'guide' || ['lost', 'which', 'none'].includes(name); $('name').hidden = full; document.querySelector('main').classList.toggle('guiding', full); scrollTo(0, 0); };
+const SCREENS = ['photos', 'library', 'bank', 'mix', 'corners', 'which', 'check', 'lost', 'guide'];
+const screen = name => { if (['photos', 'library'].includes(name)) address(''); SCREENS.forEach(s => { $(s).hidden = s !== name; }); $('tools').hidden = name !== 'guide'; $('lang').hidden = name !== 'photos'; const full = name === 'guide' || name === 'lost' || name === 'which'; $('name').hidden = full; document.querySelector('main').classList.toggle('guiding', full); scrollTo(0, 0); };
 $('version').textContent = VERSION;
 const say = t => { put($('notice'), t); $('notice').hidden = !t; };
 
@@ -120,16 +117,15 @@ function ask(cube, done, key) {
 function question(cube, done, all, f, on) {
   // how to hold it: by the middle square, the colour of a face; the tiles next to it can have any colours. Where they are all of another colour, a layer is turned, and a warning says so (#64)
   const near = beside(f, 'bottom'), name = NAMES[cube.colours[f + '33']], middle = cube.colours[near[0][0] + '33'], tiles = new Set([0, 2, 4].map(k => cube.colours[near[k]]));
-  asked = [name, NAMES[middle]]; put($('whichHow'), `Look straight at the ${name} face, and keep the face with the ${NAMES[middle]} middle square at the bottom. Tap the picture that looks the same.`);
+  put($('whichHow'), `Look straight at the ${name} face, and keep the face with the ${NAMES[middle]} middle square at the bottom. Tap the picture that looks the same.`);
   $('whichTurned').hidden = tiles.size > 1 || tiles.has(middle); put($('whichTurned'), `Careful: the layers at the ${name} face are turned. Go by the middle squares, not by the tiles.`);
   $('whichWrong').hidden = !judge(cube).unsure || !!read?.moved; screen('which');
   $('faces').replaceChildren(...all.filter((c, i) => all.findIndex(d => on(d, f) === on(c, f)) === i).map((c, i) => {
     const b = document.createElement('button'), e = document.createElement('canvas'); b.setAttribute('aria-label', show(`Picture ${i + 1}`)); b.append(e); b.onclick = () => { settled.add(f); ask(c, done, String(i)); };
     requestAnimationFrame(() => flat(e, c, f)); return b;
-  })); fitting();
+  }));
 }
 $('whichBack').onclick = goBack;
-let asked = ['yellow', 'blue'];                                                  // the face to look at in the question that is asked now, and the middle square at the bottom
 
 // ---- "Is this your cube?": a square that was read wrong gets its right colour with a tap
 const view = new Drawing($('checkCube'));
@@ -402,8 +398,6 @@ const runOn = () => go(at + 1, 0, !starts(steps, at + 1));
 $('fast').onclick = () => { tapped = 0; if (rush && !paused) return; if (!busy) { runOn(); return; } hurry(true); voice.stop(); if (paused) { pauseIs('Pause'); free(); turnOf(false); } };
 function hold() { paused = true; holds++; gate = new Promise(r => { release = r; }); voice.stop(); pauseIs('Go on'); turnOf(true); }
 function free() { paused = false; release(); }
-let menuHolds = false, menuShut = Promise.resolve(), shutIt = () => {};                                                       // the menu is open: Pause, and it goes on after it, but not when the reader had pressed Pause before. left: they went to the guide, so it stays on Pause
-function behindMenu(on, left) { if (on) menuShut = new Promise(r => { shutIt = r; }); else shutIt(!left || menuHolds); if (on) { menuHolds = !$('guide').hidden && busy && !paused; if (menuHolds) hold(); } else if (menuHolds) { menuHolds = false; if (!left && busy && paused) $('pause').click(); } }
 
 /** Shows step i. One thing after the other: a sentence, then the turn it speaks of, then the next sentence. Then the cases, one by one:
  *  "Look at case 2" while its outlines fade in, time to look, the answer. A step with nothing to do goes on by itself. */
@@ -461,7 +455,7 @@ async function go(i, done = 0, fast = false) {               // done: turns of t
   if (!tries.length) drawing.show(cube, s.marks);
   if (rush && !s.end) { await gate; if (on()) runOn(); return; }
   busy = false; hurry(false); pauseIs('Repeat'); turnOf(s.wait);
-  if (!s.wait && !s.end) { await new Promise(r => setTimeout(r, PACE.nextPage / tempo())); if (await menuShut === false) { menuShut = Promise.resolve(); if (on() && !busy) turnOf(true); return; } if (on() && !busy) go(i + 1); }
+  if (!s.wait && !s.end) { await new Promise(r => setTimeout(r, PACE.nextPage / tempo())); if (on() && !busy) go(i + 1); }
 }
 go.run = 0;
 /** The outlines of the case in line i: one that doesn't fit, now or on a tile before, or the one that fits, with its checks under it. */
@@ -511,8 +505,7 @@ $('again').onclick = () => {
   halt(); go(0);
   put($('where'), 'Your cube must look like this, or press New cube.');
 };
-$('restart').onclick = () => { halt(); newPhotos(); };
-function newPhotos() { photos = []; look(); screen('photos'); }
+$('restart').onclick = () => { halt(); photos = []; look(); screen('photos'); };
 // the other way: from the start of the case that the reader is in; if it has been turned already, from the next one, and this screen goes on as it was
 document.querySelectorAll('[data-way]').forEach(b => { b.onclick = () => { if (b.dataset.way === wayNow()) return; const r = steps[at].round, later1 = inside(), one = wayAt(way, r) === b.dataset.way; way = changed(way, r + later1, b.dataset.way); steps = script(start, cases, way, from, later);
   if (!later1) { jumped = -1; go(steps.findIndex(s => s.round === r)); return; }
@@ -526,8 +519,6 @@ const fixed = [];                                                    // the text
 for (const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); w.nextNode();) { const n = w.currentNode, en = n.data.trim(); if (en && !n.parentNode.closest('script,.lang')) fixed.push([t => { n.data = n.data.replace(n.data.trim(), () => t); }, en]); }
 for (const e of document.querySelectorAll('[aria-label]')) fixed.push([t => e.setAttribute('aria-label', t), e.getAttribute('aria-label')]);
 fixed.push([t => { document.title = t; }, document.title]);
-menu({ version: VERSION, notes: NOTES, ...ABOUT, hold: (on, left) => behindMenu(on, left) });
-const fitting = none({ screen: name => screen(name), hold: () => T(`the ${asked[0]} face towards you, the ${asked[1]} middle square at the bottom`), fresh: () => newPhotos() });
 function language(l) {
   setLang(l);
   document.documentElement.lang = lang; document.documentElement.dir = lang === 'he' ? 'rtl' : 'ltr';

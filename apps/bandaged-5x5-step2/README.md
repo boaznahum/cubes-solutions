@@ -13,7 +13,7 @@ A web page: six photos of the cube in, then it guides through the steps of the g
 | `src/page.js` | reads the cases from the guide's page itself, so a changed case is followed at once |
 | `src/recipe.js` | the mark of the recipe's words; if they change, the check fails until someone has looked at `engine.js` |
 | `src/cube.js` | the cube on the screen: turns, blocked turns, where the long tiles lie |
-| `src/photos.js`, `src/assemble.js`, and [`apps/shared/`](../shared/README.md) | one photo -> one face (this cube's numbers for the shared reader); six faces, any order and any way round -> one cube. No light alone gives a real cube, because a lamp shines on some stickers (#139)? Then the nearest real cube, if the photos hardly need bending for it and no other cube is as near |
+| `src/photos.js`, `src/assemble.js` | one photo -> one face; six faces, any order and any way round -> one cube |
 | `src/guide.js` | the steps and every sentence, for "Step by step" and "Advanced" |
 | `src/guide34.js` | the same for steps 3 and 4. A case is explained move by move the first time, then its moves flow |
 | `src/render.js` | the realistic cube, drawn live with WebGL: measures and colours as in the realistic pictures of the guide; `draw.js` calls it (pictures: `node test/drawn_shots.cjs OUT.png`) |
@@ -22,7 +22,6 @@ A web page: six photos of the cube in, then it guides through the steps of the g
 | `src/guide6.js`, `src/he6.js` | step 6, and its Hebrew; `pale6`: the pale squares of 6a and 6b |
 | `src/mine.js` | "My cubes": what is kept in the browser. Every cube from photos or with a name stays in the list; of the other ready ones the last five |
 | `src/words.js`, `src/he.js` | the language: the code has its texts in English, and `he.js` has the Hebrew of each. The button עברית / English changes it, also while solving, and the choice is kept. On the first screen it is a word, while solving עב / EN beside the speaker. `?lang=he` opens the page in Hebrew at once |
-| `src/notes.js` | what the menu says (`apps/shared/menu.js`): one line for each version, and "about" |
 | `src/apart.js` | step 4, "Elsewhere on the front": the guide's short row apart: the setup, the case, the undo (#63) |
 | `src/scramble.js` | "Scramble a cube": moves for a solved cube that its long tiles let through (#76) |
 | `src/slot.js` | the cyan outline: stays from the explanation to the end of the row, and travels with the turns that take its place (#75) |

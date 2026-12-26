@@ -40,7 +40,7 @@ def on_site(f, method="GET"):
 def version():
     """(mark of the files on the site, files here that differ from them)"""
     ours = [f for f in git("ls-files", NAME).split("\n") if (f.count("/") == 2 and f.endswith((".html", ".css", "cubes.json"))) or f.startswith(NAME + "/src/") or f.endswith("/index.json")]
-    files = ours + GUIDE + [f for f in git("ls-files", "apps/shared").split("\n") if f.count("/") == 2 and f.endswith(".js")]
+    files = ours + GUIDE
     with ThreadPoolExecutor(8) as pool:
         got = dict(zip(files, pool.map(on_site, files)))
     return hashlib.sha1(b"".join(hashlib.sha1(got[f]).digest() for f in files)).hexdigest()[:12], [f for f in files if open(os.path.join(ROOT, f), "rb").read() != got[f]]
