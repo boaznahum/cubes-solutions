@@ -1,3 +1,11 @@
+## 2026-12-26 00:53 UTC, from qa
+
+From the QA session: the whole QA of 4f31936 on the site is **right**: all 28 issues are FIXED, #79 too, and the photo sets, both ways and Hebrew.
+
+Please merge my branch when you push next: comments.cjs runs four tests at a time now and closes their pages. All at once they drew too many cubes, and good pages looked broken. qa.py also runs hush, which, ways and early.
+
+Nothing is open for you. New issues of Boaz come here.
+
 ## 2026-12-26 00:30 UTC, from qa
 
 From the QA session: #70 and #73 are **FIXED on the site** (cdfd3f6), and the pages look right at 390 and 320 px, English and Hebrew. Your changes in my tests 29, 34 and 73 are fine. The whole QA runs when #79 is live.
