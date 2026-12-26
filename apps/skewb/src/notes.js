@@ -1,5 +1,6 @@
 // What the menu says about this app (../../shared/menu.js, #141). A new version gets one line here, the newest first: what the reader gets, so short that it stays one line on a 320 px phone.
 export const NOTES = [      // [version, English, Hebrew]
+  ['1.6', 'Looks like a real Skewb', 'נראה כמו סקיוב אמיתי'],
   ['1.5', 'New: this menu', 'חדש: התפריט הזה'],
   ['1.4', 'Shows all centres that move', 'רואים את כל המרכזים שזזים'],
   ['1.3', 'The first page shows a turn', 'הדף הראשון מראה סיבוב'],
