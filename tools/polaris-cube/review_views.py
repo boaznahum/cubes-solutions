@@ -4,6 +4,7 @@ out/10- to 15-*.jpg: the pictures sent to Boaz on 2026-12-17 (one leaf, one
 corner, the star, a turn in stages, the proposed turn picture, Right down).
 
 Run:  python3 review_views.py
+      python3 review_views.py 2026-12-26     # only out/16-white-down.jpg (Step 1: right, and one click off)
 """
 import json
 import os
@@ -61,7 +62,23 @@ def review_2026_12_17():
           j("15-right-down.jpg"), 3, ["Before", "Part way", "After Right down"], top=60)
 
 
+def review_2026_12_26():
+    """Step 1: what "white down" looks like in the turning position. The corner at the bottom front right, seen
+    from below: right (its white part lies against the bottom star), and the same corner one click off."""
+    from model import whole
+    j = lambda name: os.path.join(OUT, name)                # noqa: E731
+    white_down = whole(START, lambda v: (v[0], v[2], -v[1]))  # white (B) to the bottom, yellow on top
+    below = dict(front="D", top="F", yaw=-20, pitch=18, zoom=0.24)        # the bottom turned to you, front on top
+    strip([draw(white_down, None, size=650, marks=[(("corner", "DRF"), "")], **below),
+           draw(run("drf", white_down), None, size=650, marks=[(("corner", "DRF"), "")], **below)],
+          j("16-white-down.jpg"), 2, ["Right: white on the bottom star", "One click off"], top=60)
+
+
 if __name__ == "__main__":
+    if sys.argv[1:] == ["2026-12-26"]:
+        os.makedirs(OUT, exist_ok=True)
+        review_2026_12_26()
+        sys.exit()
     os.makedirs(OUT, exist_ok=True)
     draw(START, os.path.join(OUT, "review-front.png"), size=1100, labels=True, key=KEY, axes=RIGHT, **FRONT)
     draw(START, os.path.join(OUT, "review-front-star-lifted.png"), size=1100, labels=True, key=KEY,
