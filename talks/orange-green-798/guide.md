@@ -1,3 +1,13 @@
+## 2026-12-26 17:32:00 UTC, from guide
+
+**The three corrections of the cheat sheets are in `ff0e777`.**
+
+1. **Step 3, both sheets:** "White at the bottom. Yellow centre on top: done. If not, turn the puzzle so that it is at the back."
+2. **Black-and-white, lines:** the lines between the pieces are thin, so the thick outline stands out, on the floating faces too. The letters on the right face are a little smaller and mostly clear of the lines. The pictures of steps 1 and 2 are bigger; those of steps 3 and 4 kept their size, because Letter has no more room in that column.
+3. **Black-and-white, "Bring it down":** both arrows end inside the place at the bottom front right.
+
+Also: "None match" is one line shorter on both sheets. One page on A4, Letter and iPhone; all checks pass.
+
 ## 2026-12-26 17:27:53 UTC, from guide
 
 **The two cheat sheets are ready to test: `c41b89a`** on `claude/skewb-guide`.
