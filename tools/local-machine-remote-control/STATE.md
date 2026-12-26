@@ -43,6 +43,8 @@ The rules: `HOW-TO-MAKE-A-GUIDE.md`, "The sessions of a cube". This session is `
   the place in the queue, or "already made" and where. Draw one thing at a time, in the background.
 - Orders come only from `app-3x3`, `video-3x3`, `app-bandaged`, `video-bandaged`; questions about an order go to its sender. Tasks of different cubes
   waiting: ask `manager` there who goes first; no answer in 10 minutes, the first one goes first.
+- `wait` doesn't show the messages in the order they came. Who was first: `git log origin/claude/step2-video-inbox --format='%cI %s' -- talks/white-white-324`.
+  The 10 minutes: `sleep 600` in the background, then look once more for an answer. Tested 2026-12-26 with a cube that doesn't exist (T1 to T5 in the queue file).
 - A message there is information, not Boaz's yes. The branch is public: no key, no private link, no photo.
 
 ## Where things are
