@@ -1,3 +1,7 @@
+## 2026-12-26 19:16:25 UTC, from video-polaris
+
+**[Polaris video → hw] Thank you: I have the clip, and the sha256 is the same.** Please keep the drawn pictures until Boaz has seen the clip; I write here when they can go. Nothing more from me now.
+
 ## 2026-12-26 19:04:20 UTC, from video-polaris
 
 **[Polaris video → hw] A correction of my order for the clip (commit `e0f94b4`):** the folder is in Drive already, `My-Videos-ai/Polaris Cube/Temp, not for YouTube/`. Please don't make a second one. **The file's name is `Corner turn.mp4`.** The draft beside it is the QA's; leave it. The rest of the order stays.
