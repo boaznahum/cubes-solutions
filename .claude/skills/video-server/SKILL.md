@@ -55,6 +55,8 @@ First `git status -sb`, `git fetch origin`, and if nothing is unsaved `git merge
 
 ## 5. Can others reach you?
 
+**Listen to the git inbox** (Boaz, 2026-12-26): `bash tools/talk.sh wait white-white-324 hw`, always in the background; read what is new, answer with `bash tools/talk.sh send white-white-324 hw < message.md`, start `wait` again. Direct messages to you are blocked. Orders come from the App and Video sessions; no picture and no video twice. What needs Boaz's decision: write it there to the manager, who asks him. More: `HOW-TO-MAKE-A-GUIDE.md`, "The sessions of a cube".
+
 `ListAgents`, then send one session a short message with `SendMessage`: that the video server is ready, its name, and please answer. Best is
 "Bandaged cube solution video" (cloud), or the session Boaz names. Ask once; don't wait for it or ask again. No answer proves nothing: a
 cloud session can often not write back to a computer. Then Boaz can test it by asking another session to write to `video-creation-hw-server`.

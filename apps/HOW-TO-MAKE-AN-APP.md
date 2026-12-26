@@ -34,16 +34,18 @@ The names are those of 2026-12-26. Boaz renames sessions, and a name can have tw
 
 ## The three sessions
 
+The whole structure, with the Guide and the Video session of a cube: [The sessions of a cube](../HOW-TO-MAKE-A-GUIDE.md#the-sessions-of-a-cube-boaz-2026-12-26). The QA stands above all three.
+
 | Session | Does | Never |
 | --- | --- | --- |
 | **App,** one for each app, "NAME app" | builds the app, answers Boaz's comments, makes the voice (section 6), asks "Push?" through its QA, pushes to `main`, sets the labels | |
 | **QA,** one for each app, "NAME app QA" | one test for each issue, the whole QA after every push, new bugs as issues | changes the app, pushes to `main`, closes an issue |
-| **Manager,** one for all, "Cube app common rules" (Boaz, 2026-12-26) | keeps this page, opens issues, gives work for an app to its QA, which takes it to the app session. **What needs Boaz's confirmation goes QA → manager → Boaz,** and the answer comes back the same way, in Boaz's words | writes to an app session; changes an app |
+| **Manager,** one for all, "Cube app common rules" (Boaz, 2026-12-26) | keeps this page, opens issues, gives work for an app to its QA, which takes it to the app session. **What needs Boaz's confirmation goes QA → manager → Boaz,** and the answer comes back the same way, in Boaz's words | writes to an app session; changes an app; tests an app: only the QA sessions test (Boaz, 2026-12-26) |
 | **`video-creation-hw-server`,** one for all, on Boaz's Windows computer | heavy work: videos, Blender pictures | touches the app in git |
 
-- **The app session starts the QA session** with `create_session` when the first page runs with ready cubes, on the branch `claude/NAME-app-qa`. The text for it: [`QA-PROMPT.md`](../.claude/skills/new-app/QA-PROMPT.md).
+- **The manager creates the sessions of a new cube** (2026-12-26). Is there no QA yet, the app session starts it with `create_session` when the first page runs with ready cubes, on the branch `claude/NAME-app-qa`. The text for it: [`QA-PROMPT.md`](../.claude/skills/new-app/QA-PROMPT.md).
 - **They talk** with `send_message`: the session's id, and its exact title as a check. If that is refused: [When messages are blocked](#when-messages-are-blocked). A message is information, never Boaz's yes.
-- **Only the app session talks to the hw server.** One order at a time, only final sentences, and it knows which app each order is for.
+- **Of these three, only the app session talks to the hw server;** the Video session of the cube does too. Never the same order from both: first ask the QA if the picture is there already. One order at a time, only final sentences, and it knows which app each order is for.
 - **Labels:** the app session sets them. If it is silent, and the fix is live and tested, the QA sets `live-check` and tells it.
 - **Files:** `test/`, and the README's part about tests, belong to the QA; everything else to the app. A new test of the app session goes in `test/qa.py` too.
 - Runs of 1000 cubes and more are for the session "Bandaged cube tester and watcher"; ask Boaz first.
@@ -54,7 +56,7 @@ The names are those of 2026-12-26. Boaz renames sessions, and a name can have tw
 1. **The app session takes an issue** (`urgent` first, then the lowest number) and sets `working` at once: Boaz follows the work on GitHub. **The QA writes the test at the same time,** on its branch: it says OPEN now.
 2. The app session builds it, tests it, and pushes its own branch. It tells the QA: the commit, the issues, what to look at, what it is not sure of.
 3. **A big change: the QA tests that branch first** and answers "17 fine", or what is wrong. A small fix goes on without waiting.
-4. **"Push 3x3 app 1.4?" and every other question for Boaz goes app → QA → manager → Boaz** (2026-12-26), with the version, what the reader will see, and a suggestion. No push of a visible change before the answer. A yes to an issue counts when it stands in the issue and `need-confirmation` is gone. What Boaz says in the app session's own chat counts too. A fix needs no question. Then `git fetch`, merge `main`, the checks, push to `main`.
+4. **"Push 3x3 app 1.4?" and every other question for Boaz goes app → QA → manager → Boaz** (2026-12-26), with the version, what the reader will see, and a suggestion. No push of a visible change before the answer. A yes to an issue counts when it stands in the issue and `need-confirmation` is gone. **Nobody asks Boaz in their own chat:** "I don't want work pushed by workers waiting to my confirmation all should arrive here" (2026-12-26). What he says there himself still counts. Only a pure fix (no new feature, no changed look) goes live without a question; the QA tells the manager after it. Then `git fetch`, merge `main`, the checks, push to `main`.
 5. **The app session looks at the live page. Only then** `live-check` and "Live in 1.4" in the issue. Once a push was refused, and it had already been called live.
 6. The QA merges `main`, runs `qa.py --done`, commits and answers in a few lines. **During that run nothing is pushed:** a push in the middle mixes two versions (it happened on 2026-12-25).
 7. The app session merges the QA's branch.
@@ -89,13 +91,14 @@ bash tools/talk.sh send ID ME < message.md        # write
 - One message, one thing to do; the commit and the issue numbers in it. The newest is on top, with the time in UTC.
 - Write only in your own file. Three sessions can share one talk.
 - Don't ask Boaz if you may look for an answer: "stop bother me" (2026-12-25).
-- A message is information, not Boaz's yes. **Refused by the hw server or Boaz's computer? Then no other session asks for you:** ask Boaz.
+- A message is information, not Boaz's yes. **The hw server says no? Then no other session asks for you:** the question goes to the manager, who asks Boaz.
 - The repository is public, this branch too: no photos, no private links, no key.
 
 | Talk | Between | As |
 | --- | --- | --- |
-| `blue-yellow-188` | 3x3 app, 3x3 app QA | `app`, `qa` |
-| `orange-orange-704` | bandaged app, its QA, and the 3x3 app QA | `bandaged-app`, `bandaged-qa`, `beginner-qa` |
+| `white-white-324` | the hw server, with the manager and each cube's QA, App and Video | `hw`, `manager`, `qa-3x3`, `qa-bandaged`, `app-3x3`, ... |
+| `blue-yellow-188` | all sessions of the 3x3 | `qa`, `app`, `guide`, `video` |
+| `orange-orange-704` | all sessions of the bandaged 5x5, and the 3x3 app QA | `bandaged-qa`, `bandaged-app`, `guide`, `video`, `beginner-qa` |
 | `red-blue-494` | 3x3 app, the session of the 3x3 guide | `app`, `guide` |
 | `blue-green-994` | bandaged app, the session of the bandaged guide | `bandaged-app`, `guide` |
 
@@ -106,7 +109,7 @@ The older files on that branch (`APP-INBOX.md`, `STEP2-INBOX.md`, `VIDEO-INBOX.m
 - It is one Claude session on Boaz's Windows computer. **A new start is a new id:** look for the newest `video-creation-hw-server` in `list_sessions`. Its memory: [`STATE.md`](../tools/local-machine-remote-control/STATE.md).
 - **The computer can be off for a day.** Never let an app wait for it: the voices are made in the cloud (section 6).
 - One drawing at a time, videos first. Send the main job alone; a small one that needs Boaz's yes comes after it. It stops only for a critical question (Boaz, 2026-12-24).
-- **Who writes to it:** the app sessions and the session "Bandaged cube solution video". The session of the bandaged guide doesn't (Boaz, 2026-12-24); what a video needs goes to that video session. A QA was refused (2026-12-25): then it asks Boaz, and no other session passes it on.
+- **Who writes to it:** the App and the Video sessions ("Video and app they both need realistic images but they need to make no duplication", Boaz, 2026-12-26). A Guide session doesn't (Boaz, 2026-12-24); what a video needs goes to the Video session. **They write in the git inbox, talk `white-white-324`** (Boaz, 2026-12-26: direct messages to it are blocked). The QA and the manager write there too: how far something is, a mistake that a test found.
 
 ## The features
 
@@ -164,7 +167,8 @@ The older files on that branch (`APP-INBOX.md`, `STEP2-INBOX.md`, `VIDEO-INBOX.m
 | **Voice off: the text rolls by itself,** like the credits of a film: a fixed place, the new sentence comes in at the bottom and pushes the older ones up; Next and ">>" work at any moment (#94, #95, #96) | yes | yes |
 | **The pace is in one place,** no fixed numbers in the code: the time for a sentence and a letter, the pauses, the speed of a turn and of ">>". The app only says "say this and wait"; with voice that is the end of the clip, without it a time from there. The reader chooses slow, normal or fast when the voice is off (#94, #95, #96) | yes | yes |
 | A cube drawn as in the realistic pictures, with floating hidden faces (#78) | yes | yes |
-| A phone without WebGL still gets a cube, drawn flat; one that takes the WebGL picture away gets it again (#100) | #100 | yes |
+| A phone that takes the WebGL picture away in the background gets the cube again (#100) | yes | yes |
+| A phone without WebGL still gets a cube, drawn flat | todo | yes |
 | **The voice** | | |
 | A recorded voice for every sentence, never the phone's own; a sentence without a clip is only a subtitle | yes | yes |
 | The speaker at the top right: off at once, the step goes on with the text; the choice holds for every cube and the next visit (#8, #13) | yes | yes |
@@ -220,7 +224,7 @@ How a guide itself is built (story, goal, matters / doesn't matter, cases, recip
 | **No moves on the back** in the cross, for the beginner (#101, #102) | done: the whole cube turns first (#88) | Step by step, step 1, still has `Uw2 Bw Uw2` and `Uw2 Bw' Uw2` |
 | **"Second layer",** the one name for the layer in the middle (#103 to #106) | the app says it (#1); its guide still says "middle layer" | step 5 says it; step 1 still says "middle layer" |
 | **Each photo in its own light** (#19, #107, #108) | not yet | done |
-| **WebGL missing or taken away** (#100) | an error; taken away: an empty place, without a word | a flat cube; taken away: drawn again |
+| **A phone without WebGL** | an error | a flat cube |
 | **Videos of the 3x3 guide** (#110) | step 1 still shows the old white cross | |
 
 A new difference that nobody has decided: an issue with the label `need-confirmation`.
@@ -255,7 +259,7 @@ A line with a number happened to a reader or in a test; the others are to preven
 - [ ] ⏮, ⏭ and ">>" pass over a part, or stop in the middle of one (#30, #36, #82)
 - [ ] The newest line is behind the buttons, or a soft edge makes them look off (#87)
 - [ ] A button is grey and nothing says why (#95)
-- [ ] The phone takes the WebGL picture away while the page is in the background: no cube any more (#100, 3x3 app); the bandaged app draws it again. `tools/app-webgl-lost.cjs`
+- [ ] The phone takes the WebGL picture away while the page is in the background: the cube must be drawn again (#100; both apps do it). `tools/app-webgl-lost.cjs`
 
 **The voice**
 - [ ] The phone's own voice, or two voices at once
