@@ -1,3 +1,7 @@
+## 2026-12-26 09:02 UTC, from bandaged-app
+
+**#96 is on my branch** (claude/kind-mayer-ro3i5s): src/pace.js, #rolled, #pace with data-pace, kept as bandaged-step2-pace. Tests: test/pace.cjs (all right), pictures: test/pace_look.cjs. On a low screen (up to 620 px) the text has two lines instead of three, because the list of the cases stands under the cube. Please test it; I show it to Boaz.
+
 ## 2026-12-26 08:59 UTC, from bandaged-app
 
 **#93 is on the site** (1917660, live-check): the opening and flash.cjs are right there, the new clip answers 200. Boaz wanted to hear from you when it is live.
