@@ -182,6 +182,7 @@ EDGE_RIGHT = "U R U' R' U' F' U F"    # UF -> FR
 EDGE_LEFT = "U' L' U L U F U' F'"     # UF -> FL
 FUR = "F U R U' R' F'"                # yellow cross: dot (then U and FRU), L shape
 FRU = "F R U R' U' F'"                # yellow cross: line
+DOT = FUR + " U " + FRU            # the same, all in one row, as the picture of the dot shows it
 SWAP = "R U R' U R U2 R' U"           # swaps the UF and UL edges (yellow cross kept)
 CYCLE = "U R U' L' U R' U' L"         # 3 top corners anticlockwise (from above), UFR stays
 CYCLE_BACK = "L' U R U' L U R' U'"    # the reverse; not on the page any more (Boaz, 2026-12-25: one sequence, twice if needed).
@@ -392,6 +393,7 @@ CHECKS = [
     ("Step 3: middle edge to the left", EDGE_LEFT),
     ("Step 4: yellow cross, L shape (and dot)", FUR),
     ("Step 4: yellow cross, line (and dot)", FRU),
+    ("Step 4: yellow cross, the dot in one row", DOT),
     ("Step 4: swap the front and left edges", SWAP),
     ("Step 5: cycle three corners anticlockwise; twice: clockwise", CYCLE),
     ("Step 6: twist the front-right corner", TWIST),
@@ -544,7 +546,7 @@ def check_fewer_sequences():
     for _ in range(100):
         s = Solver(run(" ".join(rnd.choice([f + x for f in FACES for x in SUFFIX]) for _ in range(25))))
         s.cross(); s.corners(); s.middle()
-        names = []
+        names, start = [], dict(s.st)
         while True:
             up = {k for k in ("UF", "UR", "UB", "UL") if s.yellow_up(pos(k))}
             names.append({0: "dot", 4: "cross"}.get(len(up)) or ("line" if up in ({"UF", "UB"}, {"UL", "UR"}) else "L"))
@@ -555,9 +557,13 @@ def check_fewer_sequences():
                 s.play("U")
             s.play(FRU)
         assert names == ["dot", "L", "line", "cross"][4 - len(names):], names
+        if names[0] == "dot":
+            after = run(DOT, start)
+            assert all(col(after, pos(k), NORMAL["U"]) == "yellow" for k in ("UF", "UR", "UB", "UL"))
+            assert all(fits(after, p) for p in PIECES if p[1] != 1)
         seen.add(names[0])
     assert {"dot", "L", "line"} <= seen
-    print("ok  F R U R' U' F' alone: a dot becomes an L, an L a line, a line the cross")
+    print("ok  F R U R' U' F' alone: a dot becomes an L, an L a line, a line the cross; the dot in one row, too")
     twice, back = run(CYCLE + " " + CYCLE), run(CYCLE_BACK)
     assert all(twice[pos(k)][0] == back[pos(k)][0] for k in ("UFR", "UBR", "UBL", "UFL"))
     print("ok  the corner sequence twice puts the corners where its reverse does")

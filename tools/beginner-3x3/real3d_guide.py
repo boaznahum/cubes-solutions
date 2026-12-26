@@ -10,12 +10,11 @@ stay flat, in
 the same colours. Same idea as tools/bandaged-5x5/real3d_guide.py, adapted to this figures.py.
 
     pip install bpy pillow             # Blender as a Python package (Python 3.13)
-    python3 tools/beginner-3x3/real3d_guide.py [--out DIR] [--samples N] [--beside] [name.svg ...]
+    python3 tools/beginner-3x3/real3d_guide.py [--out DIR] [--samples N] [name.svg ...]
 
 Run it after every change to figures.py, in place of figures.py: it writes each picture into
 guides/beginner-3x3/img/ (or DIR/img/), each cube inside as a WebP picture. With names, only those pictures are drawn
-and nothing else in img/ changes. --beside: the moves next to the arrow (a suggestion, see figures.BESIDE); use it with
---out, so that the guide's own pictures stay.
+and nothing else in img/ changes.
 """
 import base64
 import io
@@ -29,15 +28,13 @@ import tempfile
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 GUIDE = os.path.join(ROOT, "guides", "beginner-3x3")
 ARGS = sys.argv[1:]
-OUT, SAMPLES, NAMES, BESIDE = None, "32", [], False
+OUT, SAMPLES, NAMES = None, "32", []
 while ARGS:
     a = ARGS.pop(0)
     if a == "--out":
         OUT = os.path.abspath(ARGS.pop(0))
     elif a == "--samples":
         SAMPLES = ARGS.pop(0)
-    elif a == "--beside":
-        BESIDE = True
     else:
         NAMES.append(a)
 IMG = os.path.join(OUT, "img") if OUT else os.path.join(GUIDE, "img")
@@ -47,7 +44,6 @@ sys.path.insert(0, GUIDE)
 sys.argv = sys.argv[:1]
 import model as M  # noqa: E402
 import figures as G  # noqa: E402
-G.BESIDE = BESIDE or G.BESIDE
 import bpy  # noqa: E402
 import bmesh  # noqa: E402
 from mathutils import Vector  # noqa: E402
