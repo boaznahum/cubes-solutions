@@ -23,7 +23,7 @@ const server = http.createServer((q, r) => {
   // to the next step: while the page speaks Next is off: Pause first, then Next
   const next = () => p.evaluate(async () => {
     const $ = id => document.getElementById(id), at = () => JSON.parse(localStorage.getItem('beginner-3x3')).at, was = at();
-    for (let k = 0; at() === was; k++) { if (k > 300) throw new Error('Next does not work'); if (!$('next').disabled) $('next').click(); else if ($('pause').getAttribute('aria-label') === 'Pause') $('pause').click(); await new Promise(r => setTimeout(r, 5)); }
+    for (let k = 0; at() === was; k++) { if (k > 300) throw new Error('Next does not work'); if (!$('next').disabled) { window.strokes = 0; $('next').click(); } else if ($('pause').getAttribute('aria-label') === 'Pause') $('pause').click(); await new Promise(r => setTimeout(r, 5)); }
   });
   // the cube never changes its size or place from step to step, and nothing is cut off
   const place = () => p.evaluate(() => { const r = document.querySelector('#cube').getBoundingClientRect(), t = document.querySelector('#title'), s = document.querySelector('#subtitle'); return { at: [r.x, r.y, r.width].map(Math.round).join(), cut: t.scrollWidth > t.clientWidth + 1 ? t.textContent : s.scrollHeight > s.clientHeight + 2 ? s.textContent : '' }; });
@@ -58,7 +58,7 @@ const server = http.createServer((q, r) => {
       await choose(k);
       for (let i = 0; i < 60 && !/^Step 2/.test(await p.textContent('#where')); i++) {
         const t = (await p.textContent('#title')).trim(), turn = /^[UDFBRL]['2]?$/.test(t); await (turn ? p.waitForFunction(() => window.strokes, null, { timeout: 9000 }).catch(() => 0) : p.waitForTimeout(60)); await p.evaluate(() => { if (document.querySelector('#pause').getAttribute('aria-label') === 'Pause') document.querySelector('#pause').click(); });
-        const n = await p.evaluate(() => window.strokes); if (/^B'?$/.test(t) && n) await shot('H-arrow'); if (!turn && n) others.push(t + ': ' + await p.textContent('#subtitle')); (seen[turn ? 'turn' : 'other'] ||= []).push(n > 0); await next(); await p.evaluate(() => { window.strokes = 0; });
+        const n = await p.evaluate(() => window.strokes); if (/^B'?$/.test(t) && n) await shot('H-arrow'); if (!turn && n) others.push(t + ': ' + await p.textContent('#subtitle')); (seen[turn ? 'turn' : 'other'] ||= []).push(n > 0); await next();      // (it counts from the click: the next arrow can be there at once)
       }
       await p.goto(url); await p.evaluate(() => { localStorage.clear(); window.strokes = 0; const c = document.querySelector('#cube').getContext('2d'), s = c.stroke; c.stroke = function () { window.strokes++; return s.call(this); }; });
     }

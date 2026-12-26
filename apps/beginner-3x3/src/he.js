@@ -72,6 +72,7 @@ export const HE = {
   'We turn the top back. The other white edges come home.': `מַחְזִירִים ${TOP}. שְׁאָר הַצְּלָעוֹת הַלְּבָנוֹת חוֹזְרוֹת לַמָּקוֹם.`,
   'It is in the second layer, in front.': 'הִיא בַּ' + SECOND + ', מִקָּדִימָה.',
   'It is in the second layer, at the back.': 'הִיא בַּ' + SECOND + ', מֵאָחוֹר.',
+  'It must be at the front, on the left.': 'הִיא צְרִיכָה לִהְיוֹת מִקָּדִימָה, מִשְּׂמֹאל.',
   'It is at the bottom.': 'הִיא לְמַטָּה.',
   'Turn D until it is right below its place.': 'סוֹבְבוּ D עַד שֶׁהִיא בְּדִיּוּק מִתַּחַת לַמָּקוֹם שֶׁלָּהּ.',
   'White faces down.': 'הַלָּבָן פּוֹנֶה לְמַטָּה.',
