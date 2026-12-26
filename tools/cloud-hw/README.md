@@ -2,7 +2,16 @@
 
 If the computer at home fails, a machine with an NVIDIA L4 in Google Cloud draws the cube pictures of the videos. While the home computer works, it does the work.
 
-**State, 2026-12-26: prepared and tested without a card. Put off until Boaz is at a computer. Nothing exists in Google yet:** Boaz's part is [FOR-BOAZ.md](FOR-BOAZ.md).
+**State, 2026-12-26: it works.** Boaz has set it up ([FOR-BOAZ.md](FOR-BOAZ.md)), and the first 23 pictures came. It is about 3 times slower than home, so it is only for the day when the home computer is out. Each use needs Boaz's yes in the session's own chat, because it costs.
+
+| The speed test, 2026-12-26 | Google, L4 | Home, RTX 5060 |
+| --- | --- | --- |
+| A Polaris picture, 1920 x 1080, 128 samples | 10.6 s with one Blender; three at once gain almost nothing | 3.2 s |
+| A clip of 750 such pictures | about 2 hours, about $2.35 | 40 minutes |
+| From zero to the first picture (3x3) | 23 s | |
+| The test itself, 4.3 minutes of work | about $0.34, estimated with 15 idle minutes | |
+
+The same picture from Google and from a processor look the same (largest difference 14 of 255).
 
 ## How it works
 
@@ -50,11 +59,11 @@ One machine at most, none when idle. An order draws for 15 minutes and is cut at
 - **From Google's price page:** L4 $0.0001867, a processor $0.000018, a GB of memory $0.000002, each a second. With 4 processors and 16 GB: **$1.05 an hour** (the $0.67 is the card alone).
 - **From gcloud itself:** the card needs at least 4 processors and 16 GB. Every flag of the scripts exists.
 - **From search results that quote Google:** an order may last 60 minutes at most; NVIDIA driver 580 in Cloud Run (Blender 5.3 needs 575 for OptiX); 3 cards of quota by itself at the first setup in a region.
+- **Seen in the test:** Blender finds the L4 in Cloud Run, with OptiX; Google gave the new project a card at once, in the first region.
 - **NOT confirmed:**
-  - That Blender finds the card in Cloud Run: nobody was found who tried. The scripts take OptiX, else CUDA, else they stop. The first test picture shows it.
-  - The quota: one user reports 0 in a new project. Then `setup.sh` stops at step 5, and Boaz asks Google for the quota.
   - How long the idle machine is still paid: 10 to 15 minutes, by others' measurements.
-  - The speed. At home: about 50 pictures a minute.
+  - The real cost of the test: on Google's billing page, about a day later.
+  - The speed for the 5x5 and 3x3 videos, whose pictures are smaller.
   - Storage: the image is 0.63 GB; from memory, 0.5 GB is free and the rest $0.10 a GB a month.
   - `vm.sh` was never run in Google. It also needs a quota that is 0 in a new project.
 
