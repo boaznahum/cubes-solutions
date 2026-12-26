@@ -1,5 +1,17 @@
 {
   "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/tools/talk.sh\" who",
+            "timeout": 30,
+            "statusMessage": "Looking up which session this is"
+          }
+        ]
+      }
+    ],
     "Stop": [
       {
         "hooks": [
