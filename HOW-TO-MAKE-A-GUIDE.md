@@ -3,7 +3,7 @@
 Everything needed for one puzzle, from the first look to the videos: the story, the page, the pictures, the cheat sheets, the videos, the two languages, the files. It holds for every puzzle. What is true for one puzzle only is in that puzzle's `README.md`.
 
 - **The rules are here, and only here.** [`CLAUDE.md`](CLAUDE.md), which every session loads by itself, holds only what must never be missed and points here. A new rule from Boaz goes in this file, with its date. If the two ever disagree, tell Boaz; don't pick one.
-- What each guide still lacks: [`TODO.md`](TODO.md). Folders and the site: [`README.md`](README.md).
+- What each guide still lacks: its GitHub issue, "NAME guide: what is still missing"; [`TODO.md`](TODO.md) links them all. Folders and the site: [`README.md`](README.md).
 - Good examples: step pages, Five Axis 5x5 and bandaged 5x5; realistic pictures, bandaged 5x5 and beginner 3x3; videos, beginner 3x3.
 
 ## 1. How we work
