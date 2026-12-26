@@ -65,7 +65,7 @@ exports.toTheEnd = async (p, way = 'quick') => {
   if (way) await p.click(`[data-way=${way}]`);
   return p.evaluate(async key => {
     const $ = id => document.getElementById(id), keep = () => JSON.parse(localStorage.getItem(key)), t0 = performance.now(); let still = 0;
-    while (performance.now() - t0 < 60000) {
+    while (performance.now() - t0 < 240000) {      // (without a graphics card each picture takes a while)
       const was = keep().at; if (!$('next').disabled) $('next').click(); else if (/^(Pause|השהיה|עצירה|הפסקה)/.test($('pause').textContent) && !$('pause').disabled) $('pause').click();
       await new Promise(r => setTimeout(r, 5)); still = keep().at === was ? still + 1 : 0; if (still > 60) break;
     }

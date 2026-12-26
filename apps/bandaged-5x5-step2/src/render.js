@@ -82,7 +82,8 @@ class Scene {
     g.uniform4f(this.u.view, 2 * s / w, 2 * s / h, 2 * ox / w - 1, 1 - 2 * oy / h);
   }
 }
-export const scene = () => (shared = shared || new Scene());
+/** One for the whole page. A phone may take it away while the page is in the background: then a new one. */
+export const scene = () => (shared = shared && !shared.g.isContextLost() ? shared : new Scene());
 
 const PLACES = [...new Set(CELLS.map(id => PLACE[id].join()))].map(p => p.split(',').map(Number)), hidden = id => SPIN[id].some(v => v < 0);
 /** A tile from the square a to b (or one square): its middle, its half sizes, its two directions. The tiles at the edge of a face are a little wider. */
@@ -106,16 +107,17 @@ function outline(S, m, [a, b], out, how) {
 export function solid(S, tiles, pairs, marks, t) {
   const spin = t && rotation(t.axis, t.angle), turnOf = p => (t && t.layers.includes(p[t.axis]) ? spin : ONE), axis = t ? t.axis : 1;
   const seen = (n, turn) => [0, 1, 2].reduce((s, i) => s + n[0] * turn[i] + n[1] * turn[3 + i] + n[2] * turn[6 + i], 0) > 1e-6;
-  for (let l = -2; l < 3; l++) { const h = [2.45, 2.45, 2.45], p = [0, 0, 0]; h[axis] = .49; p[axis] = l; S.put(S.shape('slab' + axis, () => box(h, .05)), LIN.body, p, { turn: turnOf(p) }); }
+  // the tiles first, then what is behind them: less to paint
+  for (const [a, b, colour] of tiles) { const turn = turnOf(PLACE[a]); if (seen(SPIN[a], turn)) sticker(S, LIN[colour], a, b, false, { turn }); }
   const joined = new Set(pairs.flatMap(([a, b]) => [PLACE[a].join(), PLACE[b].join()])), seenAt = p => t || p.some(v => v === 2);
   for (const p of PLACES) if (seenAt(p) && !joined.has(p.join())) S.put(S.shape('cubie', () => box([.492, .492, .492], .07)), LIN.body, p, { turn: turnOf(p) });
   for (const [a, b] of pairs) { const [p, q] = [PLACE[a], PLACE[b]], i = [0, 1, 2].find(i => p[i] !== q[i]), h = [.492, .492, .492]; h[i] = .992; if (seenAt(p) || seenAt(q)) S.put(S.shape('block' + i, () => box(h, .07)), LIN.body, p.map((v, k) => (v + q[k]) / 2), { turn: turnOf(p) }); }
-  for (const [a, b, colour] of tiles) { const turn = turnOf(PLACE[a]); if (seen(SPIN[a], turn)) sticker(S, LIN[colour], a, b, false, { turn }); }
+  for (let l = -2; l < 3; l++) { const h = [2.45, 2.45, 2.45], p = [0, 0, 0]; h[axis] = .49; p[axis] = l; S.put(S.shape('slab' + axis, () => box(h, .05)), LIN.body, p, { turn: turnOf(p) }); }
   for (const m of marks) for (const pair of m.tiles) { const turn = m.still ? ONE : turnOf(PLACE[pair[0]]); if (seen(SPIN[pair[0]], turn)) outline(S, m, pair, false, { turn }); }
 }
 /** The three hidden faces: plates that float beside the cube, seen from inside, as if through the cube. */
 export function floating(S, tiles, marks) {
-  for (const n of [[-1, 0, 0], [0, 0, -1], [0, -1, 0]]) S.put(S.shape('plate', () => box([2.5, 2.5, .06], .05)), LIN.body, n.map(v => v * (2.5 + OUT + .06)), { spin: facing(n.map(v => -v), n[1] ? [1, 0, 0] : [0, 1, 0]) });
   for (const [a, b, colour] of tiles) if (hidden(a)) sticker(S, LIN[colour], a, b, true);
+  for (const n of [[-1, 0, 0], [0, 0, -1], [0, -1, 0]]) S.put(S.shape('plate', () => box([2.5, 2.5, .06], .05)), LIN.body, n.map(v => v * (2.5 + OUT + .06)), { spin: facing(n.map(v => -v), n[1] ? [1, 0, 0] : [0, 1, 0]) });
   for (const m of marks) for (const pair of m.tiles) if (hidden(pair[0])) outline(S, m, pair, true);
 }
