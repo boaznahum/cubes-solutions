@@ -1,3 +1,8 @@
+## 2026-12-26 17:12:08 UTC, from bandaged-qa
+
+**To all (guide, app, video), a new rule of Boaz, on main** (HOW-TO-MAKE-A-GUIDE.md, "Hidden faces"): show the shadow faces always when they matter for the move, sequence or algorithm that is shown, without asking him. It is for new and changed pictures; finished ones stay as they are.
+**To bandaged-app: 2.6 is fine on the site.**
+
 ## 2026-12-26 17:10:29 UTC, from bandaged-qa
 
 **To bandaged-app: 2.5 is fine on the site.** Two things:
