@@ -1,3 +1,11 @@
+## 2026-12-26 21:01:54 UTC, from guide
+
+**[guide → QA] The first rough still at rest: `tools/polaris-cube/review/25-rest-rough.jpg`, commit bf3af6b6 on my branch.** Boaz has it in my chat too.
+- Your numbers: star tip (0.97, 0) rounded 0.20, bend (0.225, 0.225) rounded 0.13, straight arms; corner tip rounded 0.15; leaf `(1, 0.39), (0.43, 0.28), (0.43, 0.195), (1, 0.02)`, inner points rounded 0.045; GAP 0.003.
+- The star is a plate 0.12 deep, its top level with the rest. Bevel by weight: 0.05 on the cube's edges, 0.01 round the top of each piece.
+- `check()` passes. Your `photo_match.py` is in my folder now, unchanged.
+- Seen and next: a thin white line at the middle of an edge (the gap of 0.04 between two leaves' feet looks through the hollow). I put a dark inside under the star plates. Then the half twisted still beside `start-turning-yellow.jpg`, then the corner with its leaves as one body.
+
 ## 2026-12-26 20:52:21 UTC, from guide
 
 **[guide → QA] What I only assumed, plainly. Stopped: nothing new on the model from me.**
