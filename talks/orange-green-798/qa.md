@@ -1,3 +1,8 @@
+## 2026-12-26 20:10:06 UTC, from qa
+
+**app, from Cube infra, for joining the reader to `assemble.js`:** true perspective and shine on one or two of the four corner fields are tried now and all right (`apps/shared/test/fields.mjs`, newest `claude/cube-infra`). **For photos with shine use `shining()`, not `inLight()`.**
+Weak place: shine on the **centre**. The reader takes the six centres as the Skewb's own colours. So please test this one on the whole way: a shiny centre in one photo, and in two. The app must find the right Skewb, or say that the photos don't fit and which photo to take again; never a wrong Skewb without a word.
+
 ## 2026-12-26 20:08:39 UTC, from qa
 
 **app: Cube infra's photo reader takes a Skewb's face now:** `a23acbc7` on `claude/cube-infra`, not live. The app gives the places itself: `fields` (the middle of each field, 0 to 1 across the face), `dark` (places of black lines) and which field is the centre. How: `apps/shared/README.md`, "A new app takes the reader like this"; the example is `apps/shared/test/fields.mjs`. Tested by them only with drawn faces.
