@@ -137,9 +137,14 @@ def camera(front="F", top="U", yaw=0.0, pitch=0.0, roll=0.0, at=None):
     return R
 
 
+def leaf_keys(names):
+    """("leaf", "ULB", "B") entries of a list -> {(corner point, face vector)}."""
+    return {(corner(n[1]), AXIS[n[2]]) for n in names if isinstance(n, tuple) and n[0] == "leaf"}
+
+
 def draw(state=START, out=None, front="F", top="U", yaw=None, pitch=None, roll=0.0,
          at=None, cube=False, size=640, marks=(), axes=(), turning=None, labels=False, zoom=None, lift="", key=None, along=None, fade=None,
-         bg=(251, 250, 247), dist=9.0, only=None):
+         bg=(251, 250, 247), dist=9.0, only=None, outline=()):
     """Draw `state`; returns the PIL image and saves it to `out` if given.
 
     marks: places to ring, each (place, label). A place is ('star', 'F'),
@@ -168,7 +173,9 @@ def draw(state=START, out=None, front="F", top="U", yaw=None, pitch=None, roll=0
     fade: a rotation corner; the pieces that do NOT turn with it are drawn
     pale, so the half that turns stands out.
     only: what stays in colour, every other surface is grey: corner names, e.g.
-    ("DLF",), and/or "corners" (all of them) and "stars" (all of them).
+    ("DLF",), "corners" (all of them), "stars" (all of them), and leaf places
+    as ("leaf", "ULB", "B") (the leaf in star B's gap at corner ULB).
+    outline: leaf places, as in only, drawn with a thick orange border.
     After drawing, draw.spots = {place: (x, y)}: the middle, in the picture's
     pixels, of each surface you can see: ("corner", p, f), ("leaf", p, f, n), ("star", n).
     zoom: the puzzle's size in the picture (0.27 fills it; labels stay the
@@ -228,8 +235,10 @@ def draw(state=START, out=None, front="F", top="U", yaw=None, pitch=None, roll=0
             rgb = rgb * 0.22 + 255 * 0.78                    # stays: pale
         if only is not None and sticker and not (
                 place and (place[0] == "corner" and ("corners" in only or place[1] in [corner(c) for c in only
-                                                                                       if c != "stars"])
-                           or place[0] == "star" and "stars" in only)):
+                                                                                       if isinstance(c, str)
+                                                                                       and c != "stars"])
+                           or place[0] == "star" and "stars" in only
+                           or place[0] == "leaf" and (place[1], place[2]) in leaf_keys(only))):
             rgb = np.array(GREY) * shade
         scr = [project(q) for q in pts]
         for i in range(1, len(scr) - 1):                     # fan of triangles
@@ -288,6 +297,12 @@ def draw(state=START, out=None, front="F", top="U", yaw=None, pitch=None, roll=0
         cut &= grow(outer, 2)                               # not across the dark inside
         col[grow(cut, 7)] = (255, 255, 255)
         col[grow(cut, 4)] = ink
+    if outline:                                              # an orange border round the leaves named
+        keys = leaf_keys(outline)
+        pids = [i for pl, lst in full.items() if pl[0] == "leaf" and (pl[1], pl[2]) in keys for _, i in lst]
+        mask = np.isin(ident, pids)
+        col[grow(mask, 9) & ~mask] = (255, 255, 255)
+        col[grow(mask, 6) & ~mask] = (240, 120, 0)
     im = Image.fromarray(col.clip(0, 255).astype("uint8")).resize((size, size), Image.LANCZOS)
 
     draw.spots = {}

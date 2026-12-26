@@ -365,7 +365,7 @@ def side_arrow(w=90, h=60, ink=(140, 139, 134, 255)):
     return im
 
 
-def star_panel(state, top="U", back="B", size=620, left=False):
+def star_panel(state, top="U", back="B", size=620, left=False, only=("stars", "corners")):
     """One drawing for Step 2: the puzzle as a cube (every star can be seen), held with `top` on top and `back` at
     the back, seen from the front and right, a little above; stars and corners in colour, leaves grey. The back
     face floats at the upper left, as if you saw through the puzzle (drawn from behind, then mirrored); with
@@ -374,9 +374,9 @@ def star_panel(state, top="U", back="B", size=620, left=False):
     from model import OPP, AXIS, cross
     front = OPP[back]
     main = clear_render(state, size=size, front=front, top=top, yaw=30, pitch=25, cube=True, zoom=0.22,
-                        only=("stars", "corners"))
+                        only=only)
     rear = clear_render(state, size=size, front=back, top=top, yaw=0, pitch=0, cube=True, zoom=0.22,
-                        only=("stars", "corners"))
+                        only=only)
     k = 0.42
 
     def floating(img):
@@ -395,7 +395,7 @@ def star_panel(state, top="U", back="B", size=620, left=False):
         right = cross(AXIS[top], AXIS[front])
         lf = next(f for f, v in AXIS.items() if v == tuple(-x for x in right))
         side = floating(clear_render(state, size=size, front=lf, top=top, yaw=0, pitch=0, cube=True, zoom=0.22,
-                                     only=("stars", "corners")))
+                                     only=only))
         out.alpha_composite(side, (0, pad + int(main.height * 0.42)))
     return out
 
@@ -472,6 +472,71 @@ def step2_pictures():
     row([star_panel(s0, *hold1, left=True), star_panel(s1, *hold1, left=True)], "s2-corner-1.webp")  # the first run
     row([star_panel(s1, *hold2), star_panel(s2, *hold2)], "s2-corner-2.webp")        # held anew, the second run
     return hold1, hold2
+
+
+def leaf_story(start, steps, pieces, out, cols=2, only_corners=(), **view):
+    """Step 3 pictures: the puzzle after each of `steps` [(label, moves so far)], with the leaves in `pieces`
+    (piece names from model.START) in colour and outlined in orange, the stars and `only_corners` in colour, all
+    else grey. Labels are drawn above each drawing in mid grey (seen in light and dark mode)."""
+    from PIL import Image, ImageDraw, ImageFont
+    from model import run, cname, FACE
+    font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 34)
+    panels = []
+    for label, seq in steps:
+        t = run(seq, start) if seq else start
+        places = [("leaf", cname(k[1]), FACE[k[2]]) for k, v in t.items() if k[0] == "leaf" and v in pieces]
+        im = clear_render(t, size=640, only=("stars",) + tuple(only_corners) + tuple(places), outline=places, **view)
+        panels.append((label, im))
+    box = [min(v) if i < 2 else max(v) for i, v in enumerate(zip(*(im.getchannel("A").getbbox() for _, im in panels)))]
+    top, gap = 56, 30
+    w, h = box[2] - box[0], box[3] - box[1]
+    rows = (len(panels) + cols - 1) // cols
+    sheet = Image.new("RGBA", (cols * w + (cols - 1) * gap, rows * (h + top) + (rows - 1) * gap), (0, 0, 0, 0))
+    d = ImageDraw.Draw(sheet)
+    for i, (label, im) in enumerate(panels):
+        x, y = (i % cols) * (w + gap), (i // cols) * (h + top + gap)
+        sheet.alpha_composite(im.crop(box), (x, y + top))
+        d.text((x + w / 2, y + top / 2), label, fill=(140, 139, 134, 255), font=font, anchor="mm")
+    sheet.save(os.path.join(OUT, out), quality=88)
+    print("wrote", out)
+
+
+def step3_pictures():
+    """img/s3-elevator.webp and s3-round.webp, from the model's own LEAF_CHECKS sequences.
+    The elevator: source ULB above, target DLF below, the left star between them, rotation corner URF behind its
+    right corner (as the page holds it), seen from the front left. The leaf waits in the left star's gap, so it is
+    seen the whole time: "URF ulb' URF'" sends it from ULB.L to DLF.F. The round: ROUND on the solved puzzle, looked
+    at straight on the corner ULB: its three leaves go one place round anticlockwise."""
+    try:
+        import PIL                                                  # noqa: F401
+        from model import START, run, corner, AXIS, LEAF_CHECKS, ROUND
+    except ImportError:
+        print("skipped the Step 3 pictures (needs numpy and Pillow)")
+        return
+    elev = "URF ulb' URF'"
+    assert LEAF_CHECKS[elev]["DLF.F"] == "ULB.L"
+    leaf = START[("leaf", corner("DLF"), AXIS["F"])]
+    before = run("URF ulb URF'")                                       # the leaf the elevator brings home is at ULB.L
+    assert before[("leaf", corner("ULB"), AXIS["L"])] == leaf and run(elev, before) == START
+    leaf_story(before, [("1-2: ready", ""), ("3: Up", "URF"), ("4: twist", "URF ulb'"), ("5: Down", elev)],
+               [leaf], "s3-elevator.webp", only_corners=("ULB", "DLF", "URF"), front="F", top="U", yaw=-40, pitch=28,
+               zoom=0.25)
+    ulb = [START[("leaf", corner("ULB"), AXIS[f])] for f in "ULB"]
+    leaf_story(START, [("Before", ""), ("After", ROUND)], ulb, "s3-round.webp", only_corners=("ULB",),
+               at="ULB", top="U", zoom=0.25)
+
+
+def step3_goal():
+    """img/s3-goal.webp: the goal of Step 3, every leaf home: the solved puzzle, all in colour, drawn as a cube like
+    the Step 2 pictures, with the back face floating."""
+    try:
+        import PIL                                                  # noqa: F401
+        from model import START
+    except ImportError:
+        print("skipped s3-goal.webp (needs numpy and Pillow)")
+        return
+    star_panel(START, only=None).save(os.path.join(OUT, "s3-goal.webp"), quality=88)
+    print("wrote s3-goal.webp")
 
 
 # ---- Photos -----------------------------------------------------------------
@@ -598,4 +663,6 @@ if __name__ == "__main__":
     turn_render()
     step1_order()
     step2_pictures()
+    step3_goal()
+    step3_pictures()
     page_photos()
