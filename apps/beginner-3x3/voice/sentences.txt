@@ -80,8 +80,8 @@ d7eb7347e2.m4a	U.	U.
 afe940d993.m4a	U2.	U 2.
 aff3bf291c.m4a	L'.	L prime.
 56a3f26f64.m4a	R'.	R prime.
-be651d5a8e.m4a	B.	B.
 5bfe62d9f7.m4a	L.	L.
+be651d5a8e.m4a	B.	B.
 9caedc0401.m4a	B'.	B prime.
 2547bfc2f5.m4a	F2.	F 2.
 997645d52e.m4a	D'.	D prime.
@@ -98,6 +98,7 @@ abdb75b387.m4a	We turn the top back.	We turn the top back.
 c4f5ecbbea.m4a	We turn the top back. The other white edges come home.	We turn the top back. The other white edges come home.
 e59d006d2a.m4a	It is in the second layer, in front.	It is in the second layer, in front.
 84eaab4579.m4a	It is in the second layer, at the back.	It is in the second layer, at the back.
+5174ef9b80.m4a	It must be at the front, on the left.	It must be at the front, on the left.
 b5dcac5184.m4a	It is at the bottom.	It is at the bottom.
 3abb087c2f.m4a	Turn D until it is right below its place.	Turn D until it is right below its place.
 a8b3cc0e08.m4a	White faces down.	White faces down.
