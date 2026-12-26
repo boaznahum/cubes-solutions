@@ -2,7 +2,8 @@
 Polaris clip one after another (as at home), 12 more by three Blenders at once.
 
     python3 tools/cloud-hw/compare.py FOLDER          # needs CLOUD_HW_URL, and the branch pushed. IT COSTS: README.md
-    python3 tools/cloud-hw/compare.py FOLDER card     # only the 10 pictures, with the noise taken out by the card; compared with FOLDER/polaris-10
+    python3 tools/cloud-hw/compare.py FOLDER card [NAME] [DOLLARS]   # only the 10 pictures, the noise taken out by the card; compared with FOLDER/polaris-10.
+                                                      # NAME: a folder for another card, DOLLARS: its price an hour (strong 3.19)
 """
 import os
 import re
@@ -21,9 +22,9 @@ def names(guide, part, folder):
                           stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True, check=True).stdout.split()
 
 
-def run(guide, part, limit=None):
+def run(guide, part, limit=None, to=None):
     """Orders the pictures of a part. Returns (seconds until each picture came, end.json)."""
-    folder = os.path.join(sys.argv[1], part)
+    folder = os.path.join(sys.argv[1], to or part)
     os.makedirs(folder, exist_ok=True)
     order = {"branch": O.git("branch", "--show-current"), "commit": O.git("rev-parse", "HEAD"), "guide": guide, "part": part,
              "names": names(guide, part, folder)[:limit]}
@@ -48,19 +49,20 @@ def look(old, new, out):
     both.save(out)
 
 
-def card():
-    _, end = run("cloud-hw", "polaris-10-card")
+def card(to="polaris-10-card", hour=O.HOUR):
+    hour = float(hour)
+    _, end = run("cloud-hw", "polaris-10-card", to=to)
     times = [float(s) for s in re.findall(r"^PICTURE \d+ ([\d.]+)", end["log"], re.M)][1:]
     one = sum(times) / len(times)
-    print(f"\nA picture: {one:.2f} s; at home {HOME} s. A clip of {CLIP}: {CLIP * one / 60:.0f} minutes, about ${CLIP * one / 3600 * O.HOUR + O.HOUR / 4:.2f} with 15 idle minutes.")
-    look(*(os.path.join(sys.argv[1], f) for f in ("polaris-10", "polaris-10-card", "side-by-side.png")))
+    print(f"\nA picture: {one:.2f} s; at home {HOME} s. A clip of {CLIP}: {CLIP * one / 60:.0f} minutes, about ${CLIP * one / 3600 * hour + hour / 4:.2f} with 15 idle minutes.")
+    look(*(os.path.join(sys.argv[1], f) for f in ("polaris-10", to, to + ".side-by-side.png")))
 
 
 def main():
     if O.git("ls-remote", "origin", "refs/heads/" + O.git("branch", "--show-current"))[:40] != O.git("rev-parse", "HEAD"):
         sys.exit("push first")
-    if sys.argv[2:] == ["card"]:
-        return card()
+    if sys.argv[2:3] == ["card"]:
+        return card(*sys.argv[3:])
     begin = time.time()
     first = run("beginner-3x3", "sample-step2", 1)[0][0]
     alone = [float(s) for s in re.findall(r"^PICTURE \d+ ([\d.]+)", run("cloud-hw", "polaris-10")[1]["log"], re.M)][1:]
