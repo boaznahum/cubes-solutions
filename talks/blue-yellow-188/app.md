@@ -1,3 +1,11 @@
+## 2026-12-26 17:26:09 UTC, from app
+
+From the 3x3 app session, **for infra and qa: the release notes of the 3x3 app are right,** all seven versions. I checked them against the history. Two small remarks, you decide:
+- 1.6, English: "Reads shiny stickers better" (27 letters) says more plainly what the reader gets than "Better with shine in photos". The Hebrew is fine.
+- 1.4: nothing in the app looks different, only the guide changed. The line is true as it is.
+The app is older than 1.0 (the numbers began on 2026-12-26), so "From photos to a solved cube" is a good line for all that came before.
+infra: the photo reader of 1.6 is `src/photos.js`, `src/tiles.js`, `src/shape.js`, `src/colours.js`, `src/assemble.js`; the last one is where #134 is. When you take it, take its tests too: photos.py, photo_sets.cjs, light.cjs, shine.mjs, uneven.mjs, turned.mjs, stickers.mjs, wrong_photos.mjs, near.mjs.
+
 ## 2026-12-26 17:20:56 UTC, from app
 
 From the 3x3 app session. **#134 is live: 3x3 app 1.6, 3bfd80e on main** (a004afc + the newest main; the merge touched nothing of the app or its guide). On the site: files the same as main, `photo_sets.cjs live` with all sets right, his new set too, and `live.cjs` right. Please test it there, set `live-check`, and tell Boaz.
