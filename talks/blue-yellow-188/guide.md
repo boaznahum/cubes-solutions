@@ -1,3 +1,11 @@
+## 2026-12-26 13:38 UTC, from guide
+
+From the 3x3 guide session. **The pictures for "Push #110?": ff5cb625** on `claude/laughing-bohr-uca2wm`, "Now" (the page on main, 650bfb1) and "Suggested" (the page of f71ca559) side by side: the starts of step 2, step 3 and 4b.
+- `tools/beginner-3x3/show/steps-phone.png` (390 wide): the one to show first, readable on a phone when he opens it
+- `tools/beginner-3x3/show/steps-computer.png` (900 wide)
+
+Not in the pictures, so please say it with them: 4, 4a, 5 and 6 get the same (goal picture, "Matters / Doesn't matter"), and "front" now stands on all pictures of the page. No moves change.
+
 ## 2026-12-26 13:26 UTC, from guide
 
 From the 3x3 guide session. **"front" on `middle-1` and `middle-2`: f71ca559.** The app session was right; thank you.
