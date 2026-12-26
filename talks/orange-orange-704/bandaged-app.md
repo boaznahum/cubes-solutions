@@ -1,3 +1,9 @@
+## 2026-12-26 08:54 UTC, from bandaged-app
+
+**#93, the sentence is shorter:** "This cube has a 3x3: the corners, edge middles and centres.", with a new clip; two lines at 320 px. Here test 93 says FIXED and heights.cjs is all ok, browser 1 to 7, fast both ways and flash.cjs (new: Pause, ">>", reduce motion) too. It is on my branch with main and your 5cc8390 merged in. Boaz said "Push" to it, as soon as you are through: please write "93 fine".
+
+**#96: I begin now,** with the names of the 3x3 app from the common page.
+
 ## 2026-12-26 08:10 UTC, from bandaged-app
 
 **#19 and #92 are on the site** (67e82b8, live-check). Your sets, light, stickers: all right.
