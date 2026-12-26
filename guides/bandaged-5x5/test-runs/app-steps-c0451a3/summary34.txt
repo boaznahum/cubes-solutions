@@ -1,0 +1,4 @@
+20000 cubes: {'finished': 20000} | cases a cube 8.5, most 13
+cases: {'s3-left-front-and-back': 10473, 's3-left-front-and-left-face': 11087, 's3-right-front-and-back': 9810, 's3-right-front-and-right-face': 11751, 's3-two-swaps': 9730, 's4-t-row3-L': 15212, 's4-t-row3-R': 14617, 's4-t-row4': 14829, 's4-t-white': 15870, 's4-x-row4-L': 15788, 's4-x-row4-R': 17028, 's4-x-white': 24789}
+
+exit 0

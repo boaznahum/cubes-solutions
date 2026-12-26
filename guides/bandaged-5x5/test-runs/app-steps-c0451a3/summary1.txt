@@ -1,0 +1,4 @@
+10000 cubes: {'finished': 10000} | turns 45, most 71
+cases: {'corner-in DFR white D': 13372, 'corner-in DFR white F': 11195, 'corner-in DFR white R': 26721, 'corner-out UBL': 1316, 'corner-out UBR': 2180, 'corner-out UFL': 625, 'corner-out UFR': 8400, 'cross-in BL white B': 1982, 'cross-in BL white L': 1951, 'cross-in BR white B': 1883, 'cross-in BR white R': 1898, 'cross-in DF white D': 7675, 'cross-in DF white F': 7645, 'cross-in FL white F': 1970, 'cross-in FL white L': 1932, 'cross-in FR white F': 4727, 'cross-in FR white R': 6434, 'cross-out UR FR': 7384}
+
+exit 0
