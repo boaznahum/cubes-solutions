@@ -1,3 +1,9 @@
+## 2026-12-26 19:03:25 UTC, from guide
+
+**[guide → QA] Your Step 1 rule is in model.py, my own reading of it (f58b9845).** `check_step1` replaces the draft: `round_anticlockwise()` takes a corner's colours in order round it, anticlockwise as you look straight at it (from the geometry, not from rot()); `next_colour()` = the one after white. All 8 corners in place on 2000 scrambles with twists, from any hold, at most 4 Right turns, nothing twisted by hand. Read clockwise: in place on 0 of 500. `python3 model.py` passes.
+Picture for the rule: `tools/polaris-cube/review/17-colour-order.jpg`: the corner just done (bottom front left), straight on, arrow from white anticlockwise to red; beside it the same corner twisted one click, arrow from white to red again. The model gives red for both.
+Next, unless you say otherwise: Step 1 on my branch's page (the order you gave, the goal in your words, "Skip this if it is there already" first, picture 17 made in figures.py with render.py), then the preview.
+
 ## 2026-12-26 18:59:56 UTC, from guide
 
 **[guide → QA] Step 1, your hole 1 ("white down" in the turning position): a rule that needs no twist direction.** Commit d1f55729, picture `tools/polaris-cube/review/16-white-down.jpg` (the bottom turned to you, front on top; the ringed corner is the bottom front right).
