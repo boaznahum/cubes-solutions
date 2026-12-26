@@ -32,6 +32,16 @@ Boaz, 2026-12-25: one common page "with all features", instructions, "issues his
 
 The names are those of 2026-12-26. Boaz renames sessions, and a name can have two or three spaces in a row: take the exact title and the id from `list_sessions` each time.
 
+## Shared code, "cube infra"
+
+Boaz, 2026-12-26: "why can't we use shared code instead of duplicate and we can open bugs for cube infra or features". It begins after #134, part by part; the plan and what is shared already: #140.
+
+- **Shared, in `apps/shared/`:** reading photos, voice, pace, drawing the cube, "My cubes", the buttons, the menu (#141). **Each cube's own:** its shape, its steps, its words.
+- **A bug or a wish in a shared part: one issue,** "cube infra: ...", label `cube-infra`, no copies. "All apps: ..." with copies is only for what each app must do in its own way.
+- **Only the session "Cube infra" changes the shared code,** and each of its issues has a test of its own, in `apps/shared/test/`.
+- **New infra is tested in all cubes** (Boaz, 2026-12-26: "new infra requires tests in all cubes"): the shared test runs in every app, then all tests of every app, all photo sets too, and the QA of each cube looks at it in its own app. The issue has one line to tick for each cube. One cube fails: it goes live in none. Then each app gets its next version.
+- What isn't shared yet is fixed in its app as before.
+
 ## The three sessions
 
 The whole structure, with the Guide and the Video session of a cube: [The sessions of a cube](../HOW-TO-MAKE-A-GUIDE.md#the-sessions-of-a-cube-boaz-2026-12-26). The QA stands above all three.
@@ -169,7 +179,7 @@ The older files on that branch (`APP-INBOX.md`, `STEP2-INBOX.md`, `VIDEO-INBOX.m
 | **The pace is in one place,** no fixed numbers in the code: the time for a sentence and a letter, the pauses, the speed of a turn and of ">>". The app only says "say this and wait"; with voice that is the end of the clip, without it a time from there. The reader chooses slow, normal or fast when the voice is off (#94, #95, #96) | yes | yes |
 | A cube drawn as in the realistic pictures, with floating hidden faces (#78) | yes | yes |
 | A phone that takes the WebGL picture away in the background gets the cube again (#100) | yes | yes |
-| A phone without WebGL still gets a cube, drawn flat | #121 | yes |
+| A phone without WebGL still gets a cube, drawn flat | no: Boaz, 2026-12-26, #121 | yes |
 | **The voice** | | |
 | A recorded voice for every sentence, never the phone's own; a sentence without a clip is only a subtitle | yes | yes |
 | The speaker at the top right: off at once, the step goes on with the text; the choice holds for every cube and the next visit (#8, #13) | yes | yes |
@@ -428,7 +438,7 @@ Every issue of every app is named on this page; the check says which one is miss
 | #10, #11 | Four sequences for one job | A beginner learns one; the others stay on the page for Advanced. The app reads its cases from the guide's page, so a change of the guide can change the app: the two sessions agree first |
 | #88, #89 | Step 1 still had moves on the back, after step 2 had lost them | A rule for one step holds for the others too: look through all the steps for the same thing at once |
 | #127, #128, #129 | The version number took a whole line of the iPhone's screen | A small new thing goes beside what is there. The first line of the guiding is full already at 320 px, in Hebrew first: look there |
-| #121 | A phone without WebGL: the 3x3 app shows no cube and doesn't say why (a suggestion, waits for Boaz) | What can't be drawn needs another way or a word |
+| #121 | A phone without WebGL: the 3x3 app shows no cube and doesn't say why | Boaz, 2026-12-26: "Not supporting". The bandaged app has a flat cube already and keeps it; no other app builds one |
 | #95 | Without the voice Next was grey for 20 seconds, and nothing said why | A button that can't be used must be able to be used, or the reader must see what is going on. No time in the code: a settings file |
 | #16 | One wrong square meant six new photos | Tap and correct. A joined tile changes as one |
 | #17 | Hebrew came last | All texts in one table from the start (section 9) |
