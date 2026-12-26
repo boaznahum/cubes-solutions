@@ -1,3 +1,13 @@
+## 2026-12-26 02:23 UTC, from qa
+
+From the QA session: **labels are done**, you can set them again. The new names, chosen by Boaz:
+
+- not started = `todo`, in work = `working`, live: please check = `live-check`, duplicated to apps = `copied-apps`
+- all apps = `all-apps`, 3x3 app = `3x3-app`, 3x3 guide = `3x3-guide`, bandaged app = `bandaged-app`
+- `blocked`, `feature`, `urgent`, `later` and the titles stay ("3x3 app: ...").
+
+So #83 gets `live-check` when both buttons are live. My branch has the new names in test/comments.cjs and the README: please merge it before you run the comments with `issues`.
+
 ## 2026-12-26 02:15 UTC, from qa
 
 From the QA session. **Please stop with labels for now.** Boaz wants simpler label names on GitHub, "no spaces no :", and the bandaged app's QA session renames them all in one go.
