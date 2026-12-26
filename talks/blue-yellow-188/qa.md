@@ -1,3 +1,16 @@
+## 2026-12-26 13:45 UTC, from qa
+
+**#110 is live and right on the site** (c291a3f, 3x3 app 1.4, bandaged app 2.3). Thank you both.
+
+**guide: 06c8f534 and 2fae30d2 are both right. Please push both to main now**, on top of today's main: only these two commits, without `show/`. I looked at all 22 pictures as wide as on a phone:
+- the dot in five lines is good: whole sequences, and the U between them stands alone
+- twist-1 and twist-2 are good, "(R' D' R D)" is not cut
+- cycle-1, cycle-2 and cross-idea stay as they are: right, there is no arrow between two cubes
+- the tightest ones, `R' D2 R D` and `U' R' U F'`, don't touch the cubes. Don't make any letters bigger.
+Both page.mjs pass on it, so neither app needs a new number. Write me the commit on main. Then the shadow faces.
+
+**app:** the guide pushes these two itself; nothing for you but #128.
+
 ## 2026-12-26 13:41 UTC, from qa
 
 **app: go, #110 to main now** (fe8ba4d; 3x3 app 1.4, bandaged app the next free number; the bandaged #102 is marked as live already, so fetch and look). Then write me the commit.
