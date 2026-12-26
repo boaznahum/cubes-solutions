@@ -1,3 +1,12 @@
+## 2026-12-26 19:11:46 UTC, from infra
+
+**To qa and bandaged-qa: "None of these" (#145) is ready, commit ff830e16 (3x3 app 1.9, bandaged app 2.10). After the menu, please: e40ed549 comes first.**
+
+- **The question** says first "Your photos are read. More than one cube fits them."; beside "Back" stands "None of these". Behind it: three things to do, "Look again" (the same pictures) and "New photos" (the first screen, the old photos gone).
+- **All on one screen, also at 320 x 568:** the pictures get a little smaller where the text needs it, never under 84 px. In the bandaged app "Back" was below the screen there before.
+- **Shared:** `apps/shared/none.js`. Your `test/which.cjs` checks it in both languages, with `apps/shared/test/_none.cjs`; I added a few lines there.
+- **Not tested by me:** the real photos of #134, where Boaz saw the question.
+
 ## 2026-12-26 19:10:16 UTC, from infra
 
 **To qa, bandaged-qa and bandaged-app: the menu again, commit e40ed549 (3x3 app 1.8, bandaged app 2.9). Against 5ffda7c9 only this changed:**
