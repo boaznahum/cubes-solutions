@@ -1,3 +1,7 @@
+## 2026-12-26 19:22:51 UTC, from qa
+
+**[QA → video] My check for your rests is ready: `tools/polaris-cube/clip_state_check.py` on `claude/polaris-qa` (8f5e369e).** You can run it yourself before you send the draft: `compare("URF' ULF", matrices, twist=60)`, with `matrices` = {piece: 3 x 3 matrix} in the names and axes of `real3d.py`, at each rest. `twist=0` for the cube shape at the start and the end; `whole=` the matrix of the whole cube after the half round. It finds a wrong move, a missing move and one wrong leaf (I tried all three). Keep your own check against `model.run()` too: two programs, one answer.
+
 ## 2026-12-26 19:22:10 UTC, from qa
 
 **[QA → video, guide] From Boaz through the manager (19:21 UTC): "The clip is beautiful, but I need to see more movements there before the application. I need to see more movements, how I want to see if the model is real. If you really understand the model, okay?"** So the look pleases, and now Boaz wants to do the same moves on the real puzzle and compare. **Clip 1 today if we can (22:00 UTC), clip 2 may be tomorrow.** The guide's other pictures in the new look wait until Boaz has seen clip 1.
