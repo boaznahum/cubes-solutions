@@ -32,7 +32,7 @@ Boaz wants to say only the puzzle's name (2026-12-25). Everything else is writte
 ## 3. Ask Boaz only for
 
 - six photos of the real puzzle, scrambled, one of each face (his private Drive; never git). Go on without them, with made-up photos
-- "Push?", with buttons, for each visible change; for a fix no question
+- "Push?" for each visible change: app → QA → manager → Boaz, never in the app's own chat; for a fix no question
 - a place where the guide has no answer: the guide has a gap
 
 Everything else: take the sensible choice, go on, and tell in one line.
@@ -42,7 +42,7 @@ Everything else: take the sensible choice, go on, and tell in one line.
 Each ends with a commit on your branch. Show something early: after stage 2 he can try it.
 
 1. **The solution:** the rules from the page, the cube against `model.py`, the stress test with a referee after every case, spoiled pages all caught. Its GitHub workflow.
-2. **The guiding** with ready cubes and subtitles, in English, the Hebrew texts in the same table. **Now start the QA session:** `create_session` with this repository, the title "NAME app QA", the branch `claude/NAME-app-qa`, and the text of `QA-PROMPT.md` with the names filled in.
+2. **The guiding** with ready cubes and subtitles, in English, the Hebrew texts in the same table. **Is there no QA session yet?** (The manager creates it for a new cube.) Then start it now: `create_session` with this repository, the title "NAME app QA", the branch `claude/NAME-app-qa`, and the text of `QA-PROMPT.md` with the names filled in.
 3. **The photos,** with "Is this your cube?", and their sets.
 4. **The voice:** when Boaz is happy with the words, make the clips yourself, here in the cloud (section 6 of the common page). Your sentence may have its clip already in another app: same words, same file name.
 5. **On the site,** with his yes, and the link at the top of the guide.
