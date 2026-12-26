@@ -10,7 +10,7 @@ from concurrent.futures import ThreadPoolExecutor
 APP = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROOT, LAST, LIVE = os.path.abspath(os.path.join(APP, "../..")), os.path.join(APP, "test/qa_last.json"), "live" in sys.argv[1:]
 SITE, NODE = "https://boaznahum.github.io/cubes-solutions/", "node test/"
-TESTS = {"features": NODE + "features.cjs" + (" live" if LIVE else ""), "an update of an open page": NODE + "update.cjs", "a tap before the app is ready": NODE + "early.cjs",
+TESTS = {"features": NODE + "features.cjs" + (" live" if LIVE else ""), "an update of an open page": NODE + "update.cjs", "a tap before the app is ready": NODE + "early.cjs", "no voice of the phone": NODE + "one_voice.cjs",
          "issue by issue": NODE + "comments.cjs issues" + (" live" if LIVE else ""), "four screens": NODE + "live.cjs" + ("" if LIVE else " here"),
          "buttons, phone": NODE + "buttons.cjs 390 760", "buttons, small": NODE + "buttons.cjs 320 640", "buttons, on its side": NODE + "buttons.cjs 800 380",
          "every turn is seen": NODE + "turns.cjs 1000 2", "... also with quick taps": NODE + "turns.cjs 300 5 fast",
