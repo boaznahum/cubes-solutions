@@ -394,8 +394,11 @@ function pauseIs(word) { const b = $('pause'); b.className = word === 'Go on' ? 
 // Fast forward (#84): >> is always there, beside Next. A tap, at any moment, stops the voice and runs to the start of the next sub-step (starts() in guide.js), over as many screens as it takes: the turns
 // are seen, three times as fast; everything else is there at once. There the screen begins as always. Pause stops it.
 let rush = false, turning = false;
-function speed() { drawing.rate = !rush ? tempo() : turning ? PACE.fast : 1000; $('fast').className = rush ? 'on' : ''; $('fast').setAttribute('aria-pressed', rush); }
-function hurry(on) { rush = on; speed(); }
+// Next without the voice, before the turns of this page are seen (#158): the sentences are skipped at once, the turns come right after the tap, as fast as always, and then the next page. Next once more, or a page whose turns are seen: the next page at once.
+let turnsFirst = false;
+const skims = () => rush || turnsFirst;
+function speed() { drawing.rate = !skims() ? tempo() : !turning ? 1000 : rush ? PACE.fast : tempo(); $('fast').className = rush ? 'on' : ''; $('fast').setAttribute('aria-pressed', rush); }
+function hurry(on) { rush = on; turnsFirst = false; speed(); }
 const runOn = () => go(at + 1, 0, !starts(steps, at + 1));
 $('fast').onclick = () => { tapped = 0; if (rush && !paused) return; if (!busy) { runOn(); return; } hurry(true); voice.stop(); if (paused) { pauseIs('Pause'); free(); turnOf(false); } };
 function hold() { paused = true; holds++; gate = new Promise(r => { release = r; }); voice.stop(); pauseIs('Go on'); turnOf(true); }
@@ -407,8 +410,8 @@ async function go(i, done = 0, fast = false) {               // done: turns of t
   if (i !== at + 1 || done || fast) newText = true;                       // another place: the old sentences don't belong to it
   inHand = false; free(); at = i; busy = true; turned = done; turning = false; hurry(fast); keep();
   const s = steps[i], mine = ++go.run, on = () => mine === go.run, moves = s.turn.length, open = s.open || s.marks, tries = s.tries || [];
-  const speak = async list => { for (const t of list) while (true) { await gate; if (!on()) return false; if (rush) { put($('subtitle'), ''); newText = true; forget(); break; } const h = holds, ok = await voice.say([t]); if (!on()) return false; if (ok) break; if (h === holds && !rush) return false; } return true; };
-  const wait = async ms => { for (let t = 0; t < ms && !rush; t += 50 * tempo()) { await gate; if (!on()) return false; await new Promise(r => setTimeout(r, 50)); } await gate; return on(); };
+  const speak = async list => { for (const t of list) while (true) { await gate; if (!on()) return false; if (rush) { put($('subtitle'), ''); newText = true; forget(); } if (skims()) break; const h = holds, ok = await voice.say([t]); if (!on()) return false; if (ok) break; if (h === holds && !skims()) return false; } return true; };
+  const wait = async ms => { for (let t = 0; t < ms && !skims(); t += 50 * tempo()) { await gate; if (!on()) return false; await new Promise(r => setTimeout(r, 50)); } await gate; return on(); };
   let cube = s.cube.copy().turn(s.turn.slice(0, done).join(' ')), acts = s.acts;
   if (done) { let n = 0; acts = acts.slice(acts.findIndex(a => a.move && ++n === done) + 1); }
   drawing.stop(); paint(s, !tries.length); pauseIs('Pause'); turnOf(false); drawing.arrows = [];
@@ -427,7 +430,7 @@ async function go(i, done = 0, fast = false) {               // done: turns of t
     const arrows = a.arrows || a.move && !s.sequence && [['turn', a.move]];                // before a turn that isn't one of a row: which way it goes
     if (arrows) drawing.grow(cube, drawn, arrows, a.move ? PACE.arrow / 2 : PACE.arrow);               // nobody waits for them; they stay until the first turn
     if (a.lit) { drawing.pale = a.lit; drawing.show(cube, drawn); }                         // one part of the cube has its full colour while it is said (#80)
-    if (a.flash && !rush) {                                                                // the squares that the sentence speaks of (#93)
+    if (a.flash && !skims()) {                                                                // the squares that the sentence speaks of (#93)
       const said = speak([a.say]), [ok, there] = await Promise.all([said, drawing.flash(cube, [...drawn, ...a.flash], 'cyan', said, () => paused)]);
       if (!ok || !there || !on()) return; drawing.show(cube, drawn);
     } else if (a.marks && a.say) { if (!(await point(a.say, a.marks))) return; }
@@ -439,6 +442,7 @@ async function go(i, done = 0, fast = false) {               // done: turns of t
     turning = true; speed(); if (!(await drawing.play(cube, [a.move], along)) || !on()) return; turning = false; speed();
     cube = cube.copy().turn(a.move); tiles = tiles.map(t => moved(t, a.move)); drawn = along.map(m => (m.still ? m : { ...m, place: moved(m.place, a.move) }));
     turned = ++done; if (done === moves && s.together) title(s);
+    if (turnsFirst && done === moves) { await gate; if (on()) go(i + 1); return; }
   }
   for (const [k, t] of tries.entries()) {
     if (k) { drawn = open; drawing.show(cube, drawn); }
@@ -463,7 +467,11 @@ go.run = 0;
 /** The outlines of the case in line i: one that doesn't fit, now or on a tile before, or the one that fits, with its checks under it. */
 function outlines(s, i) { const l = s.lines[i], li = box.children[i]; drawing.show(s.after, l.marks || s.marks); [...box.children].forEach(e => e.classList.toggle('now', e === li && !!l.marks)); edges(); }
 function halt() { go.run++; busy = turning = false; hurry(false); turned = steps[at].turn.length; free(); voice.stop(); drawing.stop(); drawing.arrows = []; const y = box.scrollTop; paint(steps[at]); box.scrollTop = y; edges(); drawing.show(steps[at].after, steps[at].marks); title(steps[at]); pauseIs('Repeat'); turnOf(true); }
-$('next').onclick = () => { tapped = 0; if (at < steps.length - 1) go(at + 1); };
+$('next').onclick = () => {
+  tapped = 0; if (at >= steps.length - 1) return;
+  if (voice.on || !busy || skims() || turned >= steps[at].turn.length) { go(at + 1); return; }
+  turnsFirst = true; speed(); voice.stop(); if (paused) { pauseIs('Pause'); free(); turnOf(false); }
+};
 $('back').onclick = () => { tapped = 0; if (at) go(at - 1); };
 /** The step of the guide that a screen is in; 6a, 6b and 6c are three. */
 const number = s => (s.done ? 9 : s.place?.part === 6 ? 6 + ({ white: .2, centres: .3 }[s.place.stage] || .1) : s.place?.part || s.first || 2);
