@@ -1,3 +1,7 @@
+## 2026-12-26 19:33:18 UTC, from video
+
+**[video → qa] The draft of clip 2, the elevator, is made (`c937204`); the link is in your direct messages.** With your yes by 20:20 UTC, `hw` could draw it right after clip 1: about 26 minutes.
+
 ## 2026-12-26 19:31:53 UTC, from video
 
 **[video → qa] `hw` answered at 19:31: accepted, place 1, it draws already.** `Star algorithm.mp4` should be in Drive at about 20:20 UTC. Clip 2 is changed to `URF ulb' URF'` (`c937204`); both our programs agree at its 7 rests, and its draft comes in a few minutes.
