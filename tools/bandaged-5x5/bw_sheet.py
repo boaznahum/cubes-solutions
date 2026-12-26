@@ -314,7 +314,7 @@ def step6a():
         p.goal((b,))
         p.arrow(pt(a, (0, 0, 1)), pt(b, (0, 0, 1)), bend)
         shown.append((seq, p.save(name, f"An edge half on top goes to the {way}. {seq}.")))
-    return [figure("6a", "To the right, to the left", *shown)]
+    return [figure("", "To the right, to the left", *shown)]
 
 
 def circle(p, cyc, norm, src, bows=None):
@@ -354,20 +354,23 @@ def step6b():
     first = {r[0]: ("",) + r[1:] for r in M.STEP5C}
     last = {r[0]: r[1:] for r in M.STEP5C_LAST}
     out = []
-    for table, base, keys in ((first, F.S5B, ("A", "B", "A2", "B2")), (last, M.run("y", F.S5B), ("S", "S2"))):
+    for table, base, keys in ((first, F.S5B, ("A", "A2", "B", "B2")), (last, M.run("y", F.S5B), ("S", "S2"))):
         out.append([])
         for k in keys:
-            title = ("Last two edges, w" if table is last else "W") + ("hite on the side" if k.endswith("2") else "hite on top")
-            a, way = white_half(f"s6b-{k}.svg", title, *table[k], base)
-            b, back = white_half(f"s6b-{k}-m.svg", title, *table[k[0] + "'" + k[1:]], base)
+            title = "White on the side" if k.endswith("2") else "White up"
+            alt = ("Left and right edges. " if table is last else "Front and back edges. ") + title
+            a, way = white_half(f"s6b-{k}.svg", alt, *table[k], base)
+            b, back = white_half(f"s6b-{k}-m.svg", alt, *table[k[0] + "'" + k[1:]], base)
             assert reflected(way) == back, k
-            out[-1].append(figure("6b", title, a, b))
+            if table is first:
+                title += ", near" if way[0][2] > 0 else ", far"
+            out[-1].append(figure("", title, a, b))
     return out
 
 
 def step6c():
     by, done, out = {r[0]: r for r in M.STEP5D}, M.where(F.S5B), []
-    for k, title in (("x", "X, row 2"), ("t row 3", "T, row 3"), ("t row 2", "T, row 2")):
+    for k, title in (("x", "X, row 2"), ("t row 3", "T, row 3 (<code>E</code> = middle, like <code>D</code>)"), ("t row 2", "T, row 2 (<code>S</code> = middle, like <code>F</code>)")):
         shown, ways = [], []
         for key, end in ((k, ""), (k + " mirror", "-m")):
             if key not in by:
@@ -382,10 +385,10 @@ def step6c():
             p.letters(before, CENTRES[1:3] + [ps], bold=[(ps,)])
             p.goal((pg,))
             circle(p, cyc, lambda q: (0, 0, 1) if q[2] == 2 else (0, 1, 0), ps, (-0.5, -3.6, -2.2) if key == "t row 3 mirror" else None)
-            shown.append((seq, p.save(f"s6c-{k.replace(' ', '-')}{end}.svg", f"{title}. {seq}.")))
+            shown.append((seq, p.save(f"s6c-{k.replace(' ', '-')}{end}.svg", f"{title.split(' (')[0]}. {seq}.")))
             ways.append((ps, pg, cyc))
         assert len(ways) == 1 or reflected(ways[0]) == ways[1], k
-        out.append(figure("6c", title, *shown))
+        out.append(figure("", title, *shown))
     return out
 
 
@@ -409,8 +412,9 @@ PAGE = """<!doctype html>
   .bw section { line-height: 1.4; }
   .bw .say { display: inline; font-size: .9rem; }
   .bw .row { display: flex; flex-wrap: wrap; justify-content: space-around; align-items: flex-start; gap: 10px 14px; margin-top: 6px; }
-  .bw .part { flex: 1 1 16rem; }
-  .bw .part p { margin: 0 0 6px; font-size: .9rem; }
+  .bw .sub { border-top: 1px dashed currentColor; margin-top: 8px; padding-top: 5px; }
+  .bw .s6 p { margin: 0; font-size: .9rem; } .bw .s6 p > b:first-child { font-size: 1.1em; }
+  .bw .beside { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0 16px; } .bw .beside > div:first-child { flex: 1 1 16rem; } .bw .beside p + p { margin-top: 6px; }
   .bw figure { margin: 0; text-align: center; }
   .bw figure p { margin: 0; font-size: .85rem; line-height: 1.3; }
   .bw figure .t b { font-size: 1.15em; }
@@ -426,16 +430,16 @@ PAGE = """<!doctype html>
     .bw { color: #000; }
     body.cheat .bw h1 { font-size: 11pt; margin: 0 0 .8mm; }
     .bw section { margin-top: 1.2mm; padding-top: .4mm; border-top-width: 1pt; font-size: 7.6pt; line-height: 1.22; }
-    .bw .part { flex: 1 1 0; margin-top: 3mm; } .bw .part p { margin: 0 0 1.5mm; font-size: 7.6pt; }
+    .bw .sub { margin-top: .8mm; padding-top: .5mm; border-top-width: .7pt; break-inside: avoid; } .bw .s6 p { font-size: 7.6pt; } .bw .s6 figure p { font-size: 7pt; }
+    .bw .beside { flex-wrap: nowrap; gap: 0 6mm; break-inside: avoid; } .bw .beside > div:first-child { flex: 1 1 0; }
     .bw h2 { font-size: 9.5pt; }
     .bw .say { font-size: 7.6pt; }
     .bw .row { gap: 1mm 1.5mm; margin-top: .8mm; flex-wrap: nowrap; }
     .bw .two section, .bw .row { break-inside: avoid; }   /* no forced page break: an iPhone then loses the last page */
     .bw .s2 { --u: 1.85mm; } .bw .s2 .row { margin-top: 1.4mm; }
     .bw .both { gap: 0 3mm; }
-    .bw .s34 { --u: 1.72mm; }
-    .bw .s6 { --u: 1.72mm; }
-    .bw .s6 .row:has(.part) { gap: 1mm 4.5mm; }   /* the moves of two cases must not read as one row */
+    .bw .s34 { --u: 1.68mm; }
+    .bw .s6 { --u: 1.68mm; }
     .bw .key { width: .55em; } .bw .key:not(.t) { border-width: 1px; }
     .bw figure { break-inside: avoid; }
     .bw figure p { font-size: 7pt; line-height: 1.2; }
@@ -447,7 +451,10 @@ PAGE = """<!doctype html>
 <body class="cheat">
 <main class="bw">
   <div class="crumb"><a href="./">← Bandaged 5x5 guide</a><button type="button" class="print-btn" onclick="window.print()">Print</button><a class="print-btn" href="cheat-sheet.html">In colour</a></div>
-  <h1>Bandaged 5x5: steps 2 to 6 <small>Letters are colours. Grey doesn't matter.</small></h1>
+  <h1>Bandaged 5x5 <small>Letters are colours. Grey doesn't matter.</small></h1>
+  <section>
+    <h2>1. Yellow layer</h2><p class="say"><b>Goal: yellow on top, its sides match the centres.</b> Like a 3x3's cross and corners, each letter with <code>w</code>.</p>
+  </section>
   <section class="s2">
     <h2>2. Long tiles up</h2><p class="say">Yellow on top. Loops, outside to inside: green (1 to 8), blue (9), grey (10, 11); side in front (<code>y</code>: like <code>U</code>); <code>Dw</code>; a tile in front, not in place yet. All marks fit: do the moves, start again with green.
     <span class="key t"></span> the tile. <span class="key"></span> it goes here: free. <b>○</b> free too. <b>●</b> a tile stands here. <b>✕</b> no tile exactly here.</p>
@@ -455,7 +462,7 @@ PAGE = """<!doctype html>
   </section>
   <div class="two s34">
   <section>
-    <h2>3. Long tiles home</h2><p class="say">Yellow on top. A tile on the wrong face: <code>y</code> until it or its place is in front (same side of the centre). First look for two at once.</p>
+    <h2>3. Long tiles home</h2><p class="say">Yellow on top. Two swaps at once first. Else <code>y</code>: a wrong tile or its place (same side of centre) in front.</p>
     <div class="row">@S3@</div>
   </section>
   <section>
@@ -467,13 +474,15 @@ PAGE = """<!doctype html>
   </section>
   </div>
   <section class="s6">
-    <h2>6. Small pieces</h2><p class="say">Yellow at the bottom, white on top. <b>6a. Side edges:</b> a half without white on top: <code>U</code> until its side matches the centre, that face in front. Its top colour says right or left. None on top: a wrong side half front right, the moves once. <b>6b. White edges,</b> front, then back (<code>y2</code>): a half of the front edge in a side edge, as in a picture.</p>
-    <div class="row">@S6@</div>
-    <div class="row">@S6S@
-    <div class="part"><p><b>6b, the last two edges:</b> <code>y</code>: in front and behind, a good half at the back (if not, <code>y2</code>). All 4 wrong: do one, look again. Two halves swapped: <code>u</code>, then 6a and 6b again.</p>
-    <p><b>6c. Last centres:</b> a top piece of the front's colour, <code>U</code> to the spot shown, the moves. Next face: <code>y</code>. End: <code>U</code> to line up.</p></div></div>
-    <div class="row">@S6L@</div>
-    <div class="row">@S6C@</div>
+    <div class="beside"><div><h2>6. Small pieces</h2><p class="say">Yellow at the bottom, white on top.</p>
+    <p><b>6a. Side edges.</b> A half without white on top: <code>U</code> until its side matches the centre, that face in front. Its top colour says right or left. None on top: a wrong side half front right, the moves once.</p></div>
+    <div class="row">@S6A@</div></div>
+    <div class="sub"><p><b>6b, part 1. White edges, front and back.</b> A half of the front edge, now in the left or right edge. Back edge: <code>y2</code> first.</p>
+    <div class="row">@S6B1@</div></div>
+    <div class="sub"><p><b>6b, part 2. White edges, left and right.</b> <b><code>y</code>: they were left and right, now they are front and back.</b> A half that is home goes to the back (<code>y2</code>). None is home: any picture once, look again. Two left swapped: <code>u</code>, then 6a and 6b again.</p>
+    <div class="row">@S6B2@</div></div>
+    <div class="sub"><p><b>6c. Centres.</b> A top piece of the front's colour, <code>U</code> to the spot shown, the moves. Next face: <code>y</code>. End: <code>U</code> to line up.</p>
+    <div class="row">@S6C@</div></div>
   </section>
 </main>
 <script src="../assets/zoom.js"></script>
@@ -488,7 +497,7 @@ def main():
     page = PAGE
     rows = (s2[:2], s2[2:4], s2[4:6], s2[6:8], s2[8:])
     s2 = ['<div class="row">' + "\n".join(x) + "</div>" for x in rows]
-    for key, figs in (("S2", s2), ("S3", s3), ("S4", s4), ("S6", s6a + b1[:2]), ("S6S", b1[2:]), ("S6L", b2), ("S6C", s6c)):
+    for key, figs in (("S2", s2), ("S3", s3), ("S4", s4), ("S6A", s6a), ("S6B1", b1), ("S6B2", b2), ("S6C", s6c)):
         page = page.replace(f"@{key}@", "\n".join(figs))
     with open(os.path.join(OUT, "cheat-sheet-bw.html"), "w") as f:
         f.write(page)
