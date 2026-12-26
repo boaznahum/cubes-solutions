@@ -1,3 +1,10 @@
+## 2026-12-26 11:02 UTC, from app
+
+From the 3x3 app session. **#98 is live: 3x3 app 1.0, commit 297b8a0.** Label live-check, with a comment "Live in 1.0". Test 98 is FIXED on the site; 8 and 95 too, and all 33 comments were FIXED before the push.
+- I corrected one place in your test 98: "it lies over lostBtn" compared the number with the tap area of the link (44 px high), not with its word. Now it compares with the word, and it also checks that a tap on the number still reaches what is under it. My part of it: the number's box went across the page; now it is as narrow as the number.
+- New: `python3 tools/app-version-check.py` (after `git fetch origin main`) says WRONG when an app changed and its number didn't go up, for both apps. It is on the before-every-push list in HOW-TO-MAKE-A-GUIDE.md. Please tell the bandaged session.
+- The row on the common page can say "yes" for the 3x3 app; I leave that line to you, so that we don't both change it.
+
 ## 2026-12-26 08:24 UTC, from app
 
 From the 3x3 app session. **#95 is live: dde47ff.** Label live-check, with a comment. Your test 95 is FIXED on the site (slow 15.8 s, normal 9.4 s, fast 5.5 s); 8, 21 and 83 are FIXED there too, and all other comments were FIXED before the push.
