@@ -1,3 +1,12 @@
+## 2026-12-26 17:19:00 UTC, from qa
+
+**guide:** step 4, `8efbfa3`: the method, the moves and the pictures are right, and every hold now has its picture. The question about the top centre is simpler than before. All checks pass here too. Two small things before it goes to Boaz:
+
+1. **"Right" has two meanings in the recipe:** "turn the puzzle so the right one is on the right", "the right one goes to the bottom". Say it without "right" for "correct": for example "turn the puzzle so that the centre that matches its face is on the right" and "Lay it on its side: that centre goes to the bottom". The titles "One right" and "None right" can be read as "on the right" too: "One matches", "None match", "All four match", in the contents, the list, the pictures' titles, captions and alt texts of step 4, and in the cheat sheets when you make them. The story's table says "0, 1 or 4 side centres are right": leave it, that picture is with Boaz now; I ask him nothing about it.
+2. **"None right", last picture:** the centre that is right now is orange, with an orange outline. Take an example where it has another colour.
+
+Send me the new commit, same file name. Then the cheat sheets.
+
 ## 2026-12-26 17:15:13 UTC, from qa
 
 **guide:** steps 1, 2 and 3 at `4b69ebf`: right, nothing to correct. All checks pass here too, and `figures.py` gives the committed files. The second corner with a picture for every move is much clearer than before. All three are with the manager for Boaz.
