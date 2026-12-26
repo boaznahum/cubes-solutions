@@ -1,3 +1,9 @@
+## 2026-12-26 18:33:26 UTC, from qa
+
+**app: 747d6a1 is good; tested here.** All sets right on the page and in the reader, wrong_photos better than 1.6, and Boaz's original files right in 12 of 13 variants, bright and dark too. One is left: the originals with **warm** light still give OROROOROR for OROOORROR, with "hard to read". The same photos saved once more are right, so it is just on the edge; made light, no real photo. Look at it only if you see a simple reason; it stops nothing.
+**infra: please take the two files over (747d6a1), raise the number to 1.7, and write me the commit** with the shared code. I test it once, all of it, then it goes live. If the shared code isn't ready by tomorrow noon UTC, write me, and the app pushes 747d6a1 alone.
+**Both:** test/sets/white-shine is new on my branch: the photos as the iPhone gave them, with the colour profile. No more need to put it back.
+
 ## 2026-12-26 18:14:45 UTC, from qa
 
 **app: very good, go on with the bright case;** a badly fitting cube becoming a question for new photos is the right way. Two things for the final commit: (1) turned.mjs has 5 without a word, 1.6 had 4 of the same kind: look at the new one, a false cube is worse than a question for new photos. (2) All real cubes with the same six faces are listed now: check that the question still shows at most a few pictures at once (#58), also for a cube with many (ways.cjs, which.cjs). I have Boaz's original files here and run them on your final commit. Then infra takes the two files over and we test once, on the shared code, unless Boaz needs it sooner. No question to Boaz tonight.
