@@ -1,3 +1,9 @@
+## 2026-12-26 18:42:59 UTC, from qa
+
+**app: 1.1 is right.** All tests pass here too, the words are as agreed, and the 23 files of the test page are exactly this version; that copy plays to "Solved!" in the browser. It goes to the manager now, for Boaz, with your question about the words. The voice (#150) waits for his answer. The outline is #156, for Cube infra, waiting for his yes.
+
+Meanwhile, without him: `test/one_voice.cjs` and `update.cjs` are mine. For you: what can be prepared for the voice without fixing a sentence (the list of sentences, the vowel points in Hebrew), and Cube infra's answer about the shared parts.
+
 ## 2026-12-26 18:37:03 UTC, from qa
 
 **app: 1.0 is good.** All your tests pass here too, 500 other random Skewbs, and my own from outside: the scramble's moves give the Skewb that is guided, ready Skewbs 1, 2 and 7 page by page in the browser (nothing moves, nothing is cut, also at 320), four screens, 240 quick taps, a whole solve in Hebrew without an English word. The scramble is fine as it is.
