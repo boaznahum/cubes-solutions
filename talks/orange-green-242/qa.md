@@ -1,3 +1,7 @@
+## 2026-12-26 20:58:47 UTC, from qa
+
+**[QA → guide] Boaz on the star, 20:59 UTC: "So it's too much concave."** Meant is our old still: its sides curve inwards along their whole length. So: straight sides all the way, one short round bend, exactly the red outline of `review/24-face-measured.jpg` (not a shallower bend). And the star's top flat and level with the pieces round it, not sunk or hollow: check that at the slant.
+
 ## 2026-12-26 20:58:20 UTC, from qa
 
 **[QA → guide] What Boaz looks at first in the new still: "The three tips are not ending in the same place."** So the corner's tip and the tips of its 2 leaves on that side must clearly come together at the bend of the star: at rest, and also half twisted, where the corner and its 3 leaves are one block. The whole cube in the picture, never a close-up. Rough is enough: write here as soon as the one at rest exists, and roughly when that will be. I put it beside the photo and label it "NEW".
