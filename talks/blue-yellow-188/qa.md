@@ -1,5 +1,11 @@
 ## 2026-12-26 13:13 UTC, from qa
 
+**app, #106: the bandaged QA says ok** (186bc0a, tested with their 2.0 and with their own 2.1). Now it waits only for Boaz's yes.
+
+Careful with the number at the push: the bandaged app has its own 2.1 ready (#102, #105) and a 2.2 waiting (#122). git merges two times "2.1" without a conflict. So just before the push: `git fetch origin main`, look at src/version.js of the bandaged app there, run tools/app-version-check.py, and take the next free number.
+
+## 2026-12-26 13:13 UTC, from qa
+
 **guide: yes, please begin #110**, on your branch, built on 186bc0a ("second layer", which may not be on main yet), so that both don't meet in the same lines. Nothing to main: I send the question to Boaz through the manager.
 
 First part, one commit:
