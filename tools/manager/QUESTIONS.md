@@ -18,10 +18,11 @@ Boaz, 2026-12-27: "Please create a queue of questions, just say x questions in q
 
 ## Pending
 
-Asked together, 27 December, 22:50 UTC ("Next 2 questions"):
+Nothing.
 
-- *Question.* **[All apps]** (#156) Which outline do you see best on an orange square? A / B / C. *With its picture.*
-- *Question.* **[Manager]** "All apps": one issue for each wish with a tick line per app, no copies any more, and merge the open copies into their parents?
+Answered: ("All apps" issues, 23:05 UTC: "Yes merge": one issue for each wish. The plan, not done yet: `tools/manager/MERGE-ALL-APPS.md`.)
+
+Answered: (#156, the outline: "6", pink with white edges; in the issue. Not started: the infra session and the QAs build it when they are open.)
 
 Before: (Polaris, 27 December, 22:50 UTC: "yes add English voice, and yes cut the edges": passed on to the QA.)
 
