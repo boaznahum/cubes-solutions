@@ -3,6 +3,7 @@
 Boaz, 2026-12-27: "Please create a queue of questions, just say x questions in queue, I can't follow you bomb me with questions".
 
 - **A message to Boaz ends with "x questions in queue", in bold on its own line (Boaz, 2026-12-27), nothing more.** No question in it, no open question again.
+- **A question that was asked and has no answer yet is "pending"** (Boaz, 2026-12-27: "dont pop from queue", say that a question is pending). As long as one is pending, no other question is taken from the queue. The last line shows both: "🔴 **3 questions in queue, 1 pending question.**"; also with an empty queue: "🔴 **0 questions in queue, 1 pending question.**" The pending one stands below under "Pending", not in the numbered list.
 - **"Next" (or "ask me"):** give the first one alone, with its picture or link, short, with its prefix. Answered: take it out here, pass the answer on, say how many are left.
 - **A new question** goes in here, small ones on top; among those, what stops a session comes first.
 - **A notification goes before every question** (Boaz, 2026-12-27: "a notification has higher priority over question"): something is live, ready to look at, broken or stopped. Tell it at once, short, on top of the message, also when the queue isn't empty or a question is open. It never waits for "next".
@@ -10,11 +11,14 @@ Boaz, 2026-12-27: "Please create a queue of questions, just say x questions in q
 - Things to do or to review are not questions: the list below.
 - **Small questions on top** (Boaz, 2026-12-27: "I want small questions without a lot of knowledge, and that will go to the top of the queue"): one or two sentences, understood without knowing what came before, answered with yes, no or a letter. A question with a picture to look at, or something to review, has normal priority: after the small ones. A question that needs explaining goes to the bottom, or is cut into small ones.
 
+## Pending
+
+**[2x2 guide]** A few words from your own 2x2 notes stand in a public file of the sessions. Take them out? Yes / no. (We suggest yes.) *Asked at 13:16 UTC, with the words themselves.*
+
 ## Questions
 
 1. **[All apps]** (#156) Which outline do you see best on an orange square? A / B / C. *With its picture.*
-2. **[2x2 guide]** A few words from your own 2x2 notes stand in a public file of the sessions. Take them out? Yes / no. (We suggest yes.)
-3. **[Manager]** "All apps": one issue for each wish with a tick line per app, no copies any more, and merge the open copies into their parents?
+2. **[Manager]** "All apps": one issue for each wish with a tick line per app, no copies any more, and merge the open copies into their parents?
 
 ## To do or to review, when Boaz has time
 
