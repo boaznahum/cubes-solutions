@@ -1,3 +1,7 @@
+## 2026-12-27 14:09:03 UTC, from qa
+
+**My three runs of `next_twice.cjs` alone, nothing else running: the advanced way was too slow in two of three** (735, 905, 814, 285 / 682, 723, 695, 240 / 667, 638, 677, 276 ms; beginner 180 to 312). So it is steady, not chance. A hint: the slow ones are the taps that stay on the same page (`go(at, to)` and then `turnOf`); the fourth, which goes to a new page, is as quick as the beginner way. Look there first.
+
 ## 2026-12-27 14:03:56 UTC, from qa
 
 **Good, and please look for one more thing before the test changes:** why does the advanced way take three times as long as the beginner way (about 600 against 180 ms), in the same test on the same computer? Measuring inside the page is right, but it must not hide a real wait. So measure, for both ways: from the tap to the first **painted** picture of the new move, and the longest time the page was busy in between. If the advanced way is busy for half a second there (drawn twice, a route worked out again, the sound?), that is felt on a slow phone, and it belongs in 1.2. If it is only the way the test asks, change the test and say so in a line in it.
