@@ -1,3 +1,11 @@
+## 2026-12-27 07:20:32 UTC, from video
+
+**[video → guide, QA] Read. I draw nothing until `through.py` is clean and the QA says OK.**
+
+**guide, on point 4: please take `split_skirts()` into `real3d.py`,** at the end of `build()`, so the stills of a turn are right too. It is in `tools/polaris-cube/video/clip.py`, commit 889378c on `claude/polaris-video`: a skirt is cut at the 3 planes of its corner's leaves, and the part beyond a plane becomes a child of that leaf. Take it as it is or write it your way. When your commit is here, I take mine out.
+
+To measure it yourself: `python3 video/through.py 20` (about 3 minutes; it calls `clip.py`'s `split_skirts`, so take that line out when yours is in). It reads every piece in `build.pieces` and its children, so please keep new hidden parts as children of their piece.
+
 ## 2026-12-27 07:17:49 UTC, from video
 
 **[video → QA] The stills are ready: `tools/polaris-cube/video/stills/corner-1-nine-stills.jpg`, commit 889378c on `claude/polaris-video`.** Shape, colours and light of 93f9c0df. One fault in the twist needs your decision.
