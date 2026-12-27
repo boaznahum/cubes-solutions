@@ -16,7 +16,7 @@ sys.dont_write_bytecode = True
 import figures as F                                                                                   # noqa: E402
 import model as M                                                                                     # noqa: E402
 
-V = "1227b"
+V = "1227d"
 OUT = os.path.join(ROOT, "img", "bw")
 pos, proj = F.pos, F.proj
 TINT = {(0, 1, 0): "#f3f3f3", (0, 0, 1): "#e9e9e9", (1, 0, 0): "#dcdcdc", (-1, 0, 0): "#eee", (0, -1, 0): "#eee"}
@@ -70,11 +70,13 @@ def cube(name, label, st, show, thick, to=None, shadows=(), arrow=None):
     f = Pic()
     faces = [(F.HIDDEN[k], F.SHADOW_D, k) for k in shadows] + [(n, 0, None) for n in F.VIEW]
     mid = lambda p, n, d: tuple(.5 * p[i] + (.5 + d) * n[i] for i in range(3))
+    hole = lambda n, d: [tuple((1 + d) * n[i] + .16 * (a * u[i] + b * v[i]) for i in range(3)) for u, v in [F.axes(n)] for a, b in ((-1, 0), (0, -1), (1, 0), (0, 1))]
     at = lambda q: [proj(v, 0, 0, S) for v in q]
     for n, d, word in faces:
+        f.poly(at(hole(n, d)), "#555", "none", 0)
         for p in F.CORNERS:
             if F.on(p, n):
-                f.poly(at(F.quad(mid(p, n, d), *F.axes(n), .5)), "#fff" if p in show or p == to else TINT[n])
+                f.poly(at(F.tile(p, n, d)), "#fff" if p in show or p == to else TINT[n])
         f.poly(at(F.quad(tuple((1 + d) * k for k in n), *F.axes(n), 1)), "none", "#000", 2)
         if word:
             x, y = proj(tuple((1 + d) * k for k in n), 0, 0, S)
@@ -85,7 +87,7 @@ def cube(name, label, st, show, thick, to=None, shadows=(), arrow=None):
         for p in F.CORNERS:
             if F.on(p, n):
                 if p in thick or p == to:
-                    f.poly(at(F.quad(mid(p, n, d), *F.axes(n), .47)), "none", "#000", 5.5)
+                    f.poly(at(F.tile(p, n, d, .03)), "none", "#000", 5.5)
                 if p in show:
                     f.text(*proj(mid(p, n, d), 0, 0, S), letter(st, p, n), 27)
     x, y = -S * F.C30 - 12, 1.75 * S
@@ -100,11 +102,12 @@ def cube(name, label, st, show, thick, to=None, shadows=(), arrow=None):
 def top(name, label, st, good, seq=None):
     """From above, with the two rows of the sides folded out. seq: draw where it takes the corners."""
     f, c, g = Pic(), 56, 26
+    f.poly([(-9, 0), (0, -9), (9, 0), (0, 9)], "#555", "none", 0)              # the hole
     for p in [q for q in F.CORNERS if q[1] == 1]:
         x, y = p[0] * c / 2, p[2] * c / 2
         rect = lambda a, b, w, h, fill, line="#888", k=1.2: f.poly(
             [(a - w / 2, b - h / 2), (a + w / 2, b - h / 2), (a + w / 2, b + h / 2), (a - w / 2, b + h / 2)], fill, line, k)
-        rect(x, y, c, c, "#fff" if p in good else TINT[(0, 1, 0)])
+        f.poly([(a * c, b * c) for a, b in F.rounded(p[0], p[2])], "#fff" if p in good else TINT[(0, 1, 0)])
         for n in ((p[0], 0, 0), (0, 0, p[2])):
             for k, q in enumerate((p, (p[0], -1, p[2]))):
                 r = c / 2 + g / 2 + k * g

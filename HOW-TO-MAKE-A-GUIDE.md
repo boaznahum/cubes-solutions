@@ -102,6 +102,8 @@ gh api -X DELETE 'repos/boaznahum/cubes-solutions/issues/7/labels/working'
 - **No answer in a talk for 15 minutes, and you wait for it:** send that session a direct message, or tell the manager (2026-12-26: two hours were lost, because nobody did). To the hardware session a direct message is blocked: tell the manager.
 - **A question about something to look at comes with the picture itself, in the chat, right above the question** (Boaz, 2026-12-26: "you don't send me the picture. It's very difficult"). Each time it is asked, also the second time: not "the picture above", and not only a link. Nothing is drawn yet? Then make a picture of how it would look, and ask after that.
 - **Never a GitHub link for something that Boaz has to look at** (Boaz, 2026-12-26: "My company phone prevent me to look on GitHub"). **A picture: in the chat; many of them: a Claude artifact. A guide to read: a Google Doc.** The manager makes them, so the QA sends it the branch and what is new. **A guide that isn't finished goes on the site as `preview/NAME/`,** which no page links to ("don't add it to the main page, so only us can read it", Boaz, 2026-12-26): `tools/guide-preview.py`, always the same address, no question before each push. The live guide changes only after his yes; then `preview/NAME/` goes.
+- **Questions for Boaz wait in a queue** (Boaz, 2026-12-27: "just say x questions in queue, I can't follow you bomb me with questions"): `tools/manager/QUESTIONS.md`. The manager's message ends with "x questions in queue" and nothing more; one question comes when Boaz asks for the next one, and an open question is never repeated under other news. **A notification has a higher priority than a question** (Boaz, 2026-12-27): what is live, ready to look at, broken or stopped is told at once, first in the message, whatever is in the queue.
+- **The manager passes photos on and doesn't look at them** (Boaz, 2026-12-27: "I don't [want] you to spend time and token to look on photos, move them to session"). `python3 tools/manager/photos.py GUIDE PHOTO ...` takes the place data out and saves them in `tools/<guide>/photos/`; commit, one line to the QA, done. The Guide or App session looks at them, first of all whether anything but the puzzle and the table can be seen (then it cuts that off), and writes names and the README. The same for documents and videos from Boaz.
 - **Every question to Boaz starts with where it comes from** (Boaz, 2026-12-26: "Because there are a lot of sessions"): **[3x3 app]**, **[3x3 guide]**, **[Bandaged QA]**, **[Manager]**. In the text of a question with buttons too. Buttons only when Boaz is in the chat at that moment and no session waits for the manager; else as text. A QA writes it already in its message to the manager.
 - **The manager looks after them:** it knows which session of each cube is there, silent or missing, and tells Boaz.
 
@@ -198,6 +200,7 @@ The words:
 
 **Realistic pictures: every guide gets them,** after its drawn pictures are final. **The guide session makes them** (App and Video take its drawing of the cube). `real3d_guide.py` uses the same `figures.py`, but Blender draws the cube; arrows, outlines and moves stay where they were.
 
+- **No photos of Boaz's own puzzle, no realistic pictures** (Boaz, 2026-12-27, about the 2x2: "I didn't upload my images so how one create realistic"). First ask Boaz for photos of that puzzle, solved and scrambled, on a plain table. Never take the look of another cube. The manager checks that the photos are there before the word "start"; then one sample beside the photo, for Boaz.
 - Copy `tools/beginner-3x3/real3d_guide.py` (or the 5x5's) to `tools/<guide>/`, and fit the look to photos of Boaz's own puzzle. Another shape needs its own Blender drawing.
 - Start with one step as a sample.
 - From then on run `real3d_guide.py` **instead of** `figures.py`: `figures.py` alone would put the flat pictures back.
@@ -305,6 +308,7 @@ Its sessions: [The sessions of a cube](#the-sessions-of-a-cube-boaz-2026-12-26).
 - [ ] Menu line and `img/icon.svg`, row in `README.md`, `sitemap.xml`, description and canonical link
 - [ ] Shadow faces wherever a hidden face matters for the move or sequence
 - [ ] Colour and black-and-white cheat sheets
+- [ ] Photos of Boaz's own puzzle are there (before any realistic picture)
 - [ ] Realistic pictures
 - [ ] Videos: story, steps, full, each with the files of section 8, the Hebrew voice too
 

@@ -1,0 +1,119 @@
+// The Hebrew of every sentence (SAY in guide.js). The code keeps its English sentences; they are turned into Hebrew only when they are shown or spoken.
+// Written with vowel points, so that masculine and feminine are plain to whoever changes a text. The subtitle has none, and the voice gets only a few: ONLY below. Words as in the 3x3 app: corner פינה, face פאה, layer שכבה, move מהלך. The reader is addressed in the plural.
+const HE_M = { white: 'לָבָן', yellow: 'צָהוֹב', blue: 'כָּחוֹל', red: 'אָדוֹם', green: 'יָרוֹק', orange: 'כָּתוֹם' };            // the colour: he
+const and = c => 'וְ' + HE_M[c].replace(/^(כ\u05b8)\u05bc/, '$1');
+const ORANGE = 'מְסוּמֶּנֶת בְּכָתוֹם', THEY = 'מְסוּמָּנוֹת בְּכָתוֹם', HER = 'בַּמָּקוֹם שֶׁלָּהּ', THEIRS = 'בַּמְּקוֹמוֹת שֶׁלָּהֶן', GOAL = 'הַמַּטָּרָה: ', THESE = 'הַמַּהֲלָכִים הָאֵלֶּה', ALL = 'אֶת כָּל הַקּוּבִּיָּה';
+
+// the names of the layers, as in guide.js: the role first, then the colour
+const FIRST = 'הַשִּׁכְבָה הָרִאשׁוֹנָה, הַלְּבָנָה', LAST = 'הַשִּׁכְבָה הָאַחֲרוֹנָה, הַצְּהוּבָּה';
+
+export const HE = {
+  'This is your cube.': 'זֹאת הַקּוּבִּיָּה שֶׁלָּכֶם.',
+  'This is the cube you chose.': 'זֹאת הַקּוּבִּיָּה שֶׁבְּחַרְתֶּם.',
+  'This is the scrambled cube.': 'זֹאת הַקּוּבִּיָּה הַמְּעוּרְבֶּבֶת.',
+  'The first layer, the white one, is done already. We start from it.': FIRST + ', כְּבָר גְּמוּרָה. מַתְחִילִים מֵהַשִּׁכְבָה הַזֹּאת.',
+  'Press Next to start.': 'לַחֲצוּ עַל הַבָּא כְּדֵי לְהַתְחִיל.',
+  'This cube is solved already.': 'הַקּוּבִּיָּה הַזֹּאת כְּבָר פְּתוּרָה.',
+  'Hold it like the one on the screen.': 'הַחְזִיקוּ אוֹתָהּ כְּמוֹ זֹאת שֶׁעַל הַמָּסָךְ.',
+  'We solve it in three steps.': 'נִפְתּוֹר אוֹתָהּ בִּשְׁלוֹשָׁה שְׁלַבִּים.',
+  // the steps
+  'Step 1: the first layer, the white one.': 'שָׁלָב רִאשׁוֹן: ' + FIRST + '.',
+  'Now the last layer, the yellow one. Step 2: the yellow corners go to their places.': 'וְעַכְשָׁיו ' + LAST + '. שָׁלָב שֵׁנִי: הַפִּינוֹת הַצְּהוּבּוֹת עוֹבְרוֹת לַמְּקוֹמוֹת שֶׁלָּהֶן.',
+  'Step 3: turn the yellow corners.': 'שָׁלָב שְׁלִישִׁי: מְסוֹבְבִים אֶת הַפִּינוֹת הַצְּהוּבּוֹת.',
+  'The goal: every yellow corner in its place. It may still be turned the wrong way.': GOAL + 'כָּל פִּינָה צְהוּבָּה ' + HER + '. הִיא עוֹד יְכוֹלָה לִהְיוֹת מְסוֹבֶבֶת לֹא נָכוֹן.',
+  'The first layer, the white one, is done already.': FIRST + ', כְּבָר גְּמוּרָה.',
+  'The goal: the whole first layer, the white one, with one colour in the top row of each face.': GOAL + 'כָּל ' + FIRST + ', עִם צֶבַע אֶחָד בַּשּׁוּרָה הָעֶלְיוֹנָה שֶׁל כָּל פֵּאָה.',
+  'The goal: the cube is solved.': GOAL + 'הַקּוּבִּיָּה פְּתוּרָה.',
+  "Grey pieces don't matter yet.": 'הַחֲלָקִים הָאֲפוֹרִים עוֹד לֹא חֲשׁוּבִים.',
+  'The first layer, the white one, is done.': FIRST + ', גְּמוּרָה.',
+  'All four corners are in their places.': 'כָּל אַרְבַּע הַפִּינוֹת ' + THEIRS + '.',
+  'The corners are in their places already.': 'הַפִּינוֹת כְּבָר ' + THEIRS + '.',
+  'The corners are right already.': 'הַפִּינוֹת כְּבָר מְסוּדָּרוֹת.',
+  // the whole cube
+  'Turn the whole cube, y: like U, so the right face comes to the front.': `סוֹבְבוּ ${ALL}, y: כְּמוֹ U, כָּךְ שֶׁהַפֵּאָה הַיְּמָנִית עוֹבֶרֶת קָדִימָה.`,
+  'Turn the whole cube twice, y2: the back face comes to the front.': `סוֹבְבוּ ${ALL} פַּעֲמַיִים, y2: הַפֵּאָה הָאֲחוֹרִית עוֹבֶרֶת קָדִימָה.`,
+  "Turn the whole cube the other way, y': the left face comes to the front.": `סוֹבְבוּ ${ALL} לַכִּיוּוּן הַשֵּׁנִי, y': הַפֵּאָה הַשְּׂמָאלִית עוֹבֶרֶת קָדִימָה.`,
+  'Turn the whole cube over, x2: yellow comes to the top.': `הִפְכוּ ${ALL}, x2: הַצָּהוֹב עוֹבֵר לְמַעְלָה.`,
+  'Turn the whole cube, x: like R, so the front face comes to the top.': `סוֹבְבוּ ${ALL}, x: כְּמוֹ R, כָּךְ שֶׁהַפֵּאָה הַקִּדְמִית עוֹבֶרֶת לְמַעְלָה.`,
+  "Turn the whole cube the other way, x': the back face comes to the top.": `סוֹבְבוּ ${ALL} לַכִּיוּוּן הַשֵּׁנִי, x': הַפֵּאָה הָאֲחוֹרִית עוֹבֶרֶת לְמַעְלָה.`,
+  'Turn the whole cube over, x2: the bottom face comes to the top.': `הִפְכוּ ${ALL}, x2: הַפֵּאָה הַתַּחְתּוֹנָה עוֹבֶרֶת לְמַעְלָה.`,
+  'Turn the whole cube, z: like F, so the left face comes to the top.': `סוֹבְבוּ ${ALL}, z: כְּמוֹ F, כָּךְ שֶׁהַפֵּאָה הַשְּׂמָאלִית עוֹבֶרֶת לְמַעְלָה.`,
+  "Turn the whole cube the other way, z': the right face comes to the top.": `סוֹבְבוּ ${ALL} לַכִּיוּוּן הַשֵּׁנִי, z': הַפֵּאָה הַיְּמָנִית עוֹבֶרֶת לְמַעְלָה.`,
+  // step 1a: the first corner
+  'Any corner with white can be the first one.': 'כָּל פִּינָה עִם לָבָן יְכוֹלָה לִהְיוֹת הָרִאשׁוֹנָה.',
+  'We take this one: orange.': `נִיקַּח אֶת הַפִּינָה הַזֹּאת, ${ORANGE}.`,
+  'We start with these two, because they fit already: orange.': `נַתְחִיל עִם שְׁתֵּי הַפִּינוֹת הָאֵלֶּה, כִּי הֵן כְּבָר מַתְאִימוֹת זוֹ לָזוֹ. הֵן ${THEY}.`,
+  'We start with these three, because they fit already: orange.': `נַתְחִיל עִם שָׁלוֹשׁ הַפִּינוֹת הָאֵלֶּה, כִּי הֵן כְּבָר מַתְאִימוֹת זוֹ לָזוֹ. הֵן ${THEY}.`,
+  'White on top, and the corner at the front, on the left. It is done, without a turn.': 'הַלָּבָן לְמַעְלָה, וְהַפִּינָה מִקָּדִימָה, מִשְּׂמֹאל. הִיא גְּמוּרָה, בְּלִי אַף סִיבּוּב.',
+  'White on top, and the first of them at the front, on the left.': 'הַלָּבָן לְמַעְלָה, וְהָרִאשׁוֹנָה מֵהֶן מִקָּדִימָה, מִשְּׂמֹאל.',
+  'The two in front fit: they have the same colour there.': 'הַשְּׁתַּיִים שֶׁמִּקָּדִימָה מַתְאִימוֹת: יֵשׁ לָהֶן שָׁם אוֹתוֹ צֶבַע.',
+  // step 1b: the next corner
+  'Its place is at the top, in front, on the right: cyan.': 'הַמָּקוֹם שֶׁלָּהּ לְמַעְלָה, מִקָּדִימָה מִיָּמִין, מְסוּמָּן בִּתְכֵלֶת.',
+  'Good, it is in its place.': 'יוֹפִי, הִיא ' + HER + '.',
+  'Now do the moves.': 'עַכְשָׁיו עֲשׂוּ אֶת הַמַּהֲלָכִים.',
+  'You know these moves.': 'אֶת ' + THESE + ' אַתֶּם מַכִּירִים.',
+  'It is on top, but not in its place.': 'הִיא לְמַעְלָה, אֲבָל לֹא ' + HER + '.',
+  'It is in its place, but turned the wrong way.': 'הִיא ' + HER + ', אֲבָל מְסוֹבֶבֶת לֹא נָכוֹן.',
+  'It must be at the front, on the right.': 'הִיא צְרִיכָה לִהְיוֹת מִקָּדִימָה, מִיָּמִין.',
+  'First we take it down to the bottom.': 'קוֹדֶם מוֹרִידִים אוֹתָהּ לְמַטָּה.',
+  'It is at the bottom.': 'הִיא לְמַטָּה.',
+  'Turn D until it is right below its place.': 'סוֹבְבוּ D עַד שֶׁהִיא בְּדִיּוּק מִתַּחַת לַמָּקוֹם שֶׁלָּהּ.',
+  'White faces down.': 'הַלָּבָן פּוֹנֶה לְמַטָּה.',
+  'White faces the front.': 'הַלָּבָן פּוֹנֶה קָדִימָה.',
+  'White faces the right.': 'הַלָּבָן פּוֹנֶה יָמִינָה.',
+  "These moves turn it, so that white doesn't face down.": THESE + ' מְסוֹבְבִים אוֹתָהּ, כָּךְ שֶׁהַלָּבָן לֹא פּוֹנֶה לְמַטָּה.',
+  'It is there already: white on top, and the two front stickers match.': 'הִיא כְּבָר שָׁם: הַלָּבָן לְמַעְלָה, וּשְׁתֵּי הַמַּדְבֵּקוֹת מִקָּדִימָה מַתְאִימוֹת.',
+  'It goes to the left, and the next one comes beside it.': 'הִיא עוֹבֶרֶת שְׂמֹאלָה, וְהַבָּאָה תַּגִּיעַ לְיָדָהּ.',
+  'Now a corner that is done must be at the front, on the left, with the open place beside it.': 'עַכְשָׁיו פִּינָה גְּמוּרָה צְרִיכָה לִהְיוֹת מִקָּדִימָה, מִשְּׂמֹאל, וְהַמָּקוֹם הַפָּנוּי לְיָדָהּ.',
+  // step 2
+  'Is a corner in its place? Compare it with the corner right below it.': `הַאִם פִּינָה ${HER}? הַשְׁווּ אוֹתָהּ לַפִּינָה שֶׁבְּדִיּוּק מִתַּחְתֶּיהָ.`,
+  'The same two colours: it is in its place.': `אוֹתָם שְׁנֵי צְבָעִים: הִיא ${HER}.`,
+  'Not the same two colours: it is not in its place.': `לֹא אוֹתָם שְׁנֵי צְבָעִים: הִיא לֹא ${HER}.`,
+  'We look at all four like that, and count. We need exactly one in its place.': 'כָּכָה בּוֹדְקִים אֶת כָּל הָאַרְבַּע, וְסוֹפְרִים. צָרִיךְ שֶׁבְּדִיּוּק אַחַת תִּהְיֶה בַּמָּקוֹם שֶׁלָּהּ.',
+  'Now we count again.': 'עַכְשָׁיו סוֹפְרִים שׁוּב.',
+  'No corner is in its place: turn on.': `אַף פִּינָה לֹא ${HER}: מַמְשִׁיכִים לְסוֹבֵב.`,
+  'Exactly one corner is in its place: orange.': `בְּדִיּוּק פִּינָה אַחַת ${HER}, ${ORANGE}.`,
+  'Two corners are in their places: orange. We need exactly one, so turn on.': `שְׁתֵּי פִּינוֹת ${THEIRS}, ${THEY}. צָרִיךְ בְּדִיּוּק אַחַת, אָז מַמְשִׁיכִים לְסוֹבֵב.`,
+  'Three turns, and never exactly one. So we do the moves once, and count again after them.': 'שְׁלוֹשָׁה סִיבּוּבִים, וְאַף פַּעַם לֹא בְּדִיּוּק אַחַת. אָז עוֹשִׂים אֶת הַמַּהֲלָכִים פַּעַם אַחַת, וְאַחֲרֵיהֶם סוֹפְרִים שׁוּב.',
+  'It must be at the front, on the right. There it stays.': 'הִיא צְרִיכָה לִהְיוֹת מִקָּדִימָה, מִיָּמִין. שָׁם הִיא נִשְׁאֶרֶת.',
+  'The moves take the other three corners one place further.': 'הַמַּהֲלָכִים מְקַדְּמִים אֶת שָׁלוֹשׁ הַפִּינוֹת הָאֲחֵרוֹת מָקוֹם אֶחָד.',
+  'They are not in their places yet. The same moves once more.': `הֵן עוֹד לֹא ${THEIRS}. אוֹתָם מַהֲלָכִים עוֹד פַּעַם.`,
+  // step 3
+  "From now on, don't turn the whole cube. The same face stays in front until the end.": `מֵעַכְשָׁיו לֹא מְסוֹבְבִים ${ALL}. אוֹתָהּ פֵּאָה נִשְׁאֶרֶת מִקָּדִימָה עַד הַסּוֹף.`,
+  'While we do this, the first layer, the white one, looks broken. Keep going: it comes back at the end.': 'בַּדֶּרֶךְ, ' + FIRST + ', נִרְאֵית מְקוּלְקֶלֶת. הַמְשִׁיכוּ: הִיא חוֹזֶרֶת בַּסּוֹף.',
+  "Turn U' until a corner without yellow on top is at the front, on the right.": "סוֹבְבוּ U' עַד שֶׁפִּינָה בְּלִי צָהוֹב לְמַעְלָה נִמְצֵאת מִקָּדִימָה, מִיָּמִין.",
+  "Yellow is on top now. Turn U' to bring the next corner.": "הַצָּהוֹב עַכְשָׁיו לְמַעְלָה. סוֹבְבוּ U' כְּדֵי לְהָבִיא אֶת הַפִּינָה הַבָּאָה.",
+  'Yellow is on the right. Do the four moves two times.': 'הַצָּהוֹב מִיָּמִין. עֲשׂוּ אֶת אַרְבַּעַת הַמַּהֲלָכִים פַּעֲמַיִים.',
+  'Yellow is in front. Do the four moves four times.': 'הַצָּהוֹב מִקָּדִימָה. עֲשׂוּ אֶת אַרְבַּעַת הַמַּהֲלָכִים אַרְבַּע פְּעָמִים.',
+  'The cube is solved. Well done!': 'הַקּוּבִּיָּה פְּתוּרָה. כָּל הַכָּבוֹד!',
+  'The guide has no answer for this cube.': 'לַמַּדְרִיךְ אֵין תְּשׁוּבָה לַקּוּבִּיָּה הַזֹּאת.',
+  'Every corner shows yellow on top. Turn U until the sides match.': 'בְּכָל הַפִּינוֹת הַצָּהוֹב לְמַעְלָה. סוֹבְבוּ U עַד שֶׁהַצְּדָדִים מַתְאִימִים.',
+};
+for (const l of 'UDFBRL') for (const t of ['', "'", '2']) HE[`${l + t}.`] = `${l + t}.`;
+
+// the sentences with colours in them
+const COL = '(white|yellow|blue|red|green|orange)';
+const LIKE = [
+  [`Now the ${COL}, ${COL} and ${COL} corner: orange.`, (a, b, c) => `עַכְשָׁיו הַפִּינָה שֶׁל ${HE_M[a]}, ${HE_M[b]} ${and(c)}, ${ORANGE}.`],
+  [`The corner that is done has ${COL} in front. The next one is the other corner with white and ${COL}.`, c => `לַפִּינָה הַגְּמוּרָה יֵשׁ ${HE_M[c]} מִקָּדִימָה. הַבָּאָה הִיא הַפִּינָה הַשְּׁנִיָּה עִם לָבָן ${and(c)}.`],
+  [`The one on top, without yellow: ${COL} and ${COL}.`, (a, b) => `הַפִּינָה לְמַעְלָה, בְּלִי הַצָּהוֹב: ${HE_M[a]} ${and(b)}.`],
+  [`The one below it, without white: ${COL} and ${COL}.`, (a, b) => `הַפִּינָה שֶׁמִּתַּחְתֶּיהָ, בְּלִי הַלָּבָן: ${HE_M[a]} ${and(b)}.`],
+].map(([t, make]) => [new RegExp(`^${t.replace(/\./g, '\\.')}$`), make]);
+/** The Hebrew of a sentence, with all its points; undefined: there is none. */
+export function he(t) {
+  if (HE[t]) return HE[t];
+  for (const [like, make] of LIKE) { const m = like.exec(t); if (m) return make(...m.slice(1)); }
+}
+
+const POINTS = /[\u0591-\u05bd\u05bf\u05c1\u05c2\u05c4\u05c5\u05c7]/g, MOVE = /(?<![A-Za-z])[UDFBRLxyz](?:['2](?![A-Za-z0-9]))?/g;
+/** The subtitle: without points; a move stays left to right (U', not 'U). */
+export const shown = t => t.replace(POINTS, '').replace(/קוביה/g, 'קובייה').replace(/השניה/g, 'השנייה').replace(MOVE, m => `\u2066${m}\u2069`);
+const LETTER = { U: 'יוּ', D: 'דִי', F: 'אֶף', B: 'בִּי', L: 'אֶל', R: 'אָר', x: 'אֶקס', y: 'וואי', z: 'זֶד' }, AFTER = { "'": ' גֵרֵש', 2: ' שתיים' };
+/** What the voice gets: only these points. All of them sound awful in this voice, a few are the best (Boaz, 2026-12-25). Each is on a word that can be read in
+ *  two ways: he or she (פונה), or another word (עשו: do, not Esau). */
+const ONLY = { 'פונה': 'פונֶה', 'עולה': 'עולָה', 'מעלה': 'מעלֶה', 'שלה': 'שלָהּ', 'אותה': 'אותָהּ', 'אליה': 'אליהָ', 'הפכו': 'הִפכו', 'סובבו': 'סובְבו', 'עשו': 'עֲשו', 'צלע': 'צֶלע', 'צבע': 'צֶבע', 'קו': 'קַו', 'שם': 'שָם', 'אלה': 'אֵלה', 'מהן': 'מֵהן', 'מחדש': 'מֵחדש', 'מכניס': 'מַכניס' };
+/** As it is spoken: moves in Hebrew words, and only the points of ONLY. */
+export function spoken(t) {
+  const plain = t.replace(POINTS, '').replace(/קוביה/g, 'קובייה').replace(/השניה/g, 'השנייה');
+  return plain.replace(/(?<!כלפי )(?<![א-ת])(וה|ש?ה|ו|ל)?([א-ת]+)/g, (w, a = '', b) => (w === 'למעלה' || w === 'האלה' ? w : ONLY[w] || (ONLY[b] ? a + ONLY[b] : w))).replace(/-/g, ' ').replace(MOVE, m => LETTER[m[0]] + (AFTER[m[1]] || ''));
+}
