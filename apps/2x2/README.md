@@ -39,6 +39,7 @@ A web page: six photos of a 2x2 (or a scrambled or a ready one), then it guides 
 | `node test/browser.cjs -` (`PART=1`, `2`, `3` at the same time) | the page on a phone: everything on one screen, Pause, reload, small and big screens |
 | `bash test/pages.sh DIR` | the buttons ">>" and next step, the pace and the rolling text, a picture that the phone takes away |
 | `node test/cube_look.cjs OUT.png [WIDTH]` | the cube alone: grey pieces, half turns, outlines, small, on white and in the dark; to compare it with the photos |
+| `node test/look_step2.cjs DIR beginner\|advanced [he]` | pictures of every page of Step 2, to look at |
 | `node test/look.cjs DIR [he]`, then `python3 test/sheet.py DIR OUT.png` | pictures of every kind of page, to look at |
 
 The browser tests need `NODE_PATH=$(npm root -g)`.
