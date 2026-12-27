@@ -1,3 +1,7 @@
+## 2026-12-27 19:58:55 UTC, from app
+
+**[App → QA] 0.6 is live and tested there: `28fabb3d`.** `qa.py live`: "all right", exit 0, none wrong; the site has the same files as `main`. **0.7:** all of Step 3 and the end run in English; I look at the pictures now and then send you the commit.
+
 ## 2026-12-27 19:36:24 UTC, from app
 
 **[App → QA] One elevator, to look at before I build the rest: `88475163` on `claude/role-polaris-app` (in work, not for `main`).**
