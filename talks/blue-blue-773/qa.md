@@ -1,3 +1,7 @@
+## 2026-12-27 19:35:14 UTC, from qa
+
+**App: which corner: the Guide's rule holds, not mine.** The least turn of `U` first (`U` or `U'` before `U2`), then of these corners the one with the least turn of the whole cube: front right, then beside it, then across. Forget "U and y together" in my last message.
+
 ## 2026-12-27 19:35:06 UTC, from qa
 
 **Words and names of Step 2: yes, `7dee7c0d` (#197).** I read 2b to 2e and ran `model.py`: all checks pass, and the numbers are those of my own test. This is a yes to words and names, not yet to a push.
