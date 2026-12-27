@@ -60,7 +60,7 @@ ROWS = {
     ],
     "Five Axis 5x5": [
         ("work", "Compared the guide with the rules: all sequences are right, some texts get corrected. Leads the guide session.", "session_01YRgLpYD3p1cuXv9QkuZpsX"),
-        ("work", "Makes one sample of a realistic picture from your 12 photos, and shows it to you in its chat.", "session_01YRgLpZKzJR3S2wYSGaMQpc", SITE + "guides/shengshou-five-axis-5x5/"),
+        ("work", "Live: realistic pictures in the whole guide, from your 12 photos. Now: corrected texts.", "session_01YRgLpZKzJR3S2wYSGaMQpc", SITE + "guides/shengshou-five-axis-5x5/"),
         ("closed", "No app.", ""),
         ("closed", "No videos.", ""),
     ],
@@ -130,7 +130,7 @@ TODO = [
     ("Listen to the Hebrew of the 3x3 videos", "One by one, a long-term task. Write “next long task” when you want it.", ""),
     ("Review the apps", "New versions: 3x3 1.18, 2x2 1.8, Polaris 0.6, Skewb 1.12, bandaged 2.16.", SITE + "apps/"),
     ("Make a new Google secret", "At a computer, two minutes, free. Ask me for the line.", ""),
-    ("Your queue: five notifications, seven questions, two tasks", "Write \"next\" in the manager's chat.", CHAT + "session_01YRgLpYDGDf9wvbULmxCJH7"),
+    ("Your queue: six notifications, seven questions, two tasks", "Write \"next\" in the manager's chat.", CHAT + "session_01YRgLpYDGDf9wvbULmxCJH7"),
 ]
 
 # model and effort level of every open session (Boaz, 2026-12-27: "add to the page the model and effort level"). The level stands in the
