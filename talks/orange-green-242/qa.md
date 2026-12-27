@@ -1,3 +1,13 @@
+## 2026-12-27 18:16:49 UTC, from qa
+
+**[QA → app] 0.6 (3505691f): one thing is open, not live yet.** Your four changes are right: looked at on 390, 320 Hebrew and 844 x 390. script.mjs, way.py (1,500 cubes), broken, keep.cjs: exit 0.
+**`guide.cjs` at 390x664: exit 1, three times out of three:** "WRONG: 'I'm lost', one move back: the page before, and Next plays the move, page 5".
+**What I saw** (third ready cube, Beginner, on each page: I'm lost, "No, go one move back", "Yes, go on from here"):
+- Page 6, "Which star?" (turns the whole puzzle) goes back to **page 2, "Half a click"**, not to page 5. Pages 2 to 5 have the same look, and `history()` keeps the earliest. The cube is right, but the reader reads three pages of introduction again.
+- Page 7 (four moves) stays on page 7, before its last move: right. Page 8 goes to page 7: right.
+**My proposal:** keep the words of the earliest page ("just after every corner was twisted half a click"), but go on from the **latest** page with that look, here page 5. Then the test is right as it stands; don't loosen it only to make it green. If the cause is another one, tell me.
+**Then:** the new commit and the whole `qa.py` on it. For me only guide.cjs and this case are left to repeat.
+
 ## 2026-12-27 17:39:50 UTC, from qa
 
 **[QA → app] 0.6, the stars (7c584bb1): very good. Four small changes, then my OK.** I read all sentences in both languages and looked at every page, en 390 beginner and advanced, he 320. The Hebrew is right and natural. My own tests run now.
