@@ -294,6 +294,7 @@ A Skewb "centre swap combo" from a beginner guide: in the model its U↔F + D↔
 - Leaves, status (moved here from the page, 2026-12-23): both sequences were done on the real puzzle. Only checked on the model: the twin rule, the last-corner rule, the far corner, the ring of three leaves, the anticlockwise twists. The order of work has not been tried from start to end.
 - Boaz to try "Solving all six stars" (his rule and the cases table) by hand on a scrambled puzzle.
 - Leaves: Step 3 is on the page. Boaz to review it. Open: a drawn picture of the setup from the holder's view (now only photos); try a whole solve from the page's text.
-- Corners (Step 1): linked to Step 1 of the Skewb page (2026-12-17), model-checked. Not written out on this page; Boaz has not tried the Skewb steps on the Polaris yet.
+- Corners (Step 1): linked to Step 1 of the Skewb page (2026-12-17), model-checked. Since 2026-12-26 written out on the branch as a proposal (the QA's colour-order rule, `check_step1`; nothing twisted by hand), on the preview for Boaz's yes or no; Boaz has not tried it yet.
+- The cheat sheet's "In progress: Step 1 not written yet" card went on 2026-12-26 (status words don't go on a page); the leaves' "not tried from start to end" is in the line above.
 - Videos: the AliExpress video (46 s) showed only a scramble and part of a solve. Two YouTube videos Boaz found could not be read from the session (YouTube blocks it).
 - Fix or replace `img/face.svg`.
