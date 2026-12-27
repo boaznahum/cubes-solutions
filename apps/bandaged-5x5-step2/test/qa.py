@@ -1,10 +1,11 @@
-"""Everything at once: is there a new version on the site, and is it good?   python3 test/qa.py [--photos DIR] [--quick] [--done]
+"""Everything at once: is there a new version on the site, and is it good?   python3 test/qa.py [--photos DIR] [--quick] [--done] [--here]
 
 1. Which version is on the site, is it new since the last QA (test/qa_last.json), and is it the one in this checkout? If not: git merge origin/main first.
 2. All tests of this folder, and on the site itself: live.cjs, the voice clips, comments.cjs, photo_sets.cjs.
 Boaz's comments are the GitHub issues with the label "bandaged app": comments.cjs reads them.
 --photos  the sets of photos, as in the README (DIR/drawn, DIR/real). Left out: said at the end, because they must always be read
 --quick   only what looks at the site       --done  write down that this version was tested (test/qa_last.json; commit it)
+--here    before a push: this checkout, not the site, also the comments, the ready cubes, the menu and the photo sets
 Three tests at a time. Exit 1: something is wrong. A comment that is still open is not an error.
 A new step of the guide: its tests go in STEPS, one line each; a test that no list names is found by itself and said ("NOT IN QA")."""
 import datetime, glob, hashlib, json, os, re, subprocess, sys, time, urllib.request  # noqa: E401
@@ -59,6 +60,10 @@ NODE = "node test/"
 SITE_TESTS = {**{f"the comments, on the site, part {k} of 5": f"PART={k} {NODE}comments.cjs live issues" for k in range(1, 6)}, "the site on four screens": NODE + "live.cjs", "every ready cube, step by step, on the site": "PART=1 " + NODE + "steps.cjs live", "every ready cube, advanced, on the site": "PART=2 " + NODE + "steps.cjs live", "reloads and lost, on the site": "PART=3 " + NODE + "steps.cjs live", "the voice clips on the site": clips}
 if PHOTOS:
     SITE_TESTS["the photo sets, on the site"] = f"{NODE}photo_sets.cjs {PHOTOS} live"
+if "--here" in sys.argv:
+    SITE_TESTS = {**{f"the comments, this copy, part {k} of 5": f"PART={k} {NODE}comments.cjs issues" for k in range(1, 6)},
+                  **{f"every ready cube, this copy, part {k} of 3": f"PART={k} {NODE}steps.cjs" for k in (1, 2, 3)},
+                  "the menu": "node ../shared/test/menu.cjs bandaged-5x5-step2", **({"the photo sets, this copy": f"{NODE}photo_sets.cjs {PHOTOS}"} if PHOTOS else {})}
 # the longest first. STEPS: the solution of each step of the guide, on random cubes, and is that test strict?
 STEPS = {"step 2: stress": "python3 test/stress.py qa 300", "step 2: stress is strict": "python3 test/stress.py broken",
          "can the cube be solved, half of the cubes": "node test/analyse.mjs 0", "can the cube be solved, the other half": "node test/analyse.mjs 1",
@@ -101,9 +106,10 @@ if __name__ == "__main__":
     NODE_PATH = subprocess.run(["npm", "root", "-g"], capture_output=True, text=True).stdout.strip()
     start = time.time()
     git("fetch", "-q", "origin", "main")
-    mark, other = version()
+    here = "--here" in sys.argv
+    mark, other = ("", []) if here else version()
     last = json.load(open(LAST)) if os.path.exists(LAST) else {}
-    print(f"on the site: version {mark}, " + ("the one that was tested on " + last["date"] if last.get("version") == mark else f"NEW since the last QA ({last.get('date', 'never')})"))
+    print("this checkout: " + git("log", "--oneline", "-1") if here else f"on the site: version {mark}, " + ("the one that was tested on " + last["date"] if last.get("version") == mark else f"NEW since the last QA ({last.get('date', 'never')})"))
     ahead = git("log", "--oneline", "HEAD..origin/main", "--", NAME, "guides/bandaged-5x5")
     if other:
         print("This checkout is not what is on the site:", ", ".join(other[:6]), "\n" + (f"main has more: merge it first\n{ahead}" if ahead else "a push needs about a minute, or there are changes here that aren't on main"))
@@ -128,6 +134,6 @@ if __name__ == "__main__":
     if not PHOTOS:
         print("NOT TESTED: the photo sets (--photos)")
     print(f"{time.time() - start:.0f} s.", "WRONG: " + ", ".join(bad) if bad else "all right" + (", but this checkout is not what is on the site" if other else ""))
-    if "--done" in sys.argv and not other:
+    if "--done" in sys.argv and not other and not here:
         json.dump({"version": mark, "date": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"), "main": git("rev-parse", "--short", "origin/main"), "wrong": bad}, open(LAST, "w"), indent=1)
     sys.exit(1 if bad or other else 0)
