@@ -18,7 +18,7 @@
 # Its work: the branch claude/role-ID, whatever branch the session is on. Public, all of it: nothing private.
 gitdir=$(cd "${CLAUDE_PROJECT_DIR:-.}" && git rev-parse --absolute-git-dir) || exit 0
 here=$(cd "$(dirname "$0")" && pwd)
-if [ "$here" != "$gitdir/role-tools" ]; then         # from a copy: take changes the branch, and with it these files
+if [ ! "$here" -ef "$gitdir/role-tools" ]; then       # from a copy: take changes the branch, and with it these files
   mkdir -p "$gitdir/role-tools" && cp "$here/talk.sh" "$here/role.sh" "$gitdir/role-tools/" && exec bash "$gitdir/role-tools/role.sh" "$@"
 fi
 . "$here/talk.sh"

@@ -22,16 +22,16 @@ SITE = "https://boaznahum.github.io/cubes-solutions/"
 # follow as a fourth value. "For you" looks like a link and opens the chat of the session (Boaz, 2026-12-27); the page has its own link
 ROWS = {
     "3x3": [
-        ("work", "Checks the finished videos: five of the seven English parts are right. When all are checked, you get the links.", "session_01YRgLpaH7TAdm3pLwUrN9jp"),
+        ("work", "The English videos are all right. Now it checks the new Hebrew ones.", "session_01YRgLpaH7TAdm3pLwUrN9jp"),
         ("archived", "The guide is live. Nothing in work.", "session_01YRgLpYHANPGAhNpedyx2gF"),
         ("archived", "1.15 is live and tested: with the voice off, a second tap on Next goes straight to the next move.", "session_01YRgLpYqVZ5taXYG2Uxn1SP"),
-        ("work", "All seven parts and the full video are made. Looks them over and corrects chapter times in the texts.", "session_01YRgLpZeW2vCDHyhh8pAnHw"),
+        ("work", "English and Hebrew are all made, with the new voices. Looks at the last checks of the Hebrew ones.", "session_01YRgLpZeW2vCDHyhh8pAnHw"),
     ],
     "2x2": [
-        ("work", "Leads your three answers of 16:20, and checks app 1.2 and the video sample.", "session_01YRgLpbRkszsPoFGJZN8u3C"),
-        ("work", "Two swapped corners: your own way for beginners, the Rubik's one as advanced. No more links to the 3x3 guide for a step.", "session_01YRgLpba9A4G7evyEXbtxem"),
-        ("work", "Your sequence is tested and right. Now 1.2, the second tap on Next; then your way for two swapped corners.", "session_01YRgLpb8tcwdaoJKCmiY4Gq"),
-        ("work", "The sample for you, 26 seconds, is ordered from the home computer, English and Hebrew.", "session_01YRgLpavZiEwDeyjpSEXBTu"),
+        ("work", "The new Step 2 with your way is approved. It goes live together with the app; then you hear it.", "session_01YRgLpbRkszsPoFGJZN8u3C"),
+        ("work", "Step 2 is written and approved: your way for beginners, the Rubik's one as advanced. It waits for the app, to go live together.", "session_01YRgLpba9A4G7evyEXbtxem"),
+        ("work", "1.2 is live, with the second tap on Next. Now 1.3 with your way in Step 2: the pages are done, the voice comes next.", "session_01YRgLpb8tcwdaoJKCmiY4Gq"),
+        ("wait", "The sample is ready, English and Hebrew: it is the first in your queue. The four parts are made after your yes.", "session_01YRgLpavZiEwDeyjpSEXBTu"),
     ],
     "Skewb": [
         ("archived", "App 1.12 and the guide are live and tested. Starts again when you have comments.", "session_01YRgLpYZcpupFi5uwpVvawu"),
@@ -40,10 +40,10 @@ ROWS = {
         ("archived", "No videos ordered yet.", "session_01YRgLpbXzRTWkqpMs2xYCZJ"),
     ],
     "Polaris": [
-        ("work", "Leads the three clips and checks them.", "session_01YRgLpcv7ihbiaZByZL9Cso"),
+        ("work", "The first of the three clips is checked and right. Waits for the elevator and the star algorithm.", "session_01YRgLpcv7ihbiaZByZL9Cso"),
         ("archived", "The guide is live. Starts again when you have comments: write them to the manager.", "session_01YRgLpaUSqRiSHyaQmkB3qr", SITE + "guides/polaris-cube/"),
-        ("work", "Brings its tests to the site. Builds the steps when you have approved the guide.", "session_01YRgLpaQUTXwZbFHiVovnL7", SITE + "guides/polaris-cube/"),
-        ("work", "The three clips are ordered from the home computer. Checks pictures of the star algorithm first.", "session_01YRgLpYPgXftdrJrR2X3yyb"),
+        ("work", "0.2 is on the site, with the new motion. It builds the steps when you have approved the guide.", "session_01YRgLpaQUTXwZbFHiVovnL7", SITE + "guides/polaris-cube/"),
+        ("work", "You approved the full corner turn. The elevator is being drawn, then the star algorithm.", "session_01YRgLpYPgXftdrJrR2X3yyb"),
     ],
     "Bandaged 5x5": [
         ("archived", "App 2.16 and the guide are live and tested. Starts again when you have comments.", "session_01YRgLpbDZumUfWytRPKunMB"),
@@ -55,7 +55,7 @@ ROWS = {
 
 OTHERS = [
     ("Manager", "work", "This is me. Brings your answers to the sessions, and their news to you.", "session_01YRgLpYDGDf9wvbULmxCJH7"),
-    ("Home computer", "work", "The 3x3 videos are made. Next: the 2x2 sample, then the three Polaris clips.", "session_01YRgLpYm78de65kZ4M4DSwV"),
+    ("Home computer", "work", "Draws the Polaris clips: one of three is done. The 3x3 videos and the 2x2 sample are ready.", "session_01YRgLpYm78de65kZ4M4DSwV"),
     ("Google (reserve)", "archived", "Closed, nothing runs there. Starts again if the home computer fails, and draws nothing without your yes.", "session_01YRgLpaVqup5FTN9TLM6KXj"),
     ("Shared code", "archived", "The code that all the apps use. Nothing in work.", "session_01YRgLpaL7n9fNo2UDYEXmrz"),
 ]
@@ -88,11 +88,11 @@ OLD = [
 TODO = [
     ("Review the Polaris guide", "Best: solve the corners once by hand, only from the text of Step 1. Then the app gets its steps.", SITE + "guides/polaris-cube/"),
     ("Send seven photos of the 2x2", "Six of the scrambled cube, one of each side; one of the solved cube from a corner. Daylight, on a table that isn't white.", ""),
-    ("Review the apps", "New versions: 3x3 1.15, Skewb 1.12, bandaged 2.16.", SITE + "apps/"),
+    ("Review the apps", "New versions: 3x3 1.15, 2x2 1.2, Skewb 1.12, bandaged 2.16.", SITE + "apps/"),
     ("Make a new Google secret", "At a computer, two minutes, free. Ask me for the line.", ""),
     ("Archive the old \"bandaged guide\"", "The only ended session that is still open. In its chat: the menu (⋯), Archive.", CHAT + "session_01YRgLpcSus17HDidjBPZrBE"),
-    ("Delete archived sessions", "Only if you like: tap a blue \"Archived\", then delete it from the menu of its chat. No hurry.", "#archived"),
-    ("Answer two questions", "Write \"next q\" in the manager's chat.", CHAT + "session_01YRgLpYDGDf9wvbULmxCJH7"),
+    ("Delete archived sessions", "Only if you like: tap a light grey \"Archived\", then delete it from the menu of its chat. No hurry.", "#archived"),
+    ("Three questions in your queue", "Write \"next q\" in the manager's chat.", CHAT + "session_01YRgLpYDGDf9wvbULmxCJH7"),
 ]
 
 WORD = {"work": "Working", "wait": "Idle", "you": "For you", "archived": "Archived", "closed": "Closed"}
@@ -146,8 +146,7 @@ h1{{font-size:clamp(32px,6vw,46px);line-height:1.05;margin:0 0 8px}}header p{{ma
 .four{{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}}
 .s{{display:flex;flex-direction:column;justify-content:center;min-height:64px;padding:8px 10px;border-radius:9px;text-decoration:none;line-height:1.25;font-size:14px}}
 .s b{{font-size:17px}}
-.work{{background:#00793a;color:#fff}}.you{{background:#c01a34;color:#fff}}.wait{{background:#ffd500;color:#161616}}.closed{{background:#e6e6e1;color:#4a4a45}}.archived{{background:#0046ad;color:#fff}}
-.board .closed{{background:#3a3a3e;color:#c9c9c4}}
+.work{{background:#00793a;color:#fff}}.you{{background:#c01a34;color:#fff}}.wait{{background:#ff8000;color:#161616}}.closed{{background:#3a3a3e;color:#d6d6d1}}.archived{{background:#a6a6aa;color:#161616}}
 a:focus-visible{{outline:3px solid #4d94ff;outline-offset:2px}}
 .todo{{background:#c01a34;color:#fff;padding:26px 0 30px}}.todo a{{color:#fff}}
 h2{{font-size:25px;line-height:1.15;margin:0 0 12px}}
@@ -158,7 +157,7 @@ main li{{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 10px
 main li p{{grid-column:1/-1;color:var(--soft)}}
 .tag{{border-radius:6px;padding:2px 8px;font-size:13px;font-weight:500}}
 main p a{{color:var(--link)}}.s.you span,.s.archived span,a.tag{{text-decoration:underline;text-underline-offset:3px}}
-a.tag{{display:inline-flex;align-items:center;min-height:44px;font-size:15px;padding:0 12px;color:#fff}}
+a.tag{{display:inline-flex;align-items:center;min-height:44px;font-size:15px;padding:0 12px}}
 .open{{grid-column:3;grid-row:1;color:var(--link);display:inline-flex;align-items:center;min-height:44px;font-size:15px}}
 @media(max-width:640px){{.board .wrap{{grid-template-columns:minmax(0,1fr);gap:6px}}.board h3{{margin-top:8px;font-size:16px}}.s{{padding:8px;font-size:13px}}.s b{{font-size:16px}}}}
 .old{{grid-column:1/-1}}.old>p{{margin:0 0 12px;color:var(--soft)}}.old ul{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:0 48px}}

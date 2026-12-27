@@ -15,7 +15,7 @@ TESTS = {"an update of an open page": NODE + "update.cjs", "issue by issue": NOD
          "guide's marks": "python3 ../../tools/2x2/marks.py --check", "guide's words": NODE + "page.mjs", "ready cubes": "node build/bank.mjs check", "Hebrew texts": NODE + "hebrew.mjs",
          "six faces -> one cube": NODE + "assemble.mjs 300", "how to hold the cube": NODE + "hold.mjs", "photos in the page": NODE + "photo_page.cjs -", "photos in the page, Hebrew": NODE + "photo_page.cjs - he",
          "the clips, measured": "python3 build/voice_check.py", "the speaker, with made-up clips": NODE + "voice_button.cjs", "no voice of the phone": NODE + "one_voice.cjs", "the clips themselves": NODE + "real_voice.cjs 1 8",
-         "Next before the turn": NODE + "skip.cjs", "faster": NODE + "fast.cjs", "voice off": NODE + "pace.cjs", "the picture is taken away": NODE + "picture_lost.cjs",
+         "Next before the turn": NODE + "skip.cjs", "Next, tapped twice": NODE + "next_twice.cjs", "faster": NODE + "fast.cjs", "voice off": NODE + "pace.cjs", "the picture is taken away": NODE + "picture_lost.cjs",
          "guiding, part 1": "PART=1 " + NODE + "browser.cjs -", "guiding, part 2": "PART=2 " + NODE + "browser.cjs -", "guiding, part 3": "PART=3 " + NODE + "browser.cjs -",
          "small phones, English": "ONLY=320,568,en " + NODE + "narrow.cjs", "small phones, Hebrew": "ONLY=320,568,he " + NODE + "narrow.cjs",
          "the look = look.json": "node build/look.mjs --check", "cube = model": "python3 test/cube_model.py", "guide's model": "python3 ../../guides/2x2/model.py", "version": "python3 ../../tools/app-version-check.py", "common page": "python3 ../../tools/app-page-check.py"}
