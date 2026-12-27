@@ -105,7 +105,7 @@ listen)
   for _ in $(seq 220); do
     some=
     for t in $(field talk); do out=$(news "${t%%:*}" "${t##*:}") || continue
-      [ "$2" != me ] || grep -qiE "\`${t##*:}\`|for (the )?${t##*:}\\b|\\b${t##*:}:" <<< "$out" || { echo "(not for me, in ${t%%:*}: $(grep -c '^## ' <<< "$out") message(s))"; continue; }
+      [ "$2" != me ] || grep -qiE "\`${t##*:}\`|for (the )?${t##*:}\\b" <<< "$out" || { echo "(not for me, in ${t%%:*}: $(grep -c '^## ' <<< "$out") message(s))"; continue; }
       printf '%s\n' "$out"; some=1; done
     [ -n "$some" ] && exit 0
     sleep 30; get
