@@ -37,7 +37,7 @@ ROWS = {
         ("work", "1.4 is live and tested. Checks the first part of the video, and entering a cube by hand.", "session_01YRgLpbRkszsPoFGJZN8u3C"),
         ("wait", "The parity and your photo of the solved cube are live. Nothing left to do now.", "session_01YRgLpba9A4G7evyEXbtxem"),
         ("work", "1.4 is live: the parity, and a louder English voice. Now 1.5: entering a cube by hand. Then a better reader for your photos.", "session_01YRgLpb8tcwdaoJKCmiY4Gq"),
-        ("work", "Makes the four parts in English; part 3 is being drawn, almost 5 minutes long. The Hebrew waits for your review of the 3x3 videos.", "session_01YRgLpavZiEwDeyjpSEXBTu"),
+        ("work", "Looks at part 3 in English, 4:52 long, drawn at 17:53. Then the other three parts.", "session_01YRgLpavZiEwDeyjpSEXBTu"),
     ],
     "Skewb": [
         ("archived", "App 1.12 and the guide are live and tested. Starts again when you have comments.", "session_01YRgLpYZcpupFi5uwpVvawu"),
@@ -61,7 +61,7 @@ ROWS = {
 
 OTHERS = [
     ("Manager", "work", "This is me. Brings your answers to the sessions, and their news to you.", "session_01YRgLpYDGDf9wvbULmxCJH7"),
-    ("Home computer", "work", "Draws part 3 of the 2x2 video, 864 pictures. Ready at about 18:05.", "session_01YRgLpYm78de65kZ4M4DSwV"),
+    ("Home computer", "wait", "Free. Part 3 of the 2x2 video is drawn.", "session_01YRgLpYm78de65kZ4M4DSwV"),
     ("Google (reserve)", "archived", "Closed, nothing runs there. Starts again if the home computer fails, and draws nothing without your yes.", "session_01YRgLpaVqup5FTN9TLM6KXj"),
     ("Shared code", "archived", "The code that all the apps use. Nothing in work.", "session_01YRgLpaL7n9fNo2UDYEXmrz"),
 ]
