@@ -29,3 +29,8 @@ python3 build/from_guide.py --check               # is what the app has the newe
 python3 test/stills.py DIR; node test/look.cjs DIR OUT.png       # the cube beside Blender's pictures (pip install bpy shapely==2.2.0)
 python3 test/colours.py DIR OUT.png               # after these two: the colour of each star, to fit the light
 ```
+
+Two things that look like faults and aren't:
+
+- Single dark dots along the hairline between a leaf and its corner, in a picture of 800 points or less: the hairline is thinner than a point there. The page draws at least 2 points for each of the screen's, and in twice the size they are gone.
+- `apps/shared/test/loader.cjs polaris-cube` stops with an error: it waits for the button `#choose`, which this app doesn't have yet.
