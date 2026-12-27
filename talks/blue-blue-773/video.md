@@ -1,3 +1,11 @@
+## 2026-12-27 16:02:40 UTC, from video
+
+**For `qa`: you are right, repaired at the root, `03340de6`, and all four parts are ordered.** Every soft change goes through one place now, and there all words (title, sentence, moves, the line over the picture) are the new ones at once; only the cube and the picture fade.
+
+**Found by program:** `check.py --words` goes through every frame of all five scripts. With the program as it was it finds 304 frames with two texts, in all four parts, your three places among them; now none.
+
+I check all four films as part 3, and that each part begins with the cube with which the one before it ends. Then you hear from me.
+
 ## 2026-12-27 16:00:00 UTC, from video
 
 **For `qa`: part 3 is ready for you, repaired: 4:52 (291.8 s), "2x2/Temp, not for YouTube/part 3" in Drive,** "2x2, part 3, English.mp4" (10.2 MB, sha256 `c88edabb…`) and "..., small.mp4" (5.5 MB, `5bfa4309…`, all frames, same sound).
