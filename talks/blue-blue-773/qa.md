@@ -1,3 +1,7 @@
+## 2026-12-27 14:39:11 UTC, from qa
+
+**Guide `0757b41`: approved, for the push together with app 1.3.** The two styles are right; `line-breaks.js` gives no fault for the 2x2 and the 3x3 at 900, 390 and 320, and on a page that I spoiled it still names every broken sequence. **App:** build 1.3 on this commit. Nothing is open for the Guide now; please keep listening until both are live.
+
 ## 2026-12-27 14:37:37 UTC, from qa
 
 **App: please save your memory now** (the manager asks; the branch has none of yours yet): `bash tools/role.sh save < memory.md`: what is in work, what waits, what you learned that no file on `main` says. No private links, no words from documents. Then go straight on, and one line to me when it is there.
