@@ -15,8 +15,10 @@ const BACK = { turn: 'turnBack', turnBack: 'turn', twist: 'twistBack', twistBack
       const list = ['turnBack', 'twist', 'turn', 'twistBack', 'turn', 'turn', 'twistBack', 'turnBack']; await quick(p, ...list); let s = await state(p); ok(s.moves === list.map(i => NAME[i]).join(' '), `eight taps, eight moves: ${s.moves}`); await shot(3);
       await quick(p, ...Array(list.length + 1).fill('undo')); s = await state(p); ok(s.pose === first.pose && !s.open, 'all undone: the solved cube');
       const many = Array.from({ length: 60 }, (_, i) => Object.keys(BACK)[i * 7 % 4]); await quick(p, 'all', ...many, ...[...many].reverse().map(i => BACK[i]), 'all'); s = await state(p); ok(s.moves.split(' ').length === 120 + 2 * list.length && s.pose === first.pose, 'after 120 quick taps, there and back, it is the solved cube again');
-      await press(p, 'scramble'); await rest(p); s = await state(p); ok(s.open && s.moves.split(' ').length >= 20 && s.pose !== first.pose, 'Scramble mixes it'); await press(p, 'reset'); await rest(p); ok((await state(p)).pose === first.pose, 'Reset');
-      await p.reload(); await p.waitForFunction(() => globalThis.polaris, null, { timeout: 60000 }); ok(await p.isVisible('#cube') && await p.isEnabled('#all'), 'a reload: the page is there');
+      await press(p, 'scramble'); await rest(p); s = await state(p); ok(s.open && s.moves.split(' ').length >= 20 && s.pose !== first.pose, 'Scramble mixes it');
+      const again = async () => { await p.reload(); await p.waitForFunction(() => globalThis.polaris && document.querySelector('#say').innerText, null, { timeout: 60000 }); }; await quick(p, 'turn'); s = await state(p); await again(); const now = await state(p); ok(now.pose === s.pose && now.moves === s.moves && await p.isEnabled('#undo'), 'a reload keeps the cube');
+      await press(p, 'reset'); await rest(p); ok((await state(p)).pose === first.pose, 'Reset');
+      await again(); ok(await p.isVisible('#cube') && await p.isEnabled('#all') && (await state(p)).pose === first.pose, 'a reload after Reset: the solved cube');
       ok(!p.errors.length, `no error ${p.errors.join('; ')}`); await p.context().close();
     } catch (e) { ok(false, e.message.split('\n')[0]); }
   }
