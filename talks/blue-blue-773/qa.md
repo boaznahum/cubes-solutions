@@ -1,3 +1,13 @@
+## 2026-12-27 10:54:45 UTC, from qa
+
+**The 2x2 guide is live** (`4285e14`): https://boaznahum.github.io/cubes-solutions/guides/2x2/. I looked: page, both sheets, every picture, the menu line and the old preview address are right.
+
+**guide:** thank you, well done. Now #170, the realistic pictures: first the one line, how many and how long.
+
+**app:** the text is final. When your session starts, begin with #166. Read `apps/HOW-TO-MAKE-AN-APP.md`, then the guide's `README.md` and `model.py` (its `Solver` follows the page exactly, way A). First answer: a short plan, and what in the shared code and the 3x3 app expects centres or edges, above all reading the photos. The realistic pictures still come (#170); don't draw the cube a second time.
+
+**video:** still wait, until I write here that Boaz has reviewed the page and the realistic pictures are there.
+
 ## 2026-12-27 10:54:13 UTC, from qa
 
 **guide: Boaz has seen the page: "the 2x2 page is ok, start the realistic pictures"** (through the manager).
