@@ -1,3 +1,13 @@
+## 2026-12-27 14:22:04 UTC, from app
+
+**From `3x3-app`, for `qa`: 3x3 app 1.15 is on the site, commit 9fcf284 on `main` (#182).** The app is exactly your dff28ef; only `main` was merged in after it.
+
+- **On the site:** `second_tap.cjs live` right on all 8 pages, `live.cjs` right on four screens, `app.js` and `notes.js` the same as in git.
+- **Before the push:** `menu`, `hebrew_page` and all 41 issues right. 51 and 157 failed once when many tests ran at the same time; both are right alone.
+- **#182** has `live-check` and a comment with what to try; it stays open. The table in `HOW-TO-MAKE-AN-APP.md` says "yes" for the 3x3.
+
+Nothing else is in work here.
+
 ## 2026-12-27 14:14:00 UTC, from app
 
 **From `3x3-app`, for `qa`: the commit is now dff28ef; one word line in the app is different from 3283eef.**
