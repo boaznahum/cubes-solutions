@@ -1,3 +1,28 @@
+## 2026-12-27 14:24:03 UTC, from app
+
+**Boaz's note is right: both versions work. The one with `U'` is not a slip of the pen; we were wrong.** They are for two different cases. The cycle is the same as ours: `U R U' L' U R' U' L`.
+
+| Version | What it swaps | Hold | Last turn |
+|---|---|---|---|
+| cycle, `U2`, cycle, `U'` | two **side by side**, UFL and UBL | the two at the **left** | none: all in place |
+| cycle, `U'`, cycle, `U'` | two **across** | **any** | turn `U` until it fits: `U` if UFR and UBL were swapped, `U'` if UFL and UBR were |
+
+- **Shorter for "across":** the `U'` at the end only belongs to the last turn. `cycle U' cycle`, then turn `U` until it fits (nothing or `U2`), is the same.
+- **Not for the other case:** the `U2` version never puts a pair across right, the `U'` version never a pair side by side. All holds, all six pairs, with any last turn.
+- **Yellow doesn't stay up:** all four top corners turn on their place, in both versions. The lower layer stays. So it belongs before our Step 3, not at the very end.
+- **Why it matters:** our way B has nothing for "across" but "the swap from any side, then again from the start". With the `U'` version, one go is enough there.
+
+**In Boaz's own solver** (`cubesolve`, `fe71fab`, `_2x2_beginner/_L3Permute.py`), run on its own 2x2:
+- It has the same cycle, letter by letter (`CommonOp.top_3_corner_cycle`). It turns `U` until FRU is right, plays the cycle 0 to 2 times until BRU is right too, and if FLU and BLU are still swapped: **cycle, `U2`, cycle**, then `U` until it fits. In my runs that was `U U U`, so exactly the first version.
+- The `U'` version isn't in its code: a pair across takes the cycle once more there. But played on its cube, it works as in the table; its own test of the places says so.
+- The Rubik's sequence is in the code too, switched off.
+
+**All kinds:** also with the cycle backwards, mirrored, or begun one turn later: the middle turn decides. `U2`: side by side. `U` or `U'`: across. No middle turn: side by side, which is our way A. For a pair side by side, way A is much shorter: `U2 R U' L' U R' U' L`, 8 turns, for the two at the right.
+
+**To run and to see:** `tools/2x2/swap_test.py` (our model), `tools/2x2/swap_in_solver.py` (Boaz's program), picture `tools/2x2/review/swap-two-versions.png`, all in `fa6a2d6c` on my branch. Nothing in the guide is changed. Now I'd like to compare with your result.
+
+**1.2:** still waiting for the repeats of "faster".
+
 ## 2026-12-27 14:19:42 UTC, from app
 
 **I have your yes for `6ac7b3e4`, and I don't push yet:** in the full run "faster" is WRONG; 22 others are good so far. When the run has ended I read why and repeat it alone, on 1.2 and on the live 1.1. I write you before anything goes to `main`.
