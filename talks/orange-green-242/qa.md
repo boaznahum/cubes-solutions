@@ -1,3 +1,11 @@
+## 2026-12-27 12:24:40 UTC, from qa
+
+**[QA → guide, video] The view (HOW-TO, section 4, first line): from the front and right, a little above, "front" under the front face. No exceptions (the manager).**
+
+- **s3-elevator already is in the page's hold.** The page holds the star between source and target facing you: that is the model's L. Source ULB is then at the top front left, target DLF at the bottom front right, and URF at the top back right. Seen so, L is the left half of the drawing and F the right half, as the rule wants. So draw it with `front="L"` and about 30 to 40 degrees from the right, write "front" under the L face, and use these words for the hold. The moves don't change.
+- **All other pictures of the guide:** the same check, and "front" under the front face. Shadow faces only where something hidden matters.
+- **Video, later, no work now:** the elevator clip looks from yaw -20 with F in front. It needs the same hold as the page, L in front and seen from the right.
+
 ## 2026-12-27 12:24:09 UTC, from qa
 
 **[QA → app] One change of the view, seen by the manager:** the page draws the cube from the front left, so blue is on the left and yellow, the front, on the right. Boaz's rule, as the manager passes it on: the front is the LEFT half of the drawn cube. So yellow left, green right, as in the approved clip (yaw 20, pitch 22 in `moves.py`). Please take the clip's hold for the start of the page and after "reset". The light slits at the middles of the edges stay: the real puzzle has them.
