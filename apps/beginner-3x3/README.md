@@ -76,6 +76,8 @@ python3 test/stress.py SEED N             # the solution on N random cubes, both
 python3 test/stress.py broken             # is that test strict? Spoiled pages must be caught
 python3 test/photos.py DIR sets           # AFTER EVERY CHANGE of the photo reader: are all sets of photos still read? (the sets: below)
 python3 test/make_photos.py DIR [A B] [stickerless]     # realistic made-up photos (Blender: pip install bpy pillow), about a minute a cube
+node test/texts_fit.cjs [live]            # every sentence and title, both languages, four phones: does it fit its box with the voice on? (a minute)
+node test/lines_cut.cjs [live] [PICTURES]  # small phones, page by page: text below the edge, covered buttons (20 minutes, in the background)
 python3 test/photos.py DIR [mixed|shapes] # the photo reader on one set, in six kinds of light; mixed cubes; turned, small, far, blurred
 python3 test/photos.py DIR/black uneven   # each of the six photos in another strong light: no wrong cube may be accepted. 2026-12-25: stickerless and the GAN all right; of the black ones the two bright cubes ask for new photos, and two good cubes are blamed (0 and 6)
 python3 test/photos.py DIR/black uneven faces > test/uneven.json   # only when the made-up sets change: the colours read there, for issue 108 in test/comments.cjs

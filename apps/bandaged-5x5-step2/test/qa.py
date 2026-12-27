@@ -1,10 +1,11 @@
-"""Everything at once: is there a new version on the site, and is it good?   python3 test/qa.py [--photos DIR] [--quick] [--done]
+"""Everything at once: is there a new version on the site, and is it good?   python3 test/qa.py [--photos DIR] [--quick] [--done] [--here]
 
 1. Which version is on the site, is it new since the last QA (test/qa_last.json), and is it the one in this checkout? If not: git merge origin/main first.
 2. All tests of this folder, and on the site itself: live.cjs, the voice clips, comments.cjs, photo_sets.cjs.
 Boaz's comments are the GitHub issues with the label "bandaged app": comments.cjs reads them.
 --photos  the sets of photos, as in the README (DIR/drawn, DIR/real). Left out: said at the end, because they must always be read
 --quick   only what looks at the site       --done  write down that this version was tested (test/qa_last.json; commit it)
+--here    before a push: this checkout, not the site, also the comments, the ready cubes, the menu and the photo sets
 Three tests at a time. Exit 1: something is wrong. A comment that is still open is not an error.
 A new step of the guide: its tests go in STEPS, one line each; a test that no list names is found by itself and said ("NOT IN QA")."""
 import datetime, glob, hashlib, json, os, re, subprocess, sys, time, urllib.request  # noqa: E401
@@ -59,6 +60,10 @@ NODE = "node test/"
 SITE_TESTS = {**{f"the comments, on the site, part {k} of 5": f"PART={k} {NODE}comments.cjs live issues" for k in range(1, 6)}, "the site on four screens": NODE + "live.cjs", "every ready cube, step by step, on the site": "PART=1 " + NODE + "steps.cjs live", "every ready cube, advanced, on the site": "PART=2 " + NODE + "steps.cjs live", "reloads and lost, on the site": "PART=3 " + NODE + "steps.cjs live", "the voice clips on the site": clips}
 if PHOTOS:
     SITE_TESTS["the photo sets, on the site"] = f"{NODE}photo_sets.cjs {PHOTOS} live"
+if "--here" in sys.argv:
+    SITE_TESTS = {**{f"the comments, this copy, part {k} of 5": f"PART={k} {NODE}comments.cjs issues" for k in range(1, 6)},
+                  **{f"every ready cube, this copy, part {k} of 3": f"PART={k} {NODE}steps.cjs" for k in (1, 2, 3)},
+                  "the menu": "node ../shared/test/menu.cjs bandaged-5x5-step2", **({"the photo sets, this copy": f"{NODE}photo_sets.cjs {PHOTOS}"} if PHOTOS else {})}
 # the longest first. STEPS: the solution of each step of the guide, on random cubes, and is that test strict?
 STEPS = {"step 2: stress": "python3 test/stress.py qa 300", "step 2: stress is strict": "python3 test/stress.py broken",
          "can the cube be solved, half of the cubes": "node test/analyse.mjs 0", "can the cube be solved, the other half": "node test/analyse.mjs 1",
@@ -71,7 +76,7 @@ STEPS = {"step 2: stress": "python3 test/stress.py qa 300", "step 2: stress is s
          "step 6: stress": "python3 test/stress6.py qa 100", "step 6: stress is strict": "python3 test/stress6.py broken",
          "step 5: every sentence is true": "node test/words5.mjs 60", "step 5: the check of the sentences is strict": "node test/words5.mjs broken",
          "step 1: stress": "python3 test/stress1.py qa 40", "every sentence has its clip": "python3 build/bank.py later qa 25 0 | node test/voice_all.mjs", "every sentence has its clip: strict": "node test/voice_all.mjs broken < /dev/null", "step 1: stress is strict": "python3 test/stress1.py broken", "step 1: every sentence is true": "python3 build/bank.py later qa 16 0 | node test/words1.mjs", "step 1: the check of the sentences is strict": "python3 build/bank.py later qa 16 0 | node test/words1.mjs broken", "the other way, some 600 changes": "PART=0 node test/ways.mjs", "the other way, the other half": "PART=1 node test/ways.mjs"}
-TESTS = {"photos, question, cube: back and forward": NODE + "ways_back.cjs", "the other way, as a reader": NODE + "ways.cjs", "one voice": NODE + "one_voice.cjs", "page, a case, the last cube": "PART=2 " + NODE + "browser.cjs", "lost": NODE + "lost.mjs", "seven screen sizes": NODE + "list.cjs", "the cube never moves": NODE + "heights.cjs", "which one is your cube": NODE + "which.cjs", "my cubes": NODE + "mine.cjs", "a colour put right": NODE + "mend.cjs", "to the next step": NODE + "skip.cjs", "speaker, camera": NODE + "sound.cjs", "Hebrew page": NODE + "hebrew.cjs",
+TESTS = {"photos, question, cube: back and forward": NODE + "ways_back.cjs", "the other way, as a reader": NODE + "ways.cjs", "one voice": NODE + "one_voice.cjs", "page, a case, the last cube": "PART=2 " + NODE + "browser.cjs", "lost": NODE + "lost.mjs", "seven screen sizes": NODE + "list.cjs", "the cube never moves": NODE + "heights.cjs", "which one is your cube": NODE + "which.cjs", "my cubes": NODE + "mine.cjs", "a colour put right": NODE + "mend.cjs", "to the next step": NODE + "skip.cjs", "Next without the voice": NODE + "next.cjs", "voice off: a second tap on Next": NODE + "second_tap.cjs", "speaker, camera": NODE + "sound.cjs", "Hebrew page": NODE + "hebrew.cjs",
          "page, lost": "PART=1 " + NODE + "browser.cjs", "page, advanced, reload": "PART=3 " + NODE + "browser.cjs", "page, steps 3 and 4": "PART=6 " + NODE + "browser.cjs", "page, steps 5 and 6": "PART=7 " + NODE + "browser.cjs", "page, clips that fail": "PART=5 " + NODE + "browser.cjs", **STEPS, "update": NODE + "update.cjs",
          "photos any way round": "node test/ways_round.mjs 60",
          "a layer turned between two photos": "node test/turned_between.mjs 40", "sub-steps": "node test/substeps.mjs", "the 3x3 flashes in cyan": NODE + "flash.cjs", "voice off: the text rolls, the pace": NODE + "pace.cjs", ">>, step by step": NODE + "fast.cjs learn", ">>, advanced": NODE + "fast.cjs quick", "guide's words": NODE + "page.mjs", "ready cubes": NODE + "bank.mjs", "cube = model": "python3 test/cube_model.py", "Hebrew words": NODE + "hebrew.mjs", "common page for all apps": "python3 ../../tools/app-page-check.py"}
@@ -79,7 +84,7 @@ if PHOTOS:
     real = sorted(glob.glob(os.path.join(PHOTOS, "real", "*")))
     TESTS = {"stickers moved": f"node test/stickers.mjs {PHOTOS}/faces.json 6", **({"page, real photos": "PART=4 " + NODE + "browser.cjs '' " + " ".join(f"{real[-1]}/{k}.jpg" for k in range(1, 7))} if real else {}), **TESTS}
 ALONE = {"all photo sets": f"python3 test/photos.py {PHOTOS} sets", "reflections on the stickers": f"python3 test/photos.py {PHOTOS} shine"} if PHOTOS else {}      # it uses the whole computer
-NO_TEST = {"pages_shots.cjs", "words_of.mjs", "site.cjs", "drawn_shots.cjs", "fast_shots.cjs", "parts6_shots.cjs", "three_shots.cjs", "pace_look.cjs", "safe_shots.cjs", "lit_shots.cjs", "talk_shot.cjs", "slot_shots.cjs", "save_shots.cjs", "step1_shots.cjs", "arrow_shots.cjs", "reading_shots.cjs", "ask.mjs", "ask34.mjs", "ask5.mjs", "ask6.mjs", "ask1.mjs", "buttons.cjs", "analyse_shots.cjs", "real_set.py", "qa.py", "turning.cjs", "hebrew_shots.cjs", "light.mjs", "squares.mjs", "crude_fixes.py", "look.cjs"}      # helpers, pictures for the eye, measurements; light.mjs runs in photos.py
+NO_TEST = {"version_look.cjs", "lines_cut.cjs", "where_said.mjs", "pages_shots.cjs", "words_of.mjs", "site.cjs", "drawn_shots.cjs", "fast_shots.cjs", "parts6_shots.cjs", "three_shots.cjs", "pace_look.cjs", "safe_shots.cjs", "lit_shots.cjs", "talk_shot.cjs", "slot_shots.cjs", "save_shots.cjs", "step1_shots.cjs", "arrow_shots.cjs", "reading_shots.cjs", "ask.mjs", "ask34.mjs", "ask5.mjs", "ask6.mjs", "ask1.mjs", "buttons.cjs", "analyse_shots.cjs", "real_set.py", "qa.py", "turning.cjs", "hebrew_shots.cjs", "light.mjs", "squares.mjs", "crude_fixes.py", "look.cjs"}      # helpers, pictures for the eye, measurements; light.mjs runs in photos.py
 
 
 def run(a):
@@ -101,9 +106,10 @@ if __name__ == "__main__":
     NODE_PATH = subprocess.run(["npm", "root", "-g"], capture_output=True, text=True).stdout.strip()
     start = time.time()
     git("fetch", "-q", "origin", "main")
-    mark, other = version()
+    here = "--here" in sys.argv
+    mark, other = ("", []) if here else version()
     last = json.load(open(LAST)) if os.path.exists(LAST) else {}
-    print(f"on the site: version {mark}, " + ("the one that was tested on " + last["date"] if last.get("version") == mark else f"NEW since the last QA ({last.get('date', 'never')})"))
+    print("this checkout: " + git("log", "--oneline", "-1") if here else f"on the site: version {mark}, " + ("the one that was tested on " + last["date"] if last.get("version") == mark else f"NEW since the last QA ({last.get('date', 'never')})"))
     ahead = git("log", "--oneline", "HEAD..origin/main", "--", NAME, "guides/bandaged-5x5")
     if other:
         print("This checkout is not what is on the site:", ", ".join(other[:6]), "\n" + (f"main has more: merge it first\n{ahead}" if ahead else "a push needs about a minute, or there are changes here that aren't on main"))
@@ -120,7 +126,7 @@ if __name__ == "__main__":
         elif code:
             print(f"--- {name}\n" + "\n".join([x for x in out.split("\n") if "WRONG" in x or "Error" in x][:12] or out.strip().split("\n")[-12:]) + "\n")
     bad = [n for n, c, _ in got if c]
-    text = " ".join(str(c) for c in [*SITE_TESTS.values(), *TESTS.values(), *ALONE.values(), "photos.py photo_sets.cjs stickers.mjs"])
+    text = " ".join(str(c) for c in [*SITE_TESTS.values(), *TESTS.values(), *ALONE.values(), "photos.py photo_sets.cjs stickers.mjs shine.mjs shine_squares.mjs"])
     unknown = [f for f in sorted(os.listdir(os.path.join(APP, "test"))) if re.search(r"\.(cjs|mjs|py)$", f) and f not in NO_TEST and f not in text]
     if unknown:
         print("NOT IN QA:", ", ".join(unknown), "(add them to TESTS or STEPS in test/qa.py)")
@@ -128,6 +134,6 @@ if __name__ == "__main__":
     if not PHOTOS:
         print("NOT TESTED: the photo sets (--photos)")
     print(f"{time.time() - start:.0f} s.", "WRONG: " + ", ".join(bad) if bad else "all right" + (", but this checkout is not what is on the site" if other else ""))
-    if "--done" in sys.argv and not other:
+    if "--done" in sys.argv and not other and not here:
         json.dump({"version": mark, "date": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"), "main": git("rev-parse", "--short", "origin/main"), "wrong": bad}, open(LAST, "w"), indent=1)
     sys.exit(1 if bad or other else 0)
