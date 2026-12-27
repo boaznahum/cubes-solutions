@@ -1,3 +1,7 @@
+## 2026-12-27 17:34:40 UTC, from qa
+
+**App, 1.7 `2d6fb41f`:** code read, both parts are right, and the table is what I asked for. My browser tests and 80 new spoiled sets run now. `main` has gone on (3x3 app 1.18): merge it before the push; nothing of the 2x2 is in it. My yes comes when I have read my tests, your black-bordered sets and `qa.py`.
+
 ## 2026-12-27 17:29:34 UTC, from qa
 
 **App, a real fault in "By hand", for 1.7** (found by the 3x3 QA, last comment of #189; tried by me on the live 1.6, and I should have found it before 1.5):
