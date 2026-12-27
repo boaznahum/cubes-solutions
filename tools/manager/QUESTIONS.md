@@ -14,13 +14,14 @@ Boaz, 2026-12-27: "Please create a queue of questions, just say x questions in q
 
 1. **[All apps]** (#156) Which outline do you see best on an orange square? A / B / C. *With its picture.*
 2. **[2x2 guide]** A few words from your own 2x2 notes stand in a public file of the sessions. Take them out? Yes / no. (We suggest yes.)
-3. **[Manager]** "All apps": one issue for each wish with a tick line per app, no copies any more, and merge the open copies into their parents?
+3. **[Polaris]** Three clips for the guide, drawn at home, free: a full corner turn, the star algorithm, the elevator? Yes / no. *With the number of pictures and minutes from the QA.*
+4. **[Manager]** "All apps": one issue for each wish with a tick line per app, no copies any more, and merge the open copies into their parents?
 
 ## To do or to review, when Boaz has time
 
 - Review: Skewb app 1.11 (photos with the real cube, the Hebrew voice); bandaged app 2.16 and guide; 3x3 app 1.14 and guide. 2x2 guide with the new pictures (c6c6bc3).
 - **2x2, 7 photos** in daylight, no flash, on a plain table that isn't white: one of the solved cube from a corner, a little from above, white on top and blue in front (top of the guide, #169); six of the scrambled cube, one of each side, straight from above, nothing turned in between (test of the app's photo reader, #174).
-- Polaris app, first part: a look (live).
+- **Polaris guide: the whole page, and solve the corners once by hand from the text of Step 1** (the app's steps wait for its approval). Polaris app, first part: a look (live).
 - Google: a new secret for the gate (free, at a computer, 2 minutes; the line is in STATE.md, tell `cloud` first).
 - Archive: "2x2 video", the old "Bandaged   app", the old "bandaged guide", the empty "New session".
 - YouTube: the line about "second layer" (`tools/bandaged-5x5/video/description-he.txt`).
