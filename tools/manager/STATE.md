@@ -8,7 +8,7 @@ The repository is public: nothing private stands here (links to Drive, private p
 
 1. `memory_list`, and open the notes about the manager, links, pictures and questions for Boaz.
 2. `ReadNotifications` until 0 remain: the QA sessions write there.
-3. `bash tools/talk.sh wait white-white-324 manager` in the background (the hardware session asks there who goes first).
+3. `bash tools/role.sh listen` in the background (the hardware session asks there who goes first).
 4. The open issues: `gh api repos/boaznahum/cubes-solutions/issues -f state=open -X GET`. The issues are right when this file is older.
 5. Tell Boaz in one or two lines that you are back, and what waits for them. No long list.
 
@@ -26,7 +26,7 @@ I write to the QA sessions, to "Cube infra" and "Cloud hardware", never to a Gui
 | Cube infra (shared app code) | session_01YRgLpaL7n9fNo2UDYEXmrz (its context is nearly full; what a successor needs is in #140) |
 | Cloud hardware (reserve) | session_01YRgLpaVqup5FTN9TLM6KXj |
 
-The others are in the role files: `git grep "^session:" origin/claude/step2-video-inbox -- roles/`. Write with `send_message`, begin with "From the manager".
+The others are in the role files: `bash tools/role.sh list`. Write with `send_message`, begin with "From the manager".
 
 ## How to talk with Boaz
 
@@ -49,19 +49,29 @@ The others are in the role files: `git grep "^session:" origin/claude/step2-vide
 - **#160** the Skewb app's cube looks like the real one: after the menu (1.5). First one picture for Boaz, the app now beside the new look.
 - **#140** Cube infra: next voice and pace, after #161. **#149** photos of the Skewb: the shared reader looks for black lines and Boaz's Skewb has none.
 
-- **Polaris: the shape is wrong, before everything else** (Boaz, 20:51 to 21:00 UTC: "It's not close to my cube", "not even before starting the movement", "the colors are okay", "the problem is the shape"). The app (#154), new clips and the site wait. Boaz's list, already with the Polaris QA: (1) a corner with its 3 leaves must look like one smooth body, only a hairline between them; (2) our leaves are much too small. (3) the inner tips of the corner and its leaves run to one point, at 0.3725 of the side from both edges ("this is the exact place"), also in the turned position; (4) the star is "too much concave": its sides must be straight with one short round bend. Measured: `tools/polaris-cube/review/24-face-measured.jpg` on `claude/polaris-qa`. Seen by me: the gaps round the star are too wide and deep, edges too sharp. The QA sends still pictures, photo beside drawing, at rest and in the turning position; I show them to Boaz, one at a time.
+- **Polaris: how the shape was found, for the record; it is approved now, see below** (Boaz, 20:51 to 21:00 UTC: "It's not close to my cube", "not even before starting the movement", "the colors are okay", "the problem is the shape"). The app (#154), new clips and the site wait. Boaz's list, already with the Polaris QA: (1) a corner with its 3 leaves must look like one smooth body, only a hairline between them; (2) our leaves are much too small. (3) the inner tips of the corner and its leaves run to one point, at 0.3725 of the side from both edges ("this is the exact place"), also in the turned position; (4) the star is "too much concave": its sides must be straight with one short round bend. Measured: `tools/polaris-cube/review/24-face-measured.jpg` on `claude/polaris-qa`. Seen by me: the gaps round the star are too wide and deep, edges too sharp. The QA sends still pictures, photo beside drawing, at rest and in the turning position; I show them to Boaz, one at a time.
   Names in this talk: the guide's words stay as they are ("I don't want to change the guide now"); "big corner" = a corner with its 3 leaves, only for talking.
 
 **Waits for Boaz, no hurry, don't push:**
-- Nothing for the Polaris: Boaz waits for the new picture. Always the whole side or cube beside the photo, marked OLD or NEW ("I don't see the whole picture").
+- Polaris pictures: always the whole side or cube beside the photo, marked OLD or NEW ("I don't see the whole picture").
 - Polaris, the next question, not asked yet: "How do you bring the 8 corners from the left picture to the right one? Only by turning, or do you also twist corners by hand?" with `tools/polaris-cube/review/21-corners-question.png` (branch `claude/polaris-qa`). No own way: suggest step 1 of the preview. Then the yes to the look and to the steps.
 - The test of the strongest cloud card (about $0.60, at most $1.60): Boaz has the line (`tools/cloud-hw/strong.sh`) and may run it or not. If it ran, look that it was taken away again.
 - #134: try the 3x3 cube again with the photos. #149: six photos of one scrambled Skewb.
 - The real cost on Google's bill, from 2026-12-27.
+- The reserve in Google needs `shapely` for the new Polaris pictures: Boaz runs the setup line of `FOR-BOAZ.md` once more (5 to 10 minutes, a few cents, at most about 25), only when Cloud Shell is open anyway. The computer at home has Boaz's yes for `shapely` 2.2.0 (2026-12-27).
 
-- **The phone call** (Boaz: "I need a phone call"; the Claude app's notification didn't arrive on the iPhone): `tools/manager/call.py`. The Twilio trial account works and rang the phone; the saved username (Account SID) is right, the Auth Token is refused ("Live credentials", shown with the eye before copying). Boaz: "Let's do it tomorrow" (2026-12-26, 21:41 UTC). Then: `request_credential` for api.twilio.com, type basic, both values again; `call.py check`; one test call.
-- Polaris NEW 4 (`tools/polaris-cube/review/28-NEW-4.jpg`, `claude/polaris-qa`), shown at 21:32 UTC: "Is this the shape of your cube now?" Until the yes: no motion, no clip, no app.
-- Skewb app 1.6, the realistic look, tested: show `tools/skewb/review/app-real-look.jpg` (`claude/skewb-qa`) and ask. Then one tap of Boaz in the "Skewb app" session puts 1.5 (menu) and 1.6 on the site.
+- **The restart test with the 3x3 is done** (#124, 2026-12-27): ended, started again with QA, App, Guide and Video, and proven with `role.sh proof` that manager, QA, its three and hw reach each other. The same for another cube only when Boaz says so.
+- **2x2, a new cube** (Boaz, 2026-12-27: "Manager start new cube team", "2x2"): the ordinary 2x2, not Meffert's Pocket Cube. Talk `blue-blue-773`, roles `2x2-*`. First comes the story of the solution, for Boaz's yes.
+- **Skewb app with voice** (#163, #150): Boaz, 2026-12-27, about the 82 sentences: "No just publish when done I will review". So all clips are made without a reading first, and the app goes on the site when the QA is green, with the menu, the realistic look and photos. The Skewb QA has it. Then: tell Boaz, with the link and a picture.
+- **To ask next, 3x3 videos** (#110, from the 3x3 QA, 09:12 UTC): story, step 1, step 5 and the full one don't match the guide. A (suggested): all seven parts and the full one again, one voice (Umbriel), steps 2 and 3 with the new layer names and shadow faces; about 1750 of 4400 cubes to draw at home if the old pictures are still there. B: only the four; the voice changes in the middle, steps 2 and 3 still say "middle layer". C: not now. Scripts written and checked. After a yes, Boaz first sees a short sample of step 1.
+- **At most about 20 cloud sessions run at once** (2026-12-27). Boaz: "shutdown any idle"; the skill `manager`, part F. Closed at 09:26 UTC, roles free, memories kept: 3x3 guide, app, video; Polaris guide, app, video; Skewb guide, video; Cube infra. 2x2 Guide runs and has Boaz's documents (private folder, sent by direct message). 2x2 App and Video are made, not started: one message each when the guide is final.
+- **Bandaged app and guide** are idle and saved, but only Boaz can archive them (refused from here); after it `role.sh free` for both. Bandaged video hasn't answered yet.
+- **Two cubes at a time** (Boaz, 2026-12-27: "If I reach the limit let's choose only two cubes to work on"). Suggested: 2x2 and Skewb; Boaz's answer is open.
+- **Polaris clip** "Full corner turn, draft" given to Boaz at 08:23 UTC: "Does it move like your cube?" The yes opens app, clips and site.
+- **Skewb voice** (#150): `tools/skewb/voice/SENTENCES.md` on `claude/skewb-app`, 82 sentences for Boaz to read (as a Google Doc or page, not GitHub), then six sample clips, then all 194.
+- **The phone call works** (Boaz: "I need a phone call"; test on 2026-12-27, 07:30 UTC, answered): `python3 tools/manager/call.py ring` when something is ready that Boaz waits for, beside the message in the chat; not at night, not for progress. The free account plays only Twilio's sample message; our own words need a paid account (no upgrade without Boaz's yes). Boaz wants an API key instead of the Auth Token: the same form (`request_credential`, api.twilio.com, basic: the SID with SK, and its secret), then `call.py check`.
+- **Polaris: the shape is approved** (2026-12-27, 07:01 UTC, on NEW 4, `tools/polaris-cube/review/28-NEW-4.jpg`: "yes, this is the shape of my cube"). The QA now finishes blue and white, then makes one short draft clip of a full corner turn, which I show Boaz. App (#154), more clips and the site wait for the yes to that clip.
+- Skewb app 1.6, the realistic look, tested: show `tools/skewb/review/app-real-look.jpg` (`claude/skewb-qa`) and ask. Then one tap of Boaz in the "Skewb app" session puts 1.5 (menu), 1.6 and 1.7 (photos, with four dots on each photo; tested, screens in `tools/skewb/review/qa-1.7-photos.png`) on the site. The Skewb QA waits for my word: "1.5 and 1.6" or "all three".
 
 **To ask on another day, one at a time, each with its picture:** a second tap on Next while the cube turns (the 3x3 QA suggests: it goes on, as in the bandaged app); the words of the Skewb app before the voice (#150); four additions to the bandaged guide (#109, `previews/bandaged-guide-109/` on `claude/practical-einstein-0pc592`; suggest yes); #156; a line for the YouTube description about "second layer"; the Hebrew voice; a Hebrew thumbnail; a session "3x3 video", yes or no; which `live-check` issues to close (there are many; #73 can go with #83); how "All apps" issues get closed.
 

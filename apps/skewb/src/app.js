@@ -8,7 +8,7 @@ import { readPage } from './page.js';
 import { changed } from './recipe.js';
 import { STAGES, held, history, holding, matters } from './guide.js';
 import { change, first, made, pending, starts } from './way.js';
-import { LOADING, Voice } from './voice.js';
+import { LOADING, Voice } from '../../shared/voice.js';
 import { PACE, timeFor } from './pace.js';
 import { about, packed, ready } from './bank.js';
 import { keepLasting, openLasting } from './lasting.js';
@@ -18,7 +18,7 @@ import { none } from '../../shared/none.js';
 import { ABOUT, NOTES } from './notes.js';
 import { VERSION } from './version.js';
 
-const $ = id => document.getElementById(id), KEEP = 'skewb', SCREENS = ['photos', 'library', 'bank', 'mix', 'corners', 'which', 'none', 'check', 'lost', 'guide'], VOICE = false;      // photos: the first screen; VOICE: are there clips already? (stage 4: issue 150)
+const $ = id => document.getElementById(id), KEEP = 'skewb', SCREENS = ['photos', 'library', 'bank', 'mix', 'corners', 'which', 'none', 'check', 'lost', 'guide'];      // photos: the first screen
 $('version').textContent = VERSION; menu({ version: VERSION, notes: NOTES, ...ABOUT, hold: (on, left) => behindMenu(on, left) });
 const screen = name => { if (['photos', 'library'].includes(name)) address(''); SCREENS.forEach(s => { $(s).hidden = s !== name; }); $('tools').hidden = name !== 'guide'; $('lang').hidden = name !== 'photos'; $('name').hidden = name !== 'photos'; document.querySelector('main').classList.toggle('guiding', ['guide', 'lost'].includes(name)); scrollTo(0, 0); };
 let noticed = '', told = '';
@@ -216,7 +216,7 @@ const read = key => { let t = memory[key]; try { t = localStorage.getItem(key) |
 const write = (key, k) => { const t = JSON.stringify(k); keepLasting(key, t); memory[key] = t; try { localStorage.setItem(key, t); } catch { lasts = false; } };
 const kept = (key = KEEP) => { const k = read(key); return k && k.parts ? k : null; }, named = () => read(MINE)?.list || [], setNamed = list => write(MINE, { time: Date.now(), list });
 let pace = read(SPEED)?.pace; if (!PACE.reader[pace]) pace = 'normal';
-voice.on = VOICE && (read(SOUND) || { on: true }).on; $('sound').hidden = !VOICE;
+voice.on = (read(SOUND) || { on: true }).on;
 const start = k => packed(new Cube(k.parts[0].colours)), idOf = k => k.id || 'k' + sum(start(k));
 /** The cubes without a name, the newest first, each once. */
 const recent = () => { const names = new Set(named().map(x => x.id)), seen = new Set(); return [...(read(RECENT)?.list || []), kept()].filter(Boolean).map(k => ({ ...k, id: idOf(k) })).sort((a, b) => (b.time || 0) - (a.time || 0)).filter(k => !names.has(k.id) && !seen.has(start(k)) && seen.add(start(k))); };
@@ -478,7 +478,7 @@ addEventListener('resize', () => { if (!$('guide').hidden && !busy) drawing.show
 
 // the language: a button on the first screen, and one beside the speaker while guiding (the step is said again), for the page and its voice. For everyone since 2026-12-25
 const LANG = KEEP + '-lang';
-function language(lang) { turnPage(lang); if (VOICE) voice.load(lang === 'he' ? 'voice/he/index.json' : 'voice/index.json'); const other = lang === 'he' ? ['en', 'English', 'EN'] : ['he', 'עברית', 'עב']; for (const b of [$('lang'), $('lang2')]) [b.lang, b.title, b.textContent] = [other[0], other[1], b === $('lang') ? other[1] : other[2]]; $('lang2').setAttribute('aria-label', other[1]); say(noticed); $('problem').textContent = T(told); thumbs(); }
+function language(lang) { turnPage(lang); voice.load(lang === 'he' ? 'voice/he/index.json' : 'voice/index.json'); const other = lang === 'he' ? ['en', 'English', 'EN'] : ['he', 'עברית', 'עב']; for (const b of [$('lang'), $('lang2')]) [b.lang, b.title, b.textContent] = [other[0], other[1], b === $('lang') ? other[1] : other[2]]; $('lang2').setAttribute('aria-label', other[1]); say(noticed); $('problem').textContent = T(told); thumbs(); }
 $('lang').onclick = $('lang2').onclick = () => { const lang = words.lang === 'he' ? 'en' : 'he'; try { localStorage.setItem(LANG, lang); } catch { /* not allowed here */ } language(lang); if (!$('guide').hidden) go(at); };
 let spoken = 'en'; try { spoken = localStorage.getItem(LANG) || spoken; } catch { /* not allowed here */ }
 language(spoken);
@@ -486,6 +486,6 @@ language(spoken);
 // Opened again: the first screen, with "My Skewbs". A reload, or an address with a Skewb: that one, where it was.
 const [what, given] = [location.hash.slice(1).split('=')[0], decodeURIComponent(location.hash).split('=')[1]];
 screen('photos');
-openLasting([KEEP, RECENT, MINE, SOUND, SPEED], (key, t) => { const old = read(key); let k = null; try { k = JSON.parse(t); } catch { return; } if (!k || old && (old.time || 0) >= (k.time || 0)) return; memory[key] = t; try { localStorage.setItem(key, t); } catch { /* not allowed here */ } if (key === SOUND && VOICE) { voice.turn(k.on); speaker(); } if (key === SPEED && PACE.reader[k.pace]) { pace = k.pace; quiet(); } if (!$('library').hidden && !document.querySelector('.naming')) library(); });
+openLasting([KEEP, RECENT, MINE, SOUND, SPEED], (key, t) => { const old = read(key); let k = null; try { k = JSON.parse(t); } catch { return; } if (!k || old && (old.time || 0) >= (k.time || 0)) return; memory[key] = t; try { localStorage.setItem(key, t); } catch { /* not allowed here */ } if (key === SOUND) { voice.turn(k.on); speaker(); } if (key === SPEED && PACE.reader[k.pace]) { pace = k.pace; quiet(); } if (!$('library').hidden && !document.querySelector('.naming')) library(); });
 if (what === 'check') try { check(new Cube(colours(given))); } catch { /* not a Skewb */ }
 if (what === 'cube') page.then(() => { const k = rules && long(given); if (k) begin(null, k.from, k, true); });

@@ -1,6 +1,6 @@
 // Does the app really have the features of the common list (apps/HOW-TO-MAKE-AN-APP.md) that no other test looks at? From outside, as a reader.   NODE_PATH=$(npm root -g) node test/features.cjs [live] [WORD: only the tests with this word in their name]
 const { devices } = require('playwright'), { open, ready, next } = require('./site.cjs'), args = process.argv.slice(2), word = args.find(a => a !== 'live') || '';
-const quickly = p => p.route('**/src/pace.js', async r => { const a = await r.fetch(); return r.fulfill({ response: a, body: (await a.text()).replace(/^( *(?:turn|wholeTurn|halfTurn|afterTurn|outline|arrow|firstWords|beforeMoves): )[\d.]+/gm, '$130') }); });
+const quickly = p => p.route('**/pace.js', async r => { const a = await r.fetch(); return r.fulfill({ response: a, body: (await a.text()).replace(/^( *(?:turn|wholeTurn|halfTurn|afterTurn|outline|arrow|firstWords|beforeMoves): )[\d.]+/gm, '$130') }); });
 const SMALL = { viewport: { width: 320, height: 568 }, hasTouch: true, isMobile: true, deviceScaleFactor: 2 }, few = l => [...new Set(l)].slice(0, 4).join(' | '), at = p => p.evaluate(() => JSON.parse(localStorage.getItem('skewb')).at);
 const mods = `const load = f => import(new URL('src/' + f, location.href.split(/[?#]/)[0]).href), { Cube, SOLVED } = await load('cube.js'), { ready } = await load('bank.js'), { change, first, made } = await load('way.js'), { readPage } = await load('page.js'), { cases } = readPage(await (await fetch('../../guides/skewb/index.html')).text()), rules = { beginner: cases, advanced: cases }, cubes = (await (await fetch('cubes.json')).json()).map(ready);`;
 const own = p => p.locator('#mineList .own').count(), restart = async p => { await p.click('#restart'); };
@@ -50,7 +50,7 @@ const TESTS = {
   'the link back opens the guide, and the Skewb is still there after it': async page => { const p = await page(); await ready(p, 3); await next(p); const was = await at(p); await p.click('#menuBtn'); await p.locator('#menu .m-row').first().click(); await p.waitForURL(/guides/); const guide = /guides\/skewb\/$/.test(p.url()); await p.goBack(); await p.waitForSelector('#guide:not([hidden])'); await p.waitForTimeout(400); return [guide && await at(p) === was, `the guide: ${guide}, page ${was} -> ${await at(p)}`]; },
 };
 (async () => {
-  const site = await open(args.includes('live') ? 'live' : ''); let bad = 0;
+  const site = await open(args.includes('live') ? 'live' : '', false); let bad = 0;
   const one = async ([name, test]) => { let r; try { r = await test((look = devices['iPhone 13'], quick = false, before = null) => site.page('', look, quick || before ? async p => { if (quick) await quickly(p); if (before) await before(p); } : null)); } catch (e) { r = [false, e.message.split('\n')[0]]; } if (!r[0]) bad++; console.log(`${r[0] ? 'ok   ' : 'WRONG'} ${name}: ${r[1]}`); }, all = Object.entries(TESTS).filter(([n]) => n.includes(word)), alone = ([n]) => n.startsWith('reduced');
   await Promise.all(all.filter(t => !alone(t)).map(one)); for (const t of all.filter(alone)) await one(t);      // it counts pictures: nothing else may run beside it
   await site.close(); process.exit(bad ? 1 : 0);

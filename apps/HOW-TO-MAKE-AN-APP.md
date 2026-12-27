@@ -186,9 +186,9 @@ The older files on that branch (`APP-INBOX.md`, `STEP2-INBOX.md`, `VIDEO-INBOX.m
 | A phone that takes the WebGL picture away in the background gets the cube again (#100) | yes | yes | yes |
 | A phone without WebGL still gets a cube, drawn flat | no: Boaz, 2026-12-26, #121 | yes | no: as in the 3x3 app, #121 |
 | **The voice** | | | |
-| A recorded voice for every sentence, never the phone's own; a sentence without a clip is only a subtitle | yes | yes | #150 |
-| The speaker at the top right: off at once, the step goes on with the text; the choice holds for every cube and the next visit (#8, #13) | yes | yes | #150 |
-| Off also while "The voice is loading …" (#21) | yes | yes | #150 |
+| A recorded voice for every sentence, never the phone's own; a sentence without a clip is only a subtitle | yes | yes | yes |
+| The speaker at the top right: off at once, the step goes on with the text; the choice holds for every cube and the next visit (#8, #13) | yes | yes | yes |
+| Off also while "The voice is loading …" (#21) | yes | yes | yes |
 | **Behind it** | | | |
 | A reload goes on with the same cube at the same step; an update never loses a cube or stops the page | yes | yes | yes |
 | Only the guide's rules, read from its page; a check fails when its words change | yes | yes | yes |
@@ -463,7 +463,7 @@ Every issue of every app is named on this page; the check says which one is miss
 | #36, again | ⏮ passed over a part, only when the cube began with another colour and the way was changed | Tests started from ready cubes that all begin with white. Try those that begin with another colour too (`test/ways.mjs` of the 3x3 app) |
 | #45, #47 | Right after an update the buttons were gone: the new page came with the old style | The newest files are asked for, but GitHub itself may still send the old one. Test every push with old and new files mixed, light and dark |
 | #46, #48 | Another cube took the place of the last one, without a word | What the reader has begun is never thrown away by starting something else |
-| #146 to #152, #160 | The Skewb app: the whole, its stages, and its real look | One issue for each stage; on the site since 1.4, with the flag "Under construction" |
+| #146 to #152, #160, #163 | The Skewb app: the whole, its stages, its real look, and its voice with its button | One issue for each stage; on the site since 1.4, with the flag "Under construction" |
 | #157, #158 | "There is no motion at all": with the voice off, a tap on Next before the turn went to the next page, and the turn was never seen (first seen in the Skewb app; all three had it) | Next plays the turn first, always. The test taps early and fast, and looks at the pictures in the middle of a turn, not only at the start and the end |
 | #61, #62 | After choosing photos the page looked stuck: "Reading photo 2 of 6" slid below the screen as the pictures came, and so did the error at the end | While the app works, something in view must say so, from the first moment to the last. Test what is inside the screen, not only what is on the page, with a slow phone and six real photos |
 | #69, #70, #71 | "Back to the photos" led to six good photos and no way forward; and it jumped over "Which one is your cube?" | Every page has a way forward and a way back. "Back" goes one page back, never over a question; "Go on" on the photos goes forward again without analyzing, when nothing was changed |

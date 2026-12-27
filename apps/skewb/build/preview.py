@@ -6,6 +6,7 @@ GUIDES, OUT, SITE = os.path.join(APP, "../../guides"), os.path.abspath(sys.argv[
 os.makedirs(OUT, exist_ok=True)
 shutil.copytree(os.path.join(APP, "src"), os.path.join(OUT, "src"), dirs_exist_ok=True)
 shutil.copy(os.path.join(APP, "cubes.json"), OUT)
+shutil.copytree(os.path.join(APP, "voice"), os.path.join(OUT, "voice"), dirs_exist_ok=True, ignore=shutil.ignore_patterns("sentences.txt"))
 os.makedirs(os.path.join(OUT, "shared"), exist_ok=True)      # the code of all apps lies beside src/ there
 for f in glob.glob(os.path.join(APP, "../shared/*.js")):
     shutil.copy(f, os.path.join(OUT, "shared"))

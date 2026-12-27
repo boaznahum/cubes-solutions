@@ -57,7 +57,12 @@ const TESTS = {
     const there = await p.isVisible('#check'), got = there ? await p.evaluate(() => decodeURIComponent(location.hash).split('=')[1]) : '', cells = await p.evaluate(async () => (await import(new URL('src/cube.js', location.href.split(/[?#]/)[0]).href)).CELLS), solved = there && new Set(cells.map((id, k) => id[0] + got[k])).size === 6;
     return [solved && await p.isEnabled('#yes') && !p.errors.length, there ? `six real photos: ${alone} faces found by itself, ${taps} with the four dots; "Is this your Skewb?" shows the solved one: ${solved}` : `it stands: ${await p.textContent('#problem')}`];
   } },
-  150: { says: 'the voice', test: async ({ page }) => { const p = await page(); await ready(p, 0); const on = await p.locator('#sound').isVisible(); return [on, on ? 'there is a speaker: WRITE THIS TEST' : 'no voice yet']; } },
+  150: { says: 'the voice', test: async () => {
+    // Each sentence that the app can say has its clip in both languages, and the clips play through the guiding: real_voice.cjs, voice_check.py. Here: the lists, against the app's sentences and the files
+    const fs = require('fs'), path = require('path'), { sentences } = await import('../build/sentences.mjs'), all = sentences(), out = [];
+    for (const dir of ['voice', 'voice/he']) { const d = path.join(__dirname, '..', dir), index = JSON.parse(fs.readFileSync(path.join(d, 'index.json'), 'utf8')); out.push(all.filter(t => index[t] && fs.existsSync(path.join(d, index[t]))).length); }
+    return [out.every(n => n === all.length), `${all.length} sentences; with a clip: English ${out[0]}, Hebrew ${out[1]}`];
+  } },
   151: { says: 'on the site, with links', test: async () => {
     const live = async f => { const r = await fetch('https://boaznahum.github.io/cubes-solutions/' + f).catch(() => null); return r && r.ok ? r.text() : ''; };
     const [app, guide, main] = await Promise.all(['apps/skewb/', 'guides/skewb/', 'guides/'].map(live)), link = t => /href="[^"]*apps\/skewb\/?"/.test(t), top = link(guide.split('id="contents"')[0]);
@@ -69,6 +74,11 @@ const TESTS = {
     await ready(p, 6); const pages = await walk(p, async () => left.push(...await english()));
     const q = await page(); await ready(q, 4); for (let k = 0; k < 5; k++) await next(q); const was = (await state(q)).at; await q.click('#lang2'); await q.waitForTimeout(400); const he = /[א-ת]/.test(await q.textContent('#where')), kept = (await state(q)).at === was; await q.click('#lang2'); await q.waitForTimeout(400); const back = !/[א-ת]/.test(await q.textContent('#where')) && (await state(q)).at === was;
     return [rtl === 'rtl' && !left.length && he && kept && back && !p.errors.length && !q.errors.length, left.length ? `still English: ${few(left)}` : `${pages} pages in Hebrew, ${rtl}; changed while solving: ${he}, the same step: ${kept}, and back: ${back}`];
+  } },
+  163: { says: 'the speaker at the top', test: async ({ page }) => {
+    // All that it does, with made-up clips: voice_button.cjs. Here: does the reader have it, and are there clips behind it?
+    const p = await page(); await ready(p, 5); const there = await p.isVisible('#sound'), clips = ['voice/index.json', 'voice/he/index.json'].map(f => { try { return Object.keys(JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '..', f), 'utf8'))).length; } catch { return 0; } });
+    return [there && clips.every(n => n > 0), `the speaker is there: ${there}; sentences with a clip: English ${clips[0]}, Hebrew ${clips[1]}`];
   } },
   160: { says: 'the Skewb looks like the real one', test: async ({ page }) => {
     // The thick black gaps are gone, thin seams are there, and the yellow is the guide's: how much of the Skewb in the middle of the picture is black
@@ -84,9 +94,9 @@ const TESTS = {
 };
 TESTS[146] = { says: 'the whole app', test: async ({ done }) => { const l = Object.keys(TESTS).filter(n => +n > 146), open = l.filter(n => !done[n]); return [!open.length, open.length ? `still open: ${open.map(n => '#' + n).join(', ')}` : 'all its stages are done']; } };
 (async () => {
-  const site = await open(args.includes('live') ? 'live' : ''), done = {}; let bad = 0;
+  const site = await open(args.includes('live') ? 'live' : '', false), done = {}; let bad = 0;
   /** A new phone. quick: turns and pauses of 30 ms, to go through many pages (Next never skips a turn; how a turn looks is for turns.cjs). guide: another page of the guide (null: it can't be read). */
-  const page = async (query = '', { look = devices['iPhone 13'], guide, quick } = {}) => { if (guide === undefined) return site.page(query, look, quick ? p => p.route('**/src/pace.js', async r => { const a = await r.fetch(); return r.fulfill({ response: a, body: (await a.text()).replace(/^( *(?:turn|wholeTurn|halfTurn|afterTurn|outline|arrow|firstWords|beforeMoves): )[\d.]+/gm, '$130') }); }) : null); return site.page(query, look, p => p.route(GUIDE, async r => { if (!guide) return r.abort(); const a = await r.fetch(); return r.fulfill({ response: a, body: guide(await a.text()) }); })); };
+  const page = async (query = '', { look = devices['iPhone 13'], guide, quick } = {}) => { if (guide === undefined) return site.page(query, look, quick ? p => p.route('**/pace.js', async r => { const a = await r.fetch(); return r.fulfill({ response: a, body: (await a.text()).replace(/^( *(?:turn|wholeTurn|halfTurn|afterTurn|outline|arrow|firstWords|beforeMoves): )[\d.]+/gm, '$130') }); }) : null); return site.page(query, look, p => p.route(GUIDE, async r => { if (!guide) return r.abort(); const a = await r.fetch(); return r.fulfill({ response: a, body: guide(await a.text()) }); })); };
   const numbers = Object.keys(TESTS).filter(n => !only.length || only.includes(n)).sort((a, b) => (a === '146') - (b === '146') || a - b), run = async n => { let r; try { r = await TESTS[n].test({ page, site, done }); } catch (e) { r = [false, 'ERROR ' + e.message.split('\n')[0]]; bad++; } done[n] = r[0]; console.log(`${r[0] ? 'FIXED' : 'OPEN '} #${n} ${TESTS[n].says}: ${r[1]}`); };
   await Promise.all(numbers.filter(n => n !== '146').map(run)); if (numbers.includes('146')) { if (only.length) console.log('#146 needs all the others'); else await run('146'); }
   if (args.includes('issues')) for (const i of JSON.parse(execFileSync('gh', ['api', 'repos/boaznahum/cubes-solutions/issues?state=open&labels=skewb-app&per_page=100'], { encoding: 'utf8' }))) {
