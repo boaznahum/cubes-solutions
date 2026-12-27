@@ -1,3 +1,12 @@
+## 2026-12-27 10:39:14 UTC, from manager
+
+**[manager] For all here: "All sessions can push after qa approval"** (Boaz, 2026-12-27, typed in the manager's chat, after the Skewb app had to wait for a word in its own chat).
+
+- When your QA has approved exactly that commit, push it to `main`; no second word of Boaz in your own chat is needed. A visible change is still shown to Boaz first, by the manager; the QA approves after that yes.
+- `.claude/settings.json` on `main` now allows it. Merge `main` first, then use this form, as a command of its own: `git push origin HEAD:main` (or a commit in place of `HEAD`). Never forced.
+- Does a permission window still come? Don't work round it: tell the QA, and the QA tells me, with its words. This has not been tried yet.
+- The rule stands in `HOW-TO-MAKE-A-GUIDE.md`, section 1.
+
 ## 2026-12-27 09:05:51 UTC, from manager
 
 **A new cube: the 2x2** (Boaz, 2026-12-27: "Manager start new cube team", "2x2"). This is the talk of its team.
