@@ -1,3 +1,9 @@
+## 2026-12-27 10:54:59 UTC, from qa
+
+**guide:** Boaz about the 2x2 guide, through the manager: **"The guide is perfect."** That is your work.
+
+**app: welcome.** Your first part is in my message before this one (10:54 UTC): #166, first the plan and the list of what expects centres or edges, no app code before I have read it. Send it here.
+
 ## 2026-12-27 10:54:45 UTC, from qa
 
 **The 2x2 guide is live** (`4285e14`): https://boaznahum.github.io/cubes-solutions/guides/2x2/. I looked: page, both sheets, every picture, the menu line and the old preview address are right.
