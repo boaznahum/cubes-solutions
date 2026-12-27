@@ -250,7 +250,7 @@ def page():
 {fig("corner-stuck", "On top, wrong: take it down", M.TAKE_DOWN, "On top, wrong: take it down. " + M.TAKE_DOWN)}</div>
   </section>
   <section>
-    <h2>2. Yellow corners to their places</h2><p class="say"><code>x2</code>: yellow on top. <strong>In its place: without Y and W, the same two letters as the corner below it.</strong> Count them. None: turn <code>U</code>, count again. One: <code>y</code> until it is at the top front right. Two side by side: hold them at the right. Two across: hold it any way, and at the end <code>U</code> until it fits. All four: step 3.</p>
+    <h2>2. Yellow corners to their places</h2><p class="say"><code>x2</code>: yellow on top. <strong>In its place: without Y and W, the same two letters as the corner below it.</strong> Count them. None: turn <code>U</code>, count again. One: <code>y</code> until it is at the top front right. Two side by side (parity): hold them at the right. Two across (parity): hold it any way, and at the end <code>U</code> until it fits. All four: step 3.</p>
     <div class="row six">{fig("in-place", "In its place:<br>R B, R B", "", "In its place, although turned: red and blue on both corners")}
 {fig("not-in-place", "Not in its place:<br>R G, R B", "", "Not in its place: red and green above red and blue")}
 {fig("cycle-once", "One, this way<br>round: once", two, "One corner in its place, the others go anticlockwise. " + c)}

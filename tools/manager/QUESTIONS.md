@@ -17,11 +17,11 @@ Boaz, 2026-12-27: "Please create a queue of questions, just say x questions in q
 
 ## Pending
 
-None.
+- *Question.* **[2x2 video]** (#167, stops the Video session) (Say it with the question: Boaz found many problems in the Hebrew of the 3x3 videos, so listen to the Hebrew here with the same ear.) Is the sample right, look and both voices, so that the four parts can be made like this? yes / what to change. One corner of Step 3, 26 s, English and Hebrew; no session can hear, so Boaz must listen. The English voice ends some seconds before the picture at some places (one film for both languages). Links in the manager's private memory. (Asked 15:46 UTC, with both links: Boaz looked for the samples.)
 
 ## The queue: answers, notifications, questions, tasks
 
-1. *Question.* **[2x2 video]** (#167, stops the Video session) (Say it with the question: Boaz found many problems in the Hebrew of the 3x3 videos, so listen to the Hebrew here with the same ear.) Is the sample right, look and both voices, so that the four parts can be made like this? yes / what to change. One corner of Step 3, 26 s, English and Hebrew; no session can hear, so Boaz must listen. The English voice ends some seconds before the picture at some places (one film for both languages). Links in the manager's private memory.
+1. *Notification.* **[Polaris guide]** (#194, 15:45 UTC) The pictures have numbers now, Figure 1 to 29, on the site (an old page on the phone: reload it once). Boaz looks and writes only the numbers and what is wrong ("Figure 7: stain"). Found already, no need to write: 10, 13, 14, 20, 22 (white pieces turned grey) are repaired and come today; 29 is cut off at the edge of the photo and needs a new photo or a drawing. Link: the guide.
 2. *Question.* **[Polaris clips]** (#120) The elevator (22 s) and the star algorithm (36 s) are ready, made like the corner turn that Boaz called "perfect": are these two good as well? yes / what to change. No sound; both start with a solved puzzle, so Boaz can do the moves along. After the yes the home computer deletes the drawn pictures and the old drafts (tell the Polaris QA). Links in the manager's private memory.
 3. *Question.* **[3x3 video]** (#110) The guide gets the pictures of your GAN now. Shall the 3x3 videos be drawn again with the same cube, or keep the black one? (Said yes to the GAN pictures at 15:40 UTC, in the chat of the 3x3 QA: "Yes, the images are beautiful." The Hebrew is made again anyway after the review, see the long-term tasks; suggest: draw again together with it, at home, free.)
 4. *Question.* **[All apps]** (#156) Which outline do you see best on an orange square? A / B / C. *With its picture.*
