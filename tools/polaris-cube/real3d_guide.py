@@ -265,6 +265,7 @@ def draw(state=None, out=None, front="F", top="U", yaw=None, pitch=None, at=None
                for t in np.linspace(-way / 2, way / 2 - 0.15, 40)]
         if abs(cam[2] @ k) < 0.2:                            # seen from the side it is a line: only its near half
             arc = [q for q in arc if (q - p * out) @ to_eye > 0.05]
+            arc = [q - p * (out - ON_CORNER) for q in arc]      # and across the corner itself, not in the air beside it
         stroke(arc, width, ink)
         head(arc[-1], arc[-4], 9, ink)
 
@@ -283,6 +284,9 @@ def draw(state=None, out=None, front="F", top="U", yaw=None, pitch=None, at=None
     back = Image.new("RGBA", im.size, tuple(bg) + (255,))
     back.alpha_composite(im)
     return back.convert("RGB")
+
+
+ON_CORNER = 0.78           # how far out along the corner's axis an arrow seen from the side lies; 1 is the corner's tip
 
 
 def axis_ink(ax):
