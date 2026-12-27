@@ -12,40 +12,44 @@ const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a
 /** Where we look from, as in the guide's render.py: rows right, up, towards the eye. yaw: walk round to the right; pitch: rise above. */
 export const camera = (yaw, pitch) => times(spin(AXIS.R, pitch), spin(AXIS.U, -yaw));
 
-// ---- the lamps: squares of side 8, 6 away from the middle, one before each face that is seen; and the sky, everywhere. Watts as in real3d.py; the front one is 1.2 times as strong in the clips
-const FAR = 6, HALF = 4, SIDE = 4, WATTS = [.22 * 900 * 1.2, .22 * 950, .22 * 850], TILE = 192, SKY = [[-1, -1, -1], [-1, .3, -.4], [.2, -1, .3], [-.4, -.5, 1], [.3, .4, -1], [1, -.7, -.5], [-1, .8, .6], [.5, 1, -.8]];
-const DIRS = 3 * SIDE * SIDE + SKY.length, ACROSS = Math.ceil(Math.sqrt(DIRS)), REACH = 1.8;      // REACH: no point of the cube is farther from its middle
+// ---- the lamps: squares of side 8, 6 away from the middle, one before each face that is seen and a weak one below, if that face isn't seen; and the sky, everywhere. Watts as in real3d.py.
+// Each lamp is seen from SIDES x SIDES points of it.
+const FAR = 6, HALF = 4, SIDES = [4, 4, 4, 2], TILE = 192, REACH = 1.8;      // REACH: no point of the cube is farther from its middle
+const SKY = [...Array(12).keys()].map(i => { const y = 1 - (i + .5) / 6, r = Math.sqrt(1 - y * y), a = i * 2.39996; return [r * Math.cos(a), y, r * Math.sin(a)]; });      // even over the whole ball
+const LAMP = SIDES.flatMap((n, k) => Array(n * n).fill(k)), DIRS = LAMP.length + SKY.length, ACROSS = Math.ceil(Math.sqrt(DIRS)), MOST = 24;      // MOST: so many pieces of one kind
 
 const SHADOW = [`#version 300 es
-in vec4 at; uniform mat3 pose, from; void main() { vec3 p = from * (pose * at.xyz); gl_Position = vec4(p.xy / ${REACH}, -p.z / ${REACH}, 1.); }`, `#version 300 es
+in vec4 at; uniform mat3 pose[${MOST}], from; void main() { vec3 p = from * (pose[gl_InstanceID] * at.xyz); gl_Position = vec4(p.xy / ${REACH}, -p.z / ${REACH}, 1.); }`, `#version 300 es
 void main() {}`];
 const PICTURE = [`#version 300 es
-in vec4 at, normal; uniform mat3 pose, cam; uniform vec4 view; uniform vec3 lamp[3], paint[3]; out vec3 N, P, L0, L1, L2; flat out vec3 colour;
+in vec4 at, normal; uniform mat3 pose[${MOST}], cam; uniform vec4 view; uniform vec3 lamp[4], paint[${MOST * 3}]; out vec3 N, P, L0, L1, L2, L3; flat out vec3 colour;
 // The light of a square lamp on a point, for every direction that the surface can have: its product with the normal is the light.
 vec3 light(vec3 p, vec3 n) { vec3 u = abs(n.y) > .5 ? vec3(1., 0., 0.) : vec3(0., 1., 0.), w = cross(n, u), sum = vec3(0.); vec3 c[4] = vec3[4](u + w, w - u, -u - w, u - w);
   for (int i = 0; i < 4; i++) { vec3 a = normalize(n * ${FAR}. + c[i] * ${HALF}. - p), b = normalize(n * ${FAR}. + c[(i + 1) % 4] * ${HALF}. - p); sum += normalize(cross(a, b)) * acos(clamp(dot(a, b), -1., 1.)); }
   return sum / 6.2831853; }
-void main() { vec3 p = pose * at.xyz; P = p; N = pose * normal.xyz; colour = paint[int(at.w * 32000. + .5)]; L0 = light(p, lamp[0]); L1 = light(p, lamp[1]); L2 = light(p, lamp[2]);
+void main() { mat3 m = pose[gl_InstanceID]; vec3 p = m * at.xyz; P = p; N = m * normal.xyz; colour = paint[gl_InstanceID * 3 + int(at.w * 32000. + .5)]; L0 = light(p, lamp[0]); L1 = light(p, lamp[1]); L2 = light(p, lamp[2]); L3 = light(p, lamp[3]);
   vec3 q = cam * p; gl_Position = vec4(q.xy * view.xy + view.zw, -q.z * .2, 1.); }`, `#version 300 es
 precision highp float; precision highp sampler2DShadow;
-in vec3 N, P, L0, L1, L2; flat in vec3 colour; uniform vec3 eye, lamp[3], power; uniform float alpha; uniform mat3 from[${DIRS}]; uniform sampler2DShadow depth; out vec4 result;
+in vec3 N, P, L0, L1, L2, L3; flat in vec3 colour; uniform vec3 eye, lamp[4]; uniform vec4 power; uniform float alpha, sky; uniform mat3 from[${DIRS}]; uniform sampler2DShadow depth; out vec4 result;
+const int LAMP[${LAMP.length}] = int[](${LAMP});
 void main() {
   vec3 n = normalize(N); if (dot(n, eye) < 0.) n = normalize(n - eye * dot(n, eye) * 1.01);
-  vec3 seen = vec3(0.), all = vec3(1e-4); float sky = 0., most = 1e-4;
+  vec4 seen = vec4(0.), all = vec4(1e-4); float free = 0., most = 1e-4;
   for (int i = 0; i < ${DIRS}; i++) {
     float w = dot(n, vec3(from[i][0].z, from[i][1].z, from[i][2].z)); if (w <= 0.) continue;
     vec3 q = from[i] * (P + n * .022) / ${REACH}; vec2 tile = vec2(float(i % ${ACROSS}), float(i / ${ACROSS}));
-    float v = texture(depth, vec3((tile + q.xy * .5 + .5) / ${ACROSS}., .5 - q.z * .5 - .003)); 
-    sky += w * v; most += w;
-    if (i < ${3 * SIDE * SIDE}) { int k = i / ${SIDE * SIDE}; seen[k] += w * v; all[k] += w; }
+    float v = texture(depth, vec3((tile + q.xy * .5 + .5) / ${ACROSS}., .5 - q.z * .5 - .003));
+    if (i < ${LAMP.length}) { int k = LAMP[i]; seen[k] += w * v; all[k] += w; } else { free += w * v; most += w; }
   }
-  vec3 part = seen / all; float open = sky / most;
-  const vec3 SKY = vec3(.8, .86, 1.) * .45;
-  vec3 falls = vec3(max(dot(L0, n), 0.), max(dot(L1, n), 0.), max(dot(L2, n), 0.));
+  vec4 part = seen / all; float open = (free + dot(seen, vec4(1.))) / (most + dot(all, vec4(1.)));
+  vec3 SKY = vec3(.8, .86, 1.) * sky;
+  vec4 falls = max(vec4(dot(L0, n), dot(L1, n), dot(L2, n), dot(L3, n)), 0.);
   vec3 come = vec3(dot(falls * part, power)) + SKY * open;
-  vec3 back = reflect(-eye, n), shine = SKY * open; float edge = .045 + .5 * pow(1. - max(dot(n, eye), 0.), 5.);
-  for (int k = 0; k < 3; k++) { vec3 l = lamp[k]; float d = dot(back, l), t = (${FAR}. - dot(P, l)) / max(d, 1e-3); vec3 hit = abs(P + back * t - l * ${FAR}.); float o = max(hit.x, max(hit.y, hit.z)); shine += step(1e-3, d) * (1. - smoothstep(${HALF}. - 1.5 - t * .15, ${HALF}. + 1.5 + t * .15, o)) * power[k] * part[k]; }
-  vec3 c = colour * .96 * (come + colour * dot(falls, power) * (1. - open) * .35) + shine * edge;      // the last part: light that comes from the coloured walls beside it
+  if (!gl_FrontFacing) { part = vec4(1.); open = 1.; }      // the inside of a piece is only seen through the finest crack between its triangles: no dark dots
+  vec3 back = reflect(-eye, n), shine = SKY * open; float lobe = 0.; float edge = .04 + .2 * pow(1. - max(dot(n, eye), 0.), 5.);      // half rough plastic: a weak, wide gloss
+  for (int k = 0; k < 3; k++) { vec3 l = lamp[k]; float d = dot(back, l), t = (${FAR}. - dot(P, l)) / max(d, 1e-3); vec3 hit = abs(P + back * t - l * ${FAR}.); float o = max(hit.x, max(hit.y, hit.z)); float c = step(1e-3, d) / (1. + pow(o / 5.4, 1.23)); shine += c * power[k] * part[k]; lobe += c; }
+  shine /= max(1., lobe * 1.6);
+  vec3 c = colour * (.98 + .11 * max(dot(n, eye), 0.)) * (come + colour * dot(falls, power) * (1. - open) * .35) + shine * edge;      // how much falls back for each way of looking, and the gloss: fitted to Blender's pictures (test/look.cjs). The last part: light that comes from the coloured walls beside it
   c = clamp(c, 0., 1.);
   result = vec4(mix(c * 12.92, 1.055 * pow(c, vec3(1. / 2.4)) - .055, step(.0031308, c)), 1.) * alpha; }`];
 
@@ -61,6 +65,7 @@ function ball(r, m = 48, n = 24) {
 /** The matrix to look from a direction: rows right, up, towards the lamp. */
 const lookFrom = d => { const z = unit(d), x = unit(cross(Math.abs(z[1]) < .9 ? [0, 1, 0] : [1, 0, 0], z)); return [...x, ...cross(z, x), ...z]; };
 
+const KINDS = ['star', 'corner', 'leaf'], OF = Object.fromEntries(KINDS.map(k => [k, PIECES.filter(q => q.startsWith(k + ':'))])), SHORT = 32767 / 32000;      // a stored 32000 is 1
 let shared = null;
 class Scene {
   constructor() {
@@ -74,9 +79,9 @@ class Scene {
       g.bindAttribLocation(p, 0, 'at'); g.bindAttribLocation(p, 1, 'normal'); g.linkProgram(p);
       return { p, ...Object.fromEntries(names.map(n => [n, g.getUniformLocation(p, n)])) };
     };
-    this.shadow = program(SHADOW, ['pose', 'from']); this.picture = program(PICTURE, ['pose', 'cam', 'view', 'lamp', 'paint', 'eye', 'power', 'alpha', 'from', 'depth']);
+    this.shadow = program(SHADOW, ['pose', 'from']); this.picture = program(PICTURE, ['pose', 'cam', 'view', 'lamp', 'paint', 'eye', 'power', 'alpha', 'sky', 'from', 'depth']);
     this.mesh = {};
-    for (const [name, [points, index]] of Object.entries({ ...Object.fromEntries(Object.entries(SHAPE).map(([k, s]) => [k, [bytes(s.points), new Uint16Array(bytes(s.triangles).buffer)]])), core: ball(GUIDE.inner + .05) })) {
+    for (const [name, [points, index]] of Object.entries({ ...Object.fromEntries(Object.entries(SHAPE).filter(([, s]) => s.points).map(([k, s]) => [k, [bytes(s.points), new Uint16Array(bytes(s.triangles).buffer)]])), core: ball(SHAPE.inside) })) {
       const a = g.createVertexArray(); g.bindVertexArray(a); g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer()); g.bufferData(g.ARRAY_BUFFER, points, g.STATIC_DRAW);
       g.bindBuffer(g.ELEMENT_ARRAY_BUFFER, g.createBuffer()); g.bufferData(g.ELEMENT_ARRAY_BUFFER, index, g.STATIC_DRAW);
       g.enableVertexAttribArray(0); g.vertexAttribPointer(0, 4, g.SHORT, true, 12, 0); g.enableVertexAttribArray(1); g.vertexAttribPointer(1, 4, g.BYTE, true, 12, 8);
@@ -87,22 +92,22 @@ class Scene {
     this.small = g.createFramebuffer(); g.bindFramebuffer(g.FRAMEBUFFER, this.small); g.framebufferTexture2D(g.FRAMEBUFFER, g.DEPTH_ATTACHMENT, g.TEXTURE_2D, this.depth, 0); g.drawBuffers([g.NONE]);
     g.enable(g.DEPTH_TEST); g.blendFunc(g.ONE, g.ONE_MINUS_SRC_ALPHA);
   }
-  put(p, name, pose, colours) {
+  /** All pieces of one kind at once. poses: their matrices one after the other; colours: three for each piece */
+  put(p, name, poses, colours) {
     const { g } = this, [a, n] = this.mesh[name];
-    g.uniformMatrix3fv(p.pose, true, pose.map(v => v * 32767 / 32000)); if (colours) g.uniform3fv(p.paint, colours.flat());
-    g.bindVertexArray(a); g.drawElements(g.TRIANGLES, n, g.UNSIGNED_SHORT, 0);
+    g.uniformMatrix3fv(p.pose, true, poses); if (colours) g.uniform3fv(p.paint, colours);
+    g.bindVertexArray(a); g.drawElementsInstanced(g.TRIANGLES, n, g.UNSIGNED_SHORT, 0, poses.length / 9);
   }
   /** Lamps before the three faces of the hold that this camera sees; then all their small pictures. pose: {piece: matrix}. */
   light(pose, cam) {
-    const { g } = this, eye = cam.slice(6), lamps = Object.values(AXIS).map(a => [a, dot(a, eye)]).sort((a, b) => b[1] - a[1]).slice(0, 3).map(a => a[0]);
-    const spread = [...Array(SIDE).keys()].map(i => ((i + .5) / SIDE * 2 - 1) * HALF);
-    this.lamps = lamps; this.eye = eye;
-    this.from = [...lamps.flatMap(l => { const [u, w] = Object.values(AXIS).filter(a => !dot(a, l) && a.some(x => x > 0)); return spread.flatMap((a, i) => spread.map((b, j) => l.map((x, k) => x * FAR + (a * .966 + b * .259) * u[k] + (b * .966 - a * .259) * w[k]))); }), ...SKY].map(lookFrom);
+    const { g } = this, eye = cam.slice(6), lamps = Object.values(AXIS).map(a => [a, dot(a, eye)]).sort((a, b) => b[1] - a[1]).slice(0, 3).map(a => a[0]).concat([AXIS.D]);      // the fourth: below
+    const spread = SIDES.map(n => [...Array(n).keys()].map(i => ((i + .5) / n * 2 - 1) * HALF));
+    this.lamps = lamps; this.eye = eye; this.placed = Object.fromEntries(KINDS.map(k => [k, new Float32Array(OF[k].flatMap(q => times(pose[q], GUIDE.pieces[q].spin)).map(v => v * SHORT))]));
+    this.from = [...lamps.flatMap((l, n) => { const [u, w] = Object.values(AXIS).filter(a => !dot(a, l) && a.some(x => x > 0)); return spread[n].flatMap(a => spread[n].map(b => l.map((x, k) => x * FAR + (a * .966 + b * .259) * u[k] + (b * .966 - a * .259) * w[k]))); }), ...SKY].map(lookFrom);
     g.useProgram(this.shadow.p); g.bindFramebuffer(g.FRAMEBUFFER, this.small); g.disable(g.BLEND); g.viewport(0, 0, TILE * ACROSS, TILE * ACROSS); g.clear(g.DEPTH_BUFFER_BIT); g.colorMask(false, false, false, false);
-    this.from.forEach((m, i) => { g.viewport(i % ACROSS * TILE, Math.floor(i / ACROSS) * TILE, TILE, TILE); g.uniformMatrix3fv(this.shadow.from, true, m); for (const q of PIECES) this.put(this.shadow, q.split(':')[0], this.placed(pose, q)); });
+    this.from.forEach((m, i) => { g.viewport(i % ACROSS * TILE, Math.floor(i / ACROSS) * TILE, TILE, TILE); g.uniformMatrix3fv(this.shadow.from, true, m); for (const k of KINDS) this.put(this.shadow, k, this.placed[k]); });
     g.colorMask(true, true, true, true); g.bindFramebuffer(g.FRAMEBUFFER, null);
   }
-  placed(pose, q) { return times(pose[q], GUIDE.pieces[q].spin); }
   /** A new picture of w x h points; scale: points for 1 (half an edge); x, y: where the middle of the cube is. */
   start(w, h, scale, x, y) {
     if (this.el.width < w) this.el.width = w; if (this.el.height < h) this.el.height = h;
@@ -118,9 +123,9 @@ export function draw(canvas, pose, { scale, x, y, yaw, pitch, grey = () => false
   const { g, picture: p } = S, cam = camera(yaw, pitch), { width: w, height: h } = canvas;
   S.light(pose, cam); S.start(w, h, scale, x, y);
   g.useProgram(p.p); g.uniformMatrix3fv(p.cam, true, cam); g.uniform4fv(p.view, S.view); g.uniform3fv(p.lamp, S.lamps.flat()); g.uniform3fv(p.eye, S.eye); g.uniform1f(p.alpha, 1);
-  g.uniform3fv(p.power, WATTS.map(v => v / (Math.PI * 4 * HALF * HALF))); g.uniformMatrix3fv(p.from, true, S.from.flat()); g.uniform1i(p.depth, 0);
-  S.put(p, 'core', ONE, [LIN.dark, LIN.dark, LIN.dark]);
-  for (const q of PIECES) S.put(p, q.split(':')[0], S.placed(pose, q), [...GUIDE.pieces[q].colours.padEnd(3, GUIDE.pieces[q].colours[0])].map(c => LIN[grey(q) ? 'grey' : c]));
+  g.uniform4fv(p.power, GUIDE.light.watts.map((v, i) => (i === 3 && S.lamps.indexOf(AXIS.D) < 3 ? 0 : v)).map(v => v / (Math.PI * 4 * HALF * HALF))); g.uniform1f(p.sky, GUIDE.light.sky); g.uniformMatrix3fv(p.from, true, S.from.flat()); g.uniform1i(p.depth, 0);
+  S.put(p, 'core', ONE.map(v => v * SHORT), [LIN.dark, LIN.dark, LIN.dark].flat());
+  for (const k of KINDS) S.put(p, k, S.placed[k], OF[k].flatMap(q => [...GUIDE.pieces[q].colours.padEnd(3, GUIDE.pieces[q].colours[0])].flatMap(c => LIN[grey(q) ? 'grey' : c])));
   const o = canvas.getContext('2d'); o.clearRect(0, 0, w, h); o.drawImage(S.el, 0, 0, w, h, 0, 0, w, h);
   return true;
 }

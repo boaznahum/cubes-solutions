@@ -21,7 +21,7 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 SRC = os.path.join(HERE, "..", "src")
-GUIDE, VIDEO = "origin/claude/gallant-babbage-8ik2si", "origin/claude/polaris-video"
+GUIDE, VIDEO = "origin/claude/role-polaris-guide", "origin/claude/role-polaris-video"
 BRANCH = {"guides/polaris-cube/model.py": GUIDE, "guides/polaris-cube/render.py": GUIDE,
           "tools/polaris-cube/real3d.py": GUIDE, "tools/polaris-cube/video/moves.py": VIDEO}
 SEQUENCES = {"stars": "Star algorithm", "elevator": "Elevator"}      # the clips that the app plays
@@ -92,7 +92,7 @@ def guide():
         clips[clip] = {"title": title, "moves": end, "yaw": view[0], "pitch": view[1],
                        "steps": [{"kind": s[0], "what": s[1], "text": s[2]} for s in steps if s[0] not in ("rest", "tour")]}
     data = {"pieces": pieces, "colours": {k: list(v) for k, v in P.COLOUR.items()}, "dark": list(P.DARK), "grey": list(P.GREY),
-            "inner": P.INNER, "clips": clips, "seconds": moves.SECONDS, "pause": moves.PAUSE}
+            "light": {"watts": [P.LIGHT * w for w in (900, 950, 850, P.BELOW)], "sky": P.WORLD}, "clips": clips, "seconds": moves.SECONDS, "pause": moves.PAUSE}
     lines = ",\n".join(f"  {json.dumps(k)}: " + ("{\n" + ",\n".join(f"    {json.dumps(n)}: {json.dumps(p)}" for n, p in v.items()) + "\n  }"
                                                   if k in ("pieces", "clips") else json.dumps(v)) for k, v in data.items())
     return ("// Made by build/from_guide.py from the guide's model.py and real3d.py and the clips' moves.py. Don't change it by hand.\n"
@@ -107,23 +107,29 @@ def stamp():
 
 
 def shape():
-    """One star, one corner and one leaf as real3d.py builds them, with their round edges."""
+    """One star, one corner and one leaf as real3d.py builds them, with their round edges and all that goes with them (their
+    children: the skirts below the stars, the thin plates in the hairlines), and how big the dark ball inside is."""
     import bpy
     made = P.build()
     graph = bpy.context.evaluated_depsgraph_get()
+    ball = [o for o in bpy.context.scene.objects if o.type == "MESH" and not o.parent and o not in made.values()]
+    assert len(ball) == 1, ball                                 # nothing else in the picture that the app doesn't know
     out = {}
     for kind, q in FIRST.items():
-        mesh = made[q].evaluated_get(graph).to_mesh()
-        mesh.calc_loop_triangles()
         seen, points, index = {}, [], []
-        for t in mesh.loop_triangles:
-            for loop, v in zip(t.loops, t.vertices):
-                p, n = mesh.vertices[v].co, mesh.corner_normals[loop].vector
-                key = (*(round(x * 32000) for x in (p[0], p[2], -p[1])), t.material_index, *(round(x * 127) for x in (n[0], n[2], -n[1])))
-                if key not in seen:
-                    seen[key] = len(points)
-                    points.append(key)
-                index.append(seen[key])
+        paint = [m.name for m in made[q].data.materials]
+        for o in [made[q], *made[q].children_recursive]:
+            mesh = o.evaluated_get(graph).to_mesh()
+            mesh.calc_loop_triangles()
+            part = [paint.index(m.name) if m else None for m in o.data.materials]      # a child has one of the colours of its piece; a cut leaves an empty place in the list, which no triangle may use
+            for t in mesh.loop_triangles:
+                for loop, v in zip(t.loops, t.vertices):
+                    p, n = mesh.vertices[v].co, mesh.corner_normals[loop].vector
+                    key = (*(round(x * 32000) for x in (p[0], p[2], -p[1])), part[t.material_index], *(round(x * 127) for x in (n[0], n[2], -n[1])))
+                    if key not in seen:
+                        seen[key] = len(points)
+                        points.append(key)
+                    index.append(seen[key])
         assert len(points) < 65536
         a = np.array(points)
         data = np.zeros(len(points), np.dtype([("at", "<i2", 4), ("normal", "i1", 4)]))
@@ -132,8 +138,8 @@ def shape():
         out[kind] = f"  {kind}: {{\n    points: '{code(data)}',\n    triangles: '{code(np.array(index, '<u2'))}',\n  }},\n"
         print(f"{kind}: {len(points)} points, {len(index) // 3} triangles")
     return (f"// Made by build/from_guide.py --shape from the guide's real3d.py ({stamp()}). Don't change it by hand.\n"
-            "// A point: four whole numbers of 2 bytes (right, up, front, each 32000 for 1; number of the coloured face), then its normal, 4 of 1 byte (127 for 1).\n"
-            f"export const SHAPE = {{\n{''.join(out.values())}}};\n")
+            "// A point: four whole numbers of 2 bytes (right, up, front, each 32000 for 1; number of the coloured face), then its normal, 4 of 1 byte (127 for 1). inside: how big the dark ball is.\n"
+            f"export const SHAPE = {{\n{''.join(out.values())}  inside: {number(ball[0].dimensions[0] / 2)},\n}};\n")
 
 
 def main():
