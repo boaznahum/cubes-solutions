@@ -1,0 +1,11 @@
+# The Hebrew subtitles: each English sentence of the scripts, and under it the Hebrew. | = new line. As in the 3x3's hebrew.txt.
+# Only the sample so far; the four parts after it is approved.
+
+Below the cube floats its bottom:|the first layer, the white one, is done.
+מתחת לקובייה מרחפת הפאה התחתונה:|השכבה הראשונה, הלבנה, גמורה.
+
+Yellow is on the right side of this corner.|So we do these moves once.
+בפינה הזאת הצהוב בצד ימין.|לכן עושים את המהלכים האלה פעם אחת.
+
+Yellow is on top. The first layer looks broken now.|That is expected: it comes back after the last corner.
+הצהוב למעלה. השכבה הראשונה נראית עכשיו מקולקלת.|זה צפוי: היא חוזרת אחרי הפינה האחרונה.

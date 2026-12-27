@@ -1,0 +1,38 @@
+# 2x2 videos
+
+The videos of the guide `guides/2x2/`, made like the [3x3's](../../beginner-3x3/video/README.md); Boaz's rules for a video: [`PRINCIPLES.md`](../../bandaged-5x5/video/PRINCIPLES.md).
+
+**Status (2026-12-27, #167):** the four scripts and the sample's script are written. Nothing is drawn with the realistic cube and no voice is made yet. The sample goes to the QA, then to Boaz; everything else only after Boaz's yes.
+
+| Script | What it is |
+|---|---|
+| `part1-story.txt` | the story: three goals, then a quick solve |
+| `part2-step1.txt`, `part3-step2.txt`, `part4-step3.txt` | the same solve, slowly, one step each; part 3 has one more cube, for "never exactly one" |
+| `sample-step3.txt` | the sample: one corner of step 3; its cubes and words are those of part 4 |
+
+1. `python3 make.py SCRIPT --check`: the moves, and the length, guessed. Nothing is spoken.
+2. `python3 stills.py SCRIPT OUTDIR`: every scene on sheets, in seconds. Look at them.
+3. `python3 make.py SCRIPT`: the drawn video with the voice.
+4. After the yes: `realistic.py`, then `make.py SCRIPT --real CUBES_DIR --half`; on Boaz's computer `make_real_pc.py` does both.
+
+Needs `pip install pillow numpy`, `ffmpeg`, `bpy` for the realistic cube, and `scikit-image` only for `nets.py`. The voice and the letters are the 3x3's own files, not copies.
+
+The commands of a script are the 3x3's. Different here:
+
+| Command | What it does |
+|---|---|
+| `colour step1`, `step2`, `step3`, `all` | what is in colour; the rest is grey |
+| `outline white blue red, white blue orange: blue` | a pink outline round these corners; after a colon only the sides in these colours. `corners`: all, `none` |
+| `picture corner-1 white blue orange` | the guide's picture beside the cube: `first`, `corner-1` to `-4`, `twist-1`, `twist-2`; it stops if our corner doesn't lie as in it, or isn't the next one |
+| `picture count-1` to `-3`, `cycle-1`, `cycle-2` | the guide's pictures seen from above; it stops if our cube isn't like that |
+| `picture above` | our own cube seen from above, after each turn, with a tick on each corner that is in its place |
+| `same solve_step1` | stops if the cube isn't the one after step 1 of the story |
+
+| File | What it is |
+|---|---|
+| `solve.txt`, `solve.py` | the whole solve, by the guide's own `Solver`; `--pick` finds short ones that meet every case. Number 1525 has all four cases of step 1, the sequence twice in step 2, and both cases of step 3 |
+| `make.py` | script to video |
+| `realistic.py` | the cube of `../cube3d.py`, made once; for each picture it is painted and turned. The middle with the screws turns with the white-red-green corner |
+| `nets.py`, `nets.npz` | the shape of a piece, saved, so that the computer that draws needs no `scikit-image`. Run it after a change of `look.json` or `cube3d.py` |
+| `check.py` | every turn ends as the cube after it; `--real SHEET.png`: the realistic cube shows the right colours |
+| `hebrew.txt` | the Hebrew of each sentence |
