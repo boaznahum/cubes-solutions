@@ -25,6 +25,7 @@ Needs `pip install pillow numpy onnxruntime bpy`, `ffmpeg`, node and npm (the vo
 | `picture bottom-1 white red`, `picture off` | the guide's picture beside the cube; its caption says by itself when it has other colours than our cube; it stops if our white-red edge doesn't lie as in the picture (`PICTURES` in `make.py`) |
 | `picture top-line` (`top-L`, `top-dot`, `top-swap`, `top-cycle-1 yellow green orange`) | the guide's pictures seen from above, with their arrows; it stops if the picture's moves don't solve our cube too (`TOPS`) |
 | `shadows back`, `shadows left bottom`, `shadows off` | these hidden faces float beside the cube, seen through it, as in the guide / back in; while the cube has some, the guide's pictures show theirs too |
+| `meanwhile shadows off`, `meanwhile picture ...` | the same, but it moves while the sentence before it is spoken, so the video gets no longer |
 | `picture above cross` (`yellow`, `corners`) | our own cube seen from above, after each turn: no corners / only yellow / everything |
 | `play 2 4` | the whole of step 2 of `solve.txt` in about 4 seconds, moves not written; ends by merging the two cubes |
 | `speed 1`, then `do U R U' R'` | these moves, 1 second each, written under the cube |
@@ -40,6 +41,7 @@ Needs `pip install pillow numpy onnxruntime bpy`, `ffmpeg`, node and npm (the vo
 | `check.py` | checks: every turn ends as the cube after it; the realistic cube shows the right colours; a sheet of a finished video |
 | `check_finished.py` | the finished videos: flicker, sound to the end, loudness, every sentence at its subtitle, and the joins of the full video |
 | `stills.py` | every scene of a script on sheets, in seconds, without voice: look before making the video |
+| `new_pictures.py` | how many new cube pictures a corrected script needs |
 | `drawn_already.py` | how many realistic cubes the new scripts need that the finished videos don't have: look before ordering the drawing |
 | `full.py` | joins the seven finished parts into the full video, with a chapter for each |
 | `youtube.py`, `hebrew.txt` | the title, description, chapters and tags of every video, one text file each in English and Hebrew, named as in Drive, and its subtitles: `python3 youtube.py youtube` writes `youtube/` |

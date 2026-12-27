@@ -565,6 +565,11 @@ def play(script, emit=None, voiced=True, half=False, lengths=None):
         if not line or line.startswith("#"):
             continue
         cmd, _, arg = line.partition(" ")
+        while_said = cmd == "meanwhile"        # meanwhile shadows off = it moves while the sentence is spoken: no second more
+        if while_said:
+            cmd, _, arg = arg.partition(" ")
+            if cmd not in ("shadows", "picture"):
+                sys.exit(f"line {no}: meanwhile is only for shadows and picture")
         if cmd == "voice":
             speaker = arg
         elif cmd == "solve":
@@ -610,14 +615,14 @@ def play(script, emit=None, voiced=True, half=False, lengths=None):
             step, colour, t, *keep = arg.split()
             secs += show_goal(emit, sc, step, colour, float(t), bool(keep))
         elif cmd == "shadows":             # shadows left back = these hidden faces beside the cube; shadows off
-            secs = finish()
+            secs = secs if while_said else finish()
             sc["moves"] = []
             faces = () if arg == "off" else tuple(arg.split())
             if set(faces) - set(G.HIDDEN):
                 sys.exit(f"no hidden face {arg!r}")
             secs += show_shadows(emit, sc, faces)
         elif cmd == "picture":
-            secs = finish()
+            secs = secs if while_said else finish()
             sc["moves"] = []
             name, _, words = arg.partition(" ")
             secs += show_picture(emit, sc, name, words)

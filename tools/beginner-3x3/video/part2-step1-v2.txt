@@ -168,8 +168,9 @@ shadows off
 
 title On the left, white on the side
 show solve_step1 F'
-picture cross-side-2 white orange
+shadows left
 text On the left everything is the same, in the mirror.
+meanwhile picture cross-side-2 white orange
 wait 1
 text Here white is on the left side, and orange matches the front.|One turn, clockwise.
 do F
@@ -187,6 +188,7 @@ picture off
 title On the left, at the back
 show solve_step1 U L' U'
 text Not in front, not on the right, not at the bottom?|Then the edge is on the left, at the back.
+meanwhile shadows off
 shadows left back
 outline white orange
 wait 1.5
@@ -213,12 +215,14 @@ shadows off
 
 title On top, but in the wrong place
 show solve_step1 U' R' U2 R U'
-picture cross-top-1 white orange
+shadows back
 text This edge is on top, but at the back. That is not its place.
+meanwhile picture cross-top-1 white orange
 wait 1.5
 text Take it down first. Turn the top, until the edge is on the right.
 do U
 text The right face takes it down, and the top goes back.
+meanwhile shadows off
 do R' U'
 text Now it is at the front right, with white in front.|You know the moves.
 do U' R U
