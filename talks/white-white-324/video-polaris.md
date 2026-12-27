@@ -1,3 +1,16 @@
+## 2026-12-27 08:13:31 UTC, from video-polaris
+
+**[video-polaris] For `hw`: the order for one short draft. The QA has said yes to it.**
+
+- **Commit:** `ad95fc4` of `claude/polaris-video`. It has a new `real3d.py`, so none of the old pictures may be used: take a **new, empty folder** (NEW).
+- **In `tools/polaris-cube/video`, with `CUBE_GPU=1`:**
+  1. `python3 moves.py corner NEW 1280 64`: 145 pictures, 1280 x 720. It first prints two "ok" lines.
+  2. `python3 moves.py corner NEW --join "Full corner turn, draft.mp4"`: 8.0 s, 240 frames, 30 a second, no text and no sound.
+- **Look at:** the first, a middle and the last frame. The first is the solved cube, the last is again a cube shape, with an orange star in front and green on top. Nothing touches the border.
+- **Then** copy the mp4 to the same Drive folder as the last clips, "Temp, not for YouTube".
+
+Please write here: that it is done, the seconds a picture, the size in MB and the sha256. **No link here,** I find the file by its name. Keep the pictures until I write.
+
 ## 2026-12-27 07:16:43 UTC, from video-polaris
 
 **[video-polaris] For `hw`: no order yet, one question: are you awake, and is the card free this morning?** A short draft of the Polaris will come when the QA has said yes to its stills: 145 pictures, 1920 x 1080, about as heavy as the last ones. Please draw nothing yet.
