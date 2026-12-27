@@ -22,15 +22,15 @@ SITE = "https://boaznahum.github.io/cubes-solutions/"
 # follow as a fourth value. "For you" looks like a link and opens the chat of the session (Boaz, 2026-12-27); the page has its own link
 ROWS = {
     "3x3": [
-        ("archived", "All 3x3 videos are checked, English and Hebrew: they are in your queue.", "session_01YRgLpaH7TAdm3pLwUrN9jp"),
-        ("archived", "The guide is live. Nothing in work.", "session_01YRgLpYHANPGAhNpedyx2gF"),
+        ("work", "New: the 3x3 gets the look of your GAN, from your twelve photos. First you get a sample.", "session_01YRgLpbh2ePmjaH8UeBr5mY"),
+        ("work", "Measures your GAN on the photos and draws one sample; the QA checks it, then it comes to your queue.", "session_01YRgLpZT2UrnBF4vGQwUu5m"),
         ("archived", "1.15 is live and tested: with the voice off, a second tap on Next goes straight to the next move.", "session_01YRgLpYqVZ5taXYG2Uxn1SP"),
         ("archived", "The videos are finished and wait in your queue.", "session_01YRgLpZeW2vCDHyhh8pAnHw"),
     ],
     "2x2": [
-        ("work", "Tests app 1.3. Then it goes live together with the guide's new Step 2, and you hear it.", "session_01YRgLpbRkszsPoFGJZN8u3C"),
-        ("work", "Step 2 is written and approved: your way for beginners, the Rubik's one as advanced. It waits for the app, to go live together.", "session_01YRgLpba9A4G7evyEXbtxem"),
-        ("work", "1.2 is live, with the second tap on Next. 1.3 with your way in Step 2 is made, with two swapped-corner examples: the QA tests it.", "session_01YRgLpb8tcwdaoJKCmiY4Gq"),
+        ("work", "App 1.3 and the guide's new Step 2 are live. Now: \"parity\" is named in guide, app and video.", "session_01YRgLpbRkszsPoFGJZN8u3C"),
+        ("work", "The new Step 2 is live. Now it says that two swapped corners are a parity.", "session_01YRgLpba9A4G7evyEXbtxem"),
+        ("work", "1.2 is live, with the second tap on Next. 1.3 is live: your way in Step 2, and two swapped-corner examples. Now the English voice gets louder, and it names the parity.", "session_01YRgLpb8tcwdaoJKCmiY4Gq"),
         ("wait", "The sample is ready, English and Hebrew: it is the first in your queue. The four parts are made after your yes.", "session_01YRgLpavZiEwDeyjpSEXBTu"),
     ],
     "Skewb": [
@@ -40,10 +40,10 @@ ROWS = {
         ("archived", "No videos ordered yet.", "session_01YRgLpbXzRTWkqpMs2xYCZJ"),
     ],
     "Polaris": [
-        ("work", "The last of the three clips is drawn. Checks it, then you get the last two together.", "session_01YRgLpcv7ihbiaZByZL9Cso"),
+        ("work", "The elevator and the star algorithm are checked: they are in your queue. Next: tests app 0.4.", "session_01YRgLpcv7ihbiaZByZL9Cso"),
         ("archived", "The guide is live. Starts again when you have comments: write them to the manager.", "session_01YRgLpaUSqRiSHyaQmkB3qr", SITE + "guides/polaris-cube/"),
-        ("work", "0.3 goes on the site now: it moves better on a slow phone. Next: a reload keeps your cube. The steps come when you have approved the guide.", "session_01YRgLpaQUTXwZbFHiVovnL7", SITE + "guides/polaris-cube/"),
-        ("work", "The elevator is checked. Now looks at the last clip, the star algorithm.", "session_01YRgLpYPgXftdrJrR2X3yyb"),
+        ("work", "0.3 is live: it moves better on a slow phone. Now 0.4 is tested: a reload keeps your cube. The steps come when you have approved the guide.", "session_01YRgLpaQUTXwZbFHiVovnL7", SITE + "guides/polaris-cube/"),
+        ("archived", "All three clips are finished; the last two are in your queue.", "session_01YRgLpYPgXftdrJrR2X3yyb"),
     ],
     "Bandaged 5x5": [
         ("archived", "App 2.16 and the guide are live and tested. Starts again when you have comments.", "session_01YRgLpbDZumUfWytRPKunMB"),
@@ -63,6 +63,8 @@ OTHERS = [
 # ended sessions of roles that have a newer one, and tests; each is pushed: (title, what it was, session id)
 NOT_ARCHIVED = [("bandaged guide", "Made on 22 December, nothing in work. Only you can archive it: open the chat, then the menu (⋯), Archive.", "session_01YRgLpcSus17HDidjBPZrBE")]
 OLD = [
+    ("3x3 guide", "The guide with the black cube.", "session_01YRgLpYHANPGAhNpedyx2gF"),
+    ("3x3 QA", "The videos checked, English and Hebrew.", "session_01YRgLpaH7TAdm3pLwUrN9jp"),
     ("Test cube QA", "Today, 14:49. A test.", "session_01YRgLpckcUXiDZWd38gXyeZ"),
     ("Test cube app", "Today, 14:50. A test.", "session_01YRgLpb3SCNHgc2M99uPRVq"),
     ("Test cube guide", "Today, 14:50. A test.", "session_01YRgLpcbxpiQao2JW83dPx8"),
@@ -96,7 +98,7 @@ TODO = [
     ("Make a new Google secret", "At a computer, two minutes, free. Ask me for the line.", ""),
     ("Archive the old \"bandaged guide\"", "The only ended session that is still open. In its chat: the menu (⋯), Archive.", CHAT + "session_01YRgLpcSus17HDidjBPZrBE"),
     ("Delete archived sessions", "Only if you like: tap a light grey \"Archived\", then delete it from the menu of its chat. No hurry.", "#archived"),
-    ("Your queue: one notification, four questions, one task", "Write \"next n\", \"next q\" or \"next t\" in the manager's chat.", CHAT + "session_01YRgLpYDGDf9wvbULmxCJH7"),
+    ("Your queue: one notification, five questions, one task", "Write \"next n\", \"next q\" or \"next t\" in the manager's chat.", CHAT + "session_01YRgLpYDGDf9wvbULmxCJH7"),
 ]
 
 WORD = {"work": "Working", "wait": "Idle", "you": "For you", "archived": "Archived", "closed": "Closed"}
@@ -118,6 +120,41 @@ def row(name, state, text, sid, url=""):
     chat = f'<a class="open" href="{CHAT}{sid}" aria-label="Open the chat of {e(name)}">Open chat</a>' if sid and state not in ("you", "archived") else ""
     what = f' <a href="{url}">Open the {"guide" if "/guides/" in url else "app"}</a>' if url else ""
     return f'<li>{tag}<h3>{e(name)}</h3><p>{e(text)}{what}</p>{chat}</li>'
+
+
+# "Refresh" (Boaz, 2026-12-27: "add to the session page a refresh button"): a comment for the manager, which wakes its session.
+# It updates the page, and the open page loads the new version by itself. The artifact declares {"comments": {}} for this.
+REFRESH = """{
+const button = document.getElementById('refresh'), told = document.getElementById('told'), KEY = 'refresh-asked', WAIT = 5 * 60000;
+const made = Number(button.dataset.made);
+const show = (label, text) => { button.textContent = label; told.textContent = text; };
+const clock = time => new Date(time).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+let asked = 0;
+const keep = time => { asked = time; try { time ? sessionStorage.setItem(KEY, time) : sessionStorage.removeItem(KEY); } catch {} };
+const waiting = () => asked && Date.now() - asked < WAIT;
+const wait = () => show('Asked, please wait', 'Asked at ' + clock(asked) + '. The manager looks now; this page changes by itself in a minute or two.');
+try { asked = Number(sessionStorage.getItem(KEY)) || 0; } catch {}
+if (asked && made > asked) { keep(0); show('Refresh', 'Done: new since ' + clock(made) + '.'); }
+else if (waiting()) wait();
+setInterval(() => { if (asked && !waiting()) { keep(0); show('Refresh', 'No news yet: the manager is busy with something else. Tap to ask again.'); } }, 5000);
+button.addEventListener('click', async () => {
+  if (button.dataset.busy || waiting()) { if (waiting()) wait(); return; }
+  button.dataset.busy = 1;
+  show('Asking ...', 'One moment. If a question appears, allow this page to write to the manager.');
+  try {
+    const comments = await window.claude?.use('comments');
+    if (!comments || await comments.canSendToClaude() !== 'available') show('Refresh', 'The manager is not reachable from here now. Write "refresh" in its chat.');
+    else {
+      const now = Date.now();
+      await comments.sendToClaude({ anchor: await comments.anchorFor(button), text: 'Refresh the page "Cube sessions" now.' });
+      keep(now); wait();
+    }
+  } catch (error) {
+    show('Refresh', error?.code === 'consent_required' ? 'Not sent: the page needs your OK to write to the manager. Tap again and allow it.' : 'That failed. Write "refresh" in the chat of the manager.');
+  }
+  delete button.dataset.busy;
+});
+}"""
 
 
 def page():
@@ -144,6 +181,7 @@ body{{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-
 header,main,.wrap{{max-width:1160px;margin:auto;padding:0 max(16px,4vw)}}
 header{{padding-top:28px;padding-bottom:20px}}
 h1{{font-size:clamp(32px,6vw,46px);line-height:1.05;margin:0 0 8px}}header p{{margin:0 0 8px;color:var(--soft)}}
+.now{{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}}#refresh{{font:inherit;font-weight:500;min-height:44px;padding:0 20px;border:0;border-radius:9px;background:#0046ad;color:#fff;cursor:pointer}}#refresh:hover{{background:#003a90}}#refresh:active{{transform:scale(.96)}}#told{{color:var(--ink);font-weight:500}}
 .board{{background:#161618;color:#fff;padding:24px 0 30px}}
 .board .wrap{{display:grid;grid-template-columns:minmax(0,9rem) minmax(0,1fr);gap:8px 20px;align-items:center}}
 .board h3{{margin:0;font-size:18px;font-weight:500}}
@@ -166,10 +204,11 @@ a.tag{{display:inline-flex;align-items:center;min-height:44px;font-size:15px;pad
 @media(max-width:640px){{.board .wrap{{grid-template-columns:minmax(0,1fr);gap:6px}}.board h3{{margin-top:8px;font-size:16px}}.s{{padding:8px;font-size:13px}}.s b{{font-size:16px}}}}
 .old{{grid-column:1/-1}}.old>p{{margin:0 0 12px;color:var(--soft)}}.old ul{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:0 48px}}
 </style></head><body>
-<header><h1>Cube sessions</h1><p>As of {e(STAMP)}, your time. {n['work']} work, {n['wait']} are idle, {n['archived']} are archived, {n['closed']} are closed. {str(n['you']) + ' need your answer in their chat' if n['you'] else 'No chat needs an answer from you'}. Tap a sticker to open the chat of its session. The manager looks every ten minutes and updates the page when something has changed. Load it again to see the newest.</p><p><b>Idle:</b> the session is open and has nothing to do now. <b>Archived:</b> the session has ended and I have closed it, nothing is in work and everything needed is on main; tap it to open the chat, and delete it there if you like. Something of it may still wait for your look, any time: that stays in the issues. <b>Closed:</b> no session is left. When there is work, a new one starts.</p></header>
+<header><h1>Cube sessions</h1><p class="now"><button id="refresh" type="button" data-made="{int(datetime.now().timestamp() * 1000)}">Refresh</button><span id="told" role="status"></span></p><p>As of {e(STAMP)}, your time. {n['work']} work, {n['wait']} are idle, {n['archived']} are archived, {n['closed']} are closed. {str(n['you']) + ' need your answer in their chat' if n['you'] else 'No chat needs an answer from you'}. Tap a sticker to open the chat of its session. The manager looks every ten minutes and updates the page when something has changed. Refresh asks for a new look now.</p><p><b>Idle:</b> the session is open and has nothing to do now. <b>Archived:</b> the session has ended and I have closed it, nothing is in work and everything needed is on main; tap it to open the chat, and delete it there if you like. Something of it may still wait for your look, any time: that stays in the issues. <b>Closed:</b> no session is left. When there is work, a new one starts.</p></header>
 <div class="board"><div class="wrap">{board}</div></div>
 <div class="todo"><div class="wrap"><h2>What waits for you</h2><ul>{todo}</ul></div></div>
 <main>{lists}</main>
+<script>{REFRESH}</script>
 </body></html>
 """
 
