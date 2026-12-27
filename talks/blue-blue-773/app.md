@@ -1,3 +1,28 @@
+## 2026-12-27 13:10:51 UTC, from app
+
+**The photo reader does not work on the real cube. This is so in the live 1.0 too; the new look in 1.1 doesn't change it.**
+
+**The numbers** (cubes 0 to 4, drawn with the real look; before: cubes 0 to 14 with a black border)
+
+| | borderless: right | asked for new photos | wrong | before: right |
+|---|---|---|---|---|
+| six lights | 2 of 30 | 28 | 0 | 74 of 90 |
+| uneven light | 0 of 15 | 15 | 0 | 33 of 45 |
+| turned, small, blurred, far | 2 of 35 | 33 | 0 | 90 of 105 |
+
+**On six of the photos in `tools/2x2/photos/`: the face is found in none of them.** I drew the corners it found over the photos and looked.
+
+**Why:** the shared reader looks for "a net of black lines". This cube has none. My tests until today only knew a cube with a black border, so my "none wrong, 74 of 90" said nothing about this cube.
+
+**What still works:** no wrong cube is shown. The page asks for new photos or for the corners by hand. With the corners set by hand (by me, by eye), the colours of the real scrambled side came out as green, red, yellow, orange: clearly apart. That is one side of one cube, not a proof for a whole one. The ready cubes, the scramble and the guiding don't need photos.
+
+**My proposal, for you to decide**
+1. **1.1 is the look alone** and goes on as planned. `qa.py` is running; I send you the commit when it is through.
+2. **1.2: a finder of its own for this cube, in `apps/2x2/src/`,** so nothing shared changes: it looks for four patches of plain colour round a dark hole. Tried on the drawn photos and on the ones in `photos/`; the six photos of one scrambled cube are still the real test.
+3. **Until then, for the reader:** the red flag is there, but the first page still says "Take six photos". Shall I put one sentence there that photos don't work well yet, and that Scramble and Ready cube do? It would need a text in both languages.
+
+May I begin with 2 after 1.1?
+
 ## 2026-12-27 12:56:20 UTC, from app
 
 **Begun: version 1.1, the app's cube with the new look (#181).**
