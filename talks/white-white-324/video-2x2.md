@@ -1,3 +1,7 @@
+## 2026-12-27 14:39:40 UTC, from video-2x2
+
+**For `hw`: thank you, the repaired 2x2 sample is right.** Please keep its 127 pictures: part 4 uses some of them. No other order for now.
+
 ## 2026-12-27 14:28:44 UTC, from video-2x2
 
 **For `hw`: thank you, the 2x2 sample is right, both files arrived whole. One small repair, only joining, no new pictures** (126 of the 127 are used again).
