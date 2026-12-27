@@ -5,7 +5,7 @@ const { execFileSync } = require('child_process'), { devices } = require('playwr
 const GUIDE = '**/guides/2x2/index.html', state = p => p.evaluate(() => JSON.parse(localStorage.getItem('2x2'))), title = p => p.evaluate(() => document.getElementById('title').textContent.trim());
 const few = l => [...new Set(l)].slice(0, 4).join(' | ');
 /** Next, until the last page; look(p) on each. How many pages there were. */
-async function walk(p, look) { for (let n = 0; n < 150; n++) { await look(p, n); if (await p.locator('#next').isDisabled()) return n + 1; await next(p); await p.waitForTimeout(25); } throw new Error('no end after 150 pages'); }
+async function walk(p, look) { for (let n = 0; n < 150; n++) { await look(p, n); if (/^(Solved!|פתורה!)$/.test(await title(p))) return n + 1; await next(p); await p.waitForTimeout(25); } throw new Error('no end after 150 pages'); }
 const TESTS = {
   172: { says: 'the solution comes from the guide', test: async ({ page }) => {
     // The page's own solution, on 60 random cubes, both ways; then what the reader hears when the guide was changed or can't be read
@@ -22,7 +22,7 @@ const TESTS = {
   173: { says: 'the guiding, with ready cubes and a scramble', test: async ({ page }) => {
     const wrong = [], p = await page();
     await p.click('#scramble'); await p.waitForSelector('#mixMoves span'); const moves = (await p.locator('#mixMoves span').allInnerTexts()).join(' '); await p.click('#mixGo'); await p.waitForSelector('#guide:not([hidden])');
-    const same = await p.evaluate(async moves => { const { Cube, SOLVED, CELLS } = await import(new URL('src/cube.js', location.href.split(/[?#]/)[0]).href), look = t => CELLS.map(id => t[id]).join(''); return look(new Cube(SOLVED).turn(moves).colours) === look(JSON.parse(localStorage.getItem('2x2')).parts[0].colours); }, moves);
+    const same = await p.evaluate(async moves => { const { Cube, SOLVED, CELLS } = await import(new URL('src/cube.js', location.href.split(/[?#]/)[0]).href), look = t => CELLS.map(id => t[id]).join(''); return look(new Cube(SOLVED).turn('z2 ' + moves).colours) === look(JSON.parse(localStorage.getItem('2x2')).parts[0].colours); }, moves);
     if (!same || moves.split(' ').length !== 12) wrong.push('the moves of the scramble give another cube than the one that is guided');
     // every ready cube to the end; the longest one page by page: nothing moves, nothing is cut
     const n = await p.evaluate(async () => (await (await fetch('cubes.json')).json()).length); let pages = 0;
