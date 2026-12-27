@@ -28,6 +28,8 @@ State of the work: `guides/polaris-cube/README.md`, "Where we are".
 | `real3d_guide.py` | Draws the guide's pictures with it, and the black-and-white line drawings (`--bw`) |
 | `gap_look.py`, `close_look.py` | Look for light through the gaps, and at single spots close by |
 | `check_all.sh`, `look.cjs` | All checks before a push at the same time; pictures of the page and PDFs of both sheets to look at |
+| `video/moves.py`, `video/clip.py` | The clips: every sequence as a list of steps, checked against `model.py`, and the camera. The app's sequences come from `moves.py` |
+| `video/through.py`, `video/compare.py`, `video/look.py`, `video/look_pair.sh` | Does a piece go through another one in a move; two sets of pictures compared; pictures to look at |
 | `draw_card.py`, `draw_bl.py` | Draw the algorithm card and the BL-corner picture as SVG into `out/` |
 
 `photos/` holds Boaz's photos from the sessions, resized to 800 px:
