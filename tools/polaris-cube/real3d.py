@@ -50,6 +50,13 @@ LEAF_END, LEAF_BLUNT, LEAF_FOOT = 0.43, 0.195, 0.01   # the leaf, measured by th
 SKIRT_TOP = 0.86     # the skirts begin this far from the centre, as a part of the way to the face
 SKIRT = 34.45        # degrees: a corner with its leaves fills this round cone about its diagonal (its leaves' feet are
 #   on it). Below the star plates the cone is filled too, a skirt of the same colour: no background through the gaps
+# Below the surface a corner with its leaves is round about its diagonal, so it twists past the stars' plates: at each
+# height on the diagonal no farther out than this, 0.004 of room to the whole plate (QA's twist_room.py, 2026-12-27).
+# Above and below the stars the radius just grows, so the body is smooth there. Not in the top RIM: the outlines win.
+PROFILE = [(0.60, 0.879), (0.70, 0.729), (0.80, 0.579), (0.82, 0.565), (0.84, 0.554), (0.86, 0.551), (0.88, 0.550),
+           (0.90, 0.553), (0.92, 0.562), (0.94, 0.573), (0.96, 0.585), (0.98, 0.598), (1.00, 0.611), (1.02, 0.628),
+           (1.04, 0.648), (1.06, 0.671), (1.08, 0.700), (1.10, 0.729), (1.20, 0.929), (1.30, 1.129)]
+RIM = 0.02           # the top of a piece, under its rounded rim, is not cut round
 # Colours of Boaz's puzzle, from the faces turned to the light in start-cube-white-red-green.jpg,
 # start-turning-white.jpg and midturn-2-yellow-star-front.jpg (the straight photos are washed out).
 # Yellow and orange a little stronger (2026-12-26), so a clip needs no extra light on the front.
@@ -241,9 +248,91 @@ def skirts():
                         bad.append(Point(x, y).buffer(0.012, cap_style=3))
             if bad:
                 part = part.difference(unary_union(bad))
-            parts = [part] if part.geom_type == "Polygon" else [g for g in part.geoms if g.geom_type == "Polygon"]
-            out[(p, n)] = [[vec(*n) + x * a + y * b for x, y in g.exterior.coords[:-1]] for g in parts if g.area > 1e-5]
+            owners = []                                        # a turn's cut goes between a corner and a leaf: the part
+            for f in faces_of(p):                              # of a skirt under a leaf goes with that leaf
+                g, t = rot(p, f), next(h for h in faces_of(p) if h not in (f, rot(p, f)))
+                m = vec(*t) - 0.2 * (vec(*f) + vec(*g))        # the turn's plane after the half twist
+                leafside = part.intersection(halfplane(m @ vec(*n), m @ a, m @ b))
+                part = part.difference(leafside)
+                owners.append((("leaf", p, f), leafside))
+            out[(p, n)] = [(q, [vec(*n) + x * a + y * b for x, y in g.exterior.coords[:-1]])
+                           for q, region in owners + [(("corner", p), part)]
+                           for g in polygons(region.buffer(-0.005, join_style=2)) if g.area > 1e-5]   # room at the cut
     return out
+
+
+def polygons(g):
+    return [g] if g.geom_type == "Polygon" else [x for x in getattr(g, "geoms", []) if x.geom_type == "Polygon"]
+
+
+def halfplane(c, bx, by, big=4.0):
+    """The polygon of the points (x, y) of the square of side 2 big where c + bx x + by y < 0."""
+    from shapely.geometry import Polygon
+    box = [(-big, -big), (big, -big), (big, big), (-big, big)]
+    val = [c + bx * x + by * y for x, y in box]
+    out = []
+    for i in range(4):
+        (x0, y0), (x1, y1), v0, v1 = box[i], box[(i + 1) % 4], val[i], val[(i + 1) % 4]
+        if v0 < 0:
+            out.append((x0, y0))
+        if (v0 < 0) != (v1 < 0):
+            k = v0 / (v0 - v1)
+            out.append((x0 + k * (x1 - x0), y0 + k * (y1 - y0)))
+    return Polygon(out) if len(out) >= 3 else Polygon()
+
+
+def lathe(p, segments=128):
+    """A hidden object to cut away: all that lies farther from corner p's diagonal than PROFILE, under the top RIM."""
+    import bpy
+    import bmesh
+    d = vec(*p) / math.sqrt(3)
+    e1 = np.cross(d, vec(1, 0, 0) if abs(d[0]) < 0.9 else vec(0, 1, 0))
+    e1 /= np.linalg.norm(e1)
+    e2 = np.cross(d, e1)
+    ring = [(h, r) for h, r in PROFILE] + [(PROFILE[-1][0], 2.5), (PROFILE[0][0], 2.5)]
+    bm = bmesh.new()
+    vs = [[bm.verts.new(to_blender(h * d + r * (math.cos(w) * e1 + math.sin(w) * e2))) for h, r in ring]
+          for w in np.linspace(0, 2 * math.pi, segments, endpoint=False)]
+    for k in range(segments):
+        for j in range(len(ring)):
+            bm.faces.new([vs[k][j], vs[k][j - 1], vs[k - 1][j - 1], vs[k - 1][j]])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    mesh = bpy.data.meshes.new(f"lathe-{cname(p)}")
+    bm.to_mesh(mesh)
+    bm.free()
+    bm = bmesh.new()                                           # under the top: inside the 3 faces, RIM below them
+    for c in np.array(np.meshgrid(*[(-3 * s, (1 - RIM) * s) for s in p])).reshape(3, -1).T:
+        bm.verts.new(to_blender(c))
+    bmesh.ops.convex_hull(bm, input=bm.verts)
+    under = bpy.data.meshes.new(f"under-{cname(p)}")
+    bm.to_mesh(under)
+    bm.free()
+    obs = [bpy.data.objects.new(m.name, m) for m in (mesh, under)]
+    for o in obs:
+        bpy.context.collection.objects.link(o)
+        o.hide_render = True
+    m = obs[0].modifiers.new("under", "BOOLEAN")
+    m.operation, m.solver, m.object = "INTERSECT", "EXACT", obs[1]
+    dg = bpy.context.evaluated_depsgraph_get()
+    cut = bpy.data.meshes.new_from_object(obs[0].evaluated_get(dg))
+    for o in obs:
+        bpy.data.objects.remove(o)
+    o = bpy.data.objects.new(f"lathe-{cname(p)}", cut)
+    bpy.context.collection.objects.link(o)
+    o.hide_render = True
+    return o
+
+
+def cut_away(o, cutter):
+    """Takes `cutter` away from the mesh of `o`, for good."""
+    import bpy
+    m = o.modifiers.new("cut", "BOOLEAN")
+    m.operation, m.solver, m.object = "DIFFERENCE", "EXACT", cutter
+    dg = bpy.context.evaluated_depsgraph_get()
+    mesh = bpy.data.meshes.new_from_object(o.evaluated_get(dg))
+    o.modifiers.remove(m)
+    old, o.data = o.data, mesh
+    bpy.data.meshes.remove(old)
 
 
 def solid(name, faces, deep, middle, star=False, weights=(1.0, 0.4)):
@@ -340,6 +429,9 @@ def block(p, state, grey, mat):
     faces = block_faces(p)
     o = solid(f"block-{cname(p)}", faces, INNER, vec(*p) * 0.6)
     o.modifiers.remove(o.modifiers["flat"])
+    build.lathes[p] = lathe(p)
+    m = o.modifiers.new("round inside", "BOOLEAN")             # round about the diagonal below the top: it twists
+    m.operation, m.solver, m.object = "DIFFERENCE", "EXACT", build.lathes[p]   # past the stars
     cutters = []
     for f in faces_of(p):                                      # a thin wedge through the centre for each leaf
         g = rot(p, f)
@@ -426,6 +518,57 @@ def block(p, state, grey, mat):
         build.pieces[q] = ob
     bm.free()
     assert len(parts) == 4, (cname(p), sorted(parts))
+    fins(p)
+
+
+def fins(p):
+    """A thin plate in each hairline of corner p, on the corner's side of the gap, a little below the surface and in
+    the corner's colour on that face: no view through the gap to the background when the pieces around it have moved
+    away. In a turn the leaf slides past it, along the plane of the turn."""
+    import bpy
+    import bmesh
+    from shapely.geometry import Polygon
+    from shapely.ops import unary_union
+    corner = build.pieces[("corner", p)]
+    model = lambda co: vec(co[0], co[2], -co[1])  # noqa: E731
+    for f in faces_of(p):
+        g = rot(p, f)
+        t = vec(*next(h for h in faces_of(p) if h not in (f, g)))
+        FG = vec(*f) + vec(*g)
+        wall = t - (0.2 + GAP) * FG                            # the corner's side of the hairline
+        wall /= np.linalg.norm(wall)
+        e1 = (vec(*f) - vec(*g)) / math.sqrt(2)
+        mid = t - 0.2 * FG
+        e2 = np.cross(mid / np.linalg.norm(mid), e1)
+        flat = []
+        for poly in corner.data.polygons:
+            if abs(model(poly.normal) @ wall) > 0.9999 and abs(model(poly.center) @ wall) < 1e-4:
+                xs = [model(corner.data.vertices[i].co) for i in poly.vertices]
+                xs = [x - GAP * (FG @ x) * t for x in xs]       # onto the plane of the turn
+                flat.append(Polygon([(x @ e1, x @ e2) for x in xs]).buffer(0))
+        if not flat:
+            continue
+        whole = unary_union(flat).buffer(-0.01)
+        colour = {h: corner.data.materials[[AXIS[x] for x, _ in OUTLINES[("corner", p)]].index(h)] for h in (f, g)}
+        parts = [(h, region) for h, side in ((f, -1), (g, 1))  # the hairline runs over 2 faces: each half in the
+                 for region in polygons(whole.intersection(halfplane(0, side, 0)))]   # colour of its face
+        for k, (h, region) in enumerate(parts):
+            pts = [x * e1 + y * e2 for x, y in region.exterior.coords[:-1]]
+            bm = bmesh.new()
+            a, b = [[bm.verts.new(to_blender(v + (s - 0.2) * (FG @ v) * t)) for v in pts]
+                    for s in (0.2 + 0.3 * GAP, 0.2 + 0.7 * GAP)]
+            bm.faces.new(a)
+            bm.faces.new(b[::-1])
+            for j in range(len(pts)):
+                bm.faces.new([a[j - 1], b[j - 1], b[j], a[j]])
+            bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+            mesh = bpy.data.meshes.new(f"fin-{cname(p)}-{FACE[f]}-{k}")
+            bm.to_mesh(mesh)
+            bm.free()
+            mesh.materials.append(colour[h])
+            o = bpy.data.objects.new(mesh.name, mesh)
+            bpy.context.collection.objects.link(o)
+            o.parent = corner
 
 
 def build(state=START, grey=()):
@@ -441,7 +584,7 @@ def build(state=START, grey=()):
             cache[c] = material(f"plastic {len(cache)}", c, 0.5 if c == GREY else ROUGH, 0 if c == GREY else COAT)
         return cache[c]
     dark = material("inside", DARK, 0.6, 0)
-    build.pieces = {}
+    build.pieces, build.lathes = {}, {}
     for q, faces in OUTLINES.items():
         if q[0] != "star":
             continue
@@ -457,7 +600,7 @@ def build(state=START, grey=()):
         top = SKIRT_TOP
         corner_obj = build.pieces[("corner", p)]
         i = [AXIS[f] for f, _ in OUTLINES[("corner", p)]].index(n)
-        for k, pts in enumerate(parts):
+        for k, (q, pts) in enumerate(parts):
             bm = bmesh.new()
             up = [bm.verts.new(to_blender(v * top)) for v in pts]
             down = [bm.verts.new(to_blender(v * INNER)) for v in pts]
@@ -472,10 +615,14 @@ def build(state=START, grey=()):
             mesh.materials.append(corner_obj.data.materials[i])
             o = bpy.data.objects.new(mesh.name, mesh)
             bpy.context.collection.objects.link(o)
-            o.parent = corner_obj                              # it twists and turns with its corner
+            cut_away(o, build.lathes[p])
+            o.parent = build.pieces[q]                         # it twists and turns with its corner or leaf
     bpy.ops.mesh.primitive_uv_sphere_add(segments=64, ring_count=32, radius=SKIRT_TOP - 0.02)   # the dark inside,
     #   just under the skirts: seen through the gaps, never through to the other side
     bpy.context.object.data.materials.append(dark)
+    for o in build.lathes.values():
+        bpy.data.objects.remove(o)
+    build.lathes = {}
     pose(60)
     return build.pieces
 

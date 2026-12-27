@@ -2,6 +2,7 @@
 
     python3 clip.py OUT.mp4 FRAMES_DIR 480 16              # picture width (the height is 9/16 of it), samples
     python3 clip.py OUT.mp4 FRAMES_DIR 480 16 --stills     # only 7 single pictures: start, twist, the turn, the end
+    python3 clip.py x FRAMES_DIR 1280 32 --close           # only 4 close-ups of the twist, to see the gaps
     CUBE_GPU=1 python3 clip.py ...                         # with the NVIDIA card
 
 Same hold and move as tools/polaris-cube/review/15-right-down.jpg: yellow star in front, orange on top. The camera
@@ -50,47 +51,9 @@ def timeline():
     return out
 
 
-def split_skirts():
-    """real3d.py's skirts (hidden below the star plates) belong to their corner. In a turn the cut goes between a corner
-    and a leaf, and the skirt under that leaf would stay on the wrong side and pass through other pieces. So each skirt
-    is cut at the planes of its corner's leaves, and the part beyond a plane goes with that leaf. Call it after build()."""
-    import bmesh
-    import numpy as np
-    for p in P.CORNERS:
-        home = P.build.pieces[("corner", p)]
-        for o in list(home.children):
-            for f in P.faces_of(p):
-                g = P.rot(p, f)
-                t = next(h for h in P.faces_of(p) if h not in (f, g))
-                n = P.to_blender(np.array(t, float) - 0.2 * (np.array(f, float) + np.array(g, float)))
-                halves = []
-                for beyond in (True, False):
-                    bm = bmesh.new()
-                    bm.from_mesh(o.data)
-                    bmesh.ops.triangulate(bm, faces=bm.faces)
-                    cut = bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], dist=1e-7, plane_co=(0, 0, 0),
-                                                 plane_no=n, clear_outer=beyond, clear_inner=not beyond)["geom_cut"]
-                    bmesh.ops.holes_fill(bm, edges=[e for e in cut if isinstance(e, bmesh.types.BMEdge) and e.is_boundary])
-                    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
-                    halves.append(bm)
-                under, rest = halves
-                if len(under.faces) and max(abs(v.co @ v.co.__class__(n)) for v in under.verts) > 1e-4:
-                    mesh = o.data.copy()
-                    under.to_mesh(mesh)
-                    new = bpy.data.objects.new(f"{o.name}-under-{P.FACE[f]}", mesh)
-                    bpy.context.collection.objects.link(new)
-                    new.parent = P.build.pieces[("leaf", p, f)]
-                    rest.to_mesh(o.data)
-                    if not len(rest.faces):
-                        bpy.data.objects.remove(o)
-                        break
-                under.free(), rest.free()
-
-
 def scene(width, samples):
     """Builds the puzzle once. real3d.py's own render() sets the camera and the light, with one tiny picture."""
     P.build()
-    split_skirts()
     P.pose(twist=0)
     with tempfile.TemporaryDirectory() as d:
         P.render(os.path.join(d, "x.png"), yaw=VIEW[0], pitch=VIEW[1], px=16, samples=1, scale=WIDE)
@@ -110,10 +73,17 @@ def draw(path, twist, turn):
 
 
 def main():
+    global WIDE, SHIFT
     out, frames, width, samples = sys.argv[1], sys.argv[2], int(sys.argv[3]), int(sys.argv[4])
     os.makedirs(frames, exist_ok=True)
     P.check()
+    if "--close" in sys.argv:
+        WIDE, SHIFT = 2.6, 0
     scene(width, samples)
+    if "--close" in sys.argv:
+        for twist in (15, 30, 45, 60):
+            draw(os.path.join(frames, f"close-{twist}.png"), twist, 0)
+        return
     if "--stills" in sys.argv:
         for name, twist, turn in (("1-solved", 0, 0), ("2-twist-30", 30, 0), ("3-turning-position", 60, 0), ("4-turn-40", 60, 40),
                                   ("5-turn-60", 60, 60), ("6-turn-80", 60, 80), ("7-turn-120", 60, 120)):

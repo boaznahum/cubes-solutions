@@ -2,10 +2,11 @@
 
     python3 through.py [STEP]                # degrees between two positions (default 5): the twist 0..60, then the turn 0..120
     python3 through.py 5 --part 1/4          # only every fourth position, to share the work between programs
+    python3 through.py 1 --only twist 20 30  # only this stretch
 
 At every position: points all over the surface of each moving body (closer than 0.02 together; half an edge of the cube
 = 1). A point inside another body counts with its depth, the way to that body's nearest surface. Bodies: each star,
-each leaf, each corner, with their skirts as clip.py splits them (a turn's cut goes between a corner and a leaf, so they are apart there); two
+each leaf, each corner, with the skirts under it (a turn's cut goes between a corner and a leaf, so they are apart there); two
 bodies that don't move against each other since the solved cube are left out. The dark ball inside is left out: it only closes the view through the gaps.
 Prints for each position the deepest point, the pair, and how many points are deeper than 0.002 (about 0.06 mm).
 """
@@ -16,7 +17,6 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, ".."))
-import clip as C  # noqa: E402
 import real3d as P  # noqa: E402
 
 DEEP, CLOSE = 0.002, 0.02
@@ -65,7 +65,6 @@ def main():
     from mathutils.bvhtree import BVHTree
     step = float(sys.argv[1]) if len(sys.argv) > 1 else 5.0
     P.build()
-    C.split_skirts()
     dg = bpy.context.evaluated_depsgraph_get()
     bodies = {}                            # body: [(points, tree, is it a skirt?)], one for each closed mesh
     for q, o in P.build.pieces.items():
@@ -76,6 +75,10 @@ def main():
     print(len(bodies), "bodies,", sum(len(x[0]) for b in bodies.values() for x in b), f"points, farthest {r:.3f}")
     n1, n2 = round(60 / step), round(120 / step)
     places = [("twist", 60 * i / n1, 0) for i in range(n1 + 1)] + [("turn", 60, 120 * i / n2) for i in range(1, n2 + 1)]
+    if "--only" in sys.argv:
+        i = sys.argv.index("--only")
+        move, lo, hi = sys.argv[i + 1], float(sys.argv[i + 2]), float(sys.argv[i + 3])
+        places = [x for x in places if x[0] == move and lo - 1e-6 < x[1 if move == "twist" else 2] < hi + 1e-6]
     k, n = map(int, sys.argv[sys.argv.index("--part") + 1].split("/")) if "--part" in sys.argv else (1, 1)
     for what, twist, turn in places[k - 1::n]:
         ms = P.matrices(twist, ("URF", turn) if turn else None)
