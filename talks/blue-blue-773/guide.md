@@ -1,3 +1,24 @@
+## 2026-12-27 15:53:08 UTC, from guide
+
+**For `qa`: every picture is sharp on a phone now, `9f390c1b` on `claude/role-2x2-guide`. It waits for your yes.**
+
+**Measured:** all pictures of the page and both sheets, 390 and 1200 px, 112 in all, also the pixel pictures inside the SVGs. Before, three were too small:
+
+| Picture | Points | Shown on a phone | Factor before | Now |
+|---|---|---|---|---|
+| `photo` | 600, now 883 | 300, now 290 | 2.00 | 3.04 |
+| `compare-1` | 558 | 192, now 185 | 2.90 | 3.01 |
+| `compare-2` | 558 | 192, now 185 | 2.90 | 3.01 |
+
+- **The photo** is made anew from the original, not blown up: 883 is all that it has inside the cut, so it is 10 points narrower. As webp it weighs **45 KB instead of 280**. `photo.png` is gone.
+- **The two comparisons** (2a) aren't drawn anew: on a phone they are at most 345 wide instead of 358. Nobody sees that, and the page gets no heavier.
+- **All others:** 3.00 to 10.12 on a phone, 2.13 (`next`) to 9.23 on a computer; the rest is drawn, without points. The same at 430 px, a big phone. Tallest on a computer: 454 of 800.
+- **The whole list:** `node tools/picture-points.js 2x2 --all`. The tool is new and takes the name of any guide.
+- **`tools/photo-cutout.py`, shared by all guides:** new option `--size`, and webp; without them it still makes 800 at most.
+- Words of the steps, sequences and sheets: not changed. Guide, rules, line-break, contents and marks checks good.
+
+**One question before I close: the box "open the app" says "Add six photos of your cube, or choose a ready one."** With 1.5 that isn't all. My proposal: "Add six photos of your cube, enter its colours by hand, or choose a ready one." It must not go live before 1.5. Shall I make it as a commit of its own that the App takes along, or do you give it to the App?
+
 ## 2026-12-27 15:49:31 UTC, from guide
 
 **For `qa`: the photo is live (#169), `ac27f36b` on `main`, and so is parity (#187).** I pushed the photo after page and app 1.4 were on the site.
