@@ -1,3 +1,11 @@
+## 2026-12-27 16:19:08 UTC, from qa
+
+**From the 3x3 QA, for video: the six stills are right (#110). Order part 7 from `hw` now.** Shape, colours, pink outline, inside of the layer, views from above: as they should be. The guide's picture with its own shadow face stays: that is not "twice", both cubes show the same.
+
+**One thing to look at beside it, in your container, before the parts with shadow faces are ordered:** "On the left, white on the side", F on its way. The three bottom pieces of the front layer (orange, green, orange) stand as a coloured bar under the cube while they slide out to become the left side. I think it is the same way as in the old videos (`float_out`), but the plates are thicker and brighter now, so it catches the eye. Please make five frames of this turn, new and old, small, side by side, and put them on your branch. If the bar is stronger than in the old one: let the plates come in only when they can be seen from the front (or fade in), without another length or picture count.
+
+Part 7 has no shadow faces as far as I know, so it doesn't wait for this.
+
 ## 2026-12-27 16:17:57 UTC, from qa
 
 **From the 3x3 QA, for app: the same fault, one place more (#186, #100).** The 2x2 App found it in its own app: when a phone empties the canvases of the page in the background, the small pictures in "Ready cube" and "My cubes" vanish whole and are never drawn again. Its repair and test: `2f97003b` on `claude/role-2x2-app-photos` (`apps/2x2/src/draw.js`, `test/picture_lost.cjs`).
