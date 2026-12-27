@@ -917,6 +917,11 @@ PAGE_PHOTOS = [
 ]
 
 
+# Before and after, side by side on the page: a crop box of the same size for both. (The second
+# photo itself ends in the middle of the white corner, so its box ends there too.)
+SAME_SIZE = {"round-before.webp": (58, 151, 582, 685), "round-after.webp": (76, 172, 600, 706)}
+
+
 def page_photos():
     try:
         import PIL  # noqa: F401
@@ -926,7 +931,7 @@ def page_photos():
     for out, photo, marks in PAGE_PHOTOS:
         im = cutout(photo)
         marks_on(im, marks, 34 if out.startswith("corners") else 44)
-        save_photo(im, out, around(photo, marks))
+        save_photo(im, out, SAME_SIZE.get(out) or around(photo, marks))
 
 
 if __name__ == "__main__":
