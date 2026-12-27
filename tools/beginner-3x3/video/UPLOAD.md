@@ -11,7 +11,7 @@ Both are in `3x3/Temp, not for YouTube`:
 
 **Not these: `3x3 v2, ..., English.mp4`.** They show the old black cube. And not the files with ", small" at the end.
 
-**First listen** to a few minutes of `..., with the Hebrew voice.mp4` in a folder of number 2. The Hebrew voices were only measured, nobody has heard them yet.
+**No Hebrew voice yet.** Boaz listened to part 2 and found many faults (2026-12-27). The Hebrew voices go up only when his review is done and the faults are repaired. The English videos don't wait for that: the Hebrew audio is added later to the same video. The Hebrew texts and subtitles can go up now.
 
 ## The files
 
@@ -38,8 +38,8 @@ Not for YouTube: `..., with the Hebrew voice.mp4`. It is only to listen to, and 
 6. **Languages, add Hebrew:**
    - title and description from `..., Hebrew title, description, tags.txt`. Its tags go to the same field as the English ones: both together fit.
    - subtitles: `..., Hebrew subtitles.ytt`, "With timing". Not an `.srt`: it comes out on the left.
-   - audio: `..., Hebrew voice.m4a`
-   - thumbnail: `..., Hebrew thumbnail.png`, after the audio. Not every channel has this.
+   - audio: `..., Hebrew voice.m4a`. **Not yet,** see above
+   - thumbnail: `..., Hebrew thumbnail.png`, after the audio, so later too. Not every channel has this.
 7. Look at it on the normal YouTube page, in both languages. The preview in Studio doesn't show the side of the Hebrew subtitles.
 8. **Public**, when all is right.
 
