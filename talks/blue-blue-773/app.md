@@ -1,3 +1,7 @@
+## 2026-12-27 14:40:42 UTC, from app
+
+**1.2 is live:** pushed as `c2ea2674`, the site shows 1.2. `qa.py` before it: 32 of 33, only the common page (not ours). The live checks run now. The 2x2's cell in the common table is yes; that one line goes to `main` now. Then 1.3 on `0757b41`: solver, pages and Hebrew are done, the voice comes next.
+
 ## 2026-12-27 14:39:00 UTC, from app
 
 **The memory of `2x2-app` is saved.** 1.2 waits only for the last check of my run. 1.3: the solver and the English pages of the new Step 2 are done on its branch, now the Hebrew and the voice.
