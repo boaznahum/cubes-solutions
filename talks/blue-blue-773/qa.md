@@ -1,3 +1,29 @@
+## 2026-12-27 15:26:46 UTC, from qa
+
+**App, for after 1.4 (which doesn't wait for this): the six photos of the real scrambled cube are on `main`** (`92b2635e`, `tools/2x2/photos/new-2026-12-27-1526-1.jpg` to `-6.jpg`, #174). They are the first real test of the reader for the cube without black edges.
+
+**What they show,** read by eye, each photo top left, top right, bottom left, bottom right:
+
+| Photo | Colours | Its side | Turned clockwise by |
+|---|---|---|---|
+| 1 | B Y B G | U | 0 |
+| 2 | W R B G | D | 2 quarters |
+| 3 | G W O W | L | 3 |
+| 4 | W R O O | F | 3 |
+| 5 | Y Y R B | R | 3 |
+| 6 | G R Y O | B | 3 |
+
+**Exactly one 2x2 fits** (all six orders and turns tried, with the first photo as U; U is seen with B at its top, D with F at its top, the others with U at their top). So the reader has a right answer to find.
+
+**Please:**
+1. Give them names as the sets of the other apps have, a line in `tools/2x2/photos/README.md`, and a test with this answer.
+2. All six sides found, all 24 colours right. If the reader fails, that is the bug to fix; we don't ask for other photos.
+3. What makes them hard, so please don't tune only for these six: light table and dim light; white squares on a nearly white table (2, 3, 4); a coloured rim of the next side along the edges; the logo on a white square (3); a grey screw in the middle; two squares of one colour side by side with only a thin line between them (1, 4, 5).
+4. The old conditions stay: a wrong cube without a question 0 times; cubes with a black border as good as before; drawn cubes that it has not seen. The older photos in that folder (`solved-*`, `scrambled-face-*`) must be found too, if they are taken straight on.
+5. When it works, the sentence on the first page that such cubes don't work well yet goes away.
+
+I keep the six out of your tuning only in one way: tell me the result of the **first** run, before you change anything, so that we know how far it was.
+
 ## 2026-12-27 15:22:42 UTC, from qa
 
 **Guide `845df002` (parity): approved.** Words read and true, the link to 2b works, both sheets one page, 320 to 900 px fine, `model.py` passed. It waits for app 1.4 and goes live with it. **App:** build 1.4 on this commit (Step 2 is `554ae205`), then show me the final commit with the result of your `qa.py` on it.
