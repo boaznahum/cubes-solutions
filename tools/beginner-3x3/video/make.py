@@ -47,6 +47,12 @@ CROSS = ("z2 F2", ("white", "blue"), "step1")     # the cross done but for white
 PICTURES = {                               # the guide's pictures: (turns from solved, the edge or corner, what is in colour)
     "bottom-1": CROSS, "bottom-2": ("z2 " + M.inverse(M.CROSS_DOWN_FRONT), *CROSS[1:]),
     "middle-1": ("z2 F2 F'", *CROSS[1:]), "middle-2": ("z2 F2 F", *CROSS[1:]),
+    **{name: ("z2 " + M.inverse(turns), *CROSS[1:]) for name, turns in {       # the guide's cross since 2026-12-25, by its picture names
+        "cross-side-1": M.CROSS_RIGHT_SIDE, "cross-side-2": M.CROSS_LEFT_SIDE,
+        "cross-front-1": M.CROSS_RIGHT_FRONT, "cross-front-2": M.CROSS_LEFT_FRONT,
+        "cross-back-1": M.CROSS_BACK_RIGHT_BACK, "cross-back-2": M.CROSS_BACK_RIGHT_SIDE,
+        "cross-bottom-1": M.CROSS_BOTTOM_DOWN, "cross-bottom-2": M.CROSS_BOTTOM_FRONT,
+        "cross-top-1": f"U {M.CROSS_OUT} U' {M.CROSS_RIGHT_FRONT}", "cross-top-2": M.CROSS_FLIPPED}.items()},
     **{name: ("z2 " + turns, ("white", "blue", "orange"), "step2") for name, turns in {
         "corners-1": M.inverse(M.CORNER_WHITE_FRONT), "corners-2": M.inverse(M.CORNER_WHITE_RIGHT),
         "corners-other-1": M.inverse(M.CORNER_WHITE_DOWN + " " + M.CORNER_WHITE_RIGHT),
@@ -275,12 +281,15 @@ def render(sc, move, part):
     return im.resize((OW, OH), Image.LANCZOS).tobytes()
 
 
+SOLVE = ["solve.txt"]                     # the solve of this script; the command "solve FILE" takes another one
+
+
 def solve_line(step):
-    for ln in open(os.path.join(HERE, "solve.txt"), encoding="utf-8"):
+    for ln in open(os.path.join(HERE, SOLVE[0]), encoding="utf-8"):
         name, _, rest = ln.strip().partition(" ")
         if name == step:
             return rest
-    sys.exit(f"solve.txt has no line {step!r}")
+    sys.exit(f"{SOLVE[0]} has no line {step!r}")
 
 
 def start(what):
@@ -454,6 +463,7 @@ def play(script, emit=None, voiced=True, half=False, lengths=None):
     sc = {"title": "", "text": "", "card": "", "colour": "all", "state": M.SOLVED, "moves": [], "at": 0, "new": (),
           "place": ONE, "goal": None}
     speed, secs, quiet, speaker, said, log, last = 0.6, 0.0, 0.0, None, [], [], [None]
+    SOLVE[0] = "solve.txt"
     put = emit
     if put:
         def emit(pic, n):
@@ -473,6 +483,8 @@ def play(script, emit=None, voiced=True, half=False, lengths=None):
         cmd, _, arg = line.partition(" ")
         if cmd == "voice":
             speaker = arg
+        elif cmd == "solve":
+            SOLVE[0] = arg
         elif cmd == "title":
             secs = finish()
             sc["title"] = arg

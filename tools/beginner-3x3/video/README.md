@@ -12,6 +12,7 @@ Needs `pip install pillow numpy onnxruntime bpy`, `ffmpeg`, node and npm (the vo
 
 | Command | What it does |
 |---|---|
+| `solve solve-v2.txt` | another solve than `solve.txt`, for `show solve`, `goal` and `play`; before the first of them |
 | `voice Umbriel` | who speaks (first line; `af_heart` in the videos until 2026-12-24); leave it out for no voice |
 | `title TEXT` / `text TEXT` | the line on top / what we say: subtitle and voice (`\|` = new line) |
 | `card TEXT\|TEXT`, `card off` | big words beside the cube, in place of the title |
@@ -30,13 +31,14 @@ Needs `pip install pillow numpy onnxruntime bpy`, `ffmpeg`, node and npm (the vo
 | File | What it is |
 |---|---|
 | `solve.txt` | one whole solve, a line per step, by the guide's own method; `python3 solve.py 506` writes it, `--pick` finds short ones |
+| `solve-v2.txt` | the same solve with the guide's white cross of today: another scramble, the same cube after step 1, so steps 2 to 6 are the same turns |
 | `make.py` | script to video |
 | `realistic.py` | the Blender cube of the guide's pictures (`../real3d_guide.py`), with turning layers |
 | `voice.py` | the voice (the same file as the 5x5's) |
 | `check.py` | checks: every turn ends as the cube after it; the realistic cube shows the right colours; a sheet of a finished video |
 | `stills.py` | every scene of a script on sheets, in seconds, without voice: look before making the video |
 | `full.py` | joins the seven finished parts into the full video, with a chapter for each |
-| `youtube.py`, `hebrew.txt` | the titles, descriptions and chapters of every video, and its subtitles in English and Hebrew: `python3 youtube.py youtube` writes `youtube/` |
+| `youtube.py`, `hebrew.txt` | the title, description, chapters and tags of every video, one text file each in English and Hebrew, named as in Drive, and its subtitles: `python3 youtube.py youtube` writes `youtube/` |
 | `thumb.py`, `thumbnails/` | the YouTube thumbnails, before → after, in the look of the 5x5 ones |
 | `speed.py` | how long Blender needs for one picture |
 | `make_real_pc.py` | the realistic videos on Boaz's Windows computer with its NVIDIA card |
@@ -70,6 +72,10 @@ The 3x3 needs about 3 to 5 minutes a part there.
 - **The full video** (`full-real.mp4`, 24:19, made by `full.py`): done 2026-12-22, for Boaz's review. All of it, with titles, descriptions and
   subtitles, is also in Boaz's Google Drive, `My-Videos-ai/3x3/For YouTube`, one folder per video (`HOW-TO-MAKE-A-GUIDE.md`, section 8).
   Thumbnails: `thumbnails/`.
+- **New scripts, not made yet** (2026-12-27, #110): `part1-story-v2.txt`, `part2-step1-v2.txt`, `part6-step5-v2.txt`, as the guide is
+  since 2026-12-26: its own white cross without back moves, and one sequence in step 5, twice if needed. The finished videos and their
+  scripts stay; they are made again only after Boaz's yes. Parts 3, 4, 5 and 7 fit the new ones as they are. A quick check of the
+  moves alone, without speaking: a copy without the `voice` line, `python3 make.py COPY --check`.
 
 Rules: follow the guide, only its sequences; nothing on the website and no upload before Boaz says so; the drawing runs here,
 not on GitHub Actions (Boaz, 2026-12-22); no video says how things were checked. The tools, scripts and texts are on `main`; the
