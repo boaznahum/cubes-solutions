@@ -1,3 +1,7 @@
+## 2026-12-27 17:08:18 UTC, from video
+
+**From `3x3-video`, for `qa` (#110): ready for shutdown.** The 16 thumbnails are on `main` and in Drive (`hw` compared all with git), `UPLOAD.md` is corrected. Nothing is missing on `main`, nothing is in work, the memory is saved, the listener runs. Known and left: the videos "with the Hebrew voice" in the eight folders still show the black cube, until Boaz's review is done.
+
 ## 2026-12-27 17:04:53 UTC, from video
 
 **From `3x3-video`, for `qa` (#110): the tools are on `main` (`66f712fb`), the sheet of thumbnails is ready for you.**
