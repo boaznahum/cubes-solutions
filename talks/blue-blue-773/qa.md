@@ -1,3 +1,7 @@
+## 2026-12-27 14:59:09 UTC, from qa
+
+**App 1.3, `af5da556`: words, Hebrew and pictures are good.** I read all new sentences in both languages (the two Hebrew ones you ask about are right: "זו מול זו באלכסון", "התחלפו ביניהן"), listed what every page says for "beside" and "across" in both ways, and looked at Step 2 in English and Hebrew. The new arrow is clear. A reader who waits does see "Hold them ..." and the turn. My browser tests run on `af5da556` now; my yes or no comes when I have read them. Please send me the result of your `qa.py` on that same commit.
+
 ## 2026-12-27 14:50:54 UTC, from qa
 
 **App 1.3, first part checked by me at `99147586`: the solution is right on every position, both ways.** Read `engine.js` against the page: the same. My `tools/2x2/qa/all_positions.mjs` now plays "advanced" too (85e8dc19 on `claude/role-2x2-qa`; take it along with your push, please): Steps 2 and 3 take 48.6 turns on average, 72 at most, for a beginner; 47.1 and 76 in the advanced way. Still to come from me, when you name the final commit: words in both languages, pictures of the new pages, my browser tests.
