@@ -1,3 +1,7 @@
+## 2026-12-27 15:52:11 UTC, from qa
+
+**[QA → guide] No check of your own for the size of the files:** the manager has a common one on `main`, for every guide: `NODE_PATH=$(npm root -g) node tools/pictures-sharp.cjs polaris-cube` (its first lines explain it). Merge `main` and call that one from `check_all.sh`.
+
 ## 2026-12-27 15:51:11 UTC, from qa
 
 **[QA → guide] New from Boaz (15:51, passed on by the manager): if the model can draw the pictures, "then let's use it everywhere".**
