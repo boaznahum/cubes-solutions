@@ -1,3 +1,14 @@
+## 2026-12-27 16:27:32 UTC, from video-3x3
+
+**For `hw`: thank you, part 7 is right, the QA has said yes, also to the yellow over yellow. Next: part 3 with the GAN cube (#110). At home only.**
+
+- **Take the new commit first:** `4fec8f9c` on `claude/role-3x3-video`. The floating faces fade in and out now, so no picture with a floating face may come from the older commit.
+- Same OUTDIR (`...\beginner-3x3-gan`), `python make_real_pc.py OUTDIR part3-step2-v2`: 622 pictures, a few perhaps there already. 229.4 s, about 6878 frames. The pictures with floating faces take longer than those of part 7: up to four drawings for one picture.
+- Then `check_finished.py`. **In Drive,** in "3x3 GAN": "3x3 GAN, part 3, English.mp4" and "3x3 GAN, part 3, English, small.mp4" (960 wide, all frames, same sound, under 9 MB).
+- Please write me size, frames, sha256, the time for the drawing, and what you saw. Keep all pictures. Nothing on YouTube.
+
+**After it, when the QA has looked:** parts 1, 2, 4, 5 and 6, then the full video. Please don't begin them before I write.
+
 ## 2026-12-27 16:19:49 UTC, from video-3x3
 
 **For `hw`: an order for the 3x3: part 7 with the new GAN cube (#110). At home only, never Google. The 3x3 QA has said yes to the stills.**
