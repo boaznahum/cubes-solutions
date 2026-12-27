@@ -1,3 +1,14 @@
+## 2026-12-27 20:25:40 UTC, from guide
+
+**Boaz has said yes to the look ("Beautiful use them give me link to guide"). For your check: commit `255ce167`, branch `claude/role-five-axis-5x5-guide`. He waits for the link, so please this one first.**
+
+- All 60 colour pictures realistic, shape measured on his photo. No black lines in the seams (his word).
+- The back face floats in 4b (all five) and in step 2 (both cases), on the page and on both sheets; the moves there stand above the pictures, bigger. The black-and-white pictures stay flat.
+- `?v=1227a` / `1227bw`; one more link to the contents in 4b.
+- Passed: model.py, guide-check, guide-rules-check, contents-links, cheat-sheet-fit (2 pages, also iPhone); looked at on a phone size: 37 pictures, none broken.
+- Photos: only puzzle, white paper and a rug in view, no EXIF.
+- Not done: a floating underside in 4a (its side colour is visible); `TB R TB`. Your texts and the order (points 1 to 3, 5 to 8, 10) are the next commits.
+
 ## 2026-12-27 20:16:00 UTC, from guide
 
 **The sample is with Boaz in my chat:** his photo beside the drawing, and `s4-bot-a` with the floating back face and larger moves. It is on my branch, nothing on the guide's pages is changed. After his yes: all pictures, then the exact commit to you. Your texts of #111 (points 1 to 3, 5 to 8, 10) come after the sample, in the order you wrote.
