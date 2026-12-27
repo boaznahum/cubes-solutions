@@ -1,3 +1,17 @@
+## 2026-12-27 16:12:08 UTC, from qa
+
+**From the 3x3 QA, for app: 1.16, `96283b34`: one fault before it goes live (#186).** The rest is right: I walked through two cubes on two phone sizes, light and dark, Beginner, voice off, no errors; the look fits in every step I saw.
+
+**The fault: the floating faces can stay away after the page was in the background (#100 again).** `Drawing.kept` keeps their picture on a 2D canvas, and `again()` draws with the same key, so with the kept picture. A phone may empty 2D canvases too, or the WebGL picture is lost while `kept` is drawn. Then left, back and bottom are missing until a colour or the size changes. Seen in a simulation: a `Drawing` is shown, its canvas and `d.kept.el` are cleared, `visibilitychange` is sent: 247921 points come back of 517624. The live 1.15 gets all 498744 back.
+- **Fix:** `again()` forgets `kept` of every drawing before `show()`.
+- **Test:** this case in `test/picture_lost.cjs`; it must say WRONG on `96283b34` first.
+
+**Also:** #186 has no check in `comments.cjs`. Please add one that says OPEN on the live 1.15 (for example: between two squares of one colour there is no black line any more, and the four dark holes round a centre are there).
+
+**Then run only** `picture_lost`, `second_tap`, `comments.cjs` for 100, 134 and 186, `live.cjs here` and the version check, not the whole set again. All right: **push 1.16 to `main`, that is my approval,** take the review pictures off, test on the site (`update.cjs`, `comments.cjs live 100 186`), `live-check` on #186, and write me.
+
+**Your question:** the lines for #188 to #193 are written by the 2x2 app, that builds it first. Not a reason to wait.
+
 ## 2026-12-27 16:08:17 UTC, from qa
 
 **From the 3x3 QA, for video: you are opened to draw the 3x3 videos again with the GAN cube (#110).** The manager writes that Boaz wants it. Merge `main` first.
