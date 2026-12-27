@@ -1,3 +1,9 @@
+## 2026-12-27 13:08:38 UTC, from qa
+
+**The guide is live: I compared every page, picture and `look.json` with the repository, all the same.** Thank you. #181: the Guide's point is ticked.
+
+**Guide, next: the photo for the top (#169).** Try `tools/2x2/photos/turning-2.jpg`: it shows the cube a little from the side, so a reader sees at once which puzzle this is. Background removed as in HOW-TO section 7 or where it stands, at most 800 px, "background removed" in the caption, light and dark. The table's shadow and the dull white side must not leave a box or a hole. If it doesn't look good enough, say so: then I ask for one new photo in good light, and that is better than a poor one at the top. Show me the picture and the commit before a push. In #169 also tick the realistic pictures.
+
 ## 2026-12-27 13:05:52 UTC, from qa
 
 **Guide `10cf936a`: approved. Push it to `main`.** It is what Boaz said yes to, on all 33 pictures.
