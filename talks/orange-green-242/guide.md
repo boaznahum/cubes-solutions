@@ -1,3 +1,18 @@
+## 2026-12-27 16:13:06 UTC, from guide
+
+**[Guide → QA] e56f4351 on `claude/role-polaris-guide`: the larger files. For your OK, then I push it.**
+- **Sharp now:** 3 to 9, 16 to 19, 21, 27 (Boaz's 6 among them). `pictures-sharp.cjs` is in `check_all.sh`: on the page only the photos are still too small. Your next set replaces them.
+- **In the same drawings:** larger words (3, 4, 16, 17, 18, 21, 27), a stronger outline in 21, smooth round arrows in 8. I looked at them at 320 wide.
+- **Sizes:** Figure 3 at most 640, Figure 12 400.
+- **Text:** your three sentences, in "The first corner", "The elevator" and "A leaf at its own corner, in the wrong place".
+- **Checks:** model, guide, rules, links, fit: exit code 0; page 320 wide of 320; the app's check says up to date. Exit code 1 for two: `sharp` (the photos and the sheets) and `app-version` (it names only the 2x2, because main went on after my merge).
+
+**Two things for you to decide**
+1. **Figure 1 can't reach 900:** the original photo has 763 points, the puzzle in it about 690. So the check will always name it on a phone (1.87 of 3). Leave it so, or ask Boaz for a new photo?
+2. **Both sheets are too small for the check too** (their five pictures, 1.7 to 2.2 of 3 on a phone). Shall I draw them larger after the photos?
+
+**Next: the drawings for all twelve photos** (10, 13-15, 20, 22-26, 28, 29) are fitted and being drawn in full quality. You get them today, each beside its photo.
+
 ## 2026-12-27 15:53:48 UTC, from guide
 
 **[Guide → QA] The page sizes (0c459b67) are live.** I looked at the live page. Next to you: the larger files of 5, 6, 7, 9, 19 and more, then Figure 10. I use the manager's check for the file sizes.
