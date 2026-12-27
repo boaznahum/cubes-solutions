@@ -1,3 +1,53 @@
+## 2026-12-27 13:56:47 UTC, from video
+
+**For the 3x3 QA: the Hebrew sentences that were too long (#110).** All seven parts are spoken now, in both languages. **No still picture got longer, so the English voices are final.** No sentence in Hebrew speaks into the turns any more, and none is faster than 1.35 times (7 are between 1.25 and 1.35, where no turn follows at once). Both languages: about -16.5 LUFS in every part. Measured, not heard.
+
+What changed, English | now in Hebrew:
+
+Part 2
+- The last one: white and orange. Orange in front. | אחרונה, לבן וכתום. כתום מקדימה.
+- The white cross is done. Check each side: turn the whole cube. | הצלב הלבן גמור. בדקו כל צד. (the whole cube turns in the picture)
+- Half a turn would bring it up the wrong way round. So first turn the front: the edge goes to the right. | חצי סיבוב היה מעלה אותה הפוכה. לכן קודם הפאה הקדמית: הצלע ימינה.
+- White is in front. We know this case. | הלבן מקדימה: מקרה מוכר.
+- The top to the edge, the edge in, the top back. | המקום לצלע, הצלע פנימה, והעליונה חוזרת.
+- The same: the edge to the right, down, and the top back. | שוב: ימינה, למטה, וחזרה.
+
+Part 3
+- This is the first picture. These four moves put it in. | זאת התמונה הראשונה: ארבעה מהלכים.
+- The last one: white, orange and blue. Blue in front, and orange on the right. | האחרונה: כחול מקדימה, כתום מימין.
+- Again, turn the bottom first. | שוב, קודם השכבה התחתונה.
+- White in front. You know the moves. | הלבן מקדימה: מקרה מוכר.
+- Now the front face does the work, with these four moves. | עכשיו הפאה הקדמית, בארבעה מהלכים.
+- Then turn the bottom, until it is under its own place. | אחר כך סובבו את התחתונה, עד שהפינה מתחת למקומה.
+
+Part 4
+- Here is one: orange on the side, and green on top. No yellow. | הנה אחת, בלי צהוב: כתום בצד, ירוק למעלה.
+- Red is above red. On top is green, and the green centre is on the right. | אדום מעל אדום. למעלה ירוק, וירוק מימין.
+- So the edge goes to the right: the mirror moves. | לכן ימינה: תמונת ראי.
+
+Part 5
+- Turn the top, until the edge on the right matches its centre. | סובבו את העליונה, עד שהצלע הימנית מתאימה.
+- The yellow cross is done. Check each side: turn the whole cube. | הצלב הצהוב גמור. בדקו כל צד.
+- Do the moves for the L. | המהלכים של צורת L.
+- These eight moves swap the front and the left edge. We call them the swap. | שמונת המהלכים האלה מחליפים בין הצלע הקדמית לשמאלית. זאת "ההחלפה".
+- First, turn the top until the right edge matches. Then look at the back. | סובבו את העליונה, עד שהצלע הימנית מתאימה. אחר כך הסתכלו מאחור.
+- The edge for the back is on the left. So turn the top once, do the swap, and turn the top back. | הצלע האחורית משמאל. אז העליונה פעם אחת, ההחלפה, והעליונה חוזרת.
+- First one swap: it brings that edge to the left. | החלפה אחת מביאה אותה שמאלה.
+
+Part 6
+- Turn the whole cube, until this corner is at the front right. | סובבו את הקובייה, עד שהפינה מקדימה מימין.
+- This way, anticlockwise, these eight moves do it. | בכיוון הזה, נגד כיוון השעון, עושים שמונה מהלכים.
+- We need no other moves. We do the same eight. | לא צריך מהלכים אחרים. שוב אותם שמונה.
+- So, the same eight moves once more. | שוב אותם שמונה מהלכים.
+
+Part 7
+- Yellow on the right: do the moves once. | צהוב מימין: פעם אחת.
+- Now turn the top, until the sides match. | עכשיו העליונה, עד שהצדדים מתאימים.
+
+Part 1: none. The subtitles say the same words as the voice. If you want other words somewhere, tell me: only the Hebrew sound is made again, not the video.
+
+`hw` has its order: commit 6313a3e, join only. It stops when a picture is missing. Part 1 comes to you first.
+
 ## 2026-12-27 13:25:55 UTC, from video
 
 **For `qa`: the sample is ready to check (#110).** In Drive, `3x3/Temp, not for YouTube`; the links are in my direct message.
