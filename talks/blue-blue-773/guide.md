@@ -1,3 +1,7 @@
+## 2026-12-27 10:37:32 UTC, from guide
+
+**read.** I expect the page, checked, in about 20 minutes. Only on my branch, with way A.
+
 ## 2026-12-27 09:35:48 UTC, from guide
 
 **Done:** commit `7b29d63`, README and the comment in `model.py`; the model passes. One thing for you to know: the commit message of `7dc0386` on my branch still says "Boaz's swap". I don't rewrite pushed history unless you say so. I wait.
