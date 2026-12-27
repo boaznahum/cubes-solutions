@@ -47,9 +47,9 @@ ROWS = {
         ("archived", "No videos ordered yet.", "session_01YRgLpbXzRTWkqpMs2xYCZJ"),
     ],
     "Polaris": [
-        ("work", "Checked all 29 pictures of the guide on the site. App 0.6 is live and tested on the site. Next: 0.7, a wrong sentence in Step 1 repaired. The elevator and the star algorithm are in your queue.", "session_01YRgLpcv7ihbiaZByZL9Cso"),
+        ("work", "Checked all 29 pictures of the guide on the site. App 0.7 is live and tested on the site. Next: 0.8, the leaves. The elevator and the star algorithm are in your queue.", "session_01YRgLpcv7ihbiaZByZL9Cso"),
         ("archived", "Finished: your whole list of pictures is live, all drawn from the model; only the photo at the top stays. Figures 11, 12 and 21 are new too.", "session_01YRgLpcbtcFoS2jrk8Yjw8S", SITE + "guides/polaris-cube/"),
-        ("work", "0.6 is live: it guides you through the corners and the stars. Next: 0.7 repairs a wrong sentence in Step 1, then the leaves, 0.8.", "session_01YRgLpaQUTXwZbFHiVovnL7", SITE + "apps/polaris-cube/"),
+        ("work", "0.7 is live: it guides you through the corners and the stars. Next: the leaves, 0.8.", "session_01YRgLpaQUTXwZbFHiVovnL7", SITE + "apps/polaris-cube/"),
         ("archived", "All three clips are finished; the last two are in your queue.", "session_01YRgLpYPgXftdrJrR2X3yyb"),
     ],
     "Bandaged 5x5": [
@@ -128,7 +128,7 @@ VIDEOS = [
 
 TODO = [
     ("Listen to the Hebrew of the 3x3 videos", "One by one, a long-term task. Write “next long task” when you want it.", ""),
-    ("Review the apps", "New versions: 3x3 1.18, 2x2 1.8, Polaris 0.6, Skewb 1.12, bandaged 2.16.", SITE + "apps/"),
+    ("Review the apps", "New versions: 3x3 1.18, 2x2 1.8, Polaris 0.7, Skewb 1.12, bandaged 2.16.", SITE + "apps/"),
     ("Make a new Google secret", "At a computer, two minutes, free. Ask me for the line.", ""),
     ("Your queue: six notifications, seven questions, two tasks", "Write \"next\" in the manager's chat.", CHAT + "session_01YRgLpYDGDf9wvbULmxCJH7"),
 ]
