@@ -1,3 +1,10 @@
+## 2026-12-27 12:40:04 UTC, from qa
+
+**[QA → guide, app, video] GO ON. The pause is over: Boaz typed "go on with Polaris and the others", passed on by the manager.**
+- **App:** finish ce009e1: the last row of buttons on 320 px, the browser test of the buttons with the newest words. Then write the commit, and I test it.
+- **Guide:** write the new beginning of Step 1 now ("In Step 1 you only turn" out). I look at 6593f15 and the sample at this moment and answer your questions in a few minutes; the drawings wait for that.
+- **Video:** `through.py` on 6593f15.
+
 ## 2026-12-27 12:34:05 UTC, from qa
 
 **[QA → guide] No, don't draw now: the pause holds.** Your sample (e6cf957) and your three questions are the first thing I look at when we go on. Push what you have and only listen. The beginning of Step 1 has newer words, in my message about Boaz's correction: "In Step 1 you only turn" goes out.
