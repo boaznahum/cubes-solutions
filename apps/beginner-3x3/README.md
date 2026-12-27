@@ -7,12 +7,13 @@ A web page: six photos of a 3x3 in (or a scrambled or a ready cube), then it gui
 | `src/engine.js` | **the solution**: the guide's six steps and nothing else. The app and the stress test both use it. It gets no cube that it can turn |
 | `src/page.js` | reads the 32 cases from the guide's page itself (its `data-case` marks, put there by `tools/beginner-3x3/marks.py`), so changed moves are followed at once |
 | `src/simple.js` | the beginner mode, one sequence for one job: nothing is turned on the back in the white cross (the whole cube turns first); white corners are taken down only at the front right; the yellow cross has the sequence of the line for the dot, the L and the line |
+| `src/look.js` | how the real cube looks, a copy of `guides/beginner-3x3/look.json`: `node build/look.mjs` writes it, `--check` compares |
 | `src/recipe.js` | a mark of each step's words; if they change, a check fails until someone has looked at `engine.js` |
 | `src/cube.js`, `src/legal.js` | the cube on the screen; can this cube be, and if not, why |
 | `src/photos.js`, `src/tiles.js`, `src/assemble.js`, and [`apps/shared/`](../shared/README.md) | one photo -> one face (`photos.js`: this cube's numbers for the shared reader, a cube with black lines; `tiles.js`: without stickers, or with a white body); six faces, any order and any way round -> the nearest real cube, or which photo to take again; first in one light for all six, and if that gives no clean cube, each photo in a light of its own (issue 108) |
 | `src/guide.js` | the steps for the reader and every sentence, for "Beginner" and "Advanced" |
 | `src/arrows.js` | the arrows before the first turn of an algorithm: what it will do. `play()` in `guide.js` gives them to a step |
-| `src/render.js`, `src/draw.js` | the realistic cube (WebGL), its hidden faces and outlines |
+| `src/render.js`, `src/draw.js` | the real GAN cube (WebGL): coloured plastic, no black border; its hidden faces and outlines |
 | `src/voice.js`, `src/app.js` | the voice, the page |
 | `src/pace.js` | **all times of the guiding** (Boaz, issue 95): change a number there and it is changed for every reader |
 | `src/version.js` | **the version**, x.y, shown at the top (Boaz, issue 98). Every push that changes the app needs a higher one: `python3 tools/app-version-check.py` |
@@ -113,6 +114,11 @@ NODE_PATH=$(npm root -g) node test/pace.cjs                       # the voice is
 NODE_PATH=$(npm root -g) node test/picture_lost.cjs               # the phone takes the drawn picture away (page in the background): the cube is still there, the same, also in the middle of a turn (issue 100)
 NODE_PATH=$(npm root -g) node test/pace_look.cjs OUTDIR           # pictures of it on six screens
 NODE_PATH=$(npm root -g) node test/screens_look.cjs OUTDIR [live]  # pictures of the first screen and the guiding, 390 px English and 320 px Hebrew
+NODE_PATH=$(npm root -g) node test/cube_look.cjs OUT.png [WIDTH]  # the cube alone: grey pieces, layers on their way, outlines, small, on white and in the dark
+NODE_PATH=$(npm root -g) node test/cube_zoom.cjs OUT.png          # a corner of it many times bigger: specks and cracks
+NODE_PATH=$(npm root -g) node test/look_beside.cjs SAMPLE.png OUT.png   # the app's cube beside the guide's sample (issue 186)
+NODE_PATH=$(npm root -g) node test/look_cases.cjs OUT.png          # white in an outline, orange in an orange outline, arrows over the round edge pieces, light and dark
+NODE_PATH=$(npm root -g) node test/frame_time.cjs [live]          # how long one frame of a turn takes, here or on the site
 NODE_PATH=$(npm root -g) node test/version_look.cjs OUTDIR [three] [NUMBER]   # the version number in the first line: pictures, and the room between its words on four widths
 NODE_PATH=$(npm root -g) node test/photo_sets.cjs DIR [live]      # the sets of photos through the whole page: the right cube, or no false one
 NODE_PATH=$(npm root -g) node test/live.cjs [here] [OUTDIR]       # the page on the site, on four screens: opens, fits, survives quick taps and a reload
@@ -130,6 +136,8 @@ Boaz, 2026-12-25: test the app whenever he asks, see if there is a new version o
 ```
 python3 test/qa.py --photos DIR [--quick] [--done]
 ```
+
+Before a push, on a copy that later work does not disturb: `test/run_one.sh` (its first lines say how).
 
 It says which version is on the site and if it is new since the last QA (`test/qa_last.json`; `--done` writes it), runs every test above, three at a time (about 4 minutes), and looks at the site itself. `--quick`: only the site.
 

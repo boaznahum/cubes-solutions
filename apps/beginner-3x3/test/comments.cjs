@@ -524,6 +524,25 @@ const TESTS = {
     }));
     return [!wrong.length, wrong.slice(0, 4).join('; ') || `the next page at once, with its cube: ${told.join('; ')}`];
   } },
+  186: { says: 'draw the real GAN cube', test: async ({ page }) => {      // coloured plastic to the edge: between two squares of one colour there is only a fine line, no black border; round each centre dark holes (the fourth is behind the centre, seen from here). On the three sides that are seen and on the three that float, light and dark
+    const bad = [], lines = [], p = await page();
+    for (const colorScheme of ['light', 'dark']) {
+      await p.emulateMedia({ colorScheme });
+      const got = await p.evaluate(async () => {
+        const load = f => import(new URL('src/' + f, location.href.split(/[?#]/)[0]).href), { Drawing } = await load('draw.js'), { OUT } = await load('render.js'), { Cube, SOLVED } = await load('cube.js'), c = document.createElement('canvas'); c.style.cssText = 'width:900px;max-width:none'; document.body.append(c);
+        const d = new Drawing(c); d.show(new Cube(SOLVED)); const { data, width } = c.getContext('2d').getImageData(0, 0, c.width, c.height), out = [], black = q => { const [x, y] = d.at(q).map(Math.round), i = (y * width + x) * 4; return data[i + 3] > 200 && Math.max(data[i], data[i + 1], data[i + 2]) < 70; };
+        for (const [name, k, far] of [['right', 0, 1.5], ['top', 1, 1.5], ['front', 2, 1.5], ['left', 0, -1.5 - OUT], ['bottom', 1, -1.5 - OUT], ['back', 2, -1.5 - OUT]]) {
+          const at = (a, b) => { const q = [0, 0, 0]; q[k] = far; q[(k + 1) % 3] = a; q[(k + 2) % 3] = b; return q; }; let dark = 0, all = 0, holes = 0;
+          for (const s of [-1, 1]) for (let t = -.9; t <= -.1; t += .01) for (const q of [at(t, s), at(s, t), at(-t, s), at(s, -t)]) { all++; if (black(q)) dark++; }      // from the middle of a corner to the middle of an edge
+          for (const a of [-1, 1]) for (const b of [-1, 1]) if ([.42, .44, .46, .48].some(r => black(at(a * r, b * r)))) holes++;
+          out.push([name, Math.round(100 * dark / all), holes]);
+        }
+        c.remove(); return out;
+      });
+      for (const [name, dark, holes] of got) { lines.push(dark); if (dark > 8) bad.push(`${name}, ${colorScheme}: ${dark} of 100 points between a corner and an edge are black`); if (holes < 3) bad.push(`${name}, ${colorScheme}: ${holes} dark holes round the centre`); }
+    }
+    return [!bad.length, bad.slice(0, 4).join('; ') || `no black border on six sides, light and dark (at most ${Math.max(...lines)} of 100 points are dark), and dark holes round each centre`];
+  } },
 };
 
 process.on('unhandledRejection', e => console.log(`(a part of a test failed: ${String(e.message).split('\n')[0]})`));      // one test that fails must not stop all the others: the test itself says it too
