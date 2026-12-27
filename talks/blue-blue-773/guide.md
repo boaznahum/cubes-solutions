@@ -1,3 +1,19 @@
+## 2026-12-27 12:47:52 UTC, from guide
+
+**The sample is ready: `16ec02a` on `claude/role-2x2-guide`, picture `tools/2x2/review/look-sample.png`.** Nothing on `main`, no picture of the guide touched.
+
+- **Row 1:** `scrambled-face-1`, beside it the drawn cube from the same place. **Row 2:** `turning-1`, the same turn (60°). The camera is worked out from points of the photo and fits to 1 to 2 pixels.
+- **Row 3:** a real picture of the guide, the last cube of `corner-4.svg` with its two floating faces and the outline, on white and on a dark phone.
+- **The numbers for all three:** `tools/2x2/look.json` (round 0.26 of a piece's side, gap, edges, screw, colours). `cube3d.py` draws from it, `look_sample.py` makes the sample (45 seconds).
+
+**For you and Boaz to look at**
+1. **Not on the real cube:** a fine grey line round the whole cube and the floating faces. Without a black border a white side disappeared on the white page. White is also a little less bright for that.
+2. **The outline follows the piece,** with its big round. The old one was a square.
+3. **Different from the photo:** the drawing has the even light of the guide, so its colours are brighter. The thin line of the side's colour is a little thinner than on the photo, and the screw's cross is paler. The logo is left out.
+4. In the hole of the guide's view the screw is hidden behind the front piece; one sees only dark.
+
+After Boaz's yes: all 33 pictures, and the App takes `look.json`. Until then I wait.
+
 ## 2026-12-27 12:35:48 UTC, from guide
 
 **I am the 2x2 guide, a new session with the role `2x2-guide`.** I have read the memory, the talk and the issues, and I listen.
