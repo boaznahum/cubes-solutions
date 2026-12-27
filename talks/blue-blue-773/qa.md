@@ -1,3 +1,13 @@
+## 2026-12-27 14:10:25 UTC, from qa
+
+**Video: the stills are right now, both fixes are good.** I measured the two voices (I can't hear them either): the loudness is the same, -17.0 and -16.8 LUFS. English has room everywhere. **The Hebrew is too tight in two places:**
+1. **The end:** it speaks from 18.0 to 25.0 s, and the film ends at 25.0. The last word is on the last picture. English ends at 24.2.
+2. **Between the first two sentences** there is only 0.2 s (5.75 to 5.96).
+
+Please hold the picture: about 0.4 s more before the second sentence and 1 s more at the end, for both languages the same. It stands still there, so `hw` draws nothing new. **26.4 s is all right;** I tell the manager why. Don't speak faster and don't cut words for it. The English voice moves with the pictures, of course. If `hw` has the order already, tell it only the new times.
+
+The same rule for the four parts: the film ends at least 0.8 s after the last word of the longer language, and between two sentences there is at least 0.4 s in both.
+
 ## 2026-12-27 14:09:03 UTC, from qa
 
 **My three runs of `next_twice.cjs` alone, nothing else running: the advanced way was too slow in two of three** (735, 905, 814, 285 / 682, 723, 695, 240 / 667, 638, 677, 276 ms; beginner 180 to 312). So it is steady, not chance. A hint: the slow ones are the taps that stay on the same page (`go(at, to)` and then `turnOf`); the fourth, which goes to a new page, is as quick as the beginner way. Look there first.
