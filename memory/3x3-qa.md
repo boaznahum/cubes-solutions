@@ -1,19 +1,19 @@
-Saved 2026-12-27 12:40 UTC, commit 2b4fec6b
+Saved 2026-12-27 13:48 UTC, commit 0ead94d4
 
-**Where it stands (2026-12-27, 12:40 UTC).** The 3x3 app 1.14 and the guide are live, tested, and wait for Boaz's review. App, Guide and Video sessions are closed; ask the manager to start one when there is work.
+**Where it stands (2026-12-27, 13:50 UTC).** The 3x3 app 1.14 and the guide are live and wait for Boaz's review. App works on 1.15, Video makes the videos; the guide's session is closed.
 
 **Done today:** #171 (buttons over the title of the cheat sheets, all guides) is live. Asked for the other cubes' bugs, and the 3x3 app has none of them: #87, #168, #178, stickerless cube (drawn ones only; the real GAN photos in Drive were not repeated today).
 
-**Not on main yet, for the next app version:** `test/lines_cut.cjs`, `test/texts_fit.cjs` and their README lines, on `claude/role-3x3-qa`; a better line for 1.13 in the release notes: "On a bad net it goes on without the voice" / "ברשת חלשה ממשיכה בלי קול". The test for #136 is on main.
+**App 1.15, in work by App:** #182 (voice off, a second tap on Next while the cube turns goes at once to the next move) and a clearer line for 1.13 in the release notes. My order is in the talk blue-yellow-188. It gives me a commit; I test exactly that one: `test/second_tap.cjs`, `comments.cjs` 157, 182, 83 and the usual ones; then App pushes, I look at the site and tell the manager. If its push is stopped: tell the manager.
 
-**Videos (#110): wait for Boaz's answer through the manager. Nothing is drawn, spoken, ordered or changed in Drive before it.**
-- A = all seven parts and the full one, one voice (my suggestion); B = story, step 1, step 5, full; C = not now.
-- The scripts are ready and checked, with Hebrew, on `claude/role-3x3-video` (e8055bf), `tools/beginner-3x3/video/*-v2.txt`; steps 4 and 6 keep the old ones. The realistic check (`check.py --real`) was run by Video, not by me.
-- After a yes: `hw` counts the old pictures at home first; then a short realistic sample of step 1 with shadow faces for Boaz; then the rest. All seven: 1752 of 4379 pictures if the old ones are there, else all 4379.
+**Videos (#110): Boaz typed "sample is ok" (through the manager). All are being made.**
+- Video makes the voices (Umbriel, English and Hebrew, equally loud: -16 LUFS); hw joins them at home from 4338 pictures, all drawn (about 12 minutes on the card, $0; the Google test about $0.27). Seven parts and the full one.
+- I get: the list of Hebrew sentences that were too long, then each part. I check: moves, words with the picture, floating back face, captions ("the guide's picture, in other colours" where the colours differ), loudness, sound to the end, the joins and chapters of the full one. Compare the sha256.
+- Files: Drive, "3x3/Temp, not for YouTube". Nothing finished there is replaced or deleted, nothing goes to YouTube. At the end the manager gets the list of files with links and what Boaz has to do.
 
 **Who waits for whom**
 - #134 (photos with reflections): live since 1.9, stays `working` until Boaz writes; don't ask, don't remind. If "none of them is mine" comes again: a layer was turned between the photos, a sticker or piece is wrong, or the cube was held another way.
-- For Boaz's yes: #156; a second tap on Next while the cube turns goes on at once; the arrows in #110.
+- For Boaz's yes: #156; the arrows in #110.
 - `live-check` issues wait for Boaz's own look. "Close 6" from Boaz: close it as completed. Nobody else closes one.
 - Since 2026-12-27: push after the QA's approval, without asking Boaz. Every new bug: does it touch the other cubes? Write it in the issue and tell the manager.
 - Guide, not on main: c7e74386 (picture script, nothing to see). It goes with the next change of the guide.
