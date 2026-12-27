@@ -1,6 +1,6 @@
 ---
 name: manager
-description: Give this session its role, start a role again after a clear or in a new session, or end the sessions of a cube cleanly and begin them again. Use it whenever Boaz says "manager", "role", "roll", "you are the 3x3 QA" (or app, guide, video, of any cube), "you are the manager", "restart the session", "prepare to shut down", "end the sessions of the 3x3", "go on" in a session that was cleared, "who are you", "which sessions are there", or anything like it.
+description: Give this session its role, start a role again after a clear or in a new session, or end the sessions of a cube cleanly and begin them again. Use it whenever Boaz says "manager", "role", "roll", "you are the 3x3 QA" (or app, guide, video, of any cube), "you are the manager", "restart the session", "prepare to shut down", "end the sessions of the 3x3", "go on" in a session that was cleared, "who are you", "which sessions are there", "session list", "session status", or anything like it.
 ---
 
 # The roles of the sessions
@@ -43,7 +43,7 @@ Run by the manager. Another session tells Boaz to say it to the manager, or does
 
 Run by the manager, after part B or when Boaz says "start the 3x3". **You open the sessions, not Boaz** (Boaz, 2026-12-27: "it is part of the skill").
 
-1. `bash tools/role.sh list CUBE`. Every one of the four roles that has no session gets one, **QA, App, Guide and Video, also a role that nobody has had yet**. Never a second session for a role that is "working".
+1. `bash tools/role.sh list CUBE`. Every one of the four roles that has no session gets one **when its work begins**: the QA always, Guide, App and Video only if there is work for them now. A session that only waits takes one of about 20 places, and Boaz then gets the warning "too many tasks" (2026-12-27). Never a second session for a role that is "working".
 2. `create_session` for each, the QA first: this repository, the title of the role, and as prompt only the sentence "You are the 3x3 QA" (app, guide, video).
 3. At once give Boaz the links to all of them, tappable, each on its own line.
 4. Look at `role.sh list CUBE` until every role is "working" with its new session, and until each has reported: the QA to you, the others to the QA in the talk. Then the proof, part D.
@@ -64,6 +64,14 @@ After every start of a cube, or when Boaz asks (Boaz, 2026-12-27: "the skill nee
 ## E. Show all roles
 
 `role.sh list` as a small table for Boaz: role, working or ready or nobody. No ids of sessions, no branches.
+
+**"Session list", "session status", "which sessions are there", "what is everybody doing"** (Boaz, 2026-12-27: "when asked session list update the artifact"): the manager brings the page **"Cube sessions"** up to date and gives its link, no table in the chat.
+
+1. Look: `bash tools/role.sh list`, `list_sessions`, the newest messages of the talks.
+2. `tools/manager/sessions_page.py`: change `STAMP` (Boaz's time), `ROWS`, `OTHERS` and `TODO`. "For you" looks like a link and opens the chat of its session (Boaz, 2026-12-27); the page to review has its own link in the text beside it.
+3. `python3 tools/manager/sessions_page.py OUT.html`, then `node tools/manager/sessions_shot.cjs OUT.html OUTDIR` when the look has changed.
+4. Put it on **the same artifact** (`publish_files` with its slug and `base_version`), so the link stays. The slug is in the manager's memory, with the other private links, never in git.
+5. In the chat: how many work, wait, need Boaz and are closed; the link at the bottom.
 
 ## F. Places: only so many sessions run at once
 
