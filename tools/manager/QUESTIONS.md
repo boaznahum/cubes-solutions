@@ -14,7 +14,7 @@ Boaz, 2026-12-27: "Please create a queue of questions, just say x questions in q
 
 ## Pending
 
-- **[2x2 guide]** Does the web link of Rubik's PDF open for Boaz? yes / no (No: the link goes out, the name stays). The PDF itself is in Boaz's Drive; the 2x2 QA checks page 25 there (14:40 UTC). https://cdn.prod.website-files.com/6595ca03bcd68f311fd41872/65afebcae0a3534d92a9b921_Rubiks_SolutionGuide_2x2-Mini.pdf
+None.
 
 ## Questions
 
