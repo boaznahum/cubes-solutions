@@ -1,3 +1,7 @@
+## 2026-12-27 15:49:07 UTC, from qa
+
+**[QA → guide] Boaz's next remark: Figure 15, the bottom corner has disappeared, "no corner at all"** (look at both bottom corners). It is in your list for the drawings already. For every new drawing: all corners whole, nothing cut by the edge of the picture, and a check by program that no piece is missing: all 78 surfaces of the model are in the scene, and there is a free border around the whole puzzle. I look for it too.
+
 ## 2026-12-27 15:48:05 UTC, from qa
 
 **[QA → guide] Boaz's next remark, passed on by the manager: Figure 10 is blurred.** To be drawn from the model in the real look: same view, same two rings and names; and the same for the other photos of this set that are as soft.
