@@ -142,8 +142,8 @@ function heading(s, now = -1) {
 function paint(s) {
   const [n, name, anchor] = STAGES[s.stage] || [];
   $('where').textContent = n ? T(`Step ${n} of 3: ${name}${s.count === null ? '' : ` · ${s.count} of ${ALL[s.stage]} done`}`) : ''; ways();
-  $('skip').disabled = ahead() < 0; const to = steps[ahead()]; $('skip').title = to ? T(to.end ? 'Skip to the end of Step 3' : `Skip to Step ${number(ahead())}`) : ''; heading(s);
-  const m = $('more'); m.replaceChildren(); if (n) { const a = document.createElement('a'), next = s.end && !s.none; a.href = `../../guides/polaris-cube/#${next ? 'leaves' : anchor}`; a.target = '_blank'; a.textContent = T(`Step ${next ? n + 1 : n} in the guide`); (s.end ? $('part') : m).append(a); }      // at the end it is what the reader needs next, so it stands under the title
+  $('skip').disabled = ahead() < 0; const to = steps[ahead()]; $('skip').title = to ? T(to.end ? 'Skip to the end' : `Skip to Step ${number(ahead())}`) : ''; heading(s);
+  const m = $('more'); m.replaceChildren(); if (n && !s.solved) { const a = document.createElement('a'); a.href = `../../guides/polaris-cube/#${anchor}`; a.target = '_blank'; a.textContent = T(`Step ${n} in the guide`); m.append(a); }
   $('back').disabled = $('first').disabled = !at; $('back').title = T('Back'); $('first').title = T('Back to the start of the step. Twice: the previous step'); for (const b of ['back', 'first', 'skip']) $(b).setAttribute('aria-label', $(b).title);
 }
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
@@ -208,7 +208,7 @@ async function go(i, done = 0, fast = false) {               // done: movements 
       if (!said || !there || !on()) return;
       drawn = a.marks;
     } else {
-      if (a.move) { if (s.sequence) heading(s, done); hurryUp(); if (!s.sequence || !done) drawing.grow(cube, drawn, a.move, PACE.arrow); }      // nobody waits for the arrow; it stays until the movement; in a sequence only the first move has one (#2, #3)
+      if (a.move) { if (s.sequence) heading(s, done); hurryUp(); if (!s.sequence || s.arrows || !done) drawing.grow(cube, drawn, a.move, PACE.arrow); }      // nobody waits for the arrow; it stays until the movement; in a sequence only the first move has one (#2, #3)
       if (!(await speak(a.say || a))) return;
     }
     if (a.rest && !(await wait(PACE.beforeMoves))) return;
