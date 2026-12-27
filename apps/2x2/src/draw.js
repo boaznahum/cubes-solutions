@@ -7,6 +7,8 @@ import { arrow, drawn } from './arrows.js';
 const part = (a, n) => { const from = a.both ? Math.floor((a.pts.length - n) / 2) : 0; return a.pts.slice(from, from + n); };
 import { CELLS, PLACE, PLACES, SPIN, carry, quarters, spec, square, squares } from './cube.js';
 import { C30, HALF, OUT, floating, scene, solid } from './render.js';
+import { LOOK } from './look.js';
+const CORE = LOOK.middle.corner.map(c => c[0].toUpperCase()).sort().join('');                  // the piece that the middle is fixed to, by name
 const K = HALF / 1.5;                                              // the numbers below are those of the 3x3 app, so that both cubes are as big on the screen
 
 const frameTime = () => new Promise(r => { let done = false; const go = () => { if (!done) { done = true; r(); } }; requestAnimationFrame(go); setTimeout(go, 100); });      // (a hidden page gets no frames)
@@ -67,7 +69,7 @@ export class Drawing {
     const layer = (draw, alpha) => { S.start(w, h, this.s, this.ox, this.oy); draw(); g.globalAlpha = alpha; g.drawImage(S.el, 0, 0, w, h, 0, 0, w, h); g.globalAlpha = 1; };
     g.clearRect(0, 0, w, h);
     if (!this.small) layer(() => floating(S, shown, turning ? [] : M), turning ? .3 : 1);          // the floating faces wait until the turn is over
-    layer(() => solid(S, shown, M, turning), 1);
+    layer(() => solid(S, shown, M, turning, turning && PLACES.find(p => cube.piece(p) === CORE)), 1);
     if (this.small) return;
     if (!turning) for (const a of this.arrows) arrow(g, a.pts.map(p => this.at(p)), this.s, a);
     const dark = matchMedia('(prefers-color-scheme: dark)').matches;

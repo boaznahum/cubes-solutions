@@ -1,67 +1,97 @@
-// The realistic cube: black cubies with round edges, stickers a little inside them, soft light on every face that is seen. Measures, colours
-// and lamps are those of the guide's pictures (tools/2x2/real3d_guide.py), drawn live with WebGL, so that turns look the same.
+// The realistic cube: the real one of the photos, coloured plastic to the edge, without stickers or black border, a big round at the middle of
+// each side and in the hole a screw. The numbers are those of the guide's pictures (look.js), drawn live with WebGL, so that turns look the same.
 // One hidden canvas draws for every cube on the page: a phone allows only a few WebGL canvases.
-import { CELLS, PLACE, SPIN } from './cube.js';
+import { PLACE, PLACES, SPIN, squares } from './cube.js';
+import { LOOK } from './look.js';
 
-const PLASTIC = { Y: '#f2e01c', W: '#f1f1ee', B: '#2350c8', G: '#46b84a', R: '#c8202e', O: '#fb8a1c', grey: '#a9a7a1', body: '#070708' };
-const MARK = { orange: '#ff8a10', cyan: '#00c3f5' };
-const CUBIE = .485, STICKER = .39, CORNER = .07, ROUND = .08;
+const { round: R, gap: GAP, outer_edge: EDGE, inner_edge: INNER, cap: CAP, screw: SCREW, colours: C } = LOOK;
+const PLASTIC = { Y: C.yellow, W: C.white, B: C.blue, G: C.green, R: C.red, O: C.orange, grey: C.grey, inside: LOOK.inside, screw: SCREW.colour, slot: '#4b4842', rim: LOOK.rim };
+const MARK = { orange: '#ff8a10', cyan: '#00c3f5', line: '#1b1b19' };
+const THICK = .12, RIM = .009;                                                      // a floating face; the fine line round everything, so that white shows on a white page
 export const C30 = Math.cos(Math.PI / 6), HALF = 1, OUT = 2.75 * HALF / 1.5;              // half the cube; the hidden faces float this far out: as far as at the 3x3, seen from the size of the cube
 const linear = h => [1, 3, 5].map(i => { const v = parseInt(h.slice(i, i + 2), 16) / 255; return v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; });
 const LIN = Object.fromEntries(Object.entries({ ...PLASTIC, ...MARK }).map(([k, v]) => [k, linear(v)]));
 
 const VERTEX = `#version 300 es
-in vec3 at, normal; uniform mat3 turn, spin; uniform vec3 place, size; uniform vec4 view; out vec3 N, P;
-void main() { vec3 p = turn * (place + spin * (at * size)); N = turn * spin * normal; P = p;
+in vec3 at, normal; uniform mat3 turn, spin; uniform vec3 place; uniform float grow; uniform vec4 view; out vec3 N, P, L, M;
+void main() { vec3 p = turn * (place + spin * (at + normal * grow)); N = turn * spin * normal; P = p; L = at; M = normal;
   gl_Position = vec4((p.x - p.z) * ${C30} * view.x + view.z, (p.y - (p.x + p.z) * .5) * view.y + view.w, -(p.x + p.y + p.z) * .03, 1.); }`;
 const PIXEL = `#version 300 es
-precision highp float; in vec3 N, P; uniform vec4 colour; uniform float plain; out vec4 result;
+precision highp float; in vec3 N, P, L, M; uniform mat3 sides; uniform vec4 colour; uniform float kind; out vec4 result;
 const vec3 LAMP[3] = vec3[3](vec3(-2., 12., -2.), vec3(-3., 2., 12.), vec3(12., 2., -3.));
 void main() {
-  if (plain > .5) { result = vec4(pow(colour.rgb, vec3(1. / 2.2)) * colour.a, colour.a); return; }
+  if (kind > 1.5) { result = vec4(pow(colour.rgb, vec3(1. / 2.2)) * colour.a, colour.a); return; }
+  vec3 base = colour.rgb; float dark = 1.;
+  if (kind > .5) {                                                                  // a piece: each side its own colour to the edge, dark further inside; the light gets less in the gaps and in the hole
+    vec3 e = L - max(L.yzx, L.zxy), w = clamp(e / max(fwidth(e), 1e-5) + .5, 0., 1.); w /= max(w.x + w.y + w.z, 1e-5);
+    float top = max(L.x, max(L.y, L.z)), deep = 1. - top;
+    base = mix(colour.rgb, sides * w, smoothstep(-.5, .5, (top - ${1 - CAP}) / max(fwidth(top), 1e-5)));
+    dark = mix(1., .16, clamp(-min(M.x, min(M.y, M.z)) * 1.4, 0., 1.) * (1. - exp(-deep * 14.)));
+  }
+  if (kind > .2) dark *= mix(.42, 1., smoothstep(${GAP / 2}, ${INNER}, min(L.x, min(L.y, L.z))));      // where two pieces meet: a soft line, darker than their colour
   vec3 n = normalize(N), eye = normalize(vec3(1.)), back = reflect(-eye, n), light = vec3(.9, .93, 1.) * .34, shine = vec3(0.);
-  float edge = .045 + .75 * pow(1. - max(dot(n, eye), 0.), 5.);
+  float edge = .055 + .5 * pow(1. - max(dot(n, eye), 0.), 5.);
   for (int i = 0; i < 3; i++) { vec3 to = LAMP[i] - P; float d = length(to); to /= d;
-    light += .84 * max(dot(n, to), 0.) * 144. / (d * d + 12.);
-    shine += smoothstep(.74, .985, dot(back, to)) * 2.6; }
+    light += .7 * max(dot(n, to), 0.) * 144. / (d * d + 12.);
+    shine += smoothstep(.6, 1., dot(back, to)) * 1.7; }
   shine += vec3(.9, .93, 1.) * (.25 + .2 * back.y);
-  vec3 c = colour.rgb * light + shine * edge;
+  vec3 c = (base * light + shine * edge) * dark;
   result = vec4(mix(c * 12.92, 1.055 * pow(max(c, 0.), vec3(1. / 2.4)) - .055, step(.0031308, c)), 1.) * colour.a; }`;
 
-/** A box from -1 to 1 whose edges are round: h = half its size, r = the radius. Positions are already in units of the cubie. */
-function box(h, r) {
-  const V = [], line = [0, 1, 2, 3, 4].map(i => -1 + (i / 4) * (r / Math.max(...h))), rows = [...line, ...line.map(v => -v).reverse()];
-  const put = q => { const p = q.map((v, i) => v * h[i]), inner = p.map((v, i) => Math.max(-h[i] + r, Math.min(h[i] - r, v))), d = p.map((v, i) => v - inner[i]), l = Math.hypot(...d) || 1; V.push(...inner.map((v, i) => v + d[i] / l * r), ...d.map(v => v / l)); };
-  for (let a = 0; a < 3; a++) for (const s of [-1, 1]) for (let i = 0; i < rows.length - 1; i++) for (let j = 0; j < rows.length - 1; j++) {
-    const q = (u, v) => { const p = [0, 0, 0]; p[a] = s; p[(a + 1) % 3] = rows[u]; p[(a + 2) % 3] = rows[v]; return p; };
-    for (const [u, v] of [[i, j], [i + 1, j], [i + 1, j + 1], [i, j], [i + 1, j + 1], [i, j + 1]]) put(q(u, v));
+// ---- the shape of a piece, as in tools/2x2/cube3d.py: how far a point is from its surface (below 0: inside). The piece is the one from 0 to 1 in each direction; the others are its mirror images.
+/** Where two surfaces meet, an edge rounded by r. */
+const joined = (a, b, r) => Math.min(Math.max(a, b), -r) + Math.hypot(Math.max(a + r, 0), Math.max(b + r, 0));
+/** A side seen straight on: a square, the big round at the middle of the cube's side, small ones elsewhere. */
+function outline(a, b) {
+  const lo = GAP / 2, x = Math.max(a - 1, lo - a), y = Math.max(b - 1, lo - b), far = a > .5, up = b > .5, r = far && up ? EDGE : far || up ? INNER : R;
+  return x + r > 0 && y + r > 0 ? Math.hypot(x + r, y + r) - r : Math.max(x, y);
+}
+const slab = (t, lo) => Math.max(t - 1, lo - t);
+const piece = (x, y, z) => Math.max(joined(outline(x, y), slab(z, GAP / 2), INNER), joined(outline(y, z), slab(x, GAP / 2), INNER), joined(outline(x, z), slab(y, GAP / 2), INNER));
+const plate = (x, y, z) => joined(outline(x, y), slab(z, 1 - THICK), INNER);
+/** The net of such a shape. It has no hollows, so each point is found on a straight line from its middle. low: where it begins in z. */
+function net(far, low = 0) {
+  const line = [0, .004, .009, .014, .019, .024, .035, .05, .07, .09, .11, .13, .15, .17, .19, .21, .23, .25, .27, .3, .6, .9, .915, .93, .945, .96, .972, .977, .982, .987, .992, .996, 1], n = line.length;
+  const mid = [.5, .5, (1 + low) / 2], half = [.5, .5, (1 - low) / 2], V = [], e = 1e-3;
+  for (let a = 0; a < 3; a++) for (const s of [0, 1]) {
+    const grid = line.map(u => line.map(v => {
+      const way = [0, 0, 0]; way[a] = 2 * s - 1; way[(a + 1) % 3] = 2 * u - 1; way[(a + 2) % 3] = 2 * v - 1;
+      let lo = 0, hi = 1.05;
+      for (let i = 0; i < 18; i++) { const t = (lo + hi) / 2; if (far(...way.map((w, k) => mid[k] + w * half[k] * t)) < 0) lo = t; else hi = t; }
+      const p = way.map((w, k) => mid[k] + w * half[k] * lo), m = [0, 1, 2].map(k => { const q = [...p], o = [...p]; q[k] += e; o[k] -= e; return far(...q) - far(...o); }), l = Math.hypot(...m) || 1;
+      return [...p, ...m.map(v => v / l)];
+    }));
+    for (let i = 0; i < n - 1; i++) for (let j = 0; j < n - 1; j++) for (const [k, l] of [[i, j], [i + 1, j], [i + 1, j + 1], [i, j], [i + 1, j + 1], [i, j + 1]]) V.push(...grid[k][l]);
   }
   return V;
 }
-const ringAt = (half, corner) => [[1, 1, 0], [-1, 1, 90], [-1, -1, 180], [1, -1, 270]].flatMap(([x, y, a]) => [...Array(7).keys()].map(k => { const t = (a + k * 15) * Math.PI / 180; return [x * (half - corner) + corner * Math.cos(t), y * (half - corner) + corner * Math.sin(t), Math.cos(t), Math.sin(t)]; }));
-/** A sticker that lies on z = 0 and looks to z: flat, its rim a little round. */
-function sticker() {
-  const V = [], top = ringAt(STICKER - .012, CORNER - .012), rim = ringAt(STICKER, CORNER), n = top.length, H = .014;
-  for (let i = 0; i < n; i++) {
-    const a = top[i], b = top[(i + 1) % n], c = rim[i], d = rim[(i + 1) % n];
-    V.push(0, 0, H, 0, 0, 1, a[0], a[1], H, 0, 0, 1, b[0], b[1], H, 0, 0, 1);
-    const T = p => [p[0], p[1], H, p[2] * .3, p[3] * .3, .95], L = p => [p[0], p[1], -.02, p[2] * .9, p[3] * .9, .4];
-    for (const p of [T(a), L(c), L(d), T(a), L(d), T(b)]) V.push(...p);
-  }
+/** The outline of a square between two lines, d inside it (below 0: outside); it follows the big round. */
+function frame(from, to, up) {
+  const at = d => [[0, 0, R, 180], [1, 0, .05, 270], [1, 1, EDGE, 0], [0, 1, .05, 90]].flatMap(([a, b, r, t0]) => { const q = Math.max(r - d, .012), lo = d + q; return Array.from({ length: 13 }, (_, i) => { const t = (t0 + i * 7.5) * Math.PI / 180; return [(a ? 1 - lo : lo) + q * Math.cos(t), (b ? 1 - lo : lo) + q * Math.sin(t)]; }); });
+  const V = [], a = at(from), b = at(to), n = a.length;
+  for (let i = 0; i < n; i++) { const j = (i + 1) % n; for (const p of [a[i], b[i], b[j], a[i], b[j], a[j]]) V.push(...p, 1 + up, 0, 0, 1); }
   return V;
 }
-/** The frame round a sticker, for the outlines. */
-function frame(inner, outer) {
-  const V = [], a = ringAt(inner, .06), b = ringAt(outer, .07), n = a.length;
-  for (let i = 0; i < n; i++) { const j = (i + 1) % n; for (const p of [a[i], b[i], b[j], a[i], b[j], a[j]]) V.push(p[0], p[1], .032, 0, 0, 1); }
+/** Round things about z: rows of [radius, height, normal outwards, normal up]. */
+function lathe(rows) {
+  const V = [], N = 40;
+  for (let i = 0; i < N; i++) for (let k = 0; k < rows.length - 1; k++) for (const [r, d] of [[k, 0], [k + 1, 0], [k + 1, 1], [k, 0], [k + 1, 1], [k, 1]]) { const t = (i + d) * 2 * Math.PI / N, [w, h, o, u] = rows[r]; V.push(w * Math.cos(t), w * Math.sin(t), h, o * Math.cos(t), o * Math.sin(t), u); }
   return V;
 }
+const ball = r => lathe(Array.from({ length: 21 }, (_, i) => { const t = (i / 20 - .5) * Math.PI, c = Math.cos(t), s = Math.sin(t); return [r * c, r * s, c, s]; }));
+const flat = (w, h, z) => [[-w, -h], [w, -h], [w, h], [-w, -h], [w, h], [-w, h]].flatMap(([x, y]) => [x / 2, y / 2, z, 0, 0, 1]);
+const TOP = 1 - SCREW.depth, MESH = {
+  piece: () => net(piece), plate: () => net(plate, 1 - THICK), frame: () => frame(-.022, .062, .012), line: () => frame(-.036, .076, .01),
+  ball: () => ball(.6), post: () => lathe([[.2, .3, 1, 0], [.2, TOP - .03, 1, 0], [.2, TOP - .03, 0, 1], [0, TOP - .03, 0, 1]]), screw: () => lathe([[SCREW.radius, TOP - .1, 1, 0], [SCREW.radius, TOP, 1, 0], [SCREW.radius, TOP, 0, 1], [0, TOP, 0, 1]]),
+  slot: () => [...flat(SCREW.cross * 2, SCREW.cross_width, TOP + .003), ...flat(SCREW.cross_width, SCREW.cross * 2, TOP + .003)], back: () => flat(1.88, 1.88, 0),
+};
 /** The matrix (column by column) that turns z to this direction. */
 const facing = n => { const u = n[1] ? [1, 0, 0] : [0, 1, 0], v = [n[1] * u[2] - n[2] * u[1], n[2] * u[0] - n[0] * u[2], n[0] * u[1] - n[1] * u[0]]; return [...u, ...v, ...n]; };
 const ONE = [1, 0, 0, 0, 1, 0, 0, 0, 1];
 function rotation(axis, angle) { const m = [...ONE], i = (axis + 1) % 3, j = (axis + 2) % 3, c = Math.cos(angle), s = Math.sin(angle); m[i * 3 + i] = c; m[i * 3 + j] = s; m[j * 3 + i] = -s; m[j * 3 + j] = c; return m; }
 
 let shared = null;
+const NET = {}, BLACK = Array(9).fill(0);                                           // the nets stay when the phone takes the picture away
 class Scene {
   constructor() {
     this.el = document.createElement('canvas');
@@ -71,24 +101,30 @@ class Scene {
     const p = g.createProgram();
     for (const [t, s] of [[g.VERTEX_SHADER, VERTEX], [g.FRAGMENT_SHADER, PIXEL]]) { const x = g.createShader(t); g.shaderSource(x, s); g.compileShader(x); if (!g.getShaderParameter(x, g.COMPILE_STATUS)) throw new Error(g.getShaderInfoLog(x)); g.attachShader(p, x); }
     g.linkProgram(p); g.useProgram(p);
-    this.u = Object.fromEntries(['turn', 'spin', 'place', 'size', 'view', 'colour', 'plain'].map(n => [n, g.getUniformLocation(p, n)]));
+    this.u = Object.fromEntries(['turn', 'spin', 'place', 'grow', 'view', 'sides', 'colour', 'kind'].map(n => [n, g.getUniformLocation(p, n)]));
     this.mesh = {};
-    const h = CUBIE;
-    for (const [n, v] of Object.entries({ cubie: box([h, h, h], ROUND), slab0: box([.5, HALF - .05, HALF - .05], .05), slab1: box([HALF - .05, .5, HALF - .05], .05), slab2: box([HALF - .05, HALF - .05, .5], .05), plate: box([HALF, HALF, .07], .06), sticker: sticker(), frame: frame(.4, .505) })) {
-      const a = g.createVertexArray(); g.bindVertexArray(a); g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer()); g.bufferData(g.ARRAY_BUFFER, new Float32Array(v), g.STATIC_DRAW);
+    for (const [n, make] of Object.entries(MESH)) {
+      const v = NET[n] ??= new Float32Array(make()), a = g.createVertexArray(); g.bindVertexArray(a); g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer()); g.bufferData(g.ARRAY_BUFFER, v, g.STATIC_DRAW);
       for (const [k, at] of [['at', 0], ['normal', 12]]) { const l = g.getAttribLocation(p, k); g.enableVertexAttribArray(l); g.vertexAttribPointer(l, 3, g.FLOAT, false, 24, at); }
       this.mesh[n] = [a, v.length / 6];
     }
     g.enable(g.DEPTH_TEST); g.enable(g.BLEND); g.blendFunc(g.ONE, g.ONE_MINUS_SRC_ALPHA);
   }
-  put(mesh, colour, place, { spin = ONE, turn = ONE, alpha = 1, plain = 0 } = {}) {
-    const { g, u } = this, [a, n] = this.mesh[mesh];
-    g.uniformMatrix3fv(u.turn, false, turn); g.uniformMatrix3fv(u.spin, false, spin); g.uniform3fv(u.place, place); g.uniform3f(u.size, 1, 1, 1);
-    g.uniform4f(u.colour, ...colour, alpha); g.uniform1f(u.plain, plain); g.bindVertexArray(a); g.drawArrays(g.TRIANGLES, 0, n);
+  /** sides: the colours of the three sides of a piece; plain: a colour without light. While `rim` is on, everything is drawn a little bigger in the colour of the rim, behind all that follows. */
+  put(mesh, colour, { place = [0, 0, 0], spin = ONE, turn = ONE, sides = null, gaps = false, alpha = 1, plain = false } = {}) {
+    const { g, u, rim } = this, [a, n] = this.mesh[mesh];
+    g.uniformMatrix3fv(u.turn, false, turn); g.uniformMatrix3fv(u.spin, false, spin); g.uniform3fv(u.place, place); g.uniform1f(u.grow, rim);
+    g.uniformMatrix3fv(u.sides, false, sides || BLACK); g.uniform4f(u.colour, ...(rim ? LIN.rim : colour), alpha); g.uniform1f(u.kind, rim || plain ? 2 : sides ? 1 : gaps ? .3 : 0); g.bindVertexArray(a); g.drawArrays(g.TRIANGLES, 0, n);
+  }
+  /** Draws the bodies twice: first the rim, then themselves. */
+  rimmed(draw) {
+    const { g } = this;
+    this.rim = Math.max(RIM, 1.1 / this.s); g.disable(g.DEPTH_TEST); draw(true); g.enable(g.DEPTH_TEST);
+    this.rim = 0; draw(false);
   }
   /** s: pixels for one unit; [ox, oy]: where the middle of the cube is. */
   start(w, h, s, ox, oy) {
-    const { g } = this;
+    const { g } = this; this.s = s; this.rim = 0;
     if (this.el.width < w || this.el.height < h) { this.el.width = Math.max(w, this.el.width); this.el.height = Math.max(h, this.el.height); }
     g.viewport(0, this.el.height - h, w, h); g.clearColor(0, 0, 0, 0); g.clear(g.COLOR_BUFFER_BIT | g.DEPTH_BUFFER_BIT);
     g.uniform4f(this.u.view, 2 * s / w, 2 * s / h, 2 * ox / w - 1, 1 - 2 * oy / h);
@@ -100,18 +136,31 @@ export function scene() {
   try { return shared = new Scene(); } catch (e) { if (!shared) throw e; return null; }
 }
 
-/** The cube itself. shown(id) = the letter of its colour or 'grey'; marks: [{ids, colour, alpha, still}], still: it doesn't go with the layer; t: {axis, layers, angle} while a layer turns. */
-export function solid(S, shown, marks, t) {
-  const turnOf = p => (t && t.layers.includes(p[t.axis]) ? rotation(t.axis, t.angle) : ONE), axis = t ? t.axis : 1;
-  for (const l of [-.5, .5]) { const p = [0, 0, 0]; p[axis] = l * .9; const q = [0, 0, 0]; q[axis] = l; S.put('slab' + axis, LIN.body, p, { turn: turnOf(q) }); }
-  for (const p of new Set(CELLS.map(id => PLACE[id].join()))) { const at = p.split(',').map(Number); S.put('cubie', LIN.body, at, { turn: turnOf(at) }); }
-  for (const id of CELLS) S.put('sticker', LIN[shown(id)], PLACE[id].map((v, i) => v + SPIN[id][i] * CUBIE), { spin: facing(SPIN[id]), turn: turnOf(PLACE[id]) });
-  for (const m of marks) for (const id of m.ids) S.put('frame', LIN[m.colour], PLACE[id].map((v, i) => v + SPIN[id][i] * CUBIE), { spin: facing(SPIN[id]), turn: m.still ? ONE : turnOf(PLACE[id]), alpha: m.alpha ?? 1, plain: 1 });
+/** The piece from 0 to 1 is mirrored to its place; for a square, z of the net is the way that it looks. */
+const mirrored = id => { const n = SPIN[id], k = n.findIndex(Boolean), m = Array(9).fill(0); [(k + 1) % 3, (k + 2) % 3, k].forEach((axis, i) => { m[i * 3 + axis] = Math.sign(PLACE[id][axis]); }); return m; };
+const AXES = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]], WHERE = Object.fromEntries(PLACES.map(p => [p, squares(p)]));
+const outlined = (S, m, id, how) => { for (const [mesh, colour] of [['line', 'line'], ['frame', m.colour]]) S.put(mesh, LIN[colour], { ...how, alpha: m.alpha ?? 1, plain: true }); };
+
+/** The cube itself. shown(id) = the letter of its colour or 'grey'; marks: [{ids, colour, alpha, still}], still: it doesn't go with the layer;
+ *  t: {axis, layers, angle} while a layer turns; core: the place (UFR ...) of the corner that the middle is fixed to: the middle turns with it. */
+export function solid(S, shown, marks, t, core) {
+  const turnOf = id => (t && t.layers.includes(PLACE[id][t.axis]) ? rotation(t.axis, t.angle) : ONE);
+  S.rimmed(rim => { for (const ids of Object.values(WHERE)) {
+    const side = PLACE[ids[0]].map(Math.sign), sides = Array(9).fill(0);
+    if (!rim) for (const id of ids) sides.splice(3 * SPIN[id].findIndex(Boolean), 3, ...LIN[shown(id)]);
+    S.put('piece', LIN.inside, { spin: [side[0], 0, 0, 0, side[1], 0, 0, 0, side[2]], turn: turnOf(ids[0]), sides });
+  } });
+  const turn = core ? turnOf(WHERE[core][0]) : ONE;
+  S.put('ball', LIN.inside, { turn });
+  for (const n of AXES) for (const [mesh, colour] of [['post', 'inside'], ['screw', 'screw'], ['slot', 'slot']]) S.put(mesh, LIN[colour], { spin: facing(n), turn });
+  for (const m of marks) for (const id of m.ids) outlined(S, m, id, { spin: mirrored(id), turn: m.still ? ONE : turnOf(id) });
 }
 /** The three hidden faces: plates that float beside the cube, seen from inside, as if through the cube. */
 export function floating(S, shown, marks) {
-  for (const n of [[-1, 0, 0], [0, 0, -1], [0, -1, 0]]) S.put('plate', LIN.body, n.map(v => v * (HALF + OUT)), { spin: facing(n.map(v => -v)) });
-  const hidden = id => SPIN[id].some(v => v < 0), at = (id, k) => PLACE[id].map((v, i) => (SPIN[id][i] ? SPIN[id][i] * (HALF + OUT - k) : v)), spin = id => facing(SPIN[id].map(v => -v));
-  for (const id of CELLS) if (hidden(id)) S.put('sticker', LIN[shown(id)], at(id, .07), { spin: spin(id) });
-  for (const m of marks) for (const id of m.ids) if (hidden(id)) S.put('frame', LIN[m.colour], at(id, .07), { spin: spin(id), alpha: m.alpha ?? 1, plain: 1 });
+  const FACE = HALF + OUT - .07, hidden = id => SPIN[id].some(v => v < 0);
+  /** The plate looks to the cube, and its thickness goes away from it: z of the net is turned round. */
+  const how = id => { const spin = mirrored(id).map((v, i) => (i > 5 ? -v : v)); return { spin, place: SPIN[id].map(v => v * (FACE + 1)) }; };
+  S.rimmed(() => { for (const id of Object.values(WHERE).flat()) if (hidden(id)) S.put('plate', LIN[shown(id)], { ...how(id), gaps: true }); });
+  for (const n of AXES) if (n.some(v => v < 0)) S.put('back', LIN.inside, { place: n.map(v => v * (FACE + THICK * .9)), spin: facing(n.map(v => -v)) });
+  for (const m of marks) for (const id of m.ids) if (hidden(id)) outlined(S, m, id, how(id));
 }
