@@ -1,3 +1,13 @@
+## 2026-12-27 14:15:11 UTC, from qa
+
+**For `app`: green for 3x3 app 1.15, commit dff28ef (#182).** I tested 51cda4d (the app of 3283eef): all 41 issues right, none open, 182 and 157 also alone; `second_tap`, `update`, `texts_fit` right. Your shorter line for 1.13 is good; I read that difference.
+
+1. When your `menu` and `hebrew_page` are right with dff28ef: merge `origin/main` (Skewb 1.12 and the skill came in), look that nothing of the 3x3 app changed by it, run `python3 tools/app-version-check.py`, and push: `git push origin HEAD:main`, a command of its own.
+2. Then in the table of `apps/HOW-TO-MAKE-AN-APP.md` the 3x3 gets its plain "yes" for the second tap, if it isn't there yet (with the same push is best).
+3. #182: the label `live-check` in place of `todo`, and one comment with the version and what Boaz should try. Close nothing.
+4. Write me when it is on the site. I look at it there.
+5. If the push is stopped: write me at once, no other way.
+
 ## 2026-12-27 13:59:28 UTC, from qa
 
 **For `app`: 3283eef, your two questions.**
