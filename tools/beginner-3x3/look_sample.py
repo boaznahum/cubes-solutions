@@ -121,35 +121,7 @@ def beside(name):
     return photo, back.convert("RGB")
 
 
-# ---- the pictures of the guide, as real3d_guide.py makes them, with the new cube -------------------------------------
-def picture(key):
-    fills, size, plates = key
-    s, e = K.S0, (-1.55, 1.55)
-    xy = [G.proj((a, b, c), 0, 0, s) for a in e for b in e for c in e]
-    for n in plates:
-        ax = C.B.axis_of(n)
-        far = n[ax] * (1.65 + G.SHADOW_D)
-        xy += [G.proj((a, b)[:ax] + (far,) + (a, b)[ax:], 0, 0, s) for a in e for b in e]
-    rx, ry = max(abs(x) for x, _ in xy) + 2, max(abs(y) for _, y in xy) + 2
-    frame = (2 * max(rx, ry) / (s * K.K3), round(2 * rx * K.SS), round(2 * ry * K.SS))
-    sides = {}
-    for p, n, c in fills:
-        sides.setdefault(p, {})[n] = c
-
-    def shoot(fill):
-        sc = C.B.scene(OPT.samples)
-        fill()
-        C.B.guide_view(sc, *frame)
-        return C.B.rim(C.B.render(sc))
-
-    img = shoot(lambda: C.cube(sides))
-    if plates:
-        back = shoot(lambda: [C.plate(n, {p: c for p, m, c in fills if m == n}, 1.5 + G.SHADOW_D) for n in plates])
-        back.alpha_composite(img)
-        img = back
-    return (img, *(v * size / s for v in (-rx, -ry, 2 * rx, 2 * ry)))
-
-
+# ---- the pictures of the guide, as real3d_guide.py makes them -------------------------------------
 SHOT = """const { chromium } = require('playwright');
 (async () => { const b = await chromium.launch(); const dir = process.argv[2];
 for (const look of ['light', 'dark']) { const p = await b.newPage({ colorScheme: look, deviceScaleFactor: 2, viewport: { width: 700, height: 600 } });
@@ -160,7 +132,7 @@ await b.close(); })();"""
 
 def in_guide(name):
     with tempfile.TemporaryDirectory() as d:
-        G.OUT, K.NAMES[:], K.picture = d, [name], picture
+        G.OUT, K.NAMES[:], K.SAMPLES = d, [name], OPT.samples
         G.cube, G.Fig.save = K.cube, K.save
         (G.fig_middle if name.startswith("middle") else G.fig_cross)()
         with open(os.path.join(d, "shot.cjs"), "w") as f:

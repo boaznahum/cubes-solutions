@@ -1,15 +1,14 @@
 """Realistic made-up photos of scrambled 3x3 cubes, to test the photo reader: six for each cube, in any order, turned any way, tilted a little,
-on a table, in different light. Blender draws the cube of the guide's pictures (tools/beginner-3x3/real3d_guide.py). They are not kept in git.
+on a table, in different light. Blender draws the black cube with stickers (tools/beginner-3x3/black_cube.py). They are not kept in git.
     pip install bpy pillow
     python3 test/make_photos.py OUTDIR [FIRST LAST] [stickerless]     # cubes FIRST to LAST, 0 to 3 if left out. OUTDIR/N/1.jpg ... 6.jpg and truth.json
 stickerless: a cube of coloured plastic, without black lines: only a narrow gap between the pieces."""
-import json, math, os, random, sys, tempfile  # noqa: E401
+import json, math, os, random, sys  # noqa: E401
 HERE = os.path.dirname(os.path.abspath(__file__))
 PLAIN = "stickerless" in sys.argv and not sys.argv.remove("stickerless")
 OUT, SPAN = os.path.abspath(sys.argv[1]), [int(a) for a in sys.argv[2:4]] or [0, 3]
 sys.path[:0] = [HERE, os.path.join(HERE, "..", "..", "..", "tools", "beginner-3x3")]
-sys.argv = [sys.argv[0], "--out", tempfile.mkdtemp()]
-import real3d_guide as K  # noqa: E402
+import black_cube as K  # noqa: E402
 from cube_model import M, squares  # noqa: E402
 import bpy  # noqa: E402
 from mathutils import Matrix, Vector  # noqa: E402

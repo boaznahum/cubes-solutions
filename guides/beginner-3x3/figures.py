@@ -107,7 +107,8 @@ def sticker_colour(st, p, n, show):
 HIDDEN = {"left": (-1, 0, 0), "back": (0, 0, -1), "bottom": (0, -1, 0)}
 SHADOW_D = 3.25         # how far out a shadow face floats: just clear of the cube (half its width is 1.5)
 # Shadow faces: a hidden face floats beside the cube, seen through it, as in the bandaged 5x5 guide. picture -> (faces before, faces after).
-SHADOWS = {"cross-back-1.svg": (("back",), ()), "cross-back-2.svg": (("back",), ()),
+SHADOWS = {"cross-side-2.svg": (("left",), ()), "cross-front-2.svg": (("left",), ()), "cross-top-1.svg": (("back",), ()),
+           "cross-back-1.svg": (("back",), ()), "cross-back-2.svg": (("back",), ()),
            "cross-bottom-1.svg": (("bottom",), ()), "cross-bottom-2.svg": (("bottom",), ()),
            "corners-other-1.svg": (("bottom",), ()), "corners-other-2.svg": ((), ("left", "bottom"))}
 # A new picture gets one wherever a hidden face matters for its moves (HOW-TO-MAKE-A-GUIDE.md); middle-2 stays without (Boaz, 2026-12-26).
