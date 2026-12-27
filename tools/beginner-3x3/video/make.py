@@ -422,6 +422,16 @@ def fade(a, b):
     return lambda t: functools.partial(mix, a, b, t)
 
 
+def other_colours(goal, st, ours, piece):
+    """Does the guide's picture show other colours than our cube has there? Only what is in colour in the picture counts:
+    the outlined piece and the centres; seen from above, the edges and the centres round them, or only the yellow (then no)."""
+    if "shows" in goal:
+        return goal["shows"] != "yellow" and any(M.col(goal["state"], p, n) != M.col(st, p, n) for p in st for n in M.normals(p)
+                                                 if M.kind(p) == "centre" or M.kind(p) == "edge" and p[1] == 1)
+    return ours != piece or any(M.col(goal["state"], p, p) != M.col(st, p, p) for p in CENTRES
+                                if goal["state"][p][0] in COLOURS[goal["colour"]])
+
+
 def show_picture(emit, sc, name, words):
     """The guide's picture beside the cube; stops if our piece doesn't lie as in the picture. "off": the cube alone."""
     if name == "off":
@@ -445,12 +455,15 @@ def show_picture(emit, sc, name, words):
         if lies(st, *piece) != lies(sc["state"], *ours):
             sys.exit(f"the cube does not match picture {name}: {lies(sc['state'], *ours)}, not {lies(st, *piece)}")
         goal = dict(state=st, colour=colour, new=piece, faces=G.SHADOWS.get(name + ".svg", ((),))[0] if sc["faces"] else ())
+    label = "your cube, seen from above" if name == "above" else "the guide's picture"
+    if name != "above" and other_colours(goal, sc["state"], ours, goal.get("new")):
+        label += ", in other colours"      # or a beginner looks for our colours in it
     t0, place, old, goes = 0, sc["place"], frame(sc), spot(LEFT, sc["faces"])
     if place != goes:
         t0 = film(emit, 0.6, lambda t: frame({**sc, "place": between(place, goes, t)}))
         sc["place"] = goes
         old = frame(sc)
-    sc["goal"] = {**goal, "label": "your cube, seen from above" if name == "above" else "the guide's picture", "place": spot(PICTURE, goal.get("faces"))}
+    sc["goal"] = {**goal, "label": label, "place": spot(PICTURE, goal.get("faces"))}
     sc["new"] = ours
     return t0 + film(emit, 0.6, fade(old, frame(sc)))
 
