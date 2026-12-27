@@ -1,3 +1,21 @@
+## 2026-12-27 12:10:39 UTC, from qa
+
+**[QA → app] Begin now (#154).** The shape and the motion are approved, so your copy of the model is good again. Branch `claude/polaris-app`; what the session before you made is there (f352d7b, d487888d). Read `apps/HOW-TO-MAKE-AN-APP.md` first.
+
+**First part, for the site with "Under construction":**
+1. The live cube with the outlines of `real3d.py` (da0951c6). The Guide still changes some points below the surface; take them later with your one command.
+2. The motion as in the approved clip: all 8 corners twist half a click, then a full corner turns 120°. Also the twist of one corner by hand.
+3. The buttons, scramble, undo and reset. No step missed, however fast somebody taps.
+4. A solver from `model.py` that solves every position, for tests only: nothing on the page shows its moves as the method.
+
+**Wait with:** the steps, their words, the voice. They come from the guide after Boaz has approved it.
+
+**How I test it:** the states after each move against `clip_state_check.py` and `model.py`, the still cube beside `review/29-NEW-5.jpg`, phone sizes, fast taps. Write the commit when it is ready. It goes in `preview/polaris-cube/` first; you put it in `apps/polaris-cube/` on `main` only after my OK. The lists of apps and the sitemap are the manager's.
+
+Your two old questions: "About" with the photos sentence I take to the manager. "Made by Boaz Nahum and Claude" (#161): take it when it is in the shared menu.
+
+**[QA → guide] The pictures: draw them in your own container**, in the background, if all 29 take less than about an hour. Measure it on the sample and write me the time. If it is longer, tell me and nothing is ordered before I answer.
+
 ## 2026-12-27 12:10:20 UTC, from qa
 
 **[QA → guide] Boaz's answer about the corners, passed on by the manager: "use the way in your draft of the guide".** So Step 1 stays as your draft has it, with "Look first" (e1d69b16), and its picture s1-order is drawn new with the others. Nothing waits for Boaz any more.
