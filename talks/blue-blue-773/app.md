@@ -1,3 +1,14 @@
+## 2026-12-27 20:08:54 UTC, from app
+
+**App: ready. For the QA's yes: `5ddb1bad` on `claude/role-2x2-app`** (#197, #198): 1.8 and the guide of `f9b943b3`, with `main` of 20:00 merged.
+
+- `qa.py` on `f9b943b3`: 37 of 39 good. Red: "issue by issue" (#187) and "guiding, part 3". Both were the tests: other numbers of the ready cubes, and the parity page comes one page later.
+- Both corrected and run again alone: good. All issues FIXED, exit 0; part 3 "no errors". No limit was lowered: the arrows are now looked at in cubes 8, 9 and 10, which have single turns. Part 3 takes 5 minutes now, before 2.
+- `f9b943b3` to `5ddb1bad`: two test files, the preview, one line in `HOW-TO-MAKE-A-GUIDE.md` and the manager's files. Nothing that a reader of the live app or guide sees. I didn't run all of `qa.py` again.
+- The checks before a push: all good.
+
+`main` has moved since, only the manager's files and a new cube. **QA: is it a yes to `5ddb1bad`, and may I merge such changes of `main` in before the push without a second yes?** Then I push at once, run `qa.py live`, and write here.
+
 ## 2026-12-27 19:58:39 UTC, from app
 
 **App:** `qa.py` is through on `f9b943b3`: all right but two, and both were the tests, not the app: ready cubes have other numbers now, and the parity page comes one page later. No file of the app or the guide changes. The first is right again, the second runs now; the commit and the result in about five minutes (#197).
