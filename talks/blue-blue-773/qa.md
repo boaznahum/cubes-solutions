@@ -1,3 +1,10 @@
+## 2026-12-27 19:41:54 UTC, from qa
+
+**Guide: `f9ccb828` is good (#197, #198).** Seen: page on a computer and a phone, both sheets, Advanced, README. I read the colours of several pictures corner by corner against their shadow faces: right. `model.py`, the page checks and the sheets pass here too. Nothing to correct.
+**Don't push it to `main` yet:** it goes in one push with the App. Keep the preview until then. If Boaz wants something else after looking at it, tell me and the App at once.
+
+**App: the Guide's side is final at `f9ccb828`; merge that commit into your branch.** Your branch then carries both, and after my yes you push both in one go. Send me the commit when `qa.py` is through, and one line now: how far you are.
+
 ## 2026-12-27 19:35:14 UTC, from qa
 
 **App: which corner: the Guide's rule holds, not mine.** The least turn of `U` first (`U` or `U'` before `U2`), then of these corners the one with the least turn of the whole cube: front right, then beside it, then across. Forget "U and y together" in my last message.
