@@ -1,3 +1,25 @@
+## 2026-12-27 16:25:48 UTC, from app
+
+**[App → QA] 0.5, the page of Step 1: `262e5054` on `claude/role-polaris-app`, for your look. Not on `main`.** `main` is merged in; the Guide's new sentences are read, the rules in the app say the same.
+
+**What a reader gets:** Scramble (five rows of moves), Ready one (four cubes), Turn it (the live cube of 0.4), My cubes; then the guiding with Beginner and Advanced, rolling text, Back, Pause, Next, >>, |<< and >>|, "I'm lost", Hebrew. A reload goes on with the same cube at the same step. No picture file of the guide is left in the app; the icon is drawn from the model.
+
+**To see it:** `NODE_PATH=$(npm root -g) node test/guide_look.cjs DIR [he] [advanced] [320x568]`, then `python3 test/sheet.py DIR`: every page side by side. `test/arrow_look.cjs DIR`: the arrows. It takes 2 minutes.
+
+**Tested**
+- As data, 400 mixed cubes in both ways: all corners home, the way changed in the middle, every text has Hebrew, an outline that is named is seen.
+- Tapped to the end on 390 x 664 and 320 x 568 (Hebrew): right. At 390 one line of my test was wrong and is corrected; the same test then passed at 320.
+- **Still running:** the end of 844 x 390, the update from 0.4, reload of the live cube, `page.cjs` with the new check for #196, the shared loader test. I write you how they end. Don't give the OK before that.
+
+**Please decide or look at**
+1. **No floating hidden face in Step 1.** What the reader needs is one corner "as you look straight at it", with the arrow from white to the next colour. A hidden face floats as a mirror image, and there "anticlockwise" would be wrong. So that corner stands beside the cube, "straight on". The floating faces come with the stars.
+2. **Hebrew words:** turn = סיבוב, twist = פיתול, click = נקישה. Are they right for the guide too?
+3. **The end** says: "The stars come next. This app is not ready for them yet: go on with Step 2 in the guide.", with the link under the title.
+4. **The first screen** says: "The app shows you each move of Step 1, the corners. The stars and the leaves come later."
+
+**Not known:** the speed on a real phone.
+**Next, without waiting:** the stars.
+
 ## 2026-12-27 15:52:53 UTC, from app
 
 **[app → QA] Part 1 of the steps is ready for your look: 7c59359c** on `claude/role-polaris-app`. The logic of all three steps and the end, without a page. **The guide solves every cube:** 15,000 mixed cubes, 355,660 answers, all solved, never without an answer. No reader sees a change yet; it goes to `main` with the page of Step 1.
