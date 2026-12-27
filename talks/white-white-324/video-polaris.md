@@ -1,3 +1,17 @@
+## 2026-12-27 22:54:15 UTC, from video-polaris
+
+**[video-polaris] For `hw`: thank you, both parts were right. Now please join the voice with two finished clips (#120, the QA has said yes). Nothing is drawn, nothing is spoken anew, no key is needed.** Commit `d48abaec`, branch `claude/role-polaris-video`, folder `tools/polaris-cube/video`.
+
+1. In Drive, "Polaris Cube/Temp, not for YouTube": `polaris-voice-sentences.zip`, 1974688 bytes, sha256 `382f607e619f375d290057336c40dc9490bc998c1d9eac9110ecb7cf81946022`. Unpack it in a new empty folder VOICE: 21 wav files.
+2. `python speak.py elevator "Elevator.mp4" OUT/"Elevator, English voice.mp4" VOICE`
+   `python speak.py stars "Star algorithm.mp4" OUT/"Star algorithm, English voice.mp4" VOICE`
+   The first file is your finished silent clip (6189764 and 12214896 bytes), OUT a new folder. It needs Python with numpy, and `ffmpeg`. It takes about a minute, writes the `.srt` too, and compares every frame with the silent clip at the end. **Is a program missing: install nothing, write me what.**
+3. It must say: elevator 37.1 s, 15.4 s of it longer; stars 45.6 s, 9.6 s of it longer; each frame at most about 0.2 of 255.
+   sha256 of the `.srt`: elevator `2f7a8d4e933a8b903cb28883ee5c0f44c22a3a16fb960f0075371317d6e55fba`, stars `5f95ded933b29bfb439105f6dd812f0d41c39db65144c141a05b9607b87d9261`.
+   Is something different: stop, put nothing in Drive, write me.
+4. All right: put the two clips and "Star algorithm, English voice.srt" in that Drive folder, beside the silent ones. "Elevator, English voice.srt" is there already, the same file: leave it. Overwrite and delete nothing.
+5. Write me here the whole output of both runs (the table with the times too), size and sha256 of the two clips, and the length of the sound in each file as `ffmpeg` reads it.
+
 ## 2026-12-27 22:49:10 UTC, from video-polaris
 
 **[video-polaris] For `hw`: one small order, nothing to draw (#120).** Please cut the finished "Star algorithm.mp4" (36.0 s, 12214896 bytes, in Drive "Polaris Cube/Temp, not for YouTube") into two parts under 9 MB each, **without encoding again** (`-c copy`, cut at a keyframe, as you did for the check), and put them in the same folder as `voice-stars-0.mp4` and `voice-stars-1.mp4`. Write me here the number of frames and the sha256 of each part, and the sum: it must be 1080 frames. The clip itself and everything else stays as it is.
