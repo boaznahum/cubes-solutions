@@ -18,7 +18,7 @@ A new rule from Boaz goes in `HOW-TO-MAKE-A-GUIDE.md`, with its date, not here.
 ## Never miss these
 
 - **Never publish a move sequence the model hasn't checked.** It goes in the `CHECKS` table of that folder's `model.py`, and `python3 model.py` passes before you push.
-- **Preview or push?** When a visible change is ready and checked, ask Boaz with buttons (the question tool). He decides.
+- **Push, don't ask** (Boaz, 2026-12-27: "All sessions can push after qa approval", "just publish"): the QA approves, the session pushes to `main`, Boaz reviews on the site. What still needs his yes: `HOW-TO-MAKE-A-GUIDE.md`, section 1, point 4.
 - **Shadow faces:** always draw them where a hidden face matters for the move or sequence of the picture. Don't ask about them (Boaz, 2026-12-26).
 - **Pictures are generated:** change `figures.py`, never an SVG by hand. Guides with realistic pictures run `tools/<guide>/real3d_guide.py` instead of `figures.py`.
 - **Every script goes in `tools/<guide>/`** from the start and is committed with the work. The scratch folder is only for output; a Stop hook checks it.

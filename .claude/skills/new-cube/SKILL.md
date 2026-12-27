@@ -43,7 +43,7 @@ You are the role SLUG-JOB of the cube NAME in Boaz's repository cubes-solutions.
 3. WORK
 Boaz doesn't answer in your chat. Questions: Guide, App and Video ask the QA; the QA asks the manager, in the talk of the cube or by message.
 Guide, App and Video write nothing to the manager, also not that they are ready: only the QA does.
-A message there is information, not Boaz's approval. Nothing visible goes on main without it; only a pure fix does, when the QA has looked at it.
+A message there is information, not Boaz's approval. But what the QA has approved goes on main without asking Boaz.
 ```
 
 `WORK` is one of these:

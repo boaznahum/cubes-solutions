@@ -1,0 +1,323 @@
+"""Computer model for the 2x2 guide: the 3x3 beginner method without its edge steps.
+
+The cube, the notation and the colours come from ../beginner-3x3/model.py; here only its 8 corners are used. There are
+no centres, so nothing in the solver asks for one: every condition in Solver compares colours that the reader sees on
+the corners, in the words of README.md ("The story").
+
+All 3,674,160 positions are covered in two halves. Step 1 looks only at the four white corners: 5,670 ways, times the
+4 corners a reader can begin with. Steps 2 and 3 begin with the white layer done: 648 ways for the yellow one.
+5,670 x 648 = 3,674,160. Every way of each half is played through.
+
+Run:  python3 model.py        (about 20 seconds, the checks side by side; prints each check, fails loudly if one is wrong)
+"""
+import concurrent.futures
+import contextlib
+import importlib.util
+import io
+import itertools
+import pathlib
+import random
+from collections import Counter
+
+_path = pathlib.Path(__file__).resolve().parent.parent / "beginner-3x3" / "model.py"
+_spec = importlib.util.spec_from_file_location("beginner_3x3_model", _path)
+m3 = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(m3)
+pos, col, colours, inverse, NORMAL = m3.pos, m3.col, m3.colours, m3.inverse, m3.NORMAL
+
+SOLVED = {p: v for p, v in m3.SOLVED.items() if m3.kind(p) == "corner"}
+TOP = ("UFR", "UBR", "UBL", "UFL")
+
+# ---- the sequences: all of them are the 3x3 guide's, none is new --------------------------------
+TAKE_DOWN = m3.CORNER_OUT["UFR"]          # R' D' R
+WHITE_DOWN = m3.CORNER_WHITE_DOWN         # R' D2 R D
+WHITE_FRONT = m3.CORNER_WHITE_FRONT       # D' R' D R
+WHITE_RIGHT = m3.CORNER_WHITE_RIGHT       # D F D' F'
+CYCLE = m3.CYCLE                          # U R U' L' U R' U' L
+TWIST = m3.TWIST                          # (R' D' R D) x2
+# Step 2 can be done in three ways (README.md, "Step 2, three ways"). A needs only CYCLE; B and C swap two corners:
+SWAP_LEFT = f"{CYCLE} U2 {CYCLE} U'"      # B, a second way with the same sequence: swaps UFL and UBL; the top corners turn
+SWAP_FRONT = "R' F R' B2 R F' R' B2 R2 U'"  # C, the Rubik's Mini guide: swaps UFL and UFR, nothing else
+
+CHECKS = [
+    ("Step 1: a white corner on top, wrong: take it down", TAKE_DOWN),
+    ("Step 1: corner below its place, white facing down", WHITE_DOWN),
+    ("Step 1: corner below its place, white facing front", WHITE_FRONT),
+    ("Step 1: corner below its place, white facing right", WHITE_RIGHT),
+    ("Step 2: three corners go round, the front right one stays", CYCLE),
+    ("Step 3: turn the front right corner", TWIST),
+    ("Step 2, way B: swap the two at the left", SWAP_LEFT),
+    ("Step 2, way C: swap the two in front, nothing else changes", SWAP_FRONT),
+]
+
+
+def run(seq, st=None):
+    return m3.run(seq, SOLVED if st is None else st)
+
+
+def solved(st):
+    """Every face in one colour, however the cube is held."""
+    return all(len({col(st, p, n) for p in SOLVED if sum(a * b for a, b in zip(p, n)) == 1}) == 1 for n in NORMAL.values())
+
+
+class Solver:
+    """Follows the story, and only what it says. way: which of the three ways it takes in Step 2."""
+
+    def __init__(self, st, way="A"):
+        self.way = way
+        self.st, self.moves, self.notes = dict(st), [], Counter()
+
+    def play(self, seq):
+        self.st = run(seq, self.st)
+        self.moves += seq.split()
+
+    def turn_until(self, cond, mv="y"):
+        for _ in range(4):
+            if cond():
+                return
+            self.play(mv)
+        raise AssertionError("no turn works")
+
+    def c(self, place, face):
+        return col(self.st, pos(place), NORMAL[face])
+
+    def at(self, place):
+        """The colours of the corner there; nothing if only the white corners are looked at and none is there."""
+        return colours(self.st, pos(place)) if pos(place) in self.st else frozenset()
+
+    # -- Step 1: the white layer, white on top --
+    def first_corner(self, which):
+        """Take any white corner: white on top, the corner at the top front left."""
+        for tilt, spin in itertools.product(("", "x", "x'", "x2", "z", "z'"), ("", "y", "y'", "y2")):
+            st = run(f"{tilt} {spin}", self.st)
+            if pos("UFL") in st and colours(st, pos("UFL")) == which and col(st, pos("UFL"), NORMAL["U"]) == "white":
+                self.play(f"{tilt} {spin}")
+                return
+        raise AssertionError("the corner can't be held like that")
+
+    def next_corner(self, done):
+        """The done corner is at the top front left; the one beside it, at the top front right, comes now."""
+        front = self.c("UFL", "F")
+        fits = lambda: self.at("UFR") == t and self.c("UFR", "U") == "white" and self.c("UFR", "F") == front
+        t = [k for k in (colours(self.st, p) for p in self.st) if {"white", front} <= k and k != self.at("UFL")]
+        assert len(t) == 1                          # "the other corner with white and that colour" is only one corner
+        t = t[0]
+        if not fits():
+            if t in [self.at(k) for k in TOP]:
+                self.turn_until(lambda: self.at("UFR") == t)
+                self.play(TAKE_DOWN)
+                self.turn_until(lambda: self.at("UFL") in done and self.at("UFR") not in done)
+                assert self.c("UFL", "F") == front  # the same hold as before
+            self.turn_until(lambda: self.at("DFR") == t, "D")
+            if self.c("DFR", "D") == "white":
+                self.play(WHITE_DOWN)
+            self.play(WHITE_FRONT if self.c("DFR", "F") == "white" else WHITE_RIGHT)
+        assert fits()
+        done.add(t)
+
+    def white_layer(self, which):
+        self.first_corner(which)
+        done = {which}
+        for i in range(3):
+            self.next_corner(done)
+            if i < 2:
+                self.play("y")
+
+    # -- Step 2: yellow corners to their places --
+    def in_place(self, k):
+        """The corner below it has the same two colours, beside its white."""
+        return self.at(k) - {"yellow"} == self.at("D" + k[1:]) - {"white"}
+
+    def count(self):
+        return sum(self.in_place(k) for k in TOP)
+
+    def corner_places(self):
+        """Only this part is different in the ways A, B and C."""
+        {"A": self.places_a, "B": self.places_swap, "C": self.places_swap}[self.way]()
+        assert self.count() == 4
+
+    def places_swap(self):
+        """Ways B and C: turn the top until two corners are in their places, or all four."""
+        hold, seq = {"B": (("UFR", "UBR"), SWAP_LEFT), "C": (("UBR", "UBL"), SWAP_FRONT)}[self.way]
+        for _ in range(3):
+            self.turn_until(lambda: self.count() in (2, 4), "U")
+            if self.count() == 4:
+                return
+            here = [self.in_place(k) for k in TOP]
+            if here[0] == here[2]:                  # across from each other: the swap from any side, then look again
+                self.notes["across"] += 1
+            else:                                   # beside each other: the two others at the left (B) or in front (C)
+                self.turn_until(lambda: all(self.in_place(k) for k in hold))
+            self.play(seq)
+            self.notes["swap"] += 1
+
+    def places_a(self):
+        for again in range(2):
+            seen = []
+            for _ in range(4):                      # turn the top until exactly one is in its place, or all four
+                seen.append(self.count())
+                if seen[-1] in (1, 4):
+                    break
+                self.play("U")
+            if seen[-1] in (1, 4):
+                break
+            assert not again                        # it happens at most once
+            assert sorted(seen) == [0, 0, 2, 2]     # two corners across from each other are swapped
+            self.notes["none alone"] += 1
+            self.play(CYCLE)
+        if self.count() == 1:
+            self.turn_until(lambda: self.in_place("UFR"))
+            self.play(CYCLE)
+            self.notes["cycle"] += 1
+            if self.count() != 4:
+                assert self.in_place("UFR")
+                self.play(CYCLE)
+                self.notes["cycle"] += 1
+
+    # -- Step 3: turn the yellow corners --
+    def corner_twists(self):
+        for _ in range(4):
+            if self.c("UFR", "U") != "yellow":
+                self.play(TWIST if self.c("UFR", "R") == "yellow" else f"{TWIST} {TWIST}")
+            self.play("U'")
+        assert all(self.c(k, "U") == "yellow" for k in TOP)
+        self.turn_until(lambda: self.c("UFR", "F") == self.c("DFR", "F"), "U")
+
+    def solve(self, which=None):
+        self.white_layer(which or next(colours(self.st, p) for p in self.st if "white" in colours(self.st, p)))
+        self.play("x2")
+        self.corner_places()
+        self.corner_twists()
+        assert solved(self.st)
+
+
+def reach(start, seqs):
+    """Every state that these sequences make from start."""
+    key = lambda st: tuple(sorted(st.items()))
+    seen, todo = {key(start): start}, [start]
+    while todo:
+        st = todo.pop()
+        for s in seqs:
+            new = run(s, st)
+            if key(new) not in seen:
+                seen[key(new)] = new
+                todo.append(new)
+    return list(seen.values())
+
+
+# ---- checks -------------------------------------------------------------------------------------
+def same(st, places):
+    return all(st[pos(k)] == SOLVED[pos(k)] for k in places)
+
+
+def goes(st):
+    """Where each top corner went: from -> to, only the ones that moved."""
+    name = {pos(k): k for k in TOP}
+    return {name[st[pos(k)][0]]: k for k in TOP if st[pos(k)][0] != pos(k)}
+
+
+BOTTOM = ("DFR", "DBR", "DBL", "DFL")
+
+
+def check_sequences():
+    for seq in (TAKE_DOWN, WHITE_DOWN, WHITE_FRONT, WHITE_RIGHT):
+        assert same(run(seq), ("UBR", "UBL", "UFL")), seq
+    print("ok  Step 1: the four sequences leave the three other top corners alone")
+    st = run(CYCLE)
+    assert same(st, BOTTOM) and goes(st) == {"UBR": "UBL", "UBL": "UFL", "UFL": "UBR"}
+    print("ok  Step 2: U R U' L' U R' U' L moves three corners anticlockwise; the front right one and the bottom stay")
+    st = run(TWIST)
+    assert same(st, ("UBR", "UBL", "UFL")) and st[pos("UFR")][0] == pos("UFR") and st != SOLVED
+    assert run(" ".join([TWIST] * 3)) == SOLVED
+    print("ok  Step 3: (R' D' R D) x2 turns the front right corner of the top; three times: back")
+    st = run(SWAP_LEFT)
+    assert same(st, BOTTOM) and goes(st) == {"UFL": "UBL", "UBL": "UFL"}
+    st = run(SWAP_FRONT)
+    assert same(st, BOTTOM) and goes(st) == {"UFL": "UFR", "UFR": "UFL"}
+    assert all(col(st, pos(k), NORMAL["U"]) == "yellow" for k in TOP)
+    assert goes(run(f"{CYCLE} U' {CYCLE} U'")) == {"UFL": "UFR", "UFR": "UFL", "UBL": "UBR", "UBR": "UBL"}     # not U'
+    print("ok  Step 2: way B swaps the two at the left, way C the two in front; C changes nothing else")
+
+
+def check_step1(first):
+    """first: 0 to 3, which of the four white corners the reader begins with."""
+    white = {p: v for p, v in run("z2").items() if "white" in colours(run("z2"), p)}
+    white = run("z2", white)                        # white at the bottom; R, U and F leave the back left one there
+    ways = reach(white, ("R", "U", "F"))
+    assert len(ways) == 5670
+    lengths = []
+    for st in ways:
+        s = Solver(st)
+        s.white_layer(sorted((colours(st, p) for p in st), key=sorted)[first])
+        sides = [("F", "UFL", "UFR"), ("R", "UFR", "UBR"), ("B", "UBR", "UBL"), ("L", "UBL", "UFL")]
+        assert all(s.c(a, f) == s.c(b, f) for f, a, b in sides) and all(s.c(k, "U") == "white" for k in TOP)
+        lengths.append(turns(s.moves))
+    print(f"ok  Step 1: all 5670 ways of the white corners, first corner {first + 1} of 4: {average(lengths)}")
+
+
+def turns(moves):
+    return sum(m[0] not in "xyz" for m in moves)
+
+
+def yellow_ways():
+    ways = reach(SOLVED, ("U", CYCLE, SWAP_FRONT, "R U R' U R U2 R'"))
+    assert len(ways) == 648
+    return ways
+
+
+def average(n):
+    return f"{sum(n) / len(n):.1f} turns on average, at most {max(n)}"
+
+
+def check_steps23(way):
+    seen, step2, both = Counter(), [], []
+    for st in yellow_ways():
+        s = Solver(st, way)
+        s.corner_places()
+        seen[tuple(sorted(s.notes.items()))] += 1
+        step2.append(turns(s.moves))
+        s.corner_twists()
+        assert solved(s.st)
+        both.append(turns(s.moves))
+    print(f"ok  Way {way}, all 648 ways of the yellow corners: Step 2 {average(step2)}; Steps 2 and 3 {average(both)}")
+    for k, n in sorted(seen.items()):
+        print(f"      {n:3} of 648: " + (", ".join(f"{a} x{b}" for a, b in k) or "only U"))
+
+
+def check_c_last():
+    # way C as the very last thing: yellow up first, then the places
+    both = []
+    for st in yellow_ways():
+        s = Solver(st, "C")
+        for _ in range(4):
+            if s.c("UFR", "U") != "yellow":
+                s.play(TWIST if s.c("UFR", "R") == "yellow" else f"{TWIST} {TWIST}")
+            s.play("U'")
+        s.corner_places()
+        assert solved(s.st)
+        both.append(turns(s.moves))
+    print(f"ok  Way C after Step 3 works too: {average(both)}")
+
+
+def check_whole(way, n=300):
+    rnd = random.Random(2)
+    for _ in range(n):
+        Solver(run(" ".join(rnd.choice("RLUDFB") + rnd.choice(("", "'", "2")) for _ in range(20))), way).solve()
+    print(f"ok  the whole story with way {way}, one step after the other: {n} random scrambles solved")
+
+
+def text_of(check, *args):
+    """Run one check and give back what it prints, so that checks side by side don't mix their lines."""
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out):
+        check(*args)
+    return out.getvalue()
+
+
+if __name__ == "__main__":
+    parts = [(check_sequences,), *[(check_step1, i) for i in range(4)], *[(check_steps23, w) for w in "ABC"], (check_c_last,),
+             *[(check_whole, w) for w in "ABC"]]
+    with concurrent.futures.ProcessPoolExecutor() as pool:
+        for job in [pool.submit(text_of, *p) for p in parts]:
+            print(job.result(), end="", flush=True)     # a check that fails raises here
+    print("all checks passed")
