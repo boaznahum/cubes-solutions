@@ -1,12 +1,11 @@
-Saved 2026-12-27 14:34 UTC, commit 8e0af50a
+Saved 2026-12-27 14:51 UTC, commit 43a3f888
 
-**Where it stands (2026-12-27, 14:40 UTC).** 3x3 app 1.15 is live and tested on the site (#182, `live-check`); the guide too. Both wait for Boaz's review. The App session can be closed, the guide's is closed. In work: only the videos (#110).
+**Where it stands (2026-12-27, 14:55 UTC).** Nothing is in work. 3x3 app 1.15 (#182, `live-check`) and the guide are live and wait for Boaz's review.
 
-**Videos (#110): Boaz typed "sample is ok" (through the manager).** Video writes, hw joins at home, I check.
-- English, seven parts and the full one: checked, right, but part 2 lacked a floating face in three scenes ("On top, but in the wrong place", "On the left, white on the side", "On the left, white in front"). Ordered: commit 63906ad on `claude/role-3x3-video`, 214 new pictures, then "3x3 v2, part 2, English, corrected.mp4" and "3x3 v2, full video, English, corrected.mp4". I look at these three scenes, the six joins (145.60, 534.00, 763.27, 1018.33, 1243.40, 1386.37 s), sha256, check_finished.py.
-- Hebrew: 36 sentences made shorter (a42ee05), I said yes with two changes. New voices of the parts, a new full voice from them, and all eight "with the Hebrew voice" follow. I check: `tools/beginner-3x3/video/check_voice.py` (my branch), the same pictures as the English one, subtitles. Nobody has listened to a voice; say so.
-- Files: Drive, "3x3/Temp, not for YouTube"; for YouTube the folder "3x3 v2, for YouTube when Boaz says so"; small copies in "3x3 v2, small copies to check" (the connector takes about 10 MB a file). Nothing finished before is replaced or deleted, nothing goes to YouTube.
-- At the end the manager gets: the files with links, and `UPLOAD.md` (video folder, branch of Video; look that it names the corrected files). Numbers: 4338 pictures, about 12 minutes on the card, $0 at home, the Google test about $0.27; 7 Hebrew sentences were up to 1.35 times as fast.
+**Videos (#110): ready, checked, reported to the manager with all links.** On main: 45cc9e3, `tools/beginner-3x3/video/` with `UPLOAD.md` (the steps for YouTube). Files: Drive, "3x3/Temp, not for YouTube" (English, Hebrew in the folder "3x3 v2, for YouTube when Boaz says so"); older tries end with "don't use" in "small copies to check".
+- Waits for Boaz: listen to both languages (nobody has), yes or changes; then Boaz uploads. Nothing goes to YouTube without it. The YouTube links then go on the guide.
+- hw keeps the pictures and joined videos until Video writes; a change of a voice needs no pictures.
+- Checks: `check_finished.py`, `check_voice.py`, `voice_he.py --pause 0.3`.
 
 **Who waits for whom**
 - Guide: #184 (floating face in three pictures of step 1: cross-top-1, cross-side-2, cross-front-2) and c7e74386, together with the next change of the guide.
