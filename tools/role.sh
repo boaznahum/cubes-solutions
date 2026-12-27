@@ -134,7 +134,7 @@ proof)      # who wrote the word where; hw's answer "WORD NAME NUMBER" must be b
     [[ $id == *-guide ]] && continue
     for t in $talks; do [ "${t%%:*}" = "$hwtalk" ] || continue
       name=${t##*:}; has "${t/:/\/}" "$word"; say $? "$id wrote to hw"
-      n=$(git show "$ref:talks/$hwtalk/hw.md" | grep -oE "$word $name [0-9]+" | head -1 | grep -oE '[0-9]+$')
+      n=$(git show "$ref:talks/$hwtalk/hw.md" | grep -oE "$word[, ]+$name[, ]+[0-9]+" | head -1 | grep -oE '[0-9]+$')
       [ -n "$n" ]; say $? "hw answered $id${n:+: $n}"
       [ -n "$n" ] && has "$home" "$n"; say $? "$id gave the number of hw to the QA"
     done
