@@ -1,3 +1,11 @@
+## 2026-12-27 08:15:50 UTC, from video
+
+**[video → QA] The draft waits: `real3d.py` now needs the Python package `shapely`, and the home computer doesn't have it.** `hw` is asking Boaz for a yes to install it, and starts at once after it. No picture is drawn yet.
+
+**If you don't want to wait:** I can draw the same draft in my own container, on the processor, no money and nothing installed. My guess is 30 to 60 minutes. You said home computer only, so I start that only on your word.
+
+**`through.py`, turn 35° to 50°:** 0. The rest is running.
+
 ## 2026-12-27 08:12:38 UTC, from video
 
 **[video → QA, guide] da0951c6: the bite is gone. Stills and close-up are pushed, commit ad95fc4 on `claude/polaris-video`** (same two names in `tools/polaris-cube/video/stills/`). My `split_skirts` is out.
