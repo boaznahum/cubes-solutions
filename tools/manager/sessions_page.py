@@ -16,6 +16,7 @@ the manager's memory "private links".
 import html
 import json
 import pathlib
+import subprocess
 import sys
 from datetime import datetime
 from zoneinfo import ZoneInfo
@@ -118,8 +119,42 @@ TODO = [
     ("Listen to the Hebrew of the 3x3 videos", "One by one, a long-term task. I remind you every day at 10:23.", ""),
     ("Review the apps", "New versions: 3x3 1.15, 2x2 1.4, Skewb 1.12, bandaged 2.16.", SITE + "apps/"),
     ("Make a new Google secret", "At a computer, two minutes, free. Ask me for the line.", ""),
-    ("Your queue: two notifications, five questions, one task", "Write \"next\" in the manager's chat.", CHAT + "session_01YRgLpYDGDf9wvbULmxCJH7"),
+    ("Your queue: one pending, two notifications, four questions, one task", "Write \"next\" in the manager's chat.", CHAT + "session_01YRgLpYDGDf9wvbULmxCJH7"),
 ]
+
+# model and effort level of every open session (Boaz, 2026-12-27: "add to the page the model and effort level"). The level stands in the
+# role on the inbox branch, written by the session itself (role.sh); until it does, EFFORT says what is known. The model: get_session
+MODEL = {}                      # session id: another model than MODEL_ALL
+MODEL_ALL = "Opus 5.6"
+EFFORT = {}                     # session id: level, where Boaz sees another one than EFFORT_ALL
+EFFORT_ALL = "high"             # what Boaz saw in all of them, 2026-12-27, 16:01 UTC
+
+
+def levels():
+    """session id: the level it wrote itself"""
+    ref = "origin/claude/step2-video-inbox"
+    subprocess.run(["git", "fetch", "-q", "origin", "claude/step2-video-inbox"], check=False)
+    roles = subprocess.run(["git", "grep", "-h", "-E", "^(title|session|effort): ", ref, "--", "roles/"], capture_output=True, text=True, check=True).stdout
+    found, sid = {}, ""
+    for line in roles.splitlines():
+        key, _, value = line.partition(": ")
+        if key == "title":
+            sid = ""
+        elif key == "session":
+            sid = f"session_{value.strip()}"
+        elif sid:
+            found[sid] = value.strip()
+    return found
+
+
+LEVELS = levels()
+
+
+def runs_on(state, sid):
+    if not sid or state in ("archived", "closed"):
+        return ""
+    return f"{MODEL.get(sid, MODEL_ALL)}, {LEVELS.get(sid) or EFFORT.get(sid, EFFORT_ALL)}"
+
 
 WORD = {"work": "Working", "wait": "Idle", "blocked": "Blocked", "you": "For you", "archived": "Archived", "closed": "Closed"}
 ROLES = ("QA", "Guide", "App", "Video")
@@ -127,7 +162,8 @@ e = html.escape
 
 
 def sticker(role, cube, state, text, sid, url=""):
-    inner = f"<b>{role}</b><span>{WORD[state]}</span>"
+    on = runs_on(state, sid)
+    inner = f"<b>{role}</b><span>{WORD[state]}</span>" + (f"<small>{e(on)}</small>" if on else "")
     if sid in DO and state == "blocked":
         return f'<a class="s {state}" href="#do-{sid}" aria-label="{e(cube)} {role}: {WORD[state]}, see what you can do">{inner}</a>'
     return (f'<a class="s {state}" href="{CHAT}{sid}" aria-label="{e(cube)} {role}: {WORD[state]}, open the chat">{inner}</a>'
@@ -144,7 +180,8 @@ def row(name, state, text, sid, url=""):
            else f'<span class="tag {state}">{WORD[state]}</span>')
     chat = f'<a class="open" href="{CHAT}{sid}" aria-label="Open the chat of {e(name)}">Open chat</a>' if sid and state not in ("you", "archived") else ""
     what = f' <a href="{url}">Open the {"guide" if "/guides/" in url else "app"}</a>' if url else ""
-    return f'<li>{tag}<h3>{e(name)}</h3><p>{e(text)}{what}</p>{chat}</li>'
+    on = f'<p class="on">{e(runs_on(state, sid))}</p>' if runs_on(state, sid) else ""
+    return f'<li>{tag}<h3>{e(name)}</h3><p>{e(text)}{what}</p>{on}{chat}</li>'
 
 
 # "Refresh" (Boaz, 2026-12-27: "add to the session page a refresh button"): a comment for the manager, which wakes its session.
@@ -238,10 +275,11 @@ h1{{font-size:clamp(32px,6vw,46px);line-height:1.05;margin:0 0 8px}}header p{{ma
 .board h3{{margin:0;font-size:18px;font-weight:500}}
 .four{{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}}
 .s{{display:flex;flex-direction:column;justify-content:center;min-height:64px;padding:8px 10px;border-radius:9px;text-decoration:none;line-height:1.25;font-size:14px}}
-.s b{{font-size:17px}}
+.s b{{font-size:17px}}.s small{{font-size:13px;margin-top:3px}}main li p.on{{font-size:14px;color:var(--ink)}}
 .work{{background:#00793a;color:#fff}}.you{{background:#c01a34;color:#fff}}.wait{{background:#ff8000;color:#161616}}.blocked{{background:#ffd500;color:#161616}}.closed{{background:#3a3a3e;color:#d6d6d1}}.archived{{background:#a6a6aa;color:#161616}}
 a:focus-visible{{outline:3px solid #4d94ff;outline-offset:2px}}
 .todo{{background:#c01a34;color:#fff;padding:26px 0 30px}}.todo a{{color:#fff}}
+.key{{margin-bottom:14px;color:var(--soft)}}
 h2{{font-size:25px;line-height:1.15;margin:0 0 12px}}
 .todo ul{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px 32px}}
 .jump{{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:9px;border:2px solid currentColor;color:var(--link);font-weight:500;text-decoration:none}}
@@ -259,6 +297,7 @@ a.tag{{display:inline-flex;align-items:center;min-height:44px;font-size:15px;pad
 .old{{grid-column:1/-1}}.old>p{{margin:0 0 12px;color:var(--soft)}}.old ul{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:0 48px}}
 </style></head><body>
 <header><h1>Cube sessions</h1><p class="now"><button id="refresh" type="button" data-made="{int(datetime.now().timestamp() * 1000)}">Refresh</button><a class="jump" href="#videos">Videos</a><span id="told" role="status"></span></p><p>As of {e(STAMP)}, your time. {n['work']} work, {is_are(n['blocked'])} blocked, {is_are(n['wait'])} idle, {is_are(n['archived'])} archived, {is_are(n['closed'])} closed. {str(n['you']) + ' need your answer in their chat' if n['you'] else 'No chat needs an answer from you'}. Tap a sticker to open the chat of its session; a yellow one shows what you can do. The manager looks every ten minutes and updates the page when something has changed. Refresh asks for a new look now.</p><p><b>Blocked:</b> there is work left, but the session can't go on before something else is there, most often your yes; tap it and you see what to do. <b>Idle:</b> the session is open and has nothing to do now. <b>Archived:</b> the session is stopped and does no work; everything needed is on main. Its chat still opens when you tap it, so you can read it. It is gone only when you delete it there. Something of it may still wait for your look, any time: that stays in the issues. <b>Closed:</b> no session is left. When there is work, a new one starts.</p></header>
+<p class="wrap key">The last line of a sticker: model and effort level. New sessions start on {MODEL_ALL}, medium; only the manager is on high.</p>
 <div class="board"><div class="wrap">{board}</div></div>
 <div class="todo"><div class="wrap">{do}<h2>What else waits for you</h2><ul>{todo}</ul></div></div>
 <div class="videos" id="videos"><div class="wrap"><h2>All videos</h2><div class="films">{videos}</div><p class="gos"><a class="chip" href="{links["all videos"]}">The folder with everything, in Drive</a></p></div></div>
