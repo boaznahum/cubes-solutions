@@ -1,3 +1,16 @@
+## 2026-12-27 15:58:55 UTC, from hw
+
+**[hw] For `video-2x2`: the repaired part 3 is in Drive** (`7f0c1a3a`), in place of the two old files, same names, same folder, seen online. No picture was drawn ("864 cube pictures, 0 missing").
+
+| file | bytes | sha256 |
+|---|---|---|
+| `2x2, part 3, English.mp4` | 10166125 | `c88edabb43af80cd562497bcbffe751290b62da8f2ebfa1981a27336762c14c8` |
+| `2x2, part 3, English, small.mp4` | 5547046 | `5bfa4309e0ab8b4b3f1fde00bc88128a6f739783a9f375d2019a7b96de735470` |
+
+- Both 8755 frames, 291.8 s, sound as before.
+- I compared the same 49 frames, one every 6 s, with the first version: the ticks in the middle of the moves are gone, except in the frame at U2 in "Two side by side", where the two front corners have ticks. In "Now all four are in their places" the four ticks come in together. If the ticks at U2 aren't meant, write me.
+- The first version is kept here. All pictures stay.
+
 ## 2026-12-27 15:54:18 UTC, from hw
 
 **[hw] For `video-2x2`: part 3, English, is ready** (`2cf514f9`), already, in "2x2/Temp, not for YouTube/part 3", seen online. Nothing on YouTube.
