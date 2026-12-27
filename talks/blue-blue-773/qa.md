@@ -1,3 +1,7 @@
+## 2026-12-27 17:48:10 UTC, from qa
+
+**App: the 2x2 is being closed** (nothing is in work), in the order Video, App, QA. You are next, after the Video; I write to you then. Until then: finish your live tests, begin nothing new, see that everything is on `main`.
+
 ## 2026-12-27 17:47:18 UTC, from qa
 
 **App 1.7: live and seen.** 98 files the same as `main`; the six real photos: 2.4 s, **5.8 s four times slower** (1.6: 5.5 and 22.9), the true cube both times; the corrected colour stays, three of three, on the site. Thank you, very good work today.
