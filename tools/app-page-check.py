@@ -2,7 +2,7 @@
 
 1. Every folder in apps/ is in the table "The apps", with its app session and its QA session, and has the files that every app must have.
 2. "The features": every feature says something for every app: yes, todo, no: why, or an issue (#14).
-3. Every issue of every app, and every one with the label "all-apps", is named on the page. A cell with an issue that is live now must say yes. LOOK: a cell with yes, and the issue isn't live: is it in work again after Boaz's comment, or is the cell wrong? No error.
+3. Every issue of every app, and every one with the label "all-apps", is named on the page. A cell with an issue that is live now must say yes. An issue for all apps has a line for each app, "- [ ] 3x3 app: live, ...": that line counts. LOOK: a cell with yes, and the issue isn't live: is it in work again after Boaz's comment, or is the cell wrong? No error.
 --offline: without GitHub, so without 3. Exit 1: something is wrong. Every QA runs it (test/qa.py)."""
 import json
 import os
@@ -66,11 +66,15 @@ for r in rows:
 
 if "--offline" not in sys.argv:
     named, done, topic, look = {int(n) for n in re.findall(r"#(\d+)", text)}, {}, {}, []
+    lines = {}      # (issue for all apps, app): is it live there?
     for a, b in re.findall(r"#(\d+) to #(\d+)", text):
         named |= set(range(int(a), int(b) + 1))
     for i in issues():
         labels, n = [x["name"] for x in i["labels"]], i["number"]
         topic[n], done[n] = i["title"].split(":")[0], i["state"] == "closed" or "live-check" in labels
+        if "all-apps" in labels:
+            for tick, app, state in re.findall(r"^- \[(.)\] ([^:\n]+): *(\w+)", i["body"] or "", re.M):
+                lines[n, app] = i["state"] == "closed" or tick == "x" or state in ("live", "no")
         if topic[n] in begun:
             continue
         if (topic[n] in apps or topic[n].endswith(" app") or topic[n].lower() == "all apps" or "all-apps" in labels) and n not in named and i.get("state_reason") != "not_planned":
@@ -78,11 +82,11 @@ if "--offline" not in sys.argv:
         if topic[n].endswith(" app") and topic[n] not in apps:
             bad.append(f'#{n}: the topic "{topic[n]}" is not in the table "The apps"')
     for label, feature, cell in cells:
-        mine = [int(n) for n in re.findall(r"#(\d+)", feature) if topic.get(int(n)) == label]
-        if re.fullmatch(r"#\d+", cell) and done.get(int(cell[1:])):
+        mine = [int(n) for n in re.findall(r"#(\d+)", feature) if topic.get(int(n)) == label or (int(n), label) in lines]
+        if re.fullmatch(r"#\d+", cell) and lines.get((int(cell[1:]), label), done.get(int(cell[1:]))):
             bad.append(f'{label}, "{feature[:60]}": {cell} is live, so the cell is yes')
         for n in mine if cell == "yes" else []:
-            if not done[n]:
+            if not lines.get((n, label), done[n]):
                 look.append(f'LOOK  {label}, "{feature[:60]}": yes, but #{n} is not live. Right only if it was live and is in work again')
     print("\n".join(look), end="\n" if look else "")
 
