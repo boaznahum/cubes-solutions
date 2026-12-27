@@ -28,10 +28,10 @@ ROWS = {
         ("archived", "The videos are finished and wait in your queue.", "session_01YRgLpZeW2vCDHyhh8pAnHw"),
     ],
     "2x2": [
-        ("work", "App 1.3 and the guide's new Step 2 are live. Now: \"parity\" is named in guide, app and video.", "session_01YRgLpbRkszsPoFGJZN8u3C"),
-        ("work", "The new Step 2 is live. Now it says that two swapped corners are a parity.", "session_01YRgLpba9A4G7evyEXbtxem"),
-        ("work", "1.2 is live, with the second tap on Next. 1.3 is live: your way in Step 2, and two swapped-corner examples. Now the English voice gets louder, and it names the parity.", "session_01YRgLpb8tcwdaoJKCmiY4Gq"),
-        ("wait", "The sample is ready, English and Hebrew: it is the first in your queue. The four parts are made after your yes.", "session_01YRgLpavZiEwDeyjpSEXBTu"),
+        ("work", "The parity is approved in the guide. It goes live with app 1.4, which this session checks next.", "session_01YRgLpbRkszsPoFGJZN8u3C"),
+        ("wait", "The parity is written and approved, on the page and on both cheat sheets. It goes live with app 1.4.", "session_01YRgLpba9A4G7evyEXbtxem"),
+        ("work", "1.3 is live: your way in Step 2, and two swapped-corner examples. Now 1.4: it names the parity, and the English voice is louder.", "session_01YRgLpb8tcwdaoJKCmiY4Gq"),
+        ("wait", "The sample is ready, English and Hebrew: it is the first question in your queue. The parity is in the text of the videos. The four parts are made after your yes.", "session_01YRgLpavZiEwDeyjpSEXBTu"),
     ],
     "Skewb": [
         ("archived", "App 1.12 and the guide are live and tested. Starts again when you have comments.", "session_01YRgLpYZcpupFi5uwpVvawu"),
