@@ -1,10 +1,8 @@
-"""The subtitles of a script, English and Hebrew, and the seconds at which its turns begin: what the Hebrew voice needs.
+"""The subtitles of a script, English and Hebrew, and the seconds at which its turns begin.
 
     python3 subtitles.py sample-step3 OUTDIR       # OUTDIR/sample-step3.en.srt, .he.srt, .turns.txt
 
-The times come from sound/ (make.py SCRIPT --sound), the Hebrew from hebrew.txt; it stops if a sentence has none. Then:
-
-    python3 ../../bandaged-5x5/video/voice_he.py VIDEO.mp4 OUTDIR/sample-step3.he.srt OUT.mp4 --voice Umbriel
+The times come from sound/ (make.py SCRIPT --sound), the Hebrew from hebrew.txt; it stops if a sentence has none.
 
 After tools/beginner-3x3/video/youtube.py on claude/role-3x3-video (2a9d5d94).
 """

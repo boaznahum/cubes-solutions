@@ -38,4 +38,5 @@ The commands of a script are the 3x3's. Different here:
 | `trace.py` | where every corner is, move after move: to write the words and outlines of a script |
 | `check.py` | every turn ends as the cube after it; `--real SHEET.png`: the realistic cube shows the right colours |
 | `hebrew.txt` | the Hebrew of each sentence |
-| `subtitles.py` | the subtitles in both languages and the seconds of the turns, for the Hebrew voice |
+| `subtitles.py` | the subtitles in both languages, and the seconds of the turns |
+| `voice_he.py` | the Hebrew voice, into `sound/`; at normal speed, only long pauses are made short |
