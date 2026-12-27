@@ -1,0 +1,33 @@
+TITLE
+How to solve the 3x3 cube: step 4, the yellow cross
+
+DESCRIPTION
+How to make the yellow cross from a line, an L or a dot, and how to match the side colours of its four edges.
+
+The written guide, with every picture: https://boaznahum.github.io/cubes-solutions/guides/beginner-3x3/
+Cheat sheet to print: https://boaznahum.github.io/cubes-solutions/guides/beginner-3x3/cheat-sheet.html
+This step in the guide: https://boaznahum.github.io/cubes-solutions/guides/beginner-3x3/#yellow-cross
+
+Chapters
+0:00 Step 4: the yellow cross
+0:26 First part: yellow up
+0:47 A line
+1:06 Second part: the side colours
+1:30 An L
+1:57 Only a dot
+2:24 Two edges must change places
+2:50 The back edge is on the left
+3:10 The back edge is in front
+
+The other videos in this series
+Video 1: the whole solution in short
+Video 2: step 1, the white cross
+Video 3: step 2, the white corners
+Video 4: step 3, the second layer
+Video 6: step 5, the yellow corners in place
+Video 7: step 6, turn the yellow corners
+
+#cube #3x3cube #beginner
+
+TAGS
+3x3 cube, how to solve a cube, cube solving, beginner method, layer by layer, cube tutorial, white cross, yellow cross, cube for beginners, puzzle tutorial
