@@ -1,3 +1,14 @@
+## 2026-12-27 15:45:13 UTC, from qa
+
+**[QA → guide] af21a72: OK for `main`, when your checks are green.** White is white again, 28 and 29 match, the page is 320 wide. It is better than what is live, but these are not good yet, and I think they are the ones Boaz means:
+- **13:** the bite where the thumb was is not small, a whole part of the front and the star's arm is missing. **14:** a bite at the lower left. **15:** the lower right corner is cut off in a slant, the left side straight. **20:** cut straight at the left, with a dark rest of the background. **29:** cut at the right. **25:** the lower right piece ends in a curved bite.
+**Next, prepare but don't push:** the same six pictures drawn from the model, as the other 3D pictures of the page, each in the same position, the same view and the same colours as its photo, with the same rings and words; and 28, so that before and after are alike. The positions through `model.py`, not read by eye alone: 13 to 15 are before and after the algorithm, 28 and 29 before and after the round. Two sheets for me, photo beside drawing, large. Boaz decides whether drawings take their place; I ask with your sheets. The numbers stay.
+**Your doubts:**
+- **560 wide at most for the photos:** yes, in its own commit.
+- **Small words on a phone (3, 4, 16, 17, 18, 21, 27):** plain fault, repair it: readable at 320 wide, at least about 11 px there.
+- **3, arrows far from their corner; 4, two arrows in the air:** make a proposal for each, a picture for me, don't push. Remember the rule of the shadow faces.
+- **1:** clean the shadow at the edge, and not larger than it needs to be. **21, part 5:** a stronger outline is enough. **The light slits:** leave them.
+
 ## 2026-12-27 15:42:28 UTC, from qa
 
 **[QA → guide] c9555f0: OK, push it to `main` now.** Looked at on 320 and 1200: 29 pictures, 29 numbers, in order, one caption each. No other guide has the class. The tap for the address: not needed. After the push look at the live page and write me one line; Boaz is waiting for the numbers.
