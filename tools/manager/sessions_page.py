@@ -38,7 +38,7 @@ ROWS = {
         ("work", "App 1.5 is live and tested. Now looks at the four English videos as they come.", "session_01YRgLpbRkszsPoFGJZN8u3C"),
         ("archived", "The guide is finished and live: the parity, your photo of the solved cube, all pictures sharp on a phone.", "session_01YRgLpba9A4G7evyEXbtxem"),
         ("work", "1.5 is live: enter a cube by hand, without photos. Now a better reader for photos of a cube like yours, without black edges.", "session_01YRgLpb8tcwdaoJKCmiY4Gq"),
-        ("work", "All four English videos are being drawn. Part 3 is checked.", "session_01YRgLpavZiEwDeyjpSEXBTu"),
+        ("work", "All four English videos are drawn. Checks them now; then you get the links.", "session_01YRgLpavZiEwDeyjpSEXBTu"),
     ],
     "Skewb": [
         ("archived", "App 1.12 and the guide are live and tested. Starts again when you have comments.", "session_01YRgLpYZcpupFi5uwpVvawu"),
@@ -62,7 +62,7 @@ ROWS = {
 
 OTHERS = [
     ("Manager", "work", "This is me. Brings your answers to the sessions, and their news to you.", "session_01YRgLpYDGDf9wvbULmxCJH7"),
-    ("Home computer", "work", "Draws the four English 2x2 videos. Then the 3x3 videos with your GAN.", "session_01YRgLpYm78de65kZ4M4DSwV"),
+    ("Home computer", "wait", "The four English 2x2 videos are drawn. Next: the 3x3 videos with your GAN, when their order comes.", "session_01YRgLpYm78de65kZ4M4DSwV"),
     ("Google (reserve)", "archived", "Closed, nothing runs there. Starts again if the home computer fails, and draws nothing without your yes.", "session_01YRgLpaVqup5FTN9TLM6KXj"),
     ("Shared code", "archived", "The code that all the apps use. Nothing in work.", "session_01YRgLpaL7n9fNo2UDYEXmrz"),
 ]
@@ -126,7 +126,7 @@ TODO = [
 # role on the inbox branch, written by the session itself (role.sh); until it does, EFFORT says what is known. The model: get_session
 MODEL = {}                      # session id: another model than MODEL_ALL
 MODEL_ALL = "Opus 5.6"
-EFFORT = {"session_01YRgLpcvMc2ZnBwPukhRHoJ": "medium"}                     # session id: level, where Boaz sees another one than EFFORT_ALL
+EFFORT = {"session_01YRgLpcvMc2ZnBwPukhRHoJ": "medium", "session_01YRgLpYm78de65kZ4M4DSwV": "medium", "session_01YRgLpbRkszsPoFGJZN8u3C": "medium"}                     # session id: level, where Boaz sees another one than EFFORT_ALL
 EFFORT_ALL = "high"             # what Boaz saw in all of them, 2026-12-27, 16:01 UTC
 
 
