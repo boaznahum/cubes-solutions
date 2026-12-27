@@ -1,17 +1,20 @@
-Saved 2026-12-27 15:56 UTC, commit 14e8b0a7
+Saved 2026-12-27 17:07 UTC, commit 1c16ce06
 
-# Memory of 2x2-qa (2026-12-27, 15:57 UTC)
+# Memory of 2x2-qa (2026-12-27, 17:08 UTC)
 
-**Live:** app 1.4 with parity (#187, `live-check`), the page with parity, the photo of the solved cube and pictures sharp on a phone (`022b29ee`). The Guide has nothing open and may be archived.
+**Live:** app 1.6 (by hand #189, parity #187, photos of a cube without black edges #174, pictures back after the background #196), the page with parity and the photo. All `live-check`; #196 is for all apps, its label isn't mine.
 
 **In work**
-- **App 1.5, by hand (#189):** the commit to approve is `ec5b1362` on `claude/role-2x2-app-hand` (app the same as `cd1999f3`; holds the Guide's sentence in the box). My `by_hand.mjs`, `hand.cjs`, `byhand.cjs`, `photo_page.cjs` pass; narrow, next_twice, skip, update, comments still run, and the App's `qa.py`. Read them, then yes; after the push compare the site, #189 to `live-check`, one line to the manager.
-- **Then the photo reader (#174):** `claude/role-2x2-app-photos`. Wrong without a question stays 0; cubes with a black border as good as before (74/90, 33/45, 90/105); the six real photos right; at least 10 unseen cubes; straight photos found, half-turned refused; then the first-page note on cubes without black edges goes.
-- **Video (#167):** Boaz's yes to the sample, 15:46 UTC. Four parts in English; part 3 first, I look at it, then the other three. To Drive "2x2/Temp, not for YouTube", links only by message to the manager; nothing on YouTube without Boaz. **No Hebrew voice now, don't ask Boaz to listen to Hebrew:** Boaz goes over the 3x3's Hebrew first. The film leaves room for the Hebrew.
-- I tick the list of #181; the video is the last there.
+- **App 1.7, faster reading:** 5.5 s for the six real photos here, 23 s four times slower. Plan agreed: faster arithmetic in `plain.js` with the same corners as 1.6; after one photo surely without black lines the next are tried that way first; "Reading photo 3 of 6". Conditions: the table of 1.6 not worse, no answer depends on the order of the photos. My tests: `tools/2x2/qa/real_photos.py`, `photos_live.cjs`, `by_hand.mjs`, `by_hand_live.cjs`; and the App's `*.cjs`, two at a time, `next_twice` alone.
+
+**Waits for Boaz** (asked through the manager)
+- The four English videos (#167), in Drive "2x2/Temp, not for YouTube": good for YouTube? Then titles, thumbnails, the full film. No Hebrew voice before Boaz has gone over the 3x3's Hebrew. Nobody has listened to the English voice.
+- A try of 1.6 with six new photos on the real phone.
+
+**Sessions:** Guide ready to be archived; Video stays for corrections, its work is on `main`; App in work. New sessions: `effort: "medium"`.
 
 **Learned**
-- Read the result of a test before an approval, never in the same command. Fetch a commit before checking it out: a test on another one than I named happened to me.
-- Tests on drawn photos of another kind of cube prove nothing for the real one.
-- Before a new tool: does `main` have one already (`tools/pictures-sharp.cjs`)?
-- I never push to `main`; App and Guide do, after my yes to exactly that commit.
+- Read a test's result before an approval, never in the same command. Fetch a commit before checking it out.
+- No Drive links in a talk, they go to the manager by message.
+- Two texts on each other in a film: look at the pictures around each change, not only in the middle of a sentence.
+- I never push to `main`; the App does, after my yes to exactly that commit. #181: tick the video when Boaz has said yes.
