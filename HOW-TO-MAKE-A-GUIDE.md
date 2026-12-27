@@ -194,6 +194,7 @@ The words:
 - **Draw the puzzle as the reader holds it.** To look at the bottom, the reader tips the top away: left stays left, and on a prism the bottom's front corner points up. Say how to turn it. A hidden face drawn beside the puzzle has its front edge marked "front edge".
 - **Hidden faces: always draw shadow faces** (the hidden face floats beside the puzzle, seen through it, as in the bandaged 5x5) **where they matter for the move or sequence of the picture** (Boaz, 2026-12-26: "Don't ask. Always show the shadow faces if they are relevant to the current movement"). No second version, no question. Where nothing that matters is hidden, leave them out.
 - The text and its picture show the same hold and the same pieces.
+- **A number under each picture,** "Figure 12", at the start of its caption, made by the page itself (a CSS counter), so that Boaz can name a picture (Boaz, 2026-12-27). Now only in the Polaris guide (#194); the other guides later, when Boaz says so (#195). A new guide has it from the start.
 - Light and dark mode, and phone width. Dark colours go in `@media screen and (prefers-color-scheme: dark)` in `figures.py`, never without `screen`, so that printed pictures stay dark on white.
 - **`?v=`:** e.g. `img/goal4.svg?v=1218c`. Phones keep the old picture for 10 minutes otherwise.
 
