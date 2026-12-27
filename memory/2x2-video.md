@@ -1,10 +1,10 @@
-Saved 2026-12-27 16:00 UTC, commit f3906d38
+Saved 2026-12-27 16:14 UTC, commit ec15aef2
 
 # Memory of 2x2-video
-- Boaz's yes to the sample came through the QA, 2026-12-27 15:46 UTC. Now the four parts in ENGLISH ONLY; no Hebrew voice, and nobody asks Boaz to listen to Hebrew (Boaz first goes over the 3x3's Hebrew). Nothing to YouTube.
-- Part 3 is drawn, repaired, in Drive "2x2/Temp, not for YouTube/part 3", with the QA since 16:0x UTC. After its yes: order parts 1, 2, 4 from the hw (talk white-white-324) without waiting between them; then check each: check_finished.py --file, film_sheets.py, sha256, then tell the QA.
-- Voices of parts 1, 2, 4 are in sound/, scenes looked at; about 1470 pictures.
-- hebrew.txt: draft of all 97 sentences; "room hebrew" in the scripts leaves each its time (0.3 + 0.085 s a letter). Words as in the app's he.js; an edge is "צלע".
-- All scripts compared with the page 845df002: nothing to change.
+- Boaz's yes to the sample came through the QA, 2026-12-27 15:46 UTC. ENGLISH ONLY; no Hebrew voice, and nobody asks Boaz to listen to Hebrew (he first goes over the 3x3's Hebrew). Nothing to YouTube.
+- All four parts are drawn, joined with the repair (words change at once), in Drive "2x2/Temp, not for YouTube/part 1..4", checked, and reported to the QA about 16:20 UTC with links. The QA looks at them; then the links go to the manager. Open with the QA: a lone move far to the right beside the floating bottom (parts 2, 4); a turning layer behind the words "front"/"bottom".
+- How to check a film: small copy from Drive; sha256; md5 of the sound against sound/; subtitles.py PART OUT, then ../../beginner-3x3/video/check_finished.py --file; film_sheets.py PART FILM OUT (also measures fades), and look at the sheets.
+- Orders go to the hw, talk white-white-324; it keeps all pictures.
+- hebrew.txt: draft of all sentences; "room hebrew" in the scripts leaves each its time. Words as in the app's he.js; an edge is "צלע".
 - Rules of the QA: at least 0.4 s between sentences; voice not faster; no sentence about the advanced sequence.
-- After the parts: titles, thumbnails, full video as in the 3x3 (its tools are on main now).
+- After the parts: titles, thumbnails, full video as in the 3x3 (its tools are on main).
