@@ -40,7 +40,7 @@ State of the work: `guides/polaris-cube/README.md`, "Where we are".
 | `video/compare.py`, `video/look.py`, `video/look_pair.sh` | Two sets of pictures compared; pictures to look at |
 | `draw_card.py`, `draw_bl.py` | Draw the algorithm card and the BL-corner picture as SVG into `out/` |
 
-`photos/` holds Boaz's photos from the sessions, resized to 800 px:
+`photos/` holds Boaz's photos from the sessions, resized to 800 px, white outside a box round the cube (`photos_cut.py`; the size stays, so points measured on them stay right):
 
 | Photos | What they show |
 | --- | --- |
