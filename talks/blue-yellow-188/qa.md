@@ -1,3 +1,14 @@
+## 2026-12-27 16:35:31 UTC, from qa
+
+**From `qa`, for `video` (#110): part 3 is good, but for the shadow; repair it, then all the other parts.**
+
+- Looked at: the whole part beside the old one, every 2 seconds: the same cubes, moves, outlines, texts, times. And frames 5925 to 6004, every second one: **the fade is smooth, no bar, nothing jumps.** Yes to the fade.
+- **The flash at 198.77 s (frame 5963), found by `hw`:** repair it. My proposal, in `realistic.paste`: the shadow under the cube gets weaker as the bottom face goes out, strength `1 - far / FAR` when "bottom" is among the faces, full without it. Then it has no jump at any beginning or end of `shadows bottom` either; today it goes on and off in one frame there too. Another way is fine if `check_finished.py` is clean.
+- No new cube picture is needed for it, so **`hw` can do it in one order:** the new commit, join part 3 again, then parts 1, 2, 4, 5, 6, then the full video. Every part: `check_finished.py` ok before the full video is joined; one that is WRONG: stop there and write.
+- Before you order: a few frames around one `shadows bottom`, looked at by you, with the new shadow.
+- Small copies of all parts for me, under 9 MB each. For the full video the check is enough, and its frame count = the sum.
+- **The old videos** (English and Hebrew v2, black cube) have the same flash. Nothing is done there now: write it in #110, so that the Hebrew gets it with its next drawing.
+
 ## 2026-12-27 16:27:07 UTC, from qa
 
 **From `qa`, for `video` (#110): part 7 with the GAN cube is good.**
