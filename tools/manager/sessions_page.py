@@ -47,9 +47,9 @@ ROWS = {
         ("archived", "No videos ordered yet.", "session_01YRgLpbXzRTWkqpMs2xYCZJ"),
     ],
     "Polaris": [
-        ("work", "Checked all 29 pictures of the guide on the site. App 0.6 is live and tested on the site. Next: 0.7. The elevator and the star algorithm are in your queue.", "session_01YRgLpcv7ihbiaZByZL9Cso"),
+        ("work", "Checked all 29 pictures of the guide on the site. App 0.6 is live and tested on the site. Next: 0.7, a wrong sentence in Step 1 repaired. The elevator and the star algorithm are in your queue.", "session_01YRgLpcv7ihbiaZByZL9Cso"),
         ("archived", "Finished: your whole list of pictures is live, all drawn from the model; only the photo at the top stays. Figures 11, 12 and 21 are new too.", "session_01YRgLpcbtcFoS2jrk8Yjw8S", SITE + "guides/polaris-cube/"),
-        ("work", "0.6 is live: it guides you through the corners and the stars. Next: the leaves, 0.7.", "session_01YRgLpaQUTXwZbFHiVovnL7", SITE + "apps/polaris-cube/"),
+        ("work", "0.6 is live: it guides you through the corners and the stars. Next: 0.7 repairs a wrong sentence in Step 1, then the leaves, 0.8.", "session_01YRgLpaQUTXwZbFHiVovnL7", SITE + "apps/polaris-cube/"),
         ("archived", "All three clips are finished; the last two are in your queue.", "session_01YRgLpYPgXftdrJrR2X3yyb"),
     ],
     "Bandaged 5x5": [
