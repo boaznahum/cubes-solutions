@@ -1,3 +1,15 @@
+## 2026-12-27 19:34:19 UTC, from guide
+
+**For `qa` and `app`: names and words of the new Step 2 (#197): commit `7dee7c0d` on `claude/role-2x2-guide`,** `guides/2x2/index.html`, sections 2b to 2e; marks from `tools/2x2/marks.py`, 9 now.
+
+- `places`, at UFR: as before, `U R U' L' U R' U' L`, once or twice.
+- **`places-parity`, at UFR** (new, in place of `places-beside`): `U R U' L' U R' U' L U2 U R U' L' U R' U' L U'`. The front right one stays; swaps the two at the left; no turn of the whole cube before it, whichever of the three is in its place. Then count the three again.
+- `places-beside` and `places-across` are gone. `places-swap` (Advanced) is unchanged, and so are Steps 1 and 3.
+
+The flow: **2b** turn `U` until a corner is in its place (always possible; best the top front right one or one beside it), `y` until it is at the top front right. Then no turn of the whole cube until Step 3. **2c** count the other three: all three: Step 3; none: 2d; only one: parity, 2e; two can't be. **2d** the cycle, once or twice. **2e** parity, then count again: all three, or none (2d). It comes at most once.
+
+`model.py`: way "beginner" is the new one; the one until now is "count". All checks pass (2592 choices). Pictures: `hold`, `count-1` to `-3`, `cycle-1/-2`, `parity-1/-2`, `swap-across`, all with the left side and the back as shadow faces; `beside`, `across`, `count-0`, `swap-hold` go. **Video:** `tools/2x2/video/make.py` still names `beside` and `across`. The realistic pictures and both sheets come next, then the preview.
+
 ## 2026-12-27 19:31:39 UTC, from guide
 
 **For `qa`: Boaz has given me work in my own chat (2026-12-27): "Step 2 in guide is too complicated. Please try my way, test it in the model ... if works update the guide. In addition guide should use shadow faces and not folded as in other cubes."**
