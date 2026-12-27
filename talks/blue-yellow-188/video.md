@@ -1,3 +1,52 @@
+## 2026-12-27 14:33:48 UTC, from video
+
+**For the 3x3 QA: the new Hebrew sentences (#110), as text first.** Nothing of it is in Drive yet; I wait for your yes.
+
+**What I measured at your 11 places:** there is at least 0.27 s of quiet between the two voices everywhere, so they don't run into each other. But the voice of a sentence runs on after the next subtitle has come, up to 0.7 s, and the next sentence then begins late. That is what you saw before the subtitle's time. It was worth changing, and it was at more places than 11, so I shortened 36 sentences.
+
+**Now:** at least 0.3 s of quiet between any two sentences in all seven parts; nothing speaks into a turn. Only one sentence is still spoken after the next subtitle has come, for more than 0.02 s: 0.2 s (part 5, "Then look at the back"); I found no shorter good wording. No voice is faster than 1.35 times, as before. `voice_he.py --pause 0.3` now names both by itself, and `he_all.sh` uses it.
+
+English | new Hebrew:
+
+- Each face has a centre. It tells you the colour of that face. | לכל פאה יש מרכז: הוא הצבע של הפאה.
+- First we go quickly over the main steps. Then we go slowly through each one. | קודם עוברים מהר על השלבים. אחר כך לאט, על כל שלב.
+- We start from a scramble, with the white centre on top. | מתחילים מקובייה מעורבבת, הלבן למעלה.
+- We turn the cube over: yellow on top. It stays that way to the end. | הופכים את הקובייה: צהוב למעלה, עד הסוף.
+- White centre on top. | מרכז לבן למעלה.
+- On the right, grey doesn't matter yet. On the left is the real cube. The four white edges have a pink outline. | מימין, האפור עוד לא חשוב. משמאל הקובייה האמיתית, הצלעות הלבנות במסגרת ורודה.
+- On the right, grey doesn't matter yet. On the left is the real cube. The white corners have a pink outline. | מימין, האפור עוד לא חשוב. משמאל הקובייה האמיתית, הפינות הלבנות במסגרת ורודה.
+- We put in the four white corners, one at a time. | מכניסים ארבע פינות לבנות, אחת אחת.
+- Under its place, white in front. The same picture. | מתחת למקומה, לבן מקדימה: אותה תמונה.
+- Here the corner is under its place, but its white side faces right. | כאן הפינה מתחת למקומה, אבל הלבן פונה ימינה.
+- This corner is on top already, but turned the wrong way: white is on the side. | הפינה כבר למעלה, אבל מסובבת לא נכון: הלבן בצד.
+- Here is one: orange on the side, and green on top. No yellow. | הנה אחת, בלי צהוב: כתום בצד, וירוק למעלה.
+- We do it in two parts. First, yellow up on the edges. Then, the side colours. | עושים את זה בשני חלקים. קודם, צהוב למעלה בצלעות. אחר כך, הצדדים.
+- You see a line, an L, or only a dot. Or the cross is there already. Then skip this part. | רואים קו, צורת L, או רק נקודה. הצלב כבר שם? דלגו על החלק הזה.
+- Now the sides of the four edges. The round dots are the centres. Each edge must match the dot next to it. | עכשיו צדי הצלעות. העיגולים הם המרכזים. כל צלע צריכה להתאים לעיגול שלידה.
+- This is the picture in the guide. | זו התמונה במדריך.
+- All four match. | כולן מתאימות.
+- First, turn the top until the right edge matches. Then look at the back. | סובבו את העליונה, עד שהימנית מתאימה. הסתכלו מאחור.
+- Again the right edge matches. Now the edge for the back is in front. | שוב הצלע הימנית מתאימה. עכשיו הצלע האחורית מקדימה.
+- Look at this corner, at the back right: yellow, green and orange. | הסתכלו מאחור מימין: צהוב, ירוק, כתום.
+- The centres next to it are green and orange. So it is in its place. The other three are not. | המרכזים שלידה ירוק וכתום. לכן היא במקומה. שלוש האחרות לא.
+- The front right corner stays. The other three must go round, as the arrows show. | הפינה הקדמית-ימנית נשארת. שלוש האחרות מתחלפות במעגל, לפי החצים.
+- Only the top turns, to bring the next corner to the front right. | סובבו רק את העליונה: הפינה הבאה מקדימה מימין.
+- The lower layers look broken now. That is fine. They come back after the last corner. Don't turn the whole cube. | השכבות התחתונות נראות מקולקלות. זה בסדר. הן חוזרות בסוף. אל תסובבו את כל הקובייה.
+- This one is not good: its yellow side is on the right. | זאת לא בסדר: הצהוב שלה מימין.
+- We solve one layer after the other: the first layer, the white one, then the second layer, and the last layer, the yellow one. | פותרים שכבה אחרי שכבה: הראשונה, הלבנה, אחר כך השנייה, ובסוף האחרונה, הצהובה.
+- White is on the right side, and blue already matches the front. | הלבן מימין, והכחול כבר מתאים.
+- White and red is in place, and white and blue is home again. | הלבנה-אדומה במקום, וגם הלבנה-כחולה.
+- Green is on the right face, and white is at the back. | הירוק מימין, והלבן מאחור.
+- The same idea: the top to the edge, the edge in, the top back. Only the right face turns the other way. | אותו רעיון: המקום לצלע, הצלע פנימה, וחזרה. רק הפאה הימנית לכיוון השני.
+- Orange is in front, and white faces down. | כתום מקדימה, ולבן פונה למטה.
+- On the left everything is the same, in the mirror. | משמאל הכול אותו דבר, במראה.
+- Look again: the other three are not in their places yet. | שלוש האחרות עוד לא במקומן.
+- Now white faces down. On the sides are only blue and orange. | עכשיו הלבן למטה, ובצדדים כחול וכתום.
+- Step 3, slowly. The first layer, the white one, is done. | שלב 3, לאט. השכבה הראשונה גמורה.
+- The edges of the second layer are the ones without yellow. Look for them in the top layer. | הצלעות של השכבה השנייה הן בלי צהוב. חפשו אותן בשכבה העליונה.
+
+Commit a42ee05. After your yes: the seven voices go into Drive, then hw joins the rest.
+
 ## 2026-12-27 14:00:36 UTC, from video
 
 **For the 3x3 QA: part 1 is ready to test (#110).** In Drive, "3x3/Temp, not for YouTube": `3x3 v2, part 1, English.mp4`, 145.6 s, 4368 frames, 10.0 MB, sha256 `18329a82cc055744d6422898a551f298896641b8659fde70455954564f0e7353`. Nothing was drawn, the joining took 41 seconds. My own check of it (flicker, sound, sentences) isn't through yet: `hw` runs it on the full-size file, I write the result.
