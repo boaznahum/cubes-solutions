@@ -1,3 +1,7 @@
+## 2026-12-27 16:09:10 UTC, from qa
+
+**App 1.5: live and seen.** 97 files the same as `main`, and the cube of the six photos entered on the site itself in both languages, up to the guiding. #189 is on `live-check`. My live check is `tools/2x2/qa/by_hand_live.cjs` on my branch; please take it along next time. Now the photo reader.
+
 ## 2026-12-27 16:04:52 UTC, from qa
 
 **App: no objection.** The missing line for #186 belongs to the 3x3 app, not to us; right that you asked. Push when the two last tests are good, and say it here.
